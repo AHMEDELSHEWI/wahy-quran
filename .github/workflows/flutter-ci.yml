@@ -56,14 +56,28 @@ jobs:
       - name: الاختبارات — سلامة النص، العرض، البحث، الواجهة
         run: flutter test --reporter expanded
 
-      - name: بناء APK (Debug)
-        run: flutter build apk --debug
+      - name: بناء APK (Release)
+        run: flutter build apk --release
+
+      # The app works offline by design. The release build must not even be
+      # able to reach the network: fail if it requests INTERNET.
+      - name: النسخة النهائية لا تطلب الإنترنت
+        run: |
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          if [ -x "$BT/aapt2" ]; then "$BT/aapt2" dump permissions "$APK"; else "$BT/aapt" dump permissions "$APK"; fi | tee permissions.txt
+          # An empty dump would make the check below pass without checking anything.
+          grep -q 'com.wahy.quran' permissions.txt
+          if grep -q 'android.permission.INTERNET' permissions.txt; then
+            echo "::error::release APK requests android.permission.INTERNET"
+            exit 1
+          fi
 
       - name: بصمة APK
         run: |
-          sha256sum build/app/outputs/flutter-apk/app-debug.apk | tee apk.sha256
+          sha256sum build/app/outputs/flutter-apk/app-release.apk | tee apk.sha256
           {
-            echo '### APK (debug)'
+            echo '### APK (release)'
             echo '```'
             cat apk.sha256
             echo '```'
@@ -72,10 +86,11 @@ jobs:
       - name: رفع APK
         uses: actions/upload-artifact@v4
         with:
-          name: wahy-quran-debug-apk
+          name: wahy-quran-release-apk
           path: |
-            build/app/outputs/flutter-apk/app-debug.apk
+            build/app/outputs/flutter-apk/app-release.apk
             apk.sha256
+            permissions.txt
           retention-days: 14
 
   # Runs the real app (real sqflite, real files, the shipped database) on an
@@ -127,5 +142,6 @@ jobs:
           script: |
             adb shell svc wifi disable
             adb shell svc data disable
+            adb logcat -c
             adb shell 'ping -c 1 -W 3 8.8.8.8 > /dev/null 2>&1 && echo NETWORK_STILL_UP || echo OFFLINE_CONFIRMED'
-            flutter test integration_test/app_test.dart -d emulator-5554 --reporter expanded
+            flutter test integration_test/app_test.dart -d emulator-5554 --reporter expanded || (echo '--- logcat ---'; adb logcat -d | grep -iE 'flutter|dart|vm service|AndroidRuntime|FATAL|wahy|libc|permission' | tail -150; exit 1)

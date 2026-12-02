@@ -9,7 +9,8 @@ flutter pub get --enforce-lockfile
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze
 flutter test                # يفتح assets/db/quran.db الحقيقية عبر SQLite FFI (يحتاج libsqlite3.so)
-flutter build apk --debug   # يحتاج JDK 17؛ Gradle 8.3 لا يعمل على JDK 21 أو 25
+flutter build apk --release # يحتاج JDK 17؛ Gradle 8.3 لا يعمل على JDK 21 أو 25
+flutter test integration_test/app_test.dart -d <device>   # التطبيق الحقيقي على جهاز أو محاكٍ
 ```
 
 إصدار Flutter مثبّت على 3.24.0. الـ CI (`.github/workflows/flutter-ci.yml`) يشغّل كل ما سبق على كل فرع، ويرفع الـ APK مع بصمته.
@@ -34,6 +35,7 @@ flutter build apk --debug   # يحتاج JDK 17؛ Gradle 8.3 لا يعمل عل�
 
 - **عارض المصحف:** الـ `PageView` داخل `Directionality(rtl)`، فالفهرس = رقم الصفحة − 1. تحريك الإصبع يمينًا يفتح الصفحة التالية، كالمصحف الورقي.
 - **البحث:** `ArabicSearchNormalizer` يفهرس كل آية بصيغتين: الألف الخنجرية ألفًا، ومحذوفة. الفجوات المعروفة موثّقة في الكود ومختبرة.
+- **إذن الإنترنت:** نسختا debug وprofile فقط تحملان `INTERNET` (`android/app/src/{debug,profile}/AndroidManifest.xml`)، لأن أداة Flutter تتصل بالتطبيق عبر socket محلي. بدونه يعلق اختبار الجهاز عند «loading» دون رسالة. النسخة النهائية بلا إذن إنترنت، والـ CI يفشل إن طلبته.
 - **الكتابة بالأدوات:** تسلسلات الهروب من نوع backslash-u في محتوى أداة الكتابة قد تُفك إلى حروف غير مرئية. بعد الكتابة افحص الملف بحثًا عن علامات تشكيل أو مسافات خفية داخل التعابير النمطية.
 
 ## موانع قائمة
