@@ -1,0 +1,6 @@
+flutter 3.24.0 (stable), Dart 3.5.0, installed from storage.googleapis.com; archive SHA-256 d52a5d12f17d8bcf868d1ccc01fe0f7ffb05b53d9628aa21b07a18f9d33621f2 matched releases_linux.json
+java (local; analysis and tests only, APK is built in CI on Temurin 17): openjdk version "21.0.13.1" 2026-11-17
+sqlite (system): 3.53.1
+pub (from pubspec.lock): sqflite 2.4.1, sqflite_common_ffi 2.3.4+4, sqlite3 2.9.4, crypto 3.0.8
+bundled db sha256: 3afad63e5bb23a75102275ec4f933578758a0f560af5f1b54613c4c084a1accd
+android sdk: not installable here (dl.google.com blocked); apk built in GitHub Actions only

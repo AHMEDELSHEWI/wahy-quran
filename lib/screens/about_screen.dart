@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../db/quran_database.dart';
+import '../db/quran_repository.dart';
 
 class AboutScreen extends StatelessWidget {
-  const AboutScreen({super.key});
+  final QuranRepository? repository;
+
+  const AboutScreen({super.key, this.repository});
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +15,7 @@ class AboutScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(title: const Text('حول المصدر والتوثيق')),
         body: FutureBuilder<List<Map<String, dynamic>>>(
-          future: QuranDatabase.instance.getProvenanceInfo(),
+          future: (repository ?? QuranDatabase.instance).getProvenanceInfo(),
           builder: (context, snapshot) {
             if (snapshot.connectionState != ConnectionState.done) {
               return const Center(child: CircularProgressIndicator());
@@ -33,6 +36,10 @@ class AboutScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text('المصدر: ${r['source_name']}'),
+                            const SizedBox(height: 4),
+                            // Tanzil's terms of use ask for a link to the
+                            // project so readers can track corrections.
+                            SelectableText('الرابط: ${r['source_url'] ?? '—'}'),
                             const SizedBox(height: 4),
                             Text('الرخصة: ${r['license']}'),
                             const SizedBox(height: 4),

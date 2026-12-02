@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../db/quran_database.dart';
+import '../db/quran_repository.dart';
 import '../models/surah.dart';
 import 'surah_screen.dart';
 import 'search_screen.dart';
@@ -11,11 +12,13 @@ import 'qiraat_picker_screen.dart';
 class HomeScreen extends StatefulWidget {
   final String selectedQiraat;
   final Function(String) onQiraatChanged;
+  final QuranRepository? repository;
 
   const HomeScreen({
     super.key,
     this.selectedQiraat = 'hafs',
     required this.onQiraatChanged,
+    this.repository,
   });
 
   @override
@@ -28,7 +31,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _surahsFuture = QuranDatabase.instance.getAllSurahs();
+    _surahsFuture =
+        (widget.repository ?? QuranDatabase.instance).getAllSurahs();
   }
 
   @override
@@ -48,6 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     builder: (_) => QiraatPickerScreen(
                       initialQiraat: widget.selectedQiraat,
                       onQiraatSelected: widget.onQiraatChanged,
+                      repository: widget.repository,
                     ),
                   ),
                 );
@@ -62,7 +67,9 @@ class _HomeScreenState extends State<HomeScreen> {
               onPressed: () {
                 Navigator.of(
                   context,
-                ).push(MaterialPageRoute(builder: (_) => const SearchScreen()));
+                ).push(MaterialPageRoute(
+                    builder: (_) =>
+                        SearchScreen(repository: widget.repository)));
               },
             ),
             IconButton(
@@ -71,7 +78,9 @@ class _HomeScreenState extends State<HomeScreen> {
               onPressed: () {
                 Navigator.of(
                   context,
-                ).push(MaterialPageRoute(builder: (_) => const AboutScreen()));
+                ).push(MaterialPageRoute(
+                    builder: (_) =>
+                        AboutScreen(repository: widget.repository)));
               },
             ),
           ],
@@ -108,6 +117,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         builder: (_) => SurahScreen(
                           surahId: surah.id,
                           qiraat: widget.selectedQiraat,
+                          repository: widget.repository,
                         ),
                       ),
                     );

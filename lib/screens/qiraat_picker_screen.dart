@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../db/quran_database.dart';
+import '../db/quran_repository.dart';
 
-/// اختيار القراءة (الرواية) — المستخدم يختار بين الروايات المتاحة
-/// (حفص، ورش، قالون، الدوري، شعبة...)
+/// اختيار الرواية. لا تُعرض إلا الروايات الموثّق مصدرها (حفص حاليًا)؛ بقية
+/// الروايات لا تظهر إلا في بناء داخلي بـ WAHY_UNVERIFIED_QIRAAT
+/// (انظر lib/config/feature_flags.dart)، وتظهر حينها بتحذير صريح.
 class QiraatPickerScreen extends StatefulWidget {
   final String initialQiraat;
   final Function(String selectedQiraat) onQiraatSelected;
+  final QuranRepository? repository;
 
   const QiraatPickerScreen({
     super.key,
     this.initialQiraat = 'hafs',
     required this.onQiraatSelected,
+    this.repository,
   });
 
   @override
@@ -26,7 +30,8 @@ class _QiraatPickerScreenState extends State<QiraatPickerScreen> {
   void initState() {
     super.initState();
     _selectedQiraat = widget.initialQiraat;
-    _qiraatFuture = QuranDatabase.instance.getAvailableQiraat();
+    _qiraatFuture =
+        (widget.repository ?? QuranDatabase.instance).getAvailableQiraat();
   }
 
   @override
@@ -53,10 +58,12 @@ class _QiraatPickerScreenState extends State<QiraatPickerScreen> {
               itemBuilder: (context, index) {
                 final qiraat = qiraatList[index];
                 final qiraatId = qiraat['id'] as String;
-                final nameAr = qiraat['name_ar'] as String;
-                final nameEn = qiraat['name_en'] as String;
-                final description =
-                    (qiraat['description'] as String?) ?? nameEn;
+                final nameAr = qiraat['name_ar'] as String? ?? qiraatId;
+                final documented =
+                    qiraat['provenance_documented'] as bool? ?? false;
+                final description = documented
+                    ? 'المصدر موثّق: Tanzil — بانتظار المراجعة العلمية'
+                    : 'مصدر النص غير موثّق — للمراجعة الداخلية فقط';
 
                 return RadioListTile<String>(
                   title: Text(
@@ -66,7 +73,12 @@ class _QiraatPickerScreenState extends State<QiraatPickerScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  subtitle: Text(description),
+                  subtitle: Text(
+                    description,
+                    style: documented
+                        ? null
+                        : TextStyle(color: Colors.red.shade800),
+                  ),
                   value: qiraatId,
                   groupValue: _selectedQiraat,
                   onChanged: (value) {
