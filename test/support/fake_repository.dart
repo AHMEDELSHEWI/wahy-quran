@@ -4,9 +4,16 @@ import 'package:wahy_quran/models/surah.dart';
 
 /// In-memory repository for widget tests.
 class FakeQuranRepository implements QuranRepository {
-  FakeQuranRepository({this.ayahCount = 7, this.firstAyahText});
+  FakeQuranRepository({
+    this.ayahCount = 7,
+    this.firstAyahText,
+    this.searchResultCount = 0,
+  });
 
   final int ayahCount;
+
+  /// How many ayat [searchAyat] returns for any query.
+  final int searchResultCount;
 
   /// Text of ayah 1; defaults to the same filler as the other ayat.
   final String? firstAyahText;
@@ -37,7 +44,7 @@ class FakeQuranRepository implements QuranRepository {
   Future<List<Ayah>> getAyatBySurahAndQiraat(
           int surahId, String qiraah) async =>
       [
-        for (var n = 1; n <= ayahCount; n++)
+        for (var n = 1; n <= ayahCount || n <= searchResultCount; n++)
           Ayah(
             id: n,
             surahId: surahId,
@@ -53,7 +60,9 @@ class FakeQuranRepository implements QuranRepository {
 
   @override
   Future<List<Ayah>> searchAyat(String query, {String qiraah = 'hafs'}) async =>
-      [];
+      (await getAyatBySurahAndQiraat(1, qiraah))
+          .take(searchResultCount)
+          .toList();
 
   @override
   Future<List<Map<String, dynamic>>> getAvailableQiraat() async => [
