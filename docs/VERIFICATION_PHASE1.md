@@ -7,7 +7,7 @@
 
 | البند | قبل | بعد | المحكِّم |
 |---|---|---|---|
-| CI | أحمر منذ 2026-11-03 (الـ runner على Java 25) | التنسيق والتحليل و33 اختبارًا نجحت على GitHub (§6) | GitHub Actions |
+| CI | أحمر منذ 2026-11-03 (الـ runner على Java 25) | أخضر: تنسيق وتحليل و33 اختبارًا وبناء APK ([run 46895451282](https://github.com/AHMEDELSHEWI/wahy-quran/actions/runs/46895451282)) | GitHub Actions |
 | الاختبارات | 0 | 33، حاجبة في CI | `flutter test` |
 | تمرير السورة | مستحيل بعد الشاشة الأولى | يصل لآخر آية | اختبار واجهة |
 | اتجاه تقليب المصحف | معكوس (يبقى على ص1) | كالمصحف الورقي | اختبار واجهة |
@@ -113,5 +113,8 @@ sha256sum assets/db/quran.db           # 3afad63e5bb23a75102275ec4f933578758a0f5
 
 ## 6. CI
 
-- التشغيل: [run 46894858844](https://github.com/AHMEDELSHEWI/wahy-quran/actions/runs/46894858844) على الكود (commit b24041f): نجحت خطوات Java 17 والاعتماديات والتنسيق والتحليل والاختبارات على runner الخاص بـ GitHub.
-- بصمة APK (debug): يُسجَّل بعد اكتمال بناء الـ APK في CI.
+- **التشغيل الأخضر:** [run 46895451282](https://github.com/AHMEDELSHEWI/wahy-quran/actions/runs/46895451282) على commit `bc7fafa`. نجحت كل الخطوات: Java 17، والاعتماديات وفق `pubspec.lock`، والتنسيق، والتحليل، و33 اختبارًا (`+33: All tests passed!`)، وبناء الـ APK.
+- **بصمة APK (debug):** `d22a4f3d0dc3307c9df2c00687c724fdb20c54446c0060d5453fea2e0e8f9178`
+- **الـ artifact:** `wahy-quran-debug-apk` (حوالي 218 MB مضغوطًا، معظمها صور الصفحات الـ 604)، ويُحفظ 14 يومًا.
+- **تشغيل سابق:** [run 46894858844](https://github.com/AHMEDELSHEWI/wahy-quran/actions/runs/46894858844) على `b24041f` (الكود نفسه) نجحت فيه كل خطوات التحقق، ثم أُلغي بناء الـ APK لأن commit أحدث حلّ محله (قاعدة concurrency).
+- الـ commits اللاحقة لهذا الملف تغيّر الوثائق فقط، ولكل منها تشغيل CI خاص به على الفرع.
