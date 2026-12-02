@@ -1,0 +1,38 @@
+00:00 +0: loading test/search/search_real_db_test.dart
+00:00 +0: test/search/search_real_db_test.dart: (setUpAll)
+00:00 +0: test/search/search_real_db_test.dart: the expected sets are what Shamela reported
+00:00 +1: test/search/search_real_db_test.dart: «الرحمن الرحيم» typed without tashkeel finds exactly the 6 ayat
+00:00 +2: test/search/search_real_db_test.dart: «الرحمن الرحيم» typed without tashkeel finds exactly the 6 ayat
+00:00 +3: test/search/search_real_db_test.dart: «الرحمن الرحيم» typed without tashkeel finds exactly the 6 ayat
+00:00 +4: test/search/search_real_db_test.dart: «الرحمن الرحيم» typed without tashkeel finds exactly the 6 ayat
+00:00 +5: test/search/search_real_db_test.dart: «الرحمن الرحيم» typed without tashkeel finds exactly the 6 ayat
+00:00 +6: test/search/search_real_db_test.dart: «الرحمن الرحيم» typed without tashkeel finds exactly the 6 ayat
+00:00 +7: test/search/search_real_db_test.dart: «يا أيها الذين آمنوا» finds exactly the 89 ayat
+00:00 +8: test/search/search_real_db_test.dart: everyday spelling finds words written differently in the rasm
+00:00 +9: test/search/search_real_db_test.dart: a query with tashkeel is matched like one without
+00:00 +10: test/search/search_real_db_test.dart: blank or diacritics-only queries return nothing
+00:00 +11: test/search/search_real_db_test.dart: (tearDownAll)
+00:00 +11: test/data/bundled_db_version_test.dart: the bundled database is the one its version number promises
+00:01 +12: test/data/bundled_db_version_test.dart: the bundled database is the one its version number promises
+00:01 +13: test/data/displayed_text_test.dart: no riwayah shows the ayah number twice
+00:01 +14: test/data/bundled_db_version_test.dart: BundledDbInstaller first launch copies the bundled database
+00:01 +15: test/data/bundled_db_version_test.dart: BundledDbInstaller first launch copies the bundled database
+00:01 +16: test/data/bundled_db_version_test.dart: BundledDbInstaller first launch copies the bundled database
+00:01 +17: test/data/bundled_db_version_test.dart: BundledDbInstaller an update replaces the copy left behind by release 0.1.0
+00:01 +18: test/data/bundled_db_version_test.dart: BundledDbInstaller a newer bundled version reaches installed users
+00:01 +19: test/data/bundled_db_version_test.dart: BundledDbInstaller the same version is not copied twice
+00:01 +20: test/data/bundled_db_version_test.dart: BundledDbInstaller a copy interrupted mid-write is redone, not trusted
+00:01 +21: test/data/bundled_db_version_test.dart: BundledDbInstaller files that are not ours are left alone
+00:01 +22: test/data/quran_text_integrity_test.dart: (setUpAll)
+00:01 +22: test/data/quran_text_integrity_test.dart: the independent count table is itself consistent
+00:01 +23: test/data/quran_text_integrity_test.dart: every surah has its Kufan ayah count, numbered 1..n without gaps
+00:01 +24: test/data/quran_text_integrity_test.dart: surah metadata agrees with the Kufan count
+00:01 +25: test/data/quran_text_integrity_test.dart: no ayah text is empty or carries a baked-in ayah number
+00:01 +26: test/data/quran_text_integrity_test.dart: two independent digitisations of the Hafs text agree letter for letter, except two documented encoding variants
+00:02 +27: test/widgets/surah_screen_test.dart: a long surah can be scrolled to its last ayah
+00:03 +28: test/widgets/mushaf_viewer_test.dart: finger moving right turns to the next page
+00:03 +29: test/widgets/mushaf_viewer_test.dart: finger moving right turns to the next page
+00:03 +30: test/widgets/mushaf_viewer_test.dart: finger moving right turns to the next page
+00:03 +31: test/widgets/mushaf_viewer_test.dart: finger moving left turns back a page
+00:03 +32: test/widgets/mushaf_viewer_test.dart: jumping to a page shows that page
+00:03 +33: All tests passed!

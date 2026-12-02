@@ -2,11 +2,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../db/quran_database.dart';
+import '../db/quran_repository.dart';
 import '../models/ayah.dart';
 import 'surah_screen.dart';
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key});
+  final QuranRepository? repository;
+
+  const SearchScreen({super.key, this.repository});
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -18,11 +21,13 @@ class _SearchScreenState extends State<SearchScreen> {
   bool _loading = false;
   Timer? _debounce;
 
+  QuranRepository get _repo => widget.repository ?? QuranDatabase.instance;
+
   void _onChanged(String value) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), () async {
       setState(() => _loading = true);
-      final results = await QuranDatabase.instance.searchAyat(value);
+      final results = await _repo.searchAyat(value);
       if (!mounted) return;
       setState(() {
         _results = results;
@@ -81,8 +86,10 @@ class _SearchScreenState extends State<SearchScreen> {
                         onTap: () {
                           Navigator.of(context).push(
                             MaterialPageRoute(
-                              builder: (_) =>
-                                  SurahScreen(surahId: ayah.surahId),
+                              builder: (_) => SurahScreen(
+                                surahId: ayah.surahId,
+                                repository: widget.repository,
+                              ),
                             ),
                           );
                         },

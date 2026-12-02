@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 
-/// Displays the mushaf as real page images (604 pages), matching the
-/// printed Madinah mushaf layout with full tajweed color-coding.
+/// Displays the mushaf as page images (604 pages).
 ///
-/// Navigation: swipe left/right between pages, or jump directly via the
-/// page-number field in the app bar. Surah/Juz/Hizb quick-jump is not
-/// implemented yet — accurate start-page data for every surah still needs
-/// verification against a trusted source before it ships (see README).
+/// The images are for display only: their source and edition are not
+/// documented yet (DATA_PROVENANCE.md, D8), so nothing in the app relies on
+/// them for text, page numbers or tajweed colouring.
+///
+/// Navigation follows a printed mushaf, which opens on the right: the next
+/// page lies to the left and is reached by swiping with the finger moving
+/// right. Or jump directly via the page number in the app bar.
+/// Surah/Juz/Hizb quick-jump is not implemented yet — accurate start-page
+/// data for every surah still needs verification against a trusted source.
 class MushafViewerScreen extends StatefulWidget {
   final int initialPage;
   const MushafViewerScreen({super.key, this.initialPage = 1});
@@ -25,12 +29,11 @@ class _MushafViewerScreenState extends State<MushafViewerScreen> {
   void initState() {
     super.initState();
     _currentPage = widget.initialPage.clamp(1, MushafViewerScreen.totalPages);
-    // Mushaf reads right-to-left, so page 1 is the last index in a
-    // left-to-right PageController; we invert the index mapping instead
-    // of fighting the controller's natural scroll direction.
-    _controller = PageController(
-      initialPage: MushafViewerScreen.totalPages - _currentPage,
-    );
+    // The PageView sits inside a right-to-left Directionality, which already
+    // places page index i + 1 to the left of index i, as in a printed
+    // mushaf. So the mapping is direct: index = page - 1.
+    _controller =
+        PageController(initialPage: _indexForPageNumber(_currentPage));
   }
 
   @override
@@ -39,10 +42,9 @@ class _MushafViewerScreenState extends State<MushafViewerScreen> {
     super.dispose();
   }
 
-  int _pageNumberForIndex(int index) => MushafViewerScreen.totalPages - index;
+  int _pageNumberForIndex(int index) => index + 1;
 
-  int _indexForPageNumber(int pageNumber) =>
-      MushafViewerScreen.totalPages - pageNumber;
+  int _indexForPageNumber(int pageNumber) => pageNumber - 1;
 
   void _jumpToPage(int pageNumber) {
     final clamped = pageNumber.clamp(1, MushafViewerScreen.totalPages);
@@ -62,7 +64,7 @@ class _MushafViewerScreenState extends State<MushafViewerScreen> {
             controller: textController,
             keyboardType: TextInputType.number,
             autofocus: true,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               hintText: 'رقم الصفحة (١ - ${MushafViewerScreen.totalPages})',
             ),
           ),

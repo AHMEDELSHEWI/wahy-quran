@@ -1,60 +1,87 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../config/feature_flags.dart';
 import '../models/ayah.dart';
 import '../models/surah.dart';
+import '../search/arabic_search_normalizer.dart';
+import 'bundled_db_installer.dart';
+import 'quran_repository.dart';
 
-/// Singleton access point to the offline Quran SQLite database.
+/// Access point to the offline Quran database.
 ///
-/// The database ships pre-built inside the app bundle (assets/db/quran.db)
-/// so the app works fully offline from first launch — no network required,
-/// no first-run download. On first run we copy it into the app's writable
-/// documents directory, since SQLite cannot open a DB directly from the
-/// read-only asset bundle on most platforms.
-class QuranDatabase {
-  QuranDatabase._internal();
+/// The database ships inside the app bundle (assets/db/quran.db), so the app
+/// works offline from the first launch. It is copied once per bundled
+/// version into the app's documents directory (see [BundledDbInstaller]) and
+/// opened read-only: the app never writes to the Quran text.
+class QuranDatabase implements QuranRepository {
+  QuranDatabase._internal() : _injected = null;
   static final QuranDatabase instance = QuranDatabase._internal();
 
-  static Database? _db;
+  /// Wraps an already-open database. Used by tests, which open the real
+  /// bundled `assets/db/quran.db` through sqflite_common_ffi.
+  QuranDatabase.withDatabase(Database db) : _injected = db;
+
+  /// Version of the bundled database. Bump it whenever assets/db/quran.db
+  /// changes, and update [bundledDbSha256] to match:
+  /// test/data/bundled_db_version_test.dart fails until both agree with the
+  /// file, so a changed database cannot ship under an old version number
+  /// (installed users would never receive it).
+  static const int bundledDbVersion = 2;
+
+  /// SHA-256 of assets/db/quran.db for [bundledDbVersion].
+  static const String bundledDbSha256 =
+      '3afad63e5bb23a75102275ec4f933578758a0f560af5f1b54613c4c084a1accd';
+
   static const String _dbAssetPath = 'assets/db/quran.db';
-  static const String _dbFileName = 'quran.db';
+  static const String _hafs = 'hafs';
 
-  Future<Database> get database async {
-    if (_db != null) return _db!;
-    _db = await _initDatabase();
-    return _db!;
+  final Database? _injected;
+  static Future<Database>? _opening;
+
+  /// Search index per riwayah, built on first search.
+  final Map<String, Future<List<_IndexedAyah>>> _searchIndex = {};
+
+  Future<Database> get database {
+    final injected = _injected;
+    if (injected != null) return Future.value(injected);
+    // One shared future, so screens that ask at the same time at startup do
+    // not race to copy and open the file twice. A failed attempt is not
+    // cached, so the next call tries again.
+    return _opening ??= _open().catchError((Object error, StackTrace stack) {
+      _opening = null;
+      Error.throwWithStackTrace(error, stack);
+    });
   }
 
-  Future<Database> _initDatabase() async {
-    final documentsDirectory = await getApplicationDocumentsDirectory();
-    final dbPath = join(documentsDirectory.path, _dbFileName);
-
-    final dbFile = File(dbPath);
-    if (!await dbFile.exists()) {
-      final data = await rootBundle.load(_dbAssetPath);
-      final bytes = data.buffer.asUint8List(
-        data.offsetInBytes,
-        data.lengthInBytes,
-      );
-      await dbFile.writeAsBytes(bytes, flush: true);
-    }
-
-    return openDatabase(dbPath, readOnly: false);
+  Future<Database> _open() async {
+    final installer = BundledDbInstaller(
+      directory: await getApplicationDocumentsDirectory(),
+      version: bundledDbVersion,
+      loadBundledBytes: () async {
+        final data = await rootBundle.load(_dbAssetPath);
+        return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+      },
+    );
+    return openReadOnlyDatabase(await installer.ensureInstalled());
   }
+
+  static bool _isHafs(String qiraah) =>
+      qiraah == _hafs || qiraah == 'hafs_an_asim';
 
   // ---------- Surah queries ----------
 
+  @override
   Future<List<Surah>> getAllSurahs() async {
     final db = await database;
     final maps = await db.query('surahs', orderBy: 'id ASC');
     return maps.map((m) => Surah.fromMap(m)).toList();
   }
 
+  @override
   Future<Surah?> getSurahById(int id) async {
     final db = await database;
     final maps = await db.query('surahs', where: 'id = ?', whereArgs: [id]);
@@ -64,6 +91,8 @@ class QuranDatabase {
 
   // ---------- Ayah queries ----------
 
+  /// Hafs ayat of a surah from the `ayat` table: the Tanzil Uthmani text,
+  /// whose source and licence are recorded in `data_provenance`.
   Future<List<Ayah>> getAyatBySurah(int surahId) async {
     final db = await database;
     final maps = await db.query(
@@ -86,81 +115,114 @@ class QuranDatabase {
     return Ayah.fromMap(maps.first);
   }
 
-  /// Simple substring search across ayah text (diacritic-sensitive).
-  /// A production release should add a normalized (no-tashkeel) search
-  /// index — left as a follow-up item, see README.
-  Future<List<Ayah>> searchAyat(String query, {String qiraah = 'hafs'}) async {
-    if (query.trim().isEmpty) return [];
+  /// Ayat of a surah in the given riwayah.
+  ///
+  /// Hafs always comes from `ayat` (documented source). The other riwayat
+  /// come from `ayat_multi`, whose source is not recorded; each ayah says so
+  /// in its provenance fields, and the riwayah number system is kept (Warsh
+  /// and Qalun count 6214 ayat, not 6236).
+  @override
+  Future<List<Ayah>> getAyatBySurahAndQiraat(int surahId, String qiraah) async {
+    if (_isHafs(qiraah)) return getAyatBySurah(surahId);
     final db = await database;
-
-    // محاولة البحث في جدول ayat_multi أولاً (إن وجد)
-    try {
-      final maps = await db.rawQuery(
-        '''SELECT id, surah_id, ayah_number, text AS text_uthmani,
-           qiraat_id AS riwayah
-           FROM ayat_multi
-           WHERE text LIKE ? AND qiraat_id = ?
-           ORDER BY surah_id ASC, ayah_number ASC
-           LIMIT 200''',
-        ['%$query%', qiraah],
-      );
-      return maps.map((m) => Ayah.fromMap(m)).toList();
-    } catch (e) {
-      // استرجاع إلى جدول ayat القديم للتوافق العكسي
-      final maps = await db.query(
-        'ayat',
-        where: 'text_uthmani LIKE ?',
-        whereArgs: ['%$query%'],
-        orderBy: 'surah_id ASC, ayah_number ASC',
-        limit: 200,
-      );
-      return maps.map((m) => Ayah.fromMap(m)).toList();
-    }
+    final maps = await db.query(
+      'ayat_multi',
+      columns: ['id', 'surah_id', 'ayah_number', 'qiraat_id', 'text'],
+      where: 'surah_id = ? AND qiraat_id = ?',
+      whereArgs: [surahId, qiraah],
+      orderBy: 'ayah_number ASC',
+    );
+    return maps.map((m) => Ayah.fromUnverifiedVariantRow(m)).toList();
   }
 
-  // ---------- Multi-Qiraat Support ----------
+  /// Finds ayat containing [query], ignoring tashkeel and the spelling
+  /// differences between the Uthmani rasm and everyday writing
+  /// (see [ArabicSearchNormalizer]). Returns at most 200 ayat, in mushaf
+  /// order.
+  @override
+  Future<List<Ayah>> searchAyat(String query, {String qiraah = _hafs}) async {
+    final normalized = ArabicSearchNormalizer.normalizeQuery(query);
+    if (normalized.isEmpty) return [];
+    final key = _isHafs(qiraah) ? _hafs : qiraah;
+    final index = await (_searchIndex[key] ??= _buildSearchIndex(key));
+    return [
+      for (final entry in index)
+        if (ArabicSearchNormalizer.matches(entry.forms, normalized)) entry.ayah,
+    ].take(200).toList();
+  }
 
-  /// الحصول على قائمة جميع الروايات المتاحة
+  Future<List<_IndexedAyah>> _buildSearchIndex(String qiraah) async {
+    final List<Ayah> ayat;
+    if (qiraah == _hafs) {
+      final db = await database;
+      final maps =
+          await db.query('ayat', orderBy: 'surah_id ASC, ayah_number ASC');
+      ayat = maps.map((m) => Ayah.fromMap(m)).toList();
+    } else {
+      final db = await database;
+      final maps = await db.query(
+        'ayat_multi',
+        columns: ['id', 'surah_id', 'ayah_number', 'qiraat_id', 'text'],
+        where: 'qiraat_id = ?',
+        whereArgs: [qiraah],
+        orderBy: 'surah_id ASC, ayah_number ASC',
+      );
+      ayat = maps.map((m) => Ayah.fromUnverifiedVariantRow(m)).toList();
+    }
+    return [
+      for (final ayah in ayat)
+        _IndexedAyah(ayah, ArabicSearchNormalizer.indexForms(ayah.textUthmani)),
+    ];
+  }
+
+  // ---------- Riwayat ----------
+
+  /// Riwayat the reader may choose from.
+  ///
+  /// Only Hafs has a documented source. The others are offered only when
+  /// the app is built with [kShowUnverifiedQiraat], and are then marked
+  /// `provenance_documented: false` so the picker can say so.
+  @override
   Future<List<Map<String, dynamic>>> getAvailableQiraat() async {
     final db = await database;
+    List<Map<String, dynamic>> rows;
     try {
-      return await db.query('qiraat', orderBy: 'id ASC');
-    } catch (e) {
-      // إذا لم يكن جدول qiraat موجود، أرجع قائمة افتراضية
-      return [
-        {
-          'id': 'hafs',
-          'name_ar': 'حفص',
-          'name_en': 'Hafs an Asim',
-          'description': 'الرواية الأكثر انتشاراً عالمياً',
-        },
+      rows = await db.query('qiraat');
+    } on DatabaseException {
+      rows = [
+        {'id': _hafs, 'name_en': 'Hafs an Asim'},
       ];
     }
-  }
-
-  /// الحصول على آيات سورة بقراءة محددة
-  Future<List<Ayah>> getAyatBySurahAndQiraat(int surahId, String qiraah) async {
-    final db = await database;
-    try {
-      final maps = await db.rawQuery(
-        '''SELECT id, surah_id, ayah_number, text AS text_uthmani,
-           qiraat_id AS riwayah
-           FROM ayat_multi
-           WHERE surah_id = ? AND qiraat_id = ?
-           ORDER BY ayah_number ASC''',
-        [surahId, qiraah],
-      );
-      return maps.map((m) => Ayah.fromMap(m)).toList();
-    } catch (e) {
-      // استرجاع إلى getAyatBySurah القديم
-      return getAyatBySurah(surahId);
-    }
+    final offered = [
+      for (final row in rows)
+        if (row['id'] == _hafs || kShowUnverifiedQiraat)
+          {
+            ...row,
+            'name_ar': Ayah.riwayahLabelAr(row['id'] as String),
+            'provenance_documented': row['id'] == _hafs,
+          },
+    ];
+    // Hafs first, then the others in a stable order.
+    offered.sort((a, b) {
+      if (a['id'] == _hafs) return -1;
+      if (b['id'] == _hafs) return 1;
+      return (a['id'] as String).compareTo(b['id'] as String);
+    });
+    return offered;
   }
 
   // ---------- Provenance ----------
 
+  @override
   Future<List<Map<String, dynamic>>> getProvenanceInfo() async {
     final db = await database;
     return db.query('data_provenance');
   }
+}
+
+class _IndexedAyah {
+  const _IndexedAyah(this.ayah, this.forms);
+
+  final Ayah ayah;
+  final IndexForms forms;
 }
