@@ -1,48 +1,79 @@
-name: Flutter CI — تحليل وبناء تلقائي
+name: Flutter CI — تحقق وبناء
 
+# Runs on every branch and pull request, so a break is caught where it is
+# made, not after it reaches main.
 on:
   push:
-    branches: [ main, master ]
+    branches: ['**']
   pull_request:
-    branches: [ main, master ]
   workflow_dispatch: {}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  analyze-and-build:
+  verify-and-build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: استنساخ الكود
         uses: actions/checkout@v4
 
-      - name: تثبيت Flutter
+      # The runner's default JDK became 25, which Gradle 8.3 cannot run on:
+      # "Unsupported class file major version 69" (run 41646958064).
+      # AGP 8.1 with Gradle 8.3 is supported on JDK 17.
+      - name: تثبيت Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: تثبيت Flutter 3.24.0
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
-          channel: 'stable'
+          channel: stable
+          cache: true
 
-      - name: عرض معلومات البيئة (flutter doctor)
-        run: flutter doctor -v
+      - name: ربط Flutter بـ Java 17
+        run: flutter config --jdk-dir "$JAVA_HOME"
 
-      - name: تحميل الاعتماديات (pub get)
-        run: flutter pub get
+      # The data tests open the real bundled database through SQLite FFI,
+      # which loads libsqlite3.so.
+      - name: تثبيت SQLite للاختبارات
+        run: sudo apt-get install -y --no-install-recommends libsqlite3-dev
 
-      - name: فحص التنسيق (dart format)
-        run: dart format --output=none --set-exit-if-changed .
-        continue-on-error: true
+      - name: الاعتماديات (مطابقة لـ pubspec.lock)
+        run: flutter pub get --enforce-lockfile
 
-      - name: التحليل الساكن (flutter analyze)
+      - name: فحص التنسيق
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: التحليل الساكن
         run: flutter analyze
 
-      - name: تشغيل الاختبارات (إن وجدت)
-        run: flutter test
-        continue-on-error: true
+      - name: الاختبارات — سلامة النص، العرض، البحث، الواجهة
+        run: flutter test --reporter expanded
 
-      - name: بناء APK (أندرويد) — إصدار Debug للتحقق السريع
+      - name: بناء APK (Debug)
         run: flutter build apk --debug
 
-      - name: رفع ملف APK كمخرج قابل للتنزيل
+      - name: بصمة APK
+        run: |
+          sha256sum build/app/outputs/flutter-apk/app-debug.apk | tee apk.sha256
+          {
+            echo '### APK (debug)'
+            echo '```'
+            cat apk.sha256
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: رفع APK
         uses: actions/upload-artifact@v4
         with:
           name: wahy-quran-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: |
+            build/app/outputs/flutter-apk/app-debug.apk
+            apk.sha256
           retention-days: 14
