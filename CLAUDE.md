@@ -40,5 +40,5 @@ flutter test integration_test/app_test.dart -d <device>   # التطبيق ال�
 
 ## موانع قائمة
 
-- **لا Android SDK في بيئة Claude السحابية** (`dl.google.com` محجوب)، فالـ APK يُبنى في CI فقط، ولم يُشغَّل على جهاز بعد.
+- **لا Android SDK في بيئة Claude السحابية** (`dl.google.com` محجوب)، فالـ APK يُبنى ويُشغَّل على محاكٍ في CI فقط. لم يُجرَّب على هاتف حقيقي بعد.
 - **`tanzil.net` و`qurancomplex.gov.sa` محجوبان**، فلم يُثبَّت إصدار Tanzil ولا بصمة الملف الأصلي.

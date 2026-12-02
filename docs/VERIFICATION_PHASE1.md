@@ -7,8 +7,10 @@
 
 | البند | قبل | بعد | المحكِّم |
 |---|---|---|---|
-| CI | أحمر منذ 2026-11-03 (الـ runner على Java 25) | أخضر: تنسيق وتحليل و33 اختبارًا وبناء APK ([run 46895451282](https://github.com/AHMEDELSHEWI/wahy-quran/actions/runs/46895451282)) | GitHub Actions |
-| الاختبارات | 0 | 33، حاجبة في CI | `flutter test` |
+| CI | أحمر منذ 2026-11-03 (الـ runner على Java 25) | أخضر: تنسيق، وتحليل، و35 اختبارًا، وAPK نهائي، وتشغيل على Android ([run 46933066460](https://github.com/AHMEDELSHEWI/wahy-quran/actions/runs/46933066460)) | GitHub Actions |
+| الاختبارات | 0 | 35 حاجبة + اختبار تشغيل على جهاز | `flutter test` |
+| التشغيل على Android | لم يُشغَّل التطبيق قط | يعمل على محاكٍ Android 11 دون إنترنت؛ أول تشغيل حتى قائمة السور 1.05 ثانية | اختبار تكامل في CI |
+| إذن الإنترنت في النسخة النهائية | غير مفحوص | لا تطلبه، والـ CI يفشل إن طلبته | `aapt2 dump permissions` |
 | تمرير السورة | مستحيل بعد الشاشة الأولى | يصل لآخر آية | اختبار واجهة |
 | اتجاه تقليب المصحف | معكوس (يبقى على ص1) | كالمصحف الورقي | اختبار واجهة |
 | بحث «الرحمن الرحيم» دون تشكيل | 0 نتيجة | 6، مطابقة للشاملة | اختبار على القاعدة |
@@ -94,7 +96,7 @@ BUG! exception in phase 'semantic analysis' ... Unsupported class file major ver
 
 | البند | السبب | ما يلزم |
 |---|---|---|
-| تشغيل الـ APK على جهاز | لا Android SDK في البيئة السحابية (`dl.google.com` محجوب) | تثبيته على جهاز، ثم `adb logcat` وتجربة وضع الطيران |
+| التشغيل على هاتف حقيقي (لا محاكٍ) | الـ CI يشغّل محاكيًا فقط، ولا Android SDK في بيئة Claude | تثبيت الـ APK النهائي على هاتف، وتجربة وضع الطيران وعرض الخطوط |
 | إصدار Tanzil وبصمة الملف الأصلي | `tanzil.net` محجوب | تنزيل `quran-uthmani.txt`، ثم مقارنته وتسجيل SHA-256 |
 | مصدر `ayat_multi` (الصيغة تشبه بيانات مجمع الملك فهد) | `qurancomplex.gov.sa` محجوب | ملف المصدر بإصداره، ثم مقارنة حرفية |
 | الروايات الأربع غير حفص | لا مصدر ولا مُراجِع | مصدر موثّق + مُراجِع مُجاز |
@@ -106,15 +108,32 @@ BUG! exception in phase 'semantic analysis' ... Unsupported class file major ver
 
 ```bash
 flutter pub get --enforce-lockfile
-flutter test --reporter expanded       # 33 اختبارًا
+flutter test --reporter expanded       # 35 اختبارًا
+flutter test integration_test/app_test.dart -d <device>   # التطبيق الحقيقي على جهاز أو محاكٍ
 python3 -c "import sqlite3; print(sqlite3.connect('assets/db/quran.db').execute('select count(*) from ayat').fetchone())"
 sha256sum assets/db/quran.db           # 3afad63e5bb23a75102275ec4f933578758a0f560af5f1b54613c4c084a1accd
 ```
 
 ## 6. CI
 
-- **التشغيل الأخضر:** [run 46895451282](https://github.com/AHMEDELSHEWI/wahy-quran/actions/runs/46895451282) على commit `bc7fafa`. نجحت كل الخطوات: Java 17، والاعتماديات وفق `pubspec.lock`، والتنسيق، والتحليل، و33 اختبارًا (`+33: All tests passed!`)، وبناء الـ APK.
-- **بصمة APK (debug):** `d22a4f3d0dc3307c9df2c00687c724fdb20c54446c0060d5453fea2e0e8f9178`
-- **الـ artifact:** `wahy-quran-debug-apk` (حوالي 218 MB مضغوطًا، معظمها صور الصفحات الـ 604)، ويُحفظ 14 يومًا.
-- **تشغيل سابق:** [run 46894858844](https://github.com/AHMEDELSHEWI/wahy-quran/actions/runs/46894858844) على `b24041f` (الكود نفسه) نجحت فيه كل خطوات التحقق، ثم أُلغي بناء الـ APK لأن commit أحدث حلّ محله (قاعدة concurrency).
-- الـ commits اللاحقة لهذا الملف تغيّر الوثائق فقط، ولكل منها تشغيل CI خاص به على الفرع.
+- **التشغيل الأخضر الكامل:** [run 46933066460](https://github.com/AHMEDELSHEWI/wahy-quran/actions/runs/46933066460) على commit `c3c7319`. نجحت الوظيفتان: (1) Java 17، والاعتماديات وفق `pubspec.lock`، والتنسيق، والتحليل، و35 اختبارًا (`+35: All tests passed!`)، وبناء الـ APK النهائي وفحص أذوناته؛ (2) التشغيل على Android (§7).
+- **بصمة APK النهائي (release):** `9c3e643a4a8987a7e110eda6bb67a6ba44c230fb101cd6a3c9671e7f91163334`
+- **أذونات APK النهائي:** `com.wahy.quran.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` فقط (إذن داخلي تولّده مكتبة AndroidX)، **بلا إذن إنترنت**.
+- **الـ artifact:** `wahy-quran-release-apk` (حوالي 151 MB مضغوطًا، معظمها صور الصفحات الـ 604)، ويُحفظ حتى 2026-12-16.
+- **تشغيلات سابقة:** [run 46895451282](https://github.com/AHMEDELSHEWI/wahy-quran/actions/runs/46895451282) (`bc7fafa`) أخضر قبل إضافة اختبار الجهاز، وبنى APK debug بالبصمة `d22a4f3d…8f9178`. والتشغيلات التي أُلغيت كانت لأن commit أحدث حلّ محلها (قاعدة concurrency).
+
+## 7. التشغيل على Android
+
+اختبار تكامل (`integration_test/app_test.dart`) يشغّل التطبيق الحقيقي بلا أي بديل وهمي: sqflite الحقيقي، والملفات الحقيقية، والقاعدة المشحونة تُثبَّت عند أول تشغيل وتُفتح للقراءة فقط. يجري على محاكٍ Android 11 (x86_64) في GitHub Actions، **بعد إطفاء Wi-Fi وبيانات الجوال** (`adb shell svc wifi disable` و`svc data disable`). بعدها لم ينجح ping إلى 8.8.8.8 من المحاكي (`OFFLINE_CONFIRMED`).
+
+ما يفعله الاختبار كقارئ:
+
+1. يفتح التطبيق لأول مرة وينتظر قائمة السور: **1054 ms**، شاملة تثبيت القاعدة (11 MB).
+2. يفتح البقرة ويصل إلى الآية 286 على الشاشة.
+3. يبحث عن «الرحمن الرحيم» دون تشكيل، فيظهر «عدد النتائج: 6».
+4. يفتح اختيار الرواية: حفص فقط، ولا ورش.
+5. يفتح المصحف على الصفحة 1، ويسحب بالإصبع يمينًا فتظهر الصفحة 2.
+
+النتيجة: `+1: All tests passed!` في [run 46933066460](https://github.com/AHMEDELSHEWI/wahy-quran/actions/runs/46933066460).
+
+**فشل أول قبل ذلك، وسببه:** في [run 46930951728](https://github.com/AHMEDELSHEWI/wahy-quran/actions/runs/46930951728) ثُبّت التطبيق على المحاكي، ثم انتظر مشغّل الاختبار 12 دقيقة ولم يصل إلى التطبيق. كان في المشروع ملف `AndroidManifest.xml` الرئيسي وحده، دون ملفَّي debug وprofile اللذين في قالب Flutter. فلم تحمل نسخة التطوير إذن `INTERNET`، وهو إذن يشترطه Android لأي socket ولو محليًا، وعبره تتصل أداة Flutter بالتطبيق. أُضيف الملفان للتطوير فقط، وبقيت النسخة النهائية بلا إذن إنترنت، والـ CI يتحقق من ذلك في كل تشغيل.
