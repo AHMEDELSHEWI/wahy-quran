@@ -66,6 +66,9 @@ flutter build ios --release      # iOS (على Mac فقط)
 ```
 wahy_quran/
 ├── assets/db/quran.db          # قاعدة بيانات القرآن الجاهزة (offline)
+├── assets/mushaf_pages/        # صور صفحات المصحف 1.jpg … 604.jpg (اسم الملف = رقم الصفحة)
+├── docs/mushaf-pages/          # عنوان لكل صورة: السور والآيات والجزء (README.md + index.json)
+├── tool/verify_mushaf_pages.py # يتحقق من العناوين مقابل الصور نفسها
 ├── lib/
 │   ├── main.dart                # نقطة الدخول + الثيم
 │   ├── db/quran_database.dart   # طبقة الوصول لقاعدة البيانات
