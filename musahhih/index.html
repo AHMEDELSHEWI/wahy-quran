@@ -124,13 +124,13 @@ footer a{color:var(--green)}
 <main>
 <section>
 <div class="nav">
-<button class="big" id="next" aria-label="الصفحة التالية">‹ التالية</button>
+<button class="big" id="prev" aria-label="الصفحة السابقة">› السابقة</button>
 <button class="where" id="where" aria-label="فهرس السور والأجزاء والصفحات">…</button>
-<button class="big" id="prev" aria-label="الصفحة السابقة">السابقة ›</button>
+<button class="big" id="next" aria-label="الصفحة التالية">التالية ‹</button>
 </div>
 <div class="views" id="views"><button data-v="img1405">صفحة المصحف</button><button data-v="imgtaj">المصحف الملوَّن بالتجويد</button><button data-v="text">نص مكتوب</button></div>
 <div class="page" id="page"><div class="status" id="load">جاري تحميل نص المصحف…</div></div>
-<div class="pnav"><button id="next2">‹ التالية</button><button id="prev2">السابقة ›</button></div>
+<div class="pnav"><button id="prev2">› السابقة</button><button id="next2">التالية ‹</button></div>
 <dialog class="idx" id="idx" aria-label="الفهرس"><div class="top"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">اذهب إلى…</b><button id="idxClose">إغلاق</button></div>
 <div class="tabs" role="tablist"><button role="tab" data-t="s" aria-selected="true">السور</button><button role="tab" data-t="j" aria-selected="false">الأجزاء</button><button role="tab" data-t="p" aria-selected="false">رقم الصفحة</button></div></div>
 <div class="body" id="idxBody"></div></dialog>
@@ -167,7 +167,7 @@ footer a{color:var(--green)}
 <p>النص: الرسم العثماني من مكتبة quran-transcript (رخصة MIT، مأخوذ من Tanzil). صور الصفحات: QuranHub/quran-pages-images (ملكية عامة) والمصحف المجوَّد الموجود في هذا المستودع. أسطر الصفحات ومواضع الكلمات: من بيانات مشروع quran-madina-html لطارق الديب (رخصة الوقف العامة 2.0)، ثم حدّدنا مكان كل كلمة على الصورة آليًا. الخط: Amiri Quran (رخصة SIL OFL). المحرك: HisnLabs Tajweed-v2 (رخصة Apache-2.0). الأبيات: من المكتبة الشاملة بعد التحقق الآلي.</p>
 <p>هذه أداة للتعلم الذاتي وليست بديلًا عن الشيخ المُجاز. قد تخطئ في 4 إلى 9 من كل 100 كلمة صحيحة.</p>
 </footer>
-<script src="engine.js?v=8"></script>
+<script src="engine.js?v=9"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -461,10 +461,29 @@ async function loadModel(buf, from, kind){
     step(true,'تشغيل المحرك');
   }catch(e){ session=null; step(false,'تشغيل المحرك',String(e.message||e).slice(0,200)); $('modelState').insertAdjacentHTML('beforeend','<div class="small">إن ظهر هذا الخطأ مع model-int8، جرّب <a href="https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-fp32.onnx">model-fp32.onnx (83 ميجا)</a>.</div>'); upd(); return; }
   try{
-    const lm=new Engine.LiveMel(); lm.push(new Float32Array(16000)); const dec=await withTimeout(infer(lm),60000,'التجربة');
+    const inp=Engine.prepareInput(new Float32Array(16000)); await withTimeout(runModel(inp.data,inp.T),60000,'التجربة');
     step(true,'تجربة سماع قصيرة نجحت — المحرك جاهز');
+    startWorker(buf).then(ok=>{ if(ok){ step(true,'السماع يعمل في الخلفية، فلا تتوقف الشاشة ولا الميكروفون', workerMs?'(ثانيتان من الصوت في '+AR((workerMs/1000).toFixed(1))+' ثانية)':''); try{ session.release&&session.release(); }catch(e){} session=WORKER; } });
   }catch(e){ step(false,'تجربة سماع قصيرة',String(e.message||e).slice(0,200)); session=null; }
   upd();
+}
+// ---------- listening model in a background worker ----------
+const WORKER={worker:true}; let worker=null, wseq=0, workerMs=0; const wpend=new Map();
+function startWorker(buf){ return new Promise(res=>{
+  let w; try{ w=new Worker('infer-worker.js?v=1'); }catch(e){ return res(false); }
+  const to=setTimeout(()=>{ try{w.terminate()}catch(e){} res(false); },90000);
+  w.onerror=()=>{ clearTimeout(to); try{w.terminate()}catch(e){} res(false); };
+  w.onmessage=e=>{ const m=e.data;
+    if(m.t==='ok'){ clearTimeout(to); workerMs=m.ms2s||0; worker=w; w.onmessage=ev=>{ const x=ev.data, p=wpend.get(x.id); if(!p) return; wpend.delete(x.id); if(x.t==='out') p.res(x); else p.rej(new Error(x.msg)); }; res(true); }
+    else if(m.t==='err'){ clearTimeout(to); try{w.terminate()}catch(e){} res(false); } };
+  const ob=new URL('ort/',document.baseURI).href;
+  w.postMessage({t:'load',buf:buf.slice(0),ortUrl:window.ORT_CDN?window.ORT_CDN+'ort.wasm.min.js':ob+'ort.wasm.min.js?v=1311',paths:window.ORT_CDN||{mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'}});
+}); }
+async function runModel(data,T){
+  if(worker){ const id=++wseq; const m=await new Promise((res,rej)=>{ wpend.set(id,{res,rej}); worker.postMessage({t:'run',id,data,T},[data.buffer]); }); return {lp:m.data,T:m.dims[1],V:m.dims[2]}; }
+  const S=session; const names=S.inputNames, melN=names.find(n=>/mel/i.test(n))||names[0], rN=names.find(n=>n!==melN);
+  const feeds={}; feeds[melN]=new ort.Tensor('float32',data,[1,80,T]); if(rN) feeds[rN]=new ort.Tensor('int64',BigInt64Array.from([0n]),[1]);
+  const out=await S.run(feeds); const o=out[S.outputNames[0]]; return {lp:o.data,T:o.dims[1],V:o.dims[2]};
 }
 async function loadExact(buf){
   try{ exact=await withTimeout(ort.InferenceSession.create(new Uint8Array(buf),{executionProviders:['wasm']}),120000,'المحرك الأدق'); $('exactState').textContent='المحرك الأدق جاهز: يراجع كل آية بعد ما تخلّصها.'; return true; }
@@ -475,10 +494,11 @@ $('run').onclick=async ()=>{
   const a=sel; $('run').disabled=true; $('st').textContent='أستمع إلى قراءتك…';
   await new Promise(r=>setTimeout(r,30));
   try{
-    const inp=Engine.prepareInput(audio16);
-    const S=exact||session; const names=S.inputNames, melN=names.find(n=>/mel/i.test(n))||names[0], rN=names.find(n=>n!==melN);
-    const feeds={}; feeds[melN]=new ort.Tensor('float32',inp.data,[1,80,inp.T]); if(rN) feeds[rN]=new ort.Tensor('int64',BigInt64Array.from([0n]),[1]);
-    const out=await S.run(feeds); const o=out[S.outputNames[0]];
+    const inp=Engine.prepareInput(audio16); let o;
+    if(exact){ const S=exact, names=S.inputNames, melN=names.find(n=>/mel/i.test(n))||names[0], rN=names.find(n=>n!==melN);
+      const feeds={}; feeds[melN]=new ort.Tensor('float32',inp.data,[1,80,inp.T]); if(rN) feeds[rN]=new ort.Tensor('int64',BigInt64Array.from([0n]),[1]);
+      const out=await S.run(feeds); o=out[S.outputNames[0]]; }
+    else { const r=await runModel(inp.data,inp.T); o={data:r.lp,dims:[1,r.T,r.V]}; }
     const dec=Engine.ctcGreedy(o.data,o.dims[1],o.dims[2],D.vocab);
     if(dec.text.length<3){ $('st').textContent='لم أسمع قراءة واضحة. اقترب من الموبايل وقلّل الضوضاء ثم أعد التسجيل.'; }
     else { const errs=Engine.verify(a,Engine.explain(a,dec.text,dec.probs),o.data,o.dims[1],o.dims[2],D.vocab); show(a,errs,dec.text); $('st').textContent='تم.'; }
@@ -487,65 +507,66 @@ $('run').onclick=async ()=>{
 };
 
 // ---------- live ----------
-let live=null;
-function nextAyah(a){ const i=ayat.indexOf(a); return ayat[i+1]||null; }
+let live=null, LOC=null;
 function pageOf(a){ const g=ayat.indexOf(a)+1; let p=1; while(p<604&&D.pages[p+1]<=g) p++; return p; }
 async function startLive(){
   if(!session){ $('lst').textContent='المحرك غير جاهز. شوف مربع «محرّك السماع» فوق: نزّل الملف واختره.'; $('modelBox').scrollIntoView({behavior:'smooth'}); return; }
-  if(!sel){ sel=ayahsOfPage(page)[0]; render(); }
+  if(!LOC){ $('lst').textContent='أجهّز البحث في المصحف كله…'; await new Promise(r=>setTimeout(r,30)); LOC=new Engine.Locator(ayat); }
   let stream;
   try{ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true,channelCount:1}}); }
   catch(e){ $('lst').textContent='المتصفح لم يسمح بفتح الميكروفون. داخل صفحات Claude لا يعمل الميكروفون، فافتح النسخة المباشرة على رابطها، واسمح للمتصفح باستخدام الميكروفون.'; return; }
   const Ctx=window.AudioContext||window.webkitAudioContext; let ac;
   try{ ac=new Ctx({sampleRate:16000}); }catch(e){ ac=new Ctx(); }
-  const src=ac.createMediaStreamSource(stream), proc=ac.createScriptProcessor(4096,1,1), ratio=ac.sampleRate/16000;
-  live={stream,ac,proc,mel:new Engine.LiveMel(),ay:sel,busy:false,timer:0,quiet:0,lat:[]};
+  const src=ac.createMediaStreamSource(stream), proc=ac.createScriptProcessor(2048,1,1), ratio=ac.sampleRate/16000;
+  const prior=ayat.indexOf(sel||ayahsOfPage(page)[0]);
+  const tr=new Engine.Tracker({ayat,vocab:D.vocab,run:runModel,locator:LOC,prior});
+  live={stream,ac,proc,tr,busy:false,timer:0,stopping:false,lags:[]};
   clearMarks(false);
   proc.onaudioprocess=ev=>{
     const x=ev.inputBuffer.getChannelData(0); let y=x;
     if(ratio!==1){ const n=Math.floor(x.length/ratio); y=new Float32Array(n); for(let i=0;i<n;i++) y[i]=x[Math.floor(i*ratio)]; }
+    else y=new Float32Array(x);
     let pk=0; for(const v of y) pk=Math.max(pk,Math.abs(v)); $('lvl').style.width=Math.min(100,pk*250)+'%';
-    if(live) live.mel.push(y);
+    if(live) live.tr.push(y);
   };
   src.connect(proc); proc.connect(ac.destination);
   $('mic').textContent='إيقاف'; $('mic').classList.add('on'); $('fab').textContent='إيقاف'; $('fab').classList.add('on');
-  $('lst').textContent='أستمع… ابدأ بالآية '+AR(sel.a)+' من سورة '+D.names[sel.s-1]+'.';
-  live.timer=setTimeout(tick,400);
+  $('lst').textContent='اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.'; $('lat').textContent='';
+  live.timer=setTimeout(loop,300);
 }
-async function infer(mel,S){
-  S=S||session; const inp=mel.input(); const names=S.inputNames, melN=names.find(n=>/mel/i.test(n))||names[0], rN=names.find(n=>n!==melN);
-  const feeds={}; feeds[melN]=new ort.Tensor('float32',inp.data,[1,80,inp.T]); if(rN) feeds[rN]=new ort.Tensor('int64',BigInt64Array.from([0n]),[1]);
-  const out=await S.run(feeds); const o=out[S.outputNames[0]];
-  const dec=Engine.ctcGreedy(o.data,o.dims[1],o.dims[2],D.vocab); dec.net={lp:o.data,T:o.dims[1],V:o.dims[2],vocab:D.vocab}; return dec;
+function handleStep(r){
+  if(!r) return; const tr=live?live.tr:null;
+  for(const e of r.events){
+    const a=e.ai!=null?ayat[e.ai]:null, k=a?a.s+':'+a.a:'';
+    if(e.t==='maybe') $('lst').textContent='أظن أني وجدت موضعك… استمر في القراءة.';
+    else if(e.t==='located'){ sel=a; if(pageOf(a)!==page) go(pageOf(a)); $('lst').textContent='وجدتك: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a)+'. تابِع القراءة وأنا أتابعك كلمة كلمة.'; }
+    else if(e.t==='lost') $('lst').textContent='انتقلتَ إلى موضع آخر… أبحث عنه الآن.';
+    else if(e.t==='commit'&&tr) lastErrs[k]=(tr.errs[k]||[]).slice();
+    else if(e.t==='ayah'){ delete doneUpto[k]; show(a,e.errs.slice(),null,true); }
+  }
+  if(tr&&r.mode==='track'&&tr.ai>=0&&tr.ai<ayat.length){
+    const a=ayat[tr.ai], k=a.s+':'+a.a;
+    if(sel!==a){ sel=a; if(pageOf(a)!==page) go(pageOf(a)); $('lst').textContent='تابِع: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a)+'.'; }
+    if(r.upto!=null) doneUpto[k]=r.upto||doneUpto[k]||0;
+  }
+  if(r.lag!=null&&live){ live.lags.push(r.lag+0.5); if(live.lags.length>8) live.lags.shift();
+    const avg=live.lags.reduce((x,y)=>x+y,0)/live.lags.length;
+    $('lat').textContent='الكلمة تُصحَّح بعد حوالي '+AR(avg.toFixed(1))+' ثانية من نطقها. الكلمة التي تقرؤها الآن لا تُحكم حتى تكملها.'+(r.slow?' جهازك أبطأ من سرعة قراءتك الآن، فسيتأخر التصحيح قليلًا لكنه لن يضيع؛ لو أمكن اقرأ بتمهّل أو أغلق التطبيقات الأخرى.':''); }
+  render();
 }
-async function tick(){
-  if(!live) return;
-  if(live.busy||live.mel.seconds<0.6){ live.timer=setTimeout(tick,200); return; }
-  live.busy=true; const t0=performance.now();
-  try{
-    const a=live.ay, dec=await infer(live.mel);
-    const ms=performance.now()-t0; live.lat.push(ms); if(live.lat.length>20) live.lat.shift();
-    const avg=live.lat.reduce((x,y)=>x+y,0)/live.lat.length; $('lat').textContent='سرعة الاستجابة: الكلمة تُحكم بعد حوالي '+AR((avg/1000+0.3).toFixed(1))+' ثانية من نهايتها.';
-    const r=Engine.explainLive(a,dec.text,dec.probs,false,dec.net);
-    lastErrs[a.s+':'+a.a]=r.errs; doneUpto[a.s+':'+a.a]=r.upto; render();
-    const silent=live.mel.rms(0.7)<0.012;
-    if((r.k>=r.total&&silent)||live.mel.seconds>28) await finishAyah(dec);
-  }catch(e){ $('lst').textContent='خطأ أثناء الاستماع: '+String(e.message||e).slice(0,120); }
-  if(live){ live.busy=false; live.timer=setTimeout(tick,120); }
-}
-async function finishAyah(dec){
-  const a=live.ay; if(exact||!dec) dec=await infer(live.mel,exact||session);
-  const r=Engine.explainLive(a,dec.text,dec.probs,true,dec.net);
-  delete doneUpto[a.s+':'+a.a]; show(a,r.errs,dec.text,true);
-  const n=nextAyah(a); if(!n){ stopLive(); return; }
-  live.ay=sel=n; live.mel=new Engine.LiveMel();
-  if(pageOf(n)!==page) go(pageOf(n)); else render();
-  $('lst').textContent='تابِع: الآية '+AR(n.a)+' من سورة '+D.names[n.s-1]+'.';
+async function loop(){
+  if(!live||live.busy) return; live.busy=true; let r=null;
+  try{ r=await live.tr.step(false); handleStep(r); }
+  catch(e){ $('lst').textContent='خطأ أثناء الاستماع: '+String(e.message||e).slice(0,120); }
+  if(live){ live.busy=false; if(!live.stopping) live.timer=setTimeout(loop, r&&r.ms!=null?20:150); }
 }
 async function stopLive(){
-  if(!live) return; const L=live; clearTimeout(L.timer);
+  if(!live) return; const L=live; L.stopping=true; clearTimeout(L.timer);
   try{ L.proc.disconnect(); L.stream.getTracks().forEach(t=>t.stop()); L.ac.close(); }catch(e){}
-  if(L.mel.seconds>1&&session){ live.busy=true; try{ const dec=await infer(L.mel,exact||session); const r=Engine.explainLive(L.ay,dec.text,dec.probs,true,dec.net); delete doneUpto[L.ay.s+':'+L.ay.a]; if(r.k) show(L.ay,r.errs,dec.text,true); }catch(e){} }
+  $('mic').textContent='…'; $('lst').textContent='أُكمل تصحيح آخر ما قرأته…';
+  for(let i=0;i<100&&L.busy;i++) await new Promise(r=>setTimeout(r,100));
+  try{ if(L.tr.mode==='track'){ L.busy=true; const r=await L.tr.step(true); handleStep(r);
+      const a=ayat[L.tr.ai]; if(a){ const k=a.s+':'+a.a; if(L.tr.c>0&&doneUpto[k]){ delete doneUpto[k]; show(a,(L.tr.errs[k]||[]).slice(),null,true); } } } }catch(e){}
   live=null; $('mic').textContent='ابدأ التسميع'; $('mic').classList.remove('on'); $('fab').textContent='ابدأ'; $('fab').classList.remove('on'); $('lvl').style.width='0'; $('lst').textContent='توقّف التسميع.'; render();
 }
 function clearMarks(all){ lastErrs={}; doneUpto={}; if(all!==false) $('results').innerHTML=''; $('st').textContent=''; render(); }
