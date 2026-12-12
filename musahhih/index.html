@@ -89,6 +89,7 @@ footer a{color:var(--green)}
 <h2>محرّك السماع</h2>
 <div id="modelState" class="status" aria-live="polite">جاري تجهيز المحرك…</div>
 <div class="small">مرة واحدة فقط: <a href="https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx">نزّل ملف المحرك model-int8.onnx (23 ميجا)</a>، ثم اختره هنا، فيُحفظ في جهازك ولا تحتاجه مرة أخرى.</div>
+<div style="margin-top:8px"><label class="small" for="mkind">دقة المحرك:</label> <select id="mkind"><option value="fp32">الأدق (83 ميجا)</option><option value="int8">الأسرع (23 ميجا)</option></select></div>
 <div style="margin-top:8px"><label class="file">اختر ملف النموذج<input id="model" type="file" accept=".onnx,application/octet-stream"></label></div>
 </div>
 <div class="panel">
@@ -112,7 +113,7 @@ footer a{color:var(--green)}
 <p>النص: الرسم العثماني من مكتبة quran-transcript (رخصة MIT، مأخوذ من Tanzil). ترتيب الصفحات: quran-meta (رخصة MIT) على مصحف المدينة 604 صفحة، دون مطابقة الأسطر بعد. المحرك: HisnLabs Tajweed-v2 (رخصة Apache-2.0). الأبيات: من المكتبة الشاملة بعد التحقق الآلي.</p>
 <p>هذه أداة للتعلم الذاتي وليست بديلًا عن الشيخ المُجاز. قد تخطئ في 4 إلى 9 من كل 100 كلمة صحيحة.</p>
 </footer>
-<script src="engine.js?v=4"></script>
+<script src="engine.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -270,7 +271,8 @@ async function loadModel(buf, from){
   }catch(e){ step(false,'تجربة سماع قصيرة',String(e.message||e).slice(0,200)); session=null; }
   upd();
 }
-$('model').onchange=async ev=>{ const f=ev.target.files[0]; if(!f) return; const b=await f.arrayBuffer(); await loadModel(b,'(من الملف الذي اخترته)'); if(session) idbPut('model',b); };
+$('model').onchange=async ev=>{ const f=ev.target.files[0]; if(!f) return; const b=await f.arrayBuffer(); mkind=/fp32/i.test(f.name)?'fp32':'int8'; $('mkind').value=mkind; await loadModel(b,'(من الملف الذي اخترته)'); if(session) idbPut('model-'+mkind,b); };
+$('mkind').onchange=()=>{ mkind=$('mkind').value; try{localStorage.setItem('mus.model',mkind)}catch(e){} autoModel(); };
 $('run').onclick=async ()=>{
   const a=sel; $('run').disabled=true; $('st').textContent='أستمع إلى قراءتك…';
   await new Promise(r=>setTimeout(r,30));
@@ -281,7 +283,7 @@ $('run').onclick=async ()=>{
     const out=await session.run(feeds); const o=out[session.outputNames[0]];
     const dec=Engine.ctcGreedy(o.data,o.dims[1],o.dims[2],D.vocab);
     if(dec.text.length<3){ $('st').textContent='لم أسمع قراءة واضحة. اقترب من الموبايل وقلّل الضوضاء ثم أعد التسجيل.'; }
-    else { const errs=Engine.explain(a,dec.text,dec.probs); show(a,errs,dec.text); $('st').textContent='تم.'; }
+    else { const errs=Engine.verify(a,Engine.explain(a,dec.text,dec.probs),o.data,o.dims[1],o.dims[2],D.vocab); show(a,errs,dec.text); $('st').textContent='تم.'; }
   }catch(e){ $('st').textContent='حدث خطأ أثناء التصحيح: '+String(e.message||e).slice(0,140); }
   upd();
 };
@@ -315,13 +317,13 @@ async function infer(mel){
   const inp=mel.input(); const names=session.inputNames, melN=names.find(n=>/mel/i.test(n))||names[0], rN=names.find(n=>n!==melN);
   const feeds={}; feeds[melN]=new ort.Tensor('float32',inp.data,[1,80,inp.T]); if(rN) feeds[rN]=new ort.Tensor('int64',BigInt64Array.from([0n]),[1]);
   const out=await session.run(feeds); const o=out[session.outputNames[0]];
-  return Engine.ctcGreedy(o.data,o.dims[1],o.dims[2],D.vocab);
+  const dec=Engine.ctcGreedy(o.data,o.dims[1],o.dims[2],D.vocab); dec.net={lp:o.data,T:o.dims[1],V:o.dims[2],vocab:D.vocab}; return dec;
 }
 async function tick(){
   if(!live||live.busy||live.mel.seconds<0.6) return; live.busy=true;
   try{
     const a=live.ay, dec=await infer(live.mel);
-    const r=Engine.explainLive(a,dec.text,dec.probs,false);
+    const r=Engine.explainLive(a,dec.text,dec.probs,false,dec.net);
     lastErrs[a.s+':'+a.a]=r.errs; doneUpto[a.s+':'+a.a]=r.upto; render();
     const silent=live.mel.rms(0.7)<0.012;
     if((r.k>=r.total&&silent)||live.mel.seconds>28) await finishAyah(dec);
@@ -330,7 +332,7 @@ async function tick(){
 }
 async function finishAyah(dec){
   const a=live.ay; dec=dec||await infer(live.mel);
-  const r=Engine.explainLive(a,dec.text,dec.probs,true);
+  const r=Engine.explainLive(a,dec.text,dec.probs,true,dec.net);
   delete doneUpto[a.s+':'+a.a]; show(a,r.errs,dec.text,true);
   const n=nextAyah(a); if(!n){ stopLive(); return; }
   live.ay=sel=n; live.mel=new Engine.LiveMel();
@@ -340,11 +342,12 @@ async function finishAyah(dec){
 async function stopLive(){
   if(!live) return; const L=live; clearInterval(L.timer);
   try{ L.proc.disconnect(); L.stream.getTracks().forEach(t=>t.stop()); L.ac.close(); }catch(e){}
-  if(L.mel.seconds>1&&session){ live.busy=true; try{ const dec=await infer(L.mel); const r=Engine.explainLive(L.ay,dec.text,dec.probs,true); delete doneUpto[L.ay.s+':'+L.ay.a]; if(r.k) show(L.ay,r.errs,dec.text,true); }catch(e){} }
+  if(L.mel.seconds>1&&session){ live.busy=true; try{ const dec=await infer(L.mel); const r=Engine.explainLive(L.ay,dec.text,dec.probs,true,dec.net); delete doneUpto[L.ay.s+':'+L.ay.a]; if(r.k) show(L.ay,r.errs,dec.text,true); }catch(e){} }
   live=null; $('mic').textContent='ابدأ التسميع'; $('mic').classList.remove('on'); $('lvl').style.width='0'; $('lst').textContent='توقّف التسميع.'; render();
 }
 $('mic').onclick=()=>live?stopLive():startLive();
 // ---------- start ----------
+let mkind='fp32'; try{ mkind=localStorage.getItem('mus.model')||'fp32'; }catch(e){}
 (async()=>{
   try{
     const r=await fetch('data/hafs.json'); const total=+r.headers.get('content-length')||0; const rd=r.body.getReader(); const parts=[]; let got=0;
@@ -355,17 +358,21 @@ $('mic').onclick=()=>live?stopLive():startLive();
     $('sura').innerHTML='<option value="">السورة…</option>'+D.names.map((n,i)=>'<option value="'+(i+1)+'">'+AR(i+1)+'. '+esc(n)+'</option>').join('');
     let p=1; try{ p=+localStorage.getItem('mus.page')||1 }catch(e){} go(p);
   }catch(e){ $('load').textContent='تعذّر تحميل نص المصحف. أعد فتح الصفحة.'; }
-  const m=await idbGet('model'); if(m) return loadModel(m,'(محفوظ في جهازك)');
+  await autoModel();
+})();
+async function autoModel(){
+  $('mkind').value=mkind; session=null; upd();
+  const m=await idbGet('model-'+mkind) || (mkind==='int8'? await idbGet('model') : null); if(m) return loadModel(m,'(محفوظ في جهازك)');
   try{
-    $('modelState').textContent='جاري تنزيل المحرك (23 ميجا) مرة واحدة…';
-    const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),12000);
-    const r=await fetch('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx',{signal:ctl.signal}); clearTimeout(to); if(!r.ok) throw 0;
-    const tot=+r.headers.get('content-length')||23e6, rd=r.body.getReader(), parts=[]; let got=0;
+    $('modelState').textContent='جاري تنزيل المحرك مرة واحدة…';
+    const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),15000);
+    const r=await fetch('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-'+mkind+'.onnx',{signal:ctl.signal}); clearTimeout(to); if(!r.ok) throw 0;
+    const tot=+r.headers.get('content-length')||(mkind==='int8'?23e6:83e6), rd=r.body.getReader(), parts=[]; let got=0;
     for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; $('modelState').textContent='جاري تنزيل المحرك… '+AR(Math.min(100,Math.round(got/tot*100)))+'٪'; }
     const b=new Uint8Array(got); let o=0; for(const p of parts){ b.set(p,o); o+=p.length; }
-    await loadModel(b.buffer,'(نُزِّل وحُفظ في جهازك)'); if(session) idbPut('model',b.buffer);
+    await loadModel(b.buffer,'(نُزِّل وحُفظ في جهازك)'); if(session) idbPut('model-'+mkind,b.buffer);
   }catch(e){ $('modelState').innerHTML='<b style="color:#c8102e">هذه الصفحة لا تستطيع تنزيل المحرك وحدها.</b> نزّل الملف من الرابط تحت، ثم اضغط «اختر ملف النموذج» واختره من التنزيلات.'; $('modelBox').style.borderColor='#c8102e'; steps.length=0; const ok=await checkRuntime(); $('modelState').insertAdjacentHTML('afterbegin','<div><b style="color:#c8102e">هذه الصفحة لا تستطيع تنزيل المحرك وحدها.</b> نزّل الملف من الرابط تحت، ثم اضغط «اختر ملف النموذج».</div>'); }
-})();
+}
 }
 </script>
 </body>

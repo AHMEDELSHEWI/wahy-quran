@@ -142,7 +142,7 @@
             const al2 = ALLOWED[t] || [gl];
             if (!al2.includes(v)) { const d = Math.min(...al2.map(a => Math.abs(a - v))); errs.push({ uth, kind: 'madd', exp: r, got: p, rules: [[t, gl]], expLen: al2, predLen: v, sev: d >= 2 ? 'red' : 'yellow', conf }); }
           } else if (v !== gl) {
-            errs.push({ uth, kind: k === 'ghunnah' ? 'ghunnah' : 'shadda', exp: r, got: p, rules: [[t, gl]], expLen: [gl], predLen: v, sev: (k === 'ghunnah' && v > gl / 2 && v < gl) ? 'yellow' : (v > gl ? 'yellow' : 'red'), conf });
+            errs.push({ uth, kind: k === 'ghunnah' ? 'ghunnah' : 'shadda', exp: r, got: p, rules: [[t, gl]], expLen: [gl], predLen: v, sev: (k === 'ghunnah' ? (v <= 0.5 ? 'red' : 'yellow') : (v > gl ? 'yellow' : 'red')), conf });
           }
         }
         if (hErr) errs.push({ uth, kind: 'haraka', exp: r, got: p, expH: tashkeelName(rl), gotH: tashkeelName(pl), conf });
@@ -213,20 +213,93 @@
     return { s: ay.s, a: ay.a, u: ay.u, p: ay.p.slice(0, L), m: ay.m.slice(0, L), r: ay.r.slice(0, k) };
   }
   // live explanation: judge only what has been read, and hold back the last groups (still being spoken)
-  function explainLive(ay, predText, probs, final) {
+  function explainLive(ay, predText, probs, final, net) {
     const ref = chunk(ay.p), pred = chunk(predText);
     if (!pred.length) return { errs: [], k: 0, total: ref.length, upto: 0 };
     const { k } = cutPoint(ref.map(x => x[0]), pred.map(x => x[0]));
     if (!k) return { errs: [], k: 0, total: ref.length, upto: 0 };
     const part = sliceAyah(ay, k);
     let errs = explain(part, predText, probs);
+    if (net) errs = verify(part, errs, net.lp, net.T, net.V, net.vocab);
     let upto = part.m.length ? part.m[part.m.length - 1] + 1 : 0;
     if (!final) {
-      const hold = sliceAyah(ay, Math.max(0, k - 2)); const lim = hold.m.length ? hold.m[hold.m.length - 1] + 1 : 0;
+      const hold = sliceAyah(ay, Math.max(0, k - 2)); let lim = hold.m.length ? hold.m[hold.m.length - 1] + 1 : 0;
+      const sp = ay.u.lastIndexOf(' ', lim - 1); lim = sp < 0 ? 0 : sp;   // only words already finished
       errs = errs.filter(e => e.uth[1] <= lim && !(e.kind === 'insert' && e.uth[0] >= lim));
       upto = lim;
     }
     return { errs, k, total: ref.length, upto };
   }
-  root.Engine = { LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+
+  // ---------- second check: CTC forced alignment of the expected text ----------
+  // Aligns the expected phoneme string to the model's frame log-probs (Viterbi), then measures,
+  // for every expected symbol, how much of the non-blank probability went to it (0..1).
+  function forcedAlign(lp, T, V, ids) {
+    const L = ids.length, S = 2 * L + 1, NEG = -1e30;
+    const lab = s => (s & 1) ? ids[s >> 1] : 0;
+    let prev = new Float64Array(S).fill(NEG), cur = new Float64Array(S);
+    const bp = new Int8Array(T * S);
+    prev[0] = lp[0]; if (S > 1) prev[1] = lp[lab(1)];
+    for (let t = 1; t < T; t++) {
+      const o = t * V;
+      for (let s = 0; s < S; s++) {
+        let best = prev[s], b = 0;
+        if (s > 0 && prev[s - 1] > best) { best = prev[s - 1]; b = 1; }
+        if (s > 1 && (s & 1) && lab(s) !== lab(s - 2) && prev[s - 2] > best) { best = prev[s - 2]; b = 2; }
+        cur[s] = best + lp[o + lab(s)]; bp[t * S + s] = b;
+      }
+      [prev, cur] = [cur, prev];
+    }
+    let s = S > 1 && prev[S - 2] > prev[S - 1] ? S - 2 : S - 1;
+    const path = new Int32Array(T);
+    for (let t = T - 1; t >= 0; t--) { path[t] = s; if (t) s -= bp[t * S + s]; }
+    const first = new Int32Array(L).fill(-1), last = new Int32Array(L).fill(-1), conf = new Float32Array(L);
+    const sum = new Float64Array(L), cnt = new Int32Array(L);
+    for (let t = 0; t < T; t++) {
+      const st = path[t]; if (!(st & 1)) continue; const k = st >> 1, o = t * V;
+      if (first[k] < 0) first[k] = t; last[k] = t;
+      const pb = Math.exp(lp[o]), pr = Math.exp(lp[o + ids[k]]);
+      sum[k] += pr / Math.max(1e-6, 1 - pb); cnt[k]++;
+    }
+    for (let k = 0; k < L; k++) conf[k] = cnt[k] ? sum[k] / cnt[k] : 0;
+    return { first, last, conf };
+  }
+  // keep an error only if the expected sound is really unlikely where it should be
+  function verify(ay, errs, lp, T, V, vocab) {
+    const ids = [...ay.p].map(c => vocab.indexOf(c) + 1);
+    if (ids.some(x => x < 1) || !T) return errs;
+    const A = forcedAlign(lp, T, V, ids), map = ay.m, groups = chunk(ay.p);
+    // onset of each group (frames) to estimate durations at the reciter's own pace
+    const gStart = []; { let i = 0; for (const g of groups) { gStart.push(i); i += g.length; } gStart.push(i); }
+    const onset = k => { for (let i = gStart[k]; i < gStart[k + 1]; i++) if (A.first[i] >= 0) return A.first[i]; return -1; };
+    const dur = k => { const a = onset(k); let b = -1; for (let j = k + 1; j < groups.length && b < 0; j++) b = onset(j); if (b < 0) b = T; return a < 0 ? 0 : b - a; };
+    // pace: frames per haraka, from natural madd groups (2 harakat) and short vowels in this ayah
+    const per = [];
+    groups.forEach((g, k) => { const r = (ay.r[k] || []).find(x => x[0] === 1); if (r) per.push(dur(k) / 2); });
+    if (per.length < 2) groups.forEach((g, k) => { if (k < groups.length - 1 && 'َُِ'.includes(g[g.length - 1]) && g.length === 2) per.push(dur(k)); });
+    per.sort((a, b) => a - b); const pace = per.length ? per[per.length >> 1] : 0;
+    const out = [];
+    for (const e of errs) {
+      if (e.kind === 'insert' && (e.uth[0] <= 0 || e.uth[0] >= ay.u.length - 1)) continue; // isti'adha, basmala or the next ayah
+      if (e.kind === 'insert') { if (e.conf >= 0.7) out.push(e); else if (e.conf >= 0.45) out.push({ ...e, sev: 'yellow' }); continue; }
+      const idx = []; for (let i = 0; i < map.length; i++) if (map[i] >= e.uth[0] && map[i] < e.uth[1]) idx.push(i);
+      if (!idx.length) { out.push(e); continue; }
+      const c = Math.min(...idx.map(i => A.conf[i]));
+      e.check = Math.round(c * 100) / 100;
+      if (e.kind === 'madd' && pace > 0) {
+        const k = groups.findIndex((g, j) => gStart[j] <= idx[0] && idx[0] < gStart[j + 1]);
+        const est = dur(k) / pace; e.timed = Math.round(est * 10) / 10;
+        const allowed = e.expLen || [];
+        const near = allowed.length ? Math.min(...allowed.map(a => Math.abs(a - est))) : 9;
+        if (near <= 0.75) continue;                 // timing says the madd was fine
+        if (near <= 1.5) { out.push({ ...e, sev: 'yellow' }); continue; }
+        out.push(e); continue;
+      }
+      if (c >= 0.3) continue;                      // expected sound is well supported: not an error
+      if (c >= 0.1) { out.push({ ...e, sev: 'yellow' }); continue; }
+      out.push(e);
+    }
+    return out;
+  }
+  root.Engine = { forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
