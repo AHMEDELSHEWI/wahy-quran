@@ -48,7 +48,7 @@ input[type=number]{width:96px}
 .ln.bs{justify-content:center}
 .ln .num{font-size:.62em;margin:0 .1em}
 .pnum{text-align:center;margin-top:6px}.pnum span{display:inline-block;min-width:2.6em;padding:0 .5em;border:2px double #b8892b;border-radius:14px;font-size:15px;color:#6b4e12;background:#fff}
-.mp.go-l{animation:inL .22s ease-out}.mp.go-r{animation:inR .22s ease-out}
+.mp.go-l,.imgwrap.go-l{animation:inL .22s ease-out}.mp.go-r,.imgwrap.go-r{animation:inR .22s ease-out}
 @keyframes inL{from{transform:translateX(-30px);opacity:.3}to{transform:none;opacity:1}}@keyframes inR{from{transform:translateX(30px);opacity:.3}to{transform:none;opacity:1}}
 .nav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-bottom:8px}
 .nav .big{min-height:54px;font-size:19px;font-weight:700;padding:4px 16px;border-radius:12px;background:var(--pale);border-color:#b9dcc9;color:var(--green)}
@@ -76,7 +76,12 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .e-ins{box-shadow:inset 0 -3px 0 var(--red)}
 .e-done{color:#0b5a40}
 .views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.views button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
-.imgwrap{text-align:center;background:#fff}.imgwrap img{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+.imgwrap{text-align:center;background:#fff;touch-action:pan-y}.pic{position:relative;max-width:640px;margin:0 auto;user-select:none;-webkit-user-select:none}.pic img{width:100%;height:auto;display:block;-webkit-user-drag:none}
+.page.pg-img{padding:6px;background:#fff}
+.ov{position:absolute;inset:0;pointer-events:none}.ov i{position:absolute;border-radius:4px}
+.ov .mr{background:rgba(200,16,46,.28);box-shadow:inset 0 -3px 0 #c8102e}.ov .my{background:rgba(255,184,0,.32);box-shadow:inset 0 -3px 0 #d88a00}
+.ov .md{background:rgba(46,158,74,.13)}.ov .ms{background:rgba(15,107,79,.10);box-shadow:inset 0 0 0 1px rgba(15,107,79,.35)}
+.ov .mh{background:#fffdf7;border-radius:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{min-width:46px;border-radius:22px;padding:2px 12px;font-size:17px}
 .chip.sel{box-shadow:0 0 0 3px #9fd0b5}.chip.red{background:#fde7ea;border-color:var(--red);color:var(--red)}.chip.yellow{background:#fff1cc;border-color:var(--amber)}.chip.done{background:var(--pale)}
 .ayabox{border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin-top:6px}
@@ -123,7 +128,7 @@ footer a{color:var(--green)}
 <button class="where" id="where" aria-label="فهرس السور والأجزاء والصفحات">…</button>
 <button class="big" id="prev" aria-label="الصفحة السابقة">السابقة ›</button>
 </div>
-<div class="views" id="views"><button data-v="img1405">مصحف المدينة ١٤٠٥هـ</button><button data-v="imgtaj">المصحف المجوَّد</button><button data-v="text">المصحف الملوَّن للتصحيح</button></div>
+<div class="views" id="views"><button data-v="img1405">صفحة المصحف</button><button data-v="imgtaj">المصحف الملوَّن بالتجويد</button><button data-v="text">نص مكتوب</button></div>
 <div class="page" id="page"><div class="status" id="load">جاري تحميل نص المصحف…</div></div>
 <div class="pnav"><button id="next2">‹ التالية</button><button id="prev2">السابقة ›</button></div>
 <dialog class="idx" id="idx" aria-label="الفهرس"><div class="top"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">اذهب إلى…</b><button id="idxClose">إغلاق</button></div>
@@ -159,7 +164,7 @@ footer a{color:var(--green)}
 </section>
 </main>
 <footer>
-<p>النص: الرسم العثماني من مكتبة quran-transcript (رخصة MIT، مأخوذ من Tanzil). ترتيب الصفحات والأسطر الخمسة عشر: مصحف المدينة طبعة ١٤٠٥هـ من مشروع quran-madina-html لطارق الديب (رخصة الوقف العامة 2.0). الخط: Amiri Quran (رخصة SIL OFL). المحرك: HisnLabs Tajweed-v2 (رخصة Apache-2.0). الأبيات: من المكتبة الشاملة بعد التحقق الآلي.</p>
+<p>النص: الرسم العثماني من مكتبة quran-transcript (رخصة MIT، مأخوذ من Tanzil). صور الصفحات: QuranHub/quran-pages-images (ملكية عامة) والمصحف المجوَّد الموجود في هذا المستودع. أسطر الصفحات ومواضع الكلمات: من بيانات مشروع quran-madina-html لطارق الديب (رخصة الوقف العامة 2.0)، ثم حدّدنا مكان كل كلمة على الصورة آليًا. الخط: Amiri Quran (رخصة SIL OFL). المحرك: HisnLabs Tajweed-v2 (رخصة Apache-2.0). الأبيات: من المكتبة الشاملة بعد التحقق الآلي.</p>
 <p>هذه أداة للتعلم الذاتي وليست بديلًا عن الشيخ المُجاز. قد تخطئ في 4 إلى 9 من كل 100 كلمة صحيحة.</p>
 </footer>
 <script src="engine.js?v=8"></script>
@@ -268,20 +273,61 @@ function ayaWords(a){ // one HTML string per word, in the order of the print
   for(let i=0;i<=a.u.length;i++){ if(i===a.u.length||a.u[i]===' '){ out.push(spans(a,cls,st,i)); st=i+1; } }
   return out;
 }
-let view='text'; try{ view=localStorage.getItem('mus.view2')||'text'; }catch(e){}
+let view='img1405'; try{ view=localStorage.getItem('mus.view3')||'img1405'; }catch(e){}
 let imagesOk=true, hidden=false;
-function setView(v){ view=v; try{localStorage.setItem('mus.view2',v)}catch(e){} render(); }
+function setView(v){ view=v; try{localStorage.setItem('mus.view3',v)}catch(e){} render(); }
 function chipClass(a){ const k=a.s+':'+a.a, e=lastErrs[k]||[]; let c=''; if(e.some(x=>x.sev==='red')) c='red'; else if(e.length) c='yellow'; else if(doneUpto[k]) c='done'; return 'chip '+c+(sel===a?' sel':''); }
+// ---------- real page pictures with marks drawn on the words ----------
+const IMGSET={img1405:{src:p=>'pages/'+p+'.png',boxes:'data/boxes-plain.json?v=1',lay:'data/layout1441.json?v=1'},
+              imgtaj:{src:p=>'../assets/mushaf_pages/'+p+'.jpg',boxes:'data/boxes-taj.json?v=1',lay:'data/layout1405.json?v=1'}};
+const SETDATA={};
+async function loadSet(v){ if(SETDATA[v]) return SETDATA[v]; const c=IMGSET[v];
+  const [b,l]=await Promise.all([fetch(c.boxes).then(r=>r.json()), c.lay.includes('1405')&&LAY?LAY:fetch(c.lay).then(r=>r.json())]);
+  return (SETDATA[v]={boxes:b,lay:l}); }
+function pageItems(v,p){ // every word and ayah-number on the picture, with its box
+  const S=SETDATA[v]; if(!S) return null; const B=S.boxes[p], L=S.lay.pages[p-1]; if(!B||!L) return null; const out=[];
+  L.forEach((ln,i)=>{ const row=B[i]; if(!row||typeof ln[0]==='string') return; const [y0,y1,bx]=row; let q=0;
+    const put=(k,w)=>{ if(q*2+1<bx.length) out.push({k,w,x0:bx[q*2],x1:bx[q*2+1],y0,y1}); q++; };
+    if(row[3]){ const pv=L[i-1][L[i-1].length-1]; put(pv[0]+':'+pv[1],-1); }
+    ln.forEach((sg,j)=>{ const [su,an,f,t]=sg, k=su+':'+an, n=idx[k].u.split(' ').length;
+      for(let w=f;w<t;w++) put(k,w);
+      const carried = j===ln.length-1 && L[i+1] && B[i+1] && B[i+1][3];
+      if(t===n && !carried) put(k,-1); });
+  });
+  return out; }
+function wordOfChar(a,pos){ let n=0; for(let i=0;i<pos&&i<a.u.length;i++) if(a.u[i]===' ') n++; return n; }
+function marksFor(a){ // word index -> 'r' | 'y' | 'd'
+  const k=a.s+':'+a.a, m={}, errs=lastErrs[k]||[], dn=doneUpto[k]||0;
+  if(dn){ const wd=wordOfChar(a,dn); for(let w=0;w<wd;w++) m[w]='d'; }
+  else if(errs.length||lastErrs[k]) for(let w=0;w<=a.u.split(' ').length;w++) m[w]='d';
+  for(const e of errs){ const w0=wordOfChar(a,e.uth[0]), w1=wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1)); for(let w=w0;w<=w1;w++) m[w]=(e.sev==='red'||m[w]==='r')?'r':'y'; }
+  return m; }
+function overlayHTML(v,W,H){
+  const it=pageItems(v,page); if(!it) return ''; let h=''; const cache={};
+  for(const o of it){ const a=idx[o.k], m=cache[o.k]||(cache[o.k]=marksFor(a)), mk=o.w<0?'':m[o.w]||'';
+    let c=''; if(mk==='r') c='mr'; else if(mk==='y') c='my'; else if(mk==='d') c='md'; else if(sel===a) c='ms';
+    if(hidden && !mk && o.w>=0) c='mh';
+    if(!c) continue;
+    h+='<i class="'+c+'" style="left:'+(o.x0/W*100).toFixed(2)+'%;top:'+(o.y0/H*100).toFixed(2)+'%;width:'+((o.x1-o.x0)/W*100).toFixed(2)+'%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; }
+  return h; }
+function drawOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.naturalWidth) return; ov.innerHTML=overlayHTML(view,im.naturalWidth,im.naturalHeight); }
 function renderImage(list){
-  const src = view==='imgtaj' ? '../assets/mushaf_pages/'+page+'.jpg' : 'pages/'+page+'.png';
-  let h='<div class="imgwrap"><img id="pimg" alt="صفحة '+AR(page)+' من مصحف المدينة" src="'+src+'"></div>';
-  h+='<div class="chips" aria-label="آيات الصفحة">'+list.map(a=>'<button class="'+chipClass(a)+'" data-k="'+a.s+':'+a.a+'">'+(a.a===1?esc(D.names[a.s-1])+' ':'')+AR(a.a)+'</button>').join('')+'</div>';
+  const src=IMGSET[view].src(page), im=$('pimg');
+  if(!im || im.dataset.src!==src){
+    let h='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic"><img id="pimg" data-src="'+src+'" alt="صفحة '+AR(page)+' من مصحف المدينة" src="'+src+'"><div class="ov" id="pov"></div></div></div><div id="ayabox"></div>';
+    slide=''; $('page').className='page pg-img'; $('page').innerHTML=h;
+    const ni=$('pimg'); ni.onload=()=>drawOverlay(); ni.onerror=()=>{ imagesOk=false; view='text'; markViews(); render(); };
+    if(!SETDATA[view]) loadSet(view).then(drawOverlay).catch(()=>{});
+  }
+  drawOverlay(); markWhere();
   const show = sel && list.includes(sel) ? sel : null;
-  if(show) h+='<div class="ayabox q">'+ayaHTML(show)+'</div>';
-  else h+='<div class="small">اضغط على رقم الآية لاختيارها ورؤية تصحيحها حرفًا حرفًا.</div>';
-  $('page').className='page'+(hidden?' hide':''); $('page').innerHTML=h; markWhere();
-  const im=$('pimg'); if(im) im.onerror=()=>{ imagesOk=false; view='text'; markViews(); render(); };
+  $('ayabox').innerHTML = show ? '<div class="ayabox q">'+ayaHTML(show)+'</div>' : '<div class="small">اضغط على أي كلمة في الصفحة لاختيار آيتها.</div>';
 }
+function hitItem(ev){ const im=$('pimg'); if(!im||!im.naturalWidth) return null; const r=im.getBoundingClientRect();
+  const x=(ev.clientX-r.left)/r.width*im.naturalWidth, y=(ev.clientY-r.top)/r.height*im.naturalHeight;
+  const it=pageItems(view,page)||[]; let best=null, bd=1e9;
+  for(const o of it){ if(y<o.y0||y>o.y1) continue; const d = x<o.x0?o.x0-x : x>o.x1?x-o.x1 : 0; if(d<bd){ bd=d; best=o; } }
+  return bd<12?best:null; }
 function markViews(){ document.querySelectorAll('#views button').forEach(b=>{ b.setAttribute('aria-pressed', String(b.dataset.v===view)); if(!imagesOk && b.dataset.v!=='text') b.style.display='none'; }); }
 function render(){
   if(!D) return; markViews();
@@ -319,7 +365,7 @@ if(document.fonts) document.fonts.ready.then(()=>fit());
 function markWhere(){ const a=ayahsOfPage(page)[0]; $('where').innerHTML='صفحة '+AR(page)+' · '+esc(D.names[a.s-1])+'<br><span class="small">الجزء '+AR(juzOf(page))+' · اضغط للفهرس</span>'; }
 function go(p,how){ const n=Math.max(1,Math.min(604,p|0)); if(how==null&&n!==page) how=n>page?'go-l':'go-r'; slide=how||''; page=n; render(); try{localStorage.setItem('mus.page',page)}catch(e){} }
 $('views').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(b) setView(b.dataset.v); });
-$('page').addEventListener('click',ev=>{ if($('page').dataset.swiped) return; const s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s) return; sel=idx[s.dataset.k]; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); });
+$('page').addEventListener('click',ev=>{ if($('page').dataset.swiped) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o) s={dataset:{k:o.k}}; } if(!s) return; sel=idx[s.dataset.k]; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); });
 $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2').onclick=()=>go(page-1);
 // swipe like a real mushaf: drag to the right for the next page, to the left for the previous one
 (()=>{ let x0=null,y0=0,t0=0; const P=$('page');
@@ -507,7 +553,7 @@ $('reset').onclick=()=>{ if(live) stopLive(); clearMarks(true); $('results').inn
 $('mic').onclick=()=>live?stopLive():startLive();
 $('fab').onclick=()=>live?stopLive():startLive();
 $('goErr').onclick=()=>$('results').scrollIntoView({behavior:'smooth'});
-$('hideBtn').onclick=()=>{ hidden=!hidden; $('hideBtn').setAttribute('aria-pressed',String(hidden)); $('hideBtn').textContent=hidden?'إظهار النص':'إخفاء النص'; if(hidden&&view!=='text') view='text'; render(); };
+$('hideBtn').onclick=()=>{ hidden=!hidden; $('hideBtn').setAttribute('aria-pressed',String(hidden)); $('hideBtn').textContent=hidden?'إظهار النص':'إخفاء النص'; render(); };
 // ---------- start ----------
 (async()=>{
   try{
