@@ -249,9 +249,16 @@ function ayaCls(a){
   for(const e of errs){ if(e.uth[0]===e.uth[1]){ ins.add(Math.max(0,e.uth[0]-1)); continue; } for(let i=e.uth[0];i<e.uth[1]&&i<cls.length;i++) cls[i]= (cls[i].includes('e-red')||e.sev==='red')?'e-red':'e-yellow'; }
   return cls.map((c,i)=>(c+(ins.has(i)?' e-ins':'')).trim()||null);
 }
-function spans(a,cls,from,to){ let h='', cur=null, buf='';
+// The Tanzil text writes the print's open (staggered) tanween as tanween + a small meem sign, which this font draws as a visible meem.
+// Show them as the print does: open tanween for idgham/ikhfa, and haraka + small meem only for iqlab. Indexes stay the same.
+const TW={'\u064B\u06ED':['\u08F0',''],'\u064C\u06ED':['\u08F1',''],'\u064D\u06E2':['\u08F2',''],'\u064C\u06E2':['\u064F','\u06E2'],'\u064B\u06E2':['\u064E','\u06E2'],'\u064D\u06ED':['\u0650','\u06ED']};
+const dispCache={};
+function disp(a){ const k=a.s+':'+a.a; if(dispCache[k]) return dispCache[k]; const d=[...a.u];
+  for(let i=0;i<d.length-1;i++){ const r=TW[a.u[i]+a.u[i+1]]; if(r){ d[i]=r[0]; d[i+1]=r[1]; i++; } }
+  return (dispCache[k]=d); }
+function spans(a,cls,from,to){ const U=disp(a); let h='', cur=null, buf='';
   const flush=()=>{ if(buf) h+= cur? '<span class="'+cur+'">'+esc(buf)+'</span>' : esc(buf); buf=''; };
-  for(let i=from;i<to;i++){ const c=cls[i]; if(c!==cur){flush();cur=c;} buf+=a.u[i]; } flush(); return h; }
+  for(let i=from;i<to;i++){ if(!U[i]) continue; const c=cls[i]; if(c!==cur){flush();cur=c;} buf+=U[i]; } flush(); return h; }
 function ayaHTML(a){
   const cls=ayaCls(a);
   return '<span class="aya'+(sel===a?' sel':'')+'" data-k="'+a.s+':'+a.a+'">'+spans(a,cls,0,a.u.length)+' <span class="num">'+AR(a.a)+'</span></span> ';
@@ -285,7 +292,7 @@ function render(){
   lines.forEach((ln,i)=>{
     const st=wr&&wr[i]<0.97?' style="width:'+(wr[i]*100).toFixed(1)+'%"':'';
     if(ln[0]==='S'){ h+='<div class="ln sh"><span>سُورَةُ '+esc(D.names[ln[1]-1])+'</span></div>'; return; }
-    if(ln[0]==='B'){ h+='<div class="ln bs t"'+st+'><span class="w">'+esc(ayat[0].u)+'</span></div>'; return; }
+    if(ln[0]==='B'){ h+='<div class="ln bs t"'+st+'><span class="w">'+esc(disp(ayat[0]).join(''))+'</span></div>'; return; }
     h+='<div class="ln t'+(page<3?' c':'')+'"'+st+'>';
     for(const [su,an,f,t] of ln){ const a=idx[su+':'+an], k=su+':'+an, ws=cache[k]||(cache[k]=ayaWords(a)), sc=sel===a?' sel':'';
       for(let j=f;j<t;j++) h+='<span class="aya w'+sc+'" data-k="'+k+'">'+ws[j]+'</span>';
@@ -356,7 +363,7 @@ function show(a, errs, heard, append){
 function wordAt(a,pos){ // the uthmani word containing pos, wrong letters marked
   let s=a.u.lastIndexOf(' ',pos-1)+1, e=a.u.indexOf(' ',pos); if(e<0) e=a.u.length;
   const errs=lastErrs[a.s+':'+a.a]||[]; let h='';
-  for(let i=s;i<e;i++){ const er=errs.find(x=>i>=x.uth[0]&&i<x.uth[1]); const ch=esc(a.u[i]); h+= er? '<span class="'+(er.sev==='red'?'e-red':'e-yellow')+'">'+ch+'</span>' : ch; }
+  for(let i=s;i<e;i++){ const er=errs.find(x=>i>=x.uth[0]&&i<x.uth[1]); const ch=esc(disp(a)[i]); if(!ch) continue; h+= er? '<span class="'+(er.sev==='red'?'e-red':'e-yellow')+'">'+ch+'</span>' : ch; }
   return h;
 }
 // demo: make a realistic slip (shorten a madd, change a haraka) to show the output
