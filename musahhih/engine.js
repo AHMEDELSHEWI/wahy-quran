@@ -140,7 +140,8 @@
           const v = countRule(k, r, p);
           if (k === 'madd' || k === 'leen') {
             const al2 = ALLOWED[t] || [gl];
-            if (!al2.includes(v)) { const d = Math.min(...al2.map(a => Math.abs(a - v))); errs.push({ uth, kind: 'madd', exp: r, got: p, rules: [[t, gl]], expLen: al2, predLen: v, sev: d >= 2 ? 'red' : 'yellow', conf }); }
+            const atStop = (t === 6 || t === 7) && v >= al2[0] && v <= al2[al2.length - 1];   // a stop's madd may take any length from 2 to 6
+            if (!al2.includes(v) && !atStop) { const d = Math.min(...al2.map(a => Math.abs(a - v))); errs.push({ uth, kind: 'madd', exp: r, got: p, rules: [[t, gl]], expLen: al2, predLen: v, sev: d >= 2 ? 'red' : 'yellow', conf }); }
           } else if (v !== gl) {
             errs.push({ uth, kind: k === 'ghunnah' ? 'ghunnah' : 'shadda', exp: r, got: p, rules: [[t, gl]], expLen: [gl], predLen: v, sev: (k === 'ghunnah' ? (v <= 0.5 ? 'red' : 'yellow') : (v > gl ? 'yellow' : 'red')), conf });
           }
@@ -288,6 +289,7 @@
       e.check = Math.round(c * 100) / 100;
       if (e.kind === 'madd' && pace > 0) {
         const k = groups.findIndex((g, j) => gStart[j] <= idx[0] && idx[0] < gStart[j + 1]);
+        if (k === groups.length - 1 && (e.expLen || []).length > 1) continue;   // the madd at a stop may be 2, 4 or 6: its length is not judged by time
         const est = dur(k) / pace; e.timed = Math.round(est * 10) / 10;
         const allowed = e.expLen || [];
         const near = allowed.length ? Math.min(...allowed.map(a => Math.abs(a - est))) : 9;
@@ -377,12 +379,27 @@
       this.code = code; this.codes = codes; this.sym = Int32Array.from(sym); this.ai = Int32Array.from(ai); this.gi = Int32Array.from(gi);
       const idx = new Map(), s = this.sym;
       for (let p = 0; p + 4 <= s.length; p++) { const key = ((s[p] * 64 + s[p + 1]) * 64 + s[p + 2]) * 64 + s[p + 3]; let l = idx.get(key); if (!l) idx.set(key, l = []); l.push(p); }
-      this.idx = idx;
+      this.idx = idx; this.start = Uint8Array.from(ayat, a => a.a === 1 && a.s > 0 ? 1 : 0);
     }
     symbols(groups) { return groups.map(g => this.codes.get(g[0]) || 0); }
     // q: heard symbols; prior: global ayah index to prefer when several places fit equally
-    find(q, prior) {
-      if (q.length < 8) return null;
+    find(q, prior, opt) {
+      if (q.length < (opt && opt.startsOnly ? 6 : 8)) return null; const SP = this.special || new Set();
+      if (opt && opt.startsOnly) {   // after the isti'adha or basmala: the reciter starts a surah
+        const C = [];
+        for (let k = 0; k < this.start.length; k++) {
+          if (!this.start[k]) continue; const s0 = this.first[k], s1 = Math.min(this.sym.length, s0 + Math.ceil(q.length * 1.4) + 8);
+          const al = alignPrefix(this.sym.subarray(s0, s1), q, true, 0, true); const used = q.length - al.predStart - (al.tail || 0);
+          if (al.k < 4 || used < 5 || al.pairs[0] < 0 || al.pairs[1] < 0) continue; const norm = al.matches / Math.max(used, al.k);
+          C.push({ ai: k, g: 0, predStart: al.predStart, norm, score: al.score, ambiguous: false, start: true });
+        }
+        C.sort((x, y) => y.score - x.score); const best = C[0], sec = C[1];
+        if (best && best.norm >= 0.75) {
+          if (!sec || best.score - sec.score >= 3) return best;
+          if (q.length >= 20 && prior != null) { const tied = C.filter(c => best.score - c.score < 3).sort((x, y) => Math.abs(x.ai - prior) - Math.abs(y.ai - prior)); return tied[0]; }
+          return null;   // several surahs begin alike: wait for more words
+        }
+      }
       const votes = new Map();
       for (let j = 0; j + 4 <= q.length; j++) {
         const l = this.idx.get(((q[j] * 64 + q[j + 1]) * 64 + q[j + 2]) * 64 + q[j + 3]); if (!l || l.length > 4000) continue;
@@ -394,22 +411,27 @@
         const s0 = Math.max(0, b * 4 - 8), s1 = Math.min(this.sym.length, b * 4 + Math.ceil(q.length * 1.6) + 12);
         const al = alignPrefix(this.sym.subarray(s0, s1), q, true, 16);
         const startPos = s0 + al.refStart + (al.pairs.findIndex(x => x >= 0) >= 0 ? 0 : 0);
-        let firstRef = -1; for (let r = 0; r < al.k; r++) if (al.pairs[r] >= 0) { firstRef = r; break; }
+        // start where the heard words really begin: the first of two matching symbols in a row
+        let firstRef = -1; const sub = this.sym.subarray(s0, s1);
+        for (let r = 0; r + 1 < al.k; r++) { const p0 = al.pairs[r], p1 = al.pairs[r + 1]; if (p0 >= 0 && p1 === p0 + 1 && sub[r] === q[p0] && sub[r + 1] === q[p1]) { firstRef = r; al.predStart = p0; break; } }
         if (firstRef < 0) continue;
-        const pos = s0 + firstRef, used = q.length - al.predStart;
-        res.push({ pos, score: al.score, norm: al.score / Math.max(1, used), predStart: al.predStart, used });
+        let core = 0, miss = 0; for (let r = firstRef; r < al.k; r++) { const p = al.pairs[r]; if (p >= 0 && sub[r] === q[p]) core++; else miss++; }
+        const pos = s0 + firstRef, used = q.length - al.predStart, score = core - miss - Math.max(0, used - core - miss);
+        res.push({ pos, score, norm: score / Math.max(1, used), predStart: al.predStart, used });
       }
       if (!res.length) return null;
-      const near = p => prior == null ? 0 : -Math.abs(this.ai[p] - prior);
+      const near = p => prior == null || SP.has(this.ai[p]) ? 0 : -Math.abs(this.ai[p] - prior);
       res.sort((x, y) => (y.score - x.score) || (near(y.pos) - near(x.pos)));
       const best = res[0], others = res.filter(r => Math.abs(r.pos - best.pos) > 12);
       if (best.used < 10 || best.norm < 0.55) return null;
       const second = others.length ? others[0].score : -Infinity;
       const ambiguous = best.score - second < 3;
-      if (ambiguous && prior == null) return null;
+      if (ambiguous && prior == null && !SP.has(this.ai[best.pos])) return null;
       if (ambiguous) { // several places fit: take the one nearest the page the reciter is on, if it is close
         const tied = res.filter(r => best.score - r.score < 3).sort((x, y) => near(y.pos) - near(x.pos));
-        if (Math.abs(this.ai[tied[0].pos] - prior) > 40) return null;
+        const tp = tied.find(r => SP.has(this.ai[r.pos])) || tied[0];
+        if (prior != null && !SP.has(this.ai[tp.pos]) && Math.abs(this.ai[tp.pos] - prior) > 40) return null;
+        tied[0] = tp;
         return { ai: this.ai[tied[0].pos], g: this.gi[tied[0].pos], predStart: tied[0].predStart, norm: tied[0].norm, ambiguous: true };
       }
       return { ai: this.ai[best.pos], g: this.gi[best.pos], predStart: best.predStart, norm: best.norm, ambiguous: false };
@@ -425,11 +447,14 @@
     constructor(o) {
       this.ayat = o.ayat; this.vocab = o.vocab; this.run = o.run; this.loc = o.locator || null; this.prior = o.prior ?? null;
       this.stream = new Stream(); this.mode = 'search'; this.ai = -1; this.c = 0; this.cc = 0; this.f0 = 0; this.bad = 0;
-      this.errs = {}; this.stall = 0; this.margin = o.margin || 25; this.cache = new Map(); this.slow = 0;
+      this.errs = {}; this.stall = 0; this.margin = o.margin || 25;
+      this.isti = o.isti ?? -1; this.basm = o.basm ?? -1; this.basmFor = null; this.first = new Map();
+      this.ayat.forEach((a, i) => { if (a.a === 1 && a.s > 0) this.first.set(a.s, i); });
+      if (this.loc) this.loc.special = new Set([this.isti, this.basm].filter(x => x >= 0)); this.cache = new Map(); this.slow = 0;
       if (o.start != null) this.trackFrom(o.start, 0, 0);
     }
     push(x) { this.stream.push(x); }
-    trackFrom(ai, g, from) { this.mode = 'track'; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.bad = 0; this.prior = ai; }
+    trackFrom(ai, g, from) { this.mode = "track"; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.bad = 0; if (ai !== this.isti && ai !== this.basm) this.prior = ai; }
     info(ai) {
       let v = this.cache.get(ai); if (v) return v;
       const ay = this.ayat[ai], G = chunk(ay.p), st = [0]; G.forEach(g => st.push(st[st.length - 1] + g.length));
@@ -455,11 +480,14 @@
       out.heard = dec.text;
       if (this.mode === 'search') {
         if (!this.loc) return out;
-        const q = this.loc.symbols(PG), f = this.loc.find(q, this.prior);
+        const q = this.loc.symbols(PG), f = this.loc.find(q, this.prior, { startsOnly: this.expectStart });
         if (!f) { this.cand = null; if (PG.length > 40) this.f0 = absOf(gT0(PG.length - 20)); return out; }
         const gpos = this.loc.first[f.ai] + f.g;
-        if (!this.cand || Math.abs(this.cand - gpos) > 3) { this.cand = gpos; out.events.push({ t: 'maybe', ai: f.ai }); return out; }
+        if (!f.start && (this.cand == null || gpos - this.cand < -3 || gpos - this.cand > 60)) { this.cand = gpos; out.events.push({ t: 'maybe', ai: f.ai }); return out; }
         this.cand = null;
+        if (f.ai === 0 && this.basm >= 0 && this.prior != null && this.prior > 6) f.ai = this.basm;      // basmala of another surah
+        if (f.ai === this.basm && this.prior != null && this.prior <= 6) f.ai = 0;                       // al-Fatiha's first ayah
+        this.basmFor = null; this.expectStart = false;
         this.trackFrom(f.ai, f.g, Math.max(this.stream.base, absOf(gT0(f.predStart)) - 0.15 * SR));
         out.events.push({ t: 'located', ai: f.ai, g: f.g, ambiguous: f.ambiguous }); out.mode = 'track';
         return out;
@@ -467,11 +495,13 @@
       let I = this.info(this.ai); const total = I.G.length;
       const lim = Math.min(total, this.cc + PG.length * 2 + 8);
       const ref = I.G.slice(this.cc, lim).map(g => g[0]), pred = PG.map(g => g[0]);
-      const al = alignPrefix(ref, pred, true, 0, lim === total), k = this.cc + al.k, used = PG.length - al.predStart;
+      const al = alignPrefix(ref, pred, true, 0, lim === total), k = this.cc + al.k,
+        skipB = this.ai === this.basm && this.basmFor != null && this.c === 0 && PG.length >= 8 && al.k <= 2, used = PG.length - al.predStart - (al.tail || 0);
       const quality = used ? al.matches / Math.max(used, al.k - (this.c - this.cc)) : 1;
+      if (skipB) { out.events.push({ t: 'nobasmala' }); if (this.basmFor >= 0) { this.ai = this.basmFor; this.c = this.cc = 0; } else { this.mode = 'search'; this.expectStart = false; this.cand = null; this.f0 += 0.4 * SR; out.mode = 'search'; } this.basmFor = null; return out; }
       if (used >= 8 && quality < 0.35) { if (++this.bad >= 3) { this.mode = 'search'; this.f0 = Math.max(S.base, S.end - 6 * SR); out.events.push({ t: 'lost' }); out.mode = 'search'; } return out; }
       this.bad = 0;
-      if (PG.length >= 10 && k <= this.c + 1 && !final) { if (++this.stall >= 3) { this.stall = 0; this.mode = 'search'; this.f0 = Math.max(S.base, S.end - 6 * SR); out.events.push({ t: 'lost' }); out.mode = 'search'; return out; } }
+      if (PG.length >= 10 && k <= this.c + 1 && k < total && !final) { if (++this.stall >= 3) { this.stall = 0; this.mode = 'search'; this.f0 = Math.max(S.base, S.end - 6 * SR); out.events.push({ t: 'lost' }); out.mode = 'search'; return out; } }
       else this.stall = 0;
       // end frame of each matched reference group (deleted groups inherit the previous one)
       const endF = []; let last = -1;
@@ -491,7 +521,7 @@
       }
       if (ge > this.c) {
         const part = subAyah(I.ay, this.cc, k, I.G);
-        const pc = cs[al.predStart], text = dec.text.slice(0, 0) + [...dec.text].slice(pc).join(''), probs = dec.probs.slice(pc);
+        const pc = cs[al.predStart], pe = lastPred >= 0 ? cs[lastPred + 1] : cs[PG.length], text = [...dec.text].slice(pc, pe).join(''), probs = dec.probs.slice(pc, pe);
         let errs = explain(part, text, probs);
         const fa = Math.max(0, gT0(al.predStart) - 5), fb = Math.min(r.T, (lastPred >= 0 ? gT1(lastPred) : r.T) + 12);
         errs = verify(part, errs, r.lp.subarray(fa * r.V, fb * r.V), fb - fa, r.V, this.vocab);
@@ -507,10 +537,17 @@
       out.upto = this.c > 0 ? I.uE[this.c - 1] : 0; out.reach = k > 0 ? I.uE[k - 1] : 0; out.ai = this.ai;
       if (this.c >= total) {
         const kk = this.key(this.ai);
-        out.events.push({ t: 'ayah', ai: this.ai, errs: this.errs[kk] || [] });
+        out.events.push({ t: 'ayah', ai: this.ai, errs: this.errs[kk] || [], basmFor: this.ai === this.basm ? this.basmFor : undefined });
         const endAbs = lastPred >= 0 ? absOf(gT1(lastPred) + 1) : S.end;
-        if (this.ai + 1 < this.ayat.length) { this.ai++; this.c = this.cc = 0; this.f0 = Math.max(S.base, endAbs - 0.35 * SR); this.prior = this.ai; }
-        else this.mode = 'done';
+        const from = Math.max(S.base, endAbs - 0.35 * SR); let nx = -1;
+        if (this.ai === this.basm) { nx = this.basmFor ?? -1; this.basmFor = null; if (nx < 0) this.expectStart = true; }
+        else if (this.ai === this.isti && this.basm >= 0) { nx = this.basm; this.basmFor = -1; }
+        else if (this.ai + 1 < this.ayat.length && this.ayat[this.ai + 1].s > 0) {
+          nx = this.ai + 1; const na = this.ayat[nx];
+          if (na.a === 1 && na.s !== 1 && na.s !== 9 && this.basm >= 0) { this.basmFor = nx; nx = this.basm; }
+        }
+        if (nx >= 0) { this.ai = nx; this.c = this.cc = 0; this.f0 = from; if (nx !== this.basm) this.prior = nx; }
+        else { this.mode = 'search'; this.f0 = Math.min(S.end, endAbs + 0.05 * SR); this.cand = null; out.events.push({ t: 'search' }); }
         S.drop(this.f0 - SR);
       } else if (S.end - this.f0 > 12 * SR) { this.f0 = S.end - 9 * SR; this.cc = this.c; }
       return out;
