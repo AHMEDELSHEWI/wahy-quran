@@ -37,6 +37,11 @@ input[type=number]{width:96px}
 .e-yellow{color:#8a5a00;background:#fff1cc;border-radius:3px}
 .e-ins{box-shadow:inset 0 -3px 0 var(--red)}
 .e-done{color:#0b5a40}
+.views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.views button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.imgwrap{text-align:center;background:#fff}.imgwrap img{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{min-width:46px;border-radius:22px;padding:2px 12px;font-size:17px}
+.chip.sel{box-shadow:0 0 0 3px #9fd0b5}.chip.red{background:#fde7ea;border-color:var(--red);color:var(--red)}.chip.yellow{background:#fff1cc;border-color:var(--amber)}.chip.done{background:var(--pale)}
+.ayabox{border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin-top:6px}
 .live{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 button.mic{background:#c8102e;color:#fff;border-color:#c8102e;font-weight:700;font-size:20px;min-height:56px;padding:4px 22px}
 button.mic.on{background:#fff;color:#c8102e}
@@ -81,6 +86,7 @@ footer a{color:var(--green)}
 <button id="prev" aria-label="الصفحة السابقة">› السابقة</button>
 <select id="sura" aria-label="اذهب إلى سورة"></select>
 </div>
+<div class="views" id="views"><button data-v="img1405">مصحف المدينة ١٤٠٥هـ</button><button data-v="imgtaj">المصحف المجوَّد</button><button data-v="text">النص للتصحيح</button></div>
 <div class="page" id="page"><div class="status" id="load">جاري تحميل نص المصحف…</div></div>
 <div class="legend" style="margin-top:8px"><span class="e-red">خطأ</span><span class="e-yellow">راجِع شيخك (البرنامج غير متأكد)</span><span class="small">اضغط على أي آية لاختيارها</span></div>
 </section>
@@ -113,7 +119,7 @@ footer a{color:var(--green)}
 <p>النص: الرسم العثماني من مكتبة quran-transcript (رخصة MIT، مأخوذ من Tanzil). ترتيب الصفحات: quran-meta (رخصة MIT) على مصحف المدينة 604 صفحة، دون مطابقة الأسطر بعد. المحرك: HisnLabs Tajweed-v2 (رخصة Apache-2.0). الأبيات: من المكتبة الشاملة بعد التحقق الآلي.</p>
 <p>هذه أداة للتعلم الذاتي وليست بديلًا عن الشيخ المُجاز. قد تخطئ في 4 إلى 9 من كل 100 كلمة صحيحة.</p>
 </footer>
-<script src="engine.js?v=6"></script>
+<script src="engine.js?v=7"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -185,7 +191,24 @@ function ayaHTML(a){
   flush();
   return '<span class="aya'+(sel===a?' sel':'')+'" data-k="'+a.s+':'+a.a+'">'+h+' <span class="num">﴿'+AR(a.a)+'﴾</span></span> ';
 }
+let view='img1405'; try{ view=localStorage.getItem('mus.view')||'img1405'; }catch(e){}
+let imagesOk=true;
+function setView(v){ view=v; try{localStorage.setItem('mus.view',v)}catch(e){} render(); }
+function chipClass(a){ const k=a.s+':'+a.a, e=lastErrs[k]||[]; let c=''; if(e.some(x=>x.sev==='red')) c='red'; else if(e.length) c='yellow'; else if(doneUpto[k]) c='done'; return 'chip '+c+(sel===a?' sel':''); }
+function renderImage(list){
+  const src = view==='imgtaj' ? '../assets/mushaf_pages/'+page+'.jpg' : 'pages/'+page+'.png';
+  let h='<div class="imgwrap"><img id="pimg" alt="صفحة '+AR(page)+' من مصحف المدينة" src="'+src+'"></div>';
+  h+='<div class="chips" aria-label="آيات الصفحة">'+list.map(a=>'<button class="'+chipClass(a)+'" data-k="'+a.s+':'+a.a+'">'+(a.a===1?esc(D.names[a.s-1])+' ':'')+AR(a.a)+'</button>').join('')+'</div>';
+  const show = sel && list.includes(sel) ? sel : null;
+  if(show) h+='<div class="ayabox q">'+ayaHTML(show)+'</div>';
+  else h+='<div class="small">اضغط على رقم الآية لاختيارها ورؤية تصحيحها حرفًا حرفًا.</div>';
+  $('page').innerHTML=h; $('pg').value=page;
+  const im=$('pimg'); if(im) im.onerror=()=>{ imagesOk=false; view='text'; markViews(); render(); };
+}
+function markViews(){ document.querySelectorAll('#views button').forEach(b=>{ b.setAttribute('aria-pressed', String(b.dataset.v===view)); if(!imagesOk && b.dataset.v!=='text') b.style.display='none'; }); }
 function render(){
+  if(!D) return; markViews();
+  if(view!=='text' && imagesOk){ renderImage(ayahsOfPage(page)); return; }
   const list=ayahsOfPage(page); let h='<div class="phead"><span>'+esc(D.names[list[0].s-1])+'</span><span>'+AR(page)+'</span></div><div class="q">';
   for(const a of list){
     if(a.a===1){ h+='</div><div class="surah">سورة '+esc(D.names[a.s-1])+'</div><div class="q">'; if(a.s!==1&&a.s!==9) h+='<div class="basm">'+esc(ayat[0].u)+'</div>'; }
@@ -194,7 +217,8 @@ function render(){
   $('page').innerHTML=(h+'</div>').replace(/<div class="q"><\/div>/g,''); $('pg').value=page;
 }
 function go(p){ page=Math.max(1,Math.min(604,p|0)); render(); try{localStorage.setItem('mus.page',page)}catch(e){} }
-$('page').addEventListener('click',ev=>{ const s=ev.target.closest('.aya'); if(!s) return; sel=idx[s.dataset.k]; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); });
+$('views').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(b) setView(b.dataset.v); });
+$('page').addEventListener('click',ev=>{ const s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s) return; sel=idx[s.dataset.k]; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); });
 $('next').onclick=()=>go(page+1); $('prev').onclick=()=>go(page-1); $('pg').onchange=()=>go(+$('pg').value);
 $('sura').onchange=()=>{ const s=+$('sura').value; const a=idx[s+':1']; const g=ayat.indexOf(a)+1; let p=1; while(p<604&&D.pages[p+1]<=g) p++; go(p); };
 function upd(){ $('run').disabled=!(sel&&audio16&&session); $('demo').disabled=!sel; }
