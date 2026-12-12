@@ -56,6 +56,9 @@ input[type=number]{width:96px}
 .pnav{display:flex;justify-content:space-between;gap:8px;margin-top:8px}.pnav button{flex:1;min-height:52px;font-size:18px;border-radius:12px}
 dialog.idx{width:min(640px,96vw);max-height:88vh;border:1px solid var(--line);border-radius:14px;padding:0;color:var(--ink)}
 dialog.idx::backdrop{background:rgba(0,0,0,.35)}
+.wd .mq{font-family:'Amiri Quran Local','Amiri Quran',serif;font-size:24px;line-height:2.1;background:#fffdf6;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
+.wd .sh{background:#e3f4ea;border-radius:6px}.wd .df{color:#c8102e;font-weight:bold;background:#fdecee;border-radius:6px}.wd .tw{outline:2px solid #d9a400;border-radius:6px}
+.wd h3{font-size:18px;margin:14px 0 4px;color:var(--green)}.wd .tip{background:#f4f8ff;border-right:4px solid #3a6fd8;padding:8px 10px;border-radius:8px;margin:6px 0}.wd .go{font-size:15px;padding:2px 10px;margin-inline-start:6px}
 .idx .top{position:sticky;top:0;background:#fff;padding:10px 12px;border-bottom:1px solid var(--line);z-index:1}
 .idx .tabs{display:flex;gap:6px;margin-top:8px}.idx .tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
 .idx .body{padding:10px 12px;overflow:auto;max-height:66vh}
@@ -131,6 +134,7 @@ footer a{color:var(--green)}
 <div class="views" id="views"><button data-v="imgtaj">المصحف الملوَّن بالتجويد</button><button data-v="img1405">صفحة المصحف</button><button data-v="text">نص مكتوب</button></div>
 <div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جاري تحميل نص المصحف…</div></div>
 <div class="pnav"><button id="prev2">› السابقة</button><button id="next2">التالية ‹</button></div>
+<dialog class="idx wd" id="wd" aria-label="الكلمة"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b id="wdT" style="font-size:20px;color:var(--green)"></b><button id="wdClose">إغلاق</button></div><div id="wdBody" style="padding:4px 14px 16px"></div></dialog>
 <dialog class="idx" id="idx" aria-label="الفهرس"><div class="top"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">اذهب إلى…</b><button id="idxClose">إغلاق</button></div>
 <div class="tabs" role="tablist"><button role="tab" data-t="s" aria-selected="true">السور</button><button role="tab" data-t="j" aria-selected="false">الأجزاء</button><button role="tab" data-t="p" aria-selected="false">رقم الصفحة</button></div></div>
 <div class="body" id="idxBody"></div></dialog>
@@ -168,6 +172,7 @@ footer a{color:var(--green)}
 <p>هذه أداة للتعلم الذاتي وليست بديلًا عن الشيخ المُجاز. قد تخطئ في 4 إلى 9 من كل 100 كلمة صحيحة.</p>
 </footer>
 <script src="engine.js?v=10"></script>
+<script src="mutashabih.js?v=1"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -227,6 +232,38 @@ function evidence(e){
   const r=(e.rules||[]).find(x=>RULE_V[x[0]]); const v=V[r?RULE_V[r[0]]:'tajweed'];
   return '<div class="bayt"><b>الدليل:</b> '+esc(v[0])+'<br><a href="'+v[2]+'">'+esc(v[1])+' · المكتبة الشاملة</a></div>';
 }
+// ---------- tap a word: its mistake, its look-alike ayat, a memorising tip ----------
+let mutReady=false;
+function mutWords(a){ const d=disp(a); return (Array.isArray(d)?d.join(''):d).split(' '); }
+function mutLine(a,shared,diff,tw){ const w=mutWords(a); return '<div class="mq">'+w.map((x,i)=>{ let c=''; if(i>=shared[0]&&i<shared[1]) c='sh'; if(diff.includes(i)) c='df'; if(i===tw) c+=(c?' ':'')+'tw'; return c?'<span class="'+c+'">'+esc(x)+'</span>':esc(x); }).join(' ')+'</div>'; }
+function placeName(a){ return 'سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); }
+function openWord(k,wi){
+  const a=idx[k]; if(!a||a.s===0) return; const ai=ayat.indexOf(a); if(!mutReady){ Mutashabih.build(ayat); mutReady=true; }
+  const words=a.u.split(' '); $('wdT').textContent=(wi>=0?'«'+mutWords(a)[wi]+'» — ':'')+placeName(a);
+  let h='';
+  const errs=(lastErrs[k]||[]).filter(e=>wi<0||(wordOfChar(a,e.uth[0])<=wi&&wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1))>=wi));
+  if(errs.length){ h+='<h3>الخطأ في هذه الكلمة</h3>'; for(const e of errs){ const x=describe(e); h+='<div class="err'+(e.sev==='red'?'':' yellow')+'"><div><span class="t">'+x.t+'</span>'+(x.r?'<span class="tag">'+esc(x.r)+'</span>':'')+'</div><div>'+esc(x.d)+'</div>'+evidence(e)+'</div>'; } }
+  const R=Mutashabih.find(ai,wi,6);
+  h+='<h3>المتشابهات</h3>';
+  if(!R.length) h+='<div class="small">لا توجد آية أخرى تشترك معها في ثلاث كلمات متتالية أو أكثر'+(wi>=0?' حول هذه الكلمة':'')+'.</div>';
+  else {
+    const r0=R[0], n=R.length;
+    h+='<div class="small">هذه الآية تشترك في كلمات متتالية مع '+AR(n)+(n>=6?' مواضع أو أكثر':n===1?' موضع آخر':' مواضع')+'. الأخضر هو المشترك، والأحمر هو أول ما يختلف.</div>';
+    const myDiff=[...new Set(R.flatMap(r=>[r.here[0]-1,r.here[1]]))].filter(i=>i>=0&&i<words.length);
+    h+='<div><b>هنا: '+placeName(a)+'</b></div>'+mutLine(a,r0.here,myDiff,wi);
+    const tips=[];
+    for(const r of R){ const b=ayat[r.other], bw=b.u.split(' ');
+      h+='<div><b>'+placeName(b)+'</b> <span class="small">صفحة '+AR(pageOf(b))+'</span><button class="go" data-go="'+pageOf(b)+'">اذهب إليها</button></div>';
+      h+=mutLine(b,r.there,[r.there[0]-1,r.there[1]].filter(i=>i>=0&&i<bw.length),-1);
+      const mine=r.here[1]<words.length?'«'+mutWords(a)[r.here[1]]+'»':'نهاية الآية', theirs=r.there[1]<bw.length?'«'+mutWords(b)[r.there[1]]+'»':'نهاية الآية';
+      if(mine!==theirs&&tips.length<4) tips.push('بعد «'+mutWords(a).slice(r.here[0],r.here[1]).slice(-2).join(' ')+'»: هنا '+mine+'، وفي '+placeName(b)+' '+theirs+'.');
+    }
+    if(tips.length) h+='<h3>للحفظ: انتبه للفرق</h3>'+tips.map(t=>'<div class="tip">'+esc(t)+'</div>').join('');
+  }
+  h+='<div class="small" style="margin-top:12px">المتشابهات والفروق مستخرجة من نص المصحف نفسه بمقارنة الكلمات، ولم يراجعها شيخ بعد.</div>';
+  $('wdBody').innerHTML=h; try{ $('wd').showModal(); }catch(e){ $('wd').setAttribute('open',''); }
+}
+window.__mus={openWord};
 // ---------- mushaf ----------
 function ayahsOfPage(p){ const a=D.pages[p], b=D.pages[p+1]; return ayat.slice(a-1,b-1); }
 const TJ={2:'t6',5:'t45',4:'t45',7:'t246',6:'t246',1:'t2',3:'t2',14:'tg',15:'tg',16:'tg',18:'tg',19:'tg',20:'tg',21:'tg',29:'tq'};
@@ -324,7 +361,7 @@ function renderImage(list){
   }
   drawOverlay(); markWhere();
   const show = sel && list.includes(sel) ? sel : null;
-  $('ayabox').innerHTML = show ? '<div class="ayabox q">'+ayaHTML(show)+'</div>' : '<div class="small">اضغط على أي كلمة في الصفحة لاختيار آيتها.</div>';
+  $('ayabox').innerHTML = show ? '<div class="ayabox q">'+ayaHTML(show)+'</div><button class="go" data-mut="'+show.s+':'+show.a+'">متشابهات هذه الآية</button>' : '<div class="small">اضغط على أي كلمة في الصفحة لاختيار آيتها.</div>';
 }
 function hitItem(ev){ const im=$('pimg'); if(!im||!im.naturalWidth) return null; const r=im.getBoundingClientRect();
   const x=(ev.clientX-r.left)/r.width*im.naturalWidth, y=(ev.clientY-r.top)/r.height*im.naturalHeight;
@@ -367,8 +404,11 @@ window.addEventListener('resize',()=>{ clearTimeout(fit.t); fit.t=setTimeout(fit
 if(document.fonts) document.fonts.ready.then(()=>fit());
 function markWhere(){ const a=ayahsOfPage(page)[0]; $('where').innerHTML='صفحة '+AR(page)+' · '+esc(D.names[a.s-1])+'<br><span class="small">الجزء '+AR(juzOf(page))+' · اضغط للفهرس</span>'; }
 function go(p,how){ const n=Math.max(1,Math.min(604,p|0)); if(how==null&&n!==page) how=n>page?'go-l':'go-r'; slide=how||''; page=n; render(); try{localStorage.setItem('mus.page',page)}catch(e){} }
+$('wdClose').onclick=()=>$('wd').close();
+$('wd').addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b){ $('wd').close(); go(+b.dataset.go); } });
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-mut]'); if(b){ e.stopPropagation(); openWord(b.dataset.mut,-1); } },true);
 $('views').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(b) setView(b.dataset.v); });
-$('page').addEventListener('click',ev=>{ if($('page').dataset.swiped) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o) s={dataset:{k:o.k}}; } if(!s) return; sel=idx[s.dataset.k]; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); });
+$('page').addEventListener('click',ev=>{ if($('page').dataset.swiped) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&o.w>=0&&!o.k.startsWith('B:')){ const mk=marksFor(a)[o.w]; if(mk==='r'||mk==='y'){ openWord(o.k,o.w); return; } } } } if(!s) return; sel=idx[s.dataset.k]; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); });
 $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2').onclick=()=>go(page-1);
 // swipe like a real mushaf: drag to the right for the next page, to the left for the previous one
 (()=>{ let x0=null,y0=0,t0=0; const P=$('page');
