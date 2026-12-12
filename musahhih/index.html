@@ -128,7 +128,7 @@ footer a{color:var(--green)}
 <button class="where" id="where" aria-label="فهرس السور والأجزاء والصفحات">…</button>
 <button class="big" id="next" aria-label="الصفحة التالية">التالية ‹</button>
 </div>
-<div class="views" id="views"><button data-v="img1405">صفحة المصحف</button><button data-v="imgtaj">المصحف الملوَّن بالتجويد</button><button data-v="text">نص مكتوب</button></div>
+<div class="views" id="views"><button data-v="imgtaj">المصحف الملوَّن بالتجويد</button><button data-v="img1405">صفحة المصحف</button><button data-v="text">نص مكتوب</button></div>
 <div class="page" id="page"><div class="status" id="load">جاري تحميل نص المصحف…</div></div>
 <div class="pnav"><button id="prev2">› السابقة</button><button id="next2">التالية ‹</button></div>
 <dialog class="idx" id="idx" aria-label="الفهرس"><div class="top"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">اذهب إلى…</b><button id="idxClose">إغلاق</button></div>
@@ -273,9 +273,9 @@ function ayaWords(a){ // one HTML string per word, in the order of the print
   for(let i=0;i<=a.u.length;i++){ if(i===a.u.length||a.u[i]===' '){ out.push(spans(a,cls,st,i)); st=i+1; } }
   return out;
 }
-let view='img1405'; try{ view=localStorage.getItem('mus.view3')||'img1405'; }catch(e){}
+let view='imgtaj'; try{ view=localStorage.getItem('mus.view4')||'imgtaj'; }catch(e){}
 let imagesOk=true, hidden=false;
-function setView(v){ view=v; try{localStorage.setItem('mus.view3',v)}catch(e){} render(); }
+function setView(v){ view=v; try{localStorage.setItem('mus.view4',v)}catch(e){} render(); }
 function chipClass(a){ const k=a.s+':'+a.a, e=lastErrs[k]||[]; let c=''; if(e.some(x=>x.sev==='red')) c='red'; else if(e.length) c='yellow'; else if(doneUpto[k]) c='done'; return 'chip '+c+(sel===a?' sel':''); }
 // ---------- real page pictures with marks drawn on the words ----------
 const IMGSET={img1405:{src:p=>'pages/'+p+'.png',boxes:'data/boxes-plain.json?v=1',lay:'data/layout1441.json?v=1'},
