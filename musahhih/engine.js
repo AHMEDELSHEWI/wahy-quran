@@ -223,7 +223,7 @@
     if (net) errs = verify(part, errs, net.lp, net.T, net.V, net.vocab);
     let upto = part.m.length ? part.m[part.m.length - 1] + 1 : 0;
     if (!final) {
-      const hold = sliceAyah(ay, Math.max(0, k - 2)); let lim = hold.m.length ? hold.m[hold.m.length - 1] + 1 : 0;
+      const hold = sliceAyah(ay, Math.max(0, k - 1)); let lim = hold.m.length ? hold.m[hold.m.length - 1] + 1 : 0;
       const sp = ay.u.lastIndexOf(' ', lim - 1); lim = sp < 0 ? 0 : sp;   // only words already finished
       errs = errs.filter(e => e.uth[1] <= lim && !(e.kind === 'insert' && e.uth[0] >= lim));
       upto = lim;
