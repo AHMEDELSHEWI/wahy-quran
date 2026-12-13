@@ -87,7 +87,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .ov{position:absolute;inset:0;pointer-events:none}.ov i{position:absolute;border-radius:4px}
 .ov .mr{background:rgba(200,16,46,.28);box-shadow:inset 0 -3px 0 #c8102e}.ov .my{background:rgba(255,184,0,.32);box-shadow:inset 0 -3px 0 #d88a00}
 .ov .md{background:rgba(46,158,74,.13)}.ov .ms{background:rgba(15,107,79,.10);box-shadow:inset 0 0 0 1px rgba(15,107,79,.35)}
-.ov .mh{background:#fffdf7;border-radius:0}
+.ov .mh{background:#fffdf7;border-radius:0}.ov .mb{border-radius:50%}.ov .mb svg{width:100%;height:100%;display:block}.ov .mb circle{fill:#fffdf7;stroke:#8a6a1e;stroke-width:2.5}.ov .mb text{font:bold 17px 'Amiri',serif;fill:#5b4410;text-anchor:middle;dominant-baseline:middle}
 .pre{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{min-width:46px;border-radius:22px;padding:2px 12px;font-size:17px}
 .chip.sel{box-shadow:0 0 0 3px #9fd0b5}.chip.red{background:#fde7ea;border-color:var(--red);color:var(--red)}.chip.yellow{background:#fff1cc;border-color:var(--amber)}.chip.done{background:var(--pale)}
 .ayabox{border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin-top:6px}
@@ -387,14 +387,33 @@ function marksFor(a){ // word index -> 'r' | 'y' | 'd'
   else if(errs.length||lastErrs[k]) for(let w=0;w<=a.u.split(' ').length;w++) m[w]='d';
   for(const e of errs){ const w0=wordOfChar(a,e.uth[0]), w1=wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1)); for(let w=w0;w<=w1;w++) m[w]=(e.sev==='red'||m[w]==='r')?'r':'y'; }
   return m; }
+function hideHTML(it,W,H,cache){ // hidden text: cover every text line edge to edge, keep marked words open, redraw ayah numbers
+  const pct=(x,t)=>(x/t*100).toFixed(2)+'%', box=(c,x0,x1,y0,y1,inner)=>'<i class="'+c+'" style="left:'+pct(x0,W)+';top:'+pct(y0,H)+';width:'+pct(x1-x0,W)+';height:'+pct(y1-y0,H)+'">'+(inner||'')+'</i>';
+  const xs=it.filter(o=>o.x0!=null); if(!xs.length) return '';
+  const L=Math.max(0,Math.min(...xs.map(o=>Math.min(o.x0,o.x1)))-10), R=Math.min(W,Math.max(...xs.map(o=>Math.max(o.x0,o.x1)))+10);
+  const rows=new Map(); for(const o of it){ const key=o.y0+':'+o.y1; if(!rows.has(key)) rows.set(key,{y0:o.y0,y1:o.y1,items:[]}); rows.get(key).items.push(o); }
+  const R2=[...rows.values()].sort((a,b)=>a.y0-b.y0), top=R2[0].y0, bot=R2[R2.length-1].y1; let h='';
+  for(const r of R2){
+    const y0=r.y0===top?Math.max(0,top-8):r.y0, y1=r.y1===bot?Math.min(H,bot+8):r.y1;
+    const holes=[];
+    for(const o of r.items){ if(o.x0==null){ if(o.k.startsWith('B:')&&BSTATE[o.k.slice(2)]) holes.push([L,R]); continue; }
+      const a=idx[o.k]; if(o.w<0) continue; const m=cache[o.k]||(cache[o.k]=marksFor(a)); if(m[o.w]) holes.push([Math.min(o.x0,o.x1),Math.max(o.x0,o.x1)]); }
+    holes.sort((a,b)=>a[0]-b[0]); let x=L;
+    for(const [a,b] of holes){ if(a>x) h+=box('mh',x,a,y0,y1); x=Math.max(x,b); }
+    if(x<R) h+=box('mh',x,R,y0,y1);
+    for(const o of r.items){ if(o.x0==null||o.w>=0) continue; const a=idx[o.k]; if(!a) continue;
+      const x0=Math.min(o.x0,o.x1), x1=Math.max(o.x0,o.x1), cx=(x0+x1)/2, cy=(o.y0+o.y1)/2, d=Math.min(x1-x0,o.y1-o.y0)*0.9;
+      h+=box('mb',cx-d/2,cx+d/2,cy-d/2,cy+d/2,'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><text x="20" y="21">'+AR(a.a)+'</text></svg>'); }
+  }
+  return h; }
 function overlayHTML(v,W,H){
   const it=pageItems(v,page); if(!it) return ''; let h=''; const cache={};
+  if(hidden) h+=hideHTML(it,W,H,cache);
   for(const o of it){
     if(o.k.startsWith('B:')){ const st=BSTATE[o.k.slice(2)]; if(!st) continue; const c=st==='r'?'mr':st==='y'?'my':'md';
       h+='<i class="'+c+'" style="left:15%;top:'+(o.y0/H*100).toFixed(2)+'%;width:70%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; continue; }
     const a=idx[o.k], m=cache[o.k]||(cache[o.k]=marksFor(a)), mk=o.w<0?'':m[o.w]||'';
     let c=''; if(mk==='r') c='mr'; else if(mk==='y') c='my'; else if(mk==='d') c='md'; else if(sel===a) c='ms';
-    if(hidden && !mk && o.w>=0) c='mh';
     if(!c) continue;
     h+='<i class="'+c+'" style="left:'+(o.x0/W*100).toFixed(2)+'%;top:'+(o.y0/H*100).toFixed(2)+'%;width:'+((o.x1-o.x0)/W*100).toFixed(2)+'%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; }
   return h; }
