@@ -1,0 +1,93 @@
+// Tafsir per ayah. Texts are read at the moment you open them, from the open
+// collection github.com/spa5k/tafsir_api (MIT; texts from QUL / altafsir.com),
+// served by jsDelivr. Nothing of the tafsir books is stored in this repository.
+(function(){
+  const BASE='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/';
+  const LIST=[
+    // [slug, name, language, main?]
+    ['ar-tafsir-muyassar','التفسير الميسر','ar',1],
+    ['ar-tafsir-al-mukhtasar','المختصر في التفسير','ar',1],
+    ['ar-tafsir-ibn-kathir','تفسير ابن كثير','ar',1],
+    ['ar-tafsir-al-baghawi','تفسير البغوي','ar',1],
+    ['tafsir-ibn-al-qayyim','تفسير ابن القيم','ar',1],
+    ['tafsir-ibn-al-jawzi','تفسير ابن الجوزي','ar',1],
+    ['ar-tafsir-as-saadi','تفسير السعدي','ar',0],
+    ['ar-tafsir-al-tabari','تفسير الطبري','ar',0],
+    ['ar-tafseer-al-qurtubi','تفسير القرطبي','ar',0],
+    ['ar-tafsir-al-jalalayn','تفسير الجلالين','ar',0],
+    ['adwa-al-bayan','أضواء البيان','ar',0],
+    ['tafsir-ibn-uthaymeen','تفسير ابن عثيمين','ar',0],
+    ['ar-tafsir-al-wasit','التفسير الوسيط','ar',0],
+    ['en-tafisr-ibn-kathir','Ibn Kathir (English)','en',1],
+    ['en-tafsir-al-mukhtasar','Al-Mukhtasar (English)','en',1],
+    ['en-tafsir-maarif-ul-quran','Maarif-ul-Quran (English)','en',1],
+    ['en-al-jalalayn','Al-Jalalayn (English)','en',0],
+    ['en-tafsir-ibn-abbas','Tanwir al-Miqbas, Ibn Abbas (English)','en',0],
+    ['en-asbab-al-nuzul-by-al-wahidi','Asbab al-Nuzul, al-Wahidi (English)','en',0],
+  ];
+  const NAME={}; for(const t of LIST) NAME[t[0]]=t;
+  const cache=new Map();
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let cur='ar-tafsir-muyassar'; try{ const v=localStorage.getItem('mus.tafsir'); if(v&&NAME[v]) cur=v; }catch(e){}
+
+  function clean(t){
+    t=String(t||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|h\d|li)>/gi,'\n').replace(/<[^>]*>/g,'');
+    t=t.replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+    return t.replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();
+  }
+  async function get(slug,s,a){
+    const k=slug+'/'+s+'/'+a; if(cache.has(k)) return cache.get(k);
+    const p=fetch(BASE+k+'.json').then(r=>{ if(r.status===404) return null; if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(j=>j&&clean(j.text)?clean(j.text):null);
+    cache.set(k,p); p.catch(()=>cache.delete(k)); return p;
+  }
+  // Some books explain several ayat together and leave the others empty:
+  // then look back up to 8 ayat in the same surah.
+  async function find(slug,s,a){
+    for(let b=a;b>=Math.max(1,a-8);b--){ const t=await get(slug,s,b); if(t) return {t,from:b}; }
+    return null;
+  }
+
+  function html(){
+    const chip=t=>'<button class="tf'+(t[0]===cur?' on':'')+'" data-tf="'+t[0]+'"'+(t[2]==='en'?' dir="ltr"':'')+'>'+esc(t[1])+'</button>';
+    return '<h3 id="tafsirH">التفسير</h3>'
+      +'<div class="tfl">'+LIST.filter(t=>t[3]&&t[2]==='ar').map(chip).join('')+'</div>'
+      +'<div class="tfl">'+LIST.filter(t=>t[3]&&t[2]==='en').map(chip).join('')+'</div>'
+      +'<details class="tfmore"><summary>تفاسير أخرى</summary><div class="tfl">'+LIST.filter(t=>!t[3]).map(chip).join('')+'</div></details>'
+      +'<div id="tfBox" class="tfbox"></div>';
+  }
+
+  let seq=0;
+  async function show(s,a){
+    const box=document.getElementById('tfBox'); if(!box) return;
+    const my=++seq, t=NAME[cur];
+    box.setAttribute('dir',t[2]==='en'?'ltr':'rtl');
+    box.innerHTML='<div class="small">جارٍ فتح '+esc(t[1])+'…</div>';
+    let r;
+    try{ r=await find(cur,s,a); }
+    catch(e){ if(my!==seq) return; box.setAttribute('dir','rtl'); box.innerHTML='<div class="small">لم أستطع فتح التفسير الآن. التفسير يحتاج إنترنت، جرّب مرة ثانية بعد قليل.</div>'; return; }
+    if(my!==seq) return;
+    if(!r){ box.setAttribute('dir','rtl'); box.innerHTML='<div class="small">لا يوجد في '+esc(t[1])+' كلام عن هذه الآية. اختر تفسيرًا آخر.</div>'; return; }
+    const note=r.from!==a?'<div class="small" dir="rtl">هذا الكتاب شرح هذه الآية مع الآية '+r.from+' قبلها، وهذا كلامه هناك.</div>':'';
+    const paras=r.t.split(/\n+/).map(p=>'<p>'+esc(p)+'</p>').join('');
+    const long=r.t.length>1400;
+    box.innerHTML='<div class="tfh"><b>'+esc(t[1])+'</b></div>'+note
+      +'<div class="tftext'+(long?' cut':'')+'">'+paras+'</div>'
+      +(long?'<button class="tfall">'+(t[2]==='en'?'Read all':'أكمل القراءة')+'</button>':'')
+      +'<div class="small" dir="rtl">المصدر: مجموعة التفاسير المفتوحة tafsir_api، ويُقرأ النص من الإنترنت عند فتحه.</div>';
+  }
+
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('[data-tf]');
+    if(b){ e.stopPropagation(); cur=b.dataset.tf; try{ localStorage.setItem('mus.tafsir',cur); }catch(x){}
+      document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('on',x.dataset.tf===cur));
+      const h=document.getElementById('tafsirH'); if(h&&h.dataset.s) show(+h.dataset.s,+h.dataset.a); return; }
+    const m=e.target.closest&&e.target.closest('.tfall');
+    if(m){ const x=m.parentNode.querySelector('.tftext'); if(x) x.classList.remove('cut'); m.remove(); }
+    const j=e.target.closest&&e.target.closest('.tfjump');
+    if(j){ const h=document.getElementById('tafsirH'); if(h&&h.scrollIntoView) h.scrollIntoView({behavior:'smooth',block:'start'}); }
+  },true);
+
+  window.Tafsir={LIST,html,show,clean,find,
+    mount(s,a){ const h=document.getElementById('tafsirH'); if(!h) return; h.dataset.s=s; h.dataset.a=a; show(s,a); }};
+})();
