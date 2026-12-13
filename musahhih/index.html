@@ -148,6 +148,7 @@ footer a{color:var(--green)}
 <div id="modelState" class="status" aria-live="polite">جاري تجهيز المحرك…</div>
 <div class="small">مرة واحدة فقط: <a href="https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx">نزّل ملف المحرك model-int8.onnx (23 ميجا)</a>، ثم اختره هنا، فيُحفظ في جهازك ولا تحتاجه مرة أخرى.</div>
 <div id="exactState" class="small"></div>
+<div class="small" style="margin-top:10px"><b>ملف القراءات العشر (خاص بك):</b> <label class="btn" style="display:inline-block;cursor:pointer;padding:2px 10px;border:1px solid var(--line);border-radius:8px">اختر ملف القراءات<input type="file" id="qfile" accept=".json,application/json" style="display:none"></label> <span id="qState"></span><br>يبقى على جهازك فقط، ولا يُرفع إلى أي مكان.</div>
 <div style="margin-top:8px"><label class="file">اختر ملف النموذج<input id="model" type="file" accept=".onnx,application/octet-stream"></label></div>
 </div>
 <div class="panel">
@@ -260,8 +261,24 @@ function openWord(k,wi){
     }
     if(tips.length) h+='<h3>للحفظ: انتبه للفرق</h3>'+tips.map(t=>'<div class="tip">'+esc(t)+'</div>').join('');
   }
+  h+=qirHTML(a,wi);
   h+='<div class="small" style="margin-top:12px">المتشابهات والفروق مستخرجة من نص المصحف نفسه بمقارنة الكلمات، ولم يراجعها شيخ بعد.</div>';
   $('wdBody').innerHTML=h; try{ $('wd').showModal(); }catch(e){ $('wd').setAttribute('open',''); }
+}
+let QIR=null;
+const RN={nafi:'نافع',qalun:'قالون',warsh:'ورش',ibn_kathir:'ابن كثير',bazzi:'البزي',qunbul:'قنبل',abu_amr:'أبو عمرو',duri_abi_amr:'الدوري عن أبي عمرو',susi:'السوسي',ibn_amir:'ابن عامر',hisham:'هشام',ibn_dhakwan:'ابن ذكوان',asim:'عاصم',shuba:'شعبة',hafs:'حفص',hamza:'حمزة',khalaf_an_hamza:'خلف عن حمزة',khallad:'خلاد',kisai:'الكسائي',abu_al_harith:'أبو الحارث',duri_kisai:'الدوري عن الكسائي',abu_jafar:'أبو جعفر',ibn_wardan:'ابن وردان',ibn_jammaz:'ابن جماز',yaqub:'يعقوب',ruways:'رويس',rawh:'روح',khalaf_al_ashir:'خلف العاشر'};
+function setQir(j){ if(j&&j.ayat){ QIR=j; $('qState').textContent='✓ محمَّل ('+AR(Object.keys(j.ayat).length)+' آية)'; return true; } $('qState').textContent='الملف غير صالح'; return false; }
+$('qfile').onchange=async ev=>{ const f=ev.target.files[0]; if(!f) return; try{ const t=await f.text(), j=JSON.parse(t); if(setQir(j)) idbPut('qiraat',t); }catch(e){ $('qState').textContent='تعذّر قراءة الملف'; } };
+idbGet('qiraat').then(t=>{ if(t) try{ setQir(JSON.parse(t)); }catch(e){} });
+function qirHTML(a,wi){
+  if(!QIR) return '<h3>القراءات العشر في هذا الموضع</h3><div class="small">اختر «ملف القراءات» من مربع «محرّك السماع» أسفل الصفحة ليظهر هنا ما يقرؤه كل راوٍ.</div>';
+  const L=QIR.ayat[a.s+':'+a.a]||[]; if(!L.length) return '<h3>القراءات العشر في هذه الآية</h3><div class="small">لا يذكر كتاب «الشامل» خلافًا في هذه الآية.</div>';
+  const tw=wi>=0?Mutashabih.strip(a.u.split(' ')[wi]):'', near=e=>{ const x=Mutashabih.strip(e.w||''); return tw&&x&&(x.includes(tw)||tw.includes(x)); };
+  const item=e=>'<div class="err" style="border-color:#3a6fd8"><div><span class="t">'+esc(e.w||'')+'</span>'+(e.u?'<span class="tag y">يراجعه شيخ</span>':'')+'</div>'+e.rd.map(r=>'<div><b>'+esc((r.r||[]).map(x=>RN[x]||x).join('، '))+'</b>'+(r.x?' (بخُلف)':'')+': '+esc(r.h||'')+'</div>').join('')+(e.b?'<div>الباقون: '+esc(e.b)+'</div>':'')+(e.v&&e.v.length?'<div class="bayt">'+e.v.map(esc).join('<br>')+'</div>':'')+'</div>';
+  const A=L.filter(near), B=L.filter(e=>!near(e));
+  let h='<h3>القراءات العشر'+(A.length?' في هذه الكلمة':' في هذه الآية')+'</h3>'+(A.length?A:B).map(item).join('');
+  if(A.length&&B.length) h+='<details><summary>بقية مواضع الخلاف في الآية ('+AR(B.length)+')</summary>'+B.map(item).join('')+'</details>';
+  return h+'<div class="small">المصدر: كتاب «الشامل في القراءات العشر» (ملفك الخاص). ما عليه «يراجعه شيخ» لم يتضح في الكتاب.</div>';
 }
 window.__mus={openWord};
 // ---------- mushaf ----------
