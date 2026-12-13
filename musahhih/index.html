@@ -269,13 +269,14 @@ function openWord(k,wi){
   h+=qirHTML(a,wi);
   h+='<div class="small" style="margin-top:12px">المتشابهات والفروق مستخرجة من نص المصحف نفسه بمقارنة الكلمات، ولم يراجعها شيخ بعد.</div>';
   $('wdBody').innerHTML='<div id="ytBox"></div>'+h; try{ $('wd').showModal(); }catch(e){ $('wd').setAttribute('open',''); }
+  const first=[...$('wdBody').querySelectorAll('.qi[data-yt]')].find(x=>!x.closest('details')); if(first) playBayt(first.dataset.yt); else if(QIR&&QIR.v<3) $('ytBox').innerHTML='<div class="qbar no"><span>لتسمع بيت الشاطبية بصوت أحمد الشافعي اختر ملف القراءات الجديد qiraat.json.</span>'+QPICK+'</div>';
 }
 let QIR=null;
 const RN={nafi:'نافع',qalun:'قالون',warsh:'ورش',ibn_kathir:'ابن كثير',bazzi:'البزي',qunbul:'قنبل',abu_amr:'أبو عمرو',duri_abi_amr:'الدوري عن أبي عمرو',susi:'السوسي',ibn_amir:'ابن عامر',hisham:'هشام',ibn_dhakwan:'ابن ذكوان',asim:'عاصم',shuba:'شعبة',hafs:'حفص',hamza:'حمزة',khalaf_an_hamza:'خلف عن حمزة',khallad:'خلاد',kisai:'الكسائي',abu_al_harith:'أبو الحارث',duri_kisai:'الدوري عن الكسائي',abu_jafar:'أبو جعفر',ibn_wardan:'ابن وردان',ibn_jammaz:'ابن جماز',yaqub:'يعقوب',ruways:'رويس',rawh:'روح',khalaf_al_ashir:'خلف العاشر',ibn_muhaysin:'ابن محيصن',ibn_muhaysin_bazzi:'البزي عن ابن محيصن',ibn_shanbudh:'ابن شنبوذ عن ابن محيصن',yazidi:'اليزيدي',sulayman_ibn_hakam:'سليمان بن الحكم عن اليزيدي',ahmad_ibn_farah:'أحمد بن فرح عن اليزيدي',hasan:'الحسن البصري',shuja:'شجاع عن الحسن',duri_hasan:'الدوري عن الحسن',amash:'الأعمش',mutawwii:'المطوعي عن الأعمش',shanbudhi:'الشنبوذي عن الأعمش'};
 const QPICK='<label class="qpick">اختر ملف القراءات<input type="file" class="qf" style="display:none"></label>';
 function qCount(){ return QIR?Object.keys(QIR.ayat).length:0; }
 function qShow(msg,bad){
-  const ok=!!QIR&&!bad, t=msg||(QIR?'ملف القراءات محمَّل ✓ ('+AR(qCount())+' آية فيها خلاف). اضغط أي كلمة في المصحف لترى قراءاتها.':'ملف القراءات غير محمَّل. اختره مرة واحدة فيبقى محفوظًا على جهازك.');
+  const old=QIR&&!(QIR.v>=3), ok=!!QIR&&!bad&&!old, t=msg||(old?'ملف القراءات عندك قديم، وليس فيه أبيات أحمد الشافعي. اختر الملف الجديد qiraat.json.':QIR?'ملف القراءات محمَّل ✓ ('+AR(qCount())+' آية فيها خلاف، مع أبيات الشاطبية بصوت أحمد الشافعي). اضغط أي كلمة في المصحف.':'ملف القراءات غير محمَّل. اختره مرة واحدة فيبقى محفوظًا على جهازك.');
   $('qState').textContent=t; const b=$('qbar'); b.className='qbar '+(ok?'ok':'no'); b.innerHTML='<span>'+esc(t)+'</span>'+(ok?'':QPICK);
 }
 function setQir(j){ if(j&&j.ayat&&typeof j.ayat==='object'&&Object.keys(j.ayat).length){ QIR=j; qShow(); return true; } return false; }
