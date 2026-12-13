@@ -57,7 +57,7 @@ input[type=number]{width:96px}
 dialog.idx{width:min(640px,96vw);max-height:88vh;border:1px solid var(--line);border-radius:14px;padding:0;color:var(--ink)}
 .qbar{margin:6px 0;padding:8px 12px;border-radius:10px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.qbar.ok{background:#e9f7ef;border:1px solid #8fd1a8;color:#1d6b3a}.qbar.no{background:#fff6e5;border:1px solid #f0c36b;color:#7a5200}.qpick{display:inline-block;cursor:pointer;padding:4px 14px;border:1px solid #3a6fd8;border-radius:8px;background:#fff;color:#3a6fd8;font-weight:bold}
 dialog.idx::backdrop{background:rgba(0,0,0,.35)}
-.wd .mq{font-family:'Amiri Quran Local','Amiri Quran',serif;font-size:24px;line-height:2.1;background:#fffdf6;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
+.wd .mq .mw{display:inline-block;line-height:1.5;padding:4px 3px 16px;margin:2px 0;vertical-align:top}.mq{font-family:'Amiri Quran Local','Amiri Quran',serif;font-size:24px;line-height:1.2;background:#fffdf6;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
 .wd .sh{background:#e3f4ea;border-radius:6px}.wd .df{color:#c8102e;font-weight:bold;background:#fdecee;border-radius:6px}.wd .tw{outline:2px solid #d9a400;border-radius:6px}
 .wd .play{font-size:15px;padding:1px 10px;margin-inline-end:6px;border:1px solid #c8102e;color:#c8102e;background:#fff;border-radius:8px}.wd .qi[data-yt]{cursor:pointer}
 .wd mark{background:#ffe58a;color:#7a1020;font-weight:bold;border-radius:4px;padding:0 2px}
@@ -241,7 +241,7 @@ function evidence(e){
 // ---------- tap a word: its mistake, its look-alike ayat, a memorising tip ----------
 let mutReady=false;
 function mutWords(a){ const d=disp(a); return (Array.isArray(d)?d.join(''):d).split(' '); }
-function mutLine(a,shared,diff,tw){ const w=mutWords(a); return '<div class="mq">'+w.map((x,i)=>{ let c=''; if(i>=shared[0]&&i<shared[1]) c='sh'; if(diff.includes(i)) c='df'; if(i===tw) c+=(c?' ':'')+'tw'; return c?'<span class="'+c+'">'+esc(x)+'</span>':esc(x); }).join(' ')+'</div>'; }
+function mutLine(a,shared,diff,tw){ const w=mutWords(a); return '<div class="mq">'+w.map((x,i)=>{ let c=''; if(i>=shared[0]&&i<shared[1]) c='sh'; if(diff.includes(i)) c='df'; if(i===tw) c+=(c?' ':'')+'tw'; return '<span class="mw'+(c?' '+c:'')+'">'+esc(x)+'</span>'; }).join(' ')+'</div>'; }
 function placeName(a){ return 'سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); }
 let WD=null;
 function openWord(k,wi){
