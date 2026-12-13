@@ -3,8 +3,12 @@ name: Flutter CI — تحليل وبناء تلقائي
 on:
   push:
     branches: [ main, master ]
+    paths-ignore:
+      - 'musahhih/**'
   pull_request:
     branches: [ main, master ]
+    paths-ignore:
+      - 'musahhih/**'
   workflow_dispatch: {}
 
 jobs:
@@ -14,11 +18,20 @@ jobs:
       - name: استنساخ الكود
         uses: actions/checkout@v4
 
+      - name: تثبيت Java 17 (المتوافقة مع Gradle المشروع)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
       - name: تثبيت Flutter
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
+
+      - name: ربط Flutter بـ Java 17
+        run: flutter config --jdk-dir "$JAVA_HOME"
 
       - name: عرض معلومات البيئة (flutter doctor)
         run: flutter doctor -v
