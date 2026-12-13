@@ -401,7 +401,7 @@ function hideHTML(it,W,H,cache){ // hidden text: cover every text line edge to e
   const R2=[...rows.values()].sort((a,b)=>a.y0-b.y0), top=R2[0].y0, bot=R2[R2.length-1].y1; let h='';
   for(const r of R2){
     let y0=r.y0===top?Math.max(0,top-8):r.y0, y1=r.y1===bot?Math.min(H,bot+8):r.y1;
-    for(const b of ((BAN&&BAN[view]&&BAN[view][page])||[])){ if(Math.abs(b[0]-r.y1)<=3) y1=Math.max(y1,b[2]-1); if(Math.abs(b[1]-r.y0)<=3) y0=Math.min(y0,b[3]+2); }
+    for(const b of ((BAN&&BAN[view]&&BAN[view][page])||[])){ if(Math.abs(b[0]-r.y1)<=3) y1=Math.max(y1,b[2]+0.6); if(Math.abs(b[1]-r.y0)<=3) y0=Math.min(y0,b[3]+0.4); }
     const holes=[];
     for(const o of r.items){ if(o.x0==null){ if(o.k.startsWith('B:')&&BSTATE[o.k.slice(2)]) holes.push([L,R]); continue; }
       const a=idx[o.k]; if(o.w<0) continue; const m=cache[o.k]||(cache[o.k]=marksFor(a)); if(m[o.w]) holes.push([Math.min(o.x0,o.x1),Math.max(o.x0,o.x1)]); }
