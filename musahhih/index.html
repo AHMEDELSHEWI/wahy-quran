@@ -270,7 +270,7 @@ function openWord(k,wi){
   $('wdBody').innerHTML=h; try{ $('wd').showModal(); }catch(e){ $('wd').setAttribute('open',''); }
 }
 let QIR=null;
-const RN={nafi:'نافع',qalun:'قالون',warsh:'ورش',ibn_kathir:'ابن كثير',bazzi:'البزي',qunbul:'قنبل',abu_amr:'أبو عمرو',duri_abi_amr:'الدوري عن أبي عمرو',susi:'السوسي',ibn_amir:'ابن عامر',hisham:'هشام',ibn_dhakwan:'ابن ذكوان',asim:'عاصم',shuba:'شعبة',hafs:'حفص',hamza:'حمزة',khalaf_an_hamza:'خلف عن حمزة',khallad:'خلاد',kisai:'الكسائي',abu_al_harith:'أبو الحارث',duri_kisai:'الدوري عن الكسائي',abu_jafar:'أبو جعفر',ibn_wardan:'ابن وردان',ibn_jammaz:'ابن جماز',yaqub:'يعقوب',ruways:'رويس',rawh:'روح',khalaf_al_ashir:'خلف العاشر'};
+const RN={nafi:'نافع',qalun:'قالون',warsh:'ورش',ibn_kathir:'ابن كثير',bazzi:'البزي',qunbul:'قنبل',abu_amr:'أبو عمرو',duri_abi_amr:'الدوري عن أبي عمرو',susi:'السوسي',ibn_amir:'ابن عامر',hisham:'هشام',ibn_dhakwan:'ابن ذكوان',asim:'عاصم',shuba:'شعبة',hafs:'حفص',hamza:'حمزة',khalaf_an_hamza:'خلف عن حمزة',khallad:'خلاد',kisai:'الكسائي',abu_al_harith:'أبو الحارث',duri_kisai:'الدوري عن الكسائي',abu_jafar:'أبو جعفر',ibn_wardan:'ابن وردان',ibn_jammaz:'ابن جماز',yaqub:'يعقوب',ruways:'رويس',rawh:'روح',khalaf_al_ashir:'خلف العاشر',ibn_muhaysin:'ابن محيصن',ibn_muhaysin_bazzi:'البزي عن ابن محيصن',ibn_shanbudh:'ابن شنبوذ عن ابن محيصن',yazidi:'اليزيدي',sulayman_ibn_hakam:'سليمان بن الحكم عن اليزيدي',ahmad_ibn_farah:'أحمد بن فرح عن اليزيدي',hasan:'الحسن البصري',shuja:'شجاع عن الحسن',duri_hasan:'الدوري عن الحسن',amash:'الأعمش',mutawwii:'المطوعي عن الأعمش',shanbudhi:'الشنبوذي عن الأعمش'};
 const QPICK='<label class="qpick">اختر ملف القراءات<input type="file" class="qf" style="display:none"></label>';
 function qCount(){ return QIR?Object.keys(QIR.ayat).length:0; }
 function qShow(msg,bad){
@@ -281,22 +281,24 @@ function setQir(j){ if(j&&j.ayat&&typeof j.ayat==='object'&&Object.keys(j.ayat).
 async function qLoadFile(f){
   if(!f) return false; qShow('جاري قراءة الملف «'+f.name+'»…',true);
   let t; try{ t=await f.text(); }catch(e){ qShow('تعذّر فتح الملف. جرّب اختياره مرة أخرى.',true); return false; }
-  let j; try{ j=JSON.parse(t.replace(/^﻿/,'')); }catch(e){ qShow('هذا الملف ليس ملف القراءات (اسمه qiraat-shamil.json). اختر الملف الصحيح.',true); return false; }
-  if(!setQir(j)){ qShow('هذا الملف لا يحتوي على القراءات. اختر الملف qiraat-shamil.json.',true); return false; }
+  let j; try{ j=JSON.parse(t.replace(/^﻿/,'')); }catch(e){ qShow('هذا الملف ليس ملف القراءات (اسمه qiraat.json). اختر الملف الصحيح.',true); return false; }
+  if(!setQir(j)){ qShow('هذا الملف لا يحتوي على القراءات. اختر الملف qiraat.json.',true); return false; }
   const saved=await idbPut('qiraat',t); if(!saved) qShow('ملف القراءات محمَّل ✓ ('+AR(qCount())+' آية) لكن المتصفح لم يحفظه، فقد تحتاج لاختياره مرة أخرى بعد إغلاق الصفحة.');
   return true;
 }
 document.addEventListener('change',async e=>{ const i=e.target; if(!i||!(i.id==='qfile'||i.classList.contains('qf'))) return; const ok=await qLoadFile(i.files[0]); i.value=''; if(ok&&$('wd').open&&WD) openWord(WD[0],WD[1]); });
 idbGet('qiraat').then(t=>{ if(t) try{ setQir(JSON.parse(t)); }catch(e){} if(!QIR) qShow(); });
 function qirHTML(a,wi){
-  if(!QIR) return '<h3>القراءات العشر في هذا الموضع</h3><div class="qbar no"><span>ملف القراءات غير محمَّل على هذا الجهاز بعد. اختره هنا (اسمه qiraat-shamil.json) ليظهر ما يقرؤه كل راوٍ.</span>'+QPICK+'</div>';
-  const L=QIR.ayat[a.s+':'+a.a]||[]; if(!L.length) return '<h3>القراءات العشر في هذه الآية</h3><div class="small">لا يذكر كتاب «الشامل» خلافًا في هذه الآية.</div>';
-  const tw=wi>=0?Mutashabih.strip(a.u.split(' ')[wi]):'', near=e=>{ const x=Mutashabih.strip(e.w||''); return tw&&x&&(x.includes(tw)||tw.includes(x)); };
-  const item=e=>'<div class="err" style="border-color:#3a6fd8"><div><span class="t">'+esc(e.w||'')+'</span>'+(e.u?'<span class="tag y">يراجعه شيخ</span>':'')+'</div>'+e.rd.map(r=>'<div><b>'+esc((r.r||[]).map(x=>RN[x]||x).join('، '))+'</b>'+(r.x?' (بخُلف)':'')+': '+esc(r.h||'')+'</div>').join('')+(e.b?'<div>الباقون: '+esc(e.b)+'</div>':'')+(e.v&&e.v.length?'<div class="bayt">'+e.v.map(esc).join('<br>')+'</div>':'')+'</div>';
-  const A=L.filter(near), B=L.filter(e=>!near(e));
-  let h='<h3>القراءات العشر'+(A.length?' في هذه الكلمة':' في هذه الآية')+'</h3>'+(A.length?A:B).map(item).join('');
-  if(A.length&&B.length) h+='<details><summary>بقية مواضع الخلاف في الآية ('+AR(B.length)+')</summary>'+B.map(item).join('')+'</details>';
-  return h+'<div class="small">المصدر: كتاب «الشامل في القراءات العشر» (ملفك الخاص). ما عليه «يراجعه شيخ» لم يتضح في الكتاب.</div>';
+  if(!QIR) return '<h3>القراءات العشر في هذا الموضع</h3><div class="qbar no"><span>ملف القراءات غير محمَّل على هذا الجهاز بعد. اختره هنا (اسمه qiraat.json) ليظهر ما يقرؤه كل راوٍ.</span>'+QPICK+'</div>';
+  const ALL=QIR.ayat[a.s+':'+a.a]||[], L=ALL.filter(e=>e.s!=='k'), K=ALL.filter(e=>e.s==='k');
+  const tw=wi>=0?Mutashabih.strip(a.u.split(' ')[wi]):'', near=e=>tw&&String(e.w||'').split(/[،,\/]|\.\.+|…/).some(part=>{ const x=Mutashabih.strip(part.trim()); return x&&x.split(' ').some(y=>y&&(y.includes(tw)||tw.includes(y))); });
+  const item=e=>'<div class="err" style="border-color:'+(e.s==='k'?'#8a4fd8':'#3a6fd8')+'"><div><span class="t">'+esc(e.w||'')+'</span>'+(e.k==='shadh_box'?'<span class="tag">من مربع «القراءات الشاذة»</span>':'')+(e.u?'<span class="tag y">يراجعه شيخ</span>':'')+'</div>'+e.rd.map(r=>'<div><b>'+esc((r.r||[]).map(x=>RN[x]||x).join('، '))+'</b>'+(r.x?' (بخُلف)':'')+': '+esc(r.h||'')+'</div>').join('')+(e.b?'<div>الباقون: '+esc(e.b)+'</div>':'')+(e.v&&e.v.length?'<div class="bayt">'+e.v.map(esc).join('<br>')+'</div>':'')+'</div>';
+  const block=(T,X,none)=>{ if(!X.length) return '<h3>'+T+'</h3><div class="small">'+none+'</div>'; const A=X.filter(near), B=X.filter(e=>!near(e));
+    let h='<h3>'+T+(A.length?' في هذه الكلمة':' في هذه الآية')+'</h3>'+(A.length?A:B).map(item).join('');
+    if(A.length&&B.length) h+='<details><summary>بقية مواضع الخلاف في الآية ('+AR(B.length)+')</summary>'+B.map(item).join('')+'</details>'; return h; };
+  let h=block('القراءات العشر',L,'لا يذكر كتاب «الشامل» خلافًا في هذه الآية.');
+  if(QIR.v>=2) h+=block('القراءات الأربع الشاذة',K,'لا يذكر «الكامل المفصّل» شيئًا للقراء الأربعة في هذه الآية.');
+  return h+'<div class="small">المصدر: «الشامل في القراءات العشر»'+(QIR.v>=2?' و«الكامل المفصّل في القراءات الأربعة عشر» (القراء الأربعة: ابن محيصن، اليزيدي، الحسن البصري، الأعمش)':'')+'، من ملفك الخاص. ما عليه «يراجعه شيخ» لم يتضح في الكتاب.</div>'+(QIR.v>=2?'':'<div class="small">ملفك قديم وليس فيه القراءات الأربع الشاذة. اختر الملف الجديد qiraat.json.</div>'+QPICK);
 }
 window.__mus={openWord};
 // ---------- mushaf ----------
