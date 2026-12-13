@@ -392,6 +392,7 @@ function marksFor(a){ // word index -> 'r' | 'y' | 'd'
   else if(errs.length||lastErrs[k]) for(let w=0;w<=a.u.split(' ').length;w++) m[w]='d';
   for(const e of errs){ const w0=wordOfChar(a,e.uth[0]), w1=wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1)); for(let w=w0;w<=w1;w++) m[w]=(e.sev==='red'||m[w]==='r')?'r':'y'; }
   return m; }
+let BAN=null; fetch('data/banners.json?v=1').then(r=>r.json()).then(j=>{ BAN=j; if(hidden) drawOverlay(); }).catch(()=>{});
 function hideHTML(it,W,H,cache){ // hidden text: cover every text line edge to edge, keep marked words open, redraw ayah numbers
   const pct=(x,t)=>(x/t*100).toFixed(2)+'%', box=(c,x0,x1,y0,y1,inner)=>'<i class="'+c+'" style="left:'+pct(x0,W)+';top:'+pct(y0,H)+';width:'+pct(x1-x0,W)+';height:'+pct(y1-y0,H)+'">'+(inner||'')+'</i>';
   const xs=it.filter(o=>o.x0!=null); if(!xs.length) return '';
@@ -399,7 +400,8 @@ function hideHTML(it,W,H,cache){ // hidden text: cover every text line edge to e
   const rows=new Map(); for(const o of it){ const key=o.y0+':'+o.y1; if(!rows.has(key)) rows.set(key,{y0:o.y0,y1:o.y1,items:[]}); rows.get(key).items.push(o); }
   const R2=[...rows.values()].sort((a,b)=>a.y0-b.y0), top=R2[0].y0, bot=R2[R2.length-1].y1; let h='';
   for(const r of R2){
-    const y0=r.y0===top?Math.max(0,top-8):r.y0, y1=r.y1===bot?Math.min(H,bot+8):r.y1;
+    let y0=r.y0===top?Math.max(0,top-8):r.y0, y1=r.y1===bot?Math.min(H,bot+8):r.y1;
+    for(const b of ((BAN&&BAN[view]&&BAN[view][page])||[])){ if(Math.abs(b[0]-r.y1)<=3) y1=Math.max(y1,b[2]-1); if(Math.abs(b[1]-r.y0)<=3) y0=Math.min(y0,b[3]+2); }
     const holes=[];
     for(const o of r.items){ if(o.x0==null){ if(o.k.startsWith('B:')&&BSTATE[o.k.slice(2)]) holes.push([L,R]); continue; }
       const a=idx[o.k]; if(o.w<0) continue; const m=cache[o.k]||(cache[o.k]=marksFor(a)); if(m[o.w]) holes.push([Math.min(o.x0,o.x1),Math.max(o.x0,o.x1)]); }
