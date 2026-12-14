@@ -496,13 +496,20 @@ function fit(){ // size the script so that the 15 lines fill the page like the p
   fitSel();
 }
 // the green mark of the chosen ayah: measured on the word itself and its marks, so it wraps them exactly
-const FSC=document.createElement('canvas').getContext('2d');
+const FSC=document.createElement('canvas'), FSX=FSC.getContext('2d',{willReadFrequently:true});
+function inkOf(text,font,fz){ // draw the word with its marks and find how far the ink really goes above and below the baseline
+  const H=Math.ceil(fz*3), W=Math.ceil(fz*(text.length+2)), B=Math.ceil(fz*1.6); FSC.width=W; FSC.height=H;
+  FSX.clearRect(0,0,W,H); FSX.font=font; FSX.direction='rtl'; FSX.textAlign='right'; FSX.textBaseline='alphabetic'; FSX.fillStyle='#000'; FSX.fillText(text,W-fz*0.5,B);
+  const d=FSX.getImageData(0,0,W,H).data; let top=-1,bot=-1;
+  for(let y=0;y<H&&top<0;y++) for(let x=0;x<W;x++) if(d[(y*W+x)*4+3]>40){ top=y; break; }
+  for(let y=H-1;y>=0&&bot<0;y--) for(let x=0;x<W;x++) if(d[(y*W+x)*4+3]>40){ bot=y; break; }
+  const m=FSX.measureText(text); return top<0?null:{asc:B-top, desc:bot-B+1, fa:m.fontBoundingBoxAscent, fd:m.fontBoundingBoxDescent}; }
 function fitSel(){ const mp=$('mp'); if(!mp) return; const S=mp.querySelectorAll('.ln .aya.sel'); if(!S.length) return;
   for(const sp of S){ sp.style.paddingTop=sp.style.paddingBottom=''; const cs=getComputedStyle(sp), ln=sp.closest('.ln'); if(!ln) continue;
-    FSC.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily; const m=FSC.measureText(sp.textContent);
-    if(!m||m.actualBoundingBoxAscent==null||m.fontBoundingBoxAscent==null) continue; const fz=parseFloat(cs.fontSize)||20, g=Math.max(2,fz*0.06);
-    let top=m.actualBoundingBoxAscent-m.fontBoundingBoxAscent+g, bot=m.actualBoundingBoxDescent-m.fontBoundingBoxDescent+g;
-    const r=sp.getBoundingClientRect(), L=ln.getBoundingClientRect(), lh=L.height||fz*1.8, room=lh*0.1;
+    const fz=parseFloat(cs.fontSize)||20, k=inkOf(sp.textContent, cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily, fz); if(!k||k.fa==null) continue;
+    const g=Math.max(2,fz*0.07), r=sp.getBoundingClientRect(), L=ln.getBoundingClientRect(), lh=L.height||fz*1.8, room=lh*0.18;
+    // r is the span's content area: its top is the baseline minus the font's ascent
+    let top=k.asc-k.fa+g, bot=k.desc-k.fd+g;
     top=Math.min(top, r.top-(L.top-room)); bot=Math.min(bot, (L.bottom+room)-r.bottom);
     sp.style.paddingTop=Math.max(1,top).toFixed(1)+'px'; sp.style.paddingBottom=Math.max(1,bot).toFixed(1)+'px'; } }
 
