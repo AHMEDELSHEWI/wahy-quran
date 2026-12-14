@@ -507,7 +507,7 @@ function inkOf(text,font,fz){ // draw the word with its marks and find how far t
 function fitSel(){ const mp=$('mp'); if(!mp) return; const S=mp.querySelectorAll('.ln .aya.sel'); if(!S.length) return;
   for(const sp of S){ sp.style.paddingTop=sp.style.paddingBottom=''; const cs=getComputedStyle(sp), ln=sp.closest('.ln'); if(!ln) continue;
     const fz=parseFloat(cs.fontSize)||20, k=inkOf(sp.textContent, cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily, fz); if(!k||k.fa==null) continue;
-    const g=Math.max(2,fz*0.07), r=sp.getBoundingClientRect(), L=ln.getBoundingClientRect(), lh=L.height||fz*1.8, room=lh*0.18;
+    const g=Math.max(2,fz*0.07), r=sp.getBoundingClientRect(), L=ln.getBoundingClientRect(), lh=L.height||fz*1.8, room=lh*0.34;
     // find the baseline of the word on the screen, then reach exactly as far as its ink goes above and below it
     const bm=document.createElement('i'); bm.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline'; sp.appendChild(bm); const by=bm.getBoundingClientRect().top; bm.remove();
     let top=r.top-(by-k.asc-g), bot=(by+k.desc+g)-r.bottom;
