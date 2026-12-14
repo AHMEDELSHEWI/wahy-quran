@@ -510,7 +510,9 @@ function fitSel(){ const mp=$('mp'); if(!mp) return; const S=mp.querySelectorAll
     const g=Math.max(2,fz*0.07), r=sp.getBoundingClientRect(), L=ln.getBoundingClientRect(), lh=L.height||fz*1.8, room=lh*0.34;
     // find the baseline of the word on the screen, then reach exactly as far as its ink goes above and below it
     const bm=document.createElement('i'); bm.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline'; sp.appendChild(bm); const by=bm.getBoundingClientRect().top; bm.remove();
-    let top=r.top-(by-k.asc-g), bot=(by+k.desc+g)-r.bottom;
+    // the page colours letters in separate pieces, which can push the lower marks (kasra, small meem) a little further down than one piece of text shows
+    const tx=sp.textContent; let dsc=k.desc; if(/[\u0650\u064D\u08F2\u0656\u065F]/.test(tx)) dsc=Math.max(dsc,fz*0.74); if(/[\u06ED\u06E2]/.test(tx)) dsc=Math.max(dsc,fz*0.92);
+    let top=r.top-(by-k.asc-g), bot=(by+dsc+g)-r.bottom;
     top=Math.min(top, r.top-(L.top-room)); bot=Math.min(bot, (L.bottom+room)-r.bottom);
     sp.style.paddingTop=Math.max(1,top).toFixed(1)+'px'; sp.style.paddingBottom=Math.max(1,bot).toFixed(1)+'px'; } }
 
