@@ -1,0 +1,45 @@
+name: مصحح التلاوة — بناء تطبيق أندرويد
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'musahhih-apk/**'
+      - '.github/workflows/musahhih-apk.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: musahhih-apk
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: بناء التطبيق
+        working-directory: musahhih-apk
+        run: gradle --no-daemon assembleRelease
+      - name: تسمية الملف
+        run: cp musahhih-apk/app/build/outputs/apk/release/app-release.apk musahhih.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: musahhih-apk
+          path: musahhih.apk
+      - name: نشر نسخة للتحميل
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: musahhih-v${{ github.run_number }}
+          name: مصحح التلاوة — نسخة ${{ github.run_number }}
+          body: تطبيق أندرويد لبرنامج مصحح التلاوة. نزّل musahhih.apk وثبّته.
+          make_latest: true
+          files: musahhih.apk

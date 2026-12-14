@@ -5,10 +5,14 @@ on:
     branches: [ main, master ]
     paths-ignore:
       - 'musahhih/**'
+      - 'musahhih-apk/**'
+      - '.github/workflows/musahhih-apk.yml'
   pull_request:
     branches: [ main, master ]
     paths-ignore:
       - 'musahhih/**'
+      - 'musahhih-apk/**'
+      - '.github/workflows/musahhih-apk.yml'
   workflow_dispatch: {}
 
 jobs:

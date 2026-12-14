@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'io.github.ahmedelshewi.musahhih'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'io.github.ahmedelshewi.musahhih'
+        minSdk 24
+        targetSdk 34
+        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+        versionName "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+    signingConfigs {
+        // Fixed key kept in the repo so each new build installs over the old one.
+        apk { storeFile file('musahhih.keystore'); storePassword 'musahhih'; keyAlias 'musahhih'; keyPassword 'musahhih' }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.apk }
+        debug { signingConfig signingConfigs.apk }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { }
