@@ -33,7 +33,7 @@ input[type=number]{width:96px}
 .aya{cursor:pointer;border-radius:6px;padding:0 2px}
 .aya:hover{background:#f3f7f4}
 .aya.sel{background:#e3f1e9;box-shadow:0 0 0 2px #9fd0b5}
-.ln .aya.sel{background:rgba(46,140,85,.13);box-shadow:0 0 0 2px rgba(110,185,140,.75);padding:.5em .12em 1.05em;border-radius:.35em;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ln .aya.num.sel{padding:.2em .15em}
+.ln .aya.sel{background:rgba(46,140,85,.13);box-shadow:0 0 0 2px rgba(110,185,140,.75);padding:.12em .1em .2em;border-radius:.35em;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ln .aya.num.sel{padding:.2em .15em}
 .num{color:var(--gold);font-size:.8em;white-space:nowrap}
 .t6{color:#8b1a1a}.t45{color:#d6337f}.t246{color:#e8772e}.t2{color:#b8892b}.tg{color:#2e9e4a}.tq{color:#3aa3e0}.tf{color:#245f8f}.ts{color:#a7a7a7}
 .page.text{background:#fffaf0}
@@ -493,7 +493,19 @@ function fit(){ // size the script so that the 15 lines fill the page like the p
     let need=0; for(const c of ln.children) need+=c.getBoundingClientRect().width; const av=ln.clientWidth*0.99; if(need<=av) continue;
     let r=av/need; if(r<0.84){ ln.style.fontSize=(fs*r/0.84).toFixed(2)+'px'; r=0.84; }
     ln.classList.add('sq'); ln.style.transform='scaleX('+r.toFixed(4)+')'; }
+  fitSel();
 }
+// the green mark of the chosen ayah: measured on the word itself and its marks, so it wraps them exactly
+const FSC=document.createElement('canvas').getContext('2d');
+function fitSel(){ const mp=$('mp'); if(!mp) return; const S=mp.querySelectorAll('.ln .aya.sel'); if(!S.length) return;
+  for(const sp of S){ sp.style.paddingTop=sp.style.paddingBottom=''; const cs=getComputedStyle(sp), ln=sp.closest('.ln'); if(!ln) continue;
+    FSC.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily; const m=FSC.measureText(sp.textContent);
+    if(!m||m.actualBoundingBoxAscent==null||m.fontBoundingBoxAscent==null) continue; const fz=parseFloat(cs.fontSize)||20, g=Math.max(2,fz*0.06);
+    let top=m.actualBoundingBoxAscent-m.fontBoundingBoxAscent+g, bot=m.actualBoundingBoxDescent-m.fontBoundingBoxDescent+g;
+    const r=sp.getBoundingClientRect(), L=ln.getBoundingClientRect(), lh=L.height||fz*1.8, room=lh*0.1;
+    top=Math.min(top, r.top-(L.top-room)); bot=Math.min(bot, (L.bottom+room)-r.bottom);
+    sp.style.paddingTop=Math.max(1,top).toFixed(1)+'px'; sp.style.paddingBottom=Math.max(1,bot).toFixed(1)+'px'; } }
+
 window.addEventListener('resize',()=>{ clearTimeout(fit.t); fit.t=setTimeout(fit,120); });
 if(document.fonts) document.fonts.ready.then(()=>fit());
 function markWhere(){ const a=ayahsOfPage(page)[0]; $('where').innerHTML='صفحة '+AR(page)+' · '+esc(D.names[a.s-1])+'<br><span class="small">الجزء '+AR(juzOf(page))+' · اضغط للفهرس</span>'; }
