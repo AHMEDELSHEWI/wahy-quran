@@ -511,6 +511,7 @@ function fitSel(){ const mp=$('mp'); if(!mp) return; const S=mp.querySelectorAll
     // r is the span's content area: its top is the baseline minus the font's ascent
     let top=k.asc-k.fa+g, bot=k.desc-k.fd+g;
     top=Math.min(top, r.top-(L.top-room)); bot=Math.min(bot, (L.bottom+room)-r.bottom);
+    if(/dbg/.test(location.search)) document.title=[k.asc,k.desc,k.fa,k.fd,r.top.toFixed(0),r.height.toFixed(0),L.top.toFixed(0),L.height.toFixed(0),top.toFixed(1),bot.toFixed(1),fz].join(' ');
     sp.style.paddingTop=Math.max(1,top).toFixed(1)+'px'; sp.style.paddingBottom=Math.max(1,bot).toFixed(1)+'px'; } }
 
 window.addEventListener('resize',()=>{ clearTimeout(fit.t); fit.t=setTimeout(fit,120); });
