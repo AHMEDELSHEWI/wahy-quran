@@ -322,7 +322,7 @@ const ELog=(()=>{ const KEY='mus.log', DAY=864e5, GAP=[1,2,4,7,15,30];
     if(!L.length) h='<div class="ok">مفيش أخطاء محفوظة لسه. كل خطأ أحمر يطلع لك وانت بتسمّع هيتسجل هنا، ويرجع لك للمراجعة بعد يوم، ثم يومين، ثم ٤، ثم أسبوع، لحد ما يثبت.</div>';
     else { const due=L.filter(o=>o.due<=now); h+='<div class="small">'+(due.length?'عندك '+AR(due.length)+' موضع للمراجعة النهارده. سمّع الآية، ولو قرأتها صح هتتأجل للمراجعة اللي بعدها.':'مفيش مراجعة النهارده.')+'</div>';
       for(const o of L){ const a=idx[o.s+':'+o.a]; if(!a) continue;
-        h+='<div class="err'+(o.due<=now?'':' yellow')+'"><div><span class="t">'+esc(o.t||'')+'</span><span class="tag">'+(o.due<=now?'راجعها اليوم':esc(when(o.due)))+'</span><span class="tag">غلطت فيها '+AR(o.n)+(o.n===1?' مرة':' مرات')+'</span></div>'
+        h+='<div class="err'+(o.due<=now?'':' yellow')+'"><div><span class="t">'+esc(o.t||'')+'</span><span class="tag">'+(o.due<=now?'راجعها اليوم':esc(when(o.due)))+'</span><span class="tag">غلطت فيها '+(o.n===1?'مرة واحدة':o.n===2?'مرتين':AR(o.n)+' مرات')+'</span></div>'
           +'<div class="w"><i class="wq">'+esc(o.word||'')+'</i> — '+esc(placeName(a))+'</div><div>'+esc(o.d||'')+'</div>'
           +'<div style="margin-top:6px"><button class="go" data-logk="'+o.s+':'+o.a+'">اذهب للآية</button> <button class="go" data-logdel="'+esc(o.id)+'">امسحه</button></div></div>'; } }
     h=Tas.hist()+h; $('logBody').innerHTML=h; try{ $('logD').showModal(); }catch(e){ $('logD').setAttribute('open',''); } }
@@ -728,8 +728,9 @@ $('idx').addEventListener('click',e=>{ if(e.target===$('idx')) return $('idx').c
 $('idxClose').onclick=()=>$('idx').close();
 function upd(){ $('run').disabled=!(sel&&audio16&&session); $('demo').disabled=!sel; }
 // ---------- results ----------
+let DEMO=false;
 function show(a, errs, heard, append){
-  errs=Riw.adjust(a,errs); lastErrs[a.s+':'+a.a]=errs; render(); if(a.s>0) ELog.record(a,errs);
+  errs=Riw.adjust(a,errs); lastErrs[a.s+':'+a.a]=errs; render(); if(a.s>0&&!DEMO) ELog.record(a,errs);
   let h='<div class="panel"><h2>'+(a.s>0?'نتيجة سورة '+esc(D.names[a.s-1])+'، الآية '+AR(a.a):'نتيجة '+preName(a))+'</h2>';
   if(!errs.length) h+='<div class="ok">لم أجد خطأ في هذه الآية. بارك الله فيك.</div>';
   else h+='<div class="small">'+AR(errs.filter(e=>e.sev==='red').length)+' خطأ، و'+AR(errs.filter(e=>e.sev!=='red').length)+' موضع للمراجعة.</div>';
@@ -757,7 +758,7 @@ $('demo').onclick=()=>{
     else if(done===1 && /[َُ]$/.test(x)){ x=x.slice(0,-1)+'ِ'; done++; }
     out.push(x); }
   const pred=out.join('');
-  show(a, Engine.explain(a,pred,null), pred);
+  DEMO=true; try{ show(a, Engine.explain(a,pred,null), pred); } finally{ DEMO=false; }
   $('st').textContent='هذا مثال مصنوع: قصّرتُ مدًّا وغيّرتُ حركة، لترى كيف تظهر النتيجة.';
 };
 // ---------- audio ----------
