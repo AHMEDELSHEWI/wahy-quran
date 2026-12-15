@@ -282,6 +282,7 @@
     return { A, groups, gStart, onset, dur, pace, ids };
   }
   // groups whose length is judged by time: long madds and two-count ghunnahs
+  const CAL = { m4: { scale: 0.6, red: 3.6, yellow: 4.5 }, m6: { scale: 0.52, red: 6.5, yellow: 8 }, gh: { scale: 0.42, red: 1.9, yellow: 2.5 } };
   const TIMED_MADD = [2, 3, 4, 5], TIMED_GH = [14, 15, 16, 18, 19, 20, 21];
   function timedLengths(ay, tm) {
     const out = []; if (!tm || !(tm.pace > 0)) return out;
@@ -329,9 +330,13 @@
         if (t.last) continue;                                   // the last sound before a stop may be held as the reader likes
         const a = start[t.k], b = start[t.k] + groups[t.k].length, uth = [map[a], map[b - 1] + 1];
         if (out.some(e => e.uth && e.uth[0] < uth[1] && e.uth[1] > uth[0])) continue;
-        const lo = Math.min(...t.allowed), est = Math.round(t.est * 10) / 10;
-        if (t.kind === 'madd' && lo >= 4 && t.est < lo - 1.6) out.push({ uth, kind: 'madd', exp: groups[t.k], got: '', rules: [t.rule], expLen: t.allowed, predLen: Math.max(1, Math.round(t.est)), timed: est, byTime: 1, sev: t.est < lo - 2.2 ? 'red' : 'yellow', conf: 1 });
-        else if (t.kind === 'ghunnah' && t.est < 0.9) out.push({ uth, kind: 'ghunnah', exp: groups[t.k], got: '', rules: [t.rule], expLen: [2], predLen: Math.max(0, Math.round(t.est * 2) / 2), timed: est, byTime: 1, sev: t.est < 0.6 ? 'red' : 'yellow', conf: 1 });
+        const lo = Math.min(...t.allowed);
+        // limits measured on correct and shortened recitations of al-Husary and al-Minshawi (bench.html, Dec 2026):
+        // raw lengths run long, so each kind has its own scale to harakat and its own cut-off
+        const C = t.kind === 'ghunnah' ? CAL.gh : lo >= 6 ? CAL.m6 : CAL.m4;
+        if (!(t.kind === 'ghunnah' || lo >= 4)) continue;
+        if (t.est < C.yellow) { const h = Math.round(t.est * C.scale * 2) / 2;
+          out.push({ uth, kind: t.kind, exp: groups[t.k], got: '', rules: [t.rule], expLen: t.allowed, predLen: Math.min(h, lo - 0.5), timed: Math.min(h, lo - 0.5), byTime: 1, sev: t.est < C.red ? 'red' : 'yellow', conf: 1 }); }
       }
     }
     return out;
