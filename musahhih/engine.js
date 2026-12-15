@@ -266,19 +266,40 @@
     return { first, last, conf };
   }
   // keep an error only if the expected sound is really unlikely where it should be
-  function verify(ay, errs, lp, T, V, vocab) {
+  // timing of every sound group, and the reader's own pace (frames per haraka)
+  function timing(ay, lp, T, V, vocab) {
     const ids = [...ay.p].map(c => vocab.indexOf(c) + 1);
-    if (ids.some(x => x < 1) || !T) return errs;
-    const A = forcedAlign(lp, T, V, ids), map = ay.m, groups = chunk(ay.p);
-    // onset of each group (frames) to estimate durations at the reciter's own pace
+    if (ids.some(x => x < 1) || !T) return null;
+    const A = forcedAlign(lp, T, V, ids), groups = chunk(ay.p);
     const gStart = []; { let i = 0; for (const g of groups) { gStart.push(i); i += g.length; } gStart.push(i); }
     const onset = k => { for (let i = gStart[k]; i < gStart[k + 1]; i++) if (A.first[i] >= 0) return A.first[i]; return -1; };
     const dur = k => { const a = onset(k); let b = -1; for (let j = k + 1; j < groups.length && b < 0; j++) b = onset(j); if (b < 0) b = T; return a < 0 ? 0 : b - a; };
     // pace: frames per haraka, from natural madd groups (2 harakat) and short vowels in this ayah
     const per = [];
-    groups.forEach((g, k) => { const r = (ay.r[k] || []).find(x => x[0] === 1); if (r) per.push(dur(k) / 2); });
+    groups.forEach((g, k) => { if (k === groups.length - 1) return; const r = (ay.r[k] || []).find(x => x[0] === 1); if (r) per.push(dur(k) / 2); });
     if (per.length < 2) groups.forEach((g, k) => { if (k < groups.length - 1 && 'َُِ'.includes(g[g.length - 1]) && g.length === 2) per.push(dur(k)); });
     per.sort((a, b) => a - b); const pace = per.length ? per[per.length >> 1] : 0;
+    return { A, groups, gStart, onset, dur, pace, ids };
+  }
+  // groups whose length is judged by time: long madds and two-count ghunnahs
+  const TIMED_MADD = [2, 3, 4, 5], TIMED_GH = [14, 15, 16, 18, 19, 20, 21];
+  function timedLengths(ay, tm) {
+    const out = []; if (!tm || !(tm.pace > 0)) return out;
+    tm.groups.forEach((g, k) => {
+      const R = ay.r[k] || [], last = k === tm.groups.length - 1;
+      const m = R.find(x => TIMED_MADD.includes(x[0])), h = R.find(x => TIMED_GH.includes(x[0]) && x[1] === 2);
+      if (!m && !h) return; if (tm.onset(k) < 0) return;
+      const est = tm.dur(k) / tm.pace;
+      if (m) out.push({ k, kind: 'madd', rule: m, allowed: ALLOWED[m[0]] || [m[1]], est, last });
+      else out.push({ k, kind: 'ghunnah', rule: h, allowed: [2], est, last });
+    });
+    return out;
+  }
+  // keep an error only if the expected sound is really unlikely where it should be
+  function verify(ay, errs, lp, T, V, vocab) {
+    const tm = timing(ay, lp, T, V, vocab);
+    if (!tm) return errs;
+    const { A, groups, gStart, dur, pace } = tm, map = ay.m;
     const out = [];
     for (const e of errs) {
       if (e.kind === 'insert' && (e.uth[0] <= 0 || e.uth[0] >= ay.u.length - 1)) continue; // isti'adha, basmala or the next ayah
@@ -300,6 +321,18 @@
       if (c >= 0.3) continue;                      // expected sound is well supported: not an error
       if (c >= 0.1) { out.push({ ...e, sev: 'yellow' }); continue; }
       out.push(e);
+    }
+    // lengths the letters alone cannot show: a madd or a ghunnah held too short for this reader's pace
+    if (pace > 0) {
+      const start = []; { let s0 = 0; for (const g of groups) { start.push(s0); s0 += g.length; } }
+      for (const t of timedLengths(ay, tm)) {
+        if (t.last) continue;                                   // the last sound before a stop may be held as the reader likes
+        const a = start[t.k], b = start[t.k] + groups[t.k].length, uth = [map[a], map[b - 1] + 1];
+        if (out.some(e => e.uth && e.uth[0] < uth[1] && e.uth[1] > uth[0])) continue;
+        const lo = Math.min(...t.allowed), est = Math.round(t.est * 10) / 10;
+        if (t.kind === 'madd' && lo >= 4 && t.est < lo - 1.6) out.push({ uth, kind: 'madd', exp: groups[t.k], got: '', rules: [t.rule], expLen: t.allowed, predLen: Math.max(1, Math.round(t.est)), timed: est, byTime: 1, sev: t.est < lo - 2.2 ? 'red' : 'yellow', conf: 1 });
+        else if (t.kind === 'ghunnah' && t.est < 0.9) out.push({ uth, kind: 'ghunnah', exp: groups[t.k], got: '', rules: [t.rule], expLen: [2], predLen: Math.max(0, Math.round(t.est * 2) / 2), timed: est, byTime: 1, sev: t.est < 0.6 ? 'red' : 'yellow', conf: 1 });
+      }
     }
     return out;
   }
@@ -553,5 +586,5 @@
       return out;
     }
   }
-  root.Engine = { Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { timing, timedLengths, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

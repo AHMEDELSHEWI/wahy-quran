@@ -141,11 +141,12 @@ footer a{color:var(--green)}
 <div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جاري تحميل نص المصحف…</div></div>
 <div class="pnav"><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
 <dialog class="idx wd" id="wd" aria-label="الكلمة"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b id="wdT" style="font-size:20px;color:var(--green)"></b><button id="wdClose">إغلاق</button></div><div id="wdBody" style="padding:4px 14px 16px"></div></dialog>
+<dialog class="idx wd" id="logD" aria-label="سجل أخطائي"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">سجلّ أخطائي للمراجعة</b><button id="logClose">إغلاق</button></div><div id="logBody" style="padding:4px 14px 16px"></div></dialog>
 <dialog class="idx" id="idx" aria-label="الفهرس"><div class="top"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">اذهب إلى…</b><button id="idxClose">إغلاق</button></div>
 <div class="tabs" role="tablist"><button role="tab" data-t="s" aria-selected="true">السور</button><button role="tab" data-t="j" aria-selected="false">الأجزاء</button><button role="tab" data-t="p" aria-selected="false">رقم الصفحة</button></div></div>
 <div class="body" id="idxBody"></div></dialog>
 <details><summary>ألوان أحكام التجويد</summary><div class="legend2"><span class="t6">مدّ لازم ٦ حركات</span><span class="t45">مدّ واجب ٤ أو ٥</span><span class="t246">مدّ جائز ٢ أو ٤ أو ٦</span><span class="t2">مدّ طبيعي حركتان</span><span class="tg">غنّة</span><span class="tq">قلقلة</span><span class="tf">تفخيم</span><span class="ts">حرف لا يُنطق</span></div></details>
-<div class="dock"><div class="tools"><button id="goErr">الأخطاء</button><button id="hideBtn" aria-pressed="false">إخفاء النص</button></div><button class="fab" id="fab" aria-label="ابدأ التسميع">ابدأ</button></div>
+<div class="dock"><div class="tools"><button id="goErr">الأخطاء</button><button id="logBtn">أخطائي</button><button id="hideBtn" aria-pressed="false">إخفاء النص</button></div><button class="fab" id="fab" aria-label="ابدأ التسميع">ابدأ</button></div>
 <div class="legend" style="margin-top:8px"><span class="e-red">خطأ</span><span class="e-yellow">راجِع شيخك (البرنامج غير متأكد)</span><span class="small">اضغط على أي آية لاختيارها</span></div>
 </section>
 <section>
@@ -178,7 +179,7 @@ footer a{color:var(--green)}
 <p>النص: الرسم العثماني من مكتبة quran-transcript (رخصة MIT، مأخوذ من Tanzil). صور الصفحات: QuranHub/quran-pages-images (ملكية عامة) والمصحف المجوَّد الموجود في هذا المستودع. أسطر الصفحات ومواضع الكلمات: من بيانات مشروع quran-madina-html لطارق الديب (رخصة الوقف العامة 2.0)، ثم حدّدنا مكان كل كلمة على الصورة آليًا. الخط: Amiri Quran (رخصة SIL OFL). المحرك: HisnLabs Tajweed-v2 (رخصة Apache-2.0). الأبيات: من المكتبة الشاملة بعد التحقق الآلي.</p>
 <p>هذه أداة للتعلم الذاتي وليست بديلًا عن الشيخ المُجاز. قد تخطئ في 4 إلى 9 من كل 100 كلمة صحيحة.</p>
 </footer>
-<script src="engine.js?v=10"></script>
+<script src="engine.js?v=11"></script>
 <script src="mutashabih.js?v=1"></script>
 <script src="wordrules.js?v=2"></script><script src="tafsir.js?v=1"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
@@ -226,8 +227,8 @@ function ruleName(t){ return D.rules[t] ? D.rules[t][0] : ''; }
 function describe(e){
   const rn = (e.rules||[]).map(r=>ruleName(r[0])).filter(Boolean);
   switch(e.kind){
-    case 'madd': { const L=e.rules&&e.rules[0]&&e.rules[0][0]===5?'٤ أو ٥ (و٦ عند الوقف)':e.expLen.map(AR).join(' أو '); return {t:'المدّ', d:'المطلوب '+L+' حركات، والمسموع '+AR(e.predLen)+'.', r:rn[0]}; }
-    case 'ghunnah': return {t:'الغنّة', d:'المطلوب غنّة بمقدار '+AR(e.expLen[0])+' حركتين، والمسموع '+AR(e.predLen)+'.', r:rn[0]};
+    case 'madd': { const L=e.rules&&e.rules[0]&&e.rules[0][0]===5?'٤ أو ٥ (و٦ عند الوقف)':e.expLen.map(AR).join(' أو '); return {t:'المدّ', d:'المطلوب '+L+' حركات، و'+(e.timed!=null?'مددتَ حوالي '+AR(e.timed)+' حركة، مقيسةً بسرعة قراءتك أنت':'المسموع '+AR(e.predLen))+'.', r:rn[0]}; }
+    case 'ghunnah': return {t:'الغنّة', d:'المطلوب غنّة بمقدار حركتين، و'+(e.byTime?'غننتَ حوالي '+AR(e.timed)+' حركة، مقيسةً بسرعة قراءتك أنت':'المسموع '+AR(e.predLen))+'.', r:rn[0]};
     case 'shadda': return {t:'الشدّة', d:'الشدّة ناقصة: المطلوب '+say(e.exp)+'، والمسموع '+say(e.got)+'.', r:rn[0]};
     case 'haraka': return {t:'التشكيل', d:'المطلوب '+e.expH+'، وقرأتَ '+e.gotH+'.'};
     case 'delete': return {t:'حذف', d:'لم يُسمع '+say(e.exp)+'.', r:rn[0]};
@@ -240,6 +241,32 @@ function evidence(e){
   const r=(e.rules||[]).find(x=>RULE_V[x[0]]); const v=V[r?RULE_V[r[0]]:'tajweed'];
   return '<div class="bayt"><b>الدليل:</b> '+esc(v[0])+'<br><a href="'+v[2]+'">'+esc(v[1])+' · المكتبة الشاملة</a></div>';
 }
+// ---------- my mistakes: kept on this phone, brought back for review (1, 2, 4, 7, 15, 30 days) ----------
+const ELog=(()=>{ const KEY='mus.log', DAY=864e5, GAP=[1,2,4,7,15,30];
+  const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>{ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} };
+  function record(a,errs){ const L=load(), now=Date.now(), pre=a.s+':'+a.a+':', hit=new Set();
+    for(const e of errs){ if(e.sev!=='red'||!e.uth) continue; const w=wordOfChar(a,e.uth[0]), id=pre+w+':'+e.kind; hit.add(id); const x=describe(e);
+      const o=L[id]||{s:a.s,a:a.a,w,kind:e.kind,n:0,ok:0}; o.word=mutWords(a)[w]||''; o.t=x.t; o.d=x.d; o.n++; o.box=0; o.ok=0; o.last=now; o.due=now+DAY; L[id]=o; }
+    for(const id in L){ if(!id.startsWith(pre)||hit.has(id)) continue; const o=L[id]; if(now<o.due-DAY*0.5) continue; o.ok++; o.box=Math.min(GAP.length-1,(o.box||0)+1); o.last=now; o.due=now+GAP[o.box]*DAY; if(o.box>=GAP.length-1&&o.ok>=3) o.done=1; }
+    save(L); badge(); }
+  const list=()=>Object.entries(load()).map(([id,o])=>({id,...o})).filter(o=>!o.done).sort((x,y)=>x.due-y.due);
+  function badge(){ const n=list().filter(o=>o.due<=Date.now()).length; const b=$('logBtn'); if(b) b.textContent=n?'أخطائي ('+AR(n)+')':'أخطائي'; }
+  function when(t){ const d=Math.round((t-Date.now())/DAY); return d<=0?'اليوم':d===1?'بكرة':'بعد '+AR(d)+' أيام'; }
+  function open(){ const L=list(), now=Date.now(); let h='';
+    if(!L.length) h='<div class="ok">مفيش أخطاء محفوظة لسه. كل خطأ أحمر يطلع لك وانت بتسمّع هيتسجل هنا، ويرجع لك للمراجعة بعد يوم، ثم يومين، ثم ٤، ثم أسبوع، لحد ما يثبت.</div>';
+    else { const due=L.filter(o=>o.due<=now); h+='<div class="small">'+(due.length?'عندك '+AR(due.length)+' موضع للمراجعة النهارده. سمّع الآية، ولو قرأتها صح هتتأجل للمراجعة اللي بعدها.':'مفيش مراجعة النهارده.')+'</div>';
+      for(const o of L){ const a=idx[o.s+':'+o.a]; if(!a) continue;
+        h+='<div class="err'+(o.due<=now?'':' yellow')+'"><div><span class="t">'+esc(o.t||'')+'</span><span class="tag">'+(o.due<=now?'راجعها اليوم':esc(when(o.due)))+'</span><span class="tag">غلطت فيها '+AR(o.n)+(o.n===1?' مرة':' مرات')+'</span></div>'
+          +'<div class="w"><i class="wq">'+esc(o.word||'')+'</i> — '+esc(placeName(a))+'</div><div>'+esc(o.d||'')+'</div>'
+          +'<div style="margin-top:6px"><button class="go" data-logk="'+o.s+':'+o.a+'">اذهب للآية</button> <button class="go" data-logdel="'+esc(o.id)+'">امسحه</button></div></div>'; } }
+    $('logBody').innerHTML=h; try{ $('logD').showModal(); }catch(e){ $('logD').setAttribute('open',''); } }
+  function del(id){ const L=load(); delete L[id]; save(L); open(); badge(); }
+  return {record,open,del,badge,list};
+})();
+$('logBtn').onclick=()=>ELog.open(); $('logClose').onclick=()=>$('logD').close();
+$('logD').addEventListener('click',e=>{ const g=e.target.closest('[data-logk]'), d=e.target.closest('[data-logdel]');
+  if(g){ const a=idx[g.dataset.logk]; if(!a) return; $('logD').close(); sel=a; go(pageOf(a)); $('selInfo').textContent='الآية المختارة: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); upd(); }
+  else if(d) ELog.del(d.dataset.logdel); });
 // ---------- tap a word: its mistake, its look-alike ayat, a memorising tip ----------
 let mutReady=false;
 function mutWords(a){ const d=disp(a); return (Array.isArray(d)?d.join(''):d).split(' '); }
@@ -576,7 +603,7 @@ $('idxClose').onclick=()=>$('idx').close();
 function upd(){ $('run').disabled=!(sel&&audio16&&session); $('demo').disabled=!sel; }
 // ---------- results ----------
 function show(a, errs, heard, append){
-  lastErrs[a.s+':'+a.a]=errs; render();
+  lastErrs[a.s+':'+a.a]=errs; render(); if(a.s>0) ELog.record(a,errs);
   let h='<div class="panel"><h2>'+(a.s>0?'نتيجة سورة '+esc(D.names[a.s-1])+'، الآية '+AR(a.a):'نتيجة '+preName(a))+'</h2>';
   if(!errs.length) h+='<div class="ok">لم أجد خطأ في هذه الآية. بارك الله فيك.</div>';
   else h+='<div class="small">'+AR(errs.filter(e=>e.sev==='red').length)+' خطأ، و'+AR(errs.filter(e=>e.sev!=='red').length)+' موضع للمراجعة.</div>';
@@ -772,7 +799,7 @@ $('hideBtn').onclick=()=>{ hidden=!hidden; $('hideBtn').setAttribute('aria-press
     const r=await fetch('data/hafs.json?v=2'); const total=+r.headers.get('content-length')||0; const rd=r.body.getReader(); const parts=[]; let got=0;
     for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; $('load').textContent='جاري تحميل نص المصحف… '+AR(Math.round(got/1048576*10)/10)+' ميجا'+(total?' من '+AR(Math.round(total/1048576*10)/10):''); }
     const all=new Uint8Array(got); let o=0; for(const p of parts){ all.set(p,o); o+=p.length; }
-    D=JSON.parse(new TextDecoder().decode(all)); ayat=D.ayat; for(const a of ayat) idx[a.s+':'+a.a]=a;
+    D=JSON.parse(new TextDecoder().decode(all)); ayat=D.ayat; for(const a of ayat) idx[a.s+':'+a.a]=a; ELog.badge();
     Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals);
     try{ const er=await fetch('data/extra.json?v=1'); if(er.ok){ EXTRA=await er.json(); for(const x of EXTRA) idx[x.s+':'+x.a]=x; } }catch(e){}
     try{ const lr=await fetch('data/layout1405.json?v=1'); if(lr.ok) LAY=await lr.json(); }catch(e){}
