@@ -74,6 +74,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .idx .cur{background:var(--pale);border-color:var(--green)}
 .num{display:inline-grid;place-items:center;min-width:1.25em;height:1.25em;padding:0 .12em;border-radius:50%;border:2px double #b8892b;background:radial-gradient(circle,#fff 55%,#f3e6c4 56%);font-family:"Noto Naskh Arabic",serif;font-size:.5em;color:#6b4e12;vertical-align:middle;line-height:1}
 .hide .aya{color:transparent!important;text-shadow:0 0 0 transparent}.hide .aya span:not(.e-done):not(.e-red):not(.e-yellow){color:transparent!important}.hide .aya{background:repeating-linear-gradient(0deg,transparent 0 1.9em,#e6dcc4 1.9em 2em)}.hide .num{color:#6b4e12!important}
+.tasw{position:fixed;right:10px;left:10px;bottom:84px;z-index:30;background:#fff7e0;border:1.5px solid #c9a227;border-radius:12px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:560px;margin:auto}.tasr h2{color:var(--green)}
 .legend2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 12px;font-size:15px;margin-top:8px}.legend2 span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;margin-inline-end:6px;vertical-align:middle}
 .dock{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 4px;background:linear-gradient(transparent,#fff 30%)}
 .dock .tools{display:flex;gap:6px}.dock .tools button{border-radius:24px}
@@ -146,7 +147,7 @@ footer a{color:var(--green)}
 <div class="tabs" role="tablist"><button role="tab" data-t="s" aria-selected="true">السور</button><button role="tab" data-t="j" aria-selected="false">الأجزاء</button><button role="tab" data-t="p" aria-selected="false">رقم الصفحة</button></div></div>
 <div class="body" id="idxBody"></div></dialog>
 <details><summary>ألوان أحكام التجويد</summary><div class="legend2"><span class="t6">مدّ لازم ٦ حركات</span><span class="t45">مدّ واجب ٤ أو ٥</span><span class="t246">مدّ جائز ٢ أو ٤ أو ٦</span><span class="t2">مدّ طبيعي حركتان</span><span class="tg">غنّة</span><span class="tq">قلقلة</span><span class="tf">تفخيم</span><span class="ts">حرف لا يُنطق</span></div></details>
-<div class="dock"><div class="tools"><button id="goErr">الأخطاء</button><button id="logBtn">أخطائي</button><button id="hideBtn" aria-pressed="false">إخفاء النص</button></div><button class="fab" id="fab" aria-label="ابدأ التسميع">ابدأ</button></div>
+<div class="tasw" id="tasw" hidden></div><div class="dock"><div class="tools"><button id="goErr">الأخطاء</button><button id="logBtn">أخطائي</button><button id="hideBtn" aria-pressed="false">إخفاء النص</button><button id="hintBtn" hidden>ذكّرني</button></div><button class="fab" id="fab" aria-label="ابدأ التسميع">ابدأ</button></div>
 <div class="legend" style="margin-top:8px"><span class="e-red">خطأ</span><span class="e-yellow">راجِع شيخك (البرنامج غير متأكد)</span><span class="small">اضغط على أي آية لاختيارها</span></div>
 </section>
 <section>
@@ -156,6 +157,7 @@ footer a{color:var(--green)}
 <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="offTaj">حمّل المصحف الملوّن كله (حوالي ١٢٥ ميجا)</button><button class="go" id="offPlain">حمّل صفحة المصحف كلها (حوالي ٥٠ ميجا)</button></div>
 <div class="small" style="margin-top:6px">يحتاج إنترنت بس: التفسير، وفيديو الشاطبية، وصوت الشيخ في المقارنة (وبعد ما تسمعه مرة يتحفظ).</div>
 </div>
+<div class="panel" id="riwBox"><h2>الرواية</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>أنا بقرأ برواية:</span><span id="riwSlot"></span></div><div class="small" id="riwState"></div></div>
 <div class="panel" id="modelBox">
 <h2>محرّك السماع</h2>
 <div id="modelState" class="status" aria-live="polite">جاري تجهيز المحرك…</div>
@@ -323,7 +325,7 @@ const ELog=(()=>{ const KEY='mus.log', DAY=864e5, GAP=[1,2,4,7,15,30];
         h+='<div class="err'+(o.due<=now?'':' yellow')+'"><div><span class="t">'+esc(o.t||'')+'</span><span class="tag">'+(o.due<=now?'راجعها اليوم':esc(when(o.due)))+'</span><span class="tag">غلطت فيها '+AR(o.n)+(o.n===1?' مرة':' مرات')+'</span></div>'
           +'<div class="w"><i class="wq">'+esc(o.word||'')+'</i> — '+esc(placeName(a))+'</div><div>'+esc(o.d||'')+'</div>'
           +'<div style="margin-top:6px"><button class="go" data-logk="'+o.s+':'+o.a+'">اذهب للآية</button> <button class="go" data-logdel="'+esc(o.id)+'">امسحه</button></div></div>'; } }
-    $('logBody').innerHTML=h; try{ $('logD').showModal(); }catch(e){ $('logD').setAttribute('open',''); } }
+    h=Tas.hist()+h; $('logBody').innerHTML=h; try{ $('logD').showModal(); }catch(e){ $('logD').setAttribute('open',''); } }
   function del(id){ const L=load(); delete L[id]; save(L); open(); badge(); }
   return {record,open,del,badge,list};
 })();
@@ -331,6 +333,66 @@ $('logBtn').onclick=()=>ELog.open(); $('logClose').onclick=()=>$('logD').close()
 $('logD').addEventListener('click',e=>{ const g=e.target.closest('[data-logk]'), d=e.target.closest('[data-logdel]');
   if(g){ const a=idx[g.dataset.logk]; if(!a) return; $('logD').close(); sel=a; go(pageOf(a)); $('selInfo').textContent='الآية المختارة: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); upd(); }
   else if(d) ELog.del(d.dataset.logdel); });
+// ---------- memorising mode (text hidden): look-alike warnings before the trap, hints, a score per page ----------
+const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Set(), traps=null, trapAi=-1, shown=null, hideT=0;
+  const on=()=>hidden&&!!live;
+  const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>{ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} };
+  function box(html){ const b=$('tasw'); if(!b) return; clearTimeout(hideT); if(!html){ b.hidden=true; b.innerHTML=''; shown=null; return; } b.innerHTML=html; b.hidden=false; }
+  function trapsOf(a){ const ai=ayat.indexOf(a); if(ai===trapAi) return traps; if(!mutReady){ Mutashabih.build(ayat); mutReady=true; }
+    const n=a.u.split(' ').length; trapAi=ai; traps=Mutashabih.find(ai,-1,8).filter(r=>r.here[1]<n&&r.len>=3&&r.there[1]<ayat[r.other].u.split(' ').length); return traps; }
+  function watch(a,upto){ if(!on()||!a||a.s===0) return; const wd=wordOfChar(a,upto||0), ai=ayat.indexOf(a);
+    if(shown&&(shown.ai!==ai||wd>shown.end)) box('');
+    for(const r of trapsOf(a)){ const id=ai+':'+r.other+':'+r.here[1]; if(warned.has(id)) continue;
+      if(wd>=Math.max(r.here[0],r.here[1]-2)&&wd<r.here[1]){ warned.add(id); const o=ayat[r.other], w=mutWords(a), ow=mutWords(o), s0=Math.max(r.here[0],r.here[1]-2);
+        shown={ai,end:r.here[1],here:w[r.here[1]]||'',there:ow[r.there[1]]||'',o};
+        box('<b>انتبه، الجاي موضع متشابه</b><div>«'+esc(w.slice(s0,r.here[1]).join(' '))+'» هنا تكملتها غير اللي في '+esc(placeName(o))+'.</div><div style="margin-top:6px"><button class="go" data-tasx="1">اكشف التكملة</button> <button class="go" data-tasx="0">تمام</button></div>');
+        if(cur) cur.warn++; break; } } }
+  function hint(){ if(!live||!sel) return; const a=sel, k=a.s+':'+a.a, wd=wordOfChar(a,doneUpto[k]||0), w=mutWords(a)[wd]; if(!w) return;
+    if(cur) cur.hint++; box('<div>الكلمة الجاية: <b class="wq" style="font-size:22px">'+esc(w)+'</b></div>'); hideT=setTimeout(()=>box(''),3500); }
+  function ayah(a,errs){ if(!on()||!a||a.s===0) return; const p=pageOf(a); if(cur&&cur.p!==p) finish(); if(!cur) cur={p,ay:new Set(),red:0,yel:0,hint:0,warn:0,t:Date.now()};
+    const k=a.s+':'+a.a; if(cur.ay.has(k)) return; cur.ay.add(k); for(const e of errs){ if(e.sev==='red') cur.red++; else cur.yel++; } }
+  function finish(){ box(''); const c=cur; cur=null; warned.clear(); if(!c||!c.ay.size) return;
+    const sc=Math.max(0,Math.round((10-c.red-0.25*c.yel-0.5*c.hint)*2)/2), all=ayahsOfPage(c.p).filter(a=>a.s>0).length;
+    const H=load(), L=H[c.p]||[]; const best=L.reduce((m,x)=>Math.max(m,x.sc),-1); L.push({t:Date.now(),sc,n:c.ay.size,of:all,red:c.red,yel:c.yel,hint:c.hint}); H[c.p]=L.slice(-8); save(H);
+    const msg=sc>=9?'ما شاء الله، حفظ متقن.':sc>=7?'حفظ جيد، راجع المواضع الحمراء.':sc>=5?'محتاج مراجعة للوجه ده.':'الوجه ده محتاج تثبيت قبل ما تنتقل.';
+    $('results').insertAdjacentHTML('afterbegin','<div class="panel tasr"><h2>درجة تسميع الصفحة '+AR(c.p)+': '+AR(sc)+' من ١٠</h2><div>'+msg+'</div><div class="small">سمّعت '+AR(c.ay.size)+' من '+AR(all)+' آية، فيها '+AR(c.red)+' خطأ أحمر، و'+AR(c.yel)+' تنبيه أصفر، واستعنت بالتذكير '+AR(c.hint)+' مرة.'+(best>=0?' أحسن درجة قبل كده للصفحة دي: '+AR(best)+'.':'')+'</div></div>'); }
+  function hist(){ const H=load(), ps=Object.keys(H).map(Number).sort((a,b)=>a-b); if(!ps.length) return '';
+    let h='<h3 style="color:var(--green);margin:14px 0 6px">درجات التسميع</h3><table class="ctab"><tr><th>الصفحة</th><th>آخر درجة</th><th>أحسن درجة</th><th>مرات</th></tr>';
+    for(const p of ps){ const L=H[p], last=L[L.length-1]; h+='<tr'+(last.sc<7?' class="cbad"':'')+'><td><button class="mini" data-tasp="'+p+'">'+AR(p)+'</button></td><td>'+AR(last.sc)+'</td><td>'+AR(Math.max(...L.map(x=>x.sc)))+'</td><td>'+AR(L.length)+'</td></tr>'; }
+    return h+'</table>'; }
+  document.addEventListener('click',e=>{ const x=e.target.closest&&e.target.closest('[data-tasx],[data-tasp]'); if(!x) return;
+    if(x.dataset.tasp){ $('logD').close(); go(+x.dataset.tasp); return; }
+    if(x.dataset.tasx==='1'&&shown){ if(cur) cur.hint++; box('<div>هنا: <b class="wq" style="font-size:22px">'+esc(shown.here)+'</b></div><div class="small">وفي '+esc(placeName(shown.o))+': «'+esc(shown.there)+'»</div>'); hideT=setTimeout(()=>box(''),5000); }
+    else box(''); });
+  return {watch,hint,ayah,finish,hist};
+})();
+// ---------- riwaya: which transmission the reciter follows; uses the private readings file on this phone ----------
+const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shuba','شعبة عن عاصم',['shuba','asim']],['qalun','قالون عن نافع',['qalun','nafi']],['warsh','ورش عن نافع',['warsh','nafi']],
+  ['bazzi','البزي عن ابن كثير',['bazzi','ibn_kathir']],['qunbul','قنبل عن ابن كثير',['qunbul','ibn_kathir']],['duri_abi_amr','الدوري عن أبي عمرو',['duri_abi_amr','abu_amr']],['susi','السوسي عن أبي عمرو',['susi','abu_amr']],
+  ['hisham','هشام عن ابن عامر',['hisham','ibn_amir']],['ibn_dhakwan','ابن ذكوان عن ابن عامر',['ibn_dhakwan','ibn_amir']],['khalaf_an_hamza','خلف عن حمزة',['khalaf_an_hamza','hamza']],['khallad','خلاد عن حمزة',['khallad','hamza']],
+  ['abu_al_harith','أبو الحارث عن الكسائي',['abu_al_harith','kisai']],['duri_kisai','الدوري عن الكسائي',['duri_kisai','kisai']],['ibn_wardan','ابن وردان عن أبي جعفر',['ibn_wardan','abu_jafar']],['ibn_jammaz','ابن جماز عن أبي جعفر',['ibn_jammaz','abu_jafar']],
+  ['ruways','رويس عن يعقوب',['ruways','yaqub']],['rawh','روح عن يعقوب',['rawh','yaqub']],['khalaf_al_ashir','خلف العاشر',['khalaf_al_ashir']]];
+  let cur='hafs'; try{ cur=localStorage.getItem('mus.riw')||'hafs'; }catch(e){} if(!L.some(x=>x[0]===cur)) cur='hafs';
+  const name=()=>(L.find(x=>x[0]===cur)||L[0])[1], ids=()=>(L.find(x=>x[0]===cur)||L[0])[2], HAFS=['hafs','asim'];
+  const cache={};
+  function span(a,w){ const S=Mutashabih.strip, aw=a.u.split(' ').map(S), pw=w.split(' ').map(S); for(let i=0;i+pw.length<=aw.length;i++){ let ok=true; for(let j=0;j<pw.length;j++) if(aw[i+j]!==pw[j]){ ok=false; break; } if(ok) return [i,i+pw.length-1]; } return null; }
+  function diffs(a){ if(cur==='hafs'||!QIR) return []; const k=a.s+':'+a.a+':'+cur; if(cache[k]) return cache[k]; const me=ids(), out=[];
+    for(const e of (QIR.ayat[a.s+':'+a.a]||[])){ if(e.s==='k') continue;
+      if(e.t==='other'&&!(e.rd||[]).some(r=>r.r.some(x=>me.includes(x)))){ const hr=(e.rd||[]).find(r=>r.r.some(x=>HAFS.includes(x))); if(hr){ out.push({w:e.w,h:'تُقرأ بخلاف حفص (قراءة حفص ومن معه: '+hr.h+')',sp:span(a,e.w),t:e.t}); continue; } }
+      for(const r of e.rd||[]){ if(!r.r.some(x=>me.includes(x))) continue; if(r.r.some(x=>HAFS.includes(x))) continue;
+        const sp=span(a,e.w); out.push({w:e.w,h:r.h,sp,t:e.t}); break; } }
+    return (cache[k]=out); }
+  function adjust(a,errs){ if(cur==='hafs'||!QIR||!a||a.s===0) return errs; const D=diffs(a).filter(d=>d.sp); if(!D.length) return errs;
+    for(const e of errs){ if(!e.uth) continue; const w0=wordOfChar(a,e.uth[0]), w1=wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1)); const d=D.find(d=>w1>=d.sp[0]-1&&w0<=d.sp[1]+1); if(d){ e.sev='yellow'; e.riw=d.h; } }
+    return errs; }
+  function note(a){ if(cur==='hafs'||a.s===0) return ''; if(!QIR) return '<div class="small" style="margin-top:6px">اخترت رواية '+esc(name())+'، لكن ملف القراءات مش محمَّل على الجهاز ده، فالتصحيح هنا على حفص.</div>';
+    const D=diffs(a); if(!D.length) return '<div class="small" style="margin-top:6px">رواية '+esc(name())+': مفيش خلاف عن حفص مسجَّل في الآية دي.</div>';
+    let h='<details open class="riwn"><summary>رواية '+esc(name())+' في هذه الآية ('+AR(D.length)+')</summary>'; for(const d of D) h+='<div><i class="wq">'+esc(d.w)+'</i>: '+esc(d.h)+'</div>'; return h+'</details>'; }
+  function sel(){ return '<select id="riwSel" aria-label="الرواية">'+L.map(x=>'<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>'; }
+  document.addEventListener('change',e=>{ if(e.target&&e.target.id==='riwSel'){ cur=e.target.value; try{ localStorage.setItem('mus.riw',cur); }catch(x){} if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } msg(); } });
+  function msg(){ const el=$('riwState'); if(!el) return; el.textContent=cur==='hafs'?'التصحيح على رواية حفص عن عاصم.':!QIR?'اخترت رواية '+name()+'. اختر ملف القراءات (فوق في «محرّك السماع») عشان أعرف مواضع الخلاف.':'رواية '+name()+': المواضع اللي تختلف فيها عن حفص مش هتتعلّم خطأ أحمر، وهتظهر لك قراءتها تحت كل آية. البرنامج لسه بيسمع بأذن حفص، فراجع شيخك في المواضع دي.'; }
+  return {sel,adjust,note,msg,name,cur:()=>cur};
+})();
 // ---------- tap a word: its mistake, its look-alike ayat, a memorising tip ----------
 let mutReady=false;
 function mutWords(a){ const d=disp(a); return (Array.isArray(d)?d.join(''):d).split(' '); }
@@ -411,7 +473,7 @@ function qShow(msg,bad){
   const old=QIR&&!(QIR.v>=4), ok=!!QIR&&!bad&&!old, t=msg||(old?'ملف القراءات عندك قديم، وليس فيه شرح «تقريب المعاني» تحت الفيديو. اختر الملف الجديد qiraat.json.':QIR?'ملف القراءات محمَّل ✓ ('+AR(qCount())+' آية فيها خلاف، مع أبيات الشاطبية بصوت أحمد الشافعي وشرح «تقريب المعاني»). اضغط أي كلمة في المصحف.':'ملف القراءات غير محمَّل. اختره مرة واحدة فيبقى محفوظًا على جهازك.');
   $('qState').textContent=t; const b=$('qbar'); b.className='qbar '+(ok?'ok':'no'); b.innerHTML='<span>'+esc(t)+'</span>'+(ok?'':QPICK);
 }
-function setQir(j){ if(j&&j.ayat&&typeof j.ayat==='object'&&Object.keys(j.ayat).length){ QIR=j; qShow(); return true; } return false; }
+function setQir(j){ if(j&&j.ayat&&typeof j.ayat==='object'&&Object.keys(j.ayat).length){ QIR=j; qShow(); try{ Riw.msg(); }catch(e){} return true; } return false; }
 async function qLoadFile(f){
   if(!f) return false; qShow('جاري قراءة الملف «'+f.name+'»…',true);
   let t; try{ t=await f.text(); }catch(e){ qShow('تعذّر فتح الملف. جرّب اختياره مرة أخرى.',true); return false; }
@@ -667,15 +729,16 @@ $('idxClose').onclick=()=>$('idx').close();
 function upd(){ $('run').disabled=!(sel&&audio16&&session); $('demo').disabled=!sel; }
 // ---------- results ----------
 function show(a, errs, heard, append){
-  lastErrs[a.s+':'+a.a]=errs; render(); if(a.s>0) ELog.record(a,errs);
+  errs=Riw.adjust(a,errs); lastErrs[a.s+':'+a.a]=errs; render(); if(a.s>0) ELog.record(a,errs);
   let h='<div class="panel"><h2>'+(a.s>0?'نتيجة سورة '+esc(D.names[a.s-1])+'، الآية '+AR(a.a):'نتيجة '+preName(a))+'</h2>';
   if(!errs.length) h+='<div class="ok">لم أجد خطأ في هذه الآية. بارك الله فيك.</div>';
   else h+='<div class="small">'+AR(errs.filter(e=>e.sev==='red').length)+' خطأ، و'+AR(errs.filter(e=>e.sev!=='red').length)+' موضع للمراجعة.</div>';
   for(const e of errs){
     const x=describe(e); const word=wordAt(a,e.uth[0]);
     h+='<div class="err'+(e.sev==='red'?'':' yellow')+'"><div><span class="t">'+x.t+'</span>'+(x.r?'<span class="tag">'+esc(x.r)+'</span>':'')+'<span class="tag '+(e.sev==='red'?'r">خطأ':'y">راجِع')+'</span></div>'
-      +'<div class="w">'+word+'</div><div>'+esc(x.d)+'</div>'+evidence(e)+'</div>';
+      +'<div class="w">'+word+'</div><div>'+esc(x.d)+'</div>'+(e.riw?'<div class="small" style="color:#6b4e12">في رواية '+esc(Riw.name())+': '+esc(e.riw)+'. ممكن يكون ده قراءتك الصحيحة.</div>':'')+evidence(e)+'</div>';
   }
+  if(a.s>0) h+=Riw.note(a);
   if(a.s>0) h+='<div class="cmpbox" id="cmp-'+a.s+'-'+a.a+'"><button class="go" data-cmp="'+a.s+':'+a.a+'">🎧 قارن قراءتك بالشيخ</button></div>';
   if(heard!=null) h+='<details><summary>ما سمعه البرنامج (بالرسم الصوتي)</summary><div class="heard">'+esc(heard)+'</div><div class="small">المطلوب: '+esc(a.p)+'</div></details>';
   if(append) $('results').insertAdjacentHTML('afterbegin',h+'</div>'); else $('results').innerHTML=h+'</div>';
@@ -809,7 +872,7 @@ async function startLive(){
   src.connect(proc); proc.connect(ac.destination);
   $('mic').textContent='إيقاف'; $('mic').classList.add('on'); $('fab').textContent='إيقاف'; $('fab').classList.add('on');
   $('lst').textContent='اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.'; $('lat').textContent='';
-  live.timer=setTimeout(loop,300);
+  live.timer=setTimeout(loop,300); $('hintBtn').hidden=!hidden;
 }
 function handleStep(r){
   if(!r) return; const tr=live?live.tr:null;
@@ -820,8 +883,8 @@ function handleStep(r){
     else if(e.t==='search') $('lst').textContent='أبحث عن الموضع الذي تقرؤه…';
     else if(e.t==='nobasmala'){ delete PRE['0:2']; drawPre(); }
     else if(e.t==='lost') $('lst').textContent='انتقلتَ إلى موضع آخر… أبحث عنه الآن.';
-    else if(e.t==='commit'&&tr) lastErrs[k]=(tr.errs[k]||[]).slice();
-    else if(e.t==='ayah'){ delete doneUpto[k]; if(a.s>0&&tr) Cmp.keepLive(a,tr.stream); show(a,e.errs.slice(),null,true);
+    else if(e.t==='commit'&&tr) lastErrs[k]=Riw.adjust(a,(tr.errs[k]||[]).map(x=>Object.assign({},x)));
+    else if(e.t==='ayah'){ delete doneUpto[k]; if(a.s>0&&tr) Cmp.keepLive(a,tr.stream); Tas.ayah(a,e.errs); show(a,e.errs.slice(),null,true);
       if(a.s===0){ const st=e.errs.some(x=>x.sev==='red')?'r':e.errs.length?'y':'d'; PRE[k]={state:st};
         if(a.a===2){ const s2=e.basmFor>=0&&TAY[e.basmFor]?TAY[e.basmFor].s:null; if(s2) BSTATE[s2]=st; }
         drawPre(); } }
@@ -831,6 +894,7 @@ function handleStep(r){
     const a=ayat[tr.ai], k=a.s+':'+a.a;
     if(sel!==a){ sel=a; if(pageOf(a)!==page) go(pageOf(a)); $('lst').textContent='تابِع: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a)+'.'; }
     if(r.upto!=null) doneUpto[k]=r.upto||doneUpto[k]||0;
+    Tas.watch(a,doneUpto[k]);
   }
   if(r.lag!=null&&live){ live.lags.push(r.lag+0.5); if(live.lags.length>8) live.lags.shift();
     const avg=live.lags.reduce((x,y)=>x+y,0)/live.lags.length;
@@ -850,21 +914,22 @@ async function stopLive(){
   for(let i=0;i<100&&L.busy;i++) await new Promise(r=>setTimeout(r,100));
   try{ if(L.tr.mode==='track'){ L.busy=true; const r=await L.tr.step(true); handleStep(r);
       const a=TAY[L.tr.ai]; if(a){ const k=a.s+':'+a.a; if(L.tr.c>0&&doneUpto[k]){ delete doneUpto[k]; show(a,(L.tr.errs[k]||[]).slice(),null,true); } } } }catch(e){}
-  live=null; $('mic').textContent='ابدأ التسميع'; $('mic').classList.remove('on'); $('fab').textContent='ابدأ'; $('fab').classList.remove('on'); $('lvl').style.width='0'; $('lst').textContent='توقّف التسميع.'; render();
+  live=null; Tas.finish(); $('hintBtn').hidden=true; $('mic').textContent='ابدأ التسميع'; $('mic').classList.remove('on'); $('fab').textContent='ابدأ'; $('fab').classList.remove('on'); $('lvl').style.width='0'; $('lst').textContent='توقّف التسميع.'; render();
 }
 function clearMarks(all){ lastErrs={}; doneUpto={}; if(all!==false) $('results').innerHTML=''; $('st').textContent=''; render(); }
 $('reset').onclick=()=>{ if(live) stopLive(); clearMarks(true); PRE={}; for(const k in BSTATE) delete BSTATE[k]; drawPre(); $('results').innerHTML=''; $('lst').textContent='تم مسح العلامات. اختر آية وابدأ من جديد.'; };
 $('mic').onclick=()=>live?stopLive():startLive();
 $('fab').onclick=()=>live?stopLive():startLive();
 $('goErr').onclick=()=>$('results').scrollIntoView({behavior:'smooth'});
-$('hideBtn').onclick=()=>{ hidden=!hidden; $('hideBtn').setAttribute('aria-pressed',String(hidden)); $('hideBtn').textContent=hidden?'إظهار النص':'إخفاء النص'; render(); };
+$('hintBtn').onclick=()=>Tas.hint();
+$('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden; if(!hidden) Tas.finish(); $('hideBtn').setAttribute('aria-pressed',String(hidden)); $('hideBtn').textContent=hidden?'إظهار النص':'إخفاء النص'; render(); };
 // ---------- start ----------
 (async()=>{
   try{
     const r=await fetch('data/hafs.json?v=2'); const total=+r.headers.get('content-length')||0; const rd=r.body.getReader(); const parts=[]; let got=0;
     for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; $('load').textContent='جاري تحميل نص المصحف… '+AR(Math.round(got/1048576*10)/10)+' ميجا'+(total?' من '+AR(Math.round(total/1048576*10)/10):''); }
     const all=new Uint8Array(got); let o=0; for(const p of parts){ all.set(p,o); o+=p.length; }
-    D=JSON.parse(new TextDecoder().decode(all)); ayat=D.ayat; for(const a of ayat) idx[a.s+':'+a.a]=a; ELog.badge();
+    D=JSON.parse(new TextDecoder().decode(all)); ayat=D.ayat; for(const a of ayat) idx[a.s+':'+a.a]=a; ELog.badge(); $('riwSlot').innerHTML=Riw.sel(); if(Riw.cur()!=='hafs'){ Mutashabih.build(ayat); mutReady=true; } Riw.msg();
     Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals);
     try{ const er=await fetch('data/extra.json?v=1'); if(er.ok){ EXTRA=await er.json(); for(const x of EXTRA) idx[x.s+':'+x.a]=x; } }catch(e){}
     try{ const lr=await fetch('data/layout1405.json?v=1'); if(lr.ok) LAY=await lr.json(); }catch(e){}

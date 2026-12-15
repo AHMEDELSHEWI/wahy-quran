@@ -113,6 +113,13 @@ async function run(){
   try{ localStorage.setItem('mus.bench',JSON.stringify({at:new Date().toISOString(),...R,rows:R.rows})); }catch(e){}
   document.title='BENCH '+JSON.stringify({ayat:R.ayat,words:R.words,red:R.red,yellow:R.yellow,kinds:R.kinds,cal:Object.fromEntries(Object.entries(R.CAL).map(([k,v])=>{ v=v.slice().sort((a,b)=>a-b); return [k,[v.length,+v[Math.floor(.1*v.length)].toFixed(2),+v[Math.floor(.5*v.length)].toFixed(2),+v[Math.min(v.length-1,Math.floor(.9*v.length))].toFixed(2)]]; }))});
 }
+
+function calHTML(C){ if(!C) return ''; const rows=Object.entries(C).sort(); if(!rows.length) return '';
+  let h='<details open style="margin-top:10px"><summary>قياس الطول بالحركات (معايرة)</summary><table id="cal"><tr><th>النوع</th><th>العدد</th><th>١٠٪</th><th>الوسيط</th><th>٩٠٪</th></tr>';
+  for(const [k,v0] of rows){ const v=v0.slice().sort((a,b)=>a-b), q=f=>v[Math.min(v.length-1,Math.floor(f*v.length))].toFixed(2); h+='<tr><td>'+k+'</td><td>'+v.length+'</td><td>'+q(.1)+'</td><td>'+q(.5)+'</td><td>'+q(.9)+'</td></tr>'; }
+  return h+'</table></details>'; }
+function drawSaved(){ try{ const R=JSON.parse(localStorage.getItem('mus.bench')); if(R&&R.CAL){ const d=document.createElement('div'); d.className='card'; d.innerHTML='<div class="small">آخر اختبار محفوظ ('+R.at+')</div>'+calHTML(R.CAL); document.body.appendChild(d); } }catch(e){} }
+window.addEventListener('load',drawSaved);
 function pct(a,b){ return b?AR(Math.round(100*a/b))+'٪':'—'; }
 function draw(R){
   const K=R.kinds; let h='<div class="card"><div>الآيات المختبرة: <b>'+AR(R.ayat)+'</b>، والكلمات: <b>'+AR(R.words)+'</b></div>';
