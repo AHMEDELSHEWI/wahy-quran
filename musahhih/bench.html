@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار دقة مُصحِّح التلاوة</title>
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#fff;color:#1d2b24;margin:0;padding:16px;line-height:1.7;font-size:17px}
+h1{color:#0f6b4f;font-size:22px;margin:0 0 6px}
+.card{border:1px solid #dde7e1;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fbfdfc}
+button{font-size:18px;padding:10px 18px;border-radius:10px;border:0;background:#0f6b4f;color:#fff}
+button:disabled{opacity:.5}
+select{font-size:17px;padding:6px;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid #dde7e1;padding:5px 6px;text-align:center}
+th{background:#eef6f1}
+.big{font-size:26px;font-weight:bold;color:#0f6b4f}
+.bad{color:#c8102e}.small{font-size:13px;color:#555}
+#log{font-size:13px;color:#444;max-height:260px;overflow:auto;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1>اختبار دقة مُصحِّح التلاوة</h1>
+<div class="small">يأخذ قراءات صحيحة لمشايخ معروفين، ثم يصنع فيها أخطاء معروفة (يقصّر مدًّا، يقصّر غنة، يحذف كلمة)، ويحسب كم خطأ التقطه البرنامج، وكم مرة نبّه على شيء صحيح.</div>
+<div class="card">
+  <div>عدد الآيات: <select id="n"><option value="6">٦ (سريع)</option><option value="20">٢٠</option><option value="40" selected>٤٠</option></select>
+  القارئ: <select id="rec"><option value="both">الحصري والمنشاوي</option><option value="husary">الحصري</option><option value="minshawi">المنشاوي</option></select></div>
+  <div style="margin-top:10px"><button id="go" disabled>ابدأ الاختبار</button> <span id="st">جاري تجهيز المحرك…</span></div>
+</div>
+<div id="sum"></div>
+<div id="tbl"></div>
+<details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
+<script src="engine.js?v=10"></script>
+<script src="ort/ort.wasm.min.js?v=1311"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const logl=t=>{ $('log').textContent+=t+'\n'; };
+// test ayat: one per surah with a long madd and a two-count ghunnah, 7 to 18 words (s, a, number in the whole mushaf)
+const SET=[[2,4,11],[3,5,298],[4,2,495],[5,21,690],[6,2,791],[7,3,957],[8,1,1161],[9,1,1236],[10,7,1371],[11,1,1474],[12,3,1599],[13,1,1708],[14,1,1751],[15,4,1806],[16,1,1902],[17,2,2031],[18,1,2141],[19,4,2254],[20,10,2358],[21,3,2486],[22,1,2596],[23,6,2679],[24,1,2792],[25,4,2859],[26,4,2936],[27,7,3166],[28,8,3260],[29,2,3342],[30,3,3412],[31,5,3474],[32,3,3506],[33,1,3534],[34,2,3608],[35,5,3665],[36,6,3711],[37,11,3799],[38,4,3974],[39,2,4060],[40,3,4136],[41,5,4223]];
+const REC={husary:{name:'الحصري',src:(s,a,g)=>['https://cdn.islamic.network/quran/audio/64/ar.husary/'+g+'.mp3','https://everyayah.com/data/Husary_64kbps/'+p3(s)+p3(a)+'.mp3']},
+           minshawi:{name:'المنشاوي',src:(s,a,g)=>['https://cdn.islamic.network/quran/audio/128/ar.minshawi/'+g+'.mp3','https://everyayah.com/data/Minshawy_Murattal_128kbps/'+p3(s)+p3(a)+'.mp3']}};
+function p3(n){ return String(n).padStart(3,'0'); }
+let D=null, S=null, melN='', rN='';
+function idb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('musahhih',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function idbGet(k){ try{ const db=await idb(); return await new Promise(r=>{ const q=db.transaction('f').objectStore('f').get(k); q.onsuccess=()=>r(q.result); q.onerror=()=>r(null); }); }catch(e){ return null; } }
+async function init(){
+  D=await (await fetch('data/hafs.json')).json();
+  for(const a of D.ayat){ if(typeof a.m==='string') a.m=JSON.parse(a.m); if(typeof a.r==='string') a.r=JSON.parse(a.r); }
+  Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals);
+  const m=await idbGet('model-int8')||await idbGet('model');
+  if(!m){ $('st').innerHTML='<span class="bad">ملف المحرك غير محفوظ على هذا الجهاز. افتح البرنامج واختر ملف المحرك مرة واحدة، ثم ارجع لهذه الصفحة.</span>'; return; }
+  ort.env.wasm.numThreads=1; const ob=new URL('ort/',document.baseURI).href; ort.env.wasm.wasmPaths={mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'};
+  S=await ort.InferenceSession.create(new Uint8Array(m),{executionProviders:['wasm']});
+  melN=S.inputNames.find(n=>/mel/i.test(n))||S.inputNames[0]; rN=S.inputNames.find(n=>n!==melN)||'';
+  $('st').textContent='المحرك جاهز.'; $('go').disabled=false;
+}
+async function infer(audio){
+  const inp=Engine.prepareInput(audio); const f={}; f[melN]=new ort.Tensor('float32',inp.data,[1,80,inp.T]); if(rN) f[rN]=new ort.Tensor('int64',BigInt64Array.from([0n]),[1]);
+  const o=(await S.run(f))[S.outputNames[0]]; return {lp:o.data,T:o.dims[1],V:o.dims[2]};
+}
+function judge(ay,o){ const dec=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab); if(dec.text.length<3) return []; return Engine.verify(ay,Engine.explain(ay,dec.text,dec.probs),o.lp,o.T,o.V,D.vocab); }
+async function getAudio(urls){
+  for(const u of urls){ try{ const r=await fetch(u); if(!r.ok) throw new Error(r.status); const b=await r.arrayBuffer();
+      const ac=new (window.AudioContext||window.webkitAudioContext)(); const dec=await ac.decodeAudioData(b); ac.close&&ac.close();
+      const n=Math.ceil(dec.duration*16000), oc=new OfflineAudioContext(1,n,16000), s=oc.createBufferSource(); s.buffer=dec; s.connect(oc.destination); s.start();
+      const x=(await oc.startRendering()).getChannelData(0).slice(0); let pk=0; for(const v of x) pk=Math.max(pk,Math.abs(v)); if(pk>0&&pk<0.5) for(let i=0;i<x.length;i++) x[i]/=pk*1.25;
+      return {x,from:new URL(u).host}; }catch(e){ logl('تعذّر: '+u+' ('+(e.message||e)+')'); } }
+  return null;
+}
+// model output frame t covers input sample t*320 of the padded audio (0.4 s of silence in front)
+const fr2s=t=>Math.max(0,t*320-6400);
+function cut(x,s0,s1){ s0=Math.max(0,Math.min(x.length,Math.round(s0))); s1=Math.max(s0,Math.min(x.length,Math.round(s1))); const fade=80;
+  const y=new Float32Array(x.length-(s1-s0)); y.set(x.subarray(0,s0)); y.set(x.subarray(s1),s0);
+  for(let i=0;i<fade&&s0-fade+i>=0&&s0+i<y.length;i++){ const w=i/fade; y[s0-fade+i]=x[s0-fade+i]*(1-w)+x[s1-fade+i]*w; }
+  return y; }
+const RULE_MADD=[2,4,5], RULE_GH=[14,15,16,18,19,20,21];
+function wordOf(ay,uc){ let w=0; for(let i=0;i<uc;i++) if(ay.u[i]===' ') w++; return w; }
+function wordRange(ay,w){ let s=0,k=0; for(let i=0;i<=ay.u.length;i++){ if(i===ay.u.length||ay.u[i]===' '){ if(k===w) return [s,i]; k++; s=i+1; } } return [0,0]; }
+function edits(ay,o){
+  const ids=[...ay.p].map(c=>D.vocab.indexOf(c)+1); if(ids.some(x=>x<1)) return [];
+  const A=Engine.forcedAlign(o.lp,o.T,o.V,ids), G=Engine.chunk(ay.p), st=[]; { let i=0; for(const g of G){ st.push(i); i+=g.length; } st.push(i); }
+  const span=k=>{ let a=-1,b=-1; for(let i=st[k];i<st[k+1];i++){ if(A.first[i]>=0&&(a<0||A.first[i]<a)) a=A.first[i]; if(A.last[i]>b) b=A.last[i]; } return a<0?null:[a,b+1]; };
+  const out=[], nW=ay.u.split(' ').length;
+  const pick=(types,frac,kind)=>{ for(let k=0;k<G.length;k++){ const R=(ay.r[k]||[]); if(!R.some(([t,gl])=>types.includes(t)&&(kind!=='ghunnah'||gl===2))) continue; const sp=span(k); if(!sp||sp[1]-sp[0]<(kind==='madd'?12:6)) continue;
+      const keep=Math.round((sp[1]-sp[0])*frac); const w=wordOf(ay,ay.m[st[k]]); out.push({kind,w,cut:[fr2s(sp[0]+keep),fr2s(sp[1])]}); return; } };
+  pick(RULE_MADD,0.34,'madd'); pick(RULE_GH,0.25,'ghunnah');
+  if(nW>=5){ const w=Math.floor(nW/2), [u0,u1]=wordRange(ay,w); let i0=-1,i1=-1; for(let i=0;i<ay.p.length;i++){ if(ay.m[i]>=u0&&ay.m[i]<u1){ if(i0<0) i0=i; } else if(i0>=0&&i1<0&&ay.m[i]>=u1) i1=i; }
+    if(i0>=0&&i1>0&&A.first[i0]>=0&&A.first[i1]>=0) out.push({kind:'word',w,cut:[fr2s(A.first[i0]),fr2s(A.first[i1])]}); }
+  return out;
+}
+function hitsWord(ay,errs,w){ const [u0,u1]=wordRange(ay,w); return errs.filter(e=>e.uth&&e.uth[1]>=u0-1&&e.uth[0]<=u1+1); }
+const NAMES={madd:'مدّ مقصور',ghunnah:'غنة مقصورة',word:'كلمة محذوفة'};
+async function run(){
+  $('go').disabled=true; $('log').textContent=''; const n=+$('n').value, rs=$('rec').value==='both'?['husary','minshawi']:[$('rec').value];
+  const R={words:0,red:0,yellow:0,ayat:0,kinds:{madd:[0,0,0],ghunnah:[0,0,0],word:[0,0,0]},rows:[],t0:performance.now()};
+  const items=[]; for(const [s,a,g] of SET.slice(0,Math.min(n,SET.length))) for(const r of rs) items.push([s,a,g,r]);
+  for(let q=0;q<items.length;q++){ const [s,a,g,r]=items[q]; $('st').textContent='آية '+AR(q+1)+' من '+AR(items.length)+'…';
+    const ay=D.ayat.find(x=>x.s===s&&x.a===a); const au=await getAudio(REC[r].src(s,a,g)); if(!au){ R.rows.push({s,a,r,skip:1}); continue; }
+    if(au.x.length>16000*29){ logl(s+':'+a+' أطول من ٢٩ ثانية، تُرك'); R.rows.push({s,a,r,skip:1}); continue; }
+    const o=await infer(au.x), errs=judge(ay,o), nW=ay.u.split(' ').length; R.ayat++; R.words+=nW;
+    const red=errs.filter(e=>e.sev==='red').length, yel=errs.length-red; R.red+=red; R.yellow+=yel;
+    const row={s,a,r,from:au.from,red,yel,clean:errs.map(e=>e.kind+':'+ay.u.slice(e.uth[0],e.uth[1])).join('، '),ed:{}};
+    for(const E of edits(ay,o)){ const y=cut(au.x,E.cut[0],E.cut[1]); const e2=judge(ay,await infer(y)); const before=hitsWord(ay,errs,E.w).length, h=hitsWord(ay,e2,E.w);
+      const caught=h.length>before, exact=h.some(e=>E.kind==='word'?(e.kind==='delete'||e.kind==='letter'||e.kind==='tajweed'):e.kind===E.kind);
+      const K=R.kinds[E.kind]; K[0]++; if(caught) K[1]++; if(caught&&exact) K[2]++; row.ed[E.kind]=caught?(exact?'✓':'~'):'✗';
+      logl(s+':'+a+' '+REC[r].name+' '+NAMES[E.kind]+' في «'+ay.u.split(' ')[E.w]+'» → '+(caught?(exact?'التقطه بنوعه':'التقطه بنوع آخر'):'لم يلتقطه')+(h.length?' ('+h.map(e=>e.kind).join(',')+')':'')); }
+    R.rows.push(row); draw(R); await new Promise(r=>setTimeout(r,0)); }
+  R.sec=Math.round((performance.now()-R.t0)/1000); draw(R); $('st').textContent='انتهى الاختبار.'; $('go').disabled=false;
+  try{ localStorage.setItem('mus.bench',JSON.stringify({at:new Date().toISOString(),...R,rows:R.rows})); }catch(e){}
+  document.title='BENCH '+JSON.stringify({ayat:R.ayat,words:R.words,red:R.red,yellow:R.yellow,kinds:R.kinds});
+}
+function pct(a,b){ return b?AR(Math.round(100*a/b))+'٪':'—'; }
+function draw(R){
+  const K=R.kinds; let h='<div class="card"><div>الآيات المختبرة: <b>'+AR(R.ayat)+'</b>، والكلمات: <b>'+AR(R.words)+'</b></div>';
+  h+='<div style="margin-top:8px">تنبيهات خاطئة على قراءة صحيحة: <span class="big">'+AR((100*R.red/Math.max(1,R.words)).toFixed(1))+'</span> خطأ أحمر لكل ١٠٠ كلمة، و'+AR((100*R.yellow/Math.max(1,R.words)).toFixed(1))+' تنبيه أصفر.</div>';
+  h+='<table style="margin-top:10px"><tr><th>الخطأ المصنوع</th><th>عدد المرات</th><th>التقطه</th><th>التقطه بنوعه الصحيح</th></tr>';
+  for(const k of ['madd','ghunnah','word']) h+='<tr><td>'+NAMES[k]+'</td><td>'+AR(K[k][0])+'</td><td>'+pct(K[k][1],K[k][0])+'</td><td>'+pct(K[k][2],K[k][0])+'</td></tr>';
+  h+='</table>'+(R.sec?'<div class="small">استغرق '+AR(R.sec)+' ثانية.</div>':'')+'</div>'; $('sum').innerHTML=h;
+  let t='<table><tr><th>الآية</th><th>القارئ</th><th>تنبيهات على الصحيح</th><th>مد</th><th>غنة</th><th>كلمة</th></tr>';
+  for(const r of R.rows) t+=r.skip?'<tr><td>'+AR(r.s)+':'+AR(r.a)+'</td><td>'+REC[r.r].name+'</td><td colspan="4">لم يُحمَّل الصوت</td></tr>':'<tr><td>'+AR(r.s)+':'+AR(r.a)+'</td><td>'+REC[r.r].name+'</td><td>'+(r.red||r.yel?'<span class="bad">'+AR(r.red)+'</span>+'+AR(r.yel)+'<div class="small">'+r.clean+'</div>':'٠')+'</td><td>'+(r.ed.madd||'—')+'</td><td>'+(r.ed.ghunnah||'—')+'</td><td>'+(r.ed.word||'—')+'</td></tr>';
+  $('tbl').innerHTML='<div class="card">'+t+'</table><div class="small">✓ التقطه بنوعه، ~ التقطه لكن سمّاه خطأ آخر، ✗ لم يلتقطه.</div></div>';
+}
+$('go').onclick=()=>run().catch(e=>{ $('st').textContent='توقف: '+(e.message||e); $('go').disabled=false; });
+init().catch(e=>{ $('st').textContent='تعذّر تجهيز المحرك: '+(e.message||e); });
+</script>
+</body>
+</html>
