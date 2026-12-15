@@ -339,8 +339,12 @@
           out.push({ uth, kind: t.kind, exp: groups[t.k], got: '', rules: [t.rule], expLen: t.allowed, predLen: Math.min(h, lo - 0.5), timed: Math.min(h, lo - 0.5), byTime: 1, sev: t.est < C.red ? 'red' : 'yellow', conf: 1 }); }
       }
     }
+    // the opening letters (الم، الر، حم…): the model often hears their long madd short; say "check", never "wrong"
+    if (MUQ.has(ay.s) && (ay.a === 1 || (ay.s === 42 && ay.a === 2))) { const w1 = ay.u.indexOf(' ') < 0 ? ay.u.length : ay.u.indexOf(' ');
+      for (const e of out) if (e.kind === 'madd' && e.uth && e.uth[0] < w1) e.sev = 'yellow'; }
     return out;
   }
+  const MUQ = new Set([2, 3, 7, 10, 11, 12, 13, 14, 15, 19, 20, 26, 27, 28, 29, 30, 31, 32, 36, 38, 40, 41, 42, 43, 44, 45, 46, 50, 68]);
 
   // ---------- bounded-window streaming (v2) ----------
   // Keeps raw audio (absolute sample clock) and caches log-mel frames. The model is only run on a
