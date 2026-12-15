@@ -344,6 +344,7 @@
       for (const e of out) if (e.kind === 'madd' && e.uth && e.uth[0] < w1) e.sev = 'yellow'; }
     return out;
   }
+  function harakat(t) { const lo = Math.min(...t.allowed), C = t.kind === 'ghunnah' ? CAL.gh : lo >= 6 ? CAL.m6 : CAL.m4; return t.est * C.scale; }
   const MUQ = new Set([2, 3, 7, 10, 11, 12, 13, 14, 15, 19, 20, 26, 27, 28, 29, 30, 31, 32, 36, 38, 40, 41, 42, 43, 44, 45, 46, 50, 68]);
 
   // ---------- bounded-window streaming (v2) ----------
@@ -595,5 +596,5 @@
       return out;
     }
   }
-  root.Engine = { timing, timedLengths, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { timing, timedLengths, harakat, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

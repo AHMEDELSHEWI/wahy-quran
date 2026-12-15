@@ -187,7 +187,7 @@ footer a{color:var(--green)}
 <p>النص: الرسم العثماني من مكتبة quran-transcript (رخصة MIT، مأخوذ من Tanzil). صور الصفحات: QuranHub/quran-pages-images (ملكية عامة) والمصحف المجوَّد الموجود في هذا المستودع. أسطر الصفحات ومواضع الكلمات: من بيانات مشروع quran-madina-html لطارق الديب (رخصة الوقف العامة 2.0)، ثم حدّدنا مكان كل كلمة على الصورة آليًا. الخط: Amiri Quran (رخصة SIL OFL). المحرك: HisnLabs Tajweed-v2 (رخصة Apache-2.0). الأبيات: من المكتبة الشاملة بعد التحقق الآلي.</p>
 <p>هذه أداة للتعلم الذاتي وليست بديلًا عن الشيخ المُجاز. قد تخطئ في 4 إلى 9 من كل 100 كلمة صحيحة.</p>
 </footer>
-<script src="engine.js?v=13"></script>
+<script src="engine.js?v=14"></script>
 <script src="mutashabih.js?v=1"></script>
 <script src="wordrules.js?v=2"></script><script src="tafsir.js?v=1"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
@@ -261,7 +261,7 @@ async function offlineAll(kind){ const btn=$(kind==='taj'?'offTaj':'offPlain'); 
 $('offTaj').onclick=()=>offlineAll('taj'); $('offPlain').onclick=()=>offlineAll('plain');
 // ---------- compare with a reference reciter: his audio, and each long sound in harakat, yours beside his ----------
 const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=null;
-  const RECS=[['Husary_128kbps','الحصري (مرتل)'],['Husary_128kbps_Mujawwad','الحصري (مجود)'],['Husary_Muallim_128kbps','الحصري (المعلم)'],['Minshawy_Murattal_128kbps','المنشاوي (مرتل)'],['Minshawy_Mujawwad_192kbps','المنشاوي (مجود)'],['Ayman_Sowaid_64kbps','أيمن سويد']];
+  const RECS=[['Husary_128kbps','الحصري (مرتل)'],['Husary_128kbps_Mujawwad','الحصري (مجود)'],['Husary_Muallim_128kbps','الحصري (المعلم)'],['Minshawy_Murattal_128kbps','المنشاوي (مرتل)'],['Minshawy_Mujawwad_192kbps','المنشاوي (مجود)'],['Ayman_Sowaid_64kbps','أيمن سويد'],['warsh/warsh_Abdul_Basit_128kbps','عبد الباسط (رواية ورش)'],['warsh/warsh_ibrahim_aldosary_128kbps','إبراهيم الدوسري (رواية ورش)'],['warsh/warsh_yassin_al_jazaery_64kbps','ياسين الجزائري (رواية ورش)']];
   const p3=n=>String(n).padStart(3,'0');
   function keep(a,x){ if(!x) return; USER.set(a.s+':'+a.a,x.slice(0)); if(USER.size>12) USER.delete(USER.keys().next().value); }
   function keepLive(a,st){ try{ const to=st.end, from=Math.max(st.base,lastEnd&&lastEnd<to?lastEnd-0.2*16000:to-30*16000); lastEnd=to; const n=Math.min(30*16000,to-from), x=new Float32Array(n); for(let i=0;i<n;i++) x[i]=st.sample(from+i); keep(a,x); }catch(e){} }
@@ -284,7 +284,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
     w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,16000,true); v.setUint32(28,32000,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
     for(let i=0;i<n;i++) v.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true); return URL.createObjectURL(new Blob([b],{type:'audio/wav'})); }
   let REC=localStorage.getItem('mus.rec')||RECS[0][0];
-  async function open(key){ const a=idx[key], box=$('cmp-'+a.s+'-'+a.a); if(!box) return;
+  async function open(key){ try{ if(Riw.cur()==='warsh'&&!REC.startsWith('warsh/')) REC='warsh/warsh_Abdul_Basit_128kbps'; }catch(e){} const a=idx[key], box=$('cmp-'+a.s+'-'+a.a); if(!box) return;
     const sel='<select class="cmprec">'+RECS.map(([f,n])=>'<option value="'+f+'"'+(f===REC?' selected':'')+'>'+n+'</option>').join('')+'</select>';
     box.innerHTML='<div class="small">جاري تحميل قراءة الشيخ…</div>';
     try{ const sh=await sheikh(a,REC); const ux=USER.get(key);
@@ -293,8 +293,8 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
       let h='<div class="cmp"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+sel+'<button class="go" data-cplay="s">▶ اسمع الشيخ</button>'+(uurl?'<button class="go" data-cplay="u">▶ اسمع نفسك</button>':'')+'</div>';
       if(!WS) h+='<div class="small">المحرك لم يُحمَّل بعد، فلا أستطيع قياس المدود. تقدر تسمع الشيخ فقط.</div>';
       else { const rows=[]; WS.forEach((x,w)=>{ if(!x.long.length) return; const u=WU&&WU[w];
-          for(let j=0;j<x.long.length;j++){ const t=x.long[j], ut=u&&u.long[j], diff=ut?ut.est-t.est:0, bad=ut&&Math.abs(diff)>=1.5;
-            rows.push('<tr'+(bad?' class="cbad"':'')+'><td><i class="wq">'+esc(mw[w]||'')+'</i><button class="mini" data-cw="'+w+'">▶</button></td><td>'+(t.kind==='madd'?'مد':'غنة')+'</td><td>'+AR(t.est.toFixed(1))+'</td><td>'+(ut?AR(ut.est.toFixed(1)):'—')+'</td></tr>'); } });
+          for(let j=0;j<x.long.length;j++){ const t=x.long[j], ut=u&&u.long[j], H=Engine.harakat, diff=ut?H(ut)-H(t):0, bad=ut&&Math.abs(diff)>=1;
+            rows.push('<tr'+(bad?' class="cbad"':'')+'><td><i class="wq">'+esc(mw[w]||'')+'</i><button class="mini" data-cw="'+w+'">▶</button></td><td>'+(t.kind==='madd'?'مد':'غنة')+'</td><td>'+AR(H(t).toFixed(1))+'</td><td>'+(ut?AR(H(ut).toFixed(1)):'—')+'</td></tr>'); } });
         h+='<div class="small" style="margin-top:6px">المدود والغنن في الآية بالحركات، مقيسةً بسرعة كل قارئ نفسه. الصف الأحمر: الفرق بينك وبين الشيخ حركة ونص أو أكثر. اضغط ▶ لتسمع الشيخ في الكلمة دي بس.</div>'
           +'<table class="ctab"><tr><th>الكلمة</th><th>النوع</th><th>الشيخ</th><th>أنت</th></tr>'+rows.join('')+'</table>'
           +(ux?'':'<div class="small">سمّع الآية الأول (أو اختر تسجيلك) عشان أقارن قراءتك بقراءته.</div>'); }
