@@ -59,7 +59,7 @@ dialog.idx{width:min(640px,96vw);max-height:88vh;border:1px solid var(--line);bo
 .qbar{margin:6px 0;padding:8px 12px;border-radius:10px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.qbar.ok{background:#e9f7ef;border:1px solid #8fd1a8;color:#1d6b3a}.qbar.no{background:#fff6e5;border:1px solid #f0c36b;color:#7a5200}.qpick{display:inline-block;cursor:pointer;padding:4px 14px;border:1px solid #3a6fd8;border-radius:8px;background:#fff;color:#3a6fd8;font-weight:bold}
 dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .wd .mq .mw{display:inline-block;line-height:1.5;padding:4px 3px 16px;margin:2px 0;vertical-align:top}.mq{font-family:'Amiri Quran Local','Amiri Quran',serif;font-size:24px;line-height:1.2;background:#fffdf6;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
-.wd .sh{background:#e3f4ea;border-radius:6px}.wd .df{color:#c8102e;font-weight:bold;background:#fdecee;border-radius:6px}.wd .tw{outline:2px solid #d9a400;border-radius:6px}
+.wd .sh{background:#e3f4ea;border-radius:6px}.wd .df{color:#c8102e;font-weight:bold;background:#fdecee;border-radius:6px}.wd .tw{outline:2px solid #d9a400;border-radius:6px}.wd .mq .cx{opacity:.92}.wd .mq .mn{font-size:.8em;color:#b8892b;margin:0 4px}.wd .mq .mcx{font-family:inherit;font-size:13px;color:#555;display:inline-block;margin:0 4px}
 .wd .play{font-size:15px;padding:1px 10px;margin-inline-end:6px;border:1px solid #c8102e;color:#c8102e;background:#fff;border-radius:8px}.wd .qi[data-yt]{cursor:pointer}
 .wd .tqbox{background:#fbfaf5;border:1px solid #e3dcc6;border-radius:10px;padding:8px 12px;margin:8px 0}.wd .tqs{line-height:1.9;font-size:17px}.wd .tqs p{margin:0 0 6px}.wd mark{background:#ffe58a;color:#7a1020;font-weight:bold;border-radius:4px;padding:0 2px}
 .wd .wnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 6px}.wd .wn{display:flex;flex-direction:column;gap:2px;padding:10px 8px;border:1.5px solid #1d6b3a;border-radius:12px;background:#f3f8f4;color:#1d3b28;font-size:17px;text-align:center;cursor:pointer}.wd .wn b{font-size:17px}.wd .wn span{font-size:14px;color:#555;font-family:inherit}.wd .wn .wq{font-style:normal;font-family:'Amiri Quran','Amiri',serif;font-size:26px;line-height:1.9;color:#12452a;display:block}.wd .wn small{font-size:13px;color:#666;display:block}.wd .wn:disabled{opacity:.45;cursor:default}
@@ -243,7 +243,20 @@ function evidence(e){
 // ---------- tap a word: its mistake, its look-alike ayat, a memorising tip ----------
 let mutReady=false;
 function mutWords(a){ const d=disp(a); return (Array.isArray(d)?d.join(''):d).split(' '); }
-function mutLine(a,shared,diff,tw){ const w=mutWords(a); return '<div class="mq">'+w.map((x,i)=>{ let c=''; if(i>=shared[0]&&i<shared[1]) c='sh'; if(diff.includes(i)) c='df'; if(i===tw) c+=(c?' ':'')+'tw'; return '<span class="mw'+(c?' '+c:'')+'">'+esc(x)+'</span>'; }).join(' ')+'</div>'; }
+function mutLine(a,shared,diff,tw,ctx){ const w=mutWords(a), C=ctx||{}, pre=C.pre||[], post=C.post||[], own=C.own||{};
+  const cw=(it,c)=>'<span class="mw cx'+(c?' '+c:'')+'">'+esc(mutWords(it.a)[it.i])+'</span>', mk=b=>'<span class="mn">﴿'+AR(b.a)+'﴾</span>';
+  let h=''; if(pre.length){ const pa=pre[0].it.a; h+='<span class="small mcx">'+esc(placeName(pa))+' (آخرها):</span> '+pre.slice().reverse().map(x=>cw(x.it,x.c)).join(' ')+' '+mk(pa)+' '; }
+  h+=w.map((x,i)=>{ let c=''; if(i>=shared[0]&&i<shared[1]) c='sh'; if(own[i]) c=own[i]; if(diff.includes(i)) c='df'; if(i===tw) c+=(c?' ':'')+'tw'; return '<span class="mw'+(c?' '+c:'')+'">'+esc(x)+'</span>'; }).join(' ');
+  if(post.length){ h+=' '+mk(a)+' <span class="small mcx">بعدها '+esc(placeName(post[0].it.a))+':</span> '+post.map(x=>cw(x.it,x.c)).join(' ')+' …'; }
+  return '<div class="mq">'+h+'</div>'; }
+// words running on from a shared stretch, into the next (dir 1) or previous (dir -1) ayah of the same surah
+function mutSeq(a,edge,dir,max){ const out=[], push=(b,i)=>out.push({a:b,i,w:Mutashabih.strip(b.u.split(' ')[i]),x:b!==a});
+  const n=a.u.split(' ').length; if(dir>0){ for(let i=edge;i<n&&out.length<max;i++) push(a,i); } else { for(let i=edge-1;i>=0&&out.length<max;i--) push(a,i); }
+  if(out.length<max){ const b=wnavNb(a,dir); if(b&&b.s===a.s){ const m=b.u.split(' ').length; if(dir>0){ for(let i=0;i<m&&out.length<max;i++) push(b,i); } else { for(let i=m-1;i>=0&&out.length<max;i--) push(b,i); } } }
+  return out; }
+function mutK(s1,s2){ let k=0; while(k<s1.length&&k<s2.length&&s1[k].w===s2[k].w) k++; return k; }
+// colour one side: words matched beyond the stretch green, the first different one red
+function mutSide(seq,k,cls){ const res={own:{},ctx:[]}; seq.forEach((it,j)=>{ if(j>k) return; const c=cls?cls(j):(j<k?'sh':'df'); if(!c) return; if(it.x) res.ctx.push({it,c}); else res.own[it.i]=c; }); return res; }
 function placeName(a){ return 'سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); }
 let WD=null;
 function wnavNb(a,d){ let i=ayat.indexOf(a)+d; while(i>=0&&i<ayat.length&&!(ayat[i].s>0)) i+=d; return (i>=0&&i<ayat.length)?ayat[i]:null; }
@@ -269,15 +282,25 @@ function openWord(k,wi){
   if(!R.length) h+='<div class="small">لا توجد آية أخرى تشترك معها في ثلاث كلمات متتالية أو أكثر'+(wi>=0?' حول هذه الكلمة':'')+'.</div>';
   else {
     const r0=R[0], n=R.length;
-    h+='<div class="small">هذه الآية تشترك في كلمات متتالية مع '+AR(n)+(n>=6?' مواضع أو أكثر':n===1?' موضع آخر':' مواضع')+'. الأخضر هو المشترك، والأحمر هو أول ما يختلف.</div>';
-    const myDiff=[...new Set(R.flatMap(r=>[r.here[0]-1,r.here[1]]))].filter(i=>i>=0&&i<words.length);
-    h+='<div><b>هنا: '+placeName(a)+'</b></div>'+mutLine(a,r0.here,myDiff,wi);
-    const tips=[];
-    for(const r of R){ const b=ayat[r.other], bw=b.u.split(' ');
+    h+='<div class="small">هذه الآية تشترك في كلمات متتالية مع '+AR(n)+(n>=6?' مواضع أو أكثر':n===1?' موضع آخر':' مواضع')+'. الأخضر هو المشترك، والأحمر هو أول ما يختلف قبله وبعده، حتى لو كان في الآية اللي قبلها أو بعدها.</div>';
+    const MX=8, hA0=mutSeq(a,r0.here[1],1,MX), hB0=mutSeq(a,r0.here[0],-1,MX);
+    const KA=[], KB=[], parts=[];
+    for(const r of R){ const b=ayat[r.other], hA=mutSeq(a,r.here[1],1,MX), hB=mutSeq(a,r.here[0],-1,MX), tA=mutSeq(b,r.there[1],1,MX), tB=mutSeq(b,r.there[0],-1,MX);
+      const ka=mutK(hA,tA), kb=mutK(hB,tB); parts.push({r,b,hA,hB,tA,tB,ka,kb});
+      if(r===r0){ KA.push(ka); KB.push(kb); } else { KA.push(mutK(hA0,tA)); KB.push(mutK(hB0,tB)); } }
+    const hereCls=K=>j=>K.includes(j)?'df':(j<Math.max(...K)?'sh':'');
+    const sA=mutSide(hA0,Math.max(...KA),hereCls(KA)), sB=mutSide(hB0,Math.max(...KB),hereCls(KB));
+    h+='<div><b>هنا: '+placeName(a)+'</b></div>'+mutLine(a,r0.here,[],wi,{own:Object.assign({},sB.own,sA.own),pre:sB.ctx,post:sA.ctx});
+    const tips=[], dw=it=>'«'+mutWords(it.a)[it.i]+'»'+(it.x?' (أول الآية التالية)':''), bw2=it=>'«'+mutWords(it.a)[it.i]+'»'+(it.x?' (آخر الآية السابقة)':'');
+    for(const p of parts){ const {r,b}=p;
       h+='<div><b>'+placeName(b)+'</b> <span class="small">صفحة '+AR(pageOf(b))+'</span><button class="go" data-go="'+pageOf(b)+'">اذهب إليها</button></div>';
-      h+=mutLine(b,r.there,[r.there[0]-1,r.there[1]].filter(i=>i>=0&&i<bw.length),-1);
-      const mine=r.here[1]<words.length?'«'+mutWords(a)[r.here[1]]+'»':'نهاية الآية', theirs=r.there[1]<bw.length?'«'+mutWords(b)[r.there[1]]+'»':'نهاية الآية';
-      if(mine!==theirs&&tips.length<4) tips.push('بعد «'+mutWords(a).slice(r.here[0],r.here[1]).slice(-2).join(' ')+'»: هنا '+mine+'، وفي '+placeName(b)+' '+theirs+'.');
+      const tA=mutSide(p.tA,p.ka), tB=mutSide(p.tB,p.kb);
+      h+=mutLine(b,r.there,[],-1,{own:Object.assign({},tB.own,tA.own),pre:tB.ctx,post:tA.ctx});
+      const last=p.ka>0?p.tA[p.ka-1]:null, tail=(last?[...mutWords(a).slice(r.here[0],r.here[1]).slice(-1),mutWords(last.a)[last.i]]:mutWords(a).slice(r.here[0],r.here[1]).slice(-2)).join(' ');
+      const mine=p.hA[p.ka]?dw(p.hA[p.ka]):'نهاية السورة', theirs=p.tA[p.ka]?dw(p.tA[p.ka]):'نهاية السورة';
+      if(mine!==theirs&&tips.length<5) tips.push('بعد «'+tail+'»: هنا '+mine+'، وفي '+placeName(b)+' '+theirs+'.');
+      const mb=p.hB[p.kb]?bw2(p.hB[p.kb]):'أول السورة', tb=p.tB[p.kb]?bw2(p.tB[p.kb]):'أول السورة', head=mutWords(a).slice(r.here[0],r.here[1]).slice(0,2).join(' ');
+      if(mb!==tb&&tips.length<5) tips.push('قبل «'+head+'»: هنا '+mb+'، وفي '+placeName(b)+' '+tb+'.');
     }
     if(tips.length) h+='<h3>للحفظ: انتبه للفرق</h3>'+tips.map(t=>'<div class="tip">'+esc(t)+'</div>').join('');
   }
