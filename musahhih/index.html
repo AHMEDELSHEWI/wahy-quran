@@ -295,7 +295,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
       else { const rows=[]; WS.forEach((x,w)=>{ if(!x.long.length) return; const u=WU&&WU[w];
           for(let j=0;j<x.long.length;j++){ const t=x.long[j], ut=u&&u.long[j], H=Engine.harakat, diff=ut?H(ut)-H(t):0, bad=ut&&Math.abs(diff)>=1;
             rows.push('<tr'+(bad?' class="cbad"':'')+'><td><i class="wq">'+esc(mw[w]||'')+'</i><button class="mini" data-cw="'+w+'">▶</button></td><td>'+(t.kind==='madd'?'مد':'غنة')+'</td><td>'+AR(H(t).toFixed(1))+'</td><td>'+(ut?AR(H(ut).toFixed(1)):'—')+'</td></tr>'); } });
-        h+='<div class="small" style="margin-top:6px">المدود والغنن في الآية بالحركات، مقيسةً بسرعة كل قارئ نفسه. الصف الأحمر: الفرق بينك وبين الشيخ حركة ونص أو أكثر. اضغط ▶ لتسمع الشيخ في الكلمة دي بس.</div>'
+        h+='<div class="small" style="margin-top:6px">المدود والغنن في الآية بالحركات، مقيسةً بسرعة كل قارئ نفسه. الصف الأحمر: الفرق بينك وبين الشيخ حركة أو أكثر. اضغط ▶ لتسمع الشيخ في الكلمة دي بس.</div>'
           +'<table class="ctab"><tr><th>الكلمة</th><th>النوع</th><th>الشيخ</th><th>أنت</th></tr>'+rows.join('')+'</table>'
           +(ux?'':'<div class="small">سمّع الآية الأول (أو اختر تسجيلك) عشان أقارن قراءتك بقراءته.</div>'); }
       box.innerHTML=h+'</div>';
