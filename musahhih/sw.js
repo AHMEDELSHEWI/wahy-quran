@@ -1,0 +1,27 @@
+/* مُصحِّح التلاوة — keeps the program on the phone so it opens and corrects without internet. */
+const SHELL = 'shell-v1', PAGES = 'pages-v1', MEDIA = 'media-v1';
+const CORE = ['./', 'index.html', 'engine.js?v=11', 'mutashabih.js?v=1', 'wordrules.js?v=2', 'tafsir.js?v=1', 'infer-worker.js',
+  'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+const isPage = u => /\/(musahhih\/pages|assets\/mushaf_pages)\/\d+\.(png|jpg)$/.test(u.pathname);
+async function cacheFirst(req, name) {
+  const c = await caches.open(name), hit = await c.match(req); if (hit) return hit;
+  const r = await fetch(req); if (r.ok) c.put(req, r.clone()); return r;
+}
+async function networkFirst(req, name) {
+  const c = await caches.open(name);
+  try { const r = await fetch(req); if (r.ok) c.put(req, r.clone()); return r; }
+  catch (e) { const hit = await c.match(req) || await c.match(req, { ignoreSearch: true }); if (hit) return hit; throw e; }
+}
+self.addEventListener('fetch', e => {
+  const req = e.request; if (req.method !== 'GET') return;
+  const u = new URL(req.url);
+  if (u.origin === location.origin) {
+    if (isPage(u)) { e.respondWith(cacheFirst(req, PAGES)); return; }
+    // the program itself: always try the newest copy first, so updates still arrive; the saved copy works offline
+    e.respondWith(networkFirst(req, SHELL)); return;
+  }
+  // a reciter's ayah and tafsir text: kept once heard or read
+  if (u.host === 'everyayah.com' || u.host === 'cdn.jsdelivr.net') { e.respondWith(cacheFirst(req, MEDIA)); return; }
+});

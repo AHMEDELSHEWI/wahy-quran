@@ -59,7 +59,7 @@ dialog.idx{width:min(640px,96vw);max-height:88vh;border:1px solid var(--line);bo
 .qbar{margin:6px 0;padding:8px 12px;border-radius:10px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.qbar.ok{background:#e9f7ef;border:1px solid #8fd1a8;color:#1d6b3a}.qbar.no{background:#fff6e5;border:1px solid #f0c36b;color:#7a5200}.qpick{display:inline-block;cursor:pointer;padding:4px 14px;border:1px solid #3a6fd8;border-radius:8px;background:#fff;color:#3a6fd8;font-weight:bold}
 dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .wd .mq .mw{display:inline-block;line-height:1.5;padding:4px 3px 16px;margin:2px 0;vertical-align:top}.mq{font-family:'Amiri Quran Local','Amiri Quran',serif;font-size:24px;line-height:1.2;background:#fffdf6;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
-.wd .sh{background:#e3f4ea;border-radius:6px}.wd .df{color:#c8102e;font-weight:bold;background:#fdecee;border-radius:6px}.wd .tw{outline:2px solid #d9a400;border-radius:6px}.wd .mq .cx{opacity:.92}.wd .mq .mn{font-size:.8em;color:#b8892b;margin:0 4px}.wd .mq .mcx{font-family:inherit;font-size:13px;color:#555;display:inline-block;margin:0 4px}
+.wd .sh{background:#e3f4ea;border-radius:6px}.wd .df{color:#c8102e;font-weight:bold;background:#fdecee;border-radius:6px}.wd .tw{outline:2px solid #d9a400;border-radius:6px}.cmp{margin-top:8px}.ctab{border-collapse:collapse;width:100%;margin-top:6px}.ctab td,.ctab th{border:1px solid var(--line);padding:4px;text-align:center}.ctab .wq{font-family:'Amiri Quran Local','Amiri Quran',serif;font-style:normal;font-size:22px}.ctab .cbad td{background:#fdecee}.mini{font-size:13px;padding:2px 8px;margin:0 4px;border-radius:8px;border:1px solid var(--line);background:#fff}.cmprec{font-size:16px;padding:6px;border-radius:8px}.wd .mq .cx{opacity:.92}.wd .mq .mn{font-size:.8em;color:#b8892b;margin:0 4px}.wd .mq .mcx{font-family:inherit;font-size:13px;color:#555;display:inline-block;margin:0 4px}
 .wd .play{font-size:15px;padding:1px 10px;margin-inline-end:6px;border:1px solid #c8102e;color:#c8102e;background:#fff;border-radius:8px}.wd .qi[data-yt]{cursor:pointer}
 .wd .tqbox{background:#fbfaf5;border:1px solid #e3dcc6;border-radius:10px;padding:8px 12px;margin:8px 0}.wd .tqs{line-height:1.9;font-size:17px}.wd .tqs p{margin:0 0 6px}.wd mark{background:#ffe58a;color:#7a1020;font-weight:bold;border-radius:4px;padding:0 2px}
 .wd .wnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 6px}.wd .wn{display:flex;flex-direction:column;gap:2px;padding:10px 8px;border:1.5px solid #1d6b3a;border-radius:12px;background:#f3f8f4;color:#1d3b28;font-size:17px;text-align:center;cursor:pointer}.wd .wn b{font-size:17px}.wd .wn span{font-size:14px;color:#555;font-family:inherit}.wd .wn .wq{font-style:normal;font-family:'Amiri Quran','Amiri',serif;font-size:26px;line-height:1.9;color:#12452a;display:block}.wd .wn small{font-size:13px;color:#666;display:block}.wd .wn:disabled{opacity:.45;cursor:default}
@@ -150,6 +150,12 @@ footer a{color:var(--green)}
 <div class="legend" style="margin-top:8px"><span class="e-red">خطأ</span><span class="e-yellow">راجِع شيخك (البرنامج غير متأكد)</span><span class="small">اضغط على أي آية لاختيارها</span></div>
 </section>
 <section>
+<div class="panel" id="offBox">
+<h2>العمل بدون إنترنت</h2>
+<div class="small" id="offState">البرنامج يحفظ نفسه على جهازك أول ما تفتحه. الصفحات اللي فتحتها قبل كده بتفتح من غير إنترنت.</div>
+<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="offTaj">حمّل المصحف الملوّن كله (حوالي ١٢٥ ميجا)</button><button class="go" id="offPlain">حمّل صفحة المصحف كلها (حوالي ٥٠ ميجا)</button></div>
+<div class="small" style="margin-top:6px">يحتاج إنترنت بس: التفسير، وفيديو الشاطبية، وصوت الشيخ في المقارنة (وبعد ما تسمعه مرة يتحفظ).</div>
+</div>
 <div class="panel" id="modelBox">
 <h2>محرّك السماع</h2>
 <div id="modelState" class="status" aria-live="polite">جاري تجهيز المحرك…</div>
@@ -241,6 +247,64 @@ function evidence(e){
   const r=(e.rules||[]).find(x=>RULE_V[x[0]]); const v=V[r?RULE_V[r[0]]:'tajweed'];
   return '<div class="bayt"><b>الدليل:</b> '+esc(v[0])+'<br><a href="'+v[2]+'">'+esc(v[1])+' · المكتبة الشاملة</a></div>';
 }
+// ---------- offline: the program and the pages are kept on the phone ----------
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+async function offlineAll(kind){ const btn=$(kind==='taj'?'offTaj':'offPlain'); if(!('caches' in window)){ $('offState').textContent='المتصفح ده مش بيسمح بالحفظ.'; return; }
+  btn.disabled=true; const c=await caches.open('pages-v1'); let done=0, fail=0; const src=p=>kind==='taj'?IMGSET.imgtaj.src(p):IMGSET.img1405.src(p);
+  const all=[...Array(604)].map((_,i)=>i+1), next=async()=>{ while(all.length){ const p=all.shift(), url=new URL(src(p),document.baseURI).href;
+      try{ if(!(await c.match(url))){ const r=await fetch(url); if(r.ok) await c.put(url,r); else fail++; } done++; }catch(e){ fail++; }
+      $('offState').textContent='جاري التحميل: '+AR(done)+' من ٦٠٤ صفحة'+(fail?' ('+AR(fail)+' لم تُحمَّل)':'')+'…'; } };
+  await Promise.all([next(),next(),next(),next()]);
+  $('offState').textContent=(fail?'تم تحميل '+AR(604-fail)+' صفحة، و'+AR(fail)+' لم تُحمَّل. اضغط الزر تاني عشان أكمّلها.':'تم! '+(kind==='taj'?'المصحف الملوّن':'صفحة المصحف')+' كله محفوظ على جهازك ويفتح من غير إنترنت.'); btn.disabled=false; }
+$('offTaj').onclick=()=>offlineAll('taj'); $('offPlain').onclick=()=>offlineAll('plain');
+// ---------- compare with a reference reciter: his audio, and each long sound in harakat, yours beside his ----------
+const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=null;
+  const RECS=[['Husary_128kbps','الحصري (مرتل)'],['Husary_128kbps_Mujawwad','الحصري (مجود)'],['Husary_Muallim_128kbps','الحصري (المعلم)'],['Minshawy_Murattal_128kbps','المنشاوي (مرتل)'],['Minshawy_Mujawwad_192kbps','المنشاوي (مجود)'],['Ayman_Sowaid_64kbps','أيمن سويد']];
+  const p3=n=>String(n).padStart(3,'0');
+  function keep(a,x){ if(!x) return; USER.set(a.s+':'+a.a,x.slice(0)); if(USER.size>12) USER.delete(USER.keys().next().value); }
+  function keepLive(a,st){ try{ const to=st.end, from=Math.max(st.base,lastEnd&&lastEnd<to?lastEnd-0.2*16000:to-30*16000); lastEnd=to; const n=Math.min(30*16000,to-from), x=new Float32Array(n); for(let i=0;i<n;i++) x[i]=st.sample(from+i); keep(a,x); }catch(e){} }
+  async function decode16(buf){ const ac=new (window.AudioContext||window.webkitAudioContext)(); const dec=await ac.decodeAudioData(buf); ac.close&&ac.close();
+    const n=Math.ceil(dec.duration*16000), oc=new OfflineAudioContext(1,n,16000), s=oc.createBufferSource(); s.buffer=dec; s.connect(oc.destination); s.start();
+    const x=(await oc.startRendering()).getChannelData(0).slice(0); let pk=0; for(const v of x) pk=Math.max(pk,Math.abs(v)); if(pk>0&&pk<0.5) for(let i=0;i<x.length;i++) x[i]/=pk*1.25; return x; }
+  async function sheikh(a,rec){ const k=rec+'/'+a.s+':'+a.a; if(CACHE.has(k)) return CACHE.get(k);
+    const url='https://everyayah.com/data/'+rec+'/'+p3(a.s)+p3(a.a)+'.mp3', r=await fetch(url); if(!r.ok) throw new Error('الصوت غير متاح'); const b=await r.arrayBuffer(); const x=await decode16(b.slice(0));
+    const v={url,x}; CACHE.set(k,v); return v; }
+  async function judgeTiming(a,x){ if(!session&&!worker) return null; const inp=Engine.prepareInput(x.length>30*16000?x.subarray(0,30*16000):x); const o=await runModel(inp.data,inp.T); const tm=Engine.timing(a,o.lp,o.T,o.V,D.vocab); return tm&&tm.pace>0?tm:null; }
+  function words(a,tm){ // per word: its long sounds in harakat, and its time span (seconds)
+    const out=[], st=[]; { let i=0; for(const g of tm.groups){ st.push(i); i+=g.length; } }
+    const L=Engine.timedLengths(a,tm); const W=a.u.split(' ').length;
+    for(let w=0;w<W;w++) out.push({w,long:[],t0:null,t1:null});
+    tm.groups.forEach((g,k)=>{ const w=wordOfChar(a,a.m[st[k]]), on=tm.onset(k); if(on<0||!out[w]) return; const t=on*0.02-0.4, e=(on+tm.dur(k))*0.02-0.4; if(out[w].t0==null) out[w].t0=Math.max(0,t); out[w].t1=e; });
+    for(const t of L){ const w=wordOfChar(a,a.m[st[t.k]]); if(out[w]) out[w].long.push(t); }
+    return out; }
+  function play(src,t0,t1){ try{ if(player){ player.pause(); } player=new Audio(src); player.currentTime=t0||0; player.play(); if(t1!=null){ const stop=()=>{ if(player.currentTime>=t1){ player.pause(); player.removeEventListener('timeupdate',stop); } }; player.addEventListener('timeupdate',stop); } }catch(e){} }
+  function wav(x){ const n=x.length, b=new ArrayBuffer(44+n*2), v=new DataView(b), w=(o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); };
+    w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,16000,true); v.setUint32(28,32000,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
+    for(let i=0;i<n;i++) v.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true); return URL.createObjectURL(new Blob([b],{type:'audio/wav'})); }
+  let REC=localStorage.getItem('mus.rec')||RECS[0][0];
+  async function open(key){ const a=idx[key], box=$('cmp-'+a.s+'-'+a.a); if(!box) return;
+    const sel='<select class="cmprec">'+RECS.map(([f,n])=>'<option value="'+f+'"'+(f===REC?' selected':'')+'>'+n+'</option>').join('')+'</select>';
+    box.innerHTML='<div class="small">جاري تحميل قراءة الشيخ…</div>';
+    try{ const sh=await sheikh(a,REC); const ux=USER.get(key);
+      const [ts,tu]=await Promise.all([judgeTiming(a,sh.x), ux?judgeTiming(a,ux):null]);
+      const uurl=ux?wav(ux):null, WS=ts?words(a,ts):null, WU=tu?words(a,tu):null, mw=mutWords(a);
+      let h='<div class="cmp"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+sel+'<button class="go" data-cplay="s">▶ اسمع الشيخ</button>'+(uurl?'<button class="go" data-cplay="u">▶ اسمع نفسك</button>':'')+'</div>';
+      if(!WS) h+='<div class="small">المحرك لم يُحمَّل بعد، فلا أستطيع قياس المدود. تقدر تسمع الشيخ فقط.</div>';
+      else { const rows=[]; WS.forEach((x,w)=>{ if(!x.long.length) return; const u=WU&&WU[w];
+          for(let j=0;j<x.long.length;j++){ const t=x.long[j], ut=u&&u.long[j], diff=ut?ut.est-t.est:0, bad=ut&&Math.abs(diff)>=1.5;
+            rows.push('<tr'+(bad?' class="cbad"':'')+'><td><i class="wq">'+esc(mw[w]||'')+'</i><button class="mini" data-cw="'+w+'">▶</button></td><td>'+(t.kind==='madd'?'مد':'غنة')+'</td><td>'+AR(t.est.toFixed(1))+'</td><td>'+(ut?AR(ut.est.toFixed(1)):'—')+'</td></tr>'); } });
+        h+='<div class="small" style="margin-top:6px">المدود والغنن في الآية بالحركات، مقيسةً بسرعة كل قارئ نفسه. الصف الأحمر: الفرق بينك وبين الشيخ حركة ونص أو أكثر. اضغط ▶ لتسمع الشيخ في الكلمة دي بس.</div>'
+          +'<table class="ctab"><tr><th>الكلمة</th><th>النوع</th><th>الشيخ</th><th>أنت</th></tr>'+rows.join('')+'</table>'
+          +(ux?'':'<div class="small">سمّع الآية الأول (أو اختر تسجيلك) عشان أقارن قراءتك بقراءته.</div>'); }
+      box.innerHTML=h+'</div>';
+      box.onclick=ev=>{ const b=ev.target.closest('[data-cplay],[data-cw]'); if(!b) return;
+        if(b.dataset.cplay==='s') play(sh.url); else if(b.dataset.cplay==='u') play(uurl);
+        else if(b.dataset.cw!=null&&WS){ const x=WS[+b.dataset.cw]; if(x&&x.t0!=null) play(sh.url,Math.max(0,x.t0-0.15),x.t1+0.25); } };
+      box.querySelector('.cmprec').onchange=ev=>{ REC=ev.target.value; try{ localStorage.setItem('mus.rec',REC); }catch(e){} open(key); };
+    }catch(e){ box.innerHTML='<div class="small">لم أستطع تحميل قراءة الشيخ الآن ('+esc(String(e.message||e))+'). تأكد من الإنترنت وجرّب تاني.</div><button class="go" data-cmp="'+key+'">حاول تاني</button>'; } }
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cmp]'); if(b){ e.stopPropagation(); open(b.dataset.cmp); } },true);
+  return {keep,keepLive,open};
+})();
 // ---------- my mistakes: kept on this phone, brought back for review (1, 2, 4, 7, 15, 30 days) ----------
 const ELog=(()=>{ const KEY='mus.log', DAY=864e5, GAP=[1,2,4,7,15,30];
   const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>{ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} };
@@ -612,6 +676,7 @@ function show(a, errs, heard, append){
     h+='<div class="err'+(e.sev==='red'?'':' yellow')+'"><div><span class="t">'+x.t+'</span>'+(x.r?'<span class="tag">'+esc(x.r)+'</span>':'')+'<span class="tag '+(e.sev==='red'?'r">خطأ':'y">راجِع')+'</span></div>'
       +'<div class="w">'+word+'</div><div>'+esc(x.d)+'</div>'+evidence(e)+'</div>';
   }
+  if(a.s>0) h+='<div class="cmpbox" id="cmp-'+a.s+'-'+a.a+'"><button class="go" data-cmp="'+a.s+':'+a.a+'">🎧 قارن قراءتك بالشيخ</button></div>';
   if(heard!=null) h+='<details><summary>ما سمعه البرنامج (بالرسم الصوتي)</summary><div class="heard">'+esc(heard)+'</div><div class="small">المطلوب: '+esc(a.p)+'</div></details>';
   if(append) $('results').insertAdjacentHTML('afterbegin',h+'</div>'); else $('results').innerHTML=h+'</div>';
 }
@@ -710,7 +775,7 @@ $('run').onclick=async ()=>{
     else { const r=await runModel(inp.data,inp.T); o={data:r.lp,dims:[1,r.T,r.V]}; }
     const dec=Engine.ctcGreedy(o.data,o.dims[1],o.dims[2],D.vocab);
     if(dec.text.length<3){ $('st').textContent='لم أسمع قراءة واضحة. اقترب من الموبايل وقلّل الضوضاء ثم أعد التسجيل.'; }
-    else { const errs=Engine.verify(a,Engine.explain(a,dec.text,dec.probs),o.data,o.dims[1],o.dims[2],D.vocab); show(a,errs,dec.text); $('st').textContent='تم.'; }
+    else { const errs=Engine.verify(a,Engine.explain(a,dec.text,dec.probs),o.data,o.dims[1],o.dims[2],D.vocab); Cmp.keep(a,audio16); show(a,errs,dec.text); $('st').textContent='تم.'; }
   }catch(e){ $('st').textContent='حدث خطأ أثناء التصحيح: '+String(e.message||e).slice(0,140); }
   upd();
 };
@@ -756,7 +821,7 @@ function handleStep(r){
     else if(e.t==='nobasmala'){ delete PRE['0:2']; drawPre(); }
     else if(e.t==='lost') $('lst').textContent='انتقلتَ إلى موضع آخر… أبحث عنه الآن.';
     else if(e.t==='commit'&&tr) lastErrs[k]=(tr.errs[k]||[]).slice();
-    else if(e.t==='ayah'){ delete doneUpto[k]; show(a,e.errs.slice(),null,true);
+    else if(e.t==='ayah'){ delete doneUpto[k]; if(a.s>0&&tr) Cmp.keepLive(a,tr.stream); show(a,e.errs.slice(),null,true);
       if(a.s===0){ const st=e.errs.some(x=>x.sev==='red')?'r':e.errs.length?'y':'d'; PRE[k]={state:st};
         if(a.a===2){ const s2=e.basmFor>=0&&TAY[e.basmFor]?TAY[e.basmFor].s:null; if(s2) BSTATE[s2]=st; }
         drawPre(); } }
