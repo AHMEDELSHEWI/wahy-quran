@@ -91,6 +91,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .err.okd{opacity:.75;border-color:#2e9e4a}.okb{font-size:14px}
 .vrow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin-bottom:8px}.vrow .views{margin-bottom:0}
 .vmic{border:0;border-radius:24px;background:#2e9e4a;color:#fff;font-weight:700;padding:8px 16px;font-size:15px;box-shadow:0 2px 8px rgba(46,158,74,.35)}.vmic.on{background:#c0392b}
+.riwTop{border:1px solid #2e9e4a;border-radius:24px;background:#fff;color:#1f5f35;font-weight:700;font-size:15px;padding:6px 10px;max-width:100%}
 .views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.views button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
 .imgwrap{text-align:center;background:#fff;touch-action:pan-y}.pic{position:relative;max-width:640px;margin:0 auto;user-select:none;-webkit-user-select:none}.pic img{width:100%;height:auto;display:block;-webkit-user-drag:none}
 .page.pg-img{padding:6px;background:#fff}
@@ -145,7 +146,7 @@ footer a{color:var(--green)}
 <button class="big" id="next" aria-label="الصفحة التالية">التالية ›</button>
 </div>
 <div class="qbar" id="qbar"></div>
-<div class="vrow"><div class="views" id="views"><button data-v="imgtaj">المصحف الملوَّن بالتجويد</button><button data-v="img1405">صفحة المصحف</button><button data-v="text">نص مكتوب</button></div><button class="vmic" id="vmic" aria-label="ابدأ التسميع">🎙️ ابدأ التسميع</button></div>
+<div class="vrow"><div class="views" id="views"><button data-v="imgtaj">المصحف الملوَّن بالتجويد</button><button data-v="img1405">صفحة المصحف</button><button data-v="text">نص مكتوب</button></div><button class="vmic" id="vmic" aria-label="ابدأ التسميع">🎙️ ابدأ التسميع</button><select class="riwTop" id="riwTop" aria-label="الرواية"></select></div>
 <div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جاري تحميل نص المصحف…</div></div>
 <div class="pnav"><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
 <dialog class="idx wd" id="wd" aria-label="الكلمة"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b id="wdT" style="font-size:20px;color:var(--green)"></b><button id="wdClose">إغلاق</button></div><div id="wdBody" style="padding:4px 14px 16px"></div></dialog>
@@ -410,10 +411,11 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
     if(ok.length) h+='<div class="small" style="margin-top:6px;color:#0b5a40">سمعت قراءة مختلفة عن حفص في '+ok.map(x=>'«'+esc(x.w)+'»').join(' و')+'، وده موضع خلاف في رواية '+esc(name())+'، فما حسبتهوش خطأ. البرنامج بيسمع بأذن حفص، فخلّي شيخك يتأكد منه.</div>';
     return h+'</details>'; }
   function sel(){ return '<select id="riwSel" aria-label="الرواية">'+L.map(x=>'<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>'; }
-  document.addEventListener('change',e=>{ if(e.target&&e.target.id==='riwSel'){ cur=e.target.value; try{ localStorage.setItem('mus.riw',cur); }catch(x){} if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } msg(); } });
+  document.addEventListener('change',e=>{ if(e.target&&(e.target.id==='riwSel'||e.target.id==='riwTop')){ cur=e.target.value; ['riwSel','riwTop'].forEach(i=>{ const x=$(i); if(x&&x!==e.target) x.value=cur; }); try{ localStorage.setItem('mus.riw',cur); }catch(x){} if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } msg(); } });
   function msg(){ const el=$('riwState'); if(!el) return; el.textContent=cur==='hafs'?'التصحيح على رواية حفص عن عاصم.':!QIR?'اخترت رواية '+name()+'. اختر ملف القراءات (فوق في «محرّك السماع») عشان أعرف مواضع الخلاف.':'رواية '+name()+': المواضع اللي تختلف فيها عن حفص مش هتتعلّم خطأ أحمر، وهتظهر لك قراءتها تحت كل آية. البرنامج لسه بيسمع بأذن حفص، فراجع شيخك في المواضع دي.'; }
   return {sel,adjust,note,msg,name,spans,cur:()=>cur};
 })();
+(()=>{ const t=$('riwTop'); if(!t) return; const d=document.createElement('div'); d.innerHTML=Riw.sel(); t.innerHTML=d.firstChild.innerHTML; t.value=Riw.cur(); })();
 // ---------- tap a word: its mistake, its look-alike ayat, a memorising tip ----------
 let mutReady=false;
 function mutWords(a){ const d=disp(a); return (Array.isArray(d)?d.join(''):d).split(' '); }
