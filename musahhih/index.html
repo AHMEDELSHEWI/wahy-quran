@@ -338,12 +338,12 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
           if(skip.some(sp=>w>=sp[0]&&w<=sp[1])){ skipped+=x.long.length; return; }
           for(const t of x.long){ const ut=u&&u.long.find(y=>y.k===t.k), c=Engine.canon(t), mine=ut&&t.est>0?c*ut.est/t.est:null, bad=mine!=null&&Math.abs(mine-c)>=1, nat=t.rule[0]===1||t.rule[0]===3;
             if(nat){ natN++; if(!bad){ natOk++; continue; } }
-            const lbl=t.kind==='ghunnah'?'غنة':t.rule[0]===2?'مد لازم':t.rule[0]===4?'مد متصل':t.rule[0]===5?'مد منفصل':t.rule[0]===3?'مد بدل':'مد طبيعي';
+            const lbl=t.kind==='ghunnah'?'غنة':t.rule[0]===2?'مد لازم':t.rule[0]===5?'مد متصل':t.rule[0]===4?'مد منفصل':t.rule[0]===3?'مد العوض':'مد طبيعي';
             rows.push('<tr'+(bad?' class="cbad"':'')+'><td><i class="wq">'+esc(mw[w]||'')+'</i><button class="mini" data-cw="'+w+'">▶</button></td><td>'+lbl+'</td><td>'+AR(c)+(t.rule[0]===4||t.rule[0]===5?' أو ٥':'')+'</td><td>'+(mine!=null?AR((Math.round(mine*2)/2).toString())+(u&&u.t0!=null?'<button class="mini" data-uw="'+w+'">▶</button>':''):'—')+'</td></tr>'); } });
-        h+='<div class="small" style="margin-top:6px">في عمود الشيخ العدد المعروف: اللازم ٦، والمتصل والمنفصل ٤ أو ٥، والطبيعي والبدل والغنة ٢. وطولك محسوب بالنسبة إلى طول الشيخ في المدّ نفسه، فلا تهمّ سرعته ولا سرعتك. الصف الأحمر: الفرق حركة أو أكثر. اضغط ▶ لتسمع الشيخ في هذه الكلمة فقط.</div>'
+        h+='<div class="small" style="margin-top:6px">في عمود الشيخ العدد المعروف: اللازم ٦، والمتصل والمنفصل ٤ أو ٥، والطبيعي والعوض والغنة ٢. وطولك محسوب بالنسبة إلى طول الشيخ في المدّ نفسه، فلا تهمّ سرعته ولا سرعتك. الصف الأحمر: الفرق حركة أو أكثر. اضغط ▶ لتسمع الشيخ في هذه الكلمة فقط.</div>'
           +(skipped?'<div class="small" style="color:#6b4e12">هذا الشيخ يقرأ برواية '+({warsh:'ورش',hafs:'حفص',qalun:'قالون',duri_abi_amr:'الدوري',shuba:'شعبة',susi:'السوسي'}[recRiw]||'حفص')+'، وأنت اخترت رواية '+esc(Riw.name())+'، فتركتُ '+AR(skipped)+' موضع خلاف بدون مقارنة.</div>':'')
           +'<table class="ctab"><tr><th>الكلمة</th><th>النوع</th><th>الشيخ</th><th>أنت</th></tr>'+rows.join('')+'</table>'
-          +(natN&&ux?'<div class="small">المدود الطبيعية والبدل: '+AR(natOk)+' من '+AR(natN)+' صحيحة'+(natOk<natN?'، والباقي في الجدول.':'.')+'</div>':'')
+          +(natN&&ux?'<div class="small">المدود الطبيعية ومد العوض: '+AR(natOk)+' من '+AR(natN)+' صحيحة'+(natOk<natN?'، والباقي في الجدول.':'.')+'</div>':'')
           +(ux?'':'<div class="small">سمِّع الآية أولًا (أو اختر تسجيلك) لأقارن قراءتك بقراءته.</div>'); }
 
       box.innerHTML=h+'</div>';
