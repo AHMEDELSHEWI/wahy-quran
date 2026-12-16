@@ -284,11 +284,11 @@
   // groups whose length is judged by time: long madds and two-count ghunnahs
   const CAL = { m4: { scale: 0.6, red: 3.6, yellow: 4.5 }, m6: { scale: 0.52, red: 6.5, yellow: 8 }, gh: { scale: 0.42, red: 1.9, yellow: 2.5 } };
   const TIMED_MADD = [2, 3, 4, 5], TIMED_GH = [14, 15, 16, 18, 19, 20, 21];
-  function timedLengths(ay, tm) {
+  function timedLengths(ay, tm, natural) {
     const out = []; if (!tm || !(tm.pace > 0)) return out;
     tm.groups.forEach((g, k) => {
       const R = ay.r[k] || [], last = k === tm.groups.length - 1;
-      const m = R.find(x => TIMED_MADD.includes(x[0])), h = R.find(x => TIMED_GH.includes(x[0]) && x[1] === 2);
+      const m = R.find(x => TIMED_MADD.includes(x[0]) || (natural && x[0] === 1)), h = R.find(x => TIMED_GH.includes(x[0]) && x[1] === 2);
       if (!m && !h) return; if (tm.onset(k) < 0) return;
       const est = tm.dur(k) / tm.pace;
       if (m) out.push({ k, kind: 'madd', rule: m, allowed: ALLOWED[m[0]] || [m[1]], est, last });
@@ -344,6 +344,8 @@
       for (const e of out) if (e.kind === 'madd' && e.uth && e.uth[0] < w1) e.sev = 'yellow'; }
     return out;
   }
+  // the count a teacher such as al-Husary, al-Minshawi or Ayman Suwaid gives this sound, whatever his tempo
+  function canon(t) { if (t.kind === 'ghunnah') return 2; const r = t.rule[0]; return r === 2 ? 6 : (r === 4 || r === 5) ? 4 : 2; }
   function harakat(t) { const lo = Math.min(...t.allowed), C = t.kind === 'ghunnah' ? CAL.gh : lo >= 6 ? CAL.m6 : CAL.m4; return t.est * C.scale; }
   const MUQ = new Set([2, 3, 7, 10, 11, 12, 13, 14, 15, 19, 20, 26, 27, 28, 29, 30, 31, 32, 36, 38, 40, 41, 42, 43, 44, 45, 46, 50, 68]);
 
@@ -596,5 +598,5 @@
       return out;
     }
   }
-  root.Engine = { timing, timedLengths, harakat, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { timing, timedLengths, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

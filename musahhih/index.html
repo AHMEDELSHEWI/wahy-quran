@@ -84,12 +84,13 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .e-yellow{color:#8a5a00!important;background:#fff1cc;border-radius:3px}
 .e-ins{box-shadow:inset 0 -3px 0 var(--red)}
 .e-done{color:#0b5a40}
+.err.okd{opacity:.75;border-color:#2e9e4a}.okb{font-size:14px}
 .views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.views button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
 .imgwrap{text-align:center;background:#fff;touch-action:pan-y}.pic{position:relative;max-width:640px;margin:0 auto;user-select:none;-webkit-user-select:none}.pic img{width:100%;height:auto;display:block;-webkit-user-drag:none}
 .page.pg-img{padding:6px;background:#fff}
 .ov{position:absolute;inset:0;pointer-events:none}.ov i{position:absolute;border-radius:4px}
 .ov .mr{background:rgba(200,16,46,.28);box-shadow:inset 0 -3px 0 #c8102e}.ov .my{background:rgba(255,184,0,.32);box-shadow:inset 0 -3px 0 #d88a00}
-.ov .md{background:rgba(46,158,74,.13)}.ov .ms{background:rgba(15,107,79,.10);box-shadow:inset 0 0 0 1px rgba(15,107,79,.35)}
+.ov .md{background:rgba(46,158,74,.22)}.ov .mc{background:rgba(46,158,74,.38);box-shadow:inset 0 -3px 0 #2e9e4a}.ov .ms{background:rgba(15,107,79,.10);box-shadow:inset 0 0 0 1px rgba(15,107,79,.35)}
 .ov .mh{background:#fbfaf7;border-radius:0}.ov .mb svg{width:100%;height:100%;display:block;overflow:visible}.ov .mb .o{fill:#fbfaf7;stroke:#3d3d3d;stroke-width:2.2}.ov .mb .i{fill:none;stroke:#3d3d3d;stroke-width:1.1}.ov .mb .fl{fill:#fbfaf7;stroke:#3d3d3d;stroke-width:1.3}.ov .mb .lf{fill:none;stroke:#3d3d3d;stroke-width:1.4;stroke-linecap:round}.ov .mb text{font:bold 19px 'Amiri','Amiri Quran Local',serif;fill:#2b2b2b;text-anchor:middle;dominant-baseline:middle}.ov .mg{background:#e4e1da;border-radius:0}
 .pre{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{min-width:46px;border-radius:22px;padding:2px 12px;font-size:17px}
 .chip.sel{box-shadow:0 0 0 3px #9fd0b5}.chip.red{background:#fde7ea;border-color:var(--red);color:var(--red)}.chip.yellow{background:#fff1cc;border-color:var(--amber)}.chip.done{background:var(--pale)}
@@ -187,7 +188,7 @@ footer a{color:var(--green)}
 <p>النص: الرسم العثماني من مكتبة quran-transcript (رخصة MIT، مأخوذ من Tanzil). صور الصفحات: QuranHub/quran-pages-images (ملكية عامة) والمصحف المجوَّد الموجود في هذا المستودع. أسطر الصفحات ومواضع الكلمات: من بيانات مشروع quran-madina-html لطارق الديب (رخصة الوقف العامة 2.0)، ثم حدّدنا مكان كل كلمة على الصورة آليًا. الخط: Amiri Quran (رخصة SIL OFL). المحرك: HisnLabs Tajweed-v2 (رخصة Apache-2.0). الأبيات: من المكتبة الشاملة بعد التحقق الآلي.</p>
 <p>هذه أداة للتعلم الذاتي وليست بديلًا عن الشيخ المُجاز. قد تخطئ في 4 إلى 9 من كل 100 كلمة صحيحة.</p>
 </footer>
-<script src="engine.js?v=14"></script>
+<script src="engine.js?v=15"></script>
 <script src="mutashabih.js?v=1"></script>
 <script src="wordrules.js?v=2"></script><script src="tafsir.js?v=1"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
@@ -274,7 +275,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
   async function judgeTiming(a,x){ if(!session&&!worker) return null; const inp=Engine.prepareInput(x.length>30*16000?x.subarray(0,30*16000):x); const o=await runModel(inp.data,inp.T); const tm=Engine.timing(a,o.lp,o.T,o.V,D.vocab); return tm&&tm.pace>0?tm:null; }
   function words(a,tm){ // per word: its long sounds in harakat, and its time span (seconds)
     const out=[], st=[]; { let i=0; for(const g of tm.groups){ st.push(i); i+=g.length; } }
-    const L=Engine.timedLengths(a,tm); const W=a.u.split(' ').length;
+    const L=Engine.timedLengths(a,tm,true); const W=a.u.split(' ').length;
     for(let w=0;w<W;w++) out.push({w,long:[],t0:null,t1:null});
     tm.groups.forEach((g,k)=>{ const w=wordOfChar(a,a.m[st[k]]), on=tm.onset(k); if(on<0||!out[w]) return; const t=on*0.02-0.4, e=(on+tm.dur(k))*0.02-0.4; if(out[w].t0==null) out[w].t0=Math.max(0,t); out[w].t1=e; });
     for(const t of L){ const w=wordOfChar(a,a.m[st[t.k]]); if(out[w]) out[w].long.push(t); }
@@ -292,12 +293,20 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
       const uurl=ux?wav(ux):null, WS=ts?words(a,ts):null, WU=tu?words(a,tu):null, mw=mutWords(a);
       let h='<div class="cmp"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+sel+'<button class="go" data-cplay="s">▶ اسمع الشيخ</button>'+(uurl?'<button class="go" data-cplay="u">▶ اسمع نفسك</button>':'')+'</div>';
       if(!WS) h+='<div class="small">المحرك لم يُحمَّل بعد، فلا أستطيع قياس المدود. تقدر تسمع الشيخ فقط.</div>';
-      else { const rows=[]; WS.forEach((x,w)=>{ if(!x.long.length) return; const u=WU&&WU[w];
-          for(let j=0;j<x.long.length;j++){ const t=x.long[j], ut=u&&u.long[j], H=Engine.harakat, diff=ut?H(ut)-H(t):0, bad=ut&&Math.abs(diff)>=1;
-            rows.push('<tr'+(bad?' class="cbad"':'')+'><td><i class="wq">'+esc(mw[w]||'')+'</i><button class="mini" data-cw="'+w+'">▶</button></td><td>'+(t.kind==='madd'?'مد':'غنة')+'</td><td>'+AR(H(t).toFixed(1))+'</td><td>'+(ut?AR(H(ut).toFixed(1)):'—')+'</td></tr>'); } });
-        h+='<div class="small" style="margin-top:6px">المدود والغنن في الآية بالحركات، مقيسةً بسرعة كل قارئ نفسه. الصف الأحمر: الفرق بينك وبين الشيخ حركة أو أكثر. اضغط ▶ لتسمع الشيخ في الكلمة دي بس.</div>'
+      else { const rows=[], recRiw=REC.startsWith('warsh/')?'warsh':'hafs', myRiw=(()=>{ try{ return Riw.cur(); }catch(e){ return 'hafs'; } })(), skip=myRiw!==recRiw?Riw.spans(a):[];
+        let natOk=0, natN=0, skipped=0;
+        WS.forEach((x,w)=>{ if(!x.long.length) return; const u=WU&&WU[w];
+          if(skip.some(sp=>w>=sp[0]&&w<=sp[1])){ skipped+=x.long.length; return; }
+          for(const t of x.long){ const ut=u&&u.long.find(y=>y.k===t.k), c=Engine.canon(t), mine=ut&&t.est>0?c*ut.est/t.est:null, bad=mine!=null&&Math.abs(mine-c)>=1, nat=t.rule[0]===1||t.rule[0]===3;
+            if(nat){ natN++; if(!bad){ natOk++; continue; } }
+            const lbl=t.kind==='ghunnah'?'غنة':t.rule[0]===2?'مد لازم':t.rule[0]===4?'مد متصل':t.rule[0]===5?'مد منفصل':t.rule[0]===3?'مد بدل':'مد طبيعي';
+            rows.push('<tr'+(bad?' class="cbad"':'')+'><td><i class="wq">'+esc(mw[w]||'')+'</i><button class="mini" data-cw="'+w+'">▶</button></td><td>'+lbl+'</td><td>'+AR(c)+(t.rule[0]===4||t.rule[0]===5?' أو ٥':'')+'</td><td>'+(mine!=null?AR((Math.round(mine*2)/2).toString()):'—')+'</td></tr>'); } });
+        h+='<div class="small" style="margin-top:6px">عمود الشيخ فيه العدد المعروف: اللازم ٦، والمتصل والمنفصل ٤ أو ٥، والطبيعي والبدل والغنة ٢. وطولك محسوب بالنسبة لطول الشيخ في نفس المد، فمش مهم سرعته ولا سرعتك. الصف الأحمر: الفرق حركة أو أكثر. اضغط ▶ لتسمع الشيخ في الكلمة دي بس.</div>'
+          +(skipped?'<div class="small" style="color:#6b4e12">الشيخ ده بيقرأ برواية '+(recRiw==='warsh'?'ورش':'حفص')+'، وإنت اختارت رواية '+esc(Riw.name())+'، فسبت '+AR(skipped)+' موضع خلاف من غير مقارنة.</div>':'')
           +'<table class="ctab"><tr><th>الكلمة</th><th>النوع</th><th>الشيخ</th><th>أنت</th></tr>'+rows.join('')+'</table>'
+          +(natN&&ux?'<div class="small">المدود الطبيعية والبدل: '+AR(natOk)+' من '+AR(natN)+' مظبوطة'+(natOk<natN?'، والباقي في الجدول.':'.')+'</div>':'')
           +(ux?'':'<div class="small">سمّع الآية الأول (أو اختر تسجيلك) عشان أقارن قراءتك بقراءته.</div>'); }
+
       box.innerHTML=h+'</div>';
       box.onclick=ev=>{ const b=ev.target.closest('[data-cplay],[data-cw]'); if(!b) return;
         if(b.dataset.cplay==='s') play(sh.url); else if(b.dataset.cplay==='u') play(uurl);
@@ -327,7 +336,8 @@ const ELog=(()=>{ const KEY='mus.log', DAY=864e5, GAP=[1,2,4,7,15,30];
           +'<div style="margin-top:6px"><button class="go" data-logk="'+o.s+':'+o.a+'">اذهب للآية</button> <button class="go" data-logdel="'+esc(o.id)+'">امسحه</button></div></div>'; } }
     h=Tas.hist()+h; $('logBody').innerHTML=h; try{ $('logD').showModal(); }catch(e){ $('logD').setAttribute('open',''); } }
   function del(id){ const L=load(); delete L[id]; save(L); open(); badge(); }
-  return {record,open,del,badge,list};
+  function rm(id){ const L=load(); if(L[id]){ delete L[id]; save(L); badge(); } }
+  return {record,open,del,rm,badge,list};
 })();
 $('logBtn').onclick=()=>ELog.open(); $('logClose').onclick=()=>$('logD').close();
 $('logD').addEventListener('click',e=>{ const g=e.target.closest('[data-logk]'), d=e.target.closest('[data-logdel]');
@@ -383,15 +393,20 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
         const sp=span(a,e.w); out.push({w:e.w,h:r.h,sp,t:e.t}); break; } }
     return (cache[k]=out); }
   function adjust(a,errs){ if(cur==='hafs'||!QIR||!a||a.s===0) return errs; const D=diffs(a).filter(d=>d.sp); if(!D.length) return errs;
-    for(const e of errs){ if(!e.uth) continue; const w0=wordOfChar(a,e.uth[0]), w1=wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1)); const d=D.find(d=>w1>=d.sp[0]-1&&w0<=d.sp[1]+1); if(d){ e.sev='yellow'; e.riw=d.h; } }
-    return errs; }
+    const keep=[], ok=[]; for(const e of errs){ if(!e.uth){ keep.push(e); continue; } const w0=wordOfChar(a,e.uth[0]), w1=wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1)); const d=D.find(d=>w1>=d.sp[0]&&w0<=d.sp[1]);
+      if(d&&e.kind!=='delete'&&e.kind!=='insert') ok.push({w:d.w,h:d.h}); else keep.push(e); }
+    OK[a.s+':'+a.a]=ok; return keep; }
+  const OK={};
+  function spans(a){ return diffs(a).filter(d=>d.sp).map(d=>d.sp); }
   function note(a){ if(cur==='hafs'||a.s===0) return ''; if(!QIR) return '<div class="small" style="margin-top:6px">اخترت رواية '+esc(name())+'، لكن ملف القراءات مش محمَّل على الجهاز ده، فالتصحيح هنا على حفص.</div>';
     const D=diffs(a); if(!D.length) return '<div class="small" style="margin-top:6px">رواية '+esc(name())+': مفيش خلاف عن حفص مسجَّل في الآية دي.</div>';
-    let h='<details open class="riwn"><summary>رواية '+esc(name())+' في هذه الآية ('+AR(D.length)+')</summary>'; for(const d of D) h+='<div><i class="wq">'+esc(d.w)+'</i>: '+esc(d.h)+'</div>'; return h+'</details>'; }
+    const ok=OK[a.s+':'+a.a]||[]; let h='<details open class="riwn"><summary>رواية '+esc(name())+' في هذه الآية ('+AR(D.length)+')</summary>'; for(const d of D) h+='<div><i class="wq">'+esc(d.w)+'</i>: '+esc(d.h)+'</div>';
+    if(ok.length) h+='<div class="small" style="margin-top:6px;color:#0b5a40">سمعت قراءة مختلفة عن حفص في '+ok.map(x=>'«'+esc(x.w)+'»').join(' و')+'، وده موضع خلاف في رواية '+esc(name())+'، فما حسبتهوش خطأ. البرنامج بيسمع بأذن حفص، فخلّي شيخك يتأكد منه.</div>';
+    return h+'</details>'; }
   function sel(){ return '<select id="riwSel" aria-label="الرواية">'+L.map(x=>'<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>'; }
   document.addEventListener('change',e=>{ if(e.target&&e.target.id==='riwSel'){ cur=e.target.value; try{ localStorage.setItem('mus.riw',cur); }catch(x){} if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } msg(); } });
   function msg(){ const el=$('riwState'); if(!el) return; el.textContent=cur==='hafs'?'التصحيح على رواية حفص عن عاصم.':!QIR?'اخترت رواية '+name()+'. اختر ملف القراءات (فوق في «محرّك السماع») عشان أعرف مواضع الخلاف.':'رواية '+name()+': المواضع اللي تختلف فيها عن حفص مش هتتعلّم خطأ أحمر، وهتظهر لك قراءتها تحت كل آية. البرنامج لسه بيسمع بأذن حفص، فراجع شيخك في المواضع دي.'; }
-  return {sel,adjust,note,msg,name,cur:()=>cur};
+  return {sel,adjust,note,msg,name,spans,cur:()=>cur};
 })();
 // ---------- tap a word: its mistake, its look-alike ayat, a memorising tip ----------
 let mutReady=false;
@@ -577,9 +592,13 @@ function pageItems(v,p){ // every word and ayah-number on the picture, with its 
 function wordOfChar(a,pos){ let n=0; for(let i=0;i<pos&&i<a.u.length;i++) if(a.u[i]===' ') n++; return n; }
 function marksFor(a){ // word index -> 'r' | 'y' | 'd'
   const k=a.s+':'+a.a, m={}, errs=lastErrs[k]||[], dn=doneUpto[k]||0;
-  if(dn){ const wd=wordOfChar(a,dn); for(let w=0;w<wd;w++) m[w]='d'; }
+  if(dn){ const wd=wordOfChar(a,dn); for(let w=0;w<wd;w++) m[w]='d'; m.cur=wd-1; }
   else if(errs.length||lastErrs[k]) for(let w=0;w<=a.u.split(' ').length;w++) m[w]='d';
-  for(const e of errs){ const w0=wordOfChar(a,e.uth[0]), w1=wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1)); for(let w=w0;w<=w1;w++) m[w]=(e.sev==='red'||m[w]==='r')?'r':'y'; }
+  m.L={}; const LET=/[\u0621-\u063A\u0641-\u064A\u0671]/;
+  for(const e of errs){ const w0=wordOfChar(a,e.uth[0]), w1=wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1)); for(let w=w0;w<=w1;w++) m[w]=(e.sev==='red'||m[w]==='r')?'r':'y';
+    if(e.sev==='red'&&w0===w1){ let ws=a.u.lastIndexOf(' ',e.uth[0]-1)+1, we=a.u.indexOf(' ',e.uth[0]); if(we<0) we=a.u.length; const base=[]; for(let i=ws;i<we;i++) if(LET.test(a.u[i])) base.push(i);
+      let f=base.findIndex(i=>i>=e.uth[0]&&i<Math.max(e.uth[1],e.uth[0]+1)), l=-1; base.forEach((i,j)=>{ if(i>=e.uth[0]&&i<Math.max(e.uth[1],e.uth[0]+1)) l=j; });
+      if(f<0){ f=Math.max(0,base.filter(i=>i<e.uth[0]).length-1); l=f; } if(base.length) (m.L[w0]=m.L[w0]||[]).push([f/base.length,(l+1)/base.length]); } }
   return m; }
 let BAN=null; fetch('data/banners.json?v=1').then(r=>r.json()).then(j=>{ BAN=j; if(hidden) drawOverlay(); }).catch(()=>{});
 let MKS=null; fetch('data/markers.json?v=1').then(r=>r.json()).then(j=>{ MKS=j; if(hidden) drawOverlay(); }).catch(()=>{});
@@ -616,8 +635,12 @@ function overlayHTML(v,W,H){
     if(o.k.startsWith('B:')){ const st=BSTATE[o.k.slice(2)]; if(!st) continue; const c=st==='r'?'mr':st==='y'?'my':'md';
       h+='<i class="'+c+'" style="left:15%;top:'+(o.y0/H*100).toFixed(2)+'%;width:70%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; continue; }
     const a=idx[o.k], m=cache[o.k]||(cache[o.k]=marksFor(a)), mk=o.w<0?'':m[o.w]||'';
-    let c=''; if(mk==='r') c='mr'; else if(mk==='y') c='my'; else if(mk==='d') c='md'; else if(sel===a) c='ms';
+    let c=''; if(mk==='r') c='mr'; else if(mk==='y') c='my'; else if(mk==='d') c=o.w===m.cur?'md mc':'md'; else if(sel===a) c='ms';
     if(!c) continue;
+    if(mk==='r'&&m.L&&m.L[o.w]){ const L0=Math.min(o.x0,o.x1), R0=Math.max(o.x0,o.x1), wd=R0-L0; // only the wrong letters, counted from the right
+      for(const [f0,f1] of m.L[o.w]){ let xb=R0-f0*wd+wd*0.06, xa=R0-f1*wd-wd*0.06; if(xb-xa<wd*0.2){ const c2=(xa+xb)/2; xa=c2-wd*0.1; xb=c2+wd*0.1; } xa=Math.max(L0-2,xa); xb=Math.min(R0+2,xb);
+        h+='<i class="mr" style="left:'+(xa/W*100).toFixed(2)+'%;top:'+(o.y0/H*100).toFixed(2)+'%;width:'+((xb-xa)/W*100).toFixed(2)+'%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; }
+      continue; }
     h+='<i class="'+c+'" style="left:'+(o.x0/W*100).toFixed(2)+'%;top:'+(o.y0/H*100).toFixed(2)+'%;width:'+((o.x1-o.x0)/W*100).toFixed(2)+'%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; }
   return h; }
 function drawOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.naturalWidth) return; ov.innerHTML=overlayHTML(view,im.naturalWidth,im.naturalHeight); }
@@ -728,17 +751,31 @@ $('idx').addEventListener('click',e=>{ if(e.target===$('idx')) return $('idx').c
 $('idxClose').onclick=()=>$('idx').close();
 function upd(){ $('run').disabled=!(sel&&audio16&&session); $('demo').disabled=!sel; }
 // ---------- results ----------
+// ---------- "my reading was right": the reader overrules a mark; kept on this phone ----------
+const SHOWN={};
+const Flags=(()=>{ const KEY='mus.flag'; const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>{ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} };
+  const id=(a,e)=>a.s+':'+a.a+':'+wordOfChar(a,e.uth?e.uth[0]:0)+':'+e.kind;
+  function apply(a,errs){ if(!a||a.s===0) return errs; const F=load(); for(const e of errs){ if(e.uth&&F[id(a,e)]){ e.sev='yellow'; e.flagged=1; } } return errs; }
+  function mark(a,e){ const F=load(), k=id(a,e), x=describe(e); const o=F[k]||{s:a.s,a:a.a,w:wordOfChar(a,e.uth[0]),kind:e.kind,n:0}; o.n++; o.t=Date.now(); o.d=x.d; o.word=mutWords(a)[o.w]||''; F[k]=o; save(F); ELog.rm(k); }
+  const count=()=>Object.keys(load()).length;
+  document.addEventListener('click',ev=>{ const b=ev.target.closest&&ev.target.closest('[data-okerr]'); if(!b) return; ev.stopPropagation();
+    const [s1,a1,ei]=b.dataset.okerr.split(':').map(Number), k=s1+':'+a1, a=idx[k], e=(SHOWN[k]||[])[ei]; if(!a||!e) return; mark(a,e);
+    lastErrs[k]=(lastErrs[k]||[]).filter(x=>x!==e); render(); const card=b.closest('.err'); if(card){ card.classList.add('okd'); card.innerHTML='<div class="small">✓ شِلت العلامة دي من «'+esc(mutWords(a)[wordOfChar(a,e.uth[0])]||'')+'». لو طلعت تاني في نفس المكان هتبقى «راجِع» بس، مش خطأ.</div>'; } },true);
+  return {apply,mark,count};
+})();
 let DEMO=false;
 function show(a, errs, heard, append){
-  errs=Riw.adjust(a,errs); lastErrs[a.s+':'+a.a]=errs; render(); if(a.s>0&&!DEMO) ELog.record(a,errs);
+  errs=Flags.apply(a,Riw.adjust(a,errs)); lastErrs[a.s+':'+a.a]=errs; SHOWN[a.s+':'+a.a]=errs; render(); if(a.s>0&&!DEMO) ELog.record(a,errs);
   let h='<div class="panel"><h2>'+(a.s>0?'نتيجة سورة '+esc(D.names[a.s-1])+'، الآية '+AR(a.a):'نتيجة '+preName(a))+'</h2>';
   if(!errs.length) h+='<div class="ok">لم أجد خطأ في هذه الآية. بارك الله فيك.</div>';
   else h+='<div class="small">'+AR(errs.filter(e=>e.sev==='red').length)+' خطأ، و'+AR(errs.filter(e=>e.sev!=='red').length)+' موضع للمراجعة.</div>';
-  for(const e of errs){
+  if(a.s>0&&Riw.cur()!=='hafs') h+='<div class="small">الحكم على رواية '+esc(Riw.name())+'. تقدر تغيّرها من مربع «الرواية».</div>';
+  errs.forEach((e,ei)=>{
     const x=describe(e); const word=wordAt(a,e.uth[0]);
     h+='<div class="err'+(e.sev==='red'?'':' yellow')+'"><div><span class="t">'+x.t+'</span>'+(x.r?'<span class="tag">'+esc(x.r)+'</span>':'')+'<span class="tag '+(e.sev==='red'?'r">خطأ':'y">راجِع')+'</span></div>'
-      +'<div class="w">'+word+'</div><div>'+esc(x.d)+'</div>'+(e.riw?'<div class="small" style="color:#6b4e12">في رواية '+esc(Riw.name())+': '+esc(e.riw)+'. ممكن يكون ده قراءتك الصحيحة.</div>':'')+evidence(e)+'</div>';
-  }
+      +'<div class="w">'+word+'</div><div>'+esc(x.d)+'</div>'+(e.flagged?'<div class="small">قلت قبل كده إن قراءتك هنا صح، فخلّيته «راجِع» بس.</div>':'')+evidence(e)
+      +'<div style="margin-top:6px"><button class="go okb" data-okerr="'+a.s+':'+a.a+':'+ei+'">✋ قراءتي صح، البرنامج غلطان</button></div></div>';
+  });
   if(a.s>0) h+=Riw.note(a);
   if(a.s>0) h+='<div class="cmpbox" id="cmp-'+a.s+'-'+a.a+'"><button class="go" data-cmp="'+a.s+':'+a.a+'">🎧 قارن قراءتك بالشيخ</button></div>';
   if(heard!=null) h+='<details><summary>ما سمعه البرنامج (بالرسم الصوتي)</summary><div class="heard">'+esc(heard)+'</div><div class="small">المطلوب: '+esc(a.p)+'</div></details>';
@@ -884,7 +921,7 @@ function handleStep(r){
     else if(e.t==='search') $('lst').textContent='أبحث عن الموضع الذي تقرؤه…';
     else if(e.t==='nobasmala'){ delete PRE['0:2']; drawPre(); }
     else if(e.t==='lost') $('lst').textContent='انتقلتَ إلى موضع آخر… أبحث عنه الآن.';
-    else if(e.t==='commit'&&tr) lastErrs[k]=Riw.adjust(a,(tr.errs[k]||[]).map(x=>Object.assign({},x)));
+    else if(e.t==='commit'&&tr) lastErrs[k]=Flags.apply(a,Riw.adjust(a,(tr.errs[k]||[]).map(x=>Object.assign({},x))));
     else if(e.t==='ayah'){ delete doneUpto[k]; if(a.s>0&&tr) Cmp.keepLive(a,tr.stream); Tas.ayah(a,e.errs); show(a,e.errs.slice(),null,true);
       if(a.s===0){ const st=e.errs.some(x=>x.sev==='red')?'r':e.errs.length?'y':'d'; PRE[k]={state:st};
         if(a.a===2){ const s2=e.basmFor>=0&&TAY[e.basmFor]?TAY[e.basmFor].s:null; if(s2) BSTATE[s2]=st; }
