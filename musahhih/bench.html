@@ -38,6 +38,7 @@ const $=id=>document.getElementById(id), AR=n=>String(n).replace(/\d/g,d=>'٠١�
 const logl=t=>{ $('log').textContent+=t+'\n'; };
 // test ayat: one per surah with a long madd and a two-count ghunnah, 7 to 18 words (s, a, number in the whole mushaf)
 const SET=[[2,4,11],[3,5,298],[4,2,495],[5,21,690],[6,2,791],[7,3,957],[8,1,1161],[9,1,1236],[10,7,1371],[11,1,1474],[12,3,1599],[13,1,1708],[14,1,1751],[15,4,1806],[16,1,1902],[17,2,2031],[18,1,2141],[19,4,2254],[20,10,2358],[21,3,2486],[22,1,2596],[23,6,2679],[24,1,2792],[25,4,2859],[26,4,2936],[27,7,3166],[28,8,3260],[29,2,3342],[30,3,3412],[31,5,3474],[32,3,3506],[33,1,3534],[34,2,3608],[35,5,3665],[36,6,3711],[37,11,3799],[38,4,3974],[39,2,4060],[40,3,4136],[41,5,4223]];
+let STOPS={};
 const REC={husary:{name:'الحصري',src:(s,a,g)=>['https://everyayah.com/data/Husary_64kbps/'+p3(s)+p3(a)+'.mp3']},
            minshawi:{name:'المنشاوي',src:(s,a,g)=>['https://everyayah.com/data/Minshawy_Murattal_128kbps/'+p3(s)+p3(a)+'.mp3']}};
 function p3(n){ return String(n).padStart(3,'0'); }
@@ -47,7 +48,7 @@ async function idbGet(k){ try{ const db=await idb(); return await new Promise(r=
 async function init(){
   D=await (await fetch('data/hafs.json')).json();
   for(const a of D.ayat){ if(typeof a.m==='string') a.m=JSON.parse(a.m); if(typeof a.r==='string') a.r=JSON.parse(a.r); }
-  Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals); Engine.setStops(await (await fetch('data/stops.json?v=1')).json());
+  Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals); STOPS=await (await fetch('data/stops.json?v=1')).json(); Engine.setStops(STOPS);
   const m=await idbGet('model-int8')||await idbGet('model');
   if(!m){ $('st').innerHTML='<span class="bad">ملف المحرك غير محفوظ على هذا الجهاز. افتح البرنامج واختر ملف المحرك مرة واحدة، ثم ارجع لهذه الصفحة.</span>'; return; }
   ort.env.wasm.numThreads=1; const ob=new URL('ort/',document.baseURI).href; ort.env.wasm.wasmPaths={mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'};
@@ -80,9 +81,15 @@ function wordRange(ay,w){ let s=0,k=0; for(let i=0;i<=ay.u.length;i++){ if(i===a
 function edits(ay,o){
   const ids=[...ay.p].map(c=>D.vocab.indexOf(c)+1); if(ids.some(x=>x<1)) return [];
   const A=Engine.forcedAlign(o.lp,o.T,o.V,ids), G=Engine.chunk(ay.p), st=[]; { let i=0; for(const g of G){ st.push(i); i+=g.length; } st.push(i); }
-  const span=k=>{ let a=-1,b=-1; for(let i=st[k];i<st[k+1];i++){ if(A.first[i]>=0&&(a<0||A.first[i]<a)) a=A.first[i]; if(A.last[i]>b) b=A.last[i]; } return a<0?null:[a,b+1]; };
+  // a group lasts from its first sound to the next group's first sound: the model may fall silent while a vowel is still held,
+  // so cutting only up to its last 'spike' would leave the held tail and not really shorten the madd
+  const span=k=>{ let a=-1,b=-1; for(let i=st[k];i<st[k+1];i++){ if(A.first[i]>=0&&(a<0||A.first[i]<a)) a=A.first[i]; if(A.last[i]>b) b=A.last[i]; } if(a<0) return null;
+    let n=-1; for(let j=k+1;j<G.length&&n<0;j++) for(let i=st[j];i<st[j+1];i++) if(A.first[i]>=0&&(n<0||A.first[i]<n)) n=A.first[i];
+    if(n>b+1) b=Math.min(n-2, b+Math.round(0.6*(n-b)));  // into the held tail, but not into a breath before the next word
+    return [a,b+1]; };
+  const stopW=new Set(STOPS[ay.s+':'+ay.a]||[]), atStop=k=>{ const ua=ay.m[st[k]], ub=st[k+1]<ay.m.length?ay.m[st[k+1]]:ay.u.length; if(ay.u.slice(ua,ub).indexOf(' ')<0) return false; let w=0; for(let i=0;i<ua;i++) if(ay.u[i]===' ') w++; return stopW.has(w); };
   const out=[], nW=ay.u.split(' ').length;
-  const pick=(types,frac,kind)=>{ for(let k=0;k<G.length;k++){ const R=(ay.r[k]||[]); if(!R.some(([t,gl])=>types.includes(t)&&(kind!=='ghunnah'||gl===2))) continue; const sp=span(k); if(!sp||sp[1]-sp[0]<(kind==='madd'?12:6)) continue;
+  const pick=(types,frac,kind)=>{ for(let k=0;k<G.length;k++){ const R=(ay.r[k]||[]); if(!R.some(([t,gl])=>types.includes(t)&&(kind!=='ghunnah'||gl===2))) continue; if(atStop(k)) continue; const sp=span(k); if(!sp||sp[1]-sp[0]<(kind==='madd'?12:6)) continue;
       const keep=Math.round((sp[1]-sp[0])*frac); const w=wordOf(ay,ay.m[st[k]]); out.push({kind,w,k,cut:[fr2s(sp[0]+keep),fr2s(sp[1])]}); return; } };
   pick(RULE_MADD,0.34,'madd'); pick(RULE_GH,0.25,'ghunnah');
   if(nW>=5){ const w=Math.floor(nW/2), [u0,u1]=wordRange(ay,w); let i0=-1,i1=-1; for(let i=0;i<ay.p.length;i++){ if(ay.m[i]>=u0&&ay.m[i]<u1){ if(i0<0) i0=i; } else if(i0>=0&&i1<0&&ay.m[i]>=u1) i1=i; }
