@@ -70,7 +70,7 @@ window.Ada=(function(){
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function html(a,wi,qtext){
     if(wi<0) return ''; const L=find(a,wi,qtext); if(!L.length) return '';
-    let h='<h3>🎬 الأداء الصوتي</h3><div class="small">اضغط اسم الشيخ يشتغل الفيديو هنا من يوتيوب.</div>';
+    let h='<h3>🎬 الأداء الصوتي</h3><div class="small">اضغط اسم الشيخ ليُعرَض الفيديو هنا من يوتيوب.</div>';
     L.forEach((S,i)=>{ h+='<div class="err ada" style="border-color:#b5651d"><div><span class="t">'+esc(S.t)+'</span><span class="tag">'+esc(S.r)+'</span></div>'+(S.n?'<div>'+esc(S.n)+'</div>':'')+'<div class="adal">'+S.v.map(v=>'<button class="play" data-ada="'+esc(v[0])+'" data-t="'+v[1]+'" data-box="adab'+i+'">▶ '+esc(v[2])+'<span class="small"> · '+esc(v[3])+'</span></button>').join('')+'</div><div id="adab'+i+'"></div></div>'; });
     return h;
   }

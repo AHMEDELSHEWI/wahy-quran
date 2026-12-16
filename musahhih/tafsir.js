@@ -65,7 +65,7 @@
     box.innerHTML='<div class="small">جارٍ فتح '+esc(t[1])+'…</div>';
     let r;
     try{ r=await find(cur,s,a); }
-    catch(e){ if(my!==seq) return; box.setAttribute('dir','rtl'); box.innerHTML='<div class="small">لم أستطع فتح التفسير الآن. التفسير يحتاج إنترنت، جرّب مرة ثانية بعد قليل.</div>'; return; }
+    catch(e){ if(my!==seq) return; box.setAttribute('dir','rtl'); box.innerHTML='<div class="small">لم أستطع فتح التفسير الآن. يحتاج التفسير إلى اتصال بالإنترنت، فحاول مرة أخرى بعد قليل.</div>'; return; }
     if(my!==seq) return;
     if(!r){ box.setAttribute('dir','rtl'); box.innerHTML='<div class="small">لا يوجد في '+esc(t[1])+' كلام عن هذه الآية. اختر تفسيرًا آخر.</div>'; return; }
     const note=r.from!==a?'<div class="small" dir="rtl">هذا الكتاب شرح هذه الآية مع الآية '+r.from+' قبلها، وهذا كلامه هناك.</div>':'';

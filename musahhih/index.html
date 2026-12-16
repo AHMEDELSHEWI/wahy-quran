@@ -78,7 +78,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .legend2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 12px;font-size:15px;margin-top:8px}.legend2 span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;margin-inline-end:6px;vertical-align:middle}
 .dock{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 4px;background:linear-gradient(transparent,#fff 30%)}
 .dock .tools{display:flex;gap:6px}
-.hud[hidden]{display:none!important}
+.hud[hidden],.qbar[hidden],.pnav[hidden]{display:none!important}
 .hud{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid #cfe3d6;background:#fff;border-radius:16px;padding:5px 10px;font-size:13px;line-height:1.3;color:#24402f;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .hud b{font-size:19px;color:#1f7a3b}.hud.mid b{color:#b07a00}.hud.low b{color:#c0392b}.hud .hr{color:#c0392b;font-weight:700}.hud .hy{color:#a07000;font-weight:700}
 .hud.bump{animation:hb .6s}@keyframes hb{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}.dock .tools button{border-radius:24px}
@@ -92,7 +92,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .vrow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin-bottom:8px}.vrow .views{margin-bottom:0}
 .vmic{border:0;border-radius:24px;background:#2e9e4a;color:#fff;font-weight:700;padding:8px 16px;font-size:15px;box-shadow:0 2px 8px rgba(46,158,74,.35)}.vmic.on{background:#c0392b}
 .riwTop{border:1px solid #2e9e4a;border-radius:24px;background:#fff;color:#1f5f35;font-weight:700;font-size:15px;padding:6px 10px;max-width:100%}
-.views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.views button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.vrow .views{flex:0 0 100%;flex-wrap:nowrap}.vrow .views button{flex:1 1 0;min-width:0;font-size:14px;padding:6px 4px;min-height:38px;border-radius:10px;white-space:nowrap}.nav-bottom{margin-top:10px;margin-bottom:4px}.views button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
 .imgwrap{text-align:center;background:#fff;touch-action:pan-y}.pic{position:relative;max-width:640px;margin:0 auto;user-select:none;-webkit-user-select:none}.pic img{width:100%;height:auto;display:block;-webkit-user-drag:none}
 .page.pg-img{padding:6px;background:#fff}
 .ov{position:absolute;inset:0;pointer-events:none}.ov i{position:absolute;border-radius:4px}
@@ -140,15 +140,16 @@ footer a{color:var(--green)}
 </header>
 <main>
 <section>
-<div class="nav">
+<div class="qbar" id="qbar" hidden></div>
+<div class="vrow"><div class="views" id="views"><button data-v="imgtaj">مصحف التجويد</button><button data-v="img1405">طبعة المصحف</button><button data-v="text">نص المصحف</button></div><button class="vmic" id="vmic" aria-label="ابدأ التسميع">🎙️ ابدأ التسميع</button><select class="riwTop" id="riwTop" aria-label="الرواية"></select></div>
+<div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جارٍ تحميل نص المصحف…</div></div>
+<div class="pnav" hidden><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
+<div class="nav nav-bottom">
 <button class="big" id="prev" aria-label="الصفحة السابقة">‹ السابقة</button>
 <button class="where" id="where" aria-label="فهرس السور والأجزاء والصفحات">…</button>
 <button class="big" id="next" aria-label="الصفحة التالية">التالية ›</button>
 </div>
-<div class="qbar" id="qbar"></div>
-<div class="vrow"><div class="views" id="views"><button data-v="imgtaj">المصحف الملوَّن بالتجويد</button><button data-v="img1405">صفحة المصحف</button><button data-v="text">نص مكتوب</button></div><button class="vmic" id="vmic" aria-label="ابدأ التسميع">🎙️ ابدأ التسميع</button><select class="riwTop" id="riwTop" aria-label="الرواية"></select></div>
-<div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جاري تحميل نص المصحف…</div></div>
-<div class="pnav"><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
+
 <dialog class="idx wd" id="wd" aria-label="الكلمة"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b id="wdT" style="font-size:20px;color:var(--green)"></b><button id="wdClose">إغلاق</button></div><div id="wdBody" style="padding:4px 14px 16px"></div></dialog>
 <dialog class="idx wd" id="durD" aria-label="دروس الصفحة"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b id="durT" style="font-size:20px;color:var(--green)">دروس الصفحة</b><button id="durClose">إغلاق</button></div><div id="durBody" style="padding:4px 14px 16px"></div></dialog><dialog class="idx wd" id="logD" aria-label="سجل أخطائي"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">سجلّ أخطائي للمراجعة</b><button id="logClose">إغلاق</button></div><div id="logBody" style="padding:4px 14px 16px"></div></dialog>
 <dialog class="idx" id="idx" aria-label="الفهرس"><div class="top"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">اذهب إلى…</b><button id="idxClose">إغلاق</button></div>
@@ -161,14 +162,14 @@ footer a{color:var(--green)}
 <section>
 <div class="panel" id="offBox">
 <h2>العمل بدون إنترنت</h2>
-<div class="small" id="offState">البرنامج يحفظ نفسه على جهازك أول ما تفتحه. الصفحات اللي فتحتها قبل كده بتفتح من غير إنترنت.</div>
-<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="offTaj">حمّل المصحف الملوّن كله (حوالي ١٢٥ ميجا)</button><button class="go" id="offPlain">حمّل صفحة المصحف كلها (حوالي ٥٠ ميجا)</button></div>
-<div class="small" style="margin-top:6px">يحتاج إنترنت بس: التفسير، وفيديو الشاطبية، وصوت الشيخ في المقارنة (وبعد ما تسمعه مرة يتحفظ).</div>
+<div class="small" id="offState">يحفظ البرنامج نفسه على جهازك عند أول فتح له، والصفحات التي فتحتها من قبل تُفتح بدون إنترنت.</div>
+<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="offTaj">حمّل مصحف التجويد كله (حوالي ١٢٥ ميجا)</button><button class="go" id="offPlain">حمّل طبعة المصحف كلها (حوالي ٥٠ ميجا)</button></div>
+<div class="small" style="margin-top:6px">لا يحتاج إلى الإنترنت إلا: التفسير، وفيديو الشاطبية، وصوت الشيخ في المقارنة (ويُحفظ بعد أن تسمعه مرة).</div>
 </div>
-<div class="panel" id="riwBox"><h2>الرواية</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>أنا بقرأ برواية:</span><span id="riwSlot"></span></div><div class="small" id="riwState"></div></div>
+<div class="panel" id="riwBox"><h2>الرواية</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>أقرأ برواية:</span><span id="riwSlot"></span></div><div class="small" id="riwState"></div></div>
 <div class="panel" id="modelBox">
 <h2>محرّك السماع</h2>
-<div id="modelState" class="status" aria-live="polite">جاري تجهيز المحرك…</div>
+<div id="modelState" class="status" aria-live="polite">جارٍ تجهيز المحرك…</div>
 <div class="small">مرة واحدة فقط: <a href="https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx">نزّل ملف المحرك model-int8.onnx (23 ميجا)</a>، ثم اختره هنا، فيُحفظ في جهازك ولا تحتاجه مرة أخرى.</div>
 <div id="exactState" class="small"></div>
 <div class="small" style="margin-top:10px"><b>ملف القراءات العشر (خاص بك):</b> <label class="btn" style="display:inline-block;cursor:pointer;padding:2px 10px;border:1px solid var(--line);border-radius:8px">اختر ملف القراءات<input type="file" id="qfile" style="display:none"></label> <span id="qState"></span><br>يبقى على جهازك فقط، ولا يُرفع إلى أي مكان.</div>
@@ -183,7 +184,7 @@ footer a{color:var(--green)}
 <div class="panel">
 <h2>أو صحِّح تسجيلًا</h2>
 <div class="small" id="selInfo">لم تختر آية بعد. اضغط على آية في المصحف.</div>
-<div class="step"><div class="dot">١</div><div>سجّل الآية المختارة بمسجّل الصوت في موبايلك، وقف في آخرها.</div></div>
+<div class="step"><div class="dot">١</div><div>سجّل الآية المختارة بمسجّل الصوت في هاتفك، وقِف في آخرها.</div></div>
 <div class="step"><div class="dot">٢</div><div><label class="file">اختر ملف التسجيل<input id="audio" type="file" accept="audio/*,video/*"></label> <span class="small" id="audioName"></span></div></div>
 <div class="step"><div class="dot">٣</div><div><button class="main" id="run" disabled>صحِّح القراءة</button> <button id="demo" disabled>مثال بدون تسجيل</button></div></div>
 <div class="status" id="st"></div>
@@ -197,7 +198,7 @@ footer a{color:var(--green)}
 </footer>
 <script src="engine.js?v=18"></script>
 <script src="mutashabih.js?v=1"></script>
-<script src="wordrules.js?v=2"></script><script src="tafsir.js?v=1"></script><script src="ada.js?v=2"></script><script src="durus.js?v=2"></script>
+<script src="wordrules.js?v=2"></script><script src="tafsir.js?v=2"></script><script src="ada.js?v=3"></script><script src="durus.js?v=3"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -259,13 +260,13 @@ function evidence(e){
 }
 // ---------- offline: the program and the pages are kept on the phone ----------
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }
-async function offlineAll(kind){ const btn=$(kind==='taj'?'offTaj':'offPlain'); if(!('caches' in window)){ $('offState').textContent='المتصفح ده مش بيسمح بالحفظ.'; return; }
+async function offlineAll(kind){ const btn=$(kind==='taj'?'offTaj':'offPlain'); if(!('caches' in window)){ $('offState').textContent='هذا المتصفح لا يسمح بالحفظ.'; return; }
   btn.disabled=true; const c=await caches.open('pages-v1'); let done=0, fail=0; const src=p=>kind==='taj'?IMGSET.imgtaj.src(p):IMGSET.img1405.src(p);
   const all=[...Array(604)].map((_,i)=>i+1), next=async()=>{ while(all.length){ const p=all.shift(), url=new URL(src(p),document.baseURI).href;
       try{ if(!(await c.match(url))){ const r=await fetch(url); if(r.ok) await c.put(url,r); else fail++; } done++; }catch(e){ fail++; }
-      $('offState').textContent='جاري التحميل: '+AR(done)+' من ٦٠٤ صفحة'+(fail?' ('+AR(fail)+' لم تُحمَّل)':'')+'…'; } };
+      $('offState').textContent='جارٍ التحميل: '+AR(done)+' من ٦٠٤ صفحة'+(fail?' ('+AR(fail)+' لم تُحمَّل)':'')+'…'; } };
   await Promise.all([next(),next(),next(),next()]);
-  $('offState').textContent=(fail?'تم تحميل '+AR(604-fail)+' صفحة، و'+AR(fail)+' لم تُحمَّل. اضغط الزر تاني عشان أكمّلها.':'تم! '+(kind==='taj'?'المصحف الملوّن':'صفحة المصحف')+' كله محفوظ على جهازك ويفتح من غير إنترنت.'); btn.disabled=false; }
+  $('offState').textContent=(fail?'تم تحميل '+AR(604-fail)+' صفحة، و'+AR(fail)+' لم تُحمَّل. اضغط الزر مرة أخرى لإكمالها.':'تم! '+(kind==='taj'?'مصحف التجويد':'طبعة المصحف')+' كله محفوظ على جهازك ويُفتح بدون إنترنت.'); btn.disabled=false; }
 $('offTaj').onclick=()=>offlineAll('taj'); $('offPlain').onclick=()=>offlineAll('plain');
 // ---------- compare with a reference reciter: his audio, and each long sound in harakat, yours beside his ----------
 const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=null;
@@ -318,12 +319,12 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
   let REC=localStorage.getItem('mus.rec')||RECS[0][0];
   async function open(key){ try{ const my=Riw.cur(); if(recRiwOf(REC)!==my){ const alt=RECS.find(r=>recRiwOf(r[0])===my); if(alt) REC=alt[0]; } }catch(e){} const a=idx[key], box=$('cmp-'+a.s+'-'+a.a); if(!box) return;
     const sel='<select class="cmprec">'+RECS.map(([f,n])=>'<option value="'+f+'"'+(f===REC?' selected':'')+'>'+n+'</option>').join('')+'</select>';
-    box.innerHTML='<div class="small">جاري تحميل قراءة الشيخ…</div>';
+    box.innerHTML='<div class="small">جارٍ تحميل قراءة الشيخ…</div>';
     try{ const sh=await sheikh(a,REC); const ux=USER.get(key);
       const [ts,tu]=await Promise.all([judgeTiming(a,sh.x), ux?judgeTiming(a,ux):null]);
       const uurl=ux?wav(ux):null, WS=ts?words(a,ts):null, WU=tu?words(a,tu):null, mw=mutWords(a);
       let h='<div class="cmp"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+sel+'<button class="go" data-cplay="s">▶ اسمع الشيخ</button>'+(uurl?'<button class="go" data-cplay="u">▶ اسمع نفسك</button>':'')+'</div>';
-      if(!WS) h+='<div class="small">المحرك لم يُحمَّل بعد، فلا أستطيع قياس المدود. تقدر تسمع الشيخ فقط.</div>';
+      if(!WS) h+='<div class="small">المحرك لم يُحمَّل بعد، فلا أستطيع قياس المدود. يمكنك سماع الشيخ فقط.</div>';
       else { const rows=[], recRiw=recRiwOf(REC), myRiw=(()=>{ try{ return Riw.cur(); }catch(e){ return 'hafs'; } })(), skip=myRiw!==recRiw?Riw.spans(a):[];
         let natOk=0, natN=0, skipped=0;
         WS.forEach((x,w)=>{ if(!x.long.length) return; const u=WU&&WU[w];
@@ -332,18 +333,18 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
             if(nat){ natN++; if(!bad){ natOk++; continue; } }
             const lbl=t.kind==='ghunnah'?'غنة':t.rule[0]===2?'مد لازم':t.rule[0]===4?'مد متصل':t.rule[0]===5?'مد منفصل':t.rule[0]===3?'مد بدل':'مد طبيعي';
             rows.push('<tr'+(bad?' class="cbad"':'')+'><td><i class="wq">'+esc(mw[w]||'')+'</i><button class="mini" data-cw="'+w+'">▶</button></td><td>'+lbl+'</td><td>'+AR(c)+(t.rule[0]===4||t.rule[0]===5?' أو ٥':'')+'</td><td>'+(mine!=null?AR((Math.round(mine*2)/2).toString()):'—')+'</td></tr>'); } });
-        h+='<div class="small" style="margin-top:6px">عمود الشيخ فيه العدد المعروف: اللازم ٦، والمتصل والمنفصل ٤ أو ٥، والطبيعي والبدل والغنة ٢. وطولك محسوب بالنسبة لطول الشيخ في نفس المد، فمش مهم سرعته ولا سرعتك. الصف الأحمر: الفرق حركة أو أكثر. اضغط ▶ لتسمع الشيخ في الكلمة دي بس.</div>'
-          +(skipped?'<div class="small" style="color:#6b4e12">الشيخ ده بيقرأ برواية '+({warsh:'ورش',hafs:'حفص',qalun:'قالون',duri_abi_amr:'الدوري',shuba:'شعبة',susi:'السوسي'}[recRiw]||'حفص')+'، وإنت اختارت رواية '+esc(Riw.name())+'، فسبت '+AR(skipped)+' موضع خلاف من غير مقارنة.</div>':'')
+        h+='<div class="small" style="margin-top:6px">في عمود الشيخ العدد المعروف: اللازم ٦، والمتصل والمنفصل ٤ أو ٥، والطبيعي والبدل والغنة ٢. وطولك محسوب بالنسبة إلى طول الشيخ في المدّ نفسه، فلا تهمّ سرعته ولا سرعتك. الصف الأحمر: الفرق حركة أو أكثر. اضغط ▶ لتسمع الشيخ في هذه الكلمة فقط.</div>'
+          +(skipped?'<div class="small" style="color:#6b4e12">هذا الشيخ يقرأ برواية '+({warsh:'ورش',hafs:'حفص',qalun:'قالون',duri_abi_amr:'الدوري',shuba:'شعبة',susi:'السوسي'}[recRiw]||'حفص')+'، وأنت اخترت رواية '+esc(Riw.name())+'، فتركتُ '+AR(skipped)+' موضع خلاف بدون مقارنة.</div>':'')
           +'<table class="ctab"><tr><th>الكلمة</th><th>النوع</th><th>الشيخ</th><th>أنت</th></tr>'+rows.join('')+'</table>'
-          +(natN&&ux?'<div class="small">المدود الطبيعية والبدل: '+AR(natOk)+' من '+AR(natN)+' مظبوطة'+(natOk<natN?'، والباقي في الجدول.':'.')+'</div>':'')
-          +(ux?'':'<div class="small">سمّع الآية الأول (أو اختر تسجيلك) عشان أقارن قراءتك بقراءته.</div>'); }
+          +(natN&&ux?'<div class="small">المدود الطبيعية والبدل: '+AR(natOk)+' من '+AR(natN)+' صحيحة'+(natOk<natN?'، والباقي في الجدول.':'.')+'</div>':'')
+          +(ux?'':'<div class="small">سمِّع الآية أولًا (أو اختر تسجيلك) لأقارن قراءتك بقراءته.</div>'); }
 
       box.innerHTML=h+'</div>';
       box.onclick=ev=>{ const b=ev.target.closest('[data-cplay],[data-cw]'); if(!b) return;
         if(b.dataset.cplay==='s') play(sh.url,sh.off||0,sh.end); else if(b.dataset.cplay==='u') play(uurl);
         else if(b.dataset.cw!=null&&WS){ const x=WS[+b.dataset.cw]; if(x&&x.t0!=null) play(sh.url,(sh.off||0)+Math.max(0,x.t0-0.15),(sh.off||0)+x.t1+0.25); } };
       box.querySelector('.cmprec').onchange=ev=>{ REC=ev.target.value; try{ localStorage.setItem('mus.rec',REC); }catch(e){} open(key); };
-    }catch(e){ box.innerHTML='<div class="small">لم أستطع تحميل قراءة الشيخ الآن ('+esc(String(e.message||e))+'). تأكد من الإنترنت وجرّب تاني.</div><button class="go" data-cmp="'+key+'">حاول تاني</button>'; } }
+    }catch(e){ box.innerHTML='<div class="small">لم أستطع تحميل قراءة الشيخ الآن ('+esc(String(e.message||e))+'). تأكد من الاتصال بالإنترنت وحاول مرة أخرى.</div><button class="go" data-cmp="'+key+'">حاول مرة أخرى</button>'; } }
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cmp]'); if(b){ e.stopPropagation(); open(b.dataset.cmp); } },true);
   return {keep,keepLive,open};
 })();
@@ -357,12 +358,12 @@ const ELog=(()=>{ const KEY='mus.log', DAY=864e5, GAP=[1,2,4,7,15,30];
     save(L); badge(); }
   const list=()=>Object.entries(load()).map(([id,o])=>({id,...o})).filter(o=>!o.done).sort((x,y)=>x.due-y.due);
   function badge(){ const n=list().filter(o=>o.due<=Date.now()).length; const b=$('logBtn'); if(b) b.textContent=n?'أخطائي ('+AR(n)+')':'أخطائي'; }
-  function when(t){ const d=Math.round((t-Date.now())/DAY); return d<=0?'اليوم':d===1?'بكرة':'بعد '+AR(d)+' أيام'; }
+  function when(t){ const d=Math.round((t-Date.now())/DAY); return d<=0?'اليوم':d===1?'غدًا':'بعد '+AR(d)+' أيام'; }
   function open(){ const L=list(), now=Date.now(); let h='';
-    if(!L.length) h='<div class="ok">مفيش أخطاء محفوظة لسه. كل خطأ أحمر يطلع لك وانت بتسمّع هيتسجل هنا، ويرجع لك للمراجعة بعد يوم، ثم يومين، ثم ٤، ثم أسبوع، لحد ما يثبت.</div>';
-    else { const due=L.filter(o=>o.due<=now); h+='<div class="small">'+(due.length?'عندك '+AR(due.length)+' موضع للمراجعة النهارده. سمّع الآية، ولو قرأتها صح هتتأجل للمراجعة اللي بعدها.':'مفيش مراجعة النهارده.')+'</div>';
+    if(!L.length) h='<div class="ok">لا توجد أخطاء محفوظة بعد. كل خطأ أحمر يظهر لك أثناء التسميع سيُسجَّل هنا، ويعود إليك للمراجعة بعد يوم، ثم يومين، ثم ٤ أيام، ثم أسبوع، حتى يثبت.</div>';
+    else { const due=L.filter(o=>o.due<=now); h+='<div class="small">'+(due.length?'لديك '+AR(due.length)+' موضع للمراجعة اليوم. سمِّع الآية، فإن قرأتها صحيحة تأجّلت إلى المراجعة التالية.':'لا توجد مراجعة اليوم.')+'</div>';
       for(const o of L){ const a=idx[o.s+':'+o.a]; if(!a) continue;
-        h+='<div class="err'+(o.due<=now?'':' yellow')+'"><div><span class="t">'+esc(o.t||'')+'</span><span class="tag">'+(o.due<=now?'راجعها اليوم':esc(when(o.due)))+'</span><span class="tag">غلطت فيها '+(o.n===1?'مرة واحدة':o.n===2?'مرتين':AR(o.n)+' مرات')+'</span></div>'
+        h+='<div class="err'+(o.due<=now?'':' yellow')+'"><div><span class="t">'+esc(o.t||'')+'</span><span class="tag">'+(o.due<=now?'راجعها اليوم':esc(when(o.due)))+'</span><span class="tag">أخطأت فيها '+(o.n===1?'مرة واحدة':o.n===2?'مرتين':AR(o.n)+' مرات')+'</span></div>'
           +'<div class="w"><i class="wq">'+esc(o.word||'')+'</i> — '+esc(placeName(a))+'</div><div>'+esc(o.d||'')+'</div>'
           +'<div style="margin-top:6px"><button class="go" data-logk="'+o.s+':'+o.a+'">اذهب للآية</button> <button class="go" data-logdel="'+esc(o.id)+'">امسحه</button></div></div>'; } }
     h=PScore.hist()+Tas.hist()+h; $('logBody').innerHTML=h; try{ $('logD').showModal(); }catch(e){ $('logD').setAttribute('open',''); } }
@@ -373,7 +374,7 @@ const ELog=(()=>{ const KEY='mus.log', DAY=864e5, GAP=[1,2,4,7,15,30];
 $('logBtn').onclick=()=>ELog.open(); $('logClose').onclick=()=>$('logD').close();
 function openDurus(){ const body=$('durBody'); $('durT').textContent='دروس الصفحة '+AR(page); body.innerHTML='<div class="small">لحظة…</div>'; try{ $('durD').showModal(); }catch(e){ $('durD').setAttribute('open',''); }
   if(!window.Durus){ body.innerHTML='<div class="small">لم يتم تحميل الدروس.</div>'; return; }
-  Durus.load().then(()=>{ body.innerHTML=Durus.pageHTML(page,ayahsOfPage(page)); }).catch(()=>{ body.innerHTML='<div class="small">محتاج إنترنت عشان أجيب قائمة الدروس.</div>'; }); }
+  Durus.load().then(()=>{ body.innerHTML=Durus.pageHTML(page,ayahsOfPage(page)); }).catch(()=>{ body.innerHTML='<div class="small">أحتاج إلى اتصال بالإنترنت لجلب قائمة الدروس.</div>'; }); }
 $('durBtn').onclick=openDurus; $('durClose').onclick=()=>{ $('durBody').innerHTML=''; $('durD').close(); };
 if(window.Durus) Durus.load().catch(()=>{});
 $('logD').addEventListener('click',e=>{ const g=e.target.closest('[data-logk]'), d=e.target.closest('[data-logdel]');
@@ -391,17 +392,17 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Set(), traps=null
     for(const r of trapsOf(a)){ const id=ai+':'+r.other+':'+r.here[1]; if(warned.has(id)) continue;
       if(wd>=Math.max(r.here[0],r.here[1]-2)&&wd<r.here[1]){ warned.add(id); const o=ayat[r.other], w=mutWords(a), ow=mutWords(o), s0=Math.max(r.here[0],r.here[1]-2);
         shown={ai,end:r.here[1],here:w[r.here[1]]||'',there:ow[r.there[1]]||'',o};
-        box('<b>انتبه، الجاي موضع متشابه</b><div>«'+esc(w.slice(s0,r.here[1]).join(' '))+'» هنا تكملتها غير اللي في '+esc(placeName(o))+'.</div><div style="margin-top:6px"><button class="go" data-tasx="1">اكشف التكملة</button> <button class="go" data-tasx="0">تمام</button></div>');
+        box('<b>انتبه، الموضع التالي متشابه</b><div>«'+esc(w.slice(s0,r.here[1]).join(' '))+'» تكملتها هنا تختلف عن تكملتها في '+esc(placeName(o))+'.</div><div style="margin-top:6px"><button class="go" data-tasx="1">اكشف التكملة</button> <button class="go" data-tasx="0">حسنًا</button></div>');
         if(cur) cur.warn++; break; } } }
   function hint(){ if(!live||!sel) return; const a=sel, k=a.s+':'+a.a, wd=wordOfChar(a,doneUpto[k]||0), w=mutWords(a)[wd]; if(!w) return;
-    if(cur) cur.hint++; box('<div>الكلمة الجاية: <b class="wq" style="font-size:22px">'+esc(w)+'</b></div>'); hideT=setTimeout(()=>box(''),3500); }
+    if(cur) cur.hint++; box('<div>الكلمة التالية: <b class="wq" style="font-size:22px">'+esc(w)+'</b></div>'); hideT=setTimeout(()=>box(''),3500); }
   function ayah(a,errs){ if(!on()||!a||a.s===0) return; const p=pageOf(a); if(cur&&cur.p!==p) finish(); if(!cur) cur={p,ay:new Set(),red:0,yel:0,hint:0,warn:0,t:Date.now()};
     const k=a.s+':'+a.a; if(cur.ay.has(k)) return; cur.ay.add(k); for(const e of errs){ if(e.sev==='red') cur.red++; else cur.yel++; } }
   function finish(){ box(''); const c=cur; cur=null; warned.clear(); if(!c||!c.ay.size) return;
     const sc=Math.max(0,Math.round((10-c.red-0.25*c.yel-0.5*c.hint)*2)/2), all=ayahsOfPage(c.p).filter(a=>a.s>0).length;
     const H=load(), L=H[c.p]||[]; const best=L.reduce((m,x)=>Math.max(m,x.sc),-1); L.push({t:Date.now(),sc,n:c.ay.size,of:all,red:c.red,yel:c.yel,hint:c.hint}); H[c.p]=L.slice(-8); save(H);
-    const msg=sc>=9?'ما شاء الله، حفظ متقن.':sc>=7?'حفظ جيد، راجع المواضع الحمراء.':sc>=5?'محتاج مراجعة للوجه ده.':'الوجه ده محتاج تثبيت قبل ما تنتقل.';
-    $('results').insertAdjacentHTML('afterbegin','<div class="panel tasr"><h2>درجة تسميع الصفحة '+AR(c.p)+': '+AR(sc)+' من ١٠</h2><div>'+msg+'</div><div class="small">سمّعت '+AR(c.ay.size)+' من '+AR(all)+' آية، فيها '+AR(c.red)+' خطأ أحمر، و'+AR(c.yel)+' تنبيه أصفر، واستعنت بالتذكير '+AR(c.hint)+' مرة.'+(best>=0?' أحسن درجة قبل كده للصفحة دي: '+AR(best)+'.':'')+'</div></div>'); }
+    const msg=sc>=9?'ما شاء الله، حفظ متقن.':sc>=7?'حفظ جيد، راجع المواضع الحمراء.':sc>=5?'هذا الوجه يحتاج إلى مراجعة.':'هذا الوجه يحتاج إلى تثبيت قبل أن تنتقل.';
+    $('results').insertAdjacentHTML('afterbegin','<div class="panel tasr"><h2>درجة تسميع الصفحة '+AR(c.p)+': '+AR(sc)+' من ١٠</h2><div>'+msg+'</div><div class="small">سمّعت '+AR(c.ay.size)+' من '+AR(all)+' آية، فيها '+AR(c.red)+' خطأ أحمر، و'+AR(c.yel)+' تنبيه أصفر، واستعنت بالتذكير '+AR(c.hint)+' مرة.'+(best>=0?' أفضل درجة سابقة لهذه الصفحة: '+AR(best)+'.':'')+'</div></div>'); }
   function hist(){ const H=load(), ps=Object.keys(H).map(Number).sort((a,b)=>a-b); if(!ps.length) return '';
     let h='<h3 style="color:var(--green);margin:14px 0 6px">درجات التسميع</h3><table class="ctab"><tr><th>الصفحة</th><th>آخر درجة</th><th>أحسن درجة</th><th>مرات</th></tr>';
     for(const p of ps){ const L=H[p], last=L[L.length-1]; h+='<tr'+(last.sc<7?' class="cbad"':'')+'><td><button class="mini" data-tasp="'+p+'">'+AR(p)+'</button></td><td>'+AR(last.sc)+'</td><td>'+AR(Math.max(...L.map(x=>x.sc)))+'</td><td>'+AR(L.length)+'</td></tr>'; }
@@ -434,14 +435,14 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
     OK[a.s+':'+a.a]=ok; return keep; }
   const OK={};
   function spans(a){ return diffs(a).filter(d=>d.sp).map(d=>d.sp); }
-  function note(a){ if(cur==='hafs'||a.s===0) return ''; if(!QIR) return '<div class="small" style="margin-top:6px">اخترت رواية '+esc(name())+'، لكن ملف القراءات مش محمَّل على الجهاز ده، فالتصحيح هنا على حفص.</div>';
-    const D=diffs(a); if(!D.length) return '<div class="small" style="margin-top:6px">رواية '+esc(name())+': مفيش خلاف عن حفص مسجَّل في الآية دي.</div>';
+  function note(a){ if(cur==='hafs'||a.s===0) return ''; if(!QIR) return '<div class="small" style="margin-top:6px">اخترت رواية '+esc(name())+'، لكن ملف القراءات غير محمَّل على هذا الجهاز، فالتصحيح هنا على رواية حفص.</div>';
+    const D=diffs(a); if(!D.length) return '<div class="small" style="margin-top:6px">رواية '+esc(name())+': لا يوجد خلاف مع حفص مسجَّل في هذه الآية.</div>';
     const ok=OK[a.s+':'+a.a]||[]; let h='<details open class="riwn"><summary>رواية '+esc(name())+' في هذه الآية ('+AR(D.length)+')</summary>'; for(const d of D) h+='<div><i class="wq">'+esc(d.w)+'</i>: '+esc(d.h)+'</div>';
-    if(ok.length) h+='<div class="small" style="margin-top:6px;color:#0b5a40">سمعت قراءة مختلفة عن حفص في '+ok.map(x=>'«'+esc(x.w)+'»').join(' و')+'، وده موضع خلاف في رواية '+esc(name())+'، فما حسبتهوش خطأ. البرنامج بيسمع بأذن حفص، فخلّي شيخك يتأكد منه.</div>';
+    if(ok.length) h+='<div class="small" style="margin-top:6px;color:#0b5a40">سمعتُ قراءة مختلفة عن حفص في '+ok.map(x=>'«'+esc(x.w)+'»').join(' و')+'، وهذا موضع خلاف في رواية '+esc(name())+'، فلم أحسبه خطأ. البرنامج يسمع بأذن حفص، فاطلب من شيخك أن يتأكد منه.</div>';
     return h+'</details>'; }
   function sel(){ return '<select id="riwSel" aria-label="الرواية">'+L.map(x=>'<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>'; }
   document.addEventListener('change',e=>{ if(e.target&&(e.target.id==='riwSel'||e.target.id==='riwTop')){ cur=e.target.value; ['riwSel','riwTop'].forEach(i=>{ const x=$(i); if(x&&x!==e.target) x.value=cur; }); try{ localStorage.setItem('mus.riw',cur); }catch(x){} if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } msg(); } });
-  function msg(){ const el=$('riwState'); if(!el) return; el.textContent=cur==='hafs'?'التصحيح على رواية حفص عن عاصم.':!QIR?'اخترت رواية '+name()+'. اختر ملف القراءات (فوق في «محرّك السماع») عشان أعرف مواضع الخلاف.':'رواية '+name()+': المواضع اللي تختلف فيها عن حفص مش هتتعلّم خطأ أحمر، وهتظهر لك قراءتها تحت كل آية. البرنامج لسه بيسمع بأذن حفص، فراجع شيخك في المواضع دي.'; }
+  function msg(){ const el=$('riwState'); if(!el) return; el.textContent=cur==='hafs'?'التصحيح على رواية حفص عن عاصم.':!QIR?'اخترت رواية '+name()+'. اختر ملف القراءات (في الأعلى ضمن «محرّك السماع») لأعرف مواضع الخلاف.':'رواية '+name()+': المواضع التي تختلف فيها عن حفص لن تُعلَّم خطأً أحمر، وستظهر لك قراءتها تحت كل آية. البرنامج ما زال يسمع بأذن حفص، فراجع شيخك في هذه المواضع.'; }
   return {sel,adjust,note,msg,name,spans,cur:()=>cur};
 })();
 (()=>{ const t=$('riwTop'); if(!t) return; const d=document.createElement('div'); d.innerHTML=Riw.sel(); t.innerHTML=d.firstChild.innerHTML; t.value=Riw.cur(); })();
@@ -488,7 +489,7 @@ function openWord(k,wi){
   if(!R.length) h+='<div class="small">لا توجد آية أخرى تشترك معها في ثلاث كلمات متتالية أو أكثر'+(wi>=0?' حول هذه الكلمة':'')+'.</div>';
   else {
     const r0=R[0], n=R.length;
-    h+='<div class="small">هذه الآية تشترك في كلمات متتالية مع '+AR(n)+(n>=6?' مواضع أو أكثر':n===1?' موضع آخر':' مواضع')+'. الأخضر هو المشترك، والأحمر هو أول ما يختلف قبله وبعده، حتى لو كان في الآية اللي قبلها أو بعدها.</div>';
+    h+='<div class="small">هذه الآية تشترك في كلمات متتالية مع '+AR(n)+(n>=6?' مواضع أو أكثر':n===1?' موضع آخر':' مواضع')+'. الأخضر هو المشترك، والأحمر هو أول ما يختلف قبله وبعده، حتى لو كان في الآية التي قبلها أو بعدها.</div>';
     const MX=8, hA0=mutSeq(a,r0.here[1],1,MX), hB0=mutSeq(a,r0.here[0],-1,MX);
     const KA=[], KB=[], parts=[];
     for(const r of R){ const b=ayat[r.other], hA=mutSeq(a,r.here[1],1,MX), hB=mutSeq(a,r.here[0],-1,MX), tA=mutSeq(b,r.there[1],1,MX), tB=mutSeq(b,r.there[0],-1,MX);
@@ -523,12 +524,12 @@ const RN={nafi:'نافع',qalun:'قالون',warsh:'ورش',ibn_kathir:'ابن �
 const QPICK='<label class="qpick">اختر ملف القراءات<input type="file" class="qf" style="display:none"></label>';
 function qCount(){ return QIR?Object.keys(QIR.ayat).length:0; }
 function qShow(msg,bad){
-  const old=QIR&&!(QIR.v>=4), ok=!!QIR&&!bad&&!old, t=msg||(old?'ملف القراءات عندك قديم، وليس فيه شرح «تقريب المعاني» تحت الفيديو. اختر الملف الجديد qiraat.json.':QIR?'ملف القراءات محمَّل ✓ ('+AR(qCount())+' آية فيها خلاف، مع أبيات الشاطبية بصوت أحمد الشافعي وشرح «تقريب المعاني»). اضغط أي كلمة في المصحف.':'ملف القراءات غير محمَّل. اختره مرة واحدة فيبقى محفوظًا على جهازك.');
-  $('qState').textContent=t; const b=$('qbar'); b.className='qbar '+(ok?'ok':'no'); b.innerHTML='<span>'+esc(t)+'</span>'+(ok?'':QPICK);
+  const old=QIR&&!(QIR.v>=4), ok=!!QIR&&!bad&&!old, t=msg||(old?'ملف القراءات عندك قديم، وليس فيه شرح «تقريب المعاني» تحت الفيديو. اختر الملف الجديد qiraat.json.':QIR?'ملف القراءات محمَّل ✓ ('+AR(qCount())+' آية فيها خلاف). اضغط أي كلمة في المصحف.':'ملف القراءات غير محمَّل. اختره مرة واحدة فيبقى محفوظًا على جهازك.');
+  $('qState').textContent=t; const b=$('qbar'); b.className='qbar '+(ok?'ok':'no'); b.innerHTML='<span>'+esc(t)+'</span>'+(ok?'':QPICK); b.hidden=!(msg&&bad);   // the box shows only while a chosen file is being read or fails
 }
 function setQir(j){ if(j&&j.ayat&&typeof j.ayat==='object'&&Object.keys(j.ayat).length){ QIR=j; qShow(); try{ Riw.msg(); }catch(e){} return true; } return false; }
 async function qLoadFile(f){
-  if(!f) return false; qShow('جاري قراءة الملف «'+f.name+'»…',true);
+  if(!f) return false; qShow('جارٍ قراءة الملف «'+f.name+'»…',true);
   let t; try{ t=await f.text(); }catch(e){ qShow('تعذّر فتح الملف. جرّب اختياره مرة أخرى.',true); return false; }
   let j; try{ j=JSON.parse(t.replace(/^﻿/,'')); }catch(e){ qShow('هذا الملف ليس ملف القراءات (اسمه qiraat.json). اختر الملف الصحيح.',true); return false; }
   if(!setQir(j)){ qShow('هذا الملف لا يحتوي على القراءات. اختر الملف qiraat.json.',true); return false; }
@@ -809,8 +810,8 @@ const PScore=(()=>{ const KEY='mus.pscore'; const load=()=>{ try{ return JSON.pa
   function track(p){ if(!live){ cur=null; return; } if(cur!==null&&cur!==p) finish(cur); cur=p; }
   function finish(p){ if(p==null) p=cur; cur=null; if(p==null||DEMO||hidden) return; const st=pageStat(p); if(st.n<5) return;
     const H=load(), L=H[p]||[], best=L.reduce((m,x)=>Math.max(m,x.pct),-1); L.push({t:Date.now(),pct:st.pct,n:st.n,red:st.red,yel:st.yel}); H[p]=L.slice(-10); save(H);
-    const msg=st.pct>=98?'ما شاء الله، قراءة متقنة.':st.pct>=93?'قراءة جيدة، راجع الكلمات الحمراء.':st.pct>=85?'الصفحة دي محتاجة مراجعة.':'الصفحة دي محتاجة تثبيت قبل ما تنتقل.';
-    $('results').insertAdjacentHTML('afterbegin','<div class="panel tasr"><h2>نتيجة الصفحة '+AR(p)+': '+AR(st.pct)+'٪</h2><div>'+msg+'</div><div class="small">قرأت '+AR(st.n)+' كلمة، فيها '+AR(st.red)+' خطأ أحمر و'+AR(st.yel)+' موضع للمراجعة. الأصفر ما بيتحسبش من النسبة.'+(best>=0?' أحسن نسبة قبل كده للصفحة دي: '+AR(best)+'٪.':'')+'</div></div>'); }
+    const msg=st.pct>=98?'ما شاء الله، قراءة متقنة.':st.pct>=93?'قراءة جيدة، راجع الكلمات الحمراء.':st.pct>=85?'هذه الصفحة تحتاج إلى مراجعة.':'هذه الصفحة تحتاج إلى تثبيت قبل أن تنتقل.';
+    $('results').insertAdjacentHTML('afterbegin','<div class="panel tasr"><h2>نتيجة الصفحة '+AR(p)+': '+AR(st.pct)+'٪</h2><div>'+msg+'</div><div class="small">قرأت '+AR(st.n)+' كلمة، فيها '+AR(st.red)+' خطأ أحمر و'+AR(st.yel)+' موضع للمراجعة. الأصفر لا يُحسب من النسبة.'+(best>=0?' أفضل نسبة سابقة لهذه الصفحة: '+AR(best)+'٪.':'')+'</div></div>'); }
   function hist(){ const H=load(), ps=Object.keys(H).map(Number).sort((a,b)=>a-b); if(!ps.length) return '';
     let h='<h3 style="color:var(--green);margin:14px 0 6px">نسبة كل صفحة</h3><table class="ctab"><tr><th>الصفحة</th><th>آخر نسبة</th><th>أحسن نسبة</th><th>مرات</th></tr>';
     for(const p of ps){ const L=H[p], last=L[L.length-1]; h+='<tr'+(last.pct<93?' class="cbad"':'')+'><td><button class="mini" data-tasp="'+p+'">'+AR(p)+'</button></td><td>'+AR(last.pct)+'٪</td><td>'+AR(Math.max(...L.map(x=>x.pct)))+'٪</td><td>'+AR(L.length)+'</td></tr>'; }
@@ -825,7 +826,7 @@ const Flags=(()=>{ const KEY='mus.flag'; const load=()=>{ try{ return JSON.parse
   const count=()=>Object.keys(load()).length;
   document.addEventListener('click',ev=>{ const b=ev.target.closest&&ev.target.closest('[data-okerr]'); if(!b) return; ev.stopPropagation();
     const [s1,a1,ei]=b.dataset.okerr.split(':').map(Number), k=s1+':'+a1, a=idx[k], e=(SHOWN[k]||[])[ei]; if(!a||!e) return; mark(a,e);
-    lastErrs[k]=(lastErrs[k]||[]).filter(x=>x!==e); render(); document.querySelectorAll('.ecnt[data-k="'+k+'"]').forEach(el=>el.textContent=cntLine(lastErrs[k])); const card=b.closest('.err'); if(card){ card.classList.add('okd'); card.innerHTML='<div class="small">✓ شِلت العلامة دي من «'+esc(mutWords(a)[wordOfChar(a,e.uth[0])]||'')+'». لو طلعت تاني في نفس المكان هتبقى «راجِع» بس، مش خطأ.</div>'; } },true);
+    lastErrs[k]=(lastErrs[k]||[]).filter(x=>x!==e); render(); document.querySelectorAll('.ecnt[data-k="'+k+'"]').forEach(el=>el.textContent=cntLine(lastErrs[k])); const card=b.closest('.err'); if(card){ card.classList.add('okd'); card.innerHTML='<div class="small">✓ أزلتُ هذه العلامة من «'+esc(mutWords(a)[wordOfChar(a,e.uth[0])]||'')+'». وإن ظهرت مرة أخرى في المكان نفسه فستكون «راجِع» فقط، لا خطأ.</div>'; } },true);
   return {apply,mark,count};
 })();
 let DEMO=false;
@@ -835,12 +836,12 @@ function show(a, errs, heard, append){
   let h='<div class="panel"><h2>'+(a.s>0?'نتيجة سورة '+esc(D.names[a.s-1])+'، الآية '+AR(a.a):'نتيجة '+preName(a))+'</h2>';
   if(!errs.length) h+='<div class="ok">لم أجد خطأ في هذه الآية. بارك الله فيك.</div>';
   else h+='<div class="small ecnt" data-k="'+a.s+':'+a.a+'">'+cntLine(errs)+'</div>';
-  if(a.s>0&&Riw.cur()!=='hafs') h+='<div class="small">الحكم على رواية '+esc(Riw.name())+'. تقدر تغيّرها من مربع «الرواية».</div>';
+  if(a.s>0&&Riw.cur()!=='hafs') h+='<div class="small">الحكم على رواية '+esc(Riw.name())+'. يمكنك تغييرها من مربع «الرواية».</div>';
   errs.forEach((e,ei)=>{
     const x=describe(e); const word=wordAt(a,e.uth[0]);
     h+='<div class="err'+(e.sev==='red'?'':' yellow')+'"><div><span class="t">'+x.t+'</span>'+(x.r?'<span class="tag">'+esc(x.r)+'</span>':'')+'<span class="tag '+(e.sev==='red'?'r">خطأ':'y">راجِع')+'</span></div>'
-      +'<div class="w">'+word+'</div><div>'+esc(x.d)+'</div>'+(e.flagged?'<div class="small">قلت قبل كده إن قراءتك هنا صح، فخلّيته «راجِع» بس.</div>':'')+evidence(e)
-      +'<div style="margin-top:6px"><button class="go okb" data-okerr="'+a.s+':'+a.a+':'+ei+'">✋ قراءتي صح، البرنامج غلطان</button></div></div>';
+      +'<div class="w">'+word+'</div><div>'+esc(x.d)+'</div>'+(e.flagged?'<div class="small">ذكرتَ من قبل أن قراءتك هنا صحيحة، فجعلته «راجِع» فقط.</div>':'')+evidence(e)
+      +'<div style="margin-top:6px"><button class="go okb" data-okerr="'+a.s+':'+a.a+':'+ei+'">✋ قراءتي صحيحة، والبرنامج مخطئ</button></div></div>';
   });
   if(a.s>0) h+=Riw.note(a);
   if(a.s>0) h+='<div class="cmpbox" id="cmp-'+a.s+'-'+a.a+'"><button class="go" data-cmp="'+a.s+':'+a.a+'">🎧 قارن قراءتك بالشيخ</button></div>';
@@ -866,7 +867,7 @@ $('demo').onclick=()=>{
 };
 // ---------- audio ----------
 $('audio').onchange=async ev=>{
-  const f=ev.target.files[0]; if(!f) return; $('audioName').textContent=f.name; $('st').textContent='جاري قراءة التسجيل…';
+  const f=ev.target.files[0]; if(!f) return; $('audioName').textContent=f.name; $('st').textContent='جارٍ قراءة التسجيل…';
   try{
     const buf=await f.arrayBuffer(); const Ctx=window.AudioContext||window.webkitAudioContext; const ac=new Ctx();
     const dec=await ac.decodeAudioData(buf); ac.close&&ac.close();
@@ -927,7 +928,7 @@ async function runModel(data,T){
   const out=await S.run(feeds); const o=out[S.outputNames[0]]; return {lp:o.data,T:o.dims[1],V:o.dims[2]};
 }
 async function loadExact(buf){
-  try{ exact=await withTimeout(ort.InferenceSession.create(new Uint8Array(buf),{executionProviders:['wasm']}),120000,'المحرك الأدق'); $('exactState').textContent='المحرك الأدق جاهز: يراجع كل آية بعد ما تخلّصها.'; return true; }
+  try{ exact=await withTimeout(ort.InferenceSession.create(new Uint8Array(buf),{executionProviders:['wasm']}),120000,'المحرك الأدق'); $('exactState').textContent='المحرك الأدق جاهز: يراجع كل آية بعد أن تُتمّها.'; return true; }
   catch(e){ exact=null; $('exactState').textContent='المحرك الأدق لم يعمل على هذا الجهاز، والسريع يكفي.'; return false; }
 }
 $('model').onchange=async ev=>{ const f=ev.target.files[0]; if(!f) return; const b=await f.arrayBuffer(); const k=/fp32/i.test(f.name)?'fp32':'int8'; await loadModel(b,'(من الملف الذي اخترته)',k); if(k==='fp32'?exact:session) idbPut('model-'+k,b); };
@@ -941,7 +942,7 @@ $('run').onclick=async ()=>{
       const out=await S.run(feeds); o=out[S.outputNames[0]]; }
     else { const r=await runModel(inp.data,inp.T); o={data:r.lp,dims:[1,r.T,r.V]}; }
     const dec=Engine.ctcGreedy(o.data,o.dims[1],o.dims[2],D.vocab);
-    if(dec.text.length<3){ $('st').textContent='لم أسمع قراءة واضحة. اقترب من الموبايل وقلّل الضوضاء ثم أعد التسجيل.'; }
+    if(dec.text.length<3){ $('st').textContent='لم أسمع قراءة واضحة. اقترب من الهاتف وقلّل الضوضاء ثم أعد التسجيل.'; }
     else { const errs=Engine.verify(a,Engine.explain(a,dec.text,dec.probs),o.data,o.dims[1],o.dims[2],D.vocab); Cmp.keep(a,audio16); show(a,errs,dec.text); $('st').textContent='تم.'; }
   }catch(e){ $('st').textContent='حدث خطأ أثناء التصحيح: '+String(e.message||e).slice(0,140); }
   upd();
@@ -953,7 +954,7 @@ function preName(a){ return a.a===1?'الاستعاذة':'البسملة'; }
 function drawPre(){ const el=$('pre'); if(!el) return; let h=''; for(const k of ['0:1','0:2']){ const p=PRE[k]; if(!p) continue; const c=p.state==='r'?'red':p.state==='y'?'yellow':p.state==='d'?'done':'sel'; h+='<button class="chip '+c+'" data-pre="'+k+'">'+(k==='0:1'?'الاستعاذة':'البسملة')+(p.state==='l'?' …':p.state==='d'?' ✓':p.state==='r'?' ✗':' ؟')+'</button>'; } el.innerHTML=h; el.style.display=h?'':'none'; }
 function pageOf(a){ const g=ayat.indexOf(a)+1; let p=1; while(p<604&&D.pages[p+1]<=g) p++; return p; }
 async function startLive(){
-  if(!session){ $('lst').textContent='المحرك غير جاهز. شوف مربع «محرّك السماع» فوق: نزّل الملف واختره.'; $('modelBox').scrollIntoView({behavior:'smooth'}); return; }
+  if(!session){ $('lst').textContent='المحرك غير جاهز. انظر مربع «محرّك السماع» في الأعلى: نزّل الملف واختره.'; $('modelBox').scrollIntoView({behavior:'smooth'}); return; }
   if(!LOC){ $('lst').textContent='أجهّز البحث في المصحف كله…'; await new Promise(r=>setTimeout(r,30)); TAY=ayat.concat(EXTRA); LOC=new Engine.Locator(TAY); }
   let stream;
   try{ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true,channelCount:1}}); }
@@ -1003,7 +1004,7 @@ function handleStep(r){
   }
   if(r.lag!=null&&live){ live.lags.push(r.lag+0.5); if(live.lags.length>8) live.lags.shift();
     const avg=live.lags.reduce((x,y)=>x+y,0)/live.lags.length;
-    $('lat').textContent='الكلمة تُصحَّح بعد حوالي '+AR(avg.toFixed(1))+' ثانية من نطقها. الكلمة التي تقرؤها الآن لا تُحكم حتى تكملها.'+(r.slow?' جهازك أبطأ من سرعة قراءتك الآن، فسيتأخر التصحيح قليلًا لكنه لن يضيع؛ لو أمكن اقرأ بتمهّل أو أغلق التطبيقات الأخرى.':''); }
+    $('lat').textContent='الكلمة تُصحَّح بعد حوالي '+AR(avg.toFixed(1))+' ثانية من نطقها. الكلمة التي تقرؤها الآن لا تُحكم حتى تكملها.'+(r.slow?' جهازك أبطأ من سرعة قراءتك الآن، فسيتأخر التصحيح قليلًا لكنه لن يضيع؛ فإن أمكن فاقرأ بتمهّل أو أغلق التطبيقات الأخرى.':''); }
   render();
 }
 async function loop(){
@@ -1033,7 +1034,7 @@ $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden;
 (async()=>{
   try{
     const r=await fetch('data/hafs.json?v=2'); const total=+r.headers.get('content-length')||0; const rd=r.body.getReader(); const parts=[]; let got=0;
-    for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; $('load').textContent='جاري تحميل نص المصحف… '+AR(Math.round(got/1048576*10)/10)+' ميجا'+(total?' من '+AR(Math.round(total/1048576*10)/10):''); }
+    for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; $('load').textContent='جارٍ تحميل نص المصحف… '+AR(Math.round(got/1048576*10)/10)+' ميجا'+(total?' من '+AR(Math.round(total/1048576*10)/10):''); }
     const all=new Uint8Array(got); let o=0; for(const p of parts){ all.set(p,o); o+=p.length; }
     D=JSON.parse(new TextDecoder().decode(all)); ayat=D.ayat; for(const a of ayat) idx[a.s+':'+a.a]=a; ELog.badge(); $('riwSlot').innerHTML=Riw.sel(); if(Riw.cur()!=='hafs'){ Mutashabih.build(ayat); mutReady=true; } Riw.msg();
     Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals); fetch('data/stops.json?v=1').then(r=>r.json()).then(Engine.setStops).catch(()=>{});
@@ -1054,13 +1055,13 @@ async function autoModel(){
   session=null; upd();
   let m=await idbGet('model-int8') || await idbGet('model');
   if(m) await loadModel(m,'(محفوظ في جهازك)','int8');
-  else try{ const b=await fetchModel('int8',p=>$('modelState').textContent='جاري تنزيل المحرك السريع… '+AR(p)+'٪'); await loadModel(b,'(نُزِّل وحُفظ في جهازك)','int8'); if(session) idbPut('model-int8',b); }
-  catch(e){ $('modelBox').style.borderColor='#c8102e'; steps.length=0; await checkRuntime(); $('modelState').insertAdjacentHTML('afterbegin','<div><b style="color:#c8102e">هذه الصفحة لا تستطيع تنزيل المحرك وحدها.</b> نزّل الملف من الرابط تحت، ثم اضغط «اختر ملف النموذج».</div>'); return; }
+  else try{ const b=await fetchModel('int8',p=>$('modelState').textContent='جارٍ تنزيل المحرك السريع… '+AR(p)+'٪'); await loadModel(b,'(نُزِّل وحُفظ في جهازك)','int8'); if(session) idbPut('model-int8',b); }
+  catch(e){ $('modelBox').style.borderColor='#c8102e'; steps.length=0; await checkRuntime(); $('modelState').insertAdjacentHTML('afterbegin','<div><b style="color:#c8102e">هذه الصفحة لا تستطيع تنزيل المحرك وحدها.</b> نزّل الملف من الرابط أدناه، ثم اضغط «اختر ملف النموذج».</div>'); return; }
   if(!session) return;
   // the larger model checks each finished ayah; it downloads quietly in the background
   m=await idbGet('model-fp32');
   if(m) return loadExact(m);
-  try{ const b=await fetchModel('fp32',p=>$('exactState').textContent='جاري تنزيل المحرك الأدق في الخلفية… '+AR(p)+'٪ (يمكنك البدء الآن)'); if(await loadExact(b)) idbPut('model-fp32',b); }
+  try{ const b=await fetchModel('fp32',p=>$('exactState').textContent='جارٍ تنزيل المحرك الأدق في الخلفية… '+AR(p)+'٪ (يمكنك البدء الآن)'); if(await loadExact(b)) idbPut('model-fp32',b); }
   catch(e){ $('exactState').textContent=''; }
 }
 }

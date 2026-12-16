@@ -33,11 +33,11 @@ window.Durus=(()=>{
   function pageHTML(page,list){ let h='';
     const sw=swPage(page);
     h+='<div class="err ada" style="border-color:#2e7d32"><div><span class="t">🎓 درس الشيخ د. أيمن سويد لهذه الصفحة</span><span class="tag">برنامج تصحيح التلاوة</span></div>';
-    h+=sw.length?'<div class="adal">'+sw.map(e=>swBtn(e,'durp')).join('')+'</div>':'<div class="small">مفيش حلقة للصفحة دي في القائمة (الصفحات ٤٦٤–٤٧٦ و٥٠٩ مش موجودة فيها).</div>';
+    h+=sw.length?'<div class="adal">'+sw.map(e=>swBtn(e,'durp')).join('')+'</div>':'<div class="small">لا توجد حلقة لهذه الصفحة في القائمة (الصفحات ٤٦٤–٤٧٦ و٥٠٩ غير موجودة فيها).</div>';
     h+='<div id="durp"></div></div>';
     const sb=sbAyat(list);
     h+='<div class="err ada" style="border-color:#1565c0"><div><span class="t">📻 الشيخ صابر عبد الحكم يصحّح للمتصلين</span><span class="tag">من سورة الحج والمفصّل</span></div>';
-    h+=sb.length?'<div class="adal">'+sb.map(e=>sbBtn(e,'durs')).join('')+'</div>':'<div class="small">حلقات الشيخ صابر المنشورة تبدأ من سورة محمد لآخر المصحف، وسورة الحج والفاتحة. الصفحة دي لسه ما لهاش حلقة.</div>';
+    h+=sb.length?'<div class="adal">'+sb.map(e=>sbBtn(e,'durs')).join('')+'</div>':'<div class="small">حلقات الشيخ صابر المنشورة تبدأ من سورة محمد إلى آخر المصحف، إضافةً إلى سورة الحج والفاتحة. لا توجد بعدُ حلقة لهذه الصفحة.</div>';
     h+='<div id="durs"></div></div>';
     const it=swIntro(); if(it.length) h+='<details style="margin-top:8px"><summary>مقدمات دورة الشيخ أيمن سويد</summary><div class="adal">'+it.map((e,i)=>'<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="duri">▶ '+['مقدمة الدورة','كيف وصلنا القرآن','فوائد ونصائح'][i]+'</button>').join('')+'</div><div id="duri"></div></details>';
     return h; }

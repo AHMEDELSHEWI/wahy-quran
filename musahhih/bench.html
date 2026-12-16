@@ -25,7 +25,7 @@ th{background:#eef6f1}
 <div class="card">
   <div>عدد الآيات: <select id="n"><option value="6">٦ (سريع)</option><option value="20">٢٠</option><option value="40" selected>٤٠</option></select>
   القارئ: <select id="rec"><option value="both">الحصري والمنشاوي</option><option value="husary">الحصري</option><option value="minshawi">المنشاوي</option></select></div>
-  <div style="margin-top:10px"><button id="go" disabled>ابدأ الاختبار</button> <span id="st">جاري تجهيز المحرك…</span></div>
+  <div style="margin-top:10px"><button id="go" disabled>ابدأ الاختبار</button> <span id="st">جارٍ تجهيز المحرك…</span></div>
 </div>
 <div id="sum"></div>
 <div id="tbl"></div>
@@ -50,7 +50,7 @@ async function init(){
   for(const a of D.ayat){ if(typeof a.m==='string') a.m=JSON.parse(a.m); if(typeof a.r==='string') a.r=JSON.parse(a.r); }
   Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals); STOPS=await (await fetch('data/stops.json?v=1')).json(); Engine.setStops(STOPS);
   const m=await idbGet('model-int8')||await idbGet('model');
-  if(!m){ $('st').innerHTML='<span class="bad">ملف المحرك غير محفوظ على هذا الجهاز. افتح البرنامج واختر ملف المحرك مرة واحدة، ثم ارجع لهذه الصفحة.</span>'; return; }
+  if(!m){ $('st').innerHTML='<span class="bad">ملف المحرك غير محفوظ على هذا الجهاز. افتح البرنامج واختر ملف المحرك مرة واحدة، ثم عُد إلى هذه الصفحة.</span>'; return; }
   ort.env.wasm.numThreads=1; const ob=new URL('ort/',document.baseURI).href; ort.env.wasm.wasmPaths={mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'};
   S=await ort.InferenceSession.create(new Uint8Array(m),{executionProviders:['wasm']});
   melN=S.inputNames.find(n=>/mel/i.test(n))||S.inputNames[0]; rN=S.inputNames.find(n=>n!==melN)||'';
