@@ -150,12 +150,12 @@ footer a{color:var(--green)}
 <div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جاري تحميل نص المصحف…</div></div>
 <div class="pnav"><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
 <dialog class="idx wd" id="wd" aria-label="الكلمة"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b id="wdT" style="font-size:20px;color:var(--green)"></b><button id="wdClose">إغلاق</button></div><div id="wdBody" style="padding:4px 14px 16px"></div></dialog>
-<dialog class="idx wd" id="logD" aria-label="سجل أخطائي"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">سجلّ أخطائي للمراجعة</b><button id="logClose">إغلاق</button></div><div id="logBody" style="padding:4px 14px 16px"></div></dialog>
+<dialog class="idx wd" id="durD" aria-label="دروس الصفحة"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b id="durT" style="font-size:20px;color:var(--green)">دروس الصفحة</b><button id="durClose">إغلاق</button></div><div id="durBody" style="padding:4px 14px 16px"></div></dialog><dialog class="idx wd" id="logD" aria-label="سجل أخطائي"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">سجلّ أخطائي للمراجعة</b><button id="logClose">إغلاق</button></div><div id="logBody" style="padding:4px 14px 16px"></div></dialog>
 <dialog class="idx" id="idx" aria-label="الفهرس"><div class="top"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">اذهب إلى…</b><button id="idxClose">إغلاق</button></div>
 <div class="tabs" role="tablist"><button role="tab" data-t="s" aria-selected="true">السور</button><button role="tab" data-t="j" aria-selected="false">الأجزاء</button><button role="tab" data-t="p" aria-selected="false">رقم الصفحة</button></div></div>
 <div class="body" id="idxBody"></div></dialog>
 <details><summary>ألوان أحكام التجويد</summary><div class="legend2"><span class="t6">مدّ لازم ٦ حركات</span><span class="t45">مدّ واجب ٤ أو ٥</span><span class="t246">مدّ جائز ٢ أو ٤ أو ٦</span><span class="t2">مدّ طبيعي حركتان</span><span class="tg">غنّة</span><span class="tq">قلقلة</span><span class="tf">تفخيم</span><span class="ts">حرف لا يُنطق</span></div></details>
-<div class="tasw" id="tasw" hidden></div><div class="dock"><button class="hud" id="hud" hidden aria-label="نتيجة الصفحة"></button><div class="tools"><button id="goErr">الأخطاء</button><button id="logBtn">أخطائي</button><button id="hideBtn" aria-pressed="false">إخفاء النص</button><button id="hintBtn" hidden>ذكّرني</button></div><button class="fab" id="fab" aria-label="ابدأ التسميع">ابدأ</button></div>
+<div class="tasw" id="tasw" hidden></div><div class="dock"><button class="hud" id="hud" hidden aria-label="نتيجة الصفحة"></button><div class="tools"><button id="goErr">الأخطاء</button><button id="logBtn">أخطائي</button><button id="durBtn">🎓 دروس الصفحة</button><button id="hideBtn" aria-pressed="false">إخفاء النص</button><button id="hintBtn" hidden>ذكّرني</button></div><button class="fab" id="fab" aria-label="ابدأ التسميع">ابدأ</button></div>
 <div class="legend" style="margin-top:8px"><span class="e-red">خطأ</span><span class="e-yellow">راجِع شيخك (البرنامج غير متأكد)</span><span class="small">اضغط على أي آية لاختيارها</span></div>
 </section>
 <section>
@@ -197,7 +197,7 @@ footer a{color:var(--green)}
 </footer>
 <script src="engine.js?v=15"></script>
 <script src="mutashabih.js?v=1"></script>
-<script src="wordrules.js?v=2"></script><script src="tafsir.js?v=1"></script><script src="ada.js?v=2"></script>
+<script src="wordrules.js?v=2"></script><script src="tafsir.js?v=1"></script><script src="ada.js?v=2"></script><script src="durus.js?v=1"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -371,6 +371,11 @@ const ELog=(()=>{ const KEY='mus.log', DAY=864e5, GAP=[1,2,4,7,15,30];
   return {record,open,del,rm,badge,list};
 })();
 $('logBtn').onclick=()=>ELog.open(); $('logClose').onclick=()=>$('logD').close();
+function openDurus(){ const body=$('durBody'); $('durT').textContent='دروس الصفحة '+AR(page); body.innerHTML='<div class="small">لحظة…</div>'; try{ $('durD').showModal(); }catch(e){ $('durD').setAttribute('open',''); }
+  if(!window.Durus){ body.innerHTML='<div class="small">لم يتم تحميل الدروس.</div>'; return; }
+  Durus.load().then(()=>{ body.innerHTML=Durus.pageHTML(page,ayahsOfPage(page)); }).catch(()=>{ body.innerHTML='<div class="small">محتاج إنترنت عشان أجيب قائمة الدروس.</div>'; }); }
+$('durBtn').onclick=openDurus; $('durClose').onclick=()=>{ $('durBody').innerHTML=''; $('durD').close(); };
+if(window.Durus) Durus.load().catch(()=>{});
 $('logD').addEventListener('click',e=>{ const g=e.target.closest('[data-logk]'), d=e.target.closest('[data-logdel]');
   if(g){ const a=idx[g.dataset.logk]; if(!a) return; $('logD').close(); sel=a; go(pageOf(a)); $('selInfo').textContent='الآية المختارة: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); upd(); }
   else if(d) ELog.del(d.dataset.logdel); });
@@ -478,7 +483,7 @@ function openWord(k,wi){
   const errs=(lastErrs[k]||[]).filter(e=>wi<0||(wordOfChar(a,e.uth[0])<=wi&&wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1))>=wi));
   if(errs.length){ h+='<h3>الخطأ في هذه الكلمة</h3>'; for(const e of errs){ const x=describe(e); h+='<div class="err'+(e.sev==='red'?'':' yellow')+'"><div><span class="t">'+x.t+'</span>'+(x.r?'<span class="tag">'+esc(x.r)+'</span>':'')+'</div><div>'+esc(x.d)+'</div>'+evidence(e)+'</div>'; } }
   const QH=qirHTML(a,wi); if(window.Ada){ const q0=QH.split('<details')[0]; h+=Ada.html(a,wi,/في هذه الكلمة/.test(q0)?q0.replace(/<[^>]+>/g,' '):''); }
-  const R=Mutashabih.find(ai,wi,6);
+  if(window.Durus&&Durus.ready()) h+=Durus.wordHTML(a,pageOf(a)); const R=Mutashabih.find(ai,wi,6);
   h+='<h3>المتشابهات</h3>';
   if(!R.length) h+='<div class="small">لا توجد آية أخرى تشترك معها في ثلاث كلمات متتالية أو أكثر'+(wi>=0?' حول هذه الكلمة':'')+'.</div>';
   else {
