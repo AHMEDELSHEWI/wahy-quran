@@ -6,7 +6,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 button{font-size:18px;padding:10px 18px;border-radius:10px;border:0;background:#0f6b4f;color:#fff}#log{font-size:12px;white-space:pre-wrap;max-height:300px;overflow:auto}</style></head><body>
 <h1 style="color:#0f6b4f;font-size:22px">اختبار الحكم بالرواية</h1>
 <div class="small">يسمع تلاوات صحيحة لمشايخ بروايات مختلفة، ويحكم عليها مرة بنطق حفص ومرة بنطق روايتها، ويعدّ التنبيهات الخاطئة لكل ١٠٠ كلمة.</div>
-<div>عدد الآيات لكل قارئ: <select id="n"><option>6</option><option selected>15</option><option>30</option></select> <button id="go" disabled>ابدأ</button> <span id="st">جارٍ تجهيز المحرك…</span></div>
+<div>عدد الآيات لكل قارئ: <select id="n"><option>6</option><option>15</option><option selected>30</option></select> <button id="go" disabled>ابدأ</button> <span id="st">جارٍ تجهيز المحرك…</span></div>
 <div id="tbl"></div><details open><summary>التفاصيل</summary><div id="log"></div></details>
 <script src="engine.js?v=19"></script><script src="riwaya.js?v=2"></script><script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
@@ -60,7 +60,7 @@ window.RES=[];
 async function run(){ $('go').disabled=true; const N=+$('n').value, rows=[];
   for(const [key,rec,name] of READERS){ const acc={name,key,words:0,n:0,hR:0,hY:0,rR:0,rY:0,ex:[]};
     for(const [s,a] of SET.slice(0,N)){ const ay=D.ayat.find(x=>x.s===s&&x.a===a); if(!ay) continue;
-      try{ $('st').textContent=name+' '+s+':'+a; const x=await getAudio(rec,ay); const o=await infer(x); const eh=judge(ay,o,'hafs'), er=judge(ay,o,key); if(!eh||!er) continue;
+      try{ $('st').textContent=name+' '+s+':'+a; const x=await getAudio(rec,ay); if(x.length>28*16000){ logl(name+' '+s+':'+a+' أطول من ٢٨ ثانية، تُرك'); continue; } const o=await infer(x); const eh=judge(ay,o,'hafs'), er=judge(ay,o,key); if(!eh||!er) continue;
         const W=ay.u.split(' ').length; acc.words+=W; acc.n++;
         acc.hR+=eh.filter(e=>e.sev==='red').length; acc.hY+=eh.filter(e=>e.sev!=='red').length; acc.rR+=er.filter(e=>e.sev==='red').length; acc.rY+=er.filter(e=>e.sev!=='red').length;
         for(const e of er.filter(e=>e.sev==='red')) acc.ex.push(s+':'+a+' '+e.kind+' «'+ay.u.slice(e.uth[0],e.uth[1])+'» '+(e.expLen?e.expLen.join('/')+'←'+(e.timed??e.predLen):''));
