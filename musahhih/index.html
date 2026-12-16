@@ -233,11 +233,13 @@ const V = {
 const RULE_V = {1:'tabii',2:'lazim',3:'tabii',4:'munfasil',5:'muttasil',6:'leen',7:'aarid',13:'izhar',14:'idgham',15:'iqlab',16:'ikhfa',17:'izharM',18:'idghamM',19:'ikhfaM',20:'shadd',21:'shadd',29:'qalqala'};
 const PH = {'ں':'نون مُخفاة بغنّة','۾':'ميم مُخفاة بغنّة','ۦ':'ياء مدّ','ۥ':'واو مدّ','ا':'ألف مدّ','ڇ':'قلقلة','ٲ':'همزة مُسهَّلة','ـ':'ألف مُمالة','۪':'فتحة مُمالة','ۜ':'سكت','ؙ':'ضمّة مُختلَسة','ء':'همزة'};
 const HAR = {'َ':'فتحة','ُ':'ضمّة','ِ':'كسرة'};
+// a number of harakat in correct Arabic: حركة واحدة، حركتان، ٣ حركات، نصف حركة…
+function harN(n){ n=+n; if(n===0.5) return 'نصف حركة'; if(n===1) return 'حركة واحدة'; if(n===2) return 'حركتان'; if(n%1) return AR(n)+' حركة'; return AR(n)+(n<=10?' حركات':' حركة'); }
 function say(g){ // human description of a phonetic group
   if(!g) return '—';
   const c=[...g], base=c[0], n=c.filter(x=>x===base).length, last=c[c.length-1];
   let s = PH[base] && base!=='ء' ? PH[base] : 'حرف «'+base+'»';
-  if('اۦۥ'.includes(base)) return s+' بمقدار '+(n===1?'حركة واحدة':AR(n)+' حركات');
+  if('اۦۥ'.includes(base)) return s+' بمقدار '+(n===2?'حركتين':harN(n));
   if('ں۾'.includes(base)) return s;
   if(n>1) s+=' مشدّدًا';
   s += HAR[last] ? ' بال'+HAR[last] : (last==='ڇ'?' مع القلقلة':' ساكنًا');
@@ -247,8 +249,8 @@ function ruleName(t){ return D.rules[t] ? D.rules[t][0] : ''; }
 function describe(e){
   const rn = (e.rules||[]).map(r=>ruleName(r[0])).filter(Boolean);
   switch(e.kind){
-    case 'madd': { const L=e.rules&&e.rules[0]&&e.rules[0][0]===5?'٤ أو ٥ (و٦ عند الوقف)':e.expLen.map(AR).join(' أو '); return {t:'المدّ', d:'المطلوب '+L+' حركات، و'+(e.timed!=null?'مددتَ حوالي '+AR(e.timed)+' حركة، مقيسةً بسرعة قراءتك أنت':'المسموع '+AR(e.predLen))+'.', r:rn[0]}; }
-    case 'ghunnah': return {t:'الغنّة', d:'المطلوب غنّة بمقدار حركتين، و'+(e.byTime?'غننتَ حوالي '+AR(e.timed)+' حركة، مقيسةً بسرعة قراءتك أنت':'المسموع '+AR(e.predLen))+'.', r:rn[0]};
+    case 'madd': { const L=e.rules&&e.rules[0]&&e.rules[0][0]===5?'٤ أو ٥ (و٦ عند الوقف)':e.expLen.map(AR).join(' أو '); const LL=e.expLen.length===1&&!(e.rules&&e.rules[0]&&e.rules[0][0]===5)?harN(e.expLen[0]):L+' حركات'; return {t:'المدّ', d:'المطلوب '+LL+'، و'+(e.timed!=null?'مددتَ نحو '+harN(e.timed)+'، مقيسةً بسرعة قراءتك أنت':'المسموع '+harN(e.predLen))+'.', r:rn[0]}; }
+    case 'ghunnah': return {t:'الغنّة', d:'المطلوب غنّة بمقدار حركتين، و'+(e.byTime?'غننتَ نحو '+harN(e.timed)+'، مقيسةً بسرعة قراءتك أنت':'المسموع '+harN(e.predLen))+'.', r:rn[0]};
     case 'shadda': return {t:'الشدّة', d:'الشدّة ناقصة: المطلوب '+say(e.exp)+'، والمسموع '+say(e.got)+'.', r:rn[0]};
     case 'haraka': return {t:'التشكيل', d:'المطلوب '+e.expH+'، وقرأتَ '+e.gotH+'.'};
     case 'delete': return {t:'حذف', d:'لم يُسمع '+say(e.exp)+'.', r:rn[0]};
