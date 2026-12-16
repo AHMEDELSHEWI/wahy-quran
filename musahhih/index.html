@@ -439,12 +439,12 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
     hisham:['ل',null,'ل','ابن عامر','ك',null,'ك'],ibn_dhakwan:['م',null,'م','ابن عامر','ك',null,'ك'],khalaf_an_hamza:['ض',null,'ض','حمزة','ف',null,'ف'],khallad:['ق',null,'ق','حمزة','ف',null,'ف'],
     abu_al_harith:['س',null,'س','الكسائي','ر',null,'ر'],duri_kisai:['ت',null,'ت','الكسائي','ر',null,'ر'],ibn_wardan:[null,'ب','خ','أبي جعفر',null,'أ','ث'],ibn_jammaz:[null,'ج','ذ','أبي جعفر',null,'أ','ث'],
     ruways:[null,'ط','غ','يعقوب',null,'ح','ظ'],rawh:[null,'ي','ش','يعقوب',null,'ح','ظ'],khalaf_al_ashir:[null,'ف',null,null,null,null,null]};
-  function rmzCode(k){ const r=RZ[k]; return r?(r[0]||r[1]):''; }
+  function rmzCode(k){ const r=RZ[k]; return r?(r[0]||('الدرة: '+r[1])):''; }
   function rmzLine(k){ const r=RZ[k]; if(!r) return ''; const q=x=>'«'+x+'»', parts=[];
     if(r[0]) parts.push('في الشاطبية '+q(r[0])); if(r[1]) parts.push('في الدرة '+q(r[1])); if(r[2]) parts.push('في الطيبة '+q(r[2]));
-    let t='رمز الراوي: '+parts.join('، ')+'.';
+    let t='رمز الراوي: '+parts.join('، و')+'.';
     if(k==='khalaf_al_ashir') t='رمز خلف العاشر: في الدرة «ف» (وراوياه إسحاق «ض» وإدريس «ق»). وفي الطيبة لا رمز له مفردًا، ويدخل في «كفى» (الكوفيون) و«شفا» (حمزة والكسائي وخلف).';
-    else { const ip=[]; if(r[4]) ip.push('في الشاطبية '+q(r[4])); if(r[5]) ip.push('في الدرة '+q(r[5])); if(r[6]) ip.push('في الطيبة '+q(r[6])); t+=' ورمز '+r[3]+': '+ip.join('، ')+'.'; }
+    else { const ip=[]; if(r[4]) ip.push('في الشاطبية '+q(r[4])); if(r[5]) ip.push('في الدرة '+q(r[5])); if(r[6]) ip.push('في الطيبة '+q(r[6])); t+=' ورمز '+r[3]+': '+ip.join('، و')+'.'; }
     return t; }
   let cur='hafs'; try{ cur=localStorage.getItem('mus.riw')||'hafs'; }catch(e){} if(!L.some(x=>x[0]===cur)) cur='hafs';
   const name=()=>(L.find(x=>x[0]===cur)||L[0])[1], ids=()=>(L.find(x=>x[0]===cur)||L[0])[2], HAFS=['hafs','asim'];
@@ -1066,7 +1066,7 @@ $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden;
 (async()=>{
   try{
     const r=await fetch('data/hafs.json?v=2'); const total=+r.headers.get('content-length')||0; const rd=r.body.getReader(); const parts=[]; let got=0;
-    for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; $('load').textContent='جارٍ تحميل نص المصحف… '+AR(Math.round(got/1048576*10)/10)+' ميجا'+(total?' من '+AR(Math.round(total/1048576*10)/10):''); }
+    for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; $('load').textContent='جارٍ تحميل نص المصحف… '+AR(Math.round(got/1048576*10)/10)+' ميجا'+(total&&total>got?' من '+AR(Math.round(total/1048576*10)/10):''); }
     const all=new Uint8Array(got); let o=0; for(const p of parts){ all.set(p,o); o+=p.length; }
     D=JSON.parse(new TextDecoder().decode(all)); ayat=D.ayat; for(const a of ayat) idx[a.s+':'+a.a]=a; ELog.badge(); $('riwSlot').innerHTML=Riw.sel(); if(Riw.cur()!=='hafs'){ Mutashabih.build(ayat); mutReady=true; } Riw.msg();
     Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals); fetch('data/stops.json?v=1').then(r=>r.json()).then(Engine.setStops).catch(()=>{});
