@@ -94,6 +94,7 @@ const NAMES={madd:'مدّ مقصور',ghunnah:'غنة مقصورة',word:'كلم
 async function run(){
   $('go').disabled=true; $('log').textContent=''; const n=+$('n').value, rs=$('rec').value==='both'?['husary','minshawi']:[$('rec').value];
   const CAL={};const cal=(key,v)=>{ (CAL[key]=CAL[key]||[]).push(v); };
+  const DIAG=[]; window.DIAG=DIAG;
   const R={CAL,words:0,red:0,yellow:0,ayat:0,kinds:{madd:[0,0,0],ghunnah:[0,0,0],word:[0,0,0]},rows:[],t0:performance.now()};
   const items=[]; for(const [s,a,g] of SET.slice(0,Math.min(n,SET.length))) for(const r of rs) items.push([s,a,g,r]);
   for(let q=0;q<items.length;q++){ const [s,a,g,r]=items[q]; $('st').textContent='آية '+AR(q+1)+' من '+AR(items.length)+'…';
@@ -101,15 +102,17 @@ async function run(){
     if(au.x.length>16000*29){ logl(s+':'+a+' أطول من ٢٩ ثانية، تُرك'); R.rows.push({s,a,r,skip:1}); continue; }
     const o=await infer(au.x), errs=judge(ay,o), nW=ay.u.split(' ').length; R.ayat++; R.words+=nW;
     const red=errs.filter(e=>e.sev==='red').length, yel=errs.length-red; R.red+=red; R.yellow+=yel;
-    { const tm=Engine.timing(ay,o.lp,o.T,o.V,D.vocab); for(const t of Engine.timedLengths(ay,tm)) if(!t.last) cal((t.kind==='madd'?'مد '+t.allowed.join('/'):'غنة')+' صحيح',t.est); }
+    { const tm=Engine.timing(ay,o.lp,o.T,o.V,D.vocab); const feat=t=>{ const g=tm.groups[t.k], a=tm.gStart[t.k], b=tm.gStart[t.k+1]; let lf=0; for(let i=a;i<b;i++) if(tm.A.first[i]>=0) lf+=tm.A.last[i]-tm.A.first[i]+1; return {k:t.k,kind:t.kind,rule:t.rule[0],allowed:t.allowed,est:+t.est.toFixed(2),dur:tm.dur(t.k),lf,glen:g.length,last:t.last?1:0}; };
+      DIAG.push({s,a,r,pace:+(tm&&tm.pace||0).toFixed(2),cut:0,g:Engine.timedLengths(ay,tm,true).map(feat)});
+      for(const t of Engine.timedLengths(ay,tm)) if(!t.last) cal((t.kind==='madd'?'مد '+t.allowed.join('/'):'غنة')+' صحيح',t.est); }
     const row={s,a,r,from:au.from,red,yel,clean:errs.map(e=>e.kind+':'+ay.u.slice(e.uth[0],e.uth[1])).join('، '),ed:{}};
     for(const E of edits(ay,o)){ const y=cut(au.x,E.cut[0],E.cut[1]); const o2=await infer(y), e2=judge(ay,o2);
-      if(E.k!=null){ const tm2=Engine.timing(ay,o2.lp,o2.T,o2.V,D.vocab); const t2=Engine.timedLengths(ay,tm2).find(t=>t.k===E.k); if(t2) cal((t2.kind==='madd'?'مد '+t2.allowed.join('/'):'غنة')+' مقصور',t2.est); } const before=hitsWord(ay,errs,E.w).length, h=hitsWord(ay,e2,E.w);
+      if(E.k!=null){ const tm2=Engine.timing(ay,o2.lp,o2.T,o2.V,D.vocab); if(tm2){ const t3=Engine.timedLengths(ay,tm2,true).find(t=>t.k===E.k); if(t3){ const a=tm2.gStart[E.k], b=tm2.gStart[E.k+1]; let lf=0; for(let i=a;i<b;i++) if(tm2.A.first[i]>=0) lf+=tm2.A.last[i]-tm2.A.first[i]+1; DIAG.push({s,a:ay.a,r,pace:+tm2.pace.toFixed(2),cut:E.kind,g:[{k:E.k,kind:t3.kind,rule:t3.rule[0],allowed:t3.allowed,est:+t3.est.toFixed(2),dur:tm2.dur(E.k),lf}]}); } } const t2=Engine.timedLengths(ay,tm2).find(t=>t.k===E.k); if(t2) cal((t2.kind==='madd'?'مد '+t2.allowed.join('/'):'غنة')+' مقصور',t2.est); } const before=hitsWord(ay,errs,E.w).length, h=hitsWord(ay,e2,E.w);
       const caught=h.length>before, exact=h.some(e=>E.kind==='word'?(e.kind==='delete'||e.kind==='letter'||e.kind==='tajweed'):e.kind===E.kind);
       const K=R.kinds[E.kind]; K[0]++; if(caught) K[1]++; if(caught&&exact) K[2]++; row.ed[E.kind]=caught?(exact?'✓':'~'):'✗';
       logl(s+':'+a+' '+REC[r].name+' '+NAMES[E.kind]+' في «'+ay.u.split(' ')[E.w]+'» → '+(caught?(exact?'التقطه بنوعه':'التقطه بنوع آخر'):'لم يلتقطه')+(h.length?' ('+h.map(e=>e.kind).join(',')+')':'')); }
     R.rows.push(row); draw(R); await new Promise(r=>setTimeout(r,0)); }
-  R.sec=Math.round((performance.now()-R.t0)/1000); draw(R); $('st').textContent='انتهى الاختبار.'; $('go').disabled=false;
+  R.sec=Math.round((performance.now()-R.t0)/1000); draw(R); { let ta=document.getElementById('dump'); if(!ta){ ta=document.createElement('textarea'); ta.id='dump'; ta.style.cssText='width:100%;height:120px'; document.body.appendChild(ta); } ta.value=JSON.stringify(DIAG); } $('st').textContent='انتهى الاختبار.'; $('go').disabled=false;
   try{ localStorage.setItem('mus.bench',JSON.stringify({at:new Date().toISOString(),...R,rows:R.rows})); }catch(e){}
   document.title='BENCH '+JSON.stringify({ayat:R.ayat,words:R.words,red:R.red,yellow:R.yellow,kinds:R.kinds,cal:Object.fromEntries(Object.entries(R.CAL).map(([k,v])=>{ v=v.slice().sort((a,b)=>a-b); return [k,[v.length,+v[Math.floor(.1*v.length)].toFixed(2),+v[Math.floor(.5*v.length)].toFixed(2),+v[Math.min(v.length-1,Math.floor(.9*v.length))].toFixed(2)]]; }))});
 }
