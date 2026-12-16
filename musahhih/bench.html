@@ -30,7 +30,7 @@ th{background:#eef6f1}
 <div id="sum"></div>
 <div id="tbl"></div>
 <details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
-<script src="engine.js?v=17"></script>
+<script src="engine.js?v=18"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
 'use strict';
@@ -47,7 +47,7 @@ async function idbGet(k){ try{ const db=await idb(); return await new Promise(r=
 async function init(){
   D=await (await fetch('data/hafs.json')).json();
   for(const a of D.ayat){ if(typeof a.m==='string') a.m=JSON.parse(a.m); if(typeof a.r==='string') a.r=JSON.parse(a.r); }
-  Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals);
+  Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals); Engine.setStops(await (await fetch('data/stops.json?v=1')).json());
   const m=await idbGet('model-int8')||await idbGet('model');
   if(!m){ $('st').innerHTML='<span class="bad">ملف المحرك غير محفوظ على هذا الجهاز. افتح البرنامج واختر ملف المحرك مرة واحدة، ثم ارجع لهذه الصفحة.</span>'; return; }
   ort.env.wasm.numThreads=1; const ob=new URL('ort/',document.baseURI).href; ort.env.wasm.wasmPaths={mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'};

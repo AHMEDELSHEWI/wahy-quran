@@ -78,6 +78,8 @@
   }
   // ---------- explanation ----------
   let CHUNK = null, HARAKAT = '', RESID = '';
+  let STOPS = {};   // "s:a" -> word indices followed by a stop sign in the Madinah mushaf (from quran-madina-html, Waqf GPL)
+  function setStops(x) { STOPS = x || {}; }
   function setAlphabet(chunkRe, harakat, resid) { CHUNK = new RegExp(chunkRe, 'gu'); HARAKAT = harakat; RESID = resid; }
   function chunk(s) { CHUNK.lastIndex = 0; return s.match(CHUNK) || []; }
   // Levenshtein opcodes (equal/replace/insert/delete) on arrays, mimicking python-Levenshtein ordering
@@ -277,14 +279,19 @@
     // where the reader stopped for breath inside the ayah: a word-final group followed by a long run of silence
     // (the model outputs 'blank' there). At such a stop the last letter is read with sukun, tanween drops,
     // the madd before it may be held 2 to 6, and the next word starts afresh (hamzat al-wasl is said).
-    const pause = new Set(), map = ay.m, LB = Math.log(0.9);
+    // Only where the mushaf has a stop sign (ۖ ۗ ۚ ۛ ۘ) does a short silence count; elsewhere a long one is needed,
+    // and never after a long madd (the model is silent through much of a held vowel).
+    const pause = new Set(), map = ay.m, LB = Math.log(0.9), marks = STOPS[ay.s + ':' + ay.a] || [];
     for (let k = 0; k < groups.length - 1; k++) {
       const ua = map[gStart[k]], ub = map[gStart[k + 1]];
       if (!(ub > ua) || ay.u.slice(ua, ub).indexOf(' ') < 0) continue;      // not the end of a word
+      let w = 0; for (let i = 0; i < ua; i++) if (ay.u[i] === ' ') w++;
+      const marked = marks.includes(w);
+      if (!marked && (ay.r[k] || []).some(x => x[0] >= 1 && x[0] <= 7)) continue;
       const a = onset(k); let b = -1; for (let j = k + 1; j < groups.length && b < 0; j++) b = onset(j);
       if (a < 0 || b < 0) continue;
       let run = 0, best = 0; for (let t = a; t < b; t++) { if (lp[t * V] > LB) { if (++run > best) best = run; } else run = 0; }
-      if (best >= 15) pause.add(k);                                           // 15 frames = 0.3 s of silence
+      if (best >= (marked ? 15 : 45)) pause.add(k);                            // 15 frames = 0.3 s
     }
     // pace: frames per haraka, from natural madd groups (2 harakat) and short vowels in this ayah
     const per = [];
@@ -643,5 +650,5 @@
       return out;
     }
   }
-  root.Engine = { timing, timedLengths, dropStopForms, stopZones, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
