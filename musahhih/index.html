@@ -77,7 +77,10 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .tasw{position:fixed;right:10px;left:10px;bottom:84px;z-index:30;background:#fff7e0;border:1.5px solid #c9a227;border-radius:12px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:560px;margin:auto}.tasr h2{color:var(--green)}
 .legend2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 12px;font-size:15px;margin-top:8px}.legend2 span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;margin-inline-end:6px;vertical-align:middle}
 .dock{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 4px;background:linear-gradient(transparent,#fff 30%)}
-.dock .tools{display:flex;gap:6px}.dock .tools button{border-radius:24px}
+.dock .tools{display:flex;gap:6px}
+.hud{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid #cfe3d6;background:#fff;border-radius:16px;padding:5px 10px;font-size:13px;line-height:1.3;color:#24402f;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.hud b{font-size:19px;color:#1f7a3b}.hud.mid b{color:#b07a00}.hud.low b{color:#c0392b}.hud .hr{color:#c0392b;font-weight:700}.hud .hy{color:#a07000;font-weight:700}
+.hud.bump{animation:hb .6s}@keyframes hb{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}.dock .tools button{border-radius:24px}
 .fab{width:68px;height:68px;border-radius:50%;border:0;background:#2e9e4a;color:#fff;font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(46,158,74,.45)}
 .fab.on{background:#c8102e;box-shadow:0 0 0 8px rgba(200,16,46,.15)}
 .e-red{color:var(--red)!important;background:#fde7ea;border-radius:3px}
@@ -148,7 +151,7 @@ footer a{color:var(--green)}
 <div class="tabs" role="tablist"><button role="tab" data-t="s" aria-selected="true">السور</button><button role="tab" data-t="j" aria-selected="false">الأجزاء</button><button role="tab" data-t="p" aria-selected="false">رقم الصفحة</button></div></div>
 <div class="body" id="idxBody"></div></dialog>
 <details><summary>ألوان أحكام التجويد</summary><div class="legend2"><span class="t6">مدّ لازم ٦ حركات</span><span class="t45">مدّ واجب ٤ أو ٥</span><span class="t246">مدّ جائز ٢ أو ٤ أو ٦</span><span class="t2">مدّ طبيعي حركتان</span><span class="tg">غنّة</span><span class="tq">قلقلة</span><span class="tf">تفخيم</span><span class="ts">حرف لا يُنطق</span></div></details>
-<div class="tasw" id="tasw" hidden></div><div class="dock"><div class="tools"><button id="goErr">الأخطاء</button><button id="logBtn">أخطائي</button><button id="hideBtn" aria-pressed="false">إخفاء النص</button><button id="hintBtn" hidden>ذكّرني</button></div><button class="fab" id="fab" aria-label="ابدأ التسميع">ابدأ</button></div>
+<div class="tasw" id="tasw" hidden></div><div class="dock"><button class="hud" id="hud" hidden aria-label="نتيجة الصفحة"></button><div class="tools"><button id="goErr">الأخطاء</button><button id="logBtn">أخطائي</button><button id="hideBtn" aria-pressed="false">إخفاء النص</button><button id="hintBtn" hidden>ذكّرني</button></div><button class="fab" id="fab" aria-label="ابدأ التسميع">ابدأ</button></div>
 <div class="legend" style="margin-top:8px"><span class="e-red">خطأ</span><span class="e-yellow">راجِع شيخك (البرنامج غير متأكد)</span><span class="small">اضغط على أي آية لاختيارها</span></div>
 </section>
 <section>
@@ -334,7 +337,7 @@ const ELog=(()=>{ const KEY='mus.log', DAY=864e5, GAP=[1,2,4,7,15,30];
         h+='<div class="err'+(o.due<=now?'':' yellow')+'"><div><span class="t">'+esc(o.t||'')+'</span><span class="tag">'+(o.due<=now?'راجعها اليوم':esc(when(o.due)))+'</span><span class="tag">غلطت فيها '+(o.n===1?'مرة واحدة':o.n===2?'مرتين':AR(o.n)+' مرات')+'</span></div>'
           +'<div class="w"><i class="wq">'+esc(o.word||'')+'</i> — '+esc(placeName(a))+'</div><div>'+esc(o.d||'')+'</div>'
           +'<div style="margin-top:6px"><button class="go" data-logk="'+o.s+':'+o.a+'">اذهب للآية</button> <button class="go" data-logdel="'+esc(o.id)+'">امسحه</button></div></div>'; } }
-    h=Tas.hist()+h; $('logBody').innerHTML=h; try{ $('logD').showModal(); }catch(e){ $('logD').setAttribute('open',''); } }
+    h=PScore.hist()+Tas.hist()+h; $('logBody').innerHTML=h; try{ $('logD').showModal(); }catch(e){ $('logD').setAttribute('open',''); } }
   function del(id){ const L=load(); delete L[id]; save(L); open(); badge(); }
   function rm(id){ const L=load(); if(L[id]){ delete L[id]; save(L); badge(); } }
   return {record,open,del,rm,badge,list};
@@ -664,6 +667,7 @@ function hitItem(ev){ const im=$('pimg'); if(!im||!im.naturalWidth) return null;
 function markViews(){ document.querySelectorAll('#views button').forEach(b=>{ b.setAttribute('aria-pressed', String(b.dataset.v===view)); if(!imagesOk && b.dataset.v!=='text') b.style.display='none'; }); }
 function render(){
   if(!D) return; markViews();
+  hud();
   if(view!=='text' && imagesOk){ renderImage(ayahsOfPage(page)); return; }
   if(!LAY){ const list=ayahsOfPage(page); let h='<div class="q">'; for(const a of list) h+=ayaHTML(a); $('page').className='page text'; $('page').innerHTML=h+'</div>'; markWhere(); return; }
   const lines=LAY.pages[page-1], wr=LAY.w[page]||null, cache={}; const first=lines.find(l=>Array.isArray(l[0])); const fa=first?idx[first[0][0]+':'+first[0][1]]:null;
@@ -753,6 +757,32 @@ function upd(){ $('run').disabled=!(sel&&audio16&&session); $('demo').disabled=!
 // ---------- results ----------
 // ---------- "my reading was right": the reader overrules a mark; kept on this phone ----------
 const SHOWN={};
+// ---------- page score and live mistake counter (like a score per page): only red counts as wrong ----------
+function pageStat(p){ let n=0, bad=0, red=0, yel=0;
+  for(const a of ayahsOfPage(p)){ if(a.s===0) continue; const k=a.s+':'+a.a; if(!(k in lastErrs)) continue; const errs=lastErrs[k]||[], W=a.u.split(' ').length;
+    const dn=doneUpto[k]; n+= dn ? Math.min(W,wordOfChar(a,dn)+1) : W;
+    const bw=new Set(); for(const e of errs){ if(e.sev==='red'){ red++; bw.add(e.uth?wordOfChar(a,e.uth[0]):'x'+bw.size); } else yel++; } bad+=bw.size; }
+  return {n,bad,red,yel,pct:n?Math.max(0,Math.round((1-bad/n)*1000)/10):null}; }
+let HUDLAST='';
+function hud(){ const el=$('hud'); if(!el||!D) return; const st=pageStat(page); if(!st.n){ el.hidden=true; HUDLAST=''; return; }
+  el.hidden=false; el.className='hud'+(st.pct<90?' low':st.pct<97?' mid':'');
+  const sig=page+':'+st.red+':'+st.yel; if(HUDLAST&&HUDLAST.split(':')[0]==page&&sig!==HUDLAST&&st.red>+HUDLAST.split(':')[1]) { el.classList.add('bump'); try{ if(live&&navigator.vibrate) navigator.vibrate(60); }catch(e){} }
+  HUDLAST=sig;
+  el.innerHTML='<b>'+AR(st.pct)+'٪</b><span><span class="hr">'+AR(st.red)+' خطأ</span> · <span class="hy">'+AR(st.yel)+' راجِع</span></span>'; }
+const PScore=(()=>{ const KEY='mus.pscore'; const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>{ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} };
+  let cur=null; // page being recited live
+  function track(p){ if(!live){ cur=null; return; } if(cur!==null&&cur!==p) finish(cur); cur=p; }
+  function finish(p){ if(p==null) p=cur; cur=null; if(p==null||DEMO||hidden) return; const st=pageStat(p); if(st.n<5) return;
+    const H=load(), L=H[p]||[], best=L.reduce((m,x)=>Math.max(m,x.pct),-1); L.push({t:Date.now(),pct:st.pct,n:st.n,red:st.red,yel:st.yel}); H[p]=L.slice(-10); save(H);
+    const msg=st.pct>=98?'ما شاء الله، قراءة متقنة.':st.pct>=93?'قراءة جيدة، راجع الكلمات الحمراء.':st.pct>=85?'الصفحة دي محتاجة مراجعة.':'الصفحة دي محتاجة تثبيت قبل ما تنتقل.';
+    $('results').insertAdjacentHTML('afterbegin','<div class="panel tasr"><h2>نتيجة الصفحة '+AR(p)+': '+AR(st.pct)+'٪</h2><div>'+msg+'</div><div class="small">قرأت '+AR(st.n)+' كلمة، فيها '+AR(st.red)+' خطأ أحمر و'+AR(st.yel)+' موضع للمراجعة. الأصفر ما بيتحسبش من النسبة.'+(best>=0?' أحسن نسبة قبل كده للصفحة دي: '+AR(best)+'٪.':'')+'</div></div>'); }
+  function hist(){ const H=load(), ps=Object.keys(H).map(Number).sort((a,b)=>a-b); if(!ps.length) return '';
+    let h='<h3 style="color:var(--green);margin:14px 0 6px">نسبة كل صفحة</h3><table class="ctab"><tr><th>الصفحة</th><th>آخر نسبة</th><th>أحسن نسبة</th><th>مرات</th></tr>';
+    for(const p of ps){ const L=H[p], last=L[L.length-1]; h+='<tr'+(last.pct<93?' class="cbad"':'')+'><td><button class="mini" data-tasp="'+p+'">'+AR(p)+'</button></td><td>'+AR(last.pct)+'٪</td><td>'+AR(Math.max(...L.map(x=>x.pct)))+'٪</td><td>'+AR(L.length)+'</td></tr>'; }
+    return h+'</table>'; }
+  return {track,finish,hist};
+})();
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#hud')){ const g=$('goErr'); if(g) g.click(); } });
 const Flags=(()=>{ const KEY='mus.flag'; const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>{ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} };
   const id=(a,e)=>a.s+':'+a.a+':'+wordOfChar(a,e.uth?e.uth[0]:0)+':'+e.kind;
   function apply(a,errs){ if(!a||a.s===0) return errs; const F=load(); for(const e of errs){ if(e.uth&&F[id(a,e)]){ e.sev='yellow'; e.flagged=1; } } return errs; }
@@ -760,15 +790,16 @@ const Flags=(()=>{ const KEY='mus.flag'; const load=()=>{ try{ return JSON.parse
   const count=()=>Object.keys(load()).length;
   document.addEventListener('click',ev=>{ const b=ev.target.closest&&ev.target.closest('[data-okerr]'); if(!b) return; ev.stopPropagation();
     const [s1,a1,ei]=b.dataset.okerr.split(':').map(Number), k=s1+':'+a1, a=idx[k], e=(SHOWN[k]||[])[ei]; if(!a||!e) return; mark(a,e);
-    lastErrs[k]=(lastErrs[k]||[]).filter(x=>x!==e); render(); const card=b.closest('.err'); if(card){ card.classList.add('okd'); card.innerHTML='<div class="small">✓ شِلت العلامة دي من «'+esc(mutWords(a)[wordOfChar(a,e.uth[0])]||'')+'». لو طلعت تاني في نفس المكان هتبقى «راجِع» بس، مش خطأ.</div>'; } },true);
+    lastErrs[k]=(lastErrs[k]||[]).filter(x=>x!==e); render(); document.querySelectorAll('.ecnt[data-k="'+k+'"]').forEach(el=>el.textContent=cntLine(lastErrs[k])); const card=b.closest('.err'); if(card){ card.classList.add('okd'); card.innerHTML='<div class="small">✓ شِلت العلامة دي من «'+esc(mutWords(a)[wordOfChar(a,e.uth[0])]||'')+'». لو طلعت تاني في نفس المكان هتبقى «راجِع» بس، مش خطأ.</div>'; } },true);
   return {apply,mark,count};
 })();
 let DEMO=false;
+function cntLine(errs){ return AR(errs.filter(e=>e.sev==='red').length)+' خطأ، و'+AR(errs.filter(e=>e.sev!=='red').length)+' موضع للمراجعة.'; }
 function show(a, errs, heard, append){
   errs=Flags.apply(a,Riw.adjust(a,errs)); lastErrs[a.s+':'+a.a]=errs; SHOWN[a.s+':'+a.a]=errs; render(); if(a.s>0&&!DEMO) ELog.record(a,errs);
   let h='<div class="panel"><h2>'+(a.s>0?'نتيجة سورة '+esc(D.names[a.s-1])+'، الآية '+AR(a.a):'نتيجة '+preName(a))+'</h2>';
   if(!errs.length) h+='<div class="ok">لم أجد خطأ في هذه الآية. بارك الله فيك.</div>';
-  else h+='<div class="small">'+AR(errs.filter(e=>e.sev==='red').length)+' خطأ، و'+AR(errs.filter(e=>e.sev!=='red').length)+' موضع للمراجعة.</div>';
+  else h+='<div class="small ecnt" data-k="'+a.s+':'+a.a+'">'+cntLine(errs)+'</div>';
   if(a.s>0&&Riw.cur()!=='hafs') h+='<div class="small">الحكم على رواية '+esc(Riw.name())+'. تقدر تغيّرها من مربع «الرواية».</div>';
   errs.forEach((e,ei)=>{
     const x=describe(e); const word=wordAt(a,e.uth[0]);
@@ -930,6 +961,7 @@ function handleStep(r){
   if(tr&&r.mode==='track'&&tr.ai>=ayat.length&&TAY[tr.ai]){ const a=TAY[tr.ai], k=a.s+':'+a.a; if(!PRE[k]||PRE[k].state!=='l'){ if(!PRE[k]) { PRE[k]={state:'l'}; drawPre(); } } if(r.upto!=null) doneUpto[k]=r.upto||doneUpto[k]||0; }
   if(tr&&r.mode==='track'&&tr.ai>=0&&tr.ai<ayat.length){
     const a=ayat[tr.ai], k=a.s+':'+a.a;
+    PScore.track(pageOf(a));
     if(sel!==a){ sel=a; if(pageOf(a)!==page) go(pageOf(a)); $('lst').textContent='تابِع: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a)+'.'; }
     if(r.upto!=null) doneUpto[k]=r.upto||doneUpto[k]||0;
     Tas.watch(a,doneUpto[k]);
@@ -952,7 +984,7 @@ async function stopLive(){
   for(let i=0;i<100&&L.busy;i++) await new Promise(r=>setTimeout(r,100));
   try{ if(L.tr.mode==='track'){ L.busy=true; const r=await L.tr.step(true); handleStep(r);
       const a=TAY[L.tr.ai]; if(a){ const k=a.s+':'+a.a; if(L.tr.c>0&&doneUpto[k]){ delete doneUpto[k]; show(a,(L.tr.errs[k]||[]).slice(),null,true); } } } }catch(e){}
-  live=null; Tas.finish(); $('hintBtn').hidden=true; $('mic').textContent='ابدأ التسميع'; $('mic').classList.remove('on'); $('fab').textContent='ابدأ'; $('fab').classList.remove('on'); $('lvl').style.width='0'; $('lst').textContent='توقّف التسميع.'; render();
+  live=null; if(!hidden) PScore.finish(); Tas.finish(); $('hintBtn').hidden=true; $('mic').textContent='ابدأ التسميع'; $('mic').classList.remove('on'); $('fab').textContent='ابدأ'; $('fab').classList.remove('on'); $('lvl').style.width='0'; $('lst').textContent='توقّف التسميع.'; render();
 }
 function clearMarks(all){ lastErrs={}; doneUpto={}; if(all!==false) $('results').innerHTML=''; $('st').textContent=''; render(); }
 $('reset').onclick=()=>{ if(live) stopLive(); clearMarks(true); PRE={}; for(const k in BSTATE) delete BSTATE[k]; drawPre(); $('results').innerHTML=''; $('lst').textContent='تم مسح العلامات. اختر آية وابدأ من جديد.'; };
