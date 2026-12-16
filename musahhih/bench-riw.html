@@ -60,7 +60,7 @@ window.RES=[];
 async function run(){ $('go').disabled=true; const N=+$('n').value, rows=[];
   for(const [key,rec,name] of READERS){ const acc={name,key,words:0,n:0,hR:0,hY:0,rR:0,rY:0,ex:[]};
     for(const [s,a] of SET.slice(0,N)){ const ay=D.ayat.find(x=>x.s===s&&x.a===a); if(!ay) continue;
-      try{ $('st').textContent=name+' '+s+':'+a; const x=await getAudio(rec,ay); if(x.length>28*16000){ logl(name+' '+s+':'+a+' أطول من ٢٨ ثانية، تُرك'); continue; } const o=await infer(x); const eh=judge(ay,o,'hafs'), er=judge(ay,o,key); if(!eh||!er) continue;
+      try{ $('st').textContent=name+' '+s+':'+a; const x=await getAudio(rec,ay); if(x.length>28*16000){ logl(name+' '+s+':'+a+' أطول من ٢٨ ثانية، تُرك'); continue; } const o=await infer(x); const eh=judge(ay,o,'hafs'), er=judge(ay,o,key); { let pk=0,ss=0; for(const v of x){ pk=Math.max(pk,Math.abs(v)); ss+=v*v; } const dt=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab).text; logl(name+' '+s+':'+a+' '+(x.length/16000).toFixed(1)+'s pk '+pk.toFixed(2)+' rms '+Math.sqrt(ss/x.length).toFixed(3)+' | '+dt.slice(0,50)+' | exp '+ay.p.slice(0,50)); } if(!eh||!er) continue;
         const W=ay.u.split(' ').length; acc.words+=W; acc.n++;
         acc.hR+=eh.filter(e=>e.sev==='red').length; acc.hY+=eh.filter(e=>e.sev!=='red').length; acc.rR+=er.filter(e=>e.sev==='red').length; acc.rY+=er.filter(e=>e.sev!=='red').length;
         for(const e of er.filter(e=>e.sev==='red')) acc.ex.push(s+':'+a+' '+e.kind+' «'+ay.u.slice(e.uth[0],e.uth[1])+'» '+(e.expLen?e.expLen.join('/')+'←'+(e.timed??e.predLen):''));
