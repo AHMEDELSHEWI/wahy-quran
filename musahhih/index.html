@@ -444,11 +444,10 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
     abu_al_harith:['س',null,'س','الكسائي','ر',null,'ر'],duri_kisai:['ت',null,'ت','الكسائي','ر',null,'ر'],ibn_wardan:[null,'ب','خ','أبي جعفر',null,'أ','ث'],ibn_jammaz:[null,'ج','ذ','أبي جعفر',null,'أ','ث'],
     ruways:[null,'ط','غ','يعقوب',null,'ح','ظ'],rawh:[null,'ي','ش','يعقوب',null,'ح','ظ'],khalaf_al_ashir:[null,'ف',null,null,null,null,null]};
   function rmzCode(k){ const r=RZ[k]; return r?(r[0]||('الدرة: '+r[1])):''; }
-  function rmzLine(k){ const r=RZ[k]; if(!r) return ''; const q=x=>'«'+x+'»', parts=[];
-    if(r[0]) parts.push('في الشاطبية '+q(r[0])); if(r[1]) parts.push('في الدرة '+q(r[1])); if(r[2]) parts.push('في الطيبة '+q(r[2]));
-    let t='رمز الراوي: '+parts.join('، و')+'.';
-    if(k==='khalaf_al_ashir') t='رمز خلف العاشر: في الدرة «ف» (وراوياه إسحاق «ض» وإدريس «ق»). وفي الطيبة لا رمز له مفردًا، ويدخل في «كفى» (الكوفيون) و«شفا» (حمزة والكسائي وخلف).';
-    else { const ip=[]; if(r[4]) ip.push('في الشاطبية '+q(r[4])); if(r[5]) ip.push('في الدرة '+q(r[5])); if(r[6]) ip.push('في الطيبة '+q(r[6])); t+=' ورمز '+r[3]+': '+ip.join('، و')+'.'; }
+  function rmzLine(k){ const r=RZ[k]; if(!r) return '';
+    let t=SN[k]+': '+codes(r[0],r[1],r[2])+'.';
+    if(k==='khalaf_al_ashir') t='خلف العاشر: الدرة «ف»، وراوياه إسحاق «ض» وإدريس «ق». وفي الطيبة لا رمز له وحده، ويدخل في «كفى» (الكوفيون) و«شفا» (حمزة والكسائي وخلف).';
+    else t+=' وإمامه '+r[3]+': '+codes(r[4],r[5],r[6])+'.';
     return t; }
   let cur='hafs'; try{ cur=localStorage.getItem('mus.riw')||'hafs'; }catch(e){} if(!L.some(x=>x[0]===cur)) cur='hafs';
   const name=()=>(L.find(x=>x[0]===cur)||L[0])[1], ids=()=>(L.find(x=>x[0]===cur)||L[0])[2], HAFS=['hafs','asim'];
@@ -476,7 +475,8 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
     ['حمزة',['khalaf_an_hamza','khallad']],['الكسائي',['abu_al_harith','duri_kisai']],['أبو جعفر',['ibn_wardan','ibn_jammaz']],['يعقوب',['ruways','rawh']],['خلف العاشر',['khalaf_al_ashir']]];
   const SN={hafs:'حفص',shuba:'شعبة',qalun:'قالون',warsh:'ورش',bazzi:'البزي',qunbul:'قنبل',duri_abi_amr:'الدوري',susi:'السوسي',hisham:'هشام',ibn_dhakwan:'ابن ذكوان',
     khalaf_an_hamza:'خلف',khallad:'خلاد',abu_al_harith:'أبو الحارث',duri_kisai:'الدوري',ibn_wardan:'ابن وردان',ibn_jammaz:'ابن جماز',ruways:'رويس',rawh:'روح',khalaf_al_ashir:'خلف العاشر (إسحاق وإدريس)'};
-  function codes(a,b,c){ const p=[]; if(a) p.push('الشاطبية: '+a); if(b) p.push('الدرة: '+b); if(c) p.push('الطيبة: '+c); return p.join('، '); }
+  // one code when the books agree; the book names only when they differ
+  function codes(a,b,c){ const v=[a,b,c].filter(Boolean); if(v.length&&v.every(x=>x===v[0])) return 'رمزه «'+v[0]+'»'; const p=[]; if(a) p.push('الشاطبية «'+a+'»'); if(b) p.push('الدرة «'+b+'»'); if(c) p.push('الطيبة «'+c+'»'); return p.join('، '); }
   function imLabel(nm,k){ if(k==='khalaf_al_ashir') return 'الإمام خلف العاشر ('+codes(null,'ف',null)+'، وفي الطيبة يدخل في «كفى» و«شفا»)'; const r=RZ[k]; return 'الإمام '+nm+' ('+codes(r[4],r[5],r[6])+')'; }
   function rwLabel(k){ const r=RZ[k]; if(k==='khalaf_al_ashir') return SN[k]+' (الدرة: ض، ق)'; return SN[k]+' ('+codes(r[0],r[1],r[2])+')'; }
   function sel(){ return '<select id="riwSel" aria-label="الرواية">'+IM.map(([nm,ks])=>'<optgroup label="'+imLabel(nm,ks[0])+'">'+ks.map(k=>'<option value="'+k+'"'+(k===cur?' selected':'')+'>'+rwLabel(k)+'</option>').join('')+'</optgroup>').join('')+'</select>'; }
