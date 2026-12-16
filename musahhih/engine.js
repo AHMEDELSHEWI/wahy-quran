@@ -274,12 +274,24 @@
     const gStart = []; { let i = 0; for (const g of groups) { gStart.push(i); i += g.length; } gStart.push(i); }
     const onset = k => { for (let i = gStart[k]; i < gStart[k + 1]; i++) if (A.first[i] >= 0) return A.first[i]; return -1; };
     const dur = k => { const a = onset(k); let b = -1; for (let j = k + 1; j < groups.length && b < 0; j++) b = onset(j); if (b < 0) b = T; return a < 0 ? 0 : b - a; };
+    // where the reader stopped for breath inside the ayah: a word-final group followed by a long run of silence
+    // (the model outputs 'blank' there). At such a stop the last letter is read with sukun, tanween drops,
+    // the madd before it may be held 2 to 6, and the next word starts afresh (hamzat al-wasl is said).
+    const pause = new Set(), map = ay.m, LB = Math.log(0.9);
+    for (let k = 0; k < groups.length - 1; k++) {
+      const ua = map[gStart[k]], ub = map[gStart[k + 1]];
+      if (!(ub > ua) || ay.u.slice(ua, ub).indexOf(' ') < 0) continue;      // not the end of a word
+      const a = onset(k); let b = -1; for (let j = k + 1; j < groups.length && b < 0; j++) b = onset(j);
+      if (a < 0 || b < 0) continue;
+      let run = 0, best = 0; for (let t = a; t < b; t++) { if (lp[t * V] > LB) { if (++run > best) best = run; } else run = 0; }
+      if (best >= 15) pause.add(k);                                           // 15 frames = 0.3 s of silence
+    }
     // pace: frames per haraka, from natural madd groups (2 harakat) and short vowels in this ayah
     const per = [];
-    groups.forEach((g, k) => { if (k === groups.length - 1) return; const r = (ay.r[k] || []).find(x => x[0] === 1); if (r) per.push(dur(k) / 2); });
-    if (per.length < 2) groups.forEach((g, k) => { if (k < groups.length - 1 && 'َُِ'.includes(g[g.length - 1]) && g.length === 2) per.push(dur(k)); });
+    groups.forEach((g, k) => { if (k === groups.length - 1 || pause.has(k)) return; const r = (ay.r[k] || []).find(x => x[0] === 1); if (r) per.push(dur(k) / 2); });
+    if (per.length < 2) groups.forEach((g, k) => { if (k < groups.length - 1 && !pause.has(k) && 'َُِ'.includes(g[g.length - 1]) && g.length === 2) per.push(dur(k)); });
     per.sort((a, b) => a - b); const pace = per.length ? per[per.length >> 1] : 0;
-    return { A, groups, gStart, onset, dur, pace, ids };
+    return { A, groups, gStart, onset, dur, pace, ids, pause };
   }
   // groups whose length is judged by time: long madds and two-count ghunnahs
   const CAL = { m4: { scale: 0.6, red: 3.6, yellow: 4.5 }, m6: { scale: 0.52, red: 6.5, yellow: 8 }, gh: { scale: 0.42, red: 1.9, yellow: 2.5 } };
@@ -287,7 +299,7 @@
   function timedLengths(ay, tm, natural) {
     const out = []; if (!tm || !(tm.pace > 0)) return out;
     tm.groups.forEach((g, k) => {
-      const R = ay.r[k] || [], last = k === tm.groups.length - 1;
+      const R = ay.r[k] || [], last = k === tm.groups.length - 1 || !!(tm.pause && tm.pause.has(k));
       const m = R.find(x => TIMED_MADD.includes(x[0]) || (natural && x[0] === 1)), h = R.find(x => TIMED_GH.includes(x[0]) && x[1] === 2);
       if (!m && !h) return; if (tm.onset(k) < 0) return;
       const est = tm.dur(k) / tm.pace;
@@ -296,12 +308,43 @@
     });
     return out;
   }
+  // a stop inside the ayah (see timing): what is right when stopping is not an error
+  const isBase = c => /[\u0621-\u063A\u0641-\u064A\u0671]/.test(c);
+  function lastLetters(u, a, b, n) { let i = b; for (let c = 0; i > a && c < n; ) { i--; if (isBase(u[i])) c++; } return i; }
+  function firstLetters(u, a, b, n) { let i = a; for (let c = 0; i < b && c < n; i++) if (isBase(u[i])) c++; while (i < b && !isBase(u[i])) i++; return i; }
+  function stopZones(ay, tm) {
+    const Z = []; if (!tm || !tm.pause || !tm.pause.size) return Z;
+    const u = ay.u, map = ay.m;
+    for (const k of tm.pause) {
+      const p = map[tm.gStart[k]], ws = u.lastIndexOf(' ', p) + 1; let we = u.indexOf(' ', p); if (we < 0) we = u.length;
+      const ns = we + 1; let ne = u.indexOf(' ', ns); if (ne < 0) ne = u.length;
+      Z.push({ end: [lastLetters(u, ws, we, 2), we + 1], start: [ns, firstLetters(u, ns, ne, 2)] });
+    }
+    return Z;
+  }
+  function dropStopForms(ay, errs, tm) {
+    const Z = stopZones(ay, tm); if (!Z.length) return errs;
+    const hit = (e, r) => e.kind === 'insert' ? (e.uth[0] >= r[0] && e.uth[0] <= r[1]) : (e.uth[0] < r[1] && e.uth[1] > r[0]);
+    return errs.filter(e => {
+      if (!e.uth) return true;
+      for (const z of Z) {
+        if (hit(e, z.end)) {
+          if (e.kind === 'haraka') { if (e.gotH === 'سكون') return false; continue; }   // sukun at the stop (a different vowel is still wrong)
+          if (e.kind === 'letter' || e.kind === 'tajweed') { const x = (e.exp || '') + (e.got || ''); if (/[نںتهاى]/.test(x)) return false; continue; }  // tanween, ta marbuta
+          return false;                                                       // madd held at the stop, dropped tanween noon, idgham into the next word
+        }
+        if (hit(e, z.start) && ['insert', 'ghunnah', 'shadda', 'tajweed', 'haraka'].includes(e.kind)) return false;  // starting afresh: hamzat al-wasl, no idgham from before
+      }
+      return true;
+    });
+  }
   // keep an error only if the expected sound is really unlikely where it should be
   function verify(ay, errs, lp, T, V, vocab) {
     const tm = timing(ay, lp, T, V, vocab);
     if (!tm) return errs;
     const { A, groups, gStart, dur, pace } = tm, map = ay.m;
     const out = [];
+    errs = dropStopForms(ay, errs, tm);
     for (const e of errs) {
       if (e.kind === 'insert' && (e.uth[0] <= 0 || e.uth[0] >= ay.u.length - 1)) continue; // isti'adha, basmala or the next ayah
       if (e.kind === 'insert') { if (e.conf >= 0.7) out.push(e); else if (e.conf >= 0.45) out.push({ ...e, sev: 'yellow' }); continue; }
@@ -341,7 +384,7 @@
     }
     // the opening letters (الم، الر، حم…): the model often hears their long madd short; say "check", never "wrong"
     if (MUQ.has(ay.s) && (ay.a === 1 || (ay.s === 42 && ay.a === 2))) { const w1 = ay.u.indexOf(' ') < 0 ? ay.u.length : ay.u.indexOf(' ');
-      for (const e of out) if (e.kind === 'madd' && e.uth && e.uth[0] < w1) e.sev = 'yellow'; }
+      for (let i = out.length - 1; i >= 0; i--) { const e = out[i]; if (e.kind === 'madd' && e.uth && e.uth[0] < w1) { if (e.byTime) e.sev = 'yellow'; else out.splice(i, 1); } } }
     return out;
   }
   // the count a teacher such as al-Husary, al-Minshawi or Ayman Suwaid gives this sound, whatever his tempo
@@ -598,5 +641,5 @@
       return out;
     }
   }
-  root.Engine = { timing, timedLengths, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { timing, timedLengths, dropStopForms, stopZones, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
