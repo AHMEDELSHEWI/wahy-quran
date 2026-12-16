@@ -291,7 +291,9 @@
     groups.forEach((g, k) => { if (k === groups.length - 1 || pause.has(k)) return; const r = (ay.r[k] || []).find(x => x[0] === 1); if (r) per.push(dur(k) / 2); });
     if (per.length < 2) groups.forEach((g, k) => { if (k < groups.length - 1 && !pause.has(k) && 'َُِ'.includes(g[g.length - 1]) && g.length === 2) per.push(dur(k)); });
     per.sort((a, b) => a - b); const pace = per.length ? per[per.length >> 1] : 0;
-    return { A, groups, gStart, onset, dur, pace, ids, pause };
+    // the same length without the silence at its end (a short breath before the next word must not count as madd)
+    const durT = k => { const a = onset(k); if (a < 0) return 0; const e = a + dur(k); let z = e - 1; while (z > a && lp[z * V] > LB) z--; return z - a + 1; };
+    return { A, groups, gStart, onset, dur, durT, pace, ids, pause };
   }
   // groups whose length is judged by time: long madds and two-count ghunnahs
   const CAL = { m4: { scale: 0.6, red: 3.6, yellow: 4.5 }, m6: { scale: 0.52, red: 6.5, yellow: 8 }, gh: { scale: 0.42, red: 1.9, yellow: 2.5 } };
