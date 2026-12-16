@@ -6,7 +6,7 @@ window.Durus=(()=>{
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   function load(){ if(loading) return loading;
-    loading=Promise.all([fetch('data/suwaid.json?v=1').then(r=>r.json()),fetch('data/saber.json?v=1').then(r=>r.json())]).then(([a,b])=>{ SW=a.eps; SB=b.eps; }).catch(e=>{ loading=null; throw e; });
+    loading=Promise.all([fetch('data/suwaid.json?v=2').then(r=>r.json()),fetch('data/saber.json?v=1').then(r=>r.json())]).then(([a,b])=>{ SW=a.eps; SB=b.eps; }).catch(e=>{ loading=null; throw e; });
     return loading; }
   const ready=()=>!!(SW&&SB);
   // Suwaid: [id, fromPage, toPage, kind('',r2,intro)]
