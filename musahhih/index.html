@@ -445,9 +445,9 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
     ruways:[null,'ط','غ','يعقوب',null,'ح','ظ'],rawh:[null,'ي','ش','يعقوب',null,'ح','ظ'],khalaf_al_ashir:[null,'ف',null,null,null,null,null]};
   function rmzCode(k){ const r=RZ[k]; return r?(r[0]||('الدرة: '+r[1])):''; }
   function rmzLine(k){ const r=RZ[k]; if(!r) return '';
-    let t=SN[k]+': '+codes(r[0],r[1],r[2])+'.';
-    if(k==='khalaf_al_ashir') t='خلف العاشر: الدرة «ف»، وراوياه إسحاق «ض» وإدريس «ق». وفي الطيبة لا رمز له وحده، ويدخل في «كفى» (الكوفيون) و«شفا» (حمزة والكسائي وخلف).';
-    else t+=' وإمامه '+r[3]+': '+codes(r[4],r[5],r[6])+'.';
+    let t=SN[k]+' ('+codes(r[0],r[1],r[2])+')';
+    if(k==='khalaf_al_ashir') t='خلف العاشر (الدرة: ف)، وراوياه إسحاق (ض) وإدريس (ق). وفي الطيبة لا رمز له وحده، ويدخل في «كفى» (الكوفيون) و«شفا» (حمزة والكسائي وخلف).';
+    else t+='، وإمامه '+r[3]+' ('+codes(r[4],r[5],r[6])+').';
     return t; }
   let cur='hafs'; try{ cur=localStorage.getItem('mus.riw')||'hafs'; }catch(e){} if(!L.some(x=>x[0]===cur)) cur='hafs';
   const name=()=>(L.find(x=>x[0]===cur)||L[0])[1], ids=()=>(L.find(x=>x[0]===cur)||L[0])[2], HAFS=['hafs','asim'];
@@ -476,14 +476,12 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
   const SN={hafs:'حفص',shuba:'شعبة',qalun:'قالون',warsh:'ورش',bazzi:'البزي',qunbul:'قنبل',duri_abi_amr:'الدوري',susi:'السوسي',hisham:'هشام',ibn_dhakwan:'ابن ذكوان',
     khalaf_an_hamza:'خلف',khallad:'خلاد',abu_al_harith:'أبو الحارث',duri_kisai:'الدوري',ibn_wardan:'ابن وردان',ibn_jammaz:'ابن جماز',ruways:'رويس',rawh:'روح',khalaf_al_ashir:'خلف العاشر (إسحاق وإدريس)'};
   // one code when the books agree; the book names only when they differ
-  function codes(a,b,c){ const v=[a,b,c].filter(Boolean); if(v.length&&v.every(x=>x===v[0])) return 'رمزه «'+v[0]+'»'; const p=[]; if(a) p.push('الشاطبية «'+a+'»'); if(b) p.push('الدرة «'+b+'»'); if(c) p.push('الطيبة «'+c+'»'); return p.join('، '); }
-  function imLabel(nm,k){ if(k==='khalaf_al_ashir') return 'الإمام خلف العاشر ('+codes(null,'ف',null)+'، وفي الطيبة يدخل في «كفى» و«شفا»)'; const r=RZ[k]; return 'الإمام '+nm+' ('+codes(r[4],r[5],r[6])+')'; }
-  function rwLabel(k){ const r=RZ[k]; if(k==='khalaf_al_ashir') return SN[k]+' (الدرة: ض، ق)'; return SN[k]+' ('+codes(r[0],r[1],r[2])+')'; }
+  function codes(a,b,c){ const v=[a,b,c].filter(Boolean); if(v.length&&v.every(x=>x===v[0])) return v[0]; const p=[]; if(a) p.push('الشاطبية: '+a); if(b) p.push('الدرة: '+b); if(c) p.push('الطيبة: '+c); return p.join('، '); }
+  function imLabel(nm,k){ if(k==='khalaf_al_ashir') return 'الإمام خلف العاشر (الدرة: ف)'; const r=RZ[k]; return 'الإمام '+nm+' ('+codes(r[4],r[5],r[6])+')'; }
+  function rwLabel(k){ const r=RZ[k]; if(k==='khalaf_al_ashir') return 'خلف العاشر: إسحاق (ض) وإدريس (ق)'; return SN[k]+' ('+codes(r[0],r[1],r[2])+')'; }
   function sel(){ return '<select id="riwSel" aria-label="الرواية">'+IM.map(([nm,ks])=>'<optgroup label="'+imLabel(nm,ks[0])+'">'+ks.map(k=>'<option value="'+k+'"'+(k===cur?' selected':'')+'>'+rwLabel(k)+'</option>').join('')+'</optgroup>').join('')+'</select>'; }
   function showRmz(){ const el=$('riwRmz'); if(el) el.textContent=rmzLine(cur); const b=$('riwTop'); if(b) b.textContent='الرواية: '+name(); }
-  function imCodes(nm,k){ if(k==='khalaf_al_ashir') return codes(null,'ف',null)+'، وفي الطيبة يدخل في «كفى» و«شفا»'; const r=RZ[k]; return codes(r[4],r[5],r[6]); }
-  function rwCodes(k){ if(k==='khalaf_al_ashir') return 'الدرة: إسحاق «ض»، وإدريس «ق»'; const r=RZ[k]; return codes(r[0],r[1],r[2]); }
-  function list(){ return IM.map(([nm,ks])=>'<div class="im">الإمام '+nm+'<small>'+imCodes(nm,ks[0])+'</small></div>'+ks.map(k=>'<button class="rw'+(k===cur?' on':'')+'" data-riw="'+k+'">'+SN[k]+'<small>'+rwCodes(k)+'</small></button>').join('')).join(''); }
+  function list(){ return IM.map(([nm,ks])=>'<div class="im">'+imLabel(nm,ks[0])+(ks[0]==='khalaf_al_ashir'?'<small>وفي الطيبة يدخل في «كفى» و«شفا»</small>':'')+'</div>'+ks.map(k=>'<button class="rw'+(k===cur?' on':'')+'" data-riw="'+k+'">'+rwLabel(k)+'</button>').join('')).join(''); }
   function setRiw(k){ if(!SN[k]) return; cur=k; const x=$('riwSel'); if(x) x.value=cur; try{ localStorage.setItem('mus.riw',cur); }catch(e){} showRmz(); if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } msg(); }
   document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('#riwTop,#riwClose,[data-riw]'); if(!t) return; const d=$('riwD'); if(!d) return;
     if(t.id==='riwTop'){ $('riwList').innerHTML=list(); d.showModal(); const on=d.querySelector('.rw.on'); if(on) on.scrollIntoView({block:'center'}); }
