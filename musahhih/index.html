@@ -80,7 +80,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .dock{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 4px;background:linear-gradient(transparent,#fff 30%)}
 .dock .more{width:46px;height:46px;border-radius:50%;font-size:24px;line-height:1;padding:0;background:#fff;border:1px solid #cfe3d6;color:#1f5f35}
 .dock .hint{border-radius:24px}
-.dock .hideb{min-height:46px;border-radius:24px;padding:4px 14px;font-size:16px;font-weight:700;background:#fff;border:1px solid #cfe3d6;color:#1f5f35;white-space:nowrap}.dock .hideb[aria-pressed=true]{background:#1f5f35;color:#fff;border-color:#1f5f35}
+.dock{flex-wrap:wrap}.dock .hud{flex:1 0 100%;justify-content:center}.dock .hideb{min-height:46px;border-radius:24px;padding:4px 10px;font-size:15px;font-weight:700;background:#fff;border:1px solid #cfe3d6;color:#1f5f35;white-space:nowrap}.dock .hideb[aria-pressed=true]{background:#1f5f35;color:#fff;border-color:#1f5f35}
 .toolsD{max-width:420px}.toolsD .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}.toolsD .tgrid button{min-height:64px;font-size:17px;border-radius:14px;background:#f4faf6;border:1px solid #cfe3d6;color:#1f5f35;font-weight:700}.toolsD .tclose{display:block;margin:0 16px 16px auto;border-radius:10px}
 .hud[hidden],.qbar[hidden],.pnav[hidden]{display:none!important}
 .hud{display:flex;align-items:center;gap:10px;border:1px solid #cfe3d6;border-inline-start:6px solid #1f7a3b;background:#fff;border-radius:14px;padding:6px 14px;line-height:1.35;color:#24402f;box-shadow:0 2px 8px rgba(0,0,0,.08);text-align:start}
@@ -160,8 +160,8 @@ footer a{color:var(--green)}
 <div class="tabs" role="tablist"><button role="tab" data-t="s" aria-selected="true">السور</button><button role="tab" data-t="j" aria-selected="false">الأجزاء</button><button role="tab" data-t="p" aria-selected="false">رقم الصفحة</button></div></div>
 <div class="body" id="idxBody"></div></dialog>
 <details><summary>ألوان أحكام التجويد</summary><div class="legend2"><span class="t6">مدّ لازم ٦ حركات</span><span class="t45">مدّ واجب ٤ أو ٥</span><span class="t246">مدّ جائز ٢ أو ٤ أو ٦</span><span class="t2">مدّ طبيعي حركتان</span><span class="tg">غنّة</span><span class="tq">قلقلة</span><span class="tf">تفخيم</span><span class="ts">حرف لا يُنطق</span></div></details>
-<div class="tasw" id="tasw" hidden></div><div class="dock"><button class="hud" id="hud" hidden aria-label="نتيجة الصفحة"></button><button id="hintBtn" class="hint" hidden>ذكّرني</button><span style="flex:1"></span><button class="more" id="moreBtn" aria-label="أدوات الصفحة">⋯</button><button class="hideb" id="hideBtn" aria-pressed="false">🙈 إخفاء النص</button><button class="fab" id="fab" aria-label="ابدأ التسميع">🎙️</button></div>
-<dialog class="idx toolsD" id="toolsD" aria-label="أدوات الصفحة"><div class="tgrid"><button id="goErr">📋 أخطاء الصفحة</button><button id="logBtn">🔁 أخطائي للمراجعة</button><button id="durBtn">🎓 دروس الصفحة</button></div><button id="toolsClose" class="tclose">إغلاق</button></dialog>
+<div class="tasw" id="tasw" hidden></div><div class="dock"><button class="hud" id="hud" hidden aria-label="نتيجة الصفحة"></button><button id="hintBtn" class="hint" hidden>ذكّرني</button><span style="flex:1"></span><button class="more" id="moreBtn" aria-label="أدوات الصفحة">⋯</button><button class="hideb" id="logBtn" aria-label="أخطائي للمراجعة">🔁 أخطائي</button><button class="hideb" id="hideBtn" aria-pressed="false">🙈 إخفاء النص</button><button class="fab" id="fab" aria-label="ابدأ التسميع">🎙️</button></div>
+<dialog class="idx toolsD" id="toolsD" aria-label="أدوات الصفحة"><div class="tgrid"><button id="goErr">📋 أخطاء الصفحة</button><button id="durBtn">🎓 دروس الصفحة</button></div><button id="toolsClose" class="tclose">إغلاق</button></dialog>
 <div class="legend" style="margin-top:8px"><span class="e-red">خطأ</span><span class="e-yellow">راجِع شيخك (البرنامج غير متأكد)</span><span class="small">اضغط على أي آية لاختيارها</span></div>
 </section>
 <section>
@@ -367,7 +367,7 @@ const ELog=(()=>{ const KEY='mus.log', DAY=864e5, GAP=[1,2,4,7,15,30];
     for(const id in L){ if(!id.startsWith(pre)||hit.has(id)) continue; const o=L[id]; if(now<o.due-DAY*0.5) continue; o.ok++; o.box=Math.min(GAP.length-1,(o.box||0)+1); o.last=now; o.due=now+GAP[o.box]*DAY; if(o.box>=GAP.length-1&&o.ok>=3) o.done=1; }
     save(L); badge(); }
   const list=()=>Object.entries(load()).map(([id,o])=>({id,...o})).filter(o=>!o.done).sort((x,y)=>x.due-y.due);
-  function badge(){ const n=list().filter(o=>o.due<=Date.now()).length; const b=$('logBtn'); if(b) b.textContent='🔁 أخطائي للمراجعة'+(n?' ('+AR(n)+')':''); }
+  function badge(){ const n=list().filter(o=>o.due<=Date.now()).length; const b=$('logBtn'); if(b) b.textContent='🔁 أخطائي'+(n?' ('+AR(n)+')':''); }
   function when(t){ const d=Math.round((t-Date.now())/DAY); return d<=0?'اليوم':d===1?'غدًا':'بعد '+AR(d)+' أيام'; }
   function open(){ const L=list(), now=Date.now(); let h='';
     if(!L.length) h='<div class="ok">لا توجد أخطاء محفوظة بعد. كل خطأ أحمر يظهر لك أثناء التسميع سيُسجَّل هنا، ويعود إليك للمراجعة بعد يوم، ثم يومين، ثم ٤ أيام، ثم أسبوع، حتى يثبت.</div>';
