@@ -1,0 +1,5 @@
+interface:
+  display_name: "من فيديو لـ Skill"
+  short_description: "حوّل أي فيديو لـ Skill بالمصري تشتغل في Claude Code و Codex"
+  brand_color: "#00A86B"
+  default_prompt: "استخدم $video-to-skill وحوّل الفيديو ده لـ Skill: "
