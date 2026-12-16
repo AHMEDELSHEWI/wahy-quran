@@ -57,10 +57,14 @@ function judge(ay,o,key){ RiwX.setKey(key); const t=key==='hafs'?null:RiwX.trans
   const dec=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab); if(dec.text.length<3) return null;
   let e=Engine.verify(A,Engine.explain(A,dec.text,dec.probs),o.lp,o.T,o.V,D.vocab); e=RiwX.adjust(A,e); RiwX.setKey('hafs'); return e; }
 window.RES=[];
+// readers of Madani or Basri counting number some ayat differently: take the recording whose words match
+function sim(x,y){ x=x.slice(0,400); y=y.slice(0,400); const n=x.length,m=y.length; if(!n||!m) return 0; let pr=new Array(m+1); for(let j=0;j<=m;j++) pr[j]=j;
+  for(let i=1;i<=n;i++){ const cu=[i]; for(let j=1;j<=m;j++) cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(x[i-1]===y[j-1]?0:1)); pr=cu; } return 1-pr[m]/Math.max(n,m); }
 async function run(){ $('go').disabled=true; const N=+$('n').value, rows=[];
   for(const [key,rec,name] of READERS){ const acc={name,key,words:0,n:0,hR:0,hY:0,rR:0,rY:0,ex:[]};
     for(const [s,a] of SET.slice(0,N)){ const ay=D.ayat.find(x=>x.s===s&&x.a===a); if(!ay) continue;
-      try{ $('st').textContent=name+' '+s+':'+a; const x=await getAudio(rec,ay); if(x.length>28*16000){ logl(name+' '+s+':'+a+' أطول من ٢٨ ثانية، تُرك'); continue; } const o=await infer(x); const eh=judge(ay,o,'hafs'), er=judge(ay,o,key); { let pk=0,ss=0; for(const v of x){ pk=Math.max(pk,Math.abs(v)); ss+=v*v; } const dt=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab).text; logl(name+' '+s+':'+a+' '+(x.length/16000).toFixed(1)+'s pk '+pk.toFixed(2)+' rms '+Math.sqrt(ss/x.length).toFixed(3)+' | '+dt.slice(0,50)+' | exp '+ay.p.slice(0,50)); } if(!eh||!er) continue;
+      try{ $('st').textContent=name+' '+s+':'+a; let x=null,o=null,best=-1; for(const d of (key==='hafs'||key==='shuba'?[0]:[0,1,-1])){ const b2=D.ayat.find(q=>q.s===s&&q.a===a+d); if(!b2) continue; let x2; try{ x2=await getAudio(rec,b2); }catch(e){ continue; } if(x2.length>28*16000) continue; const o2=await infer(x2); const sc=sim(Engine.ctcGreedy(o2.lp,o2.T,o2.V,D.vocab).text,ay.p); if(sc>best){ best=sc; x=x2; o=o2; } if(sc>0.8) break; }
+        if(!x||best<0.6){ logl(name+' '+s+':'+a+' لم أجد صوت هذه الآية (أطول من ٢٨ ثانية أو عدّ آي مختلف)'); continue; } const eh=judge(ay,o,'hafs'), er=judge(ay,o,key); { let pk=0,ss=0; for(const v of x){ pk=Math.max(pk,Math.abs(v)); ss+=v*v; } const dt=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab).text; logl(name+' '+s+':'+a+' '+(x.length/16000).toFixed(1)+'s pk '+pk.toFixed(2)+' rms '+Math.sqrt(ss/x.length).toFixed(3)+' | '+dt.slice(0,50)+' | exp '+ay.p.slice(0,50)); } if(!eh||!er) continue;
         const W=ay.u.split(' ').length; acc.words+=W; acc.n++;
         acc.hR+=eh.filter(e=>e.sev==='red').length; acc.hY+=eh.filter(e=>e.sev!=='red').length; acc.rR+=er.filter(e=>e.sev==='red').length; acc.rY+=er.filter(e=>e.sev!=='red').length;
         for(const e of er.filter(e=>e.sev==='red')) acc.ex.push(s+':'+a+' '+e.kind+' «'+ay.u.slice(e.uth[0],e.uth[1])+'» '+(e.expLen?e.expLen.join('/')+'←'+(e.timed??e.predLen):''));

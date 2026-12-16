@@ -315,7 +315,17 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
   async function decode16(buf){ const ac=new (window.AudioContext||window.webkitAudioContext)(); const dec=await ac.decodeAudioData(buf); ac.close&&ac.close();
     const n=Math.ceil(dec.duration*16000), oc=new OfflineAudioContext(1,n,16000), s=oc.createBufferSource(); s.buffer=dec; s.connect(oc.destination); s.start();
     const x=(await oc.startRendering()).getChannelData(0).slice(0); let pk=0; for(const v of x) pk=Math.max(pk,Math.abs(v)); if(pk>0&&pk<0.5) for(let i=0;i<x.length;i++) x[i]/=pk*1.25; return x; }
-  async function sheikh(a,rec){ const k=rec+'/'+a.s+':'+a.a; if(CACHE.has(k)) return CACHE.get(k);
+  // readers of the Madani or Basri count number some ayat differently from the Kufi count of this mushaf:
+  // for them take the recording (this ayah number or the one before or after) whose words match this ayah
+  function sim(x,y){ x=x.slice(0,400); y=y.slice(0,400); const n=x.length,m=y.length; if(!n||!m) return 0; let pr=new Array(m+1); for(let j=0;j<=m;j++) pr[j]=j;
+    for(let i=1;i<=n;i++){ const cu=[i]; for(let j=1;j<=m;j++) cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(x[i-1]===y[j-1]?0:1)); pr=cu; } return 1-pr[m]/Math.max(n,m); }
+  async function sheikh(a,rec){ const k='m/'+rec+'/'+a.s+':'+a.a; if(CACHE.has(k)) return CACHE.get(k);
+    if(recRiwOf(rec)==='hafs'||recRiwOf(rec)==='shuba'||rec.includes('aldosary')||!(session||worker)) return sheikh0(a,rec);
+    let best=null, bs=-1;
+    for(const d of [0,1,-1]){ const b=idx[a.s+':'+(a.a+d)]; if(!b) continue; let v; try{ v=await sheikh0(b,rec); }catch(e){ continue; }
+      try{ const inp=Engine.prepareInput(v.x.length>30*16000?v.x.subarray(0,30*16000):v.x); const o=await runModel(inp.data,inp.T); const t=Engine.ctcGreedy(o.data||o.lp,o.dims?o.dims[1]:o.T,o.dims?o.dims[2]:o.V,D.vocab).text; const sc=sim(t,a.p); if(sc>bs){ bs=sc; best=v; } if(sc>0.8) break; }catch(e){ if(!best) best=v; break; } }
+    if(!best) throw new Error('الصوت غير متاح'); CACHE.set(k,best); return best; }
+  async function sheikh0(a,rec){ const k=rec+'/'+a.s+':'+a.a; if(CACHE.has(k)) return CACHE.get(k);
     if(rec.startsWith('mq:')){ const v=await mqAyah(a,rec.slice(3)); CACHE.set(k,v); return v; }
     const url='https://everyayah.com/data/'+rec+'/'+p3(a.s)+p3(a.a)+'.mp3', r=await fetch(url); if(!r.ok) throw new Error('الصوت غير متاح'); const b=await r.arrayBuffer(); const x=await decode16(b.slice(0));
     const v={url,x}; CACHE.set(k,v); return v; }
