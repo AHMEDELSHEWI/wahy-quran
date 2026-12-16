@@ -97,7 +97,10 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .vrow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin-bottom:8px}.vrow .views{margin-bottom:0}
 .vmic{border:0;border-radius:24px;background:#2e9e4a;color:#fff;font-weight:700;padding:8px 16px;font-size:15px;box-shadow:0 2px 8px rgba(46,158,74,.35)}.vmic.on{background:#c0392b}
 .riwRmz{flex:0 0 100%;font-size:14px;color:#3d5a47;line-height:1.6}
-.riwTop{border:1px solid #2e9e4a;border-radius:24px;background:#fff;color:#1f5f35;font-weight:700;font-size:15px;padding:6px 10px;max-width:100%}
+.riwTop{border:1px solid #2e9e4a;border-radius:24px;background:#fff;color:#1f5f35;font-weight:700;font-size:15px;padding:6px 14px;max-width:100%;cursor:pointer}
+.riwTop::after{content:" ▾"}
+.riwList{padding:4px 12px 16px}.riwList .im{margin:14px 0 6px;padding:8px 10px;background:#eef7f0;border-radius:10px;color:#1f5f35;font-size:21px;font-weight:800;line-height:1.5}.riwList .im small{display:block;font-size:14px;font-weight:600;color:#3d6b4c}
+.riwList .rw{display:block;width:100%;text-align:right;margin:4px 0;padding:9px 14px 9px 10px;border:1px solid #cfe3d5;border-radius:10px;background:#fff;font-size:16px;color:#222;cursor:pointer}.riwList .rw small{display:block;font-size:13px;color:#555;margin-top:2px}.riwList .rw.on{border-color:#2e9e4a;background:#f2fbf4;font-weight:700}.riwList .rw.on::before{content:"✓ ";color:#2e9e4a}
 .views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.vrow .views{flex:0 0 100%;flex-wrap:nowrap}.vrow .views button{flex:1 1 0;min-width:0;font-size:14px;padding:6px 4px;min-height:38px;border-radius:10px;white-space:nowrap}.nav-bottom{margin-top:10px;margin-bottom:4px}.views button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
 .imgwrap{text-align:center;background:#fff;touch-action:pan-y}.pic{position:relative;max-width:640px;margin:0 auto;user-select:none;-webkit-user-select:none}.pic img{width:100%;height:auto;display:block;-webkit-user-drag:none}
 .page.pg-img{padding:6px;background:#fff}
@@ -147,7 +150,7 @@ footer a{color:var(--green)}
 <main>
 <section>
 <div class="qbar" id="qbar" hidden></div>
-<div class="vrow"><div class="views" id="views"><button data-v="imgtaj">مصحف التجويد</button><button data-v="img1405">طبعة المصحف</button><button data-v="text">نص المصحف</button></div><button class="vmic" id="vmic" aria-label="ابدأ التسميع"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg> ابدأ التسميع</button><select class="riwTop" id="riwTop" aria-label="الرواية"></select><div class="riwRmz" id="riwRmz"></div></div>
+<div class="vrow"><div class="views" id="views"><button data-v="imgtaj">مصحف التجويد</button><button data-v="img1405">طبعة المصحف</button><button data-v="text">نص المصحف</button></div><button class="vmic" id="vmic" aria-label="ابدأ التسميع"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg> ابدأ التسميع</button><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button><div class="riwRmz" id="riwRmz"></div></div>
 <div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جارٍ تحميل نص المصحف…</div></div>
 <div class="pnav" hidden><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
 <div class="nav nav-bottom">
@@ -158,6 +161,7 @@ footer a{color:var(--green)}
 
 <dialog class="idx wd" id="wd" aria-label="الكلمة"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b id="wdT" style="font-size:20px;color:var(--green)"></b><button id="wdClose">إغلاق</button></div><div id="wdBody" style="padding:4px 14px 16px"></div></dialog>
 <dialog class="idx wd" id="durD" aria-label="دروس الصفحة"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b id="durT" style="font-size:20px;color:var(--green)">دروس الصفحة</b><button id="durClose">إغلاق</button></div><div id="durBody" style="padding:4px 14px 16px"></div></dialog><dialog class="idx wd" id="logD" aria-label="سجل أخطائي"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">سجلّ أخطائي للمراجعة</b><button id="logClose">إغلاق</button></div><div id="logBody" style="padding:4px 14px 16px"></div></dialog>
+<dialog class="idx wd" id="riwD" aria-label="اختر الرواية"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">اختر الرواية</b><button id="riwClose">إغلاق</button></div><div id="riwList" class="riwList"></div></dialog>
 <dialog class="idx" id="idx" aria-label="الفهرس"><div class="top"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">اذهب إلى…</b><button id="idxClose">إغلاق</button></div>
 <div class="tabs" role="tablist"><button role="tab" data-t="s" aria-selected="true">السور</button><button role="tab" data-t="j" aria-selected="false">الأجزاء</button><button role="tab" data-t="p" aria-selected="false">رقم الصفحة</button></div></div>
 <div class="body" id="idxBody"></div></dialog>
@@ -476,12 +480,19 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
   function imLabel(nm,k){ if(k==='khalaf_al_ashir') return 'الإمام خلف العاشر ('+codes(null,'ف',null)+'، وفي الطيبة يدخل في «كفى» و«شفا»)'; const r=RZ[k]; return 'الإمام '+nm+' ('+codes(r[4],r[5],r[6])+')'; }
   function rwLabel(k){ const r=RZ[k]; if(k==='khalaf_al_ashir') return SN[k]+' (الدرة: ض، ق)'; return SN[k]+' ('+codes(r[0],r[1],r[2])+')'; }
   function sel(){ return '<select id="riwSel" aria-label="الرواية">'+IM.map(([nm,ks])=>'<optgroup label="'+imLabel(nm,ks[0])+'">'+ks.map(k=>'<option value="'+k+'"'+(k===cur?' selected':'')+'>'+rwLabel(k)+'</option>').join('')+'</optgroup>').join('')+'</select>'; }
-  function showRmz(){ const el=$('riwRmz'); if(el) el.textContent=rmzLine(cur); }
-  document.addEventListener('change',e=>{ if(e.target&&(e.target.id==='riwSel'||e.target.id==='riwTop')){ cur=e.target.value; ['riwSel','riwTop'].forEach(i=>{ const x=$(i); if(x&&x!==e.target) x.value=cur; }); try{ localStorage.setItem('mus.riw',cur); }catch(x){} showRmz(); if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } msg(); } });
+  function showRmz(){ const el=$('riwRmz'); if(el) el.textContent=rmzLine(cur); const b=$('riwTop'); if(b) b.textContent='الرواية: '+name(); }
+  function imCodes(nm,k){ if(k==='khalaf_al_ashir') return codes(null,'ف',null)+'، وفي الطيبة يدخل في «كفى» و«شفا»'; const r=RZ[k]; return codes(r[4],r[5],r[6]); }
+  function rwCodes(k){ if(k==='khalaf_al_ashir') return 'الدرة: إسحاق «ض»، وإدريس «ق»'; const r=RZ[k]; return codes(r[0],r[1],r[2]); }
+  function list(){ return IM.map(([nm,ks])=>'<div class="im">الإمام '+nm+'<small>'+imCodes(nm,ks[0])+'</small></div>'+ks.map(k=>'<button class="rw'+(k===cur?' on':'')+'" data-riw="'+k+'">'+SN[k]+'<small>'+rwCodes(k)+'</small></button>').join('')).join(''); }
+  function setRiw(k){ if(!SN[k]) return; cur=k; const x=$('riwSel'); if(x) x.value=cur; try{ localStorage.setItem('mus.riw',cur); }catch(e){} showRmz(); if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } msg(); }
+  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('#riwTop,#riwClose,[data-riw]'); if(!t) return; const d=$('riwD'); if(!d) return;
+    if(t.id==='riwTop'){ $('riwList').innerHTML=list(); d.showModal(); const on=d.querySelector('.rw.on'); if(on) on.scrollIntoView({block:'center'}); }
+    else if(t.id==='riwClose') d.close(); else { setRiw(t.dataset.riw); d.close(); } });
+  document.addEventListener('change',e=>{ if(e.target&&(e.target.id==='riwSel'||e.target.id==='riwTop')){ setRiw(e.target.value); } });
   function msg(){ const el=$('riwState'); if(!el) return; el.textContent=cur==='hafs'?'التصحيح على رواية حفص عن عاصم.':!QIR?'اخترت رواية '+name()+'. اختر ملف القراءات (في الأعلى ضمن «محرّك السماع») لأعرف مواضع الخلاف.':'رواية '+name()+': المواضع التي تختلف فيها عن حفص لن تُعلَّم خطأً أحمر، وستظهر لك قراءتها تحت كل آية. البرنامج ما زال يسمع بأذن حفص، فراجع شيخك في هذه المواضع.'; }
   return {sel,adjust,note,msg,name,spans,showRmz,cur:()=>cur};
 })();
-(()=>{ const t=$('riwTop'); if(!t) return; const d=document.createElement('div'); d.innerHTML=Riw.sel(); t.innerHTML=d.firstChild.innerHTML; t.value=Riw.cur(); Riw.showRmz(); })();
+Riw.showRmz();
 // ---------- tap a word: its mistake, its look-alike ayat, a memorising tip ----------
 let mutReady=false;
 function mutWords(a){ const d=disp(a); return (Array.isArray(d)?d.join(''):d).split(' '); }
