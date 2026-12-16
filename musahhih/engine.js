@@ -99,9 +99,12 @@
     return ops.reverse();
   }
   // rule kinds: madd | leen | ghunnah | full (idgham kamel / tashdeed) | match | desc
-  const KIND = { 1: 'madd', 2: 'madd', 3: 'madd', 4: 'madd', 5: 'madd', 6: 'leen', 7: 'madd', 13: 'match', 14: 'ghunnah', 15: 'ghunnah', 16: 'ghunnah', 17: 'match', 18: 'ghunnah', 19: 'ghunnah', 20: 'ghunnah', 21: 'ghunnah', 22: 'full', 25: 'full', 28: 'match', 29: 'match' };
+  const KIND = { 1: 'madd', 2: 'madd', 3: 'madd', 4: 'madd', 5: 'madd', 6: 'leen', 7: 'madd', 41: 'madd', 13: 'match', 14: 'ghunnah', 15: 'ghunnah', 16: 'ghunnah', 17: 'match', 18: 'ghunnah', 19: 'ghunnah', 20: 'ghunnah', 21: 'ghunnah', 22: 'full', 25: 'full', 28: 'match', 29: 'match' };
   // allowed madd counts for Hafs from al-Shatibiyya (golden first)
-  const ALLOWED = { 1: [2], 2: [6], 3: [2], 4: [4, 5], 5: [4, 5, 6], 6: [2, 4, 6], 7: [2, 4, 6] };
+  const ALLOWED = { 1: [2], 2: [6], 3: [2], 4: [4, 5], 5: [4, 5, 6], 6: [2, 4, 6], 7: [2, 4, 6], 41: [2] };
+  // the chosen riwaya's lengths (riwaya.js): {4: munfasil, 5: muttasil, 41: Warsh's badal}
+  let OVR = {}; function setMadd(o) { OVR = o || {}; }
+  const allowedOf = (t, gl) => OVR[t] || ALLOWED[t] || [gl];
   const NOON_M = 'ں', MEEM_M = '۾';
   function countRule(kind, ref, pred) {
     if (kind === 'madd') return pred.length;
@@ -141,7 +144,7 @@
           if (k === 'match') { errs.push({ uth, kind: 'tajweed', exp: r, got: p, rules: [[t, gl]], conf }); continue; }
           const v = countRule(k, r, p);
           if (k === 'madd' || k === 'leen') {
-            const al2 = ALLOWED[t] || [gl];
+            const al2 = allowedOf(t, gl);
             const atStop = (t === 6 || t === 7) && v >= al2[0] && v <= al2[al2.length - 1];   // a stop's madd may take any length from 2 to 6
             if (!al2.includes(v) && !atStop) { const d = Math.min(...al2.map(a => Math.abs(a - v))); errs.push({ uth, kind: 'madd', exp: r, got: p, rules: [[t, gl]], expLen: al2, predLen: v, sev: d >= 2 ? 'red' : 'yellow', conf }); }
           } else if (v !== gl) {
@@ -287,7 +290,7 @@
       if (!(ub > ua) || ay.u.slice(ua, ub).indexOf(' ') < 0) continue;      // not the end of a word
       let w = 0; for (let i = 0; i < ua; i++) if (ay.u[i] === ' ') w++;
       const marked = marks.includes(w);
-      if (!marked && (ay.r[k] || []).some(x => x[0] >= 1 && x[0] <= 7)) continue;
+      if (!marked && (ay.r[k] || []).some(x => (x[0] >= 1 && x[0] <= 7) || x[0] === 41)) continue;
       const a = onset(k); let b = -1; for (let j = k + 1; j < groups.length && b < 0; j++) b = onset(j);
       if (a < 0 || b < 0) continue;
       let run = 0, best = 0; for (let t = a; t < b; t++) { if (lp[t * V] > LB) { if (++run > best) best = run; } else run = 0; }
@@ -304,7 +307,7 @@
   }
   // groups whose length is judged by time: long madds and two-count ghunnahs
   const CAL = { m4: { scale: 0.6, red: 3.6, yellow: 4.5 }, m6: { scale: 0.52, red: 6.5, yellow: 8 }, gh: { scale: 0.42, red: 1.9, yellow: 2.5 } };
-  const TIMED_MADD = [2, 3, 4, 5], TIMED_GH = [14, 15, 16, 18, 19, 20, 21];
+  const TIMED_MADD = [2, 3, 4, 5, 41], TIMED_GH = [14, 15, 16, 18, 19, 20, 21];
   function timedLengths(ay, tm, natural) {
     const out = []; if (!tm || !(tm.pace > 0)) return out;
     tm.groups.forEach((g, k) => {
@@ -312,7 +315,7 @@
       const m = R.find(x => TIMED_MADD.includes(x[0]) || (natural && x[0] === 1)), h = R.find(x => TIMED_GH.includes(x[0]) && x[1] === 2);
       if (!m && !h) return; if (tm.onset(k) < 0) return;
       const est = tm.dur(k) / tm.pace;
-      if (m) out.push({ k, kind: 'madd', rule: m, allowed: ALLOWED[m[0]] || [m[1]], est, last });
+      if (m) out.push({ k, kind: 'madd', rule: m, allowed: allowedOf(m[0], m[1]), est, last });
       else out.push({ k, kind: 'ghunnah', rule: h, allowed: [2], est, last });
     });
     return out;
@@ -650,5 +653,5 @@
       return out;
     }
   }
-  root.Engine = { timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
