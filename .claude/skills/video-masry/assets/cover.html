@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>غلاف الفيديو</title>
+<!--
+  قالب الغلاف (1280x720). pack.py بيملاه وبيصوّره بالمتصفح.
+  ما تعدّلش الملف ده لكل فيديو: الألوان والنص والصورة بتيجي من cover في pack.json.
+  افتحه بـ ?check=1 عشان تشوف الغلاف بتلات مقاسات جنب العنوان.
+-->
+<style>
+/*__FONT__*/
+:root { --bg: #101218; --fg: #ffffff; --accent: #ffd400; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: #000; }
+
+.cover { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden;
+         background: var(--bg); color: var(--fg); direction: rtl;
+         font-family: 'MasryCover', 'Cairo', 'Noto Kufi Arabic', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif; font-weight: 900; }
+.cover .img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-size: cover; background-position: center; }
+.cover .scrim { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+                background: radial-gradient(900px 620px at 82% 18%, rgba(255, 255, 255, .10), rgba(255, 255, 255, 0) 62%); }
+.cover.has-img.side-right .scrim { background: linear-gradient(to left, var(--bg) 0%, var(--bg) 34%, rgba(0, 0, 0, 0) 74%); }
+.cover.has-img.side-left .scrim { background: linear-gradient(to right, var(--bg) 0%, var(--bg) 34%, rgba(0, 0, 0, 0) 74%); }
+.cover.has-img.side-center .scrim { background: var(--bg); opacity: .66; }
+.cover .bar { position: absolute; top: 0; bottom: 0; width: 24px; background: var(--accent); }
+.cover.side-right .bar, .cover.side-center .bar { right: 0; }
+.cover.side-left .bar { left: 0; }
+
+/* The bottom band stays clear: YouTube draws the video length over one of the two bottom corners. */
+.cover .box { position: absolute; top: 36px; bottom: 150px; display: flex; flex-direction: column; justify-content: center; }
+.cover.side-center .box { left: 78px; right: 78px; text-align: center; }
+.cover.side-right .box { right: 78px; width: 690px; text-align: right; }
+.cover.side-left .box { left: 78px; width: 690px; text-align: left; }
+
+.cover .main { line-height: 1.2; font-size: 120px; white-space: pre-line; text-wrap: balance; overflow-wrap: normal;
+               text-shadow: 0 6px 0 rgba(0, 0, 0, .38), 0 0 46px rgba(0, 0, 0, .55); }
+.cover .main .hl { color: var(--accent); }
+.cover .sub { margin-top: 14px; font-size: 46px; line-height: 1.35; opacity: .94;
+              text-shadow: 0 3px 0 rgba(0, 0, 0, .35), 0 0 24px rgba(0, 0, 0, .5); }
+.cover .sub:empty { display: none; }
+.cover .badge { position: absolute; top: 40px; min-width: 150px; height: 104px; padding: 0 34px; border-radius: 52px;
+                display: none; align-items: center; justify-content: center; white-space: nowrap;
+                background: var(--accent); color: var(--bg); font-size: 62px; line-height: 1; direction: rtl;
+                box-shadow: 0 10px 0 rgba(0, 0, 0, .32); }
+.cover.has-badge .badge { display: flex; }
+.cover.side-right .badge { left: 48px; }
+.cover.side-left .badge { right: 48px; }
+/* centred text: the badge sits in the clear band under it, between the two corners */
+.cover.side-center .badge { top: auto; bottom: 30px; left: 50%; transform: translateX(-50%); }
+
+/* ---- ?check=1 : الغلاف بتلات مقاسات جنب العنوان ---- */
+#check { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: #ffffff; color: #0f0f0f; direction: rtl;
+         font-family: 'Segoe UI', Roboto, 'Noto Sans Arabic', 'Geeza Pro', Tahoma, Arial, sans-serif; font-weight: 400; }
+#check[hidden] { display: none; }
+#check .legend { position: absolute; top: 16px; right: 40px; left: 40px; font-size: 19px; color: #444; }
+#check .legend b { color: #0f0f0f; font-weight: 700; }
+#check .card { position: absolute; }
+#check .frame { position: relative; overflow: hidden; border-radius: 12px; background: #000; direction: ltr; }
+#check .frame .cover { transform-origin: 0 0; }
+#check .pill { position: absolute; bottom: 4.5%; padding: 0 5px; border-radius: 4px; background: rgba(0, 0, 0, .78); color: #fff;
+               font: 600 12px/18px Roboto, Arial, sans-serif; direction: ltr; }
+#check .pill.l { left: 2.5%; }
+#check .pill.r { right: 2.5%; }
+#check .title { font-weight: 600; color: #0f0f0f; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+#check .size { color: #606060; font-size: 15px; margin-top: 4px; }
+#check .c0 { top: 62px; right: 40px; width: 640px; }
+#check .c0 .title { font-size: 24px; line-height: 34px; margin-top: 12px; }
+#check .c1 { top: 62px; left: 60px; width: 320px; }
+#check .c1 .title { font-size: 17px; line-height: 25px; margin-top: 10px; }
+#check .c2 { top: 400px; left: 60px; width: 480px; display: flex; flex-direction: row-reverse; gap: 12px; align-items: flex-start; }
+#check .c2 .meta { flex: 1; min-width: 0; }
+#check .c2 .title { font-size: 15px; line-height: 22px; }
+#check .verdict { position: absolute; left: 60px; top: 540px; width: 480px; font-size: 17px; line-height: 27px; color: #444; }
+</style>
+</head>
+<body>
+<div class="cover" id="cover">
+  <div class="img"></div>
+  <div class="scrim"></div>
+  <div class="bar"></div>
+  <div class="box"><div class="main"></div><div class="sub"></div></div>
+  <div class="badge"></div>
+</div>
+<div id="check" hidden></div>
+<script>
+const DATA = /*__DATA__*/{};
+(function () {
+  'use strict';
+  var CHECK = /[?&]check\b/.test(location.search);
+  var hex = function (v, d) { return /^#[0-9a-fA-F]{3,8}$/.test(v || '') ? v : d; };
+  var rootStyle = document.documentElement.style;
+  rootStyle.setProperty('--bg', hex(DATA.bg, '#101218'));
+  rootStyle.setProperty('--fg', hex(DATA.fg, '#ffffff'));
+  rootStyle.setProperty('--accent', hex(DATA.accent, '#ffd400'));
+
+  var cover = document.getElementById('cover');
+  var box = cover.querySelector('.box');
+  var main = cover.querySelector('.main');
+  var sub = cover.querySelector('.sub');
+  var badge = cover.querySelector('.badge');
+  var side = ['right', 'left', 'center'].indexOf(DATA.side) >= 0 ? DATA.side : (DATA.image ? 'right' : 'center');
+  cover.classList.add('side-' + side);
+  if (DATA.image) {
+    cover.classList.add('has-img');
+    cover.querySelector('.img').style.backgroundImage = 'url("' + DATA.image + '")';
+  }
+  if (DATA.badge) { cover.classList.add('has-badge'); badge.textContent = DATA.badge; }
+  sub.textContent = DATA.sub || '';
+
+  // Main text: keep the writer's line breaks, colour the highlighted words.
+  function segments(line, marks) {
+    var segs = [[line, false]];
+    marks.slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (h) {
+      if (!h) { return; }
+      var next = [];
+      segs.forEach(function (s) {
+        if (s[1]) { next.push(s); return; }
+        var parts = s[0].split(h);
+        parts.forEach(function (p, i) {
+          if (p) { next.push([p, false]); }
+          if (i < parts.length - 1) { next.push([h, true]); }
+        });
+      });
+      segs = next;
+    });
+    return segs;
+  }
+  var lines = String(DATA.text || '').split('\n');
+  lines.forEach(function (line, i) {
+    segments(line.trim(), DATA.highlight || []).forEach(function (s) {
+      var span = document.createElement('span');
+      if (s[1]) { span.className = 'hl'; }
+      span.textContent = s[0];
+      main.appendChild(span);
+    });
+    if (i < lines.length - 1) { main.appendChild(document.createTextNode('\n')); }
+  });
+
+  // Biggest type that still fits the box: big letters are what survives a phone screen.
+  function fits(px) {
+    main.style.fontSize = px + 'px';
+    var room = box.clientHeight - (sub.offsetHeight ? sub.offsetHeight + 14 : 0);
+    return main.scrollHeight <= room + 1 && main.scrollWidth <= box.clientWidth + 1;
+  }
+  function fit() {
+    var lo = 34, hi = 330, mid;
+    if (!fits(lo)) { cover.setAttribute('data-font-px', '0'); return; }   // does not fit even at the smallest size
+    while (hi - lo > 1) { mid = (lo + hi) >> 1; if (fits(mid)) { lo = mid; } else { hi = mid; } }
+    main.style.fontSize = lo + 'px';
+    cover.setAttribute('data-font-px', String(lo));
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text != null) { e.textContent = text; }
+    return e;
+  }
+  function buildCheck() {
+    var page = document.getElementById('check');
+    page.textContent = '';
+    var legend = el('div', 'legend');
+    legend.appendChild(el('b', '', 'اختبار الموبايل: '));
+    legend.appendChild(document.createTextNode('لو نص الغلاف مش مقري في أصغر مقاس، قلّل الكلام. الركنين اللي تحت متسابين لمدة الفيديو.'));
+    page.appendChild(legend);
+    var px = parseInt(cover.getAttribute('data-font-px') || '0', 10);
+    [[640, 'كبير'], [320, 'موبايل'], [160, 'أصغر مقاس']].forEach(function (item, i) {
+      var w = item[0], h = w * 9 / 16;
+      var card = el('div', 'card c' + i);
+      var frame = el('div', 'frame');
+      frame.style.width = w + 'px';
+      frame.style.height = h + 'px';
+      frame.style.flex = '0 0 ' + w + 'px';
+      var clone = cover.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.style.display = '';
+      clone.style.transform = 'scale(' + (w / 1280) + ')';
+      frame.appendChild(clone);
+      frame.appendChild(el('span', 'pill l', '10:04'));
+      frame.appendChild(el('span', 'pill r', '10:04'));
+      card.appendChild(frame);
+      var meta = el('div', 'meta');
+      meta.appendChild(el('div', 'title', DATA.title || ''));
+      meta.appendChild(el('div', 'size', item[1] + ' · ' + w + '×' + h + (px ? ' · الخط هنا ' + Math.round(px * w / 1280) + 'px' : '')));
+      card.appendChild(meta);
+      page.appendChild(card);
+    });
+    page.appendChild(el('div', 'verdict', 'بص على أصغر واحد من غير ما تقرّب: قريت نص الغلاف من أول نظرة؟ والغلاف والعنوان بيكمّلوا بعض ولا بيقولوا نفس الكلام؟'));
+    cover.style.display = 'none';
+    page.hidden = false;
+  }
+  function run() { cover.style.display = ''; fit(); if (CHECK) { buildCheck(); } }
+  run();
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(run); }
+})();
+</script>
+</body>
+</html>

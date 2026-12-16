@@ -1,0 +1,5 @@
+interface:
+  display_name: "باقة يوتيوب بالمصري"
+  short_description: "عنوان ووصف وفصول وغلاف لأي فيديو، بالمصري"
+  brand_color: "#FFD400"
+  default_prompt: "استخدم $video-masry وجهّز باقة النشر للترانسكريبت اللي في الفولدر ده."
