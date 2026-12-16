@@ -258,7 +258,7 @@ function evidence(e){
   return '<div class="bayt"><b>الدليل:</b> '+esc(v[0])+'<br><a href="'+v[2]+'">'+esc(v[1])+' · المكتبة الشاملة</a></div>';
 }
 // ---------- offline: the program and the pages are kept on the phone ----------
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }
 async function offlineAll(kind){ const btn=$(kind==='taj'?'offTaj':'offPlain'); if(!('caches' in window)){ $('offState').textContent='المتصفح ده مش بيسمح بالحفظ.'; return; }
   btn.disabled=true; const c=await caches.open('pages-v1'); let done=0, fail=0; const src=p=>kind==='taj'?IMGSET.imgtaj.src(p):IMGSET.img1405.src(p);
   const all=[...Array(604)].map((_,i)=>i+1), next=async()=>{ while(all.length){ const p=all.shift(), url=new URL(src(p),document.baseURI).href;

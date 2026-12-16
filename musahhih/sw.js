@@ -1,9 +1,9 @@
 /* مُصحِّح التلاوة — keeps the program on the phone so it opens and corrects without internet. */
-const SHELL = 'shell-v8', PAGES = 'pages-v1', MEDIA = 'media-v1';
+const SHELL = 'shell-v9', PAGES = 'pages-v1', MEDIA = 'media-v1';
 const CORE = ['./', 'index.html', 'engine.js?v=15', 'mutashabih.js?v=1', 'wordrules.js?v=2', 'tafsir.js?v=1', 'infer-worker.js',
   'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const isPage = u => /\/(musahhih\/pages|assets\/mushaf_pages)\/\d+\.(png|jpg)$/.test(u.pathname);
 async function cacheFirst(req, name) {
   const c = await caches.open(name), hit = await c.match(req); if (hit) return hit;
@@ -11,7 +11,7 @@ async function cacheFirst(req, name) {
 }
 async function networkFirst(req, name) {
   const c = await caches.open(name);
-  try { const r = await fetch(req); if (r.ok) c.put(req, r.clone()); return r; }
+  try { const r = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }); if (r.ok) c.put(req, r.clone()); return r; }
   catch (e) { const hit = await c.match(req) || await c.match(req, { ignoreSearch: true }); if (hit) return hit; throw e; }
 }
 self.addEventListener('fetch', e => {
