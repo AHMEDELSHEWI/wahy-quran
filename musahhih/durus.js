@@ -25,18 +25,18 @@ window.Durus=(()=>{
   // قسم صغير داخل لوحة الكلمة: درس الصفحة + حلقة الشيخ صابر لهذه الآية
   function wordHTML(a,page){ if(!ready()) return '';
     const sw=swPage(page).slice(0,2), sb=sbAyah(a.s,a.a).slice(0,2); if(!sw.length&&!sb.length) return '';
-    let h='<h4 style="margin:14px 0 4px">🎓 دروس الشيوخ في هذا الموضع</h4><div class="err ada" style="border-color:#2e7d32">';
+    let h='<h4 style="margin:14px 0 4px">'+(window.ICO?ICO.book:'')+' دروس الشيوخ في هذا الموضع</h4><div class="err ada" style="border-color:#2e7d32">';
     if(sw.length) h+='<div><span class="t">د. أيمن سويد — درس هذه الصفحة</span></div><div class="adal">'+sw.map(e=>swBtn(e,'durw')).join('')+'</div>';
     if(sb.length) h+='<div style="margin-top:6px"><span class="t">الشيخ صابر عبد الحكم يصحّح تلاوة المتصلين في هذه الآية</span></div><div class="adal">'+sb.map(e=>sbBtn(e,'durw')).join('')+'</div>';
     return h+'<div id="durw"></div></div>'; }
   // نافذة «دروس الصفحة»
   function pageHTML(page,list){ let h='';
     const sw=swPage(page);
-    h+='<div class="err ada" style="border-color:#2e7d32"><div><span class="t">🎓 درس الشيخ د. أيمن سويد لهذه الصفحة</span><span class="tag">برنامج تصحيح التلاوة</span></div>';
+    h+='<div class="err ada" style="border-color:#2e7d32"><div><span class="t">'+(window.ICO?ICO.book:'')+' درس الشيخ د. أيمن سويد لهذه الصفحة</span><span class="tag">برنامج تصحيح التلاوة</span></div>';
     h+=sw.length?'<div class="adal">'+sw.map(e=>swBtn(e,'durp')).join('')+'</div>':'<div class="small">لا توجد حلقة لهذه الصفحة في القائمة (الصفحات ٤٦٤–٤٧٦ و٥٠٩ غير موجودة فيها).</div>';
     h+='<div id="durp"></div></div>';
     const sb=sbAyat(list);
-    h+='<div class="err ada" style="border-color:#1565c0"><div><span class="t">📻 الشيخ صابر عبد الحكم يصحّح للمتصلين</span><span class="tag">من سورة الحج والمفصّل</span></div>';
+    h+='<div class="err ada" style="border-color:#1565c0"><div><span class="t">'+(window.ICO?ICO.radio:'')+' الشيخ صابر عبد الحكم يصحّح للمتصلين</span><span class="tag">من سورة الحج والمفصّل</span></div>';
     h+=sb.length?'<div class="adal">'+sb.map(e=>sbBtn(e,'durs')).join('')+'</div>':'<div class="small">حلقات الشيخ صابر المنشورة تبدأ من سورة محمد إلى آخر المصحف، إضافةً إلى سورة الحج والفاتحة. لا توجد بعدُ حلقة لهذه الصفحة.</div>';
     h+='<div id="durs"></div></div>';
     const it=swIntro(); if(it.length) h+='<details style="margin-top:8px"><summary>مقدمات دورة الشيخ أيمن سويد</summary><div class="adal">'+it.map((e,i)=>'<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="duri">▶ '+['مقدمة الدورة','كيف وصلنا القرآن','فوائد ونصائح'][i]+'</button>').join('')+'</div><div id="duri"></div></details>';
