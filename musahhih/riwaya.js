@@ -26,7 +26,8 @@ window.RiwX = (() => {
   const strip = w => w.replace(/[^\u0621-\u063A\u0641-\u064A\u0671]/g, '').replace(/ٱ/g, 'ا');
   const HAMZ = /[ءأإؤئ]/;
   // words where the sakin hamza stays (al-Susi; Abu Ja'far keeps it in أنبئهم ونبئهم)
-  const KEEP_SUSI = ['نبئ', 'قرأ', 'يشأ', 'نشأ', 'تسؤ', 'هيئ', 'رجئ', 'تؤوي', 'رئيا', 'مؤصد', 'تأتيكم'], KEEP_AJ = ['نبئهم'];
+  // al-Shamil (mushaf pages 278, 286, 473): al-Susi changes the hamza in «قرأت» and «تأتيكم», so only the amr «اقرأ» is kept
+  const KEEP_SUSI = ['نبئ', 'اقرأ', 'يشأ', 'نشأ', 'تسؤ', 'هيئ', 'رجئ', 'تؤوي', 'رئيا', 'مؤصد'], KEEP_AJ = ['نبئهم'];
   const AWA = ['أوى', 'مأو', 'تؤوي', 'ؤوي', 'رئيا', 'تؤو']; // Warsh keeps the hamza in الإيواء and رئيا
 
   const MUQ = new Set([2,3,7,10,11,12,13,14,15,19,20,26,27,28,29,30,31,32,36,38,40,41,42,43,44,45,46,50,68]);
@@ -88,7 +89,7 @@ window.RiwX = (() => {
     if (pr.kabir) { const B = c => /[\u0621-\u063A\u0641-\u064A]/.test(c);
       for (let k = 0; k + 1 < W.length; k++) { const [a0, a1] = W[k], [b0, b1] = W[k + 1]; let i = a1 - 1; while (i > a0 && !B(u[i])) i--; let j = b0; while (j < b1 && !B(u[j])) j++;
         if (u[b0] === 'ٱ' || !B(u[i]) || !B(u[j])) continue; const x = u[i], y = u[j];
-        if (x === y || KABIR.some(q => q[0] === x && q[1].includes(y))) spots.push({ a: Math.max(a0, i - 1), b: Math.min(b1, j + 2), mode: 'soft', why: 'kabir' }); } }
+        if (x === y || KABIR.some(q => q[0] === x && q[1].includes(y))) spots.push({ a: Math.max(a0, i - 1), b: Math.min(b1, j + 2), mode: 'soft', why: x === 'م' && y === 'ب' ? 'ikhfaMB' : 'kabir' }); } }
     const p = out.map(g => g.t).join(''), m = [].concat(...out.map(g => g.m)), r = out.map(g => g.r);
     return { p, m, r, spots };
   }
@@ -103,7 +104,7 @@ window.RiwX = (() => {
     Engine.setMadd(curKey === 'hafs' ? null : { 4: pr.m4, 5: pr.m5, [BADAL]: pr.badal ? [2, 4, 6] : [2] });
     return n;
   }
-  const WHY = { kabir: 'الإدغام الكبير', silah: 'صلة ميم الجمع', ibdal: 'إبدال الهمزة الساكنة حرف مد', naql: 'نقل حركة الهمزة إلى الساكن قبلها', tashil: 'تسهيل الهمزة أو إسقاطها', ghunnah: 'الإدغام بلا غنة في الواو والياء', imala: 'الإمالة أو التقليل', raLam: 'ترقيق الراء أو تغليظ اللام' };
+  const WHY = { kabir: 'الإدغام الكبير', ikhfaMB: 'إخفاء الميم المتحركة عند الباء بعد إسكانها (الشاطبية ١٥٢)', silah: 'صلة ميم الجمع', ibdal: 'إبدال الهمزة الساكنة حرف مد', naql: 'نقل حركة الهمزة إلى الساكن قبلها', tashil: 'تسهيل الهمزة أو إسقاطها', ghunnah: 'الإدغام بلا غنة في الواو والياء', imala: 'الإمالة أو التقليل', raLam: 'ترقيق الراء أو تغليظ اللام' };
   // what this reader's rules change in the list of errors
   // full = the whole ayah (from ay.judgedFrom on) was judged: a word this rawi reads unlike Hafs, heard with no difference
   // from Hafs's reading, was most likely read as Hafs reads it. Measured on correct recitations (bench-live.html, riwset=farsh):

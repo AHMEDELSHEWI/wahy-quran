@@ -18,12 +18,12 @@
     ['adwa-al-bayan','أضواء البيان','ar',0],
     ['tafsir-ibn-uthaymeen','تفسير ابن عثيمين','ar',0],
     ['ar-tafsir-al-wasit','التفسير الوسيط','ar',0],
-    ['en-tafisr-ibn-kathir','Ibn Kathir (English)','en',1],
-    ['en-tafsir-al-mukhtasar','Al-Mukhtasar (English)','en',1],
-    ['en-tafsir-maarif-ul-quran','Maarif-ul-Quran (English)','en',1],
-    ['en-al-jalalayn','Al-Jalalayn (English)','en',0],
-    ['en-tafsir-ibn-abbas','Tanwir al-Miqbas, Ibn Abbas (English)','en',0],
-    ['en-asbab-al-nuzul-by-al-wahidi','Asbab al-Nuzul, al-Wahidi (English)','en',0],
+    ['en-tafisr-ibn-kathir','تفسير ابن كثير (مترجمًا إلى الإنجليزية)','en',1],
+    ['en-tafsir-al-mukhtasar','المختصر في التفسير (مترجمًا إلى الإنجليزية)','en',1],
+    ['en-tafsir-maarif-ul-quran','معارف القرآن (بالإنجليزية)','en',1],
+    ['en-al-jalalayn','تفسير الجلالين (مترجمًا إلى الإنجليزية)','en',0],
+    ['en-tafsir-ibn-abbas','تنوير المقباس المنسوب إلى ابن عباس (مترجمًا إلى الإنجليزية)','en',0],
+    ['en-asbab-al-nuzul-by-al-wahidi','أسباب النزول للواحدي (مترجمًا إلى الإنجليزية)','en',0],
   ];
   const NAME={}; for(const t of LIST) NAME[t[0]]=t;
   const cache=new Map();
@@ -49,7 +49,7 @@
   }
 
   function html(){
-    const chip=t=>'<button class="tf'+(t[0]===cur?' on':'')+'" data-tf="'+t[0]+'"'+(t[2]==='en'?' dir="ltr"':'')+'>'+esc(t[1])+'</button>';
+    const chip=t=>'<button class="tf'+(t[0]===cur?' on':'')+'" data-tf="'+t[0]+'"'+'>'+esc(t[1])+'</button>';
     return '<h3 id="tafsirH">التفسير</h3>'
       +'<div class="tfl">'+LIST.filter(t=>t[3]&&t[2]==='ar').map(chip).join('')+'</div>'
       +'<div class="tfl">'+LIST.filter(t=>t[3]&&t[2]==='en').map(chip).join('')+'</div>'
@@ -73,7 +73,7 @@
     const long=r.t.length>1400;
     box.innerHTML='<div class="tfh"><b>'+esc(t[1])+'</b></div>'+note
       +'<div class="tftext'+(long?' cut':'')+'">'+paras+'</div>'
-      +(long?'<button class="tfall">'+(t[2]==='en'?'Read all':'أكمل القراءة')+'</button>':'')
+      +(long?'<button class="tfall">'+'أكمل القراءة'+'</button>':'')
       +'<div class="small" dir="rtl">المصدر: مجموعة التفاسير المفتوحة tafsir_api، ويُقرأ النص من الإنترنت عند فتحه.</div>';
   }
 

@@ -18,11 +18,19 @@
   function forWord(a,wi,rulesDict,V,RULE_V,chunk){
     const out=[], seenB=new Set(), words=a.u.split(' '), w=words[wi]||'', bare=strip(w);
     const add=(name,vk,bk)=>{ const b=bk&&BAB[bk]; const key=name+'|'+(bk||''); if(seenB.has(key)) return; seenB.add(key); out.push({name, verse:vk&&V[vk]?V[vk]:null, bab:b||null}); };
-    for(const id of wordRules(a,wi,chunk)){ const nm=rulesDict[id]&&rulesDict[id][0]; if(!nm) continue; if(!RULE_V[id]&&!RB[id]) continue; add(nm, RULE_V[id], RB[id]); }
+    const prvW=(words[wi-1]||'').replace(/[\u0670\u06D6-\u06ED]/g,''), prvN=wi>0&&/(\u0646\u0652?|[\u064B-\u064D\u08F0-\u08F2][\u0627\u0649]?)$/.test(prvW)&&!/\u0646\u0651/.test(prvW.slice(-2)), lr=/^[\u0644\u0631]/.test(bare);
+    for(const id of wordRules(a,wi,chunk)){ const nm=rulesDict[id]&&rulesDict[id][0]; if(!nm) continue;
+      let vk=RULE_V[id]; if(+id===22&&prvN&&lr) vk='idghamNoG';   // nun or tanween merged into lam or ra: al-Tuhfa's idgham without ghunnah
+      if(!vk&&!RB[id]) continue; add(nm, vk, RB[id]); }
     if(/ر/.test(bare)) add('الراء: التفخيم والترقيق',null,'ra');
     if(/(^|[وفبل])?(ٱ|ا)?لل?ه(م)?$/.test(bare.replace(/[ٱأإآ]/g,'ا'))&&/لله|الله/.test(bare.replace(/[ٱأإآ]/g,'ا'))) add('لام لفظ الجلالة',null,'lam');
-    if(/[ءأإؤئ]/.test(w)) add('الهمزة وأحكامها عند القراء',null,'hamz');
-    if(/[هُ]ۥ$|هِۦ$|هُۥٓ$|هِۦٓ$/.test(w)) add('هاء الكناية',null,'ha');
+    // which hamza chapter fits this word: two hamzas in the word, a sakin hamza, or a hamza that starts the word
+    const hz=(w.match(/[ءأإؤئٔ]/g)||[]).length;
+    if(hz>=2) add('الهمزتان من كلمة',null,'hamzatain');
+    else if(/[ءأإؤئ][ْۡ]/.test(w)) add('الهمز المفرد الساكن',null,'hamz');
+    else if(/^[وفبلك]?[أإ]/.test(w)&&wi>0) add('الهمزة أول الكلمة: النقل والسكت عند من يقرأ بهما',null,'naql');
+    else if(hz) add('الهمزة وأحكامها عند القراء',null,'hamz');
+    if(/ه[ُِ][ۥۦ]ٓ?$/.test(w)) add('هاء الكناية',null,'ha');
     if(/(هُم|كُم|تُم|هِم|هُمَا)$/.test(w.replace(/[ْۡ۟]/g,''))) add('ميم الجمع',null,'mim');
     if(wi===words.length-1) add('الوقف على آخر الكلمة',null,'waqf');
     return out;
