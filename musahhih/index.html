@@ -866,7 +866,7 @@ function render(){
     if(ln[0]==='B'){ h+='<div class="ln bs t"'+st+'><span class="w">'+esc(disp(ayat[0]).join(''))+'</span></div>'; return; }
     h+='<div class="ln t'+(page<3?' c':'')+'"'+st+'>';
     for(const [su,an,f,t] of ln){ const a=idx[su+':'+an], k=su+':'+an, ws=cache[k]||(cache[k]=ayaWords(a)), sc=sel===a?' sel':'';
-      for(let j=f;j<t;j++) h+='<span class="aya w'+sc+'" data-k="'+k+'">'+ws[j]+'</span>';
+      for(let j=f;j<t;j++) h+='<span class="aya w'+sc+'" data-k="'+k+'" data-wi="'+j+'">'+ws[j]+'</span>';
       if(t===ws.length) h+='<span class="aya num'+sc+'" data-k="'+k+'">'+AR(an)+'</span>'; }
     h+='</div>';
   });
@@ -1181,7 +1181,7 @@ $('views').addEventListener('click',ev=>{ const b=ev.target.closest('button'); i
 $('psw').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return;
   if(b.dataset.pr){ PRINT=b.dataset.pr; try{ localStorage.setItem('mus.print',PRINT); }catch(e){} setView(PRINT); }
   else if(b.dataset.tf){ TFRAME=!TFRAME; try{ localStorage.setItem('mus.tframe',TFRAME?'1':'0'); }catch(e){} render(); } });
-$('page').addEventListener('click',ev=>{ if($('page').dataset.swiped) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&a.s>0&&o.w>=0&&!o.k.startsWith('B:')){ sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); return; } } } if(!s) return; sel=idx[s.dataset.k]; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); });
+$('page').addEventListener('click',ev=>{ if($('page').dataset.swiped) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&a.s>0&&o.w>=0&&!o.k.startsWith('B:')){ sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); return; } } } if(!s) return; sel=idx[s.dataset.k]; if(!sel) return; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); if(s.dataset.wi!=null&&sel.s>0) openWord(s.dataset.k,+s.dataset.wi); }); // a word of the typeset page opens the same word panel as the printed pages
 $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2').onclick=()=>go(page-1);
 // swipe like a real mushaf: drag to the right for the next page, to the left for the previous one
 (()=>{ let x0=null,y0=0,t0=0; const P=$('page');
