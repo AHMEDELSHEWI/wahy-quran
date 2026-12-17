@@ -95,6 +95,8 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .e-ins{box-shadow:inset 0 -3px 0 var(--red)}
 .e-done{color:#0b5a40}
 .err.okd{opacity:.75;border-color:#2e9e4a}.okb{font-size:14px}
+.views .dsel{flex:1 1 0;min-width:0;font-size:14px;padding:6px 2px;min-height:38px;border-radius:10px;border:1px solid var(--line,#ccc);background:#fff;color:inherit;font-family:inherit;text-align:center}
+#dmD{position:fixed;inset:0;z-index:60;background:#fff;display:none;flex-direction:column}#dmD.on{display:flex}#dmD .dh{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #ddd;background:#fbfaf6}#dmD .dh b{flex:1;font-size:15px}#dmD iframe{flex:1;border:0;width:100%}#dmD .go{font:inherit;font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28;text-decoration:none}#dmD .dn{font-size:12px;color:#555;padding:4px 10px}
 .vrow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin-bottom:8px}.vrow .views{margin-bottom:0}
 .vmic{border:0;border-radius:24px;background:#2e9e4a;color:#fff;font-weight:700;padding:8px 16px;font-size:15px;box-shadow:0 2px 8px rgba(46,158,74,.35)}.vmic.on{background:#c0392b}
 .riwRmz{flex:0 0 100%;font-size:14px;color:#3d5a47;line-height:1.6}
@@ -151,7 +153,7 @@ footer a{color:var(--green)}
 <main>
 <section>
 <div class="qbar" id="qbar" hidden></div>
-<div class="vrow"><div class="views" id="views"><button data-v="imgtaj">مصحف التجويد</button><button data-v="img1405">طبعة المصحف</button><button data-v="text">نص المصحف</button></div><button class="vmic" id="vmic" aria-label="ابدأ التسميع"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg> ابدأ التسميع</button><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button><div class="riwRmz" id="riwRmz"></div></div>
+<div class="vrow"><div class="views" id="views"><button data-v="imgtaj">مصحف التجويد</button><button data-v="img1405">طبعة المصحف</button><select id="damra" class="dsel" aria-label="مصاحف الشيخ توفيق ضمرة"><option value="">مصاحف ضمرة</option></select><button data-v="text">نص المصحف</button></div><button class="vmic" id="vmic" aria-label="ابدأ التسميع"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg> ابدأ التسميع</button><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button><div class="riwRmz" id="riwRmz"></div></div>
 <div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جارٍ تحميل نص المصحف…</div></div>
 <div class="pnav" hidden><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
 <div class="nav nav-bottom">
@@ -838,6 +840,34 @@ function go(p,how){ const n=Math.max(1,Math.min(604,p|0)); if(how==null&&n!==pag
 $('wdClose').onclick=()=>$('wd').close();
 $('wd').addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b){ $('wd').close(); go(+b.dataset.go); } });
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-mut]'); if(b){ e.stopPropagation(); openWord(b.dataset.mut,-1); } },true);
+
+// ---------- Sheikh Tawfiq Damra's qiraat mushafs: linked from the Internet Archive, not copied ----------
+const DAMRA=[
+ ['bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334','ورش عن نافع من طريق الأزرق'],
+ ['bbbbbbbbbbbbbbbbbbbbb191016_1334','ورش عن نافع من طريق الأصبهاني'],
+ ['bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333','قالون لأصحاب الصلة، وبالهامش ابن كثير وأبو جعفر'],
+ ['vvvvvvvvvvvvvvvvvvvvvvv91016_1332','حفص، وبالهامش قالون'],
+ ['20191016_20191016_1330','البزي، وبالهامش قنبل'],
+ ['zzzzzzzzzzzzzzzzzzzzz16_20191016_1331','الدوري، وبالهامش ما خالفه فيه السوسي'],
+ ['xxxxxxxxxxxxxxxxxxxx_1331','حفص، وبالهامش السوسي'],
+ ['20191016_20191bbbbbbbbbbbbbbbbbbbbbb','هشام، وبالهامش ما خالفه فيه ابن ذكوان'],
+ ['vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv016_1332','حفص، وبالهامش قراءة ابن عامر'],
+ ['201910xxxxxxxxxxxxxxxxxxxxxx016_1332','حفص، وبالهامش شعبة'],
+ ['20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz','الليث، وبالهامش ما خالفه فيه الدوري عن الكسائي'],
+ ['20vvvvvvvvvvvvvvvvvvvvvvvvv_1333','حفص، وبالهامش قراءة أبي جعفر'],
+ ['20191016_vvvvvvvvvvvvvvvvvvvvvvvvvvvv','حفص، وبالهامش رواية يعقوب'],
+ ['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','روح، وبالهامش ما خالف فيه رويس'],
+ ['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','حفص، وبالهامش قراءة خلف العاشر']];
+(function(){ const sel=$('damra'); if(!sel) return;
+  DAMRA.forEach(([id,n])=>{ const o=document.createElement('option'); o.value=id; o.textContent=n; sel.appendChild(o); });
+  const d=document.createElement('div'); d.id='dmD'; d.setAttribute('role','dialog');
+  d.innerHTML='<div class="dh"><button class="go" id="dmX">✕ إغلاق</button><b id="dmT"></b><a class="go" id="dmO" target="_blank" rel="noopener">افتحه كاملًا</a></div><div class="dn">من مصاحف القراءات بإشراف الشيخ توفيق ضمرة، كما رُفعت على أرشيف الإنترنت. تُعرض من مكانها الأصلي، فتحتاج إلى اتصال.</div><iframe id="dmF" title="المصحف" allowfullscreen></iframe>';
+  document.body.appendChild(d);
+  const close=()=>{ d.classList.remove('on'); $('dmF').src='about:blank'; sel.value=''; };
+  $('dmX').onclick=close;
+  sel.onchange=()=>{ const id=sel.value; if(!id) return; const it=DAMRA.find(x=>x[0]===id);
+    $('dmT').textContent='رواية '+it[1]; $('dmO').href='https://archive.org/details/'+id; $('dmF').src='https://archive.org/embed/'+id; d.classList.add('on'); };
+})();
 $('views').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(b) setView(b.dataset.v); });
 $('page').addEventListener('click',ev=>{ if($('page').dataset.swiped) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&a.s>0&&o.w>=0&&!o.k.startsWith('B:')){ sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); return; } } } if(!s) return; sel=idx[s.dataset.k]; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); });
 $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2').onclick=()=>go(page-1);
