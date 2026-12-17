@@ -84,7 +84,7 @@ function make(CFG){
         // just inside it is coloured too (the inner corner) or where it stops
         const follow=(x0,inw,y,step)=>{ let x=x0,last=y,gap=0;
           while(y>1&&y<H-2&&gap<=6){ let hit=-1; for(let d=0;d<=2&&hit<0;d++){ if(col[y*W+x+d]>0.5) hit=x+d; else if(col[y*W+x-d]>0.5) hit=x-d; }
-            if(hit>=0&&col[y*W+hit+inw*5]<0.5){ x=hit; last=y; gap=0; } else gap++; y+=step; } return last; };
+            if(hit>=0&&col[y*W+hit+inw*5]>=0.5) break; if(hit>=0){ x=hit; last=y; gap=0; } else gap++; y+=step; } return last; };
         const yb=Math.max(follow(a,1,Math.floor(H*0.6),1),follow(b,-1,Math.floor(H*0.6),1)), yt=Math.min(follow(a,1,Math.floor(H*0.4),-1),follow(b,-1,Math.floor(H*0.4),-1));
         if(yb>B[1]&&yb-B[1]<W*0.08){ B[1]=yb; B[0]=yb+BW; } if(yt<T[1]&&T[1]-yt<W*0.08){ T[1]=yt; T[0]=yt-BW; } } }
     const top=T[1], bot=B[1], lft=Lf[1], rgt=Rt[1];
