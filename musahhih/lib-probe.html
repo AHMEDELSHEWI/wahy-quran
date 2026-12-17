@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lib probe</title><style>body{font:13px sans-serif;margin:6px;background:#fff;direction:ltr}.w{display:inline-block;width:var(--pw,19%);margin:2px;vertical-align:top;border:1px solid #ccc}.w img{width:100%;display:block}.t{font-size:12px;font-weight:bold;background:#ff0}pre{white-space:pre-wrap;font-size:12px}</style>
+<pre id="log"></pre><div id="out"></div>
+<script>
+// developer probe for the library viewer: picture counts and page offsets of the mushafs on the Internet Archive
+const IDS=['20260824_20260824_1513','mushaf_madinah_tercetak','quran_with_toc','bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334','bbbbbbbbbbbbbbbbbbbbb191016_1334','bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333','vvvvvvvvvvvvvvvvvvvvvvv91016_1332','20191016_20191016_1330','zzzzzzzzzzzzzzzzzzzzz16_20191016_1331','xxxxxxxxxxxxxxxxxxxx_1331','20191016_20191bbbbbbbbbbbbbbbbbbbbbb','vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv016_1332','201910xxxxxxxxxxxxxxxxxxxxxx016_1332','mashaf-khalf-an-hamzat-min-alshshatibia-hd','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz','20vvvvvvvvvvvvvvvvvvvvvvvvv_1333','20191016_vvvvvvvvvvvvvvvvvvvvvvvvvvvv','20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','20210506_20210506_1355','sa71mir_gmail_201603','20251001_20251001_0658','quran-al-hifz-al-muyassar','musshaf_kuweit','sa71mir_gmail_20160331_2034'];
+const log=m=>document.getElementById('log').textContent+=m+'\n';
+const q=new URLSearchParams(location.search);
+const src=(id,stem,n,w)=>'https://iiif.archive.org/image/iiif/2/'+encodeURIComponent(id+'/'+stem+'_jp2.zip/'+stem+'_jp2/'+stem+'_'+String(n).padStart(4,'0')+'.jp2')+'/full/'+(w||300)+',/0/default.jpg';
+async function meta(id){ const d=await (await fetch('https://archive.org/metadata/'+id)).json(); return d; }
+(async()=>{
+  if(q.get('list')){ const out=[]; for(const id of (q.get('ids')||IDS.join(',')).split(',')){ try{ const d=await meta(id); const fs=d.files||[];
+      const pdf=fs.filter(f=>/\.pdf$/i.test(f.name)&&f.source==='original'); const jp=fs.filter(f=>/_jp2\.zip$/.test(f.name));
+      const scan=fs.find(f=>/_scandata\.xml$/.test(f.name));
+      out.push({id,imagecount:d.metadata.imagecount,ppi:d.metadata.ppi,pdf:pdf.map(f=>[f.name,f.size]),jp2:jp.map(f=>[f.name,f.size]),scandata:!!scan, page_numbers:fs.filter(f=>/_page_numbers\.json$/.test(f.name)).map(f=>f.name)});
+    }catch(e){ out.push({id,err:String(e)}); } }
+    log(JSON.stringify(out,null,1)); document.title='done'; return; }
+  const id=q.get('m'); let stem=q.get('f'); if(!stem){ const d=await meta(id); const j=(d.files||[]).find(f=>/_jp2\.zip$/.test(f.name)); stem=j.name.replace(/_jp2\.zip$/,''); log('stem '+stem+' imagecount '+d.metadata.imagecount); }
+  if(q.get('pw')) document.body.style.setProperty('--pw',q.get('pw'));
+  let ns=[]; const r=q.get('r'); if(r){ const [a,b]=r.split('-').map(Number); for(let i=a;i<=b;i++) ns.push(i); } else ns=(q.get('n')||'0,1,2,3').split(',').map(Number);
+  for(const n of ns){ const w=document.createElement('div'); w.className='w'; const t=document.createElement('div'); t.className='t'; t.textContent='#'+n; const im=new Image(); im.onerror=()=>{ t.textContent='#'+n+' ERR'; }; im.src=src(id,stem,n,q.get('w')||300); w.append(t,im); document.getElementById('out').appendChild(w); }
+})();
+</script></html>
