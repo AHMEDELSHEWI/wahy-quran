@@ -200,6 +200,10 @@ function make(CFG){
     x.putImageData(new ImageData(TPL.rgba,TPL.S,TPL.S),0,0); x.beginPath(); x.arc(TPL.rcx+0.5,TPL.rcy+0.5,TPL.rin*1.08,0,Math.PI*2); x.fillStyle='#fff'; x.fill(); return c.toDataURL('image/png'); }catch(e){ return null; } }
   return {src,analyze,OFF,ornament};
 }
-window.Scan1405=make({F:'مصحف المدينة القديم',item:'20260824_20260824_1513',off:1}); // picture number = page + 1 (the cover comes first)
+// his own printed 1405 copy (his scans, Dec 17 2026, kept private): green and gold diamond border on cream paper, ayah numbers in
+// rounded hexagons with a light green fill, brown arabesque surah headers. The public scan of that very print is
+// «02. مصحف المدينة الإصدار القديم - 1405_1985» in item mushaf_madinah_tercetak (picture = page + 2, 759 px wide).
+window.Scan1405=make({F:'02. مصحف المدينة الإصدار القديم - 1405_1985',item:'mushaf_madinah_tercetak',off:2,colour:1,w:'full'});
+window.Scan1405Old=make({F:'مصحف المدينة القديم',item:'20260824_20260824_1513',off:1}); // the copy shown until Dec 17 (picture = page + 1)
 window.ScanGreen=make({F:'مصحف المدينة الطبعة الخضراء',item:'20230112_20230112_0812',off:2,colour:1,w:'full'});
 })();
