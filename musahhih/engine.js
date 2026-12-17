@@ -342,13 +342,17 @@
   function lastLetters(u, a, b, n) { let i = b; for (let c = 0; i > a && c < n; ) { i--; if (isBase(u[i])) c++; } return i; }
   function firstLetters(u, a, b, n) { let i = a; for (let c = 0; i < b && c < n; i++) if (isBase(u[i])) c++; while (i < b && !isBase(u[i])) i++; return i; }
   function stopZones(ay, tm) {
-    const Z = []; if (!tm || !tm.pause || !tm.pause.size) return Z;
-    const u = ay.u, map = ay.m;
-    for (const k of tm.pause) {
-      const p = map[tm.gStart[k]], ws = u.lastIndexOf(' ', p) + 1; let we = u.indexOf(' ', p); if (we < 0) we = u.length;
+    const Z = [], u = ay.u, map = ay.m, seen = new Set();
+    const zone = (p, soft) => {
+      const ws = u.lastIndexOf(' ', p) + 1; let we = u.indexOf(' ', p); if (we < 0) we = u.length; if (seen.has(we)) return; seen.add(we);
       const ns = we + 1; let ne = u.indexOf(' ', ns); if (ne < 0) ne = u.length;
-      Z.push({ end: [lastLetters(u, ws, we, 2), we + 1], start: [ns, firstLetters(u, ns, ne, 2)] });
-    }
+      Z.push({ end: [lastLetters(u, ws, we, 2), we + 1], start: [ns, firstLetters(u, ns, ne, 2)], soft, wasl: u[ns] === 'ٱ', fath: /[ًࣰ]/.test(u.slice(ws, we)) });
+    };
+    if (tm && tm.pause) for (const k of tm.pause) zone(map[tm.gStart[k]], false);
+    // where the mushaf has a stop sign, stopping is right even when the breath was too short to be seen in the sound:
+    // there only the plain forms of a stop are let pass (sukun on the last letter, tanween said as alif or dropped)
+    const marks = STOPS[ay.s + ':' + ay.a] || []; if (marks.length) { let w = 0, st = 0;
+      for (let i = 0; i <= u.length; i++) if (i === u.length || u[i] === ' ') { if (marks.includes(w) && i < u.length) zone(i - 1, true); w++; st = i + 1; } }
     return Z;
   }
   function dropStopForms(ay, errs, tm) {
@@ -359,10 +363,12 @@
       for (const z of Z) {
         if (hit(e, z.end)) {
           if (e.kind === 'haraka') { if (e.gotH === 'سكون') return false; continue; }   // sukun at the stop (a different vowel is still wrong)
+          if (z.soft) { if (e.kind === 'insert' && z.fath && /^ا+$/.test(e.got || '')) return false;
+            if ((e.kind === 'letter' || e.kind === 'tajweed' || e.kind === 'delete') && /^[نںتهاىً-ࣰْ-ࣲ]*[نںتهاى][ً-ࣰْ-ࣲ]*$/.test((e.exp || '') + (e.got || ''))) return false; continue; }
           if (e.kind === 'letter' || e.kind === 'tajweed') { const x = (e.exp || '') + (e.got || ''); if (/[نںتهاى]/.test(x)) return false; continue; }  // tanween, ta marbuta
           return false;                                                       // madd held at the stop, dropped tanween noon, idgham into the next word
         }
-        if (hit(e, z.start) && ['insert', 'ghunnah', 'shadda', 'tajweed', 'haraka'].includes(e.kind)) return false;  // starting afresh: hamzat al-wasl, no idgham from before
+        if (hit(e, z.start) && (z.soft ? z.wasl && ['insert', 'haraka'].includes(e.kind) : ['insert', 'ghunnah', 'shadda', 'tajweed', 'haraka'].includes(e.kind))) return false;  // starting afresh: hamzat al-wasl, no idgham from before
       }
       return true;
     });
@@ -407,6 +413,8 @@
     for (const e of errs) {
       if (e.kind === 'insert' && (e.uth[0] <= 0 || e.uth[0] >= ay.u.length - 1)) continue; // isti'adha, basmala or the next ayah
       if (e.kind === 'insert') { if (e.conf >= 0.7 && !poor) out.push(e); else if (e.conf >= 0.45) out.push({ ...e, sev: 'yellow' }); continue; }
+      // a strong, whistled saad (al-Sufi's) is heard by the model as sheen; a learner rarely says sheen for saad, so: check, not wrong
+      if ((e.kind === 'tajweed' || e.kind === 'letter') && /ص/.test(e.exp || '') && /ش/.test(e.got || '') && !/ش/.test(e.exp || '')) { out.push({ ...e, sev: 'yellow' }); continue; }
       const idx = []; for (let i = 0; i < map.length; i++) if (map[i] >= e.uth[0] && map[i] < e.uth[1]) idx.push(i);
       if (!idx.length) { out.push(e); continue; }
       const c = Math.min(...idx.map(i => A.conf[i]));
