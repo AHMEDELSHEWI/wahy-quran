@@ -99,9 +99,9 @@
     return ops.reverse();
   }
   // rule kinds: madd | leen | ghunnah | full (idgham kamel / tashdeed) | match | desc
-  const KIND = { 1: 'madd', 2: 'madd', 3: 'madd', 4: 'madd', 5: 'madd', 6: 'leen', 7: 'madd', 41: 'madd', 13: 'match', 14: 'ghunnah', 15: 'ghunnah', 16: 'ghunnah', 17: 'match', 18: 'ghunnah', 19: 'ghunnah', 20: 'ghunnah', 21: 'ghunnah', 22: 'full', 25: 'full', 28: 'match', 29: 'match' };
+  const KIND = { 1: 'madd', 2: 'madd', 3: 'madd', 4: 'madd', 5: 'madd', 6: 'leen', 7: 'madd', 41: 'madd', 42: 'leen', 13: 'match', 14: 'ghunnah', 15: 'ghunnah', 16: 'ghunnah', 17: 'match', 18: 'ghunnah', 19: 'ghunnah', 20: 'ghunnah', 21: 'ghunnah', 22: 'full', 25: 'full', 28: 'match', 29: 'match' };
   // allowed madd counts for Hafs from al-Shatibiyya (golden first)
-  const ALLOWED = { 1: [2], 2: [6], 3: [2], 4: [4, 5], 5: [4, 5, 6], 6: [2, 4, 6], 7: [2, 4, 6], 41: [2] };
+  const ALLOWED = { 1: [2], 2: [6], 3: [2], 4: [4, 5], 5: [4, 5, 6], 6: [2, 4, 6], 7: [2, 4, 6], 41: [2], 42: [4, 6] };   // 42: Warsh's leen before a hamza in the same word (شيء، سوء)
   // the chosen riwaya's lengths (riwaya.js): {4: munfasil, 5: muttasil, 41: Warsh's badal}
   let OVR = {}; function setMadd(o) { OVR = o || {}; }
   let ADAPT = true; function setAdapt(v) { ADAPT = !!v; }
@@ -320,11 +320,14 @@
     per.sort((a, b) => a - b); const pace = per.length ? per[per.length >> 1] : 0;
     // the same length without the silence at its end (a short breath before the next word must not count as madd)
     const durT = k => { const a = onset(k); if (a < 0) return 0; const e = a + dur(k); let z = e - 1; while (z > a && lp[z * V] > LB) z--; return z - a + 1; };
-    return { A, groups, gStart, onset, dur, durT, pace, ids, pause };
+    // silence just before a group: frames where the model hears nothing, ending where the group starts (Hamza's sakt)
+    const gap = k => { const b = onset(k); if (b < 0) return -1; let a = -1; for (let j = k - 1; j >= 0 && a < 0; j--) a = onset(j); if (a < 0) a = Math.max(0, b - 60);
+      let n = 0; for (let t = b - 1; t > a && lp[t * V] > LB; t--) n++; return n; };
+    return { A, groups, gStart, onset, dur, durT, pace, ids, pause, gap, m: ay.m };
   }
   // groups whose length is judged by time: long madds and two-count ghunnahs
   const CAL = { m4: { scale: 0.6, red: 3.6, yellow: 4.5 }, m6: { scale: 0.52, red: 6.5, yellow: 8 }, gh: { scale: 0.42, red: 1.9, yellow: 2.5 } };
-  const TIMED_MADD = [2, 3, 4, 5, 41], TIMED_GH = [14, 15, 16, 18, 19, 20, 21];
+  const TIMED_MADD = [2, 3, 4, 5, 41, 42], TIMED_GH = [14, 15, 16, 18, 19, 20, 21];
   function timedLengths(ay, tm, natural) {
     const out = []; if (!tm || !(tm.pace > 0)) return out;
     tm.groups.forEach((g, k) => {
@@ -436,7 +439,7 @@
       out.push(e);
     }
     if (poor) for (const e of out) if (e.sev !== 'yellow' && !(e.kind === 'delete' && (e.exp || '').length >= 3)) e.sev = 'yellow';
-    out.quality = q;
+    out.quality = q; out.tm = tm;
     // lengths the letters alone cannot show: a madd or a ghunnah held too short for this reader's pace
     if (pace > 0) {
       const start = []; { let s0 = 0; for (const g of groups) { start.push(s0); s0 += g.length; } }
@@ -459,7 +462,7 @@
     return out;
   }
   // the count a teacher such as al-Husary, al-Minshawi or Ayman Suwaid gives this sound, whatever his tempo
-  function canon(t) { if (t.kind === 'ghunnah') return 2; const r = t.rule[0]; return r === 2 ? 6 : (r === 4 || r === 5) ? 4 : 2; }
+  function canon(t) { if (t.kind === 'ghunnah') return 2; const r = t.rule[0]; return r === 2 ? 6 : (r === 4 || r === 5 || r === 42) ? 4 : 2; }
   function harakat(t) { const lo = Math.min(...t.allowed), C = t.kind === 'ghunnah' ? CAL.gh : lo >= 6 ? CAL.m6 : CAL.m4; return t.est * C.scale; }
   const MUQ = new Set([2, 3, 7, 10, 11, 12, 13, 14, 15, 19, 20, 26, 27, 28, 29, 30, 31, 32, 36, 38, 40, 41, 42, 43, 44, 45, 46, 50, 68]);
 
@@ -728,8 +731,8 @@
     const G = chunk(ay.p), part = g0 > 0 ? subAyah(ay, g0, G.length, G) : ay;
     const dec = ctcGreedy(lp, T, V, vocab); if (dec.text.length < 3) return null;
     const lo = part.m.length ? part.m[0] : 0, hi = part.m.length ? part.m[part.m.length - 1] + 1 : ay.u.length;
-    return verify(part, explain(part, dec.text, dec.probs), lp, T, V, vocab)
-      .filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
+    const v = verify(part, explain(part, dec.text, dec.probs), lp, T, V, vocab), f = v.filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
+    f.quality = v.quality; f.tm = v.tm; return f;
   }
   // microphone sound at the device's own rate (44.1 or 48 kHz) to the model's 16 kHz, with a low-pass filter first:
   // taking every third sample without one folds the hiss of س ص ش ز ث ف (above 8 kHz) back into the hearing range.

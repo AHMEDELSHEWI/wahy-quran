@@ -23,8 +23,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 </div>
 <div id="sum"></div>
 <details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
-<script src="engine.js?v=30"></script><script src="mqcut.js?v=3"></script>
-<script src="riwaya.js?v=8"></script>
+<script src="engine.js?v=31"></script><script src="mqcut.js?v=3"></script>
+<script src="riwaya.js?v=12"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
 'use strict';
@@ -162,7 +162,12 @@ async function runRiw(){
     for(const [s,a] of LIST){ const ai=D.ayat.findIndex(x=>x.s===s&&x.a===a), ay=D.ayat[ai]; $('st').textContent=name+' '+s+':'+a;
       try{ let x=null,o=null,best=-1; for(const d of (key==='hafs'||key==='shuba'||key==='khalaf_an_hamza'?[0]:[0,1,-1])){ const b2=D.ayat.find(z=>z.s===s&&z.a===a+d); if(!b2) continue; let x2; try{ x2=rec.startsWith('mq:')?(await mqAyah(b2,rec.slice(3))).x:await decode16r(await (await fetch('https://everyayah.com/data/'+rec+'/'+p3(b2.s)+p3(b2.a)+'.mp3')).arrayBuffer()); }catch(e){ if(q.get('dbg')) logl('   cut ✗ '+e.message); continue; } if(x2.length>27*16000){ if(q.get('dbg')) logl('   long '+(x2.length/16000).toFixed(1)); continue; } const o2=await infer(x2); const sc=sim(Engine.ctcGreedy(o2.lp,o2.T,o2.V,D.vocab).text,ay.p); if(q.get('dbg')) logl('   sim '+sc.toFixed(2)+' len '+(x2.length/16000).toFixed(1)); if(sc>best){ best=sc; x=x2; o=o2; } if(sc>0.8) break; }
         if(!x||best<0.72){ logl(name+' '+s+':'+a+' no audio'); continue; }
-        { const tm=Engine.timing(ay,o.lp,o.T,o.V,D.vocab); if(tm) for(const t of Engine.timedLengths(ay,tm,true)) if(!t.last){ const nm={1:'طبيعي',2:'لازم',3:'عارض',4:'منفصل',5:'متصل',41:'بدل'}[t.rule[0]]||(t.kind==='ghunnah'?'غنة':'مد'); (acc.len[nm]=acc.len[nm]||[]).push(+Engine.harakat(t).toFixed(2)); } }
+        { const tm=Engine.timing(ay,o.lp,o.T,o.V,D.vocab); if(tm) for(const t of Engine.timedLengths(ay,tm,true)) if(!t.last){ const nm={1:'طبيعي',2:'لازم',3:'عارض',4:'منفصل',5:'متصل',41:'بدل',42:'لين مهموز'}[t.rule[0]]||(t.kind==='ghunnah'?'غنة':'مد'); (acc.len[nm]=acc.len[nm]||[]).push(+Engine.harakat(t).toFixed(2)); } }
+        // Hamza's sakt: silence (frames) before each hamza where Khalaf makes a sakt, and before other hamzas for comparison
+        { const tm=Engine.timing(ay,o.lp,o.T,o.V,D.vocab); if(tm){ const Wd=ay.u.split(' '), WS=[]; { let st=0; for(const w of Wd){ WS.push([st,st+w.length]); st+=w.length+1; } }
+          const SK=RiwX.farshOf(ay,'khalaf_an_hamza').filter(f=>f.kind==='sakt'), inSakt=c=>SK.some(f=>c>=WS[f.w0][0]&&c<=WS[Math.min(Wd.length-1,f.w1+1)][0]+1);
+          tm.groups.forEach((g,k)=>{ if(g[0]!=='ء'||k===0) return; const c=tm.m[tm.gStart[k]], prev=tm.groups[k-1], sakin=!/[َُِاۥۦ]$/.test(prev)&&!/^[اۥۦ]+$/.test(prev); if(!sakin) return;
+            const gp=tm.gap(k); if(gp<0) return; const nm=inSakt(c)?'sakt':'other'; (acc.sk=acc.sk||{})[nm]=(acc.sk[nm]||[]).concat(gp); if(q.get('dbg')&&nm==='sakt') logl('   sakt '+Wd[ay.u.slice(0,c).split(' ').length-1]+' gap '+gp); }); } }
         const dec=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab), Wh=RiwX.adjust(ay,Engine.verify(ay,Engine.explain(ay,dec.text,dec.probs),o.lp,o.T,o.V,D.vocab));
         const L=await live(ai,x), Lr=RiwX.adjust(ay,L.errs), S2=await second(ay,L.ev), Sr=S2?RiwX.adjust(ay,S2):Lr;
         const nW=ay.u.split(' ').length; acc.n++; acc.words+=nW; acc.lR+=red(Lr); acc.lY+=yel(Lr); acc.sR+=red(Sr); acc.sY+=yel(Sr); acc.wR+=red(Wh); acc.wY+=yel(Wh);
@@ -178,7 +183,7 @@ async function runRiw(){
     rows.push(acc); RiwX.apply('hafs',D.ayat); RiwX.setKey('hafs'); RIWF=0;
     const f=(x,w)=>w?(100*x/w).toFixed(1):'-';
     $('sum').innerHTML='<div class="card"><table><tr><th>القارئ</th><th>آيات</th><th>أحمر التسميع الآن</th><th>أحمر مع الحكم الثاني</th><th>أحمر الآية كاملة</th><th>أصفر الآن</th><th>أصفر مع الثاني</th><th>كلمات فرش بلا فرق (كاذب)</th><th>قراءة حفص التُقطت</th></tr>'+rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.n+'</td><td>'+f(r.lR,r.words)+'</td><td><b>'+f(r.sR,r.words)+'</b></td><td>'+f(r.wR,r.words)+'</td><td>'+f(r.lY,r.words)+'</td><td>'+f(r.sY,r.words)+'</td><td>'+r.fS+'/'+r.fN+'</td><td>'+r.dS+'/'+r.dN+'</td></tr>').join('')+'</table></div>';
-    const LEN=rows.map(r=>[r.key,r.name,Object.fromEntries(Object.entries(r.len).map(([k,v])=>{ v=v.slice().sort((x,y)=>x-y); return [k,[v.length,v[Math.floor(.25*v.length)],v[v.length>>1],v[Math.min(v.length-1,Math.floor(.75*v.length))]]]; }))]); window.LEN=LEN; { let pre=document.getElementById('lenout'); if(!pre){ pre=document.createElement('pre'); pre.id='lenout'; pre.style.cssText='white-space:pre-wrap;direction:rtl'; document.body.appendChild(pre); } pre.textContent='أطوال المدود والغنن بالحركات (العدد، الربع، الوسيط، ثلاثة الأرباع):\n'+LEN.map(x=>x[1]+': '+Object.entries(x[2]).map(([k,v])=>k+' '+v.join('/')).join(' ، ')).join('\n'); }
+    const LEN=rows.map(r=>[r.key,r.name,Object.fromEntries(Object.entries(r.len).map(([k,v])=>{ v=v.slice().sort((x,y)=>x-y); return [k,[v.length,v[Math.floor(.25*v.length)],v[v.length>>1],v[Math.min(v.length-1,Math.floor(.75*v.length))]]]; }))]); window.LEN=LEN; { let pre=document.getElementById('lenout'); if(!pre){ pre=document.createElement('pre'); pre.id='lenout'; pre.style.cssText='white-space:pre-wrap;direction:rtl'; document.body.appendChild(pre); } pre.textContent='أطوال المدود والغنن بالحركات (العدد، الربع، الوسيط، ثلاثة الأرباع):\n'+LEN.map(x=>x[1]+': '+Object.entries(x[2]).map(([k,v])=>k+' '+v.join('/')).join(' ، ')).join('\n')+'\nالصمت قبل الهمز بعد ساكن (إطارات ٢٠ م.ث): '+rows.map(r=>r.name+': '+Object.entries(r.sk||{}).map(([k,v])=>{ v=v.slice().sort((a,b)=>a-b); return k+' '+v.length+' ['+v.join(',')+']'; }).join(' ، ')).join('\n'); }
     document.title='RIW '+JSON.stringify({mflag,sec:Math.round((performance.now()-t0)/1000),rows:rows.map(r=>[r.key,r.n,r.words,r.lR,r.sR,r.wR,r.lY,r.sY,'farsh',r.fS+'/'+r.fN,'hafsread',r.dS+'/'+r.dN])}); }
   $('st').textContent='انتهى.';
 }
