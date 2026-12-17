@@ -111,7 +111,7 @@ const Himma=(()=>{
     if(!fresh.length) return; S.bad=[...got]; save(); const t=document.getElementById('hmToast'); if(!t) return; t.innerHTML='<b>وسام جديد: '+E(fresh[0][0])+'</b><br>'+E(fresh[0][1])+'. بارك الله فيك.'; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,5000); }
 
   // ---------- the little streak chip on the bar ----------
-  function chip(){ const b=document.getElementById('hmBtn'); if(!b) return; const s=streak(); b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4 0 7-3 7-7 0-3-2-5-3-7-1 2-2 3-3.5 3C13 7 12 4 9 2c0 4-4 6-4 12 0 4 3 7 7 7z"/></svg> '+(s?ARn(s)+(s===1?' يوم':s===2?' يومان':s<=10?' أيام':' يومًا'):'وِردي'); }
+  function chip(){ const b=document.getElementById('hmBtn'); if(!b) return; const s=streak(); b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.2-1.4-5-1.8-8-1.4v8.6c3-.4 5.8 0 8 1.4 2.2-1.4 5-1.8 8-1.4V5.6c-3-.4-5.8 0-8 1.4z"/><path d="M12 7v8.6"/><path d="M6 21l6-5.4 6 5.4"/></svg> '+(s?ARn(s)+(s===1?' يوم':s===2?' يومان':s<=10?' أيام':' يومًا'):'وِردي'); }
 
   // ---------- the panel ----------
   let tab='w';
