@@ -19,6 +19,42 @@ window.RiwX = (() => {
     ruways:{m4:[2],m5:[3,4],silah:'never',tashil:1}, rawh:{m4:[2],m5:[3,4],silah:'never'},
     khalaf_al_ashir:{m4:[4],m5:[4],silah:'never',imala:1}
   };
+  // ---- the awjuh (permitted ways) inside one riwaya, from al-Shatibiyya: the reader picks his wajh once, and the program then
+  // holds him to it, so a mix of two awjuh in one reading is caught ("الخلط بين الأوجه"). Default: every wajh is accepted.
+  // Only what the listening model can measure is offered here (lengths of madd, silah of mim al-jam'); the rest is listed as not yet measured.
+  const SH = 'https://shamela.ws/book/7754/';
+  const B169 = ['فَإِنْ يَنْفَصِلْ فَالْقَصْرَ بَادِرْهُ طَالِبًا ... بِخُلْفِهِمَا يُرْوِيكَ دَرًّا وَمُخْضَلَا', 'متن الشاطبية ١٦٩', SH + '20'];
+  const B111 = ['وَصِلْ ضَمَّ مِيمِ الْجَمْعِ قَبْلَ مُحَرَّكٍ ... دِرَاكًا وَقَالُونٌ بِتَخْيِيرِهِ جَلَا', 'متن الشاطبية ١١١', SH + '15'];
+  const B171 = ['وَمَا بَعْدَ هَمْزٍ ثَابِتٍ أَوْ مُغَيَّرٍ ... فَقَصْرٌ وَقَدْ يُرْوَى لِوَرْش مُطَوَّلَا ٭ وَوَسَّطَهُ قَوْمٌ كَآمَنَ هَؤُلاَ ... ءِآلِهَةً آتى لِلاِيْمَانِ مُثِّلَا', 'متن الشاطبية ١٧١ و١٧٢', SH + '20'];
+  const B168 = ['إِذَا أَلِفٌ أَوْ يَاؤُهَا بَعْدَ كَسْرَةٍ ... أَوِ الْوَاوُ عَنْ ضَمٍّ لَقِي الْهَمْزَ طُوِّلَا', 'متن الشاطبية ١٦٨', SH + '20'];
+  // [id, title, evidence, [[value, label, override]]]; override sets m4 (munfasil), m5 (muttasil), silah, badal (Warsh)
+  const AWJUH = {
+    hafs: [['munfasil', 'المد المنفصل والمتصل', B168, [['tawassut', 'التوسط (٤ حركات)', { m4: [4], m5: [4, 5, 6] }], ['fuwayq', 'فويق التوسط (٥ حركات)', { m4: [5], m5: [5, 6] }]]]],
+    shuba: [['munfasil', 'المد المنفصل والمتصل', B168, [['tawassut', 'التوسط (٤ حركات)', { m4: [4], m5: [4, 5, 6] }], ['fuwayq', 'فويق التوسط (٥ حركات)', { m4: [5], m5: [5, 6] }]]]],
+    qalun: [['munfasil', 'المد المنفصل', B169, [['qasr', 'القصر (حركتان)', { m4: [2], m5: [3, 4] }], ['tawassut', 'التوسط (٤ حركات)', { m4: [4], m5: [4] }]]],
+            ['silah', 'ميم الجمع قبل متحرك', B111, [['sukun', 'الإسكان', { silah: 'never' }], ['silah', 'الصلة', { silah: 'always' }]]]],
+    duri_abi_amr: [['munfasil', 'المد المنفصل', B169, [['qasr', 'القصر (حركتان)', { m4: [2], m5: [3, 4] }], ['tawassut', 'التوسط (٤ حركات)', { m4: [4], m5: [4] }]]]],
+    warsh: [['badal', 'مد البدل', B171, [['qasr', 'القصر (حركتان)', { badal: [2] }], ['tawassut', 'التوسط (٤ حركات)', { badal: [4] }], ['tul', 'الطول (٦ حركات)', { badal: [6] }]]]]
+  };
+  // awjuh the program cannot hear yet: named, so the teacher knows they are left to him
+  const AWJUH_NOT = {
+    warsh: 'مد اللين المهموز مثل «شيء» (التوسط أو الطول، وتحريره مع البدل)، وذوات الياء (الفتح أو التقليل)، وترقيق الراءات وتغليظ اللامات',
+    qalun: 'هاء الكناية وما فيه الخلف من الفرش',
+    hisham: 'تسهيل الهمزة الثانية أو تحقيقها، والإدخال بين الهمزتين',
+    khalaf_an_hamza: 'السكت على الساكن قبل الهمز وتركه', khallad: 'السكت على «أل» والمفصول وتركه',
+    susi: 'الإدغام الكبير مع الروم والإشمام', duri_abi_amr: 'الإظهار والإدغام الكبير'
+  };
+  let WJ = {}; try { WJ = JSON.parse(localStorage.getItem('mus.wajh') || '{}') || {}; } catch (e) { WJ = {}; }
+  function wajhOf(key) { return WJ[key] || {}; }
+  // this rawi's rules with his chosen awjuh laid over them
+  function eff(key) { const base = P[key]; if (!base) return base; const o = { ...base }, ch = wajhOf(key);
+    for (const [id, , , opts] of (AWJUH[key] || [])) { const c = opts.find(x => x[0] === ch[id]); if (c) Object.assign(o, c[2]); }
+    return o; }
+  const maddOf = key => { const pr = eff(key), ch = AWJUH[key] && Object.keys(wajhOf(key)).length; if (key === 'hafs' && !ch) return null;
+    return { 4: pr.m4, 5: pr.m5, [BADAL]: pr.badal ? (Array.isArray(pr.badal) ? pr.badal : [2, 4, 6]) : [2] }; };
+  function chosenLine(key) { const ch = wajhOf(key), out = []; for (const [id, , , opts] of (AWJUH[key] || [])) { const c = opts.find(x => x[0] === ch[id]); if (c) out.push(c[1].split(' (')[0]); } return out.join('، '); }
+  function setWajh(key, id, val, ayat) { const ch = { ...wajhOf(key) }; if (val) ch[id] = val; else delete ch[id]; WJ[key] = ch;
+    try { localStorage.setItem('mus.wajh', JSON.stringify(WJ)); } catch (e) {} if (ayat && key === curKey) apply(key, ayat); }
   const BADAL = 41;
   // close letters that al-Susi merges across words (the commonest pairs in al-Shatibiyya's chapter on idgham kabir)
   const KABIR = [['ل', 'ر'], ['ر', 'ل'], ['ق', 'ك'], ['ك', 'ق'], ['ن', 'لر'], ['ت', 'ثجذزسشصضطظ'], ['ث', 'تذسشض'], ['د', 'تثجذزسشصضظ'], ['ذ', 'سص'], ['ج', 'تش'], ['ح', 'ع'], ['ش', 'س'], ['ض', 'ش'], ['س', 'زش'], ['م', 'ب'], ['ب', 'م']];
@@ -42,7 +78,7 @@ window.RiwX = (() => {
   function wordAt(W, i) { for (const w of W) if (i >= w[0] && i < w[1]) return w; return null; }
 
   function transform(ay, key) {
-    const pr = P[key]; if (!pr || key === 'hafs' || !ay.p) return null;
+    const pr = eff(key); if (!pr || key === 'hafs' || !ay.p) return null;
     const G = []; { let s = 0; for (const [i, g] of Engine.chunk(ay.p).entries()) { G.push({ t: g, r: (ay.r[i] || []).map(x => x.slice()), m: ay.m.slice(s, s + g.length) }); s += g.length; } }
     const u = ay.u, W = words(u), spots = [];
     const spot = (g, mode, why) => { const a = Math.min(...g.m), b = Math.max(...g.m) + 1; spots.push({ a, b, mode, why }); };
@@ -100,8 +136,7 @@ window.RiwX = (() => {
     let n = 0;
     for (const a of ayat) { const o = orig.get(a); if (!o) continue; Object.assign(a, o); delete a.spots;
       if (curKey !== 'hafs') { const t = transform(a, curKey); if (t && (t.p !== a.p || t.spots.length)) { Object.assign(a, t); n++; } } }
-    const pr = P[curKey];
-    Engine.setMadd(curKey === 'hafs' ? null : { 4: pr.m4, 5: pr.m5, [BADAL]: pr.badal ? [2, 4, 6] : [2] });
+    Engine.setMadd(maddOf(curKey));
     return n;
   }
   const WHY = { kabir: 'الإدغام الكبير', ikhfaMB: 'إخفاء الميم المتحركة عند الباء بعد إسكانها (الشاطبية ١٥٢)', silah: 'صلة ميم الجمع', ibdal: 'إبدال الهمزة الساكنة حرف مد', naql: 'نقل حركة الهمزة إلى الساكن قبلها', tashil: 'تسهيل الهمزة أو إسقاطها', ghunnah: 'الإدغام بلا غنة في الواو والياء', imala: 'الإمالة أو التقليل', raLam: 'ترقيق الراء أو تغليظ اللام' };
@@ -113,7 +148,7 @@ window.RiwX = (() => {
   // Warsh (Husary, Abdul Basit, Ibrahim al-Dosari) 33/33, 3/33; Qalun 9/10, 2/10; al-Duri 11/11, 1/11; Shu'ba 12/12, 1/12; al-Susi 10/11, 1/11
   const LEAK_OK = new Set(['warsh', 'qalun', 'duri_abi_amr', 'shuba', 'susi']);
   function adjust(ay, errs, full) {
-    if (curKey === 'hafs' || !ay) return errs; const pr = P[curKey], S = ay.spots || [], out = [], F = farshOf(ay); ay.riwOk = [];
+    if (!ay) return errs; if (curKey === 'hafs') return wajhNote(ay, errs); const pr = eff(curKey), S = ay.spots || [], out = [], F = farshOf(ay); ay.riwOk = [];
     if (full && LEAK_OK.has(curKey)) { const W = words(ay.u), from = ay.judgedFrom || 0;
       for (const f of F) { if (f.kind !== 'other' || !W[f.w0] || !W[f.w1]) continue; const u0 = W[f.w0][0], u1 = W[f.w1][1]; if (u0 < from) continue;
         if (!errs.some(e => e.uth && e.uth[0] < u1 && e.uth[1] > u0)) out.push({ uth: [u0, u1], kind: 'riwaya', exp: '', got: '', sev: 'yellow', conf: 1, hafsLeak: 1 }); } }
@@ -136,9 +171,14 @@ window.RiwX = (() => {
       if (pr.raLam && /^[رل]/.test(e.exp || '') && e.kind !== 'delete' && e.kind !== 'insert') { out.push({ ...e, sev: 'yellow', riw: WHY.raLam }); continue; }
       out.push(e);
     }
-    return out;
+    return wajhNote(ay, out);
   }
-  function setKey(k) { curKey = P[k] ? k : 'hafs'; const pr = P[curKey]; Engine.setMadd(curKey === 'hafs' ? null : { 4: pr.m4, 5: pr.m5, [BADAL]: pr.badal ? [2, 4, 6] : [2] }); }
+  function setKey(k) { curKey = P[k] ? k : 'hafs'; Engine.setMadd(maddOf(curKey)); }
+  // a madd that breaks the wajh the reader chose: say so, and give the bayt of that khulf
+  function wajhNote(ay, errs) { const W = AWJUH[curKey], ch = wajhOf(curKey); if (!W || !Object.keys(ch).length) return errs;
+    return errs.map(e => { if (e.kind !== 'madd' || !e.rules || !e.rules[0]) return e; const t = e.rules[0][0];
+      const id = t === 4 || t === 5 ? 'munfasil' : t === BADAL ? 'badal' : null; const row = id && W.find(x => x[0] === id); if (!row || !ch[id]) return e;
+      const c = row[3].find(x => x[0] === ch[id]); return c ? { ...e, wajh: 'اخترتَ في ' + row[1] + ' وجه ' + c[1] + '، ولا يُخلط بين الوجهين في القراءة الواحدة، فالزم وجهك أو غيّره من «اختر الرواية».', wajhBayt: row[2] } : e; }); }
   // a short line under the ayah: where this rawi differs from Hafs
   function note(ay, name) { const F = farshOf(ay); if (!F.length) return ''; const W = ay.u.split(' ');
     const fw = F.filter(x => x.kind === 'other' || x.kind === 'ya_idafa' || x.kind === 'ya_zaida').map(x => '«' + W.slice(x.w0, x.w1 + 1).join(' ') + '»'), ok = ay.riwOk || [];
@@ -149,5 +189,5 @@ window.RiwX = (() => {
     return h + '</div>'; }
   // every rawi who reads a word of this ayah differently from Hafs (all twenty rawis, whatever rawi is chosen)
   function allOf(ay) { if (!FR || !ay) return []; return (FR.ayat[ay.s + ':' + ay.a] || []).map(x => ({ w0: x[0], w1: x[1], who: FR.readers.filter((r, i) => r !== 'hafs' && ((x[2] >> i) & 1)), kind: FR.kinds[x[3]], kname: FK_NAME[FR.kinds[x[3]]] || 'خلاف' })).filter(x => x.who.length); }
-  return { P, apply, transform, adjust, setKey, note, farshOf, allOf, ready: () => FRP, key: () => curKey, WHY };
+  return { P, apply, transform, adjust, setKey, note, farshOf, allOf, ready: () => FRP, key: () => curKey, WHY, AWJUH, AWJUH_NOT, wajhOf, setWajh, chosenLine, eff };
 })();
