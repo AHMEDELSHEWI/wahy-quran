@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>probe2</title>
+<body style="font:13px sans-serif;background:#fff"><pre id="o">…</pre>
+<script>
+(async()=>{
+ const o=document.getElementById('o'); const log=s=>o.textContent+=s+'\n';
+ const it='25_20191016'; const j=await (await fetch('https://archive.org/metadata/'+it)).json();
+ const f=j.files.find(f=>/\.pdf$/i.test(f.name)&&f.source==='original');
+ log('server '+j.d1+' '+j.d2+' dir '+j.dir+' file '+f.name+' size '+f.size);
+ const urls={dl:'https://archive.org/download/'+it+'/'+encodeURIComponent(f.name), node:'https://'+j.d1+j.dir+'/'+encodeURIComponent(f.name), node2:'https://'+j.server+j.dir+'/'+encodeURIComponent(f.name)};
+ for(const [k,u] of Object.entries(urls)) for(const rng of [false,true]){
+  const ac=new AbortController();
+  try{ const r=await fetch(u,{signal:ac.signal,headers:rng?{Range:'bytes=0-1023'}:{}}); const rd=r.body.getReader(); const {value}=await rd.read(); ac.abort();
+   log(k+(rng?' range':' plain')+' OK '+r.status+' len='+r.headers.get('content-length')+' acao='+r.headers.get('access-control-allow-origin')+' first='+new TextDecoder().decode(value.slice(0,5))+' url='+r.url);
+  }catch(e){ log(k+(rng?' range':' plain')+' FAIL '+e); } }
+ log('DONE');
+})();
+</script>
