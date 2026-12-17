@@ -3,9 +3,11 @@
 // 2481 x 3508 pictures. The pictures are shown from the archive's own image server, never copied here.
 // Word boxes are found on the device from the picture itself: the text frame, the fifteen lines, the printed
 // ayah numbers and the gaps between words, matched to the known words of each line.
+// The same reader also serves the King Fahd Complex print with the green band of pink flowers on white paper
+// (item 20230112_20230112_0812, «مصحف المدينة الطبعة الخضراء»): its ayah numbers are coloured rosettes, not grey rings.
 (function(){
-  const F='مصحف المدينة القديم', ITEM='20260824_20260824_1513';
-  const OFF=1; // picture number = page + 1 (the cover comes first)
+function make(CFG){
+  const F=CFG.F, ITEM=CFG.item, OFF=CFG.off, COL=!!CFG.colour;
   function id(p){ const n=String(p+OFF).padStart(4,'0'); return encodeURIComponent(ITEM+'/'+F+'_jp2.zip/'+F+'_jp2/'+F+'_'+n+'.jp2'); }
   function src(p,w){ return 'https://iiif.archive.org/image/iiif/2/'+id(p)+'/full/'+(w||1400)+',/0/default.jpg'; }
 
@@ -14,13 +16,14 @@
   function pixels(img,AW){
     const W=AW, H=Math.round(img.naturalHeight*AW/img.naturalWidth), c=document.createElement('canvas'); c.width=W; c.height=H;
     const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,W,H); const d=x.getImageData(0,0,W,H).data; // throws if the picture has no CORS
-    const ink=new Uint8Array(W*H), col=new Uint8Array(W*H), blk=new Uint8Array(W*H), mid=new Uint8Array(W*H), gr=new Uint8Array(W*H), cream=new Uint8Array(W*H), white=new Uint8Array(W*H); let pr=0,pg=0,pb=0,pn=0;
+    const ink=new Uint8Array(W*H), col=new Uint8Array(W*H), blk=new Uint8Array(W*H), mid=new Uint8Array(W*H), gr=new Uint8Array(W*H), cream=new Uint8Array(W*H), white=new Uint8Array(W*H); let pr=0,pg=0,pb=0,pn=0, wr=0,wg=0,wb=0,wn=0;
     for(let i=0,j=0;i<d.length;i+=4,j++){ const r=d[i],g=d[i+1],b=d[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r+g+b)/3;
       if(l<125&&mx-mn<70) ink[j]=1; else if(mx-mn>70&&l<225) col[j]=1;
-      if(l<75) blk[j]=1; else { if(l<200&&mx-mn<45) mid[j]=1; if(l<236&&mx-mn<60) gr[j]=1; }
+      if(l<75) blk[j]=1; else { if(COL){ if(mx-mn>38&&l<232) mid[j]=1; } else if(l<200&&mx-mn<45) mid[j]=1; if(l<236&&mx-mn<60) gr[j]=1; }
       if(r>232&&g>226&&b<g-16){ cream[j]=1; if((j&7)===0){ pr+=r; pg+=g; pb+=b; pn++; } }
-      else if(l>244&&mx-mn<14) white[j]=1; }
-    return {W,H,ink,col,blk,mid,gr,cream,white,paper:pn?'rgb('+Math.round(pr/pn)+','+Math.round(pg/pn)+','+Math.round(pb/pn)+')':null}; }
+      else if(l>244&&mx-mn<14){ white[j]=1; if((j&7)===0){ wr+=r; wg+=g; wb+=b; wn++; } } }
+    const paper=COL?(wn?'rgb('+Math.round(wr/wn)+','+Math.round(wg/wn)+','+Math.round(wb/wn)+')':null):(pn?'rgb('+Math.round(pr/pn)+','+Math.round(pg/pn)+','+Math.round(pb/pn)+')':null);
+    return {W,H,ink,col,blk,mid,gr,cream,white,paper}; }
 
   // the text area: the cream rectangle inside the border. Its outer edge is where the white margin begins;
   // a hizb ornament printed in the margin, beside the border, is kept inside the outer edge.
@@ -60,9 +63,9 @@
 
   // the frame found from its coloured border, read from the edges of the page inwards, so that a surah title box
   // (also coloured) inside the frame is never taken for the frame. Returns the inner edge and the outer edge.
-  function frameC(P){ const {W,H,col}=P, cx0=Math.floor(W*0.3), cx1=Math.floor(W*0.7), cy0=Math.floor(H*0.3), cy1=Math.floor(H*0.7);
+  function frameC(P){ const {W,H,col}=P, cx0=Math.floor(W*0.25), cx1=Math.floor(W*0.75), cy0=Math.floor(H*0.2), cy1=Math.floor(H*0.8);
     const rf=y=>{ let s=0; for(let x=cx0;x<cx1;x++) s+=col[y*W+x]; return s/(cx1-cx0); }, cf=x=>{ let s=0; for(let y=cy0;y<cy1;y++) s+=col[y*W+x]; return s/(cy1-cy0); };
-    const band=(f,from,to,step)=>{ let y=from; while(y!==to&&f(y)<=0.3) y+=step; if(y===to) return null; const outer=y; let n=0; while(y!==to&&(f(y)>0.12||n<3)){ y+=step; n++; } return y===to?null:[outer,y]; };
+    const band=(f,from,to,step)=>{ let y=from; while(y!==to&&f(y)<=(COL?0.45:0.3)) y+=step; if(y===to) return null; const outer=y; let n=0; while(y!==to&&(f(y)>0.12||n<3)){ y+=step; n++; } return y===to?null:[outer,y]; };
     const T=band(rf,0,Math.floor(H*0.4),1), B=band(rf,H-1,Math.floor(H*0.6),-1), Lf=band(cf,0,Math.floor(W*0.4),1), Rt=band(cf,W-1,Math.floor(W*0.6),-1);
     if(!T||!B||!Lf||!Rt) return null; const top=T[1], bot=B[1], lft=Lf[1], rgt=Rt[1];
     if(bot-top<H*0.4||rgt-lft<W*0.4) return null;
@@ -182,7 +185,7 @@
 
   // rows in the format the page code reads: [y0,y1,[x0,x1, x0,x1, ...]] in the picture's own pixels
   function analyze(img,lines,idx){
-    const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW), R=frameK(P)||frameC(P)||frame(P); if(!R) return null;
+    const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW), R=(COL?null:frameK(P))||frameC(P)||frame(P); if(!R) return null;
     const k=img.naturalWidth/AW, cn=shareLines(lines,idx), n=lines.length, B=bands(P,R,n===15?15:n);
     const ros=[], O=[]; // every ayah-number rosette really printed on the page, [y0,y1,x0,x1]
     cn.forEach((c,i)=>{ if(typeof c==='string') return; const [y0,y1]=B[i]; for(const [x0,x1] of rosettes(P,R,y0,y1,c.filter(t=>t.m).length)){ ros.push([Math.round(y0*k),Math.round(y1*k),Math.round(x0*k),Math.round(x1*k)]); O.push({y0,y1,x0,x1}); } });
@@ -192,5 +195,8 @@
     const o=R.out||[R.x0,R.y0,R.x1,R.y1];
     return {rows,ros,paper:P.paper,frame:[R.x0*k,R.y0*k,R.x1*k,R.y1*k],outer:o.map(v=>v*k),W:img.naturalWidth,H:img.naturalHeight}; }
 
-  window.Scan1405={src,analyze,OFF};
+  return {src,analyze,OFF};
+}
+window.Scan1405=make({F:'مصحف المدينة القديم',item:'20260824_20260824_1513',off:1}); // picture number = page + 1 (the cover comes first)
+window.ScanGreen=make({F:'مصحف المدينة الطبعة الخضراء',item:'20230112_20230112_0812',off:2,colour:1});
 })();
