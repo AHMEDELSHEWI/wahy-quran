@@ -157,10 +157,10 @@ header .vmic{background:#fff;color:#1f5f35;box-shadow:none;padding:6px 14px;font
 header .vmic.on{background:#c0392b;color:#fff}
 @media(max-width:900px){main{padding:10px 10px 0;gap:12px}}
 .vrow{display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
-.vrow .views.seg{display:flex;flex-wrap:nowrap;gap:4px;margin:0;padding:4px;background:#e9f2ec;border-radius:14px}
+.vrow .views.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:4px;background:#e9f2ec;border-radius:14px}
 .vrow .views.seg button{flex:1 1 0;min-width:0;border:0;background:transparent;border-radius:10px;font-size:15px;font-weight:700;color:#3a5a45;min-height:40px;padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vrow .views.seg button[aria-pressed=true]{background:#fff;color:#17603a;box-shadow:0 1px 5px rgba(0,0,0,.14)}
-.tools2{display:flex;gap:6px}
+.tools2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}main>section{min-width:0}
 .tools2>*{flex:1 1 0;min-width:0}
 .tools2 .riwTop{font-size:14px;padding:4px 8px;min-height:38px;border-radius:12px;border:1px solid #cfe3d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tools2 .dsel{font-size:14px;min-height:38px;border-radius:12px;border:1px solid #cfe3d6;background:#fff;color:#1f5f35;font-weight:700;padding:4px 6px;text-align:center;font-family:inherit}
@@ -722,7 +722,7 @@ function ayaWords(a){ // one HTML string per word, in the order of the print
 }
 let view='img1405'; try{ view=localStorage.getItem('mus.view4')||'img1405'; }catch(e){}
 let imagesOk=true, hidden=false;
-function setView(v){ view=v; try{localStorage.setItem('mus.view4',v)}catch(e){} render(); }
+function setView(v){ view=v; aligned=false; try{localStorage.setItem('mus.view4',v)}catch(e){} render(); }
 function chipClass(a){ const k=a.s+':'+a.a, e=lastErrs[k]||[]; let c=''; if(e.some(x=>x.sev==='red')) c='red'; else if(e.length) c='yellow'; else if(doneUpto[k]) c='done'; return 'chip '+c+(sel===a?' sel':''); }
 // ---------- real page pictures with marks drawn on the words ----------
 const IMGSET={img1405:{src:p=>Scan1405.src(p),scan:true}, // the King Fahd Complex 1405H print itself (scan on the Internet Archive)
@@ -805,7 +805,7 @@ function renderImage(list){
     const ni=$('pimg'), pv=view, pp=page; ni.onload=()=>{ if(IMGSET[pv].scan&&LAY&&SETDATA[pv]&&!SETDATA[pv].boxes[pp]){ try{ const r=Scan1405.analyze(ni,LAY.pages[pp-1],idx); if(r){ SETDATA[pv].boxes[pp]=r.rows; if(r.paper) $('pov').style.setProperty('--paper',r.paper); } }catch(e){ console.warn(e); } } drawOverlay(); fitPage(); alignOnce(); }; ni.onerror=()=>{ imagesOk=false; view='text'; markViews(); render(); };
     if(!SETDATA[view]) loadSet(view).then(drawOverlay).catch(()=>{});
   }
-  drawOverlay(); markWhere();
+  drawOverlay(); markWhere(); if(IMGSET[view].scan) setTimeout(()=>{ for(const q of [page+1,page-1]) if(q>=1&&q<=604){ const i=new Image(); i.crossOrigin='anonymous'; i.src=IMGSET[view].src(q); } },600);
   const show = sel && list.includes(sel) ? sel : null;
   $('ayabox').innerHTML = show ? '<div class="ayabox q">'+ayaHTML(show)+'</div><button class="go" data-mut="'+show.s+':'+show.a+'">متشابهات هذه الآية</button>' : '<div class="small">اضغط على أي كلمة في الصفحة لاختيار آيتها.</div>';
 }
