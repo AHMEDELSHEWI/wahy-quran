@@ -68,9 +68,10 @@ function make(CFG){
     const band=(f,from,to,step)=>{ let y=from; while(y!==to&&f(y)<=(COL?0.45:0.3)) y+=step; if(y===to) return null; const outer=y; let n=0; while(y!==to&&(f(y)>0.12||n<3)){ y+=step; n++; } return y===to?null:[outer,y]; };
     // a border of separate diamonds between two coloured rules (his 1405 copy): the gaps between the diamonds are not the
     // inside yet, so the inside starts after the last strong rule within the border's width
-    const band2=(f,from,to,step,S)=>{ const b=band(f,from,to,step); if(!b||!CFG.rules) return b; const lim=Math.round(S*0.065), th=Math.max(0.25,f(b[0])*0.5); let last=b[0];
-      for(let i=0,y=b[0];i<lim&&y!==to;i++,y+=step) if(f(y)>th) last=y; let y=last; while(y!==to&&f(y)>0.12) y+=step; return [b[0],y]; };
-    const T=band2(rf,0,Math.floor(H*0.4),1,H), B=band2(rf,H-1,Math.floor(H*0.6),-1,H), Lf=band2(cf,0,Math.floor(W*0.4),1,W), Rt=band2(cf,W-1,Math.floor(W*0.6),-1,W);
+    // a border of separate diamonds between two coloured rules (his 1405 copy): the gaps between the diamonds are not the inside,
+    // and a surah title may sit right under the border, so the inside starts a fixed border width (CFG.rules of the page width) in
+    const band2=(f,from,to,step)=>{ if(!CFG.rules) return band(f,from,to,step); let y=from; while(y!==to&&f(y)<=0.3) y+=step; if(y===to) return null; return [y,y+step*Math.round(W*CFG.rules)]; };
+    const T=band2(rf,0,Math.floor(H*0.4),1), B=band2(rf,H-1,Math.floor(H*0.6),-1), Lf=band2(cf,0,Math.floor(W*0.4),1), Rt=band2(cf,W-1,Math.floor(W*0.6),-1);
     if(!T||!B||!Lf||!Rt) return null; const top=T[1], bot=B[1], lft=Lf[1], rgt=Rt[1];
     if(bot-top<H*0.4||rgt-lft<W*0.4) return null;
     // step inside the thin dark rule that lines the coloured band
@@ -207,7 +208,7 @@ function make(CFG){
 // his own printed 1405 copy (his scans, Dec 17 2026, kept private): green and gold diamond border on cream paper, ayah numbers in
 // rounded hexagons with a light green fill, brown arabesque surah headers. The public scan of that very print is
 // «02. مصحف المدينة الإصدار القديم - 1405_1985» in item mushaf_madinah_tercetak (picture = page + 2, 759 px wide).
-window.Scan1405=make({F:'02. مصحف المدينة الإصدار القديم - 1405_1985',item:'mushaf_madinah_tercetak',off:2,colour:1,rules:1,w:'full'});
+window.Scan1405=make({F:'02. مصحف المدينة الإصدار القديم - 1405_1985',item:'mushaf_madinah_tercetak',off:2,colour:1,rules:0.05,w:'full'});
 window.Scan1405Old=make({F:'مصحف المدينة القديم',item:'20260824_20260824_1513',off:1}); // the copy shown until Dec 17 (picture = page + 1)
 window.ScanGreen=make({F:'مصحف المدينة الطبعة الخضراء',item:'20230112_20230112_0812',off:2,colour:1,w:'full'});
 })();
