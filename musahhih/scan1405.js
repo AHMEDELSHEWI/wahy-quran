@@ -93,7 +93,7 @@
     for(const r of keep){ // centre on the ring's own grey, not on the smoothed peak
       let sx=0,sn=0; const lo=Math.max(R.x0,Math.round(r.at-bh*0.5)), hi=Math.min(R.x1,Math.round(r.at+bh*0.5)); for(let x=lo;x<=hi;x++){ const v=m[x-R.x0]; sx+=v*x; sn+=v; } if(sn) r.at=sx/sn; }
     // a number at the very edge of the line is centred too far inside; it keeps its full width against the edge
-    return keep.map(r=>{ let x0=Math.round(r.at-half), x1=Math.round(r.at+half); if(x0<R.x0){ x0=R.x0; x1=Math.max(x1,R.x0+Math.round(2*half)); } if(x1>R.x1){ x1=R.x1; x0=Math.min(x0,R.x1-Math.round(2*half)); } return [x0,x1]; }).sort((p,q)=>q[0]-p[0]); }
+    return keep.map(r=>{ let x0=Math.round(r.at-half), x1=Math.round(r.at+half); if(x0<R.x0+bh*0.25){ x0=R.x0-Math.round(bh*0.1); x1=Math.max(x1,R.x0+Math.round(bh*1.0)); } if(x1>R.x1-bh*0.25){ x1=R.x1+Math.round(bh*0.1); x0=Math.min(x0,R.x1-Math.round(bh*1.0)); } return [x0,x1]; }).sort((p,q)=>q[0]-p[0]); }
 
   // the item boxes of one line, right to left: the gaps are chosen so that each piece is about as wide as its word
   // (by its letters), preferring wide gaps. Ayah numbers found on the page fix the pieces between them.
