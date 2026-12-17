@@ -147,5 +147,7 @@ window.RiwX = (() => {
     if (us.length) h += (fw.length ? '<br>' : '') + 'وفي هذه الآية من أصول الرواية: ' + us.join('، ') + '. ما لا أسمعه بدقة منها أعلّمه أصفر للمراجعة.';
     if (ok.length) h += '<br><span style="color:#0b5a40">سمعتُ في ' + ok.map(x => '«' + x + '»').join(' و') + ' قراءة غير قراءة حفص، وهي قراءة ' + name + '، فلم أحسبها خطأ.</span>';
     return h + '</div>'; }
-  return { P, apply, transform, adjust, setKey, note, farshOf, ready: () => FRP, key: () => curKey, WHY };
+  // every rawi who reads a word of this ayah differently from Hafs (all twenty rawis, whatever rawi is chosen)
+  function allOf(ay) { if (!FR || !ay) return []; return (FR.ayat[ay.s + ':' + ay.a] || []).map(x => ({ w0: x[0], w1: x[1], who: FR.readers.filter((r, i) => r !== 'hafs' && ((x[2] >> i) & 1)), kind: FR.kinds[x[3]], kname: FK_NAME[FR.kinds[x[3]]] || 'خلاف' })).filter(x => x.who.length); }
+  return { P, apply, transform, adjust, setKey, note, farshOf, allOf, ready: () => FRP, key: () => curKey, WHY };
 })();
