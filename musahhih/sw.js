@@ -1,6 +1,6 @@
 /* مُصحِّح التلاوة — keeps the program on the phone so it opens and corrects without internet. */
-const SHELL = 'shell-v80', PAGES = 'pages-v1', MEDIA = 'media-v1';
-const CORE = ['./', 'index.html', 'engine.js?v=27', 'riwaya.js?v=8', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'wordrules.js?v=2', 'tafsir.js?v=2', 'ada.js?v=4', 'durus.js?v=5','himma.js?v=5','scan1405.js?v=18','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=3', 'infer-worker.js',
+const SHELL = 'shell-v81', PAGES = 'pages-v1', MEDIA = 'media-v1';
+const CORE = ['./', 'index.html', 'engine.js?v=27', 'riwaya.js?v=8', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'wordrules.js?v=2', 'tafsir.js?v=2', 'ada.js?v=4', 'durus.js?v=5','himma.js?v=5','scan1405.js?v=19','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=3', 'infer-worker.js',
   'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

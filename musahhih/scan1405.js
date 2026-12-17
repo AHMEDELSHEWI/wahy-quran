@@ -9,7 +9,7 @@
 function make(CFG){
   const F=CFG.F, ITEM=CFG.item, OFF=CFG.off, COL=!!CFG.colour;
   function id(p){ const n=String(p+OFF).padStart(4,'0'); return encodeURIComponent(ITEM+'/'+F+'_jp2.zip/'+F+'_jp2/'+F+'_'+n+'.jp2'); }
-  function src(p,w){ return 'https://iiif.archive.org/image/iiif/2/'+id(p)+'/full/'+(w||1400)+',/0/default.jpg'; }
+  function src(p,w){ w=w||CFG.w||1400; return 'https://iiif.archive.org/image/iiif/2/'+id(p)+'/full/'+(w==='full'?'full':w+',')+'/0/default.jpg'; } // the archive refuses sizes wider than the scan
 
   // ---------- reading the picture ----------
   // ink: dark text; blk: the darkest ink; mid: the soft grey of the ayah-number rings; cream: the text area's paper
@@ -201,5 +201,5 @@ function make(CFG){
   return {src,analyze,OFF,ornament};
 }
 window.Scan1405=make({F:'مصحف المدينة القديم',item:'20260824_20260824_1513',off:1}); // picture number = page + 1 (the cover comes first)
-window.ScanGreen=make({F:'مصحف المدينة الطبعة الخضراء',item:'20230112_20230112_0812',off:2,colour:1});
+window.ScanGreen=make({F:'مصحف المدينة الطبعة الخضراء',item:'20230112_20230112_0812',off:2,colour:1,w:'full'});
 })();
