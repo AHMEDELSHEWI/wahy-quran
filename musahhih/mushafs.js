@@ -9,6 +9,7 @@
   const $=id=>document.getElementById(id);
   const ARN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const X=()=>window.MushafCtx||{}; const gD=()=>{ try{ return X().D(); }catch(e){ return null; } };
   const JUZ=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
   const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
   let M=null, LD=null;
@@ -53,8 +54,8 @@
 
   // where the page is: the same line as the main mushaf
   function where(p){ let s='', j=1; while(j<30&&JUZ[j]<=p) j++;
-    try{ const a=ayahsOfPage(p)[0]; if(a&&D) s='سورة '+D.names[a.s-1]; }catch(e){}
-    let hz=0; try{ hz=hizbOf(p); }catch(e){}
+    try{ const d=gD(); const a=d&&X().ayahsOfPage(p)[0]; if(a) s='سورة '+d.names[a.s-1]; }catch(e){}
+    let hz=0; try{ hz=X().hizbOf(p); }catch(e){}
     return (s?'<span>'+escH(s)+'</span><i>·</i>':'')+'<span>الجزء '+ARN(j)+'</span>'+(hz?'<i>·</i><span>الحزب '+ARN(hz)+'</span>':'')+'<i>·</i><span>صفحة '+ARN(p)+'</span>'; }
 
   // ---------- a saved copy on the phone (Android app) ----------
@@ -70,7 +71,7 @@
 
   // ---------- one page ----------
   function show(p,how){ p=Math.max(1,Math.min(604,p|0)); pg=p; const my=++tok; try{ localStorage.setItem('mus.lib.'+item+(book?'/'+book:''),p); }catch(e){}
-    $('mrI').innerHTML=where(p); let tw=0; const wt=()=>{ if(my!==tok) return; let ok=false; try{ ok=!!D; }catch(e){} if(ok) $('mrI').innerHTML=where(p); else if(++tw<40) setTimeout(wt,700); }; wt(); $('mrN').textContent='صفحة '+ARN(p)+' من ٦٠٤'; $('mrP').disabled=p<=1; $('mrG').disabled=p>=604;
+    $('mrI').innerHTML=where(p); let tw=0; const wt=()=>{ if(my!==tok) return; const ok=!!gD(); if(ok) $('mrI').innerHTML=where(p); else if(++tw<40) setTimeout(wt,700); }; wt(); $('mrN').textContent='صفحة '+ARN(p)+' من ٦٠٤'; $('mrP').disabled=p<=1; $('mrG').disabled=p>=604;
     const V=$('mrV'); V.scrollTop=0; V.scrollLeft=0;
     if(leaf(p)==null){ const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
     if(pdfKey){ $('mrS').textContent='يُفتح من جهازك…'; drawPdf(p,my).catch(()=>{ if(my!==tok) return; pdfKey=''; show(p); }); return; }
@@ -96,8 +97,8 @@
   window.addEventListener('resize',()=>{ if(!W.classList.contains('on')) return; const V=$('mrV'), o=V.querySelector('img,canvas'); if(o&&!V.classList.contains('zoom')) o.style.maxHeight=V.clientHeight+'px'; });
 
   // ---------- go to a page, a surah or a juz ----------
-  function surahStarts(){ const out=[]; try{ for(let p=1;p<=604;p++) ayahsOfPage(p).forEach(a=>{ if(a.a===1&&!out[a.s]) out[a.s]=p; }); }catch(e){} return out; }
-  $('mrN').onclick=()=>{ const ss=surahStarts(); let names=[]; try{ names=D.names; }catch(e){}
+  function surahStarts(){ const out=[]; try{ if(gD()) for(let p=1;p<=604;p++) X().ayahsOfPage(p).forEach(a=>{ if(a.a===1&&!out[a.s]) out[a.s]=p; }); }catch(e){} return out; }
+  $('mrN').onclick=()=>{ const ss=surahStarts(); let names=[]; try{ names=gD().names||[]; }catch(e){}
     $('mrJs').innerHTML='<option value="">—</option>'+names.map((n,i)=>ss[i+1]?'<option value="'+ss[i+1]+'">'+ARN(i+1)+'. '+escH(n)+' (صفحة '+ARN(ss[i+1])+')</option>':'').join('');
     $('mrJj').innerHTML='<option value="">—</option>'+JUZ.map((p,i)=>'<option value="'+p+'">الجزء '+ARN(i+1)+' (صفحة '+ARN(p)+')</option>').join('');
     $('mrJp').value=pg; try{ J.showModal(); }catch(e){ J.setAttribute('open',''); } };
@@ -110,7 +111,7 @@
     $('mrT').textContent=t; W.classList.add('on'); $('mrZ').textContent='🔍'; $('mrV').classList.remove('zoom');
     if(pdf){ try{ pdf.destroy(); }catch(e){} pdf=null; } pdfKey=savedKey();
     let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once
-    if(!p){ try{ p=+localStorage.getItem('mus.page')||page||0; }catch(e){} } if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||1; }catch(e){ p=1; } }
+    if(!p){ try{ p=+localStorage.getItem('mus.page')||X().page()||0; }catch(e){} } if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||1; }catch(e){ p=1; } }
     show(p||1); return true; }
   window.MushafReader={open,has,ready:data};
   data();
