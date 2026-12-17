@@ -304,13 +304,13 @@ const V = {
   munfasilS: ['إِذَا أَلِفٌ أَوْ يَاؤُهَا بَعْدَ كَسْرَةٍ ... أَوِ الْوَاوُ عَنْ ضَمٍّ لَقِي الْهَمْزَ طُوِّلَا ٭ فَإِنْ يَنْفَصِلْ فَالْقَصْرَ بَادِرْهُ طَالِبًا ... بِخُلْفِهِمَا يُرْوِيكَ دَرًّا وَمُخْضَلَا', 'متن الشاطبية (باب المد والقصر)', 'https://shamela.ws/book/7754/20'],
   idghamNoG: ['وَالثَّانِ إِدْغَامٌ بِغَيْرِ غُنَّهْ ... فِي اللاَّمِ وَالرَّا ثُمَّ كَرِّرَنَّهْ', 'تحفة الأطفال', T9632 + '3']
 };
+const RULE_V = {1:'tabii',2:'lazim',3:'tabii',4:'munfasil',5:'muttasil',6:'leen',7:'aarid',13:'izhar',14:'idgham',15:'iqlab',16:'ikhfa',17:'izharM',18:'idghamM',19:'ikhfaM',20:'shadd',21:'shadd',29:'qalqala',41:'badal'};
 // the seven readers' rawis take the madd bayts of al-Shatibiyya; Abu Ja'far, Ya'qub and Khalaf al-Ashir are from al-Durrah
 const SHAT7 = new Set(['hafs','shuba','qalun','warsh','bazzi','qunbul','duri_abi_amr','susi','hisham','ibn_dhakwan','khalaf_an_hamza','khallad','abu_al_harith','duri_kisai']);
 function vKey(id){ const k=RULE_V[id]; if(!k) return k; const rk=window.RiwX?RiwX.key():'hafs';
   if(SHAT7.has(rk)){ if(id===4) return 'munfasilS'; if(id===5&&rk!=='hafs') return 'muttasilS'; }
   return k; }
 const RULE_VNOW = new Proxy(RULE_V, { get:(t,id)=>vKey(+id) });
-const RULE_V = {1:'tabii',2:'lazim',3:'tabii',4:'munfasil',5:'muttasil',6:'leen',7:'aarid',13:'izhar',14:'idgham',15:'iqlab',16:'ikhfa',17:'izharM',18:'idghamM',19:'ikhfaM',20:'shadd',21:'shadd',29:'qalqala',41:'badal'};
 const PH = {'ں':'نون مُخفاة بغنّة','۾':'ميم مُخفاة بغنّة','ۦ':'ياء مدّ','ۥ':'واو مدّ','ا':'ألف مدّ','ڇ':'قلقلة','ٲ':'همزة مُسهَّلة','ـ':'ألف مُمالة','۪':'فتحة مُمالة','ۜ':'سكت','ؙ':'ضمّة مُختلَسة','ء':'همزة'};
 const HAR = {'َ':'فتحة','ُ':'ضمّة','ِ':'كسرة'};
 // a number of harakat in correct Arabic: حركة واحدة، حركتان، ٣ حركات، نصف حركة…
