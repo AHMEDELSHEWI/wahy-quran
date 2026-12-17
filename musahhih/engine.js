@@ -392,6 +392,7 @@
       }
       if (hit(e, start)) {
         if (['insert', 'ghunnah', 'shadda', 'tajweed'].includes(e.kind)) return false;   // the previous ayah's last sound, or its idgham, running in
+        if (e.kind === 'haraka' && e.gotH === 'سكون' && e.uth[0] < firstLetters(u, 0, fe, 1)) return false;   // no word starts with sukun: the vowel was only cut off with the sound before it
         if (wasl && ['haraka', 'letter', 'delete'].includes(e.kind) && /ء/.test((e.exp || '') + (e.got || '')) ) return false;   // hamzat al-wasl not said
         if (wasl && e.kind === 'haraka' && /[ءٱ]/.test(u.slice(e.uth[0], e.uth[1] + 1))) return false;
       }
@@ -697,7 +698,7 @@
         const kk = this.key(this.ai);
         const endAbs = lastPred >= 0 ? absOf(gT1(lastPred) + 1) : S.end;
         // the whole ayah's sound, kept before it is forgotten: for the second, whole-ayah judgement and for «اسمع نفسك»
-        let audio = null; { const a0 = Math.max(S.base, (this.ayS ?? S.base) - 0.15 * SR), a1 = Math.min(S.end, endAbs + 0.3 * SR);
+        let audio = null; { const a0 = Math.max(S.base, (this.ayS ?? S.base) - 0.3 * SR), a1 = Math.min(S.end, endAbs + 0.3 * SR);
           if (a1 > a0 && (this.ayS ?? S.base) >= S.base) { audio = new Float32Array(a1 - a0); for (let i = 0; i < audio.length; i++) audio[i] = S.sample(a0 + i); } }
         out.events.push({ t: 'ayah', ai: this.ai, errs: this.errs[kk] || [], audio, g0: this.ayG0 || 0, basmFor: this.ai === this.basm ? this.basmFor : undefined });
         const from = Math.max(S.base, endAbs - 0.35 * SR); let nx = -1;
