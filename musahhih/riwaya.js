@@ -108,7 +108,9 @@ window.RiwX = (() => {
   // full = the whole ayah (from ay.judgedFrom on) was judged: a word this rawi reads unlike Hafs, heard with no difference
   // from Hafs's reading, was most likely read as Hafs reads it. Measured on correct recitations (bench-live.html, riwset=farsh):
   // flagged as review (yellow) only, never as an error.
-  const LEAK_OK = new Set(['warsh']);   // measured so far: Warsh (Husary, Abdul Basit): Hafs's reading heard 21 of 21, false 2 of 21
+  // measured on correct recitations (bench-live.html riwset=farsh, Dec 17 2026): Hafs's reading heard / farsh words read rightly but heard as Hafs:
+  // Warsh (Husary, Abdul Basit, Ibrahim al-Dosari) 33/33, 3/33; Qalun 9/10, 2/10; al-Duri 11/11, 1/11; Shu'ba 12/12, 1/12; al-Susi 10/11, 1/11
+  const LEAK_OK = new Set(['warsh', 'qalun', 'duri_abi_amr', 'shuba', 'susi']);
   function adjust(ay, errs, full) {
     if (curKey === 'hafs' || !ay) return errs; const pr = P[curKey], S = ay.spots || [], out = [], F = farshOf(ay); ay.riwOk = [];
     if (full && LEAK_OK.has(curKey)) { const W = words(ay.u), from = ay.judgedFrom || 0;
