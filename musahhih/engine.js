@@ -350,13 +350,38 @@
       return true;
     });
   }
+  // joining one ayah to the next (wasl): the last letter takes the vowel written on it (or its tanween),
+  // and the next ayah starts without its hamzat al-wasl, often with the previous ayah's last sound running into it.
+  const WRIT = { 'َ': 'فتحة', 'ً': 'فتحة', 'ࣰ': 'فتحة', 'ُ': 'ضمة', 'ٌ': 'ضمة', 'ࣱ': 'ضمة', 'ِ': 'كسرة', 'ٍ': 'كسرة', 'ࣲ': 'كسرة' };
+  function writtenVowel(u, i) { while (i < u.length && !isBase(u[i])) i++; for (let j = i + 1; j < u.length && !isBase(u[j]) && u[j] !== ' '; j++) if (WRIT[u[j]]) return WRIT[u[j]]; return null; }
+  function joinForms(ay, errs) {
+    const u = (ay.u || '').replace(/\s+$/, ''); if (!u || !(ay.s > 0)) return errs;
+    const we = u.length, ws = u.lastIndexOf(' ') + 1, end = [lastLetters(u, ws, we, 2), we + 1];
+    let fe = u.indexOf(' '); if (fe < 0) fe = u.length; const wasl = u[0] === 'ٱ', start = [0, firstLetters(u, 0, fe, wasl ? 3 : 1)];
+    const hit = (e, r) => e.kind === 'insert' ? (e.uth[0] >= r[0] && e.uth[0] <= r[1]) : (e.uth[0] < r[1] && e.uth[1] > r[0]);
+    return errs.filter(e => {
+      if (!e.uth) return true;
+      if (hit(e, end)) {
+        if (e.kind === 'haraka') { const w = writtenVowel(u, e.uth[0]); if (w && e.gotH === w) return false; return true; }
+        if (e.kind === 'insert') return false;                                   // the vowel, tanween noon or silah said in joining
+        if (e.kind === 'letter' || e.kind === 'tajweed') { const x = (e.exp || '') + (e.got || ''); if (/[نںتهاىۥۦ]/.test(x)) return false; }
+        return true;
+      }
+      if (hit(e, start)) {
+        if (['insert', 'ghunnah', 'shadda', 'tajweed'].includes(e.kind)) return false;   // the previous ayah's last sound, or its idgham, running in
+        if (wasl && ['haraka', 'letter', 'delete'].includes(e.kind) && /ء/.test((e.exp || '') + (e.got || '')) ) return false;   // hamzat al-wasl not said
+        if (wasl && e.kind === 'haraka' && /[ءٱ]/.test(u.slice(e.uth[0], e.uth[1] + 1))) return false;
+      }
+      return true;
+    });
+  }
   // keep an error only if the expected sound is really unlikely where it should be
   function verify(ay, errs, lp, T, V, vocab) {
     const tm = timing(ay, lp, T, V, vocab);
     if (!tm) return errs;
     const { A, groups, gStart, dur, pace } = tm, map = ay.m;
     const out = [];
-    errs = dropStopForms(ay, errs, tm);
+    errs = joinForms(ay, dropStopForms(ay, errs, tm));
     for (const e of errs) {
       if (e.kind === 'insert' && (e.uth[0] <= 0 || e.uth[0] >= ay.u.length - 1)) continue; // isti'adha, basmala or the next ayah
       if (e.kind === 'insert') { if (e.conf >= 0.7) out.push(e); else if (e.conf >= 0.45) out.push({ ...e, sev: 'yellow' }); continue; }
@@ -653,5 +678,5 @@
       return out;
     }
   }
-  root.Engine = { setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

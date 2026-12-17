@@ -118,7 +118,7 @@ const Himma=(()=>{
   function render(){ const b=document.getElementById('hmBody'); if(!b) return;
     document.querySelectorAll('#hmD .tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.t===tab)));
     b.innerHTML=tab==='w'?wird():tab==='n'?activity():tab==='b'?badges():family(); }
-  function wird(){ let h='<div class="hmHadith">«أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قلّ»<small>صحيح البخاري (٦٤٦٥)، وصحيح مسلم (٧٨٣)</small></div>';
+  function wird(){ let h='<div class="hmHadith">«أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قلّ»<small>متفق عليه، من حديث عائشة رضي الله عنها</small></div>';
     h+='<button class="main hmNew" data-hm="new">+ ورد جديد</button>';
     const cur=G.filter(g=>!g.arch);
     if(cur.length){ h+='<h3>أورادي</h3>'; cur.forEach((g,i)=>{ const pr=progress(g), pct=Math.round(pr.p*100), [a,b]=range(g.kind,g.from,g.to);
