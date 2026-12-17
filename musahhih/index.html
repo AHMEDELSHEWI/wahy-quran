@@ -829,7 +829,8 @@ function overlayHTML(v,W,H){
       continue; }
     h+='<i class="'+c+'" style="left:'+(o.x0/W*100).toFixed(2)+'%;top:'+(o.y0/H*100).toFixed(2)+'%;width:'+((o.x1-o.x0)/W*100).toFixed(2)+'%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; }
   return h; }
-function applyCrop(pv,pp){ const S=SETDATA[pv], C=S&&S.crop, c=C&&(C[pp]||C[pp-2]||C[pp+2]||C[pp-1]||C[pp+1]), im=$('pimg'), pic=im&&im.closest('.pic'), cr=pic&&pic.querySelector('.crop'), W=(im&&im.naturalWidth)||(S&&S.nat&&S.nat[0]); if(!c||!cr||!W) return; // a page not read yet borrows the frame of its neighbour (same side first), so the page keeps its size while it loads
+function applyCrop(pv,pp){ const S=SETDATA[pv], C=S&&S.crop, im=$('pimg'), pic=im&&im.closest('.pic'), cr=pic&&pic.querySelector('.crop'), W=(im&&im.naturalWidth)||(S&&S.nat&&S.nat[0]); if(!C||!cr||!W) return;
+  let c=C[pp]||C[pp-2]||C[pp+2]; if(!c){ const o=C[pp-1]||C[pp+1]; if(o) c=[W-o[2],o[1],W-o[0],o[3]]; } if(!c) return; // a facing page has its margin on the other side // a page not read yet borrows the frame of its neighbour (same side first), so the page keeps its size while it loads
   const [x0,y0,x1,y1]=c, cw=x1-x0, ch=y1-y0; pic.style.aspectRatio=cw+' / '+ch; pic.style.overflow='hidden'; pic.dataset.ratio=cw/ch;
   cr.style.cssText='position:absolute;left:'+(-x0/cw*100).toFixed(3)+'%;top:'+(-y0/ch*100).toFixed(3)+'%;width:'+(W/cw*100).toFixed(3)+'%'; }
 function drawOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.naturalWidth) return; ov.innerHTML=overlayHTML(view,im.naturalWidth,im.naturalHeight); try{ AS.after(); }catch(e){} }
