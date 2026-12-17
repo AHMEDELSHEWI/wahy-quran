@@ -153,7 +153,7 @@ footer a{color:var(--green)}
 <main>
 <section>
 <div class="qbar" id="qbar" hidden></div>
-<div class="vrow"><div class="views" id="views"><button data-v="imgtaj">مصحف التجويد</button><button data-v="img1405">طبعة المصحف</button><select id="damra" class="dsel" aria-label="مصاحف الشيخ توفيق ضمرة"><option value="">مصاحف ضمرة</option></select><button data-v="text">نص المصحف</button></div><button class="vmic" id="vmic" aria-label="ابدأ التسميع"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg> ابدأ التسميع</button><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button><div class="riwRmz" id="riwRmz"></div></div>
+<div class="vrow"><div class="views" id="views"><button data-v="imgtaj">مصحف التجويد</button><button data-v="img1405">طبعة المصحف</button><select id="damra" class="dsel" aria-label="مصاحف القراءات"><option value="">المصاحف</option></select><select id="kutub" class="dsel" aria-label="كتب المشايخ"><option value="">الكتب</option></select><button data-v="text">نص المصحف</button></div><button class="vmic" id="vmic" aria-label="ابدأ التسميع"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg> ابدأ التسميع</button><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button><div class="riwRmz" id="riwRmz"></div></div>
 <div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جارٍ تحميل نص المصحف…</div></div>
 <div class="pnav" hidden><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
 <div class="nav nav-bottom">
@@ -841,8 +841,10 @@ $('wdClose').onclick=()=>$('wd').close();
 $('wd').addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b){ $('wd').close(); go(+b.dataset.go); } });
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-mut]'); if(b){ e.stopPropagation(); openWord(b.dataset.mut,-1); } },true);
 
-// ---------- Sheikh Tawfiq Damra's qiraat mushafs: linked from the Internet Archive, not copied ----------
-const DAMRA=[
+// ---------- Library: qiraat mushafs and the sheikhs' books, embedded from the Internet Archive (linked, never copied) ----------
+// entry: [archive id or "id/book", title]; groups: [group title, entries]
+const MUSHAFS=[
+ ['مصاحف القراءات بإشراف الشيخ توفيق ضمرة',[
  ['bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334','ورش عن نافع من طريق الأزرق'],
  ['bbbbbbbbbbbbbbbbbbbbb191016_1334','ورش عن نافع من طريق الأصبهاني'],
  ['bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333','قالون لأصحاب الصلة، وبالهامش ابن كثير وأبو جعفر'],
@@ -853,20 +855,96 @@ const DAMRA=[
  ['20191016_20191bbbbbbbbbbbbbbbbbbbbbb','هشام، وبالهامش ما خالفه فيه ابن ذكوان'],
  ['vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv016_1332','حفص، وبالهامش قراءة ابن عامر'],
  ['201910xxxxxxxxxxxxxxxxxxxxxx016_1332','حفص، وبالهامش شعبة'],
+ ['mashaf-khalf-an-hamzat-min-alshshatibia-hd','خلف عن حمزة، وبالهامش ما خالف فيه خلاد'],
  ['20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz','الليث، وبالهامش ما خالفه فيه الدوري عن الكسائي'],
  ['20vvvvvvvvvvvvvvvvvvvvvvvvv_1333','حفص، وبالهامش قراءة أبي جعفر'],
  ['20191016_vvvvvvvvvvvvvvvvvvvvvvvvvvvv','حفص، وبالهامش رواية يعقوب'],
  ['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','روح، وبالهامش ما خالف فيه رويس'],
- ['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','حفص، وبالهامش قراءة خلف العاشر']];
-(function(){ const sel=$('damra'); if(!sel) return;
-  DAMRA.forEach(([id,n])=>{ const o=document.createElement('option'); o.value=id; o.textContent=n; sel.appendChild(o); });
+ ['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','حفص، وبالهامش قراءة خلف العاشر']]],
+ ['مصحف دولة الكويت للقراءات العشر',[
+ ['920-mshafqrat','مصحف الكويت للقراءات العشر (النسخة الأصلية)'],
+ ['musshaf_kuweit','مصحف الكويت للقراءات العشر (ملوَّن)']]],
+ ['مصحف الشيخ أحمد عيسى المعصراوي',[
+ ['sa71mir_gmail_20160331_2034','مصحف التجويد، وبهامشه القراءات العشر المتواترة']]]];
+const BOOKS=[
+ ['كتب الشيخ توفيق ضمرة',[
+ ['1_20191016_20191016_1352','الإتقان في نطق بعض ألفاظ القرآن برواية حفص'],
+ ['2_20191016_20191016_1353','أصول القراءات'],
+ ['3_20191016_20191zx','الجسر المأمون إلى رواية قالون'],
+ ['xxxxxxxxxxxxxxxxxxxxxxxx91016','الثمر اليانع في رواية ورش عن نافع'],
+ ['56_20xxxxxxxxxxxxxxxxxxxxxxxxxxx16','الطريق المنير إلى قراءة ابن كثير'],
+ ['7_201xxxxxxxxxxxxxxxxxxxxxxxx','غاية سروري في رواية الدوري'],
+ ['8xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1016','أحلى دروسي في رواية السوسي'],
+ ['910_201xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx16','زاد السائر إلى قراءة ابن عامر'],
+ ['x0191016xxxxxxxxxxxxxxxxx','أحسن البيان، شرح طرق الطيبة برواية حفص'],
+ ['12_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx20191016','أحسن صحبة في رواية شعبة'],
+ ['13xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1016','رفعة الدرجات في قراءة حمزة'],
+ ['1516_2019xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx','غاية رضائي في قراءة الكسائي'],
+ ['ccccccccccccccccccc20191016','اتباع الأثر في قراءة أبي جعفر'],
+ ['1920_2019cccccccccccccccccccccccc','تنوير القلوب في قراءة يعقوب'],
+ ['2122_20191016','فرحة الأبرار في قراءة خلف البزار'],
+ ['23._20191016','نيل الأماني في رواية ورش من طريق الأصبهاني'],
+ ['24._20191016','كشف الأستار عن طريق هبيرة التمار عن حفص'],
+ ['25_20191016','إسعاد الناس بطريق القواس عن حفص'],
+ ['26._20191016','جلاء بصري في قراءة الحسن البصري'],
+ ['27._20191016','الروض الندي في قراءة اليزيدي'],
+ ['28._20191016','نظم الجمان في قراءة الأعمش'],
+ ['29._20191016','فتح المهيمن في قراءة ابن محيصن (المبهج)'],
+ ['30._20191016','فتح المهيمن في قراءة ابن محيصن (المفردة)'],
+ ['zzzzzzzzzzzzzzzzzz191016','النكت اللطيفة في قراءة الإمام أبي حنيفة'],
+ ['32._20191zxxxxxxxxxxxxxxxxx','تحصيل المنافع في قراءة الإمام الشافعي'],
+ ['xxxxxxxxxxxxxxx_20191016','الطريق الأمثل لقراءة الإمام أحمد بن حنبل'],
+ ['xxxxxxxxxxxxxxxxxxxxxxxxxxxx20191016','فرحة السعيد في متون التجويد'],
+ ['20190726_20190726_1653','جمع تفردات القراء من كتب الشيخ']]],
+ ['كتب الشيخ محمد نبهان مصري',[
+ ['00450-pdf-1','الثُّمُر اليانع في رواية قالون عن نافع'],
+ ['00451-pdf-2','الإستبرق في رواية ورش عن نافع من طريق الأزرق'],
+ ['00452-pdf-3','القمر المنير في قراءة ابن كثير'],
+ ['00453-pdf-4','فوح العطر في رواية الدوري عن أبي عمرو'],
+ ['00454-pdf-5','حسن الجلاء في رواية السوسي عن أبي عمرو'],
+ ['00455-pdf-6','السنا الزاهر في قراءة ابن عامر'],
+ ['00456-pdf-7','الرياش في رواية شعبة'],
+ ['00457-pdf-8','أزكى التحيات في قراءة حمزة'],
+ ['00458-pdf-9','النور السنائي في قراءة الكسائي'],
+ ['00459-pdf-10','المسك الأذفر في قراءة أبي جعفر'],
+ ['00460-pdf-11','حياة القلوب في قراءة يعقوب'],
+ ['00461-pdf-12','رحيق الأزهار في قراءة خلف البزار'],
+ ['00462-pdf-13','قطر من غيث النفع في أصول القراءات السبع ومفرداتها'],
+ ['00463-pdf-14','البشرى في تيسير القراءات العشر الكبرى']]],
+ ['تحقيقات الشيخ محمد تميم الزعبي',[
+ ['sa71mir_gmail','متن الشاطبية (حرز الأماني)'],
+ ['sa71mir_gmail_20151124_1941','متن الدرة المضية'],
+ ['sa71mir_gmail_20151124_2043','طيبة النشر في القراءات العشر (طبعة ملونة)'],
+ ['jazaria_tohfa_zo3bi','المقدمة الجزرية وتحفة الأطفال'],
+ ['sa71mir_gmail_13','متون التجويد والقراءات والتحرير']]],
+ ['كتب الشيخ أحمد عيسى المعصراوي',[
+ ['140710_202aaaaaaaaaaaaaaaaaaaaaaaaaa','الشامل في قراءات الأئمة العشر الكوامل'],
+ ['114543','الكامل المفصل في القراءات الأربعة عشر'],
+ ['qiraat-ashr/Qiraat_Ashr_1','البدور الزاهرة في القراءات العشر (الجزء الأول)'],
+ ['qiraat-ashr/Qiraat_Ashr_2','البدور الزاهرة (الجزء الثاني)'],
+ ['qiraat-ashr/Qiraat_Ashr_3','البدور الزاهرة (الجزء الثالث)'],
+ ['qiraat-ashr/Qiraat_Ashr_4','البدور الزاهرة (الجزء الرابع)']]]];
+(function(){
   const d=document.createElement('div'); d.id='dmD'; d.setAttribute('role','dialog');
-  d.innerHTML='<div class="dh"><button class="go" id="dmX">✕ إغلاق</button><b id="dmT"></b><a class="go" id="dmO" target="_blank" rel="noopener">افتحه كاملًا</a></div><div class="dn">من مصاحف القراءات بإشراف الشيخ توفيق ضمرة، كما رُفعت على أرشيف الإنترنت. تُعرض من مكانها الأصلي، فتحتاج إلى اتصال.</div><iframe id="dmF" title="المصحف" allowfullscreen></iframe>';
+  d.innerHTML='<div class="dh"><button class="go" id="dmX">✕ إغلاق</button><b id="dmT"></b><a class="go" id="dmO" target="_blank" rel="noopener">افتحه كاملًا</a></div><div class="dn" id="dmN"></div><iframe id="dmF" title="الكتاب" allowfullscreen></iframe>';
   document.body.appendChild(d);
-  const close=()=>{ d.classList.remove('on'); $('dmF').src='about:blank'; sel.value=''; };
+  let cur=null;
+  const close=()=>{ d.classList.remove('on'); $('dmF').src='about:blank'; if(cur) cur.value=''; };
   $('dmX').onclick=close;
-  sel.onchange=()=>{ const id=sel.value; if(!id) return; const it=DAMRA.find(x=>x[0]===id);
-    $('dmT').textContent='رواية '+it[1]; $('dmO').href='https://archive.org/details/'+id; $('dmF').src='https://archive.org/embed/'+id; d.classList.add('on'); };
+  const fill=(sel,groups,pre)=>{ if(!sel) return;
+    groups.forEach(([g,list])=>{ const og=document.createElement('optgroup'); og.label=g;
+      list.forEach(([id,n])=>{ const o=document.createElement('option'); o.value=id; o.textContent=n; o.dataset.g=g; og.appendChild(o); });
+      sel.appendChild(og); });
+    sel.onchange=()=>{ const id=sel.value; if(!id) return; const o=sel.selectedOptions[0]; cur=sel;
+      const [item,book]=id.split('/');
+      $('dmT').textContent=(pre?pre+' ':'')+o.textContent;
+      $('dmN').textContent=o.dataset.g+'، كما رُفع على أرشيف الإنترنت. يُعرض من مكانه الأصلي، فيحتاج إلى اتصال.';
+      $('dmO').href='https://archive.org/details/'+item+(book?'/'+encodeURIComponent(book):'');
+      $('dmF').src=book?'https://archive.org/details/'+item+'/'+encodeURIComponent(book)+'/mode/1up?ui=embed&wrapper=false':'https://archive.org/embed/'+item;
+      d.classList.add('on'); };
+  };
+  fill($('damra'),MUSHAFS,'');
+  fill($('kutub'),BOOKS,'');
 })();
 $('views').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(b) setView(b.dataset.v); });
 $('page').addEventListener('click',ev=>{ if($('page').dataset.swiped) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&a.s>0&&o.w>=0&&!o.k.startsWith('B:')){ sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); return; } } } if(!s) return; sel=idx[s.dataset.k]; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); });
