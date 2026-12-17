@@ -89,7 +89,9 @@
     for(let i=0;i<n;i++){ const v=rr[i]; if(v<=0.62) continue; let best=true;
       for(let j=Math.max(0,i-nb);j<=Math.min(n-1,i+nb);j++) if(rr[j]>v||(rr[j]===v&&j<i)){ best=false; break; }
       if(best) runs.push({top:v,at:R.x0+i}); }
-    runs.sort((p,q)=>q.top-p.top); const keep=want==null?runs.filter(r=>r.top>0.75):runs.slice(0,want), half=bh*0.43;
+    runs.sort((p,q)=>q.top-p.top); const keep=want==null?runs.filter(r=>r.top>0.75):runs.slice(0,want), half=bh*0.39;
+    for(const r of keep){ // centre on the ring's own grey, not on the smoothed peak
+      let sx=0,sn=0; const lo=Math.max(R.x0,Math.round(r.at-bh*0.5)), hi=Math.min(R.x1,Math.round(r.at+bh*0.5)); for(let x=lo;x<=hi;x++){ const v=m[x-R.x0]; sx+=v*x; sn+=v; } if(sn) r.at=sx/sn; }
     // a number at the very edge of the line is centred too far inside; it keeps its full width against the edge
     return keep.map(r=>{ let x0=Math.round(r.at-half), x1=Math.round(r.at+half); if(x0<R.x0){ x0=R.x0; x1=Math.max(x1,R.x0+Math.round(2*half)); } if(x1>R.x1){ x1=R.x1; x0=Math.min(x0,R.x1-Math.round(2*half)); } return [x0,x1]; }).sort((p,q)=>q[0]-p[0]); }
 
