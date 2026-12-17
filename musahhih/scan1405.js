@@ -20,9 +20,10 @@
 
   // the inner rectangle of the frame: the innermost long thin dark lines around the middle of the page
   function frame(P){ const {W,H,ink,col}=P, rowL=new Float32Array(H), colL=new Float32Array(W);
-    for(let y=0;y<H;y++){ let run=0,best=0; for(let x=0;x<W;x++){ const k=y*W+x; if(ink[k]||col[k]){ run++; if(run>best) best=run; } else run=0; } rowL[y]=best; }
-    for(let x=0;x<W;x++){ let run=0,best=0; for(let y=0;y<H;y++){ const k=y*W+x; if(ink[k]||col[k]){ run++; if(run>best) best=run; } else run=0; } colL[x]=best; }
-    const lim=v=>v*0.5; let top=-1,bot=-1,lft=-1,rgt=-1;
+    // longest dark run along each row and column, forgiving small breaks in a worn printed line
+    for(let y=0;y<H;y++){ let run=0,best=0,miss=0; for(let x=0;x<W;x++){ const k=y*W+x; if(ink[k]||col[k]){ run+=1+miss; miss=0; if(run>best) best=run; } else if(run&&miss<4) miss++; else { run=0; miss=0; } } rowL[y]=best; }
+    for(let x=0;x<W;x++){ let run=0,best=0,miss=0; for(let y=0;y<H;y++){ const k=y*W+x; if(ink[k]||col[k]){ run+=1+miss; miss=0; if(run>best) best=run; } else if(run&&miss<4) miss++; else { run=0; miss=0; } } colL[x]=best; }
+    const lim=v=>v*0.42; let top=-1,bot=-1,lft=-1,rgt=-1;
     for(let y=Math.floor(H*0.35);y>=0;y--) if(rowL[y]>lim(W)){ top=y; break; }
     for(let y=Math.floor(H*0.65);y<H;y++) if(rowL[y]>lim(W)){ bot=y; break; }
     for(let x=Math.floor(W*0.35);x>=0;x--) if(colL[x]>lim(H)){ lft=x; break; }
