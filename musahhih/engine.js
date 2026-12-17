@@ -604,7 +604,7 @@
       if (o.start != null) this.trackFrom(o.start, 0, 0);
     }
     push(x) { this.stream.push(x); }
-    trackFrom(ai, g, from) { this.mode = "track"; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.bad = 0; if (ai !== this.isti && ai !== this.basm) this.prior = ai; }
+    trackFrom(ai, g, from) { this.mode = "track"; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.ayS = from; this.ayG0 = g; this.bad = 0; if (ai !== this.isti && ai !== this.basm) this.prior = ai; }
     info(ai) {
       let v = this.cache.get(ai); if (v) return v;
       const ay = this.ayat[ai], G = chunk(ay.p), st = [0]; G.forEach(g => st.push(st[st.length - 1] + g.length));
@@ -687,8 +687,11 @@
       out.upto = this.c > 0 ? I.uE[this.c - 1] : 0; out.reach = k > 0 ? I.uE[k - 1] : 0; out.ai = this.ai;
       if (this.c >= total) {
         const kk = this.key(this.ai);
-        out.events.push({ t: 'ayah', ai: this.ai, errs: this.errs[kk] || [], basmFor: this.ai === this.basm ? this.basmFor : undefined });
         const endAbs = lastPred >= 0 ? absOf(gT1(lastPred) + 1) : S.end;
+        // the whole ayah's sound, kept before it is forgotten: for the second, whole-ayah judgement and for «اسمع نفسك»
+        let audio = null; { const a0 = Math.max(S.base, (this.ayS ?? S.base) - 0.15 * SR), a1 = Math.min(S.end, endAbs + 0.3 * SR);
+          if (a1 > a0) { audio = new Float32Array(a1 - a0); for (let i = 0; i < audio.length; i++) audio[i] = S.sample(a0 + i); } }
+        out.events.push({ t: 'ayah', ai: this.ai, errs: this.errs[kk] || [], audio, g0: this.ayG0 || 0, basmFor: this.ai === this.basm ? this.basmFor : undefined });
         const from = Math.max(S.base, endAbs - 0.35 * SR); let nx = -1;
         if (this.ai === this.basm) { nx = this.basmFor ?? -1; this.basmFor = null; if (nx < 0) this.expectStart = true; }
         else if (this.ai === this.isti && this.basm >= 0) { nx = this.basm; this.basmFor = -1; }
@@ -696,12 +699,22 @@
           nx = this.ai + 1; const na = this.ayat[nx];
           if (na.a === 1 && na.s !== 1 && na.s !== 9 && this.basm >= 0) { this.basmFor = nx; nx = this.basm; }
         }
-        if (nx >= 0) { this.ai = nx; this.c = this.cc = 0; this.f0 = from; if (nx !== this.basm) this.prior = nx; }
+        if (nx >= 0) { this.ai = nx; this.c = this.cc = 0; this.f0 = from; this.ayS = from; this.ayG0 = 0; if (nx !== this.basm) this.prior = nx; }
         else { this.mode = 'search'; this.f0 = Math.min(S.end, endAbs + 0.05 * SR); this.cand = null; out.events.push({ t: 'search' }); }
         S.drop(this.f0 - SR);
       } else if (S.end - this.f0 > 12 * SR) { this.f0 = S.end - 9 * SR; this.cc = this.c; }
       return out;
     }
   }
-  root.Engine = { setAdapt, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  // second judgement of a finished ayah, on its whole sound at once (the way bench.html measures the engine):
+  // the reader's pace comes from the whole ayah, not from the last two words, and every word is judged with both neighbours heard.
+  // g0 > 0: the reader was found in the middle of the ayah, so only the groups from g0 on are judged.
+  function recheck(ay, g0, lp, T, V, vocab) {
+    const G = chunk(ay.p), part = g0 > 0 ? subAyah(ay, g0, G.length, G) : ay;
+    const dec = ctcGreedy(lp, T, V, vocab); if (dec.text.length < 3) return null;
+    const lo = part.m.length ? part.m[0] : 0, hi = part.m.length ? part.m[part.m.length - 1] + 1 : ay.u.length;
+    return verify(part, explain(part, dec.text, dec.probs), lp, T, V, vocab)
+      .filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
+  }
+  root.Engine = { recheck, setAdapt, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
