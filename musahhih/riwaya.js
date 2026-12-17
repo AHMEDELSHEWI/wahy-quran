@@ -119,7 +119,7 @@ window.RiwX = (() => {
       // except موئلا and الموءودة; in سوءات both short and long are read
       if (pr.leenH && (g.t === 'ي' || g.t === 'و') && out.length && out[out.length - 1].t.endsWith('َ') && nx && startsH(nx) && u.slice(g.m[0], nx.m[0]).indexOf(' ') < 0) {
         const w = wordAt(W, ui), sw = w ? strip(u.slice(w[0], w[1])) : '';
-        if (!/موئل|موءود/.test(sw)) { out.push({ t: g.t.repeat(3), r: [[/سوءت|سوءا/.test(sw) ? 6 : 42, 4]], m: [g.m[0], g.m[0], g.m[0]] }); continue; }
+        if (!/موئل|موءو?د/.test(sw)) { out.push({ t: g.t.repeat(3), r: [[/سوءت|سوءا/.test(sw) ? 6 : 42, 4]], m: [g.m[0], g.m[0], g.m[0]] }); continue; }
       }
       out.push(g);
     }

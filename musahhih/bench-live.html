@@ -24,7 +24,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 <div id="sum"></div>
 <details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
 <script src="engine.js?v=31"></script><script src="mqcut.js?v=3"></script>
-<script src="riwaya.js?v=12"></script>
+<script src="riwaya.js?v=13"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
 'use strict';
@@ -167,7 +167,7 @@ async function runRiw(){
         { const tm=Engine.timing(ay,o.lp,o.T,o.V,D.vocab); if(tm){ const Wd=ay.u.split(' '), WS=[]; { let st=0; for(const w of Wd){ WS.push([st,st+w.length]); st+=w.length+1; } }
           const SK=RiwX.farshOf(ay,'khalaf_an_hamza').filter(f=>f.kind==='sakt'), inSakt=c=>SK.some(f=>c>=WS[f.w0][0]&&c<=WS[Math.min(Wd.length-1,f.w1+1)][0]+1);
           tm.groups.forEach((g,k)=>{ if(g[0]!=='ء'||k===0) return; const c=tm.m[tm.gStart[k]], prev=tm.groups[k-1], sakin=!/[َُِاۥۦ]$/.test(prev)&&!/^[اۥۦ]+$/.test(prev); if(!sakin) return;
-            const gp=tm.gap(k); if(gp<0) return; const nm=inSakt(c)?'sakt':'other'; (acc.sk=acc.sk||{})[nm]=(acc.sk[nm]||[]).concat(gp); if(q.get('dbg')&&nm==='sakt') logl('   sakt '+Wd[ay.u.slice(0,c).split(' ').length-1]+' gap '+gp); }); } }
+            const gp0=tm.gap(k); if(gp0<0||!(tm.pace>0)) return; const gp=+(gp0/tm.pace).toFixed(1); const nm=inSakt(c)?'sakt':'other'; (acc.sk=acc.sk||{})[nm]=(acc.sk[nm]||[]).concat(gp); if(q.get('dbg')&&nm==='sakt') logl('   sakt '+Wd[ay.u.slice(0,c).split(' ').length-1]+' gap '+gp); }); } }
         const dec=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab), Wh=RiwX.adjust(ay,Engine.verify(ay,Engine.explain(ay,dec.text,dec.probs),o.lp,o.T,o.V,D.vocab));
         const L=await live(ai,x), Lr=RiwX.adjust(ay,L.errs), S2=await second(ay,L.ev), Sr=S2?RiwX.adjust(ay,S2):Lr;
         const nW=ay.u.split(' ').length; acc.n++; acc.words+=nW; acc.lR+=red(Lr); acc.lY+=yel(Lr); acc.sR+=red(Sr); acc.sY+=yel(Sr); acc.wR+=red(Wh); acc.wY+=yel(Wh);
