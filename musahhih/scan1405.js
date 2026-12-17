@@ -108,7 +108,7 @@ function make(CFG){
     if(!x||!x.putImageData||!c.toDataURL) return null; x.drawImage(img,0,0); const D=x.getImageData(0,0,W,H).data;
     const bhs=list.map(q=>(q.y1-q.y0)*k).sort((p,q)=>p-q), bh=bhs[bhs.length>>1], hs=Math.round(bh*0.56), S=2*hs+1;
     // first centres: middle of the found number, height from its grey strokes
-    const C=list.map(q=>{ const {W:AW,mid}=P, b=q.y1-q.y0, xa=Math.max(R.x0,Math.round(q.x0-b*0.1)), xb=Math.min(R.x1,Math.round(q.x1+b*0.1)); let sx=0,sy=0,sn=0;
+    const C=list.map(q=>{ const AW=P.W, mid=COL?P.cl:P.mid, b=q.y1-q.y0, xa=Math.max(R.x0,Math.round(q.x0-b*0.1)), xb=Math.min(R.x1,Math.round(q.x1+b*0.1)); let sx=0,sy=0,sn=0;
       for(let y=Math.round(q.y0-b*0.1);y<=Math.round(q.y1+b*0.1);y++) for(let xx=xa;xx<=xb;xx++){ const j=y*AW+xx; if(j>=0&&j<mid.length&&mid[j]){ sx+=xx; sy+=y; sn++; } }
       return sn?[sx/sn*k,sy/sn*k]:[(q.x0+q.x1)/2*k,(q.y0+q.y1)/2*k]; });
     const L=(X,Y)=>{ if(X<0||Y<0||X>=W||Y>=H) return 255; const i=(Y*W+X)*4; return (D[i]+D[i+1]+D[i+2])/3; };
