@@ -867,12 +867,12 @@ const MUSHAFS=[
  ['20251001_20251001_0658','القراءات السبع، من طريق الشاطبية']]],
  ['مصحف الحفظ الميسر',[
  ['quran-al-hifz-al-muyassar','النسخة المصوَّرة (رواية حفص)'],
- ['https://hefzmoyaser.net/hafs/','رواية حفص (من موقعه)'],
- ['https://hefzmoyaser.net/hafs_footnotes/','رواية حفص مع الحواشي (من موقعه)'],
- ['https://hefzmoyaser.net/warsh/','رواية ورش (من موقعه)'],
- ['https://hefzmoyaser.net/warsh_footnotes/','رواية ورش مع الحواشي (من موقعه)'],
- ['https://hefzmoyaser.net/qalun/','رواية قالون (من موقعه)'],
- ['https://hefzmoyaser.net/qalun_footnotes/','رواية قالون مع الحواشي (من موقعه)']]],
+ ['https://hefzmoyaser.net/hafs/','رواية حفص (يُفتح في موقعه الرسمي)'],
+ ['https://hefzmoyaser.net/hafs_footnotes/','رواية حفص مع الحواشي (يُفتح في موقعه الرسمي)'],
+ ['https://hefzmoyaser.net/warsh/','رواية ورش (يُفتح في موقعه الرسمي)'],
+ ['https://hefzmoyaser.net/warsh_footnotes/','رواية ورش مع الحواشي (يُفتح في موقعه الرسمي)'],
+ ['https://hefzmoyaser.net/qalun/','رواية قالون (يُفتح في موقعه الرسمي)'],
+ ['https://hefzmoyaser.net/qalun_footnotes/','رواية قالون مع الحواشي (يُفتح في موقعه الرسمي)']]],
  ['مصحف دولة الكويت للقراءات العشر',[
  ['920-mshafqrat','مصحف الكويت للقراءات العشر (النسخة الأصلية)'],
  ['musshaf_kuweit','مصحف الكويت للقراءات العشر (ملوَّن)']]],
@@ -948,9 +948,7 @@ const BOOKS=[
       list.forEach(([id,n])=>{ const o=document.createElement('option'); o.value=id; o.textContent=n; o.dataset.g=g; og.appendChild(o); });
       sel.appendChild(og); });
     sel.onchange=()=>{ const id=sel.value; if(!id) return; const o=sel.selectedOptions[0]; cur=sel;
-      if(/^https:/.test(id)){ $('dmT').textContent=o.dataset.g+'، '+o.textContent;
-        $('dmN').textContent='يُعرض من موقعه الرسمي، فيحتاج إلى اتصال. إن لم يظهر، فاضغط «افتحه كاملًا».';
-        $('dmO').href=id; $('dmF').src=id; d.classList.add('on'); return; }
+      if(/^https:/.test(id)){ window.open(id,'_blank','noopener'); sel.value=''; return; }
       const [item,book]=id.split('/');
       $('dmT').textContent=(pre?pre+' ':'')+o.textContent;
       $('dmN').textContent=o.dataset.g+'، كما رُفع على أرشيف الإنترنت. يُعرض من مكانه الأصلي، فيحتاج إلى اتصال.';
