@@ -23,7 +23,8 @@ async function meta(id){ const d=await (await fetch('https://archive.org/metadat
     log(out.join('\n')); document.title='done'; return; }
   if(q.get('multi')){ const cs=(q.get('c')||'1,300,604').split(',').map(Number); if(q.get('pw')) document.body.style.setProperty('--pw',q.get('pw'));
     for(const it of q.get('multi').split(',')){ const [id,off]=it.split(':'); const row=document.createElement('div'); row.style.cssText='border-top:3px solid #06c;margin-top:4px'; row.innerHTML='<b>'+id+' off '+off+'</b><br>'; document.getElementById('out').appendChild(row);
-      for(const pg of cs){ const n=pg+(+off); const w=document.createElement('div'); w.className='w'; const t=document.createElement('div'); t.className='t'; t.textContent='p'+pg+' #'+n; const im=new Image(); im.onerror=()=>{ t.textContent+=' ERR'; }; im.src=src(id,'x',n,q.get('w')||300); w.append(t,im); row.appendChild(w); } }
+      for(const pg of cs){ const n=pg+(+off); const w=document.createElement('div'); w.className='w'; const t=document.createElement('div'); t.className='t'; t.textContent='p'+pg+' #'+n; const im=new Image(); im.onerror=()=>{ t.textContent+=' ERR'; }; im.src=src(id,'x',n,q.get('w')||300);
+        if(q.get('crop')){ const [y0,y1]=q.get('crop').split(',').map(Number); const c=document.createElement('canvas'); c.style.width='100%'; im.onload=()=>{ const W=im.naturalWidth,H=im.naturalHeight; c.width=W; c.height=Math.round(H*(y1-y0)); c.getContext('2d').drawImage(im,0,H*y0,W,c.height,0,0,W,c.height); }; w.append(t,c); } else w.append(t,im); row.appendChild(w); } }
     return; }
   if(q.get('lj')){ const LJ=await (await fetch('data/library.json?r='+Date.now())).json(); const out={}; let diff=[];
     for(const id of Object.keys(LJ)){ try{ const d=await meta(id); const fs=(d.files||[]).filter(f=>/\.pdf$/i.test(f.name)&&f.source==='original').map(f=>[f.name,+f.size]); out[id]=fs;
