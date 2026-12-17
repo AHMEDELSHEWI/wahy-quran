@@ -16,14 +16,14 @@ function make(CFG){
   function pixels(img,AW){
     const W=AW, H=Math.round(img.naturalHeight*AW/img.naturalWidth), c=document.createElement('canvas'); c.width=W; c.height=H;
     const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,W,H); const d=x.getImageData(0,0,W,H).data; // throws if the picture has no CORS
-    const ink=new Uint8Array(W*H), col=new Uint8Array(W*H), blk=new Uint8Array(W*H), mid=new Uint8Array(W*H), gr=new Uint8Array(W*H), cream=new Uint8Array(W*H), white=new Uint8Array(W*H); let pr=0,pg=0,pb=0,pn=0, wr=0,wg=0,wb=0,wn=0;
+    const cl=COL?new Uint8Array(W*H):null, ink=new Uint8Array(W*H), col=new Uint8Array(W*H), blk=new Uint8Array(W*H), mid=new Uint8Array(W*H), gr=new Uint8Array(W*H), cream=new Uint8Array(W*H), white=new Uint8Array(W*H); let pr=0,pg=0,pb=0,pn=0, wr=0,wg=0,wb=0,wn=0;
     for(let i=0,j=0;i<d.length;i+=4,j++){ const r=d[i],g=d[i+1],b=d[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r+g+b)/3;
       if(l<125&&mx-mn<70) ink[j]=1; else if(mx-mn>70&&l<225) col[j]=1;
-      if(l<75) blk[j]=1; else { if(l<200&&mx-mn<45) mid[j]=1; else if(COL&&mx-mn>=45&&l<240) mid[j]=1; if(l<236&&mx-mn<60) gr[j]=1; }
+      if(l<75) blk[j]=1; else { if(l<200&&mx-mn<45) mid[j]=1; if(COL&&mx-mn>=45&&l<240) cl[j]=1; if(l<236&&mx-mn<60) gr[j]=1; }
       if(r>232&&g>226&&b<g-16){ cream[j]=1; if((j&7)===0){ pr+=r; pg+=g; pb+=b; pn++; } }
       else if(l>244&&mx-mn<14){ white[j]=1; if((j&7)===0){ wr+=r; wg+=g; wb+=b; wn++; } } }
     const paper=COL?(wn?'rgb('+Math.round(wr/wn)+','+Math.round(wg/wn)+','+Math.round(wb/wn)+')':null):(pn?'rgb('+Math.round(pr/pn)+','+Math.round(pg/pn)+','+Math.round(pb/pn)+')':null);
-    return {W,H,ink,col,blk,mid,gr,cream,white,paper}; }
+    return {W,H,ink,col,blk,mid,gr,cream,white,cl,paper}; }
 
   // the text area: the cream rectangle inside the border. Its outer edge is where the white margin begins;
   // a hizb ornament printed in the margin, beside the border, is kept inside the outer edge.
@@ -81,18 +81,18 @@ function make(CFG){
 
   // the printed ayah numbers of one line, right to left, as [x0,x1]: soft grey rings with only a little black
   // (the digits) inside, as wide as the line is high
-  function rosettes(P,R,y0,y1,want){ if(want===0) return []; const {W,blk,mid}=P, a=Math.round(y0+(y1-y0)*0.1), b=Math.round(y1-(y1-y0)*0.06), h=b-a, bh=y1-y0;
+  function rosettes(P,R,y0,y1,want){ if(want===0) return []; const {W,blk}=P, mid=COL?P.cl:P.mid, a=Math.round(y0+(y1-y0)*0.1), b=Math.round(y1-(y1-y0)*0.06), h=b-a, bh=y1-y0;
     const n=R.x1-R.x0+1, m=new Float32Array(n), k=new Float32Array(n);
     for(let x=R.x0;x<=R.x1;x++){ let cm=0,ck=0; for(let y=a;y<=b;y++){ const j=y*W+x; cm+=mid[j]; ck+=blk[j]; } m[x-R.x0]=cm; k[x-R.x0]=ck; }
     const w=Math.max(3,Math.round(bh*0.8)), hw=w>>1, ms=new Float32Array(n), ks=new Float32Array(n); let sm=0,sk=0;
     for(let i=0;i<n+hw;i++){ if(i<n){ sm+=m[i]; sk+=k[i]; } if(i-w>=0){ sm-=m[i-w]; sk-=k[i-w]; } const c=i-hw; if(c>=0&&c<n){ ms[c]=sm; ks[c]=sk; } }
     // peaks of ring-like grey, each the strongest point within a ring's width around it
-    const rr=new Float32Array(n); for(let i=0;i<n;i++) rr[i]=ms[i]>w*h*0.05?ms[i]/(ms[i]+ks[i]+1):0;
+    const rr=new Float32Array(n); for(let i=0;i<n;i++) rr[i]=COL?(ms[i]>w*h*0.025?0.63+ms[i]/(w*h):0):(ms[i]>w*h*0.05?ms[i]/(ms[i]+ks[i]+1):0);
     const runs=[], nb=Math.round(bh*0.6);
     for(let i=0;i<n;i++){ const v=rr[i]; if(v<=0.62) continue; let best=true;
       for(let j=Math.max(0,i-nb);j<=Math.min(n-1,i+nb);j++) if(rr[j]>v||(rr[j]===v&&j<i)){ best=false; break; }
       if(best) runs.push({top:v,at:R.x0+i}); }
-    runs.sort((p,q)=>q.top-p.top); const keep=want==null?runs.filter(r=>r.top>0.75):runs.slice(0,want), half=bh*0.39;
+    runs.sort((p,q)=>q.top-p.top); const keep=want==null?runs.filter(r=>r.top>(COL?0.68:0.75)):runs.slice(0,want), half=bh*0.39;
     for(const r of keep){ // centre on the ring's own grey, not on the smoothed peak
       let sx=0,sn=0; const lo=Math.max(R.x0,Math.round(r.at-bh*0.5)), hi=Math.min(R.x1,Math.round(r.at+bh*0.5)); for(let x=lo;x<=hi;x++){ const v=m[x-R.x0]; sx+=v*x; sn+=v; } if(sn) r.at=sx/sn; }
     // a number at the very edge of the line is centred too far inside; it keeps its full width against the edge
