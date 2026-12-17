@@ -267,6 +267,7 @@ body{padding-bottom:92px}
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=28"></script>
 <script src="riwaya.js?v=8"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=19"></script>
+<script src="mushafs.js?v=1"></script>
 <script src="mutashabih.js?v=1"></script>
 <script src="wordrules.js?v=2"></script><script src="tafsir.js?v=2"></script><script src="ada.js?v=4"></script><script src="durus.js?v=5"></script><script src="himma.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
@@ -1129,7 +1130,13 @@ const BOOKS=[
     $('dmP').hidden=false; $('dmB').style.width=(tot?Math.min(100,got*100/tot):0).toFixed(1)+'%';
     if(done){ stopPoll(); $('dmPt').textContent='اكتمل الحفظ ('+SZ(tot)+').'; $('dmL').hidden=false; $('dmR').hidden=true; markSaved(); return; }
     $('dmPt').textContent=fail?'توقَّف التنزيل.':'حُفظ '+AR(Math.floor(got*100/Math.max(1,tot)))+'٪ ('+SZ(got)+' من '+SZ(tot)+')'; $('dmR').hidden=!fail; }
-  function startAll(fs,t){ fs.forEach(f=>{ try{ LIB.start(f.key,f.path,t); }catch(e){} }); warm(); }
+  // library.json keeps names with spaces folded; the archive's own list gives the exact name (found by the file's size)
+  const MDc={}; async function realPath(f){ const item=f.path.split('/')[0];
+    try{ if(!MDc[item]) MDc[item]=fetch('https://archive.org/metadata/'+encodeURIComponent(item)+'/files').then(r=>r.json());
+      const j=await MDc[item]; const hit=(j.result||j||[]).find(x=>x&&+x.size===f.size&&/\.pdf$/i.test(x.name||'')); if(hit) return item+'/'+hit.name; }catch(e){ delete MDc[item]; }
+    return f.path; }
+  function lstart(f,t){ realPath(f).then(p=>{ try{ LIB.start(f.key,p,t); }catch(e){} }); }
+  function startAll(fs,t){ fs.forEach(f=>lstart(f,t)); warm(); }
   $('dmL').onclick=()=>local(0);
   $('dmR').onclick=()=>{ startAll(files,title); if(!tmr) tmr=setInterval(progress,1000); progress(); };
   async function openItem(id,t,g){
@@ -1164,7 +1171,7 @@ const BOOKS=[
     if(e.target.id==='lbAll'){ const s=stat(all.map(f=>f.key)); const need=all.filter(f=>!isDone(s,f.key)); const nb=need.reduce((a,f)=>a+f.size,0); const free=+LIB.free();
       if(free>0&&nb>free-300*1048576){ alert('المساحة الفارغة في جهازك '+SZ(free)+'، والمطلوب '+SZ(nb)+'. احذف بعض الملفات من جهازك، أو نزّل الكتب واحدًا واحدًا.'); return; }
       if(!confirm('سيُنزَّل '+SZ(nb)+' بجودته الأصلية. يُستحسن أن يكون ذلك على شبكة Wi‑Fi. هل تريد المتابعة؟')) return;
-      need.forEach(f=>{ const en=E.find(x=>filesOf(x.id).some(y=>y.key===f.key)); try{ LIB.start(f.key,f.path,en?en.n:'كتاب'); }catch(err){} }); warm(); lbDraw(); }
+      need.forEach(f=>{ const en=E.find(x=>filesOf(x.id).some(y=>y.key===f.key)); lstart(f,en?en.n:'كتاب'); }); warm(); lbDraw(); }
     if(e.target.id==='lbDel'){ if(!confirm('هل تريد حذف كل الكتب والمصاحف المحفوظة من جهازك؟ ستبقى متاحة للقراءة مع الاتصال.')) return; all.forEach(f=>{ try{ LIB.remove(f.key); }catch(err){} }); lbDraw(); markSaved(); } });
   $('lbL').addEventListener('click',e=>{ const g=e.target.closest('[data-get]'), x=e.target.closest('[data-del]');
     if(g){ const en=allEntries().find(y=>y.id===g.dataset.get); startAll(filesOf(g.dataset.get),en?en.n:'كتاب'); lbDraw(); }
@@ -1184,7 +1191,11 @@ const BOOKS=[
     sel.onchange=()=>{ const id=sel.value; if(!id) return; const o=sel.selectedOptions[0]; cur=sel;
       if(id==='__mgr'){ sel.value=''; openMgr(); return; }
       if(/^https:/.test(id)){ window.open(id,'_blank','noopener'); sel.value=''; return; }
-      openItem(id,o.dataset.t||o.textContent,o.dataset.g); };
+      const t=o.dataset.t||o.textContent, g=o.dataset.g, MR=window.MushafReader;
+      if(sel.id==='damra'&&MR){ MR.ready().then(()=>{ if(!MR.has(id)){ openItem(id,t,g); return; }
+        window.MushafReaderOnClose=()=>{ sel.value=''; }; MR.open(id,t,()=>openItem(id,t,g));                                    // the 604 pages; «الملف كاملًا» opens the whole file
+        if(LIB&&navigator.onLine) libData().then(()=>{ const fs=filesOf(id), s=stat(fs.map(f=>f.key)); const need=fs.filter(f=>!isDone(s,f.key)); if(need.length) startAll(need,t); }); }); return; }
+      openItem(id,t,g); };
   };
   fill($('damra'),MUSHAFS);
   fill($('kutub'),BOOKS);

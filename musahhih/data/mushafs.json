@@ -1,0 +1,100 @@
+{
+"about": "leaf (archive picture number, 0 = first picture) = Madinah page + off; seg = [[first page, off or null if the page is missing from the scan], ...]. Checked by eye at pages 1, 2, 50, 300, 600, 604 and more.",
+"items": {
+"20260824_20260824_1513": {
+"off": 1
+},
+"quran_with_toc": {
+"off": 0
+},
+"bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334": {
+"off": 3
+},
+"bbbbbbbbbbbbbbbbbbbbb191016_1334": {
+"off": 3
+},
+"bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333": {
+"off": 3
+},
+"vvvvvvvvvvvvvvvvvvvvvvv91016_1332": {
+"off": 3
+},
+"20191016_20191016_1330": {
+"off": 3
+},
+"zzzzzzzzzzzzzzzzzzzzz16_20191016_1331": {
+"off": 5
+},
+"xxxxxxxxxxxxxxxxxxxx_1331": {
+"off": 2
+},
+"20191016_20191bbbbbbbbbbbbbbbbbbbbbb": {
+"off": 2
+},
+"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv016_1332": {
+"off": 3
+},
+"201910xxxxxxxxxxxxxxxxxxxxxx016_1332": {
+"off": 2
+},
+"mashaf-khalf-an-hamzat-min-alshshatibia-hd": {
+"off": 2
+},
+"20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz": {
+"off": 3
+},
+"20vvvvvvvvvvvvvvvvvvvvvvvvv_1333": {
+"off": 3
+},
+"20191016_vvvvvvvvvvvvvvvvvvvvvvvvvvvv": {
+"off": 2
+},
+"20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv": {
+"off": 3
+},
+"20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333": {
+"off": 3
+},
+"20210506_20210506_1355": {
+"off": -1
+},
+"sa71mir_gmail_201603": {
+"off": -1
+},
+"20251001_20251001_0658": {
+"off": 0
+},
+"quran-al-hifz-al-muyassar": {
+"off": -1
+},
+"musshaf_kuweit": {
+"off": 4
+},
+"mushaf_madinah_tercetak/01. مصحف المدينة ملون القديم - 1405_1984": {
+"off": 4,
+"iiif": "01. مصحف المدينة ملون القديم - 1405_1984"
+},
+"sa71mir_gmail_20160331_2034": {
+"off": 10,
+"seg": [
+[
+1,
+10
+],
+[
+38,
+null
+],
+[
+39,
+9
+],
+[
+401,
+10
+]
+],
+"note": "الصفحة ٣٨ ساقطة من هذه النسخة المصوَّرة"
+}
+}
+}
