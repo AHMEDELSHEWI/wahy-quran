@@ -76,12 +76,13 @@ function make(CFG){
     if(CFG.rules){ const reach=Math.round(W*0.09); let a=-1,b=-1;
       for(let x=Lf[0];x<Lf[0]+reach&&x<W;x++) if(cf(x)>0.5) a=x; for(let x=Rt[0];x>Rt[0]-reach&&x>0;x--) if(cf(x)>0.5) b=x;
       const ws=[]; if(a>0) ws.push(a-Lf[0]+1); if(b>0) ws.push(Rt[0]-b+1);
-      if(ws.length){ const bw=Math.round(ws.reduce((p,q)=>p+q,0)/ws.length); if(bw>W*0.02&&bw<W*0.09){ BW=bw; Lf[1]=Lf[0]+bw; Rt[1]=Rt[0]-bw; T[1]=T[0]+bw; B[1]=B[0]-bw; } } }
-    // a faded top or bottom rule (the last page of his copy) is found too far in: the side borders run on to the corners,
-    // so their ends give the outer top and bottom too, and the outermost of the two readings is taken
-    if(CFG.rules){ const bw=BW, sc=y=>{ let s=0,n=0; for(let x=Lf[0];x<Lf[0]+bw;x++){ s+=col[y*W+x]; n++; } for(let x=Rt[0]-bw;x<=Rt[0];x++){ s+=col[y*W+x]; n++; } return s/n; };
-      let yb=Math.floor(H*0.8); while(yb<H-1&&sc(yb+1)>0.15) yb++; if(yb>B[0]&&yb<H-1){ B[0]=yb; B[1]=yb-bw; }
-      let yt=Math.floor(H*0.2); while(yt>0&&sc(yt-1)>0.15) yt--; if(yt<T[0]&&yt>0){ T[0]=yt; T[1]=yt+bw; } }
+      if(ws.length){ const bw=Math.round(ws.reduce((p,q)=>p+q,0)/ws.length); if(bw>W*0.02&&bw<W*0.09){ BW=bw; Lf[1]=Lf[0]+bw; Rt[1]=Rt[0]-bw; T[1]=T[0]+bw; B[1]=B[0]-bw; } }
+      // a faded top or bottom rule (some pages of this copy) is read too far in or not at all; the inner rules of the two
+      // sides run straight on to the inner corners, so where they end is the inner top and bottom
+      if(a>0&&b>0){ const on=(x,y)=>Math.max(col[y*W+x-1],col[y*W+x],col[y*W+x+1])>0.5, side=y=>on(a,y)&&on(b,y)&&col[y*W+a+5]<0.5&&col[y*W+b-5]<0.5; // the paper just inside, so the run stops at the corner
+        const run=(y,step)=>{ let last=y,gap=0; while(y>1&&y<H-2&&gap<=6){ if(side(y)){ last=y; gap=0; } else gap++; y+=step; } return last; };
+        const yb=run(Math.floor(H*0.6),1), yt=run(Math.floor(H*0.4),-1);
+        if(yb>B[1]&&yb-B[1]<W*0.08){ B[1]=yb; B[0]=yb+BW; } if(yt<T[1]&&T[1]-yt<W*0.08){ T[1]=yt; T[0]=yt-BW; } } }
     const top=T[1], bot=B[1], lft=Lf[1], rgt=Rt[1];
     if(bot-top<H*0.4||rgt-lft<W*0.4) return null;
     // step inside the thin dark rule that lines the coloured band
