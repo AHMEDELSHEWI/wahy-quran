@@ -15,6 +15,12 @@ async function meta(id){ const d=await (await fetch('https://archive.org/metadat
       out.push({id,imagecount:d.metadata.imagecount,ppi:d.metadata.ppi,pdf:pdf.map(f=>[f.name,f.size]),jp2:jp.map(f=>[f.name,f.size]),scandata:!!scan, page_numbers:fs.filter(f=>/_page_numbers\.json$/.test(f.name)).map(f=>f.name)});
     }catch(e){ out.push({id,err:String(e)}); } }
     log(JSON.stringify(out,null,1)); document.title='done'; return; }
+  if(q.get('pn')){ const out=[]; for(const id of (q.get('ids')||IDS.join(',')).split(',')){ try{ const d=await meta(id); const fs=(d.files||[]).filter(f=>/_page_numbers\.json$/.test(f.name));
+      for(const f of fs){ if(id==='mushaf_madinah_tercetak'&&!/^01\./.test(f.name)) continue; let j=null; try{ j=await (await fetch('https://archive.org/download/'+id+'/'+encodeURIComponent(f.name))).json(); }catch(e){ out.push(id+' FETCHERR '+e); continue; }
+        const pg=j.pages||[]; const m={}; pg.forEach(x=>{ if(x.pageNumber&&!(x.pageNumber in m)) m[x.pageNumber]=x.leafNum; });
+        const first=pg.slice(0,8).map(x=>x.leafNum+':'+x.pageNumber).join(' ');
+        out.push(id+' | leaves '+pg.length+' conf '+j.confidence+' | p1@'+m['1']+' p2@'+m['2']+' p50@'+m['50']+' p300@'+m['300']+' p604@'+m['604']+' | first '+first+' | last '+pg.slice(-4).map(x=>x.leafNum+':'+x.pageNumber).join(' ')); } }catch(e){ out.push(id+' ERR '+e); } }
+    log(out.join('\n')); document.title='done'; return; }
   const id=q.get('m'); let stem=q.get('f'); if(!stem){ const d=await meta(id); const j=(d.files||[]).find(f=>/_jp2\.zip$/.test(f.name)); stem=j.name.replace(/_jp2\.zip$/,''); log('stem '+stem+' imagecount '+d.metadata.imagecount); }
   if(q.get('pw')) document.body.style.setProperty('--pw',q.get('pw'));
   let ns=[]; const r=q.get('r'); if(r){ const [a,b]=r.split('-').map(Number); for(let i=a;i<=b;i++) ns.push(i); } else ns=(q.get('n')||'0,1,2,3').split(',').map(Number);
