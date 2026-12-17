@@ -371,7 +371,7 @@
         const allowed = e.expLen || [];
         const near = allowed.length ? Math.min(...allowed.map(a => Math.abs(a - est))) : 9;
         if (near <= 0.75) continue;                 // timing says the madd was fine
-        if (near <= 1.5) { out.push({ ...e, sev: 'yellow' }); continue; }
+        if (near <= 1.5 || est > Math.max(...allowed)) { out.push({ ...e, sev: 'yellow' }); continue; }   // held longer than needed: the end of the ayah or a breath can add to it, so never red
         out.push(e); continue;
       }
       if (c >= 0.3) continue;                      // expected sound is well supported: not an error

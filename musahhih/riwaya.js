@@ -32,7 +32,7 @@ window.RiwX = (() => {
   const MUQ = new Set([2,3,7,10,11,12,13,14,15,19,20,26,27,28,29,30,31,32,36,38,40,41,42,43,44,45,46,50,68]);
   let orig = null, curKey = 'hafs';
   // which words each rawi reads differently from Hafs (data/farsh.json: [firstWord, lastWord, readerBitmask, kind])
-  let FR = null; const FRP = fetch('data/farsh.json?v=1').then(r => r.json()).then(j => { FR = j; }).catch(() => {});
+  let FR = null; const FRP = fetch('data/farsh.json?v=2').then(r => r.json()).then(j => { FR = j; }).catch(() => {});
   const FK_NAME = { other: 'فرش الحروف', imala_taqlil: 'الإمالة أو التقليل', naql: 'النقل', sakt: 'السكت', idgham_kabir: 'الإدغام الكبير', hamz_mufrad: 'الهمز المفرد', waqf_hamza: 'الوقف على الهمز', ha_kinaya_sila: 'هاء الكناية', madd: 'المد', ra_tarqiq: 'ترقيق الراء', mim_jam: 'ميم الجمع', idgham_saghir: 'الإدغام الصغير', ya_idafa: 'ياء الإضافة', hamzatain: 'الهمزتان', waqf_rasm: 'الوقف على مرسوم الخط', ya_zaida: 'الياء الزائدة', lam_taghliz: 'تغليظ اللام', idgham_ghunna: 'الإدغام والغنة' };
   function farshOf(ay) { if (!FR || curKey === 'hafs' || !ay) return []; const b = FR.readers.indexOf(curKey); if (b < 0) return [];
     return (FR.ayat[ay.s + ':' + ay.a] || []).filter(x => (x[2] >> b) & 1).map(x => ({ w0: x[0], w1: x[1], kind: FR.kinds[x[3]] })); }
