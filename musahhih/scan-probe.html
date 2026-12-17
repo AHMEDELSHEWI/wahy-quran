@@ -5,7 +5,7 @@
 <script>
 (async()=>{
   const log=m=>document.getElementById('log').insertAdjacentHTML('beforeend','<div>'+m+'</div>');
-  const q=new URLSearchParams(location.search); if(q.get('big')) document.body.style.setProperty('--pw','97%'), pages=(q.get('p')||'22,350').split(',').map(Number);
+  const q=new URLSearchParams(location.search); if(q.get('big')) document.body.style.setProperty('--pw','97%'); const pages=(q.get('p')||'22,350').split(',').map(Number);
   const [D,LAY]=await Promise.all([fetch('data/hafs.json?v=2').then(r=>r.json()),fetch('data/layout1405.json?v=1').then(r=>r.json())]);
   const idx={}; for(const a of D.ayat) idx[a.s+':'+a.a]=a;
   for(const p of pages){
