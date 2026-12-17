@@ -24,7 +24,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 <div id="sum"></div>
 <details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
 <script src="engine.js?v=26"></script>
-<script src="riwaya.js?v=6"></script>
+<script src="riwaya.js?v=7"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
 'use strict';
@@ -176,7 +176,7 @@ async function runRiw(){
       }catch(err){ logl(name+' '+s+':'+a+' ✗ '+err.message); } await new Promise(z=>setTimeout(z,0)); }
     rows.push(acc); RiwX.apply('hafs',D.ayat); RiwX.setKey('hafs'); RIWF=0;
     const f=(x,w)=>w?(100*x/w).toFixed(1):'-';
-    $('sum').innerHTML='<div class="card"><table><tr><th>القارئ</th><th>آيات</th><th>أحمر التسميع الآن</th><th>أحمر مع الحكم الثاني</th><th>أحمر الآية كاملة</th><th>أصفر الآن</th><th>أصفر مع الثاني</th></tr>'+rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.n+'</td><td>'+f(r.lR,r.words)+'</td><td><b>'+f(r.sR,r.words)+'</b></td><td>'+f(r.wR,r.words)+'</td><td>'+f(r.lY,r.words)+'</td><td>'+f(r.sY,r.words)+'</td></tr>').join('')+'</table></div>';
+    $('sum').innerHTML='<div class="card"><table><tr><th>القارئ</th><th>آيات</th><th>أحمر التسميع الآن</th><th>أحمر مع الحكم الثاني</th><th>أحمر الآية كاملة</th><th>أصفر الآن</th><th>أصفر مع الثاني</th><th>كلمات فرش بلا فرق (كاذب)</th><th>قراءة حفص التُقطت</th></tr>'+rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.n+'</td><td>'+f(r.lR,r.words)+'</td><td><b>'+f(r.sR,r.words)+'</b></td><td>'+f(r.wR,r.words)+'</td><td>'+f(r.lY,r.words)+'</td><td>'+f(r.sY,r.words)+'</td><td>'+r.fS+'/'+r.fN+'</td><td>'+r.dS+'/'+r.dN+'</td></tr>').join('')+'</table></div>';
     document.title='RIW '+JSON.stringify({mflag,sec:Math.round((performance.now()-t0)/1000),rows:rows.map(r=>[r.key,r.n,r.words,r.lR,r.sR,r.wR,r.lY,r.sY,'farsh',r.fS+'/'+r.fN,'hafsread',r.dS+'/'+r.dN])}); }
   $('st').textContent='انتهى.';
 }
