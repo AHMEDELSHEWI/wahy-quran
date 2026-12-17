@@ -28,6 +28,7 @@ window.RiwX = (() => {
   const B171 = ['وَمَا بَعْدَ هَمْزٍ ثَابِتٍ أَوْ مُغَيَّرٍ ... فَقَصْرٌ وَقَدْ يُرْوَى لِوَرْش مُطَوَّلَا ٭ وَوَسَّطَهُ قَوْمٌ كَآمَنَ هَؤُلاَ ... ءِآلِهَةً آتى لِلاِيْمَانِ مُثِّلَا', 'متن الشاطبية ١٧١ و١٧٢', SH + '20'];
   const B168 = ['إِذَا أَلِفٌ أَوْ يَاؤُهَا بَعْدَ كَسْرَةٍ ... أَوِ الْوَاوُ عَنْ ضَمٍّ لَقِي الْهَمْزَ طُوِّلَا', 'متن الشاطبية ١٦٨', SH + '20'];
   const B179 = ['وَإِنْ تَسْكُنِ الْيَا بَيْنَ فَتْحٍ وَهَمْزَةٍ ... بِكِلْمَةٍ أَوْ وَاوٌ فَوَجْهَانِ جُمِّلَا ٭ بِطُولٍ وَقَصْرٍ وَصْلُ وَرْشٍ وَوَقْفُهُ', 'متن الشاطبية ١٧٩ و١٨٠', SH + '21'];
+  const B227 = ['وَعَنْ حَمْزَةٍ في الْوَقْفِ خُلْفٌ وَعِنْدَهُ ... رَوَى خَلَفٌ في الْوَصْلِ سَكْتًا مُقَلَّلَا ٭ وَيَسْكُتُ في شَيْءٍ وَشَيْئًا وَبَعْضُهُمْ ... لَدَى الَّلامِ لِلتَّعْرِيفِ عَنْ حَمْزَةٍ تَلَا', 'متن الشاطبية ٢٢٧ و٢٢٨', SH + '25'];
   // [id, title, evidence, [[value, label, override]]]; override sets m4 (munfasil), m5 (muttasil), silah, badal (Warsh)
   const AWJUH = {
     hafs: [['munfasil', 'المد المنفصل والمتصل', B168, [['tawassut', 'التوسط (٤ حركات)', { m4: [4], m5: [4, 5, 6] }], ['fuwayq', 'فويق التوسط (٥ حركات)', { m4: [5], m5: [5, 6] }]]]],
@@ -43,7 +44,7 @@ window.RiwX = (() => {
     warsh: 'ذوات الياء (الفتح أو التقليل)، وترقيق الراءات وتغليظ اللامات',
     qalun: 'هاء الكناية وما فيه الخلف من الفرش',
     hisham: 'تسهيل الهمزة الثانية أو تحقيقها، والإدخال بين الهمزتين',
-    khalaf_an_hamza: 'السكت على الساكن قبل الهمز وتركه', khallad: 'السكت على «أل» والمفصول وتركه',
+    khallad: 'السكت على «أل» والمفصول وتركه',
     susi: 'الإدغام الكبير مع الروم والإشمام', duri_abi_amr: 'الإظهار والإدغام الكبير'
   };
   let WJ = {}; try { WJ = JSON.parse(localStorage.getItem('mus.wajh') || '{}') || {}; } catch (e) { WJ = {}; }
@@ -157,12 +158,30 @@ window.RiwX = (() => {
   const LEAK_OK = new Set(['warsh', 'qalun', 'duri_abi_amr', 'shuba', 'susi']);
   // a word followed by a stop sign in the mushaf (the reader may stop there)
   function stopWord(ay, w) { try { const W = words(ay.u); return Engine.stopZones(ay, null).some(z => W[w] && z.end[1] === W[w][1] + 1); } catch (e) { return false; } }
-  function sakt(ay, f, e, tm) { return null; }
+  // Hamza's sakt (al-Shatibiyya 227–228): Khalaf pauses briefly, without breath, on a sakin before a hamza (أل، شيء، and a word's last
+  // sakin before a hamza); Khallad only on أل and شيء, and with a khulf. Heard as the time from the sakin to the hamza, by the reader's
+  // own pace (harakat). Measured on Sheikh Abdul Rashid Sufi (bench-live.html, Dec 17 2026), same ayat, same places:
+  // his Hafs (no sakt) 0.5–1.3, his Khalaf (sakt) 2.4–7.3 (two places unreadable, 0). So ≥ 2 = sakt, ≤ 1.5 = none, between = check.
+  const SAKT_ON = 2, SAKT_OFF = 1.5;
+  function saktSpots(ay, F, tm) {
+    const R = []; if (!tm || !(tm.pace > 0) || !tm.groups || !tm.gap) return R;
+    const W = words(ay.u), SK = F.filter(f => f.kind === 'sakt'); if (!SK.length) return R;
+    tm.groups.forEach((g, k) => { if (g[0] !== 'ء' || k === 0) return; const prev = tm.groups[k - 1]; if (/[َُِاۥۦ]$/.test(prev)) return;
+      const c = tm.m[tm.gStart[k]], c0 = tm.m[tm.gStart[k - 1]]; if (c0 < (ay.judgedFrom || 0)) return;
+      if (!SK.some(f => W[f.w0] && c >= W[f.w0][0] && c <= (W[f.w1 + 1] || W[f.w1])[0] + 1)) return;
+      const n = tm.gap(k); if (n <= 0) return; R.push({ uth: [c0, c + 1], d: n / tm.pace }); });
+    return R;
+  }
+  function sakt(ay, f, e, tm) { if (!tm || !tm.sk) return null; return tm.sk.some(z => z.d >= SAKT_ON && e.uth[0] < z.uth[1] + 1 && e.uth[1] > z.uth[0] - 1 && ['insert', 'delete', 'haraka'].includes(e.kind)) ? 'drop' : null; }
   function adjust(ay, errs, full) {
     if (!ay) return errs; if (curKey === 'hafs') return wajhNote(ay, errs); const pr = eff(curKey), S = ay.spots || [], out = [], F = farshOf(ay); ay.riwOk = [];
     if (full && LEAK_OK.has(curKey)) { const W = words(ay.u), from = ay.judgedFrom || 0;
       for (const f of F) { if (f.kind !== 'other' || !W[f.w0] || !W[f.w1]) continue; const u0 = W[f.w0][0], u1 = W[f.w1][1]; if (u0 < from) continue;
         if (!errs.some(e => e.uth && e.uth[0] < u1 && e.uth[1] > u0)) out.push({ uth: [u0, u1], kind: 'riwaya', exp: '', got: '', sev: 'yellow', conf: 1, hafsLeak: 1 }); } }
+    if ((curKey === 'khalaf_an_hamza' || curKey === 'khallad') && errs.tm) { const Z = saktSpots(ay, F, errs.tm); errs.tm.sk = Z;
+      for (const z of Z) { if (z.d >= SAKT_ON) continue; const none = z.d <= SAKT_OFF;
+        if (curKey === 'khallad' && none) continue;   // Khallad: sakt or none, both read
+        out.push({ uth: z.uth, kind: 'sakt', exp: '', got: '', sev: curKey === 'khalaf_an_hamza' && none ? 'red' : 'yellow', conf: 1, saktNone: none ? 1 : 0, timed: Math.round(z.d * 10) / 10, wajhBayt: B227 }); } }
     for (const e of errs) {
       if (!e.uth) { out.push(e); continue; }
       const w0 = wordIdx(ay.u, e.uth[0]), w1 = wordIdx(ay.u, Math.max(e.uth[0], e.uth[1] - 1)), C = F.filter(x => w1 >= x.w0 && w0 <= x.w1);
@@ -179,6 +198,7 @@ window.RiwX = (() => {
       }
       if (!f) f = C.find(x => x.kind === 'sakt');
       if (f && f.kind === 'sakt' && sakt(ay, f, e, errs.tm) === 'drop') continue;
+      if (f && f.kind === 'sakt' && errs.tm && errs.tm.sk) f = null;   // the sakt itself was measured above: the rest of the word is judged as any other
       if (f) { const wd = ay.u.split(' ').slice(f.w0, f.w1 + 1).join(' ');
         if (f.kind === 'other' || f.kind === 'ya_idafa' || f.kind === 'ya_zaida' || f.kind === 'waqf_rasm') { if (!ay.riwOk.includes(wd)) ay.riwOk.push(wd); continue; }   // this rawi's own reading of the word: not an error
         out.push({ ...e, sev: 'yellow', riw: FK_NAME[f.kind] || 'خلاف القراء' }); continue; }
