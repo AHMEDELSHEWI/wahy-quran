@@ -167,7 +167,7 @@ async function runRiw(){
         const L=await live(ai,x), Lr=RiwX.adjust(ay,L.errs), S2=await second(ay,L.ev), Sr=S2?RiwX.adjust(ay,S2):Lr;
         const nW=ay.u.split(' ').length; acc.n++; acc.words+=nW; acc.lR+=red(Lr); acc.lY+=yel(Lr); acc.sR+=red(Sr); acc.sY+=yel(Sr); acc.wR+=red(Wh); acc.wY+=yel(Wh);
         const fmt=E=>E.filter(e=>e.sev==='red').map(e=>e.kind+':'+ay.u.slice(e.uth[0],e.uth[1])).join(' ');
-        logl(name+' '+s+':'+a+' | live '+fmt(Lr)+' | second '+fmt(Sr)+' | whole '+fmt(Wh)); if(q.get('dbg')) logl('   '+JSON.stringify(Sr.filter(e=>e.sev==='red').map(e=>({k:e.kind,w:ay.u.slice(e.uth[0],e.uth[1]),exp:e.exp,got:e.got,expH:e.expH,gotH:e.gotH,c:e.conf,ch:e.check,why:e.why}))));
+        logl(name+' '+s+':'+a+' | live '+fmt(Lr)+' | second '+fmt(Sr)+' | whole '+fmt(Wh)); if(q.get('dbg')) logl('   '+JSON.stringify(Sr.filter(e=>e.sev==='red').map(e=>({k:e.kind,w:ay.u.slice(e.uth[0],e.uth[1]),u:e.uth,g0:L.ev&&L.ev.g0,exp:e.exp,got:e.got,expH:e.expH,gotH:e.gotH,c:e.conf,ch:e.check,why:e.why}))));
         // words this rawi reads unlike Hafs: does the engine hear a difference from Hafs there? (silent = it heard Hafs's reading)
         if(key!=='hafs'){ const FW=RiwX.farshOf(ay).filter(f=>f.kind==='other'), sp=f=>{ const W=[]; let st=0; for(let i=0;i<=ay.u.length;i++) if(i===ay.u.length||ay.u[i]===' '){ W.push([st,i]); st=i+1; } return [W[f.w0][0],W[f.w1][1]]; };
           const raw=S2||L.errs, silent=(E,f)=>{ const [u0,u1]=sp(f); return !E.some(e=>e.uth&&e.uth[0]<u1&&e.uth[1]>u0); };
