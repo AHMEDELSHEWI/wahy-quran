@@ -207,7 +207,7 @@ body{padding-bottom:92px}
 <main>
 <section>
 <div class="qbar" id="qbar" hidden></div>
-<div class="vrow"><div class="views seg" id="views"><button data-v="print">طبعة المصحف</button><button data-v="imgtaj">مصحف التجويد</button><button data-v="text">نص المصحف</button></div><div class="tools2"><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button><select id="damra" class="dsel" aria-label="مصاحف القراءات"><option value="">المصاحف</option></select><select id="kutub" class="dsel" aria-label="كتب المشايخ"><option value="">الكتب</option></select></div><div class="riwRmz" id="riwRmz"></div></div><div class="psw" id="psw" hidden></div><button class="pinfo" id="pinfo" aria-label="السورة والجزء والحزب، اضغط للفهرس"></button>
+<div class="vrow"><div class="views seg" id="views"><button data-v="print">طبعة ١٤٠٥</button><button data-v="imgtaj">مصحف التجويد</button></div><div class="tools2"><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button><select id="damra" class="dsel" aria-label="مصاحف القراءات"><option value="">المصاحف</option></select><select id="kutub" class="dsel" aria-label="كتب المشايخ"><option value="">الكتب</option></select></div><div class="riwRmz" id="riwRmz"></div></div><div class="psw" id="psw" hidden></div><button class="pinfo" id="pinfo" aria-label="السورة والجزء والحزب، اضغط للفهرس"></button>
 <div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جارٍ تحميل نص المصحف…</div></div><div class="mutbox" id="mutbox" hidden></div>
 <div class="pnav" hidden><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
 <div class="nav nav-bottom">
@@ -749,13 +749,12 @@ function ayaWords(a){ // one HTML string per word, in the order of the print
   for(let i=0;i<=a.u.length;i++){ if(i===a.u.length||a.u[i]===' '){ out.push(spans(a,cls,st,i)); st=i+1; } }
   return out;
 }
-// «طبعة المصحف» shows one of two prints: the green band of pink flowers (his own printed copy, chosen first) or the 1405H print
-let PRINT='imggreen'; try{ PRINT=localStorage.getItem('mus.print')||'imggreen'; }catch(e){}
-let view=PRINT; try{ const v=localStorage.getItem('mus.view4'); view=(v==='img1405'&&!localStorage.getItem('mus.print'))?PRINT:(v||PRINT); }catch(e){}
-if(!window.ScanGreen&&view==='imggreen'){ view='img1405'; PRINT='img1405'; }
+// his words (Dec 17): «طبعة ١٤٠٥ … والغي المصاحف غير الطبعة دي ماعدا التجويد بالألوان ومصاحف توفيق ضمرة والغي نص المصحف خالص»: two views only
+let PRINT='img1405';
+let view=PRINT; try{ const v=localStorage.getItem('mus.view4'); view=(v==='imgtaj')?v:PRINT; }catch(e){}
 let TFRAME=true; try{ TFRAME=localStorage.getItem('mus.tframe')!=='0'; }catch(e){}
 let imagesOk=true, hidden=false; const IMGFAIL={};
-function setView(v){ if(v==='print') v=PRINT; view=v; aligned=false; try{localStorage.setItem('mus.view4',v)}catch(e){} render(); }
+function setView(v){ if(v==='print'||v==='text'||v==='imggreen') v=PRINT; view=v; aligned=false; try{localStorage.setItem('mus.view4',v)}catch(e){} render(); }
 function chipClass(a){ const k=a.s+':'+a.a, e=lastErrs[k]||[]; let c=''; if(e.some(x=>x.sev==='red')) c='red'; else if(e.length) c='yellow'; else if(doneUpto[k]) c='done'; return 'chip '+c+(sel===a?' sel':''); }
 // ---------- real page pictures with marks drawn on the words ----------
 const IMGSET={imggreen:{src:p=>ScanGreen.src(p),scan:true,an:()=>ScanGreen}, // the same Complex's print with the green band of pink flowers on white paper (public upload on the Internet Archive)
@@ -871,11 +870,9 @@ function hitItem(ev){ const im=$('pimg'); if(!im||!im.naturalWidth) return null;
   for(const o of it){ if(o.x0==null||y<o.y0||y>o.y1) continue; const d = x<o.x0?o.x0-x : x>o.x1?x-o.x1 : 0; if(d<bd){ bd=d; best=o; } }
   return bd<12?best:null; }
 function markViews(){ const sc=view==='img1405'||view==='imggreen';
-  document.querySelectorAll('#views button').forEach(b=>{ b.setAttribute('aria-pressed', String(b.dataset.v===view||(b.dataset.v==='print'&&sc))); if(!imagesOk && b.dataset.v!=='text') b.style.display='none'; });
+  document.querySelectorAll('#views button').forEach(b=>{ b.setAttribute('aria-pressed', String(b.dataset.v===view||(b.dataset.v==='print'&&sc))); if(!imagesOk) b.style.display='none'; });
   const w=$('psw'); if(!w) return;
-  if(sc&&imagesOk){ w.hidden=false; w.innerHTML='<button data-pr="imggreen" aria-pressed="'+(view==='imggreen')+'">الإطار الأخضر بالورود</button><button data-pr="img1405" aria-pressed="'+(view==='img1405')+'">طبعة ١٤٠٥ بالإطار المذهَّب</button>'; }
-  else if(view==='text'){ w.hidden=false; w.innerHTML='<button data-tf="1" aria-pressed="'+TFRAME+'">إطار الورود حول الصفحة</button>'; }
-  else { w.hidden=true; w.innerHTML=''; } }
+  w.hidden=true; w.innerHTML=''; }
 function render(){
   if(!D) return; markViews();
   hud();
@@ -971,10 +968,6 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
 // ---------- Library: qiraat mushafs and the sheikhs' books, embedded from the Internet Archive (linked, never copied) ----------
 // entry: [archive id or "id/book", title]; groups: [group title, entries]
 const MUSHAFS=[
- ['مصحف المدينة، طبعة مجمع الملك فهد سنة ١٤٠٥ هـ',[
- ['20260824_20260824_1513','طبعة ١٤٠٥ هـ بالإطار الأخضر المذهَّب (عالية الوضوح)'],
- ['mushaf_madinah_tercetak/01. مصحف المدينة ملون القديم - 1405_1984','طبعة ١٤٠٥ هـ بالإطار الملوَّن (ورق أصفر)'],
- ['quran_with_toc','طبعة ١٤٠٥ هـ بالأبيض والأسود (مفهرسة)']]],
  ['مصاحف القراءات بإشراف الشيخ توفيق ضمرة',[
  ['bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334','ورش عن نافع من طريق الأزرق'],
  ['bbbbbbbbbbbbbbbbbbbbb191016_1334','ورش عن نافع من طريق الأصبهاني'],
@@ -991,23 +984,8 @@ const MUSHAFS=[
  ['20vvvvvvvvvvvvvvvvvvvvvvvvv_1333','حفص، وبالهامش قراءة أبي جعفر'],
  ['20191016_vvvvvvvvvvvvvvvvvvvvvvvvvvvv','حفص، وبالهامش رواية يعقوب'],
  ['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','روح، وبالهامش ما خالف فيه رويس'],
- ['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','حفص، وبالهامش قراءة خلف العاشر']]],
- ['مصاحف دار الصحابة، إعداد الشيخ جمال الدين محمد شرف',[
- ['20210506_20210506_1355','القراءات العشر الصغرى، من طريقي الشاطبية والدرة (ملوَّن)'],
- ['sa71mir_gmail_201603','القراءات العشر الكبرى، من طريق طيبة النشر'],
- ['20251001_20251001_0658','القراءات السبع، من طريق الشاطبية']]],
- ['مصحف الحفظ الميسر',[
- ['quran-al-hifz-al-muyassar','النسخة المصوَّرة (رواية حفص)'],
- ['https://hefzmoyaser.net/hafs/','رواية حفص (يُفتح في موقعه الرسمي)'],
- ['https://hefzmoyaser.net/hafs_footnotes/','رواية حفص مع الحواشي (يُفتح في موقعه الرسمي)'],
- ['https://hefzmoyaser.net/warsh/','رواية ورش (يُفتح في موقعه الرسمي)'],
- ['https://hefzmoyaser.net/warsh_footnotes/','رواية ورش مع الحواشي (يُفتح في موقعه الرسمي)'],
- ['https://hefzmoyaser.net/qalun/','رواية قالون (يُفتح في موقعه الرسمي)'],
- ['https://hefzmoyaser.net/qalun_footnotes/','رواية قالون مع الحواشي (يُفتح في موقعه الرسمي)']]],
- ['مصحف دولة الكويت للقراءات العشر',[
- ['musshaf_kuweit','مصحف الكويت للقراءات العشر (ملوَّن)']]],
- ['مصحف الشيخ أحمد عيسى المعصراوي',[
- ['sa71mir_gmail_20160331_2034','مصحف التجويد، وبهامشه القراءات العشر المتواترة']]]];
+ ['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','حفص، وبالهامش قراءة خلف العاشر']]]];
+
 const BOOKS=[
  ['كتب الشيخ توفيق ضمرة',[
  ['1_20191016_20191016_1352','الإتقان في نطق بعض ألفاظ القرآن برواية حفص'],
