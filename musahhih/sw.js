@@ -1,5 +1,5 @@
 /* مُصحِّح التلاوة — keeps the program on the phone so it opens and corrects without internet. */
-const SHELL = 'shell-v41', PAGES = 'pages-v1', MEDIA = 'media-v1';
+const SHELL = 'shell-v42', PAGES = 'pages-v1', MEDIA = 'media-v1';
 const CORE = ['./', 'index.html', 'engine.js?v=22', 'riwaya.js?v=5', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'wordrules.js?v=2', 'tafsir.js?v=2', 'ada.js?v=4', 'durus.js?v=5','himma.js?v=3','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'infer-worker.js',
   'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
@@ -11,7 +11,8 @@ async function cacheFirst(req, name) {
 }
 async function networkFirst(req, name) {
   const c = await caches.open(name);
-  try { const r = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }); if (r.ok) c.put(req, r.clone()); return r; }
+  try { const r = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }); if (r.ok) { c.put(req, r.clone()); return r; }
+    const old = await c.match(req) || await c.match(req, { ignoreSearch: true }); return old || r; }   // a failed or half-published update never replaces a working copy
   catch (e) { const hit = await c.match(req) || await c.match(req, { ignoreSearch: true }); if (hit) return hit; throw e; }
 }
 self.addEventListener('fetch', e => {

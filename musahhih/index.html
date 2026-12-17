@@ -635,7 +635,7 @@ const TJP=['t6','t45','t246','t2','tg','tq'];
 const tjCache={};
 function tajClasses(a){
   const key=a.s+':'+a.a; if(tjCache[key]) return tjCache[key];
-  const cls=new Array(a.u.length).fill(''), g=Engine.chunk(a.p), used=new Set(a.m); let st=0;
+  const cls=new Array(a.u.length).fill(''); if(!window.Engine) return cls; const g=Engine.chunk(a.p), used=new Set(a.m); let st=0;
   g.forEach((grp,k)=>{
     let c=''; for(const [t] of (a.r[k]||[])){ const x=TJ[t]; if(x && (!c || TJP.indexOf(x)<TJP.indexOf(c))) c=x; }
     if(!c && (a.f||[]).includes(k)) c='tf';
