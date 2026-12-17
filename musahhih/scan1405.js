@@ -79,9 +79,13 @@ function make(CFG){
       if(ws.length){ const bw=Math.round(ws.reduce((p,q)=>p+q,0)/ws.length); if(bw>W*0.02&&bw<W*0.09){ BW=bw; Lf[1]=Lf[0]+bw; Rt[1]=Rt[0]-bw; T[1]=T[0]+bw; B[1]=B[0]-bw; } }
       // a faded top or bottom rule (some pages of this copy) is read too far in or not at all; the inner rules of the two
       // sides run straight on to the inner corners, so where they end is the inner top and bottom
-      if(a>0&&b>0){ const on=(x,y)=>Math.max(col[y*W+x-1],col[y*W+x],col[y*W+x+1])>0.5, side=y=>on(a,y)&&on(b,y)&&col[y*W+a+5]<0.5&&col[y*W+b-5]<0.5; // the paper just inside, so the run stops at the corner
-        const run=(y,step)=>{ let last=y,gap=0; while(y>1&&y<H-2&&gap<=6){ if(side(y)){ last=y; gap=0; } else gap++; y+=step; } return last; };
-        const yb=run(Math.floor(H*0.6),1), yt=run(Math.floor(H*0.4),-1);
+      if(a>0&&b>0){
+        // follow one side's inner rule up or down; it may drift a pixel or two on a slanting scan. It ends where the paper
+        // just inside it is coloured too (the inner corner) or where it stops
+        const follow=(x0,inw,y,step)=>{ let x=x0,last=y,gap=0;
+          while(y>1&&y<H-2&&gap<=6){ let hit=-1; for(let d=0;d<=2&&hit<0;d++){ if(col[y*W+x+d]>0.5) hit=x+d; else if(col[y*W+x-d]>0.5) hit=x-d; }
+            if(hit>=0&&col[y*W+hit+inw*5]<0.5){ x=hit; last=y; gap=0; } else gap++; y+=step; } return last; };
+        const yb=Math.max(follow(a,1,Math.floor(H*0.6),1),follow(b,-1,Math.floor(H*0.6),1)), yt=Math.min(follow(a,1,Math.floor(H*0.4),-1),follow(b,-1,Math.floor(H*0.4),-1));
         if(yb>B[1]&&yb-B[1]<W*0.08){ B[1]=yb; B[0]=yb+BW; } if(yt<T[1]&&T[1]-yt<W*0.08){ T[1]=yt; T[0]=yt-BW; } } }
     const top=T[1], bot=B[1], lft=Lf[1], rgt=Rt[1];
     if(bot-top<H*0.4||rgt-lft<W*0.4) return null;
