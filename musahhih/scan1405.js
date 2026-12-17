@@ -72,7 +72,13 @@ function make(CFG){
     // and a surah title may sit right under the border, so the inside starts a fixed border width (CFG.rules of the page width) in
     const band2=(f,from,to,step)=>{ if(!CFG.rules) return band(f,from,to,step); let y=from; while(y!==to&&f(y)<=0.15) y+=step; if(y===to) return null; return [y,y+step*Math.round(W*CFG.rules)]; };
     const T=band2(rf,0,Math.floor(H*0.4),1), B=band2(rf,H-1,Math.floor(H*0.6),-1), Lf=band2(cf,0,Math.floor(W*0.4),1), Rt=band2(cf,W-1,Math.floor(W*0.6),-1);
-    if(!T||!B||!Lf||!Rt) return null; const top=T[1], bot=B[1], lft=Lf[1], rgt=Rt[1];
+    if(!T||!B||!Lf||!Rt) return null;
+    // a faded top or bottom rule (the last page of his copy) is found too far in: the side borders run on to the corners,
+    // so their ends give the outer top and bottom too, and the outermost of the two readings is taken
+    if(CFG.rules){ const bw=Math.round(W*CFG.rules), sc=y=>{ let s=0,n=0; for(let x=Lf[0];x<Lf[0]+bw;x++){ s+=col[y*W+x]; n++; } for(let x=Rt[0]-bw;x<=Rt[0];x++){ s+=col[y*W+x]; n++; } return s/n; };
+      let yb=Math.floor(H*0.8); while(yb<H-1&&sc(yb+1)>0.15) yb++; if(yb>B[0]&&yb<H-1){ B[0]=yb; B[1]=yb-bw; }
+      let yt=Math.floor(H*0.2); while(yt>0&&sc(yt-1)>0.15) yt--; if(yt<T[0]&&yt>0){ T[0]=yt; T[1]=yt+bw; } }
+    const top=T[1], bot=B[1], lft=Lf[1], rgt=Rt[1];
     if(bot-top<H*0.4||rgt-lft<W*0.4) return null;
     // step inside the thin dark rule that lines the coloured band
     const pad=Math.round(W*0.01); return {x0:lft+pad,x1:rgt-pad,y0:top+pad,y1:bot-pad,out:[Lf[0],T[0],Rt[0],B[0]]}; }
