@@ -838,7 +838,7 @@ function renderImage(list){
     const ni=$('pimg'), pv=view, pp=page; ni.onload=()=>{ const S=SETDATA[pv]; if(IMGSET[pv].scan&&LAY&&S&&!S.boxes[pp]&&!(ASRUN()&&!hidden)){ try{ const r=IMGSET[pv].an().analyze(ni,LAY.pages[pp-1],idx); if(r){ S.boxes[pp]=r.rows; (S.ros||(S.ros={}))[pp]=r.ros||[]; S.paper[pp]=r.paper; S.frame[pp]=r.frame; const o=r.outer, W=r.W, H=r.H; S.crop[pp]=[Math.max(0,o[0]-W*0.012),Math.max(0,o[1]-H*0.058),Math.min(W,o[2]+W*0.012),Math.min(H,o[3]+H*0.045)]; } }catch(e){ console.warn(e); } } if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); ni.style.opacity=''; drawOverlay(); fitPage(); alignOnce(); }; ni.onerror=()=>{ imagesOk=false; view='text'; markViews(); render(); };
     if(!SETDATA[view]) loadSet(view).then(drawOverlay).catch(()=>{});
   }
-  drawOverlay(); markWhere(); if(IMGSET[view].scan) setTimeout(()=>{ for(const q of [page+1,page-1]) if(q>=1&&q<=604){ const i=new Image(); i.crossOrigin='anonymous'; i.src=IMGSET[view].src(q); } },600);
+  drawOverlay(); markWhere(); if(IMGSET[view].scan){ const PS=IMGSET[view], P0=page; setTimeout(()=>{ for(const q of [P0+1,P0-1]) if(q>=1&&q<=604){ const i=new Image(); i.crossOrigin='anonymous'; i.src=PS.src(q); } },600); }
   const show = sel && list.includes(sel) ? sel : null;
   $('ayabox').innerHTML = show ? '<div class="ayabox q">'+ayaHTML(show)+'</div><button class="go" data-mut="'+show.s+':'+show.a+'">متشابهات هذه الآية</button>' : '';
 }
