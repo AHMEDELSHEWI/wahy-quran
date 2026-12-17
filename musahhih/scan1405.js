@@ -31,6 +31,18 @@
     if(top<0||bot<0||lft<0||rgt<0||bot-top<H*0.4||rgt-lft<W*0.4) return null;
     return {x0:lft+2,x1:rgt-2,y0:top+2,y1:bot-2}; }
 
+  // the frame found from its coloured border instead: rows and columns where the middle of the page is mostly colour
+  function frameC(P){ const {W,H,col}=P, cx0=Math.floor(W*0.3), cx1=Math.floor(W*0.7), cy0=Math.floor(H*0.3), cy1=Math.floor(H*0.7);
+    const rf=y=>{ let s=0; for(let x=cx0;x<cx1;x++) s+=col[y*W+x]; return s/(cx1-cx0); }, cf=x=>{ let s=0; for(let y=cy0;y<cy1;y++) s+=col[y*W+x]; return s/(cy1-cy0); };
+    let top=-1,bot=-1,lft=-1,rgt=-1;
+    for(let y=Math.floor(H*0.3);y>=0;y--) if(rf(y)>0.3){ top=y; break; }
+    for(let y=Math.floor(H*0.7);y<H;y++) if(rf(y)>0.3){ bot=y; break; }
+    for(let x=Math.floor(W*0.3);x>=0;x--) if(cf(x)>0.3){ lft=x; break; }
+    for(let x=Math.floor(W*0.7);x<W;x++) if(cf(x)>0.3){ rgt=x; break; }
+    if(top<0||bot<0||lft<0||rgt<0||bot-top<H*0.4||rgt-lft<W*0.4) return null;
+    // step inside the thin dark rule that lines the coloured band
+    const pad=Math.round(W*0.012); return {x0:lft+pad,x1:rgt-pad,y0:top+pad,y1:bot-pad}; }
+
   // fifteen equal lines, placed so that their borders fall where the page has the least ink
   function bands(P,R,n){ const {W,ink}=P, h=R.y1-R.y0, prof=new Float32Array(h+1);
     for(let y=R.y0;y<=R.y1;y++){ let s=0; for(let x=R.x0;x<=R.x1;x++) s+=ink[y*W+x]; prof[y-R.y0]=s; }
@@ -54,7 +66,7 @@
 
   // rows in the format the page code reads: [y0,y1,[x0,x1, x0,x1, ...]] in the picture's own pixels
   function analyze(img,lines,idx){
-    const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW), R=frame(P); if(!R) return null;
+    const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW), R=frameC(P)||frame(P); if(!R) return null;
     const k=img.naturalWidth/AW, cn=counts(lines,idx), n=lines.length, B=bands(P,R,n===15?15:n);
     const rows=cn.map((c,i)=>{ const [y0,y1]=B[i]; if(typeof c==='string') return [Math.round(y0*k),Math.round(y1*k),[]];
       const xs=cutLine(P,R,y0,y1,c), bx=[]; for(const [x0,x1] of xs) bx.push(Math.round(x0*k),Math.round(x1*k)); return [Math.round(y0*k),Math.round(y1*k),bx]; });
