@@ -90,10 +90,10 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .hud.bump{animation:hb .6s}@keyframes hb{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
 .fab{width:68px;height:68px;border-radius:50%;border:0;background:#2e9e4a;color:#fff;font-size:30px;font-weight:700;box-shadow:0 4px 14px rgba(46,158,74,.45)}
 .fab.on{background:#c8102e;box-shadow:0 0 0 8px rgba(200,16,46,.15)}
-.e-red{color:var(--red)!important;background:#fde7ea;border-radius:3px}
-.e-yellow{color:#8a5a00!important;background:#fff1cc;border-radius:3px}
+.e-red{color:var(--red)!important}
+.e-yellow{color:#c27700!important}
 .e-ins{box-shadow:inset 0 -3px 0 var(--red)}
-.e-done{color:#0b5a40}
+.e-done{}.hide .aya .e-done{color:var(--ink)!important}
 .err.okd{opacity:.75;border-color:#2e9e4a}.okb{font-size:14px}
 .views .dsel{flex:1 1 0;min-width:0;font-size:14px;padding:6px 2px;min-height:38px;border-radius:10px;border:1px solid var(--line,#ccc);background:#fff;color:inherit;font-family:inherit;text-align:center}
 #dmD{position:fixed;inset:0;z-index:60;background:#fff;display:none;flex-direction:column}#dmD.on{display:flex}#dmD .dh{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #ddd;background:#fbfaf6}#dmD .dh b{flex:1;font-size:15px}#dmD iframe{flex:1;border:0;width:100%}#dmD .go{font:inherit;font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28;text-decoration:none}#dmD .dn{font-size:12px;color:#555;padding:4px 10px}
@@ -115,6 +115,8 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .imgwrap{text-align:center;background:#fff;touch-action:pan-y}.pic{position:relative;max-width:640px;margin:0 auto;user-select:none;-webkit-user-select:none}.pic img{width:100%;height:auto;display:block;-webkit-user-drag:none}
 .page.pg-img{padding:6px;background:#fff}
 .ov{position:absolute;inset:0;pointer-events:none}.ov i{position:absolute;border-radius:4px}
+/* the wrong letters only: a colour laid over the page with 'lighten' turns the dark ink red (or amber) and leaves the paper as it is */
+.ov .lr,.ov .ly{border-radius:0;mix-blend-mode:lighten}.ov .lr{background:#d0101e}.ov .ly{background:#e08a00}
 .ov .mr{background:rgba(200,16,46,.28);box-shadow:inset 0 -3px 0 #c8102e}.ov .my{background:rgba(255,184,0,.32);box-shadow:inset 0 -3px 0 #d88a00}
 .ov .md{background:rgba(46,158,74,.22)}.ov .mc{background:rgba(46,158,74,.38);box-shadow:inset 0 -3px 0 #2e9e4a}.ov .ms{background:rgba(15,107,79,.10);box-shadow:inset 0 0 0 1px rgba(15,107,79,.35)}
 .ov .mh{background:var(--paper,#fbfaf7);border-radius:0}.ov .mb svg{width:100%;height:100%;display:block;overflow:visible}.ov .mb .o{fill:var(--paper,#fbfaf7);stroke:#3d3d3d;stroke-width:2.2}.ov .mb .i{fill:none;stroke:#3d3d3d;stroke-width:1.1}.ov .mb .fl{fill:var(--paper,#fbfaf7);stroke:#3d3d3d;stroke-width:1.3}.ov .mb .lf{fill:none;stroke:#3d3d3d;stroke-width:1.4;stroke-linecap:round}.ov .mb text{font:bold 19px 'Amiri','Amiri Quran Local',serif;fill:#2b2b2b;text-anchor:middle;dominant-baseline:middle}.ov .mg{background:#e4e1da;border-radius:0}.ov .mo{background:none 0 0/100% 100% no-repeat;border-radius:0;outline:0;box-shadow:none}
@@ -699,7 +701,7 @@ function tajClasses(a){
 function ayaCls(a){
   const errs = lastErrs[a.s+':'+a.a]||[], cls = new Array(a.u.length).fill(''), ins=new Set();
   const tj=tajClasses(a); for(let i=0;i<cls.length;i++) cls[i]=tj[i];
-  const dn = doneUpto[a.s+':'+a.a]||0; for(let i=0;i<dn&&i<cls.length;i++) cls[i]=(cls[i]?cls[i]+' ':'')+'e-done';
+  let dn = doneUpto[a.s+':'+a.a]||(lastErrs[a.s+':'+a.a]?a.u.length:0); if(dn>0&&dn<a.u.length){ const sp=a.u.indexOf(' ',dn); dn=sp<0?a.u.length:sp; }   // shown a whole word at a time for(let i=0;i<dn&&i<cls.length;i++) cls[i]=(cls[i]?cls[i]+' ':'')+'e-done';
   for(const e of errs){ if(e.uth[0]===e.uth[1]){ ins.add(Math.max(0,e.uth[0]-1)); continue; } for(let i=e.uth[0];i<e.uth[1]&&i<cls.length;i++) cls[i]= (cls[i].includes('e-red')||e.sev==='red')?'e-red':'e-yellow'; }
   return cls.map((c,i)=>(c+(ins.has(i)?' e-ins':'')).trim()||null);
 }
@@ -751,9 +753,9 @@ function marksFor(a){ // word index -> 'r' | 'y' | 'd'
   else if(errs.length||lastErrs[k]) for(let w=0;w<=a.u.split(' ').length;w++) m[w]='d';
   m.L={}; const LET=/[\u0621-\u063A\u0641-\u064A\u0671]/;
   for(const e of errs){ const w0=wordOfChar(a,e.uth[0]), w1=wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1)); for(let w=w0;w<=w1;w++) m[w]=(e.sev==='red'||m[w]==='r')?'r':'y';
-    if(e.sev==='red'&&w0===w1){ let ws=a.u.lastIndexOf(' ',e.uth[0]-1)+1, we=a.u.indexOf(' ',e.uth[0]); if(we<0) we=a.u.length; const base=[]; for(let i=ws;i<we;i++) if(LET.test(a.u[i])) base.push(i);
+    if(w0===w1){ const sv=e.sev==='red'?'r':'y'; let ws=a.u.lastIndexOf(' ',e.uth[0]-1)+1, we=a.u.indexOf(' ',e.uth[0]); if(we<0) we=a.u.length; const base=[]; for(let i=ws;i<we;i++) if(LET.test(a.u[i])) base.push(i);
       let f=base.findIndex(i=>i>=e.uth[0]&&i<Math.max(e.uth[1],e.uth[0]+1)), l=-1; base.forEach((i,j)=>{ if(i>=e.uth[0]&&i<Math.max(e.uth[1],e.uth[0]+1)) l=j; });
-      if(f<0){ f=Math.max(0,base.filter(i=>i<e.uth[0]).length-1); l=f; } if(base.length) (m.L[w0]=m.L[w0]||[]).push([f/base.length,(l+1)/base.length]); } }
+      if(f<0){ f=Math.max(0,base.filter(i=>i<e.uth[0]).length-1); l=f; } if(base.length) (m.L[w0]=m.L[w0]||[]).push([f/base.length,(l+1)/base.length,sv]); } }
   return m; }
 let BAN=null; fetch('data/banners.json?v=1').then(r=>r.json()).then(j=>{ BAN=j; if(hidden) drawOverlay(); }).catch(()=>{});
 let MKS=null; fetch('data/markers.json?v=1').then(r=>r.json()).then(j=>{ MKS=j; if(hidden) drawOverlay(); }).catch(()=>{});
@@ -793,18 +795,20 @@ function hideHTML(it,W,H,cache){ // hidden text, Tarteel-like: plain page, faint
   if(SC) for(const q of RO) if(q[4]){ const [x0,y0,x1,y1,u]=q[4]; h+='<i class="mo" style="left:'+pct(x0,W)+';top:'+pct(y0,H)+';width:'+pct(x1-x0,W)+';height:'+pct(y1-y0,H)+';background-image:url('+u+')"></i>'; } // every ayah number alike and complete, over the hidden text
   if(!SC) for(const m of mk){ const a=idx[m[0]+':'+m[1]]; if(!a) continue; h+=box('mb',m[2]-d/2,m[2]+d/2,m[3]-dh*0.56,m[3]+dh*0.44,MARK_SVG(AR(m[1]))); }
   return h; }
+const LIVE_ON=()=>{ try{ return !!live; }catch(e){ return false; } };
 function overlayHTML(v,W,H){
   const it=pageItems(v,page); if(!it) return ''; let h=''; const cache={};
   if(hidden) h+=hideHTML(it,W,H,cache);
   for(const o of it){
-    if(o.k.startsWith('B:')){ const st=BSTATE[o.k.slice(2)]; if(!st) continue; const c=st==='r'?'mr':st==='y'?'my':'md';
+    if(o.k.startsWith('B:')){ const st=BSTATE[o.k.slice(2)]; if(!st) continue; if(st==='d') continue; const c=st==='r'?'lr':'ly';
       h+='<i class="'+c+'" style="left:15%;top:'+(o.y0/H*100).toFixed(2)+'%;width:70%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; continue; }
     const a=idx[o.k], m=cache[o.k]||(cache[o.k]=marksFor(a)), mk=o.w<0?'':m[o.w]||'';
-    let c=''; if(mk==='r') c='mr'; else if(mk==='y') c='my'; else if(mk==='d') c=o.w===m.cur?'md mc':'md'; else if(sel===a) c='ms';
+    // no boxes on words read rightly (they only confuse); a mistake colours the ink of its wrong letters, the rest of the word stays as printed
+    let c=''; if(mk==='r') c='lr'; else if(mk==='y') c='ly'; else if(sel===a&&!hidden&&!LIVE_ON()&&mk!=='d') c='ms';
     if(!c) continue;
-    if(mk==='r'&&m.L&&m.L[o.w]){ const L0=Math.min(o.x0,o.x1), R0=Math.max(o.x0,o.x1), wd=R0-L0; // only the wrong letters, counted from the right
-      for(const [f0,f1] of m.L[o.w]){ let xb=R0-f0*wd+wd*0.06, xa=R0-f1*wd-wd*0.06; if(xb-xa<wd*0.2){ const c2=(xa+xb)/2; xa=c2-wd*0.1; xb=c2+wd*0.1; } xa=Math.max(L0-2,xa); xb=Math.min(R0+2,xb);
-        h+='<i class="mr" style="left:'+(xa/W*100).toFixed(2)+'%;top:'+(o.y0/H*100).toFixed(2)+'%;width:'+((xb-xa)/W*100).toFixed(2)+'%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; }
+    if((mk==='r'||mk==='y')&&m.L&&m.L[o.w]){ const L0=Math.min(o.x0,o.x1), R0=Math.max(o.x0,o.x1), wd=R0-L0; // only the wrong letters, counted from the right
+      for(const [f0,f1,sv] of m.L[o.w]){ let xb=R0-f0*wd+wd*0.04, xa=R0-f1*wd-wd*0.04; if(xb-xa<wd*0.16){ const c2=(xa+xb)/2; xa=c2-wd*0.08; xb=c2+wd*0.08; } xa=Math.max(L0-2,xa); xb=Math.min(R0+2,xb);
+        h+='<i class="'+(sv==='r'?'lr':'ly')+'" style="left:'+(xa/W*100).toFixed(2)+'%;top:'+(o.y0/H*100).toFixed(2)+'%;width:'+((xb-xa)/W*100).toFixed(2)+'%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; }
       continue; }
     h+='<i class="'+c+'" style="left:'+(o.x0/W*100).toFixed(2)+'%;top:'+(o.y0/H*100).toFixed(2)+'%;width:'+((o.x1-o.x0)/W*100).toFixed(2)+'%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; }
   return h; }
