@@ -198,7 +198,9 @@ window.RiwX = (() => {
       }
       if (!f) f = C.find(x => x.kind === 'sakt');
       if (f && f.kind === 'sakt' && sakt(ay, f, e, errs.tm) === 'drop') continue;
-      if (f && f.kind === 'sakt' && errs.tm && errs.tm.sk) f = null;   // the sakt itself was measured above: the rest of the word is judged as any other
+      // the sakt itself was measured above: the rest of the word is judged as any other. The hamza right after the pause is
+      // often not heard, or heard as another letter, by the listening model (Sheikh Sufi's Khalaf, Dec 17): there, check only
+      if (f && f.kind === 'sakt' && errs.tm && errs.tm.sk) { if (!(/ء/.test(e.exp || '') || /[ءأإؤئ]/.test(ay.u.slice(e.uth[0], e.uth[1])))) f = null; }
       if (f) { const wd = ay.u.split(' ').slice(f.w0, f.w1 + 1).join(' ');
         if (f.kind === 'other' || f.kind === 'ya_idafa' || f.kind === 'ya_zaida' || f.kind === 'waqf_rasm') { if (!ay.riwOk.includes(wd)) ay.riwOk.push(wd); continue; }   // this rawi's own reading of the word: not an error
         out.push({ ...e, sev: 'yellow', riw: FK_NAME[f.kind] || 'خلاف القراء' }); continue; }
