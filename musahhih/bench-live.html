@@ -23,7 +23,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 </div>
 <div id="sum"></div>
 <details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
-<script src="engine.js?v=25"></script>
+<script src="engine.js?v=26"></script>
 <script src="riwaya.js?v=6"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
@@ -150,7 +150,7 @@ async function live(ai,x){
   for(let k=0;k<3&&!ev;k++) take(await tr.step(false)); if(!ev&&tr.mode==='track') take(await tr.step(true));
   return {errs:ev?ev.errs:(tr.errs[key]||[]), ev, lost};
 }
-async function second(ay,ev){ if(!ev||!ev.audio||ev.audio.length>16000*29.5) return null; const o=await infer(ev.audio); return Engine.recheck(ay,ev.g0||0,o.lp,o.T,o.V,D.vocab); }
+async function second(ay,ev){ if(!ev||!ev.audio) return null; const o=await Engine.inferLong(ev.audio,run16); return Engine.recheck(ay,ev.g0||0,o.lp,o.T,o.V,D.vocab); }
 const red=E=>E?E.filter(e=>e.sev==='red').length:0, yel=E=>E?E.filter(e=>e.sev!=='red').length:0;
 async function runRiw(){
   const q=new URLSearchParams(location.search), only=q.get('riw').split(','), N=+$('n').value, mflag=q.get('mflag')==='1'; await RiwX.ready();

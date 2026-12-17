@@ -690,7 +690,7 @@
         const endAbs = lastPred >= 0 ? absOf(gT1(lastPred) + 1) : S.end;
         // the whole ayah's sound, kept before it is forgotten: for the second, whole-ayah judgement and for «اسمع نفسك»
         let audio = null; { const a0 = Math.max(S.base, (this.ayS ?? S.base) - 0.15 * SR), a1 = Math.min(S.end, endAbs + 0.3 * SR);
-          if (a1 > a0) { audio = new Float32Array(a1 - a0); for (let i = 0; i < audio.length; i++) audio[i] = S.sample(a0 + i); } }
+          if (a1 > a0 && (this.ayS ?? S.base) >= S.base) { audio = new Float32Array(a1 - a0); for (let i = 0; i < audio.length; i++) audio[i] = S.sample(a0 + i); } }
         out.events.push({ t: 'ayah', ai: this.ai, errs: this.errs[kk] || [], audio, g0: this.ayG0 || 0, basmFor: this.ai === this.basm ? this.basmFor : undefined });
         const from = Math.max(S.base, endAbs - 0.35 * SR); let nx = -1;
         if (this.ai === this.basm) { nx = this.basmFor ?? -1; this.basmFor = null; if (nx < 0) this.expectStart = true; }
@@ -736,5 +736,20 @@
       return Float32Array.from(out);
     }
   }
-  root.Engine = { Resampler, recheck, setAdapt, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  // the model hears at most 30 s at once: a longer ayah is heard in 28 s pieces that overlap by 4 s, and each
+  // output frame is taken from the piece where it lies farthest from an edge (same frame clock as one whole pass)
+  async function inferLong(audio, run) {
+    const LEN = 28 * SR, STEP = 24 * SR;
+    if (audio.length <= LEN) { const inp = prepareInput(audio); return run(inp.data, inp.T); }
+    const parts = []; for (let s0 = 0; ; s0 += STEP) { const s1 = Math.min(audio.length, s0 + LEN); parts.push([s0, s1]); if (s1 >= audio.length) break; }
+    const Tall = Math.floor((audio.length + 0.8 * SR) / (2 * HOP)); let out = null, V = 0;
+    for (let i = 0; i < parts.length; i++) {
+      const [s0, s1] = parts[i], inp = prepareInput(audio.subarray(s0, s1)), r = await run(inp.data, inp.T), off = s0 / (2 * HOP);
+      if (!out) { V = r.V; out = new Float32Array(Tall * V); }
+      const lo = i === 0 ? 0 : Math.round((s0 + (LEN - STEP) / 2) / (2 * HOP)), hi = i === parts.length - 1 ? Tall : Math.round((parts[i + 1][0] + (LEN - STEP) / 2) / (2 * HOP));
+      for (let g = lo; g < hi; g++) { const t = g - off; if (t < 0 || t >= r.T) continue; out.set(r.lp.subarray(t * V, t * V + V), g * V); }
+    }
+    return { lp: out, T: Tall, V };
+  }
+  root.Engine = { inferLong, Resampler, recheck, setAdapt, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
