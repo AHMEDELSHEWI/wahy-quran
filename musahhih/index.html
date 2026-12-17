@@ -211,7 +211,7 @@ footer a{color:var(--green)}
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=22"></script>
 <script src="riwaya.js?v=5"></script>
 <script src="mutashabih.js?v=1"></script>
-<script src="wordrules.js?v=2"></script><script src="tafsir.js?v=2"></script><script src="ada.js?v=4"></script><script src="durus.js?v=5"></script><script src="himma.js?v=2"></script>
+<script src="wordrules.js?v=2"></script><script src="tafsir.js?v=2"></script><script src="ada.js?v=4"></script><script src="durus.js?v=5"></script><script src="himma.js?v=3"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -1113,7 +1113,7 @@ $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden;
     const r=await fetch('data/hafs.json?v=2'); const total=+r.headers.get('content-length')||0; const rd=r.body.getReader(); const parts=[]; let got=0;
     for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; $('load').textContent='جارٍ تحميل نص المصحف… '+AR(Math.round(got/1048576*10)/10)+' ميجا'+(total&&total>got?' من '+AR(Math.round(total/1048576*10)/10):''); }
     const all=new Uint8Array(got); let o=0; for(const p of parts){ all.set(p,o); o+=p.length; }
-    D=JSON.parse(new TextDecoder().decode(all)); ayat=D.ayat; D.rules['41']=['مد البدل','Badal Madd','count','MaddRule','BadalMaddRule']; try{ RiwX.apply(Riw.cur(),ayat); }catch(e){ console.warn(e); } for(const a of ayat) idx[a.s+':'+a.a]=a; ELog.badge(); try{ Himma.init(); }catch(e){ console.warn(e); } $('riwSlot').innerHTML=Riw.sel(); if(Riw.cur()!=='hafs'){ Mutashabih.build(ayat); mutReady=true; } Riw.msg();
+    D=JSON.parse(new TextDecoder().decode(all)); ayat=D.ayat; D.rules['41']=['مد البدل','Badal Madd','count','MaddRule','BadalMaddRule']; try{ RiwX.apply(Riw.cur(),ayat); }catch(e){ console.warn(e); } for(const a of ayat) idx[a.s+':'+a.a]=a; ELog.badge(); try{ Himma.init({get ayat(){ return ayat; },get D(){ return D; },pageOf,go,Cmp,select:a=>{ sel=a; }}); }catch(e){ console.warn(e); } $('riwSlot').innerHTML=Riw.sel(); if(Riw.cur()!=='hafs'){ Mutashabih.build(ayat); mutReady=true; } Riw.msg();
     Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals); fetch('data/stops.json?v=1').then(r=>r.json()).then(Engine.setStops).catch(()=>{});
     try{ const er=await fetch('data/extra.json?v=1'); if(er.ok){ EXTRA=await er.json(); for(const x of EXTRA) idx[x.s+':'+x.a]=x; } }catch(e){}
     try{ const lr=await fetch('data/layout1405.json?v=1'); if(lr.ok) LAY=await lr.json(); }catch(e){}
