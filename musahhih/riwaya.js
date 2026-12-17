@@ -105,8 +105,15 @@ window.RiwX = (() => {
   }
   const WHY = { kabir: 'الإدغام الكبير', silah: 'صلة ميم الجمع', ibdal: 'إبدال الهمزة الساكنة حرف مد', naql: 'نقل حركة الهمزة إلى الساكن قبلها', tashil: 'تسهيل الهمزة أو إسقاطها', ghunnah: 'الإدغام بلا غنة في الواو والياء', imala: 'الإمالة أو التقليل', raLam: 'ترقيق الراء أو تغليظ اللام' };
   // what this reader's rules change in the list of errors
-  function adjust(ay, errs) {
+  // full = the whole ayah (from ay.judgedFrom on) was judged: a word this rawi reads unlike Hafs, heard with no difference
+  // from Hafs's reading, was most likely read as Hafs reads it. Measured on correct recitations (bench-live.html, riwset=farsh):
+  // flagged as review (yellow) only, never as an error.
+  const LEAK_OK = new Set(['warsh']);   // measured so far: Warsh (Husary, Abdul Basit): Hafs's reading heard 21 of 21, false 2 of 21
+  function adjust(ay, errs, full) {
     if (curKey === 'hafs' || !ay) return errs; const pr = P[curKey], S = ay.spots || [], out = [], F = farshOf(ay); ay.riwOk = [];
+    if (full && LEAK_OK.has(curKey)) { const W = words(ay.u), from = ay.judgedFrom || 0;
+      for (const f of F) { if (f.kind !== 'other' || !W[f.w0] || !W[f.w1]) continue; const u0 = W[f.w0][0], u1 = W[f.w1][1]; if (u0 < from) continue;
+        if (!errs.some(e => e.uth && e.uth[0] < u1 && e.uth[1] > u0)) out.push({ uth: [u0, u1], kind: 'riwaya', exp: '', got: '', sev: 'yellow', conf: 1, hafsLeak: 1 }); } }
     for (const e of errs) {
       if (!e.uth) { out.push(e); continue; }
       const w0 = wordIdx(ay.u, e.uth[0]), w1 = wordIdx(ay.u, Math.max(e.uth[0], e.uth[1] - 1)), f = F.find(x => w1 >= x.w0 && w0 <= x.w1);
