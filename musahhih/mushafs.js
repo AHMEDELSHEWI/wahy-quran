@@ -26,7 +26,7 @@
 #mrD .mv{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;background:#fff;touch-action:pan-y pinch-zoom;position:relative}
 #mrD .mv img,#mrD .mv canvas{display:block;max-width:100%;max-height:100%;height:auto;margin:0 auto;object-fit:contain;user-select:none;-webkit-user-drag:none}
 #mrD .mv.zoom{display:block}#mrD .mv.zoom img,#mrD .mv.zoom canvas{max-width:none;max-height:none;width:200%}
-#mrD .ms{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#6a756f;pointer-events:none}
+#mrD .ms{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:#34443b;pointer-events:none;padding:0 18px;text-align:center;line-height:1.7}
 #mrD .mb{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #e3e0d6;background:#fbfaf6}
 #mrD .mb .pn{flex:1;text-align:center;font-size:16px;font-weight:600}
 #mrJ{border:1px solid #cfd8d2;border-radius:14px;padding:14px;max-width:420px;width:92vw;background:#fff;color:#1d2b24}#mrJ::backdrop{background:rgba(0,0,0,.25)}
@@ -75,6 +75,7 @@
     const V=$('mrV'); V.scrollTop=0; V.scrollLeft=0;
     if(leaf(p)==null){ const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
     if(pdfKey){ $('mrS').textContent='يُفتح من جهازك…'; drawPdf(p,my).catch(()=>{ if(my!==tok) return; pdfKey=''; show(p); }); return; }
+    { const o=V.querySelector('img,canvas'); if(o) o.style.opacity='.2'; }       // the old page fades, so it is not taken for the new one
     $('mrS').textContent='تُحمَّل الصفحة…';
     const im=new Image(); im.decoding='async'; im.alt='صفحة '+ARN(p); let tries=0;
     im.onload=()=>{ if(my!==tok) return; const old=V.querySelector('img,canvas'); if(old) old.remove(); im.style.maxHeight=V.classList.contains('zoom')?'none':(V.clientHeight+'px'); V.insertBefore(im,$('mrS')); $('mrS').textContent='';
