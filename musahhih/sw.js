@@ -1,6 +1,6 @@
 /* مُصحِّح التلاوة — keeps the program on the phone so it opens and corrects without internet. */
-const SHELL = 'shell-v52', PAGES = 'pages-v1', MEDIA = 'media-v1';
-const CORE = ['./', 'index.html', 'engine.js?v=24', 'riwaya.js?v=5', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'wordrules.js?v=2', 'tafsir.js?v=2', 'ada.js?v=4', 'durus.js?v=5','himma.js?v=4','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'infer-worker.js',
+const SHELL = 'shell-v53', PAGES = 'pages-v1', MEDIA = 'media-v1';
+const CORE = ['./', 'index.html', 'engine.js?v=24', 'riwaya.js?v=5', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'wordrules.js?v=2', 'tafsir.js?v=2', 'ada.js?v=4', 'durus.js?v=5','himma.js?v=4','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=1', 'infer-worker.js',
   'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -19,6 +19,7 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === location.origin) {
+    if (u.pathname.includes('/__lib/')) return;   // a saved library book: the Android app serves it from the phone itself
     if (isPage(u)) { e.respondWith(cacheFirst(req, PAGES)); return; }
     // the program itself: always try the newest copy first, so updates still arrive; the saved copy works offline
     e.respondWith(networkFirst(req, SHELL)); return;

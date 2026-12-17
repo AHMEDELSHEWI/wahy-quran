@@ -97,6 +97,13 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .err.okd{opacity:.75;border-color:#2e9e4a}.okb{font-size:14px}
 .views .dsel{flex:1 1 0;min-width:0;font-size:14px;padding:6px 2px;min-height:38px;border-radius:10px;border:1px solid var(--line,#ccc);background:#fff;color:inherit;font-family:inherit;text-align:center}
 #dmD{position:fixed;inset:0;z-index:60;background:#fff;display:none;flex-direction:column}#dmD.on{display:flex}#dmD .dh{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #ddd;background:#fbfaf6}#dmD .dh b{flex:1;font-size:15px}#dmD iframe{flex:1;border:0;width:100%}#dmD .go{font:inherit;font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28;text-decoration:none}#dmD .dn{font-size:12px;color:#555;padding:4px 10px}
+#dmD .dn a{color:#0F6B4A}#dmD .dp,#lbD .dp{display:flex;gap:8px;align-items:center;padding:4px 10px;font-size:13px}#dmD [hidden],#lbD [hidden]{display:none!important}
+#dmD .bar,#lbD .bar{flex:1;height:8px;background:#e6ece7;border-radius:6px;overflow:hidden;min-width:60px}#dmD .bar i,#lbD .bar i{display:block;height:100%;width:0;background:#0F6B4A}
+#dmD .dt{display:flex;gap:6px;padding:4px 10px;overflow-x:auto}#dmD .dt .on{background:#0F6B4A;color:#fff}
+#dmV{flex:1;overflow:auto;background:#eeede8;-webkit-overflow-scrolling:touch}#dmV .pgs{width:calc(100% * var(--z,1));margin:0 auto}#dmV .pg{width:100%;background:#fff;margin:0 0 6px;aspect-ratio:.7}#dmV canvas{width:100%;height:auto;display:block}
+#dmD .vz{display:flex;gap:14px;justify-content:center;align-items:center;padding:6px;border-top:1px solid #ddd;background:#fbfaf6;font-size:14px}#dmD .vz .go{min-width:44px;font-size:18px}
+#lbD{position:fixed;inset:0;z-index:61;background:#fff;display:none;flex-direction:column}#lbD.on{display:flex}#lbD .dh{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #ddd;background:#fbfaf6}#lbD .dh b{flex:1;font-size:16px}#lbD .go{font:inherit;font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28;text-decoration:none}#lbD .go.main{background:#0F6B4A;color:#fff;border-color:#0F6B4A}
+#lbD .sum{padding:8px 12px;font-size:14px;line-height:1.7;border-bottom:1px solid #eee}#lbD .sum a{color:#0F6B4A}#lbD .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#lbD .ls{flex:1;overflow:auto;padding:4px 10px 20px}#lbD h4{margin:12px 0 4px;font-size:14px;color:#0F6B4A}#lbD .it{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0ec;font-size:14px}#lbD .it .nm{flex:1;line-height:1.5}#lbD .it small{display:block;color:#666;font-size:12px}
 .vrow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin-bottom:8px}.vrow .views{margin-bottom:0}
 .vmic{border:0;border-radius:24px;background:#2e9e4a;color:#fff;font-weight:700;padding:8px 16px;font-size:15px;box-shadow:0 2px 8px rgba(46,158,74,.35)}.vmic.on{background:#c0392b}
 .riwRmz{flex:0 0 100%;font-size:14px;color:#3d5a47;line-height:1.6}
@@ -874,7 +881,6 @@ const MUSHAFS=[
  ['https://hefzmoyaser.net/qalun/','رواية قالون (يُفتح في موقعه الرسمي)'],
  ['https://hefzmoyaser.net/qalun_footnotes/','رواية قالون مع الحواشي (يُفتح في موقعه الرسمي)']]],
  ['مصحف دولة الكويت للقراءات العشر',[
- ['920-mshafqrat','مصحف الكويت للقراءات العشر (النسخة الأصلية)'],
  ['musshaf_kuweit','مصحف الكويت للقراءات العشر (ملوَّن)']]],
  ['مصحف الشيخ أحمد عيسى المعصراوي',[
  ['sa71mir_gmail_20160331_2034','مصحف التجويد، وبهامشه القراءات العشر المتواترة']]]];
@@ -937,28 +943,142 @@ const BOOKS=[
  ['qiraat-ashr/Qiraat_Ashr_3','البدور الزاهرة (الجزء الثالث)'],
  ['qiraat-ashr/Qiraat_Ashr_4','البدور الزاهرة (الجزء الرابع)']]]];
 (function(){
+  // In the Android app the files are downloaded once at their original quality and kept on the phone.
+  // In a browser page this is not possible: the Internet Archive does not let web pages read its files.
+  const LIB=window.MusahhihLib||null, APK='https://github.com/AHMEDELSHEWI/wahy-quran/releases/latest/download/musahhih.apk';
+  const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+  let LD=null; const libData=async()=>{ if(!LD){ try{ LD=await (await fetch('data/library.json?v=1')).json(); }catch(e){ LD=null; } } return LD; };
+  const filesOf=id=>{ const [item,book]=id.split('/'); const all=(LD&&LD[item])||[]; const fs=book?all.filter(f=>f[0]===book+'.pdf'):all;
+    return fs.map(([n,z])=>({path:item+'/'+n,size:z,key:'f'+z})); };      // the key is the file's exact size, so a file shared by two entries is kept once
+  const SZ=b=>b>=1073741824?AR((b/1073741824).toFixed(1)).replace('.','٫')+' غيغابايت':AR(Math.max(1,Math.round(b/1048576)))+' ميغابايت';
+  const stat=keys=>{ if(!LIB||!keys.length) return {}; try{ return JSON.parse(LIB.status(JSON.stringify(keys))); }catch(e){ return {}; } };
+  const isDone=(s,k)=>s[k]&&s[k].s==='done';
+  const allEntries=()=>{ const out=[]; [...MUSHAFS,...BOOKS].forEach(([g,l])=>l.forEach(([id,n])=>{ if(!/^https:/.test(id)) out.push({id,n,g}); })); return out; };
+  const uniq=fs=>{ const m=new Map(); fs.forEach(f=>m.set(f.key,f)); return [...m.values()]; };
+  const libURL=k=>new URL('__lib/'+k+'.pdf',document.baseURI).href;
+
+  // ---------- viewer of a saved file (pdf.js, Apache-2.0, loaded once and kept with the program) ----------
+  let PJS=null;
+  async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs');
+    try{ const code=await (await fetch(PJ+'pdf.worker.min.mjs')).text();
+      m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}); }
+    catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; }
+    return PJS=m; }
+  const warm=()=>{ fetch(PJ+'pdf.min.mjs').catch(()=>{}); fetch(PJ+'pdf.worker.min.mjs').catch(()=>{}); };
+  const ZS=[1,1.5,2,3,4]; let doc=null, zi=0, io=null, task=0; const vis=new Set();
+  async function draw(el){ const z=ZS[zi], n=+el.dataset.n; if(!doc||el.dataset.z==String(z)) return; el.dataset.z=z; const my=doc;
+    try{ const pg=await my.getPage(n); const v0=pg.getViewport({scale:1}); const dpr=Math.min(window.devicePixelRatio||1,2);
+      let sc=el.clientWidth*dpr/v0.width; const maxA=16e6; if(v0.width*v0.height*sc*sc>maxA) sc=Math.sqrt(maxA/(v0.width*v0.height));
+      const vp=pg.getViewport({scale:sc}); const c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
+      el.style.aspectRatio=(v0.width/v0.height).toFixed(4);
+      await pg.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise;
+      if(my!==doc||el.dataset.z!=String(z)||!vis.has(el)){ c.width=c.height=0; return; }
+      const old=el.querySelector('canvas'); if(old){ old.width=old.height=0; } el.replaceChildren(c);
+    }catch(e){ delete el.dataset.z; } }
+  function drop(el){ delete el.dataset.z; const c=el.querySelector('canvas'); if(c){ c.width=c.height=0; el.replaceChildren(); } }
+  function pgNow(){ const V=$('dmV'), f=V.querySelector('.pg'); if(!f||!doc) return 1; return Math.min(doc.numPages,Math.max(1,Math.round(V.scrollTop/(f.offsetHeight+6))+1)); }
+  function showPg(){ if(doc) $('zPg').textContent='صفحة '+AR(pgNow())+' من '+AR(doc.numPages); }
+  async function openPdf(url){ const my=++task, V=$('dmV'); V.innerHTML='<div class="dn">يُفتح من جهازك…</div>'; $('dmZ').hidden=false; $('zPg').textContent='';
+    if(io){ io.disconnect(); io=null; } vis.clear(); if(doc){ try{ doc.destroy(); }catch(e){} doc=null; }
+    try{ const pj=await pdfjs(); const dd=await pj.getDocument({url,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise;
+      if(my!==task){ dd.destroy(); return; } doc=dd;
+      const v1=(await doc.getPage(1)).getViewport({scale:1}); const wrap=document.createElement('div'); wrap.className='pgs';
+      for(let i=1;i<=doc.numPages;i++){ const w=document.createElement('div'); w.className='pg'; w.dataset.n=i; w.style.aspectRatio=(v1.width/v1.height).toFixed(4); wrap.appendChild(w); }
+      V.replaceChildren(wrap); V.style.setProperty('--z',ZS[zi]); V.scrollTop=0;
+      io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ vis.add(e.target); draw(e.target); } else { vis.delete(e.target); drop(e.target); } }),{root:V,rootMargin:'100% 0px'});
+      wrap.querySelectorAll('.pg').forEach(x=>io.observe(x)); showPg();
+    }catch(e){ V.innerHTML='<div class="dn">تعذَّر فتح الملف المحفوظ. أغلقه وافتحه مرة أخرى، فإن تكرر ذلك فاحذفه من «الحفظ على الجهاز» ونزّله من جديد.</div>'; } }
+  function setZoom(k){ const nz=Math.max(0,Math.min(ZS.length-1,zi+k)); if(nz===zi) return; const V=$('dmV'), fr=V.scrollTop/Math.max(1,V.scrollHeight); zi=nz;
+    V.style.setProperty('--z',ZS[zi]); V.scrollTop=fr*V.scrollHeight; V.scrollLeft=(V.scrollWidth-V.clientWidth)/2*(getComputedStyle(V).direction==='rtl'?-1:1); vis.forEach(el=>{ delete el.dataset.z; draw(el); }); }
+
+  // ---------- the book window ----------
   const d=document.createElement('div'); d.id='dmD'; d.setAttribute('role','dialog');
-  d.innerHTML='<div class="dh"><button class="go" id="dmX">✕ إغلاق</button><b id="dmT"></b><a class="go" id="dmO" target="_blank" rel="noopener">افتحه كاملًا</a></div><div class="dn" id="dmN"></div><iframe id="dmF" title="الكتاب" allowfullscreen></iframe>';
+  d.innerHTML='<div class="dh"><button class="go" id="dmX">✕ إغلاق</button><b id="dmT"></b><a class="go" id="dmO" target="_blank" rel="noopener">في أرشيف الإنترنت</a></div><div class="dn" id="dmN"></div>'
+   +'<div class="dp" id="dmP" hidden><div class="bar"><i id="dmB"></i></div><span id="dmPt"></span><button class="go" id="dmL" hidden>افتحه من جهازك</button><button class="go" id="dmR" hidden>أعد التنزيل</button></div>'
+   +'<div class="dt" id="dmTabs" hidden></div><iframe id="dmF" title="الكتاب" allowfullscreen></iframe><div id="dmV" hidden></div>'
+   +'<div class="vz" id="dmZ" hidden><button class="go" id="zIn" aria-label="تكبير">+</button><span id="zPg" role="button" tabindex="0"></span><button class="go" id="zOut" aria-label="تصغير">−</button></div>';
   document.body.appendChild(d);
-  let cur=null;
-  const close=()=>{ d.classList.remove('on'); $('dmF').src='about:blank'; if(cur) cur.value=''; };
-  $('dmX').onclick=close;
-  const fill=(sel,groups,pre)=>{ if(!sel) return;
+  let cur=null, files=[], tmr=0, title='';
+  const stopPoll=()=>{ clearInterval(tmr); tmr=0; };
+  const close=()=>{ d.classList.remove('on'); stopPoll(); $('dmF').src='about:blank'; ++task; if(io){ io.disconnect(); io=null; } vis.clear(); if(doc){ try{ doc.destroy(); }catch(e){} doc=null; } $('dmV').replaceChildren(); if(cur) cur.value=''; };
+  $('dmX').onclick=close; $('zIn').onclick=()=>setZoom(1); $('zOut').onclick=()=>setZoom(-1);
+  $('dmV').addEventListener('scroll',()=>{ clearTimeout(showPg.t); showPg.t=setTimeout(showPg,80); },{passive:true});
+  $('zPg').onclick=()=>{ if(!doc) return; const v=prompt('اكتب رقم الصفحة (من ١ إلى '+AR(doc.numPages)+')'); const n=parseInt(String(v||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)),10); if(n>=1&&n<=doc.numPages){ const f=$('dmV').querySelector('.pg'); $('dmV').scrollTop=(n-1)*(f.offsetHeight+6); } };
+  function online(id){ const [item,book]=id.split('/'); $('dmV').hidden=true; $('dmZ').hidden=true; $('dmTabs').hidden=true; const F=$('dmF'); F.hidden=false;
+    F.src=book?'https://archive.org/details/'+item+'/'+encodeURIComponent(book)+'/mode/1up?ui=embed&wrapper=false':'https://archive.org/embed/'+item; }
+  function local(i){ stopPoll(); $('dmP').hidden=true; const F=$('dmF'); F.src='about:blank'; F.hidden=true; $('dmV').hidden=false;
+    $('dmN').textContent='محفوظ على جهازك بجودته الأصلية، ويعمل دون اتصال. للتكبير اضغط «+»، ولتنتقل إلى صفحة اضغط رقمها.';
+    const T=$('dmTabs'); T.hidden=files.length<2; T.innerHTML=files.length<2?'':files.map((f,j)=>'<button class="go'+(j===i?' on':'')+'" data-i="'+j+'">الملف '+AR(j+1)+'</button>').join('');
+    openPdf(libURL(files[i].key)); }
+  $('dmTabs').addEventListener('click',e=>{ const b=e.target.closest('[data-i]'); if(b) local(+b.dataset.i); });
+  function progress(){ const s=stat(files.map(f=>f.key)); let got=0, tot=0, fail=false, done=true;
+    uniq(files).forEach(f=>{ const x=s[f.key]||{}; tot+=f.size; if(x.s==='done') got+=f.size; else { done=false; got+=Math.max(0,+x.b||0); if(x.s==='fail'||x.s==='none') fail=true; } });
+    $('dmP').hidden=false; $('dmB').style.width=(tot?Math.min(100,got*100/tot):0).toFixed(1)+'%';
+    if(done){ stopPoll(); $('dmPt').textContent='اكتمل الحفظ ('+SZ(tot)+').'; $('dmL').hidden=false; $('dmR').hidden=true; markSaved(); return; }
+    $('dmPt').textContent=fail?'توقَّف التنزيل.':'حُفظ '+AR(Math.floor(got*100/Math.max(1,tot)))+'٪ ('+SZ(got)+' من '+SZ(tot)+')'; $('dmR').hidden=!fail; }
+  function startAll(fs,t){ fs.forEach(f=>{ try{ LIB.start(f.key,f.path,t); }catch(e){} }); warm(); }
+  $('dmL').onclick=()=>local(0);
+  $('dmR').onclick=()=>{ startAll(files,title); if(!tmr) tmr=setInterval(progress,1000); progress(); };
+  async function openItem(id,t,g){
+    await libData(); const [item,book]=id.split('/'); title=t;
+    $('dmT').textContent=t; $('dmO').href='https://archive.org/details/'+item+(book?'/'+encodeURIComponent(book):'');
+    $('dmP').hidden=true; $('dmL').hidden=true; $('dmR').hidden=true; files=filesOf(id); d.classList.add('on');
+    if(!LIB){ online(id); $('dmN').innerHTML=esc(g)+'، كما رُفع على أرشيف الإنترنت، ويحتاج إلى اتصال. لحفظه على الجهاز بجودته الأصلية وقراءته دون اتصال، استعمل <a href="'+APK+'">تطبيق أندرويد</a>؛ لأن أرشيف الإنترنت لا يسمح لصفحات المتصفح بحفظ ملفاته.'; return; }
+    if(!files.length){ online(id); $('dmN').textContent=g+'، كما رُفع على أرشيف الإنترنت، ويحتاج إلى اتصال.'; return; }
+    const s=stat(files.map(f=>f.key));
+    if(files.every(f=>isDone(s,f.key))){ local(0); return; }
+    if(!navigator.onLine){ $('dmF').hidden=true; $('dmV').hidden=true; $('dmZ').hidden=true; $('dmN').textContent='هذا الكتاب لم يُحفظ على جهازك بعد، ويحتاج إلى اتصال أول مرة.'; return; }
+    online(id); startAll(files.filter(f=>!isDone(s,f.key)),t);
+    $('dmN').textContent='يُحفظ الآن على جهازك بجودته الأصلية ('+SZ(uniq(files).reduce((a,f)=>a+f.size,0))+')، ويُعرض في أثناء ذلك من أرشيف الإنترنت. بعد اكتمال الحفظ يُفتح من جهازك دون اتصال.';
+    progress(); tmr=setInterval(progress,1000); }
+
+  // ---------- «الحفظ على الجهاز»: everything in the library, its size, and what is already saved ----------
+  const L=document.createElement('div'); L.id='lbD'; L.setAttribute('role','dialog');
+  L.innerHTML='<div class="dh"><button class="go" id="lbX">✕ إغلاق</button><b>الحفظ على الجهاز</b></div><div class="sum" id="lbS"></div><div class="ls" id="lbL"></div>';
+  document.body.appendChild(L);
+  let ltm=0; $('lbX').onclick=()=>{ L.classList.remove('on'); clearInterval(ltm); ltm=0; markSaved(); };
+  function lbDraw(){ const E=allEntries(); const all=uniq(E.flatMap(e=>filesOf(e.id))); const total=all.reduce((a,f)=>a+f.size,0);
+    if(!LIB){ $('lbS').innerHTML='مجموع المكتبة بجودتها الأصلية '+SZ(total)+'.<br>الحفظ على الجهاز والقراءة دون اتصال متاحان في <a href="'+APK+'">تطبيق أندرويد</a> فقط؛ لأن أرشيف الإنترنت لا يسمح لصفحات المتصفح بحفظ ملفاته. في المتصفح تُقرأ الكتب من أرشيف الإنترنت مع الاتصال.'; $('lbL').innerHTML=''; return; }
+    const s=stat(all.map(f=>f.key)); const saved=all.filter(f=>isDone(s,f.key)); const savedB=saved.reduce((a,f)=>a+f.size,0); const free=+LIB.free();
+    const running=all.some(f=>s[f.key]&&s[f.key].s==='run');
+    $('lbS').innerHTML='محفوظ على جهازك: '+SZ(savedB)+' من '+SZ(total)+'.'+(free>0?' المساحة الفارغة في الجهاز: '+SZ(free)+'.':'')+(running?' التنزيل جارٍ، ويستمر ولو أغلقت البرنامج.':'')
+      +'<div class="acts"><button class="go main" id="lbAll"'+(saved.length===all.length?' hidden':'')+'>نزّل الكل ('+SZ(total-savedB)+')</button><button class="go" id="lbDel"'+(saved.length?'':' hidden')+'>احذف كل المحفوظ</button></div>';
+    let h='', g0=''; E.forEach(e=>{ const fs=uniq(filesOf(e.id)); if(!fs.length) return; if(e.g!==g0){ g0=e.g; h+='<h4>'+esc(g0)+'</h4>'; }
+      const sz=fs.reduce((a,f)=>a+f.size,0); const dn=fs.every(f=>isDone(s,f.key)); const run=fs.some(f=>s[f.key]&&s[f.key].s==='run'); let got=0; fs.forEach(f=>{ const x=s[f.key]||{}; got+=x.s==='done'?f.size:Math.max(0,+x.b||0); });
+      h+='<div class="it"><div class="nm">'+esc(e.n)+'<small>'+SZ(sz)+' · '+(dn?'محفوظ':run?'يُنزَّل '+AR(Math.floor(got*100/sz))+'٪':'غير محفوظ')+'</small></div>'+(dn?'<button class="go" data-del="'+esc(e.id)+'">احذف</button>':run?'':'<button class="go" data-get="'+esc(e.id)+'">نزّل</button>')+'</div>'; });
+    $('lbL').innerHTML=h; }
+  $('lbS').addEventListener('click',e=>{ const E=allEntries(); const all=uniq(E.flatMap(x=>filesOf(x.id)));
+    if(e.target.id==='lbAll'){ const s=stat(all.map(f=>f.key)); const need=all.filter(f=>!isDone(s,f.key)); const nb=need.reduce((a,f)=>a+f.size,0); const free=+LIB.free();
+      if(free>0&&nb>free-300*1048576){ alert('المساحة الفارغة في جهازك '+SZ(free)+'، والمطلوب '+SZ(nb)+'. احذف بعض الملفات من جهازك، أو نزّل الكتب واحدًا واحدًا.'); return; }
+      if(!confirm('سيُنزَّل '+SZ(nb)+' بجودته الأصلية. يُستحسن أن يكون ذلك على شبكة Wi‑Fi. هل تريد المتابعة؟')) return;
+      need.forEach(f=>{ const en=E.find(x=>filesOf(x.id).some(y=>y.key===f.key)); try{ LIB.start(f.key,f.path,en?en.n:'كتاب'); }catch(err){} }); warm(); lbDraw(); }
+    if(e.target.id==='lbDel'){ if(!confirm('هل تريد حذف كل الكتب والمصاحف المحفوظة من جهازك؟ ستبقى متاحة للقراءة مع الاتصال.')) return; all.forEach(f=>{ try{ LIB.remove(f.key); }catch(err){} }); lbDraw(); markSaved(); } });
+  $('lbL').addEventListener('click',e=>{ const g=e.target.closest('[data-get]'), x=e.target.closest('[data-del]');
+    if(g){ const en=allEntries().find(y=>y.id===g.dataset.get); startAll(filesOf(g.dataset.get),en?en.n:'كتاب'); lbDraw(); }
+    if(x){ const en=allEntries().find(y=>y.id===x.dataset.del); if(!confirm('هل تريد حذف «'+(en?en.n:'')+'» من جهازك؟')) return;
+      filesOf(x.dataset.del).forEach(f=>{ try{ LIB.remove(f.key); }catch(err){} }); lbDraw(); markSaved(); } });
+  async function openMgr(){ await libData(); L.classList.add('on'); lbDraw(); if(LIB&&!ltm) ltm=setInterval(lbDraw,1500); }
+
+  // a ✓ before what is already on the phone
+  function markSaved(){ if(!LIB||!LD) return; const sels=[$('damra'),$('kutub')]; const keys=[]; sels.forEach(sl=>sl&&[...sl.options].forEach(o=>{ if(o.dataset.t) filesOf(o.value).forEach(f=>keys.push(f.key)); }));
+    const s=stat([...new Set(keys)]); sels.forEach(sl=>sl&&[...sl.options].forEach(o=>{ if(!o.dataset.t) return; const fs=filesOf(o.value); o.textContent=(fs.length&&fs.every(f=>isDone(s,f.key))?'✓ ':'')+o.dataset.t; })); }
+
+  const fill=(sel,groups)=>{ if(!sel) return;
     groups.forEach(([g,list])=>{ const og=document.createElement('optgroup'); og.label=g;
-      list.forEach(([id,n])=>{ const o=document.createElement('option'); o.value=id; o.textContent=n; o.dataset.g=g; og.appendChild(o); });
+      list.forEach(([id,n])=>{ const o=document.createElement('option'); o.value=id; o.textContent=n; o.dataset.t=n; o.dataset.g=g; og.appendChild(o); });
       sel.appendChild(og); });
+    const m=document.createElement('option'); m.value='__mgr'; m.textContent='📥 الحفظ على الجهاز…'; sel.appendChild(m);
     sel.onchange=()=>{ const id=sel.value; if(!id) return; const o=sel.selectedOptions[0]; cur=sel;
+      if(id==='__mgr'){ sel.value=''; openMgr(); return; }
       if(/^https:/.test(id)){ window.open(id,'_blank','noopener'); sel.value=''; return; }
-      const [item,book]=id.split('/');
-      $('dmT').textContent=(pre?pre+' ':'')+o.textContent;
-      $('dmN').textContent=o.dataset.g+'، كما رُفع على أرشيف الإنترنت. يُعرض من مكانه الأصلي، فيحتاج إلى اتصال.';
-      $('dmO').href='https://archive.org/details/'+item+(book?'/'+encodeURIComponent(book):'');
-      $('dmF').src=book?'https://archive.org/details/'+item+'/'+encodeURIComponent(book)+'/mode/1up?ui=embed&wrapper=false':'https://archive.org/embed/'+item;
-      d.classList.add('on'); };
+      openItem(id,o.dataset.t||o.textContent,o.dataset.g); };
   };
-  fill($('damra'),MUSHAFS,'');
-  fill($('kutub'),BOOKS,'');
+  fill($('damra'),MUSHAFS);
+  fill($('kutub'),BOOKS);
+  if(LIB) libData().then(markSaved);
+  if(/[?&]pdftest=1/.test(location.search)) { d.classList.add('on'); files=[{key:'t',size:1}]; $('dmT').textContent='تجربة العارض'; $('dmF').hidden=true; $('dmV').hidden=false; openPdf('data/viewer-test.pdf'); }
 })();
+
 $('views').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(b) setView(b.dataset.v); });
 $('page').addEventListener('click',ev=>{ if($('page').dataset.swiped) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&a.s>0&&o.w>=0&&!o.k.startsWith('B:')){ sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); return; } } } if(!s) return; sel=idx[s.dataset.k]; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); });
 $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2').onclick=()=>go(page-1);
