@@ -17,12 +17,22 @@ window.MqCut = (() => {
     const pred = h => { let i = 0; while (i < A.length - 2 && A[i + 1][0] <= h) i++; const [h0, k0] = A[i], [h1, k1] = A[i + 1]; return h1 > h0 ? k0 + (h - h0) * (k1 - k0) / (h1 - h0) : k0; };
     const near = h => Math.min(...A.map(p => Math.abs(p[0] - h)));
     const ps = pred(st), pe = pred(en), m = Math.min(25, 3 + 0.05 * Math.min(near(st), near(en)));
-    const w0 = Math.max(0, ps - m), w1 = Math.min(dK, pe + m);
-    const u = await deps.rng(url, deps.byteAt(mK, w0), deps.byteAt(mK, w1)); const x = await deps.decode(u.buffer.slice(0));
-    const o = await deps.infer(x), ids = [...a.p].map(c => deps.vocab.indexOf(c) + 1).filter(v => v > 0);
-    const F = Engine.forcedAlign(o.lp, o.T, o.V, ids, true);
-    let f0 = -1, f1 = -1; for (let i = 0; i < F.first.length; i++) if (F.first[i] >= 0) { f0 = F.first[i]; break; }
-    for (let i = F.last.length - 1; i >= 0; i--) if (F.last[i] >= 0) { f1 = F.last[i]; break; }
+    let w0 = Math.max(0, ps - m), w1 = Math.min(dK, pe + m), x, F, f0 = -1, f1 = -1;
+    const ids = [...a.p].map(c => deps.vocab.indexOf(c) + 1).filter(v => v > 0), K = Math.min(4, ids.length);
+    const avg = (arr, i0, i1) => { let t = 0, n = 0; for (let i = i0; i < i1; i++) { t += arr[i]; n++; } return n ? t / n : 0; };
+    // the guess can be off: when the ayah's first or last sound lies against the edge of the stretch, or is heard
+    // only faintly there (squeezed in because the rest was cut off), or the whole ayah is heard faintly, widen and look again
+    for (let tryN = 0; tryN < 4; tryN++) {
+      const u = await deps.rng(url, deps.byteAt(mK, w0), deps.byteAt(mK, w1)); x = await deps.decode(u.buffer.slice(0));
+      const o = await deps.infer(x); F = Engine.forcedAlign(o.lp, o.T, o.V, ids, true);
+      f0 = -1; f1 = -1; for (let i = 0; i < F.first.length; i++) if (F.first[i] >= 0) { f0 = F.first[i]; break; }
+      for (let i = F.last.length - 1; i >= 0; i--) if (F.last[i] >= 0) { f1 = F.last[i]; break; }
+      const len = x.length / 16000, tS = f0 * 0.02 - 0.4, tE = f1 * 0.02 - 0.4, all = avg(F.conf, 0, ids.length);
+      const cutS = w0 > 0 && (f0 < 0 || tS < 1 || avg(F.conf, 0, K) < 0.2), cutE = w1 < dK && (f1 < 0 || tE > len - 1 || avg(F.conf, ids.length - K, ids.length) < 0.2);
+      const lost = all < 0.3 && (w0 > 0 || w1 < dK);
+      if (!cutS && !cutE && !lost) break;
+      if (cutS || lost) w0 = Math.max(0, w0 - (lost ? 20 : 12)); if (cutE || lost) w1 = Math.min(dK, w1 + (lost ? 20 : 12));
+    }
     if (f0 < 0 || f1 <= f0) throw new Error('لم تُعثر على الآية في التسجيل');
     const s0 = Math.max(0, f0 * 0.02 - 0.4 - 0.15), s1 = Math.min(x.length / 16000, f1 * 0.02 - 0.4 + 0.35);
     const ratio = (s1 - s0) / Math.max(0.5, (pe - ps));
