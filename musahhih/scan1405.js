@@ -70,7 +70,7 @@ function make(CFG){
     // inside yet, so the inside starts after the last strong rule within the border's width
     // a border of separate diamonds between two coloured rules (his 1405 copy): the gaps between the diamonds are not the inside,
     // and a surah title may sit right under the border, so the inside starts a fixed border width (CFG.rules of the page width) in
-    const band2=(f,from,to,step)=>{ if(!CFG.rules) return band(f,from,to,step); let y=from; while(y!==to&&f(y)<=0.3) y+=step; if(y===to) return null; return [y,y+step*Math.round(W*CFG.rules)]; };
+    const band2=(f,from,to,step)=>{ if(!CFG.rules) return band(f,from,to,step); let y=from; while(y!==to&&f(y)<=0.15) y+=step; if(y===to) return null; return [y,y+step*Math.round(W*CFG.rules)]; };
     const T=band2(rf,0,Math.floor(H*0.4),1), B=band2(rf,H-1,Math.floor(H*0.6),-1), Lf=band2(cf,0,Math.floor(W*0.4),1), Rt=band2(cf,W-1,Math.floor(W*0.6),-1);
     if(!T||!B||!Lf||!Rt) return null; const top=T[1], bot=B[1], lft=Lf[1], rgt=Rt[1];
     if(bot-top<H*0.4||rgt-lft<W*0.4) return null;
