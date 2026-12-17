@@ -110,7 +110,7 @@
     $('mrT').textContent=t; W.classList.add('on'); $('mrZ').textContent='🔍'; $('mrV').classList.remove('zoom');
     if(pdf){ try{ pdf.destroy(); }catch(e){} pdf=null; } pdfKey=savedKey();
     let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once
-    if(!p){ try{ p=(D&&page)||+localStorage.getItem('mus.page')||0; }catch(e){} } if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||1; }catch(e){ p=1; } }
+    if(!p){ try{ p=+localStorage.getItem('mus.page')||page||0; }catch(e){} } if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||1; }catch(e){ p=1; } }
     show(p||1); return true; }
   window.MushafReader={open,has,ready:data};
   data();
