@@ -12,6 +12,9 @@
   try{ const r=await fetch(u,{signal:ac.signal,headers:rng?{Range:'bytes=0-1023'}:{}}); const rd=r.body.getReader(); const {value}=await rd.read(); ac.abort();
    log(k+(rng?' range':' plain')+' OK '+r.status+' len='+r.headers.get('content-length')+' acao='+r.headers.get('access-control-allow-origin')+' first='+new TextDecoder().decode(value.slice(0,5))+' url='+r.url);
   }catch(e){ log(k+(rng?' range':' plain')+' FAIL '+e); } }
+ for(const [k,u] of Object.entries(urls)){ try{ const r=await fetch(u,{mode:'no-cors'}); log(k+' no-cors OK type='+r.type); }catch(e){ log(k+' no-cors FAIL '+e); } }
+ try{ const r=await fetch('https://archive.org/services/img/'+it); log('img svc '+r.status+' '+r.headers.get('access-control-allow-origin')); }catch(e){ log('img svc FAIL '+e); }
+ try{ const r=await fetch('https://'+j.server+'/BookReader/BookReaderJSIA.php?id='+it+'&itemPath='+j.dir+'&server='+j.server+'&format=jsonp&subPrefix=x&requestUri=/details/'+it); log('brjs '+r.status); }catch(e){ log('brjs FAIL '+e); }
  log('DONE');
 })();
 </script>
