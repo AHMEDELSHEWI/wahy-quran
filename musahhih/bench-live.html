@@ -157,7 +157,9 @@ async function runRiw(){
   const rows=[]; const t0=performance.now();
   for(const [key,rec,name] of READERS){ if(!only.includes(key)&&only[0]!=='all') continue; RiwX.apply(key,D.ayat); RiwX.setKey(key); RIWF=(mflag&&key==='warsh')?1:0;
     const acc={name,key,n:0,words:0,lR:0,lY:0,sR:0,sY:0,wR:0,wY:0,fN:0,fS:0,dN:0,dS:0,ex:[]};
-    for(const [s,a] of SET.slice(0,N)){ const ai=D.ayat.findIndex(x=>x.s===s&&x.a===a), ay=D.ayat[ai]; $('st').textContent=name+' '+s+':'+a;
+    // ?riwset=farsh: ayat where this rawi reads some word unlike Hafs, spread over the whole mushaf (short ayat only)
+    let LIST=SET.slice(0,N); if(q.get('riwset')==='farsh'){ const C=D.ayat.filter(z=>z.s>0&&z.u.split(' ').length>=4&&z.u.split(' ').length<=12&&RiwX.farshOf(z).some(f=>f.kind==='other')); LIST=[]; for(let i=0;i<N&&C.length;i++){ const z=C[Math.floor((i+0.5)*C.length/N)]; LIST.push([z.s,z.a]); } }
+    for(const [s,a] of LIST){ const ai=D.ayat.findIndex(x=>x.s===s&&x.a===a), ay=D.ayat[ai]; $('st').textContent=name+' '+s+':'+a;
       try{ let x=null,o=null,best=-1; for(const d of (key==='hafs'||key==='shuba'?[0]:[0,1,-1])){ const b2=D.ayat.find(z=>z.s===s&&z.a===a+d); if(!b2) continue; let x2; try{ x2=rec.startsWith('mq:')?(await mqAyah(b2,rec.slice(3))).x:await decode16r(await (await fetch('https://everyayah.com/data/'+rec+'/'+p3(b2.s)+p3(b2.a)+'.mp3')).arrayBuffer()); }catch(e){ continue; } if(x2.length>27*16000) continue; const o2=await infer(x2); const sc=sim(Engine.ctcGreedy(o2.lp,o2.T,o2.V,D.vocab).text,ay.p); if(sc>best){ best=sc; x=x2; o=o2; } if(sc>0.8) break; }
         if(!x||best<0.72){ logl(name+' '+s+':'+a+' no audio'); continue; }
         const dec=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab), Wh=RiwX.adjust(ay,Engine.verify(ay,Engine.explain(ay,dec.text,dec.probs),o.lp,o.T,o.V,D.vocab));
