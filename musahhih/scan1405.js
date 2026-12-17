@@ -97,10 +97,12 @@
   function analyze(img,lines,idx){
     const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW), R=frameC(P)||frame(P); if(!R) return null;
     const k=img.naturalWidth/AW, cn=shareLines(lines,idx), n=lines.length, B=bands(P,R,n===15?15:n);
+    const ros=[]; // every coloured ayah-number rosette really printed on the page, [y0,y1,x0,x1]
+    cn.forEach((c,i)=>{ if(typeof c==='string') return; const [y0,y1]=B[i]; for(const [x0,x1] of rosettes(P,R,y0,y1)) ros.push([Math.round(y0*k),Math.round(y1*k),Math.round(x0*k),Math.round(x1*k)]); });
     const rows=cn.map((c,i)=>{ const [y0,y1]=B[i]; if(typeof c==='string') return [Math.round(y0*k),Math.round(y1*k),[]];
       const xs=cutLine(P,R,y0,y1,c), bx=[]; for(const [x0,x1] of xs) bx.push(Math.round(x0*k),Math.round(x1*k)); return [Math.round(y0*k),Math.round(y1*k),bx]; });
     const o=R.out||[R.x0,R.y0,R.x1,R.y1];
-    return {rows,paper:P.paper,frame:[R.x0*k,R.y0*k,R.x1*k,R.y1*k],outer:o.map(v=>v*k),W:img.naturalWidth,H:img.naturalHeight}; }
+    return {rows,ros,paper:P.paper,frame:[R.x0*k,R.y0*k,R.x1*k,R.y1*k],outer:o.map(v=>v*k),W:img.naturalWidth,H:img.naturalHeight}; }
 
   window.Scan1405={src,analyze,OFF};
 })();
