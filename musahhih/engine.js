@@ -241,29 +241,44 @@
   // ---------- second check: CTC forced alignment of the expected text ----------
   // Aligns the expected phoneme string to the model's frame log-probs (Viterbi), then measures,
   // for every expected symbol, how much of the non-blank probability went to it (0..1).
-  function forcedAlign(lp, T, V, ids) {
-    const L = ids.length, S = 2 * L + 1, NEG = -1e30;
+  // local = true: the recording may hold other speech before and after the ayah (a live window), so those
+  // frames may be left out ("garbage" at a small cost each) instead of being forced onto the first or last words.
+  function forcedAlign(lp, T, V, ids, local) {
+    const L = ids.length, S = 2 * L + 1, NEG = -1e30, PEN = 1.0;
     const lab = s => (s & 1) ? ids[s >> 1] : 0;
-    let prev = new Float64Array(S).fill(NEG), cur = new Float64Array(S);
-    const bp = new Int8Array(T * S);
-    prev[0] = lp[0]; if (S > 1) prev[1] = lp[lab(1)];
+    const gar = t => { let m = NEG; const o = t * V; for (let v = 0; v < V; v++) if (lp[o + v] > m) m = lp[o + v]; return m - PEN; };
+    // states: 0 = before (garbage), 1..S = the CTC states, S+1 = after (garbage); without local only 1..S are used
+    const N = S + 2;
+    let prev = new Float64Array(N).fill(NEG), cur = new Float64Array(N);
+    const bp = new Int8Array(T * N);
+    prev[1] = lp[0]; if (S > 1) prev[2] = lp[lab(1)]; if (local) prev[0] = gar(0);
     for (let t = 1; t < T; t++) {
       const o = t * V;
-      for (let s = 0; s < S; s++) {
-        let best = prev[s], b = 0;
-        if (s > 0 && prev[s - 1] > best) { best = prev[s - 1]; b = 1; }
-        if (s > 1 && (s & 1) && lab(s) !== lab(s - 2) && prev[s - 2] > best) { best = prev[s - 2]; b = 2; }
-        cur[s] = best + lp[o + lab(s)]; bp[t * S + s] = b;
+      for (let x = 0; x < N; x++) {
+        let best = NEG, b = 0;
+        if (x === 0) { if (local) { best = prev[0]; cur[0] = best + gar(t); bp[t * N] = 0; } else cur[0] = NEG; continue; }
+        if (x === N - 1) {
+          if (!local) { cur[x] = NEG; continue; }
+          best = prev[x]; b = 0; if (prev[x - 1] > best) { best = prev[x - 1]; b = 1; } if (S > 1 && prev[x - 2] > best) { best = prev[x - 2]; b = 2; }
+          cur[x] = best + gar(t); bp[t * N + x] = b; continue;
+        }
+        const s = x - 1;
+        best = prev[x];
+        if (s > 0 && prev[x - 1] > best) { best = prev[x - 1]; b = 1; }
+        if (s > 1 && (s & 1) && lab(s) !== lab(s - 2) && prev[x - 2] > best) { best = prev[x - 2]; b = 2; }
+        if (local && (s === 0 || s === 1) && prev[0] > best) { best = prev[0]; b = s + 1; }   // leave the garbage before
+        cur[x] = best + lp[o + lab(s)]; bp[t * N + x] = b;
       }
       [prev, cur] = [cur, prev];
     }
-    let s = S > 1 && prev[S - 2] > prev[S - 1] ? S - 2 : S - 1;
+    let x = S > 1 && prev[S - 1] > prev[S] ? S - 1 : S;
+    if (local && prev[N - 1] > prev[x]) x = N - 1;
     const path = new Int32Array(T);
-    for (let t = T - 1; t >= 0; t--) { path[t] = s; if (t) s -= bp[t * S + s]; }
+    for (let t = T - 1; t >= 0; t--) { path[t] = x - 1; if (t) x -= bp[t * N + x]; }
     const first = new Int32Array(L).fill(-1), last = new Int32Array(L).fill(-1), conf = new Float32Array(L);
     const sum = new Float64Array(L), cnt = new Int32Array(L);
     for (let t = 0; t < T; t++) {
-      const st = path[t]; if (!(st & 1)) continue; const k = st >> 1, o = t * V;
+      const st = path[t]; if (st < 0 || st >= S || !(st & 1)) continue; const k = st >> 1, o = t * V;
       if (first[k] < 0) first[k] = t; last[k] = t;
       const pb = Math.exp(lp[o]), pr = Math.exp(lp[o + ids[k]]);
       sum[k] += pr / Math.max(1e-6, 1 - pb); cnt[k]++;
@@ -273,10 +288,11 @@
   }
   // keep an error only if the expected sound is really unlikely where it should be
   // timing of every sound group, and the reader's own pace (frames per haraka)
-  function timing(ay, lp, T, V, vocab) {
+  function timing(ay, lp, T, V, vocab, local) {
     const ids = [...ay.p].map(c => vocab.indexOf(c) + 1);
     if (ids.some(x => x < 1) || !T) return null;
-    const A = forcedAlign(lp, T, V, ids), groups = chunk(ay.p);
+    const A = forcedAlign(lp, T, V, ids, local), groups = chunk(ay.p);
+    if (local) { let e = -1; for (let i = 0; i < A.last.length; i++) e = Math.max(e, A.last[i]); if (e >= 0) T = Math.min(T, e + 3); }
     const gStart = []; { let i = 0; for (const g of groups) { gStart.push(i); i += g.length; } gStart.push(i); }
     const onset = k => { for (let i = gStart[k]; i < gStart[k + 1]; i++) if (A.first[i] >= 0) return A.first[i]; return -1; };
     const dur = k => { const a = onset(k); let b = -1; for (let j = k + 1; j < groups.length && b < 0; j++) b = onset(j); if (b < 0) b = T; return a < 0 ? 0 : b - a; };

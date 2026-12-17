@@ -30,7 +30,7 @@ th{background:#eef6f1}
 <div id="sum"></div>
 <div id="tbl"></div>
 <details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
-<script src="engine.js?v=23"></script>
+<script src="engine.js?v=24"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
 'use strict';
@@ -99,7 +99,25 @@ function edits(ay,o){
 }
 function hitsWord(ay,errs,w){ const [u0,u1]=wordRange(ay,w); return errs.filter(e=>e.uth&&e.uth[1]>=u0-1&&e.uth[0]<=u1+1); }
 const NAMES={madd:'مدّ مقصور',ghunnah:'غنة مقصورة',word:'كلمة محذوفة'};
-async function run(){
+
+// ?local=1: does the reader's ayah stay in place when the recording also holds the ayah before and after it (a live window)?
+async function runLocal(){
+  const n=+$('n').value, rows=[]; let words=0, off=0, madd=0, maddBad=0, absN=0, absS=0, absE=0, lateS=0, earlyE=0; const G=16000*0.3;
+  const spans=(ay,tm)=>{ const st=[]; { let i=0; for(const g of tm.groups){ st.push(i); i+=g.length; } } const W=ay.u.split(' ').length, out=Array.from({length:W},()=>[null,null]);
+    tm.groups.forEach((g,k)=>{ const w=(()=>{ let c=0; for(let i=0;i<ay.m[st[k]];i++) if(ay.u[i]===' ') c++; return c; })(), on=tm.onset(k); if(on<0) return; const t0=on*0.02-0.4, t1=(on+tm.dur(k))*0.02-0.4; if(out[w][0]==null) out[w][0]=t0; out[w][1]=t1; }); return out; };
+  for(const [s,a] of SET.slice(0,n)){ const ay=D.ayat.find(x=>x.s===s&&x.a===a), pa=D.ayat.find(x=>x.s===s&&x.a===a-1)||D.ayat.find(x=>x.s===s&&x.a===a+2), na=D.ayat.find(x=>x.s===s&&x.a===a+1);
+    const X=await getAudio(REC.husary.src(s,a)), P=pa&&await getAudio(REC.husary.src(s,pa.a)), Q=na&&await getAudio(REC.husary.src(s,na.a)); if(!X||!P||!Q) continue;
+    const tail=P.x.subarray(Math.max(0,P.x.length-16000*4)), head=Q.x.subarray(0,Math.min(Q.x.length,16000*3));
+    if(tail.length+X.x.length+head.length+2*G>16000*29) continue;
+    const Y=new Float32Array(tail.length+G+X.x.length+G+head.length); Y.set(tail,0); Y.set(X.x,tail.length+G); Y.set(head,tail.length+2*G+X.x.length); const shift=(tail.length+G)/16000;
+    const o1=await infer(X.x), o2=await infer(Y); const t1=Engine.timing(ay,o1.lp,o1.T,o1.V,D.vocab), t2=Engine.timing(ay,o2.lp,o2.T,o2.V,D.vocab,!/local=old/.test(location.search)); if(!t1||!t2) continue;
+    const A=spans(ay,t1), B=spans(ay,t2);
+    { const x=X.x, fr=320, E=[]; for(let i=0;i+fr<=x.length;i+=fr){ let e=0; for(let j=i;j<i+fr;j++) e+=x[j]*x[j]; E.push(Math.sqrt(e/fr)); } const pk=[...E].sort((p,q)=>p-q)[Math.floor(E.length*0.95)], th=pk*0.1; let f=E.findIndex(v=>v>th), l=E.length-1; while(l>0&&E[l]<=th) l--; const on=f*0.02, off=(l+1)*0.02;
+      const fw=B.find(z=>z[0]!=null), lw=[...B].reverse().find(z=>z[1]!=null); if(fw&&lw){ absN++; absS+=Math.abs(fw[0]-shift-on); absE+=Math.abs(lw[1]-shift-off); if(fw[0]-shift-on>0.15) lateS++; if(off-(lw[1]-shift)>0.15) earlyE++; } } let bad=0; A.forEach((x,w)=>{ if(x[0]==null||B[w][0]==null) return; words++; const e=Math.max(Math.abs(B[w][0]-shift-x[0]),Math.abs(B[w][1]-shift-x[1])); if(e>0.25){ bad++; off++; } });
+    const L1=Engine.timedLengths(ay,t1), L2=Engine.timedLengths(ay,t2); for(const x of L1){ const y=L2.find(z=>z.k===x.k); if(!y) continue; madd++; if(Math.abs(y.est/x.est-1)>0.35) maddBad++; }
+    rows.push(s+':'+a+' words off '+bad); logl(s+':'+a+' كلمات انحرف وقتها: '+bad); $('st').textContent=s+':'+a; }
+  const R={words,off,madd,maddBad,absN,startErr:+(absS/absN).toFixed(3),endErr:+(absE/absN).toFixed(3),lateS,earlyE}; document.title='LOCAL '+JSON.stringify(R); $('sum').textContent=JSON.stringify(R); }
+async function run(){ if(/local=/.test(location.search)) return runLocal();
   $('go').disabled=true; $('log').textContent=''; const n=+$('n').value, rs=$('rec').value==='both'?['husary','minshawi']:[$('rec').value];
   const CAL={};const cal=(key,v)=>{ (CAL[key]=CAL[key]||[]).push(v); };
   const DIAG=[]; window.DIAG=DIAG;
