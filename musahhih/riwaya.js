@@ -11,7 +11,7 @@ window.RiwX = (() => {
     qalun:{m4:[2,3,4],m5:[3,4],silah:'optional',tashil:1},
     warsh:{m4:[6],m5:[6],silah:'hamza',ibdal:'fa',naql:1,badal:1,tashil:1,imala:1,raLam:1},
     bazzi:{m4:[2],m5:[3,4],silah:'always',tashil:1}, qunbul:{m4:[2],m5:[3,4],silah:'always',tashil:1},
-    duri_abi_amr:{m4:[2,3,4],m5:[3,4],silah:'never',tashil:1,imala:1}, susi:{m4:[2],m5:[3,4],silah:'never',ibdal:'all',tashil:1,imala:1},
+    duri_abi_amr:{m4:[2,3,4],m5:[3,4],silah:'never',tashil:1,imala:1}, susi:{m4:[2],m5:[3,4],silah:'never',ibdal:'all',tashil:1,imala:1,kabir:1},
     hisham:{m4:[4],m5:[4],silah:'never',tashil:1}, ibn_dhakwan:{m4:[4],m5:[4],silah:'never'},
     khalaf_an_hamza:{m4:[6],m5:[6],silah:'never',imala:1,noGhWY:1}, khallad:{m4:[6],m5:[6],silah:'never',imala:1},
     abu_al_harith:{m4:[4],m5:[4],silah:'never',imala:1}, duri_kisai:{m4:[4],m5:[4],silah:'never',imala:1},
@@ -20,6 +20,8 @@ window.RiwX = (() => {
     khalaf_al_ashir:{m4:[4],m5:[4],silah:'never',imala:1}
   };
   const BADAL = 41;
+  // close letters that al-Susi merges across words (the commonest pairs in al-Shatibiyya's chapter on idgham kabir)
+  const KABIR = [['ل', 'ر'], ['ر', 'ل'], ['ق', 'ك'], ['ك', 'ق'], ['ن', 'لر'], ['ت', 'ثجذزسشصضطظ'], ['ث', 'تذسشض'], ['د', 'تثجذزسشصضظ'], ['ذ', 'سص'], ['ج', 'تش'], ['ح', 'ع'], ['ش', 'س'], ['ض', 'ش'], ['س', 'زش'], ['م', 'ب'], ['ب', 'م']];
   const V = 'َُِ', MADD_OF = { 'ُ': 'ۥ', 'َ': 'ا', 'ِ': 'ۦ' }, ALIF_W = 'ٱ';
   const strip = w => w.replace(/[^\u0621-\u063A\u0641-\u064A\u0671]/g, '').replace(/ٱ/g, 'ا');
   const HAMZ = /[ءأإؤئ]/;
@@ -27,6 +29,7 @@ window.RiwX = (() => {
   const KEEP_SUSI = ['نبئ', 'قرأ', 'يشأ', 'نشأ', 'تسؤ', 'هيئ', 'رجئ', 'تؤوي', 'رئيا', 'مؤصد', 'تأتيكم'], KEEP_AJ = ['نبئهم'];
   const AWA = ['أوى', 'مأو', 'تؤوي', 'ؤوي', 'رئيا', 'تؤو']; // Warsh keeps the hamza in الإيواء and رئيا
 
+  const MUQ = new Set([2,3,7,10,11,12,13,14,15,19,20,26,27,28,29,30,31,32,36,38,40,41,42,43,44,45,46,50,68]);
   let orig = null, curKey = 'hafs';
   function words(u) { const W = []; let s = 0; for (let i = 0; i <= u.length; i++) if (i === u.length || u[i] === ' ') { W.push([s, i]); s = i + 1; } return W; }
   function wordAt(W, i) { for (const w of W) if (i >= w[0] && i < w[1]) return w; return null; }
@@ -75,6 +78,11 @@ window.RiwX = (() => {
       if (pr.tashil && startsH(g)) { const pv = out[i - 1], pv2 = out[i - 2]; if (startsH(pv) || (pv && /^[اۥۦ]+$/.test(pv.t) && startsH(pv2))) { spot(g, 'soft', 'tashil'); spot(startsH(pv) ? pv : pv2, 'soft', 'tashil'); } }
       if (pr.noGhWY && g.r.some(x => x[0] === 14) && 'وي'.includes(g.t[0])) spot(g, 'soft', 'ghunnah');
     }
+    // 6. al-Susi's idgham kabir across words (قال ربّ → قارّبّ، العظمُ مِنّي): the model's Hafs ear calls it a dropped letter
+    if (pr.kabir) { const B = c => /[\u0621-\u063A\u0641-\u064A]/.test(c);
+      for (let k = 0; k + 1 < W.length; k++) { const [a0, a1] = W[k], [b0, b1] = W[k + 1]; let i = a1 - 1; while (i > a0 && !B(u[i])) i--; let j = b0; while (j < b1 && !B(u[j])) j++;
+        if (u[b0] === 'ٱ' || !B(u[i]) || !B(u[j])) continue; const x = u[i], y = u[j];
+        if (x === y || KABIR.some(q => q[0] === x && q[1].includes(y))) spots.push({ a: Math.max(a0, i - 1), b: Math.min(b1, j + 2), mode: 'soft', why: 'kabir' }); } }
     const p = out.map(g => g.t).join(''), m = [].concat(...out.map(g => g.m)), r = out.map(g => g.r);
     return { p, m, r, spots };
   }
@@ -89,7 +97,7 @@ window.RiwX = (() => {
     Engine.setMadd(curKey === 'hafs' ? null : { 4: pr.m4, 5: pr.m5, [BADAL]: pr.badal ? [2, 4, 6] : [2] });
     return n;
   }
-  const WHY = { silah: 'صلة ميم الجمع', ibdal: 'إبدال الهمزة الساكنة حرف مد', naql: 'نقل حركة الهمزة إلى الساكن قبلها', tashil: 'تسهيل الهمزة أو إسقاطها', ghunnah: 'الإدغام بلا غنة في الواو والياء', imala: 'الإمالة أو التقليل', raLam: 'ترقيق الراء أو تغليظ اللام' };
+  const WHY = { kabir: 'الإدغام الكبير', silah: 'صلة ميم الجمع', ibdal: 'إبدال الهمزة الساكنة حرف مد', naql: 'نقل حركة الهمزة إلى الساكن قبلها', tashil: 'تسهيل الهمزة أو إسقاطها', ghunnah: 'الإدغام بلا غنة في الواو والياء', imala: 'الإمالة أو التقليل', raLam: 'ترقيق الراء أو تغليظ اللام' };
   // what this reader's rules change in the list of errors
   function adjust(ay, errs) {
     if (curKey === 'hafs' || !ay) return errs; const pr = P[curKey], S = ay.spots || [], out = [];
@@ -98,10 +106,12 @@ window.RiwX = (() => {
       const hit = S.find(s => e.uth[0] < s.b && e.uth[1] > s.a);
       if (hit) {
         if (hit.mode === 'opt' && (e.kind === 'delete' || e.kind === 'madd' || e.kind === 'haraka')) continue;   // both readings are right
-        if (hit.mode === 'soft') { out.push({ ...e, sev: 'yellow', riw: WHY[hit.why] }); continue; }
+        if (hit.mode === 'soft' || (hit.why === 'silah' && e.kind === 'madd')) { out.push({ ...e, sev: 'yellow', riw: WHY[hit.why] }); continue; }
         out.push({ ...e, riw: WHY[hit.why] }); continue;
       }
-      const seg = ay.u.slice(e.uth[0], e.uth[1] + 2);
+      const seg = ay.u.slice(e.uth[0], e.uth[1] + 2), w1 = ay.u.indexOf(' ') < 0 ? ay.u.length : ay.u.indexOf(' ');
+      // opening letters (الٓر، كٓهيعٓص…): imala, sakt and lengths differ among the readers
+      if (MUQ.has(ay.s) && ay.a <= 2 && e.uth[0] < w1 && e.kind !== 'insert') { out.push({ ...e, sev: 'yellow', riw: 'حروف فواتح السور' }); continue; }
       if (pr.imala && /[ىٰ]/.test(seg) || pr.imala && /ارِ?/.test(seg) && (e.kind === 'madd' || e.kind === 'letter')) { out.push({ ...e, sev: 'yellow', riw: WHY.imala }); continue; }
       if (pr.raLam && /^[رل]/.test(e.exp || '') && e.kind !== 'delete' && e.kind !== 'insert') { out.push({ ...e, sev: 'yellow', riw: WHY.raLam }); continue; }
       out.push(e);
