@@ -24,6 +24,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 <div id="sum"></div>
 <details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
 <script src="engine.js?v=25"></script>
+<script src="riwaya.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
 'use strict';
@@ -46,9 +47,9 @@ async function init(){
   ort.env.wasm.numThreads=1; const ob=new URL('ort/',document.baseURI).href; ort.env.wasm.wasmPaths={mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'};
   S=await ort.InferenceSession.create(new Uint8Array(m),{executionProviders:['wasm']});
   melN=S.inputNames.find(n=>/mel/i.test(n))||S.inputNames[0]; rN=S.inputNames.find(n=>n!==melN)||'';
-  $('st').textContent='المحرك جاهز.'; $('go').disabled=false; if(/adapt=0/.test(location.search)) Engine.setAdapt(false); { const nn=new URLSearchParams(location.search).get('n'); if(nn){ const o=document.createElement('option'); o.value=nn; o.textContent=nn; $('n').appendChild(o); $('n').value=nn; } } if(location.hash==='#auto') run();
+  $('st').textContent='المحرك جاهز.'; $('go').disabled=false; if(/adapt=0/.test(location.search)) Engine.setAdapt(false); { const nn=new URLSearchParams(location.search).get('n'); if(nn){ const o=document.createElement('option'); o.value=nn; o.textContent=nn; $('n').appendChild(o); $('n').value=nn; } } 
 }
-async function infer(audio){
+let infer=async function(audio){
   const inp=Engine.prepareInput(audio); const f={}; f[melN]=new ort.Tensor('float32',inp.data,[1,80,inp.T]); if(rN) f[rN]=new ort.Tensor('int64',BigInt64Array.from([0n]),[1]);
   const o=(await S.run(f))[S.outputNames[0]]; return {lp:o.data,T:o.dims[1],V:o.dims[2]};
 }
@@ -97,7 +98,49 @@ for(const [k,f] of Object.entries(HELD_REC)) REC[k]={name:k,src:(s,a)=>['https:/
 function heldSet(n){ const out=[], used=new Set(SET.map(x=>x[0]+':'+x[1]));
   for(let s=42;s<=114&&out.length<n;s++){ const c=D.ayat.filter(a=>a.s===s&&!used.has(s+':'+a.a)&&a.u.split(' ').length>=7&&a.u.split(' ').length<=16&&(a.r||[]).some(R=>(R||[]).some(x=>[2,4,5].includes(x[0])))); if(c.length) out.push([s,c[0].a]); }
   return out; }
-const run16=async(data,T)=>{ const f={}; f[melN]=new ort.Tensor('float32',data,[1,80,T]); if(rN) f[rN]=new ort.Tensor('int64',BigInt64Array.from([0n]),[1]); const o=(await S.run(f))[S.outputNames[0]]; return {lp:o.data,T:o.dims[1],V:o.dims[2]}; };
+let W=null, wseq=0, RIWF=0; const wpend=new Map();
+async function startWorker(){ const m=await idbGet('model-int8')||await idbGet('model'); W=new Worker('infer-worker.js?v=2'); const ob=new URL('ort/',document.baseURI).href;
+  await new Promise((res,rej)=>{ W.onmessage=e=>{ if(e.data.t==='ok') res(); else rej(new Error(e.data.msg)); }; W.postMessage({t:'load',buf:m,ortUrl:ob+'ort.wasm.min.js?v=1311',paths:{mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'}}); });
+  W.onmessage=e=>{ const x=e.data, q=wpend.get(x.id); if(!q) return; wpend.delete(x.id); x.t==='out'?q.res(x):q.rej(new Error(x.msg)); }; }
+const run16=async(data,T)=>{ const id=++wseq; const m=await new Promise((res,rej)=>{ wpend.set(id,{res,rej}); W.postMessage({t:'run',id,data,T,riw:RIWF},[data.buffer]); }); return {lp:m.data,T:m.dims[1],V:m.dims[2]}; };
+infer=async audio=>{ const inp=Engine.prepareInput(audio.length>29*16000?audio.subarray(0,29*16000):audio); return run16(inp.data,inp.T); };
+const READERS=[['warsh','mq:120','الحصري (ورش)'],['warsh','warsh/warsh_Abdul_Basit_128kbps','عبد الباسط (ورش)'],['warsh','warsh/warsh_ibrahim_aldosary_128kbps','الدوسري (ورش)'],['qalun','mq:270','الحصري (قالون)'],['duri_abi_amr','mq:269','الحصري (الدوري)'],['shuba','mq:305','الحذيفي (شعبة)'],['susi','mq:65','الصوفي (السوسي)'],['hafs','Husary_64kbps','الحصري (حفص)']];
+  const MQ={120:['mahmoud-husary/r3','warsh'],39:['saber-abdulhakam/r1','hafs'],289:['ahmad-masarawi/r1','hafs'],270:['mahmoud-husary/r5','qalun'],269:['mahmoud-husary/r4','duri_abi_amr'],305:['ali-hudhaifi/r3','shuba'],65:['abdulrasheed-sufi/r2','susi']};
+  const recRiwOf=rec=>rec.startsWith('warsh/')?'warsh':rec.startsWith('mq:')?(MQ[rec.slice(3)]||[,'hafs'])[1]:'hafs';
+  const TIM=new Map(), MP3=new Map();
+  async function mqTiming(s,id){ const k=id+':'+s; if(TIM.has(k)) return TIM.get(k); const r=await fetch('https://mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+id); if(!r.ok) throw new Error('توقيت الآيات غير متاح'); const j=await r.json(); TIM.set(k,j); return j; }
+  async function rng(url,a,b){ const r=await fetch(url,{headers:{Range:'bytes='+a+'-'+b}}); if(!(r.ok||r.status===206)) throw new Error('الصوت غير متاح'); return new Uint8Array(await r.arrayBuffer()); }
+  async function mp3Map(url){ if(MP3.has(url)) return MP3.get(url); let u=await rng(url,0,65535), id3=0;
+    if(u[0]===73&&u[1]===68&&u[2]===51){ id3=10+((u[6]&127)<<21|(u[7]&127)<<14|(u[8]&127)<<7|(u[9]&127))+((u[5]&16)?10:0); u=await rng(url,id3,id3+65535); }
+    let i=0; while(i<u.length-4&&!(u[i]===255&&(u[i+1]&224)===224)) i++; const f=id3+i, b1=u[i+1], b2=u[i+2], ver=(b1>>3)&3, mono=((u[i+3]>>6)&3)===3;
+    const BR1=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320], BR2=[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160], SR={3:[44100,48000,32000],2:[22050,24000,16000],0:[11025,12000,8000]}[ver]||[44100,48000,32000];
+    const br=(ver===3?BR1:BR2)[b2>>4]*1000, sr=SR[(b2>>2)&3], spf=ver===3?1152:576;
+    const side=ver===3?(mono?17:32):(mono?9:17), x=i+4+side, tag=String.fromCharCode(u[x],u[x+1],u[x+2],u[x+3]); let m={f,cbr:br/8};
+    if(tag==='Xing'||tag==='Info'){ const fl=(u[x+4]<<24)|(u[x+5]<<16)|(u[x+6]<<8)|u[x+7]; let o=x+8; const rd=()=>{ const v=(u[o]<<24|u[o+1]<<16|u[o+2]<<8|u[o+3])>>>0; o+=4; return v; };
+      const fr=fl&1?rd():0, by=fl&2?rd():0; let toc=null; if(fl&4){ toc=Array.from(u.subarray(o,o+100)); o+=100; }
+      if(tag==='Xing'&&fr&&by&&toc) m={f,dur:fr*spf/sr,bytes:by,toc}; }
+    MP3.set(url,m); return m; }
+  function byteAt(m,t){ if(m.toc){ const p=Math.max(0,Math.min(99.999,t/m.dur*100)), j=Math.floor(p), fa=m.toc[j], fb=j<99?m.toc[j+1]:256; return Math.floor(m.f+(fa+(fb-fa)*(p-j))/256*m.bytes); } return Math.floor(m.f+t*m.cbr); }
+  async function mqAyah(a,id){ const [folder]=MQ[id]; const T=await mqTiming(a.s,id); const t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===a.a); if(!t) throw new Error('توقيت الآية غير متاح');
+    const st=(t.start_time!=null?t.start_time:t.startTime)/1000, en=(t.end_time!=null?t.end_time:t.endTime)/1000, url='https://cdn.mp3quran.net/audio/'+folder+'/'+p3(a.s)+'.mp3';
+    const m=await mp3Map(url), c0=Math.max(0,st-1.0), b0=byteAt(m,c0), b1=byteAt(m,en+0.7); const u=await rng(url,b0,b1);
+    const x=await decode16r(u.buffer.slice(0));
+    // the site's ayah times can be a little off: move each cut to the nearest pause in the voice
+    const F=320, nf=Math.floor(x.length/F), R=new Float32Array(nf); for(let i=0;i<nf;i++){ let q=0; for(let j=i*F;j<i*F+F;j++) q+=x[j]*x[j]; R[i]=Math.sqrt(q/F); }
+    const srt=Array.from(R).sort((p,q)=>p-q), thr=0.1*(srt[Math.floor(nf*0.95)]||0), gaps=[]; let g0=-1;
+    for(let i=0;i<=nf;i++){ const qt=i<nf&&R[i]<thr; if(qt&&g0<0) g0=i; if(!qt&&g0>=0){ if(i-g0>=6) gaps.push((g0+i)/2*F/16000+c0); g0=-1; } }
+    const snap=(c,lo,hi)=>{ let b=null; for(const t of gaps) if(t>=lo&&t<=hi&&(b==null||Math.abs(t-c)<Math.abs(b-c))) b=t; return b; };
+    const a0=snap(st,st-0.9,st+0.3), a1=snap(en,en-0.9,en+0.5), cs=a0!=null?a0:Math.max(c0,st-0.15), ce=a1!=null?a1:en+0.2;
+    const s0=Math.max(0,Math.round((cs-c0)*16000)), n=Math.max(1,Math.round((ce-cs)*16000));
+    return {url,x:x.slice(s0,s0+n),off:cs,end:ce}; }
+  
+  async function decode16r(buf){ const ac=new (window.AudioContext||window.webkitAudioContext)(); const dec=await ac.decodeAudioData(buf); ac.close&&ac.close();
+    const n=Math.ceil(dec.duration*16000), oc=new OfflineAudioContext(1,n,16000), s=oc.createBufferSource(); s.buffer=dec; s.connect(oc.destination); s.start();
+    const x=(await oc.startRendering()).getChannelData(0).slice(0); let pk=0; for(const v of x) pk=Math.max(pk,Math.abs(v)); if(pk>0&&pk<0.5) for(let i=0;i<x.length;i++) x[i]/=pk*1.25; return x; }
+
+function sim(x,y){ x=x.slice(0,400); y=y.slice(0,400); const n=x.length,m=y.length; if(!n||!m) return 0; let pr=new Array(m+1); for(let j=0;j<=m;j++) pr[j]=j;
+  for(let i=1;i<=n;i++){ const cu=[i]; for(let j=1;j<=m;j++) cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(x[i-1]===y[j-1]?0:1)); pr=cu; } return 1-pr[m]/Math.max(n,m); }
+
 // feeds the audio to the live tracker in quarter seconds, as the microphone would
 async function live(ai,x){
   const tr=new Engine.Tracker({ayat:D.ayat,vocab:D.vocab,run:run16,start:ai,prior:ai}), key=D.ayat[ai].s+':'+D.ayat[ai].a;
@@ -109,7 +152,27 @@ async function live(ai,x){
 }
 async function second(ay,ev){ if(!ev||!ev.audio||ev.audio.length>16000*29.5) return null; const o=await infer(ev.audio); return Engine.recheck(ay,ev.g0||0,o.lp,o.T,o.V,D.vocab); }
 const red=E=>E?E.filter(e=>e.sev==='red').length:0, yel=E=>E?E.filter(e=>e.sev!=='red').length:0;
-async function run(){
+async function runRiw(){
+  const q=new URLSearchParams(location.search), only=q.get('riw').split(','), N=+$('n').value, mflag=q.get('mflag')==='1'; await RiwX.ready();
+  const rows=[]; const t0=performance.now();
+  for(const [key,rec,name] of READERS){ if(!only.includes(key)&&only[0]!=='all') continue; RiwX.apply(key,D.ayat); RiwX.setKey(key); RIWF=(mflag&&key==='warsh')?1:0;
+    const acc={name,key,n:0,words:0,lR:0,lY:0,sR:0,sY:0,wR:0,wY:0,ex:[]};
+    for(const [s,a] of SET.slice(0,N)){ const ai=D.ayat.findIndex(x=>x.s===s&&x.a===a), ay=D.ayat[ai]; $('st').textContent=name+' '+s+':'+a;
+      try{ let x=null,o=null,best=-1; for(const d of (key==='hafs'||key==='shuba'?[0]:[0,1,-1])){ const b2=D.ayat.find(z=>z.s===s&&z.a===a+d); if(!b2) continue; let x2; try{ x2=rec.startsWith('mq:')?(await mqAyah(b2,rec.slice(3))).x:await decode16r(await (await fetch('https://everyayah.com/data/'+rec+'/'+p3(b2.s)+p3(b2.a)+'.mp3')).arrayBuffer()); }catch(e){ continue; } if(x2.length>27*16000) continue; const o2=await infer(x2); const sc=sim(Engine.ctcGreedy(o2.lp,o2.T,o2.V,D.vocab).text,ay.p); if(sc>best){ best=sc; x=x2; o=o2; } if(sc>0.8) break; }
+        if(!x||best<0.72){ logl(name+' '+s+':'+a+' no audio'); continue; }
+        const dec=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab), Wh=RiwX.adjust(ay,Engine.verify(ay,Engine.explain(ay,dec.text,dec.probs),o.lp,o.T,o.V,D.vocab));
+        const L=await live(ai,x), Lr=RiwX.adjust(ay,L.errs), S2=await second(ay,L.ev), Sr=S2?RiwX.adjust(ay,S2):Lr;
+        const nW=ay.u.split(' ').length; acc.n++; acc.words+=nW; acc.lR+=red(Lr); acc.lY+=yel(Lr); acc.sR+=red(Sr); acc.sY+=yel(Sr); acc.wR+=red(Wh); acc.wY+=yel(Wh);
+        const fmt=E=>E.filter(e=>e.sev==='red').map(e=>e.kind+':'+ay.u.slice(e.uth[0],e.uth[1])).join(' ');
+        logl(name+' '+s+':'+a+' | live '+fmt(Lr)+' | second '+fmt(Sr)+' | whole '+fmt(Wh));
+      }catch(err){ logl(name+' '+s+':'+a+' ✗ '+err.message); } await new Promise(z=>setTimeout(z,0)); }
+    rows.push(acc); RiwX.apply('hafs',D.ayat); RiwX.setKey('hafs'); RIWF=0;
+    const f=(x,w)=>w?(100*x/w).toFixed(1):'-';
+    $('sum').innerHTML='<div class="card"><table><tr><th>القارئ</th><th>آيات</th><th>أحمر التسميع الآن</th><th>أحمر مع الحكم الثاني</th><th>أحمر الآية كاملة</th><th>أصفر الآن</th><th>أصفر مع الثاني</th></tr>'+rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.n+'</td><td>'+f(r.lR,r.words)+'</td><td><b>'+f(r.sR,r.words)+'</b></td><td>'+f(r.wR,r.words)+'</td><td>'+f(r.lY,r.words)+'</td><td>'+f(r.sY,r.words)+'</td></tr>').join('')+'</table></div>';
+    document.title='RIW '+JSON.stringify({mflag,sec:Math.round((performance.now()-t0)/1000),rows:rows.map(r=>[r.key,r.name,r.n,r.words,r.lR,r.sR,r.wR,r.lY,r.sY])}); }
+  $('st').textContent='انتهى.';
+}
+async function run(){ if(new URLSearchParams(location.search).get('riw')) return runRiw();
   $('go').disabled=true; $('log').textContent=''; const n=+$('n').value, held=$('set').value==='held';
   const items=[]; if(held){ for(const [s,a] of heldSet(n)) for(const r of Object.keys(HELD_REC)) items.push([s,a,r]); } else for(const [s,a] of SET.slice(0,n)) for(const r of ['husary','minshawi']) items.push([s,a,r]);
   const M={live:{r:0,y:0},second:{r:0,y:0},whole:{r:0,y:0}}, K={}; let words=0, ayatN=0, lost=0, noEv=0, words2=0;
@@ -137,7 +200,7 @@ async function run(){
 }
 $('go').onclick=()=>run().catch(e=>{ $('st').textContent='توقف: '+(e.message||e); $('go').disabled=false; });
 { const q=new URLSearchParams(location.search); if(q.get('set')) $('set').value=q.get('set'); }
-init().catch(e=>{ $('st').textContent='تعذّر تجهيز المحرك: '+(e.message||e); });
+init().then(()=>startWorker()).then(()=>{ $('st').textContent='جاهز.'; $('go').disabled=false; if(location.hash==='#go') run(); }).catch(e=>{ $('st').textContent='تعذّر تجهيز المحرك: '+(e.message||e); });
 </script>
 </body>
 </html>
