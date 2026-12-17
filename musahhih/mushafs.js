@@ -35,7 +35,7 @@
   const W=document.createElement('div'); W.id='mrD'; W.setAttribute('role','dialog'); W.setAttribute('aria-label','قارئ المصحف'); W.dir='rtl';
   W.innerHTML='<div class="mh"><button class="b" id="mrX">✕ إغلاق</button><b id="mrT"></b><button class="b" id="mrF" title="الملف كاملًا بمقدمته وملاحقه">الملف كاملًا</button></div>'
    +'<div class="mi" id="mrI"></div><div class="mv" id="mrV"><div class="ms" id="mrS"></div></div>'
-   +'<div class="mb"><button class="b" id="mrP">السابقة ›</button><button class="b pn" id="mrN" aria-label="انتقل إلى صفحة أو سورة أو جزء"></button><button class="b" id="mrZ" aria-label="تكبير">🔍</button><button class="b" id="mrG">‹ التالية</button></div>';
+   +'<div class="mb"><button class="b" id="mrP">‹ السابقة</button><button class="b pn" id="mrN" aria-label="انتقل إلى صفحة أو سورة أو جزء"></button><button class="b" id="mrZ" aria-label="تكبير">🔍</button><button class="b" id="mrG">التالية ›</button></div>';
   document.body.appendChild(W);
   const J=document.createElement('dialog'); J.id='mrJ'; J.dir='rtl';
   J.innerHTML='<b style="font-size:17px;color:#0F6B4A">انتقل إلى</b><label for="mrJp">رقم الصفحة (١–٦٠٤)</label><input id="mrJp" type="number" min="1" max="604" inputmode="numeric">'
@@ -70,7 +70,7 @@
 
   // ---------- one page ----------
   function show(p,how){ p=Math.max(1,Math.min(604,p|0)); pg=p; const my=++tok; try{ localStorage.setItem('mus.lib.'+item+(book?'/'+book:''),p); }catch(e){}
-    $('mrI').innerHTML=where(p); $('mrN').textContent='صفحة '+ARN(p)+' من ٦٠٤'; $('mrP').disabled=p<=1; $('mrG').disabled=p>=604;
+    $('mrI').innerHTML=where(p); let tw=0; const wt=()=>{ if(my!==tok) return; let ok=false; try{ ok=!!D; }catch(e){} if(ok) $('mrI').innerHTML=where(p); else if(++tw<40) setTimeout(wt,700); }; wt(); $('mrN').textContent='صفحة '+ARN(p)+' من ٦٠٤'; $('mrP').disabled=p<=1; $('mrG').disabled=p>=604;
     const V=$('mrV'); V.scrollTop=0; V.scrollLeft=0;
     if(leaf(p)==null){ const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
     if(pdfKey){ $('mrS').textContent='يُفتح من جهازك…'; drawPdf(p,my).catch(()=>{ if(my!==tok) return; pdfKey=''; show(p); }); return; }
@@ -109,7 +109,8 @@
   async function open(id,t,fb,start){ await data(); await lib(); cur=M[id]; if(!cur) return false; [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
     $('mrT').textContent=t; W.classList.add('on'); $('mrZ').textContent='🔍'; $('mrV').classList.remove('zoom');
     if(pdf){ try{ pdf.destroy(); }catch(e){} pdf=null; } pdfKey=savedKey();
-    let p=start|0; if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||0; }catch(e){} } if(!p){ try{ p=page; }catch(e){ p=1; } }
+    let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once
+    if(!p){ try{ p=(D&&page)||+localStorage.getItem('mus.page')||0; }catch(e){} } if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||1; }catch(e){ p=1; } }
     show(p||1); return true; }
   window.MushafReader={open,has,ready:data};
   data();
