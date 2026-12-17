@@ -703,7 +703,7 @@ idbGet('qiraat').then(t=>{ if(t) try{ setQir(JSON.parse(t)); }catch(e){} if(!QIR
 function qirHTML(a,wi){
   if(!QIR){ // without his private file: the public list of the words each rawi reads differently from Hafs (Shatibiyya and Durrah)
     const F=(window.RiwX&&RiwX.allOf)?RiwX.allOf(a):[], W=a.u.split(' ');
-    const row=x=>'<div class="err qi" style="border-color:#3a6fd8"><div><span class="t">'+esc(W.slice(x.w0,x.w1+1).join(' '))+'</span><span class="tag">'+esc(x.kname)+'</span></div><div><b>'+esc(x.who.map(r=>RN[r]||r).join('، '))+'</b>: يقرؤونها بخلاف حفص.</div></div>';
+    const row=x=>'<div class="err qi" style="border-color:#3a6fd8"><div><span class="t">'+esc(W.slice(x.w0,x.w1+1).join(' '))+'</span><span class="tag">'+esc(x.kname)+'</span></div><div><b>'+esc(x.who.map(r=>RN[r]||r).join('، '))+'</b>: '+(x.who.length>1?'يقرؤونها':'يقرؤها')+' بخلاف حفص.</div></div>';
     const A=wi>=0?F.filter(x=>wi>=x.w0&&wi<=x.w1):[], B=F.filter(x=>!A.includes(x));
     let h='<h3>القراءات العشر'+(A.length?' في هذه الكلمة':' في هذه الآية')+'</h3>';
     if(!F.length) h+='<div class="small">لا خلاف بين الرواة العشرين وحفص في هذه الآية من طريقي الشاطبية والدرة.</div>';
