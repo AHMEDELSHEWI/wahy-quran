@@ -195,7 +195,10 @@ function make(CFG){
     const o=R.out||[R.x0,R.y0,R.x1,R.y1];
     return {rows,ros,paper:P.paper,frame:[R.x0*k,R.y0*k,R.x1*k,R.y1*k],outer:o.map(v=>v*k),W:img.naturalWidth,H:img.naturalHeight}; }
 
-  return {src,analyze,OFF};
+  // the page's own ayah-number ornament with its middle left empty, for the typeset page to write its numbers in
+  function ornament(){ if(!TPL) return null; try{ const c=document.createElement('canvas'); c.width=TPL.S; c.height=TPL.S; const x=c.getContext('2d');
+    x.putImageData(new ImageData(TPL.rgba,TPL.S,TPL.S),0,0); x.beginPath(); x.arc(TPL.rcx+0.5,TPL.rcy+0.5,TPL.rin*1.08,0,Math.PI*2); x.fillStyle='#fff'; x.fill(); return c.toDataURL('image/png'); }catch(e){ return null; } }
+  return {src,analyze,OFF,ornament};
 }
 window.Scan1405=make({F:'مصحف المدينة القديم',item:'20260824_20260824_1513',off:1}); // picture number = page + 1 (the cover comes first)
 window.ScanGreen=make({F:'مصحف المدينة الطبعة الخضراء',item:'20230112_20230112_0812',off:2,colour:1});
