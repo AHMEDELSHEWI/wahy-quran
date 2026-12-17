@@ -553,7 +553,7 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
   function sel(){ return '<select id="riwSel" aria-label="الرواية">'+IM.map(([nm,ks])=>'<optgroup label="'+imLabel(nm,ks[0])+'">'+ks.map(k=>'<option value="'+k+'"'+(k===cur?' selected':'')+'>'+rwLabel(k)+'</option>').join('')+'</optgroup>').join('')+'</select>'; }
   function showRmz(){ const el=$('riwRmz'); if(el) el.textContent=rmzLine(cur); const b=$('riwTop'); if(b) b.textContent='الرواية: '+name(); }
   function list(){ return IM.map(([nm,ks])=>'<div class="im">'+imLabel(nm,ks[0])+(ks[0]==='khalaf_al_ashir'?'<small>وفي الطيبة يدخل في «كفى» و«شفا»</small>':'')+'</div>'+ks.map(k=>'<button class="rw'+(k===cur?' on':'')+'" data-riw="'+k+'">'+rwLabel(k)+'</button>').join('')).join(''); }
-  function setRiw(k){ if(!SN[k]) return; cur=k; try{ if(ayat&&ayat.length) RiwX.apply(k,ayat); }catch(e){ console.warn(e); } const x=$('riwSel'); if(x) x.value=cur; try{ localStorage.setItem('mus.riw',cur); }catch(e){} showRmz(); if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } msg(); }
+  function setRiw(k){ if(!SN[k]) return; cur=k; try{ if(ayat&&ayat.length) RiwX.apply(k,ayat); }catch(e){ console.warn(e); } try{ LOC=null; }catch(e){}   // the live locator indexes the chosen rawi's sounds: rebuild it const x=$('riwSel'); if(x) x.value=cur; try{ localStorage.setItem('mus.riw',cur); }catch(e){} showRmz(); if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } msg(); }
   document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('#riwTop,#riwClose,[data-riw]'); if(!t) return; const d=$('riwD'); if(!d) return;
     if(t.id==='riwTop'){ $('riwList').innerHTML=list(); d.showModal(); const on=d.querySelector('.rw.on'); if(on) on.scrollIntoView({block:'center'}); }
     else if(t.id==='riwClose') d.close(); else { setRiw(t.dataset.riw); d.close(); } });
@@ -1296,7 +1296,7 @@ async function loadModel(buf, from, kind){
 }
 // ---------- listening model in a background worker ----------
 // the listening model was trained on Hafs (0) and Warsh (1): it is told which of the two the reader follows
-const MFLAG=()=>{ try{ return USE_MFLAG&&Riw.cur()==='warsh'?1:0; }catch(e){ return 0; } }, USE_MFLAG=false;
+const MFLAG=()=>{ try{ return USE_MFLAG&&Riw.cur()==='warsh'?1:0; }catch(e){ return 0; } }, USE_MFLAG=true;
 const WORKER={worker:true}; let worker=null, wseq=0, workerMs=0; const wpend=new Map();
 function startWorker(buf){ return new Promise(res=>{
   let w; try{ w=new Worker('infer-worker.js?v=1'); }catch(e){ return res(false); }
