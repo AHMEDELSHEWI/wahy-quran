@@ -63,19 +63,23 @@ function make(CFG){
 
   // the frame found from its coloured border, read from the edges of the page inwards, so that a surah title box
   // (also coloured) inside the frame is never taken for the frame. Returns the inner edge and the outer edge.
-  function frameC(P){ const {W,H,col}=P, cx0=Math.floor(W*0.25), cx1=Math.floor(W*0.75), cy0=Math.floor(H*0.2), cy1=Math.floor(H*0.8);
+  function frameC(P){ let BW=Math.round(P.W*(CFG.rules||0)); const {W,H,col}=P, cx0=Math.floor(W*0.25), cx1=Math.floor(W*0.75), cy0=Math.floor(H*0.2), cy1=Math.floor(H*0.8);
     const rf=y=>{ let s=0; for(let x=cx0;x<cx1;x++) s+=col[y*W+x]; return s/(cx1-cx0); }, cf=x=>{ let s=0; for(let y=cy0;y<cy1;y++) s+=col[y*W+x]; return s/(cy1-cy0); };
     const band=(f,from,to,step)=>{ let y=from; while(y!==to&&f(y)<=(COL?0.45:0.3)) y+=step; if(y===to) return null; const outer=y; let n=0; while(y!==to&&(f(y)>0.12||n<3)){ y+=step; n++; } return y===to?null:[outer,y]; };
-    // a border of separate diamonds between two coloured rules (his 1405 copy): the gaps between the diamonds are not the
-    // inside yet, so the inside starts after the last strong rule within the border's width
     // a border of separate diamonds between two coloured rules (his 1405 copy): the gaps between the diamonds are not the inside,
     // and a surah title may sit right under the border, so the inside starts a fixed border width (CFG.rules of the page width) in
     const band2=(f,from,to,step)=>{ if(!CFG.rules) return band(f,from,to,step); let y=from; while(y!==to&&f(y)<=0.15) y+=step; if(y===to) return null; return [y,y+step*Math.round(W*CFG.rules)]; };
     const T=band2(rf,0,Math.floor(H*0.4),1), B=band2(rf,H-1,Math.floor(H*0.6),-1), Lf=band2(cf,0,Math.floor(W*0.4),1), Rt=band2(cf,W-1,Math.floor(W*0.6),-1);
     if(!T||!B||!Lf||!Rt) return null;
+    // the border's width differs a little from scan to scan, so it is measured on the two sides, where nothing coloured
+    // runs along it: the inner rule is the last continuous coloured column within reach of the outer edge
+    if(CFG.rules){ const reach=Math.round(W*0.09); let a=-1,b=-1;
+      for(let x=Lf[0];x<Lf[0]+reach&&x<W;x++) if(cf(x)>0.5) a=x; for(let x=Rt[0];x>Rt[0]-reach&&x>0;x--) if(cf(x)>0.5) b=x;
+      const ws=[]; if(a>0) ws.push(a-Lf[0]+1); if(b>0) ws.push(Rt[0]-b+1);
+      if(ws.length){ const bw=Math.round(ws.reduce((p,q)=>p+q,0)/ws.length); if(bw>W*0.02&&bw<W*0.09){ BW=bw; Lf[1]=Lf[0]+bw; Rt[1]=Rt[0]-bw; T[1]=T[0]+bw; B[1]=B[0]-bw; } } }
     // a faded top or bottom rule (the last page of his copy) is found too far in: the side borders run on to the corners,
     // so their ends give the outer top and bottom too, and the outermost of the two readings is taken
-    if(CFG.rules){ const bw=Math.round(W*CFG.rules), sc=y=>{ let s=0,n=0; for(let x=Lf[0];x<Lf[0]+bw;x++){ s+=col[y*W+x]; n++; } for(let x=Rt[0]-bw;x<=Rt[0];x++){ s+=col[y*W+x]; n++; } return s/n; };
+    if(CFG.rules){ const bw=BW, sc=y=>{ let s=0,n=0; for(let x=Lf[0];x<Lf[0]+bw;x++){ s+=col[y*W+x]; n++; } for(let x=Rt[0]-bw;x<=Rt[0];x++){ s+=col[y*W+x]; n++; } return s/n; };
       let yb=Math.floor(H*0.8); while(yb<H-1&&sc(yb+1)>0.15) yb++; if(yb>B[0]&&yb<H-1){ B[0]=yb; B[1]=yb-bw; }
       let yt=Math.floor(H*0.2); while(yt>0&&sc(yt-1)>0.15) yt--; if(yt<T[0]&&yt>0){ T[0]=yt; T[1]=yt+bw; } }
     const top=T[1], bot=B[1], lft=Lf[1], rgt=Rt[1];
