@@ -78,16 +78,20 @@
 
   // the printed ayah numbers of one line, right to left, as [x0,x1]: soft grey rings with only a little black
   // (the digits) inside, as wide as the line is high
-  function rosettes(P,R,y0,y1){ const {W,blk,mid}=P, a=Math.round(y0+(y1-y0)*0.1), b=Math.round(y1-(y1-y0)*0.06), h=b-a, bh=y1-y0;
+  function rosettes(P,R,y0,y1,want){ if(want===0) return []; const {W,blk,mid}=P, a=Math.round(y0+(y1-y0)*0.1), b=Math.round(y1-(y1-y0)*0.06), h=b-a, bh=y1-y0;
     const n=R.x1-R.x0+1, m=new Float32Array(n), k=new Float32Array(n);
     for(let x=R.x0;x<=R.x1;x++){ let cm=0,ck=0; for(let y=a;y<=b;y++){ const j=y*W+x; cm+=mid[j]; ck+=blk[j]; } m[x-R.x0]=cm; k[x-R.x0]=ck; }
     const w=Math.max(3,Math.round(bh*0.8)), hw=w>>1, ms=new Float32Array(n), ks=new Float32Array(n); let sm=0,sk=0;
     for(let i=0;i<n+hw;i++){ if(i<n){ sm+=m[i]; sk+=k[i]; } if(i-w>=0){ sm-=m[i-w]; sk-=k[i-w]; } const c=i-hw; if(c>=0&&c<n){ ms[c]=sm; ks[c]=sk; } }
-    const out=[]; let s0=-1, top=0;
-    for(let i=0;i<=n;i++){ const r=i<n?ms[i]/(ms[i]+ks[i]+1):0, on=i<n&&r>0.6&&ms[i]>w*h*0.07;
-      if(on){ if(s0<0){ s0=i; top=0; } if(r>top) top=r; }
-      else if(s0>=0){ const wd=i-s0; if(top>0.75&&wd>bh*0.7&&wd<bh*1.8) out.push([R.x0+s0,R.x0+i-1]); s0=-1; } }
-    return out.sort((p,q)=>q[0]-p[0]); }
+    // peaks of ring-like grey, each the strongest point within a ring's width around it
+    const rr=new Float32Array(n); for(let i=0;i<n;i++) rr[i]=ms[i]>w*h*0.05?ms[i]/(ms[i]+ks[i]+1):0;
+    const runs=[], nb=Math.round(bh*0.6);
+    for(let i=0;i<n;i++){ const v=rr[i]; if(v<=0.62) continue; let best=true;
+      for(let j=Math.max(0,i-nb);j<=Math.min(n-1,i+nb);j++) if(rr[j]>v||(rr[j]===v&&j<i)){ best=false; break; }
+      if(best) runs.push({top:v,at:R.x0+i}); }
+    runs.sort((p,q)=>q.top-p.top); const keep=want==null?runs.filter(r=>r.top>0.75):runs.slice(0,want), half=bh*0.64;
+    // a number at the very edge of the line is centred too far inside; it keeps its full width against the edge
+    return keep.map(r=>{ let x0=Math.round(r.at-half), x1=Math.round(r.at+half); if(x0<R.x0){ x0=R.x0; x1=Math.max(x1,R.x0+Math.round(2*half)); } if(x1>R.x1){ x1=R.x1; x0=Math.min(x0,R.x1-Math.round(2*half)); } return [x0,x1]; }).sort((p,q)=>q[0]-p[0]); }
 
   // the item boxes of one line, right to left: the gaps are chosen so that each piece is about as wide as its word
   // (by its letters), preferring wide gaps. Ayah numbers found on the page fix the pieces between them.
@@ -111,7 +115,7 @@
     if(bj<0){ const out=[]; let r=Rr; for(const e of exp){ out.push([r-e,r]); r-=e; } return out; }
     const cut=[]; for(let i=n-2,j=bj;i>=0;i--){ cut.unshift(gaps[j]); j=from[i][j]; }
     const out=[]; let right=Rr; for(const [c0,c1] of cut){ out.push([c1+1,right]); right=c0-1; } out.push([L,right]); return out; }
-  function cutLine(P,R,y0,y1,items){ const pr=profile(P,R,y0,y1), ros=rosettes(P,R,y0,y1), want=items.filter(t=>t.m).length;
+  function cutLine(P,R,y0,y1,items){ const pr=profile(P,R,y0,y1), want=items.filter(t=>t.m).length, ros=rosettes(P,R,y0,y1,want);
     if(want&&ros.length===want){ // pieces between the real ayah numbers
       const out=[]; let right=R.x1, k=0, run=[];
       const flush=left=>{ if(run.length){ for(const b of split(pr,left,right,run.map(t=>t.s))) out.push(b); run=[]; } };
@@ -132,7 +136,7 @@
     const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW), R=frameK(P)||frameC(P)||frame(P); if(!R) return null;
     const k=img.naturalWidth/AW, cn=shareLines(lines,idx), n=lines.length, B=bands(P,R,n===15?15:n);
     const ros=[]; // every coloured ayah-number rosette really printed on the page, [y0,y1,x0,x1]
-    cn.forEach((c,i)=>{ if(typeof c==='string') return; const [y0,y1]=B[i]; for(const [x0,x1] of rosettes(P,R,y0,y1)) ros.push([Math.round(y0*k),Math.round(y1*k),Math.round(x0*k),Math.round(x1*k)]); });
+    cn.forEach((c,i)=>{ if(typeof c==='string') return; const [y0,y1]=B[i]; for(const [x0,x1] of rosettes(P,R,y0,y1,c.filter(t=>t.m).length)) ros.push([Math.round(y0*k),Math.round(y1*k),Math.round(x0*k),Math.round(x1*k)]); });
     const rows=cn.map((c,i)=>{ const [y0,y1]=B[i]; if(typeof c==='string') return [Math.round(y0*k),Math.round(y1*k),[]];
       const xs=cutLine(P,R,y0,y1,c), bx=[]; for(const [x0,x1] of xs) bx.push(Math.round(x0*k),Math.round(x1*k)); return [Math.round(y0*k),Math.round(y1*k),bx]; });
     const o=R.out||[R.x0,R.y0,R.x1,R.y1];
