@@ -331,9 +331,9 @@ $('offTaj').onclick=()=>offlineAll('taj'); $('offPlain').onclick=()=>offlineAll(
 // ---------- compare with a reference reciter: his audio, and each long sound in harakat, yours beside his ----------
 const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=null;
   const RECS=[['Husary_128kbps','الحصري (مرتل)'],['Husary_128kbps_Mujawwad','الحصري (مجود)'],['Husary_Muallim_128kbps','الحصري (المعلم)'],['Minshawy_Murattal_128kbps','المنشاوي (مرتل)'],['Minshawy_Mujawwad_192kbps','المنشاوي (مجود)'],['Ayman_Sowaid_64kbps','أيمن سويد'],['mq:120','الحصري (رواية ورش)'],['warsh/warsh_Abdul_Basit_128kbps','عبد الباسط (رواية ورش)'],['warsh/warsh_ibrahim_aldosary_128kbps','إبراهيم الدوسري (رواية ورش)'],['warsh/warsh_yassin_al_jazaery_64kbps','ياسين الجزائري (رواية ورش)'],
-    ['mq:39','صابر عبد الحكم'],['mq:289','أحمد عيسى المعصراوي'],['mq:270','الحصري (رواية قالون)'],['mq:269','الحصري (رواية الدوري)'],['mq:305','الحذيفي (رواية شعبة)'],['mq:65','عبد الرشيد صوفي (رواية السوسي)']];
+    ['mq:39','صابر عبد الحكم'],['mq:289','أحمد عيسى المعصراوي'],['mq:270','الحصري (رواية قالون)'],['mq:269','الحصري (رواية الدوري)'],['mq:305','الحذيفي (رواية شعبة)'],['mq:65','عبد الرشيد صوفي (رواية السوسي)'],['mq:258','عبد الرشيد صوفي (رواية حفص)']];
   // whole-surah recordings from mp3quran.net, cut to the ayah with the site's own ayah times
-  const MQ={120:['mahmoud-husary/r3','warsh'],39:['saber-abdulhakam/r1','hafs'],289:['ahmad-masarawi/r1','hafs'],270:['mahmoud-husary/r5','qalun'],269:['mahmoud-husary/r4','duri_abi_amr'],305:['ali-hudhaifi/r3','shuba'],65:['abdulrasheed-sufi/r2','susi']};
+  const MQ={120:['mahmoud-husary/r3','warsh'],39:['saber-abdulhakam/r1','hafs'],289:['ahmad-masarawi/r1','hafs'],270:['mahmoud-husary/r5','qalun'],269:['mahmoud-husary/r4','duri_abi_amr'],305:['ali-hudhaifi/r3','shuba'],65:['abdulrasheed-sufi/r2','susi'],258:['abdulrasheed-sufi/r3','hafs']};
   const recRiwOf=rec=>rec.startsWith('warsh/')?'warsh':rec.startsWith('mq:')?(MQ[rec.slice(3)]||[,'hafs'])[1]:'hafs';
   const TIM=new Map(), MP3=new Map();
   async function mqTiming(s,id){ const k=id+':'+s; if(TIM.has(k)) return TIM.get(k); const r=await fetch('https://mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+id); if(!r.ok) throw new Error('توقيت الآيات غير متاح'); const j=await r.json(); TIM.set(k,j); return j; }
