@@ -57,6 +57,8 @@ function judge(ay,o,key){ RiwX.setKey(key); const t=key==='hafs'?null:RiwX.trans
   const dec=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab); if(dec.text.length<3) return null;
   let e=Engine.verify(A,Engine.explain(A,dec.text,dec.probs),o.lp,o.T,o.V,D.vocab); e=RiwX.adjust(A,e); RiwX.setKey('hafs'); return e; }
 window.RES=[];
+{ const q=new URLSearchParams(location.search); if(q.get('set')==='fatiha'){ SET.length=0; for(let a=2;a<=7;a++) SET.push([1,a]); for(const [s,a] of [[112,1],[112,2],[112,3],[112,4],[113,1],[113,2],[114,1],[114,2]]) SET.push([s,a]); }
+  const only=q.get('r'); if(only){ const keep=READERS.filter(x=>only.split(',').includes(x[0])); READERS.length=0; READERS.push(...keep); } }
 // readers of Madani or Basri counting number some ayat differently: take the recording whose words match
 function sim(x,y){ x=x.slice(0,400); y=y.slice(0,400); const n=x.length,m=y.length; if(!n||!m) return 0; let pr=new Array(m+1); for(let j=0;j<=m;j++) pr[j]=j;
   for(let i=1;i<=n;i++){ const cu=[i]; for(let j=1;j<=m;j++) cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(x[i-1]===y[j-1]?0:1)); pr=cu; } return 1-pr[m]/Math.max(n,m); }
