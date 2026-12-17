@@ -104,6 +104,7 @@
   const ALLOWED = { 1: [2], 2: [6], 3: [2], 4: [4, 5], 5: [4, 5, 6], 6: [2, 4, 6], 7: [2, 4, 6], 41: [2] };
   // the chosen riwaya's lengths (riwaya.js): {4: munfasil, 5: muttasil, 41: Warsh's badal}
   let OVR = {}; function setMadd(o) { OVR = o || {}; }
+  let ADAPT = true; function setAdapt(v) { ADAPT = !!v; }
   const allowedOf = (t, gl) => OVR[t] || ALLOWED[t] || [gl];
   const NOON_M = 'ں', MEEM_M = '۾';
   function countRule(kind, ref, pred) {
@@ -382,9 +383,14 @@
     const { A, groups, gStart, dur, pace } = tm, map = ay.m;
     const out = [];
     errs = joinForms(ay, dropStopForms(ay, errs, tm));
+    // how clearly the model hears this reader overall (a phone in a room is heard less clearly than a studio
+    // recording): the bar for calling a sound missing is set relative to that, and a poorly heard ayah gets
+    // "check" rather than "wrong", so noise is not taken for mistakes.
+    let q = 1; if (ADAPT) { const v = Array.from(A.conf).filter(x => x > 0).sort((a, b) => a - b); q = v.length ? v[v.length >> 1] : 1; }
+    const rel = ADAPT ? Math.max(0.35, Math.min(1, q / 0.85)) : 1, poor = ADAPT && q < 0.55;
     for (const e of errs) {
       if (e.kind === 'insert' && (e.uth[0] <= 0 || e.uth[0] >= ay.u.length - 1)) continue; // isti'adha, basmala or the next ayah
-      if (e.kind === 'insert') { if (e.conf >= 0.7) out.push(e); else if (e.conf >= 0.45) out.push({ ...e, sev: 'yellow' }); continue; }
+      if (e.kind === 'insert') { if (e.conf >= 0.7 && !poor) out.push(e); else if (e.conf >= 0.45) out.push({ ...e, sev: 'yellow' }); continue; }
       const idx = []; for (let i = 0; i < map.length; i++) if (map[i] >= e.uth[0] && map[i] < e.uth[1]) idx.push(i);
       if (!idx.length) { out.push(e); continue; }
       const c = Math.min(...idx.map(i => A.conf[i]));
@@ -399,10 +405,13 @@
         if (near <= 1.5 || est > Math.max(...allowed)) { out.push({ ...e, sev: 'yellow' }); continue; }   // held longer than needed: the end of the ayah or a breath can add to it, so never red
         out.push(e); continue;
       }
-      if (c >= 0.3) continue;                      // expected sound is well supported: not an error
-      if (c >= 0.1) { out.push({ ...e, sev: 'yellow' }); continue; }
+      if (c >= 0.3 * rel) continue;                // expected sound is well supported: not an error
+      if (c >= 0.1 * rel) { out.push({ ...e, sev: 'yellow' }); continue; }
+      if (ADAPT && e.kind === 'haraka' && !(e.conf >= 0.5)) { out.push({ ...e, sev: 'yellow' }); continue; }   // the vowel heard instead is itself unsure
       out.push(e);
     }
+    if (poor) for (const e of out) if (e.sev !== 'yellow' && !(e.kind === 'delete' && (e.exp || '').length >= 3)) e.sev = 'yellow';
+    out.quality = q;
     // lengths the letters alone cannot show: a madd or a ghunnah held too short for this reader's pace
     if (pace > 0) {
       const start = []; { let s0 = 0; for (const g of groups) { start.push(s0); s0 += g.length; } }
@@ -678,5 +687,5 @@
       return out;
     }
   }
-  root.Engine = { joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { setAdapt, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

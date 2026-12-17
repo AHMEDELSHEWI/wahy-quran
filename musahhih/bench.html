@@ -30,7 +30,7 @@ th{background:#eef6f1}
 <div id="sum"></div>
 <div id="tbl"></div>
 <details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
-<script src="engine.js?v=18"></script>
+<script src="engine.js?v=23"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
 'use strict';
@@ -54,18 +54,19 @@ async function init(){
   ort.env.wasm.numThreads=1; const ob=new URL('ort/',document.baseURI).href; ort.env.wasm.wasmPaths={mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'};
   S=await ort.InferenceSession.create(new Uint8Array(m),{executionProviders:['wasm']});
   melN=S.inputNames.find(n=>/mel/i.test(n))||S.inputNames[0]; rN=S.inputNames.find(n=>n!==melN)||'';
-  $('st').textContent='المحرك جاهز.'; $('go').disabled=false;
+  $('st').textContent='المحرك جاهز.'; $('go').disabled=false; if(/adapt=0/.test(location.search)) Engine.setAdapt(false); { const nn=new URLSearchParams(location.search).get('n'); if(nn){ const o=document.createElement('option'); o.value=nn; o.textContent=nn; $('n').appendChild(o); $('n').value=nn; } } if(location.hash==='#auto') run();
 }
 async function infer(audio){
   const inp=Engine.prepareInput(audio); const f={}; f[melN]=new ort.Tensor('float32',inp.data,[1,80,inp.T]); if(rN) f[rN]=new ort.Tensor('int64',BigInt64Array.from([0n]),[1]);
   const o=(await S.run(f))[S.outputNames[0]]; return {lp:o.data,T:o.dims[1],V:o.dims[2]};
 }
 function judge(ay,o){ const dec=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab); if(dec.text.length<3) return []; return Engine.verify(ay,Engine.explain(ay,dec.text,dec.probs),o.lp,o.T,o.V,D.vocab); }
+const PHONE=/phone=/.test(location.search), PHONE_SNR=+(new URLSearchParams(location.search).get('phone')||15);
 async function getAudio(urls){
   for(const u of urls){ try{ const r=await fetch(u); if(!r.ok) throw new Error(r.status); const b=await r.arrayBuffer();
       const ac=new (window.AudioContext||window.webkitAudioContext)(); const dec=await ac.decodeAudioData(b); ac.close&&ac.close();
-      const n=Math.ceil(dec.duration*16000), oc=new OfflineAudioContext(1,n,16000), s=oc.createBufferSource(); s.buffer=dec; s.connect(oc.destination); s.start();
-      const x=(await oc.startRendering()).getChannelData(0).slice(0); let pk=0; for(const v of x) pk=Math.max(pk,Math.abs(v)); if(pk>0&&pk<0.5) for(let i=0;i<x.length;i++) x[i]/=pk*1.25;
+      const n=Math.ceil(dec.duration*16000), oc=new OfflineAudioContext(1,n,16000), s=oc.createBufferSource(); s.buffer=dec; if(PHONE){ const hp=oc.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=150; const lp=oc.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3400; const pk=oc.createBiquadFilter(); pk.type='peaking'; pk.frequency.value=2500; pk.gain.value=5; const cp=oc.createDynamicsCompressor(); cp.threshold.value=-30; cp.ratio.value=6; s.connect(hp); hp.connect(lp); lp.connect(pk); pk.connect(cp); cp.connect(oc.destination); } else s.connect(oc.destination); s.start();
+      const x=(await oc.startRendering()).getChannelData(0).slice(0); let pk=0; for(const v of x) pk=Math.max(pk,Math.abs(v)); if(pk>0&&pk<0.5) for(let i=0;i<x.length;i++) x[i]/=pk*1.25; if(PHONE){ let e=0; for(const v of x) e+=v*v; const rms=Math.sqrt(e/x.length), nr=rms/Math.pow(10,PHONE_SNR/20); let b0=0,b1=0,b2=0; let seed=7; const rnd=()=>{ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff*2-1; }; for(let i=0;i<x.length;i++){ const w=rnd(); b0=0.99765*b0+w*0.0990460; b1=0.96300*b1+w*0.2965164; b2=0.57000*b2+w*1.0526913; const pink=(b0+b1+b2+w*0.1848)*0.25; x[i]+=nr*(0.6*pink+0.4*w)+0.4*nr*Math.sin(i*2*Math.PI*100/16000); } }
       return {x,from:new URL(u).host}; }catch(e){ logl('تعذّر: '+u+' ('+(e.message||e)+')'); } }
   return null;
 }
