@@ -1,25 +1,14 @@
 <!doctype html><meta charset="utf-8"><title>probe</title>
-<body style="font:13px sans-serif;background:#fff"><pre id="o">…</pre>
+<body style="font:13px sans-serif;background:#fff"><pre id="o"></pre>
 <script>
 (async()=>{
- const o=document.getElementById('o'); const log=s=>o.textContent+=s+'\n';
- const t=await (await fetch('index.html')).text();
+ const o=document.getElementById('o');
+ const t=await (await fetch('index.html?x='+Date.now())).text();
  const src=t.slice(t.indexOf('const MUSHAFS='),t.indexOf('(function(){\n  const d=document.createElement'));
  const [M,B]=new Function(src+';return [MUSHAFS,BOOKS];')();
- const ids=[]; for(const [g,l] of [...M,...B]) for(const [id] of l) if(!/^https:/.test(id)) ids.push(id);
- log('entries '+ids.length); let tot=0, ok=0, cors=null;
- const items=[...new Set(ids.map(i=>i.split('/')[0]))];
- for(const it of items){
-  try{ const r=await fetch('https://archive.org/metadata/'+it); const j=await r.json();
-   const pdfs=(j.files||[]).filter(f=>/\.pdf$/i.test(f.name));
-   const restricted=j.is_dark||j.metadata&&j.metadata['access-restricted-item'];
-   log(it+' | '+(restricted?'RESTRICTED ':'')+pdfs.map(f=>f.name+' ['+f.source+'] '+(f.size/1048576).toFixed(1)+'MB').join(' ; '));
-   const orig=pdfs.filter(f=>f.source==='original'); orig.forEach(f=>tot+=+f.size);
-   if(cors===null&&orig[0]){ try{ const rr=await fetch('https://archive.org/download/'+it+'/'+encodeURIComponent(orig[0].name),{headers:{Range:'bytes=0-1023'}}); const b=await rr.arrayBuffer(); cors=rr.status+' '+b.byteLength+' '+rr.url+' '+new TextDecoder().decode(new Uint8Array(b).slice(0,8)); }catch(e){ cors='FAIL '+e; } log('CORS: '+cors); }
-  }catch(e){ log(it+' ERR '+e); }
- }
- log('TOTAL original PDFs MB: '+(tot/1048576).toFixed(0));
- try{ const e=await navigator.storage.estimate(); log('quota MB '+(e.quota/1048576|0)); }catch(e){}
- log('DONE');
+ const items=[...new Set([...M,...B].flatMap(([g,l])=>l.map(([id])=>id)).filter(i=>!/^https:/.test(i)).map(i=>i.split('/')[0]))];
+ const out={}; await Promise.all(items.map(async it=>{ const j=await (await fetch('https://archive.org/metadata/'+it)).json();
+   out[it]=(j.files||[]).filter(f=>/\.pdf$/i.test(f.name)&&f.source==='original').map(f=>[f.name,+f.size]).sort((a,b)=>a[0]<b[0]?-1:1); }));
+ o.textContent=JSON.stringify(out)+'\nDONE';
 })();
 </script>
