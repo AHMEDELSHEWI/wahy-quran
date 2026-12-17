@@ -210,7 +210,7 @@ footer a{color:var(--green)}
 <script src="engine.js?v=20"></script>
 <script src="riwaya.js?v=3"></script>
 <script src="mutashabih.js?v=1"></script>
-<script src="wordrules.js?v=2"></script><script src="tafsir.js?v=2"></script><script src="ada.js?v=4"></script><script src="durus.js?v=4"></script>
+<script src="wordrules.js?v=2"></script><script src="tafsir.js?v=2"></script><script src="ada.js?v=4"></script><script src="durus.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -541,7 +541,7 @@ function openWord(k,wi){
   const errs=(lastErrs[k]||[]).filter(e=>wi<0||(wordOfChar(a,e.uth[0])<=wi&&wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1))>=wi));
   if(errs.length){ h+='<h3>الخطأ في هذه الكلمة</h3>'; for(const e of errs){ const x=describe(e); h+='<div class="err'+(e.sev==='red'?'':' yellow')+'"><div><span class="t">'+x.t+'</span>'+(x.r?'<span class="tag">'+esc(x.r)+'</span>':'')+'</div><div>'+esc(x.d)+'</div>'+evidence(e)+'</div>'; } }
   const QH=qirHTML(a,wi); if(window.Ada){ const q0=QH.split('<details')[0]; h+=Ada.html(a,wi,/في هذه الكلمة/.test(q0)?q0.replace(/<[^>]+>/g,' '):''); }
-  if(window.Durus&&Durus.ready()) h+=Durus.wordHTML(a,pageOf(a)); const R=Mutashabih.find(ai,wi,6);
+  if(window.Durus&&Durus.ready()) h+=Durus.wordHTML(a,pageOf(a),wi>=0?words[wi]:''); const R=Mutashabih.find(ai,wi,6);
   h+='<h3>المتشابهات</h3>';
   if(!R.length) h+='<div class="small">لا توجد آية أخرى تشترك معها في ثلاث كلمات متتالية أو أكثر'+(wi>=0?' حول هذه الكلمة':'')+'.</div>';
   else {
