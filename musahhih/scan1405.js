@@ -1,22 +1,49 @@
-// The King Fahd Complex 1405H print (cream paper, coloured ayah numbers), as scanned and published on the
-// Internet Archive (item mushaf_madinah_tercetak). The pictures are shown from the archive's own image server,
-// never copied here. Word boxes are found on the device from the picture itself: the text frame, the fifteen
-// lines, and the gaps between words, matched to the known words of each line.
+// The King Fahd Complex 1405H Madinah print as published on the Internet Archive by its uploader
+// (item 20260824_20260824_1513, «مصحف المدينة القديم»): cream text area, green and gold diamond border,
+// 2481 x 3508 pictures. The pictures are shown from the archive's own image server, never copied here.
+// Word boxes are found on the device from the picture itself: the text frame, the fifteen lines, the printed
+// ayah numbers and the gaps between words, matched to the known words of each line.
 (function(){
-  const F='01. مصحف المدينة ملون القديم - 1405_1984', ITEM='mushaf_madinah_tercetak';
-  const OFF=4; // picture number = page + 4 (covers and title pages come first)
+  const F='مصحف المدينة القديم', ITEM='20260824_20260824_1513';
+  const OFF=1; // picture number = page + 1 (the cover comes first)
   function id(p){ const n=String(p+OFF).padStart(4,'0'); return encodeURIComponent(ITEM+'/'+F+'_jp2.zip/'+F+'_jp2/'+F+'_'+n+'.jp2'); }
-  function src(p,w){ return 'https://iiif.archive.org/image/iiif/2/'+id(p)+'/full/'+(w||1200)+',/0/default.jpg'; }
+  function src(p,w){ return 'https://iiif.archive.org/image/iiif/2/'+id(p)+'/full/'+(w||1400)+',/0/default.jpg'; }
 
   // ---------- reading the picture ----------
+  // ink: dark text; blk: the darkest ink; mid: the soft grey of the ayah-number rings; cream: the text area's paper
   function pixels(img,AW){
     const W=AW, H=Math.round(img.naturalHeight*AW/img.naturalWidth), c=document.createElement('canvas'); c.width=W; c.height=H;
     const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,W,H); const d=x.getImageData(0,0,W,H).data; // throws if the picture has no CORS
-    const ink=new Uint8Array(W*H), col=new Uint8Array(W*H); let pr=0,pg=0,pb=0,pn=0;
-    for(let i=0,j=0;i<d.length;i+=4,j++){ const r=d[i],g=d[i+1],b=d[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r*3+g*6+b)/10;
+    const ink=new Uint8Array(W*H), col=new Uint8Array(W*H), blk=new Uint8Array(W*H), mid=new Uint8Array(W*H), cream=new Uint8Array(W*H), white=new Uint8Array(W*H); let pr=0,pg=0,pb=0,pn=0;
+    for(let i=0,j=0;i<d.length;i+=4,j++){ const r=d[i],g=d[i+1],b=d[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r+g+b)/3;
       if(l<125&&mx-mn<70) ink[j]=1; else if(mx-mn>70&&l<225) col[j]=1;
-      else if(l>200&&(j&7)===0){ pr+=r; pg+=g; pb+=b; pn++; } }
-    return {W,H,ink,col,paper:pn?'rgb('+Math.round(pr/pn)+','+Math.round(pg/pn)+','+Math.round(pb/pn)+')':null}; }
+      if(l<75) blk[j]=1; else if(l<200&&mx-mn<45) mid[j]=1;
+      if(r>232&&g>226&&b<g-16){ cream[j]=1; if((j&7)===0){ pr+=r; pg+=g; pb+=b; pn++; } }
+      else if(l>244&&mx-mn<14) white[j]=1; }
+    return {W,H,ink,col,blk,mid,cream,white,paper:pn?'rgb('+Math.round(pr/pn)+','+Math.round(pg/pn)+','+Math.round(pb/pn)+')':null}; }
+
+  // the text area: the cream rectangle inside the border. Its outer edge is where the white margin begins;
+  // a hizb ornament printed in the margin, beside the border, is kept inside the outer edge.
+  function frameK(P){ const {W,H,cream,white}=P, cx0=Math.floor(W*0.3), cx1=Math.floor(W*0.7), cy0=Math.floor(H*0.3), cy1=Math.floor(H*0.7);
+    const rf=y=>{ let s=0; for(let x=cx0;x<cx1;x++) s+=cream[y*W+x]; return s/(cx1-cx0); }, cf=x=>{ let s=0; for(let y=cy0;y<cy1;y++) s+=cream[y*W+x]; return s/(cy1-cy0); };
+    let top=-1,bot=-1,lft=-1,rgt=-1;
+    // the border's own pattern has thin cream stripes, so the text area starts where cream holds for 5 lines in a row
+    const held=(f,v,st)=>{ for(let i=0;i<5;i++) if(f(v+i*st)<=0.5) return false; return true; };
+    for(let y=0;y<H*0.45;y++) if(held(rf,y,1)){ top=y; break; }
+    for(let y=H-1;y>H*0.55;y--) if(held(rf,y,-1)){ bot=y; break; }
+    for(let x=0;x<W*0.45;x++) if(held(cf,x,1)){ lft=x; break; }
+    for(let x=W-1;x>W*0.55;x--) if(held(cf,x,-1)){ rgt=x; break; }
+    if(top<0||bot<0||lft<0||rgt<0||bot-top<H*0.4||rgt-lft<W*0.4) return null;
+    // outward from the cream edge to the first nearly all-white line or column
+    const wr=(y,a,b)=>{ let s=0; for(let x=a;x<b;x++) s+=white[y*W+x]; return s/(b-a); }, wc=(x,a,b)=>{ let s=0; for(let y=a;y<b;y++) s+=white[y*W+x]; return s/(b-a); };
+    let ot=top; while(ot>0&&wr(ot,lft,rgt)<0.9) ot--; let ob=bot; while(ob<H-1&&wr(ob,lft,rgt)<0.9) ob++;
+    let ol=lft; while(ol>0&&wc(ol,top,bot)<0.97) ol--; let or=rgt; while(or<W-1&&wc(or,top,bot)<0.97) or++;
+    // a margin ornament (hizb, sajda) beside the border widens both sides alike, so the page stays centred
+    let ext=0; const m=Math.round(W*0.09);
+    for(let x=Math.max(0,ol-m);x<ol;x++) if(wc(x,top,bot)<0.985){ ext=Math.max(ext,ol-x); break; }
+    for(let x=Math.min(W-1,or+m);x>or;x--) if(wc(x,top,bot)<0.985){ ext=Math.max(ext,x-or); break; }
+    const pad=Math.round(W*0.004);
+    return {x0:lft+pad,x1:rgt-pad,y0:top+pad,y1:bot-pad,out:[ol-ext,ot,or+ext,ob]}; }
 
   // the inner rectangle of the frame: the innermost long thin dark lines around the middle of the page
   function frame(P){ const {W,H,ink,col}=P, rowL=new Float32Array(H), colL=new Float32Array(W);
@@ -49,10 +76,17 @@
     for(let pf=0.975;pf<=1.0001;pf+=0.005){ const pitch=p0*pf; for(let o=0;o<=h-pitch*n+0.01;o+=1){ let sc=0; for(let i=0;i<=n;i++){ const y=Math.round(o+i*pitch); sc+=(prof[Math.max(0,y-1)]+prof[y]+prof[Math.min(h,y+1)]); } if(!best||sc<best.sc) best={sc,o,pitch}; } }
     const out=[]; for(let i=0;i<n;i++) out.push([R.y0+best.o+i*best.pitch, R.y0+best.o+(i+1)*best.pitch]); return out; }
 
-  // the coloured ayah-number rosettes of one line, right to left, as [x0,x1]
-  function rosettes(P,R,y0,y1){ const {W,col}=P, a=Math.round(y0+(y1-y0)*0.15), b=Math.round(y1-(y1-y0)*0.1), h=b-a, pr=new Float32Array(W);
-    for(let x=R.x0;x<=R.x1;x++){ let c=0; for(let y=a;y<=b;y++) c+=col[y*W+x]; pr[x]=c/h; }
-    const out=[]; let s0=-1; for(let x=R.x0;x<=R.x1+1;x++){ const on=x<=R.x1&&pr[x]>0.12; if(on&&s0<0) s0=x; else if(!on&&s0>=0){ const w=x-s0; if(w>h*0.45&&w<h*1.6) out.push([s0,x-1]); s0=-1; } }
+  // the printed ayah numbers of one line, right to left, as [x0,x1]: soft grey rings with only a little black
+  // (the digits) inside, as wide as the line is high
+  function rosettes(P,R,y0,y1){ const {W,blk,mid}=P, a=Math.round(y0+(y1-y0)*0.1), b=Math.round(y1-(y1-y0)*0.06), h=b-a, bh=y1-y0;
+    const n=R.x1-R.x0+1, m=new Float32Array(n), k=new Float32Array(n);
+    for(let x=R.x0;x<=R.x1;x++){ let cm=0,ck=0; for(let y=a;y<=b;y++){ const j=y*W+x; cm+=mid[j]; ck+=blk[j]; } m[x-R.x0]=cm; k[x-R.x0]=ck; }
+    const w=Math.max(3,Math.round(bh*0.8)), hw=w>>1, ms=new Float32Array(n), ks=new Float32Array(n); let sm=0,sk=0;
+    for(let i=0;i<n+hw;i++){ if(i<n){ sm+=m[i]; sk+=k[i]; } if(i-w>=0){ sm-=m[i-w]; sk-=k[i-w]; } const c=i-hw; if(c>=0&&c<n){ ms[c]=sm; ks[c]=sk; } }
+    const out=[]; let s0=-1, top=0;
+    for(let i=0;i<=n;i++){ const r=i<n?ms[i]/(ms[i]+ks[i]+1):0, on=i<n&&r>0.6&&ms[i]>w*h*0.07;
+      if(on){ if(s0<0){ s0=i; top=0; } if(r>top) top=r; }
+      else if(s0>=0){ const wd=i-s0; if(top>0.75&&wd>bh*0.7&&wd<bh*1.8) out.push([R.x0+s0,R.x0+i-1]); s0=-1; } }
     return out.sort((p,q)=>q[0]-p[0]); }
 
   // the item boxes of one line, right to left: the gaps are chosen so that each piece is about as wide as its word
@@ -95,7 +129,7 @@
 
   // rows in the format the page code reads: [y0,y1,[x0,x1, x0,x1, ...]] in the picture's own pixels
   function analyze(img,lines,idx){
-    const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW), R=frameC(P)||frame(P); if(!R) return null;
+    const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW), R=frameK(P)||frameC(P)||frame(P); if(!R) return null;
     const k=img.naturalWidth/AW, cn=shareLines(lines,idx), n=lines.length, B=bands(P,R,n===15?15:n);
     const ros=[]; // every coloured ayah-number rosette really printed on the page, [y0,y1,x0,x1]
     cn.forEach((c,i)=>{ if(typeof c==='string') return; const [y0,y1]=B[i]; for(const [x0,x1] of rosettes(P,R,y0,y1)) ros.push([Math.round(y0*k),Math.round(y1*k),Math.round(x0*k),Math.round(x1*k)]); });
