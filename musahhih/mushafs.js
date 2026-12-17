@@ -14,7 +14,7 @@
   const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
   let M=null, LD=null;
   async function data(){ if(!M){ try{ M=(await (await fetch('data/mushafs.json?v=1')).json()).items; }catch(e){ M={}; } } return M; }
-  async function lib(){ if(!LD){ try{ LD=await (await fetch('data/library.json?v=3')).json(); }catch(e){ LD={}; } } return LD; }
+  async function lib(){ if(!LD){ try{ LD=await (await fetch('data/library.json?v=4')).json(); }catch(e){ LD={}; } } return LD; }
   function has(id){ return !!(M&&M[id]); }
 
   // ---------- the window ----------
