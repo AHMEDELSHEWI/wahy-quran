@@ -1,0 +1,9 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>مصاحف قارئ على mp3quran</title>
+<body style="font:16px sans-serif;background:#fff"><pre id="o">…</pre><script>
+(async()=>{ const q=new URLSearchParams(location.search).get('q')||'sufi', o=document.getElementById('o'); let out='';
+  const j=await (await fetch('https://mp3quran.net/api/v3/reciters?language=ar')).json();
+  for(const r of j.reciters) for(const m of r.moshaf) if(m.server.includes(q)||r.name.includes(q)){
+    let tim='?'; try{ const t=await (await fetch('https://mp3quran.net/api/v3/ayat_timing?surah=1&read='+m.id)).json(); tim=Array.isArray(t)&&t.length?'توقيت: نعم ('+t.length+')':'توقيت: لا'; }catch(e){ tim='توقيت: خطأ'; }
+    out+=r.id+' | '+r.name+' | '+m.id+' | '+m.name+' | '+m.server+' | '+m.surah_total+' سورة | '+tim+'\n'; o.textContent=out; }
+  o.textContent=out+'\nتم'; })();
+</script></body></html>
