@@ -87,7 +87,7 @@ function make(CFG){
     const w=Math.max(3,Math.round(bh*0.8)), hw=w>>1, ms=new Float32Array(n), ks=new Float32Array(n); let sm=0,sk=0;
     for(let i=0;i<n+hw;i++){ if(i<n){ sm+=m[i]; sk+=k[i]; } if(i-w>=0){ sm-=m[i-w]; sk-=k[i-w]; } const c=i-hw; if(c>=0&&c<n){ ms[c]=sm; ks[c]=sk; } }
     // peaks of ring-like grey, each the strongest point within a ring's width around it
-    const rr=new Float32Array(n); for(let i=0;i<n;i++) rr[i]=COL?(ms[i]>w*h*0.025?0.63+ms[i]/(w*h):0):(ms[i]>w*h*0.05?ms[i]/(ms[i]+ks[i]+1):0);
+    const rr=new Float32Array(n); for(let i=0;i<n;i++) rr[i]=COL?(ms[i]>w*h*0.01?0.63+ms[i]/(w*h):0):(ms[i]>w*h*0.05?ms[i]/(ms[i]+ks[i]+1):0);
     const runs=[], nb=Math.round(bh*0.6);
     for(let i=0;i<n;i++){ const v=rr[i]; if(v<=0.62) continue; let best=true;
       for(let j=Math.max(0,i-nb);j<=Math.min(n-1,i+nb);j++) if(rr[j]>v||(rr[j]===v&&j<i)){ best=false; break; }
