@@ -50,24 +50,40 @@
     for(let pf=0.94;pf<=1.0001;pf+=0.006){ const pitch=p0*pf; for(let o=0;o<=h-pitch*n+0.01;o+=1){ let sc=0; for(let i=0;i<=n;i++){ const y=Math.round(o+i*pitch); sc+=(prof[Math.max(0,y-1)]+prof[y]+prof[Math.min(h,y+1)]); } if(!best||sc<best.sc) best={sc,o,pitch}; } }
     const out=[]; for(let i=0;i<n;i++) out.push([R.y0+best.o+i*best.pitch, R.y0+best.o+(i+1)*best.pitch]); return out; }
 
-  // the item boxes of one line, right to left: n items, split at the widest gaps
-  function cutLine(P,R,y0,y1,n){ const {W,ink,col}=P, a=Math.round(y0+(y1-y0)*0.18), b=Math.round(y1-(y1-y0)*0.12);
+  // the item boxes of one line, right to left: the gaps are chosen so that each piece is about as wide as its word
+  // (by its letters), preferring wide gaps; an ayah number is a round mark of about the same width every time
+  function cutLine(P,R,y0,y1,shares){ const n=shares.length, {W,ink,col}=P, a=Math.round(y0+(y1-y0)*0.18), b=Math.round(y1-(y1-y0)*0.12);
     const pr=new Float32Array(W); for(let x=R.x0;x<=R.x1;x++){ let s=0,c=0; for(let y=a;y<=b;y++){ s+=ink[y*W+x]; c+=col[y*W+x]; } pr[x]=s+c*0.6; }
     let L=R.x0, Rr=R.x1; while(L<Rr&&pr[L]<1) L++; while(Rr>L&&pr[Rr]<1) Rr--;
     if(n<=1) return [[L,Rr]];
-    const gaps=[]; let g0=-1; for(let x=L;x<=Rr;x++){ if(pr[x]<1){ if(g0<0) g0=x; } else if(g0>=0){ gaps.push([g0,x-1]); g0=-1; } }
-    gaps.sort((p,q)=>(q[1]-q[0])-(p[1]-p[0])); const cut=gaps.slice(0,n-1).sort((p,q)=>q[0]-p[0]);
-    if(cut.length<n-1){ const w=(Rr-L)/n, out=[]; for(let i=0;i<n;i++) out.push([Rr-(i+1)*w,Rr-i*w]); return out; }
-    const out=[]; let right=Rr; for(const [g0,g1] of cut){ out.push([g1+1,right]); right=g0-1; } out.push([L,right]); return out; }
+    let gaps=[]; let g0=-1; for(let x=L;x<=Rr;x++){ if(pr[x]<1){ if(g0<0) g0=x; } else if(g0>=0){ gaps.push([g0,x-1]); g0=-1; } }
+    if(gaps.length<n-1){ const tot=shares.reduce((p,q)=>p+q,0), out=[]; let r=Rr; for(const sh of shares){ const w=(Rr-L)*sh/tot; out.push([r-w,r]); r-=w; } return out; }
+    gaps.sort((p,q)=>(q[1]-q[0])-(p[1]-p[0])); gaps=gaps.slice(0,Math.min(gaps.length,n*3+6)).sort((p,q)=>q[0]-p[0]);
+    const M=gaps.length, LW=Rr-L, tot=shares.reduce((p,q)=>p+q,0), exp=shares.map(sh=>LW*sh/tot), gw=gaps.map(g=>g[1]-g[0]+1), med=[...gw].sort((p,q)=>p-q)[gw.length>>1]||1;
+    const segPen=(i,right,left)=>Math.abs((right-left)-exp[i])/LW*14, gapGain=j=>Math.min(3,gw[j]/med);
+    // dp[i][j]: best score with the i-th cut (0-based) at gap j
+    const NEG=-1e9, dp=[], from=[];
+    for(let i=0;i<n-1;i++){ dp.push(new Float64Array(M).fill(NEG)); from.push(new Int32Array(M).fill(-1));
+      for(let j=0;j<M;j++){ if(j<i||M-j<n-1-i) continue; const gR=gaps[j][1];
+        if(i===0){ dp[0][j]=gapGain(j)-segPen(0,Rr,gR+1); continue; }
+        for(let k=i-1;k<j;k++){ if(dp[i-1][k]===NEG) continue; const v=dp[i-1][k]+gapGain(j)-segPen(i,gaps[k][0]-1,gR+1); if(v>dp[i][j]){ dp[i][j]=v; from[i][j]=k; } } } }
+    let bj=-1,bv=NEG; for(let j=0;j<M;j++){ if(dp[n-2][j]===NEG) continue; const v=dp[n-2][j]-segPen(n-1,gaps[j][0]-1,L); if(v>bv){ bv=v; bj=j; } }
+    if(bj<0){ const out=[]; let r=Rr; for(const e of exp){ out.push([r-e,r]); r-=e; } return out; }
+    const cut=[]; for(let i=n-2,j=bj;i>=0;i--){ cut.unshift(gaps[j]); j=from[i][j]; }
+    const out=[]; let right=Rr; for(const [c0,c1] of cut){ out.push([c1+1,right]); right=c0-1; } out.push([L,right]); return out; }
 
-  // items of each layout line, the same way the page code counts them
-  function counts(lines,idx){ return lines.map(ln=>{ if(typeof ln[0]==='string') return ln[0]; let n=0;
-    for(const [su,an,f,t] of ln){ const a=idx[su+':'+an]; const w=a?a.u.split(' ').length:t; n+=t-f; if(t===w) n++; } return n; }); }
+  // the items of each layout line, the same way the page code counts them, each with its expected share of the line
+  const LET=/[\u0621-\u063A\u0641-\u064A\u0671\u0672-\u06D3]/g;
+  function shareLines(lines,idx){ return lines.map(ln=>{ if(typeof ln[0]==='string') return ln[0]; const out=[];
+    for(const [su,an,f,t] of ln){ const a=idx[su+':'+an]; const ws=a?a.u.split(' '):[]; const w=a?ws.length:t;
+      for(let i=f;i<t;i++){ const m=(ws[i]||'').match(LET); out.push(Math.max(1.2,(m?m.length:3))+0.6); }
+      if(t===w) out.push(2.6); }
+    return out; }); }
 
   // rows in the format the page code reads: [y0,y1,[x0,x1, x0,x1, ...]] in the picture's own pixels
   function analyze(img,lines,idx){
     const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW), R=frameC(P)||frame(P); if(!R) return null;
-    const k=img.naturalWidth/AW, cn=counts(lines,idx), n=lines.length, B=bands(P,R,n===15?15:n);
+    const k=img.naturalWidth/AW, cn=shareLines(lines,idx), n=lines.length, B=bands(P,R,n===15?15:n);
     const rows=cn.map((c,i)=>{ const [y0,y1]=B[i]; if(typeof c==='string') return [Math.round(y0*k),Math.round(y1*k),[]];
       const xs=cutLine(P,R,y0,y1,c), bx=[]; for(const [x0,x1] of xs) bx.push(Math.round(x0*k),Math.round(x1*k)); return [Math.round(y0*k),Math.round(y1*k),bx]; });
     return {rows,paper:P.paper,frame:[R.x0*k,R.y0*k,R.x1*k,R.y1*k]}; }
