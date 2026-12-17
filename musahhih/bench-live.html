@@ -23,7 +23,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 </div>
 <div id="sum"></div>
 <details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
-<script src="engine.js?v=27"></script>
+<script src="engine.js?v=27"></script><script src="mqcut.js?v=1"></script>
 <script src="riwaya.js?v=8"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
@@ -104,8 +104,8 @@ async function startWorker(){ const m=await idbGet('model-int8')||await idbGet('
   W.onmessage=e=>{ const x=e.data, q=wpend.get(x.id); if(!q) return; wpend.delete(x.id); x.t==='out'?q.res(x):q.rej(new Error(x.msg)); }; }
 const run16=async(data,T)=>{ const id=++wseq; const m=await new Promise((res,rej)=>{ wpend.set(id,{res,rej}); W.postMessage({t:'run',id,data,T,riw:RIWF},[data.buffer]); }); return {lp:m.data,T:m.dims[1],V:m.dims[2]}; };
 infer=async audio=>{ const inp=Engine.prepareInput(audio.length>29*16000?audio.subarray(0,29*16000):audio); return run16(inp.data,inp.T); };
-const READERS=[['warsh','mq:120','الحصري (ورش)'],['warsh','warsh/warsh_Abdul_Basit_128kbps','عبد الباسط (ورش)'],['warsh','warsh/warsh_ibrahim_aldosary_128kbps','الدوسري (ورش)'],['qalun','mq:270','الحصري (قالون)'],['duri_abi_amr','mq:269','الحصري (الدوري)'],['shuba','mq:305','الحذيفي (شعبة)'],['susi','mq:65','الصوفي (السوسي)'],['hafs','mq:258','الصوفي (حفص)'],['hafs','Husary_64kbps','الحصري (حفص)']];
-  const MQ={120:['mahmoud-husary/r3','warsh'],39:['saber-abdulhakam/r1','hafs'],289:['ahmad-masarawi/r1','hafs'],270:['mahmoud-husary/r5','qalun'],269:['mahmoud-husary/r4','duri_abi_amr'],305:['ali-hudhaifi/r3','shuba'],65:['abdulrasheed-sufi/r2','susi'],258:['abdulrasheed-sufi/r3','hafs']};
+const READERS=[['warsh','mq:120','الحصري (ورش)'],['warsh','warsh/warsh_Abdul_Basit_128kbps','عبد الباسط (ورش)'],['warsh','warsh/warsh_ibrahim_aldosary_128kbps','الدوسري (ورش)'],['qalun','mq:270','الحصري (قالون)'],['duri_abi_amr','mq:269','الحصري (الدوري)'],['shuba','mq:305','الحذيفي (شعبة)'],['susi','mq:65','الصوفي (السوسي)'],['hafs','mq:258','الصوفي (حفص)'],['khalaf_an_hamza','mq:64','الصوفي (خلف عن حمزة)'],['hafs','Husary_64kbps','الحصري (حفص)']];
+  const MQ={120:['mahmoud-husary/r3','warsh'],39:['saber-abdulhakam/r1','hafs'],289:['ahmad-masarawi/r1','hafs'],270:['mahmoud-husary/r5','qalun'],269:['mahmoud-husary/r4','duri_abi_amr'],305:['ali-hudhaifi/r3','shuba'],65:['abdulrasheed-sufi/r2','susi'],258:['abdulrasheed-sufi/r3','hafs'],64:['abdulrasheed-sufi/r1','khalaf_an_hamza']};
   const recRiwOf=rec=>rec.startsWith('warsh/')?'warsh':rec.startsWith('mq:')?(MQ[rec.slice(3)]||[,'hafs'])[1]:'hafs';
   const TIM=new Map(), MP3=new Map();
   async function mqTiming(s,id){ const k=id+':'+s; if(TIM.has(k)) return TIM.get(k); const r=await fetch('https://mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+id); if(!r.ok) throw new Error('توقيت الآيات غير متاح'); const j=await r.json(); TIM.set(k,j); return j; }
@@ -121,7 +121,7 @@ const READERS=[['warsh','mq:120','الحصري (ورش)'],['warsh','warsh/warsh_
       if(tag==='Xing'&&fr&&by&&toc) m={f,dur:fr*spf/sr,bytes:by,toc}; }
     MP3.set(url,m); return m; }
   function byteAt(m,t){ if(m.toc){ const p=Math.max(0,Math.min(99.999,t/m.dur*100)), j=Math.floor(p), fa=m.toc[j], fb=j<99?m.toc[j+1]:256; return Math.floor(m.f+(fa+(fb-fa)*(p-j))/256*m.bytes); } return Math.floor(m.f+t*m.cbr); }
-  async function mqAyah(a,id){ const [folder]=MQ[id]; const T=await mqTiming(a.s,id); const t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===a.a); if(!t) throw new Error('توقيت الآية غير متاح');
+  async function mqAyah(a,id){ if(+id===64) return MqCut.ayah(a,'abdulrasheed-sufi/r1',258,'abdulrasheed-sufi/r3',{timing:mqTiming,map:mp3Map,byteAt,rng,decode:decode16r,infer:x=>Engine.inferLong(x,run16),vocab:D.vocab}); const [folder]=MQ[id]; const T=await mqTiming(a.s,id); const t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===a.a); if(!t) throw new Error('توقيت الآية غير متاح');
     const st=(t.start_time!=null?t.start_time:t.startTime)/1000, en=(t.end_time!=null?t.end_time:t.endTime)/1000, url='https://cdn.mp3quran.net/audio/'+folder+'/'+p3(a.s)+'.mp3';
     const m=await mp3Map(url), c0=Math.max(0,st-1.0), b0=byteAt(m,c0), b1=byteAt(m,en+0.7); const u=await rng(url,b0,b1);
     const x=await decode16r(u.buffer.slice(0));
@@ -160,7 +160,7 @@ async function runRiw(){
     // ?riwset=farsh: ayat where this rawi reads some word unlike Hafs, spread over the whole mushaf (short ayat only)
     let LIST=SET.slice(0,N); if(q.get('riwset')==='farsh'){ const C=D.ayat.filter(z=>z.s>0&&z.u.split(' ').length>=4&&z.u.split(' ').length<=12&&RiwX.farshOf(z).some(f=>f.kind==='other')); LIST=[]; for(let i=0;i<N&&C.length;i++){ const z=C[Math.floor((i+0.5)*C.length/N)]; LIST.push([z.s,z.a]); } }
     for(const [s,a] of LIST){ const ai=D.ayat.findIndex(x=>x.s===s&&x.a===a), ay=D.ayat[ai]; $('st').textContent=name+' '+s+':'+a;
-      try{ let x=null,o=null,best=-1; for(const d of (key==='hafs'||key==='shuba'?[0]:[0,1,-1])){ const b2=D.ayat.find(z=>z.s===s&&z.a===a+d); if(!b2) continue; let x2; try{ x2=rec.startsWith('mq:')?(await mqAyah(b2,rec.slice(3))).x:await decode16r(await (await fetch('https://everyayah.com/data/'+rec+'/'+p3(b2.s)+p3(b2.a)+'.mp3')).arrayBuffer()); }catch(e){ continue; } if(x2.length>27*16000) continue; const o2=await infer(x2); const sc=sim(Engine.ctcGreedy(o2.lp,o2.T,o2.V,D.vocab).text,ay.p); if(sc>best){ best=sc; x=x2; o=o2; } if(sc>0.8) break; }
+      try{ let x=null,o=null,best=-1; for(const d of (key==='hafs'||key==='shuba'||key==='khalaf_an_hamza'?[0]:[0,1,-1])){ const b2=D.ayat.find(z=>z.s===s&&z.a===a+d); if(!b2) continue; let x2; try{ x2=rec.startsWith('mq:')?(await mqAyah(b2,rec.slice(3))).x:await decode16r(await (await fetch('https://everyayah.com/data/'+rec+'/'+p3(b2.s)+p3(b2.a)+'.mp3')).arrayBuffer()); }catch(e){ continue; } if(x2.length>27*16000) continue; const o2=await infer(x2); const sc=sim(Engine.ctcGreedy(o2.lp,o2.T,o2.V,D.vocab).text,ay.p); if(sc>best){ best=sc; x=x2; o=o2; } if(sc>0.8) break; }
         if(!x||best<0.72){ logl(name+' '+s+':'+a+' no audio'); continue; }
         { const tm=Engine.timing(ay,o.lp,o.T,o.V,D.vocab); if(tm) for(const t of Engine.timedLengths(ay,tm,true)) if(!t.last){ const nm={1:'طبيعي',2:'لازم',3:'عارض',4:'منفصل',5:'متصل',41:'بدل'}[t.rule[0]]||(t.kind==='ghunnah'?'غنة':'مد'); (acc.len[nm]=acc.len[nm]||[]).push(+Engine.harakat(t).toFixed(2)); } }
         const dec=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab), Wh=RiwX.adjust(ay,Engine.verify(ay,Engine.explain(ay,dec.text,dec.probs),o.lp,o.T,o.V,D.vocab));
