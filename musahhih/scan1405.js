@@ -95,42 +95,52 @@
     // a number at the very edge of the line is centred too far inside; it keeps its full width against the edge
     return keep.map(r=>{ let x0=Math.round(r.at-half), x1=Math.round(r.at+half); if(x0<R.x0+bh*0.25){ x0=R.x0-Math.round(bh*0.1); x1=Math.max(x1,R.x0+Math.round(bh*1.0)); } if(x1>R.x1-bh*0.25){ x1=R.x1+Math.round(bh*0.1); x0=Math.min(x0,R.x1-Math.round(bh*1.0)); } return [x0,x1]; }).sort((p,q)=>q[0]-p[0]); }
 
-  // the whole printed ornament of one ayah number (ring, side points, top flourish), as a mask, so that hiding the text
-  // shows all of it and nothing of a letter touching it: grey strokes away from any black letter, filled across each row
-  function ornament(P,R,y0,y1,x0,x1){ const {W,H,blk,mid,gr,cream}=P, bh=y1-y0, cx=(x0+x1)/2;
-    let sy=0,sn=0; for(let y=Math.max(0,Math.round(y0-bh*0.1));y<=Math.min(H-1,Math.round(y1+bh*0.1));y++) for(let x=Math.round(x0);x<=Math.round(x1);x++) if(mid[y*W+x]){ sy+=y; sn++; }
-    if(!sn) return null; const cy=sy/sn, rad=bh*0.5, ax=Math.max(R.x0-3,Math.floor(cx-rad)), bx=Math.min(R.x1+3,Math.ceil(cx+rad)), ay=Math.max(0,Math.floor(cy-rad)), by=Math.min(H-1,Math.ceil(cy+rad));
-    const w=bx-ax+1, h=by-ay+1, m=new Uint8Array(w*h), nearB=(x,y)=>{ for(let v=-2;v<=2;v++) for(let u=-2;u<=2;u++){ const X=x+u,Y=y+v; if(X>=0&&Y>=0&&X<W&&Y<H&&blk[Y*W+X]) return true; } return false; };
-    for(let y=ay;y<=by;y++) for(let x=ax;x<=bx;x++){ const j=y*W+x; if(!gr[j]||cream[j]) continue; if((x-cx)*(x-cx)+(y-cy)*(y-cy)>rad*rad) continue; if(nearB(x,y)&&(x-cx)*(x-cx)+(y-cy)*(y-cy)>bh*bh*0.09) continue; m[(y-ay)*w+(x-ax)]=1; }
-    // drop specks: keep pieces of at least 4 pixels
-    const seen=new Uint8Array(w*h), st=[];
-    for(let i=0;i<w*h;i++){ if(!m[i]||seen[i]) continue; const comp=[]; st.push(i); seen[i]=1;
-      while(st.length){ const q=st.pop(); comp.push(q); const qx=q%w, qy=(q/w)|0; for(let v=-1;v<=1;v++) for(let u=-1;u<=1;u++){ const X=qx+u,Y=qy+v; if(X<0||Y<0||X>=w||Y>=h) continue; const k=Y*w+X; if(m[k]&&!seen[k]){ seen[k]=1; st.push(k); } } }
-      if(comp.length<4) for(const q of comp) m[q]=0; }
-    const f=new Uint8Array(w*h), sp=[]; let t=h,b=-1,l=w,r=-1;
-    for(let y=0;y<h;y++){ let a=-1,z=-1; for(let x=0;x<w;x++) if(m[y*w+x]){ if(a<0) a=x; z=x; } if(a<0) continue; sp.push([y,a,z]); for(let x=a;x<=z;x++) f[y*w+x]=1; t=Math.min(t,y); b=y; l=Math.min(l,a); r=Math.max(r,z); }
-    if(b<0) return null;
-    // the ring's own centre: the rows where the ornament is widest (its side points), whatever is missing above or below
-    const mx=Math.max(...sp.map(q=>q[2]-q[1])), eq=sp.filter(q=>q[2]-q[1]>=mx*0.93), ocx=ax+eq.reduce((p,q)=>p+(q[1]+q[2])/2,0)/eq.length, ocy=ay+eq.reduce((p,q)=>p+q[0],0)/eq.length;
-    const g=new Uint8Array(w*h); for(let y=0;y<h;y++) for(let x=0;x<w;x++){ let on=0; for(let v=-1;v<=1&&!on;v++) for(let u=-1;u<=1;u++){ const X=x+u,Y=y+v; if(X>=0&&Y>=0&&X<w&&Y<h&&f[Y*w+X]){ on=1; break; } } g[y*w+x]=on; }
-    return {x:ax,y:ay,w,h,m:g,s:m,box:[ax+l-1,ay+t-1,ax+r+2,ay+b+2],cx:ocx,cy:ocy,span:mx+1,ht:b-t+1,n:g.reduce((p,q)=>p+q,0)}; }
-  // every ayah number drawn alike: one complete ornament of this page (the one of the most usual size) is the template,
-  // placed on each number's own centre, and only the digits inside its inner circle come from that number itself
-  function pickTemplate(O){ if(!O.length) return null; const ms=[...O.map(o=>o.span)].sort((p,q)=>p-q)[O.length>>1], mh=[...O.map(o=>o.ht)].sort((p,q)=>p-q)[O.length>>1];
-    let best=null,bv=1e9; for(const o of O){ const v=Math.abs(o.span-ms)+Math.abs(o.ht-mh)*1.5-o.n*0.001; if(v<bv){ bv=v; best=o; } } return best; }
-  // the exact centre of a printed number: where the template's grey strokes best lie on the page's own grey strokes
-  function place(P,T,gx,gy,rg){ const {W,H,gr}=P, pts=[]; for(let y=0;y<T.h;y++) for(let x=0;x<T.w;x++) if(T.s[y*T.w+x]) pts.push([T.x+x-T.cx,T.y+y-T.cy]);
-    let bv=-1,bx=gx,by=gy; for(let dy=-rg;dy<=rg;dy++) for(let dx=-rg;dx<=rg;dx++){ const cx=Math.round(gx)+dx, cy=Math.round(gy)+dy; let v=0;
-      for(const [u,w] of pts){ const X=Math.round(cx+u), Y=Math.round(cy+w); if(X>=0&&Y>=0&&X<W&&Y<H&&gr[Y*W+X]) v++; } if(v>bv){ bv=v; bx=cx+(T.cx-Math.round(T.cx)); by=cy+(T.cy-Math.round(T.cy)); } }
-    return [bx,by,bv/Math.max(1,pts.length)]; }
-  function compose(img,k,T,o,paper){ try{ const X0=Math.floor((o.cx-(T.cx-T.box[0]))*k), Y0=Math.floor((o.cy-(T.cy-T.box[1]))*k), w=Math.ceil((T.box[2]-T.box[0])*k), h=Math.ceil((T.box[3]-T.box[1])*k);
-      const TX=Math.floor(T.box[0]*k), TY=Math.floor(T.box[1]*k), c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); if(!x||!x.putImageData||!c.toDataURL) return null;
-      x.drawImage(img,TX,TY,w,h,0,0,w,h); const d=x.getImageData(0,0,w,h);
-      for(let yy=0;yy<h;yy++) for(let xx=0;xx<w;xx++){ const ax=Math.floor((TX+xx)/k)-T.x, ay=Math.floor((TY+yy)/k)-T.y; if(ax<0||ay<0||ax>=T.w||ay>=T.h||!T.m[ay*T.w+ax]) d.data[(yy*w+xx)*4+3]=0; }
-      x.putImageData(d,0,0);
-      const rr=T.span*0.33*k, ccx=(T.cx-T.box[0])*k, ccy=(T.cy-T.box[1])*k; x.save(); x.beginPath(); x.arc(ccx,ccy,rr,0,Math.PI*2); x.clip();
-      if(paper){ x.fillStyle=paper; x.fillRect(0,0,w,h); } x.drawImage(img,Math.round(o.cx*k-ccx),Math.round(o.cy*k-ccy),w,h,0,0,w,h); x.restore();
-      return [X0,Y0,X0+w,Y0+h,c.toDataURL('image/png')]; }catch(e){ return null; } }
+  // every ayah number drawn alike and complete. All the numbers of a page are the same printed ornament, so laid on top of one
+  // another at their centres, the pixel most of them share is the ornament itself: a neighbouring letter lies under one number
+  // only and falls away. That shared ornament is drawn on each number's own centre, and only the digits inside its inner
+  // circle are taken from the number itself, so no letter can show beside it and none is cut.
+  let TPL=null; // the best ornament seen so far (most numbers), for pages with too few numbers of their own
+  function markers(img,k,P,R,list){ try{
+    const W=img.naturalWidth, H=img.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d',{willReadFrequently:true});
+    if(!x||!x.putImageData||!c.toDataURL) return null; x.drawImage(img,0,0); const D=x.getImageData(0,0,W,H).data;
+    const bhs=list.map(q=>(q.y1-q.y0)*k).sort((p,q)=>p-q), bh=bhs[bhs.length>>1], hs=Math.round(bh*0.56), S=2*hs+1;
+    // first centres: middle of the found number, height from its grey strokes
+    const C=list.map(q=>{ const {W:AW,mid}=P, b=q.y1-q.y0, xa=Math.max(R.x0,Math.round(q.x0-b*0.1)), xb=Math.min(R.x1,Math.round(q.x1+b*0.1)); let sx=0,sy=0,sn=0;
+      for(let y=Math.round(q.y0-b*0.1);y<=Math.round(q.y1+b*0.1);y++) for(let xx=xa;xx<=xb;xx++){ const j=y*AW+xx; if(j>=0&&j<mid.length&&mid[j]){ sx+=xx; sy+=y; sn++; } }
+      return sn?[sx/sn*k,sy/sn*k]:[(q.x0+q.x1)/2*k,(q.y0+q.y1)/2*k]; });
+    const L=(X,Y)=>{ if(X<0||Y<0||X>=W||Y>=H) return 255; const i=(Y*W+X)*4; return (D[i]+D[i+1]+D[i+2])/3; };
+    const patch=(cx,cy)=>{ const a=new Float32Array(S*S), X0=Math.round(cx)-hs, Y0=Math.round(cy)-hs; for(let y=0;y<S;y++) for(let xx=0;xx<S;xx++) a[y*S+xx]=L(X0+xx,Y0+y); return a; };
+    const build=()=>{ const ps=C.map(([cx,cy])=>patch(cx,cy)), n=ps.length, t=new Float32Array(S*S), v=new Float32Array(n), who=new Int16Array(S*S);
+      for(let p=0;p<S*S;p++){ for(let m=0;m<n;m++) v[m]=ps[m][p]; const o=[...v].map((val,m)=>[val,m]).sort((a,b)=>a[0]-b[0]); const pick=n>=3?o[n>>1]:o[n-1]; t[p]=pick[0]; who[p]=pick[1]; } return {t,who,n}; };
+    const align=(t,rg)=>{ const pts=[]; for(let y=0;y<S;y++) for(let xx=0;xx<S;xx++) if(t[y*S+xx]<215) pts.push([xx-hs,y-hs,t[y*S+xx]]);
+      for(const c of C){ let bv=1e18,bx=0,by=0; for(let dy=-rg;dy<=rg;dy++) for(let dx=-rg;dx<=rg;dx++){ const X=Math.round(c[0])+dx, Y=Math.round(c[1])+dy; let v=0; for(const [u,w,tv] of pts){ v+=Math.abs(L(X+u,Y+w)-tv); if(v>=bv) break; } if(v<bv){ bv=v; bx=dx; by=dy; } } c[0]=Math.round(c[0])+bx; c[1]=Math.round(c[1])+by; } };
+    let T;
+    if(list.length>=3||!TPL){ // first every number is laid on the cleanest one (fewest strokes just outside the ornament), then on the shared ornament
+      const ring=C.map(([cx,cy])=>{ const a=patch(cx,cy); let v=0; for(let y=0;y<S;y++) for(let xx=0;xx<S;xx++){ const d2=(xx-hs)*(xx-hs)+(y-hs)*(y-hs); if(d2>hs*hs*0.6&&d2<hs*hs&&a[y*S+xx]<180) v++; } return v; });
+      const ref=ring.indexOf(Math.min(...ring)), rp=patch(C[ref][0],C[ref][1]); align(rp,Math.round(bh*0.22));
+      let b=build(); align(b.t,Math.round(bh*0.05)); b=build();
+      // the ornament's shape: its strokes, filled across each row, without loose specks
+      const dark=new Uint8Array(S*S); for(let p=0;p<S*S;p++) dark[p]=b.t[p]<226?1:0;
+      const seen=new Uint8Array(S*S), st=[]; for(let p0=0;p0<S*S;p0++){ if(!dark[p0]||seen[p0]) continue; const comp=[]; st.push(p0); seen[p0]=1;
+        while(st.length){ const q=st.pop(); comp.push(q); const qx=q%S, qy=(q/S)|0; for(let v=-1;v<=1;v++) for(let u=-1;u<=1;u++){ const X=qx+u,Y=qy+v; if(X<0||Y<0||X>=S||Y>=S) continue; const kk=Y*S+X; if(dark[kk]&&!seen[kk]){ seen[kk]=1; st.push(kk); } } }
+        // keep the ornament only: no specks, nothing reaching the edge of the window, nothing far from its middle
+        let edge=false, far=false; for(const q of comp){ const qx=q%S, qy=(q/S)|0; if(qx===0||qy===0||qx===S-1||qy===S-1) edge=true; if((qx-hs)*(qx-hs)+(qy-hs)*(qy-hs)>hs*hs*0.81) far=true; }
+        if(comp.length<S*0.4||edge||far) for(const q of comp) dark[q]=0; }
+      const f=new Uint8Array(S*S), sp=[]; for(let y=0;y<S;y++){ let a=-1,z=-1; for(let xx=0;xx<S;xx++) if(dark[y*S+xx]){ if(a<0) a=xx; z=xx; } if(a<0) continue; sp.push([y,a,z]); for(let xx=a;xx<=z;xx++) f[y*S+xx]=1; }
+      if(!sp.length) return null;
+      const al=new Uint8Array(S*S); for(let y=0;y<S;y++) for(let xx=0;xx<S;xx++){ let on=0; for(let v=-1;v<=1&&!on;v++) for(let u=-1;u<=1;u++){ const X=xx+u,Y=y+v; if(X>=0&&Y>=0&&X<S&&Y<S&&f[Y*S+X]){ on=1; break; } } al[y*S+xx]=on; }
+      const mx=Math.max(...sp.map(q=>q[2]-q[1])), eq=sp.filter(q=>q[2]-q[1]>=mx*0.93), rcx=eq.reduce((p,q)=>p+(q[1]+q[2])/2,0)/eq.length, rcy=eq.reduce((p,q)=>p+q[0],0)/eq.length;
+      const rgba=new Uint8ClampedArray(S*S*4); for(let y=0;y<S;y++) for(let xx=0;xx<S;xx++){ const p=y*S+xx, cc=C[b.who[p]], X=Math.round(cc[0])-hs+xx, Y=Math.round(cc[1])-hs+y, o=p*4;
+        if(X>=0&&Y>=0&&X<W&&Y<H){ const i=(Y*W+X)*4; rgba[o]=D[i]; rgba[o+1]=D[i+1]; rgba[o+2]=D[i+2]; } rgba[o+3]=al[p]?255:0; }
+      T={S,hs,t:b.t,rgba,rcx,rcy,rin:mx*0.33,n:list.length};
+      if(list.length>=3&&(!TPL||T.n>=TPL.n)) TPL=T; }
+    else { T=TPL; const hs2=T.hs; for(const c of C){ let bv=1e18,bx=0,by=0; const rg=Math.round(bh*0.14); const pts=[]; for(let y=0;y<T.S;y++) for(let xx=0;xx<T.S;xx++) if(T.t[y*T.S+xx]<215) pts.push([xx-hs2,y-hs2,T.t[y*T.S+xx]]);
+        for(let dy=-rg;dy<=rg;dy++) for(let dx=-rg;dx<=rg;dx++){ const X=Math.round(c[0])+dx, Y=Math.round(c[1])+dy; let v=0; for(const [u,w,tv] of pts){ v+=Math.abs(L(X+u,Y+w)-tv); if(v>=bv) break; } if(v<bv){ bv=v; bx=dx; by=dy; } } c[0]=Math.round(c[0])+bx; c[1]=Math.round(c[1])+by; } }
+    // one picture per number: the shared ornament, then that number's own digits inside the inner circle
+    const tc=document.createElement('canvas'); tc.width=T.S; tc.height=T.S; const tx=tc.getContext('2d'); tx.putImageData(new ImageData(T.rgba,T.S,T.S),0,0);
+    return C.map(([cx,cy])=>{ const X0=Math.round(cx)-T.hs, Y0=Math.round(cy)-T.hs, oc=document.createElement('canvas'); oc.width=T.S; oc.height=T.S; const o=oc.getContext('2d');
+      o.drawImage(tc,0,0); o.save(); o.beginPath(); o.arc(T.rcx+0.5,T.rcy+0.5,T.rin,0,Math.PI*2); o.clip(); o.drawImage(c,X0,Y0,T.S,T.S,0,0,T.S,T.S); o.restore();
+      return [X0,Y0,X0+T.S,Y0+T.S,oc.toDataURL('image/png')]; }); }catch(e){ console.warn(e); return null; } }
 
   // the item boxes of one line, right to left: the gaps are chosen so that each piece is about as wide as its word
   // (by its letters), preferring wide gaps. Ayah numbers found on the page fix the pieces between them.
@@ -175,9 +185,8 @@
     const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW), R=frameK(P)||frameC(P)||frame(P); if(!R) return null;
     const k=img.naturalWidth/AW, cn=shareLines(lines,idx), n=lines.length, B=bands(P,R,n===15?15:n);
     const ros=[], O=[]; // every ayah-number rosette really printed on the page, [y0,y1,x0,x1]
-    cn.forEach((c,i)=>{ if(typeof c==='string') return; const [y0,y1]=B[i]; for(const [x0,x1] of rosettes(P,R,y0,y1,c.filter(t=>t.m).length)){ const o=ornament(P,R,y0,y1,x0,x1); ros.push([Math.round(y0*k),Math.round(y1*k),Math.round(x0*k),Math.round(x1*k)]); if(o) O.push([ros.length-1,o]); } });
-    const T=pickTemplate(O.map(q=>q[1])); if(T) for(const [i,o] of O){ const ok=Math.abs(o.span-T.span)<=2&&Math.abs(o.ht-T.ht)<=2, q=ros[i];
-      const [cx,cy]=place(P,T,ok?o.cx:(q[2]+q[3])/2/k,ok?o.cy:o.cy,Math.round(T.span*(ok?0.12:0.3))); o.cx=cx; o.cy=cy; const u=compose(img,k,T,o,P.paper); if(u) q.push(u); }
+    cn.forEach((c,i)=>{ if(typeof c==='string') return; const [y0,y1]=B[i]; for(const [x0,x1] of rosettes(P,R,y0,y1,c.filter(t=>t.m).length)){ ros.push([Math.round(y0*k),Math.round(y1*k),Math.round(x0*k),Math.round(x1*k)]); O.push({y0,y1,x0,x1}); } });
+    const MK=O.length?markers(img,k,P,R,O):null; if(MK) MK.forEach((m,i)=>ros[i].push(m));
     const rows=cn.map((c,i)=>{ const [y0,y1]=B[i]; if(typeof c==='string') return [Math.round(y0*k),Math.round(y1*k),[]];
       const xs=cutLine(P,R,y0,y1,c), bx=[]; for(const [x0,x1] of xs) bx.push(Math.round(x0*k),Math.round(x1*k)); return [Math.round(y0*k),Math.round(y1*k),bx]; });
     const o=R.out||[R.x0,R.y0,R.x1,R.y1];
