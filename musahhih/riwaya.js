@@ -31,6 +31,12 @@ window.RiwX = (() => {
 
   const MUQ = new Set([2,3,7,10,11,12,13,14,15,19,20,26,27,28,29,30,31,32,36,38,40,41,42,43,44,45,46,50,68]);
   let orig = null, curKey = 'hafs';
+  // which words each rawi reads differently from Hafs (data/farsh.json: [firstWord, lastWord, readerBitmask, kind])
+  let FR = null; const FRP = fetch('data/farsh.json?v=1').then(r => r.json()).then(j => { FR = j; }).catch(() => {});
+  const FK_NAME = { other: 'فرش الحروف', imala_taqlil: 'الإمالة أو التقليل', naql: 'النقل', sakt: 'السكت', idgham_kabir: 'الإدغام الكبير', hamz_mufrad: 'الهمز المفرد', waqf_hamza: 'الوقف على الهمز', ha_kinaya_sila: 'هاء الكناية', madd: 'المد', ra_tarqiq: 'ترقيق الراء', mim_jam: 'ميم الجمع', idgham_saghir: 'الإدغام الصغير', ya_idafa: 'ياء الإضافة', hamzatain: 'الهمزتان', waqf_rasm: 'الوقف على مرسوم الخط', ya_zaida: 'الياء الزائدة', lam_taghliz: 'تغليظ اللام', idgham_ghunna: 'الإدغام والغنة' };
+  function farshOf(ay) { if (!FR || curKey === 'hafs' || !ay) return []; const b = FR.readers.indexOf(curKey); if (b < 0) return [];
+    return (FR.ayat[ay.s + ':' + ay.a] || []).filter(x => (x[2] >> b) & 1).map(x => ({ w0: x[0], w1: x[1], kind: FR.kinds[x[3]] })); }
+  const wordIdx = (u, i) => { let n = 0; for (let k = 0; k < i && k < u.length; k++) if (u[k] === ' ') n++; return n; };
   function words(u) { const W = []; let s = 0; for (let i = 0; i <= u.length; i++) if (i === u.length || u[i] === ' ') { W.push([s, i]); s = i + 1; } return W; }
   function wordAt(W, i) { for (const w of W) if (i >= w[0] && i < w[1]) return w; return null; }
 
@@ -100,18 +106,22 @@ window.RiwX = (() => {
   const WHY = { kabir: 'الإدغام الكبير', silah: 'صلة ميم الجمع', ibdal: 'إبدال الهمزة الساكنة حرف مد', naql: 'نقل حركة الهمزة إلى الساكن قبلها', tashil: 'تسهيل الهمزة أو إسقاطها', ghunnah: 'الإدغام بلا غنة في الواو والياء', imala: 'الإمالة أو التقليل', raLam: 'ترقيق الراء أو تغليظ اللام' };
   // what this reader's rules change in the list of errors
   function adjust(ay, errs) {
-    if (curKey === 'hafs' || !ay) return errs; const pr = P[curKey], S = ay.spots || [], out = [];
+    if (curKey === 'hafs' || !ay) return errs; const pr = P[curKey], S = ay.spots || [], out = [], F = farshOf(ay); ay.riwOk = [];
     for (const e of errs) {
       if (!e.uth) { out.push(e); continue; }
+      const w0 = wordIdx(ay.u, e.uth[0]), w1 = wordIdx(ay.u, Math.max(e.uth[0], e.uth[1] - 1)), f = F.find(x => w1 >= x.w0 && w0 <= x.w1);
+      if (f) { const wd = ay.u.split(' ').slice(f.w0, f.w1 + 1).join(' ');
+        if (f.kind === 'other' || f.kind === 'ya_idafa' || f.kind === 'ya_zaida' || f.kind === 'waqf_rasm') { if (!ay.riwOk.includes(wd)) ay.riwOk.push(wd); continue; }   // this rawi's own reading of the word: not an error
+        out.push({ ...e, sev: 'yellow', riw: FK_NAME[f.kind] || 'خلاف القراء' }); continue; }
       const hit = S.find(s => e.uth[0] < s.b && e.uth[1] > s.a);
       if (hit) {
         if (hit.mode === 'opt' && (e.kind === 'delete' || e.kind === 'madd' || e.kind === 'haraka')) continue;   // both readings are right
         if (hit.mode === 'soft' || (hit.why === 'silah' && e.kind === 'madd')) { out.push({ ...e, sev: 'yellow', riw: WHY[hit.why] }); continue; }
         out.push({ ...e, riw: WHY[hit.why] }); continue;
       }
-      const seg = ay.u.slice(e.uth[0], e.uth[1] + 2), w1 = ay.u.indexOf(' ') < 0 ? ay.u.length : ay.u.indexOf(' ');
+      const seg = ay.u.slice(e.uth[0], e.uth[1] + 2), wEnd = ay.u.indexOf(' ') < 0 ? ay.u.length : ay.u.indexOf(' ');
       // opening letters (الٓر، كٓهيعٓص…): imala, sakt and lengths differ among the readers
-      if (MUQ.has(ay.s) && ay.a <= 2 && e.uth[0] < w1 && e.kind !== 'insert') { out.push({ ...e, sev: 'yellow', riw: 'حروف فواتح السور' }); continue; }
+      if (MUQ.has(ay.s) && ay.a <= 2 && e.uth[0] < wEnd && e.kind !== 'insert') { out.push({ ...e, sev: 'yellow', riw: 'حروف فواتح السور' }); continue; }
       if (pr.imala && /[ىٰ]/.test(seg) || pr.imala && /ارِ?/.test(seg) && (e.kind === 'madd' || e.kind === 'letter')) { out.push({ ...e, sev: 'yellow', riw: WHY.imala }); continue; }
       if (pr.raLam && /^[رل]/.test(e.exp || '') && e.kind !== 'delete' && e.kind !== 'insert') { out.push({ ...e, sev: 'yellow', riw: WHY.raLam }); continue; }
       out.push(e);
@@ -119,5 +129,13 @@ window.RiwX = (() => {
     return out;
   }
   function setKey(k) { curKey = P[k] ? k : 'hafs'; const pr = P[curKey]; Engine.setMadd(curKey === 'hafs' ? null : { 4: pr.m4, 5: pr.m5, [BADAL]: pr.badal ? [2, 4, 6] : [2] }); }
-  return { P, apply, transform, adjust, setKey, key: () => curKey, WHY };
+  // a short line under the ayah: where this rawi differs from Hafs
+  function note(ay, name) { const F = farshOf(ay); if (!F.length) return ''; const W = ay.u.split(' ');
+    const fw = F.filter(x => x.kind === 'other' || x.kind === 'ya_idafa' || x.kind === 'ya_zaida').map(x => '«' + W.slice(x.w0, x.w1 + 1).join(' ') + '»'), ok = ay.riwOk || [];
+    const us = [...new Set(F.filter(x => !(x.kind === 'other' || x.kind === 'ya_idafa' || x.kind === 'ya_zaida')).map(x => FK_NAME[x.kind]))];
+    let h = '<div class="small" style="margin-top:6px">'; if (fw.length) h += 'في رواية ' + name + ' تُقرأ هذه الكلمات بخلاف حفص: ' + [...new Set(fw)].join('، ') + '، فلا أحسب قراءتك لها على رواية ' + name + ' خطأً.';
+    if (us.length) h += (fw.length ? '<br>' : '') + 'وفي هذه الآية من أصول الرواية: ' + us.join('، ') + '. ما لا أسمعه بدقة منها أعلّمه أصفر للمراجعة.';
+    if (ok.length) h += '<br><span style="color:#0b5a40">سمعتُ في ' + ok.map(x => '«' + x + '»').join(' و') + ' قراءة غير قراءة حفص، وهي قراءة ' + name + '، فلم أحسبها خطأ.</span>';
+    return h + '</div>'; }
+  return { P, apply, transform, adjust, setKey, note, ready: () => FRP, key: () => curKey, WHY };
 })();
