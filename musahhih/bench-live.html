@@ -103,7 +103,7 @@ async function live(ai,x){
   const tr=new Engine.Tracker({ayat:D.ayat,vocab:D.vocab,run:run16,start:ai,prior:ai}), key=D.ayat[ai].s+':'+D.ayat[ai].a;
   const pad=new Float32Array(Math.round(0.6*16000)), y=new Float32Array(pad.length+x.length+19200); y.set(x,pad.length);
   let ev=null, lost=0; const take=r=>{ for(const e of r.events){ if(e.t==='ayah'&&e.ai===ai&&!ev) ev=e; if(e.t==='lost') lost++; } };
-  for(let i=0;i<y.length;i+=4000){ tr.push(y.subarray(i,Math.min(y.length,i+4000))); take(await tr.step(false)); }
+  for(let i=0;i<y.length;i+=4000){ tr.push(y.subarray(i,Math.min(y.length,i+4000))); take(await tr.step(false)); await new Promise(z=>setTimeout(z,5)); }
   for(let k=0;k<3&&!ev;k++) take(await tr.step(false)); if(!ev&&tr.mode==='track') take(await tr.step(true));
   return {errs:ev?ev.errs:(tr.errs[key]||[]), ev, lost};
 }
