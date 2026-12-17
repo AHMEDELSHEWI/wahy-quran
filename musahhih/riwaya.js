@@ -194,6 +194,9 @@ window.RiwX = (() => {
         if (wq.w1 >= last) {
           if (onHamza || e.kind === 'insert') { if (/^[اويۥۦَ-ْ]*$/.test(e.got || '')) continue; out.push({ ...e, sev: 'yellow', riw: FK_NAME.waqf_hamza }); continue; }
           if (e.kind === 'madd') { if (e.byTime) out.push({ ...e, sev: 'yellow', riw: FK_NAME.waqf_hamza }); continue; }
+          // the hamza dropped and its vowel carried to the letter before it (يستهزِئُون → يستهزُون، الخاطِئُون → الخاطُون)
+          if (e.kind === 'haraka') { const m = ay.u.slice(e.uth[1], e.uth[1] + 8).match(/^[\u064B-\u0652\u0670\u06E5\u06E6\u0640]*(?:[ءأإؤئ]([\u064E-\u0650])|\u0640?([\u064E-\u0650])?[\u0654\u0655]([\u064E-\u0650])?)/);
+            const vc = m && (m[1] || m[2] || m[3]), v = vc && { 'َ': 'فتحة', 'ُ': 'ضمة', 'ِ': 'كسرة' }[vc]; if (v && e.gotH === v) continue; }
         } else if (stopWord(ay, wq.w1)) { out.push({ ...e, sev: 'yellow', riw: FK_NAME.waqf_hamza }); continue; }
       }
       if (!f) f = C.find(x => x.kind === 'sakt');
