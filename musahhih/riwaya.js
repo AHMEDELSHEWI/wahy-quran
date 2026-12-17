@@ -137,5 +137,5 @@ window.RiwX = (() => {
     if (us.length) h += (fw.length ? '<br>' : '') + 'وفي هذه الآية من أصول الرواية: ' + us.join('، ') + '. ما لا أسمعه بدقة منها أعلّمه أصفر للمراجعة.';
     if (ok.length) h += '<br><span style="color:#0b5a40">سمعتُ في ' + ok.map(x => '«' + x + '»').join(' و') + ' قراءة غير قراءة حفص، وهي قراءة ' + name + '، فلم أحسبها خطأ.</span>';
     return h + '</div>'; }
-  return { P, apply, transform, adjust, setKey, note, ready: () => FRP, key: () => curKey, WHY };
+  return { P, apply, transform, adjust, setKey, note, farshOf, ready: () => FRP, key: () => curKey, WHY };
 })();

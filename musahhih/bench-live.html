@@ -24,7 +24,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 <div id="sum"></div>
 <details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
 <script src="engine.js?v=25"></script>
-<script src="riwaya.js?v=5"></script>
+<script src="riwaya.js?v=6"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
 'use strict';
@@ -146,7 +146,7 @@ async function live(ai,x){
   const tr=new Engine.Tracker({ayat:D.ayat,vocab:D.vocab,run:run16,start:ai,prior:ai}), key=D.ayat[ai].s+':'+D.ayat[ai].a;
   const pad=new Float32Array(Math.round(0.6*16000)), y=new Float32Array(pad.length+x.length+19200); y.set(x,pad.length);
   let ev=null, lost=0; const take=r=>{ for(const e of r.events){ if(e.t==='ayah'&&e.ai===ai&&!ev) ev=e; if(e.t==='lost') lost++; } };
-  for(let i=0;i<y.length;i+=4000){ tr.push(y.subarray(i,Math.min(y.length,i+4000))); take(await tr.step(false)); await new Promise(z=>setTimeout(z,5)); }
+  const CH=+(new URLSearchParams(location.search).get('ch')||8000); for(let i=0;i<y.length;i+=CH){ tr.push(y.subarray(i,Math.min(y.length,i+CH))); take(await tr.step(false)); await new Promise(z=>setTimeout(z,5)); }
   for(let k=0;k<3&&!ev;k++) take(await tr.step(false)); if(!ev&&tr.mode==='track') take(await tr.step(true));
   return {errs:ev?ev.errs:(tr.errs[key]||[]), ev, lost};
 }
@@ -156,7 +156,7 @@ async function runRiw(){
   const q=new URLSearchParams(location.search), only=q.get('riw').split(','), N=+$('n').value, mflag=q.get('mflag')==='1'; await RiwX.ready();
   const rows=[]; const t0=performance.now();
   for(const [key,rec,name] of READERS){ if(!only.includes(key)&&only[0]!=='all') continue; RiwX.apply(key,D.ayat); RiwX.setKey(key); RIWF=(mflag&&key==='warsh')?1:0;
-    const acc={name,key,n:0,words:0,lR:0,lY:0,sR:0,sY:0,wR:0,wY:0,ex:[]};
+    const acc={name,key,n:0,words:0,lR:0,lY:0,sR:0,sY:0,wR:0,wY:0,fN:0,fS:0,dN:0,dS:0,ex:[]};
     for(const [s,a] of SET.slice(0,N)){ const ai=D.ayat.findIndex(x=>x.s===s&&x.a===a), ay=D.ayat[ai]; $('st').textContent=name+' '+s+':'+a;
       try{ let x=null,o=null,best=-1; for(const d of (key==='hafs'||key==='shuba'?[0]:[0,1,-1])){ const b2=D.ayat.find(z=>z.s===s&&z.a===a+d); if(!b2) continue; let x2; try{ x2=rec.startsWith('mq:')?(await mqAyah(b2,rec.slice(3))).x:await decode16r(await (await fetch('https://everyayah.com/data/'+rec+'/'+p3(b2.s)+p3(b2.a)+'.mp3')).arrayBuffer()); }catch(e){ continue; } if(x2.length>27*16000) continue; const o2=await infer(x2); const sc=sim(Engine.ctcGreedy(o2.lp,o2.T,o2.V,D.vocab).text,ay.p); if(sc>best){ best=sc; x=x2; o=o2; } if(sc>0.8) break; }
         if(!x||best<0.72){ logl(name+' '+s+':'+a+' no audio'); continue; }
@@ -165,11 +165,17 @@ async function runRiw(){
         const nW=ay.u.split(' ').length; acc.n++; acc.words+=nW; acc.lR+=red(Lr); acc.lY+=yel(Lr); acc.sR+=red(Sr); acc.sY+=yel(Sr); acc.wR+=red(Wh); acc.wY+=yel(Wh);
         const fmt=E=>E.filter(e=>e.sev==='red').map(e=>e.kind+':'+ay.u.slice(e.uth[0],e.uth[1])).join(' ');
         logl(name+' '+s+':'+a+' | live '+fmt(Lr)+' | second '+fmt(Sr)+' | whole '+fmt(Wh));
+        // words this rawi reads unlike Hafs: does the engine hear a difference from Hafs there? (silent = it heard Hafs's reading)
+        if(key!=='hafs'){ const FW=RiwX.farshOf(ay).filter(f=>f.kind==='other'), sp=f=>{ const W=[]; let st=0; for(let i=0;i<=ay.u.length;i++) if(i===ay.u.length||ay.u[i]===' '){ W.push([st,i]); st=i+1; } return [W[f.w0][0],W[f.w1][1]]; };
+          const raw=S2||L.errs, silent=(E,f)=>{ const [u0,u1]=sp(f); return !E.some(e=>e.uth&&e.uth[0]<u1&&e.uth[1]>u0); };
+          for(const f of FW){ acc.fN++; if(silent(raw,f)) acc.fS++; }
+          if(FW.length){ try{ const hx=await decode16r(await (await fetch('https://everyayah.com/data/Husary_64kbps/'+p3(s)+p3(a)+'.mp3')).arrayBuffer()); if(hx.length<27*16000){ const ho=await infer(hx), hd=Engine.ctcGreedy(ho.lp,ho.T,ho.V,D.vocab), HE=Engine.verify(ay,Engine.explain(ay,hd.text,hd.probs),ho.lp,ho.T,ho.V,D.vocab);
+            for(const f of FW){ acc.dN++; if(silent(HE,f)) acc.dS++; } } }catch(e){} } }
       }catch(err){ logl(name+' '+s+':'+a+' ✗ '+err.message); } await new Promise(z=>setTimeout(z,0)); }
     rows.push(acc); RiwX.apply('hafs',D.ayat); RiwX.setKey('hafs'); RIWF=0;
     const f=(x,w)=>w?(100*x/w).toFixed(1):'-';
     $('sum').innerHTML='<div class="card"><table><tr><th>القارئ</th><th>آيات</th><th>أحمر التسميع الآن</th><th>أحمر مع الحكم الثاني</th><th>أحمر الآية كاملة</th><th>أصفر الآن</th><th>أصفر مع الثاني</th></tr>'+rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.n+'</td><td>'+f(r.lR,r.words)+'</td><td><b>'+f(r.sR,r.words)+'</b></td><td>'+f(r.wR,r.words)+'</td><td>'+f(r.lY,r.words)+'</td><td>'+f(r.sY,r.words)+'</td></tr>').join('')+'</table></div>';
-    document.title='RIW '+JSON.stringify({mflag,sec:Math.round((performance.now()-t0)/1000),rows:rows.map(r=>[r.key,r.name,r.n,r.words,r.lR,r.sR,r.wR,r.lY,r.sY])}); }
+    document.title='RIW '+JSON.stringify({mflag,sec:Math.round((performance.now()-t0)/1000),rows:rows.map(r=>[r.key,r.n,r.words,r.lR,r.sR,r.wR,r.lY,r.sY,'farsh',r.fS+'/'+r.fN,'hafsread',r.dS+'/'+r.dN])}); }
   $('st').textContent='انتهى.';
 }
 async function run(){ if(new URLSearchParams(location.search).get('riw')) return runRiw();

@@ -716,5 +716,25 @@
     return verify(part, explain(part, dec.text, dec.probs), lp, T, V, vocab)
       .filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
   }
-  root.Engine = { recheck, setAdapt, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  // microphone sound at the device's own rate (44.1 or 48 kHz) to the model's 16 kHz, with a low-pass filter first:
+  // taking every third sample without one folds the hiss of س ص ش ز ث ف (above 8 kHz) back into the hearing range.
+  class Resampler {
+    constructor(inRate, outRate = SR) { this.r = inRate / outRate; this.HW = Math.ceil(12 * this.r); this.fc = 7400 / inRate;
+      this.buf = new Float32Array(this.HW); this.t = this.HW; }
+    push(x) {
+      if (this.r === 1) return Float32Array.from(x);
+      const b = new Float32Array(this.buf.length + x.length); b.set(this.buf); b.set(x, this.buf.length);
+      const HW = this.HW, fc = this.fc, out = [];
+      while (this.t + HW < b.length) {
+        const c = Math.floor(this.t); let s = 0, ws = 0;
+        for (let k = c - HW + 1; k <= c + HW; k++) { const d = this.t - k, a = Math.abs(d) / HW; if (a >= 1) continue;
+          const w = 0.42 + 0.5 * Math.cos(Math.PI * a) + 0.08 * Math.cos(2 * Math.PI * a), h = (d === 0 ? 2 * fc : Math.sin(2 * Math.PI * fc * d) / (Math.PI * d)) * w;
+          s += b[k] * h; ws += h; }
+        out.push(ws ? s / ws : 0); this.t += this.r;
+      }
+      const drop = Math.max(0, Math.floor(this.t) - HW); this.buf = b.slice(drop); this.t -= drop;
+      return Float32Array.from(out);
+    }
+  }
+  root.Engine = { Resampler, recheck, setAdapt, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
