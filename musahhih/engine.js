@@ -678,6 +678,9 @@
         ge = this.cc + i;
         while (ge > this.c && ge < total && I.word[ge - 1] === I.word[ge]) ge--;   // whole words only
       }
+      let shG = this.c; { let i = this.c - this.cc, ok = i;
+        while (i < al.k && endF[i] >= 0 && endF[i] <= endOut - 12) { i++; if (al.pairs[i - 1] >= 0) ok = i; }
+        shG = this.cc + ok; }
       if (ge > this.c) {
         const part = subAyah(I.ay, this.cc, k, I.G);
         const pc = cs[al.predStart], pe = lastPred >= 0 ? cs[lastPred + 1] : cs[PG.length], text = [...dec.text].slice(pc, pe).join(''), probs = dec.probs.slice(pc, pe);
@@ -693,7 +696,10 @@
         const cIdx = w0 - this.cc, p0 = cIdx >= 0 && cIdx < al.k ? al.pairs[cIdx] : -1;
         if (p0 >= 0 && ge < total) { this.cc = w0; this.f0 = Math.max(S.base, absOf(gT0(p0)) - 0.12 * SR); }
       }
-      out.upto = this.c > 0 ? I.uE[this.c - 1] : 0; out.reach = k > 0 ? I.uE[k - 1] : 0; out.ai = this.ai;
+      // what may be shown on a hidden page: words whose own sound was heard and ended a quarter second ago (judging waits longer, MARGIN)
+      let sh = Math.max(this.c, shG);
+      while (sh > this.c && sh < total && I.word[sh - 1] === I.word[sh]) sh--;
+      out.upto = this.c > 0 ? I.uE[this.c - 1] : 0; out.shown = sh > 0 ? I.uE[sh - 1] : 0; out.reach = k > 0 ? I.uE[k - 1] : 0; out.ai = this.ai;
       if (this.c >= total) {
         const kk = this.key(this.ai);
         const endAbs = lastPred >= 0 ? absOf(gT1(lastPred) + 1) : S.end;

@@ -15,7 +15,7 @@ h1{color:#0f6b4f;font-size:21px;margin:0 0 6px}.small{font-size:13px;color:#555}
 <div class="small">يمرّر تسجيلًا محفوظًا على هذا الجهاز على طريق التسميع نفسه (كل نصف ثانية)، ويكتب ما كان سيُكشف في كل خطوة. لا يُرسل الملف إلى أي مكان.</div>
 <p>الآية التي بدأ منها التسجيل تقريبًا: <input id="from" value="5:96" size="6"> <input type="file" id="f" accept="audio/*,video/*"> <span id="st">جارٍ تجهيز المحرك…</span></p>
 <div id="log"></div>
-<script src="engine.js?v=28"></script>
+<script src="engine.js?v=29"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
 'use strict';
@@ -44,7 +44,7 @@ async function go(file){
   for(let i=0;i<x.length+16000;i+=CH){ const y=i<x.length?x.subarray(i,Math.min(x.length,i+CH)):new Float32Array(CH); tr.push(y); t=(i+CH)/16000;
     const r=await tr.step(false); const evs=r.events.map(e=>e.t+(e.ai!=null?'@'+D.ayat[e.ai].s+':'+D.ayat[e.ai].a:'')+(e.t==='commit'?'['+e.from+'→'+e.to+']':'')+(e.errs&&e.errs.length?'{'+e.errs.map(z=>z.sev[0]+':'+D.ayat[e.ai].u.slice(z.uth[0],z.uth[1])).join('،')+'}':'')).join(' ');
     let line='t='+t.toFixed(1)+' '+r.mode;
-    if(r.ai!=null){ const a=D.ayat[r.ai]; line+=' '+a.s+':'+a.a+' كُشف «'+wordsUpTo(a,r.upto||0)+'» وصل «'+wordsUpTo(a,r.reach||0).split(' ').slice(-2).join(' ')+'»'; }
+    if(r.ai!=null){ const a=D.ayat[r.ai]; line+=" "+a.s+":"+a.a+" كُشف «"+wordsUpTo(a,Math.max(r.shown||0,r.upto||0))+'» وصل «'+wordsUpTo(a,r.reach||0).split(' ').slice(-2).join(' ')+'»'; }
     if(r.lag!=null) line+=' lag='+r.lag.toFixed(2)+' ms='+Math.round(r.ms);
     if(evs) line+=' | '+evs; log(line); window.REPLAY.steps.push({t,mode:r.mode,ai:r.ai,upto:r.upto,reach:r.reach,heard:r.heard,ev:evs});
     for(const e of r.events) if(e.t==='ayah'&&e.audio){ const a=D.ayat[e.ai]; let x2=null; try{ const o=await Engine.inferLong(e.audio,run); x2=Engine.recheck(a,e.g0||0,o.lp,o.T,o.V,D.vocab); }catch(err){}
