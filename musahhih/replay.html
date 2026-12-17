@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إعادة جلسة تسميع</title>
+<style>
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#fff;color:#1d2b24;margin:0;padding:14px;line-height:1.7;font-size:16px}
+h1{color:#0f6b4f;font-size:21px;margin:0 0 6px}.small{font-size:13px;color:#555}
+#log{font-size:12px;white-space:pre-wrap;direction:rtl;border:1px solid #dde7e1;border-radius:10px;padding:8px;max-height:70vh;overflow:auto}
+</style>
+</head>
+<body>
+<h1>إعادة جلسة تسميع</h1>
+<div class="small">يمرّر تسجيلًا محفوظًا على هذا الجهاز على طريق التسميع نفسه (كل نصف ثانية)، ويكتب ما كان سيُكشف في كل خطوة. لا يُرسل الملف إلى أي مكان.</div>
+<p>الآية التي بدأ منها التسجيل تقريبًا: <input id="from" value="5:96" size="6"> <input type="file" id="f" accept="audio/*,video/*"> <span id="st">جارٍ تجهيز المحرك…</span></p>
+<div id="log"></div>
+<script src="engine.js?v=28"></script>
+<script src="ort/ort.wasm.min.js?v=1311"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id); let D=null,S=null,melN='',rN='',LOC=null;
+const log=t=>{ $('log').textContent+=t+'\n'; };
+function idb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('musahhih',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function idbGet(k){ try{ const db=await idb(); return await new Promise(r=>{ const q=db.transaction('f').objectStore('f').get(k); q.onsuccess=()=>r(q.result); q.onerror=()=>r(null); }); }catch(e){ return null; } }
+async function init(){
+  D=await (await fetch('data/hafs.json')).json();
+  for(const a of D.ayat){ if(typeof a.m==='string') a.m=JSON.parse(a.m); if(typeof a.r==='string') a.r=JSON.parse(a.r); }
+  Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals); Engine.setStops(await (await fetch('data/stops.json?v=1')).json());
+  const m=await idbGet('model-int8')||await idbGet('model'); if(!m){ $('st').textContent='ملف المحرك غير محفوظ على هذا الجهاز.'; return; }
+  ort.env.wasm.numThreads=1; const ob=new URL('ort/',document.baseURI).href; ort.env.wasm.wasmPaths={mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'};
+  S=await ort.InferenceSession.create(new Uint8Array(m),{executionProviders:['wasm']});
+  melN=S.inputNames.find(n=>/mel/i.test(n))||S.inputNames[0]; rN=S.inputNames.find(n=>n!==melN)||'';
+  LOC=new Engine.Locator(D.ayat); $('st').textContent='المحرك جاهز، اختر الملف.';
+}
+const run=async(data,T)=>{ const f={}; f[melN]=new ort.Tensor('float32',data,[1,80,T]); if(rN) f[rN]=new ort.Tensor('int64',BigInt64Array.from([0n]),[1]); const o=(await S.run(f))[S.outputNames[0]]; return {lp:o.data,T:o.dims[1],V:o.dims[2]}; };
+const wordsUpTo=(a,u)=>a.u.slice(0,u).trim();
+async function go(file){
+  const b=await file.arrayBuffer(), ac=new AudioContext(), dec=await ac.decodeAudioData(b); ac.close();
+  const n=Math.ceil(dec.duration*16000), oc=new OfflineAudioContext(1,n,16000), s=oc.createBufferSource(); s.buffer=dec; s.connect(oc.destination); s.start(); const x=(await oc.startRendering()).getChannelData(0).slice(0);
+  const [ss,aa]=$('from').value.split(':').map(Number), prior=D.ayat.findIndex(a=>a.s===ss&&a.a===aa);
+  const tr=new Engine.Tracker({ayat:D.ayat,vocab:D.vocab,run,locator:LOC,prior}); const shown={}; const CH=8000; let t=0;
+  window.REPLAY={steps:[],ayat:[]};
+  for(let i=0;i<x.length+16000;i+=CH){ const y=i<x.length?x.subarray(i,Math.min(x.length,i+CH)):new Float32Array(CH); tr.push(y); t=(i+CH)/16000;
+    const r=await tr.step(false); const evs=r.events.map(e=>e.t+(e.ai!=null?'@'+D.ayat[e.ai].s+':'+D.ayat[e.ai].a:'')+(e.t==='commit'?'['+e.from+'→'+e.to+']':'')+(e.errs&&e.errs.length?'{'+e.errs.map(z=>z.sev[0]+':'+D.ayat[e.ai].u.slice(z.uth[0],z.uth[1])).join('،')+'}':'')).join(' ');
+    let line='t='+t.toFixed(1)+' '+r.mode;
+    if(r.ai!=null){ const a=D.ayat[r.ai]; line+=' '+a.s+':'+a.a+' كُشف «'+wordsUpTo(a,r.upto||0)+'» وصل «'+wordsUpTo(a,r.reach||0).split(' ').slice(-2).join(' ')+'»'; }
+    if(r.lag!=null) line+=' lag='+r.lag.toFixed(2)+' ms='+Math.round(r.ms);
+    if(evs) line+=' | '+evs; log(line); window.REPLAY.steps.push({t,mode:r.mode,ai:r.ai,upto:r.upto,reach:r.reach,heard:r.heard,ev:evs});
+    for(const e of r.events) if(e.t==='ayah'&&e.audio){ const a=D.ayat[e.ai]; let x2=null; try{ const o=await Engine.inferLong(e.audio,run); x2=Engine.recheck(a,e.g0||0,o.lp,o.T,o.V,D.vocab); }catch(err){}
+      const fmt=E=>(E||[]).map(z=>z.sev+':'+a.u.slice(z.uth[0],z.uth[1])+'('+(z.exp||'')+'→'+(z.got||'')+')').join('، ');
+      log('   ▸ '+a.s+':'+a.a+' حكم مباشر: '+fmt(e.errs)+' || حكم ثانٍ: '+fmt(x2)); window.REPLAY.ayat.push({k:a.s+':'+a.a,live:e.errs,second:x2}); }
+  }
+  $('st').textContent='انتهى.';
+}
+$('f').onchange=e=>{ const f=e.target.files[0]; if(f){ $('st').textContent='أعيد الجلسة…'; go(f).catch(err=>{ $('st').textContent='خطأ: '+(err.message||err); }); } };
+init().catch(e=>{ $('st').textContent='خطأ: '+(e.message||e); });
+</script>
+</body>
+</html>
