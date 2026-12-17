@@ -6,7 +6,7 @@
 const IDS=['20260824_20260824_1513','mushaf_madinah_tercetak','quran_with_toc','bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334','bbbbbbbbbbbbbbbbbbbbb191016_1334','bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333','vvvvvvvvvvvvvvvvvvvvvvv91016_1332','20191016_20191016_1330','zzzzzzzzzzzzzzzzzzzzz16_20191016_1331','xxxxxxxxxxxxxxxxxxxx_1331','20191016_20191bbbbbbbbbbbbbbbbbbbbbb','vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv016_1332','201910xxxxxxxxxxxxxxxxxxxxxx016_1332','mashaf-khalf-an-hamzat-min-alshshatibia-hd','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz','20vvvvvvvvvvvvvvvvvvvvvvvvv_1333','20191016_vvvvvvvvvvvvvvvvvvvvvvvvvvvv','20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','20210506_20210506_1355','sa71mir_gmail_201603','20251001_20251001_0658','quran-al-hifz-al-muyassar','musshaf_kuweit','sa71mir_gmail_20160331_2034'];
 const log=m=>document.getElementById('log').textContent+=m+'\n';
 const q=new URLSearchParams(location.search);
-const src=(id,stem,n,w)=>'https://iiif.archive.org/image/iiif/2/'+encodeURIComponent(id+'/'+stem+'_jp2.zip/'+stem+'_jp2/'+stem+'_'+String(n).padStart(4,'0')+'.jp2')+'/full/'+(w||300)+',/0/default.jpg';
+const V=q.get('v2')?'2':'3'; const src=(id,stem,n,w)=>'https://iiif.archive.org/image/iiif/'+V+'/'+encodeURIComponent(id+'/'+stem+'_jp2.zip/'+stem+'_jp2/'+stem+'_'+String(n).padStart(4,'0')+'.jp2')+'/full/'+(w||300)+',/0/default.jpg';
 async function meta(id){ const d=await (await fetch('https://archive.org/metadata/'+id)).json(); return d; }
 (async()=>{
   if(q.get('list')){ const out=[]; for(const id of (q.get('ids')||IDS.join(',')).split(',')){ try{ const d=await meta(id); const fs=d.files||[];
