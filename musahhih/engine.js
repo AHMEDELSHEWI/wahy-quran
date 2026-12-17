@@ -446,7 +446,7 @@
     }
     // the opening letters (الم، الر، حم…): the model often hears their long madd short; say "check", never "wrong"
     if (MUQ.has(ay.s) && (ay.a === 1 || (ay.s === 42 && ay.a === 2))) { const w1 = ay.u.indexOf(' ') < 0 ? ay.u.length : ay.u.indexOf(' ');
-      for (let i = out.length - 1; i >= 0; i--) { const e = out[i]; if (e.uth && e.uth[0] < w1 && (e.kind === 'madd' || (e.kind === 'delete' && /^[اۥۦ]+$/.test(e.exp || '')))) { if (e.byTime) e.sev = 'yellow'; else out.splice(i, 1); } } }
+      for (let i = out.length - 1; i >= 0; i--) { const e = out[i]; if (e.uth && e.uth[0] < w1 && (e.kind === 'madd' || (e.kind === 'delete' && /^[اۥۦ\u0653\u0670]+$/.test(e.exp || '')))) { if (e.byTime) e.sev = 'yellow'; else out.splice(i, 1); } else if (e.uth && e.uth[0] < w1 && e.kind === 'delete') e.sev = 'yellow'; } }
     return out;
   }
   // the count a teacher such as al-Husary, al-Minshawi or Ayman Suwaid gives this sound, whatever his tempo
