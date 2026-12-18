@@ -841,9 +841,12 @@ function hideHTML(it,W,H,cache){ // hidden text, Tarteel-like: plain page, faint
   const CV=SC?R2.filter(r=>!r.items.every(o=>o.x0==null)):R2; // scan: the covered text rows close up, so no letter can peek between two of them
   // the cover of each text row reaches the next row, the surah title or basmala band beside it, or the frame itself, so no tall letter
   // or low dot of the first and last lines peeks out (it did on some pages)
-  if(SC) CV.forEach((r,i)=>{ const p=CV[i-1], n=CV[i+1], j=R2.indexOf(r), a=R2[j-1], b=R2[j+1];
-    r.c0=p&&a===p&&r.y0-p.y1<rh*0.6?(p.y1+r.y0)/2:a?Math.max(a.y1-rh*0.06,r.y0-rh*0.6):FR?Math.min(FR[1],r.y0-rh*0.06):r.y0-rh*0.3;
-    r.c1=n&&b===n&&n.y0-r.y1<rh*0.6?(r.y1+n.y0)/2:b?Math.min(b.y0+rh*0.06,r.y1+rh*0.6):FR?Math.max(FR[3],r.y1+rh*0.06):r.y1+rh*0.3; });
+  // Each line of the scan has its own band; a text line's cover meets the next text line's cover, stops at the edge of a surah title
+  // or basmala band (never into it: the title frame was half covered on some pages), and reaches the frame at the top and bottom.
+  if(SC){ const BB=(SETDATA[view].boxes[page]||[]), LL=(SETDATA[view].lay.pages[page-1]||[]), isT=i=>BB[i]&&LL[i]&&typeof LL[i][0]!=='string';
+    CV.forEach(r=>{ const i=BB.findIndex(b=>b[0]===r.y0&&b[1]===r.y1), pb=BB[i-1], nb=BB[i+1];
+      r.c0=i<0?r.y0-rh*0.06:pb?(isT(i-1)?(pb[1]+r.y0)/2:Math.max(pb[1]-rh*0.02,r.y0-rh*0.04)):FR?Math.min(FR[1],r.y0-rh*0.06):r.y0-rh*0.3;
+      r.c1=i<0?r.y1+rh*0.06:nb?(isT(i+1)?(r.y1+nb[0])/2:Math.min(nb[0]+rh*0.02,r.y1+rh*0.04)):FR?Math.max(FR[3],r.y1+rh*0.06):r.y1+rh*0.3; }); }
   for(const r of R2){ if(SC&&r.items.every(o=>o.x0==null)) continue;
     let y0=SC?r.c0:(r.y0===top?Math.max(0,top-8):r.y0), y1=SC?r.c1:(r.y1===bot?Math.min(H,bot+8):r.y1);
     for(const b of ((!IMGSET[view].scan&&BAN&&BAN[view]&&BAN[view][page])||[])){ if(Math.abs(b[0]-r.y1)<=3) y1=Math.max(y1,b[2]+0.6); if(Math.abs(b[1]-r.y0)<=3) y0=Math.min(y0,b[3]+0.4); }
@@ -1682,6 +1685,10 @@ $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden;
     try{ const er=await fetch('data/extra.json?v=1'); if(er.ok){ EXTRA=await er.json(); for(const x of EXTRA) idx[x.s+':'+x.a]=x; } }catch(e){}
     try{ const lr=await fetch('data/layout1405.json?v=1'); if(lr.ok) LAY=await lr.json(); }catch(e){}
     let p=1; try{ p=+new URLSearchParams(location.search).get('page')||+localStorage.getItem('mus.page')||1 }catch(e){} go(p,'');
+    // test hook: ?page=296&sim=18:25:99,18:26:8 shows the page hidden with those words already heard (ayah:words), as during listening
+    try{ const SIM=new URLSearchParams(location.search).get('sim'); if(SIM) setTimeout(()=>{ for(const t of SIM.split(',')){ const [s,a,n]=t.split(':').map(Number), A=idx[s+':'+a]; if(!A) continue;
+      let pos=0; for(let i=0;i<n;i++){ const sp=A.u.indexOf(' ',pos+1); pos=sp<0?A.u.length:sp; if(sp<0) break; } doneUpto[s+':'+a]=pos; }
+      if(!hidden) $('hideBtn').click(); else drawOverlay(); },2500); }catch(e){}
   }catch(e){ $('load').textContent='تعذّر تحميل نص المصحف. أعد فتح الصفحة.'; }
   await autoModel();
 })();
