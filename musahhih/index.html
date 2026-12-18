@@ -984,7 +984,7 @@ function hideHTML(it,W,H,cache){ // hidden text, Tarteel-like: plain page, faint
   return h; }
 const LIVE_ON=()=>{ try{ return !!live; }catch(e){ return false; } };
 function overlayHTML(v,W,H){
-  const it=pageItems(v,page); if(!it) return ''; let h=''; const cache={};
+  const it=pageItems(v,page); INKS=[]; if(!it) return ''; let h=''; const cache={};
   if(hidden) h+=hideHTML(it,W,H,cache);
   for(const o of it){
     if(o.k.startsWith('B:')){ const st=BSTATE[o.k.slice(2)]; if(!st) continue; if(st==='d') continue; const c=st==='r'?'lr':'ly';
@@ -993,6 +993,7 @@ function overlayHTML(v,W,H){
     // no boxes on words read rightly (they only confuse); a mistake colours the ink of its wrong letters, the rest of the word stays as printed
     let c=''; if(mk==='r') c='lr'; else if(mk==='y') c='ly'; else if(sel===a&&!hidden&&!LIVE_ON()&&mk!=='d') c='ms';
     if(!c) continue;
+    if(c==='ms'&&IMGSET[v]&&IMGSET[v].scan){ INKS.push(o); continue; } // the chosen ayah on the scan: its own letters turn green, no line under the words (his words «الخط الأصفر ... عامل لخبطة»)
     if((mk==='r'||mk==='y')&&m.L&&m.L[o.w]){ const L0=Math.min(o.x0,o.x1), R0=Math.max(o.x0,o.x1), wd=R0-L0; // only the wrong letters, counted from the right
       for(const [f0,f1,sv] of m.L[o.w]){ let xb=R0-f0*wd+wd*0.04, xa=R0-f1*wd-wd*0.04; if(xb-xa<wd*0.16){ const c2=(xa+xb)/2; xa=c2-wd*0.08; xb=c2+wd*0.08; } xa=Math.max(L0-2,xa); xb=Math.min(R0+2,xb);
         h+='<i class="'+(sv==='r'?'lr':'ly')+'" style="left:'+(xa/W*100).toFixed(2)+'%;top:'+(o.y0/H*100).toFixed(2)+'%;width:'+((xb-xa)/W*100).toFixed(2)+'%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; }
@@ -1030,7 +1031,7 @@ function whiteOver(im,v,p){ try{ const S=SETDATA[v]||{}, W=im.naturalWidth, H=im
   const x=c.getContext('2d',{willReadFrequently:true}); c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';
   x.drawImage(im,0,0); const D=x.getImageData(0,0,W,H); whitePaper(D.data,paperOfData(D.data)); x.putImageData(D,0,0);
   im.insertAdjacentElement('afterend',c); return true; }catch(e){ return false; } }
-let INKC=[], INKW=[];
+let INKC=[], INKW=[], INKS=[];
 const Ink=(()=>{ let P=null;
   function prep(im,v,p){ const key=v+':'+p+':'+im.currentSrc+':'+(SETDATA[v]&&SETDATA[v].boxes[p]?1:0); if(P&&P.key===key) return P;
     const S=SETDATA[v], it=pageItems(v,p), W=im.naturalWidth, H=im.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H;
@@ -1060,7 +1061,9 @@ const Ink=(()=>{ let P=null;
     const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').putImageData(img,0,0); const r={c,x0,y0}; e.spr.set(wi,r); return r; }
   function paint(cv,im,v,p){ const e=prep(im,v,p); cv.width=e.W; cv.height=e.H; const x=cv.getContext('2d'); x.putImageData(e.base,0,0); x.fillStyle='#fff';
     for(const [a,b,c,d] of INKC) x.fillRect(a,b,c-a,d-b);
-    if(INKW.length) label(e); for(const o of INKW){ const wi=e.ws.findIndex(q=>q.k===o.k&&q.w===o.w); if(wi<0) continue; const s=sprite(e,wi); x.drawImage(s.c,s.x0,s.y0); } }
+    if(INKW.length) label(e); for(const o of INKW){ const wi=e.ws.findIndex(q=>q.k===o.k&&q.w===o.w); if(wi<0) continue; const s=sprite(e,wi); x.drawImage(s.c,s.x0,s.y0); }
+    if(INKS.length){ label(e); for(const o of INKS){ const wi=e.ws.findIndex(q=>q.k===o.k&&q.w===o.w); if(wi<0) continue; const s=sprite(e,wi), t=document.createElement('canvas'); t.width=s.c.width; t.height=s.c.height; const tx=t.getContext('2d');
+      tx.drawImage(s.c,0,0); tx.globalCompositeOperation='screen'; tx.fillStyle='#17804f'; tx.fillRect(0,0,t.width,t.height); tx.globalCompositeOperation='destination-in'; tx.drawImage(s.c,0,0); x.drawImage(t,s.x0,s.y0); } } }
   return {paint};
 })();
 const ASRUN=()=>{ try{ return AS.running; }catch(e){ return false; } };
