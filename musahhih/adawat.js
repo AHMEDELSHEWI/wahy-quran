@@ -34,6 +34,7 @@ const CSS=`
 .lsbar{position:fixed;inset-inline:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:40;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:8px 10px;display:flex;align-items:center;gap:8px}
 .lsbar .t{flex:1;font-size:15px;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .lsbar button{font:inherit;font-size:16px;min-width:44px;min-height:40px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}
+.lsbar[hidden],.tsbar[hidden],.adw [hidden]{display:none!important}
 .tsbar{position:fixed;inset-inline:8px;top:calc(8px + env(safe-area-inset-top));z-index:40;background:#fff;border:2px solid var(--gold);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:10px 12px}
 .tsbar .q{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:22px;color:var(--green)}
 .tsbar .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -202,7 +203,7 @@ function openTest(){ const c=C(), d=dialog('adwTest','اختبار الحفظ'),
   const opt=(v,t,cur)=>'<option value="'+v+'"'+(v===cur?' selected':'')+'>'+t+'</option>';
   b.innerHTML='<div class="small">يضعك البرنامج في مواضع عشوائية مما حفظت، والنص مخفي، فتبدأ القراءة من الموضع المطلوب بلا سياق قبله، ويُحسب لك كل خطأ.</div>'
     +'<div class="row"><div class="chips" id="tsBy"><button type="button" data-by="s" aria-pressed="'+(st.by!=='j')+'">بالسور</button><button type="button" data-by="j" aria-pressed="'+(st.by==='j')+'">بالأجزاء</button></div></div>'
-    +'<div class="row" id="tsS"><label class="f">من سورة<select id="tsS0">'+N.map((n,i)=>opt(i+1,AR(i+1)+'. '+esc(n),st.s0||67)).join('')+'</select></label><label class="f">إلى سورة<select id="tsS1">'+N.map((n,i)=>opt(i+1,AR(i+1)+'. '+esc(n),st.s1||114)).join('')+'</select></label></div>'
+    +'<div class="row" id="tsS"><label class="f">من سورة<select id="tsS0">'+N.map((n,i)=>opt(i+1,AR(i+1)+' '+esc(n),st.s0||67)).join('')+'</select></label><label class="f">إلى سورة<select id="tsS1">'+N.map((n,i)=>opt(i+1,AR(i+1)+' '+esc(n),st.s1||114)).join('')+'</select></label></div>'
     +'<div class="row" id="tsJ"><label class="f">من الجزء<select id="tsJ0">'+Array.from({length:30},(_,i)=>opt(i+1,'الجزء '+AR(i+1),st.j0||30)).join('')+'</select></label><label class="f">إلى الجزء<select id="tsJ1">'+Array.from({length:30},(_,i)=>opt(i+1,'الجزء '+AR(i+1),st.j1||30)).join('')+'</select></label></div>'
     +'<div class="row"><label class="f">عدد الأسئلة<select id="tsN">'+[3,5,10,15,20].map(n=>opt(n,AR(n),st.n||5)).join('')+'</select></label><label class="f">طول السؤال<select id="tsL">'+[1,2,3,5].map(n=>opt(n,n===1?'آية واحدة':n===2?'آيتان':AR(n)+' آيات',st.l||2)).join('')+'</select></label></div>'
     +'<div class="row"><button class="pri" id="tsGo">ابدأ الاختبار</button></div><div id="tsH"></div>';
