@@ -110,7 +110,7 @@ const FK={other:'فرش الحروف',imala_taqlil:'الإمالة أو التق
 const IMAMS=[['نافع',['qalun','warsh']],['ابن كثير',['bazzi','qunbul']],['أبو عمرو',['duri_abi_amr','susi']],['ابن عامر',['hisham','ibn_dhakwan']],['عاصم',['shuba','hafs']],['حمزة',['khalaf_an_hamza','khallad']],['الكسائي',['abu_al_harith','duri_kisai']],['أبو جعفر',['ibn_wardan','ibn_jammaz']],['يعقوب',['ruways','rawh']],['خلف العاشر',['khalaf_al_ashir']]];
 function readersText(keys){
   const S=new Set(keys), out=[];
-  for(const [im,rs] of IMAMS){ if(rs.every(r=>S.has(r))){ out.push(im); rs.forEach(r=>S.delete(r)); } }
+  for(const [im,rs] of IMAMS){ if(rs.every(r=>S.has(r))) out.push(im); else rs.filter(r=>S.has(r)).forEach(r=>out.push(RN[r]||r)); rs.forEach(r=>S.delete(r)); }
   for(const k of S) out.push(RN[k]||k);
   return out.join('، ');
 }
@@ -188,7 +188,10 @@ async function sumFill(){ const my=++seq, a=D.ayat[cur], el=$('sumT');
 async function wordsFill(){ const a=D.ayat[cur], my=cur;
   let m; try{ m=await Gharib.load(); }catch(e){ return; } if(my!==cur) return;
   const L=m.get(a.s+':'+a.a)||[], seen=new Set(), U=[];
-  for(const e of L){ const k=Gharib.norm(e.t); if(!k||seen.has(k)) continue; seen.add(k); U.push(e); }
+  // the file sometimes lists the words of the ayat before it too: keep only words found in this ayah
+  const tok=x=>Gharib.norm(x).split(/\s+/).filter(Boolean).map(w=>w.replace(/^[وف](?=..)/,'').replace(/^(ال|بال|كال|لل)(?=..)/,'').replace(/[اويء]/g,'')).filter(Boolean);
+  const here=tok(a.u), has=w=>here.some(x=>x===w||(w.length>=3&&x.includes(w)));
+  for(const e of L){ const k=Gharib.norm(e.t), T=tok(e.t); if(!k||seen.has(k)||!T.length||!T.every(has)) continue; seen.add(k); U.push(e); }
   if(!U.length) return;
   // keep the mushaf's order of the words
   const flat=Gharib.norm(a.u); U.sort((x,y)=>{ const ix=flat.indexOf(Gharib.norm(x.t)), iy=flat.indexOf(Gharib.norm(y.t)); return (ix<0?999:ix)-(iy<0?999:iy); });
@@ -221,7 +224,7 @@ function qirFill(){ const el=$('qirT'); if(!el||!D) return; const a=D.ayat[cur],
   const G=new Map();
   for(const [w0,w1,mask,kind] of L){ const k=w0+'-'+w1+'-'+kind; let g=G.get(k); if(!g) G.set(k,g={w:W.slice(w0,w1+1).join(' '),kind,r:new Set()});
     FARSH.readers.forEach((r,b)=>{ if(mask&(1<<b)) g.r.add(r); }); }
-  const rows=[...G.values()].map(g=>'<div class="qr"><span class="w">'+esc(g.w)+'</span><span class="k">'+(FK[FARSH.kinds[g.kind]]||'')+'</span><div>يخالف فيها حفصًا: '+esc(readersText([...g.r]))+'.</div></div>');
+  const rows=[...G.values()].map(g=>'<div class="qr"><span class="w">'+esc(g.w)+'</span>'+(FARSH.kinds[g.kind]!=='other'?'<span class="k">'+(FK[FARSH.kinds[g.kind]]||'')+'</span>':'')+'<div>يخالف فيها حفصًا: '+esc(readersText([...g.r]))+'.</div></div>');
   const N=4;
   el.className=''; el.innerHTML=rows.slice(0,N).join('')+(rows.length>N?'<details><summary class="more">بقية مواضع الخلاف ('+AR(rows.length-N)+')</summary>'+rows.slice(N).join('')+'</details>':'')
     +'<div class="src">لترى وجه كل راوٍ وبيته من الشاطبية، اختر ملف القراءات مرة واحدة من المصحف.</div>';
@@ -249,11 +252,20 @@ async function tafFill(){ const my=++tseq, a=D.ayat[cur], el=$('tafT'), name=TNA
   let r; try{ r=await Tafsir.find(tcur,a.s,a.a); }catch(e){ if(my===tseq) el.innerHTML='<div class="small">يحتاج التفسير إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return; }
   if(my!==tseq) return;
   if(!r){ el.innerHTML='<div class="small">لا يوجد في '+esc(name)+' كلام عن هذه الآية. اختر كتابًا آخر.</div>'; return; }
-  const long=r.t.length>900;
-  el.innerHTML='<b>'+esc(name)+'</b>'+(r.from!==a.a?'<div class="small">شرح الكتاب هذه الآية مع الآية '+AR(r.from)+' قبلها.</div>':'')
-    +'<div class="tt'+(long?' cut':'')+'">'+r.t.split(/\n+/).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'
-    +(long?'<button class="more" data-all>أكمل القراءة</button>':'');
+  // a book that explains several ayat at once marks each with {n}: show only this ayah's part, the rest one tap away
+  const part=onlyThis(r.t,a.a), body=part||r.t, long=body.length>900;
+  el.innerHTML='<b>'+esc(name)+'</b>'+(!part&&r.from!==a.a?'<div class="small">شرح الكتاب هذه الآية مع الآية '+AR(r.from)+' قبلها.</div>':'')
+    +'<div class="tt'+(long?' cut':'')+'">'+paras(body)+'</div>'
+    +(long?'<button class="more" data-all>أكمل القراءة</button>':'')
+    +(part?'<details><summary class="more">كلام الكتاب على الآيات معها</summary><div>'+paras(r.t)+'</div></details>':'');
 }
+
+const paras=t=>t.split(/\n+/).map(p=>'<p>'+esc(p)+'</p>').join('');
+function onlyThis(t,n){ const M=[...t.matchAll(/\{(\d+)\}/g)]; if(M.length<2) return '';
+  const i=M.findIndex(m=>+m[1]===n); if(i<0) return '';
+  let j=i+1; while(j<M.length&&+M[j][1]===n) j++;
+  const s=t.slice(M[i].index, j<M.length?M[j].index:t.length).trim();
+  return s.length>20&&s.length<t.length-20?s:''; }
 
 // ---------- my own reflection (shared with the mushaf's notes) ----------
 function noteFill(){ const a=D.ayat[cur], k=a.s+':'+a.a, M=LS.get('mus.marks',{}); $('note').value=(M[k]&&M[k].note)||''; $('noteS').textContent=''; }
