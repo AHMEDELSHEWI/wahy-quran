@@ -207,6 +207,22 @@ body{padding-bottom:92px}
 .gbub{position:fixed;z-index:60;max-height:62vh;overflow:auto;max-width:min(92vw,420px);background:#fffef8;color:#1d2b24;border:1.5px solid #c9a646;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px 10px;font-size:18px;line-height:1.75;direction:rtl;text-align:right}
 .gbub .gw{font-family:var(--qfont,'Amiri Quran',serif);font-size:24px;color:#0b5a40;margin-bottom:4px}.gbub .gm{margin-top:6px}.gbub .gb{font-size:13px;color:#6b6b6b}.gbub .gx{position:absolute;top:4px;left:8px;border:0;background:none;font-size:22px;color:#777}
 .gbub .gs{font-size:12px;color:#8a8a8a;margin-top:8px;border-top:1px solid #eee;padding-top:4px}.pic img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* ---------- one look for the whole program (Dec 18, his ask: a professional, smooth interface, nothing repeated) ---------- */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,select,summary,label.file,a,[role=button],[role=tab]{touch-action:manipulation}
+button:not(:disabled):active,.go:active,summary:active,label.file:active{transform:scale(.97);filter:brightness(.96)}
+@keyframes inL{from{transform:translateX(-24px)}to{transform:none}}@keyframes inR{from{transform:translateX(24px)}to{transform:none}}
+.mp.go-l,.imgwrap.go-l,.mp.go-r,.imgwrap.go-r{animation-duration:.16s}
+.pinfo i,.asw i,#mrI i{font-size:0;display:inline-block;width:1.5px;height:15px;background:#c9d8cf;border-radius:1px;vertical-align:middle;margin:0 2px}
+.nav .where{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;color:var(--green);font-size:17px}
+.ixr:has(.ixq) .ixt b{display:none}.ixr .ixt small{font-size:15px}
+.small{font-size:15.5px}
+dialog{animation:none!important}
+@media(max-width:640px){
+  dialog.idx{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;max-height:88vh}
+  dialog.idx .body{max-height:calc(88vh - 120px)}
+}
 </style>
 </head>
 <body>
@@ -247,11 +263,11 @@ body{padding-bottom:92px}
 <div class="small" id="ownState">تستطيع أن تجعل البرنامج يعرض صفحات «طبعة ١٤٠٥» من ملف PDF عندك إذا كانت جودته أعلى. يبقى الملف وصفحاته على جهازك، ولا يُرفع إلى أي مكان.</div>
 <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="ownPick">اختر ملف المصحف (PDF)</button><button class="go" id="ownUse" hidden></button></div>
 <input type="file" id="ownFile" accept="application/pdf,.pdf" hidden></div>
-<div class="panel" id="riwBox"><h2>الرواية</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>أقرأ برواية:</span><span id="riwSlot"></span></div><div class="small" id="riwState"></div></div>
+<div class="panel" id="riwBox" hidden><h2>الرواية</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>أقرأ برواية:</span><span id="riwSlot"></span></div><div class="small" id="riwState"></div></div>
 <div class="panel" id="modelBox">
 <h2>محرّك السماع</h2>
 <div id="modelState" class="status" aria-live="polite">جارٍ تجهيز المحرك…</div>
-<div class="small">مرة واحدة فقط: <a href="https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx">نزّل ملف المحرك model-int8.onnx (23 ميجا)</a>، ثم اختره هنا، فيُحفظ في جهازك ولا تحتاجه مرة أخرى.</div>
+<div class="small" id="mdlHint">مرة واحدة فقط: <a href="https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx">نزّل ملف المحرك model-int8.onnx (23 ميجا)</a>، ثم اختره هنا، فيُحفظ في جهازك ولا تحتاجه مرة أخرى.</div>
 <div id="exactState" class="small"></div>
 <div class="small" style="margin-top:10px"><b>ملف القراءات العشر (خاص بك):</b> <label class="btn" style="display:inline-block;cursor:pointer;padding:2px 10px;border:1px solid var(--line);border-radius:8px">اختر ملف القراءات<input type="file" id="qfile" style="display:none"></label> <span id="qState"></span><br>يبقى على جهازك فقط، ولا يُرفع إلى أي مكان.</div>
 <div style="margin-top:8px"><label class="file">اختر ملف النموذج<input id="model" type="file" accept=".onnx,application/octet-stream"></label></div>
@@ -259,7 +275,7 @@ body{padding-bottom:92px}
 <div class="panel">
 <h2>التسميع المباشر</h2>
 <div class="small">اضغط على الآية التي ستبدأ منها، ثم ابدأ. يتابعك البرنامج آية بعد آية، ويلوّن الخطأ وأنت تقرأ.</div>
-<div class="live" style="margin-top:8px"><button class="mic" id="mic">ابدأ التسميع</button><button id="reset">ابدأ من جديد</button><div class="meter" aria-hidden="true"><i id="lvl"></i></div></div>
+<div class="live" style="margin-top:8px"><button class="mic" id="mic" hidden>ابدأ التسميع</button><button id="reset">ابدأ من جديد</button><div class="meter" aria-hidden="true"><i id="lvl"></i></div></div>
 <label class="small" style="display:block;margin-top:6px"><input type="checkbox" id="nsBox"> تنقية ضوضاء الغرفة. اتركها مطفأة إلا في مكان صاخب، لأنها تُقصِّر المد والغنة في السماع.</label>
 <div class="status" id="lst"></div><div class="small" id="lat"></div>
 </div>
@@ -1112,7 +1128,8 @@ window.addEventListener('resize',()=>{ clearTimeout(fitPage.t); fitPage.t=setTim
 // in the Madinah print the odd pages lie on the right of the open mushaf and the even pages on the left (al-Fatiha right, the start of al-Baqarah left)
 const SIDE=p=>p%2?'يمنى':'يسرى';
 function markSide(el,p){ if(!el) return; el.dataset.side=p%2?'r':'l'; }
-function markWhere(){ const a=ayahsOfPage(page)[0], hz=hizbOf(page); markSide($('page'),page); if($('pinfo')) $('pinfo').innerHTML='<span>سورة '+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(page))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(page)+'</span>'; $('where').innerHTML='صفحة '+AR(page)+' · '+esc(D.names[a.s-1])+'<br><span class="small">الجزء '+AR(juzOf(page))+' · اضغط للفهرس</span>'; }
+const IDXICO='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>';
+function markWhere(){ const a=ayahsOfPage(page)[0], hz=hizbOf(page); markSide($('page'),page); if($('pinfo')) $('pinfo').innerHTML='<span>سورة '+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(page))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(page)+'</span>'; $('where').innerHTML=IDXICO+'<span>فهرس السور والأجزاء</span>'; }
 function go(p,how){ aligned=false; const n=Math.max(1,Math.min(604,p|0)); if(how==null&&n!==page) how=n>page?'go-l':'go-r'; slide=how||''; page=n; render(); try{localStorage.setItem('mus.page',page)}catch(e){} }
 $('wdClose').onclick=()=>$('wd').close();
 $('wd').addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b){ $('wd').close(); go(+b.dataset.go); } });
@@ -1397,11 +1414,12 @@ function idxTab(t){
   document.querySelectorAll('#idx .tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
   let h='';
   const first=a=>{ const w=(a.u||'').split(' '); return w.slice(0,4).join(' '); };
+  const ayaCount=n=>n===1?'آية واحدة':n===2?'آيتان':(n%100>=3&&n%100<=10)?AR(n)+' آيات':AR(n)+' آية';
   const row=(p,cur,num,name,sub,big,a0,a1)=>'<button class="ixr'+(cur?' cur':'')+'" data-p="'+p+'"><span class="ixn">'+num+'</span><span class="ixt"><b>'+name+'</b><small>'+sub+'</small></span>'+(big?'<span class="ixc">'+big+'</span>':'')+(a1>=a0?Himma.strip(a0,a1):'')+'</button>';
-  if(t==='s'){ const cs=ayahsOfPage(page)[0].s; h='<div class="ixl">'+D.names.map((n,i)=>{ const [a0,a1]=Himma.range('surah',i+1,i+1); return row(surahPage(i+1),i+1===cs,AR(i+1),esc(n),AR(a1-a0+1)+' آية · صفحة '+AR(surahPage(i+1)),'<span class="ixq">'+esc(n)+'</span>',a0,a1); }).join('')+'</div>'; }
+  if(t==='s'){ const cs=ayahsOfPage(page)[0].s; h='<div class="ixl">'+D.names.map((n,i)=>{ const [a0,a1]=Himma.range('surah',i+1,i+1); return row(surahPage(i+1),i+1===cs,AR(i+1),esc(n),ayaCount(a1-a0+1)+'، صفحة '+AR(surahPage(i+1)),'<span class="ixq">'+esc(n)+'</span>',a0,a1); }).join('')+'</div>'; }
   else if(t==='j'||t==='h'){ const n=t==='j'?30:60, cj=juzOf(page); let rows='';
     for(let k=1;k<=n;k++){ const [a0,a1]=Himma.range(t==='j'?'juz':'hizb',k,k); if(a1<a0) continue; const A=ayat[a0], pg=pageOf(A), cur=t==='j'?k===cj:(pg<=page&&pageOf(ayat[a1])>=page);
-      rows+=row(pg,cur,AR(k),(t==='j'?'الجزء ':'الحزب ')+AR(k),esc(D.names[A.s-1])+' '+AR(A.s)+':'+AR(A.a)+' · صفحة '+AR(pg),'<span class="ixw">'+esc(first(A))+'</span>',a0,a1); }
+      rows+=row(pg,cur,AR(k),(t==='j'?'الجزء ':'الحزب ')+AR(k),esc(D.names[A.s-1])+' '+'، الآية '+AR(A.a)+'، صفحة '+AR(pg),'<span class="ixw">'+esc(first(A))+'</span>',a0,a1); }
     h='<div class="ixl">'+(rows||'<p class="small">جارٍ التحميل… افتح الفهرس مرة أخرى.</p>')+'</div>'; }
   else h='<label for="pgR" class="small">اسحب لتختار الصفحة</label><input type="range" id="pgR" min="1" max="604" value="'+page+'" dir="rtl"><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><label for="pgN">صفحة</label><input type="number" id="pgN" min="1" max="604" value="'+page+'" inputmode="numeric"><button class="main" id="pgGo">اذهب</button></div><div class="small" id="pgInfo" style="margin-top:6px"></div>';
   $('idxBody').innerHTML=h;
@@ -1749,6 +1767,7 @@ $('asBtn').onclick=()=>AS.open();
 { const R0=render; render=function(){ const r=R0.apply(this,arguments); try{ AS.after(); }catch(e){} return r; }; }
 $('hintBtn').onclick=()=>Tas.hint();
 $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden; if(!hidden) Tas.finish(); $('hideBtn').setAttribute('aria-pressed',String(hidden)); $('hideBtn').innerHTML=hidden?ICO.eye+'<span>إظهار النص</span>':ICO.eyeoff+'<span>إخفاء النص</span>'; render(); };
+{ const ms=$('modelState'), hint=$('mdlHint'); if(ms&&hint){ const f=()=>{ hint.hidden=/^\s*✓/.test(ms.textContent||''); }; new MutationObserver(f).observe(ms,{childList:true,characterData:true,subtree:true}); f(); } }
 // ---------- start ----------
 (async()=>{
   try{
