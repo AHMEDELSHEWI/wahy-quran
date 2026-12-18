@@ -188,6 +188,7 @@ header .vmic.on{background:#c0392b;color:#fff}
 @media(max-width:700px){.riwRmz{display:none}}
 .pinfo{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px 8px;width:100%;margin:2px 0 6px;padding:2px 4px;border:0;background:none;font-size:16px;font-weight:700;color:#1f5f35;line-height:1.5;min-height:0}
 .pinfo i{font-style:normal;color:#b6c9bc}
+.pirow{display:flex;align-items:center;gap:6px;width:100%}.pirow .pinfo{flex:1;width:auto}.asq{flex:0 0 auto;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:1px solid #cfe3d6;background:#fff;color:#1f5f35;display:grid;place-items:center}.asq[aria-pressed=true]{background:#e3f1e8;border-color:#7fb593}.nav-bottom{grid-template-columns:auto 1fr auto auto}.nav-bottom .asq{width:46px;height:46px}.asreel .asinfo .asq{width:34px;height:34px;min-height:34px;margin-inline-start:6px;background:#e3f1e8;border-color:#7fb593}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:block;padding:0;background:none;pointer-events:none}
 .dock .dtop{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px 6px}
 .dock .dtop>*{pointer-events:auto}
@@ -212,12 +213,13 @@ body{padding-bottom:92px}
 <main>
 <section>
 <div class="qbar" id="qbar" hidden></div>
-<div class="vrow"><div class="views seg" id="views"><button data-v="print">طبعة ١٤٠٥</button><button data-v="imgtaj">مصحف التجويد</button></div><div class="tools2"><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button><select id="damra" class="dsel" aria-label="مصاحف القراءات"><option value="">المصاحف</option></select><select id="kutub" class="dsel" aria-label="كتب المشايخ"><option value="">الكتب</option></select></div><div class="riwRmz" id="riwRmz"></div></div><div class="psw" id="psw" hidden></div><button class="pinfo" id="pinfo" aria-label="السورة والجزء والحزب، اضغط للفهرس"></button>
+<div class="vrow"><div class="views seg" id="views"><button data-v="print">طبعة ١٤٠٥</button><button data-v="imgtaj">مصحف التجويد</button></div><div class="tools2"><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button><select id="damra" class="dsel" aria-label="مصاحف القراءات"><option value="">المصاحف</option></select><select id="kutub" class="dsel" aria-label="كتب المشايخ"><option value="">الكتب</option></select></div><div class="riwRmz" id="riwRmz"></div></div><div class="psw" id="psw" hidden></div><div class="pirow"><button class="pinfo" id="pinfo" aria-label="السورة والجزء والحزب، اضغط للفهرس"></button><button class="asq" id="asTop" aria-label="التمرير التلقائي" title="التمرير التلقائي"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 5 5-5M7 13l5 5 5-5"/></svg></button></div>
 <div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جارٍ تحميل نص المصحف…</div></div><div class="mutbox" id="mutbox" hidden></div>
 <div class="pnav" hidden><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
 <div class="nav nav-bottom">
 <button class="big" id="prev" aria-label="الصفحة السابقة">‹ السابقة</button>
 <button class="where" id="where" aria-label="فهرس السور والأجزاء والصفحات">…</button>
+<button class="asq" id="asBot" aria-label="التمرير التلقائي" title="التمرير التلقائي"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 5 5-5M7 13l5 5 5-5"/></svg></button>
 <button class="big" id="next" aria-label="الصفحة التالية">التالية ›</button>
 </div>
 
@@ -1643,7 +1645,7 @@ const AS=(()=>{ let on=false, run=false, v=20, raf=0, last=0, acc=0, lock=null;
   function play(){ run=true; last=0; pos=0; ico(); wake(true); if(!raf) raf=requestAnimationFrame(step); }
   function pause(){ run=false; if(raf){ cancelAnimationFrame(raf); raf=0; } ico(); wake(false); }
   function openReel(){ if(reel) reel.remove(); reel=document.createElement('div'); reel.className='asreel'; reel.setAttribute('aria-label','التمرير التلقائي');
-    reel.innerHTML='<div class="asinfo"></div><div class="astrack"></div>'; document.body.appendChild(reel); info=reel.firstChild; trk=reel.lastChild; cur=page; y=0; where(); fill(); place();
+    reel.innerHTML='<div class="asinfo"><span class="asw"></span><button class="asq" aria-label="إيقاف التمرير التلقائي" aria-pressed="true"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 5l5 5 5-5M7 13l5 5 5-5\"/></svg></button></div><div class="astrack"></div>'; document.body.appendChild(reel); info=reel.firstChild.firstChild; reel.querySelector('.asinfo .asq').onclick=e=>{ e.stopPropagation(); close(); }; trk=reel.lastChild; cur=page; y=0; where(); fill(); place();
     // a finger on the strip stops it and moves it by hand; the button starts it again
     let py=null; reel.addEventListener('pointerdown',e=>{ py=e.clientY; try{ reel.setPointerCapture(e.pointerId); }catch(_){} });
     reel.addEventListener('pointermove',e=>{ if(py==null||run) return; const d=py-e.clientY; py=e.clientY; roll(d); });
@@ -1660,6 +1662,7 @@ const AS=(()=>{ let on=false, run=false, v=20, raf=0, last=0, acc=0, lock=null;
   document.addEventListener('pointerdown',hold,true);
   return {open,close,after,get on(){ return on; },get running(){ return on&&run; }}; })();
 $('asBtn').onclick=()=>AS.open();
+{ const tg=()=>{ if(AS.on) AS.close(); else AS.open(); }; $('asTop').onclick=tg; $('asBot').onclick=tg; }      // one tap starts or ends it, from beside the page line or under the page
 { const R0=render; render=function(){ const r=R0.apply(this,arguments); try{ AS.after(); }catch(e){} return r; }; }
 $('hintBtn').onclick=()=>Tas.hint();
 $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden; if(!hidden) Tas.finish(); $('hideBtn').setAttribute('aria-pressed',String(hidden)); $('hideBtn').innerHTML=hidden?ICO.eye+'<span>إظهار النص</span>':ICO.eyeoff+'<span>إخفاء النص</span>'; render(); };
