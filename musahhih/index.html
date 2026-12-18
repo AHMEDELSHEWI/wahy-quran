@@ -223,6 +223,14 @@ dialog{animation:none!important}
   dialog.idx{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;max-height:88vh}
   dialog.idx .body{max-height:calc(88vh - 120px)}
 }
+
+/* his ask Dec 18: surah/juz/hizb name first on the right, number at the far left */
+.ixr{grid-template-columns:auto 1fr 40px}
+.ixr .ixn{grid-column:3;grid-row:1;color:#7a8a80;font-size:16px}
+.ixr .ixt{grid-column:1;grid-row:1}
+.ixr .ixc{grid-column:2;grid-row:1;justify-self:end}
+.ixr:has(.ixq) .ixc{grid-column:1;justify-self:start}
+.ixr:has(.ixq) .ixt{grid-column:2}
 </style>
 </head>
 <body>
