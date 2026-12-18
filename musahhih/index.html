@@ -231,6 +231,8 @@ dialog{animation:none!important}
 .ixr .ixc{grid-column:2;grid-row:1;justify-self:end}
 .ixr:has(.ixq) .ixc{grid-column:1;justify-self:start}
 .ixr:has(.ixq) .ixt{grid-column:2}
+.ixr:not(:has(.ixq)) .ixn{display:none}
+.ixr:not(:has(.ixq)){grid-template-columns:auto 1fr}
 </style>
 </head>
 <body>
@@ -1468,7 +1470,7 @@ function idxTab(t){
   if(t==='s'){ const cs=ayahsOfPage(page)[0].s; h='<div class="ixl">'+D.names.map((n,i)=>{ const [a0,a1]=Himma.range('surah',i+1,i+1); return row(surahPage(i+1),i+1===cs,AR(i+1),esc(n),ayaCount(a1-a0+1)+'، صفحة '+AR(surahPage(i+1)),'<span class="ixq">'+esc(n)+'</span>',a0,a1); }).join('')+'</div>'; }
   else if(t==='j'||t==='h'){ const n=t==='j'?30:60, cj=juzOf(page); let rows='';
     for(let k=1;k<=n;k++){ const [a0,a1]=Himma.range(t==='j'?'juz':'hizb',k,k); if(a1<a0) continue; const A=ayat[a0], pg=pageOf(A), cur=t==='j'?k===cj:(pg<=page&&pageOf(ayat[a1])>=page);
-      rows+=row(pg,cur,AR(k),(t==='j'?'الجزء ':'الحزب ')+AR(k),esc(D.names[A.s-1])+' '+'، الآية '+AR(A.a)+'، صفحة '+AR(pg),'<span class="ixw">'+esc(first(A))+'</span>',a0,a1); }
+      rows+=row(pg,cur,AR(k),(t==='j'?'الجزء ':'الحزب ')+AR(k),'سورة '+esc(D.names[A.s-1])+'، الآية '+AR(A.a)+'، صفحة '+AR(pg),'<span class="ixw">'+esc(first(A))+'</span>',a0,a1); }
     h='<div class="ixl">'+(rows||'<p class="small">جارٍ التحميل… افتح الفهرس مرة أخرى.</p>')+'</div>'; }
   else h='<label for="pgR" class="small">اسحب لتختار الصفحة</label><input type="range" id="pgR" min="1" max="604" value="'+page+'" dir="rtl"><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><label for="pgN">صفحة</label><input type="number" id="pgN" min="1" max="604" value="'+page+'" inputmode="numeric"><button class="main" id="pgGo">اذهب</button></div><div class="small" id="pgInfo" style="margin-top:6px"></div>';
   $('idxBody').innerHTML=h;
