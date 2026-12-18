@@ -14,7 +14,7 @@
     const t0=performance.now();
     await new Promise(r=>{ im.onload=r; im.onerror=()=>{ log('p'+p+' load error'); r(); }; im.src=SC.src(p,q.get('w')||1200); });
     if(!im.naturalWidth) continue;
-    let res=null; try{ res=SC.analyze(im,LAY.pages[p-1],idx); }catch(e){ log('p'+p+' ERR '+e.message); continue; }
+    let res=null; try{ res=SC.analyze(im,LAY.pages[p-1],idx,p); }catch(e){ log('p'+p+' ERR '+e.message); continue; }
     const dt=Math.round(performance.now()-t0);
     if(!res){ log('p'+p+' no frame ('+dt+'ms)'); continue; }
     const c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; w.appendChild(c); const x=c.getContext('2d');
