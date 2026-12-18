@@ -395,7 +395,7 @@ function evidence(e){
 // a new version is fetched whenever the program is opened or brought back to the screen, and takes over at once: the page reloads
 // itself into it (never in the middle of listening; then when the program is next brought back to the screen, so a result just shown is not lost)
 if('serviceWorker' in navigator){ const had=!!navigator.serviceWorker.controller; let REG=null, NEWV=false;
-  const reload=()=>{ let busy=false; try{ busy=!!live; }catch(e){} if(busy){ NEWV=true; return; } NEWV=false; location.reload(); };
+  const reload=()=>{ let busy=!!window.OWNBUSY; try{ busy=busy||!!live; }catch(e){} if(busy){ NEWV=true; return; } NEWV=false; location.reload(); };
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ REG=r; try{ r.update(); }catch(e){} }).catch(()=>{});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had) reload(); });
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible') return; if(NEWV) reload(); else if(REG) try{ REG.update(); }catch(e){} }); }
@@ -424,7 +424,7 @@ const Own=(()=>{ const C='own-v1', KEY='mus.own', W=1500, PJ='https://cdn.jsdeli
       return {ok:(r.ros||[]).length===want?1:0,want,got:(r.ros||[]).length,fb:r.fallback?1:0}; }catch(e){ return {ok:0,want:1,fb:1}; } }
   async function run(file){ if(!LAY||!D){ say('انتظر حتى يكتمل تحميل نص المصحف، ثم أعد المحاولة.'); return; }
     if(!('caches' in window)){ say('هذا المتصفح لا يسمح بحفظ الصفحات على الجهاز.'); return; }
-    $('ownPick').disabled=true; say('يُفتح الملف من جهازك…');
+    $('ownPick').disabled=true; window.OWNBUSY=true; say('يُفتح الملف من جهازك…');
     try{ const pj=await pdfjs(); const tr=new pj.PDFDataRangeTransport(file.size,null);
       tr.requestDataRange=(b,e)=>{ file.slice(b,e).arrayBuffer().then(buf=>tr.onDataRange(b,new Uint8Array(buf))); };
       const doc=await pj.getDocument({range:tr,length:file.size,rangeChunkSize:1<<20,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise;
@@ -444,11 +444,11 @@ const Own=(()=>{ const C='own-v1', KEY='mus.own', W=1500, PJ='https://cdn.jsdeli
         const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.9)); c.width=c.height=0;
         await cache.put(url(p),new Response(b,{headers:{'Content-Type':'image/jpeg'}}));
         st.done=p; if(p%5===0||p===604){ st.miss=miss; save(); }
-        say('تُجهَّز صفحات نسختك على جهازك: '+AR(p)+' من ٦٠٤…'); }
+        say('تُجهَّز صفحات نسختك على جهازك: '+AR(p)+' من ٦٠٤… أبقِ البرنامج مفتوحًا حتى يكتمل التجهيز، وإن انقطع فاختر الملف نفسه مرة أخرى ليكمل من حيث وقف.'); }
       st.miss=miss; st.rep=miss.length?'قرأ البرنامج أرقام الآيات كاملة في '+AR(604-miss.length)+' صفحة، وفي '+AR(miss.length)+' صفحة يرسمها هو في مواضعها.':'قرأ البرنامج أرقام الآيات كاملة في كل الصفحات.';
       st.on=true; st.t=Date.now(); save(); doc.destroy(); SETDATA[PRINT]=null; bad.clear(); render0(); }
     catch(e){ console.warn(e); say('تعذّر فتح الملف ('+(e&&e.message||e)+'). إن توقّف التجهيز في منتصفه فاختر الملف نفسه مرة أخرى ليكمل من حيث وقف.'); }
-    finally{ $('ownPick').disabled=false; ui(); } }
+    finally{ $('ownPick').disabled=false; window.OWNBUSY=false; ui(); } }
   function render0(){ try{ if(view===PRINT){ const im=$('pimg'); if(im) im.dataset.src=''; loadSet(PRINT).then(()=>render()); } }catch(e){} }
   $('ownPick').onclick=()=>$('ownFile').click();
   $('ownFile').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) run(f); };
