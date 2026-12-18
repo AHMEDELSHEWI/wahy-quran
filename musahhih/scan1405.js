@@ -7,7 +7,7 @@
 // (item 20230112_20230112_0812, «مصحف المدينة الطبعة الخضراء»): its ayah numbers are coloured rosettes, not grey rings.
 (function(){
 function make(CFG){
-  const F=CFG.F, ITEM=CFG.item, OFF=CFG.off, COL=!!CFG.colour;
+  const LASTF=[null,null]; const F=CFG.F, ITEM=CFG.item, OFF=CFG.off, COL=!!CFG.colour;
   function id(p){ const n=String(p+OFF).padStart(4,'0'); return encodeURIComponent(ITEM+'/'+F+'_jp2.zip/'+F+'_jp2/'+F+'_'+n+'.jp2'); }
   function src(p,w){ w=w||CFG.w||1400; return 'https://iiif.archive.org/image/iiif/2/'+id(p)+'/full/'+(w==='full'?'full':w+',')+'/0/default.jpg'; } // the archive refuses sizes wider than the scan
 
@@ -204,8 +204,13 @@ function make(CFG){
     return out; }); }
 
   // rows in the format the page code reads: [y0,y1,[x0,x1, x0,x1, ...]] in the picture's own pixels
-  function analyze(img,lines,idx){
-    const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW), R=(COL?null:frameK(P))||frameC(P)||frame(P); if(!R) return null;
+  function analyze(img,lines,idx,pg){ const par=(pg||0)%2;
+    const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW); let R=(COL?null:frameK(P))||frameC(P)||frame(P), FB=false;
+    // a page whose border could not be read (faint print, a stain) still needs its fifteen lines, or nothing on it can be
+    // hidden or marked: it takes the frame of the last page read on this device, else the usual frame of this print
+    const fr=R?null:(LASTF[par]||(CFG.fb&&CFG.fb[par])); if(R){ const o=R.out||[R.x0,R.y0,R.x1,R.y1]; LASTF[par]=[R.x0/P.W,R.y0/P.H,R.x1/P.W,R.y1/P.H,o[0]/P.W,o[1]/P.H,o[2]/P.W,o[3]/P.H]; }
+    else if(fr){ FB=true; R={x0:fr[0]*P.W,y0:fr[1]*P.H,x1:fr[2]*P.W,y1:fr[3]*P.H,out:[fr[4]*P.W,fr[5]*P.H,fr[6]*P.W,fr[7]*P.H]}; }
+    if(!R) return null;
     const k=img.naturalWidth/AW, cn=shareLines(lines,idx), n=lines.length, B=bands(P,R,n===15?15:n);
     const ros=[], O=[]; // every ayah-number rosette really printed on the page, [y0,y1,x0,x1]
     cn.forEach((c,i)=>{ if(typeof c==='string') return; const [y0,y1]=B[i]; for(const [x0,x1] of rosettes(P,R,y0,y1,c.filter(t=>t.m).length)){ ros.push([Math.round(y0*k),Math.round(y1*k),Math.round(x0*k),Math.round(x1*k)]); O.push({y0,y1,x0,x1}); } });
@@ -213,7 +218,7 @@ function make(CFG){
     const rows=cn.map((c,i)=>{ const [y0,y1]=B[i]; if(typeof c==='string') return [Math.round(y0*k),Math.round(y1*k),[]];
       const xs=cutLine(P,R,y0,y1,c), bx=[]; for(const [x0,x1] of xs) bx.push(Math.round(x0*k),Math.round(x1*k)); return [Math.round(y0*k),Math.round(y1*k),bx]; });
     const o=R.out||[R.x0,R.y0,R.x1,R.y1];
-    return {rows,ros,paper:P.paper,frame:[R.x0*k,R.y0*k,R.x1*k,R.y1*k],outer:o.map(v=>v*k),W:img.naturalWidth,H:img.naturalHeight}; }
+    return {fallback:FB,rows,ros,paper:P.paper,frame:[R.x0*k,R.y0*k,R.x1*k,R.y1*k],outer:o.map(v=>v*k),W:img.naturalWidth,H:img.naturalHeight}; }
 
   // the page's own ayah-number ornament with its middle left empty, for the typeset page to write its numbers in
   function ornament(){ if(!TPL) return null; try{ const c=document.createElement('canvas'); c.width=TPL.S; c.height=TPL.S; const x=c.getContext('2d');
