@@ -140,6 +140,7 @@ const REC=[
   ['m:120:mahmoud-husary/r3','الحصري (رواية ورش)','warsh'],['m:270:mahmoud-husary/r5','الحصري (رواية قالون)','qalun'],['m:269:mahmoud-husary/r4','الحصري (رواية الدوري)','duri_abi_amr'],
   ['m:305:ali-hudhaifi/r3','الحذيفي (رواية شعبة)','shuba'],['m:65:abdulrasheed-sufi/r2','عبد الرشيد صوفي (رواية السوسي)','susi']];
 const p3=n=>String(n).padStart(3,'0');
+const TIMES=n=>n===1?'مرة واحدة':n===2?'مرتان':n<=10?AR(n)+' مرات':AR(n)+' مرة';
 const TIM=new Map();
 async function timing(id,s){ const k=id+':'+s; if(TIM.has(k)) return TIM.get(k); const r=await fetch('https://mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+id); if(!r.ok) throw new Error('t'); const j=await r.json(); TIM.set(k,j); return j; }
 let LP=null; // الحالة الجارية للاستماع
@@ -152,8 +153,8 @@ function openListen(from){ const c=C(); const a0=from||c.sel()||c.ayahsOfPage(c.
     +(recs.length?'':'<div class="small" style="color:var(--amber)">لا يوجد عندي قارئ برواية '+esc(c.riwName())+' له توقيت للآيات، فاخترت لك قراء رواية حفص.</div>')
     +'<div class="row"><label class="f">القارئ<select id="lsRec">'+list.map(r=>'<option value="'+r[0]+'"'+(r[0]===recSel?' selected':'')+'>'+esc(r[1])+'</option>').join('')+'</select></label></div>'
     +'<div class="row"><label class="f">إلى الآية<select id="lsTo">'+sAy.filter(x=>x.a>=a0.a).map(x=>'<option value="'+x.a+'"'+(x===pgEnd?' selected':'')+'>'+AR(x.a)+(x===pgEnd?' (آخر الصفحة)':'')+'</option>').join('')+'</select></label>'
-    +'<label class="f">تكرار كل آية<select id="lsRep">'+[1,2,3,5,7,10,20].map(n=>'<option value="'+n+'"'+(n===(st.rep||1)?' selected':'')+'>'+(n===1?'مرة واحدة':AR(n)+' مرات')+'</option>').join('')+'</select></label></div>'
-    +'<div class="row"><label class="f">تكرار المقطع كله<select id="lsAll">'+[1,2,3,5,10].map(n=>'<option value="'+n+'"'+(n===(st.all||1)?' selected':'')+'>'+(n===1?'مرة واحدة':AR(n)+' مرات')+'</option>').join('')+'</select></label>'
+    +'<label class="f">تكرار كل آية<select id="lsRep">'+[1,2,3,5,7,10,20].map(n=>'<option value="'+n+'"'+(n===(st.rep||1)?' selected':'')+'>'+(TIMES(n))+'</option>').join('')+'</select></label></div>'
+    +'<div class="row"><label class="f">تكرار المقطع كله<select id="lsAll">'+[1,2,3,5,10].map(n=>'<option value="'+n+'"'+(n===(st.all||1)?' selected':'')+'>'+(TIMES(n))+'</option>').join('')+'</select></label>'
     +'<label class="f">السرعة<select id="lsSp">'+[0.75,0.9,1,1.15,1.25,1.5].map(n=>'<option value="'+n+'"'+(n===(st.sp||1)?' selected':'')+'>'+AR(String(n).replace('.','٫'))+'×</option>').join('')+'</select></label></div>'
     +'<div class="row"><label class="f">بعد كل آية<select id="lsGap"><option value="0">لا مهلة</option><option value="1"'+(st.gap===1?' selected':'')+'>مهلة بقدر الآية لأردّدها</option></select></label></div>'
     +'<div class="row"><button class="pri" id="lsGo">▶ ابدأ الاستماع</button></div><div class="small">تُعلَّم الآية التي يقرؤها الشيخ في المصحف، وتُقلب الصفحات وحدها.</div>';
@@ -188,7 +189,11 @@ function startListen(list,o){ stopListen(); if(!list.length) return; const c=C()
   function step(){ if(me.stop) return; const a=list[i];
     if(isE&&a.a===1&&a.s!==1&&a.s!==9&&k===0&&!me.basm){ me.basm=true; lsBar('البسملة'); au.src='https://everyayah.com/data/'+parts[1]+'/001001.mp3'; au.onloadedmetadata=null; au.ontimeupdate=null; au.onended=()=>{ au.onended=null; step(); }; au.playbackRate=o.sp; au.play().catch(()=>{}); return; }
     playOne(a,()=>{ k++; if(k<o.rep) return step(); k=0; me.basm=false; i++; if(i<list.length) return step(); i=0; pass++; if(pass<o.all) return step(); stopListen(); }); }
-  step(); }
+  // الهاتف لا يسمح بتشغيل الصوت إلا بلمسة: نفتح الصوت صامتًا في لحظة الضغط على «ابدأ»، ثم نبدأ
+  const a0=list[0], first=isE?'https://everyayah.com/data/'+parts[1]+'/'+(a0.a===1&&a0.s!==1&&a0.s!==9?'001001':p3(a0.s)+p3(a0.a))+'.mp3':'https://cdn.mp3quran.net/audio/'+parts[2]+'/'+p3(a0.s)+'.mp3';
+  au.onerror=()=>{ if(!me.stop) lsBar('تعذّر تحميل صوت الشيخ. تأكد من الاتصال بالإنترنت.'); };
+  au.src=first; au.muted=true; let un; try{ un=au.play(); }catch(e){ un=null; }
+  Promise.resolve(un).then(()=>{ au.pause(); },()=>{}).finally(()=>{ au.muted=false; step(); }); }
 
 // ---------- ٤) اختبار الحفظ: مواضع عشوائية من محفوظك، تبدأ منها والنص مخفي ----------
 let TS=null;
