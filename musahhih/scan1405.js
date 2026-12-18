@@ -110,14 +110,13 @@ function make(CFG){
       for(let i=0;i<n;i++){ const y=Math.round(o+(i+0.5)*pitch)-ya; inside+=prof[y]; } // the middle of each line is where its letters are
       const v=sc-inside*0.5; if(!best||v<best.v) best={v,o,pitch}; } }
     if(!best) return R; const y0=best.o, y1=best.o+best.pitch*n;
-    // the ends of the lines: the text is set full width, so most lines reach both sides; long upright strokes of the border are left out
-    const xA=Math.max(0,Math.round(R.x0-W*0.06)), xB=Math.min(W-1,Math.round(R.x1+W*0.06)), cnt=new Int32Array(W);
-    for(let y=Math.round(y0);y<Math.round(y1);y++) for(let x=xA;x<=xB;x++) cnt[x]+=ink[y*W+x];
-    const rule=x=>cnt[x]>(y1-y0)*0.45, Ls=[], Rs=[];
-    for(let i=0;i<n;i++){ const a=Math.round(y0+(i+0.2)*best.pitch), b=Math.round(y0+(i+0.85)*best.pitch); let l=-1,r=-1;
-      for(let x=xA;x<=xB&&l<0;x++){ if(rule(x)) continue; for(let y=a;y<b;y++) if(ink[y*W+x]){ l=x; break; } }
-      for(let x=xB;x>=xA&&r<0;x--){ if(rule(x)) continue; for(let y=a;y<b;y++) if(ink[y*W+x]){ r=x; break; } }
-      if(l>=0&&r>l&&r-l>(R.x1-R.x0)*0.7){ Ls.push(l); Rs.push(r); } }
+    // the ends of the lines: the text is set full width, so most lines reach both sides. Each line is followed outwards from its
+    // middle until a gap wider than any space between words: that gap is the white strip before the border
+    const cx=Math.round((R.x0+R.x1)/2), xA=Math.max(0,Math.round(R.x0-W*0.035)), xB=Math.min(W-1,Math.round(R.x1+W*0.035)), gap=Math.round(W*0.02), Ls=[], Rs=[];
+    for(let i=0;i<n;i++){ const a=Math.round(y0+(i+0.15)*best.pitch), b=Math.round(y0+(i+0.9)*best.pitch), has=x=>{ for(let y=a;y<b;y++) if(ink[y*W+x]) return true; return false; };
+      let l=cx, e=0; for(let x=cx;x>=xA;x--){ if(has(x)){ l=x; e=0; } else if(++e>gap) break; }
+      let r=cx; e=0; for(let x=cx;x<=xB;x++){ if(has(x)){ r=x; e=0; } else if(++e>gap) break; }
+      if(r-l>(R.x1-R.x0)*0.7){ Ls.push(l); Rs.push(r); } }
     let x0=R.x0, x1=R.x1; if(Ls.length>=4){ Ls.sort((p,q)=>p-q); Rs.sort((p,q)=>q-p); const q=Math.floor(Ls.length*0.25), pad=Math.round(W*0.008); x0=Ls[q]-pad; x1=Rs[q]+pad; }
     const dx0=x0-R.x0, dx1=x1-R.x1, dy=y0-R.y0, o=R.out;
     return {x0,x1,y0,y1,out:o?[o[0]+dx0,o[1]+dy,o[2]+dx1,o[3]+dy+(y1-y0-h)]:null}; }
