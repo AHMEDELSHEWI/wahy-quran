@@ -102,12 +102,12 @@ function make(CFG){
 
   // a frame taken from another page (this page's border was not read) is moved onto this page's own text: each scan sits a little
   // differently on its sheet, and a frame off by a third of a line uncovered half a line and cut the ends of the lines (Dec 18)
-  function fitText(P,R,n){ const {W,H,ink}=P, h=R.y1-R.y0, p0=h/n, mx=Math.round(W*0.05);
+  function fitText(P,R,n,lines){ const {W,H,ink}=P, h=R.y1-R.y0, p0=h/n, mx=Math.round(W*0.05);
     const ya=Math.max(0,Math.round(R.y0-p0*0.8)), yb=Math.min(H-1,Math.round(R.y1+p0*0.8)), xa=Math.round(R.x0+mx), xb=Math.round(R.x1-mx), prof=new Float32Array(yb-ya+1);
     for(let y=ya;y<=yb;y++){ let s=0; for(let x=xa;x<=xb;x++) s+=ink[y*W+x]; prof[y-ya]=s; }
-    let best=null; for(let pf=0.96;pf<=1.0401;pf+=0.004){ const pitch=p0*pf; for(let o=Math.round(R.y0-p0*0.7);o<=Math.round(R.y0+p0*0.7);o++){
+    let best=null; for(let pf=0.98;pf<=1.0201;pf+=0.004){ const pitch=p0*pf; for(let o=Math.round(R.y0-p0*0.55);o<=Math.round(R.y0+p0*0.55);o++){
       if(o<ya||o+pitch*n>yb) continue; let sc=0, inside=0; for(let i=0;i<=n;i++){ const y=Math.round(o+i*pitch)-ya; sc+=prof[Math.max(0,y-1)]+prof[y]+prof[Math.min(prof.length-1,y+1)]; }
-      for(let i=0;i<n;i++){ const y=Math.round(o+(i+0.5)*pitch)-ya; inside+=prof[y]; } // the middle of each line is where its letters are
+      for(let i=0;i<n;i++){ if(lines&&typeof (lines[i]||[])[0]==='string') continue; const y=Math.round(o+(i+0.5)*pitch)-ya; inside+=prof[y]; } // the middle of each text line is where its letters are (a surah title has little ink)
       const v=sc-inside*0.5; if(!best||v<best.v) best={v,o,pitch}; } }
     if(!best) return R; const y0=best.o, y1=best.o+best.pitch*n;
     // the ends of the lines: the text is set full width, so most lines reach both sides. Each line is followed outwards from its
@@ -117,7 +117,7 @@ function make(CFG){
       let l=cx, e=0; for(let x=cx;x>=xA;x--){ if(has(x)){ l=x; e=0; } else if(++e>gap) break; }
       let r=cx; e=0; for(let x=cx;x<=xB;x++){ if(has(x)){ r=x; e=0; } else if(++e>gap) break; }
       if(r-l>(R.x1-R.x0)*0.7){ Ls.push(l); Rs.push(r); } }
-    let x0=R.x0, x1=R.x1; if(Ls.length>=4){ Ls.sort((p,q)=>p-q); Rs.sort((p,q)=>q-p); const q=Math.floor(Ls.length*0.25), pad=Math.round(W*0.008); x0=Ls[q]-pad; x1=Rs[q]+pad; }
+    let x0=R.x0, x1=R.x1; if(Ls.length>=4){ Ls.sort((p,q)=>p-q); Rs.sort((p,q)=>q-p); const q=Math.floor(Ls.length*0.25), pad=Math.round(W*0.026); x0=Ls[q]-pad; x1=Rs[q]+pad; }
     const dx0=x0-R.x0, dx1=x1-R.x1, dy=y0-R.y0, o=R.out;
     return {x0,x1,y0,y1,out:o?[o[0]+dx0,o[1]+dy,o[2]+dx1,o[3]+dy+(y1-y0-h)]:null}; }
 
@@ -239,7 +239,7 @@ function make(CFG){
     // hidden or marked: it takes the frame of the last page read on this device, else the usual frame of this print
     if(window.FORCEFB) R=null; // developer check (hide-probe ?fbtest=1): how well a page whose border is not read is placed
     const fr=R?null:(LASTF[par]||(CFG.fb&&CFG.fb[par])); if(R&&!window.FORCEFB){ const o=R.out||[R.x0,R.y0,R.x1,R.y1]; LASTF[par]=[R.x0/P.W,R.y0/P.H,R.x1/P.W,R.y1/P.H,o[0]/P.W,o[1]/P.H,o[2]/P.W,o[3]/P.H]; }
-    else if(fr){ FB=true; R={x0:fr[0]*P.W,y0:fr[1]*P.H,x1:fr[2]*P.W,y1:fr[3]*P.H,out:[fr[4]*P.W,fr[5]*P.H,fr[6]*P.W,fr[7]*P.H]}; R=fitText(P,R,lines.length===15?15:lines.length); }
+    else if(fr){ FB=true; R={x0:fr[0]*P.W,y0:fr[1]*P.H,x1:fr[2]*P.W,y1:fr[3]*P.H,out:[fr[4]*P.W,fr[5]*P.H,fr[6]*P.W,fr[7]*P.H]}; if(lines.length===15) R=fitText(P,R,15,lines); }
     if(!R) return null;
     const k=img.naturalWidth/AW, cn=shareLines(lines,idx), n=lines.length, B=bands(P,R,n===15?15:n);
     const ros=[], O=[]; // every ayah-number rosette really printed on the page, [y0,y1,x0,x1]
