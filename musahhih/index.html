@@ -858,7 +858,11 @@ function hideHTML(it,W,H,cache){ // hidden text, Tarteel-like: plain page, faint
     for(const b of ((!IMGSET[view].scan&&BAN&&BAN[view]&&BAN[view][page])||[])){ if(Math.abs(b[0]-r.y1)<=3) y1=Math.max(y1,b[2]+0.6); if(Math.abs(b[1]-r.y0)<=3) y0=Math.min(y0,b[3]+0.4); }
     const holes=[];
     for(const o of r.items){ if(o.x0==null){ if(o.k.startsWith('B:')&&BSTATE[o.k.slice(2)]) holes.push([L,R]); continue; }
-      const a=idx[o.k]; if(o.w<0) continue; const m=cache[o.k]||(cache[o.k]=marksFor(a)); if(m[o.w]) holes.push([Math.min(o.x0,o.x1),Math.max(o.x0,o.x1)]); }
+      const a=idx[o.k]; if(o.w<0) continue; const m=cache[o.k]||(cache[o.k]=marksFor(a)); if(!m[o.w]) continue;
+      let ha=Math.min(o.x0,o.x1), hb=Math.max(o.x0,o.x1);
+      // the first and last word of a line are opened to the frame, so a long stroke or a final letter beyond the word's box is not cut off
+      if(SC){ const xs2=r.items.filter(t=>t.x0!=null); if(ha<=Math.min(...xs2.map(t=>Math.min(t.x0,t.x1)))) ha=L; if(hb>=Math.max(...xs2.map(t=>Math.max(t.x0,t.x1)))) hb=R; }
+      holes.push([ha,hb]); }
     if(SC) for(const q of RO) if(!q[4]&&q[0]<r.y1&&q[1]>r.y0){ // only the ayah numbers really printed there show through, and only the ring itself
       holes.push([q[2],q[3]]); const c=(q[0]+q[1])/2+(q[1]-q[0])*0.03, hh=(q[3]-q[2])/2+1;
       if(c-hh>y0) h+=box('mh',q[2],q[3],y0,c-hh); if(c+hh<y1) h+=box('mh',q[2],q[3],c+hh,y1); }
@@ -870,6 +874,10 @@ function hideHTML(it,W,H,cache){ // hidden text, Tarteel-like: plain page, faint
       for(const [a,b] of gaps){ if(a>gx) h+=box('mg',gx,a,gy,gy+1.2); gx=Math.max(gx,b); }
       if(gx<R-6) h+=box('mg',gx,R-6,gy,gy+1.2); }
   }
+  // an ayah number that the reading of the page did not find is still shown, drawn, at the place of its box
+  if(SC) for(const o of it){ if(o.x0==null||o.w>=0) continue; const cx=(o.x0+o.x1)/2, cy=(o.y0+o.y1)/2;
+    if(RO.some(q=>q[4]?(cx>=q[4][0]&&cx<=q[4][2]&&cy>=q[4][1]&&cy<=q[4][3]):(cx>=q[2]&&cx<=q[3]&&cy>=q[0]&&cy<=q[1]))) continue;
+    const a=idx[o.k]; if(!a) continue; h+=box('mb',cx-d/2,cx+d/2,cy-dh*0.56,cy+dh*0.44,MARK_SVG(AR(a.a))); }
   if(SC) for(const q of RO) if(q[4]){ const [x0,y0,x1,y1,u]=q[4]; h+='<i class="mo" style="left:'+pct(x0,W)+';top:'+pct(y0,H)+';width:'+pct(x1-x0,W)+';height:'+pct(y1-y0,H)+';background-image:url('+u+')"></i>'; } // every ayah number alike and complete, over the hidden text
   if(!SC) for(const m of mk){ const a=idx[m[0]+':'+m[1]]; if(!a) continue; h+=box('mb',m[2]-d/2,m[2]+d/2,m[3]-dh*0.56,m[3]+dh*0.44,MARK_SVG(AR(m[1]))); }
   return h; }
