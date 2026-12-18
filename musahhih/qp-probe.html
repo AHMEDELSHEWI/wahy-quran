@@ -8,6 +8,8 @@ const o=document.getElementById('o'), log=m=>o.textContent+=m+'\n', q=new URLSea
     try{ txt=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }catch(e){ txt=new TextDecoder().decode(buf); log('not gzip: '+e); }
     log('text chars '+txt.length); const j=JSON.parse(txt); window.J=j;
     const show=(x,d)=>JSON.stringify(x,null,0).slice(0,d||1500);
+    if(j.license) log('LICENSE: '+show(j.license,3000)); if(j.schema) log('SCHEMA: '+show(j.schema,800));
+    if(Array.isArray(j.data)){ const B={}; let w=0; for(const e of j.data) for(const m of (e.meanings||[])){ const n=m.book_info.id+' '+m.book_info.name+' — '+m.book_info.author; B[n]=(B[n]||0)+m.words.length; w+=m.words.length; } log('BOOKS: '+JSON.stringify(B)+' words '+w); }
     log('top type '+(Array.isArray(j)?'array '+j.length:'object keys '+Object.keys(j).slice(0,30).join(',')));
     const top=Array.isArray(j)?j:(j.data||j.ayat||j.items||j);
     if(Array.isArray(top)){ log('first: '+show(top[0])); log('second: '+show(top[1])); log('n='+top.length); }
