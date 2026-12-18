@@ -278,7 +278,7 @@ body{padding-bottom:92px}
 <script src="scan1405.js?v=32"></script>
 <script src="mushafs.js?v=5"></script>
 <script src="mutashabih.js?v=1"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
-<script src="wordrules.js?v=3"></script><script src="tafsir.js?v=3"></script><script src="ada.js?v=4"></script><script src="durus.js?v=6"></script><script src="himma.js?v=6"></script>
+<script src="wordrules.js?v=3"></script><script src="tafsir.js?v=4"></script><script src="ada.js?v=4"></script><script src="durus.js?v=6"></script><script src="himma.js?v=6"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -663,9 +663,7 @@ function openWord(k,wi){
   if(window.Durus&&Durus.ready()) h+=Durus.wordHTML(a,pageOf(a),wi>=0?words[wi]:''); const R=Mutashabih.find(ai,wi,6);
   if(wi>=0&&window.Gharib) h+='<div id="wgh"></div>';
   if(window.Dawabit&&Dawabit.ready()) h+=Dawabit.ayahHTML(a.s,a.a);
-  h+='<h3>المتشابهات</h3>';
-  if(!R.length) h+='<div class="small">لا توجد آية أخرى تشترك معها في ثلاث كلمات متتالية أو أكثر'+(wi>=0?' حول هذه الكلمة':'')+'.</div>';
-  else {
+  if(R.length){ h+='<h3>المتشابهات</h3>';
     const r0=R[0], n=R.length;
     h+='<div class="small">هذه الآية تشترك في كلمات متتالية مع '+AR(n)+(n>=6?' مواضع أو أكثر':n===1?' موضع آخر':' مواضع')+'. الأخضر مشترك، والأحمر أول فرق قبله وبعده.</div>';
     const MX=8, hA0=mutSeq(a,r0.here[1],1,MX), hB0=mutSeq(a,r0.here[0],-1,MX);
@@ -676,26 +674,28 @@ function openWord(k,wi){
     const hereCls=K=>j=>K.includes(j)?'df':(j<Math.max(...K)?'sh':'');
     const sA=mutSide(hA0,Math.max(...KA),hereCls(KA)), sB=mutSide(hB0,Math.max(...KB),hereCls(KB));
     h+='<div><b>هنا: '+placeName(a)+'</b></div>'+mutLine(a,r0.here,[],wi,{own:Object.assign({},sB.own,sA.own),pre:sB.ctx,post:sA.ctx});
-    const tips=[], dw=it=>'«'+mutWords(it.a)[it.i]+'»'+(it.x?' (أول الآية التالية)':''), bw2=it=>'«'+mutWords(it.a)[it.i]+'»'+(it.x?' (آخر الآية السابقة)':'');
+    const TG=new Map(), tipAdd=(k,w,b)=>{ if(!TG.has(k)) TG.set(k,new Map()); const g=TG.get(k); if(!g.has(w)) g.set(w,[]); g.get(w).push(placeName(b)); };
+    const dw=it=>'«'+mutWords(it.a)[it.i]+'»'+(it.x?' (أول الآية التالية)':''), bw2=it=>'«'+mutWords(it.a)[it.i]+'»'+(it.x?' (آخر الآية السابقة)':'');
     for(const p of parts){ const {r,b}=p;
       h+='<div><b>'+placeName(b)+'</b> <span class="small">صفحة '+AR(pageOf(b))+'</span><button class="go" data-go="'+pageOf(b)+'">اذهب إليها</button></div>';
       const tA=mutSide(p.tA,p.ka), tB=mutSide(p.tB,p.kb);
       h+=mutLine(b,r.there,[],-1,{own:Object.assign({},tB.own,tA.own),pre:tB.ctx,post:tA.ctx});
       const last=p.ka>0?p.tA[p.ka-1]:null, tail=(last?[...mutWords(a).slice(r.here[0],r.here[1]).slice(-1),mutWords(last.a)[last.i]]:mutWords(a).slice(r.here[0],r.here[1]).slice(-2)).join(' ');
       const mine=p.hA[p.ka]?dw(p.hA[p.ka]):'نهاية السورة', theirs=p.tA[p.ka]?dw(p.tA[p.ka]):'نهاية السورة';
-      if(mine!==theirs&&tips.length<5) tips.push('بعد «'+tail+'»: هنا '+mine+'، وفي '+placeName(b)+' '+theirs+'.');
+      if(mine!==theirs) tipAdd('بعد «'+tail+'»: هنا '+mine,theirs,b);
       const mb=p.hB[p.kb]?bw2(p.hB[p.kb]):'أول السورة', tb=p.tB[p.kb]?bw2(p.tB[p.kb]):'أول السورة', head=mutWords(a).slice(r.here[0],r.here[1]).slice(0,2).join(' ');
-      if(mb!==tb&&tips.length<5) tips.push('قبل «'+head+'»: هنا '+mb+'، وفي '+placeName(b)+' '+tb+'.');
+      if(mb!==tb) tipAdd('قبل «'+head+'»: هنا '+mb,tb,b);
     }
+    const tips=[...TG].slice(0,5).map(([k,g])=>k+'، '+[...g].map(([w,P])=>'وفي '+P.join(' و')+' '+w).join('، ')+'.');
     if(tips.length) h+='<h3>للحفظ: انتبه للفرق</h3>'+tips.map(t=>'<div class="tip">'+esc(t)+'</div>').join('');
   }
   if(wi>=0&&window.WordRules){ const RS=WordRules.forWord(a,wi,D.rules,V,RULE_VNOW,Engine.chunk);
-    if(RS.length){ h+='<h3>أحكام هذه الكلمة وأبياتها</h3>'+RS.map(x=>'<div class="err ri"'+' style="border-color:#1d6b3a"><div><span class="t">'+esc(x.name)+'</span></div>'+(x.verse?'<div class="bayt">'+esc(x.verse[0])+'<div class="small">'+esc(x.verse[1])+'</div></div>':'')+(x.bab?'<div class="small"><button class="play" data-yt="'+x.bab[0]+'" data-len="40">▶ '+esc(x.bab[1])+'</button> أول الباب من الشاطبية بصوت أحمد الشافعي، وليس بيت هذه الكلمة بعينها</div>':'')+'</div>').join(''); } }
+    if(RS.length){ h+='<h3>أحكام هذه الكلمة وأبياتها</h3>'+RS.map(x=>'<div class="err ri"'+' style="border-color:#1d6b3a"><div><span class="t">'+esc(x.name)+'</span></div>'+(x.verse?'<div class="bayt">'+esc(x.verse[0])+'<div class="small">'+esc(x.verse[1])+'</div></div>':'')+(x.bab?'<div class="small"><button class="play" data-yt="'+x.bab[0]+'" data-len="40">▶ '+esc(x.bab[1])+'</button> أول الباب، بصوت أحمد الشافعي</div>':'')+'</div>').join(''); } }
   h+=QH;
   if(window.Tafsir) h+=Tafsir.html();
-  h+='<div class="small" style="margin-top:12px">المتشابهات الآلية مستخرجة بمقارنة نص المصحف، ولم يراجعها شيخ. أما «ضوابط هذا المتشابه» فمن كتاب السخاوي.</div>';
+  if(R.length) h+='<div class="small" style="margin-top:12px">المتشابهات الآلية مستخرجة بمقارنة نص المصحف، ولم يراجعها شيخ.</div>';
   $('wdBody').innerHTML='<div id="ytBox"></div>'+wnavHTML(a,wi)+(window.Tafsir?'<button class="tfjump">'+ICO.book+' تفسير الآية</button>':'')+h; if(window.Tafsir) Tafsir.mount(a.s,a.a); if(wi>=0&&$('wgh')) gharibFill($('wgh'),a,mutWords(a)[wi],true); try{ $('wd').showModal(); }catch(e){ $('wd').setAttribute('open',''); }
-  const vis=sel=>[...$('wdBody').querySelectorAll(sel)].find(x=>!x.closest('details')); const first=vis('.qi.qx[data-yt]'); if(first) playBayt(first.dataset.yt,first.dataset.len,first.dataset.b,first.dataset.w); else if(QIR&&QIR.v<3) $('ytBox').innerHTML='<div class="qbar no"><span>لتسمع بيت الشاطبية بصوت أحمد الشافعي اختر ملف القراءات الجديد qiraat.json.</span>'+QPICK+'</div>';
+  const vis=sel=>[...$('wdBody').querySelectorAll(sel)].find(x=>!x.closest('details')); const first=vis('.qi.qx[data-yt]'); if(first) playBayt(first.dataset.yt,first.dataset.len,first.dataset.b,first.dataset.w); else if(QIR&&QIR.v<3) $('ytBox').innerHTML='<div class="qbar no"><span>لتسمع بيت الشاطبية بصوت أحمد الشافعي اختر ملف القراءات الجديد.</span>'+QPICK+'</div>';
 }
 let QIR=null;
 const RN={nafi:'نافع',qalun:'قالون',warsh:'ورش',ibn_kathir:'ابن كثير',bazzi:'البزي',qunbul:'قنبل',abu_amr:'أبو عمرو',duri_abi_amr:'الدوري عن أبي عمرو',susi:'السوسي',ibn_amir:'ابن عامر',hisham:'هشام',ibn_dhakwan:'ابن ذكوان',asim:'عاصم',shuba:'شعبة',hafs:'حفص',hamza:'حمزة',khalaf_an_hamza:'خلف عن حمزة',khallad:'خلاد',kisai:'الكسائي',abu_al_harith:'أبو الحارث',duri_kisai:'الدوري عن الكسائي',abu_jafar:'أبو جعفر',ibn_wardan:'ابن وردان',ibn_jammaz:'ابن جماز',yaqub:'يعقوب',ruways:'رويس',rawh:'روح',khalaf_al_ashir:'خلف العاشر',ibn_muhaysin:'ابن محيصن',ibn_muhaysin_bazzi:'البزي عن ابن محيصن',ibn_shanbudh:'ابن شنبوذ عن ابن محيصن',yazidi:'اليزيدي',sulayman_ibn_hakam:'سليمان بن الحكم عن اليزيدي',ahmad_ibn_farah:'أحمد بن فرح عن اليزيدي',hasan:'الحسن البصري',shuja:'شجاع عن الحسن',duri_hasan:'الدوري عن الحسن',amash:'الأعمش',mutawwii:'المطوعي عن الأعمش',shanbudhi:'الشنبوذي عن الأعمش'};
@@ -724,7 +724,7 @@ function qirHTML(a,wi){
     let h='<h3>القراءات العشر'+(A.length?' في هذه الكلمة':' في هذه الآية')+'</h3>';
     if(!F.length) h+='<div class="small">لا خلاف بين الرواة العشرين وحفص في هذه الآية من طريقي الشاطبية والدرة.</div>';
     else { h+=(A.length?A:B).map(row).join(''); if(A.length&&B.length) h+='<details><summary>بقية مواضع الخلاف في الآية ('+AR(B.length)+')</summary>'+B.map(row).join('')+'</details>'; }
-    return h+'<div class="small">مواضع الخلاف ومن يخالف فيها حفصًا. ووجه كل راوٍ وأبياته في ملف القراءات qiraat.json:</div>'+QPICK; }
+    return h+'<div class="small">لعرض وجه كل راوٍ وبيته من الشاطبية:</div>'+QPICK; }
   const ALL=QIR.ayat[a.s+':'+a.a]||[], L=ALL.filter(e=>e.s!=='k'), K=ALL.filter(e=>e.s==='k');
   const tw=wi>=0?Mutashabih.strip(a.u.split(' ')[wi]):'', near=e=>tw&&String(e.w||'').split(/[،,\/]|\.\.+|…/).some(part=>{ const x=Mutashabih.strip(part.trim()); return x&&x.split(' ').some(y=>y&&(y.includes(tw)||tw.includes(y))); });
   const item=e=>{ const vt=e.vt&&e.vt.find(t=>t!=null), yt=vt!=null?vt:e.bt; const vi=e.vt?e.vt.findIndex(t=>t!=null):-1; return '<div class="err qi'+(vt!=null?' qx':'')+'"'+(vt!=null?' data-yt="'+vt+'" data-b="'+esc(e.v[vi])+'" data-w="'+esc(e.w||'')+'"':'')+' style="border-color:'+(e.s==='k'?'#8a4fd8':'#3a6fd8')+'"><div><span class="t">'+esc(e.w||'')+'</span>'+(e.k==='shadh_box'?'<span class="tag">من مربع «القراءات الشاذة»</span>':'')+(e.u?'<span class="tag y">يراجعه شيخ</span>':'')+'</div>'+e.rd.map(r=>'<div><b>'+esc((r.r||[]).map(x=>RN[x]||x).join('، '))+'</b>'+(r.x?' (بخُلف)':'')+': '+esc(r.h||'')+'</div>').join('')+(e.b?'<div>الباقون: '+esc(e.b)+'</div>':'')+(e.v&&e.v.length?'<div class="bayt"><div class="small" style="color:var(--green)">الدليل من الشاطبية:</div>'+e.v.map((b,i)=>{ const t=e.vt&&e.vt[i]; return (t!=null?'<button class="play" data-yt="'+t+'" data-b="'+esc(b)+'" data-w="'+esc(e.w||'')+'">▶ استمع</button> ':'')+WordRules.mark(b,e.w||'',esc)+(t!=null?'<div class="small">من «'+esc(WordRules.where(t))+'» في تسجيل أحمد الشافعي.</div>':''); }).join('<br>')+'<div class="small" style="margin-top:4px">في هذا البيت: «'+esc(e.w||'')+'»: '+e.rd.map(r=>esc((r.r||[]).map(x=>RN[x]||x).join('، '))+' '+esc(r.h||'')).join('؛ ')+(e.b?'؛ والباقون '+esc(e.b):'')+'.</div>'+(e.vt&&e.vt.every(t=>t==null)?'<div class="small">لم أجد هذا البيت في تسجيل أحمد الشافعي بعد.</div>':'')+'</div>':'')+(vt==null&&e.bt!=null?'<div class="small"><button class="play" data-yt="'+e.bt+'" data-len="40">▶ '+esc(e.bn||'الباب')+'</button> لم أحدّد البيت نفسه بعد؛ هذا الزر يشغّل أول الباب فقط، وليس دليل هذه الكلمة بعينها.</div>':'')+'</div>'; };

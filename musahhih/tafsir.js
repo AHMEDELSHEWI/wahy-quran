@@ -37,14 +37,19 @@
   }
   async function get(slug,s,a){
     const k=slug+'/'+s+'/'+a; if(cache.has(k)) return cache.get(k);
-    const p=fetch(BASE+k+'.json').then(r=>{ if(r.status===404) return null; if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+    const ac=typeof AbortController!=='undefined'?new AbortController():null, tm=ac&&setTimeout(()=>ac.abort(),15000);
+    const p=fetch(BASE+k+'.json',ac?{signal:ac.signal}:undefined).finally(()=>tm&&clearTimeout(tm)).then(r=>{ if(r.status===404) return null; if(!r.ok) throw new Error('http '+r.status); return r.json(); })
       .then(j=>j&&clean(j.text)?clean(j.text):null);
     cache.set(k,p); p.catch(()=>cache.delete(k)); return p;
   }
   // Some books explain several ayat together and leave the others empty:
   // then look back up to 8 ayat in the same surah.
   async function find(slug,s,a){
-    for(let b=a;b>=Math.max(1,a-8);b--){ const t=await get(slug,s,b); if(t) return {t,from:b}; }
+    // the ayah itself first; the ones before it are asked together, not one after another
+    const t0=await get(slug,s,a); if(t0) return {t:t0,from:a};
+    const B=[]; for(let b=a-1;b>=Math.max(1,a-8);b--) B.push(b);
+    const R=await Promise.allSettled(B.map(b=>get(slug,s,b)));
+    for(let i=0;i<B.length;i++){ if(R[i].status==='fulfilled'&&R[i].value) return {t:R[i].value,from:B[i]}; if(R[i].status==='rejected') throw R[i].reason; }
     return null;
   }
 
@@ -68,7 +73,7 @@
     catch(e){ if(my!==seq) return; box.setAttribute('dir','rtl'); box.innerHTML='<div class="small">لم أستطع فتح التفسير الآن. يحتاج التفسير إلى اتصال بالإنترنت، فحاول مرة أخرى بعد قليل.</div>'; return; }
     if(my!==seq) return;
     if(!r){ box.setAttribute('dir','rtl'); box.innerHTML='<div class="small">لا يوجد في '+esc(t[1])+' كلام عن هذه الآية. اختر تفسيرًا آخر.</div>'; return; }
-    const note=r.from!==a?'<div class="small" dir="rtl">هذا الكتاب شرح هذه الآية مع الآية '+r.from+' قبلها، وهذا كلامه هناك.</div>':'';
+    const note=r.from!==a?'<div class="small" dir="rtl">هذا الكتاب شرح هذه الآية مع الآية '+String(r.from).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+' قبلها، وهذا كلامه هناك.</div>':'';
     const paras=r.t.split(/\n+/).map(p=>'<p>'+esc(p)+'</p>').join('');
     const long=r.t.length>1400;
     box.innerHTML='<div class="tfh"><b>'+esc(t[1])+'</b></div>'+note
