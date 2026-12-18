@@ -6,7 +6,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   function load() {
-    if (!P) P = fetch('data/dawabit.json?v=1').then(r => r.json()).then(j => { J = j; BY = new Map();
+    if (!P) P = fetch('data/dawabit.json?v=2').then(r => r.json()).then(j => { J = j; BY = new Map();
       for (const t of j.t) for (const [s, a] of t.p) { const k = s + ':' + a; if (!BY.has(k)) BY.set(k, []); BY.get(k).push(t); } return j; })
       .catch(e => { P = null; throw e; });
     return P;
@@ -17,11 +17,10 @@
     return '<button class="dwp' + (here ? ' on' : '') + '" data-dwgo="' + pg + '">' + esc(name(s)) + ' ' + AR(a) + '</button>';
   }
   function card(t, hereKey) {
-    const src = J.src;
-    let h = '<div class="dwc"><div class="dwpl">' + t.p.map(([s, a]) => placeBtn(s, a, hereKey === s + ':' + a)).join('') + '</div>';
-    h += '<div class="dwq">' + t.p.map(([s, a, ph]) => '<div><b>' + esc(name(s)) + ' ' + AR(a) + ':</b> ' + esc(ph) + '</div>').join('') + '</div>';
-    h += '<div class="dwd"><b>الفرق:</b> ' + esc(t.d) + '</div>';
-    h += '<div class="dwb"><b>ضابط السخاوي:</b> ' + t.b.map(([n, x]) => esc(x)).join('<br>') + '<div class="small"><a href="' + src.u + t.pg + '">' + esc(src.t) + '، الأبيات ' + AR(t.b[0][0]) + (t.b.length > 1 ? '–' + AR(t.b[t.b.length - 1][0]) : '') + ' · المكتبة الشاملة</a></div></div>';
+    const src = J.src, n0 = t.b[0][0], n1 = t.b[t.b.length - 1][0];
+    let h = '<div class="dwc"><div class="dwq">' + t.p.map(([s, a, ph]) => '<div>' + placeBtn(s, a, hereKey === s + ':' + a) + ' <span class="dwt">' + esc(ph) + '</span></div>').join('') + '</div>';
+    if (t.d) h += '<div class="dwd"><b>الفرق:</b> ' + esc(t.d) + '</div>';
+    h += '<div class="dwb"><b>ضابط السخاوي:</b> ' + t.b.map(([n, x]) => esc(x)).join('<br>') + '<div class="small"><a href="' + src.u + t.pg + '">' + esc(src.t) + '، ' + (n0 === n1 ? 'البيت ' + AR(n0) : 'الأبيات ' + AR(n0) + '–' + AR(n1)) + ' · المكتبة الشاملة</a></div></div>';
     h += '<div class="dws"><b>ضابط مقترح</b> <span class="small">(من البرنامج، لا من كتاب)</span>: ' + esc(t.c) + '</div></div>';
     return h;
   }
