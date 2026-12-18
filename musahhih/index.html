@@ -243,6 +243,10 @@ body{padding-bottom:92px}
 <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="offTaj">حمّل مصحف التجويد كله (حوالي ١٢٥ ميجا)</button><button class="go" id="offPlain">حمّل طبعة المصحف (١٤٠٥ هـ) كلها</button></div>
 <div class="small" style="margin-top:6px">لا يحتاج إلى الإنترنت إلا: التفسير، وفيديو الشاطبية، وصوت الشيخ في المقارنة (ويُحفظ بعد أن تسمعه مرة).</div>
 </div>
+<div class="panel" id="ownBox"><h2>نسختك من طبعة المصحف</h2>
+<div class="small" id="ownState">تستطيع أن تجعل البرنامج يعرض صفحات «طبعة ١٤٠٥» من ملف PDF عندك إذا كانت جودته أعلى. يبقى الملف وصفحاته على جهازك، ولا يُرفع إلى أي مكان.</div>
+<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="ownPick">اختر ملف المصحف (PDF)</button><button class="go" id="ownUse" hidden></button></div>
+<input type="file" id="ownFile" accept="application/pdf,.pdf" hidden></div>
 <div class="panel" id="riwBox"><h2>الرواية</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>أقرأ برواية:</span><span id="riwSlot"></span></div><div class="small" id="riwState"></div></div>
 <div class="panel" id="modelBox">
 <h2>محرّك السماع</h2>
@@ -275,7 +279,7 @@ body{padding-bottom:92px}
 <script>window.ICO={"mic": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6\"/></svg>", "stop": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"1.5\" fill=\"currentColor\"/></svg>", "eyeoff": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3l18 18M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 9 4.5 10 7a12 12 0 0 1-3.2 4.3M6.6 6.6C4.4 8 2.8 10 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2\"/></svg>", "eye": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12c1-2.5 5-7 10-7s9 4.5 10 7c-1 2.5-5 7-10 7S3 14.5 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "review": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 3-6.7L3 8\"/><path d=\"M3 3v5h5M12 7v5l3 2\"/></svg>", "list": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h12M9 12h12M9 18h12\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>", "book": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 5c3-1 6-1 10 1 4-2 7-2 10-1v14c-3-1-6-1-10 1-4-2-7-2-10-1z\"/><path d=\"M12 6v14\"/></svg>", "head": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 14v-2a8 8 0 0 1 16 0v2\"/><rect x=\"2.5\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/><rect x=\"17.5\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/></svg>", "check": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.5 2.5L16 9.5\"/></svg>", "gear": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>", "play": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M10 9.5v5l4.5-2.5z\" fill=\"currentColor\"/></svg>", "radio": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 8l10-5\"/><circle cx=\"8\" cy=\"14\" r=\"2\"/><path d=\"M14 13h4M14 16h4\"/></svg>"};</script>
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=31"></script>
 <script src="riwaya.js?v=16"></script><script src="mqcut.js?v=3"></script>
-<script src="scan1405.js?v=36"></script>
+<script src="scan1405.js?v=37"></script>
 <script src="mushafs.js?v=5"></script>
 <script src="mutashabih.js?v=1"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
 <script src="wordrules.js?v=3"></script><script src="tafsir.js?v=4"></script><script src="ada.js?v=4"></script><script src="durus.js?v=6"></script><script src="himma.js?v=6"></script>
@@ -364,6 +368,63 @@ if('serviceWorker' in navigator){ const had=!!navigator.serviceWorker.controller
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ REG=r; try{ r.update(); }catch(e){} }).catch(()=>{});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had) reload(); });
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible') return; if(NEWV) reload(); else if(REG) try{ REG.update(); }catch(e){} }); }
+// ---------- the user's own copy of the 1405 print (his PDF, Dec 18 2026): its pages are drawn once on this device, checked
+// against the layout of the print, and kept in the device's storage; nothing of it leaves the device. The Internet Archive copy
+// stays as the fallback (a page not made yet, or switched off). ----------
+const Own=(()=>{ const C='own-v1', KEY='mus.own', W=1500, PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+  let st=null; try{ st=JSON.parse(localStorage.getItem(KEY)); }catch(e){} const bad=new Set();
+  const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} };
+  const on=()=>!!(st&&st.done>=604&&st.on!==false);
+  const url=p=>'own/'+String(p).padStart(3,'0')+'.jpg';
+  window.OWNSRC=p=>on()&&!bad.has(p)?url(p)+'?v='+st.t:null;
+  let PJS=null; async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs');
+    try{ const code=await (await fetch(PJ+'pdf.worker.min.mjs')).text(); m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}); }
+    catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; } return PJS=m; }
+  const say=t=>{ $('ownState').textContent=t; };
+  function ui(){ const b=$('ownUse'); if(!st||!st.done){ b.hidden=true; return; } b.hidden=false;
+    if(st.done<604){ b.textContent='أكمل تجهيز الصفحات'; b.dataset.a='more'; say('جُهّز '+AR(st.done)+' من ٦٠٤ صفحة من نسختك. اختر الملف نفسه مرة أخرى لإكمالها.'); return; }
+    b.dataset.a='toggle'; b.textContent=st.on===false?'اعرض نسختي':'اعرض نسخة أرشيف الإنترنت';
+    say((st.on===false?'المعروض الآن نسخة أرشيف الإنترنت. ':'المعروض الآن نسختك: ')+'عرض صفحتها '+AR(st.w)+' نقطة (نسخة الأرشيف ٧٥٩). '+(st.rep||'')); }
+  async function drawPg(doc,n,w){ const pg=await doc.getPage(n), v0=pg.getViewport({scale:1}), vp=pg.getViewport({scale:w/v0.width}), c=document.createElement('canvas');
+    c.width=Math.round(vp.width); c.height=Math.round(vp.height); await pg.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; pg.cleanup(); c.naturalWidth=c.width; c.naturalHeight=c.height; return c; }
+  // how many of the page's ayah numbers are found where the layout of the print puts them
+  function score(c,p){ try{ const L=LAY.pages[p-1]; const r=Scan1405.analyze(c,L,idx,p); if(!r) return {ok:0,want:1,fb:1}; let want=0;
+      L.forEach((ln,i)=>{ if(typeof ln[0]==='string') return; ln.forEach((sg,j)=>{ const a=idx[sg[0]+':'+sg[1]]; if(a&&sg[3]===a.u.split(' ').length&&!Scan1405.carried(L,i,j)) want++; }); });
+      return {ok:(r.ros||[]).length===want?1:0,want,got:(r.ros||[]).length,fb:r.fallback?1:0}; }catch(e){ return {ok:0,want:1,fb:1}; } }
+  async function run(file){ if(!LAY||!D){ say('انتظر حتى يكتمل تحميل نص المصحف، ثم أعد المحاولة.'); return; }
+    if(!('caches' in window)){ say('هذا المتصفح لا يسمح بحفظ الصفحات على الجهاز.'); return; }
+    $('ownPick').disabled=true; say('يُفتح الملف من جهازك…');
+    try{ const pj=await pdfjs(); const tr=new pj.PDFDataRangeTransport(file.size,null);
+      tr.requestDataRange=(b,e)=>{ file.slice(b,e).arrayBuffer().then(buf=>tr.onDataRange(b,new Uint8Array(buf))); };
+      const doc=await pj.getDocument({range:tr,length:file.size,rangeChunkSize:1<<20,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise;
+      const N=doc.numPages; if(N<604){ say('في هذا الملف '+AR(N)+' صفحة فقط، والمصحف ٦٠٤ صفحات، فلم أستعمله.'); doc.destroy(); return; }
+      // which page of the file is page 1 of the mushaf: the pages before it (cover, title) are tried until three test pages match
+      const q=new URLSearchParams(location.search), CAL=(q.get('owncal')||'50,293,450').split(',').map(Number); let off=-1;
+      const key=file.name+':'+file.size; if(st&&st.key===key&&st.off!=null) off=st.off;
+      for(let o=0;off<0&&o<=Math.min(N-604,60);o++){ say('أبحث عن موضع الصفحة الأولى من المصحف في الملف… ('+AR(o+1)+')'); let good=0;
+        for(const tp of CAL){ const c=await drawPg(doc,tp+o,760); good+=score(c,tp).ok; c.width=c.height=0; if(!good) break; }
+        if(good===CAL.length) off=o; }
+      if(off<0){ say('لم تطابق صفحاتُ هذا الملف ترتيبَ صفحات مصحف المدينة (طبعة ١٤٠٥)، فلم أستعمله. تأكد أنه مصحف المدينة ذو الستمئة وأربع صفحات.'); doc.destroy(); return; }
+      if(!st||st.key!==key) st={key,off,done:0,t:Date.now(),w:W,on:true,miss:[]}; st.off=off; save();
+      const cache=await caches.open(C); let miss=(st.miss||[]).filter(x=>x<=st.done);
+      for(let p=1;p<=604;p++){
+        if(p<=st.done&&await cache.match(url(p))) continue;
+        const c=await drawPg(doc,p+off,W); const sc=score(c,p); if(!sc.ok) miss.push(p);
+        const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.9)); c.width=c.height=0;
+        await cache.put(url(p),new Response(b,{headers:{'Content-Type':'image/jpeg'}}));
+        st.done=p; if(p%5===0||p===604){ st.miss=miss; save(); }
+        say('تُجهَّز صفحات نسختك على جهازك: '+AR(p)+' من ٦٠٤…'); }
+      st.miss=miss; st.rep=miss.length?'قرأ البرنامج أرقام الآيات كاملة في '+AR(604-miss.length)+' صفحة، وفي '+AR(miss.length)+' صفحة يرسمها هو في مواضعها.':'قرأ البرنامج أرقام الآيات كاملة في كل الصفحات.';
+      st.on=true; st.t=Date.now(); save(); doc.destroy(); SETDATA[PRINT]=null; bad.clear(); render0(); }
+    catch(e){ console.warn(e); say('تعذّر فتح الملف ('+(e&&e.message||e)+'). إن توقّف التجهيز في منتصفه فاختر الملف نفسه مرة أخرى ليكمل من حيث وقف.'); }
+    finally{ $('ownPick').disabled=false; ui(); } }
+  function render0(){ try{ if(view===PRINT){ const im=$('pimg'); if(im) im.dataset.src=''; loadSet(PRINT).then(()=>render()); } }catch(e){} }
+  $('ownPick').onclick=()=>$('ownFile').click();
+  $('ownFile').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) run(f); };
+  $('ownUse').onclick=()=>{ if($('ownUse').dataset.a==='more'){ $('ownFile').click(); return; } st.on=st.on===false; save(); SETDATA[PRINT]=null; ui(); render0(); };
+  setTimeout(ui,0);
+  return {on,fail:p=>{ bad.add(p); },isOwn:u=>String(u||'').includes('own/')};
+})();
 async function offlineAll(kind){ const btn=$(kind==='taj'?'offTaj':'offPlain'); if(!('caches' in window)){ $('offState').textContent='هذا المتصفح لا يسمح بالحفظ.'; return; }
   btn.disabled=true; const c=await caches.open('pages-v1'); let done=0, fail=0; const src=p=>kind==='taj'?IMGSET.imgtaj.src(p):IMGSET[PRINT].src(p);
   const all=[...Array(604)].map((_,i)=>i+1), next=async()=>{ while(all.length){ const p=all.shift(), url=new URL(src(p),document.baseURI).href;
@@ -923,7 +984,7 @@ function renderImage(list){
   if(!im || im.dataset.src!==src){
     let h='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic"><div class="crop"><img id="pimg"'+(IMGSET[view].scan?' crossorigin="anonymous"'+(ASRUN()?'':' style="opacity:0"'):'')+' data-src="'+src+'" alt="صفحة '+AR(page)+' من مصحف المدينة" src="'+src+'"><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>';
     slide=''; $('page').className='page pg-img'; const pv0=ASRUN()&&document.querySelector('#pnext .pic'); $('page').innerHTML=h; applyCrop(view,page); if(ASRUN()){ const np=$('pimg').closest('.pic'); if(pv0&&!np.style.aspectRatio&&pv0.style.aspectRatio) np.style.aspectRatio=pv0.style.aspectRatio; fitPage(); }
-    const ni=$('pimg'), pv=view, pp=page; ni.onload=()=>{ const S=SETDATA[pv]; if(!(ASRUN()&&!hidden)) scanBoxes(ni,pv,pp); if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); ni.style.opacity=''; drawOverlay(); fitPage(); alignOnce(); if(pv==='img1405'&&!ni.dataset.sh&&S&&S.boxes&&S.boxes[pp]&&!new URLSearchParams(location.search).has('nosharp')) sharpenImg(ni); }; ni.onerror=()=>{ const n=(IMGFAIL[pv+':'+pp]=(IMGFAIL[pv+':'+pp]||0)+1); if(n===1&&IMGSET[pv].scan){ ni.src=IMGSET[pv].src(pp)+'?r='+Date.now(); return; } if(pv==='imggreen'&&window.Scan1405) view='img1405'; else if(pv!=='imgtaj') view='imgtaj'; else { imagesOk=false; view='text'; } markViews(); render(); };
+    const ni=$('pimg'), pv=view, pp=page; ni.onload=()=>{ const S=SETDATA[pv]; if(!(ASRUN()&&!hidden)) scanBoxes(ni,pv,pp); if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); ni.style.opacity=''; drawOverlay(); fitPage(); alignOnce(); if(pv==='img1405'&&!Own.isOwn(ni.dataset.src)&&!ni.dataset.sh&&S&&S.boxes&&S.boxes[pp]&&!new URLSearchParams(location.search).has('nosharp')) sharpenImg(ni); }; ni.onerror=()=>{ if(Own.isOwn(ni.dataset.src)){ Own.fail(pp); ni.dataset.src=IMGSET[pv].src(pp); ni.src=ni.dataset.src; return; } const n=(IMGFAIL[pv+':'+pp]=(IMGFAIL[pv+':'+pp]||0)+1); if(n===1&&IMGSET[pv].scan){ ni.src=IMGSET[pv].src(pp)+'?r='+Date.now(); return; } if(pv==='imggreen'&&window.Scan1405) view='img1405'; else if(pv!=='imgtaj') view='imgtaj'; else { imagesOk=false; view='text'; } markViews(); render(); };
     if(!SETDATA[view]) loadSet(view).then(drawOverlay).catch(()=>{});
   }
   drawOverlay(); markWhere(); if(IMGSET[view].scan){ const PS=IMGSET[view], P0=page; setTimeout(()=>{ for(const q of [P0+1,P0-1]) if(q>=1&&q<=604){ const i=new Image(); i.crossOrigin='anonymous'; i.src=PS.src(q); } },600); }

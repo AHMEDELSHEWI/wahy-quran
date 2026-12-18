@@ -1,6 +1,6 @@
 /* مُصحِّح التلاوة — keeps the program on the phone so it opens and corrects without internet. */
-const SHELL = 'shell-v152', PAGES = 'pages-v1', MEDIA = 'media-v1';
-const CORE = ['./', 'index.html', 'engine.js?v=31', 'riwaya.js?v=16', 'mqcut.js?v=3', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'dawabit.js?v=2', 'data/dawabit.json?v=2','gharib.js?v=1', 'wordrules.js?v=3', 'tafsir.js?v=4', 'ada.js?v=4', 'durus.js?v=6','himma.js?v=6','scan1405.js?v=36','mushafs.js?v=5','data/mushafs.json?v=1','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=5', 'infer-worker.js',
+const SHELL = 'shell-v153', PAGES = 'pages-v1', MEDIA = 'media-v1';
+const CORE = ['./', 'index.html', 'engine.js?v=31', 'riwaya.js?v=16', 'mqcut.js?v=3', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'dawabit.js?v=2', 'data/dawabit.json?v=2','gharib.js?v=1', 'wordrules.js?v=3', 'tafsir.js?v=4', 'ada.js?v=4', 'durus.js?v=6','himma.js?v=6','scan1405.js?v=37','mushafs.js?v=5','data/mushafs.json?v=1','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=5', 'infer-worker.js',
   'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -21,6 +21,8 @@ self.addEventListener('fetch', e => {
   if (u.origin === location.origin) {
     if (u.pathname.includes('/__lib/')) return;   // a saved library book: the Android app serves it from the phone itself
     if (isPage(u)) { e.respondWith(cacheFirst(req, PAGES)); return; }
+    // pages of the user's own copy of the mushaf, made on this device from their PDF; never on the internet
+    if (u.pathname.includes('/musahhih/own/')) { e.respondWith(caches.open('own-v1').then(c => c.match(req, { ignoreSearch: true })).then(r => r || new Response('', { status: 404 }))); return; }
     // the program itself: always try the newest copy first, so updates still arrive; the saved copy works offline
     e.respondWith(networkFirst(req, SHELL)); return;
   }
