@@ -70,6 +70,7 @@ function make(CFG){
     // and a surah title may sit right under the border, so the inside starts a fixed border width (CFG.rules of the page width) in
     const band2=(f,from,to,step)=>{ if(!CFG.rules) return band(f,from,to,step); let y=from; while(y!==to&&f(y)<=0.15) y+=step; if(y===to) return null; return [y,y+step*Math.round(W*CFG.rules)]; };
     const T=band2(rf,0,Math.floor(H*0.4),1), B=band2(rf,H-1,Math.floor(H*0.6),-1), Lf=band2(cf,0,Math.floor(W*0.4),1), Rt=band2(cf,W-1,Math.floor(W*0.6),-1);
+    if(window.FDBG) window.FDBG.push({T,B,Lf,Rt,W,H});
     if(!T||!B||!Lf||!Rt) return null;
     // the border's width differs a little from scan to scan, so it is measured on the two sides, where nothing coloured
     // runs along it: the inner rule is the last continuous coloured column within reach of the outer edge
@@ -88,6 +89,7 @@ function make(CFG){
         const yb=Math.max(follow(a,1,Math.floor(H*0.6),1),follow(b,-1,Math.floor(H*0.6),1)), yt=Math.min(follow(a,1,Math.floor(H*0.4),-1),follow(b,-1,Math.floor(H*0.4),-1));
         if(yb>B[1]&&yb-B[1]<W*0.08){ B[1]=yb; B[0]=yb+BW; } if(yt<T[1]&&T[1]-yt<W*0.08){ T[1]=yt; T[0]=yt-BW; } } }
     const top=T[1], bot=B[1], lft=Lf[1], rgt=Rt[1];
+    if(window.FDBG) window.FDBG.push({after:[T,B,Lf,Rt],BW});
     if(bot-top<H*0.4||rgt-lft<W*0.4) return null;
     // step inside the thin dark rule that lines the coloured band
     const pad=Math.round(W*0.01); return {x0:lft+pad,x1:rgt-pad,y0:top+pad,y1:bot-pad,out:[Lf[0],T[0],Rt[0],B[0]]}; }
