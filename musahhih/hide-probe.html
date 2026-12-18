@@ -6,18 +6,19 @@
  const o=document.getElementById('o'), q=new URLSearchParams(location.search), A=+(q.get('from')||1), Z=+(q.get('to')||604);
  const [D,LAY]=await Promise.all([fetch('data/hafs.json?v=2').then(r=>r.json()),fetch('data/layout1405.json?v=1').then(r=>r.json())]);
  const idx={}; for(const a of D.ayat) idx[a.s+':'+a.a]=a;
- const bad=[], FR=[]; let done=0; const med=a=>(a=a||[],[0,1,2,3,4,5,6,7]).map(i=>{ const v=a.map(x=>x[i]).sort((x,y)=>x-y); return v.length?v[v.length>>1].toFixed(4):'-'; }).join(',');
+ const bad=[], FR=[], OK={}, FBP=[]; let done=0; const med=a=>(a=a||[],[0,1,2,3,4,5,6,7]).map(i=>{ const v=a.map(x=>x[i]).sort((x,y)=>x-y); return v.length?v[v.length>>1].toFixed(4):'-'; }).join(',');
  async function one(p){ const L=LAY.pages[p-1]; const im=new Image(); im.crossOrigin='anonymous';
    await new Promise(r=>{ im.onload=r; im.onerror=r; im.src=Scan1405.src(p); });
    if(!im.naturalWidth){ bad.push(p+' LOAD'); return; }
    let r=null; try{ r=Scan1405.analyze(im,L,idx,p); }catch(e){ bad.push(p+' ERR '+e.message); return; }
-   if(!r){ bad.push(p+' NULL'); return; } if(!r.fallback){ (FR[p%2]=FR[p%2]||[]).push(r.frame.map((v,i)=>v/(i%2?r.H:r.W)).concat(r.outer.map((v,i)=>v/(i%2?r.H:r.W)))); } else bad.push(p+' fallback frame used');
+   if(!r){ bad.push(p+' NULL'); return; } if(!r.fallback){ OK[p]=r.frame.map((v,i)=>v/(i%2?r.H:r.W)).concat(r.outer.map((v,i)=>v/(i%2?r.H:r.W))); (FR[p%2]=FR[p%2]||[]).push(r.frame.map((v,i)=>v/(i%2?r.H:r.W)).concat(r.outer.map((v,i)=>v/(i%2?r.H:r.W)))); } else { bad.push(p+' fallback frame used'); FBP.push(p); }
    const miss=[]; L.forEach((ln,i)=>{ if(typeof ln[0]==='string') return; const row=r.rows[i]; if(!row) miss.push(i+1); else { let n=0; ln.forEach(sg=>n+=sg[3]-sg[2]); if(row[2].length/2<n) miss.push((i+1)+'w'+(row[2].length/2)+'/'+n); } });
    if(miss.length) bad.push(p+' lines '+miss.join(','));
  }
- const ps=[]; for(let p=A;p<=Z;p++) ps.push(p);
- async function worker(){ while(ps.length){ const p=ps.shift(); await one(p); done++; o.textContent='done '+done+'/'+(Z-A+1)+'\n'+bad.join('\n'); } }
+ const ps=[]; if(q.get('pages')) q.get('pages').split(',').forEach(x=>ps.push(+x)); else for(let p=A;p<=Z;p++) ps.push(p); const TOT=ps.length;
+ async function worker(){ while(ps.length){ const p=ps.shift(); await one(p); done++; o.textContent='done '+done+'/'+TOT+'\n'+bad.join('\n'); } }
  await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
- o.textContent='FINISHED '+done+'\neven ['+med(FR[0])+']\nodd ['+med(FR[1])+']'+'\n'+bad.join('\n');
+ const NB={}; for(const p of FBP){ const a=OK[p-2], b=OK[p+2], c=a&&b?a.map((v,i)=>(v+b[i])/2):(a||b); if(c) NB[p]=c.map(v=>+v.toFixed(4)); }
+ o.textContent='NB '+JSON.stringify(NB)+'\nFINISHED '+done+'\neven ['+med(FR[0])+']\nodd ['+med(FR[1])+']'+'\n'+bad.join('\n');
 })();
 </script>
