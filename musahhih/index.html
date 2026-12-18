@@ -1027,8 +1027,8 @@ function whitePaper(d,paper,L){ let pr=255,pg=253,pb=243; const m=String(paper||
   for(let i=0,j=0;i<d.length;i+=4,j++){ const r=Math.min(255,d[i]*255/pr), g=Math.min(255,d[i+1]*255/pg), b=Math.min(255,d[i+2]*255/pb); const t=Math.min(r,g,b); if(t>=228){ d[i]=d[i+1]=d[i+2]=255; if(L) L[j]=255; } else { const f=t>176?(t-176)/52:0; d[i]=r+(255-r)*f; d[i+1]=g+(255-g)*f; d[i+2]=b+(255-b)*f; if(L) L[j]=(r+g+b)/3; } } } // paper and the margins -> pure white
 // the same white page for a picture outside the main page (the auto-scroll strip): drawn on a canvas over the picture
 function whiteOver(im,v,p){ try{ const S=SETDATA[v]||{}, W=im.naturalWidth, H=im.naturalHeight; if(!W) return false; const c=document.createElement('canvas'); c.width=W; c.height=H; c.className='inkc';
-  const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0); const D=x.getImageData(0,0,W,H); whitePaper(D.data,(S.paper||{})[p]||paperOfData(D.data)); x.putImageData(D,0,0);
-  im.insertAdjacentElement('afterend',c); if(/asdbg/.test(location.search)) im.alt='w-ok '+W; return true; }catch(e){ if(/asdbg/.test(location.search)) im.alt='w-fail '+e; return false; } }
+  const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0); const D=x.getImageData(0,0,W,H), d0=Array.from(D.data.slice(40000,40004)), pp=paperOfData(D.data), sp=(S.paper||{})[p]; whitePaper(D.data,pp); x.putImageData(D,0,0);
+  im.insertAdjacentElement('afterend',c); if(/asdbg/.test(location.search)) im.alt='w-ok '+W+' sp='+sp+' pp='+pp+' d0='+d0+' d1='+Array.from(D.data.slice(40000,40004))+' cv='+c.offsetWidth+'x'+c.offsetHeight; return true; }catch(e){ if(/asdbg/.test(location.search)) im.alt='w-fail '+e; return false; } }
 let INKC=[], INKW=[];
 const Ink=(()=>{ let P=null;
   function prep(im,v,p){ const key=v+':'+p+':'+im.currentSrc+':'+(SETDATA[v]&&SETDATA[v].boxes[p]?1:0); if(P&&P.key===key) return P;
