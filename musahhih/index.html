@@ -1130,13 +1130,19 @@ const BOOKS=[
  ['Burhan_tawjeeh','البرهان في توجيه متشابه القرآن، للكرماني'],
  ['sa71mir_gmail_20171017','تذكرة الحفاظ في متشابه الألفاظ'],
  ['aboanas_71_yahoo','جامع البيان في متشابه المثاني (أفانين حفاظ القرآن)'],
- ['Quran36','مصحف متشابه الآيات (ملوَّن، طبعة دار غار حراء)']]]];
+ ['Quran36','مصحف متشابه الآيات (ملوَّن، طبعة دار غار حراء)']]],
+ ['كتب غريب القرآن (معاني الكلمات)',[
+ ['Alsiraj_Fi_Bayan_Ghurayb_alquran','السراج في بيان غريب القرآن، لمحمد بن عبد العزيز الخضيري'],
+ ['bensaoud_gmail_1418','كلمات القرآن: تفسير وبيان، لحسنين محمد مخلوف (ملوَّن، طبعة دار ابن حزم)'],
+ ['aakamel18_gmail_20190217_2033','تذكرة الأريب في تفسير الغريب، لابن الجوزي'],
+ ['alfirdwsiy2018_gmail_931','التبيان في تفسير غريب القرآن، لابن الهائم'],
+ ['20250817_20250817_1344','التبيان في تفسير غريب القرآن، لابن الهائم (تحقيق ضاحي عبد الباقي محمد)']]]];
 (function(){
   // In the Android app the files are downloaded once at their original quality and kept on the phone.
   // In a browser page this is not possible: the Internet Archive does not let web pages read its files.
   const LIB=window.MusahhihLib||null, APK='https://github.com/AHMEDELSHEWI/wahy-quran/releases/latest/download/musahhih.apk';
   const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
-  let LD=null; const libData=async()=>{ if(!LD){ try{ LD=await (await fetch('data/library.json?v=4')).json(); }catch(e){ LD=null; } } return LD; };
+  let LD=null; const libData=async()=>{ if(!LD){ try{ LD=await (await fetch('data/library.json?v=5')).json(); }catch(e){ LD=null; } } return LD; };
   const filesOf=id=>{ const [item,book]=id.split('/'); const all=(LD&&LD[item])||[]; const fs=book?all.filter(f=>f[0]===book+'.pdf'):all;
     return fs.map(([n,z])=>({path:item+'/'+n,size:z,key:'f'+z})); };      // the key is the file's exact size, so a file shared by two entries is kept once
   const SZ=b=>b>=1073741824?AR((b/1073741824).toFixed(1)).replace('.','٫')+' غيغابايت':AR(Math.max(1,Math.round(b/1048576)))+' ميغابايت';
