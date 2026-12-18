@@ -225,7 +225,7 @@ function testHist(){ const H=LS.get('mus.testH',[]); if(!H.length) return '';
 function tsBar(html){ style(); let el=document.getElementById('tsbar'); if(!el){ el=document.createElement('div'); el.id='tsbar'; el.className='tsbar'; document.body.appendChild(el);
     el.onclick=e=>{ const x=e.target.closest('[data-ts]'); if(!x||!TS) return; if(x.dataset.ts==='next') nextQ(); else if(x.dataset.ts==='peek') peekQ(); else if(x.dataset.ts==='end') endTest(); }; }
   el.hidden=false; el.innerHTML=html; }
-function startTest(Q,o){ const c=C(); TS={Q,o,i:-1,res:[],t:Date.now(),peek:0}; if(!c.hidden()) c.toggleHide(); nextQ(); }
+function startTest(Q,o){ const c=C(); TS={Q,o,i:-1,res:[],t:Date.now(),peek:0,hid:!c.hidden()}; if(TS.hid) c.toggleHide(); nextQ(); }
 function scoreQ(){ const c=C(); if(!TS||TS.i<0) return; const ai=TS.Q[TS.i], E=c.lastErrs(); let red=0, yel=0, said=0;
   for(let j=0;j<TS.o.l;j++){ const a=c.ayat()[ai+j]; const e=E[a.s+':'+a.a]; if(e){ said++; for(const x of e){ if(x.sev==='red') red++; else yel++; } } }
   TS.res.push({ai,red,yel,said,peek:TS.peek}); TS.peek=0; }
@@ -237,7 +237,7 @@ function nextQ(){ const c=C(); if(!TS) return; scoreQ(); TS.i++; if(TS.i>=TS.Q.l
     +(c.ready()?'':'<div class="small" style="color:var(--amber)">محرك السماع غير جاهز، فلن تُحسب الأخطاء. اختر ملف المحرك من «الإعدادات».</div>')
     +'<div class="row"><button class="pri" data-ts="next">'+(TS.i+1<TS.Q.length?'السؤال التالي':'أنهِ وأظهر النتيجة')+'</button><button data-ts="peek">أول كلمة</button><button data-ts="end">إنهاء</button></div>'); TS.W=W; }
 function peekQ(){ if(!TS) return; TS.peek++; const el=document.getElementById('tsbar'); const q=el&&el.querySelector('.q'); if(q&&TS.W) q.innerHTML+=' <span style="color:var(--gold)">«'+esc(TS.W.slice(0,Math.min(TS.peek,3)).join(' '))+'»</span>'; }
-function endTest(){ const c=C(); if(!TS) return; if(TS.res.length<=TS.i&&TS.i>=0&&TS.i<TS.Q.length) scoreQ(); const T=TS; TS=null; const el=document.getElementById('tsbar'); if(el) el.hidden=true; if(c.isLive()) c.stopLive();
+function endTest(){ const c=C(); if(!TS) return; if(TS.res.length<=TS.i&&TS.i>=0&&TS.i<TS.Q.length) scoreQ(); const T=TS; TS=null; const el=document.getElementById('tsbar'); if(el) el.hidden=true; if(c.isLive()) c.stopLive(); if(T.hid&&c.hidden()) c.toggleHide();   // النص يعود كما كان قبل الاختبار
   if(!T.res.length) return;
   const per=T.res.map(r=>Math.max(0,10-(r.said?0:10)-2*r.red-0.5*r.yel-1*r.peek)), sc=Math.round(per.reduce((x,y)=>x+y,0)/T.res.length*10);
   const rg=T.o.by==='s'?(T.o.s0===T.o.s1?'سورة '+name(T.o.s0):'من '+name(T.o.s0)+' إلى '+name(T.o.s1)):(T.o.j0===T.o.j1?'الجزء '+AR(T.o.j0):'الأجزاء '+AR(T.o.j0)+'–'+AR(T.o.j1));
@@ -246,7 +246,7 @@ function endTest(){ const c=C(); if(!TS) return; if(TS.res.length<=TS.i&&TS.i>=0
   b.innerHTML='<div class="ok" style="font-size:20px">درجتك: '+AR(sc)+' من ١٠٠</div><div class="small" style="margin:8px 2px">'+esc(rg)+'. كل خطأ أحمر يُنقص درجتين من عشر، وكل تنبيه أصفر نصف درجة، وكل استعانة بأول كلمة درجة، والسؤال الذي لم تقرأه لا يُحسب له شيء.</div>'
     +'<table><tr><th>الموضع</th><th>أخطاء</th><th>تنبيهات</th><th></th></tr>'+T.res.map(r=>{ const a=c.ayat()[r.ai]; return '<tr><td>'+esc(place(a))+'</td><td>'+(r.said?AR(r.red):'لم تُقرأ')+'</td><td>'+(r.said?AR(r.yel):'')+'</td><td><button class="sec" data-k="'+a.s+':'+a.a+'">اذهب</button></td></tr>'; }).join('')+'</table>'
     +'<div class="small" style="margin-top:8px">الأخطاء الحمراء حُفظت أيضًا في «أخطائي» لتعود إليك في المراجعة.</div>';
-  b.onclick=e=>{ const x=e.target.closest('[data-k]'); if(!x) return; d.close(); if(c.hidden()) c.toggleHide(); goAyah(c.idx()[x.dataset.k]); };
+  b.onclick=e=>{ const x=e.target.closest('[data-k]'); if(!x) return; d.close(); goAyah(c.idx()[x.dataset.k]); };
   show(d); }
 
 // ---------- ٥) مشاركة الآية صورة ----------
