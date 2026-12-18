@@ -1018,14 +1018,23 @@ function drawOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.natura
 // letters, dots and marks), with no box around it that could cut a letter or show a piece of the word beside it (his ask, Dec 18).
 // The scan's paper is turned white once per page; the ink is split into connected pieces, and each piece is given to the word
 // whose box holds its middle, on the line whose band holds it.
+// The scanned print on pure white paper: each colour divided by the paper's own colour, and paper and margins made white.
+// One function for the page and for the auto-scroll strip, so both show the same clean page. With no paper colour known
+// for the page, it is taken from the brightest part of the scan itself.
+function paperOfData(d){ const n=d.length/4, step=Math.max(1,Math.floor(n/40000)), v=[]; for(let j=0;j<n;j+=step){ const i=j*4; v.push([d[i]+d[i+1]+d[i+2],d[i],d[i+1],d[i+2]]); }
+  v.sort((a,b)=>b[0]-a[0]); const k=Math.max(1,Math.floor(v.length*0.35)); let r=0,g=0,b=0; for(let q=0;q<k;q++){ r+=v[q][1]; g+=v[q][2]; b+=v[q][3]; } return Math.round(r/k)+','+Math.round(g/k)+','+Math.round(b/k); }
+function whitePaper(d,paper,L){ let pr=255,pg=253,pb=243; const m=String(paper||'').match(/(\d+),(\d+),(\d+)/); if(m){ pr=+m[1]; pg=+m[2]; pb=+m[3]; }
+  for(let i=0,j=0;i<d.length;i+=4,j++){ const r=Math.min(255,d[i]*255/pr), g=Math.min(255,d[i+1]*255/pg), b=Math.min(255,d[i+2]*255/pb); if(Math.min(r,g,b)>196){ d[i]=d[i+1]=d[i+2]=255; if(L) L[j]=255; } else { d[i]=r; d[i+1]=g; d[i+2]=b; if(L) L[j]=(r+g+b)/3; } } } // paper and the margins -> pure white
+// the same white page for a picture outside the main page (the auto-scroll strip): drawn on a canvas over the picture
+function whiteOver(im,v,p){ try{ const S=SETDATA[v]||{}, W=im.naturalWidth, H=im.naturalHeight; if(!W) return false; const c=document.createElement('canvas'); c.width=W; c.height=H; c.className='inkc';
+  const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0); const D=x.getImageData(0,0,W,H); whitePaper(D.data,(S.paper||{})[p]||paperOfData(D.data)); x.putImageData(D,0,0);
+  im.insertAdjacentElement('afterend',c); return true; }catch(e){ return false; } }
 let INKC=[], INKW=[];
 const Ink=(()=>{ let P=null;
   function prep(im,v,p){ const key=v+':'+p+':'+im.currentSrc+':'+(SETDATA[v]&&SETDATA[v].boxes[p]?1:0); if(P&&P.key===key) return P;
     const S=SETDATA[v], it=pageItems(v,p), W=im.naturalWidth, H=im.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H;
     const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0); const D=x.getImageData(0,0,W,H), d=D.data;
-    let pr=255,pg=253,pb=243; const m=String((S.paper||{})[p]||'').match(/(\d+),(\d+),(\d+)/); if(m){ pr=+m[1]; pg=+m[2]; pb=+m[3]; }
-    const N=W*H, L=new Uint8Array(N);
-    for(let i=0,j=0;j<N;i+=4,j++){ const r=Math.min(255,d[i]*255/pr), g=Math.min(255,d[i+1]*255/pg), b=Math.min(255,d[i+2]*255/pb); if(Math.min(r,g,b)>196){ d[i]=d[i+1]=d[i+2]=255; L[j]=255; } else { d[i]=r; d[i+1]=g; d[i+2]=b; L[j]=(r+g+b)/3; } } // paper and the margins -> pure white
+    const N=W*H, L=new Uint8Array(N); whitePaper(d,(S.paper||{})[p],L);
     return P={key,W,H,base:D,L,it,S,p,lab:null,own:null,ws:[],spr:new Map()}; }
   // the ink of the page in connected pieces, each given to its word: made the first time a word is to be shown
   function label(e){ if(e.lab) return; const {W,H,L,it,S,p}=e, N=W*H;
@@ -1792,7 +1801,10 @@ const AS=(()=>{ let on=false, run=false, v=20, raf=0, last=0, acc=0, lock=null;
   let reel=null, trk=null, info=null, cur=1, y=0, pos=0, syncT=0;
   const speed=()=>v*1.1*(innerHeight/800);                      // pixels per second
   function pageEl(p){ const el=document.createElement('div'); el.className='page pnext'+(view==='text'?' text'+(hidden?' hide':''):' pg-img'); el.dataset.p=p; el.innerHTML=nextHTML(p);
-    el.querySelectorAll('img').forEach(im=>{ im.decoding='sync'; im.loading='eager'; }); return el; }
+    el.querySelectorAll('img').forEach(im=>{ im.decoding='sync'; im.loading='eager';
+      if(IMGSET[view]&&IMGSET[view].scan&&!hidden){ const v0=view; im.style.opacity='0'; const done=()=>{ whiteOver(im,v0,p); im.style.opacity=''; };
+        if(im.complete&&im.naturalWidth) done(); else { im.addEventListener('load',done,{once:true}); im.addEventListener('error',()=>{ im.style.opacity=''; },{once:true}); } } });
+    return el; }
   function fill(){ let last=trk.lastElementChild, lp=last?+last.dataset.p:cur-1;               // keep at least two screens of pages below the top
     while(lp<604&&trk.children.length<6&&(!last||last.getBoundingClientRect().bottom<innerHeight*2.2||trk.children.length<3)){ last=pageEl(++lp); trk.appendChild(last); } }
   function where(){ try{ const a=ayahsOfPage(cur)[0], hz=hizbOf(cur); info.innerHTML='<span>سورة '+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(cur))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(cur)+'</span>'; }catch(e){} }
