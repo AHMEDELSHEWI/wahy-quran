@@ -167,6 +167,7 @@ header .vmic.on{background:#c0392b;color:#fff}
 .asbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;width:min(560px,calc(100% - 16px));padding:8px 12px;background:#2f7d4f;color:#fff;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 .asbar[hidden]{display:none}.asbar.lib{bottom:calc(60px + env(safe-area-inset-bottom))}.asbar button{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;display:grid;place-items:center;padding:0}
 .asbar input{flex:1;min-width:0;accent-color:#fff;height:28px}.asbar span{flex:0 0 2.2em;text-align:center;font-weight:700;font-size:17px}
+.asreel{position:fixed;inset:0;z-index:19;background:#fff;overflow:hidden;touch-action:none;padding-bottom:calc(84px + env(safe-area-inset-bottom))}.asreel[hidden]{display:none}.asreel .asinfo{position:relative;z-index:2;background:#fff;display:flex;justify-content:center;flex-wrap:wrap;gap:2px 8px;padding:6px 8px 4px;font-size:16px;font-weight:700;color:#1f5f35;line-height:1.5;border-bottom:1px solid #eef3ef}.asreel .astrack{will-change:transform;transform:translate3d(0,0,0);padding:4px 8px 0;backface-visibility:hidden}.asreel .astrack>.page{margin:0 auto 8px;max-width:780px}.asreel img{display:block}
 .pnext{margin-top:6px}.pnext .pic{max-width:760px;margin:0 auto;position:relative;overflow:hidden}.pnext .blank{background:var(--paper,#fffdf2)}
 .psw{display:flex;gap:6px;justify-content:center;margin:2px 0 4px}.psw button{flex:0 1 auto;font-size:13.5px;min-height:34px;padding:4px 12px;border-radius:17px;border:1px solid #cfe3d6;background:#fff;color:#3a5a45}.psw button[aria-pressed=true]{background:#e3f1e8;border-color:#7fb593;color:#17603a;font-weight:700}
 /* the typeset page inside the green band of pink flowers, cut at run time from the public scan of that print */
@@ -1602,22 +1603,42 @@ const AS=(()=>{ let on=false, run=false, v=20, raf=0, last=0, acc=0, lock=null;
     const cur=$('pimg'), pic=cur&&cur.closest('.pic'), cr=pic&&pic.querySelector('.crop'), ar=pic&&(pic.style.aspectRatio||(cur.naturalWidth?cur.naturalWidth+' / '+cur.naturalHeight:''));
     const S=SETDATA[view], paper=(S&&S.paper&&S.paper[page])||'', k=IMGSET[view].scan&&cropOf(S,p,(cur&&cur.naturalWidth)||(S&&S.nat&&S.nat[0]));
     return '<div class="imgwrap"><div class="pic" style="'+(k?'aspect-ratio:'+k.ar+';overflow:hidden;':ar?'aspect-ratio:'+ar+';':'')+(pic?'max-width:'+pic.style.maxWidth+';':'')+(paper?'--paper:'+paper+';':'')+'">'+(hidden?'<div class="blank" style="position:absolute;inset:0"></div>':'<div class="crop" style="'+(k?k.css:cr?cr.style.cssText:'')+'"><img alt="" '+(IMGSET[view].scan?'crossorigin="anonymous" ':'')+'src="'+IMGSET[view].src(p)+'"></div>')+'</div></div>'; }
-  function after(){ let el=$('pnext'); if(!on||page>=604||lib()){ if(el) el.remove(); return; }
-    if(!el){ el=document.createElement('div'); el.id='pnext'; el.setAttribute('aria-hidden','true'); $('page').after(el); }
-    const ci=$('pimg'), cc=ci&&ci.closest('.pic'), key=view+'|'+(page+1)+'|'+hidden+'|'+(view==='text'&&TFR&&TFRAME)+'|'+(cc?cc.style.aspectRatio+cc.style.maxWidth:''); if(el.dataset.k===key) return; el.dataset.k=key;
-    el.className='page pnext'+(view==='text'?' text'+(hidden?' hide':''):' pg-img'); el.innerHTML=nextHTML(page+1); markSide(el,page+1); }
-  function step(t){ raf=0; if(!run) return; const dt=last?Math.min(0.1,(t-last)/1000):0; last=t;
-    acc+=v*1.1*(innerHeight/800)*dt; const n=Math.floor(acc); acc-=n;
-    if(n){ if(lib()){ const V=$('dmV'); V.scrollTop+=n; if(V.scrollTop+V.clientHeight>=V.scrollHeight-1){ pause(); } }
-      else { const nx=$('pnext'); scrollBy(0,n);
-        if(nx&&nx.getBoundingClientRect().top<=0){ const at=nx.getBoundingClientRect().top; go(page+1,''); const pg=$('page'); if(pg) scrollBy(0,pg.getBoundingClientRect().top-at); }
-        else if(!nx&&innerHeight+scrollY>=document.documentElement.scrollHeight-2){ pause(); } } }
+  // the pages move up as one continuous strip, a fraction of a pixel each frame (transform, not scrolling by whole pixels),
+  // so the reading never jumps; a page that has gone past the top is taken away and the next one is added at the bottom,
+  // all in the same frame, so nothing moves on the screen when it happens. No fading anywhere (it tires his eyes).
+  let reel=null, trk=null, info=null, cur=1, y=0, pos=0, syncT=0;
+  const speed=()=>v*1.1*(innerHeight/800);                      // pixels per second
+  function pageEl(p){ const el=document.createElement('div'); el.className='page pnext'+(view==='text'?' text'+(hidden?' hide':''):' pg-img'); el.dataset.p=p; el.innerHTML=nextHTML(p);
+    el.querySelectorAll('img').forEach(im=>{ im.decoding='sync'; im.loading='eager'; }); return el; }
+  function fill(){ let last=trk.lastElementChild, lp=last?+last.dataset.p:cur-1;               // keep at least two screens of pages below the top
+    while(lp<604&&trk.children.length<6&&(!last||last.getBoundingClientRect().bottom<innerHeight*2.2||trk.children.length<3)){ last=pageEl(++lp); trk.appendChild(last); } }
+  function where(){ try{ const a=ayahsOfPage(cur)[0], hz=hizbOf(cur); info.innerHTML='<span>سورة '+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(cur))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(cur)+'</span>'; }catch(e){} }
+  function sync(){ clearTimeout(syncT); syncT=setTimeout(()=>{ if(on&&cur!==page){ try{ localStorage.setItem('mus.page',cur); }catch(e){} } },400); }   // remembered; the page under the strip follows when it closes
+  function place(){ trk.style.transform='translate3d(0,'+(-y).toFixed(2)+'px,0)'; }
+  function roll(dy){ y+=dy; let f=trk.firstElementChild;
+    while(f&&f.nextElementSibling){ const h=f.getBoundingClientRect().height+8; if(y<h) break; y-=h; f.remove(); f=trk.firstElementChild; cur=+f.dataset.p; where(); sync(); }
+    while(y<0&&cur>1){ const el=pageEl(cur-1); trk.insertBefore(el,trk.firstElementChild); y+=el.getBoundingClientRect().height+8; cur--; where(); sync(); }
+    if(y<0) y=0; fill();
+    place(); const lastEl=trk.lastElementChild;
+    if(+lastEl.dataset.p>=604&&dy>0){ const gap=(innerHeight-90)-lastEl.getBoundingClientRect().bottom; if(gap>0){ y=Math.max(0,y-gap); place(); return false; } }   // the end of the mushaf
+    return true; }
+  function step(t){ raf=0; if(!run) return; const dt=last?Math.min(0.05,(t-last)/1000):0; last=t;
+    if(lib()){ const V=$('dmV'); if(!pos) pos=V.scrollTop; pos+=speed()*dt; V.scrollTop=pos; if(V.scrollTop+V.clientHeight>=V.scrollHeight-1){ pause(); return; } }
+    else if(reel&&!roll(speed()*dt)){ pause(); return; }
     raf=requestAnimationFrame(step); }
-  function play(){ run=true; last=0; acc=0; ico(); wake(true); if(!raf) raf=requestAnimationFrame(step); }
-  function pause(){ run=false; if(raf){ cancelAnimationFrame(raf); raf=0; } ico(); wake(false);
-    const im=$('pimg'), S=SETDATA[view]; if(im&&im.complete&&im.naturalWidth&&IMGSET[view]&&IMGSET[view].scan&&S&&S.boxes&&!S.boxes[page]&&im.onload) im.onload(); } // the page that was left unread while running
-  function open(){ on=true; document.body.classList.add('asOn'); $('asbar').hidden=false; $('asbar').classList.toggle('lib',lib()); $('asV').value=v; $('asN').textContent=AR(v); if(!lib()){ fitPage(); after(); } play(); }
-  function close(){ pause(); on=false; document.body.classList.remove('asOn'); $('asbar').hidden=true; const el=$('pnext'); if(el) el.remove(); fitPage(); }
+  function play(){ run=true; last=0; pos=0; ico(); wake(true); if(!raf) raf=requestAnimationFrame(step); }
+  function pause(){ run=false; if(raf){ cancelAnimationFrame(raf); raf=0; } ico(); wake(false); }
+  function openReel(){ if(reel) reel.remove(); reel=document.createElement('div'); reel.className='asreel'; reel.setAttribute('aria-label','التمرير التلقائي');
+    reel.innerHTML='<div class="asinfo"></div><div class="astrack"></div>'; document.body.appendChild(reel); info=reel.firstChild; trk=reel.lastChild; cur=page; y=0; where(); fill(); place();
+    // a finger on the strip stops it and moves it by hand; the button starts it again
+    let py=null; reel.addEventListener('pointerdown',e=>{ py=e.clientY; try{ reel.setPointerCapture(e.pointerId); }catch(_){} });
+    reel.addEventListener('pointermove',e=>{ if(py==null||run) return; const d=py-e.clientY; py=e.clientY; roll(d); });
+    const up=()=>{ py=null; }; reel.addEventListener('pointerup',up); reel.addEventListener('pointercancel',up);
+    reel.addEventListener('wheel',e=>{ e.preventDefault(); if(run) pause(); roll(e.deltaY); },{passive:false}); }
+  function open(){ on=true; document.body.classList.add('asOn'); $('asbar').hidden=false; $('asbar').classList.toggle('lib',lib()); $('asV').value=v; $('asN').textContent=AR(v); if(!lib()){ fitPage(); openReel(); } play(); }
+  function close(){ pause(); on=false; document.body.classList.remove('asOn'); $('asbar').hidden=true; const el=$('pnext'); if(el) el.remove();
+    if(reel){ reel.remove(); reel=null; clearTimeout(syncT); go(cur,''); } fitPage(); }
+  function after(){ const el=$('pnext'); if(el) el.remove(); }        // the strip shows the following pages itself
   $('asPlay').onclick=()=>run?pause():play(); $('asX').onclick=close;
   $('asV').addEventListener('input',()=>{ v=+$('asV').value; $('asN').textContent=AR(v); try{ localStorage.setItem('mus.asv',v); }catch(e){} });
   // touching the page stops it, so the reader can look closely; the button starts it again
