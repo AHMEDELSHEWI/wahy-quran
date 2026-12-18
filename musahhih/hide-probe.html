@@ -1,12 +1,12 @@
 <!doctype html><meta charset="utf-8"><title>hide probe</title><pre id="o" style="font:12px monospace;white-space:pre-wrap"></pre>
-<script src="scan1405.js?v=35"></script>
+<script src="scan1405.js?v=36"></script>
 <script>
 // developer probe: for every page of the 1405 scan, can «إخفاء النص» cover each text line? (?from=1&to=604)
 (async()=>{
  const o=document.getElementById('o'), q=new URLSearchParams(location.search), A=+(q.get('from')||1), Z=+(q.get('to')||604);
  const [D,LAY]=await Promise.all([fetch('data/hafs.json?v=2').then(r=>r.json()),fetch('data/layout1405.json?v=1').then(r=>r.json())]);
  const idx={}; for(const a of D.ayat) idx[a.s+':'+a.a]=a;
- const STAT=[], bad=[], FR=[], OK={}, FBP=[]; let done=0; const med=a=>(a=a||[],[0,1,2,3,4,5,6,7]).map(i=>{ const v=a.map(x=>x[i]).sort((x,y)=>x-y); return v.length?v[v.length>>1].toFixed(4):'-'; }).join(',');
+ const MK={w:0,f:0}, STAT=[], bad=[], FR=[], OK={}, FBP=[]; let done=0; const med=a=>(a=a||[],[0,1,2,3,4,5,6,7]).map(i=>{ const v=a.map(x=>x[i]).sort((x,y)=>x-y); return v.length?v[v.length>>1].toFixed(4):'-'; }).join(',');
  async function one(p){ const L=LAY.pages[p-1]; const im=new Image(); im.crossOrigin='anonymous';
    await new Promise(r=>{ im.onload=r; im.onerror=r; im.src=Scan1405.src(p); });
    if(!im.naturalWidth){ bad.push(p+' LOAD'); return; }
@@ -18,12 +18,16 @@
        if(Math.abs(dy)>lh*0.12||Math.abs(dx0)>r.W*0.015||Math.abs(dx1)>r.W*0.015) bad.push(p+' FB off dy='+(dy/lh).toFixed(2)+'line dx0='+Math.round(dx0)+' dx1='+Math.round(dx1)); } }
    const miss=[]; L.forEach((ln,i)=>{ if(typeof ln[0]==='string') return; const row=r.rows[i]; if(!row) miss.push(i+1); else { let n=0; ln.forEach(sg=>n+=sg[3]-sg[2]); if(row[2].length/2<n) miss.push((i+1)+'w'+(row[2].length/2)+'/'+n); } });
    if(miss.length) bad.push(p+' lines '+miss.join(','));
+   // every printed ayah number found, and every line cut into as many pieces as it has words and numbers
+   let want=0; const off=[]; L.forEach((ln,i)=>{ if(typeof ln[0]==='string') return; let n=0; ln.forEach((sg,j)=>{ n+=sg[3]-sg[2]; const a=idx[sg[0]+':'+sg[1]]; if(a&&sg[3]===a.u.split(' ').length&&!Scan1405.carried(L,i,j)){ n++; want++; } });
+     const row=r.rows[i]; if(row&&row[2].length/2!==n) off.push((i+1)+':'+(row[2].length/2)+'/'+n); });
+   MK.w+=want; MK.f+=(r.ros||[]).length; if((r.ros||[]).length!==want) bad.push(p+' numbers found '+(r.ros||[]).length+' of '+want); if(off.length) bad.push(p+' pieces '+off.join(' '));
  }
  const ps=[]; if(q.get('pages')) q.get('pages').split(',').forEach(x=>ps.push(+x)); else for(let p=A;p<=Z;p++) ps.push(p); const TOT=ps.length;
  async function worker(){ while(ps.length){ const p=ps.shift(); await one(p); done++; o.textContent='done '+done+'/'+TOT+'\n'+bad.join('\n'); } }
  await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
  const NB={}; for(const p of FBP){ const a=OK[p-2], b=OK[p+2], c=a&&b?a.map((v,i)=>(v+b[i])/2):(a||b); if(c) NB[p]=c.map(v=>+v.toFixed(4)); }
  const st=i=>{ const v=STAT.map(x=>x[i]).sort((a,b)=>a-b); return v.length?'med '+v[v.length>>1].toFixed(3)+' p95 '+v[Math.floor(v.length*0.95)].toFixed(3)+' max '+v[v.length-1].toFixed(3):'-'; };
- o.textContent=(STAT.length?'FBTEST n='+STAT.length+' dy(lines) '+st(0)+' | dx(W) '+st(1)+'\n':'')+'NB '+JSON.stringify(NB)+'\nFINISHED '+done+'\neven ['+med(FR[0])+']\nodd ['+med(FR[1])+']'+'\n'+bad.join('\n');
+ o.textContent=(STAT.length?'FBTEST n='+STAT.length+' dy(lines) '+st(0)+' | dx(W) '+st(1)+'\n':'')+'numbers found '+MK.f+' of '+MK.w+'\nNB '+JSON.stringify(NB)+'\nFINISHED '+done+'\neven ['+med(FR[0])+']\nodd ['+med(FR[1])+']'+'\n'+bad.join('\n');
 })();
 </script>

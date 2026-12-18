@@ -226,10 +226,14 @@ function make(CFG){
 
   // the items of each layout line, the same way the page code counts them, each with its expected share of the line
   const LET=/[\u0621-\u063A\u0641-\u064A\u0671\u0672-\u06D3]/g;
-  function shareLines(lines,idx){ return lines.map(ln=>{ if(typeof ln[0]==='string') return ln[0]; const out=[];
-    for(const [su,an,f,t] of ln){ const a=idx[su+':'+an]; const ws=a?a.u.split(' '):[]; const w=a?ws.length:t;
+  // An ayah whose last word ends a line has its number at the start of the next line when the layout says so (a segment with no
+  // words): that number belongs to the next line only. Counted on both lines, it took the place of the last word of the first line
+  // (566 lines of the 1405 print), so that word was never shown when heard and the ends of such lines looked cut (Dec 18).
+  const carried=(lines,i,j)=>{ const ln=lines[i], sg=ln[j], nx=lines[i+1]; return j===ln.length-1&&sg[2]<sg[3]&&nx&&typeof nx[0]!=='string'&&nx[0][0]===sg[0]&&nx[0][1]===sg[1]&&nx[0][2]===nx[0][3]; };
+  function shareLines(lines,idx){ return lines.map((ln,li)=>{ if(typeof ln[0]==='string') return ln[0]; const out=[];
+    ln.forEach(([su,an,f,t],j)=>{ const a=idx[su+':'+an]; const ws=a?a.u.split(' '):[]; const w=a?ws.length:t;
       for(let i=f;i<t;i++){ const m=(ws[i]||'').match(LET); out.push({s:Math.max(1.2,(m?m.length:3))+0.6}); }
-      if(t===w) out.push({s:2.6,m:1}); }
+      if(t===w&&!carried(lines,li,j)) out.push({s:2.6,m:1}); });
     return out; }); }
 
   // rows in the format the page code reads: [y0,y1,[x0,x1, x0,x1, ...]] in the picture's own pixels
@@ -253,7 +257,7 @@ function make(CFG){
   // the page's own ayah-number ornament with its middle left empty, for the typeset page to write its numbers in
   function ornament(){ if(!TPL) return null; try{ const c=document.createElement('canvas'); c.width=TPL.S; c.height=TPL.S; const x=c.getContext('2d');
     x.putImageData(new ImageData(TPL.rgba,TPL.S,TPL.S),0,0); x.beginPath(); x.arc(TPL.rcx+0.5,TPL.rcy+0.5,TPL.rin*1.08,0,Math.PI*2); x.fillStyle='#fff'; x.fill(); return c.toDataURL('image/png'); }catch(e){ return null; } }
-  return {src,analyze,OFF,ornament};
+  return {src,analyze,OFF,ornament,carried};
 }
 // his own printed 1405 copy (his scans, Dec 17 2026, kept private): green and gold diamond border on cream paper, ayah numbers in
 // rounded hexagons with a light green fill, brown arabesque surah headers. The public scan of that very print is
