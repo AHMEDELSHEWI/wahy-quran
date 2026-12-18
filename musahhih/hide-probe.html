@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>hide probe</title><pre id="o" style="font:12px monospace;white-space:pre-wrap"></pre>
+<script src="scan1405.js?v=28"></script>
+<script>
+// developer probe: for every page of the 1405 scan, can «إخفاء النص» cover each text line? (?from=1&to=604)
+(async()=>{
+ const o=document.getElementById('o'), q=new URLSearchParams(location.search), A=+(q.get('from')||1), Z=+(q.get('to')||604);
+ const [D,LAY]=await Promise.all([fetch('data/hafs.json?v=2').then(r=>r.json()),fetch('data/layout1405.json?v=1').then(r=>r.json())]);
+ const idx={}; for(const a of D.ayat) idx[a.s+':'+a.a]=a;
+ const bad=[]; let done=0;
+ async function one(p){ const L=LAY.pages[p-1]; const im=new Image(); im.crossOrigin='anonymous';
+   await new Promise(r=>{ im.onload=r; im.onerror=r; im.src=Scan1405.src(p); });
+   if(!im.naturalWidth){ bad.push(p+' LOAD'); return; }
+   let r=null; try{ r=Scan1405.analyze(im,L,idx); }catch(e){ bad.push(p+' ERR '+e.message); return; }
+   if(!r){ bad.push(p+' NULL'); return; }
+   const miss=[]; L.forEach((ln,i)=>{ if(typeof ln[0]==='string') return; const row=r.rows[i]; if(!row) miss.push(i+1); else { let n=0; ln.forEach(sg=>n+=sg[3]-sg[2]); if(row[2].length/2<n) miss.push((i+1)+'w'+(row[2].length/2)+'/'+n); } });
+   if(miss.length) bad.push(p+' lines '+miss.join(','));
+ }
+ const ps=[]; for(let p=A;p<=Z;p++) ps.push(p);
+ async function worker(){ while(ps.length){ const p=ps.shift(); await one(p); done++; o.textContent='done '+done+'/'+(Z-A+1)+'\n'+bad.join('\n'); } }
+ await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
+ o.textContent='FINISHED '+done+'\n'+bad.join('\n');
+})();
+</script>
