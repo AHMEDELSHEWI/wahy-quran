@@ -202,7 +202,7 @@ header .vmic.on{background:#c0392b;color:#fff}
 .bbar .fab{flex:0 0 auto;width:64px;height:64px;margin:-28px 6px 0;border:4px solid #fff}
 body{padding-bottom:92px}
 .pg-img .pic{margin:0 auto;position:relative}.pic .crop{position:relative}
-.gbub{position:fixed;z-index:60;max-width:min(92vw,420px);background:#fffef8;color:#1d2b24;border:1.5px solid #c9a646;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px 10px;font-size:18px;line-height:1.75;direction:rtl;text-align:right}
+.gbub{position:fixed;z-index:60;max-height:62vh;overflow:auto;max-width:min(92vw,420px);background:#fffef8;color:#1d2b24;border:1.5px solid #c9a646;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px 10px;font-size:18px;line-height:1.75;direction:rtl;text-align:right}
 .gbub .gw{font-family:var(--qfont,'Amiri Quran',serif);font-size:24px;color:#0b5a40;margin-bottom:4px}.gbub .gm{margin-top:6px}.gbub .gb{font-size:13px;color:#6b6b6b}.gbub .gx{position:absolute;top:4px;left:8px;border:0;background:none;font-size:22px;color:#777}
 .gbub .gs{font-size:12px;color:#8a8a8a;margin-top:8px;border-top:1px solid #eee;padding-top:4px}.pic img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
@@ -905,7 +905,7 @@ function renderImage(list){
 // meanings of the words (gharib al-Quran): in the word panel, and in a small box when a word of the page is held down
 function gharibHTML(r,panel){ const one=e=>'<div class="gm">'+esc(e.m)+'</div><div class="gb">'+(e.t?'«'+esc(e.t)+'» — ':'')+esc(e.name)+'، '+esc(e.author)+'</div>';
   let h=''; if(r.hits.length) h+=r.hits.map(one).join('');
-  else { h+='<div class="small">لم تذكر كتب الغريب معنى لهذه الكلمة بعينها.</div>'; if(r.all.length) h+='<details'+(panel?'':' open')+'><summary>ما شرحته في هذه الآية</summary>'+r.all.slice(0,8).map(one).join('')+'</details>'; }
+  else { h+='<div class="small">لم تذكر كتب الغريب معنى لهذه الكلمة بعينها.</div>'; if(r.all.length) h+='<details><summary>كلمات هذه الآية التي شرحتها الكتب</summary>'+r.all.slice(0,8).map(one).join('')+'</details>'; }
   return h+'<div class="gs">المصدر: الموسوعة القرآنية (quranpedia.net)</div>'; }
 async function gharibFill(el,a,word,panel){ if(!el) return; el.innerHTML=(panel?'<h3>معنى الكلمة</h3>':'')+'<div class="small">'+(Gharib.ready()?'':'جارٍ تحميل معاني الكلمات أول مرة، ثم تعمل دون إنترنت…')+'</div>';
   try{ const r=await Gharib.forWord(a.s,a.a,word); if(!el.isConnected) return; el.innerHTML=(panel?'<h3>معنى الكلمة</h3>':'')+gharibHTML(r,panel); }
