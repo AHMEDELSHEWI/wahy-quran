@@ -266,15 +266,36 @@ async function shareImage(a){ const W=1080, pad=80; const cv=document.createElem
 
 // ---------- ٦) كلمات التذكير في التسميع: تُحفظ لتراجعها ----------
 function peek(a,wd,w){ const L=LS.get('mus.peek',[]); L.push({k:a.s+':'+a.a,w:wd,word:w,t:Date.now()}); LS.set('mus.peek',L.slice(-200)); }
-function peekHTML(){ const L=LS.get('mus.peek',[]); if(!L.length) return ''; const I=C().idx(), by=new Map();
+function peekHTML(){ setTimeout(fillSess,0); const L=LS.get('mus.peek',[]); if(!L.length) return '<div id="adwSess"></div>'; const I=C().idx(), by=new Map();
   for(const x of L){ const k=x.k+':'+x.w; const o=by.get(k)||{k:x.k,word:x.word,n:0,t:0}; o.n++; o.t=Math.max(o.t,x.t); by.set(k,o); }
   const R=[...by.values()].sort((x,y)=>y.t-x.t).slice(0,30);
   return '<h3 style="color:var(--green);margin:14px 0 6px">كلمات استعنت فيها بالتذكير</h3><div class="small">هذه مواضع توقّف فيها حفظك، فراجعها قبل غيرها.</div>'
     +R.map(o=>{ const a=I[o.k]; return a?'<div class="err yellow"><div class="w"><i class="wq">'+esc(o.word)+'</i> — '+esc(place(a))+(o.n>1?' <span class="tag">'+AR(o.n)+' مرات</span>':'')+'</div><div style="margin-top:6px"><button class="go" data-logk="'+o.k+'">اذهب للآية</button></div></div>':''; }).join('')
-    +'<div style="margin:8px 0 4px"><button class="go" id="peekClr">امسح هذه القائمة</button></div>'; }
+    +'<div style="margin:8px 0 4px"><button class="go" id="peekClr">امسح هذه القائمة</button></div><div id="adwSess"></div>'; }
 document.addEventListener('click',e=>{ if(e.target.id==='peekClr'){ LS.set('mus.peek',[]); const d=document.getElementById('logD'), btn=document.getElementById('logBtn'); if(d) d.close(); if(btn) btn.click(); } });
 
-window.Adawat={openSearch,openMarks,openListen,openTest,bar,peek,peekHTML,stopListen,norm,search,parseRef,isMarked};
+// ---------- ٧) سجل جلسات التسميع: تسجيل كل جلسة وما فيها من أخطاء (آخر ٢٠ جلسة، على الجهاز فقط) ----------
+function sdb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('musahhih-sess',1); r.onupgradeneeded=()=>r.result.createObjectStore('s'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function sAll(){ const db=await sdb(); return new Promise(res=>{ const out=[]; const c=db.transaction('s').objectStore('s').openCursor(); c.onsuccess=()=>{ const x=c.result; if(x){ out.push({k:x.key,v:x.value}); x.continue(); } else res(out); }; c.onerror=()=>res(out); }); }
+async function keepSess(blob,rep){ try{ if(!blob||!blob.size) return; const db=await sdb(), k=Date.now(); await new Promise(r=>{ const t=db.transaction('s','readwrite'); t.objectStore('s').put({blob,rep},k); t.oncomplete=r; t.onerror=r; });
+    const L=await sAll(); if(L.length>20){ const t=db.transaction('s','readwrite'); for(const x of L.slice(0,L.length-20)) t.objectStore('s').delete(x.k); } }catch(e){} }
+let sPlay=null;
+async function fillSess(){ const el=document.getElementById('adwSess'); if(!el) return; let L=[]; try{ L=(await sAll()).reverse(); }catch(e){} if(!L.length){ el.innerHTML=''; return; }
+  const I=C().idx();
+  el.innerHTML='<h3 style="color:var(--green);margin:14px 0 6px">جلسات التسميع</h3><div class="small">تسجيلك في كل جلسة مع أخطائها، محفوظ على جهازك فقط (آخر ٢٠ جلسة).</div>'
+    +L.map(x=>{ const r=x.v.rep||{}, A=r.ayat||[], red=A.reduce((n,y)=>n+(y.errs||[]).filter(e=>e.sev==='red').length,0), a0=A[0]&&I[A[0].ayah], a1=A.length&&I[A[A.length-1].ayah];
+      const d=new Date(r.at||x.k), mins=Math.max(1,Math.round((r.secs||0)/60));
+      return '<div class="err'+(red?'':' yellow')+'" style="border-color:'+(red?'var(--red)':'var(--green)')+'"><div><b>'+d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+'، '+d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})+'</b></div>'
+        +'<div class="small">'+(a0?esc(place(a0))+(a1&&a1!==a0?' إلى '+esc(place(a1)):''):'')+' — '+AR(mins)+(mins===1?' دقيقة':mins===2?' دقيقتان':mins<=10?' دقائق':' دقيقة')+'، '+(red?AR(red)+' '+(red===1?'خطأ':red===2?'خطآن':red<=10?'أخطاء':'خطأ'):'بلا أخطاء حمراء')+'</div>'
+        +'<div style="margin-top:6px"><button class="go" data-sp="'+x.k+'">▶ استمع</button> <button class="go" data-ss="'+x.k+'">مشاركة</button> <button class="go" data-sd="'+x.k+'">احذفها</button></div></div>'; }).join(''); }
+document.addEventListener('click',async e=>{ const b=e.target.closest('[data-sp],[data-ss],[data-sd]'); if(!b) return; const L=await sAll(); const k=+(b.dataset.sp||b.dataset.ss||b.dataset.sd), x=L.find(y=>y.k===k); if(!x) return;
+  if(b.dataset.sp){ if(sPlay){ sPlay.pause(); const was=sPlay.dataset.k; sPlay=null; document.querySelectorAll('[data-sp]').forEach(y=>y.textContent='▶ استمع'); if(was==String(k)) return; }
+    sPlay=new Audio(URL.createObjectURL(x.v.blob)); sPlay.dataset.k=String(k); b.textContent='❚❚ أوقف'; sPlay.onended=()=>{ b.textContent='▶ استمع'; sPlay=null; }; sPlay.play().catch(()=>{}); }
+  else if(b.dataset.ss){ const ext=/mp4/.test(x.v.blob.type)?'m4a':'webm', f=new File([x.v.blob],'tasmee-'+k+'.'+ext,{type:x.v.blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:'تسجيل جلسة تسميع'}); }catch(err){} } else { const l=document.createElement('a'); l.href=URL.createObjectURL(f); l.download=f.name; l.click(); } }
+  else if(b.dataset.sd){ const db=await sdb(); await new Promise(r=>{ const t=db.transaction('s','readwrite'); t.objectStore('s').delete(k); t.oncomplete=r; t.onerror=r; }); fillSess(); } });
+
+window.Adawat={keepSess,fillSess,openSearch,openMarks,openListen,openTest,bar,peek,peekHTML,stopListen,norm,search,parseRef,isMarked};
 })();
 document.addEventListener('click',e=>{ const b=e.target.closest('#adwS,#adwS2,#adwM,#adwL,#adwT'); if(!b||!window.MushafCtx||!MushafCtx.ayat) return; const A=window.Adawat;
   ({adwS:A.openSearch,adwS2:A.openSearch,adwM:A.openMarks,adwL:()=>A.openListen(),adwT:A.openTest})[b.id](); });
