@@ -233,6 +233,11 @@ dialog{animation:none!important}
 .ixr:has(.ixq) .ixt{grid-column:2}
 .ixr:not(:has(.ixq)) .ixn{display:none}
 .ixr:not(:has(.ixq)){grid-template-columns:auto 1fr}
+/* his ask Dec 18 «رقم السورة قبل اسمها»: number, then name, on the right */
+.ixr:has(.ixq){grid-template-columns:auto auto 1fr}
+.ixr:has(.ixq) .ixn{grid-column:1;color:#1d6b3a;font-size:18px;min-width:30px}
+.ixr:has(.ixq) .ixc{grid-column:2}
+.ixr:has(.ixq) .ixt{grid-column:3}
 </style>
 </head>
 <body>
