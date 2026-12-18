@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>qp probe</title><pre id="o" style="white-space:pre-wrap;font:13px monospace"></pre>
+<script>
+// developer probe: reads a Quranpedia data dump (gzipped JSON) and prints its shape and a few entries
+const o=document.getElementById('o'), log=m=>o.textContent+=m+'\n', q=new URLSearchParams(location.search);
+(async()=>{ const f=q.get('f')||'meanings', keys=(q.get('k')||'1:1,1:2,2:235,114:4').split(',');
+  try{ const r=await fetch('https://quranpedia.net/dumps/'+f+'.json.gz'); log('status '+r.status+' type '+r.headers.get('content-type')+' enc '+r.headers.get('content-encoding'));
+    const buf=await r.arrayBuffer(); log('bytes '+buf.byteLength); let txt;
+    try{ txt=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }catch(e){ txt=new TextDecoder().decode(buf); log('not gzip: '+e); }
+    log('text chars '+txt.length); const j=JSON.parse(txt); window.J=j;
+    const show=(x,d)=>JSON.stringify(x,null,0).slice(0,d||1500);
+    log('top type '+(Array.isArray(j)?'array '+j.length:'object keys '+Object.keys(j).slice(0,30).join(',')));
+    const top=Array.isArray(j)?j:(j.data||j.ayat||j.items||j);
+    if(Array.isArray(top)){ log('first: '+show(top[0])); log('second: '+show(top[1])); log('n='+top.length); }
+    else { for(const k of Object.keys(j).slice(0,8)) log(k+': '+show(j[k],600)); }
+    for(const k of keys){ const [s,a]=k.split(':').map(Number); const hit=(Array.isArray(top)?top:[]).filter(e=>e&&(e.surah==s||e.sura==s||e.surah_number==s||e.chapter==s)&&(e.ayah==a||e.aya==a||e.ayah_number==a||e.verse==a||e.number==a)); log('== '+k+' '+show(hit,2500)); }
+  }catch(e){ log('ERR '+e); } document.title='done'; })();
+</script>
