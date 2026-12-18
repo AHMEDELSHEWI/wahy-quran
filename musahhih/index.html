@@ -116,7 +116,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .views{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.vrow .views{flex:0 0 100%;flex-wrap:nowrap}.vrow .views button{flex:1 1 0;min-width:0;font-size:14px;padding:6px 4px;min-height:38px;border-radius:10px;white-space:nowrap}.nav-bottom{margin-top:10px;margin-bottom:4px}.views button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
 .imgwrap{text-align:center;background:#fff;touch-action:pan-y}.pic{position:relative;max-width:640px;margin:0 auto;user-select:none;-webkit-user-select:none}.pic img{width:100%;height:auto;display:block;-webkit-user-drag:none}
 .page.pg-img{padding:6px;background:#fff}
-.ov{position:absolute;inset:0;pointer-events:none}.ov i{position:absolute;border-radius:4px}
+.ov{position:absolute;inset:0;pointer-events:none}.ov i{position:absolute;border-radius:4px}.ov canvas.inkc{position:absolute;left:0;top:0;width:100%;height:100%}
 /* the wrong letters only: a colour laid over the page with 'lighten' turns the dark ink red (or amber) and leaves the paper as it is */
 .ov .lr,.ov .ly{border-radius:0;mix-blend-mode:lighten}.ov .lr{background:#d0101e}.ov .ly{background:#e08a00}
 .ov .mr{background:rgba(200,16,46,.28);box-shadow:inset 0 -3px 0 #c8102e}.ov .my{background:rgba(255,184,0,.32);box-shadow:inset 0 -3px 0 #d88a00}
@@ -912,7 +912,7 @@ let MKS=null; fetch('data/markers.json?v=1').then(r=>r.json()).then(j=>{ MKS=j; 
 const MARK_SVG=n=>'<svg viewBox="0 0 60 66" aria-hidden="true"><path class="fl" d="M30 1.5c-2.2 0-3.6 1.6-3.6 3.4 0 1.3.7 2.3 1.6 2.9-2.8.3-5 1.4-6.4 3 1.9-.4 3.7-.3 5.2.3L30 13l3.2-1.9c1.5-.6 3.3-.7 5.2-.3-1.4-1.6-3.6-2.7-6.4-3 .9-.6 1.6-1.6 1.6-2.9 0-1.8-1.4-3.4-3.6-3.4z"/><circle class="o" cx="30" cy="39" r="24"/><circle class="i" cx="30" cy="39" r="19.5"/><path class="lf" d="M5.2 33c-3.4 1.2-4.6 4.6-3.2 7.4 1.6-2.6 3.6-3.6 5.4-3.6M54.8 33c3.4 1.2 4.6 4.6 3.2 7.4-1.6-2.6-3.6-3.6-5.4-3.6M17 18.5c-2.6-1.8-6-1.4-7.6.8 2.6.6 4.2 2 4.8 3.6M43 18.5c2.6-1.8 6-1.4 7.6.8-2.6.6-4.2 2-4.8 3.6"/><text x="30" y="40.5">'+n+'</text></svg>';
 function hideHTML(it,W,H,cache){ // hidden text, Tarteel-like: plain page, faint line guides, one same-size ornate marker per ayah
   const pct=(x,t)=>(x/t*100).toFixed(2)+'%', box=(c,x0,x1,y0,y1,inner)=>'<i class="'+c+'" style="left:'+pct(x0,W)+';top:'+pct(y0,H)+';width:'+pct(x1-x0,W)+';height:'+pct(y1-y0,H)+'">'+(inner||'')+'</i>';
-  const xs=it.filter(o=>o.x0!=null); if(!xs.length) return '';
+  const xs=it.filter(o=>o.x0!=null); if(!xs.length) return ''; INKC=[]; INKW=[];
   let L=Math.max(0,Math.min(...xs.map(o=>Math.min(o.x0,o.x1)))-10), R=Math.min(W,Math.max(...xs.map(o=>Math.max(o.x0,o.x1)))+10);
   const SC=IMGSET[view].scan, FR=SC&&SETDATA[view]&&SETDATA[view].frame&&SETDATA[view].frame[page]; if(FR){ L=FR[0]; R=FR[2]; }
   const rows=new Map(); for(const o of it){ const key=o.y0+':'+o.y1; if(!rows.has(key)) rows.set(key,{y0:o.y0,y1:o.y1,items:[]}); rows.get(key).items.push(o); }
@@ -943,6 +943,7 @@ function hideHTML(it,W,H,cache){ // hidden text, Tarteel-like: plain page, faint
     if(SC) for(const q of RO) if(!q[4]&&q[0]<r.y1&&q[1]>r.y0){ // only the ayah numbers really printed there show through, and only the ring itself
       holes.push([q[2],q[3]]); const c=(q[0]+q[1])/2+(q[1]-q[0])*0.03, hh=(q[3]-q[2])/2+1;
       if(c-hh>y0) h+=box('mh',q[2],q[3],y0,c-hh); if(c+hh<y1) h+=box('mh',q[2],q[3],c+hh,y1); }
+    if(SC){ INKC.push([L,y0,R,y1]); for(const o of r.items){ if(o.x0==null||o.w<0) continue; const m=cache[o.k]||(cache[o.k]=marksFor(idx[o.k])); if(m[o.w]) INKW.push(o); } continue; } // the scan: drawn on the ink canvas
     holes.sort((a,b)=>a[0]-b[0]); let x=L;
     for(const [a,b] of holes){ if(a>x) h+=box('mh',x,a,y0,y1); x=Math.max(x,b); }
     if(x<R) h+=box('mh',x,R,y0,y1);
@@ -987,7 +988,45 @@ function drawOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.natura
   let h=overlayHTML(view,im.naturalWidth,im.naturalHeight);
   // the text is hidden but this page's lines could not be read: the whole page is covered, so no word can show
   if(hidden&&!pageItems(view,page)) h='<i class="mh" style="left:0;top:0;width:100%;height:100%"></i>'+h;
-  ov.innerHTML=h; try{ AS.after(); }catch(e){} }
+  const inkOn=hidden&&IMGSET[view]&&IMGSET[view].scan&&pageItems(view,page);
+  if(inkOn) h='<canvas class="inkc"></canvas>'+h;
+  ov.innerHTML=h; if(inkOn) try{ Ink.paint(ov.querySelector('.inkc'),im,view,page); }catch(e){ console.warn(e); } try{ AS.after(); }catch(e){} }
+// Hidden text on the scanned print, as Tarteel shows it: a pure white page, and each heard word drawn by its own ink only (its
+// letters, dots and marks), with no box around it that could cut a letter or show a piece of the word beside it (his ask, Dec 18).
+// The scan's paper is turned white once per page; the ink is split into connected pieces, and each piece is given to the word
+// whose box holds its middle, on the line whose band holds it.
+let INKC=[], INKW=[];
+const Ink=(()=>{ let P=null;
+  function prep(im,v,p){ const key=v+':'+p+':'+im.currentSrc; if(P&&P.key===key) return P;
+    const S=SETDATA[v], it=pageItems(v,p), W=im.naturalWidth, H=im.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H;
+    const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0); const D=x.getImageData(0,0,W,H), d=D.data;
+    let pr=255,pg=253,pb=243; const m=String((S.paper||{})[p]||'').match(/(\d+),(\d+),(\d+)/); if(m){ pr=+m[1]; pg=+m[2]; pb=+m[3]; }
+    const N=W*H, L=new Uint8Array(N);
+    for(let i=0,j=0;j<N;i+=4,j++){ const r=Math.min(255,d[i]*255/pr), g=Math.min(255,d[i+1]*255/pg), b=Math.min(255,d[i+2]*255/pb); d[i]=r; d[i+1]=g; d[i+2]=b; L[j]=(r+g+b)/3; } // paper -> white
+    // the words of each text line, and the line bands
+    const ws=it.filter(o=>o.x0!=null&&o.w>=0), bands=[]; for(const o of ws) if(!bands.some(b=>b[0]===o.y0)) bands.push([o.y0,o.y1]);
+    const FR=S.frame&&S.frame[p], fx0=FR?Math.max(0,Math.floor(FR[0])):0, fx1=FR?Math.min(W-1,Math.ceil(FR[2])):W-1, fy0=FR?Math.max(0,Math.floor(FR[1]-(bands[0]?(bands[0][1]-bands[0][0])*0.5:0))):0, fy1=FR?Math.min(H-1,Math.ceil(FR[3]+20)):H-1;
+    const lab=new Int32Array(N), st=[]; let n=0; const cx=[0], cy=[0], cn=[0];
+    for(let y=fy0;y<=fy1;y++) for(let xx=fx0;xx<=fx1;xx++){ const j=y*W+xx; if(lab[j]||L[j]>=200) continue; n++; let sx=0,sy=0,k=0; lab[j]=n; st.push(j);
+      while(st.length){ const q=st.pop(), qy=(q/W)|0, qx=q-qy*W; sx+=qx; sy+=qy; k++;
+        for(let dy=-1;dy<=1;dy++){ const yy=qy+dy; if(yy<fy0||yy>fy1) continue; for(let dx=-1;dx<=1;dx++){ const X=qx+dx; if(X<fx0||X>fx1) continue; const t=yy*W+X; if(!lab[t]&&L[t]<200){ lab[t]=n; st.push(t); } } } }
+      cx.push(sx/k); cy.push(sy/k); cn.push(k); }
+    // the soft edge of each letter goes with it
+    for(let y=fy0+1;y<fy1;y++) for(let xx=fx0+1;xx<fx1;xx++){ const j=y*W+xx; if(lab[j]||L[j]>=245) continue; const v2=lab[j-1]||lab[j+1]||lab[j-W]||lab[j+W]; if(v2) lab[j]=-v2; }
+    const own=new Int32Array(n+1).fill(-1);
+    for(let q=1;q<=n;q++){ const y=cy[q], X=cx[q]; let bi=-1; for(let b=0;b<bands.length;b++) if(y>=bands[b][0]&&y<bands[b][1]){ bi=b; break; } if(bi<0) continue;
+      let best=-1,bd=1e9; for(let w=0;w<ws.length;w++){ const o=ws[w]; if(o.y0!==bands[bi][0]) continue; const a=Math.min(o.x0,o.x1), b=Math.max(o.x0,o.x1), dd=X<a?a-X:X>b?X-b:0; if(dd<bd){ bd=dd; best=w; } } own[q]=best; }
+    return P={key,W,H,base:D,lab,own,ws,spr:new Map()}; }
+  function sprite(e,wi){ if(e.spr.has(wi)) return e.spr.get(wi); const o=e.ws[wi], lh=o.y1-o.y0, W=e.W;
+    const x0=Math.max(0,Math.floor(Math.min(o.x0,o.x1)-lh)), x1=Math.min(W-1,Math.ceil(Math.max(o.x0,o.x1)+lh)), y0=Math.max(0,Math.floor(o.y0-lh*0.7)), y1=Math.min(e.H-1,Math.ceil(o.y1+lh*0.7));
+    const w=x1-x0+1, h=y1-y0+1, img=new ImageData(w,h), s=e.base.data, t=img.data;
+    for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){ const j=y*W+x, l=e.lab[j]; if(!l||e.own[Math.abs(l)]!==wi) continue; const i=j*4, k=((y-y0)*w+(x-x0))*4; t[k]=s[i]; t[k+1]=s[i+1]; t[k+2]=s[i+2]; t[k+3]=255; }
+    const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').putImageData(img,0,0); const r={c,x0,y0}; e.spr.set(wi,r); return r; }
+  function paint(cv,im,v,p){ const e=prep(im,v,p); cv.width=e.W; cv.height=e.H; const x=cv.getContext('2d'); x.putImageData(e.base,0,0); x.fillStyle='#fff';
+    for(const [a,b,c,d] of INKC) x.fillRect(a,b,c-a,d-b);
+    for(const o of INKW){ const wi=e.ws.findIndex(q=>q.k===o.k&&q.w===o.w); if(wi<0) continue; const s=sprite(e,wi); x.drawImage(s.c,s.x0,s.y0); } }
+  return {paint};
+})();
 const ASRUN=()=>{ try{ return AS.running; }catch(e){ return false; } };
 // the 1405 scan is only 759 pixels wide, so a phone enlarges it two or three times and the letters blur: the page is sharpened
 // once on the device (an unsharp mask on its own pixels, same size, so every box drawn on it stays where it was)
@@ -1005,9 +1044,8 @@ function renderImage(list){
   }
   drawOverlay(); markWhere(); if(IMGSET[view].scan){ const PS=IMGSET[view], P0=page; setTimeout(()=>{ for(const q of [P0+1,P0-1]) if(q>=1&&q<=604){ const i=new Image(); i.crossOrigin='anonymous'; i.src=PS.src(q); } },600); }
   const show = sel && list.includes(sel) ? sel : null;
-  // while listening, the line under the page holds only the words already heard (with the page hidden), never the rest of the ayah
-  let ab=''; if(show){ if(!LIVE_ON()) ab='<div class="ayabox q">'+ayaHTML(show)+'</div><button class="go" data-mut="'+show.s+':'+show.a+'">متشابهات هذه الآية</button>';
-    else if(hidden){ const k=show.s+':'+show.a, n=wordsDone(show,doneUpto[k]||(lastErrs[k]?show.u.length:0)); if(n) ab='<div class="ayabox q heard">'+ayaWords(show).slice(0,n).join(' ')+'</div>'; } }
+  // no text of the ayah is written under the page (his ask, Dec 18: the words are read on the page itself); only the button to its look-alikes
+  let ab=''; if(show&&!LIVE_ON()) ab='<button class="go" data-mut="'+show.s+':'+show.a+'">متشابهات هذه الآية</button>';
   $('ayabox').innerHTML = ab;
 }
 // meanings of the words (gharib al-Quran): in the word panel, and in a small box when a word of the page is held down
