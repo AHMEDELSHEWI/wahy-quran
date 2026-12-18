@@ -402,12 +402,12 @@ if('serviceWorker' in navigator){ const had=!!navigator.serviceWorker.controller
 // ---------- the user's own copy of the 1405 print (his PDF, Dec 18 2026): its pages are drawn once on this device, checked
 // against the layout of the print, and kept in the device's storage; nothing of it leaves the device. The Internet Archive copy
 // stays as the fallback (a page not made yet, or switched off). ----------
-const Own=(()=>{ const C='own-v1', KEY='mus.own', W=1500, PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+const Own=(()=>{ const C='own-v1', KEY='mus.own', WMIN=1500, WMAX=3200, PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
   let st=null; try{ st=JSON.parse(localStorage.getItem(KEY)); }catch(e){} const bad=new Set();
   const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} };
   const on=()=>!!(st&&st.done>=604&&st.on!==false);
   const url=p=>'own/'+String(p).padStart(3,'0')+'.jpg';
-  window.OWNSRC=p=>on()&&!bad.has(p)?url(p)+'?v='+st.t:null;
+  window.OWNSRC=p=>on()&&!bad.has(p)&&!(st.blank||[]).includes(p)?url(p)+'?v='+st.t:null; // an empty page of his file is shown from the archive copy
   let PJS=null; async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs');
     try{ const code=await (await fetch(PJ+'pdf.worker.min.mjs')).text(); m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}); }
     catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; } return PJS=m; }
@@ -416,6 +416,14 @@ const Own=(()=>{ const C='own-v1', KEY='mus.own', W=1500, PJ='https://cdn.jsdeli
     if(st.done<604){ b.textContent='أكمل تجهيز الصفحات'; b.dataset.a='more'; say('جُهّز '+AR(st.done)+' من ٦٠٤ صفحة من نسختك. اختر الملف نفسه مرة أخرى لإكمالها.'); return; }
     b.dataset.a='toggle'; b.textContent=st.on===false?'اعرض نسختي':'اعرض نسخة أرشيف الإنترنت';
     say((st.on===false?'المعروض الآن نسخة أرشيف الإنترنت. ':'المعروض الآن نسختك: ')+'عرض صفحتها '+AR(st.w)+' نقطة (نسخة الأرشيف ٧٥٩). '+(st.rep||'')); }
+  // the width of the scan inside the page, so each page is drawn at the file's own full resolution, never smaller (his ask
+  // «High Quality»); no enlarging beyond it, which would only blur or invent strokes of the letters
+  async function nativeW(doc,pj,pages){ let best=0; for(const n of pages){ try{ const pg=await doc.getPage(n), v0=pg.getViewport({scale:1}), ol=await pg.getOperatorList();
+      for(let i=0;i<ol.fnArray.length;i++){ const f=ol.fnArray[i]; if(f===pj.OPS.paintImageXObject||f===pj.OPS.paintInlineImageXObject||f===pj.OPS.paintImageXObjectRepeat){ const a=ol.argsArray[i]; const w=+(a&&(a[1]||(a[0]&&a[0].width)))||0; if(w>best) best=w; } }
+      pg.cleanup(); }catch(e){} } return best; }
+  // a page with almost no ink (an empty page of the file) is not taken
+  function blank(c){ try{ const t=document.createElement('canvas'), w=200, h=Math.round(200*c.height/c.width); t.width=w; t.height=h; const x=t.getContext('2d'); x.drawImage(c,0,0,w,h);
+      const d=x.getImageData(0,0,w,h).data; let k=0; for(let i=0;i<d.length;i+=4) if(d[i]+d[i+1]+d[i+2]<450) k++; return k<w*h*0.01; }catch(e){ return false; } }
   async function drawPg(doc,n,w){ const pg=await doc.getPage(n), v0=pg.getViewport({scale:1}), vp=pg.getViewport({scale:w/v0.width}), c=document.createElement('canvas');
     c.width=Math.round(vp.width); c.height=Math.round(vp.height); await pg.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; pg.cleanup(); c.naturalWidth=c.width; c.naturalHeight=c.height; return c; }
   // how many of the page's ayah numbers are found where the layout of the print puts them
@@ -436,16 +444,16 @@ const Own=(()=>{ const C='own-v1', KEY='mus.own', W=1500, PJ='https://cdn.jsdeli
         for(const tp of CAL){ const c=await drawPg(doc,tp+o,760); good+=score(c,tp).ok; c.width=c.height=0; if(!good) break; }
         if(good===CAL.length) off=o; }
       if(off<0){ say('لم تطابق صفحاتُ هذا الملف ترتيبَ صفحات مصحف المدينة (طبعة ١٤٠٥)، فلم أستعمله. تأكد أنه مصحف المدينة ذو الستمئة وأربع صفحات.'); doc.destroy(); return; }
-      if(!st||st.key!==key) st={key,off,done:0,t:Date.now(),w:W,on:true,miss:[]}; st.off=off; save();
+      let W=Math.min(WMAX,Math.max(WMIN,await nativeW(doc,pj,CAL.map(tp=>tp+off)))); if(!st||st.key!==key||st.w!==W) st={key,off,done:0,t:Date.now(),w:W,on:true,miss:[],blank:[]}; st.off=off; st.blank=st.blank||[]; save();
       const cache=await caches.open(C); let miss=(st.miss||[]).filter(x=>x<=st.done);
       for(let p=1;p<=604;p++){
         if(p<=st.done&&await cache.match(url(p))) continue;
-        const c=await drawPg(doc,p+off,W); const sc=score(c,p); if(!sc.ok) miss.push(p);
-        const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.9)); c.width=c.height=0;
+        const c=await drawPg(doc,p+off,W); if(blank(c)){ if(!st.blank.includes(p)) st.blank.push(p); } else { st.blank=st.blank.filter(x=>x!==p); const sc=score(c,p); if(!sc.ok) miss.push(p); }
+        const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.95)); c.width=c.height=0;
         await cache.put(url(p),new Response(b,{headers:{'Content-Type':'image/jpeg'}}));
         st.done=p; if(p%5===0||p===604){ st.miss=miss; save(); }
-        say('تُجهَّز صفحات نسختك على جهازك: '+AR(p)+' من ٦٠٤… أبقِ البرنامج مفتوحًا حتى يكتمل التجهيز، وإن انقطع فاختر الملف نفسه مرة أخرى ليكمل من حيث وقف.'); }
-      st.miss=miss; st.rep=miss.length?'قرأ البرنامج أرقام الآيات كاملة في '+AR(604-miss.length)+' صفحة، وفي '+AR(miss.length)+' صفحة يرسمها هو في مواضعها.':'قرأ البرنامج أرقام الآيات كاملة في كل الصفحات.';
+        say('تُجهَّز صفحات نسختك على جهازك بدقتها الكاملة ('+AR(W)+' نقطة عرضًا): '+AR(p)+' من ٦٠٤… أبقِ البرنامج مفتوحًا حتى يكتمل التجهيز، وإن انقطع فاختر الملف نفسه مرة أخرى ليكمل من حيث وقف.'); }
+      st.miss=miss; st.rep=miss.length?'قرأ البرنامج أرقام الآيات كاملة في '+AR(604-miss.length)+' صفحة، وفي '+AR(miss.length)+' صفحة يرسمها هو في مواضعها.':'قرأ البرنامج أرقام الآيات كاملة في كل الصفحات.'; if(st.blank.length) st.rep+=' و'+AR(st.blank.length)+' صفحة فارغة في ملفك تُعرض من نسخة الأرشيف.';
       st.on=true; st.t=Date.now(); save(); doc.destroy(); SETDATA[PRINT]=null; bad.clear(); render0(); }
     catch(e){ console.warn(e); say('تعذّر فتح الملف ('+(e&&e.message||e)+'). إن توقّف التجهيز في منتصفه فاختر الملف نفسه مرة أخرى ليكمل من حيث وقف.'); }
     finally{ $('ownPick').disabled=false; window.OWNBUSY=false; ui(); } }
