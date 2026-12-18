@@ -357,7 +357,13 @@ function evidence(e){
   return '<div class="bayt"><b>الدليل:</b> '+esc(v[0])+'<br><a href="'+v[2]+'">'+esc(v[1])+' · المكتبة الشاملة</a></div>';
 }
 // ---------- offline: the program and the pages are kept on the phone ----------
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }
+// a new version is fetched whenever the program is opened or brought back to the screen, and takes over at once: the page reloads
+// itself into it (never in the middle of listening; then when the program is next brought back to the screen, so a result just shown is not lost)
+if('serviceWorker' in navigator){ const had=!!navigator.serviceWorker.controller; let REG=null, NEWV=false;
+  const reload=()=>{ let busy=false; try{ busy=!!live; }catch(e){} if(busy){ NEWV=true; return; } NEWV=false; location.reload(); };
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ REG=r; try{ r.update(); }catch(e){} }).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had) reload(); });
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible') return; if(NEWV) reload(); else if(REG) try{ REG.update(); }catch(e){} }); }
 async function offlineAll(kind){ const btn=$(kind==='taj'?'offTaj':'offPlain'); if(!('caches' in window)){ $('offState').textContent='هذا المتصفح لا يسمح بالحفظ.'; return; }
   btn.disabled=true; const c=await caches.open('pages-v1'); let done=0, fail=0; const src=p=>kind==='taj'?IMGSET.imgtaj.src(p):IMGSET[PRINT].src(p);
   const all=[...Array(604)].map((_,i)=>i+1), next=async()=>{ while(all.length){ const p=all.shift(), url=new URL(src(p),document.baseURI).href;
