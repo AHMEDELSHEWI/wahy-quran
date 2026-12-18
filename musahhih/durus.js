@@ -53,7 +53,7 @@ window.Durus=(()=>{
     h+='<div id="durp"></div></div>';
     const sb=sbAyat(list);
     h+='<div class="err ada" style="border-color:#1565c0"><div><span class="t">'+(window.ICO?ICO.radio:'')+' الشيخ صابر عبد الحكم يصحّح للمتصلين</span><span class="tag">من سورة الحج والمفصّل</span></div>';
-    h+=sb.length?'<div class="adal">'+sb.map(e=>sbBtn(e,'durs')).join('')+'</div>':'<div class="small">حلقات الشيخ صابر المنشورة تبدأ من سورة محمد إلى آخر المصحف، إضافةً إلى سورة الحج والفاتحة. لا توجد بعدُ حلقة لهذه الصفحة.</div>';
+    h+=sb.length?'<div class="adal">'+sb.map(e=>sbBtn(e,'durs')).join('')+'</div>':'<div class="small">حلقات الشيخ صابر المنشورة: من سورة محمد إلى آخر المصحف، والحج والفاتحة. ولا حلقة لهذه الصفحة بعد.</div>';
     h+='<div id="durs"></div></div>';
     const PT=pageTalks(list); if(PT.length){ h+='<div class="err ada" style="border-color:#b26a00"><div><span class="t">'+(window.ICO?ICO.review:'')+' تصحيحات الشيوخ في هذه الصفحة ('+AR(PT.length)+')</span></div>'
       +talkHTML(PT.map(x=>x[1]),'','durk').replace(/<b>«/g,'<b>«')+'</div>'; }

@@ -1,0 +1,55 @@
+/* مُصحِّح التلاوة — ضوابط المتشابهات: جدول بترتيب المصحف من «هداية المرتاب» للسخاوي (نصوص الأبيات مقابَلة بالمكتبة الشاملة)،
+   ومع كل موضع ضابط مقترح من صنع البرنامج، معلَّم أنه مقترح. يُحمَّل مرة ويُحفظ للعمل دون إنترنت. */
+(function (root) {
+  'use strict';
+  let J = null, BY = new Map(), P = null, opt = {};
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  function load() {
+    if (!P) P = fetch('data/dawabit.json?v=1').then(r => r.json()).then(j => { J = j; BY = new Map();
+      for (const t of j.t) for (const [s, a] of t.p) { const k = s + ':' + a; if (!BY.has(k)) BY.set(k, []); BY.get(k).push(t); } return j; })
+      .catch(e => { P = null; throw e; });
+    return P;
+  }
+  const name = s => { const N = typeof opt.names === 'function' ? opt.names() : opt.names; return 'سورة ' + ((N && N[s - 1]) || AR(s)); };
+  function placeBtn(s, a, here) {
+    const pg = opt.pageOf ? opt.pageOf(s, a) : 0;
+    return '<button class="dwp' + (here ? ' on' : '') + '" data-dwgo="' + pg + '">' + esc(name(s)) + ' ' + AR(a) + '</button>';
+  }
+  function card(t, hereKey) {
+    const src = J.src;
+    let h = '<div class="dwc"><div class="dwpl">' + t.p.map(([s, a]) => placeBtn(s, a, hereKey === s + ':' + a)).join('') + '</div>';
+    h += '<div class="dwq">' + t.p.map(([s, a, ph]) => '<div><b>' + esc(name(s)) + ' ' + AR(a) + ':</b> ' + esc(ph) + '</div>').join('') + '</div>';
+    h += '<div class="dwd"><b>الفرق:</b> ' + esc(t.d) + '</div>';
+    h += '<div class="dwb"><b>ضابط السخاوي:</b> ' + t.b.map(([n, x]) => esc(x)).join('<br>') + '<div class="small"><a href="' + src.u + t.pg + '">' + esc(src.t) + '، الأبيات ' + AR(t.b[0][0]) + (t.b.length > 1 ? '–' + AR(t.b[t.b.length - 1][0]) : '') + ' · المكتبة الشاملة</a></div></div>';
+    h += '<div class="dws"><b>ضابط مقترح</b> <span class="small">(من البرنامج، لا من كتاب)</span>: ' + esc(t.c) + '</div></div>';
+    return h;
+  }
+  // the book's dawabit for one ayah, for the word panel
+  function ayahHTML(s, a) {
+    const L = BY.get(s + ':' + a) || []; if (!L.length) return '';
+    return '<h3>ضوابط هذا المتشابه</h3>' + L.map(t => card(t, s + ':' + a)).join('');
+  }
+  // the whole table, in mushaf order, with a sura filter and a word search
+  function tableHTML(sura, q) {
+    const nq = x => x.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+    const Q = q ? nq(q.trim()) : '';
+    const L = J.t.filter(t => (!sura || t.p.some(p => p[0] === sura)) && (!Q || nq(t.d + ' ' + t.c + ' ' + t.p.map(p => p[2]).join(' ') + ' ' + t.k).includes(Q)));
+    return '<div class="small">' + AR(L.length) + ' موضعًا من ' + AR(J.t.length) + '.</div>' + L.map(t => card(t, '')).join('');
+  }
+  function open() {
+    const d = document.getElementById('dwD'); if (!d) return;
+    const body = d.querySelector('.dwbody'), sel = d.querySelector('#dwSura'), q = d.querySelector('#dwQ');
+    body.innerHTML = '<div class="small">جارٍ التحميل…</div>'; try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+    load().then(() => {
+      if (sel.options.length < 2) { const seen = [...new Set(J.t.flatMap(t => t.p.map(p => p[0])))].sort((x, y) => x - y);
+        sel.innerHTML = '<option value="0">كل السور</option>' + seen.map(s => '<option value="' + s + '">' + esc(name(s)) + '</option>').join(''); }
+      const draw = () => { body.innerHTML = tableHTML(+sel.value, q.value); };
+      sel.onchange = draw; q.oninput = draw; draw();
+    }).catch(() => { body.innerHTML = '<div class="small">تعذّر تحميل الجدول. افتحه مرة واحدة مع الإنترنت ليُحفظ على جهازك.</div>'; });
+  }
+  function init(o) { opt = o || {}; load().catch(() => {});
+    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dwgo]'); if (!b) return; const pg = +b.dataset.dwgo; if (!pg || !opt.go) return;
+      e.stopPropagation(); for (const id of ['dwD', 'wd']) { const d = document.getElementById(id); if (d && d.open) d.close(); } opt.go(pg); }, true); }
+  root.Dawabit = { init, load, open, ayahHTML, ready: () => !!J };
+})(typeof window !== 'undefined' ? window : globalThis);
