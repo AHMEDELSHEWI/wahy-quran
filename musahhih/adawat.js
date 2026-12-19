@@ -159,7 +159,7 @@ function openListen(from){ const c=C(); const a0=from||c.sel()||c.ayahsOfPage(c.
     +'<div class="row"><label class="f">تكرار المقطع كله<select id="lsAll">'+[1,2,3,5,10].map(n=>'<option value="'+n+'"'+(n===(st.all||1)?' selected':'')+'>'+(TIMES(n))+'</option>').join('')+'</select></label>'
     +'<label class="f">السرعة<select id="lsSp">'+[0.75,0.9,1,1.15,1.25,1.5].map(n=>'<option value="'+n+'"'+(n===(st.sp||1)?' selected':'')+'>'+AR(String(n).replace('.','٫'))+'×</option>').join('')+'</select></label></div>'
     +'<div class="row"><label class="f">بعد كل آية<select id="lsGap"><option value="0">لا مهلة</option><option value="1"'+(st.gap===1?' selected':'')+'>مهلة بقدر الآية لأردّدها</option></select></label></div>'
-    +'<div class="row"><button class="pri" id="lsGo">▶ ابدأ الاستماع</button></div><div class="small">تُعلَّم الآية التي يقرؤها الشيخ في المصحف، وتُقلب الصفحات وحدها.</div>';
+    +'<div class="row"><button class="pri" id="lsGo">▶ ابدأ الاستماع</button></div><div class="small">تُعلَّم الآية التي يقرؤها الشيخ بالأخضر، والكلمة التي ينطقها الآن بالأزرق، بلون حبرها نفسه، وتُقلب الصفحات وحدها.</div>';
   b.querySelector('#lsGo').onclick=()=>{ const o={rec:b.querySelector('#lsRec').value,rep:+b.querySelector('#lsRep').value,all:+b.querySelector('#lsAll').value,sp:+b.querySelector('#lsSp').value,gap:+b.querySelector('#lsGap').value};
     LS.set('mus.listen',o); const to=+b.querySelector('#lsTo').value; d.close(); startListen(sAy.filter(x=>x.a>=a0.a&&x.a<=to),o); };
   show(d); }
