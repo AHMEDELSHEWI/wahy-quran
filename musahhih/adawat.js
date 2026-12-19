@@ -192,7 +192,7 @@ const DBG={err:''}; // ?dbg=adw: حال تلوين المتشابهات والا
 if(/dbg=adw/.test(location.search)) setInterval(()=>{ let el=document.getElementById('adwDbg'); if(!el){ el=document.createElement('pre'); el.id='adwDbg'; el.style.cssText='position:fixed;top:0;left:0;z-index:99;background:#fff;border:1px solid #999;font-size:11px;max-width:420px;white-space:pre-wrap;direction:ltr;margin:0;padding:4px'; document.body.appendChild(el); }
   const c=window.MushafCtx; let f='';
   try{ const a=c.ayat().find(x=>x.s===2&&x.a===40); f=JSON.stringify(c.mutFind(a).slice(0,2).map(r=>[r.other,r.len,r.here])); }catch(e){ f='ERR '+e; }
-  el.textContent='mut='+MUT.on+' XON='+XON+' MS='+MS.size+' DAWM='+(DAWM?DAWM.size:'-')+' LW='+(LW?LW.w:'-')+' setX='+!!(c&&c.setX)+'\nfind(2:40)='+f+'\nset(2:40)='+(()=>{ try{ return [...mutSet(c.ayat().find(x=>x.s===2&&x.a===40))].join(','); }catch(e){ return 'ERR '+e; } })()+'\nerr='+DBG.err; },2000);
+  el.textContent='mut='+MUT.on+' XON='+XON+' MS='+MS.size+' DAWM='+(DAWM?DAWM.size:'-')+' LW='+(LW?LW.w:'-')+' setX='+!!(c&&c.setX)+'\nfind(2:40)='+f+'\nset(2:40)='+(()=>{ try{ return [...mutSet(c.ayat().find(x=>x.s===2&&x.a===40))].join(','); }catch(e){ return 'ERR '+e; } })()+'\nerr='+DBG.err+'\nink='+JSON.stringify(window.__ink||null); },2000);
 function xmark(a,w){ if(LW&&LW.a===a&&LW.w===w) return 'lw'; if(MUT.on&&a.s>0&&mutSet(a).has(w)) return 'lm'; return ''; }
 let XON=false; function ensureX(){ const c=C(); if(XON||!c||!c.setX) return !!XON; c.setX(xmark); XON=true; return true; }
 function toast(t){ style(); let el=document.getElementById('adwToast'); if(!el){ el=document.createElement('div'); el.id='adwToast'; el.className='atoast'; document.body.appendChild(el); el.onclick=()=>{ el.hidden=true; }; }
