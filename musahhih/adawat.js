@@ -30,6 +30,7 @@ const CSS=`
 .abar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
 .abar button{font:inherit;font-size:15px;padding:7px 12px;border-radius:20px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35}
 .abar button.on{background:#fff6dc;border-color:var(--gold);color:#6b4d10}
+.atoast{position:fixed;left:12px;right:12px;bottom:88px;z-index:60;background:#fff;border:1px solid #d9cdea;border-radius:12px;padding:12px 14px;font-size:16px;box-shadow:0 6px 24px rgba(0,0,0,.12);color:#2b1f3d}.atoast[hidden]{display:none!important}
 .anote{background:#fffbea;border:1px solid #ecd89a;border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:16px;white-space:pre-wrap}
 .lsbar{position:fixed;inset-inline:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:40;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:8px 10px;display:flex;align-items:center;gap:8px}
 .lsbar .t{flex:1;font-size:15px;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -167,13 +168,48 @@ function lsBar(txt){ style(); let el=document.getElementById('lsbar');
     el.querySelector('#lsX').onclick=stopListen; el.querySelector('#lsPP').onclick=()=>{ if(!LP) return; if(LP.paused||LP.au.paused){ LP.paused=false; el.querySelector('#lsPP').textContent='❚❚'; if(LP.next){ const f=LP.next; LP.next=null; f(); } else LP.au.play().catch(()=>{}); } else { LP.paused=true; LP.au.pause(); clearTimeout(LP.gapT); el.querySelector('#lsPP').textContent='▶'; } }; }
   el.hidden=false; el.querySelector('.t').textContent=txt; }
 let wl=null; async function wake(on){ try{ if(on&&!wl&&navigator.wakeLock) wl=await navigator.wakeLock.request('screen'); else if(!on&&wl){ await wl.release(); wl=null; } }catch(e){} }
-function stopListen(){ if(LP){ LP.stop=true; clearTimeout(LP.gapT); try{ LP.au.pause(); }catch(e){} LP=null; } const el=document.getElementById('lsbar'); if(el) el.hidden=true; wake(false); }
+// ---------- تعليم الكلمة أثناء الاستماع، وتلوين المتشابهات: حبر الكلمة نفسه يتلوّن، بلا مربعات ----------
+let LW=null; // الكلمة التي ينطقها الشيخ الآن: {a,w}
+const WT=new Map(); // أزمنة كلمات الآية في تسجيل الشيخ، يقيسها المحرك نفسه
+function wordTimes(a,rid){ const k=rid+'/'+a.s+':'+a.a; if(WT.has(k)) return WT.get(k);
+  const p=(async()=>{ const c=C(), cm=c.cmp&&c.cmp(); if(!cm||!cm.sheikh0||!c.ready()) return null;
+    const sh=await cm.sheikh0(a,rid), tm=await cm.judgeTiming(a,sh.x); if(!tm) return null;
+    const off=sh.off||0; return cm.words(a,tm).map(x=>x.t0==null?null:[off+x.t0,off+x.t1]); })().catch(()=>null);
+  WT.set(k,p); if(WT.size>60) WT.delete(WT.keys().next().value); return p; }
+const MUT={on:LS.get('mus.mutOn',false)}, MS=new Map(); let DAWM=null, DAWP=null;
+// مواضع المتشابهات: ما جمعه السخاوي في «هداية المرتاب» (ملف الضوابط)، وما يشترك فيه خمس كلمات متتالية فأكثر مع ثلاثة مواضع أخرى على الأكثر
+function loadDaw(){ if(DAWP) return DAWP; DAWP=fetch('data/dawabit.json?v=2').then(r=>r.json()).then(j=>{ const m=new Map(); for(const t of (j.t||[])) for(const q of (t.p||[])){ const k=q[0]+':'+q[1]; if(!m.has(k)) m.set(k,[]); m.get(k).push(q[2]); } DAWM=m; MS.clear(); if(MUT.on) C().redraw(); return m; }).catch(()=>{ DAWM=new Map(); return DAWM; }); return DAWP; }
+function mutSet(a){ const k=a.s+':'+a.a; let S=MS.get(k); if(S) return S; S=new Set(); const c=C();
+  try{ const n=a.u.split(' ').length, cnt=new Array(n).fill(0);
+    for(const r of c.mutFind(a)) if(r.len>=5) for(let w=r.here[0];w<r.here[1];w++) cnt[w]++;
+    cnt.forEach((v,w)=>{ if(v>=1&&v<=3) S.add(w); });
+    const ph=DAWM&&DAWM.get(k), st=window.Mutashabih&&Mutashabih.strip;
+    if(ph&&st){ const W=a.u.split(' ').map(st); for(const p of ph) for(const seg of p.split('…')){ const P=seg.trim().split(/\s+/).map(st).filter(Boolean); if(!P.length) continue;
+        for(let i=0;i+P.length<=W.length;i++){ if(P.every((x,j)=>W[i+j]===x)){ for(let j=0;j<P.length;j++) S.add(i+j); break; } } } }
+  }catch(e){ console.warn(e); }
+  MS.set(k,S); return S; }
+function xmark(a,w){ if(LW&&LW.a===a&&LW.w===w) return 'lw'; if(MUT.on&&a.s>0&&mutSet(a).has(w)) return 'lm'; return ''; }
+let XON=false; function ensureX(){ const c=C(); if(XON||!c||!c.setX) return !!XON; c.setX(xmark); XON=true; return true; }
+function toast(t){ style(); let el=document.getElementById('adwToast'); if(!el){ el=document.createElement('div'); el.id='adwToast'; el.className='atoast'; document.body.appendChild(el); el.onclick=()=>{ el.hidden=true; }; }
+  el.textContent=t; el.hidden=false; clearTimeout(el._t); el._t=setTimeout(()=>{ el.hidden=true; },6500); }
+function mutLabel(){ const b=document.getElementById('adwMu'); if(b){ const t=b.querySelector('.t'); if(t) t.textContent=MUT.on?'إخفاء تلوين المتشابهات':'تلوين المتشابهات في الصفحة'; b.setAttribute('aria-pressed',String(MUT.on)); } }
+function toggleMut(){ MUT.on=!MUT.on; LS.set('mus.mutOn',MUT.on); mutLabel(); if(MUT.on){ loadDaw(); toast('الكلمات البنفسجية تشترك مع آيات أخرى في لفظها. المس الكلمة لترى مواضعها وضابطها.'); } ensureX(); C().redraw(); }
+(function bootX(){ let n=0; const t=setInterval(()=>{ const c=window.MushafCtx; if(c&&c.setX&&c.ayat&&c.ayat()&&c.ayat().length){ clearInterval(t); mutLabel(); if(MUT.on){ loadDaw(); ensureX(); c.redraw(); } } else if(++n>240) clearInterval(t); },500); })();
+function stopListen(){ if(LP){ LP.stop=true; clearTimeout(LP.gapT); cancelAnimationFrame(LP.raf); try{ LP.au.pause(); }catch(e){} LP=null; } if(LW){ LW=null; try{ C().redraw(); }catch(e){} } const el=document.getElementById('lsbar'); if(el) el.hidden=true; wake(false); }
 function startListen(list,o){ stopListen(); if(!list.length) return; const c=C(); const au=new Audio(); au.preload='auto';
   const r=REC.find(x=>x[0]===o.rec)||REC[0], isE=r[0].startsWith('e:'), parts=r[0].split(':');
-  LP={au,stop:false,paused:false,gapT:0}; const me=LP; wake(true);
+  LP={au,stop:false,paused:false,gapT:0}; const me=LP; wake(true); ensureX();
+  const rid=isE?parts[1]:'mq:'+parts[1];
+  // الكلمة الجارية: أزمنة الكلمات من المحرك، والموضع من وقت التشغيل نفسه، فتتبع السرعة المختارة
+  const tick=()=>{ if(me.stop) return; me.raf=requestAnimationFrame(tick); const T=me.tw; if(!T||T.a!==me.cur||au.paused) return; const t=au.currentTime; let w=-1;
+    for(let j=0;j<T.W.length;j++){ const x=T.W[j]; if(x&&t>=x[0]-0.06) w=j; }
+    const cw=LW&&LW.a===T.a?LW.w:-1; if(w!==cw){ LW=w>=0?{a:T.a,w}:null; c.redraw(); } };
+  me.raf=requestAnimationFrame(tick);
+  const follow=a=>{ me.cur=a; me.tw=null; if(LW){ LW=null; } wordTimes(a,rid).then(W=>{ if(!me.stop&&me.cur===a&&W) me.tw={a,W}; });
+    const nx=list[list.indexOf(a)+1]; if(nx) setTimeout(()=>{ if(!me.stop) wordTimes(nx,rid); },1500); };
   let pass=0, i=0, k=0;
   const label=a=>name(a.s)+' '+AR(a.a)+(o.rep>1?' — '+AR(k+1)+' من '+AR(o.rep):'')+(o.all>1?' (الدورة '+AR(pass+1)+')':'');
-  const mark=a=>{ c.select(a,true); lsBar(label(a)); };
+  const mark=a=>{ follow(a); c.select(a,true); lsBar(label(a)); };
   async function src(a){ if(isE) return {url:'https://everyayah.com/data/'+parts[1]+'/'+p3(a.s)+p3(a.a)+'.mp3'};
     const T=await timing(parts[1],a.s); const t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===a.a); if(!t) throw new Error('t');
     const s0=(t.start_time!=null?t.start_time:t.startTime)/1000, e0=(t.end_time!=null?t.end_time:t.endTime)/1000;
@@ -295,7 +331,7 @@ document.addEventListener('click',async e=>{ const b=e.target.closest('[data-sp]
     if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:'تسجيل جلسة تسميع'}); }catch(err){} } else { const l=document.createElement('a'); l.href=URL.createObjectURL(f); l.download=f.name; l.click(); } }
   else if(b.dataset.sd){ const db=await sdb(); await new Promise(r=>{ const t=db.transaction('s','readwrite'); t.objectStore('s').delete(k); t.oncomplete=r; t.onerror=r; }); fillSess(); } });
 
-window.Adawat={keepSess,fillSess,openSearch,openMarks,openListen,openTest,bar,peek,peekHTML,stopListen,norm,search,parseRef,isMarked};
+window.Adawat={toggleMut,keepSess,fillSess,openSearch,openMarks,openListen,openTest,bar,peek,peekHTML,stopListen,norm,search,parseRef,isMarked};
 })();
-document.addEventListener('click',e=>{ const b=e.target.closest('#adwS,#adwS2,#adwM,#adwL,#adwT'); if(!b||!window.MushafCtx||!MushafCtx.ayat) return; const A=window.Adawat;
-  ({adwS:A.openSearch,adwS2:A.openSearch,adwM:A.openMarks,adwL:()=>A.openListen(),adwT:A.openTest})[b.id](); });
+document.addEventListener('click',e=>{ const b=e.target.closest('#adwS,#adwS2,#adwM,#adwL,#adwT,#adwMu'); if(!b||!window.MushafCtx||!MushafCtx.ayat) return; const A=window.Adawat;
+  ({adwS:A.openSearch,adwS2:A.openSearch,adwM:A.openMarks,adwL:()=>A.openListen(),adwT:A.openTest,adwMu:A.toggleMut})[b.id](); });
