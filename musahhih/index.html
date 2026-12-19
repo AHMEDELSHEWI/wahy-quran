@@ -1052,8 +1052,8 @@ const Ink=(()=>{ let P=null;
       cx.push(sx/k); cy.push(sy/k); cn.push(k); }
     // the soft edge of each letter goes with it
     for(let y=fy0+1;y<fy1;y++) for(let xx=fx0+1;xx<fx1;xx++){ const j=y*W+xx; if(lab[j]||L[j]>=245) continue; const v2=lab[j-1]||lab[j+1]||lab[j-W]||lab[j+W]; if(v2) lab[j]=-v2; }
-    const own=new Int32Array(n+1).fill(-1), lhs=ws.map(o=>o.y1-o.y0).sort((p,q)=>p-q), lh0=lhs[lhs.length>>1]||0, nums=lh0?(it||[]).filter(o=>o.x0!=null&&o.w<0&&!String(o.k).startsWith('B:')&&(o.y1-o.y0)<=1.5*lh0&&Math.abs(o.x1-o.x0)<=2*lh0):[]; // only the small round ornament of an ayah number (about one line high), never a span
-    for(let q=1;q<=n;q++){ const y=cy[q], X=cx[q]; let bi=-1; if(nums.some(o=>X>=Math.min(o.x0,o.x1)&&X<=Math.max(o.x0,o.x1)&&y>=o.y0&&y<=o.y1)) continue; // the ayah number's ornament belongs to no word, so it never takes a word's colour for(let b=0;b<bands.length;b++) if(y>=bands[b][0]&&y<bands[b][1]){ bi=b; break; } if(bi<0) continue;
+    const own=new Int32Array(n+1).fill(-1), lhs=ws.map(o=>o.y1-o.y0).sort((p,q)=>p-q), lh0=lhs[lhs.length>>1]||0, nums=lh0?(it||[]).filter(o=>o.x0!=null&&o.w<0&&!String(o.k).startsWith('B:')&&(o.y1-o.y0)<=1.5*lh0&&Math.abs(o.x1-o.x0)<=2*lh0):[]; /* only the small round ornament of an ayah number (about one line high), never a span */
+    for(let q=1;q<=n;q++){ const y=cy[q], X=cx[q]; let bi=-1; if(nums.some(o=>X>=Math.min(o.x0,o.x1)&&X<=Math.max(o.x0,o.x1)&&y>=o.y0&&y<=o.y1)) continue; /* the ayah number's ornament belongs to no word, so it never takes a word's colour */ for(let b=0;b<bands.length;b++) if(y>=bands[b][0]&&y<bands[b][1]){ bi=b; break; } if(bi<0) continue;
       let best=-1,bd=1e9; for(let w=0;w<ws.length;w++){ const o=ws[w]; if(o.y0!==bands[bi][0]) continue; const a=Math.min(o.x0,o.x1), b=Math.max(o.x0,o.x1), dd=X<a?a-X:X>b?X-b:0; if(dd<bd){ bd=dd; best=w; } } own[q]=best; }
     e.lab=lab; e.own=own; e.ws=ws; }
   function sprite(e,wi){ label(e); if(e.spr.has(wi)) return e.spr.get(wi); const o=e.ws[wi], lh=o.y1-o.y0, W=e.W;
