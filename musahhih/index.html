@@ -1570,7 +1570,8 @@ const BOOKS=[
     const lg=document.createElement('pre'); lg.id='owlog'; lg.style.cssText='position:fixed;left:0;bottom:0;z-index:99;background:#ffffe8;font:11px monospace;margin:0;padding:4px;max-width:100%;white-space:pre-wrap;direction:ltr'; document.body.appendChild(lg);
     const log=t=>{ lg.textContent+=((performance.now()-t0)/1000).toFixed(1)+'s '+t+'\n'; };
     try{ const old=await OwnLib.get('u:owntest'); if(old&&old.size>1e8&&!q.get('remake')){ log('stored file '+(old.size/1e6).toFixed(0)+' MB'); }
-      else { const pics=[]; for(const p of [3,50]){ const im=new Image(); im.crossOrigin='anonymous'; await new Promise((r,j)=>{ im.onload=r; im.onerror=j; im.src=Scan1405.src(p); }); pics.push(im); }
+      else { const pics=[]; for(const p of [3,50]){ const im=new Image(); im.crossOrigin='anonymous'; const ok=await new Promise(r=>{ im.onload=()=>r(1); im.onerror=()=>r(0); im.src=Scan1405.src(p,'full'); }); if(ok) pics.push(im); }
+        if(!pics.length){ const pi=$('pimg'); for(let k=0;k<60&&!(pi&&pi.complete&&pi.naturalWidth);k++) await new Promise(r=>setTimeout(r,500)); if(pi&&pi.naturalWidth) pics.push(pi); } if(!pics.length) throw new Error('no page picture'); while(pics.length<2) pics.push(pics[0]); log('pictures '+pics.map(p=>p.naturalWidth).join(','));
         const enc=new TextEncoder(), parts=[], offs=[]; let pos=0; const add=x=>{ const b=typeof x==='string'?enc.encode(x):x; parts.push(b); pos+=b.size!=null?b.size:b.length; };
         add('%PDF-1.4\n'); const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
         for(let i=0;i<N;i++){ x.drawImage(pics[i%2],0,0,W,H); x.fillStyle='#c00'; x.font='bold 200px sans-serif'; x.fillText('PAGE '+(i+1),120,300); x.fillStyle='#000'; for(let k=0;k<400;k+=4) x.fillRect(W-420+k,H-420,1,400);
