@@ -70,7 +70,8 @@ const Himma=(()=>{
   const curG=()=>CUR?G.find(g=>g.id===CUR&&!g.arch):null;
   const DUR=['ibn_wardan','ibn_jammaz','ruways','rawh','khalaf_al_ashir'];
   const RW=()=>C.Riw||null;
-  function imamOf(k){ const r=RW(); if(!r) return ''; for(const [nm,ks] of r.IM) if(ks.includes(k)) return nm; return ''; }
+  const GEN=n=>String(n).replace(/^أبو /,'أبي ');   // after «عن» and «بقراءة»
+  function imamOf(k){ const r=RW(); if(!r) return ''; for(const [nm,ks] of r.IM) if(ks.includes(k)) return GEN(nm); return ''; }
   function tqName(k){ return DUR.includes(k)?'من طريق الدرة':k==='warsh'?'من طريق الأزرق، من الشاطبية':'من طريق الشاطبية'; }
   function wajhLine(k,w){ const W=window.RiwX&&RiwX.AWJUH[k]; if(!W||!w) return ''; const out=[]; for(const [id,title,,opts] of W){ const c=opts.find(x=>x[0]===w[id]); if(c) out.push(title.split(' (')[0]+' ب'+c[1].split(' (')[0]); } return out.join('، '); }
   function qLine(g){ const r=RW(); if(!g.riw||!r) return ''; const k=g.riw;
@@ -95,7 +96,7 @@ const Himma=(()=>{
   const KS2='mus.hmSer'; let SER=ld(KS2,null); const saveS=()=>sv(KS2,SER);
   function entries(){ const r=RW(); if(!r) return []; const out=[]; for(const [im,ks] of r.IM) for(const k of ks){
       if(k==='khalaf_al_ashir'){ out.push({k:'ishaq',riw:k,lab:'إسحاق عن خلف العاشر',im}); out.push({k:'idris',riw:k,lab:'إدريس عن خلف العاشر',im}); }
-      else out.push({k,riw:k,lab:r.SN[k]+' عن '+im,im}); }
+      else out.push({k,riw:k,lab:r.SN[k]+' عن '+GEN(im),im}); }
     return out; }   // the ten imams in order: the Shatibiyya's fourteen rawis first, then the Durrah's six
   const entry=k=>entries().find(e=>e.k===k);
   const grp=e=>DUR.includes(e.riw)?'الدرة':'الشاطبية';
@@ -211,7 +212,7 @@ const Himma=(()=>{
       +'<label id="fDueL">أُتمّه قبل<input type="date" id="fDue" value="'+dkey(g.due||today()+30)+'"></label>'
       +'<div class="hmPlan" id="fPlan"></div><div class="hmRow"><button class="main" data-hm="save">احفظ الورد</button><button data-hm="back">رجوع</button></div></div>';
     return h; }
-  function qForm(k,w){ const r=RW(); if(!r) return ''; const im=imamOf(k)||'عاصم';
+  function qForm(k,w){ const r=RW(); if(!r) return ''; const im=(r.IM.find(x=>x[1].includes(k))||r.IM[4])[0];
     let h='<fieldset class="hmQF"><legend>القراءة التي تختم بها</legend><label>القراءة<select id="fImam">'+r.IM.map(([nm])=>'<option'+(nm===im?' selected':'')+'>'+nm+'</option>').join('')+'</select></label>';
     const ks=(r.IM.find(x=>x[0]===im)||r.IM[4])[1];
     h+='<label>الرواية<select id="fRiw">'+ks.map(x=>'<option value="'+x+'"'+(x===k?' selected':'')+'>'+E(x==='khalaf_al_ashir'?'إسحاق وإدريس':r.SN[x])+'</option>').join('')+'</select></label>';
