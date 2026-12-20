@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>cut builder</title>
 <style>body{font:13px monospace;margin:8px}#o{white-space:pre-wrap}</style>
 <div id="o"></div>
-<script src="cutter.js?v=9"></script>
+<script src="cutter.js?v=10"></script>
 <script>
 // A test tool, not part of the program. It runs cutter.js (the code the encyclopedia uses to cut a passage out of
 // a scanned page) on every passage of a book, and reports how many it found and which look wrong.
@@ -19,12 +19,14 @@ const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
   const AY=(s,a)=>AYM[s+':'+a]; const quran=new Set(); for(const u of Object.values(AYM)) for(const w of Cutter.norm(u).split(' ')) quran.add(w);
   const G=[]; idx.forEach((L,si)=>L.forEach(([f,pg],k)=>G.push({s:si+1,f,t:k+1<L.length?L[k+1][0]-1:LEN[si+1],pg})));
   log('groups '+G.length);
+  if(P.get('leaf')){ const lf=+P.get('leaf'), X=Cutter._; const V=await X.vocab(B,+(P.get('s')||1),quran);
+    const L=X.lines(B,await Cutter.raw(B,lf),lf,V,true); L.forEach((l,i)=>log(i+' c'+l.c+' '+l.x0+'-'+l.x1+'/'+l.y0+'-'+l.y1+' '+(l.why||'ok')+' '+l.w.slice(0,6).join(' '))); log('DONE'); return; }
   if(P.get('dbg')){ const [ds,df]=P.get('dbg').split(':').map(Number); const g=G.find(x=>x.s===ds&&x.f===df); const X=Cutter._;
     const V=await X.vocab(B,g.s,quran); const C=X.talk(V,g.f), A=Cutter.anchor(AY,g.s,g.f,g.t); log('pg '+g.pg+' C '+C.join(' ')+' | A '+A.join(' '));
     const L=[]; for(let lf=g.pg+B.off-1;lf<=g.pg+B.off+1;lf++){ for(const l of X.lines(B,await Cutter.raw(B,lf),lf,V)) L.push(l); }
     const c=X.best(L,C,0,1e9,0,null,4), a=X.best(L,A,0,1e9,0); log('c '+JSON.stringify(c)+' a '+JSON.stringify(a));
     const k=G.indexOf(g); for(const h of [G[k-1],g,G[k+1]]){ const r=await Cutter.cut({S:B,AY,quran,s:h.s,f:h.f,t:h.t,pg:h.pg,nx:G[G.indexOf(h)+1],thr}); log(h.s+':'+h.f+' pg '+h.pg+' -> '+JSON.stringify(r&&{how:r.how,sc:r.sc,at:r.at,p:r.pieces})); }
-    const lo=Math.max(0,(c.i||0)-30); L.length=Math.min(L.length,(c.i||0)+12); L.splice(0,lo); log('from '+lo);
+    const lo=P.get('lo')?+P.get('lo'):Math.max(0,(c.i||0)-30); L.length=Math.min(L.length,P.get('hi')?+P.get('hi'):(c.i||0)+12); L.splice(0,lo); log('from '+lo);
     L.forEach((l,i)=>log(i+' '+l.leaf+'/'+l.c+'/'+l.x0+'-'+l.x1+'/'+l.y0+'-'+l.y1+' '+l.w.join(' ')));
     log('DONE'); return; }
   const q=[]; for(let p=1;p<=B.last;p++) q.push(p+B.off); let done=0;

@@ -41,7 +41,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     return upto(norm(t.slice(at,at+600).replace(/\{[^}]*\}/g,' ')).split(' ').filter(Boolean),60); }
 
   // the lines of one page in reading order (right column first, top to bottom), each with its words
-  function lines(S,data,leaf,V){
+  function lines(S,data,leaf,V,keep){
     let L=[];
     for(const p of data||[]){ const bx=p.slice(1).filter(b=>b[2]<1e9&&b[3]>=0); if(!bx.length) continue;
       const w=norm(p[0]).split(' ').filter(Boolean), W=bx.reduce((s,b)=>s+(b[2]-b[0]),0)||1; let wi=0, acc=0;
@@ -63,8 +63,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(bi<0||bo<0.75*(l.x1-l.x0)) return -1; const [a,b]=cols[bi]; return (l.x1-b>70||(bi===0&&cols.length>1&&a-l.x0>70))?-1:bi; };
     // footnotes start at the first line low on the page that runs across two columns
     let foot=Infinity; if(cols.length>1) for(const l of L){ if(l.y0>maxY*0.6&&colOf(l)<0&&l.x1-l.x0>200) foot=Math.min(foot,l.y0); }
-    L=L.filter(l=>{ l.c=colOf(l); if(l.c<0) return false; if(l.y1<(S.head||0)) return false; if(l.y0>=foot-8) return false;
-      const n=l.w.length; if(n>=3&&V&&!V.weak){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3) return false; } return true; });
+    const why=l=>{ l.c=colOf(l); if(l.c<0) return 'col'; if(l.y1<(S.head||0)) return 'head'; if(l.y0>=foot-8) return 'foot';
+      const n=l.w.length; if(n>=3&&V&&!V.weak){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3) return 'noise'; } return ''; };
+    if(keep){ L.forEach(l=>l.why=why(l)); } else L=L.filter(l=>!why(l));
     L.sort((a,b)=>b.c-a.c||a.y0-b.y0);
     L.forEach(l=>l.leaf=leaf);
     return L;
