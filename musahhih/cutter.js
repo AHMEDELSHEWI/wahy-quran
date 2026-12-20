@@ -8,7 +8,9 @@
 (function(){
   const norm=s=>String(s).replace(/[یى]/g,'ي').replace(/ک/g,'ك').replace(/[ہھ]/g,'ه').replace(/[ٱأإآ]/g,'ا').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
     .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[^\u0621-\u064A ]+/g,' ').replace(/\s+/g,' ').trim();
-  const tri=s=>{ const t=new Set(); for(let i=0;i+3<=s.length;i++) t.add(s.slice(i,i+3)); return t; };
+  // the letter-triples of a list of words, each word on its own: the OCR does not always keep the words of a line in order
+const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(let i=0;i+3<=w.length;i++) t.add(w.slice(i,i+3)); } return t; };
+  const upto=(W,n)=>{ const r=[]; let c=0; for(const w of W){ if(c>=n) break; r.push(w); c+=w.length; } return r; };
   const CACHE='mus-ocr-v1', RAW=new Map(), VOC=new Map();
   const TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/';
 
@@ -32,11 +34,11 @@
         for(const x of j){ V.txt[x.ayah]=x.text; if(seen.has(x.text)) continue; seen.add(x.text); for(const w of norm(x.text).split(' ')) if(w.length>1) V.add(w); } }catch(e){ V.weak=true; }
       return V; })()); return VOC.get(k); }
   // the first words of the book's own explanation of ayah f (its paragraph marked {f} or {f ـ g}), without quoted ayat
-  function talk(V,f){ const t=V&&V.txt&&V.txt[f]; if(!t) return '';
+  function talk(V,f){ const t=V&&V.txt&&V.txt[f]; if(!t) return [];
     const re=/\{\s*(\d+)(?:\s*[ـ-]\s*(\d+))?\s*\}/g; let m, at=-1;
     while((m=re.exec(t))){ const a=+m[1], b=m[2]?+m[2]:a; if(a<=f&&f<=b){ at=re.lastIndex; break; } if(a>f) break; }
-    if(at<0) return '';
-    return norm(t.slice(at,at+600).replace(/\{[^}]*\}/g,' ')).replace(/ /g,'').slice(0,60); }
+    if(at<0) return [];
+    return upto(norm(t.slice(at,at+600).replace(/\{[^}]*\}/g,' ')).split(' ').filter(Boolean),60); }
 
   // the lines of one page in reading order (right column first, top to bottom), each with its words
   function lines(S,data,leaf,V){
@@ -63,25 +65,24 @@
   function anchor(AY,s,f,t){ let w=[];
     for(let a=f;a<=t&&w.join('').length<45;a++){ let x=norm(AY(s,a)||'').split(' ').filter(Boolean);
       if(a===1&&s!==1&&s!==9&&x[0]==='بسم') x=x.slice(4); w=w.concat(x); }
-    return w.slice(0,12).join(''); }
+    return upto(w,45); }
   // how much of the passage's first words a place on the page holds (0 to 1), and the best place
   function best(L,A,lo,hi,from,to){ to=Math.min(L.length,to==null?L.length:to); const TA=tri(A); let r={i:-1,k:0,sc:0};
-    if(TA.size<3) return r;
+    if(TA.size<4) return r;
     for(let i=from;i<to;i++){ const l=L[i]; if(l.leaf<lo) continue; if(l.leaf>hi) break;
-      for(let k=0;k<Math.max(1,l.w.length);k++){
-        const T=tri(l.w.slice(k).concat(L[i+1]?L[i+1].w:[],L[i+2]?L[i+2].w:[]).join('').slice(0,A.length+12));
-        let n=0; for(const x of TA) if(T.has(x)) n++; const sc=n/TA.size;
-        if(sc>r.sc+1e-9) r={i,k,sc}; } }
+      let W=l.w.concat(L[i+1]?L[i+1].w:[]); if(L[i+1]&&W.join('').length<80&&L[i+2]) W=W.concat(L[i+2].w);
+      const T=tri(W); let n=0; for(const x of TA) if(T.has(x)) n++; const sc=n/TA.size;
+      if(sc>r.sc+1e-9) r={i,k:0,sc}; }
     return r; }
 
   // where a passage starts: the ayat printed at its head; found by the ayat's words, or, when those are read badly,
   // by the first words of the book's explanation just under them and then back over the lines the ayat take
   function start(L,V,AY,g,off,thr,from){
     const lo=g.pg+off-1, hi=g.pg+off+1, A=anchor(AY,g.s,g.f,g.t);
-    const C=talk(V,g.f); const c=C?best(L,C,lo,hi,from):{i:-1,sc:0};
+    const C=talk(V,g.f); const c=C.length?best(L,C,lo,hi,from):{i:-1,sc:0};
     if(c.i>=0&&c.sc>=0.55){
       const back=Math.max(from,c.i-25); const a=best(L,A,0,1e9,back,c.i+1);
-      if(a.i>=0&&a.i<=c.i&&a.sc>=0.25&&(a.i<c.i||a.k<=c.k)) return {i:a.i,k:a.k,sc:c.sc,how:'both'};
+      if(a.i>=0&&a.i<=c.i&&a.sc>=0.3) return {i:a.i,k:a.k,sc:c.sc,how:'both'};
       // the ayat's letters over the letters of a line of this column, printed larger
       let n=0; for(let a2=g.f;a2<=g.t;a2++) n+=norm(AY(g.s,a2)||'').replace(/ /g,'').length;
       const col=L.filter(l=>l.leaf===L[c.i].leaf&&l.c===L[c.i].c).map(l=>l.w.join('').length).sort((x,y)=>x-y);
