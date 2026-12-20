@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قياس سرعة المصحح (أداة فحص)</title>
+<style>body{font:14px system-ui;margin:8px;background:#fff;color:#111}#out{white-space:pre-wrap;font:13px monospace;direction:ltr;text-align:left}iframe{width:390px;height:844px;border:1px solid #999}</style></head>
+<body>
+<div>أداة فحص للمطوّر: تقيس زمن ظهور أول صفحة وقلب الصفحات. ?cold=1 يمسح النسخة المحفوظة أولًا. ?page=N الصفحة.</div>
+<div id="out">…</div>
+<script>
+// opens the program in a 390x844 frame and measures: time to the first page picture, bytes fetched, long tasks, page turns
+const Q=new URLSearchParams(location.search), out=document.getElementById('out'), L=[]; const log=s=>{ L.push(s); out.textContent=L.join('\n'); document.title='PERF '+L.length; };
+(async()=>{
+  if(Q.has('cold')){ try{ for(const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for(const k of await caches.keys()) await caches.delete(k); log('cold: service worker + caches cleared'); }catch(e){ log('clear failed '+e); } }
+  const P=+Q.get('page')||50, f=document.createElement('iframe'), t0=performance.now();
+  f.src='index.html?page='+P+(Q.get('x')?'&'+Q.get('x'):''); document.body.appendChild(f);
+  let first=0, text=0; const W=()=>f.contentWindow, D=()=>f.contentDocument;
+  await new Promise(res=>{ const iv=setInterval(()=>{ try{ const d=D(); if(!d) return; const ld=d.getElementById('load');
+      if(!text&&d.getElementById('page')&&d.getElementById('page').children.length&&(!ld||ld.hidden||!ld.offsetParent)) text=performance.now()-t0;
+      const im=d.getElementById('pimg'); if(im&&im.complete&&im.naturalWidth>0&&!im.style.opacity){ first=performance.now()-t0; clearInterval(iv); res(); } }catch(e){} },10); setTimeout(()=>{ clearInterval(iv); res(); },60000); });
+  log('first page picture shown: '+Math.round(first)+' ms   (text ready '+Math.round(text)+' ms)');
+  await new Promise(r=>setTimeout(r,4000));
+  try{ const pf=W().performance, nav=pf.getEntriesByType('navigation')[0]; log('DOMContentLoaded '+Math.round(nav.domContentLoadedEventEnd)+' ms, load '+Math.round(nav.loadEventEnd)+' ms');
+    const rs=pf.getEntriesByType('resource'); let tb=0, by={}; for(const r of rs){ tb+=r.transferSize||0; const h=new URL(r.name).host; by[h]=(by[h]||0)+1; }
+    log('requests '+rs.length+'  transferred '+Math.round(tb/1024)+' KB  '+JSON.stringify(by));
+    for(const r of rs.filter(r=>r.duration>150).sort((a,b)=>b.duration-a.duration).slice(0,12)) log('  '+Math.round(r.startTime)+'+'+Math.round(r.duration)+'ms '+Math.round((r.transferSize||0)/1024)+'KB '+r.name.replace(/^https?:\/\/[^/]+/,'').slice(0,90));
+    const lt=W().__LT||[]; log('long tasks '+lt.length+', total '+Math.round(lt.reduce((s,x)=>s+x,0))+' ms, max '+Math.round(Math.max(0,...lt))+' ms');
+    const me=pf.memory; if(me) log('JS heap '+Math.round(me.usedJSHeapSize/1048576)+' MB');
+  }catch(e){ log('read failed '+e); }
+  // page turns: next page five times, timed until its picture is shown
+  const ts=[]; for(let i=1;i<=5;i++){ const s=performance.now(); try{ W().go(P+i,'next'); }catch(e){ log('go failed '+e); break; }
+    await new Promise(res=>{ const iv=setInterval(()=>{ const im=D().getElementById('pimg'); if(im&&im.complete&&im.naturalWidth>0&&!im.style.opacity&&im.alt.includes(W().AR?W().AR(P+i):String(P+i))){ clearInterval(iv); res(); } },5); setTimeout(()=>{ clearInterval(iv); res(); },15000); });
+    ts.push(Math.round(performance.now()-s)); await new Promise(r=>setTimeout(r,700)); }
+  log('page turns (ms until picture shown): '+ts.join(', '));
+  const er=W().__ERR||[]; log('errors '+er.length+(er.length?'\n  '+er.slice(0,10).join('\n  '):''));
+  log('DONE');
+})();
+</script></body></html>
