@@ -27,14 +27,14 @@ const ITEM='tkather13_202512', SUB='تفسير ابن كثير - ط أولاد �
   let tot=0; for(const g of GS){ g.at=tot; tot+=g.t.length; }
   // the rare letter-triples of each line, and where each is found
   const TL=L.map(l=>X.tri(l.w)), DF=new Map(); TL.forEach(T=>{ for(const x of T) DF.set(x,(DF.get(x)||0)+1); });
-  const IX=new Map(); TL.forEach((T,i)=>{ for(const x of T){ if(DF.get(x)>400) continue; let a=IX.get(x); if(!a) IX.set(x,a=[]); a.push(i); } });
+  const IX=new Map(); TL.forEach((T,i)=>{ for(const x of T){ if(DF.get(x)>3000) continue; let a=IX.get(x); if(!a) IX.set(x,a=[]); a.push(i); } });
   log('index '+IX.size);
   let ok=0, miss=[], back=[], last=-1; const rows={};
-  for(const g of GS){ const A=X.talk({txt:{[g.f]:g.t},lead:1},g.f), TA=[...X.tri(A)].filter(x=>(DF.get(x)||0)>0&&DF.get(x)<=400);
+  for(const g of GS){ const A=Cutter.norm(g.t.slice(0,700).replace(/\[\[[\s\S]*?\]\]/g,' ')).split(' ').filter(Boolean).slice(0,24), TA=[...X.tri(A)].filter(x=>(DF.get(x)||0)>0&&DF.get(x)<=3000);
     const exp=Math.round(L.length*g.at/tot), W=Math.round(L.length*0.06), lo=Math.max(0,exp-W), hi=exp+W;
-    const sc=new Map(); for(const x of TA){ for(const i of IX.get(x)||[]){ if(i<lo||i>hi+4) continue; for(let k=0;k<4;k++){ const j=i-k; if(j<lo) break; sc.set(j,(sc.get(j)||0)+1); } } }
+    const sc=new Map(); for(const x of TA){ const J=new Set(); for(const i of IX.get(x)||[]){ if(i<lo||i>hi+5) continue; for(let k=0;k<5;k++){ const j=i-k; if(j>=lo) J.add(j); } } for(const j of J) sc.set(j,(sc.get(j)||0)+1); }
     let bi=-1, bs=0; for(const [i,n] of sc){ const r=n/(TA.length||1); if(r>bs+1e-9||(Math.abs(r-bs)<1e-9&&i<bi)){ bs=r; bi=i; } }
-    if(bi>=0&&bs>=0.5&&TA.length>=6){ ok++; if(bi<last) back.push(g.s+':'+g.f); last=bi; (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(L[bi].v+1)+'.'+L[bi].leaf); }
+    if(bi>=0&&bs>=0.45&&TA.length>=8){ ok++; if(bi<last) back.push(g.s+':'+g.f); last=bi; (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(L[bi].v+1)+'.'+L[bi].leaf); }
     else miss.push(g.s+':'+g.f+'('+Math.round(bs*100)+'/'+TA.length+')'); }
   const out=[]; for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(','));
   log('groups '+GS.length+' out of order '+back.length+': '+back.slice(0,60).join(' '));
