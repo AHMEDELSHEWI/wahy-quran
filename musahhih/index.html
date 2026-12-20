@@ -910,7 +910,7 @@ let PRINT='img1405';
 let view=PRINT; try{ const v=localStorage.getItem('mus.view4'); view=(v==='imgtaj')?v:PRINT; }catch(e){}
 let TFRAME=true; try{ TFRAME=localStorage.getItem('mus.tframe')!=='0'; }catch(e){}
 let imagesOk=true, hidden=false; const IMGFAIL={};
-let FIRSTPAGE_R; const FIRSTPAGE=new Promise(r=>FIRSTPAGE_R=r);
+let FIRSTPAGE_R; const FIRSTPAGE=new Promise(r=>FIRSTPAGE_R=r); setTimeout(()=>FIRSTPAGE_R(),6000);   // resolved when the first page picture is on the screen (or after 6 s)
 function setView(v){ if(v==='print'||v==='text'||v==='imggreen') v=PRINT; view=v; aligned=false; try{localStorage.setItem('mus.view4',v)}catch(e){} render(); }
 function chipClass(a){ const k=a.s+':'+a.a, e=lastErrs[k]||[]; let c=''; if(e.some(x=>x.sev==='red')) c='red'; else if(e.length) c='yellow'; else if(doneUpto[k]) c='done'; return 'chip '+c+(sel===a?' sel':''); }
 // ---------- real page pictures with marks drawn on the words ----------
@@ -948,8 +948,8 @@ function marksFor(a){ // word index -> 'r' | 'y' | 'd'
       let f=base.findIndex(i=>i>=e.uth[0]&&i<Math.max(e.uth[1],e.uth[0]+1)), l=-1; base.forEach((i,j)=>{ if(i>=e.uth[0]&&i<Math.max(e.uth[1],e.uth[0]+1)) l=j; });
       if(f<0){ f=Math.max(0,base.filter(i=>i<e.uth[0]).length-1); l=f; } if(base.length) (m.L[w0]=m.L[w0]||[]).push([f/base.length,(l+1)/base.length,sv]); } }
   return m; }
-let BAN=null; fetch('data/banners.json?v=1').then(r=>r.json()).then(j=>{ BAN=j; if(hidden) drawOverlay(); }).catch(()=>{});
-let MKS=null; fetch('data/markers.json?v=1').then(r=>r.json()).then(j=>{ MKS=j; if(hidden) drawOverlay(); }).catch(()=>{});
+let BAN=null; FIRSTPAGE.then(()=>fetch('data/banners.json?v=1')).then(r=>r.json()).then(j=>{ BAN=j; if(hidden) drawOverlay(); }).catch(()=>{});
+let MKS=null; FIRSTPAGE.then(()=>fetch('data/markers.json?v=1')).then(r=>r.json()).then(j=>{ MKS=j; if(hidden) drawOverlay(); }).catch(()=>{});
 const MARK_SVG=n=>'<svg viewBox="0 0 60 66" aria-hidden="true"><path class="fl" d="M30 1.5c-2.2 0-3.6 1.6-3.6 3.4 0 1.3.7 2.3 1.6 2.9-2.8.3-5 1.4-6.4 3 1.9-.4 3.7-.3 5.2.3L30 13l3.2-1.9c1.5-.6 3.3-.7 5.2-.3-1.4-1.6-3.6-2.7-6.4-3 .9-.6 1.6-1.6 1.6-2.9 0-1.8-1.4-3.4-3.6-3.4z"/><circle class="o" cx="30" cy="39" r="24"/><circle class="i" cx="30" cy="39" r="19.5"/><path class="lf" d="M5.2 33c-3.4 1.2-4.6 4.6-3.2 7.4 1.6-2.6 3.6-3.6 5.4-3.6M54.8 33c3.4 1.2 4.6 4.6 3.2 7.4-1.6-2.6-3.6-3.6-5.4-3.6M17 18.5c-2.6-1.8-6-1.4-7.6.8 2.6.6 4.2 2 4.8 3.6M43 18.5c2.6-1.8 6-1.4 7.6.8-2.6.6-4.2 2-4.8 3.6"/><text x="30" y="40.5">'+n+'</text></svg>';
 function hideHTML(it,W,H,cache){ // hidden text, Tarteel-like: plain page, faint line guides, one same-size ornate marker per ayah
   const pct=(x,t)=>(x/t*100).toFixed(2)+'%', box=(c,x0,x1,y0,y1,inner)=>'<i class="'+c+'" style="left:'+pct(x0,W)+';top:'+pct(y0,H)+';width:'+pct(x1-x0,W)+';height:'+pct(y1-y0,H)+'">'+(inner||'')+'</i>';
