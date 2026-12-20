@@ -63,12 +63,35 @@ const Himma=(()=>{
     return '<i class="hmStrip" style="background:linear-gradient(to left,'+seg.join(',')+')"></i>'; }
 
   // ---------- goals (أوراد) ----------
-  let G=ld(KG,[]); const saveG=()=>sv(KG,G);
+  let G=ld(KG,[]); G.forEach(g=>{ if(!g.id) g.id=Math.random().toString(36).slice(2,9); }); const saveG=()=>sv(KG,G);
+  // ---------- a wird or khatma in a chosen qira'a, riwaya and tariq; each keeps its own last page ----------
+  const KC='mus.hmCur'; let CUR=(()=>{ try{ return localStorage.getItem(KC)||''; }catch(e){ return ''; } })();
+  const setCur=id=>{ CUR=id||''; try{ if(CUR) localStorage.setItem(KC,CUR); else localStorage.removeItem(KC); }catch(e){} bar(); };
+  const curG=()=>CUR?G.find(g=>g.id===CUR&&!g.arch):null;
+  const DUR=['ibn_wardan','ibn_jammaz','ruways','rawh','khalaf_al_ashir'];
+  const RW=()=>C.Riw||null;
+  function imamOf(k){ const r=RW(); if(!r) return ''; for(const [nm,ks] of r.IM) if(ks.includes(k)) return nm; return ''; }
+  function tqName(k){ return DUR.includes(k)?'من طريق الدرة':k==='warsh'?'من طريق الأزرق، من الشاطبية':'من طريق الشاطبية'; }
+  function wajhLine(k,w){ const W=window.RiwX&&RiwX.AWJUH[k]; if(!W||!w) return ''; const out=[]; for(const [id,,,opts] of W){ const c=opts.find(x=>x[0]===w[id]); if(c) out.push(c[1].split(' (')[0]); } return out.join('، '); }
+  function qLine(g){ const r=RW(); if(!g.riw||!r) return ''; const k=g.riw;
+    let t='بقراءة '+imamOf(k)+' '+(k==='khalaf_al_ashir'?'من روايتي إسحاق وإدريس':'برواية '+r.SN[k])+' '+tqName(k); const wl=wajhLine(k,g.wajh); return t+(wl?'، بوجه '+wl:'، بكل الأوجه'); }
+  function pgRange(g){ const [a,b]=range(g.kind,g.from,g.to); if(b<a) return null; return [C.pageOf(C.ayat[a]),C.pageOf(C.ayat[b])]; }
+  // the page the reader is on now: kept in the open khatma, if it is in its range and its riwaya is the one chosen
+  function onPage(p){ const g=curG(); if(!g){ bar(); return; } const r=pgRange(g); const same=!g.riw||!RW()||RW().cur()===g.riw;
+    if(r&&same&&p>=r[0]&&p<=r[1]&&g.pos!==p){ g.pos=p; saveG(); } bar(); }
+  function bar(){ let el=document.getElementById('hmCurBar'); const g=curG();
+    if(!g){ if(el) el.hidden=true; return; }
+    if(!el){ const row=document.querySelector('.pirow'); if(!row) return; el=document.createElement('div'); el.id='hmCurBar'; el.className='hmCur'; row.insertAdjacentElement('afterend',el); }
+    const r=pgRange(g), same=!g.riw||!RW()||RW().cur()===g.riw;
+    el.innerHTML='<button class="hmCurT" data-hmcur="open"><b>'+E(g.name)+'</b>'+(g.riw?' <span>'+E(qLine(g))+'</span>':'')+'<span>'+(same?(g.pos&&r?'صفحة '+ARn(g.pos)+' من '+ARn(r[1]):'لم تبدأ بعد'):'متوقفة: الرواية المختارة الآن غير روايتها')+'</span></button>'
+      +(same?'':'<button data-hmcur="back">تابعها</button>')+'<button data-hmcur="end" aria-label="الخروج من الختمة">خروج</button>';
+    el.hidden=false; }
   const VERB={hfz:'أحفظ',qr:'أقرأ',rj:'أراجع'}, EVERY={once:'مرة واحدة',day:'كل يوم',fri:'كل جمعة',night:'كل ليلة',week:'كل أسبوع'};
   const SHEIKH={Husary_128kbps:'الشيخ محمود خليل الحصري',Minshawy_Murattal_128kbps:'الشيخ محمد صديق المنشاوي',Ayman_Sowaid_64kbps:'الشيخ أيمن سويد'};
   function periodStart(g){ const t=today(); if(g.every==='day'||g.every==='night') return t; if(g.every==='week') return t-6;
     if(g.every==='fri'){ const wd=new Date(t*DAY).getUTCDay(); return t-((wd-5+7)%7); } return g.start; }
-  function progress(g){ const [a,b]=range(g.kind,g.from,g.to); if(b<a) return {p:0,done:0,n:0}; const ps=periodStart(g); let d=0; for(let i=a;i<=b;i++) if(L[i]>=ps) d++; const n=b-a+1; return {p:d/n,done:d,n,a,b}; }
+  function progress(g){ const [a,b]=range(g.kind,g.from,g.to); if(b<a) return {p:0,done:0,n:0};
+    if(g.every==='once'&&g.pos){ const r=pgRange(g); if(r){ const n=r[1]-r[0]+1, d=Math.max(0,Math.min(n,g.pos-r[0]+1)); return {p:d/n,done:d,n,a,b,pg:1}; } } const ps=periodStart(g); let d=0; for(let i=a;i<=b;i++) if(L[i]>=ps) d++; const n=b-a+1; return {p:d/n,done:d,n,a,b}; }
   function rangeName(g){ if(g.kind==='all') return 'القرآن كله'; const nm=g.kind==='surah'?(x=>'سورة '+C.D.names[x-1]):g.kind==='juz'?(x=>'الجزء '+ARn(x)):(x=>'الحزب '+ARn(x));
     return (!g.to||g.to===g.from)?nm(g.from):nm(g.from)+' إلى '+(g.kind==='surah'?'سورة '+C.D.names[g.to-1]:ARn(g.to)); }
   function plan(g){ const [a,b]=range(g.kind,g.from,g.to); if(b<a) return null; const pa=C.pageOf(C.ayat[a]), pb=C.pageOf(C.ayat[b]), pages=pb-pa+1;
@@ -78,6 +101,8 @@ const Himma=(()=>{
 
   const SUG=[
     {name:'ختمة في شهر',verb:'qr',kind:'all',from:1,to:1,every:'once',days:30,ic:'📖'},
+    {name:'ختمة برواية ورش عن نافع',verb:'qr',kind:'all',from:1,to:1,every:'once',days:60,riw:'warsh',ic:'📗'},
+    {name:'ختمة برواية قالون عن نافع',verb:'qr',kind:'all',from:1,to:1,every:'once',days:60,riw:'qalun',ic:'📘'},
     {name:'سورة الكهف كل جمعة',verb:'qr',kind:'surah',from:18,to:18,every:'fri',ic:'🕌'},
     {name:'سورة الملك كل ليلة',verb:'qr',kind:'surah',from:67,to:67,every:'night',ic:'🌙'},
     {name:'حفظ جزء عمّ',verb:'hfz',kind:'juz',from:30,to:30,every:'once',days:60,ic:'🌱'},
@@ -123,8 +148,8 @@ const Himma=(()=>{
     h+='<button class="main hmNew" data-hm="new">+ ورد جديد</button>';
     const cur=G.filter(g=>!g.arch);
     if(cur.length){ h+='<h3>أورادي</h3>'; cur.forEach((g,i)=>{ const pr=progress(g), pct=Math.round(pr.p*100), [a,b]=range(g.kind,g.from,g.to);
-      h+='<div class="hmGoal"><button class="hmGo" data-hmgo="'+G.indexOf(g)+'"><b>'+E(g.name)+'</b><span class="small">'+VERB[g.verb]+' '+E(rangeName(g))+'، '+EVERY[g.every]+(g.every==='once'&&g.due?'، حتى '+new Date(g.due*DAY).toLocaleDateString('ar-SA-u-nu-arab-ca-gregory',{day:'numeric',month:'long'}):'')+'</span>'
-        +'<span class="hmBar"><i style="width:'+pct+'%"></i></span><span class="small">'+(pct>=100?'تمّ بحمد الله ✓':'أنجزتَ '+ARn(pct)+'٪ ('+ARn(pr.done)+' من '+ARn(pr.n)+' آية)')+(g.rec?' · يعرض تلاوتك على '+E(SHEIKH[g.rec]||'الشيخ'):'')+'</span>'+(b>=a?strip(a,b):'')+'</button>'
+      h+='<div class="hmGoal'+(g.id===CUR?' on':'')+'"><button class="hmGo" data-hmgo="'+G.indexOf(g)+'"><b>'+E(g.name)+(g.id===CUR?' <em class="hmNow">مفتوحة الآن</em>':'')+'</b>'+(g.riw?'<span class="hmQ">'+E(qLine(g))+'</span>':'')+'<span class="small">'+VERB[g.verb]+' '+E(rangeName(g))+'، '+EVERY[g.every]+(g.every==='once'&&g.due?'، حتى '+new Date(g.due*DAY).toLocaleDateString('ar-SA-u-nu-arab-ca-gregory',{day:'numeric',month:'long'}):'')+'</span>'
+        +'<span class="hmBar"><i style="width:'+pct+'%"></i></span><span class="small">'+(pct>=100?'تمّ بحمد الله ✓':pr.pg?'وصلتَ إلى صفحة '+ARn(g.pos)+'، أنجزتَ '+ARn(pct)+'٪ ('+ARn(pr.done)+' من '+ARn(pr.n)+' صفحة)':'أنجزتَ '+ARn(pct)+'٪ ('+ARn(pr.done)+' من '+ARn(pr.n)+' آية)')+(g.rec?' · يعرض تلاوتك على '+E(SHEIKH[g.rec]||'الشيخ'):'')+'</span>'+(b>=a?strip(a,b):'')+'</button>'
         +'<button class="hmX" data-hmdel="'+G.indexOf(g)+'" aria-label="إزالة الورد">×</button></div>'; }); }
     else h+='<p class="small">لا ورد لك بعد. اختر واحدًا من هذه، أو أنشئ وردك بنفسك.</p>';
     h+='<h3>اقتراحات</h3><div class="hmSug">'+SUG.map((s,i)=>'<button data-hmsug="'+i+'"><span class="hmIc">'+s.ic+'</span><span>'+E(s.name)+'</span></button>').join('')+'</div>';
@@ -137,16 +162,29 @@ const Himma=(()=>{
       +'<label>نيتي<select id="fVerb">'+opt('hfz',g.verb,'أنوي أن أحفظ')+opt('qr',g.verb,'أنوي أن أقرأ')+opt('rj',g.verb,'أنوي أن أراجع')+'</select></label>'
       +'<label>المقدار<select id="fKind">'+opt('surah',g.kind,'سورة')+opt('juz',g.kind,'جزء')+opt('hizb',g.kind,'حزب')+opt('all',g.kind,'القرآن كله')+'</select></label>'
       +'<div class="hmRow" id="fRange"><label>من<select id="fFrom">'+list(g.kind)+'</select></label><label>إلى<select id="fTo">'+list(g.kind)+'</select></label></div>'
+      +qForm(g.riw==null?(RW()?RW().cur():'hafs'):g.riw,g.wajh||{})
       +'<label>التكرار<select id="fEvery">'+Object.entries(EVERY).map(([k,v])=>opt(k,g.every,v)).join('')+'</select></label>'
       +'<label id="fDueL">أُتمّه قبل<input type="date" id="fDue" value="'+dkey(g.due||today()+30)+'"></label>'
       +'<div class="hmPlan" id="fPlan"></div><div class="hmRow"><button class="main" data-hm="save">احفظ الورد</button><button data-hm="back">رجوع</button></div></div>';
     return h; }
+  function qForm(k,w){ const r=RW(); if(!r) return ''; const im=imamOf(k)||'عاصم';
+    let h='<fieldset class="hmQF"><legend>القراءة التي تختم بها</legend><label>القراءة<select id="fImam">'+r.IM.map(([nm])=>'<option'+(nm===im?' selected':'')+'>'+nm+'</option>').join('')+'</select></label>';
+    const ks=(r.IM.find(x=>x[0]===im)||r.IM[4])[1];
+    h+='<label>الرواية<select id="fRiw">'+ks.map(x=>'<option value="'+x+'"'+(x===k?' selected':'')+'>'+E(x==='khalaf_al_ashir'?'إسحاق وإدريس':r.SN[x])+'</option>').join('')+'</select></label>';
+    h+='<label>الطريق<select id="fTq"><option>'+E(tqName(k).replace('من طريق ',''))+'</option>'+(k==='warsh'?'<option disabled>الأصبهاني (لم يُدعم بعد)</option>':'')+'<option disabled>طيبة النشر (لم تُدعم بعد)</option></select></label>';
+    const W=window.RiwX&&RiwX.AWJUH[k]; if(W) h+=W.map(([id,title,,opts])=>'<label>'+E(title)+'<select class="fWj" data-wi="'+id+'">'+[['','كل الأوجه']].concat(opts.map(o=>[o[0],o[1]])).map(([v,l])=>'<option value="'+v+'"'+((w[id]||'')===v?' selected':'')+'>'+E(l)+'</option>').join('')+'</select></label>').join('');
+    return h+'<div class="small">تُفتح الختمة على هذه الرواية وبهذه الأوجه، ويصحّح البرنامج تلاوتك عليها، ولكل ختمة صفحتها التي وقفتَ عندها.</div></fieldset>'; }
   function readForm(){ const v=id=>document.getElementById(id).value; const kind=v('fKind'); let from=+v('fFrom')||1, to=+v('fTo')||from; if(to<from) [from,to]=[to,from];
     const due=Math.floor(new Date(v('fDue')).getTime()/DAY)||today()+30;
-    return {name:v('fName').trim()||'وردي',verb:v('fVerb'),kind,from,to,every:v('fEvery'),due,start:today()}; }
+    const riw=document.getElementById('fRiw')?v('fRiw'):null, wajh={}; document.querySelectorAll('#hmBody .fWj').forEach(x=>{ if(x.value) wajh[x.dataset.wi]=x.value; });
+    const g={name:v('fName').trim(),verb:v('fVerb'),kind,from,to,every:v('fEvery'),due,start:today()}; if(riw){ g.riw=riw; g.wajh=wajh; }
+    if(!g.name) g.name=riw&&RW()?(kind==='all'?'ختمة ':'وِرد ')+(riw==='khalaf_al_ashir'?'خلف العاشر':'برواية '+RW().SN[riw]):'وردي'; return g; }
   function wireForm(pre){ const B=document.getElementById('hmBody'); B.innerHTML=form(pre);
     if(pre){ document.getElementById('fFrom').value=pre.from; document.getElementById('fTo').value=pre.to; }
     const upd=()=>{ const g=readForm(); document.getElementById('fRange').hidden=g.kind==='all'; document.getElementById('fDueL').hidden=g.every!=='once'; const p=plan(g); document.getElementById('fPlan').textContent=p?'خطتك: '+p.txt:''; };
+    const reQ=(k)=>{ const keep=readForm(), nm=document.getElementById('fName').value; keep.riw=k; keep.wajh={}; wireForm(keep); document.getElementById('fName').value=nm; };
+    const fi=document.getElementById('fImam'); if(fi) fi.onchange=()=>{ const r=RW(); reQ((r.IM.find(x=>x[0]===fi.value)||r.IM[4])[1].slice(-1)[0]); };
+    const fr=document.getElementById('fRiw'); if(fr) fr.onchange=()=>reQ(fr.value);
     document.getElementById('fKind').onchange=()=>{ const k=document.getElementById('fKind').value, keep=readForm(); keep.kind=k; keep.from=1; keep.to=1; const nm=keep.name; wireForm(keep); document.getElementById('fName').value=nm; };
     ['fFrom','fTo','fEvery','fDue','fVerb'].forEach(id=>document.getElementById(id).onchange=upd); upd();
     B.dataset.pre=pre&&pre.rec?pre.rec:''; }
@@ -182,12 +220,17 @@ const Himma=(()=>{
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'})); a.download='wird.ics'; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),1000); }
 
   function startGoal(g){ const [a]=range(g.kind,g.from,g.to); if(a<0) return; if(g.rec) try{ C.Cmp.setRec(g.rec); }catch(e){}
-    document.getElementById('hmD').close(); const A=C.ayat[a]; C.select(A); C.go(C.pageOf(A)); const el=document.getElementById('selInfo'); if(el) el.textContent=g.rec?'ابدأ التسميع من هنا، ثم اضغط على أي آية واختر «قارن بالشيخ» لتعرض تلاوتك على '+(SHEIKH[g.rec]||'الشيخ')+'.':'وردك يبدأ من هنا: سورة '+C.D.names[A.s-1]+'، الآية '+ARn(A.a)+'.'; }
+    const r=RW(); if(g.riw&&r){ try{ r.set(g.riw); for(const [id] of (RiwX.AWJUH[g.riw]||[])) r.wajh(g.riw,id,(g.wajh||{})[id]||''); }catch(e){ console.warn(e); } }
+    const d=document.getElementById('hmD'); if(d&&d.open) d.close(); setCur(g.id); const A=C.ayat[a];
+    if(g.pos){ C.go(g.pos); const el=document.getElementById('selInfo'); if(el) el.textContent='تابع '+g.name+' من صفحة '+ARn(g.pos)+'.'; return; }
+    C.select(A); C.go(C.pageOf(A)); const el=document.getElementById('selInfo'); if(el) el.textContent=g.rec?'ابدأ التسميع من هنا، ثم اضغط على أي آية واختر «قارن بالشيخ» لتعرض تلاوتك على '+(SHEIKH[g.rec]||'الشيخ')+'.':'وردك يبدأ من هنا: سورة '+C.D.names[A.s-1]+'، الآية '+ARn(A.a)+'.'; }
 
+  document.addEventListener('click',ev=>{ const y=ev.target.closest&&ev.target.closest('[data-hmcur]'); if(!y) return; const k=y.dataset.hmcur, g=curG();
+    if(k==='end') setCur(''); else if(k==='back'&&g) startGoal(g); else if(k==='open') open('w'); });
   document.addEventListener('click',ev=>{ const x=ev.target.closest&&ev.target.closest('[data-hm],[data-hmgo],[data-hmdel],[data-hmsug],#hmD .tabs button'); if(!x||!x.closest('#hmD')) return;
     if(x.matches('#hmD .tabs button')){ tab=x.dataset.t; render(); return; }
     if(x.dataset.hmgo!=null) return startGoal(G[+x.dataset.hmgo]);
-    if(x.dataset.hmdel!=null){ if(confirm('أأزيل هذا الورد؟')){ G.splice(+x.dataset.hmdel,1); saveG(); render(); } return; }
+    if(x.dataset.hmdel!=null){ if(confirm('أأزيل هذا الورد؟')){ const gd=G[+x.dataset.hmdel]; if(gd&&gd.id===CUR) setCur(''); G.splice(+x.dataset.hmdel,1); saveG(); render(); } return; }
     if(x.dataset.hmsug!=null){ const s=SUG[+x.dataset.hmsug]; const g=Object.assign({},s); g.due=today()+(s.days||30); delete g.ic; delete g.days; return wireForm(g); }
     const k=x.dataset.hm;
     if(k==='new') wireForm(); else if(k==='back') render();
@@ -205,6 +248,6 @@ const Himma=(()=>{
     const s=()=>{ FB={det:+$('fbDet').checked,har:+$('fbHar').checked,snd:+$('fbSnd').checked,kind:$('fbKind').value,vib:+$('fbVib').checked}; sv(KF,FB); };
     ['fbDet','fbHar','fbSnd','fbKind','fbVib'].forEach(id=>$(id).onchange=s); $('fbTry').onclick=()=>play($('fbKind').value); }
 
-  function init(ctx){ if(ctx) C=ctx; chip(); settings(); newBadges(); }
-  return {ayah,on,off,mistake,filter,open,init,strip,range,chip,COL};
+  function init(ctx){ if(ctx) C=ctx; chip(); settings(); newBadges(); bar(); }
+  return {ayah,on,off,mistake,filter,open,init,strip,range,chip,COL,onPage};
 })();

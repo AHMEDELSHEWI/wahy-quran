@@ -191,12 +191,25 @@ public class MainActivity extends Activity {
 
     static boolean okKey(String k) { return k != null && k.matches("[A-Za-z0-9_-]{1,80}"); }
 
+    SharedPreferences statePrefs() { return getSharedPreferences("state", Context.MODE_PRIVATE); }
+    static boolean okState(String k) { return k != null && k.matches("mus\\.[A-Za-z0-9.]{1,30}"); }
+
     SharedPreferences libPrefs() { return getSharedPreferences("lib", Context.MODE_PRIVATE); }
 
     DownloadManager dm() { return (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE); }
 
     class Lib {
-        @JavascriptInterface public String version() { return "1"; }
+        @JavascriptInterface public String version() { return "2"; }
+
+        /** a copy of the reader's place (page, riwaya, khatmat) kept by the app itself, so it survives if the WebView storage is lost */
+        @JavascriptInterface public String keep(String k, String v) {
+            if (!okState(k) || v == null || v.length() > 300000) return "bad";
+            SharedPreferences.Editor e = statePrefs().edit();
+            if (v.isEmpty()) e.remove(k); else e.putString(k, v);
+            e.commit();
+            return "ok";
+        }
+        @JavascriptInterface public String kept(String k) { return okState(k) ? statePrefs().getString(k, null) : null; }
         // opens another app (only Masahif al-Taysir's) if it is installed, else its page on Google Play
         @JavascriptInterface public String openApp(String pkg) {
             if (!"com.alwa7y.mushaf.mushafapplication".equals(pkg)) return "no";
