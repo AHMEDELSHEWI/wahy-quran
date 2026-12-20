@@ -231,18 +231,22 @@ function make(CFG){
     if(good.length<3||good.length<C.length*0.5||fits[0]>40) return null;
     T.self=good[good.length>>1]; T.n=good.length; return T; }
   const blur3=(a,W,H)=>{ const o=new Uint8Array(W*H); for(let y=0;y<H;y++) for(let x=0;x<W;x++){ let s=0,n=0; for(let v=-1;v<=1;v++){ const Y=y+v; if(Y<0||Y>=H) continue; for(let u=-1;u<=1;u++){ const X=x+u; if(X<0||X>=W) continue; s+=a[Y*W+X]; n++; } } o[y*W+x]=s/n; } return o; };
+  // the ornament is printed a little smaller where a line is crowded (page 575): it is looked for at three sizes
+  const SCALES=[1,0.91,0.83];
+  const scalePts=(pts,sc)=>{ if(sc===1) return pts; const o=[]; for(let i=0;i<pts.length;i+=3) o.push(Math.round(pts[i]*sc),Math.round(pts[i+1]*sc),pts[i+2]); return o; };
   function findNums(P,R,B,cn,T){ const pts=ptsOf(T), tb=blur3(T.t,T.S,T.S), PB={W:P.W,H:P.H,lum:P.lumB||(P.lumB=blur3(P.lum,P.W,P.H))}, pc=[];
     // the first search is on softened pictures every second pixel (a thin outline one pixel off would not be seen), then each place is set exactly
     for(let i=0;i<pts.length;i+=6){ const x=pts[i]+T.hs, y=pts[i+1]+T.hs; pc.push(pts[i],pts[i+1],tb[y*T.S+x]); }
+    const PC=SCALES.map(sc=>scalePts(pc,sc)), PF=SCALES.map(sc=>scalePts(pts,sc));
     return cn.map((c,i)=>{ if(typeof c==='string') return null; const want=c.filter(t=>t.m).length; if(!want) return [];
       const [y0,y1]=B[i], bh=y1-y0, cyc=(y0+y1)/2, ya=Math.round(cyc-bh*0.32), yb=Math.round(cyc+bh*0.32), xa=Math.round(R.x0-T.hs*0.3), xb=Math.round(R.x1+T.hs*0.3), col=[];
-      for(let X=xa;X<=xb;X+=2){ let best=1e9,by=ya; for(let Y=ya;Y<=yb;Y+=2){ const v=fitAt(PB,X,Y,pc,best); if(v<best){ best=v; by=Y; } } col.push([best,X,by]); }
+      for(let X=xa;X<=xb;X+=2){ let best=1e9,by=ya,bs=0; for(let si=0;si<SCALES.length;si++) for(let Y=ya;Y<=yb;Y+=2){ const v=fitAt(PB,X,Y,PC[si],best); if(v<best){ best=v; by=Y; bs=si; } } col.push([best,X,by,bs]); }
       // the best places, each at least most of an ornament away from a better one
-      const ord=[...col].sort((a,b)=>a[0]-b[0]), pick=[]; for(const q of ord){ if(pick.length>=want) break; if(pick.some(p=>Math.abs(p[1]-q[1])<T.S*0.85)) continue; pick.push(q); } if(window.TDBG){ const c2=[]; for(const q of ord){ if(c2.length>=7) break; if(c2.some(p=>Math.abs(p[1]-q[1])<T.S*0.85)) continue; c2.push(q); } window.TDBG.push('L'+(i+1)+' w'+want+' R'+Math.round(R.x0)+'-'+Math.round(R.x1)+' S'+T.S+' c:'+c2.map(q=>q[1]+'@'+q[0].toFixed(0)).join(',')); }
+      const ord=[...col].sort((a,b)=>a[0]-b[0]), pick=[]; for(const q of ord){ if(pick.length>=want) break; if(pick.some(p=>Math.abs(p[1]-q[1])<T.S*0.8)) continue; pick.push(q); }
       if(window.TPAT) window.TPAT.push({P,T,line:i+1,picks:pick.map(q=>[q[1],q[2]])});
-    return pick.map(([v,X,Y])=>{ let b=1e9,bx=X,by=Y; for(let dy=-3;dy<=3;dy++) for(let dx=-3;dx<=3;dx++){ const s2=fitAt(P,X+dx,Y+dy,pts,b); if(s2<b){ b=s2; bx=X+dx; by=Y+dy; } }
-        return {cx:bx,cy:by,sc:b,ok:b<=Math.max(T.self*2.2,T.self+16)}; }).sort((a,b)=>b.cx-a.cx); }); }
-  function numPic(img,k,T,cx,cy){ try{ const Sn=Math.round(T.S*k), X0=Math.round((cx-T.hs)*k), Y0=Math.round((cy-T.hs)*k), c=document.createElement('canvas'); c.width=Sn; c.height=Sn; const x=c.getContext('2d');
+      return pick.map(([v,X,Y,si])=>{ let b=1e9,bx=X,by=Y,bs=si; for(let sj=Math.max(0,si-1);sj<=Math.min(SCALES.length-1,si+1);sj++) for(let dy=-3;dy<=3;dy++) for(let dx=-3;dx<=3;dx++){ const s2=fitAt(P,X+dx,Y+dy,PF[sj],b); if(s2<b){ b=s2; bx=X+dx; by=Y+dy; bs=sj; } }
+        return {cx:bx,cy:by,sc:b,z:SCALES[bs],ok:b<=Math.max(T.self*2.2,T.self+16)}; }).sort((a,b)=>b.cx-a.cx); }); }
+  function numPic(img,k,T,cx,cy,z){ z=z||1; try{ const Sn=Math.round(T.S*k*z), X0=Math.round((cx-T.hs*z)*k), Y0=Math.round((cy-T.hs*z)*k), c=document.createElement('canvas'); c.width=Sn; c.height=Sn; const x=c.getContext('2d');
     x.drawImage(img,X0,Y0,Sn,Sn,0,0,Sn,Sn); const m=document.createElement('canvas'); m.width=T.S; m.height=T.S; const mx=m.getContext('2d'), md=mx.createImageData(T.S,T.S);
     for(let p=0;p<T.S*T.S;p++){ md.data[p*4+3]=T.al[p]?255:0; } mx.putImageData(md,0,0); x.globalCompositeOperation='destination-in'; x.imageSmoothingEnabled=true; x.drawImage(m,0,0,Sn,Sn);
     return [X0,Y0,X0+Sn,Y0+Sn,c.toDataURL('image/png')]; }catch(e){ return null; } }
@@ -307,7 +311,7 @@ function make(CFG){
       bhs.sort((a,b)=>a-b); T=buildT(P,C,bhs[bhs.length>>1]||P.H/20); if(T) saveT(P.W,T); }
     if(T) NUM=findNums(P,R,B,cn,T);
     const ros=[]; // every ayah number really printed on the page: [y0,y1,x0,x1,[X0,Y0,X1,Y1,picture]] in the picture's own pixels
-    if(NUM) NUM.forEach((ln,i)=>{ if(!ln) return; const [y0,y1]=B[i], h=y1-y0; for(const f of ln){ if(!f.ok) continue; const pic=numPic(img,k,T,f.cx,f.cy); const q=[Math.round(y0*k),Math.round(y1*k),Math.round((f.cx-h*0.39)*k),Math.round((f.cx+h*0.39)*k)]; if(pic) q.push(pic); ros.push(q); } });
+    if(NUM) NUM.forEach((ln,i)=>{ if(!ln) return; const [y0,y1]=B[i], h=y1-y0; for(const f of ln){ if(!f.ok) continue; const pic=numPic(img,k,T,f.cx,f.cy,f.z); const q=[Math.round(y0*k),Math.round(y1*k),Math.round((f.cx-h*0.39)*k),Math.round((f.cx+h*0.39)*k)]; if(pic) q.push(pic); ros.push(q); } });
     if(window.TDBG) window.TDBG.push('nums '+(NUM?NUM.map((l,i)=>l&&l.length?(i+1)+':'+l.map(f=>f.sc.toFixed(1)+(f.ok?'':'!')).join('/'):'').filter(Boolean).join(' '):'no template')+' self='+(T?T.self.toFixed(1):'-'));
     const rows=cn.map((c,i)=>{ const [y0,y1]=B[i]; if(typeof c==='string') return [Math.round(y0*k),Math.round(y1*k),[]];
       const xs=cutLine(P,R,y0,y1,c,NUM&&NUM[i]), bx=[]; for(const [x0,x1] of xs) bx.push(Math.round(x0*k),Math.round(x1*k)); return [Math.round(y0*k),Math.round(y1*k),bx]; });
