@@ -114,7 +114,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
         if(T.some(l=>l.tall)) break; const h=T.reduce((s,l)=>s+l.y1-l.y0,0)/T.length;
         // a little less sure of the smaller letters: then the gap must be clear white and a line below must read like a note
         const nt=()=>T.some(l=>/برقم|سقط\s*من|زيادة\s*من|(^|\s)في\s+[خزم](?=\s|$|،|:)/.test((l.r||l.w||[]).join(' ')));
-        if(h<0.88*mh||(h<0.95*mh&&Y[k].y0-Y[k-1].y1>15&&nt())){ foot=Math.min(foot,Y[k].y0); break; } } }
+        // and the notes' first line stands a little in from the column's right edge, less than a paragraph's indent
+        const ind=medR-Math.max(...T.filter(l=>l.y0<Y[k].y0+150).map(l=>l.x1));
+        if(h<0.88*mh||(h<0.95*mh&&Y[k].y0-Y[k-1].y1>15&&ind>=12&&ind<=55&&nt())){ foot=Math.min(foot,Y[k].y0); break; } } }
     // the first note can stand close under the text: lines in the notes' smaller letters just above them belong to them
     if(S.fgap&&foot<Infinity){ const Y=L.filter(l=>l.y0<foot-8).sort((a,b)=>b.y0-a.y0);
       for(const l of Y){ if(l.y0<maxY*0.6||l.tall||l.y1-l.y0>=0.82*mh||foot-l.y0>140) break; foot=l.y0; } }
