@@ -245,7 +245,7 @@ function make(CFG){
       const ord=[...col].sort((a,b)=>a[0]-b[0]), pick=[]; for(const q of ord){ if(pick.length>=want) break; if(pick.some(p=>Math.abs(p[1]-q[1])<T.S*0.8)) continue; pick.push(q); }
       if(window.TPAT) window.TPAT.push({P,T,line:i+1,picks:pick.map(q=>[q[1],q[2]])});
       return pick.map(([v,X,Y,si])=>{ let b=1e9,bx=X,by=Y,bs=si; for(let sj=Math.max(0,si-1);sj<=Math.min(SCALES.length-1,si+1);sj++) for(let dy=-3;dy<=3;dy++) for(let dx=-3;dx<=3;dx++){ const s2=fitAt(P,X+dx,Y+dy,PF[sj],b); if(s2<b){ b=s2; bx=X+dx; by=Y+dy; bs=sj; } }
-        return {cx:bx,cy:by,sc:b,z:SCALES[bs],ok:b<=Math.max(T.self*2.2,T.self+16)}; }).sort((a,b)=>b.cx-a.cx); }); }
+        return {cx:bx,cy:by,sc:b,z:SCALES[bs]}; }).sort((a,b)=>b.cx-a.cx); }); }
   function numPic(img,k,T,cx,cy,z){ z=z||1; try{ const Sn=Math.round(T.S*k*z), X0=Math.round((cx-T.hs*z)*k), Y0=Math.round((cy-T.hs*z)*k), c=document.createElement('canvas'); c.width=Sn; c.height=Sn; const x=c.getContext('2d');
     x.drawImage(img,X0,Y0,Sn,Sn,0,0,Sn,Sn); const m=document.createElement('canvas'); m.width=T.S; m.height=T.S; const mx=m.getContext('2d'), md=mx.createImageData(T.S,T.S);
     for(let p=0;p<T.S*T.S;p++){ md.data[p*4+3]=T.al[p]?255:0; } mx.putImageData(md,0,0); x.globalCompositeOperation='destination-in'; x.imageSmoothingEnabled=true; x.drawImage(m,0,0,Sn,Sn);
@@ -309,7 +309,9 @@ function make(CFG){
         for(let y=Math.round(y0-b*0.1);y<=Math.round(y1+b*0.1);y++) for(let x=Math.max(Math.round(R.x0),Math.round(x0-b*0.1));x<=Math.min(Math.round(R.x1),Math.round(x1+b*0.1));x++){ const j=y*P.W+x; if(j>=0&&j<mid.length&&mid[j]){ sx+=x; sy+=y; sn++; } }
         C.push(sn?[sx/sn,sy/sn]:[(x0+x1)/2,(y0+y1)/2]); } });
       bhs.sort((a,b)=>a-b); T=buildT(P,C,bhs[bhs.length>>1]||P.H/20); if(T) saveT(P.W,T); }
-    if(T) NUM=findNums(P,R,B,cn,T);
+    if(T){ NUM=findNums(P,R,B,cn,T); // a number is kept when it fits about as well as the others of this page (scans differ in tone from page to page)
+      const all=[]; for(const l of NUM) if(l) for(const f of l) all.push(f.sc); all.sort((a,b)=>a-b); const m=all.length?all[all.length>>1]:T.self, lim=Math.max(T.self+16,m*1.6,m+10);
+      for(const l of NUM) if(l) for(const f of l) f.ok=f.sc<=lim; }
     const ros=[]; // every ayah number really printed on the page: [y0,y1,x0,x1,[X0,Y0,X1,Y1,picture]] in the picture's own pixels
     if(NUM) NUM.forEach((ln,i)=>{ if(!ln) return; const [y0,y1]=B[i], h=y1-y0; for(const f of ln){ if(!f.ok) continue; const pic=numPic(img,k,T,f.cx,f.cy,f.z); const q=[Math.round(y0*k),Math.round(y1*k),Math.round((f.cx-h*0.39)*k),Math.round((f.cx+h*0.39)*k)]; if(pic) q.push(pic); ros.push(q); } });
     if(window.TDBG) window.TDBG.push('nums '+(NUM?NUM.map((l,i)=>l&&l.length?(i+1)+':'+l.map(f=>f.sc.toFixed(1)+(f.ok?'':'!')).join('/'):'').filter(Boolean).join(' '):'no template')+' self='+(T?T.self.toFixed(1):'-'));
