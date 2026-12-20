@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iiif probe</title>
+<style>body{font:13px monospace;margin:6px;background:#fff}img{width:100%;border:1px solid #ccc;display:block;margin:4px 0}pre{white-space:pre-wrap}</style>
+<pre id="o"></pre><div id="c"></div>
+<script>
+// developer probe: the Internet Archive's IIIF manifest of an item (page pictures at their own resolution, readable by web pages)
+// ?ids=a,b&p=20 (&show=1 shows page p at full size, &fmt=png)
+const q=new URLSearchParams(location.search), ids=(q.get('ids')||'').split(',').filter(Boolean), P=+(q.get('p')||20), o=document.getElementById('o'), log=t=>o.textContent+=t+'\n';
+(async()=>{ for(const id of ids){ const t0=performance.now();
+  try{ const r=await fetch('https://iiif.archive.org/iiif/3/'+encodeURIComponent(id)+'/manifest.json'); const j=await r.json();
+    const cv=[]; const walk=x=>{ if(!x||typeof x!=='object') return; if(x.type==='Canvas') cv.push(x); for(const k of ['items','structures']) if(Array.isArray(x[k])) x[k].forEach(walk); }; walk(j);
+    const ranges=(j.items||[]).map(x=>x.type+':'+(x.items?x.items.length:0)).slice(0,6).join(' ');
+    log(id+' status '+r.status+' canvases '+cv.length+' top '+ranges+' in '+((performance.now()-t0)/1000).toFixed(1)+'s');
+    const c=cv[Math.min(P,cv.length-1)]; if(!c) continue;
+    const body=c.items&&c.items[0]&&c.items[0].items&&c.items[0].items[0]&&c.items[0].items[0].body; const svc=body&&body.service&&body.service[0];
+    log('  canvas '+c.width+'x'+c.height+' body '+(body&&body.id)+' svc '+(svc&&(svc.id||svc['@id'])));
+    if(q.get('show')&&svc){ const im=new Image(); const u=(svc.id||svc['@id'])+'/full/max/0/default.'+(q.get('fmt')||'jpg'); im.onload=()=>log('  loaded '+im.naturalWidth+'x'+im.naturalHeight+' '+u.slice(-60)); im.onerror=()=>log('  img error '+u); im.src=u; document.getElementById('c').appendChild(im); }
+  }catch(e){ log(id+' FAIL '+(e&&e.message||e)); } }
+  log('FINISHED'); })();
+</script>
