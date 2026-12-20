@@ -919,6 +919,7 @@ const IMGSET={imggreen:{src:p=>ScanGreen.src(p),scan:true,an:()=>ScanGreen}, // 
               imgtaj:{src:p=>'../assets/mushaf_pages/'+p+'.jpg',boxes:'data/boxes-taj.json?v=2',lay:'data/layouttaj.json?v=1'}};
 const SETDATA={}; const BSTATE={};
 try{ const p0=Math.max(1,Math.min(604,+new URLSearchParams(location.search).get('page')||+localStorage.getItem('mus.page')||1)), u0=IMGSET[view]&&IMGSET[view].src(p0);
+  page=p0; { const pi=$('pinfo'); if(pi&&!pi.textContent) pi.innerHTML='<span>صفحة '+AR(p0)+'</span>'; const r=$('pRange'); if(r) r.value=p0; }   // the page line shows the page being opened, not page 1
   if(u0){ const i=new Image(); if(IMGSET[view].scan) i.crossOrigin='anonymous'; try{ i.fetchPriority='high'; }catch(e){} i.src=u0; window.__P0=i; } }catch(e){}
 async function loadSet(v){ if(SETDATA[v]) return SETDATA[v]; const c=IMGSET[v]; if(c.scan) return (SETDATA[v]={boxes:{},paper:{},frame:{},crop:{},lay:LAY||{pages:[]}});
   const [b,l]=await Promise.all([fetch(c.boxes).then(r=>r.json()), c.lay.includes('1405')&&LAY?LAY:fetch(c.lay).then(r=>r.json())]);
