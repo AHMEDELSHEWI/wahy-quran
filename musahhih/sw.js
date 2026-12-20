@@ -1,6 +1,6 @@
 /* مُصحِّح التلاوة — keeps the program on the phone so it opens and corrects without internet. */
 const STATIC = 'static-v1';   // files whose address carries ?v=: a change always changes the address, so they are kept across versions
-const SHELL = 'shell-v213', PAGES = 'pages-v1', MEDIA = 'media-v1';
+const SHELL = 'shell-v214', PAGES = 'pages-v1', MEDIA = 'media-v1';
 const CORE = ['./', 'index.html', 'mawsua.html', 'data/saadi-pages.json?v=1', 'engine.js?v=31', 'riwaya.js?v=16', 'mqcut.js?v=3', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'adawat.js?v=10', 'tadabbur.js?v=3', 'dawabit.js?v=2', 'data/dawabit.json?v=2','gharib.js?v=1', 'wordrules.js?v=3', 'tafsir.js?v=4', 'cutter.js?v=15', 'ada.js?v=4', 'durus.js?v=6','himma.js?v=6','scan1405.js?v=48','mushafs.js?v=8','data/mushafs.json?v=1','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=5', 'data/hafs.json?v=2', 'data/extra.json?v=1', 'data/layout1405.json?v=1', 'data/markers.json?v=1', 'data/banners.json?v=1', 'infer-worker.js',
   'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
 // every file is fetched fresh from the site (never from the browser's own HTTP cache), so a new version never keeps an old file
