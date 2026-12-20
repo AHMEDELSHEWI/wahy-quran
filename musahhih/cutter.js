@@ -99,6 +99,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(l.x1-b>50||a-l.x0>50){ const p=pic[bi]||(pic[bi]={n:0,y0:1e9,y1:0}); p.n++; p.y0=Math.min(p.y0,l.y0); p.y1=Math.max(p.y1,l.y1); } }
     const inPic=l=>{ const p=pic[l.c]; if(cols.length<2||!p||p.n<4||p.y1-p.y0<400) return false; const m=(l.y0+l.y1)/2; return m>=p.y0-40&&m<=p.y1+40; };
     const hs=L.map(l=>l.y1-l.y0).sort((a,b)=>a-b), mh=hs[hs.length>>1]||60; for(const l of L) l.tall=l.y1-l.y0>1.6*mh;
+    if(S.qfirst) for(const l of L) if(l.tall&&l.y0>(S.head||0)+150) l.y0=Math.round(l.y1-1.15*mh);
     // footnotes start at the first line low on the page that runs across two columns
     let foot=Infinity; for(const l of L) if(l.fn&&l.y0>maxY*0.45) foot=Math.min(foot,l.y0);
     if(cols.length>1) for(const l of L){ if(l.y0>maxY*0.6&&colOf(l)<0&&l.x1-l.x0>200) foot=Math.min(foot,l.y0); }
@@ -119,11 +120,12 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
         // and the notes' first line stands a little in from the column's right edge, less than a paragraph's indent
         const ind=medR-Math.max(...T.filter(l=>l.y0<Y[k].y0+150).map(l=>l.x1));
         if(h<0.88*mh||(h<0.95*mh&&Y[k].y0-Y[k-1].y1>15&&ind>=12&&ind<=55&&nt())){ foot=Math.min(foot,Y[k].y0); break; } } }
-    // or, wherever the column's edge is: below a wide gap, low on the page, only lines in clearly smaller letters
+    // or, wherever the column's edge is: below a wide gap, low on the page, only lines in smaller letters
     if(S.fgap){ const Y=L.slice().sort((a,b)=>a.y0-b.y0), st=[]; for(let i=1;i<Y.length;i++) st.push(Y[i].y0-Y[i-1].y0);
       const ms=st.slice().sort((a,b)=>a-b)[st.length>>1]||75;
-      for(let k=1;k<Y.length;k++){ if(Y[k].y0<maxY*0.6||Y[k].y0>=foot||Y[k].y0-Y[k-1].y0<Math.max(110,1.5*ms)) continue; const T=Y.slice(k);
-        if(T.length>14||T.some(l=>l.tall)) continue; const h=T.reduce((s,l)=>s+l.y1-l.y0,0)/T.length; if(h<0.72*mh){ foot=Y[k].y0; break; } } }
+      for(let k=1;k<Y.length;k++){ const d=Y[k].y0-Y[k-1].y0; if(Y[k].y0<maxY*0.6||Y[k].y0>=foot||d<Math.max(110,1.5*ms)) continue; const T=Y.slice(k);
+        if(T.length>14||T.some(l=>l.tall)) continue; const h=T.reduce((s,l)=>s+l.y1-l.y0,0)/T.length;
+        if(h<0.72*mh||(h<0.82*mh&&d>=Math.max(150,1.8*ms))){ foot=Y[k].y0; break; } } }
     // the first note can stand close under the text: lines in the notes' smaller letters just above them belong to them
     if(S.fgap&&foot<Infinity){ const Y=L.filter(l=>l.y0<foot-8).sort((a,b)=>b.y0-a.y0);
       for(const l of Y){ if(l.y0<maxY*0.6||l.tall||l.y1-l.y0>=0.82*mh||foot-l.y0>140) break; foot=l.y0; } }
