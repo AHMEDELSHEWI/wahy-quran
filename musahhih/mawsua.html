@@ -407,9 +407,9 @@ async function tafFill(){ const my=++tseq, a=D.ayat[cur], el=$('tafT'), name=TNA
   el.innerHTML='<div class="small">جارٍ فتح '+esc(name)+'…</div>';
   if(SCANS[tcur]&&SCANS[tcur].ik){ let c=null; try{ c=await ikCut(a); }catch(e){}
     if(my!==tseq) return;
-    if(!c){ el.innerHTML='<div class="small">لم يُفتح موضع هذه الآية في '+esc(SCANS[tcur].name)+' الآن، ويحتاج إلى الإنترنت أول مرة. حاول بعد قليل.</div>'; return; }
-    el.innerHTML=c.pieces?cutHTML(c.slug,c):scanHTML(c.slug,c.page); return; }
-  if(SCANS[tcur]){ let pg; try{ pg=await scanPage(tcur,a); }catch(e){ if(my===tseq) el.innerHTML='<div class="small">يحتاج فهرس الصفحات إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return; }
+    if(c){ el.innerHTML=c.pieces?cutHTML(c.slug,c):scanHTML(c.slug,c.page); return; } }
+  // without the page index (not yet made, or no internet the first time) the book's text is shown as before
+  else if(SCANS[tcur]){ let pg; try{ pg=await scanPage(tcur,a); }catch(e){ if(my===tseq) el.innerHTML='<div class="small">يحتاج فهرس الصفحات إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return; }
     let c=null; try{ c=await cutOf(tcur,a); }catch(e){}
     if(my===tseq) el.innerHTML=c?cutHTML(tcur,c):scanHTML(tcur,pg); return; }
   let r; try{ r=await Tafsir.find(tcur,a.s,a.a); }catch(e){ if(my===tseq) el.innerHTML='<div class="small">يحتاج التفسير إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return; }
