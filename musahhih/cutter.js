@@ -244,7 +244,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     // and not the next passage's is one of these, and the passage goes on past it)
     let QW=[]; for(let x=o.f;x<=t;x++) QW=QW.concat(norm(o.AY(o.s,x)||'').split(' ').filter(Boolean)); const TQ=tri(QW);
     const HW=new Set(['القول','في','تاويل','قوله','قول','تعالي','جل','ثناوه','ذكره','عز','وجل']);
-    const sub=i=>{ let X=L[i].w.slice(); if(L[i+1]) X=X.concat(L[i+1].w); const T=tri(X.filter(w=>!HW.has(w))); if(T.size<6) return false; let n=0; for(const x of T) if(TQ.has(x)) n++; return n/T.size>=0.45; };
+    const sub=i=>{ let X=L[i].w.slice(); if(L[i+1]) X=X.concat(L[i+1].w); const T=tri(X.filter(w=>!HW.has(w))); if(T.size<6) return false; let n=0; for(const x of T) if(TQ.has(x)) n++; return n/T.size>=0.25; };
     const isH=l=>hd(l)&&!sub(L.indexOf(l));
     let end=-1;
     for(let round=0;round<8&&end<0;round++){ let first=-1;
