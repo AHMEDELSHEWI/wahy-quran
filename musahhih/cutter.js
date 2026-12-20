@@ -246,11 +246,13 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const HW=new Set(['القول','في','تاويل','قوله','قول','تعالي','جل','ثناوه','ذكره','عز','وجل']);
     const sub=i=>{ let X=L[i].w.slice(); if(L[i+1]) X=X.concat(L[i+1].w); const T=tri(X.filter(w=>!HW.has(w))); if(T.size<6) return false; let n=0; for(const x of T) if(TQ.has(x)) n++; return n/T.size>=0.25; };
     const isH=l=>hd(l)&&!sub(L.indexOf(l));
+    // (when the index knows where the next passage is, no heading well before that page ends this one unless it holds its ayat)
+    const minLeaf=o.nx&&o.nx.s===o.s&&o.nx.f===ng?o.nx.pg+off-1:-1;
     let end=-1;
     for(let round=0;round<8&&end<0;round++){ let first=-1;
       for(let i=a.i+1;i<L.length;i++){ const l=L[i];
         if(l.w[0]==='تفسير'&&l.w[1]==='سوره'){ end=i; break; }
-        if(isH(l)&&first<0) first=i;
+        if(isH(l)&&first<0&&l.leaf>=minLeaf) first=i;
         if(!TN){ if(isH(l)){ end=i; break; } continue; }
         // (the heading is the best such line among the next few: a line just above it may also hold some of its words)
         if(hqScore(L,i,TN)>=0.3&&!(sub(i)&&hqScore(L,i,TN)<0.45)){ let bs=0; end=i; for(let j=i;j<Math.min(L.length,i+12);j++){ const sc=hqScore(L,j,TN); if(sc>bs+0.02){ bs=sc; end=j; } } break; } }
