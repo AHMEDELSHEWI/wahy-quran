@@ -12,7 +12,7 @@ window.Tadabbur = (() => {
   // أسماء الأقسام كما تُعرض، وترتيبها
   const CAT = { 21: 'وقفات تدبرية', 12: 'البلاغة واللطائف', 8: 'الأحكام والآداب', 20: 'الموضوعات', 17: 'القصص', 15: 'الأمثال', 10: 'المناسبات', 11: 'أسباب النزول', 6: 'المشكل', 13: 'الأساليب', 16: 'المبهمات' };
   const ORDER = [21, 12, 8, 17, 15, 10, 11, 20, 6, 13, 16];
-  let IDX = null, LOADING = null, VERSION = '', TOTAL = 0;
+  let IDX = null, KEYS = null, LOADING = null, VERSION = '', TOTAL = 0;
 
   async function raw(onp) {
     let res = null;
@@ -123,8 +123,10 @@ window.Tadabbur = (() => {
     b.innerHTML = h + foot(); show(d);
     const q = b.querySelector('#tdbQ'); q.onkeydown = e => { if (e.key === 'Enter') find(q.value); }; }
   function find(q) { const r = document.getElementById('tdbR'); if (!r) return; const nq = norm(q); if (nq.length < 2) { r.innerHTML = ''; return; } const W = nq.split(' ');
-    const out = []; for (const [k, L] of IDX) { for (const x of L) { const n = x._n || (x._n = norm(x.t)); if (W.every(w => n.includes(w))) { out.push([k, x]); if (out.length >= 80) break; } } if (out.length >= 80) break; }
-    const I = C().idx(); r.innerHTML = '<div class="small" style="margin:6px 0">' + (out.length ? (out.length >= 80 ? 'أول ٨٠ وقفة فيها: ' : NUM(out.length) + ' فيها: ') + esc(q) : 'لم أجد وقفة فيها: ' + esc(q)) + '</div>'
+    if (!KEYS) KEYS = [...IDX.keys()].sort((p, q) => { const [a, b] = p.split(':').map(Number), [c, d] = q.split(':').map(Number); return a - c || b - d; });
+    const out = [], seen = new Set(); let all = 0;
+    for (const k of KEYS) for (const x of IDX.get(k)) { const n = x._n || (x._n = norm(x.t)); if (!W.every(w => n.includes(w))) continue; const h = n.slice(0, 120); if (seen.has(h)) continue; seen.add(h); all++; if (out.length < 80) out.push([k, x]); }
+    const I = C().idx(); r.innerHTML = '<div class="small" style="margin:6px 0">' + (out.length ? (all > 80 ? 'وجدت ' + AR(all) + ' وقفة فيها «' + esc(q) + '»، وهذه أول ٨٠ منها بترتيب المصحف:' : NUM(all) + ' فيها «' + esc(q) + '»، بترتيب المصحف:') : 'لم أجد وقفة فيها: ' + esc(q)) + '</div>'
       + out.map(([k, x]) => { const a = I[k]; return '<div class="pl" data-k="' + k + '"><span>' + esc(x.t.length > 140 ? x.t.slice(0, 140) + '…' : x.t) + '</span><span class="small">' + (a ? esc(name(a.s) + ' ' + AR(a.a)) : k) + '</span></div>'; }).join(''); }
   async function shareCard(x, a) { const W = 1080, pad = 80, cv = document.createElement('canvas'), g = cv.getContext('2d');
     const qf = '"KFGQPC Local","Amiri Quran Local",serif', tf = '"Amiri","Noto Naskh Arabic","Segoe UI",serif'; try { await document.fonts.load('40px "Amiri Quran Local"'); } catch (e) {}
