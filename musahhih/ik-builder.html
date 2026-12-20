@@ -21,17 +21,24 @@ const ITEM='tkather13_202512', SUB='تفسير ابن كثير - ط أولاد �
   // one stream of lines through the whole book
   const X=Cutter._, L=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n;lf++){ const d=RAW[vi+':'+lf]; if(!d) continue; for(const l of X.lines({...x.S,tall:1},d,lf,null)){ l.v=vi; L.push(l); } } });
   log('lines '+L.length);
-  let pos=0, ok=0, miss=[], out=[];
-  for(let s=1;s<=114;s++){ let j=[]; try{ j=await fetch(TAF+s+'.json').then(r=>r.json()); }catch(e){ log('taf '+s+' '+e); }
-    const G=[]; let prev=null; for(const x of j){ if(x.text===prev) continue; prev=x.text; G.push({f:x.ayah,t:x.text}); }
-    const row=[];
-    for(const g of G){ const Vt={txt:{[g.f]:g.t},lead:1}; const A=X.talk(Vt,g.f);
-      const span=Math.ceil((g.t.length/2600+8)*40);
-      const b=X.best(L,A,-1,1e9,pos,pos+span,4);
-      if(b.i>=0&&b.sc>=0.5){ ok++; pos=b.i+1; row.push(g.f+'.'+(L[b.i].v+1)+'.'+L[b.i].leaf); } else miss.push(s+':'+g.f+'('+Math.round(b.sc*100)+')'); }
-    out.push(row.join(',')); if(s%10===0) log('surah '+s+' ok '+ok);
-  }
-  log('found '+ok+' missing '+miss.length+': '+miss.join(' '));
+  // every passage's text first, to know roughly where in the book it should be (by the share of text before it)
+  const GS=[]; for(let s=1;s<=114;s++){ let j=[]; try{ j=await fetch(TAF+s+'.json').then(r=>r.json()); }catch(e){ log('taf '+s+' '+e); }
+    let prev=null; for(const x of j){ if(x.text===prev) continue; prev=x.text; GS.push({s,f:x.ayah,t:x.text}); } if(s%20===0) log('text '+s); }
+  let tot=0; for(const g of GS){ g.at=tot; tot+=g.t.length; }
+  // the rare letter-triples of each line, and where each is found
+  const TL=L.map(l=>X.tri(l.w)), DF=new Map(); TL.forEach(T=>{ for(const x of T) DF.set(x,(DF.get(x)||0)+1); });
+  const IX=new Map(); TL.forEach((T,i)=>{ for(const x of T){ if(DF.get(x)>400) continue; let a=IX.get(x); if(!a) IX.set(x,a=[]); a.push(i); } });
+  log('index '+IX.size);
+  let ok=0, miss=[], back=[], last=-1; const rows={};
+  for(const g of GS){ const A=X.talk({txt:{[g.f]:g.t},lead:1},g.f), TA=[...X.tri(A)].filter(x=>(DF.get(x)||0)>0&&DF.get(x)<=400);
+    const exp=Math.round(L.length*g.at/tot), W=Math.round(L.length*0.06), lo=Math.max(0,exp-W), hi=exp+W;
+    const sc=new Map(); for(const x of TA){ for(const i of IX.get(x)||[]){ if(i<lo||i>hi+4) continue; for(let k=0;k<4;k++){ const j=i-k; if(j<lo) break; sc.set(j,(sc.get(j)||0)+1); } } }
+    let bi=-1, bs=0; for(const [i,n] of sc){ const r=n/(TA.length||1); if(r>bs+1e-9||(Math.abs(r-bs)<1e-9&&i<bi)){ bs=r; bi=i; } }
+    if(bi>=0&&bs>=0.5&&TA.length>=6){ ok++; if(bi<last) back.push(g.s+':'+g.f); last=bi; (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(L[bi].v+1)+'.'+L[bi].leaf); }
+    else miss.push(g.s+':'+g.f+'('+Math.round(bs*100)+'/'+TA.length+')'); }
+  const out=[]; for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(','));
+  log('groups '+GS.length+' out of order '+back.length+': '+back.slice(0,60).join(' '));
+  log('found '+ok+' missing '+miss.length+': '+miss.slice(0,150).join(' '));
   document.getElementById('j').textContent='VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';');
   log('DONE');
  }catch(e){ log('ERR '+e.stack); } })();

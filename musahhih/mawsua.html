@@ -193,11 +193,17 @@ let seq=0;
 // ---------- the printed book itself: the page of a scanned edition, read from archive.org one page at a time ----------
 // Each of these editions prints the mushaf page with its tafsir beside it, page for page (604 pages), so the ayah's
 // mushaf page is the book's page. Pictures come at the scan's full size and stay on the device once seen.
+const VOLS_IK=[[551,-1],[531,-1],[484,-1],[404,-1],[434,-1],[510,-1],[498,-1],[482,-1],[463,-1],[534,-1],[390,-1],[369,-1],[568,-1],[538,-1],[392,-1]];
 const SCANS={
   'ar-tafsir-muyassar':{item:'ozkorallh_20181029_2134',br:['ia803101','ia903101'],dir:'/18/items/ozkorallh_20181029_2134',stem:'ar_tafseer_meesr_b',off:-1,last:604,name:'التفسير الميسر',ed:'نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة'},
   'ar-tafsir-al-mukhtasar':{item:'tafseer_201605',br:['ia800807','ia600807'],dir:'/7/items/tafseer_201605',stem:'tafseer',off:-1,last:604,name:'المختصر في التفسير',ed:'مركز تفسير للدراسات القرآنية، الطبعة الثانية، بهامش مصحف المدينة'},
   // a book with its own pages: data/saadi-pages.json gives, per surah, [first ayah of each passage, printed page]
   // (built from al-Shamela's table of contents of the same edition, book 42)
+  // a book in several volumes: data/ibnkathir-idx.json gives, per surah, [first ayah of each passage, volume, leaf of the scan]
+  // (found by ik-builder.html from the archive's own OCR of the 15 volumes and the open text of Ibn Kathir)
+  'ar-tafsir-ibn-kathir':{item:'tkather13_202512',br:['ia800401'],sub:'تفسير ابن كثير - ط أولاد الشيخ',dir:'/28/items/tkather13_202512/تفسير ابن كثير - ط أولاد الشيخ',
+    vols:VOLS_IK,ik:'data/ibnkathir-idx.json?v=1',cut:1,vocab:'ar-tafsir-ibn-kathir',lead:1,tall:1,span:20,head:0,
+    name:'تفسير القرآن العظيم (تفسير ابن كثير)',ed:'طبعة أولاد الشيخ للتراث، محققة مع تخريج الأحاديث والآثار والحكم عليها'},
   'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
 };
 const scanIdx={};
@@ -207,7 +213,7 @@ async function scanPage(slug,a){ const S=SCANS[slug]; if(!S.idx) return pageOf(c
   for(const [f,pg] of L){ if(f<=a.a) p=pg; else break; }
   return p; }
 const pad4=n=>String(n).padStart(4,'0');
-function scanURL(S,page,w){ const leaf=page+S.off; return 'https://iiif.archive.org/image/iiif/2/'+encodeURIComponent(S.item+'/'+S.stem+'_jp2.zip/'+S.stem+'_jp2/'+S.stem+'_'+pad4(leaf)+'.jp2')+'/full/'+(w||'max')+'/0/default.jpg'; }
+function scanURL(S,page,w){ const leaf=page+S.off; return 'https://iiif.archive.org/image/iiif/2/'+encodeURIComponent(S.item+'/'+(S.sub?S.sub+'/':'')+S.stem+'_jp2.zip/'+S.stem+'_jp2/'+S.stem+'_'+pad4(leaf)+'.jp2')+'/full/'+(w||'max')+'/0/default.jpg'; }
 // the same page at the same full size from the archive's own book reader, used when its image service does not answer
 function scanURL2(S,page,i){ const leaf=page+S.off, f=S.stem+'_jp2/'+S.stem+'_'+pad4(leaf)+'.jp2';
   return 'https://'+S.br[i]+'.us.archive.org/BookReader/BookReaderImages.php?zip='+encodeURIComponent(S.dir+'/'+S.stem+'_jp2.zip').replace(/%2F/g,'/')+'&file='+encodeURIComponent(f).replace(/%2F/g,'/')+'&id='+S.item+'&scale=1&rotate=0'; }
@@ -229,7 +235,25 @@ async function cutOf(slug,a){ const S=SCANS[slug]; if(!S.cut||!window.Cutter) re
   if(!r||r.miss||!r.pieces) return null;
   try{ localStorage.setItem(key,JSON.stringify(r.pieces)); }catch(e){}
   return {from:g.f,to:g.t,pieces:r.pieces}; }
-function leafBase(S,leaf){ return 'https://iiif.archive.org/image/iiif/2/'+encodeURIComponent(S.item+'/'+S.stem+'_jp2.zip/'+S.stem+'_jp2/'+S.stem+'_'+pad4(leaf)+'.jp2'); }
+// Ibn Kathir: the passage's volume and leaf from the index, then the passage cut out of its pages like al-Sa'di's
+const ikIdx={};
+function ikVol(v){ const B=SCANS['ar-tafsir-ibn-kathir'], k='ar-tafsir-ibn-kathir#'+v;
+  if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,stem:'tkather'+String(v).padStart(2,'0'),off:B.vols[v-1][1],last:B.vols[v-1][0]-1+B.vols[v-1][1]*-1}); return k; }
+async function ikCut(a){ const B=SCANS['ar-tafsir-ibn-kathir'];
+  if(!ikIdx.d) ikIdx.d=fetch(B.ik).then(r=>r.json()); const I=await ikIdx.d;
+  const L=I[a.s-1]||[]; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a.a) k=i; else break; }
+  if(k<0) return null;
+  const [f,v,leaf]=L[k], slug=ikVol(v), S=SCANS[slug], t=k+1<L.length?L[k+1][0]-1:suraLen(a.s);
+  const key='mus.cut7.'+slug+'.'+a.s+':'+f;
+  try{ const p=JSON.parse(localStorage.getItem(key)||'null'); if(p) return {slug,from:f,to:t,pieces:p}; }catch(e){}
+  let nx=null; const nn=k+1<L.length?[a.s,L[k+1]]:(I[a.s]&&I[a.s][0]?[a.s+1,I[a.s][0]]:null);
+  if(nn&&nn[1][1]===v){ const M=I[nn[0]-1], j=M.indexOf(nn[1]); nx={s:nn[0],f:nn[1][0],t:j+1<M.length?M[j+1][0]-1:suraLen(nn[0]),pg:nn[1][2]}; }
+  if(!quranW){ quranW=new Set(); for(const x of D.ayat) for(const w of Cutter.norm(x.u).split(' ')) quranW.add(w); }
+  const r=await Promise.race([Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1}),AY:ayText,quran:quranW,s:a.s,f,t,pg:leaf,nx}),new Promise(res=>setTimeout(()=>res(null),20000))]);
+  if(!r||r.miss||!r.pieces) return {slug,page:leaf-S.off};
+  try{ localStorage.setItem(key,JSON.stringify(r.pieces)); }catch(e){}
+  return {slug,from:f,to:t,pieces:r.pieces}; }
+function leafBase(S,leaf){ return 'https://iiif.archive.org/image/iiif/2/'+encodeURIComponent(S.item+'/'+(S.sub?S.sub+'/':'')+S.stem+'_jp2.zip/'+S.stem+'_jp2/'+S.stem+'_'+pad4(leaf)+'.jp2'); }
 function leafBR(S,leaf,i){ const f=S.stem+'_jp2/'+S.stem+'_'+pad4(leaf)+'.jp2';
   return 'https://'+S.br[i]+'.us.archive.org/BookReader/BookReaderImages.php?zip='+encodeURIComponent(S.dir+'/'+S.stem+'_jp2.zip').replace(/%2F/g,'/')+'&file='+encodeURIComponent(f).replace(/%2F/g,'/')+'&id='+S.item+'&scale=1&rotate=0'; }
 function cutHTML(slug,c){ const S=SCANS[slug];
@@ -381,6 +405,10 @@ function mutFill(){ if(!D||!$('mutT')) return; const a=D.ayat[cur];
 let tseq=0;
 async function tafFill(){ const my=++tseq, a=D.ayat[cur], el=$('tafT'), name=TNAME(tcur);
   el.innerHTML='<div class="small">جارٍ فتح '+esc(name)+'…</div>';
+  if(SCANS[tcur]&&SCANS[tcur].ik){ let c=null; try{ c=await ikCut(a); }catch(e){}
+    if(my!==tseq) return;
+    if(!c){ el.innerHTML='<div class="small">لم يُفتح موضع هذه الآية في '+esc(SCANS[tcur].name)+' الآن، ويحتاج إلى الإنترنت أول مرة. حاول بعد قليل.</div>'; return; }
+    el.innerHTML=c.pieces?cutHTML(c.slug,c):scanHTML(c.slug,c.page); return; }
   if(SCANS[tcur]){ let pg; try{ pg=await scanPage(tcur,a); }catch(e){ if(my===tseq) el.innerHTML='<div class="small">يحتاج فهرس الصفحات إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return; }
     let c=null; try{ c=await cutOf(tcur,a); }catch(e){}
     if(my===tseq) el.innerHTML=c?cutHTML(tcur,c):scanHTML(tcur,pg); return; }
