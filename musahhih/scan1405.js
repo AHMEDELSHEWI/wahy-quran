@@ -317,11 +317,11 @@ function make(CFG){
     // what is printed inside it, eight-connected: letters, the ayah rings, and the scallops of the rim that reach in
     const D=new Int32Array(N); let m=0; const ps=[];
     for(let y=ov.y0;y<=ov.y1;y++) for(let x=Lx[y];x>=0&&x<=Rx[y];x++){ const j0=y*W+x; if(LT[j0]||D[j0]) continue; m++; D[j0]=m; st.push(j0);
-      let c=0,x0=W,y0=H,x1=0,y1=0,edge=false;
-      while(st.length){ const j=st.pop(), yy=(j/W)|0, xx=j-yy*W; c++; if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(yy<y0)y0=yy; if(yy>y1)y1=yy;
+      let c=0,cc=0,x0=W,y0=H,x1=0,y1=0,edge=false;
+      while(st.length){ const j=st.pop(), yy=(j/W)|0, xx=j-yy*W; c++; if(sat[j]>45) cc++; if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(yy<y0)y0=yy; if(yy>y1)y1=yy;
         if(!edge&&(!inI(xx-2,yy)||!inI(xx+2,yy)||!inI(xx,yy-2)||!inI(xx,yy+2))) edge=true;
         for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const X=xx+dx, Y=yy+dy; if(!inI(X,Y)) continue; const t=Y*W+X; if(!LT[t]&&!D[t]){ D[t]=m; st.push(t); } } }
-      ps.push({id:m,c,x0,y0,x1,y1,edge}); }
+      ps.push({id:m,c,x0,y0,x1,y1,edge,rim:edge&&cc>c*0.15}); } // a letter close to the rim is black; the rim's scallops are gold and green
     // an ayah ring: a closed piece about a line high, not touching the rim, with a wide hollow for its digit
     const rings=[];
     for(const q of ps){ if(q.edge) continue; const w=q.x1-q.x0+1, h=q.y1-q.y0+1; if(h<H*0.016||h>H*0.05||w<h*0.55||w>h*1.1||q.c<w*h*0.25) continue;
@@ -343,7 +343,7 @@ function make(CFG){
     const B=cn.map((c,i)=>[a+b*i-b/2,a+b*i+b/2]);
     if(typeof cn[0]==='string'&&cn[0]!=='B'){ B[0]=T?[cs[T].y0,cs[T].y1]:[ov.y0-b*1.6,ov.y0-b*0.6]; }
     // the cover may reach everything inside the oval but the scallops of its rim (and two pixels round them)
-    const E=new Uint8Array(N); for(const q of ps) if(q.edge) for(let y=q.y0;y<=q.y1;y++) for(let x=q.x0;x<=q.x1;x++) if(D[y*W+x]===q.id) for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++){ const X=x+dx, Y=y+dy; if(X>=0&&Y>=0&&X<W&&Y<H) E[Y*W+X]=1; }
+    const E=new Uint8Array(N); for(const q of ps) if(q.rim) for(let y=q.y0;y<=q.y1;y++) for(let x=q.x0;x<=q.x1;x++) if(D[y*W+x]===q.id) for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++){ const X=x+dx, Y=y+dy; if(X>=0&&Y>=0&&X<W&&Y<H) E[Y*W+X]=1; }
     const shape=[]; for(let y=ov.y0;y<=ov.y1;y++){ if(Lx[y]<0) continue; let s=-1; for(let x=Lx[y];x<=Rx[y]+1;x++){ const on=x<=Rx[y]&&!E[y*W+x]; if(on&&s<0) s=x; else if(!on&&s>=0){ shape.push(Math.round(s*k),Math.round(y*k),Math.round((x-s)*k),Math.ceil(k)); s=-1; } } }
     // each ring cut from the page with its hollow, on white paper like the page
     const pm=String(P.paper||'').match(/(\d+),(\d+),(\d+)/), pc=pm?[+pm[1],+pm[2],+pm[3]]:[255,253,243];
