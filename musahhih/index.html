@@ -7,7 +7,9 @@
 <title>مُصحِّح التلاوة</title>
 <meta name="claude:search" content="صفحة عربية لتصحيح تلاوة القرآن برواية حفص حرفًا حرفًا. تعرض صفحات المصحف الـ 604، ويختار القارئ آية ويرفع تسجيله، فيظهر الحرف الخطأ بالأحمر مع الحكم التجويدي والبيت الدال عليه من تحفة الأطفال أو الجزرية. تشبه تطبيقات التسميع والتصحيح مثل ترتيل، بخلفية بيضاء وخط مصحفي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://iiif.archive.org" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 @font-face{font-family:"Amiri Quran Local";src:url(fonts/amiri-quran.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"KFGQPC Local";src:local("KFGQPC HAFS Uthmanic Script"),local("KFGQPC Uthmanic Script HAFS"),local("UthmanicHafs1 Ver13"),local("UthmanicHafs")}
@@ -404,7 +406,9 @@ function evidence(e){
 // itself into it (never in the middle of listening; then when the program is next brought back to the screen, so a result just shown is not lost)
 if('serviceWorker' in navigator){ const had=!!navigator.serviceWorker.controller; let REG=null, NEWV=false;
   const reload=()=>{ let busy=!!window.OWNBUSY; try{ busy=busy||!!live; }catch(e){} if(busy){ NEWV=true; return; } NEWV=false; location.reload(); };
-  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ REG=r; try{ r.update(); }catch(e){} }).catch(()=>{});
+  // registered once the first page is on the screen: on a first visit it saves the whole program (with the 15 MB engine), and that waits for the page
+  const regGo=()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ REG=r; try{ r.update(); }catch(e){} }).catch(()=>{});
+  if(had) regGo(); else addEventListener('load',()=>Promise.race([typeof FIRSTPAGE!=='undefined'?FIRSTPAGE:null,new Promise(r=>setTimeout(r,8000))].filter(Boolean)).then(()=>setTimeout(regGo,1500)));
   navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had) reload(); });
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible') return; if(NEWV) reload(); else if(REG) try{ REG.update(); }catch(e){} }); }
 // ---------- the user's own copy of the 1405 print (his PDF, Dec 18 2026): its pages are drawn once on this device, checked
@@ -906,6 +910,7 @@ let PRINT='img1405';
 let view=PRINT; try{ const v=localStorage.getItem('mus.view4'); view=(v==='imgtaj')?v:PRINT; }catch(e){}
 let TFRAME=true; try{ TFRAME=localStorage.getItem('mus.tframe')!=='0'; }catch(e){}
 let imagesOk=true, hidden=false; const IMGFAIL={};
+let FIRSTPAGE_R; const FIRSTPAGE=new Promise(r=>FIRSTPAGE_R=r);
 function setView(v){ if(v==='print'||v==='text'||v==='imggreen') v=PRINT; view=v; aligned=false; try{localStorage.setItem('mus.view4',v)}catch(e){} render(); }
 function chipClass(a){ const k=a.s+':'+a.a, e=lastErrs[k]||[]; let c=''; if(e.some(x=>x.sev==='red')) c='red'; else if(e.length) c='yellow'; else if(doneUpto[k]) c='done'; return 'chip '+c+(sel===a?' sel':''); }
 // ---------- real page pictures with marks drawn on the words ----------
@@ -913,6 +918,8 @@ const IMGSET={imggreen:{src:p=>ScanGreen.src(p),scan:true,an:()=>ScanGreen}, // 
               img1405:{src:p=>Scan1405.src(p),scan:true,an:()=>Scan1405}, // the King Fahd Complex 1405H print (green and gold border, public upload on the Internet Archive)
               imgtaj:{src:p=>'../assets/mushaf_pages/'+p+'.jpg',boxes:'data/boxes-taj.json?v=2',lay:'data/layouttaj.json?v=1'}};
 const SETDATA={}; const BSTATE={};
+try{ const p0=Math.max(1,Math.min(604,+new URLSearchParams(location.search).get('page')||+localStorage.getItem('mus.page')||1)), u0=IMGSET[view]&&IMGSET[view].src(p0);
+  if(u0){ const i=new Image(); if(IMGSET[view].scan) i.crossOrigin='anonymous'; try{ i.fetchPriority='high'; }catch(e){} i.src=u0; window.__P0=i; } }catch(e){}
 async function loadSet(v){ if(SETDATA[v]) return SETDATA[v]; const c=IMGSET[v]; if(c.scan) return (SETDATA[v]={boxes:{},paper:{},frame:{},crop:{},lay:LAY||{pages:[]}});
   const [b,l]=await Promise.all([fetch(c.boxes).then(r=>r.json()), c.lay.includes('1405')&&LAY?LAY:fetch(c.lay).then(r=>r.json())]);
   return (SETDATA[v]={boxes:b,lay:l}); }
@@ -1099,10 +1106,11 @@ function renderImage(list){
   if(!im || im.dataset.src!==src){
     let h='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic">'+(IMGSET[view].scan&&!ASRUN()?'<div class="pload">جارٍ تحميل الصفحة…</div>':'')+'<div class="crop"><img id="pimg"'+(IMGSET[view].scan?' crossorigin="anonymous"'+(ASRUN()?'':' style="opacity:0"'):'')+' data-src="'+src+'" alt="صفحة '+AR(page)+' من مصحف المدينة" src="'+src+'"><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>';
     slide=''; $('page').className='page pg-img'; const pv0=ASRUN()&&document.querySelector('#pnext .pic'); $('page').innerHTML=h; applyCrop(view,page); if(ASRUN()){ const np=$('pimg').closest('.pic'); if(pv0&&!np.style.aspectRatio&&pv0.style.aspectRatio) np.style.aspectRatio=pv0.style.aspectRatio; fitPage(); }
-    const ni=$('pimg'), pv=view, pp=page; ni.onload=()=>{ const S=SETDATA[pv]; if(!(ASRUN()&&!hidden)) scanBoxes(ni,pv,pp); if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); ni.style.opacity=''; { const pl=ni.closest('.pic')&&ni.closest('.pic').querySelector('.pload'); if(pl) pl.remove(); } drawOverlay(); fitPage(); alignOnce(); turnReady(); if(pv==='img1405'&&!Own.isOwn(ni.dataset.src)&&!ni.dataset.sh&&S&&S.boxes&&S.boxes[pp]&&!new URLSearchParams(location.search).has('nosharp')) sharpenImg(ni); }; ni.onerror=()=>{ if(Own.isOwn(ni.dataset.src)){ Own.fail(pp); ni.dataset.src=IMGSET[pv].src(pp); ni.src=ni.dataset.src; return; } const n=(IMGFAIL[pv+':'+pp]=(IMGFAIL[pv+':'+pp]||0)+1); if(n===1&&IMGSET[pv].scan){ ni.src=IMGSET[pv].src(pp)+'?r='+Date.now(); return; } if(pv==='imggreen'&&window.Scan1405) view='img1405'; else if(pv!=='imgtaj') view='imgtaj'; else { imagesOk=false; view='text'; } markViews(); render(); };
+    const ni=$('pimg'), pv=view, pp=page; ni.onload=()=>{ const S=SETDATA[pv]; if(!(ASRUN()&&!hidden)) scanBoxes(ni,pv,pp); if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); ni.style.opacity=''; { const pl=ni.closest('.pic')&&ni.closest('.pic').querySelector('.pload'); if(pl) pl.remove(); } drawOverlay(); fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R(); if(pv==='img1405'&&!Own.isOwn(ni.dataset.src)&&!ni.dataset.sh&&S&&S.boxes&&S.boxes[pp]&&!new URLSearchParams(location.search).has('nosharp')) sharpenImg(ni); }; ni.onerror=()=>{ if(Own.isOwn(ni.dataset.src)){ Own.fail(pp); ni.dataset.src=IMGSET[pv].src(pp); ni.src=ni.dataset.src; return; } const n=(IMGFAIL[pv+':'+pp]=(IMGFAIL[pv+':'+pp]||0)+1); if(n===1&&IMGSET[pv].scan){ ni.src=IMGSET[pv].src(pp)+'?r='+Date.now(); return; } if(pv==='imggreen'&&window.Scan1405) view='img1405'; else if(pv!=='imgtaj') view='imgtaj'; else { imagesOk=false; view='text'; } markViews(); render(); };
     if(!SETDATA[view]) loadSet(view).then(drawOverlay).catch(()=>{});
   }
-  drawOverlay(); markWhere(); if(IMGSET[view].scan){ const PS=IMGSET[view], P0=page; setTimeout(()=>{ for(const q of [P0+1,P0+2,P0-1,P0+3,P0-2]) if(q>=1&&q<=604){ const i=new Image(); i.crossOrigin='anonymous'; i.src=PS.src(q); } },150); }
+  drawOverlay(); markWhere(); if(IMGSET[view].scan){ const PS=IMGSET[view], P0=page, im0=$('pimg'); const pre=()=>{ if(page!==P0) return; for(const q of [P0+1,P0-1,P0+2,P0+3,P0-2]) if(q>=1&&q<=604){ const i=new Image(); i.crossOrigin='anonymous'; try{ i.fetchPriority='low'; }catch(e){} i.decoding='async'; i.src=PS.src(q); } };
+    if(im0&&!(im0.complete&&im0.naturalWidth)) im0.addEventListener('load',()=>setTimeout(pre,60),{once:true}); else setTimeout(pre,60); }
   const show = sel && list.includes(sel) ? sel : null;
   // no text of the ayah is written under the page (his ask, Dec 18: the words are read on the page itself); only the button to its look-alikes
   let ab=''; if(show&&!LIVE_ON()) ab='<button class="go" data-mut="'+show.s+':'+show.a+'">متشابهات هذه الآية</button>';
@@ -1758,6 +1766,7 @@ const SessRec=(()=>{ let mr=null, parts=[], t0=0, keys=new Set();
 const NS=()=>{ try{ return localStorage.getItem('mus.ns')==='1'; }catch(e){ return false; } };
 { const b=document.getElementById('nsBox'); if(b){ b.checked=NS(); b.onchange=()=>{ try{ localStorage.setItem('mus.ns',b.checked?'1':'0'); }catch(e){} }; } }
 async function startLive(){
+  if(!session&&!(MODELP&&MODELP.done)){ $('lst').textContent='أجهّز محرّك السماع…'; await modelStart(); }
   if(!session){ $('lst').textContent='المحرك غير جاهز. انظر مربع «محرّك السماع» في الأعلى: نزّل الملف واختره.'; $('modelBox').scrollIntoView({behavior:'smooth'}); return; }
   if(!LOC){ $('lst').textContent='أجهّز البحث في المصحف كله…'; await new Promise(r=>setTimeout(r,30)); TAY=ayat.concat(EXTRA); LOC=new Engine.Locator(TAY); }
   let stream;
@@ -1912,22 +1921,28 @@ $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden;
 { const ms=$('modelState'), hint=$('mdlHint'); if(ms&&hint){ const f=()=>{ hint.hidden=/^\s*✓/.test(ms.textContent||''); }; new MutationObserver(f).observe(ms,{childList:true,characterData:true,subtree:true}); f(); } }
 // ---------- start ----------
 (async()=>{
+  const EXP=fetch('data/extra.json?v=1'), LAYP=fetch('data/layout1405.json?v=1');
   try{
     const r=await fetch('data/hafs.json?v=2'); const total=+r.headers.get('content-length')||0; const rd=r.body.getReader(); const parts=[]; let got=0;
     for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; $('load').textContent='جارٍ تحميل نص المصحف… '+AR(Math.round(got/1048576*10)/10)+' ميجا'+(total&&total>got?' من '+AR(Math.round(total/1048576*10)/10):''); }
     const all=new Uint8Array(got); let o=0; for(const p of parts){ all.set(p,o); o+=p.length; }
     D=JSON.parse(new TextDecoder().decode(all)); ayat=D.ayat; { const FX={'ابراهيم':'إبراهيم','الانسان':'الإنسان','الإنفطار':'الانفطار','الإنشقاق':'الانشقاق'}; D.names=D.names.map(n=>FX[n]||n); } D.rules['41']=['مد البدل','Badal Madd','count','MaddRule','BadalMaddRule']; D.rules['42']=['مد اللين المهموز','Leen Madd before Hamza','count','MaddRule','LeenHamzMaddRule']; try{ RiwX.apply(Riw.cur(),ayat); }catch(e){ console.warn(e); } for(const a of ayat) idx[a.s+':'+a.a]=a; ELog.badge(); try{ Himma.init({get ayat(){ return ayat; },get D(){ return D; },pageOf,go,Cmp,select:a=>{ sel=a; }}); }catch(e){ console.warn(e); } $('riwSlot').innerHTML=Riw.sel(); if(Riw.cur()!=='hafs'){ Mutashabih.build(ayat); mutReady=true; } Riw.msg();
     Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals); fetch('data/stops.json?v=1').then(r=>r.json()).then(Engine.setStops).catch(()=>{});
-    try{ const er=await fetch('data/extra.json?v=1'); if(er.ok){ EXTRA=await er.json(); for(const x of EXTRA) idx[x.s+':'+x.a]=x; } }catch(e){}
-    try{ const lr=await fetch('data/layout1405.json?v=1'); if(lr.ok) LAY=await lr.json(); }catch(e){}
+    try{ const er=await EXP; if(er.ok){ EXTRA=await er.json(); for(const x of EXTRA) idx[x.s+':'+x.a]=x; } }catch(e){}
+    try{ const lr=await LAYP; if(lr.ok) LAY=await lr.json(); }catch(e){}
     let p=1; try{ p=+new URLSearchParams(location.search).get('page')||+localStorage.getItem('mus.page')||1 }catch(e){} go(p,'');
     // test hook: ?page=296&sim=18:25:99,18:26:8 shows the page hidden with those words already heard (ayah:words), as during listening
     try{ const SIM=new URLSearchParams(location.search).get('sim'); if(SIM) setTimeout(()=>{ for(const t of SIM.split(',')){ const [s,a,n]=t.split(':').map(Number), A=idx[s+':'+a]; if(!A) continue;
       let pos=0; for(let i=0;i<n;i++){ const sp=A.u.indexOf(' ',pos+1); pos=sp<0?A.u.length:sp; if(sp<0) break; } doneUpto[s+':'+a]=pos; }
       if(!hidden) $('hideBtn').click(); else drawOverlay(); },2500); }catch(e){}
   }catch(e){ $('load').textContent='تعذّر تحميل نص المصحف. أعد فتح الصفحة.'; }
-  await autoModel();
+  // the listening engine (15 MB runtime + the model) is prepared only once the first page is on the screen and the phone is idle,
+  // so it never slows the opening; pressing «ابدأ التسميع» before that prepares it at once
+  await Promise.race([FIRSTPAGE, new Promise(r=>setTimeout(r,6000))]);
+  await new Promise(r=>(window.requestIdleCallback||setTimeout)(r,{timeout:2500}));
+  modelStart();
 })();
+let MODELP=null; function modelStart(){ return MODELP||(MODELP=autoModel()); }
 async function fetchModel(kind,onp){
   const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),15000);
   const r=await fetch('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-'+kind+'.onnx',{signal:ctl.signal}); clearTimeout(to); if(!r.ok) throw 0;
@@ -1935,7 +1950,8 @@ async function fetchModel(kind,onp){
   for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; onp(Math.min(100,Math.round(got/tot*100))); }
   const b=new Uint8Array(got); let o=0; for(const p of parts){ b.set(p,o); o+=p.length; } return b.buffer;
 }
-async function autoModel(){
+async function autoModel(){ try{ await autoModel0(); }finally{ if(MODELP) MODELP.done=true; } }
+async function autoModel0(){
   session=null; upd();
   let m=await idbGet('model-int8') || await idbGet('model');
   if(m) await loadModel(m,'(محفوظ في جهازك)','int8');

@@ -2,12 +2,27 @@
 const SHELL = 'shell-v191', PAGES = 'pages-v1', MEDIA = 'media-v1';
 const CORE = ['./', 'index.html', 'mawsua.html', 'engine.js?v=31', 'riwaya.js?v=16', 'mqcut.js?v=3', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'adawat.js?v=9', 'dawabit.js?v=2', 'data/dawabit.json?v=2','gharib.js?v=1', 'wordrules.js?v=3', 'tafsir.js?v=4', 'ada.js?v=4', 'durus.js?v=6','himma.js?v=6','scan1405.js?v=46','mushafs.js?v=5','data/mushafs.json?v=1','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=5', 'infer-worker.js',
   'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
+// every file is fetched fresh from the site (never from the browser's own HTTP cache), so a new version never keeps an old file
+self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const isPage = u => /\/(musahhih\/pages|assets\/mushaf_pages)\/\d+\.(png|jpg)$/.test(u.pathname);
 async function cacheFirst(req, name) {
   const c = await caches.open(name), hit = await c.match(req); if (hit) return hit;
   const r = await fetch(req); if (r.ok) c.put(req, r.clone()); return r;
+}
+// the program's files: from the phone at once. Every change of the program changes SHELL above, so a new version brings a new
+// cache filled with the new files; an old file is never shown with a new version. A file missing offline falls back to any saved copy.
+async function shellFirst(req) {
+  const c = await caches.open(SHELL), hit = await c.match(req); if (hit) return hit;
+  try { const r = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }); if (r.status === 200) c.put(req, r.clone()); return r; }
+  catch (e) { const old = await caches.match(req, { ignoreSearch: true }); if (old) return old; throw e; }
+}
+// the page itself: the newest copy when the network answers within 3 seconds, otherwise the saved copy (a weak signal never holds the opening)
+async function pageFirst(req) {
+  const c = await caches.open(SHELL), net = networkFirst(req, SHELL);
+  const saved = await c.match(req) || await c.match(req, { ignoreSearch: true });
+  if (!saved) return net;
+  return Promise.race([net.catch(() => saved), new Promise(r => setTimeout(() => r(saved), 3000))]);
 }
 async function networkFirst(req, name) {
   const c = await caches.open(name);
@@ -23,10 +38,11 @@ self.addEventListener('fetch', e => {
     if (isPage(u)) { e.respondWith(cacheFirst(req, PAGES)); return; }
     // pages of the user's own copy of the mushaf, made on this device from their PDF; never on the internet
     if (u.pathname.includes('/musahhih/own/')) { e.respondWith(caches.open('own-v1').then(c => c.match(req, { ignoreSearch: true })).then(r => r || new Response('', { status: 404 }))); return; }
-    // the program itself: always try the newest copy first, so updates still arrive; the saved copy works offline
-    e.respondWith(networkFirst(req, SHELL)); return;
+    if (req.mode === 'navigate' || /\/(index\.html)?$/.test(u.pathname)) { e.respondWith(pageFirst(req)); return; }
+    e.respondWith(shellFirst(req)); return;
   }
   // a reciter's ayah and tafsir text: kept once heard or read
   if (u.host === 'iiif.archive.org') { e.respondWith(cacheFirst(req, PAGES)); return; }   // pages of the 1405H print
+  if (u.host === 'fonts.googleapis.com' || u.host === 'fonts.gstatic.com') { e.respondWith(cacheFirst(req, MEDIA)); return; }   // the Arabic fonts, kept for offline
   if (u.host === 'everyayah.com' || u.host === 'cdn.jsdelivr.net') { e.respondWith(cacheFirst(req, MEDIA)); return; }
 });
