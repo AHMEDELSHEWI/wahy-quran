@@ -70,7 +70,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       // (a mark the OCR missed in the text: a cut that holds the top of the page holds its first notes, one that holds the
       // bottom its last ones, about as many as its share of the page)
       let keep; if(n.n!=null&&Mp.has(n.n)) keep=Mi.has(n.n);
-      else if(n.n!=null&&cut.length&&body.length&&(cut[0]===body[0]||cut[cut.length-1]===body[body.length-1])){ const nums=N.filter(x=>x.n!=null).map(x=>x.n).sort((p,q)=>p-q), r=nums.indexOf(n.n), k=Math.ceil(cover*nums.length);
+      else if(n.n!=null&&cut.length&&body.length&&(cut[0]===body[0]||cut[cut.length-1]===body[body.length-1])){ const nums=N.filter(x=>x.n!=null).map(x=>x.n).sort((p,q)=>p-q), r=nums.indexOf(n.n), k=Math.round(cover*nums.length);
         keep=cut[0]===body[0]?r<k:r>=nums.length-k; }
       else keep=cover>=0.5;
       if(!keep) continue;
@@ -259,7 +259,10 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       else{ if(q) q.y1=Math.max(q.y1,q.bot); P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); } }
     if(!P.length) return {miss:true,sc:a.sc};
     const out=[]; P.forEach((p,k)=>{ out.push([p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]);
-      if(S.notes&&(!P[k+1]||P[k+1].leaf!==p.leaf)) for(const n of notesOf(PG[p.leaf],L.slice(a.i,end).filter(l=>l.leaf===p.leaf))) out.push(n); });
+      if(!S.notes||(P[k+1]&&P[k+1].leaf===p.leaf)) return; const C=L.slice(a.i,end).filter(l=>l.leaf===p.leaf), B=(PG[p.leaf]||[]).filter(l=>!l.why);
+      // (a page that holds only the passage's heading at its foot, or only a line or two of it, keeps no notes)
+      if(B.length&&C.length/B.length<0.25&&!C.some(l=>marks(l.r).length)) return;
+      for(const n of notesOf(PG[p.leaf],C)) out.push(n); });
     for(const p of out){ const PL=(PG[p[0]]||[]).concat((PG[p[0]]||{}).feet||[]).filter(l=>l.x1-l.x0>600);
       if(PL.length<3) continue; const x0s=PL.map(l=>l.x0).sort((u,v)=>u-v), x1s=PL.map(l=>l.x1).sort((u,v)=>u-v);
       p[1]=Math.max(0,Math.min(p[1],x0s[Math.floor(x0s.length*0.1)]-40)); p[3]=Math.max(p[3],x1s[x1s.length-1]+40); }
