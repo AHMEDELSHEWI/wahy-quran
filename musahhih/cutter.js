@@ -74,7 +74,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       const n=l.w.length; if(n>=3&&V&&!V.weak){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3) return 'noise'; } return ''; };
     if(keep){ L.forEach(l=>l.why=why(l)); } else L=L.filter(l=>!why(l));
     // where the text of each column starts and ends, so a passage running on into a column keeps any line the OCR missed
-    for(const l of L){ const p=pic[l.c]; l.top=Math.max(S.head||0,(p&&p.n>=4&&p.y1-p.y0>=400&&p.y0<maxY*0.3)?p.y1+10:0); l.bot=(foot<Infinity?foot-10:maxY); }
+    for(const l of L){ const p=pic[l.c]; l.top=Math.max(S.head||0,(p&&p.n>=4&&p.y1-p.y0>=400&&p.y0<maxY*0.3)?p.y1+45:0); l.bot=(foot<Infinity?foot-10:maxY); }
     L.sort((a,b)=>b.c-a.c||a.y0-b.y0);
     L.forEach(l=>l.leaf=leaf);
     return L;
