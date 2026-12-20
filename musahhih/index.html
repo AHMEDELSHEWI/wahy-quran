@@ -1137,8 +1137,8 @@ document.addEventListener('pointerdown',e=>{ const b=$('gbub'); if(b&&!b.hidden&
 (()=>{ const P=$('page'); let t=null, x0=0, y0=0;
   const stop=()=>{ if(t){ clearTimeout(t); t=null; } };
   P.addEventListener('pointerdown',e=>{ stop(); if(!e.target.closest('.pic')||!window.Gharib) return; x0=e.clientX; y0=e.clientY; const ev={clientX:x0,clientY:y0};
-    t=setTimeout(()=>{ t=null; const o=hitItem(ev); if(!o||o.w<0||String(o.k).startsWith('B:')) return; const a=idx[o.k]; if(!a||a.s===0) return; LPRESS=Date.now(); try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} gharibBubble(a,mutWords(a)[o.w],x0,y0); },500); });
-  P.addEventListener('pointermove',e=>{ if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>10) stop(); });
+    t=setTimeout(()=>{ t=null; const o=hitItem(ev); if(!o||o.w<0||String(o.k).startsWith('B:')) return; const a=idx[o.k]; if(!a||a.s===0) return; LPRESS=Date.now(); try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} gharibBubble(a,mutWords(a)[o.w],x0,y0); },250); });
+  P.addEventListener('pointermove',e=>{ if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
   P.addEventListener('pointerup',stop); P.addEventListener('pointercancel',stop);
   P.addEventListener('contextmenu',e=>{ if(e.target.closest('.pic')) e.preventDefault(); });
 })();
