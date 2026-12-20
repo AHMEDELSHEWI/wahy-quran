@@ -56,7 +56,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       const x0s=L.filter(l=>Math.abs(l.x1-right)<=60&&l.x1-l.x0>200).map(l=>l.x0).sort((a,b)=>a-b);
       cols.push([x0s[x0s.length>>1]??right-600,right]); }
     cols.sort((a,b)=>a[0]-b[0]);
-    const colOf=l=>{ for(let i=0;i<cols.length;i++){ const [a,b]=cols[i]; if(l.x0>=a-40&&l.x1<=b+40) return i; } return -1; };
+    const colOf=l=>{ let bi=-1, bo=0; for(let i=0;i<cols.length;i++){ const [a,b]=cols[i]; if(l.x0>=a-40&&l.x1<=b+40) return i;
+        const ov=Math.min(b,l.x1)-Math.max(a,l.x0); if(ov>bo){ bo=ov; bi=i; } }
+      return bo>=0.75*(l.x1-l.x0)?bi:-1; };
     // footnotes start at the first line low on the page that runs across two columns
     let foot=Infinity; if(cols.length>1) for(const l of L){ if(l.y0>maxY*0.6&&colOf(l)<0&&l.x1-l.x0>200) foot=Math.min(foot,l.y0); }
     L=L.filter(l=>{ l.c=colOf(l); if(l.c<0) return false; if(l.y1<(S.head||0)) return false; if(l.y0>=foot-8) return false;
