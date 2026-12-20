@@ -175,7 +175,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       // a book that quotes the ayah's words in its explanation (al-Baghawi): the passage starts at the first line, a few above
       // the explanation's first words, that holds the ayah's own first words
       if(S.qfirst){ const T=tri(norm(AY(g.s,g.f)||'').split(' ').filter(Boolean).slice(0,4));
-        if(T.size>=4) for(let i=Math.max(from,c.i-4);i<=c.i;i++){ const X=tri(L[i].w); let n=0; for(const x of T) if(X.has(x)) n++; if(n/T.size>=0.6) return {i,k:0,sc:c.sc,how:'quote'}; } }
+        if(T.size>=4) for(let i=Math.max(from,c.i-4);i<=c.i;i++){ const X=tri(L[i].w); let n=0; for(const x of T) if(X.has(x)) n++; if(n/T.size>=0.6) return {i,k:0,sc:c.sc,how:'quote'}; }
+        return {i:c.i,k:0,sc:c.sc,how:'talk'}; }
       if(a.i>=0&&a.sc>=0.3) return {i:a.i,k:0,sc:c.sc,how:'both'};
       if(c.sc>=0.5){
         // the ayat's letters over the letters of a line of this column, printed larger
