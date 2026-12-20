@@ -43,7 +43,7 @@ p{margin:0 0 8px}
 .qr .bayt{font-size:16px;color:#4b3a12;background:#fbf7ea;border-radius:8px;padding:2px 8px;margin-top:3px}
 .ms{padding:6px 0}
 .ms .q{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:23px;line-height:2}
-.ms{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:8px 0}.ms .mrow+.mrow{border-top:1px dashed var(--line);margin-top:4px;padding-top:4px}.ms .df{color:#c8102e;font-weight:700}.ms .here{color:var(--green);font-weight:700}.ms .cx{font-size:18px;color:#7b8781}.ms .cx .df{color:#c8102e}
+.ms{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:8px 0}.ms .mrow+.mrow{border-top:1px dashed var(--line);margin-top:4px;padding-top:4px}.ms .sm{color:#0f7a3c}.ms .df{color:#c8102e;font-weight:700}.ms .here{color:var(--green);font-weight:700}.ms .cx{font-size:18px;color:#7b8781}.ms .cx .df{color:#c8102e}
 .ms .p{font-size:15px;color:var(--soft)}
 .tip{background:#f4f8ff;border-right:4px solid var(--blue);padding:6px 10px;border-radius:8px;margin:6px 0;font-size:17px}
 .layers{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
@@ -238,12 +238,8 @@ function wdiff(A,B){ const a=A.map(Mutashabih.strip), b=B.map(Mutashabih.strip),
   const sa=new Array(n).fill(false), sb=new Array(m).fill(false); let i=0,j=0;
   while(i<n&&j<m){ if(a[i]===b[j]){ sa[i]=sb[j]=true; i++; j++; } else if(L[i+1][j]>=L[i][j+1]) i++; else j++; }
   return [sa,sb]; }
-const CTX=3;
-// the end of the ayah before and the start of the ayah after, inside the same surah
-function around(i){ const a=D.ayat[i], p=D.ayat[i-1], n=D.ayat[i+1];
-  return { pre:(p&&p.s===a.s)?p.u.split(' ').slice(-CTX):null, post:(n&&n.s===a.s)?n.u.split(' ').slice(0,CTX):null }; }
 // S[k]: true = same word; false = different word; an array = per letter cluster (true = same letter)
-function paint(W,S){ return W.map((x,k)=>{ const s=S[k]; if(s===true) return esc(x); if(Array.isArray(s)){ const C=clusters(x); return C.map((c,q)=>s[q]?esc(c):'<span class="df">'+esc(c)+'</span>').join(''); } return '<span class="df">'+esc(x)+'</span>'; }).join(' '); }
+function paint(W,S){ return W.map((x,k)=>{ const s=S[k]; if(s===true) return '<span class="sm">'+esc(x)+'</span>'; if(Array.isArray(s)){ const C=clusters(x); return '<span class="sm">'+C.map((c,q)=>s[q]?esc(c):'<span class="df">'+esc(c)+'</span>').join('')+'</span>'; } return '<span class="df">'+esc(x)+'</span>'; }).join(' '); }
 // a letter with its harakat and marks; bare letters are folded so that only real letter differences count
 const MARKS=/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u08D3-\u08FF]/;
 function clusters(w){ const C=[]; for(const ch of w){ if(C.length&&MARKS.test(ch)) C[C.length-1]+=ch; else C.push(ch); } return C; }
@@ -265,39 +261,45 @@ function refine(A,B,sa,sb){ const ia=[],ib=[]; sa.forEach((v,k)=>{ if(!v) ia.pus
     if(p<A.length) p++; if(q<B.length) q++; }
   return [A2,B2]; }
 
-function mutRow(i,W,S,ctx,cs,label,from,to){ const a=D.ayat[i], n=W.length;
-  // the whole ayah when it is mostly the same; otherwise only the shared part with two words on each side
-  const atStart=from===0, atEnd=to===n;
-  const pre=!atStart?'… ':ctx.pre?'<span class="cx">'+paint(ctx.pre,cs.pre)+' ۝</span> ':'<span class="cx">«أول السورة»</span> ';
-  const post=!atEnd?' …':ctx.post?' <span class="cx">۝ '+paint(ctx.post,cs.post)+'</span>':' <span class="cx">«آخر السورة»</span>';
+// the one word just before and just after the similar part: from the same ayah, or from the ayah before or after it
+function edge(i,W,from,to){ const a=D.ayat[i], p=D.ayat[i-1], n=D.ayat[i+1];
+  const pre=from>0?{w:W[from-1],ay:false}:(p&&p.s===a.s)?{w:p.u.split(' ').slice(-1)[0],ay:true}:null;
+  const post=to<W.length?{w:W[to],ay:false}:(n&&n.s===a.s)?{w:n.u.split(' ')[0],ay:true}:null;
+  return {pre,post}; }
+function mutRow(i,W,S,E,label,from,to,difPre,difPost){ const a=D.ayat[i];
+  const one=(e,dif)=>'<span class="'+(dif?'df':'cx')+'">'+esc(e.w)+'</span>';
+  const pre=E.pre?(E.pre.ay?'':'… ')+one(E.pre,difPre)+(E.pre.ay?' <span class="cx">۝</span>':'')+' ':'<span class="cx">«أول السورة»</span> ';
+  const post=E.post?' '+(E.post.ay?'<span class="cx">۝</span> ':'')+one(E.post,difPost)+(E.post.ay?'':' …'):' <span class="cx">«آخر السورة»</span>';
   return '<div class="mrow"><div class="p">سورة '+esc(D.names[a.s-1])+'، الآية '+AR(a.a)+(label?' <span class="here">('+label+')</span>':'')+'</div><div class="q"'+(i!==cur?' data-open="'+i+'" style="cursor:pointer"':'')+'>'+pre+paint(W.slice(from,to),S.slice(from,to))+post+'</div></div>'; }
 function mutFill(){ if(!D||!$('mutT')) return; const a=D.ayat[cur];
   const R=Mutashabih.find(cur,-1,3).filter(r=>r.len>=3);
   let h='';
-  const Wa=a.u.split(' '), Ca=around(cur);
-  for(const r of R){ const b=D.ayat[r.other], Wb=b.u.split(' '), Cb=around(r.other);
+  const Wa=a.u.split(' ');
+  for(const r of R){ const b=D.ayat[r.other], Wb=b.u.split(' ');
     const [sa0,sb0]=wdiff(Wa,Wb), shared=sa0.filter(x=>x===true).length;
+    // nearly the same ayah: the whole ayah is the similar part; otherwise only the run of words they share
     const whole=shared>=0.6*Math.min(Wa.length,Wb.length);
-    const PAD=2, fa=whole?0:Math.max(0,r.here[0]-PAD), ta=whole?Wa.length:Math.min(Wa.length,r.here[1]+PAD),
-          fb=whole?0:Math.max(0,r.there[0]-PAD), tb=whole?Wb.length:Math.min(Wb.length,r.there[1]+PAD);
-    // in a part shown alone, the words are compared inside the part only
-    let sa=sa0, sb=sb0;
-    if(!whole){ const A=Wa.slice(fa,ta), B=Wb.slice(fb,tb), [x,y]=refine(A,B,...wdiff(A,B)); sa=new Array(Wa.length).fill(true); sb=new Array(Wb.length).fill(true); x.forEach((v,k)=>sa[fa+k]=v); y.forEach((v,k)=>sb[fb+k]=v); }
-    else [sa,sb]=refine(Wa,Wb,sa,sb);
-    // the context before and after counts as different when it is missing on one side
-    const pc=(Ca.pre&&Cb.pre)?refine(Ca.pre,Cb.pre,...wdiff(Ca.pre,Cb.pre)):[Ca.pre?Ca.pre.map(()=>false):[],Cb.pre?Cb.pre.map(()=>false):[]];
-    const nc=(Ca.post&&Cb.post)?refine(Ca.post,Cb.post,...wdiff(Ca.post,Cb.post)):[Ca.post?Ca.post.map(()=>false):[],Cb.post?Cb.post.map(()=>false):[]];
+    let fa=whole?0:r.here[0], ta=whole?Wa.length:r.here[1], fb=whole?0:r.there[0], tb=whole?Wb.length:r.there[1];
+    let sa,sb;
+    if(whole) [sa,sb]=refine(Wa,Wb,sa0,sb0);
+    else { sa=Wa.map(()=>true); sb=Wb.map(()=>true);
+      // a word that differs by only a letter (سريع / لسريع) belongs to the similar part, with that letter in red
+      const near=(x,y)=>{ if(Mutashabih.strip(x)===Mutashabih.strip(y)) return [true,true]; return lettersDiff(x,y); };
+      let k=0; while(k<2&&fa>0&&fb>0){ const d=near(Wa[fa-1],Wb[fb-1]); if(!d) break; fa--; fb--; sa[fa]=d[0]; sb[fb]=d[1]; if(d[0]!==true) k++; }
+      k=0; while(k<2&&ta<Wa.length&&tb<Wb.length){ const d=near(Wa[ta],Wb[tb]); if(!d) break; sa[ta]=d[0]; sb[tb]=d[1]; ta++; tb++; if(d[0]!==true) k++; } }
+    const Ea=edge(cur,Wa,fa,ta), Eb=edge(r.other,Wb,fb,tb), st=x=>x?Mutashabih.strip(x.w):'';
+    const dPre=st(Ea.pre)!==st(Eb.pre), dPost=st(Ea.post)!==st(Eb.post);
     const same=whole&&sa.every(x=>x===true)&&sb.every(x=>x===true);
     // the place that comes first in the mushaf is on top
-    const rowA=mutRow(cur,Wa,sa,Ca,{pre:pc[0],post:nc[0]},'الآية التي أنت عليها',fa,ta), rowB=mutRow(r.other,Wb,sb,Cb,{pre:pc[1],post:nc[1]},'',fb,tb);
+    const rowA=mutRow(cur,Wa,sa,Ea,'الآية التي أنت عليها',fa,ta,dPre,dPost), rowB=mutRow(r.other,Wb,sb,Eb,'',fb,tb,dPre,dPost);
     h+='<div class="ms">'+(r.other<cur?rowB+rowA:rowA+rowB)
-      +(same?'<div class="small">الآيتان متطابقتان في اللفظ؛ فالفارق في السياق قبلهما وبعدهما.</div>':'')+'</div>'; }
+      +(same?'<div class="small">الآيتان متطابقتان في اللفظ؛ فالفارق فيما قبلهما وما بعدهما.</div>':'')+'</div>'; }
   // a rule in verse from al-Sakhawi that names this ayah
   if(DAWABIT){ const T=(DAWABIT.t||[]).filter(x=>(x.p||[]).some(p=>p[0]===a.s&&p[1]===a.a)).slice(0,2);
     for(const x of T){ h+='<div class="tip">'+(x.b||[]).map(b=>esc(b[1])).join('<br>')+(x.c?'<div class="small">'+esc(x.c)+'</div>':'')+'</div>'; }
     if(T.length) h+='<div class="src">الأبيات من «هداية المرتاب وغاية الحفاظ والطلاب في تبيين متشابه الكتاب» للسخاوي.</div>'; }
   if(!h) { $('sMut').hidden=true; return; }
-  $('mutT').innerHTML=(R.length?'<div class="small">الموضع الأسبق في المصحف أولًا، وما يُفرِّق بينهما بالأحمر، ومعه آخر الآية التي قبلها وأول التي بعدها بخط أصغر.</div>':'')+h+(R.length?'<div class="src">اضغط على الآية الأخرى لتفتحها.</div>':''); $('sMut').hidden=false;
+  $('mutT').innerHTML=(R.length?'<div class="small">المتشابه بالأخضر، والفارق بالأحمر، وما قبله وما بعده بالأحمر. الموضع الأسبق في المصحف أولًا.</div>':'')+h+(R.length?'<div class="src">اضغط على الآية الأخرى لتفتحها.</div>':''); $('sMut').hidden=false;
 }
 
 // ---------- tafsir, one book at a time ----------
