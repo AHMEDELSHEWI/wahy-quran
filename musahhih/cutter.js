@@ -82,6 +82,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       const ms=st.slice().sort((a,b)=>a-b)[st.length>>1]||75;
       for(let i=1;i<Y.length;i++){ if(Y[i].y0<maxY*0.6||Y[i].y0-Y[i-1].y0<Math.max(150,2.4*ms)) continue; const R=Y.slice(i);
         if(R.length>14||R.some(l=>l.tall)) continue; const h=R.reduce((s,l)=>s+l.y1-l.y0,0)/R.length; if(h<0.97*mh){ foot=Y[i].y0; break; } } }
+    // the first note can stand close under the text: lines in the notes' smaller letters just above them belong to them
+    if(S.fgap&&foot<Infinity){ const Y=L.filter(l=>l.y0<foot-8).sort((a,b)=>b.y0-a.y0);
+      for(const l of Y){ if(l.y0<maxY*0.6||l.tall||l.y1-l.y0>=0.82*mh||foot-l.y0>140) break; foot=l.y0; } }
     const why=l=>{ l.c=colOf(l); if(l.c<0) return 'col'; if(inPic(l)) return 'pic'; if(l.y1<(S.head||0)) return 'head'; if(l.y0>=foot-8) return 'foot';
       const n=l.w.length; if(n>=3&&V&&!V.weak&&!(S.tall&&l.tall)){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3) return 'noise'; } return ''; };
     if(keep){ L.forEach(l=>l.why=why(l)); } else L=L.filter(l=>!why(l));
