@@ -209,7 +209,7 @@ const SCANS={
     name:'تفسير القرآن العظيم (تفسير ابن كثير)',ed:'طبعة أولاد الشيخ للتراث، محققة مع تخريج الأحاديث والآثار والحكم عليها'},
   // al-Baghawi, Dar Tayba edition: data/baghawi-idx.json made the same way by ik-builder.html?book=bg (85% of passages found)
   'ar-tafsir-al-baghawi':{item:'quran-tafsir-baghawi-pdf',br:['ia800809','ia600809'],dir:'/6/items/quran-tafsir-baghawi-pdf',
-    vols:VOLS_BG,vstem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0'),ik:'data/baghawi-idx.json?v=1',cut:1,vocab:'ar-tafsir-al-baghawi',onecol:1,qfirst:1,fgap:1,ctop:1,notes:1,span:20,head:275,
+    vols:VOLS_BG,vstem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0'),ik:'data/baghawi-idx.json?v=1',cut:1,vocab:'ar-tafsir-al-baghawi',onecol:1,qfirst:1,lead:1,fgap:1,ctop:1,notes:1,span:20,head:275,
     name:'معالم التنزيل (تفسير البغوي)',ed:'تحقيق محمد عبد الله النمر وعثمان جمعة ضميرية وسليمان مسلم الحرش، دار طيبة'},
   'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
 };
@@ -233,7 +233,7 @@ async function cutOf(slug,a){ const S=SCANS[slug]; if(!S.cut||!window.Cutter) re
   const I=await scanIdx[slug], L=I[a.s-1]||[]; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a.a) k=i; else break; }
   if(k<0) return null;
   const g={s:a.s,f:L[k][0],t:k+1<L.length?L[k+1][0]-1:suraLen(a.s),pg:L[k][1]};
-  const key='mus.cut26.'+slug+'.'+g.s+':'+g.f;
+  const key='mus.cut27.'+slug+'.'+g.s+':'+g.f;
   try{ const v=JSON.parse(localStorage.getItem(key)||'null'); if(v) return {from:g.f,to:g.t,pieces:v}; }catch(e){}
   let nx=null; if(k+1<L.length) nx={s:a.s,f:L[k+1][0],t:k+2<L.length?L[k+2][0]-1:suraLen(a.s),pg:L[k+1][1]};
   else if(I[a.s]&&I[a.s].length){ const M=I[a.s]; nx={s:a.s+1,f:M[0][0],t:M.length>1?M[1][0]-1:suraLen(a.s+1),pg:M[0][1]}; }
@@ -252,7 +252,7 @@ async function ikCut(a,book){ book=book||'ar-tafsir-ibn-kathir'; const B=SCANS[b
   const L=I[a.s-1]||[]; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a.a) k=i; else break; }
   if(k<0) return null;
   const [f,v,leaf]=L[k], slug=ikVol(book,v), S=SCANS[slug], t=k+1<L.length?L[k+1][0]-1:suraLen(a.s);
-  const key='mus.cut26.'+slug+'.'+a.s+':'+f;
+  const key='mus.cut27.'+slug+'.'+a.s+':'+f;
   try{ const p=JSON.parse(localStorage.getItem(key)||'null'); if(p) return {slug,from:f,to:t,pieces:p}; }catch(e){}
   let nx=null; const nn=k+1<L.length?[a.s,L[k+1]]:(I[a.s]&&I[a.s][0]?[a.s+1,I[a.s][0]]:null);
   if(nn&&nn[1][1]===v){ const M=I[nn[0]-1], j=M.indexOf(nn[1]); nx={s:nn[0],f:nn[1][0],t:j+1<M.length?M[j+1][0]-1:suraLen(nn[0]),pg:nn[1][2]}; }
