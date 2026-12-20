@@ -99,7 +99,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(l.x1-b>50||a-l.x0>50){ const p=pic[bi]||(pic[bi]={n:0,y0:1e9,y1:0}); p.n++; p.y0=Math.min(p.y0,l.y0); p.y1=Math.max(p.y1,l.y1); } }
     const inPic=l=>{ const p=pic[l.c]; if(cols.length<2||!p||p.n<4||p.y1-p.y0<400) return false; const m=(l.y0+l.y1)/2; return m>=p.y0-40&&m<=p.y1+40; };
     const hs=L.map(l=>l.y1-l.y0).sort((a,b)=>a-b), mh=hs[hs.length>>1]||60; for(const l of L) l.tall=l.y1-l.y0>1.6*mh;
-    if(S.qfirst) for(const l of L) if(l.tall&&l.y0>(S.head||0)+150) l.y0=Math.round(l.y1-1.15*mh);
+    if(S.qfirst) for(const l of L) if(l.tall&&l.y0>(S.head||0)+150) l.y0=Math.round(l.y1-0.9*mh);
     // footnotes start at the first line low on the page that runs across two columns
     let foot=Infinity; for(const l of L) if(l.fn&&l.y0>maxY*0.45) foot=Math.min(foot,l.y0);
     if(cols.length>1) for(const l of L){ if(l.y0>maxY*0.6&&colOf(l)<0&&l.x1-l.x0>200) foot=Math.min(foot,l.y0); }
