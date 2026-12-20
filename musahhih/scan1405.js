@@ -17,14 +17,14 @@ function make(CFG){
   function pixels(img,AW){
     const W=AW, H=Math.round(img.naturalHeight*AW/img.naturalWidth), c=document.createElement('canvas'); c.width=W; c.height=H;
     const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,W,H); const d=x.getImageData(0,0,W,H).data; // throws if the picture has no CORS
-    const lum=new Uint8Array(W*H), cl=COL?new Uint8Array(W*H):null, ink=new Uint8Array(W*H), col=new Uint8Array(W*H), blk=new Uint8Array(W*H), mid=new Uint8Array(W*H), gr=new Uint8Array(W*H), cream=new Uint8Array(W*H), white=new Uint8Array(W*H); let pr=0,pg=0,pb=0,pn=0, wr=0,wg=0,wb=0,wn=0;
-    for(let i=0,j=0;i<d.length;i+=4,j++){ const r=d[i],g=d[i+1],b=d[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r+g+b)/3; lum[j]=l;
+    const lum=new Uint8Array(W*H), sat=new Uint8Array(W*H), cl=COL?new Uint8Array(W*H):null, ink=new Uint8Array(W*H), col=new Uint8Array(W*H), blk=new Uint8Array(W*H), mid=new Uint8Array(W*H), gr=new Uint8Array(W*H), cream=new Uint8Array(W*H), white=new Uint8Array(W*H); let pr=0,pg=0,pb=0,pn=0, wr=0,wg=0,wb=0,wn=0;
+    for(let i=0,j=0;i<d.length;i+=4,j++){ const r=d[i],g=d[i+1],b=d[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r+g+b)/3; lum[j]=l; sat[j]=mx-mn;
       if(l<125&&mx-mn<70) ink[j]=1; else if(mx-mn>70&&l<225) col[j]=1;
       if(l<75) blk[j]=1; else { if(l<200&&mx-mn<45) mid[j]=1; if(COL&&mx-mn>=45&&l<240) cl[j]=1; if(l<236&&mx-mn<60) gr[j]=1; }
       if(r>232&&g>226&&b<g-16){ cream[j]=1; if((j&7)===0){ pr+=r; pg+=g; pb+=b; pn++; } }
       else if(l>244&&mx-mn<14){ white[j]=1; if((j&7)===0){ wr+=r; wg+=g; wb+=b; wn++; } } }
     const paper=COL?(wn?'rgb('+Math.round(wr/wn)+','+Math.round(wg/wn)+','+Math.round(wb/wn)+')':null):(pn?'rgb('+Math.round(pr/pn)+','+Math.round(pg/pn)+','+Math.round(pb/pn)+')':null);
-    return {W,H,lum,ink,col,blk,mid,gr,cream,white,cl,paper}; }
+    return {W,H,lum,sat,ink,col,blk,mid,gr,cream,white,cl,paper}; }
 
   // the text area: the cream rectangle inside the border. Its outer edge is where the white margin begins;
   // a hizb ornament printed in the margin, beside the border, is kept inside the outer edge.
@@ -273,7 +273,7 @@ function make(CFG){
     if(bj<0){ const out=[]; let r=Rr; for(const e of exp){ out.push([r-e,r]); r-=e; } return out; }
     const cut=[]; for(let i=n-2,j=bj;i>=0;i--){ cut.unshift(gaps[j]); j=from[i][j]; }
     const out=[]; let right=Rr; for(const [c0,c1] of cut){ out.push([c1+1,right]); right=c0-1; } out.push([L,right]); return out; }
-  function cutLine(P,R,y0,y1,items,found){ const pr=profile(P,R,y0,y1), want=items.filter(t=>t.m).length, ros=(found&&found.length===want&&found.every(f=>f.ok))?found.map(f=>[Math.round(f.cx-(y1-y0)*0.39),Math.round(f.cx+(y1-y0)*0.39)]):rosettes(P,R,y0,y1,want);
+  function cutLine(P,R,y0,y1,items,found,ivs){ const pr=profile(P,R,y0,y1), want=items.filter(t=>t.m).length, ros=ivs&&ivs.length===want?ivs:(found&&found.length===want&&found.every(f=>f.ok))?found.map(f=>[Math.round(f.cx-(y1-y0)*0.39),Math.round(f.cx+(y1-y0)*0.39)]):rosettes(P,R,y0,y1,want);
     if(want&&ros.length===want){ // pieces between the real ayah numbers
       const out=[]; let right=R.x1, k=0, run=[];
       const flush=left=>{ if(run.length){ for(const b of split(pr,left,right,run.map(t=>t.s))) out.push(b); run=[]; } };
@@ -293,6 +293,77 @@ function make(CFG){
       if(t===w&&!carried(lines,li,j)) out.push({s:2.6,m:1}); });
     return out; }); }
 
+  // The two opening pages (al-Fatiha and the start of al-Baqarah) are printed differently: the text sits in a cream oval inside a wide
+  // ornament, under a surah title in its own cartouche, and the ayah numbers are small rings of their own. Read as an ordinary page,
+  // the ornament was taken for the text frame, pieces of it for ayah numbers, and the cover cut into it (his screenshots, Dec 20).
+  // Here: the oval is the cream piece in the middle of the page; the cover is clipped to its inside, leaving its scalloped rim alone;
+  // the numbers are the small closed rings inside it, cut from the page itself; the lines are spaced evenly through them.
+  function opening(img,P,k,lines,cn){ const {W,H,lum,sat}=P, N=W*H, LT=new Uint8Array(N);
+    for(let j=0;j<N;j++) LT[j]=lum[j]>205&&sat[j]<70?1:0;
+    // the light pieces of the page, four-connected; the oval is the biggest that does not reach the picture's edge
+    const lab=new Int32Array(N), st=[], cs=[null]; let n=0;
+    for(let j0=0;j0<N;j0++){ if(!LT[j0]||lab[j0]) continue; n++; lab[j0]=n; st.push(j0); let c=0,x0=W,y0=H,x1=0,y1=0;
+      while(st.length){ const j=st.pop(), y=(j/W)|0, x=j-y*W; c++; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y;
+        if(x>0&&LT[j-1]&&!lab[j-1]){ lab[j-1]=n; st.push(j-1); } if(x<W-1&&LT[j+1]&&!lab[j+1]){ lab[j+1]=n; st.push(j+1); }
+        if(y>0&&LT[j-W]&&!lab[j-W]){ lab[j-W]=n; st.push(j-W); } if(y<H-1&&LT[j+W]&&!lab[j+W]){ lab[j+W]=n; st.push(j+W); } }
+      cs.push({c,x0,y0,x1,y1}); }
+    let O=0; for(let i=1;i<=n;i++){ const q=cs[i]; if(q.x0===0||q.y0===0||q.x1===W-1||q.y1===H-1) continue; if(!O||q.c>cs[O].c) O=i; }
+    if(!O||cs[O].c<N*0.03) return null; const ov=cs[O];
+    let T=0; for(let i=1;i<=n;i++){ const q=cs[i]; if(i===O||q.y1>=ov.y0||q.x0===0||q.x1===W-1||q.y0===0) continue; const mx=(q.x0+q.x1)/2; if(mx<ov.x0||mx>ov.x1) continue; if(!T||q.c>cs[T].c) T=i; }
+    // the inside of the oval, row by row
+    const Lx=new Int32Array(H).fill(-1), Rx=new Int32Array(H).fill(-1);
+    for(let y=ov.y0;y<=ov.y1;y++) for(let x=ov.x0;x<=ov.x1;x++) if(lab[y*W+x]===O){ if(Lx[y]<0) Lx[y]=x; Rx[y]=x; }
+    const inI=(x,y)=>y>=0&&y<H&&Lx[y]>=0&&x>=Lx[y]&&x<=Rx[y];
+    // what is printed inside it, eight-connected: letters, the ayah rings, and the scallops of the rim that reach in
+    const D=new Int32Array(N); let m=0; const ps=[];
+    for(let y=ov.y0;y<=ov.y1;y++) for(let x=Lx[y];x>=0&&x<=Rx[y];x++){ const j0=y*W+x; if(LT[j0]||D[j0]) continue; m++; D[j0]=m; st.push(j0);
+      let c=0,x0=W,y0=H,x1=0,y1=0,edge=false;
+      while(st.length){ const j=st.pop(), yy=(j/W)|0, xx=j-yy*W; c++; if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(yy<y0)y0=yy; if(yy>y1)y1=yy;
+        if(!edge&&(!inI(xx-2,yy)||!inI(xx+2,yy)||!inI(xx,yy-2)||!inI(xx,yy+2))) edge=true;
+        for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const X=xx+dx, Y=yy+dy; if(!inI(X,Y)) continue; const t=Y*W+X; if(!LT[t]&&!D[t]){ D[t]=m; st.push(t); } } }
+      ps.push({id:m,c,x0,y0,x1,y1,edge}); }
+    // an ayah ring: a closed piece about a line high, not touching the rim, with a wide hollow for its digit
+    const rings=[];
+    for(const q of ps){ if(q.edge) continue; const w=q.x1-q.x0+1, h=q.y1-q.y0+1; if(h<H*0.016||h>H*0.05||w<h*0.55||w>h*1.1||q.c<w*h*0.25) continue;
+      const gw=w+2, gh=h+2, out=new Uint8Array(gw*gh), sq=[0]; out[0]=1; const isP=(gx,gy)=>{ const X=gx-1+q.x0, Y=gy-1+q.y0; return X>=q.x0&&X<=q.x1&&Y>=q.y0&&Y<=q.y1&&D[Y*W+X]===q.id; };
+      while(sq.length){ const t=sq.pop(), gy=(t/gw)|0, gx=t-gy*gw; for(const [ex,ey] of [[1,0],[-1,0],[0,1],[0,-1]]){ const X=gx+ex, Y=gy+ey; if(X<0||Y<0||X>=gw||Y>=gh) continue; const u=Y*gw+X; if(out[u]||isP(X,Y)) continue; out[u]=1; sq.push(u); } }
+      let enc=0; for(let gy=0;gy<gh;gy++) for(let gx=0;gx<gw;gx++) if(!out[gy*gw+gx]&&!isP(gx,gy)) enc++;
+      if(enc>=w*h*0.08) rings.push({q,cx:(q.x0+q.x1)/2,cy:(q.y0+q.y1)/2,w,h,out,gw}); }
+    // the rings in rows, matched to the lines that end ayat
+    rings.sort((a,b)=>a.cy-b.cy); const rh=rings.length?rings.map(r=>r.h).sort((a,b)=>a-b)[rings.length>>1]:0, cl=[];
+    for(const r of rings){ const c=cl[cl.length-1]; if(c&&r.cy-c[c.length-1].cy<rh*0.5) c.push(r); else cl.push([r]); }
+    const LN=[]; cn.forEach((c,i)=>{ if(typeof c!=='string'){ const w=c.filter(t=>t.m).length; if(w) LN.push([i,w]); } });
+    const ok=cl.length===LN.length&&cl.every((c,j)=>c.length===LN[j][1]);
+    if(window.TDBG) window.TDBG.push('opening oval '+[ov.x0,ov.y0,ov.x1,ov.y1].join(',')+' rings '+rings.length+' rows '+cl.map(c=>c.length).join('/')+(ok?' ok':' MISMATCH'));
+    // the lines: evenly spaced, through the rows of rings
+    let a,b; const tl=cn.map((c,i)=>i).filter(i=>typeof cn[i]!=='string'||cn[i]==='B');
+    if(ok&&cl.length>=2){ let sx=0,sy=0,sxx=0,sxy=0; const pts=cl.map((c,j)=>[LN[j][0],c.reduce((s,r)=>s+r.cy,0)/c.length]); for(const [x,y] of pts){ sx+=x; sy+=y; sxx+=x*x; sxy+=x*y; } const np=pts.length; b=(np*sxy-sx*sy)/(np*sxx-sx*sx); a=(sy-b*sx)/np; }
+    else { // no rings to go by: the lines share the oval below the title evenly
+      const t0=ov.y0+(ov.y1-ov.y0)*0.06, t1=ov.y1-(ov.y1-ov.y0)*0.06, f=tl[0]; b=(t1-t0)/tl.length; a=t0+b/2-f*b; }
+    const B=cn.map((c,i)=>[a+b*i-b/2,a+b*i+b/2]);
+    if(typeof cn[0]==='string'&&cn[0]!=='B'){ B[0]=T?[cs[T].y0,cs[T].y1]:[ov.y0-b*1.6,ov.y0-b*0.6]; }
+    // the cover may reach everything inside the oval but the scallops of its rim (and two pixels round them)
+    const E=new Uint8Array(N); for(const q of ps) if(q.edge) for(let y=q.y0;y<=q.y1;y++) for(let x=q.x0;x<=q.x1;x++) if(D[y*W+x]===q.id) for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++){ const X=x+dx, Y=y+dy; if(X>=0&&Y>=0&&X<W&&Y<H) E[Y*W+X]=1; }
+    const shape=[]; for(let y=ov.y0;y<=ov.y1;y++){ if(Lx[y]<0) continue; let s=-1; for(let x=Lx[y];x<=Rx[y]+1;x++){ const on=x<=Rx[y]&&!E[y*W+x]; if(on&&s<0) s=x; else if(!on&&s>=0){ shape.push(Math.round(s*k),Math.round(y*k),Math.round((x-s)*k),Math.ceil(k)); s=-1; } } }
+    // each ring cut from the page with its hollow, on white paper like the page
+    const pm=String(P.paper||'').match(/(\d+),(\d+),(\d+)/), pc=pm?[+pm[1],+pm[2],+pm[3]]:[255,253,243];
+    const pic=r=>{ try{ const {q,out,gw}=r, X0=Math.floor((q.x0-1)*k), Y0=Math.floor((q.y0-1)*k), Wn=Math.ceil((q.x1-q.x0+3)*k), Hn=Math.ceil((q.y1-q.y0+3)*k);
+      const c=document.createElement('canvas'); c.width=Wn; c.height=Hn; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,X0,Y0,Wn,Hn,0,0,Wn,Hn);
+      const Dt=x.getImageData(0,0,Wn,Hn), d=Dt.data;
+      for(let yy=0;yy<Hn;yy++) for(let xx=0;xx<Wn;xx++){ const gx=Math.min(gw-1,Math.floor(xx/k)), gy=Math.floor(yy/k); let inside=false;
+        for(let dy=-1;dy<=1&&!inside;dy++) for(let dx=-1;dx<=1&&!inside;dx++){ const u=(gy+dy)*gw+(gx+dx); if(gy+dy>=0&&gx+dx>=0&&gx+dx<gw&&u<out.length&&!out[u]) inside=true; }
+        const i=(yy*Wn+xx)*4; if(!inside){ d[i+3]=0; continue; }
+        const R_=Math.min(255,d[i]*255/pc[0]), G_=Math.min(255,d[i+1]*255/pc[1]), B_=Math.min(255,d[i+2]*255/pc[2]), t=Math.min(R_,G_,B_);
+        if(t>=228){ d[i]=d[i+1]=d[i+2]=255; } else { const f=t>176?(t-176)/52:0; d[i]=R_+(255-R_)*f; d[i+1]=G_+(255-G_)*f; d[i+2]=B_+(255-B_)*f; } }
+      x.putImageData(Dt,0,0); return [X0,Y0,X0+Wn,Y0+Hn,c.toDataURL('image/png')]; }catch(e){ return null; } };
+    const ros=[], rows=cn.map((c,i)=>{ const [y0,y1]=B[i]; if(typeof c==='string') return [Math.round(y0*k),Math.round(y1*k),[]];
+      let lx=0, rx=W-1; for(let y=Math.round(y0+(y1-y0)*0.2);y<=Math.round(y1-(y1-y0)*0.2);y++){ if(Lx[y]<0) continue; lx=Math.max(lx,Lx[y]); rx=Math.min(rx,Rx[y]); }
+      const Rl={x0:lx+1,x1:rx-1}; let ivs=null; const j=ok?LN.findIndex(t=>t[0]===i):-1;
+      if(j>=0){ const rs=cl[j].slice().sort((p,q)=>q.cx-p.cx); ivs=rs.map(r=>[r.q.x0,r.q.x1]); for(const r of rs){ const u=pic(r), qq=[Math.round(y0*k),Math.round(y1*k),Math.round(r.q.x0*k),Math.round(r.q.x1*k)]; if(u) qq.push(u); ros.push(qq); } }
+      const xs=cutLine(P,Rl,y0,y1,c,null,ivs), bx=[]; for(const [x0,x1] of xs) bx.push(Math.round(x0*k),Math.round(x1*k)); return [Math.round(y0*k),Math.round(y1*k),bx]; });
+    const tx=tl.length?tl:[1], fy0=B[tx[0]][0], fy1=B[tx[tx.length-1]][1];
+    return {rows,ros,shape,frame:[ov.x0*k,fy0*k,ov.x1*k,fy1*k]}; }
+
   // rows in the format the page code reads: [y0,y1,[x0,x1, x0,x1, ...]] in the picture's own pixels
   function analyze(img,lines,idx,pg){ const par=(pg||0)%2;
     const AW=Math.min(900,img.naturalWidth), P=pixels(img,AW); let R=(COL?null:frameK(P))||frameC(P)||frame(P), FB=false;
@@ -306,6 +377,7 @@ function make(CFG){
     else if(fr){ FB=true; R={x0:fr[0]*P.W,y0:fr[1]*P.H,x1:fr[2]*P.W,y1:fr[3]*P.H,out:[fr[4]*P.W,fr[5]*P.H,fr[6]*P.W,fr[7]*P.H]}; if(lines.length===15) R=fitText(P,R,15,lines); }
     if(!R) return null;
     const k=img.naturalWidth/AW, cn=shareLines(lines,idx), n=lines.length, B=bands(P,R,n===15?15:n);
+    if(CFG.own&&(pg||0)>=1&&pg<=2){ const o=R.out||[R.x0,R.y0,R.x1,R.y1], q=opening(img,P,k,lines,cn); if(q) return {fallback:false,rows:q.rows,ros:q.ros,shape:q.shape,needTpl:false,paper:P.paper,frame:q.frame,outer:o.map(v=>v*k),W:img.naturalWidth,H:img.naturalHeight}; }
     // the printed ayah numbers: by the ornament template; a device without one makes it from this page's grey rings
     let T=loadT(P.W), NUM=null;
     if(!T){ const C=[], bhs=[]; cn.forEach((c,i)=>{ if(typeof c==='string') return; const [y0,y1]=B[i], b=y1-y0; bhs.push(b); for(const [x0,x1] of rosettes(P,R,y0,y1,c.filter(t=>t.m).length)){ const mid=COL?P.cl:P.mid; let sx=0,sy=0,sn=0;
