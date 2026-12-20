@@ -1319,6 +1319,11 @@ const MUSHAFS=[
  ['taysir:TayseerYakob','قراءة يعقوب'],
  ['taysir:TayseerKhalaf10','قراءة خلف العاشر'],
  ['taysir:Helal','الهلال المنير: الكتاب الشارح لمصاحف التيسير']]],
+ ['مصاحف التيسير في تطبيق ناشرها (يُفتح التطبيق، ثم تختار المصحف منه)',[
+ ['taysirapp:sughra','القراءات العشر الصغرى (من طريقي الشاطبية والدرة)'],
+ ['taysirapp:kubra','القراءات العشر الكبرى (من طريق طيبة النشر)'],
+ ['taysirapp:nafi','الطرق العشر النافعية'],
+ ['taysirapp:all','كل مصاحف التيسير في التطبيق']]],
  ['مصحف الشيخ أحمد عيسى المعصراوي',[
  ['sa71mir_gmail_20160331_2034','مصحف التجويد، وبهامشه القراءات العشر المتواترة']]]];
 
@@ -1501,7 +1506,15 @@ const BOOKS=[
   // Masahif al-Taysir: their publisher gives each riwaya as a free PDF on its own site (alwa7y.com) and in its app; nothing of them is
   // kept or shown from here: he downloads the file from the publisher once and picks it, and it is drawn from his own copy
   const TAYS='http://www.alwa7y.com/downloads/', TAYAPP='https://play.google.com/store/apps/details?id=com.alwa7y.mushaf.mushafapplication';
+  // his ask (Dec 20, call): the kubra and the ten turuq of Nafi' are only inside the publisher's app «مصاحف التيسير», so the library opens it:
+  // in the Android app of this program it is started directly; in a browser, Android is asked to open it, else its Google Play page
+  const TAYPKG='com.alwa7y.mushaf.mushafapplication';
+  function openTaysir(){ try{ if(window.MusahhihLib&&MusahhihLib.openApp){ MusahhihLib.openApp(TAYPKG); return; } }catch(e){}
+    if(/Android/i.test(navigator.userAgent)) location.href='intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='+TAYPKG+';S.browser_fallback_url='+encodeURIComponent(TAYAPP)+';end';
+    else window.open(TAYAPP,'_blank','noopener'); }
+  window.openTaysir=openTaysir;
   async function openItem(id,t,g){
+    if(id.startsWith('taysirapp:')){ openTaysir(); if(cur) cur.value=''; return; }
     curId=id; const tay=id.startsWith('taysir:'); $('dmO').textContent=tay?'موقع الناشر':'في أرشيف الإنترنت';
     { const own=await OwnLib.get('u:'+id); if(own){ await libData(); const [item,book]=id.split('/'); title=t; $('dmT').textContent=t; $('dmO').href=tay?TAYS:'https://archive.org/details/'+item+(book?'/'+encodeURIComponent(book):''); files=tay?[]:filesOf(id); d.classList.add('on'); ownShow(own,own.name); return; } }
     if(tay){ title=t; files=[]; $('dmT').textContent=t; $('dmO').href=TAYS; d.classList.add('on'); stopPoll(); $('dmP').hidden=true; $('dmTabs').hidden=true; $('dmZ').hidden=true; $('dmF').src='about:blank'; $('dmF').hidden=true;
@@ -1509,7 +1522,7 @@ const BOOKS=[
       $('dmV').innerHTML='<div class="dn" style="line-height:2">مصاحف التيسير ملفات مجانية ينشرها أصحابها على موقعهم، ولا تُنسخ في هذا البرنامج.<br>'
         +'١. نزّل ملف «'+esc(t)+'» من موقع الناشر: <a href="'+u+'" target="_blank" rel="noopener">تنزيل الملف</a><br>'
         +'٢. ثم اضغط «نسختي من الجهاز» في أعلى هذه النافذة واختر الملف الذي نزّلته، مرة واحدة فقط؛ فيُعرض هنا بجودته الأصلية، ويبقى في هذا المتصفح وحده.<br>'
-        +'أو افتحه في <a href="'+TAYAPP+'" target="_blank" rel="noopener">تطبيق مصاحف التيسير</a> نفسه.</div>';
+        +'أو افتحه في تطبيق الناشر نفسه: <button class="go" onclick="openTaysir()">افتح تطبيق مصاحف التيسير</button></div>';
       $('dmN').textContent=g; return; }
     await libData(); const [item,book]=id.split('/'); title=t;
     $('dmT').textContent=t; $('dmO').href='https://archive.org/details/'+item+(book?'/'+encodeURIComponent(book):'');

@@ -197,6 +197,16 @@ public class MainActivity extends Activity {
 
     class Lib {
         @JavascriptInterface public String version() { return "1"; }
+        // opens another app (only Masahif al-Taysir's) if it is installed, else its page on Google Play
+        @JavascriptInterface public String openApp(String pkg) {
+            if (!"com.alwa7y.mushaf.mushafapplication".equals(pkg)) return "no";
+            runOnUiThread(() -> {
+                Intent i = getPackageManager().getLaunchIntentForPackage(pkg);
+                if (i != null) { try { startActivity(i); return; } catch (Exception ignored) { } }
+                openOutside(Uri.parse("https://play.google.com/store/apps/details?id=" + pkg));
+            });
+            return "ok";
+        }
 
         @JavascriptInterface public String free() {
             try { return String.valueOf(new StatFs(libDir().getPath()).getAvailableBytes()); } catch (Exception e) { return "-1"; }

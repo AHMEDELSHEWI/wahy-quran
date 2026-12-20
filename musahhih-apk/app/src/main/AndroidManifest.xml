@@ -4,6 +4,10 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Masahif al-Taysir's own app, opened from the library (Android 11+ needs it named to see it is installed) -->
+    <queries>
+        <package android:name="com.alwa7y.mushaf.mushafapplication" />
+    </queries>
     <application
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
