@@ -67,10 +67,10 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(a===1&&s!==1&&s!==9&&x[0]==='بسم') x=x.slice(4); w=w.concat(x); }
     return upto(w,45); }
   // how much of the passage's first words a place on the page holds (0 to 1), and the best place
-  function best(L,A,lo,hi,from,to){ to=Math.min(L.length,to==null?L.length:to); const TA=tri(A); let r={i:-1,k:0,sc:0};
+  function best(L,A,lo,hi,from,to,span){ to=Math.min(L.length,to==null?L.length:to); const TA=tri(A); let r={i:-1,k:0,sc:0};
     if(TA.size<4) return r;
     for(let i=from;i<to;i++){ const l=L[i]; if(l.leaf<lo) continue; if(l.leaf>hi) break;
-      let W=l.w.concat(L[i+1]?L[i+1].w:[]); if(L[i+1]&&W.join('').length<80&&L[i+2]) W=W.concat(L[i+2].w);
+      let W=l.w.slice(); for(let j=1;j<(span||2)&&L[i+j];j++) W=W.concat(L[i+j].w); if(!span&&L[i+1]&&W.join('').length<80&&L[i+2]) W=W.concat(L[i+2].w);
       const T=tri(W); let n=0; for(const x of TA) if(T.has(x)) n++; const sc=n/TA.size;
       if(sc>r.sc+1e-9) r={i,k:0,sc}; }
     return r; }
@@ -79,15 +79,16 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   // by the first words of the book's explanation just under them and then back over the lines the ayat take
   function start(L,V,AY,g,off,thr,from){
     const lo=g.pg+off-1, hi=g.pg+off+1, A=anchor(AY,g.s,g.f,g.t);
-    const C=talk(V,g.f); const c=C.length?best(L,C,lo,hi,from):{i:-1,sc:0};
-    if(c.i>=0&&c.sc>=0.55){
+    const C=talk(V,g.f); const c=C.length?best(L,C,lo,hi,from,null,4):{i:-1,sc:0};
+    if(c.i>=0&&c.sc>=0.35){
       const back=Math.max(from,c.i-25); const a=best(L,A,0,1e9,back,c.i+1);
-      if(a.i>=0&&a.i<=c.i&&a.sc>=0.3) return {i:a.i,k:a.k,sc:c.sc,how:'both'};
-      // the ayat's letters over the letters of a line of this column, printed larger
-      let n=0; for(let a2=g.f;a2<=g.t;a2++) n+=norm(AY(g.s,a2)||'').replace(/ /g,'').length;
-      const col=L.filter(l=>l.leaf===L[c.i].leaf&&l.c===L[c.i].c).map(l=>l.w.join('').length).sort((x,y)=>x-y);
-      const per=Math.max(20,col[col.length>>1]||40)*0.75, up=Math.min(14,Math.ceil(n/per));
-      return {i:Math.max(from,c.i-up),k:0,sc:c.sc,how:'est'}; }
+      if(a.i>=0&&a.sc>=0.3) return {i:a.i,k:0,sc:c.sc,how:'both'};
+      if(c.sc>=0.5){
+        // the ayat's letters over the letters of a line of this column, printed larger
+        let n=0; for(let a2=g.f;a2<=g.t;a2++) n+=norm(AY(g.s,a2)||'').replace(/ /g,'').length;
+        const col=L.filter(l=>l.leaf===L[c.i].leaf&&l.c===L[c.i].c).map(l=>l.w.join('').length).sort((x,y)=>x-y);
+        const per=Math.max(20,col[col.length>>1]||40)*0.75, up=Math.min(14,Math.ceil(n/per));
+        return {i:Math.max(from,c.i-up),k:0,sc:c.sc,how:'est'}; } }
     const a=best(L,A,lo,hi,from);
     if(a.i>=0&&a.sc>=thr) return {i:a.i,k:a.k,sc:a.sc,how:'ayat'};
     return {i:-1,sc:Math.max(a.sc,c.sc)}; }
