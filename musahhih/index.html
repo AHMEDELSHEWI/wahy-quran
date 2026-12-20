@@ -240,6 +240,7 @@ dialog{animation:none!important}
 .ixr:has(.ixq) .ixt{grid-column:3}
 .tools2{grid-template-columns:1fr!important}.tools2 .riwTop{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.5;padding:6px 12px!important;min-height:44px}.tools2 .riwTop b{font-size:15px}.tools2 .riwTop span{font-size:13.5px;font-weight:600;color:#3d5a47}.tools2 .riwTop::after{content:none}
 .toolsD .tlib{display:grid;gap:8px;padding:16px 16px 0}.toolsD .tlib label{display:grid;gap:4px;font-weight:700;color:#1f5f35;font-size:15px}.toolsD .tlib select{min-height:46px;border-radius:12px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35;font-weight:700;font-size:16px;font-family:inherit;padding:4px 8px;width:100%}
+.pslide{position:relative;margin:8px 4px 2px;direction:rtl}.pslide input{width:100%;accent-color:#2f7d4f;height:28px;margin:0;direction:rtl}.pbub{position:absolute;bottom:34px;background:#fff;border:1px solid #cfe3d6;border-radius:10px;padding:4px 10px;font-size:15px;font-weight:700;color:#1f5f35;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none}body.asOn .pslide{display:none}
 .nav-bottom[hidden]{display:none!important}
 .vtop{display:flex;gap:6px;align-items:stretch}.vtop .views.seg{flex:1 1 auto;grid-template-columns:repeat(2,minmax(0,1fr))}
 .wtop{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 14px;min-height:48px;border:0;border-radius:14px;background:#e9f2ec;color:#17603a;font-size:15px;font-weight:700;font-family:inherit;white-space:nowrap}.wtop svg{flex:0 0 auto}
@@ -253,7 +254,7 @@ dialog{animation:none!important}
 <section>
 <div class="qbar" id="qbar" hidden></div>
 <div class="vrow"><div class="vtop"><div class="views seg" id="views"><button data-v="print">طبعة ١٤٠٥</button><button data-v="imgtaj">مصحف التجويد</button></div><button class="where wtop" id="where" aria-label="فهرس السور والأجزاء والصفحات"></button></div><div class="tools2"><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button></div><div class="riwRmz" id="riwRmz"></div></div><div class="psw" id="psw" hidden></div><div class="pirow"><button class="pinfo" id="pinfo" aria-label="السورة والجزء والحزب، اضغط للفهرس"></button><button class="asq" id="asTop" aria-label="التمرير التلقائي" title="التمرير التلقائي"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 5 5-5M7 13l5 5 5-5"/></svg></button></div>
-<div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جارٍ تحميل نص المصحف…</div></div><div class="mutbox" id="mutbox" hidden></div>
+<div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جارٍ تحميل نص المصحف…</div></div><div class="mutbox" id="mutbox" hidden></div><div class="pslide" id="pslide"><input type="range" id="pRange" min="1" max="604" step="1" value="1" aria-label="الانتقال إلى صفحة"><div class="pbub" id="pBub" hidden></div></div>
 <div class="pnav" hidden><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
 <div class="nav nav-bottom" hidden>
 <button class="big" id="prev" aria-label="الصفحة السابقة">‹ السابقة</button>
@@ -1201,7 +1202,7 @@ if(document.fonts) document.fonts.ready.then(()=>fit());
 let HZ=null; fetch('data/meta.json?v=1').then(r=>r.json()).then(j=>{ HZ=j.hizb; if(D) markWhere(); }).catch(()=>{});
 function hizbOf(p){ if(!HZ||!D) return 0; const g=D.pages[p]; let h=0; while(h<HZ.length&&HZ[h]<=g) h++; return h; }
 function fitPage(){ // the whole page between the info line and the bottom bar, with nothing to scroll
-  const bar=document.querySelector('.bbar'), bh=bar?bar.getBoundingClientRect().height:0, ph=$('pinfo')?$('pinfo').getBoundingClientRect().height:0, avail=innerHeight-bh-ph-26;
+  const bar=document.querySelector('.bbar'), bh=bar?bar.getBoundingClientRect().height:0, ph=$('pinfo')?$('pinfo').getBoundingClientRect().height:0, avail=innerHeight-bh-ph-26-(($('pslide')&&$('pslide').offsetHeight)||0);
   if(avail<200) return; const im=$('pimg'); let asOn=false; try{ asOn=AS.on; }catch(e){}
   if(asOn){ const pic=im&&im.closest('.pic'); if(pic) pic.style.maxWidth='760px'; const mp=$('mp'); if(mp&&!mp.classList.contains('imgwrap')){ mp.style.maxWidth=''; mp.style.margin=''; } return; }
   if(im&&im.naturalWidth){ const pic=im.closest('.pic'); if(pic){ const rt=+pic.dataset.ratio||im.naturalWidth/im.naturalHeight; pic.style.maxWidth=Math.max(240,Math.min(760,avail*rt))+'px'; } return; }
@@ -1216,7 +1217,7 @@ window.addEventListener('resize',()=>{ clearTimeout(fitPage.t); fitPage.t=setTim
 const SIDE=p=>p%2?'يمنى':'يسرى';
 function markSide(el,p){ if(!el) return; el.dataset.side=p%2?'r':'l'; }
 const IDXICO='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>';
-function markWhere(){ const a=ayahsOfPage(page)[0], hz=hizbOf(page); markSide($('page'),page); if($('pinfo')) $('pinfo').innerHTML='<span>سورة '+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(page))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(page)+'</span>'; $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; }
+function markWhere(){ const a=ayahsOfPage(page)[0], hz=hizbOf(page); markSide($('page'),page); if($('pinfo')) $('pinfo').innerHTML='<span>سورة '+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(page))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(page)+'</span>'; $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; { const r=$('pRange'); if(r&&!r.dataset.drag) r.value=page; } }
 // page turn like a printed mushaf (his ask, Dec 20, after Wahy and Tarteel): only the page moves; the lines above it and the buttons under it stay still.
 // The old page is kept on screen until the new one is ready (drawn white), then both slide together: no fade, no jump of the screen.
 const TURN={g:null,w:null,t:null,ft:null};
@@ -1511,6 +1512,15 @@ $('psw').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(
   else if(b.dataset.tf){ TFRAME=!TFRAME; try{ localStorage.setItem('mus.tframe',TFRAME?'1':'0'); }catch(e){} render(); } });
 $('page').addEventListener('click',ev=>{ if($('page').dataset.swiped||Date.now()-LPRESS<800) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&a.s>0&&o.w>=0&&!o.k.startsWith('B:')){ sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); return; } } } if(!s) return; sel=idx[s.dataset.k]; if(!sel) return; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); if(s.dataset.wi!=null&&sel.s>0) openWord(s.dataset.k,+s.dataset.wi); }); // a word of the typeset page opens the same word panel as the printed pages
 $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2').onclick=()=>go(page-1);
+
+// page slider (his recording, Dec 20): drag to any page; a small label shows the surah and the page, and the page opens when the finger is lifted
+(()=>{ const r=$('pRange'), b=$('pBub'); if(!r) return;
+  const lab=n=>{ const a=ayahsOfPage(n)[0]; return (a?'سورة '+D.names[a.s-1]+'، ':'')+'صفحة '+AR(n); };
+  const show=()=>{ if(!D) return; const n=+r.value; b.textContent=lab(n); b.hidden=false; const w=r.getBoundingClientRect().width, f=(n-1)/603; b.style.right=Math.max(0,Math.min(w-b.offsetWidth,f*w-b.offsetWidth/2))+'px'; };
+  r.addEventListener('input',()=>{ r.dataset.drag='1'; show(); });
+  r.addEventListener('change',()=>{ delete r.dataset.drag; b.hidden=true; const n=+r.value; if(n!==page) go(n); });
+  r.addEventListener('pointerup',()=>{ setTimeout(()=>{ if(r.dataset.drag){ delete r.dataset.drag; b.hidden=true; const n=+r.value; if(n!==page) go(n); } },0); });
+})();
 // swipe like a real mushaf: drag to the right for the next page, to the left for the previous one
 (()=>{ let x0=null,y0=0,t0=0; const P=$('page');
   let drag=false, lx=0, lt=0, vx=0;
