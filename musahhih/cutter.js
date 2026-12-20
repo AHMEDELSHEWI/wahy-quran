@@ -44,15 +44,38 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   function tail(V,f){ const t=V&&V.txt&&V.txt[f]; if(!t) return [];
     const w=norm(t.replace(/\[\[[\s\S]*?\]\]/g,' ').slice(-400)).split(' ').filter(Boolean); const r=[]; let n=0;
     for(let i=w.length-1;i>=0&&n<50;i--){ r.unshift(w[i]); n+=w[i].length; } return r; }
+  // the notes at the foot of a page that a cut keeps: the editor's notes on the hadith and athar (where they are reported and
+  // how their chains are judged), only those whose marks stand in the cut; the notes on the manuscripts' readings are left out
+  const AD='٠١٢٣٤٥٦٧٨٩', num=x=>+String(x).replace(/[٠-٩]/g,d=>AD.indexOf(d));
+  const marks=r=>{ const m=[], re=/\(\s*([٠-٩0-9]{1,3})\s*\)/g; let x; const t=(r||[]).join(' '); while((x=re.exec(t))) m.push(num(x[1])); return m; };
+  const TAKH=/(أخرجه|اخرجه|رواه|إسناد|اسناد|سنده|إسناده|صحيح|ضعيف|حسن|منكر|موقوف|مرسل|البخاري|مسلم|الترمذي|داود|النسائي|ماجه|أحمد|احمد|الحاكم|الطبراني|البيهقي|الطبري|حاتم|حديث)/;
+  const VAR=/(في\s+[أابتثحخدذزسشصضفقكمنهو]{1,3}(\s*،\s*[أابتثحخدذزسشصضفقكمنهو]{1,3})*\s*[:：]|سقط\s+من|زيادة\s+من|المعكوفتين)/;
+  function notesOf(page,cut){ if(!page||!page.feet||!page.feet.length) return [];
+    const F=page.feet.slice().sort((a,b)=>a.y0-b.y0||b.x1-a.x1), N=[]; let cur=null;
+    for(const l of F){ const t=(l.r||[]).join(' '); let m=t.match(/^\s*\(\s*([٠-٩0-9]{1,3})\s*\)/);
+      if(m){ cur={k:'t',n:num(m[1]),L:[l]}; N.push(cur); continue; }
+      if(/^\s*\[\s*[٠-٩0-9]{1,3}\s*\]/.test(t)){ cur={k:'v',L:[l]}; N.push(cur); continue; }
+      if(cur&&l.y0-cur.L[cur.L.length-1].y1<40&&!(VAR.test(t)&&cur.k==='t'&&!TAKH.test(t))){ cur.L.push(l); continue; }
+      cur={k:null,L:[l]}; N.push(cur); }
+    const body=page.filter(l=>!l.why), Mp=new Set(), Mi=new Set(); for(const l of body) for(const x of marks(l.r)) Mp.add(x); for(const l of cut) for(const x of marks(l.r)) Mi.add(x);
+    const cover=body.length?cut.length/body.length:0, out=[];
+    for(const n of N){ const t=n.L.map(l=>(l.r||[]).join(' ')).join(' '); if(!n.k) n.k=TAKH.test(t)&&!(VAR.test(t)&&t.length<60)?'t':'v'; if(n.k!=='t') continue;
+      const keep=n.n!=null&&Mp.has(n.n)?Mi.has(n.n):cover>=0.5; if(!keep) continue;
+      const r=[Math.min(...n.L.map(l=>l.x0)),Math.min(...n.L.map(l=>l.y0)),Math.max(...n.L.map(l=>l.x1)),Math.max(...n.L.map(l=>l.y1))], q=out[out.length-1];
+      if(q&&r[1]-q[4]<40){ q[1]=Math.min(q[1],r[0]-14); q[3]=Math.max(q[3],r[2]+14); q[4]=r[3]+14; }
+      else out.push([n.L[0].leaf,Math.max(0,r[0]-14),Math.max(0,r[1]-14),r[2]+14,r[3]+14,1]); }
+    return out; }
+
   // the lines of one page in reading order (right column first, top to bottom), each with its words
   function lines(S,data,leaf,V,keep){
     let L=[];
     for(const p of data||[]){ const bx=p.slice(1).filter(b=>b[2]<1e9&&b[3]>=0); if(!bx.length) continue;
       const w=norm(p[0]).split(' ').filter(Boolean), W=bx.reduce((s,b)=>s+(b[2]-b[0]),0)||1; let wi=0, acc=0;
-      const fn=/^\s*[\[(]\s*[٠-٩0-9]{1,3}\s*[\])]\s*[-–ـ]/.test(p[0]);
+      const fn=/^\s*[\[(]\s*[٠-٩0-9]{1,3}\s*[\])]\s*[-–ـ]/.test(p[0]), RW=String(p[0]).split(/\s+/).filter(Boolean); let ri=0;
       // a paragraph's words are shared among its lines by the lines' widths
       bx.forEach((b,k)=>{ acc+=b[2]-b[0]; const up=k===bx.length-1?w.length:Math.round(w.length*acc/W);
-        L.push({x0:b[0],y1:b[1],x1:b[2],y0:b[3],w:w.slice(wi,up),fn}); wi=up; }); }
+        const ur=k===bx.length-1?RW.length:Math.round(RW.length*acc/W);
+        L.push({x0:b[0],y1:b[1],x1:b[2],y0:b[3],w:w.slice(wi,up),r:RW.slice(ri,ur),fn}); wi=up; ri=ur; }); }
     const maxY=Math.max(0,...L.map(l=>l.y1));
     // columns: the text of a column is justified to its right edge, so the right edges of the long lines gather in a few places
     const xs=L.filter(l=>l.x1-l.x0>200).map(l=>l.x1).sort((a,b)=>a-b), cl=[];
@@ -87,13 +110,13 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       for(const l of Y){ if(l.y0<maxY*0.6||l.tall||l.y1-l.y0>=0.82*mh||foot-l.y0>140) break; foot=l.y0; } }
     const why=l=>{ l.c=colOf(l); if(l.c<0) return 'col'; if(inPic(l)) return 'pic'; if(l.y1<(S.head||0)) return 'head'; if(l.y0>=foot-8) return 'foot';
       const n=l.w.length; if(n>=3&&V&&!V.weak&&!(S.tall&&l.tall)){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3){ if(S.tall){ l.noisy=true; return ''; } return 'noise'; } } return ''; };
-    if(keep){ L.forEach(l=>l.why=why(l)); } else L=L.filter(l=>!why(l));
+    L.forEach(l=>l.why=why(l)); const feet=L.filter(l=>l.why==='foot'); if(!keep) L=L.filter(l=>!l.why);
     // where the text of each column starts and ends, so a passage running on into a column keeps any line the OCR missed
     for(const l of L){ const p=pic[l.c]; l.top=Math.max(S.head||0,(p&&p.n>=4&&p.y1-p.y0>=400&&p.y0<maxY*0.3)?p.y1+45:0); l.bot=(foot<Infinity?foot-(S.fgap?75:10):maxY); }
     // a book whose page OCR misses nothing at the head of a column: the column's text starts at its first line, under the running head
     if(S.ctop){ const m={}; for(const l of L) if(!l.why) m[l.c]=Math.min(m[l.c]??1e9,l.y0); for(const l of L) l.top=Math.max(l.top,(m[l.c]??0)-6); }
-    L.sort((a,b)=>b.c-a.c||a.y0-b.y0);
-    L.forEach(l=>l.leaf=leaf);
+    L.sort((a,b)=>b.c-a.c||a.y0-b.y0); L.feet=feet;
+    L.forEach(l=>l.leaf=leaf); feet.forEach(l=>l.leaf=leaf);
     return L;
   }
 
@@ -147,7 +170,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const leaves=[]; for(let lf=Math.max(0,lo);lf<=hi;lf++) leaves.push(lf);
     const V=await vocab(S,o.s,o.quran); V.lead=!!S.lead; const V2=o.nx&&o.nx.s!==o.s?await vocab(S,o.nx.s,o.quran):V; V2.lead=!!S.lead;
     const R=await Promise.allSettled(leaves.map(lf=>raw(S,lf)));
-    const L=[]; R.forEach((r,k)=>{ if(r.status==='fulfilled') for(const l of lines(S,r.value,leaves[k],leaves[k]>=(o.nx?o.nx.pg+off-1:1e9)&&V2!==V?V2:V)) L.push(l); });
+    const L=[], PG={}; R.forEach((r,k)=>{ if(r.status!=='fulfilled') return; const LL=lines(S,r.value,leaves[k],leaves[k]>=(o.nx?o.nx.pg+off-1:1e9)&&V2!==V?V2:V);
+      PG[leaves[k]]=LL; for(const l of LL) L.push(l); });
     if(!L.length) return null;
     const a=start(S,L,V,o.AY,o,off,thr,0);
     if(a.i<0) return {miss:true,sc:a.sc};
@@ -170,7 +194,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(q&&q.leaf===l.leaf&&q.c===l.c){ q.y0=Math.min(q.y0,l.y0); q.x0=Math.min(q.x0,l.x0); q.x1=Math.max(q.x1,l.x1); q.y1=Math.max(q.y1,l.y1); }
       else{ if(q&&!S.ctop){ q.y1=Math.max(q.y1,q.bot); } P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); } }
     if(!P.length) return {miss:true,sc:a.sc};
-    return {pieces:P.map(p=>[p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]),sc:a.sc,how:a.how,end:b?b.sc:0,
+    const out=[]; P.forEach((p,k)=>{ out.push([p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]);
+      if(S.notes&&(!P[k+1]||P[k+1].leaf!==p.leaf)) for(const n of notesOf(PG[p.leaf],L.slice(a.i,incl?end+1:end).filter(l=>l.leaf===p.leaf))) out.push(n); });
+    return {pieces:out,sc:a.sc,how:a.how,end:b?b.sc:0,
       at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
 
   window.Cutter={cut,norm,anchor,raw,_:{lines,best,talk,vocab,tri}};
