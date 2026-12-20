@@ -69,10 +69,15 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(bi<0||bo<0.6*(l.x1-l.x0)) continue; const [a,b]=cols[bi];
       if(l.x1-b>50||a-l.x0>50){ const p=pic[bi]||(pic[bi]={n:0,y0:1e9,y1:0}); p.n++; p.y0=Math.min(p.y0,l.y0); p.y1=Math.max(p.y1,l.y1); } }
     const inPic=l=>{ const p=pic[l.c]; if(cols.length<2||!p||p.n<4||p.y1-p.y0<400) return false; const m=(l.y0+l.y1)/2; return m>=p.y0-40&&m<=p.y1+40; };
+    const hs=L.map(l=>l.y1-l.y0).sort((a,b)=>a-b), mh=hs[hs.length>>1]||60; for(const l of L) l.tall=l.y1-l.y0>1.6*mh;
     // footnotes start at the first line low on the page that runs across two columns
     let foot=Infinity; for(const l of L) if(l.fn&&l.y0>maxY*0.45) foot=Math.min(foot,l.y0);
-    const hs=L.map(l=>l.y1-l.y0).sort((a,b)=>a-b), mh=hs[hs.length>>1]||60; for(const l of L) l.tall=l.y1-l.y0>1.6*mh;
     if(cols.length>1) for(const l of L){ if(l.y0>maxY*0.6&&colOf(l)<0&&l.x1-l.x0>200) foot=Math.min(foot,l.y0); }
+    // books whose footnote numbers the OCR misses: the notes stand below a wider gap, in smaller letters, at the foot of the page
+    if(S.fgap&&foot===Infinity){ const Y=L.slice().sort((a,b)=>a.y0-b.y0), st=[]; for(let i=1;i<Y.length;i++) st.push(Y[i].y0-Y[i-1].y0);
+      const ms=st.slice().sort((a,b)=>a-b)[st.length>>1]||75;
+      for(let i=1;i<Y.length;i++){ if(Y[i].y0<maxY*0.6||Y[i].y0-Y[i-1].y0<Math.max(150,2.4*ms)) continue; const R=Y.slice(i);
+        if(R.length>14||R.some(l=>l.tall)) continue; const h=R.reduce((s,l)=>s+l.y1-l.y0,0)/R.length; if(h<0.97*mh){ foot=Y[i].y0; break; } } }
     const why=l=>{ l.c=colOf(l); if(l.c<0) return 'col'; if(inPic(l)) return 'pic'; if(l.y1<(S.head||0)) return 'head'; if(l.y0>=foot-8) return 'foot';
       const n=l.w.length; if(n>=3&&V&&!V.weak&&!(S.tall&&l.tall)){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3) return 'noise'; } return ''; };
     if(keep){ L.forEach(l=>l.why=why(l)); } else L=L.filter(l=>!why(l));
@@ -102,7 +107,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   function start(S,L,V,AY,g,off,thr,from){
     const lo=g.pg+off-1, hi=g.pg+off+1, A=anchor(AY,g.s,g.f,g.t);
     const C=talk(V,g.f); const c=C.length?best(L,C,lo,hi,from,null,4):{i:-1,sc:0};
-    if(S.tall&&c.i>=0&&c.sc>=0.45){ let j=c.i; while(j-1>=from&&L[j-1].tall&&L[j-1].leaf>=L[c.i].leaf-1) j--; return {i:j,k:0,sc:c.sc,how:j<c.i?'tall':'talk'}; }
+    if(S.tall&&c.i>=0&&c.sc>=0.45){ let j=c.i; const frag=l=>l.w.join('').length<6||l.x1-l.x0<320;
+      // back over the ayat printed large above the explanation, and over the bits of them the OCR read apart
+      for(let i=c.i-1;i>=from&&L[i].leaf>=L[c.i].leaf-1&&(L[i].tall||frag(L[i]));i--) if(L[i].tall) j=i; return {i:j,k:0,sc:c.sc,how:j<c.i?'tall':'talk'}; }
     if(c.i>=0&&c.sc>=0.35){
       const back=Math.max(from,c.i-25); const a=best(L,A,0,1e9,back,c.i+1);
       if(a.i>=0&&a.sc>=0.3) return {i:a.i,k:0,sc:c.sc,how:'both'};
@@ -134,7 +141,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     for(let i=a.i+1;i<=end;i++){ const w=L[i].w; if(w[0]==='تفسير'&&w[1]==='سوره'){ end=i; incl=false; break; } }
     const P=[];
     for(let i=a.i;i<(incl?end+1:end);i++){ const l=L[i], q=P[P.length-1];
-      if(q&&q.leaf===l.leaf&&q.c===l.c){ q.x0=Math.min(q.x0,l.x0); q.x1=Math.max(q.x1,l.x1); q.y1=Math.max(q.y1,l.y1); }
+      if(q&&q.leaf===l.leaf&&q.c===l.c){ q.y0=Math.min(q.y0,l.y0); q.x0=Math.min(q.x0,l.x0); q.x1=Math.max(q.x1,l.x1); q.y1=Math.max(q.y1,l.y1); }
       else{ if(q){ q.y1=Math.max(q.y1,q.bot); } P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); } }
     if(!P.length) return {miss:true,sc:a.sc};
     return {pieces:P.map(p=>[p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]),sc:a.sc,how:a.how,end:b?b.sc:0,
