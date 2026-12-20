@@ -239,7 +239,8 @@ function make(CFG){
       for(let X=xa;X<=xb;X+=2){ let best=1e9,by=ya; for(let Y=ya;Y<=yb;Y+=2){ const v=fitAt(PB,X,Y,pc,best); if(v<best){ best=v; by=Y; } } col.push([best,X,by]); }
       // the best places, each at least most of an ornament away from a better one
       const ord=[...col].sort((a,b)=>a[0]-b[0]), pick=[]; for(const q of ord){ if(pick.length>=want) break; if(pick.some(p=>Math.abs(p[1]-q[1])<T.S*0.85)) continue; pick.push(q); } if(window.TDBG){ const c2=[]; for(const q of ord){ if(c2.length>=7) break; if(c2.some(p=>Math.abs(p[1]-q[1])<T.S*0.85)) continue; c2.push(q); } window.TDBG.push('L'+(i+1)+' w'+want+' R'+Math.round(R.x0)+'-'+Math.round(R.x1)+' S'+T.S+' c:'+c2.map(q=>q[1]+'@'+q[0].toFixed(0)).join(',')); }
-      return pick.map(([v,X,Y])=>{ let b=1e9,bx=X,by=Y; for(let dy=-3;dy<=3;dy++) for(let dx=-3;dx<=3;dx++){ const s2=fitAt(P,X+dx,Y+dy,pts,b); if(s2<b){ b=s2; bx=X+dx; by=Y+dy; } }
+      if(window.TPAT) window.TPAT.push({P,T,line:i+1,picks:pick.map(q=>[q[1],q[2]])});
+    return pick.map(([v,X,Y])=>{ let b=1e9,bx=X,by=Y; for(let dy=-3;dy<=3;dy++) for(let dx=-3;dx<=3;dx++){ const s2=fitAt(P,X+dx,Y+dy,pts,b); if(s2<b){ b=s2; bx=X+dx; by=Y+dy; } }
         return {cx:bx,cy:by,sc:b,ok:b<=Math.max(T.self*2.2,T.self+16)}; }).sort((a,b)=>b.cx-a.cx); }); }
   function numPic(img,k,T,cx,cy){ try{ const Sn=Math.round(T.S*k), X0=Math.round((cx-T.hs)*k), Y0=Math.round((cy-T.hs)*k), c=document.createElement('canvas'); c.width=Sn; c.height=Sn; const x=c.getContext('2d');
     x.drawImage(img,X0,Y0,Sn,Sn,0,0,Sn,Sn); const m=document.createElement('canvas'); m.width=T.S; m.height=T.S; const mx=m.getContext('2d'), md=mx.createImageData(T.S,T.S);

@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>hide probe</title><pre id="o" style="font:12px monospace;white-space:pre-wrap"></pre>
-<script src="scan1405.js?v=41"></script>
+<script src="scan1405.js?v=42"></script>
 <script>
 // developer probe: for every page of the 1405 scan, can «إخفاء النص» cover each text line? (?from=1&to=604)
 (async()=>{
@@ -10,7 +10,11 @@
  async function one(p){ const L=LAY.pages[p-1]; const im=new Image(); im.crossOrigin='anonymous';
    await new Promise(r=>{ im.onload=r; im.onerror=r; im.src=Scan1405.src(p); });
    if(!im.naturalWidth){ bad.push(p+' LOAD'); return; }
-   window.FDBG=q.get('dbg')?[]:null; window.TDBG=q.get('tdbg')?[]:null; let r=null; try{ r=Scan1405.analyze(im,L,idx,p); }catch(e){ bad.push(p+' ERR '+e.message); return; }
+   window.FDBG=q.get('dbg')?[]:null; window.TDBG=q.get('tdbg')?[]:null; window.TPAT=q.get('pat')?[]:null; let r=null; try{ r=Scan1405.analyze(im,L,idx,p); }catch(e){ bad.push(p+' ERR '+e.message); return; }
+   if(window.TPAT&&window.TPAT.length){ const sc=4; for(const e of window.TPAT){ const {P,T}=e, S=T.S, cv=document.createElement('canvas'); cv.width=S*sc*(e.picks.length+1)+10*(e.picks.length+1); cv.height=S*sc; const x=cv.getContext('2d'), id=x.createImageData(S,S);
+       const put=(ox,f)=>{ for(let yy=0;yy<S;yy++) for(let xx=0;xx<S;xx++){ const v=f(xx,yy), k=(yy*S+xx)*4; id.data[k]=id.data[k+1]=id.data[k+2]=v; id.data[k+3]=255; } const t=document.createElement('canvas'); t.width=S; t.height=S; t.getContext('2d').putImageData(id,0,0); x.imageSmoothingEnabled=false; x.drawImage(t,ox,0,S*sc,S*sc); };
+       put(0,(xx,yy)=>T.al[yy*S+xx]?T.t[yy*S+xx]:255); e.picks.forEach(([X,Y],j)=>put((j+1)*(S*sc+10),(xx,yy)=>{ const a=X-T.hs+xx, b=Y-T.hs+yy; return (a<0||b<0||a>=P.W||b>=P.H)?255:P.lum[b*P.W+a]; }));
+       const d=document.createElement('div'); d.textContent=p+' L'+e.line; document.body.appendChild(d); document.body.appendChild(cv); } window.TPAT=[]; }
    if(window.FDBG) bad.push(p+' DBG '+JSON.stringify(window.FDBG)); if(window.TDBG&&window.TDBG.length) bad.push(p+' '+window.TDBG.join(' | ')); if(!r){ bad.push(p+' NULL'); return; } if(!r.fallback){ OK[p]=r.frame.map((v,i)=>v/(i%2?r.H:r.W)).concat(r.outer.map((v,i)=>v/(i%2?r.H:r.W))); (FR[p%2]=FR[p%2]||[]).push(r.frame.map((v,i)=>v/(i%2?r.H:r.W)).concat(r.outer.map((v,i)=>v/(i%2?r.H:r.W)))); } else { bad.push(p+' fallback frame used'); FBP.push(p); }
    if(q.get('fbtest')&&!r.fallback){ window.FORCEFB=1; let r2=null; try{ r2=Scan1405.analyze(im,L,idx,p); }catch(e){} window.FORCEFB=0;
      if(!r2){ bad.push(p+' FB NULL'); } else { const lh=(r.frame[3]-r.frame[1])/15; let dy=0,k=0; L.forEach((ln,i)=>{ if(typeof ln[0]!=='string'&&r.rows[i]&&r2.rows[i]){ dy+=r2.rows[i][0]-r.rows[i][0]; k++; } }); dy=k?dy/k:0;
