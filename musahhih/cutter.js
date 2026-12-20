@@ -159,7 +159,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     // where the text of each column starts and ends, so a passage running on into a column keeps any line the OCR missed
     for(const l of L){ const p=pic[l.c]; l.top=Math.max(S.head||0,(p&&p.n>=4&&p.y1-p.y0>=400&&p.y0<maxY*0.3)?p.y1+45:0); l.bot=(foot<Infinity?foot-(S.fgap?75:10):maxY); }
     // a book whose page OCR misses nothing at the head of a column: the column's text starts at its first line, under the running head
-    if(S.ctop){ const m={}; for(const l of L) if(!l.why) m[l.c]=Math.min(m[l.c]??1e9,l.y0); for(const l of L) l.top=Math.max(l.top,(m[l.c]??0)-6); }
+    if(S.ctop){ const m={}; for(const l of L) if(!l.why) m[l.c]=Math.min(m[l.c]??1e9,l.y0); for(const l of L){ const t=(m[l.c]??0)-6; l.top=Math.max(l.top,S.head&&t-S.head<150?S.head:t); } }
     L.sort((a,b)=>b.c-a.c||a.y0-b.y0); L.feet=feet;
     L.forEach(l=>l.leaf=leaf); feet.forEach(l=>l.leaf=leaf);
     return L;
