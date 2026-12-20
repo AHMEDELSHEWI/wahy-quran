@@ -189,8 +189,17 @@ let seq=0;
 // mushaf page is the book's page. Pictures come at the scan's full size and stay on the device once seen.
 const SCANS={
   'ar-tafsir-muyassar':{item:'ozkorallh_20181029_2134',stem:'ar_tafseer_meesr_b',off:-1,last:604,name:'التفسير الميسر',ed:'نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة'},
-  'ar-tafsir-al-mukhtasar':{item:'tafseer_201605',stem:'tafseer',off:-1,last:604,name:'المختصر في التفسير',ed:'مركز تفسير للدراسات القرآنية، الطبعة الثانية، بهامش مصحف المدينة'}
+  'ar-tafsir-al-mukhtasar':{item:'tafseer_201605',stem:'tafseer',off:-1,last:604,name:'المختصر في التفسير',ed:'مركز تفسير للدراسات القرآنية، الطبعة الثانية، بهامش مصحف المدينة'},
+  // a book with its own pages: data/saadi-pages.json gives, per surah, [first ayah of each passage, printed page]
+  // (built from al-Shamela's table of contents of the same edition, book 42)
+  'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
 };
+const scanIdx={};
+async function scanPage(slug,a){ const S=SCANS[slug]; if(!S.idx) return pageOf(cur);
+  if(!scanIdx[slug]) scanIdx[slug]=fetch(S.idx).then(r=>r.json());
+  const L=(await scanIdx[slug])[a.s-1]||[]; let p=L.length?L[0][1]:1;
+  for(const [f,pg] of L){ if(f<=a.a) p=pg; else break; }
+  return p; }
 const pad4=n=>String(n).padStart(4,'0');
 function scanURL(S,page,w){ const leaf=page+S.off; return 'https://iiif.archive.org/image/iiif/2/'+encodeURIComponent(S.item+'/'+S.stem+'_jp2.zip/'+S.stem+'_jp2/'+S.stem+'_'+pad4(leaf)+'.jp2')+'/full/'+(w||'max')+'/0/default.jpg'; }
 const scanAt={};   // the page shown now for each book, moved with the book's own page buttons
@@ -325,7 +334,8 @@ function mutFill(){ if(!D||!$('mutT')) return; const a=D.ayat[cur];
 let tseq=0;
 async function tafFill(){ const my=++tseq, a=D.ayat[cur], el=$('tafT'), name=TNAME(tcur);
   el.innerHTML='<div class="small">جارٍ فتح '+esc(name)+'…</div>';
-  if(SCANS[tcur]){ el.innerHTML=scanHTML(tcur,pageOf(cur)); return; }
+  if(SCANS[tcur]){ let pg; try{ pg=await scanPage(tcur,a); }catch(e){ if(my===tseq) el.innerHTML='<div class="small">يحتاج فهرس الصفحات إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return; }
+    if(my===tseq) el.innerHTML=scanHTML(tcur,pg); return; }
   let r; try{ r=await Tafsir.find(tcur,a.s,a.a); }catch(e){ if(my===tseq) el.innerHTML='<div class="small">يحتاج التفسير إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return; }
   if(my!==tseq) return;
   if(!r){ el.innerHTML='<div class="small">لا يوجد في '+esc(name)+' كلام عن هذه الآية. اختر كتابًا آخر.</div>'; return; }
