@@ -8,21 +8,29 @@
 const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
 // ?book=bg: al-Baghawi, Dar Tayba edition (archive.org item quran-tafsir-baghawi-pdf), the same way
 const BK={ik:{item:'tkather13_202512',sub:'تفسير ابن كثير - ط أولاد الشيخ',taf:'ar-tafsir-ibn-kathir',nv:15,stem:v=>'tkather'+String(v).padStart(2,'0')},
-  bg:{item:'quran-tafsir-baghawi-pdf',sub:'',taf:'ar-tafsir-al-baghawi',nv:8,stem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0')}}[new URLSearchParams(location.search).get('book')||'ik'];
+  bg:{item:'quran-tafsir-baghawi-pdf',sub:'',taf:'ar-tafsir-al-baghawi',nv:8,stem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0')},
+  // al-Tabari, Hajr edition ed. al-Turki (archive.org item elshandawily14829): volume files named "... الجزء N .pdf"
+  tb:{item:'elshandawily14829',sub:'',taf:'ar-tafsir-al-tabari',nv:24,files:/الجزء (\d+) \.pdf$/}}[new URLSearchParams(location.search).get('book')||'ik'];
 const ITEM=BK.item, SUB=BK.sub, TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/'+BK.taf+'/';
+// the OCR of one page, without keeping it (Cutter.raw keeps every page, too much for a big book)
+async function ocr(S,leaf){ for(const b of S.br){ try{ const r=await fetch('https://'+b+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='
+    +encodeURIComponent(S.dir+'/'+S.stem+'_djvu.xml').replace(/%2F/g,'/')+'&page='+leaf); if(!r.ok) continue; const t=await r.text();
+    return JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); }catch(e){} } throw new Error('ocr '+leaf); }
 (async()=>{ try{
   const m=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json()), br=m.server.split('.')[0];
-  const V=[]; for(let v=1;v<=BK.nv;v++){ const stem=BK.stem(v);
+  if(BK.files){ const F={}; for(const f of m.files){ const x=f.name.match(BK.files); if(x) F[+x[1]]=f.name.replace(/\.pdf$/,''); } BK.stem=v=>F[v]; log('files '+Object.keys(F).join(',')); }
+  const V=[]; for(let v=1;v<=BK.nv;v++){ const stem=BK.stem(v); if(!stem){ log('no vol '+v); continue; }
     const S={item:ITEM,br:[br],dir:m.dir+(SUB?'/'+SUB:''),stem}; let n=0, off=0;
-    try{ const pn=await fetch('https://'+m.server+m.dir+'/'+(SUB?encodeURIComponent(SUB)+'/':'')+stem+'_page_numbers.json').then(r=>r.json()); const P=pn.pages||[]; n=P.length;
+    try{ const pn=await fetch('https://'+m.server+m.dir+'/'+(SUB?encodeURIComponent(SUB)+'/':'')+encodeURIComponent(stem)+'_page_numbers.json').then(r=>r.json()); const P=pn.pages||[]; n=P.length;
       const c={}; for(const x of P){ const pg=parseInt(x.pageNumber,10); if(pg>0){ const d=x.leafNum-pg; c[d]=(c[d]||0)+1; } } off=+Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]; }catch(e){ log('pn '+v+' '+e); }
-    V.push({S,n,off}); }
+    V.push({S,n,off,vol:v}); }
   log('vols '+V.map(x=>x.n+'/'+x.off).join(' '));
   // every page's OCR, 12 at a time
-  const q=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n;lf++) q.push([vi,lf]); }); let done=0; const RAW={};
-  await Promise.all([...Array(12)].map(async()=>{ while(q.length){ const [vi,lf]=q.shift(); try{ RAW[vi+':'+lf]=await Cutter.raw(V[vi].S,lf); }catch(e){} if(++done%500===0) log('pages '+done+'/'+(done+q.length)); } }));
+  const X=Cutter._, q=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n;lf++) q.push([vi,lf]); }); let done=0; const PL={};
+  await Promise.all([...Array(12)].map(async()=>{ while(q.length){ const [vi,lf]=q.shift(); try{ const d=await ocr(V[vi].S,lf);
+      PL[vi+':'+lf]=X.lines({...V[vi].S,tall:1},d,lf,null).map(l=>({w:l.w,leaf:l.leaf,v:vi})); }catch(e){} if(++done%500===0) log('pages '+done+'/'+(done+q.length)); } }));
   // one stream of lines through the whole book
-  const X=Cutter._, L=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n;lf++){ const d=RAW[vi+':'+lf]; if(!d) continue; for(const l of X.lines({...x.S,tall:1},d,lf,null)){ l.v=vi; L.push(l); } } });
+  const L=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n;lf++){ const a=PL[vi+':'+lf]; if(a) for(const l of a) L.push(l); } });
   log('lines '+L.length);
   // every passage's text first, to know roughly where in the book it should be (by the share of text before it)
   const GS=[]; for(let s=1;s<=114;s++){ let j=[]; try{ j=await fetch(TAF+s+'.json').then(r=>r.json()); }catch(e){ log('taf '+s+' '+e); }
@@ -50,7 +58,7 @@ const ITEM=BK.item, SUB=BK.sub, TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_ap
     const lo=a>=0?GS[a].bi:0, hi=b<GS.length?GS[b].bi:L.length-1; if(hi-lo>400) continue;
     const [bi,bs]=best(g.TA,lo,hi); if(bi>=0&&bs>=0.28&&g.TA.length>=6){ g.bi=bi; k2++; } }
   let ok=0; const miss=[], rows={};
-  for(const g of GS){ if(g.bi>=0){ ok++; (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(L[g.bi].v+1)+'.'+L[g.bi].leaf); } else miss.push(g.s+':'+g.f+'('+Math.round(g.bs*100)+'/'+g.TA.length+')'); }
+  for(const g of GS){ if(g.bi>=0){ ok++; (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(V[L[g.bi].v].vol||L[g.bi].v+1)+'.'+L[g.bi].leaf); } else miss.push(g.s+':'+g.f+'('+Math.round(g.bs*100)+'/'+g.TA.length+')'); }
   log('groups '+GS.length+' dropped out of order '+back+', found in the second pass '+k2);
   log('found '+ok+' missing '+miss.length+': '+miss.slice(0,150).join(' '));
   const out=[]; for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(','));
