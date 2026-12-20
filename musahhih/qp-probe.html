@@ -1,19 +1,19 @@
-<!doctype html><meta charset="utf-8"><title>qp probe</title><pre id="o" style="white-space:pre-wrap;font:13px monospace"></pre>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>qp probe</title>
+<body style="font:14px monospace;direction:ltr;white-space:pre-wrap"><div id="o">loading…</div>
 <script>
-// developer probe: reads a Quranpedia data dump (gzipped JSON) and prints its shape and a few entries
-const o=document.getElementById('o'), log=m=>o.textContent+=m+'\n', q=new URLSearchParams(location.search);
-(async()=>{ const f=q.get('f')||'meanings', keys=(q.get('k')||'1:1,1:2,2:235,114:4').split(',');
-  try{ const r=await fetch('https://quranpedia.net/dumps/'+f+'.json.gz'); log('status '+r.status+' type '+r.headers.get('content-type')+' enc '+r.headers.get('content-encoding'));
-    const buf=await r.arrayBuffer(); log('bytes '+buf.byteLength); let txt;
-    try{ txt=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }catch(e){ txt=new TextDecoder().decode(buf); log('not gzip: '+e); }
-    log('text chars '+txt.length); const j=JSON.parse(txt); window.J=j;
-    const show=(x,d)=>JSON.stringify(x,null,0).slice(0,d||1500);
-    if(j.license) log('LICENSE: '+show(j.license,3000)); if(j.schema) log('SCHEMA: '+show(j.schema,800));
-    if(Array.isArray(j.data)){ const B={}; let w=0; for(const e of j.data) for(const m of (e.meanings||[])){ const n=m.book_info.id+' '+m.book_info.name+' — '+m.book_info.author; B[n]=(B[n]||0)+m.words.length; w+=m.words.length; } log('BOOKS: '+JSON.stringify(B)+' words '+w); }
-    log('top type '+(Array.isArray(j)?'array '+j.length:'object keys '+Object.keys(j).slice(0,30).join(',')));
-    const top=Array.isArray(j)?j:(j.data||j.ayat||j.items||j);
-    if(Array.isArray(top)){ log('first: '+show(top[0])); log('second: '+show(top[1])); log('n='+top.length); }
-    else { for(const k of Object.keys(j).slice(0,8)) log(k+': '+show(j[k],600)); }
-    for(const k of keys){ const [s,a]=k.split(':').map(Number); const hit=(Array.isArray(top)?top:[]).filter(e=>e&&(e.surah==s||e.sura==s||e.surah_number==s||e.chapter==s)&&(e.ayah==a||e.aya==a||e.ayah_number==a||e.verse==a||e.number==a)); log('== '+k+' '+show(hit,2500)); }
-  }catch(e){ log('ERR '+e); } document.title='done'; })();
+// فحص فقط: بنية ملفات بيانات Quranpedia (notes وغيرها) لبناء طبقة الوقفات؛ لا يُخزَّن منها شيء في المستودع
+const F=new URLSearchParams(location.search).get('f')||'notes';
+const o=document.getElementById('o'), log=s=>o.textContent+='\n'+s;
+(async()=>{ try{
+  const r=await fetch('https://quranpedia.net/dumps/'+F+'.json.gz'); const b=await r.arrayBuffer(); log('size '+b.byteLength);
+  let t; try{ t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }catch(e){ t=new TextDecoder().decode(b); }
+  log('text '+t.length); const j=JSON.parse(t); log('keys '+Object.keys(j)); log('license '+JSON.stringify(j.license).slice(0,1500));
+  const d=j.data||[]; log('n '+d.length); log('sample0 '+JSON.stringify(d[0]).slice(0,2500)); log('sample1 '+JSON.stringify(d[1]).slice(0,1500));
+  const cnt=(f)=>{ const m={}; for(const e of d){ const v=f(e); for(const x of [].concat(v)) m[x]=(m[x]||0)+1; } return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,40); };
+  log('keys0 '+Object.keys(d[0]||{}));
+  try{ log('cats '+JSON.stringify(cnt(e=>{ const n=e.notes||e.items||[]; return Array.isArray(n)?n.map(x=>(x.category&&(x.category.name||x.category))||x.category_id||'?'):'-'; }))); }catch(e){ log('cats err '+e); }
+  try{ log('src '+JSON.stringify(cnt(e=>{ const n=e.notes||e.items||[]; return Array.isArray(n)?n.map(x=>String((x.source&&(x.source.name||x.source))||x.book&&(x.book.name||x.book)||'?').slice(0,40)):'-'; }))); }catch(e){ log('src err '+e); }
+  try{ log('writer '+JSON.stringify(cnt(e=>{ const n=e.notes||e.items||[]; return Array.isArray(n)?n.map(x=>String(x.writer&&(x.writer.name||x.writer)||'?').slice(0,30)):'-'; }))); }catch(e){ log('w err '+e); }
+  log('tadars '+(t.match(/تدارس/g)||[]).length);
+}catch(e){ log('ERR '+e); } })();
 </script>
