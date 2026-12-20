@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>ik probe</title>
+<style>body{font:13px monospace;margin:8px}#o{white-space:pre-wrap}</style><div id="o"></div>
+<script src="cutter.js?v=14"></script>
+<script>
+// A test tool, not part of the program: how Ibn Kathir (Awlad al-Shaykh scan) and the open text of Ibn Kathir line up.
+const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
+const P=new URLSearchParams(location.search);
+const ITEM='tkather13_202512', SUB='تفسير ابن كثير - ط أولاد الشيخ';
+(async()=>{ try{
+  const m=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json());
+  log('server '+m.server+' dir '+m.dir+' files '+m.files.length);
+  const st=m.files.map(f=>f.name).filter(n=>n.endsWith('_djvu.xml')).map(n=>n.replace(/_djvu\.xml$/,''));
+  log('stems '+st.join(' | '));
+  const pn=m.files.filter(f=>/page_numbers\.json$/.test(f.name)).map(f=>f.name); log('pagenums '+pn.join(' | '));
+  if(P.get('pn')){ const u='https://'+m.server+m.dir+'/'+encodeURI(P.get('pn')); try{ const j=await fetch(u).then(r=>r.json()); log('pn ok '+JSON.stringify(j).slice(0,600)); }catch(e){ log('pn FAIL '+e); } }
+  if(P.get('s')){ const s=+P.get('s'); const j=await fetch('https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/ar-tafsir-ibn-kathir/'+s+'.json').then(r=>r.json());
+    let prev=null; for(const x of j){ if(x.text===prev) continue; prev=x.text; log('['+x.ayah+'] len '+x.text.length+' : '+x.text.slice(0,160).replace(/\n/g,' / ')); } }
+  if(P.get('stem')){ const S={br:[m.server.split('.')[0]],dir:m.dir+'/'+SUB,stem:P.get('stem'),item:ITEM};
+    const d=await Cutter.raw(S,+P.get('leaf')); for(const p of d){ log(JSON.stringify(p.slice(1,4))+' '+p[0].slice(0,90)); } }
+  log('DONE');
+ }catch(e){ log('ERR '+e.stack); } })();
+</script>
