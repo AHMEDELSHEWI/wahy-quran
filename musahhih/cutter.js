@@ -240,7 +240,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(!P.length) return {miss:true,sc:a.sc};
     const out=[]; P.forEach((p,k)=>{ out.push([p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]);
       if(S.notes&&(!P[k+1]||P[k+1].leaf!==p.leaf)) for(const n of notesOf(PG[p.leaf],L.slice(a.i,incl?end+1:end).filter(l=>l.leaf===p.leaf))) out.push(n); });
-    return {pieces:out,sc:a.sc,how:a.how,end:b?b.sc:0,
+    return {pieces:out,sc:a.sc,how:a.how,end:b?b.sc:0,eh:b?b.how+'@'+b.i:'lead@'+end,ai:a.i,n:L.length,
       at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
 
   window.Cutter={cut,norm,anchor,raw,_:{lines,best,talk,vocab,tri}};
