@@ -17,14 +17,14 @@ function make(CFG){
   function pixels(img,AW){
     const W=AW, H=Math.round(img.naturalHeight*AW/img.naturalWidth), c=document.createElement('canvas'); c.width=W; c.height=H;
     const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,W,H); const d=x.getImageData(0,0,W,H).data; // throws if the picture has no CORS
-    const cl=COL?new Uint8Array(W*H):null, ink=new Uint8Array(W*H), col=new Uint8Array(W*H), blk=new Uint8Array(W*H), mid=new Uint8Array(W*H), gr=new Uint8Array(W*H), cream=new Uint8Array(W*H), white=new Uint8Array(W*H); let pr=0,pg=0,pb=0,pn=0, wr=0,wg=0,wb=0,wn=0;
-    for(let i=0,j=0;i<d.length;i+=4,j++){ const r=d[i],g=d[i+1],b=d[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r+g+b)/3;
+    const lum=new Uint8Array(W*H), cl=COL?new Uint8Array(W*H):null, ink=new Uint8Array(W*H), col=new Uint8Array(W*H), blk=new Uint8Array(W*H), mid=new Uint8Array(W*H), gr=new Uint8Array(W*H), cream=new Uint8Array(W*H), white=new Uint8Array(W*H); let pr=0,pg=0,pb=0,pn=0, wr=0,wg=0,wb=0,wn=0;
+    for(let i=0,j=0;i<d.length;i+=4,j++){ const r=d[i],g=d[i+1],b=d[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r+g+b)/3; lum[j]=l;
       if(l<125&&mx-mn<70) ink[j]=1; else if(mx-mn>70&&l<225) col[j]=1;
       if(l<75) blk[j]=1; else { if(l<200&&mx-mn<45) mid[j]=1; if(COL&&mx-mn>=45&&l<240) cl[j]=1; if(l<236&&mx-mn<60) gr[j]=1; }
       if(r>232&&g>226&&b<g-16){ cream[j]=1; if((j&7)===0){ pr+=r; pg+=g; pb+=b; pn++; } }
       else if(l>244&&mx-mn<14){ white[j]=1; if((j&7)===0){ wr+=r; wg+=g; wb+=b; wn++; } } }
     const paper=COL?(wn?'rgb('+Math.round(wr/wn)+','+Math.round(wg/wn)+','+Math.round(wb/wn)+')':null):(pn?'rgb('+Math.round(pr/pn)+','+Math.round(pg/pn)+','+Math.round(pb/pn)+')':null);
-    return {W,H,ink,col,blk,mid,gr,cream,white,cl,paper}; }
+    return {W,H,lum,ink,col,blk,mid,gr,cream,white,cl,paper}; }
 
   // the text area: the cream rectangle inside the border. Its outer edge is where the white margin begins;
   // a hizb ornament printed in the margin, beside the border, is kept inside the outer edge.
@@ -195,6 +195,54 @@ function make(CFG){
       o.drawImage(tc,0,0); o.save(); o.beginPath(); o.arc(T.rcx+0.5,T.rcy+0.5,T.rin,0,Math.PI*2); o.clip(); o.drawImage(c,X0,Y0,T.S,T.S,0,0,T.S,T.S); o.restore();
       return [X0,Y0,X0+T.S,Y0+T.S,oc.toDataURL('image/png')]; }); }catch(e){ console.warn(e); return null; } }
 
+  // ---------- ayah numbers found by their own printed ornament (his report Dec 20: numbers drawn broken on page 4, none on page 5) ----------
+  // Every number of the print is the same ornament. A picture of it (made on this device from a page whose numbers agree, and kept
+  // between visits) is slid along each line; where it fits best is the number, at its true centre. The number is then shown from
+  // the page itself, cut to the ornament's own outline, so its digits come whole and no letter beside it can show.
+  const TV=4, TPLS={};
+  function tkey(W){ return 'mus.tpl'+TV+'.'+(COL?'c':'g')+'.'+W; }
+  const enc=u=>{ let s=''; for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s); }, dec=b=>{ const a=atob(b), u=new Uint8Array(a.length); for(let i=0;i<a.length;i++) u[i]=a.charCodeAt(i); return u; };
+  function loadT(W){ if(TPLS[W]!==undefined) return TPLS[W]; let T=null; try{ const o=JSON.parse(localStorage.getItem(tkey(W))||'null'); if(o) T=Object.assign(o,{t:dec(o.t),al:dec(o.al)}); }catch(e){ T=null; } return TPLS[W]=T; }
+  function saveT(W,T){ TPLS[W]=T; try{ localStorage.setItem(tkey(W),JSON.stringify(Object.assign({},T,{t:enc(T.t),al:enc(T.al)}))); }catch(e){} }
+  function ptsOf(T){ const pts=[]; for(let y=0;y<T.S;y++) for(let x=0;x<T.S;x++){ const p=y*T.S+x; if(!T.al[p]) continue; const d2=(x-T.rcx)*(x-T.rcx)+(y-T.rcy)*(y-T.rcy); if(d2<=T.rin*T.rin*1.3) continue; pts.push(x-T.hs,y-T.hs,T.t[p]); } return pts; }
+  function fitAt(P,X,Y,pts,bound){ const {W,H,lum}=P, n=pts.length/3, lim=bound*n; let s=0; for(let i=0;i<pts.length;i+=3){ const xx=X+pts[i], yy=Y+pts[i+1]; s+=Math.abs((xx<0||yy<0||xx>=W||yy>=H?255:lum[yy*W+xx])-pts[i+2]); if(s>lim) return bound+1; } return s/n; }
+  function buildT(P,C,bh){ if(C.length<3) return null; const {W,H,lum}=P, hs=Math.round(bh*0.56), S=2*hs+1;
+    const L=(X,Y)=>(X<0||Y<0||X>=W||Y>=H)?255:lum[Y*W+X];
+    const patch=(cx,cy)=>{ const a=new Uint8Array(S*S), X0=Math.round(cx)-hs, Y0=Math.round(cy)-hs; for(let y=0;y<S;y++) for(let x=0;x<S;x++) a[y*S+x]=L(X0+x,Y0+y); return a; };
+    const align=(t,rg)=>{ const pts=[]; for(let y=0;y<S;y++) for(let x=0;x<S;x++) if(t[y*S+x]<215) pts.push(x-hs,y-hs,t[y*S+x]);
+      for(const c of C){ let bv=1e9,bx=0,by=0; for(let dy=-rg;dy<=rg;dy++) for(let dx=-rg;dx<=rg;dx++){ const v=fitAt(P,Math.round(c[0])+dx,Math.round(c[1])+dy,pts,bv); if(v<bv){ bv=v; bx=dx; by=dy; } } c[0]=Math.round(c[0])+bx; c[1]=Math.round(c[1])+by; } };
+    const build=()=>{ const ps=C.map(([cx,cy])=>patch(cx,cy)), n=ps.length, t=new Uint8Array(S*S), v=new Array(n); for(let p=0;p<S*S;p++){ for(let m=0;m<n;m++) v[m]=ps[m][p]; v.sort((a,b)=>a-b); t[p]=v[n>>1]; } return t; };
+    const ring=C.map(([cx,cy])=>{ const a=patch(cx,cy); let v=0; for(let y=0;y<S;y++) for(let x=0;x<S;x++){ const d2=(x-hs)*(x-hs)+(y-hs)*(y-hs); if(d2>hs*hs*0.6&&d2<hs*hs&&a[y*S+x]<180) v++; } return v; });
+    const ref=ring.indexOf(Math.min(...ring)); align(patch(C[ref][0],C[ref][1]),Math.round(bh*0.22)); let t=build(); align(t,Math.max(1,Math.round(bh*0.06))); t=build();
+    // the ornament's outline: its strokes, filled across each row, without loose specks or anything reaching the window's edge
+    const dark=new Uint8Array(S*S); for(let p=0;p<S*S;p++) dark[p]=t[p]<226?1:0;
+    const seen=new Uint8Array(S*S), st=[]; for(let p0=0;p0<S*S;p0++){ if(!dark[p0]||seen[p0]) continue; const comp=[]; st.push(p0); seen[p0]=1;
+      while(st.length){ const q=st.pop(); comp.push(q); const qx=q%S, qy=(q/S)|0; for(let v=-1;v<=1;v++) for(let u=-1;u<=1;u++){ const X=qx+u,Y=qy+v; if(X<0||Y<0||X>=S||Y>=S) continue; const kk=Y*S+X; if(dark[kk]&&!seen[kk]){ seen[kk]=1; st.push(kk); } } }
+      let edge=false, far=false; for(const q of comp){ const qx=q%S, qy=(q/S)|0; if(qx===0||qy===0||qx===S-1||qy===S-1) edge=true; if((qx-hs)*(qx-hs)+(qy-hs)*(qy-hs)>hs*hs*0.81) far=true; }
+      if(comp.length<S*0.4||edge||far) for(const q of comp) dark[q]=0; }
+    const f=new Uint8Array(S*S), sp=[]; for(let y=0;y<S;y++){ let a=-1,z=-1; for(let x=0;x<S;x++) if(dark[y*S+x]){ if(a<0) a=x; z=x; } if(a<0) continue; sp.push([y,a,z]); for(let x=a;x<=z;x++) f[y*S+x]=1; }
+    if(sp.length<S*0.5) return null;
+    const al=new Uint8Array(S*S); for(let y=0;y<S;y++) for(let x=0;x<S;x++){ let on=0; for(let v=-1;v<=1&&!on;v++) for(let u=-1;u<=1;u++){ const X=x+u,Y=y+v; if(X>=0&&Y>=0&&X<S&&Y<S&&f[Y*S+X]){ on=1; break; } } al[y*S+x]=on; }
+    const mx=Math.max(...sp.map(q=>q[2]-q[1])), eq=sp.filter(q=>q[2]-q[1]>=mx*0.93), rcx=eq.reduce((p,q)=>p+(q[1]+q[2])/2,0)/eq.length, rcy=eq.reduce((p,q)=>p+q[0],0)/eq.length;
+    const T={S,hs,t,al,rcx,rcy,rin:mx*0.33,bh};
+    // kept only when most of the numbers it was made from fit it closely (a template made from wrong places fits none of them)
+    const pts=ptsOf(T), fits=C.map(([cx,cy])=>fitAt(P,Math.round(cx),Math.round(cy),pts,255)).sort((a,b)=>a-b), good=fits.filter(v=>v<=fits[0]*1.6+6);
+    if(window.TDBG) window.TDBG.push('build n='+C.length+' fits='+fits.map(v=>v.toFixed(1)).join(','));
+    if(good.length<3||good.length<C.length*0.5||fits[0]>40) return null;
+    T.self=good[good.length>>1]; T.n=good.length; return T; }
+  function findNums(P,R,B,cn,T){ const pts=ptsOf(T), pc=[]; for(let i=0;i<pts.length;i+=9) pc.push(pts[i],pts[i+1],pts[i+2]);
+    return cn.map((c,i)=>{ if(typeof c==='string') return null; const want=c.filter(t=>t.m).length; if(!want) return [];
+      const [y0,y1]=B[i], bh=y1-y0, cyc=(y0+y1)/2, ya=Math.round(cyc-bh*0.32), yb=Math.round(cyc+bh*0.32), xa=Math.round(R.x0-T.hs*0.3), xb=Math.round(R.x1+T.hs*0.3), col=[];
+      for(let X=xa;X<=xb;X+=2){ let best=1e9,by=ya; for(let Y=ya;Y<=yb;Y+=2){ const v=fitAt(P,X,Y,pc,best); if(v<best){ best=v; by=Y; } } col.push([best,X,by]); }
+      // the best places, each at least most of an ornament away from a better one
+      const ord=[...col].sort((a,b)=>a[0]-b[0]), pick=[]; for(const q of ord){ if(pick.length>=want) break; if(pick.some(p=>Math.abs(p[1]-q[1])<T.S*0.85)) continue; pick.push(q); }
+      return pick.map(([v,X,Y])=>{ let b=1e9,bx=X,by=Y; for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++){ const s2=fitAt(P,X+dx,Y+dy,pts,b); if(s2<b){ b=s2; bx=X+dx; by=Y+dy; } }
+        return {cx:bx,cy:by,sc:b,ok:b<=Math.max(T.self*2.2,T.self+16)}; }).sort((a,b)=>b.cx-a.cx); }); }
+  function numPic(img,k,T,cx,cy){ try{ const Sn=Math.round(T.S*k), X0=Math.round((cx-T.hs)*k), Y0=Math.round((cy-T.hs)*k), c=document.createElement('canvas'); c.width=Sn; c.height=Sn; const x=c.getContext('2d');
+    x.drawImage(img,X0,Y0,Sn,Sn,0,0,Sn,Sn); const m=document.createElement('canvas'); m.width=T.S; m.height=T.S; const mx=m.getContext('2d'), md=mx.createImageData(T.S,T.S);
+    for(let p=0;p<T.S*T.S;p++){ md.data[p*4+3]=T.al[p]?255:0; } mx.putImageData(md,0,0); x.globalCompositeOperation='destination-in'; x.imageSmoothingEnabled=true; x.drawImage(m,0,0,Sn,Sn);
+    return [X0,Y0,X0+Sn,Y0+Sn,c.toDataURL('image/png')]; }catch(e){ return null; } }
+
   // the item boxes of one line, right to left: the gaps are chosen so that each piece is about as wide as its word
   // (by its letters), preferring wide gaps. Ayah numbers found on the page fix the pieces between them.
   function profile(P,R,y0,y1){ const {W,ink,col}=P, a=Math.round(y0+(y1-y0)*0.18), b=Math.round(y1-(y1-y0)*0.12), pr=new Float32Array(W);
@@ -217,7 +265,7 @@ function make(CFG){
     if(bj<0){ const out=[]; let r=Rr; for(const e of exp){ out.push([r-e,r]); r-=e; } return out; }
     const cut=[]; for(let i=n-2,j=bj;i>=0;i--){ cut.unshift(gaps[j]); j=from[i][j]; }
     const out=[]; let right=Rr; for(const [c0,c1] of cut){ out.push([c1+1,right]); right=c0-1; } out.push([L,right]); return out; }
-  function cutLine(P,R,y0,y1,items){ const pr=profile(P,R,y0,y1), want=items.filter(t=>t.m).length, ros=rosettes(P,R,y0,y1,want);
+  function cutLine(P,R,y0,y1,items,found){ const pr=profile(P,R,y0,y1), want=items.filter(t=>t.m).length, ros=(found&&found.length===want&&found.every(f=>f.ok))?found.map(f=>[Math.round(f.cx-(y1-y0)*0.39),Math.round(f.cx+(y1-y0)*0.39)]):rosettes(P,R,y0,y1,want);
     if(want&&ros.length===want){ // pieces between the real ayah numbers
       const out=[]; let right=R.x1, k=0, run=[];
       const flush=left=>{ if(run.length){ for(const b of split(pr,left,right,run.map(t=>t.s))) out.push(b); run=[]; } };
@@ -247,18 +295,25 @@ function make(CFG){
     else if(fr){ FB=true; R={x0:fr[0]*P.W,y0:fr[1]*P.H,x1:fr[2]*P.W,y1:fr[3]*P.H,out:[fr[4]*P.W,fr[5]*P.H,fr[6]*P.W,fr[7]*P.H]}; if(lines.length===15) R=fitText(P,R,15,lines); }
     if(!R) return null;
     const k=img.naturalWidth/AW, cn=shareLines(lines,idx), n=lines.length, B=bands(P,R,n===15?15:n);
-    const ros=[], O=[]; // every ayah-number rosette really printed on the page, [y0,y1,x0,x1]
-    cn.forEach((c,i)=>{ if(typeof c==='string') return; const [y0,y1]=B[i]; for(const [x0,x1] of rosettes(P,R,y0,y1,c.filter(t=>t.m).length)){ ros.push([Math.round(y0*k),Math.round(y1*k),Math.round(x0*k),Math.round(x1*k)]); O.push({y0,y1,x0,x1}); } });
-    const MK=O.length?markers(img,k,P,R,O):null; if(MK) MK.forEach((m,i)=>ros[i].push(m));
+    // the printed ayah numbers: by the ornament template; a device without one makes it from this page's grey rings
+    let T=loadT(P.W), NUM=null;
+    if(!T){ const C=[], bhs=[]; cn.forEach((c,i)=>{ if(typeof c==='string') return; const [y0,y1]=B[i], b=y1-y0; bhs.push(b); for(const [x0,x1] of rosettes(P,R,y0,y1,c.filter(t=>t.m).length)){ const mid=COL?P.cl:P.mid; let sx=0,sy=0,sn=0;
+        for(let y=Math.round(y0-b*0.1);y<=Math.round(y1+b*0.1);y++) for(let x=Math.max(Math.round(R.x0),Math.round(x0-b*0.1));x<=Math.min(Math.round(R.x1),Math.round(x1+b*0.1));x++){ const j=y*P.W+x; if(j>=0&&j<mid.length&&mid[j]){ sx+=x; sy+=y; sn++; } }
+        C.push(sn?[sx/sn,sy/sn]:[(x0+x1)/2,(y0+y1)/2]); } });
+      bhs.sort((a,b)=>a-b); T=buildT(P,C,bhs[bhs.length>>1]||P.H/20); if(T) saveT(P.W,T); }
+    if(T) NUM=findNums(P,R,B,cn,T);
+    const ros=[]; // every ayah number really printed on the page: [y0,y1,x0,x1,[X0,Y0,X1,Y1,picture]] in the picture's own pixels
+    if(NUM) NUM.forEach((ln,i)=>{ if(!ln) return; const [y0,y1]=B[i], h=y1-y0; for(const f of ln){ if(!f.ok) continue; const pic=numPic(img,k,T,f.cx,f.cy); const q=[Math.round(y0*k),Math.round(y1*k),Math.round((f.cx-h*0.39)*k),Math.round((f.cx+h*0.39)*k)]; if(pic) q.push(pic); ros.push(q); } });
+    if(window.TDBG) window.TDBG.push('nums '+(NUM?NUM.map((l,i)=>l&&l.length?(i+1)+':'+l.map(f=>f.sc.toFixed(1)+(f.ok?'':'!')).join('/'):'').filter(Boolean).join(' '):'no template')+' self='+(T?T.self.toFixed(1):'-'));
     const rows=cn.map((c,i)=>{ const [y0,y1]=B[i]; if(typeof c==='string') return [Math.round(y0*k),Math.round(y1*k),[]];
-      const xs=cutLine(P,R,y0,y1,c), bx=[]; for(const [x0,x1] of xs) bx.push(Math.round(x0*k),Math.round(x1*k)); return [Math.round(y0*k),Math.round(y1*k),bx]; });
+      const xs=cutLine(P,R,y0,y1,c,NUM&&NUM[i]), bx=[]; for(const [x0,x1] of xs) bx.push(Math.round(x0*k),Math.round(x1*k)); return [Math.round(y0*k),Math.round(y1*k),bx]; });
     const o=R.out||[R.x0,R.y0,R.x1,R.y1];
-    return {fallback:FB,rows,ros,paper:P.paper,frame:[R.x0*k,R.y0*k,R.x1*k,R.y1*k],outer:o.map(v=>v*k),W:img.naturalWidth,H:img.naturalHeight}; }
+    return {fallback:FB,rows,ros,needTpl:!T,paper:P.paper,frame:[R.x0*k,R.y0*k,R.x1*k,R.y1*k],outer:o.map(v=>v*k),W:img.naturalWidth,H:img.naturalHeight}; }
 
   // the page's own ayah-number ornament with its middle left empty, for the typeset page to write its numbers in
   function ornament(){ if(!TPL) return null; try{ const c=document.createElement('canvas'); c.width=TPL.S; c.height=TPL.S; const x=c.getContext('2d');
     x.putImageData(new ImageData(TPL.rgba,TPL.S,TPL.S),0,0); x.beginPath(); x.arc(TPL.rcx+0.5,TPL.rcy+0.5,TPL.rin*1.08,0,Math.PI*2); x.fillStyle='#fff'; x.fill(); return c.toDataURL('image/png'); }catch(e){ return null; } }
-  return {src,analyze,OFF,ornament,carried};
+  return {src,analyze,OFF,ornament,carried,hasTpl:W=>!!loadT(W)};
 }
 // his own printed 1405 copy (his scans, Dec 17 2026, kept private): green and gold diamond border on cream paper, ayah numbers in
 // rounded hexagons with a light green fill, brown arabesque surah headers. The public scan of that very print is
