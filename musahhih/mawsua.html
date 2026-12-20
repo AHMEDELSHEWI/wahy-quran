@@ -195,6 +195,7 @@ let seq=0;
 // ---------- the printed book itself: the page of a scanned edition, read from archive.org one page at a time ----------
 // Each of these editions prints the mushaf page with its tafsir beside it, page for page (604 pages), so the ayah's
 // mushaf page is the book's page. Pictures come at the scan's full size and stay on the device once seen.
+const VOLS_BG=[[359,-1],[317,-1],[381,-1],[398,-1],[433,-1],[427,-1],[459,-1],[655,-1]];
 const VOLS_IK=[[551,-1],[531,-1],[484,-1],[404,-1],[434,-1],[510,-1],[498,-1],[482,-1],[463,-1],[534,-1],[390,-1],[369,-1],[568,-1],[538,-1],[392,-1]];
 const SCANS={
   'ar-tafsir-muyassar':{item:'ozkorallh_20181029_2134',br:['ia803101','ia903101'],dir:'/18/items/ozkorallh_20181029_2134',stem:'ar_tafseer_meesr_b',off:-1,last:604,name:'التفسير الميسر',ed:'نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة'},
@@ -206,6 +207,10 @@ const SCANS={
   'ar-tafsir-ibn-kathir':{item:'tkather13_202512',br:['ia800401'],sub:'تفسير ابن كثير - ط أولاد الشيخ',dir:'/28/items/tkather13_202512/تفسير ابن كثير - ط أولاد الشيخ',
     vols:VOLS_IK,vstem:v=>'tkather'+String(v).padStart(2,'0'),ik:'data/ibnkathir-idx.json?v=1',cut:1,vocab:'ar-tafsir-ibn-kathir',lead:1,tall:1,fgap:1,ctop:1,notes:1,span:20,head:215,
     name:'تفسير القرآن العظيم (تفسير ابن كثير)',ed:'طبعة أولاد الشيخ للتراث، محققة مع تخريج الأحاديث والآثار والحكم عليها'},
+  // al-Baghawi, Dar Tayba edition: data/baghawi-idx.json made the same way by ik-builder.html?book=bg (85% of passages found)
+  'ar-tafsir-al-baghawi':{item:'quran-tafsir-baghawi-pdf',br:['ia800809','ia600809'],dir:'/6/items/quran-tafsir-baghawi-pdf',
+    vols:VOLS_BG,vstem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0'),ik:'data/baghawi-idx.json?v=1',cut:1,vocab:'ar-tafsir-al-baghawi',lead:1,tall:1,fgap:1,ctop:1,notes:1,span:20,head:275,
+    name:'معالم التنزيل (تفسير البغوي)',ed:'تحقيق محمد عبد الله النمر وعثمان جمعة ضميرية وسليمان مسلم الحرش، دار طيبة'},
   'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
 };
 const scanIdx={};
