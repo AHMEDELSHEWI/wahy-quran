@@ -12,7 +12,8 @@ const o=document.getElementById('o'); const log=s=>o.textContent+=s+'\n';
   try{ txt=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }catch(e){ txt=new TextDecoder().decode(buf); }
   const idx=JSON.parse(txt); log('pages '+idx.length+' entry '+JSON.stringify(idx[leaf]));
   const e=idx[leaf], a=e.length>2?e[2]:e[0], b=e.length>2?e[3]:e[1];
-  const h=await fetch(base+'_hocr.html'); log('hocr '+h.status);
+  const dl='https://archive.org/download/'+item+'/'+path.split('/').map(encodeURIComponent).join('/');
+  let h=null; for(const u of [dl+'_hocr.html', base+'_hocr.html']){ try{ h=await fetch(u); log('hocr '+h.status+' '+u.slice(0,60)); if(h.ok) break; }catch(e){ log('fail '+e+' '+u.slice(0,60)); h=null; } }
   const all=new Uint8Array(await h.arrayBuffer()); log('bytes '+all.length);
   const html=new TextDecoder().decode(all.subarray(a,b)); const d=new DOMParser().parseFromString(html,'text/html');
   const pg=d.querySelector('.ocr_page'); log('page '+(pg&&pg.title));
