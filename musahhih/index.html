@@ -238,6 +238,9 @@ dialog{animation:none!important}
 .ixr:has(.ixq) .ixn{grid-column:1;color:#1d6b3a;font-size:18px;min-width:30px}
 .ixr:has(.ixq) .ixc{grid-column:2}
 .ixr:has(.ixq) .ixt{grid-column:3}
+.nav-bottom[hidden]{display:none!important}
+.vtop{display:flex;gap:6px;align-items:stretch}.vtop .views.seg{flex:1 1 auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+.wtop{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 14px;min-height:48px;border:0;border-radius:14px;background:#e9f2ec;color:#17603a;font-size:15px;font-weight:700;font-family:inherit;white-space:nowrap}.wtop svg{flex:0 0 auto}
 .legend[hidden],#tajLeg[hidden]{display:none!important}
 .page.turning{position:relative;overflow-x:clip}.page.turning .turng .imgwrap,.page.turning .turng .mp{animation:none}
 </style>
@@ -247,12 +250,11 @@ dialog{animation:none!important}
 <main>
 <section>
 <div class="qbar" id="qbar" hidden></div>
-<div class="vrow"><div class="views seg" id="views"><button data-v="print">طبعة ١٤٠٥</button><button data-v="imgtaj">مصحف التجويد</button></div><div class="tools2"><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button><select id="damra" class="dsel" aria-label="مصاحف القراءات"><option value="">المصاحف</option></select><select id="kutub" class="dsel" aria-label="كتب المشايخ"><option value="">الكتب</option></select></div><div class="riwRmz" id="riwRmz"></div></div><div class="psw" id="psw" hidden></div><div class="pirow"><button class="pinfo" id="pinfo" aria-label="السورة والجزء والحزب، اضغط للفهرس"></button><button class="asq" id="asTop" aria-label="التمرير التلقائي" title="التمرير التلقائي"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 5 5-5M7 13l5 5 5-5"/></svg></button></div>
+<div class="vrow"><div class="vtop"><div class="views seg" id="views"><button data-v="print">طبعة ١٤٠٥</button><button data-v="imgtaj">مصحف التجويد</button></div><button class="where wtop" id="where" aria-label="فهرس السور والأجزاء والصفحات"></button></div><div class="tools2"><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button><select id="damra" class="dsel" aria-label="مصاحف القراءات"><option value="">المصاحف</option></select><select id="kutub" class="dsel" aria-label="كتب المشايخ"><option value="">الكتب</option></select></div><div class="riwRmz" id="riwRmz"></div></div><div class="psw" id="psw" hidden></div><div class="pirow"><button class="pinfo" id="pinfo" aria-label="السورة والجزء والحزب، اضغط للفهرس"></button><button class="asq" id="asTop" aria-label="التمرير التلقائي" title="التمرير التلقائي"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 5 5-5M7 13l5 5 5-5"/></svg></button></div>
 <div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جارٍ تحميل نص المصحف…</div></div><div class="mutbox" id="mutbox" hidden></div>
 <div class="pnav" hidden><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
-<div class="nav nav-bottom">
+<div class="nav nav-bottom" hidden>
 <button class="big" id="prev" aria-label="الصفحة السابقة">‹ السابقة</button>
-<button class="where" id="where" aria-label="فهرس السور والأجزاء والصفحات">…</button>
 <button class="asq" id="asBot" aria-label="التمرير التلقائي" title="التمرير التلقائي"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 5 5-5M7 13l5 5 5-5"/></svg></button>
 <button class="big" id="next" aria-label="الصفحة التالية">التالية ›</button>
 </div>
@@ -1210,7 +1212,7 @@ window.addEventListener('resize',()=>{ clearTimeout(fitPage.t); fitPage.t=setTim
 const SIDE=p=>p%2?'يمنى':'يسرى';
 function markSide(el,p){ if(!el) return; el.dataset.side=p%2?'r':'l'; }
 const IDXICO='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>';
-function markWhere(){ const a=ayahsOfPage(page)[0], hz=hizbOf(page); markSide($('page'),page); if($('pinfo')) $('pinfo').innerHTML='<span>سورة '+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(page))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(page)+'</span>'; $('where').innerHTML=IDXICO+'<span>فهرس السور والأجزاء</span>'; }
+function markWhere(){ const a=ayahsOfPage(page)[0], hz=hizbOf(page); markSide($('page'),page); if($('pinfo')) $('pinfo').innerHTML='<span>سورة '+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(page))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(page)+'</span>'; $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; }
 // page turn like a printed mushaf (his ask, Dec 20, after Wahy and Tarteel): only the page moves; the lines above it and the buttons under it stay still.
 // The old page is kept on screen until the new one is ready (drawn white), then both slide together: no fade, no jump of the screen.
 const TURN={g:null,w:null,t:null,ft:null};
