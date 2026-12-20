@@ -168,7 +168,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const P=[];
     for(let i=a.i;i<(incl?end+1:end);i++){ const l=L[i], q=P[P.length-1];
       if(q&&q.leaf===l.leaf&&q.c===l.c){ q.y0=Math.min(q.y0,l.y0); q.x0=Math.min(q.x0,l.x0); q.x1=Math.max(q.x1,l.x1); q.y1=Math.max(q.y1,l.y1); }
-      else{ if(q){ q.y1=Math.max(q.y1,q.bot); } P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); } }
+      else{ if(q&&!S.ctop){ q.y1=Math.max(q.y1,q.bot); } P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); } }
     if(!P.length) return {miss:true,sc:a.sc};
     return {pieces:P.map(p=>[p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]),sc:a.sc,how:a.how,end:b?b.sc:0,
       at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
