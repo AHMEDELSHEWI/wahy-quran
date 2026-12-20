@@ -47,14 +47,14 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   // the notes at the foot of a page that a cut keeps: the editor's notes on the hadith and athar (where they are reported and
   // how their chains are judged), only those whose marks stand in the cut; the notes on the manuscripts' readings are left out
   const AD='٠١٢٣٤٥٦٧٨٩', num=x=>+String(x).replace(/[٠-٩]/g,d=>AD.indexOf(d));
-  const marks=r=>{ const m=[], re=/\(\s*([٠-٩0-9]{1,3})\s*\)/g; let x; const t=(r||[]).join(' '); while((x=re.exec(t))) m.push(num(x[1])); return m; };
+  const marks=r=>{ const m=[], re=/\(\s*([٠-٩0-9]{1,4})\s*\)/g; let x; const t=(r||[]).join(' '); while((x=re.exec(t))) m.push(num(x[1])); return m; };
   const TAKH=/(أخرجه|اخرجه|رواه|إسناد|اسناد|سنده|إسناده|صحيح|ضعيف|حسن|منكر|موقوف|مرسل|البخاري|مسلم|الترمذي|داود|النسائي|ماجه|أحمد|احمد|الحاكم|الطبراني|البيهقي|الطبري|حاتم|حديث)/;
   const VAR=/(في\s+[أابتثحخدذزسشصضفقكمنهو]{1,3}(\s*،\s*[أابتثحخدذزسشصضفقكمنهو]{1,3})*\s*[:：]|سقط\s+من|زيادة\s+من|المعكوفتين)/;
   function notesOf(page,cut){ if(!page||!page.feet||!page.feet.length) return [];
     const F=page.feet.slice().sort((a,b)=>a.y0-b.y0||b.x1-a.x1), N=[]; let cur=null;
-    for(const l of F){ const t=(l.r||[]).join(' '); let m=t.match(/^\s*\(\s*([٠-٩0-9]{1,3})\s*\)/);
+    for(const l of F){ const t=(l.r||[]).join(' '); let m=t.match(/^\s*\(\s*([٠-٩0-9]{1,4})\s*\)/);
       if(m){ cur={k:'t',n:num(m[1]),L:[l]}; N.push(cur); continue; }
-      if(/^\s*\[\s*[٠-٩0-9]{1,3}\s*\]/.test(t)){ cur={k:'v',L:[l]}; N.push(cur); continue; }
+      if(/^\s*\[\s*[٠-٩0-9]{1,4}\s*\]/.test(t)){ cur={k:'v',L:[l]}; N.push(cur); continue; }
       if(cur&&l.y0-cur.L[cur.L.length-1].y1<40&&!(VAR.test(t)&&cur.k==='t'&&!TAKH.test(t))){ cur.L.push(l); continue; }
       cur={k:null,L:[l]}; N.push(cur); }
     const body=page.filter(l=>!l.why), Mp=new Set(), Mi=new Set(); for(const l of body) for(const x of marks(l.r)) Mp.add(x); for(const l of cut) for(const x of marks(l.r)) Mi.add(x);
@@ -71,7 +71,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     let L=[];
     for(const p of data||[]){ const bx=p.slice(1).filter(b=>b[2]<1e9&&b[3]>=0); if(!bx.length) continue;
       const w=norm(p[0]).split(' ').filter(Boolean), W=bx.reduce((s,b)=>s+(b[2]-b[0]),0)||1; let wi=0, acc=0;
-      const fn=/^\s*[\[(]\s*[٠-٩0-9]{1,3}\s*[\])]\s*[-–ـ]/.test(p[0]), RW=String(p[0]).split(/\s+/).filter(Boolean); let ri=0;
+      const fn=/^\s*[\[(]\s*[٠-٩0-9]{1,4}\s*[\])]\s*[-–ـ]/.test(p[0]), RW=String(p[0]).split(/\s+/).filter(Boolean); let ri=0;
       // a paragraph's words are shared among its lines by the lines' widths
       bx.forEach((b,k)=>{ acc+=b[2]-b[0]; const up=k===bx.length-1?w.length:Math.round(w.length*acc/W);
         const ur=k===bx.length-1?RW.length:Math.round(RW.length*acc/W);
