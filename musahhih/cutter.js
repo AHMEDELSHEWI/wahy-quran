@@ -86,7 +86,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(S.fgap&&foot<Infinity){ const Y=L.filter(l=>l.y0<foot-8).sort((a,b)=>b.y0-a.y0);
       for(const l of Y){ if(l.y0<maxY*0.6||l.tall||l.y1-l.y0>=0.82*mh||foot-l.y0>140) break; foot=l.y0; } }
     const why=l=>{ l.c=colOf(l); if(l.c<0) return 'col'; if(inPic(l)) return 'pic'; if(l.y1<(S.head||0)) return 'head'; if(l.y0>=foot-8) return 'foot';
-      const n=l.w.length; if(n>=3&&V&&!V.weak&&!(S.tall&&l.tall)){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3) return 'noise'; } return ''; };
+      const n=l.w.length; if(n>=3&&V&&!V.weak&&!(S.tall&&l.tall)){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3){ if(S.tall){ l.noisy=true; return ''; } return 'noise'; } } return ''; };
     if(keep){ L.forEach(l=>l.why=why(l)); } else L=L.filter(l=>!why(l));
     // where the text of each column starts and ends, so a passage running on into a column keeps any line the OCR missed
     for(const l of L){ const p=pic[l.c]; l.top=Math.max(S.head||0,(p&&p.n>=4&&p.y1-p.y0>=400&&p.y0<maxY*0.3)?p.y1+45:0); l.bot=(foot<Infinity?foot-(S.fgap?40:10):maxY); }
@@ -121,7 +121,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       // a line of the ayat is one whose letters are mostly the passage's ayat (the OCR reads the large ayat poorly)
       let AW=[]; for(let a2=g.f;a2<=g.t;a2++) AW=AW.concat(norm(AY(g.s,a2)||'').split(' ').filter(Boolean)); const TQ=tri(AW);
       const ay=l=>{ const T=tri(l.w); if(T.size<6) return false; let n=0; for(const x of T) if(TQ.has(x)) n++; return n/T.size>=0.3; };
-      for(let i=c.i-1;i>=from&&L[i].leaf>=L[c.i].leaf-1;i--){ const l=L[i]; if(l.tall||ay(l)) j=i; else if(!frag(l)) break; } return {i:j,k:0,sc:c.sc,how:j<c.i?'tall':'talk'}; }
+      for(let i=c.i-1;i>=from&&L[i].leaf>=L[c.i].leaf-1;i--){ const l=L[i]; if(l.tall||l.noisy||ay(l)) j=i; else if(!frag(l)) break; } return {i:j,k:0,sc:c.sc,how:j<c.i?'tall':'talk'}; }
     if(c.i>=0&&c.sc>=0.35){
       const back=Math.max(from,c.i-25); const a=best(L,A,0,1e9,back,c.i+1);
       if(a.i>=0&&a.sc>=0.3) return {i:a.i,k:0,sc:c.sc,how:'both'};
