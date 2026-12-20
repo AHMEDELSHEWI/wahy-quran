@@ -49,9 +49,14 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       bx.forEach((b,k)=>{ acc+=b[2]-b[0]; const up=k===bx.length-1?w.length:Math.round(w.length*acc/W);
         L.push({x0:b[0],y1:b[1],x1:b[2],y0:b[3],w:w.slice(wi,up)}); wi=up; }); }
     const maxY=Math.max(0,...L.map(l=>l.y1));
-    const mid=L.filter(l=>l.y0>maxY*0.25&&l.y1<maxY*0.75&&l.x1-l.x0>120).map(l=>[l.x0,l.x1]).sort((a,b)=>a[0]-b[0]);
-    const cols=[]; for(const [a,b] of mid){ const c=cols[cols.length-1]; if(c&&a<c[1]-20) c[1]=Math.max(c[1],b); else cols.push([a,b]); }
-    const colOf=l=>{ for(let i=0;i<cols.length;i++){ const [a,b]=cols[i]; const ov=Math.min(b,l.x1)-Math.max(a,l.x0); if(ov>=0.8*(l.x1-l.x0)) return i; } return -1; };
+    // columns: the text of a column is justified to its right edge, so the right edges of the long lines gather in a few places
+    const xs=L.filter(l=>l.x1-l.x0>200).map(l=>l.x1).sort((a,b)=>a-b), cl=[];
+    for(const x of xs){ const c=cl[cl.length-1]; if(c&&x-c[c.length-1]<=60) c.push(x); else cl.push([x]); }
+    const cols=[]; for(const c of cl){ if(c.length<4) continue; const right=c[c.length>>1];
+      const x0s=L.filter(l=>Math.abs(l.x1-right)<=60&&l.x1-l.x0>200).map(l=>l.x0).sort((a,b)=>a-b);
+      cols.push([x0s[x0s.length>>1]??right-600,right]); }
+    cols.sort((a,b)=>a[0]-b[0]);
+    const colOf=l=>{ for(let i=0;i<cols.length;i++){ const [a,b]=cols[i]; if(l.x0>=a-40&&l.x1<=b+40) return i; } return -1; };
     // footnotes start at the first line low on the page that runs across two columns
     let foot=Infinity; if(cols.length>1) for(const l of L){ if(l.y0>maxY*0.6&&colOf(l)<0&&l.x1-l.x0>200) foot=Math.min(foot,l.y0); }
     L=L.filter(l=>{ l.c=colOf(l); if(l.c<0) return false; if(l.y1<(S.head||0)) return false; if(l.y0>=foot-8) return false;
