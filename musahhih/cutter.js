@@ -99,7 +99,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
 
   // where a passage starts: the ayat printed at its head; found by the ayat's words, or, when those are read badly,
   // by the first words of the book's explanation just under them and then back over the lines the ayat take
-  function start(L,V,AY,g,off,thr,from){
+  function start(S,L,V,AY,g,off,thr,from){
     const lo=g.pg+off-1, hi=g.pg+off+1, A=anchor(AY,g.s,g.f,g.t);
     const C=talk(V,g.f); const c=C.length?best(L,C,lo,hi,from,null,4):{i:-1,sc:0};
     if(S.tall&&c.i>=0&&c.sc>=0.45){ let j=c.i; while(j-1>=from&&L[j-1].tall&&L[j-1].leaf>=L[c.i].leaf-1) j--; return {i:j,k:0,sc:c.sc,how:j<c.i?'tall':'talk'}; }
@@ -124,10 +124,10 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const R=await Promise.allSettled(leaves.map(lf=>raw(S,lf)));
     const L=[]; R.forEach((r,k)=>{ if(r.status==='fulfilled') for(const l of lines(S,r.value,leaves[k],leaves[k]>=(o.nx?o.nx.pg+off-1:1e9)&&V2!==V?V2:V)) L.push(l); });
     if(!L.length) return null;
-    const a=start(L,V,o.AY,o,off,thr,0);
+    const a=start(S,L,V,o.AY,o,off,thr,0);
     if(a.i<0) return {miss:true,sc:a.sc};
     let end=-1, incl=false, b=null;
-    if(o.nx){ b=start(L,V2,o.AY,o.nx,off,thr,a.i+1);
+    if(o.nx){ b=start(S,L,V2,o.AY,o.nx,off,thr,a.i+1);
       if(b.i>a.i){ end=b.i; incl=b.k>0; } else b=null; }
     if(end<0){ end=a.i; while(end+1<L.length&&L[end+1].leaf===L[a.i].leaf) end++; incl=true; }
     // a surah's heading ("تفسير سورة ...") belongs to the next surah, not to this passage
