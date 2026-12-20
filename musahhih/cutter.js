@@ -149,7 +149,10 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(S.lead){ const T=tri(tail(V,o.f)); if(T.size>=8){ let bi=-1, bs=0; const to=b?b.i:L.length;
         for(let i=a.i+1;i<to;i++){ const W=(L[i-1]?L[i-1].w:[]).concat(L[i].w), X=tri(W); let n=0; for(const x of T) if(X.has(x)) n++;
           const sc=n/T.size; if(sc>bs+0.02){ bs=sc; bi=i; } }
-        if(bi>=0&&bs>=0.5){ end=bi; incl=true; } } }
+        if(bi>=0&&bs>=0.5){ end=bi; incl=true;
+          // the paragraph's last, short line: its few words are often read badly, so it is taken by its place
+          while(end+1<to&&L[end+1].leaf===L[end].leaf&&L[end+1].c===L[end].c&&!L[end+1].tall&&L[end+1].y0-L[end].y1<30
+            &&(L[end+1].x1-L[end+1].x0<0.55*(L[end].x1-L[end].x0)||L[end+1].w.join('').length<14)) end++; } } }
     if(end<0){ end=a.i; while(end+1<L.length&&L[end+1].leaf===L[a.i].leaf) end++; incl=true; }
     // a surah's heading ("تفسير سورة ...") belongs to the next surah, not to this passage
     for(let i=a.i+1;i<=end;i++){ const w=L[i].w; if(w[0]==='تفسير'&&w[1]==='سوره'){ end=i; incl=false; break; } }
