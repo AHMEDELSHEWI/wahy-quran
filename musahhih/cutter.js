@@ -240,7 +240,11 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const a=start(S,L,V,o.AY,Object.assign({},o,{t}),off,o.thr||0.5,0); if(a.i<0) return {miss:true,sc:a.sc};
     const ng=txt[t+1]!=null?t+1:null; let ne=ng; if(ng) while(txt[ne+1]!=null&&txt[ne+1]===txt[ng]) ne++;
     const TN=ng?tri(anchor(o.AY,o.s,ng,ne)):null;
-    const isH=hd;
+    // (al-Tabari often splits one passage's ayat under several headings of his own: a heading that holds this passage's ayat
+    // and not the next passage's is one of these, and the passage goes on past it)
+    let QW=[]; for(let x=o.f;x<=t;x++) QW=QW.concat(norm(o.AY(o.s,x)||'').split(' ').filter(Boolean)); const TQ=tri(QW);
+    const sub=i=>{ let X=L[i].w.slice(); if(L[i+1]) X=X.concat(L[i+1].w); const T=tri(X); if(T.size<6) return false; let n=0; for(const x of T) if(TQ.has(x)) n++; return n/T.size>=0.45; };
+    const isH=l=>hd(l)&&!sub(L.indexOf(l));
     let end=-1;
     for(let round=0;round<8&&end<0;round++){ let first=-1;
       for(let i=a.i+1;i<L.length;i++){ const l=L[i];
@@ -248,7 +252,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
         if(isH(l)&&first<0) first=i;
         if(!TN){ if(isH(l)){ end=i; break; } continue; }
         // (the heading is the best such line among the next few: a line just above it may also hold some of its words)
-        if(hqScore(L,i,TN)>=0.3){ let bs=0; end=i; for(let j=i;j<Math.min(L.length,i+12);j++){ const sc=hqScore(L,j,TN); if(sc>bs+0.02){ bs=sc; end=j; } } break; } }
+        if(hqScore(L,i,TN)>=0.3&&!(sub(i)&&hqScore(L,i,TN)<0.45)){ let bs=0; end=i; for(let j=i;j<Math.min(L.length,i+12);j++){ const sc=hqScore(L,j,TN); if(sc>bs+0.02){ bs=sc; end=j; } } break; } }
       if(end>=0) break;
       if(first>=0&&L[L.length-1].leaf>L[first].leaf){ end=first; break; }
       if(got>=last||!(await more(6))){ if(first>=0) end=first; break; } }
