@@ -204,7 +204,7 @@ const SCANS={
   // a book in several volumes: data/ibnkathir-idx.json gives, per surah, [first ayah of each passage, volume, leaf of the scan]
   // (found by ik-builder.html from the archive's own OCR of the 15 volumes and the open text of Ibn Kathir)
   'ar-tafsir-ibn-kathir':{item:'tkather13_202512',br:['ia800401'],sub:'تفسير ابن كثير - ط أولاد الشيخ',dir:'/28/items/tkather13_202512/تفسير ابن كثير - ط أولاد الشيخ',
-    vols:VOLS_IK,ik:'data/ibnkathir-idx.json?v=1',cut:1,vocab:'ar-tafsir-ibn-kathir',lead:1,tall:1,fgap:1,ctop:1,notes:1,span:20,head:215,
+    vols:VOLS_IK,vstem:v=>'tkather'+String(v).padStart(2,'0'),ik:'data/ibnkathir-idx.json?v=1',cut:1,vocab:'ar-tafsir-ibn-kathir',lead:1,tall:1,fgap:1,ctop:1,notes:1,span:20,head:215,
     name:'تفسير القرآن العظيم (تفسير ابن كثير)',ed:'طبعة أولاد الشيخ للتراث، محققة مع تخريج الأحاديث والآثار والحكم عليها'},
   'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
 };
@@ -239,13 +239,14 @@ async function cutOf(slug,a){ const S=SCANS[slug]; if(!S.cut||!window.Cutter) re
   return {from:g.f,to:g.t,pieces:r.pieces}; }
 // Ibn Kathir: the passage's volume and leaf from the index, then the passage cut out of its pages like al-Sa'di's
 const ikIdx={};
-function ikVol(v){ const B=SCANS['ar-tafsir-ibn-kathir'], k='ar-tafsir-ibn-kathir#'+v;
-  if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,stem:'tkather'+String(v).padStart(2,'0'),off:B.vols[v-1][1],last:B.vols[v-1][0]-1+B.vols[v-1][1]*-1}); return k; }
-async function ikCut(a){ const B=SCANS['ar-tafsir-ibn-kathir'];
-  if(!ikIdx.d) ikIdx.d=fetch(B.ik).then(r=>r.json()); const I=await ikIdx.d;
+// (the same for every book in several volumes with such an index: al-Baghawi too)
+function ikVol(slug,v){ const B=SCANS[slug], k=slug+'#'+v;
+  if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,stem:B.vstem(v),off:B.vols[v-1][1],last:B.vols[v-1][0]-1+B.vols[v-1][1]*-1}); return k; }
+async function ikCut(a,book){ book=book||'ar-tafsir-ibn-kathir'; const B=SCANS[book];
+  if(!ikIdx[book]) ikIdx[book]=fetch(B.ik).then(r=>r.json()); const I=await ikIdx[book];
   const L=I[a.s-1]||[]; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a.a) k=i; else break; }
   if(k<0) return null;
-  const [f,v,leaf]=L[k], slug=ikVol(v), S=SCANS[slug], t=k+1<L.length?L[k+1][0]-1:suraLen(a.s);
+  const [f,v,leaf]=L[k], slug=ikVol(book,v), S=SCANS[slug], t=k+1<L.length?L[k+1][0]-1:suraLen(a.s);
   const key='mus.cut22.'+slug+'.'+a.s+':'+f;
   try{ const p=JSON.parse(localStorage.getItem(key)||'null'); if(p) return {slug,from:f,to:t,pieces:p}; }catch(e){}
   let nx=null; const nn=k+1<L.length?[a.s,L[k+1]]:(I[a.s]&&I[a.s][0]?[a.s+1,I[a.s][0]]:null);
@@ -409,7 +410,7 @@ function mutFill(){ if(!D||!$('mutT')) return; const a=D.ayat[cur];
 let tseq=0;
 async function tafFill(){ const my=++tseq, a=D.ayat[cur], el=$('tafT'), name=TNAME(tcur);
   el.innerHTML='<div class="small">جارٍ فتح '+esc(name)+'…</div>';
-  if(SCANS[tcur]&&SCANS[tcur].ik){ let c=null; try{ c=await ikCut(a); }catch(e){ if(/dbg=ik/.test(DBG)){ el.innerHTML='<pre dir=ltr>'+esc(String(e&&e.stack||e))+'</pre>'; return; } }
+  if(SCANS[tcur]&&SCANS[tcur].ik){ let c=null; try{ c=await ikCut(a,tcur); }catch(e){ if(/dbg=ik/.test(DBG)){ el.innerHTML='<pre dir=ltr>'+esc(String(e&&e.stack||e))+'</pre>'; return; } }
     if(my!==tseq) return;
     if(c){ el.innerHTML=(c.pieces?cutHTML(c.slug,c):scanHTML(c.slug,c.page))+(/dbg=ik/.test(DBG)?'<pre dir=ltr>'+esc(JSON.stringify(c.pieces||c.page))+'</pre>':''); return; }
     if(/dbg=ik/.test(DBG)){ el.innerHTML='<pre dir=ltr>ikCut: null</pre>'; return; } }
