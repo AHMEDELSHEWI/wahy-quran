@@ -100,6 +100,7 @@ dialog.zoom{width:100vw;max-width:100vw;height:100vh;max-height:100vh;border-rad
 <script src="tafsir.js?v=4"></script>
 <script src="cutter.js?v=15"></script>
 <script>
+const DBG=location.search;
 'use strict';
 const $=id=>document.getElementById(id);
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
@@ -405,9 +406,10 @@ function mutFill(){ if(!D||!$('mutT')) return; const a=D.ayat[cur];
 let tseq=0;
 async function tafFill(){ const my=++tseq, a=D.ayat[cur], el=$('tafT'), name=TNAME(tcur);
   el.innerHTML='<div class="small">جارٍ فتح '+esc(name)+'…</div>';
-  if(SCANS[tcur]&&SCANS[tcur].ik){ let c=null; try{ c=await ikCut(a); }catch(e){ if(/dbg=ik/.test(location.search)){ el.innerHTML='<pre dir=ltr>'+esc(String(e&&e.stack||e))+'</pre>'; return; } }
+  if(SCANS[tcur]&&SCANS[tcur].ik){ let c=null; try{ c=await ikCut(a); }catch(e){ if(/dbg=ik/.test(DBG)){ el.innerHTML='<pre dir=ltr>'+esc(String(e&&e.stack||e))+'</pre>'; return; } }
     if(my!==tseq) return;
-    if(c){ el.innerHTML=c.pieces?cutHTML(c.slug,c):scanHTML(c.slug,c.page); return; } }
+    if(c){ el.innerHTML=c.pieces?cutHTML(c.slug,c):scanHTML(c.slug,c.page); return; }
+    if(/dbg=ik/.test(DBG)){ el.innerHTML='<pre dir=ltr>ikCut: null</pre>'; return; } }
   // without the page index (not yet made, or no internet the first time) the book's text is shown as before
   else if(SCANS[tcur]){ let pg; try{ pg=await scanPage(tcur,a); }catch(e){ if(my===tseq) el.innerHTML='<div class="small">يحتاج فهرس الصفحات إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return; }
     let c=null; try{ c=await cutOf(tcur,a); }catch(e){}
