@@ -27,10 +27,16 @@
 
   // words a real line of this book may hold: the book's own words for the surah (from the open text collection) and the Quran's;
   // a line made mostly of other "words" is OCR noise, such as the picture of the mushaf page some books print
-  function vocab(S,s,quran){ const k=S.vocab+'|'+s; if(!VOC.has(k)) VOC.set(k,(async()=>{ const V=new Set(quran);
+  function vocab(S,s,quran){ const k=S.vocab+'|'+s; if(!VOC.has(k)) VOC.set(k,(async()=>{ const V=new Set(quran); V.txt={};
       try{ const j=await fetch(TAF+S.vocab+'/'+s+'.json').then(r=>r.json()); const seen=new Set();
-        for(const x of j){ if(seen.has(x.text)) continue; seen.add(x.text); for(const w of norm(x.text).split(' ')) if(w.length>1) V.add(w); } }catch(e){ V.weak=true; }
+        for(const x of j){ V.txt[x.ayah]=x.text; if(seen.has(x.text)) continue; seen.add(x.text); for(const w of norm(x.text).split(' ')) if(w.length>1) V.add(w); } }catch(e){ V.weak=true; }
       return V; })()); return VOC.get(k); }
+  // the first words of the book's own explanation of ayah f (its paragraph marked {f} or {f ـ g}), without quoted ayat
+  function talk(V,f){ const t=V&&V.txt&&V.txt[f]; if(!t) return '';
+    const re=/\{\s*(\d+)(?:\s*[ـ-]\s*(\d+))?\s*\}/g; let m, at=-1;
+    while((m=re.exec(t))){ const a=+m[1], b=m[2]?+m[2]:a; if(a<=f&&f<=b){ at=re.lastIndex; break; } if(a>f) break; }
+    if(at<0) return '';
+    return norm(t.slice(at,at+600).replace(/\{[^}]*\}/g,' ')).replace(/ /g,'').slice(0,60); }
 
   // the lines of one page in reading order (right column first, top to bottom), each with its words
   function lines(S,data,leaf,V){
@@ -59,29 +65,45 @@
       if(a===1&&s!==1&&s!==9&&x[0]==='بسم') x=x.slice(4); w=w.concat(x); }
     return w.slice(0,12).join(''); }
   // how much of the passage's first words a place on the page holds (0 to 1), and the best place
-  function best(L,A,lo,hi,from){ const TA=tri(A); let r={i:-1,k:0,sc:0};
+  function best(L,A,lo,hi,from,to){ to=Math.min(L.length,to==null?L.length:to); const TA=tri(A); let r={i:-1,k:0,sc:0};
     if(TA.size<3) return r;
-    for(let i=from;i<L.length;i++){ const l=L[i]; if(l.leaf<lo) continue; if(l.leaf>hi) break;
+    for(let i=from;i<to;i++){ const l=L[i]; if(l.leaf<lo) continue; if(l.leaf>hi) break;
       for(let k=0;k<Math.max(1,l.w.length);k++){
         const T=tri(l.w.slice(k).concat(L[i+1]?L[i+1].w:[],L[i+2]?L[i+2].w:[]).join('').slice(0,A.length+12));
         let n=0; for(const x of TA) if(T.has(x)) n++; const sc=n/TA.size;
         if(sc>r.sc+1e-9) r={i,k,sc}; } }
     return r; }
 
+  // where a passage starts: the ayat printed at its head; found by the ayat's words, or, when those are read badly,
+  // by the first words of the book's explanation just under them and then back over the lines the ayat take
+  function start(L,V,AY,g,off,thr,from){
+    const lo=g.pg+off-1, hi=g.pg+off+1, A=anchor(AY,g.s,g.f,g.t);
+    const C=talk(V,g.f); const c=C?best(L,C,lo,hi,from):{i:-1,sc:0};
+    if(c.i>=0&&c.sc>=0.55){
+      const back=Math.max(from,c.i-25); const a=best(L,A,0,1e9,back,c.i+1);
+      if(a.i>=0&&a.i<=c.i&&a.sc>=0.25&&(a.i<c.i||a.k<=c.k)) return {i:a.i,k:a.k,sc:c.sc,how:'both'};
+      // the ayat's letters over the letters of a line of this column, printed larger
+      let n=0; for(let a2=g.f;a2<=g.t;a2++) n+=norm(AY(g.s,a2)||'').replace(/ /g,'').length;
+      const col=L.filter(l=>l.leaf===L[c.i].leaf&&l.c===L[c.i].c).map(l=>l.w.join('').length).sort((x,y)=>x-y);
+      const per=Math.max(20,col[col.length>>1]||40)*0.75, up=Math.min(14,Math.ceil(n/per));
+      return {i:Math.max(from,c.i-up),k:0,sc:c.sc,how:'est'}; }
+    const a=best(L,A,lo,hi,from);
+    if(a.i>=0&&a.sc>=thr) return {i:a.i,k:a.k,sc:a.sc,how:'ayat'};
+    return {i:-1,sc:Math.max(a.sc,c.sc)}; }
+
   // o: {S, AY(s,a)→text, quran: Set of the Quran's words, s, f, t, pg, nx:{s,f,t,pg}|null, thr}
   async function cut(o){ const S=o.S, thr=o.thr||0.5, off=S.off;
     const lo=o.pg+off-1, top=Math.min(S.last+off,(o.nx?Math.max(o.nx.pg,o.pg):o.pg)+off+1), hi=Math.min(top,lo+8);
     const leaves=[]; for(let lf=Math.max(0,lo);lf<=hi;lf++) leaves.push(lf);
-    const V=await vocab(S,o.s,o.quran); const V2=o.nx&&o.nx.s!==o.s?await vocab(S,o.nx.s,o.quran):null;
-    if(V2) for(const x of V2) V.add(x);
+    const V=await vocab(S,o.s,o.quran); const V2=o.nx&&o.nx.s!==o.s?await vocab(S,o.nx.s,o.quran):V;
     const R=await Promise.allSettled(leaves.map(lf=>raw(S,lf)));
-    const L=[]; R.forEach((r,k)=>{ if(r.status==='fulfilled') for(const l of lines(S,r.value,leaves[k],V)) L.push(l); });
+    const L=[]; R.forEach((r,k)=>{ if(r.status==='fulfilled') for(const l of lines(S,r.value,leaves[k],leaves[k]>=(o.nx?o.nx.pg+off-1:1e9)&&V2!==V?V2:V)) L.push(l); });
     if(!L.length) return null;
-    const a=best(L,anchor(o.AY,o.s,o.f,o.t),o.pg+off-1,o.pg+off+1,0);
-    if(a.i<0||a.sc<thr) return {miss:true,sc:a.sc};
+    const a=start(L,V,o.AY,o,off,thr,0);
+    if(a.i<0) return {miss:true,sc:a.sc};
     let end=-1, incl=false, b=null;
-    if(o.nx){ b=best(L,anchor(o.AY,o.nx.s,o.nx.f,o.nx.t),o.nx.pg+off-1,o.nx.pg+off+1,a.i+1);
-      if(b&&b.sc>=thr){ end=b.i; incl=b.k>0; } else b=null; }
+    if(o.nx){ b=start(L,V2,o.AY,o.nx,off,thr,a.i+1);
+      if(b.i>a.i){ end=b.i; incl=b.k>0; } else b=null; }
     if(end<0){ end=a.i; while(end+1<L.length&&L[end+1].leaf===L[a.i].leaf) end++; incl=true; }
     // a surah's heading ("تفسير سورة ...") belongs to the next surah, not to this passage
     for(let i=a.i+1;i<=end;i++){ const w=L[i].w; if(w[0]==='تفسير'&&w[1]==='سوره'){ end=i; incl=false; break; } }
@@ -90,7 +112,7 @@
       if(q&&q.leaf===l.leaf&&q.c===l.c){ q.x0=Math.min(q.x0,l.x0); q.x1=Math.max(q.x1,l.x1); q.y1=Math.max(q.y1,l.y1); }
       else P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:l.y0,x1:l.x1,y1:l.y1}); }
     if(!P.length) return {miss:true,sc:a.sc};
-    return {pieces:P.map(p=>[p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]),sc:a.sc,end:b?b.sc:0,
+    return {pieces:P.map(p=>[p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]),sc:a.sc,how:a.how,end:b?b.sc:0,
       at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
 
   window.Cutter={cut,norm,anchor,raw};

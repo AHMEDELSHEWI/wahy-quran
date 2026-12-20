@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>cut builder</title>
 <style>body{font:13px monospace;margin:8px}#o{white-space:pre-wrap}</style>
 <div id="o"></div>
-<script src="cutter.js?v=1"></script>
+<script src="cutter.js?v=2"></script>
 <script>
 // A test tool, not part of the program. It runs cutter.js (the code the encyclopedia uses to cut a passage out of
 // a scanned page) on every passage of a book, and reports how many it found and which look wrong.
@@ -21,17 +21,17 @@ const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
   log('groups '+G.length);
   const q=[]; for(let p=1;p<=B.last;p++) q.push(p+B.off); let done=0;
   await Promise.all([...Array(12)].map(async()=>{ while(q.length){ const lf=q.shift(); try{ await Cutter.raw(B,lf); }catch(e){ log('fail '+lf); } if(++done%150===0) log('pages '+done); } }));
-  const H=new Array(11).fill(0), miss=[], noend=[], back=[], long=[]; let ok=0, prev=-1;
+  const HOW={}; const H=new Array(11).fill(0), miss=[], noend=[], back=[], long=[]; let ok=0, prev=-1;
   for(let k=0;k<G.length;k++){ const g=G[k], nx=G[k+1]||null;
     const r=await Cutter.cut({S:B,AY,quran,s:g.s,f:g.f,t:g.t,pg:g.pg,nx,thr});
     const sc=r?r.sc:0; H[Math.min(10,Math.floor(sc*10))]++;
     if(!r||r.miss){ miss.push(g.s+':'+g.f+'('+Math.round(sc*100)+')'); continue; }
-    ok++; if(nx&&!r.end) noend.push(g.s+':'+g.f);
+    ok++; HOW[r.how]=(HOW[r.how]||0)+1; if(nx&&!r.end) noend.push(g.s+':'+g.f);
     const key=r.at[0]*1e6+(9-r.at[1])*1e5+r.at[2]; if(key<prev) back.push(g.s+':'+g.f); prev=key;
     const span=new Set(r.pieces.map(p=>p[0])).size; if(span>3) long.push(g.s+':'+g.f+'('+span+')');
     if(k%200===0) log('cut '+k); }
   log('thr '+thr+' found '+ok+'/'+G.length+'  no end '+noend.length+'  out of order '+back.length+'  over 3 pages '+long.length);
-  log('score tenths '+H.join(' '));
+  log('score tenths '+H.join(' ')+'  how '+JSON.stringify(HOW));
   log('missing: '+miss.join(' '));
   log('out of order: '+back.join(' '));
   log('no end: '+noend.slice(0,80).join(' '));
