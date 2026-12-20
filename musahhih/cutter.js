@@ -116,5 +116,5 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     return {pieces:P.map(p=>[p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]),sc:a.sc,how:a.how,end:b?b.sc:0,
       at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
 
-  window.Cutter={cut,norm,anchor,raw};
+  window.Cutter={cut,norm,anchor,raw,_:{lines,best,talk,vocab,tri}};
 })();
