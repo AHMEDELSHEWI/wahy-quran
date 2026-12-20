@@ -108,7 +108,7 @@ function toggleMark(a){ const M=marks(), k=a.s+':'+a.a; if(M[k]&&!M[k].note) del
 function setNote(a,txt){ const M=marks(), k=a.s+':'+a.a; txt=String(txt||'').trim(); const o=M[k]||{t:Date.now(),star:false}; o.note=txt; o.t=Date.now(); if(!o.note&&!o.star) delete M[k]; else M[k]=o; LS.set(MK,M); }
 // شريط في لوحة الآية: علامة، ملاحظة، استمع من هنا، مشاركة صورة
 function bar(a){ style(); const k=a.s+':'+a.a, o=marks()[k]||{};
-  return '<div class="abar" data-ak="'+k+'"><button type="button" data-act="mark"'+(o.star?' class="on"':'')+'>'+(o.star?'★ معلَّمة':'☆ علِّم الآية')+'</button><button type="button" data-act="note"'+(o.note?' class="on"':'')+'>'+(o.note?'✎ ملاحظتك':'✎ أضف ملاحظة')+'</button><button type="button" data-act="listen">▶ استمع من هنا</button><button type="button" data-act="share">مشاركة الآية صورة</button></div>'
+  return '<div class="abar" data-ak="'+k+'"><button type="button" data-act="mark"'+(o.star?' class="on"':'')+'>'+(o.star?'★ معلَّمة':'☆ علِّم الآية')+'</button><button type="button" data-act="note"'+(o.note?' class="on"':'')+'>'+(o.note?'✎ ملاحظتك':'✎ أضف ملاحظة')+'</button><button type="button" data-act="listen">▶ استمع من هنا</button><button type="button" data-act="share">مشاركة الآية صورة</button><button type="button" data-act="tad">وقفات وتدبر'+(window.Tadabbur&&Tadabbur.count(a.s,a.a)!=null?' ('+AR(Tadabbur.count(a.s,a.a))+')':'')+'</button></div>'
     +(o.note?'<div class="anote">'+esc(o.note)+'</div>':''); }
 document.addEventListener('click',e=>{ const btn=e.target.closest('.abar [data-act]'); if(!btn) return; const box=btn.closest('.abar'), a=C().idx()[box.dataset.ak]; if(!a) return; const act=btn.dataset.act;
   if(act==='mark'){ toggleMark(a); refreshBar(box,a); }
@@ -117,7 +117,8 @@ document.addEventListener('click',e=>{ const btn=e.target.closest('.abar [data-a
     const an=box.nextElementSibling; if(an&&an.classList.contains('anote')) an.remove(); box.after(ed); const ta=ed.querySelector('textarea'); ta.focus();
     ed.onclick=ev=>{ const n=ev.target.closest('[data-n]'); if(!n) return; if(n.dataset.n==='save') setNote(a,ta.value); else if(n.dataset.n==='del') setNote(a,''); ed.remove(); refreshBar(box,a); }; }
   else if(act==='listen'){ const w=document.getElementById('wd'); if(w&&w.open) w.close(); openListen(a); }
-  else if(act==='share') shareImage(a); });
+  else if(act==='share') shareImage(a);
+  else if(act==='tad'&&window.Tadabbur) Tadabbur.open(a); });
 function refreshBar(box,a){ const nx=box.nextElementSibling; if(nx&&nx.classList.contains('anote')) nx.remove(); box.outerHTML=bar(a); }
 function openMarks(){ const d=dialog('adwMarks','العلامات والملاحظات'), b=d.querySelector('.bd'), M=marks(), I=C().idx();
   const L=Object.entries(M).map(([k,o])=>({k,o,a:I[k]})).filter(x=>x.a).sort((x,y)=>(C().ayat().indexOf(x.a))-(C().ayat().indexOf(y.a)));
@@ -336,7 +337,7 @@ document.addEventListener('click',async e=>{ const b=e.target.closest('[data-sp]
     if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:'تسجيل جلسة تسميع'}); }catch(err){} } else { const l=document.createElement('a'); l.href=URL.createObjectURL(f); l.download=f.name; l.click(); } }
   else if(b.dataset.sd){ const db=await sdb(); await new Promise(r=>{ const t=db.transaction('s','readwrite'); t.objectStore('s').delete(k); t.oncomplete=r; t.onerror=r; }); fillSess(); } });
 
-window.Adawat={toggleMut,keepSess,fillSess,openSearch,openMarks,openListen,openTest,bar,peek,peekHTML,stopListen,norm,search,parseRef,isMarked};
+window.Adawat={style,setNote,toggleMut,keepSess,fillSess,openSearch,openMarks,openListen,openTest,bar,peek,peekHTML,stopListen,norm,search,parseRef,isMarked};
 })();
 document.addEventListener('click',e=>{ const b=e.target.closest('#adwS,#adwS2,#adwM,#adwL,#adwT,#adwMu'); if(!b||!window.MushafCtx||!MushafCtx.ayat) return; const A=window.Adawat;
   ({adwS:A.openSearch,adwS2:A.openSearch,adwM:A.openMarks,adwL:()=>A.openListen(),adwT:A.openTest,adwMu:A.toggleMut})[b.id](); });
