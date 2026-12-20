@@ -67,7 +67,13 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const body=page.filter(l=>!l.why), Mp=new Set(), Mi=new Set(); for(const l of body) for(const x of marks(l.r)) Mp.add(x); for(const l of cut) for(const x of marks(l.r)) Mi.add(x);
     const cover=body.length?cut.length/body.length:0, out=[];
     for(const n of N){ const t=rn(n.L.map(l=>(l.r||[]).join(' ')).join(' ')); if(!n.k) n.k=TAKH.test(t)&&!(VAR.test(t)&&t.length<60)?'t':'v'; if(n.k!=='t') continue;
-      const keep=n.n!=null&&Mp.has(n.n)?Mi.has(n.n):cover>=0.5; if(!keep) continue;
+      // (a mark the OCR missed in the text: a cut that holds the top of the page holds its first notes, one that holds the
+      // bottom its last ones, about as many as its share of the page)
+      let keep; if(n.n!=null&&Mp.has(n.n)) keep=Mi.has(n.n);
+      else if(n.n!=null&&cut.length&&body.length&&(cut[0]===body[0]||cut[cut.length-1]===body[body.length-1])){ const nums=N.filter(x=>x.n!=null).map(x=>x.n).sort((p,q)=>p-q), r=nums.indexOf(n.n), k=Math.ceil(cover*nums.length);
+        keep=cut[0]===body[0]?r<k:r>=nums.length-k; }
+      else keep=cover>=0.5;
+      if(!keep) continue;
       const r=[Math.min(...n.L.map(l=>l.x0)),Math.min(...n.L.map(l=>l.y0)),Math.max(...n.L.map(l=>l.x1)),Math.max(...n.L.map(l=>l.y1))], q=out[out.length-1];
       if(q&&r[1]-q[4]<40){ q[1]=Math.min(q[1],r[0]-14); q[3]=Math.max(q[3],r[2]+14); q[4]=r[3]+14; }
       else out.push([n.L[0].leaf,Math.max(0,r[0]-14),Math.max(0,r[1]-14),r[2]+14,r[3]+14,1]); }
