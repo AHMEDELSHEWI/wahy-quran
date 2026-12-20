@@ -69,6 +69,21 @@ async function ocr(S,leaf){ for(const b of S.br){ try{ const r=await fetch('http
     let a=k-1; while(a>=0&&GS[a].bi<0) a--; let b=k+1; while(b<GS.length&&GS[b].bi<0) b++;
     const lo=a>=0?GS[a].bi:0, hi=b<GS.length?GS[b].bi:L.length-1; if(hi-lo>GAP) continue;
     const [bi,bs]=best(g.TA,lo,hi); if(bi>=0&&bs>=TH2&&g.TA.length>=6){ g.bi=bi; k2++; } }
+  // last, each place must agree with the places around it: the distance in lines between two places should follow
+  // the share of text between them (allowing for footnotes); a place most of its neighbours disagree with is dropped,
+  // then the gaps are looked for again between the places that stay (twice)
+  const SC=L.length/tot, NB=+(H.get('nb')||6), TOLA=+(H.get('tola')||60), TOLR=+(H.get('tolr')||0.5);
+  const vet=()=>{ const F=[]; GS.forEach((g,k)=>{ if(g.bi>=0) F.push(k); }); const bad=[];
+    F.forEach((k,i)=>{ let ag=0, n=0; for(let j=Math.max(0,i-NB);j<=Math.min(F.length-1,i+NB);j++){ if(j===i) continue; const o=GS[F[j]], g=GS[k];
+        const e=(g.at-o.at)*SC, a=g.bi-o.bi; n++; if(Math.abs(a-e)<=TOLA+TOLR*Math.abs(e)) ag++; }
+      if(n>=2&&ag*2<n) bad.push(k); });
+    bad.forEach(k=>GS[k].bi=-1); return bad.length; };
+  const fill=()=>{ let m=0; for(let k=0;k<GS.length;k++){ const g=GS[k]; if(g.bi>=0) continue;
+    let a=k-1; while(a>=0&&GS[a].bi<0) a--; let b=k+1; while(b<GS.length&&GS[b].bi<0) b++;
+    const lo=a>=0?GS[a].bi:0, hi=b<GS.length?GS[b].bi:L.length-1; if(hi-lo>GAP) continue;
+    const [bi,bs]=best(g.TA,lo,hi); if(bi>=0&&bs>=TH2&&g.TA.length>=6){ g.bi=bi; m++; } } return m; };
+  for(let r=0;r<3;r++){ const d=vet(), f=fill(); log('check '+r+': dropped '+d+', found again '+f); }
+  log('check last: dropped '+vet());
   let ok=0; const miss=[], rows={};
   for(const g of GS){ if(g.bi>=0){ ok++; (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(V[L[g.bi].v].vol||L[g.bi].v+1)+'.'+L[g.bi].leaf); } else miss.push(g.s+':'+g.f+'('+Math.round(g.bs*100)+'/'+g.TA.length+')'); }
   log('groups '+GS.length+' dropped out of order '+back+', found in the second pass '+k2);
