@@ -40,6 +40,10 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(at<0){ if(!V.lead) return []; return upto(norm(t.slice(0,900).replace(/\[\[[\s\S]*?\]\]/g,' ')).split(' ').filter(Boolean),60); }
     return upto(norm(t.slice(at,at+600).replace(/\{[^}]*\}/g,' ')).split(' ').filter(Boolean),60); }
 
+  // the last words of the book's explanation of ayah f (Ibn Kathir's text has no ayah marks: the whole group), notes left out
+  function tail(V,f){ const t=V&&V.txt&&V.txt[f]; if(!t) return [];
+    const w=norm(t.replace(/\[\[[\s\S]*?\]\]/g,' ').slice(-400)).split(' ').filter(Boolean); const r=[]; let n=0;
+    for(let i=w.length-1;i>=0&&n<50;i--){ r.unshift(w[i]); n+=w[i].length; } return r; }
   // the lines of one page in reading order (right column first, top to bottom), each with its words
   function lines(S,data,leaf,V,keep){
     let L=[];
@@ -82,7 +86,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       const n=l.w.length; if(n>=3&&V&&!V.weak&&!(S.tall&&l.tall)){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3) return 'noise'; } return ''; };
     if(keep){ L.forEach(l=>l.why=why(l)); } else L=L.filter(l=>!why(l));
     // where the text of each column starts and ends, so a passage running on into a column keeps any line the OCR missed
-    for(const l of L){ const p=pic[l.c]; l.top=Math.max(S.head||0,(p&&p.n>=4&&p.y1-p.y0>=400&&p.y0<maxY*0.3)?p.y1+45:0); l.bot=(foot<Infinity?foot-10:maxY); }
+    for(const l of L){ const p=pic[l.c]; l.top=Math.max(S.head||0,(p&&p.n>=4&&p.y1-p.y0>=400&&p.y0<maxY*0.3)?p.y1+45:0); l.bot=(foot<Infinity?foot-(S.fgap?40:10):maxY); }
+    // a book whose page OCR misses nothing at the head of a column: the column's text starts at its first line, under the running head
+    if(S.ctop){ const m={}; for(const l of L) if(!l.why) m[l.c]=Math.min(m[l.c]??1e9,l.y0); for(const l of L) l.top=Math.max(l.top,(m[l.c]??0)-6); }
     L.sort((a,b)=>b.c-a.c||a.y0-b.y0);
     L.forEach(l=>l.leaf=leaf);
     return L;
@@ -136,6 +142,11 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     let end=-1, incl=false, b=null;
     if(o.nx){ b=start(S,L,V2,o.AY,o.nx,off,thr,a.i+1);
       if(b.i>a.i){ end=b.i; incl=b.k>0; } else b=null; }
+    // where the explanation's own last words stand: the passage ends on that line (the next passage's ayat start under it)
+    if(S.lead){ const T=tri(tail(V,o.f)); if(T.size>=8){ let bi=-1, bs=0; const to=b?b.i:L.length;
+        for(let i=a.i+1;i<to;i++){ const W=(L[i-1]?L[i-1].w:[]).concat(L[i].w), X=tri(W); let n=0; for(const x of T) if(X.has(x)) n++;
+          const sc=n/T.size; if(sc>bs+0.02){ bs=sc; bi=i; } }
+        if(bi>=0&&bs>=0.5){ end=bi; incl=true; } } }
     if(end<0){ end=a.i; while(end+1<L.length&&L[end+1].leaf===L[a.i].leaf) end++; incl=true; }
     // a surah's heading ("تفسير سورة ...") belongs to the next surah, not to this passage
     for(let i=a.i+1;i<=end;i++){ const w=L[i].w; if(w[0]==='تفسير'&&w[1]==='سوره'){ end=i; incl=false; break; } }
