@@ -175,7 +175,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
         if(!(W.has('القول')&&(W.has('تاويل')||l.tall))) continue;
         let X=l.w.slice(); for(let j=1;j<=3&&L[i+j];j++) X=X.concat(L[i+j].w); const T=tri(X); let n=0; for(const x of TA) if(T.has(x)) n++;
         const sc=n/(TA.size||1); if(sc>bs+1e-9){ bs=sc; bi=i; } }
-      if(bi>=0&&bs>=0.3) return {i:bi,k:0,sc:bs,how:'hq'}; }
+      if(bi>=0&&bs>=0.2) return {i:bi,k:0,sc:bs,how:'hq'}; }
     const C=talk(V,g.f); const c=C.length?best(L,C,lo,hi,from,null,4):{i:-1,sc:0};
     if(S.tall&&c.i>=0&&c.sc>=0.45){ let j=c.i; const frag=l=>l.w.join('').length<6||l.x1-l.x0<320;
       // back over the ayat printed large above the explanation, and over the bits of them the OCR read apart
@@ -209,7 +209,42 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     return {i:-1,sc:Math.max(a.sc,c.sc)}; }
 
   // o: {S, AY(s,a)→text, quran: Set of the Quran's words, s, f, t, pg, nx:{s,f,t,pg}|null, thr}
-  async function cut(o){ const S=o.S, thr=o.thr||0.5, off=S.off;
+  // a book whose passages each open with a heading (al-Tabari): the passage runs from its heading to the next heading.
+  // Its ayat are those that share its text in the open collection; the pages are read a few at a time until the next
+  // heading (the one that holds the next passage's ayat, or else the first heading followed by a whole page) is reached
+  async function cutHQ(o){ const S=o.S, off=S.off, last=S.last+off, V=await vocab(S,o.s,o.quran); V.lead=!!S.lead;
+    const PG={}, L=[]; let got=Math.max(0,o.pg+off-2);
+    const more=async n=>{ const lv=[]; for(let lf=got+1;lf<=Math.min(last,got+n);lf++) lv.push(lf); got=Math.min(last,got+n);
+      const R=await Promise.allSettled(lv.map(lf=>raw(S,lf)));
+      R.forEach((r,k)=>{ if(r.status!=='fulfilled') return; const LL=lines(S,r.value,lv[k],V); PG[lv[k]]=LL; for(const l of LL) L.push(l); }); return lv.length; };
+    await more(4); if(!L.length) return null;
+    const txt=V.txt||{}; let t=o.f; while(txt[t+1]!=null&&txt[t+1]===txt[o.f]) t++;
+    const a=start(S,L,V,o.AY,Object.assign({},o,{t}),off,o.thr||0.5,0); if(a.i<0) return {miss:true,sc:a.sc};
+    const ng=txt[t+1]!=null?t+1:null; let ne=ng; if(ng) while(txt[ne+1]!=null&&txt[ne+1]===txt[ng]) ne++;
+    const TN=ng?tri(anchor(o.AY,o.s,ng,ne)):null;
+    const isH=l=>{ const W=new Set(l.w); return W.has('القول')&&(W.has('تاويل')||l.tall); };
+    let end=-1;
+    for(let round=0;round<8&&end<0;round++){ let first=-1;
+      for(let i=a.i+1;i<L.length;i++){ const l=L[i];
+        if(l.w[0]==='تفسير'&&l.w[1]==='سوره'){ end=i; break; }
+        if(!isH(l)) continue; if(first<0) first=i;
+        if(!TN){ end=i; break; }
+        let X=l.w.slice(); for(let j=1;j<=3&&L[i+j];j++) X=X.concat(L[i+j].w); const T=tri(X); let n=0; for(const x of TN) if(T.has(x)) n++;
+        if(n/(TN.size||1)>=0.25){ end=i; break; } }
+      if(end>=0) break;
+      if(first>=0&&L[L.length-1].leaf>L[first].leaf){ end=first; break; }
+      if(got>=last||!(await more(6))){ if(first>=0) end=first; break; } }
+    if(end<0) return {miss:true,sc:a.sc};
+    const P=[];
+    for(let i=a.i;i<end;i++){ const l=L[i], q=P[P.length-1];
+      if(q&&q.leaf===l.leaf&&q.c===l.c){ q.y0=Math.min(q.y0,l.y0); q.x0=Math.min(q.x0,l.x0); q.x1=Math.max(q.x1,l.x1); q.y1=Math.max(q.y1,l.y1); }
+      else P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); }
+    if(!P.length) return {miss:true,sc:a.sc};
+    const out=[]; P.forEach((p,k)=>{ out.push([p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]);
+      if(S.notes&&(!P[k+1]||P[k+1].leaf!==p.leaf)) for(const n of notesOf(PG[p.leaf],L.slice(a.i,end).filter(l=>l.leaf===p.leaf))) out.push(n); });
+    return {pieces:out,sc:a.sc,how:'hq',t,next:L[end].leaf,at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
+
+  async function cut(o){ const S=o.S, thr=o.thr||0.5, off=S.off; if(S.hq) return cutHQ(o);
     const lo=o.pg+off-1, top=Math.min(S.last+off,(o.nx?Math.max(o.nx.pg,o.pg):o.pg)+off+1), hi=Math.min(top,lo+(S.span||8));
     const leaves=[]; for(let lf=Math.max(0,lo);lf<=hi;lf++) leaves.push(lf);
     const V=await vocab(S,o.s,o.quran); V.lead=!!S.lead; const V2=o.nx&&o.nx.s!==o.s?await vocab(S,o.nx.s,o.quran):V; V2.lead=!!S.lead;
