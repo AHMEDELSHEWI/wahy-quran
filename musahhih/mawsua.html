@@ -408,7 +408,7 @@ async function tafFill(){ const my=++tseq, a=D.ayat[cur], el=$('tafT'), name=TNA
   el.innerHTML='<div class="small">جارٍ فتح '+esc(name)+'…</div>';
   if(SCANS[tcur]&&SCANS[tcur].ik){ let c=null; try{ c=await ikCut(a); }catch(e){ if(/dbg=ik/.test(DBG)){ el.innerHTML='<pre dir=ltr>'+esc(String(e&&e.stack||e))+'</pre>'; return; } }
     if(my!==tseq) return;
-    if(c){ el.innerHTML=c.pieces?cutHTML(c.slug,c):scanHTML(c.slug,c.page); return; }
+    if(c){ el.innerHTML=(c.pieces?cutHTML(c.slug,c):scanHTML(c.slug,c.page))+(/dbg=ik/.test(DBG)?'<pre dir=ltr>'+esc(JSON.stringify(c.pieces||c.page))+'</pre>':''); return; }
     if(/dbg=ik/.test(DBG)){ el.innerHTML='<pre dir=ltr>ikCut: null</pre>'; return; } }
   // without the page index (not yet made, or no internet the first time) the book's text is shown as before
   else if(SCANS[tcur]){ let pg; try{ pg=await scanPage(tcur,a); }catch(e){ if(my===tseq) el.innerHTML='<div class="small">يحتاج فهرس الصفحات إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return; }
