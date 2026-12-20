@@ -230,13 +230,16 @@ function make(CFG){
     if(window.TDBG) window.TDBG.push('build n='+C.length+' fits='+fits.map(v=>v.toFixed(1)).join(','));
     if(good.length<3||good.length<C.length*0.5||fits[0]>40) return null;
     T.self=good[good.length>>1]; T.n=good.length; return T; }
-  function findNums(P,R,B,cn,T){ const pts=ptsOf(T), pc=[]; for(let i=0;i<pts.length;i+=9) pc.push(pts[i],pts[i+1],pts[i+2]);
+  const blur3=(a,W,H)=>{ const o=new Uint8Array(W*H); for(let y=0;y<H;y++) for(let x=0;x<W;x++){ let s=0,n=0; for(let v=-1;v<=1;v++){ const Y=y+v; if(Y<0||Y>=H) continue; for(let u=-1;u<=1;u++){ const X=x+u; if(X<0||X>=W) continue; s+=a[Y*W+X]; n++; } } o[y*W+x]=s/n; } return o; };
+  function findNums(P,R,B,cn,T){ const pts=ptsOf(T), tb=blur3(T.t,T.S,T.S), PB={W:P.W,H:P.H,lum:P.lumB||(P.lumB=blur3(P.lum,P.W,P.H))}, pc=[];
+    // the first search is on softened pictures every second pixel (a thin outline one pixel off would not be seen), then each place is set exactly
+    for(let i=0;i<pts.length;i+=6){ const x=pts[i]+T.hs, y=pts[i+1]+T.hs; pc.push(pts[i],pts[i+1],tb[y*T.S+x]); }
     return cn.map((c,i)=>{ if(typeof c==='string') return null; const want=c.filter(t=>t.m).length; if(!want) return [];
       const [y0,y1]=B[i], bh=y1-y0, cyc=(y0+y1)/2, ya=Math.round(cyc-bh*0.32), yb=Math.round(cyc+bh*0.32), xa=Math.round(R.x0-T.hs*0.3), xb=Math.round(R.x1+T.hs*0.3), col=[];
-      for(let X=xa;X<=xb;X+=2){ let best=1e9,by=ya; for(let Y=ya;Y<=yb;Y+=2){ const v=fitAt(P,X,Y,pc,best); if(v<best){ best=v; by=Y; } } col.push([best,X,by]); }
+      for(let X=xa;X<=xb;X+=2){ let best=1e9,by=ya; for(let Y=ya;Y<=yb;Y+=2){ const v=fitAt(PB,X,Y,pc,best); if(v<best){ best=v; by=Y; } } col.push([best,X,by]); }
       // the best places, each at least most of an ornament away from a better one
       const ord=[...col].sort((a,b)=>a[0]-b[0]), pick=[]; for(const q of ord){ if(pick.length>=want) break; if(pick.some(p=>Math.abs(p[1]-q[1])<T.S*0.85)) continue; pick.push(q); }
-      return pick.map(([v,X,Y])=>{ let b=1e9,bx=X,by=Y; for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++){ const s2=fitAt(P,X+dx,Y+dy,pts,b); if(s2<b){ b=s2; bx=X+dx; by=Y+dy; } }
+      return pick.map(([v,X,Y])=>{ let b=1e9,bx=X,by=Y; for(let dy=-3;dy<=3;dy++) for(let dx=-3;dx<=3;dx++){ const s2=fitAt(P,X+dx,Y+dy,pts,b); if(s2<b){ b=s2; bx=X+dx; by=Y+dy; } }
         return {cx:bx,cy:by,sc:b,ok:b<=Math.max(T.self*2.2,T.self+16)}; }).sort((a,b)=>b.cx-a.cx); }); }
   function numPic(img,k,T,cx,cy){ try{ const Sn=Math.round(T.S*k), X0=Math.round((cx-T.hs)*k), Y0=Math.round((cy-T.hs)*k), c=document.createElement('canvas'); c.width=Sn; c.height=Sn; const x=c.getContext('2d');
     x.drawImage(img,X0,Y0,Sn,Sn,0,0,Sn,Sn); const m=document.createElement('canvas'); m.width=T.S; m.height=T.S; const mx=m.getContext('2d'), md=mx.createImageData(T.S,T.S);
