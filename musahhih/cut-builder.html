@@ -22,7 +22,9 @@ const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
   if(P.get('dbg')){ const [ds,df]=P.get('dbg').split(':').map(Number); const g=G.find(x=>x.s===ds&&x.f===df); const X=Cutter._;
     const V=await X.vocab(B,g.s,quran); const C=X.talk(V,g.f), A=Cutter.anchor(AY,g.s,g.f,g.t); log('pg '+g.pg+' C '+C.join(' ')+' | A '+A.join(' '));
     const L=[]; for(let lf=g.pg+B.off-1;lf<=g.pg+B.off+1;lf++){ for(const l of X.lines(B,await Cutter.raw(B,lf),lf,V)) L.push(l); }
-    const c=X.best(L,C,0,1e9,0), a=X.best(L,A,0,1e9,0); log('c '+JSON.stringify(c)+' a '+JSON.stringify(a));
+    const c=X.best(L,C,0,1e9,0,null,4), a=X.best(L,A,0,1e9,0); log('c '+JSON.stringify(c)+' a '+JSON.stringify(a));
+    const k=G.indexOf(g); for(const h of [G[k-1],g,G[k+1]]){ const r=await Cutter.cut({S:B,AY,quran,s:h.s,f:h.f,t:h.t,pg:h.pg,nx:G[G.indexOf(h)+1],thr}); log(h.s+':'+h.f+' pg '+h.pg+' -> '+JSON.stringify(r&&{how:r.how,sc:r.sc,at:r.at,p:r.pieces})); }
+    const lo=Math.max(0,(c.i||0)-30); L.length=Math.min(L.length,(c.i||0)+12); L.splice(0,lo); log('from '+lo);
     L.forEach((l,i)=>log(i+' '+l.leaf+'/'+l.c+'/'+l.y0+' '+l.w.join(' ')));
     log('DONE'); return; }
   const q=[]; for(let p=1;p<=B.last;p++) q.push(p+B.off); let done=0;
