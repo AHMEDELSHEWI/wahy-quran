@@ -321,7 +321,7 @@ dialog{animation:none!important}
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=31"></script>
 <script src="riwaya.js?v=16"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=48"></script>
-<script src="mushafs.js?v=7"></script>
+<script src="mushafs.js?v=8"></script>
 <script src="mutashabih.js?v=1"></script><script src="adawat.js?v=9"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
 <script src="wordrules.js?v=3"></script><script src="tafsir.js?v=4"></script><script src="ada.js?v=4"></script><script src="durus.js?v=6"></script><script src="himma.js?v=6"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
@@ -1299,6 +1299,26 @@ const MUSHAFS=[
  ['https://hefzmoyaser.net/qalun_footnotes/','رواية قالون مع الحواشي (يُفتح في موقعه الرسمي)']]],
  ['مصحف دولة الكويت للقراءات العشر',[
  ['musshaf_kuweit','مصحف الكويت للقراءات العشر (ملوَّن)']]],
+ ['مصاحف التيسير للقراءات العشر (ملفاتها مجانية من موقع ناشرها، وتُقرأ هنا من نسختك)',[
+ ['taysir:TayseerKaloon','قالون عن نافع'],
+ ['taysir:TayseerWarsh','ورش عن نافع من طريق الأزرق (الشاطبية)'],
+ ['taysir:TayseerWarshAsbhany','ورش عن نافع من طريق الأصبهاني'],
+ ['taysir:TayseerKathir','قراءة ابن كثير (البزي وقنبل)'],
+ ['taysir:TayseerDoryBasry','الدوري عن أبي عمرو'],
+ ['taysir:TayseerSosy','السوسي عن أبي عمرو'],
+ ['taysir:TayseerHesham','هشام عن ابن عامر'],
+ ['taysir:TayseerThakwan','ابن ذكوان عن ابن عامر'],
+ ['taysir:TayseerAsem','قراءة عاصم (شعبة وحفص)'],
+ ['taysir:TayseerHafs','حفص عن عاصم'],
+ ['taysir:TayseerHafsKasr','حفص عن عاصم بقصر المنفصل'],
+ ['taysir:TayseerKhalafHamza','خلف عن حمزة'],
+ ['taysir:TayseerKhalafHamzaTayeba','خلف عن حمزة من طريق الطيبة'],
+ ['taysir:TayseerKhallad','خلاد عن حمزة'],
+ ['taysir:TayseerKesay','قراءة الكسائي'],
+ ['taysir:TayseerJafar','قراءة أبي جعفر'],
+ ['taysir:TayseerYakob','قراءة يعقوب'],
+ ['taysir:TayseerKhalaf10','قراءة خلف العاشر'],
+ ['taysir:Helal','الهلال المنير: الكتاب الشارح لمصاحف التيسير']]],
  ['مصحف الشيخ أحمد عيسى المعصراوي',[
  ['sa71mir_gmail_20160331_2034','مصحف التجويد، وبهامشه القراءات العشر المتواترة']]]];
 
@@ -1391,6 +1411,16 @@ const BOOKS=[
   const uniq=fs=>{ const m=new Map(); fs.forEach(f=>m.set(f.key,f)); return [...m.values()]; };
   const libURL=k=>new URL('__lib/'+k+'.pdf',document.baseURI).href;
 
+  // ---------- his own copy of a book or mushaf (his ask Dec 20: «الجودة مش زي اللي انا بفتحها بي دي اف عندي على الموبايل») ----------
+  // The Internet Archive lets web pages see only its own page pictures, made smaller than the file (the Kuwait mushaf: 926 points
+  // wide out of a 399 MB file), never the original PDF. So he picks the PDF from his phone once: it is kept in this browser only,
+  // never sent anywhere, and drawn by pdf.js straight from the file, page by page, at the file's own resolution.
+  const OwnLib=window.OwnLib=(()=>{ let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open('mus-ownlib',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }));
+    const tx=async(m,f)=>{ const D=await db(); return new Promise((res,rej)=>{ const t=D.transaction('f',m), q=f(t.objectStore('f')); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }); };
+    // only the bytes of the pages shown are read from the file, so a file of 400 MB opens at once and does not fill the memory
+    const doc=(pj,blob)=>{ const T=new pj.PDFDataRangeTransport(blob.size,null); T.requestDataRange=(b,e)=>{ blob.slice(b,e).arrayBuffer().then(buf=>T.onDataRange(b,new Uint8Array(buf))).catch(()=>{}); };
+      return pj.getDocument({range:T,length:blob.size,rangeChunkSize:1<<19,disableAutoFetch:true,isEvalSupported:false}).promise; };
+    return { get:k=>tx('readonly',st=>st.get(k)).catch(()=>null), put:(k,b)=>tx('readwrite',st=>st.put(b,k)), del:k=>tx('readwrite',st=>st.delete(k)), keys:()=>tx('readonly',st=>st.getAllKeys()).catch(()=>[]), doc }; })();
   // ---------- viewer of a saved file (pdf.js, Apache-2.0, loaded once and kept with the program) ----------
   let PJS=null;
   async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs');
@@ -1399,9 +1429,9 @@ const BOOKS=[
     catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; }
     return PJS=m; }
   const warm=()=>{ fetch(PJ+'pdf.min.mjs').catch(()=>{}); fetch(PJ+'pdf.worker.min.mjs').catch(()=>{}); };
-  const ZS=[1,1.5,2,3,4]; let doc=null, zi=0, io=null, task=0; const vis=new Set();
+  const ZS=[1,1.5,2,3,4,6]; let doc=null, zi=0, io=null, task=0; const vis=new Set();
   async function draw(el){ const z=ZS[zi], n=+el.dataset.n; if(!doc||el.dataset.z==String(z)) return; el.dataset.z=z; const my=doc;
-    try{ const pg=await my.getPage(n); const v0=pg.getViewport({scale:1}); const dpr=Math.min(window.devicePixelRatio||1,2);
+    try{ const pg=await my.getPage(n); const v0=pg.getViewport({scale:1}); const dpr=Math.min(window.devicePixelRatio||1,3);
       let sc=el.clientWidth*dpr/v0.width; const maxA=16e6; if(v0.width*v0.height*sc*sc>maxA) sc=Math.sqrt(maxA/(v0.width*v0.height));
       const vp=pg.getViewport({scale:sc}); const c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
       el.style.aspectRatio=(v0.width/v0.height).toFixed(4);
@@ -1414,7 +1444,7 @@ const BOOKS=[
   function showPg(){ if(doc) $('zPg').textContent='صفحة '+AR(pgNow())+' من '+AR(doc.numPages); }
   async function openPdf(url){ const my=++task, V=$('dmV'); V.innerHTML='<div class="dn">يُفتح من جهازك…</div>'; $('dmZ').hidden=false; $('zPg').textContent='';
     if(io){ io.disconnect(); io=null; } vis.clear(); if(doc){ try{ doc.destroy(); }catch(e){} doc=null; }
-    try{ const pj=await pdfjs(); const dd=await pj.getDocument({url,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise;
+    try{ const pj=await pdfjs(); const dd=url instanceof Blob?await OwnLib.doc(pj,url):await pj.getDocument({url,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise;
       if(my!==task){ dd.destroy(); return; } doc=dd;
       const v1=(await doc.getPage(1)).getViewport({scale:1}); const wrap=document.createElement('div'); wrap.className='pgs';
       for(let i=1;i<=doc.numPages;i++){ const w=document.createElement('div'); w.className='pg'; w.dataset.n=i; w.style.aspectRatio=(v1.width/v1.height).toFixed(4); wrap.appendChild(w); }
@@ -1427,7 +1457,7 @@ const BOOKS=[
 
   // ---------- the book window ----------
   const d=document.createElement('div'); d.id='dmD'; d.setAttribute('role','dialog');
-  d.innerHTML='<div class="dh"><button class="go" id="dmX">✕ إغلاق</button><b id="dmT"></b><a class="go" id="dmO" target="_blank" rel="noopener">في أرشيف الإنترنت</a></div><div class="dn" id="dmN"></div>'
+  d.innerHTML='<div class="dh"><button class="go" id="dmX">✕ إغلاق</button><b id="dmT"></b><button class="go" id="dmU">نسختي من الجهاز</button><input type="file" id="dmUf" accept="application/pdf,.pdf" hidden><a class="go" id="dmO" target="_blank" rel="noopener">في أرشيف الإنترنت</a></div><div class="dn" id="dmN"></div>'
    +'<div class="dp" id="dmP" hidden><div class="bar"><i id="dmB"></i></div><span id="dmPt"></span><button class="go" id="dmL" hidden>افتحه من جهازك</button><button class="go" id="dmR" hidden>أعد التنزيل</button></div>'
    +'<div class="dt" id="dmTabs" hidden></div><iframe id="dmF" title="الكتاب" allowfullscreen></iframe><div id="dmV" hidden></div>'
    +'<div class="vz" id="dmZ" hidden><button class="go" id="zAS" aria-label="التمرير التلقائي">⇣</button><button class="go" id="zIn" aria-label="تكبير">+</button><span id="zPg" role="button" tabindex="0"></span><button class="go" id="zOut" aria-label="تصغير">−</button></div>';
@@ -1459,11 +1489,32 @@ const BOOKS=[
   function startAll(fs,t){ fs.forEach(f=>lstart(f,t)); warm(); }
   $('dmL').onclick=()=>local(0);
   $('dmR').onclick=()=>{ startAll(files,title); if(!tmr) tmr=setInterval(progress,1000); progress(); };
+  let curId='', ownURL=null;
+  function ownShow(blob,name){ stopPoll(); $('dmP').hidden=true; $('dmTabs').hidden=true; const F=$('dmF'); F.src='about:blank'; F.hidden=true; $('dmV').hidden=false;
+    $('dmN').textContent='نسختك من جهازك'+(name?' («'+name+'»)':'')+'، بجودة ملفها الأصلية، محفوظة في هذا المتصفح وحده ولا تُرسَل إلى أي مكان. للتكبير اضغط «+»، ولتنتقل إلى صفحة اضغط رقمها. لاختيار ملف آخر اضغط «نسختي من الجهاز».';
+    openPdf(blob); }
+  $('dmU').onclick=()=>$('dmUf').click();
+  $('dmUf').onchange=async e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f||!curId) return;
+    if(!/pdf$/i.test(f.type||'')&&!/\.pdf$/i.test(f.name||'')){ alert('اختر ملفًا بصيغة PDF.'); return; }
+    try{ await OwnLib.put('u:'+curId,f); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(err){ alert('لم يتسع المتصفح لحفظ الملف، فسيُعرض الآن فقط دون حفظ.'); }
+    ownShow(f,f.name); markSaved(); };
+  // Masahif al-Taysir: their publisher gives each riwaya as a free PDF on its own site (alwa7y.com) and in its app; nothing of them is
+  // kept or shown from here: he downloads the file from the publisher once and picks it, and it is drawn from his own copy
+  const TAYS='http://www.alwa7y.com/downloads/', TAYAPP='https://play.google.com/store/apps/details?id=com.alwa7y.mushaf.mushafapplication';
   async function openItem(id,t,g){
+    curId=id; const tay=id.startsWith('taysir:'); $('dmO').textContent=tay?'موقع الناشر':'في أرشيف الإنترنت';
+    { const own=await OwnLib.get('u:'+id); if(own){ await libData(); const [item,book]=id.split('/'); title=t; $('dmT').textContent=t; $('dmO').href=tay?TAYS:'https://archive.org/details/'+item+(book?'/'+encodeURIComponent(book):''); files=tay?[]:filesOf(id); d.classList.add('on'); ownShow(own,own.name); return; } }
+    if(tay){ title=t; files=[]; $('dmT').textContent=t; $('dmO').href=TAYS; d.classList.add('on'); stopPoll(); $('dmP').hidden=true; $('dmTabs').hidden=true; $('dmZ').hidden=true; $('dmF').src='about:blank'; $('dmF').hidden=true;
+      const u=TAYS+id.slice(7)+'.pdf'; $('dmV').hidden=false;
+      $('dmV').innerHTML='<div class="dn" style="line-height:2">مصاحف التيسير ملفات مجانية ينشرها أصحابها على موقعهم، ولا تُنسخ في هذا البرنامج.<br>'
+        +'١. نزّل ملف «'+esc(t)+'» من موقع الناشر: <a href="'+u+'" target="_blank" rel="noopener">تنزيل الملف</a><br>'
+        +'٢. ثم اضغط «نسختي من الجهاز» في أعلى هذه النافذة واختر الملف الذي نزّلته، مرة واحدة فقط؛ فيُعرض هنا بجودته الأصلية، ويبقى في هذا المتصفح وحده.<br>'
+        +'أو افتحه في <a href="'+TAYAPP+'" target="_blank" rel="noopener">تطبيق مصاحف التيسير</a> نفسه.</div>';
+      $('dmN').textContent=g; return; }
     await libData(); const [item,book]=id.split('/'); title=t;
     $('dmT').textContent=t; $('dmO').href='https://archive.org/details/'+item+(book?'/'+encodeURIComponent(book):'');
     $('dmP').hidden=true; $('dmL').hidden=true; $('dmR').hidden=true; files=filesOf(id); d.classList.add('on');
-    if(!LIB){ online(id); $('dmN').innerHTML=esc(g)+'، كما رُفع على أرشيف الإنترنت، ويحتاج إلى اتصال. لحفظه على الجهاز بجودته الأصلية وقراءته دون اتصال، استعمل <a href="'+APK+'">تطبيق أندرويد</a>؛ لأن أرشيف الإنترنت لا يسمح لصفحات المتصفح بحفظ ملفاته.'; return; }
+    if(!LIB){ online(id); $('dmN').innerHTML=esc(g)+'، بصور أرشيف الإنترنت المصغَّرة. لتقرأه بجودة ملفه الأصلية: اضغط «نسختي من الجهاز» واختر ملف الكتاب من هاتفك مرة واحدة، أو استعمل <a href="'+APK+'">تطبيق أندرويد</a> الذي ينزّل الملف الأصلي نفسه.'; return; }
     if(!files.length){ online(id); $('dmN').textContent=g+'، كما رُفع على أرشيف الإنترنت، ويحتاج إلى اتصال.'; return; }
     const s=stat(files.map(f=>f.key));
     if(files.every(f=>isDone(s,f.key))){ local(0); return; }

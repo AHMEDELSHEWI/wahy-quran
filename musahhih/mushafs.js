@@ -44,7 +44,7 @@
    +'<div class="r"><button class="b" id="mrJgo">انتقل</button><button class="b" id="mrJx">إلغاء</button></div>';
   document.body.appendChild(J);
 
-  let cur=null, item='', book='', pg=1, title='', fallback=null, tok=0, pdf=null, pdfKey='';
+  let cur=null, item='', book='', pg=1, title='', fallback=null, tok=0, pdf=null, pdfKey='', ownB=null;
   const leaf=p=>{ let o=cur.off; if(cur.seg) for(const [a,b] of cur.seg){ if(p>=a) o=b; } return o==null?null:p+o; };
   const pad4=n=>String(n).padStart(4,'0');
   const width=()=>{ const dpr=Math.min(window.devicePixelRatio||1,3); const want=Math.ceil(Math.max(innerWidth,innerHeight*0.72)*dpr/200)*200; return Math.max(800,Math.min(cur.w||2400,want)); };
@@ -62,9 +62,9 @@
   function savedKey(){ const L=window.MusahhihLib; if(!L||!LD) return ''; const all=LD[item]||[]; const f=book?all.find(x=>x[0]===book+'.pdf'):(all.length===1?all[0]:null); if(!f) return '';
     const k='f'+f[1]; try{ const s=JSON.parse(L.status(JSON.stringify([k]))); return s[k]&&s[k].s==='done'?k:''; }catch(e){ return ''; } }
   let PJS=null; async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs'); try{ const code=await (await fetch(PJ+'pdf.worker.min.mjs')).text(); m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}); }catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; } return PJS=m; }
-  async function drawPdf(p,my){ const k=pdfKey; if(!pdf){ const pj=await pdfjs(); pdf=await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; }
+  async function drawPdf(p,my){ const k=pdfKey; if(!pdf){ const pj=await pdfjs(); pdf=ownB&&window.OwnLib?await window.OwnLib.doc(pj,ownB):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; }
     if(leaf(p)==null) throw new Error('missing'); const n=leaf(p)+1; if(n<1||n>pdf.numPages) throw new Error('page'); const pp=await pdf.getPage(n); const v0=pp.getViewport({scale:1});
-    const V=$('mrV'), dpr=Math.min(window.devicePixelRatio||1,2), zoom=V.classList.contains('zoom')?2:1; let sc=Math.min(V.clientWidth*zoom*dpr/v0.width,(V.clientHeight||innerHeight)*zoom*dpr/v0.height); if(zoom>1) sc=V.clientWidth*zoom*dpr/v0.width; sc=Math.min(sc,Math.sqrt(16e6/(v0.width*v0.height)));
+    const V=$('mrV'), dpr=Math.min(window.devicePixelRatio||1,3), zoom=V.classList.contains('zoom')?2:1; let sc=Math.min(V.clientWidth*zoom*dpr/v0.width,(V.clientHeight||innerHeight)*zoom*dpr/v0.height); if(zoom>1) sc=V.clientWidth*zoom*dpr/v0.width; sc=Math.min(sc,Math.sqrt(16e6/(v0.width*v0.height)));
     const vp=pp.getViewport({scale:sc}), c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
     await pp.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; if(my!==tok){ c.width=c.height=0; return; }
     c.style.width=zoom>1?'200%':''; c.style.maxHeight=zoom>1?'none':((V.clientHeight||innerHeight)+'px'); const old=V.querySelector('canvas,img'); if(old) old.remove(); V.insertBefore(c,$('mrS')); $('mrS').textContent=''; }
@@ -110,7 +110,7 @@
   // id: "archive item" or "item/book"; t: title; fb: how to open the whole file (the old viewer); start: page to open at
   async function open(id,t,fb,start){ await data(); await lib(); cur=M[id]; if(!cur) return false; [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
     $('mrT').textContent=t; W.classList.add('on'); $('mrZ').textContent='🔍'; $('mrV').classList.remove('zoom');
-    if(pdf){ try{ pdf.destroy(); }catch(e){} pdf=null; } pdfKey=savedKey();
+    if(pdf){ try{ pdf.destroy(); }catch(e){} pdf=null; } ownB=window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey(); // his own copy (picked once in the book window) is drawn at the file's own resolution
     let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once
     if(!p){ try{ p=+localStorage.getItem('mus.page')||X().page()||0; }catch(e){} } if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||1; }catch(e){ p=1; } }
     show(p||1); return true; }
