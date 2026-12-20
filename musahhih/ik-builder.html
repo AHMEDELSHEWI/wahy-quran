@@ -40,7 +40,8 @@ async function ocr(S,leaf){ for(const b of S.br){ try{ const r=await fetch('http
   const H=new URLSearchParams(location.hash.slice(1)), TAIL=+(H.get('tail')||BK.tail||0), NOQ=H.get('noq')!=null?+H.get('noq'):(BK.noq||0);
   // (a volume's last pages may be its table of contents, which repeats the passages' headings: left out)
   const L=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n-TAIL;lf++){ const a=PL[vi+':'+lf]; if(a) for(const l of a) L.push(l); } });
-  log('lines '+L.length+' tail '+TAIL+' noq '+NOQ);
+  const TH1=+(H.get('th1')||0.45), TH2=+(H.get('th2')||0.28), GAP=+(H.get('gap')||400), W0=+(H.get('w')||0.06);
+  log('lines '+L.length+' tail '+TAIL+' noq '+NOQ+' th1 '+TH1+' th2 '+TH2+' gap '+GAP+' w '+W0);
   // every passage's text first, to know roughly where in the book it should be (by the share of text before it)
   const GS=[]; for(let s=1;s<=114;s++){ let j=[]; try{ j=await fetch(TAF+s+'.json').then(r=>r.json()); }catch(e){ log('taf '+s+' '+e); }
     let prev=null; for(const x of j){ if(x.text===prev) continue; prev=x.text; GS.push({s,f:x.ayah,t:x.text}); } if(s%20===0) log('text '+s); }
@@ -56,8 +57,8 @@ async function ocr(S,leaf){ for(const b of S.br){ try{ const r=await fetch('http
   for(const g of GS){ let t=g.t; if(NOQ){ if(/^\s*القول في تأويل/.test(t)&&t.indexOf('\n\n')>0) t=t.slice(t.indexOf('\n\n')+2); t=t.replace(/﴿[^﴾]*﴾/g,' '); }
     const A=Cutter.norm(t.slice(0,700).replace(/\[\[[\s\S]*?\]\]/g,' ')).split(' ').filter(Boolean).slice(0,24);
     g.TA=[...X.tri(A)].filter(x=>(DF.get(x)||0)>0&&DF.get(x)<=3000);
-    const exp=Math.round(L.length*g.at/tot), W=Math.round(L.length*0.06); const [bi,bs]=best(g.TA,Math.max(0,exp-W),exp+W);
-    g.bi=(bi>=0&&bs>=0.45&&g.TA.length>=8)?bi:-1; g.bs=bs; }
+    const exp=Math.round(L.length*g.at/tot), W=Math.round(L.length*W0); const [bi,bs]=best(g.TA,Math.max(0,exp-W),exp+W);
+    g.bi=(bi>=0&&bs>=TH1&&g.TA.length>=8)?bi:-1; g.bs=bs; }
   // keep only the sure places that stand in the book's order (the longest run that never goes back)
   const A=GS.map((g,k)=>[k,g.bi]).filter(x=>x[1]>=0), P=[], T=[], prv=[];
   for(let n=0;n<A.length;n++){ const v=A[n][1]; let lo=0, hi=T.length; while(lo<hi){ const m=(lo+hi)>>1; if(A[T[m]][1]<=v) lo=m+1; else hi=m; } prv[n]=lo>0?T[lo-1]:-1; T[lo]=n; }
@@ -66,8 +67,8 @@ async function ocr(S,leaf){ for(const b of S.br){ try{ const r=await fetch('http
   // then each passage still missing is looked for only between the sure places around it, less strictly
   let k2=0; for(let k=0;k<GS.length;k++){ const g=GS[k]; if(g.bi>=0) continue;
     let a=k-1; while(a>=0&&GS[a].bi<0) a--; let b=k+1; while(b<GS.length&&GS[b].bi<0) b++;
-    const lo=a>=0?GS[a].bi:0, hi=b<GS.length?GS[b].bi:L.length-1; if(hi-lo>400) continue;
-    const [bi,bs]=best(g.TA,lo,hi); if(bi>=0&&bs>=0.28&&g.TA.length>=6){ g.bi=bi; k2++; } }
+    const lo=a>=0?GS[a].bi:0, hi=b<GS.length?GS[b].bi:L.length-1; if(hi-lo>GAP) continue;
+    const [bi,bs]=best(g.TA,lo,hi); if(bi>=0&&bs>=TH2&&g.TA.length>=6){ g.bi=bi; k2++; } }
   let ok=0; const miss=[], rows={};
   for(const g of GS){ if(g.bi>=0){ ok++; (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(V[L[g.bi].v].vol||L[g.bi].v+1)+'.'+L[g.bi].leaf); } else miss.push(g.s+':'+g.f+'('+Math.round(g.bs*100)+'/'+g.TA.length+')'); }
   log('groups '+GS.length+' dropped out of order '+back+', found in the second pass '+k2);
