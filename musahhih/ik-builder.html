@@ -10,7 +10,7 @@ const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
 const BK={ik:{item:'tkather13_202512',sub:'تفسير ابن كثير - ط أولاد الشيخ',taf:'ar-tafsir-ibn-kathir',nv:15,stem:v=>'tkather'+String(v).padStart(2,'0')},
   bg:{item:'quran-tafsir-baghawi-pdf',sub:'',taf:'ar-tafsir-al-baghawi',nv:8,stem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0')},
   // al-Tabari, Hajr edition ed. al-Turki (archive.org item elshandawily14829): volume files named "... الجزء N .pdf"
-  tb:{item:'elshandawily14829',sub:'',taf:'ar-tafsir-al-tabari',nv:24,files:/الجزء (\d+) \.pdf$/}}[new URLSearchParams(location.search).get('book')||'ik'];
+  tb:{item:'elshandawily14829',sub:'',taf:'ar-tafsir-al-tabari',nv:24,tail:26,noq:1,files:/الجزء (\d+) \.pdf$/}}[new URLSearchParams(location.search).get('book')||'ik'];
 const ITEM=BK.item, SUB=BK.sub, TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/'+BK.taf+'/';
 // the OCR of one page, without keeping it (Cutter.raw keeps every page, too much for a big book)
 async function ocr(S,leaf){ for(const b of S.br){ try{ const r=await fetch('https://'+b+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='
@@ -30,8 +30,10 @@ async function ocr(S,leaf){ for(const b of S.br){ try{ const r=await fetch('http
   await Promise.all([...Array(12)].map(async()=>{ while(q.length){ const [vi,lf]=q.shift(); try{ const d=await ocr(V[vi].S,lf);
       PL[vi+':'+lf]=X.lines({...V[vi].S,tall:1},d,lf,null).map(l=>({w:l.w,leaf:l.leaf,v:vi})); }catch(e){} if(++done%500===0) log('pages '+done+'/'+(done+q.length)); } }));
   // one stream of lines through the whole book
-  const L=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n;lf++){ const a=PL[vi+':'+lf]; if(a) for(const l of a) L.push(l); } });
-  log('lines '+L.length);
+  const H=new URLSearchParams(location.hash.slice(1)), TAIL=+(H.get('tail')||BK.tail||0), NOQ=H.get('noq')!=null?+H.get('noq'):(BK.noq||0);
+  // (a volume's last pages may be its table of contents, which repeats the passages' headings: left out)
+  const L=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n-TAIL;lf++){ const a=PL[vi+':'+lf]; if(a) for(const l of a) L.push(l); } });
+  log('lines '+L.length+' tail '+TAIL+' noq '+NOQ);
   // every passage's text first, to know roughly where in the book it should be (by the share of text before it)
   const GS=[]; for(let s=1;s<=114;s++){ let j=[]; try{ j=await fetch(TAF+s+'.json').then(r=>r.json()); }catch(e){ log('taf '+s+' '+e); }
     let prev=null; for(const x of j){ if(x.text===prev) continue; prev=x.text; GS.push({s,f:x.ayah,t:x.text}); } if(s%20===0) log('text '+s); }
@@ -43,7 +45,9 @@ async function ocr(S,leaf){ for(const b of S.br){ try{ const r=await fetch('http
   // the best line for a passage: the most of its rare letter-triples found in the next 5 lines, between lo and hi
   const best=(TA,lo,hi)=>{ const sc=new Map(); for(const x of TA){ const J=new Set(); for(const i of IX.get(x)||[]){ if(i<lo||i>hi+5) continue; for(let k=0;k<5;k++){ const j=i-k; if(j>=lo) J.add(j); } } for(const j of J) sc.set(j,(sc.get(j)||0)+1); }
     let bi=-1, bs=0; for(const [i,n] of sc){ if(i>hi) continue; const r=n/(TA.length||1); if(r>bs+1e-9||(Math.abs(r-bs)<1e-9&&i<bi)){ bs=r; bi=i; } } return [bi,bs]; };
-  for(const g of GS){ const A=Cutter.norm(g.t.slice(0,700).replace(/\[\[[\s\S]*?\]\]/g,' ')).split(' ').filter(Boolean).slice(0,24);
+  // (al-Tabari: the heading «القول في تأويل قوله تعالى: ﴿…﴾» and the quoted ayat are left out; his own words follow)
+  for(const g of GS){ let t=g.t; if(NOQ){ if(/^\s*القول في تأويل/.test(t)&&t.indexOf('\n\n')>0) t=t.slice(t.indexOf('\n\n')+2); t=t.replace(/﴿[^﴾]*﴾/g,' '); }
+    const A=Cutter.norm(t.slice(0,700).replace(/\[\[[\s\S]*?\]\]/g,' ')).split(' ').filter(Boolean).slice(0,24);
     g.TA=[...X.tri(A)].filter(x=>(DF.get(x)||0)>0&&DF.get(x)<=3000);
     const exp=Math.round(L.length*g.at/tot), W=Math.round(L.length*0.06); const [bi,bs]=best(g.TA,Math.max(0,exp-W),exp+W);
     g.bi=(bi>=0&&bs>=0.45&&g.TA.length>=8)?bi:-1; g.bs=bs; }
