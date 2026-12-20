@@ -1322,7 +1322,7 @@ const MUSHAFS=[
  ['مصاحف التيسير في تطبيق ناشرها (يُفتح التطبيق، ثم تختار المصحف منه)',[
  ['taysirapp:sughra','القراءات العشر الصغرى (من طريقي الشاطبية والدرة)'],
  ['taysirapp:kubra','القراءات العشر الكبرى (من طريق طيبة النشر)'],
- ['taysirapp:nafi','الطرق العشر النافعية'],
+ ['taysirapp:nafi','الطرق العشر النافعية (رواية ورش، وقالون، والمسيبي، وإسماعيل، عن نافع)'],
  ['taysirapp:all','كل مصاحف التيسير في التطبيق']]],
  ['مصحف الشيخ أحمد عيسى المعصراوي',[
  ['sa71mir_gmail_20160331_2034','مصحف التجويد، وبهامشه القراءات العشر المتواترة']]]];
@@ -1563,6 +1563,7 @@ const BOOKS=[
       filesOf(x.dataset.del).forEach(f=>{ try{ LIB.remove(f.key); }catch(err){} }); lbDraw(); markSaved(); } });
   async function openMgr(){ await libData(); L.classList.add('on'); lbDraw(); if(LIB&&!ltm) ltm=setInterval(lbDraw,1500); }
   // developer check (?owntest=1): a small PDF of the program stands in for a file picked from the phone, under a key no book uses
+  if(new URLSearchParams(location.search).get('owntest')==='clear') OwnLib.del('u:owntest').then(()=>alert('حُذف ملف التجربة')).catch(()=>{});
   if(new URLSearchParams(location.search).get('owntest')==='1') fetch('data/viewer-test.pdf').then(r=>r.blob()).then(async b=>{ await OwnLib.put('u:owntest',b); openItem('owntest','ملف تجربة','تجربة'); }).catch(e=>console.warn(e));
   // developer check (?owntest=big&n=140): a big PDF made here in the page (scanned pages 2800×4060, JPEG), stored and opened like a picked
   // file, with the time of each step; a corner of 1-pixel lines shows whether the page is drawn at the file's own resolution
