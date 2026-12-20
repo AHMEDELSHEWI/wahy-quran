@@ -118,7 +118,10 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const C=talk(V,g.f); const c=C.length?best(L,C,lo,hi,from,null,4):{i:-1,sc:0};
     if(S.tall&&c.i>=0&&c.sc>=0.45){ let j=c.i; const frag=l=>l.w.join('').length<6||l.x1-l.x0<320;
       // back over the ayat printed large above the explanation, and over the bits of them the OCR read apart
-      for(let i=c.i-1;i>=from&&L[i].leaf>=L[c.i].leaf-1&&(L[i].tall||frag(L[i]));i--) if(L[i].tall) j=i; return {i:j,k:0,sc:c.sc,how:j<c.i?'tall':'talk'}; }
+      // a line of the ayat is one whose letters are mostly the passage's ayat (the OCR reads the large ayat poorly)
+      let AW=[]; for(let a2=g.f;a2<=g.t;a2++) AW=AW.concat(norm(AY(g.s,a2)||'').split(' ').filter(Boolean)); const TQ=tri(AW);
+      const ay=l=>{ const T=tri(l.w); if(T.size<6) return false; let n=0; for(const x of T) if(TQ.has(x)) n++; return n/T.size>=0.3; };
+      for(let i=c.i-1;i>=from&&L[i].leaf>=L[c.i].leaf-1;i--){ const l=L[i]; if(l.tall||ay(l)) j=i; else if(!frag(l)) break; } return {i:j,k:0,sc:c.sc,how:j<c.i?'tall':'talk'}; }
     if(c.i>=0&&c.sc>=0.35){
       const back=Math.max(from,c.i-25); const a=best(L,A,0,1e9,back,c.i+1);
       if(a.i>=0&&a.sc>=0.3) return {i:a.i,k:0,sc:c.sc,how:'both'};
