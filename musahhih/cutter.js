@@ -288,14 +288,14 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(!L.length) return null;
     const a=start(S,L,V,o.AY,o,off,thr,0);
     if(a.i<0) return {miss:true,sc:a.sc};
-    let end=-1, incl=false, b=null;
+    let end=-1, incl=false, b=null, byLead=false;
     if(o.nx){ b=start(S,L,V2,o.AY,Object.assign({pf:o.nx.s===o.s?o.f:null},o.nx),off,thr,a.i+1);
       if(b.i>a.i){ end=b.i; incl=b.k>0; } else b=null; }
     // where the explanation's own last words stand: the passage ends on that line (the next passage's ayat start under it)
     if(S.lead&&!(b&&b.how==='hq')){ const T=tri(tail(V,o.f)); if(T.size>=8){ let bi=-1, bs=0; const to=b?b.i:L.length;
         for(let i=a.i+1;i<to;i++){ const W=(L[i-1]?L[i-1].w:[]).concat(L[i].w), X=tri(W); let n=0; for(const x of T) if(X.has(x)) n++;
           const sc=n/T.size; if(sc>bs+0.02){ bs=sc; bi=i; } }
-        if(bi>=0&&bs>=0.5){ end=bi; incl=true;
+        if(bi>=0&&bs>=0.5){ end=bi; incl=true; byLead=true;
           // the paragraph's last, short line: its few words are often read badly, so it is taken by its place
           while(end+1<to&&L[end+1].leaf===L[end].leaf&&L[end+1].c===L[end].c&&!L[end+1].tall&&L[end+1].y0-L[end].y1<30
             &&(L[end+1].x1-L[end+1].x0<0.55*(L[end].x1-L[end].x0)||L[end+1].w.join('').length<14)) end++; } } }
@@ -311,7 +311,11 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     { const q=P[P.length-1], e=L[incl?end+1:end]; if(e&&e.leaf===q.leaf&&e.c===q.c&&e.y0>q.y1) q.y1=Math.max(q.y1,e.y0-20); }
     const out=[]; P.forEach((p,k)=>{ out.push([p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]);
       if(S.notes&&(!P[k+1]||P[k+1].leaf!==p.leaf)) for(const n of notesOf(PG[p.leaf],L.slice(a.i,incl?end+1:end).filter(l=>l.leaf===p.leaf))) out.push(n); });
-    return {pieces:out,sc:a.sc,how:a.how,end:b?b.sc:0,eh:b?b.how+'@'+b.i:'lead@'+end,ai:a.i,n:L.length,
+    // (a cut that ends where the explanation's own last words stand gives that passage's own last ayah, so a later ayah that
+    // the index does not hold is reached from here, and does not get this passage in its place)
+    let rt; if(byLead&&V.txt&&V.txt[o.f]!=null){ rt=o.f; while(V.txt[rt+1]!=null&&V.txt[rt+1]===V.txt[o.f]) rt++; if(o.t!=null&&rt>=o.t) rt=undefined; }
+    const nl=L[incl?end+1:end];
+    return {pieces:out,sc:a.sc,how:a.how,end:b?b.sc:0,eh:b?b.how+'@'+b.i:'lead@'+end,ai:a.i,n:L.length,t:rt,next:rt!=null?(nl?nl.leaf:L[end].leaf):undefined,
       at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
 
   window.Cutter={cut,norm,anchor,raw,_:{lines,best,talk,vocab,tri}};
