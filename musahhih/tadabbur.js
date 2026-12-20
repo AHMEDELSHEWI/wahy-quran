@@ -33,6 +33,9 @@ window.Tadabbur = (() => {
         for (const x of e.notes || []) { const txt = clean(x.ar_note); if (!txt) continue; const key = norm(txt).slice(0, 160); if (seen.has(key)) continue; seen.add(key);
           const cat = x.category && x.category.id || 0, au = clean(x.author || ''), bk = x.book && (x.book.name || x.book.title) || '';
           L.push({ id: x.id, t: txt, au: /^بدون مصدر$/.test(au) ? '' : au, bk: clean(bk), c: cat, img: x.images || [], yt: x.youtube || [], web: x.websites || [] }); n++; }
+        // المتقاربة في كلماتها (نفس الوقفة بصياغتين) تُعرض مرة واحدة
+        const sets = L.map(x => new Set(norm(x.t).split(' ').filter(w => w.length > 1)));
+        for (let i = L.length - 1; i > 0; i--) for (let j = 0; j < i; j++) { if (L[j].c !== L[i].c) continue; const A = sets[i], B = sets[j]; let k = 0; for (const w of A) if (B.has(w)) k++; if (A.size && k / Math.min(A.size, B.size) >= 0.8) { L.splice(i, 1); sets.splice(i, 1); n--; break; } }
         // من له اسم أو كتاب أولًا
         L.sort((p, q) => (!!(q.au || q.bk)) - (!!(p.au || p.bk)));
         if (L.length) m.set(e.surah + ':' + e.ayah, L); }
@@ -71,6 +74,7 @@ window.Tadabbur = (() => {
       d.querySelector('.x').onclick = () => d.close(); document.body.appendChild(d); d.addEventListener('click', onClick); }
     return d; }
   function show(d) { try { if (!d.open) d.showModal(); } catch (e) { d.setAttribute('open', ''); } d.querySelector('.bd').scrollTop = 0; }
+  const NUM = n => n === 1 ? 'وقفة واحدة' : n === 2 ? 'وقفتان' : n <= 10 ? AR(n) + ' وقفات' : AR(n) + ' وقفة';
   const name = s => (C() && C().D().names[s - 1]) || '';
   const place = (s, a) => 'سورة ' + name(s) + '، الآية ' + AR(a);
   const FAV = 'mus.tadFav';
@@ -114,13 +118,13 @@ window.Tadabbur = (() => {
     const p = c.page(), A = c.ayahsOfPage(p).filter(a => a.s > 0);
     let h = '<div class="row"><input type="search" id="tdbQ" placeholder="ابحث في الوقفات كلها (مثل: الصبر، الدعاء، الأم)"><button class="sec" type="button" data-t="find">ابحث</button></div><div id="tdbR"></div>'
       + '<h3 style="color:var(--green);margin:12px 0 6px">آيات هذه الصفحة (' + AR(p) + ')</h3>'
-      + A.map(a => { const n = (IDX.get(a.s + ':' + a.a) || []).length; return '<div class="pl" data-k="' + a.s + ':' + a.a + '"><span><b>' + esc(name(a.s)) + ' ' + AR(a.a) + '</b> <span class="small">' + esc(a.u.split(' ').slice(0, 5).join(' ')) + '…</span></span><span class="small">' + (n ? AR(n) + ' وقفة' : 'لا وقفات') + '</span></div>'; }).join('');
+      + A.map(a => { const n = (IDX.get(a.s + ':' + a.a) || []).length; return '<div class="pl" data-k="' + a.s + ':' + a.a + '"><span><b>' + esc(name(a.s)) + ' ' + AR(a.a) + '</b> <span class="small">' + esc(a.u.split(' ').slice(0, 5).join(' ')) + '…</span></span><span class="small">' + (n ? NUM(n) : 'لا وقفات') + '</span></div>'; }).join('');
     const F = favs(); if (F.length) h += '<h3 style="color:var(--green);margin:14px 0 6px">وقفاتك المحفوظة (' + AR(F.length) + ')</h3>' + F.slice().reverse().map(f => '<div class="pl" data-k="' + f.k + '" data-fid="' + f.id + '"><span>' + esc(f.t) + '</span><span class="small">' + esc((C().idx()[f.k] ? name(C().idx()[f.k].s) + ' ' + AR(C().idx()[f.k].a) : f.k)) + '</span></div>').join('');
     b.innerHTML = h + foot(); show(d);
     const q = b.querySelector('#tdbQ'); q.onkeydown = e => { if (e.key === 'Enter') find(q.value); }; }
   function find(q) { const r = document.getElementById('tdbR'); if (!r) return; const nq = norm(q); if (nq.length < 2) { r.innerHTML = ''; return; } const W = nq.split(' ');
     const out = []; for (const [k, L] of IDX) { for (const x of L) { const n = x._n || (x._n = norm(x.t)); if (W.every(w => n.includes(w))) { out.push([k, x]); if (out.length >= 80) break; } } if (out.length >= 80) break; }
-    const I = C().idx(); r.innerHTML = '<div class="small" style="margin:6px 0">' + (out.length ? (out.length >= 80 ? 'أول ٨٠ وقفة فيها: ' : AR(out.length) + ' وقفة فيها: ') + esc(q) : 'لم أجد وقفة فيها: ' + esc(q)) + '</div>'
+    const I = C().idx(); r.innerHTML = '<div class="small" style="margin:6px 0">' + (out.length ? (out.length >= 80 ? 'أول ٨٠ وقفة فيها: ' : NUM(out.length) + ' فيها: ') + esc(q) : 'لم أجد وقفة فيها: ' + esc(q)) + '</div>'
       + out.map(([k, x]) => { const a = I[k]; return '<div class="pl" data-k="' + k + '"><span>' + esc(x.t.length > 140 ? x.t.slice(0, 140) + '…' : x.t) + '</span><span class="small">' + (a ? esc(name(a.s) + ' ' + AR(a.a)) : k) + '</span></div>'; }).join(''); }
   async function shareCard(x, a) { const W = 1080, pad = 80, cv = document.createElement('canvas'), g = cv.getContext('2d');
     const qf = '"KFGQPC Local","Amiri Quran Local",serif', tf = '"Amiri","Noto Naskh Arabic","Segoe UI",serif'; try { await document.fonts.load('40px "Amiri Quran Local"'); } catch (e) {}
