@@ -241,7 +241,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
         if(l.w[0]==='تفسير'&&l.w[1]==='سوره'){ end=i; break; }
         if(isH(l)&&first<0) first=i;
         if(!TN){ if(isH(l)){ end=i; break; } continue; }
-        if(hqScore(L,i,TN)>=0.3){ end=i; break; } }
+        // (the heading is the best such line among the next few: a line just above it may also hold some of its words)
+        if(hqScore(L,i,TN)>=0.3){ let bs=0; end=i; for(let j=i;j<Math.min(L.length,i+12);j++){ const sc=hqScore(L,j,TN); if(sc>bs+0.02){ bs=sc; end=j; } } break; } }
       if(end>=0) break;
       if(first>=0&&L[L.length-1].leaf>L[first].leaf){ end=first; break; }
       if(got>=last||!(await more(6))){ if(first>=0) end=first; break; } }
@@ -249,7 +250,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const P=[];
     for(let i=a.i;i<end;i++){ const l=L[i], q=P[P.length-1];
       if(q&&q.leaf===l.leaf&&q.c===l.c){ q.y0=Math.min(q.y0,l.y0); q.x0=Math.min(q.x0,l.x0); q.x1=Math.max(q.x1,l.x1); q.y1=Math.max(q.y1,l.y1); }
-      else P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); }
+      else{ if(q) q.y1=Math.max(q.y1,q.bot); P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); } }
     if(!P.length) return {miss:true,sc:a.sc};
     const out=[]; P.forEach((p,k)=>{ out.push([p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]);
       if(S.notes&&(!P[k+1]||P[k+1].leaf!==p.leaf)) for(const n of notesOf(PG[p.leaf],L.slice(a.i,end).filter(l=>l.leaf===p.leaf))) out.push(n); });
