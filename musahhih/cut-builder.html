@@ -23,7 +23,7 @@ const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
   const G=[]; idx.forEach((L,si)=>L.forEach(([f,pg],k)=>G.push({s:si+1,f,t:k+1<L.length?L[k+1][0]-1:LEN[si+1],pg})));
   log('groups '+G.length);
   if(P.get('leaf')){ const lf=+P.get('leaf'), X=Cutter._; const V=await X.vocab(B,+(P.get('s')||1),quran);
-    const L=X.lines(B,await Cutter.raw(B,lf),lf,V,true); L.forEach((l,i)=>log(i+' c'+l.c+' '+l.x0+'-'+l.x1+'/'+l.y0+'-'+l.y1+(l.tall?' T':'')+(l.fn?' F':'')+' '+(l.why||'ok')+' '+l.w.slice(0,6).join(' '))); log('DONE'); return; }
+    const L=X.lines(B,await Cutter.raw(B,lf),lf,V,true); L.forEach((l,i)=>log(i+' c'+l.c+' '+l.x0+'-'+l.x1+'/'+l.y0+'-'+l.y1+(l.tall?' T':'')+(l.fn?' F':'')+' '+(l.why||'ok')+' '+(P.get('raw')&&l.why==='foot'?'| '+(l.r||[]).join(' '):l.w.slice(0,6).join(' ')))); log('DONE'); return; }
   // a book in volumes (no idx here): ?dbg=s:f&t=..&pg=leaf&vol=..
   if(P.get('dbg')&&P.get('pg')&&!G.length){ const [ds,df]=P.get('dbg').split(':').map(Number); G.push({s:ds,f:df,t:+P.get('t'),pg:+P.get('pg')}); if(P.get('nf')) G.push({s:ds,f:+P.get('nf'),t:+P.get('nt')||+P.get('nf'),pg:+P.get('npg')}); B.off=0; }
   if(P.get('dbg')){ const [ds,df]=P.get('dbg').split(':').map(Number); const g=G.find(x=>x.s===ds&&x.f===df); const X=Cutter._;
