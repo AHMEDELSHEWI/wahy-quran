@@ -1,88 +1,41 @@
 <!doctype html><meta charset="utf-8"><title>cut builder</title>
-<style>body{font:13px monospace;margin:8px}#o{white-space:pre-wrap}#j{white-space:pre-wrap;word-break:break-all}</style>
-<div id="o"></div><div id="j"></div>
+<style>body{font:13px monospace;margin:8px}#o{white-space:pre-wrap}</style>
+<div id="o"></div>
+<script src="cutter.js?v=1"></script>
 <script>
-// A test tool, not part of the program. For a scanned tafsir book on archive.org it finds, on the book's own pages,
-// where each passage of ayat starts (from the archive's OCR line boxes) and writes the pieces of page that hold it:
-// [surah, first ayah, [[leaf, x0, y0, x1, y1], ...]] in the scan's own pixels. Usage: cut-builder.html?book=saadi
+// A test tool, not part of the program. It runs cutter.js (the code the encyclopedia uses to cut a passage out of
+// a scanned page) on every passage of a book, and reports how many it found and which look wrong.
+// Usage: cut-builder.html?book=saadi&thr=0.5
 const BOOKS={
-  saadi:{server:'ia600107.us.archive.org',dir:'/4/items/krusalafysiar_gmail_20150224',item:'krusalafysiar_gmail_20150224',
+  saadi:{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',
     stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',vocab:'ar-tafsir-as-saadi',head:270}
 };
-const P=new URLSearchParams(location.search), B=BOOKS[P.get('book')||'saadi'];
+const P=new URLSearchParams(location.search), B=BOOKS[P.get('book')||'saadi'], thr=+(P.get('thr')||0.5);
 const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
-const norm=s=>String(s).replace(/[یى]/g,'ي').replace(/ک/g,'ك').replace(/[ہھ]/g,'ه').replace(/[ٱأإآ]/g,'ا').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
-  .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[^\u0621-\u064A ]+/g,' ').replace(/\s+/g,' ').trim();
-let seq=0;
-function jsonp(leaf){ return new Promise((res,rej)=>{ const cb='cb'+(++seq); const sc=document.createElement('script');
-  const t=setTimeout(()=>{ delete window[cb]; sc.remove(); rej(new Error('timeout '+leaf)); },30000);
-  window[cb]=d=>{ clearTimeout(t); delete window[cb]; sc.remove(); res(d); };
-  sc.onerror=()=>{ clearTimeout(t); delete window[cb]; sc.remove(); rej(new Error('err '+leaf)); };
-  sc.src='https://'+B.server+'/BookReader/BookReaderGetTextWrapper.php?path='+encodeURIComponent(B.dir+'/'+B.stem+'_djvu.xml').replace(/%2F/g,'/')+'&page='+leaf+'&callback='+cb;
-  document.head.appendChild(sc); }); }
-const PG={};
-async function page(leaf){ if(PG[leaf]) return PG[leaf]; for(let k=0;k<3;k++){ try{ return PG[leaf]=build(await jsonp(leaf),leaf); }catch(e){ if(k===2){ log('fail '+e.message); return PG[leaf]={lines:[],tok:[]}; } } } }
-let VOC=null;
-// the lines of one page in reading order, each with its words; running head, footnotes and noise left out
-function build(data,leaf){
-  let L=[];
-  for(const p of data||[]){ const bx=p.slice(1).filter(b=>b[2]<1e9&&b[3]>=0); if(!bx.length) continue;
-    const w=norm(p[0]).split(' ').filter(Boolean), W=bx.reduce((s,b)=>s+(b[2]-b[0]),0)||1; let wi=0, acc=0;
-    bx.forEach((b,k)=>{ acc+=b[2]-b[0]; const up=k===bx.length-1?w.length:Math.round(w.length*acc/W);
-      L.push({x0:b[0],y1:b[1],x1:b[2],y0:b[3],w:w.slice(wi,up)}); wi=up; }); }
-  const maxY=Math.max(0,...L.map(l=>l.y1));
-  // columns: union of the x-ranges of the lines in the middle of the page
-  const mid=L.filter(l=>l.y0>maxY*0.25&&l.y1<maxY*0.75&&l.x1-l.x0>120).map(l=>[l.x0,l.x1]).sort((a,b)=>a[0]-b[0]);
-  const cols=[]; for(const [a,b] of mid){ const c=cols[cols.length-1]; if(c&&a<c[1]-20) c[1]=Math.max(c[1],b); else cols.push([a,b]); }
-  const colOf=l=>{ for(let i=0;i<cols.length;i++){ const [a,b]=cols[i]; const ov=Math.min(b,l.x1)-Math.max(a,l.x0); if(ov>=0.8*(l.x1-l.x0)) return i; } return -1; };
-  // footnotes start at the first line low on the page that runs across two columns
-  let foot=Infinity; for(const l of L){ if(l.y0>maxY*0.6&&colOf(l)<0&&l.x1-l.x0>200) foot=Math.min(foot,l.y0); }
-  L=L.filter(l=>{ l.c=colOf(l); if(l.c<0) return false; if(l.y1<B.head) return false; if(l.y0>=foot-8) return false;
-    const n=l.w.length; if(n>=3&&VOC){ const hit=l.w.filter(x=>VOC.has(x)).length; if(hit/n<0.3) return false; } return true; });
-  // reading order: right column first, top to bottom
-  L.sort((a,b)=>b.c-a.c||a.y0-b.y0);
-  L.forEach(l=>l.leaf=leaf);
-  return {lines:L};
-}
-const tri=s=>{ const t=new Set(); for(let i=0;i+3<=s.length;i++) t.add(s.slice(i,i+3)); return t; };
-function dice(A,b){ const B=tri(b); let n=0; for(const x of A) if(B.has(x)) n++; return 2*n/((A.size+B.size)||1); }
 (async()=>{ try{
   log('loading');
   const [hafs,idx]=await Promise.all([fetch('data/hafs.json?v=2').then(r=>r.json()),fetch(B.idx).then(r=>r.json())]);
-  const AY={}; for(const a of hafs.ayat) AY[a.s+':'+a.a]=a.u;
-  VOC=new Set(); for(let s=1;s<=114;s++){ try{ const j=await fetch('https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/'+B.vocab+'/'+s+'.json').then(r=>r.json());
-    const seen=new Set(); for(const x of j){ if(seen.has(x.text)) continue; seen.add(x.text); for(const w of norm(x.text).split(' ')) if(w.length>1) VOC.add(w); } }catch(e){ log('vocab '+s+' '+e); } }
-  for(const a of Object.values(AY)) for(const w of norm(a).split(' ')) VOC.add(w);
-  log('vocab '+VOC.size);
-  const G=[]; idx.forEach((L,si)=>L.forEach(([f,pg])=>G.push({s:si+1,f,pg})));
-  // load all pages, 6 at a time
-  const leaves=[]; for(let p=1;p<=B.last;p++) leaves.push(p+B.off);
-  let done=0; const q=leaves.slice(); await Promise.all([...Array(6)].map(async()=>{ while(q.length){ const lf=q.shift(); await page(lf); if(++done%100===0) log('pages '+done); } }));
-  // one stream of lines through the whole book
-  const S=[]; for(const lf of leaves) for(const l of PG[lf].lines) S.push(l);
-  log('lines '+S.length);
-  const startOf=l=>S.indexOf(l);
-  let from=0, bad=0;
-  for(const g of G){
-    let words=norm(AY[g.s+':'+g.f]||'').split(' ');
-    if(g.f===1&&g.s!==1&&g.s!==9&&words[0]==='بسم') words=words.slice(4);
-    const A=tri(words.slice(0,6).join('')); const lo=g.pg+B.off-1, hi=g.pg+B.off+1;
-    let best=-1, bs=0;
-    for(let i=from;i<S.length;i++){ const l=S[i]; if(l.leaf<lo) continue; if(l.leaf>hi) break;
-      for(let k=0;k<Math.max(1,l.w.length);k++){ const txt=l.w.slice(k).concat(S[i+1]?S[i+1].w:[]).join('').slice(0,40); const sc=dice(A,txt); if(sc>bs){ bs=sc; best=i; } } }
-    if(best<0||bs<0.35){ bad++; g.i=-1; g.sc=bs; continue; }
-    g.i=best; g.sc=bs; from=best+1;
-  }
-  log('groups '+G.length+' not found '+bad);
-  // pieces: from a group's first line to the line before the next group found
-  const out=[]; const ok=G.filter(g=>g.i>=0);
-  ok.forEach((g,k)=>{ const end=k+1<ok.length?ok[k+1].i:Math.min(S.length,g.i+40); const P=[];
-    for(let i=g.i;i<end;i++){ const l=S[i], last=P[P.length-1];
-      if(last&&last.leaf===l.leaf&&last.c===l.c){ last.x0=Math.min(last.x0,l.x0); last.x1=Math.max(last.x1,l.x1); last.y1=Math.max(last.y1,l.y1); }
-      else P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:l.y0,x1:l.x1,y1:l.y1}); }
-    out.push([g.s,g.f,P.map(p=>[p.leaf,p.x0-12,p.y0-12,p.x1+12,p.y1+12]),Math.round(g.sc*100)]); });
-  log('missing: '+G.filter(g=>g.i<0).map(g=>g.s+':'+g.f+'('+Math.round(g.sc*100)+')').join(' '));
-  document.getElementById('j').textContent=JSON.stringify(out);
+  const AYM={}, LEN={}; for(const a of hafs.ayat){ AYM[a.s+':'+a.a]=a.u; LEN[a.s]=Math.max(LEN[a.s]||0,a.a); }
+  const AY=(s,a)=>AYM[s+':'+a]; const quran=new Set(); for(const u of Object.values(AYM)) for(const w of Cutter.norm(u).split(' ')) quran.add(w);
+  const G=[]; idx.forEach((L,si)=>L.forEach(([f,pg],k)=>G.push({s:si+1,f,t:k+1<L.length?L[k+1][0]-1:LEN[si+1],pg})));
+  log('groups '+G.length);
+  const q=[]; for(let p=1;p<=B.last;p++) q.push(p+B.off); let done=0;
+  await Promise.all([...Array(12)].map(async()=>{ while(q.length){ const lf=q.shift(); try{ await Cutter.raw(B,lf); }catch(e){ log('fail '+lf); } if(++done%150===0) log('pages '+done); } }));
+  const H=new Array(11).fill(0), miss=[], noend=[], back=[], long=[]; let ok=0, prev=-1;
+  for(let k=0;k<G.length;k++){ const g=G[k], nx=G[k+1]||null;
+    const r=await Cutter.cut({S:B,AY,quran,s:g.s,f:g.f,t:g.t,pg:g.pg,nx,thr});
+    const sc=r?r.sc:0; H[Math.min(10,Math.floor(sc*10))]++;
+    if(!r||r.miss){ miss.push(g.s+':'+g.f+'('+Math.round(sc*100)+')'); continue; }
+    ok++; if(nx&&!r.end) noend.push(g.s+':'+g.f);
+    const key=r.at[0]*1e6+(9-r.at[1])*1e5+r.at[2]; if(key<prev) back.push(g.s+':'+g.f); prev=key;
+    const span=new Set(r.pieces.map(p=>p[0])).size; if(span>3) long.push(g.s+':'+g.f+'('+span+')');
+    if(k%200===0) log('cut '+k); }
+  log('thr '+thr+' found '+ok+'/'+G.length+'  no end '+noend.length+'  out of order '+back.length+'  over 3 pages '+long.length);
+  log('score tenths '+H.join(' '));
+  log('missing: '+miss.join(' '));
+  log('out of order: '+back.join(' '));
+  log('no end: '+noend.slice(0,80).join(' '));
+  log('long: '+long.join(' '));
   log('DONE');
  }catch(e){ log('ERR '+e.stack); } })();
 </script>
