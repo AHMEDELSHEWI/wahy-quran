@@ -60,7 +60,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
         const ov=Math.min(b,l.x1)-Math.max(a,l.x0); if(ov>bo){ bo=ov; bi=i; } }
       // a line that runs well past its column's edges is not the book's text: the picture of the mushaf page that some books
       // print beside the passage is wider than a column, and its lines are left out
-      if(bi<0||bo<0.75*(l.x1-l.x0)) return -1; const [a,b]=cols[bi]; return (a-l.x0>70||l.x1-b>70)?-1:bi; };
+      if(bi<0||bo<0.75*(l.x1-l.x0)) return -1; const [a,b]=cols[bi]; return (l.x1-b>70||(bi===0&&cols.length>1&&a-l.x0>70))?-1:bi; };
     // footnotes start at the first line low on the page that runs across two columns
     let foot=Infinity; if(cols.length>1) for(const l of L){ if(l.y0>maxY*0.6&&colOf(l)<0&&l.x1-l.x0>200) foot=Math.min(foot,l.y0); }
     L=L.filter(l=>{ l.c=colOf(l); if(l.c<0) return false; if(l.y1<(S.head||0)) return false; if(l.y0>=foot-8) return false;
