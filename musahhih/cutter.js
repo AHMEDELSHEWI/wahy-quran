@@ -265,6 +265,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(q&&q.leaf===l.leaf&&q.c===l.c){ q.y0=Math.min(q.y0,l.y0); q.x0=Math.min(q.x0,l.x0); q.x1=Math.max(q.x1,l.x1); q.y1=Math.max(q.y1,l.y1); }
       else{ if(q) q.y1=Math.max(q.y1,q.bot); P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); } }
     if(!P.length) return {miss:true,sc:a.sc};
+    // (the OCR may read the passage's last line into the box of the next heading: a cut takes the page down to that heading's
+    // top, and when that box is printed large, the whole box, so no line of the passage is ever dropped)
+    { const q=P[P.length-1], e=L[end]; if(e&&e.leaf===q.leaf&&e.c===q.c) q.y1=Math.max(q.y1,e.tall?e.y1:e.y0-20); }
     const out=[]; P.forEach((p,k)=>{ out.push([p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]);
       if(!S.notes||(P[k+1]&&P[k+1].leaf===p.leaf)) return; const C=L.slice(a.i,end).filter(l=>l.leaf===p.leaf), B=(PG[p.leaf]||[]).filter(l=>!l.why);
       // (a page that holds only the passage's heading at its foot, or only a line or two of it, keeps no notes)
@@ -304,6 +307,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(q&&q.leaf===l.leaf&&q.c===l.c){ q.y0=Math.min(q.y0,l.y0); q.x0=Math.min(q.x0,l.x0); q.x1=Math.max(q.x1,l.x1); q.y1=Math.max(q.y1,l.y1); }
       else{ if(q&&!S.ctop){ q.y1=Math.max(q.y1,q.bot); } P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); } }
     if(!P.length) return {miss:true,sc:a.sc};
+    // (a short last line the OCR missed: the cut runs down to the top of the next line read on the page)
+    { const q=P[P.length-1], e=L[incl?end+1:end]; if(e&&e.leaf===q.leaf&&e.c===q.c&&e.y0>q.y1) q.y1=Math.max(q.y1,e.y0-20); }
     const out=[]; P.forEach((p,k)=>{ out.push([p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]);
       if(S.notes&&(!P[k+1]||P[k+1].leaf!==p.leaf)) for(const n of notesOf(PG[p.leaf],L.slice(a.i,incl?end+1:end).filter(l=>l.leaf===p.leaf))) out.push(n); });
     return {pieces:out,sc:a.sc,how:a.how,end:b?b.sc:0,eh:b?b.how+'@'+b.i:'lead@'+end,ai:a.i,n:L.length,
