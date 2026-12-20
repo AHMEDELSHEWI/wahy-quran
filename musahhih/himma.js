@@ -72,7 +72,7 @@ const Himma=(()=>{
   const RW=()=>C.Riw||null;
   function imamOf(k){ const r=RW(); if(!r) return ''; for(const [nm,ks] of r.IM) if(ks.includes(k)) return nm; return ''; }
   function tqName(k){ return DUR.includes(k)?'من طريق الدرة':k==='warsh'?'من طريق الأزرق، من الشاطبية':'من طريق الشاطبية'; }
-  function wajhLine(k,w){ const W=window.RiwX&&RiwX.AWJUH[k]; if(!W||!w) return ''; const out=[]; for(const [id,title,,opts] of W){ const c=opts.find(x=>x[0]===w[id]); if(c) out.push(title.split(' (')[0]+' بـ'+c[1].split(' (')[0]); } return out.join('، '); }
+  function wajhLine(k,w){ const W=window.RiwX&&RiwX.AWJUH[k]; if(!W||!w) return ''; const out=[]; for(const [id,title,,opts] of W){ const c=opts.find(x=>x[0]===w[id]); if(c) out.push(title.split(' (')[0]+' ب'+c[1].split(' (')[0]); } return out.join('، '); }
   function qLine(g){ const r=RW(); if(!g.riw||!r) return ''; const k=g.riw;
     let t='بقراءة '+imamOf(k)+' '+(k==='khalaf_al_ashir'?'من روايتي إسحاق وإدريس':'برواية '+r.SN[k])+' '+tqName(k); const wl=wajhLine(k,g.wajh); return t+(wl?'، '+wl:'، بكل الأوجه'); }
   function pgRange(g){ const [a,b]=range(g.kind,g.from,g.to); if(b<a) return null; return [C.pageOf(C.ayat[a]),C.pageOf(C.ayat[b])]; }
