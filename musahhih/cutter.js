@@ -49,7 +49,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   const AD='٠١٢٣٤٥٦٧٨٩', num=x=>+String(x).replace(/[٠-٩]/g,d=>AD.indexOf(d));
   const marks=r=>{ const m=[], re=/\(\s*([٠-٩0-9]{1,4})\s*\)/g; let x; const t=(r||[]).join(' '); while((x=re.exec(t))) m.push(num(x[1])); return m; };
   const TAKH=/(أخرجه|اخرجه|رواه|إسناد|اسناد|سنده|إسناده|صحيح|ضعيف|حسن|منكر|موقوف|مرسل|البخاري|مسلم|الترمذي|داود|النسائي|ماجه|أحمد|احمد|الحاكم|الطبراني|البيهقي|الطبري|حاتم|حديث)/;
-  const VAR=/(في\s+[«"]?[أابتثحخدذزسشصضفقكمنهو]{1,3}[»"]?(\s*،\s*[«"]?[أابتثحخدذزسشصضفقكمنهو]{1,3}[»"]?)*\s*[:：]|سقط\s+من|زيادة\s+من|المعكوفتين)/;
+  // (a manuscript's sign may carry a number, as al-Tabari's Hajr edition's «ت 1، ت 2»)
+  const VAR=/(في\s+[«"]?[أابتثحخدذزسشصضفقكمنهو]{1,3}(\s*[0-9١-٩])?[»"]?(\s*[،,]\s*[«"]?[أابتثحخدذزسشصضفقكمنهو]{1,3}(\s*[0-9١-٩])?[»"]?)*\s*[:：]|سقط\s+من|ليست?\s+في|زيادة\s+من|المعكوفتين)/;
   function notesOf(page,cut){ if(!page||!page.feet||!page.feet.length) return [];
     const F=page.feet.slice().sort((a,b)=>a.y0-b.y0||b.x1-a.x1), N=[]; let cur=null;
     for(const l of F){ const t=(l.r||[]).join(' '); let m=t.match(/^\s*\(\s*([٠-٩0-9]{1,4})\s*\)/);
