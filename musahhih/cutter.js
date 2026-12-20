@@ -111,7 +111,10 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       const ms=st.slice().sort((a,b)=>a-b)[st.length>>1]||75, R=Y.filter(l=>l.x1-l.x0>1000).map(l=>l.x1).sort((a,b)=>a-b), medR=R[Math.floor(R.length*0.8)]||0;
       let b=-1; for(let i=0;i<Y.length;i++) if(Y[i].x1>medR-15&&Y[i].x1-Y[i].x0>300) b=i;
       for(let k=Math.max(1,b+1);k<Y.length;k++){ if(Y[k].y0<maxY*0.55||Y[k].y0-Y[k-1].y0<Math.max(110,1.5*ms)) continue; const T=Y.slice(k);
-        if(T.some(l=>l.tall)) break; const h=T.reduce((s,l)=>s+l.y1-l.y0,0)/T.length; if(h<0.88*mh){ foot=Math.min(foot,Y[k].y0); } break; } }
+        if(T.some(l=>l.tall)) break; const h=T.reduce((s,l)=>s+l.y1-l.y0,0)/T.length;
+        // a little less sure of the smaller letters: then the gap must be clear white and a line below must read like a note
+        const nt=()=>T.some(l=>/برقم|سقط\s*من|زيادة\s*من|(^|\s)في\s+[خزم](?=\s|$|،|:)/.test((l.r||l.w||[]).join(' ')));
+        if(h<0.88*mh||(h<0.95*mh&&Y[k].y0-Y[k-1].y1>15&&nt())){ foot=Math.min(foot,Y[k].y0); break; } } }
     // the first note can stand close under the text: lines in the notes' smaller letters just above them belong to them
     if(S.fgap&&foot<Infinity){ const Y=L.filter(l=>l.y0<foot-8).sort((a,b)=>b.y0-a.y0);
       for(const l of Y){ if(l.y0<maxY*0.6||l.tall||l.y1-l.y0>=0.82*mh||foot-l.y0>140) break; foot=l.y0; } }
