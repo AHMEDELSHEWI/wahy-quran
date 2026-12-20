@@ -63,7 +63,7 @@ const Himma=(()=>{
     return '<i class="hmStrip" style="background:linear-gradient(to left,'+seg.join(',')+')"></i>'; }
 
   // ---------- goals (أوراد) ----------
-  let G=ld(KG,[]); G.forEach(g=>{ if(!g.id) g.id=Math.random().toString(36).slice(2,9); }); const saveG=()=>sv(KG,G);
+  let G=ld(KG,[]); const saveG=()=>sv(KG,G); if(G.some(g=>!g.id)){ G.forEach(g=>{ if(!g.id) g.id=Math.random().toString(36).slice(2,9); }); saveG(); }
   // ---------- a wird or khatma in a chosen qira'a, riwaya and tariq; each keeps its own last page ----------
   const KC='mus.hmCur'; let CUR=(()=>{ try{ return localStorage.getItem(KC)||''; }catch(e){ return ''; } })();
   const setCur=id=>{ CUR=id||''; try{ if(CUR) localStorage.setItem(KC,CUR); else localStorage.removeItem(KC); }catch(e){} bar(); };
