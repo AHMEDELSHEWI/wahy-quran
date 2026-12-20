@@ -11,7 +11,9 @@ for(const id of ids){ const [item,book]=id.split('/'); const t0=performance.now(
     const pdfs=(j.files||[]).filter(x=>/\.pdf$/i.test(x.name)&&(!book||x.name===book+'.pdf')).map(x=>({n:x.name,s:+x.size,src:x.source})).sort((a,b)=>b.s-a.s);
     log(id+' | '+pdfs.map(x=>x.n+' '+(x.s/1e6).toFixed(0)+'MB '+x.src).join(' ; '));
     const f=pdfs[0]; if(!f) continue;
-    const url='https://archive.org/download/'+item+'/'+encodeURIComponent(f.n).replace(/%2F/g,'/');
+    const enc=encodeURIComponent(f.n).replace(/%2F/g,'/'), urls=['https://'+(j.d1||j.server)+j.dir+'/'+enc,'https://'+(j.d2||j.server)+j.dir+'/'+enc,'https://archive.org/download/'+item+'/'+enc];
+    let url=null; for(const u of urls){ try{ const r=await fetch(u,{headers:{Range:'bytes=0-1023'}}); log('  try '+u.split('/')[2]+' -> '+r.status+' '+(r.headers.get('content-range')||'')); if(r.status===206||r.status===200){ url=u; break; } }catch(e){ log('  try '+u.split('/')[2]+' -> '+e.message); } }
+    if(!url) continue;
     const doc=await pj.getDocument({url,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise;
     const n=Math.min(P,doc.numPages), pg=await doc.getPage(n), v0=pg.getViewport({scale:1}), ol=await pg.getOperatorList(); let iw=0,ih=0;
     for(let i=0;i<ol.fnArray.length;i++){ const fn=ol.fnArray[i]; if(fn===pj.OPS.paintImageXObject||fn===pj.OPS.paintInlineImageXObject){ const a=ol.argsArray[i]; const w=+(a&&(a[1]||(a[0]&&a[0].width)))||0, h=+(a&&(a[2]||(a[0]&&a[0].height)))||0; if(w>iw){ iw=w; ih=h; } } }
