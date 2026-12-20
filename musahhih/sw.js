@@ -1,9 +1,17 @@
 /* مُصحِّح التلاوة — keeps the program on the phone so it opens and corrects without internet. */
+const STATIC = 'static-v1';   // files whose address carries ?v=: a change always changes the address, so they are kept across versions
 const SHELL = 'shell-v194', PAGES = 'pages-v1', MEDIA = 'media-v1';
-const CORE = ['./', 'index.html', 'mawsua.html', 'engine.js?v=31', 'riwaya.js?v=16', 'mqcut.js?v=3', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'adawat.js?v=9', 'dawabit.js?v=2', 'data/dawabit.json?v=2','gharib.js?v=1', 'wordrules.js?v=3', 'tafsir.js?v=4', 'ada.js?v=4', 'durus.js?v=6','himma.js?v=6','scan1405.js?v=47','mushafs.js?v=6','data/mushafs.json?v=1','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=5', 'infer-worker.js',
+const CORE = ['./', 'index.html', 'mawsua.html', 'engine.js?v=31', 'riwaya.js?v=16', 'mqcut.js?v=3', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'adawat.js?v=9', 'dawabit.js?v=2', 'data/dawabit.json?v=2','gharib.js?v=1', 'wordrules.js?v=3', 'tafsir.js?v=4', 'ada.js?v=4', 'durus.js?v=6','himma.js?v=6','scan1405.js?v=47','mushafs.js?v=7','data/mushafs.json?v=1','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=5', 'infer-worker.js',
   'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
 // every file is fetched fresh from the site (never from the browser's own HTTP cache), so a new version never keeps an old file
-self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting())); });
+// a versioned file already on the phone is not downloaded again (the 15 MB engine and the 7 MB mushaf text came down on every update before)
+const isV = u => /[?&]v=/.test(u.search);
+self.addEventListener('install', e => { e.waitUntil(Promise.all([caches.open(SHELL), caches.open(STATIC)]).then(([sh, st]) => Promise.all(CORE.map(async u => {
+  const url = new URL(u, self.registration.scope); if (isV(url) && await st.match(url.href)) return;
+  try { const r = await fetch(new Request(url.href, { cache: 'reload' })); if (r.status === 200) await (isV(url) ? putV(st, url.href, r) : sh.put(url.href, r)); } catch (e) {}
+}))).then(() => self.skipWaiting())); });
+// one copy per file: an older version of the same file is removed when a newer one is kept
+async function putV(c, href, r) { const p = new URL(href).pathname; for (const k of await c.keys()) { const ku = new URL(k.url); if (ku.pathname === p && ku.href !== href) await c.delete(k); } return c.put(href, r); }
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const isPage = u => /\/(musahhih\/pages|assets\/mushaf_pages)\/\d+\.(png|jpg)$/.test(u.pathname);
 async function cacheFirst(req, name) {
@@ -13,8 +21,8 @@ async function cacheFirst(req, name) {
 // the program's files: from the phone at once. Every change of the program changes SHELL above, so a new version brings a new
 // cache filled with the new files; an old file is never shown with a new version. A file missing offline falls back to any saved copy.
 async function shellFirst(req) {
-  const c = await caches.open(SHELL), hit = await c.match(req); if (hit) return hit;
-  try { const r = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }); if (r.status === 200) c.put(req, r.clone()); return r; }
+  const v = isV(new URL(req.url)), c = await caches.open(v ? STATIC : SHELL), hit = await c.match(req.url); if (hit) return hit;
+  try { const r = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }); if (r.status === 200) { const k = r.clone(); v ? putV(c, req.url, k) : c.put(req.url, k); } return r; }
   catch (e) { const old = await caches.match(req, { ignoreSearch: true }); if (old) return old; throw e; }
 }
 // the page itself: the newest copy when the network answers within 3 seconds, otherwise the saved copy (a weak signal never holds the opening)
