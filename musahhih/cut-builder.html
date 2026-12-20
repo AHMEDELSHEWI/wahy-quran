@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>cut builder</title>
 <style>body{font:13px monospace;margin:8px}#o{white-space:pre-wrap}</style>
 <div id="o"></div>
-<script src="cutter.js?v=31"></script>
+<script src="cutter.js?v=32"></script>
 <script>
 // A test tool, not part of the program. It runs cutter.js (the code the encyclopedia uses to cut a passage out of
 // a scanned page) on every passage of a book, and reports how many it found and which look wrong.
@@ -10,7 +10,7 @@ const BOOKS={
   saadi:{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',
     stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',vocab:'ar-tafsir-as-saadi',head:270},
   ik:{item:'tkather13_202512',br:['ia800401'],dir:'/28/items/tkather13_202512/تفسير ابن كثير - ط أولاد الشيخ',stem:'tkather09',off:0,last:9999,vocab:'ar-tafsir-ibn-kathir',lead:1,tall:1,fgap:1,ctop:1,notes:1,span:20,head:215},
-  bg:{item:'quran-tafsir-baghawi-pdf',br:['ia800809','ia600809'],dir:'/6/items/quran-tafsir-baghawi-pdf',stem:'tafsir-baghawi-01',off:0,last:9999,vocab:'ar-tafsir-al-baghawi',lead:1,tall:1,fgap:1,ctop:1,notes:1,span:20,head:+(new URLSearchParams(location.search).get('head')||200)}
+  bg:{item:'quran-tafsir-baghawi-pdf',br:['ia800809','ia600809'],dir:'/6/items/quran-tafsir-baghawi-pdf',stem:'tafsir-baghawi-01',off:0,last:9999,vocab:'ar-tafsir-al-baghawi',onecol:1,lead:1,tall:1,fgap:1,ctop:1,notes:1,span:20,head:+(new URLSearchParams(location.search).get('head')||200)}
 };
 const P=new URLSearchParams(location.search), B=BOOKS[P.get('book')||'saadi']; if(P.get('vol')) B.stem=(P.get('book')==='bg'?'tafsir-baghawi-':'tkather')+P.get('vol').padStart(2,'0'); const _u=0, thr=+(P.get('thr')||0.5);
 const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };

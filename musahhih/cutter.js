@@ -49,7 +49,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   const AD='٠١٢٣٤٥٦٧٨٩', num=x=>+String(x).replace(/[٠-٩]/g,d=>AD.indexOf(d));
   const marks=r=>{ const m=[], re=/\(\s*([٠-٩0-9]{1,4})\s*\)/g; let x; const t=(r||[]).join(' '); while((x=re.exec(t))) m.push(num(x[1])); return m; };
   const TAKH=/(أخرجه|اخرجه|رواه|إسناد|اسناد|سنده|إسناده|صحيح|ضعيف|حسن|منكر|موقوف|مرسل|البخاري|مسلم|الترمذي|داود|النسائي|ماجه|أحمد|احمد|الحاكم|الطبراني|البيهقي|الطبري|حاتم|حديث)/;
-  const VAR=/(في\s+[أابتثحخدذزسشصضفقكمنهو]{1,3}(\s*،\s*[أابتثحخدذزسشصضفقكمنهو]{1,3})*\s*[:：]|سقط\s+من|زيادة\s+من|المعكوفتين)/;
+  const VAR=/(في\s+[«"]?[أابتثحخدذزسشصضفقكمنهو]{1,3}[»"]?(\s*،\s*[«"]?[أابتثحخدذزسشصضفقكمنهو]{1,3}[»"]?)*\s*[:：]|سقط\s+من|زيادة\s+من|المعكوفتين)/;
   function notesOf(page,cut){ if(!page||!page.feet||!page.feet.length) return [];
     const F=page.feet.slice().sort((a,b)=>a.y0-b.y0||b.x1-a.x1), N=[]; let cur=null;
     for(const l of F){ const t=(l.r||[]).join(' '); let m=t.match(/^\s*\(\s*([٠-٩0-9]{1,4})\s*\)/);
@@ -84,6 +84,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       const x0s=L.filter(l=>Math.abs(l.x1-right)<=60&&l.x1-l.x0>200).map(l=>l.x0).sort((a,b)=>a-b);
       cols.push([x0s[x0s.length>>1]??right-600,right]); }
     cols.sort((a,b)=>a[0]-b[0]);
+    // a book printed in one column whose OCR splits the lines in pieces with right edges apart: one column, the whole width
+    if(S.onecol&&cols.length){ const a=Math.min(...cols.map(c=>c[0])), b=Math.max(...cols.map(c=>c[1])); cols.length=0; cols.push([a,b]); }
     const colOf=l=>{ let bi=-1, bo=0; for(let i=0;i<cols.length;i++){ const [a,b]=cols[i]; if(l.x0>=a-40&&l.x1<=b+40) return i;
         const ov=Math.min(b,l.x1)-Math.max(a,l.x0); if(ov>bo){ bo=ov; bi=i; } }
       // a line that runs well past its column's edges is not the book's text: the picture of the mushaf page that some books
