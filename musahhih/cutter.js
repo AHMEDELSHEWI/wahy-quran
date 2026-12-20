@@ -48,19 +48,21 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   // how their chains are judged), only those whose marks stand in the cut; the notes on the manuscripts' readings are left out
   const AD='٠١٢٣٤٥٦٧٨٩', num=x=>+String(x).replace(/[٠-٩]/g,d=>AD.indexOf(d));
   const marks=r=>{ const m=[], re=/\(\s*([٠-٩0-9]{1,4})\s*\)/g; let x; const t=(r||[]).join(' '); while((x=re.exec(t))) m.push(num(x[1])); return m; };
-  const TAKH=/(أخرجه|اخرجه|رواه|إسناد|اسناد|سنده|إسناده|صحيح|ضعيف|حسن|منكر|موقوف|مرسل|البخاري|مسلم|الترمذي|داود|النسائي|ماجه|أحمد|احمد|الحاكم|الطبراني|البيهقي|الطبري|حاتم|حديث)/;
+  const TAKH=/(الأثر|الاثر|عزاه|ذكره|المنثور|تفسير|أخرجه|اخرجه|رواه|إسناد|اسناد|سنده|إسناده|صحيح|ضعيف|حسن|منكر|موقوف|مرسل|البخاري|مسلم|الترمذي|داود|النسائي|ماجه|أحمد|احمد|الحاكم|الطبراني|البيهقي|الطبري|حاتم|حديث)/;
   // (a manuscript's sign may carry a number, as al-Tabari's Hajr edition's «ت 1، ت 2»)
-  const VAR=/(في\s+[«"]?[أابتثحخدذزسشصضفقكمنهو]{1,3}(\s*[0-9١-٩])?[»"]?(\s*[،,]\s*[«"]?[أابتثحخدذزسشصضفقكمنهو]{1,3}(\s*[0-9١-٩])?[»"]?)*\s*[:：]|سقط\s+من|ليست?\s+في|زيادة\s+من|المعكوفتين)/;
+  const VAR=/(ف[يى]\s+[«"]?[أابتثحخدذزسشصضفقكمنهو]{1,3}(\s*[0-9١-٩])?[»"]?(\s*[،,]\s*[«"]?[أابتثحخدذزسشصضفقكمنهو]{1,3}(\s*[0-9١-٩])?[»"]?)*\s*[:：]|سقط\s+من|ليست?\s+ف[يى]|زيادة\s+من|المعكوفتين)/;
   function notesOf(page,cut){ if(!page||!page.feet||!page.feet.length) return [];
     const F=page.feet.slice().sort((a,b)=>a.y0-b.y0||b.x1-a.x1), N=[]; let cur=null;
     for(const l of F){ const t=(l.r||[]).join(' '); let m=t.match(/^\s*\(\s*([٠-٩0-9]{1,4})\s*\)/);
       if(m){ cur={k:'t',n:num(m[1]),L:[l]}; N.push(cur); continue; }
       if(/^\s*\[\s*[٠-٩0-9]{1,4}\s*\]/.test(t)){ cur={k:'v',L:[l]}; N.push(cur); continue; }
-      if(cur&&l.y0-cur.L[cur.L.length-1].y1<40&&!(VAR.test(t)&&cur.k==='t'&&!TAKH.test(t))){ cur.L.push(l); continue; }
+      if(cur&&l.y0-cur.L[cur.L.length-1].y1<40&&!(VAR.test(t.replace(/ى/g,'ي'))&&cur.k==='t'&&!TAKH.test(t))){ cur.L.push(l); continue; }
       cur={k:null,L:[l]}; N.push(cur); }
+    // a numbered note that only gives the manuscripts' readings is left out too (one that also reports the hadith stays)
+    for(const n of N) if(n.k==='t'&&n.n!=null){ const t=n.L.map(l=>(l.r||[]).join(' ')).join(' ').replace(/ى/g,'ي'); if(VAR.test(t)&&!TAKH.test(t)) n.k='v'; }
     const body=page.filter(l=>!l.why), Mp=new Set(), Mi=new Set(); for(const l of body) for(const x of marks(l.r)) Mp.add(x); for(const l of cut) for(const x of marks(l.r)) Mi.add(x);
     const cover=body.length?cut.length/body.length:0, out=[];
-    for(const n of N){ const t=n.L.map(l=>(l.r||[]).join(' ')).join(' '); if(!n.k) n.k=TAKH.test(t)&&!(VAR.test(t)&&t.length<60)?'t':'v'; if(n.k!=='t') continue;
+    for(const n of N){ const t=n.L.map(l=>(l.r||[]).join(' ')).join(' ').replace(/ى/g,'ي'); if(!n.k) n.k=TAKH.test(t)&&!(VAR.test(t)&&t.length<60)?'t':'v'; if(n.k!=='t') continue;
       const keep=n.n!=null&&Mp.has(n.n)?Mi.has(n.n):cover>=0.5; if(!keep) continue;
       const r=[Math.min(...n.L.map(l=>l.x0)),Math.min(...n.L.map(l=>l.y0)),Math.max(...n.L.map(l=>l.x1)),Math.max(...n.L.map(l=>l.y1))], q=out[out.length-1];
       if(q&&r[1]-q[4]<40){ q[1]=Math.min(q[1],r[0]-14); q[3]=Math.max(q[3],r[2]+14); q[4]=r[3]+14; }
@@ -127,6 +129,14 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       for(let k=1;k<Y.length;k++){ const d=Y[k].y0-Y[k-1].y0; if(Y[k].y0<maxY*0.6||Y[k].y0>=foot||d<Math.max(110,1.5*ms)) continue; const T=Y.slice(k);
         if(T.length>14||T.some(l=>l.tall)) continue; const h=T.reduce((s,l)=>s+l.y1-l.y0,0)/T.length;
         if(h<0.72*mh||(h<0.82*mh&&d>=Math.max(150,1.8*ms))){ foot=Y[k].y0; break; } } }
+    // or: below a wide gap low on the page, lines set closer together than the text's (the notes' smaller type)
+    if(S.fpitch&&foot===Infinity){ const Y=[]; for(const l of L.slice().sort((a,b)=>a.y0-b.y0)){ const q=Y[Y.length-1];
+        if(q&&l.y0<q.y1-0.5*(q.y1-q.y0)){ q.y1=Math.max(q.y1,l.y1); q.tall=q.tall||l.tall; continue; } Y.push({y0:l.y0,y1:l.y1,tall:l.tall}); }
+      const st=[]; for(let i=1;i<Y.length;i++) if(Y[i].y0<maxY*0.6) st.push(Y[i].y0-Y[i-1].y0);
+      const P=st.sort((a,b)=>a-b)[st.length>>1]||110, med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1];
+      for(let k=1;k<Y.length;k++){ const d=Y[k].y0-Y[k-1].y0; if(Y[k].y0<maxY*0.5||d<1.3*P) continue; const T=Y.slice(k); if(T.some(l=>l.tall)) continue;
+        const ts=[]; for(let i=1;i<T.length;i++) ts.push(T[i].y0-T[i-1].y0);
+        if((ts.length>=2&&med(ts)<0.82*P)||(ts.length<2&&d>=1.6*P&&T[0].y1-T[0].y0<0.9*mh)){ foot=Y[k].y0; break; } } }
     // the first note can stand close under the text: lines in the notes' smaller letters just above them belong to them
     if(S.fgap&&foot<Infinity){ const Y=L.filter(l=>l.y0<foot-8).sort((a,b)=>b.y0-a.y0);
       for(const l of Y){ if(l.y0<maxY*0.6||l.tall||l.y1-l.y0>=0.82*mh||foot-l.y0>140) break; foot=l.y0; } }
@@ -160,6 +170,12 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   // by the first words of the book's explanation just under them and then back over the lines the ayat take
   function start(S,L,V,AY,g,off,thr,from){
     const lo=g.pg+off-1, hi=g.pg+off+1, A=anchor(AY,g.s,g.f,g.t);
+    if(S.hq){ const TA=tri(A); let bi=-1, bs=0;
+      for(let i=from;i<L.length;i++){ const l=L[i]; if(l.leaf<lo) continue; if(l.leaf>hi) break; const W=new Set(l.w);
+        if(!(W.has('القول')&&(W.has('تاويل')||l.tall))) continue;
+        let X=l.w.slice(); for(let j=1;j<=3&&L[i+j];j++) X=X.concat(L[i+j].w); const T=tri(X); let n=0; for(const x of TA) if(T.has(x)) n++;
+        const sc=n/(TA.size||1); if(sc>bs+1e-9){ bs=sc; bi=i; } }
+      if(bi>=0&&bs>=0.3) return {i:bi,k:0,sc:bs,how:'hq'}; }
     const C=talk(V,g.f); const c=C.length?best(L,C,lo,hi,from,null,4):{i:-1,sc:0};
     if(S.tall&&c.i>=0&&c.sc>=0.45){ let j=c.i; const frag=l=>l.w.join('').length<6||l.x1-l.x0<320;
       // back over the ayat printed large above the explanation, and over the bits of them the OCR read apart
@@ -207,7 +223,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(o.nx){ b=start(S,L,V2,o.AY,Object.assign({pf:o.nx.s===o.s?o.f:null},o.nx),off,thr,a.i+1);
       if(b.i>a.i){ end=b.i; incl=b.k>0; } else b=null; }
     // where the explanation's own last words stand: the passage ends on that line (the next passage's ayat start under it)
-    if(S.lead){ const T=tri(tail(V,o.f)); if(T.size>=8){ let bi=-1, bs=0; const to=b?b.i:L.length;
+    if(S.lead&&!(b&&b.how==='hq')){ const T=tri(tail(V,o.f)); if(T.size>=8){ let bi=-1, bs=0; const to=b?b.i:L.length;
         for(let i=a.i+1;i<to;i++){ const W=(L[i-1]?L[i-1].w:[]).concat(L[i].w), X=tri(W); let n=0; for(const x of T) if(X.has(x)) n++;
           const sc=n/T.size; if(sc>bs+0.02){ bs=sc; bi=i; } }
         if(bi>=0&&bs>=0.5){ end=bi; incl=true;
