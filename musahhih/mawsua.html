@@ -196,7 +196,7 @@ function scanURL(S,page,w){ const leaf=page+S.off; return 'https://iiif.archive.
 const scanAt={};   // the page shown now for each book, moved with the book's own page buttons
 function scanHTML(slug,page){ const S=SCANS[slug]; scanAt[slug]=page;
   return '<div class="scan" data-scan="'+slug+'"><img alt="'+esc(S.name)+'، صفحة '+AR(page)+'" src="'+scanURL(S,page)+'" data-zoom="'+slug+'" loading="lazy">'
-    +'<div class="snav"><button class="ib" data-sp="1" data-sk="'+slug+'"'+(page>=S.last?' disabled':'')+'>الصفحة التالية ←</button><span class="small">صفحة '+AR(page)+'</span><button class="ib" data-sp="-1" data-sk="'+slug+'"'+(page<=1?' disabled':'')+'>→ الصفحة السابقة</button></div>'
+    +'<div class="snav"><button class="ib" data-sp="-1" data-sk="'+slug+'"'+(page<=1?' disabled':'')+'>→ الصفحة السابقة</button><span class="small">صفحة '+AR(page)+'</span><button class="ib" data-sp="1" data-sk="'+slug+'"'+(page>=S.last?' disabled':'')+'>الصفحة التالية ←</button></div>'
     +'<div class="src">'+esc(S.name)+'، '+esc(S.ed)+'. الصفحة مصوّرة من الكتاب المطبوع نفسه (أرشيف الإنترنت)، واضغط عليها لتكبيرها.</div></div>'; }
 function scanFail(img){ const box=img.closest('.scan'); if(!box||box.dataset.failed) return; box.dataset.failed='1';
   img.insertAdjacentHTML('afterend','<div class="small">لم تُفتح صورة الصفحة الآن، وتحتاج إلى الإنترنت أول مرة. حاول بعد قليل.</div>'); }
