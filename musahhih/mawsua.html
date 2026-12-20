@@ -188,11 +188,11 @@ let seq=0;
 // Each of these editions prints the mushaf page with its tafsir beside it, page for page (604 pages), so the ayah's
 // mushaf page is the book's page. Pictures come at the scan's full size and stay on the device once seen.
 const SCANS={
-  'ar-tafsir-muyassar':{item:'ozkorallh_20181029_2134',stem:'ar_tafseer_meesr_b',off:-1,last:604,name:'التفسير الميسر',ed:'نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة'},
-  'ar-tafsir-al-mukhtasar':{item:'tafseer_201605',stem:'tafseer',off:-1,last:604,name:'المختصر في التفسير',ed:'مركز تفسير للدراسات القرآنية، الطبعة الثانية، بهامش مصحف المدينة'},
+  'ar-tafsir-muyassar':{item:'ozkorallh_20181029_2134',br:['ia803101','ia903101'],dir:'/18/items/ozkorallh_20181029_2134',stem:'ar_tafseer_meesr_b',off:-1,last:604,name:'التفسير الميسر',ed:'نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة'},
+  'ar-tafsir-al-mukhtasar':{item:'tafseer_201605',br:['ia800807','ia600807'],dir:'/7/items/tafseer_201605',stem:'tafseer',off:-1,last:604,name:'المختصر في التفسير',ed:'مركز تفسير للدراسات القرآنية، الطبعة الثانية، بهامش مصحف المدينة'},
   // a book with its own pages: data/saadi-pages.json gives, per surah, [first ayah of each passage, printed page]
   // (built from al-Shamela's table of contents of the same edition, book 42)
-  'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
+  'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
 };
 const scanIdx={};
 async function scanPage(slug,a){ const S=SCANS[slug]; if(!S.idx) return pageOf(cur);
@@ -202,12 +202,18 @@ async function scanPage(slug,a){ const S=SCANS[slug]; if(!S.idx) return pageOf(c
   return p; }
 const pad4=n=>String(n).padStart(4,'0');
 function scanURL(S,page,w){ const leaf=page+S.off; return 'https://iiif.archive.org/image/iiif/2/'+encodeURIComponent(S.item+'/'+S.stem+'_jp2.zip/'+S.stem+'_jp2/'+S.stem+'_'+pad4(leaf)+'.jp2')+'/full/'+(w||'max')+'/0/default.jpg'; }
+// the same page at the same full size from the archive's own book reader, used when its image service does not answer
+function scanURL2(S,page,i){ const leaf=page+S.off, f=S.stem+'_jp2/'+S.stem+'_'+pad4(leaf)+'.jp2';
+  return 'https://'+S.br[i]+'.us.archive.org/BookReader/BookReaderImages.php?zip='+encodeURIComponent(S.dir+'/'+S.stem+'_jp2.zip').replace(/%2F/g,'/')+'&file='+encodeURIComponent(f).replace(/%2F/g,'/')+'&id='+S.item+'&scale=1&rotate=0'; }
 const scanAt={};   // the page shown now for each book, moved with the book's own page buttons
 function scanHTML(slug,page){ const S=SCANS[slug]; scanAt[slug]=page;
-  return '<div class="scan" data-scan="'+slug+'"><img alt="'+esc(S.name)+'، صفحة '+AR(page)+'" src="'+scanURL(S,page)+'" data-zoom="'+slug+'" loading="lazy">'
+  return '<div class="scan" data-scan="'+slug+'"><img alt="'+esc(S.name)+'، صفحة '+AR(page)+'" src="'+scanURL(S,page)+'" data-zoom="'+slug+'" data-pg="'+page+'" crossorigin="anonymous" loading="lazy">'
     +'<div class="snav"><button class="ib" data-sp="-1" data-sk="'+slug+'"'+(page<=1?' disabled':'')+'>→ الصفحة السابقة</button><span class="small">صفحة '+AR(page)+'</span><button class="ib" data-sp="1" data-sk="'+slug+'"'+(page>=S.last?' disabled':'')+'>الصفحة التالية ←</button></div>'
     +'<div class="src">'+esc(S.name)+'، '+esc(S.ed)+'. الصفحة مصوّرة من الكتاب المطبوع نفسه (أرشيف الإنترنت)، واضغط عليها لتكبيرها.</div></div>'; }
-function scanFail(img){ const box=img.closest('.scan'); if(!box||box.dataset.failed) return; box.dataset.failed='1';
+function scanFail(img){ const box=img.closest('.scan'); if(!box||box.dataset.failed) return;
+  const S=SCANS[box.dataset.scan], i=+(img.dataset.alt||0);
+  if(S&&S.br&&i<S.br.length){ img.dataset.alt=i+1; img.removeAttribute('crossorigin'); img.src=scanURL2(S,+img.dataset.pg,i); return; }
+  box.dataset.failed='1';
   img.insertAdjacentHTML('afterend','<div class="small">لم تُفتح صورة الصفحة الآن، وتحتاج إلى الإنترنت أول مرة. حاول بعد قليل.</div>'); }
 
 async function sumFill(){ const el=$('sumT'); el.className=''; el.innerHTML=scanHTML('ar-tafsir-muyassar',pageOf(cur)); }
