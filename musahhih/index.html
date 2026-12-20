@@ -1217,7 +1217,7 @@ const TURN={g:null,w:null,t:null,ft:null};
 function turnEnd(){ clearTimeout(TURN.t); clearTimeout(TURN.ft); TURN.t=TURN.ft=null; if(TURN.g){ TURN.g.remove(); TURN.g=null; } TURN.w=null;
   const mp=$('mp'); if(mp){ mp.style.transition=''; mp.style.transform=''; } const P=$('page'); if(P){ P.style.minHeight=''; P.classList.remove('turning'); } }
 function turnGo(){ const T=TURN.w; if(!T) return; TURN.w=null; clearTimeout(TURN.ft); const nw=$('mp'), old=T.old; if(!nw||!T.g.isConnected){ turnEnd(); return; }
-  const W=T.W, left=Math.max(.25,1-Math.abs(T.dx0)/W), dur=Math.round(150+240*left), ease='transform '+dur+'ms cubic-bezier(.2,.75,.25,1)';
+  const W=T.W, left=Math.max(.25,1-Math.abs(T.dx0)/W), dur=Math.round((150+240*left)*(+new URLSearchParams(location.search).get('turnslow')||1)), ease='transform '+dur+'ms cubic-bezier(.2,.75,.25,1)';
   nw.style.transition='none'; nw.style.transform='translateX('+(T.dx0-T.dir*W)+'px)'; nw.getBoundingClientRect();
   nw.style.transition=ease; old.style.transition=ease; nw.style.transform='translateX(0)'; old.style.transform='translateX('+(T.dir*W)+'px)';
   TURN.t=setTimeout(turnEnd,dur+40); }
