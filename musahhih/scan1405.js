@@ -299,6 +299,9 @@ function make(CFG){
     // a page whose border could not be read (faint print, a stain) still needs its fifteen lines, or nothing on it can be
     // hidden or marked: it takes the frame of the last page read on this device, else the usual frame of this print
     if(window.FORCEFB) R=null; // developer check (hide-probe ?fbtest=1): how well a page whose border is not read is placed
+    // a border read far from where this print always has it (a hizb ornament or a faint rule taken for the edge, page 231: the
+    // lines came out one line off, so the numbers and the covers fell on the wrong lines) is not trusted: the usual frame is fitted instead
+    if(R&&CFG.fb&&!window.FORCEFB&&(pg||0)>2){ const u=CFG.fb[par]; if(Math.abs(R.y0/P.H-u[1])>0.02||Math.abs(R.y1/P.H-u[3])>0.02||Math.abs(R.x0/P.W-u[0])>0.03||Math.abs(R.x1/P.W-u[2])>0.03){ if(window.TDBG) window.TDBG.push('frame off '+[R.x0/P.W,R.y0/P.H,R.x1/P.W,R.y1/P.H].map(v=>v.toFixed(3)).join(',')); R=null; } }
     const fr=R?null:(LASTF[par]||(CFG.fb&&CFG.fb[par])); if(R&&!window.FORCEFB){ const o=R.out||[R.x0,R.y0,R.x1,R.y1]; LASTF[par]=[R.x0/P.W,R.y0/P.H,R.x1/P.W,R.y1/P.H,o[0]/P.W,o[1]/P.H,o[2]/P.W,o[3]/P.H]; }
     else if(fr){ FB=true; R={x0:fr[0]*P.W,y0:fr[1]*P.H,x1:fr[2]*P.W,y1:fr[3]*P.H,out:[fr[4]*P.W,fr[5]*P.H,fr[6]*P.W,fr[7]*P.H]}; if(lines.length===15) R=fitText(P,R,15,lines); }
     if(!R) return null;
