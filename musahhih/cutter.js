@@ -37,7 +37,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   function talk(V,f){ const t=V&&V.txt&&V.txt[f]; if(!t) return [];
     const re=/\{\s*(\d+)(?:\s*[ـ-]\s*(\d+))?\s*\}/g; let m, at=-1;
     while((m=re.exec(t))){ const a=+m[1], b=m[2]?+m[2]:a; if(a<=f&&f<=b){ at=re.lastIndex; break; } if(a>f) break; }
-    if(at<0) return [];
+    if(at<0){ if(!V.lead) return []; return upto(norm(t.slice(0,900).replace(/\[\[[\s\S]*?\]\]/g,' ')).split(' ').filter(Boolean),60); }
     return upto(norm(t.slice(at,at+600).replace(/\{[^}]*\}/g,' ')).split(' ').filter(Boolean),60); }
 
   // the lines of one page in reading order (right column first, top to bottom), each with its words
@@ -45,9 +45,10 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     let L=[];
     for(const p of data||[]){ const bx=p.slice(1).filter(b=>b[2]<1e9&&b[3]>=0); if(!bx.length) continue;
       const w=norm(p[0]).split(' ').filter(Boolean), W=bx.reduce((s,b)=>s+(b[2]-b[0]),0)||1; let wi=0, acc=0;
+      const fn=/^\s*[\[(]\s*[٠-٩0-9]{1,3}\s*[\])]\s*[-–ـ]/.test(p[0]);
       // a paragraph's words are shared among its lines by the lines' widths
       bx.forEach((b,k)=>{ acc+=b[2]-b[0]; const up=k===bx.length-1?w.length:Math.round(w.length*acc/W);
-        L.push({x0:b[0],y1:b[1],x1:b[2],y0:b[3],w:w.slice(wi,up)}); wi=up; }); }
+        L.push({x0:b[0],y1:b[1],x1:b[2],y0:b[3],w:w.slice(wi,up),fn}); wi=up; }); }
     const maxY=Math.max(0,...L.map(l=>l.y1));
     // columns: the text of a column is justified to its right edge, so the right edges of the long lines gather in a few places
     const xs=L.filter(l=>l.x1-l.x0>200).map(l=>l.x1).sort((a,b)=>a-b), cl=[];
@@ -67,11 +68,13 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     for(const l of L){ let bi=-1, bo=0; for(let i=0;i<cols.length;i++){ const [a,b]=cols[i]; const ov=Math.min(b,l.x1)-Math.max(a,l.x0); if(ov>bo){ bo=ov; bi=i; } }
       if(bi<0||bo<0.6*(l.x1-l.x0)) continue; const [a,b]=cols[bi];
       if(l.x1-b>50||a-l.x0>50){ const p=pic[bi]||(pic[bi]={n:0,y0:1e9,y1:0}); p.n++; p.y0=Math.min(p.y0,l.y0); p.y1=Math.max(p.y1,l.y1); } }
-    const inPic=l=>{ const p=pic[l.c]; if(!p||p.n<4||p.y1-p.y0<400) return false; const m=(l.y0+l.y1)/2; return m>=p.y0-40&&m<=p.y1+40; };
+    const inPic=l=>{ const p=pic[l.c]; if(cols.length<2||!p||p.n<4||p.y1-p.y0<400) return false; const m=(l.y0+l.y1)/2; return m>=p.y0-40&&m<=p.y1+40; };
     // footnotes start at the first line low on the page that runs across two columns
-    let foot=Infinity; if(cols.length>1) for(const l of L){ if(l.y0>maxY*0.6&&colOf(l)<0&&l.x1-l.x0>200) foot=Math.min(foot,l.y0); }
+    let foot=Infinity; for(const l of L) if(l.fn&&l.y0>maxY*0.45) foot=Math.min(foot,l.y0);
+    const hs=L.map(l=>l.y1-l.y0).sort((a,b)=>a-b), mh=hs[hs.length>>1]||60; for(const l of L) l.tall=l.y1-l.y0>1.6*mh;
+    if(cols.length>1) for(const l of L){ if(l.y0>maxY*0.6&&colOf(l)<0&&l.x1-l.x0>200) foot=Math.min(foot,l.y0); }
     const why=l=>{ l.c=colOf(l); if(l.c<0) return 'col'; if(inPic(l)) return 'pic'; if(l.y1<(S.head||0)) return 'head'; if(l.y0>=foot-8) return 'foot';
-      const n=l.w.length; if(n>=3&&V&&!V.weak){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3) return 'noise'; } return ''; };
+      const n=l.w.length; if(n>=3&&V&&!V.weak&&!(S.tall&&l.tall)){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3) return 'noise'; } return ''; };
     if(keep){ L.forEach(l=>l.why=why(l)); } else L=L.filter(l=>!why(l));
     // where the text of each column starts and ends, so a passage running on into a column keeps any line the OCR missed
     for(const l of L){ const p=pic[l.c]; l.top=Math.max(S.head||0,(p&&p.n>=4&&p.y1-p.y0>=400&&p.y0<maxY*0.3)?p.y1+45:0); l.bot=(foot<Infinity?foot-10:maxY); }
@@ -99,6 +102,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   function start(L,V,AY,g,off,thr,from){
     const lo=g.pg+off-1, hi=g.pg+off+1, A=anchor(AY,g.s,g.f,g.t);
     const C=talk(V,g.f); const c=C.length?best(L,C,lo,hi,from,null,4):{i:-1,sc:0};
+    if(S.tall&&c.i>=0&&c.sc>=0.45){ let j=c.i; while(j-1>=from&&L[j-1].tall&&L[j-1].leaf>=L[c.i].leaf-1) j--; return {i:j,k:0,sc:c.sc,how:j<c.i?'tall':'talk'}; }
     if(c.i>=0&&c.sc>=0.35){
       const back=Math.max(from,c.i-25); const a=best(L,A,0,1e9,back,c.i+1);
       if(a.i>=0&&a.sc>=0.3) return {i:a.i,k:0,sc:c.sc,how:'both'};
@@ -114,9 +118,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
 
   // o: {S, AY(s,a)→text, quran: Set of the Quran's words, s, f, t, pg, nx:{s,f,t,pg}|null, thr}
   async function cut(o){ const S=o.S, thr=o.thr||0.5, off=S.off;
-    const lo=o.pg+off-1, top=Math.min(S.last+off,(o.nx?Math.max(o.nx.pg,o.pg):o.pg)+off+1), hi=Math.min(top,lo+8);
+    const lo=o.pg+off-1, top=Math.min(S.last+off,(o.nx?Math.max(o.nx.pg,o.pg):o.pg)+off+1), hi=Math.min(top,lo+(S.span||8));
     const leaves=[]; for(let lf=Math.max(0,lo);lf<=hi;lf++) leaves.push(lf);
-    const V=await vocab(S,o.s,o.quran); const V2=o.nx&&o.nx.s!==o.s?await vocab(S,o.nx.s,o.quran):V;
+    const V=await vocab(S,o.s,o.quran); V.lead=!!S.lead; const V2=o.nx&&o.nx.s!==o.s?await vocab(S,o.nx.s,o.quran):V; V2.lead=!!S.lead;
     const R=await Promise.allSettled(leaves.map(lf=>raw(S,lf)));
     const L=[]; R.forEach((r,k)=>{ if(r.status==='fulfilled') for(const l of lines(S,r.value,leaves[k],leaves[k]>=(o.nx?o.nx.pg+off-1:1e9)&&V2!==V?V2:V)) L.push(l); });
     if(!L.length) return null;
