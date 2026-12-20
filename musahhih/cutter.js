@@ -288,6 +288,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(!L.length) return null;
     const a=start(S,L,V,o.AY,o,off,thr,0);
     if(a.i<0) return {miss:true,sc:a.sc};
+    // (the OCR can read one printed line as two boxes that overlap: the cut starts at the upper one, so its first line is whole)
+    while(a.i>0){ const p=L[a.i-1], l=L[a.i]; if(p.leaf===l.leaf&&p.c===l.c&&!p.tall&&p.y0<l.y0&&p.y1>l.y0+15) a.i--; else break; }
     let end=-1, incl=false, b=null, byLead=false;
     if(o.nx){ b=start(S,L,V2,o.AY,Object.assign({pf:o.nx.s===o.s?o.f:null},o.nx),off,thr,a.i+1);
       if(b.i>a.i){ end=b.i; incl=b.k>0; } else b=null; }
