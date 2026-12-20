@@ -47,13 +47,15 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   // the notes at the foot of a page that a cut keeps: the editor's notes on the hadith and athar (where they are reported and
   // how their chains are judged), only those whose marks stand in the cut; the notes on the manuscripts' readings are left out
   const AD='٠١٢٣٤٥٦٧٨٩', num=x=>+String(x).replace(/[٠-٩]/g,d=>AD.indexOf(d));
-  const marks=r=>{ const m=[], re=/[()]\s*([٠-٩0-9]{1,4})\s*[()]/g; let x; const t=(r||[]).join(' '); while((x=re.exec(t))) m.push(num(x[1])); return m; };
+  // the OCR's own letters for the notes: Persian yeh and kaf, and Persian digits, read as the Arabic ones
+  const rn=t=>String(t).replace(/[یى]/g,'ي').replace(/ک/g,'ك').replace(/[۰-۹]/g,d=>AD[d.charCodeAt(0)-0x6F0]);
+  const marks=r=>{ const m=[], re=/[()]\s*([٠-٩0-9]{1,4})\s*[()]/g; let x; const t=rn((r||[]).join(' ')); while((x=re.exec(t))) m.push(num(x[1])); return m; };
   const TAKH=/(الأثر|الاثر|عزاه|ذكره|المنثور|تفسير|أخرجه|اخرجه|رواه|إسناد|اسناد|سنده|إسناده|صحيح|ضعيف|حسن|منكر|موقوف|مرسل|البخاري|مسلم|الترمذي|داود|النسائي|ماجه|أحمد|احمد|الحاكم|الطبراني|البيهقي|الطبري|حاتم|حديث)/;
   // (a manuscript's sign may carry a number, as al-Tabari's Hajr edition's «ت 1، ت 2»)
   const VAR=/(ف[يى]\s+[«"]?[أابتثحخدذزسشصضفقكمنهو]{1,3}(\s*[0-9١-٩])?[»"]?(\s*[،,]\s*[«"]?[أابتثحخدذزسشصضفقكمنهو]{1,3}(\s*[0-9١-٩])?[»"]?)*\s*[:：]|سقط\s+من|ليست?\s+ف[يى]|زيادة\s+من|المعكوفتين)/;
   function notesOf(page,cut){ if(!page||!page.feet||!page.feet.length) return [];
     const F=page.feet.slice().sort((a,b)=>a.y0-b.y0||b.x1-a.x1), N=[]; let cur=null;
-    for(const l of F){ const t=(l.r||[]).join(' '); let m=t.match(/^\s*[()]\s*([٠-٩0-9]{1,4})\s*[()]/);
+    for(const l of F){ const t=rn((l.r||[]).join(' ')); let m=t.match(/^\s*[()]\s*([٠-٩0-9]{1,4})\s*[()]/);
       // (the OCR may read a note's number apart from its brackets, as «١ - )» or «-١)»)
       if(!m&&/[()]/.test(t.slice(0,9))){ const d=t.slice(0,9).match(/[٠-٩0-9]{1,3}/); if(d) m=[d[0],d[0]]; }
       if(m){ cur={k:'t',n:num(m[1]),L:[l]}; N.push(cur); continue; }
@@ -61,10 +63,10 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(cur&&l.y0-cur.L[cur.L.length-1].y1<40&&!(VAR.test(t.replace(/ى/g,'ي'))&&cur.k==='t'&&!TAKH.test(t))){ cur.L.push(l); continue; }
       cur={k:null,L:[l]}; N.push(cur); }
     // a numbered note that only gives the manuscripts' readings is left out too (one that also reports the hadith stays)
-    for(const n of N) if(n.k==='t'&&n.n!=null){ const t=n.L.map(l=>(l.r||[]).join(' ')).join(' ').replace(/ى/g,'ي'); if(VAR.test(t)&&!TAKH.test(t)) n.k='v'; }
+    for(const n of N) if(n.k==='t'&&n.n!=null){ const t=rn(n.L.map(l=>(l.r||[]).join(' ')).join(' ')); if(VAR.test(t)&&!TAKH.test(t)) n.k='v'; }
     const body=page.filter(l=>!l.why), Mp=new Set(), Mi=new Set(); for(const l of body) for(const x of marks(l.r)) Mp.add(x); for(const l of cut) for(const x of marks(l.r)) Mi.add(x);
     const cover=body.length?cut.length/body.length:0, out=[];
-    for(const n of N){ const t=n.L.map(l=>(l.r||[]).join(' ')).join(' ').replace(/ى/g,'ي'); if(!n.k) n.k=TAKH.test(t)&&!(VAR.test(t)&&t.length<60)?'t':'v'; if(n.k!=='t') continue;
+    for(const n of N){ const t=rn(n.L.map(l=>(l.r||[]).join(' ')).join(' ')); if(!n.k) n.k=TAKH.test(t)&&!(VAR.test(t)&&t.length<60)?'t':'v'; if(n.k!=='t') continue;
       const keep=n.n!=null&&Mp.has(n.n)?Mi.has(n.n):cover>=0.5; if(!keep) continue;
       const r=[Math.min(...n.L.map(l=>l.x0)),Math.min(...n.L.map(l=>l.y0)),Math.max(...n.L.map(l=>l.x1)),Math.max(...n.L.map(l=>l.y1))], q=out[out.length-1];
       if(q&&r[1]-q[4]<40){ q[1]=Math.min(q[1],r[0]-14); q[3]=Math.max(q[3],r[2]+14); q[4]=r[3]+14; }
