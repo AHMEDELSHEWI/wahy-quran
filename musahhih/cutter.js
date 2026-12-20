@@ -61,9 +61,16 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       // a line that runs well past its column's edges is not the book's text: the picture of the mushaf page that some books
       // print beside the passage is wider than a column, and its lines are left out
       if(bi<0||bo<0.75*(l.x1-l.x0)) return -1; const [a,b]=cols[bi]; return (l.x1-b>70||(bi===0&&cols.length>1&&a-l.x0>70))?-1:bi; };
+    // the picture of a mushaf page that some books print in a column: its frame is read as lines running past the column's
+    // edges; every line of that column between the first and the last of them is left out
+    const pic=cols.map(()=>null);
+    for(const l of L){ let bi=-1, bo=0; for(let i=0;i<cols.length;i++){ const [a,b]=cols[i]; const ov=Math.min(b,l.x1)-Math.max(a,l.x0); if(ov>bo){ bo=ov; bi=i; } }
+      if(bi<0||bo<0.6*(l.x1-l.x0)) continue; const [a,b]=cols[bi];
+      if(l.x1-b>50||a-l.x0>50){ const p=pic[bi]||(pic[bi]={n:0,y0:1e9,y1:0}); p.n++; p.y0=Math.min(p.y0,l.y0); p.y1=Math.max(p.y1,l.y1); } }
+    const inPic=l=>{ const p=pic[l.c]; if(!p||p.n<3) return false; const m=(l.y0+l.y1)/2; return m>=p.y0-40&&m<=p.y1+40; };
     // footnotes start at the first line low on the page that runs across two columns
     let foot=Infinity; if(cols.length>1) for(const l of L){ if(l.y0>maxY*0.6&&colOf(l)<0&&l.x1-l.x0>200) foot=Math.min(foot,l.y0); }
-    const why=l=>{ l.c=colOf(l); if(l.c<0) return 'col'; if(l.y1<(S.head||0)) return 'head'; if(l.y0>=foot-8) return 'foot';
+    const why=l=>{ l.c=colOf(l); if(l.c<0) return 'col'; if(inPic(l)) return 'pic'; if(l.y1<(S.head||0)) return 'head'; if(l.y0>=foot-8) return 'foot';
       const n=l.w.length; if(n>=3&&V&&!V.weak){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3) return 'noise'; } return ''; };
     if(keep){ L.forEach(l=>l.why=why(l)); } else L=L.filter(l=>!why(l));
     L.sort((a,b)=>b.c-a.c||a.y0-b.y0);
