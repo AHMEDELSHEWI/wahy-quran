@@ -43,7 +43,7 @@ p{margin:0 0 8px}
 .qr .bayt{font-size:16px;color:#4b3a12;background:#fbf7ea;border-radius:8px;padding:2px 8px;margin-top:3px}
 .ms{padding:6px 0}
 .ms .q{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:23px;line-height:2}
-.ms{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:8px 0}.ms .mrow+.mrow{border-top:1px dashed var(--line);margin-top:4px;padding-top:4px}.ms .df{color:#c8102e;font-weight:700}.ms .cx{font-size:18px;color:#7b8781}.ms .cx .df{color:#c8102e}
+.ms{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:8px 0}.ms .mrow+.mrow{border-top:1px dashed var(--line);margin-top:4px;padding-top:4px}.ms .df{color:#c8102e;font-weight:700}.ms .here{color:var(--green);font-weight:700}.ms .cx{font-size:18px;color:#7b8781}.ms .cx .df{color:#c8102e}
 .ms .p{font-size:15px;color:var(--soft)}
 .tip{background:#f4f8ff;border-right:4px solid var(--blue);padding:6px 10px;border-radius:8px;margin:6px 0;font-size:17px}
 .layers{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
@@ -242,37 +242,62 @@ const CTX=3;
 // the end of the ayah before and the start of the ayah after, inside the same surah
 function around(i){ const a=D.ayat[i], p=D.ayat[i-1], n=D.ayat[i+1];
   return { pre:(p&&p.s===a.s)?p.u.split(' ').slice(-CTX):null, post:(n&&n.s===a.s)?n.u.split(' ').slice(0,CTX):null }; }
-function paint(W,S){ return W.map((x,k)=>S[k]?esc(x):'<span class="df">'+esc(x)+'</span>').join(' '); }
+// S[k]: true = same word; false = different word; an array = per letter cluster (true = same letter)
+function paint(W,S){ return W.map((x,k)=>{ const s=S[k]; if(s===true) return esc(x); if(Array.isArray(s)){ const C=clusters(x); return C.map((c,q)=>s[q]?esc(c):'<span class="df">'+esc(c)+'</span>').join(''); } return '<span class="df">'+esc(x)+'</span>'; }).join(' '); }
+// a letter with its harakat and marks; bare letters are folded so that only real letter differences count
+const MARKS=/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u08D3-\u08FF]/;
+function clusters(w){ const C=[]; for(const ch of w){ if(C.length&&MARKS.test(ch)) C[C.length-1]+=ch; else C.push(ch); } return C; }
+const base=c=>c.replace(new RegExp(MARKS.source,'g'),'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي');
+function lettersDiff(x,y){ const a=clusters(x).map(base), b=clusters(y).map(base), n=a.length, m=b.length;
+  const L=[]; for(let i=0;i<=n;i++) L.push(new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) L[i][j]=a[i]&&a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const sa=new Array(n).fill(false), sb=new Array(m).fill(false); let i=0,j=0;
+  while(i<n&&j<m){ if(a[i]&&a[i]===b[j]){ sa[i]=sb[j]=true; i++; j++; } else if(L[i+1][j]>=L[i][j+1]) i++; else j++; }
+  // letters that carry nothing (a lone mark) count with their neighbour
+  const la=a.filter(Boolean).length, lb=b.filter(Boolean).length, k=L[0][0];
+  return (Math.abs(la-lb)<=2&&k>=2&&k>=Math.max(la,lb)-2)?[sa,sb]:null; }
+// two words in the same place that differ by a letter or two show only those letters in red
+function refine(A,B,sa,sb){ const ia=[],ib=[]; sa.forEach((v,k)=>{ if(!v) ia.push(k); }); sb.forEach((v,k)=>{ if(!v) ib.push(k); });
+  // walk the gaps between shared words, pairing the different words one to one when the gap has the same length on both sides
+  let p=0,q=0; const A2=sa.slice(), B2=sb.slice();
+  while(p<A.length||q<B.length){ const ga=[],gb=[]; while(p<A.length&&!sa[p]) ga.push(p++); while(q<B.length&&!sb[q]) gb.push(q++);
+    if(ga.length&&ga.length===gb.length) ga.forEach((x,t)=>{ const r=lettersDiff(A[x],B[gb[t]]); if(r){ A2[x]=r[0]; B2[gb[t]]=r[1]; } });
+    if(p<A.length) p++; if(q<B.length) q++; }
+  return [A2,B2]; }
+
 function mutRow(i,W,S,ctx,cs,label,from,to){ const a=D.ayat[i], n=W.length;
   // the whole ayah when it is mostly the same; otherwise only the shared part with two words on each side
   const atStart=from===0, atEnd=to===n;
   const pre=!atStart?'… ':ctx.pre?'<span class="cx">'+paint(ctx.pre,cs.pre)+' ۝</span> ':'<span class="cx">«أول السورة»</span> ';
   const post=!atEnd?' …':ctx.post?' <span class="cx">۝ '+paint(ctx.post,cs.post)+'</span>':' <span class="cx">«آخر السورة»</span>';
-  return '<div class="mrow"><div class="p">'+label+' سورة '+esc(D.names[a.s-1])+'، الآية '+AR(a.a)+'</div><div class="q"'+(i!==cur?' data-open="'+i+'" style="cursor:pointer"':'')+'>'+pre+paint(W.slice(from,to),S.slice(from,to))+post+'</div></div>'; }
+  return '<div class="mrow"><div class="p">سورة '+esc(D.names[a.s-1])+'، الآية '+AR(a.a)+(label?' <span class="here">('+label+')</span>':'')+'</div><div class="q"'+(i!==cur?' data-open="'+i+'" style="cursor:pointer"':'')+'>'+pre+paint(W.slice(from,to),S.slice(from,to))+post+'</div></div>'; }
 function mutFill(){ if(!D||!$('mutT')) return; const a=D.ayat[cur];
   const R=Mutashabih.find(cur,-1,3).filter(r=>r.len>=3);
   let h='';
   const Wa=a.u.split(' '), Ca=around(cur);
   for(const r of R){ const b=D.ayat[r.other], Wb=b.u.split(' '), Cb=around(r.other);
-    const [sa0,sb0]=wdiff(Wa,Wb), shared=sa0.filter(Boolean).length;
+    const [sa0,sb0]=wdiff(Wa,Wb), shared=sa0.filter(x=>x===true).length;
     const whole=shared>=0.6*Math.min(Wa.length,Wb.length);
     const PAD=2, fa=whole?0:Math.max(0,r.here[0]-PAD), ta=whole?Wa.length:Math.min(Wa.length,r.here[1]+PAD),
           fb=whole?0:Math.max(0,r.there[0]-PAD), tb=whole?Wb.length:Math.min(Wb.length,r.there[1]+PAD);
     // in a part shown alone, the words are compared inside the part only
     let sa=sa0, sb=sb0;
-    if(!whole){ const [x,y]=wdiff(Wa.slice(fa,ta),Wb.slice(fb,tb)); sa=new Array(Wa.length).fill(true); sb=new Array(Wb.length).fill(true); x.forEach((v,k)=>sa[fa+k]=v); y.forEach((v,k)=>sb[fb+k]=v); }
+    if(!whole){ const A=Wa.slice(fa,ta), B=Wb.slice(fb,tb), [x,y]=refine(A,B,...wdiff(A,B)); sa=new Array(Wa.length).fill(true); sb=new Array(Wb.length).fill(true); x.forEach((v,k)=>sa[fa+k]=v); y.forEach((v,k)=>sb[fb+k]=v); }
+    else [sa,sb]=refine(Wa,Wb,sa,sb);
     // the context before and after counts as different when it is missing on one side
-    const pc=(Ca.pre&&Cb.pre)?wdiff(Ca.pre,Cb.pre):[Ca.pre?Ca.pre.map(()=>false):[],Cb.pre?Cb.pre.map(()=>false):[]];
-    const nc=(Ca.post&&Cb.post)?wdiff(Ca.post,Cb.post):[Ca.post?Ca.post.map(()=>false):[],Cb.post?Cb.post.map(()=>false):[]];
-    const same=whole&&sa.every(Boolean)&&sb.every(Boolean);
-    h+='<div class="ms">'+mutRow(cur,Wa,sa,Ca,{pre:pc[0],post:nc[0]},'هنا:',fa,ta)+mutRow(r.other,Wb,sb,Cb,{pre:pc[1],post:nc[1]},'وهناك:',fb,tb)
+    const pc=(Ca.pre&&Cb.pre)?refine(Ca.pre,Cb.pre,...wdiff(Ca.pre,Cb.pre)):[Ca.pre?Ca.pre.map(()=>false):[],Cb.pre?Cb.pre.map(()=>false):[]];
+    const nc=(Ca.post&&Cb.post)?refine(Ca.post,Cb.post,...wdiff(Ca.post,Cb.post)):[Ca.post?Ca.post.map(()=>false):[],Cb.post?Cb.post.map(()=>false):[]];
+    const same=whole&&sa.every(x=>x===true)&&sb.every(x=>x===true);
+    // the place that comes first in the mushaf is on top
+    const rowA=mutRow(cur,Wa,sa,Ca,{pre:pc[0],post:nc[0]},'الآية التي أنت عليها',fa,ta), rowB=mutRow(r.other,Wb,sb,Cb,{pre:pc[1],post:nc[1]},'',fb,tb);
+    h+='<div class="ms">'+(r.other<cur?rowB+rowA:rowA+rowB)
       +(same?'<div class="small">الآيتان متطابقتان في اللفظ؛ فالفارق في السياق قبلهما وبعدهما.</div>':'')+'</div>'; }
   // a rule in verse from al-Sakhawi that names this ayah
   if(DAWABIT){ const T=(DAWABIT.t||[]).filter(x=>(x.p||[]).some(p=>p[0]===a.s&&p[1]===a.a)).slice(0,2);
     for(const x of T){ h+='<div class="tip">'+(x.b||[]).map(b=>esc(b[1])).join('<br>')+(x.c?'<div class="small">'+esc(x.c)+'</div>':'')+'</div>'; }
     if(T.length) h+='<div class="src">الأبيات من «هداية المرتاب وغاية الحفاظ والطلاب في تبيين متشابه الكتاب» للسخاوي.</div>'; }
   if(!h) { $('sMut').hidden=true; return; }
-  $('mutT').innerHTML=(R.length?'<div class="small">ما يُفرِّق بين الموضعين بالأحمر، ومعه آخر الآية التي قبلها وأول التي بعدها بخط أصغر.</div>':'')+h+(R.length?'<div class="src">اضغط على الآية الأخرى لتفتحها.</div>':''); $('sMut').hidden=false;
+  $('mutT').innerHTML=(R.length?'<div class="small">الموضع الأسبق في المصحف أولًا، وما يُفرِّق بينهما بالأحمر، ومعه آخر الآية التي قبلها وأول التي بعدها بخط أصغر.</div>':'')+h+(R.length?'<div class="src">اضغط على الآية الأخرى لتفتحها.</div>':''); $('sMut').hidden=false;
 }
 
 // ---------- tafsir, one book at a time ----------
