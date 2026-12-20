@@ -89,7 +89,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       const n=l.w.length; if(n>=3&&V&&!V.weak&&!(S.tall&&l.tall)){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3){ if(S.tall){ l.noisy=true; return ''; } return 'noise'; } } return ''; };
     if(keep){ L.forEach(l=>l.why=why(l)); } else L=L.filter(l=>!why(l));
     // where the text of each column starts and ends, so a passage running on into a column keeps any line the OCR missed
-    for(const l of L){ const p=pic[l.c]; l.top=Math.max(S.head||0,(p&&p.n>=4&&p.y1-p.y0>=400&&p.y0<maxY*0.3)?p.y1+45:0); l.bot=(foot<Infinity?foot-(S.fgap?40:10):maxY); }
+    for(const l of L){ const p=pic[l.c]; l.top=Math.max(S.head||0,(p&&p.n>=4&&p.y1-p.y0>=400&&p.y0<maxY*0.3)?p.y1+45:0); l.bot=(foot<Infinity?foot-(S.fgap?75:10):maxY); }
     // a book whose page OCR misses nothing at the head of a column: the column's text starts at its first line, under the running head
     if(S.ctop){ const m={}; for(const l of L) if(!l.why) m[l.c]=Math.min(m[l.c]??1e9,l.y0); for(const l of L) l.top=Math.max(l.top,(m[l.c]??0)-6); }
     L.sort((a,b)=>b.c-a.c||a.y0-b.y0);
@@ -121,7 +121,13 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       // a line of the ayat is one whose letters are mostly the passage's ayat (the OCR reads the large ayat poorly)
       let AW=[]; for(let a2=g.f;a2<=g.t;a2++) AW=AW.concat(norm(AY(g.s,a2)||'').split(' ').filter(Boolean)); const TQ=tri(AW);
       const ay=l=>{ const T=tri(l.w); if(T.size<6) return false; let n=0; for(const x of T) if(TQ.has(x)) n++; return n/T.size>=0.3; };
-      for(let i=c.i-1;i>=from&&L[i].leaf>=L[c.i].leaf-1;i--){ const l=L[i]; if(l.tall||l.noisy||ay(l)) j=i; else if(!frag(l)) break; } return {i:j,k:0,sc:c.sc,how:j<c.i?'tall':'talk'}; }
+      for(let i=c.i-1;i>=from&&L[i].leaf>=L[c.i].leaf-1;i--){ const l=L[i]; if(l.tall||l.noisy||ay(l)) j=i; else if(!frag(l)) break; }
+      // surer still: the passage before ends with its own explanation's last words, and these ayat start on the next line
+      if(g.pf!=null){ const T=tri(tail(V,g.pf)); if(T.size>=8){ let bi=-1, bs=0;
+          for(let i=Math.max(from,c.i-45);i<c.i;i++){ const X=tri((L[i-1]&&i-1>=from?L[i-1].w:[]).concat(L[i].w)); let n=0; for(const x of T) if(X.has(x)) n++;
+            const sc=n/T.size; if(sc>bs+0.02){ bs=sc; bi=i; } }
+          if(bi>=0&&bs>=0.5){ let e=bi; while(e+1<c.i&&L[e+1].leaf===L[e].leaf&&!L[e+1].tall&&L[e+1].y0-L[e].y1<30&&(L[e+1].x1-L[e+1].x0<0.55*(L[e].x1-L[e].x0)||L[e+1].w.join('').length<14)) e++;
+            if(e+1<=c.i) j=e+1; } } } return {i:j,k:0,sc:c.sc,how:j<c.i?'tall':'talk'}; }
     if(c.i>=0&&c.sc>=0.35){
       const back=Math.max(from,c.i-25); const a=best(L,A,0,1e9,back,c.i+1);
       if(a.i>=0&&a.sc>=0.3) return {i:a.i,k:0,sc:c.sc,how:'both'};
@@ -146,7 +152,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const a=start(S,L,V,o.AY,o,off,thr,0);
     if(a.i<0) return {miss:true,sc:a.sc};
     let end=-1, incl=false, b=null;
-    if(o.nx){ b=start(S,L,V2,o.AY,o.nx,off,thr,a.i+1);
+    if(o.nx){ b=start(S,L,V2,o.AY,Object.assign({pf:o.nx.s===o.s?o.f:null},o.nx),off,thr,a.i+1);
       if(b.i>a.i){ end=b.i; incl=b.k>0; } else b=null; }
     // where the explanation's own last words stand: the passage ends on that line (the next passage's ayat start under it)
     if(S.lead){ const T=tri(tail(V,o.f)); if(T.size>=8){ let bi=-1, bs=0; const to=b?b.i:L.length;
