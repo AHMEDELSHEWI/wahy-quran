@@ -6,12 +6,15 @@
 // archive.org item tkather13_202512) and finds, in order, the page where each of Ibn Kathir's passages starts, by the
 // first words of the passage in the open text of Ibn Kathir. Output: per surah "first ayah.volume.leaf" (compact).
 const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
-const ITEM='tkather13_202512', SUB='تفسير ابن كثير - ط أولاد الشيخ', TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/ar-tafsir-ibn-kathir/';
+// ?book=bg: al-Baghawi, Dar Tayba edition (archive.org item quran-tafsir-baghawi-pdf), the same way
+const BK={ik:{item:'tkather13_202512',sub:'تفسير ابن كثير - ط أولاد الشيخ',taf:'ar-tafsir-ibn-kathir',nv:15,stem:v=>'tkather'+String(v).padStart(2,'0')},
+  bg:{item:'quran-tafsir-baghawi-pdf',sub:'',taf:'ar-tafsir-al-baghawi',nv:8,stem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0')}}[new URLSearchParams(location.search).get('book')||'ik'];
+const ITEM=BK.item, SUB=BK.sub, TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/'+BK.taf+'/';
 (async()=>{ try{
   const m=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json()), br=m.server.split('.')[0];
-  const V=[]; for(let v=1;v<=15;v++){ const stem='tkather'+String(v).padStart(2,'0');
-    const S={item:ITEM,br:[br],dir:m.dir+'/'+SUB,stem}; let n=0, off=0;
-    try{ const pn=await fetch('https://'+m.server+m.dir+'/'+encodeURIComponent(SUB)+'/'+stem+'_page_numbers.json').then(r=>r.json()); const P=pn.pages||[]; n=P.length;
+  const V=[]; for(let v=1;v<=BK.nv;v++){ const stem=BK.stem(v);
+    const S={item:ITEM,br:[br],dir:m.dir+(SUB?'/'+SUB:''),stem}; let n=0, off=0;
+    try{ const pn=await fetch('https://'+m.server+m.dir+'/'+(SUB?encodeURIComponent(SUB)+'/':'')+stem+'_page_numbers.json').then(r=>r.json()); const P=pn.pages||[]; n=P.length;
       const c={}; for(const x of P){ const pg=parseInt(x.pageNumber,10); if(pg>0){ const d=x.leafNum-pg; c[d]=(c[d]||0)+1; } } off=+Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]; }catch(e){ log('pn '+v+' '+e); }
     V.push({S,n,off}); }
   log('vols '+V.map(x=>x.n+'/'+x.off).join(' '));
