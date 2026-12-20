@@ -1563,7 +1563,32 @@ const BOOKS=[
       filesOf(x.dataset.del).forEach(f=>{ try{ LIB.remove(f.key); }catch(err){} }); lbDraw(); markSaved(); } });
   async function openMgr(){ await libData(); L.classList.add('on'); lbDraw(); if(LIB&&!ltm) ltm=setInterval(lbDraw,1500); }
   // developer check (?owntest=1): a small PDF of the program stands in for a file picked from the phone, under a key no book uses
-  if(new URLSearchParams(location.search).get('owntest')) fetch('data/viewer-test.pdf').then(r=>r.blob()).then(async b=>{ await OwnLib.put('u:owntest',b); openItem('owntest','ملف تجربة','تجربة'); }).catch(e=>console.warn(e));
+  if(new URLSearchParams(location.search).get('owntest')==='1') fetch('data/viewer-test.pdf').then(r=>r.blob()).then(async b=>{ await OwnLib.put('u:owntest',b); openItem('owntest','ملف تجربة','تجربة'); }).catch(e=>console.warn(e));
+  // developer check (?owntest=big&n=140): a big PDF made here in the page (scanned pages 2800×4060, JPEG), stored and opened like a picked
+  // file, with the time of each step; a corner of 1-pixel lines shows whether the page is drawn at the file's own resolution
+  if(new URLSearchParams(location.search).get('owntest')==='big') (async()=>{ const q=new URLSearchParams(location.search), N=+(q.get('n')||140), W=2800, H=4060, t0=performance.now();
+    const lg=document.createElement('pre'); lg.id='owlog'; lg.style.cssText='position:fixed;left:0;bottom:0;z-index:99;background:#ffffe8;font:11px monospace;margin:0;padding:4px;max-width:100%;white-space:pre-wrap;direction:ltr'; document.body.appendChild(lg);
+    const log=t=>{ lg.textContent+=((performance.now()-t0)/1000).toFixed(1)+'s '+t+'\n'; };
+    try{ const old=await OwnLib.get('u:owntest'); if(old&&old.size>1e8&&!q.get('remake')){ log('stored file '+(old.size/1e6).toFixed(0)+' MB'); }
+      else { const pics=[]; for(const p of [3,50]){ const im=new Image(); im.crossOrigin='anonymous'; await new Promise((r,j)=>{ im.onload=r; im.onerror=j; im.src=Scan1405.src(p); }); pics.push(im); }
+        const enc=new TextEncoder(), parts=[], offs=[]; let pos=0; const add=x=>{ const b=typeof x==='string'?enc.encode(x):x; parts.push(b); pos+=b.size!=null?b.size:b.length; };
+        add('%PDF-1.4\n'); const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+        for(let i=0;i<N;i++){ x.drawImage(pics[i%2],0,0,W,H); x.fillStyle='#c00'; x.font='bold 200px sans-serif'; x.fillText('PAGE '+(i+1),120,300); x.fillStyle='#000'; for(let k=0;k<400;k+=4) x.fillRect(W-420+k,H-420,1,400);
+          const jb=await new Promise(r=>c.toBlob(r,'image/jpeg',0.97)); const pn=3+i*3, cn=pn+1, im=pn+2, cs='q 595 0 0 863 0 0 cm /Im0 Do Q';
+          offs[im]=pos; add(im+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+W+' /Height '+H+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jb.size+' >>\nstream\n'); add(jb); add('\nendstream\nendobj\n');
+          offs[cn]=pos; add(cn+' 0 obj\n<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream\nendobj\n');
+          offs[pn]=pos; add(pn+' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 863] /Resources << /XObject << /Im0 '+im+' 0 R >> >> /Contents '+cn+' 0 R >>\nendobj\n');
+          if(i%20===19) log('made '+(i+1)+' pages, '+(pos/1e6).toFixed(0)+' MB'); }
+        offs[2]=pos; add('2 0 obj\n<< /Type /Pages /Count '+N+' /Kids ['+Array.from({length:N},(_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>\nendobj\n');
+        offs[1]=pos; add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+        const n=3+N*3, xr=pos; let t='xref\n0 '+n+'\n0000000000 65535 f \n'; for(let k=1;k<n;k++) t+=String(offs[k]).padStart(10,'0')+' 00000 n \n';
+        add(t+'trailer\n<< /Size '+n+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+        const blob=new Blob(parts,{type:'application/pdf'}); log('file made: '+(blob.size/1e6).toFixed(0)+' MB');
+        await OwnLib.put('u:owntest',blob); log('stored in the browser'); }
+      const est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null; if(est) log('storage used '+(est.usage/1e6).toFixed(0)+' MB of '+(est.quota/1e6).toFixed(0)+' MB');
+      const own=await OwnLib.get('u:owntest'); log('read back '+(own.size/1e6).toFixed(0)+' MB'); const t1=performance.now(); openItem('owntest','ملف تجربة كبير','تجربة');
+      const chk=setInterval(()=>{ const cv=document.querySelector('#dmV canvas'); if(cv){ clearInterval(chk); log('first page drawn in '+((performance.now()-t1)/1000).toFixed(1)+'s: canvas '+cv.width+'x'+cv.height+', shown '+cv.clientWidth+'px, dpr '+devicePixelRatio+', file picture '+W+'x'+H); } },100);
+    }catch(e){ log('ERROR '+(e&&e.message||e)); } })();
 
   // a ✓ before what is already on the phone
   function markSaved(){ if(!LIB||!LD) return; const sels=[$('damra'),$('kutub')]; const keys=[]; sels.forEach(sl=>sl&&[...sl.options].forEach(o=>{ if(o.dataset.t) filesOf(o.value).forEach(f=>keys.push(f.key)); }));
