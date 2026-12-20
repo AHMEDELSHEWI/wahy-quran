@@ -1549,6 +1549,8 @@ const BOOKS=[
     if(x){ const en=allEntries().find(y=>y.id===x.dataset.del); if(!confirm('هل تريد حذف «'+(en?en.n:'')+'» من جهازك؟')) return;
       filesOf(x.dataset.del).forEach(f=>{ try{ LIB.remove(f.key); }catch(err){} }); lbDraw(); markSaved(); } });
   async function openMgr(){ await libData(); L.classList.add('on'); lbDraw(); if(LIB&&!ltm) ltm=setInterval(lbDraw,1500); }
+  // developer check (?owntest=1): a small PDF of the program stands in for a file picked from the phone, under a key no book uses
+  if(new URLSearchParams(location.search).get('owntest')) fetch('data/viewer-test.pdf').then(r=>r.blob()).then(async b=>{ await OwnLib.put('u:owntest',b); openItem('owntest','ملف تجربة','تجربة'); }).catch(e=>console.warn(e));
 
   // a ✓ before what is already on the phone
   function markSaved(){ if(!LIB||!LD) return; const sels=[$('damra'),$('kutub')]; const keys=[]; sels.forEach(sl=>sl&&[...sl.options].forEach(o=>{ if(o.dataset.t) filesOf(o.value).forEach(f=>keys.push(f.key)); }));
