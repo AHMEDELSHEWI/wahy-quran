@@ -73,6 +73,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const why=l=>{ l.c=colOf(l); if(l.c<0) return 'col'; if(inPic(l)) return 'pic'; if(l.y1<(S.head||0)) return 'head'; if(l.y0>=foot-8) return 'foot';
       const n=l.w.length; if(n>=3&&V&&!V.weak){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3) return 'noise'; } return ''; };
     if(keep){ L.forEach(l=>l.why=why(l)); } else L=L.filter(l=>!why(l));
+    // where the text of each column starts and ends, so a passage running on into a column keeps any line the OCR missed
+    for(const l of L){ const p=pic[l.c]; l.top=Math.max(S.head||0,(p&&p.n>=4&&p.y1-p.y0>=400&&p.y0<maxY*0.3)?p.y1+10:0); l.bot=(foot<Infinity?foot-10:maxY); }
     L.sort((a,b)=>b.c-a.c||a.y0-b.y0);
     L.forEach(l=>l.leaf=leaf);
     return L;
@@ -129,7 +131,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const P=[];
     for(let i=a.i;i<(incl?end+1:end);i++){ const l=L[i], q=P[P.length-1];
       if(q&&q.leaf===l.leaf&&q.c===l.c){ q.x0=Math.min(q.x0,l.x0); q.x1=Math.max(q.x1,l.x1); q.y1=Math.max(q.y1,l.y1); }
-      else P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:l.y0,x1:l.x1,y1:l.y1}); }
+      else{ if(q){ q.y1=Math.max(q.y1,q.bot); } P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); } }
     if(!P.length) return {miss:true,sc:a.sc};
     return {pieces:P.map(p=>[p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]),sc:a.sc,how:a.how,end:b?b.sc:0,
       at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
