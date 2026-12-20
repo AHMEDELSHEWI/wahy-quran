@@ -54,6 +54,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   function notesOf(page,cut){ if(!page||!page.feet||!page.feet.length) return [];
     const F=page.feet.slice().sort((a,b)=>a.y0-b.y0||b.x1-a.x1), N=[]; let cur=null;
     for(const l of F){ const t=(l.r||[]).join(' '); let m=t.match(/^\s*[()]\s*([٠-٩0-9]{1,4})\s*[()]/);
+      // (the OCR may read a note's number apart from its brackets, as «١ - )» or «-١)»)
+      if(!m&&/[()]/.test(t.slice(0,9))){ const d=t.slice(0,9).match(/[٠-٩0-9]{1,3}/); if(d) m=[d[0],d[0]]; }
       if(m){ cur={k:'t',n:num(m[1]),L:[l]}; N.push(cur); continue; }
       if(/^\s*\[\s*[٠-٩0-9]{1,4}\s*\]/.test(t)){ cur={k:'v',L:[l]}; N.push(cur); continue; }
       if(cur&&l.y0-cur.L[cur.L.length-1].y1<40&&!(VAR.test(t.replace(/ى/g,'ي'))&&cur.k==='t'&&!TAKH.test(t))){ cur.L.push(l); continue; }
@@ -251,7 +253,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(S.notes&&(!P[k+1]||P[k+1].leaf!==p.leaf)) for(const n of notesOf(PG[p.leaf],L.slice(a.i,end).filter(l=>l.leaf===p.leaf))) out.push(n); });
     for(const p of out){ const PL=(PG[p[0]]||[]).concat((PG[p[0]]||{}).feet||[]).filter(l=>l.x1-l.x0>600);
       if(PL.length<3) continue; const x0s=PL.map(l=>l.x0).sort((u,v)=>u-v), x1s=PL.map(l=>l.x1).sort((u,v)=>u-v);
-      p[1]=Math.max(0,Math.min(p[1],x0s[Math.floor(x0s.length*0.1)]-14)); p[3]=Math.max(p[3],x1s[Math.floor(x1s.length*0.9)]+14); }
+      p[1]=Math.max(0,Math.min(p[1],x0s[Math.floor(x0s.length*0.1)]-40)); p[3]=Math.max(p[3],x1s[x1s.length-1]+40); }
     return {pieces:out,sc:a.sc,how:'hq',t,next:L[end].leaf,at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
 
   async function cut(o){ const S=o.S, thr=o.thr||0.5, off=S.off; if(S.hq) return cutHQ(o);
