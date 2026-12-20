@@ -199,13 +199,13 @@ function make(CFG){
   // Every number of the print is the same ornament. A picture of it (made on this device from a page whose numbers agree, and kept
   // between visits) is slid along each line; where it fits best is the number, at its true centre. The number is then shown from
   // the page itself, cut to the ornament's own outline, so its digits come whole and no letter beside it can show.
-  const TV=4, TPLS={};
+  const TV=5, TPLS={};
   function tkey(W){ return 'mus.tpl'+TV+'.'+(COL?'c':'g')+'.'+W; }
   const enc=u=>{ let s=''; for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s); }, dec=b=>{ const a=atob(b), u=new Uint8Array(a.length); for(let i=0;i<a.length;i++) u[i]=a.charCodeAt(i); return u; };
   function loadT(W){ if(TPLS[W]!==undefined) return TPLS[W]; let T=null; try{ const o=JSON.parse(localStorage.getItem(tkey(W))||'null'); if(o) T=Object.assign(o,{t:dec(o.t),al:dec(o.al)}); }catch(e){ T=null; } return TPLS[W]=T; }
   function saveT(W,T){ TPLS[W]=T; try{ localStorage.setItem(tkey(W),JSON.stringify(Object.assign({},T,{t:enc(T.t),al:enc(T.al)}))); }catch(e){} }
   function ptsOf(T){ const pts=[]; for(let y=0;y<T.S;y++) for(let x=0;x<T.S;x++){ const p=y*T.S+x; if(!T.al[p]) continue; const d2=(x-T.rcx)*(x-T.rcx)+(y-T.rcy)*(y-T.rcy); if(d2<=T.rin*T.rin*1.3) continue; pts.push(x-T.hs,y-T.hs,T.t[p]); } return pts; }
-  function fitAt(P,X,Y,pts,bound){ const {W,H,lum}=P, n=pts.length/3, lim=bound*n; let s=0; for(let i=0;i<pts.length;i+=3){ const xx=X+pts[i], yy=Y+pts[i+1]; s+=Math.abs((xx<0||yy<0||xx>=W||yy>=H?255:lum[yy*W+xx])-pts[i+2]); if(s>lim) return bound+1; } return s/n; }
+  function fitAt(P,X,Y,pts,bound){ const {W,H,lum}=P, n=pts.length/3, lim=bound*n; let s=0; for(let i=0;i<pts.length;i+=3){ const xx=X+pts[i], yy=Y+pts[i+1]; const d=(xx<0||yy<0||xx>=W||yy>=H?255:lum[yy*W+xx])-pts[i+2]; s+=d>0?Math.min(d,90):Math.min(-d,90)*0.35; if(s>lim) return bound+1; } return s/n; } // a stroke of the ornament missing counts fully; a letter touching it, a little
   function buildT(P,C,bh){ if(C.length<3) return null; const {W,H,lum}=P, hs=Math.round(bh*0.56), S=2*hs+1;
     const L=(X,Y)=>(X<0||Y<0||X>=W||Y>=H)?255:lum[Y*W+X];
     const patch=(cx,cy)=>{ const a=new Uint8Array(S*S), X0=Math.round(cx)-hs, Y0=Math.round(cy)-hs; for(let y=0;y<S;y++) for(let x=0;x<S;x++) a[y*S+x]=L(X0+x,Y0+y); return a; };
