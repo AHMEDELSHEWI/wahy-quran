@@ -26,9 +26,16 @@ async function ocr(S,leaf){ for(const b of S.br){ try{ const r=await fetch('http
     V.push({S,n,off,vol:v}); }
   log('vols '+V.map(x=>x.n+'/'+x.off).join(' '));
   // every page's OCR, 12 at a time
-  const X=Cutter._, q=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n;lf++) q.push([vi,lf]); }); let done=0; const PL={};
+  // the lines of each volume are kept in the browser's cache storage, so a second run reads no page again
+  const X=Cutter._, q=[], PL={}, CS=await caches.open('ikb-lines-v1'); let done=0;
+  for(let vi=0;vi<V.length;vi++){ const key='https://ikb.local/'+ITEM+'/'+V[vi].vol, hit=await CS.match(key);
+    if(hit){ const o=await hit.json(); for(const k in o) PL[vi+':'+k]=o[k].map(l=>({w:l.w,leaf:l.leaf,v:vi})); V[vi].cached=1; continue; }
+    for(let lf=1;lf<V[vi].n;lf++) q.push([vi,lf]); }
+  log('cached vols '+V.filter(x=>x.cached).length);
   await Promise.all([...Array(12)].map(async()=>{ while(q.length){ const [vi,lf]=q.shift(); try{ const d=await ocr(V[vi].S,lf);
       PL[vi+':'+lf]=X.lines({...V[vi].S,tall:1},d,lf,null).map(l=>({w:l.w,leaf:l.leaf,v:vi})); }catch(e){} if(++done%500===0) log('pages '+done+'/'+(done+q.length)); } }));
+  for(let vi=0;vi<V.length;vi++){ if(V[vi].cached) continue; const o={}; for(let lf=1;lf<V[vi].n;lf++){ const a=PL[vi+':'+lf]; if(a) o[lf]=a.map(l=>({w:l.w,leaf:l.leaf})); }
+    try{ await CS.put('https://ikb.local/'+ITEM+'/'+V[vi].vol,new Response(JSON.stringify(o),{headers:{'content-type':'application/json'}})); }catch(e){ log('cache '+e); } }
   // one stream of lines through the whole book
   const H=new URLSearchParams(location.hash.slice(1)), TAIL=+(H.get('tail')||BK.tail||0), NOQ=H.get('noq')!=null?+H.get('noq'):(BK.noq||0);
   // (a volume's last pages may be its table of contents, which repeats the passages' headings: left out)
