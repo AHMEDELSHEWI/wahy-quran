@@ -141,7 +141,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(S.fgap&&foot<Infinity){ const Y=L.filter(l=>l.y0<foot-8).sort((a,b)=>b.y0-a.y0);
       for(const l of Y){ if(l.y0<maxY*0.6||l.tall||l.y1-l.y0>=0.82*mh||foot-l.y0>140) break; foot=l.y0; } }
     const why=l=>{ l.c=colOf(l); if(l.c<0) return 'col'; if(inPic(l)) return 'pic'; if(l.y1<(S.head||0)) return 'head'; if(l.y0>=foot-8) return 'foot';
-      const n=l.w.length; if(n>=3&&V&&!V.weak&&!(S.tall&&l.tall)){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3){ if(S.tall){ l.noisy=true; return ''; } return 'noise'; } } return ''; };
+      const n=l.w.length; if(n>=3&&V&&!V.weak&&!(S.tall&&l.tall)){ const hit=l.w.filter(x=>V.has(x)).length; if(hit/n<0.3){ if(S.tall||S.hq){ l.noisy=true; return ''; } return 'noise'; } } return ''; };
     L.forEach(l=>l.why=why(l)); const feet=L.filter(l=>l.why==='foot'); if(!keep) L=L.filter(l=>!l.why);
     // where the text of each column starts and ends, so a passage running on into a column keeps any line the OCR missed
     for(const l of L){ const p=pic[l.c]; l.top=Math.max(S.head||0,(p&&p.n>=4&&p.y1-p.y0>=400&&p.y0<maxY*0.3)?p.y1+45:0); l.bot=(foot<Infinity?foot-(S.fgap?75:10):maxY); }
@@ -166,16 +166,18 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(sc>r.sc+1e-9) r={i,k:0,sc}; }
     return r; }
 
+  // al-Tabari's heading line: «القول في تأويل قوله تعالى» (the OCR reads its bold letters poorly: one of its words is enough)
+  const hd=l=>{ const W=new Set(l.w); return W.has('القول')&&(W.has('تاويل')||W.has('تعالي')||W.has('قوله')||l.tall); };
   // where a passage starts: the ayat printed at its head; found by the ayat's words, or, when those are read badly,
   // by the first words of the book's explanation just under them and then back over the lines the ayat take
   function start(S,L,V,AY,g,off,thr,from){
     const lo=g.pg+off-1, hi=g.pg+off+1, A=anchor(AY,g.s,g.f,g.t);
     if(S.hq){ const TA=tri(A); let bi=-1, bs=0;
       for(let i=from;i<L.length;i++){ const l=L[i]; if(l.leaf<lo) continue; if(l.leaf>hi) break; const W=new Set(l.w);
-        if(!(W.has('القول')&&(W.has('تاويل')||l.tall))) continue;
+        if(!hd(l)) continue;
         let X=l.w.slice(); for(let j=1;j<=3&&L[i+j];j++) X=X.concat(L[i+j].w); const T=tri(X); let n=0; for(const x of TA) if(T.has(x)) n++;
         const sc=n/(TA.size||1); if(sc>bs+1e-9){ bs=sc; bi=i; } }
-      if(bi>=0&&bs>=0.2) return {i:bi,k:0,sc:bs,how:'hq'}; }
+      if(bi>=0&&bs>=0.2) return {i:bi,k:0,sc:bs,how:'hq'}; return {i:-1,sc:bs}; }
     const C=talk(V,g.f); const c=C.length?best(L,C,lo,hi,from,null,4):{i:-1,sc:0};
     if(S.tall&&c.i>=0&&c.sc>=0.45){ let j=c.i; const frag=l=>l.w.join('').length<6||l.x1-l.x0<320;
       // back over the ayat printed large above the explanation, and over the bits of them the OCR read apart
@@ -222,7 +224,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const a=start(S,L,V,o.AY,Object.assign({},o,{t}),off,o.thr||0.5,0); if(a.i<0) return {miss:true,sc:a.sc};
     const ng=txt[t+1]!=null?t+1:null; let ne=ng; if(ng) while(txt[ne+1]!=null&&txt[ne+1]===txt[ng]) ne++;
     const TN=ng?tri(anchor(o.AY,o.s,ng,ne)):null;
-    const isH=l=>{ const W=new Set(l.w); return W.has('القول')&&(W.has('تاويل')||l.tall); };
+    const isH=hd;
     let end=-1;
     for(let round=0;round<8&&end<0;round++){ let first=-1;
       for(let i=a.i+1;i<L.length;i++){ const l=L[i];
