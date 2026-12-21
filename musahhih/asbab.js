@@ -12,7 +12,7 @@
       if(!d) for(const b of M.br){ try{ const t=await fetch('https://'+b+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='+M.dir+'/asnz_djvu.xml&page='+leaf).then(r=>r.text()); d=JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); try{ if(C) await C.put(key,new Response(JSON.stringify(d))); }catch(e){} break; }catch(e){} }
       const L=[], HD=[]; (d||[]).forEach(p=>{ const PL=[]; p.slice(1).forEach(b=>{ if(b[2]>1e9||b[3]<0) return; const l={x0:b[0],x1:b[2],t:b[3],b:b[1],h:b[1]-b[3],w:b[2]-b[0]}; L.push(l); PL.push(l); });
         /* the headings «قوله تعالى» of this paragraph (where a paragraph or a sentence starts), at the line the words fall on */
-        const T=String(p[0]), W=PL.reduce((s,l)=>s+l.w,0)||1, re=/(^|[.:»)\]؛]\s*|^[\s\d٠-٩۰-۹\-ـ.]+)(و?قول[هة]\s*(تعال[ىيی]|عز\s*و\s*جل|جل\s*ذكره|سبحانه))/g; let m;
+        const T=String(p[0]), W=PL.reduce((s,l)=>s+l.w,0)||1, re=/(^|[.:»)\]؛|]\s*|[\-ـ–]\s*|^[^\u0621-\u064A]*)(و?قول[هة]\s*(تع\S{0,2}ال[ىيی]|عز\s*و\s*جل|جل\s*ذكره|سبحانه))/g; let m;
         while(PL.length&&(m=re.exec(T))){ const f=(m.index+m[1].length)/Math.max(1,T.length); let acc=0, line=PL[0]; for(const l of PL){ if(acc/W<=f) line=l; acc+=l.w; } HD.push(line.t); } });
       if(!L.length) return null; L.sort((a,b)=>a.t-b.t);
       const hs=L.filter(l=>l.w>1500).map(l=>l.h).sort((a,b)=>a-b), bh=hs.length?hs[hs.length>>1]:150, maxB=Math.max(...L.map(l=>l.b));
