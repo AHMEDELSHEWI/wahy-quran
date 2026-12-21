@@ -279,6 +279,9 @@ dialog{animation:none!important}
 </section>
 <section>
 <details class="setD" id="setD"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> الإعدادات</summary><div class="panel"><h2>عند الخطأ</h2><div id="fbSet" class="fbSet"></div></div>
+<div class="panel" id="updBox"><h2>تحديث البرنامج</h2>
+<div class="small" id="updState">يأتي البرنامج بأحدث نسخة منه بضغطة واحدة. وكل ما حفظته من قبل (الصفحات والكتب والملفات واختياراتك) يبقى كما هو ولا يُنزَّل مرة أخرى.</div>
+<div style="margin-top:8px"><button class="go" id="updGo">تحديث البرنامج</button></div></div>
 <div class="panel" id="offBox">
 <h2>العمل بدون إنترنت</h2>
 <div class="small" id="offState">يحفظ البرنامج نفسه على جهازك عند أول فتح له، والصفحات التي فتحتها من قبل تُفتح بدون إنترنت.</div>
@@ -479,6 +482,40 @@ const Own=(()=>{ const C='own-v1', KEY='mus.own', WMIN=1500, WMAX=3200, PJ='http
 })();
 // the whole print saved on the phone: by the button, or by itself in the background once the first page is shown (his rule: every
 // book at full quality and offline). Nearest pages to the one open come first; a page already saved is not asked for again.
+// «تحديث البرنامج» (his ask Dec 21): in the Android app, the newest musahhih.apk of the project's releases is downloaded and Android's
+// own installer is opened over this app (same name and key, so everything saved stays); in a browser, the newest version of the page
+const Upd=(()=>{ const L=window.MusahhihLib, apk=!!(L&&L.updateState), st=t=>{ $('updState').textContent=t; }, btn=()=>$('updGo');
+  let timer=null, want='';
+  async function latest(){ const r=await fetch('https://api.github.com/repos/AHMEDELSHEWI/wahy-quran/releases?per_page=40',{cache:'no-store'}); if(!r.ok) throw new Error('gh');
+    let best=null; for(const x of await r.json()){ const m=/^musahhih-v(\d+)$/.exec(x.tag_name||''); if(!m||x.draft||x.prerelease) continue; const a=(x.assets||[]).find(q=>q.name==='musahhih.apk'); if(a&&(!best||+m[1]>best.n)) best={n:+m[1],url:a.browser_download_url,size:a.size}; }
+    return best; }
+  const MB=b=>AR((b/1048576).toFixed(1));
+  function poll(){ clearInterval(timer); timer=setInterval(()=>{ let o={}; try{ o=JSON.parse(L.updateState()); }catch(e){}
+      if(o.s==='dl') st('جارٍ تنزيل النسخة الجديدة: '+(o.t>0?AR(Math.floor(o.b*100/o.t))+'٪ ('+MB(o.b)+' من '+MB(o.t)+' ميجا)':MB(o.b)+' ميجا')+'…');
+      else if(o.s==='ready'){ clearInterval(timer); install(); }
+      else if(o.s==='fail'){ clearInterval(timer); btn().disabled=false; st(o.e==='aborted'?'لم يُثبَّت التحديث لأنك ألغيته. اضغط الزر مرة أخرى متى شئت.':'تعذَّر التحديث الآن. تأكَّد من الاتصال، ثم اضغط الزر مرة أخرى.'); } },500); }
+  function install(){ const r=L.installNow();
+    if(r==='perm'){ st('يطلب أندرويد إذنًا مرة واحدة: فعِّل «السماح من هذا المصدر» في الشاشة التي فُتحت، ثم ارجع إلى البرنامج، فيكمل التحديث وحده.'); want='install'; return; }
+    if(r==='install'){ st('افتح شاشة التثبيت التي ظهرت، واضغط «تحديث». وبعده يُفتح البرنامج بالنسخة الجديدة.'); poll(); return; }
+    btn().disabled=false; st('تعذَّر فتح شاشة التثبيت. اضغط الزر مرة أخرى.'); }
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&want==='install'){ want=''; install(); } });
+  async function go(){ btn().disabled=true;
+    if(!apk){ // a browser, or an older Android app without the installer
+      if(L&&!L.updateState){ try{ const b=await latest(); st('لهذه النسخة من التطبيق: نزِّل النسخة الجديدة وثبِّتها فوقها مرة واحدة، وبعدها يحدِّث هذا الزرُّ البرنامجَ وحده.'); location.href=b?b.url:'https://github.com/AHMEDELSHEWI/wahy-quran/releases/latest/download/musahhih.apk'; }catch(e){ location.href='https://github.com/AHMEDELSHEWI/wahy-quran/releases/latest/download/musahhih.apk'; } btn().disabled=false; return; }
+      st('جارٍ البحث عن نسخة أحدث…');
+      try{ const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration(); if(reg){ await reg.update(); const w=reg.installing||reg.waiting;
+          if(w){ st('وُجدت نسخة أحدث، وتُحمَّل الآن…'); await new Promise(r=>{ const t=setTimeout(r,15000); navigator.serviceWorker.addEventListener('controllerchange',()=>{ clearTimeout(t); r(); },{once:true}); if(w.state==='activated'){ clearTimeout(t); r(); } }); location.reload(); return; } }
+        st('لديك أحدث نسخة من البرنامج.'); }catch(e){ st('تعذَّر البحث الآن. تأكَّد من الاتصال، ثم اضغط الزر مرة أخرى.'); }
+      btn().disabled=false; return; }
+    st('جارٍ البحث عن نسخة أحدث…');
+    try{ const b=await latest(), mine=+L.appVersion()||0; if(!b){ st('تعذَّر العثور على نسخ البرنامج الآن.'); btn().disabled=false; return; }
+      if(b.n<=mine){ st('لديك أحدث نسخة من البرنامج (النسخة '+AR(mine)+').'); btn().disabled=false; return; }
+      const r=L.update(b.url); if(r==='started'||r==='busy'){ st('وُجدت النسخة '+AR(b.n)+'، وجارٍ تنزيلها…'); poll(); return; }
+      st('تعذَّر بدء التنزيل.'); }catch(e){ st('تعذَّر البحث الآن. تأكَّد من الاتصال، ثم اضغط الزر مرة أخرى.'); }
+    btn().disabled=false; }
+  setTimeout(()=>{ const b=btn(); if(b) b.onclick=go; },0);
+  return {go};
+})();
 let OFFRUN=null;
 async function offlineAll(kind,auto){ const btn=$(kind==='taj'?'offTaj':'offPlain'); if(!('caches' in window)){ if(!auto) $('offState').textContent='هذا المتصفح لا يسمح بالحفظ.'; return; }
   if(OFFRUN){ if(auto||OFFRUN.kind===kind) return; } const me=OFFRUN={kind,stop:false};

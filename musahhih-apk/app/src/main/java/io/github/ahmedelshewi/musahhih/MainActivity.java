@@ -32,6 +32,16 @@ import android.webkit.JavascriptInterface;
 import android.webkit.ServiceWorkerClient;
 import android.webkit.ServiceWorkerController;
 import android.webkit.WebResourceResponse;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.IntentFilter;
+import android.content.pm.PackageInstaller;
+import android.provider.Settings;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -199,7 +209,39 @@ public class MainActivity extends Activity {
     DownloadManager dm() { return (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE); }
 
     class Lib {
-        @JavascriptInterface public String version() { return "2"; }
+        @JavascriptInterface public String version() { return "3"; }
+
+        // ---------- «تحديث البرنامج»: the newest musahhih.apk from the project's own GitHub releases, installed over this one ----------
+        /** this app's build number (the release tag musahhih-vN carries the same N) */
+        @JavascriptInterface public String appVersion() {
+            try { android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0); return String.valueOf(Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : (long) pi.versionCode); } catch (Exception e) { return "0"; }
+        }
+        /** downloads the new version; only this project's own release files are accepted */
+        @JavascriptInterface public String update(String url) {
+            if (url == null || !url.matches("https://github\\.com/AHMEDELSHEWI/wahy-quran/releases/download/musahhih-v[0-9]{1,6}/musahhih\\.apk")) return "bad";
+            synchronized (MainActivity.this) { if ("dl".equals(upState) || "install".equals(upState)) return "busy"; upState = "dl"; upGot = 0; upTotal = -1; upErr = ""; }
+            new Thread(() -> download(url)).start();
+            return "started";
+        }
+        /** {s: idle|dl|ready|perm|install|fail, b: bytes, t: total, e: error} */
+        @JavascriptInterface public String updateState() {
+            JSONObject o = new JSONObject();
+            try { o.put("s", upState); o.put("b", upGot); o.put("t", upTotal); o.put("e", upErr); } catch (Exception ignored) { }
+            return o.toString();
+        }
+        /** opens Android's installer for the downloaded file; first asks Android to let this app install updates, if it may not yet */
+        @JavascriptInterface public String installNow() {
+            File f = updateFile();
+            if (!f.exists() || f.length() < 100000) return "nofile";
+            if (!getPackageManager().canRequestPackageInstalls()) {
+                upState = "perm";
+                runOnUiThread(() -> { try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } catch (Exception e) { openOutside(Uri.parse("package:" + getPackageName())); } });
+                return "perm";
+            }
+            upState = "install";
+            new Thread(() -> install(f)).start();
+            return "install";
+        }
 
         /** a copy of the reader's place (page, riwaya, khatmat) kept by the app itself, so it survives if the WebView storage is lost */
         @JavascriptInterface public String keep(String k, String v) {
@@ -274,6 +316,71 @@ public class MainActivity extends Activity {
             new File(libDir(), key + ".pdf").delete();
             return "ok";
         }
+    }
+
+    volatile String upState = "idle", upErr = "";
+    volatile long upGot = 0, upTotal = -1;
+    static final String UP_DONE = "io.github.ahmedelshewi.musahhih.UPDATE_DONE";
+    BroadcastReceiver upReceiver;
+
+    File updateFile() { return new File(getCacheDir(), "musahhih-update.apk"); }
+
+    void download(String url) {
+        File part = new File(getCacheDir(), "musahhih-update.part"), done = updateFile();
+        try {
+            HttpURLConnection c = null; URL u = new URL(url);
+            for (int hop = 0; hop < 5; hop++) {                  // GitHub sends the file from its own download host
+                c = (HttpURLConnection) u.openConnection(); c.setInstanceFollowRedirects(false); c.setConnectTimeout(20000); c.setReadTimeout(30000);
+                int code = c.getResponseCode();
+                if (code / 100 == 3) { String loc = c.getHeaderField("Location"); c.disconnect(); u = new URL(u, loc); if (!"https".equals(u.getProtocol())) throw new IOException("http"); continue; }
+                if (code != 200) throw new IOException("HTTP " + code);
+                break;
+            }
+            upTotal = c.getContentLengthLong();
+            try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(part)) {
+                byte[] b = new byte[65536]; int n; long got = 0;
+                while ((n = in.read(b)) > 0) { out.write(b, 0, n); got += n; upGot = got; }
+            }
+            c.disconnect();
+            if (part.length() < 100000 || (upTotal > 0 && part.length() != upTotal)) throw new IOException("short");
+            done.delete(); if (!part.renameTo(done)) throw new IOException("rename");
+            upState = "ready";
+        } catch (Exception e) { part.delete(); upErr = String.valueOf(e.getMessage()); upState = "fail"; }
+    }
+
+    void install(File f) {
+        try {
+            PackageInstaller pi = getPackageManager().getPackageInstaller();
+            PackageInstaller.SessionParams sp = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+            sp.setAppPackageName(getPackageName());
+            int id = pi.createSession(sp);
+            try (PackageInstaller.Session ss = pi.openSession(id)) {
+                try (InputStream in = new FileInputStream(f); OutputStream out = ss.openWrite("musahhih.apk", 0, f.length())) {
+                    byte[] b = new byte[65536]; int n; while ((n = in.read(b)) > 0) out.write(b, 0, n); ss.fsync(out);
+                }
+                runOnUiThread(this::listenInstall);
+                Intent cb = new Intent(UP_DONE).setPackage(getPackageName());
+                int fl = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
+                ss.commit(PendingIntent.getBroadcast(this, 7, cb, fl).getIntentSender());
+            }
+        } catch (Exception e) { upErr = String.valueOf(e.getMessage()); upState = "fail"; }
+    }
+
+    /** Android answers the install here: its confirm screen is shown, then success (the app restarts) or the reason it failed */
+    void listenInstall() {
+        if (upReceiver != null) return;
+        upReceiver = new BroadcastReceiver() {
+            @Override public void onReceive(Context ctx, Intent it) {
+                int st = it.getIntExtra(PackageInstaller.EXTRA_STATUS, -999);
+                if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                    Intent confirm = it.getParcelableExtra(Intent.EXTRA_INTENT);
+                    if (confirm != null) { confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); try { startActivity(confirm); } catch (Exception e) { upErr = "confirm"; upState = "fail"; } }
+                } else if (st == PackageInstaller.STATUS_SUCCESS) { upState = "idle"; updateFile().delete(); }
+                else { String m = it.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE); upErr = (st == PackageInstaller.STATUS_FAILURE_ABORTED ? "aborted" : String.valueOf(m)); upState = "fail"; }
+            }
+        };
+        IntentFilter fi = new IntentFilter(UP_DONE);
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(upReceiver, fi, Context.RECEIVER_NOT_EXPORTED); else registerReceiver(upReceiver, fi);
     }
 
     int stateOf(long id) {
