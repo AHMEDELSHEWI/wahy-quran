@@ -1153,7 +1153,8 @@ function renderImage(list){
     // the page is shown as soon as its picture is here; reading its words (a second or two on a phone) comes just after,
     // unless the text is hidden, when the cover must be on the page before the page is seen
     const after=()=>{ const S=SETDATA[pv]; if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); drawOverlay(); fitPage(); if(pv==='img1405'&&!Own.isOwn(ni.dataset.src)&&!ni.dataset.sh&&S&&S.boxes&&S.boxes[pp]&&!new URLSearchParams(location.search).has('nosharp')) sharpenImg(ni); };
-    if(IMGSET[pv].riw) ni.onload=()=>{ ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc) pc.querySelectorAll('.pload').forEach(e=>e.remove()); fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R();
+    if(IMGSET[pv].riw){ const pc0=ni.closest('.pic'); if(pc0&&!(ni.complete&&ni.naturalWidth)){ let ar=0.69; try{ ar=+localStorage.getItem('mus.riwar')||ar; }catch(e){} pc0.style.aspectRatio=String(ar); pc0.dataset.ratio=ar; fitPage(); } }
+    if(IMGSET[pv].riw) ni.onload=()=>{ ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc){ pc.querySelectorAll('.pload').forEach(e=>e.remove()); pc.style.aspectRatio=''; const r=ni.naturalWidth/ni.naturalHeight; pc.dataset.ratio=r; try{ localStorage.setItem('mus.riwar',r.toFixed(4)); }catch(e){} } fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R();
       setTimeout(()=>{ if($('pimg')!==ni) return; const S=SETDATA[pv]; if(S&&LAY) S.boxes[pp]=RiwPage.boxes(ni,pp,LAY.pages[pp-1],idx); drawOverlay();
         // the same page again from the original PDF on this device, at its own sharpness
         if(!ni.dataset.pdf) RiwPage.pdfPage(pp).then(u=>{ if(u&&$('pimg')===ni){ ni.dataset.pdf='1'; ni.src=u; riwNote(); } else if(u) URL.revokeObjectURL(u); }).catch(()=>{}); },40); };
