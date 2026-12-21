@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=5;
+const VER=6;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -24,6 +24,11 @@ function core(D,spec){
     for(;i!==lim;i+=step){ if(f[i]<0.08&&g[i]<0.12){ if(++n>=thr) return i-step*(n-1); } else n=0; } return null; };
   const thx=Math.max(2,Math.round(W*0.006)), thy=Math.max(2,Math.round(H*0.004));
   let L=bandIn(cF,iF,0,1,Math.floor(W*0.3),thx,'l'), R=bandIn(cF,iF,W-1,-1,Math.floor(W*0.7),thx,'r'), T=bandIn(rF,riF,0,1,Math.floor(H*0.25),thy,'t'), B=bandIn(rF,riF,H-1,-1,Math.floor(H*0.75),thy,'b');
+  if(L!=null&&R!=null&&OUT.l!=null&&OUT.r!=null&&R-L>W*0.45){ // the frame's own height: follow the side bands up and down from the middle (a coloured strip above the frame, as in a book's page, is not its top)
+    const sideAt=y=>{ let a=0,n=0; for(const [x0,x1] of [[OUT.l,L],[R,OUT.r]]) for(let x=Math.min(x0,x1);x<=Math.max(x0,x1);x++){ const j=y*W+x; a+=col[j]|ink[j]; n++; } return n?a/n:0; };
+    const tol=Math.max(4,Math.round(H*0.012)); let up=Math.floor(H/2), g=0, top=up; for(let y=up;y>=0;y--){ if(sideAt(y)>0.25){ top=y; g=0; } else if(++g>tol) break; }
+    let bot=up; g=0; for(let y=up;y<H;y++){ if(sideAt(y)>0.25){ bot=y; g=0; } else if(++g>tol) break; }
+    if(bot-top>H*0.5){ const T2=bandIn(rF,riF,top,1,Math.floor(H*0.5),thy,'t'), B2=bandIn(rF,riF,bot,-1,Math.floor(H*0.5),thy,'b'); if(T2!=null) T=T2; if(B2!=null) B=B2; } }
   let framed=L!=null&&R!=null&&T!=null&&B!=null&&R-L>W*0.45&&B-T>H*0.55;
   if(!framed){ // no frame found: the text's own extent
     const cs=new Float32Array(W); for(let y=Math.floor(H*0.15);y<H*0.85;y++) for(let x=0;x<W;x++) cs[x]+=ink[y*W+x];
