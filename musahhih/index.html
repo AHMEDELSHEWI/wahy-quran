@@ -785,8 +785,8 @@ function openWord(k,wi){
   const errs=(lastErrs[k]||[]).filter(e=>wi<0||(wordOfChar(a,e.uth[0])<=wi&&wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1))>=wi));
   if(errs.length){ h+='<h3>الخطأ في تلاوتك هنا</h3>'; for(const e of errs){ const x=describe(e); h+='<div class="err'+(e.sev==='red'?'':' yellow')+'"><div><span class="t">'+x.t+'</span>'+(x.r?'<span class="tag">'+esc(x.r)+'</span>':'')+'</div><div>'+esc(x.d)+'</div>'+evidence(e)+'</div>'; } }
   const QH=qirHTML(a,wi); if(window.Ada){ const q0=QH.split('<details')[0]; SEC.dur+=Ada.html(a,wi,/في هذه الكلمة/.test(q0)?q0.replace(/<[^>]+>/g,' '):''); }
-  if(window.Durus&&Durus.ready()) SEC.dur+=Durus.wordHTML(a,pageOf(a),wi>=0?words[wi]:''); const R=Mutashabih.find(ai,wi,6);
-  if(wi>=0&&window.Gharib) SEC.mean+='<h3>معنى الكلمة</h3><div id="wgh"></div>';
+  if(window.Durus&&Durus.ready()) SEC.dur+=Durus.wordHTML(a,pageOf(a),wi>=0?words[wi]:''); let R=Mutashabih.find(ai,wi,6); if(!R.length&&wi>=0) R=Mutashabih.find(ai,-1,6);   // none at this word: the ayah's own
+  if(wi>=0&&window.Gharib) SEC.mean+='<div id="wgh"></div>';
   if(window.Dawabit&&Dawabit.ready()){ const dw=Dawabit.ayahHTML(a.s,a.a); if(dw) SEC.mut+=dw; }
   const ERRH=h; h=''; if(R.length){ mutN=R.length; h+='<h3>المتشابهات في نص المصحف</h3>';
     const r0=R[0], n=R.length;
