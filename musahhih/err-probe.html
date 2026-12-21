@@ -1,0 +1,7 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>فحص أخطاء الصفحة</title>
+<body style="font:14px monospace;background:#fff"><pre id="o">…</pre><iframe id="f" style="width:420px;height:700px;border:1px solid #ccc"></iframe>
+<script>const o=document.getElementById('o'), f=document.getElementById('f'), L=[]; const log=s=>{ L.push(s); o.textContent=L.join('\n'); };
+f.addEventListener('load',()=>{ const w=f.contentWindow; log('loaded'); setTimeout(()=>log('img: '+(w.document.getElementById('pimg')||{}).outerHTML?.slice(0,300)),6000); });
+const q=location.search.slice(1)||'page=430&word=34:15:2';
+f.src='index.html?'+q; const hook=()=>{ try{ const w=f.contentWindow; if(!w||w.__h) return; w.__h=1; w.addEventListener('error',e=>log('ERR '+e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno)); w.addEventListener('unhandledrejection',e=>log('REJ '+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))); const ce=w.console.error; w.console.error=(...a)=>{ log('console.error '+a.map(String).join(' ')); ce.apply(w.console,a); }; }catch(e){ log('hook '+e); } };
+const iv=setInterval(hook,5); setTimeout(()=>clearInterval(iv),4000);</script></body></html>
