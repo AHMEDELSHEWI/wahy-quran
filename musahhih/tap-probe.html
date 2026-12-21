@@ -26,12 +26,14 @@ const NAMES={warsh:'ورش',qalun:'قالون',bazzi:'البزي (وقنبل)',d
     const wl=r.items.length; row(m,p,s.framed?'نعم':'لا',s.ringsOk+' سطرًا وافق، '+s.ringsFound+' من '+s.ringsWant,s.cuts?Math.round(100*s.clean/s.cuts)+'٪':'—',s.notes,wl+' عنصرًا، '+ms_+' م.ث');
     if(show) draw(m,p,o,r); } };
   function row(...c){ const tr=document.createElement('tr'); tr.innerHTML=c.map((x,i)=>'<td>'+(i===0?NAMES[x]||x:x)+'</td>').join(''); $('t').appendChild(tr); }
-  function draw(m,p,o,r){ const d=document.createElement('div'); d.className='pg'; const im=new Image(); im.src=r.src||''; d.appendChild(im);
-    const pct=v=>(v*100).toFixed(2)+'%'; let k=0;
-    for(const [key,w,x0,x1,y0,y1] of r.items){ if(String(key).startsWith('S:')) continue; const e=document.createElement('i'); e.className=w<0?'r':(k++%2?'a':'b'); e.style.cssText='left:'+pct(x0)+';width:'+pct(x1-x0)+';top:'+pct(y0)+';height:'+pct(y1-y0);
-      const a=idx[key]; e.title=key+':'+w+' '+(a&&w>=0?a.u.split(' ')[w]:''); if(Q.has('lab')&&a&&w>=0){ const sp=document.createElement('span'); sp.textContent=a.u.split(' ')[w]; e.appendChild(sp); } d.appendChild(e); }
-    for(const [key,w,x0,y0,x1,y1] of r.notes){ const e=document.createElement('i'); e.className='n'; e.style.cssText='left:'+pct(x0)+';width:'+pct(x1-x0)+';top:'+pct(y0)+';height:'+pct(y1-y0); const a=idx[key]; const sp=document.createElement('span'); sp.textContent='← '+(a&&w>=0?a.u.split(' ')[w]:key); e.appendChild(sp); d.appendChild(e); }
-    const c=document.createElement('div'); c.className='cap'; c.textContent=(NAMES[m]||m)+'، صفحة '+p; d.appendChild(c); $('v').appendChild(d); }
+  // one canvas per page (the snapshot of this page stays short): the picture, words in alternating colours, rings orange, notes red with their word
+  function draw(m,p,o,r){ const im=new Image(); im.onload=()=>{ const W=wpx, H=Math.round(im.naturalHeight*wpx/im.naturalWidth), c=document.createElement('canvas'); c.width=W; c.height=H; c.style.cssText='margin:6px;border:1px solid #ddd;vertical-align:top'; const x=c.getContext('2d'); x.drawImage(im,0,0,W,H);
+      let k=0; x.font='10px sans-serif'; x.textAlign='center';
+      for(const [key,w,x0,x1,y0,y1] of r.items){ if(String(key).startsWith('S:')) continue; x.fillStyle=w<0?'rgba(255,160,0,.35)':(k++%2?'rgba(0,120,255,.18)':'rgba(0,170,80,.18)'); x.fillRect(x0*W,y0*H,(x1-x0)*W,(y1-y0)*H); x.strokeStyle='rgba(0,0,0,.35)'; x.strokeRect(x0*W,y0*H,(x1-x0)*W,(y1-y0)*H);
+        const a=idx[key]; if(Q.has('lab')&&a&&w>=0){ x.fillStyle='#000'; x.fillText(a.u.split(' ')[w],(x0+x1)/2*W,y0*H+10); } }
+      for(const [key,w,x0,y0,x1,y1] of r.notes){ x.strokeStyle='#d00'; x.lineWidth=2; x.strokeRect(x0*W,y0*H,(x1-x0)*W,(y1-y0)*H); const it=r.items.find(i=>i[0]===key&&i[1]===w); if(it){ x.beginPath(); x.moveTo((x0+x1)/2*W,y0*H); x.lineTo((it[2]+it[3])/2*W,(it[4]+it[5])/2*H); x.stroke(); } x.lineWidth=1; }
+      x.fillStyle='#000'; x.font='14px sans-serif'; x.textAlign='right'; x.fillText((NAMES[m]||m)+'، صفحة '+p,W-6,16); $('v').appendChild(c); };
+    im.src=r.src||''; }
   await Promise.all([one(),one(),one()]); if(RIW0) localStorage.setItem('mus.riw',RIW0); else localStorage.removeItem('mus.riw');
   let h='<b>الخلاصة</b> (السطور التي وافقت فيها أرقامُ الآيات المكتشفة المتوقَّعَ، ونسبة الفواصل الواقعة في فراغ حقيقي):<br>';
   for(const m of ms){ const T=tot[m]; if(!T) continue; h+=(NAMES[m]||m)+': قُرئت '+T.ok+' من '+T.pg+' صفحات؛ الفواصل في فراغ '+(T.cu?Math.round(100*T.cl/T.cu):0)+'٪<br>'; }
