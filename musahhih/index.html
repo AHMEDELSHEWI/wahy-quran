@@ -1071,8 +1071,8 @@ const RSRC=()=>{ try{ return localStorage.getItem('mus.riwSrc')==='taysir'?'tays
 const TAYM=()=>view==='imgriw'&&RSRC()==='taysir'&&!(RIWF&&page===1)&&window.RiwPage&&!!RiwPage.tay();
 // the scans' own front leaves (looked at Dec 21): 1405 print = binding cover, title page; green print = opening ornament page, title page (no binding photo in that upload)
 const SCANFRONT={img1405:['غلاف المجلد','صفحة العنوان'],imggreen:['صفحة الافتتاح','صفحة العنوان']};
-const SFRONT=()=>{ const c=IMGSET[view]; if(!c||!c.scan||!SCANFRONT[view]) return 0; try{ return Math.min(SCANFRONT[view].length,c.an().OFF|0); }catch(e){ return 0; } };
-const FRONTNOW=()=>RIWF>0&&page===1, FRONTLABEL=()=>view==='imgriw'&&window.RiwPage?RiwPage.frontLabel(1-RIWF):(SCANFRONT[view]||[])[SFRONT()-RIWF]||'صفحة العنوان';
+const SFRONT=()=>{ const c=IMGSET[view]; if(!c||!c.scan||!SCANFRONT[view]) return 0; try{ return (c.an().OFF|0)+1; }catch(e){ return 0; } };   // leaves 0..OFF come before page 1 (leaf OFF+1)
+const FRONTNOW=()=>RIWF>0&&page===1, FRONTLABEL=()=>view==='imgriw'&&window.RiwPage?RiwPage.frontLabel(1-RIWF):(SCANFRONT[view]||[])[SFRONT()-RIWF]||'قبل سورة الفاتحة';
 let RIWF=0; const FRONTMAX=()=>view==='imgriw'?(window.RiwPage&&RiwPage.cur()?RiwPage.front():0):SFRONT(), EP=p=>(view==='imgriw'&&RIWF&&page===1&&p===1)?1-RIWF:p;
 let view=PRINT; try{ const v=localStorage.getItem('mus.view4'); view=(v==='imgtaj')?v:PRINT; if(v==='imgriw'&&window.RiwPage) RiwPage.ready.then(()=>{ if(RiwPage.cur()&&view===PRINT){ view='imgriw'; render(); } else markViews(); }); else if(window.RiwPage) RiwPage.ready.then(()=>markViews()); }catch(e){}
 let TFRAME=true; try{ TFRAME=localStorage.getItem('mus.tframe')!=='0'; }catch(e){}
