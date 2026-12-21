@@ -55,10 +55,10 @@
 
   function html(){
     const chip=t=>'<button class="tf'+(t[0]===cur?' on':'')+'" data-tf="'+t[0]+'"'+'>'+esc(t[1])+'</button>';
-    return '<h3 id="tafsirH">التفسير</h3>'
-      +'<div class="tfl">'+LIST.filter(t=>t[3]&&t[2]==='ar').map(chip).join('')+'</div>'
-      +'<div class="tfl">'+LIST.filter(t=>t[3]&&t[2]==='en').map(chip).join('')+'</div>'
-      +'<details class="tfmore"><summary>تفاسير أخرى</summary><div class="tfl">'+LIST.filter(t=>!t[3]).map(chip).join('')+'</div></details>'
+    // his ask (Dec 21): one tafsir open, the main ones as small buttons in one row, the rest (and the English ones) behind «تفاسير أخرى»; no second «التفسير» heading under the tab
+    return '<div id="tafsirH" hidden></div>'
+      +'<div class="tfl tfmain">'+LIST.filter(t=>t[3]&&t[2]==='ar').map(chip).join('')+'</div>'
+      +'<details class="tfmore"><summary>تفاسير أخرى</summary><div class="tfl">'+LIST.filter(t=>!(t[3]&&t[2]==='ar')).map(chip).join('')+'</div></details>'
       +'<div id="tfBox" class="tfbox"></div>';
   }
 
