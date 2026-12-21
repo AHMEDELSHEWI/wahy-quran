@@ -27,7 +27,7 @@ const NAMES={warsh:'ورش',qalun:'قالون',bazzi:'البزي (وقنبل)',d
     if(show) draw(m,p,o,r); } };
   function row(...c){ const tr=document.createElement('tr'); tr.innerHTML=c.map((x,i)=>'<td>'+(i===0?NAMES[x]||x:x)+'</td>').join(''); $('t').appendChild(tr); }
   // one canvas per page (the snapshot of this page stays short): the picture, words in alternating colours, rings orange, notes red with their word
-  function draw(m,p,o,r){ const im=new Image(); im.onload=()=>{ const W=wpx, H=Math.round(im.naturalHeight*wpx/im.naturalWidth), c=document.createElement('canvas'); c.width=W; c.height=H; c.style.cssText='margin:6px;border:1px solid #ddd;vertical-align:top'; const x=c.getContext('2d'); x.drawImage(im,0,0,W,H);
+  function draw(m,p,o,r){ const im=new Image(); im.onload=()=>{ const W=wpx, H=Math.round(im.naturalHeight*wpx/im.naturalWidth), c=document.createElement('canvas'); c.width=W; c.height=H; c.style.cssText='margin:6px;border:1px solid #ddd;vertical-align:top'; const x=c.getContext('2d'); x.drawImage(im,0,0,W,H); if(Q.has('raw')){ const cap=document.createElement('div'); cap.textContent=m+' '+p; document.body.appendChild(cap); document.body.appendChild(c); return; }
       let k=0; x.font='10px sans-serif'; x.textAlign='center';
       for(const [key,w,x0,x1,y0,y1] of r.items){ if(String(key).startsWith('S:')) continue; x.fillStyle=w<0?'rgba(255,160,0,.35)':(k++%2?'rgba(0,120,255,.18)':'rgba(0,170,80,.18)'); x.fillRect(x0*W,y0*H,(x1-x0)*W,(y1-y0)*H); x.strokeStyle='rgba(0,0,0,.35)'; x.strokeRect(x0*W,y0*H,(x1-x0)*W,(y1-y0)*H);
         const a=idx[key]; if(Q.has('lab')&&a&&w>=0){ x.fillStyle='#000'; x.fillText(a.u.split(' ')[w],(x0+x1)/2*W,y0*H+10); } }
