@@ -23,7 +23,7 @@ const IT={
   rawh:['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','رواية روح عن يعقوب',0],
   ruways:['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','رواية روح، وبالهامش ما خالفه فيه رويس',1],
   khalaf_al_ashir:['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','رواية حفص، وبالهامش قراءة خلف العاشر',1]};
-let M=null, LD=null; const ready=(async()=>{ try{ M=(await (await fetch('data/mushafs.json?v=1')).json()).items; }catch(e){ M={}; } try{ LD=await (await fetch('data/library.json?v=5')).json(); }catch(e){ LD={}; } })();
+let M=null, LD=null; const ready=(async()=>{ try{ M=(await (await fetch('data/mushafs.json?v=2')).json()).items; }catch(e){ M={}; } try{ LD=await (await fetch('data/library.json?v=5')).json(); }catch(e){ LD={}; } })();
 const riw=()=>{ try{ return localStorage.getItem('mus.riw')||'hafs'; }catch(e){ return 'hafs'; } };
 const BASE={'bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334':'رواية ورش','bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333':'رواية قالون','20191016_20191016_1330':'رواية البزي','zzzzzzzzzzzzzzzzzzzzz16_20191016_1331':'رواية الدوري عن أبي عمرو',
   '20191016_20191bbbbbbbbbbbbbbbbbbbbbb':'رواية هشام','201910xxxxxxxxxxxxxxxxxxxxxx016_1332':'رواية حفص','mashaf-khalf-an-hamzat-min-alshshatibia-hd':'رواية خلف عن حمزة','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz':'رواية أبي الحارث',
@@ -55,11 +55,27 @@ async function doc(c){ if(DOC&&DOCID===c.id) return DOC; if(DOC){ try{ DOC.destr
   const pj=await pdfjs(), own=window.OwnLib?await window.OwnLib.get('u:'+c.id):null, k=own?'':savedKey(c.id); if(!own&&!k) return null;
   DOC=own?await window.OwnLib.doc(pj,own):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; DOCID=c.id; return DOC; }
 // the page drawn from the PDF: as wide as the screen can show sharply (up to 2400 px, 16 million pixels at most); a picture URL
-async function pdfPage(p){ const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null) return null; const d=await doc(c); if(!d||n+1>d.numPages) return null;
-  const pg=await d.getPage(n+1), v0=pg.getViewport({scale:1}), want=Math.min(2400,Math.max(1200,Math.min(innerWidth,760)*Math.min(devicePixelRatio||1,3)*1.5));
+async function pdfPage(p){ const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null) return null; const d=await doc(c); if(!d||n+1>d.numPages) return null; return draw(d,n+1); }
+async function draw(d,k){
+  const pg=await d.getPage(k), v0=pg.getViewport({scale:1}), want=Math.min(2400,Math.max(1200,Math.min(innerWidth,760)*Math.min(devicePixelRatio||1,3)*1.5));
   const sc=Math.min(want/v0.width,Math.sqrt(16e6/(v0.width*v0.height))), vp=pg.getViewport({scale:sc}), cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height);
   await pg.render({canvasContext:cv.getContext('2d',{alpha:false}),viewport:vp}).promise;
   return await new Promise(r=>cv.toBlob(b=>{ cv.width=cv.height=0; r(b?URL.createObjectURL(b):null); },'image/jpeg',0.95)); }
+// Masahif al-Taysir (his ask Dec 21: «لكل رواية مصحف التيسير pdf»): the publisher gives each riwaya as a free PDF; he downloads it
+// once and picks it, and its page is drawn from his own copy at the same Madinah page. Where its pages begin in the file is not known
+// from here, so he can move the match by a page once, and it is remembered for that file.
+const TAY={qalun:['TayseerKaloon','قالون عن نافع'],warsh:['TayseerWarsh','ورش عن نافع من طريق الأزرق'],bazzi:['TayseerKathir','قراءة ابن كثير (البزي وقنبل)'],qunbul:['TayseerKathir','قراءة ابن كثير (البزي وقنبل)'],
+  duri_abi_amr:['TayseerDoryBasry','الدوري عن أبي عمرو'],susi:['TayseerSosy','السوسي عن أبي عمرو'],hisham:['TayseerHesham','هشام عن ابن عامر'],ibn_dhakwan:['TayseerThakwan','ابن ذكوان عن ابن عامر'],
+  shuba:['TayseerAsem','قراءة عاصم (شعبة وحفص)'],khalaf_an_hamza:['TayseerKhalafHamza','خلف عن حمزة'],khallad:['TayseerKhallad','خلاد عن حمزة'],abu_al_harith:['TayseerKesay','قراءة الكسائي'],duri_kisai:['TayseerKesay','قراءة الكسائي'],
+  ibn_wardan:['TayseerJafar','قراءة أبي جعفر'],ibn_jammaz:['TayseerJafar','قراءة أبي جعفر'],rawh:['TayseerYakob','قراءة يعقوب'],ruways:['TayseerYakob','قراءة يعقوب'],khalaf_al_ashir:['TayseerKhalaf10','قراءة خلف العاشر']};
+function tay(){ const t=TAY[riw()]; return t?{key:t[0],title:t[1],id:'taysir:'+t[0],url:'http://www.alwa7y.com/downloads/'+t[0]+'.pdf'}:null; }
+let TDOC=null, TDID='';
+async function tdoc(){ const t=tay(); if(!t||!window.OwnLib) return null; if(TDOC&&TDID===t.id) return TDOC; const own=await window.OwnLib.get('u:'+t.id); if(!own) return null;
+  if(TDOC){ try{ TDOC.destroy(); }catch(e){} TDOC=null; } TDOC=await window.OwnLib.doc(await pdfjs(),own); TDID=t.id; return TDOC; }
+const toff=k=>{ try{ return +(localStorage.getItem('mus.toff.'+k)||0); }catch(e){ return 0; } };
+function tshift(d){ const t=tay(); if(!t) return; try{ localStorage.setItem('mus.toff.'+t.key,String(toff(t.key)+d)); }catch(e){} }
+async function hasTay(){ const t=tay(); return !!(t&&window.OwnLib&&await window.OwnLib.get('u:'+t.id)); }
+async function taysirPage(p){ const t=tay(); if(!t) return null; const d=await tdoc(); if(!d) return null; const k=p+toff(t.key); if(k<1||k>d.numPages) return null; return draw(d,k); }
 // where the fifteen lines are: the rows of ink in the middle of the page (the margin notes stand at the sides), then the widest run
 // of inked columns inside them. Each line's words share its width by their letters, from the right.
 function frame(img){ try{ const w=240, h=Math.round(img.naturalHeight*w/img.naturalWidth), cv=document.createElement('canvas'); cv.width=w; cv.height=h; const x=cv.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,w,h);
@@ -78,5 +94,5 @@ function front(){ const c=cur(); return c?nfront(c):0; }
 function frontLabel(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n===0&&!NOCOV[c.id]?'غلاف المجلد':'صفحة العنوان'; }
 // what the word reader needs for this page: a name for the picture, and the picture at a width it can read (pixels readable)
 function lay(p){ const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null||p<1) return null; return {key:c.id+':'+n,urls:[pg(c,n,1000),pg(c,n,1200)],margin:c.margin}; }
-window.RiwPage={ready,cur,lay,has:r=>!!(IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
+window.RiwPage={ready,cur,lay,tay,hasTay,taysirPage,tshift,has:r=>!!(IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
 })();
