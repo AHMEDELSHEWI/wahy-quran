@@ -191,9 +191,12 @@ async function manifest(item){ const k='man:'+item; if(MF[k]) return MF[k]; MF[k
       const walk=x=>{ if(!x||typeof x!=='object') return; if(x.type==='Canvas') cv.push(x); for(const q of ['items']) if(Array.isArray(x[q])) x[q].forEach(walk); }; walk(j);
       v=cv.map(c=>{ try{ const b=c.items[0].items[0].body, s=b.service&&b.service[0]; return (s&&(s.id||s['@id']))||''; }catch(e){ return ''; } });
       if(v.length){ put(k,v); return v; } }catch(e){} MF[k]=null; return null; })(); return MF[k]; }
+// last of all, the archive's plain page picture through images.weserv.nl, an open image cache that lets pages read the pixels of
+// public pictures (several of Damra's items answer 500 to every readable route, Dec 21); only the archive's public address is sent
+const weserv=(item,leaf,doc)=>'https://images.weserv.nl/?url='+encodeURIComponent('archive.org/download/'+item+(doc?'/'+encodeURIComponent(doc):'')+'/page/n'+leaf+'_w1000.jpg')+'&w=1000';
 async function archiveUrls(item,leaf,doc){ const out=[]; if(!doc){ const m=await manifest(item); if(m&&m[leaf]) out.push(m[leaf]+'/full/1000,/0/default.jpg'); }
-  const b=await jp2(item,doc); if(!b) return out; const n=String(leaf).padStart(4,'0'), E=encodeURIComponent;
+  const b=await jp2(item,doc); if(!b) return out.concat([weserv(item,leaf,doc)]); const n=String(leaf).padStart(4,'0'), E=encodeURIComponent;
   return out.concat(['https://archive.org/download/'+E(item)+'/'+E(b+'_jp2.zip')+'/'+E(b+'_jp2')+'/'+E(b+'_'+n+'.jp2')+'&ext=jpg&reduce=1',
-    'https://iiif.archive.org/image/iiif/2/'+E(item+'/'+b+'_jp2.zip/'+b+'_jp2/'+b+'_'+n+'.jp2')+'/full/1000,/0/default.jpg']); }
+    'https://iiif.archive.org/image/iiif/2/'+E(item+'/'+b+'_jp2.zip/'+b+'_jp2/'+b+'_'+n+'.jp2')+'/full/1000,/0/default.jpg',weserv(item,leaf,doc)]); }
 window.WordMap={VER,archiveUrls,page,spec,toPx,notesPx,hit,analyze,run};
 })();
