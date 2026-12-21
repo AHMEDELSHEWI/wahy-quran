@@ -139,7 +139,7 @@ self.onmessage=async e=>{ const {id,urls,bmp,spec,aw}=e.data; let err='';
   const read=async b=>{ const s=Math.min(1,(aw||1000)/b.width), W=Math.round(b.width*s), H=Math.round(b.height*s), c=new OffscreenCanvas(W,H), x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); return analyze({data:d.data,W,H},spec); };
   try{ if(bmp){ self.postMessage({id,r:await read(bmp)}); return; }
     for(let round=0;round<3;round++){ if(round) await new Promise(z=>setTimeout(z,2000*round));   // the archive is sometimes busy: two more rounds
-    for(const u of urls||[]){ try{ const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok){ err='http '+r.status; continue; } const b=await createImageBitmap(await r.blob()); self.postMessage({id,r:await read(b),u}); return; }catch(x){ err=String(x&&x.message||x); } } }
+    for(const u0 of urls||[]){ const u=u0.split('#')[0]; try{ const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok){ err+=(err?' | ':'')+new URL(u).host+' '+r.status; continue; } const b=await createImageBitmap(await r.blob()); self.postMessage({id,r:await read(b),u:u0}); return; }catch(x){ err+=(err?' | ':'')+String(x&&x.message||x); } } }
     self.postMessage({id,err:err||'no url'}); }catch(x){ self.postMessage({id,err:String(x&&x.stack||x)}); } };`;
 let WK=null, SEQ=0; const WAIT=new Map();
 function worker(){ if(WK) return WK; try{ WK=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'}))); WK.onmessage=e=>{ const f=WAIT.get(e.data.id); if(f){ WAIT.delete(e.data.id); f(e.data); } }; WK.onerror=()=>{}; }catch(e){ WK=null; } return WK; }
@@ -164,8 +164,10 @@ const MEM=new Map(), PEND=new Map();
 async function page(o){ const key=o.key+':v'+VER+(o.tag?':'+o.tag:''); if(o.fresh){ MEM.delete(key); } if(MEM.has(key)) return MEM.get(key); if(PEND.has(key)) return PEND.get(key);
   const pr=(async()=>{ let r=o.fresh?null:await get(key); if(r&&r.v===VER){ MEM.set(key,r); return r; }
     let urls=o.urls||[]; if(o.arch&&!o.bmp){ try{ urls=(await archiveUrls(...o.arch)).concat(urls); }catch(e){} }
+    const kind=u=>(String(u).split('#k=')[1]||'o'), rk='mus.wmr.'+(o.arch?o.arch[0]:'');
+    if(o.arch){ let pref=''; try{ pref=localStorage.getItem(rk)||''; }catch(e){} if(pref) urls=urls.filter(u=>kind(u)===pref).concat(urls.filter(u=>kind(u)!==pref)); }
     const sp=spec(o.lines,o.idx); sp.mark=o.mark||[]; const m=await run({urls,bmp:o.bmp,spec:sp,aw:o.aw||1000},o.bmp?[o.bmp]:[]);
-    if(m.r&&m.r.items&&m.r.items.length){ m.r.src=m.u||''; MEM.set(key,m.r); put(key,m.r); return m.r; }
+    if(m.r&&m.r.items&&m.r.items.length){ m.r.src=m.u||''; if(o.arch&&m.u) try{ localStorage.setItem(rk,kind(m.u)); }catch(e){} MEM.set(key,m.r); put(key,m.r); return m.r; }
     return {err:m.err||'empty'}; })();
   PEND.set(key,pr); try{ return await pr; } finally{ PEND.delete(key); } }
 // the items in the picture's own pixels, as the page code counts them
@@ -193,10 +195,10 @@ async function manifest(item){ const k='man:'+item; if(MF[k]) return MF[k]; MF[k
       if(v.length){ put(k,v); return v; } }catch(e){} MF[k]=null; return null; })(); return MF[k]; }
 // last of all, the archive's plain page picture through images.weserv.nl, an open image cache that lets pages read the pixels of
 // public pictures (several of Damra's items answer 500 to every readable route, Dec 21); only the archive's public address is sent
-const weserv=(item,leaf,doc)=>'https://images.weserv.nl/?url='+encodeURIComponent('archive.org/download/'+item+(doc?'/'+encodeURIComponent(doc):'')+'/page/n'+leaf+'_w1000.jpg')+'&w=1000';
-async function archiveUrls(item,leaf,doc){ const out=[]; if(!doc){ const m=await manifest(item); if(m&&m[leaf]) out.push(m[leaf]+'/full/1000,/0/default.jpg'); }
+const weserv=(item,leaf,doc)=>'https://images.weserv.nl/?url='+encodeURIComponent('archive.org/download/'+item+(doc?'/'+encodeURIComponent(doc):'')+'/page/n'+leaf+'_w1000.jpg')+'&w=1000#k=w';
+async function archiveUrls(item,leaf,doc){ const out=[]; if(!doc){ const m=await manifest(item); if(m&&m[leaf]) out.push(m[leaf]+'/full/1000,/0/default.jpg#k=m'); }
   const b=await jp2(item,doc); if(!b) return out.concat([weserv(item,leaf,doc)]); const n=String(leaf).padStart(4,'0'), E=encodeURIComponent;
-  return out.concat(['https://archive.org/download/'+E(item)+'/'+E(b+'_jp2.zip')+'/'+E(b+'_jp2')+'/'+E(b+'_'+n+'.jp2')+'&ext=jpg&reduce=1',
-    'https://iiif.archive.org/image/iiif/2/'+E(item+'/'+b+'_jp2.zip/'+b+'_jp2/'+b+'_'+n+'.jp2')+'/full/1000,/0/default.jpg',weserv(item,leaf,doc)]); }
+  return out.concat(['https://archive.org/download/'+E(item)+'/'+E(b+'_jp2.zip')+'/'+E(b+'_jp2')+'/'+E(b+'_'+n+'.jp2')+'&ext=jpg&reduce=1#k=j',
+    'https://iiif.archive.org/image/iiif/2/'+E(item+'/'+b+'_jp2.zip/'+b+'_jp2/'+b+'_'+n+'.jp2')+'/full/1000,/0/default.jpg#k=i',weserv(item,leaf,doc)]); }
 window.WordMap={VER,archiveUrls,page,spec,toPx,notesPx,hit,analyze,run};
 })();
