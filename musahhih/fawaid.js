@@ -20,6 +20,9 @@ function dateAr(s){ const d=parseD(s); let g='',h='';
   try{ g=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d); }catch(e){ g=s; }
   try{ h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d); }catch(e){}
   return g+(h?'، '+h:''); }
+// العدد مع المعدود بالفصحى: آية واحدة، آيتان، ثلاث آيات، إحدى عشرة آية
+const N={aya:['آية واحدة','آيتان','آيات','آية'],hissa:['حصة واحدة','حصتان','حصص','حصة'],page:['صفحة واحدة','صفحتان','صفحات','صفحة'],bayt:['بيت واحد','بيتان','أبيات','بيتًا'],kalima:['كلمة واحدة','كلمتان','كلمات','كلمة'],marhala:['مرحلة واحدة','مرحلتان','مراحل','مرحلة'],yawm:['يوم واحد','يومان','أيام','يومًا']};
+const cnt=(n,k)=>{ const w=N[k]; return n===1?w[0]:n===2?w[1]:(n%100>=3&&n%100<=10)?AR(n)+' '+w[2]:AR(n)+' '+w[3]; };
 const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 
 // ---------- واجهة مشتركة ----------
@@ -81,8 +84,8 @@ const MATN=[
   {k:'jazariyya',t:'المقدمة الجزرية',d:'فيما يجب على قارئ القرآن أن يعلمه، لابن الجزري'},
   {k:'tuhfa',t:'تحفة الأطفال',d:'في تجويد القرآن، للجمزوري'}];
 const MT={};   // النصوص المحمّلة
-async function loadMatn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=1'); if(!r.ok) throw new Error('http '+r.status);
-  const j=await r.json(); let n=0; j.flat=[]; j.chapters.forEach((c,ci)=>{ c.from=n+1; c.b.forEach(b=>{ n++; j.flat.push({n,ci,s:b[0],a:b[1]}); }); c.to=n; }); MT[k]=j; return j; }
+async function loadMatn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=2'); if(!r.ok) throw new Error('http '+r.status);
+  const j=await r.json(); let n=0; j.flat=[]; j.chapters.forEach((c,ci)=>{ c.t=String(c.t).replace(/\s*\([٠-٩0-9]+\)\s*/g,' ').replace(/\s+:\s+/,'، ').replace(/^\s*[ًٌٍَُِّْ]+/,'').trim(); c.from=n+1; c.b.forEach(b=>{ n++; j.flat.push({n,ci,s:b[0],a:b[1]}); }); c.to=n; }); MT[k]=j; return j; }
 const mst=()=>LS.get('mus.mutun',{mem:{},mode:'r',cur:{}});
 const IV=[1,2,4,8,16,32,64];   // أيام المراجعة بعد كل تذكّر
 function memOf(k){ const s=mst(); return s.mem[k]||{}; }
@@ -93,7 +96,7 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
   if(!k){ b.innerHTML='<div class="small">نصوص المنظومات كما في المكتبة الشاملة، تقرؤها بيتًا بيتًا، وتحفظها بإخفاء شطر أو بيت، وتراجع ما حفظته في مواعيد متباعدة.</div><div class="lst" style="margin-top:10px"></div>';
     const L=b.querySelector('.lst');
     MATN.forEach(m=>{ const bt=document.createElement('button'); const mm=Object.keys(memOf(m.k)).length, du=dueList(m.k).length;
-      bt.innerHTML='<b>'+esc(m.t)+'</b><small>'+esc(m.d)+'</small><small>'+(mm?'حفظت '+AR(mm)+' بيتًا'+(du?'، وللمراجعة اليوم '+AR(du):''):'لم تحفظ منها شيئًا بعد')+'</small>';
+      bt.innerHTML='<b>'+esc(m.t)+'</b><small>'+esc(m.d)+'</small><small>'+(mm?'حفظت '+cnt(mm,'bayt')+(du?'، وللمراجعة اليوم '+cnt(du,'bayt'):''):'لم تحفظ منها شيئًا بعد')+'</small>';
       bt.onclick=()=>openMutun(m.k); L.appendChild(bt); });
     return; }
   b.innerHTML='<div class="small">جارٍ تحميل النص…</div>';
@@ -101,7 +104,7 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
   const meta=MATN.find(x=>x.k===k), s=mst(); let ci=(s.cur[k]||0); if(n){ const f=j.flat[n-1]; if(f) ci=f.ci; }
   let mode=s.mode||'r', q='', rev=false;
   const head=()=>'<div class="row" style="margin-top:0"><button class="sec" data-a="back">→ المتون</button><b style="font-size:19px;color:var(--green)">'+esc(meta.t)+'</b></div>'
-    +'<div class="small">'+esc(j.author||'')+'، وعدد أبياتها '+AR(j.flat.length)+'. المصدر: '+esc(j.source||'المكتبة الشاملة')+'.</div>'
+    +'<div class="small">'+esc(j.author||'')+'، وعدد أبياتها '+AR(j.flat.length)+'.'+' المصدر: '+esc(j.source||'المكتبة الشاملة')+'.</div>'
     +'<div class="row"><label class="f">الباب<select data-a="ch">'+j.chapters.map((c,i)=>'<option value="'+i+'"'+(i===ci?' selected':'')+'>'+esc(c.t)+' ('+AR(c.from)+'–'+AR(c.to)+')</option>').join('')+'</select></label>'
     +'<label class="f">ابحث في الأبيات<input type="search" data-a="q" placeholder="كلمة من البيت أو رقمه" value="'+esc(q)+'"></label></div>'
     +'<div class="chips" data-a="mode">'+[['r','قراءة'],['a','أخفِ الشطر الثاني'],['s','أخفِ الشطر الأول'],['b','أخفِ البيت كله']].map(x=>'<button type="button" data-m="'+x[0]+'" aria-pressed="'+(mode===x[0]&&!rev)+'">'+x[1]+'</button>').join('')
@@ -116,12 +119,12 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
     if(rev){ const du=dueList(k);
       if(!du.length) return '<div class="card">لا أبيات للمراجعة اليوم. احفظ أبياتًا جديدة، وستعود إليك هنا بعد يوم، ثم يومين، ثم أربعة، وهكذا.</div>';
       const f=j.flat[du[0]-1];
-      return '<div class="card"><h4>بيت '+AR(f.n)+' من '+esc(j.chapters[f.ci].t)+'</h4><div class="small">بقي للمراجعة اليوم '+AR(du.length)+'. اقرأ الشطر الأول، وتذكّر الثاني، ثم اضغط عليه لتتأكد.</div>'
+      return '<div class="card"><h4>بيت '+AR(f.n)+' من '+esc(j.chapters[f.ci].t)+'</h4><div class="small">بقي للمراجعة اليوم '+cnt(du.length,'bayt')+'. اقرأ الشطر الأول، وتذكّر الثاني، ثم اضغط عليه لتتأكد.</div>'
         +'<div class="sh">'+esc(f.s)+'</div><div class="sh a hid">'+esc(f.a)+'</div>'
         +'<div class="row"><button class="pri" data-a="ok" data-n="'+f.n+'">تذكّرته</button><button class="sec" data-a="no" data-n="'+f.n+'">نسيته</button></div></div>'; }
     if(q){ const qq=strip(q).trim(), num=+String(q).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
       const hits=num?j.flat.filter(f=>f.n===num):j.flat.filter(f=>strip(f.s+' '+f.a).includes(qq));
-      h+='<div class="small">'+(hits.length?'وجدت '+AR(hits.length)+' بيتًا':'لم أجد بيتًا فيه هذه الكلمة')+'</div>';
+      h+='<div class="small">'+(hits.length?'وجدت '+cnt(hits.length,'bayt'):'لم أجد بيتًا فيه هذه الكلمة')+'</div>';
       hits.slice(0,80).forEach(f=>{ h+='<div class="small" style="margin-top:8px">'+esc(j.chapters[f.ci].t)+'</div>'+row(f,false,false); }); return h; }
     const c=j.chapters[ci]; h+='<div class="ct">'+esc(c.t)+'</div>';
     j.flat.filter(f=>f.ci===ci).forEach(f=>{ h+=row(f,hidS(f),hidA(f)); });
@@ -194,7 +197,7 @@ const TPL=[
   {name:'القرآن كله، صفحة كل يوم',from:1,to:114,dir:'f',unit:'p',amt:1,days:[0,1,2,3,4,6],near:5,far:5}];
 function planForm(b,P0,onSave){ const c=C(), names=c.D().names; P0=P0||{name:'',from:78,to:114,dir:'b',unit:'a',amt:5,days:[0,1,2,3,4,6],near:5,far:2,start:today(),pre:null};
   const so=v=>names.map((n,i)=>'<option value="'+(i+1)+'"'+(i+1===v?' selected':'')+'>'+AR(i+1)+'. '+esc(n)+'</option>').join('');
-  const AM={a:[1,2,3,4,5,7,10,15,20],p:[0.25,0.5,1,1.5,2,3]}; const amtLbl=(u,v)=>u==='a'?AR(v)+(v===1?' آية':v<=10?' آيات':' آية'):({0.25:'ربع صفحة',0.5:'نصف صفحة',1:'صفحة',1.5:'صفحة ونصف',2:'صفحتان',3:'ثلاث صفحات'})[v];
+  const AM={a:[1,2,3,4,5,7,10,15,20],p:[0.25,0.5,1,1.5,2,3]}; const amtLbl=(u,v)=>u==='a'?cnt(v,'aya'):({0.25:'ربع صفحة',0.5:'نصف صفحة',1:'صفحة',1.5:'صفحة ونصف',2:'صفحتان',3:'ثلاث صفحات'})[v];
   b.innerHTML='<div class="small">اختر نموذجًا جاهزًا أو اكتب خطتك، وسأحسب لك عدد الحصص وتاريخ الختام، وأعيد الجدول بنفسي إذا فاتتك حصة.</div>'
     +'<div class="chips" style="margin:8px 0">'+TPL.map((t,i)=>'<button type="button" data-t="'+i+'">'+esc(t.name)+'</button>').join('')+'</div>'
     +'<div class="row"><label class="f">اسم الخطة<input type="search" id="hfN" value="'+esc(P0.name)+'" placeholder="مثلًا: حفظ جزء عمّ"></label></div>'
@@ -203,8 +206,8 @@ function planForm(b,P0,onSave){ const c=C(), names=c.D().names; P0=P0||{name:'',
     +'<div class="row"><label class="f">مقدار كل حصة بـ<select id="hfU"><option value="a"'+(P0.unit==='a'?' selected':'')+'>الآيات</option><option value="p"'+(P0.unit==='p'?' selected':'')+'>الصفحات</option></select></label><label class="f">المقدار<select id="hfA"></select></label></div>'
     +'<div class="small">أيام الحفظ</div><div class="chips" id="hfW">'+WD.map((w,i)=>'<button type="button" data-d="'+i+'" aria-pressed="'+P0.days.includes(i)+'">'+w+'</button>').join('')+'</div>'
     +'<div class="row"><label class="f">تاريخ البدء<input type="date" id="hfS" value="'+esc(P0.start||today())+'"></label></div>'
-    +'<div class="row"><label class="f">المراجعة القريبة: آخر<select id="hfNr">'+[0,3,5,7,10].map(v=>'<option value="'+v+'"'+(v===P0.near?' selected':'')+'>'+(v?AR(v)+' حصص':'بلا مراجعة قريبة')+'</option>').join('')+'</select></label>'
-    +'<label class="f">المراجعة البعيدة كل يوم<select id="hfFr">'+[0,1,2,3,5,10,20].map(v=>'<option value="'+v+'"'+(v===P0.far?' selected':'')+'>'+(v?AR(v)+(v===1?' صفحة':v<=10?' صفحات':' صفحة'):'بلا مراجعة بعيدة')+'</option>').join('')+'</select></label></div>'
+    +'<div class="row"><label class="f">المراجعة القريبة: آخر<select id="hfNr">'+[0,3,5,7,10].map(v=>'<option value="'+v+'"'+(v===P0.near?' selected':'')+'>'+(v?cnt(v,'hissa'):'بلا مراجعة قريبة')+'</option>').join('')+'</select></label>'
+    +'<label class="f">المراجعة البعيدة كل يوم<select id="hfFr">'+[0,1,2,3,5,10,20].map(v=>'<option value="'+v+'"'+(v===P0.far?' selected':'')+'>'+(v?cnt(v,'page'):'بلا مراجعة بعيدة')+'</option>').join('')+'</select></label></div>'
     +'<details'+(P0.pre?' open':'')+'><summary class="small">عندي محفوظ قديم أريد مراجعته مع الخطة</summary><div class="row"><label class="f">من سورة<select id="hfPF"><option value="0">لا شيء</option>'+so(P0.pre?P0.pre.from:0)+'</select></label><label class="f">إلى سورة<select id="hfPT">'+so(P0.pre?P0.pre.to:114)+'</select></label></div></details>'
     +'<div class="card" id="hfSum"></div><div class="row"><button class="pri" id="hfOk">احفظ الخطة</button></div>';
   const $=id=>b.querySelector('#'+id);
@@ -215,7 +218,7 @@ function planForm(b,P0,onSave){ const c=C(), names=c.D().names; P0=P0||{name:'',
     pre:+$('hfPF').value?{from:Math.min(+$('hfPF').value,+$('hfPT').value),to:Math.max(+$('hfPF').value,+$('hfPT').value)}:null });
   function sum(){ const P=Object.assign({done:[],skip:[]},read()); if(!P.days.length){ $('hfSum').innerHTML='اختر يومًا واحدًا على الأقل.'; return; }
     const segs=pieces(P), sch=schedule(P,segs), A=segs.reduce((t,g)=>t+g.n,0);
-    $('hfSum').innerHTML='<b>'+AR(segs.length)+'</b> حصة، فيها '+AR(A)+' آية، في '+AR(P.days.length)+' أيام من كل أسبوع.<br>الختام المتوقّع: <b>'+esc(dateAr(sch[sch.length-1]||P.start))+'</b>.<br>أول حصة: '+esc(segs[0]?segTxt(segs[0]):''); }
+    $('hfSum').innerHTML=cnt(segs.length,'hissa')+'، فيها '+cnt(A,'aya')+'، في '+cnt(P.days.length,'yawm')+' من كل أسبوع.<br>الختام المتوقّع: <b>'+esc(dateAr(sch[sch.length-1]||P.start))+'</b>.<br>أول حصة: '+esc(segs[0]?segTxt(segs[0]):''); }
   b.onchange=e=>{ if(e.target.id==='hfU') fillA(); sum(); };
   b.onclick=e=>{ const t=e.target.closest('button'); if(!t) return;
     if(t.dataset.d!=null){ t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true'); sum(); return; }
@@ -229,26 +232,26 @@ function openPlan(){ const d=dialog('fwPlan','خطة الحفظ والمراجع
   const ayDone=P.done.reduce((t,x)=>t+((segs[x.i]||{}).n||0),0), ayAll=segs.reduce((t,g)=>t+g.n,0), pct=ayAll?Math.round(100*ayDone/ayAll):0;
   const tdy=today(), doneToday=P.done.filter(x=>x.d===tdy), study=isStudy(P,tdy), started=P.start<=tdy;
   let h='<div class="row" style="margin-top:0"><b style="font-size:19px;color:var(--green);flex:1">'+esc(P.name)+'</b>'+(s.plans.length>1?'<select id="hpSel" style="max-width:48%">'+s.plans.map(x=>'<option value="'+x.id+'"'+(x.id===P.id?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>':'')+'</div>'
-    +'<div class="bar"><i style="width:'+pct+'%"></i></div><div class="small">حفظت '+AR(ayDone)+' آية من '+AR(ayAll)+' ('+AR(pct)+'٪)، وأنهيت '+AR(k)+' حصة من '+AR(segs.length)+'.'
+    +'<div class="bar"><i style="width:'+pct+'%"></i></div><div class="small">'+(k?'حفظت '+cnt(ayDone,'aya')+' من '+AR(ayAll)+' ('+AR(pct)+'٪)، وأنهيت '+cnt(k,'hissa')+' من '+AR(segs.length)+'.':'في الخطة '+cnt(segs.length,'hissa')+'، فيها '+cnt(ayAll,'aya')+'.')
     +(k<segs.length?' الختام المتوقّع: '+esc(dateAr(sch[sch.length-1])):' أتممت الخطة، فبارك الله لك.')+'</div>';
   // حصة اليوم
   if(k<segs.length){ const g=segs[k];
     const when=!started?'تبدأ الخطة '+dateAr(P.start):doneToday.length?'أنجزت حصة اليوم. الحصة القادمة '+dateAr(sch[0]):study?'حصة اليوم':'اليوم ليس من أيام الحفظ. الحصة القادمة '+dateAr(sch[0]);
-    h+='<div class="card"><h4>'+esc(when)+'</h4><div class="big" style="font-size:20px">'+esc(segTxt(g))+'</div><div class="small">الحصة رقم '+AR(k+1)+'، '+AR(g.n)+(g.n===1?' آية':g.n<=10?' آيات':' آية')+'.</div>'
+    h+='<div class="card"><h4>'+esc(when)+'</h4><div class="big" style="font-size:20px">'+esc(segTxt(g))+'</div><div class="small">الحصة رقم '+AR(k+1)+'، '+cnt(g.n,'aya')+'.</div>'
       +'<div class="row"><button class="sec" data-a="open" data-s="'+g.s+'" data-y="'+g.a1+'">افتح الموضع</button><button class="pri" data-a="tasmi" data-s="'+g.s+'" data-y="'+g.a1+'">سمِّع غيبًا</button></div>'
       +'<div class="row"><button class="pri" data-a="done">أنجزت هذه الحصة</button>'+(study&&!doneToday.length&&started?'<button class="sec" data-a="skip">أجّل حصة اليوم</button>':'')+'</div></div>'; }
   // المراجعة القريبة
   const near=P.done.slice(-(P.near||0)).filter(x=>x.d!==tdy).map(x=>segs[x.i]).filter(Boolean);
   if(P.near&&near.length) h+='<div class="card"><h4>المراجعة القريبة (آخر ما حفظت)</h4>'+near.map(g=>'<div class="rad"><span class="t">'+esc(segTxt(g))+'</span><button data-a="open" data-s="'+g.s+'" data-y="'+g.a1+'">افتح</button></div>').join('')+'</div>';
   const far=farSlice(P,segs);
-  if(far) h+='<div class="card"><h4>المراجعة البعيدة</h4><div class="small">'+(far.doneToday?'راجعت اليوم، وهذه صفحات الغد.':'صفحات اليوم من محفوظك القديم ('+AR(far.total)+' صفحة تدور عليها المراجعة).')+'</div>'
+  if(far) h+='<div class="card"><h4>المراجعة البعيدة</h4><div class="small">'+(far.doneToday?'راجعت اليوم، وهذه صفحات الغد.':'صفحات اليوم من محفوظك القديم، والمراجعة تدور على '+cnt(far.total,'page')+'.')+'</div>'
     +far.pages.map(p=>{ const a=c.ayahsOfPage(p).find(x=>x.s>0)||{}; return '<div class="rad"><span class="t">صفحة '+AR(p)+'<small>سورة '+esc(sname(a.s))+'</small></span><button data-a="page" data-p="'+p+'">افتح</button></div>'; }).join('')
     +(far.doneToday?'':'<div class="row"><button class="sec" data-a="rvdone">أنجزت المراجعة البعيدة</button></div>')+'</div>';
   // السجل
   if(P.done.length){ h+='<details class="card"><summary><b>سجل الحصص ('+AR(P.done.length)+')</b></summary><table><tr><th>الحصة</th><th>التاريخ</th><th>التقييم</th><th>الأخطاء</th></tr>'
     +P.done.slice().reverse().map(x=>{ const g=segs[x.i]; return '<tr><td>'+(g?esc(segTxt(g)):'')+(x.n?'<div class="small">'+esc(x.n)+'</div>':'')+'</td><td>'+esc(x.d)+'</td><td>'+esc(['','ضعيف','مقبول','جيد','جيد جدًا','ممتاز'][x.r]||'')+'</td><td>'+AR(x.e||0)+'</td></tr>'; }).join('')+'</table>'
     +'<div class="row"><button class="sec" data-a="undo">تراجع عن آخر إنجاز</button></div></details>'; }
-  if((P.skip||[]).length) h+='<div class="small">أجّلت '+AR(P.skip.length)+' حصة، وأُعيد الجدول تلقائيًا. <button class="sec" data-a="unskip" style="padding:4px 10px">ألغِ آخر تأجيل</button></div>';
+  if((P.skip||[]).length) h+='<div class="small">أجّلت '+cnt(P.skip.length,'hissa')+'، وأُعيد الجدول تلقائيًا. <button class="sec" data-a="unskip" style="padding:4px 10px">ألغِ آخر تأجيل</button></div>';
   h+='<div class="row"><button class="sec" data-a="new">خطة جديدة</button><button class="sec" data-a="edit">عدّل الخطة</button><button class="sec" data-a="del" style="color:#b23b3b">احذف الخطة</button></div>';
   b.innerHTML=h;
   const save=()=>{ const s=hst(); const i=s.plans.findIndex(x=>x.id===P.id); if(i>=0) s.plans[i]=P; s.cur=P.id; hsave(s); };
@@ -328,7 +331,7 @@ async function reciters(tb){ tb.innerHTML='<div class="small">جارٍ تحمي�
   const L=tb.querySelector('#fwQl');
   function list(){ const riw=tb.querySelector('#fwRw').value, s=strip(tb.querySelector('#fwQq').value).trim(); LS.set('mus.fwRec',{riw,q:tb.querySelector('#fwQq').value});
     const rows=[]; RECS.forEach(r=>(r.moshaf||[]).forEach(m=>{ if(riwOf(m)===riw&&(!s||strip(r.name).includes(s))) rows.push({r,m}); }));
-    L.innerHTML=rows.length?rows.slice(0,200).map((x,i)=>'<div class="rad" data-i="'+i+'"><span class="t">'+esc(x.r.name)+'<small>'+esc(x.m.name)+'، '+AR(x.m.surah_total||0)+' سورة</small></span><button>السور</button></div>').join(''):'<div class="small">لا قارئ بهذا الاسم في هذه الرواية.</div>';
+    L.innerHTML=rows.length?rows.slice(0,200).map((x,i)=>'<div class="rad" data-i="'+i+'"><span class="t">'+esc(x.r.name)+'<small>'+esc(x.m.name)+'، '+(x.m.surah_total>=114?'القرآن كاملًا':AR(x.m.surah_total||0)+' سورة')+'</small></span><button>السور</button></div>').join(''):'<div class="small">لا قارئ بهذا الاسم في هذه الرواية.</div>';
     L.onclick=e=>{ const row=e.target.closest('.rad[data-i]'); if(row) surahs(rows[+row.dataset.i]); }; }
   function surahs(x){ const c=C(); let cur=0; try{ const a=c.ayahsOfPage(c.page()).find(y=>y.s>0); cur=a?a.s:0; }catch(e){}
     const S=String(x.m.surah_list||'').split(',').map(Number).filter(Boolean), srv=String(x.m.server||'').replace(/\/?$/,'/');
@@ -361,7 +364,7 @@ async function openGharib(s){ const d=dialog('fwGh','معاني الكلمات: 
   const wk=Object.keys(st.w).filter(k=>st.w[k].due<=Date.now());
   const names=c.D().names;
   b.innerHTML='<div class="row" style="margin-top:0"><label class="f">السورة<select id="ghS">'+names.map((n,i)=>'<option value="'+(i+1)+'"'+(i+1===s?' selected':'')+'>'+AR(i+1)+'. '+esc(n)+'</option>').join('')+'</select></label></div>'
-    +'<div class="small">في سورة '+esc(sname(s))+' '+AR(W.length)+' كلمة غريبة، في '+AR(stages.length)+' مراحل. كل مرحلة عشر كلمات: تقرأ معانيها، ثم تُختبر فيها. المصدر: '+esc((W[0]||{}).book||'كتب الغريب')+'، من بيانات Quranpedia.</div>'
+    +'<div class="small">في سورة '+esc(sname(s))+' '+cnt(W.length,'kalima')+' من الغريب، في '+cnt(stages.length,'marhala')+'. كل مرحلة عشر كلمات: تقرأ معانيها، ثم تُختبر فيها. المصدر: '+esc((W[0]||{}).book||'كتب الغريب')+'، من بيانات Quranpedia.</div>'
     +(wk.length?'<div class="row"><button class="pri" id="ghRv">راجع الكلمات التي أخطأت فيها ('+AR(wk.length)+')</button></div>':'')
     +'<div class="stg" style="margin-top:10px">'+stages.map((g,i)=>{ const bs=st.best[s+':'+i]; return '<button data-g="'+i+'"'+(bs!=null&&bs>=8?' class="d"':'')+'>المرحلة '+AR(i+1)+'<br><small>'+(bs!=null?AR(bs)+' من '+AR(g.length):'لم تبدأ')+'</small></button>'; }).join('')+'</div>';
   b.querySelector('#ghS').onchange=e=>openGharib(+e.target.value);
@@ -375,7 +378,7 @@ async function openGharib(s){ const d=dialog('fwGh','معاني الكلمات: 
   function quiz(g,si,pool){ let qi=0, score=0; const Q=shuffle(g.slice());
     function one(){ if(qi>=Q.length) return end(); const w=Q[qi]; const others=shuffle(pool.filter(x=>x.m!==w.m)).slice(0,3).map(x=>x.m); const opts=shuffle([w.m].concat(others));
       const ay=c.ayat().find(x=>x.s===w.s&&x.a===w.a);
-      b.innerHTML='<div class="small">السؤال '+AR(qi+1)+' من '+AR(Q.length)+'، صوابك '+AR(score)+'</div><div class="card"><div class="small">ما معنى</div><div class="q" style="font-size:26px">'+esc(w.t)+'</div>'
+      b.innerHTML='<div class="small">السؤال '+AR(qi+1)+' من '+AR(Q.length)+'، وأصبت في '+AR(score)+'</div><div class="card"><div class="small">ما معنى</div><div class="q" style="font-size:26px">'+esc(w.t)+'</div>'
         +(ay?'<div class="small" style="font-family:\'KFGQPC Local\',serif;font-size:17px;line-height:1.9">'+esc(clip(ay.u,160))+' <span>(سورة '+esc(sname(w.s))+'، '+AR(w.a)+')</span></div>':'')+'</div>'
         +opts.map((o,i)=>'<button class="opt" data-o="'+i+'">'+esc(clip(o,150))+'</button>').join('');
       b.onclick=e=>{ const t=e.target.closest('.opt'); if(!t||b.dataset.lock) return; b.dataset.lock=1; const ok=opts[+t.dataset.o]===w.m; const key=w.s+':'+w.a+':'+w.t; const st=gst();
