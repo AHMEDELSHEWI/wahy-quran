@@ -1,0 +1,176 @@
+// خريطة الكلمات: every word of a printed mushaf page found on the picture itself, so that a tap or a long press reaches the
+// right word of the right ayah in any mushaf the program shows (the riwaya mushafs of Sheikh Tawfiq Damra, the mushafs of the
+// library), not an estimate. The page is read away from the screen (in a worker): the coloured frame, the text inside it, the
+// fifteen lines, the printed ayah numbers (rings), the gaps between words, then the words of each Madinah line are laid on the
+// gaps by their letters. Damra's mushafs keep the Madinah lines, so the line's words are known; where the riwaya counts its ayat
+// differently the rings found on the page are used where they are. The notes in the margin (the riwaya's readings beside its own
+// text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
+// Results are kept on the device (IndexedDB), so a page is read once.
+(function(){
+const VER=3;
+
+// ---------------- the reading itself (runs in the worker; no DOM) ----------------
+function analyze(D,spec){
+  const {data,W,H}=D, N=W*H, ink=new Uint8Array(N), col=new Uint8Array(N);
+  for(let i=0,j=0;j<N;i+=4,j++){ const r=data[i],g=data[i+1],b=data[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r+g+b)/3;
+    if(l<140&&mx-mn<80) ink[j]=1; else if(mx-mn>=55&&l<232) col[j]=1; }
+  // the frame: coloured (or solid dark) bands near each side; the text is inside the innermost edge of each band
+  const y0b=Math.floor(H*0.3), y1b=Math.floor(H*0.7), x0b=Math.floor(W*0.3), x1b=Math.floor(W*0.7);
+  const cF=new Float32Array(W), iF=new Float32Array(W), rF=new Float32Array(H), riF=new Float32Array(H);
+  for(let y=y0b;y<y1b;y++) for(let x=0;x<W;x++){ const j=y*W+x; cF[x]+=col[j]; iF[x]+=ink[j]; } for(let x=0;x<W;x++){ cF[x]/=(y1b-y0b); iF[x]/=(y1b-y0b); }
+  for(let y=0;y<H;y++){ for(let x=x0b;x<x1b;x++){ const j=y*W+x; rF[y]+=col[j]; riF[y]+=ink[j]; } rF[y]/=(x1b-x0b); riF[y]/=(x1b-x0b); }
+  const OUT={}; const bandIn=(f,g,from,step,lim,thr,nm)=>{ // outside in: the first border band, then where it ends
+    let i=from, n=0; for(;i!==lim;i+=step){ if(f[i]>0.3||g[i]>0.6){ break; } } if(i===lim) return null; OUT[nm]=i;
+    for(;i!==lim;i+=step){ if(f[i]<0.08&&g[i]<0.12){ if(++n>=thr) return i-step*(n-1); } else n=0; } return null; };
+  const thx=Math.max(2,Math.round(W*0.006)), thy=Math.max(2,Math.round(H*0.004));
+  let L=bandIn(cF,iF,0,1,Math.floor(W*0.3),thx,'l'), R=bandIn(cF,iF,W-1,-1,Math.floor(W*0.7),thx,'r'), T=bandIn(rF,riF,0,1,Math.floor(H*0.25),thy,'t'), B=bandIn(rF,riF,H-1,-1,Math.floor(H*0.75),thy,'b');
+  let framed=L!=null&&R!=null&&T!=null&&B!=null&&R-L>W*0.45&&B-T>H*0.55;
+  if(!framed){ // no frame found: the text's own extent
+    const cs=new Float32Array(W); for(let y=Math.floor(H*0.15);y<H*0.85;y++) for(let x=0;x<W;x++) cs[x]+=ink[y*W+x];
+    let a=-1,b=-1; for(let x=0;x<W;x++) if(cs[x]>H*0.02){ if(a<0) a=x; b=x; } L=a>0?a:Math.round(W*0.08); R=b>0?b:Math.round(W*0.92);
+    const rs=new Float32Array(H); for(let y=0;y<H;y++) for(let x=L;x<R;x++) rs[y]+=ink[y*W+x]; let c=-1,d=-1; for(let y=0;y<H;y++) if(rs[y]>(R-L)*0.03){ if(c<0) c=y; d=y; }
+    T=c>0?c:Math.round(H*0.12); B=d>0?d:Math.round(H*0.9); }
+  // the text inside: the columns and rows that carry ink
+  const tc=new Float32Array(W); for(let y=T;y<B;y++) for(let x=L;x<R;x++){ const j=y*W+x; tc[x]+=ink[j]; }
+  let tl=L, tr=R-1; const tmin=(B-T)*0.004; while(tl<tr&&tc[tl]<tmin) tl++; while(tr>tl&&tc[tr]<tmin) tr--;
+  const pr=new Float32Array(H); for(let y=T;y<B;y++){ let s=0; for(let x=tl;x<=tr;x++){ const j=y*W+x; s+=ink[j]+col[j]*0.7; } pr[y]=s/(tr-tl+1); }
+  let tt=T, tb=B-1; while(tt<tb&&pr[tt]<0.004) tt++; while(tb>tt&&pr[tb]<0.004) tb--;
+  // fifteen lines, evenly spaced: the spacing and start that put the most ink in the lines' middles and the least between them
+  const NL=15; let best=null; const span=tb-tt+1;
+  for(let k=0.9;k<=1.08;k+=0.006){ const lh=span/NL*k; for(let o=-0.35;o<=0.35;o+=0.02){ const s0=tt+o*lh-(lh*(k-1))/2; let sc=0;
+      for(let i=0;i<NL;i++){ const a=s0+i*lh; let m=0,e=0,nm=0,ne=0; for(let y=Math.round(a+lh*0.3);y<a+lh*0.75;y++){ if(y>=0&&y<H){ m+=pr[y]; nm++; } } for(let y=Math.round(a-lh*0.06);y<a+lh*0.06;y++){ if(y>=0&&y<H){ e+=pr[y]; ne++; } } sc+=(nm?m/nm:0)-1.5*(ne?e/ne:0); }
+      if(!best||sc>best[0]) best=[sc,s0,lh]; } }
+  const s0=best[1], lh=best[2], lines=[]; for(let i=0;i<NL;i++) lines.push([s0+i*lh,s0+(i+1)*lh]);
+  // ---- connected pieces of ink in a band (for rings and margin notes)
+  // dil: each inked pixel widened by one, so a ring broken by the scan is still one piece
+  function pieces(xa,xb,ya,yb,dil){ xa=Math.max(0,Math.floor(xa)); xb=Math.min(W-1,Math.ceil(xb)); ya=Math.max(0,Math.floor(ya)); yb=Math.min(H-1,Math.ceil(yb));
+    const w=xb-xa+1, h=yb-ya+1, lab=new Int32Array(w*h), out=[], st=[], mk=new Uint8Array(w*h); let n=0;
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const j=(y+ya)*W+x+xa; if(ink[j]||col[j]){ if(dil){ for(let dy=-dil;dy<=dil;dy++) for(let dx=-dil;dx<=dil;dx++){ const X=x+dx,Y=y+dy; if(X>=0&&Y>=0&&X<w&&Y<h) mk[Y*w+X]=1; } } else mk[y*w+x]=1; } }
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const j=(y+ya)*W+x+xa; if(!mk[y*w+x]||lab[y*w+x]) continue; n++; lab[y*w+x]=n; st.push(y*w+x); let c=0,cc=0,X0=x,X1=x,Y0=y,Y1=y;
+      while(st.length){ const q=st.pop(), qy=(q/w)|0, qx=q-qy*w; c++; if(col[(qy+ya)*W+qx+xa]) cc++; if(qx<X0)X0=qx; if(qx>X1)X1=qx; if(qy<Y0)Y0=qy; if(qy>Y1)Y1=qy;
+        for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ if(!dx&&!dy) continue; const nx=qx+dx, ny=qy+dy; if(nx<0||ny<0||nx>=w||ny>=h) continue; const k=ny*w+nx; if(lab[k]||!mk[k]) continue; lab[k]=n; st.push(k); } }
+      out.push({n,c,cc,x0:X0+xa,x1:X1+xa,y0:Y0+ya,y1:Y1+ya}); }
+    return {out,lab,xa,ya,w}; }
+  // a printed ayah number: a closed ring about as tall as most of the line
+  function rings(i){ const [a,b]=lines[i], P=pieces(tl-lh*0.3,tr+lh*0.3,a+lh*0.04,b-lh*0.02,Math.max(1,Math.round(lh/40))), out=[];
+    for(const q of P.out){ const w=q.x1-q.x0+1, h=q.y1-q.y0+1; if(w<lh*0.42||h<lh*0.42||w>lh*1.1||h>lh*1.25||w/h<0.6||w/h>1.38) continue;
+      // a ring may carry a small ornament on top (Damra's), so its circle is also tried from the bottom and from the top
+      const cx=(q.x0+q.x1)/2, tries=[[(q.y0+q.y1)/2,w/2,h/2],[q.y1-w/2,w/2,w/2],[q.y0+w/2,w/2,w/2]]; let ok=false;
+      for(const [cy,rx,ry] of tries){ let hit=0; const S=36;
+        for(let s=0;s<S;s++){ const t=s/S*Math.PI*2, px=Math.round(cx+Math.cos(t)*rx*0.88), py=Math.round(cy+Math.sin(t)*ry*0.88); let f=false;
+          for(let dy=-2;dy<=2&&!f;dy++) for(let dx=-2;dx<=2&&!f;dx++){ const X=px+dx-P.xa, Y=py+dy-P.ya; if(X>=0&&Y>=0&&X<P.w&&P.lab[Y*P.w+X]===q.n) f=true; } if(f) hit++; }
+        // the middle of a ring is open (its digits are pieces of their own, or thin)
+        let mid=0, mn=0; for(let y=Math.round(cy-ry*0.4);y<=cy+ry*0.4;y++) for(let x=Math.round(cx-rx*0.4);x<=cx+rx*0.4;x++){ const X=x-P.xa, Y=y-P.ya; if(X>=0&&Y>=0&&X<P.w){ mn++; if(P.lab[Y*P.w+X]===q.n) mid++; } }
+        if(hit/S>=0.78&&mid/Math.max(1,mn)<0.3){ ok=true; break; } }
+      if(ok) out.push([q.x0,q.x1]); }
+    return out.sort((p,q)=>q[0]-p[0]); }
+  // the ink of a line, column by column (the line's middle, so marks above and below do not join the words)
+  function profile(i){ const [a,b]=lines[i], ya=Math.round(a+lh*0.18), yb=Math.round(b-lh*0.12), p=new Float32Array(W);
+    for(let x=tl;x<=tr;x++){ let s=0; for(let y=ya;y<=yb;y++){ const j=y*W+x; s+=ink[j]+col[j]*0.6; } p[x]=s; } return p; }
+  function split(p,l,r,shares){ const n=shares.length; while(l<r&&p[l]<1) l++; while(r>l&&p[r]<1) r--; if(n<=0) return []; if(n===1) return [[l,r]];
+    let gaps=[], g0=-1; for(let x=l;x<=r;x++){ if(p[x]<1){ if(g0<0) g0=x; } else if(g0>=0){ gaps.push([g0,x-1]); g0=-1; } }
+    const LW=Math.max(1,r-l), tot=shares.reduce((s,v)=>s+v,0), exp=shares.map(v=>LW*v/tot);
+    const even=()=>{ const o=[]; let rr=r; for(const e of exp){ o.push([rr-e,rr]); rr-=e; } return o; };
+    if(gaps.length<n-1) return even();
+    gaps.sort((u,v)=>(v[1]-v[0])-(u[1]-u[0])); gaps=gaps.slice(0,Math.min(gaps.length,n*3+6)).sort((u,v)=>v[0]-u[0]);
+    const M=gaps.length, gw=gaps.map(g=>g[1]-g[0]+1), med=[...gw].sort((u,v)=>u-v)[gw.length>>1]||1;
+    const pen=(i,right,left)=>Math.abs((right-left)-exp[i])/LW*14, gain=j=>Math.min(3,gw[j]/med), NEG=-1e9, dp=[], fr=[];
+    for(let i=0;i<n-1;i++){ dp.push(new Float64Array(M).fill(NEG)); fr.push(new Int32Array(M).fill(-1));
+      for(let j=0;j<M;j++){ if(j<i||M-j<n-1-i) continue; const gR=gaps[j][1];
+        if(i===0){ dp[0][j]=gain(j)-pen(0,r,gR+1); continue; }
+        for(let k=i-1;k<j;k++){ if(dp[i-1][k]===NEG) continue; const v=dp[i-1][k]+gain(j)-pen(i,gaps[k][0]-1,gR+1); if(v>dp[i][j]){ dp[i][j]=v; fr[i][j]=k; } } } }
+    let bj=-1,bv=NEG; for(let j=0;j<M;j++){ if(dp[n-2][j]===NEG) continue; const v=dp[n-2][j]-pen(n-1,gaps[j][0]-1,l); if(v>bv){ bv=v; bj=j; } }
+    if(bj<0) return even(); const cut=[]; for(let i=n-2,j=bj;i>=0;i--){ cut.unshift(gaps[j]); j=fr[i][j]; }
+    const out=[]; let right=r; for(const [c0,c1] of cut){ out.push([c1+1,right]); right=c0-1; } out.push([l,right]); return out; }
+  // ---- each line's words on its gaps
+  const items=[], stat={lines:0,ringsOk:0,ringsWant:0,ringsFound:0};
+  // all the rings of the page are one size: pieces much smaller or larger than most are letters
+  const RG=spec.lines.map((ln,i)=>ln&&!ln.banner?rings(i):[]), ws=RG.flat().map(r=>r[1]-r[0]).sort((u,v)=>u-v), rmed=ws.length?ws[ws.length>>1]:0;
+  if(rmed) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>Math.abs((r[1]-r[0])-rmed)<=rmed*0.16+1);
+  spec.lines.forEach((ln,i)=>{ const [a,b]=lines[i]; if(!ln) return;
+    if(ln.banner){ items.push([ln.banner,0,tl,tr,a,b]); return; }
+    stat.lines++; const p=profile(i), words=ln.items.filter(t=>!t.m), want=ln.items.length-words.length, rg=RG[i]; stat.ringsWant+=want; stat.ringsFound+=rg.length;
+    const out=[]; // [k,w,x0,x1]
+    const runSplit=(run,left,right)=>{ if(!run.length) return; const bx=split(p,left,right,run.map(t=>t.s)); run.forEach((t,q)=>{ const x=bx[q]; if(x) out.push([t.k,t.w,x[0],x[1]]); }); };
+    if(rg.length&&rg.length===want){ stat.ringsOk++; let right=tr, k=0, run=[];
+      for(const t of ln.items){ if(!t.m){ run.push(t); continue; } const r=rg[k++]; runSplit(run,r[1]+1,right); run=[]; out.push([t.k,-1,r[0],r[1]]); right=r[0]-1; }
+      runSplit(run,tl,right); }
+    else if(rg.length){ // the rings on the page, where they are (a riwaya that counts its ayat otherwise): each after the word whose end is nearest
+      const ringW=rg.reduce((s,r)=>s+r[1]-r[0]+1,0), textW=Math.max(1,tr-tl+1-ringW), tot=words.reduce((s,t)=>s+t.s,0)||1, cum=[0]; words.forEach(t=>cum.push(cum[cum.length-1]+t.s));
+      let j0=0, passed=0; const slots=rg.map(r=>{ const d=tr-r[1]-passed; let bj=j0, bd=1e9; for(let j=j0;j<=words.length;j++){ const e=Math.abs(cum[j]/tot*textW-d); if(e<bd){ bd=e; bj=j; } } j0=bj; passed+=r[1]-r[0]+1; return bj; });
+      let right=tr, w0=0; rg.forEach((r,q)=>{ runSplit(words.slice(w0,slots[q]),r[1]+1,right); const prev=words[Math.max(0,slots[q]-1)]||words[0]; if(prev) out.push([prev.k,-1,r[0],r[1]]); right=r[0]-1; w0=slots[q]; });
+      runSplit(words.slice(w0),tl,right); }
+    else runSplit(ln.items,tl,tr);
+    for(const o of out) items.push([o[0],o[1],o[2],o[3],a,b]); });
+  // ---- notes in the margin, each tied to a word of the text
+  const notes=[]; const fl=framed&&OUT.l!=null?OUT.l:tl, frr=framed&&OUT.r!=null?OUT.r:tr;
+  const sides=[[Math.max(0,W*0.005),fl-lh*0.35],[frr+lh*0.35,W-1-W*0.005]];
+  const wordInk=it=>{ let c=0,n=0; for(let y=Math.round(it[4]+lh*0.1);y<it[5]-lh*0.05;y+=2) for(let x=Math.round(it[2]);x<=it[3];x+=2){ n++; if(col[y*W+x]) c++; } return n?c/n:0; };
+  // the words a note may explain: those printed in colour, and those the riwaya reads otherwise (its farsh), in reading order
+  const MK=new Set(spec.mark||[]), cand=[]; items.forEach((it,ord)=>{ if(it[1]<0||String(it[0]).startsWith('B:')||String(it[0]).startsWith('S:')) return; const c=wordInk(it), m=MK.has(it[0]+':'+it[1]); cand.push({it,ord,c:c>0.035?c:0,m,li:Math.max(0,Math.min(NL-1,Math.floor(((it[4]+it[5])/2-s0)/lh)))}); });
+  const blocks=[];
+  for(const [xa,xb] of sides){ if(xb-xa<lh*0.8) continue; const rows=new Float32Array(H); for(let y=Math.max(0,Math.round(s0));y<Math.min(H,s0+NL*lh);y++){ let s=0; for(let x=Math.round(xa);x<=xb;x++) s+=ink[y*W+x]+col[y*W+x]; rows[y]=s; }
+    let y=Math.max(0,Math.round(s0)), a=-1, gap=0; const gmax=lh*0.3, bl=[];
+    for(;y<Math.min(H,s0+NL*lh);y++){ if(rows[y]>=1){ if(a<0) a=y; gap=0; } else if(a>=0){ if(++gap>gmax){ bl.push([a,y-gap]); a=-1; gap=0; } } } if(a>=0) bl.push([a,y-1]);
+    for(const [ba,bb] of bl){ if(bb-ba<lh*0.25) continue; let bx0=xb, bx1=xa; for(let yy=ba;yy<=bb;yy++) for(let x=Math.round(xa);x<=xb;x++) if(ink[yy*W+x]||col[yy*W+x]){ if(x<bx0) bx0=x; if(x>bx1) bx1=x; }
+      if(bx1-bx0<lh*0.3) continue; blocks.push([bx0,ba,bx1,bb]); } }
+  // the note's first word is the word itself, written the same way: its shape (ink by column and by row) is compared with each candidate's
+  const shape=(x0,x1,y0,y1)=>{ x0=Math.max(0,Math.round(x0)); x1=Math.min(W-1,Math.round(x1)); y0=Math.max(0,Math.round(y0)); y1=Math.min(H-1,Math.round(y1)); const v=new Float32Array(36), w=Math.max(1,x1-x0+1), h=Math.max(1,y1-y0+1);
+    for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){ const j=y*W+x; if(ink[j]||col[j]){ v[Math.min(23,((x-x0)/w*24)|0)]++; v[24+Math.min(11,((y-y0)/h*12)|0)]++; } }
+    let m=0; for(const q of v) m+=q; m/=36; let n=0; for(let i=0;i<36;i++){ v[i]-=m; n+=v[i]*v[i]; } n=Math.sqrt(n)||1; for(let i=0;i<36;i++) v[i]/=n; return {v,ar:w/h}; };
+  const sim=(A,B)=>{ let d=0; for(let i=0;i<36;i++) d+=A.v[i]*B.v[i]; return d-Math.abs(Math.log(A.ar/B.ar))*0.5; };
+  const inkX=(y0,y1,xa,xb)=>{ let a=-1,b=-1; for(let x=Math.round(xa);x<=xb;x++){ let f=false; for(let y=Math.round(y0);y<=y1&&!f;y++) if(ink[y*W+x]||col[y*W+x]) f=true; if(f){ if(a<0) a=x; b=x; } } return a<0?null:[a,b]; };
+  blocks.sort((u,v)=>u[1]-v[1]); const used=new Set(); let lastOrd=-1, lastLi=-9, lastB=-1e9;
+  for(const [bx0,ba,bx1,bb] of blocks){ const li=Math.max(0,Math.min(NL-1,Math.floor((ba+lh*0.4-s0)/lh)));
+    const hy1=Math.min(bb,ba+lh*0.85), hx=inkX(ba,hy1,bx0,bx1), HS=hx?shape(hx[0],hx[1],ba,hy1):null;
+    let pick=null, pd=1e9; for(const o of cand){ if(used.has(o)) continue; const dd=li-o.li; if(dd<-1||dd>3) continue; const d=dd<0?-dd*1.5:dd*0.3; // a note stands beside its word or, pushed down by the notes above it, lower
+      const S2=HS?sim(HS,shape(o.it[2],o.it[3],o.it[4]+lh*0.05,o.it[5]-lh*0.1)):0; const sc=d*4-o.c*10+(o.m||o.c?0:2.5)+(o.ord<lastOrd?4:0)-S2*8-(ba-lastB<lh*0.6&&o.li===lastLi?1.5:0); if(sc<pd){ pd=sc; pick=o; } }
+    lastB=bb; if(pick){ used.add(pick); lastOrd=pick.ord; lastLi=pick.li; notes.push([pick.it[0],pick.it[1],bx0,ba,bx1,bb]); }
+    else { const ln=items.find(it=>it[1]>=0&&Math.floor(((it[4]+it[5])/2-s0)/lh)===li); if(ln) notes.push([ln[0],-1,bx0,ba,bx1,bb]); } }
+  // gaps check: how many cuts between words fall on empty columns (a sign the words are where they were put)
+  let cuts=0, clean=0; for(let i=1;i<items.length;i++){ const u=items[i-1], v=items[i]; if(u[4]!==v[4]) continue; const c=Math.round((u[2]+v[3])/2); cuts++; let s=0; const ya=Math.round(u[4]+lh*0.18), yb=Math.round(u[5]-lh*0.12); for(let yy=ya;yy<=yb;yy++){ const j=yy*W+c; s+=ink[j]+col[j]; } if(s<2) clean++; }
+  stat.cuts=cuts; stat.clean=clean; stat.framed=framed; stat.notes=notes.length;
+  const nx=x=>+(x/W).toFixed(4), ny=y=>+(y/H).toFixed(4);
+  return {v:VER,lines:lines.map(([a,b])=>[ny(a),ny(b)]),items:items.map(it=>[it[0],it[1],nx(it[2]),nx(it[3]+1),ny(it[4]),ny(it[5])]),notes:notes.map(n=>[n[0],n[1],nx(n[2]),ny(n[3]),nx(n[4]+1),ny(n[5])]),frame:[nx(tl),ny(s0),nx(tr+1),ny(s0+NL*lh)],stat}; }
+
+// ---------------- the worker ----------------
+const WSRC='const VER='+VER+';\n'+analyze.toString()+`
+self.onmessage=async e=>{ const {id,urls,bmp,spec,aw}=e.data; let err='';
+  const read=async b=>{ const s=Math.min(1,(aw||1000)/b.width), W=Math.round(b.width*s), H=Math.round(b.height*s), c=new OffscreenCanvas(W,H), x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); return analyze({data:d.data,W,H},spec); };
+  try{ if(bmp){ self.postMessage({id,r:await read(bmp)}); return; }
+    for(const u of urls||[]){ try{ const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok){ err='http '+r.status; continue; } const b=await createImageBitmap(await r.blob()); self.postMessage({id,r:await read(b),u}); return; }catch(x){ err=String(x&&x.message||x); } }
+    self.postMessage({id,err:err||'no url'}); }catch(x){ self.postMessage({id,err:String(x&&x.stack||x)}); } };`;
+let WK=null, SEQ=0; const WAIT=new Map();
+function worker(){ if(WK) return WK; try{ WK=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'}))); WK.onmessage=e=>{ const f=WAIT.get(e.data.id); if(f){ WAIT.delete(e.data.id); f(e.data); } }; WK.onerror=()=>{}; }catch(e){ WK=null; } return WK; }
+function run(msg,tr){ const w=worker(); if(!w) return Promise.resolve({err:'no worker'}); const id=++SEQ; return new Promise(res=>{ WAIT.set(id,res); setTimeout(()=>{ if(WAIT.has(id)){ WAIT.delete(id); res({err:'timeout'}); } },45000); w.postMessage(Object.assign({id},msg),tr||[]); }); }
+
+// ---------------- what each line should hold (the Madinah line) ----------------
+const LET=/[\u0621-\u063A\u0641-\u064A\u0671\u0672-\u06D3]/g;
+const carried=(lines,i,j)=>{ const ln=lines[i], sg=ln[j], nx=lines[i+1]; return j===ln.length-1&&sg[2]<sg[3]&&nx&&typeof nx[0]!=='string'&&nx[0][0]===sg[0]&&nx[0][1]===sg[1]&&nx[0][2]===nx[0][3]; };
+function spec(lines,idx){ return {lines:(lines||[]).map((ln,li)=>{ if(typeof ln[0]==='string') return {banner:(ln[0]==='B'?'B:':'S:')+ln[1]}; const items=[];
+    ln.forEach(([su,an,f,t],j)=>{ const k=su+':'+an, a=idx[k], ws=a?a.u.split(' '):[], n=a?ws.length:t;
+      for(let q=f;q<t;q++){ const m=(ws[q]||'').match(LET); items.push({k,w:q,s:Math.max(1.2,(m?m.length:3))+0.6}); }
+      if(t===n&&!carried(lines,li,j)) items.push({k,w:-1,s:2.6,m:1}); });
+    return {items}; })}; }
+
+// ---------------- kept on the device ----------------
+let DB=null; function db(){ if(DB) return DB; DB=new Promise(res=>{ try{ const r=indexedDB.open('mus-wordmap',1); r.onupgradeneeded=()=>r.result.createObjectStore('p'); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }catch(e){ res(null); } }); return DB; }
+async function get(key){ const d=await db(); if(!d) return null; return new Promise(res=>{ try{ const q=d.transaction('p').objectStore('p').get(key); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }catch(e){ res(null); } }); }
+async function put(key,v){ const d=await db(); if(!d) return; try{ d.transaction('p','readwrite').objectStore('p').put(v,key); }catch(e){} }
+const MEM=new Map(), PEND=new Map();
+// the words of one page: key names the mushaf and its picture; urls are tried in turn (they must allow reading their pixels),
+// or bmp is the page already drawn (from the PDF on this device)
+async function page(o){ const key=o.key+':v'+VER+(o.tag?':'+o.tag:''); if(o.fresh){ MEM.delete(key); } if(MEM.has(key)) return MEM.get(key); if(PEND.has(key)) return PEND.get(key);
+  const pr=(async()=>{ let r=o.fresh?null:await get(key); if(r&&r.v===VER){ MEM.set(key,r); return r; }
+    const sp=spec(o.lines,o.idx); sp.mark=o.mark||[]; const m=await run({urls:o.urls,bmp:o.bmp,spec:sp,aw:o.aw||1000},o.bmp?[o.bmp]:[]);
+    if(m.r&&m.r.items&&m.r.items.length){ m.r.src=m.u||''; MEM.set(key,m.r); put(key,m.r); return m.r; }
+    return {err:m.err||'empty'}; })();
+  PEND.set(key,pr); try{ return await pr; } finally{ PEND.delete(key); } }
+// the items in the picture's own pixels, as the page code counts them
+function toPx(r,W,H){ if(!r||!r.items) return null; return r.items.filter(it=>!String(it[0]).startsWith('S:')).map(([k,w,x0,x1,y0,y1])=>String(k).startsWith('B:')?{k,w,x0:null,x1:null,y0:y0*H,y1:y1*H}:{k,w,x0:x0*W,x1:x1*W,y0:y0*H,y1:y1*H}); }
+function notesPx(r,W,H){ if(!r||!r.notes) return []; return r.notes.map(([k,w,x0,y0,x1,y1])=>({k,w,x0:x0*W,x1:x1*W,y0:y0*H,y1:y1*H,note:1})); }
+// the item under a point (picture pixels): a margin note first, then the nearest word of the line
+function hit(r,W,H,x,y){ if(!r) return null; for(const n of notesPx(r,W,H)) if(x>=n.x0-4&&x<=n.x1+4&&y>=n.y0-4&&y<=n.y1+4) return n;
+  let best=null, bd=1e9; for(const o of toPx(r,W,H)||[]){ if(o.x0==null||y<o.y0||y>o.y1) continue; const d=x<o.x0?o.x0-x:x>o.x1?x-o.x1:0; if(d<bd){ bd=d; best=o; } } return bd<W*0.02?best:null; }
+window.WordMap={VER,page,spec,toPx,notesPx,hit,analyze,run};
+})();

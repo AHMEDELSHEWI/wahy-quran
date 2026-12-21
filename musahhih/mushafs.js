@@ -67,7 +67,23 @@
     const V=$('mrV'), dpr=Math.min(window.devicePixelRatio||1,3), zoom=V.classList.contains('zoom')?2:1; let sc=Math.min(V.clientWidth*zoom*dpr/v0.width,(V.clientHeight||innerHeight)*zoom*dpr/v0.height); if(zoom>1) sc=V.clientWidth*zoom*dpr/v0.width; sc=Math.min(sc,Math.sqrt(16e6/(v0.width*v0.height)));
     const vp=pp.getViewport({scale:sc}), c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
     await pp.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; if(my!==tok){ c.width=c.height=0; return; }
-    c.style.width=zoom>1?'200%':''; c.style.maxHeight=zoom>1?'none':((V.clientHeight||innerHeight)+'px'); const old=V.querySelector('canvas,img'); if(old) old.remove(); V.insertBefore(c,$('mrS')); $('mrS').textContent=''; }
+    c.style.width=zoom>1?'200%':''; c.style.maxHeight=zoom>1?'none':((V.clientHeight||innerHeight)+'px'); const old=V.querySelector('canvas,img'); if(old) old.remove(); V.insertBefore(c,$('mrS')); $('mrS').textContent='';  words(p,c,my); }
+
+  // ---------- every word of the page: a tap opens the word panel, a long press its meaning (wordmap.js reads the page itself) ----------
+  let WM=null, WMP=0;
+  function words(p,el,my){ WM=null; WMP=p; const C=X(); if(!window.WordMap||!C.lay||!C.lay(p)) return; const n=leaf(p); if(n==null) return;
+    const key=item+(book?'/'+book:'')+':'+n, o={key,tag:C.riwKey?C.riwKey():'',lines:C.lay(p),idx:C.idxNow(),mark:C.mark?C.mark(C.lay(p)):[]};
+    const go=r=>{ if(my===tok&&r&&!r.err) WM=r; };
+    if(el.tagName==='CANVAS'){ WordMap.page(Object.assign(o,{urls:[]})).then(r=>{ if(r&&!r.err) return go(r); return createImageBitmap(el).then(b=>WordMap.page(Object.assign(o,{bmp:b}))).then(go); }).catch(()=>{}); return; }
+    o.urls=cur.iiif?[url(p,1000)]:['https://archive.org/download/'+item+(cur.doc?'/'+encodeURIComponent(cur.doc):'')+'/page/n'+n+'_w1000.jpg',url(p,1200)]; WordMap.page(o).then(go).catch(()=>{}); }
+  function wordAt(e){ const V=$('mrV'), el=V.querySelector('img,canvas'); if(!WM||!el||WMP!==pg) return null; const r=el.getBoundingClientRect(), Wn=el.naturalWidth||el.width, Hn=el.naturalHeight||el.height;
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return null; return WordMap.hit(WM,Wn,Hn,(e.clientX-r.left)/r.width*Wn,(e.clientY-r.top)/r.height*Hn); }
+  (()=>{ const V=$('mrV'); let t=null, x0=0, y0=0, held=0, down=0;
+    V.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button!==0) return; x0=e.clientX; y0=e.clientY; down=Date.now(); held=0; clearTimeout(t); const ev={clientX:x0,clientY:y0};
+      t=setTimeout(()=>{ t=null; const o=wordAt(ev); if(o&&o.w>=0&&window.MushafWord){ held=1; window.MushafWord(o.k,o.w,x0,y0,true); } },250); });
+    V.addEventListener('pointermove',e=>{ if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>8){ clearTimeout(t); t=null; } });
+    V.addEventListener('pointerup',e=>{ clearTimeout(t); t=null; if(held||Math.hypot(e.clientX-x0,e.clientY-y0)>8||Date.now()-down>600) return; const o=wordAt(e); if(o&&window.MushafWord) window.MushafWord(o.k,o.w,e.clientX,e.clientY,false); });
+    V.addEventListener('contextmenu',e=>{ if(WM) e.preventDefault(); }); })();
 
   // ---------- one page ----------
   function show(p,how){ p=Math.max(1,Math.min(604,p|0)); pg=p; const my=++tok; try{ localStorage.setItem('mus.lib.'+item+(book?'/'+book:''),p); }catch(e){}
@@ -78,7 +94,7 @@
     { const o=V.querySelector('img,canvas'); if(o) o.style.opacity='.2'; }       // the old page fades, so it is not taken for the new one
     $('mrS').textContent='تُحمَّل الصفحة…';
     const im=new Image(); im.decoding='async'; im.alt='صفحة '+ARN(p); let tries=0;
-    im.onload=()=>{ if(my!==tok) return; const old=V.querySelector('img,canvas'); if(old) old.remove(); im.style.maxHeight=V.classList.contains('zoom')?'none':(V.clientHeight+'px'); V.insertBefore(im,$('mrS')); $('mrS').textContent='';
+    im.onload=()=>{ if(my!==tok) return; const old=V.querySelector('img,canvas'); if(old) old.remove(); im.style.maxHeight=V.classList.contains('zoom')?'none':(V.clientHeight+'px'); V.insertBefore(im,$('mrS')); $('mrS').textContent=''; words(p,im,my);
       [p+1,p-1,p+2].forEach(q=>{ if(q>=1&&q<=604&&leaf(q)!=null){ const n=new Image(); n.src=url(q); } }); };       // the next pages are ready before they are asked for
     im.onerror=()=>{ if(my!==tok) return; if(++tries<3){ setTimeout(()=>{ if(my===tok) im.src=url(p)+(cur.iiif?'':'?r='+tries); },900*tries); return; }
       $('mrS').innerHTML=''; $('mrS').textContent=navigator.onLine?'تعذَّر تحميل هذه الصفحة من أرشيف الإنترنت. اضغط «التالية» أو «السابقة» ثم ارجع إليها، أو افتح «الملف كاملًا».':'لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.'; };
