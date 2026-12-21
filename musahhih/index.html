@@ -1073,7 +1073,9 @@ let PRINT='img1405';
 // RIWF is how many pages back from page 1 the reader stands (0 = on the pages of the mushaf)
 // inside «مصحف الرواية»: Sheikh Tawfiq Damra's mushaf, or the Masahif al-Taysir one of the same riwaya (his ask Dec 21)
 const RSRC=()=>{ try{ return localStorage.getItem('mus.riwSrc')==='taysir'?'taysir':'damra'; }catch(e){ return 'damra'; } };
-const TAYM=()=>view==='imgriw'&&RSRC()==='taysir'&&!(RIWF&&page===1)&&window.RiwPage&&!!RiwPage.tay();
+// a Taysir file not on this device yet: the page shows Sheikh Damra's mushaf meanwhile, with one line above it (his screenshot Dec 21: never a half-empty page)
+const TAYNO={};
+const TAYM=()=>view==='imgriw'&&RSRC()==='taysir'&&!(RIWF&&page===1)&&window.RiwPage&&!!RiwPage.tay()&&!TAYNO[RiwPage.tay().key];
 // the scans' own front leaves (looked at Dec 21): 1405 print = binding cover, title page; green print = opening ornament page, title page (no binding photo in that upload)
 const SCANFRONT={img1405:['غلاف المجلد','صفحة العنوان'],imggreen:['صفحة الافتتاح','صفحة العنوان']};
 const SFRONT=()=>{ const c=IMGSET[view]; if(!c||!c.scan||!SCANFRONT[view]) return 0; try{ return (c.an().OFF|0)+1; }catch(e){ return 0; } };   // leaves 0..OFF come before page 1 (leaf OFF+1)
@@ -1394,20 +1396,14 @@ function riwNote(){ const c=window.RiwPage&&RiwPage.cur(), box=$('ayabox'); if(!
     try{ await OwnLib.put('u:'+c.id,x); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(err){ alert('لم يتسع المتصفح لحفظ الملف.'); return; } const i2=$('pimg'); if(i2) delete i2.dataset.pdf; render(); }; } }
 // which mushaf the page is from, in one line over it; and on page 1 the volume's cover and title page before al-Fatiha (his ask Dec 21)
 function riwHead(){ const c=window.RiwPage&&RiwPage.cur(), mp=$('mp'); if(!c||!mp) return;
-  const tt=TAYM()&&RiwPage.tay(); const line='<div class="riwtop">'+(tt?'مصاحف التيسير: '+esc(tt.title):c.margin?'من هامش مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة':'مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة')+'</div>';
+  const tt=TAYM()&&RiwPage.tay(), tn=RSRC()==='taysir'&&RiwPage.tay()&&TAYNO[RiwPage.tay().key]; const line='<div class="riwtop">'+(tn?(tn==='dl'?'يُنزَّل مصحف التيسير الآن، ويظهر هنا عند اكتماله.':tn==='old'?'حدِّث التطبيق من «تحديث البرنامج» ليظهر مصحف التيسير.':'مصحف التيسير يظهر في تطبيق أندرويد.')+'<br>':'')+(tt?'مصاحف التيسير: '+esc(tt.title):c.margin?'من هامش مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة':'مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة')+'</div>';
   let h=line;
   mp.insertAdjacentHTML('beforebegin',h); }
 // the Taysir page when his file is not on the device yet: how to have it, in three steps
-function tayHelp(ni){ const t=RiwPage.tay(), pc=ni.closest('.pic'); if(!t||!pc) return; pc.style.aspectRatio='';
-  if(window.TayGet&&window.TayGet(t.key,t.title)){   // the Android app saves it from the publisher's site by itself, then the page is drawn from it
-    pc.innerHTML='<div class="riwmiss" style="aspect-ratio:auto;line-height:2;text-align:right">يُحفظ الآن مصحف التيسير لـ«'+esc(t.title)+'» على جهازك من موقع ناشره بجودته الكاملة، مرة واحدة، ثم تُعرض الصفحة منه.</div>';
-    const w=setInterval(()=>{ if(!pc.isConnected){ clearInterval(w); return; } if(window.TaySaved(t.key)){ clearInterval(w); const i2=$('pimg'); if(i2) i2.dataset.src=''; render(); } },2500); return; }
-  const old=!!window.MusahhihLib;   // the Android app before it could save these files by itself
-  pc.innerHTML='<div class="riwmiss" style="aspect-ratio:auto;line-height:2">'+(old?'حدِّث التطبيق مرة واحدة من «المزيد» ثم «تحديث البرنامج»، فيُنزَّل مصحف التيسير ويُفتح هنا وحده.':'يُفتح مصحف التيسير هنا وحده في تطبيق أندرويد. في المتصفح: <a href="'+t.url+'" target="_blank" rel="noopener">نزِّله</a> ثم <button class="go" id="tayPick">اختره</button>')+'<input type="file" id="tayFile" accept="application/pdf,.pdf" hidden></div>';
-  if(!$('tayPick')) return;
-  $('tayPick').onclick=()=>$('tayFile').click();
-  $('tayFile').onchange=async e=>{ const x=e.target.files&&e.target.files[0]; e.target.value=''; if(!x) return; if(!/pdf$/i.test(x.type||'')&&!/\.pdf$/i.test(x.name||'')){ alert('اختر ملفًا بصيغة PDF.'); return; }
-    try{ await OwnLib.put('u:'+t.id,x); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(err){ alert('لم يتسع المتصفح لحفظ الملف.'); return; } const i2=$('pimg'); if(i2) i2.dataset.src=''; render(); }; }
+function tayHelp(ni){ const t=RiwPage.tay(); if(!t) return;
+  const how=window.TayGet&&window.TayGet(t.key,t.title)?'dl':window.MusahhihLib?'old':'web'; TAYNO[t.key]=how;
+  const i0=$('pimg'); if(i0) i0.dataset.src=''; render();
+  if(how==='dl'){ const w=setInterval(()=>{ if(window.TaySaved(t.key)){ clearInterval(w); delete TAYNO[t.key]; const i2=$('pimg'); if(i2) i2.dataset.src=''; render(); } },2500); } }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-rs],[data-ts]'); if(!b) return;
   if(b.dataset.rs){ try{ localStorage.setItem('mus.riwSrc',b.dataset.rs); }catch(x){} } else RiwPage.tshift(+b.dataset.ts);
   const im=$('pimg'); if(im) im.dataset.src=''; render(); });
