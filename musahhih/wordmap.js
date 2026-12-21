@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=7;
+const VER=8;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -150,13 +150,13 @@ function core(D,spec){
 // as half: the ring reader failed, not the words), and cuts between words that fall on real gaps
 const rwOf=s=>s.ringsWant&&s.ringsFound?Math.min(1,s.ringsOk/Math.max(1,s.linesWithRings||s.ringsWant)):0.5;
 function score(r){ const s=r.stat; return (s.framed?0.4:0)+0.35*rwOf(s)+0.25*(s.cuts?s.clean/s.cuts:0); }
-function analyze(D,spec){ const tries=[null,[0.47,0,1,0.62],[0,0,0.53,0.62],[0.47,0,1,0.5],[0,0,0.53,0.5]]; /* a page inside a book: al-Kamil (upper 62%), the Kuwaiti mushaf with the readings' tables under it (upper half) */ let best=null;
+function analyze(D,spec){ const T={}; const tries=[null,[0.47,0,1,0.62],[0,0,0.53,0.62],[0.47,0,1,0.5],[0,0,0.53,0.5]]; /* a page inside a book: al-Kamil (upper 62%), the Kuwaiti mushaf with the readings' tables under it (upper half) */ let best=null;
   for(const c of tries){ let r; if(!c) r=core(D,spec); else { const X0=Math.round(c[0]*D.W), Y0=Math.round(c[1]*D.H), X1=Math.round(c[2]*D.W), Y1=Math.round(c[3]*D.H), w=X1-X0, h=Y1-Y0, d=new Uint8ClampedArray(w*h*4);
       for(let y=0;y<h;y++) d.set(D.data.subarray(((y+Y0)*D.W+X0)*4,((y+Y0)*D.W+X1)*4),y*w*4);
       r=core({data:d,W:w,H:h},spec); const fx=v=>+(c[0]+v*(c[2]-c[0])).toFixed(4), fy=v=>+(c[1]+v*(c[3]-c[1])).toFixed(4);
       r.lines=r.lines.map(([a,b])=>[fy(a),fy(b)]); r.items=r.items.map(([k,w2,x0,x1,y0,y1])=>[k,w2,fx(x0),fx(x1),fy(y0),fy(y1)]); r.notes=r.notes.map(([k,w2,x0,y0,x1,y1])=>[k,w2,fx(x0),fy(y0),fx(x1),fy(y1)]); r.frame=[fx(r.frame[0]),fy(r.frame[1]),fx(r.frame[2]),fy(r.frame[3])]; r.crop=c; r.notes=[]; }   /* beside a page inside a book the margin holds the book's own text, not notes */
-    r.q=+score(r).toFixed(3); if(!best||r.q>best.q) best=r; if(!c&&r.q>=0.85) break; }
-  const st=best.stat, cl=st.cuts?st.clean/st.cuts:0; best.ok=best.q>=0.7||(st.ringsFound>=3&&rwOf(st)>=0.8&&cl>=0.85); return best; }
+    r.q=+score(r).toFixed(3); (T.tries||(T.tries=[])).push((c?c.join(','):'full')+' q'+r.q+(r.stat.framed?' F':'')); if(!best||r.q>best.q) best=r; if(!c&&r.q>=0.85) break; }
+  const st=best.stat, cl=st.cuts?st.clean/st.cuts:0; best.ok=best.q>=0.7||(st.ringsFound>=3&&rwOf(st)>=0.8&&cl>=0.85); best.tries=T.tries; return best; }
 // ---------------- the worker ----------------
 const WSRC='const VER='+VER+';\n'+core.toString()+'\nconst rwOf='+rwOf.toString()+';\n'+score.toString()+'\n'+analyze.toString()+`
 self.onmessage=async e=>{ const {id,urls,bmp,spec,aw}=e.data; let err='';
