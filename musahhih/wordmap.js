@@ -36,7 +36,7 @@ function analyze(D,spec){
   const pr=new Float32Array(H); for(let y=T;y<B;y++){ let s=0; for(let x=tl;x<=tr;x++){ const j=y*W+x; s+=ink[j]+col[j]*0.7; } pr[y]=s/(tr-tl+1); }
   let tt=T, tb=B-1; while(tt<tb&&pr[tt]<0.004) tt++; while(tb>tt&&pr[tb]<0.004) tb--;
   // fifteen lines, evenly spaced: the spacing and start that put the most ink in the lines' middles and the least between them
-  const NL=15; let best=null; const span=tb-tt+1;
+  const NL=(spec.lines&&spec.lines.length)||15; let best=null;   // fifteen, or the eight of the two opening pages const span=tb-tt+1;
   for(let k=0.9;k<=1.08;k+=0.006){ const lh=span/NL*k; for(let o=-0.35;o<=0.35;o+=0.02){ const s0=tt+o*lh-(lh*(k-1))/2; let sc=0;
       for(let i=0;i<NL;i++){ const a=s0+i*lh; let m=0,e=0,nm=0,ne=0; for(let y=Math.round(a+lh*0.3);y<a+lh*0.75;y++){ if(y>=0&&y<H){ m+=pr[y]; nm++; } } for(let y=Math.round(a-lh*0.06);y<a+lh*0.06;y++){ if(y>=0&&y<H){ e+=pr[y]; ne++; } } sc+=(nm?m/nm:0)-1.5*(ne?e/ne:0); }
       if(!best||sc>best[0]) best=[sc,s0,lh]; } }
