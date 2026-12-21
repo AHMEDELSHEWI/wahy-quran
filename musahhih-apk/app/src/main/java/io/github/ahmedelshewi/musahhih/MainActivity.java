@@ -130,7 +130,7 @@ public class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebResourceRequest req) { return serveLib(req); }
         });
-        web.addJavascriptInterface(new Lib(), "MusahhihLib");
+        web.addJavascriptInterface(lib = new Lib(), "MusahhihLib");
 
         chrome = new WebChromeClient() {
             @Override
@@ -227,6 +227,7 @@ public class MainActivity extends Activity {
 
     DownloadManager dm() { return (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE); }
 
+    Lib lib;
     class Lib {
         @JavascriptInterface public String version() { return "5"; }
 
@@ -359,13 +360,18 @@ public class MainActivity extends Activity {
                 if (st == DownloadManager.STATUS_RUNNING || st == DownloadManager.STATUS_PENDING || st == DownloadManager.STATUS_PAUSED) return "running";
                 dm().remove(old);
             }
-            return enqueue(key, url, title);
+            tayEnqueue(key, url, title);
+            return "started";
         }
 
-        String enqueue(String key, String url, String title) {
+        String enqueue(String key, String url, String title) { return enqueueWith(key, url, title, null, null); }
+
+        String enqueueWith(String key, String url, String title, String cookie, String ua) {
             SharedPreferences p = libPrefs();
             new File(libDir(), key + ".part").delete();
             DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
+            if (cookie != null && !cookie.isEmpty()) r.addRequestHeader("Cookie", cookie);
+            if (ua != null && !ua.isEmpty()) r.addRequestHeader("User-Agent", ua);
             r.setTitle(title == null ? "مصحف" : title);
             r.setDescription("مكتبة مصحح التلاوة");
             r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE);
@@ -473,6 +479,45 @@ public class MainActivity extends Activity {
         return -1;
     }
 
+    static boolean isPdf(File f) {
+        try (FileInputStream in = new FileInputStream(f)) { byte[] b = new byte[5]; return in.read(b) == 5 && b[0] == '%' && b[1] == 'P' && b[2] == 'D' && b[3] == 'F'; } catch (Exception e) { return false; }
+    }
+
+    // Masahif al-Taysir's site shows a short "please wait" page before its files; a hidden page of this app visits it once,
+    // as a browser would, and the download then carries the same cookies and browser name
+    WebView tayWarm; volatile long tayWarmAt = 0; final java.util.List<String[]> tayQueue = new java.util.ArrayList<>();
+    void tayEnqueue(String key, String url, String title) {
+        runOnUiThread(() -> {
+            synchronized (tayQueue) { for (String[] r : tayQueue) if (r[0].equals(key)) return; tayQueue.add(new String[]{key, url, title}); }
+            if (System.currentTimeMillis() - tayWarmAt < 20 * 60 * 1000L) { tayFlush(); return; }
+            if (tayWarm != null) return;
+            tayWarm = new WebView(MainActivity.this);
+            tayWarm.getSettings().setJavaScriptEnabled(true);
+            tayWarm.getSettings().setDomStorageEnabled(true);
+            CookieManager.getInstance().setAcceptCookie(true);
+            final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+            tayWarm.setWebViewClient(new WebViewClient() {
+                @Override public void onPageFinished(WebView v, String u) {
+                    String t = v.getTitle();
+                    if (t != null && !t.toLowerCase().contains("moment") && !t.toLowerCase().contains("wait")) h.postDelayed(MainActivity.this::tayDone, 800);
+                }
+            });
+            tayWarm.loadUrl("http://www.alwa7y.com/downloads/");
+            h.postDelayed(this::tayDone, 15000);   // at the latest
+        });
+    }
+    void tayDone() {
+        if (tayWarm == null && tayWarmAt > 0) { tayFlush(); return; }
+        CookieManager.getInstance().flush(); tayWarmAt = System.currentTimeMillis();
+        if (tayWarm != null) { String ua = tayWarm.getSettings().getUserAgentString(); tayUa = ua; try { tayWarm.destroy(); } catch (Exception ignored) { } tayWarm = null; }
+        tayFlush();
+    }
+    volatile String tayUa = null;
+    void tayFlush() {
+        java.util.List<String[]> q; synchronized (tayQueue) { q = new java.util.ArrayList<>(tayQueue); tayQueue.clear(); }
+        for (String[] r : q) { try { lib.enqueueWith(r[0], r[1], r[2], CookieManager.getInstance().getCookie(r[1]), tayUa); } catch (Exception ignored) { } }
+    }
+
     JSONObject one(String key) throws Exception {
         JSONObject o = new JSONObject();
         File f = new File(libDir(), key + ".pdf");
@@ -488,7 +533,7 @@ public class MainActivity extends Activity {
             o.put("b", b); o.put("t", t);
             if (st == DownloadManager.STATUS_SUCCESSFUL) {
                 File part = new File(libDir(), key + ".part");
-                if (part.exists() && part.length() > 1000 && part.renameTo(f)) {
+                if (part.exists() && part.length() > 1000 && isPdf(part) && part.renameTo(f)) {
                     p.edit().remove("dl_" + key).apply();
                     o.put("s", "done"); o.put("b", f.length()); o.put("t", f.length());
                 } else { o.put("s", "fail"); }

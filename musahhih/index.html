@@ -1390,16 +1390,16 @@ function riwNote(){ const c=window.RiwPage&&RiwPage.cur(), box=$('ayabox'); if(!
 // which mushaf the page is from, in one line over it; and on page 1 the volume's cover and title page before al-Fatiha (his ask Dec 21)
 function riwHead(){ const c=window.RiwPage&&RiwPage.cur(), mp=$('mp'); if(!c||!mp) return;
   const tt=TAYM()&&RiwPage.tay(); const line='<div class="riwtop">'+(tt?'مصاحف التيسير: '+esc(tt.title):c.margin?'من هامش مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة':'مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة')+'</div>';
-  let h=line; if(page===1&&!RIWF&&RiwPage.front()) h=line.replace('</div>','')+'<br><button class="riwfr" id="riwFr">▸ '+(RiwPage.front()>1&&RiwPage.frontLabel(1-RiwPage.front())==='غلاف المجلد'?'غلاف المجلد وصفحة العنوان':'صفحة العنوان')+'</button></div>';
-  mp.insertAdjacentHTML('beforebegin',h); const b=$('riwFr'); if(b) b.onclick=()=>go(0); }
+  let h=line;
+  mp.insertAdjacentHTML('beforebegin',h); }
 // the Taysir page when his file is not on the device yet: how to have it, in three steps
 function tayHelp(ni){ const t=RiwPage.tay(), pc=ni.closest('.pic'); if(!t||!pc) return; pc.style.aspectRatio='';
   if(window.TayGet&&window.TayGet(t.key,t.title)){   // the Android app saves it from the publisher's site by itself, then the page is drawn from it
     pc.innerHTML='<div class="riwmiss" style="aspect-ratio:auto;line-height:2;text-align:right">يُحفظ الآن مصحف التيسير لـ«'+esc(t.title)+'» على جهازك من موقع ناشره بجودته الكاملة، مرة واحدة، ثم تُعرض الصفحة منه.</div>';
     const w=setInterval(()=>{ if(!pc.isConnected){ clearInterval(w); return; } if(window.TaySaved(t.key)){ clearInterval(w); const i2=$('pimg'); if(i2) i2.dataset.src=''; render(); } },2500); return; }
-  pc.innerHTML='<div class="riwmiss" style="aspect-ratio:auto;line-height:2;text-align:right">مصحف التيسير لـ«'+esc(t.title)+'» ملف مجاني ينشره أصحابه، ويُقرأ هنا من نسختك على الجهاز، على الصفحة نفسها وبجودته الكاملة.<br>'
-    +'١. نزّل الملف مرة واحدة: <a href="'+t.url+'" target="_blank" rel="noopener">تنزيل الملف من موقع الناشر</a><br>٢. ثم <button class="go" id="tayPick">اختر الملف من جهازك</button><input type="file" id="tayFile" accept="application/pdf,.pdf" hidden><br>'
-    +'أو افتحه في تطبيق الناشر: <button class="go" onclick="openTaysir()">افتح تطبيق مصاحف التيسير</button><br><span class="small">يفتح التطبيقُ صفحتَه الأولى، ثم تختار منه الرواية؛ إذ لا يتيح فتح رواية بعينها من خارجه.</span></div>';
+  const old=!!window.MusahhihLib;   // the Android app before it could save these files by itself
+  pc.innerHTML='<div class="riwmiss" style="aspect-ratio:auto;line-height:2">'+(old?'حدِّث التطبيق مرة واحدة من «المزيد» ثم «تحديث البرنامج»، فيُنزَّل مصحف التيسير ويُفتح هنا وحده.':'يُفتح مصحف التيسير هنا وحده في تطبيق أندرويد. في المتصفح: <a href="'+t.url+'" target="_blank" rel="noopener">نزِّله</a> ثم <button class="go" id="tayPick">اختره</button>')+'<input type="file" id="tayFile" accept="application/pdf,.pdf" hidden></div>';
+  if(!$('tayPick')) return;
   $('tayPick').onclick=()=>$('tayFile').click();
   $('tayFile').onchange=async e=>{ const x=e.target.files&&e.target.files[0]; e.target.value=''; if(!x) return; if(!/pdf$/i.test(x.type||'')&&!/\.pdf$/i.test(x.name||'')){ alert('اختر ملفًا بصيغة PDF.'); return; }
     try{ await OwnLib.put('u:'+t.id,x); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(err){ alert('لم يتسع المتصفح لحفظ الملف.'); return; } const i2=$('pimg'); if(i2) i2.dataset.src=''; render(); }; }
@@ -1947,13 +1947,10 @@ const BOOKS=[
     { const own=await OwnLib.get('u:'+id); if(own){ await libData(); const [item,book]=id.split('/'); title=t; $('dmT').textContent=t; $('dmO').href=tay?TAYS:'https://archive.org/details/'+item+(book?'/'+encodeURIComponent(book):''); files=tay?[]:filesOf(id); d.classList.add('on'); ownShow(own,own.name); return; } }
     if(tay){ title=t; files=[]; $('dmT').textContent=t; $('dmO').href=TAYS; d.classList.add('on'); stopPoll(); $('dmP').hidden=true; $('dmTabs').hidden=true; $('dmZ').hidden=true; $('dmF').src='about:blank'; $('dmF').hidden=true;
       if(TLIB()){ const k=TKEY(id); if(window.TaySaved(id.slice(7))){ $('dmN').textContent=t+'، من نسخته المحفوظة على جهازك بجودتها الأصلية.'; openPdf(new URL('__lib/'+k+'.pdf',document.baseURI).href); return; }
-        if(navigator.onLine) tayStart({id,n:t}); $('dmV').hidden=false; $('dmV').innerHTML='<div class="dn" style="line-height:2">يُحفظ الآن «'+esc(t)+'» على جهازك من موقع ناشره بجودته الأصلية، ويُفتح هنا عند اكتماله. يمكنك متابعة التنزيل من إشعار أندرويد.</div>';
+        if(navigator.onLine) tayStart({id,n:t}); $('dmV').hidden=false; $('dmV').innerHTML='<div class="dn">يُنزَّل الآن، ويُفتح هنا وحده.</div>';
         $('dmN').textContent=g; const w=setInterval(()=>{ if(curId!==id||!d.classList.contains('on')){ clearInterval(w); return; } if(window.TaySaved(id.slice(7))){ clearInterval(w); openPdf(new URL('__lib/'+k+'.pdf',document.baseURI).href); } },2000); return; }
       const u=TAYS+id.slice(7)+'.pdf'; $('dmV').hidden=false;
-      $('dmV').innerHTML='<div class="dn" style="line-height:2">مصاحف التيسير ملفات مجانية ينشرها أصحابها على موقعهم، ولا تُنسخ في هذا البرنامج.<br>'
-        +'١. نزّل ملف «'+esc(t)+'» من موقع الناشر: <a href="'+u+'" target="_blank" rel="noopener">تنزيل الملف</a><br>'
-        +'٢. ثم اضغط «نسختي من الجهاز» في أعلى هذه النافذة واختر الملف الذي نزّلته، مرة واحدة فقط؛ فيُعرض هنا بجودته الأصلية، ويبقى في هذا المتصفح وحده.<br>'
-        +'أو افتحه في تطبيق الناشر نفسه: <button class="go" onclick="openTaysir()">افتح تطبيق مصاحف التيسير</button></div>';
+      $('dmV').innerHTML='<div class="dn" style="line-height:2">'+(LIB?'حدِّث التطبيق مرة واحدة من «المزيد» ثم «تحديث البرنامج»، فيُنزَّل هذا المصحف ويُفتح هنا وحده.':'يُفتح هنا وحده في تطبيق أندرويد. في المتصفح: <a href="'+u+'" target="_blank" rel="noopener">نزِّله</a> ثم اضغط «نسختي من الجهاز» واختره.')+'</div>';
       $('dmN').textContent=g; return; }
     await libData(); const [item,book]=id.split('/'); title=t;
     $('dmT').textContent=t; $('dmO').href='https://archive.org/details/'+item+(book?'/'+encodeURIComponent(book):'');
