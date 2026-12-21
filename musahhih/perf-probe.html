@@ -15,8 +15,9 @@ const Q=new URLSearchParams(location.search), out=document.getElementById('out')
   let first=0, text=0; const W=()=>f.contentWindow, D=()=>f.contentDocument;
   await new Promise(res=>{ const iv=setInterval(()=>{ try{ const d=D(); if(!d) return; const ld=d.getElementById('load');
       if(!text&&d.getElementById('page')&&d.getElementById('page').children.length&&(!ld||ld.hidden||!ld.offsetParent)) text=performance.now()-t0;
+      const sn=d.getElementById('snap'); if(!window.__snapT&&sn&&sn.isConnected&&sn.querySelector('img')&&sn.querySelector('img').complete) window.__snapT=performance.now()-t0;
       const im=d.getElementById('pimg'); if(im&&im.complete&&im.naturalWidth>0&&!im.style.opacity){ first=performance.now()-t0; clearInterval(iv); res(); } }catch(e){} },10); setTimeout(()=>{ clearInterval(iv); res(); },60000); });
-  log('first page picture shown: '+Math.round(first)+' ms   (text ready '+Math.round(text)+' ms)');
+  log('first page picture shown: '+Math.round(first)+' ms   (text ready '+Math.round(text)+' ms)'+(window.__snapT?'   first paint from the device '+Math.round(window.__snapT)+' ms':''));
   await new Promise(r=>setTimeout(r,4000));
   try{ const pf=W().performance, nav=pf.getEntriesByType('navigation')[0]; log('DOMContentLoaded '+Math.round(nav.domContentLoadedEventEnd)+' ms, load '+Math.round(nav.loadEventEnd)+' ms');
     const rs=pf.getEntriesByType('resource'); let tb=0, by={}; for(const r of rs){ tb+=r.transferSize||0; const h=new URL(r.name).host; by[h]=(by[h]||0)+1; }
