@@ -220,9 +220,75 @@ window.RiwX = (() => {
       if (pr.raLam && /^[رل]/.test(e.exp || '') && e.kind !== 'delete' && e.kind !== 'insert') { out.push({ ...e, sev: 'yellow', riw: WHY.raLam }); continue; }
       out.push(e);
     }
-    return wajhNote(ay, out);
+    return tahrir(ay, wajhNote(ay, out), errs.tm, errs.quality);
   }
-  function setKey(k) { curKey = P[k] ? k : 'hafs'; Engine.setMadd(maddOf(curKey)); }
+  // ---- tahrir al-turuq: in one reading, the wajh taken at its first place is kept to the end, and two awjuh that the
+  // muharrirun do not join are not joined (talfiq). Only what is measured by time is judged: the length of a madd against this
+  // reader's own natural madd and his own long madd (6 for Warsh, the muttasil 4 for Qalun and al-Duri), so the reader's pace
+  // does not matter. A wajh chosen in «اختر الرواية» is held as if it were the first place.
+  const B_JOIN = ['لورش فيهما عند الاجتماع أربعة أوجه: قصر البدل وتوسط اللين، ثم توسطهما، ثم مد البدل مع توسط اللين ومده', 'البدور الزاهرة لعبد الفتاح القاضي ١/ ٣٨ (البدل مع اللين)', 'https://shamela.ws/book/57/34'];
+  const TCAT = {
+    warsh: { badal: { rule: [BADAL], ref: [2, 4, 5], vals: [['qasr', 0], ['tawassut', 0.5], ['tul', 1]], ev: B171 }, leen: { rule: [42], ref: [2, 4, 5], vals: [['tawassut', 0.5], ['tul', 1]], ev: B179 } },
+    qalun: { munfasil: { rule: [4], ref: [5], vals: [['qasr', 0], ['tawassut', 1]], ev: B169 } },
+    duri_abi_amr: { munfasil: { rule: [4], ref: [5], vals: [['qasr', 0], ['tawassut', 1]], ev: B169 } }
+  };
+  // pairs the muharrirun do not join: [a, b, allowed(wajh of a, wajh of b)]
+  const TJOIN = { warsh: [['badal', 'leen', (b, l) => !(l === 'tul' && b !== 'tul')]] };
+  const TS = { key: null, seen: new Map(), t: 0 };   // 's:a' -> {i, nat:[], ref:{cat:[]}, obs:[{cat, est, uth, w}]}
+  function tahrirReset() { TS.key = null; TS.seen = new Map(); TS.t = 0; }
+  const med = v => { const x = v.slice().sort((a, b) => a - b); return x.length ? x[x.length >> 1] : NaN; };
+  const tLabel = (key, cat, v) => { const row = (AWJUH[key] || []).find(x => x[0] === cat), o = row && row[3].find(x => x[0] === v); return o ? o[1].split(' (')[0] : v; };
+  const tTitle = (key, cat) => { const row = (AWJUH[key] || []).find(x => x[0] === cat); return row ? row[1] : cat; };
+  function tObserve(ay, tm) {
+    const C = TCAT[curKey]; if (!C || !tm || !(tm.pace > 0)) return;
+    if (TS.key !== curKey || Date.now() - TS.t > 30 * 60000) tahrirReset(); TS.key = curKey; TS.t = Date.now();
+    const k0 = ay.s + ':' + ay.a, start = []; { let s0 = 0; for (const g of tm.groups) { start.push(s0); s0 += g.length; } }
+    const rec = { i: TS.seen.has(k0) ? TS.seen.get(k0).i : TS.seen.size, nat: [], ref: {}, obs: [] };
+    for (const t of Engine.timedLengths(ay, tm, true)) { if (t.last || t.kind !== 'madd') continue; const id = t.rule[0];
+      if (id === 1) { rec.nat.push(t.est); continue; }
+      for (const [cat, c] of Object.entries(C)) {
+        if (c.ref.includes(id)) (rec.ref[cat] = rec.ref[cat] || []).push(t.est);
+        if (c.rule.includes(id)) { const a = start[t.k], b = a + tm.groups[t.k].length, uth = [tm.m[a], tm.m[b - 1] + 1];
+          const ws = ay.u.lastIndexOf(' ', uth[0] - 1) + 1; let we = ay.u.indexOf(' ', uth[0]); if (we < 0) we = ay.u.length;
+          rec.obs.push({ cat, est: t.est, uth, w: ay.u.slice(ws, we) }); } } }
+    TS.seen.set(k0, rec);
+  }
+  // where a madd falls on the line from this reader's natural madd (0) to his long madd (1), and the wajh it is nearest to
+  function tClass(cat, est) {
+    const c = TCAT[curKey][cat], R = [...TS.seen.values()], N = R.flatMap(r => r.nat), F = R.flatMap(r => r.ref[cat] || []);
+    if (N.length < 3 || F.length < 2) return null; const nat = med(N), ref = med(F); if (!(ref - nat > 0.5)) return null;
+    const x = (est - nat) / (ref - nat), d = c.vals.map(([v, p]) => [v, Math.abs(x - p), p]).sort((a, b) => a[1] - b[1]);
+    if (d[0][1] > 0.2 || (d[1] && d[1][1] - d[0][1] < 0.3)) return null;   // between two awjuh: not judged
+    return { v: d[0][0], x, p: d[0][2] };
+  }
+  function tLocks(upTo) { const C = TCAT[curKey], ch = wajhOf(curKey), lock = {}, ev = [];
+    for (const cat of Object.keys(C)) if (ch[cat]) lock[cat] = { v: ch[cat], p: (C[cat].vals.find(y => y[0] === ch[cat]) || [, 0])[1], chosen: 1 };
+    const R = [...TS.seen.entries()].sort((a, b) => a[1].i - b[1].i);
+    for (const [k, r] of R) for (const o of r.obs) { const c = tClass(o.cat, o.est); if (!c) continue; const L = lock[o.cat];
+      if (!L) { const bad = (TJOIN[curKey] || []).find(([a, b, ok]) => (a === o.cat && lock[b] && !ok(c.v, lock[b].v)) || (b === o.cat && lock[a] && !ok(lock[a].v, c.v)));
+        if (bad) { const other = bad[0] === o.cat ? bad[1] : bad[0]; ev.push({ k, o, c, join: other }); continue; }
+        lock[o.cat] = { v: c.v, p: c.p, w: o.w, at: k }; continue; }
+      if (L.v !== c.v) ev.push({ k, o, c, L }); }
+    return { lock, ev }; }
+  function tahrir(ay, errs, tm, quality) {
+    const C = TCAT[curKey]; if (!C || !tm) return errs; tObserve(ay, tm);
+    const k0 = ay.s + ':' + ay.a, out = errs.slice(); out.tm = tm; out.quality = quality; const { lock, ev } = tLocks();
+    for (const x of ev) { if (x.k !== k0) continue; const o = x.o;
+      if (out.some(e => e.uth && e.uth[0] < o.uth[1] && e.uth[1] > o.uth[0] && e.kind === 'madd')) continue;   // already judged as a wrong length
+      if (x.join) { const L = lock[x.join];
+        out.push({ uth: o.uth, kind: 'tahrir', exp: '', got: '', sev: 'yellow', conf: 1, byTime: 1, rules: [], wajhBayt: B_JOIN,
+          th: { join: 1, cat: tTitle(curKey, o.cat), now: tLabel(curKey, o.cat, x.c.v), ocat: tTitle(curKey, x.join), was: tLabel(curKey, x.join, L.v), where: L.w || '', chosen: L.chosen } }); continue; }
+      const far = Math.abs(x.c.x - x.L.p) >= 0.75;
+      out.push({ uth: o.uth, kind: 'tahrir', exp: '', got: '', sev: far ? 'red' : 'yellow', conf: 1, byTime: 1, rules: [], wajhBayt: C[o.cat].ev,
+        th: { cat: tTitle(curKey, o.cat), now: tLabel(curKey, o.cat, x.c.v), was: tLabel(curKey, o.cat, x.L.v), where: x.L.w || '', chosen: x.L.chosen } }); }
+    return out;
+  }
+  // the awjuh this reading has taken so far, for a line under the result
+  function tahrirLine() { const C = TCAT[curKey]; if (!C || TS.key !== curKey) return ''; const { lock } = tLocks();
+    const parts = Object.keys(C).filter(cat => lock[cat] && !lock[cat].chosen).map(cat => tTitle(curKey, cat) + ': ' + tLabel(curKey, cat, lock[cat].v) + ' (من «' + lock[cat].w + '»)');
+    return parts.length ? 'الأوجه التي بدأتَ بها في هذه التلاوة، وتلزمها إلى آخرها: ' + parts.join('، ') + '.' : ''; }
+  function tahrirDump() { return [...TS.seen.entries()].map(([k, r]) => k + ' nat ' + r.nat.map(v => v.toFixed(1)).join(',') + ' | ' + Object.entries(r.ref).map(([c, v]) => c + ' ref ' + v.map(x => x.toFixed(1)).join(',')).join(' ') + ' | ' + r.obs.map(o => o.cat + ' ' + o.w + ' ' + o.est.toFixed(1) + '→' + ((tClass(o.cat, o.est) || {}).v || '?')).join(' ; ')).join('\n'); }
+  function setKey(k) { const was = curKey; curKey = P[k] ? k : 'hafs'; if (was !== curKey) tahrirReset(); Engine.setMadd(maddOf(curKey)); }
   // a madd that breaks the wajh the reader chose: say so, and give the bayt of that khulf
   function wajhNote(ay, errs) { const W = AWJUH[curKey], ch = wajhOf(curKey); if (!W || !Object.keys(ch).length) return errs;
     return errs.map(e => { if (e.kind !== 'madd' || !e.rules || !e.rules[0]) return e; const t = e.rules[0][0];
@@ -238,5 +304,5 @@ window.RiwX = (() => {
     return h + '</div>'; }
   // every rawi who reads a word of this ayah differently from Hafs (all twenty rawis, whatever rawi is chosen)
   function allOf(ay) { if (!FR || !ay) return []; return (FR.ayat[ay.s + ':' + ay.a] || []).map(x => ({ w0: x[0], w1: x[1], who: FR.readers.filter((r, i) => r !== 'hafs' && ((x[2] >> i) & 1)), kind: FR.kinds[x[3]], kname: FK_NAME[FR.kinds[x[3]]] || 'خلاف' })).filter(x => x.who.length); }
-  return { P, apply, transform, adjust, setKey, note, farshOf, allOf, ready: () => FRP, key: () => curKey, WHY, AWJUH, AWJUH_NOT, wajhOf, setWajh, chosenLine, eff };
+  return { P, apply, transform, adjust, setKey, note, farshOf, allOf, ready: () => FRP, key: () => curKey, WHY, AWJUH, AWJUH_NOT, wajhOf, setWajh, chosenLine, eff, tahrirReset, tahrirLine, tahrirDump, TCAT };
 })();

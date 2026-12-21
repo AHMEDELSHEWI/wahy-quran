@@ -24,7 +24,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 <div id="sum"></div>
 <details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
 <script src="engine.js?v=31"></script><script src="mqcut.js?v=3"></script>
-<script src="riwaya.js?v=16"></script>
+<script src="riwaya.js?v=17"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
 'use strict';
@@ -155,7 +155,7 @@ const red=E=>E?E.filter(e=>e.sev==='red').length:0, yel=E=>E?E.filter(e=>e.sev!=
 async function runRiw(){
   const q=new URLSearchParams(location.search), only=q.get('riw').split(','), N=+$('n').value, mflag=q.get('mflag')==='1'; await RiwX.ready();
   const rows=[]; const t0=performance.now();
-  for(const [key,rec,name] of READERS){ if(!only.includes(key)&&only[0]!=='all') continue; RiwX.apply(key,D.ayat); RiwX.setKey(key); RIWF=(mflag&&key==='warsh')?1:0;
+  for(const [key,rec,name] of READERS){ if(!only.includes(key)&&only[0]!=='all') continue; RiwX.apply(key,D.ayat); RiwX.setKey(key); RIWF=(mflag&&key==='warsh')?1:0; if(RiwX.tahrirReset) RiwX.tahrirReset();
     const acc={name,key,n:0,words:0,lR:0,lY:0,sR:0,sY:0,wR:0,wY:0,fN:0,fS:0,dN:0,dS:0,ex:[],len:{}};
     // ?riwset=farsh: ayat where this rawi reads some word unlike Hafs, spread over the whole mushaf (short ayat only)
     let LIST=SET.slice(0,N); if(q.get('ay')) LIST=q.get('ay').split(',').map(z=>z.split(':').map(Number)); if(q.get('riwset')==='farsh'){ const C=D.ayat.filter(z=>z.s>0&&z.u.split(' ').length>=4&&z.u.split(' ').length<=12&&RiwX.farshOf(z).some(f=>f.kind==='other')); LIST=[]; for(let i=0;i<N&&C.length;i++){ const z=C[Math.floor((i+0.5)*C.length/N)]; LIST.push([z.s,z.a]); } }
@@ -170,7 +170,7 @@ async function runRiw(){
             const gp0=tm.gap(k); if(gp0<0||!(tm.pace>0)) return; const gp=+(gp0/tm.pace).toFixed(1); const nm=inSakt(c)?'sakt':'other'; (acc.sk=acc.sk||{})[nm]=(acc.sk[nm]||[]).concat(gp); if(q.get('dbg')&&nm==='sakt') logl('   sakt '+Wd[ay.u.slice(0,c).split(' ').length-1]+' gap '+gp); }); } }
         const dec=Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab), Wh=RiwX.adjust(ay,Engine.verify(ay,Engine.explain(ay,dec.text,dec.probs),o.lp,o.T,o.V,D.vocab));
         const L=await live(ai,x), Lr=RiwX.adjust(ay,L.errs), S2=await second(ay,L.ev), Sr=S2?RiwX.adjust(ay,S2):Lr;
-        const nW=ay.u.split(' ').length; acc.n++; acc.words+=nW; acc.lR+=red(Lr); acc.lY+=yel(Lr); acc.sR+=red(Sr); acc.sY+=yel(Sr); acc.wR+=red(Wh); acc.wY+=yel(Wh);
+        const nW=ay.u.split(' ').length; acc.n++; acc.words+=nW; acc.lR+=red(Lr); acc.lY+=yel(Lr); acc.sR+=red(Sr); acc.sY+=yel(Sr); acc.wR+=red(Wh); acc.wY+=yel(Wh); for(const e of Sr) if(e.kind==='tahrir') (acc.th=acc.th||[]).push(s+':'+a+' '+ay.u.slice(e.uth[0],e.uth[1])+' '+e.sev+' '+(e.th.join?'جمع ':'')+e.th.cat+' '+e.th.was+'→'+e.th.now);
         const fmt=E=>E.filter(e=>e.sev==='red').map(e=>e.kind+':'+ay.u.slice(e.uth[0],e.uth[1])).join(' ');
         logl(name+' '+s+':'+a+' | live '+fmt(Lr)+' | second '+fmt(Sr)+' | whole '+fmt(Wh)); if(q.get('dbg')) logl('   '+JSON.stringify(Sr.filter(e=>e.sev==='red').map(e=>({k:e.kind,w:ay.u.slice(e.uth[0],e.uth[1]),u:e.uth,g0:L.ev&&L.ev.g0,exp:e.exp,got:e.got,expH:e.expH,gotH:e.gotH,c:e.conf,ch:e.check,why:e.why}))));
         // words this rawi reads unlike Hafs: does the engine hear a difference from Hafs there? (silent = it heard Hafs's reading)
@@ -180,10 +180,11 @@ async function runRiw(){
           if(FW.length){ try{ const hx=await decode16r(await (await fetch('https://everyayah.com/data/Husary_64kbps/'+p3(s)+p3(a)+'.mp3')).arrayBuffer()); if(hx.length<27*16000){ const ho=await infer(hx), hd=Engine.ctcGreedy(ho.lp,ho.T,ho.V,D.vocab), HE=Engine.verify(ay,Engine.explain(ay,hd.text,hd.probs),ho.lp,ho.T,ho.V,D.vocab);
             for(const f of FW){ acc.dN++; if(silent(HE,f)) acc.dS++; } } }catch(e){} } }
       }catch(err){ logl(name+' '+s+':'+a+' ✗ '+err.message); } await new Promise(z=>setTimeout(z,0)); }
+    acc.tdump=RiwX.tahrirDump?RiwX.tahrirDump():''; acc.tline=RiwX.tahrirLine?RiwX.tahrirLine():'';
     rows.push(acc); RiwX.apply('hafs',D.ayat); RiwX.setKey('hafs'); RIWF=0;
     const f=(x,w)=>w?(100*x/w).toFixed(1):'-';
     $('sum').innerHTML='<div class="card"><table><tr><th>القارئ</th><th>آيات</th><th>أحمر التسميع الآن</th><th>أحمر مع الحكم الثاني</th><th>أحمر الآية كاملة</th><th>أصفر الآن</th><th>أصفر مع الثاني</th><th>كلمات فرش بلا فرق (كاذب)</th><th>قراءة حفص التُقطت</th></tr>'+rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.n+'</td><td>'+f(r.lR,r.words)+'</td><td><b>'+f(r.sR,r.words)+'</b></td><td>'+f(r.wR,r.words)+'</td><td>'+f(r.lY,r.words)+'</td><td>'+f(r.sY,r.words)+'</td><td>'+r.fS+'/'+r.fN+'</td><td>'+r.dS+'/'+r.dN+'</td></tr>').join('')+'</table></div>';
-    const LEN=rows.map(r=>[r.key,r.name,Object.fromEntries(Object.entries(r.len).map(([k,v])=>{ v=v.slice().sort((x,y)=>x-y); return [k,[v.length,v[Math.floor(.25*v.length)],v[v.length>>1],v[Math.min(v.length-1,Math.floor(.75*v.length))]]]; }))]); window.LEN=LEN; { let pre=document.getElementById('lenout'); if(!pre){ pre=document.createElement('pre'); pre.id='lenout'; pre.style.cssText='white-space:pre-wrap;direction:rtl'; document.body.appendChild(pre); } pre.textContent='أطوال المدود والغنن بالحركات (العدد، الربع، الوسيط، ثلاثة الأرباع):\n'+LEN.map(x=>x[1]+': '+Object.entries(x[2]).map(([k,v])=>k+' '+v.join('/')).join(' ، ')).join('\n')+'\nالصمت قبل الهمز بعد ساكن (إطارات ٢٠ م.ث): '+rows.map(r=>r.name+': '+Object.entries(r.sk||{}).map(([k,v])=>{ v=v.slice().sort((a,b)=>a-b); return k+' '+v.length+' ['+v.join(',')+']'; }).join(' ، ')).join('\n'); }
+    const LEN=rows.map(r=>[r.key,r.name,Object.fromEntries(Object.entries(r.len).map(([k,v])=>{ v=v.slice().sort((x,y)=>x-y); return [k,[v.length,v[Math.floor(.25*v.length)],v[v.length>>1],v[Math.min(v.length-1,Math.floor(.75*v.length))]]]; }))]); window.LEN=LEN; { let pre=document.getElementById('lenout'); if(!pre){ pre=document.createElement('pre'); pre.id='lenout'; pre.style.cssText='white-space:pre-wrap;direction:rtl'; document.body.appendChild(pre); } pre.textContent=rows.filter(r=>r.tdump).map(r=>'تحرير الطرق — '+r.name+': '+(r.tline||'لم يُثبَّت وجه')+'\n'+(r.th||[]).join('\n')+'\n'+r.tdump).join('\n\n')+'\n\n'+'أطوال المدود والغنن بالحركات (العدد، الربع، الوسيط، ثلاثة الأرباع):\n'+LEN.map(x=>x[1]+': '+Object.entries(x[2]).map(([k,v])=>k+' '+v.join('/')).join(' ، ')).join('\n')+'\nالصمت قبل الهمز بعد ساكن (إطارات ٢٠ م.ث): '+rows.map(r=>r.name+': '+Object.entries(r.sk||{}).map(([k,v])=>{ v=v.slice().sort((a,b)=>a-b); return k+' '+v.length+' ['+v.join(',')+']'; }).join(' ، ')).join('\n'); }
     document.title='RIW '+JSON.stringify({mflag,sec:Math.round((performance.now()-t0)/1000),rows:rows.map(r=>[r.key,r.n,r.words,r.lR,r.sR,r.wR,r.lY,r.sY,'farsh',r.fS+'/'+r.fN,'hafsread',r.dS+'/'+r.dN])}); }
   $('st').textContent='انتهى.';
 }
