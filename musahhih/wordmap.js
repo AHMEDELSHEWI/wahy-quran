@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=4;
+const VER=5;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -40,7 +40,10 @@ function core(D,spec){
   for(let k=0.9;k<=1.08;k+=0.006){ const lh=span/NL*k; for(let o=-0.35;o<=0.35;o+=0.02){ const s0=tt+o*lh-(lh*(k-1))/2; let sc=0;
       for(let i=0;i<NL;i++){ const a=s0+i*lh; let m=0,e=0,nm=0,ne=0; for(let y=Math.round(a+lh*0.3);y<a+lh*0.75;y++){ if(y>=0&&y<H){ m+=pr[y]; nm++; } } for(let y=Math.round(a-lh*0.06);y<a+lh*0.06;y++){ if(y>=0&&y<H){ e+=pr[y]; ne++; } } sc+=(nm?m/nm:0)-1.5*(ne?e/ne:0); }
       if(!best||sc>best[0]) best=[sc,s0,lh]; } }
-  const s0=best[1], lh=best[2], lines=[]; for(let i=0;i<NL;i++) lines.push([s0+i*lh,s0+(i+1)*lh]);
+  const s0=best[1], lh=best[2], lines=[];
+  // how clearly the page is fifteen lines: ink in the lines' middles against ink between them (a book's own denser text is not)
+  let cm=0,ce=0; for(let i=0;i<NL;i++){ const a=s0+i*lh; for(let y=Math.round(a+lh*0.3);y<a+lh*0.75;y++) if(y>=0&&y<H) cm+=pr[y]; for(let y=Math.round(a-lh*0.08);y<a+lh*0.08;y++) if(y>=0&&y<H) ce+=pr[y]; }
+  const contrast=(cm/0.45)/((ce/0.16)+1e-6); for(let i=0;i<NL;i++) lines.push([s0+i*lh,s0+(i+1)*lh]);
   // ---- connected pieces of ink in a band (for rings and margin notes)
   // dil: each inked pixel widened by one, so a ring broken by the scan is still one piece
   function pieces(xa,xb,ya,yb,dil){ xa=Math.max(0,Math.floor(xa)); xb=Math.min(W-1,Math.ceil(xb)); ya=Math.max(0,Math.floor(ya)); yb=Math.min(H-1,Math.ceil(yb));
@@ -130,7 +133,7 @@ function core(D,spec){
     else { const ln=items.find(it=>it[1]>=0&&Math.floor(((it[4]+it[5])/2-s0)/lh)===li); if(ln) notes.push([ln[0],-1,bx0,ba,bx1,bb]); } }
   // gaps check: how many cuts between words fall on empty columns (a sign the words are where they were put)
   let cuts=0, clean=0; for(let i=1;i<items.length;i++){ const u=items[i-1], v=items[i]; if(u[4]!==v[4]) continue; const c=Math.round((u[2]+v[3])/2); cuts++; let s=0; const ya=Math.round(u[4]+lh*0.18), yb=Math.round(u[5]-lh*0.12); for(let yy=ya;yy<=yb;yy++){ const j=yy*W+c; s+=ink[j]+col[j]; } if(s<2) clean++; }
-  stat.cuts=cuts; stat.clean=clean; stat.framed=framed; stat.notes=notes.length;
+  stat.cuts=cuts; stat.clean=clean; stat.contrast=+contrast.toFixed(2); stat.framed=framed; stat.notes=notes.length;
   const nx=x=>+(x/W).toFixed(4), ny=y=>+(y/H).toFixed(4);
   return {v:VER,lines:lines.map(([a,b])=>[ny(a),ny(b)]),items:items.map(it=>[it[0],it[1],nx(it[2]),nx(it[3]+1),ny(it[4]),ny(it[5])]),notes:notes.map(n=>[n[0],n[1],nx(n[2]),ny(n[3]),nx(n[4]+1),ny(n[5])]),frame:[nx(tl),ny(s0),nx(tr+1),ny(s0+NL*lh)],stat}; }
 
@@ -138,17 +141,19 @@ function core(D,spec){
 // its readings around it (his report Dec 21: taps there opened other words). The whole picture is read first; when the lines and
 // ayah numbers do not agree with the Madinah page, its upper halves are read too, and the best reading is kept. A reading that
 // still does not agree is marked untrusted, so no wrong word is ever opened from it.
-// no ring found at all counts as half: the ring reader failed, not the words
-function score(r){ const s=r.stat, rw=s.ringsWant&&s.ringsFound?s.ringsOk/Math.max(1,s.linesWithRings||s.ringsWant):0.5; return (s.framed?0.15:0)+0.5*Math.min(1,rw)+0.35*(s.cuts?s.clean/s.cuts:0); }
+// how far a reading can be trusted: a frame around the text, ayah numbers where the Madinah page has them (no ring found at all counts
+// as half: the ring reader failed, not the words), and cuts between words that fall on real gaps
+const rwOf=s=>s.ringsWant&&s.ringsFound?Math.min(1,s.ringsOk/Math.max(1,s.linesWithRings||s.ringsWant)):0.5;
+function score(r){ const s=r.stat; return (s.framed?0.4:0)+0.35*rwOf(s)+0.25*(s.cuts?s.clean/s.cuts:0); }
 function analyze(D,spec){ const tries=[null,[0.47,0,1,0.62],[0,0,0.53,0.62]]; let best=null;
   for(const c of tries){ let r; if(!c) r=core(D,spec); else { const X0=Math.round(c[0]*D.W), Y0=Math.round(c[1]*D.H), X1=Math.round(c[2]*D.W), Y1=Math.round(c[3]*D.H), w=X1-X0, h=Y1-Y0, d=new Uint8ClampedArray(w*h*4);
       for(let y=0;y<h;y++) d.set(D.data.subarray(((y+Y0)*D.W+X0)*4,((y+Y0)*D.W+X1)*4),y*w*4);
       r=core({data:d,W:w,H:h},spec); const fx=v=>+(c[0]+v*(c[2]-c[0])).toFixed(4), fy=v=>+(c[1]+v*(c[3]-c[1])).toFixed(4);
       r.lines=r.lines.map(([a,b])=>[fy(a),fy(b)]); r.items=r.items.map(([k,w2,x0,x1,y0,y1])=>[k,w2,fx(x0),fx(x1),fy(y0),fy(y1)]); r.notes=r.notes.map(([k,w2,x0,y0,x1,y1])=>[k,w2,fx(x0),fy(y0),fx(x1),fy(y1)]); r.frame=[fx(r.frame[0]),fy(r.frame[1]),fx(r.frame[2]),fy(r.frame[3])]; r.crop=c; r.notes=[]; }   /* beside a page inside a book the margin holds the book's own text, not notes */
-    r.q=+score(r).toFixed(3); if(!best||r.q>best.q) best=r; if(!c&&r.q>=0.75) break; }
-  const cl=best.stat.cuts?best.stat.clean/best.stat.cuts:0; best.ok=best.q>=0.6||(best.q>=0.55&&cl>=0.9&&best.stat.lines>=12); return best; }
+    r.q=+score(r).toFixed(3); if(!best||r.q>best.q) best=r; if(!c&&r.q>=0.85) break; }
+  const st=best.stat, cl=st.cuts?st.clean/st.cuts:0; best.ok=best.q>=0.7||(st.ringsFound>=3&&rwOf(st)>=0.8&&cl>=0.85); return best; }
 // ---------------- the worker ----------------
-const WSRC='const VER='+VER+';\n'+core.toString()+'\n'+score.toString()+'\n'+analyze.toString()+`
+const WSRC='const VER='+VER+';\n'+core.toString()+'\nconst rwOf='+rwOf.toString()+';\n'+score.toString()+'\n'+analyze.toString()+`
 self.onmessage=async e=>{ const {id,urls,bmp,spec,aw}=e.data; let err='';
   const read=async b=>{ const s=Math.min(1,(aw||1000)/b.width), W=Math.round(b.width*s), H=Math.round(b.height*s), c=new OffscreenCanvas(W,H), x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); return analyze({data:d.data,W,H},spec); };
   try{ if(bmp){ self.postMessage({id,r:await read(bmp)}); return; }
