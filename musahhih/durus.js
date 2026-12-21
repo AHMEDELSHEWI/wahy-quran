@@ -7,7 +7,7 @@ window.Durus=(()=>{
   const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   function load(){ if(loading) return loading;
     loading=Promise.all([fetch('data/suwaid.json?v=2').then(r=>r.json()),fetch('data/saber.json?v=1').then(r=>r.json())]).then(([a,b])=>{ SW=a.eps; SB=b.eps; }).catch(e=>{ loading=null; throw e; });
-    fetch('data/talks.json?v=1').then(r=>r.json()).then(j=>{ TK=j; }).catch(()=>{});
+    fetch('data/talks.json?v=2').then(r=>r.json()).then(j=>{ TK=j; }).catch(()=>{});
     return loading; }
   const ready=()=>!!(SW&&SB);
   // Suwaid: [id, fromPage, toPage, kind('',r2,intro)]
@@ -59,6 +59,25 @@ window.Durus=(()=>{
       +talkHTML(PT.map(x=>x[1]),'','durk').replace(/<b>«/g,'<b>«')+'</div>'; }
     const it=swIntro(); if(it.length) h+='<details style="margin-top:8px"><summary>مقدمات دورة الشيخ أيمن سويد</summary><div class="adal">'+it.map((e,i)=>'<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="duri">▶ '+['مقدمة الدورة','كيف وصلنا القرآن','فوائد ونصائح'][i]+'</button>').join('')+'</div><div id="duri"></div></details>';
     return h; }
+  // مقطع قصير من جلسة تصحيح حقيقية: خطأ المتصل ثم تصحيح الشيخ فقط (بداية ونهاية من نص الحلقة)
+  // نوع خطأ البرنامج → أنواع التصحيح المكتوبة
+  const EK={madd:['madd'],ghunnah:['ghunnah','noon_meem','idgham'],shadda:['idgham','sifa','haraka'],haraka:['haraka'],delete:['letter_dropped','word_error'],insert:['letter_added','word_error'],sakt:['waqf_ibtida','rhythm'],tajweed:['qalqala','tafkhim_tarqiq','idgham','noon_meem','sifa'],letter:['makhraj','sifa','tafkhim_tarqiq','hamz','letter_dropped']};
+  let ALLC=null;
+  function allClips(){ if(ALLC) return ALLC; ALLC=[]; if(TK&&TK.items) for(const k in TK.items) for(const r of TK.items[k]) if(r[5]&&r.length>11) ALLC.push([k,r]); return ALLC; }
+  function clipFor(a,word,kind){ if(!TK||!TK.items) return null; const w=norm(word), same=r=>w&&r[3]&&(norm(r[3])===w||norm(r[3]).includes(w)||w.includes(norm(r[3])));
+    const here=(TK.items[a.s+':'+a.a]||[]).filter(r=>r[5]&&r.length>11);
+    let r=here.find(same); if(r) return {r,k:a.s+':'+a.a,how:'word'};
+    const ks=EK[kind]||EK.letter;
+    // the same word elsewhere, then the same kind of mistake (in this ayah, then anywhere), steady pick per word
+    let L=allClips().filter(x=>w&&norm(x[1][3])===w); if(L.length){ const y=L.find(x=>ks.includes(x[1][4]))||L[0]; return {r:y[1],k:y[0],how:'word'}; }
+    r=here.find(x=>ks.includes(x[4])); if(r) return {r,k:a.s+':'+a.a,how:'kind'};
+    L=allClips().filter(x=>ks.includes(x[1][4])); if(!L.length) return null;
+    let h=0; for(const c of (w||kind||'')) h=(h*31+c.charCodeAt(0))>>>0; const x=L[h%L.length]; return {r:x[1],k:x[0],how:'kind'}; }
+  function clipHTML(a,word,kind,box){ const c=clipFor(a,word,kind); if(!c) return ''; const r=c.r, [s,ay]=c.k.split(':').map(Number), n=NAMES()[s-1]||('سورة '+s);
+    const who=r[2]===1?'الشيخ صابر عبد الحكم':'د. أيمن سويد';
+    const what=c.how==='word'?'متصلٌ أخطأ في «'+esc(r[3])+'» ('+esc(n)+' '+AR(ay)+')':'خطأ من النوع نفسه ('+esc(KN[r[4]]||'تنبيه')+') في «'+esc(r[3])+'»، '+esc(n)+' '+AR(ay);
+    return '<div style="margin-top:6px"><button class="play" data-ada="'+esc(r[0])+'" data-t="'+r[10]+'" data-e="'+r[11]+'" data-box="'+box+'">▶ اسمع تصحيح الشيخ<span class="small"> · '+AR(r[11]-r[10])+' ثانية</span></button>'
+      +'<div class="small">'+what+'، ويصحّحه '+who+'.'+(r[6]?' الخطأ: '+esc(r[6]):'')+'</div><div id="'+box+'"></div></div>'; }
   function pageTalks(list){ const out=[]; for(const a of list) for(const r of talkRows(a,'')) out.push([a,r]); return out; }
-  return {load,ready,swPage,sbAyah,wordHTML,pageHTML,talkRows,pageTalks};
+  return {load,ready,swPage,sbAyah,wordHTML,pageHTML,talkRows,pageTalks,clipFor,clipHTML};
 })();

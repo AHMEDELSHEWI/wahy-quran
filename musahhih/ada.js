@@ -75,8 +75,8 @@ window.Ada=(function(){
     return h;
   }
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ada]'); if(!b) return; e.preventDefault(); e.stopPropagation();
-    const id=b.dataset.ada, t=+b.dataset.t||0, box=document.getElementById(b.dataset.box); if(!box) return;
-    box.innerHTML='<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:6px" allow="autoplay; encrypted-media" allowfullscreen src="https://www.youtube.com/embed/'+encodeURIComponent(id)+'?start='+t+'&autoplay=1&playsinline=1&rel=0"></iframe><div style="margin-top:4px"><a class="play" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+(t?'&t='+t+'s':'')+'">افتح في يوتيوب</a></div>';
+    const id=b.dataset.ada, t=+b.dataset.t||0, en=+b.dataset.e||0, box=document.getElementById(b.dataset.box); if(!box) return;
+    box.innerHTML='<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:6px" allow="autoplay; encrypted-media" allowfullscreen src="https://www.youtube.com/embed/'+encodeURIComponent(id)+'?start='+t+(en>t?'&end='+en:'')+'&autoplay=1&playsinline=1&rel=0"></iframe><div style="margin-top:4px"><a class="play" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+(t?'&t='+t+'s':'')+'">افتح في يوتيوب</a></div>';
     try{ const yb=document.getElementById('ytBox'); if(yb) yb.innerHTML=''; }catch(x){}
   },true);
   return {find,html,N};
