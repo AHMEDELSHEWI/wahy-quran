@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=6;
+const VER=7;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -150,7 +150,7 @@ function core(D,spec){
 // as half: the ring reader failed, not the words), and cuts between words that fall on real gaps
 const rwOf=s=>s.ringsWant&&s.ringsFound?Math.min(1,s.ringsOk/Math.max(1,s.linesWithRings||s.ringsWant)):0.5;
 function score(r){ const s=r.stat; return (s.framed?0.4:0)+0.35*rwOf(s)+0.25*(s.cuts?s.clean/s.cuts:0); }
-function analyze(D,spec){ const tries=[null,[0.47,0,1,0.62],[0,0,0.53,0.62]]; let best=null;
+function analyze(D,spec){ const tries=[null,[0.47,0,1,0.62],[0,0,0.53,0.62],[0.47,0,1,0.5],[0,0,0.53,0.5]]; /* a page inside a book: al-Kamil (upper 62%), the Kuwaiti mushaf with the readings' tables under it (upper half) */ let best=null;
   for(const c of tries){ let r; if(!c) r=core(D,spec); else { const X0=Math.round(c[0]*D.W), Y0=Math.round(c[1]*D.H), X1=Math.round(c[2]*D.W), Y1=Math.round(c[3]*D.H), w=X1-X0, h=Y1-Y0, d=new Uint8ClampedArray(w*h*4);
       for(let y=0;y<h;y++) d.set(D.data.subarray(((y+Y0)*D.W+X0)*4,((y+Y0)*D.W+X1)*4),y*w*4);
       r=core({data:d,W:w,H:h},spec); const fx=v=>+(c[0]+v*(c[2]-c[0])).toFixed(4), fy=v=>+(c[1]+v*(c[3]-c[1])).toFixed(4);
