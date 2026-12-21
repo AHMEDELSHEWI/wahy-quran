@@ -1110,7 +1110,7 @@ function drawOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.natura
   if(hidden&&!pageItems(view,page)) h='<i class="mh" style="left:0;top:0;width:100%;height:100%"></i>'+h;
   const inkOn=IMGSET[view]&&IMGSET[view].scan&&!(hidden&&!pageItems(view,page)); if(!hidden){ INKC=[]; INKW=[]; } // the scan is always shown on pure white paper
   if(inkOn) h='<canvas class="inkc"></canvas>'+h;
-  ov.innerHTML=h; window.__ink={n:INKS.length,col:INKS.filter(o=>o.col).length,w:INKW.length,inkOn:!!inkOn,err:''}; if(inkOn) try{ Ink.paint(ov.querySelector('.inkc'),im,view,page); }catch(e){ console.warn(e); window.__ink.err=String(e&&e.stack||e).slice(0,300); } try{ AS.after(); }catch(e){} }
+  ov.innerHTML=h; window.__ink={n:INKS.length,col:INKS.filter(o=>o.col).length,w:INKW.length,inkOn:!!inkOn,err:''}; if(inkOn) try{ Ink.paint(ov.querySelector('.inkc'),im,view,page); perfMark('white'); }catch(e){ console.warn(e); window.__ink.err=String(e&&e.stack||e).slice(0,300); } try{ AS.after(); }catch(e){} }
 // Hidden text on the scanned print, as Tarteel shows it: a pure white page, and each heard word drawn by its own ink only (its
 // letters, dots and marks), with no box around it that could cut a letter or show a piece of the word beside it (his ask, Dec 18).
 // The scan's paper is turned white once per page; the ink is split into connected pieces, and each piece is given to the word
@@ -1203,12 +1203,12 @@ function renderImage(list){
     // unless the text is hidden, when the cover must be on the page before the page is seen
     const after=()=>{ const S=SETDATA[pv]; if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); drawOverlay(); fitPage(); if(pv==='img1405'&&!Own.isOwn(ni.dataset.src)&&!ni.dataset.sh&&S&&S.boxes&&S.boxes[pp]&&!new URLSearchParams(location.search).has('nosharp')) sharpenImg(ni); };
     if(IMGSET[pv].riw){ const pc0=ni.closest('.pic'); if(pc0&&!(ni.complete&&ni.naturalWidth)){ let ar=0.69; try{ ar=+localStorage.getItem('mus.riwar')||ar; }catch(e){} pc0.style.aspectRatio=String(ar); pc0.dataset.ratio=ar; fitPage(); } }
-    if(IMGSET[pv].riw) ni.onload=()=>{ ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc){ pc.querySelectorAll('.pload').forEach(e=>e.remove()); pc.style.aspectRatio=''; const r=ni.naturalWidth/ni.naturalHeight; pc.dataset.ratio=r; try{ localStorage.setItem('mus.riwar',r.toFixed(4)); }catch(e){} } fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R();
+    if(IMGSET[pv].riw) ni.onload=()=>{ perfMark('white'); ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc){ pc.querySelectorAll('.pload').forEach(e=>e.remove()); pc.style.aspectRatio=''; const r=ni.naturalWidth/ni.naturalHeight; pc.dataset.ratio=r; try{ localStorage.setItem('mus.riwar',r.toFixed(4)); }catch(e){} } fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R();
       setTimeout(()=>{ if($('pimg')!==ni) return; const S=SETDATA[pv]; if(S&&LAY) S.boxes[pp]=RiwPage.boxes(ni,pp,LAY.pages[pp-1],idx); drawOverlay();
         // the same page again from the original PDF on this device, at its own sharpness
         if(!ni.dataset.up){ ni.dataset.up='1'; const fullUp=()=>{ const f=RiwPage.full(pp); if(!f||ni.src===f) return; const big=new Image(); big.decoding='async'; big.onload=()=>{ if($('pimg')===ni&&!ni.dataset.pdf){ ni.dataset.full='1'; ni.src=f; riwNote(); } }; big.src=f; };
           RiwPage.pdfPage(pp).then(u=>{ if(u&&$('pimg')===ni){ ni.dataset.pdf='1'; ni.src=u; riwNote(); } else { if(u) URL.revokeObjectURL(u); fullUp(); } }).catch(fullUp); } },40); };
-    else ni.onload=()=>{ const reveal=()=>{ ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc){ pc.querySelectorAll('.pload,.plo').forEach(e=>e.remove()); const cr=pc.querySelector('.crop'); if(cr) cr.classList.remove('ld'); } };
+    else ni.onload=()=>{ const reveal=()=>{ perfMark(IMGSET[pv].scan?'raw':'white'); ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc){ pc.querySelectorAll('.pload,.plo').forEach(e=>e.remove()); const cr=pc.querySelector('.crop'); if(cr) cr.classList.remove('ld'); } };
       if(hidden||ni.dataset.sh||ASRUN()){ if(!(ASRUN()&&!hidden)) scanBoxes(ni,pv,pp); applyCrop(pv,pp); reveal(); after(); alignOnce(); turnReady(); FIRSTPAGE_R(); return; }
       applyCrop(pv,pp); reveal(); fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R();
       setTimeout(()=>{ if($('pimg')!==ni) return; scanBoxes(ni,pv,pp); after(); },TURN.w||TURN.g?450:40); }; ni.onerror=()=>{ if(IMGSET[pv].riw){ if(!$('pimg')||$('pimg')!==ni) return;
@@ -1348,7 +1348,15 @@ function markWhere(){ const a=ayahsOfPage(page)[0], hz=hizbOf(page); markSide($(
 // page turn like a printed mushaf (his ask, Dec 20, after Wahy and Tarteel): only the page moves; the lines above it and the buttons under it stay still.
 // The old page is kept on screen until the new one is ready (drawn white), then both slide together: no fade, no jump of the screen.
 const TURN={g:null,w:null,t:null,ft:null};
-function turnEnd(){ clearTimeout(TURN.t); clearTimeout(TURN.ft); TURN.t=TURN.ft=null; if(TURN.g){ TURN.g.remove(); TURN.g=null; } TURN.w=null;
+// ?perf=1: how long each page turn takes, from the swipe or tap to the page drawn white, and the longest freeze of the screen meanwhile
+const PERF={on:/[?&]perf=1/.test(location.search),t0:0,m:{},lt:0,log:[]};
+if(PERF.on){ try{ new PerformanceObserver(l=>{ for(const e of l.getEntries()) if(PERF.t0&&e.startTime>=PERF.t0-5) PERF.lt=Math.max(PERF.lt,e.duration); }).observe({entryTypes:['longtask']}); }catch(e){} }
+function perfStart(){ if(!PERF.on) return; perfFlush(); PERF.t0=performance.now(); PERF.m={view,page}; PERF.lt=0; }
+function perfMark(k){ if(!PERF.on||!PERF.t0||PERF.m[k]!=null) return; PERF.m[k]=Math.round(performance.now()-PERF.t0); if(k==='white') setTimeout(perfFlush,1200); }
+function perfFlush(){ if(!PERF.on||!PERF.t0) return; const r=Object.assign({},PERF.m,{lt:Math.round(PERF.lt)}); PERF.t0=0; PERF.log.push(r); window.__perf=PERF.log;
+  let b=document.getElementById('perfBox'); if(!b){ b=document.createElement('pre'); b.id='perfBox'; b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#000;font:11px monospace;max-height:30vh;overflow:auto;direction:ltr;margin:0;border-top:1px solid #999'; document.body.appendChild(b); }
+  b.textContent=PERF.log.slice(-12).map(x=>x.view+' p'+x.page+' raw '+(x.raw??'-')+' white '+(x.white??'-')+' turned '+(x.turned??'-')+' longest-freeze '+x.lt).join('\n'); }
+function turnEnd(){ if(TURN.g) perfMark('turned'); clearTimeout(TURN.t); clearTimeout(TURN.ft); TURN.t=TURN.ft=null; if(TURN.g){ TURN.g.remove(); TURN.g=null; } TURN.w=null;
   const mp=$('mp'); if(mp){ mp.style.transition=''; mp.style.transform=''; } const P=$('page'); if(P){ P.style.minHeight=''; P.classList.remove('turning'); } }
 function turnGo(){ const T=TURN.w; if(!T) return; TURN.w=null; clearTimeout(TURN.ft); const nw=$('mp'), old=T.old; if(!nw||!T.g.isConnected){ turnEnd(); return; }
   const W=T.W, left=Math.max(.25,1-Math.abs(T.dx0)/W), dur=Math.round((150+240*left)*(+new URLSearchParams(location.search).get('turnslow')||1)), ease='transform '+dur+'ms cubic-bezier(.2,.75,.25,1)';
@@ -1356,7 +1364,7 @@ function turnGo(){ const T=TURN.w; if(!T) return; TURN.w=null; clearTimeout(TURN
   nw.style.transition=ease; old.style.transition=ease; nw.style.transform='translateX(0)'; old.style.transform='translateX('+(T.dir*W)+'px)';
   TURN.t=setTimeout(turnEnd,dur+40); }
 function turnReady(){ if(TURN.w) requestAnimationFrame(()=>requestAnimationFrame(turnGo)); }
-function go(p,how,dx0){ const P=$('page'), old=$('mp'); let asOn=false; try{ asOn=AS.on; }catch(e){}
+function go(p,how,dx0){ perfStart(); const P=$('page'), old=$('mp'); let asOn=false; try{ asOn=AS.on; }catch(e){}
   // before page 1 of «مصحف الرواية»: the title page, then the cover; the next page from them leads back towards al-Fatiha
   const FM=FRONTMAX(); let nf=0; if(FM&&page===1&&(p|0)<1) nf=Math.min(FM,RIWF+1); else if(FM&&RIWF&&page===1&&(p|0)===2&&how==null){ nf=RIWF-1; p=1; }
   const n=Math.max(1,Math.min(604,p|0)), fch=nf!==RIWF;
