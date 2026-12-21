@@ -17,7 +17,7 @@ const sk=x=>qn(x).replace(/ا/g,'');
   const url=(b,lf)=>'https://'+b+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='+m.dir+'/'+STEM+'_djvu.xml&page='+lf;
   const P={}, q=[]; for(let lf=1;lf<=N;lf++) q.push(lf); let done=0;
   await Promise.all([...Array(10)].map(async()=>{ while(q.length){ const lf=q.shift(); for(const b of SV){ try{ const t=await fetch(url(b,lf)).then(r=>r.text()); P[lf]=JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); break; }catch(e){} } if(++done%100===0) log('pages '+done); } }));
-  const E=[], G={}; let ptr=0;
+  const E=[], G={}; let last=0; const AS=A.map(a=>String(a.u).split(' ').map(sk).join(''));
   for(let lf=1;lf<=N;lf++){ const d=P[lf]; if(!d) continue; const L=[];
     d.forEach((p,pi)=>{ p.slice(1).forEach((b,k)=>{ if(b[2]>1e9||b[3]<0) return; L.push({pi,k,x0:b[0],x1:b[2],t:b[3],b:b[1],h:b[1]-b[3],w:b[2]-b[0]}); }); });
     if(!L.length) continue; L.sort((a,b)=>a.t-b.t);
@@ -29,13 +29,19 @@ const sk=x=>qn(x).replace(/ا/g,'');
     const foot=ft?L.filter(l=>l.t>=ft.t&&!(l.w<450&&l.t>maxB*0.9)):[];
     const all=body.concat(foot); if(!all.length) continue;
     G[lf]=[Math.min(...all.map(l=>l.x0)),Math.max(...all.map(l=>l.x1)),body.length?Math.min(...body.map(l=>l.t)):0,body.length?Math.max(...body.map(l=>l.b)):0,foot.length?Math.min(...foot.map(l=>l.t)):0,foot.length?Math.max(...foot.map(l=>l.b)):0];
-    // headings: a paragraph of the body that opens with «قوله»
-    d.forEach((p,pi)=>{ const first=body.find(l=>l.pi===pi&&l.k===0); if(!first) return; const txt=String(p[0]).replace(/^[\s\d٠-٩۰-۹\-ـ.]+/,'');
-      if(!/^\s*(و?قول[هة])/.test(txt)) return; let S=sk(txt.slice(0,160)).replace(/^و?قوله(تعلي|عزوجل|جلذكره|سبحنه|جلوعز|تبركوتعلي)?/,'');
-      let best=null; for(let st=0;st<=4&&!best;st++){ let k=8; let pos=QS.indexOf(S.slice(st,st+k),ptr); if(pos<0||pos-ptr>40000) pos=QS.indexOf(S.slice(st,st+k)); if(pos<0) continue;
-        while(st+k<S.length){ const p2=QS.indexOf(S.slice(st,st+k+1),Math.max(0,pos-2000)); if(p2<0) break; pos=p2; k++; } if(k>=9) best={pos,k,st}; }
-      if(!best) { log('miss '+lf+' '+txt.slice(0,50)); return; }
-      const a1=A[QA[best.pos]], a2=A[QA[best.pos+best.k-1]]; E.push([a1.s,a1.a,a2.s===a1.s?a2.a:a1.a,lf,first.t]); ptr=best.pos; }); }
+    // headings: «قوله تعالى» where a paragraph or a sentence starts (the OCR often joins paragraphs); the quoted words are found
+    // among the ayat that follow the last heading, by shared letter triples (the OCR of the vowelled ayat is rough)
+    d.forEach((p,pi)=>{ const T=String(p[0]), PL=body.filter(l=>l.pi===pi).sort((a,b)=>a.k-b.k); if(!PL.length) return; const W=PL.reduce((s,l)=>s+l.w,0)||1;
+      const re=/(^|[.:»)\]؛۔]\s*|^[\s\d٠-٩۰-۹\-ـ.]+)(و?قول[هة]\s*(تعال[ىيی]|عز\s*و\s*جل|جل\s*ذكره|سبحانه))/g; let mm;
+      while((mm=re.exec(T))){ const at=mm.index+mm[1].length, frac=at/Math.max(1,T.length); let acc=0, line=PL[0]; for(const l of PL){ if(acc/W<=frac) line=l; acc+=l.w; }
+        const S=sk(T.slice(at+mm[2].length,at+mm[2].length+120)).slice(0,36); if(S.length<6) continue;
+        const tri=new Set(); for(let k=0;k+3<=S.length;k++) tri.add(S.slice(k,k+3));
+        const score=(i)=>{ const t=AS[i], L=S.length+10; let b=0; for(let st=0;st===0||st+L-6<t.length;st+=6){ const w=t.slice(st,st+L); let n=0; for(const g of tri) if(w.includes(g)) n++; if(n>b) b=n; } return b/tri.size; };
+        let best=-1, bs=0; const lo=Math.max(0,last-3), hi=Math.min(A.length,last+900);
+        for(let i=lo;i<hi;i++){ const sc=score(i)-(i-last)/90000; if(sc>bs){ bs=sc; best=i; } }
+        if(bs<0.55){ for(let i=0;i<A.length;i++){ const sc=score(i); if(sc>bs+0.15&&sc>=0.75){ bs=sc; best=i; } } }
+        if(best<0||bs<0.55){ log('miss '+lf+' '+T.slice(at,at+45)); continue; }
+        const a1=A[best]; E.push([a1.s,a1.a,a1.a,lf,line.t,Math.round(bs*100)]); last=best; } }); }
   log('headings '+E.length+', pages '+Object.keys(G).length);
   // keep the headings in mushaf order (a heading the OCR misread far away is dropped)
   const key=e=>e[0]*1000+e[1], n=E.length, len=Array(n).fill(1), prev=Array(n).fill(-1);
