@@ -183,8 +183,17 @@ async function jp2(item,doc){ const ck='mus.jp2.'+item+(doc?'/'+doc:''); try{ co
   const j=await JP[item]; const fs=((j&&(j.result||j.files))||[]).map(f=>f.name).filter(n=>/_jp2\.zip$/.test(n)); if(!fs.length){ delete JP[item]; return ''; }
   const want=doc?doc.replace(/\.pdf$/i,''):''; const f=(want&&fs.find(n=>n.replace(/_jp2\.zip$/,'')===want))||(fs.length===1||!want?fs[0]:''); const b=f?f.replace(/_jp2\.zip$/,''):'';
   if(b) try{ localStorage.setItem(ck,b); }catch(e){} return b; }
-async function archiveUrls(item,leaf,doc){ const b=await jp2(item,doc); if(!b) return []; const n=String(leaf).padStart(4,'0'), E=encodeURIComponent;
-  return ['https://archive.org/download/'+E(item)+'/'+E(b+'_jp2.zip')+'/'+E(b+'_jp2')+'/'+E(b+'_'+n+'.jp2')+'&ext=jpg&reduce=1',
-    'https://iiif.archive.org/image/iiif/2/'+E(item+'/'+b+'_jp2.zip/'+b+'_jp2/'+b+'_'+n+'.jp2')+'/full/1000,/0/default.jpg']; }
+// the item's IIIF manifest names each page picture's own image service, whatever the scan's files are called (seven of Damra's
+// items answer 500 to the jp2 file names, Dec 21); the list of services is kept on the device
+const MF={};
+async function manifest(item){ const k='man:'+item; if(MF[k]) return MF[k]; MF[k]=(async()=>{ let v=await get(k); if(v&&v.length) return v;
+    try{ const r=await fetch('https://iiif.archive.org/iiif/3/'+encodeURIComponent(item)+'/manifest.json'); if(!r.ok) return null; const j=await r.json(), cv=[];
+      const walk=x=>{ if(!x||typeof x!=='object') return; if(x.type==='Canvas') cv.push(x); for(const q of ['items']) if(Array.isArray(x[q])) x[q].forEach(walk); }; walk(j);
+      v=cv.map(c=>{ try{ const b=c.items[0].items[0].body, s=b.service&&b.service[0]; return (s&&(s.id||s['@id']))||''; }catch(e){ return ''; } });
+      if(v.length){ put(k,v); return v; } }catch(e){} MF[k]=null; return null; })(); return MF[k]; }
+async function archiveUrls(item,leaf,doc){ const out=[]; if(!doc){ const m=await manifest(item); if(m&&m[leaf]) out.push(m[leaf]+'/full/1000,/0/default.jpg'); }
+  const b=await jp2(item,doc); if(!b) return out; const n=String(leaf).padStart(4,'0'), E=encodeURIComponent;
+  return out.concat(['https://archive.org/download/'+E(item)+'/'+E(b+'_jp2.zip')+'/'+E(b+'_jp2')+'/'+E(b+'_'+n+'.jp2')+'&ext=jpg&reduce=1',
+    'https://iiif.archive.org/image/iiif/2/'+E(item+'/'+b+'_jp2.zip/'+b+'_jp2/'+b+'_'+n+'.jp2')+'/full/1000,/0/default.jpg']); }
 window.WordMap={VER,archiveUrls,page,spec,toPx,notesPx,hit,analyze,run};
 })();
