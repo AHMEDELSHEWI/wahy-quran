@@ -1,7 +1,7 @@
 /* مُصحِّح التلاوة — keeps the program on the phone so it opens and corrects without internet. */
 const STATIC = 'static-v1';   // files whose address carries ?v=: a change always changes the address, so they are kept across versions
-const SHELL = 'shell-v289', PAGES = 'pages-v1', MEDIA = 'media-v1';
-const CORE = ['./', 'index.html', 'mawsua.html', 'data/saadi-pages.json?v=1', 'engine.js?v=31', 'riwaya.js?v=16', 'mqcut.js?v=3', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'adawat.js?v=10', 'tadabbur.js?v=3', 'dawabit.js?v=2', 'data/dawabit.json?v=2','gharib.js?v=1', 'wordrules.js?v=3', 'tafsir.js?v=4', 'cutter.js?v=58', 'ada.js?v=4', 'durus.js?v=6','himma.js?v=12','scan1405.js?v=49', 'riwpage.js?v=4','mushafs.js?v=8','data/mushafs.json?v=1','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=5', 'data/hafs.json?v=2', 'data/extra.json?v=1', 'data/layout1405.json?v=1', 'data/markers.json?v=1', 'data/banners.json?v=1', 'infer-worker.js',
+const SHELL = 'shell-v290', PAGES = 'pages-v1', MEDIA = 'media-v1';
+const CORE = ['./', 'index.html', 'mawsua.html', 'data/saadi-pages.json?v=1', 'engine.js?v=31', 'riwaya.js?v=16', 'mqcut.js?v=3', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'adawat.js?v=10', 'tadabbur.js?v=3', 'dawabit.js?v=2', 'data/dawabit.json?v=2','gharib.js?v=1', 'wordrules.js?v=3', 'tafsir.js?v=4', 'cutter.js?v=58', 'ada.js?v=4', 'durus.js?v=6','himma.js?v=13','scan1405.js?v=49', 'riwpage.js?v=4','mushafs.js?v=8','data/mushafs.json?v=1','data/meta.json?v=1', 'data/talks.json?v=1', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=5', 'data/hafs.json?v=2', 'data/extra.json?v=1', 'data/layout1405.json?v=1', 'data/markers.json?v=1', 'data/banners.json?v=1', 'infer-worker.js',
   'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
 // every file is fetched fresh from the site (never from the browser's own HTTP cache), so a new version never keeps an old file
 // a versioned file already on the phone is not downloaded again (the 15 MB engine and the 7 MB mushaf text came down on every update before)
@@ -56,3 +56,8 @@ self.addEventListener('fetch', e => {
   if (u.host === 'fonts.googleapis.com' || u.host === 'fonts.gstatic.com') { e.respondWith(cacheFirst(req, MEDIA)); return; }   // the Arabic fonts, kept for offline
   if (u.host === 'everyayah.com' || u.host === 'cdn.jsdelivr.net') { e.respondWith(cacheFirst(req, MEDIA)); return; }
 });
+
+// a wird reminder shown by the browser: open (or bring forward) the program at that wird
+self.addEventListener('notificationclick', e => { e.notification.close(); const id = (e.notification.data || {}).wird || '';
+  const url = new URL('./' + (id && /^[a-z0-9]{1,16}$/.test(id) ? '?wird=' + id : ''), self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => { for (const c of cs) if (c.url.startsWith(self.registration.scope) && 'focus' in c) return c.navigate(url).then(w => (w || c).focus()); return self.clients.openWindow(url); })); });

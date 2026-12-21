@@ -62,6 +62,7 @@ public class MainActivity extends Activity {
     static final String OWN_HOST = "ahmedelshewi.github.io";
     static final int REQ_MIC = 11;
     static final int REQ_FILE = 12;
+    static final int REQ_NTF = 13;
     /** Library files saved on the phone are served to the page under this path. */
     static final String LIB_PATH = "/wahy-quran/musahhih/__lib/";
 
@@ -187,8 +188,26 @@ public class MainActivity extends Activity {
         };
         web.setWebChromeClient(chrome);
 
-        if (saved != null) web.restoreState(saved);
-        else web.loadUrl(HOME);
+        String w = wirdOf(getIntent());
+        if (saved != null && w == null) web.restoreState(saved);
+        else web.loadUrl(w != null && !w.isEmpty() ? HOME + "?wird=" + w : HOME);
+        WirdAlarm.schedule(this);
+    }
+
+    /** the wird a reminder was tapped for ("" = just open), or null when the app was not opened from a reminder */
+    static String wirdOf(Intent it) {
+        if (it == null || !it.hasExtra("wird")) return null;
+        String w = it.getStringExtra("wird");
+        return w != null && w.matches("[a-z0-9]{0,16}") ? w : null;
+    }
+
+    @Override
+    protected void onNewIntent(Intent it) {
+        super.onNewIntent(it);
+        setIntent(it);
+        String w = wirdOf(it);
+        if (w != null && !w.isEmpty() && web != null)
+            web.evaluateJavascript("(function(){try{if(typeof Himma!=='undefined'&&Himma.goWird){Himma.goWird('" + w + "');return 1;}}catch(e){}location.href='" + HOME + "?wird=" + w + "';})()", null);
     }
 
     // ---------- Library: the mushafs and books, downloaded once from the Internet Archive and kept on the phone ----------
@@ -209,7 +228,51 @@ public class MainActivity extends Activity {
     DownloadManager dm() { return (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE); }
 
     class Lib {
-        @JavascriptInterface public String version() { return "3"; }
+        @JavascriptInterface public String version() { return "4"; }
+
+        // ---------- «وِردي» reminders ----------
+        /** the page's wirds and the chosen times; kept here so the reminders come even when the app is closed */
+        @JavascriptInterface public String wirdSync(String items, String cfg) {
+            if (items == null || cfg == null || items.length() > 200000 || cfg.length() > 2000) return "bad";
+            try { new JSONArray(items); new JSONObject(cfg); } catch (Exception e) { return "bad"; }
+            WirdAlarm.prefs(MainActivity.this).edit().putString("items", items).putString("cfg", cfg).apply();
+            WirdAlarm.schedule(MainActivity.this);
+            // asked once, when there is a wird to remind of and reminders are on
+            boolean any = false;
+            try { JSONArray A = new JSONArray(items); for (int i = 0; i < A.length(); i++) if (A.getJSONObject(i).optInt("on", 1) == 1) any = true; any = any && new JSONObject(cfg).optInt("on", 1) == 1; } catch (Exception ignored) { any = false; }
+            SharedPreferences sp = WirdAlarm.prefs(MainActivity.this);
+            if (any && Build.VERSION.SDK_INT >= 33 && !sp.getBoolean("asked", false)
+                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                sp.edit().putBoolean("asked", true).apply();
+                runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NTF));
+            }
+            return ntfState();
+        }
+        /** on | ask | denied | off */
+        @JavascriptInterface public String ntfState() {
+            if (WirdAlarm.allowed(MainActivity.this)) return "on";
+            if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                return WirdAlarm.prefs(MainActivity.this).getBoolean("asked", false) ? "denied" : "ask";
+            return "off";
+        }
+        /** asks Android for the permission, or opens this app's notification settings when Android will not ask again */
+        @JavascriptInterface public String ntfAsk() {
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                        && (!WirdAlarm.prefs(MainActivity.this).getBoolean("asked", false) || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS))) {
+                    WirdAlarm.prefs(MainActivity.this).edit().putBoolean("asked", true).apply();
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NTF);
+                } else {
+                    try { startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())); }
+                    catch (Exception e) { try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Exception ignored) { } }
+                }
+            });
+            return "asked";
+        }
+        /** shows today's reminder now, to try it */
+        @JavascriptInterface public String wirdTest() {
+            try { int n = WirdAlarm.post(MainActivity.this, "am", true); return n < 0 ? "off" : "ok"; } catch (Exception e) { return "fail"; }
+        }
 
         // ---------- «تحديث البرنامج»: the newest musahhih.apk from the project's own GitHub releases, installed over this one ----------
         /** this app's build number (the release tag musahhih-vN carries the same N) */
@@ -497,8 +560,15 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) web.evaluateJavascript("try{Himma.ntfChanged()}catch(e){}", null);
+    }
+
+    @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
+        if (code == REQ_NTF && web != null) web.evaluateJavascript("try{Himma.ntfChanged()}catch(e){}", null);
         if (code == REQ_MIC && pendingMic != null) {
             if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) {
                 pendingMic.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});

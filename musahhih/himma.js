@@ -24,7 +24,7 @@ const Himma=(()=>{
     const c=red>=2?'r':red===1?'o':yel?'y':'g'; S.m=S.m.slice(0,i)+c+S.m.slice(i+1);
     const t=today(), D0=day(t); if(L[i]!==t){ D0.a++; D0.l+=letters(a.u); } L[i]=t;
     const pg=C.pageOf(a); if(!D0.p.includes(pg)) D0.p.push(pg);
-    save(); newBadges(); chip(); }catch(e){ console.warn(e); } }
+    save(); newBadges(); chip(); wirdAyah(i,a,red); }catch(e){ console.warn(e); } }
   // ---------- time spent reciting ----------
   let t0=0, flushT=0;
   function on(){ t0=Date.now(); clearInterval(flushT); flushT=setInterval(flush,30000); }
@@ -63,7 +63,7 @@ const Himma=(()=>{
     return '<i class="hmStrip" style="background:linear-gradient(to left,'+seg.join(',')+')"></i>'; }
 
   // ---------- goals (أوراد) ----------
-  let G=ld(KG,[]); const saveG=()=>sv(KG,G); if(G.some(g=>!g.id)){ G.forEach(g=>{ if(!g.id) g.id=Math.random().toString(36).slice(2,9); }); saveG(); }
+  let G=ld(KG,[]); const saveG=()=>{ sv(KG,G); if(typeof sync==='function') sync(); }; if(G.some(g=>!g.id)){ G.forEach(g=>{ if(!g.id) g.id=Math.random().toString(36).slice(2,9); }); saveG(); }
   // ---------- a wird or khatma in a chosen qira'a, riwaya and tariq; each keeps its own last page ----------
   const KC='mus.hmCur'; let CUR=(()=>{ try{ return localStorage.getItem(KC)||''; }catch(e){ return ''; } })();
   const setCur=id=>{ CUR=id||''; try{ if(CUR) localStorage.setItem(KC,CUR); else localStorage.removeItem(KC); }catch(e){} bar(); };
@@ -78,14 +78,14 @@ const Himma=(()=>{
     let t='بقراءة '+imamOf(k)+' '+(g.sk==='ishaq'?'برواية إسحاق':g.sk==='idris'?'برواية إدريس':k==='khalaf_al_ashir'?'من روايتي إسحاق وإدريس':'برواية '+r.SN[k])+' '+tqName(k); const wl=wajhLine(k,g.wajh); return t+(wl?'، '+wl:'، بكل الأوجه'); }
   function pgRange(g){ const [a,b]=range(g.kind,g.from,g.to); if(b<a) return null; return [C.pageOf(C.ayat[a]),C.pageOf(C.ayat[b])]; }
   // the page the reader is on now: kept in the open khatma, if it is in its range and its riwaya is the one chosen
-  function onPage(p){ const g=curG(); if(!g){ bar(); return; } const r=pgRange(g); const same=!g.riw||!RW()||RW().cur()===g.riw;
+  function onPage(p){ lastP=p; clearTimeout(dwT); dwT=setTimeout(()=>dwell(p),8000); const g=curG(); if(!g){ bar(); return; } const r=pgRange(g); const same=!g.riw||!RW()||RW().cur()===g.riw;
     if(r&&same&&p>=r[0]&&p<=r[1]&&g.pos!==p){ g.pos=p; saveG(); } bar(); }
   function bar(){ let el=document.getElementById('hmCurBar'); const g=curG();
     if(!g){ if(el) el.hidden=true; return; }
     if(!el){ const row=document.querySelector('.pirow'); if(!row) return; el=document.createElement('div'); el.id='hmCurBar'; el.className='hmCur'; row.insertAdjacentElement('afterend',el); }
     const r=pgRange(g), same=!g.riw||!RW()||RW().cur()===g.riw;
     if(g.ser&&r&&g.pos===r[1]){ const n=serNext(g.sk), e=n&&entry(n); el.innerHTML='<button class="hmCurT" data-hmcur="open"><b>بلغتَ آخر '+E(serName(g).split(':')[0])+'</b><span>'+(e?'والتالية برواية '+E(e.lab):'وهي آخر ختمات القراءات')+'</span></button>'+(e?'<button class="main" data-hmcur="next">ابدأ الختمة رقم '+ARn(serNo(n))+'</button>':'<button class="main" data-hmcur="fin">أتممتُها</button>'); el.hidden=false; return; }
-    el.innerHTML='<button class="hmCurT" data-hmcur="open"><b>'+E(g.ser?serName(g):g.name)+'</b>'+(g.riw?' <span>'+E(qLine(g))+'</span>':'')+'<span>'+(same?(g.pos&&r?'صفحة '+ARn(g.pos)+' من '+ARn(r[1]):'لم تبدأ بعد'):'متوقفة: الرواية المختارة الآن غير روايتها')+'</span></button>'
+    el.innerHTML='<button class="hmCurT" data-hmcur="open"><b>'+E(g.ser?serName(g):g.name)+'</b>'+(g.riw?' <span>'+E(qLine(g))+'</span>':'')+'<span>'+(same?(g.pos&&r?'صفحة '+ARn(g.pos)+' من '+ARn(r[1]):'لم تبدأ بعد'):'متوقفة: الرواية المختارة الآن غير روايتها')+'</span>'+todayLine(g)+'</button>'
       +(same?'':'<button data-hmcur="back">تابعها</button>')+'<button data-hmcur="end" aria-label="الخروج من الختمة">خروج</button>';
     el.hidden=false; }
   const VERB={hfz:'أحفظ',qr:'أقرأ',rj:'أراجع'}, EVERY={once:'مرة واحدة',day:'كل يوم',fri:'كل جمعة',night:'كل ليلة',week:'كل أسبوع'};
@@ -109,6 +109,100 @@ const Himma=(()=>{
   function serDone(g){ g.done=today(); saveG(); const n=serNext(g.sk); if(SER){ SER.at=n||''; saveS(); } return n; }
   function progress(g){ const [a,b]=range(g.kind,g.from,g.to); if(b<a) return {p:0,done:0,n:0};
     if(g.every==='once'&&g.pos){ const r=pgRange(g); if(r){ const n=r[1]-r[0]+1, d=Math.max(0,Math.min(n,g.pos-r[0]+1)); return {p:d/n,done:d,n,a,b,pg:1}; } } const ps=periodStart(g); let d=0; for(let i=a;i<=b;i++) if(L[i]>=ps) d++; const n=b-a+1; return {p:d/n,done:d,n,a,b}; }
+
+  // ---------- «وِرد اليوم»: today's share of each wird. A page counts only when it was recited, all of it, with the corrector listening;
+  //            pages only looked at are kept apart as «قراءة دون تسميع». Accuracy = words recited today without a red mistake. ----------
+  const pgA=p=>[C.D.pages[p]-1,(p<604?C.D.pages[p+1]:N+1)-2];
+  const pgI=i=>{ const P=C.D.pages, id=i+1; let lo=1, hi=604; while(lo<hi){ const m=(lo+hi+1)>>1; if(P[m]<=id) lo=m; else hi=m-1; } return lo; };
+  const wkStart=t=>{ const wd=new Date(t*DAY).getUTCDay(); return t-((wd-6+7)%7); };   // the week starts on Saturday
+  const pkey=g=>g.every==='week'?wkStart(today()):today();
+  const sameRiw=g=>!g.riw||!RW()||RW().cur()===g.riw;
+  function dueToday(g){ if(!g||g.arch||g.done) return false; const r=pgRange(g); if(!r) return false;
+    if(g.every==='fri') return new Date(today()*DAY).getUTCDay()===5;
+    if(g.every==='once') return (g.hi!=null?g.hi:0)<r[1]; return true; }
+  function pace(g){ const r=pgRange(g); if(!r) return 20; const n=r[1]-r[0]+1, d=Math.max(1,(g.due||today())-(g.start||today())+1); return Math.max(1,Math.ceil(n/d)); }
+  function dz(g){ const k=pkey(g), r=pgRange(g); if(!r) return null;
+    if(!g.dz||g.dz.k!==k){ let p0, t;
+      if(g.every==='once'){ if(g.hi==null) g.hi=Math.max(r[0]-1,g.pos?g.pos-1:0); p0=Math.max(r[0]-1,g.hi); const rem=r[1]-p0, dl=(g.due||today())-today()+1; t=rem<=0?0:dl>=1?Math.ceil(rem/dl):Math.min(rem,pace(g)); }
+      else { p0=r[0]-1; t=r[1]-r[0]+1; }
+      g.dz={k,p0,t,ai:[],w:0,e:0,sp:[]}; saveG(); }
+    return g.dz; }
+  function verified(g,d){ const [a,b]=range(g.kind,g.from,g.to), have=new Set(d.ai), pages=new Set(d.ai.map(pgI)), out=[];
+    for(const p of pages){ const [x,y]=pgA(p); let ok=true; for(let i=Math.max(x,a);i<=Math.min(y,b);i++) if(!have.has(i)){ ok=false; break; } if(ok) out.push(p); }
+    return out.sort((x,y)=>x-y); }
+  function todayOf(g){ if(!dueToday(g)) return null; const d=dz(g); if(!d||!d.t) return null; const r=pgRange(g), V=verified(g,d);
+    const lo=g.every==='once'?d.p0+1:r[0], hi=g.every==='once'?Math.min(r[1],d.p0+d.t):r[1];
+    const done=Math.min(d.t,V.filter(p=>p>=lo).length); let nx=lo; while(nx<r[1]&&V.includes(nx)) nx++;
+    const sil=d.sp.filter(p=>!V.includes(p)).length;
+    return {t:d.t,done,pct:Math.round(100*done/d.t),lo,hi,nx,sil,acc:d.w?Math.max(0,Math.round(100*(1-d.e/d.w))):-1,err:d.e,w:d.w}; }
+  function wirdAyah(i,a,red){ const wc=a.u.split(' ').length; let ch=0;
+    G.forEach(g=>{ if(!dueToday(g)||!sameRiw(g)) return; const [x,y]=range(g.kind,g.from,g.to); if(i<x||i>y) return; const d=dz(g); if(!d) return;
+      if(!d.ai.includes(i)) d.ai.push(i); d.w+=wc; d.e+=red; ch=1;
+      if(g.every==='once'){ const V=verified(g,d); let h=d.p0; while(V.includes(h+1)) h++; if(h>(g.hi||0)) g.hi=h; } });
+    if(ch){ saveG(); bar(); sync(); const hd=$('hmD'); if(hd&&hd.open&&tab==='w') render(); } }
+  let lastP=0, dwT=0;
+  function dwell(p){ if(document.hidden||p!==lastP) return; let ch=0;
+    G.forEach(g=>{ if(!dueToday(g)||!sameRiw(g)) return; const r=pgRange(g); if(!r||p<r[0]||p>r[1]) return; const d=dz(g); if(d&&!d.sp.includes(p)){ d.sp.push(p); ch=1; } });
+    if(ch){ saveG(); bar(); sync(); } }
+  // wording: Arabic number agreement
+  const pgN=n=>n===1?'صفحة واحدة':n===2?'صفحتان':n<=10?ARn(n)+' صفحات':ARn(n)+' صفحة';
+  const pgOf=n=>n===1?'صفحة':n===2?'صفحتين':n<=10?ARn(n)+' صفحات':ARn(n)+' صفحة';
+  const errN=n=>!n?'بلا أخطاء':n===1?'خطأ واحد':n===2?'خطآن':n<=10?ARn(n)+' أخطاء':ARn(n)+' خطأ';
+  const fromTo=(a,b)=>a>=b?'صفحة '+ARn(a):'من صفحة '+ARn(a)+' إلى '+ARn(b);
+  const qShort=g=>{ const r=RW(); return g.riw&&r&&r.SN[g.riw]?'برواية '+r.SN[g.riw]:''; };
+  const wName=g=>g.ser?serName(g):g.name;
+  function doneLine(T){ return 'أنجزتَ '+ARn(T.pct)+'٪ من وِرد اليوم ('+ARn(T.done)+' من '+pgOf(T.t)+')'+(T.acc>=0?'، وصحة التلاوة '+ARn(T.acc)+'٪ ('+errN(T.err)+')':''); }
+  function leftLine(g,T){ return T.done>=T.t?'أتممتَ وِرد اليوم بحمد الله.':'بقي من وِردك اليوم '+pgN(T.t-T.done)+': '+fromTo(T.nx,T.hi)+(qShort(g)?' '+qShort(g):'')+'.'; }
+  function todayLine(g){ const T=todayOf(g); if(!T) return '';
+    return '<span class="hmTd"><i class="hmTdB"><i style="width:'+T.pct+'%"></i></i>اليوم '+ARn(T.pct)+'٪ ('+ARn(T.done)+' من '+pgOf(T.t)+')'+(T.acc>=0?'، صحة التلاوة '+ARn(T.acc)+'٪':'')+(T.sil?'، ودون تسميع '+pgN(T.sil):'')+'</span>'; }
+  function todayCard(){ const L=G.filter(g=>dueToday(g)).map(g=>[g,todayOf(g)]).filter(x=>x[1]); if(!L.length) return ''; let h='<h3>وِرد اليوم</h3>';
+    L.forEach(([g,T])=>{ h+='<div class="hmGoal"><button class="hmGo hmTdGo" data-hmtd="'+g.id+'"><b>'+E(wName(g))+'</b><span class="hmQ">'+E(leftLine(g,T))+'</span><span class="hmBar"><i style="width:'+T.pct+'%"></i></span><span class="small">'+E(doneLine(T))+'</span>'
+      +(T.sil?'<span class="small hmSil">قراءة دون تسميع: '+pgN(T.sil)+'، ولا تُحسب من الوِرد حتى تُسمِّعها.</span>':'')+'</button>'
+      +(T.err?'<button class="hmErr" data-hmerr="1">اعرض الأخطاء</button>':'')+'</div>'; });
+    return h+'<p class="small">تُحسب الصفحة من الوِرد حين تُسمِّعها كلها والبرنامج يستمع، وبالرواية التي اخترتها له.</p>'; }
+
+  // ---------- reminders: the Android app shows them itself, even when it is closed; a browser only while the page is open ----------
+  const KN='mus.ntf'; let NT=Object.assign({on:1,am:'05:45',pm:'21:00',ev:1,qa:'23:00',qb:'05:00',off:{}},ld(KN,{})); if(!NT.off) NT.off={};
+  const saveN=()=>{ sv(KN,NT); sync(); };
+  const APK=()=>!!(window.MusahhihLib&&typeof MusahhihLib.wirdSync==='function');
+  let syT=0; function sync(){ clearTimeout(syT); syT=setTimeout(syncNow,700); }
+  function items(){ return G.filter(g=>!g.arch&&!g.done).map(g=>{ const r=pgRange(g); if(!r) return null; const T=dueToday(g)?todayOf(g):null, d=g.dz;
+      return {id:g.id,n:wName(g),q:qShort(g),on:NT.off[g.id]?0:1,k:g.every==='once'?'once':'rec',ev:g.every,s:r[0],e:r[1],due:dkey(g.due||today()),pace:pace(g),
+        hi:g.hi!=null?g.hi:Math.max(r[0]-1,g.pos?g.pos-1:0),dk:d?dkey(d.k):'',p0:d?d.p0:r[0]-1,t:T?T.t:0,done:T?T.done:0,nx:T?T.nx:r[0],hiT:T?T.hi:r[1],sil:T?T.sil:0,acc:T?T.acc:-1,err:T?T.err:0}; }).filter(Boolean); }
+  function syncNow(){ if(!C.ayat.length) return; try{ if(APK()) MusahhihLib.wirdSync(JSON.stringify(items()),JSON.stringify({on:NT.on,am:NT.am,pm:NT.pm,ev:NT.ev,qa:NT.qa,qb:NT.qb})); }catch(e){ console.warn(e); } }
+  const mins=t=>{ const m=/^(\d\d):(\d\d)$/.exec(t||''); return m?+m[1]*60+ +m[2]:-1; };
+  function quiet(m){ const a=mins(NT.qa), b=mins(NT.qb); if(a<0||b<0||a===b) return false; return a<b?(m>=a&&m<b):(m>=a||m<b); }
+  function ntfState(){ if(APK()){ try{ return MusahhihLib.ntfState(); }catch(e){ return 'off'; } } return ('Notification' in window)?({granted:'on',denied:'denied',default:'ask'}[Notification.permission]||'ask'):'na'; }
+  function ntfHTML(){ const st=ntfState(), act=G.filter(g=>!g.arch&&!g.done);
+    let h='<h3>تنبيهات الوِرد</h3><div class="fbSet hmNt">'
+      +'<label><input type="checkbox" id="ntOn"'+(NT.on?' checked':'')+'> نبّهني إلى وِردي كل يوم</label>'
+      +'<div class="hmRow"><label for="ntAm">تنبيه الصباح</label><input type="time" id="ntAm" value="'+E(NT.am)+'"></div>'
+      +'<label><input type="checkbox" id="ntEv"'+(NT.ev?' checked':'')+'> تنبيه آخر إن لم يكتمل وِرد اليوم</label>'
+      +'<div class="hmRow"><label for="ntPm">في الساعة</label><input type="time" id="ntPm" value="'+E(NT.pm)+'"></div>'
+      +'<div class="hmRow"><label for="ntQa">لا تنبيه من</label><input type="time" id="ntQa" value="'+E(NT.qa)+'"><label for="ntQb">إلى</label><input type="time" id="ntQb" value="'+E(NT.qb)+'"></div>';
+    if(act.length){ h+='<div class="small">الأوراد التي يصلك تنبيهها:</div>'; act.forEach(g=>{ h+='<label><input type="checkbox" data-ntw="'+g.id+'"'+(NT.off[g.id]?'':' checked')+'> '+E(wName(g))+'</label>'; }); }
+    h+='<div class="small">لا يصلك تنبيه في يوم أتممتَ فيه وِردك، ولا في وقت الهدوء. وإذا ضغطتَ على التنبيه فُتح البرنامج على الصفحة التي تبدأ منها بروايتها.</div>';
+    if(APK()) h+=st==='on'?'<div class="hmRow"><span class="small">التنبيهات مسموح بها في هاتفك.</span><button data-hm="ntest">جرّب التنبيه الآن</button></div>'
+                         :'<div class="hmRow"><span class="small">لم تسمح للبرنامج بالتنبيهات بعد.</span><button class="main" data-hm="nask">اسمح بالتنبيهات</button></div>';
+    else { h+='<div class="small">في المتصفح لا يصل التنبيه إلا والبرنامج مفتوح. ليصلك وهو مغلق ثبّت تطبيق أندرويد، أو أضف موعدًا إلى تقويم هاتفك.</div>';
+      if(st==='ask') h+='<div class="hmRow"><button class="main" data-hm="nask">اسمح بالتنبيهات في المتصفح</button></div>'; else if(st==='on') h+='<div class="hmRow"><button data-hm="ntest">جرّب التنبيه الآن</button></div>';
+      h+='<div class="hmRow"><label for="hmTime">موعد في التقويم</label><input type="time" id="hmTime" value="'+E(localStorage.getItem('mus.remT')||'20:00')+'"><button data-hm="ics">أضف التذكير إلى التقويم</button></div>'; }
+    return h+'</div>'; }
+  // the same words as the Android notification
+  function msgs(slot,test){ const out=[]; G.forEach(g=>{ if(NT.off[g.id]) return; const T=todayOf(g); if(!T||T.done>=T.t) return;
+      out.push({id:g.id,title:wName(g),body:(slot==='pm'?'لم يكتمل وِرد اليوم بعد. ':'')+leftLine(g,T)+(T.done?' '+doneLine(T)+'.':'')+(T.sil?' وقرأتَ '+pgN(T.sil)+' دون تسميع، ولا تُحسب حتى تُسمِّعها.':'')}); });
+    if(test&&!out.length) out.push({id:'t',title:'وِردي',body:'لا وِرد باقٍ عليك اليوم. بارك الله فيك.'}); return out; }
+  async function webShow(slot,test){ if(!('Notification' in window)||Notification.permission!=='granted') return; const M=msgs(slot,test);
+    let reg=null; try{ reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration(); }catch(e){}
+    for(const m of M){ const o={body:m.body,tag:'wird-'+m.id,dir:'rtl',lang:'ar',data:{wird:m.id}}; try{ if(reg) await reg.showNotification(m.title,o); else { const n=new Notification(m.title,o); n.onclick=()=>{ window.focus(); goWird(m.id); n.close(); }; } }catch(e){} } }
+  function webTick(){ if(APK()||!NT.on||!('Notification' in window)||Notification.permission!=='granted') return; const now=new Date(), m=now.getHours()*60+now.getMinutes(); if(quiet(m)) return;
+    const K=ld('mus.ntfShown',{}), d=today(); if(K.d!==d){ K.d=d; K.am=0; K.pm=0; }
+    for(const [slot,t,ok] of [['am',NT.am,1],['pm',NT.pm,NT.ev]]){ const x=mins(t); if(!ok||x<0||K[slot]||m<x||m>x+120) continue; K[slot]=1; webShow(slot,false); }
+    sv('mus.ntfShown',K); }
+  // opened from a notification: the wird's riwaya and the page to recite next
+  function goWird(id){ const g=G.find(x=>x.id===id&&!x.arch); if(!g) return; startGoal(g); const T=todayOf(g);
+    if(T&&T.nx){ C.go(T.nx); const el=document.getElementById('selInfo'); if(el) el.textContent=wName(g)+': '+leftLine(g,T); } }
+  function ntfChanged(){ const hd=$('hmD'); if(hd&&hd.open&&tab==='w') render(); sync(); }
   function rangeName(g){ if(g.kind==='all') return 'القرآن كله'; const nm=g.kind==='surah'?(x=>'سورة '+C.D.names[x-1]):g.kind==='juz'?(x=>'الجزء '+ARn(x)):(x=>'الحزب '+ARn(x));
     return (!g.to||g.to===g.from)?nm(g.from):nm(g.from)+' إلى '+(g.kind==='surah'?'سورة '+C.D.names[g.to-1]:ARn(g.to)); }
   function plan(g){ const [a,b]=range(g.kind,g.from,g.to); if(b<a) return null; const pa=C.pageOf(C.ayat[a]), pb=C.pageOf(C.ayat[b]), pages=pb-pa+1;
@@ -162,7 +256,7 @@ const Himma=(()=>{
     document.querySelectorAll('#hmD .tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.t===tab)));
     b.innerHTML=tab==='w'?wird():tab==='n'?activity():tab==='b'?badges():family(); }
   function wird(){ let h='<div class="hmHadith">«أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قلّ»<small>متفق عليه، من حديث عائشة رضي الله عنها</small></div>';
-    h+=serCard();
+    h+=todayCard(); h+=serCard();
     h+='<h3>وِرد أو ختمة تختار لها روايتها</h3><button class="main hmNew" data-hm="new">+ ورد جديد</button>';
     const cur=G.filter(g=>!g.arch&&!g.ser);
     if(cur.length){ h+='<h3>أورادي</h3>'; cur.forEach((g,i)=>{ const pr=progress(g), pct=Math.round(pr.p*100), [a,b]=range(g.kind,g.from,g.to);
@@ -171,7 +265,7 @@ const Himma=(()=>{
         +'<button class="hmX" data-hmdel="'+G.indexOf(g)+'" aria-label="إزالة الورد">×</button></div>'; }); }
     else h+='<p class="small">لا ورد لك بعد. اختر واحدًا من هذه، أو أنشئ وردك بنفسك.</p>';
     h+='<h3>اقتراحات</h3><div class="hmSug">'+SUG.map((s,i)=>'<button data-hmsug="'+i+'"><span class="hmIc">'+s.ic+'</span><span>'+E(s.name)+'</span></button>').join('')+'</div>';
-    h+='<h3>التذكير اليومي</h3><div class="small">أضف موعدًا يوميًا في تقويم هاتفك يذكّرك بوردك، ويعمل بلا إنترنت.</div><div class="hmRow"><label for="hmTime">الوقت</label><input type="time" id="hmTime" value="'+E(localStorage.getItem('mus.remT')||'20:00')+'"><button data-hm="ics">أضف التذكير إلى التقويم</button></div>';
+    h+=ntfHTML();
     return h; }
   function serCard(){ const E2=entries(); if(!E2.length) return '';
     let h='<div class="hmSer"><h3>ختمات القراءات</h3>';
@@ -277,6 +371,8 @@ const Himma=(()=>{
   document.addEventListener('click',ev=>{ const x=ev.target.closest&&ev.target.closest('[data-hm],[data-hms],[data-hmgo],[data-hmdel],[data-hmsug],#hmD .tabs button'); if(!x||!x.closest('#hmD')) return;
     if(x.matches('#hmD .tabs button')){ tab=x.dataset.t; render(); return; }
     if(x.dataset.hmgo!=null) return startGoal(G[+x.dataset.hmgo]);
+    if(x.dataset.hmtd!=null) return goWird(x.dataset.hmtd);
+    if(x.dataset.hmerr!=null){ $('hmD').close(); const lb=$('logBtn'); if(lb) lb.click(); return; }
     if(x.dataset.hms==='go'){ return serStart(SER&&SER.at?SER.at:(SER?serList()[0]:entries()[0].k)); }
     if(x.dataset.hms==='ord') return serOrder();
     if(x.dataset.hmdel!=null){ if(confirm('أأزيل هذا الورد؟')){ const gd=G[+x.dataset.hmdel]; if(gd&&gd.id===CUR) setCur(''); G.splice(+x.dataset.hmdel,1); saveG(); render(); } return; }
@@ -285,8 +381,14 @@ const Himma=(()=>{
     if(k==='new') wireForm(); else if(k==='back') render();
     else if(k==='save'){ const g=readForm(), rec=document.getElementById('hmBody').dataset.pre; if(rec) g.rec=rec; G.push(g); saveG(); tab='w'; render(); }
     else if(k==='ics') ics();
+    else if(k==='ntest'){ if(APK()){ try{ MusahhihLib.wirdTest(); }catch(e){} } else webShow('am',true); x.textContent='أُرسل التنبيه ✓'; }
+    else if(k==='nask'){ if(APK()){ try{ MusahhihLib.ntfAsk(); }catch(e){} } else if('Notification' in window) Notification.requestPermission().then(()=>render()); }
     else if(k==='share'||k==='copy'){ const m=document.querySelector('#hmD .hmMsg').textContent; if(k==='share'&&navigator.share) navigator.share({text:m}).catch(()=>{}); else { navigator.clipboard&&navigator.clipboard.writeText(m); x.textContent='نُسخت ✓'; } } });
 
+  document.addEventListener('change',ev=>{ const x=ev.target; if(!x||!x.closest||!x.closest('#hmD')) return;
+    if(x.dataset&&x.dataset.ntw){ if(x.checked) delete NT.off[x.dataset.ntw]; else NT.off[x.dataset.ntw]=1; return saveN(); }
+    const M={ntOn:['on',1],ntEv:['ev',1],ntAm:['am'],ntPm:['pm'],ntQa:['qa'],ntQb:['qb']}[x.id]; if(!M) return;
+    NT[M[0]]=M[1]?(x.checked?1:0):(x.value||NT[M[0]]); saveN(); if(x.id==='ntOn'&&x.checked&&ntfState()==='ask'){ if(APK()){ try{ MusahhihLib.ntfAsk(); }catch(e){} } else if('Notification' in window) Notification.requestPermission().then(()=>render()); } });
   // ---------- settings: feedback and what to detect ----------
   function settings(){ const el=document.getElementById('fbSet'); if(!el) return;
     el.innerHTML='<label><input type="checkbox" id="fbDet"'+(FB.det?' checked':'')+'> كشف الأخطاء أثناء التسميع</label>'
@@ -297,6 +399,8 @@ const Himma=(()=>{
     const s=()=>{ FB={det:+$('fbDet').checked,har:+$('fbHar').checked,snd:+$('fbSnd').checked,kind:$('fbKind').value,vib:+$('fbVib').checked}; sv(KF,FB); };
     ['fbDet','fbHar','fbSnd','fbKind','fbVib'].forEach(id=>$(id).onchange=s); $('fbTry').onclick=()=>play($('fbKind').value); }
 
-  function init(ctx){ if(ctx) C=ctx; chip(); settings(); newBadges(); bar(); }
-  return {ayah,on,off,mistake,filter,open,init,strip,range,chip,COL,onPage};
+  function init(ctx){ if(ctx) C=ctx; chip(); settings(); newBadges(); bar(); sync(); setInterval(webTick,60000); setTimeout(webTick,4000);
+    try{ const u=new URL(location.href), w=u.searchParams.get('wird'); if(w&&/^[a-z0-9]{1,16}$/.test(w)){ u.searchParams.delete('wird'); history.replaceState(null,'',u.pathname+u.search+u.hash); setTimeout(()=>goWird(w),1500); } }catch(e){}
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ bar(); sync(); } }); }
+  return {ayah,on,off,mistake,filter,open,init,strip,range,chip,COL,onPage,goWird,ntfChanged,todayOf:id=>todayOf(G.find(g=>g.id===id))};
 })();
