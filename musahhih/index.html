@@ -1185,7 +1185,7 @@ function applyCrop(pv,pp){ const S=SETDATA[pv], im=$('pimg'), pic=im&&im.closest
 // one size of frame for every page of a print (his words Dec 21 «الصفحة بتكبر وتصغر» when turning): each page's own frame differs a little
 // (a hizb ornament in the margin, a first estimate then the read frame), which drew the script larger or smaller from page to page;
 // now every page is shown in the same frame size, centred on its own frame, so only the margins differ and the script keeps one size
-const CREF={}; function steadyCrop(pv,pp,k,W){ if(!k||!k.c||!W||pp<=2) return null;   // the two opening pages have their own ornament: kept as read const [x0,y0,x1,y1]=k.c, fw=(x1-x0)/W, fh=(y1-y0)/W; if(!(fw>0&&fh>0)) return null;
+const CREF={}; function steadyCrop(pv,pp,k,W){ if(!k||!k.c||!W||pp<=2) return null; /* the two opening pages have their own ornament: kept as read */ const [x0,y0,x1,y1]=k.c, fw=(x1-x0)/W, fh=(y1-y0)/W; if(!(fw>0&&fh>0)) return null;
   let r=CREF[pv]; if(!r){ try{ r=JSON.parse(localStorage.getItem('mus.cref.'+pv)); }catch(e){} if(!Array.isArray(r)||!(r[0]>0)) r=null; CREF[pv]=r=r||[fw,fh]; }
   if((fw>r[0]||fh>r[1])&&fw<r[0]*1.12&&fh<r[1]*1.12){ r[0]=Math.max(r[0],fw); r[1]=Math.max(r[1],fh); try{ localStorage.setItem('mus.cref.'+pv,JSON.stringify(r)); }catch(e){} }
   if(fw>r[0]*1.12||fh>r[1]*1.12||fw<r[0]*0.8||fh<r[1]*0.8) return null;   // a frame far from the others was misread: the page keeps its own
