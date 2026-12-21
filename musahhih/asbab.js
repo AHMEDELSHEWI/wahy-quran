@@ -18,7 +18,7 @@
       const head=L[0].w<1400&&L[0].t<maxB*0.12?L[0]:null, body=L.filter(l=>l!==head&&(!ft||l.t<ft.t)&&!pn(l)), foot=ft?L.filter(l=>l.t>=ft.t&&!pn(l)):[];
       const all=body.concat(foot); if(!all.length) return null;
       return {x0:Math.min(...all.map(l=>l.x0)),x1:Math.max(...all.map(l=>l.x1)),bt:body.length?Math.min(...body.map(l=>l.t)):0,bb:body.length?Math.max(...body.map(l=>l.b)):0,
-        ft:foot.length?Math.min(...foot.map(l=>l.t)):0,fb:foot.length?Math.max(...foot.map(l=>l.b)):0,bh}; })().catch(()=>null);
+        ft:foot.length?Math.min(...foot.map(l=>l.t)):0,fb:foot.length?Math.max(...foot.map(l=>l.b)):0,bh}; })().catch(e=>{ console.warn('asbab geo',leaf,e); GEO.delete(leaf); return null; });
     GEO.set(leaf,p); return p; }
   const img=leaf=>new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej;
     im.src='https://iiif.archive.org/iiif/asbab_nozol$'+leaf+'/full/pct:50/0/default.jpg'; });
@@ -28,7 +28,8 @@
   // the cut of one heading: from its line to the next heading's line, page by page, each page with the editor's notes under it
   async function cut(el,E,i){ const e=E[i], n=E[i+1]||[0,0,0,e[3]+3,0], out=document.createElement('div'); out.className='asbcut';
     const far=n[3]>e[3]+4, endLf=far?e[3]+3:n[3], pages=[]; for(let lf=e[3];lf<=endLf;lf++) pages.push(lf);
-    const R=await Promise.all(pages.map(async lf=>[lf,await geo(lf),await img(lf).catch(()=>null)]));
+    const R=await Promise.all(pages.map(async lf=>[lf,await geo(lf),await img(lf).catch(e=>{ console.warn('asbab img',lf); return null; })]));
+    window.AsbabCut&&(AsbabCut.last=R.map(([lf,g,im])=>[lf,!!g,!!im,g]));
     for(const [lf,g,im] of R){ if(!g||!im) continue; const first=lf===e[3], last=!far&&lf===n[3];
       const y0=first?Math.max(g.bt,e[4]-g.bh*0.45):g.bt, y1=last?(n[4]-g.bh*0.4):g.bb+g.bh*0.3;
       if(y1-y0<g.bh*0.8) continue;
