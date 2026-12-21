@@ -104,8 +104,8 @@
     // the page on the screen stays until the new one is decoded and ready, so a turn never shows an empty box or a loading line;
     // pages around are fetched and decoded ahead (his ask Dec 21: «يفتح في 0.0001 ثانية مش يكتب جار التحميل»)
     $('mrS').textContent='';
-    const put=im=>{ if(my!==tok) return; const old=V.querySelector('img,canvas'); if(old) old.remove(); im.style.maxHeight=V.classList.contains('zoom')?'none':(V.clientHeight+'px'); V.insertBefore(im,$('mrS')); $('mrS').textContent=''; words(p,im,my); perf(p);
-      for(const q of [p+1,p-1,p+2,p+3,p-2]) if(q>=1&&q<=604&&leaf(q)!=null&&!IMC.has(url(q))){ const n=new Image(); n.decoding='async'; n.alt='صفحة '+ARN(q); n.src=url(q); IMC.set(url(q),n.decode().then(()=>n).catch(()=>null)); }
+    const put=im=>{ if(my!==tok) return; im.dataset.u=im.dataset.u||url(p); const old=V.querySelector('img,canvas'); if(old){ old.remove(); if(old.tagName==='IMG'&&old.dataset.u&&old.complete&&old.naturalWidth) IMC.set(old.dataset.u,Promise.resolve(old)); } im.style.maxHeight=V.classList.contains('zoom')?'none':(V.clientHeight+'px'); V.insertBefore(im,$('mrS')); $('mrS').textContent=''; words(p,im,my); perf(p);
+      for(const q of [p+1,p-1,p+2,p+3,p-2]) if(q>=1&&q<=604&&leaf(q)!=null&&!IMC.has(url(q))){ const n=new Image(); n.decoding='async'; n.alt='صفحة '+ARN(q); n.dataset.u=url(q); n.src=url(q); IMC.set(url(q),n.decode().then(()=>n).catch(()=>null)); }
       for(const k of [...IMC.keys()]){ if(![p-2,p-1,p+1,p+2,p+3].some(q=>url(q)===k)) IMC.delete(k); } };
     const ready=IMC.get(url(p)); if(ready){ IMC.delete(url(p)); ready.then(n=>{ if(my!==tok) return; if(n) put(n); else show(p); }); return; }
     const im=new Image(); im.decoding='async'; im.alt='صفحة '+ARN(p); let tries=0;
