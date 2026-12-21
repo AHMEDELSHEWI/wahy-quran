@@ -1273,7 +1273,7 @@ const BGJ=(()=>{ let J=null; const off=()=>/[?&]nooff=1/.test(location.search)||
   addEventListener('click',e=>{ if(!e.target.closest||!e.target.closest('#prepB')) return; const p=paused(); try{ localStorage.setItem('mus.prepPause',p?'0':'1'); }catch(x){} if(p&&J){ const n=J.name; J.ended=true; J=null; (n.startsWith('riw:')?riwBackground:()=>PREP.background(n.slice(6)))(); } else line(); });
   return {start}; })();
 // the riwaya's own mushaf saved on the device page by page in the same way (the pictures as the archive gives them)
-function riwBackground(){ const c=window.RiwPage&&RiwPage.cur(); if(!c) return; BGJ.start('riw:'+c.id,async(job)=>{ const cache=await caches.open('pages-v1'), L0=nearest(page), L=[];
+function riwBackground(){ const c=window.RiwPage&&RiwPage.cur(); if(!c) return; try{ window.LibSave&&window.LibSave(c.id,'مصحف الرواية'); }catch(e){} BGJ.start('riw:'+c.id,async(job)=>{ const cache=await caches.open('pages-v1'), L0=nearest(page), L=[];
     for(const q of L0){ const u=RiwPage.src(q); if(u&&!(await cache.match(u))) L.push(u); } job.total=604; job.done=604-L.length; job.say();
     const run=async()=>{ while(L.length&&job.go()){ const u=L.shift(); try{ const r=await fetch(u,{mode:'no-cors'}); if(r.type==='opaque'||r.ok) await cache.put(u,r); }catch(e){} job.done++; job.say(); } };
     await Promise.all([run(),run(),run()]); }); }
@@ -1287,7 +1287,7 @@ function halfFirst(pv,pp,src){ const PS=IMGSET[pv]; if(!PS||!PS.half||ASRUN()||O
     h.onerror=()=>h.remove(); h.src=PS.half(pp); cr.classList.add('ld'); cr.insertBefore(h,ni); };
   if('caches' in window) caches.match(src).then(r=>{ if(!r) put(); }).catch(put); else put(); }
 // under the riwaya's page: which mushaf it is, and how to have it at the PDF's own sharpness
-function riwNote(){ const c=window.RiwPage&&RiwPage.cur(), box=$('ayabox'); if(!c||!box||view!=='imgriw') return; const im=$('pimg'), sharp=im&&im.dataset.pdf;
+function riwNote(){ const c=window.RiwPage&&RiwPage.cur(), box=$('ayabox'); if(!c||!box||view!=='imgriw') return; if(!(window.LIBASK=window.LIBASK||{})[c.id]){ LIBASK[c.id]=1; try{ window.LibSave&&window.LibSave(c.id,'مصحف الرواية'); }catch(e){} } const im=$('pimg'), sharp=im&&im.dataset.pdf;
   let n=box.querySelector('.riwn'); if(!n){ n=document.createElement('div'); n.className='riwn'; box.prepend(n); }
   const t=RiwPage.tay(), sw=t?'<div class="riwsw" role="group" aria-label="أي مصحف"><button data-rs="damra" aria-pressed="'+(RSRC()!=='taysir')+'">مصحف الشيخ ضمرة</button><button data-rs="taysir" aria-pressed="'+(RSRC()==='taysir')+'">مصحف التيسير</button></div>':'';
   if(t&&TAYM()){ n.innerHTML=sw+(im&&im.dataset.tay?'<br>الصفحة من ملفك بجودته الكاملة. إن لم تطابق صفحةَ المصحف: <button class="go" data-ts="-1">‹ قبلها في الملف</button> <button class="go" data-ts="1">بعدها ›</button> <button class="go" onclick="openTaysir()">افتح تطبيق مصاحف التيسير</button>':''); return; }
@@ -1743,6 +1743,8 @@ const BOOKS=[
     return f.path; }
   function lstart(f,t){ realPath(f).then(p=>{ try{ LIB.start(f.key,p,t); }catch(e){} }); }
   function startAll(fs,t){ fs.forEach(f=>lstart(f,t)); warm(); }
+  // any mushaf or book opened anywhere (reader, «مصحف الرواية»): its original PDF is saved on the phone in the background, once
+  window.LibSave=(id,t)=>{ if(!LIB||!navigator.onLine) return; libData().then(()=>{ const fs=filesOf(id), s=stat(fs.map(f=>f.key)); const need=fs.filter(f=>!isDone(s,f.key)); if(need.length) startAll(need,t); }).catch(()=>{}); };
   $('dmL').onclick=()=>local(0);
   $('dmR').onclick=()=>{ startAll(files,title); if(!tmr) tmr=setInterval(progress,1000); progress(); };
   let curId='', ownURL=null;
