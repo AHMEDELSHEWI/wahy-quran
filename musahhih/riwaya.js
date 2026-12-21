@@ -48,6 +48,7 @@ window.RiwX = (() => {
     susi: 'الإدغام الكبير مع الروم والإشمام', duri_abi_amr: 'الإظهار والإدغام الكبير'
   };
   let WJ = {}; try { WJ = JSON.parse(localStorage.getItem('mus.wajh') || '{}') || {}; } catch (e) { WJ = {}; }
+  if (typeof location !== 'undefined' && /[?&]nowajh=1/.test(location.search)) WJ = {};   // tests: no chosen wajh
   function wajhOf(key) { return WJ[key] || {}; }
   // this rawi's rules with his chosen awjuh laid over them
   function eff(key) { const base = P[key]; if (!base) return base; const o = { ...base }, ch = wajhOf(key);

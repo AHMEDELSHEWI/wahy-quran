@@ -24,7 +24,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid 
 <div id="sum"></div>
 <details class="card"><summary>تفاصيل التشغيل</summary><div id="log"></div></details>
 <script src="engine.js?v=31"></script><script src="mqcut.js?v=3"></script>
-<script src="riwaya.js?v=18"></script>
+<script src="riwaya.js?v=19"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
 'use strict';
@@ -155,7 +155,7 @@ const red=E=>E?E.filter(e=>e.sev==='red').length:0, yel=E=>E?E.filter(e=>e.sev!=
 async function runRiw(){
   const q=new URLSearchParams(location.search), only=q.get('riw').split(','), N=+$('n').value, mflag=q.get('mflag')==='1'; await RiwX.ready();
   const rows=[]; const t0=performance.now();
-  for(const [key,rec,name] of READERS){ if(!only.includes(key)&&only[0]!=='all') continue; RiwX.apply(key,D.ayat); RiwX.setKey(key); RIWF=(mflag&&key==='warsh')?1:0; if(RiwX.tahrirReset) RiwX.tahrirReset();
+  for(const [key,rec,name] of READERS){ if(!only.includes(key)&&only[0]!=='all') continue; if(q.get('who')&&!name.includes(q.get('who'))) continue; RiwX.apply(key,D.ayat); RiwX.setKey(key); RIWF=(mflag&&key==='warsh')?1:0; if(RiwX.tahrirReset) RiwX.tahrirReset();
     const acc={name,key,n:0,words:0,lR:0,lY:0,sR:0,sY:0,wR:0,wY:0,fN:0,fS:0,dN:0,dS:0,ex:[],len:{}};
     // ?riwset=farsh: ayat where this rawi reads some word unlike Hafs, spread over the whole mushaf (short ayat only)
     let LIST=SET.slice(0,N); if(q.get('ay')) LIST=q.get('ay').split(',').map(z=>z.split(':').map(Number)); if(q.get('riwset')==='farsh'){ const C=D.ayat.filter(z=>z.s>0&&z.u.split(' ').length>=4&&z.u.split(' ').length<=12&&RiwX.farshOf(z).some(f=>f.kind==='other')); LIST=[]; for(let i=0;i<N&&C.length;i++){ const z=C[Math.floor((i+0.5)*C.length/N)]; LIST.push([z.s,z.a]); } }
