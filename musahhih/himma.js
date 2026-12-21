@@ -132,8 +132,9 @@ const Himma=(()=>{
     return out.sort((x,y)=>x-y); }
   function todayOf(g){ if(!dueToday(g)) return null; const d=dz(g); if(!d||!d.t) return null; const r=pgRange(g), V=verified(g,d);
     const lo=g.every==='once'?d.p0+1:r[0], hi=g.every==='once'?Math.min(r[1],d.p0+d.t):r[1];
-    const done=Math.min(d.t,V.filter(p=>p>=lo).length); let nx=lo; while(nx<r[1]&&V.includes(nx)) nx++;
-    const sil=d.sp.filter(p=>!V.includes(p)).length;
+    let done=V.filter(p=>p>=lo&&p<=hi).length; for(let p=hi+1;V.includes(p);p++) done++; done=Math.min(d.t,done);   // today's pages, and any recited straight on after them
+    let nx=lo; while(nx<r[1]&&V.includes(nx)) nx++;
+    const sil=d.sp.filter(p=>p>=lo&&p<=hi&&!V.includes(p)).length;
     return {t:d.t,done,pct:Math.round(100*done/d.t),lo,hi,nx,sil,acc:d.w?Math.max(0,Math.round(100*(1-d.e/d.w))):-1,err:d.e,w:d.w}; }
   function wirdAyah(i,a,red){ const wc=a.u.split(' ').length; let ch=0;
     G.forEach(g=>{ if(!dueToday(g)||!sameRiw(g)) return; const [x,y]=range(g.kind,g.from,g.to); if(i<x||i>y) return; const d=dz(g); if(!d) return;
