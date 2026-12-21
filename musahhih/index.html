@@ -305,6 +305,10 @@ body.ui2 .toolsD .tgrid .allDl{grid-column:auto;background:#f4faf6;color:#1f5f35
 #musD .mtiles>button span{font-size:14.5px}
 #musD .mtiles>button[aria-pressed=true]{background:#e3f1e8;border-color:#2e9e4a!important}
 .asbpg{background:#fff;border:1px solid #e6e1d3;border-radius:8px;margin:10px 0;padding:6px;overflow:hidden}.asbhr{border-top:1px solid #8a8a8a;width:40%;margin:6px 0 6px auto}.asbcap{font-size:12px;color:#6b6b6b;text-align:center;margin-top:4px}.asbsrc{color:#555;margin-bottom:6px}
+.riwList{padding:2px 10px 10px}.riwList .rgrid{gap:4px}.riwList .rgr{grid-template-columns:5.4em 1fr;gap:4px}.riwList .rgl{font-size:14.5px;padding:2px 7px;border-radius:8px;line-height:1.25}.riwList .rgl small{font-size:10.5px;line-height:1.2}.riwList .rgc{gap:4px}.riwList .rgc .rw{flex-direction:row;flex-wrap:wrap;align-items:baseline;align-content:center;gap:0 5px;min-height:36px;padding:2px 6px;border-radius:9px}.riwList .rgc .rw b{font-size:15.5px}.riwList .rgc .rw small{font-size:11px}
+.wjd{margin-top:8px;border:1px solid #cfe3d5;border-radius:10px;background:#f6fbf7}.wjd>summary{padding:7px 12px;font-weight:700;color:#1f5f35;font-size:15px;cursor:pointer}.wjd .wjb{margin:0;border:0}
+#riwD .top{padding:6px 12px}#riwD .top button{min-height:34px;padding:4px 14px}
+@media(max-width:760px){body.ui2 dialog.idx.tdrop{margin:calc(50px + env(safe-area-inset-top)) 0 auto;border-radius:0 0 20px 20px;border-top:0;border-bottom:1px solid var(--line);max-height:calc(100dvh - 54px - env(safe-area-inset-top))}body.ui2 dialog.idx.tdrop .body{max-height:calc(100dvh - 120px)}}
 </style>
 </head>
 <body>
@@ -855,12 +859,13 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
     /* his words Dec 21 «واخدة مكان كبير»: the last ones he chose as one slim row of small chips, names only */
     let h=rc.length?'<div class="rrec"><span>الأخيرة</span>'+rc.map(k=>'<button class="rrc" data-riw="'+k+'">'+esc(k==='khalaf_al_ashir'?'خلف العاشر':SN[k])+'</button>').join('')+'</div>':'';
     h+='<div class="rgrid">'+IM.map(([nm,ks])=>'<div class="rgr"><div class="rgl">'+esc(nm)+'<small>'+esc(imLabel(nm,ks[0]).replace(/^الإمام [^:(]*:? ?/,''))+(ks[0]==='khalaf_al_ashir'?'، وفي الطيبة يدخل في «كفى» و«شفا»':'')+'</small></div><div class="rgc">'+ks.map(chip).join('')+'</div></div>').join('')+'</div>';
-    return h+wajhBox(cur); }
+    /* his rule Dec 21 «اي اختيار او قائمة تظهر كل ما تحتها كامل من غير scroll»: the awjuh fold under one line, opened in place */
+    const w=wajhBox(cur); return h+(w?'<details class="wjd"><summary>أوجه '+esc(SN[cur])+'</summary>'+w+'</details>':''); }
   function setRiw(k){ if(!SN[k]) return; cur=k; try{ const r=[k].concat(recent().filter(x=>x!==k)).slice(0,4); localStorage.setItem('mus.riwRecent',JSON.stringify(r)); }catch(e){} try{ if(ayat&&ayat.length) RiwX.apply(k,ayat); }catch(e){ console.warn(e); } /* the live locator indexes the chosen rawi's sounds: rebuild it */ try{ LOC=null; }catch(e){} const x=$('riwSel'); if(x) x.value=cur; try{ localStorage.setItem('mus.riw',cur); }catch(e){} showRmz(); if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } msg(); try{ riwChanged(); }catch(e){} }
   document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('#riwTop,#riwClose,[data-riw]'); if(!t) return; const d=$('riwD'); if(!d) return;
     if(t.id==='riwTop'){ $('riwList').innerHTML=list(); d.showModal(); $('riwList').scrollTop=0; }
     else if(t.id==='riwClose') d.close(); else { const k=t.dataset.riw; setRiw(k); d.close(); } }); // one tap picks the rawi and returns to the page; his awjuh wait under the grid the next time it opens
-  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-wk]'); if(!t) return; RiwX.setWajh(t.dataset.wk,t.dataset.wi,t.dataset.wv,ayat); try{ LOC=null; }catch(x){} showRmz(); const L=$('riwList'), y=L.scrollTop; L.innerHTML=list(); L.scrollTop=y; });
+  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-wk]'); if(!t) return; RiwX.setWajh(t.dataset.wk,t.dataset.wi,t.dataset.wv,ayat); try{ LOC=null; }catch(x){} showRmz(); const L=$('riwList'), y=L.scrollTop; L.innerHTML=list(); const D=L.querySelector('details.wjd'); if(D) D.open=true; L.scrollTop=y; });
   document.addEventListener('change',e=>{ if(e.target&&(e.target.id==='riwSel'||e.target.id==='riwTop')){ setRiw(e.target.value); } });
   function msg(){ const el=$('riwState'); if(!el) return; el.textContent=cur==='hafs'?'التصحيح على رواية حفص عن عاصم.':!QIR?'اخترت رواية '+name()+'. اختر ملف القراءات (في الأعلى ضمن «محرّك السماع») لأعرف مواضع الخلاف.':'رواية '+name()+': مواضع الخلاف مع حفص لا تُعلَّم خطأً، وقراءتها تحت كل آية. وراجع شيخك فيها.'; }
   return {sel,adjust,note,msg,name,spans,showRmz,cur:()=>cur,IM,SN,set:setRiw,wajh:(k,id,v)=>{ RiwX.setWajh(k,id,v,ayat); try{ LOC=null; }catch(x){} showRmz(); }};
@@ -2532,6 +2537,6 @@ async function autoModel0(){
 }
 }
 </script>
-<script src="ui2.js?v=6"></script>
+<script src="ui2.js?v=7"></script>
 </body>
 </html>

@@ -72,4 +72,10 @@ addEventListener('pagehide',snap); document.addEventListener('visibilitychange',
 // pinched larger: sideways fingers move the enlarged page; back at normal size they turn the page again
 if(window.visualViewport){ const zm=()=>B.classList.toggle('zoomed',visualViewport.scale>1.05); visualViewport.addEventListener('resize',zm); zm(); }
 const mo=$('moreBtn'); if(mo) mo.addEventListener('click',groupTools,true);
+// a list opens where its button is (his words Dec 21 «بطلع فوق اختار الرواية… وتظهر لي تحت ليه؟»): anything opened from the top bar,
+// or from the sheet that drops from it, drops down right under the bar; the bottom bar's lists still rise from the bottom
+let topT=0; document.addEventListener('pointerdown',e=>{ topT=(e.target.closest&&e.target.closest('.mbar,dialog.tdrop'))?Date.now():0; },true);
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' ') topT=(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.mbar,dialog.tdrop'))?Date.now():0; },true);
+const SM=HTMLDialogElement.prototype.showModal;
+HTMLDialogElement.prototype.showModal=function(){ this.classList.toggle('tdrop',Date.now()-topT<2500); return SM.apply(this,arguments); };
 })();
