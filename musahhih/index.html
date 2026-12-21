@@ -125,7 +125,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .ov .lr,.ov .ly,.ov .lw,.ov .lm{border-radius:0;mix-blend-mode:lighten}.ov .lr{background:#d0101e}.ov .ly{background:#e08a00}.ov .lw{background:#0b57b0}.ov .lm{background:#7a2bb5}
 .ov .mr{background:rgba(200,16,46,.28);box-shadow:inset 0 -3px 0 #c8102e}.ov .my{background:rgba(255,184,0,.32);box-shadow:inset 0 -3px 0 #d88a00}
 .ov .md{background:rgba(46,158,74,.22)}.ov .mc{background:rgba(46,158,74,.38);box-shadow:inset 0 -3px 0 #2e9e4a}.ov .ms{background:transparent;box-shadow:inset 0 -2px 0 rgba(184,134,11,.55);border-radius:0}
-.ov .mh{background:var(--paper,#fbfaf7);border-radius:0}.ov .mb svg{width:100%;height:100%;display:block;overflow:visible}.ov .mb .o{fill:var(--paper,#fbfaf7);stroke:#3d3d3d;stroke-width:2.2}.ov .mb .i{fill:none;stroke:#3d3d3d;stroke-width:1.1}.ov .mb .fl{fill:var(--paper,#fbfaf7);stroke:#3d3d3d;stroke-width:1.3}.ov .mb .lf{fill:none;stroke:#3d3d3d;stroke-width:1.4;stroke-linecap:round}.ov .mb text{font:bold 19px 'Amiri','Amiri Quran Local',serif;fill:#2b2b2b;text-anchor:middle;dominant-baseline:middle}.ov .mg{background:#e4e1da;border-radius:0}.ov .mo{background:none 0 0/100% 100% no-repeat;border-radius:0;outline:0;box-shadow:none}
+.ov .mh{background:var(--paper,#fbfaf7);border-radius:0}.ov.hfaint .mh{opacity:.82}.ov .mb svg{width:100%;height:100%;display:block;overflow:visible}.ov .mb .o{fill:var(--paper,#fbfaf7);stroke:#3d3d3d;stroke-width:2.2}.ov .mb .i{fill:none;stroke:#3d3d3d;stroke-width:1.1}.ov .mb .fl{fill:var(--paper,#fbfaf7);stroke:#3d3d3d;stroke-width:1.3}.ov .mb .lf{fill:none;stroke:#3d3d3d;stroke-width:1.4;stroke-linecap:round}.ov .mb text{font:bold 19px 'Amiri','Amiri Quran Local',serif;fill:#2b2b2b;text-anchor:middle;dominant-baseline:middle}.ov .mg{background:#e4e1da;border-radius:0}.ov .mo{background:none 0 0/100% 100% no-repeat;border-radius:0;outline:0;box-shadow:none}
 .pre{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{min-width:46px;border-radius:22px;padding:2px 12px;font-size:17px}
 .chip.sel{box-shadow:0 0 0 3px #9fd0b5}.chip.red{background:#fde7ea;border-color:var(--red);color:var(--red)}.chip.yellow{background:#fff1cc;border-color:var(--amber)}.chip.done{background:var(--pale)}
 .ayabox{border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin-top:22px}.ayabox.heard{background:#fff;font-size:20px;line-height:2.1;white-space:normal}
@@ -334,7 +334,7 @@ dialog{animation:none!important}
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=12"></script><script src="riwpage.js?v=7"></script>
 <script src="mushafs.js?v=12"></script>
 <script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=3"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
-<script src="wordrules.js?v=3"></script><script src="tafsir.js?v=5"></script><script src="ada.js?v=5"></script><script src="durus.js?v=10"></script><script src="himma.js?v=18"></script><script src="fawaid.js?v=3"></script>
+<script src="wordrules.js?v=3"></script><script src="tafsir.js?v=5"></script><script src="ada.js?v=5"></script><script src="durus.js?v=10"></script><script src="himma.js?v=18"></script><script src="fawaid.js?v=4"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -1063,7 +1063,7 @@ function hideHTML(it,W,H,cache){ // hidden text, Tarteel-like: plain page, faint
     for(const b of ((!IMGSET[view].scan&&BAN&&BAN[view]&&BAN[view][page])||[])){ if(Math.abs(b[0]-r.y1)<=3) y1=Math.max(y1,b[2]+0.6); if(Math.abs(b[1]-r.y0)<=3) y0=Math.min(y0,b[3]+0.4); }
     const holes=[];
     for(const o of r.items){ if(o.x0==null){ if(o.k.startsWith('B:')&&BSTATE[o.k.slice(2)]) holes.push([L,R]); continue; }
-      const a=idx[o.k]; if(o.w<0) continue; const m=cache[o.k]||(cache[o.k]=marksFor(a)); if(!m[o.w]) continue;
+      const a=idx[o.k]; if(o.w<0) continue; const m=cache[o.k]||(cache[o.k]=marksFor(a)); if(!m[o.w]){ if(!SC&&HLVL()==='first'){ const a2=Math.min(o.x0,o.x1), b2=Math.max(o.x0,o.x1); holes.push([Math.max(a2,b2-Math.max(rh*0.5,(b2-a2)*0.3)),b2]); } continue; }
       let ha=Math.min(o.x0,o.x1), hb=Math.max(o.x0,o.x1);
       // the first and last word of a line are opened to the frame, so a long stroke or a final letter beyond the word's box is not cut off
       if(SC){ const xs2=r.items.filter(t=>t.x0!=null); if(ha<=Math.min(...xs2.map(t=>Math.min(t.x0,t.x1)))) ha=L; if(hb>=Math.max(...xs2.map(t=>Math.max(t.x0,t.x1)))) hb=R; }
@@ -1131,7 +1131,7 @@ function drawOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.natura
   if(hidden&&!pageItems(view,page)) h='<i class="mh" style="left:0;top:0;width:100%;height:100%"></i>'+h;
   const inkOn=IMGSET[view]&&IMGSET[view].scan&&!(hidden&&!pageItems(view,page))&&(!im.dataset.pre||hidden||INKS.length||INKW.length||INKC.length); if(!hidden){ INKC=[]; INKW=[]; } // the scan is always shown on pure white paper
   if(inkOn) h='<canvas class="inkc"></canvas>'+h;
-  ov.innerHTML=h; window.__ink={n:INKS.length,col:INKS.filter(o=>o.col).length,w:INKW.length,inkOn:!!inkOn,err:''}; if(inkOn) try{ Ink.paint(ov.querySelector('.inkc'),im,view,page); perfMark('white'); }catch(e){ console.warn(e); window.__ink.err=String(e&&e.stack||e).slice(0,300); } try{ AS.after(); }catch(e){} }
+  ov.classList.toggle('hfaint',!!hidden&&HLVL()==='faint'); ov.innerHTML=h; window.__ink={n:INKS.length,col:INKS.filter(o=>o.col).length,w:INKW.length,inkOn:!!inkOn,err:''}; if(inkOn) try{ Ink.paint(ov.querySelector('.inkc'),im,view,page); perfMark('white'); }catch(e){ console.warn(e); window.__ink.err=String(e&&e.stack||e).slice(0,300); } try{ AS.after(); }catch(e){} }
 // Hidden text on the scanned print, as Tarteel shows it: a pure white page, and each heard word drawn by its own ink only (its
 // letters, dots and marks), with no box around it that could cut a letter or show a piece of the word beside it (his ask, Dec 18).
 // The scan's paper is turned white once per page; the ink is split into connected pieces, and each piece is given to the word
@@ -1149,6 +1149,8 @@ function whiteOver(im,v,p){ try{ const S=SETDATA[v]||{}, W=im.naturalWidth, H=im
   x.drawImage(im,0,0); const D=x.getImageData(0,0,W,H); whitePaper(D.data,paperOfData(D.data)); x.putImageData(D,0,0);
   im.insertAdjacentElement('afterend',c); return true; }catch(e){ return false; } }
 let INKC=[], INKW=[], INKS=[], XM=null;
+// graduated hiding (his ask Dec 21, as in «بركة»): full cover, faded text, or only the first letters of each word (chosen in fawaid.js)
+const HLVL=()=>{ try{ return localStorage.getItem('mus.hideLvl')||'full'; }catch(e){ return 'full'; } };
 const Ink=(()=>{ let P=null;
   function prep(im,v,p){ const key=v+':'+p+':'+im.currentSrc+':'+(SETDATA[v]&&SETDATA[v].boxes[p]?1:0)+':'+((SETDATA[v]&&SETDATA[v].bv&&SETDATA[v].bv[p])||0); if(P&&P.key===key) return P;
     const S=SETDATA[v], it=pageItems(v,p), W=im.naturalWidth, H=im.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H;
@@ -1181,8 +1183,13 @@ const Ink=(()=>{ let P=null;
   function paint(cv,im,v,p){ const e=prep(im,v,p); cv.width=e.W; cv.height=e.H; const x=cv.getContext('2d'); x.putImageData(e.base,0,0); x.fillStyle='#fff';
     // the opening pages: the cover stays inside the cream oval and off the scallops of its rim
     const sh=INKC.length&&e.S&&e.S.shape&&e.S.shape[e.p]; if(sh){ x.save(); const pa=new Path2D(); for(let i=0;i<sh.length;i+=4) pa.rect(sh[i],sh[i+1],sh[i+2],sh[i+3]); x.clip(pa); }
+    const LV=INKC.length?HLVL():'full'; if(LV==='faint') x.globalAlpha=0.82;
     for(const [a,b,c,d] of INKC) x.fillRect(a,b,c-a,d-b);
-    if(sh) x.restore();
+    x.globalAlpha=1; if(sh) x.restore();
+    // «أوائل الكلمات»: the start of each covered word (its right side) is drawn back from its own ink
+    if(LV==='first'){ label(e); e.ws.forEach((o,wi)=>{ const cy=(o.y0+o.y1)/2, cx=(o.x0+o.x1)/2; if(!INKC.some(r=>cx>=r[0]&&cx<=r[2]&&cy>=r[1]&&cy<=r[3])) return; if(INKW.some(q=>q.k===o.k&&q.w===o.w)) return;
+      const s=sprite(e,wi), a2=Math.min(o.x0,o.x1), b2=Math.max(o.x0,o.x1), lh=o.y1-o.y0, cut=Math.max(lh*0.55,(b2-a2)*0.3), sx=Math.max(0,Math.floor(b2-cut-s.x0)); if(sx>=s.c.width) return;
+      x.drawImage(s.c,sx,0,s.c.width-sx,s.c.height,s.x0+sx,s.y0,s.c.width-sx,s.c.height); }); }
     if(INKW.length) label(e); for(const o of INKW){ const wi=e.ws.findIndex(q=>q.k===o.k&&q.w===o.w); if(wi<0) continue; const s=sprite(e,wi); x.drawImage(s.c,s.x0,s.y0); }
     if(INKS.length){ label(e); for(const o of INKS){ const wi=e.ws.findIndex(q=>q.k===o.k&&q.w===o.w); if(wi<0) continue; const s=sprite(e,wi), t=document.createElement('canvas'); t.width=s.c.width; t.height=s.c.height; const tx=t.getContext('2d');
       tx.drawImage(s.c,0,0); tx.globalCompositeOperation='screen'; tx.fillStyle=o.col||'#17804f'; tx.fillRect(0,0,t.width,t.height); tx.globalCompositeOperation='destination-in'; tx.drawImage(s.c,0,0); x.drawImage(t,s.x0,s.y0); } } }
