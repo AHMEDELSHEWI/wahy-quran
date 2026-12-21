@@ -240,7 +240,7 @@ window.RiwX = (() => {
   // and al-Duri). One madd alone can vary by a third, so a wajh is set from the median of the first three places, and a later
   // place is called a mix only when it lies far on the other side.
   const TCAT = {
-    warsh: { badal: { rule: [BADAL], cut: [['qasr', 3.8], ['tawassut', 9], ['tul', 1e9]], off: { qasr: [0, 5, 'red'], tawassut: [3, 13], tul: [3, 6] }, ev: B171 },
+    warsh: { badal: { rule: [BADAL], cut: [['qasr', 3.8], ['tawassut', 9], ['tul', 1e9]], off: { qasr: [0, 5, 'red'], tawassut: [3, 13], tul: [6, 1e9] }, ev: B171 },
              leen: { rule: [42], cut: [['tawassut', 8.5], ['tul', 1e9]], off: { tawassut: [0, 12], tul: [5.5, 1e9] }, ev: B179 } },
     qalun: { munfasil: { rule: [4], cut: [['qasr', 4], ['tawassut', 1e9]], off: { qasr: [0, 5.5, 'red'], tawassut: [2.8, 1e9, 'red'] }, ev: B169 } },
     duri_abi_amr: { munfasil: { rule: [4], cut: [['qasr', 4], ['tawassut', 1e9]], off: { qasr: [0, 5.5, 'red'], tawassut: [2.8, 1e9, 'red'] }, ev: B169 } }
