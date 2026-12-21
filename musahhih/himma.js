@@ -207,7 +207,7 @@ const Himma=(()=>{
   function rangeName(g){ if(g.kind==='all') return 'القرآن كله'; const nm=g.kind==='surah'?(x=>'سورة '+C.D.names[x-1]):g.kind==='juz'?(x=>'الجزء '+ARn(x)):(x=>'الحزب '+ARn(x));
     return (!g.to||g.to===g.from)?nm(g.from):nm(g.from)+' إلى '+(g.kind==='surah'?'سورة '+C.D.names[g.to-1]:ARn(g.to)); }
   function plan(g){ const [a,b]=range(g.kind,g.from,g.to); if(b<a) return null; const pa=C.pageOf(C.ayat[a]), pb=C.pageOf(C.ayat[b]), pages=pb-pa+1;
-    if(g.every!=='once') return {pages,txt:'نحو '+ARn(pages)+' صفحة '+EVERY[g.every]+'.'};
+    if(g.every!=='once') return {pages,txt:'نحو '+pgN(pages)+' '+EVERY[g.every]+'.'};
     const days=Math.max(1,Math.ceil((g.due-today())+1)); const per=pages/days;
     return {pages,days,txt:ARn(pages)+' صفحة في '+ARn(days)+' يومًا: نحو '+(per>=1?ARn(Math.round(per*10)/10).replace('.','٫'):'نصف')+' صفحة كل يوم، في '+ARn(days)+' جلسة.'}; }
 
