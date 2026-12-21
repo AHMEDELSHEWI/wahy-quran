@@ -305,6 +305,16 @@ body.ui2 .toolsD .tgrid .allDl{grid-column:auto;background:#f4faf6;color:#1f5f35
 </style>
 </head>
 <body>
+<script>/* the first paint (his words Dec 21: «مفيش واحد على مليار من الثانية»): the page last read is drawn from the device at once, where it
+   stood when the program was closed, before the rest of the program has loaded; the full page takes its place without moving */
+(function(){try{var S=JSON.parse(localStorage.getItem('mus.snap')||'null'),q=+new URLSearchParams(location.search).get('page')||+localStorage.getItem('mus.page')||1;
+if(!S||S.p!==q||S.w!==innerWidth||(localStorage.getItem('mus.view4')||'')!==S.v0||!('caches' in window))return;
+caches.open('mus-prep-v1').then(function(c){return c.match(S.k)}).then(function(r){return r&&r.blob()}).then(function(b){if(!b)return;
+var d=document.createElement('div');d.id='snap';d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;z-index:3;overflow:hidden;background:#fff;pointer-events:none;left:'+S.r[0]+'px;top:'+S.r[1]+'px;width:'+S.r[2]+'px;height:'+S.r[3]+'px';
+var c=document.createElement('div');c.style.cssText=S.c||'';var i=new Image();i.style.cssText='width:100%;height:auto;display:block';i.src=URL.createObjectURL(b);c.appendChild(i);d.appendChild(c);
+var put=function(){var p=document.getElementById('pimg');if(p&&p.complete&&p.naturalWidth&&!p.style.opacity){d.remove();return}if(!d.isConnected)document.body.appendChild(d)};put();
+var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.complete&&p.naturalWidth&&!p.style.opacity&&p.getBoundingClientRect().width){clearInterval(t);d.remove()}},60);setTimeout(function(){clearInterval(t);d.remove()},15000);
+}).catch(function(){});}catch(e){}})();</script>
 <header><h1>مُصحِّح التلاوة</h1><button class="hsrch" id="adwS2" aria-label="البحث في المصحف" title="البحث في المصحف"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="vmic" id="vmic" aria-label="ابدأ التسميع"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg> ابدأ التسميع</button></header>
 <main>
 <section>
@@ -2483,6 +2493,6 @@ async function autoModel0(){
 }
 }
 </script>
-<script src="ui2.js?v=4"></script>
+<script src="ui2.js?v=5"></script>
 </body>
 </html>

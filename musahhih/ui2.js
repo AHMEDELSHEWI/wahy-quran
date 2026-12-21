@@ -58,5 +58,16 @@ function groupTools(){ const g=document.querySelector('#toolsD .tgrid'); if(!g) 
   const rest=bs.filter(b=>!used.has(b)); out.push(...rest); g.prepend(...out);
   const S=$('adwS'); if(S) S.hidden=true; const U=$('updMore'); if(U&&$('updBox')) U.hidden=true;   // «تحديث البرنامج» stays once, first in the settings (his ask)
   for(const id of ['allDl','updMore']){ const b=$(id); if(!b) continue; for(const n of b.childNodes) if(n.nodeType===3) n.textContent=n.textContent.replace(/^[\s📥⟳]+/,''); } }
+
+// remember where the page stood and which prepared picture it was, so the next opening draws it at once (see the script at the top of <body>)
+const SV=(()=>{ const e=document.querySelector('script[src*="scan1405.js"]'); return e?(e.getAttribute('src').split('v=')[1]||'0'):'0'; })();
+function snap(){ try{ const hb=$('hideBtn'); if(hb&&hb.getAttribute('aria-pressed')==='true'){ localStorage.removeItem('mus.snap'); return; }   // the hidden text is never shown by the first paint
+    const im=$('pimg'); if(!im||!im.complete||!im.naturalWidth||im.style.opacity||!/^blob:/.test(im.src)) return; const pic=im.closest('.pic'), cr=im.closest('.crop'); if(!pic||!cr) return;
+    const v0=localStorage.getItem('mus.view4')||'', pv=v0==='imggreen'?'imggreen':(v0===''||v0==='img1405'||v0==='print')?'img1405':''; if(!pv) return;
+    const m=/صفحة\s+([٠-٩0-9]+)/.exec(im.alt||''); if(!m) return; const q=+m[1].replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)); const b=pic.getBoundingClientRect();
+    localStorage.setItem('mus.snap',JSON.stringify({p:q,v0,w:innerWidth,k:new URL('__prep/'+pv+'/'+SV+'/'+q+'.jpg',location.href).href,r:[Math.round(b.left+scrollX),Math.round(b.top+scrollY),Math.round(b.width),Math.round(b.height)],c:cr.style.cssText}));
+  }catch(e){} }
+document.addEventListener('load',e=>{ if(e.target&&e.target.id==='pimg') setTimeout(snap,400); },true);
+addEventListener('pagehide',snap); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') snap(); });
 const mo=$('moreBtn'); if(mo) mo.addEventListener('click',groupTools,true);
 })();
