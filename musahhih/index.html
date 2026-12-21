@@ -1818,10 +1818,47 @@ const BOOKS=[
       const old=el.querySelector('canvas'); if(old){ old.width=old.height=0; } el.replaceChildren(c);
     }catch(e){ delete el.dataset.z; } }
   function drop(el){ delete el.dataset.z; const c=el.querySelector('canvas'); if(c){ c.width=c.height=0; el.replaceChildren(); } }
+  // a word or a Quran phrase pressed in a book (his ask Dec 21, call): the page's own text is read at the finger and the words around
+  // it are found in the Quran; held a quarter second: the word's meaning, held on: the whole ayah's panel. A page that is only a
+  // picture (no text in the file) says so rather than guess.
+  const BTX=new Map(); let QW=null, QI=null;
+  const qn=x=>String(x||'').normalize('NFKC').replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640\u0670]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A]/g,'').replace(/ء/g,'');
+  const qIndex=()=>{ if(QW) return; QW=[]; QI=new Map(); for(const a of ayat){ if(!a||a.s===0) continue; String(a.u).split(' ').forEach((w,i)=>{ const n=qn(w); if(!n) return; const g=QW.length; QW.push({k:a.s+':'+a.a,w:i,n}); let L=QI.get(n); if(!L) QI.set(n,L=[]); L.push(g); }); } };
+  const bookText=n=>{ if(!BTX.has(n)) BTX.set(n,(async()=>{ const pg=await doc.getPage(n), v=pg.getViewport({scale:1}), tc=await pg.getTextContent(); return {v,items:tc.items.filter(i=>i.str&&i.str.trim())}; })()); return BTX.get(n); };
+  // the tokens of the line under the finger, both ways round (a PDF may keep Arabic in visual order), and which one is under it
+  async function bookWords(el,cx,cy){ const n=+el.dataset.n, T=await bookText(n); if(!T.items.length) return {none:1}; const r=el.getBoundingClientRect();
+    const [px,py]=T.v.convertToPdfPoint((cx-r.left)/r.width*T.v.width,(cy-r.top)/r.height*T.v.height);
+    const geo=i=>{ const t=i.transform, h=Math.hypot(t[2],t[3])||i.height||8; return {x0:t[4],x1:t[4]+(i.width||0),y:t[5],h}; };
+    let hit=null, hd=1e9; for(const i of T.items){ const g=geo(i); if(py<g.y-g.h*0.35||py>g.y+g.h*1.05) continue; const d=px<g.x0?g.x0-px:px>g.x1?px-g.x1:0; if(d<hd){ hd=d; hit=i; } }
+    if(!hit||hd>20) return null; const G=geo(hit), line=T.items.filter(i=>Math.abs(geo(i).y-G.y)<G.h*0.5).sort((a,b)=>geo(b).x0-geo(a).x0);
+    const out=[]; for(const order of [0,1]){ const toks=[]; let at=-1; for(const i of line){ const g=geo(i), str=order?[...i.str].reverse().join(''):i.str, ws=str.split(/\s+/).filter(Boolean); if(!ws.length) continue;
+        if(i===hit){ const f=Math.max(0,Math.min(0.999,order?(px-g.x0)/Math.max(1,g.x1-g.x0):(g.x1-px)/Math.max(1,g.x1-g.x0))); let acc=0; const L=ws.join(' ').length; for(let k=0;k<ws.length;k++){ acc+=ws[k].length+1; if(acc/L>=f||k===ws.length-1){ at=toks.length+k; break; } } }
+        ws.forEach(w=>toks.push(w)); }
+      out.push({toks,at}); }
+    return {out}; }
+  // the place in the Quran where the most of those words stand in the same order
+  function bookMatch(R){ qIndex(); let best=null;
+    for(const {toks,at} of R.out){ if(at<0) continue; const N=toks.map(qn);
+      for(let o=-3;o<=3;o++){ const an=at+o; if(an<0||an>=N.length||!N[an]) continue; for(const g of (QI.get(N[an])||[]).slice(0,400)){ let sc=0; for(let j=-4;j<=4;j++){ const t=an+j, q=g+j; if(t<0||t>=N.length||q<0||q>=QW.length) continue; if(N[t]&&N[t]===QW[q].n) sc++; }
+          const tg=g-o; if(tg<0||tg>=QW.length) continue; if(!best||sc>best.sc) best={sc,g:tg,w:toks[at]}; } } }
+    return best&&best.sc>=2?best:null; }
+  function bookSay(t,cx,cy){ let b=$('gbub'); if(!b){ b=document.createElement('div'); b.id='gbub'; b.className='gbub'; document.body.appendChild(b); } b.innerHTML='<button class="gx" aria-label="إغلاق">×</button><div>'+t+'</div>'; b.hidden=false; b.querySelector('.gx').onclick=()=>{ b.hidden=true; };
+    const r=b.getBoundingClientRect(); b.style.left=Math.min(Math.max(8,cx-r.width/2),innerWidth-r.width-8)+'px'; b.style.top=Math.max(8,cy-r.height-28)+'px'; }
+  (()=>{ const V=$('dmV'); let t=null, t2=null, x0=0, y0=0, n=0; const stop=()=>{ clearTimeout(t); clearTimeout(t2); t=t2=null; };
+    V.addEventListener('pointerdown',e=>{ n++; stop(); if(n>1||!doc) return; const el=e.target.closest&&e.target.closest('.pg'); if(!el) return; x0=e.clientX; y0=e.clientY;
+      t=setTimeout(async()=>{ t=null; let R=null; try{ R=await bookWords(el,x0,y0); }catch(_){ } if(!R) return; if(R.none){ bookSay('صفحات هذا الملف صور بلا نص مكتوب فيه، فلا تُقرأ كلماتها بعد.',x0,y0); return; }
+        const m=bookMatch(R); if(!m){ bookSay('«'+esc(R.out[0].toks[R.out[0].at]||'')+'»: لم أجدها في نص القرآن عند هذا الموضع.',x0,y0); return; }
+        const q=QW[m.g]; window.MushafWord&&window.MushafWord(q.k,q.w,x0,y0,true);
+        t2=setTimeout(()=>{ t2=null; const b=$('gbub'); if(b) b.hidden=true; window.MushafWord&&window.MushafWord(q.k,q.w,x0,y0,false); },550); },250); });
+    V.addEventListener('pointermove',e=>{ if((t||t2)&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
+    const up=()=>{ n=Math.max(0,n-1); stop(); }; V.addEventListener('pointerup',up); V.addEventListener('pointercancel',up);
+    V.addEventListener('contextmenu',e=>{ if(doc&&e.target.closest&&e.target.closest('.pg')) e.preventDefault(); }); })();
+  window.BookOpenTest=url=>{ document.getElementById('dmD').classList.add('on'); $('dmF').hidden=true; $('dmV').hidden=false; return openPdf(url); };
+  window.BookTapTest=async(n,fx,fy)=>{ const el=$('dmV').querySelector('.pg[data-n="'+n+'"]'); if(!el) return 'no page'; const r=el.getBoundingClientRect(); const R=await bookWords(el,r.left+fx*r.width,r.top+fy*r.height); if(!R) return 'no text at point'; if(R.none) return 'picture only'; const m=bookMatch(R); return {toks:R.out[0].toks,at:R.out[0].at,match:m&&QW[m.g],sc:m&&m.sc}; };
   function pgNow(){ const V=$('dmV'), f=V.querySelector('.pg'); if(!f||!doc) return 1; return Math.min(doc.numPages,Math.max(1,Math.round(V.scrollTop/(f.offsetHeight+6))+1)); }
   function showPg(){ if(doc) $('zPg').textContent='صفحة '+AR(pgNow())+' من '+AR(doc.numPages); }
   async function openPdf(url){ const my=++task, V=$('dmV'); V.innerHTML='<div class="dn">يُفتح من جهازك…</div>'; $('dmZ').hidden=false; $('zPg').textContent='';
-    if(io){ io.disconnect(); io=null; } vis.clear(); if(doc){ try{ doc.destroy(); }catch(e){} doc=null; }
+    if(io){ io.disconnect(); io=null; } vis.clear(); BTX.clear(); if(doc){ try{ doc.destroy(); }catch(e){} doc=null; }
     try{ const pj=await pdfjs(); const dd=url instanceof Blob?await OwnLib.doc(pj,url):await pj.getDocument({url,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise;
       if(my!==task){ dd.destroy(); return; } doc=dd;
       const v1=(await doc.getPage(1)).getViewport({scale:1}); const wrap=document.createElement('div'); wrap.className='pgs';
