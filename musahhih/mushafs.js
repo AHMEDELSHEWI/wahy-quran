@@ -75,7 +75,7 @@
     const key=item+(book?'/'+book:'')+':'+n, o={key,tag:C.riwKey?C.riwKey():'',lines:C.lay(p),idx:C.idxNow(),mark:C.mark?C.mark(C.lay(p)):[]};
     const go=r=>{ if(my===tok&&r&&!r.err) WM=r; };
     if(el.tagName==='CANVAS'){ WordMap.page(Object.assign(o,{urls:[]})).then(r=>{ if(r&&!r.err) return go(r); return createImageBitmap(el).then(b=>WordMap.page(Object.assign(o,{bmp:b}))).then(go); }).catch(()=>{}); return; }
-    o.urls=cur.iiif?[url(p,1000)]:['https://archive.org/download/'+item+(cur.doc?'/'+encodeURIComponent(cur.doc):'')+'/page/n'+n+'_w1000.jpg',url(p,1200)]; WordMap.page(o).then(go).catch(()=>{}); }
+    o.urls=cur.iiif?[url(p,1000)]:[]; if(!cur.iiif) o.arch=[item,n,cur.doc||'']; WordMap.page(o).then(go).catch(()=>{}); }
   function wordAt(e){ const V=$('mrV'), el=V.querySelector('img,canvas'); if(!WM||!el||WMP!==pg) return null; const r=el.getBoundingClientRect(), Wn=el.naturalWidth||el.width, Hn=el.naturalHeight||el.height;
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return null; return WordMap.hit(WM,Wn,Hn,(e.clientX-r.left)/r.width*Wn,(e.clientY-r.top)/r.height*Hn); }
   (()=>{ const V=$('mrV'); let t=null, x0=0, y0=0, held=0, down=0;

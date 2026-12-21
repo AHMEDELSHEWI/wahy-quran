@@ -162,7 +162,8 @@ const MEM=new Map(), PEND=new Map();
 // or bmp is the page already drawn (from the PDF on this device)
 async function page(o){ const key=o.key+':v'+VER+(o.tag?':'+o.tag:''); if(o.fresh){ MEM.delete(key); } if(MEM.has(key)) return MEM.get(key); if(PEND.has(key)) return PEND.get(key);
   const pr=(async()=>{ let r=o.fresh?null:await get(key); if(r&&r.v===VER){ MEM.set(key,r); return r; }
-    const sp=spec(o.lines,o.idx); sp.mark=o.mark||[]; const m=await run({urls:o.urls,bmp:o.bmp,spec:sp,aw:o.aw||1000},o.bmp?[o.bmp]:[]);
+    let urls=o.urls||[]; if(o.arch&&!o.bmp){ try{ urls=(await archiveUrls(...o.arch)).concat(urls); }catch(e){} }
+    const sp=spec(o.lines,o.idx); sp.mark=o.mark||[]; const m=await run({urls,bmp:o.bmp,spec:sp,aw:o.aw||1000},o.bmp?[o.bmp]:[]);
     if(m.r&&m.r.items&&m.r.items.length){ m.r.src=m.u||''; MEM.set(key,m.r); put(key,m.r); return m.r; }
     return {err:m.err||'empty'}; })();
   PEND.set(key,pr); try{ return await pr; } finally{ PEND.delete(key); } }
@@ -172,5 +173,16 @@ function notesPx(r,W,H){ if(!r||!r.notes) return []; return r.notes.map(([k,w,x0
 // the item under a point (picture pixels): a margin note first, then the nearest word of the line
 function hit(r,W,H,x,y){ if(!r) return null; for(const n of notesPx(r,W,H)) if(x>=n.x0-4&&x<=n.x1+4&&y>=n.y0-4&&y<=n.y1+4) return n;
   let best=null, bd=1e9; for(const o of toPx(r,W,H)||[]){ if(o.x0==null||y<o.y0||y>o.y1) continue; const d=x<o.x0?o.x0-x:x>o.x1?x-o.x1:0; if(d<bd){ bd=d; best=o; } } return bd<W*0.02?best:null; }
-window.WordMap={VER,page,spec,toPx,notesPx,hit,analyze,run};
+// the archive's plain page pictures (/page/nN) cannot be read by a page (no CORS); the book reader's own pictures of the scan
+// (jp2.zip, as the 1405 print is shown) and its image server can. The scan's file name comes from the item's file list, kept here.
+const JP={};
+async function jp2(item,doc){ const ck='mus.jp2.'+item+(doc?'/'+doc:''); try{ const v=localStorage.getItem(ck); if(v) return v; }catch(e){}
+  if(!JP[item]) JP[item]=fetch('https://archive.org/metadata/'+encodeURIComponent(item)+'/files').then(r=>r.json()).catch(()=>null);
+  const j=await JP[item]; const fs=((j&&(j.result||j.files))||[]).map(f=>f.name).filter(n=>/_jp2\.zip$/.test(n)); if(!fs.length){ delete JP[item]; return ''; }
+  const want=doc?doc.replace(/\.pdf$/i,''):''; const f=(want&&fs.find(n=>n.replace(/_jp2\.zip$/,'')===want))||(fs.length===1||!want?fs[0]:''); const b=f?f.replace(/_jp2\.zip$/,''):'';
+  if(b) try{ localStorage.setItem(ck,b); }catch(e){} return b; }
+async function archiveUrls(item,leaf,doc){ const b=await jp2(item,doc); if(!b) return []; const n=String(leaf).padStart(4,'0'), E=encodeURIComponent;
+  return ['https://archive.org/download/'+E(item)+'/'+E(b+'_jp2.zip')+'/'+E(b+'_jp2')+'/'+E(b+'_'+n+'.jp2')+'&ext=jpg&reduce=1',
+    'https://iiif.archive.org/image/iiif/2/'+E(item+'/'+b+'_jp2.zip/'+b+'_jp2/'+b+'_'+n+'.jp2')+'/full/1000,/0/default.jpg']; }
+window.WordMap={VER,archiveUrls,page,spec,toPx,notesPx,hit,analyze,run};
 })();

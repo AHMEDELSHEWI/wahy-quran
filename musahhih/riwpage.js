@@ -93,6 +93,6 @@ function boxes(img,p,L,idx){ if(!L) return null; const W0=img.naturalWidth, H0=i
 function front(){ const c=cur(); return c?nfront(c):0; }
 function frontLabel(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n===0&&!NOCOV[c.id]?'غلاف المجلد':'صفحة العنوان'; }
 // what the word reader needs for this page: a name for the picture, and the picture at a width it can read (pixels readable)
-function lay(p){ const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null||p<1) return null; return {key:c.id+':'+n,urls:[pg(c,n,1000),pg(c,n,1200)],margin:c.margin}; }
+function lay(p){ const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null||p<1) return null; return {key:c.id+':'+n,arch:[c.id,n],urls:[],margin:c.margin}; }
 window.RiwPage={ready,cur,lay,tay,hasTay,taysirPage,tshift,has:r=>!!(IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
 })();
