@@ -79,20 +79,26 @@
   function perf(p){ if(!PERF) return; let b=document.getElementById('mrPerf'); if(!b){ b=document.createElement('div'); b.id='mrPerf'; b.style.cssText='position:fixed;left:0;bottom:0;z-index:99;background:#fff;font:12px monospace;padding:2px 6px'; document.body.appendChild(b); } b.textContent='reader p'+p+' shown in '+Math.round(performance.now()-T0)+' ms'; }
 
   // ---------- every word of the page: a tap opens the word panel, a long press its meaning (wordmap.js reads the page itself) ----------
-  let WM=null, WMP=0;
-  function words(p,el,my){ WM=null; WMP=p; const C=X(); if(!window.WordMap||!C.lay||!C.lay(p)) return; const n=leaf(p); if(n==null) return;
+  let WM=null, WMU=null, WMP=0;
+  function words(p,el,my){ WM=null; WMU=null; WMP=p; const C=X(); if(!window.WordMap||!C.lay||!C.lay(p)) return; const n=leaf(p); if(n==null) return;
     const key=item+(book?'/'+book:'')+':'+n, o={key,tag:C.riwKey?C.riwKey():'',lines:C.lay(p),idx:C.idxNow(),mark:C.mark?C.mark(C.lay(p)):[]};
-    const go=r=>{ if(my===tok&&r&&!r.err) WM=r; };
+    const go=r=>{ if(my!==tok||!r) return; if(!r.err) WM=r; else if(r.r) WMU=r.r; };
     if(el.tagName==='CANVAS'){ WordMap.page(Object.assign(o,{urls:[]})).then(r=>{ if(r&&!r.err) return go(r); return createImageBitmap(el).then(b=>WordMap.page(Object.assign(o,{bmp:b}))).then(go); }).catch(()=>{}); return; }
     o.urls=cur.iiif?[url(p,1000)]:[]; if(!cur.iiif) o.arch=[item,n,cur.doc||'']; WordMap.page(o).then(go).catch(()=>{}); }
   function wordAt(e){ const V=$('mrV'), el=V.querySelector('img,canvas'); if(!WM||!el||WMP!==pg) return null; const r=el.getBoundingClientRect(), Wn=el.naturalWidth||el.width, Hn=el.naturalHeight||el.height;
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return null; return WordMap.hit(WM,Wn,Hn,(e.clientX-r.left)/r.width*Wn,(e.clientY-r.top)/r.height*Hn); }
-  (()=>{ const V=$('mrV'); let t=null, x0=0, y0=0, held=0, down=0;
-    V.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button!==0) return; x0=e.clientX; y0=e.clientY; down=Date.now(); held=0; clearTimeout(t); const ev={clientX:x0,clientY:y0};
-      t=setTimeout(()=>{ t=null; const o=wordAt(ev); if(o&&o.w>=0&&window.MushafWord){ held=1; window.MushafWord(o.k,o.w,x0,y0,true); } },250); });
-    V.addEventListener('pointermove',e=>{ if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>8){ clearTimeout(t); t=null; } });
-    V.addEventListener('pointerup',e=>{ clearTimeout(t); t=null; if(held||Math.hypot(e.clientX-x0,e.clientY-y0)>8||Date.now()-down>600) return; const o=wordAt(e); if(o&&window.MushafWord) window.MushafWord(o.k,o.w,e.clientX,e.clientY,false); });
-    V.addEventListener('contextmenu',e=>{ if(WM) e.preventDefault(); }); })();
+  // a page not read with confidence (or not read yet): the words of the line under the finger to pick from, never a wrong word
+  function pick(e,hold){ const C=X(), V=$('mrV'), el=V.querySelector('img,canvas'); if(WM&&WMP===pg) return false; if(!el||!C.lay||!C.lay(pg)||!window.MushafPick||leaf(pg)==null) return false; const r=el.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return false; return window.MushafPick(pg,(e.clientY-r.top)/r.height,e.clientX,e.clientY,hold,WMP===pg?WMU:null); }
+  (()=>{ const V=$('mrV'); let t=null, t2=null, x0=0, y0=0, held=0, down=0;
+    const stop=()=>{ clearTimeout(t); t=null; clearTimeout(t2); t2=null; };
+    V.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button!==0) return; x0=e.clientX; y0=e.clientY; down=Date.now(); held=0; stop(); const ev={clientX:x0,clientY:y0};
+      t=setTimeout(()=>{ t=null; if(pick(ev,true)){ held=1; return; } const o=wordAt(ev); if(o&&o.w>=0&&window.MushafWord){ held=1; window.MushafWord(o.k,o.w,x0,y0,true);
+        t2=setTimeout(()=>{ t2=null; const b=document.getElementById('gbub'); if(b) b.hidden=true; window.MushafWord(o.k,o.w,x0,y0,false); },550); } },250); });   // held on: the whole ayah's panel
+    V.addEventListener('pointermove',e=>{ if((t||t2)&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
+    V.addEventListener('pointercancel',stop);
+    V.addEventListener('pointerup',e=>{ stop(); if(held||Math.hypot(e.clientX-x0,e.clientY-y0)>8||Date.now()-down>600) return; if(pick(e,false)) return; const o=wordAt(e); if(o&&window.MushafWord) window.MushafWord(o.k,o.w,e.clientX,e.clientY,false); });
+    V.addEventListener('contextmenu',e=>{ const C=X(); if(WM||(C.lay&&C.lay(pg))) e.preventDefault(); }); })();
 
   // ---------- one page ----------
   function show(p,how){ p=Math.max(1,Math.min(604,p|0)); pg=p; const my=++tok; try{ localStorage.setItem('mus.lib.'+item+(book?'/'+book:''),p); }catch(e){}

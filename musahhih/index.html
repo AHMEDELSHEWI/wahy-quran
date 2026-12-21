@@ -208,6 +208,7 @@ header .vmic.on{background:#c0392b;color:#fff}
 .bbar .fab{flex:0 0 auto;width:64px;height:64px;margin:-28px 6px 0;border:4px solid #fff}
 body{padding-bottom:92px}
 .pg-img .pic{margin:0 auto;position:relative}.pic .crop{position:relative}.crop.ld #pimg{position:absolute;left:0;top:0}.pic img.plo{width:100%;height:auto;display:block}.vtop .views.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}.views.seg.three button{font-size:13.5px}.riwtop{text-align:center;font-size:13.5px;color:#6b5a2e;margin:2px auto 4px}.prepl{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12.5px;color:#6b6b6b;margin:2px auto 6px;max-width:640px}.prepl button{border:1px solid #cfe3da;background:#f4faf7;color:#1f6f5c;border-radius:14px;padding:3px 10px;font:inherit;font-size:12.5px}.vtop .qirB span,.vtop #where span{font-size:13px}.vtop .wtop{padding:4px 8px;flex-direction:column;gap:0;min-width:58px}.setIn{padding:0 12px 8px}.setIn .setD{margin:0}.riwsw{display:inline-flex;gap:0;margin:0 0 6px;border:1px solid #cfe3da;border-radius:12px;overflow:hidden}.riwsw button{border:0;background:#fff;padding:6px 12px;font:inherit;font-size:14px;color:#17603a}.riwsw button[aria-pressed=true]{background:#e9f2ec;font-weight:700}.riwfr{border:0;background:none;color:#1f6f5c;font:inherit;font-size:14px;text-decoration:underline;padding:6px 8px;cursor:pointer}.riwn{font-size:14px;color:#555;margin:8px auto;max-width:640px;line-height:1.9;text-align:right}.riwn .go{margin:4px 0}.riwmiss{padding:40px 16px;color:#8a7a50;text-align:center;aspect-ratio:0.66}
+#mpick{position:fixed;left:0;right:0;bottom:0;z-index:71;background:#fff;border-top:1.5px solid #c9a646;box-shadow:0 -6px 24px rgba(0,0,0,.15);padding:8px 10px 14px;direction:rtl;max-height:46vh;overflow:auto}#mpick .ph{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:#1d2b24;margin-bottom:4px}#mpick .ph button{border:0;background:none;font-size:26px;line-height:1;padding:0 6px}#mpick .pl{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0;border-top:1px solid #eee;opacity:.75}#mpick .pl.on{opacity:1}#mpick .pl button{font:22px/1.6 "KFGQPC Local","Amiri Quran Local","Amiri Quran",serif;border:1px solid #d9cfa8;background:#fffdf4;border-radius:10px;padding:2px 10px;color:#1d2b24}#mpick .pl.on button{border-color:#c9a646;background:#fff8dc}#mpick .pe{font-size:18px;color:#a07a12;align-self:center}
 .gbub{position:fixed;z-index:70;max-height:62vh;overflow:auto;max-width:min(92vw,420px);background:#fffef8;color:#1d2b24;border:1.5px solid #c9a646;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px 10px;font-size:18px;line-height:1.75;direction:rtl;text-align:right}
 .gbub .gw{font-family:var(--qfont,'Amiri Quran',serif);font-size:24px;color:#0b5a40;margin-bottom:4px}.gbub .gm{margin-top:6px}.gbub .gb{font-size:13px;color:#6b6b6b}.gbub .gx{position:absolute;top:4px;left:8px;border:0;background:none;font-size:22px;color:#777}
 .gbub .gs{font-size:12px;color:#8a8a8a;margin-top:8px;border-top:1px solid #eee;padding-top:4px}.pic img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -368,7 +369,7 @@ body.ui2 .riwn .riwsw{display:none}
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=31"></script>
 <script src="riwaya.js?v=16"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=12"></script><script src="riwpage.js?v=8"></script>
-<script src="mushafs.js?v=13"></script>
+<script src="mushafs.js?v=14"></script>
 <script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=3"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
 <script src="wordrules.js?v=3"></script><script src="tafsir.js?v=5"></script><script src="ada.js?v=5"></script><script src="durus.js?v=10"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
@@ -1375,7 +1376,7 @@ function renderImage(list){
     const after=()=>{ const S=SETDATA[pv]; if(ni.dataset.pre) $('pov').style.setProperty('--paper','#fff'); else if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); drawOverlay(); fitPage(); if(pv==='img1405'&&!Own.isOwn(ni.dataset.src)&&!ni.dataset.sh&&S&&S.boxes&&S.boxes[pp]&&!new URLSearchParams(location.search).has('nosharp')) sharpenImg(ni); };
     if(IMGSET[pv].riw){ const pc0=ni.closest('.pic'); if(pc0&&!(ni.complete&&ni.naturalWidth)){ let ar=0.69; try{ ar=+localStorage.getItem('mus.riwar')||ar; }catch(e){} pc0.style.aspectRatio=String(ar); pc0.dataset.ratio=ar; fitPage(); } }
     if(IMGSET[pv].riw) ni.onload=()=>{ perfMark('white'); ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc){ pc.querySelectorAll('.pload').forEach(e=>e.remove()); pc.style.aspectRatio=''; const r=ni.naturalWidth/ni.naturalHeight; pc.dataset.ratio=r; try{ localStorage.setItem('mus.riwar',r.toFixed(4)); }catch(e){} } fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R();
-      setTimeout(()=>{ if($('pimg')!==ni) return; const S=SETDATA[pv]; if(S&&LAY) S.boxes[pp]=ni.dataset.tay?null:RiwPage.boxes(ni,pp,LAY.pages[pp-1],idx); drawOverlay(); if(!ni.dataset.tay) wmRiw(ni,pv,pp);
+      setTimeout(()=>{ if($('pimg')!==ni) return; const S=SETDATA[pv]; if(S&&LAY) S.boxes[pp]=ni.dataset.tay?null:RiwPage.boxes(ni,pp,LAY.pages[pp-1],idx); drawOverlay(); wmRiw(ni,pv,pp);
         // the same page again from the original PDF on this device, at its own sharpness
         if(!ni.dataset.up){ ni.dataset.up='1'; const fullUp=()=>{ const f=RiwPage.full(pp); if(!f||ni.src===f||$('pimg')!==ni) return; const big=new Image(); big.decoding='async'; big.src=f;
             // the scan at its own size is decoded away from the screen first, and put in only while the page is still, so it never stalls a turn
@@ -1416,21 +1417,38 @@ function gharibBubble(a,word,cx,cy){ let b=$('gbub'); if(!b){ b=document.createE
   const place=()=>{ const r=b.getBoundingClientRect(), W=innerWidth, H=innerHeight; let x=Math.min(Math.max(8,cx-r.width/2),W-r.width-8), y=cy-r.height-28; if(y<8) y=Math.min(H-r.height-8,cy+28); b.style.left=x+'px'; b.style.top=Math.max(8,y)+'px'; };
   place(); gharibFill($('gbody'),a,word,false).then(place); }
 document.addEventListener('pointerdown',e=>{ const b=$('gbub'); if(b&&!b.hidden&&!b.contains(e.target)) b.hidden=true; },true);
-(()=>{ const P=$('page'); let t=null, x0=0, y0=0;
-  const stop=()=>{ if(t){ clearTimeout(t); t=null; } };
+(()=>{ const P=$('page'); let t=null, t2=null, x0=0, y0=0;
+  const stop=()=>{ if(t){ clearTimeout(t); t=null; } if(t2){ clearTimeout(t2); t2=null; } };
   P.addEventListener('pointerdown',e=>{ stop(); if(!e.target.closest('.pic')||!window.Gharib) return; x0=e.clientX; y0=e.clientY; const ev={clientX:x0,clientY:y0};
-    t=setTimeout(()=>{ t=null; const o=hitItem(ev); if(!o||o.w<0||String(o.k).startsWith('B:')) return; const a=idx[o.k]; if(!a||a.s===0) return; LPRESS=Date.now(); try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} gharibBubble(a,mutWords(a)[o.w],x0,y0); },250); });
-  P.addEventListener('pointermove',e=>{ if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
+    t=setTimeout(()=>{ t=null; if(riwPick(ev,true)){ LPRESS=Date.now(); return; } const o=hitItem(ev); if(!o||o.w<0||String(o.k).startsWith('B:')) return; const a=idx[o.k]; if(!a||a.s===0) return; LPRESS=Date.now(); try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} gharibBubble(a,mutWords(a)[o.w],x0,y0);
+      t2=setTimeout(()=>{ t2=null; const b=$('gbub'); if(b) b.hidden=true; LPRESS=Date.now(); sel=a; upd(); openWord(o.k,o.w); },550); },250); });   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)
+  P.addEventListener('pointermove',e=>{ if((t||t2)&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
   P.addEventListener('pointerup',stop); P.addEventListener('pointercancel',stop);
   P.addEventListener('contextmenu',e=>{ if(e.target.closest('.pic')) e.preventDefault(); });
 })();
 // the words of a printed riwaya page, read from the page itself (wordmap.js): its lines, words, ayah numbers and margin notes
 function wmMark(lines,keys){ const out=[]; if(!window.RiwX) return out; for(const ln of lines||[]) if(typeof ln[0]!=='string') for(const [s0,a0] of ln){ const A=idx[s0+':'+a0]; if(!A) continue; for(const k of keys){ if(!k||k==='hafs') continue; for(const f of RiwX.farshOf(A,k)) for(let w=f.w0;w<=f.w1;w++) out.push(s0+':'+a0+':'+w); } } return out; }
-function wmRiw(ni,pv,pp){ if(!window.WordMap||!window.RiwPage||!LAY||pp<1) return; const o=RiwPage.lay(pp), S=SETDATA[pv]; if(!o||!S) return; const rk=Riw.cur();
-  WordMap.page({key:o.key,tag:rk,arch:ni.dataset.pdf?null:o.arch,urls:ni.dataset.pdf?[ni.src]:o.urls,lines:LAY.pages[pp-1],idx,mark:wmMark(LAY.pages[pp-1],[rk])}).then(r=>{ if(!r||r.err){ if(r&&new URLSearchParams(location.search).has('wmdbg')) console.log('wordmap',r.err); return; } (S.wm||(S.wm={}))[pp]=r; if($('pimg')===ni&&view===pv) drawOverlay(); }); }
+function wmRiw(ni,pv,pp){ if(!window.WordMap||!window.RiwPage||!LAY||pp<1) return; const T=ni.dataset.tay&&RiwPage.tay(), o=T?{key:'tay:'+T.key+':'+pp}:RiwPage.lay(pp), S=SETDATA[pv]; if(!o||!S) return; const rk=Riw.cur();
+  WordMap.page({key:o.key,tag:rk,arch:(ni.dataset.pdf||T)?null:o.arch,urls:(ni.dataset.pdf||T)?[ni.src]:o.urls,lines:LAY.pages[pp-1],idx,mark:wmMark(LAY.pages[pp-1],[rk])}).then(r=>{ if(!r||r.err){ if(r&&r.r) (S.wmu||(S.wmu={}))[pp]=r.r; if(r&&new URLSearchParams(location.search).has('wmdbg')) console.log('wordmap',r.err); return; } (S.wm||(S.wm={}))[pp]=r; if($('pimg')===ni&&view===pv) drawOverlay(); }); }
 // a word of another mushaf's page (the library reader): a tap opens the word panel, a long press its meaning
 window.MushafWord=(k,w,cx,cy,hold)=>{ const a=idx[k]; if(!a||a.s===0) return; if(hold){ if(w<0||!window.Gharib) return; LPRESS=Date.now(); try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} gharibBubble(a,mutWords(a)[w],cx,cy); return; }
   sel=a; upd(); openWord(k,w); };
+// a page whose words could not be read with confidence (or not read yet): the words of the line under the finger, and of the
+// lines beside it, to pick from, so that a press always reaches the word and never a wrong one (his ask Dec 21: every mushaf, every page)
+window.MushafPick=(p,fy,cx,cy,hold,r)=>{ if(!LAY||!LAY.pages[p-1]) return false; const L=LAY.pages[p-1]; let li=-1;
+  if(r&&r.lines&&r.lines.length===L.length){ li=r.lines.findIndex(([a,b])=>fy>=a&&fy<b); if(li<0) li=fy<r.lines[0][0]?0:L.length-1; }
+  else { const t=L.length>8?0.13:0.3, b=L.length>8?0.87:0.7; li=Math.max(0,Math.min(L.length-1,Math.floor((fy-t)/(b-t)*L.length))); }
+  let d=$('mpick'); if(!d){ d=document.createElement('div'); d.id='mpick'; document.body.appendChild(d);
+    d.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.x){ d.hidden=true; return; } d.hidden=true; window.MushafWord(b.dataset.k,+b.dataset.w,cx0,cy0,d.dataset.hold==='1'); }); }
+  cx0=cx; cy0=cy; d.dataset.hold=hold?'1':'';
+  const row=j=>{ const ln=L[j]; if(!ln||typeof ln[0]==='string') return ''; let h=''; for(const [su,an,f,t] of ln){ const a=idx[su+':'+an]; if(!a) continue; const ws=mutWords(a); for(let q=f;q<t;q++) h+='<button data-k="'+su+':'+an+'" data-w="'+q+'">'+esc(ws[q]||'')+'</button>'; if(t>=ws.length) h+='<span class="pe">﴿'+AR(an)+'﴾</span>'; } return h?'<div class="pl'+(j===li?' on':'')+'">'+h+'</div>':''; };
+  d.innerHTML='<div class="ph"><b>'+(hold?'اختر الكلمة لمعناها':'اختر الكلمة')+'</b><button data-x="1" aria-label="إغلاق">×</button></div>'+[li-1,li,li+1].map(row).join(''); d.hidden=false;
+  const on=d.querySelector('.pl.on'); if(on) on.scrollIntoView({block:'nearest'}); try{ navigator.vibrate&&navigator.vibrate(10); }catch(_){} return true; };
+let cx0=0, cy0=0;
+document.addEventListener('pointerdown',e=>{ const d=$('mpick'); if(d&&!d.hidden&&!d.contains(e.target)) d.hidden=true; },true);
+// a riwaya page not read with confidence (or not yet): pick the word from its line rather than open a wrong one
+function riwPick(ev,hold){ if(!(IMGSET[view]&&IMGSET[view].riw)||(view==='imgriw'&&RIWF&&page===1)) return false; const S=SETDATA[view]; if(S&&S.wm&&S.wm[page]) return false; const im=$('pimg'); if(!im||!im.naturalWidth||!window.MushafPick) return false;
+  const r=im.getBoundingClientRect(); if(ev.clientY<r.top||ev.clientY>r.bottom||ev.clientX<r.left||ev.clientX>r.right) return false; return MushafPick(page,(ev.clientY-r.top)/r.height,ev.clientX,ev.clientY,hold,S&&S.wmu&&S.wmu[page]); }
 function hitItem(ev){ const im=$('pimg'); if(!im||!im.naturalWidth) return null; const r=im.getBoundingClientRect();
   const x=(ev.clientX-r.left)/r.width*im.naturalWidth, y=(ev.clientY-r.top)/r.height*im.naturalHeight;
   { const S=SETDATA[view]; if(IMGSET[view]&&IMGSET[view].riw&&S&&S.wm&&S.wm[page]&&window.WordMap) return WordMap.hit(S.wm[page],im.naturalWidth,im.naturalHeight,x,y); } // a note in the margin reaches the word it explains
@@ -1947,7 +1965,7 @@ $('views').addEventListener('click',ev=>{ const b=ev.target.closest('button'); i
 $('psw').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return;
   if(b.dataset.pr){ PRINT=b.dataset.pr; try{ localStorage.setItem('mus.print',PRINT); }catch(e){} setView(PRINT); if(Riw.cur()!=='hafs'){ try{ localStorage.setItem('mus.riwLast',Riw.cur()); }catch(e){} Riw.set('hafs'); } }
   else if(b.dataset.tf){ TFRAME=!TFRAME; try{ localStorage.setItem('mus.tframe',TFRAME?'1':'0'); }catch(e){} render(); } });
-$('page').addEventListener('click',ev=>{ if($('page').dataset.swiped||Date.now()-LPRESS<800) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&a.s>0&&o.w>=0&&!o.k.startsWith('B:')){ sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); return; } } } if(!s) return; sel=idx[s.dataset.k]; if(!sel) return; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); if(s.dataset.wi!=null&&sel.s>0) openWord(s.dataset.k,+s.dataset.wi); }); // a word of the typeset page opens the same word panel as the printed pages
+$('page').addEventListener('click',ev=>{ if($('page').dataset.swiped||Date.now()-LPRESS<800) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')&&riwPick(ev,false)) return; if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&a.s>0&&o.w>=0&&!o.k.startsWith('B:')){ sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); return; } } } if(!s) return; sel=idx[s.dataset.k]; if(!sel) return; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); if(s.dataset.wi!=null&&sel.s>0) openWord(s.dataset.k,+s.dataset.wi); }); // a word of the typeset page opens the same word panel as the printed pages
 $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2').onclick=()=>go(page-1);
 
 // page slider (his recording, Dec 20): drag to any page; a small label shows the surah and the page, and the page opens when the finger is lifted
