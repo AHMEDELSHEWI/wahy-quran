@@ -304,6 +304,14 @@ function play(url,title,next){ const a=player(); try{ window.Adawat&&Adawat.stop
   try{ if('mediaSession' in navigator){ navigator.mediaSession.metadata=new MediaMetadata({title,artist:'مُصحّح التلاوة'}); } }catch(e){} mark(); }
 function mark(){ document.querySelectorAll('.fw .rad[data-u]').forEach(r=>{ const on=NOW&&NOW.url===r.dataset.u; r.classList.toggle('on',!!on); const bt=r.querySelector('button'); if(bt) bt.textContent=on?'يعمل الآن':'استمع'; }); }
 let RADIOS=null, RECS=null;
+// إذاعات ليست قرآنًا (حديث وسيرة وفتاوى وأذكار) تُترك، لأن البرنامج للقرآن وحده
+const NOTQ=/(الفلبينية|باللغة|الفتاوى|السيرة|صحيح مسلم|صحيح البخاري|قصص الأنبياء|رياض الصالحين|الشمائل|الاختيارات الفقهية|فضل شهر|حياة الصحابة|أذكار|تكبيرات)/;
+// ما يميّز إذاعتي القارئ الواحد، من آخر عنوان البث
+function radSub(u){ const t=String(u).split('/').pop().toLowerCase(), o=[];
+  if(/mojawwad|mjwd/.test(t)) o.push('مجوّد'); if(/mo3lim|moalim|teacher/.test(t)) o.push('المعلّم');
+  const R={warsh:'رواية ورش',qalon:'رواية قالون',qaloon:'رواية قالون',assosi:'رواية السوسي',susi:'رواية السوسي',khalaf:'رواية خلف عن حمزة',doori:'رواية الدوري',duri:'رواية الدوري',shuba:'رواية شعبة',bazi:'رواية البزي',qunbul:'رواية قنبل'};
+  for(const k in R) if(t.includes(k)){ o.push(R[k]); break; }
+  return o.join('، '); }
 async function api(path,key){ const k='mus.mq.'+key; const c=LS.get(k,null); if(c&&c.t>Date.now()-7*DAY) return c.v;
   try{ const r=await fetch('https://mp3quran.net/api/v3/'+path); if(!r.ok) throw 0; const j=await r.json(); LS.set(k,{t:Date.now(),v:j}); return j; }
   catch(e){ if(c) return c.v; throw e; } }
@@ -315,7 +323,7 @@ function openAudio(tab){ const d=dialog('fwAudio','الإذاعات ومكتبة
 const radRow=(r)=>'<div class="rad" data-u="'+esc(r.url)+'" data-n="'+esc(r.name)+'"><span class="t">'+esc(r.name)+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+'</span><button>استمع</button></div>';
 async function radios(tb){ tb.innerHTML='<input type="search" id="fwRq" placeholder="ابحث باسم القارئ أو الإذاعة"><div class="small" style="margin-top:8px">الإذاعات الرسمية</div>'+FIXED.map(radRow).join('')+'<div class="small" style="margin-top:12px">إذاعات القرّاء والتفسير</div><div id="fwRl"><div class="small">جارٍ التحميل…</div></div>';
   tb.onclick=e=>{ const r=e.target.closest('.rad[data-u]'); if(!r) return; if(NOW&&NOW.url===r.dataset.u){ AU.paused?AU.play():AU.pause(); return; } play(r.dataset.u,r.dataset.n); };
-  try{ if(!RADIOS){ const j=await api('radios?language=ar','radios'); RADIOS=(j.radios||[]).filter(r=>!NEVER.test(r.name)&&!/السعودية/.test(r.name)&&!/(الفلبينية|باللغة)/.test(r.name)).map(r=>({name:r.name.replace(/-+$/,'').trim(),url:r.url})); }
+  try{ if(!RADIOS){ const j=await api('radios?language=ar','radios'); RADIOS=(j.radios||[]).filter(r=>!NEVER.test(r.name)&&!/السعودية/.test(r.name)&&!NOTQ.test(r.name)).map(r=>({name:r.name.replace(/[-*]+/g,' ').replace(/^\s*أذاعة/,'إذاعة').trim(),url:r.url,sub:radSub(r.url)})); }
     const L=tb.querySelector('#fwRl'), q=tb.querySelector('#fwRq');
     const fill=()=>{ const s=strip(q.value).trim(); L.innerHTML=RADIOS.filter(r=>!s||strip(r.name).includes(s)).map(radRow).join('')||'<div class="small">لا نتيجة.</div>'; mark(); };
     q.oninput=fill; fill(); }
@@ -324,14 +332,18 @@ async function radios(tb){ tb.innerHTML='<input type="search" id="fwRq" placehol
 async function reciters(tb){ tb.innerHTML='<div class="small">جارٍ تحميل القرّاء…</div>';
   try{ if(!RECS){ const j=await api('reciters?language=ar','reciters'); RECS=(j.reciters||[]).filter(r=>!NEVER.test(r.name)); } }
   catch(e){ tb.innerHTML='<div class="small">تعذّر جلب قائمة القرّاء الآن، فأعد المحاولة بعد الاتصال بالإنترنت.</div>'; return; }
-  const riwOf=m=>String(m.name||'').split(/\s+-\s+/)[0].trim();
+  const riwOf=m=>String(m.name||'').split(/\s+-\s*/)[0].replace(/^برواية\s+/,'').trim();
+  const kindOf=m=>String(m.name||'').split(/\s+-\s*/).slice(1).join('، ').replace(/-+$/,'').trim()||'مرتل';
+  // المشايخ المعتمدون عنده أولًا: الحصري والمنشاوي وأيمن سويد وعبد الرشيد صوفي والمعصراوي وعبد الحكيم عبد اللطيف وعامر عثمان والقاضي ورزق خليل حبة
+  const TOP=['الحصري','المنشاوي','سويد','صوفي','المعصراوي','عبدالحكيم عبداللطيف','عبد الحكيم عبد اللطيف','عامر','القاضي','حبة','صابر عبدالحكم','صابر عبد الحكم'];
+  const rank=r=>{ const i=TOP.findIndex(t=>r.name.includes(t)); return i<0?99:i; };
   const allR=[...new Set(RECS.flatMap(r=>(r.moshaf||[]).map(riwOf)))].sort((a,b)=>(/حفص/.test(b)-/حفص/.test(a))||a.localeCompare(b,'ar'));
   const st=LS.get('mus.fwRec',{riw:allR.find(x=>/حفص عن عاصم/.test(x))||allR[0]||'',q:''});
   tb.innerHTML='<div class="row" style="margin-top:0"><label class="f">الرواية<select id="fwRw">'+allR.map(x=>'<option'+(x===st.riw?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label><label class="f">القارئ<input type="search" id="fwQq" placeholder="ابحث بالاسم" value="'+esc(st.q||'')+'"></label></div><div id="fwQl"></div>';
   const L=tb.querySelector('#fwQl');
   function list(){ const riw=tb.querySelector('#fwRw').value, s=strip(tb.querySelector('#fwQq').value).trim(); LS.set('mus.fwRec',{riw,q:tb.querySelector('#fwQq').value});
-    const rows=[]; RECS.forEach(r=>(r.moshaf||[]).forEach(m=>{ if(riwOf(m)===riw&&(!s||strip(r.name).includes(s))) rows.push({r,m}); }));
-    L.innerHTML=rows.length?rows.slice(0,200).map((x,i)=>'<div class="rad" data-i="'+i+'"><span class="t">'+esc(x.r.name)+'<small>'+esc(x.m.name)+'، '+(x.m.surah_total>=114?'القرآن كاملًا':AR(x.m.surah_total||0)+' سورة')+'</small></span><button>السور</button></div>').join(''):'<div class="small">لا قارئ بهذا الاسم في هذه الرواية.</div>';
+    const rows=[]; RECS.forEach(r=>(r.moshaf||[]).forEach(m=>{ if(riwOf(m)===riw&&(!s||strip(r.name).includes(s))) rows.push({r,m}); })); rows.sort((x,y)=>rank(x.r)-rank(y.r));
+    L.innerHTML=rows.length?rows.slice(0,200).map((x,i)=>'<div class="rad" data-i="'+i+'"><span class="t">'+esc(x.r.name)+'<small>'+esc(kindOf(x.m))+'، '+(x.m.surah_total>=114?'القرآن كاملًا':AR(x.m.surah_total||0)+' سورة')+'</small></span><button>السور</button></div>').join(''):'<div class="small">لا قارئ بهذا الاسم في هذه الرواية.</div>';
     L.onclick=e=>{ const row=e.target.closest('.rad[data-i]'); if(row) surahs(rows[+row.dataset.i]); }; }
   function surahs(x){ const c=C(); let cur=0; try{ const a=c.ayahsOfPage(c.page()).find(y=>y.s>0); cur=a?a.s:0; }catch(e){}
     const S=String(x.m.surah_list||'').split(',').map(Number).filter(Boolean), srv=String(x.m.server||'').replace(/\/?$/,'/');
@@ -352,7 +364,9 @@ const gsave=s=>LS.set('mus.gharQ',s);
 const shuffle=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const clip=(t,n)=>{ t=String(t||'').replace(/\s+/g,' ').trim(); return t.length>n?t.slice(0,n).replace(/\s\S*$/,'')+'…':t; };
 async function surahWords(s){ const m=await Gharib.load(); const out=[], seen=new Set(); const c=C();
-  c.ayat().filter(x=>x.s===s).forEach(x=>{ const L=m.get(s+':'+x.a)||[]; if(!L.length) return; const b0=L[0].b;
+  // قد تقع في البيانات كلمة من آية أخرى (كـ«والسابحات» تحت سورة النبإ)، فلا تُقبل إلا كلمة موجودة حروفها في الآية نفسها
+  const sk=t=>Gharib.norm(t).replace(/[اويءى\s]/g,'');
+  c.ayat().filter(x=>x.s===s).forEach(x=>{ const ay=sk(x.u); const L=(m.get(s+':'+x.a)||[]).filter(e=>{ const w=Gharib.norm(e.t).split(/\s+/).filter(Boolean); return w.length&&w.every(t=>ay.includes(sk(t).replace(/^(وال|فال|بال|كال|ال|و|ف)/,'')||'#')); }); if(!L.length) return; const b0=L[0].b;
     L.filter(e=>e.b===b0).forEach(e=>{ const k=Gharib.norm(e.t); if(!k||seen.has(k)||!e.m) return; seen.add(k); out.push({s,a:x.a,t:e.t,m:e.m,book:e.name}); }); });
   return out; }
 async function openGharib(s){ const d=dialog('fwGh','معاني الكلمات: تعلّم واختبر'), b=d.querySelector('.bd'); show(d); const c=C();
@@ -364,7 +378,7 @@ async function openGharib(s){ const d=dialog('fwGh','معاني الكلمات: 
   const wk=Object.keys(st.w).filter(k=>st.w[k].due<=Date.now());
   const names=c.D().names;
   b.innerHTML='<div class="row" style="margin-top:0"><label class="f">السورة<select id="ghS">'+names.map((n,i)=>'<option value="'+(i+1)+'"'+(i+1===s?' selected':'')+'>'+AR(i+1)+'. '+esc(n)+'</option>').join('')+'</select></label></div>'
-    +'<div class="small">في سورة '+esc(sname(s))+' '+cnt(W.length,'kalima')+' من الغريب، في '+cnt(stages.length,'marhala')+'. كل مرحلة عشر كلمات: تقرأ معانيها، ثم تُختبر فيها. المصدر: '+esc((W[0]||{}).book||'كتب الغريب')+'، من بيانات Quranpedia.</div>'
+    +'<div class="small">في سورة '+esc(sname(s))+' '+cnt(W.length,'kalima')+' من الغريب، في '+cnt(stages.length,'marhala')+'. كل مرحلة عشر كلمات: تقرأ معانيها، ثم تُختبر فيها. المصدر: '+esc((W[0]||{}).book||'كتب الغريب')+'، من بيانات موسوعة Quranpedia.</div>'
     +(wk.length?'<div class="row"><button class="pri" id="ghRv">راجع الكلمات التي أخطأت فيها ('+AR(wk.length)+')</button></div>':'')
     +'<div class="stg" style="margin-top:10px">'+stages.map((g,i)=>{ const bs=st.best[s+':'+i]; return '<button data-g="'+i+'"'+(bs!=null&&bs>=8?' class="d"':'')+'>المرحلة '+AR(i+1)+'<br><small>'+(bs!=null?AR(bs)+' من '+AR(g.length):'لم تبدأ')+'</small></button>'; }).join('')+'</div>';
   b.querySelector('#ghS').onchange=e=>openGharib(+e.target.value);
@@ -379,12 +393,12 @@ async function openGharib(s){ const d=dialog('fwGh','معاني الكلمات: 
     function one(){ if(qi>=Q.length) return end(); const w=Q[qi]; const others=shuffle(pool.filter(x=>x.m!==w.m)).slice(0,3).map(x=>x.m); const opts=shuffle([w.m].concat(others));
       const ay=c.ayat().find(x=>x.s===w.s&&x.a===w.a);
       b.innerHTML='<div class="small">السؤال '+AR(qi+1)+' من '+AR(Q.length)+'، وأصبت في '+AR(score)+'</div><div class="card"><div class="small">ما معنى</div><div class="q" style="font-size:26px">'+esc(w.t)+'</div>'
-        +(ay?'<div class="small" style="font-family:\'KFGQPC Local\',serif;font-size:17px;line-height:1.9">'+esc(clip(ay.u,160))+' <span>(سورة '+esc(sname(w.s))+'، '+AR(w.a)+')</span></div>':'')+'</div>'
+        +(ay?'<div class="small" style="font-family:\'Amiri Quran Local\',serif;font-size:18px;line-height:2">'+esc(clip(ay.u,160))+' <span>(سورة '+esc(sname(w.s))+'، '+AR(w.a)+')</span></div>':'')+'</div>'
         +opts.map((o,i)=>'<button class="opt" data-o="'+i+'">'+esc(clip(o,150))+'</button>').join('');
       b.onclick=e=>{ const t=e.target.closest('.opt'); if(!t||b.dataset.lock) return; b.dataset.lock=1; const ok=opts[+t.dataset.o]===w.m; const key=w.s+':'+w.a+':'+w.t; const st=gst();
         if(ok){ score++; t.classList.add('ok'); if(st.w[key]){ const bx=(st.w[key].box||0)+1; if(bx>=3) delete st.w[key]; else st.w[key]={m:w.m,box:bx,due:Date.now()+IV[bx]*DAY}; } }
         else { t.classList.add('no'); b.querySelectorAll('.opt').forEach(x=>{ if(opts[+x.dataset.o]===w.m) x.classList.add('ok'); }); st.w[key]={m:w.m,box:0,due:Date.now()+DAY}; }
-        gsave(st); const nx=document.createElement('div'); nx.className='row'; nx.innerHTML='<div class="small" style="flex:1 1 100%">'+esc(w.m)+'</div><button class="pri">'+(qi<Q.length-1?'التالي':'النتيجة')+'</button>'; b.appendChild(nx);
+        gsave(st); const nx=document.createElement('div'); nx.className='row'; nx.innerHTML='<button class="pri">'+(qi<Q.length-1?'التالي':'النتيجة')+'</button>'; b.appendChild(nx);
         nx.querySelector('button').onclick=()=>{ delete b.dataset.lock; qi++; one(); }; }; }
     function end(){ b.onclick=null; if(si!=null){ const st=gst(); const k=s+':'+si; st.best[k]=Math.max(st.best[k]||0,score); gsave(st); }
       b.innerHTML='<div class="card" style="text-align:center"><div class="big">'+AR(score)+' من '+AR(Q.length)+'</div><div>'+(score===Q.length?'أحسنت، أتقنت هذه المرحلة.':score>=8?'أحسنت، وما أخطأت فيه سيعود إليك في المراجعة.':'أعد قراءة المعاني ثم اختبر نفسك مرة أخرى.')+'</div></div>'
