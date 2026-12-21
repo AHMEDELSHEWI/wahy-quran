@@ -1,0 +1,44 @@
+/* مُصحِّح التلاوة — the page first (his asks on a call, Dec 21 2026: «حاسس إني طالع نازل طالع نازل»، «صفحة المصحف هي اللي في الأول فوق
+   وتقريبًا ثابتة»، «تكبر الصفحة… الخط صغير»، «لازم الهوامش تكون ظاهرة»).
+   One thin bar stays at the top: where you are (tap: the index), «المصحف والرواية» (one sheet with the views, the riwaya,
+   Sheikh Damra's or the Taysir mushaf, the index, the ten-qiraat mushafs and auto-scroll), and search. The old rows are moved,
+   not copied, so every button keeps its own handler. The page itself fills the width under the bar; pinch to enlarge it more. */
+(()=>{ const $=id=>document.getElementById(id); if(!$('views')||!$('pinfo')) return;
+  const B=document.body; B.classList.add('ui2');
+  const BOOK='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0z"/><path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg>';
+  // the bar
+  const bar=document.createElement('div'); bar.className='mbar'; bar.id='mbar';
+  const mb=document.createElement('button'); mb.className='mbm'; mb.id='mbM'; mb.setAttribute('aria-haspopup','dialog'); mb.setAttribute('aria-label','المصحف والرواية');
+  bar.append($('pinfo'),mb); if($('adwS2')) bar.append($('adwS2'));
+  B.prepend(bar);
+  // the sheet
+  const d=document.createElement('dialog'); d.className='idx'; d.id='musD'; d.setAttribute('aria-label','المصحف والرواية');
+  d.innerHTML='<div class="top" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px"><b style="font-size:20px;color:var(--green)">المصحف والرواية</b><button id="musClose">إغلاق</button></div>'
+    +'<div class="body"><div><h3>صفحة المصحف</h3><div id="musV"></div></div><div><h3>الرواية</h3><div id="musR"></div></div><div id="musS" hidden><h3>مصحف الرواية من</h3><div class="mrs"><button data-rs="damra">مصحف الشيخ ضمرة</button><button data-rs="taysir">مصحف التيسير</button></div></div><div class="mtiles" id="musT"></div></div>';
+  B.append(d);
+  $('musV').append($('views')); $('musR').append($('riwTop'));
+  const T=$('musT'); for(const id of ['where','qirBtn','asTop']){ const b=$(id); if(b) T.append(b); }
+  const as=$('asTop'); if(as&&!as.querySelector('span')){ const s=document.createElement('span'); s.textContent='التمرير التلقائي'; as.append(s); }
+  // the line of the current khatma goes under the page (himma.js puts it after .pirow, so .pirow goes there too)
+  const row=document.querySelector('.pirow'), sl=$('pslide');
+  if(row&&sl){ sl.insertAdjacentElement('afterend',row); const h=$('hmCurBar'); if(h) row.insertAdjacentElement('afterend',h); }
+  // the label of the bar's button: the riwaya and which mushaf, so the choice is seen without opening anything
+  const RS=()=>{ try{ return localStorage.getItem('mus.riwSrc')==='taysir'?'taysir':'damra'; }catch(e){ return 'damra'; } };
+  const hasTay=()=>{ try{ return !!(window.RiwPage&&RiwPage.cur()&&RiwPage.tay()); }catch(e){ return false; } };
+  function label(){ const v=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset||{};
+    const f=$('riwTop')&&$('riwTop').firstElementChild, rt=((f||$('riwTop')||{}).textContent||'').replace(/\s+/g,' ');
+    const r=rt.replace(/^.*?الرواية:\s*/,'').split(/\s+عن\s|\s*من طريق/)[0].trim();
+    const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(hasTay()&&RS()==='taysir'?'التيسير':'ضمرة'):'١٤٠٥';
+    mb.innerHTML=BOOK+'<span></span>'; mb.lastChild.textContent=(r?r+' · ':'')+vs; }
+  function sheet(){ const s=$('musS'), on=hasTay()&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'; s.hidden=!on;
+    s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rs===RS()))); }
+  mb.onclick=()=>{ sheet(); d.showModal(); };
+  $('musClose').onclick=()=>d.close();
+  d.addEventListener('click',e=>{ if(e.target===d){ d.close(); return; } const b=e.target.closest('button'); if(!b||b.id==='musClose') return;
+    // the page or the next sheet is what he wants to see after a choice
+    setTimeout(()=>{ if(d.open) d.close(); label(); },0); });
+  new MutationObserver(label).observe($('views'),{subtree:true,attributes:true,attributeFilter:['aria-pressed','hidden']});
+  new MutationObserver(label).observe($('riwTop'),{subtree:true,childList:true,characterData:true});
+  document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-rs]')) setTimeout(label,0); });
+  label();
+})();

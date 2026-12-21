@@ -256,6 +256,41 @@ dialog{animation:none!important}
 .wtop{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 14px;min-height:48px;border:0;border-radius:14px;background:#e9f2ec;color:#17603a;font-size:15px;font-weight:700;font-family:inherit;white-space:nowrap}.wtop svg{flex:0 0 auto}
 .legend[hidden],#tajLeg[hidden]{display:none!important}
 .page.turning{position:relative;overflow-x:clip}.page.turning .turng .imgwrap,.page.turning .turng .mp{animation:none}
+/* ui2 (his asks Dec 21 on a call: «طالع نازل طالع نازل»; the page first and still; bigger page and script; margins always whole):
+   one thin bar fixed at the top (where you are + «المصحف والرواية» + search), every choice of mushaf/riwaya/index in one sheet,
+   the page edge to edge under it; the scan is never cut beyond its own frame, the riwaya mushafs keep their whole margins */
+body.ui2>header,body.ui2 .vrow,body.ui2 .pirow{display:none!important}
+body.ui2{padding-top:calc(50px + env(safe-area-inset-top))}
+.mbar{position:fixed;top:0;left:0;right:0;z-index:18;display:flex;align-items:center;gap:6px;height:50px;padding:env(safe-area-inset-top) 8px 0;background:#fff;border-bottom:1px solid #e3ece6;box-sizing:content-box}
+.mbar .pinfo{flex:1 1 auto;min-width:0;width:auto;margin:0;padding:0 4px;justify-content:flex-start;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;font-size:15.5px;line-height:50px;height:50px;text-align:start}
+.mbar .pinfo span{flex:0 0 auto}
+.mbar .mbm{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:38px;min-height:38px;padding:0 12px;border-radius:19px;border:1px solid #bcd9c6;background:#f1f8f3;color:#17603a;font-weight:700;font-size:14.5px;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+.mbar .mbm svg{flex:0 0 auto}
+.mbar .hsrch{flex:0 0 auto;width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;border:1px solid #e0e9e3;background:#fff;color:#1f5f35;display:grid;place-items:center}
+@media(max-width:400px){.mbar .pinfo{font-size:14px;gap:2px 5px}.mbar .pinfo span:nth-of-type(3),.mbar .pinfo i:nth-of-type(2){display:none}.mbar .mbm{padding:0 9px;font-size:13.5px}}
+/* the page from edge to edge, no frame around the picture (the scan's own border and margins are the frame) */
+@media(max-width:900px){body.ui2 main{padding:0 2px;gap:8px}}
+body.ui2 .page.pg-img{padding:0;border:0;border-radius:0;box-shadow:none;background:#fff}
+body.ui2 .pic{max-width:none}
+body.ui2 .imgwrap,body.ui2 .mp{touch-action:pan-x pan-y pinch-zoom}
+body.ui2 .pslide{margin:6px 10px 2px}
+body.ui2 .hmCur{margin:6px 0 2px;padding:0 6px;box-sizing:border-box}
+body.ui2 .riwn .riwsw{display:none}
+/* the sheet: everything about which mushaf and which riwaya, in one place */
+#musD .body{display:flex;flex-direction:column;gap:14px;padding:12px 14px 18px}
+#musD h3{margin:0 0 6px;font-size:15px;color:#5a7363;font-weight:700}
+#musD .views.seg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:4px;background:#e9f2ec;border-radius:14px}
+#musD .views.seg:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}
+#musD .views.seg button{border:0;background:transparent;border-radius:10px;font-size:15px;font-weight:700;color:#3a5a45;min-height:44px;padding:4px 2px;white-space:normal;line-height:1.3}
+#musD .views.seg button[aria-pressed=true]{background:#fff;color:#17603a;box-shadow:0 1px 5px rgba(0,0,0,.14)}
+#musD .riwTop{width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.5;padding:8px 12px;min-height:52px;border-radius:12px;border:1px solid #bcd9c6;white-space:normal;font-size:15.5px}
+#musD .mrs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#musD .mrs button{min-height:44px;border-radius:12px;border:1px solid #cfe3d6;background:#fff;color:#3a5a45;font-weight:700;font-size:15px}
+#musD .mrs button[aria-pressed=true]{background:#e3f1e8;border-color:#2e9e4a;color:#17603a}
+#musD .mtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#musD .mtiles>button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:auto!important;height:auto!important;min-height:72px!important;padding:8px 4px!important;border-radius:14px!important;border:1px solid #d8e6dc!important;background:#fff;color:#1f5f35;font-size:14.5px;font-weight:700;line-height:1.3}
+#musD .mtiles>button span{font-size:14.5px}
+#musD .mtiles>button[aria-pressed=true]{background:#e3f1e8;border-color:#2e9e4a!important}
 </style>
 </head>
 <body>
@@ -1109,11 +1144,20 @@ function overlayHTML(v,W,H){
     h+='<i class="'+c+'" style="left:'+(o.x0/W*100).toFixed(2)+'%;top:'+(o.y0/H*100).toFixed(2)+'%;width:'+((o.x1-o.x0)/W*100).toFixed(2)+'%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; }
   return h; }
 function cropOf(S,pp,W){ const C=S&&S.crop; if(!C||!W) return null; let c=C[pp]||C[pp-2]||C[pp+2]; if(!c){ const o=C[pp-1]||C[pp+1]; if(o) c=[W-o[2],o[1],W-o[0],o[3]]; } // a page not read yet borrows its neighbour's frame (same side first); a facing page has its margin on the other side
-  if(!c) return null; const [x0,y0,x1,y1]=c, cw=x1-x0, ch=y1-y0; return {ar:cw+' / '+ch, ratio:cw/ch, css:'position:absolute;left:'+(-x0/cw*100).toFixed(3)+'%;top:'+(-y0/ch*100).toFixed(3)+'%;width:'+(W/cw*100).toFixed(3)+'%'}; }
+  if(!c) return null; const [x0,y0,x1,y1]=c, cw=x1-x0, ch=y1-y0; return {c, ar:cw+' / '+ch, ratio:cw/ch, css:'position:absolute;left:'+(-x0/cw*100).toFixed(3)+'%;top:'+(-y0/ch*100).toFixed(3)+'%;width:'+(W/cw*100).toFixed(3)+'%'}; }
 function crop0Of(pv,pp,W){ try{ const A=IMGSET[pv]&&IMGSET[pv].an&&IMGSET[pv].an(); if(!A||!A.crop0) return null; const N=A.nat, im=$('pimg'); W=W||(N&&N[0]); const H=(im&&im.naturalHeight)||(N&&W?N[1]*W/N[0]:0);
     const c=A.crop0(pp,W,H); return c?cropOf({crop:{[pp]:c}},pp,W):null; }catch(e){ return null; } }
 function applyCrop(pv,pp){ const S=SETDATA[pv], im=$('pimg'), pic=im&&im.closest('.pic'), cr=pic&&pic.querySelector('.crop'), W=(im&&im.naturalWidth)||(S&&S.nat&&S.nat[0])||(IMGSET[pv]&&IMGSET[pv].scan&&(()=>{ try{ const N=IMGSET[pv].an().nat; return N&&N[0]; }catch(e){ return 0; } })()), k=cr&&(cropOf(S,pp,W)||crop0Of(pv,pp,W)); if(!k) return;
-  pic.style.aspectRatio=k.ar; pic.style.overflow='hidden'; pic.dataset.ratio=k.ratio; cr.style.cssText=k.css; }
+  const k2=steadyCrop(pv,pp,k,W)||k; pic.style.aspectRatio=k2.ar; pic.style.overflow='hidden'; pic.dataset.ratio=k2.ratio; cr.style.cssText=k2.css; }
+// one size of frame for every page of a print (his words Dec 21 «الصفحة بتكبر وتصغر» when turning): each page's own frame differs a little
+// (a hizb ornament in the margin, a first estimate then the read frame), which drew the script larger or smaller from page to page;
+// now every page is shown in the same frame size, centred on its own frame, so only the margins differ and the script keeps one size
+const CREF={}; function steadyCrop(pv,pp,k,W){ if(!k||!k.c||!W) return null; const [x0,y0,x1,y1]=k.c, fw=(x1-x0)/W, fh=(y1-y0)/W; if(!(fw>0&&fh>0)) return null;
+  let r=CREF[pv]; if(!r){ try{ r=JSON.parse(localStorage.getItem('mus.cref.'+pv)); }catch(e){} if(!Array.isArray(r)||!(r[0]>0)) r=null; CREF[pv]=r=r||[fw,fh]; }
+  if((fw>r[0]||fh>r[1])&&fw<r[0]*1.12&&fh<r[1]*1.12){ r[0]=Math.max(r[0],fw); r[1]=Math.max(r[1],fh); try{ localStorage.setItem('mus.cref.'+pv,JSON.stringify(r)); }catch(e){} }
+  if(fw>r[0]*1.12||fh>r[1]*1.12||fw<r[0]*0.8||fh<r[1]*0.8) return null;   // a frame far from the others was misread: the page keeps its own
+  const cw=r[0]*W, ch=r[1]*W, cx=(x0+x1)/2, cy=(y0+y1)/2, nx=cx-cw/2, ny=cy-ch/2;
+  return {ar:cw+' / '+ch, ratio:cw/ch, css:'position:absolute;left:'+(-nx/cw*100).toFixed(3)+'%;top:'+(-ny/ch*100).toFixed(3)+'%;width:'+(W/cw*100).toFixed(3)+'%'}; }
 // the word boxes of a scanned page, read from the picture once; also run when the text is hidden later on a page whose boxes were not read
 function scanBoxes(ni,pv,pp){ const S=SETDATA[pv]; if(ni&&ni.dataset&&ni.dataset.pre) return false; if(!IMGSET[pv]||!IMGSET[pv].scan||!LAY||!S||S.boxes[pp]||!ni||!ni.naturalWidth) return false;
   try{ const r=IMGSET[pv].an().analyze(ni,LAY.pages[pp-1],idx,pp); return applyR(pv,pp,r); }catch(e){ console.warn(e); } return false; }
@@ -1468,7 +1512,7 @@ if(document.fonts) document.fonts.ready.then(()=>fit());
 let HZ=null; fetch('data/meta.json?v=1').then(r=>r.json()).then(j=>{ HZ=j.hizb; if(D) markWhere(); }).catch(()=>{});
 function hizbOf(p){ if(!HZ||!D) return 0; const g=D.pages[p]; let h=0; while(h<HZ.length&&HZ[h]<=g) h++; return h; }
 function fitPage(){ // the whole page between the info line and the bottom bar, with nothing to scroll
-  const bar=document.querySelector('.bbar'), bh=bar?bar.getBoundingClientRect().height:0, ph=$('pinfo')?$('pinfo').getBoundingClientRect().height:0, avail=innerHeight-bh-ph-26-(($('pslide')&&$('pslide').offsetHeight)||0);
+  const bar=document.querySelector('.bbar'), bh=bar?bar.getBoundingClientRect().height:0, ph=$('mbar')?$('mbar').getBoundingClientRect().height:($('pinfo')?$('pinfo').getBoundingClientRect().height:0), avail=innerHeight-bh-ph-($('mbar')?14:26)-(($('pslide')&&$('pslide').offsetHeight)||0);
   if(avail<200) return; const im=$('pimg'); let asOn=false; try{ asOn=AS.on; }catch(e){}
   if(asOn){ const pic=im&&im.closest('.pic'); if(pic) pic.style.maxWidth='760px'; const mp=$('mp'); if(mp&&!mp.classList.contains('imgwrap')){ mp.style.maxWidth=''; mp.style.margin=''; } return; }
   if(im&&(im.naturalWidth||(im.closest('.pic')&&+im.closest('.pic').dataset.ratio))){ const pic=im.closest('.pic'); if(pic){ const rt=+pic.dataset.ratio||im.naturalWidth/im.naturalHeight; pic.style.maxWidth=Math.max(240,Math.min(760,avail*rt))+'px'; } return; }
@@ -1477,7 +1521,7 @@ function fitPage(){ // the whole page between the info line and the bottom bar, 
 let aligned=false;
 function alignOnce(){ if(aligned) return; aligned=true; try{ if(AS.on) return; }catch(e){} requestAnimationFrame(()=>{ const pi=$('pinfo'), pg=$('page'), bar=document.querySelector('.bbar'); if(!pi||!pg) return;
   const bottom=pg.getBoundingClientRect().bottom, lim=innerHeight-(bar?bar.getBoundingClientRect().height:0);
-  if(bottom>lim+2) scrollTo({top:Math.max(0,pi.getBoundingClientRect().top+scrollY-4)}); }); }
+  if(bottom>lim+2) scrollTo({top:$('mbar')?0:Math.max(0,pi.getBoundingClientRect().top+scrollY-4)}); }); }
 window.addEventListener('resize',()=>{ clearTimeout(fitPage.t); fitPage.t=setTimeout(fitPage,150); });
 // in the Madinah print the odd pages lie on the right of the open mushaf and the even pages on the left (al-Fatiha right, the start of al-Baqarah left)
 const SIDE=p=>p%2?'يمنى':'يسرى';
@@ -1918,16 +1962,17 @@ $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2'
 (()=>{ let x0=null,y0=0,t0=0; const P=$('page');
   let drag=false, lx=0, lt=0, vx=0;
   const back=()=>{ const mp=$('mp'); if(!mp) return; mp.style.transition='transform 220ms cubic-bezier(.2,.75,.25,1)'; mp.style.transform=''; setTimeout(()=>{ if(!TURN.g) mp.style.transition=''; },240); };
-  P.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button!==0) return; if(TURN.g||TURN.w) turnEnd(); x0=e.clientX; y0=e.clientY; t0=lt=Date.now(); lx=x0; vx=0; drag=false; });
+  let NP=0; const ZM=()=>!!(window.visualViewport&&visualViewport.scale>1.05);   // two fingers, or the page pinched larger: the fingers move the page, they do not turn it
+  P.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button!==0) return; if(e.pointerType==='touch'){ NP++; if(NP>1||ZM()){ x0=null; if(drag){ drag=false; back(); } return; } } if(TURN.g||TURN.w) turnEnd(); x0=e.clientX; y0=e.clientY; t0=lt=Date.now(); lx=x0; vx=0; drag=false; });
   P.addEventListener('pointermove',e=>{ if(x0==null) return; const dx=e.clientX-x0, dy=e.clientY-y0; let asOn=false; try{ asOn=AS.on; }catch(_){} if(asOn) return;
     if(!drag){ if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.3) drag=true; else return; }
     const now=Date.now(); if(now>lt){ vx=(e.clientX-lx)/(now-lt); lx=e.clientX; lt=now; }
     const end=(dx>0&&page>=604)||(dx<0&&page<=1&&RIWF>=FRONTMAX()); const mp=$('mp'); if(mp){ mp.style.transition='none'; mp.style.transform='translateX('+(end?dx/4:dx)+'px)'; } });
-  P.addEventListener('pointerup',e=>{ if(x0==null) return; const dx=e.clientX-x0, dy=e.clientY-y0; x0=null; const W=P.getBoundingClientRect().width;
+  P.addEventListener('pointerup',e=>{ if(e.pointerType==='touch') NP=Math.max(0,NP-1); if(x0==null) return; const dx=e.clientX-x0, dy=e.clientY-y0; x0=null; const W=P.getBoundingClientRect().width;
     if(drag){ drag=false; P.dataset.swiped='1'; setTimeout(()=>delete P.dataset.swiped,50); const n=page+(dx>0?1:-1);
       if((n>=1||RIWF<FRONTMAX())&&n<=604&&(Math.abs(dx)>W*0.22||(Math.abs(dx)>40&&Math.abs(vx)>0.45&&Math.sign(vx)===Math.sign(dx)))) go(n,null,dx); else back(); return; }
     if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-t0<900){ P.dataset.swiped='1'; setTimeout(()=>delete P.dataset.swiped,50); go(page+(dx>0?1:-1)); } });
-  P.addEventListener('pointercancel',()=>{ x0=null; if(drag){ drag=false; back(); } });
+  P.addEventListener('pointercancel',e=>{ if(e.pointerType==='touch') NP=Math.max(0,NP-1); x0=null; if(drag){ drag=false; back(); } });
   document.addEventListener('keydown',e=>{ if(e.target.closest&&e.target.closest('input,select,textarea,dialog')) return; if(e.key==='ArrowLeft') go(page+1); else if(e.key==='ArrowRight') go(page-1); });
 })();
 // index: surahs, juz, page number
@@ -2362,5 +2407,6 @@ async function autoModel0(){
 }
 }
 </script>
+<script src="ui2.js?v=1"></script>
 </body>
 </html>
