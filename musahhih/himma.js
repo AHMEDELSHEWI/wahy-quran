@@ -369,7 +369,7 @@ const Himma=(()=>{
   document.addEventListener('click',ev=>{ const y=ev.target.closest&&ev.target.closest('[data-hmcur]'); if(!y) return; const k=y.dataset.hmcur, g=curG();
     if(k==='end') setCur(''); else if(k==='back'&&g) startGoal(g); else if(k==='open') open('w');
     else if((k==='next'||k==='fin')&&g&&g.ser){ const n=serDone(g); if(n) serStart(n); else { setCur(''); open('w'); } } });
-  document.addEventListener('click',ev=>{ const x=ev.target.closest&&ev.target.closest('[data-hm],[data-hms],[data-hmgo],[data-hmdel],[data-hmsug],#hmD .tabs button'); if(!x||!x.closest('#hmD')) return;
+  document.addEventListener('click',ev=>{ const x=ev.target.closest&&ev.target.closest('[data-hm],[data-hms],[data-hmgo],[data-hmtd],[data-hmerr],[data-hmdel],[data-hmsug],#hmD .tabs button'); if(!x||!x.closest('#hmD')) return;
     if(x.matches('#hmD .tabs button')){ tab=x.dataset.t; render(); return; }
     if(x.dataset.hmgo!=null) return startGoal(G[+x.dataset.hmgo]);
     if(x.dataset.hmtd!=null) return goWird(x.dataset.hmtd);
