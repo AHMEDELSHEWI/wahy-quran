@@ -76,6 +76,9 @@ function wordAt(A,wi,word){ if(!A) return -1; const t=sk2(word);
   if(t){ let best=-1, bd=1e9; A.forEach((wd,i)=>{ if(wd&&sk2(wd.form)===t&&Math.abs(i-wi)<bd){ bd=Math.abs(i-wi); best=i; } }); if(best>=0) return best; }
   return wi<A.length?wi:-1; }
 const spaced=r=>r.split('').join(' ');
+// العدد والمعدود بالفصحى: [مفرد، مثنى، جمع]
+const N={mara:['مرة واحدة','مرتين','مرات','مرة'],sura:['سورة واحدة','سورتين','سور','سورة'],sigha:['صيغة واحدة','صيغتين','صيغ','صيغة']};
+const cnt=(n,k)=>{ const w=N[k]; return n===1?w[0]:n===2?w[1]:(n%100>=3&&n%100<=10?AR(n)+' '+w[2]:AR(n)+' '+w[3]); };
 
 // بطاقة في نافذة الكلمة
 async function mount(el,a,wi,word){ if(!el) return; el.innerHTML='<div class="small">جارٍ تحميل التحليل الصرفي…</div>';
@@ -85,7 +88,7 @@ async function mount(el,a,wi,word){ if(!el) return; el.innerHTML='<div class="sm
   el.innerHTML='<div class="mrph" style="border:1px solid #cfe3d6;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fbfdfb">'
     +'<div style="font-weight:700;color:var(--green);margin-bottom:4px">التحليل الصرفي</div>'
     +'<div style="line-height:1.9">'+parts.map(esc).join('<br>')+'</div>'
-    +(wd.root?'<div style="margin-top:6px">الجذر: <b>'+esc(spaced(wd.root))+'</b>، ورد '+AR(rc)+' مرة'+(wd.lem?'، والكلمة «'+esc(wd.lem)+'» '+AR(lc)+' مرة':'')+'</div>'
+    +(wd.root?'<div style="margin-top:6px">الجذر: <b>'+esc(spaced(wd.root))+'</b>، ورد '+cnt(rc,'mara')+(wd.lem?'، والكلمة «'+esc(wd.lem)+'» '+cnt(lc,'mara'):'')+'</div>'
       +'<button type="button" class="mrRoot" style="font:inherit;font-size:15px;margin-top:8px;padding:7px 12px;border-radius:18px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35">كل مشتقات الجذر في القرآن</button>':'')
     +'<div class="small" style="margin-top:6px">المصدر: المدونة القرآنية العربية، corpus.quran.com</div></div>';
   const b=el.querySelector('.mrRoot'); if(b) b.onclick=()=>{ try{ document.getElementById('wd').close(); }catch(e){} open(wd.root); }; }
@@ -118,9 +121,9 @@ async function open(q){ const d=dialog(), b=d.querySelector('.bd'); try{ if(!d.o
     const surs=new Set(L.map(o=>o.s)).size;
     let h=(rs.length>1?'<div class="chips" style="margin-bottom:8px">'+rs.slice(0,6).map(x=>'<button type="button" data-r="'+esc(db.roots.get(x).disp)+'" aria-pressed="'+(x===r)+'">'+esc(spaced(db.roots.get(x).disp))+'</button>').join('')+'</div>':'')
       +'<div class="card" style="border:1px solid var(--line);border-radius:14px;padding:10px 12px"><div style="font-size:22px;font-weight:700;color:var(--green)">الجذر '+esc(spaced(RD))+'</div>'
-      +'<div>ورد '+AR(L.length)+' مرة في '+AR(surs)+' سورة، في '+AR(byLem.size)+' صيغة.</div></div>';
+      +'<div>ورد '+cnt(L.length,'mara')+' في '+cnt(surs,'sura')+'، في '+cnt(byLem.size,'sigha')+'.</div></div>';
     [...byLem.entries()].sort((x,y)=>y[1].length-x[1].length).forEach(([lem,os])=>{
-      h+='<details class="res" style="cursor:default"><summary style="cursor:pointer"><span class="q" style="font-family:\'Amiri Quran Local\',serif;font-size:22px">'+esc(lem)+'</span> <span class="small">('+AR(os.length)+' مرة)</span></summary>'
+      h+='<details class="res" style="cursor:default"><summary style="cursor:pointer"><span class="q" style="font-family:\'Amiri Quran Local\',serif;font-size:22px">'+esc(lem)+'</span> <span class="small">('+cnt(os.length,'mara')+')</span></summary>'
         +os.slice(0,150).map(o=>'<div class="res" data-s="'+o.s+'" data-a="'+o.a+'"><div class="q" style="font-family:\'Amiri Quran Local\',serif">'+ayahHTML(o)+'</div><div class="p">سورة '+esc(c.D().names[o.s-1])+'، الآية '+AR(o.a)+'</div></div>').join('')
         +(os.length>150?'<div class="small">وغيرها '+AR(os.length-150)+' موضعًا.</div>':'')+'</details>'; });
     R.innerHTML=h; }
