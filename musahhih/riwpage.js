@@ -1,0 +1,61 @@
+// مصحف الرواية: when one riwaya is chosen, the page of the mushaf printed in that riwaya (the mushafs of Sheikh Tawfiq Damra,
+// on the pages of the Madinah mushaf), at the same page number. The page comes first as the archive's picture, then, when the
+// user has the original PDF on this device (picked once in the book window, or saved by the Android app), it is drawn again from
+// the PDF itself at its own sharpness. Taps on it reach the words and ayat of the page, as on the 1405 page.
+(function(){
+// the mushaf of each rawi: its own when Damra has one, else the one with the rawi's readings in its margin
+const IT={
+  warsh:['bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334','رواية ورش عن نافع من طريق الأزرق',0],
+  qalun:['bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333','رواية قالون عن نافع',0],
+  bazzi:['20191016_20191016_1330','رواية البزي عن ابن كثير',0],
+  qunbul:['20191016_20191016_1330','رواية البزي، وبالهامش ما خالفه فيه قنبل',1],
+  duri_abi_amr:['zzzzzzzzzzzzzzzzzzzzz16_20191016_1331','رواية الدوري عن أبي عمرو',0],
+  susi:['zzzzzzzzzzzzzzzzzzzzz16_20191016_1331','رواية الدوري، وبالهامش ما خالفه فيه السوسي',1],
+  hisham:['20191016_20191bbbbbbbbbbbbbbbbbbbbbb','رواية هشام عن ابن عامر',0],
+  ibn_dhakwan:['20191016_20191bbbbbbbbbbbbbbbbbbbbbb','رواية هشام، وبالهامش ما خالفه فيه ابن ذكوان',1],
+  shuba:['201910xxxxxxxxxxxxxxxxxxxxxx016_1332','رواية حفص، وبالهامش رواية شعبة',1],
+  khalaf_an_hamza:['mashaf-khalf-an-hamzat-min-alshshatibia-hd','رواية خلف عن حمزة',0],
+  khallad:['mashaf-khalf-an-hamzat-min-alshshatibia-hd','رواية خلف، وبالهامش ما خالفه فيه خلاد',1],
+  abu_al_harith:['20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz','رواية أبي الحارث (الليث) عن الكسائي',0],
+  duri_kisai:['20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz','رواية أبي الحارث، وبالهامش ما خالفه فيه الدوري',1],
+  ibn_wardan:['20vvvvvvvvvvvvvvvvvvvvvvvvv_1333','رواية حفص، وبالهامش قراءة أبي جعفر',1],
+  ibn_jammaz:['20vvvvvvvvvvvvvvvvvvvvvvvvv_1333','رواية حفص، وبالهامش قراءة أبي جعفر',1],
+  rawh:['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','رواية روح عن يعقوب',0],
+  ruways:['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','رواية روح، وبالهامش ما خالفه فيه رويس',1],
+  khalaf_al_ashir:['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','رواية حفص، وبالهامش قراءة خلف العاشر',1]};
+let M=null, LD=null; const ready=(async()=>{ try{ M=(await (await fetch('data/mushafs.json?v=1')).json()).items; }catch(e){ M={}; } try{ LD=await (await fetch('data/library.json?v=5')).json(); }catch(e){ LD={}; } })();
+const riw=()=>{ try{ return localStorage.getItem('mus.riw')||'hafs'; }catch(e){ return 'hafs'; } };
+function cur(){ const r=IT[riw()]; if(!r||!M||!M[r[0]]) return null; return {id:r[0],title:r[1],margin:!!r[2],m:M[r[0]]}; }
+function leaf(c,p){ let o=c.m.off; if(c.m.seg) for(const [a,b] of c.m.seg){ if(p>=a) o=b; } return o==null?null:p+o; }
+const W=()=>Math.max(1000,Math.min(2000,Math.ceil(Math.min(innerWidth,760)*Math.min(devicePixelRatio||1,3)/200)*200));
+function src(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); if(n==null) return ''; return 'https://archive.org/download/'+c.id+'/page/n'+n+'_w'+W()+'.jpg'; }
+// the original PDF on this device: his own copy (IndexedDB) or the Android app's saved file
+const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/'; let PJS=null, DOC=null, DOCID='';
+async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs'); try{ const code=await (await fetch(PJ+'pdf.worker.min.mjs')).text(); m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}); }catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; } return PJS=m; }
+function savedKey(id){ const L=window.MusahhihLib; if(!L||!LD) return ''; const all=LD[id]||[]; const f=all.length===1?all[0]:null; if(!f) return ''; const k='f'+f[1]; try{ const s=JSON.parse(L.status(JSON.stringify([k]))); return s[k]&&s[k].s==='done'?k:''; }catch(e){ return ''; } }
+async function hasPdf(){ const c=cur(); if(!c) return ''; if(window.OwnLib&&await window.OwnLib.get('u:'+c.id)) return 'own'; return savedKey(c.id)?'apk':''; }
+async function doc(c){ if(DOC&&DOCID===c.id) return DOC; if(DOC){ try{ DOC.destroy(); }catch(e){} DOC=null; }
+  const pj=await pdfjs(), own=window.OwnLib?await window.OwnLib.get('u:'+c.id):null, k=own?'':savedKey(c.id); if(!own&&!k) return null;
+  DOC=own?await window.OwnLib.doc(pj,own):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; DOCID=c.id; return DOC; }
+// the page drawn from the PDF: as wide as the screen can show sharply (up to 2400 px, 16 million pixels at most); a picture URL
+async function pdfPage(p){ const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null) return null; const d=await doc(c); if(!d||n+1>d.numPages) return null;
+  const pg=await d.getPage(n+1), v0=pg.getViewport({scale:1}), want=Math.min(2400,Math.max(1200,Math.min(innerWidth,760)*Math.min(devicePixelRatio||1,3)*1.5));
+  const sc=Math.min(want/v0.width,Math.sqrt(16e6/(v0.width*v0.height))), vp=pg.getViewport({scale:sc}), cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height);
+  await pg.render({canvasContext:cv.getContext('2d',{alpha:false}),viewport:vp}).promise;
+  return await new Promise(r=>cv.toBlob(b=>{ cv.width=cv.height=0; r(b?URL.createObjectURL(b):null); },'image/jpeg',0.95)); }
+// where the fifteen lines are: the rows of ink in the middle of the page (the margin notes stand at the sides), then the widest run
+// of inked columns inside them. Each line's words share its width by their letters, from the right.
+function frame(img){ try{ const w=240, h=Math.round(img.naturalHeight*w/img.naturalWidth), cv=document.createElement('canvas'); cv.width=w; cv.height=h; const x=cv.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,w,h);
+    const d=x.getImageData(0,0,w,h).data, ink=new Uint8Array(w*h); for(let i=0,j=0;i<d.length;i+=4,j++){ const l=(d[i]+d[i+1]+d[i+2])/3, s=Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]); if(l<120&&s<80) ink[j]=1; }
+    const rows=new Float32Array(h); for(let y=0;y<h;y++){ let n=0; for(let xx=Math.floor(w*0.35);xx<w*0.65;xx++) n+=ink[y*w+xx]; rows[y]=n/(w*0.3); }
+    let y0=-1,y1=-1; for(let y=Math.floor(h*0.03);y<h*0.97;y++) if(rows[y]>0.04&&rows[y]<0.6){ if(y0<0) y0=y; y1=y; }
+    if(y0<0||y1-y0<h*0.5) return null; const cols=new Float32Array(w); for(let xx=0;xx<w;xx++){ let n=0; for(let y=y0;y<=y1;y++) n+=ink[y*w+xx]; cols[xx]=n/(y1-y0+1); }
+    let best=[0,0], a=-1; for(let xx=0;xx<=w;xx++){ const on=xx<w&&cols[xx]>0.02; if(on&&a<0) a=xx; if(!on&&a>=0){ if(xx-a>best[1]-best[0]) best=[a,xx]; a=-1; } }
+    if(best[1]-best[0]<w*0.5) return null; const k=img.naturalWidth/w; return [best[0]*k,y0*k,best[1]*k,(y1+1)*k]; }catch(e){ return null; } }
+function boxes(img,p,L,idx){ if(!L) return null; const W0=img.naturalWidth, H0=img.naturalHeight; const f=frame(img)||[W0*0.09,H0*0.1,W0*0.91,H0*0.9]; const [x0,y0,x1,y1]=f, lh=(y1-y0)/15, out=[];
+  L.forEach((ln,i)=>{ const top=y0+i*lh, bot=top+lh; if(typeof ln[0]==='string'){ out.push([top,bot]); return; }
+    const items=[]; ln.forEach((sg,j)=>{ const [su,an,fr,to]=sg, a=idx[su+':'+an]; if(!a) return; const ws=a.u.split(' '); for(let q=fr;q<to;q++) items.push(Math.max(2,ws[q].replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').length)); if(to===ws.length) items.push(2.2); });
+    const tot=items.reduce((s,v)=>s+v,0)||1, bx=[]; let r=x1; for(const v of items){ const wd=(x1-x0)*v/tot; bx.push(r-wd,r); r-=wd; } out.push([top,bot,bx]); });
+  return out; }
+window.RiwPage={ready,cur,src,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
+})();
