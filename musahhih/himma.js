@@ -85,7 +85,9 @@ const Himma=(()=>{
     if(!el){ const row=document.querySelector('.pirow'); if(!row) return; el=document.createElement('div'); el.id='hmCurBar'; el.className='hmCur'; row.insertAdjacentElement('afterend',el); }
     const r=pgRange(g), same=!g.riw||!RW()||RW().cur()===g.riw;
     if(g.ser&&r&&g.pos===r[1]){ const n=serNext(g.sk), e=n&&entry(n); el.innerHTML='<button class="hmCurT" data-hmcur="open"><b>بلغتَ آخر '+E(serName(g).split(':')[0])+'</b><span>'+(e?'والتالية برواية '+E(e.lab):'وهي آخر ختمات القراءات')+'</span></button>'+(e?'<button class="main" data-hmcur="next">ابدأ الختمة رقم '+ARn(serNo(n))+'</button>':'<button class="main" data-hmcur="fin">أتممتُها</button>'); el.hidden=false; return; }
-    el.innerHTML='<button class="hmCurT" data-hmcur="open"><b>'+E(g.ser?serName(g):g.name)+'</b>'+(g.riw?' <span>'+E(qLine(g))+'</span>':'')+'<span>'+(same?(g.pos&&r?'صفحة '+ARn(g.pos)+' من '+ARn(r[1]):'لم تبدأ بعد'):'متوقفة: الرواية المختارة الآن غير روايتها')+'</span>'+todayLine(g)+'</button>'
+    // his words (Dec 21) «انت بتزود في الكلام ليه»: the riwaya is already in the row above, so the card holds the name and one short line only (the rest is in «وِردي»)
+    const tl=same?todayLine(g):'';
+    el.innerHTML='<button class="hmCurT" data-hmcur="open"><b>'+E(g.ser?serName(g):g.name)+'</b>'+(tl||'<span>'+(same?(g.pos&&r?'صفحة '+ARn(g.pos):'لم تبدأ بعد'):'متوقفة: روايتها غير المختارة الآن')+'</span>')+'</button>'
       +(same?'':'<button data-hmcur="back">تابعها</button>')+'<button data-hmcur="end" aria-label="الخروج من الختمة">خروج</button>';
     el.hidden=false; }
   const VERB={hfz:'أحفظ',qr:'أقرأ',rj:'أراجع'}, EVERY={once:'مرة واحدة',day:'كل يوم',fri:'كل جمعة',night:'كل ليلة',week:'كل أسبوع'};
@@ -155,7 +157,7 @@ const Himma=(()=>{
   function doneLine(T){ return 'أنجزتَ '+ARn(T.pct)+'٪ من وِرد اليوم ('+ARn(T.done)+' من '+pgOf(T.t)+')'+(T.acc>=0?'، وصحة التلاوة '+ARn(T.acc)+'٪ ('+errN(T.err)+')':''); }
   function leftLine(g,T){ return T.done>=T.t?'أتممتَ وِرد اليوم بحمد الله.':'بقي من وِردك اليوم '+pgN(T.t-T.done)+': '+fromTo(T.nx,T.hi)+(qShort(g)?' '+qShort(g):'')+'.'; }
   function todayLine(g){ const T=todayOf(g); if(!T) return '';
-    return '<span class="hmTd"><i class="hmTdB"><i style="width:'+T.pct+'%"></i></i>اليوم '+ARn(T.pct)+'٪ ('+ARn(T.done)+' من '+pgOf(T.t)+')'+(T.acc>=0?'، صحة التلاوة '+ARn(T.acc)+'٪':'')+(T.sil?'، ودون تسميع '+pgN(T.sil):'')+'</span>'; }
+    return '<span class="hmTd"><i class="hmTdB"><i style="width:'+T.pct+'%"></i></i>اليوم '+ARn(T.pct)+'٪'+(T.acc>=0?'، الصحة '+ARn(T.acc)+'٪':'')+'</span>'; }
   function todayCard(){ const L=G.filter(g=>dueToday(g)).map(g=>[g,todayOf(g)]).filter(x=>x[1]); if(!L.length) return ''; let h='<h3>وِرد اليوم</h3>';
     L.forEach(([g,T])=>{ h+='<div class="hmGoal"><button class="hmGo hmTdGo" data-hmtd="'+g.id+'"><b>'+E(wName(g))+'</b><span class="hmQ">'+E(leftLine(g,T))+'</span><span class="hmBar"><i style="width:'+T.pct+'%"></i></span><span class="small">'+E(doneLine(T))+'</span>'
       +(T.sil?'<span class="small hmSil">قراءة دون تسميع: '+pgN(T.sil)+'، ولا تُحسب من الوِرد حتى تُسمِّعها.</span>':'')+'</button>'
