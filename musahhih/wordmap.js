@@ -177,7 +177,8 @@ function hit(r,W,H,x,y){ if(!r) return null; for(const n of notesPx(r,W,H)) if(x
 // (jp2.zip, as the 1405 print is shown) and its image server can. The scan's file name comes from the item's file list, kept here.
 const JP={};
 async function jp2(item,doc){ const ck='mus.jp2.'+item+(doc?'/'+doc:''); try{ const v=localStorage.getItem(ck); if(v) return v; }catch(e){}
-  if(!JP[item]) JP[item]=fetch('https://archive.org/metadata/'+encodeURIComponent(item)+'/files').then(r=>r.json()).catch(()=>null);
+  const md=()=>fetch('https://archive.org/metadata/'+encodeURIComponent(item)+'/files').then(r=>r.ok?r.json():null).catch(()=>null);   // the archive is sometimes busy: asked again twice
+  if(!JP[item]) JP[item]=md().then(j=>j||new Promise(z=>setTimeout(z,1500)).then(md)).then(j=>j||new Promise(z=>setTimeout(z,3000)).then(md));
   const j=await JP[item]; const fs=((j&&(j.result||j.files))||[]).map(f=>f.name).filter(n=>/_jp2\.zip$/.test(n)); if(!fs.length){ delete JP[item]; return ''; }
   const want=doc?doc.replace(/\.pdf$/i,''):''; const f=(want&&fs.find(n=>n.replace(/_jp2\.zip$/,'')===want))||(fs.length===1||!want?fs[0]:''); const b=f?f.replace(/_jp2\.zip$/,''):'';
   if(b) try{ localStorage.setItem(ck,b); }catch(e){} return b; }
