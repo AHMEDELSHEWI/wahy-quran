@@ -304,6 +304,7 @@ body.ui2 .toolsD .tgrid .allDl{grid-column:auto;background:#f4faf6;color:#1f5f35
 #musD .mtiles>button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:auto!important;height:auto!important;min-height:72px!important;padding:8px 4px!important;border-radius:14px!important;border:1px solid #d8e6dc!important;background:#fff;color:#1f5f35;font-size:14.5px;font-weight:700;line-height:1.3}
 #musD .mtiles>button span{font-size:14.5px}
 #musD .mtiles>button[aria-pressed=true]{background:#e3f1e8;border-color:#2e9e4a!important}
+.asbpg{background:#fff;border:1px solid #e6e1d3;border-radius:8px;margin:10px 0;padding:6px;overflow:hidden}.asbhr{border-top:1px solid #8a8a8a;width:40%;margin:6px 0 6px auto}.asbcap{font-size:12px;color:#6b6b6b;text-align:center;margin-top:4px}.asbsrc{color:#555;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -391,7 +392,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="riwaya.js?v=17"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=15"></script><script src="riwpage.js?v=9"></script>
 <script src="mushafs.js?v=17"></script>
-<script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=3"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
+<script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=3"></script><script src="asbab.js?v=1"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
 <script src="wordrules.js?v=3"></script><script src="tafsir.js?v=5"></script><script src="ada.js?v=5"></script><script src="durus.js?v=10"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
@@ -929,7 +930,8 @@ function openWord(k,wi){
   if(window.Tafsir) SEC.taf=Tafsir.html()+'<div class="small" style="margin-top:10px">وفي «الموسوعة الموجزة» بطاقة الآية كاملة: <a class="go" style="display:inline-block;text-decoration:none" href="mawsua.html?s='+a.s+'&a='+a.a+'">افتح الموسوعة</a></div>';
   // the panel: word navigation, the ayah's own actions, this word's mistake if any, then one tab per kind
   if(window.Tadabbur) SEC.tad='<div id="wtad" class="small">جارٍ تحميل الوقفات…</div>';
-  const TABS=[['mean','معنى الكلمة وأحكامها'],['qir','القراءات والشاطبية'],['mut','المتشابهات'+(mutN?' ('+AR(mutN)+')':'')],['taf','التفسير'],['tad','التدبر'],['dur','الأداء والدروس']].filter(([id])=>SEC[id]);
+  if(window.AsbabCut) SEC.asb='<div id="wasb" class="small">جارٍ تحميل صفحة الكتاب…</div>';
+  const TABS=[['mean','معنى الكلمة وأحكامها'],['qir','القراءات والشاطبية'],['mut','المتشابهات'+(mutN?' ('+AR(mutN)+')':'')],['taf','التفسير'],['tad','التدبر'],['asb','أسباب النزول'],['dur','الأداء والدروس']].filter(([id])=>SEC[id]);
   if(!TABS.some(t=>t[0]===WTAB)) WTAB=TABS.length?TABS[0][0]:'mean';
   $('wdBody').innerHTML=wnavHTML(a,wi)+(window.Adawat?Adawat.bar(a):'')+h
     +wheelHTML(TABS)
@@ -939,7 +941,7 @@ function openWord(k,wi){
 let WTAB='mean';
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#wdBody .wtabs [data-wt]'); if(!b) return; if(WHEEL.moved){ WHEEL.moved=0; return; } wheelTo(b.dataset.wt); });
 // the panel's sections on a wheel (his ask Dec 21: «دويرة بتلف زي ترس»): turn it with a finger or tap a section; the one at the top opens below at once
-const WICON={mean:'📘',qir:'📜',mut:'🔀',taf:'📚',tad:'💡',dur:'🎧'}, WSHORT={mean:'المعنى والأحكام',qir:'القراءات والشاطبية',mut:'المتشابهات',taf:'التفسير',tad:'التدبر',dur:'الأداء والدروس'};
+const WICON={mean:'📘',qir:'📜',mut:'🔀',taf:'📚',tad:'💡',asb:'📖',dur:'🎧'}, WSHORT={mean:'المعنى والأحكام',qir:'القراءات والشاطبية',mut:'المتشابهات',taf:'التفسير',tad:'التدبر',asb:'أسباب النزول',dur:'الأداء والدروس'};
 // the ayah's reflections: no scanned book is tied to them yet, so the typed notes of the Quranic Encyclopedia, marked as such
 function tadFill(el,a){ Tadabbur.forAyah(a.s,a.a).then(L=>{ if(!el.isConnected) return; if(!L.length){ el.textContent='لا توجد وقفات لهذه الآية في المصدر.'; return; }
   el.className=''; el.innerHTML='<div class="small">نص مكتوب من «الموسوعة القرآنية» (Quranpedia)، ولم تُربط به بعدُ صفحات كتاب مصوَّر.</div>'+L.slice(0,4).map(x=>'<div class="tfbox">'+esc(x.t)+'<div class="small">— '+esc([x.au,x.bk&&x.bk!==x.au?'«'+x.bk+'»':''].filter(Boolean).join('، ')||'لم يُذكر قائلها')+'</div></div>').join('')+(L.length>4?'<button class="go" type="button" onclick="Tadabbur.open(idx[\''+a.s+':'+a.a+'\'])">كل الوقفات ('+AR(L.length)+')</button>':''); }).catch(()=>{ if(el.isConnected) el.textContent='تعذّر تحميل الوقفات الآن.'; }); }
@@ -951,7 +953,8 @@ function wheelAnim(W,to){ cancelAnimationFrame(WHEEL.raf); const from=WHEEL.rot,
 function wheelTo(id,now){ const B=$('wdBody'), W=B&&B.querySelector('.wwheel'); if(!W) return; const bs=[...W.querySelectorAll('[data-wt]')], n=bs.length, i=Math.max(0,bs.findIndex(x=>x.dataset.wt===id)), step=360/n;
   let want=-i*step; want+=Math.round((WHEEL.rot-want)/360)*360; if(now){ cancelAnimationFrame(WHEEL.raf); WHEEL.rot=want; wheelPlace(W,want); } else wheelAnim(W,want);
   WTAB=bs[i].dataset.wt; bs.forEach(x=>x.setAttribute('aria-selected',String(x===bs[i]))); B.querySelectorAll('.wpane').forEach(p=>p.hidden=p.dataset.wp!==WTAB);
-  const td=$('wtad'); if(WTAB==='tad'&&td&&!td.dataset.on&&WD){ td.dataset.on='1'; tadFill(td,idx[WD[0]]); }   // the reflections file is large: read only when asked for
+  const td=$('wtad'); if(WTAB==='tad'&&td&&!td.dataset.on&&WD){ td.dataset.on='1'; tadFill(td,idx[WD[0]]); }
+  const ab=$('wasb'); if(WTAB==='asb'&&ab&&!ab.dataset.on&&WD){ ab.dataset.on='1'; const q=idx[WD[0]]; AsbabCut.fill(ab,q.s,q.a); }   // the reflections file is large: read only when asked for
   W.querySelector('.wcen').innerHTML='<span class="wci">'+(WICON[WTAB]||'')+'</span>'+esc(bs[i].getAttribute('aria-label')); }
 document.addEventListener('pointerdown',e=>{ const W=e.target.closest&&e.target.closest('#wdBody .wwheel'); if(!W) return; const r=W.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, ang=ev=>Math.atan2(ev.clientY-cy,ev.clientX-cx)*180/Math.PI;
   const a0=ang(e), r0=WHEEL.rot, x0=e.clientX, y0=e.clientY; WHEEL.moved=0; cancelAnimationFrame(WHEEL.raf);

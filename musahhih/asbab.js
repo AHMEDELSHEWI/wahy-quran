@@ -1,0 +1,45 @@
+/* Asbab al-Nuzul shown as the edited printed book's own page, cut to the ayah (his rule «الطبعة المصورة المحققة»):
+   al-Wahidi, «أسباب النزول», edited by Isam al-Humaidan, with the editor's takhrij and grading in the footnotes.
+   data/asbab-idx.json holds each heading «قوله تعالى: …» found in the scan: [surah, ayah, last ayah, leaf, top of its line].
+   The page's layout (text column, body, footnotes) is read from the scan's own OCR when the cut is shown. */
+(function(){
+  let IDX=null, SV=null;
+  const load=()=>IDX||(IDX=fetch('data/asbab-idx.json').then(r=>r.json()));
+  const meta=()=>SV||(SV=fetch('https://archive.org/metadata/asbab_nozol').then(r=>r.json()).then(m=>({dir:m.dir,br:[m.server,m.d1,m.d2].filter(Boolean).map(s=>s.split('.')[0])})).catch(()=>({dir:'/19/items/asbab_nozol',br:['ia800803']})));
+  const GEO=new Map();
+  async function geo(leaf){ if(GEO.has(leaf)) return GEO.get(leaf); const p=(async()=>{ const M=await meta(); let d=null;
+      const key='https://asbab.local/'+leaf; let C=null; try{ C=await caches.open('mus-asbab-v1'); const h=await C.match(key); if(h) d=await h.json(); }catch(e){}
+      if(!d) for(const b of M.br){ try{ const t=await fetch('https://'+b+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='+M.dir+'/asnz_djvu.xml&page='+leaf).then(r=>r.text()); d=JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); try{ if(C) await C.put(key,new Response(JSON.stringify(d))); }catch(e){} break; }catch(e){} }
+      const L=[]; (d||[]).forEach(p=>p.slice(1).forEach(b=>{ if(b[2]>1e9||b[3]<0) return; L.push({x0:b[0],x1:b[2],t:b[3],b:b[1],h:b[1]-b[3],w:b[2]-b[0]}); }));
+      if(!L.length) return null; L.sort((a,b)=>a.t-b.t);
+      const hs=L.filter(l=>l.w>1500).map(l=>l.h).sort((a,b)=>a-b), bh=hs.length?hs[hs.length>>1]:150, maxB=Math.max(...L.map(l=>l.b));
+      const pn=l=>l.w<450&&l.t>maxB*0.9;
+      let ft=null; for(let i=0;i<L.length;i++){ if(L[i].t<maxB*0.3) continue; const rest=L.slice(i).filter(l=>!pn(l)); if(rest.length&&rest.every(l=>l.h<bh*0.84)){ ft=L[i]; break; } }
+      const head=L[0].w<1400&&L[0].t<maxB*0.12?L[0]:null, body=L.filter(l=>l!==head&&(!ft||l.t<ft.t)&&!pn(l)), foot=ft?L.filter(l=>l.t>=ft.t&&!pn(l)):[];
+      const all=body.concat(foot); if(!all.length) return null;
+      return {x0:Math.min(...all.map(l=>l.x0)),x1:Math.max(...all.map(l=>l.x1)),bt:body.length?Math.min(...body.map(l=>l.t)):0,bb:body.length?Math.max(...body.map(l=>l.b)):0,
+        ft:foot.length?Math.min(...foot.map(l=>l.t)):0,fb:foot.length?Math.max(...foot.map(l=>l.b)):0,bh}; })().catch(()=>null);
+    GEO.set(leaf,p); return p; }
+  const img=leaf=>new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej;
+    im.src='https://iiif.archive.org/iiif/asbab_nozol$'+leaf+'/full/pct:50/0/default.jpg'; });
+  function piece(im,g,y0,y1){ const S=0.5, pad=40, x0=Math.max(0,g.x0-pad), x1=g.x1+pad; const c=document.createElement('canvas');
+    c.width=Math.round((x1-x0)*S); c.height=Math.max(1,Math.round((y1-y0)*S)); const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
+    ctx.drawImage(im,x0*S,y0*S,(x1-x0)*S,(y1-y0)*S,0,0,c.width,c.height); c.style.cssText='display:block;width:100%;height:auto;background:#fff'; return c; }
+  // the cut of one heading: from its line to the next heading's line, page by page, each page with the editor's notes under it
+  async function cut(el,E,i){ const e=E[i], n=E[i+1]||[0,0,0,e[3]+3,0], out=document.createElement('div'); out.className='asbcut';
+    const far=n[3]>e[3]+4, endLf=far?e[3]+3:n[3], pages=[]; for(let lf=e[3];lf<=endLf;lf++) pages.push(lf);
+    const R=await Promise.all(pages.map(async lf=>[lf,await geo(lf),await img(lf).catch(()=>null)]));
+    for(const [lf,g,im] of R){ if(!g||!im) continue; const first=lf===e[3], last=!far&&lf===n[3];
+      const y0=first?Math.max(g.bt,e[4]-g.bh*0.45):g.bt, y1=last?(n[4]-g.bh*0.4):g.bb+g.bh*0.3;
+      if(y1-y0<g.bh*0.8) continue;
+      const box=document.createElement('div'); box.className='asbpg'; box.appendChild(piece(im,g,y0,y1));
+      if(g.ft&&g.fb>g.ft){ const hr=document.createElement('div'); hr.className='asbhr'; box.appendChild(hr); box.appendChild(piece(im,g,g.ft-g.bh*0.25,g.fb+g.bh*0.3)); }
+      const cap=document.createElement('div'); cap.className='asbcap'; cap.textContent='صفحة '+(lf+1).toLocaleString('ar-EG')+' من الكتاب'; box.appendChild(cap); out.appendChild(box); }
+    if(!out.children.length) out.textContent='تعذَّر تحميل صفحة الكتاب الآن.'; el.appendChild(out); }
+  async function fill(el,s,a){ el.innerHTML='<div class="small">جارٍ تحميل صفحة الكتاب…</div>'; let J; try{ J=await load(); }catch(e){ el.textContent='تعذَّر تحميل فهرس الكتاب.'; return; }
+    const E=J.E, hit=[]; E.forEach((e,i)=>{ if(e[0]===s&&e[1]<=a&&a<=e[2]) hit.push(i); });
+    if(!hit.length){ el.innerHTML='<div class="small">لم أجد لهذه الآية موضعًا في فهرس «أسباب النزول» للواحدي.</div><div class="small" style="margin-top:6px">المصدر: '+J.src+'، الطبعة المصوَّرة.</div>'; return; }
+    el.innerHTML='<div class="small asbsrc">من «أسباب النزول» للواحدي، تحقيق عصام الحميدان، صفحة الكتاب المصوَّرة نفسها مع تخريج المحقق في الحاشية.</div>';
+    for(const i of hit){ if(!el.isConnected) return; await cut(el,E,i); } }
+  window.AsbabCut={load,fill,has:async(s,a)=>{ const J=await load(); return J.E.some(e=>e[0]===s&&e[1]<=a&&a<=e[2]); }};
+})();
