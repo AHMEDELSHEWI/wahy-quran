@@ -72,6 +72,14 @@ addEventListener('pagehide',snap); document.addEventListener('visibilitychange',
 // pinched larger: sideways fingers move the enlarged page; back at normal size they turn the page again
 if(window.visualViewport){ const zm=()=>B.classList.toggle('zoomed',visualViewport.scale>1.05); visualViewport.addEventListener('resize',zm); zm(); }
 const mo=$('moreBtn'); if(mo) mo.addEventListener('click',groupTools,true);
+// the settings (his rule Dec 21: every list whole, no scrolling): opening «الإعدادات» shows the settings alone, each part one line
+// that opens in place, one at a time; closing «المزيد» brings the tiles back next time
+const SD=$('setD'), TD=$('toolsD');
+if(SD&&TD){ SD.addEventListener('toggle',()=>{ TD.classList.toggle('setOn',SD.open);
+    if(SD.open){ const mb=$('modelBox'); if(mb&&mb.style.borderColor) open1(mb); TD.scrollTop=0; } });
+  TD.addEventListener('close',()=>{ SD.open=false; });
+  function open1(p){ SD.querySelectorAll(':scope>.panel.sop').forEach(x=>{ if(x!==p) x.classList.remove('sop'); }); if(p) p.classList.toggle('sop'); }
+  SD.addEventListener('click',e=>{ const h=e.target.closest&&e.target.closest('#setD>.panel>h2'); if(h) open1(h.parentElement); }); }
 // a list opens where its button is (his words Dec 21 «بطلع فوق اختار الرواية… وتظهر لي تحت ليه؟»): anything opened from the top bar,
 // or from the sheet that drops from it, drops down right under the bar; the bottom bar's lists still rise from the bottom
 let topT=0; document.addEventListener('pointerdown',e=>{ topT=(e.target.closest&&e.target.closest('.mbar,dialog.tdrop'))?Date.now():0; },true);
