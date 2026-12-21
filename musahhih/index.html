@@ -1100,7 +1100,9 @@ function applyCrop(pv,pp){ const S=SETDATA[pv], im=$('pimg'), pic=im&&im.closest
   pic.style.aspectRatio=k.ar; pic.style.overflow='hidden'; pic.dataset.ratio=k.ratio; cr.style.cssText=k.css; }
 // the word boxes of a scanned page, read from the picture once; also run when the text is hidden later on a page whose boxes were not read
 function scanBoxes(ni,pv,pp){ const S=SETDATA[pv]; if(ni&&ni.dataset&&ni.dataset.pre) return false; if(!IMGSET[pv]||!IMGSET[pv].scan||!LAY||!S||S.boxes[pp]||!ni||!ni.naturalWidth) return false;
-  try{ const r=IMGSET[pv].an().analyze(ni,LAY.pages[pp-1],idx,pp); if(r){ S.boxes[pp]=r.rows; (S.ros||(S.ros={}))[pp]=r.ros||[]; S.paper[pp]=r.paper; S.frame[pp]=r.frame; (S.shape||(S.shape={}))[pp]=r.shape||null; S.nat=[ni.naturalWidth,ni.naturalHeight]; const o=r.outer, W=r.W, H=r.H; S.crop[pp]=[Math.max(0,o[0]-W*0.012),Math.max(0,o[1]-H*0.058),Math.min(W,o[2]+W*0.012),Math.min(H,o[3]+H*0.045)]; if(r.needTpl) tplBoot(pv,pp); return true; } }catch(e){ console.warn(e); } return false; }
+  try{ const r=IMGSET[pv].an().analyze(ni,LAY.pages[pp-1],idx,pp); return applyR(pv,pp,r); }catch(e){ console.warn(e); } return false; }
+function applyR(pv,pp,r){ const S=SETDATA[pv]; if(!S||!r) return false; if(S.boxes[pp]) return true;
+  { if(r){ S.boxes[pp]=r.rows; (S.ros||(S.ros={}))[pp]=r.ros||[]; S.paper[pp]=r.paper; S.frame[pp]=r.frame; (S.shape||(S.shape={}))[pp]=r.shape||null; S.nat=[r.W,r.H]; const o=r.outer, W=r.W, H=r.H; S.crop[pp]=[Math.max(0,o[0]-W*0.012),Math.max(0,o[1]-H*0.058),Math.min(W,o[2]+W*0.012),Math.min(H,o[3]+H*0.045)]; if(r.needTpl) tplBoot(pv,pp); return true; } } return false; }
 // this device has no picture yet of the ayah-number ornament (made from a page whose numbers agree): read pages with many numbers
 // quietly until one gives it, then read the shown page again, so its numbers are found by the ornament itself
 let TPLB=null; function tplBoot(pv,pp){ if(TPLB) return; const AN=IMGSET[pv].an(); TPLB=(async()=>{ for(const q of [3,50,106,151,250,300]){ if(!LAY) break;
@@ -1186,9 +1188,24 @@ function sharpenImg(im){ im.dataset.sh='1'; try{ const W=im.naturalWidth,H=im.na
 const PREP=(()=>{ const M=new Map(), C='mus-prep-v1'; let WK=null, WN=0; const WAIT=new Map();
   const key=(pv,q,src)=>pv+':'+q+':'+(Own.isOwn(src)?'o':'a');
   const SV=(()=>{ const e=document.querySelector('script[src*="scan1405.js"]'); return e?(e.getAttribute('src').split('v=')[1]||'0'):'0'; })(), ckey=(pv,q)=>new URL('__prep/'+pv+'/'+SV+'/'+q,location.href).href;
+  // the worker downloads the page, reads its lines and words with the same reader as the page (scan1405.js), sharpens it and turns
+  // it white: nothing of this runs where the finger and the screen are
   function worker(){ if(WK!==null) return WK; WK=false; try{ if(typeof OffscreenCanvas==='undefined'||typeof createImageBitmap==='undefined') return WK;
-      const code=whitePaper.toString()+'\n'+sharpenData.toString()+'\nself.onmessage=async e=>{ const m=e.data; try{ const W=m.bmp.width,H=m.bmp.height,c=new OffscreenCanvas(W,H),x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(m.bmp,0,0); m.bmp.close&&m.bmp.close(); const D=x.getImageData(0,0,W,H); if(m.sharp) sharpenData(D.data,W,H); whitePaper(D.data,m.paper); x.putImageData(D,0,0); const b=await c.convertToBlob({type:"image/jpeg",quality:0.95}); self.postMessage({id:m.id,b,W,H}); }catch(err){ self.postMessage({id:m.id,err:String(err)}); } };';
-      WK=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'}))); WK.onmessage=e=>{ const f=WAIT.get(e.data.id); if(f){ WAIT.delete(e.data.id); f(e.data); } }; }catch(e){ WK=false; } return WK; }
+      const se=document.querySelector('script[src*="scan1405.js"]'), surl=se?new URL(se.getAttribute('src'),location.href).href:'';
+      const code='self.window=self; const LS={}; self.localStorage={getItem:k=>k in LS?LS[k]:null,setItem:(k,v)=>{ LS[k]=String(v); self.postMessage({ls:[k,String(v)]}); },removeItem:k=>{ delete LS[k]; }}; self.document={createElement:()=>new OffscreenCanvas(1,1)}; const OCV=[]; OffscreenCanvas.prototype.toDataURL=function(){ OCV.push(this); return "ocv:"+(OCV.length-1); };\n'
+        +'async function fixPics(o){ if(Array.isArray(o)){ for(let i=0;i<o.length;i++){ if(typeof o[i]==="string"&&o[i].startsWith("ocv:")){ const cv=OCV[+o[i].slice(4)]; o[i]=cv?new FileReaderSync().readAsDataURL(await cv.convertToBlob({type:"image/png"})):null; } else if(o[i]&&typeof o[i]==="object") await fixPics(o[i]); } } else if(o&&typeof o==="object") for(const k in o){ const v=o[k]; if(typeof v==="string"&&v.startsWith("ocv:")){ const cv=OCV[+v.slice(4)]; o[k]=cv?new FileReaderSync().readAsDataURL(await cv.convertToBlob({type:"image/png"})):null; } else if(v&&typeof v==="object") await fixPics(v); } }\n'
+        +'let READ=false; try{ importScripts('+JSON.stringify(surl)+'); READ=true; }catch(e){}\n'+whitePaper.toString()+'\n'+sharpenData.toString()
+        +'\nself.onmessage=async e=>{ const m=e.data; if(m.seed){ Object.assign(LS,m.seed); return; } try{ let bmp=m.bmp; if(!bmp){ const res=await fetch(m.src,{mode:"cors",credentials:"omit"}); if(!res.ok) throw new Error("http "+res.status); bmp=await createImageBitmap(await res.blob()); }'
+        +' const W=bmp.width,H=bmp.height; let r=null; if(READ&&m.lines){ try{ bmp.naturalWidth=W; bmp.naturalHeight=H; const A=m.pv==="imggreen"?self.ScanGreen:self.Scan1405; OCV.length=0; r=A.analyze(bmp,m.lines,m.idx,m.q)||null; if(r) await fixPics(r); OCV.length=0; }catch(err){ r=null; } }'
+        +' const c=new OffscreenCanvas(W,H),x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(bmp,0,0); bmp.close&&bmp.close(); const D=x.getImageData(0,0,W,H); if(m.sharp) sharpenData(D.data,W,H); whitePaper(D.data,(r&&r.paper)||m.paper); x.putImageData(D,0,0); const b=await c.convertToBlob({type:"image/jpeg",quality:0.95}); try{ self.postMessage({id:m.id,b,W,H,r,read:READ}); }catch(x){ self.postMessage({id:m.id,b,W,H,r:JSON.parse(JSON.stringify(r,(k,v)=>ArrayBuffer.isView(v)?Array.from(v):v)),read:READ}); } }catch(err){ self.postMessage({id:m.id,err:String(err)}); } };';
+      WK=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})));
+      WK.onmessage=e=>{ const d=e.data; if(d.ls){ try{ localStorage.setItem(d.ls[0],d.ls[1]); }catch(x){} return; } const f=WAIT.get(d.id); if(f){ WAIT.delete(d.id); f(d); } };
+      const seed={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith('mus.tpl')) seed[k]=localStorage.getItem(k); } }catch(x){} WK.postMessage({seed}); }catch(e){ WK=false; } return WK; }
+  // the whole page in the worker: its picture, its lines and words, and the finished white page
+  async function inWorker(pv,q,src,own){ const w=worker(); if(!w) return null; const lines=LAY&&LAY.pages[q-1], sub={};
+    if(lines) for(const ln of lines) if(Array.isArray(ln[0])) for(const g of ln){ const a=idx[g[0]+':'+g[1]]; if(a) sub[g[0]+':'+g[1]]={s:a.s,a:a.a,u:a.u}; }
+    const id=++WN; const r=await new Promise(res=>{ WAIT.set(id,res); w.postMessage({id,src,pv,q,lines:lines||null,idx:sub,sharp:pv==='img1405'&&!own}); });
+    return r&&r.b?r:null; }
   async function whiten(im,paper,sharp){ const w=worker();
     if(w){ const bmp=await createImageBitmap(im), id=++WN; const r=await new Promise(res=>{ WAIT.set(id,res); w.postMessage({id,bmp,paper,sharp},[bmp]); }); if(r.b) return r.b; }
     const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0); const D=x.getImageData(0,0,W,H);
@@ -1199,11 +1216,12 @@ const PREP=(()=>{ const M=new Map(), C='mus-prep-v1'; let WK=null, WN=0; const W
   async function make(pv,q,src,keep){ const own=Own.isOwn(src), S=await loadSet(pv); let t=0; while(!LAY&&t++<50) await new Promise(r=>setTimeout(r,200));
     let cache=null; if(!own&&'caches' in window) try{ cache=await caches.open(C); }catch(e){}
     if(cache){ try{ const [b,m]=await Promise.all([cache.match(ckey(pv,q)+'.jpg'),cache.match(ckey(pv,q)+'.json')]); if(b&&m){ const j=await m.json(); if(!S.boxes[q]) FIELDS.forEach(f=>{ if(j[f]!=null) (S[f]||(S[f]={}))[q]=j[f]; }); if(j.nat) S.nat=j.nat; return out(await b.blob(),j.W,j.H,keep); } }catch(e){} }
-    const im=new Image(); im.crossOrigin='anonymous'; im.decoding='async'; im.src=src; await im.decode();
-    await idle(); let ok=!!S.boxes[q]; if(!ok&&LAY) ok=scanBoxes(im,pv,q);
-    await idle(); const b=await whiten(im,S.paper&&S.paper[q],pv==='img1405'&&!own);
-    if(cache&&ok&&S.boxes[q]){ const j={W:im.naturalWidth,H:im.naturalHeight,nat:S.nat}; FIELDS.forEach(f=>{ if(S[f]&&S[f][q]!=null) j[f]=S[f][q]; }); try{ await cache.put(ckey(pv,q)+'.jpg',new Response(b,{headers:{'content-type':'image/jpeg'}})); await cache.put(ckey(pv,q)+'.json',new Response(JSON.stringify(j),{headers:{'content-type':'application/json'}})); }catch(e){} }
-    return out(b,im.naturalWidth,im.naturalHeight,keep); }
+    let b=null, W=0, H=0, ok=!!S.boxes[q]; const wr=await inWorker(pv,q,src,own).catch(()=>null);
+    if(wr){ b=wr.b; W=wr.W; H=wr.H; if(!ok&&wr.r){ ok=applyR(pv,q,wr.r); S.nat=[W,H]; } }
+    if(!b){ const im=new Image(); im.crossOrigin='anonymous'; im.decoding='async'; im.src=src; await im.decode(); W=im.naturalWidth; H=im.naturalHeight;
+      await idle(); if(!ok&&LAY) ok=scanBoxes(im,pv,q); await idle(); b=await whiten(im,S.paper&&S.paper[q],pv==='img1405'&&!own); }
+    if(cache&&ok&&S.boxes[q]&&!(wr&&wr.r&&wr.r.needTpl)){ const j={W,H,nat:S.nat}; FIELDS.forEach(f=>{ if(S[f]&&S[f][q]!=null) j[f]=S[f][q]; }); try{ await cache.put(ckey(pv,q)+'.jpg',new Response(b,{headers:{'content-type':'image/jpeg'}})); await cache.put(ckey(pv,q)+'.json',new Response(JSON.stringify(j,(k,v)=>ArrayBuffer.isView(v)?Array.from(v):v),{headers:{'content-type':'application/json'}})); }catch(e){} }
+    return out(b,W,H,keep); }
   async function out(b,W,H,keep){ if(!keep) return {W,H}; const url=URL.createObjectURL(b), d=new Image(); d.src=url; try{ await d.decode(); }catch(e){} return {url,W,H,d}; }
   function get(pv,q,src){ const k=key(pv,q,src); let e=M.get(k); if(!e){ e={pv,q}; e.p=make(pv,q,src,true).then(r=>{ e.r=r; return r; }); e.p.catch(()=>M.delete(k)); M.set(k,e); } return e.p; }
   function ready(pv,q,src){ const e=M.get(key(pv,q,src)); return e&&e.r&&e.r.url?e.r:null; }
