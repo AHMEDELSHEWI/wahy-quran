@@ -412,7 +412,8 @@ const BTN=[
   ['fwBtnMutun','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 13h8M8 17h5"/></svg> متون التجويد والقراءات',()=>openMutun()],
   ['fwBtnPlan','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg> خطة الحفظ والمراجعة',()=>openPlan()],
   ['fwBtnAudio','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l10-5"/><circle cx="8" cy="14" r="2"/><path d="M14 13h4M14 16h4"/></svg> الإذاعات ومكتبة القرّاء',()=>openAudio()],
-  ['fwBtnGh','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="18" r=".5" fill="currentColor"/><circle cx="12" cy="12" r="10"/></svg> معاني الكلمات: تعلّم واختبر',()=>openGharib()]];
+  ['fwBtnGh','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="18" r=".5" fill="currentColor"/><circle cx="12" cy="12" r="10"/></svg> معاني الكلمات: تعلّم واختبر',()=>openGharib()],
+  ['fwBtnMorph','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v7M12 10l-6 5M12 10l6 5M6 15v4M18 15v4M12 10v9"/></svg> البحث بالجذر والتحليل الصرفي',()=>{ if(window.Morph) Morph.open(); }]];
 function addButtons(){ const g=document.querySelector('#toolsD .tgrid'); if(!g) return false;
   BTN.forEach(([id,html,fn])=>{ if(document.getElementById(id)) return; const b=document.createElement('button'); b.id=id; b.type='button'; b.innerHTML=html; b.onclick=()=>{ if(window.MushafCtx&&MushafCtx.ayat) fn(); }; g.appendChild(b); });
   return true; }
@@ -432,10 +433,10 @@ function hideLevels(){ const btn=document.getElementById('hideBtn'), top=documen
   draw(); sync(); top.appendChild(bar); new MutationObserver(sync).observe(btn,{attributes:true,attributeFilter:['aria-pressed']}); return true; }
 if(!hideLevels()){ document.addEventListener('DOMContentLoaded',hideLevels); setTimeout(hideLevels,1500); }
 
-// رابط مباشر للتجربة: ?fw=mutun:shatibiyya:107 أو ?fw=plan أو ?fw=audio أو ?fw=gharib:78
+// رابط مباشر للتجربة: ?fw=mutun:shatibiyya:107 أو ?fw=plan أو ?fw=audio أو ?fw=gharib:78 أو ?fw=morph:علم
 (function(){ const m=/[?&]fw=([^&]+)/.exec(location.search); if(!m) return; const [w,x,y]=decodeURIComponent(m[1]).split(':');
   const t=setInterval(()=>{ if(!window.MushafCtx||!MushafCtx.ayat||!MushafCtx.ayat()||!MushafCtx.ayat().length) return; clearInterval(t);
-    if(w==='mutun') openMutun(x,+y||0); else if(w==='plan') openPlan(); else if(w==='audio') openAudio(x); else if(w==='gharib') openGharib(+x||0); },300); })();
+    if(w==='mutun') openMutun(x,+y||0); else if(w==='plan') openPlan(); else if(w==='audio') openAudio(x); else if(w==='gharib') openGharib(+x||0); else if(w==='morph'&&window.Morph) Morph.open(x||''); },300); })();
 
 window.Fawaid={openMutun,openPlan,openAudio,openGharib,play};
 })();

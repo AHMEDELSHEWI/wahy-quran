@@ -334,7 +334,7 @@ dialog{animation:none!important}
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=12"></script><script src="riwpage.js?v=7"></script>
 <script src="mushafs.js?v=13"></script>
 <script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=3"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
-<script src="wordrules.js?v=3"></script><script src="tafsir.js?v=5"></script><script src="ada.js?v=5"></script><script src="durus.js?v=10"></script><script src="himma.js?v=18"></script><script src="fawaid.js?v=4"></script>
+<script src="wordrules.js?v=3"></script><script src="tafsir.js?v=5"></script><script src="ada.js?v=5"></script><script src="durus.js?v=10"></script><script src="himma.js?v=18"></script><script src="morph.js?v=1"></script><script src="fawaid.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -846,6 +846,7 @@ function openWord(k,wi){
   const QH=qirHTML(a,wi); if(window.Ada){ const q0=QH.split('<details')[0]; SEC.dur+=Ada.html(a,wi,/في هذه الكلمة/.test(q0)?q0.replace(/<[^>]+>/g,' '):''); }
   if(window.Durus&&Durus.ready()) SEC.dur+=Durus.wordHTML(a,pageOf(a),wi>=0?words[wi]:''); let R=Mutashabih.find(ai,wi,6); if(!R.length&&wi>=0) R=Mutashabih.find(ai,-1,6);   // none at this word: the ayah's own
   if(wi>=0&&window.Gharib) SEC.mean+='<div id="wgh"></div>';
+  if(wi>=0&&window.Morph) SEC.mean+='<div id="wmorph"></div>';
   if(window.Dawabit&&Dawabit.ready()){ const dw=Dawabit.ayahHTML(a.s,a.a); if(dw) SEC.mut+=dw; }
   const ERRH=h; h=''; if(R.length){ mutN=R.length;   // his ask (Dec 21): each pair as a card, earlier place on top, only what differs in red, three then «المزيد»
     h+='<div class="small mleg">الأخضر مشترك بين الموضعين، والأحمر ما يفرق بينهما.</div>';
@@ -871,7 +872,7 @@ function openWord(k,wi){
   if(!TABS.some(t=>t[0]===WTAB)) WTAB=TABS.length?TABS[0][0]:'mean';
   $('wdBody').innerHTML=wnavHTML(a,wi)+(window.Adawat?Adawat.bar(a):'')+h
     +'<div class="wtabs" role="tablist">'+TABS.map(([id,l])=>'<button type="button" role="tab" data-wt="'+id+'" aria-selected="'+(id===WTAB)+'">'+l+'</button>').join('')+'</div>'
-    +TABS.map(([id])=>'<section class="wpane" data-wp="'+id+'"'+(id===WTAB?'':' hidden')+'>'+SEC[id]+'</section>').join(''); if(window.Tafsir) Tafsir.mount(a.s,a.a); if(wi>=0&&$('wgh')) gharibFill($('wgh'),a,mutWords(a)[wi],true); try{ $('wd').showModal(); }catch(e){ $('wd').setAttribute('open',''); }
+    +TABS.map(([id])=>'<section class="wpane" data-wp="'+id+'"'+(id===WTAB?'':' hidden')+'>'+SEC[id]+'</section>').join(''); if(window.Tafsir) Tafsir.mount(a.s,a.a); if(wi>=0&&$('wgh')) gharibFill($('wgh'),a,mutWords(a)[wi],true); if(wi>=0&&$('wmorph')) Morph.mount($('wmorph'),a,wi,mutWords(a)[wi]); try{ $('wd').showModal(); }catch(e){ $('wd').setAttribute('open',''); }
   // no autoplay: nothing plays by itself (his rule on ads)
 }
 let WTAB='mean';
