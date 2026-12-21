@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=8;
+const VER=9;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -150,7 +150,24 @@ function core(D,spec){
 // as half: the ring reader failed, not the words), and cuts between words that fall on real gaps
 const rwOf=s=>s.ringsWant&&s.ringsFound?Math.min(1,s.ringsOk/Math.max(1,s.linesWithRings||s.ringsWant)):0.5;
 function score(r){ const s=r.stat; return (s.framed?0.4:0)+0.35*rwOf(s)+0.25*(s.cuts?s.clean/s.cuts:0); }
-function analyze(D,spec){ const T={}; const tries=[null,[0.47,0,1,0.62],[0,0,0.53,0.62],[0.47,0,1,0.5],[0,0,0.53,0.5]]; /* a page inside a book: al-Kamil (upper 62%), the Kuwaiti mushaf with the readings' tables under it (upper half) */ let best=null;
+
+/* a printed page set inside a larger picture (a book's page with commentary around it): the largest rectangle whose four sides
+   are long unbroken lines of ink or colour (the mushaf's frame); text lines are broken by the gaps between words, so they never qualify */
+function findBox(D){ const {data,W,H}=D, m=new Uint8Array(W*H);
+  for(let i=0,j=0;j<W*H;i+=4,j++){ const r=data[i],g=data[i+1],b=data[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r+g+b)/3; if(l<150||(mx-mn>=50&&l<235)) m[j]=1; }
+  const gap=Math.max(2,Math.round(W*0.004)), hs=[], vs=[];
+  for(let y=0;y<H;y++){ let a=-1,last=-9,best=[0,0,0]; for(let x=0;x<W;x++){ if(m[y*W+x]){ if(a<0||x-last>gap) a=x; last=x; if(x-a>best[0]) best=[x-a,a,x]; } } if(best[0]>W*0.22) hs.push([y,best[1],best[2]]); }
+  for(let x=0;x<W;x++){ let a=-1,last=-9,best=[0,0,0]; for(let y=0;y<H;y++){ if(m[y*W+x]){ if(a<0||y-last>gap) a=y; last=y; if(y-a>best[0]) best=[y-a,a,y]; } } if(best[0]>H*0.18) vs.push([x,best[1],best[2]]); }
+  const grp=(L)=>{ const G=[]; for(const l of L){ const g=G[G.length-1]; if(g&&l[0]-g.e<=3){ g.e=l[0]; g.a=Math.min(g.a,l[1]); g.b=Math.max(g.b,l[2]); } else G.push({s:l[0],e:l[0],a:l[1],b:l[2]}); } return G; };
+  const HG=grp(hs), VG=grp(vs); if(HG.length<2||VG.length<2) return null; const tx=W*0.04, ty=H*0.04; let best=null;
+  for(let i=0;i<HG.length;i++) for(let j=i+1;j<HG.length;j++){ const t=HG[i], b=HG[j], h=b.e-t.s; if(h<H*0.25) continue;
+    for(let k=0;k<VG.length;k++) for(let q=k+1;q<VG.length;q++){ const l=VG[k], r=VG[q], w=r.e-l.s; if(w<W*0.25) continue; const asp=h/w; if(asp<1.05||asp>2.1) continue;
+      if(Math.abs(t.a-l.s)>tx||Math.abs(t.b-r.e)>tx||Math.abs(b.a-l.s)>tx||Math.abs(b.b-r.e)>tx) continue;
+      if(Math.abs(l.a-t.s)>ty||Math.abs(l.b-b.e)>ty||Math.abs(r.a-t.s)>ty||Math.abs(r.b-b.e)>ty) continue;
+      const A=w*h; if(!best||A>best.A) best={A,x0:l.s,x1:r.e,y0:t.s,y1:b.e}; } }
+  if(!best||best.A>W*H*0.85) return null; const mx=W*0.012, my=H*0.008;
+  return [Math.max(0,(best.x0-mx)/W),Math.max(0,(best.y0-my)/H),Math.min(1,(best.x1+mx)/W),Math.min(1,(best.y1+my)/H)].map(v=>+v.toFixed(4)); }
+function analyze(D,spec){ const T={}; const tries=[null,[0.47,0,1,0.62],[0,0,0.53,0.62],[0.47,0,1,0.5],[0,0,0.53,0.5]]; /* a page inside a book: al-Kamil (upper 62%), the Kuwaiti mushaf with the readings' tables under it (upper half) */ let best=null; const fb=findBox(D); if(fb) tries.splice(1,0,fb);
   for(const c of tries){ let r; if(!c) r=core(D,spec); else { const X0=Math.round(c[0]*D.W), Y0=Math.round(c[1]*D.H), X1=Math.round(c[2]*D.W), Y1=Math.round(c[3]*D.H), w=X1-X0, h=Y1-Y0, d=new Uint8ClampedArray(w*h*4);
       for(let y=0;y<h;y++) d.set(D.data.subarray(((y+Y0)*D.W+X0)*4,((y+Y0)*D.W+X1)*4),y*w*4);
       r=core({data:d,W:w,H:h},spec); const fx=v=>+(c[0]+v*(c[2]-c[0])).toFixed(4), fy=v=>+(c[1]+v*(c[3]-c[1])).toFixed(4);
@@ -158,7 +175,7 @@ function analyze(D,spec){ const T={}; const tries=[null,[0.47,0,1,0.62],[0,0,0.5
     r.q=+score(r).toFixed(3); (T.tries||(T.tries=[])).push((c?c.join(','):'full')+' q'+r.q+(r.stat.framed?' F':'')); if(!best||r.q>best.q) best=r; if(!c&&r.q>=0.85) break; }
   const st=best.stat, cl=st.cuts?st.clean/st.cuts:0; best.ok=best.q>=0.7||(st.ringsFound>=3&&rwOf(st)>=0.8&&cl>=0.85); best.tries=T.tries; return best; }
 // ---------------- the worker ----------------
-const WSRC='const VER='+VER+';\n'+core.toString()+'\nconst rwOf='+rwOf.toString()+';\n'+score.toString()+'\n'+analyze.toString()+`
+const WSRC='const VER='+VER+';\n'+core.toString()+'\n'+findBox.toString()+'\nconst rwOf='+rwOf.toString()+';\n'+score.toString()+'\n'+analyze.toString()+`
 self.onmessage=async e=>{ const {id,urls,bmp,spec,aw}=e.data; let err='';
   const read=async b=>{ const s=Math.min(1,(aw||1000)/b.width), W=Math.round(b.width*s), H=Math.round(b.height*s), c=new OffscreenCanvas(W,H), x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); return analyze({data:d.data,W,H},spec); };
   try{ if(bmp){ self.postMessage({id,r:await read(bmp)}); return; }
