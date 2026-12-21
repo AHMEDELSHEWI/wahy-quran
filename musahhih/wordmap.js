@@ -138,11 +138,12 @@ const WSRC='const VER='+VER+';\n'+analyze.toString()+`
 self.onmessage=async e=>{ const {id,urls,bmp,spec,aw}=e.data; let err='';
   const read=async b=>{ const s=Math.min(1,(aw||1000)/b.width), W=Math.round(b.width*s), H=Math.round(b.height*s), c=new OffscreenCanvas(W,H), x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); return analyze({data:d.data,W,H},spec); };
   try{ if(bmp){ self.postMessage({id,r:await read(bmp)}); return; }
-    for(const u of urls||[]){ try{ const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok){ err='http '+r.status; continue; } const b=await createImageBitmap(await r.blob()); self.postMessage({id,r:await read(b),u}); return; }catch(x){ err=String(x&&x.message||x); } }
+    for(let round=0;round<3;round++){ if(round) await new Promise(z=>setTimeout(z,2000*round));   // the archive is sometimes busy: two more rounds
+    for(const u of urls||[]){ try{ const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok){ err='http '+r.status; continue; } const b=await createImageBitmap(await r.blob()); self.postMessage({id,r:await read(b),u}); return; }catch(x){ err=String(x&&x.message||x); } } }
     self.postMessage({id,err:err||'no url'}); }catch(x){ self.postMessage({id,err:String(x&&x.stack||x)}); } };`;
 let WK=null, SEQ=0; const WAIT=new Map();
 function worker(){ if(WK) return WK; try{ WK=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'}))); WK.onmessage=e=>{ const f=WAIT.get(e.data.id); if(f){ WAIT.delete(e.data.id); f(e.data); } }; WK.onerror=()=>{}; }catch(e){ WK=null; } return WK; }
-function run(msg,tr){ const w=worker(); if(!w) return Promise.resolve({err:'no worker'}); const id=++SEQ; return new Promise(res=>{ WAIT.set(id,res); setTimeout(()=>{ if(WAIT.has(id)){ WAIT.delete(id); res({err:'timeout'}); } },45000); w.postMessage(Object.assign({id},msg),tr||[]); }); }
+function run(msg,tr){ const w=worker(); if(!w) return Promise.resolve({err:'no worker'}); const id=++SEQ; return new Promise(res=>{ WAIT.set(id,res); setTimeout(()=>{ if(WAIT.has(id)){ WAIT.delete(id); res({err:'timeout'}); } },90000); w.postMessage(Object.assign({id},msg),tr||[]); }); }
 
 // ---------------- what each line should hold (the Madinah line) ----------------
 const LET=/[\u0621-\u063A\u0641-\u064A\u0671\u0672-\u06D3]/g;
