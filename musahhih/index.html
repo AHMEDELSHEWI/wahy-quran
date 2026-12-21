@@ -1398,7 +1398,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   const im=$('pimg'); if(im) im.dataset.src=''; render(); });
 function riwChanged(){ RIWF=0; const rk=Riw.cur(); if(rk!=='hafs'){ try{ localStorage.setItem('mus.riwLast',rk); }catch(e){} if(view!=='imgriw'&&window.RiwPage&&RiwPage.cur()){ setView('imgriw'); return; } } markViews(); if(view==='imgriw'){ if(!(window.RiwPage&&RiwPage.cur())) setView(PRINT); else { const im=$('pimg'); if(im) im.dataset.src=''; render(); } } }
 function renderImage(list){
-  if(FRONTNOW()&&IMGSET[view].scan){ const u=IMGSET[view].an().iiif(1-RIWF,1400); if($('pimg')&&$('pimg').dataset.src===u) return;   // a front leaf: the picture as it is, no page number, no marks
+  if(FRONTNOW()&&IMGSET[view].scan){ const u=IMGSET[view].an().iiif(1-RIWF,'full'); markWhere(); if($('pimg')&&$('pimg').dataset.src===u) return;   // a front leaf: the picture as it is, no page number, no marks
     $('page').className='page pg-img'; $('page').innerHTML='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic front"><img id="pimg" data-src="'+u+'" src="'+u+'" alt="'+esc(FRONTLABEL())+'" style="width:100%;height:auto;display:block"></div></div>'; slide=''; return; }
   const src=IMGSET[view].src(page), im=$('pimg'), PRE=IMGSET[view].scan&&!ASRUN()&&!/[?&]noprep=1/.test(location.search), RDY=PRE?PREP.ready(view,page,src):null;
   if(!im || im.dataset.src!==src){
