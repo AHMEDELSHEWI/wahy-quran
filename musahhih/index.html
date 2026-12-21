@@ -293,6 +293,9 @@ body.ui2 .riwn .riwsw{display:none}
 #musD .views.seg button[aria-pressed=true]{background:#fff;color:#17603a;box-shadow:0 1px 5px rgba(0,0,0,.14)}
 #musD .riwTop{width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.5;padding:8px 12px;min-height:52px;border-radius:12px;border:1px solid #bcd9c6;white-space:normal;font-size:15.5px}
 #musD .riwTop::after{content:none}
+.toolsD .tgrid .tsec{grid-column:1/-1;margin:8px 2px -2px;font-size:15px;font-weight:700;color:#5a7363}.toolsD .tgrid .tsec:first-child{margin-top:0}
+body.ui2 .toolsD .tgrid .allDl{grid-column:auto;background:#f4faf6;color:#1f5f35;border:1px solid #d8e6dc;font-size:17px}
+.toolsD .tgrid button[hidden]{display:none}
 #musD .mrs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #musD .mrs button{min-height:44px;border-radius:12px;border:1px solid #cfe3d6;background:#fff;color:#3a5a45;font-weight:700;font-size:15px}
 #musD .mrs button[aria-pressed=true]{background:#e3f1e8;border-color:#2e9e4a;color:#17603a}
@@ -1177,7 +1180,7 @@ function applyCrop(pv,pp){ const S=SETDATA[pv], im=$('pimg'), pic=im&&im.closest
 // one size of frame for every page of a print (his words Dec 21 «الصفحة بتكبر وتصغر» when turning): each page's own frame differs a little
 // (a hizb ornament in the margin, a first estimate then the read frame), which drew the script larger or smaller from page to page;
 // now every page is shown in the same frame size, centred on its own frame, so only the margins differ and the script keeps one size
-const CREF={}; function steadyCrop(pv,pp,k,W){ if(!k||!k.c||!W) return null; const [x0,y0,x1,y1]=k.c, fw=(x1-x0)/W, fh=(y1-y0)/W; if(!(fw>0&&fh>0)) return null;
+const CREF={}; function steadyCrop(pv,pp,k,W){ if(!k||!k.c||!W||pp<=2) return null;   // the two opening pages have their own ornament: kept as read const [x0,y0,x1,y1]=k.c, fw=(x1-x0)/W, fh=(y1-y0)/W; if(!(fw>0&&fh>0)) return null;
   let r=CREF[pv]; if(!r){ try{ r=JSON.parse(localStorage.getItem('mus.cref.'+pv)); }catch(e){} if(!Array.isArray(r)||!(r[0]>0)) r=null; CREF[pv]=r=r||[fw,fh]; }
   if((fw>r[0]||fh>r[1])&&fw<r[0]*1.12&&fh<r[1]*1.12){ r[0]=Math.max(r[0],fw); r[1]=Math.max(r[1],fh); try{ localStorage.setItem('mus.cref.'+pv,JSON.stringify(r)); }catch(e){} }
   if(fw>r[0]*1.12||fh>r[1]*1.12||fw<r[0]*0.8||fh<r[1]*0.8) return null;   // a frame far from the others was misread: the page keeps its own
@@ -2449,6 +2452,6 @@ async function autoModel0(){
 }
 }
 </script>
-<script src="ui2.js?v=2"></script>
+<script src="ui2.js?v=3"></script>
 </body>
 </html>

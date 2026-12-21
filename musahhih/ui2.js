@@ -41,4 +41,22 @@
   new MutationObserver(label).observe($('riwTop'),{subtree:true,childList:true,characterData:true});
   document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-rs]')) setTimeout(label,0); });
   label();
+
+// «المزيد» in groups (his rule Dec 18: no boring repetition): what you practise, what you hear, what you study, the program itself.
+// Buttons are moved, never removed; search is in the top bar now, so its second copy here is hidden. Run each time the sheet opens,
+// because some tools add their buttons later.
+const GROUPS=[['الحفظ والمراجعة',[/خطة الحفظ/,/اختبار الحفظ/,/أخطاء الصفحة/,/معاني الكلمات/,/متون التجويد/,/أرسل تسجيل/]],
+  ['الاستماع والدروس',[/الاستماع والتكرار/,/الإذاعات/,/دروس الصفحة/]],
+  ['الفهم والتدبر',[/الموسوعة/,/وقفات وتدبر/,/جدول المتشابهات/,/المتشابهات/,/بالجذر/,/العلامات والملاحظات/]],
+  ['البرنامج',[/تحميل كل الكتب/]]];
+function groupTools(){ const g=document.querySelector('#toolsD .tgrid'); if(!g) return;
+  const bs=[...g.querySelectorAll(':scope>button')], used=new Set(), out=[];
+  for(const [title,res] of GROUPS){ const h=document.createElement('div'); h.className='tsec'; h.textContent=title; const mine=[];
+    for(const re of res){ const b=bs.find(x=>!used.has(x)&&re.test(x.textContent)); if(b){ used.add(b); mine.push(b); } }
+    if(mine.length) out.push(h,...mine); }
+  g.querySelectorAll(':scope>.tsec').forEach(e=>e.remove());
+  const rest=bs.filter(b=>!used.has(b)); out.push(...rest); g.prepend(...out);
+  const S=$('adwS'); if(S) S.hidden=true; const U=$('updMore'); if(U&&$('updBox')) U.hidden=true;   // «تحديث البرنامج» stays once, first in the settings (his ask)
+  for(const id of ['allDl','updMore']){ const b=$(id); if(!b) continue; for(const n of b.childNodes) if(n.nodeType===3) n.textContent=n.textContent.replace(/^[\s📥⟳]+/,''); } }
+const mo=$('moreBtn'); if(mo) mo.addEventListener('click',groupTools,true);
 })();
