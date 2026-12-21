@@ -228,7 +228,7 @@ public class MainActivity extends Activity {
     DownloadManager dm() { return (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE); }
 
     class Lib {
-        @JavascriptInterface public String version() { return "4"; }
+        @JavascriptInterface public String version() { return "5"; }
 
         // ---------- «وِردي» reminders ----------
         /** the page's wirds and the chosen times; kept here so the reminders come even when the app is closed */
@@ -342,10 +342,30 @@ public class MainActivity extends Activity {
                 if (st == DownloadManager.STATUS_RUNNING || st == DownloadManager.STATUS_PENDING || st == DownloadManager.STATUS_PAUSED) return "running";
                 dm().remove(old);
             }
-            new File(libDir(), key + ".part").delete();
             StringBuilder u = new StringBuilder("https://archive.org/download");
             for (String part : path.split("/")) u.append('/').append(Uri.encode(part));
-            DownloadManager.Request r = new DownloadManager.Request(Uri.parse(u.toString()));
+            return enqueue(key, u.toString(), title);
+        }
+
+        /** Masahif al-Taysir: the publisher's own free PDF, saved on this phone only (never copied anywhere else). */
+        @JavascriptInterface public String startUrl(String key, String url, String title) {
+            if (!okKey(key) || url == null || !url.matches("https?://(www\\.)?alwa7y\\.com/downloads/[A-Za-z0-9_-]{1,60}\\.pdf")) return "bad";
+            File f = new File(libDir(), key + ".pdf");
+            if (f.exists()) return "done";
+            SharedPreferences p = libPrefs();
+            long old = p.getLong("dl_" + key, -1);
+            if (old >= 0) {
+                int st = stateOf(old);
+                if (st == DownloadManager.STATUS_RUNNING || st == DownloadManager.STATUS_PENDING || st == DownloadManager.STATUS_PAUSED) return "running";
+                dm().remove(old);
+            }
+            return enqueue(key, url, title);
+        }
+
+        String enqueue(String key, String url, String title) {
+            SharedPreferences p = libPrefs();
+            new File(libDir(), key + ".part").delete();
+            DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
             r.setTitle(title == null ? "مصحف" : title);
             r.setDescription("مكتبة مصحح التلاوة");
             r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE);

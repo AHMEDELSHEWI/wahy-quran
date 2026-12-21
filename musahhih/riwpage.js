@@ -70,11 +70,13 @@ const TAY={qalun:['TayseerKaloon','قالون عن نافع'],warsh:['TayseerWar
   ibn_wardan:['TayseerJafar','قراءة أبي جعفر'],ibn_jammaz:['TayseerJafar','قراءة أبي جعفر'],rawh:['TayseerYakob','قراءة يعقوب'],ruways:['TayseerYakob','قراءة يعقوب'],khalaf_al_ashir:['TayseerKhalaf10','قراءة خلف العاشر']};
 function tay(){ const t=TAY[riw()]; return t?{key:t[0],title:t[1],id:'taysir:'+t[0],url:'http://www.alwa7y.com/downloads/'+t[0]+'.pdf'}:null; }
 let TDOC=null, TDID='';
-async function tdoc(){ const t=tay(); if(!t||!window.OwnLib) return null; if(TDOC&&TDID===t.id) return TDOC; const own=await window.OwnLib.get('u:'+t.id); if(!own) return null;
-  if(TDOC){ try{ TDOC.destroy(); }catch(e){} TDOC=null; } TDOC=await window.OwnLib.doc(await pdfjs(),own); TDID=t.id; return TDOC; }
+// his own picked copy, or the one the Android app saved from the publisher's site (__lib/tay_KEY.pdf)
+async function tdoc(){ const t=tay(); if(!t) return null; if(TDOC&&TDID===t.id) return TDOC; const own=window.OwnLib?await window.OwnLib.get('u:'+t.id):null, k=own?'':(window.TaySaved?window.TaySaved(t.key):''); if(!own&&!k) return null;
+  if(TDOC){ try{ TDOC.destroy(); }catch(e){} TDOC=null; } const pj=await pdfjs();
+  TDOC=own?await window.OwnLib.doc(pj,own):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; TDID=t.id; return TDOC; }
 const toff=k=>{ try{ return +(localStorage.getItem('mus.toff.'+k)||0); }catch(e){ return 0; } };
 function tshift(d){ const t=tay(); if(!t) return; try{ localStorage.setItem('mus.toff.'+t.key,String(toff(t.key)+d)); }catch(e){} }
-async function hasTay(){ const t=tay(); return !!(t&&window.OwnLib&&await window.OwnLib.get('u:'+t.id)); }
+async function hasTay(){ const t=tay(); return !!(t&&((window.TaySaved&&window.TaySaved(t.key))||(window.OwnLib&&await window.OwnLib.get('u:'+t.id)))); }
 async function taysirPage(p){ const t=tay(); if(!t) return null; const d=await tdoc(); if(!d) return null; const k=p+toff(t.key); if(k<1||k>d.numPages) return null; return draw(d,k); }
 // where the fifteen lines are: the rows of ink in the middle of the page (the margin notes stand at the sides), then the widest run
 // of inked columns inside them. Each line's words share its width by their letters, from the right.
