@@ -1,5 +1,5 @@
 {
-"about": "leaf (archive picture number, 0 = first picture) = Madinah page + off; seg = [[first page, off or null if the page is missing from the scan], ...]. Checked by eye at pages 1, 2, 50, 300, 600, 604 and more.",
+"about": "leaf (archive picture number, 0 = first picture) = Madinah page + off; seg = [[first page, off or null if the page is missing from the scan], ...]. al-Shamil (140710_…): off −1 for the whole book, checked by eye Dec 21 at pages 1, 21, 50, 106, 151, 208, 255, 300, 348, 404, 456, 507, 554, 582, 604. Checked by eye at pages 1, 2, 50, 300, 600, 604 and more.",
 "items": {
 "20260824_20260824_1513": {
 "off": 1
@@ -68,6 +68,7 @@
 "off": -1
 },
 "114543": {"off": -1},
+"140710_202aaaaaaaaaaaaaaaaaaaaaaaaaa": {"off": -1},
 "musshaf_kuweit": {
 "off": 4
 },
