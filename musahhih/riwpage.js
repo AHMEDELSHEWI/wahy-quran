@@ -29,7 +29,12 @@ const BASE={'bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334':'رواية ورش','bbbbbbb
   '20191016_20191bbbbbbbbbbbbbbbbbbbbbb':'رواية هشام','201910xxxxxxxxxxxxxxxxxxxxxx016_1332':'رواية حفص','mashaf-khalf-an-hamzat-min-alshshatibia-hd':'رواية خلف عن حمزة','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz':'رواية أبي الحارث',
   '20vvvvvvvvvvvvvvvvvvvvvvvvv_1333':'رواية حفص','20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv':'رواية روح','20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333':'رواية حفص'};
 function cur(){ const r=IT[riw()]; if(!r||!M||!M[r[0]]) return null; return {id:r[0],title:r[1],margin:!!r[2],base:BASE[r[0]]||'',m:M[r[0]]}; }
-function leaf(c,p){ let o=c.m.off; if(c.m.seg) for(const [a,b] of c.m.seg){ if(p>=a) o=b; } return o==null?null:p+o; }
+// the leaves before al-Fatiha that are shown as pages of their own: the volume's cover (leaf 0) and its title page (leaf 1).
+// Page 0 is the title page, page -1 the cover. The Hafs item with Shu'ba in its margin was scanned without its cover: both its
+// first leaves are title pages (Dec 21, checked by eye on every item; the other ten begin with a photo of the bound cover).
+const NOCOV={'201910xxxxxxxxxxxxxxxxxxxxxx016_1332':1};
+function nfront(c){ const o=c.m.off; return o==null?0:Math.min(2,(o|0)+1); }
+function leaf(c,p){ if(p<=0){ const k=nfront(c)-1+p; return k>=0?k:null; } let o=c.m.off; if(c.m.seg) for(const [a,b] of c.m.seg){ if(p>=a) o=b; } return o==null?null:p+o; }
 const W=()=>Math.max(1000,Math.min(2000,Math.ceil(Math.min(innerWidth,760)*Math.min(devicePixelRatio||1,3)/200)*200));
 // the archive's book reader pages. Some of these items answer without the header a page needs to read the picture's pixels (Dec 21,
 // Qalun's: refused with it, served without it), so the pictures are asked for plainly, and the lines are placed by the usual frame
@@ -69,5 +74,7 @@ function boxes(img,p,L,idx){ if(!L) return null; const W0=img.naturalWidth, H0=i
     const items=[]; ln.forEach((sg,j)=>{ const [su,an,fr,to]=sg, a=idx[su+':'+an]; if(!a) return; const ws=a.u.split(' '); for(let q=fr;q<to;q++) items.push(Math.max(2,ws[q].replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').length)); if(to===ws.length) items.push(2.2); });
     const tot=items.reduce((s,v)=>s+v,0)||1, bx=[]; let r=x1; for(const v of items){ const wd=(x1-x0)*v/tot; bx.push(r-wd,r); r-=wd; } out.push([top,bot,bx]); });
   return out; }
-window.RiwPage={ready,cur,src,alts,full,cover,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
+function front(){ const c=cur(); return c?nfront(c):0; }
+function frontLabel(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n===0&&!NOCOV[c.id]?'غلاف المجلد':'صفحة العنوان'; }
+window.RiwPage={ready,cur,src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
 })();
