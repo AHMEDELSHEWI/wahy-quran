@@ -91,7 +91,7 @@
 
   // ---------- every word of the page: a tap opens the word panel, a long press its meaning (wordmap.js reads the page itself) ----------
   let WM=null, WMU=null, WMP=0;
-  function words(p,el,my){ WM=null; WMU=null; WMP=p; const C=X(); if(!window.WordMap||!C.lay||!C.lay(p)) return; const n=leaf(p); if(n==null) return;
+  function words(p,el,my){ WM=null; WMU=null; WMP=p; if(p<1) return; const C=X(); if(!window.WordMap||!C.lay||!C.lay(p)) return; const n=leaf(p); if(n==null) return;
     const key=item+(book?'/'+book:'')+':'+n, o={key,tag:C.riwKey?C.riwKey():'',lines:C.lay(p),idx:C.idxNow(),mark:C.mark?C.mark(C.lay(p)):[]};
     const go=r=>{ if(my!==tok||!r) return; if(!r.err) WM=r; else if(r.r) WMU=r.r; };
     if(el.tagName==='CANVAS'){ WordMap.page(Object.assign(o,{urls:[]})).then(r=>{ if(r&&!r.err) return go(r); return createImageBitmap(el).then(b=>WordMap.page(Object.assign(o,{bmp:b}))).then(go); }).catch(()=>{}); return; }
@@ -112,8 +112,11 @@
     V.addEventListener('contextmenu',e=>{ const C=X(); if(WM||(C.lay&&C.lay(pg))) e.preventDefault(); }); })();
 
   // ---------- one page ----------
-  function show(p,how){ p=Math.max(1,Math.min(604,p|0)); pg=p; const my=++tok; try{ localStorage.setItem('mus.lib.'+item+(book?'/'+book:''),p); }catch(e){}
-    $('mrI').innerHTML=where(p); let tw=0; const wt=()=>{ if(my!==tok) return; const ok=!!gD(); if(ok) $('mrI').innerHTML=where(p); else if(++tw<40) setTimeout(wt,700); }; wt(); $('mrN').textContent='صفحة '+ARN(p)+' من ٦٠٤'; $('mrP').disabled=p<=1; $('mrG').disabled=p>=604;
+  // the leaves before al-Fatiha (the volume's cover, its title pages) stay in the book, before page 1 and with no page number (his ask Dec 21)
+  const FRN=()=>{ const o=cur&&cur.seg?cur.seg.reduce((m,[a,b])=>a<=1?b:m,cur.off):cur&&cur.off; return Math.max(0,Math.min(8,o|0)); };
+  function show(p,how){ p=Math.max(1-FRN(),Math.min(604,p|0)); pg=p; const my=++tok; if(p>=1) try{ localStorage.setItem('mus.lib.'+item+(book?'/'+book:''),p); }catch(e){}
+    if(p<1){ $('mrI').innerHTML='<span>'+(p===1-FRN()?'أول المجلد':'قبل سورة الفاتحة')+'</span>'; $('mrN').textContent='قبل الفاتحة'; $('mrP').disabled=p<=1-FRN(); $('mrG').disabled=false; }
+    else $('mrI').innerHTML=where(p); let tw=0; const wt=()=>{ if(my!==tok||p<1) return; const ok=!!gD(); if(ok&&p>=1) $('mrI').innerHTML=where(p); else if(++tw<40) setTimeout(wt,700); }; wt(); if(p>=1){ $('mrN').textContent='صفحة '+ARN(p)+' من ٦٠٤'; $('mrP').disabled=p<=1-FRN(); } $('mrG').disabled=p>=604;
     const V=$('mrV'); if(!KEEP) V.scrollTop=0;
     if(leaf(p)==null){ const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
     T0=performance.now();
@@ -122,7 +125,7 @@
     // pages around are fetched and decoded ahead (his ask Dec 21: «يفتح في 0.0001 ثانية مش يكتب جار التحميل»)
     $('mrS').textContent='';
     const put=im=>{ if(my!==tok) return; im.dataset.u=im.dataset.u||url(p); const old=V.querySelector('img,canvas'); if(old){ old.remove(); if(old.tagName==='IMG'&&old.dataset.u&&old.complete&&old.naturalWidth) IMC.set(old.dataset.u,Promise.resolve(old)); } V.insertBefore(im,$('mrS')); zfit(im); zpos(!KEEP); KEEP=0; zsharp(im,p); $('mrS').textContent=''; words(p,im,my); perf(p);
-      for(const q of [p+1,p-1,p+2,p+3,p-2]) if(q>=1&&q<=604&&leaf(q)!=null&&!IMC.has(url(q))){ const n=new Image(); n.decoding='async'; n.alt='صفحة '+ARN(q); n.dataset.u=url(q); n.src=url(q); IMC.set(url(q),n.decode().then(()=>n).catch(()=>null)); }
+      for(const q of [p+1,p-1,p+2,p+3,p-2]) if(q>=1-FRN()&&q<=604&&leaf(q)!=null&&leaf(q)>=0&&!IMC.has(url(q))){ const n=new Image(); n.decoding='async'; n.alt='صفحة '+ARN(q); n.dataset.u=url(q); n.src=url(q); IMC.set(url(q),n.decode().then(()=>n).catch(()=>null)); }
       for(const k of [...IMC.keys()]){ if(![p-2,p-1,p+1,p+2,p+3].some(q=>url(q)===k)) IMC.delete(k); } };
     const ready=IMC.get(url(p)); if(ready){ IMC.delete(url(p)); ready.then(n=>{ if(my!==tok) return; if(n) put(n); else show(p); }); return; }
     const im=new Image(); im.decoding='async'; im.alt='صفحة '+ARN(p); let tries=0;

@@ -1059,7 +1059,11 @@ let PRINT='img1405';
 // inside «مصحف الرواية»: Sheikh Tawfiq Damra's mushaf, or the Masahif al-Taysir one of the same riwaya (his ask Dec 21)
 const RSRC=()=>{ try{ return localStorage.getItem('mus.riwSrc')==='taysir'?'taysir':'damra'; }catch(e){ return 'damra'; } };
 const TAYM=()=>view==='imgriw'&&RSRC()==='taysir'&&!(RIWF&&page===1)&&window.RiwPage&&!!RiwPage.tay();
-let RIWF=0; const FRONTMAX=()=>view==='imgriw'&&window.RiwPage&&RiwPage.cur()?RiwPage.front():0, EP=p=>(view==='imgriw'&&RIWF&&page===1&&p===1)?1-RIWF:p;
+// the scans' own front leaves (looked at Dec 21): 1405 print = binding cover, title page; green print = opening ornament page, title page (no binding photo in that upload)
+const SCANFRONT={img1405:['غلاف المجلد','صفحة العنوان'],imggreen:['صفحة الافتتاح','صفحة العنوان']};
+const SFRONT=()=>{ const c=IMGSET[view]; if(!c||!c.scan||!SCANFRONT[view]) return 0; try{ return Math.min(SCANFRONT[view].length,c.an().OFF|0); }catch(e){ return 0; } };
+const FRONTNOW=()=>RIWF>0&&page===1, FRONTLABEL=()=>view==='imgriw'&&window.RiwPage?RiwPage.frontLabel(1-RIWF):(SCANFRONT[view]||[])[SFRONT()-RIWF]||'صفحة العنوان';
+let RIWF=0; const FRONTMAX=()=>view==='imgriw'?(window.RiwPage&&RiwPage.cur()?RiwPage.front():0):SFRONT(), EP=p=>(view==='imgriw'&&RIWF&&page===1&&p===1)?1-RIWF:p;
 let view=PRINT; try{ const v=localStorage.getItem('mus.view4'); view=(v==='imgtaj')?v:PRINT; if(v==='imgriw'&&window.RiwPage) RiwPage.ready.then(()=>{ if(RiwPage.cur()&&view===PRINT){ view='imgriw'; render(); } else markViews(); }); else if(window.RiwPage) RiwPage.ready.then(()=>markViews()); }catch(e){}
 let TFRAME=true; try{ TFRAME=localStorage.getItem('mus.tframe')!=='0'; }catch(e){}
 let imagesOk=true, hidden=false; const IMGFAIL={};
@@ -1202,7 +1206,7 @@ let TPLB=null; function tplBoot(pv,pp){ if(TPLB) return; const AN=IMGSET[pv].an(
     const im=new Image(); im.crossOrigin='anonymous'; await new Promise(r=>{ im.onload=r; im.onerror=r; im.src=IMGSET[pv].src(q); }); if(!im.naturalWidth) continue;
     try{ const r=AN.analyze(im,LAY.pages[q-1],idx,q); if(r&&!r.needTpl) break; }catch(e){} }
     const S=SETDATA[pv]; if(S&&view===pv&&page===pp){ let ni=$('pimg'); if(ni&&ni.dataset.pre){ const r=new Image(); r.crossOrigin='anonymous'; await new Promise(z=>{ r.onload=z; r.onerror=z; r.src=ni.dataset.src; }); ni=r; } if(!(view===pv&&page===pp)) return; delete S.boxes[pp]; (S.bv||(S.bv={}))[pp]=((S.bv||{})[pp]||0)+1; if(ni&&scanBoxes(ni,pv,pp)){ applyCrop(pv,pp); drawOverlay(); fitPage(); } } })(); }
-function drawOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.naturalWidth) return; if(view==='imgriw'&&RIWF){ ov.innerHTML=''; return; }
+function drawOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.naturalWidth) return; if(FRONTNOW()){ ov.innerHTML=''; return; }
   if(hidden&&IMGSET[view]&&IMGSET[view].scan&&SETDATA[view]&&!SETDATA[view].boxes[page]&&scanBoxes(im,view,page)){ applyCrop(view,page); fitPage(); }
   let h=overlayHTML(view,im.naturalWidth,im.naturalHeight);
   // the text is hidden but this page's lines could not be read: the whole page is covered, so no word can show
@@ -1394,6 +1398,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   const im=$('pimg'); if(im) im.dataset.src=''; render(); });
 function riwChanged(){ RIWF=0; const rk=Riw.cur(); if(rk!=='hafs'){ try{ localStorage.setItem('mus.riwLast',rk); }catch(e){} if(view!=='imgriw'&&window.RiwPage&&RiwPage.cur()){ setView('imgriw'); return; } } markViews(); if(view==='imgriw'){ if(!(window.RiwPage&&RiwPage.cur())) setView(PRINT); else { const im=$('pimg'); if(im) im.dataset.src=''; render(); } } }
 function renderImage(list){
+  if(FRONTNOW()&&IMGSET[view].scan){ const u=IMGSET[view].an().iiif(1-RIWF,1400); if($('pimg')&&$('pimg').dataset.src===u) return;   // a front leaf: the picture as it is, no page number, no marks
+    $('page').className='page pg-img'; $('page').innerHTML='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic front"><img id="pimg" data-src="'+u+'" src="'+u+'" alt="'+esc(FRONTLABEL())+'" style="width:100%;height:auto;display:block"></div></div>'; slide=''; return; }
   const src=IMGSET[view].src(page), im=$('pimg'), PRE=IMGSET[view].scan&&!ASRUN()&&!/[?&]noprep=1/.test(location.search), RDY=PRE?PREP.ready(view,page,src):null;
   if(!im || im.dataset.src!==src){
     let h='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic">'+((IMGSET[view].scan||IMGSET[view].riw)&&!ASRUN()&&!RDY?'<div class="pload"></div>':'')+'<div class="crop"><img id="pimg"'+(IMGSET[view].scan&&!PRE?' crossorigin="anonymous"':'')+(PRE?' data-pre="1" data-sh="1"':'')+((IMGSET[view].scan||IMGSET[view].riw)&&!ASRUN()&&!RDY?' style="opacity:0"':'')+' data-src="'+src+'" alt="'+(view==='imgriw'&&RIWF&&page===1&&window.RiwPage?esc(RiwPage.frontLabel(1-RIWF)):'صفحة '+AR(page)+' من مصحف المدينة')+'"'+(PRE?(RDY?' src="'+RDY.url+'"':''):String(src).startsWith('tay:')?'':' src="'+src+'"')+'><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>';
@@ -1480,9 +1486,9 @@ window.MushafPick=(p,fy,cx,cy,hold,r)=>{ if(!LAY||!LAY.pages[p-1]) return false;
 let cx0=0, cy0=0;
 document.addEventListener('pointerdown',e=>{ const d=$('mpick'); if(d&&!d.hidden&&!d.contains(e.target)) d.hidden=true; },true);
 // a riwaya page not read with confidence (or not yet): pick the word from its line rather than open a wrong one
-function riwPick(ev,hold){ if(!(IMGSET[view]&&IMGSET[view].riw)||(view==='imgriw'&&RIWF&&page===1)) return false; const S=SETDATA[view]; if(S&&S.wm&&S.wm[page]) return false; const im=$('pimg'); if(!im||!im.naturalWidth||!window.MushafPick) return false;
+function riwPick(ev,hold){ if(!(IMGSET[view]&&IMGSET[view].riw)||FRONTNOW()) return false; const S=SETDATA[view]; if(S&&S.wm&&S.wm[page]) return false; const im=$('pimg'); if(!im||!im.naturalWidth||!window.MushafPick) return false;
   const r=im.getBoundingClientRect(); if(ev.clientY<r.top||ev.clientY>r.bottom||ev.clientX<r.left||ev.clientX>r.right) return false; return MushafPick(page,(ev.clientY-r.top)/r.height,ev.clientX,ev.clientY,hold,S&&S.wmu&&S.wmu[page]); }
-function hitItem(ev){ const im=$('pimg'); if(!im||!im.naturalWidth) return null; const r=im.getBoundingClientRect();
+function hitItem(ev){ const im=$('pimg'); if(!im||!im.naturalWidth||FRONTNOW()) return null; const r=im.getBoundingClientRect();
   const x=(ev.clientX-r.left)/r.width*im.naturalWidth, y=(ev.clientY-r.top)/r.height*im.naturalHeight;
   { const S=SETDATA[view]; if(IMGSET[view]&&IMGSET[view].riw&&S&&S.wm&&S.wm[page]&&window.WordMap) return WordMap.hit(S.wm[page],im.naturalWidth,im.naturalHeight,x,y); } // a note in the margin reaches the word it explains
   const it=pageItems(view,page)||[]; let best=null, bd=1e9;
@@ -1579,7 +1585,7 @@ window.addEventListener('resize',()=>{ clearTimeout(fitPage.t); fitPage.t=setTim
 const SIDE=p=>p%2?'يمنى':'يسرى';
 function markSide(el,p){ if(!el) return; el.dataset.side=p%2?'r':'l'; }
 const IDXICO='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>';
-function markWhere(){ const a=ayahsOfPage(page)[0], hz=hizbOf(page); markSide($('page'),page); if(view==='imgriw'&&RIWF&&page===1&&window.RiwPage&&RiwPage.cur()){ if($('pinfo')) $('pinfo').innerHTML='<span>'+esc(RiwPage.frontLabel(1-RIWF))+'</span><i>·</i><span>مصحف '+esc(RiwPage.cur().base)+'</span>'; $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; const r=$('pRange'); if(r&&!r.dataset.drag) r.value=1; return; } if($('pinfo')) $('pinfo').innerHTML='<span>سورة '+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(page))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(page)+'</span>'; $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; { const r=$('pRange'); if(r&&!r.dataset.drag) r.value=page; } }
+function markWhere(){ const a=ayahsOfPage(page)[0], hz=hizbOf(page); markSide($('page'),page); if(FRONTNOW()&&(view!=='imgriw'||window.RiwPage&&RiwPage.cur())){ if($('pinfo')) $('pinfo').innerHTML='<span>'+esc(FRONTLABEL())+'</span>'+(view==='imgriw'?'<i>·</i><span>مصحف '+esc(RiwPage.cur().base)+'</span>':''); $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; const r=$('pRange'); if(r&&!r.dataset.drag) r.value=1; return; } if($('pinfo')) $('pinfo').innerHTML='<span>سورة '+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(page))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(page)+'</span>'; $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; { const r=$('pRange'); if(r&&!r.dataset.drag) r.value=page; } }
 // page turn like a printed mushaf (his ask, Dec 20, after Wahy and Tarteel): only the page moves; the lines above it and the buttons under it stay still.
 // The old page is kept on screen until the new one is ready (drawn white), then both slide together: no fade, no jump of the screen.
 const TURN={g:null,w:null,t:null,ft:null}, KEEPIMG=new Map();
