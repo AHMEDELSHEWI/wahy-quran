@@ -1313,9 +1313,11 @@ const PREP=(()=>{ const M=new Map(), C='mus-prep-v1'; let WK=null, WN=0; const W
   // heavy reading waits until the screen is still: never during a finger on the page or a turn
   const idle=()=>new Promise(r=>{ const go=()=>(window.requestIdleCallback?requestIdleCallback(r,{timeout:900}):setTimeout(r,30)); const w=()=>{ if(Date.now()-LASTTOUCH<700||TURN.g||TURN.w) setTimeout(w,200); else go(); }; w(); });
   const FIELDS=['boxes','ros','paper','frame','shape','crop'];
-  async function make(pv,q,src,keep){ const own=Own.isOwn(src), S=await loadSet(pv); let t=0; while(!LAY&&t++<50) await new Promise(r=>setTimeout(r,200));
+  async function make(pv,q,src,keep){ const own=Own.isOwn(src), S=await loadSet(pv);
     let cache=null; if(!own&&'caches' in window) try{ cache=await caches.open(C); }catch(e){}
+    // a page already made on the device is shown from there at once, without waiting for the mushaf text or the layout
     if(cache){ try{ const [b,m]=await Promise.all([cache.match(ckey(pv,q)+'.jpg'),cache.match(ckey(pv,q)+'.json')]); if(b&&m){ const j=await m.json(); if(!S.boxes[q]) FIELDS.forEach(f=>{ if(j[f]!=null) (S[f]||(S[f]={}))[q]=j[f]; }); if(j.nat) S.nat=j.nat; return out(await b.blob(),j.W,j.H,keep); } }catch(e){} }
+    let t=0; while(!LAY&&t++<50) await new Promise(r=>setTimeout(r,200));
     let b=null, W=0, H=0, ok=!!S.boxes[q]; const wr=await inWorker(pv,q,src,own).catch(()=>null);
     if(wr){ b=wr.b; W=wr.W; H=wr.H; if(!ok&&wr.r){ ok=applyR(pv,q,wr.r); S.nat=[W,H]; } }
     if(!b){ const im=new Image(); im.crossOrigin='anonymous'; im.decoding='async'; im.src=src; await im.decode(); W=im.naturalWidth; H=im.naturalHeight;
@@ -1394,7 +1396,7 @@ function riwChanged(){ RIWF=0; const rk=Riw.cur(); if(rk!=='hafs'){ try{ localSt
 function renderImage(list){
   const src=IMGSET[view].src(page), im=$('pimg'), PRE=IMGSET[view].scan&&!ASRUN()&&!/[?&]noprep=1/.test(location.search), RDY=PRE?PREP.ready(view,page,src):null;
   if(!im || im.dataset.src!==src){
-    let h='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic">'+((IMGSET[view].scan||IMGSET[view].riw)&&!ASRUN()&&!RDY?'<div class="pload"></div>':'')+'<div class="crop"><img id="pimg"'+(IMGSET[view].scan&&!PRE?' crossorigin="anonymous"':'')+(PRE?' data-pre="1" data-sh="1"':'')+((IMGSET[view].scan||IMGSET[view].riw)&&!ASRUN()?' style="opacity:0"':'')+' data-src="'+src+'" alt="'+(view==='imgriw'&&RIWF&&page===1&&window.RiwPage?esc(RiwPage.frontLabel(1-RIWF)):'صفحة '+AR(page)+' من مصحف المدينة')+'"'+(PRE?(RDY?' src="'+RDY.url+'"':''):String(src).startsWith('tay:')?'':' src="'+src+'"')+'><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>';
+    let h='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic">'+((IMGSET[view].scan||IMGSET[view].riw)&&!ASRUN()&&!RDY?'<div class="pload"></div>':'')+'<div class="crop"><img id="pimg"'+(IMGSET[view].scan&&!PRE?' crossorigin="anonymous"':'')+(PRE?' data-pre="1" data-sh="1"':'')+((IMGSET[view].scan||IMGSET[view].riw)&&!ASRUN()&&!RDY?' style="opacity:0"':'')+' data-src="'+src+'" alt="'+(view==='imgriw'&&RIWF&&page===1&&window.RiwPage?esc(RiwPage.frontLabel(1-RIWF)):'صفحة '+AR(page)+' من مصحف المدينة')+'"'+(PRE?(RDY?' src="'+RDY.url+'"':''):String(src).startsWith('tay:')?'':' src="'+src+'"')+'><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>';
     slide=''; $('page').className='page pg-img'; const pv0=ASRUN()&&document.querySelector('#pnext .pic'); $('page').innerHTML=h; applyCrop(view,page); if(view==='imgriw'&&!ASRUN()) riwHead(); if(!ASRUN()){ fitPage(); if($('pimg').closest('.pic').dataset.ratio) alignOnce(); } if(!PRE) halfFirst(view,page,src); if(ASRUN()){ const np=$('pimg').closest('.pic'); if(pv0&&!np.style.aspectRatio&&pv0.style.aspectRatio) np.style.aspectRatio=pv0.style.aspectRatio; fitPage(); }
     const ni=$('pimg'), pv=view, pp=IMGSET[view].riw?EP(page):page;
     if(String(src).startsWith('tay:')) RiwPage.taysirPage(pp).then(u=>{ if($('pimg')!==ni) return; if(u){ ni.dataset.tay='1'; ni.dataset.up='1'; ni.src=u; riwNote(); } else tayHelp(ni); }).catch(()=>{ if($('pimg')===ni) tayHelp(ni); });
@@ -1589,6 +1591,13 @@ function perfMark(k){ if(!PERF.on||!PERF.t0||PERF.m[k]!=null) return; PERF.m[k]=
 function perfFlush(){ if(!PERF.on||!PERF.t0) return; const r=Object.assign({},PERF.m,{lt:Math.round(PERF.lt)}); PERF.t0=0; PERF.log.push(r); window.__perf=PERF.log;
   let b=document.getElementById('perfBox'); if(!b){ b=document.createElement('pre'); b.id='perfBox'; b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#000;font:11px monospace;max-height:30vh;overflow:auto;direction:ltr;margin:0;border-top:1px solid #999'; document.body.appendChild(b); }
   b.textContent=PERF.log.slice(-12).map(x=>x.view+' p'+x.page+' raw '+(x.raw??'-')+' white '+(x.white??'-')+' turned '+(x.turned??'-')+' longest-freeze '+x.lt).join('\n'); }
+// the first page on the screen at once (his words Dec 21: «مفيش واحد على مليار من الثانية… الصفحات فتحت على طول»): the page last read
+// is taken from the device's own storage as soon as the program starts, before the mushaf text has loaded, and shown in its frame;
+// the full page (taps, colours, hiding) takes over the same picture a moment later, with nothing moving
+(()=>{ try{ const v0=view, p0=page; if(!(IMGSET[v0]&&IMGSET[v0].scan)||/[?&]noprep=1/.test(location.search)) return;
+  PREP.get(v0,p0,IMGSET[v0].src(p0)).then(r=>{ if(!r||!r.url||D||view!==v0||page!==p0) return; const P=$('page'); if(!P||$('pimg')) return;
+    P.className='page pg-img'; P.innerHTML='<div class="imgwrap" id="mp"><div class="pic"><div class="crop"><img id="pimg" alt="" src="'+r.url+'"></div></div></div>';
+    applyCrop(v0,p0); fitPage(); try{ FIRSTPAGE_R(); }catch(e){} }).catch(()=>{}); }catch(e){} })();
 function turnEnd(){ if(TURN.g) perfMark('turned'); clearTimeout(TURN.t); clearTimeout(TURN.ft); TURN.t=TURN.ft=null; if(TURN.g){ TURN.g.remove(); TURN.g=null; } TURN.w=null;
   const mp=$('mp'); if(mp){ mp.style.transition=''; mp.style.transform=''; } const P=$('page'); if(P){ P.style.minHeight=''; P.classList.remove('turning'); } }
 function turnGo(){ const T=TURN.w; if(!T) return; TURN.w=null; clearTimeout(TURN.ft); const nw=$('mp'), old=T.old; if(!nw||!T.g.isConnected){ turnEnd(); return; }
