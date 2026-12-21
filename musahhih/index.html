@@ -800,7 +800,7 @@ function mutWords(a){ const d=disp(a); return (Array.isArray(d)?d.join(''):d).sp
 function mutLine(a,shared,diff,tw,ctx){ const w=mutWords(a), C=ctx||{}, pre=C.pre||[], post=C.post||[], own=C.own||{};
   const cw=(it,c)=>'<span class="mw cx'+(c?' '+c:'')+'">'+esc(mutWords(it.a)[it.i])+'</span>', mk=b=>'<span class="mn">﴿'+AR(b.a)+'﴾</span>';
   let h=''; if(pre.length){ const pa=pre[0].it.a; h+='<span class="small mcx">'+esc(placeName(pa))+' (آخرها):</span> '+pre.slice().reverse().map(x=>cw(x.it,x.c)).join(' ')+' '+mk(pa)+' '; }
-  let lo=0, hi=w.length-1; if(C.trim){ const on=w.map((x,i)=>(i>=shared[0]&&i<shared[1])||own[i]||i===tw); lo=on.indexOf(true); hi=on.lastIndexOf(true); if(lo<0){ lo=0; hi=w.length-1; } }
+  let lo=0, hi=w.length-1; if(C.trim){ const on=w.map((x,i)=>!!((i>=shared[0]&&i<shared[1])||own[i]||diff.includes(i)||i===tw)); lo=on.indexOf(true); hi=on.lastIndexOf(true); if(lo<0){ lo=0; hi=w.length-1; } }
   h+=(lo>0?'<span class="mdots">…</span> ':'')+w.map((x,i)=>{ if(i<lo||i>hi) return ''; let c=''; if(i>=shared[0]&&i<shared[1]) c='sh'; if(own[i]) c=own[i]; if(diff.includes(i)) c='df'; if(i===tw) c+=(c?' ':'')+'tw'; return '<span class="mw'+(c?' '+c:'')+'">'+esc(x)+'</span>'; }).filter(Boolean).join(' ')+(hi<w.length-1&&!post.length?' <span class="mdots">…</span>':'');
   if(post.length){ h+=' '+mk(a)+' <span class="small mcx">بعدها '+esc(placeName(post[0].it.a))+':</span> '+post.map(x=>cw(x.it,x.c)).join(' ')+' …'; }
   return '<div class="mq">'+h+'</div>'; }
