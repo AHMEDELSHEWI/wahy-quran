@@ -34,7 +34,7 @@ const sk=x=>qn(x).replace(/ا/g,'');
     d.forEach((p,pi)=>{ const T=String(p[0]), PL=body.filter(l=>l.pi===pi).sort((a,b)=>a.k-b.k); if(!PL.length) return; const W=PL.reduce((s,l)=>s+l.w,0)||1;
       const re=/(^|[.:»)\]؛۔]\s*|^[\s\d٠-٩۰-۹\-ـ.]+)(و?قول[هة]\s*(تعال[ىيی]|عز\s*و\s*جل|جل\s*ذكره|سبحانه))/g; let mm;
       while((mm=re.exec(T))){ const at=mm.index+mm[1].length, frac=at/Math.max(1,T.length); let acc=0, line=PL[0]; for(const l of PL){ if(acc/W<=frac) line=l; acc+=l.w; }
-        const S=sk(T.slice(at+mm[2].length,at+mm[2].length+120)).slice(0,36); if(S.length<6) continue;
+        let Q=T.slice(at+mm[2].length,at+mm[2].length+140); const cut=Q.search(/[»)﴾\]]|\s4\s|\s4$|ال[آا]ي[ةه]|نزلت|أخبرنا|اخبرنا|\sقال\s|\. /); if(cut>8) Q=Q.slice(0,cut); const S=sk(Q).slice(0,40); if(S.length<6) continue;
         const tri=new Set(); for(let k=0;k+3<=S.length;k++) tri.add(S.slice(k,k+3));
         const score=(i)=>{ const t=AS[i], L=S.length+10; let b=0; for(let st=0;st===0||st+L-6<t.length;st+=6){ const w=t.slice(st,st+L); let n=0; for(const g of tri) if(w.includes(g)) n++; if(n>b) b=n; } return b/tri.size; };
         let best=-1, bs=0; const lo=Math.max(0,last-3), hi=Math.min(A.length,last+900);
