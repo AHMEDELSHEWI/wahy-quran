@@ -310,6 +310,7 @@ body.ui2 .toolsD .tgrid .allDl{grid-column:auto;background:#f4faf6;color:#1f5f35
 #riwD .top{padding:6px 12px}#riwD .top button{min-height:34px;padding:4px 14px}
 @media(max-width:760px){body.ui2 dialog.idx.tdrop{margin:calc(50px + env(safe-area-inset-top)) 0 auto;border-radius:0 0 20px 20px;border-top:0;border-bottom:1px solid var(--line);max-height:calc(100dvh - 54px - env(safe-area-inset-top))}body.ui2 dialog.idx.tdrop .body{max-height:calc(100dvh - 120px)}}
 body.ui2 .toolsD .tgrid{gap:6px;padding:10px 12px}body.ui2 .toolsD .tgrid button{min-height:42px;font-size:15px;border-radius:11px;padding:4px 8px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:5px}body.ui2 .toolsD .tgrid .allDl{font-size:15px}body.ui2 .toolsD .ic{width:1.15em;height:1.15em;flex:none}body.ui2 .toolsD .tgrid .tsec{margin:4px 2px -2px;font-size:13px}body.ui2 .toolsD .tclose{margin:0 12px 10px auto;min-height:36px}
+.qirL .qd{border:1px solid #cfe3d6;border-radius:11px;margin:5px 0;background:#f8fcf9}.qirL .qd>summary{padding:9px 12px;font-weight:700;color:#1f5f35;font-size:15.5px;cursor:pointer}.qirL .qd>summary small{color:#5a7363;font-weight:600}.qirL .qd[open]{background:#fff}.qirL .qd .qi{margin:4px 8px;width:calc(100% - 16px)}.qirL h3{margin:8px 0 4px}
 </style>
 </head>
 <body>
@@ -2413,9 +2414,11 @@ $('moreBtn').onclick=()=>$('toolsD').showModal(); $('qirBtn').onclick=()=>{ qirL
 // every mushaf and book of the two lists as one tap each, on one screen to scroll (his recording Dec 21: two closed lists were two steps too many)
 function qirList(){ const L=$('qirL'); if(!L) return; let h='<div class="small" style="padding:0 2px 6px">يُفتح المصحف على الصفحة التي أنت عليها.</div>';
   for(const [id,ttl] of [['damra','مصاحف القراءات'],['kutub','كتب المشايخ']]){ const sl=$(id); if(!sl) continue; h+='<h3>'+ttl+'</h3>';
-    for(const g of sl.children){ const os=g.tagName==='OPTGROUP'?[...g.children]:[g]; const it=os.filter(o=>o.value); if(!it.length) continue;
-      if(g.tagName==='OPTGROUP') h+='<div class="qg">'+esc(g.label)+'</div>';
-      h+=it.map(o=>'<button class="qi" data-s="'+id+'" data-v="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join(''); } }
+    /* his rule Dec 21 «اي اختيار او قائمة تظهر كل ما تحتها كامل من غير scroll»: each group is one line that opens in place */
+    const grp=[]; let loose=[];
+    for(const g of sl.children){ if(g.tagName==='OPTGROUP'){ const it=[...g.children].filter(o=>o.value); if(it.length) grp.push([g.label,it]); } else if(g.value) loose.push(g); }
+    if(loose.length) grp.unshift([ttl,loose]);
+    h+=grp.map(([lb,it])=>'<details class="qd"><summary>'+esc(lb)+' <small>('+AR(it.length)+')</small></summary>'+it.map(o=>'<button class="qi" data-s="'+id+'" data-v="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join('')+'</details>').join(''); } }
   L.innerHTML=h; }
 $('qirL').addEventListener('click',e=>{ const b=e.target.closest('.qi'); if(!b) return; const sl=$(b.dataset.s); sl.value=b.dataset.v; sl.dispatchEvent(new Event('change',{bubbles:true})); $('qirD').close(); }); $('qirClose').onclick=()=>$('qirD').close(); $('qirD').addEventListener('change',e=>{ if(e.target.closest('.tlib')) $('qirD').close(); },true); $('mawBtn').onclick=()=>{ const a=ayahsOfPage(page)[0]; location.href='mawsua.html'+(a?'?s='+a.s+'&a='+a.a:''); }; $('hmBtn').onclick=()=>Himma.open();  $('sendRec').onclick=()=>SessRec.send(); $('hmClose').onclick=()=>$('hmD').close(); $('toolsClose').onclick=()=>$('toolsD').close();
 $('toolsD').addEventListener('change',e=>{ if(e.target.closest('.tlib')) $('toolsD').close(); },true); $('toolsD').addEventListener('click',e=>{ if(e.target===$('toolsD')||e.target.closest('.tgrid button')) $('toolsD').close(); },true);
