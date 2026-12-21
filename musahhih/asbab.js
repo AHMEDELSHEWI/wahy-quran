@@ -10,15 +10,18 @@
   async function geo(leaf){ if(GEO.has(leaf)) return GEO.get(leaf); const p=(async()=>{ const M=await meta(); let d=null;
       const key='https://asbab.local/'+leaf; let C=null; try{ C=await caches.open('mus-asbab-v1'); const h=await C.match(key); if(h) d=await h.json(); }catch(e){}
       if(!d) for(const b of M.br){ try{ const t=await fetch('https://'+b+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='+M.dir+'/asnz_djvu.xml&page='+leaf).then(r=>r.text()); d=JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); try{ if(C) await C.put(key,new Response(JSON.stringify(d))); }catch(e){} break; }catch(e){} }
-      const L=[]; (d||[]).forEach(p=>p.slice(1).forEach(b=>{ if(b[2]>1e9||b[3]<0) return; L.push({x0:b[0],x1:b[2],t:b[3],b:b[1],h:b[1]-b[3],w:b[2]-b[0]}); }));
+      const L=[], HD=[]; (d||[]).forEach(p=>{ const PL=[]; p.slice(1).forEach(b=>{ if(b[2]>1e9||b[3]<0) return; const l={x0:b[0],x1:b[2],t:b[3],b:b[1],h:b[1]-b[3],w:b[2]-b[0]}; L.push(l); PL.push(l); });
+        /* the headings «قوله تعالى» of this paragraph (where a paragraph or a sentence starts), at the line the words fall on */
+        const T=String(p[0]), W=PL.reduce((s,l)=>s+l.w,0)||1, re=/(^|[.:»)\]؛]\s*|^[\s\d٠-٩۰-۹\-ـ.]+)(و?قول[هة]\s*(تعال[ىيی]|عز\s*و\s*جل|جل\s*ذكره|سبحانه))/g; let m;
+        while(PL.length&&(m=re.exec(T))){ const f=(m.index+m[1].length)/Math.max(1,T.length); let acc=0, line=PL[0]; for(const l of PL){ if(acc/W<=f) line=l; acc+=l.w; } HD.push(line.t); } });
       if(!L.length) return null; L.sort((a,b)=>a.t-b.t);
       const hs=L.filter(l=>l.w>1500).map(l=>l.h).sort((a,b)=>a-b), bh=hs.length?hs[hs.length>>1]:150, maxB=Math.max(...L.map(l=>l.b));
-      const pn=l=>l.w<450&&l.t>maxB*0.9;
+      const lastL=L[L.length-1], pn=l=>l===lastL&&l.w<450&&l.t>maxB*0.9;
       let ft=null; for(let i=0;i<L.length;i++){ if(L[i].t<maxB*0.3) continue; const rest=L.slice(i).filter(l=>!pn(l)); if(rest.length&&rest.every(l=>l.h<bh*0.84)){ ft=L[i]; break; } }
       const head=L[0].w<1400&&L[0].t<maxB*0.12?L[0]:null, body=L.filter(l=>l!==head&&(!ft||l.t<ft.t)&&!pn(l)), foot=ft?L.filter(l=>l.t>=ft.t&&!pn(l)):[];
       const all=body.concat(foot); if(!all.length) return null;
       return {x0:Math.min(...all.map(l=>l.x0)),x1:Math.max(...all.map(l=>l.x1)),bt:body.length?Math.min(...body.map(l=>l.t)):0,bb:body.length?Math.max(...body.map(l=>l.b)):0,
-        ft:foot.length?Math.min(...foot.map(l=>l.t)):0,fb:foot.length?Math.max(...foot.map(l=>l.b)):0,bh}; })().catch(e=>{ console.warn('asbab geo',leaf,e); GEO.delete(leaf); return null; });
+        ft:foot.length?Math.min(...foot.map(l=>l.t)):0,fb:foot.length?Math.max(...foot.map(l=>l.b)):0,bh,hd:HD.filter(t=>!ft||t<ft.t).sort((a,b)=>a-b)}; })().catch(e=>{ console.warn('asbab geo',leaf,e); GEO.delete(leaf); return null; });
     GEO.set(leaf,p); return p; }
   const img=leaf=>new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej;
     im.src='https://iiif.archive.org/iiif/asbab_nozol$'+leaf+'/full/pct:50/0/default.jpg'; });
@@ -26,16 +29,16 @@
     c.width=Math.round((x1-x0)*S); c.height=Math.max(1,Math.round((y1-y0)*S)); const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
     ctx.drawImage(im,x0*S,y0*S,(x1-x0)*S,(y1-y0)*S,0,0,c.width,c.height); c.style.cssText='display:block;width:100%;height:auto;background:#fff'; return c; }
   // the cut of one heading: from its line to the next heading's line, page by page, each page with the editor's notes under it
-  async function cut(el,E,i){ const e=E[i], n=E[i+1]||[0,0,0,e[3]+3,0], out=document.createElement('div'); out.className='asbcut';
-    const far=n[3]>e[3]+4, endLf=far?e[3]+3:n[3], pages=[]; for(let lf=e[3];lf<=endLf;lf++) pages.push(lf);
-    const R=await Promise.all(pages.map(async lf=>[lf,await geo(lf),await img(lf).catch(e=>{ console.warn('asbab img',lf); return null; })]));
+  async function cut(el,E,i){ const e=E[i], out=document.createElement('div'); out.className='asbcut';
+    const pages=[]; for(let lf=e[3];lf<e[3]+6;lf++) pages.push(lf);
+    const R=await Promise.all(pages.map(async lf=>[lf,await geo(lf),await img(lf).catch(()=>{ console.warn('asbab img',lf); return null; })]));
     window.AsbabCut&&(AsbabCut.last=R.map(([lf,g,im])=>[lf,!!g,!!im,g]));
-    for(const [lf,g,im] of R){ if(!g||!im) continue; const first=lf===e[3], last=!far&&lf===n[3];
-      const y0=first?Math.max(g.bt,e[4]-g.bh*0.45):g.bt, y1=last?(n[4]-g.bh*0.4):g.bb+g.bh*0.3;
-      if(y1-y0<g.bh*0.8) continue;
-      const box=document.createElement('div'); box.className='asbpg'; box.appendChild(piece(im,g,y0,y1));
-      if(g.ft&&g.fb>g.ft){ const hr=document.createElement('div'); hr.className='asbhr'; box.appendChild(hr); box.appendChild(piece(im,g,g.ft-g.bh*0.25,g.fb+g.bh*0.3)); }
-      const cap=document.createElement('div'); cap.className='asbcap'; cap.textContent='صفحة '+(lf+1).toLocaleString('ar-EG')+' من الكتاب'; box.appendChild(cap); out.appendChild(box); }
+    for(const [lf,g,im] of R){ if(!g||!im) continue; const first=lf===e[3];
+      const y0=first?Math.max(g.bt,e[4]-g.bh*0.45):g.bt, nx=g.hd.find(t=>t>(first?e[4]+g.bh*0.6:g.bt-1)), y1=nx!=null?nx-g.bh*0.4:g.bb+g.bh*0.3;
+      if(y1-y0>=g.bh*0.8){ const box=document.createElement('div'); box.className='asbpg'; box.appendChild(piece(im,g,y0,y1));
+        if(g.ft&&g.fb>g.ft){ const hr=document.createElement('div'); hr.className='asbhr'; box.appendChild(hr); box.appendChild(piece(im,g,g.ft-g.bh*0.25,g.fb+g.bh*0.3)); }
+        const cap=document.createElement('div'); cap.className='asbcap'; cap.textContent='صفحة '+(lf+1).toLocaleString('ar-EG')+' من الكتاب'; box.appendChild(cap); out.appendChild(box); }
+      if(nx!=null) break; }
     if(!out.children.length) out.textContent='تعذَّر تحميل صفحة الكتاب الآن.'; el.appendChild(out); }
   async function fill(el,s,a){ el.innerHTML='<div class="small">جارٍ تحميل صفحة الكتاب…</div>'; let J; try{ J=await load(); }catch(e){ el.textContent='تعذَّر تحميل فهرس الكتاب.'; return; }
     const E=J.E, hit=[]; E.forEach((e,i)=>{ if(e[0]===s&&e[1]<=a&&a<=e[2]) hit.push(i); });
