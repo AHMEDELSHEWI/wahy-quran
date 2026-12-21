@@ -91,15 +91,15 @@ async function mount(el,a,wi,word){ if(!el) return; el.innerHTML='<div class="sm
   const b=el.querySelector('.mrRoot'); if(b) b.onclick=()=>{ try{ document.getElementById('wd').close(); }catch(e){} open(wd.root); }; }
 
 // ---------- نافذة البحث بالجذر ----------
-function dialog(){ let d=document.getElementById('mrD'); if(d) return d; try{ window.Adawat&&Adawat.style(); }catch(e){}
-  d=document.createElement('dialog'); d.id='mrD'; d.className='idx wd adw'; d.setAttribute('aria-label','البحث بالجذر والتحليل الصرفي');
+function dialog(){ let d=document.getElementById('mrfD'); if(d) return d; try{ window.Adawat&&Adawat.style(); }catch(e){}
+  d=document.createElement('dialog'); d.id='mrfD'; d.className='idx wd adw'; d.setAttribute('aria-label','البحث بالجذر والتحليل الصرفي');
   d.innerHTML='<div class="top"><b>البحث بالجذر والتحليل الصرفي</b><button class="x">إغلاق</button></div><div class="bd"></div>'; d.querySelector('.x').onclick=()=>d.close(); document.body.appendChild(d); return d; }
 const POSG={all:'الكل',N:'الأسماء',V:'الأفعال'};
 async function open(q){ const d=dialog(), b=d.querySelector('.bd'); try{ if(!d.open) d.showModal(); }catch(e){ d.setAttribute('open',''); }
-  b.innerHTML='<div class="row"><label class="f">اكتب جذرًا أو كلمة<input type="search" id="mrQ" placeholder="مثلًا: ع ل م، أو: يعلمون" value="'+esc(q||'')+'"></label></div>'
-    +'<div class="chips" id="mrP">'+Object.keys(POSG).map(k=>'<button type="button" data-p="'+k+'" aria-pressed="'+(k==='all')+'">'+POSG[k]+'</button>').join('')+'</div>'
-    +'<div id="mrR" style="margin-top:10px"></div><div class="small" style="margin-top:12px">المصدر: المدونة القرآنية العربية (Quranic Arabic Corpus) الإصدار ٠٫٤، كايس دوكس، corpus.quran.com، برخصة GNU GPL.</div>';
-  const R=b.querySelector('#mrR'), I=b.querySelector('#mrQ'); let pf='all', tm=0;
+  b.innerHTML='<div class="row"><label class="f">اكتب جذرًا أو كلمة<input type="search" id="mrfQ" placeholder="مثلًا: ع ل م، أو: يعلمون" value="'+esc(q||'')+'"></label></div>'
+    +'<div class="chips" id="mrfP">'+Object.keys(POSG).map(k=>'<button type="button" data-p="'+k+'" aria-pressed="'+(k==='all')+'">'+POSG[k]+'</button>').join('')+'</div>'
+    +'<div id="mrfR" style="margin-top:10px"></div><div class="small" style="margin-top:12px">المصدر: المدونة القرآنية العربية (Quranic Arabic Corpus) الإصدار ٠٫٤، كايس دوكس، corpus.quran.com، برخصة GNU GPL.</div>';
+  const R=b.querySelector('#mrfR'), I=b.querySelector('#mrfQ'); let pf='all', tm=0;
   R.innerHTML='<div class="small">جارٍ تحميل بيانات الجذور… (أول مرة فقط، ثم تعمل دون إنترنت)</div>';
   let db; try{ db=await load(); }catch(e){ R.innerHTML='<div class="small">تعذّر تحميل البيانات الآن، فتأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; return; }
   const c=C(), ayat=c.ayat(), find=(s,a)=>ayat.find(x=>x.s===s&&x.a===a);
@@ -124,8 +124,8 @@ async function open(q){ const d=dialog(), b=d.querySelector('.bd'); try{ if(!d.o
         +os.slice(0,150).map(o=>'<div class="res" data-s="'+o.s+'" data-a="'+o.a+'"><div class="q" style="font-family:\'Amiri Quran Local\',serif">'+ayahHTML(o)+'</div><div class="p">سورة '+esc(c.D().names[o.s-1])+'، الآية '+AR(o.a)+'</div></div>').join('')
         +(os.length>150?'<div class="small">وغيرها '+AR(os.length-150)+' موضعًا.</div>':'')+'</details>'; });
     R.innerHTML=h; }
-  b.oninput=e=>{ if(e.target.id==='mrQ'){ clearTimeout(tm); tm=setTimeout(show,250); } };
-  b.onclick=e=>{ const p=e.target.closest('[data-p]'); if(p){ pf=p.dataset.p; b.querySelectorAll('#mrP button').forEach(x=>x.setAttribute('aria-pressed',x===p)); show(); return; }
+  b.oninput=e=>{ if(e.target.id==='mrfQ'){ clearTimeout(tm); tm=setTimeout(show,250); } };
+  b.onclick=e=>{ const p=e.target.closest('[data-p]'); if(p){ pf=p.dataset.p; b.querySelectorAll('#mrfP button').forEach(x=>x.setAttribute('aria-pressed',x===p)); show(); return; }
     const rr=e.target.closest('[data-r]'); if(rr){ I.value=rr.dataset.r; show(); return; }
     const res=e.target.closest('.res[data-s]'); if(res){ const a=find(+res.dataset.s,+res.dataset.a); if(a){ d.close(); c.select(a); } } };
   show(); }
