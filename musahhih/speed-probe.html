@@ -1,0 +1,16 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قياس سرعة صفحات طبعة ١٤٠٥</title><style>body{font:14px system-ui;background:#fff;color:#111;margin:8px}td,th{border:1px solid #ccc;padding:2px 4px;direction:ltr}table{border-collapse:collapse}</style></head><body>
+<div id="o">…</div><table id="t"><tr><th>page</th><th>kind</th><th>ms</th><th>size</th><th>cors</th></tr></table>
+<script>
+const ITEM='mushaf_madinah_tercetak', F='02. مصحف المدينة الإصدار القديم - 1405_1985', OFF=2;
+const nn=p=>String(p+OFF).padStart(4,'0');
+const iiif=(p,w)=>'https://iiif.archive.org/image/iiif/2/'+encodeURIComponent(ITEM+'/'+F+'_jp2.zip/'+F+'_jp2/'+F+'_'+nn(p)+'.jp2')+'/full/'+w+'/0/default.jpg';
+const br=(p,q)=>'https://archive.org/download/'+ITEM+'/'+encodeURIComponent(F+'_jp2.zip')+'/'+encodeURIComponent(F+'_jp2')+'/'+encodeURIComponent(F+'_'+nn(p)+'.jp2')+'&ext=jpg'+(q||'');
+const K={full:p=>iiif(p,'full'),w300:p=>iiif(p,'300,'),w150:p=>iiif(p,'150,'),br:p=>br(p),br4:p=>br(p,'&scale=4&rotate=0'),thumb:p=>'https://archive.org/download/'+ITEM+'/__ia_thumb.jpg'};
+const Q=new URLSearchParams(location.search), pages=(Q.get('pages')||'').split(',').filter(Boolean).map(Number), kinds=(Q.get('k')||'w150,w300,full').split(','), co=!Q.has('nocors');
+function one(u){ return new Promise(r=>{ const t=performance.now(), i=new Image(); if(co) i.crossOrigin='anonymous'; const to=setTimeout(()=>r({ms:'>60000',w:0,ok:'timeout'}),60000);
+  i.onload=()=>{ clearTimeout(to); let ok='?'; try{ const c=document.createElement('canvas'); c.width=4;c.height=4; const x=c.getContext('2d'); x.drawImage(i,0,0,4,4); x.getImageData(0,0,1,1); ok='yes'; }catch(e){ ok='no'; } r({ms:Math.round(performance.now()-t),w:i.naturalWidth+'x'+i.naturalHeight,ok}); };
+  i.onerror=()=>{ clearTimeout(to); r({ms:Math.round(performance.now()-t),w:0,ok:'err'}); }; i.src=u+(u.includes('?')?'&':(u.includes('&ext')?'&':'?'))+'nc='+Date.now(); }); }
+(async()=>{ const T=document.getElementById('t'); for(const p of pages) for(const k of kinds){ document.getElementById('o').textContent='p'+p+' '+k; const r=await one(K[k](p)); const tr=T.insertRow(); for(const v of [p,k,r.ms,r.w,r.ok]) tr.insertCell().textContent=v; }
+  document.getElementById('o').textContent='DONE'; })();
+</script></body></html>
