@@ -1099,20 +1099,20 @@ function crop0Of(pv,pp,W){ try{ const A=IMGSET[pv]&&IMGSET[pv].an&&IMGSET[pv].an
 function applyCrop(pv,pp){ const S=SETDATA[pv], im=$('pimg'), pic=im&&im.closest('.pic'), cr=pic&&pic.querySelector('.crop'), W=(im&&im.naturalWidth)||(S&&S.nat&&S.nat[0])||(IMGSET[pv]&&IMGSET[pv].scan&&(()=>{ try{ const N=IMGSET[pv].an().nat; return N&&N[0]; }catch(e){ return 0; } })()), k=cr&&(cropOf(S,pp,W)||crop0Of(pv,pp,W)); if(!k) return;
   pic.style.aspectRatio=k.ar; pic.style.overflow='hidden'; pic.dataset.ratio=k.ratio; cr.style.cssText=k.css; }
 // the word boxes of a scanned page, read from the picture once; also run when the text is hidden later on a page whose boxes were not read
-function scanBoxes(ni,pv,pp){ const S=SETDATA[pv]; if(!IMGSET[pv]||!IMGSET[pv].scan||!LAY||!S||S.boxes[pp]||!ni||!ni.naturalWidth) return false;
+function scanBoxes(ni,pv,pp){ const S=SETDATA[pv]; if(ni&&ni.dataset&&ni.dataset.pre) return false; if(!IMGSET[pv]||!IMGSET[pv].scan||!LAY||!S||S.boxes[pp]||!ni||!ni.naturalWidth) return false;
   try{ const r=IMGSET[pv].an().analyze(ni,LAY.pages[pp-1],idx,pp); if(r){ S.boxes[pp]=r.rows; (S.ros||(S.ros={}))[pp]=r.ros||[]; S.paper[pp]=r.paper; S.frame[pp]=r.frame; (S.shape||(S.shape={}))[pp]=r.shape||null; S.nat=[ni.naturalWidth,ni.naturalHeight]; const o=r.outer, W=r.W, H=r.H; S.crop[pp]=[Math.max(0,o[0]-W*0.012),Math.max(0,o[1]-H*0.058),Math.min(W,o[2]+W*0.012),Math.min(H,o[3]+H*0.045)]; if(r.needTpl) tplBoot(pv,pp); return true; } }catch(e){ console.warn(e); } return false; }
 // this device has no picture yet of the ayah-number ornament (made from a page whose numbers agree): read pages with many numbers
 // quietly until one gives it, then read the shown page again, so its numbers are found by the ornament itself
 let TPLB=null; function tplBoot(pv,pp){ if(TPLB) return; const AN=IMGSET[pv].an(); TPLB=(async()=>{ for(const q of [3,50,106,151,250,300]){ if(!LAY) break;
     const im=new Image(); im.crossOrigin='anonymous'; await new Promise(r=>{ im.onload=r; im.onerror=r; im.src=IMGSET[pv].src(q); }); if(!im.naturalWidth) continue;
     try{ const r=AN.analyze(im,LAY.pages[q-1],idx,q); if(r&&!r.needTpl) break; }catch(e){} }
-    const S=SETDATA[pv]; if(S&&view===pv&&page===pp){ delete S.boxes[pp]; (S.bv||(S.bv={}))[pp]=((S.bv||{})[pp]||0)+1; const ni=$('pimg'); if(ni&&scanBoxes(ni,pv,pp)){ applyCrop(pv,pp); drawOverlay(); fitPage(); } } })(); }
+    const S=SETDATA[pv]; if(S&&view===pv&&page===pp){ let ni=$('pimg'); if(ni&&ni.dataset.pre){ const r=new Image(); r.crossOrigin='anonymous'; await new Promise(z=>{ r.onload=z; r.onerror=z; r.src=ni.dataset.src; }); ni=r; } if(!(view===pv&&page===pp)) return; delete S.boxes[pp]; (S.bv||(S.bv={}))[pp]=((S.bv||{})[pp]||0)+1; if(ni&&scanBoxes(ni,pv,pp)){ applyCrop(pv,pp); drawOverlay(); fitPage(); } } })(); }
 function drawOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.naturalWidth) return; if(view==='imgriw'&&RIWF){ ov.innerHTML=''; return; }
   if(hidden&&IMGSET[view]&&IMGSET[view].scan&&SETDATA[view]&&!SETDATA[view].boxes[page]&&scanBoxes(im,view,page)){ applyCrop(view,page); fitPage(); }
   let h=overlayHTML(view,im.naturalWidth,im.naturalHeight);
   // the text is hidden but this page's lines could not be read: the whole page is covered, so no word can show
   if(hidden&&!pageItems(view,page)) h='<i class="mh" style="left:0;top:0;width:100%;height:100%"></i>'+h;
-  const inkOn=IMGSET[view]&&IMGSET[view].scan&&!(hidden&&!pageItems(view,page)); if(!hidden){ INKC=[]; INKW=[]; } // the scan is always shown on pure white paper
+  const inkOn=IMGSET[view]&&IMGSET[view].scan&&!(hidden&&!pageItems(view,page))&&(!im.dataset.pre||hidden||INKS.length||INKW.length||INKC.length); if(!hidden){ INKC=[]; INKW=[]; } // the scan is always shown on pure white paper
   if(inkOn) h='<canvas class="inkc"></canvas>'+h;
   ov.innerHTML=h; window.__ink={n:INKS.length,col:INKS.filter(o=>o.col).length,w:INKW.length,inkOn:!!inkOn,err:''}; if(inkOn) try{ Ink.paint(ov.querySelector('.inkc'),im,view,page); perfMark('white'); }catch(e){ console.warn(e); window.__ink.err=String(e&&e.stack||e).slice(0,300); } try{ AS.after(); }catch(e){} }
 // Hidden text on the scanned print, as Tarteel shows it: a pure white page, and each heard word drawn by its own ink only (its
@@ -1136,7 +1136,7 @@ const Ink=(()=>{ let P=null;
   function prep(im,v,p){ const key=v+':'+p+':'+im.currentSrc+':'+(SETDATA[v]&&SETDATA[v].boxes[p]?1:0)+':'+((SETDATA[v]&&SETDATA[v].bv&&SETDATA[v].bv[p])||0); if(P&&P.key===key) return P;
     const S=SETDATA[v], it=pageItems(v,p), W=im.naturalWidth, H=im.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H;
     const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0); const D=x.getImageData(0,0,W,H), d=D.data;
-    const N=W*H, L=new Uint8Array(N); whitePaper(d,(S.paper||{})[p],L);
+    const N=W*H, L=new Uint8Array(N); whitePaper(d,im.dataset.pre?'255,255,255':(S.paper||{})[p],L);
     return P={key,W,H,base:D,L,it,S,p,lab:null,own:null,ws:[],spr:new Map()}; }
   // the ink of the page in connected pieces, each given to its word: made the first time a word is to be shown
   function label(e){ if(e.lab) return; const {W,H,L,it,S,p}=e, N=W*H;
@@ -1174,10 +1174,50 @@ const Ink=(()=>{ let P=null;
 const ASRUN=()=>{ try{ return AS.running; }catch(e){ return false; } };
 // the 1405 scan is only 759 pixels wide, so a phone enlarges it two or three times and the letters blur: the page is sharpened
 // once on the device (an unsharp mask on its own pixels, same size, so every box drawn on it stays where it was)
-function sharpenImg(im){ im.dataset.sh='1'; try{ const W=im.naturalWidth,H=im.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.drawImage(im,0,0);
-  const D=x.getImageData(0,0,W,H), s=D.data, o=new Uint8ClampedArray(s), a=0.7;
+function sharpenData(s,W,H){ const o=new Uint8ClampedArray(s), a=0.7;
   for(let y=1;y<H-1;y++) for(let xx=1;xx<W-1;xx++){ const i=(y*W+xx)*4; for(let k=0;k<3;k++){ const v=s[i+k]*(1+4*a)-a*(s[i+k-4]+s[i+k+4]+s[i+k-W*4]+s[i+k+W*4]); o[i+k]=v; } }
-  D.data.set(o); x.putImageData(D,0,0); c.toBlob(b=>{ if(!b||!im.isConnected) return; const old=im.dataset.blob; im.dataset.blob=URL.createObjectURL(b); im.src=im.dataset.blob; if(old) URL.revokeObjectURL(old); },'image/png'); }catch(e){} }
+  s.set(o); }
+function sharpenImg(im){ im.dataset.sh='1'; try{ const W=im.naturalWidth,H=im.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.drawImage(im,0,0);
+  const D=x.getImageData(0,0,W,H); sharpenData(D.data,W,H); x.putImageData(D,0,0); c.toBlob(b=>{ if(!b||!im.isConnected) return; const old=im.dataset.blob; im.dataset.blob=URL.createObjectURL(b); im.src=im.dataset.blob; if(old) URL.revokeObjectURL(old); },'image/png'); }catch(e){} }
+// Pages made ready before they are shown (his ask Dec 21: «في جزء من الثانية تتقلب الصفحة… او الصفحة تكون صفرا وبعدين تبيض»).
+// Each scanned page is read once (its lines and words), sharpened and turned to white paper in a worker away from the screen,
+// and kept as a finished picture: in memory for the pages around the one open, and on the device for every page done, so a
+// turn only puts a finished white page in place. The pages around are made ready while the reader is on a page.
+const PREP=(()=>{ const M=new Map(), C='mus-prep-v1'; let WK=null, WN=0; const WAIT=new Map();
+  const key=(pv,q,src)=>pv+':'+q+':'+(Own.isOwn(src)?'o':'a');
+  const SV=(()=>{ const e=document.querySelector('script[src*="scan1405.js"]'); return e?(e.getAttribute('src').split('v=')[1]||'0'):'0'; })(), ckey=(pv,q)=>new URL('__prep/'+pv+'/'+SV+'/'+q,location.href).href;
+  function worker(){ if(WK!==null) return WK; WK=false; try{ if(typeof OffscreenCanvas==='undefined'||typeof createImageBitmap==='undefined') return WK;
+      const code=whitePaper.toString()+'\n'+sharpenData.toString()+'\nself.onmessage=async e=>{ const m=e.data; try{ const W=m.bmp.width,H=m.bmp.height,c=new OffscreenCanvas(W,H),x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(m.bmp,0,0); m.bmp.close&&m.bmp.close(); const D=x.getImageData(0,0,W,H); if(m.sharp) sharpenData(D.data,W,H); whitePaper(D.data,m.paper); x.putImageData(D,0,0); const b=await c.convertToBlob({type:"image/jpeg",quality:0.95}); self.postMessage({id:m.id,b,W,H}); }catch(err){ self.postMessage({id:m.id,err:String(err)}); } };';
+      WK=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'}))); WK.onmessage=e=>{ const f=WAIT.get(e.data.id); if(f){ WAIT.delete(e.data.id); f(e.data); } }; }catch(e){ WK=false; } return WK; }
+  async function whiten(im,paper,sharp){ const w=worker();
+    if(w){ const bmp=await createImageBitmap(im), id=++WN; const r=await new Promise(res=>{ WAIT.set(id,res); w.postMessage({id,bmp,paper,sharp},[bmp]); }); if(r.b) return r.b; }
+    const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0); const D=x.getImageData(0,0,W,H);
+    if(sharp) sharpenData(D.data,W,H); whitePaper(D.data,paper); x.putImageData(D,0,0); return await new Promise(r=>c.toBlob(r,'image/jpeg',0.95)); }
+  // heavy reading waits until the screen is still: never during a finger on the page or a turn
+  const idle=()=>new Promise(r=>{ const go=()=>(window.requestIdleCallback?requestIdleCallback(r,{timeout:900}):setTimeout(r,30)); const w=()=>{ if(Date.now()-LASTTOUCH<700||TURN.g||TURN.w) setTimeout(w,200); else go(); }; w(); });
+  const FIELDS=['boxes','ros','paper','frame','shape','crop'];
+  async function make(pv,q,src,keep){ const own=Own.isOwn(src), S=await loadSet(pv); let t=0; while(!LAY&&t++<50) await new Promise(r=>setTimeout(r,200));
+    let cache=null; if(!own&&'caches' in window) try{ cache=await caches.open(C); }catch(e){}
+    if(cache){ try{ const [b,m]=await Promise.all([cache.match(ckey(pv,q)+'.jpg'),cache.match(ckey(pv,q)+'.json')]); if(b&&m){ const j=await m.json(); if(!S.boxes[q]) FIELDS.forEach(f=>{ if(j[f]!=null) (S[f]||(S[f]={}))[q]=j[f]; }); if(j.nat) S.nat=j.nat; return out(await b.blob(),j.W,j.H,keep); } }catch(e){} }
+    const im=new Image(); im.crossOrigin='anonymous'; im.decoding='async'; im.src=src; await im.decode();
+    await idle(); let ok=!!S.boxes[q]; if(!ok&&LAY) ok=scanBoxes(im,pv,q);
+    await idle(); const b=await whiten(im,S.paper&&S.paper[q],pv==='img1405'&&!own);
+    if(cache&&ok&&S.boxes[q]){ const j={W:im.naturalWidth,H:im.naturalHeight,nat:S.nat}; FIELDS.forEach(f=>{ if(S[f]&&S[f][q]!=null) j[f]=S[f][q]; }); try{ await cache.put(ckey(pv,q)+'.jpg',new Response(b,{headers:{'content-type':'image/jpeg'}})); await cache.put(ckey(pv,q)+'.json',new Response(JSON.stringify(j),{headers:{'content-type':'application/json'}})); }catch(e){} }
+    return out(b,im.naturalWidth,im.naturalHeight,keep); }
+  async function out(b,W,H,keep){ if(!keep) return {W,H}; const url=URL.createObjectURL(b), d=new Image(); d.src=url; try{ await d.decode(); }catch(e){} return {url,W,H,d}; }
+  function get(pv,q,src){ const k=key(pv,q,src); let e=M.get(k); if(!e){ e={pv,q}; e.p=make(pv,q,src,true).then(r=>{ e.r=r; return r; }); e.p.catch(()=>M.delete(k)); M.set(k,e); } return e.p; }
+  function ready(pv,q,src){ const e=M.get(key(pv,q,src)); return e&&e.r&&e.r.url?e.r:null; }
+  // only the pages near the one open stay in memory
+  function around(pv,p){ for(const q of [p+1,p-1,p+2,p+3,p-2]) if(q>=1&&q<=604) get(pv,q,IMGSET[pv].src(q)).catch(()=>{});
+    const shown=($('pimg')||{}).src; for(const [k,e] of M) if(e.r&&e.r.url&&(e.pv!==pv||Math.abs(e.q-p)>3)&&e.r.url!==shown){ URL.revokeObjectURL(e.r.url); M.delete(k); } }
+  // the rest of the print, made ready on the device little by little while the reader stays on a page, nearest pages first
+  let BG=null; function background(pv){ if(BG||/[?&]nooff=1/.test(location.search)||(navigator.connection&&navigator.connection.saveData)||!('caches' in window)) return;
+    BG=(async()=>{ const cache=await caches.open(C), have=new Set((await cache.keys()).map(r=>r.url)); const P0=page, L=[]; for(let d=0;d<604;d++){ if(P0+d<=604) L.push(P0+d); if(d&&P0-d>=1) L.push(P0-d); }
+      for(const q of L){ if(view!==pv) break; if(have.has(ckey(pv,q)+'.json')) continue; const src=IMGSET[pv].src(q); if(Own.isOwn(src)) continue; await idle(); await new Promise(r=>setTimeout(r,400)); try{ await make(pv,q,src,false); }catch(e){} }
+      BG=null; })(); }
+  return {get,ready,around,background}; })();
+let LASTTOUCH=0; addEventListener('pointerdown',()=>{ LASTTOUCH=Date.now(); },true);
+
 // a page not on the phone yet: its half-size picture (back in a second or two) holds the page's place until the full one comes,
 // so the page box never stands empty or changes its size
 function halfFirst(pv,pp,src){ const PS=IMGSET[pv]; if(!PS||!PS.half||ASRUN()||Own.isOwn(src)) return; const ni=$('pimg'); if(!ni||(ni.complete&&ni.naturalWidth)) return;
@@ -1198,21 +1238,27 @@ function riwHead(){ const c=window.RiwPage&&RiwPage.cur(), mp=$('mp'); if(!c||!m
   mp.insertAdjacentHTML('beforebegin',h); const b=$('riwFr'); if(b) b.onclick=()=>go(0); }
 function riwChanged(){ RIWF=0; const rk=Riw.cur(); if(rk!=='hafs'){ try{ localStorage.setItem('mus.riwLast',rk); }catch(e){} if(view!=='imgriw'&&window.RiwPage&&RiwPage.cur()){ setView('imgriw'); return; } } markViews(); if(view==='imgriw'){ if(!(window.RiwPage&&RiwPage.cur())) setView(PRINT); else { const im=$('pimg'); if(im) im.dataset.src=''; render(); } } }
 function renderImage(list){
-  const src=IMGSET[view].src(page), im=$('pimg');
+  const src=IMGSET[view].src(page), im=$('pimg'), PRE=IMGSET[view].scan&&!ASRUN()&&!/[?&]noprep=1/.test(location.search), RDY=PRE?PREP.ready(view,page,src):null;
   if(!im || im.dataset.src!==src){
-    let h='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic">'+((IMGSET[view].scan||IMGSET[view].riw)&&!ASRUN()?'<div class="pload">جارٍ تحميل الصفحة…</div>':'')+'<div class="crop"><img id="pimg"'+(IMGSET[view].scan?' crossorigin="anonymous"':'')+((IMGSET[view].scan||IMGSET[view].riw)&&!ASRUN()?' style="opacity:0"':'')+' data-src="'+src+'" alt="'+(view==='imgriw'&&RIWF&&page===1&&window.RiwPage?esc(RiwPage.frontLabel(1-RIWF)):'صفحة '+AR(page)+' من مصحف المدينة')+'" src="'+src+'"><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>';
-    slide=''; $('page').className='page pg-img'; const pv0=ASRUN()&&document.querySelector('#pnext .pic'); $('page').innerHTML=h; applyCrop(view,page); if(view==='imgriw'&&!ASRUN()) riwHead(); if(!ASRUN()){ fitPage(); if($('pimg').closest('.pic').dataset.ratio) alignOnce(); } halfFirst(view,page,src); if(ASRUN()){ const np=$('pimg').closest('.pic'); if(pv0&&!np.style.aspectRatio&&pv0.style.aspectRatio) np.style.aspectRatio=pv0.style.aspectRatio; fitPage(); }
+    let h='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic">'+((IMGSET[view].scan||IMGSET[view].riw)&&!ASRUN()&&!RDY?'<div class="pload">جارٍ تحميل الصفحة…</div>':'')+'<div class="crop"><img id="pimg"'+(IMGSET[view].scan&&!PRE?' crossorigin="anonymous"':'')+(PRE?' data-pre="1" data-sh="1"':'')+((IMGSET[view].scan||IMGSET[view].riw)&&!ASRUN()?' style="opacity:0"':'')+' data-src="'+src+'" alt="'+(view==='imgriw'&&RIWF&&page===1&&window.RiwPage?esc(RiwPage.frontLabel(1-RIWF)):'صفحة '+AR(page)+' من مصحف المدينة')+'"'+(PRE?(RDY?' src="'+RDY.url+'"':''):' src="'+src+'"')+'><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>';
+    slide=''; $('page').className='page pg-img'; const pv0=ASRUN()&&document.querySelector('#pnext .pic'); $('page').innerHTML=h; applyCrop(view,page); if(view==='imgriw'&&!ASRUN()) riwHead(); if(!ASRUN()){ fitPage(); if($('pimg').closest('.pic').dataset.ratio) alignOnce(); } if(!PRE) halfFirst(view,page,src); if(ASRUN()){ const np=$('pimg').closest('.pic'); if(pv0&&!np.style.aspectRatio&&pv0.style.aspectRatio) np.style.aspectRatio=pv0.style.aspectRatio; fitPage(); }
     const ni=$('pimg'), pv=view, pp=IMGSET[view].riw?EP(page):page;
+    if(PRE&&!RDY) PREP.get(pv,pp,src).then(r=>{ if($('pimg')===ni&&ni.dataset.src===src) ni.src=r.url; }).catch(()=>{ if($('pimg')!==ni) return; delete ni.dataset.pre; delete ni.dataset.sh; ni.crossOrigin='anonymous'; ni.src=src; });
     // the page is shown as soon as its picture is here; reading its words (a second or two on a phone) comes just after,
     // unless the text is hidden, when the cover must be on the page before the page is seen
-    const after=()=>{ const S=SETDATA[pv]; if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); drawOverlay(); fitPage(); if(pv==='img1405'&&!Own.isOwn(ni.dataset.src)&&!ni.dataset.sh&&S&&S.boxes&&S.boxes[pp]&&!new URLSearchParams(location.search).has('nosharp')) sharpenImg(ni); };
+    const after=()=>{ const S=SETDATA[pv]; if(ni.dataset.pre) $('pov').style.setProperty('--paper','#fff'); else if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); drawOverlay(); fitPage(); if(pv==='img1405'&&!Own.isOwn(ni.dataset.src)&&!ni.dataset.sh&&S&&S.boxes&&S.boxes[pp]&&!new URLSearchParams(location.search).has('nosharp')) sharpenImg(ni); };
     if(IMGSET[pv].riw){ const pc0=ni.closest('.pic'); if(pc0&&!(ni.complete&&ni.naturalWidth)){ let ar=0.69; try{ ar=+localStorage.getItem('mus.riwar')||ar; }catch(e){} pc0.style.aspectRatio=String(ar); pc0.dataset.ratio=ar; fitPage(); } }
     if(IMGSET[pv].riw) ni.onload=()=>{ perfMark('white'); ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc){ pc.querySelectorAll('.pload').forEach(e=>e.remove()); pc.style.aspectRatio=''; const r=ni.naturalWidth/ni.naturalHeight; pc.dataset.ratio=r; try{ localStorage.setItem('mus.riwar',r.toFixed(4)); }catch(e){} } fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R();
       setTimeout(()=>{ if($('pimg')!==ni) return; const S=SETDATA[pv]; if(S&&LAY) S.boxes[pp]=RiwPage.boxes(ni,pp,LAY.pages[pp-1],idx); drawOverlay();
         // the same page again from the original PDF on this device, at its own sharpness
-        if(!ni.dataset.up){ ni.dataset.up='1'; const fullUp=()=>{ const f=RiwPage.full(pp); if(!f||ni.src===f) return; const big=new Image(); big.decoding='async'; big.onload=()=>{ if($('pimg')===ni&&!ni.dataset.pdf){ ni.dataset.full='1'; ni.src=f; riwNote(); } }; big.src=f; };
-          RiwPage.pdfPage(pp).then(u=>{ if(u&&$('pimg')===ni){ ni.dataset.pdf='1'; ni.src=u; riwNote(); } else { if(u) URL.revokeObjectURL(u); fullUp(); } }).catch(fullUp); } },40); };
-    else ni.onload=()=>{ const reveal=()=>{ perfMark(IMGSET[pv].scan?'raw':'white'); ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc){ pc.querySelectorAll('.pload,.plo').forEach(e=>e.remove()); const cr=pc.querySelector('.crop'); if(cr) cr.classList.remove('ld'); } };
+        if(!ni.dataset.up){ ni.dataset.up='1'; const fullUp=()=>{ const f=RiwPage.full(pp); if(!f||ni.src===f||$('pimg')!==ni) return; const big=new Image(); big.decoding='async'; big.src=f;
+            // the scan at its own size is decoded away from the screen first, and put in only while the page is still, so it never stalls a turn
+            const put=()=>{ if($('pimg')!==ni||ni.dataset.pdf) return; if(Date.now()-LASTTOUCH<800||TURN.g||TURN.w){ setTimeout(put,400); return; } ni.dataset.full='1'; ni.src=f; riwNote(); };
+            big.decode().then(put).catch(()=>{}); };
+          RiwPage.pdfPage(pp).then(u=>{ if(u&&$('pimg')===ni){ ni.dataset.pdf='1'; ni.src=u; riwNote(); } else { if(u) URL.revokeObjectURL(u); setTimeout(fullUp,1500); } }).catch(()=>setTimeout(fullUp,1500)); } },40); };
+    else ni.onload=()=>{ const reveal=()=>{ perfMark(IMGSET[pv].scan&&!ni.dataset.pre?'raw':'white'); ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc){ pc.querySelectorAll('.pload,.plo').forEach(e=>e.remove()); const cr=pc.querySelector('.crop'); if(cr) cr.classList.remove('ld'); } };
+      // a finished white page: on the screen at once; its words are drawn on it just after the turn
+      if(ni.dataset.pre){ applyCrop(pv,pp); if(hidden) after(); reveal(); fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R(); if(!hidden) setTimeout(()=>{ if($('pimg')===ni) after(); },TURN.w||TURN.g?280:0); return; }
       if(hidden||ni.dataset.sh||ASRUN()){ if(!(ASRUN()&&!hidden)) scanBoxes(ni,pv,pp); applyCrop(pv,pp); reveal(); after(); alignOnce(); turnReady(); FIRSTPAGE_R(); return; }
       applyCrop(pv,pp); reveal(); fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R();
       setTimeout(()=>{ if($('pimg')!==ni) return; scanBoxes(ni,pv,pp); after(); },TURN.w||TURN.g?450:40); }; ni.onerror=()=>{ if(IMGSET[pv].riw){ if(!$('pimg')||$('pimg')!==ni) return;
@@ -1222,7 +1268,7 @@ function renderImage(list){
       const pc=ni.closest('.pic'); if(pc){ pc.style.aspectRatio=''; pc.innerHTML='<div class="riwmiss">'+(RiwPage.leaf(pp)==null?'هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف.':navigator.onLine?'تعذَّر تحميل هذه الصفحة من أرشيف الإنترنت بعد عدة محاولات.<br><button class="go" id="riwRetry">أعد المحاولة</button>':'لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.')+'</div>'; const b=$('riwRetry'); if(b) b.onclick=()=>{ const im=$('pimg'); render(); }; } return; } if(Own.isOwn(ni.dataset.src)){ Own.fail(pp); ni.dataset.src=IMGSET[pv].src(pp); ni.src=ni.dataset.src; return; } const n=(IMGFAIL[pv+':'+pp]=(IMGFAIL[pv+':'+pp]||0)+1); if(n===1&&IMGSET[pv].scan){ ni.src=IMGSET[pv].alt?IMGSET[pv].alt(pp):IMGSET[pv].src(pp)+'?r='+Date.now(); return; } if(pv==='imggreen'&&window.Scan1405) view='img1405'; else if(pv!=='imgtaj') view='imgtaj'; else { imagesOk=false; view='text'; } markViews(); render(); };
     if(!SETDATA[view]) loadSet(view).then(drawOverlay).catch(()=>{});
   }
-  drawOverlay(); markWhere(); if(IMGSET[view].scan||IMGSET[view].riw){ const PS=IMGSET[view], P0=page, im0=$('pimg'); const pre=()=>{ if(page!==P0) return; for(const q of [P0+1,P0-1,P0+2,P0+3,P0-2]) if(q>=1&&q<=604){ const i=new Image(); if(PS.scan) i.crossOrigin='anonymous'; try{ i.fetchPriority='low'; }catch(e){} i.decoding='async'; i.src=PS.src(q); } };
+  drawOverlay(); markWhere(); if(IMGSET[view].scan||IMGSET[view].riw){ const PS=IMGSET[view], P0=page, im0=$('pimg'); const pre=()=>{ if(page!==P0) return; if(PS.scan&&!ASRUN()&&!/[?&]noprep=1/.test(location.search)){ PREP.around(view,P0); PREP.background(view); return; } for(const q of [P0+1,P0-1,P0+2,P0+3,P0-2]) if(q>=1&&q<=604){ const u=PS.src(q); if(KEEPIMG.has(u)) continue; const i=new Image(); if(PS.scan) i.crossOrigin='anonymous'; try{ i.fetchPriority='low'; }catch(e){} i.decoding='async'; i.src=u; i.decode().catch(()=>{}); KEEPIMG.set(u,i); if(KEEPIMG.size>10) KEEPIMG.delete(KEEPIMG.keys().next().value); } };
     if(im0&&!(im0.complete&&im0.naturalWidth)) im0.addEventListener('load',()=>setTimeout(pre,60),{once:true}); else setTimeout(pre,60); }
   const show = sel && list.includes(sel) ? sel : null;
   // no text of the ayah is written under the page (his ask, Dec 18: the words are read on the page itself); only the button to its look-alikes
@@ -1351,7 +1397,7 @@ const IDXICO='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
 function markWhere(){ const a=ayahsOfPage(page)[0], hz=hizbOf(page); markSide($('page'),page); if(view==='imgriw'&&RIWF&&page===1&&window.RiwPage&&RiwPage.cur()){ if($('pinfo')) $('pinfo').innerHTML='<span>'+esc(RiwPage.frontLabel(1-RIWF))+'</span><i>·</i><span>مصحف '+esc(RiwPage.cur().base)+'</span>'; $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; const r=$('pRange'); if(r&&!r.dataset.drag) r.value=1; return; } if($('pinfo')) $('pinfo').innerHTML='<span>سورة '+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(page))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(page)+'</span>'; $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; { const r=$('pRange'); if(r&&!r.dataset.drag) r.value=page; } }
 // page turn like a printed mushaf (his ask, Dec 20, after Wahy and Tarteel): only the page moves; the lines above it and the buttons under it stay still.
 // The old page is kept on screen until the new one is ready (drawn white), then both slide together: no fade, no jump of the screen.
-const TURN={g:null,w:null,t:null,ft:null};
+const TURN={g:null,w:null,t:null,ft:null}, KEEPIMG=new Map();
 // ?perf=1: how long each page turn takes, from the swipe or tap to the page drawn white, and the longest freeze of the screen meanwhile
 const PERF={on:/[?&]perf=1/.test(location.search),t0:0,m:{},lt:0,log:[]};
 if(PERF.on){ try{ new PerformanceObserver(l=>{ for(const e of l.getEntries()) if(PERF.t0&&e.startTime>=PERF.t0-5) PERF.lt=Math.max(PERF.lt,e.duration); }).observe({entryTypes:['longtask']}); }catch(e){} }
@@ -1363,7 +1409,7 @@ function perfFlush(){ if(!PERF.on||!PERF.t0) return; const r=Object.assign({},PE
 function turnEnd(){ if(TURN.g) perfMark('turned'); clearTimeout(TURN.t); clearTimeout(TURN.ft); TURN.t=TURN.ft=null; if(TURN.g){ TURN.g.remove(); TURN.g=null; } TURN.w=null;
   const mp=$('mp'); if(mp){ mp.style.transition=''; mp.style.transform=''; } const P=$('page'); if(P){ P.style.minHeight=''; P.classList.remove('turning'); } }
 function turnGo(){ const T=TURN.w; if(!T) return; TURN.w=null; clearTimeout(TURN.ft); const nw=$('mp'), old=T.old; if(!nw||!T.g.isConnected){ turnEnd(); return; }
-  const W=T.W, left=Math.max(.25,1-Math.abs(T.dx0)/W), dur=Math.round((150+240*left)*(+new URLSearchParams(location.search).get('turnslow')||1)), ease='transform '+dur+'ms cubic-bezier(.2,.75,.25,1)';
+  const W=T.W, left=Math.max(.25,1-Math.abs(T.dx0)/W), dur=Math.round((120+100*left)*(+new URLSearchParams(location.search).get('turnslow')||1)), ease='transform '+dur+'ms cubic-bezier(.2,.75,.25,1)';
   nw.style.transition='none'; nw.style.transform='translateX('+(T.dx0-T.dir*W)+'px)'; nw.getBoundingClientRect();
   nw.style.transition=ease; old.style.transition=ease; nw.style.transform='translateX(0)'; old.style.transform='translateX('+(T.dir*W)+'px)';
   TURN.t=setTimeout(turnEnd,dur+40); }
@@ -1745,9 +1791,9 @@ const BOOKS=[
 
 $('views').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return; const v=b.dataset.v;
   if(v==='imgriw'){ let last=''; try{ last=localStorage.getItem('mus.riwLast')||''; }catch(e){} if(Riw.cur()==='hafs'&&last&&last!=='hafs') Riw.set(last); setView('imgriw'); }
-  else { setView(v); if(Riw.cur()!=='hafs') Riw.set('hafs'); } });
+  else { setView(v); if(Riw.cur()!=='hafs'){ try{ localStorage.setItem('mus.riwLast',Riw.cur()); }catch(e){} Riw.set('hafs'); } } });
 $('psw').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return;
-  if(b.dataset.pr){ PRINT=b.dataset.pr; try{ localStorage.setItem('mus.print',PRINT); }catch(e){} setView(PRINT); if(Riw.cur()!=='hafs') Riw.set('hafs'); }
+  if(b.dataset.pr){ PRINT=b.dataset.pr; try{ localStorage.setItem('mus.print',PRINT); }catch(e){} setView(PRINT); if(Riw.cur()!=='hafs'){ try{ localStorage.setItem('mus.riwLast',Riw.cur()); }catch(e){} Riw.set('hafs'); } }
   else if(b.dataset.tf){ TFRAME=!TFRAME; try{ localStorage.setItem('mus.tframe',TFRAME?'1':'0'); }catch(e){} render(); } });
 $('page').addEventListener('click',ev=>{ if($('page').dataset.swiped||Date.now()-LPRESS<800) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&a.s>0&&o.w>=0&&!o.k.startsWith('B:')){ sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); return; } } } if(!s) return; sel=idx[s.dataset.k]; if(!sel) return; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); if(s.dataset.wi!=null&&sel.s>0) openWord(s.dataset.k,+s.dataset.wi); }); // a word of the typeset page opens the same word panel as the printed pages
 $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2').onclick=()=>go(page-1);
