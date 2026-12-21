@@ -29,7 +29,7 @@
     const f=$('riwTop')&&$('riwTop').firstElementChild, rt=((f||$('riwTop')||{}).textContent||'').replace(/\s+/g,' ');
     const r=rt.replace(/^.*?الرواية:\s*/,'').split(/\s+عن\s|\s*من طريق/)[0].trim();
     const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(hasTay()&&RS()==='taysir'?'التيسير':'ضمرة'):'١٤٠٥';
-    mb.innerHTML=BOOK+'<span></span>'; mb.lastChild.textContent=(r?r+' · ':'')+vs; }
+    mb.innerHTML=BOOK+'<span></span>'; mb.lastChild.textContent=(r?r+'، ':'')+vs; }
   function sheet(){ const s=$('musS'), on=hasTay()&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'; s.hidden=!on;
     s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rs===RS()))); }
   mb.onclick=()=>{ sheet(); d.showModal(); };
