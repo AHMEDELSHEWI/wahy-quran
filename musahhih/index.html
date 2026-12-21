@@ -2437,7 +2437,7 @@ $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden;
     try{ const SIM=new URLSearchParams(location.search).get('sim'); if(SIM) setTimeout(()=>{ for(const t of SIM.split(',')){ const [s,a,n]=t.split(':').map(Number), A=idx[s+':'+a]; if(!A) continue;
       let pos=0; for(let i=0;i<n;i++){ const sp=A.u.indexOf(' ',pos+1); pos=sp<0?A.u.length:sp; if(sp<0) break; } doneUpto[s+':'+a]=pos; }
       if(!hidden) $('hideBtn').click(); else drawOverlay(); },2500); }catch(e){}
-  }catch(e){ $('load').textContent='تعذّر تحميل نص المصحف. أعد فتح الصفحة.'; }
+  }catch(e){ console.error('start',e&&e.stack||e); const l=$('load'); if(l) l.textContent='تعذّر تحميل نص المصحف. أعد فتح الصفحة.'; }
   // the listening engine (15 MB runtime + the model) is prepared only once the first page is on the screen and the phone is idle,
   // so it never slows the opening; pressing «ابدأ التسميع» before that prepares it at once
   await Promise.race([FIRSTPAGE, new Promise(r=>setTimeout(r,6000))]);
