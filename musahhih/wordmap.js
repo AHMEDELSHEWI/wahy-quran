@@ -146,7 +146,7 @@ function analyze(D,spec){ const tries=[null,[0.47,0,1,0.62],[0,0,0.53,0.62]]; le
       r=core({data:d,W:w,H:h},spec); const fx=v=>+(c[0]+v*(c[2]-c[0])).toFixed(4), fy=v=>+(c[1]+v*(c[3]-c[1])).toFixed(4);
       r.lines=r.lines.map(([a,b])=>[fy(a),fy(b)]); r.items=r.items.map(([k,w2,x0,x1,y0,y1])=>[k,w2,fx(x0),fx(x1),fy(y0),fy(y1)]); r.notes=r.notes.map(([k,w2,x0,y0,x1,y1])=>[k,w2,fx(x0),fy(y0),fx(x1),fy(y1)]); r.frame=[fx(r.frame[0]),fy(r.frame[1]),fx(r.frame[2]),fy(r.frame[3])]; r.crop=c; r.notes=[]; }   /* beside a page inside a book the margin holds the book's own text, not notes */
     r.q=+score(r).toFixed(3); if(!best||r.q>best.q) best=r; if(!c&&r.q>=0.75) break; }
-  best.ok=best.q>=0.6; return best; }
+  const cl=best.stat.cuts?best.stat.clean/best.stat.cuts:0; best.ok=best.q>=0.6||(best.q>=0.55&&cl>=0.9&&best.stat.lines>=12); return best; }
 // ---------------- the worker ----------------
 const WSRC='const VER='+VER+';\n'+core.toString()+'\n'+score.toString()+'\n'+analyze.toString()+`
 self.onmessage=async e=>{ const {id,urls,bmp,spec,aw}=e.data; let err='';
