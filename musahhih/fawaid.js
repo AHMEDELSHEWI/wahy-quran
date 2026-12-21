@@ -155,17 +155,23 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
 const hst=()=>LS.get('mus.hifz',{plans:[],cur:null});
 const hsave=s=>LS.set('mus.hifz',s);
 function pieces(P){ const c=C(), A=c.ayat(); const ss=[]; for(let s=P.from;s<=P.to;s++) ss.push(s); if(P.dir==='b') ss.reverse();
-  const segs=[];
-  for(const s of ss){ const L=A.filter(x=>x.s===s); if(!L.length) continue;
-    if(P.unit==='a'){ for(let i=0;i<L.length;i+=P.amt){ const g=L.slice(i,i+P.amt); segs.push(g); } continue; }
-    // بالصفحات: قطع السورة على صفحاتها، ثم قسمة الصفحة أو جمع الصفحات
-    const byP=[]; L.forEach(x=>{ const p=c.pageOf(x); const last=byP[byP.length-1]; if(last&&last.p===p) last.g.push(x); else byP.push({p,g:[x]}); });
+  const segs=[], len=x=>(x.u||'').length+8;
+  if(P.unit==='a'){ for(const s of ss){ const L=A.filter(x=>x.s===s); const g0=[];
+      for(let i=0;i<L.length;i+=P.amt) g0.push(L.slice(i,i+P.amt));
+      // بقية قصيرة في آخر السورة (أقل من نصف المقدار) تُضمّ إلى ما قبلها
+      if(g0.length>1&&g0[g0.length-1].length*2<P.amt) g0[g0.length-2]=g0[g0.length-2].concat(g0.pop());
+      g0.forEach(g=>segs.push(g)); } }
+  else { // بالصفحات: الآيات بترتيب الخطة، مقطوعة على صفحات المصحف (قد تجمع الصفحة أكثر من سورة)
+    const ord=[]; ss.forEach(s=>A.forEach(x=>{ if(x.s===s) ord.push(x); }));
+    const byP=[]; ord.forEach(x=>{ const p=c.pageOf(x); const last=byP[byP.length-1]; if(last&&last.p===p) last.g.push(x); else byP.push({p,g:[x]}); });
     if(P.amt<1){ const k=Math.round(1/P.amt);
-      byP.forEach(o=>{ const g=o.g, tot=g.reduce((t,x)=>t+(x.u||'').length,0); if(g.length<=1||k<=1){ segs.push(g); return; }
-        let cur=[],acc=0,part=1; g.forEach((x,i)=>{ cur.push(x); acc+=(x.u||'').length; if(part<k&&acc>=tot*part/k&&i<g.length-1){ segs.push(cur); cur=[]; part++; } }); if(cur.length) segs.push(cur); }); }
+      byP.forEach(o=>{ const g=o.g, tot=g.reduce((t,x)=>t+len(x),0); if(g.length<=1||k<=1){ segs.push(g); return; }
+        let cur=[],acc=0,part=1;
+        g.forEach((x,i)=>{ const tgt=tot*part/k; if(cur.length&&part<k&&Math.abs(acc-tgt)<=Math.abs(acc+len(x)-tgt)&&g.length-i>=k-part){ segs.push(cur); cur=[]; part++; } cur.push(x); acc+=len(x); });
+        if(cur.length) segs.push(cur); }); }
     else { let cur=[],n=0; byP.forEach(o=>{ cur=cur.concat(o.g); n++; if(n>=P.amt){ segs.push(cur); cur=[]; n=0; } }); if(cur.length) segs.push(cur); } }
-  return segs.map(g=>({s:g[0].s,a1:g[0].a,a2:g[g.length-1].a,pg:c.pageOf(g[0]),n:g.length})); }
-const segTxt=g=>'سورة '+sname(g.s)+' '+(g.a1===g.a2?'الآية '+AR(g.a1):'من الآية '+AR(g.a1)+' إلى '+AR(g.a2))+'، صفحة '+AR(g.pg);
+  return segs.map(g=>({s:g[0].s,a1:g[0].a,s2:g[g.length-1].s,a2:g[g.length-1].a,pg:c.pageOf(g[0]),n:g.length})); }
+const segTxt=g=>(g.s2&&g.s2!==g.s?'من سورة '+sname(g.s)+' الآية '+AR(g.a1)+' إلى سورة '+sname(g.s2)+' الآية '+AR(g.a2):'سورة '+sname(g.s)+' '+(g.a1===g.a2?'الآية '+AR(g.a1):'من الآية '+AR(g.a1)+' إلى '+AR(g.a2)))+'، صفحة '+AR(g.pg);
 function isStudy(P,ds){ return P.days.includes(parseD(ds).getDay())&&!(P.skip||[]).includes(ds); }
 function schedule(P,segs){ // تاريخ كل حصة باقية: تبدأ من اليوم (أو من تاريخ البدء)، في أيام الحفظ وحدها، وما فات يُعاد توزيعه تلقائيًا
   const done=P.done.length, out=[]; let d=parseD(P.start>today()?P.start:today());
