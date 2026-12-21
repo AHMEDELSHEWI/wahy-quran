@@ -25,10 +25,22 @@ const IT={
   khalaf_al_ashir:['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','رواية حفص، وبالهامش قراءة خلف العاشر',1]};
 let M=null, LD=null; const ready=(async()=>{ try{ M=(await (await fetch('data/mushafs.json?v=1')).json()).items; }catch(e){ M={}; } try{ LD=await (await fetch('data/library.json?v=5')).json(); }catch(e){ LD={}; } })();
 const riw=()=>{ try{ return localStorage.getItem('mus.riw')||'hafs'; }catch(e){ return 'hafs'; } };
-function cur(){ const r=IT[riw()]; if(!r||!M||!M[r[0]]) return null; return {id:r[0],title:r[1],margin:!!r[2],m:M[r[0]]}; }
+const BASE={'bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334':'رواية ورش','bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333':'رواية قالون','20191016_20191016_1330':'رواية البزي','zzzzzzzzzzzzzzzzzzzzz16_20191016_1331':'رواية الدوري عن أبي عمرو',
+  '20191016_20191bbbbbbbbbbbbbbbbbbbbbb':'رواية هشام','201910xxxxxxxxxxxxxxxxxxxxxx016_1332':'رواية حفص','mashaf-khalf-an-hamzat-min-alshshatibia-hd':'رواية خلف عن حمزة','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz':'رواية أبي الحارث',
+  '20vvvvvvvvvvvvvvvvvvvvvvvvv_1333':'رواية حفص','20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv':'رواية روح','20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333':'رواية حفص'};
+function cur(){ const r=IT[riw()]; if(!r||!M||!M[r[0]]) return null; return {id:r[0],title:r[1],margin:!!r[2],base:BASE[r[0]]||'',m:M[r[0]]}; }
 function leaf(c,p){ let o=c.m.off; if(c.m.seg) for(const [a,b] of c.m.seg){ if(p>=a) o=b; } return o==null?null:p+o; }
 const W=()=>Math.max(1000,Math.min(2000,Math.ceil(Math.min(innerWidth,760)*Math.min(devicePixelRatio||1,3)/200)*200));
-function src(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); if(n==null) return ''; return 'https://archive.org/download/'+c.id+'/page/n'+n+'_w'+W()+'.jpg'; }
+// the archive's book reader pages. Some of these items answer without the header a page needs to read the picture's pixels (Dec 21,
+// Qalun's: refused with it, served without it), so the pictures are asked for plainly, and the lines are placed by the usual frame
+const pg=(c,n,w)=>'https://archive.org/download/'+c.id+'/page/n'+n+(w?'_w'+w:'')+'.jpg';
+function src(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); if(n==null) return ''; return pg(c,n,W()); }
+// other ways to the same page, tried in turn when one fails: the scan at its own size, then a smaller one
+function alts(p){ const c=cur(); if(!c) return []; const n=leaf(c,p); if(n==null) return []; return [pg(c,n,W()),pg(c,n,0),pg(c,n,600)]; }
+// the scan at its own size (about 3100 px wide): the sharpest copy there is, shown once the first picture is on the page
+function full(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n==null?'':pg(c,n,0); }
+// the volume's cover and its title page (which riwaya, and whose readings are in the margin), before al-Fatiha
+function cover(){ const c=cur(); if(!c) return []; const o=c.m.off|0, out=[]; for(let n=0;n<Math.min(o,2);n++) out.push(pg(c,n,W())); return out; }
 // the original PDF on this device: his own copy (IndexedDB) or the Android app's saved file
 const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/'; let PJS=null, DOC=null, DOCID='';
 async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs'); try{ const code=await (await fetch(PJ+'pdf.worker.min.mjs')).text(); m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}); }catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; } return PJS=m; }
@@ -52,10 +64,10 @@ function frame(img){ try{ const w=240, h=Math.round(img.naturalHeight*w/img.natu
     if(y0<0||y1-y0<h*0.5) return null; const cols=new Float32Array(w); for(let xx=0;xx<w;xx++){ let n=0; for(let y=y0;y<=y1;y++) n+=ink[y*w+xx]; cols[xx]=n/(y1-y0+1); }
     let best=[0,0], a=-1; for(let xx=0;xx<=w;xx++){ const on=xx<w&&cols[xx]>0.02; if(on&&a<0) a=xx; if(!on&&a>=0){ if(xx-a>best[1]-best[0]) best=[a,xx]; a=-1; } }
     if(best[1]-best[0]<w*0.5) return null; const k=img.naturalWidth/w; return [best[0]*k,y0*k,best[1]*k,(y1+1)*k]; }catch(e){ return null; } }
-function boxes(img,p,L,idx){ if(!L) return null; const W0=img.naturalWidth, H0=img.naturalHeight; const f=frame(img)||[W0*0.09,H0*0.1,W0*0.91,H0*0.9]; const [x0,y0,x1,y1]=f, lh=(y1-y0)/15, out=[];
+function boxes(img,p,L,idx){ if(!L) return null; const W0=img.naturalWidth, H0=img.naturalHeight; const f=frame(img)||[W0*0.09,H0*0.155,W0*0.91,H0*0.875];   // the usual frame of these pages, when the picture cannot be read const [x0,y0,x1,y1]=f, lh=(y1-y0)/15, out=[];
   L.forEach((ln,i)=>{ const top=y0+i*lh, bot=top+lh; if(typeof ln[0]==='string'){ out.push([top,bot]); return; }
     const items=[]; ln.forEach((sg,j)=>{ const [su,an,fr,to]=sg, a=idx[su+':'+an]; if(!a) return; const ws=a.u.split(' '); for(let q=fr;q<to;q++) items.push(Math.max(2,ws[q].replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').length)); if(to===ws.length) items.push(2.2); });
     const tot=items.reduce((s,v)=>s+v,0)||1, bx=[]; let r=x1; for(const v of items){ const wd=(x1-x0)*v/tot; bx.push(r-wd,r); r-=wd; } out.push([top,bot,bx]); });
   return out; }
-window.RiwPage={ready,cur,src,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
+window.RiwPage={ready,cur,src,alts,full,cover,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
 })();

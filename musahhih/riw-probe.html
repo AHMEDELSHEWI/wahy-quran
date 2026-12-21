@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص صفحات مصاحف الروايات</title><style>body{font:13px system-ui;background:#fff;color:#111;margin:6px}.r{display:flex;gap:4px;align-items:flex-start;margin:6px 0;border-bottom:1px solid #ddd;padding-bottom:6px}.r b{width:90px;flex:none}.c{width:78px;text-align:center}.c img{width:78px;display:block}.bad{color:#b00}</style></head><body>
+<div id="o">…</div><div id="t"></div>
+<script>
+// every riwaya's Damra mushaf at the given Madinah pages, its picture asked for as the program asks for it (no CORS), with its time
+const IT={'bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334':'ورش','bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333':'قالون','20191016_20191016_1330':'البزي','zzzzzzzzzzzzzzzzzzzzz16_20191016_1331':'الدوري','20191016_20191bbbbbbbbbbbbbbbbbbbbbb':'هشام','201910xxxxxxxxxxxxxxxxxxxxxx016_1332':'حفص/شعبة','mashaf-khalf-an-hamzat-min-alshshatibia-hd':'خلف','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz':'أبو الحارث','20vvvvvvvvvvvvvvvvvvvvvvvvv_1333':'حفص/أبو جعفر','20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv':'روح','20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333':'حفص/خلف العاشر'};
+const Q=new URLSearchParams(location.search), P=(Q.get('pages')||'0,1,2,3,300,604').split(',').map(Number), W=+Q.get('w')||1000;
+(async()=>{ const M=(await (await fetch('data/mushafs.json?v=1')).json()).items; const T=document.getElementById('t');
+  for(const id in IT){ const m=M[id], row=document.createElement('div'); row.className='r'; row.innerHTML='<b>'+IT[id]+'</b>'; T.appendChild(row);
+    const leaf=p=>{ if(p===0) return 0; let o=m.off; if(m.seg) for(const [a,b] of m.seg){ if(p>=a) o=b; } return o==null?null:p+o; };
+    await Promise.all(P.map(p=>new Promise(res=>{ const d=document.createElement('div'); d.className='c'; row.appendChild(d); const n=leaf(p); if(n==null){ d.textContent=p+': ساقطة'; return res(); }
+      const t=performance.now(), i=new Image(); i.onload=()=>{ d.append(i); d.insertAdjacentHTML('beforeend',p+' · '+Math.round(performance.now()-t)+'ms · '+i.naturalWidth); res(); };
+      i.onerror=()=>{ d.className='c bad'; d.textContent=p+': خطأ '+Math.round(performance.now()-t)+'ms'; res(); }; i.src='https://archive.org/download/'+id+'/page/n'+n+'_w'+W+'.jpg'; }))); }
+  document.getElementById('o').textContent='DONE'; })();
+</script></body></html>
