@@ -401,6 +401,8 @@ const Himma=(()=>{
 
   function init(ctx){ if(ctx) C=ctx; chip(); settings(); newBadges(); bar(); sync(); setInterval(webTick,60000); setTimeout(webTick,4000);
     try{ const u=new URL(location.href), w=u.searchParams.get('wird'); if(w&&/^[a-z0-9]{1,16}$/.test(w)){ u.searchParams.delete('wird'); history.replaceState(null,'',u.pathname+u.search+u.hash); setTimeout(()=>goWird(w),1500); } }catch(e){}
+    // test hook: ?wsim=67:1-67:12,2 counts those ayat as recited now, the first 2 with one red mistake each
+    try{ const ws=new URL(location.href).searchParams.get('wsim'), m=ws&&/^(\d+):(\d+)-(\d+):(\d+)(?:,(\d+))?$/.exec(ws); if(m) setTimeout(()=>{ const f=C.ayat.findIndex(a=>a.s==+m[1]&&a.a==+m[2]), t=C.ayat.findIndex(a=>a.s==+m[3]&&a.a==+m[4]); let red=+(m[5]||0); if(f>=0) for(let i=f;i<=t;i++) ayah(C.ayat[i],red-->0?[{sev:'red'}]:[]); },3000); }catch(e){}
     document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ bar(); sync(); } }); }
   return {ayah,on,off,mistake,filter,open,init,strip,range,chip,COL,onPage,goWird,ntfChanged,todayOf:id=>todayOf(G.find(g=>g.id===id))};
 })();
