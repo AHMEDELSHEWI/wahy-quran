@@ -69,5 +69,7 @@ function snap(){ try{ const hb=$('hideBtn'); if(hb&&hb.getAttribute('aria-presse
   }catch(e){} }
 document.addEventListener('load',e=>{ if(e.target&&e.target.id==='pimg') setTimeout(snap,400); },true);
 addEventListener('pagehide',snap); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') snap(); });
+// pinched larger: sideways fingers move the enlarged page; back at normal size they turn the page again
+if(window.visualViewport){ const zm=()=>B.classList.toggle('zoomed',visualViewport.scale>1.05); visualViewport.addEventListener('resize',zm); zm(); }
 const mo=$('moreBtn'); if(mo) mo.addEventListener('click',groupTools,true);
 })();
