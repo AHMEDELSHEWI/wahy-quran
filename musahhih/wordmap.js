@@ -7,10 +7,10 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=3;
+const VER=4;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
-function analyze(D,spec){
+function core(D,spec){
   const {data,W,H}=D, N=W*H, ink=new Uint8Array(N), col=new Uint8Array(N);
   for(let i=0,j=0;j<N;i+=4,j++){ const r=data[i],g=data[i+1],b=data[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r+g+b)/3;
     if(l<140&&mx-mn<80) ink[j]=1; else if(mx-mn>=55&&l<232) col[j]=1; }
@@ -36,7 +36,7 @@ function analyze(D,spec){
   const pr=new Float32Array(H); for(let y=T;y<B;y++){ let s=0; for(let x=tl;x<=tr;x++){ const j=y*W+x; s+=ink[j]+col[j]*0.7; } pr[y]=s/(tr-tl+1); }
   let tt=T, tb=B-1; while(tt<tb&&pr[tt]<0.004) tt++; while(tb>tt&&pr[tb]<0.004) tb--;
   // fifteen lines, evenly spaced: the spacing and start that put the most ink in the lines' middles and the least between them
-  const NL=(spec.lines&&spec.lines.length)||15; let best=null;   // fifteen, or the eight of the two opening pages const span=tb-tt+1;
+  const NL=(spec.lines&&spec.lines.length)||15; let best=null; const span=tb-tt+1;   // fifteen lines, or the eight of the two opening pages
   for(let k=0.9;k<=1.08;k+=0.006){ const lh=span/NL*k; for(let o=-0.35;o<=0.35;o+=0.02){ const s0=tt+o*lh-(lh*(k-1))/2; let sc=0;
       for(let i=0;i<NL;i++){ const a=s0+i*lh; let m=0,e=0,nm=0,ne=0; for(let y=Math.round(a+lh*0.3);y<a+lh*0.75;y++){ if(y>=0&&y<H){ m+=pr[y]; nm++; } } for(let y=Math.round(a-lh*0.06);y<a+lh*0.06;y++){ if(y>=0&&y<H){ e+=pr[y]; ne++; } } sc+=(nm?m/nm:0)-1.5*(ne?e/ne:0); }
       if(!best||sc>best[0]) best=[sc,s0,lh]; } }
@@ -44,6 +44,7 @@ function analyze(D,spec){
   // ---- connected pieces of ink in a band (for rings and margin notes)
   // dil: each inked pixel widened by one, so a ring broken by the scan is still one piece
   function pieces(xa,xb,ya,yb,dil){ xa=Math.max(0,Math.floor(xa)); xb=Math.min(W-1,Math.ceil(xb)); ya=Math.max(0,Math.floor(ya)); yb=Math.min(H-1,Math.ceil(yb));
+    if(xb<xa||yb<ya) return {out:[],lab:new Int32Array(0),xa,ya,w:0};
     const w=xb-xa+1, h=yb-ya+1, lab=new Int32Array(w*h), out=[], st=[], mk=new Uint8Array(w*h); let n=0;
     for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const j=(y+ya)*W+x+xa; if(ink[j]||col[j]){ if(dil){ for(let dy=-dil;dy<=dil;dy++) for(let dx=-dil;dx<=dil;dx++){ const X=x+dx,Y=y+dy; if(X>=0&&Y>=0&&X<w&&Y<h) mk[Y*w+X]=1; } } else mk[y*w+x]=1; } }
     for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const j=(y+ya)*W+x+xa; if(!mk[y*w+x]||lab[y*w+x]) continue; n++; lab[y*w+x]=n; st.push(y*w+x); let c=0,cc=0,X0=x,X1=x,Y0=y,Y1=y;
@@ -89,7 +90,7 @@ function analyze(D,spec){
   if(rmed) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>Math.abs((r[1]-r[0])-rmed)<=rmed*0.16+1);
   spec.lines.forEach((ln,i)=>{ const [a,b]=lines[i]; if(!ln) return;
     if(ln.banner){ items.push([ln.banner,0,tl,tr,a,b]); return; }
-    stat.lines++; const p=profile(i), words=ln.items.filter(t=>!t.m), want=ln.items.length-words.length, rg=RG[i]; stat.ringsWant+=want; stat.ringsFound+=rg.length;
+    stat.lines++; const p=profile(i), words=ln.items.filter(t=>!t.m), want=ln.items.length-words.length, rg=RG[i]; stat.ringsWant+=want; stat.ringsFound+=rg.length; if(want) stat.linesWithRings=(stat.linesWithRings||0)+1;
     const out=[]; // [k,w,x0,x1]
     const runSplit=(run,left,right)=>{ if(!run.length) return; const bx=split(p,left,right,run.map(t=>t.s)); run.forEach((t,q)=>{ const x=bx[q]; if(x) out.push([t.k,t.w,x[0],x[1]]); }); };
     if(rg.length&&rg.length===want){ stat.ringsOk++; let right=tr, k=0, run=[];
@@ -133,8 +134,21 @@ function analyze(D,spec){
   const nx=x=>+(x/W).toFixed(4), ny=y=>+(y/H).toFixed(4);
   return {v:VER,lines:lines.map(([a,b])=>[ny(a),ny(b)]),items:items.map(it=>[it[0],it[1],nx(it[2]),nx(it[3]+1),ny(it[4]),ny(it[5])]),notes:notes.map(n=>[n[0],n[1],nx(n[2]),ny(n[3]),nx(n[4]+1),ny(n[5])]),frame:[nx(tl),ny(s0),nx(tr+1),ny(s0+NL*lh)],stat}; }
 
+// The page may hold more than the mushaf: al-Kamil al-Mufassal prints the Madinah page in the upper half, on the outer side, with
+// its readings around it (his report Dec 21: taps there opened other words). The whole picture is read first; when the lines and
+// ayah numbers do not agree with the Madinah page, its upper halves are read too, and the best reading is kept. A reading that
+// still does not agree is marked untrusted, so no wrong word is ever opened from it.
+// no ring found at all counts as half: the ring reader failed, not the words
+function score(r){ const s=r.stat, rw=s.ringsWant&&s.ringsFound?s.ringsOk/Math.max(1,s.linesWithRings||s.ringsWant):0.5; return (s.framed?0.15:0)+0.5*Math.min(1,rw)+0.35*(s.cuts?s.clean/s.cuts:0); }
+function analyze(D,spec){ const tries=[null,[0.47,0,1,0.62],[0,0,0.53,0.62]]; let best=null;
+  for(const c of tries){ let r; if(!c) r=core(D,spec); else { const X0=Math.round(c[0]*D.W), Y0=Math.round(c[1]*D.H), X1=Math.round(c[2]*D.W), Y1=Math.round(c[3]*D.H), w=X1-X0, h=Y1-Y0, d=new Uint8ClampedArray(w*h*4);
+      for(let y=0;y<h;y++) d.set(D.data.subarray(((y+Y0)*D.W+X0)*4,((y+Y0)*D.W+X1)*4),y*w*4);
+      r=core({data:d,W:w,H:h},spec); const fx=v=>+(c[0]+v*(c[2]-c[0])).toFixed(4), fy=v=>+(c[1]+v*(c[3]-c[1])).toFixed(4);
+      r.lines=r.lines.map(([a,b])=>[fy(a),fy(b)]); r.items=r.items.map(([k,w2,x0,x1,y0,y1])=>[k,w2,fx(x0),fx(x1),fy(y0),fy(y1)]); r.notes=r.notes.map(([k,w2,x0,y0,x1,y1])=>[k,w2,fx(x0),fy(y0),fx(x1),fy(y1)]); r.frame=[fx(r.frame[0]),fy(r.frame[1]),fx(r.frame[2]),fy(r.frame[3])]; r.crop=c; r.notes=[]; }   /* beside a page inside a book the margin holds the book's own text, not notes */
+    r.q=+score(r).toFixed(3); if(!best||r.q>best.q) best=r; if(!c&&r.q>=0.75) break; }
+  best.ok=best.q>=0.6; return best; }
 // ---------------- the worker ----------------
-const WSRC='const VER='+VER+';\n'+analyze.toString()+`
+const WSRC='const VER='+VER+';\n'+core.toString()+'\n'+score.toString()+'\n'+analyze.toString()+`
 self.onmessage=async e=>{ const {id,urls,bmp,spec,aw}=e.data; let err='';
   const read=async b=>{ const s=Math.min(1,(aw||1000)/b.width), W=Math.round(b.width*s), H=Math.round(b.height*s), c=new OffscreenCanvas(W,H), x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); return analyze({data:d.data,W,H},spec); };
   try{ if(bmp){ self.postMessage({id,r:await read(bmp)}); return; }
@@ -161,13 +175,14 @@ async function put(key,v){ const d=await db(); if(!d) return; try{ d.transaction
 const MEM=new Map(), PEND=new Map();
 // the words of one page: key names the mushaf and its picture; urls are tried in turn (they must allow reading their pixels),
 // or bmp is the page already drawn (from the PDF on this device)
-async function page(o){ const key=o.key+':v'+VER+(o.tag?':'+o.tag:''); if(o.fresh){ MEM.delete(key); } if(MEM.has(key)) return MEM.get(key); if(PEND.has(key)) return PEND.get(key);
-  const pr=(async()=>{ let r=o.fresh?null:await get(key); if(r&&r.v===VER){ MEM.set(key,r); return r; }
+async function page(o){ const key=o.key+':v'+VER+(o.tag?':'+o.tag:''); if(o.fresh){ MEM.delete(key); } if(MEM.has(key)){ const r=MEM.get(key); return r.ok===false?{err:'untrusted '+r.q,r}:r; } if(PEND.has(key)) return PEND.get(key);
+  const pr=(async()=>{ const chk=r=>r.ok===false?{err:'untrusted '+r.q,r}:r;   // a reading that does not agree with the Madinah page opens no word
+    let r=o.fresh?null:await get(key); if(r&&r.v===VER){ MEM.set(key,r); return chk(r); }
     let urls=o.urls||[]; if(o.arch&&!o.bmp){ try{ urls=(await archiveUrls(...o.arch)).concat(urls); }catch(e){} }
     const kind=u=>(String(u).split('#k=')[1]||'o'), rk='mus.wmr.'+(o.arch?o.arch[0]:'');
     if(o.arch){ let pref=''; try{ pref=localStorage.getItem(rk)||''; }catch(e){} if(pref) urls=urls.filter(u=>kind(u)===pref).concat(urls.filter(u=>kind(u)!==pref)); }
     const sp=spec(o.lines,o.idx); sp.mark=o.mark||[]; const m=await run({urls,bmp:o.bmp,spec:sp,aw:o.aw||1000},o.bmp?[o.bmp]:[]);
-    if(m.r&&m.r.items&&m.r.items.length){ m.r.src=m.u||''; if(o.arch&&m.u) try{ localStorage.setItem(rk,kind(m.u)); }catch(e){} MEM.set(key,m.r); put(key,m.r); return m.r; }
+    if(m.r&&m.r.items&&m.r.items.length){ m.r.src=m.u||''; if(o.arch&&m.u) try{ localStorage.setItem(rk,kind(m.u)); }catch(e){} MEM.set(key,m.r); put(key,m.r); return chk(m.r); }
     return {err:m.err||'empty'}; })();
   PEND.set(key,pr); try{ return await pr; } finally{ PEND.delete(key); } }
 // the items in the picture's own pixels, as the page code counts them
