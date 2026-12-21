@@ -207,7 +207,7 @@ header .vmic.on{background:#c0392b;color:#fff}
 .bb .bd.g{background:#2e9e4a}
 .bbar .fab{flex:0 0 auto;width:64px;height:64px;margin:-28px 6px 0;border:4px solid #fff}
 body{padding-bottom:92px}
-.pg-img .pic{margin:0 auto;position:relative}.pic .crop{position:relative}
+.pg-img .pic{margin:0 auto;position:relative}.pic .crop{position:relative}.crop.ld #pimg{position:absolute;left:0;top:0}.pic img.plo{width:100%;height:auto;display:block}
 .gbub{position:fixed;z-index:60;max-height:62vh;overflow:auto;max-width:min(92vw,420px);background:#fffef8;color:#1d2b24;border:1.5px solid #c9a646;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px 10px;font-size:18px;line-height:1.75;direction:rtl;text-align:right}
 .gbub .gw{font-family:var(--qfont,'Amiri Quran',serif);font-size:24px;color:#0b5a40;margin-bottom:4px}.gbub .gm{margin-top:6px}.gbub .gb{font-size:13px;color:#6b6b6b}.gbub .gx{position:absolute;top:4px;left:8px;border:0;background:none;font-size:22px;color:#777}
 .gbub .gs{font-size:12px;color:#8a8a8a;margin-top:8px;border-top:1px solid #eee;padding-top:4px}.pic img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -321,7 +321,7 @@ dialog{animation:none!important}
 <script>window.ICO={"mic": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6\"/></svg>", "stop": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"1.5\" fill=\"currentColor\"/></svg>", "eyeoff": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3l18 18M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 9 4.5 10 7a12 12 0 0 1-3.2 4.3M6.6 6.6C4.4 8 2.8 10 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2\"/></svg>", "eye": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12c1-2.5 5-7 10-7s9 4.5 10 7c-1 2.5-5 7-10 7S3 14.5 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "review": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 3-6.7L3 8\"/><path d=\"M3 3v5h5M12 7v5l3 2\"/></svg>", "list": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h12M9 12h12M9 18h12\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>", "book": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 5c3-1 6-1 10 1 4-2 7-2 10-1v14c-3-1-6-1-10 1-4-2-7-2-10-1z\"/><path d=\"M12 6v14\"/></svg>", "head": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 14v-2a8 8 0 0 1 16 0v2\"/><rect x=\"2.5\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/><rect x=\"17.5\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/></svg>", "check": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.5 2.5L16 9.5\"/></svg>", "gear": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>", "play": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M10 9.5v5l4.5-2.5z\" fill=\"currentColor\"/></svg>", "radio": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 8l10-5\"/><circle cx=\"8\" cy=\"14\" r=\"2\"/><path d=\"M14 13h4M14 16h4\"/></svg>"};</script>
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=31"></script>
 <script src="riwaya.js?v=16"></script><script src="mqcut.js?v=3"></script>
-<script src="scan1405.js?v=48"></script>
+<script src="scan1405.js?v=49"></script>
 <script src="mushafs.js?v=8"></script>
 <script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=3"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
 <script src="wordrules.js?v=3"></script><script src="tafsir.js?v=4"></script><script src="ada.js?v=4"></script><script src="durus.js?v=6"></script><script src="himma.js?v=12"></script>
@@ -477,13 +477,22 @@ const Own=(()=>{ const C='own-v1', KEY='mus.own', WMIN=1500, WMAX=3200, PJ='http
   setTimeout(ui,0);
   return {on,fail:p=>{ bad.add(p); },isOwn:u=>String(u||'').includes('own/')};
 })();
-async function offlineAll(kind){ const btn=$(kind==='taj'?'offTaj':'offPlain'); if(!('caches' in window)){ $('offState').textContent='هذا المتصفح لا يسمح بالحفظ.'; return; }
-  btn.disabled=true; const c=await caches.open('pages-v1'); let done=0, fail=0; const src=p=>kind==='taj'?IMGSET.imgtaj.src(p):IMGSET[PRINT].src(p);
-  const all=[...Array(604)].map((_,i)=>i+1), next=async()=>{ while(all.length){ const p=all.shift(), url=new URL(src(p),document.baseURI).href;
-      try{ if(!(await c.match(url))){ const r=await fetch(url); if(r.ok) await c.put(url,r); else fail++; } done++; }catch(e){ fail++; }
-      $('offState').textContent='جارٍ التحميل: '+AR(done)+' من ٦٠٤ صفحة'+(fail?' ('+AR(fail)+' لم تُحمَّل)':'')+'…'; } };
-  await Promise.all([next(),next(),next(),next()]);
-  $('offState').textContent=(fail?'تم تحميل '+AR(604-fail)+' صفحة، و'+AR(fail)+' لم تُحمَّل. اضغط الزر مرة أخرى لإكمالها.':'تم! '+(kind==='taj'?'مصحف التجويد':'طبعة المصحف')+' كله محفوظ على جهازك ويُفتح بدون إنترنت.'); btn.disabled=false; }
+// the whole print saved on the phone: by the button, or by itself in the background once the first page is shown (his rule: every
+// book at full quality and offline). Nearest pages to the one open come first; a page already saved is not asked for again.
+let OFFRUN=null;
+async function offlineAll(kind,auto){ const btn=$(kind==='taj'?'offTaj':'offPlain'); if(!('caches' in window)){ if(!auto) $('offState').textContent='هذا المتصفح لا يسمح بالحفظ.'; return; }
+  if(OFFRUN){ if(auto||OFFRUN.kind===kind) return; } const me=OFFRUN={kind,stop:false};
+  try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}
+  if(btn) btn.disabled=true; const c=await caches.open('pages-v1'); let done=0, fail=0; const src=p=>kind==='taj'?IMGSET.imgtaj.src(p):IMGSET[PRINT].src(p);
+  const p0=Math.max(1,Math.min(604,page||1)), all=[...Array(604)].map((_,i)=>i+1).sort((a,b)=>Math.abs(a-p0)-Math.abs(b-p0));
+  const say=t=>{ if(!auto||done<604) $('offState').textContent=t; };
+  const next=async()=>{ while(all.length&&!me.stop){ const p=all.shift(), url=new URL(src(p),document.baseURI).href;
+      try{ if(!(await c.match(url))){ const r=await fetch(url,{mode:'cors'}); if(r.ok) await c.put(url,r); else fail++; } done++; }catch(e){ fail++; }
+      if(done%4===0||!all.length) say((auto?'تُحفظ صفحات '+(kind==='taj'?'مصحف التجويد':'طبعة المصحف')+' على جهازك لتُفتح فورًا ودون إنترنت: ':'جارٍ التحميل: ')+AR(done)+' من ٦٠٤ صفحة'+(fail?' ('+AR(fail)+' لم تُحمَّل)':'')+'…'); } };
+  await Promise.all(auto?[next(),next()]:[next(),next(),next(),next()]); OFFRUN=null;
+  $('offState').textContent=(fail?'تم تحميل '+AR(604-fail)+' صفحة، و'+AR(fail)+' لم تُحمَّل. اضغط الزر مرة أخرى لإكمالها.':'تم! '+(kind==='taj'?'مصحف التجويد':'طبعة المصحف')+' كله محفوظ على جهازك ويُفتح بدون إنترنت.'); if(btn) btn.disabled=false; }
+setTimeout(()=>FIRSTPAGE.then(()=>setTimeout(()=>{ try{ if(navigator.connection&&navigator.connection.saveData) return; if(Own.on()) return; if(!IMGSET[PRINT]||!IMGSET[PRINT].scan) return;
+  if(new URLSearchParams(location.search).has('nooff')) return; offlineAll('plain',true); }catch(e){} },6000)),0);
 $('offTaj').onclick=()=>offlineAll('taj'); $('offPlain').onclick=()=>offlineAll('plain');
 // ---------- compare with a reference reciter: his audio, and each long sound in harakat, yours beside his ----------
 const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=null;
@@ -915,8 +924,8 @@ let FIRSTPAGE_R; const FIRSTPAGE=new Promise(r=>FIRSTPAGE_R=r); setTimeout(()=>F
 function setView(v){ if(v==='print'||v==='text'||v==='imggreen') v=PRINT; view=v; aligned=false; try{localStorage.setItem('mus.view4',v)}catch(e){} render(); }
 function chipClass(a){ const k=a.s+':'+a.a, e=lastErrs[k]||[]; let c=''; if(e.some(x=>x.sev==='red')) c='red'; else if(e.length) c='yellow'; else if(doneUpto[k]) c='done'; return 'chip '+c+(sel===a?' sel':''); }
 // ---------- real page pictures with marks drawn on the words ----------
-const IMGSET={imggreen:{src:p=>ScanGreen.src(p),scan:true,an:()=>ScanGreen}, // the same Complex's print with the green band of pink flowers on white paper (public upload on the Internet Archive)
-              img1405:{src:p=>Scan1405.src(p),scan:true,an:()=>Scan1405}, // the King Fahd Complex 1405H print (green and gold border, public upload on the Internet Archive)
+const IMGSET={imggreen:{src:p=>ScanGreen.src(p),half:p=>ScanGreen.half(p),alt:p=>ScanGreen.iiif(p,'full'),scan:true,an:()=>ScanGreen}, // the same Complex's print with the green band of pink flowers on white paper (public upload on the Internet Archive)
+              img1405:{src:p=>Scan1405.src(p),half:p=>Scan1405.half(p),alt:p=>Scan1405.iiif(p,'full'),scan:true,an:()=>Scan1405}, // the King Fahd Complex 1405H print (green and gold border, public upload on the Internet Archive)
               imgtaj:{src:p=>'../assets/mushaf_pages/'+p+'.jpg',boxes:'data/boxes-taj.json?v=2',lay:'data/layouttaj.json?v=1'}};
 const SETDATA={}; const BSTATE={};
 try{ const p0=Math.max(1,Math.min(604,+new URLSearchParams(location.search).get('page')||+localStorage.getItem('mus.page')||1)), u0=IMGSET[view]&&IMGSET[view].src(p0);
@@ -1023,7 +1032,9 @@ function overlayHTML(v,W,H){
   return h; }
 function cropOf(S,pp,W){ const C=S&&S.crop; if(!C||!W) return null; let c=C[pp]||C[pp-2]||C[pp+2]; if(!c){ const o=C[pp-1]||C[pp+1]; if(o) c=[W-o[2],o[1],W-o[0],o[3]]; } // a page not read yet borrows its neighbour's frame (same side first); a facing page has its margin on the other side
   if(!c) return null; const [x0,y0,x1,y1]=c, cw=x1-x0, ch=y1-y0; return {ar:cw+' / '+ch, ratio:cw/ch, css:'position:absolute;left:'+(-x0/cw*100).toFixed(3)+'%;top:'+(-y0/ch*100).toFixed(3)+'%;width:'+(W/cw*100).toFixed(3)+'%'}; }
-function applyCrop(pv,pp){ const S=SETDATA[pv], im=$('pimg'), pic=im&&im.closest('.pic'), cr=pic&&pic.querySelector('.crop'), W=(im&&im.naturalWidth)||(S&&S.nat&&S.nat[0]), k=cr&&cropOf(S,pp,W); if(!k) return;
+function crop0Of(pv,pp,W){ try{ const A=IMGSET[pv]&&IMGSET[pv].an&&IMGSET[pv].an(); if(!A||!A.crop0) return null; const N=A.nat, im=$('pimg'); W=W||(N&&N[0]); const H=(im&&im.naturalHeight)||(N&&W?N[1]*W/N[0]:0);
+    const c=A.crop0(pp,W,H); return c?cropOf({crop:{[pp]:c}},pp,W):null; }catch(e){ return null; } }
+function applyCrop(pv,pp){ const S=SETDATA[pv], im=$('pimg'), pic=im&&im.closest('.pic'), cr=pic&&pic.querySelector('.crop'), W=(im&&im.naturalWidth)||(S&&S.nat&&S.nat[0])||(IMGSET[pv]&&IMGSET[pv].scan&&(()=>{ try{ const N=IMGSET[pv].an().nat; return N&&N[0]; }catch(e){ return 0; } })()), k=cr&&(cropOf(S,pp,W)||crop0Of(pv,pp,W)); if(!k) return;
   pic.style.aspectRatio=k.ar; pic.style.overflow='hidden'; pic.dataset.ratio=k.ratio; cr.style.cssText=k.css; }
 // the word boxes of a scanned page, read from the picture once; also run when the text is hidden later on a page whose boxes were not read
 function scanBoxes(ni,pv,pp){ const S=SETDATA[pv]; if(!IMGSET[pv]||!IMGSET[pv].scan||!LAY||!S||S.boxes[pp]||!ni||!ni.naturalWidth) return false;
@@ -1105,12 +1116,26 @@ function sharpenImg(im){ im.dataset.sh='1'; try{ const W=im.naturalWidth,H=im.na
   const D=x.getImageData(0,0,W,H), s=D.data, o=new Uint8ClampedArray(s), a=0.7;
   for(let y=1;y<H-1;y++) for(let xx=1;xx<W-1;xx++){ const i=(y*W+xx)*4; for(let k=0;k<3;k++){ const v=s[i+k]*(1+4*a)-a*(s[i+k-4]+s[i+k+4]+s[i+k-W*4]+s[i+k+W*4]); o[i+k]=v; } }
   D.data.set(o); x.putImageData(D,0,0); c.toBlob(b=>{ if(!b||!im.isConnected) return; const old=im.dataset.blob; im.dataset.blob=URL.createObjectURL(b); im.src=im.dataset.blob; if(old) URL.revokeObjectURL(old); },'image/png'); }catch(e){} }
+// a page not on the phone yet: its half-size picture (back in a second or two) holds the page's place until the full one comes,
+// so the page box never stands empty or changes its size
+function halfFirst(pv,pp,src){ const PS=IMGSET[pv]; if(!PS||!PS.half||ASRUN()||Own.isOwn(src)) return; const ni=$('pimg'); if(!ni||(ni.complete&&ni.naturalWidth)) return;
+  const put=()=>{ const n2=$('pimg'); if(n2!==ni||(ni.complete&&ni.naturalWidth)) return; const cr=ni.parentNode; if(!cr||cr.querySelector('.plo')) return;
+    const h=new Image(); h.className='plo'; h.alt=''; h.decoding='async'; h.onload=()=>{ if(!h.isConnected) return; const pl=cr.closest('.pic')&&cr.closest('.pic').querySelector('.pload'); if(pl) pl.remove(); };
+    h.onerror=()=>h.remove(); h.src=PS.half(pp); cr.classList.add('ld'); cr.insertBefore(h,ni); };
+  if('caches' in window) caches.match(src).then(r=>{ if(!r) put(); }).catch(put); else put(); }
 function renderImage(list){
   const src=IMGSET[view].src(page), im=$('pimg');
   if(!im || im.dataset.src!==src){
     let h='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic">'+(IMGSET[view].scan&&!ASRUN()?'<div class="pload">جارٍ تحميل الصفحة…</div>':'')+'<div class="crop"><img id="pimg"'+(IMGSET[view].scan?' crossorigin="anonymous"'+(ASRUN()?'':' style="opacity:0"'):'')+' data-src="'+src+'" alt="صفحة '+AR(page)+' من مصحف المدينة" src="'+src+'"><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>';
-    slide=''; $('page').className='page pg-img'; const pv0=ASRUN()&&document.querySelector('#pnext .pic'); $('page').innerHTML=h; applyCrop(view,page); if(ASRUN()){ const np=$('pimg').closest('.pic'); if(pv0&&!np.style.aspectRatio&&pv0.style.aspectRatio) np.style.aspectRatio=pv0.style.aspectRatio; fitPage(); }
-    const ni=$('pimg'), pv=view, pp=page; ni.onload=()=>{ const S=SETDATA[pv]; if(!(ASRUN()&&!hidden)) scanBoxes(ni,pv,pp); if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); ni.style.opacity=''; { const pl=ni.closest('.pic')&&ni.closest('.pic').querySelector('.pload'); if(pl) pl.remove(); } drawOverlay(); fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R(); if(pv==='img1405'&&!Own.isOwn(ni.dataset.src)&&!ni.dataset.sh&&S&&S.boxes&&S.boxes[pp]&&!new URLSearchParams(location.search).has('nosharp')) sharpenImg(ni); }; ni.onerror=()=>{ if(Own.isOwn(ni.dataset.src)){ Own.fail(pp); ni.dataset.src=IMGSET[pv].src(pp); ni.src=ni.dataset.src; return; } const n=(IMGFAIL[pv+':'+pp]=(IMGFAIL[pv+':'+pp]||0)+1); if(n===1&&IMGSET[pv].scan){ ni.src=IMGSET[pv].src(pp)+'?r='+Date.now(); return; } if(pv==='imggreen'&&window.Scan1405) view='img1405'; else if(pv!=='imgtaj') view='imgtaj'; else { imagesOk=false; view='text'; } markViews(); render(); };
+    slide=''; $('page').className='page pg-img'; const pv0=ASRUN()&&document.querySelector('#pnext .pic'); $('page').innerHTML=h; applyCrop(view,page); halfFirst(view,page,src); if(ASRUN()){ const np=$('pimg').closest('.pic'); if(pv0&&!np.style.aspectRatio&&pv0.style.aspectRatio) np.style.aspectRatio=pv0.style.aspectRatio; fitPage(); }
+    const ni=$('pimg'), pv=view, pp=page;
+    // the page is shown as soon as its picture is here; reading its words (a second or two on a phone) comes just after,
+    // unless the text is hidden, when the cover must be on the page before the page is seen
+    const after=()=>{ const S=SETDATA[pv]; if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); drawOverlay(); fitPage(); if(pv==='img1405'&&!Own.isOwn(ni.dataset.src)&&!ni.dataset.sh&&S&&S.boxes&&S.boxes[pp]&&!new URLSearchParams(location.search).has('nosharp')) sharpenImg(ni); };
+    ni.onload=()=>{ const reveal=()=>{ ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc){ pc.querySelectorAll('.pload,.plo').forEach(e=>e.remove()); const cr=pc.querySelector('.crop'); if(cr) cr.classList.remove('ld'); } };
+      if(hidden||ni.dataset.sh||ASRUN()){ if(!(ASRUN()&&!hidden)) scanBoxes(ni,pv,pp); applyCrop(pv,pp); reveal(); after(); alignOnce(); turnReady(); FIRSTPAGE_R(); return; }
+      applyCrop(pv,pp); reveal(); fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R();
+      setTimeout(()=>{ if($('pimg')!==ni) return; scanBoxes(ni,pv,pp); after(); },TURN.w||TURN.g?450:40); }; ni.onerror=()=>{ if(Own.isOwn(ni.dataset.src)){ Own.fail(pp); ni.dataset.src=IMGSET[pv].src(pp); ni.src=ni.dataset.src; return; } const n=(IMGFAIL[pv+':'+pp]=(IMGFAIL[pv+':'+pp]||0)+1); if(n===1&&IMGSET[pv].scan){ ni.src=IMGSET[pv].alt?IMGSET[pv].alt(pp):IMGSET[pv].src(pp)+'?r='+Date.now(); return; } if(pv==='imggreen'&&window.Scan1405) view='img1405'; else if(pv!=='imgtaj') view='imgtaj'; else { imagesOk=false; view='text'; } markViews(); render(); };
     if(!SETDATA[view]) loadSet(view).then(drawOverlay).catch(()=>{});
   }
   drawOverlay(); markWhere(); if(IMGSET[view].scan){ const PS=IMGSET[view], P0=page, im0=$('pimg'); const pre=()=>{ if(page!==P0) return; for(const q of [P0+1,P0-1,P0+2,P0+3,P0-2]) if(q>=1&&q<=604){ const i=new Image(); i.crossOrigin='anonymous'; try{ i.fetchPriority='low'; }catch(e){} i.decoding='async'; i.src=PS.src(q); } };
@@ -1227,7 +1252,7 @@ function fitPage(){ // the whole page between the info line and the bottom bar, 
   const bar=document.querySelector('.bbar'), bh=bar?bar.getBoundingClientRect().height:0, ph=$('pinfo')?$('pinfo').getBoundingClientRect().height:0, avail=innerHeight-bh-ph-26-(($('pslide')&&$('pslide').offsetHeight)||0);
   if(avail<200) return; const im=$('pimg'); let asOn=false; try{ asOn=AS.on; }catch(e){}
   if(asOn){ const pic=im&&im.closest('.pic'); if(pic) pic.style.maxWidth='760px'; const mp=$('mp'); if(mp&&!mp.classList.contains('imgwrap')){ mp.style.maxWidth=''; mp.style.margin=''; } return; }
-  if(im&&im.naturalWidth){ const pic=im.closest('.pic'); if(pic){ const rt=+pic.dataset.ratio||im.naturalWidth/im.naturalHeight; pic.style.maxWidth=Math.max(240,Math.min(760,avail*rt))+'px'; } return; }
+  if(im&&(im.naturalWidth||(im.closest('.pic')&&+im.closest('.pic').dataset.ratio))){ const pic=im.closest('.pic'); if(pic){ const rt=+pic.dataset.ratio||im.naturalWidth/im.naturalHeight; pic.style.maxWidth=Math.max(240,Math.min(760,avail*rt))+'px'; } return; }
   const mp=$('mp'); if(!mp||mp.classList.contains('imgwrap')) return; mp.style.maxWidth=''; mp.style.margin=''; const h=mp.getBoundingClientRect().height, w=mp.getBoundingClientRect().width;
   if(h>avail&&w){ mp.style.maxWidth=Math.max(240,w*avail/h)+'px'; mp.style.margin='0 auto'; fit(); } }
 let aligned=false;
@@ -1634,7 +1659,8 @@ $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2'
 (()=>{ const r=$('pRange'), b=$('pBub'); if(!r) return;
   const lab=n=>{ const a=ayahsOfPage(n)[0]; return (a?'سورة '+D.names[a.s-1]+'، ':'')+'صفحة '+AR(n); };
   const show=()=>{ if(!D) return; const n=+r.value; b.textContent=lab(n); b.hidden=false; const w=r.getBoundingClientRect().width, f=(n-1)/603; b.style.right=Math.max(0,Math.min(w-b.offsetWidth,f*w-b.offsetWidth/2))+'px'; };
-  r.addEventListener('input',()=>{ r.dataset.drag='1'; show(); });
+  let pf=null; const pre=()=>{ const n=+r.value; try{ const PS=IMGSET[view]; if(!PS||!PS.scan) return; const u=PS.src(n); if(Own.isOwn(u)) return; const i=new Image(); i.crossOrigin='anonymous'; i.src=u; if(PS.half){ const h=new Image(); h.src=PS.half(n); } }catch(e){} };
+  r.addEventListener('input',()=>{ r.dataset.drag='1'; show(); clearTimeout(pf); pf=setTimeout(pre,220); });   // the page under the finger starts coming before the finger is lifted
   r.addEventListener('change',()=>{ delete r.dataset.drag; b.hidden=true; const n=+r.value; if(n!==page) go(n); });
   r.addEventListener('pointerup',()=>{ setTimeout(()=>{ if(r.dataset.drag){ delete r.dataset.drag; b.hidden=true; const n=+r.value; if(n!==page) go(n); } },0); });
 })();

@@ -9,8 +9,16 @@
 function make(CFG){
   const LASTF=[null,null]; const F=CFG.F, ITEM=CFG.item, OFF=CFG.off, COL=!!CFG.colour;
   function id(p){ const n=String(p+OFF).padStart(4,'0'); return encodeURIComponent(ITEM+'/'+F+'_jp2.zip/'+F+'_jp2/'+F+'_'+n+'.jp2'); }
+  // the archive's book reader gives the same picture as its image server, two to four times sooner (Dec 21: 4–9 s against 9–22 s
+  // for a page not asked for lately); reduce=1 is the half-size picture, back in about 1–3 s, shown while the full one comes
+  function br(p,red){ const n=String(p+OFF).padStart(4,'0'); return 'https://archive.org/download/'+encodeURIComponent(ITEM)+'/'+encodeURIComponent(F+'_jp2.zip')+'/'+encodeURIComponent(F+'_jp2')+'/'+encodeURIComponent(F+'_'+n+'.jp2')+'&ext=jpg&reduce='+red; }
+  function iiif(p,w){ w=w||CFG.w||1400; return 'https://iiif.archive.org/image/iiif/2/'+id(p)+'/full/'+(w==='full'?'full':w+',')+'/0/default.jpg'; } // the archive refuses sizes wider than the scan
   function src(p,w){ if(CFG.own&&!w&&window.OWNSRC){ const u=window.OWNSRC(p); if(u) return u; } // the user's own copy, kept on the device only
-    w=w||CFG.w||1400; return 'https://iiif.archive.org/image/iiif/2/'+id(p)+'/full/'+(w==='full'?'full':w+',')+'/0/default.jpg'; } // the archive refuses sizes wider than the scan
+    w=w||CFG.w||1400; return w==='full'&&CFG.br?br(p,0):iiif(p,w); }
+  const half=p=>CFG.br?br(p,1):iiif(p,380);
+  // the usual frame of this side of the book, so a page not read yet is cut and sized before its picture comes
+  function crop0(p,W,H){ const f=CFG.fb&&CFG.fb[p%2?1:0]; W=W||(CFG.nat&&CFG.nat[0]); H=H||(CFG.nat&&CFG.nat[1]); if(!f||!W||!H) return null;
+    const o=[f[4]*W,f[5]*H,f[6]*W,f[7]*H]; return [Math.max(0,o[0]-W*0.012),Math.max(0,o[1]-H*0.058),Math.min(W,o[2]+W*0.012),Math.min(H,o[3]+H*0.045)]; }
 
   // ---------- reading the picture ----------
   // ink: dark text; blk: the darkest ink; mid: the soft grey of the ayah-number rings; cream: the text area's paper
@@ -398,13 +406,13 @@ function make(CFG){
   // the page's own ayah-number ornament with its middle left empty, for the typeset page to write its numbers in
   function ornament(){ if(!TPL) return null; try{ const c=document.createElement('canvas'); c.width=TPL.S; c.height=TPL.S; const x=c.getContext('2d');
     x.putImageData(new ImageData(TPL.rgba,TPL.S,TPL.S),0,0); x.beginPath(); x.arc(TPL.rcx+0.5,TPL.rcy+0.5,TPL.rin*1.08,0,Math.PI*2); x.fillStyle='#fff'; x.fill(); return c.toDataURL('image/png'); }catch(e){ return null; } }
-  return {src,analyze,OFF,ornament,carried,hasTpl:W=>!!loadT(W)};
+  return {src,iiif,half,crop0,nat:CFG.nat||null,analyze,OFF,ornament,carried,hasTpl:W=>!!loadT(W)};
 }
 // his own printed 1405 copy (his scans, Dec 17 2026, kept private): green and gold diamond border on cream paper, ayah numbers in
 // rounded hexagons with a light green fill, brown arabesque surah headers. The public scan of that very print is
 // «02. مصحف المدينة الإصدار القديم - 1405_1985» in item mushaf_madinah_tercetak (picture = page + 2, 759 px wide).
-window.Scan1405=make({own:1,F:'02. مصحف المدينة الإصدار القديم - 1405_1985',item:'mushaf_madinah_tercetak',off:2,colour:1,rules:0.05,w:'full',span:[0.835,0.835],
+window.Scan1405=make({own:1,F:'02. مصحف المدينة الإصدار القديم - 1405_1985',item:'mushaf_madinah_tercetak',off:2,colour:1,rules:0.05,w:'full',br:1,nat:[759,1100],span:[0.835,0.835],
   fb:[[0.1765,0.1227,0.9130,0.8909,0.1252,0.0873,0.9644,0.9264],[0.0856,0.1273,0.8221,0.8964,0.0329,0.0909,0.8748,0.9318]]}); // usual frame of even and odd pages (median of the 577 pages read, Dec 18)
 window.Scan1405Old=make({F:'مصحف المدينة القديم',item:'20260824_20260824_1513',off:1}); // the copy shown until Dec 17 (picture = page + 1)
-window.ScanGreen=make({F:'مصحف المدينة الطبعة الخضراء',item:'20230112_20230112_0812',off:2,colour:1,w:'full'});
+window.ScanGreen=make({F:'مصحف المدينة الطبعة الخضراء',item:'20230112_20230112_0812',off:2,colour:1,w:'full',br:1});
 })();
