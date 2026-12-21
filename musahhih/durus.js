@@ -63,9 +63,9 @@ window.Durus=(()=>{
   // نوع خطأ البرنامج → أنواع التصحيح المكتوبة
   const EK={madd:['madd'],ghunnah:['ghunnah','noon_meem','idgham'],shadda:['idgham','sifa','haraka'],haraka:['haraka'],delete:['letter_dropped','word_error'],insert:['letter_added','word_error'],sakt:['waqf_ibtida','rhythm'],tajweed:['qalqala','tafkhim_tarqiq','idgham','noon_meem','sifa'],letter:['makhraj','sifa','tafkhim_tarqiq','hamz','letter_dropped']};
   let ALLC=null;
-  function allClips(){ if(ALLC) return ALLC; ALLC=[]; if(TK&&TK.items) for(const k in TK.items) for(const r of TK.items[k]) if(r[5]&&r.length>11) ALLC.push([k,r]); return ALLC; }
+  function allClips(){ if(ALLC) return ALLC; ALLC=[]; if(TK&&TK.items) for(const k in TK.items) for(const r of TK.items[k]) if(r[5]&&r[12]) ALLC.push([k,r]); return ALLC; }
   function clipFor(a,word,kind){ if(!TK||!TK.items) return null; const w=norm(word), same=r=>w&&r[3]&&(norm(r[3])===w||norm(r[3]).includes(w)||w.includes(norm(r[3])));
-    const here=(TK.items[a.s+':'+a.a]||[]).filter(r=>r[5]&&r.length>11);
+    const here=(TK.items[a.s+':'+a.a]||[]).filter(r=>r[5]&&r[12]);
     let r=here.find(same); if(r) return {r,k:a.s+':'+a.a,how:'word'};
     const ks=EK[kind]||EK.letter;
     // the same word elsewhere, then the same kind of mistake (in this ayah, then anywhere), steady pick per word
@@ -73,7 +73,8 @@ window.Durus=(()=>{
     r=here.find(x=>ks.includes(x[4])); if(r) return {r,k:a.s+':'+a.a,how:'kind'};
     L=allClips().filter(x=>ks.includes(x[1][4])); if(!L.length) return null;
     let h=0; for(const c of (w||kind||'')) h=(h*31+c.charCodeAt(0))>>>0; const x=L[h%L.length]; return {r:x[1],k:x[0],how:'kind'}; }
-  function clipHTML(a,word,kind,box,names){ const c=clipFor(a,word,kind); if(!c) return ''; const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
+  // his rule (Dec 21): no video that may carry ads, so a clip plays only from an ad-free source (row[12] = audio address); YouTube clips stay hidden
+  function clipHTML(a,word,kind,box,names){ const c=clipFor(a,word,kind); if(!c||!c.r[12]) return ''; const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
     const who=r[2]===1?'الشيخ صابر عبد الحكم':'د. أيمن سويد';
     const what=c.how==='word'?'متصلٌ أخطأ في «'+esc(r[3])+'» ('+esc(n)+' '+AR(ay)+')':'خطأ من النوع نفسه ('+esc(KN[r[4]]||'تنبيه')+') في «'+esc(r[3])+'»، '+esc(n)+' '+AR(ay);
     return '<div style="margin-top:6px"><button class="play" data-ada="'+esc(r[0])+'" data-t="'+r[10]+'" data-e="'+r[11]+'" data-box="'+box+'">▶ اسمع تصحيح الشيخ<span class="small"> · '+AR(r[11]-r[10])+' ثانية</span></button>'
