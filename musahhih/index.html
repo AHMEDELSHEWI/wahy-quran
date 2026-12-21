@@ -2131,7 +2131,7 @@ async function startLive(){
   const Ctx=window.AudioContext||window.webkitAudioContext; let ac;
   try{ ac=new Ctx({sampleRate:16000}); }catch(e){ ac=new Ctx(); }
   const src=ac.createMediaStreamSource(stream), proc=ac.createScriptProcessor(2048,1,1), rs=new Engine.Resampler(ac.sampleRate);
-  const prior=ayat.indexOf(sel||ayahsOfPage(page)[0]);
+  const prior=ayat.indexOf(sel&&pageOf(sel)===page?sel:ayahsOfPage(page)[0]); LIVEPG=0;   // the page he is on, not an ayah picked earlier on another page
   const NI=EXTRA.length===2?ayat.length:-1, NB=EXTRA.length===2?ayat.length+1:-1; PRE={}; drawPre();
   const tr=new Engine.Tracker({ayat:TAY,vocab:D.vocab,run:runModel,locator:LOC,prior,isti:NI,basm:NB});
   live={stream,ac,proc,tr,busy:false,timer:0,stopping:false,lags:[]};
@@ -2146,17 +2146,23 @@ async function startLive(){
   $('lst').textContent='اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.'; $('lat').textContent='';
   live.timer=setTimeout(loop,300); Himma.on(); SessRec.start(stream); $('hintBtn').hidden=!hidden;
 }
+// while he recites, the page he is on stays put: it turns by itself only when he reads on from its last ayah into the next page,
+// or once he has recited a whole ayah elsewhere (never on a first guess, a similar ayah, or a stumble)
+let LIVEPG=0;
+function liveTurn(a,done){ const p=pageOf(a); if(p===page){ LIVEPG=0; return; }
+  const on=sel&&sel.s>0&&pageOf(sel)===page, seq=on&&p===page+1&&ayat.indexOf(a)===ayat.indexOf(sel)+1;
+  if(seq||done){ LIVEPG=0; go(p); } else LIVEPG=p; }
 function handleStep(r){
   if(!r) return; const tr=live?live.tr:null;
   for(const e of r.events){
     const a=e.ai!=null?TAY[e.ai]:null, k=a?a.s+':'+a.a:'';
     if(e.t==='maybe') $('lst').textContent='أظن أني وجدت موضعك… استمر في القراءة.';
-    else if(e.t==='located'){ if(a.s>0){ sel=a; if(pageOf(a)!==page) go(pageOf(a)); $('lst').textContent='وجدتك: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a)+'. تابِع القراءة وأنا أتابعك كلمة كلمة.'; } else { PRE[k]={state:'l'}; drawPre(); $('lst').textContent='أسمع '+preName(a)+'…'; } }
+    else if(e.t==='located'){ if(a.s>0){ liveTurn(a,false); sel=a; $('lst').textContent='وجدتك: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a)+'. تابِع القراءة وأنا أتابعك كلمة كلمة.'; } else { PRE[k]={state:'l'}; drawPre(); $('lst').textContent='أسمع '+preName(a)+'…'; } }
     else if(e.t==='search') $('lst').textContent='أبحث عن الموضع الذي تقرؤه…';
     else if(e.t==='nobasmala'){ delete PRE['0:2']; drawPre(); }
     else if(e.t==='lost') $('lst').textContent='انتقلتَ إلى موضع آخر… أبحث عنه الآن.';
     else if(e.t==='commit'&&tr){ lastErrs[k]=Himma.filter(Flags.apply(a,Riw.adjust(a,RiwX.adjust(a,(tr.errs[k]||[]).map(x=>Object.assign({},x)))))).map(x=>Object.assign({},x,{sev:'yellow'})); }   // while the ayah is read, marks are provisional (yellow): the whole-ayah judgement at its end decides
-    else if(e.t==='ayah'){ delete doneUpto[k]; if(a.s>0&&tr){ if(e.audio) Cmp.keep(a,e.audio.length>30*16000?e.audio.subarray(e.audio.length-30*16000):e.audio); else Cmp.keepLive(a,tr.stream); }
+    else if(e.t==='ayah'){ delete doneUpto[k]; if(a&&a.s>0&&LIVEPG&&pageOf(a)===LIVEPG) liveTurn(a,true); if(a.s>0&&tr){ if(e.audio) Cmp.keep(a,e.audio.length>30*16000?e.audio.subarray(e.audio.length-30*16000):e.audio); else Cmp.keepLive(a,tr.stream); }
       if(a.s>0&&e.audio){ secondLook(a,e); } else { Tas.ayah(a,e.errs); a.judgedFrom=fromOf(a,e.g0); show(a,e.errs.slice(),null,true); a.judgedFrom=0; if(a.s>0&&(lastErrs[k]||[]).some(x=>x.sev==='red')) Himma.mistake(); }
       if(a.s===0){ const st=e.errs.some(x=>x.sev==='red')?'r':e.errs.length?'y':'d'; PRE[k]={state:st};
         if(a.a===2){ const s2=e.basmFor>=0&&TAY[e.basmFor]?TAY[e.basmFor].s:null; if(s2) BSTATE[s2]=st; }
@@ -2166,7 +2172,7 @@ function handleStep(r){
   if(tr&&r.mode==='track'&&tr.ai>=0&&tr.ai<ayat.length){
     const a=ayat[tr.ai], k=a.s+':'+a.a;
     PScore.track(pageOf(a));
-    if(sel!==a){ sel=a; if(pageOf(a)!==page) go(pageOf(a)); $('lst').textContent='تابِع: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a)+'.'; }
+    if(sel!==a){ liveTurn(a,false); sel=a; $('lst').textContent='تابِع: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a)+'.'; }
     // a page that is hidden shows only what was heard: never more on a jump the tracker has not confirmed, and never less afterwards
     if(r.events.some(e=>e.t==='located'&&e.g>0)) HOLD=k;
     if(HOLD===k&&r.events.some(e=>e.t==='commit'&&TAY[e.ai]===a&&e.to>e.from)) HOLD=null;
