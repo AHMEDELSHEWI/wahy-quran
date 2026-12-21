@@ -1140,7 +1140,7 @@ function renderImage(list){
   const src=IMGSET[view].src(page), im=$('pimg');
   if(!im || im.dataset.src!==src){
     let h='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic">'+(IMGSET[view].scan&&!ASRUN()?'<div class="pload">جارٍ تحميل الصفحة…</div>':'')+'<div class="crop"><img id="pimg"'+(IMGSET[view].scan?' crossorigin="anonymous"'+(ASRUN()?'':' style="opacity:0"'):'')+' data-src="'+src+'" alt="صفحة '+AR(page)+' من مصحف المدينة" src="'+src+'"><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>';
-    slide=''; $('page').className='page pg-img'; const pv0=ASRUN()&&document.querySelector('#pnext .pic'); $('page').innerHTML=h; applyCrop(view,page); if(!ASRUN()) fitPage(); halfFirst(view,page,src); if(ASRUN()){ const np=$('pimg').closest('.pic'); if(pv0&&!np.style.aspectRatio&&pv0.style.aspectRatio) np.style.aspectRatio=pv0.style.aspectRatio; fitPage(); }
+    slide=''; $('page').className='page pg-img'; const pv0=ASRUN()&&document.querySelector('#pnext .pic'); $('page').innerHTML=h; applyCrop(view,page); if(!ASRUN()){ fitPage(); if($('pimg').closest('.pic').dataset.ratio) alignOnce(); } halfFirst(view,page,src); if(ASRUN()){ const np=$('pimg').closest('.pic'); if(pv0&&!np.style.aspectRatio&&pv0.style.aspectRatio) np.style.aspectRatio=pv0.style.aspectRatio; fitPage(); }
     const ni=$('pimg'), pv=view, pp=page;
     // the page is shown as soon as its picture is here; reading its words (a second or two on a phone) comes just after,
     // unless the text is hidden, when the cover must be on the page before the page is seen
