@@ -1844,7 +1844,7 @@ const BOOKS=[
     return best&&best.sc>=2?best:null; }
   function bookSay(t,cx,cy){ let b=$('gbub'); if(!b){ b=document.createElement('div'); b.id='gbub'; b.className='gbub'; document.body.appendChild(b); } b.innerHTML='<button class="gx" aria-label="إغلاق">×</button><div>'+t+'</div>'; b.hidden=false; b.querySelector('.gx').onclick=()=>{ b.hidden=true; };
     const r=b.getBoundingClientRect(); b.style.left=Math.min(Math.max(8,cx-r.width/2),innerWidth-r.width-8)+'px'; b.style.top=Math.max(8,cy-r.height-28)+'px'; }
-  (()=>{ const V=$('dmV'); let t=null, t2=null, x0=0, y0=0, n=0; const stop=()=>{ clearTimeout(t); clearTimeout(t2); t=t2=null; };
+  const bookTapInit=()=>{ const V=$('dmV'); if(!V) return; let t=null, t2=null, x0=0, y0=0, n=0; const stop=()=>{ clearTimeout(t); clearTimeout(t2); t=t2=null; };
     V.addEventListener('pointerdown',e=>{ n++; stop(); if(n>1||!doc) return; const el=e.target.closest&&e.target.closest('.pg'); if(!el) return; x0=e.clientX; y0=e.clientY;
       t=setTimeout(async()=>{ t=null; let R=null; try{ R=await bookWords(el,x0,y0); }catch(_){ } if(!R) return; if(R.none){ bookSay('صفحات هذا الملف صور بلا نص مكتوب فيه، فلا تُقرأ كلماتها بعد.',x0,y0); return; }
         const m=bookMatch(R); if(!m){ bookSay('«'+esc(R.out[0].toks[R.out[0].at]||'')+'»: لم أجدها في نص القرآن عند هذا الموضع.',x0,y0); return; }
@@ -1852,7 +1852,7 @@ const BOOKS=[
         t2=setTimeout(()=>{ t2=null; const b=$('gbub'); if(b) b.hidden=true; window.MushafWord&&window.MushafWord(q.k,q.w,x0,y0,false); },550); },250); });
     V.addEventListener('pointermove',e=>{ if((t||t2)&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
     const up=()=>{ n=Math.max(0,n-1); stop(); }; V.addEventListener('pointerup',up); V.addEventListener('pointercancel',up);
-    V.addEventListener('contextmenu',e=>{ if(doc&&e.target.closest&&e.target.closest('.pg')) e.preventDefault(); }); })();
+    V.addEventListener('contextmenu',e=>{ if(doc&&e.target.closest&&e.target.closest('.pg')) e.preventDefault(); }); };
   window.BookOpenTest=url=>{ document.getElementById('dmD').classList.add('on'); $('dmF').hidden=true; $('dmV').hidden=false; return openPdf(url); };
   window.BookTapTest=async(n,fx,fy)=>{ const el=$('dmV').querySelector('.pg[data-n="'+n+'"]'); if(!el) return 'no page'; const r=el.getBoundingClientRect(); const R=await bookWords(el,r.left+fx*r.width,r.top+fy*r.height); if(!R) return 'no text at point'; if(R.none) return 'picture only'; const m=bookMatch(R); return {toks:R.out[0].toks,at:R.out[0].at,match:m&&QW[m.g],sc:m&&m.sc}; };
   function pgNow(){ const V=$('dmV'), f=V.querySelector('.pg'); if(!f||!doc) return 1; return Math.min(doc.numPages,Math.max(1,Math.round(V.scrollTop/(f.offsetHeight+6))+1)); }
@@ -1892,6 +1892,7 @@ const BOOKS=[
   const close=()=>{ d.classList.remove('on'); stopPoll(); $('dmF').src='about:blank'; ++task; if(io){ io.disconnect(); io=null; } vis.clear(); if(doc){ try{ doc.destroy(); }catch(e){} doc=null; } $('dmV').replaceChildren(); if(cur) cur.value=''; };
   $('dmX').onclick=()=>{ try{ AS.close(); }catch(e){} close(); }; $('zAS').onclick=()=>AS.open(); $('zIn').onclick=()=>setZoom(1); $('zOut').onclick=()=>setZoom(-1);
   $('dmV').addEventListener('scroll',()=>{ clearTimeout(showPg.t); showPg.t=setTimeout(showPg,80); },{passive:true});
+  bookTapInit();
   $('zPg').onclick=()=>{ if(!doc) return; const v=prompt('اكتب رقم الصفحة (من ١ إلى '+AR(doc.numPages)+')'); const n=parseInt(String(v||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)),10); if(n>=1&&n<=doc.numPages){ const f=$('dmV').querySelector('.pg'); $('dmV').scrollTop=(n-1)*(f.offsetHeight+6); } };
   function online(id){ const [item,book]=id.split('/'); $('dmV').hidden=true; $('dmZ').hidden=true; $('dmTabs').hidden=true; const F=$('dmF'); F.hidden=false;
     F.src=book?'https://archive.org/details/'+item+'/'+encodeURIComponent(book)+'/mode/1up?ui=embed&wrapper=false':'https://archive.org/embed/'+item; }
