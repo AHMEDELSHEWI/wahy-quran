@@ -25,7 +25,7 @@ function parse(t){ const W=new Map(), roots=new Map(), lems=new Map();
     for(const line of t.split(/\r?\n/)){ if(line.charCodeAt(0)!==40) continue; const p=line.split('\t'); const m=/^\((\d+):(\d+):(\d+):(\d+)\)/.exec(p[0]); if(!m) continue;
       const k=m[1]+':'+m[2], w=+m[3]; let A=W.get(k); if(!A){ A=[]; W.set(k,A); } let wd=A[w-1]; if(!wd){ wd=A[w-1]={seg:[],root:'',lem:'',pos:''}; }
       const F=(p[3]||'').split('|'), seg={f:p[1],t:p[2],k:F[0],F}; wd.seg.push(seg);
-      if(F[0]==='STEM'){ wd.pos=p[2]; for(const x of F){ if(x.startsWith('ROOT:')) wd.root=ar(x.slice(5)); else if(x.startsWith('LEM:')) wd.lem=ar(x.slice(4)); } } }
+      if(F[0]==='STEM'){ wd.pos=p[2]; for(const x of F){ if(x.startsWith('ROOT:')) wd.root=ar(x.slice(5)).replace(/ا/g,'أ'); else if(x.startsWith('LEM:')) wd.lem=ar(x.slice(4)); } } }
     for(const [k,A] of W){ const [s,a]=k.split(':').map(Number); A.forEach((wd,i)=>{ if(!wd) return; wd.form=ar(wd.seg.map(x=>x.f).join(''));
       if(wd.root){ const key=rk(wd.root); let r=roots.get(key); if(!r){ r=[]; r.disp=wd.root; roots.set(key,r); } r.push({s,a,w:i,lem:wd.lem,pos:wd.pos}); }
       if(wd.lem){ const n=(lems.get(wd.lem)||0)+1; lems.set(wd.lem,n); } }); }
@@ -58,7 +58,7 @@ function describe(wd){ const out=[];
     const has=x=>F.includes(x), sp=(F.find(x=>x.startsWith('SP:'))||'').slice(3);
     let d=POS[s.t]||s.t;
     if(s.t==='V'){ d=(has('IMPV')?'فعل أمر':has('IMPF')?'فعل مضارع':'فعل ماضٍ')+(has('PASS')?' مبني للمجهول':'');
-      const mood=F.find(x=>x.startsWith('MOOD:')); if(mood) d+=({'MOOD:IND':'، مرفوع','MOOD:SUBJ':'، منصوب','MOOD:JUS':'، مجزوم'})[mood]||'';
+      const mood=F.find(x=>x.startsWith('MOOD:')); if(mood) d+=({'MOOD:IND':'، مرفوع','MOOD:SUBJ':'، منصوب','MOOD:JUS':'، مجزوم'})[mood]||''; else if(has('IMPF')) d+='، مرفوع';
       const fm=F.find(x=>/^\(\w+\)$/.test(x)); if(fm&&FORM[fm]) d+='، '+FORM[fm]; }
     else if(s.t==='N'||s.t==='ADJ'||s.t==='PN'){ if(has('PCPL')) d=(has('ACT')?'اسم فاعل':'اسم مفعول'); else if(has('VN')) d='مصدر';
       if(s.t==='ADJ'&&has('PCPL')) d+=' (صفة)';
