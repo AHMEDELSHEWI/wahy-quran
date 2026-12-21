@@ -207,7 +207,7 @@ header .vmic.on{background:#c0392b;color:#fff}
 .bb .bd.g{background:#2e9e4a}
 .bbar .fab{flex:0 0 auto;width:64px;height:64px;margin:-28px 6px 0;border:4px solid #fff}
 body{padding-bottom:92px}
-.pg-img .pic{margin:0 auto;position:relative}.pic .crop{position:relative}.crop.ld #pimg{position:absolute;left:0;top:0}.pic img.plo{width:100%;height:auto;display:block}.vtop .views.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}.views.seg.three button{font-size:13.5px}.riwtop{text-align:center;font-size:13.5px;color:#6b5a2e;margin:2px auto 4px}.riwfr{border:0;background:none;color:#1f6f5c;font:inherit;font-size:14px;text-decoration:underline;padding:6px 8px;cursor:pointer}.riwn{font-size:14px;color:#555;margin:8px auto;max-width:640px;line-height:1.9;text-align:right}.riwn .go{margin:4px 0}.riwmiss{padding:40px 16px;color:#8a7a50;text-align:center;aspect-ratio:0.66}
+.pg-img .pic{margin:0 auto;position:relative}.pic .crop{position:relative}.crop.ld #pimg{position:absolute;left:0;top:0}.pic img.plo{width:100%;height:auto;display:block}.vtop .views.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}.views.seg.three button{font-size:13.5px}.riwtop{text-align:center;font-size:13.5px;color:#6b5a2e;margin:2px auto 4px}.prepl{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12.5px;color:#6b6b6b;margin:2px auto 6px;max-width:640px}.prepl button{border:1px solid #cfe3da;background:#f4faf7;color:#1f6f5c;border-radius:14px;padding:3px 10px;font:inherit;font-size:12.5px}.riwfr{border:0;background:none;color:#1f6f5c;font:inherit;font-size:14px;text-decoration:underline;padding:6px 8px;cursor:pointer}.riwn{font-size:14px;color:#555;margin:8px auto;max-width:640px;line-height:1.9;text-align:right}.riwn .go{margin:4px 0}.riwmiss{padding:40px 16px;color:#8a7a50;text-align:center;aspect-ratio:0.66}
 .gbub{position:fixed;z-index:60;max-height:62vh;overflow:auto;max-width:min(92vw,420px);background:#fffef8;color:#1d2b24;border:1.5px solid #c9a646;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px 10px;font-size:18px;line-height:1.75;direction:rtl;text-align:right}
 .gbub .gw{font-family:var(--qfont,'Amiri Quran',serif);font-size:24px;color:#0b5a40;margin-bottom:4px}.gbub .gm{margin-top:6px}.gbub .gb{font-size:13px;color:#6b6b6b}.gbub .gx{position:absolute;top:4px;left:8px;border:0;background:none;font-size:22px;color:#777}
 .gbub .gs{font-size:12px;color:#8a8a8a;margin-top:8px;border-top:1px solid #eee;padding-top:4px}.pic img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -258,7 +258,7 @@ dialog{animation:none!important}
 <section>
 <div class="qbar" id="qbar" hidden></div>
 <div class="vrow"><div class="vtop"><div class="views seg" id="views"><button data-v="print">طبعة ١٤٠٥</button><button data-v="imgtaj">مصحف التجويد</button><button data-v="imgriw" hidden>مصحف الرواية</button></div><button class="where wtop" id="where" aria-label="فهرس السور والأجزاء والصفحات"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg><span>الفهرس</span></button></div><div class="tools2"><button class="riwTop" id="riwTop" aria-haspopup="dialog" aria-label="اختر الرواية"></button></div><div class="riwRmz" id="riwRmz"></div></div><div class="psw" id="psw" hidden></div><div class="pirow"><button class="pinfo" id="pinfo" aria-label="السورة والجزء والحزب، اضغط للفهرس"></button><button class="asq" id="asTop" aria-label="التمرير التلقائي" title="التمرير التلقائي"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 5 5-5M7 13l5 5 5-5"/></svg></button></div>
-<div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جارٍ تحميل نص المصحف…</div></div><div class="mutbox" id="mutbox" hidden></div><div class="pslide" id="pslide"><input type="range" id="pRange" min="1" max="604" step="1" value="1" aria-label="الانتقال إلى صفحة"><div class="pbub" id="pBub" hidden></div></div>
+<div class="pre" id="pre" style="display:none"></div><div class="page" id="page"><div class="status" id="load">جارٍ تحميل نص المصحف…</div></div><div class="mutbox" id="mutbox" hidden></div><div class="pslide" id="pslide"><input type="range" id="pRange" min="1" max="604" step="1" value="1" aria-label="الانتقال إلى صفحة"><div class="pbub" id="pBub" hidden></div></div><div class="prepl" id="prepL" hidden><span id="prepT"></span><button id="prepB" type="button"></button></div>
 <div class="pnav" hidden><button id="prev2">‹ السابقة</button><button id="next2">التالية ›</button></div>
 <div class="nav nav-bottom" hidden>
 <button class="big" id="prev" aria-label="الصفحة السابقة">‹ السابقة</button>
@@ -532,8 +532,7 @@ async function offlineAll(kind,auto){ const btn=$(kind==='taj'?'offTaj':'offPlai
       if(done%4===0||!all.length) say((auto?'تُحفظ صفحات '+(kind==='taj'?'مصحف التجويد':'طبعة المصحف')+' على جهازك لتُفتح فورًا ودون إنترنت: ':'جارٍ التحميل: ')+AR(done)+' من ٦٠٤ صفحة'+(fail?' ('+AR(fail)+' لم تُحمَّل)':'')+'…'); } };
   await Promise.all(auto?[next(),next()]:[next(),next(),next(),next()]); OFFRUN=null;
   $('offState').textContent=(fail?'تم تحميل '+AR(604-fail)+' صفحة، و'+AR(fail)+' لم تُحمَّل. اضغط الزر مرة أخرى لإكمالها.':'تم! '+(kind==='taj'?'مصحف التجويد':'طبعة المصحف')+' كله محفوظ على جهازك ويُفتح بدون إنترنت.'); if(btn) btn.disabled=false; }
-setTimeout(()=>FIRSTPAGE.then(()=>setTimeout(()=>{ try{ if(navigator.connection&&navigator.connection.saveData) return; if(Own.on()) return; if(!IMGSET[PRINT]||!IMGSET[PRINT].scan) return;
-  if(new URLSearchParams(location.search).has('nooff')) return; offlineAll('plain',true); }catch(e){} },6000)),0);
+setTimeout(()=>FIRSTPAGE.then(()=>setTimeout(()=>{ try{ if(view==='imgriw') riwBackground(); else if(IMGSET[PRINT]&&IMGSET[PRINT].scan&&!/[?&]noprep=1/.test(location.search)) PREP.background(PRINT); }catch(e){} },1500)),0);
 $('offTaj').onclick=()=>offlineAll('taj'); $('offPlain').onclick=()=>offlineAll('plain');
 // ---------- compare with a reference reciter: his audio, and each long sound in harakat, yours beside his ----------
 const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=null;
@@ -1228,12 +1227,30 @@ const PREP=(()=>{ const M=new Map(), C='mus-prep-v1'; let WK=null, WN=0; const W
   // only the pages near the one open stay in memory
   function around(pv,p){ for(const q of [p+1,p-1,p+2,p+3,p-2]) if(q>=1&&q<=604) get(pv,q,IMGSET[pv].src(q)).catch(()=>{});
     const shown=($('pimg')||{}).src; for(const [k,e] of M) if(e.r&&e.r.url&&(e.pv!==pv||Math.abs(e.q-p)>3)&&e.r.url!==shown){ URL.revokeObjectURL(e.r.url); M.delete(k); } }
-  // the rest of the print, made ready on the device little by little while the reader stays on a page, nearest pages first
-  let BG=null; function background(pv){ if(BG||/[?&]nooff=1/.test(location.search)||(navigator.connection&&navigator.connection.saveData)||!('caches' in window)) return;
-    BG=(async()=>{ const cache=await caches.open(C), have=new Set((await cache.keys()).map(r=>r.url)); const P0=page, L=[]; for(let d=0;d<604;d++){ if(P0+d<=604) L.push(P0+d); if(d&&P0-d>=1) L.push(P0-d); }
-      for(const q of L){ if(view!==pv) break; if(have.has(ckey(pv,q)+'.json')) continue; const src=IMGSET[pv].src(q); if(Own.isOwn(src)) continue; await idle(); await new Promise(r=>setTimeout(r,400)); try{ await make(pv,q,src,false); }catch(e){} }
-      BG=null; })(); }
+  // the whole print made ready on the device from the moment the program opens, three pages at a time, nearest pages first;
+  // pages already done are kept, so it carries on after the program is closed and opened again
+  function background(pv){ BGJ.start('print:'+pv,async(job)=>{ const cache=await caches.open(C), have=new Set((await cache.keys()).map(r=>r.url)); const L=nearest(page).filter(q=>!have.has(ckey(pv,q)+'.json'));
+      job.total=604; job.done=604-L.length; job.say();
+      const run=async()=>{ while(L.length&&job.go()){ const q=L.shift(), src=IMGSET[pv].src(q); if(!Own.isOwn(src)){ try{ await make(pv,q,src,false); }catch(e){} } job.done++; job.say(); } };
+      await Promise.all([run(),run(),run()]); }); }
   return {get,ready,around,background}; })();
+function nearest(P0){ const L=[]; for(let d=0;d<604;d++){ if(P0+d<=604) L.push(P0+d); if(d&&P0-d>=1) L.push(P0-d); } return L; }
+// one background job at a time, shown in one quiet line under the page slider, with a pause that is remembered
+const BGJ=(()=>{ let J=null; const off=()=>/[?&]nooff=1/.test(location.search)||(navigator.connection&&navigator.connection.saveData)||!('caches' in window);
+  const paused=()=>{ try{ return localStorage.getItem('mus.prepPause')==='1'; }catch(e){ return false; } };
+  function line(){ const L=$('prepL'); if(!L) return; if(!J){ L.hidden=true; return; } L.hidden=false; const lab=J.name.startsWith('riw:')?'تجهيز مصحف الرواية للعمل دون إنترنت':'تجهيز المصحف للعمل دون إنترنت';
+    if(J.done>=J.total){ $('prepT').textContent='المصحف كله جاهز على جهازك، ويُفتح دون إنترنت.'; $('prepB').hidden=true; setTimeout(()=>{ if(J&&J.done>=J.total){ J=null; line(); } },4000); return; }
+    $('prepT').textContent=lab+': '+AR(J.done)+' من '+AR(J.total)+(paused()?' (موقوف)':''); $('prepB').hidden=false; $('prepB').textContent=paused()?'متابعة':'إيقاف مؤقت'; }
+  function start(name,fn){ if(off()) return; if(J&&J.name===name&&!J.ended) return; if(J) J.stop=true;
+    const job=J={name,done:0,total:604,stop:false,ended:false,go:()=>!job.stop&&!paused(),say:()=>{ if(J===job) line(); }}; navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});
+    job.say(); if(paused()) return; Promise.resolve(fn(job)).catch(()=>{}).finally(()=>{ job.ended=true; job.say(); }); }
+  addEventListener('click',e=>{ if(!e.target.closest||!e.target.closest('#prepB')) return; const p=paused(); try{ localStorage.setItem('mus.prepPause',p?'0':'1'); }catch(x){} if(p&&J){ const n=J.name; J.ended=true; J=null; (n.startsWith('riw:')?riwBackground:()=>PREP.background(n.slice(6)))(); } else line(); });
+  return {start}; })();
+// the riwaya's own mushaf saved on the device page by page in the same way (the pictures as the archive gives them)
+function riwBackground(){ const c=window.RiwPage&&RiwPage.cur(); if(!c) return; BGJ.start('riw:'+c.id,async(job)=>{ const cache=await caches.open('pages-v1'), L0=nearest(page), L=[];
+    for(const q of L0){ const u=RiwPage.src(q); if(u&&!(await cache.match(u))) L.push(u); } job.total=604; job.done=604-L.length; job.say();
+    const run=async()=>{ while(L.length&&job.go()){ const u=L.shift(); try{ const r=await fetch(u,{mode:'no-cors'}); if(r.type==='opaque'||r.ok) await cache.put(u,r); }catch(e){} job.done++; job.say(); } };
+    await Promise.all([run(),run(),run()]); }); }
 let LASTTOUCH=0; addEventListener('pointerdown',()=>{ LASTTOUCH=Date.now(); },true);
 
 // a page not on the phone yet: its half-size picture (back in a second or two) holds the page's place until the full one comes,
@@ -1286,7 +1303,7 @@ function renderImage(list){
       const pc=ni.closest('.pic'); if(pc){ pc.style.aspectRatio=''; pc.innerHTML='<div class="riwmiss">'+(RiwPage.leaf(pp)==null?'هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف.':navigator.onLine?'تعذَّر تحميل هذه الصفحة من أرشيف الإنترنت بعد عدة محاولات.<br><button class="go" id="riwRetry">أعد المحاولة</button>':'لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.')+'</div>'; const b=$('riwRetry'); if(b) b.onclick=()=>{ const im=$('pimg'); render(); }; } return; } if(Own.isOwn(ni.dataset.src)){ Own.fail(pp); ni.dataset.src=IMGSET[pv].src(pp); ni.src=ni.dataset.src; return; } const n=(IMGFAIL[pv+':'+pp]=(IMGFAIL[pv+':'+pp]||0)+1); if(n===1&&IMGSET[pv].scan){ ni.src=IMGSET[pv].alt?IMGSET[pv].alt(pp):IMGSET[pv].src(pp)+'?r='+Date.now(); return; } if(pv==='imggreen'&&window.Scan1405) view='img1405'; else if(pv!=='imgtaj') view='imgtaj'; else { imagesOk=false; view='text'; } markViews(); render(); };
     if(!SETDATA[view]) loadSet(view).then(drawOverlay).catch(()=>{});
   }
-  drawOverlay(); markWhere(); if(IMGSET[view].scan||IMGSET[view].riw){ const PS=IMGSET[view], P0=page, im0=$('pimg'); const pre=()=>{ if(page!==P0) return; if(PS.scan&&!ASRUN()&&!/[?&]noprep=1/.test(location.search)){ PREP.around(view,P0); PREP.background(view); return; } for(const q of [P0+1,P0-1,P0+2,P0+3,P0-2]) if(q>=1&&q<=604){ const u=PS.src(q); if(KEEPIMG.has(u)) continue; const i=new Image(); if(PS.scan) i.crossOrigin='anonymous'; try{ i.fetchPriority='low'; }catch(e){} i.decoding='async'; i.src=u; i.decode().catch(()=>{}); KEEPIMG.set(u,i); if(KEEPIMG.size>10) KEEPIMG.delete(KEEPIMG.keys().next().value); } };
+  drawOverlay(); markWhere(); if(IMGSET[view].scan||IMGSET[view].riw){ const PS=IMGSET[view], P0=page, im0=$('pimg'); const pre=()=>{ if(page!==P0) return; if(PS.scan&&!ASRUN()&&!/[?&]noprep=1/.test(location.search)){ PREP.around(view,P0); PREP.background(view); return; } if(PS.riw) riwBackground(); for(const q of [P0+1,P0-1,P0+2,P0+3,P0-2]) if(q>=1&&q<=604){ const u=PS.src(q); if(KEEPIMG.has(u)) continue; const i=new Image(); if(PS.scan) i.crossOrigin='anonymous'; try{ i.fetchPriority='low'; }catch(e){} i.decoding='async'; i.src=u; i.decode().catch(()=>{}); KEEPIMG.set(u,i); if(KEEPIMG.size>10) KEEPIMG.delete(KEEPIMG.keys().next().value); } };
     if(im0&&!(im0.complete&&im0.naturalWidth)) im0.addEventListener('load',()=>setTimeout(pre,60),{once:true}); else setTimeout(pre,60); }
   const show = sel && list.includes(sel) ? sel : null;
   // no text of the ayah is written under the page (his ask, Dec 18: the words are read on the page itself); only the button to its look-alikes
