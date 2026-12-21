@@ -40,7 +40,7 @@ const sk=x=>qn(x).replace(/ا/g,'');
         let best=-1, bs=0; const lo=Math.max(0,last-3), hi=Math.min(A.length,last+900);
         for(let i=lo;i<hi;i++){ const sc=score(i)-(i-last)/90000; if(sc>bs){ bs=sc; best=i; } }
         if(bs<0.55){ for(let i=0;i<A.length;i++){ const sc=score(i); if(sc>bs+0.15&&sc>=0.75){ bs=sc; best=i; } } }
-        if(best<0||bs<0.55){ log('miss '+lf+' '+T.slice(at,at+45)); continue; }
+        if(best<0||bs<0.55){ log('miss '+lf+' '+T.slice(at,at+45)+' | '+S+' '+(best>=0?A[best].s+':'+A[best].a:'-')+' '+bs.toFixed(2)+' last '+(A[last]&&A[last].s+':'+A[last].a)); continue; }
         const a1=A[best]; E.push([a1.s,a1.a,a1.a,lf,line.t,Math.round(bs*100)]); last=best; } }); }
   log('headings '+E.length+', pages '+Object.keys(G).length);
   // keep the headings in mushaf order (a heading the OCR misread far away is dropped)
@@ -48,6 +48,6 @@ const sk=x=>qn(x).replace(/ا/g,'');
   for(let i=0;i<n;i++) for(let j=0;j<i;j++) if(key(E[j])<=key(E[i])&&len[j]+1>len[i]){ len[i]=len[j]+1; prev[i]=j; }
   let bi=len.indexOf(Math.max(...len)); const keep=new Set(); while(bi>=0){ keep.add(bi); bi=prev[bi]; }
   const E2=E.filter((e,i)=>keep.has(i)); log('in order '+E2.length+' dropped '+E.filter((e,i)=>!keep.has(i)).map(e=>e.join(':')).join(' '));
-  document.getElementById('j').textContent=JSON.stringify({E:E2,G});
+  document.getElementById('j').textContent=JSON.stringify({E:E2,G}); window.OUT={E:E2,G};
   log('done'); }catch(e){ log('ERR '+e.stack); } })();
 </script>
