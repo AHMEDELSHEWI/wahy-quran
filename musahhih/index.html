@@ -111,7 +111,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 #dmD .dn a{color:#0F6B4A}#dmD .dp,#lbD .dp{display:flex;gap:8px;align-items:center;padding:4px 10px;font-size:13px}#dmD [hidden],#lbD [hidden]{display:none!important}
 #dmD .bar,#lbD .bar{flex:1;height:8px;background:#e6ece7;border-radius:6px;overflow:hidden;min-width:60px}#dmD .bar i,#lbD .bar i{display:block;height:100%;width:0;background:#0F6B4A}
 #dmD .dt{display:flex;gap:6px;padding:4px 10px;overflow-x:auto}#dmD .dt .on{background:#0F6B4A;color:#fff}
-#dmV{flex:1;overflow:auto;background:#eeede8;-webkit-overflow-scrolling:touch}#dmV .pgs{width:calc(100% * var(--z,1));margin:0 auto}#dmV .pg{width:100%;background:#fff;margin:0 0 6px;aspect-ratio:.7}#dmV canvas{width:100%;height:auto;display:block}
+#dmV{flex:1;overflow:auto;background:#eeede8;-webkit-overflow-scrolling:touch;direction:ltr;touch-action:pan-x pan-y}#dmV .dn{direction:rtl}#dmV .pgs{width:calc(100% * var(--z,1));margin:0 auto}#dmV .pg{width:100%;background:#fff;margin:0 0 6px;aspect-ratio:.7}#dmV canvas{width:100%;height:auto;display:block}
 #dmD .vz{display:flex;gap:14px;justify-content:center;align-items:center;padding:6px;border-top:1px solid #ddd;background:#fbfaf6;font-size:14px}#dmD .vz .go{min-width:44px;font-size:18px}
 #lbD{position:fixed;inset:0;z-index:61;background:#fff;display:none;flex-direction:column}#lbD.on{display:flex}#lbD .dh{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #ddd;background:#fbfaf6}#lbD .dh b{flex:1;font-size:16px}#lbD .go{font:inherit;font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28;text-decoration:none}#lbD .go.main{background:#0F6B4A;color:#fff;border-color:#0F6B4A}
 #lbD .sum{padding:8px 12px;font-size:14px;line-height:1.7;border-bottom:1px solid #eee}#lbD .sum a{color:#0F6B4A}#lbD .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#lbD .ls{flex:1;overflow:auto;padding:4px 10px 20px}#lbD h4{margin:12px 0 4px;font-size:14px;color:#0F6B4A}#lbD .it{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0ec;font-size:14px}#lbD .it .nm{flex:1;line-height:1.5}#lbD .it small{display:block;color:#666;font-size:12px}
@@ -378,7 +378,7 @@ body.ui2 .toolsD .tgrid .allDl{grid-column:auto;background:#f4faf6;color:#1f5f35
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=31"></script>
 <script src="riwaya.js?v=16"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=13"></script><script src="riwpage.js?v=8"></script>
-<script src="mushafs.js?v=14"></script>
+<script src="mushafs.js?v=15"></script>
 <script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=3"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
 <script src="wordrules.js?v=3"></script><script src="tafsir.js?v=5"></script><script src="ada.js?v=5"></script><script src="durus.js?v=10"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
@@ -1799,12 +1799,22 @@ const BOOKS=[
       if(my!==task){ dd.destroy(); return; } doc=dd;
       const v1=(await doc.getPage(1)).getViewport({scale:1}); const wrap=document.createElement('div'); wrap.className='pgs';
       for(let i=1;i<=doc.numPages;i++){ const w=document.createElement('div'); w.className='pg'; w.dataset.n=i; w.style.aspectRatio=(v1.width/v1.height).toFixed(4); wrap.appendChild(w); }
-      V.replaceChildren(wrap); V.style.setProperty('--z',ZS[zi]); V.scrollTop=0;
+      try{ zi=Math.max(0,Math.min(ZS.length-1,+localStorage.getItem('mus.dmz.'+curId)||0)); }catch(e){}   // the size he chose for this book
+      V.replaceChildren(wrap); V.style.setProperty('--z',ZS[zi]); V.scrollTop=0; V.scrollLeft=(V.scrollWidth-V.clientWidth)/2;
       io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ vis.add(e.target); draw(e.target); } else { vis.delete(e.target); drop(e.target); } }),{root:V,rootMargin:'100% 0px'});
       wrap.querySelectorAll('.pg').forEach(x=>io.observe(x)); showPg();
     }catch(e){ V.innerHTML='<div class="dn">تعذَّر فتح الملف المحفوظ. أغلقه وافتحه مرة أخرى، فإن تكرر ذلك فاحذفه من «الحفظ على الجهاز» ونزّله من جديد.</div>'; } }
   function setZoom(k){ const nz=Math.max(0,Math.min(ZS.length-1,zi+k)); if(nz===zi) return; const V=$('dmV'), fr=V.scrollTop/Math.max(1,V.scrollHeight); zi=nz;
-    V.style.setProperty('--z',ZS[zi]); V.scrollTop=fr*V.scrollHeight; V.scrollLeft=(V.scrollWidth-V.clientWidth)/2*(getComputedStyle(V).direction==='rtl'?-1:1); vis.forEach(el=>{ delete el.dataset.z; draw(el); }); }
+    V.style.setProperty('--z',ZS[zi]); V.scrollTop=fr*V.scrollHeight; V.scrollLeft=(V.scrollWidth-V.clientWidth)/2; vis.forEach(el=>{ delete el.dataset.z; draw(el); }); try{ localStorage.setItem('mus.dmz.'+curId,zi); }catch(e){} }
+  // two fingers (his ask Dec 21, for the small print of al-Shamil, al-Kamil, Kuwait…): the pages grow around the point between them,
+  // then settle on the nearest size and are drawn again sharp; the size stays for this book
+  (()=>{ const V=()=>$('dmV'); let P=null; const dd=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+    document.addEventListener('touchstart',e=>{ const v=V(); if(!v||e.touches.length!==2||!doc||!v.contains(e.target)) return; e.preventDefault(); const r=v.getBoundingClientRect(), cx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left, cy=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;
+      P={d0:dd(e.touches),z0:ZS[zi],fx:(v.scrollLeft+cx)/v.scrollWidth,fy:(v.scrollTop+cy)/v.scrollHeight,cx,cy,z:ZS[zi]}; },{passive:false});
+    document.addEventListener('touchmove',e=>{ if(!P||e.touches.length!==2) return; e.preventDefault(); const v=V(); P.z=Math.max(1,Math.min(6,P.z0*dd(e.touches)/P.d0)); v.style.setProperty('--z',P.z); v.scrollLeft=P.fx*v.scrollWidth-P.cx; v.scrollTop=P.fy*v.scrollHeight-P.cy; },{passive:false});
+    const end=e=>{ if(!P||e.touches.length>=2) return; const v=V(), z=P.z, fx=P.fx, fy=P.fy, cx=P.cx, cy=P.cy; P=null; let k=0; ZS.forEach((x,i)=>{ if(Math.abs(Math.log(x/z))<Math.abs(Math.log(ZS[k]/z))) k=i; }); zi=k;
+      v.style.setProperty('--z',ZS[zi]); v.scrollLeft=fx*v.scrollWidth-cx; v.scrollTop=fy*v.scrollHeight-cy; vis.forEach(el=>{ delete el.dataset.z; draw(el); }); try{ localStorage.setItem('mus.dmz.'+curId,zi); }catch(err){} };
+    document.addEventListener('touchend',end); document.addEventListener('touchcancel',end); })();
 
   // ---------- the book window ----------
   const d=document.createElement('div'); d.id='dmD'; d.setAttribute('role','dialog');
