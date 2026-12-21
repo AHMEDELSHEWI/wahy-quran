@@ -1187,8 +1187,10 @@ function riwNote(){ const c=window.RiwPage&&RiwPage.cur(), box=$('ayabox'); if(!
 // which mushaf the page is from, in one line over it; and on page 1 the volume's cover and title page before al-Fatiha (his ask Dec 21)
 function riwHead(){ const c=window.RiwPage&&RiwPage.cur(), mp=$('mp'); if(!c||!mp) return;
   const line='<div class="riwtop">'+(c.margin?'من هامش مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة':'مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة')+'</div>';
-  let h=line; if(page===1) h='<div class="riwcov">'+RiwPage.cover().map((u,i)=>'<img alt="'+(i?'صفحة العنوان':'غلاف المصحف')+'" decoding="async" src="'+u+'">').join('')+'</div>'+line;
-  mp.insertAdjacentHTML('beforebegin',h); }
+  let h=line; if(page===1) h='<div class="riwcov">'+RiwPage.cover().map((u,i)=>'<img alt="" decoding="async" data-u="'+u+'" src="'+u+'">').join('')+'</div>'+line;
+  mp.insertAdjacentHTML('beforebegin',h);
+  // a cover that fails is asked for again, at the scan's own size and then smaller, before it is left out
+  document.querySelectorAll('.riwcov img').forEach(im=>{ let k=0; im.onerror=()=>{ const u=im.dataset.u, w=[u.replace(/_w\d+\.jpg$/,'.jpg'),u.replace(/_w\d+\.jpg$/,'_w600.jpg'),u+'?r=1'][k++]; if(w) setTimeout(()=>{ im.src=w; },k>2?2000:0); else im.remove(); }; }); }
 function riwChanged(){ markViews(); if(view==='imgriw'){ if(!(window.RiwPage&&RiwPage.cur())) setView(PRINT); else { const im=$('pimg'); if(im) im.dataset.src=''; render(); } } }
 function renderImage(list){
   const src=IMGSET[view].src(page), im=$('pimg');
