@@ -1249,7 +1249,9 @@ const PREP=(()=>{ const M=new Map(), C='mus-prep-v1'; let WK=null, WN=0; const W
       job.total=604; job.done=604-L.length; job.say();
       const run=async()=>{ while(L.length&&job.go()){ const q=L.shift(), src=IMGSET[pv].src(q); if(!Own.isOwn(src)){ try{ await make(pv,q,src,false); }catch(e){} } job.done++; job.say(); } };
       await Promise.all([run(),run(),run()]); }); }
-  return {get,ready,around,background}; })();
+  // a page not ready yet: its half-size picture, made white in the worker (no reading), shown under the box until the finished page comes
+  async function quick(pv,q,url){ const w=worker(); if(!w) return null; const S=SETDATA[pv], id=++WN; const r=await new Promise(res=>{ WAIT.set(id,res); w.postMessage({id,src:url,pv,q,lines:null,idx:{},sharp:false,paper:S&&S.paper&&S.paper[q]}); }); return r&&r.b?URL.createObjectURL(r.b):null; }
+  return {get,ready,around,background,quick}; })();
 function nearest(P0){ const L=[]; for(let d=0;d<604;d++){ if(P0+d<=604) L.push(P0+d); if(d&&P0-d>=1) L.push(P0-d); } return L; }
 // one background job at a time, shown in one quiet line under the page slider, with a pause that is remembered
 const BGJ=(()=>{ let J=null; const off=()=>/[?&]nooff=1/.test(location.search)||(navigator.connection&&navigator.connection.saveData)||!('caches' in window);
@@ -1308,6 +1310,9 @@ function renderImage(list){
     slide=''; $('page').className='page pg-img'; const pv0=ASRUN()&&document.querySelector('#pnext .pic'); $('page').innerHTML=h; applyCrop(view,page); if(view==='imgriw'&&!ASRUN()) riwHead(); if(!ASRUN()){ fitPage(); if($('pimg').closest('.pic').dataset.ratio) alignOnce(); } if(!PRE) halfFirst(view,page,src); if(ASRUN()){ const np=$('pimg').closest('.pic'); if(pv0&&!np.style.aspectRatio&&pv0.style.aspectRatio) np.style.aspectRatio=pv0.style.aspectRatio; fitPage(); }
     const ni=$('pimg'), pv=view, pp=IMGSET[view].riw?EP(page):page;
     if(String(src).startsWith('tay:')) RiwPage.taysirPage(pp).then(u=>{ if($('pimg')!==ni) return; if(u){ ni.dataset.tay='1'; ni.dataset.up='1'; ni.src=u; riwNote(); } else tayHelp(ni); }).catch(()=>{ if($('pimg')===ni) tayHelp(ni); });
+    if(PRE&&!RDY&&IMGSET[pv].half) setTimeout(()=>{ if($('pimg')!==ni||ni.getAttribute('src')) return; const cr=ni.parentNode; if(!cr||cr.querySelector('.plo')) return;
+      PREP.quick(pv,pp,IMGSET[pv].half(pp)).then(u=>{ if(!u) return; if($('pimg')!==ni||ni.getAttribute('src')||cr.querySelector('.plo')){ URL.revokeObjectURL(u); return; }
+        const h=new Image(); h.className='plo'; h.alt=''; h.onload=()=>{ const pl=cr.closest('.pic')&&cr.closest('.pic').querySelector('.pload'); if(pl) pl.remove(); }; h.src=u; cr.classList.add('ld'); cr.insertBefore(h,ni); }).catch(()=>{}); },350);
     if(PRE&&!RDY) PREP.get(pv,pp,src).then(r=>{ if($('pimg')===ni&&ni.dataset.src===src) ni.src=r.url; }).catch(()=>{ if($('pimg')!==ni) return; delete ni.dataset.pre; delete ni.dataset.sh; ni.crossOrigin='anonymous'; ni.src=src; });
     // the page is shown as soon as its picture is here; reading its words (a second or two on a phone) comes just after,
     // unless the text is hidden, when the cover must be on the page before the page is seen
