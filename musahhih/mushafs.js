@@ -44,6 +44,7 @@
    +'<div class="r"><button class="b" id="mrJgo">انتقل</button><button class="b" id="mrJx">إلغاء</button></div>';
   document.body.appendChild(J);
 
+  const PDC=new Map(), IMC=new Map(), PERF=/[?&]perf=1/.test(location.search); let T0=0;
   let cur=null, item='', book='', pg=1, title='', fallback=null, tok=0, pdf=null, pdfKey='', ownB=null;
   const leaf=p=>{ let o=cur.off; if(cur.seg) for(const [a,b] of cur.seg){ if(p>=a) o=b; } return o==null?null:p+o; };
   const pad4=n=>String(n).padStart(4,'0');
@@ -65,9 +66,17 @@
   async function drawPdf(p,my){ const k=pdfKey; if(!pdf){ const pj=await pdfjs(); pdf=ownB&&window.OwnLib?await window.OwnLib.doc(pj,ownB):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; }
     if(leaf(p)==null) throw new Error('missing'); const n=leaf(p)+1; if(n<1||n>pdf.numPages) throw new Error('page'); const pp=await pdf.getPage(n); const v0=pp.getViewport({scale:1});
     const V=$('mrV'), dpr=Math.min(window.devicePixelRatio||1,3), zoom=V.classList.contains('zoom')?2:1; let sc=Math.min(V.clientWidth*zoom*dpr/v0.width,(V.clientHeight||innerHeight)*zoom*dpr/v0.height); if(zoom>1) sc=V.clientWidth*zoom*dpr/v0.width; sc=Math.min(sc,Math.sqrt(16e6/(v0.width*v0.height)));
-    const vp=pp.getViewport({scale:sc}), c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
-    await pp.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; if(my!==tok){ c.width=c.height=0; return; }
-    c.style.width=zoom>1?'200%':''; c.style.maxHeight=zoom>1?'none':((V.clientHeight||innerHeight)+'px'); const old=V.querySelector('canvas,img'); if(old) old.remove(); V.insertBefore(c,$('mrS')); $('mrS').textContent='';  words(p,c,my); }
+    const zk=zoom+':'+V.clientWidth+':'+p, pre=PDC.get(zk); let c;
+    if(pre){ PDC.delete(zk); c=await pre; }
+    if(!c){ const vp=pp.getViewport({scale:sc}); c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height); await pp.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; }
+    if(my!==tok){ c.width=c.height=0; return; }
+    // the pages around are drawn now, one after another, so the next turn finds its page ready
+    setTimeout(()=>{ if(my!==tok) return; (async()=>{ for(const q of [p+1,p-1,p+2,p+3,p-2]){ if(my!==tok) return; const z2=zoom+':'+V.clientWidth+':'+q; if(PDC.has(z2)||q<1||q>604||leaf(q)==null) continue;
+      const m=leaf(q)+1; if(m<1||m>pdf.numPages) continue; const pr=(async()=>{ const g=await pdf.getPage(m), w0=g.getViewport({scale:1}); let s2=Math.min(V.clientWidth*zoom*dpr/w0.width,(V.clientHeight||innerHeight)*zoom*dpr/w0.height); if(zoom>1) s2=V.clientWidth*zoom*dpr/w0.width; s2=Math.min(s2,Math.sqrt(16e6/(w0.width*w0.height))); const v2=g.getViewport({scale:s2}), cc=document.createElement('canvas'); cc.width=Math.floor(v2.width); cc.height=Math.floor(v2.height); await g.render({canvasContext:cc.getContext('2d',{alpha:false}),viewport:v2}).promise; return cc; })().catch(()=>null);
+      PDC.set(z2,pr); await pr; }
+      for(const k of [...PDC.keys()]){ const q=+k.split(':')[2]; if(Math.abs(q-pg)>3){ PDC.get(k).then(cc=>{ if(cc){ cc.width=cc.height=0; } }); PDC.delete(k); } } })(); },60);
+    c.style.width=zoom>1?'200%':''; c.style.maxHeight=zoom>1?'none':((V.clientHeight||innerHeight)+'px'); const old=V.querySelector('canvas,img'); if(old) old.remove(); V.insertBefore(c,$('mrS')); $('mrS').textContent='';  words(p,c,my); perf(p); }
+  function perf(p){ if(!PERF) return; let b=document.getElementById('mrPerf'); if(!b){ b=document.createElement('div'); b.id='mrPerf'; b.style.cssText='position:fixed;left:0;bottom:0;z-index:99;background:#fff;font:12px monospace;padding:2px 6px'; document.body.appendChild(b); } b.textContent='reader p'+p+' shown in '+Math.round(performance.now()-T0)+' ms'; }
 
   // ---------- every word of the page: a tap opens the word panel, a long press its meaning (wordmap.js reads the page itself) ----------
   let WM=null, WMP=0;
@@ -90,17 +99,22 @@
     $('mrI').innerHTML=where(p); let tw=0; const wt=()=>{ if(my!==tok) return; const ok=!!gD(); if(ok) $('mrI').innerHTML=where(p); else if(++tw<40) setTimeout(wt,700); }; wt(); $('mrN').textContent='صفحة '+ARN(p)+' من ٦٠٤'; $('mrP').disabled=p<=1; $('mrG').disabled=p>=604;
     const V=$('mrV'); V.scrollTop=0; V.scrollLeft=0;
     if(leaf(p)==null){ const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
-    if(pdfKey){ $('mrS').textContent='يُفتح من جهازك…'; drawPdf(p,my).catch(()=>{ if(my!==tok) return; pdfKey=''; show(p); }); return; }
-    { const o=V.querySelector('img,canvas'); if(o) o.style.opacity='.2'; }       // the old page fades, so it is not taken for the new one
-    $('mrS').textContent='تُحمَّل الصفحة…';
+    T0=performance.now();
+    if(pdfKey){ $('mrS').textContent=''; drawPdf(p,my).catch(()=>{ if(my!==tok) return; pdfKey=''; show(p); }); return; }
+    // the page on the screen stays until the new one is decoded and ready, so a turn never shows an empty box or a loading line;
+    // pages around are fetched and decoded ahead (his ask Dec 21: «يفتح في 0.0001 ثانية مش يكتب جار التحميل»)
+    $('mrS').textContent='';
+    const put=im=>{ if(my!==tok) return; const old=V.querySelector('img,canvas'); if(old) old.remove(); im.style.maxHeight=V.classList.contains('zoom')?'none':(V.clientHeight+'px'); V.insertBefore(im,$('mrS')); $('mrS').textContent=''; words(p,im,my); perf(p);
+      for(const q of [p+1,p-1,p+2,p+3,p-2]) if(q>=1&&q<=604&&leaf(q)!=null&&!IMC.has(url(q))){ const n=new Image(); n.decoding='async'; n.alt='صفحة '+ARN(q); n.src=url(q); IMC.set(url(q),n.decode().then(()=>n).catch(()=>null)); }
+      for(const k of [...IMC.keys()]){ if(![p-2,p-1,p+1,p+2,p+3].some(q=>url(q)===k)) IMC.delete(k); } };
+    const ready=IMC.get(url(p)); if(ready){ IMC.delete(url(p)); ready.then(n=>{ if(my!==tok) return; if(n) put(n); else show(p); }); return; }
     const im=new Image(); im.decoding='async'; im.alt='صفحة '+ARN(p); let tries=0;
-    im.onload=()=>{ if(my!==tok) return; const old=V.querySelector('img,canvas'); if(old) old.remove(); im.style.maxHeight=V.classList.contains('zoom')?'none':(V.clientHeight+'px'); V.insertBefore(im,$('mrS')); $('mrS').textContent=''; words(p,im,my);
-      [p+1,p-1,p+2].forEach(q=>{ if(q>=1&&q<=604&&leaf(q)!=null){ const n=new Image(); n.src=url(q); } }); };       // the next pages are ready before they are asked for
+    im.onload=()=>{ if(my!==tok) return; im.decode().catch(()=>{}).then(()=>put(im)); };
     im.onerror=()=>{ if(my!==tok) return; if(++tries<3){ setTimeout(()=>{ if(my===tok) im.src=url(p)+(cur.iiif?'':'?r='+tries); },900*tries); return; }
       $('mrS').innerHTML=''; $('mrS').textContent=navigator.onLine?'تعذَّر تحميل هذه الصفحة من أرشيف الإنترنت. اضغط «التالية» أو «السابقة» ثم ارجع إليها، أو افتح «الملف كاملًا».':'لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.'; };
     im.src=url(p); }
 
-  function close(){ W.classList.remove('on'); ++tok; if(pdf){ try{ pdf.destroy(); }catch(e){} pdf=null; } const V=$('mrV'); V.classList.remove('zoom'); const o=V.querySelector('img,canvas'); if(o) o.remove(); if(window.MushafReaderOnClose) try{ window.MushafReaderOnClose(); }catch(e){} }
+  function close(){ W.classList.remove('on'); ++tok; IMC.clear(); PDC.forEach(pr=>pr.then(cc=>{ if(cc) cc.width=cc.height=0; })); PDC.clear(); if(pdf){ try{ pdf.destroy(); }catch(e){} pdf=null; } const V=$('mrV'); V.classList.remove('zoom'); const o=V.querySelector('img,canvas'); if(o) o.remove(); if(window.MushafReaderOnClose) try{ window.MushafReaderOnClose(); }catch(e){} }
   $('mrX').onclick=close;
   $('mrF').onclick=()=>{ const f=fallback; close(); if(f) f(); };
   $('mrP').onclick=()=>show(pg-1); $('mrG').onclick=()=>show(pg+1);
