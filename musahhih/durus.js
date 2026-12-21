@@ -73,7 +73,7 @@ window.Durus=(()=>{
     r=here.find(x=>ks.includes(x[4])); if(r) return {r,k:a.s+':'+a.a,how:'kind'};
     L=allClips().filter(x=>ks.includes(x[1][4])); if(!L.length) return null;
     let h=0; for(const c of (w||kind||'')) h=(h*31+c.charCodeAt(0))>>>0; const x=L[h%L.length]; return {r:x[1],k:x[0],how:'kind'}; }
-  function clipHTML(a,word,kind,box){ const c=clipFor(a,word,kind); if(!c) return ''; const r=c.r, [s,ay]=c.k.split(':').map(Number), n=NAMES()[s-1]||('سورة '+s);
+  function clipHTML(a,word,kind,box,names){ const c=clipFor(a,word,kind); if(!c) return ''; const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
     const who=r[2]===1?'الشيخ صابر عبد الحكم':'د. أيمن سويد';
     const what=c.how==='word'?'متصلٌ أخطأ في «'+esc(r[3])+'» ('+esc(n)+' '+AR(ay)+')':'خطأ من النوع نفسه ('+esc(KN[r[4]]||'تنبيه')+') في «'+esc(r[3])+'»، '+esc(n)+' '+AR(ay);
     return '<div style="margin-top:6px"><button class="play" data-ada="'+esc(r[0])+'" data-t="'+r[10]+'" data-e="'+r[11]+'" data-box="'+box+'">▶ اسمع تصحيح الشيخ<span class="small"> · '+AR(r[11]-r[10])+' ثانية</span></button>'
