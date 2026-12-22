@@ -11,7 +11,7 @@
    on it (window.FILLEV). ?nowarp=1 shows the page as before. */
 (()=>{ if(/[?&]nowarp=1/.test(location.search)||!/[?&]fill=1/.test(location.search)) return;   /* TEST GATE */
   const $=id=>document.getElementById(id), B=document.body, AN=new Map(), DPR=()=>Math.min(3,window.devicePixelRatio||1);
-  let M=null, raf=0;
+  let M=null, raf=0; const DBG=/[?&]fdbg=1/.test(location.search), say=t=>{ if(!DBG) return; let d=document.getElementById('fdbg'); if(!d){ d=document.createElement('div'); d.id='fdbg'; d.style.cssText='position:fixed;left:0;bottom:0;z-index:99;background:#ffd;font:12px monospace;direction:ltr;max-width:100%;white-space:pre-wrap'; document.body.appendChild(d); } d.textContent=t; };
   const css=document.createElement('style'); css.textContent=
     '#mp.warped{position:relative}#mp.warped>.pic:not(.wlay){position:absolute!important;left:0;right:0;top:0;opacity:0!important;pointer-events:none}'+
     '.pic.wlay{position:relative;max-width:none!important;margin:0!important;overflow:hidden;aspect-ratio:auto!important;background:#fff}'+
@@ -48,16 +48,16 @@
   // ---- the map from the page's own height (0..1) to the screen, and back ----
   function fwd(L,f){ for(const s of L) if(f<=s[1]) return s[2]+(f-s[0])/(s[1]-s[0]||1)*(s[3]-s[2]); const s=L[L.length-1]; return s[3]+(f-s[1])*(s[3]-s[2])/((s[1]-s[0])||1); }
   function inv(L,y){ for(const s of L) if(y<=s[3]) return s[0]+(y-s[2])/((s[3]-s[2])||1)*(s[1]-s[0]); const s=L[L.length-1]; return s[1]+(y-s[3])*(s[1]-s[0])/((s[3]-s[2])||1); }
-  function off(mp){ const wl=mp&&mp.querySelector(':scope>.pic.wlay'); if(wl) wl.remove(); if(mp) mp.classList.remove('warped'); if(mp&&mp===$('mp')) M=null; }
+  function off(mp,why){ say('off '+(why||'')); const wl=mp&&mp.querySelector(':scope>.pic.wlay'); if(wl) wl.remove(); if(mp) mp.classList.remove('warped'); if(mp&&mp===$('mp')) M=null; }
   function fill(){ raf=0; const mp=$('mp'); if(!mp) { M=null; return; }
     const pic=mp.querySelector(':scope>.pic:not(.wlay)'), im=$('pimg');
-    if(!B.classList.contains('imm')||!pic||!im||pic.classList.contains('front')||asOn()){ off(mp); return; }
+    if(!B.classList.contains('imm')||!pic||!im||pic.classList.contains('front')||asOn()){ off(mp,'gate'); return; }
     const ink=pic.querySelector('.ov canvas.inkc'), imOk=im.complete&&im.naturalWidth&&im.style.opacity!=='0', pl=pic.querySelector('img.plo');
     let src=null; if(imOk) src=(ink&&ink.width===im.naturalWidth&&ink.height===im.naturalHeight)?ink:im; else if(pl&&pl.complete&&pl.naturalWidth) src=pl;
-    if(!src){ off(mp); return; }
+    if(!src){ off(mp,'nosrc'); return; }
     const aEl=imOk?im:src, key=(aEl.currentSrc||aEl.src||'')+'|'+(typeof view!=='undefined'?view:'');
     const A=anaOf(aEl,key,()=>sched());
-    if(!A){ off(mp); return; }
+    if(!A){ off(mp,'noana '+(AN.get(key)&&AN.get(key).then?'wait':AN.has(key)?'null':'?')+' '+key.slice(0,60)); return; }
     const SW=src.naturalWidth||src.width, SH=src.naturalHeight||src.height; if(!SW||!SH) { off(mp); return; }
     // one width of cut for every page of this mushaf, so the script keeps one size from page to page (a hizb mark in the margin
     // is on the right of one page and the left of the next): the widest ink seen so far, kept on the device
@@ -86,7 +86,7 @@
     for(const s of L){ const sy=s[0]*SH, sh=(s[1]-s[0])*SH; if(sh<=0) continue; const dy=s[2]*r, dh=(s[3]-s[2])*r;
       try{ if(s[4]){ const m=sy+sh/2; x.drawImage(src,sx,Math.floor(m),sw,1,ox*r,Math.floor(dy),dw*r,Math.ceil(dh)+1); } else x.drawImage(src,sx,sy,sw,sh,ox*r,dy,dw*r,dh); }catch(e){ off(mp); return; } }
     if(pg){ pg.style.marginTop='0px'; const t=wl.getBoundingClientRect().top; const d=top-t; if(Math.abs(d)>0.5) pg.style.marginTop=d+'px'; }
-    M={mp,wl,L,cx0,cw,kx,ox};
+    M={mp,wl,L,cx0,cw,kx,ox}; say('ok gaps '+gs.length+'/'+A.gaps.length+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
     marks(); }
   // the marks on the page (heard words, hidden text, the chosen ayah), copied to the same places
   function marks(){ if(!M||M.mp!==$('mp')) return; const ov=$('pov'), im=$('pimg'), mo=M.wl.querySelector('.ov'); if(!ov||!im||!mo) return;
