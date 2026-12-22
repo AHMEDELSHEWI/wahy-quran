@@ -66,6 +66,8 @@
     'sharh-taqrib':{item:'book-21273-1',br:['ia800406','ia600406'],dir:'/29/items/book-21273-1',stem:'BOOK_21273_1',off:-1,last:475,sharh:1,name:'تقريب المعاني في شرح حرز الأماني',short:'تقريب المعاني',ed:'سيد لاشين أبو الفرح وخالد بن محمد الحافظ العلمي، مكتبة دار الزمان، الطبعة الخامسة'},
     'sharh-ibnnazim':{item:'sherhaltiba_a56646ljezery',br:['ia600801','ia800801'],dir:'/13/items/sherhaltiba_a56646ljezery',stem:'sherhaltiba_aljezery',off:-1,last:344,sharh:1,name:'شرح طيبة النشر في القراءات العشر لابن الناظم',short:'شرح ابن الناظم',ed:'ضبطه وعلق عليه الشيخ أنس مهرة، دار الكتب العلمية'},
     'sharh-ghanim':{item:'alfirdwsiy2018_gmail_1928_201809',br:['ia902803','ia802803'],dir:'/28/items/alfirdwsiy2018_gmail_1928_201809',stem:'شرح المقدمة الجزرية غانم قدوري الحمد  كتاب   اقرا  اونلاين  1928',off:0,last:680,sharh:1,name:'شرح المقدمة الجزرية',short:'شرح المقدمة الجزرية',ed:'غانم قدوري الحمد، مركز الدراسات والمعلومات القرآنية بمعهد الإمام الشاطبي'},
+    // (al-Jamzuri's own commentary on his poem with al-Dabbaa's gloss: its file names are too long for the usual address, so its pages come by number; W = the scan's own width; tilt = how far a page was laid aslant on the scanner)
+    'sharh-aqrab':{item:'20200310_20200310_1714',pg:1,W:2481,off:0,last:94,sharh:1,tilt:{45:-0.2,46:-0.4,47:0.5,48:-1.3,49:-1.6,50:0.2,51:-1.4,52:1.0,53:-1.6,54:0.6,55:-1.2,56:0.6,57:-0.4,58:0.6,60:-0.9,61:-0.2,62:-0.4,64:-1.1,65:-0.5,66:-0.3,67:0.5,68:-2.2,70:-1.3,71:-0.1,72:-1.3,73:-0.4,75:0.2,76:-1.5,77:-0.6,79:-0.2,80:-0.5,81:-0.9,82:0.1,83:-0.8,84:-0.3,85:-1.2,86:0.1,87:-0.7,88:0.1,89:-1.2,91:-0.4,92:-0.2},name:'أقرب الأقوال على فتح الأقفال شرح تحفة الأطفال',short:'فتح الأقفال مع أقرب الأقوال',ed:'سليمان الجمزوري، وحاشية علي محمد الضباع، تحقيق علي محمد توفيق النحاس، دار الماهر بالقرآن، الطبعة الثانية ١٤٣٦هـ'},
     'sharh-zabidi':{item:'newi77_yahoo',br:['ia801908','ia601908'],dir:'/30/items/newi77_yahoo',stem:'الإيضاح شرح الإمام الزبيدي متن الدرة',off:-1,last:455,sharh:1,name:'الإيضاح على متن الدرة في القراءات الثلاث المتممة للعشر للزبيدي',short:'الإيضاح للزبيدي',ed:'حققه وعلق عليه عبد الرازق بن علي بن إبراهيم موسى، دار الضياء'}
   };
   // the books of the words' meanings (gharib.js gives their words; b = the book's number there): data/gharib-<b>.json, made by ik-builder.html?book=gh&gh=<b>&id=<item>&al=1, holds the
@@ -78,7 +80,7 @@
   GH(208,{item:'aakamel18_gmail_20190217_2033',br:['ia801604','ia601604'],dir:'/2/items/aakamel18_gmail_20190217_2033',st:'تذكرة الأريب في تفسير الغريب',n:480,o:-1,last:479,cw:3010,para:60,name:'تذكرة الأريب في تفسير الغريب',ed:'ابن الجوزي، تحقيق طارق فتحي السيد، دار الكتب العلمية'});
   GH(327,{item:'TMI0120',br:['ia800107','ia600107'],dir:'/16/items/TMI0120',st:'TMI0120',n:506,o:-1,last:505,cw:1010,para:40,rot:{310:1},name:'التبيان في تفسير غريب القرآن',ed:'ابن الهائم، تحقيق ضاحي عبد الباقي محمد، دار الغرب الإسلامي، الطبعة الأولى ٢٠٠٣م'});
   // which commentary each poem has, and its index
-  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'}};
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
@@ -150,8 +152,8 @@
   const PIC=new Map();
   const one1=(u,cors)=>new Promise((ok,no)=>{ const im=new Image(); if(cors) im.crossOrigin='anonymous'; im.onload=()=>im.naturalWidth>1?ok(im):no(new Error('empty')); im.onerror=()=>no(new Error('img')); im.src=u; });
   // the page's address that answered, at half size (big=0) or full size (big=1)
-  function pic(slug,l,big){ const k=slug+'|'+l+'|'+big; if(!PIC.has(k)) PIC.set(k,(async()=>{ const S=SCANS[slug]; let er;
-      for(const [u,c] of [[uDL(S,l,big?0:1),1],[uII(S,l),1],...S.br.map((b,i)=>[uBR(S,l,i),0])]){ try{ const im=await one1(u,c), half=/&reduce=1$/.test(u); if(S.rot&&S.rot[l]&&im.naturalWidth>im.naturalHeight){ const c1=document.createElement('canvas'), w=im.naturalWidth, h=im.naturalHeight; c1.width=h; c1.height=w; const g=c1.getContext('2d'); g.translate(0,w); g.rotate(-Math.PI/2); g.drawImage(im,0,0); const b=await new Promise(ok=>c1.toBlob(ok,'image/png')); return {u:URL.createObjectURL(b),c:1,half}; } return {u,c,half}; }catch(e){ er=e; } } throw er; })().catch(e=>{ PIC.delete(k); throw e; }));
+  function pic(slug,l,big){ const k=slug+'|'+l+'|'+big; if(!PIC.has(k)) PIC.set(k,(async()=>{ const S=SCANS[slug]; let er; const uPG=n=>'https://archive.org/download/'+S.item+'/page/n'+l+'_w'+n+'.jpg', w=big?2000:1000;
+      for(const [u,c] of S.pg?[[uPG(w),0],[uPG(w)+'?r=1',0],[uPG(big?1800:900),0]]:[[uDL(S,l,big?0:1),1],[uII(S,l),1],...S.br.map((b,i)=>[uBR(S,l,i),0])]){ try{ const im=await one1(u,c), half=/&reduce=1$/.test(u); if(S.rot&&S.rot[l]&&im.naturalWidth>im.naturalHeight){ const c1=document.createElement('canvas'), w=im.naturalWidth, h=im.naturalHeight; c1.width=h; c1.height=w; const g=c1.getContext('2d'); g.translate(0,w); g.rotate(-Math.PI/2); g.drawImage(im,0,0); const b=await new Promise(ok=>c1.toBlob(ok,'image/png')); return {u:URL.createObjectURL(b),c:1,half}; } return {u,c,half}; }catch(e){ er=e; } } throw er; })().catch(e=>{ PIC.delete(k); throw e; }));
     return PIC.get(k); }
   function put(img,p){ if(p.c) img.crossOrigin='anonymous'; else img.removeAttribute('crossorigin'); img.dataset.half=p.half?1:0; img.src=p.u; }
   // a page's (or a piece's) picture: half size first, then full size once it is near the screen
@@ -206,9 +208,9 @@
     const F=JSON.parse(img.dataset.wn||'[]'); if(!F.length){ box.remove(); return false; }
     // (no rule found, or the picture's points cannot be read: the single notes, as the OCR placed them)
     const [bx0,,bx1]=img.dataset.r.split(',').map(Number); F.forEach(([l,a,b,c,e])=>{ const n=box.cloneNode(true), i=n.querySelector('img'); n.classList.remove('wn'); delete i.dataset.wn; i.dataset.r=[a,b,c,e].join(','); n.style.width=(100*(c-a)/(bx1-bx0)).toFixed(2)+'%'; n.style.margin='0 0 0 auto'; n.style.aspectRatio=(c-a)+'/'+(e-b); box.before(n); fetchPic(i); }); box.remove(); return false; }
-  function fit(img){ const k=img.dataset.half==='1'?2:1; if(noteOnly(img,k)) return; if(img.dataset.wn&&!whole(img,k)) return; const P=snap(img,k), ru=+img.dataset.rule||0; if(ru&&P[3]>ru-7&&ru-9>P[1]+30){ P[3]=ru-9; img.dataset.r=P.join(','); img.parentNode.style.aspectRatio=(P[2]-P[0])+'/'+(P[3]-P[1]); } const [x0,y0,x1,y1]=P, w=x1-x0, full=img.naturalWidth*k;
+  function fit(img){ const S=SCANS[(img.closest('[data-tsk]')||{dataset:{}}).dataset.tsk]||{}, k=S.W?S.W/img.naturalWidth:img.dataset.half==='1'?2:1, turn=S.tilt&&S.tilt[img.dataset.l]; if(noteOnly(img,k)) return; if(img.dataset.wn&&!whole(img,k)) return; const P=snap(img,k), ru=+img.dataset.rule||0; if(ru&&P[3]>ru-7&&ru-9>P[1]+30){ P[3]=ru-9; img.dataset.r=P.join(','); img.parentNode.style.aspectRatio=(P[2]-P[0])+'/'+(P[3]-P[1]); } const [x0,y0,x1,y1]=P, w=x1-x0, full=img.naturalWidth*k;
     // (moved by parts of the picture itself: a part of the window's height would shift the page by a line for one pixel of border)
-    img.style.width=(100*full/w)+'%'; img.style.left=0; img.style.top=0; img.style.transformOrigin='0 0'; img.style.transform='translate('+(-100*x0/full)+'%,'+(-100*y0/(img.naturalHeight*k))+'%)'; }
+    img.style.width=(100*full/w)+'%'; img.style.left=0; img.style.top=0; img.style.transformOrigin='0 0'; img.style.transform='translate('+(-100*x0/full)+'%,'+(-100*y0/(img.naturalHeight*k))+'%)'+(turn?' rotate('+turn+'deg)':''); }
 
   // ---------- on the page ----------
   function css(){ if(document.getElementById('tafscanCss')) return; const c=document.createElement('style'); c.id='tafscanCss';
