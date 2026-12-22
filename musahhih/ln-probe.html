@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><title>lines probe</title></head><body><pre id="o" style="white-space:pre-wrap;font-size:11px"></pre>
+<script>
+// A test page, not part of the program: where the printed lines stand on the pages of a scan on archive.org (used to build the indexes of the commentaries).
+// ?id=item&stem=name&sub=folder&from=14&to=60 : each leaf's size, the ink's left and right edges, and the top and bottom of each printed line, in the scan's own pixels
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), E=encodeURIComponent, id=P.get('id'), st=P.get('stem'), sub=P.get('sub')||'';
+const url=(l,r)=>'https://archive.org/download/'+id+'/'+[...(sub?sub.split('/'):[]),st+'_jp2.zip',st+'_jp2',st+'_'+String(l).padStart(4,'0')+'.jp2'].map(E).join('/')+'&ext=jpg&reduce='+r;
+const load=u=>new Promise((ok,no)=>{ const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>ok(i); i.onerror=()=>no(new Error('img')); i.src=u; });
+async function one(l){ let im; for(let k=0;k<4;k++){ try{ im=await load(url(l,1)+(k?'&t='+k:'')); break; }catch(e){ await new Promise(r=>setTimeout(r,1500*(k+1))); } } if(!im) return l+' FAIL';
+  const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas'); c.width=w;c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0); const d=g.getImageData(0,0,w,h).data;
+  const row=new Int32Array(h), col=new Int32Array(w), a=Math.round(w*.09), b=Math.round(w*.87); for(let y=8;y<h-8;y++) for(let x=0,i=y*w*4;x<w;x++,i+=4) if(d[i]+d[i+1]+d[i+2]<400){ col[x]++; if(x>a&&x<b) row[y]++; }
+  const B=[]; for(let y=0;y<h;y++) if(row[y]>1){ let z=y; while(z<h&&row[z]>1) z++; const q=B[B.length-1]; if(q&&y-q[1]<=2) q[1]=z; else B.push([y,z]); y=z; }
+  let x0=0,x1=w-1; while(x0<w&&col[x0]<h*.02) x0++; while(x1>0&&col[x1]<h*.02) x1--;
+  return l+' '+w*2+'x'+h*2+' '+x0*2+','+x1*2+' '+B.filter(q=>q[1]-q[0]>3).map(q=>q[0]*2+'-'+q[1]*2).join(' '); }
+(async()=>{ const A=+P.get('from'),Z=+P.get('to'),R=[]; let n=A; await Promise.all([...Array(8)].map(async()=>{ while(n<=Z){ const l=n++; try{ R[l-A]=await one(l); }catch(e){ R[l-A]=l+' ERR '+e; } document.title='lines '+(l-A)+'/'+(Z-A); } })); o.textContent=R.join('\n')+'\nDONE'; })();
+</script></body></html>

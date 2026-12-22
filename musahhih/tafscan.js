@@ -115,12 +115,13 @@
       if(R[3]-R[1]>20){ img.dataset.r=R.join(','); img.parentNode.style.aspectRatio=(x1-x0)+'/'+(R[3]-R[1]); } else return [x0,y0,x1,y1]; }catch(e){ return [x0,y0,x1,y1]; }
     img.dataset.sn=1; return R; }
   function fit(img){ const k=img.dataset.half==='1'?2:1, [x0,y0,x1,y1]=snap(img,k), w=x1-x0, full=img.naturalWidth*k;
-    img.style.width=(100*full/w)+'%'; img.style.left=(-100*x0/w)+'%'; img.style.top=(-100*y0/(y1-y0))+'%'; }
+    // (moved by parts of the picture itself: a part of the window's height would shift the page by a line for one pixel of border)
+    img.style.width=(100*full/w)+'%'; img.style.left=0; img.style.top=0; img.style.transformOrigin='0 0'; img.style.transform='translate('+(-100*x0/full)+'%,'+(-100*y0/(img.naturalHeight*k))+'%)'; }
 
   // ---------- on the page ----------
   function css(){ if(document.getElementById('tafscanCss')) return; const c=document.createElement('style'); c.id='tafscanCss';
     c.textContent='.tfbox.tfscan{border:0;padding:0;background:#fff;border-radius:0}.tsbox{background:#fff;direction:rtl}.tsh{font-size:16px;font-weight:600;color:#1d6b3a;margin:2px 0 6px;line-height:1.7}'
-      +'.tsp{position:relative;overflow:hidden;background:#fff;direction:ltr;cursor:zoom-in;margin:0 auto}.tsp img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0;border-radius:0;min-height:0}.tsp.cutp img{position:absolute}'
+      +'.tsp{position:relative;box-sizing:content-box;overflow:hidden;background:#fff;direction:ltr;cursor:zoom-in;margin:0 auto}.tsp img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0;border-radius:0;min-height:0}.tsp.cutp img{position:absolute}'
       +'.tsp.wait:not(.cutp){min-height:120px}.tsp.wait img{visibility:hidden}.tsp.wait::after{content:"جارٍ تحميل صفحة الكتاب…";position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#5d6b64;direction:rtl}.tsp.fail{aspect-ratio:auto!important;cursor:default}'
       +'.tsp.cutp:not(.note)+.tsp.note{border-top:1px solid #8a8a8a;margin-top:6px!important}.tspn{font-size:13px;color:#5d6b64;text-align:center;margin:2px 0 10px}.tsn{font-size:15px;color:#5d6b64;line-height:1.8;padding:8px 0;direction:rtl}'
       +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}'
