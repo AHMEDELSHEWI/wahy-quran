@@ -248,6 +248,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const isH=l=>hd(l)&&!sub(L.indexOf(l));
     // (when the index knows where the next passage is, no heading well before that page ends this one unless it holds its ayat)
     const minLeaf=o.nx&&o.nx.s===o.s&&o.nx.f===ng?o.nx.pg+off-1:-1;
+    // (a very long passage: from its first pages straight to the page before the next one's, and the pages between them are shown whole)
+    const skip=[]; if(S.full&&minLeaf-got>24){ for(let lf=got+1;lf<minLeaf-1;lf++) skip.push(lf); got=minLeaf-2; await more(4); }
     let end=-1;
     for(let round=0;round<8&&end<0;round++){ let first=-1;
       for(let i=a.i+1;i<L.length;i++){ const l=L[i];
@@ -276,11 +278,19 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     for(const p of out){ const PL=(PG[p[0]]||[]).concat((PG[p[0]]||{}).feet||[]).filter(l=>l.x1-l.x0>600);
       if(PL.length<3) continue; const x0s=PL.map(l=>l.x0).sort((u,v)=>u-v), x1s=PL.map(l=>l.x1).sort((u,v)=>u-v);
       p[1]=Math.max(0,Math.min(p[1],x0s[Math.floor(x0s.length*0.1)]-40)); p[3]=Math.max(p[3],x1s[x1s.length-1]+40); }
+    if(skip.length) whole(out,skip,PG);
     return {pieces:out,sc:a.sc,how:'hq',t,next:L[end].leaf,at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
+
+  // the pages of a long passage that were not read: each whole, from the height the book's pages begin at to its last line, with its notes
+  function whole(out,skip,PG){ const A=Object.values(PG).filter(l=>l&&l.length>3); if(!A.length) return; const med=B=>{ const b=B.slice().sort((x,y)=>x-y); return b[b.length>>1]; }, M=Math.min, X=Math.max, z=out.length?out[out.length-1][0]:0;
+    const x0=med(A.map(l=>M(...l.map(p=>p.x0)))), x1=med(A.map(l=>X(...l.map(p=>p.x1)))), y0=med(A.map(l=>M(...l.map(p=>p.y0)))), y1=X(...A.map(l=>X(...l.map(p=>p.y1),...(l.feet||[]).map(p=>p.y1))));
+    for(const lf of skip){ if(lf>=z||!out.length||lf<=out[0][0]||out.some(p=>p[0]===lf)) continue; let k=out.findIndex(p=>p[0]>lf); if(k<0) k=out.length; out.splice(k,0,[lf,X(0,x0-30),X(0,y0-14),x1+30,y1+24]); } }
 
   async function cut(o){ const S=o.S, thr=o.thr||0.5, off=S.off; if(S.hq) return cutHQ(o);
     const lo=o.pg+off-(o.y!=null?0:1), top=o.to?o.to:Math.min(S.last+off,(o.nx?Math.max(o.nx.pg,o.pg):o.pg)+off+(o.nx&&o.nx.y!=null?0:1)), hi=Math.min(top,lo+(S.span||8));
-    const leaves=[]; for(let lf=Math.max(0,lo);lf<=hi;lf++) leaves.push(lf);
+    const leaves=[], skip=[]; for(let lf=Math.max(0,lo);lf<=hi;lf++) leaves.push(lf);
+    // (S.full: a passage longer than the pages read at once, whose next passage's place is known: its first pages and its last are read, and every page between them is shown whole)
+    if(S.full&&o.nx&&top>hi){ leaves.splice(-3); const h=leaves[leaves.length-1]; for(let lf=h+1;lf<top-3;lf++) skip.push(lf); for(let lf=Math.max(h+1,top-3);lf<=top;lf++) leaves.push(lf); }
     const V=await vocab(S,o.s,o.quran); V.lead=!!S.lead; const V2=o.nx&&o.nx.s!==o.s?await vocab(S,o.nx.s,o.quran):V; V2.lead=!!S.lead;
     const R=await Promise.allSettled(leaves.map(lf=>raw(S,lf)));
     const L=[], PG={}; R.forEach((r,k)=>{ if(r.status!=='fulfilled') return; const LL=lines(S,r.value,leaves[k],!S.vocab?null:leaves[k]>=(o.nx?o.nx.pg+off-1:1e9)&&V2!==V?V2:V);
@@ -332,6 +342,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(S.py&&o.y!=null){ const p=P[0], q=P[P.length-1]; if(p.leaf===o.pg+off&&p.y0>o.y) p.y0=o.y; if(o.nx&&o.nx.y!=null&&q.leaf===o.nx.pg+off&&o.nx.y-60>q.y0) q.y1=o.nx.y-50; }
     const out=[]; P.forEach((p,k)=>{ out.push([p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]);
       if(S.notes&&(!P[k+1]||P[k+1].leaf!==p.leaf)) for(const n of notesOf(PG[p.leaf],L.slice(a.i,incl?end+1:end).filter(l=>l.leaf===p.leaf))) out.push(n); });
+    if(skip.length) whole(out,skip,PG);
     // (inside a passage of several pages no line is lost: a page after the first is shown from the height at which this book's pages begin, whatever its first
     // line read, and a page between the first and the last of which nothing was read as text is shown whole)
     if(o.y!=null&&!S.gh&&S.onecol){ const med=A=>{ const B=A.slice().sort((x,y)=>x-y); return B[B.length>>1]; }, A=[]; for(const lf of leaves) if(lf!==P[0].leaf&&PG[lf]&&PG[lf].length>3) A.push(PG[lf]); const z=P[P.length-1].leaf;
