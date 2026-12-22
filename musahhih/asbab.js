@@ -1,10 +1,10 @@
 /* Asbab al-Nuzul shown as the edited printed book's own page, cut to the ayah (his rule «الطبعة المصورة المحققة»):
    al-Wahidi, «أسباب النزول», edited by Isam al-Humaidan, with the editor's takhrij and grading in the footnotes.
-   data/asbab-idx.json holds each heading «قوله تعالى: …» found in the scan: [surah, ayah, last ayah, leaf, top of its line].
+   data/asbab-idx.json holds each heading «قوله تعالى: …» found in the scan: [surah, ayah, last ayah, leaf, top of its line, 1 = all up to the next one].
    The page's layout (text column, body, footnotes) is read from the scan's own OCR when the cut is shown. */
 (function(){
   let IDX=null, SV=null, NOW=null;
-  const load=()=>IDX||(IDX=fetch('data/asbab-idx.json?v=3').then(r=>r.json()).then(j=>NOW=j).catch(e=>{ IDX=null; throw e; }));
+  const load=()=>IDX||(IDX=fetch('data/asbab-idx.json?v=4').then(r=>r.json()).then(j=>NOW=j).catch(e=>{ IDX=null; throw e; }));
   const meta=()=>SV||(SV=fetch('https://archive.org/metadata/asbab_nozol').then(r=>r.json()).then(m=>({dir:m.dir,br:[m.server,m.d1,m.d2].filter(Boolean).map(s=>s.split('.')[0])})).catch(()=>({dir:'/19/items/asbab_nozol',br:['ia800803']})));
   const GEO=new Map();
   async function geo(leaf){ if(GEO.has(leaf)) return GEO.get(leaf); const p=(async()=>{ const M=await meta(); let d=null;
@@ -33,8 +33,9 @@
     const pages=[]; for(let lf=e[3];lf<e[3]+6&&!(en&&lf>en[3]);lf++) pages.push(lf);
     const R=await Promise.all(pages.map(async lf=>[lf,await geo(lf),await img(lf).catch(()=>{ console.warn('asbab img',lf); return null; })]));
     window.AsbabCut&&(AsbabCut.last=R.map(([lf,g,im])=>[lf,!!g,!!im,g]));
-    for(const [lf,g,im] of R){ if(!g||!im) continue; const first=lf===e[3];
-      const y0=first?Math.max(g.bt,e[4]-g.bh*0.45):g.bt, lim=en&&en[3]===lf?en[4]:en&&en[3]<lf?0:null, h0=to?null:g.hd.find(t=>t>(first?e[4]+g.bh*0.6:g.bt-1)), nx=lim!=null&&(h0==null||lim<h0)?lim:h0, y1=nx!=null?nx-g.bh*0.4:g.bb+g.bh*0.3;
+    for(const [lf,g,im] of R){ if(!g||!im) continue; const first=lf===e[3]; if(!first&&g.bt>1000) break;   /* a title page: the next surah */
+     
+      const y0=first?Math.max(g.bt,e[4]-g.bh*0.45):g.bt, lim=en&&en[3]===lf?en[4]:en&&en[3]<lf?0:null, h0=to||e[5]?null:g.hd.find(t=>t>(first?e[4]+g.bh*0.6:g.bt-1)), nx=lim!=null&&(h0==null||lim<h0)?lim:h0, y1=nx!=null?nx-g.bh*0.4:g.bb+g.bh*0.3;
       if(y1-y0>=g.bh*0.8){ const box=document.createElement('div'); box.className='asbpg'; box.appendChild(piece(im,g,y0,y1));
         if(g.ft&&g.fb>g.ft){ const hr=document.createElement('div'); hr.className='asbhr'; box.appendChild(hr); box.appendChild(piece(im,g,g.ft-g.bh*0.25,g.fb+g.bh*0.3)); }
         const cap=document.createElement('div'); cap.className='asbcap'; cap.textContent='صفحة '+(lf+1).toLocaleString('ar-EG')+' من الكتاب'; box.appendChild(cap); out.appendChild(box); }
@@ -44,7 +45,7 @@
     const E=J.E, hit=[]; E.forEach((e,i)=>{ if(e[0]===s&&e[1]<=a&&a<=e[2]) hit.push(i); });
     /* the book has the ayah but its own heading was not read in the scan: the pages between its two neighbours hold it */
     if(!hit.length&&inT(J,s,a)){ const K=s*1000+a, k=e=>e[0]*1000+e[1]; let p=-1; E.forEach((e,i)=>{ if(k(e)<K) p=i; }); const n=E.find(e=>k(e)>K), b=p>=0&&E[p][0]===s?E[p]:null;
-      if(b&&n&&n[3]-b[3]<=3&&(n[3]>b[3]||n[4]>b[4]+60)){ el.innerHTML='<div class="small asbsrc">من «أسباب النزول» للواحدي، تحقيق عصام الحميدان. موضع الآية ضمن هذا الجزء من الكتاب، ويبدأ '+(b[1]?'بالآية التي قبلها':'بأول السورة')+'.</div>'; await cut(el,E,p,n); return; } }
+      if(b&&n&&n[3]-b[3]<=5&&(n[3]>b[3]||n[4]>b[4]+60)){ el.innerHTML='<div class="small asbsrc">من «أسباب النزول» للواحدي، تحقيق عصام الحميدان. موضع الآية ضمن هذا الجزء من الكتاب، ويبدأ '+(b[1]?'بالآية التي قبلها':'بأول السورة')+'.</div>'; await cut(el,E,p,n); return; } }
     if(!hit.length){ el.innerHTML='<div class="small">'+(inT(J,s,a)?'لهذه الآية موضع في كتاب الواحدي، ولم تُربط بها صفحته المصوَّرة بعد.':'ليس لهذه الآية موضع في كتاب الواحدي.')+'</div><div class="small" style="margin-top:6px">المصدر: '+J.src+'، الطبعة المصوَّرة.</div>'; return; }
     el.innerHTML='<div class="small asbsrc">من «أسباب النزول» للواحدي، تحقيق عصام الحميدان، صفحة الكتاب المصوَّرة نفسها مع تخريج المحقق في الحاشية.</div>';
     for(const i of hit){ if(!el.isConnected) return; await cut(el,E,i); } }
