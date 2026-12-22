@@ -11,10 +11,11 @@ const B=[
  {k:'wq-idah',t:'إيضاح الوقف والابتداء',by:'ابن الأنباري',s:{item:'edwaebFP',br:['ia800709','ia600709'],dir:'/14/items/edwaebFP',stem:'edwaeb',off:-1,last:1199,name:'إيضاح الوقف والابتداء في كتاب الله عز وجل',ed:'أبو بكر ابن الأنباري، تحقيق محيي الدين عبد الرحمن رمضان، مجمع اللغة العربية بدمشق، ١٣٩٠هـ'}}];
 const RAS=32;   /* leaf of Manar al-Huda where it calls stopping at the ends of ayat a sunna */
 const SIGN={1:['ۖ','الوصل أولى مع جواز الوقف'],2:['ۗ','الوقف أولى مع جواز الوصل'],3:['ۚ','يجوز الوقف والوصل على السواء'],4:['ۘ','الوقف لازم'],5:['ۙ','لا يوقف عليه'],6:['ۛ','تعانق الوقف: إن وقفت على أحد الموضعين فلا تقف على الآخر'],9:['','في بعض طبعات مصحف المدينة علامة وقف هنا']};
-const DEF={T:'تم الكلام عنده، ولا يتعلق به ما بعده لفظًا ولا معنى.',K:'ما بعده متعلق به في المعنى دون اللفظ.',H:'يحسن الوقف عليه، ولا يحسن الابتداء بما بعده لتعلقه به لفظًا ومعنى.',J:'يجوز الوقف عليه وتركه.'};
+const DEF={T:'تم الكلام عنده، ولا يتعلق به ما بعده لفظًا ولا معنى.',K:'ما بعده متعلق به في المعنى دون اللفظ.',H:'يحسن الوقف عليه، ولا يحسن الابتداء بما بعده لتعلقه به لفظًا ومعنى.',J:'يجوز الوقف عليه وتركه.',
+ Q:'وقف غير صحيح: لا يُعرف منه المراد، أو يُفهم منه خلافه.',N:'وقف غير صحيح: هو متصل بما بعده، فلا يُقطع عنه.',X:'لم يتم الكلام بعد، فلا يُتعمد الوقف عليه إلا لضرورة كانقطاع النفس.'};
 const GEN={T:'تام',K:'كافٍ',H:'حسن',J:'جائز',V:'وقف',X:'غير تام',N:'لا يوقف عليه',Q:'قبيح'}, COL={g:'#1d6b3a',a:'#9a6a00',r:'#b3261e',n:'#4d5b53'};
 let D=null, P=null;
-const load=()=>P||(P=fetch('data/wqf.json?v=3').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>D=j).catch(e=>{ P=null; throw e; }));
+const load=()=>P||(P=fetch('data/wqf.json?v=4').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>D=j).catch(e=>{ P=null; throw e; }));
 function reg(){ const K=window.TafScan&&TafScan.BOOKS; if(!K) return false; for(const b of B) if(!K[b.k]) K[b.k]=b.s; return true; }
 const cell=(s,a)=>D.S[s-1][a-1], ents=(s,a,j)=>{ const c=cell(s,a); return c[1]&&c[1][j]||[]; }, sign=(s,a,j)=>{ const c=cell(s,a); return c[2]&&c[2][j]||0; };
 /* the kinds the books themselves give (not what they report from others); Ibn al-Anbari knows no «kafi»: his «hasan» holds it, so it counts only where no other book speaks */
@@ -24,7 +25,7 @@ const has=(k,L)=>[...L].some(x=>k.has(x));
 function good(s,a,j,n){ if(j===n-1) return true; const g=sign(s,a,j); if(g>=2&&g<=4) return true; const k=kinds(s,a,j); return has(k,'TKJV')&&!has(k,'NQ')||(k.has('H')&&g===1); }
 const head=(s,a,j)=>{ const k=kinds(s,a,j), p=['T','K','H','J','V'].filter(x=>k.has(x)&&!(x==='V'&&k.size>1)), no=k.has('Q')?'Q':k.has('N')?'N':'';
   if(p.length) return {t:p.length>2||(no&&p.length>1)?'اختلفت فيه الكتب':p.map(x=>GEN[x]).join(' أو ')+(no?'، وقيل: '+GEN[no]:''),c:no?'a':p.some(x=>x!=='H'&&x!=='J')?'g':'a',d:p.length===1&&!no?DEF[p[0]]:'',p:1,h:p.length===1&&p[0]==='H',no};
-  if(no) return {t:GEN[no],c:'r',d:'',no}; if(k.has('X')) return {t:'غير تام',c:'a',d:'',no:'X'}; return null; };
+  if(no) return {t:GEN[no],c:'r',d:DEF[no],no}; if(k.has('X')) return {t:'غير تام',c:'a',d:DEF.X,no:'X'}; return null; };
 function pane(el,a,wi,W,nextA){ const s=a.s, n=W.length, c=cell(s,a.a)[0][wi], E=ents(s,a.a,wi), end=wi===n-1, g=sign(s,a.a,wi); let H=E.length?head(s,a.a,wi):null, h='', src='';
   const w3=i=>W.slice(i,i+3).join(' '), pdf=(b,l,t)=>'<button type="button" class="ghb" data-wqz="'+b+':'+l+'">'+(t?esc(t)+'، ':'')+'صفحة الكتاب <bdi>pdf</bdi></button>';
   if(E.length){ if(!H) H={t:D.T[E[0][1]][1]==='R'?'لم يرتضه المؤلف':'نُقل فيه: '+E.map(e=>D.T[e[1]][0]).filter((x,i,L)=>x!=='ردّ'&&L.indexOf(x)===i).join(' أو '),c:'a',d:'',p:0};
@@ -37,14 +38,15 @@ function pane(el,a,wi,W,nextA){ const s=a.s, n=W.length, c=cell(s,a.a)[0][wi], E
     if(E.some(e=>e.length>4&&/قرأ|قراءة|قرئ|القراء/.test(D.X[e[4]]))) src='قد يتغير الحكم هنا بتغير القراءة كما في النص.'; }
   else if(c==='y') { H={t:'رأس آية',c:'g',d:'',p:1}; h='<div class="wqX"><small>استنباط البرنامج:</small> لم نجد لهذا الموضع حكمًا في الكتب الأربعة، والوقف على رؤوس الآي سنة كما في منار الهدى. '+pdf(0,RAS)+'</div>'; }
   else if(c==='z') { H={t:'لم تذكره الكتب الأربعة',c:'n',d:'',no:'Z'}; h='<div class="wqX"><small>لم يقطع البرنامج فيه بحكم.</small> لم يعدّه أحد منهم موضع وقف، فالأصل وصله بما بعده.</div>'; }
-  else { const r=D.R[parseInt(c,36)], q=r[0]==='ق', M=/^كل كلمة/.test(r[1]); H={t:q?'قبيح':'ناقص (غير تام)',c:q?'r':'a',d:'',no:'P'};
-    h='<div class="wqX"><small>استنباط البرنامج من القاعدة، وليس نص كتاب في هذه الكلمة:</small> '+(M?esc(r[1]):'لا يوقف على '+esc(r[1]))+'. '+pdf(r[2][0],r[2][1],B[r[2][0]].t)+'</div>'; }
+  else { const r=D.R[parseInt(c,36)], q=r[0]==='ق', M=/^كل كلمة/.test(r[1]); H={t:q?'قبيح':'ناقص (غير تام)',c:q?'r':'a',d:q?DEF.Q:DEF.X,no:'P'};
+    h='<div class="wqX"><small>استنباط البرنامج من القاعدة، وليس نص كتاب في هذه الكلمة:</small> '+(M?esc(r[1]):'لا يوقف على '+esc(r[1]))+(/حرف الإيجاب/.test(r[1])?'، لأنه يوهم النفي المطلق قبل ذكر المستثنى':'')+'. وبعده هنا «'+esc(W[wi+1]||'')+'» من تمامه. '+pdf(r[2][0],r[2][1],B[r[2][0]].t)+'</div>'; }
   /* where to begin again: after an accepted stop, or back at the word that follows the last one */
   let b=''; const nx=end?(nextA?nextA.u.split(' ').slice(0,3).join(' '):''):w3(wi+1), ok=good(s,a.a,wi,n)||(H.p&&!H.h&&!H.no);
   let st=wi; while(st>0&&!good(s,a.a,st-1,n)) st--; let to=wi+1; while(to<n-1&&!good(s,a.a,to,n)) to++;
   const back='ارجع إلى «'+esc(w3(st).split(' ').slice(0,Math.max(2,Math.min(3,wi-st+1))).join(' '))+'»', reach=end?'':', وأقرب وقف بعده «'+esc(W.slice(Math.max(wi+1,to-1),to+1).join(' '))+'» ('+((q=>q?q.t.split('،')[0].replace('اختلفت فيه الكتب','على خلاف'):to===n-1?'رأس الآية':'علامة المصحف')(head(s,a.a,to)))+')';
   if(end) b=nx?'ابتدئ بالآية التي بعدها: «'+esc(nx)+'».':'هذا آخر المصحف.'; else if(ok) b='ابتدئ بما بعده: «'+esc(nx)+'».';
   else if(H.p&&H.no) b='من أخذ بالوقف ابتدأ بما بعده: «'+esc(nx)+'»، ومن منعه وصل.'; else if(H.h) b='لا تبتدئ بما بعده، بل '+back+' وصِل.'; else b='إن انقطع نفسك ف'+back+reach.replace(', ','، ')+'.';
+  if(!end&&E.some(e=>e.length>4&&/^وأقبح من هذا النوع|^كأن يقف بين القول/.test(D.X[e[4]]))) b+=' ولا تبتدئ بـ«'+esc(nx)+'»، فهو ابتداء قبيح.';
   h+='<div class="wqB"><b>كيف تبتدئ</b> '+b+(end&&E.length&&H.no?' <span>والوقف على رؤوس الآي سنة كما في منار الهدى.</span>':'')+'</div>'; if(g) h+='<div class="wqB"><b>علامة المصحف</b> '+(SIGN[g][0]?'<i>◌'+SIGN[g][0]+'</i> ':'')+SIGN[g][1]+'.</div>';
   let rw='hafs'; try{ rw=localStorage.getItem('mus.riw')||'hafs'; }catch(e){} if(rw!=='hafs') src='الموضع على لفظ رواية حفص وعدّ الكوفيين، وقد يختلف الحكم في الرواية المختارة.'+(src?' '+src:'');
   el.className='wqP'; el.innerHTML='<div class="wqH" style="color:'+COL[H.c]+'">'+esc(H.t)+'</div>'+(H.d?'<div class="wqD">'+H.d+'</div>':'')+h+(src?'<div class="wqS">'+src+'</div>':''); trim(el); }
