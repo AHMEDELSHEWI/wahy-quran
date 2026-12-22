@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=28;
+const VER=29;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -52,7 +52,7 @@ function core(D,spec){
     const dens=o=>{ const d=[]; for(let i=0;i<NL;i++){ const a=o+i*lh; let m=0,n=0; for(let y=Math.round(a+lh*0.3);y<a+lh*0.75;y++){ if(y>=0&&y<H){ m+=pr[y]; n++; } } d.push(n?m/n:0); } const q=[...d].sort((u,v)=>u-v), md=q[q.length>>1]||1e-6;
       /* a text line left outside the grid (black ink just under the last line or over the first) means the grid is a line off (Khalaf al-Ashir p503) */
       const ib=(a,b)=>{ let m=0,n=0; for(let y=Math.round(a);y<b;y++) if(y>=0&&y<H){ m+=pi[y]; n++; } return n?m/n:0; }, di=[]; for(let i=0;i<NL;i++) di.push(ib(o+i*lh+lh*0.3,o+i*lh+lh*0.75)); const mi=[...di].sort((u,v)=>u-v)[NL>>1]||1e-6;
-      return d.filter(v=>v<md*0.45||v>md*1.9).length+(ib(o+NL*lh+lh*0.3,o+NL*lh+lh*0.75)>mi*0.45?2:0)+(ib(o-lh*0.7,o-lh*0.25)>mi*0.45?1:0)+di.filter(v=>v<mi*0.3).length; };
+      return d.filter(v=>v<md*0.45||v>md*1.9).length+di.filter(v=>v<mi*0.3).length; };   /* a line of the grid on the frame (colour, no black ink) is not a text line; ink under the last line is not asked: a frame's dark outline would look like it (al-Bazzi p101) */
     const b0=dens(s0); let bs=s0, bb=b0; for(const k of [-1,1]){ const o=s0+k*lh; if(o<-lh*0.3||o+NL*lh>H+lh*0.3) continue; const b=dens(o); if(b<bb){ bb=b; bs=o; } } s0=bs; }
   const gridEdge=(()=>{ const ib=(a,b)=>{ let m=0,n=0; for(let y=Math.round(a);y<b;y++) if(y>=0&&y<H){ m+=pi[y]; n++; } return n?m/n:0; }, di=[]; for(let i=0;i<NL;i++) di.push(ib(s0+i*lh+lh*0.3,s0+i*lh+lh*0.75)); const mi=[...di].sort((u,v)=>u-v)[NL>>1]||1e-6;
     return (di[0]<mi*0.3?'T':'')+(ib(s0+NL*lh+lh*0.3,s0+NL*lh+lh*0.75)>mi*0.45?'B':''); })();   /* for the probe: first line empty (on the frame), or text under the last line */
