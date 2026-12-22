@@ -18,7 +18,7 @@
     ['adwa-al-bayan','أضواء البيان','ar',0],
     ['tafsir-ibn-uthaymeen','تفسير ابن عثيمين','ar',0],
     ['ar-tafsir-al-wasit','التفسير الوسيط','ar',0],
-    ['en-bridges','ترجمة فاضل سليمان للقراءات العشر','en',1],   // bridges.js: read by a link, or from his own copy of the printed book
+    ['en-bridges','ترجمة فاضل سليمان للقراءات العشر','en',1],   // bridges.js: only from his own copy of the printed book
     ['en-tafisr-ibn-kathir','تفسير ابن كثير (مترجمًا إلى الإنجليزية)','en',1],
     ['en-tafsir-al-mukhtasar','المختصر في التفسير (مترجمًا إلى الإنجليزية)','en',1],
     ['en-tafsir-maarif-ul-quran','معارف القرآن (بالإنجليزية)','en',1],
