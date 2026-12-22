@@ -237,17 +237,20 @@ function alignTo(D,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Array(
   const [fx0,fy0,fx1]=sib.frame, sw=fx1-fx0, as=sib.asp, U0=(own.frame[2]-own.frame[0])*W, X00=own.frame[0]*W;
   const sl=sib.lines.map(([a,b])=>[(a-fy0)*as/sw,(b-fy0)*as/sw]), lhu=(sl[sl.length-1][1]-sl[0][0])/sl.length;   // the lines in frame widths
   const xa=Math.round(X00+U0*0.04), xb=Math.round(X00+U0*0.96), P=new Float32Array(H); for(let y=0;y<H;y++){ let s=0; for(let x=xa;x<xb;x++) s+=ink[y*W+x]; P[y]=s; }
-  const mean=(a,b)=>{ a=Math.max(0,Math.round(a)); b=Math.min(H-1,Math.round(b)); if(b<a) return 0; let s=0; for(let y=a;y<=b;y++) s+=P[y]; return s/(b-a+1); };
+  const CP=new Float64Array(H+1); for(let y=0;y<H;y++) CP[y+1]=CP[y]+P[y];
+  const mean=(a,b)=>{ a=Math.max(0,Math.round(a)); b=Math.min(H-1,Math.round(b)); if(b<a) return 0; return (CP[b+1]-CP[a])/(b-a+1); };
   // the rows: the middle of each carried line is dark, the boundaries between lines are light
   const rowSc=(Y0,U)=>{ let m=0,g=0; for(let i=0;i<sl.length;i++){ const a=Y0+sl[i][0]*U, b=Y0+sl[i][1]*U, h=b-a; m+=mean(a+h*0.3,b-h*0.3); if(i) g+=mean(a-h*0.06,a+h*0.06); } return m/sl.length-1.5*g/Math.max(1,sl.length-1); };
+  // the frames differ between the volumes (each its own ornament), so the scale is found from the text itself: the pitch of its lines
   let best=null; const lh0=lhu*U0, yc=own.frame[1]*H;
-  for(let Y0=Math.round(yc-lh0*2.5);Y0<=yc+lh0*2.5;Y0++){ const s=rowSc(Y0,U0); if(!best||s>best.s) best={s,Y0}; }
+  for(let k=0.85;k<=1.1501;k+=0.005){ const U=U0*k; for(let Y0=Math.round(yc-lh0*2.5);Y0<=yc+lh0*2.5;Y0++){ const s=rowSc(Y0,U); if(!best||s>best.s) best={s,Y0,U}; } }
   // the columns: the cuts between carried words fall on empty columns
   const cutsOf=it=>{ const c=[]; for(let i=1;i<it.length;i++){ const u=it[i-1], v=it[i]; if(u[4]!==v[4]||String(u[0]).startsWith('B:')||String(v[0]).startsWith('B:')) continue; c.push([(u[2]+v[3])/2,u[4],u[5]]); } return c; };
   const C=cutsOf(sib.items).map(([x,y0,y1])=>[(x-fx0)/sw,(y0-fy0)*as/sw,(y1-fy0)*as/sw]);
   const cost=(X0,Y0,U)=>{ let s=0; for(const [u,a,b] of C){ const x=Math.round(X0+u*U); if(x<1||x>=W-1) { s+=50; continue; } const h=(b-a)*U, ya=Math.max(0,Math.round(Y0+a*U+h*0.18)), yb=Math.min(H-1,Math.round(Y0+b*U-h*0.12)); for(let y=ya;y<=yb;y+=2){ const j=y*W+x; s+=ink[j]+ink[j-1]+ink[j+1]; } } return s; };
-  let fit={c:1e18}; const dl=Math.max(1,Math.round(lh0*0.15)), dxm=Math.round(U0*0.02);
-  for(let k=0.97;k<=1.0301;k+=0.01){ const U=U0*k; for(let dx=-dxm;dx<=dxm;dx+=2) for(let dy=-dl;dy<=dl;dy+=2){ const X0=X00-(U-U0)/2+dx, c=cost(X0,best.Y0+dy,U); if(c<fit.c) fit={c,X0,Y0:best.Y0+dy,U}; } }
+  // across: the text block's middle kept, then the cuts between words on empty columns
+  let fit={c:1e18}; const dl=Math.max(1,Math.round(lh0*0.12)), dxm=Math.round(U0*0.1), sx0=Math.min(...C.map(c=>c[0]))||0, sx1=Math.max(...C.map(c=>c[0]))||1;
+  for(let k=0.985;k<=1.0151;k+=0.005){ const U=best.U*k; const xc=X00+U0/2-((sx0+sx1)/2)*U; for(let dx=-dxm;dx<=dxm;dx+=2) for(let dy=-dl;dy<=dl;dy+=2){ const X0=xc+dx, c=cost(X0,best.Y0+dy,U); if(c<fit.c) fit={c,X0,Y0:best.Y0+dy,U}; } }
   for(let dx=-2;dx<=2;dx++) for(let dy=-2;dy<=2;dy++){ const c=cost(fit.X0+dx,fit.Y0+dy,fit.U); if(c<fit.c) fit={c,X0:fit.X0+dx,Y0:fit.Y0+dy,U:fit.U}; }
   const {X0,Y0,U}=fit, mx=x=>+((X0+(x-fx0)/sw*U)/W).toFixed(4), my=y=>+((Y0+(y-fy0)*as/sw*U)/H).toFixed(4);
   const items=sib.items.map(([k,w,x0,x1,y0,y1])=>String(k).startsWith('B:')||String(k).startsWith('S:')?[k,w,x0==null?x0:mx(x0),x1==null?x1:mx(x1),my(y0),my(y1)]:[k,w,mx(x0),mx(x1),my(y0),my(y1)]);
