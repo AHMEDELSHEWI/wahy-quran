@@ -672,7 +672,7 @@ return {open,btn,words,state:S,mushaf:MJ};
    الصور من أرشيف الإنترنت عبر TafScan، ومواضع الآيات في data/jambooks.json (صنعها jb-builder.html). */
 window.JamBooks=(function(){
 'use strict';
-const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks.json?v=1';
+const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks.json?v=2';
 const vols=(L)=>L.map(n=>[n,-1]);
 const B={
  minah:{slug:'jam-minah',t:'المنح الإلهية',g:'السبع',s:{item:'fp38375_202503',br:['ia601403','ia801403'],dir:'/8/items/fp38375_202503',pv:['1–2',3,4,5,6,7,8,9,10,11],st:['01-02_38375','03_142941','04_142942','05_142943','06_142944','07_142945','08_142946','09_142947','10_142948','11_142949'],name:'المنح الإلهية في جمع القراءات السبع من طريق الشاطبية',ed:'خالد بن محمد الحافظ العلمي، مكتبة دار الزمان'}},
@@ -718,10 +718,10 @@ async function pics(p){ p.classList.remove('er'); p.classList.add('w'); const {s
   for(const big of [0,1]){ if(!p.isConnected) return; try{ const r=await TafScan._.pic(slug,l,big); if(!p.isConnected) return; if(im.src!==r.u){ if(r.c) im.crossOrigin='anonymous'; const h=V.scrollTop, o=p.offsetHeight, above=p.getBoundingClientRect().bottom<V.getBoundingClientRect().top; const sh=()=>{ im.style.display=''; p.classList.remove('w'); p.classList.add('on'); if(!cur.moved) place(); else if(above) V.scrollTop=h+p.offsetHeight-o; }; im.onload=sh; im.src=r.u; } ok=true; }catch(e){} }
   if(!ok) p.classList.add('er'); }
 // موضع الآية في أعلى الشاشة، وفوقه قليل مما قبله
-function place(){ const q=IX[cur.k].P[cur.i], p=V.querySelector('[data-g="'+q[0]+'"]'); if(!p) return; cur.auto=1; V.scrollTop=p.offsetTop-V.offsetTop+Math.max(0,(q[2]?q[1]-.05:q[1]-.25))*p.offsetHeight; }
+function place(){ const q=IX[cur.k].P[cur.i], p=V.querySelector('[data-g="'+q[0]+'"]'); if(!p) return; V.scrollTop=p.offsetTop-V.offsetTop+Math.max(0,(q[2]?q[1]-.05:q[1]-.25))*p.offsetHeight; }
 function more(){ const x=IX[cur.k]; while(cur.hi<x.all-1&&(cur.hi<cur.to||V.scrollHeight-V.scrollTop-V.clientHeight<V.clientHeight*1.5)&&V.children.length<60){ const p=page(++cur.hi); V.append(p); pics(p); } }
 function up(){ if(cur.lo<=0) return; cur.moved=1; const h=V.scrollHeight, t=V.scrollTop, p=page(--cur.lo); V.querySelector('.pv').after(p); V.scrollTop=t+V.scrollHeight-h-Math.min(p.offsetHeight,V.clientHeight*.8); pics(p); if(cur.lo<=0) V.querySelector('.pv').remove(); }
-function title(){ const top=V.getBoundingClientRect().top+V.clientHeight*.3; let p=null; for(const x of V.querySelectorAll('.p')){ if(x.getBoundingClientRect().top<=top) p=x; } p=p||V.querySelector('.p'); if(!p) return; const S=TafScan.BOOKS[p._at.slug], y=C().ayat()[cur.i], q=IX[cur.k].P[cur.i];
+function title(){ const top=V.getBoundingClientRect().top+V.clientHeight*.3; let p=null; for(const x of V.querySelectorAll('.p')){ if(x.getBoundingClientRect().top<=top) p=x; } if(!cur.moved) p=V.querySelector('[data-g="'+IX[cur.k].P[cur.i][0]+'"]'); p=p||V.querySelector('.p'); if(!p) return; const S=TafScan.BOOKS[p._at.slug], y=C().ayat()[cur.i], q=IX[cur.k].P[cur.i];
   const h=C().D().names[y.s-1]+' '+AR(y.a)+'<small>'+(S.v?'المجلد '+AR(S.pv[S.v-1])+'، ':'')+'صفحة '+AR(p._at.l+1)+(q[2]?'':'، والموضع تقريبي')+'</small>', e=D.querySelector('.t span'); if(e._h!==h){ e._h=h; e.innerHTML=h; } }
 function show(i){ const L=C().ayat(); if(i<0||i>=L.length) return; cur={k:cur.k,i,moved:0}; const P=IX[cur.k].P, g=P[i][0]; cur.lo=cur.hi=g; cur.to=Math.min(g+3,i+1<P.length?P[i+1][0]:g);
   D.querySelector('.g').innerHTML=Object.keys(B).map(k=>'<button data-b="'+k+'" aria-pressed="'+(k===cur.k)+'">'+B[k].t+'<small>'+B[k].g+'</small></button>').join('');
