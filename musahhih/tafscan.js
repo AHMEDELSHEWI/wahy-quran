@@ -83,7 +83,7 @@
   GH(327,{item:'TMI0120',br:['ia800107','ia600107'],dir:'/16/items/TMI0120',st:'TMI0120',n:506,o:-1,last:505,cw:1010,para:40,rot:{310:1},name:'التبيان في تفسير غريب القرآن',ed:'ابن الهائم، تحقيق ضاحي عبد الباقي محمد، دار الغرب الإسلامي، الطبعة الأولى ٢٠٠٣م'});
   // which commentary each poem has, and its index
   // the printed books behind some of the notes of «وقفات وتدبر» (tadabbur.js): data/nt-<book>.json holds each ayah's own items, cut beforehand with the page's footnotes
-  const NT=(b,o)=>{ SCANS['nt-'+b]=Object.assign({solo:1,vols:[[o.n,o.off]],vstem:()=>o.st,ik:'data/nt-'+b+'.json?v=2',al:1,sparse:1,pick:1,cut:1,onecol:1,notes:1,last:o.n-1-o.off,gh:1},o); };
+  const NT=(b,o)=>{ SCANS['nt-'+b]=Object.assign({solo:1,vols:[[o.n,o.off]],vstem:()=>o.st,ik:'data/nt-'+b+'.json?v=3',al:1,sparse:1,pick:1,cut:1,onecol:1,notes:1,last:o.n-1-o.off,gh:1,tb:1},o); };
   NT('fath',{item:'1167Pdf',br:['ia600908','ia800908'],dir:'/24/items/1167Pdf',st:'1167  كتاب اقرا اونلاين    pdf  فتح الرحمن بكشف ما يلتبس في القرآن',n:646,off:8,name:'فتح الرحمن بكشف ما يلتبس في القرآن',ed:'زكريا الأنصاري، تحقيق محمد علي الصابوني، دار القرآن الكريم، ١٤٠٣هـ'});
   const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'},sakhawi:{b:'sharh-khatib',ix:'data/sharh-sakhawi.json?v=2',lb:'ضابط السخاوي من «هداية المرتاب»'}};
 
@@ -187,7 +187,9 @@
         const r=first==='u'?(U()??N()):(N()??U()); return r===undefined?y:r; };
       // a passage that runs on to the next page takes this page's text to its end: down to the short rule printed over the notes
       if(img.dataset.more==='1'){ const h0=y1-20, T=rowsRaw(h0,H-30), r=ruleIn(T); if(r>0&&r>y1-20&&r-y1<H*0.6) R[3]=r-10*zz; }
-      const head=!note&&S.head&&y0<S.head+40; R[1]=head?go(y0,0,60,'d'):go(y0,note?14:36,note?30:0,'u'); if(R[3]===y1) R[3]=go(y1,0,note?40:64,'d');
+      const head=!note&&S.head&&y0<S.head+40; R[1]=head?go(y0,0,60,'d'):go(y0,note?14:36,note?30:0,'u'); if(R[3]===y1) R[3]=S.tb&&!note?go(y1,90,64,'u'):go(y1,0,note?40:64,'d');
+      // (a piece whose foot was left loose, so that a short last word is never lost: the white under the last line goes)
+      if(S.tb&&!note){ const T=rows(R[1],R[3]); let y=T.n.length-1; while(y>20&&T.n[y]<0.0015) y--; const e=R[1]+(y+1)/q+12*zz; if(e<R[3]) R[3]=e; }
       if(R[3]-R[1]>20){ img.dataset.r=R.join(','); img.parentNode.style.aspectRatio=(x1-x0)+'/'+(R[3]-R[1]); } else return [x0,y0,x1,y1]; }catch(e){ return [x0,y0,x1,y1]; }
     img.dataset.sn=1; return R; }
   // the whole block of a page's notes: from the printed rule under the text down to the next rule (the notes on the manuscripts' readings
