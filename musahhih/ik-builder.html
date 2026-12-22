@@ -80,6 +80,8 @@ async function tocs(L,V,X){ const d=await fetch('data/hafs.json?v=2').then(r=>r.
 // ?book=gh&gh=…&id=…&rows=1: a book of the words' meanings, a row for each word: every line read on the pages against every entry, by the letters they share, and the
 // best way through both in the same order
 function rowsGh(L,M,V,X){ const N=Cutter.norm, E=[]; for(const [k,Z] of M){ const [s,a]=k.split(':').map(Number); Z.filter(e=>e.b===BK.gh).forEach((e,i)=>E.push({s,a,i,T:X.tri(N(e.t+' '+e.m).split(' ').filter(Boolean))})); } E.sort((x,y)=>x.s-y.s||x.a-y.a||x.i-y.i); const n=E.length;
+  // &ent=1: only how many words the book explains in each ayah
+  if(new URLSearchParams(location.search).get('ent')){ const o=[]; let q=null; for(const e of E){ if(!q||q.s!==e.s||q.a!==e.a) o.push(q={s:e.s,a:e.a,c:0}); q.c++; } PX('ENT '+o.map(q=>q.s+':'+q.a+'.'+q.c).join(' ')); log('DONE'); return; }
   const DF=new Map(), INV=new Map(); E.forEach((e,i)=>{ for(const x of e.T){ DF.set(x,(DF.get(x)||0)+1); let z=INV.get(x); if(!z) INV.set(x,z=[]); z.push(i); } }); const wt=x=>Math.log(n/(DF.get(x)||n)), W=E.map(e=>{ let w=0; for(const x of e.T) w+=wt(x); return w; });
   const DBG=new URLSearchParams(location.search).get('dbg'); if(DBG) for(const x of DBG.split(',')) for(const l of L) if(l.leaf===+x) log(l.leaf+'.'+l.y+' '+(l.r||l.w).join(' '));
   // (the number of the ayah printed in the row, read on the line itself or on a line beside it at the same height)
