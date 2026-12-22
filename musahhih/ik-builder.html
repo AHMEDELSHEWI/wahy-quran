@@ -49,9 +49,9 @@ async function heads(L,V,X){ const d=await fetch('data/hafs.json?v=2').then(r=>r
   const out=[]; for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(',')); log('lines like a heading '+seen+' read '+C.length+' in order '+K.length+' ayat '+out.join(',').split(',').filter(Boolean).length+' surahs '+Object.keys(rows).length);
   log('none: '+out.map((x,i)=>x?0:i+1).filter(Boolean).join(' ')); const txt='IDX '+out.join(';'); document.getElementById('j').textContent=txt; log('DONE'); PX(txt); }
 // a book whose every volume is an item of its own: read, then laid along the open text
-async function many(){ const X=Cutter._, V=[], CS=await caches.open('ikb-lines-v3'), info=[]; let next=0;
+async function many(){ const X=Cutter._, V=[], CS=await caches.open('ikb-lines-v3'), info=[], ONLY=+(new URLSearchParams(location.search).get('only')||0), OS=+(new URLSearchParams(location.search).get('s')||0); let next=0;
   for(const q of await CS.keys()) if(!q.url.startsWith('https://ikb.local/'+BK.taf+'/')) await CS.delete(q);
-  await Promise.all([...Array(4)].map(async()=>{ while(next<BK.items.length){ const vi=next++, id=BK.items[vi]; try{
+  await Promise.all([...Array(4)].map(async()=>{ while(next<BK.items.length){ const vi=next++, id=BK.items[vi]; if(ONLY&&vi+1!==ONLY) continue; try{
       const m=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()), f=(m.files||[]).find(f=>/\.pdf$/.test(f.name)&&!/_text\.pdf$/.test(f.name)); if(!f){ log('no pdf '+id); continue; }
       const stem=f.name.replace(/\.pdf$/,''), ALL=[...new Set([m.server,...(m.workable_servers||[])].filter(Boolean).map(x=>x.split('.')[0]))], S={item:id,br:ALL,dir:m.dir,stem}; let n=0, off=0;
       for(const h of ALL) try{ const pn=await fetch('https://'+h+'.us.archive.org'+m.dir+'/'+encodeURIComponent2(stem)+'_page_numbers.json').then(r=>r.json()), P=pn.pages||[], c={}; n=P.length; for(const x of P){ const pg=parseInt(x.pageNumber,10); if(pg>0){ const d=x.leafNum-pg; c[d]=(c[d]||0)+1; } } off=Object.keys(c).length?+Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]:0; break; }catch(e){}
@@ -61,7 +61,10 @@ async function many(){ const X=Cutter._, V=[], CS=await caches.open('ikb-lines-v
   const left={}; for(const [vi] of q) left[vi]=(left[vi]||0)+1; log('to read '+q.length);
   await Promise.all([...Array(24)].map(async()=>{ while(q.length){ const [vi,lf]=q.shift(); try{ const d=await ocr(V[vi].S,lf); PL[vi+':'+lf]=X.lines({...V[vi].S,tall:1,onecol:1},d,lf,null).map(l=>({w:l.w,leaf:l.leaf,y:l.y0,v:vi})); }catch(e){} if(!--left[vi]){ const o={}; for(let l=1;l<V[vi].n;l++) if(PL[vi+':'+l]) o[l]=PL[vi+':'+l]; try{ await CS.put('https://ikb.local/'+BK.taf+'/'+V[vi].vol,new Response(JSON.stringify(o))); }catch(e){} } if(++done%500===0) log('pages '+done); } }));
   const L=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n;lf++){ const a=PL[vi+':'+lf]; if(a) for(const l of a) L.push(l); } }); log('lines '+L.length);
-  const GS=[]; await Promise.all([...Array(114)].map(async(x,i)=>{ let j=[]; try{ j=await fetch(TAF+(i+1)+'.json').then(r=>r.json()); }catch(e){ log('taf '+(i+1)+' '+e); } let prev=null; let g=null; for(const y of j){ if(!y.text) continue; if(y.text===prev){ g.e=y.ayah; continue; } prev=y.text; GS.push(g={s:i+1,f:y.ayah,e:y.ayah,t:y.text}); } })); GS.sort((a,b)=>a.s-b.s||a.f-b.f);
+  const GS=[], LEN={}; await fetch('data/hafs.json?v=2').then(r=>r.json()).then(d=>d.ayat.forEach(x=>LEN[x.s]=Math.max(LEN[x.s]||0,x.a)));
+  await Promise.all([...Array(114)].map(async(x,i)=>{ if(OS&&i+1!==OS) return; let j=[]; try{ j=await fetch(TAF+(i+1)+'.json').then(r=>r.json()); }catch(e){ log('taf '+(i+1)+' '+e);
+      // (a surah whose file is too big for the open text's server: ayah by ayah)
+      const J=[]; let a=0; await Promise.all([...Array(12)].map(async()=>{ while(a<LEN[i+1]){ const n=++a; try{ const y=await fetch(TAF+(i+1)+'/'+n+'.json').then(r=>r.json()); J[n]={ayah:n,text:y.text}; }catch(e){} } })); j=J.filter(Boolean); log('ayah by ayah '+j.length); } let prev=null; let g=null; for(const y of j){ if(!y.text) continue; if(y.text===prev){ g.e=y.ayah; continue; } prev=y.text; GS.push(g={s:i+1,f:y.ayah,e:y.ayah,t:y.text}); } })); GS.sort((a,b)=>a.s-b.s||a.f-b.f);
   log('surahs in the text '+[...new Set(GS.map(g=>g.s))].join(' ')); align(L,GS,V,X,'INFO '+JSON.stringify(info)+'\n'); }
 // the words of the two texts are matched by groups of three that occur once in each, then by two and by one between the places found
 function align(L,GS,V,X,pre,Q){
