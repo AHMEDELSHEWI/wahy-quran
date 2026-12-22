@@ -279,19 +279,21 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     return {pieces:out,sc:a.sc,how:'hq',t,next:L[end].leaf,at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
 
   async function cut(o){ const S=o.S, thr=o.thr||0.5, off=S.off; if(S.hq) return cutHQ(o);
-    const lo=o.pg+off-1, top=Math.min(S.last+off,(o.nx?Math.max(o.nx.pg,o.pg):o.pg)+off+1), hi=Math.min(top,lo+(S.span||8));
+    const lo=o.pg+off-(o.y!=null?0:1), top=Math.min(S.last+off,(o.nx?Math.max(o.nx.pg,o.pg):o.pg)+off+(o.nx&&o.nx.y!=null?0:1)), hi=Math.min(top,lo+(S.span||8));
     const leaves=[]; for(let lf=Math.max(0,lo);lf<=hi;lf++) leaves.push(lf);
     const V=await vocab(S,o.s,o.quran); V.lead=!!S.lead; const V2=o.nx&&o.nx.s!==o.s?await vocab(S,o.nx.s,o.quran):V; V2.lead=!!S.lead;
     const R=await Promise.allSettled(leaves.map(lf=>raw(S,lf)));
     const L=[], PG={}; R.forEach((r,k)=>{ if(r.status!=='fulfilled') return; const LL=lines(S,r.value,leaves[k],leaves[k]>=(o.nx?o.nx.pg+off-1:1e9)&&V2!==V?V2:V);
       PG[leaves[k]]=LL; for(const l of LL) L.push(l); });
     if(!L.length) return null;
-    const a=start(S,L,V,o.AY,o,off,thr,0);
+    // (an index that also holds the height of the passage's first line on its page: the cut starts at that line itself)
+    const pin=(q,from)=>{ if(!q||q.y==null) return null; let bi=-1, bd=45; for(let i=from;i<L.length;i++) if(L[i].leaf===q.pg+off){ const d=Math.abs(L[i].y0-q.y); if(d<bd){ bd=d; bi=i; } } return bi<0?null:{i:bi,sc:1,how:'hq',k:0}; };
+    const a=pin(o,0)||start(S,L,V,o.AY,o,off,thr,0);
     if(a.i<0) return {miss:true,sc:a.sc};
     // (the OCR can read one printed line as two boxes that overlap: the cut starts at the upper one, so its first line is whole)
     while(a.i>0){ const p=L[a.i-1], l=L[a.i]; if(p.leaf===l.leaf&&p.c===l.c&&!p.tall&&p.y0<l.y0&&p.y1>l.y0+15) a.i--; else break; }
     let end=-1, incl=false, b=null, byLead=false;
-    if(o.nx){ b=start(S,L,V2,o.AY,Object.assign({pf:o.nx.s===o.s?o.f:null},o.nx),off,thr,a.i+1);
+    if(o.nx){ b=pin(o.nx,a.i+1)||start(S,L,V2,o.AY,Object.assign({pf:o.nx.s===o.s?o.f:null},o.nx),off,thr,a.i+1);
       if(b.i>a.i){ end=b.i; incl=b.k>0; } else b=null; }
     // where the explanation's own last words stand: the passage ends on that line (the next passage's ayat start under it)
     if(S.lead&&!(b&&b.how==='hq')){ const T=tri(tail(V,o.f)); if(T.size>=8){ let bi=-1, bs=0; const to=b?b.i:L.length;
