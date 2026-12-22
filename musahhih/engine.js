@@ -105,6 +105,9 @@
   // the chosen riwaya's lengths (riwaya.js): {4: munfasil, 5: muttasil, 41: Warsh's badal}
   let OVR = {}; function setMadd(o) { OVR = o || {}; }
   let ADAPT = true; function setAdapt(v) { ADAPT = !!v; }
+  // places where the sheikhs corrected callers for this kind of mistake (Saber Abdel Hakam, Libyan Mazamir...): there a sound the
+  // model only half supports is shown as "check" instead of passing silently (the app supplies the lookup)
+  let PIT = null; function setPit(f) { PIT = typeof f === 'function' ? f : null; }
   const allowedOf = (t, gl) => OVR[t] || ALLOWED[t] || [gl];
   const NOON_M = 'ں', MEEM_M = '۾';
   function countRule(kind, ref, pred) {
@@ -433,6 +436,7 @@
         if (near <= 1.5 || est > Math.max(...allowed)) { out.push({ ...e, sev: 'yellow' }); continue; }   // held longer than needed: the end of the ayah or a breath can add to it, so never red
         out.push(e); continue;
       }
+      if (PIT && c >= 0.3 * rel && c < 0.42 * rel && e.kind !== 'insert') { let p = false; try { p = PIT(ay, e); } catch (x) {} if (p) { out.push({ ...e, sev: 'yellow', pit: 1 }); continue; } }
       if (c >= 0.3 * rel) continue;                // expected sound is well supported: not an error
       if (c >= 0.1 * rel) { out.push({ ...e, sev: 'yellow' }); continue; }
       if (ADAPT && e.kind === 'haraka' && !(e.conf >= 0.5)) { out.push({ ...e, sev: 'yellow' }); continue; }   // the vowel heard instead is itself unsure
@@ -769,5 +773,5 @@
     }
     return { lp: out, T: Tall, V };
   }
-  root.Engine = { inferLong, Resampler, recheck, setAdapt, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

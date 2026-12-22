@@ -86,6 +86,9 @@ window.Durus=(()=>{
     let L=rowsAt(a.s+':'+a.a).filter(same); if(L.length) return {r:L.sort((x,y)=>score(y)-score(x))[0],k:a.s+':'+a.a,here:1};
     if(!NOTEIX){ NOTEIX={}; const add=(d)=>{ for(const k in d) for(const r of d[k]) if(r[5]&&r[8]>=1) for(const x of norm(r[3]).split(' ')) (NOTEIX[x]=NOTEIX[x]||[]).push([k,r]); }; add(TK.items); }
     L=(NOTEIX[w]||[]).filter(x=>ok(x[1])); if(!L.length) return null; L.sort((x,y)=>score(y[1])-score(x[1])); return {r:L[0][1],k:L[0][0]}; }
+  // a place where a caller was corrected for this same kind of mistake (this ayah only)
+  function pit(a,word,kind){ if(!TK||!TK.items) return false; const w=norm(word); if(!w) return false; const ks=EK[kind]||EK.letter;
+    return rowsAt(a.s+':'+a.a).some(r=>r[5]&&r[8]>=1&&ks.includes(r[4])&&norm(r[3]).split(' ').includes(w)&&(RK()==='hafs'||r.riw||['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4]))); }
   function noteHTML(a,word,kind,names){ const c=noteFor(a,word,kind); if(!c) return ''; const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
     return '<div class="small" style="margin-top:6px;padding:6px 8px;border-radius:8px;background:#fff8e1;color:#4e342e"><b>تصحيح الشيخ</b> ('+esc(WHO(r))+(c.here?'':'، في «'+esc(r[3])+'» من '+esc(n)+' '+AR(ay))+'): '
       +(r[6]?'الخطأ: '+esc(String(r[6]).replace(/[.،؛ ]+$/,''))+'. الصواب: ':'')+esc(r[7])+'</div>'; }
@@ -96,5 +99,5 @@ window.Durus=(()=>{
     return '<div style="margin-top:6px"><button class="play" data-ada="'+esc(r[0])+'" data-t="'+r[10]+'" data-e="'+r[11]+'" data-box="'+box+'">▶ اسمع تصحيح الشيخ<span class="small"> · '+AR(r[11]-r[10])+' ثانية</span></button>'
       +'<div class="small">'+what+'، ويصحّحه '+who+'.'+(r[6]?' الخطأ: '+esc(r[6]):'')+'</div><div id="'+box+'"></div></div>'; }
   function pageTalks(list){ const out=[]; for(const a of list) for(const r of talkRows(a,'')) out.push([a,r]); return out; }
-  return {load,ready,swPage,sbAyah,wordHTML,pageHTML,talkRows,pageTalks,clipFor,clipHTML,noteFor,noteHTML};
+  return {load,ready,swPage,sbAyah,wordHTML,pageHTML,talkRows,pageTalks,clipFor,clipHTML,noteFor,noteHTML,pit};
 })();
