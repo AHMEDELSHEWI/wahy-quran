@@ -22,11 +22,27 @@ const BK={ik:{item:'tkather13_202512',sub:'تفسير ابن كثير - ط أو�
   // Ibn Uthaymin: one item of the archive for each surah printed (?book=ut)
   ut:{items:[...Array(73)].map((x,i)=>{ const n=i+1; return String(n).padStart(2,'0')+'.0_20210520'+(n<=5?'_20210520_1050':n<=15?'_20210520_1051':n<=25?'_20210520_1052':n<=30?'_20210520_1053':n<=32?'_20210520':''); }),sub:'',taf:'tafsir-ibn-uthaymeen',nv:73},
   iq:{item:'BEDIUETTEFSR02IbnQajjimElDewzijje',sub:'',taf:'tafsir-ibn-al-qayyim',nv:3,files:/(\d+)[^\d]*\.pdf$/}}[new URLSearchParams(location.search).get('book')||'ik'];
+const HD=new URLSearchParams(location.search).get('hd');
 const ITEM=BK.item, SUB=BK.sub, TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/'+BK.taf+'/';
 // the OCR of one page, without keeping it (Cutter.raw keeps every page, too much for a big book)
 async function ocr(S,leaf){ const N=S.br.length; for(let t=0;t<N+1;t++){ const b=S.br[(leaf+t)%N]; try{ const r=await fetch('https://'+b+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='
     +encodeURIComponent2(S.dir+'/'+S.stem+'_djvu.xml').replace(/%2F/g,'/')+'&page='+leaf); if(!r.ok) continue; const t=await r.text();
     return JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); }catch(e){} } throw new Error('ocr '+leaf); }
+// ?hd=1: a book that opens each passage with a heading of its own, «قوله تعالى: ﴿…﴾ [السورة: الآية]» below a wide gap: the headings alone make the index
+async function heads(L,V,X){ const d=await fetch('data/hafs.json?v=2').then(r=>r.json()), N=Cutter.norm, NM=d.names.map(x=>N(x)), A=[]; for(const x of d.ayat) (A[x.s]=A[x.s]||[])[x.a]=X.tri(N(x.u).split(' ').filter(Boolean));
+  const dy=[]; for(let i=1;i<L.length;i++) if(L[i].leaf===L[i-1].leaf&&L[i].v===L[i-1].v) dy.push(L[i].y-L[i-1].y); dy.sort((a,b)=>a-b); const md=dy[dy.length>>1]; log('pitch '+md);
+  const dig=t=>+t.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)), C=[]; let seen=0;
+  for(let i=0;i<L.length;i++){ const l=L[i], w=l.w; const at=w.slice(0,3).findIndex(x=>/^و?قوله$/.test(x)); if(at<0||at>1) continue; const p=L[i-1], top=!p||p.leaf!==l.leaf||p.v!==l.v, gap=top?9:(l.y-p.y)/md; const sm=p&&!top&&p.w.join('').length<4; if(gap<1.35&&!sm) continue; seen++;
+    const R=[]; for(let j=i;j<Math.min(L.length,i+5);j++) R.push((L[j].r||L[j].w).join(' ')); const tx=R.join(' '), m=tx.match(/[\[(]\s*([^\[\]():]{2,22}?)\s*[:؛]\s*([٠-٩0-9]{1,3})/); if(!m) continue;
+    const nm=N(m[1]).replace(/ /g,''), num=dig(m[2]); let sc=0, S=0; const TN=X.tri([nm]); NM.forEach((x,k)=>{ const y=x.replace(/ /g,''); let q=0; if(y===nm) q=2; else { const T=X.tri([y]); let n=0; for(const t of T) if(TN.has(t)) n++; q=n/Math.max(T.size,TN.size,1); } if(q>sc){ sc=q; S=k+1; } });
+    const Q=X.tri(N(tx.slice(0,m.index)).split(' ').filter(w=>w&&!/^(و?قوله|تعالي|عز|وجل|سبحانه)$/.test(w))); let ba=0, bs=0; if(S&&sc>=0.5) for(let a=1;a<A[S].length;a++){ let n=0; for(const t of Q) if(A[S][a].has(t)) n++; const q=n/(Q.size||1)+(a===num?0.25:0); if(q>bs){ bs=q; ba=a; } }
+    if(!ba||bs<0.4) continue; let t=ba; while(A[S][t+1]){ let n=0; for(const x of A[S][t+1]) if(Q.has(x)) n++; if(n/(A[S][t+1].size||1)<0.6) break; t++; }
+    C.push({k:S*1000+ba,s:S,a:ba,t,i,top,bs}); }
+  // the headings that keep the order of the mushaf
+  const T=[], pv=[]; C.forEach((c,n)=>{ let lo=0, hi=T.length; while(lo<hi){ const m=(lo+hi)>>1; if(C[T[m]].k<=c.k) lo=m+1; else hi=m; } pv[n]=lo>0?T[lo-1]:-1; T[lo]=n; }); const K=[]; for(let n=T.length?T[T.length-1]:-1;n>=0;n=pv[n]) K.push(C[n]); K.reverse();
+  const rows={}; let last=0; for(const c of K){ if(c.k===last) continue; last=c.k; const l=L[c.i]; (rows[c.s]=rows[c.s]||[]).push(c.a+'.'+V[l.v].vol+'.'+l.leaf+'.'+l.y+(c.t>c.a?'.'+c.t:'')); }
+  const out=[]; for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(',')); log('lines like a heading '+seen+' read '+C.length+' in order '+K.length+' ayat '+out.join(',').split(',').filter(Boolean).length+' surahs '+Object.keys(rows).length+' out: '+C.filter(c=>!K.includes(c)).slice(0,60).map(c=>c.s+':'+c.a+(c.top?'t':'')).join(' '));
+  log('none: '+out.map((x,i)=>x?0:i+1).filter(Boolean).join(' ')); const txt='IDX '+out.join(';'); document.getElementById('j').textContent=txt; log('DONE'); PX(txt); }
 // a book whose every volume is an item of its own: read, then laid along the open text
 async function many(){ const X=Cutter._, V=[], CS=await caches.open('ikb-lines-v3'), info=[]; let next=0;
   for(const q of await CS.keys()) if(!q.url.startsWith('https://ikb.local/'+BK.taf+'/')) await CS.delete(q);
@@ -94,7 +110,7 @@ function align(L,GS,V,X,pre,Q){
   // the lines of each volume are kept in the browser's cache storage, so a second run reads no page again
   const X=Cutter._, q=[], PL={}, CS=await caches.open('ikb-lines-v3'); let done=0;
   for(let vi=0;vi<V.length;vi++){ const key='https://ikb.local/'+ITEM+'/'+V[vi].vol, hit=await CS.match(key);
-    if(hit){ const o=JSON.parse(await new Response(hit.body.pipeThrough(new DecompressionStream('gzip'))).text()); for(const k in o) PL[vi+':'+k]=o[k].map(l=>({w:l.w,leaf:l.leaf,y:l.y,v:vi})); V[vi].cached=1; continue; }
+    if(hit&&!HD){ const o=JSON.parse(await new Response(hit.body.pipeThrough(new DecompressionStream('gzip'))).text()); for(const k in o) PL[vi+':'+k]=o[k].map(l=>({w:l.w,leaf:l.leaf,y:l.y,v:vi})); V[vi].cached=1; continue; }
     for(let lf=1;lf<V[vi].n;lf++) q.push([vi,lf]); }
   log('cached vols '+V.filter(x=>x.cached).length);
   // (each volume is kept as soon as it is read, so a run that is cut short goes on from there)
@@ -104,11 +120,12 @@ function align(L,GS,V,X,pre,Q){
   if(navigator.storage&&navigator.storage.estimate){ const e=await navigator.storage.estimate(); log('room '+Math.round((e.quota-e.usage)/1e6)+' of '+Math.round(e.quota/1e6)+' MB'); }
   const save=async vi=>{ const o={}; for(let lf=1;lf<V[vi].n;lf++){ const a=PL[vi+':'+lf]; if(a) o[lf]=a.map(l=>({w:l.w,leaf:l.leaf,y:l.y})); } for(let t=0;t<3;t++) try{ const z=await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('gzip'))).blob(); await CS.put('https://ikb.local/'+ITEM+'/'+V[vi].vol,new Response(z)); log('kept '+V[vi].vol+' '+Math.round(z.size/1e3)+' KB'); return; }catch(e){ if(t===2) log('cache '+V[vi].vol+' '+e); await new Promise(r=>setTimeout(r,2000)); } };
   await Promise.all([...Array(24)].map(async()=>{ while(q.length){ const [vi,lf]=q.shift(); try{ const d=await ocr(V[vi].S,lf);
-      PL[vi+':'+lf]=X.lines({...V[vi].S,tall:1,onecol:1,fgap:BK.fgap?1:0,head:BK.head||0},d,lf,null).map(l=>({w:l.w,leaf:l.leaf,y:l.y0,v:vi})); }catch(e){} left[vi]--; if(!left[vi]) await save(vi); if(++done%500===0) log('pages '+done+'/'+(done+q.length)); } }));
+      PL[vi+':'+lf]=X.lines({...V[vi].S,tall:1,onecol:1,fgap:BK.fgap?1:0,head:BK.head||0},d,lf,null).map(l=>({w:l.w,leaf:l.leaf,y:l.y0,v:vi,r:HD?l.r:0})); }catch(e){} left[vi]--; if(!left[vi]) await save(vi); if(++done%500===0) log('pages '+done+'/'+(done+q.length)); } }));
   // one stream of lines through the whole book
   const H=new URLSearchParams(location.hash.slice(1)), TAIL=+(H.get('tail')||BK.tail||0), NOQ=H.get('noq')!=null?+H.get('noq'):(BK.noq||0);
   // (a volume's last pages may be its table of contents, which repeats the passages' headings: left out)
   const L=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n-TAIL;lf++){ const a=PL[vi+':'+lf]; if(a) for(const l of a) L.push(l); } });
+  if(HD){ await heads(L,V,X); return; }
   const TH1=+(H.get('th1')||0.45), TH2=+(H.get('th2')||0.28), GAP=+(H.get('gap')||400), W0=+(H.get('w')||0.06);
   log('lines '+L.length+' tail '+TAIL+' noq '+NOQ+' th1 '+TH1+' th2 '+TH2+' gap '+GAP+' w '+W0);
   // every passage's text first, to know roughly where in the book it should be (by the share of text before it)
