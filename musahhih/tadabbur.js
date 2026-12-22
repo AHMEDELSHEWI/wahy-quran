@@ -46,7 +46,7 @@ window.Tadabbur = (() => {
   }
   // كلمات الشيخ وجدان العلي ومقاطعه: «سورة:آية» ← عناصرها، المقاطع أولًا
   let WJ = new Map(), WLOAD = null;
-  function wload() { return WLOAD || (WLOAD = fetch('data/wijdan.json?v=1').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { const m = new Map(), add = (x, o) => { for (const k of x.k) { if (!m.has(k)) m.set(k, []); m.get(k).push(o); } };
+  function wload() { return WLOAD || (WLOAD = fetch('data/wijdan.json?v=2').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { const m = new Map(), add = (x, o) => { for (const k of x.k) { if (!m.has(k)) m.set(k, []); m.get(k).push(o); } };
       for (const v of j.v) add(v, { id: 'wv' + v.i, c: WC, v, t: '«' + v.n + '»', au: 'وجدان العلي', bk: '', web: v.p });
       for (const t of j.t) add(t, { id: 'wt' + t.i, c: WC, w: 1, t: t.t, au: 'وجدان العلي', bk: '', web: 'https://kalemtayeb.com/hekam/' + t.s });
       WJ = m; return m; }).catch(e => { WLOAD = null; return WJ; })); }
@@ -72,7 +72,10 @@ window.Tadabbur = (() => {
 .tdb .card video{display:block;width:100%;max-height:62vh;border-radius:10px;background:#f4faf6}
 .tdb .card .vt{font-size:20px;font-weight:600;color:#1f5f35;line-height:1.7}
 .tdb .card .play{font:inherit;font-size:17px;padding:10px 16px;border-radius:12px;border:0;background:var(--green);color:#fff;margin-top:8px}
-.tdb .wsur{margin:0 0 8px;line-height:2.3}.tdb .wsur b{color:#1f5f35}
+.tdb .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:4px;margin-top:6px}
+.tdb .wgrid button{font:inherit;font-size:14px;min-height:0;padding:3px 1px;border-radius:9px;border:1px solid #cfe3d6;background:#f4faf6;color:#1d3b28;white-space:nowrap;overflow:hidden}
+.tdb .row .play{font-size:16px;padding:8px 14px;border-radius:12px;border:0;background:var(--green);color:#fff}
+.tdb .wsur{margin:0 0 8px;line-height:2.3}
 .tdb .wsur button{font:inherit;font-size:15px;min-width:38px;padding:4px 9px;margin:2px;border-radius:10px;border:1px solid #cfe3d6;background:#fff;color:#1d3b28}
 .tdb .wsur button.vid{background:#eaf5ee;border-color:#8cc2a0}
 .tdb .src{font-size:13px;color:var(--soft);margin-top:14px;line-height:1.8}
@@ -141,10 +144,15 @@ window.Tadabbur = (() => {
     render(); show(d); }
   function step(dir) { const c = C(), ay = c.ayat(), i = ay.indexOf(CUR.a) + dir; if (i < 0 || i >= ay.length || ay[i].s === 0) return; try { c.select(ay[i], true); } catch (e) {} if (!IDX) { open(ay[i], CUR.cat); return; } CUR = { a: ay[i], cat: CUR.cat, shown: 15 }; render(); dialog().querySelector('.bd').scrollTop = 0; }
   // صفحة كاملة: آيات الصفحة بعدد وقفاتها، والبحث في الوقفات كلها، والمحفوظة
-  function openWijdan() { const d = dialog(), b = d.querySelector('.bd'); CUR = null; d.querySelector('.top b').textContent = 'تدبرات وجدان العلي';
-    const S = new Map(); for (const [k, L] of WJ) { const [s, a] = k.split(':').map(Number); if (!S.has(s)) S.set(s, []); S.get(s).push([a, L.some(x => x.v)]); }
-    b.innerHTML = '<div class="small" style="margin:4px 0 10px">' + AR(WJ.size) + ' آية فيها كلمة له أو مقطع مرئي. والآيات التي عليها ▶ لها مقطع بصوته وصورته.</div>'
-      + [...S].sort((p, q) => p[0] - q[0]).map(([s, A]) => '<div class="wsur"><b>' + esc(name(s)) + '</b> ' + A.sort((p, q) => p[0] - q[0]).map(([a, v]) => '<button type="button" data-wk="' + s + ':' + a + '"' + (v ? ' class="vid">▶ ' : '>') + AR(a) + '</button>').join('') + '</div>').join('') + wfoot(); show(d); }
+  /* السور كلها في شاشة واحدة بلا تمرير، ثم آيات السورة المختارة أو المقاطع المرئية مكانها */
+  function openWijdan(sel) { const d = dialog(), b = d.querySelector('.bd'); CUR = null; d.querySelector('.top b').textContent = 'تدبرات وجدان العلي';
+    const K = [...WJ].map(([k, L]) => { const [s, a] = k.split(':').map(Number); return { k, s, a, v: L.some(x => x.v) }; }).sort((p, q) => p.s - q.s || p.a - q.a), V = K.filter(x => x.v);
+    const ay = (x, nm) => '<button type="button" data-wk="' + x.k + '"' + (x.v ? ' class="vid">▶ ' : '>') + (nm ? esc(name(x.s)) + ' ' : '') + AR(x.a) + '</button>';
+    let h;
+    if (sel) h = '<div class="row"><button class="sec" type="button" data-t="wij">‹ كل السور</button><b style="color:#1f5f35">' + (sel === 'v' ? 'الآيات التي لها مقطع مرئي' : 'سورة ' + esc(name(+sel)) + '، اختر الآية') + '</b></div><div class="wsur">' + (sel === 'v' ? V.map(x => ay(x, 1)) : K.filter(x => x.s === +sel).map(x => ay(x))).join('') + '</div>';
+    else h = '<div class="row"><button class="play" type="button" style="font:inherit" data-ws="v">▶ المقاطع المرئية (' + AR(V.length) + ')</button><span class="small">أو اختر السورة (' + AR(K.length) + ' آية)</span></div><div class="wgrid">'
+      + [...new Set(K.map(x => x.s))].map(s => '<button type="button" data-ws="' + s + '">' + esc(name(s)) + '</button>').join('') + '</div>';
+    b.innerHTML = h + (sel ? wfoot() : ''); show(d); }
   async function openPage() { const d = dialog(), b = d.querySelector('.bd'), c = C(); d.querySelector('.top b').textContent = 'وقفات وتدبر'; CUR = null; await wload();
     if (!IDX) { b.innerHTML = '<div class="small" id="tdbLd">جارٍ تنزيل الوقفات أول مرة (نحو ١٠ ميجا)، ثم تبقى على جهازك وتعمل بلا إنترنت…</div>'; show(d);
       try { await load(t => { const x = document.getElementById('tdbLd'); if (x) x.textContent = t; }); } catch (e) { b.innerHTML = '<div class="anote">تعذّر تنزيل الوقفات الآن. تأكد من الاتصال بالإنترنت، ثم أعد المحاولة.</div>'; return; } }
@@ -177,7 +185,8 @@ window.Tadabbur = (() => {
       if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: place(a.s, a.a) }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
       const l = document.createElement('a'); l.href = URL.createObjectURL(f); l.download = f.name; document.body.appendChild(l); l.click(); setTimeout(() => l.remove(), 1500); }, 'image/png'); }
   function findNote(k, id) { return all(k).find(x => x.id === id); }
-  function onClick(e) { const b = e.target.closest('[data-cat],[data-t],[data-wk],.pl'); if (!b) return;
+  function onClick(e) { const b = e.target.closest('[data-cat],[data-t],[data-wk],[data-ws],.pl'); if (!b) return;
+    if (b.dataset.ws) { openWijdan(b.dataset.ws); return; }
     if (b.dataset.wk) { const a = C().idx()[b.dataset.wk]; if (!a) return; try { C().select(a, true); } catch (er) {} open(a, WC); return; }
     if (b.dataset.cat) { CUR.cat = +b.dataset.cat; CUR.shown = 15; render(); return; }
     if (b.classList.contains('pl')) { const a = C().idx()[b.dataset.k]; if (!a) return; try { C().select(a, true); } catch (er) {} open(a); return; }
@@ -192,6 +201,6 @@ window.Tadabbur = (() => {
     if (t === 'fav') { let F = favs(); if (F.some(f => f.id === id)) F = F.filter(f => f.id !== id); else F.push({ id, k, t: x.t.length > 120 ? x.t.slice(0, 120) + '…' : x.t, ts: Date.now() }); LS.set(FAV, F); b.outerHTML = '<button type="button" data-t="fav"' + (isFav(id) ? ' class="on">★ محفوظة' : '>☆ احفظها') + '</button>'; return; }
     if (t === 'copy') { const txt = x.t + '\n' + byLine(x) + '\n﴿' + a.u + '﴾ [' + place(a.s, a.a) + ']'; try { navigator.clipboard.writeText(txt); b.textContent = 'نُسخت'; } catch (er) {} return; }
     if (t === 'img') shareCard(x, a); }
-  return { load, ready, forAyah, wijdan, count, open, openPage, openWijdan: () => wload().then(openWijdan) };
+  return { load, ready, forAyah, wijdan, count, open, openPage, openWijdan: () => wload().then(() => openWijdan()) };
 })();
 document.addEventListener('click', e => { const b = e.target.closest('#tdbBtn'); if (!b || !window.MushafCtx || !MushafCtx.ayat) return; Tadabbur.openPage(); });
