@@ -133,7 +133,9 @@
     if(!R.length) return false; const top=R[0]+4, bot=R.length>1?R[1]-4:h; let y1=bot-1; while(y1>top&&row[y1]<2) y1--; let y2=top; while(y2<y1&&row[y2]<1) y2++; if(y1-y2<8) return false;
     return [x0,Math.round(a+(y2-4)/q),x1,Math.round(a+(y1+5)/q),Math.round(a+R[0]/q)]; }
   // a passage whose place was found under the rule of its first page (a note that quotes its words, while the text begins on the next page): that page is left out
-  function noteOnly(img,k){ if(!img.dataset.fst||img.crossOrigin!=='anonymous') return false; delete img.dataset.fst; const [x0,y0,x1]=img.dataset.r.split(',').map(Number); if(y0<450) return false; let F=null; try{ F=rulesIn(img,k,x0,x1,330,y0+30); }catch(e){} if(!F||!F.R.length) return false;
+  function noteOnly(img,k){ if(!img.dataset.fst||img.crossOrigin!=='anonymous') return false; delete img.dataset.fst; const [x0,y0,x1]=img.dataset.r.split(',').map(Number); if(y0<450) return false; let F=null; try{ F=rulesIn(img,k,x0,x1,330,y0+170); }catch(e){} if(!F||!F.R.length) return false;
+    // (a rule just under the place found: only when no line of text stands between them)
+    { const u=Math.round((y0-344)*F.q), v=F.R[0]-5; let ink=0; for(let y=Math.max(0,u);y<v;y++) ink+=F.row[y]; if(ink>(x1-x0)*F.q*0.8) return false; }
     const box=img.parentNode, l=img.dataset.l; for(let n=box;n;){ const x=n.nextElementSibling, end=n.classList.contains('tspn'); n.remove(); if(end) break; n=x; } LOG.push('page of notes only '+l); return true; }
   function whole(img,k){ const box=img.parentNode; let N=null; if(img.crossOrigin==='anonymous') try{ N=notesBlock(img,k); }catch(e){ LOG.push('notes '+e); }
     if(N){ const ru=N.pop(), pv=box.previousElementSibling, pi=pv&&pv.classList.contains('cutp')&&!pv.classList.contains('note')&&pv.querySelector('img'); if(pi&&pi.dataset.l===img.dataset.l){ pi.dataset.rule=ru; if(pi.dataset.sn) fit(pi); }   // (the text stops at that rule)

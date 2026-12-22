@@ -418,7 +418,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
 <script src="mutashabih.js?v=3"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=5"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=3"></script><script src="gharib-fix.js?v=1"></script><script src="gharib.js?v=2"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=58"></script>
-<script src="tafscan.js?v=17"></script><script src="tafsir.js?v=6"></script>
+<script src="tafscan.js?v=18"></script><script src="tafsir.js?v=6"></script>
 <script src="ada.js?v=5"></script><script src="durus.js?v=15"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=7"></script><script src="jam.js?v=25"></script><script src="waqf.js?v=4"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
@@ -494,11 +494,15 @@ function describe0(e){
   }
 }
 function evidence(e){
-  if(e.wajhBayt){ const w=e.wajhBayt; return '<div class="bayt"><b>الدليل:</b> '+esc(w[0])+'<br><a href="'+w[2]+'">'+esc(w[1])+' · المكتبة الشاملة</a></div>'; }
+  if(e.wajhBayt){ const w=e.wajhBayt; return '<div class="bayt"><b>الدليل:</b> '+esc(w[0])+'<br><a href="'+w[2]+'">'+esc(w[1])+' · المكتبة الشاملة</a>'+baytPage(w)+'</div>'; }
   const r=(e.rules||[]).find(x=>RULE_V[x[0]]); if(!r||e.kind==='haraka'||e.kind==='letter'||e.kind==='insert') return '';   // a plain mistake in a letter or a vowel needs no tajweed bayt
   const v=V[vKey(r[0])];
-  return '<div class="bayt"><b>الدليل:</b> '+esc(v[0])+'<br><a href="'+v[2]+'">'+esc(v[1])+' · المكتبة الشاملة</a></div>';
+  return '<div class="bayt"><b>الدليل:</b> '+esc(v[0])+'<br><a href="'+v[2]+'">'+esc(v[1])+' · المكتبة الشاملة</a>'+baytPage(v)+'</div>';
 }
+// (the bayt stays as text; its commentary opens from it as the printed book's own page, tafscan.js)
+function baytPage(v){ const m=/الشاطبية/.test(v[1])?'shatibiyya':/تحفة الأطفال/.test(v[1])?'tuhfa':/الجزرية/.test(v[1])?'jazariyya':''; if(!m||!window.TafScan||!TafScan.hasSharh(m)) return '';
+  return ' <button type="button" class="chip" style="margin-inline-start:6px" onclick="baytOpen(this)" data-m="'+m+'" data-q="'+esc(v[0].split('٭').pop().trim()).replace(/"/g,'&quot;')+'">شرح البيت</button>'; }
+function baytOpen(b){ const o=b.nextElementSibling; if(o&&o.tagName==='BAYT-SHARH'){ o.remove(); return; } const x=document.createElement('bayt-sharh'); x.setAttribute('m',b.dataset.m); x.setAttribute('q',b.dataset.q); b.after(x); }
 // ---------- offline: the program and the pages are kept on the phone ----------
 // a new version is fetched whenever the program is opened or brought back to the screen, and takes over at once: the page reloads
 // itself into it (never in the middle of listening; then when the program is next brought back to the screen, so a result just shown is not lost)
