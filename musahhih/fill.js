@@ -47,7 +47,14 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
     const cx=(x0+x1)>>1, st=Math.max(1,Math.round(w*0.006)); let ia=0, G=[];
     for(let a=(x1-x0)>>1;a>=(x1-x0)*0.2;a-=st){ const g=runs(free(cx-a,cx+a,y0,y1),y0,y1); if(g.length>=8){ ia=a; G=g; break; } }
     if(!ia){ out.gaps=runs(free(x0,x1,y0,y1),y0,y1).map(g=>[F(g[0]),F(g[1])]); return out; }
-    const xi0=cx-ia, xi1=cx+ia, ya=G[0][0], yb=G[G.length-1][1], n=yb-ya;
+    let xi0=cx-ia, xi1=cx+ia, ya=G[0][0], yb=G[G.length-1][1], n=yb-ya;
+    // an ornamented band beside the text: the columns that change all along the lines' height, the busiest run of them
+    const findBand=(a,b)=>{ if(b-a<2) return null; const vd=[]; for(let x=a;x<=b;x++){ let c=0; for(let y=ya+1;y<=yb;y++) if(D[y*w+x]!==D[(y-1)*w+x]) c++; vd.push(c/n); }
+      let best=null, bs=0; for(let i=0;i<vd.length;){ if(vd[i]<0.04){ i++; continue; } let j=i; while(j+1<vd.length&&(vd[j+1]>=0.04||(j+2<vd.length&&vd[j+2]>=0.04))) j++; let sm=0; for(let k=i;k<=j;k++) sm+=vd[k]; if(sm>bs&&j-i>=2){ bs=sm; best=[a+i,a+j]; } i=j+1; }
+      return best; };
+    const bL=findBand(x0,xi0-1), bR=findBand(xi1+1,x1);
+    // the text area reaches the band on each side, so a word at either end of a line is never split between two ways of drawing
+    { const a2=bL?bL[1]+1:xi0, b2=bR?bR[0]-1:xi1; if(a2<xi0||b2>xi1){ const g=runs(free(a2,b2,y0,y1),y0,y1); if(g.length>=G.length-1&&g.length>=8){ xi0=a2; xi1=b2; G=g; ya=G[0][0]; yb=G[G.length-1][1]; n=yb-ya; } } }
     out.gaps=G.map(g=>[F(g[0]),F(g[1])]); out.xi=[xi0/w,(xi1+1)/w]; out.ymid=[F(ya),F(yb)];
     // the lines themselves: the step between lines from the text's own ink, then, where lines touch and no row between them is
     // empty, the way between them that crosses the least ink (around the letters, not through them); each line then moves alone
@@ -74,16 +81,12 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
     // it keep their shape, each beside its own line, with only the empty paper between them drawn taller
     const zones=[], freeZone=(za,zb)=>{ if(zb<za) return; const ok=free(za,zb,ya,yb), it=[]; for(let y=ya;y<=yb;y++){ if(ok[y]) continue; let e=y; while(e+1<=yb&&(!ok[e+1]||(e+3<=yb&&!ok[e+2])||(e+3<=yb&&!ok[e+3]))) e++; it.push([F(y),F(e+1)]); y=e; }
         zones.push({x0:za/w,x1:(zb+1)/w,t:'f',it}); };
-    const side=(a,b,left)=>{ if(b-a<2){ if(b>=a) freeZone(a,b); return; } const vd=[]; for(let x=a;x<=b;x++){ let c=0; for(let y=ya+1;y<=yb;y++) if(D[y*w+x]!==D[(y-1)*w+x]) c++; vd.push(c/n); }
-      let best=null, bs=0; for(let i=0;i<vd.length;){ if(vd[i]<0.04){ i++; continue; } let j=i; while(j+1<vd.length&&(vd[j+1]>=0.04||(j+2<vd.length&&vd[j+2]>=0.04))) j++; let sm=0; for(let k=i;k<=j;k++) sm+=vd[k]; if(sm>bs&&j-i>=2){ bs=sm; best=[i,j]; } i=j+1; }
-      if(!best){ freeZone(a,b); return; }
-      const ba=a+best[0], bb=a+best[1], sg=[]; for(let y=ya;y<=yb;y++) sg.push(rowI(y,ba,bb)); let m=0; for(const v of sg) m+=v; m/=sg.length;
+    const side=(a,b,bd)=>{ if(b<a) return; if(!bd||bd[0]<a||bd[1]>b){ freeZone(a,b); return; } const ba=bd[0], bb=bd[1], sg=[]; for(let y=ya;y<=yb;y++) sg.push(rowI(y,ba,bb)); let m=0; for(const v of sg) m+=v; m/=sg.length;
       let L=0, bc=0; const cor=[]; for(let l=3;l<=Math.min(250,(n/3)|0);l++){ let sab=0,saa=0,sbb=0; for(let i=0;i+l<sg.length;i++){ const p=sg[i]-m, q=sg[i+l]-m; sab+=p*q; saa+=p*p; sbb+=q*q; } cor[l]=saa&&sbb?sab/Math.sqrt(saa*sbb):0; }
       let mx=0; for(let l=4;l<cor.length-1;l++) if(cor[l]>cor[l-1]&&cor[l]>=cor[l+1]&&cor[l]>mx) mx=cor[l];
       if(mx>0.45) for(let l=4;l<cor.length-1;l++) if(cor[l]>cor[l-1]&&cor[l]>=cor[l+1]&&cor[l]>=0.85*mx){ L=l; bc=cor[l]; break; }
-      const band={x0:ba/w,x1:(bb+1)/w,t:'b',per:L?F(L):0,c:bc};
-      if(left){ freeZone(a,ba-1); zones.push(band); freeZone(bb+1,b); } else { freeZone(a,ba-1); zones.push(band); freeZone(bb+1,b); } };
-    side(x0,xi0-1,true); side(xi1+1,x1,false); out.zones=zones; return out; }
+      freeZone(a,ba-1); zones.push({x0:ba/w,x1:(bb+1)/w,t:'b',per:L?F(L):0,c:bc}); freeZone(bb+1,b); };
+    side(x0,xi0-1,bL); side(xi1+1,x1,bR); out.zones=zones; return out; }
   function anaOf(im,key,done){ if(AN.has(key)){ const a=AN.get(key); if(a&&a.then) return null; return a; }
     const go=el=>{ try{ const a=analyse(readPix(el,el.naturalWidth||el.width,el.naturalHeight||el.height)); AN.set(key,a); return a; }catch(e){ return undefined; } };
     const a=go(im); if(a!==undefined) return a;
@@ -159,7 +162,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
           const xs=[...br].sort((p,q)=>p-q); for(let i=0;i+1<xs.length;i++){ const m=(xs[i]+xs[i+1])/2, t=u.top?at(u.top,m):ty, b=u.bot?at(u.bot,m):by; put(xs[i],xs[i+1],t,b,Dk(k,t),Dk(k,b)); }
           const j=J[k]; if(!j) return;
           if(j.t==='g'){ const m=(j.g0+j.g1)/2; put(xi[0],xi[1],m,m+1/SH,Dk(k,j.g0),Dk(k+1,j.g1)); }
-          else { x.fillStyle=A.paper||'#fff'; for(const q of j.runs){ const X0=DX(q[0]), X1=DX(q[1]), a=Dk(k,q[2])*r, b=Dk(k+1,q[2])*r; if(b>a) x.fillRect(Math.floor(X0),Math.floor(a),Math.ceil(X1-X0)+1,Math.ceil(b-a)+1); } } }); }
+          else for(const q of j.runs) put(q[0],q[1],q[2],q[2]+1/SH,Dk(k,q[2]),Dk(k+1,q[2])+1/r); }); }
       else for(const s of L){ if(s[4]){ const m=(s[0]+s[1])/2; put(xi[0],xi[1],m,m+1/SH,s[2],s[3]); } else put(xi[0],xi[1],s[0],s[1],s[2],s[3]); }
       if(Z){ const ya=A.ymid[0], yb=A.ymid[1], Fy=v=>fwd(L,v);
         for(let i=0;i<Z.length;i++){ const z=Z[i]; let za=z.x0, zb=z.x1; if(z.x1<=xi[0]&&!Z.slice(0,i).some(q=>q.x1<=xi[0])) za=Math.min(za,cL); if(z.x0>=xi[1]&&!Z.slice(i+1).some(q=>q.x0>=xi[1])) zb=Math.max(zb,cR);
