@@ -17,6 +17,7 @@ async function check(name,ms){ await wait(ms||700); const R=topD(), out=[], seen
   for(const e of errs()) add('ERR '+e);
   if(R!==d.body){ if(R.scrollHeight>R.clientHeight+3) add('SCROLL whole sheet '+R.scrollHeight+'>'+R.clientHeight);
     if((R.innerText||'').trim().replace(/إغلاق/,'').length<6&&!R.querySelector('canvas,img')) add('EMPTY'); }
+  { const pi=d.getElementById('pinfo'), hd=pi&&pi.closest('.mbar'); if(R===d.body&&hd&&vis(hd)){ const hr=hd.getBoundingClientRect(); for(const c of pi.children){ if(!vis(c)) continue; const g=d.createRange(); g.selectNodeContents(c); const q=g.getBoundingClientRect(); if(q.height&&(q.top<hr.top-3||q.bottom>hr.bottom+3||q.height>40)) add('BAR text out of the bar '+c.textContent+' '+Math.round(q.top)+'..'+Math.round(q.bottom)); } } }
   if(R===d.body){ const de=d.documentElement; if(de.scrollHeight>H+2&&w.getComputedStyle(d.body).overflowY!=='hidden') add('PAGE SCROLLS '+de.scrollHeight+'>'+H); if(de.scrollWidth>W+2) add('PAGE WIDER '+de.scrollWidth); }
   const all=[...R.querySelectorAll('*')].filter(e=>R!==d.body||!e.closest('dialog')).filter(vis);
   for(const e of all){ const r=e.getBoundingClientRect(), s=w.getComputedStyle(e), own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
