@@ -45,7 +45,7 @@
       name:'التفسير الوسيط للقرآن الكريم',ed:'محمد سيد طنطاوي، دار المعارف'},
     // Adwa' al-Bayan, Dar Ata'at al-Ilm / Ibn Hazm (archive.org item adwaa_bayan): the author's own seven volumes, to the end of al-Mujadala; data/adwa-idx.json by ik-builder.html?book=ad
     'adwa-al-bayan':{item:'adwaa_bayan',br:['ia801404','ia601404'],dir:'/29/items/adwaa_bayan',
-      vols:VOLS_AD,vstem:v=>'adwaa_'+v,ik:'data/adwa-idx.json?v=4',al:1,cut:1,vocab:'adwa-al-bayan',sparse:1,lastS:58,lastT:'وقف المؤلف رحمه الله في تفسيره عند آخر سورة المجادلة، فلا صفحات لهذه السورة في الكتاب. اختر تفسيرًا آخر.',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
+      vols:VOLS_AD,vstem:v=>'adwaa_'+v,ik:'data/adwa-idx.json?v=5',al:1,cut:1,vocab:'adwa-al-bayan',sparse:1,lastS:58,lastT:'وقف المؤلف رحمه الله في تفسيره عند آخر سورة المجادلة، فلا صفحات لهذه السورة في الكتاب. اختر تفسيرًا آخر.',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
       name:'أضواء البيان في إيضاح القرآن بالقرآن',ed:'محمد الأمين الشنقيطي، بإشراف بكر بن عبد الله أبو زيد، دار عطاءات العلم ودار ابن حزم'},
     // Zad al-Masir by Ibn al-Jawzi, Qatar's Ministry of Awqaf and al-Dar al-Shamiyya 2021 (archive.org item 8_20240822_20240822_2324): data/zad-idx.json by ik-builder.html?book=zm; every surah opens at the head of a page
     'tafsir-ibn-al-jawzi':{item:'8_20240822_20240822_2324',br:['ia801901','ia601901'],dir:'/16/items/8_20240822_20240822_2324',
