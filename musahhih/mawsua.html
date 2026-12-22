@@ -87,7 +87,7 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
 <script src="mutashabih.js?v=3"></script>
 <script src="gharib-fix.js?v=10"></script><script src="gharib.js?v=5"></script>
 <script src="tafscan.js?v=107"></script><script src="ihalat.js?v=8"></script>
-<script src="tafsir.js?v=7"></script>
+<script src="bridges.js?v=1"></script><script src="tafsir.js?v=8"></script>
 <script src="cutter.js?v=85"></script>
 <script src="tarifi.js?v=2"></script>
 <script>
@@ -126,7 +126,7 @@ const LAYERS=[
   ['مبسوط',['ar-tafsir-al-tabari','ar-tafseer-al-qurtubi','adwa-al-bayan','tafsir-ibn-uthaymeen','ar-tafsir-al-wasit','tafsir-ibn-al-qayyim','tafsir-ibn-al-jawzi']]
 ];
 const TNAME=slug=>{ const t=(window.Tafsir&&Tafsir.LIST||[]).find(x=>x[0]===slug); return t?t[1]:slug; };
-let tcur=LS.get('maw.tafsir','ar-tafsir-as-saadi'); if(!TafScan.has(tcur)) tcur='ar-tafsir-as-saadi';
+let tcur=LS.get('maw.tafsir','ar-tafsir-as-saadi'); if(!TafScan.has(tcur)&&tcur!=='en-bridges') tcur='ar-tafsir-as-saadi';
 
 function idbQir(){
   if(QIRP) return QIRP;
@@ -172,7 +172,7 @@ function show(i){
     +'<section id="sWords" hidden><h2>'+ICO.word+'معاني الكلمات</h2><div id="wordsT"></div></section>'
     +'<section id="sQir"><h2>'+ICO.qir+'القراءات العشر</h2><div id="qirT" class="small">جارٍ الفتح…</div></section>'
     +'<section id="sMut" hidden><h2>'+ICO.mut+'المتشابه اللفظي</h2><div id="mutT"></div></section>'
-    +'<section id="sTaf"><h2>'+ICO.book+'التفسير</h2><div class="layers">'+LAYERS.map(([n,L])=>[n,L.filter(TafScan.has)]).concat([['نص مكتوب، لا صفحات كتاب',LAYERS.flatMap(x=>x[1]).filter(x=>!TafScan.has(x))]]).filter(x=>x[1].length).map(([n,L])=>'<div class="layer"><span>'+n+'</span>'+L.map(sl=>'<button class="chip'+(sl===tcur?' on':'')+'" data-t="'+sl+'">'+esc(TNAME(sl).replace(/^تفسير /,''))+'</button>').join('')+'</div>').join('')+'</div><div class="tbox" id="tafT"></div></section>'
+    +'<section id="sTaf"><h2>'+ICO.book+'التفسير</h2><div class="layers">'+LAYERS.map(([n,L])=>[n,L.filter(TafScan.has)]).concat([['بالإنجليزية',['en-bridges']],['نص مكتوب، لا صفحات كتاب',LAYERS.flatMap(x=>x[1]).filter(x=>!TafScan.has(x))]]).filter(x=>x[1].length).map(([n,L])=>'<div class="layer"><span>'+n+'</span>'+L.map(sl=>'<button class="chip'+(sl===tcur?' on':'')+'" data-t="'+sl+'">'+esc(TNAME(sl).replace(/^تفسير /,''))+'</button>').join('')+'</div>').join('')+'</div><div class="tbox" id="tafT"></div></section>'
     +'<section id="sAhk" hidden><h2>'+ICO.book+'أحكام القرآن للطريفي</h2><div id="ahkT"></div></section>'
     +'<section id="sNote"><h2>'+ICO.pen+'تدبّري</h2><textarea id="note" placeholder="اكتب ما فتح الله به عليك في هذه الآية. يُحفظ على جهازك، ويظهر أيضًا في «العلامات والملاحظات» في المصحف."></textarea><div class="small" id="noteS"></div></section>'
     +navs
@@ -301,6 +301,7 @@ let tseq=0;
 async function ahkFill(){ const a=D.ayat[cur], el=$('ahkT'); if(!window.Tarifi) return; try{ if(await Tarifi.has(a.s,a.a)&&el.isConnected){ $('sAhk').hidden=false; Tarifi.fill(el,a.s,a.a); } }catch(e){} }
 async function tafFill(){ const my=++tseq, a=D.ayat[cur], el=$('tafT'), name=TNAME(tcur);
   el.innerHTML='<div class="small">جارٍ فتح '+esc(name)+'…</div>';
+  if(tcur==='en-bridges'){ Bridges.fill(el,a.s,a.a,()=>my===tseq); return; }
   if(TafScan.has(tcur)){ TafScan.fill(el,tcur,a.s,a.a,()=>my===tseq); return; }
   let r; try{ r=await Tafsir.find(tcur,a.s,a.a); }catch(e){ if(my===tseq) el.innerHTML='<div class="small">يحتاج التفسير إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return; }
   if(my!==tseq) return;

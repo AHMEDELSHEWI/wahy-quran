@@ -1,0 +1,9 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bridges-probe</title>
+<!-- test of bridges.js on a made-up book (filler words, true ayah numbers): ?a=18:86&riw=warsh, ?put=1 keeps it as his copy, ?forget=1 removes it -->
+<body style="font:16px system-ui;margin:12px"><div id="log" dir="ltr"></div><div id="box"></div><script src="bridges.js?v=1"></script><script>
+(async()=>{ const q=new URLSearchParams(location.search), log=x=>{ const d=document.createElement('div'); d.textContent=x; document.getElementById('log').append(d); };
+  if(q.get('forget')){ await Bridges.forget(); log('forgotten: '+!(await Bridges.has())); return; }
+  if(q.get('put')){ const b=await (await fetch('data/bridges-test.pdf')).blob(); log('kept: '+await Bridges.take(new File([b],'test.pdf',{type:'application/pdf'}))); }
+  if(q.get('riw')) localStorage.setItem('mus.riw',q.get('riw'));
+  const [s,a]=(q.get('a')||'18:86').split(':').map(Number), t0=performance.now(), r=await Bridges.fill(document.getElementById('box'),s,a); log(r+' '+Math.round(performance.now()-t0)+' ms '+(Bridges.err||'')); document.title='done '+r; })();
+</script></body></html>

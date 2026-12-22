@@ -18,6 +18,7 @@
     ['adwa-al-bayan','أضواء البيان','ar',0],
     ['tafsir-ibn-uthaymeen','تفسير ابن عثيمين','ar',0],
     ['ar-tafsir-al-wasit','التفسير الوسيط','ar',0],
+    ['en-bridges','ترجمة فاضل سليمان للقراءات العشر','en',1],   // bridges.js: read by a link, or from his own copy of the printed book
     ['en-tafisr-ibn-kathir','تفسير ابن كثير (مترجمًا إلى الإنجليزية)','en',1],
     ['en-tafsir-al-mukhtasar','المختصر في التفسير (مترجمًا إلى الإنجليزية)','en',1],
     ['en-tafsir-maarif-ul-quran','معارف القرآن (بالإنجليزية)','en',1],
@@ -29,7 +30,7 @@
   const cache=new Map();
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let cur='ar-tafsir-muyassar'; // (it opens on the last book chosen that has its own pages; a typed text is only for the ayah it was opened at)
-  try{ const v=localStorage.getItem('mus.tafsir'); if(v&&NAME[v]&&window.TafScan&&TafScan.has(v)) cur=v; }catch(e){}
+  try{ const v=localStorage.getItem('mus.tafsir'); if(v&&NAME[v]&&((window.TafScan&&TafScan.has(v))||(v==='en-bridges'&&window.Bridges))) cur=v; }catch(e){}
 
   function clean(t){
     t=String(t||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|h\d|li)>/gi,'\n').replace(/<[^>]*>/g,'');
@@ -59,10 +60,10 @@
   const scan=slug=>!!(window.TafScan&&TafScan.has(slug));
   function html(){
     const chip=t=>'<button class="tf'+(t[0]===cur?' on':'')+'" data-tf="'+t[0]+'"'+'>'+esc(t[1])+'</button>';
-    const S=LIST.filter(t=>scan(t[0])), T=LIST.filter(t=>!scan(t[0]));
+    const S=LIST.filter(t=>scan(t[0])), T=LIST.filter(t=>!scan(t[0])&&t[2]!=='en'), E=LIST.filter(t=>!scan(t[0])&&t[2]==='en'&&(t[0]!=='en-bridges'||window.Bridges)), more=(h,L)=>L.length?'<details class="tfmore"'+(L.some(t=>t[0]===cur)?' open':'')+'><summary>'+h+'</summary><div class="tfl">'+L.map(chip).join('')+'</div></details>':'';
     return '<div id="tafsirH" hidden></div>'
       +'<div class="tfl tfmain">'+S.map(chip).join('')+'</div>'
-      +(T.length?'<details class="tfmore"'+(scan(cur)?'':' open')+'><summary>تفاسير بنص مكتوب، لا صفحات كتاب</summary><div class="tfl">'+T.map(chip).join('')+'</div></details>':'')
+      +more('تفاسير بنص مكتوب، لا صفحات كتاب',T)+more('التفسير بالإنجليزية',E)
       +'<div id="tfBox" class="tfbox"></div>';
   }
 
@@ -71,6 +72,7 @@
     const box=document.getElementById('tfBox'); if(!box) return;
     const my=++seq, t=NAME[cur];
     if(scan(cur)){ box.setAttribute('dir','rtl'); box.classList.add('tfscan'); TafScan.fill(box,cur,s,a,()=>my===seq&&box.isConnected); return; }
+    if(cur==='en-bridges'&&window.Bridges){ box.classList.add('tfscan'); Bridges.fill(box,s,a,()=>my===seq&&box.isConnected); return; }
     box.classList.remove('tfscan'); box.setAttribute('dir',t[2]==='en'?'ltr':'rtl');
     box.innerHTML='<div class="small">جارٍ فتح '+esc(t[1])+'…</div>';
     let r;
@@ -89,7 +91,7 @@
 
   document.addEventListener('click',e=>{
     const b=e.target.closest&&e.target.closest('[data-tf]');
-    if(b){ e.stopPropagation(); cur=b.dataset.tf; if(scan(cur)) try{ localStorage.setItem('mus.tafsir',cur); }catch(x){}
+    if(b){ e.stopPropagation(); cur=b.dataset.tf; if(scan(cur)||cur==='en-bridges') try{ localStorage.setItem('mus.tafsir',cur); }catch(x){}
       document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('on',x.dataset.tf===cur));
       const h=document.getElementById('tafsirH'); if(h&&h.dataset.s) show(+h.dataset.s,+h.dataset.a); return; }
     const m=e.target.closest&&e.target.closest('.tfall');
