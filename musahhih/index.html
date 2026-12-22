@@ -416,7 +416,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="riwaya.js?v=20"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=18"></script><script src="hidemap.js?v=29"></script><script src="riwpage.js?v=15"></script>
 <script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
-<script src="mutashabih.js?v=2"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=5"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=3"></script><script src="gharib.js?v=1"></script>
+<script src="mutashabih.js?v=3"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=5"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=3"></script><script src="gharib.js?v=1"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=58"></script>
 <script src="tafscan.js?v=15"></script><script src="tafsir.js?v=6"></script>
 <script src="ada.js?v=5"></script><script src="durus.js?v=15"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=6"></script><script src="jam.js?v=25"></script><script src="waqf.js?v=4"></script>
@@ -903,7 +903,7 @@ Riw.showRmz();
 let mutReady=false;
 function mutWords(a){ const d=disp(a); return (Array.isArray(d)?d.join(''):d).split(' '); }
 const mutFmt=(own,tw)=>({word:x=>'<span class="mw '+x.c+(tw!=null&&tw>=0&&x.i===own&&x.w===tw?' tw':'')+'">'+esc(mutWords(ayat[x.i])[x.w])+'</span>',
-  mark:n=>'<span class="mn">﴿'+AR(n)+'﴾</span>',dots:'<span class="mdots">…</span>',edge:s=>'<span class="small mcx">('+s+')</span>'});
+  tie:s=>'<span style="white-space:nowrap">'+s+'</span>',mark:n=>'<span class="mn">﴿'+AR(n)+'﴾</span>',dots:'<span class="mdots">…</span>',edge:s=>'<span class="small mcx">('+s+')</span>'});
 // one look-alike place: the shared words green, three words before them and three after in red (his ask, Dec 22)
 function mutLine(sd,own,tw){ return '<div class="mq">'+Mutashabih.line(sd,own,mutFmt(own,tw))+'</div>'; }
 function mutPair(ai,r){ return Mutashabih.around(ai,r.here[0],r.here[1],r.other,r.there[0],r.there[1],3); }

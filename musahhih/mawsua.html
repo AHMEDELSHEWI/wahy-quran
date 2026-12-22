@@ -83,7 +83,7 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
   <input type="search" id="q" placeholder="كلمة من الآية، أو رقم السورة والآية مثل ٢:٢٥٥">
   <div class="small" style="margin:6px 0">يكفي أن تكتب الكلمة بغير تشكيل.</div><div id="qr"></div></div></dialog>
 
-<script src="mutashabih.js?v=2"></script>
+<script src="mutashabih.js?v=3"></script>
 <script src="gharib.js?v=1"></script>
 <script src="tafscan.js?v=15"></script>
 <script src="tafsir.js?v=6"></script>
@@ -265,7 +265,7 @@ function refine(A,B,sa,sb){ const ia=[],ib=[]; sa.forEach((v,k)=>{ if(!v) ia.pus
 // the similar part, with three words before it and three after in red (his ask, Dec 22), across ayat when one is short
 function mutRow(i,W,S,sd,label,from,to){ const a=D.ayat[i];
   const q=Mutashabih.line(sd,i,{word:x=>x.i===i&&x.w>=from&&x.w<to?paint([W[x.w]],[S[x.w]]):'<span class="'+(x.c==='sh'?'sm':'df')+'">'+esc(Mutashabih.words(x.i)[x.w])+'</span>',
-    mark:n=>'<span class="cx">﴿'+AR(n)+'﴾</span>',dots:'<span class="cx">…</span>',edge:s=>'<span class="cx">«'+s+'»</span>'});
+    tie:s=>'<span style="white-space:nowrap">'+s+'</span>',mark:n=>'<span class="cx">﴿'+AR(n)+'﴾</span>',dots:'<span class="cx">…</span>',edge:s=>'<span class="cx">«'+s+'»</span>'});
   return '<div class="mrow"><div class="p">سورة '+esc(D.names[a.s-1])+'، الآية '+AR(a.a)+(label?' <span class="here">('+label+')</span>':'')+'</div><div class="q"'+(i!==cur?' data-open="'+i+'" style="cursor:pointer"':'')+'>'+q+'</div></div>'; }
 function mutFill(){ if(!D||!$('mutT')) return; const a=D.ayat[cur];
   const R=Mutashabih.find(cur,-1,3).filter(r=>r.len>=3);

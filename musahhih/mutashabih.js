@@ -59,8 +59,9 @@
   function line(sd, own, o) {
     const L = sd.list, out = []; if (!L.length) return '';
     if (sd.start) out.push(o.edge('أول السورة')); else if (L[0].w > 0) out.push(o.dots);
-    L.forEach((x, k) => { out.push(o.word(x)); const nx = L[k + 1], full = x.w === first[x.i + 1] - first[x.i] - 1;
-      if (full) out.push(o.mark(A[x.i].a)); else if (!nx) { out.push(o.dots); if (x.i !== own) out.push(o.mark(A[x.i].a)); } });
+    const tie = o.tie || (s => s);   // an ayah mark never opens a line by itself: it stays with the word before it
+    L.forEach((x, k) => { const m = o.mark(A[x.i].a), w = o.word(x), full = x.w === first[x.i + 1] - first[x.i] - 1;
+      out.push(full ? tie(w + ' ' + m) : k < L.length - 1 ? w : tie(w + ' ' + o.dots + (x.i !== own ? ' ' + m : ''))); });
     if (sd.end) out.push(o.edge('آخر السورة'));
     return out.join(' ');
   }
