@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hidemap probe</title>
 <style>body{margin:0;overflow:hidden;background:#fff;font:13px monospace}#h{position:fixed;right:0;bottom:0;font-size:9px;background:#fff;z-index:2}canvas{display:block;position:absolute;top:0}</style></head><body><div id="h">…</div>
-<script src="wordmap.js?v=16"></script><script>document.write('<script src="hidemap.js?t='+Date.now()+'"><\/script>')</script>
+<script src="wordmap.js?v=17"></script><script>document.write('<script src="hidemap.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 // ?hm=ITEM@OFF,ITEM@OFF&p=1,2,300 : the hide reader on these pages, one text line each; &show=1&w=300 draws them hidden (raw=1: before beside after)
 const HM=new URLSearchParams(location.search).get('hm'); if(HM) (async()=>{ const Q=new URLSearchParams(location.search), h=document.getElementById('h'), pre=document.createElement('pre'); pre.style.cssText='margin:0;font-size:11px'; if(!Q.has('show')) document.body.appendChild(pre);

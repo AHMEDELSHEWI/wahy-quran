@@ -238,7 +238,7 @@ async function manifest(item){ const k='man:'+item; if(MF[k]) return MF[k]; MF[k
 // last of all, the archive's plain page picture through images.weserv.nl, an open image cache that lets pages read the pixels of
 // public pictures (several of Damra's items answer 500 to every readable route, Dec 21); only the archive's public address is sent
 const weserv=(item,leaf,doc)=>'https://images.weserv.nl/?url='+encodeURIComponent('archive.org/download/'+item+(doc?'/'+encodeURIComponent(doc):'')+'/page/n'+leaf+'_w1000.jpg')+'&w=1000#k=w';
-async function archiveUrls(item,leaf,doc){ const out=[]; if(!doc){ const m=await manifest(item); if(m&&m[leaf]) out.push(m[leaf]+'/full/1000,/0/default.jpg#k=m'); }
+async function archiveUrls(item,leaf,doc){ const out=[]; if(!doc&&item==='114543') doc='114543.pdf'; /* al-Kamil's item holds its preface as a second file, listed first */ if(!doc){ const m=await manifest(item); if(m&&m[leaf]) out.push(m[leaf]+'/full/1000,/0/default.jpg#k=m'); }
   const b=await jp2(item,doc); if(!b) return out.concat([weserv(item,leaf,doc)]); const n=String(leaf).padStart(4,'0'), E=encodeURIComponent;
   return out.concat(['https://archive.org/download/'+E(item)+'/'+E(b+'_jp2.zip')+'/'+E(b+'_jp2')+'/'+E(b+'_'+n+'.jp2')+'&ext=jpg&reduce=1#k=j',
     'https://iiif.archive.org/image/iiif/2/'+E(item+'/'+b+'_jp2.zip/'+b+'_jp2/'+b+'_'+n+'.jp2')+'/full/1000,/0/default.jpg#k=i',weserv(item,leaf,doc)]); }
