@@ -67,23 +67,45 @@
   document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-rs]')) setTimeout(label,0); });
   label(); if($('page')) new MutationObserver(label).observe($('page'),{childList:true});
 
-// «المزيد» in groups (his rule Dec 18: no boring repetition): what you practise, what you hear, what you study, the program itself.
-// Buttons are moved, never removed; search is in the top bar now, so its second copy here is hidden. Run each time the sheet opens,
-// because some tools add their buttons later.
-const GROUPS=[['الحفظ والمراجعة',[/خطة الحفظ/,/اختبار الحفظ/,/أخطاء الصفحة/,/معاني الكلمات/,/متون التجويد/,/أرسل تسجيل/]],
-  ['الاستماع والدروس والقراءات',[/الاستماع والتكرار/,/الإذاعات/,/دروس الصفحة/,/جمع القراءات/]],
-  ['الفهم والتدبر',[/الموسوعة/,/المكتبة الوقفية/,/وقفات وتدبر/,/جدول المتشابهات/,/المتشابهات/,/بالجذر/,/العلامات والملاحظات/]],
-  ['البرنامج',[/تحميل كل الكتب/]]];
-function groupTools(){ const g=document.querySelector('#toolsD .tgrid'); if(!g) return;
-  const bs=[...g.querySelectorAll(':scope>button')], used=new Set(), out=[];
-  for(const [title,res] of GROUPS){ const h=document.createElement('div'); h.className='tsec'; h.textContent=title; const mine=[];
-    for(const re of res){ const b=bs.find(x=>!used.has(x)&&re.test(x.textContent)); if(b){ used.add(b); mine.push(b); } }
-    if(mine.length) out.push(h,...mine); }
-  g.querySelectorAll(':scope>.tsec').forEach(e=>e.remove());
-  const rest=bs.filter(b=>!used.has(b)); out.push(...rest); g.prepend(...out);
-  const S=$('adwS'); if(S) S.hidden=true; const U=$('updMore'); if(U&&$('updBox')) U.hidden=true;   // «تحديث البرنامج» stays once, first in the settings (his ask)
-  for(const id of ['allDl','updMore']){ const b=$(id); if(!b) continue; for(const n of b.childNodes) if(n.nodeType===3) n.textContent=n.textContent.replace(/^[\s📥⟳]+/,''); } }
-
+// «الإعدادات» (his ask Dec 22: «خلي زرار المزيد ده الإعدادات مرة واحدة وفيها كل خانة في المزيد وفي الإعدادات وأعد ترتيبهم بشكل سهل منظم جميل»):
+// one sheet; its first screen is a few groups, each opening on one screen with its tools and its setting lines together.
+// Buttons and setting panels stay where they are in the page (every handler and tool that adds a button later keeps working);
+// a group only shows its own and hides the rest. Anything no group claims goes to «البرنامج», so nothing is ever lost.
+const SVG=d=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+const GROUPS=[
+  ['الحفظ والمراجعة','<path d="M6 3h12v18l-6-4-6 4z"/>',[/خطة الحفظ/,/اختبار الحفظ/,/أخطاء الصفحة/,/جدول المتشابهات/,/تلوين المتشابهات/,/العلامات والملاحظات/]],
+  ['التسميع والتصحيح','<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',[/^\s*التسميع المباشر/,/صحِّح تسجيلًا|صحح تسجيلا/,/^\s*عند الخطأ/,/محرّك السماع|محرك السماع/]],
+  ['الاستماع والدروس','<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',[/الاستماع والتكرار/,/الإذاعات/,/دروس الصفحة/]],
+  ['القراءات والتجويد','<path d="M2 5c3-1 6-1 10 1 4-2 7-2 10-1v14c-3-1-6-1-10 1-4-2-7-2-10-1z"/><path d="M12 6v14"/>',[/جمع القراءات/,/متون التجويد/]],
+  ['الفهم والتدبر','<path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/>',[/الموسوعة/,/وقفات وتدبر/,/معاني الكلمات/,/بالجذر/]],
+  ['الكتب والعمل دون إنترنت','<path d="M4 4h5v16H4zM10 4h4v16h-4z"/><path d="M15 5l4-1 3 15-4 1z"/>',[/المكتبة الوقفية/,/تحميل كل الكتب/,/العمل بدون إنترنت/,/نسختك من طبعة/]],
+  ['البرنامج','<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',[/تحديث البرنامج/,/أرسل تسجيل/]]];
+const TD0=$('toolsD'), SD0=$('setD');
+const txt=e=>(e.matches('.panel')?(e.querySelector(':scope>h2')||e).textContent:e.textContent).replace(/\s+/g,' ').trim();
+function items(){ const g=document.querySelector('#toolsD .tgrid'); const bs=g?[...g.querySelectorAll(':scope>button')].filter(b=>!b.hidden):[];
+  const ps=SD0?[...SD0.querySelectorAll(':scope>.panel')].filter(p=>!p.hidden||p.classList.contains('tout')).filter(p=>p.style.display!=='none'):[]; return [...bs,...ps]; }
+function sortOut(){ const all=items(), used=new Set(), out=GROUPS.map(()=>[]);
+  GROUPS.forEach(([,,res],i)=>{ for(const re of res) for(const e of all) if(!used.has(e)&&re.test(txt(e))){ used.add(e); out[i].push(e); break; } });
+  for(const e of all) if(!used.has(e)) out[out.length-1].push(e);   // nothing lost: whatever no group names stands under «البرنامج»
+  return out; }
+function tidyText(){ for(const id of ['allDl','updMore']){ const b=$(id); if(!b) continue; for(const n of b.childNodes) if(n.nodeType===3) n.textContent=n.textContent.replace(/^[\s📥⟳]+/,''); }
+  const S=$('adwS'); if(S) S.hidden=true; const U=$('updMore'); if(U&&$('updBox')) U.hidden=true; }
+let tHome=null, tHdr=null, cur=-1;
+function frame(){ if(tHome) return; tHome=document.createElement('div'); tHome.id='tHome'; tHdr=document.createElement('div'); tHdr.id='tHdr';
+  tHdr.innerHTML='<button type="button" class="tback">'+SVG('<path d="M9 6l6 6-6 6"/>')+'<span>رجوع</span></button><b></b>';
+  TD0.prepend(tHome,tHdr); tHdr.querySelector('.tback').onclick=()=>home();
+  tHome.addEventListener('click',e=>{ const b=e.target.closest('[data-g]'); if(b) show(+b.dataset.g); }); }
+function home(){ frame(); tidyText(); const out=sortOut(); cur=-1;
+  tHome.innerHTML='<b class="tttl">الإعدادات</b>'+GROUPS.map(([n,ic],i)=>out[i].length?'<button type="button" class="tgo" data-g="'+i+'">'+SVG(ic)+'<span><b>'+n+'</b><small>'+out[i].map(txt).join('، ')+'</small></span></button>':'').join('');
+  TD0.classList.add('tnew','thome'); TD0.classList.remove('tgv','tgs'); if(SD0){ SD0.open=false; SD0.querySelectorAll(':scope>.panel.sop').forEach(x=>x.classList.remove('sop')); } TD0.scrollTop=0; }
+function show(i){ frame(); const out=sortOut(), mine=new Set(out[i]||[]); cur=i; tHdr.querySelector('b').textContent=GROUPS[i][0];
+  for(const e of items()) e.classList.toggle('tout',!mine.has(e));
+  const hasP=[...mine].some(e=>e.matches('.panel')); TD0.classList.remove('thome'); TD0.classList.add('tnew','tgv'); TD0.classList.toggle('tgs',hasP);
+  if(SD0){ SD0.open=hasP; SD0.querySelectorAll(':scope>.panel.sop').forEach(x=>x.classList.remove('sop')); }
+  TD0.scrollTop=0; const f=tHdr.querySelector('.tback'); if(f) f.focus({preventScroll:true}); }
+// for walk.html and tests: every tool and setting line shown at once
+function all(){ frame(); tidyText(); for(const e of items()) e.classList.remove('tout'); TD0.classList.remove('thome'); TD0.classList.add('tnew','tgv','tgs'); if(SD0) SD0.open=true; }
+function groupTools(){ home(); }
 // remember where the page stood and which prepared picture it was, so the next opening draws it at once (see the script at the top of <body>)
 const SV=(()=>{ const e=document.querySelector('script[src*="scan1405.js"]'); return e?(e.getAttribute('src').split('v=')[1]||'0'):'0'; })();
 function snap(){ try{ const hb=$('hideBtn'); if(hb&&hb.getAttribute('aria-pressed')==='true'){ localStorage.removeItem('mus.snap'); return; }   // the hidden text is never shown by the first paint
@@ -109,7 +131,7 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t.closest||t.closes
   setTimeout(()=>{ if(quiet()) return; B.classList.toggle('calm'); },0); });
 // for the other readers (the library's mushafs.js and the book window): put class calm-hide on their own bars, and call
 // UI2.toggle() on a touch that lands on no word; UI2.show()/UI2.hide() set it directly
-window.UI2={toggle:()=>{ if(!quiet()) B.classList.toggle('calm'); },show:()=>B.classList.remove('calm'),hide:()=>B.classList.add('calm'),calm:()=>B.classList.contains('calm')};
+window.UI2={tools:i=>{ if(i==null) all(); else show(i); },toolsHome:()=>home(),toggle:()=>{ if(!quiet()) B.classList.toggle('calm'); },show:()=>B.classList.remove('calm'),hide:()=>B.classList.add('calm'),calm:()=>B.classList.contains('calm')};
 const fab=$('fab'); if(fab){ const lv=()=>B.classList.toggle('live',fab.classList.contains('on')); new MutationObserver(lv).observe(fab,{attributes:true,attributeFilter:['class']}); lv(); }
 addEventListener('resize',()=>{ try{ fitPage(); }catch(e){} });
 // the page line in the top bar never cuts the page number: the hizb steps out first, then the surah name is shortened
@@ -156,7 +178,7 @@ window.UI2.slider=o=>{ const w=document.createElement('div'); w.className='pslid
 // the settings (his rule Dec 21: every list whole, no scrolling): opening «الإعدادات» shows the settings alone, each part one line
 // that opens in place, one at a time; closing «المزيد» brings the tiles back next time
 const SD=$('setD'), TD=$('toolsD');
-if(SD&&TD){ SD.addEventListener('toggle',()=>{ TD.classList.toggle('setOn',SD.open);
+if(SD&&TD){ SD.addEventListener('toggle',()=>{ TD.classList.toggle('setOn',SD.open&&!TD.classList.contains('tnew'));
     if(SD.open){ const mb=$('modelBox'); if(mb&&mb.style.borderColor) open1(mb); TD.scrollTop=0; } });
   TD.addEventListener('close',()=>{ SD.open=false; });
   function open1(p){ SD.querySelectorAll(':scope>.panel.sop').forEach(x=>{ if(x!==p) x.classList.remove('sop'); }); if(p) p.classList.toggle('sop'); }
