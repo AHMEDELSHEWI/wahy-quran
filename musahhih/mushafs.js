@@ -28,6 +28,7 @@
 #mrD .mv{direction:ltr}#mrD .ms{direction:rtl}#mrD .mv.zoom{display:block;touch-action:pan-x pan-y}#mrD .mv.zoom img,#mrD .mv.zoom canvas{max-width:none;max-height:none;margin:0}
 #mrD .ms{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:#34443b;pointer-events:none;padding:0 18px;text-align:center;line-height:1.7}
 #mrD .mb{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #e3e0d6;background:#fbfaf6}
+#mrD .mv canvas.hmc{position:absolute;max-width:none;max-height:none!important;margin:0;pointer-events:none}#mrD .mb{flex-wrap:wrap}#mrD .mb .hb{flex:0 0 100%}#mrY{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;background:#fff;border:1px solid #cfd8d2;border-radius:10px;padding:8px 14px;font-size:15px;z-index:4;white-space:nowrap}
 #mrD .mb .pn{flex:1;text-align:center;font-size:16px;font-weight:600}
 #mrD .mh,#mrD .mi,#mrD .mb{position:absolute;left:0;right:0;z-index:3}#mrD .mh{top:0}#mrD .mi{top:53px;background:#fbfaf6}#mrD .mi:empty{display:none}#mrD .mb{bottom:0}
 #mrD:not(.bars) .mh,#mrD:not(.bars) .mi,#mrD:not(.bars) .mb{visibility:hidden}
@@ -38,7 +39,7 @@
   const W=document.createElement('div'); W.id='mrD'; W.setAttribute('role','dialog'); W.setAttribute('aria-label','قارئ المصحف'); W.dir='rtl';
   W.innerHTML='<div class="mh"><button class="b" id="mrX">✕ إغلاق</button><b id="mrT"></b><button class="b" id="mrF" title="الملف كاملًا بمقدمته وملاحقه">الملف كاملًا</button></div>'
    +'<div class="mi" id="mrI"></div><div class="mv" id="mrV"><div class="ms" id="mrS"></div></div>'
-   +'<div class="mb"><button class="b" id="mrP">‹ السابقة</button><button class="b pn" id="mrN" aria-label="انتقل إلى صفحة أو سورة أو جزء"></button><button class="b" id="mrZ" aria-label="تكبير">🔍</button><button class="b" id="mrG">التالية ›</button></div>';
+   +'<div class="mb"><button class="b hb" id="mrH" hidden>إخفاء النص</button><button class="b" id="mrP">‹ السابقة</button><button class="b pn" id="mrN" aria-label="انتقل إلى صفحة أو سورة أو جزء"></button><button class="b" id="mrZ" aria-label="تكبير">🔍</button><button class="b" id="mrG">التالية ›</button></div>';
   document.body.appendChild(W);
   const J=document.createElement('dialog'); J.id='mrJ'; J.dir='rtl';
   J.innerHTML='<b style="font-size:17px;color:#0F6B4A">انتقل إلى</b><label for="mrJp">رقم الصفحة (١–٦٠٤)</label><input id="mrJp" type="number" min="1" max="604" inputmode="numeric">'
@@ -88,7 +89,22 @@
       const m=leaf(q)+1; if(m<1||m>pdf.numPages) continue; const pr=(async()=>{ const g=await pdf.getPage(m), w0=g.getViewport({scale:1}); let s2=Math.min(V.clientWidth*zoom*dpr/w0.width,(V.clientHeight||innerHeight)*zoom*dpr/w0.height); if(zoom>1) s2=V.clientWidth*zoom*dpr/w0.width; s2=Math.min(s2,Math.sqrt(16e6/(w0.width*w0.height))); const v2=g.getViewport({scale:s2}), cc=document.createElement('canvas'); cc.width=Math.floor(v2.width); cc.height=Math.floor(v2.height); await g.render({canvasContext:cc.getContext('2d',{alpha:false}),viewport:v2}).promise; return cc; })().catch(()=>null);
       PDC.set(z2,pr); await pr; }
       for(const k of [...PDC.keys()]){ const q=+k.split(':')[2]; if(Math.abs(q-pg)>3){ PDC.get(k).then(cc=>{ if(cc){ cc.width=cc.height=0; } }); PDC.delete(k); } } })(); },60);
-    const old=V.querySelector('canvas,img'); if(old) old.remove(); V.insertBefore(c,$('mrS')); zfit(c); zpos(!KEEP); KEEP=0; $('mrS').textContent='';  words(p,c,my); perf(p); }
+    hclear(); const old=V.querySelector('canvas,img'); if(old) old.remove(); V.insertBefore(c,$('mrS')); zfit(c); zpos(!KEEP); KEEP=0; $('mrS').textContent=''; hide(p,c,my); words(p,c,my); perf(p); }
+  // ---------- the text hidden (his ask Dec 22): hidemap.js reads the page and covers the ayat alone; the printed ayah numbers with their ornament and the surah headings stay ----------
+  let HID=false; try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){}
+  let HRO=null; const hcan=()=>!!(window.HideMap&&HideMap.edition(item)&&X().lay);
+  function hplace(){ const V=$('mrV'), el=V.querySelector('img,canvas:not(.hmc)'), c=V.querySelector('.hmc'); if(!el||!c) return; c.style.left=el.offsetLeft+'px'; c.style.top=el.offsetTop+'px'; c.style.width=el.offsetWidth+'px'; c.style.height=el.offsetHeight+'px'; }
+  function hclear(){ if(HRO){ HRO.disconnect(); HRO=null; } $('mrV').querySelectorAll('.hmc').forEach(c=>c.remove()); }
+  function hopt(p,el){ const n=leaf(p); if(p<1||p>604||n==null||n<0) return null; const C=X(), o={id:item,key:item+(book?'/'+book:'')+':'+n,p,lines:C.lay(p),idx:C.idxNow()}; if(!o.lines||!o.idx) return null;
+    if(pdfKey){ o.key+=':pdf'; o.el=async()=>{ const g=await pdf.getPage(n+1), v=g.getViewport({scale:1}), vp=g.getViewport({scale:(HideMap.edition(item).big?1500:1000)/v.width}), c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height); await g.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; return c; }; }
+    else if(cur.iiif) o.urls=[url(p,1500)]; else o.arch=[item,n,cur.doc||'']; return o; }
+  function hbtn(){ const b=$('mrH'); if(!b) return; b.hidden=!hcan(); b.textContent=HID?'إظهار النص':'إخفاء النص'; b.setAttribute('aria-pressed',String(HID)); }
+  function hide(p,el,my){ hclear(); hbtn(); if(!HID||p<1||!hcan()) return; const o=hopt(p,el); if(!o) return; const c=document.createElement('canvas'); c.className='hmc'; el.insertAdjacentElement('afterend',c); hplace(); if(window.ResizeObserver){ HRO=new ResizeObserver(hplace); HRO.observe(el); HRO.observe($('mrV')); }
+    const lv=()=>{ try{ return localStorage.getItem('mus.hideLvl')==='faint'?0.82:1; }catch(e){ return 1; } }, ahead=()=>{ setTimeout(()=>{ if(my===tok&&HID) for(const q of [p+1,p-1]){ const z=hopt(q); if(z&&!HideMap.have(z.key)) HideMap.page(z).catch(()=>{}); } },200); };
+    const r0=HideMap.have(o.key); if(r0){ HideMap.paint(c,r0,{w:1600,alpha:lv()}); hplace(); ahead(); return; }
+    c.style.background='#fff'; const tw=setTimeout(()=>{ if(my===tok&&c.isConnected) $('mrS').textContent='يُخفى النص…'; },700);
+    HideMap.page(o).catch(e=>({err:String(e)})).then(r=>{ clearTimeout(tw); if(my!==tok||!c.isConnected) return; $('mrS').textContent=''; if(r.err){ hclear(); hsay('تعذَّر إخفاء النص في هذه الصفحة'+(navigator.onLine?'.':' دون اتصال.')); return; } c.style.background=''; HideMap.paint(c,r,{w:1600,alpha:lv()}); hplace(); ahead(); }); }
+  function hsay(t){ let d=$('mrY'); if(!d){ d=document.createElement('div'); d.id='mrY'; W.appendChild(d); } d.textContent=t; d.hidden=false; clearTimeout(hsay.t); hsay.t=setTimeout(()=>{ d.hidden=true; },3000); }
   function perf(p){ if(!PERF) return; let b=document.getElementById('mrPerf'); if(!b){ b=document.createElement('div'); b.id='mrPerf'; b.style.cssText='position:fixed;left:0;bottom:0;z-index:99;background:#fff;font:12px monospace;padding:2px 6px'; document.body.appendChild(b); } b.textContent='reader p'+p+' shown in '+Math.round(performance.now()-T0)+' ms'; }
 
   // ---------- every word of the page: a tap opens the word panel, a long press its meaning (wordmap.js reads the page itself) ----------
@@ -121,13 +137,13 @@
     if(p<1){ $('mrI').innerHTML='<span>'+(p===1-FRN()?'أول المجلد':'قبل سورة الفاتحة')+'</span>'; $('mrN').textContent='قبل الفاتحة'; $('mrP').disabled=p<=1-FRN(); $('mrG').disabled=false; }
     else $('mrI').innerHTML=where(p); let tw=0; const wt=()=>{ if(my!==tok||p<1) return; const ok=!!gD(); if(ok&&p>=1) $('mrI').innerHTML=where(p); else if(++tw<40) setTimeout(wt,700); }; wt(); if(p>=1){ $('mrN').textContent='صفحة '+ARN(p)+' من ٦٠٤'; $('mrP').disabled=p<=1-FRN(); } $('mrG').disabled=p>=604;
     const V=$('mrV'); if(!KEEP) V.scrollTop=0;
-    if(leaf(p)==null){ const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
+    if(leaf(p)==null){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
     T0=performance.now();
     if(pdfKey){ $('mrS').textContent=''; drawPdf(p,my).catch(()=>{ if(my!==tok) return; pdfKey=''; show(p); }); return; }
     // the page on the screen stays until the new one is decoded and ready, so a turn never shows an empty box or a loading line;
     // pages around are fetched and decoded ahead (his ask Dec 21: «يفتح في 0.0001 ثانية مش يكتب جار التحميل»)
     $('mrS').textContent='';
-    const put=im=>{ if(my!==tok) return; im.dataset.u=im.dataset.u||url(p); const old=V.querySelector('img,canvas'); if(old){ old.remove(); if(old.tagName==='IMG'&&old.dataset.u&&old.complete&&old.naturalWidth) IMC.set(old.dataset.u,Promise.resolve(old)); } V.insertBefore(im,$('mrS')); zfit(im); zpos(!KEEP); KEEP=0; zsharp(im,p); $('mrS').textContent=''; words(p,im,my); perf(p);
+    const put=im=>{ if(my!==tok) return; im.dataset.u=im.dataset.u||url(p); hclear(); const old=V.querySelector('img,canvas'); if(old){ old.remove(); if(old.tagName==='IMG'&&old.dataset.u&&old.complete&&old.naturalWidth) IMC.set(old.dataset.u,Promise.resolve(old)); } V.insertBefore(im,$('mrS')); zfit(im); zpos(!KEEP); KEEP=0; zsharp(im,p); $('mrS').textContent=''; hide(p,im,my); words(p,im,my); perf(p);
       for(const q of [p+1,p-1,p+2,p+3,p-2]) if(q>=1-FRN()&&q<=604&&leaf(q)!=null&&leaf(q)>=0&&!IMC.has(url(q))){ const n=new Image(); n.decoding='async'; n.alt='صفحة '+ARN(q); n.dataset.u=url(q); n.src=url(q); IMC.set(url(q),n.decode().then(()=>n).catch(()=>null)); }
       for(const k of [...IMC.keys()]){ if(![p-2,p-1,p+1,p+2,p+3].some(q=>url(q)===k)) IMC.delete(k); } };
     const ready=IMC.get(url(p)); if(ready){ IMC.delete(url(p)); ready.then(n=>{ if(my!==tok) return; if(n) put(n); else show(p); }); return; }
@@ -137,10 +153,11 @@
       $('mrS').innerHTML=''; $('mrS').textContent=navigator.onLine?'تعذَّر تحميل هذه الصفحة من أرشيف الإنترنت. اضغط «التالية» أو «السابقة» ثم ارجع إليها، أو افتح «الملف كاملًا».':'لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.'; };
     im.src=url(p); }
 
-  function close(){ W.classList.remove('on'); ++tok; IMC.clear(); PDC.forEach(pr=>pr.then(cc=>{ if(cc) cc.width=cc.height=0; })); PDC.clear(); if(pdf){ try{ pdf.destroy(); }catch(e){} pdf=null; } const V=$('mrV'); V.classList.remove('zoom'); const o=V.querySelector('img,canvas'); if(o) o.remove(); if(window.MushafReaderOnClose) try{ window.MushafReaderOnClose(); }catch(e){} }
+  function close(){ W.classList.remove('on'); ++tok; IMC.clear(); PDC.forEach(pr=>pr.then(cc=>{ if(cc) cc.width=cc.height=0; })); PDC.clear(); if(pdf){ try{ pdf.destroy(); }catch(e){} pdf=null; } const V=$('mrV'); V.classList.remove('zoom'); hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); if(window.MushafReaderOnClose) try{ window.MushafReaderOnClose(); }catch(e){} }
   $('mrX').onclick=close;
   $('mrF').onclick=()=>{ const f=fallback; close(); if(f) f(); };
   $('mrP').onclick=()=>show(pg-1); $('mrG').onclick=()=>show(pg+1);
+  $('mrH').onclick=()=>{ HID=!HID; try{ localStorage.setItem('mus.lib.hide',HID?'1':'0'); }catch(e){} const el=$('mrV').querySelector('img,canvas:not(.hmc)'); if(el) hide(pg,el,tok); else hbtn(); };
   $('mrZ').onclick=()=>{ Z=Z>1?1:2; ZX=0.5; zsave(); redraw(); };
   // two fingers: the page grows or shrinks around the point between them; on release it is drawn again at the new size
   let PINCH=null, ZEND=0, KEEP=0;

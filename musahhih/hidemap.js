@@ -136,7 +136,7 @@ const MEM=new Map(),PEND=new Map();
 async function page(o){ const E=edition(o.id); if(!E||o.p<1) return {err:'unknown'}; const key=o.key+':h'+VER; if(!o.fresh&&MEM.has(key)) return MEM.get(key); if(PEND.has(key)) return PEND.get(key);
   const pr=(async()=>{ if(!o.fresh){ const r=await get(key); if(r&&r.v===VER){ r.t=E.t; r.big=E.big; r.up=E.up; MEM.set(key,r); return r; } }
     let urls=o.urls||[]; const aw=E.big?1500:1000; if(o.arch&&!o.el){ try{ urls=(await window.WordMap.archiveUrls(...o.arch)).concat(urls); }catch(e){} if(E.big) urls=urls.map(u=>u.replace('/full/1000,','/full/1500,').replace('_w1000.jpg','_w1500.jpg').replace('&w=1000','&w=1500')); }
-    const T=tpl(E.t), bmp=o.el?await createImageBitmap(o.el):null, m=await run({urls,bmp,aw,o:Object.assign({tpl:T.v,sil:T.k,F:{lr:E.lr,hl:E.hl,op:E.op,n:E.n&&E.n[o.p%2]}},spec(o.p,o.lines,o.idx))},bmp?[bmp]:[]);
+    const T=tpl(E.t), el0=typeof o.el==='function'?await o.el():o.el, bmp=el0?await createImageBitmap(el0):null, m=await run({urls,bmp,aw,o:Object.assign({tpl:T.v,sil:T.k,F:{lr:E.lr,hl:E.hl,op:E.op,n:E.n&&E.n[o.p%2]}},spec(o.p,o.lines,o.idx))},bmp?[bmp]:[]);
     if(!m.r||m.r.err) return {err:(m.r&&m.r.err)||m.err||'empty',dbg:m.r&&(m.r.dbg||m.r.st)}; const r=m.r; put(key,r); r.t=E.t; r.big=E.big; r.up=E.up; r.src=m.u; MEM.set(key,r); return r; })();
   PEND.set(key,pr); try{ return await pr; } finally{ PEND.delete(key); } }
 const have=key=>MEM.get(key+':h'+VER)||null;
