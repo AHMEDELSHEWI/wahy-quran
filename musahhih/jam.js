@@ -351,7 +351,8 @@ const PRE={hwq:'وقف حمزة: ',hw:'وقفًا: ',ha_sakt:''};
 const lab=x=>(PRE[x.l.t.k]||'')+(x.lab||'على الأصل');
 function rows(it){ const g=new Map(), own=it.t.some(x=>x.o&&x.i===it.from); it.t.forEach((x,z)=>{ if(!x.lab) return; if(!x.o&&!(it.n>1&&z===0&&!own)) return; const k=lab(x); if(!g.has(k)) g.set(k,{x,z:[],w:[]}); const r=g.get(k); r.z.push(it.at+z); const t=R.words[x.i].t; if(r.w[r.w.length-1]!==t) r.w.push(t); }); return g; }
 // في الكبرى: وصف البند مرة واحدة بدل تكراره مع كل اسم
-const dsc=it=>{ const o=[]; it.m.forEach(m=>m.d.forEach(x=>{ if(!/^(بلا|الإظهار|إسكان ميم|تحقيق الهمز الساكن|فتح|إظهار الراء)/.test(x)&&!o.includes(x)) o.push(x); })); return o.slice(0,6).join('، '); };
+const dsc=it=>{ const L=it.m.map(m=>[...new Set(m.d.filter(x=>!/^(بلا|الإظهار|إسكان ميم|تحقيق الهمز الساكن|فتح|إظهار الراء)/.test(x)))]); const al=[]; L.forEach(l=>l.forEach(x=>al.includes(x)||al.push(x)));
+  const co=al.filter(x=>L.every(l=>l.includes(x))), sk=al.filter(x=>!co.includes(x)), df=sk.filter(x=>x[0]==='ا'&&x.startsWith('السكت')), o=co.concat(sk.filter(x=>!df.includes(x))).slice(0,5); if(df.length) o.push(df.slice(0,2).join(' أو ')); return o.join('، '); };
 function draw(){ const d=dlg(); const kb=kub(); head(); const O=d.querySelector('#jamO'); O.innerHTML='<div class="ok">جارٍ الجمع…</div>';
   load(kb?FILEK:FILE).then(D=>{ if(kb!==kub()) return; R=K.compute(D,words(S),S.m>0?S.m:0,SYS()); const all=LIM(); let h='<div class="ok">'+(R.ok?'<b>'+cnt(R.items.length,BAND)+'</b>، تحقّق البرنامج: '+AR(R.rawis)+(kb?' طريقًا، ':' راويًا، ')+cnt(R.pairs,WAJH)+'، لم ينقص منها شيء ولم يتكرر.':'<b style="color:#b3261e">لم يكتمل التحقق من هذا المقطع، فلا تعتمد عليه.</b>')+'</div>';
     R.items.forEach((it,n)=>{ let ms=0; it.m.forEach(m=>ms|=1<<m.r); const w=kb?NM(ms).split('، ').map(n=>({n,d:''})):K.who(it.m), dd=kb?dsc(it):'', full=ms===all&&!w.some(x=>x.d);
