@@ -396,12 +396,13 @@
       for (const z of Z) {
         if (hit(e, z.end)) {
           if (e.kind === 'haraka') { if (e.gotH === 'سكون') return false; continue; }   // sukun at the stop (a different vowel is still wrong)
+          if (e.op !== 'delete' && /^[ں۾نمويلر][ںنم۾ويلرَُِ]*$/.test(e.exp || '') && /^[نم]$/.test(e.got || '')) return false;   // noon or meem said plainly at the stop
           if (z.soft) { if (e.kind === 'insert' && z.fath && /^ا+$/.test(e.got || '')) return false;
             if ((e.kind === 'letter' || e.kind === 'tajweed' || e.kind === 'delete') && /^[نںتهاىً-ࣰْ-ࣲ]*[نںتهاى][ً-ࣰْ-ࣲ]*$/.test((e.exp || '') + (e.got || ''))) return false; continue; }
           if (e.kind === 'letter' || e.kind === 'tajweed') { const x = (e.exp || '') + (e.got || ''); if (/[نںتهاى]/.test(x)) return false; continue; }  // tanween, ta marbuta
           return false;                                                       // madd held at the stop, dropped tanween noon, idgham into the next word
         }
-        if (hit(e, z.start) && (z.soft ? z.wasl && ['insert', 'haraka'].includes(e.kind) : ['insert', 'ghunnah', 'shadda', 'tajweed', 'haraka'].includes(e.kind))) return false;  // starting afresh: hamzat al-wasl, no idgham from before
+        if (hit(e, z.start) && (z.soft ? (z.wasl && ['insert', 'haraka'].includes(e.kind)) || e.kind === 'ghunnah' || (e.kind === 'shadda' && e.predLen < (e.expLen || [2])[0]) : ['insert', 'ghunnah', 'shadda', 'tajweed', 'haraka'].includes(e.kind))) return false;  // starting afresh: hamzat al-wasl, no idgham from before
       }
       return true;
     });
@@ -432,43 +433,53 @@
       return true;
     });
   }
-  // keep an error only if the expected sound is really unlikely where it should be
-  function verify(ay, errs, lp, T, V, vocab) {
+  // Bars for the weight (in nats) of "this other sound was said" against "the right sound was said". Measured on 159 learners whose
+  // recitation was written down by hand (qdat_bench) and on five reference reciters: see engine-lab/. Single hearing: two more are asked for.
+  const BAR = { let: [8, 5, 3, 1], haraka: [8, 5, 3, 1], del: [9, 5, 5, 1], ins: [6, 3, 2, 0], taj: [8, 4, 4, 1], shadda: [8, 5, 3, 1], ghunnah: [5, 2, 2, 0], madd: [8, 4, 3, 1] };
+  function setBars(b) { for (const k in b) BAR[k] = b[k]; }
+  const barOf = e => e.op === 'insert' ? 'ins' : e.op === 'delete' ? 'del' : BAR[e.kind] ? e.kind : e.kind === 'tajweed' ? 'taj' : 'let';
+  // the reader went back and said some words again: the extra run of sounds is the ayah's own text, not something added to it
+  function dropRepeats(ay, errs, groups) {
+    const out = [], first = groups.map(g => g[0]).join('');
+    for (let i = 0; i < errs.length;) { if (errs[i].op !== 'insert') { out.push(errs[i++]); continue; }
+      let j = i; while (j < errs.length && errs[j].op === 'insert' && errs[j].g - errs[i].g <= 1) j++;
+      const run = errs.slice(i, j).map(e => (e.hg || '')[0] || '').join('');
+      let hit = false; if (run.length >= 3) { const near = first.slice(Math.max(0, errs[i].g - run.length - 14), errs[i].g + run.length + 14); const cs = cutPoint([...near], [...run]); hit = near.includes(run); if (!hit && run.length >= 5) { let ok = 0; for (let k = 0; k + 3 <= run.length; k++) if (near.includes(run.substr(k, 3))) ok++; hit = ok >= 0.5 * (run.length - 2); } }
+      if (!hit) for (let k = i; k < j; k++) out.push(errs[k]); i = j; }
+    return out;
+  }
+  // keep an error only if the sound itself speaks for it. views: the same recitation heard again a little slower and faster
+  // ({lp,T,V} each): a real mistake is heard every time, a slip of the model's ear usually is not.
+  function verify(ay, errs, lp, T, V, vocab, views) {
     const tm = timing(ay, lp, T, V, vocab);
     if (!tm) return errs;
     const { A, groups, gStart, dur, pace } = tm, map = ay.m;
-    const out = [];
-    errs = joinForms(ay, dropStopForms(ay, errs, tm));
-    // how clearly the model hears this reader overall (a phone in a room is heard less clearly than a studio
-    // recording): the bar for calling a sound missing is set relative to that, and a poorly heard ayah gets
-    // "check" rather than "wrong", so noise is not taken for mistakes.
+    const out = [], VW = (views || []).map(v => ({ v, tm: timing(ay, v.lp, v.T, v.V, vocab) })).filter(x => x.tm), more = VW.length ? 0 : 2;
+    errs = dropRepeats(ay, joinForms(ay, dropStopForms(ay, errs, tm)), groups);
+    // how clearly the model hears this reader overall: a poorly heard ayah gets "check" rather than "wrong"
     let q = 1; if (ADAPT) { const v = Array.from(A.conf).filter(x => x > 0).sort((a, b) => a - b); q = v.length ? v[v.length >> 1] : 1; }
-    const rel = ADAPT ? Math.max(0.35, Math.min(1, q / 0.85)) : 1, poor = ADAPT && q < 0.55;
+    const poor = ADAPT && q < 0.55; let wants = false;
     for (const e of errs) {
       if (e.kind === 'insert' && (e.uth[0] <= 0 || e.uth[0] >= ay.u.length - 1)) continue; // isti'adha, basmala or the next ayah
-      if (e.kind === 'insert') { if (e.conf >= 0.7 && !poor) out.push(e); else if (e.conf >= 0.45) out.push({ ...e, sev: 'yellow' }); continue; }
-      // a strong, whistled saad (al-Sufi's) is heard by the model as sheen; a learner rarely says sheen for saad, so: check, not wrong
-      if ((e.kind === 'tajweed' || e.kind === 'letter') && /ص/.test(e.exp || '') && /ش/.test(e.got || '') && !/ش/.test(e.exp || '')) { out.push({ ...e, sev: 'yellow' }); continue; }
       const idx = []; for (let i = 0; i < map.length; i++) if (map[i] >= e.uth[0] && map[i] < e.uth[1]) idx.push(i);
-      if (!idx.length) { out.push(e); continue; }
-      const c = Math.min(...idx.map(i => A.conf[i]));
-      e.check = Math.round(c * 100) / 100;
-      if (e.kind === 'madd' && pace > 0) {
+      const b = BAR[barOf(e)], w0 = weigh(e, tm, lp, V, T, vocab);
+      if (w0 == null) { out.push({ ...e, sev: 'yellow' }); continue; }
+      const L = [w0]; for (const x of VW) { const w = weigh(e, x.tm, x.v.lp, x.v.V, x.v.T, vocab); if (w != null) L.push(w); }
+      const m = L.reduce((x, y) => x + y, 0) / L.length, lo = Math.min(...L); e.weight = Math.round(m * 10) / 10; e.check = Math.round(100 / (1 + Math.exp(Math.max(-9, Math.min(9, m))))) / 100;
+      if (!(m >= b[1] + more && lo >= b[3])) { if (PIT && e.op !== 'insert' && m >= b[1] - 1.5) { let p = false; try { p = PIT(ay, e); } catch (x) {} if (p) out.push({ ...e, sev: 'yellow', pit: 1 }); } continue; }
+      if (!VW.length) wants = true;
+      let red = m >= b[0] + more && lo >= b[2];
+      // a strong, whistled saad (al-Sufi's) is heard by the model as sheen; a learner rarely says sheen for saad or seen, so: check, not wrong
+      if ((e.kind === 'tajweed' || e.kind === 'letter') && /[صس]/.test(e.exp || '') && /ش/.test(e.got || '') && !/ش/.test(e.exp || '')) red = false;
+      if (e.kind === 'madd' && pace > 0 && idx.length) {
         const k = groups.findIndex((g, j) => gStart[j] <= idx[0] && idx[0] < gStart[j + 1]);
-        if (k === groups.length - 1 && (e.expLen || []).length > 1) continue;   // the madd at a stop may be 2, 4 or 6: its length is not judged by time
+        if (k === groups.length - 1 && (e.expLen || []).length > 1) continue;   // the madd at a stop may be 2, 4 or 6: its length is not judged
         const est = dur(k) / pace; e.timed = Math.round(est * 10) / 10;
-        const allowed = e.expLen || [];
-        const near = allowed.length ? Math.min(...allowed.map(a => Math.abs(a - est))) : 9;
-        if (near <= 0.75) continue;                 // timing says the madd was fine
-        if (near <= 1.5 || est > Math.max(...allowed)) { out.push({ ...e, sev: 'yellow' }); continue; }   // held longer than needed: the end of the ayah or a breath can add to it, so never red
-        out.push(e); continue;
+        if (est > Math.max(...(e.expLen || [0])) + 1.5 || e.predLen > Math.max(...(e.expLen || [0]))) red = false;    // held longer than needed: the end of the ayah or a breath can add to it, so never red
       }
-      if (PIT && c >= 0.3 * rel && c < 0.42 * rel && e.kind !== 'insert') { let p = false; try { p = PIT(ay, e); } catch (x) {} if (p) { out.push({ ...e, sev: 'yellow', pit: 1 }); continue; } }
-      if (c >= 0.3 * rel) continue;                // expected sound is well supported: not an error
-      if (c >= 0.1 * rel) { out.push({ ...e, sev: 'yellow' }); continue; }
-      if (ADAPT && e.kind === 'haraka' && !(e.conf >= 0.5)) { out.push({ ...e, sev: 'yellow' }); continue; }   // the vowel heard instead is itself unsure
-      out.push(e);
+      out.push({ ...e, sev: red ? 'red' : 'yellow' });
     }
+    out.wants = wants;
     if (poor) for (const e of out) if (e.sev !== 'yellow' && !(e.kind === 'delete' && (e.exp || '').length >= 3)) e.sev = 'yellow';
     out.quality = q; out.tm = tm;
     // lengths the letters alone cannot show: a madd or a ghunnah held too short for this reader's pace
@@ -758,12 +769,20 @@
   // second judgement of a finished ayah, on its whole sound at once (the way bench.html measures the engine):
   // the reader's pace comes from the whole ayah, not from the last two words, and every word is judged with both neighbours heard.
   // g0 > 0: the reader was found in the middle of the ayah, so only the groups from g0 on are judged.
-  function recheck(ay, g0, lp, T, V, vocab) {
+  function recheck(ay, g0, lp, T, V, vocab, views) {
     const G = chunk(ay.p), part = g0 > 0 ? subAyah(ay, g0, G.length, G) : ay;
     const dec = ctcGreedy(lp, T, V, vocab); if (dec.text.length < 3) return null;
     const lo = part.m.length ? part.m[0] : 0, hi = part.m.length ? part.m[part.m.length - 1] + 1 : ay.u.length;
-    const v = verify(part, explain(part, dec.text, dec.probs), lp, T, V, vocab), f = v.filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
-    f.quality = v.quality; f.tm = v.tm; return f;
+    const v = verify(part, explain(part, dec.text, dec.probs), lp, T, V, vocab, views), f = v.filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
+    f.quality = v.quality; f.tm = v.tm; f.wants = v.wants; return f;
+  }
+  // the same sound a little slower or faster (pitch moves with it, as another voice would)
+  function respeed(x, r) { const n = Math.floor(x.length / r), z = new Float32Array(n); for (let i = 0; i < n; i++) { const p = i * r, a = Math.floor(p), f = p - a; z[i] = x[a] * (1 - f) + (a + 1 < x.length ? x[a + 1] : 0) * f; } return z; }
+  // second judgement with a second and a third hearing, asked for only when the first one found something to show
+  async function secondHearing(ay, g0, audio, o, run, vocab) {
+    const first = recheck(ay, g0, o.lp, o.T, o.V, vocab); if (!first || !first.wants) return first;
+    const vs = []; for (const r of [0.93, 1.08]) vs.push(await inferLong(respeed(audio, r), run));
+    return recheck(ay, g0, o.lp, o.T, o.V, vocab, vs);
   }
   // microphone sound at the device's own rate (44.1 or 48 kHz) to the model's 16 kHz, with a low-pass filter first:
   // taking every third sample without one folds the hiss of س ص ش ز ث ف (above 8 kHz) back into the hearing range.
@@ -800,5 +819,5 @@
     }
     return { lp: out, T: Tall, V };
   }
-  root.Engine = { weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { secondHearing, respeed, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
