@@ -147,7 +147,7 @@ async function boot(){
   idbQir().then(()=>{ if(D) qirFill(); });
   $('sg').innerHTML=D.names.map((n,i)=>'<button data-sura="'+(i+1)+'"><i>'+AR(i+1)+'</i>'+esc(n)+'</button>').join('');
   const q=new URLSearchParams(location.search); let s=+EN(q.get('s')||''), a=+EN(q.get('a')||'');
-  if(!idx[s+':'+a]){ const last=LS.get('maw.last',''); if(idx[last]) [s,a]=last.split(':').map(Number); else { s=1; a=1; } }
+  if(idx[s+':'+a]==null){ const last=LS.get('maw.last',''); if(idx[last]!=null) [s,a]=last.split(':').map(Number); else { s=1; a=1; } }
   show(idx[s+':'+a]);
 }
 
