@@ -235,7 +235,7 @@
       +'.tsp.cutp:not(.note)+.tsp.note{border-top:1px solid #8a8a8a;margin-top:6px!important}.tspn{font-size:13px;color:#5d6b64;text-align:center;margin:2px 0 10px}.tsn{font-size:15px;color:#5d6b64;line-height:1.8;padding:8px 0;direction:rtl}'
       +'[data-tsk="sharh-ghanim"] img{filter:url(#cyink)}'   // (its verses are printed in pale blue: made deep enough to read; the uploader's pale emblem turns white)
       +'[data-tsk^="gh-1424"] img{filter:url(#ghpaper)}'
-      +'button.ghb{font:inherit;font-size:13px;line-height:1.5;color:#1d6b3a;background:none;border:0;border-radius:0;min-height:0;padding:7px 0 9px;margin:-3px 0;cursor:pointer;text-align:start}.ghs{margin:6px 0;background:#fff}.tszm{position:absolute;right:0;width:5px;background:#c9a646;border-radius:3px;pointer-events:none}'
+      +'button.ghb{font:inherit;font-size:13px;line-height:1.5;color:#1d6b3a;background:none;border:0;border-radius:0;min-height:0;padding:7px 0 9px;margin:-3px 0;cursor:pointer;text-align:start}.ghb bdi{font-family:system-ui,sans-serif;font-size:.95em}.tszm{position:absolute;right:0;width:5px;background:#c9a646;border-radius:3px;pointer-events:none}'
       +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}'
       +'#tsZ{border:0;padding:0;margin:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#fff;color:#1d3b28;overflow:hidden}#tsZ[open]{display:flex;flex-direction:column}#tsZ::backdrop{background:#fff}'
       +'.tszb{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));border-bottom:1px solid #e3ebe5;direction:rtl}.tszb span{flex:1;text-align:center;font-size:15px;line-height:1.5}.tszb button{font:inherit;font-size:15px;min-width:44px;min-height:42px;padding:6px 12px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}.tszb button:disabled{opacity:.35}'
@@ -295,7 +295,7 @@
     el.innerHTML=html(r.slug,r); const box=el.querySelector('.tsbox'); box._re=()=>fill(el,slug,s,a,ok,opt); watch(el); if(window.Ihalat) Ihalat.dress(el,slug,s,a,r,opt); return r; }
 
   // the name of a book of meanings: a tap on it opens the book's own page, whole, at the ayah (his ask Dec 22: one tap, no step in between); closing it, or the phone's back key, returns to the same word
-  const ghName=(b,name,s,a)=>SCANS['gh-'+b]?'<button type="button" class="ghb" data-ghb="'+b+'" data-gha="'+s+':'+a+'">'+esc(name)+'، صفحة الكتاب <bdi>pdf</bdi></button>':esc(name);
+  const ghName=(b,name,s,a)=>SCANS['gh-'+b]?(css(),'')+'<button type="button" class="ghb" data-ghb="'+b+'" data-gha="'+s+':'+a+'">'+esc(name)+'، صفحة الكتاب <bdi>pdf</bdi></button>':esc(name);
   async function zoomAt(slug,s,a){ zoom(slug,-1); const say=x=>{ if(Z.open&&Z._l===-1) Z.querySelector('.tszv').innerHTML='<div class="tsn" style="padding:24px 16px;text-align:center">'+esc(x)+'</div>'; }; let r=null;
     try{ await data(); r=await find(slug,s,a); }catch(e){ LOG.push(String(e&&e.stack||e)); say('يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.'); return; }
     if(!r||r.none){ say('لم نجد موضع هذه الآية في صفحات الكتاب.'); return; } if(!Z.open||Z._l!==-1) return;
