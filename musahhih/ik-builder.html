@@ -67,7 +67,7 @@ async function heads(L,V,X){ const d=await fetch('data/hafs.json?v=2').then(r=>r
   log('none: '+out.map((x,i)=>x?0:i+1).filter(Boolean).join(' ')); const txt='IDX '+out.join(';'); document.getElementById('j').textContent=txt; log('DONE'); PX(txt); }
 // ?book=gh&gh=…&id=…&rows=1: a book of the words' meanings, a row for each word: every line read on the pages against every entry, by the letters they share, and the
 // best way through both in the same order
-function rows(L,M,V,X){ const N=Cutter.norm, E=[]; for(const [k,Z] of M){ const [s,a]=k.split(':').map(Number); Z.filter(e=>e.b===BK.gh).forEach((e,i)=>E.push({s,a,i,T:X.tri(N(e.t+' '+e.m).split(' ').filter(Boolean))})); } E.sort((x,y)=>x.s-y.s||x.a-y.a||x.i-y.i); const n=E.length;
+function rowsGh(L,M,V,X){ const N=Cutter.norm, E=[]; for(const [k,Z] of M){ const [s,a]=k.split(':').map(Number); Z.filter(e=>e.b===BK.gh).forEach((e,i)=>E.push({s,a,i,T:X.tri(N(e.t+' '+e.m).split(' ').filter(Boolean))})); } E.sort((x,y)=>x.s-y.s||x.a-y.a||x.i-y.i); const n=E.length;
   const DF=new Map(), INV=new Map(); E.forEach((e,i)=>{ for(const x of e.T){ DF.set(x,(DF.get(x)||0)+1); let z=INV.get(x); if(!z) INV.set(x,z=[]); z.push(i); } }); const wt=x=>Math.log(n/(DF.get(x)||n)), W=E.map(e=>{ let w=0; for(const x of e.T) w+=wt(x); return w; });
   const best=new Float32Array(n), bi=new Array(n).fill(null); let used=0;
   L.forEach((l,k)=>{ const Q=X.tri(l.w), sc=new Map(); let w=0; for(const x of Q){ const v=DF.has(x)?wt(x):4; w+=v; for(const i of INV.get(x)||[]) sc.set(i,(sc.get(i)||0)+v); } if(Q.size<3) return; const up=[]; let b=0, bn=null, j=0; const K=[...sc].filter(([i,v])=>v/Math.min(w,W[i]||1)>0.34&&v>9).sort((x,y)=>x[0]-y[0]);
@@ -179,7 +179,7 @@ function align(L,GS,V,X,pre,Q){
     let prev=null; if(s<=(BK.smax||114)) for(const x of j){ if(x.text===prev){ if(GS.length) GS[GS.length-1].e=x.ayah; continue; } prev=x.text; GS.push({s,f:x.ayah,e:x.ayah,t:x.text}); } if(s%20===0) log('text '+s); }
   let tot=0; for(const g of GS){ g.at=tot; tot+=g.t.length; }
   // ?al=1: the whole of the open text is laid along the whole of the OCR, word by word, so every passage's first line is known
-  if(new URLSearchParams(location.search).get('rows')){ rows(L,await Gharib.load(),V,X); return; }
+  if(new URLSearchParams(location.search).get('rows')){ rowsGh(L,await Gharib.load(),V,X); return; }
   if(new URLSearchParams(location.search).get('al')){ align(L,GS,V,X); return; }
   // the rare letter-triples of each line, and where each is found
   const TL=L.map(l=>X.tri(l.w)), DF=new Map(); TL.forEach(T=>{ for(const x of T) DF.set(x,(DF.get(x)||0)+1); });
