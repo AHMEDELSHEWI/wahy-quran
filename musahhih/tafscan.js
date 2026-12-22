@@ -30,7 +30,7 @@
       name:'جامع البيان عن تأويل آي القرآن (تفسير الطبري)',ed:'تحقيق عبد الله بن عبد المحسن التركي، دار هجر'},
     // al-Qurtubi, al-Risala edition ed. al-Turki (archive.org item quran-tafsir-qurtubi-pdf): data/qurtubi-idx.json by ik-builder.html?book=qt
     'ar-tafseer-al-qurtubi':{item:'quran-tafsir-qurtubi-pdf',br:['ia903105','ia803105'],dir:'/14/items/quran-tafsir-qurtubi-pdf',
-      vols:VOLS_QT,vstem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0'),ik:'data/qurtubi-idx.json?v=1',cut:1,vocab:'ar-tafseer-al-qurtubi',onecol:1,qfirst:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
+      vols:VOLS_QT,vstem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0'),ik:'data/qurtubi-idx.json?v=1',cut:1,vocab:'ar-tafseer-al-qurtubi',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
       name:'الجامع لأحكام القرآن (تفسير القرطبي)',ed:'تحقيق عبد الله بن عبد المحسن التركي، مؤسسة الرسالة'},
     'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
     ,
@@ -131,11 +131,12 @@
   function rulesIn(img,k,x0,x1,a,z){ const fw=img.naturalWidth*k, q=Math.min(1,980/fw), W=Math.round((x1-x0)*q), h=Math.round((z-a)*q); if(h<30) return null;
     const c=document.createElement('canvas'); c.width=W; c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.fillStyle='#fff'; g.fillRect(0,0,W,h); g.drawImage(img,x0/k,a/k,(x1-x0)/k,h/q/k,0,0,W,h);
     const d=g.getImageData(0,0,W,h).data, m=new Uint8Array(W*h), row=new Int32Array(h); for(let i=0;i<m.length;i++) if(d[4*i]+d[4*i+1]+d[4*i+2]<430){ m[i]=1; row[(i/W)|0]++; }
-    const R=[], need=W*0.11; for(let y=7;y<h-7;y++){ let run=0, gap=0, hit=0; for(let x=0;x<=W&&!hit;x++){ const on=x<W&&(m[(y-1)*W+x]||m[y*W+x]||m[(y+1)*W+x]); if(on){ run+=1+gap; gap=0; continue; } if(run&&gap<2&&x<W){ gap++; continue; }
-          if(run>=need){ let o=0; for(let j=x-gap-run;j<x-gap;j++) o+=m[(y-6)*W+j]+m[(y+6)*W+j]+m[(y-4)*W+j]+m[(y+4)*W+j]; if(o<run*0.12) hit=1; } run=0; gap=0; } if(hit){ if(!R.length||y-R[R.length-1]>10) R.push(y); else R[R.length-1]=y; } }
-    return {R,row,h,q}; }
-  function notesBlock(img,k){ const [x0,y0,x1]=img.dataset.r.split(',').map(Number), H=img.naturalHeight*k, a=y0-24, F=rulesIn(img,k,x0,x1,a,H-30); if(!F) return false; const {R,row,h,q}=F;
-    if(!R.length) return false; const top=R[0]+4, bot=R.length>1?R[1]-4:h; let y1=bot-1; while(y1>top&&row[y1]<2) y1--; let y2=top; while(y2<y1&&row[y2]<1) y2++; if(y1-y2<8) return false;
+    const R=[], sure=new Set(), need=W*0.11; for(let y=7;y<h-7;y++){ let run=0, gap=0, hit=0; for(let x=0;x<=W&&!hit;x++){ const on=x<W&&(m[(y-1)*W+x]||m[y*W+x]||m[(y+1)*W+x]); if(on){ run+=1+gap; gap=0; continue; } if(run&&gap<2&&x<W){ gap++; continue; }
+          if(run>=need){ let o=0; for(let j=x-gap-run;j<x-gap;j++) o+=m[(y-6)*W+j]+m[(y+6)*W+j]+m[(y-4)*W+j]+m[(y+4)*W+j]; if(o<run*0.12) hit=row[y-6]+row[y+6]<run*0.2?2:1; } run=0; gap=0; } if(hit){ if(!R.length||y-R[R.length-1]>10) R.push(y); else R[R.length-1]=y; if(hit===2) sure.add(R[R.length-1]); } }
+    return {R,row,h,q,R2:R.slice(1).find(y=>sure.has(y))}; }
+  function notesBlock(img,k){ const [x0,y0,x1]=img.dataset.r.split(',').map(Number), H=img.naturalHeight*k, a=y0-24, F=rulesIn(img,k,x0,x1,a,H-30); if(!F) return false; const {R,row,h,q,R2}=F;
+    if(!R.length) return false; const top=R[0]+4, bot=R2?R2-4:h;   // (the second rule must stand alone on its height: a line of a note is not taken for one)
+    let y1=bot-1; while(y1>top&&row[y1]<2) y1--; let y2=top; while(y2<y1&&row[y2]<1) y2++; if(y1-y2<8) return false;
     return [x0,Math.round(a+(y2-4)/q),x1,Math.round(a+(y1+5)/q),Math.round(a+R[0]/q)]; }
   // a passage whose place was found under the rule of its first page (a note that quotes its words, while the text begins on the next page): that page is left out
   function noteOnly(img,k){ if(!img.dataset.fst||img.crossOrigin!=='anonymous') return false; delete img.dataset.fst; const [x0,y0,x1]=img.dataset.r.split(',').map(Number); if(y0<450) return false; let F=null; try{ F=rulesIn(img,k,x0,x1,330,y0+170); }catch(e){} if(!F||!F.R.length) return false;
