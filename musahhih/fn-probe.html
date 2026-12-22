@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar"><head><meta charset="utf-8"><title>notes probe</title></head><body style="background:#fff"><pre id="o" style="white-space:pre-wrap;font-size:11px;direction:ltr"></pre><div id="b"></div>
-<script src="px.js?v=1"></script>
+<script src="px.js?v=2"></script>
 <script>
 // A test page, not part of the program: the printed rows of a scanned book's pages, the rule over the notes, the small numbers that send to a note, and the notes' own first rows,
 // all from the page's picture. ?id=item&stem=name&from=1&to=20&r=1 (the picture's halving) [&see=1 draws them] ; a line of the answer: leaf w h rule | rows y0,y1,x0,x1 | marks y,x | notes y
@@ -30,5 +30,5 @@ async function page(l){ let im=null; for(let k=0;k<4&&!im;k++) try{ im=await loa
   const edge=W.filter(r=>rule&&r.p>rule).map(r=>r.x1).sort((a,b)=>a-b).pop()||0, up=M.filter(q=>!rule||q.y1<rule), dn=M.filter(q=>rule&&q.y0>rule&&q.x1>edge-w*.05); up.sort((a,b)=>a.y0-b.y0); dn.sort((a,b)=>a.y0-b.y0);
   if(P.get('see')){ g.lineWidth=2; const S=(col,q)=>{ g.strokeStyle=col; g.strokeRect(q.x0-2,q.y0-2,q.x1-q.x0+4,q.y1-q.y0+4); }; W.forEach(r=>{ g.strokeStyle='#9cf'; g.beginPath(); g.moveTo(r.x0,r.y0); g.lineTo(r.x1,r.y0); g.stroke(); }); up.forEach(q=>S('red',q)); dn.forEach(q=>S('green',q)); if(rule){ g.fillStyle='magenta'; g.fillRect(0,rule,w*.1,4); } c.style.width=(P.get('s')||500)+'px'; c.title=l; document.getElementById('b').append(c); }
   return l+' '+w*Q+' '+h*Q+' '+rule*Q+' '+Math.round(mh*Q)+'|'+W.map(r=>[r.y0*Q,r.y1*Q,r.x0*Q,r.x1*Q].join(',')).join(';')+'|'+up.map(q=>[q.y0*Q,q.y1*Q,q.x0*Q,Math.round(q.h*Q)].join(',')).join(';')+'|'+dn.map(q=>q.y0*Q).join(','); }
-(async()=>{ const A=+P.get('from'),N=+P.get('to'),O=[]; let n=A,done=0; await Promise.all([...Array(+(P.get('j')||6))].map(async()=>{ while(n<=N){ const l=n++; try{ O[l-A]=await page(l); }catch(e){ O[l-A]=l+' ERR '+e.message; } document.title=(++done)+'/'+(N-A+1); } })); log('FN '+st+'\n'+O.join('\n')+'\nDONE'); if(P.has('px')){ PX(o.textContent); } })();
+(async()=>{ const A=+P.get('from'),N=+P.get('to'),O=[]; let n=A,done=0; await Promise.all([...Array(+(P.get('j')||6))].map(async()=>{ while(n<=N){ const l=n++; try{ O[l-A]=await page(l); }catch(e){ O[l-A]=l+' ERR '+e.message; } document.title=(++done)+'/'+(N-A+1); } })); log('FN '+st+'\n'+O.join('\n')+'\nDONE'); if(P.has('px')){ o.style.display='none'; await PX4(o.textContent); } })();
 </script></body></html>
