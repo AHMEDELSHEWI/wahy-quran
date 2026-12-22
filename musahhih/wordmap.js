@@ -240,7 +240,8 @@ function alignTo(D,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Array(
   const CP=new Float64Array(H+1); for(let y=0;y<H;y++) CP[y+1]=CP[y]+P[y];
   const mean=(a,b)=>{ a=Math.max(0,Math.round(a)); b=Math.min(H-1,Math.round(b)); if(b<a) return 0; return (CP[b+1]-CP[a])/(b-a+1); };
   // the rows: the middle of each carried line is dark, the boundaries between lines are light
-  const rowSc=(Y0,U)=>{ let m=0,g=0; for(let i=0;i<sl.length;i++){ const a=Y0+sl[i][0]*U, b=Y0+sl[i][1]*U, h=b-a; m+=mean(a+h*0.3,b-h*0.3); if(i) g+=mean(a-h*0.06,a+h*0.06); } return m/sl.length-1.5*g/Math.max(1,sl.length-1); };
+  const rowSc=(Y0,U)=>{ let m=0,g=0; for(let i=0;i<sl.length;i++){ const a=Y0+sl[i][0]*U, b=Y0+sl[i][1]*U, h=b-a; m+=mean(a+h*0.3,b-h*0.3); if(i) g+=mean(a-h*0.06,a+h*0.06); } const n=sl.length, a0=Y0+sl[0][0]*U, bN=Y0+sl[n-1][1]*U, h0=(bN-a0)/n, out=(mean(a0-h0*0.45,a0-h0*0.08)+mean(bN+h0*0.08,bN+h0*0.45))/2;   /* just above the first line and under the last the page is empty: a grid one line off is refused */
+    return m/n-1.5*g/Math.max(1,n-1)-1.5*out; };
   // the frames differ between the volumes (each its own ornament), and the scans differ in their proportions: the height is found
   // from the pitch of the text's own lines, the width from the text block's edges and the empty columns between its words
   const lh0=lhu*U0, yc=own.frame[1]*H; let R=null;
