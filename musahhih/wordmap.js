@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=24;
+const VER=25;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -38,7 +38,7 @@ function core(D,spec){
   // the text inside: the columns and rows that carry ink
   const tc=new Float32Array(W); for(let y=T;y<B;y++) for(let x=L;x<R;x++){ const j=y*W+x; tc[x]+=ink[j]; }
   let tl=L, tr=R-1; const tmin=(B-T)*0.004; while(tl<tr&&tc[tl]<tmin) tl++; while(tr>tl&&tc[tr]<tmin) tr--;
-  const pr=new Float32Array(H); for(let y=T;y<B;y++){ let s=0; for(let x=tl;x<=tr;x++){ const j=y*W+x; s+=ink[j]+col[j]*0.7; } pr[y]=s/(tr-tl+1); }
+  const pr=new Float32Array(H); for(let y=T;y<B;y++){ let s=0; for(let x=tl;x<=tr;x++){ const j=y*W+x; s+=ink[j]+col[j]*0.15; } pr[y]=s/(tr-tl+1); }
   let tt=T, tb=B-1; while(tt<tb&&pr[tt]<0.004) tt++; while(tb>tt&&pr[tb]<0.004) tb--;
   // fifteen lines, evenly spaced: the spacing and start that put the most ink in the lines' middles and the least between them
   const NL=(spec.lines&&spec.lines.length)||15; let best=null; const span=tb-tt+1;   // fifteen lines, or the eight of the two opening pages
