@@ -464,7 +464,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="wordfit.js?v=1"></script>
 <script src="riwaya.js?v=20"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=50"></script><script src="hidemap.js?v=30"></script><script src="riwpage.js?v=16"></script>
-<script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
+<script src="mushafs.js?v=27"></script><script src="ulama.js?v=4"></script>
 <script src="mutashabih.js?v=4"></script><script src="surahkeys.js?v=3"></script><script src="adawat.js?v=14"></script><script src="tadabbur.js?v=12"></script><script src="asbab.js?v=8"></script><script src="tarifi.js?v=2"></script><script src="wqf.js?v=8"></script><script src="dawabit.js?v=7"></script><script src="gharib-fix.js?v=10"></script><script src="gharib.js?v=5"></script>
 <script src="wordrules.js?v=3"></script><script src="shafii.js?v=3"></script><script src="cutter.js?v=85"></script>
 <script src="tafscan.js?v=107"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=4"></script><script src="tafsir.js?v=10"></script>
@@ -1622,20 +1622,20 @@ async function gharibFill(el,a,word,panel){ if(!el) return; el.innerHTML=(panel?
 let LPRESS=0;
 const TAPBARS=()=>document.body.classList.contains('imm');
 function gharibBubble(a,word,cx,cy,more,alts){ let b=$('gbub'); if(!b){ b=document.createElement('div'); b.id='gbub'; b.className='gbub'; document.body.appendChild(b); }
-  b.innerHTML='<button class="gx" aria-label="إغلاق">×</button><div class="gw">'+esc(word)+'</div>'+(alts&&alts.list.length>1?'<div class="galt">'+alts.list.map((x,q)=>'<button type="button" data-q="'+q+'"'+(x.on?' class="on"':'')+'>'+esc(x.label)+'</button>').join('')+'</div>':'')+'<div id="gbody"></div>'+(more?'<button class="gall" type="button">كل ما في الآية: القراءات والتفسير والمتشابهات</button>':''); b.hidden=false; b.style.fontSize='';
-  b.querySelector('.gx').onclick=()=>{ b.hidden=true; }; if(alts) b.querySelectorAll('.galt button').forEach(x=>x.onclick=()=>alts.pick(alts.list[+x.dataset.q])); if(more) b.querySelector('.gall').onclick=()=>{ b.hidden=true; more(); };
+  b.innerHTML='<button class="gx" aria-label="إغلاق">×</button><div class="gw">'+esc(word)+'</div>'+(alts&&alts.list.length>1?'<div class="galt">'+alts.list.map((x,q)=>'<button type="button" data-q="'+q+'"'+(x.on?' class="on"':'')+'>'+esc(x.label)+'</button>').join('')+'</div>':'')+'<div id="gbody"></div>'+(more?'<button class="gall" type="button">افتح الآية كلها: القراءات والتفسير والمتشابهات</button>':''); b.hidden=false; b.style.fontSize='';
+  b.querySelector('.gx').onclick=()=>{ b.hidden=true; }; if(alts) b.querySelectorAll('.galt button').forEach(x=>x.onclick=()=>alts.pick(alts.list[+x.dataset.q])); if(more) b.querySelector('.gall').onclick=()=>{ b.hidden=true; more(); }; b.dataset.at=Date.now(); b.onclick=more?(e=>{ if(Date.now()-(+b.dataset.at||0)<300||(e.target.closest&&e.target.closest('button,a,summary,details,.gb,.gs,.galt'))) return; b.hidden=true; more(); }):null;
   /* his ask (Dec 22): the whole meaning at once, no scrolling: as wide as the screen allows, the text made smaller until it fits, and set above or below the finger, whichever side has room */
   const place=()=>{ const H=innerHeight; for(let f=23;f>=14;f--){ b.style.fontSize=f+'px'; if(b.scrollHeight<=H*0.86) break; } const r=b.getBoundingClientRect(); let y=cy-r.height-24; if(y<8) y=cy+24; if(y+r.height>H-8) y=Math.max(8,H-r.height-8); b.style.top=y+'px'; };
   place(); gharibFill($('gbody'),a,word,false).then(place); }
 document.addEventListener('pointerdown',e=>{ const b=$('gbub'); if(b&&!b.hidden&&!b.contains(e.target)&&!(e.target.closest&&e.target.closest('#tsZ'))) b.hidden=true; },true);
 (()=>{ const P=$('page'); let t=null, t2=null, x0=0, y0=0;
   const stop=()=>{ if(t){ clearTimeout(t); t=null; } if(t2){ clearTimeout(t2); t2=null; } };
-  P.addEventListener('pointerdown',e=>{ stop(); if(!e.target.closest('.pic')||(!window.Gharib&&!TAPBARS())) return; x0=e.clientX; y0=e.clientY; const ev={clientX:x0,clientY:y0};
+  let DN=0; P.addEventListener('pointerdown',e=>{ stop(); DN=Date.now(); if(!e.target.closest('.pic')||(!window.Gharib&&!TAPBARS())) return; x0=e.clientX; y0=e.clientY; const ev={clientX:x0,clientY:y0};
     t=setTimeout(()=>{ t=null; if(riwPick(ev,!TAPBARS())){ LPRESS=window.LPRESS_AT=Date.now(); return; } const o=hitItem(ev); if(!o||String(o.k).startsWith('B:')) return; const a=idx[o.k]; if(!a||a.s===0) return; if(o.w<0){ LPRESS=window.LPRESS_AT=Date.now(); sel=a; render(); upd(); openWord(o.k,-1); return; }   /* the ayah's number held: its whole panel at once */ LPRESS=window.LPRESS_AT=Date.now(); try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){}
       const full=()=>{ t2=null; const b=$('gbub'); if(b) b.hidden=true; LPRESS=window.LPRESS_AT=Date.now(); sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); };
-      if(!window.Gharib){ full(); return; } gharibBubble(a,mutWords(a)[o.w],x0,y0,full); t2=setTimeout(full,550); },250); });   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)
+      if(!window.Gharib){ full(); return; } gharibBubble(a,mutWords(a)[o.w],x0,y0,full); },250); });   /* his ask Dec 22 («عند الضغط على كلمة للمعنى مباشرة يفتح الدائرة»): a hold gives the meaning only, however long; a tap on the meaning box opens the panel */   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)
   P.addEventListener('pointermove',e=>{ if((t||t2)&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
-  P.addEventListener('pointerup',stop); P.addEventListener('pointercancel',stop);
+  P.addEventListener('pointerup',()=>{ stop(); if((window.LPRESS_AT||0)>=DN) LPRESS=window.LPRESS_AT=Date.now(); }); P.addEventListener('pointercancel',stop);   /* the lifting finger after a hold is never a tap */
   /* test hook: ?bub=s:a:word-number opens that word's meanings in the bubble */
   { const bq=new URLSearchParams(location.search).get('bub'); if(bq){ const [bs,ba,bw]=bq.split(':').map(Number); const go=()=>{ const a=D&&D.ayat&&D.ayat.find(x=>x.s===bs&&x.a===ba); if(!a){ setTimeout(go,500); return; } setTimeout(()=>gharibBubble(a,mutWords(a)[bw],innerWidth/2,innerHeight*.4,()=>{}),1500); }; go(); } }
   /* test hook: ?hold=fx,fy[,ms] holds the page picture at that place (fractions of the picture), as a finger would */
@@ -2033,7 +2033,7 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
       t=setTimeout(async()=>{ t=null; let R=null; try{ R=await bookWords(el,x0,y0); }catch(_){ } if(!R) return; if(R.none){ bookSay('صفحات هذا الملف صور بلا نص مكتوب فيه، فلا تُقرأ كلماتها بعد.',x0,y0); return; }
         const m=bookMatch(R); if(!m){ bookSay('لم أجد في نص القرآن ما تحت إصبعك هنا.',x0,y0); return; }
         const q=QW[m.g]; window.MushafWord&&window.MushafWord(q.k,q.w,x0,y0,true);
-        t2=setTimeout(()=>{ t2=null; const b=$('gbub'); if(b) b.hidden=true; window.MushafWord&&window.MushafWord(q.k,q.w,x0,y0,false); },550); },250); });
+        },250); });   // the meaning only; a tap on its box opens the panel
     V.addEventListener('pointermove',e=>{ if((t||t2)&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
     const up=()=>{ n=Math.max(0,n-1); stop(); }; V.addEventListener('pointerup',up); V.addEventListener('pointercancel',up);
     V.addEventListener('contextmenu',e=>{ if(doc&&e.target.closest&&e.target.closest('.pg')) e.preventDefault(); }); };

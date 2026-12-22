@@ -127,7 +127,7 @@
     const stop=()=>{ clearTimeout(t); t=null; clearTimeout(t2); t2=null; };
     V.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button!==0) return; if(!e.isPrimary){ stop(); held=1; return; } x0=e.clientX; y0=e.clientY; down=Date.now(); held=0; stop(); const ev={clientX:x0,clientY:y0};
       t=setTimeout(()=>{ t=null; if(pick(ev,true)){ held=1; return; } const o=wordAt(ev); if(o&&o.w>=0&&window.MushafWord){ held=1; window.MushafWord(o.k,o.w,x0,y0,true);
-        t2=setTimeout(()=>{ t2=null; const b=document.getElementById('gbub'); if(b) b.hidden=true; window.MushafWord(o.k,o.w,x0,y0,false); },550); } },250); });   // held on: the whole ayah's panel
+        } },250); });   // a hold gives the meaning only (his ask Dec 22); a tap on its box opens the whole ayah's panel
     V.addEventListener('pointermove',e=>{ if((t||t2)&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
     V.addEventListener('pointercancel',stop);
     V.addEventListener('pointerup',e=>{ stop(); if(held||Math.hypot(e.clientX-x0,e.clientY-y0)>8||Date.now()-down>600) return; if(pick(e,false)) return; const o=wordAt(e); if(o&&window.MushafWord) window.MushafWord(o.k,o.w,e.clientX,e.clientY,false); else W.classList.toggle('bars'); });   /* his ask (Dec 22): the page alone on the screen; a touch off any word shows the bars over it, a second hides them */
