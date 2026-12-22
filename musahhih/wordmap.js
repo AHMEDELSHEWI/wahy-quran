@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=11;
+const VER=12;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -95,9 +95,10 @@ function core(D,spec){
   const items=[], stat={lines:0,ringsOk:0,ringsWant:0,ringsFound:0,bad:[]}; let EVN=0;   /* bad: lines whose words were not laid with confidence (rings not as the text wants, or too few gaps): a press there asks which word */
   // all the rings of the page are one size: pieces much smaller or larger than most are letters
   const RG=spec.lines.map((ln,i)=>ln&&!ln.banner?rings(i):[]), ws=RG.flat().map(r=>r[1]-r[0]).sort((u,v)=>u-v), rmed=ws.length?ws[ws.length>>1]:0;
+  stat.rc0=RG.map((g,i)=>g.length?(i+1)+':'+g.map(r=>r[2].toFixed(2)+'/'+(r[1]-r[0])).join(' '):'').filter(Boolean).join(' | ')+' med'+rmed;
   if(rmed) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>Math.abs((r[1]-r[0])-rmed)<=rmed*0.16+1);
   // the rings of a page are printed in one colour: where most are coloured (Damra's gold), a black round letter is not a ring (Dec 22: «فما» and «سنا» on al-Nur p355 were taken for rings and the words after them were lost)
-  const rcf=RG.flat().map(r=>r[2]), RCOL=rcf.filter(v=>v>0.5).length>=3&&rcf.filter(v=>v>0.5).length>=rcf.length*0.6; if(RCOL) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>r[2]>0.3);
+  const rcf=RG.flat().map(r=>r[2]), RCOL=rcf.filter(v=>v>0.5).length>=3&&rcf.filter(v=>v>0.5).length>=rcf.length*0.6; stat.rcf=RG.map((g,i)=>g.length?(i+1)+':'+g.map(r=>r[2].toFixed(2)+'/'+(r[1]-r[0])).join(' '):'').filter(Boolean).join(' | ')+(RCOL?' C':''); if(RCOL) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>r[2]>0.3);
   const colIn=(x0,x1,a,b)=>{ let c=0,n=0; for(let y=Math.round(a+lh*0.15);y<b-lh*0.1;y++) for(let x=Math.max(0,Math.round(x0));x<=Math.min(W-1,x1);x++){ const j=y*W+x; if(ink[j]||col[j]){ n++; if(col[j]) c++; } } return n?c/n:0; };
   spec.lines.forEach((ln,i)=>{ const [a,b]=lines[i]; if(!ln) return;
     if(ln.banner){ items.push([ln.banner,0,tl,tr,a,b]); return; }
