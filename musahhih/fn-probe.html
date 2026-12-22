@@ -3,12 +3,12 @@
 <script>
 // A test page, not part of the program: the printed rows of a scanned book's pages, the rule over the notes, the small numbers that send to a note, and the notes' own first rows,
 // all from the page's picture. ?id=item&stem=name&from=1&to=20&r=1 (the picture's halving) [&see=1 draws them] ; a line of the answer: leaf w h rule | rows y0,y1,x0,x1 | marks y,x | notes y
-const P=new URLSearchParams(location.search), o=document.getElementById('o'), E=encodeURIComponent, log=x=>o.textContent+=x+'\n', id=P.get('id'), st=P.get('stem'), R=+(P.get('r')||1), Q=1<<R, XA=+(P.get('xa')||.06), XZ=+(P.get('xz')||.95), HD=+(P.get('hd')||.05);
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), E=encodeURIComponent, log=x=>o.textContent+=x+'\n', id=P.get('id'), st=P.get('stem'), R=+(P.get('r')||1), Q=1<<R, XA=+(P.get('xa')||.06), XZ=+(P.get('xz')||.95), TH=+(P.get('th')||420);
 const url=l=>'https://archive.org/download/'+id+'/'+[st+'_jp2.zip',st+'_jp2',st+'_'+String(l).padStart(4,'0')+'.jp2'].map(E).join('/')+'&ext=jpg&reduce='+R;
 const load=u=>new Promise((ok,no)=>{ const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>ok(i); i.onerror=()=>no(new Error('img')); i.src=u; });
 async function page(l){ let im=null; for(let k=0;k<4&&!im;k++) try{ im=await load(url(l)+(k?'&t='+k:'')); }catch(e){ await new Promise(r=>setTimeout(r,1200*(k+1))); } if(!im) return l+' FAIL';
   const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas'); c.width=w;c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0); const d=g.getImageData(0,0,w,h).data;
-  const X0=Math.round(w*XA), X1=Math.round(w*XZ), Y0=Math.round(h*.02), Y1=Math.round(h*.98), m=new Uint8Array(w*h), lab=new Int32Array(w*h); for(let y=Y0;y<Y1;y++) for(let x=X0;x<X1;x++){ const i=(y*w+x)*4; if(d[i]+d[i+1]+d[i+2]<420) m[y*w+x]=1; }
+  const X0=Math.round(w*XA), X1=Math.round(w*XZ), Y0=Math.round(h*.02), Y1=Math.round(h*.98), m=new Uint8Array(w*h), lab=new Int32Array(w*h); for(let y=Y0;y<Y1;y++) for(let x=X0;x<X1;x++){ const i=(y*w+x)*4; if(d[i]+d[i+1]+d[i+2]<TH) m[y*w+x]=1; }
   const C=[], sk=new Int32Array(w*h>>1); // the joined pieces of ink
   for(let y=Y0;y<Y1;y++) for(let x=X0;x<X1;x++){ const s=y*w+x; if(!m[s]||lab[s]) continue; const n=C.length+1; let sp=0, a=0,x0=x,x1=x,y0=y,y1=y; sk[sp++]=s; lab[s]=n; while(sp){ const p=sk[--sp], px=p%w, py=(p-px)/w; a++; if(px<x0)x0=px; if(px>x1)x1=px; if(py<y0)y0=py; if(py>y1)y1=py;
       for(let v=-1;v<2;v++) for(let u=-1;u<2;u++){ const q=p+v*w+u; if(m[q]&&!lab[q]&&sp<sk.length){ lab[q]=n; sk[sp++]=q; } } } C.push({n,a,x0,x1,y0,y1,w:x1-x0+1,h:y1-y0+1}); }
