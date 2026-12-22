@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مختبر الدقة</title>
+<style>body{font-family:system-ui,Tahoma,sans-serif;background:#fff;color:#1d2b24;margin:0;padding:14px;font-size:16px;line-height:1.7}pre{direction:ltr;text-align:left;font-size:12px;white-space:pre-wrap}</style></head>
+<body><h1 style="font-size:20px;color:#0f6b4f">مختبر الدقة</h1><div id="st">…</div><pre id="out"></pre>
+<script src="ort/ort.wasm.min.js?v=1311"></script>
+<script>
+/* measuring page for the listening engine: ?c=<commit> takes lab.js, ?e=<commit> takes engine.js from that commit of this repository */
+(async()=>{ const q=new URLSearchParams(location.search), H=/^[0-9a-f]{7,40}$/, at=(k,f)=>H.test(q.get(k)||'')?'https://cdn.jsdelivr.net/gh/AHMEDELSHEWI/wahy-quran@'+q.get(k)+'/musahhih/'+f:f+'?t='+Date.now();
+  for(const u of [at('e','engine.js'),at('c','lab.js')]) await new Promise((r,j)=>{ const s=document.createElement('script'); s.src=u; s.onload=r; s.onerror=()=>j(new Error(u)); document.body.appendChild(s); });
+  Lab.main(q).catch(e=>{ document.getElementById('st').textContent='خطأ: '+(e.stack||e); document.title='LABERR '+e; }); })();
+</script></body></html>
