@@ -135,7 +135,7 @@
         const r=first==='u'?(U()??N()):(N()??U()); return r===undefined?y:r; };
       // a passage that runs on to the next page takes this page's text to its end: down to the short rule printed over the notes
       if(img.dataset.more==='1'){ const h0=y1-20, T=rowsRaw(h0,H-30), r=ruleIn(T); if(r>0&&r>y1-20&&r-y1<H*0.6) R[3]=r-10*zz; }
-      const head=!note&&S.head&&y0<S.head+40; R[1]=head?go(y0,0,60,'d'):go(y0,note?14:36,note?30:0,'u'); if(R[3]===y1) R[3]=go(y1,0,note?40:36,'d');
+      const head=!note&&S.head&&y0<S.head+40; R[1]=head?go(y0,0,60,'d'):go(y0,note?14:36,note?30:0,'u'); if(R[3]===y1) R[3]=go(y1,0,note?40:64,'d');
       if(R[3]-R[1]>20){ img.dataset.r=R.join(','); img.parentNode.style.aspectRatio=(x1-x0)+'/'+(R[3]-R[1]); } else return [x0,y0,x1,y1]; }catch(e){ return [x0,y0,x1,y1]; }
     img.dataset.sn=1; return R; }
   // the whole block of a page's notes: from the printed rule under the text down to the next rule (the notes on the manuscripts' readings
