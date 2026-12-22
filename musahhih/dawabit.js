@@ -12,13 +12,14 @@
     return P;
   }
   const name = s => { const N = typeof opt.names === 'function' ? opt.names() : opt.names; return 'سورة ' + ((N && N[s - 1]) || AR(s)); };
-  function placeBtn(s, a, here) {
+  function placeBtn(s, a, here, key) {
     const pg = opt.pageOf ? opt.pageOf(s, a) : 0;
-    return '<button class="dwp' + (here ? ' on' : '') + '" data-dwgo="' + pg + '">' + esc(name(s)) + ' ' + AR(a) + '</button>';
+    return '<button class="dwp' + (here ? ' on' : '') + '" data-dwgo="' + pg + '">' + (key ? 'سورة ' + root.SurahKeys.nameHTML(s, key) : esc(name(s))) + ' ' + AR(a) + '</button>';
   }
   function card(t, hereKey) {
     const src = J.src, n0 = t.b[0][0], n1 = t.b[t.b.length - 1][0];
-    let h = '<div class="dwc"><div class="dwq">' + t.p.map(([s, a, ph]) => '<div>' + placeBtn(s, a, hereKey === s + ':' + a) + ' <span class="dwt">' + ((opt.line && opt.line(s, a, ph)) || esc(ph)) + '</span></div>').join('') + '</div>';
+    const K = opt.keys ? opt.keys(t.p) : [];   // the letter of each surah's name that its wording has (surahkeys.js)
+    let h = '<div class="dwc"><div class="dwq">' + t.p.map(([s, a, ph], i) => '<div>' + placeBtn(s, a, hereKey === s + ':' + a, K[i]) + ' <span class="dwt">' + ((opt.line && opt.line(s, a, ph, K[i])) || esc(ph)) + '</span></div>').join('') + (K.some(Boolean) ? root.SurahKeys.note(K) : '') + '</div>';
     if (t.d) h += '<div class="dwd"><b>الفرق:</b> ' + esc(t.d) + '</div>';
     // the printed page itself: the heading, its bayts and the editor's notes that write each place out; the typed bayts stand in when the page cannot be opened
     const vb = '<b>ضابط السخاوي:</b> ' + t.b.map(([n, x]) => esc(x)).join('<br>') + '<div class="small"><a href="' + src.u + t.pg + '">' + esc(src.t) + '، ' + (n0 === n1 ? 'البيت ' + AR(n0) : 'الأبيات ' + AR(n0) + '–' + AR(n1)) + ' · المكتبة الشاملة</a></div>';

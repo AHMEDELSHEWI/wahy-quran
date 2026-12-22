@@ -465,7 +465,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="riwaya.js?v=20"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=50"></script><script src="hidemap.js?v=30"></script><script src="riwpage.js?v=16"></script>
 <script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
-<script src="mutashabih.js?v=3"></script><script src="adawat.js?v=14"></script><script src="tadabbur.js?v=12"></script><script src="asbab.js?v=8"></script><script src="tarifi.js?v=2"></script><script src="wqf.js?v=8"></script><script src="dawabit.js?v=6"></script><script src="gharib-fix.js?v=10"></script><script src="gharib.js?v=5"></script>
+<script src="mutashabih.js?v=4"></script><script src="surahkeys.js?v=1"></script><script src="adawat.js?v=14"></script><script src="tadabbur.js?v=12"></script><script src="asbab.js?v=8"></script><script src="tarifi.js?v=2"></script><script src="wqf.js?v=8"></script><script src="dawabit.js?v=7"></script><script src="gharib-fix.js?v=10"></script><script src="gharib.js?v=5"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=85"></script>
 <script src="tafscan.js?v=107"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=4"></script><script src="tafsir.js?v=9"></script>
 <script src="ada.js?v=5"></script><script src="durus.js?v=21"></script><script src="himma.js?v=21"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=10"></script><script src="jam.js?v=40"></script><script src="waqf.js?v=5"></script>
@@ -849,8 +849,8 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
   // the three words after the shared ones (never before, so nothing still hidden is given away), both places are shown with three words
   // before and three after in red, to fix the difference in memory
   let pend=[];   // places whose three words run on into the next ayah: shown once those are said
-  function compare(a,r){ const o=ayat[r.other], ai=ayat.indexOf(a), X=mutPair(ai,r);
-    return '<b>تثبيت المتشابه</b>'+mutLine(X.here,ai)+'<div class="mpl">هنا: '+esc(placeName(a))+'</div>'+mutLine(X.there,r.other)+'<div class="mpl">وهناك: '+esc(placeName(o))+'</div>'; }
+  function compare(a,r){ const o=ayat[r.other], ai=ayat.indexOf(a), X=mutPair(ai,r), Y=mutKey(X);
+    return '<b>تثبيت المتشابه</b>'+mutLine(X.here,ai,null,Y.here)+'<div class="mpl">هنا: '+placeKey(a,Y.here)+'</div>'+mutLine(X.there,r.other,null,Y.there)+'<div class="mpl">وهناك: '+placeKey(o,Y.there)+'</div>'+(Y.here||Y.there?SurahKeys.note(Y):''); }
   function watch(a,upto){ if(!on()||!a||a.s===0) return; const wd=wordsDone(a,upto||0), ai=ayat.indexOf(a);
     if(pend.length){ pend=pend.filter(p=>ai>=p.ai&&ai<=p.L.i+1&&(warned.get(p.id)||0)<2); const p=pend.find(p=>ai>p.L.i||(ai===p.L.i&&wd>p.L.w));
       if(p){ pend=pend.filter(x=>x!==p); warned.set(p.id,2); shown={ai:p.ai,r:p.r,a:p.a,full:true}; box(compare(p.a,p.r)); return; } }
@@ -965,12 +965,15 @@ Riw.showRmz();
 // ---------- tap a word: its mistake, its look-alike ayat, a memorising tip ----------
 let mutReady=false;
 function mutWords(a){ const d=disp(a); return (Array.isArray(d)?d.join(''):d).split(' '); }
-const mutFmt=(own,tw)=>({word:x=>'<span class="mw '+x.c+(tw!=null&&tw>=0&&x.i===own&&x.w===tw?' tw':'')+'">'+esc(mutWords(ayat[x.i])[x.w])+'</span>',
+const mutFmt=(own,tw,key)=>({word:x=>{ const t=mutWords(ayat[x.i])[x.w]; return '<span class="mw '+x.c+(tw!=null&&tw>=0&&x.i===own&&x.w===tw?' tw':'')+'">'+(key&&key.i===x.i&&key.w===x.w?SurahKeys.wordHTML(t,key):esc(t))+'</span>'; },
   tie:s=>'<span style="white-space:nowrap">'+s+'</span>',mark:n=>'<span class="mn">﴿'+AR(n)+'﴾</span>',dots:'<span class="mdots">…</span>',edge:s=>'<span class="small mcx">('+s+')</span>'});
 // one look-alike place: the shared words green, three words before them and three after in red (his ask, Dec 22)
-function mutLine(sd,own,tw){ return '<div class="mq">'+Mutashabih.line(sd,own,mutFmt(own,tw))+'</div>'; }
+function mutLine(sd,own,tw,key){ return '<div class="mq">'+Mutashabih.line(sd,own,mutFmt(own,tw,key))+'</div>'; }
+// the letter that ties each wording to its surah's name (his ask, Dec 22: surahkeys.js); null where no letter tells the two places apart
+function mutKey(X){ return window.SurahKeys&&SurahKeys.pair(X.here,X.there)||{}; }
 function mutPair(ai,r){ return Mutashabih.around(ai,r.here[0],r.here[1],r.other,r.there[0],r.there[1],3); }
 function placeName(a){ return 'سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); }
+function placeKey(a,key){ return 'سورة '+(key?SurahKeys.nameHTML(a.s,key):esc(D.names[a.s-1]))+'، الآية '+AR(a.a); }
 let WD=null;
 function wnavNb(a,d){ let i=ayat.indexOf(a)+d; while(i>=0&&i<ayat.length&&!(ayat[i].s>0)) i+=d; return (i>=0&&i<ayat.length)?ayat[i]:null; }
 function wnavHTML(a,wi){ const n=mutWords(a).length, P=wnavNb(a,-1), N=wnavNb(a,1); let pw=null,nw=null;
@@ -998,11 +1001,11 @@ function openWord(k,wi){
   if(window.openTibyan) SEC.mut+='<div class="tibr"><span>صفحة هذه الآية في:</span><button class="go" type="button" data-tib="Quran22s">التبيان</button><button class="go" type="button" data-tib="Quran21s">التبيان المفصل</button></div>';
   if(window.Dawabit&&Dawabit.ready()){ const dw=Dawabit.ayahHTML(a.s,a.a); if(dw) SEC.mut+=dw; }
   const ERRH=h; h=''; if(R.length){ mutN=R.length;   // his ask (Dec 21): each pair as a card, earlier place on top, three then «المزيد»
-    h+='<div class="small mleg">الأخضر مشترك بين الموضعين، والأحمر ما قبله وما بعده.</div>';
-    const cards=[];
-    for(const r of R){ const b=ayat[r.other], X=mutPair(ai,r), here={a,html:mutLine(X.here,ai,wi),me:1}, there={a:b,html:mutLine(X.there,r.other)};
-      const P=r.other<ai?[there,here]:[here,there], hd=x=>'<div class="mph"><b>'+placeName(x.a)+'</b>'+(x.me?'<span class="mhere">هنا</span>':'<span class="small">صفحة '+AR(pageOf(x.a))+'</span><button class="go" data-go="'+pageOf(x.a)+'">اذهب إليها</button>')+'</div>';
-      cards.push('<div class="mcard">'+P.map(x=>hd(x)+x.html).join('')+'</div>'); }
+    const cards=[]; let keyed=0;
+    for(const r of R){ const b=ayat[r.other], X=mutPair(ai,r), Y=mutKey(X), here={a,k:Y.here,html:mutLine(X.here,ai,wi,Y.here),me:1}, there={a:b,k:Y.there,html:mutLine(X.there,r.other,null,Y.there)}, nt=Y.here||Y.there?SurahKeys.note(Y):''; if(nt) keyed=1;
+      const P=r.other<ai?[there,here]:[here,there], hd=x=>'<div class="mph"><b>'+placeKey(x.a,x.k)+'</b>'+(x.me?'<span class="mhere">هنا</span>':'<span class="small">صفحة '+AR(pageOf(x.a))+'</span><button class="go" data-go="'+pageOf(x.a)+'">اذهب إليها</button>')+'</div>';
+      cards.push('<div class="mcard">'+P.map(x=>hd(x)+x.html).join('')+nt+'</div>'); }
+    h+='<div class="small mleg">الأخضر مشترك بين الموضعين، والأحمر ما قبله وما بعده.'+(keyed?' '+SurahKeys.LEGEND:'')+'</div>';
     h+=cards.slice(0,3).join('')+(cards.length>3?'<details class="qmore2"><summary>المزيد من المواضع ('+AR(cards.length-3)+')</summary>'+cards.slice(3).join('')+'</details>':'');
     h+='<div class="small qsrc">هذه المواضع مستخرجة بمقارنة نص المصحف، ولم يراجعها شيخ.</div>';
   }
@@ -1939,7 +1942,9 @@ const BOOKS=[
  ['Burhan_tawjeeh','البرهان في توجيه متشابه القرآن، للكرماني'],
  ['sa71mir_gmail_20171017','تذكرة الحفاظ في متشابه الألفاظ'],
  ['aboanas_71_yahoo','جامع البيان في متشابه المثاني (أفانين حفاظ القرآن)'],
- ['Quran36','مصحف متشابه الآيات (ملوَّن، طبعة دار غار حراء)']]],
+ ['Quran36','مصحف متشابه الآيات (ملوَّن، طبعة دار غار حراء)'],
+ ['dabtbitaqiid','الضبط بالتقعيد للمتشابه اللفظي في القرآن المجيد، لفواز بن سعد الحنين'],
+ ['20231018_20231018_1336','الإيقاظ لتذكير الحفاظ بالآيات المتشابهة الألفاظ، لجمال عبد الرحمن إسماعيل']]],
  ['كتب غريب القرآن (معاني الكلمات)',[
  ['Alsiraj_Fi_Bayan_Ghurayb_alquran','السراج في بيان غريب القرآن، لمحمد بن عبد العزيز الخضيري'],
  ['bensaoud_gmail_1418','كلمات القرآن: تفسير وبيان، لحسنين محمد مخلوف (ملوَّن، طبعة دار ابن حزم)'],
@@ -2641,7 +2646,7 @@ function clearMarks(all){ lastErrs={}; doneUpto={}; if(all!==false) $('results')
 $('reset').onclick=()=>{ if(live) stopLive(); clearMarks(true); PRE={}; for(const k in BSTATE) delete BSTATE[k]; drawPre(); $('results').innerHTML=''; $('lst').textContent='تم مسح العلامات. اختر آية وابدأ من جديد.'; };
 $('mic').onclick=()=>live?stopLive():startLive();
 $('fab').onclick=()=>live?stopLive():startLive();
-if(window.Dawabit){ Dawabit.init({names:()=>D&&D.names,sura:()=>{ const A=ayahsOfPage(page).find(x=>x.s>0); return A?A.s:0; },line:(su,aa,ph)=>{ const x=idx[su+':'+aa]; if(!x) return ''; if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } const i=ayat.indexOf(x), sd=Mutashabih.phrase(i,ph,3); return sd?Mutashabih.line(sd,i,mutFmt(i)):''; },pageOf:(su,aa)=>{ const x=idx[su+':'+aa]; return x?pageOf(x):0; },go:p=>go(p)}); $('dwBtn').onclick=()=>Dawabit.open(); $('dwClose').onclick=()=>$('dwD').close(); }
+if(window.Dawabit){ Dawabit.init({names:()=>D&&D.names,sura:()=>{ const A=ayahsOfPage(page).find(x=>x.s>0); return A?A.s:0; },line:(su,aa,ph,key)=>{ const x=idx[su+':'+aa]; if(!x) return ''; if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } const i=ayat.indexOf(x), sd=Mutashabih.phrase(i,ph,3); return sd?Mutashabih.line(sd,i,mutFmt(i,null,key)):''; },keys:P=>{ if(!window.SurahKeys||!D) return []; if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } return SurahKeys.places(P.map(([su,aa,ph])=>{ const i=ayat.indexOf(idx[su+':'+aa]), sd=i<0?null:Mutashabih.phrase(i,ph,3); return sd&&{i,sd}; })); },pageOf:(su,aa)=>{ const x=idx[su+':'+aa]; return x?pageOf(x):0; },go:p=>go(p)}); $('dwBtn').onclick=()=>Dawabit.open(); $('dwClose').onclick=()=>$('dwD').close(); }
 $('moreBtn').onclick=()=>$('toolsD').showModal(); $('qirBtn').onclick=()=>{ qirList(); $('qirD').showModal(); $('qirL').scrollTop=0; };
 // every mushaf and book of the two lists as one tap each, on one screen to scroll (his recording Dec 21: two closed lists were two steps too many)
 function qirList(){ const L=$('qirL'); if(!L) return; let h='', loose=null; L.classList.remove('one');
@@ -2742,7 +2747,7 @@ $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden;
     const r=await fetch('data/hafs.json?v=2'); const total=+r.headers.get('content-length')||0; const rd=r.body.getReader(); const parts=[]; let got=0;
     for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; $('load').textContent='جارٍ تحميل نص المصحف… '+AR(Math.round(got/1048576*10)/10)+' ميجا'+(total&&total>got?' من '+AR(Math.round(total/1048576*10)/10):''); }
     const all=new Uint8Array(got); let o=0; for(const p of parts){ all.set(p,o); o+=p.length; }
-    D=JSON.parse(new TextDecoder().decode(all)); ayat=D.ayat; { const FX={'ابراهيم':'إبراهيم','الانسان':'الإنسان','الإنفطار':'الانفطار','الإنشقاق':'الانشقاق'}; D.names=D.names.map(n=>FX[n]||n); } D.rules['41']=['مد البدل','Badal Madd','count','MaddRule','BadalMaddRule']; D.rules['42']=['مد اللين المهموز','Leen Madd before Hamza','count','MaddRule','LeenHamzMaddRule']; try{ RiwX.apply(Riw.cur(),ayat); }catch(e){ console.warn(e); } for(const a of ayat) idx[a.s+':'+a.a]=a; ELog.badge(); try{ Himma.init({get ayat(){ return ayat; },get D(){ return D; },pageOf,go,Cmp,Riw,select:a=>{ sel=a; }}); }catch(e){ console.warn(e); } $('riwSlot').innerHTML=Riw.sel(); if(Riw.cur()!=='hafs'){ Mutashabih.build(ayat); mutReady=true; } Riw.msg();
+    D=JSON.parse(new TextDecoder().decode(all)); ayat=D.ayat; { const FX={'ابراهيم':'إبراهيم','الانسان':'الإنسان','الإنفطار':'الانفطار','الإنشقاق':'الانشقاق'}; D.names=D.names.map(n=>FX[n]||n); } if(window.SurahKeys){ SurahKeys.setNames(D.names); SurahKeys.load(); } D.rules['41']=['مد البدل','Badal Madd','count','MaddRule','BadalMaddRule']; D.rules['42']=['مد اللين المهموز','Leen Madd before Hamza','count','MaddRule','LeenHamzMaddRule']; try{ RiwX.apply(Riw.cur(),ayat); }catch(e){ console.warn(e); } for(const a of ayat) idx[a.s+':'+a.a]=a; ELog.badge(); try{ Himma.init({get ayat(){ return ayat; },get D(){ return D; },pageOf,go,Cmp,Riw,select:a=>{ sel=a; }}); }catch(e){ console.warn(e); } $('riwSlot').innerHTML=Riw.sel(); if(Riw.cur()!=='hafs'){ Mutashabih.build(ayat); mutReady=true; } Riw.msg();
     Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals); if(Engine.setPit) Engine.setPit((ay,e)=>!!(ay.s>0&&window.Durus&&Durus.pit&&Durus.pit(ay,wordPlain(ay,e.uth[0]),e.kind))); fetch('data/stops.json?v=1').then(r=>r.json()).then(Engine.setStops).catch(()=>{});
     try{ const er=await EXP; if(er.ok){ EXTRA=await er.json(); for(const x of EXTRA) idx[x.s+':'+x.a]=x; } }catch(e){}
     try{ const lr=await LAYP; if(lr.ok) LAY=await lr.json(); }catch(e){}

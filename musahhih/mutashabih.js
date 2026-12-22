@@ -39,6 +39,13 @@
     while (S(a1) === sa && S(b1) === sb && W[a1] === W[b1]) { a1++; b1++; }
     return { here: side(a0, a1, n), there: side(b0, b1, n) };
   }
+  // every place of the mushaf that has these words in a row (global word numbers g0..g1-1), as the number of its first word
+  function places(g0, g1) {
+    const n = g1 - g0, l = n >= 3 && idx3 ? idx3.get(W[g0] + ' ' + W[g0 + 1] + ' ' + W[g0 + 2]) : null, out = [];
+    for (const h of l || []) { let e = 3; while (e < n && W[h + e] === W[g0 + e]) e++; if (e >= n && A[P[h]].s === A[P[h + n - 1]].s) out.push(h); }
+    return out;
+  }
+  const raw = () => ({ W, P, first, A });
   function side(g0, g1, n) {
     const s = A[P[g0]].s, list = []; let l = g0, r = g1;
     while (g0 - l < n && l > 0 && A[P[l - 1]].s === s) l--;
@@ -65,5 +72,5 @@
     if (sd.end) out.push(o.edge('آخر السورة'));
     return out.join(' ');
   }
-  root.Mutashabih = { build, find, words, strip, around, phrase, line };
+  root.Mutashabih = { build, find, words, strip, around, phrase, line, places, raw };
 })(typeof window !== 'undefined' ? window : globalThis);
