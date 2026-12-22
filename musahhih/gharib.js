@@ -37,7 +37,7 @@ window.Gharib = (() => {
     return out;
   }
   const MK = new Map((FIX.marks || '').normalize('NFC').split(' ').filter(Boolean).map(p => p.split('>')));
-  const VW = new Map(); (FIX.vowel || '').normalize('NFC').split('|').filter(Boolean).forEach(z => { const [k, p] = z.split(' '); if (!VW.has(k)) VW.set(k, []); VW.get(k).push(p.split('>')); });
+  const VW = new Map(); (FIX.vowel || '').normalize('NFC').split('|').filter(Boolean).forEach(z => { const i = z.indexOf(' '), k = z.slice(0, i), p = z.slice(i + 1); if (!VW.has(k)) VW.set(k, []); VW.get(k).push(p.split('>')); });
   const AR = s => s.replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   function brackets(m) { // a bracket with no partner is dropped
     for (const [a, b] of ['()', '«»', '﴿﴾', '[]']) { const st = [], bad = new Set(); [...m].forEach((c, i) => { if (c === a) st.push(i); else if (c === b) { if (st.length) st.pop(); else bad.add(i); } }); st.forEach(i => bad.add(i)); if (bad.size) m = [...m].filter((c, i) => !bad.has(i)).join(''); }
