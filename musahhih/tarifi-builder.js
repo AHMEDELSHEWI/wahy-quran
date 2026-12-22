@@ -33,7 +33,7 @@ async function lines(v,leaf){ const key='https://tb.local/fr3/'+v+'/'+leaf, C=aw
 // frames = two long lines with the frame's two upright sides between them
 const frames=o=>{ const R=[]; const L=o.L.filter(l=>l[0]>o.H*0.075); for(let i=0;i<L.length;i++){ const a=L[i], b=L[i+1]; if(b&&b[0]-a[1]>o.H*0.02&&Math.abs(a[2]-b[2])<o.W*0.06&&Math.abs(a[3]-b[3])<o.W*0.04){ R.push([a[0],b[1],Math.min(a[3],b[3]),a[2]]); i++; } else R.push([a[0],-1,a[3],a[2]]); } return R; };
 // the short rule above the footnotes, on the right of the page
-const foot=o=>{ const f=o.S.filter(r=>r[2]>235&&r[2]<295&&r[3]>570&&r[3]<640&&r[0]>o.H*0.25); return f.length?f[f.length-1][0]:0; };
+const foot=o=>{ const f=o.S.filter(r=>r[2]>225&&r[2]<300&&r[3]>o.W*0.57&&r[3]<o.W*0.65&&r[0]>o.H*0.25); return f.length?f[f.length-1][0]:0; };
 async function pool(A,n,f){ let i=0; await Promise.all(Array.from({length:n},async()=>{ while(i<A.length){ const a=A[i++]; await f(a); } })); }
 (async()=>{ try{ M=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json());
   const m=q.get('m')||'raw';
@@ -49,6 +49,6 @@ async function pool(A,n,f){ let i=0; await Promise.all(Array.from({length:n},asy
     for(const t of T0[v]){ const [l,r]=t.split(':'); r.split('/')[0].split(',').forEach((f,i)=>{ const sg=f.includes('!'), [a,b]=f.split(/[-!]/).map(Number); F.push([+l,i,sg?(a<460?102:a-160):a,sg?(a<460?a:a+230):b,sg&&a>=460]); }); }
     const from=+(q.get('f')||0), cnt=+(q.get('cnt')||57), cw=+(q.get('cw')||560), only=q.get('only'), T=only?F.filter(t=>only.split(',').includes(t[0]+(t[1]?'.'+t[1]:''))):F.slice(from,from+cnt); J.remove(); o.style.cssText='position:absolute;left:0;bottom:0;font-size:9px'; const G=document.createElement('div'); G.style.cssText='display:flex;flex-direction:column;flex-wrap:wrap;height:975px;align-content:flex-start;gap:1px 8px'; document.body.style.margin='2px'; document.body.append(G);
     const CV=T.map(([l,i])=>{ const d=document.createElement('div'); d.style.cssText='display:flex;border-bottom:1px solid #bbb'; const c=document.createElement('canvas'); d.innerHTML='<b style="width:38px;font:12px sans-serif">'+l+(i?'.'+i:'')+'</b>'; d.append(c); G.append(d); return c; });
-    let n=0, bad=[]; await pool(T.map((t,i)=>[t,CV[i]]),8,async([[l,i,y0,y1,odd],c])=>{ try{ const im=await pic(+v,l,2), k=2, lh=+(q.get('lh')||58), y=(q.get('full')||odd)?y0-4:Math.max(y0,y1-lh), hh=y1+3-y, x=im.width*0.0756, w=im.width*0.3526; c.width=cw; c.height=Math.round(hh*cw/w); const g=c.getContext('2d'); g.imageSmoothingQuality='high'; g.drawImage(im,x*k,y*k,w*k,hh*k,0,0,cw,c.height); n++; }catch(e){ bad.push(l); } });
+    let n=0, bad=[]; await pool(T.map((t,i)=>[t,CV[i]]),8,async([[l,i,y0,y1,odd],c])=>{ try{ const im=await pic(+v,l,2), k=2, lh=+(q.get('lh')||58), y=(q.get('full')||odd)?y0-4:Math.max(y0,y1-lh), hh=y1+3-y, x=(+v===4&&l>=465?92:150), w=700; c.width=cw; c.height=Math.round(hh*cw/w); const g=c.getContext('2d'); g.imageSmoothingQuality='high'; g.drawImage(im,x*k,y*k,w*k,hh*k,0,0,cw,c.height); n++; }catch(e){ bad.push(l); } });
     document.title='DONE'; log('DONE '+n+'/'+F.length+' bad '+bad.join(',')); return; }
  }catch(e){ log('ERR '+e.stack); } })();
