@@ -737,6 +737,7 @@ function css(){ J().css(); if(document.getElementById('jamZC')) return; const e=
 #jamZ .qq{font-size:18px;font-weight:700;text-align:center;margin:6px 0 10px;line-height:1.6}
 #jamZ .op{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #jamZ .op.w{grid-template-columns:1fr}
+#jamZ .op.w button{padding-bottom:12px}
 #jamZ .op button{border:1.5px solid #cfe3d6;border-radius:14px;background:#fff;color:var(--ink);padding:6px 10px;font-size:16px;line-height:1.6;min-height:52px}
 #jamZ .op u{text-decoration:none;font-family:'Amiri Quran Local',serif;font-size:25px;line-height:1.75;padding-bottom:9px;display:block}
 #jamZ .op.w u{display:inline;padding-bottom:0;color:#b3261e;font-size:22px;padding-inline-end:8px}
