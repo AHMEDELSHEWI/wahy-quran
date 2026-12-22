@@ -57,7 +57,7 @@
       gapT:'لا نجد لتفسير الشيخ ابن عثيمين لهذه السورة جزءًا مطبوعًا مصوَّرًا في الأرشيف العام. اختر تفسيرًا آخر.',
       name:'تفسير القرآن الكريم للشيخ ابن عثيمين',ed:'محمد بن صالح العثيمين'},
     // (not shown until its index is made) 
-    '_iq':{item:'BEDIUETTEFSR02IbnQajjimElDewzijje',br:['ia803209','ia903209'],dir:'/27/items/BEDIUETTEFSR02IbnQajjimElDewzijje',
+    'tafsir-ibn-al-qayyim':{item:'BEDIUETTEFSR02IbnQajjimElDewzijje',br:['ia803209','ia903209'],dir:'/27/items/BEDIUETTEFSR02IbnQajjimElDewzijje',
       vols:[[452,1],[460,-1],[470,-1]],vstem:v=>"BEDĀI'U ET-TEFSĪR   0"+v+'   -   Ibn Qajjim el-Džewzijje',ik:'data/ibnqayyim-idx.json?v=1',al:1,pick:1,sparse:1,cut:1,vocab:'tafsir-ibn-al-qayyim',onecol:1,fgap:1,ctop:1,notes:1,wnotes:1,nofst:1,tend:1,span:66,head:235,
       name:'بدائع التفسير الجامع لما فسّره الإمام ابن قيّم الجوزية',ed:'جمع يسري السيد محمد، راجعه صالح أحمد الشامي، دار ابن الجوزي'},
     'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
@@ -69,7 +69,7 @@
   };
   // the books of the words' meanings (gharib.js gives their words; b = the book's number there): data/gharib-<b>.json, made by ik-builder.html?book=gh&gh=<b>&id=<item>&al=1, holds the
   // line where the ayah's words begin
-  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=2',al:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
+  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=3',al:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
   // al-Siraj by al-Khudayri (King Saud University, 2nd ed. 1435): a table of ayah, word and meaning; Kalimat al-Quran by Makhluf (Dar Ibn Hazm, 1418), in colour
   GH(491,{item:'20210319_20210319_1458',br:['ia601805','ia801805'],dir:'/26/items/20210319_20210319_1458',st:'السراج في بيان غريب القرآن',n:350,o:-1,last:351,tab:[110,2770,630,4560,-14,600,100],name:'السراج في بيان غريب القرآن',ed:'محمد بن عبد العزيز الخضيري، كرسي القرآن الكريم وعلومه بجامعة الملك سعود، الطبعة الثانية ١٤٣٥هـ'});
   GH(1424,{item:'bensaoud_gmail_1418',br:['ia801805','ia601805'],dir:'/9/items/bensaoud_gmail_1418',st:'كلمات القرآن.. تفسير وبيان - حسنين محمد مخلوف (1418) دار ابن حزم ، بالألوان',n:417,o:0,last:416,tab:[100,1850,505,2520,-8,230,60],name:'كلمات القرآن تفسير وبيان',ed:'حسنين محمد مخلوف، دار ابن حزم، ١٤١٨هـ'});
