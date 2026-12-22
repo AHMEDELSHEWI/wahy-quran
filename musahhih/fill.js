@@ -157,7 +157,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
     // drawing
     const cv=wl.querySelector('canvas.wcv'), r=DPR(); wl.style.width=Wd+'px'; wl.style.height=Hd+'px';
     if(cv.width!==Math.round(Wd*r)||cv.height!==Math.round(Hd*r)){ cv.width=Math.round(Wd*r); cv.height=Math.round(Hd*r); cv.style.width=Wd+'px'; cv.style.height=Hd+'px'; }
-    const x=cv.getContext('2d'); x.setTransform(1,0,0,1,0,0); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
+    const MKS=/[?&]fmk=1/.test(location.search)?[]:null; const x=cv.getContext('2d'); x.setTransform(1,0,0,1,0,0); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
     const DX=fx=>(ox+(fx-cx0)*kx)*r, put=(fa,fb,sa,sb,da,db)=>{ const sh=(sb-sa)*SH; if(sh<=0||db<=da||fb<=fa) return; const X0=DX(fa), X1=DX(fb); x.drawImage(src,fa*SW,sa*SH,(fb-fa)*SW,sh,X0,da*r,X1-X0,(db-da)*r); };
     // the columns: the text area (or the whole page where no text area was found), then each zone beside it, to the edges of the cut
     const cL=cx0, cR=cx0+cw, Z=(A.zones&&A.xi&&(each>0||(Uo&&Uo.Eu>0)))?A.zones:null, xi=Z?A.xi:[cL,cR];
@@ -175,7 +175,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
           put(za,zb,fy0,ya,Fy(fy0),Fy(ya)); put(za,zb,yb,fy1,Fy(yb),Fy(fy1));
           const D0=Fy(ya), D1=Fy(yb);
           if(z.t==='b'&&z.per>0){ const P=z.per, m=Math.floor((yb-ya)/P); if(m>=1){ const rest=(yb-ya)-m*P, T1=D1-rest*ky, nT=Math.max(1,Math.round((T1-D0)/(P*ky))), t=(T1-D0)/nT;
-              for(let k=0;k<nT;k++){ const s0=ya+(k%m)*P; put(za,zb,s0,s0+P,D0+k*t,D0+(k+1)*t); } put(za,zb,yb-rest,yb,T1,D1); continue; } }
+              for(let k=0;k<nT;k++){ const s0=ya+(k%m)*P; put(za,zb,s0,s0+P,D0+k*t,D0+(k+1)*t); if(MKS) MKS.push([za,zb,D0+k*t,'#f00']); } put(za,zb,yb-rest,yb,T1,D1); if(MKS){ MKS.push([za,zb,T1,'#00f']); MKS.push([za,zb,D1,'#0a0']); MKS.push([za,zb,D0,'#0a0']); } continue; } }
           if(z.t==='b'){ put(za,zb,ya,yb,D0,D1); continue; }
           // the marks and notes beside the text keep their shape, each centred where its own line now is; the paper between is drawn taller
           const it=(z.it||[]).map(q=>{ const c=(q[0]+q[1])/2, T=Fy(c); return [q[0],q[1],T-(c-q[0])*ky,T+(q[1]-c)*ky]; });
@@ -184,9 +184,10 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
           if(it.some((q,k)=>q[2]<(k?it[k-1][3]:D0)-0.5)){ for(const s of L) put(za,zb,s[0],s[1],s[2],s[3]); continue; }
           let ps=ya, pd=D0; for(const q of it){ put(za,zb,ps,q[0],pd,q[2]); put(za,zb,q[0],q[1],q[2],q[3]); ps=q[1]; pd=q[3]; } put(za,zb,ps,yb,pd,D1); } }
       else if(xi[0]>cL||xi[1]<cR){ for(const s of L){ put(cL,xi[0],s[0],s[1],s[2],s[3]); put(xi[1],cR,s[0],s[1],s[2],s[3]); } }
+      if(MKS) for(const q of MKS){ x.fillStyle=q[3]; x.fillRect(DX(q[0]),q[2]*r-1,DX(q[1])-DX(q[0]),2); }
     }catch(e){ off(mp,'draw '+e.message); return; }
     if(pg){ pg.style.marginTop='0px'; const t=wl.getBoundingClientRect().top; const d=top-t; if(Math.abs(d)>0.5) pg.style.marginTop=d+'px'; }
-    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('v14 ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH)+'c'+(z.c||0).toFixed(2):(z.it||[]).length)+'['+Math.round(z.x0*1000)+'-'+Math.round(z.x1*1000)+']').join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' lines '+nl.join('')+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
+    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('v15 ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH)+'c'+(z.c||0).toFixed(2):(z.it||[]).length)+'['+Math.round(z.x0*1000)+'-'+Math.round(z.x1*1000)+']').join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' lines '+nl.join('')+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
     marks(); }
   // the marks on the page (heard words, hidden text, the chosen ayah), copied to the same places
   function marks(){ if(!M||M.mp!==$('mp')) return; const ov=$('pov'), im=$('pimg'), mo=M.wl.querySelector('.ov'); if(!ov||!im||!mo) return;
