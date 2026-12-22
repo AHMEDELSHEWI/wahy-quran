@@ -1,18 +1,40 @@
 /* مُصحِّح التلاوة — keeps the program on the phone so it opens and corrects without internet. */
 const STATIC = 'static-v1';   // files whose address carries ?v=: a change always changes the address, so they are kept across versions
-const SHELL = 'shell-v414', PAGES = 'pages-v1', MEDIA = 'media-v1';
-const CORE = ['./', 'index.html', 'mawsua.html', 'data/saadi-pages.json?v=1', 'engine.js?v=32', 'riwaya.js?v=20', 'mqcut.js?v=3', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'adawat.js?v=10', 'tadabbur.js?v=5', 'data/wijdan.json?v=2', 'asbab.js?v=4', 'data/asbab-idx.json', 'tarifi.js?v=2', 'data/tarifi-idx.json?v=1', 'dawabit.js?v=2', 'data/dawabit.json?v=2','gharib.js?v=1', 'wordrules.js?v=3', 'tafsir.js?v=5', 'cutter.js?v=58', 'ada.js?v=5', 'durus.js?v=14','himma.js?v=18','scan1405.js?v=49', 'wordmap.js?v=15','riwpage.js?v=11','mushafs.js?v=19','ulama.js?v=4','data/mushafs.json?v=4','data/meta.json?v=1', 'data/talks.json?v=5', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=7', 'data/hafs.json?v=2', 'data/extra.json?v=1', 'data/layout1405.json?v=1', 'data/markers.json?v=1', 'data/banners.json?v=1', 'morph.js?v=4', 'fawaid.js?v=5','jam.js?v=10','data/jam.json?v=7', 'waqf.js?v=2','data/waqf.json?v=1', 'data/jamk.json?v=1', 'ui2.js?v=10', 'data/mutun/shatibiyya.json?v=2', 'data/mutun/durrah.json?v=2', 'data/mutun/tayyiba.json?v=2', 'data/mutun/jazariyya.json?v=2', 'data/mutun/tuhfa.json?v=2', 'infer-worker.js',
+const SHELL = 'shell-v415', PAGES = 'pages-v1', MEDIA = 'media-v1';
+const CORE = ['./', 'index.html', 'mawsua.html', 'data/saadi-pages.json?v=1', 'engine.js?v=32', 'riwaya.js?v=20', 'mqcut.js?v=3', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'adawat.js?v=10', 'tadabbur.js?v=5', 'data/wijdan.json?v=2', 'asbab.js?v=4', 'data/asbab-idx.json', 'tarifi.js?v=2', 'data/tarifi-idx.json?v=1', 'dawabit.js?v=2', 'data/dawabit.json?v=2','gharib.js?v=1', 'wordrules.js?v=3', 'tafsir.js?v=5', 'cutter.js?v=58', 'ada.js?v=5', 'durus.js?v=14','himma.js?v=18','scan1405.js?v=49', 'wordmap.js?v=15','riwpage.js?v=11','mushafs.js?v=19','ulama.js?v=4','data/mushafs.json?v=4','data/meta.json?v=1', 'data/talks.json?v=5', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=7', 'data/hafs.json?v=2', 'data/extra.json?v=1', 'data/layout1405.json?v=1', 'data/markers.json?v=1', 'data/banners.json?v=1', 'morph.js?v=4', 'fawaid.js?v=5','jam.js?v=10','data/jam.json?v=7', 'waqf.js?v=2','data/waqf.json?v=1', 'data/jamk.json?v=1', 'ui2.js?v=11', 'data/mutun/shatibiyya.json?v=2', 'data/mutun/durrah.json?v=2', 'data/mutun/tayyiba.json?v=2', 'data/mutun/jazariyya.json?v=2', 'data/mutun/tuhfa.json?v=2', 'infer-worker.js',
   'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
 // every file is fetched fresh from the site (never from the browser's own HTTP cache), so a new version never keeps an old file
 // a versioned file already on the phone is not downloaded again (the 15 MB engine and the 7 MB mushaf text came down on every update before)
 const isV = u => /[?&]v=/.test(u.search);
-self.addEventListener('install', e => { e.waitUntil(Promise.all([caches.open(SHELL), caches.open(STATIC)]).then(([sh, st]) => Promise.all(CORE.map(async u => {
-  const url = new URL(u, self.registration.scope); if (isV(url) && await st.match(url.href)) return;
-  try { const r = await fetch(new Request(url.href, { cache: 'reload' })); if (r.status === 200) await (isV(url) ? putV(st, url.href, r) : sh.put(url.href, r)); } catch (e) {}
-}))).then(() => self.skipWaiting())); });
-// one copy per file: an older version of the same file is removed when a newer one is kept
-async function putV(c, href, r) { const p = new URL(href).pathname; for (const k of await c.keys()) { const ku = new URL(k.url); if (ku.pathname === p && ku.href !== href) await c.delete(k); } return c.put(href, r); }
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+// A new version arrives whole or not at all (his report Dec 22: the sheet showed new styles with an old script on a slow line).
+// The page and every versioned file it names are saved together in this version's caches before it takes over; if any of them
+// cannot be fetched, this version is not installed and the old one keeps working whole, and the browser tries again later.
+// The versions are read from index.html itself, so the page and its files always match even if the list below lags behind.
+const refsOf = html => [...html.matchAll(/(?:src|href)="([^"\/:#][^"]*\?v=\d+)"/g)].map(m => m[1]);
+self.addEventListener('install', e => { e.waitUntil((async () => {
+  const sh = await caches.open(SHELL), st = await caches.open(STATIC), base = self.registration.scope;
+  const get = async href => { const r = await fetch(new Request(href, { cache: 'reload' })); if (r.status !== 200) throw new Error(r.status + ' ' + href); return r; };
+  const page = await get(new URL('index.html', base).href), html = await page.clone().text();
+  const fromPage = refsOf(html), paths = new Set(fromPage.map(u => u.split('?')[0]));
+  const list = [...new Set(CORE.filter(u => !paths.has(u.split('?')[0]) && u !== 'index.html' && u !== './').concat(fromPage))];
+  const got = [];
+  await Promise.all(list.map(async u => { const url = new URL(u, base).href;
+    if (isV(new URL(url)) && await st.match(url)) return;
+    got.push([url, await get(url)]); }));
+  for (const [url, r] of got) await (isV(new URL(url)) ? st : sh).put(url, r);
+  await sh.put(new URL('index.html', base).href, page.clone()); await sh.put(new URL('./', base).href, page);
+  await self.skipWaiting();
+})()); });
+// old copies of a versioned file are removed only once the new version has taken over (the old version may still need them until then)
+self.addEventListener('activate', e => { e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith('shell-') && k !== SHELL) await caches.delete(k);
+  const sh = await caches.open(SHELL), st = await caches.open(STATIC), keep = new Map();
+  const pg = await sh.match(new URL('index.html', self.registration.scope).href);
+  const want = CORE.concat(pg ? refsOf(await pg.text()) : []);
+  for (const u of want) { const url = new URL(u, self.registration.scope); if (isV(url)) keep.set(url.pathname, url.href); }
+  for (const k of await st.keys()) { const ku = new URL(k.url), w = keep.get(ku.pathname); if (w && w !== ku.href) await st.delete(k); }
+  await self.clients.claim();
+})()); });
 const isPage = u => /\/(musahhih\/pages|assets\/mushaf_pages)\/\d+\.(png|jpg)$/.test(u.pathname);
 async function cacheFirst(req, name) {
   const c = await caches.open(name), hit = await c.match(req); if (hit) return hit;
@@ -22,15 +44,15 @@ async function cacheFirst(req, name) {
 // cache filled with the new files; an old file is never shown with a new version. A file missing offline falls back to any saved copy.
 async function shellFirst(req) {
   const v = isV(new URL(req.url)), c = await caches.open(v ? STATIC : SHELL), hit = await c.match(req.url); if (hit) return hit;
-  try { const r = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }); if (r.status === 200) { const k = r.clone(); v ? putV(c, req.url, k) : c.put(req.url, k); } return r; }
+  try { const r = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }); if (r.status === 200) c.put(req.url, r.clone()); return r; }
   catch (e) { const old = await caches.match(req, { ignoreSearch: true }); if (old) return old; throw e; }
 }
-// the page itself: the newest copy when the network answers within 3 seconds, otherwise the saved copy (a weak signal never holds the opening)
+// the page itself: always this version's own saved copy, so it matches the scripts saved with it (a new version is fetched in the
+// background by the browser and takes over whole); the network only on the very first visit, before anything is saved
 async function pageFirst(req) {
-  const c = await caches.open(SHELL), net = networkFirst(req, SHELL);
-  const saved = await c.match(req) || await c.match(req, { ignoreSearch: true });
-  if (!saved) return net;
-  return Promise.race([net.catch(() => saved), new Promise(r => setTimeout(() => r(saved), 3000))]);
+  const c = await caches.open(SHELL), base = self.registration.scope;
+  const saved = await c.match(new URL('index.html', base).href) || await c.match(new URL('./', base).href);
+  return saved || networkFirst(req, SHELL);
 }
 async function networkFirst(req, name) {
   const c = await caches.open(name);

@@ -17,9 +17,13 @@
   // table with its awjuh, and the index / qiraat / auto-scroll, all on one phone screen (his rule: every list whole, no scrolling)
   d.innerHTML='<div class="mtop"><div id="musV"></div><button id="musClose">إغلاق</button></div>'
     +'<div id="musS" hidden class="mrs"><span>مصحف الرواية من</span><button data-rs="damra">الشيخ ضمرة</button><button data-rs="taysir">التيسير</button></div>'
-    +'<div id="musR"></div><div class="mtiles" id="musT"></div>';
+    +'<div id="musR"></div><div id="musF" class="mrs" hidden><button id="musFile">احفظ هذا المصحف على جهازك (ملف PDF)</button></div><div id="musP"></div><div class="mtiles" id="musT"></div>';
   B.append(d);
   $('musV').append($('views')); $('musR').append($('riwTop')); if($('riwList')) $('musR').append($('riwList'));
+  // only the mushaf under the bar (his words Dec 22 «عاوز بس المصحف تقريبا هو اللي يظهر في الشاشة»): the page slider moves into this sheet,
+  // and the riwaya mushaf's PDF picker becomes one line here (its button stays where it was, hidden, and is pressed from here)
+  if($('pslide')) $('musP').append($('pslide'));
+  $('musFile').onclick=()=>{ const b=$('riwPick'); if(b) b.click(); };
   const T=$('musT'); for(const id of ['where','qirBtn','asTop']){ const b=$(id); if(b) T.append(b); }
   const as=$('asTop'); if(as&&!as.querySelector('span')){ const s=document.createElement('span'); s.textContent='التمرير التلقائي'; as.append(s); }
   // the line of the current khatma goes under the page (himma.js puts it after .pirow, so .pirow goes there too)
@@ -31,10 +35,12 @@
   function label(){ const v=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset||{};
     const f=$('riwTop')&&$('riwTop').firstElementChild, rt=((f||$('riwTop')||{}).textContent||'').replace(/\s+/g,' ');
     const r=rt.replace(/^.*?الرواية:\s*/,'').split(/\s+عن\s|\s*من طريق/)[0].trim();
-    const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(hasTay()&&RS()==='taysir'?'التيسير':'ضمرة'):'١٤٠٥';
+    const tayOn=/^مصاحف التيسير/.test(((document.querySelector('.riwtop')||{}).textContent||'').trim());   // Taysir really on the screen, not only chosen
+    const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(tayOn?'التيسير':'ضمرة'):'١٤٠٥';
     mb.innerHTML=BOOK+'<span></span>'; mb.lastChild.textContent=(r?r+'، ':'')+vs; }
   function sheet(){ const s=$('musS'), on=hasTay()&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'; s.hidden=!on;
-    s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rs===RS()))); }
+    s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rs===RS())));
+    $('musF').hidden=!($('riwPick')&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'); }
   mb.onclick=()=>{ sheet(); try{ window.RiwList&&RiwList(); }catch(e){} d.showModal(); };
   $('musClose').onclick=()=>d.close();
   d.addEventListener('click',e=>{ if(e.target===d){ d.close(); return; } const b=e.target.closest('button'); if(!b||b.id==='musClose'||b.dataset.wk) return;   // a wajh chip keeps the sheet open
@@ -43,7 +49,7 @@
   new MutationObserver(label).observe($('views'),{subtree:true,attributes:true,attributeFilter:['aria-pressed','hidden']});
   new MutationObserver(label).observe($('riwTop'),{subtree:true,childList:true,characterData:true});
   document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-rs]')) setTimeout(label,0); });
-  label();
+  label(); if($('page')) new MutationObserver(label).observe($('page'),{childList:true});
 
 // «المزيد» in groups (his rule Dec 18: no boring repetition): what you practise, what you hear, what you study, the program itself.
 // Buttons are moved, never removed; search is in the top bar now, so its second copy here is hidden. Run each time the sheet opens,

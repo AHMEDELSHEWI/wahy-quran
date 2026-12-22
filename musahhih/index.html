@@ -320,6 +320,7 @@ body.ui2 #musD #musR>.riwTop{display:none}body.ui2 #musD .riwList{padding:4px 10
 body.ui2 #musD .riwList .rgc .rw{min-height:32px}body.ui2 #musD .riwList .rgl{min-height:32px}body.ui2 #musD .wjd{margin-top:5px}body.ui2 #musD .wjd>summary{padding:5px 12px}body.ui2 #musD:has(details.wjd[open]) .rgrid,body.ui2 #musD:has(details.wjd[open]) .rrec{display:none}
 body.ui2 #musD .mtiles{padding:6px 10px 10px;gap:6px}body.ui2 #musD .mtiles>button{flex-direction:row!important;min-height:36px!important;padding:2px 6px!important;border-radius:10px!important;gap:5px;font-size:13.5px}body.ui2 #musD .mtiles>button span{font-size:13.5px}body.ui2 #musD .mtiles>button svg{width:17px;height:17px;flex:none}
 body.ui2 #musD .wjb{font-size:14.5px;line-height:1.65;padding:6px 10px}body.ui2 #musD .wjr{margin-top:4px}body.ui2 #musD .wjc{gap:4px;margin:2px 0}body.ui2 #musD .wj{padding:3px 10px;font-size:14px}
+body.ui2{overflow-x:hidden}body.ui2 .riwtop,body.ui2 #prepL,body.ui2 #hmCurBar{display:none!important}body.ui2 .riwn:not(:has([data-ts])){display:none!important}body.ui2 #musD #musF{display:flex;padding:2px 10px}body.ui2 #musD #musF[hidden]{display:none}body.ui2 #musD #musF button{flex:1;min-height:32px;font-size:14px;border-radius:999px}body.ui2 #musD #musP{padding:2px 14px 0}body.ui2 #musD #musP .pslide{margin:0}body.ui2 #musD .mtiles>button{white-space:nowrap;overflow:hidden;min-width:0}body.ui2 #musD .mtiles>button span{overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -492,12 +493,13 @@ function evidence(e){
 // a new version is fetched whenever the program is opened or brought back to the screen, and takes over at once: the page reloads
 // itself into it (never in the middle of listening; then when the program is next brought back to the screen, so a result just shown is not lost)
 if('serviceWorker' in navigator){ const had=!!navigator.serviceWorker.controller; let REG=null, NEWV=false;
-  const reload=()=>{ let busy=!!window.OWNBUSY; try{ busy=busy||!!live; }catch(e){} if(busy){ NEWV=true; return; } NEWV=false; location.reload(); };
+  // a new version waits for the next return to the program unless it came in the first seconds after opening, so reading is never cut by a reload
+  const reload=force=>{ let busy=!!window.OWNBUSY; try{ busy=busy||!!live; }catch(e){} if(busy||(!force&&performance.now()>10000&&document.visibilityState==='visible')){ NEWV=true; return; } NEWV=false; location.reload(); };
   // registered once the first page is on the screen: on a first visit it saves the whole program (with the 15 MB engine), and that waits for the page
   const regGo=()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ REG=r; try{ r.update(); }catch(e){} }).catch(()=>{});
   if(had) regGo(); else addEventListener('load',()=>Promise.race([typeof FIRSTPAGE!=='undefined'?FIRSTPAGE:null,new Promise(r=>setTimeout(r,8000))].filter(Boolean)).then(()=>setTimeout(regGo,1500)));
   navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had) reload(); });
-  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible') return; if(NEWV) reload(); else if(REG) try{ REG.update(); }catch(e){} }); }
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible') return; if(NEWV) reload(true); else if(REG) try{ REG.update(); }catch(e){} }); }
 // ---------- the user's own copy of the 1405 print (his PDF, Dec 18 2026): its pages are drawn once on this device, checked
 // against the layout of the print, and kept in the device's storage; nothing of it leaves the device. The Internet Archive copy
 // stays as the fallback (a page not made yet, or switched off). ----------
@@ -2609,6 +2611,6 @@ async function autoModel0(){
 }
 }
 </script>
-<script src="ui2.js?v=10"></script>
+<script src="ui2.js?v=11"></script>
 </body>
 </html>
