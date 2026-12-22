@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>jb builder</title>
+<style>body{font:13px monospace;margin:8px}#o,#j{white-space:pre-wrap;word-break:break-all}img{width:460px;border:1px solid #ccc;margin:3px}</style><div id="o"></div><div id="p"></div><div id="j"></div>
+<script src="cutter.js?v=58"></script>
+<script>
+// A test tool, not part of the program. For a book that joins or explains the readings in the order of the mushaf, it finds the scanned page
+// where each ayah begins: the archive's own OCR text of every page is matched with the ayat's first words, all in order (no page goes back).
+// ?book=farida|minah|budur  ;  ?show=vol.leaf,vol.leaf  shows pages instead
+const Q=new URLSearchParams(location.search), o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
+const BK={farida:{item:'FP66545',vols:[['fridad2',0],['fridad3',0],['fridad4',0]],v0:2},
+ minah:{item:'fp38375_202503',vols:['01-02_38375','03_142941','04_142942','05_142943','06_142944','07_142945','08_142946','09_142947','10_142948','11_142949'].map(x=>[x]),v0:1},
+ budur:{item:'emhaemha',vols:[['bzqam']],v0:1}};
+const N=Cutter.norm, tri=w=>{ w='#'+w+'#'; const r=[]; for(let i=0;i+3<=w.length;i++) r.push(w.slice(i,i+3)); return r; };
+const gz=async r=>{ const b=await r.arrayBuffer(), u=new Uint8Array(b); if(u[0]!==0x1f) return new TextDecoder().decode(b); return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); };
+(async()=>{ try{ const B=BK[Q.get('book')||'farida'], m=await fetch('https://archive.org/metadata/'+B.item).then(r=>r.json()), base='https://'+m.server+m.dir+'/';
+  log(m.server+' '+m.dir+' '+(m.metadata&&m.metadata.title));
+  if(Q.get('show')){ for(const t of Q.get('show').split(',')){ const [v,l]=t.split('.').map(Number), st=B.vols[v-B.v0][0], im=new Image(); im.src='https://'+m.server+'/BookReader/BookReaderImages.php?zip='+encodeURIComponent(m.dir+'/'+st+'_jp2.zip').replace(/%2F/g,'/')+'&file='+encodeURIComponent(st+'_jp2/'+st+'_'+String(l).padStart(4,'0')+'.jp2').replace(/%2F/g,'/')+'&id='+B.item+'&scale='+(Q.get('sc')||2)+'&rotate=0'; im.onload=()=>log(t+' '+im.naturalWidth+'x'+im.naturalHeight); document.getElementById('p').append(im); } return; }
+  const P=[]; for(let v=0;v<B.vols.length;v++){ const st=encodeURIComponent(B.vols[v][0]); const [ix,tx]=await Promise.all([fetch(base+st+'_hocr_pageindex.json.gz').then(gz).then(JSON.parse),fetch(base+st+'_hocr_searchtext.txt.gz').then(gz)]);
+    if(v===0) log('index sample '+JSON.stringify(ix.slice(0,4))+' text '+tx.length+' pages '+ix.length); const A=[...tx]; 
+    ix.forEach((e,l)=>P.push({v:v+B.v0,l,t:tx.slice(e[0],e[1])})); }
+  log('pages '+P.length); if(Q.get('txt')){ const [v,l]=Q.get('txt').split('.').map(Number); log(P.filter(p=>p.v===v&&p.l>=l&&p.l<l+3).map(p=>p.l+': '+p.t.slice(0,1500)).join('\n----\n')); }
+  const H=await fetch('data/hafs.json?v=2').then(r=>r.json()), AY=H.ayat;
+  // the triples of each page
+  P.forEach(p=>{ p.s=new Set(); for(const w of N(p.t).split(' ')) if(w.length<16) for(const x of tri(w)) p.s.add(x); });
+  const DF=new Map(); P.forEach(p=>p.s.forEach(x=>DF.set(x,(DF.get(x)||0)+1))); const IDF=x=>Math.log((P.length+1)/((DF.get(x)||0)+1));
+  const nA=AY.length, nP=P.length, HEAD=+(Q.get('w')||7), S=[], F=[]; let prev=new Float64Array(nP);
+  const sc=new Array(nA); const pen=+(Q.get('pen')||0.35);
+  for(let a=0;a<nA;a++){ const W=N(AY[a].u).split(' ').slice(0,HEAD); const T=new Set(); for(const w of W) for(const x of tri(w)) T.add(x); let tot=0; const L=[...T].map(x=>[x,IDF(x)]); L.forEach(q=>tot+=q[1]);
+    const m=new Float32Array(nP); for(const [x,w] of L) for(let p=0;p<nP;p++) if(P[p].s.has(x)) m[p]+=w; const cur=new Float64Array(nP), fr=new Int16Array(nP); let bm=-1e9,bp=0; const lt=Math.min(1,W.join('').length/18);
+    for(let p=0;p<nP;p++){ const st=a?prev[p]:(p?-1e9*0:0); if(st>bm+1e-9){ bm=st; bp=p; } const r=m[p]/(tot||1); cur[p]=bm+(r>pen?(r-pen)*lt:0)-p*1e-7; fr[p]=bp; } sc[a]=m.map(x=>x/(tot||1)); F.push(fr); prev=cur; if(a%1500===0){ log('ayah '+a); await new Promise(r=>setTimeout(r)); } }
+  let p=0,b=-1e9; for(let i=0;i<nP;i++) if(prev[i]>b){ b=prev[i]; p=i; } const at=new Array(nA); for(let a=nA-1;a>=0;a--){ at[a]=p; p=F[a][p]; }
+  const good=at.map((p,a)=>sc[a][p]); let g6=0; good.forEach(x=>{ if(x>=0.6) g6++; }); log('matched >=0.6: '+g6+' of '+nA);
+  const low=[]; good.forEach((x,a)=>{ if(x<0.45) low.push(AY[a].s+':'+AY[a].a+'('+Math.round(x*100)+')'); }); log('weak '+low.length+': '+low.slice(0,200).join(' '));
+  let out='', lv=-1; for(let a=0;a<nA;a++){ const q=P[at[a]]; if(a===0||AY[a].s!==AY[a-1].s) out+=(a?';':'')+q.v+'.'+q.l; else { const r=P[at[a-1]]; out+=','+(q.v!==r.v?q.v+'.'+q.l:q.l-r.l||''); } }
+  document.getElementById('j').textContent='IDX '+out; log('DONE '+out.length); }catch(e){ log('ERR '+(e.stack||e)); } })();
+</script>
