@@ -80,7 +80,7 @@ async function many(){ const X=Cutter._, V=[], CS=await caches.open('ikb-lines-v
   log('surahs in the text '+[...new Set(GS.map(g=>g.s))].join(' ')); align(L,GS,V,X,'INFO '+JSON.stringify(info)+'\n'); }
 // the words of the two texts are matched by groups of three that occur once in each, then by two and by one between the places found
 function align(L,GS,V,X,pre,Q){
-  if(!Q){ fetch('data/hafs.json?v=2').then(r=>r.json()).then(d=>{ const M={}; for(const x of d.ayat) M[x.s+':'+x.a]=x.u; try{ align(L,GS,V,X,pre,M); }catch(e){ log('ERR '+e.stack); } }); return; }
+  if(!Q){ fetch('data/hafs.json?v=2').then(r=>r.json()).then(d=>{ const M={}; for(const x of d.ayat) M[x.s+':'+x.a]=x.u; M.names=d.names.map(x=>Cutter.norm(x).split(' ').filter(Boolean)); try{ align(L,GS,V,X,pre,M); }catch(e){ log('ERR '+e.stack); } }); return; }
   const ID=new Map(), T=[], O=[], OL=[]; const wd=t=>Cutter.norm(t.replace(/\[\[[\s\S]*?\]\]/g,' ').replace(/<[^>]*>/g,' ')).split(' ').filter(w=>w.length>1&&!/^[0-9٠-٩]+$/.test(w));
   for(const g of GS){ g.w0=T.length; const W=wd(g.t); g.hw=W.slice(0,14); for(const w of W){ let i=ID.get(w); if(!i) ID.set(w,i=ID.size+1); T.push(i); } g.w1=T.length; }
   L.forEach((l,i)=>{ for(const w of l.w){ if(w.length<2||/^[0-9٠-٩]+$/.test(w)) continue; O.push(ID.get(w)||0); OL.push(i); } });
@@ -94,7 +94,7 @@ function align(L,GS,V,X,pre,Q){
   const calm=(A,w)=>A.filter((p,i)=>{ let ok=0, n=0; for(let j=Math.max(0,i-4);j<=Math.min(A.length-1,i+4);j++){ if(j===i) continue; n++; const q=A[j], dt=Math.abs(p[0]-q[0]), d=Math.abs((p[1]-q[1])-(p[0]-q[0])); if(d<=w+0.35*dt) ok++; } return n<3||ok*2>=n; });
   A=calm(A,25); log('sure '+A.length);
   for(const n of [3,2,1]){ const B=[]; let q=[-1,-1]; for(const p of [...A,[T.length,O.length]]){ const dt=p[0]-q[0], dw=p[1]-q[1]; if(dt>n&&dw>n&&dt<(n===3?1e5:n===2?6000:200)&&dw<(n===3?1e5:n===2?8000:300)) for(const x of run(q[0]+1,p[0],q[1]+1,p[1],n)) B.push(x); if(p[0]<T.length) B.push(p); q=p; } A=calm(B,n===1?6:15); log('by '+n+': '+A.length); }
-  const out=[], miss=[]; const loose=[]; let far=0, k=0, last=-1; const TT=A.map(p=>p[0]);
+  const out=[], miss=[]; const loose=[]; const tit=[], lb=(T,v)=>{ let a=0,z=T.length; while(a<z){ const m=(a+z)>>1; if(T[m]<v) a=m+1; else z=m; } return a; }; let far=0, k=0, last=-1; const TT=A.map(p=>p[0]);
   for(const g of GS){ if(g.w1-g.w0<2){ miss.push(g.s+':'+g.f+'(short)'); continue; } while(k<A.length&&TT[k]<g.w0) k++; const nx=A[k], pr=A[k-1]; if(!nx){ miss.push(g.s+':'+g.f); continue; }
     // (the printed book may leave out words that the open text gives, even all it says of an ayah: then the ayah has no place)
     if(nx[0]>=g.w1){ miss.push(g.s+':'+g.f+'(none)'); continue; }
@@ -108,9 +108,14 @@ function align(L,GS,V,X,pre,Q){
       for(let i=lo;i<=hi;i++){ const sc=Math.max(fit(i,H),fit(i,HQ)-0.05)-(hi-i)*0.002+(/^(و)?قوله$/.test(L[i].w[0]||'')&&/^(تعالي|عز|سبحانه)$/.test(L[i].w[1]||'')?0.15:0); if(sc>bs){ bs=sc; bi=i; } } if(bs<0.4){ loose.push(g.s+':'+g.f+'('+(hi-(pr?OL[pr[1]]:0))+')');
         // (no line there reads like its first words, as when the page prints the ayah in the mushaf's script: from the line after the last words before it, so that no line is lost)
         const l0=pr?OL[pr[1]]+1:0; bi=g.f===1||hi-l0<=25?Math.max(0,Math.min(hi,Math.max(l0,hi-120))):hi-8; if(L[bi].v!==L[hi].v){ bi=hi; while(bi>0&&L[bi-1].v===L[hi].v) bi--; } bs=1; } }
-    if(bs>=0.25) li=bi; if(li<last) li=last; last=li; g.li=li; }
+    if(bs>=0.25) li=bi;
+    // a surah's first passage starts at the surah's own heading, when the page has it as a line alone between the last words before and the first sure words of the passage after
+    if(g.f===1&&Q.names&&!BK.gh){ const G2=GS[GS.indexOf(g)+1], n2=G2&&A[lb(TT,G2.w0+12)], z=Math.max(li,n2?OL[n2[1]]:li), a=pr?OL[pr[1]]:0, nm=Q.names[g.s-1], ok=w=>{ const W=w.filter(x=>x!=='تفسير'&&x.length>1); return W[0]==='سوره'&&W.length<=nm.length+2&&W.length>nm.length&&nm.every((x,i)=>W[i+1]===x)&&!W.some(x=>/^الاي/.test(x)||/\d/.test(x)); };
+      let c=-1; for(let i=a;i<=z&&i<L.length;i++) if(ok(L[i].w)&&(L[i].v===L[z].v)){ c=i; break; }
+      if(c>=0&&z-c<700){ if(c>0&&L[c-1].leaf===L[c].leaf&&L[c-1].v===L[c].v&&/(بسم|الرحمن|الرحيم)/.test(L[c-1].w.join(' '))) c--; li=c; tit.push(g.s); } else if(L[li].v!==L[z].v){ li=z; while(li>0&&L[li-1].v===L[z].v) li--; tit.push(-g.s); } last=Math.min(last,li); }
+    if(li<last) li=last; last=li; g.li=li; }
   const rows={}; for(const g of GS) if(g.li!=null) (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(V[L[g.li].v].vol)+'.'+L[g.li].leaf+'.'+L[g.li].y+(g.e>g.f?'.'+g.e:''));
-  log('groups '+GS.length+' placed '+(GS.length-miss.length)+' (after a gap '+far+', heading not seen '+loose.length+': '+loose.slice(0,400).join(' ')+') missing '+miss.length+': '+miss.slice(0,200).join(' '));
+  log('surahs from their heading '+tit.filter(x=>x>0).length+', not seen: '+[...Array(114)].map((x,i)=>i+1).filter(s=>!tit.includes(s)).join(' ')); log('groups '+GS.length+' placed '+(GS.length-miss.length)+' (after a gap '+far+', heading not seen '+loose.length+': '+loose.slice(0,400).join(' ')+') missing '+miss.length+': '+miss.slice(0,200).join(' '));
   for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(',')); const txt=(pre||'')+'VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';')+'\nMISS '+miss.join(' ');
   document.getElementById('j').textContent=txt; log('DONE'); if(parent===window||new URLSearchParams(location.search).get('px')) PX(txt); }
 (async()=>{ try{
