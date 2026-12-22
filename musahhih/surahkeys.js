@@ -127,7 +127,7 @@
   const CALL = { 'ء': 'الهمزة', 'ب': 'الباء', 'ت': 'التاء', 'ة': 'التاء المربوطة', 'ث': 'الثاء', 'ج': 'الجيم', 'ح': 'الحاء', 'خ': 'الخاء', 'د': 'الدال', 'ذ': 'الذال', 'ر': 'الراء', 'ز': 'الزاي', 'س': 'السين', 'ش': 'الشين', 'ص': 'الصاد', 'ض': 'الضاد', 'ط': 'الطاء', 'ظ': 'الظاء', 'ع': 'العين', 'غ': 'الغين', 'ف': 'الفاء', 'ق': 'القاف', 'ك': 'الكاف', 'ل': 'اللام', 'م': 'الميم', 'ن': 'النون', 'ه': 'الهاء', 'و': 'الواو', 'ي': 'الياء' };
   let styled = 0;
   function css() { if (styled || typeof document === 'undefined') return; styled = 1; const st = document.createElement('style');
-    st.textContent = '.skl,.wq .skl{color:#1450c8!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.32em;text-decoration-skip-ink:none}.skn{font-size:14px;line-height:1.9;color:#333;margin:2px 2px 6px}.skn .small{color:#666}.skn .ghb{margin-inline-start:4px}'; document.head.appendChild(st); }
+    st.textContent = '.skl,.wq .skl{color:#1450c8!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.32em;text-decoration-skip-ink:none}.dwp.on .skl{color:#fff!important}.skn{font-size:14px;line-height:1.9;color:#333;margin:2px 2px 6px}.skn .small{color:#666}.skn .ghb{margin-inline-start:4px}'; document.head.appendChild(st); }
   // a word or a surah's name with the key's letters marked; the other letters keep their joining, for the mark is only a colour and a line
   function mark(t, L) {
     const C = clusters(t), on = marks(t, L); css(); return C.map((c, i) => (on.has(i) && !on.has(i - 1) ? '<span class="skl">' : '') + esc(c) + (on.has(i) && !on.has(i + 1) ? '</span>' : '')).join('');
