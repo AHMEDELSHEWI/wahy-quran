@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=19;
+const VER=20;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -120,7 +120,7 @@ function core(D,spec){
     let agree=0, lw=0; rg.forEach((r,i)=>{ if(WANT[i]||r.length){ lw++; if(r.length===WANT[i]) agree++; } });
     return {rg,agree,lw,S,best:A.best,thr:thr.toFixed(2),per:rg.map((r,i)=>r.length+'/'+WANT[i]).join(' ')}; }
   { const all=[]; RG.forEach((g,i)=>g.forEach(r=>all.push({i,r,w:r[1]-r[0]})));
-    const cl=[], seen=new Set(); for(const c of all){ const m=all.filter(o=>Math.abs(o.w-c.w)<=c.w*0.15); if(m.length<2) continue; const key=m.map(o=>o.i+':'+o.r[0]).sort().join(); if(seen.has(key)) continue; seen.add(key); cl.push(m); }
+    const cl=[], seen=new Set(); for(const c of all){ const m=all.filter(o=>Math.abs(o.w-c.w)<=c.w*0.15); if(m.length<2&&!(c.w>=lh*0.75&&c.w<=lh*1.45)) continue;   /* one ring found whole is enough to make its picture from */ const key=m.map(o=>o.i+':'+o.r[0]).sort().join(); if(seen.has(key)) continue; seen.add(key); cl.push(m); }
     const mw=m=>m.reduce((u,o)=>u+o.w,0)/m.length; cl.sort((a,b)=>mw(b)-mw(a)); let tb=null; const dbg=[]; for(const m of cl.slice(0,3)){ if(tb&&tb.agree>=tb.lw*0.7) break; const t=tmatch(m); dbg.push('S'+t.S+' n'+m.length+' thr'+t.thr+' '+t.agree+'/'+t.lw+' ('+t.per+') ['+t.best.join(' ')+']'); if(!tb||t.agree>tb.agree) tb=t; } stat.tmd=dbg.join(' ;; ');
     if(tb&&tb.agree>=Math.max(2,tb.lw*0.5)){ for(let i=0;i<RG.length;i++) RG[i]=tb.rg[i]; rmed=tb.S; stat.tm='T'+tb.S+' '+tb.agree+'/'+tb.lw+' ['+tb.best.join(' ')+']'; } else stat.tm=tb?'no '+tb.agree+'/'+tb.lw:'none'; }
   stat.rc0=RG.map((g,i)=>g.length?(i+1)+':'+g.map(r=>r[2].toFixed(2)+'/'+(r[1]-r[0])).join(' '):'').filter(Boolean).join(' | ')+' med'+rmed;
