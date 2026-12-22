@@ -16,8 +16,8 @@ jobs:
       - env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
         run: |
           mkdir -p out engine-lab/cache; curl -sL -o engine-lab/cache/model-int8.onnx https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx
-          node engine-lab/rng.js > out/rng.txt 2>&1; P=""; for p in 0 1 2 3; do TODO=todo4.json node --max-old-space-size=3500 engine-lab/hear.js ${{ matrix.shard }} 1 $p 4 > out/log-${{ matrix.shard }}-$p.txt 2>&1 & P="$P $!"; done
-          (sleep 200; while true; do bash engine-lab/push.sh lab-durus-d${{ matrix.shard }} "$TO" || true; sleep 420; done) & wait $P || true
+          P=""; for p in 0 1 2 3; do TODO=todo5.json node --max-old-space-size=3500 engine-lab/hear.js ${{ matrix.shard }} 1 $p 4 > out/log-${{ matrix.shard }}-$p.txt 2>&1 & P="$P $!"; done
+          (sleep 200; while true; do bash engine-lab/push.sh lab-durus-e${{ matrix.shard }} "$TO" || true; sleep 420; done) & wait $P || true
       - if: always()
         env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
-        run: cat out/log-*; bash engine-lab/push.sh lab-durus-d${{ matrix.shard }} "$TO"
+        run: cat out/log-*; bash engine-lab/push.sh lab-durus-e${{ matrix.shard }} "$TO"
