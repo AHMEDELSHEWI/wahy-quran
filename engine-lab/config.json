@@ -1,0 +1,10 @@
+{"hear":{"models":["int8","fp32"],"sets":[
+["qdat",159,["clean"],["int8@base","int8@x0.93","int8@x1.08","int8@bright6","fp32@base"]],
+["qdat",159,["rev400+n15","dull12+fan15"],["int8@base","int8@x0.93","int8@x1.08"]],
+["retasy:correct",400,["clean"],["int8@base","int8@x0.93","int8@x1.08"]],
+["retasy:in_correct",200,["clean"],["int8@base","int8@x0.93","int8@x1.08"]],
+["ea:Husary_64kbps",60,["clean","rev400+n15"],["int8@base","int8@x0.93","int8@x1.08"]],
+["ea:Minshawy_Murattal_128kbps",60,["clean"],["int8@base","int8@x0.93","int8@x1.08"]],
+["ea:Ayman_Sowaid_64kbps",60,["clean"],["int8@base","int8@x0.93","int8@x1.08"]],
+["ea:Hudhaify_64kbps",60,["clean","dull12+fan15"],["int8@base","int8@x0.93","int8@x1.08"]]
+]}}
