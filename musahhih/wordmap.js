@@ -263,7 +263,7 @@ function alignTo(D,E,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Arra
   for(let k=FX.k-k0*0.005;k<=FX.k+k0*0.005;k+=k0*0.001) for(let X=FX.t-4;X<=FX.t+4;X++){ const c=xs(X,k); if(c>FX.c) FX={c,t:X,k}; }
   const X0=FX.t, kx=FX.k;
   const dbg='x'+FX.c.toFixed(2)+' y'+FY.c.toFixed(2)+' k'+(kx/k0).toFixed(3)+'/'+(ky/k0).toFixed(3);
-  if(FX.c<0.15||FY.c<0.5) return {fail:dbg};
+  if(FX.c<0.04||FY.c<0.5) return {fail:dbg};
   const mx=x=>+((X0+(x*Ws-bx0)*kx)/W).toFixed(4), my=y=>+((Y0+(y*Hs-by0)*ky)/H).toFixed(4), fx0=sib.frame[0], fy0=sib.frame[1], fx1=sib.frame[2], fit={c:0};
   const items=sib.items.map(([k,w,x0,x1,y0,y1])=>String(k).startsWith('B:')||String(k).startsWith('S:')?[k,w,x0==null?x0:mx(x0),x1==null?x1:mx(x1),my(y0),my(y1)]:[k,w,mx(x0),mx(x1),my(y0),my(y1)]);
   const lines=sib.lines.map(([a,b])=>[my(a),my(b)]);
