@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=14;
+const VER=15;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -31,8 +31,8 @@ function frameAt(D,F,V,VA,VB,m,paper,gap,K){ const {W,H}=D,n=F.n,wN=(n[2]-n[0])*
   for(const l of G) for(const r of G){ if(r.a<=l.b) continue; const a=l.b-K+1,b=r.a+K-1,dw=Math.abs(b-a-wN)/wN; if(dw>0.035||!near(a,n[0]*W)||!near(b,n[2]*W)) continue; const e=dw*4+Math.abs(a-n[0]*W)/W; if(e<bs){ bs=e; L=l; Rr=r; } }
   let l,r,how=2; if(L!==-1){ l=L.b-K+1; r=Rr.a+K-1; } else { how=1; let d=W*0.03,x=null; for(const g of G){ for(const [q,e] of [[n[0]*W,g.b-K+1],[n[2]*W,g.a+K-1]]) if(Math.abs(e-q)<d){ d=Math.abs(e-q); x=e-q; } } if(x==null){ how=0; x=0; } l=Math.round(n[0]*W+x); r=Math.round(n[2]*W+x); }
   const w=r-l,h=hN*w/wN, y0=Math.max(1,Math.floor(n[1]*H-H*0.06)),y1=Math.min(H-2,Math.ceil(n[3]*H+H*0.06)), U=new Float32Array(H); for(let y=y0-1;y<=y1;y++){ let a=-1,z=-99,b=0; for(let x=l;x<=r;x++){ let f=0; for(let q=Math.max(0,y-1);q<=Math.min(H-1,y+1)&&!f;q++) f=m[q*W+x]; if(f){ if(a<0||x-z>gap) a=x; z=x; if(x-a>b) b=x-a; } } U[y]=b/w; }
-  const Rs=groups(U,v=>v>0.5); for(const g of Rs){ g.v=0; for(let y=g.a;y<=g.b;y++) g.v=Math.max(g.v,U[y]); g.a++; g.b--; if(g.b<g.a) g.b=g.a; } const S=Rs.filter(g=>g.v>0.62);
-  let q=null,qs=1e9; for(const b of S){ if(Math.abs(b.a-n[3]*H)>H*0.045) continue; let e=Math.abs(b.a-n[3]*H)/h+(1-b.v)*0.2, t=b.a-h, c=0.09; /* a line of writing can pass for a weak rule */ for(const a of S){ const d=Math.abs(a.b-(b.a-h))/h, z=d*2+(1-a.v)*0.2; if(d<0.035&&z<c){ c=z; t=a.b; } } if(e+c<qs){ qs=e+c; q=[t,b.a]; } }
+  const Rs=groups(U,v=>v>0.5); for(const g of Rs){ g.v=0; for(let y=g.a;y<=g.b;y++) g.v=Math.max(g.v,U[y]); g.a++; g.b--; if(g.b<g.a) g.b=g.a; } const S=Rs.filter(g=>g.v>0.62); const wk=(g,y,z)=>(1-g.v)*0.2+(g.v<0.93&&S.some(q=>q.v>0.97&&Math.abs(q.a-y)<=z)?0.05:0); /* beside a whole rule, a long stroke of writing is not taken for one */
+  let q=null,qs=1e9; for(const b of S){ if(Math.abs(b.a-n[3]*H)>H*0.045) continue; let e=Math.abs(b.a-n[3]*H)/h+wk(b,n[3]*H,H*0.045), t=b.a-h, c=0.09; /* a line of writing can pass for a weak rule */ for(const a of S){ const d=Math.abs(a.b-(b.a-h))/h, z=d*2+wk(a,b.a-h,h*0.035); if(d<0.035&&z<c){ c=z; t=a.b; } } if(e+c<qs){ qs=e+c; q=[t,b.a]; } }
   if(!q||qs>0.095) for(const a of S){ const e=Math.abs(a.b-n[1]*H); if(e<H*0.03&&e/h+0.09<qs){ qs=e/h+0.09; q=[a.b,a.b+h]; } } if(!q){ q=[n[1]*H,n[3]*H]; how=Math.min(how,1); }
   let ol=l,or=r; for(const g of G){ if(g.b<=l+K&&l-g.a<w*0.12) ol=Math.min(ol,g.a); if(g.a>=r-K&&g.b-r<w*0.12) or=Math.max(or,g.b); } if(l-ol<w*0.02) ol=l-w*0.06; if(or-r<w*0.02) or=r+w*0.06;
   return {l,r,t:q[0],b:q[1],w,ol:Math.max(0,ol),or:Math.min(W-1,or),ot:Math.max(0,q[0]-w*0.11),ob:Math.min(H-1,q[1]+w*0.09),R:Rs,T0:q[0],paper,m,how}; }
@@ -176,7 +176,7 @@ function paint(cv,r,opt){ opt=opt||{}; const W=opt.w||1200,H=Math.round(W*r.ar);
   const s=sprite(r.t); x.globalCompositeOperation='destination-out'; for(const o of r.orn){ const u=o[2]*W,v=o[3]*H; x.drawImage(s,o[0]*W-(TW/2+1)*u,o[1]*H-(TH/2+1)*v,(TW+2)*u,(TH+2)*v); } x.globalCompositeOperation='source-over';
   // the margins repeat the text's words with their readings, so they are covered with it; the frame, its page number and the line above it stay
   for(const q of r.mg||[]){ x.fillStyle='rgb('+q.slice(4).join()+')'; x.fillRect(q[0]*W,q[1]*H,(q[2]-q[0])*W,(q[3]-q[1])*H); }
-  if(r.outer){ const g=cells(r.pg),[ol,ot,or,ob]=r.outer.map((v,i)=>v*(i%2?H:W)),pad=(c-a)*(r.st&&r.st.open?0.012:r.t==='dam'?0.022:0.05), box=(x0,y0,x1,y1)=>{ if(x1-x0<2||y1-y0<2) return; x.save(); x.beginPath(); x.rect(x0,y0,x1-x0,y1-y0); x.clip(); x.drawImage(g,0,0,W,H); x.restore(); };
+  if(r.outer){ const g=cells(r.pg),[ol,ot,or,ob]=r.outer.map((v,i)=>v*(i%2?H:W)),pad=(c-a)*(r.st&&r.st.open?0.012:r.t==='dam'?0.014:0.05), box=(x0,y0,x1,y1)=>{ if(x1-x0<2||y1-y0<2) return; x.save(); x.beginPath(); x.rect(x0,y0,x1-x0,y1-y0); x.clip(); x.drawImage(g,0,0,W,H); x.restore(); };
     const op=r.st&&r.st.open, y0=r.up?0:Math.floor(op?Math.max(0,ot-H*0.03):ot), xl=Math.floor(Math.max(0,ol-pad)), xr=Math.ceil(Math.min(W,or+pad)), yb=Math.ceil(ob+(r.big&&!op?0:pad)), y1=r.big?Math.min(H,yb+1):Math.min(H,ob+pad*0.3); box(0,y0,xl,y1); box(xr,y0,W,y1); if(r.big) box(0,yb,W,H); if(r.up) box(xl,0,xr,Math.floor(ot-pad)); }
   for(const h of opt.holes||[]) x.clearRect(h[0]*W,h[1]*H,(h[2]-h[0])*W,(h[3]-h[1])*H);
   cv.style.opacity=opt.alpha||1; }
