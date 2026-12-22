@@ -107,8 +107,10 @@ window.Tadabbur = (() => {
   const isFav = id => favs().some(f => f.id === id);
   function byLine(x) { const p = []; if (x.au) p.push(x.au); if (x.bk && x.bk !== x.au) p.push('من كتاب «' + x.bk + '»'); return p.length ? '— ' + p.join('، ') : '— لم يُذكر قائلها في المصدر'; }
   function media(x) { let h = '';
-    for (const i of x.img || []) { const u = typeof i === 'string' ? i : (i && (i.url || i.src || i.link)); if (u && /^https:\/\//.test(u)) h += '<img loading="lazy" alt="" src="' + esc(u) + '">'; }
-    for (const y of x.yt || []) { const v = typeof y === 'string' ? y : (y && (y.id || y.url || y.link)); if (!v) continue; const id = /^[\w-]{11}$/.test(v) ? v : ((v.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1]); if (id) h += '<div class="acts"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + id + '">▶ مقطع مرئي لهذه الوقفة</a></div>'; }
+    for (const i of x.img || []) { const u = typeof i === 'string' ? i : (i && (i.url || i.src || i.link)); if (typeof u === 'string' && /^https:\/\//.test(u)) h += '<img loading="lazy" alt="" src="' + esc(u) + '">'; }
+    // the source gives a clip as an address or as a record whose own number stands beside the address
+    const yid = v => typeof v !== 'string' ? '' : /^[\w-]{11}$/.test(v) ? v : (v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1] || '';
+    for (const y of x.yt || []) { const id = typeof y === 'string' ? yid(y) : y && typeof y === 'object' ? Object.values(y).map(yid).find(Boolean) : ''; if (id) h += '<div class="acts"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + id + '">▶ مقطع مرئي لهذه الوقفة</a></div>'; }
     return h; }
   // مقطع لا يوجد إلا في يوتيوب: رابط يفتح تطبيق يوتيوب عند ثانيته، ولا يُشغَّل داخل البرنامج أبدًا (لا إعلانات فيه)
   const ytBtn = v => '<a class="play" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.y) + (v.s ? '&t=' + v.s + 's' : '') + '">▶ شاهد المقطع في يوتيوب</a>';
