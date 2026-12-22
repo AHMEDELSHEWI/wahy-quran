@@ -1,12 +1,12 @@
 <!doctype html><html lang="ar"><head><meta charset="utf-8"><title>row check</title><style>body{margin:8px;background:#fff;font:13px monospace}pre{white-space:pre-wrap;margin:0}</style></head><body><pre id="o"></pre>
-<script src="cutter.js?v=85"></script><script src="tafscan.js?v=86"></script>
+<script src="cutter.js?v=85"></script><script src="px.js?v=1"></script><script src="tafscan.js?v=86"></script>
 <script>
 // A test page, not part of the program: ?b=<book>&v=1-3 (or &s=1-114) checks the book's index against the archive's own read text: for every passage, do its ayah's first words stand on the page the index gives (or beside it)?
 // Only the doubtful ones are listed: surah:ayah, the leaf given, the score there, then the best leaf between the passages before and after it and its score. &t=0.4 the score that counts as found
 const P=new URLSearchParams(location.search), o=document.getElementById('o'), log=x=>o.textContent+=x+'\n', SL=P.get('b'), TH=+(P.get('t')||0.4), C=Cutter._;
 // (&pg=7:133,134;14:499 shows those pages of the volumes; &z1=290 the width of each)
 if(P.get('pg')) (async()=>{ try{ await TafScan._.vats(TafScan.BOOKS[SL]); }catch(e){} (P.get('pg')).split(';').forEach(e=>{ const [v,ls]=e.split(':'), S=TafScan.BOOKS[TafScan._.vol(SL,+v)]; ls.split(',').forEach(l=>{ const d=document.createElement('div'), im=new Image(); d.style.cssText='display:inline-block;margin:2px;vertical-align:top;border:1px solid #ccc'; d.textContent=v+' / '+l; im.style.cssText='display:block;width:'+(P.get('z1')||290)+'px'; im.src=TafScan._.uBR(S,+l,0).replace('scale=1','scale='+(P.get('sc')||2)); d.append(im); document.body.append(d); }); }); })();
-else (async()=>{ const D=await TafScan.data(), B=TafScan.BOOKS[SL], T={}; const DD=D&&D.ayat?D:null; for(const x of DD?DD.ayat:[]) T[x.k||(x.s+':'+x.a)]=x.u;
+else (async()=>{ const D=await TafScan.data(), B=TafScan.BOOKS[SL], T={}; if(B.vj) await TafScan._.vats(B); const DD=D&&D.ayat?D:null; for(const x of DD?DD.ayat:[]) T[x.k||(x.s+':'+x.a)]=x.u;
   let I=await (await fetch(B.ik)).json(); if(!Array.isArray(I)) I=I.i||Object.values(I)[0]; const [v0,v1]=(P.get('v')||'1-99').split('-').map(Number), [s0,s1]=(P.get('s')||'1-114').split('-').map(Number), R=[];
   I.forEach((S,i)=>(S||[]).forEach(r=>R.push([i+1,...r]))); const Q=[], F=[]; R.forEach((r,i)=>{ if(r[2]>=v0&&r[2]<=(v1||v0)&&r[0]>=s0&&r[0]<=(s1||s0)) Q.push(i); }); const all=Q.length; let done=0;
   const words=(s,f)=>{ let w=[]; for(let a=f;a<f+3&&w.length<9;a++) w=w.concat(Cutter.norm(T[s+':'+a]||'').split(' ').filter(Boolean)); return w.slice(0,10); };
@@ -14,7 +14,7 @@ else (async()=>{ const D=await TafScan.data(), B=TafScan.BOOKS[SL], T={}; const 
   // (&hd=1: the running heads of the pages, as read: "surah so and so, ayat from - to"; &st=10 every tenth page)
   if(P.get('hd')==='1'){ const vs=[...new Set(R.map(r=>r[2]))].filter(v=>v>=v0&&v<=(v1||v0)), out=[]; for(const v of vs){ const S=TafScan.BOOKS[TafScan._.vol(SL,v)], n=B.vols[v-1][0], L=[]; for(let l=+(P.get('from')||0);l<Math.min(n,+(P.get('to')||n));l+=+(P.get('st')||1)) L.push(l);
       await Promise.all([...Array(20)].map(async()=>{ while(L.length){ const l=L.shift(); let d; try{ d=await Cutter.raw(S,l); }catch(e){ continue; } const T=(d||[]).map(p=>[Math.min(...p.slice(1).filter(b=>b[3]>=0).map(b=>Math.min(b[1],b[3]))),String(p[0]).replace(/\s+/g,' ')]).filter(x=>x[0]<(+P.get('hy')||300)).sort((x,y)=>x[0]-y[0]); out.push([v,l,T.slice(0,3).map(x=>x[0]+':'+x[1].slice(0,60)).join(' / ')]); document.title='hd '+out.length; } })); }
-    log(out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[0]+'.'+x[1]+' '+x[2]).join('\n')); log('DONE'); return; }
+    { const t=out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[0]+'.'+x[1]+' '+x[2]).join('\n'); if(P.get('px')) PX(t); else log(t); } log('DONE'); return; }
   // (&hd=2: only the heads that give a surah and ayah numbers, packed: leaf name numbers)
   if(P.get('hd')==='2'){ const vs=[...new Set(R.map(r=>r[2]))].filter(v=>v>=v0&&v<=(v1||v0)), out=[], Q=[], dg=x=>x.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-0x660).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-0x6f0); for(const v of vs) for(let l=0;l<B.vols[v-1][0];l++) Q.push([v,l]); const all=Q.length; let k=0;
     await Promise.all([...Array(+(P.get('n')||48))].map(async(_,j)=>{ while(Q.length){ const [v,l]=Q.shift(), S0=TafScan.BOOKS[TafScan._.vol(SL,v)], S={...S0,br:j%2?[...S0.br].reverse():S0.br}; let d; try{ d=await Cutter.raw(S,l); }catch(e){ if(++k%100===0) document.title='hd '+k+'/'+all; continue; }
