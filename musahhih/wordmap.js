@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=15;
+const VER=16;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -115,7 +115,7 @@ function core(D,spec){
       return {out,best}; };
     // twice: the picture made again from the rings the first search found, set exactly where they are, is sharper
     let A=scan(build(seeds.map(o=>[(o.r[0]+o.r[1])/2,(o.r[3]+o.r[4])/2])),0.5); const strong=A.out.flat(); if(strong.length>=2) A=scan(build(strong.map(([x,y])=>[x,y])),0.3);
-    const vals=A.out.flat().map(p=>p[2]).sort((u,v)=>v-u), top=vals.slice(0,Math.max(2,Math.ceil(vals.length/3))), ref=top.length?top.reduce((u,v)=>u+v,0)/top.length:1, thr=Math.max(0.42,ref*0.62);
+    const vals=A.out.flat().map(p=>p[2]).sort((u,v)=>v-u), top=vals.slice(0,Math.max(2,Math.ceil(vals.length/3))), ref=top.length?top.reduce((u,v)=>u+v,0)/top.length:1, thr=Math.max(0.32,ref*0.42);
     const rg=A.out.map(pk=>pk.filter(p=>p[2]>=thr).map(([cx,cy,v])=>[Math.round(cx-S/2),Math.round(cx+S/2),0,0,0,v]).sort((p,q)=>q[0]-p[0]));
     let agree=0, lw=0; rg.forEach((r,i)=>{ if(WANT[i]||r.length){ lw++; if(r.length===WANT[i]) agree++; } });
     return {rg,agree,lw,S,best:A.best,thr:thr.toFixed(2),per:rg.map((r,i)=>r.length+'/'+WANT[i]).join(' ')}; }
