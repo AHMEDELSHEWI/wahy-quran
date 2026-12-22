@@ -102,7 +102,7 @@ addEventListener('resize',()=>{ try{ fitPage(); }catch(e){} });
 // low on the screen under the page, which ends above it; whenever anything shows at the bottom (the bars, the hiding levels, the
 // stop button while reciting, the page result) it rises above all of it on a white strip of its own, so it crosses no word or button
 let suT=0; const sliderUp=()=>{ suT=0; const ps=$('pslide'), dk=document.querySelector('.dock'); if(!ps) return; let top=innerHeight;
-  if(dk) for(const el of dk.querySelectorAll('*')){ const r=el.getBoundingClientRect(); if(r.height<4||r.width<4||r.top>=innerHeight) continue; const cs=getComputedStyle(el); if(cs.visibility!=='visible'||cs.display==='none'||+cs.opacity===0) continue; if(r.top<top) top=r.top; }
+  if(dk) for(const el of dk.querySelectorAll('button,a,input,select,[role=status],[role=progressbar],.hint,.hud')){   /* only what is drawn: the empty boxes that hold them don't count */ const r=el.getBoundingClientRect(); if(r.height<4||r.width<4||r.top>=innerHeight) continue; const cs=getComputedStyle(el); if(cs.visibility!=='visible'||cs.display==='none'||+cs.opacity===0) continue; if(r.top<top) top=r.top; }
   const up=Math.max(0,Math.round(innerHeight-top)); B.style.setProperty('--bbh',up+'px'); ps.classList.toggle('pup',up>0); };
 const suS=()=>{ if(!suT) suT=requestAnimationFrame(sliderUp); };
 new MutationObserver(suS).observe(B,{attributes:true,attributeFilter:['class']}); { const dk=document.querySelector('.dock'); if(dk) new MutationObserver(suS).observe(dk,{attributes:true,childList:true,subtree:true,attributeFilter:['class','hidden','style','aria-pressed']}); }
