@@ -58,8 +58,9 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
     const grow=(bd,a,b)=>{ if(!bd) return bd; for(const dir of [-1,1]){ let x=dir<0?bd[0]-1:bd[1]+1, q=0; while(x>=a&&x<=b){ if(colS(x)){ if(dir<0) bd[0]=x; else bd[1]=x; q=0; } else if(++q>=3) break; x+=dir; } } return bd; };
     const bL=grow(findBand(x0,xi0-1),x0,xi0-1), bR=grow(findBand(xi1+1,x1),xi1+1,x1);
     // the text area reaches the band on each side, so a word at either end of a line is never split between two ways of drawing
-    { const a2=bL?bL[1]+1:xi0, b2=bR?bR[0]-1:xi1; if(a2<xi0||b2>xi1){ const g=runs(free(a2,b2,y0,y1),y0,y1); if(g.length>=G.length-1&&g.length>=8){ xi0=a2; xi1=b2; G=g; ya=G[0][0]; yb=G[G.length-1][1]; n=yb-ya; } } }
-    out.gaps=G.map(g=>[F(g[0]),F(g[1])]); out.xi=[xi0/w,(xi1+1)/w]; out.ymid=[F(ya),F(yb)];
+    // (the lines are still found on the text area itself; only the drawing reaches out, where every gap row stays clear out there)
+    let wa=xi0, wb=xi1; { const a2=bL?bL[1]+1:xi0, b2=bR?bR[0]-1:xi1; if(a2<xi0||b2>xi1){ const okW=free(a2,b2,y0,y1); if(G.every(g=>okW[(g[0]+g[1])>>1])){ wa=Math.min(a2,xi0); wb=Math.max(b2,xi1); } } }
+    out.gaps=G.map(g=>[F(g[0]),F(g[1])]); out.xi=[wa/w,(wb+1)/w]; out.ymid=[F(ya),F(yb)];
     // the lines themselves: the step between lines from the text's own ink, then, where lines touch and no row between them is
     // empty, the way between them that crosses the least ink (around the letters, not through them); each line then moves alone
     { const prof=[]; for(let y=ya;y<=yb;y++) prof.push(rowI(y,xi0,xi1)); let pm=0; for(const v of prof) pm+=v; pm/=prof.length;
@@ -73,7 +74,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
             nx[k]=b+D[(ys+k)*w+xi0+x]*50+Math.abs(ys+k-yc)/R*0.2; back[x*H2+k]=bk; } const t=cost; cost=nx; nx=t; }
         let bk=0; for(let k=1;k<H2;k++) if(cost[k]<cost[bk]) bk=k; const path=new Int32Array(W2); for(let x=W2-1;x>=0;x--){ path[x]=ys+bk; bk+=back[x*H2+bk]; }
         let crossed=0; for(let x=0;x<W2;x++) crossed+=D[path[x]*w+xi0+x]; if(crossed>W2*0.02) return null;
-        const runs=[]; for(let x=0;x<W2;){ let e=x; while(e+1<W2&&path[e+1]===path[x]) e++; runs.push([(xi0+x)/w,(xi0+e+1)/w,F(path[x])]); x=e+1; } let mean=0; for(let x=0;x<W2;x++) mean+=path[x]; return {runs,y:F(mean/W2)}; };
+        const runs=[]; for(let x=0;x<W2;){ let e=x; while(e+1<W2&&path[e+1]===path[x]) e++; runs.push([(xi0+x)/w,(xi0+e+1)/w,F(path[x])]); x=e+1; } runs[0][0]=wa/w; runs[runs.length-1][1]=(wb+1)/w; let mean=0; for(let x=0;x<W2;x++) mean+=path[x]; return {runs,y:F(mean/W2)}; };
       const units=[], joints=[]; const blocks=[]; { let a=y0; for(const g of G){ blocks.push([a,g[0]]); a=g[1]+1; } blocks.push([a,y1]); }
       blocks.forEach((b,i)=>{ const outer=i===0||i===blocks.length-1, ni=(!outer&&P)?Math.max(1,Math.round((b[1]-b[0])/P)):(outer?0:1);
         let top=null; const cuts=[]; if(ni>=2){ const hh=(b[1]-b[0])/ni; for(let k=1;k<ni;k++){ const sm=seam(b[0]+k*hh,hh*0.35); if(sm) cuts.push(sm); } }
@@ -90,7 +91,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
       let mx=0; for(let l=4;l<cor.length-1;l++) if(cor[l]>cor[l-1]&&cor[l]>=cor[l+1]&&cor[l]>mx) mx=cor[l];
       if(mx>0.45) for(let l=4;l<cor.length-1;l++) if(cor[l]>cor[l-1]&&cor[l]>=cor[l+1]&&cor[l]>=0.85*mx){ L=l; bc=cor[l]; break; }
       freeZone(a,ba-1); zones.push({x0:ba/w,x1:(bb+1)/w,t:'b',per:L?F(L):0,c:bc}); freeZone(bb+1,b); };
-    side(x0,xi0-1,bL); side(xi1+1,x1,bR); out.zones=zones; return out; }
+    side(x0,wa-1,bL); side(wb+1,x1,bR); out.zones=zones; return out; }
   function anaOf(im,key,done){ if(AN.has(key)){ const a=AN.get(key); if(a&&a.then) return null; return a; }
     const go=el=>{ try{ const a=analyse(readPix(el,el.naturalWidth||el.width,el.naturalHeight||el.height)); AN.set(key,a); return a; }catch(e){ return undefined; } };
     const a=go(im); if(a!==undefined) return a;
@@ -185,7 +186,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
       else if(xi[0]>cL||xi[1]<cR){ for(const s of L){ put(cL,xi[0],s[0],s[1],s[2],s[3]); put(xi[1],cR,s[0],s[1],s[2],s[3]); } }
     }catch(e){ off(mp,'draw '+e.message); return; }
     if(pg){ pg.style.marginTop='0px'; const t=wl.getBoundingClientRect().top; const d=top-t; if(Math.abs(d)>0.5) pg.style.marginTop=d+'px'; }
-    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('v13 ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH)+'c'+(z.c||0).toFixed(2):(z.it||[]).length)+'['+Math.round(z.x0*1000)+'-'+Math.round(z.x1*1000)+']').join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' lines '+nl.join('')+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
+    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('v14 ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH)+'c'+(z.c||0).toFixed(2):(z.it||[]).length)+'['+Math.round(z.x0*1000)+'-'+Math.round(z.x1*1000)+']').join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' lines '+nl.join('')+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
     marks(); }
   // the marks on the page (heard words, hidden text, the chosen ayah), copied to the same places
   function marks(){ if(!M||M.mp!==$('mp')) return; const ov=$('pov'), im=$('pimg'), mo=M.wl.querySelector('.ov'); if(!ov||!im||!mo) return;
