@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>gh-long</title><body><pre id="o">…</pre><script src="gharib-fix.js?v=9"></script><script src="gharib.js?v=5"></script><script>
+// A test tool, not part of the program: the words whose meanings are the longest in the word bubble (all books together, and those explained by all four)
+(async()=>{ const d=await fetch('data/hafs.json?v=2').then(r=>r.json()), m=await Gharib.load(), R=[]; const L=d.ayat.filter(x=>x.s&&m.get(x.s+':'+x.a));
+  for(const x of L){ const W=x.u.split(/\s+/).filter(t=>Gharib.norm(t)); for(let i=0;i<W.length;i++){ const r=await Gharib.forWord(x.s,x.a,W[i],x.u); if(r.hits.length) R.push([x.s+':'+x.a+':'+i,W[i],r.hits.reduce((n,e)=>n+e.m.length,0),new Set(r.hits.map(e=>e.b)).size,r.hits.length]); } }
+  const f=q=>q.map(r=>r.join(' ')).join('\n'); R.sort((a,b)=>b[2]-a[2]); document.getElementById('o').textContent='words '+R.length+'\nLONGEST\n'+f(R.slice(0,14))+'\nFOUR BOOKS\n'+f(R.filter(r=>r[3]>=4).slice(0,14))+'\nMOST ENTRIES\n'+f([...R].sort((a,b)=>b[4]-a[4]).slice(0,8))+'\nover 500: '+R.filter(r=>r[2]>500).length+' over 700: '+R.filter(r=>r[2]>700).length+'\ndone'; })().catch(e=>document.getElementById('o').textContent='ERR '+e.message);
+</script>

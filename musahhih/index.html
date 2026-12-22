@@ -1613,6 +1613,8 @@ document.addEventListener('pointerdown',e=>{ const b=$('gbub'); if(b&&!b.hidden&
       if(!window.Gharib){ full(); return; } gharibBubble(a,mutWords(a)[o.w],x0,y0,full); t2=setTimeout(full,550); },250); });   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)
   P.addEventListener('pointermove',e=>{ if((t||t2)&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
   P.addEventListener('pointerup',stop); P.addEventListener('pointercancel',stop);
+  /* test hook: ?bub=s:a:word-number opens that word's meanings in the bubble */
+  { const bq=new URLSearchParams(location.search).get('bub'); if(bq){ const [bs,ba,bw]=bq.split(':').map(Number); const go=()=>{ const a=D&&D.ayat&&D.ayat.find(x=>x.s===bs&&x.a===ba); if(!a){ setTimeout(go,500); return; } setTimeout(()=>gharibBubble(a,mutWords(a)[bw],innerWidth/2,innerHeight*.4,()=>{}),1500); }; go(); } }
   /* test hook: ?hold=fx,fy[,ms] holds the page picture at that place (fractions of the picture), as a finger would */
   { const hq=new URLSearchParams(location.search).get('hold'); if(hq){ const [fx,fy,ms]=hq.split(',').map(Number); const go=()=>{ const im=$('pimg'); if(!im||!im.naturalWidth){ setTimeout(go,500); return; } setTimeout(()=>{ const r=im.getBoundingClientRect(), x=r.left+fx*r.width, y=r.top+fy*r.height, o={clientX:x,clientY:y,bubbles:true,pointerId:1,isPrimary:true}; im.dispatchEvent(new PointerEvent('pointerdown',o)); setTimeout(()=>im.dispatchEvent(new PointerEvent('pointerup',o)),ms||400); },2500); }; go(); } }
   P.addEventListener('contextmenu',e=>{ if(e.target.closest('.pic')) e.preventDefault(); });
