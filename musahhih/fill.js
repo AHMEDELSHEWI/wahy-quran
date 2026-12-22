@@ -90,7 +90,10 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
       let L=0, bc=0; const cor=[]; for(let l=3;l<=Math.min(250,(n/3)|0);l++){ let sab=0,saa=0,sbb=0; for(let i=0;i+l<sg.length;i++){ const p=sg[i]-m, q=sg[i+l]-m; sab+=p*q; saa+=p*p; sbb+=q*q; } cor[l]=saa&&sbb?sab/Math.sqrt(saa*sbb):0; }
       let mx=0; for(let l=4;l<cor.length-1;l++) if(cor[l]>cor[l-1]&&cor[l]>=cor[l+1]&&cor[l]>mx) mx=cor[l];
       if(mx>0.45) for(let l=4;l<cor.length-1;l++) if(cor[l]>cor[l-1]&&cor[l]>=cor[l+1]&&cor[l]>=0.85*mx){ L=l; bc=cor[l]; break; }
-      freeZone(a,ba-1); zones.push({x0:ba/w,x1:(bb+1)/w,t:'b',per:L?F(L):0,c:bc}); freeZone(bb+1,b); };
+      // where the last gap lies below the band's own end (paper beside it), the band ends where that gap starts, so its corner meets the
+      // foot of the frame drawn beside it, however much that gap is opened
+      const gl=G[G.length-1]; let ink=0; for(let y=gl[0];y<=gl[1];y++) ink+=rowI(y,ba,bb); const yb2=ink<=(gl[1]-gl[0]+1)*(bb-ba+1)*0.01?F(gl[0]):0;
+      freeZone(a,ba-1); zones.push({x0:ba/w,x1:(bb+1)/w,t:'b',per:L?F(L):0,c:bc,yb2}); freeZone(bb+1,b); };
     side(x0,wa-1,bL); side(wb+1,x1,bR); out.zones=zones; return out; }
   function anaOf(im,key,done){ if(AN.has(key)){ const a=AN.get(key); if(a&&a.then) return null; return a; }
     const go=el=>{ try{ const a=analyse(readPix(el,el.naturalWidth||el.width,el.naturalHeight||el.height)); AN.set(key,a); return a; }catch(e){ return undefined; } };
@@ -175,6 +178,10 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
           put(za,zb,fy0,ya,Fy(fy0),Fy(ya)); put(za,zb,yb,fy1,Fy(yb),Fy(fy1));
           const D0=Fy(ya), D1=Fy(yb);
           // the band's corners at its two ends keep their place and shape; only whole periods from its middle are repeated between them
+          if(z.t==='b'&&z.yb2&&z.yb2>ya&&z.yb2<yb){ const yb=z.yb2, D1b=Fy(yb); put(za,zb,yb,A.ymid[1],D1b,D1); const D1=D1b;
+            if(z.per>0){ const P=z.per, m=Math.floor((yb-ya)/P), hh=m>=7?2:1; if(m-2*hh>=1){ const rest=(yb-ya)-m*P, H1=D0+hh*P*ky, T1=D1-(rest+hh*P)*ky, mm=m-2*hh, nT=Math.max(1,Math.round((T1-H1)/(P*ky))), t=(T1-H1)/nT;
+              put(za,zb,ya,ya+hh*P,D0,H1); for(let k=0;k<nT;k++){ const s0=ya+(hh+(k%mm))*P; put(za,zb,s0,s0+P,H1+k*t,H1+(k+1)*t); } put(za,zb,yb-rest-hh*P,yb,T1,D1); continue; } }
+            put(za,zb,ya,yb,D0,D1); continue; }
           if(z.t==='b'&&z.per>0){ const P=z.per, m=Math.floor((yb-ya)/P), hh=m>=7?2:1; if(m-2*hh>=1){ const rest=(yb-ya)-m*P, H1=D0+hh*P*ky, T1=D1-(rest+hh*P)*ky, mm=m-2*hh, nT=Math.max(1,Math.round((T1-H1)/(P*ky))), t=(T1-H1)/nT;
               put(za,zb,ya,ya+hh*P,D0,H1);
               for(let k=0;k<nT;k++){ const s0=ya+(hh+(k%mm))*P; put(za,zb,s0,s0+P,H1+k*t,H1+(k+1)*t); if(MKS) MKS.push([za,zb,H1+k*t,'#f00']); } put(za,zb,yb-rest-hh*P,yb,T1,D1); if(MKS){ MKS.push([za,zb,T1,'#00f']); MKS.push([za,zb,D1,'#0a0']); MKS.push([za,zb,D0,'#0a0']); } continue; } }
@@ -189,7 +196,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
       if(MKS) for(const q of MKS){ x.fillStyle=q[3]; x.fillRect(DX(q[0]),q[2]*r-1,DX(q[1])-DX(q[0]),2); }
     }catch(e){ off(mp,'draw '+e.message); return; }
     if(pg){ pg.style.marginTop='0px'; const t=wl.getBoundingClientRect().top; const d=top-t; if(Math.abs(d)>0.5) pg.style.marginTop=d+'px'; }
-    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('v16 ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH)+'c'+(z.c||0).toFixed(2):(z.it||[]).length)+'['+Math.round(z.x0*1000)+'-'+Math.round(z.x1*1000)+']').join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' lines '+nl.join('')+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
+    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('v17 ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH)+'c'+(z.c||0).toFixed(2):(z.it||[]).length)+'['+Math.round(z.x0*1000)+'-'+Math.round(z.x1*1000)+']').join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' lines '+nl.join('')+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
     marks(); }
   // the marks on the page (heard words, hidden text, the chosen ayah), copied to the same places
   function marks(){ if(!M||M.mp!==$('mp')) return; const ov=$('pov'), im=$('pimg'), mo=M.wl.querySelector('.ov'); if(!ov||!im||!mo) return;
