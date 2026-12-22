@@ -10,7 +10,9 @@ const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
 const BK={ik:{item:'tkather13_202512',sub:'تفسير ابن كثير - ط أولاد الشيخ',taf:'ar-tafsir-ibn-kathir',nv:15,stem:v=>'tkather'+String(v).padStart(2,'0')},
   bg:{item:'quran-tafsir-baghawi-pdf',sub:'',taf:'ar-tafsir-al-baghawi',nv:8,stem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0')},
   // al-Tabari, Hajr edition ed. al-Turki (archive.org item elshandawily14829): volume files named "... الجزء N .pdf"
-  tb:{item:'elshandawily14829',sub:'',taf:'ar-tafsir-al-tabari',nv:24,tail:26,noq:1,files:/الجزء (\d+) \.pdf$/}}[new URLSearchParams(location.search).get('book')||'ik'];
+  tb:{item:'elshandawily14829',sub:'',taf:'ar-tafsir-al-tabari',nv:24,tail:26,noq:1,files:/الجزء (\d+) \.pdf$/},
+  // al-Qurtubi, al-Risala edition ed. al-Turki (archive.org item quran-tafsir-qurtubi-pdf)
+  qt:{item:'quran-tafsir-qurtubi-pdf',sub:'',taf:'ar-tafseer-al-qurtubi',nv:24,stem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0')}}[new URLSearchParams(location.search).get('book')||'ik'];
 const ITEM=BK.item, SUB=BK.sub, TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/'+BK.taf+'/';
 // the OCR of one page, without keeping it (Cutter.raw keeps every page, too much for a big book)
 async function ocr(S,leaf){ for(const b of S.br){ try{ const r=await fetch('https://'+b+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='
@@ -22,7 +24,9 @@ async function ocr(S,leaf){ for(const b of S.br){ try{ const r=await fetch('http
   const V=[]; for(let v=1;v<=BK.nv;v++){ const stem=BK.stem(v); if(!stem){ log('no vol '+v); continue; }
     const S={item:ITEM,br:[br],dir:m.dir+(SUB?'/'+SUB:''),stem}; let n=0, off=0;
     try{ const pn=await fetch('https://'+m.server+m.dir+'/'+(SUB?encodeURIComponent(SUB)+'/':'')+encodeURIComponent(stem)+'_page_numbers.json').then(r=>r.json()); const P=pn.pages||[]; n=P.length;
-      const c={}; for(const x of P){ const pg=parseInt(x.pageNumber,10); if(pg>0){ const d=x.leafNum-pg; c[d]=(c[d]||0)+1; } } off=+Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]; }catch(e){ log('pn '+v+' '+e); }
+      const c={}; for(const x of P){ const pg=parseInt(x.pageNumber,10); if(pg>0){ const d=x.leafNum-pg; c[d]=(c[d]||0)+1; } } off=+Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]; }catch(e){ // (no page numbers on the archive: the last leaf is the last one with a picture)
+      const has=l=>new Promise(ok=>{ const i=new Image(); i.onload=()=>ok(i.naturalWidth>1); i.onerror=()=>ok(false); i.src='https://archive.org/download/'+ITEM+'/'+(SUB?encodeURIComponent(SUB)+'/':'')+encodeURIComponent(stem+'_jp2.zip')+'/'+encodeURIComponent(stem+'_jp2')+'/'+encodeURIComponent(stem+'_'+String(l).padStart(4,'0')+'.jp2')+'&ext=jpg&reduce=5'; });
+      let a=0, z=1200; while(z-a>1){ const m=(a+z)>>1; if(await has(m)) a=m; else z=m; } n=a+1; off=-1; log('vol '+v+' leaves '+n); }
     V.push({S,n,off,vol:v}); }
   log('vols '+V.map(x=>x.n+'/'+x.off).join(' '));
   // every page's OCR, 12 at a time
