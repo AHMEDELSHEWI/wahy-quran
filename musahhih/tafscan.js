@@ -31,7 +31,7 @@
       name:'جامع البيان عن تأويل آي القرآن (تفسير الطبري)',ed:'تحقيق عبد الله بن عبد المحسن التركي، دار هجر'},
     // al-Qurtubi, al-Risala edition ed. al-Turki (archive.org item quran-tafsir-qurtubi-pdf): data/qurtubi-idx.json by ik-builder.html?book=qt
     'ar-tafseer-al-qurtubi':{item:'quran-tafsir-qurtubi-pdf',br:['ia903105','ia803105'],dir:'/14/items/quran-tafsir-qurtubi-pdf',
-      vols:VOLS_QT,vstem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0'),ik:'data/qurtubi-idx.json?v=1',cut:1,vocab:'ar-tafseer-al-qurtubi',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
+      vols:VOLS_QT,vstem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0'),ik:'data/qurtubi-idx.json?v=2',cut:1,vocab:'ar-tafseer-al-qurtubi',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
       name:'الجامع لأحكام القرآن (تفسير القرطبي)',ed:'تحقيق عبد الله بن عبد المحسن التركي، مؤسسة الرسالة'},
     // al-Jalalayn ed. Qabawa beside the mushaf page (archive.org item quran-tafsir-jalalayn-pdf): one page for each page of the mushaf, but the tafsir of an
     // ayah may stand on the page before or after its own; data/jalalayn-idx.json gives, per surah, [from ayah, how many pages off] (from ik-builder.html?book=jl)
