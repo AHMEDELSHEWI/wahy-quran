@@ -41,10 +41,14 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
   function anaOf(im,key,done){ if(AN.has(key)){ const a=AN.get(key); if(a&&a.then) return null; return a; }
     const go=el=>{ try{ const a=analyse(readPix(el,el.naturalWidth||el.width,el.naturalHeight||el.height)); AN.set(key,a); return a; }catch(e){ return undefined; } };
     const a=go(im); if(a!==undefined) return a;
-    // a picture from another site without leave to read it: its small copy is read instead, with leave
-    let u=''; try{ if(window.RiwPage&&im.closest&&im.closest('.pic')) u=RiwPage.small(typeof page!=='undefined'?page:0); }catch(e){}
-    if(!u){ AN.set(key,null); return null; }
-    const p=new Promise(res=>{ const t=new Image(); t.crossOrigin='anonymous'; t.onload=()=>{ const r=go(t); AN.set(key,r||null); res(); done(); }; t.onerror=()=>{ AN.set(key,null); res(); }; t.src=u; });
+    // a picture from another site without leave to read it (the archive's plain page pictures): the same page from the archive's
+    // routes that do give leave (the ones wordmap.js reads its words from), or else the small copy
+    const pg0=typeof page!=='undefined'?page:0; let lay=null; try{ lay=window.RiwPage&&RiwPage.lay(pg0); }catch(e){}
+    const p=(async()=>{ let us=[];
+      try{ if(lay&&lay.arch&&window.WordMap&&WordMap.archiveUrls) us=await WordMap.archiveUrls(...lay.arch); }catch(e){}
+      try{ const sm=window.RiwPage&&RiwPage.small(pg0); if(sm) us.push(sm); }catch(e){}
+      for(const u0 of us){ const u=String(u0).split('#')[0]; try{ const r=await fetch(u,{mode:'cors',credentials:'omit'}); if(!r.ok) continue; const bm=await createImageBitmap(await r.blob()); const a=go(bm); if(a){ AN.set(key,a); done(); return; } }catch(e){} }
+      AN.set(key,null); })();
     AN.set(key,p); return null; }
   // ---- the map from the page's own height (0..1) to the screen, and back ----
   function fwd(L,f){ for(const s of L) if(f<=s[1]) return s[2]+(f-s[0])/(s[1]-s[0]||1)*(s[3]-s[2]); const s=L[L.length-1]; return s[3]+(f-s[1])*(s[3]-s[2])/((s[1]-s[0])||1); }
