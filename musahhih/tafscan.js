@@ -58,7 +58,7 @@
       name:'تفسير القرآن الكريم للشيخ ابن عثيمين',ed:'محمد بن صالح العثيمين'},
     // (not shown until its index is made) 
     'tafsir-ibn-al-qayyim':{item:'BEDIUETTEFSR02IbnQajjimElDewzijje',br:['ia803209','ia903209'],dir:'/27/items/BEDIUETTEFSR02IbnQajjimElDewzijje',
-      vols:[[452,1],[460,-1],[470,-1]],vstem:v=>"BEDĀI'U ET-TEFSĪR   0"+v+'   -   Ibn Qajjim el-Džewzijje',ik:'data/ibnqayyim-idx.json?v=1',al:1,pick:1,sparse:1,cut:1,vocab:'tafsir-ibn-al-qayyim',onecol:1,fgap:1,ctop:1,notes:1,wnotes:1,nofst:1,tend:1,span:66,head:235,
+      vols:[[452,1],[460,-1],[470,-1]],vstem:v=>"BEDĀI'U ET-TEFSĪR   0"+v+'   -   Ibn Qajjim el-Džewzijje',ik:'data/ibnqayyim-idx.json?v=2',al:1,pick:1,sparse:1,cut:1,vocab:'tafsir-ibn-al-qayyim',onecol:1,fgap:1,ctop:1,notes:1,wnotes:1,nofst:1,tend:1,span:66,head:235,
       name:'بدائع التفسير الجامع لما فسّره الإمام ابن قيّم الجوزية',ed:'جمع يسري السيد محمد، راجعه صالح أحمد الشامي، دار ابن الجوزي'},
     'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
     ,
