@@ -1,0 +1,1 @@
+(async()=>{ for(const x of require('./todo4.json').items){ const r=await fetch(x.u,{headers:{range:'bytes=1000000-1000999',origin:'https://ahmedelshewi.github.io'}}); await r.arrayBuffer(); console.log(x.i,r.status,r.headers.get('content-type'),r.headers.get('content-range'),r.headers.get('access-control-allow-origin')); } })().catch(e=>console.log(e.message));
