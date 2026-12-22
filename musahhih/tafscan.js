@@ -69,13 +69,13 @@
   };
   // the books of the words' meanings (gharib.js gives their words; b = the book's number there): data/gharib-<b>.json, made by ik-builder.html?book=gh&gh=<b>&id=<item>&al=1, holds the
   // line where the ayah's words begin
-  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=6',al:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
+  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=7',al:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
   // al-Siraj by al-Khudayri (King Saud University, 2nd ed. 1435): a table of ayah, word and meaning; Kalimat al-Quran by Makhluf (Dar Ibn Hazm, 1418), in colour
   GH(491,{item:'20210319_20210319_1458',br:['ia601805','ia801805'],dir:'/26/items/20210319_20210319_1458',st:'السراج في بيان غريب القرآن',n:350,o:-1,last:351,tab:[110,2770,630,4560,0,0,100,1],name:'السراج في بيان غريب القرآن',ed:'محمد بن عبد العزيز الخضيري، كرسي القرآن الكريم وعلومه بجامعة الملك سعود، الطبعة الثانية ١٤٣٥هـ'});
   GH(1424,{item:'bensaoud_gmail_1418',br:['ia801805','ia601805'],dir:'/9/items/bensaoud_gmail_1418',st:'كلمات القرآن.. تفسير وبيان - حسنين محمد مخلوف (1418) دار ابن حزم ، بالألوان',n:417,o:0,last:416,tab:[100,1850,505,2520,0,0,60,1],name:'كلمات القرآن تفسير وبيان',ed:'حسنين محمد مخلوف، دار ابن حزم، ١٤١٨هـ'});
   // Tadhkirat al-Arib by Ibn al-Jawzi (ed. Tariq Fathi al-Sayyid, Dar al-Kutub al-Ilmiyya) and al-Tibyan by Ibn al-Ha'im (ed. Dahi Abd al-Baqi, Dar al-Gharb al-Islami 2003), both with their notes
   GH(208,{item:'aakamel18_gmail_20190217_2033',br:['ia801604','ia601604'],dir:'/2/items/aakamel18_gmail_20190217_2033',st:'تذكرة الأريب في تفسير الغريب',n:480,o:-1,last:479,cw:3010,para:60,name:'تذكرة الأريب في تفسير الغريب',ed:'ابن الجوزي، تحقيق طارق فتحي السيد، دار الكتب العلمية'});
-  GH(327,{item:'TMI0120',br:['ia800107','ia600107'],dir:'/16/items/TMI0120',st:'TMI0120',n:506,o:-1,last:505,cw:1010,para:40,name:'التبيان في تفسير غريب القرآن',ed:'ابن الهائم، تحقيق ضاحي عبد الباقي محمد، دار الغرب الإسلامي، الطبعة الأولى ٢٠٠٣م'});
+  GH(327,{item:'TMI0120',br:['ia800107','ia600107'],dir:'/16/items/TMI0120',st:'TMI0120',n:506,o:-1,last:505,cw:1010,para:40,rot:{310:1},name:'التبيان في تفسير غريب القرآن',ed:'ابن الهائم، تحقيق ضاحي عبد الباقي محمد، دار الغرب الإسلامي، الطبعة الأولى ٢٠٠٣م'});
   // which commentary each poem has, and its index
   const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'}};
 
@@ -119,6 +119,8 @@
     let [f,v,leaf]=L[k]; if(at) leaf=at[0]; const slug=vol(book,v), S=SCANS[slug]; let t=ge||(k+1<L.length?L[k+1][0]-1:suraLen(s));
     let nx=null; const nn=k+1<L.length?[s,L[k+1]]:(I[s]&&I[s][0]?[s+1,I[s][0]]:null);
     if(nn&&nn[1][1]===v){ const M=I[nn[0]-1], j=M.indexOf(nn[1]); nx={s:nn[0],f:nn[1][0],t:j+1<M.length?M[j+1][0]-1:suraLen(nn[0]),pg:nn[1][2],y:nn[1][3]}; }
+    // (a book whose passages were cut beforehand from its pages' pictures, line by line, each with the notes its own numbers call)
+    if(L[k][5]) return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:L[k][5]};
     // (a book printed as a table, a line for each word: the lines from the ayah's first to the next ayah's, across the page's whole width, the table's own head left out)
     if(B.tab){ const [x0,x1,y0,y1,ex]=B.tab, nq=nn&&nn[1], P=[], el=nq?nq[2]:leaf, ey=nq?(nn[0]===s?nq[3]+ex:Math.min(nq[3],nq[3]-B.tab[5])):y1; for(let l=leaf;l<=Math.min(el,leaf+4);l++){ const a0=l===leaf?(B.tab[7]?L[k][3]:Math.max(y0,L[k][3]-16)):y0, b0=l===el?Math.min(y1,ey):y1; if(b0-a0>B.tab[6]) P.push([l,x0,a0,x1,b0]); } return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:P.length?P:[[leaf,x0,Math.max(y0,L[k][3]-16),x1,y1]]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
@@ -148,7 +150,7 @@
   const one1=(u,cors)=>new Promise((ok,no)=>{ const im=new Image(); if(cors) im.crossOrigin='anonymous'; im.onload=()=>im.naturalWidth>1?ok(im):no(new Error('empty')); im.onerror=()=>no(new Error('img')); im.src=u; });
   // the page's address that answered, at half size (big=0) or full size (big=1)
   function pic(slug,l,big){ const k=slug+'|'+l+'|'+big; if(!PIC.has(k)) PIC.set(k,(async()=>{ const S=SCANS[slug]; let er;
-      for(const [u,c] of [[uDL(S,l,big?0:1),1],[uII(S,l),1],...S.br.map((b,i)=>[uBR(S,l,i),0])]){ try{ const im=await one1(u,c); return {u,c,half:/&reduce=1$/.test(u)}; }catch(e){ er=e; } } throw er; })().catch(e=>{ PIC.delete(k); throw e; }));
+      for(const [u,c] of [[uDL(S,l,big?0:1),1],[uII(S,l),1],...S.br.map((b,i)=>[uBR(S,l,i),0])]){ try{ const im=await one1(u,c), half=/&reduce=1$/.test(u); if(S.rot&&S.rot[l]&&im.naturalWidth>im.naturalHeight){ const c1=document.createElement('canvas'), w=im.naturalWidth, h=im.naturalHeight; c1.width=h; c1.height=w; const g=c1.getContext('2d'); g.translate(0,w); g.rotate(-Math.PI/2); g.drawImage(im,0,0); const b=await new Promise(ok=>c1.toBlob(ok,'image/png')); return {u:URL.createObjectURL(b),c:1,half}; } return {u,c,half}; }catch(e){ er=e; } } throw er; })().catch(e=>{ PIC.delete(k); throw e; }));
     return PIC.get(k); }
   function put(img,p){ if(p.c) img.crossOrigin='anonymous'; else img.removeAttribute('crossorigin'); img.dataset.half=p.half?1:0; img.src=p.u; }
   // a page's (or a piece's) picture: half size first, then full size once it is near the screen
