@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>ik builder</title>
 <style>body{font:13px monospace;margin:8px}#j{display:none}#o,#j{white-space:pre-wrap;word-break:break-all}</style><div id="o"></div><div id="j"></div>
-<script src="cutter.js?v=62"></script><script src="px.js?v=1"></script><script src="gharib-fix.js"></script><script src="gharib.js"></script>
+<script src="cutter.js?v=63"></script><script src="px.js?v=1"></script><script src="gharib-fix.js"></script><script src="gharib.js"></script>
 <script>
 // A test tool, not part of the program. It reads the OCR lines of the 15 volumes of Ibn Kathir (Awlad al-Shaykh edition,
 // archive.org item tkather13_202512) and finds, in order, the page where each of Ibn Kathir's passages starts, by the
@@ -22,7 +22,7 @@ const BK={ik:{item:'tkather13_202512',sub:'تفسير ابن كثير - ط أو�
   // Ibn Uthaymin: one item of the archive for each surah printed (?book=ut)
   ut:{items:[...Array(73)].map((x,i)=>{ const n=i+1; return String(n).padStart(2,'0')+'.0_20210520'+(n<=5?'_20210520_1050':n<=15?'_20210520_1051':n<=25?'_20210520_1052':n<=30?'_20210520_1053':n<=32?'_20210520':''); }),sub:'',taf:'tafsir-ibn-uthaymeen',nv:73},
   iq:{item:'BEDIUETTEFSR02IbnQajjimElDewzijje',sub:'',taf:'tafsir-ibn-al-qayyim',nv:3,files:/(\d+)[^\d]*\.pdf$/}}[new URLSearchParams(location.search).get('book')||'ik']||(q=>({item:q.get('id'),sub:q.get('sub')||'',gh:+q.get('gh'),taf:q.get('taf')||'',nv:+(q.get('nv')||1),files:new RegExp(q.get('re')||'()\\.pdf$')}))(new URLSearchParams(location.search));
-const HD=new URLSearchParams(location.search).get('hd');
+const HD=new URLSearchParams(location.search).get('hd'), RD=HD||new URLSearchParams(location.search).get('rows');
 const ITEM=BK.item, SUB=BK.sub, TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/'+BK.taf+'/';
 // the OCR of one page, without keeping it (Cutter.raw keeps every page, too much for a big book)
 async function ocr(S,leaf){ const N=S.br.length; for(let t=0;t<N+1;t++){ const b=S.br[(leaf+t)%N]; try{ const r=await fetch('https://'+b+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='
@@ -69,9 +69,12 @@ async function heads(L,V,X){ const d=await fetch('data/hafs.json?v=2').then(r=>r
 // best way through both in the same order
 function rowsGh(L,M,V,X){ const N=Cutter.norm, E=[]; for(const [k,Z] of M){ const [s,a]=k.split(':').map(Number); Z.filter(e=>e.b===BK.gh).forEach((e,i)=>E.push({s,a,i,T:X.tri(N(e.t+' '+e.m).split(' ').filter(Boolean))})); } E.sort((x,y)=>x.s-y.s||x.a-y.a||x.i-y.i); const n=E.length;
   const DF=new Map(), INV=new Map(); E.forEach((e,i)=>{ for(const x of e.T){ DF.set(x,(DF.get(x)||0)+1); let z=INV.get(x); if(!z) INV.set(x,z=[]); z.push(i); } }); const wt=x=>Math.log(n/(DF.get(x)||n)), W=E.map(e=>{ let w=0; for(const x of e.T) w+=wt(x); return w; });
+  const DBG=new URLSearchParams(location.search).get('dbg'); if(DBG) for(const x of DBG.split(',')) for(const l of L) if(l.leaf===+x) log(l.leaf+'.'+l.y+' '+(l.r||l.w).join(' '));
+  // (the number of the ayah printed in the row, read on the line itself or on a line beside it at the same height)
+  const AD='٠١٢٣٤٥٦٧٨٩', nm=l=>(l.r||[]).map(x=>x.replace(/[٠-٩]/g,d=>AD.indexOf(d))).filter(x=>/^\d{1,3}$/.test(x)).map(Number), NU=L.map(nm); L.forEach((l,k)=>{ for(let j=k-1;j>=0&&j>k-4&&L[j].leaf===l.leaf;j--) if(Math.abs(L[j].y-l.y)<22){ const z=NU[j]; for(const x of NU[k]) if(!z.includes(x)) z.push(x); for(const x of z) if(!NU[k].includes(x)) NU[k].push(x); } });
   const best=new Float32Array(n), bi=new Array(n).fill(null); let used=0;
-  L.forEach((l,k)=>{ const Q=X.tri(l.w), sc=new Map(); let w=0; for(const x of Q){ const v=DF.has(x)?wt(x):4; w+=v; for(const i of INV.get(x)||[]) sc.set(i,(sc.get(i)||0)+v); } if(Q.size<3) return; const up=[]; let b=0, bn=null, j=0; const K=[...sc].filter(([i,v])=>v/Math.min(w,W[i]||1)>0.34&&v>9).sort((x,y)=>x[0]-y[0]);
-    for(const [i,v] of K){ while(j<=i){ if(best[j]>b){ b=best[j]; bn=bi[j]; } j++; } const q=v/Math.min(w,W[i]||1), g=(q-0.3)*Math.min(1,v/30); up.push([i,b+g,{k,i,q,p:bn}]); } for(const [i,v,o] of up) if(v>best[i]){ best[i]=v; bi[i]=o; } if(K.length) used++; });
+  L.forEach((l,k)=>{ const Q=X.tri(l.w), sc=new Map(); let w=0; for(const x of Q){ const v=DF.has(x)?wt(x):4; w+=v; for(const i of INV.get(x)||[]) sc.set(i,(sc.get(i)||0)+v); } if(Q.size<3) return; const up=[]; let b=0, bn=null, j=0; const NM=NU[k], fit=i=>!NM.length?0:NM.includes(E[i].a)?1:-1; const K=[...sc].filter(([i,v])=>{ const q=v/Math.min(w,W[i]||1); return fit(i)>0?q>0.2&&v>5:q>0.34&&v>9; }).sort((x,y)=>x[0]-y[0]);
+    for(const [i,v] of K){ while(j<=i){ if(best[j]>b){ b=best[j]; bn=bi[j]; } j++; } const q=v/Math.min(w,W[i]||1), f=fit(i), g=(q-(f>0?0.1:0.3))*Math.min(1,v/30)+(f>0?0.35:f<0?-0.12:0); if(g<=0) continue; up.push([i,b+g,{k,i,q,p:bn}]); } for(const [i,v,o] of up) if(v>best[i]){ best[i]=v; bi[i]=o; } if(K.length) used++; });
   let e=0; for(let i=1;i<n;i++) if(best[i]>best[e]) e=i; const P=[]; for(let p=bi[e];p;p=p.p) P.push(p); P.reverse(); const at=new Array(n).fill(-1); for(const p of P) if(at[p.i]<0) at[p.i]=p.k; const lastOf=new Map(); for(const p of P) lastOf.set(p.i,p.k);
   // an ayah's first line: its first entry's, or, when that one was not read, the line after the last one read before it, if no more lines stand between than entries
   const R={}; let prev=-1, pe=-1, ay=0, all=0; for(let i=0;i<n;){ let z=i; while(z<n&&E[z].s===E[i].s&&E[z].a===E[i].a) z++; all++; let f=i; while(f<z&&at[f]<0) f++; if(f<z){ let li=at[f]; if(f>i&&prev>=0&&li-prev-1<=(f-pe-1)*3+1) li=prev+1; while(li>0&&L[li-1].leaf===L[li].leaf&&L[li].y-L[li-1].y<18&&li-1>prev) li--; (R[E[i].s]=R[E[i].s]||[]).push(E[i].a+'.'+V[L[li].v].vol+'.'+L[li].leaf+'.'+L[li].y); ay++; }
@@ -154,7 +157,7 @@ function align(L,GS,V,X,pre,Q){
   // the lines of each volume are kept in the browser's cache storage, so a second run reads no page again
   const X=Cutter._, q=[], PL={}, CS=await caches.open('ikb-lines-v3'); let done=0;
   for(let vi=0;vi<V.length;vi++){ const key='https://ikb.local/'+ITEM+'/'+V[vi].vol, hit=await CS.match(key);
-    if(hit&&!HD){ const o=JSON.parse(await new Response(hit.body.pipeThrough(new DecompressionStream('gzip'))).text()); for(const k in o) PL[vi+':'+k]=o[k].map(l=>({w:l.w,leaf:l.leaf,y:l.y,v:vi})); V[vi].cached=1; continue; }
+    if(hit&&!RD){ const o=JSON.parse(await new Response(hit.body.pipeThrough(new DecompressionStream('gzip'))).text()); for(const k in o) PL[vi+':'+k]=o[k].map(l=>({w:l.w,leaf:l.leaf,y:l.y,v:vi})); V[vi].cached=1; continue; }
     for(let lf=1;lf<V[vi].n;lf++) q.push([vi,lf]); }
   log('cached vols '+V.filter(x=>x.cached).length);
   // (each volume is kept as soon as it is read, so a run that is cut short goes on from there)
@@ -164,7 +167,7 @@ function align(L,GS,V,X,pre,Q){
   if(navigator.storage&&navigator.storage.estimate){ const e=await navigator.storage.estimate(); log('room '+Math.round((e.quota-e.usage)/1e6)+' of '+Math.round(e.quota/1e6)+' MB'); }
   const save=async vi=>{ const o={}; for(let lf=1;lf<V[vi].n;lf++){ const a=PL[vi+':'+lf]; if(a) o[lf]=a.map(l=>({w:l.w,leaf:l.leaf,y:l.y})); } for(let t=0;t<3;t++) try{ const z=await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('gzip'))).blob(); await CS.put('https://ikb.local/'+ITEM+'/'+V[vi].vol,new Response(z)); log('kept '+V[vi].vol+' '+Math.round(z.size/1e3)+' KB'); return; }catch(e){ if(t===2) log('cache '+V[vi].vol+' '+e); await new Promise(r=>setTimeout(r,2000)); } };
   await Promise.all([...Array(24)].map(async()=>{ while(q.length){ const [vi,lf]=q.shift(); try{ const d=await ocr(V[vi].S,lf);
-      PL[vi+':'+lf]=X.lines({...V[vi].S,tall:1,onecol:1,fgap:BK.fgap?1:0,head:BK.head||0},d,lf,null).map(l=>({w:l.w,leaf:l.leaf,y:l.y0,v:vi,r:HD?l.r:0})); }catch(e){} left[vi]--; if(!left[vi]) await save(vi); if(++done%500===0) log('pages '+done+'/'+(done+q.length)); } }));
+      PL[vi+':'+lf]=X.lines({...V[vi].S,tall:1,onecol:1,fgap:BK.fgap?1:0,head:BK.head||0},d,lf,null).map(l=>({w:l.w,leaf:l.leaf,y:l.y0,v:vi,r:RD?l.r:0})); }catch(e){} left[vi]--; if(!left[vi]) await save(vi); if(++done%500===0) log('pages '+done+'/'+(done+q.length)); } }));
   // one stream of lines through the whole book
   const H=new URLSearchParams(location.hash.slice(1)), TAIL=+(H.get('tail')||BK.tail||0), NOQ=H.get('noq')!=null?+H.get('noq'):(BK.noq||0);
   // (a volume's last pages may be its table of contents, which repeats the passages' headings: left out)
