@@ -315,7 +315,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(z>0){ const c=X[z], k=kw(c), c0=k?sc(c):0; for(let i=z-1;i>=Math.max(0,z-(k?7:5));i--) if(kw(X[i])&&(!k||sc(X[i])>=0.35&&sc(X[i])>=c0-0.25)){ up0=X[i]; break; } }
       // (that line's own words were misread: up over the lines whose letters are mostly those of the passage's ayat)
       if(!up0&&z>0&&!kw(X[z])){ let A=[]; for(let x=o.f;x<=(o.t||o.f);x++) A=A.concat(norm(o.AY(o.s,x)||'').split(' ').filter(Boolean)); const Q=tri(A), sh=l=>{ const Y=tri(l.w); if(Y.size<6) return 0; let n=0; for(const x of Y) if(Q.has(x)) n++; return n/Y.size; };
-        for(let i=z-1;i>=Math.max(0,z-18)&&sh(X[i])>=0.3;i--) up0=X[i]; }
+        for(let i=z-1;i>=Math.max(0,z-18)&&sh(X[i])>=0.3;i--) up0=X[i];
+        // (or the height given stands inside a paragraph: a passage opens a paragraph, which stands off the line above it, so the cut goes up to the paragraph's first line)
+        if(!up0) for(let i=z-1;i>=Math.max(0,z-6)&&X[i+1].y0-X[i].y0<=107&&X[i+1].y0-X[i].y0>40;i--){ up0=X[i]; if(kw(X[i])) break; } }
       if(window.CUTLOG) window.CUTLOG.push({y:o.y,at:L[a.i].y0,c:L[a.i].c,z,W,up:up0&&up0.y0,X:X.map(l=>[l.y0,l.c,kw(l)?1:0,+sc(l).toFixed(2),l.w.slice(0,4).join(' ')])});
       if(up0) while(a.i>0&&L[a.i-1].leaf===up0.leaf&&L[a.i-1].c===L[a.i].c&&L[a.i-1].y0>=up0.y0) a.i--; }
     let end=-1, incl=false, b=null, byLead=false;
