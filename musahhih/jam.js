@@ -487,10 +487,11 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 #jamD .ps span.p1{background:#fff2c2;color:var(--ink)}
 #jamD .ok{margin:10px 2px 2px;font-size:15px;color:var(--soft)}
 #jamD .ok b{color:var(--green)}
-#jamD .it{border-top:1px solid var(--line);padding:3px 0 5px;line-height:2.15}
+#jamD .it{border-top:1px solid var(--line);padding:2px 0 4px;line-height:2.05}
 #jamD .it .jl button{display:inline;min-height:0;font:inherit;font-size:16px;border:0;border-radius:8px;background:none;padding:0;margin:0;color:var(--ink);text-align:start}
 #jamD .it .no{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:11px;background:var(--green);color:#fff;font-size:13px;text-align:center;padding:0 4px;box-sizing:border-box;margin-inline-end:6px}
-#jamD .it .jl .h{white-space:normal}
+#jamD .it .jl .h{cursor:pointer;font-size:16px;border-radius:8px}
+#jamD .it .jl .h[aria-expanded=true]{background:#eaf4ee}
 #jamD .it .h b{color:var(--green)}
 #jamD .it .jl small{color:var(--soft);font-size:14px}
 #jamD .it .jl u{text-decoration:none;font-family:'Amiri Quran Local',serif;color:#b3261e;font-size:21px;padding-inline:2px 5px}
@@ -512,7 +513,7 @@ function dlg(){ let d=document.getElementById('jamD'); if(d) return d; try{ wind
   d.querySelector('.x').onclick=()=>d.close(); document.body.appendChild(d);
   let tm=0; const Q=d.querySelector('#jamQ'); Q.oninput=()=>{ clearTimeout(tm); tm=setTimeout(hits,220); };
   Q.onkeydown=e=>{ if(e.key==='Enter'){ clearTimeout(tm); hits(); const b=d.querySelector('#jamH .hit'); if(b) b.click(); Q.blur(); } };
-  d.addEventListener('click',click); return d; }
+  d.addEventListener('click',click); d.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches('span[data-f]')){ e.preventDefault(); e.target.click(); } }); return d; }
 
 let HT=[];
 function hits(){ const d=dlg(), v=d.querySelector('#jamQ').value.trim(), H=d.querySelector('#jamH'); HT=[]; if(!v){ H.innerHTML=''; return; }
@@ -561,7 +562,7 @@ function draw(){ const d=dlg(); const kb=kub(); head(); const O=d.querySelector(
       let st=null; G.forEach(g=>{ const q=g.w.findIndex(r=>r.i===it.from); if(q>=0){ st=g.w.splice(q,1)[0]; st.k=ds.includes(g.k)?'':g.k; } });
       const zb=(r,k)=>'<button data-z="'+r.z.join()+'" data-n="'+n+'" aria-expanded="false"><u>'+esc(r.t||'—')+'</u>'+(k?'<small>'+esc(sh(k))+'</small>':'')+'</button> ';
       h+='<div class="it" data-n="'+n+'"><div class="jl"><span class="no">'+AR(it.n)+'</span>'+(st?zb(st,''):'<button data-f="'+n+'"><u class="k">'+esc(T[it.from]||T.slice(it.from).find(Boolean)||'')+'</u></button> ')
-        +'<button class="h" data-f="'+n+'" aria-expanded="false">'+(full?'<b>'+(S.m>0?'القراء السبعة':'القراء العشرة')+'</b>':(L=>L[0]+(L.length>1?' <small>ومعه</small> '+L.slice(1).join('، '):''))(w.map(x=>'<b>'+esc(x.n)+'</b>'+(x.d?' <small>('+esc(sh(x.d.split(' | ').join(' أو ')))+')</small>':''))))+(dd&&!full?' <small>('+esc(sh(dd))+')</small>':'')+(it.dq.length?' <small>، اختلف المحررون في هذا الوجه</small>':'')+'</button> '+(st&&st.k?'<small>'+esc(sh(st.k))+'</small> ':'');
+        +'<span class="h" role="button" tabindex="0" data-f="'+n+'" aria-expanded="false">'+(full?'<b>'+(S.m>0?'القراء السبعة':'القراء العشرة')+'</b>':(L=>L[0]+(L.length>1?' <small>ومعه</small> '+L.slice(1).join('، '):''))(w.map(x=>'<b>'+esc(x.n)+'</b>'+(x.d?' <small>('+esc(sh(x.d.split(' | ').join(' أو ')))+')</small>':''))))+(dd&&!full?' <small>('+esc(sh(dd))+')</small>':'')+(it.dq.length?' <small>، اختلف المحررون في هذا الوجه</small>':'')+'</span> '+(st&&st.k?'<small>'+esc(sh(st.k))+'</small> ':'');
       G.forEach(g=>g.w.forEach((r,q)=>{ h+=zb(r,q===g.w.length-1?g.k:''); })); h+=(it.rv?'<span class="rv">للمراجعة</span>':'')+'</div></div>'; });
     h+='<div class="nt">الكلمة الأولى في البند موضع الرجوع. اضغط أي كلمة لترى شاهدها، واسم القارئ لترى قراءته كاملة.<details><summary>معاني الاختصار، وما لا يشمله الجمع</summary>القصر والتوسط والإشباع بلا قيد: في المدّ المنفصل. ولا يشمل الجمع العارضَ للسكون، ولا الرومَ والإشمام في غير وقف حمزة وهشام، '+(kb?'ولا مراتبَ المد غير الثلاث، ولا التكبير. وضُبط تركيب الأوجه على «مختصر قواعد التحرير» لجابر المصري و«فريدة الدهر» لمحمد إبراهيم سالم':'ولا مدَّ عاصم خمسًا')+'. وما كُتب عليه «للمراجعة» فيه تفصيل، فاعرضه على شيخك.</details></div>';
     O.innerHTML=h; }).catch(()=>{ O.innerHTML='<div class="ok">تعذّر تحميل بيانات الجمع، فتأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; }); }
@@ -576,7 +577,7 @@ async function evid(b){ const d=b.closest('.it'), it=R.items[+b.dataset.n]; if(s
     for(const x of t.b||[]){ if(sn[x]) continue; sn[x]=1; const k=x[0]==='S'?'shatibiyya':x[0]==='D'?'durrah':'tayyiba'; try{ const L=await matn(k), v=L[+x.slice(1)]; if(v) e.insertAdjacentHTML('beforeend','<div class="bt">'+esc(v[0])+'<br>'+esc(v[1])+'<small>'+(k==='shatibiyya'?'الشاطبية':k==='durrah'?'الدرة':'الطيبة')+'، البيت '+AR(x.slice(1))+'</small></div>'); }catch(q){} } }
   if(rv) e.insertAdjacentHTML('beforeend','<div class="rv" style="display:inline-block;white-space:normal">للمراجعة على شيخك</div>'); }
 
-function click(e){ const t=e.target, b=t.closest('button,[data-w]'); if(!b) return; const x=b.dataset;
+function click(e){ const t=e.target, b=t.closest('button,[data-w],[data-f]'); if(!b) return; const x=b.dataset;
   if(x.h!=null){ const o=HT[+x.h]; dlg().querySelector('#jamH').innerHTML=''; dlg().querySelector('#jamQ').value=''; set(o); return; }
   if(x.pk){ pick=pick===x.pk?'':x.pk; grp=-1; head(); return; }
   if(x.g!=null){ grp=+x.g; head(); return; }
