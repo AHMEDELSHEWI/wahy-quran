@@ -9,7 +9,7 @@ window.Gharib = (() => {
   // the order the books are shown in: the plainest first
   const ORDER = [491, 1424, 208, 327], FIX = window.GHARIB_FIX || { text: [], word: {}, hamza: '', hold: [], books: [491, 1424], also: [] };
   let IDX = null, LOADING = null, VERSION = '';
-  const LOG = { text: [], word: [], hold: [], hamza: new Map(), marks: new Map() };   // which corrections were laid on (gharib-probe.html checks them)
+  const LOG = { text: [], word: [], hold: [], hamza: new Map(), marks: new Map(), vowel: new Set() };   // which corrections were laid on (gharib-probe.html checks them)
   async function raw() {
     let res = null;
     try { const c = await caches.open(CACHE); res = await c.match(URL_); if (!res) { const r = await fetch(URL_); if (!r.ok) throw new Error('http ' + r.status); await c.put(URL_, r.clone()); res = r; } }
@@ -37,6 +37,7 @@ window.Gharib = (() => {
     return out;
   }
   const MK = new Map((FIX.marks || '').normalize('NFC').split(' ').filter(Boolean).map(p => p.split('>')));
+  const VW = new Map(); (FIX.vowel || '').normalize('NFC').split('|').filter(Boolean).forEach(z => { const [k, p] = z.split(' '); if (!VW.has(k)) VW.set(k, []); VW.get(k).push(p.split('>')); });
   const AR = s => s.replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   function brackets(m) { // a bracket with no partner is dropped
     for (const [a, b] of ['()', '«»', '﴿﴾', '[]']) { const st = [], bad = new Set(); [...m].forEach((c, i) => { if (c === a) st.push(i); else if (c === b) { if (st.length) st.pop(); else bad.add(i); } }); st.forEach(i => bad.add(i)); if (bad.size) m = [...m].filter((c, i) => !bad.has(i)).join(''); }
@@ -62,6 +63,7 @@ window.Gharib = (() => {
     e.m = tidy(e.m, e.b); e.t = tidy(e.t, 0);
     if (e.b === 491) {
       e.m = e.m.replace(/فيِ(?![\u0600-\u06FF])/g, 'فِي').replace(/[\u0621-\u0652\u0670]+/g, t => { if (MK.has(t)) { LOG.marks.set(t, k); return MK.get(t); } return hamza(t, k); });
+      for (const [a, z] of VW.get(k) || []) if (e.m.includes(a)) { e.m = e.m.split(a).join(z); LOG.vowel.add(k + ' ' + a); }
       const w = FIX.word[k]; if (w) { const nb = bare(w), L = nb.length; e.m = e.m.replace(new RegExp([...nb].map(c => c === ' ' ? '\\s+' : c + '[' + HK + ']*').join(''), 'g'), (x, i, all) => /[\u0621-\u0652]/.test(all[i - 1] || ' ') || /[\u0621-\u064A]/.test(all[i + x.length] || ' ') ? x : (x !== w && LOG.word.push(k + ' ' + x + ' > ' + w), w)); }
     }
     for (const [r, i] of T_.get(e.b + '|' + k) || []) if (holds(e.t, r[2])) { LOG.text.push([i, e.t, e.m]);
