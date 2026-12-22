@@ -160,7 +160,7 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=(n,a)=>n===1?a[0]:n===2?a[1]:AR(n)+' '+(n%100>=3&&n%100<=10?a[2]:n%100>=11?a[3]:a[4]);
 const BAND=['بند واحد','بندان','بنود','بندًا','بند'], WAJH=['وجه واحد','وجهان','أوجه','وجهًا','وجه'];
-const FILE='data/jam.json?v=1';
+const FILE='data/jam.json?v=2';
 let D=null, LD=null; const MT={};
 const load=()=>D?Promise.resolve(D):LD||(LD=fetch(FILE).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>D=j).catch(e=>{ LD=null; throw e; }));
 async function matn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=2'); if(!r.ok) throw new Error('http '+r.status); const j=await r.json(), L=[null]; j.chapters.forEach(c=>c.b.forEach(b=>L.push(b))); return MT[k]=L; }
@@ -242,7 +242,7 @@ function head(){ const d=dlg(), whole=S.w1===0&&S.w2==null;
 const NM=m=>{ const o=[]; for(let i=0;i<10;i++){ const x=m>>(2*i)&3; if(x===3) o.push(K.IM[i]); else if(x) o.push(K.RN[2*i+(x===2?1:0)]); } return o.join('، '); };
 const PRE={hwq:'وقف حمزة: ',hw:'وقفًا: ',ha_sakt:''};
 const lab=x=>(PRE[x.l.t.k]||'')+(x.lab||'على الأصل');
-function rows(it){ const g=new Map(); it.t.forEach((x,z)=>{ if(!x.lab) return; if(!x.o&&!(it.n>1&&z===0)) return; const k=lab(x); if(!g.has(k)) g.set(k,{x,z:[],w:[]}); const r=g.get(k); r.z.push(it.at+z); const t=R.words[x.i].t; if(r.w[r.w.length-1]!==t) r.w.push(t); }); return g; }
+function rows(it){ const g=new Map(), own=it.t.some(x=>x.o&&x.i===it.from); it.t.forEach((x,z)=>{ if(!x.lab) return; if(!x.o&&!(it.n>1&&z===0&&!own)) return; const k=lab(x); if(!g.has(k)) g.set(k,{x,z:[],w:[]}); const r=g.get(k); r.z.push(it.at+z); const t=R.words[x.i].t; if(r.w[r.w.length-1]!==t) r.w.push(t); }); return g; }
 function draw(){ const d=dlg(); head(); const O=d.querySelector('#jamO'); O.innerHTML='<div class="ok">جارٍ الجمع…</div>';
   load().then(()=>{ R=K.compute(D,words(S),S.m||0); const all=S.m?SEVEN:1048575; let h='<div class="ok">'+(R.ok?'<b>'+cnt(R.items.length,BAND)+'</b>، تحقّق البرنامج: '+AR(R.rawis)+' راويًا، '+cnt(R.pairs,WAJH)+'، لم ينقص منها شيء ولم يتكرر.':'<b style="color:#b3261e">لم يكتمل التحقق من هذا المقطع، فلا تعتمد عليه.</b>')+'</div>';
     R.items.forEach((it,n)=>{ let ms=0; it.m.forEach(m=>ms|=1<<m.r); const w=K.who(it.m), full=ms===all&&!w.some(x=>x.d);
@@ -262,7 +262,7 @@ async function evid(b){ const nx=b.nextElementSibling; if(nx&&nx.className==='ev
   for(const x of t.b||[]){ const k=x[0]==='S'?'shatibiyya':x[0]==='D'?'durrah':'tayyiba'; try{ const L=await matn(k), v=L[+x.slice(1)]; if(v) e.insertAdjacentHTML('beforeend','<div class="bt">'+esc(v[0])+'<br>'+esc(v[1])+'<small>'+(k==='shatibiyya'?'الشاطبية':k==='durrah'?'الدرة':'الطيبة')+'، البيت '+AR(x.slice(1))+'</small></div>'); }catch(q){} } }
 
 function click(e){ const t=e.target, b=t.closest('button,[data-w]'); if(!b) return; const x=b.dataset;
-  if(x.h!=null){ const o=HT[+x.h]; dlg().querySelector('#jamH').innerHTML=''; set(o); return; }
+  if(x.h!=null){ const o=HT[+x.h]; dlg().querySelector('#jamH').innerHTML=''; dlg().querySelector('#jamQ').value=''; set(o); return; }
   if(x.pk){ pick=pick===x.pk?'':x.pk; grp=-1; head(); return; }
   if(x.g!=null){ grp=+x.g; head(); return; }
   if(x.all){ set({w1:0,w2:null}); return; }
@@ -282,7 +282,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
 
 const IC='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5c3 0 3 7 6 7h5M4 12h11M4 19h5c3 0 3-7 6-7M17 9l3 3-3 3"/></svg>';
 function add(){ const g=document.querySelector('#toolsD .tgrid'); if(!g||document.getElementById('jamBtn')) return !!g; const b=document.createElement('button'); b.id='jamBtn'; b.type='button'; b.innerHTML=IC+' جمع القراءات'; b.onclick=()=>{ if(C()&&C().ayat) open(); }; g.appendChild(b); return true; }
-const LIVE=false; if(LIVE||/[?&]jam/.test(location.search)) if(!add()) document.addEventListener('DOMContentLoaded',add); if(LIVE||/[?&]jam/.test(location.search)) setTimeout(add,1500);
+const LIVE=true; if(LIVE||/[?&]jam/.test(location.search)) if(!add()) document.addEventListener('DOMContentLoaded',add); if(LIVE||/[?&]jam/.test(location.search)) setTimeout(add,1500);
 // رابط مباشر للتجربة: ?jam=2:31 أو ?jam=2:31:0:31:4
 (function(){ const m=/[?&]jam=([\d:]+)/.exec(location.search); if(!m) return; const v=m[1].split(':').map(Number);
   const t=setInterval(()=>{ if(!C()||!C().ayat||!C().ayat()||!C().ayat().length||!window.Adawat) return; clearInterval(t); open({s:v[0],a1:v[1]||1,w1:v[2]||0,a2:v[3]||v[1]||1,w2:v[4]==null?null:v[4]}); },300); })();
