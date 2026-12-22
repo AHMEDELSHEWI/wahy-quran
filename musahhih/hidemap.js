@@ -177,7 +177,7 @@ function paint(cv,r,opt){ opt=opt||{}; const W=opt.w||1200,H=Math.round(W*r.ar);
   // the margins repeat the text's words with their readings, so they are covered with it; the frame, its page number and the line above it stay
   for(const q of r.mg||[]){ x.fillStyle='rgb('+q.slice(4).join()+')'; x.fillRect(q[0]*W,q[1]*H,(q[2]-q[0])*W,(q[3]-q[1])*H); }
   if(r.outer){ const g=cells(r.pg),[ol,ot,or,ob]=r.outer.map((v,i)=>v*(i%2?H:W)),pad=(c-a)*(r.st&&r.st.open?0.012:0.05), box=(x0,y0,x1,y1)=>{ if(x1-x0<2||y1-y0<2) return; x.save(); x.beginPath(); x.rect(x0,y0,x1-x0,y1-y0); x.clip(); x.drawImage(g,0,0,W,H); x.restore(); };
-    const op=r.st&&r.st.open, y0=r.up?0:Math.floor(op?Math.max(0,ot-H*0.03):ot), xl=Math.floor(Math.max(0,ol-pad)), xr=Math.ceil(Math.min(W,or+pad)), yb=Math.ceil(ob+(r.nb&&!op?0:pad)), y1=r.big?Math.min(H,yb+1):Math.min(H,ob+pad*0.3); box(0,y0,xl,y1); box(xr,y0,W,y1); if(r.big) box(0,yb,W,H); if(r.up) box(xl,0,xr,Math.floor(ot-pad)); }
+    const op=r.st&&r.st.open, y0=r.up?0:Math.floor(op?Math.max(0,ot-H*0.03):ot), xl=Math.floor(Math.max(0,ol-pad)), xr=Math.ceil(Math.min(W,or+pad)), yb=Math.ceil(ob+(r.big&&!op?0:pad)), y1=r.big?Math.min(H,yb+1):Math.min(H,ob+pad*0.3); box(0,y0,xl,y1); box(xr,y0,W,y1); if(r.big) box(0,yb,W,H); if(r.up) box(xl,0,xr,Math.floor(ot-pad)); }
   for(const h of opt.holes||[]) x.clearRect(h[0]*W,h[1]*H,(h[2]-h[0])*W,(h[3]-h[1])*H);
   cv.style.opacity=opt.alpha||1; }
 // until the page is read (or when it cannot be): never an empty sheet and never the ayat. The whole page is covered, and its frame, surah
