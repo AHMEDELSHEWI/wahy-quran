@@ -150,12 +150,13 @@
       if (seen.has(t)) return; seen.add(t); const m = k.more ? '<span class="small">و' + CALL[k.more] + ' بعدها مقترحة من البرنامج</span>' : '', g = G.find(x => x.f === f); if (g) { g.t.push(t); g.m += m; } else G.push({ f, t: [t], m }); });
     return '<div class="skn">' + G.map(g => '<div>' + g.t.join('، ') + '. ' + g.f + (g.m ? ' ' + g.m : '') + '</div>').join('') + '</div>';
   }
-  // the keys of a list of places [{ i, sd }] (sd = the words shown of ayah i): for each, the key against another place of the list, when its word is one of those shown
+  // the keys of a list of places [{ i, sd }] (sd = the words shown of ayah i): for each, the one key that holds against every place of another surah in the list, when its word is one of those shown
   function places(T) {
-    const M = root.Mutashabih, A = M.raw().A; return T.map((x, p) => { if (!x || !x.sd) return null;
-      for (const src of [1, 0]) for (let q = 0; q < T.length; q++) { const y = T[q]; if (q === p || !y || A[y.i].s === A[x.i].s) continue; const r = M.find(x.i, -1, 400).find(r => r.other === y.i); if (!r) continue;
-        const X = M.around(x.i, r.here[0], r.here[1], y.i, r.there[0], r.there[1], 3), K = pair(X.here, X.there), k = K && K.here; if (k && !!k.src === !!src && x.sd.list.some(w => w.i === k.i && w.w === k.w)) return k; }
-      return null; });
+    const M = root.Mutashabih, A = M.raw().A; return T.map(x => { if (!x || !x.sd) return null; let key = null;
+      for (const y of T) { if (!y) return null; if (A[y.i].s === A[x.i].s) continue; const r = M.find(x.i, -1, 400).find(r => r.other === y.i); if (!r) return null;
+        const X = M.around(x.i, r.here[0], r.here[1], y.i, r.there[0], r.there[1], 3), K = pair(X.here, X.there), k = K && K.here; if (!k || !x.sd.list.some(w => w.i === k.i && w.w === k.w)) return null;
+        if (key && (key.i !== k.i || key.w !== k.w || key.L.join() !== k.L.join() || key.rev !== k.rev)) return null; key = key && key.src ? key : k; }
+      return key; });
   }
   const LEGEND = 'الحرف الأزرق مشترك بين اسم السورة ولفظها، علامةً للحفظ لا تفسيرًا.';
   if (typeof document !== 'undefined') document.addEventListener('click', e => { const z = e.target.closest && e.target.closest('[data-skb]'); if (!z || !J) return; e.stopPropagation(); e.preventDefault();
