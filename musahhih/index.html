@@ -2681,27 +2681,25 @@ const AS=(()=>{ let on=false, run=false, v=20, raf=0, last=0, acc=0, lock=null;
     if(+lastEl.dataset.p>=604&&dy>0){ const gap=(innerHeight-90)-lastEl.getBoundingClientRect().bottom; if(gap>0){ y=Math.max(0,y-gap); place(); return false; } }   // the end of the mushaf
     return true; }
   function step(t){ raf=0; if(!run) return; const dt=last?Math.min(0.05,(t-last)/1000):0; last=t;
-    if(lib()){ const V=$('dmV'); if(!pos) pos=V.scrollTop; pos+=speed()*dt; V.scrollTop=pos; if(V.scrollTop+V.clientHeight>=V.scrollHeight-1){ pause(); return; } }
+    if(lib()){ const V=$('dmV'); if(!pos||Math.abs(V.scrollTop-pos)>3) pos=V.scrollTop; pos+=speed()*dt;   /* a finger that moved the page: the scroll goes on from there */ V.scrollTop=pos; if(V.scrollTop+V.clientHeight>=V.scrollHeight-1){ pause(); return; } }
     else if(reel&&!roll(speed()*dt)){ pause(); return; }
     raf=requestAnimationFrame(step); }
   function play(){ run=true; last=0; pos=0; ico(); wake(true); if(!raf) raf=requestAnimationFrame(step); }
   function pause(){ run=false; if(raf){ cancelAnimationFrame(raf); raf=0; } ico(); wake(false); }
   function openReel(){ if(reel) reel.remove(); reel=document.createElement('div'); reel.className='asreel'; reel.setAttribute('aria-label','التمرير التلقائي');
     reel.innerHTML='<div class="asinfo"><span class="asw"></span><button class="asq" aria-label="إيقاف التمرير التلقائي" aria-pressed="true"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 5l5 5 5-5M7 13l5 5 5-5\"/></svg></button></div><div class="astrack"></div>'; document.body.appendChild(reel); info=reel.firstChild.firstChild; reel.querySelector('.asinfo .asq').onclick=e=>{ e.stopPropagation(); close(); }; trk=reel.lastChild; cur=page; y=0; where(); fill(); place();
-    // a finger on the strip stops it and moves it by hand; the button starts it again
+    // a finger on the strip moves it by hand and it runs on from there (his words Dec 22 «لما المس الصفحة ماتوقفش التمرير التلقائي وخليه شغال لحد مااوقفه بنفسي»); only its own buttons stop it
     let py=null; reel.addEventListener('pointerdown',e=>{ if(e.target.closest('.asq')) return; py=e.clientY; try{ reel.setPointerCapture(e.pointerId); }catch(_){} });
-    reel.addEventListener('pointermove',e=>{ if(py==null||run) return; const d=py-e.clientY; py=e.clientY; roll(d); });
+    reel.addEventListener('pointermove',e=>{ if(py==null) return; const d=py-e.clientY; py=e.clientY; roll(d); });
     const up=()=>{ py=null; }; reel.addEventListener('pointerup',up); reel.addEventListener('pointercancel',up);
-    reel.addEventListener('wheel',e=>{ e.preventDefault(); if(run) pause(); roll(e.deltaY); },{passive:false}); }
+    reel.addEventListener('wheel',e=>{ e.preventDefault(); roll(e.deltaY); },{passive:false}); }
   function open(){ on=true; document.body.classList.add('asOn'); $('asbar').hidden=false; $('asbar').classList.toggle('lib',lib()); $('asV').value=v; $('asN').textContent=AR(v); if(!lib()){ fitPage(); openReel(); } play(); }
   function close(){ pause(); on=false; document.body.classList.remove('asOn'); $('asbar').hidden=true; const el=$('pnext'); if(el) el.remove();
     if(reel){ reel.remove(); reel=null; clearTimeout(syncT); go(cur,''); } fitPage(); }
   function after(){ const el=$('pnext'); if(el) el.remove(); }        // the strip shows the following pages itself
   $('asPlay').onclick=()=>run?pause():play(); $('asX').onclick=close;
   $('asV').addEventListener('input',()=>{ v=+$('asV').value; $('asN').textContent=AR(v); try{ localStorage.setItem('mus.asv',v); }catch(e){} });
-  // touching the page stops it, so the reader can look closely; the button starts it again
-  const hold=e=>{ if(run&&!e.target.closest('#asbar')&&!e.target.closest('.bbar')) pause(); };
-  document.addEventListener('pointerdown',hold,true);
+  // touching the page no longer stops it (his ask Dec 22): it runs until he stops it with its own buttons
   return {open,close,after,get on(){ return on; },get running(){ return on&&run; }}; })();
 $('asBtn').onclick=()=>AS.open();
 { const tg=()=>{ if(AS.on) AS.close(); else AS.open(); }; $('asTop').onclick=tg; $('asBot').onclick=tg; }      // one tap starts or ends it, from beside the page line or under the page
