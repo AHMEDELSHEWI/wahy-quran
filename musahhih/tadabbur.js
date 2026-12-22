@@ -46,7 +46,7 @@ window.Tadabbur = (() => {
   }
   // كلمات الشيخ وجدان العلي ومقاطعه: «سورة:آية» ← عناصرها، المقاطع أولًا
   let WJ = new Map(), WLOAD = null;
-  function wload() { return WLOAD || (WLOAD = fetch('data/wijdan.json?v=2').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { const m = new Map(), add = (x, o) => { for (const k of x.k) { if (!m.has(k)) m.set(k, []); m.get(k).push(o); } };
+  function wload() { return WLOAD || (WLOAD = fetch('data/wijdan.json?v=3').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { const m = new Map(), add = (x, o) => { for (const k of x.k) { if (!m.has(k)) m.set(k, []); m.get(k).push(o); } };
       for (const v of j.v) add(v, { id: 'wv' + v.i, c: WC, v, t: '«' + v.n + '»', au: 'وجدان العلي', bk: '', web: v.p });
       for (const t of j.t) add(t, { id: 'wt' + t.i, c: WC, w: 1, t: t.t, au: 'وجدان العلي', bk: '', web: 'https://kalemtayeb.com/hekam/' + t.s });
       WJ = m; return m; }).catch(e => { WLOAD = null; return WJ; })); }
@@ -104,9 +104,11 @@ window.Tadabbur = (() => {
     for (const i of x.img || []) { const u = typeof i === 'string' ? i : (i && (i.url || i.src || i.link)); if (u && /^https:\/\//.test(u)) h += '<img loading="lazy" alt="" src="' + esc(u) + '">'; }
     for (const y of x.yt || []) { const v = typeof y === 'string' ? y : (y && (y.id || y.url || y.link)); if (!v) continue; const id = /^[\w-]{11}$/.test(v) ? v : ((v.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1]); if (id) h += '<div class="acts"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + id + '">▶ مقطع مرئي لهذه الوقفة</a></div>'; }
     return h; }
+  // مقطع لا يوجد إلا في يوتيوب: رابط يفتح تطبيق يوتيوب عند ثانيته، ولا يُشغَّل داخل البرنامج أبدًا (لا إعلانات فيه)
+  const ytBtn = v => '<a class="play" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.y) + (v.s ? '&t=' + v.s + 's' : '') + '">▶ شاهد المقطع في يوتيوب</a>';
   function wcard(x, k) { const acts = '<div class="acts"><button type="button" data-t="fav"' + (isFav(x.id) ? ' class="on">★ محفوظة' : '>☆ احفظها') + '</button>';
-    if (x.v) return '<div class="card" data-id="' + esc(x.id) + '" data-k="' + k + '"><div class="vt">' + esc(x.v.n) + '</div><div class="by">— وجدان العلي' + (x.v.r ? '، من «' + esc(x.v.r) + '»' : '') + '</div><div class="vbox"><button type="button" class="play" data-t="play">▶ شاهد المقطع' + (x.v.d ? ' (' + AR(x.v.d) + ')' : '') + '</button></div>'
-      + acts + '<a target="_blank" rel="noopener" href="' + esc(x.web) + '">صفحته في المصدر</a></div></div>';
+    if (x.v) return '<div class="card" data-id="' + esc(x.id) + '" data-k="' + k + '"><div class="vt">' + esc(x.v.n) + '</div><div class="by">— وجدان العلي' + (x.v.r ? '، من «' + esc(x.v.r) + '»' : '') + '</div><div class="vbox">' + (x.v.y ? ytBtn(x.v) : '<button type="button" class="play" data-t="play">▶ شاهد المقطع' + (x.v.d ? ' (' + AR(x.v.d) + ')' : '') + '</button>') + '</div>'
+      + acts + (x.v.y ? '' : '<a target="_blank" rel="noopener" href="' + esc(x.web) + '">صفحته في المصدر</a>') + '</div></div>';
     return '<div class="card" data-id="' + esc(x.id) + '" data-k="' + k + '"><div class="tx">' + esc(x.t) + '</div><div class="by">— وجدان العلي</div>' + acts + '<button type="button" data-t="copy">نسخ</button><button type="button" data-t="img">مشاركة صورة</button>'
       + '<a target="_blank" rel="noopener" href="' + esc(x.web) + '">' + (/^…|…$/.test(x.t) ? 'بقية كلامه في المصدر' : 'صفحتها في المصدر') + '</a></div></div>'; }
   function play(b, x) { const box = b.closest('.vbox'); for (const o of dialog().querySelectorAll('video')) o.pause();
@@ -119,7 +121,7 @@ window.Tadabbur = (() => {
       + '<a target="_blank" rel="noopener" href="https://quranpedia.net/note/' + x.id + '">صفحتها في المصدر</a></div></div>'; }
   let CUR = null; // {a, cat, shown}
   const tadarusLink = () => /android/i.test(navigator.userAgent) ? 'https://play.google.com/store/apps/details?id=com.tadarose_quran' : 'https://apps.apple.com/app/id1409992825';
-  const wfoot = () => '<div class="src">كلمات وجدان العلي منقولة من موقع «كلم الطيب»، ومقاطعه من «الطريق إلى الله» وأرشيف الإنترنت بلا إعلانات، وتحتاج إلى الإنترنت. ولا يُذكر عند الآية إلا ما ذكرها هو فيه أو كانت عنوان المقطع.</div>';
+  const wfoot = () => '<div class="src">كلمات وجدان العلي منقولة من موقع «كلم الطيب»، ومقاطعه من «الطريق إلى الله» وأرشيف الإنترنت بلا إعلانات، وما لا يوجد إلا في يوتيوب يُفتح في تطبيقه. وتحتاج المقاطع إلى الإنترنت. ولا يُذكر عند الآية إلا ما ذكرها هو فيه أو كانت عنوان المقطع.</div>';
   function foot() { return IDX ? '<div class="src">المصدر: «الموسوعة القرآنية» (Quranpedia) من مركز أصول، نسخة بياناتها ' + esc(VERSION || '') + '، وفيها ' + AR(TOTAL) + ' وقفة وفائدة لكتّابٍ وكتبٍ مذكورة عند كل وقفة. وتعمل هنا بلا إنترنت بعد أول تنزيل.'
     + '<br>ولتطبيق «تدارس القرآن» وقفاتٌ أخرى يكتبها قرّاؤه ولا يتيح نسخها، فيمكنك فتحه من هنا: <a target="_blank" rel="noopener" href="' + tadarusLink() + '">تطبيق تدارس القرآن</a>.</div>' : ''; }
   function mine(a) { const M = LS.get('mus.marks', {}), o = M[a.s + ':' + a.a] || {};
