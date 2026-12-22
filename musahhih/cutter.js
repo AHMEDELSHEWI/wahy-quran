@@ -317,6 +317,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(!P.length) return {miss:true,sc:a.sc};
     // (a short last line the OCR missed: the cut runs down to the top of the next line read on the page)
     { const q=P[P.length-1], e=L[incl?end+1:end]; if(e&&e.leaf===q.leaf&&e.c===q.c&&e.y0>q.y1) q.y1=Math.max(q.y1,e.y0-20); }
+    // (S.py: heights taken from the page's own picture, not from its read text: the piece starts and ends just there, whatever was read of the lines beside)
+    if(S.py&&o.y!=null){ const p=P[0], q=P[P.length-1]; if(p.leaf===o.pg+off&&p.y0>o.y) p.y0=o.y; if(o.nx&&o.nx.y!=null&&q.leaf===o.nx.pg+off&&o.nx.y-60>q.y0) q.y1=o.nx.y-50; }
     const out=[]; P.forEach((p,k)=>{ out.push([p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]);
       if(S.notes&&(!P[k+1]||P[k+1].leaf!==p.leaf)) for(const n of notesOf(PG[p.leaf],L.slice(a.i,incl?end+1:end).filter(l=>l.leaf===p.leaf))) out.push(n); });
     // (inside a passage of several pages no line is lost: a page after the first is shown from the height at which this book's pages begin, whatever its first
@@ -326,7 +328,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
         for(let lf=P[0].leaf+1;lf<z;lf++){ if(seen.has(lf)) continue; const r=R[leaves.indexOf(lf)], n=r&&r.status==='fulfilled'?(r.value||[]).map(x=>norm(x[0]||'')).join(' ').split(' ').filter(w=>w.length>1).length:99; if(n<5) continue;
           let k=out.findIndex(p=>p[0]>lf); if(k<0) k=out.length; out.splice(k,0,[lf,Math.max(0,med(A.map(l=>Math.min(...l.map(x=>x.x0))))-14),Math.max(0,T),med(A.map(l=>Math.max(...l.map(x=>x.x1))))+14,med(A.map(l=>Math.max(...l.map(x=>x.y1),...(l.feet||[]).map(x=>x.y1))))+14]); } } }
     // (and none loses its beginning or its end: a book of one column is shown at the column's whole width, as the pages around it have it, also where few words of a page were read)
-    if(o.y!=null&&!S.gh&&S.onecol){ const X={}; for(const lf of leaves){ const PL=(PG[lf]||[]).concat((PG[lf]||{}).feet||[]).filter(l=>l.x1-l.x0>300); if(!PL.length) continue; const u=PL.map(l=>l.x0).sort((x,y)=>x-y), v=PL.map(l=>l.x1).sort((x,y)=>x-y); X[lf]=[u[Math.floor(u.length*0.1)],v[Math.ceil(v.length*0.95)-1]]; }
+    if(o.y!=null&&(!S.gh||S.cw)&&S.onecol){ const X={}; for(const lf of leaves){ const PL=(PG[lf]||[]).concat((PG[lf]||{}).feet||[]).filter(l=>l.x1-l.x0>300); if(!PL.length) continue; const u=PL.map(l=>l.x0).sort((x,y)=>x-y), v=PL.map(l=>l.x1).sort((x,y)=>x-y); X[lf]=[u[Math.floor(u.length*0.1)],v[Math.ceil(v.length*0.95)-1]]; }
       const CW=S.cw||Math.max(0,...Object.values(X).map(x=>x[1]-x[0])); for(const p of out){ if(p[5]||p[3]-p[1]>CW*0.95) continue; const x=X[p[0]]||[p[1],p[3]]; let u=Math.min(p[1],x[0]-14), v=Math.max(p[3],x[1]+14);
         if(v-u<CW*0.95){ const K=Object.keys(X).filter(l=>(l-p[0])%2===0&&X[l][1]-X[l][0]>CW*0.95).map(l=>X[l]); if(K.length){ u=Math.min(u,Math.min(...K.map(x=>x[0]))-14); v=Math.max(v,Math.max(...K.map(x=>x[1]))+14); } else u=Math.min(u,v-CW-28); } p[1]=Math.max(0,u); p[3]=v; } }
     // (a table of words and meanings is shown at the page's whole width, so no column of it is cut)
