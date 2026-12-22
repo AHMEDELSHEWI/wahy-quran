@@ -102,9 +102,9 @@
   function hide(p,el,my){ hclear(); hbtn(); if(!HID||p<1||!hcan()) return; const o=hopt(p,el); if(!o) return; const c=document.createElement('canvas'); c.className='hmc'; el.insertAdjacentElement('afterend',c); hplace(); if(window.ResizeObserver){ HRO=new ResizeObserver(hplace); HRO.observe(el); HRO.observe($('mrV')); }
     const lv=()=>{ try{ return localStorage.getItem('mus.hideLvl')==='faint'?0.82:1; }catch(e){ return 1; } }, ahead=()=>{ setTimeout(()=>{ if(my===tok&&HID) for(const q of [p+1,p-1]){ const z=hopt(q); if(z&&!HideMap.have(z.key)) HideMap.page(z).catch(()=>{}); } },200); };
     const r0=HideMap.have(o.key); if(r0){ HideMap.paint(c,r0,{w:1600,alpha:lv()}); hplace(); ahead(); return; }
-    c.style.background='#fff'; const tw=setTimeout(()=>{ if(my===tok&&c.isConnected) $('mrS').textContent='يُخفى النص…'; },700);
-    HideMap.page(o).catch(e=>({err:String(e)})).then(r=>{ clearTimeout(tw); if(my!==tok||!c.isConnected) return; $('mrS').textContent=''; if(r.err){ hclear(); hsay('تعذَّر إخفاء النص في هذه الصفحة'+(navigator.onLine?'.':' دون اتصال.')); return; } c.style.background=''; HideMap.paint(c,r,{w:1600,alpha:lv()}); hplace(); ahead(); }); }
-  function hsay(t){ let d=$('mrY'); if(!d){ d=document.createElement('div'); d.id='mrY'; W.appendChild(d); } d.textContent=t; d.hidden=false; clearTimeout(hsay.t); hsay.t=setTimeout(()=>{ d.hidden=true; },3000); }
+    /* until the page is read, or when it cannot be: a drawn page with its headings and ayah ornaments, never an empty sheet and never the ayat */
+    const nw=el.naturalWidth||el.width||1, nh=el.naturalHeight||el.height||1.41, D0=gD(); try{ HideMap.draft(c,{id:item,p,lines:o.lines,idx:o.idx,names:D0&&D0.names,ar:nh/nw,w:1200,alpha:lv(),paper:'#fff'}); }catch(e){ c.style.background='#fff'; }
+    HideMap.page(o).catch(e=>({err:String(e)})).then(r=>{ if(my!==tok||!c.isConnected) return; if(r.err){ setTimeout(()=>{ if(my===tok&&HID&&c.isConnected) hide(p,el,my); },20000); return; } c.style.background=''; HideMap.paint(c,r,{w:1600,alpha:lv()}); hplace(); ahead(); }); }
   function perf(p){ if(!PERF) return; let b=document.getElementById('mrPerf'); if(!b){ b=document.createElement('div'); b.id='mrPerf'; b.style.cssText='position:fixed;left:0;bottom:0;z-index:99;background:#fff;font:12px monospace;padding:2px 6px'; document.body.appendChild(b); } b.textContent='reader p'+p+' shown in '+Math.round(performance.now()-T0)+' ms'; }
 
   // ---------- every word of the page: a tap opens the word panel, a long press its meaning (wordmap.js reads the page itself) ----------

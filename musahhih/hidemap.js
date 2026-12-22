@@ -132,24 +132,28 @@ const WSRC='const VER='+VER+';\nconst RD=('+reader.toString()+`)();
 self.onmessage=async e=>{ const {id,urls,bmp,o,aw}=e.data; let err='';
   const rd=b=>{ const s=Math.min(1,aw/b.width),W=Math.round(b.width*s),H=Math.round(b.height*s),c=new OffscreenCanvas(W,H),x=c.getContext('2d',{willReadFrequently:true}); x.imageSmoothingQuality='high'; x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); const t=Date.now(), r=RD.read({data:d.data,W,H},o); if(r.st) r.st.ms=Date.now()-t; return r; };
   try{ if(bmp){ self.postMessage({id,r:rd(bmp)}); return; }
-    for(let n=0;n<3;n++){ if(n) await new Promise(z=>setTimeout(z,1500*n)); for(const u0 of urls||[]){ const u=u0.split('#')[0]; let b; try{ const r=await fetch(u.indexOf('//archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok){ err+=r.status+' '; continue; } b=await createImageBitmap(await r.blob()); }catch(x){ err+=String(x&&x.message||x)+' '; continue; } self.postMessage({id,r:rd(b),u:u0}); return; } }
+    /* the archive is slow at times (4 to 22 s for a page nobody asked for lately), and each way to the picture is slow at its own moment: the second way is asked 1.5 s after the first, and so on, and the first answer is used */
+    for(let n=0;n<3;n++){ if(n) await new Promise(z=>setTimeout(z,1500*n)); const L=urls||[], cs=[]; const t0=Date.now(), got=await new Promise(done=>{ let left=L.length, over=0; if(!left) return done(null); let next=()=>{};
+        const fin=v=>{ if(!over){ over=1; done(v); } }, ask=async i=>{ if(over||i>=L.length||cs[i]) return; const u0=L[i],u=u0.split('#')[0],c=cs[i]=new AbortController(); const tm=setTimeout(()=>c.abort(),25000), t2=setTimeout(()=>ask(i+1),1500); try{ const r=await fetch(u.indexOf('//archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit',signal:c.signal}); if(!r.ok) throw r.status; const b=await createImageBitmap(await r.blob()); fin({b,u:u0}); }catch(x){ if(!over) err+=String(x&&x.message||x)+' '; ask(i+1); if(!--left) fin(null); }finally{ clearTimeout(tm); } }; ask(0); });
+      if(got){ cs.forEach(c=>{ try{ c.abort(); }catch(e){} }); const r=rd(got.b); if(r.st) r.st.net=Date.now()-t0; self.postMessage({id,r,u:got.u}); return; } }
     self.postMessage({id,err:err||'no url'}); }catch(x){ self.postMessage({id,err:String(x&&x.stack||x)}); } };`;
 let WK=null,SEQ=0; const WAIT=new Map();
 function worker(){ if(WK) return WK; try{ WK=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'}))); WK.onmessage=e=>{ const f=WAIT.get(e.data.id); if(f){ WAIT.delete(e.data.id); f(e.data); } }; }catch(e){ WK=null; } return WK; }
-function run(msg,tr){ const w=worker(); if(!w) return Promise.resolve({err:'no worker'}); const id=++SEQ; return new Promise(res=>{ WAIT.set(id,res); setTimeout(()=>{ if(WAIT.has(id)){ WAIT.delete(id); res({err:'timeout'}); } },90000); w.postMessage(Object.assign({id},msg),tr||[]); }); }
+function run(msg,tr){ const w=worker(); if(!w) return Promise.resolve({err:'no worker'}); const id=++SEQ; return new Promise(res=>{ WAIT.set(id,res); setTimeout(()=>{ if(WAIT.has(id)){ WAIT.delete(id); res({err:'timeout'}); } },80000); w.postMessage(Object.assign({id},msg),tr||[]); }); }
 // kept on the device: a page is read once, and hides at once afterwards, without a connection too
 let DB=null; function db(){ if(!DB) DB=new Promise(res=>{ try{ const r=indexedDB.open('mus-hidemap',1); r.onupgradeneeded=()=>r.result.createObjectStore('p'); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }catch(e){ res(null); } }); return DB; }
 const get=async k=>{ const d=await db(); return d?new Promise(res=>{ try{ const q=d.transaction('p').objectStore('p').get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }catch(e){ res(null); } }):null; };
 const put=async(k,v)=>{ const d=await db(); try{ d&&d.transaction('p','readwrite').objectStore('p').put(v,k); }catch(e){} };
 const MEM=new Map(),PEND=new Map();
 // o: {id: which mushaf, key: this picture, arch:[item,leaf,doc] | urls | el (a canvas), p: Madinah page, lines, idx}
-async function page(o){ const E=edition(o.id); if(!E||o.p<1) return {err:'unknown'}; const key=o.key+':h'+VER; if(!o.fresh&&MEM.has(key)) return MEM.get(key); if(PEND.has(key)) return PEND.get(key);
+const FAIL=typeof location!=='undefined'&&/[?&]hmfail=1/.test(location.search);   // for trying it: no page can be read
+async function page(o){ const E=edition(o.id); if(!E||o.p<1) return {err:'unknown'}; if(FAIL) return {err:'test'}; const key=o.key+':h'+VER; if(!o.fresh&&MEM.has(key)) return MEM.get(key); if(PEND.has(key)) return PEND.get(key);
   const pr=(async()=>{ if(!o.fresh){ const r=await get(key); if(r&&r.v===VER){ r.t=E.t; r.big=E.big; r.up=E.up; MEM.set(key,r); return r; } }
-    let urls=o.urls||[]; const aw=E.big?1500:1000; if(o.arch&&!o.el){ try{ urls=(await window.WordMap.archiveUrls(...o.arch)).concat(urls); }catch(e){} if(E.big) urls=urls.map(u=>u.replace('/full/1000,','/full/1500,').replace('_w1000.jpg','_w1500.jpg').replace('&w=1000','&w=1500')); }
+    let urls=o.urls||[]; const aw=E.big?1500:1000; if(o.arch&&!o.el){ try{ urls=(await window.WordMap.archiveUrls(...o.arch)).concat(urls); }catch(e){} { const kd=u=>(String(u).split('#k=')[1]||'o'); let pf=''; try{ pf=localStorage.getItem('mus.hmr.'+o.arch[0])||''; }catch(e){} if(pf) urls=urls.filter(u=>kd(u)===pf).concat(urls.filter(u=>kd(u)!==pf)); } if(E.big) urls=urls.map(u=>u.replace('/full/1000,','/full/1500,').replace('_w1000.jpg','_w1500.jpg').replace('&w=1000','&w=1500')); }
     const T=tpl(E.t), el0=typeof o.el==='function'?await o.el():o.el, bmp=el0?await createImageBitmap(el0):null, m=await run({urls,bmp,aw,o:Object.assign({tpl:T.v,sil:T.k,F:{lr:E.lr,hl:E.hl||(o.p<3&&E.hl1),op:E.op,sr:E.sr,sp:E.sp,g:E.g,na:E.n&&E.n[o.p%2],n:E.n&&(o.p<3&&E.n1?E.n1:E.n)[o.p%2]}},spec(o.p,o.lines,o.idx))},bmp?[bmp]:[]);
-    if(!m.r||m.r.err) return {err:(m.r&&m.r.err)||m.err||'empty',dbg:m.r&&(m.r.dbg||m.r.st)}; const r=m.r; put(key,r); r.t=E.t; r.big=E.big; r.up=E.up; r.src=m.u; MEM.set(key,r); return r; })();
+    if(!m.r||m.r.err) return {err:(m.r&&m.r.err)||m.err||'empty',dbg:m.r&&(m.r.dbg||m.r.st)}; const r=m.r; put(key,r); r.t=E.t; r.big=E.big; r.up=E.up; r.src=m.u; if(o.arch&&m.u) try{ localStorage.setItem('mus.hmr.'+o.arch[0],String(m.u).split('#k=')[1]||''); }catch(e){} MEM.set(key,r); return r; })();
   PEND.set(key,pr); try{ return await pr; } finally{ PEND.delete(key); } }
-const have=key=>MEM.get(key+':h'+VER)||null;
+const have=key=>FAIL?null:MEM.get(key+':h'+VER)||null;
 const SP={}; function sprite(t){ if(SP[t]) return SP[t]; const c=document.createElement('canvas'); c.width=TW+2; c.height=TH+2; const x=c.getContext('2d'),I=x.createImageData(TW,TH),k=tpl(t).k; for(let i=0;i<k.length;i++) I.data[i*4+3]=k[i]?255:0; x.putImageData(I,1,1); return SP[t]=c; }
 const cells=pm=>{ const c=document.createElement('canvas'); c.width=pm.nx; c.height=pm.ny; const x=c.getContext('2d'),I=x.createImageData(pm.nx,pm.ny); pm.c.forEach((v,i)=>{ I.data[i*4]=v[0]; I.data[i*4+1]=v[1]; I.data[i*4+2]=v[2]; I.data[i*4+3]=255; }); x.putImageData(I,0,0); return c; };
 // the cover over the page. opt: {holes:[[x0,y0,x1,y1] shares of the page shown again], alpha: 0.82 for the faint text}
@@ -162,7 +166,25 @@ function paint(cv,r,opt){ opt=opt||{}; const W=opt.w||1200,H=Math.round(W*r.ar);
     const op=r.st&&r.st.open, y0=r.up?0:Math.floor(op?Math.max(0,ot-H*0.03):ot), xl=Math.floor(Math.max(0,ol-pad)), xr=Math.ceil(Math.min(W,or+pad)), yb=Math.ceil(ob+pad), y1=r.big?Math.min(H,yb+1):Math.min(H,ob+pad*0.3); box(0,y0,xl,y1); box(xr,y0,W,y1); if(r.big) box(0,yb,W,H); if(r.up) box(xl,0,xr,Math.floor(ot-pad)); }
   for(const h of opt.holes||[]) x.clearRect(h[0]*W,h[1]*H,(h[2]-h[0])*W,(h[3]-h[1])*H);
   cv.style.opacity=opt.alpha||1; }
-if(typeof window!=='undefined') window.HideMap={VER,edition,page,have,paint,spec,TC:tpl};
+// until the page is read (or when it cannot be): never an empty sheet and never the ayat. The whole page is covered, and its frame, surah
+// headings, basmala and an ornament at the end of each ayah are drawn on the cover, at the places the Madinah page gives; the printed ones
+// take their place once the page is read. A number is written only where the mushaf counts the ayat as the Kufan count does (opt.num).
+const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const KUFI=/^(201910x|mashaf-khalf|20191016_2019101z|20vvv|20191v)/;
+function draft(cv,o){ const E=edition(o.id)||{}, W=o.w||1200, H=Math.round(W*(o.ar||1.41)); cv.width=W; cv.height=H; const x=cv.getContext('2d'); x.fillStyle=o.paper||'#fff'; x.fillRect(0,0,W,H);
+  for(const h of o.holes||[]) x.clearRect(h[0]*W,h[1]*H,(h[2]-h[0])*W,(h[3]-h[1])*H); cv.style.opacity=o.alpha||1; if((o.alpha||1)<1) return;   // the faint text is itself on the page, with its own numbers
+  const op=o.p<3, nf=E.n&&(op&&E.n1?E.n1:E.n)[o.p%2], f=nf?nf.slice():op?(E.sr||[.18,.2,.84,.76]):[.09,.155,.91,.875]; if(op&&nf&&!E.n1){ const w=f[2]-f[0],h=f[3]-f[1]; f[0]+=w*.12; f[2]-=w*.12; f[1]+=h*.14; f[3]-=h*.14; }
+  const a=f[0]*W,b=f[1]*H,c=f[2]*W,d=f[3]*H, L=o.lines||[], n=op?Math.max(L.length,8):15, lh=(d-b)/n, S=(c-a), ink='#6b5a2e', names=o.names||[];
+  x.strokeStyle='#b9a66b'; x.lineWidth=Math.max(1.5,S*.004); const g=S*.022; x.strokeRect(a-g,b-g,S+2*g,d-b+2*g); x.lineWidth=Math.max(1,S*.0016); x.strokeRect(a-g*.55,b-g*.55,S+1.1*g,d-b+1.1*g);
+  x.textAlign='center'; x.textBaseline='middle'; try{ x.direction='rtl'; }catch(e){} const FF='"Amiri Quran Local","Amiri Quran",Amiri,"Noto Naskh Arabic",serif';
+  L.forEach((ln,i)=>{ const y=b+(i+.5)*lh; if(ln[0]==='S'){ const h=lh*.78, w=S*.96, x0=(a+c)/2-w/2, r=h*.5; x.fillStyle='#f7f1dc'; x.strokeStyle='#b9a66b'; x.lineWidth=Math.max(1.5,S*.003); x.beginPath(); x.moveTo(x0+r,y-h/2); x.lineTo(x0+w-r,y-h/2); x.quadraticCurveTo(x0+w-r*.2,y-h/2,x0+w,y); x.quadraticCurveTo(x0+w-r*.2,y+h/2,x0+w-r,y+h/2); x.lineTo(x0+r,y+h/2); x.quadraticCurveTo(x0+r*.2,y+h/2,x0,y); x.quadraticCurveTo(x0+r*.2,y-h/2,x0+r,y-h/2); x.closePath(); x.fill(); x.stroke();
+      x.fillStyle=ink; x.font=Math.round(h*.5)+'px '+FF; x.fillText('سُورَةُ '+(names[ln[1]-1]||''),(a+c)/2,y); return; }
+    if(ln[0]==='B'){ x.fillStyle='#2b2b2b'; x.font=Math.round(lh*.5)+'px '+FF; x.fillText('بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ',(a+c)/2,y); return; }
+    const it=[]; let tot=0; for(const [s,ay,fr,to] of ln){ const q=o.idx&&o.idx[s+':'+ay]; if(!q) continue; const ws=q.u.split(' '); for(let k=fr;k<to;k++) tot+=Math.max(2,ws[k].replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').length); if(to===ws.length){ it.push([tot+1.1,ay]); tot+=2.2; } } if(!tot) return;
+    x.strokeStyle='#e4dcc4'; x.lineWidth=Math.max(1,S*.0014); x.beginPath(); x.moveTo(a+S*.01,y+lh*.42); x.lineTo(c-S*.01,y+lh*.42); x.stroke();
+    for(const [t,ay] of it){ const R=lh*.33, cx=Math.min(c-R*1.1,Math.max(a+R*1.1,c-S*t/tot)); x.fillStyle='#f7f1dc'; x.strokeStyle='#9c8542'; x.lineWidth=Math.max(1.2,R*.09); x.beginPath(); for(let k=0;k<=16;k++){ const an=k*Math.PI/8-Math.PI/2, rr=k%2?R*.92:R*1.1; x[k?'lineTo':'moveTo'](cx+Math.cos(an)*rr,y+Math.sin(an)*rr); } x.closePath(); x.fill(); x.stroke(); x.lineWidth=Math.max(1,R*.05); x.beginPath(); x.arc(cx,y,R*.76,0,7); x.fillStyle='#fff'; x.fill(); x.stroke();
+      if(E.t!=='dam'||KUFI.test(o.id)||String(o.id)==='tay'&&o.num){ x.fillStyle='#222'; x.font=Math.round(R*(ay>99?.72:.95))+'px '+FF; x.fillText(AN(ay),cx,y+R*.06); } } }); }
+if(typeof window!=='undefined') window.HideMap={VER,edition,page,have,paint,draft,spec,TC:tpl};
 // for trying it: ?hmt=1&riw=warsh&page=300[&hide=1] or &lib=ITEM[&hide=1]
 try{ const q=typeof location!=='undefined'?new URLSearchParams(location.search):null; if(q&&q.get('hmt')) addEventListener('load',()=>setTimeout(async()=>{ const p=+q.get('page')||1; if(q.get('lib')){ try{ localStorage.setItem('mus.lib.hide',q.get('hide')?'1':'0'); }catch(e){} await MushafReader.ready(); MushafReader.open(q.get('lib'),q.get('lib'),null,p); return; } if(q.get('riw')){ Riw.set(q.get('riw')); setView('imgriw'); } if(q.get('hide')&&!hidden) document.getElementById('hideBtn').click(); },2500)); }catch(e){}
 if(typeof module!=='undefined') module.exports={reader,VER};
