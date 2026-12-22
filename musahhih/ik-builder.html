@@ -150,12 +150,17 @@ async function many(){ const X=Cutter._, V=[], CS=await caches.open('ikb-lines-v
     const K=[]; L.forEach((l,i)=>{ const q=l.w.slice(0,4).findIndex(w=>/^تعالي/.test(w)); if(q<0) return; const g=X.tri(l.w.slice(q+1).concat(L[i+1]?L[i+1].w.slice(0,4):[]).slice(0,9)), sc=new Map(); for(const x of g) for(const a of INV.get(x)||[]) sc.set(a,(sc.get(a)||0)+wt(x)); let tf=0; for(let j=i-1;j>=Math.max(0,i-3);j--) if(is(L[j],'التفسير',1)) tf=1; const M=[...sc].map(([a,v])=>[a,v/W[a]]).filter(x=>x[1]>=(tf?0.3:0.5)).map(x=>[x[0],x[1]+(tf?0.6:0)]); if(M.length) K.push({i,M,tf}); });
     const best=new Float32Array(n+1), at=new Array(n+1).fill(null); K.forEach(k=>{ const up=[]; for(const [a,v] of k.M){ let b=0,p=null; for(let j=1;j<a;j++) if(best[j]>b){ b=best[j]; p=at[j]; } up.push([a,b+v,{k,a,v,p}]); } for(const [a,v,o] of up) if(v>best[a]){ best[a]=v; at[a]=o; } });
     let e=1; for(let a=1;a<=n;a++) if(best[a]>best[e]) e=a; const P=[]; for(let p=at[e];p;p=p.p) P.push(p); P.reverse(); log('opened by its own words '+P.length+' of '+n);
-    // the passage's first line above it
-    const out=[]; let pv=-1; for(const p of P){ const i=p.k.i; let u=-1, how=''; for(let j=i;j>Math.max(pv,i-22);j--) if(is(L[j],'القران',2)){ u=j; how='q'; break; }
-      if(u<0) for(let j=i;j>Math.max(pv,i-12);j--) if(is(L[j],'التفسير',1)){ let z=j; while(z>pv+1&&j-z<14&&gap(z)<1.9) z--; u=z; how='t'; break; }
-      if(u<0){ let f=0; for(let j=pv+1;j<i;j++) if(is(L[j],'الفوائد',1)) f=1; if(f||pv<0){ let z=i, c=0; while(z>pv+1&&i-z<16&&!(gap(z)>=1.9&&c++)) z--; u=z; how='g'; } }
-      out.push(p.a+'.'+L[i].leaf+'.'+L[i].y+'.'+p.v.toFixed(2)+(u>=0?'>'+how+L[u].leaf+'.'+L[u].y:'')); pv=i; }
-    PX('QH '+out.join(',')); log('DONE'); return; }
+    // the passage's first line above it: the heading «القرآن», or, where it was not read, the line above the printed ayat (their words are read badly, but they are the ayat's own)
+    const TA=A.map(w=>X.tri(w||[])), out=[], NT=[]; let pv=-1, pa=0; const own=(l,a0,a1)=>{ const g=X.tri(l.w); if(g.size<4) return 0; let c=0; for(const x of g){ for(let a=a0;a<=a1;a++) if(TA[a]&&TA[a].has(x)){ c++; break; } } return c/g.size; };
+    const B1=[]; for(const p of P){ const i=p.k.i; let u=-1, how=''; for(let j=i;j>Math.max(pv,i-30);j--) if(is(L[j],'القران',2)){ u=j; how='q'; break; }
+      if(u<0){ let tf=-1, fw=0; for(let j=i;j>Math.max(pv,i-30);j--) if(is(L[j],'التفسير',1)){ tf=j; break; } for(let j=pv+1;j<i;j++) if(is(L[j],'الفوائد',1)) fw=j;
+        const a0=pa+1, a1=Math.min(n,p.a+7), hi=tf>0?tf-1:i-1, lo=Math.max(pv+1,fw+1,hi-(tf>0?16:45)); let r=-1, z=-1, miss=0, m=0; for(let j=hi;j>=lo;j--){ const v=own(L[j],a0,a1); if(v>=0.45||(z>=0&&miss===0&&L[j].w.length<3)){ if(v>=0.45){ m++; if(z<0) z=j; r=j; miss=0; } } else if(z>=0&&++miss>1){ if(tf>0||m>1&&(j<i-3)) break; z=-1; r=-1; m=0; miss=0; } else if(z<0&&tf>0&&hi-j>2) break; }
+        if(r>=0&&(tf>0||fw&&m>1)){ u=r; if(r-1>pv&&L[r-1].leaf===L[r].leaf&&L[r-1].w.length<=2) u=r-1; how=tf>0?'t':'g'; } else if(tf>0||fw) how='?'; }
+      if(how==='q'||how==='t'||how==='g'){ B1.push({a:p.a,u,i,how}); if(how!=='q') NT.push(p.a+how+L[u].leaf+'.'+L[u].y+' '+(L[u-1]?L[u-1].w.slice(-4).join('_'):'')+' / '+L[u].w.slice(0,5).join('_')+' / '+L[u+1].w.slice(0,5).join('_')); } else if(how==='?') NT.push(p.a+'? '+L[i].leaf+'.'+L[i].y); pv=i; pa=p.a; }
+    // the ayat between two passages: with the printed ayat that hold more of their words
+    const has=new Map(P.map(p=>[p.a,p.k.i])), pr=(b,a)=>{ const g=X.tri(L.slice(b.u,Math.max(b.u+1,b.i)).flatMap(l=>l.w)); let c=0; for(const x of TA[a]) if(g.has(x)) c++; return c/(TA[a].size||1); };
+    B1.forEach((b,k)=>{ const q=B1[k-1]; b.f=b.a; for(let a=b.a-1;a>(q?q.a:0);a--){ if(has.has(a)&&has.get(a)<b.u) break; const v=pr(b,a), w=q?pr(q,a):0; if(v>w+0.05&&v>0.25) b.f=a; else { if(Math.max(v,w)<0.35) NT.push('ayah '+a+' of '+(q?q.a:'-')+' or '+b.a+' '+w.toFixed(2)+' '+v.toFixed(2)); break; } } });
+    B1.forEach(b=>out.push(b.f+'.'+V[L[b.u].v].vol+'.'+L[b.u].leaf+'.'+L[b.u].y+b.how)); log('passages '+B1.length+' notes '+NT.length); PX('QH '+out.join(',')+'\n'+NT.join('\n')); log('DONE'); return; }
   const GS=[], LEN={}; await fetch('data/hafs.json?v=2').then(r=>r.json()).then(d=>d.ayat.forEach(x=>LEN[x.s]=Math.max(LEN[x.s]||0,x.a)));
   await Promise.all([...Array(114)].map(async(x,i)=>{ if(OS&&i+1!==OS) return; let j=[]; try{ j=await fetch(TAF+(i+1)+'.json').then(r=>r.json()); }catch(e){ log('taf '+(i+1)+' '+e);
       // (a surah whose file is too big for the open text's server: ayah by ayah)
