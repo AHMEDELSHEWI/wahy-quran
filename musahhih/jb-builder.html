@@ -19,17 +19,25 @@ const gz=async r=>{ const b=await r.arrayBuffer(), u=new Uint8Array(b); if(u[0]!
     ix.forEach((e,l)=>P.push({v:v+B.v0,l,t:tx.slice(e[0],e[1])})); }
   log('pages '+P.length); if(Q.get('txt')){ const [v,l]=Q.get('txt').split('.').map(Number); log(P.filter(p=>p.v===v&&p.l>=l&&p.l<l+3).map(p=>p.l+': '+p.t.slice(0,1500)).join('\n----\n')); }
   const H=await fetch('data/hafs.json?v=2').then(r=>r.json()), AY=H.ayat;
-  // the triples of each page
-  P.forEach(p=>{ p.s=new Set(); for(const w of N(p.t).split(' ')) if(w.length<16) for(const x of tri(w)) p.s.add(x); });
-  const DF=new Map(); P.forEach(p=>p.s.forEach(x=>DF.set(x,(DF.get(x)||0)+1))); const IDF=x=>Math.log((P.length+1)/((DF.get(x)||0)+1));
-  const nA=AY.length, nP=P.length, HEAD=+(Q.get('w')||7), S=[], F=[]; let prev=new Float64Array(nP);
-  const sc=new Array(nA); const pen=+(Q.get('pen')||0.35);
-  for(let a=0;a<nA;a++){ const W=N(AY[a].u).split(' ').slice(0,HEAD); const T=new Set(); for(const w of W) for(const x of tri(w)) T.add(x); let tot=0; const L=[...T].map(x=>[x,IDF(x)]); L.forEach(q=>tot+=q[1]);
-    const m=new Float32Array(nP); for(const [x,w] of L) for(let p=0;p<nP;p++) if(P[p].s.has(x)) m[p]+=w; const cur=new Float64Array(nP), fr=new Int16Array(nP); let bm=-1e9,bp=0; const lt=Math.min(1,W.join('').length/18);
-    for(let p=0;p<nP;p++){ const st=a?prev[p]:(p?-1e9*0:0); if(st>bm+1e-9){ bm=st; bp=p; } const r=m[p]/(tot||1); cur[p]=bm+(r>pen?(r-pen)*lt:0)-p*1e-7; fr[p]=bp; } sc[a]=m.map(x=>x/(tot||1)); F.push(fr); prev=cur; if(a%1500===0){ log('ayah '+a); await new Promise(r=>setTimeout(r)); } }
-  let p=0,b=-1e9; for(let i=0;i<nP;i++) if(prev[i]>b){ b=prev[i]; p=i; } const at=new Array(nA); for(let a=nA-1;a>=0;a--){ at[a]=p; p=F[a][p]; }
-  const good=at.map((p,a)=>sc[a][p]); let g6=0; good.forEach(x=>{ if(x>=0.6) g6++; }); log('matched >=0.6: '+g6+' of '+nA);
-  const low=[]; good.forEach((x,a)=>{ if(x<0.45) low.push(AY[a].s+':'+AY[a].a+'('+Math.round(x*100)+')'); }); log('weak '+low.length+': '+low.slice(0,200).join(' '));
+  // The OCR cannot read the vowelled Quran lines, but it reads the ayah's words where the book's own text quotes them. So the book is taken as one long
+  // row of words, each worth more the rarer it is in the book, and laid along the ayat in order: first page by page, then word by word near that place.
+  const key=w=>w.replace(/ا/g,''), nA=AY.length, nP=P.length, WA=new Map(); // word -> the ayat that hold it
+  AY.forEach((y,a)=>{ for(const w of new Set(N(y.u).split(' ').map(key))) if(w.length>=3){ let L=WA.get(w); if(!L) WA.set(w,L=[]); L.push(a); } });
+  const PW=P.map(p=>N(p.t).split(' ').map(key).filter(w=>w.length>=3&&w.length<14&&WA.has(w))), DF=new Map(); PW.forEach(L=>new Set(L).forEach(w=>DF.set(w,(DF.get(w)||0)+1)));
+  const val=w=>{ const d=DF.get(w)||1; return Math.max(0,Math.log(nP/d)-(+(Q.get('cut')||2.2))); };
+  const RD=+(Q.get('rd')||3); let prev=new Float64Array(nA), FR=[]; const len=AY.map(y=>y.u.length), cum=[0]; len.forEach((l,i)=>cum.push(cum[i]+l));
+  for(let p=0;p<nP;p++){ const e=new Float32Array(nA+1); for(const w of new Set(PW[p])){ const v=val(w), L=WA.get(w); if(!v||L.length>400) continue; let last=-1; for(const a of L){ const lo=Math.max(last+1,a-RD), hi=Math.min(nA-1,a+RD); if(lo>hi) continue; e[lo]+=v; e[hi+1]-=v; last=hi; } }
+    const cur=new Float64Array(nA), fr=new Int16Array(nA); let bm=-1e9,bi=0,run=0; for(let a=0;a<nA;a++){ run+=e[a]; const t=(p?prev[a]:0)+cum[a]*2e-4; if(t>bm){ bm=t; bi=a; } cur[a]=bm-cum[a]*2e-4+run; fr[a]=bi; } FR.push(fr); prev=cur; if(p%800===0){ log('page '+p); await new Promise(r=>setTimeout(r)); } }
+  let c=0,cb=-1e9; for(let a=0;a<nA;a++) if(prev[a]>cb){ cb=prev[a]; c=a; } const C=new Array(nP); for(let p=nP-1;p>=0;p--){ C[p]=c; c=FR[p][c]; } FR=null;
+  log('coarse '+[0.1,0.25,0.5,0.75,0.9].map(f=>{ const p=Math.floor(nP*f), y=AY[C[p]]; return P[p].v+'.'+P[p].l+'='+y.s+':'+y.a; }).join(' '));
+  const BW=90, NB=2*BW+1, TK=[]; PW.forEach((L,p)=>L.forEach(w=>{ const v=val(w); if(v>0&&WA.get(w).some(a=>Math.abs(a-C[p])<=BW)) TK.push([w,p,v]); })); log('words used '+TK.length);
+  const JP=+(Q.get('jp')||0.12), bk=[]; let pv=new Float64Array(NB), pc=C[TK[0][1]];
+  for(const [w,p,v] of TK){ const c0=C[p], sh=c0-pc, cur=new Float64Array(NB), fr=new Int16Array(NB), has=new Set(WA.get(w)); let bm=-1e9,bi=0; for(let i=0;i<NB;i++){ const j=i+sh, a=c0-BW+i; const t=(j>=0&&j<NB?pv[j]:-1e6)+a*JP; if(t>bm){ bm=t; bi=j; } cur[i]=(a<0||a>=nA)?-1e8:Math.max(bm-a*JP,-1e8)+(has.has(a)?v:0); fr[i]=bi; } bk.push(fr); pv=cur; pc=c0; }
+  let q=0,qb=-1e18; for(let i=0;i<NB;i++) if(pv[i]>qb){ qb=pv[i]; q=i; } const st=new Array(TK.length); for(let t=TK.length-1;t>=0;t--){ st[t]=C[TK[t][1]]-BW+q; q=bk[t][q]; }
+  // each ayah: the page of its first word; an ayah none of whose words is quoted stands where the one before it ends
+  const f=new Array(nA).fill(-1), hits=new Array(nA).fill(0); let lastP=0, cur0=-1; for(let t=0;t<TK.length;t++){ const a=st[t], p=TK[t][1]; if(a>cur0){ for(let k=cur0+1;k<a;k++) f[k]=lastP; f[a]=p; cur0=a; } if(WA.get(TK[t][0]).includes(a)) hits[a]++; lastP=p; } for(let k=cur0+1;k<nA;k++) f[k]=lastP;
+  const at=f; log('ayat with their own words '+hits.filter(x=>x>0).length+', with two or more '+hits.filter(x=>x>1).length); { let run=0,bad=[]; for(let a=0;a<nA;a++){ if(hits[a]) run=0; else if(++run===6) bad.push(AY[a].s+':'+AY[a].a); } log('six in a row without words: '+bad.length+' '+bad.slice(0,60).join(' ')); }
+  if(Q.get('at')) for(const t of Q.get('at').split(',')){ const a=AY.findIndex(y=>y.s+':'+y.a===t); log(t+' -> '+P[at[a]].v+'.'+P[at[a]].l+' hits '+hits[a]); }
   let out='', lv=-1; for(let a=0;a<nA;a++){ const q=P[at[a]]; if(a===0||AY[a].s!==AY[a-1].s) out+=(a?';':'')+q.v+'.'+q.l; else { const r=P[at[a-1]]; out+=','+(q.v!==r.v?q.v+'.'+q.l:q.l-r.l||''); } }
   document.getElementById('j').textContent='IDX '+out; log('DONE '+out.length); }catch(e){ log('ERR '+(e.stack||e)); } })();
 </script>
