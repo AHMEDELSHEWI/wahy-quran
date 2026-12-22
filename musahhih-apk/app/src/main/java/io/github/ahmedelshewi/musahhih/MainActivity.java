@@ -119,7 +119,7 @@ public class MainActivity extends Activity {
             }
 
             @Override
-            public void onPageStarted(WebView v, String url, Bitmap icon) { }
+            public void onPageStarted(WebView v, String url, Bitmap icon) { if (immersiveOn) setImmersive(false); }   // a reload never leaves the status bar hidden
 
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) {
@@ -237,7 +237,10 @@ public class MainActivity extends Activity {
 
     Lib lib;
     class Lib {
-        @JavascriptInterface public String version() { return "8"; }
+        @JavascriptInterface public String version() { return "9"; }
+
+        /** auto-scroll hides the phone's status bar while it runs (his ask Dec 22: nothing on the screen but the pages and its control bar) */
+        @JavascriptInterface public void immersive(final boolean on) { runOnUiThread(() -> setImmersive(on)); }
 
         // ---------- «وِردي» reminders ----------
         /** the page's wirds and the chosen times; kept here so the reminders come even when the app is closed */
@@ -715,6 +718,32 @@ public class MainActivity extends Activity {
         }
         pendingFiles.onReceiveValue(out);
         pendingFiles = null;
+    }
+
+    boolean immersiveOn = false;
+
+    /** status bar hidden (a swipe from the top shows it for a moment); the navigation bar and the Back gesture stay */
+    void setImmersive(boolean on) {
+        immersiveOn = on;
+        try {
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.view.WindowInsetsController c = getWindow().getInsetsController();
+                if (c == null) return;
+                if (on) {
+                    c.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                    c.hide(android.view.WindowInsets.Type.statusBars());
+                } else c.show(android.view.WindowInsets.Type.statusBars());
+            } else {
+                View d = getWindow().getDecorView();
+                d.setSystemUiVisibility(on ? (View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY) : 0);
+            }
+        } catch (Exception e) { }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && immersiveOn) setImmersive(true);
     }
 
     @Override

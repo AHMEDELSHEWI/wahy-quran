@@ -185,6 +185,8 @@ header .vmic.on{background:#c0392b;color:#fff}
 .psw{display:flex;gap:6px;justify-content:center;margin:2px 0 4px}.psw button{flex:0 1 auto;font-size:13.5px;min-height:34px;padding:4px 12px;border-radius:17px;border:1px solid #cfe3d6;background:#fff;color:#3a5a45}.psw button[aria-pressed=true]{background:#e3f1e8;border-color:#7fb593;color:#17603a;font-weight:700}
 /* the typeset page inside the green band of pink flowers, cut at run time from the public scan of that print */
 .asOn #ayabox{display:none}
+/* while auto-scroll runs only the pages and its own control bar show (his ask Dec 22, marked pictures: «مش عاوز أي مشتتات خالص»); nothing comes back on pause or touch, all returns on close */
+body.asOn .mbar,body.asOn .dock,body.asOn #pslide,body.asOn .pslide.pfix,body.asOn #hmToast{visibility:hidden!important}body.asOn .asreel .asinfo{display:none!important}body.asOn #dmD .dh,body.asOn #dmD .dn,body.asOn #dmD .dp{display:none!important}body.asOn .asbar{bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}body.asOn .asreel{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 /* which side of the open mushaf the page lies on: a very small yellow ribbon end at the top of its spine edge, like the bookmark ribbon of his printed mushaf (no words) */
 #page[data-side],#pnext[data-side]{position:relative}
 #page[data-side]::after,#pnext[data-side]::after{content:"";position:absolute;top:0;height:46px;width:7px;z-index:4;pointer-events:none;
@@ -2698,11 +2700,17 @@ const AS=(()=>{ let on=false, run=false, v=20, raf=0, last=0, acc=0, lock=null;
     reel.addEventListener('pointermove',e=>{ if(py==null) return; const d=py-e.clientY; py=e.clientY; roll(d); });
     const up=()=>{ py=null; }; reel.addEventListener('pointerup',up); reel.addEventListener('pointercancel',up);
     reel.addEventListener('wheel',e=>{ e.preventDefault(); roll(e.deltaY); },{passive:false}); }
-  function open(){ on=true; document.body.classList.add('asOn'); $('asbar').hidden=false; $('asbar').classList.toggle('lib',lib()); $('asV').value=v; $('asN').textContent=AR(v); if(!lib()){ fitPage(); openReel(); } play(); }
-  function close(){ pause(); on=false; document.body.classList.remove('asOn'); $('asbar').hidden=true; const el=$('pnext'); if(el) el.remove();
+  // the phone's own status bar goes too: the Android app hides it itself (MusahhihLib.immersive, musahhih-v17+), a browser is asked for full screen; if full screen ends the strip runs on and its bar stays at the bottom
+  const L0=window.MusahhihLib, inApp=!!L0;
+  function fsOn(){ try{ if(inApp){ if(typeof L0.immersive==='function') L0.immersive(true); return; } const d=document.documentElement, f=d.requestFullscreen||d.webkitRequestFullscreen; if(f&&!document.fullscreenElement&&!document.webkitFullscreenElement){ const r=f.call(d,{navigationUI:'hide'}); if(r&&r.catch) r.catch(()=>{}); } }catch(e){} }
+  function fsOff(){ try{ if(inApp){ if(typeof L0.immersive==='function') L0.immersive(false); return; } if(document.fullscreenElement&&document.exitFullscreen){ const r=document.exitFullscreen(); if(r&&r.catch) r.catch(()=>{}); } else if(document.webkitFullscreenElement&&document.webkitExitFullscreen) document.webkitExitFullscreen(); }catch(e){} }
+  // the phone's Back closes auto-scroll, not the program
+  let hist=false; addEventListener('popstate',()=>{ if(hist){ hist=false; if(on) close(true); } });
+  function open(){ on=true; document.body.classList.add('asOn'); $('asbar').hidden=false; $('asbar').classList.toggle('lib',lib()); $('asV').value=v; $('asN').textContent=AR(v); if(!lib()){ fitPage(); openReel(); } play(); fsOn(); if(!hist){ try{ history.pushState({as:1},''); hist=true; }catch(e){} } }
+  function close(fromBack){ pause(); on=false; document.body.classList.remove('asOn'); $('asbar').hidden=true; fsOff(); if(hist&&fromBack!==true){ hist=false; try{ history.back(); }catch(e){} } const el=$('pnext'); if(el) el.remove();
     if(reel){ reel.remove(); reel=null; clearTimeout(syncT); go(cur,''); } fitPage(); }
   function after(){ const el=$('pnext'); if(el) el.remove(); }        // the strip shows the following pages itself
-  $('asPlay').onclick=()=>run?pause():play(); $('asX').onclick=close;
+  $('asPlay').onclick=()=>run?pause():play(); $('asX').onclick=()=>close();
   $('asV').addEventListener('input',()=>{ v=+$('asV').value; $('asN').textContent=AR(v); try{ localStorage.setItem('mus.asv',v); }catch(e){} });
   // touching the page no longer stops it (his ask Dec 22): it runs until he stops it with its own buttons
   return {open,close,after,get on(){ return on; },get running(){ return on&&run; }}; })();
