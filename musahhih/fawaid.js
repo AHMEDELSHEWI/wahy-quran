@@ -33,6 +33,8 @@ const CSS=`
 .fw .bt .n.m{background:var(--green);color:#fff;border-color:var(--green)}
 .fw .bt .h button{font:inherit;font-size:14px;padding:4px 10px;border-radius:16px;border:1px solid #cfe3d6;background:#fff;color:#1f5f35}
 .fw .bt .h .sp{flex:1}
+.fw .bt.now{background:#f1f9f4}
+.fw .bt .h .shY{font-size:14px;padding:4px 10px;border-radius:16px;border:1px solid #cfe3d6;background:#fff;color:#1f5f35;text-decoration:none}
 .fw .sh{font-family:"Amiri Quran Local","KFGQPC Local",serif;font-size:22px;line-height:2.05;color:var(--ink);margin:2px 0}
 .fw .sh.a{padding-inline-start:28px}
 .fw .sh.hid{color:transparent;background:repeating-linear-gradient(90deg,#eef3ef 0 14px,#f7faf8 14px 18px);border-radius:8px;cursor:pointer;user-select:none;min-height:38px}
@@ -114,9 +116,18 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
     +'<button type="button" data-m="rev" aria-pressed="'+rev+'">المراجعة ('+AR(dueList(k).length)+')</button></div>'
     +'<div class="small" style="margin-top:6px">'+(mode==='r'||rev?'':'اضغط على الشطر المخفي لتراه، ثم علّم البيت «حفظته» إذا أتقنته.')+'</div>';
   const mem=()=>memOf(k);
+  // (his words Dec 22: «متن الشاطبية أحمد الشافعي صوت على جهازي») the matn in his own file, shafii.js; without a file, each bayt opens the published recording at its second
+  const SH=k==='shatibiyya'&&window.Shafi?window.Shafi:null; if(SH){ SH.style(); try{ await SH.data(); }catch(e){} }
+  const sndHead=()=>{ if(!SH) return ''; const w=SH.busy(), c=SH.cur(), ch=j.chapters[ci], all=c&&c.id==='bab'; if(w) return '<div class="shS" role="status">'+esc(w)+'</div>';
+    if(!SH.have()) return '<div class="row"><button class="sec" data-a="spick">اختر ملف المتن بصوت أحمد الشافعي من جهازك</button></div>';
+    return '<div class="row"><button class="pri" data-a="sbab">'+(all?'■ إيقاف':'▶ اسمع الباب كله')+'</button><button class="sec" data-a="spick">تغيير الملف</button><button class="sec" data-a="sdrop">إزالة الملف</button></div><div class="shS">بصوت أحمد الشافعي من ملفك. '+esc(SH.state())+'</div>'; };
+  const sndRow=n=>{ if(!SH) return ''; if(!SH.have()){ const h=SH.yt(n); return h?h.replace(/<span class="small">[\s\S]*?<\/span>/,'').replace('class="play" style="','class="shY" style="').replace('margin-top:4px',''):''; } const c=SH.cur(), on=c&&c.id==='b'+n; return '<button data-a="snd" aria-pressed="'+!!on+'">'+(on?(c.wait?'… لحظة':'■ إيقاف'):'▶ اسمع')+'</button>'; };
+  const sndPaint=()=>{ if(!SH) return; const x=b.querySelector('[data-snd]'); if(x) x.innerHTML=sndHead(); b.querySelectorAll('.bt[data-n]').forEach(e=>{ const q=e.querySelector('.sndw'); if(q){ const h=sndRow(+e.dataset.n); if(q._h!==h){ q._h=h; q.innerHTML=h; } } }); };
+  if(SH){ if(d._snd) document.removeEventListener('shafi',d._snd); d._snd=()=>{ if(b.querySelector('[data-snd]')) sndPaint(); }; document.addEventListener('shafi',d._snd); }
+  const sndStep=n=>{ b.querySelectorAll('.bt.now').forEach(e=>e.classList.remove('now')); const e=n&&b.querySelector('.bt[data-n="'+n+'"]'); if(e){ e.classList.add('now'); e.scrollIntoView({block:'center',behavior:'smooth'}); } };
   const hidS=f=>mode==='s'||mode==='b', hidA=f=>mode==='a'||mode==='b';
   const row=(f,hs,ha)=>{ const m=mem()[f.n];
-    return '<div class="bt" data-n="'+f.n+'"><div class="h"><span class="n'+(m?' m':'')+'">'+AR(f.n)+'</span><span class="sp"></span><button data-a="mem">'+(m?'✓ حفظته':'حفظته')+'</button><button data-a="cp">نسخ</button>'+(window.TafScan&&TafScan.hasSharh&&TafScan.hasSharh(k)?'<button data-a="shr">الشرح</button>':'')+'</div>'
+    return '<div class="bt" data-n="'+f.n+'"><div class="h"><span class="n'+(m?' m':'')+'">'+AR(f.n)+'</span><span class="sp"></span>'+(SH?'<span class="sndw">'+sndRow(f.n)+'</span>':'')+'<button data-a="mem">'+(m?'✓ حفظته':'حفظته')+'</button><button data-a="cp">نسخ</button>'+(window.TafScan&&TafScan.hasSharh&&TafScan.hasSharh(k)?'<button data-a="shr">الشرح</button>':'')+'</div>'
       +'<div class="sh'+(hs?' hid':'')+'">'+esc(f.s)+'</div>'+(f.a?'<div class="sh a'+(ha?' hid':'')+'">'+esc(f.a)+'</div>':'')+'</div>'; };
   function body(){ let h='';
     if(rev){ const du=dueList(k);
@@ -133,7 +144,7 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
     j.flat.filter(f=>f.ci===ci).forEach(f=>{ h+=row(f,hidS(f),hidA(f)); });
     h+='<div class="row">'+(ci>0?'<button class="sec" data-a="prev">الباب السابق</button>':'')+(ci<j.chapters.length-1?'<button class="sec" data-a="next">الباب التالي</button>':'')+'</div>';
     return h; }
-  function draw(keepQ){ b.innerHTML=head()+'<div class="mb">'+body()+'</div>'; const s=mst(); s.cur[k]=ci; s.mode=mode; LS.set('mus.mutun',s);
+  function draw(keepQ){ if(SH&&SH.cur()&&!keepQ) SH.stop(); b.innerHTML=head()+(SH?'<div data-snd>'+sndHead()+'</div>':'')+'<div class="mb">'+body()+'</div>'; const s=mst(); s.cur[k]=ci; s.mode=mode; LS.set('mus.mutun',s);
     if(keepQ){ const i=b.querySelector('[data-a=q]'); i.focus(); try{ i.setSelectionRange(i.value.length,i.value.length); }catch(e){} }
     if(n){ const el=b.querySelector('.bt[data-n="'+n+'"]'); if(el){ el.scrollIntoView({block:'center'}); el.style.background='#fffbea'; } n=0; } }
   b.oninput=e=>{ if(e.target.dataset.a==='q'){ q=e.target.value; rev=false; const mb=b.querySelector('.mb'); mb.innerHTML=body(); } };
@@ -144,7 +155,11 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
     if(a.dataset.m){ if(a.dataset.m==='rev') rev=!rev; else { mode=a.dataset.m; rev=false; } q=''; draw(); return; }
     const bt=a.closest('.bt'), nn=+(a.dataset.n||(bt&&bt.dataset.n));
     switch(a.dataset.a){
-      case 'back': openMutun(); break;
+      case 'back': if(SH) SH.stop(); openMutun(); break;
+      case 'snd': { const c=SH.cur(); if(c&&c.id==='b'+nn) SH.stop(); else SH.play(nn,nn,b,n=>{ b.querySelectorAll('.bt.now').forEach(e=>e.classList.remove('now')); const e=n&&b.querySelector('.bt[data-n="'+n+'"]'); if(e) e.classList.add('now'); },'b'+nn); break; }
+      case 'sbab': { const c=SH.cur(), h=j.chapters[ci]; if(c&&c.id==='bab') SH.stop(); else SH.play(h.from,h.to,b,sndStep,'bab'); break; }
+      case 'spick': SH.pick(); break;
+      case 'sdrop': if(confirm('يُزال الملف من البرنامج وحده، ويبقى أصله في جهازك. أتريد إزالته؟')) SH.drop(); break;
       case 'prev': ci--; draw(); b.parentNode.scrollTop=0; break;
       case 'next': ci++; draw(); b.parentNode.scrollTop=0; break;
       case 'mem': { const m=mem()[nn]; setMem(k,nn,m?null:{box:0,due:Date.now()+DAY,at:Date.now()}); const mb=b.querySelector('.mb'), top=d.scrollTop; mb.innerHTML=body(); d.scrollTop=top; break; }

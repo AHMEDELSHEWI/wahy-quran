@@ -466,9 +466,9 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=50"></script><script src="hidemap.js?v=30"></script><script src="riwpage.js?v=16"></script>
 <script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
 <script src="mutashabih.js?v=4"></script><script src="surahkeys.js?v=3"></script><script src="adawat.js?v=14"></script><script src="tadabbur.js?v=12"></script><script src="asbab.js?v=8"></script><script src="tarifi.js?v=2"></script><script src="wqf.js?v=8"></script><script src="dawabit.js?v=7"></script><script src="gharib-fix.js?v=10"></script><script src="gharib.js?v=5"></script>
-<script src="wordrules.js?v=3"></script><script src="cutter.js?v=85"></script>
+<script src="wordrules.js?v=3"></script><script src="shafii.js?v=1"></script><script src="cutter.js?v=85"></script>
 <script src="tafscan.js?v=107"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=4"></script><script src="tafsir.js?v=10"></script>
-<script src="ada.js?v=5"></script><script src="durus.js?v=21"></script><script src="himma.js?v=21"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=10"></script><script src="jam.js?v=42"></script><script src="waqf.js?v=5"></script>
+<script src="ada.js?v=5"></script><script src="durus.js?v=21"></script><script src="himma.js?v=21"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=11"></script><script src="jam.js?v=42"></script><script src="waqf.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -1093,7 +1093,7 @@ function qirHTML(a,wi){
       +'<ul class="qrd">'+e.rd.map(r=>'<li><b>'+esc((r.r||[]).map(x=>RN[x]||x).join('، '))+'</b>'+(r.x?' (بخُلف)':'')+': '+esc(r.h||'')+'</li>').join('')+(e.b?'<li><b>الباقون</b>: '+esc(e.b)+'</li>':'')+'</ul>';
     if(bayt) h+='<div class="qb">'+String(bayt).split(/\s*(?:\.\.\.|…)\s*/).filter(Boolean).map(x=>WordRules.mark(x,e.w||'',esc)).join('<br>')+'</div>';
     else if(e.bn) h+='<div class="small">موضعه في الشاطبية: '+esc(e.bn)+'.</div>';
-    if(vt!=null) h+=shafLink(vt,'اسمع البيت بصوت أحمد الشافعي'); else if(e.bt!=null&&e.bn) h+=shafLink(e.bt,'اسمع «'+e.bn+'» بصوت أحمد الشافعي (من أول الباب)');
+    if(vt!=null) h+=shafLink(vt,'',bayt,e.bt,e.bn); else if(bayt) h+=shafLink(null,'',bayt,e.bt,e.bn); else if(e.bt!=null&&e.bn) h+=shafLink(e.bt,'اسمع «'+e.bn+'» بصوت أحمد الشافعي (من أول الباب)');
     // (Dec 22, his ask: the commentary is the book's own scanned page at the bayt, tafscan.js; the typed words stand in only when the page cannot be opened)
     const V=(e.v||[]).map((x,i)=>i===vi&&T?T[0]:x), key=(T?T[0]:'')||V[0]||''; if(key&&!seenT.has(key)){ seenT.add(key); const P=T&&T[1]?String(T[1]).split(/\n+/).map(x=>x.trim()).filter(Boolean):[];
       h+='<bayt-sharh m="shatibiyya durrah" q="'+esc(key)+'">'+(P.length?'<div class="qsh"><div class="qshT">شرح البيت من «تقريب المعاني»</div><p>'+esc(P.join(' '))+'</p></div>':'')+'</bayt-sharh>'; }
@@ -1107,7 +1107,8 @@ function qirHTML(a,wi){
   return h+'<div class="small qsrc">المصدر: «الشامل في القراءات العشر»'+(QIR.v>=2?' و«الكامل المفصّل»':'')+'، وشرح الأبيات من «تقريب المعاني» لسيد لاشين أبو الفرح وخالد الحافظ، من ملفك الخاص. ما عليه «يراجعه شيخ» لم يتضح في الكتاب.</div>'+(QIR.v>=2?'':'<div class="small">ملفك قديم وليس فيه القراءات الأربع الشاذة. اختر الملف الجديد qiraat.json.</div>'+QPICK);
 }
 /* Dec 22 (his «الحلقات على اليوتيوب عندي premium»): al-Shafi'i's recording comes back as a plain link that opens his YouTube app at the bayt (or at the bab's start when the bayt has no matched second); no player inside the page */
-function shafLink(t,label){ if(t==null||!isFinite(+t)||!window.Durus||!Durus.yt||!window.WordRules) return ''; return '<div>'+Durus.yt(WordRules.YT.id,Math.max(0,+t-1),label)+'</div>'; }
+/* later the same day (his «متن الشاطبية أحمد الشافعي صوت على جهازي»): from his own file inside the program where he has picked it, shafii.js; the link stays for whoever has not */
+function shafLink(t,label,q,bt,bn){ if(window.Shafi&&(t!=null||q)) return Shafi.tag(t,label,q,bt,bn); if(t==null||!isFinite(+t)||!window.Durus||!Durus.yt||!window.WordRules) return ''; return '<div>'+Durus.yt(WordRules.YT.id,Math.max(0,+t-1),label)+'</div>'; }
 // his rule (Dec 21): «لو هيبقى إعلان يبقى ماتشغلوش». Al-Shafi'i's recording is on YouTube and SoundCloud, and both can play ads, so it is not played here; the bayt and its sharh are shown instead.
 function playBayt(t,len,bt,bw){ const box=$('ytBox'); if(!box) return; box.innerHTML=(bt?'<div class="qb">'+WordRules.mark(bt,bw||'',esc)+'</div>':'')+tqHTML(+t,bw); }
 let TQK=null;
@@ -1116,6 +1117,8 @@ function tqFor(t){ if(!QIR||!QIR.tq||!QIR.tb) return null; if(!TQK||TQK.src!==QI
 function tqHTML(t,bw){ const x=tqFor(t); if(!x) return ''; return '<div class="tqbox"><div class="bayt">'+WordRules.mark(x[0],bw||'',esc)+'</div><bayt-sharh m="shatibiyya" q="'+esc(x[0])+'"><div class="tftext tqs">'+String(x[1]||'').split(/\n+/).filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></bayt-sharh></div>'; }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-yt]'); if(!b||!$('wd').contains(b)) return; if(e.target.closest('details>summary')) return; e.stopPropagation(); playBayt(b.dataset.yt,b.dataset.len,b.dataset.b,b.dataset.w); },true);
 window.__mus={openWord,playBayt};
+/* the listening engine, lent to shafii.js to find a bayt in a recording */
+window.MatnEar={ready:()=>!!(session||worker),hear:async x=>{ const o=await Engine.inferLong(x,runModel); return Engine.ctcGreedy(o.lp,o.T,o.V,D.vocab); }};
 // ---------- mushaf ----------
 function ayahsOfPage(p){ const a=D.pages[p], b=D.pages[p+1]; return ayat.slice(a-1,b-1); }
 const TJ={2:'t6',5:'t45',4:'t45',7:'t246',6:'t246',1:'t2',3:'t2',14:'tg',15:'tg',16:'tg',18:'tg',19:'tg',20:'tg',21:'tg',29:'tq'};
