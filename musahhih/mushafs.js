@@ -29,6 +29,8 @@
 #mrD .ms{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:#34443b;pointer-events:none;padding:0 18px;text-align:center;line-height:1.7}
 #mrD .mb{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #e3e0d6;background:#fbfaf6}
 #mrD .mb .pn{flex:1;text-align:center;font-size:16px;font-weight:600}
+#mrD .mh,#mrD .mi,#mrD .mb{position:absolute;left:0;right:0;z-index:3}#mrD .mh{top:0}#mrD .mi{top:53px;background:#fbfaf6}#mrD .mi:empty{display:none}#mrD .mb{bottom:0}
+#mrD:not(.bars) .mh,#mrD:not(.bars) .mi,#mrD:not(.bars) .mb{visibility:hidden}
 #mrJ{border:1px solid #cfd8d2;border-radius:14px;padding:14px;max-width:420px;width:92vw;background:#fff;color:#1d2b24}#mrJ::backdrop{background:rgba(0,0,0,.25)}
 #mrJ label{display:block;margin:10px 0 4px;font-size:14px;color:#0F6B4A}#mrJ select,#mrJ input{font:inherit;font-size:16px;width:100%;padding:8px;border:1px solid #cfd8d2;border-radius:10px;background:#fff}
 #mrJ .r{display:flex;gap:8px;margin-top:12px}#mrJ .r button{flex:1}`;
@@ -108,7 +110,8 @@
         t2=setTimeout(()=>{ t2=null; const b=document.getElementById('gbub'); if(b) b.hidden=true; window.MushafWord(o.k,o.w,x0,y0,false); },550); } },250); });   // held on: the whole ayah's panel
     V.addEventListener('pointermove',e=>{ if((t||t2)&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
     V.addEventListener('pointercancel',stop);
-    V.addEventListener('pointerup',e=>{ stop(); if(held||Math.hypot(e.clientX-x0,e.clientY-y0)>8||Date.now()-down>600) return; if(pick(e,false)) return; const o=wordAt(e); if(o&&window.MushafWord) window.MushafWord(o.k,o.w,e.clientX,e.clientY,false); });
+    V.addEventListener('pointerup',e=>{ stop(); if(held||Math.hypot(e.clientX-x0,e.clientY-y0)>8||Date.now()-down>600) return; if(pick(e,false)) return; const o=wordAt(e); if(o&&window.MushafWord) window.MushafWord(o.k,o.w,e.clientX,e.clientY,false); else W.classList.toggle('bars'); });   /* his ask (Dec 22): the page alone on the screen; a touch off any word shows the bars over it, a second hides them */
+    let sx=null; V.addEventListener('pointerdown',e=>{ sx=[e.clientX,e.clientY]; }); V.addEventListener('pointerup',e=>{ if(sx&&Math.abs(e.clientX-sx[0])>45&&Math.abs(e.clientX-sx[0])>Math.abs(e.clientY-sx[1])) W.classList.remove('bars'); sx=null; });
     V.addEventListener('contextmenu',e=>{ const C=X(); if(WM||(C.lay&&C.lay(pg))) e.preventDefault(); }); })();
 
   // ---------- one page ----------
@@ -172,7 +175,7 @@
 
   // id: "archive item" or "item/book"; t: title; fb: how to open the whole file (the old viewer); start: page to open at
   async function open(id,t,fb,start){ await data(); await lib(); cur=M[id]; if(!cur) return false; [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
-    $('mrT').textContent=t; W.classList.add('on'); $('mrV').classList.remove('zoom'); zload(); $('mrZ').textContent=Z>1?'↺':'🔍';
+    $('mrT').textContent=t; W.classList.add('on','bars'); $('mrV').classList.remove('zoom'); zload(); $('mrZ').textContent=Z>1?'↺':'🔍';
     if(pdf){ try{ pdf.destroy(); }catch(e){} pdf=null; } ownB=window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey(); // his own copy (picked once in the book window) is drawn at the file's own resolution
     let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once
     if(!p){ try{ p=+X().page()||+localStorage.getItem('mus.page')||0; }catch(e){ try{ p=+localStorage.getItem('mus.page')||0; }catch(e2){} } }   // the page on the screen now, then the saved one if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||1; }catch(e){ p=1; } }
