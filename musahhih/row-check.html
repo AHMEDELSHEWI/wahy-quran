@@ -4,7 +4,9 @@
 // A test page, not part of the program: ?b=<book>&v=1-3 (or &s=1-114) checks the book's index against the archive's own read text: for every passage, do its ayah's first words stand on the page the index gives (or beside it)?
 // Only the doubtful ones are listed: surah:ayah, the leaf given, the score there, then the best leaf between the passages before and after it and its score. &t=0.4 the score that counts as found
 const P=new URLSearchParams(location.search), o=document.getElementById('o'), log=x=>o.textContent+=x+'\n', SL=P.get('b'), TH=+(P.get('t')||0.4), C=Cutter._;
-(async()=>{ const D=await TafScan.data(), B=TafScan.BOOKS[SL], T={}; const DD=D&&D.ayat?D:null; for(const x of DD?DD.ayat:[]) T[x.k||(x.s+':'+x.a)]=x.u;
+// (&pg=7:133,134;14:499 shows those pages of the volumes; &z1=290 the width of each)
+if(P.get('pg')){ (P.get('pg')).split(';').forEach(e=>{ const [v,ls]=e.split(':'), S=TafScan.BOOKS[TafScan._.vol(SL,+v)]; ls.split(',').forEach(l=>{ const d=document.createElement('div'), im=new Image(); d.style.cssText='display:inline-block;margin:2px;vertical-align:top;border:1px solid #ccc'; d.textContent=v+' / '+l; im.style.cssText='display:block;width:'+(P.get('z1')||290)+'px'; im.src=TafScan._.uBR(S,+l,0).replace('scale=1','scale='+(P.get('sc')||2)); d.append(im); document.body.append(d); }); }); }
+else (async()=>{ const D=await TafScan.data(), B=TafScan.BOOKS[SL], T={}; const DD=D&&D.ayat?D:null; for(const x of DD?DD.ayat:[]) T[x.k||(x.s+':'+x.a)]=x.u;
   let I=await (await fetch(B.ik)).json(); if(!Array.isArray(I)) I=I.i||Object.values(I)[0]; const [v0,v1]=(P.get('v')||'1-99').split('-').map(Number), [s0,s1]=(P.get('s')||'1-114').split('-').map(Number), R=[];
   I.forEach((S,i)=>(S||[]).forEach(r=>R.push([i+1,...r]))); const Q=[], F=[]; R.forEach((r,i)=>{ if(r[2]>=v0&&r[2]<=(v1||v0)&&r[0]>=s0&&r[0]<=(s1||s0)) Q.push(i); }); const all=Q.length; let done=0;
   const words=(s,f)=>{ let w=[]; for(let a=f;a<f+3&&w.length<9;a++) w=w.concat(Cutter.norm(T[s+':'+a]||'').split(' ').filter(Boolean)); return w.slice(0,10); };
