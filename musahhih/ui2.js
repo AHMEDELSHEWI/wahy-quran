@@ -105,6 +105,7 @@ const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; p.qu
   // what the line needs at full length (the surah name's own width even while it is shortened) against the room the bar gives it
   const cs=getComputedStyle(p), gap=parseFloat(cs.columnGap)||0, room=p.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0); let need=0, n=0;
   for(const c of p.children){ if(getComputedStyle(c).display==='none') continue; need+=c.tagName==='SPAN'?Math.max(c.scrollWidth,c.getBoundingClientRect().width):c.getBoundingClientRect().width; n++; } need+=gap*Math.max(0,n-1);
+  if(/[?&]fdbg=2/.test(location.search)) document.title='fit '+Math.round(need)+'/'+Math.round(room)+' n'+n;
   if(need<=room+1) return; const hz=[...p.children].find(e=>/الحزب/.test(e.textContent)); if(hz){ hz.style.display='none'; const i=hz.previousElementSibling; if(i&&(i.tagName==='I'||/^[\s·|]*$/.test(i.textContent))) i.style.display='none'; } };
 { const p=$('pinfo'); if(p) new MutationObserver(()=>requestAnimationFrame(fitInfo)).observe(p,{childList:true,subtree:true,characterData:true}); addEventListener('resize',fitInfo); setTimeout(fitInfo,300); }
 // the slider has a strip of its own that nothing enters (his words Dec 22 «الخط الأخضر ظاهر على الكلام والكتابة»): at rest it lies
