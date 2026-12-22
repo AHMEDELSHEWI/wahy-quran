@@ -53,7 +53,7 @@
       name:'زاد المسير في علم التفسير',ed:'ابن الجوزي، تحقيق مجموعة من الباحثين، وزارة الأوقاف والشؤون الإسلامية بدولة قطر والدار الشامية، الطبعة الأولى ١٤٤٣هـ'},
     // Bada'i' al-Tafsir, the tafsir of Ibn al-Qayyim gathered from his books (archive.org item BEDIUETTEFSR02…): data/ibnqayyim-idx.json by ik-builder.html?book=iq&hd=1, from the book's own headings
     // Ibn Uthaymin: each surah printed is an item of its own on the archive (73 items NN.0_20210520…): data/uthaymin-idx.json by ik-builder.html?book=ut
-    'tafsir-ibn-uthaymeen':{item:'',br:[],dir:'',vj:'data/uthaymin-vols.json?v=1',vols:[],vstem:()=>'',ik:'data/uthaymin-idx.json?v=3',al:1,nopg:1,cut:1,vocab:'tafsir-ibn-uthaymeen',onecol:1,lead:1,fgap:1,pys:[2],ctop:1,notes:1,wnotes:1,span:60,head:235,
+    'tafsir-ibn-uthaymeen':{item:'',br:[],dir:'',vj:'data/uthaymin-vols.json?v=1',vols:[],vstem:()=>'',ik:'data/uthaymin-idx.json?v=4',al:1,nopg:1,cut:1,vocab:'tafsir-ibn-uthaymeen',onecol:1,lead:1,fgap:1,pys:[2],/* (these surahs' passages were cut beforehand from the pages' own pictures, whole pages with their notes) */ctop:1,notes:1,wnotes:1,span:60,head:235,
       gapT:'لا نجد لتفسير الشيخ ابن عثيمين لهذه السورة جزءًا مطبوعًا مصوَّرًا في الأرشيف العام. اختر تفسيرًا آخر.',
       name:'تفسير القرآن الكريم للشيخ ابن عثيمين',ed:'محمد بن صالح العثيمين'},
     // (not shown until its index is made) 
@@ -130,13 +130,13 @@
     let nx=null; const nn=k+1<L.length?[s,L[k+1]]:(I[s]&&I[s][0]?[s+1,I[s][0]]:null);
     if(nn&&nn[1][1]===v){ const M=I[nn[0]-1], j=M.indexOf(nn[1]); nx={s:nn[0],f:nn[1][0],t:j+1<M.length?M[j+1][0]-1:suraLen(nn[0]),pg:nn[1][2],y:nn[1][3]}; }
     // (a book whose passages were cut beforehand from its pages' pictures, line by line, each with the notes its own numbers call)
-    if(L[k][5]) return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:L[k][5],part:L[k][6]||0};
+    if(L[k][5]) return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:L[k][5],part:L[k][6]||0,whole:B.pys&&B.pys.includes(s)?1:0};
     // (a book printed as a table, a line for each word: the lines from the ayah's first to the next ayah's, across the page's whole width, the table's own head left out)
     if(B.tab){ const [x0,x1,y0,y1,ex]=B.tab, nq=nn&&nn[1], P=[], el=nq?nq[2]:leaf, ey=nq?(nn[0]===s?nq[3]+ex:Math.min(nq[3],nq[3]-B.tab[5])):y1; for(let l=leaf;l<=Math.min(el,leaf+4);l++){ const a0=l===leaf?(B.tab[7]?L[k][3]:Math.max(y0,L[k][3]-16)):y0, b0=l===el?Math.min(y1,ey):y1; if(b0-a0>B.tab[6]) P.push([l,x0,a0,x1,b0]); } return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:P.length?P:[[leaf,x0,Math.max(y0,L[k][3]-16),x1,y1]]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
     // the index does not hold, the next passage is cut from where this one ends, a few times at most)
-    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?57:75)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
-      if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1},at?{span:Math.min(S.span,10)}:{full:1},S.pys&&S.pys.includes(s)?{py:1}:0),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,to:nx||!S.tend?0:S.vols[v-1][0]-1,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
+    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?57:76)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
+      if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1},at?{span:Math.min(S.span,10)}:{full:1}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,to:nx||!S.tend?0:S.vols[v-1][0]-1,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
         if(!r||r.miss||!r.pieces) return {slug,leaf};
         if(S.htop&&y===200&&r.pieces[0][2]>S.htop) r.pieces[0][2]=S.htop;   // (the surah's name is drawn, not read as a line: from the head of the page)
         c={p:r.pieces,t:r.t||t,n:r.next||0}; keep(key,c); }
@@ -249,10 +249,10 @@
     const G=[]; for(const p of r.pieces){ const q=G[G.length-1]; if(q&&q[0][0]===p[0]) q.push(p); else G.push([p]); }
     // (S.wnotes: a book whose notes on the manuscripts stand apart, or are few) each page keeps its whole block of notes, from the printed rule down (single notes picked by the page's
     // OCR stand in only when the picture's own points cannot be read); a page that holds just one line of the passage gets none of its own
-    if(S.wnotes) for(const g of G){ const T=g.filter(p=>!p[5]), N=g.filter(p=>p[5]); if(!T.length||(!N.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.1)) continue;
+    if(S.wnotes&&!r.whole) for(const g of G){ const T=g.filter(p=>!p[5]), N=g.filter(p=>p[5]); if(!T.length||(!N.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.1)) continue;
       const x0=Math.min(...g.map(p=>p[1])), x1=Math.max(...g.map(p=>p[3])), y=Math.max(...T.map(p=>p[4])); g.length=0; g.push(...T,[T[0][0],x0,y,x1,y+120,1,N]); }
     const BW=Math.max(...G.flat().map(p=>p[3]-p[1])), wd=w=>w<BW*0.97?'width:'+(100*w/BW).toFixed(2)+'%;margin:0 0 0 auto;':'';   // (every piece keeps the page's own letter size)
-    const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt,wn],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+(wn?' wn':'')+'" data-ts="zoom" data-l="'+l+'" style="'+wd(x1-x0)+'aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(wn?' data-wn="'+esc(JSON.stringify(wn))+'"':'')+(S.wnotes&&!S.nofst&&!gi&&!j&&G.length>1?' data-fst="1"':'')+(!nt&&S.notes&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
+    const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt,wn],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+(wn?' wn':'')+'" data-ts="zoom" data-l="'+l+'" style="'+wd(x1-x0)+'aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(wn?' data-wn="'+esc(JSON.stringify(wn))+'"':'')+(S.wnotes&&!r.whole&&!S.nofst&&!gi&&!j&&G.length>1?' data-fst="1"':'')+(!nt&&S.notes&&!r.whole&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
     const F1=r.first||FIRST, n=G.length>F1+1?F1:G.length, lbl=r.label?r.label:r.from===r.to?'الآية '+AR(r.from):'من الآية '+AR(r.from)+' إلى الآية '+AR(r.to), m=G.length-n;
     return '<div class="tsbox" data-tsk="'+slug+'"><div class="tsh">'+(r.label?esc(r.label):esc(S.name.split(' (')[0])+': '+lbl)+'</div>'+G.slice(0,n).map(pg).join('')
       +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+(m===1?'صفحة واحدة':m===2?'صفحتان':AR(m)+' '+(m<11?'صفحات':'صفحة'))+')</button><template>'+G.slice(n).map((g,i)=>pg(g,n+i)).join('')+'</template>':'')+(r.label?'<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'.</div>':src)+'</div>'; }
