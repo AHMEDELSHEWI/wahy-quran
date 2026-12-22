@@ -1,14 +1,7 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>tarifi probe</title>
-<style>body{font:13px monospace;margin:6px;background:#fff}pre{white-space:pre-wrap;margin:0}img{border:1px solid #ccc;display:inline-block;vertical-align:top}</style><pre id="o"></pre><div id="c"></div>
-<script>
-// developer probe, not part of the program: scans of al-Tarifi's «التفسير والبيان لأحكام القرآن» on archive.org.
-// ?k=a|b (which scan) &v=volume &l=leaf,leaf &w=shown width &crop=x,y,w,h (in the scan's own points)
-const q=new URLSearchParams(location.search), o=document.getElementById('o'), c=document.getElementById('c'), log=t=>o.textContent+=t+'\n';
-const K={a:['altafser-wa-albian-turaifi',v=>'التفسير والبيان لأحكام القرآن '+v+'من5 - عبدالعزيز الطريفي'],b:['549-alterfy-altfsirwlbayan-5',v=>'549_alterfy_altfsirwlbayan_'+v],
-  c:['Tfsir_Ahkam_nisaa',v=>null]}[q.get('k')||'a'];
-const v=q.get('v')||1, st=q.get('st')||K[1](v), L=(q.get('l')||'0,1').split(','), W=q.get('w')||400, crop=q.get('crop');
-(async()=>{ for(const l of L){ const b='https://iiif.archive.org/image/iiif/2/'+encodeURIComponent(K[0]+'/'+st+'_jp2.zip/'+st+'_jp2/'+st+'_'+String(l).padStart(4,'0')+'.jp2');
-  try{ const j=await (await fetch(b+'/info.json')).json(); log('leaf '+l+' '+j.width+'x'+j.height); }catch(e){ log('leaf '+l+' '+e); }
-  const im=new Image(); im.onload=()=>log('loaded '+l+' '+im.naturalWidth+'x'+im.naturalHeight); im.onerror=()=>log('image failed '+l); im.src=b+'/'+(crop||'full')+'/'+(crop?'max':W+',')+'/0/default.jpg'; im.style.width=W+'px'; c.append(im); }
- log('DONE'); })();
-</script>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tarifi probe</title>
+<style>body{margin:0;background:#fff;font:15px sans-serif}#g{display:grid;grid-template-columns:repeat(var(--c,4),1fr);gap:8px;padding:6px}#g>div{border:1px solid #ccc;padding:4px;min-width:0}</style></head><body><div id="g"></div>
+<script src="tarifi.js"></script><script>
+/* developer's check: ?a=2:30,4:11 shows what the program shows for these ayat, side by side; c = columns, all=1 opens the rest */
+const q=new URLSearchParams(location.search), g=document.getElementById('g'); g.style.setProperty('--c',q.get('c')||4);
+(q.get('a')||'2:30').split(',').forEach(async k=>{ const [s,a]=k.split(':').map(Number), d=document.createElement('div'), b=document.createElement('div'); d.append(k,b); g.append(d); await Tarifi.fill(b,s,a); b.querySelectorAll('img').forEach(i=>i.loading='eager'); if(q.get('all')){ b.querySelectorAll('.tarbtn').forEach(x=>x.click()); b.querySelectorAll('img').forEach(i=>i.loading='eager'); } });
+</script></body></html>
