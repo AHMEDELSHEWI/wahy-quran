@@ -501,6 +501,7 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 #jamD .it .fl{border:1px solid var(--line);border-radius:12px;padding:6px 10px 12px;margin:4px 0;line-height:2.3}
 #jamD .it .fl i{font-style:normal;color:#b3261e}
 #jamD .rv{font-size:13px;color:#8a5a00;border:1px solid #e7cf9b;border-radius:9px;padding:1px 7px;white-space:nowrap}
+#jamD .ev,#jamD .fl{scroll-margin:120px 0 12px}
 #jamD .ev{border-inline-start:3px solid var(--green);padding:4px 10px;font-size:15px;line-height:1.8}
 #jamD .ev .bt{margin-top:6px;font-size:17px;line-height:2;text-align:center}
 #jamD .ev .bt small{display:block;color:var(--soft);font-size:13px;line-height:1.5}
@@ -541,15 +542,15 @@ function head(){ const d=dlg(), whole=S.w1===0&&S.w2==null;
   d.querySelector('#jamT').innerHTML=h; }
 
 // اختصار أسماء الأوجه في سطر البند، وشرحها في «ما لا يشمله الجمع ومعاني الاختصار»
-const sh=t=>t.replace(/(قصر|توسط|إشباع|فويق القصر|فويق التوسط) المنفصل(?! والمتصل)/g,'$1').replace(/(صلة|إسكان) ميم الجمع/g,'$1 الميم');
+const sh=t=>t.replace(/(قصر|توسط|إشباع|فويق القصر|فويق التوسط) المنفصل(?! والمتصل)/g,'$1').replace(/(صلة|إسكان) ميم الجمع/g,'$1 الميم').replace(/الغنة في اللام والراء/g,'الغنة');
 const NM=m=>K.names(m,SYS());
 const PRE={hwq:'وقف حمزة: ',hw:'وقفًا: ',ha_sakt:''};
 // كلمات البند التي فيها خلاف بقراءة صاحبه: كل كلمة مرة واحدة وأحكامها معها
 const VOC=/[\u064B-\u0652].*[\u064B-\u0652]/, isW=s=>VOC.test(s)&&!/[،؛]/.test(s)&&!/^(تاء|همز|ياء|واو|ألف)/.test(s);
 function rows(it,T,ds){ const by=new Map(), own=it.t.some(x=>x.ch&&x.i===it.from);
-  it.t.forEach((x,z)=>{ const st=it.n>1&&x.i===it.from; if(!x.lab||!x.ch&&!(st&&!own&&z===0)) return;
+  it.t.forEach((x,z)=>{ const st=it.n>1&&x.i===it.from; if(!x.lab||!x.ch&&!(st&&!own&&z===0)) return; const gl=x.l.t.k==='gl'; if(gl&&x.lab==='إدغام بلا غنة'&&!st) return;
     if(!by.has(x.i)) by.set(x.i,{i:x.i,z:[],r:[],t:T[x.i]}); const r=by.get(x.i); r.z.push(it.at+z);
-    let k=x.lab; if(isW(k)) k=T[x.i]===R.words[x.i].t&&x.l.t.D==null&&!x.l.t.o.some(o=>o[2])?k:''; if(x.l.t.k==='munf'||x.l.t.k==='mim'){ k=k.replace('صلة الميم مع القصر','صلة الميم'); if(!st&&(ds.includes(k)||ds.includes(k.split(' مع ')[0]))) r.dup=1; }
+    let k=x.lab; if(isW(k)) k=T[x.i]===R.words[x.i].t&&x.l.t.D==null&&!x.l.t.o.some(o=>o[2])?k:''; if(gl&&ds.includes('الغنة في اللام')) k=''; if(x.l.t.k==='munf'||x.l.t.k==='mim'){ k=k.replace('صلة الميم مع القصر','صلة الميم'); if(!st&&(ds.includes(k)||ds.includes(k.split(' مع ')[0]))) r.dup=1; }
     if(k&&!r.r.includes(k)) r.r.push(k); });
   const g=[]; by.forEach(r=>{ if(r.dup&&r.z.length===1) return; const k=(r.z.some(z=>/^(hwq|hw)$/.test(R.loci[z].t.k))?'وقفًا: ':'')+r.r.join('، '); const o=g.find(y=>y.k===k&&k); if(o){ o.w.push(r); } else g.push({k,w:[r]}); }); return g; }
 // في الكبرى: وصف البند مرة واحدة بدل تكراره مع كل اسم
@@ -564,17 +565,18 @@ function draw(){ const d=dlg(); const kb=kub(); head(); const O=d.querySelector(
       h+='<div class="it" data-n="'+n+'"><div class="jl"><span class="no">'+AR(it.n)+'</span>'+(st?zb(st,''):'<button data-f="'+n+'"><u class="k">'+esc(T[it.from]||T.slice(it.from).find(Boolean)||'')+'</u></button> ')
         +'<span class="h" role="button" tabindex="0" data-f="'+n+'" aria-expanded="false">'+(full?'<b>'+(S.m>0?'القراء السبعة':'القراء العشرة')+'</b>':(L=>L[0]+(L.length>1?' <small>ومعه</small> '+L.slice(1).join('، '):''))(w.map(x=>'<b>'+esc(x.n)+'</b>'+(x.d?' <small>('+esc(sh(x.d.split(' | ').join(' أو ')))+')</small>':''))))+(dd&&!full?' <small>('+esc(sh(dd))+')</small>':'')+(it.dq.length?' <small>، اختلف المحررون في هذا الوجه</small>':'')+'</span> '+(st&&st.k?'<small>'+esc(sh(st.k))+'</small> ':'');
       G.forEach(g=>g.w.forEach((r,q)=>{ h+=zb(r,q===g.w.length-1?g.k:''); })); h+=(it.rv?'<span class="rv">للمراجعة</span>':'')+'</div></div>'; });
-    h+='<div class="nt">الكلمة الأولى في البند موضع الرجوع. اضغط أي كلمة لترى شاهدها، واسم القارئ لترى قراءته كاملة.<details><summary>معاني الاختصار، وما لا يشمله الجمع</summary>القصر والتوسط والإشباع بلا قيد: في المدّ المنفصل. ولا يشمل الجمع العارضَ للسكون، ولا الرومَ والإشمام في غير وقف حمزة وهشام، '+(kb?'ولا مراتبَ المد غير الثلاث، ولا التكبير. وضُبط تركيب الأوجه على «مختصر قواعد التحرير» لجابر المصري و«فريدة الدهر» لمحمد إبراهيم سالم':'ولا مدَّ عاصم خمسًا')+'. وما كُتب عليه «للمراجعة» فيه تفصيل، فاعرضه على شيخك.</details></div>';
+    h+='<div class="nt">الكلمة الأولى في البند موضع الرجوع. اضغط أي كلمة لترى شاهدها، واسم القارئ لترى قراءته كاملة.<details><summary>معاني الاختصار، وما لا يشمله الجمع</summary>القصر والتوسط والإشباع بلا قيد: في المدّ المنفصل. '+(kb?'والغنة: في اللام والراء. ':'')+'ولا يشمل الجمع العارضَ للسكون، ولا الرومَ والإشمام في غير وقف حمزة وهشام، '+(kb?'ولا مراتبَ المد غير الثلاث، ولا التكبير. وضُبط تركيب الأوجه على «مختصر قواعد التحرير» لجابر المصري و«فريدة الدهر» لمحمد إبراهيم سالم':'ولا مدَّ عاصم خمسًا')+'. وما كُتب عليه «للمراجعة» فيه تفصيل، فاعرضه على شيخك.</details></div>';
     O.innerHTML=h; }).catch(()=>{ O.innerHTML='<div class="ok">تعذّر تحميل بيانات الجمع، فتأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; }); }
 
 function shut(d,b){ const e=d.querySelector('.ev,.fl'), f=e&&e._b; if(e) e.remove(); d.querySelectorAll('[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false')); return f===b; }
-function flow(b){ const d=b.closest('.it'), it=R.items[+b.dataset.f]; if(shut(d,b)) return; const red=new Set(it.t.filter(x=>x.ch).map(x=>x.i)), e=document.createElement('div'); e.className='fl q'; e._b=b; b.setAttribute('aria-expanded','true');
-  e.innerHTML=(it.from?'… ':'')+it.T.slice(it.from).map((t,i)=>t?red.has(i+it.from)?'<i>'+esc(t)+'</i>':esc(t):'').filter(Boolean).join(' '); d.querySelector('.jl').after(e); }
+function flow(b){ const d=b.closest('.it'), it=R.items[+b.dataset.f]; if(shut(d,b)) return; const red=new Set(it.t.filter(x=>x.ch&&!(x.l.t.k==='gl'&&x.lab==='إدغام بلا غنة')).map(x=>x.i)), e=document.createElement('div'); e.className='fl q'; e._b=b; b.setAttribute('aria-expanded','true');
+  e.innerHTML=(it.from?'… ':'')+it.T.slice(it.from).map((t,i)=>t?red.has(i+it.from)?'<i>'+esc(t)+'</i>':esc(t):'').filter(Boolean).join(' '); d.querySelector('.jl').after(e); try{ e.scrollIntoView({block:'nearest'}); }catch(x){} }
 async function evid(b){ const d=b.closest('.it'), it=R.items[+b.dataset.n]; if(shut(d,b)) return; const e=document.createElement('div'); e.className='ev'; e._b=b; b.setAttribute('aria-expanded','true'); d.querySelector('.jl').after(e);
   const lim=LIM(), line=(a,m)=>'<div><b>'+esc(a)+'</b>: '+esc(NM(m))+'</div>', sn={}; let rv=0;
   for(const z of b.dataset.z.split(',')){ const l=R.loci[+z], t=l.t, P=PRE[t.k]||''; let used=0, h=''; t.o.forEach(o=>{ let m=0; o[1].forEach(g=>m|=g[0]); used|=m; if(m&lim) h+=line(P+o[0],m&lim); }); let c=lim&~used; (t.c||[]).forEach(g=>c|=g[0]&lim); if(c&&t.d) h+=line(P+t.d,c); if(t.r) rv=1;
     e.insertAdjacentHTML('beforeend','<div class="lo">'+h+'</div>');
     for(const x of t.b||[]){ if(sn[x]) continue; sn[x]=1; const k=x[0]==='S'?'shatibiyya':x[0]==='D'?'durrah':'tayyiba'; try{ const L=await matn(k), v=L[+x.slice(1)]; if(v) e.insertAdjacentHTML('beforeend','<div class="bt">'+esc(v[0])+'<br>'+esc(v[1])+'<small>'+(k==='shatibiyya'?'الشاطبية':k==='durrah'?'الدرة':'الطيبة')+'، البيت '+AR(x.slice(1))+'</small></div>'); }catch(q){} } }
+  try{ const H=innerHeight; if(e.getBoundingClientRect().bottom>H) e.scrollIntoView({block:e.offsetHeight>H*.6?'start':'nearest'}); }catch(x){}
   if(rv) e.insertAdjacentHTML('beforeend','<div class="rv" style="display:inline-block;white-space:normal">للمراجعة على شيخك</div>'); }
 
 function click(e){ const t=e.target, b=t.closest('button,[data-w],[data-f]'); if(!b) return; const x=b.dataset;
