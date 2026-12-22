@@ -7,7 +7,7 @@ window.Durus=(()=>{
   const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   function load(){ if(loading) return loading;
     loading=Promise.all([fetch('data/suwaid.json?v=2').then(r=>r.json()),fetch('data/saber.json?v=1').then(r=>r.json())]).then(([a,b])=>{ SW=a.eps; SB=b.eps; }).catch(e=>{ loading=null; throw e; });
-    fetch('data/talks.json?v=6').then(r=>r.json()).then(j=>{ TK=j; }).catch(()=>{});
+    fetch('data/talks.json?v=7').then(r=>r.json()).then(j=>{ TK=j; }).catch(()=>{});
     return loading; }
   const ready=()=>!!(SW&&SB);
   // Suwaid: [id, fromPage, toPage, kind('',r2,intro)]
