@@ -1,0 +1,14 @@
+56036 ok 16MB 3943s dl 3 hear 602
+101064 ok 22MB 2723s dl 10 hear 436
+127186 ok 32MB 3977s dl 10 hear 627
+[mjpeg @ 0x5579803491c0] No JPEG data found in image
+147999 ok 77MB 4839s dl 20 hear 754
+229517 ok 37MB 4626s dl 5 hear 713
+287319 ok 21MB 2581s dl 9 hear 412
+17712 ok 18MB 4494s dl 9 hear 731
+120650 ok 20MB 2477s dl 10 hear 402
+163075 ok 33MB 4135s dl 11 hear 618
+219050 ok 22MB 2729s dl 27 hear 297
+244319 ok 22MB 2793s dl 7 hear 249
+287779 ok 10MB 1308s dl 3 hear 117
+108966 ok 280MB 2690s dl 42 hear 237
