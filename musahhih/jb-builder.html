@@ -33,9 +33,10 @@ const gz=async r=>{ const b=await r.arrayBuffer(), u=new Uint8Array(b); if(u[0]!
   if(B.mv){ const O=P.slice(); O.forEach((p,i)=>{ P[i]=Object.assign({},O[B.mv(i)],{l:i}); }); }   // a few leaves of this scan are bound out of order
   log('leaves '+cnt.join(','));
   // the lists at a quarter's end (الممال، المدغم) name its ayat a second time, and footnotes quote others: neither tells where an ayah begins
+  if(Q.get('heads')){ log('HEADS '+P.flatMap(p=>{ const mx=Math.max(0,...p.L.map(q=>q.x)); return p.L.filter(q=>q.y>0.035&&q.x<mx*0.8&&q.w.length<7&&/سور|^س/.test(q.w.join(' '))).map(q=>p.l+','+Math.round(q.y*100)+','+q.w.join(' ')); }).join('|')); log('DONE heads'); return; }
   const DG=s=>+s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6F0);
   if(B.item==='aoo_201802'){ let on=0; for(const p of P){ const mx=Math.max(0,...p.L.map(q=>q.x)), K=[]; let i=0; const L=p.L.filter(q=>q.y>0.035); while(i<L.length){ let j=i+1; const mid=q=>q.x<mx*0.72&&q.w.length<4; while(j<L.length&&L[j].x>mx-75&&!mid(L[j])) j++; const g=L.slice(i,j), s=g.map(q=>q.w.join(' ')).join(' ');
-        if(mid(L[i])) on=/مال|ماڵ|دغم/.test(L[i].r)?1:0; else if(on&&L[i].x<=mx-75&&!/مال|قليل|قلل|كبير|صغير|دغام|دغم/.test(s)) on=0; if(!on) K.push(...g); i=j; } p.L=K; } }
+        if(mid(L[i])) on=/مال|ماڵ|دغم/.test(L[i].r)?1:0; else if(on&&L[i].x<=mx-75&&!/مال|قليل|قلل|كبير|صغير|دغام|دغم|لابن ذكوان|للاصحاب|لدوري/.test(s)) on=0; if(!on) K.push(...g); i=j; } p.L=K; } }
   if(B.item==='0767Pdf14'){ let on=0; for(const p of P){ const c=p.L.findIndex(q=>q.y>0.3&&/^[^\p{L}\p{N}]*[1١۱]\s*[)(]/u.test(q.r)); if(c>0) p.L.length=c; p.L=p.L.filter(q=>{ if(q.y<0.06) return false; const s=q.w.join(' '); if(on&&/(^| )[وف]?قرا(ت|ه)?( |$)/.test(s)) on=0; const r=!on; if(/منته[يا] (الربع|النصف|الحزب|نصف|ربع)/.test(s)) on=1; return r; });
       p.L.forEach(q=>{ q.n=[...q.r.matchAll(/[\[\]]([٠-٩۰-۹]{1,3}(?:[-–][٠-٩۰-۹]{1,3})*)[\[\]]/g)].flatMap(m=>m[1].split(/[-–]/).map(DG)); }); } }
   if(Q.get('raw')){ for(const k of Q.get('raw').split(',')){ const [v,l]=k.split('.').map(Number); P.filter(p=>p.v===v&&p.l===l).forEach(p=>log('=='+k+'\n'+p.L.map(q=>Math.round(q.y*100)+' x'+q.x+' '+q.r).join('\n'))); } log('DONE raw'); return; }
