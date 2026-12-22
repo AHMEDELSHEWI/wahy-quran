@@ -1,3 +1,4 @@
+const SRC=document.currentScript.src;
 // A test tool, not part of the program. Reads the archive's OCR of the five volumes of al-Tarifi's «التفسير والبيان لأحكام
 // القرآن» (Dar al-Minhaj, 2nd ed. 1439, archive.org item altafser-wa-albian-turaifi) and finds every framed heading
 // «قال تعالى: ﴿…﴾ [السورة: الآية]» that opens a passage. ?m=raw&v=1&l=25,26 shows the OCR; ?m=meta the item; ?m=build the index.
@@ -44,9 +45,10 @@ async function pool(A,n,f){ let i=0; await Promise.all(Array.from({length:n},asy
     log(out.join(' ')); log('N '+nf+' bad '+bad.join(',')+' errors '+JSON.stringify(ERR)); const md=k=>{ const x=A.map(l=>R[l]&&R[l].b[k]).filter(x=>x!=null).sort((p,q)=>p-q); return [x[Math.floor(x.length*.02)],x[x.length>>1],x[Math.floor(x.length*.98)]]; }; log('box '+[0,1,2,3].map(k=>md(k).join('/')).join(' ')+' '+(R[A[5]]||{}).W+'x'+(R[A[5]]||{}).H);
     if(q.get('s')) log(A.map(l=>R[l]?l+':'+R[l].S.map(r=>r[0]+'.'+r[2]+'@'+r[3]).join(','):'').join(' ')); log('DONE'); return; }
   // the frames' last lines side by side, to read each heading's [surah: ayah] by eye
-  if(m==='mont'){ const v=+q.get('v'), a=+(q.get('a')||0), b=+q.get('b'), F=[]; for(let l=a;l<b;l++){ const f=frames(await lines(v,l)); f.forEach((r,i)=>F.push([l,i,r])); }
-    const from=+(q.get('f')||0), cnt=+(q.get('c')||60), cw=+(q.get('cw')||470), T=F.slice(from,from+cnt); o.style.cssText='position:absolute;right:0;bottom:0;font-size:9px'; const G=document.createElement('div'); G.style.cssText='display:flex;flex-direction:column;flex-wrap:wrap;height:970px;align-content:flex-start;gap:2px 6px'; document.body.style.margin='2px'; J.replaceWith(G);
-    const CV=T.map(([l,i])=>{ const d=document.createElement('div'); d.style.cssText='display:flex;border-bottom:1px solid #bbb'; const c=document.createElement('canvas'); d.innerHTML='<b style="width:34px;font:11px sans-serif">'+l+(i?'.'+i:'')+'</b>'; d.append(c); G.append(d); return c; });
-    let n=0; await pool(T.map((t,i)=>[t,CV[i]]),8,async([[l,i,r],c])=>{ const im=await pic(v,l,2), k=2, lh=+(q.get('lh')||62)*k, yb=(r[1]<0?r[0]+60:r[1])*k, y=q.get('full')?r[0]*k:Math.max(r[0]*k,yb-lh), hh=yb-y, x=(r[2]-4)*k, w=(r[3]+8)*k; c.width=cw; c.height=Math.round(hh*cw/w); const g=c.getContext('2d'); g.imageSmoothingQuality='high'; g.drawImage(im,x,y,w,hh,0,0,cw,c.height); n++; });
-    document.title='DONE'; log('DONE '+n+'/'+F.length); return; }
+  if(m==='mont'){ const v=q.get('v'), base=(document.currentScript&&document.currentScript.src)||SRC, T0=await fetch(new URL('data/tarifi-raw.json',base)).then(r=>r.json()), F=[];
+    for(const t of T0[v]){ const [l,r]=t.split(':'); r.split('/')[0].split(',').forEach((f,i)=>{ const sg=f.includes('!'), [a,b]=f.split(/[-!]/).map(Number); F.push([+l,i,sg?(a<460?102:a-160):a,sg?(a<460?a:a+230):b,sg&&a>=460]); }); }
+    const from=+(q.get('f')||0), cnt=+(q.get('c')||57), cw=+(q.get('cw')||560), T=F.slice(from,from+cnt); J.remove(); o.style.cssText='position:absolute;left:0;bottom:0;font-size:9px'; const G=document.createElement('div'); G.style.cssText='display:flex;flex-direction:column;flex-wrap:wrap;height:975px;align-content:flex-start;gap:1px 8px'; document.body.style.margin='2px'; document.body.append(G);
+    const CV=T.map(([l,i])=>{ const d=document.createElement('div'); d.style.cssText='display:flex;border-bottom:1px solid #bbb'; const c=document.createElement('canvas'); d.innerHTML='<b style="width:38px;font:12px sans-serif">'+l+(i?'.'+i:'')+'</b>'; d.append(c); G.append(d); return c; });
+    let n=0, bad=[]; await pool(T.map((t,i)=>[t,CV[i]]),8,async([[l,i,y0,y1,odd],c])=>{ try{ const im=await pic(+v,l,2), k=2*(im.width/1985), lh=+(q.get('lh')||58), y=(q.get('full')||odd)?y0-4:Math.max(y0,y1-lh), hh=y1+3-y, x=150, w=700; c.width=cw; c.height=Math.round(hh*cw/w); const g=c.getContext('2d'); g.imageSmoothingQuality='high'; g.drawImage(im,x*k,y*k,w*k,hh*k,0,0,cw,c.height); n++; }catch(e){ bad.push(l); } });
+    document.title='DONE'; log('DONE '+n+'/'+F.length+' bad '+bad.join(',')); return; }
  }catch(e){ log('ERR '+e.stack); } })();
