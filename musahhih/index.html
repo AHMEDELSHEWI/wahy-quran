@@ -1495,6 +1495,7 @@ async function gharibFill(el,a,word,panel){ if(!el) return; el.innerHTML=(panel?
   try{ const r=await Gharib.forWord(a.s,a.a,word); if(!el.isConnected) return; el.innerHTML=(panel?'<h3>معنى الكلمة</h3>':'')+gharibHTML(r,panel); }
   catch(e){ if(el.isConnected) el.innerHTML=(panel?'<h3>معنى الكلمة</h3>':'')+'<div class="small">تعذَّر تحميل معاني الكلمات الآن. يلزم الاتصال بالإنترنت مرة واحدة فقط.</div>'; } }
 let LPRESS=0;
+const TAPBARS=()=>document.body.classList.contains('imm');
 function gharibBubble(a,word,cx,cy){ let b=$('gbub'); if(!b){ b=document.createElement('div'); b.id='gbub'; b.className='gbub'; document.body.appendChild(b); }
   b.innerHTML='<button class="gx" aria-label="إغلاق">×</button><div class="gw">'+esc(word)+'</div><div id="gbody"></div>'; b.hidden=false;
   b.querySelector('.gx').onclick=()=>{ b.hidden=true; };
@@ -1503,9 +1504,10 @@ function gharibBubble(a,word,cx,cy){ let b=$('gbub'); if(!b){ b=document.createE
 document.addEventListener('pointerdown',e=>{ const b=$('gbub'); if(b&&!b.hidden&&!b.contains(e.target)) b.hidden=true; },true);
 (()=>{ const P=$('page'); let t=null, t2=null, x0=0, y0=0;
   const stop=()=>{ if(t){ clearTimeout(t); t=null; } if(t2){ clearTimeout(t2); t2=null; } };
-  P.addEventListener('pointerdown',e=>{ stop(); if(!e.target.closest('.pic')||!window.Gharib) return; x0=e.clientX; y0=e.clientY; const ev={clientX:x0,clientY:y0};
-    t=setTimeout(()=>{ t=null; if(riwPick(ev,true)){ LPRESS=Date.now(); return; } const o=hitItem(ev); if(!o||o.w<0||String(o.k).startsWith('B:')) return; const a=idx[o.k]; if(!a||a.s===0) return; LPRESS=Date.now(); try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} gharibBubble(a,mutWords(a)[o.w],x0,y0);
-      t2=setTimeout(()=>{ t2=null; const b=$('gbub'); if(b) b.hidden=true; LPRESS=Date.now(); sel=a; upd(); openWord(o.k,o.w); },550); },250); });   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)
+  P.addEventListener('pointerdown',e=>{ stop(); if(!e.target.closest('.pic')||(!window.Gharib&&!TAPBARS())) return; x0=e.clientX; y0=e.clientY; const ev={clientX:x0,clientY:y0};
+    t=setTimeout(()=>{ t=null; if(riwPick(ev,!TAPBARS())){ LPRESS=window.LPRESS_AT=Date.now(); return; } const o=hitItem(ev); if(!o||o.w<0||String(o.k).startsWith('B:')) return; const a=idx[o.k]; if(!a||a.s===0) return; LPRESS=window.LPRESS_AT=Date.now(); try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){}
+      const full=()=>{ t2=null; const b=$('gbub'); if(b) b.hidden=true; LPRESS=window.LPRESS_AT=Date.now(); sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); };
+      if(!window.Gharib){ full(); return; } gharibBubble(a,mutWords(a)[o.w],x0,y0); t2=setTimeout(full,550); },250); });   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)
   P.addEventListener('pointermove',e=>{ if((t||t2)&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
   P.addEventListener('pointerup',stop); P.addEventListener('pointercancel',stop);
   P.addEventListener('contextmenu',e=>{ if(e.target.closest('.pic')) e.preventDefault(); });
@@ -1515,7 +1517,7 @@ function wmMark(lines,keys){ const out=[]; if(!window.RiwX) return out; for(cons
 function wmRiw(ni,pv,pp){ if(!window.WordMap||!window.RiwPage||!LAY||pp<1) return; const T=ni.dataset.tay&&RiwPage.tay(), o=T?{key:'tay:'+T.key+':'+pp}:RiwPage.lay(pp), S=SETDATA[pv]; if(!o||!S) return; const rk=Riw.cur();
   WordMap.page({key:o.key,tag:rk,arch:(ni.dataset.pdf||T)?null:o.arch,urls:(ni.dataset.pdf||T)?[ni.src]:o.urls,lines:LAY.pages[pp-1],idx,mark:wmMark(LAY.pages[pp-1],[rk])}).then(r=>{ if(!r||r.err){ if(r&&r.r) (S.wmu||(S.wmu={}))[pp]=r.r; if(r&&new URLSearchParams(location.search).has('wmdbg')) console.log('wordmap',r.err); return; } (S.wm||(S.wm={}))[pp]=r; if($('pimg')===ni&&view===pv) drawOverlay(); }); }
 // a word of another mushaf's page (the library reader): a tap opens the word panel, a long press its meaning
-window.MushafWord=(k,w,cx,cy,hold)=>{ const a=idx[k]; if(!a||a.s===0) return; if(hold){ if(w<0||!window.Gharib) return; LPRESS=Date.now(); try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} gharibBubble(a,mutWords(a)[w],cx,cy); return; }
+window.MushafWord=(k,w,cx,cy,hold)=>{ const a=idx[k]; if(!a||a.s===0) return; if(hold){ if(w<0||!window.Gharib) return; LPRESS=window.LPRESS_AT=Date.now(); try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} gharibBubble(a,mutWords(a)[w],cx,cy); return; }
   sel=a; upd(); openWord(k,w); };
 // a page whose words could not be read with confidence (or not read yet): the words of the line under the finger, and of the
 // lines beside it, to pick from, so that a press always reaches the word and never a wrong one (his ask Dec 21: every mushaf, every page)
@@ -2138,7 +2140,7 @@ $('views').addEventListener('click',ev=>{ const b=ev.target.closest('button'); i
 $('psw').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return;
   if(b.dataset.pr){ PRINT=b.dataset.pr; try{ localStorage.setItem('mus.print',PRINT); }catch(e){} setView(PRINT); if(Riw.cur()!=='hafs'){ try{ localStorage.setItem('mus.riwLast',Riw.cur()); }catch(e){} Riw.set('hafs'); } }
   else if(b.dataset.tf){ TFRAME=!TFRAME; try{ localStorage.setItem('mus.tframe',TFRAME?'1':'0'); }catch(e){} render(); } });
-$('page').addEventListener('click',ev=>{ if($('page').dataset.swiped||Date.now()-LPRESS<800) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&ev.target.closest('.pic')&&riwPick(ev,false)) return; if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&a.s>0&&o.w>=0&&!o.k.startsWith('B:')){ sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); return; } } } if(!s) return; sel=idx[s.dataset.k]; if(!sel) return; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); if(s.dataset.wi!=null&&sel.s>0) openWord(s.dataset.k,+s.dataset.wi); }); // a word of the typeset page opens the same word panel as the printed pages
+$('page').addEventListener('click',ev=>{ if($('page').dataset.swiped||Date.now()-LPRESS<800) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&TAPBARS()&&ev.target.closest('.pic')) return; /* full screen: a quick touch on the printed page shows or hides the bars (ui2.js); holding a word opens it */ if(!s&&ev.target.closest('.pic')&&riwPick(ev,false)) return; if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&a.s>0&&o.w>=0&&!o.k.startsWith('B:')){ sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); return; } } } if(!s) return; sel=idx[s.dataset.k]; if(!sel) return; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); if(s.dataset.wi!=null&&sel.s>0) openWord(s.dataset.k,+s.dataset.wi); }); // a word of the typeset page opens the same word panel as the printed pages
 $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2').onclick=()=>go(page-1);
 
 // page slider (his recording, Dec 20): drag to any page; a small label shows the surah and the page, and the page opens when the finger is lifted
@@ -2619,6 +2621,6 @@ async function autoModel0(){
 }
 }
 </script>
-<script src="ui2.js?v=13"></script>
+<script src="ui2.js?v=14"></script>
 </body>
 </html>

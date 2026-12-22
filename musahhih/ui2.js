@@ -84,9 +84,9 @@ if(window.visualViewport){ const zm=()=>B.classList.toggle('zoomed',visualViewpo
 const mo=$('moreBtn'); if(mo) mo.addEventListener('click',groupTools,true);
 // the page alone (his ask Dec 22 with Wahy, Tadarus and Taysir: «الصفحة واخدة الشاشة كلها… ولو لمست الشاشة تظهر الإعدادات»):
 // at rest only the page shows, filling the screen; a touch that lands on no word brings the two bars over the page (it does not move),
-// a second touch hides them. A word still opens its panel and a long press its meaning; while reciting, the stop button stays.
+// a second touch hides them. In full screen a quick touch on the printed page only shows or hides the bars; holding a word gives its meaning, held on its whole panel; while reciting, the stop button stays.
 B.classList.add('imm'); if(!/[?&]bars=1/.test(location.search)) B.classList.add('calm');   // ?bars=1 opens with the bars shown (for tests)
-const quiet=()=>document.querySelector('dialog[open]')||[...document.querySelectorAll('.gbub')].some(x=>x.offsetParent);
+const quiet=()=>document.querySelector('dialog[open]')||[...document.querySelectorAll('.gbub,#mpick')].some(x=>!x.hidden&&x.offsetParent)||(window.LPRESS_AT&&Date.now()-window.LPRESS_AT<800);
 document.addEventListener('click',e=>{ const t=e.target; if(!t.closest||t.closest('button,a,input,select,textarea,label,summary,dialog,.mbar,.dock,.gbub,#mpick')) return;
   if(!t.closest('main')&&t!==document.body&&t!==document.documentElement) return; const pg=$('page'); if(pg&&pg.dataset.swiped) return;
   setTimeout(()=>{ if(quiet()) return; B.classList.toggle('calm'); },0); });
