@@ -327,7 +327,7 @@ body.ui2 .pslide.pfix{position:fixed;left:0;right:0;bottom:calc(env(safe-area-in
 body.ui2 .pslide.pfix input{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;background:transparent;direction:rtl;touch-action:none;cursor:pointer}
 body.ui2 .pslide.pfix input::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:#2f7d4f}body.ui2 .pslide.pfix input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-6.5px;border-radius:50%;background:#2f7d4f;border:2px solid #fff;box-shadow:0 0 0 1px #2f7d4f}
 body.ui2 .pslide.pfix input::-moz-range-track{height:3px;border-radius:2px;background:#2f7d4f}body.ui2 .pslide.pfix input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#2f7d4f;border:2px solid #fff;box-shadow:0 0 0 1px #2f7d4f}
-body.ui2 #musD #musP:empty{display:none}body.ui2 .pslide.pfix .pbub{margin-right:16px;bottom:38px;background:#1f5f35;color:#fff;border:0;border-radius:10px;padding:7px 12px;font-size:16px;line-height:1.3;box-shadow:0 3px 12px rgba(0,0,0,.3);z-index:2}
+body.ui2 #musD #musP:empty{display:none}body.ui2 .pslide.pfix:not(.pup){bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}body.ui2 .pslide.pfix.pup{bottom:var(--bbh,0px);height:30px;padding-top:4px;padding-bottom:4px;background:#fff;box-shadow:0 -1px 0 #e3efe7}body.ui2.imm main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 44px)}body.ui2 .pslide.pfix .pbub{margin-right:16px;bottom:38px;background:#1f5f35;color:#fff;border:0;border-radius:10px;padding:7px 12px;font-size:16px;line-height:1.3;box-shadow:0 3px 12px rgba(0,0,0,.3);z-index:2}
 </style>
 </head>
 <body>
@@ -2640,7 +2640,7 @@ async function autoModel0(){
 }
 }
 </script>
-<script src="ui2.js?v=15"></script>
+<script src="ui2.js?v=16"></script>
 <script src="fill.js?v=4"></script>
 </body>
 </html>

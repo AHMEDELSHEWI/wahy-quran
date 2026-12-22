@@ -98,11 +98,19 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t.closest||t.closes
 window.UI2={toggle:()=>{ if(!quiet()) B.classList.toggle('calm'); },show:()=>B.classList.remove('calm'),hide:()=>B.classList.add('calm'),calm:()=>B.classList.contains('calm')};
 const fab=$('fab'); if(fab){ const lv=()=>B.classList.toggle('live',fab.classList.contains('on')); new MutationObserver(lv).observe(fab,{attributes:true,attributeFilter:['class']}); lv(); }
 addEventListener('resize',()=>{ try{ fitPage(); }catch(e){} });
-// the slider sits right above the bottom bar while the bars show, and low on the screen while they are hidden
-const sliderUp=()=>{ const bb=document.querySelector('.dock .bbar'); B.style.setProperty('--bbh',(bb&&!B.classList.contains('calm')?Math.round(bb.getBoundingClientRect().height):0)+'px'); };
-new MutationObserver(sliderUp).observe(B,{attributes:true,attributeFilter:['class']}); addEventListener('resize',sliderUp); setTimeout(sliderUp,500);
-// the room the slider takes at the bottom of the screen (the page is drawn above it): fitPage and fill.js read it
-window.UI2.bottom=()=>{ const ps=$('pslide'); if(!ps||!ps.classList.contains('pfix')) return 0; const cs=getComputedStyle(ps); if(cs.display==='none') return 0; return Math.round(ps.offsetHeight+(parseFloat(cs.bottom)||0)-(parseFloat(cs.getPropertyValue('--bbh'))||0))+2; };   // the same whether the bars show or not, so the page never moves when they do
+// the slider has a strip of its own that nothing enters (his words Dec 22 «الخط الأخضر ظاهر على الكلام والكتابة»): at rest it lies
+// low on the screen under the page, which ends above it; whenever anything shows at the bottom (the bars, the hiding levels, the
+// stop button while reciting, the page result) it rises above all of it on a white strip of its own, so it crosses no word or button
+let suT=0; const sliderUp=()=>{ suT=0; const ps=$('pslide'), dk=document.querySelector('.dock'); if(!ps) return; let top=innerHeight;
+  if(dk) for(const el of dk.querySelectorAll('*')){ const r=el.getBoundingClientRect(); if(r.height<4||r.width<4||r.top>=innerHeight) continue; const cs=getComputedStyle(el); if(cs.visibility!=='visible'||cs.display==='none'||+cs.opacity===0) continue; if(r.top<top) top=r.top; }
+  const up=Math.max(0,Math.round(innerHeight-top)); B.style.setProperty('--bbh',up+'px'); ps.classList.toggle('pup',up>0); };
+const suS=()=>{ if(!suT) suT=requestAnimationFrame(sliderUp); };
+new MutationObserver(suS).observe(B,{attributes:true,attributeFilter:['class']}); { const dk=document.querySelector('.dock'); if(dk) new MutationObserver(suS).observe(dk,{attributes:true,childList:true,subtree:true,attributeFilter:['class','hidden','style','aria-pressed']}); }
+addEventListener('resize',suS); setTimeout(suS,500); setTimeout(suS,2000);
+// the room the slider takes at the bottom of the screen at rest (the page is drawn above it): fitPage and fill.js read it; the
+// same whether the bars show or not, so the page never moves when they do
+const SAFEB=(()=>{ const d=document.createElement('div'); d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-bottom,0px)'; B.append(d); const h=d.offsetHeight; d.remove(); return h; })();
+window.UI2.bottom=()=>{ const ps=$('pslide'); if(!ps||!ps.classList.contains('pfix')||getComputedStyle(ps).display==='none') return 0; return 30+10+SAFEB+4; };
 // the same slider for another reader (the library's mushafs.js): UI2.slider({max, value, label:n=>'سورة …، صفحة …', go:n=>{…}})
 // gives {el, set(value,max), remove()} (o.parent: where to put it, e.g. the reader's own dialog, which covers the body); page 1 is on the right, as in the main page; while it is dragged no touch shows or hides the bars
 window.UI2.slider=o=>{ const w=document.createElement('div'); w.className='pslide pfix pext'; w.innerHTML='<input type="range" min="1" step="1" aria-label="الانتقال إلى صفحة"><div class="pbub" hidden></div>';
