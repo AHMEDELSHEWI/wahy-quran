@@ -29,8 +29,7 @@ window.Gharib = (() => {
   function hamza(tok, at) {
     const b = bare(tok), m = /^([وف]?[بلك]?(?:ال|لل)?)/.exec(b)[1]; let pre = null, w = null;
     for (let n = 0; n <= m.length; n++) if (HZ.has(b.slice(n))) { pre = n; w = HZ.get(b.slice(n)); break; }
-    if (!w || w[0] === 'أ') w = w && w.indexOf('أ', 1) > 0 ? w : null;
-    if (!w) return tok;
+    if (!w || /^[وف]?لباس/.test(b)) return tok;   // لباس = clothing, not ل + بأس
     let i = -1, out = '';
     for (let k = 0; k < tok.length; k++) { const c = tok[k]; if (/[\u064B-\u0652\u0670\u0640]/.test(c)) { out += c; continue; } i++;
       if (c === 'ا' && w[i - pre] === 'أ' && i > pre) out += /[\u064B-\u0652]/.test(tok[k + 1] || '') ? 'أ' : 'أ\u0652'; else out += c; }
@@ -64,7 +63,7 @@ window.Gharib = (() => {
       const w = FIX.word[k]; if (w) { const nb = bare(w), L = nb.length; e.m = e.m.replace(new RegExp([...nb].map(c => c === ' ' ? '\\s+' : c + '[' + HK + ']*').join(''), 'g'), (x, i, all) => /[\u0621-\u0652]/.test(all[i - 1] || ' ') || /[\u0621-\u064A]/.test(all[i + x.length] || ' ') ? x : (x !== w && LOG.word.push(k + ' ' + x + ' > ' + w), w)); }
     }
     for (const [r, i] of T_.get(e.b + '|' + k) || []) if (holds(e.t, r[2])) { LOG.text.push([i, e.t, e.m]);
-      if (r[3] === null) { if (!/[.؟!]$/.test(e.m)) e.m += r[4]; } else if (r[3] === 0) { const c = norm(r[4]).split(' ')[0] + ' ' + norm(r[4]).split(' ')[1], j = e.m.search(new RegExp([...c].map(x => x === ' ' ? '[' + HK + ']*\\s+' : x + '[' + HK + ']*').join(''))); if (j >= 0) e.m = e.m.slice(0, j) + r[4]; } else e.m = r[3]; }
+      if (r[3] === null) { if (!/[.؟!]$/.test(e.m)) e.m += r[4]; } else e.m = r[3]; }
     for (const [r, i] of H_.get(e.b + '|' + k) || []) if (holds(e.t, r[2])) { e.h = r[3] ? 2 : 1; LOG.hold.push([i, e.t]); }
     if (norm(e.m).replace(/\s/g, '').length < 2 || /^\(?\s*آي[ةه]\s*[٠-٩]+\s*\)?\.?$/.test(bare(e.m))) e.h = e.h || 1;
     return e;
