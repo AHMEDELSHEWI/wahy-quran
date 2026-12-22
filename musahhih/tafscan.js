@@ -92,7 +92,8 @@
     if(!img.isConnected) return;
     try{ const p=await pic(slug,l,1); if(img.isConnected){ img.dataset.big='1'; if(!small||p.u!==small.u) put(img,p); img.closest('.tsp').classList.remove('wait'); } }
     catch(e){ if(!small&&img.isConnected){ const t=img.closest('.tsp'); t.classList.remove('wait'); t.classList.add('fail'); t.innerHTML='<div class="tsn">لم تُفتح صورة هذه الصفحة الآن، وتحتاج إلى الإنترنت أول مرة. <button type="button" class="tsb" data-ts="again">أعد المحاولة</button></div>'; } } }
-  const watch=el=>el.querySelectorAll('img[data-l]').forEach(i=>near?near.observe(i):fetchPic(i));
+  // (inside a panel that scrolls by itself the watcher sees a page only once it shows, so the first three pages are asked for at once)
+  const watch=el=>{ const S3=new Set(); el.querySelectorAll('img[data-l]').forEach(i=>{ S3.add(i.dataset.l); if(!near||S3.size<=3) fetchPic(i); else near.observe(i); }); };
   // the piece's window shows its part of the page's picture (a half-size picture is laid out at the scan's own width).
   // An edge that falls on a printed line moves to the blank between two lines, taking the line in whole: a cut never halves a line
   // and never drops one; at the head of a page it moves down, past the running head.
@@ -100,10 +101,17 @@
     try{ const b=img.closest('[data-tsk]'), S=SCANS[b&&b.dataset.tsk]||{}, q=0.5, H=img.naturalHeight*k, W=Math.round((x1-x0)*q), note=img.parentNode.classList.contains('note');
       const rows=(a,z)=>{ a=Math.max(0,Math.round(a)); z=Math.min(H,Math.round(z)); const h=Math.round((z-a)*q), c=document.createElement('canvas'); c.width=W; c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.fillStyle='#fff'; g.fillRect(0,0,W,h);
         g.drawImage(img,x0/k,a/k,(x1-x0)/k,(z-a)/k,0,0,W,h); const d=g.getImageData(0,0,W,h).data, n=new Array(h); for(let y=0;y<h;y++){ let s=0; for(let x=0,i=y*W*4;x<W;x++,i+=4) if(d[i]+d[i+1]+d[i+2]<330) s++; n[y]=s/W; } return {a,n,at:y=>n[Math.round((y-a)*q)]}; };
+      // the page's dark points between two heights, and the height of a printed rule there: a long unbroken thin line with white over and under it
+      const rowsRaw=(a,z)=>{ a=Math.round(a); z=Math.round(z); const h=Math.round((z-a)*q), c=document.createElement('canvas'); c.width=W; c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.fillStyle='#fff'; g.fillRect(0,0,W,h);
+        g.drawImage(img,x0/k,a/k,(x1-x0)/k,(z-a)/k,0,0,W,h); const d=g.getImageData(0,0,W,h).data, m=new Uint8Array(W*h); for(let i=0;i<m.length;i++) m[i]=d[4*i]+d[4*i+1]+d[4*i+2]<420?1:0; return {a,h,m}; };
+      const ruleIn=({a,h,m})=>{ const need=Math.max(70,W*0.11); for(let y=9;y<h-9;y++){ let run=0; for(let x=0;x<=W;x++){ const on=x<W&&(m[(y-1)*W+x]||m[y*W+x]||m[(y+1)*W+x]);
+            if(on){ run++; continue; } if(run>=need){ let o=0; for(let j=x-run;j<x;j++) o+=m[(y-7)*W+j]+m[(y+7)*W+j]+m[(y-5)*W+j]+m[(y+5)*W+j]; if(o<run*0.12) return a+y/q; } run=0; } } return 0; };
       const go=(y,up,dn,first)=>{ const T=rows(y-up-6,y+dn+6), bl=v=>{ const r=T.at(v); return r!==undefined&&r<0.004; }; if(bl(y)&&bl(y+2)) return y;
         const U=()=>{ for(let d=2;d<=up;d+=2) if(bl(y-d)&&bl(y-d-2)) return y-d-2; }, N=()=>{ for(let d=2;d<=dn;d+=2) if(bl(y+d)&&bl(y+d+2)) return y+d+2; };
         const r=first==='u'?(U()??N()):(N()??U()); return r===undefined?y:r; };
-      const head=!note&&S.head&&y0<S.head+40; R[1]=head?go(y0,0,60,'d'):go(y0,note?14:36,note?30:0,'u'); R[3]=go(y1,0,note?40:36,'d');
+      // a passage that runs on to the next page takes this page's text to its end: down to the short rule printed over the notes
+      if(img.dataset.more==='1'){ const h0=y1-20, T=rowsRaw(h0,H-30), r=ruleIn(T); if(r>0&&r>y1-20&&r-y1<H*0.6) R[3]=r-10; }
+      const head=!note&&S.head&&y0<S.head+40; R[1]=head?go(y0,0,60,'d'):go(y0,note?14:36,note?30:0,'u'); if(R[3]===y1) R[3]=go(y1,0,note?40:36,'d');
       if(R[3]-R[1]>20){ img.dataset.r=R.join(','); img.parentNode.style.aspectRatio=(x1-x0)+'/'+(R[3]-R[1]); } else return [x0,y0,x1,y1]; }catch(e){ return [x0,y0,x1,y1]; }
     img.dataset.sn=1; return R; }
   function fit(img){ const k=img.dataset.half==='1'?2:1, [x0,y0,x1,y1]=snap(img,k), w=x1-x0, full=img.naturalWidth*k;
@@ -127,10 +135,10 @@
       +'<div class="tsp wait" data-ts="zoom" data-l="'+r.leaf+'"><img alt="'+esc(S.name)+'، '+where(S,r.leaf)+'" data-l="'+r.leaf+'"></div>'
       +(r.page?'':'<div class="tsn">موضع الآية في هذه الصفحة أو ما يليها.</div>')+src+'</div>';
     const G=[]; for(const p of r.pieces){ const q=G[G.length-1]; if(q&&q[0][0]===p[0]) q.push(p); else G.push([p]); }
-    const pg=g=>g.map(([l,x0,y0,x1,y1,nt])=>'<div class="tsp cutp wait'+(nt?' note':'')+'" data-ts="zoom" data-l="'+l+'" style="aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
+    const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+'" data-ts="zoom" data-l="'+l+'" style="aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(!nt&&S.notes&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
     const n=G.length>FIRST+1?FIRST:G.length, lbl=r.from===r.to?'الآية '+AR(r.from):'من الآية '+AR(r.from)+' إلى الآية '+AR(r.to), m=G.length-n;
     return '<div class="tsbox" data-tsk="'+slug+'"><div class="tsh">'+esc(S.name.split(' (')[0])+': '+lbl+'</div>'+G.slice(0,n).map(pg).join('')
-      +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+AR(m)+' '+(m<11?'صفحات':'صفحة')+')</button><template>'+G.slice(n).map(pg).join('')+'</template>':'')+src+'</div>'; }
+      +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+AR(m)+' '+(m<11?'صفحات':'صفحة')+')</button><template>'+G.slice(n).map((g,i)=>pg(g,n+i)).join('')+'</template>':'')+src+'</div>'; }
 
   // the whole page, with the pages before and after it
   let Z=null;
