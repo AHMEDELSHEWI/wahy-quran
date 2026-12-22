@@ -109,7 +109,7 @@ async function ocr(S,leaf){ const N=S.br.length; for(let t=0;t<N+1;t++){ const b
   log('groups '+GS.length+' dropped out of order '+back+', found in the second pass '+k2);
   log('found '+ok+' missing '+miss.length+': '+miss.slice(0,150).join(' '));
   const out=[]; for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(','));
-  document.getElementById('j').textContent='VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';');
-  log('DONE'); PX('VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';')+'\nMISS '+miss.join(' '));
+  document.getElementById('j').textContent='VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';')+'\nMISS '+miss.join(' ');
+  log('DONE'); if(parent===window) PX('VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';')+'\nMISS '+miss.join(' '));
  }catch(e){ log('ERR '+e.stack); } })();
 </script>
