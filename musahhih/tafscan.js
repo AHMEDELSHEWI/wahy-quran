@@ -64,7 +64,7 @@
   };
   // the books of the words' meanings (gharib.js gives their words; b = the book's number there): data/gharib-<b>.json, made by ik-builder.html?book=gh&gh=<b>&id=<item>&al=1, holds the
   // line where the ayah's words begin
-  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=1',al:1,pick:1,sparse:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
+  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=1',al:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
   // which commentary each poem has, and its index
   const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'}};
 

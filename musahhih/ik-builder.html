@@ -60,6 +60,18 @@ async function heads(L,V,X){ const d=await fetch('data/hafs.json?v=2').then(r=>r
   const rows={}; let last=0; for(const c of K){ if(c.k===last) continue; last=c.k; const l=L[c.i]; (rows[c.s]=rows[c.s]||[]).push(c.a+'.'+V[l.v].vol+'.'+l.leaf+'.'+l.y+(c.t>c.a?'.'+c.t:'')); }
   const out=[]; for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(',')); log('lines like a heading '+seen+' read '+C.length+' in order '+K.length+' ayat '+out.join(',').split(',').filter(Boolean).length+' surahs '+Object.keys(rows).length);
   log('none: '+out.map((x,i)=>x?0:i+1).filter(Boolean).join(' ')); const txt='IDX '+out.join(';'); document.getElementById('j').textContent=txt; log('DONE'); PX(txt); }
+// ?book=gh&gh=…&id=…&rows=1: a book of the words' meanings, a row for each word: every line read on the pages against every entry, by the letters they share, and the
+// best way through both in the same order
+function rows(L,M,V,X){ const N=Cutter.norm, E=[]; for(const [k,Z] of M){ const [s,a]=k.split(':').map(Number); Z.filter(e=>e.b===BK.gh).forEach((e,i)=>E.push({s,a,i,T:X.tri(N(e.t+' '+e.m).split(' ').filter(Boolean))})); } E.sort((x,y)=>x.s-y.s||x.a-y.a||x.i-y.i); const n=E.length;
+  const DF=new Map(), INV=new Map(); E.forEach((e,i)=>{ for(const x of e.T){ DF.set(x,(DF.get(x)||0)+1); let z=INV.get(x); if(!z) INV.set(x,z=[]); z.push(i); } }); const wt=x=>Math.log(n/(DF.get(x)||n)), W=E.map(e=>{ let w=0; for(const x of e.T) w+=wt(x); return w; });
+  const best=new Float32Array(n), bi=new Array(n).fill(null); let used=0;
+  L.forEach((l,k)=>{ const Q=X.tri(l.w), sc=new Map(); let w=0; for(const x of Q){ const v=DF.has(x)?wt(x):4; w+=v; for(const i of INV.get(x)||[]) sc.set(i,(sc.get(i)||0)+v); } if(Q.size<3) return; const up=[]; let b=0, bn=null, j=0; const K=[...sc].filter(([i,v])=>v/Math.min(w,W[i]||1)>0.34&&v>9).sort((x,y)=>x[0]-y[0]);
+    for(const [i,v] of K){ while(j<=i){ if(best[j]>b){ b=best[j]; bn=bi[j]; } j++; } const q=v/Math.min(w,W[i]||1), g=(q-0.3)*Math.min(1,v/30); up.push([i,b+g,{k,i,q,p:bn}]); } for(const [i,v,o] of up) if(v>best[i]){ best[i]=v; bi[i]=o; } if(K.length) used++; });
+  let e=0; for(let i=1;i<n;i++) if(best[i]>best[e]) e=i; const P=[]; for(let p=bi[e];p;p=p.p) P.push(p); P.reverse(); const at=new Array(n).fill(-1); for(const p of P) if(at[p.i]<0) at[p.i]=p.k; const lastOf=new Map(); for(const p of P) lastOf.set(p.i,p.k);
+  // an ayah's first line: its first entry's, or, when that one was not read, the line after the last one read before it, if no more lines stand between than entries
+  const R={}; let prev=-1, pe=-1, ay=0, all=0; for(let i=0;i<n;){ let z=i; while(z<n&&E[z].s===E[i].s&&E[z].a===E[i].a) z++; all++; let f=i; while(f<z&&at[f]<0) f++; if(f<z){ let li=at[f]; if(f>i&&prev>=0&&li-prev-1<=(f-pe-1)*3+1) li=prev+1; while(li>0&&L[li-1].leaf===L[li].leaf&&L[li].y-L[li-1].y<18&&li-1>prev) li--; (R[E[i].s]=R[E[i].s]||[]).push(E[i].a+'.'+V[L[li].v].vol+'.'+L[li].leaf+'.'+L[li].y); ay++; }
+    for(let q=i;q<z;q++) if(at[q]>=0){ prev=lastOf.get(q); pe=q; } i=z; }
+  log('entries '+n+' lines '+L.length+' with a likeness '+used+' in order '+P.length+' entries placed '+at.filter(x=>x>=0).length+' ayat '+ay+' of '+all); const out=[]; for(let s=1;s<=114;s++) out.push((R[s]||[]).join(',')); const txt='VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';')+'\nMISS '; document.getElementById('j').textContent=txt; log('DONE'); PX(txt); }
 // a book whose every volume is an item of its own: read, then laid along the open text
 async function many(){ const X=Cutter._, V=[], CS=await caches.open('ikb-lines-v3'), info=[], ONLY=+(new URLSearchParams(location.search).get('only')||0), OS=+(new URLSearchParams(location.search).get('s')||0); let next=0;
   for(const q of await CS.keys()) if(!q.url.startsWith('https://ikb.local/'+BK.taf+'/')) await CS.delete(q);
@@ -162,6 +174,7 @@ function align(L,GS,V,X,pre,Q){
     let prev=null; if(s<=(BK.smax||114)) for(const x of j){ if(x.text===prev){ if(GS.length) GS[GS.length-1].e=x.ayah; continue; } prev=x.text; GS.push({s,f:x.ayah,e:x.ayah,t:x.text}); } if(s%20===0) log('text '+s); }
   let tot=0; for(const g of GS){ g.at=tot; tot+=g.t.length; }
   // ?al=1: the whole of the open text is laid along the whole of the OCR, word by word, so every passage's first line is known
+  if(new URLSearchParams(location.search).get('rows')){ rows(L,await Gharib.load(),V,X); return; }
   if(new URLSearchParams(location.search).get('al')){ align(L,GS,V,X); return; }
   // the rare letter-triples of each line, and where each is found
   const TL=L.map(l=>X.tri(l.w)), DF=new Map(); TL.forEach(T=>{ for(const x of T) DF.set(x,(DF.get(x)||0)+1); });
