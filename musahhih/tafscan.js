@@ -235,7 +235,7 @@
       +'.tsp.cutp:not(.note)+.tsp.note{border-top:1px solid #8a8a8a;margin-top:6px!important}.tspn{font-size:13px;color:#5d6b64;text-align:center;margin:2px 0 10px}.tsn{font-size:15px;color:#5d6b64;line-height:1.8;padding:8px 0;direction:rtl}'
       +'[data-tsk="sharh-ghanim"] img{filter:url(#cyink)}'   // (its verses are printed in pale blue: made deep enough to read; the uploader's pale emblem turns white)
       +'[data-tsk^="gh-1424"] img{filter:url(#ghpaper)}'
-      +'.ghb{font:inherit;color:#1d6b3a;background:none;border:0;border-bottom:1px solid #b9c9bd;padding:3px 0;margin:0;cursor:pointer}.ghs{margin:6px 0;background:#fff}'
+      +'button.ghb{font:inherit;font-size:13px;line-height:1.5;color:#1d6b3a;background:none;border:0;border-radius:0;min-height:0;padding:7px 0 9px;margin:-3px 0;cursor:pointer;text-align:start}.ghs{margin:6px 0;background:#fff}.tszm{position:absolute;right:0;width:5px;background:#c9a646;border-radius:3px;pointer-events:none}'
       +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}'
       +'#tsZ{border:0;padding:0;margin:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#fff;color:#1d3b28;overflow:hidden}#tsZ[open]{display:flex;flex-direction:column}#tsZ::backdrop{background:#fff}'
       +'.tszb{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));border-bottom:1px solid #e3ebe5;direction:rtl}.tszb span{flex:1;text-align:center;font-size:15px;line-height:1.5}.tszb button{font:inherit;font-size:15px;min-width:44px;min-height:42px;padding:6px 12px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}.tszb button:disabled{opacity:.35}'
@@ -263,13 +263,19 @@
   function zoom(slug,l){ css(); if(!Z){ Z=document.createElement('dialog'); Z.id='tsZ';
       Z.innerHTML='<div class="tszb"><button type="button" data-tz="-1">السابقة</button><span></span><button type="button" data-tz="1">التالية</button><button type="button" data-tz="0" aria-label="إغلاق">✕</button></div><div class="tszv" data-tsk=""><div class="tsp"></div></div>';
       document.body.appendChild(Z); const V=Z.querySelector('.tszv');
+      // (the phone's back key closes the page, not the program)
+      addEventListener('popstate',()=>{ if(Z.open) Z.close(); }); Z.addEventListener('close',()=>{ try{ if(history.state&&history.state.tsZ) history.back(); }catch(e){} });
       Z.addEventListener('click',ev=>{ ev.stopPropagation(); const b=ev.target.closest('[data-tz]'); if(b){ if(b.dataset.tz==='0') Z.close(); else zshow(Z._s,Z._l+(+b.dataset.tz)); return; }
         if(ev.target.closest('[data-ts=again]')){ zshow(Z._s,Z._l); return; }
         if(ev.target.tagName==='IMG'){ const r=ev.target.getBoundingClientRect(), fx=(ev.clientX-r.left)/r.width, fy=(ev.clientY-r.top)/r.height, big=V.classList.toggle('big'), q=ev.target.getBoundingClientRect(); if(big){ V.scrollLeft=fx*q.width-V.clientWidth/2; V.scrollTop=fy*q.height-V.clientHeight/2; } } }); }
-    zshow(slug,l); try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } Z.classList.remove('tdrop'); }
+    Z._mk=null; zshow(slug,l); if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } try{ history.pushState({tsZ:1},''); }catch(e){} } Z.classList.remove('tdrop'); }
   function zshow(slug,l){ const S=SCANS[slug], V=Z.querySelector('.tszv'); Z._s=slug; Z._l=l; V.dataset.tsk=slug; V.classList.remove('big'); V.scrollTop=0;
-    Z.querySelector('span').textContent=S.name.split(' (')[0]+'، '+where(S,l); Z.querySelector('[data-tz="-1"]').disabled=l<=0; Z.querySelector('[data-tz="1"]').disabled=l>=S.last+S.off;
-    V.innerHTML='<div class="tsp wait"><img alt="" data-l="'+l+'"></div>'; fetchPic(V.querySelector('img')); }
+    Z.querySelector('span').textContent=S.name.split(' (')[0]+(l<0?'':'، '+where(S,l)); Z.querySelector('[data-tz="-1"]').disabled=l<=0; Z.querySelector('[data-tz="1"]').disabled=l>=S.last+S.off;
+    if(l<0){ V.innerHTML='<div class="tsp wait"></div>'; Z.querySelector('[data-tz="1"]').disabled=true; return; }
+    V.innerHTML='<div class="tsp wait"><img alt="" data-l="'+l+'"></div>'; const im=V.querySelector('img'), M=(Z._mk||[]).filter(p=>p[0]===l);
+    // (the ayah's lines are marked by a thin line at the page's edge, and the page is brought to them)
+    if(M.length){ let done=0; im.addEventListener('load',()=>{ const H=im.naturalHeight*(im.dataset.half==='1'?2:1); if(H<9) return; const y0=Math.min(...M.map(p=>p[2]))/H, y1=Math.max(...M.map(p=>p[4]))/H, b=im.parentNode; b.style.minHeight=0; b.querySelectorAll('.tszm').forEach(x=>x.remove()); const m=document.createElement('i'); m.className='tszm'; m.style.top=100*y0+'%'; m.style.height=100*(y1-y0)+'%'; b.append(m); if(!done){ done=1; V.scrollTop=Math.max(0,y0*im.clientHeight-40); } }); }
+    fetchPic(im); }
 
   document.addEventListener('load',e=>{ const im=e.target; if(im&&im.tagName==='IMG'&&im.dataset&&im.dataset.r&&im.closest('.tsp')) fit(im); },true);
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ts]'); if(!b) return; const box=b.closest('[data-tsk]'); if(!box||b.closest('#tsZ')) return; e.stopPropagation();
@@ -288,10 +294,13 @@
     if(opt&&opt.first&&r.pieces){ const T=r.pieces.filter(p=>!p[5]&&p[0]===r.pieces[0][0]), few=T.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.6; r=Object.assign({},r,{first:opt.first+(few?1:0)}); }   // (a place that opens on a page's last lines brings the next page with it)
     el.innerHTML=html(r.slug,r); const box=el.querySelector('.tsbox'); box._re=()=>fill(el,slug,s,a,ok,opt); watch(el); if(window.Ihalat) Ihalat.dress(el,slug,s,a,r,opt); return r; }
 
-  // the name of a book of meanings: a tap on it opens the book's own page at the ayah, under the meaning
-  const ghName=(b,name,s,a)=>SCANS['gh-'+b]?'<button type="button" class="ghb" data-ghb="'+b+'" data-gha="'+s+':'+a+'">'+esc(name)+'، صفحة الكتاب</button>':esc(name);
-  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ghb]'); if(!b) return; e.stopPropagation(); e.preventDefault(); css(); const at=b.closest('.gb,.m,.small')||b, n=at.nextElementSibling;
-    if(n&&n.classList.contains('ghs')){ n.remove(); return; } const d=document.createElement('div'); d.className='ghs'; at.after(d); const [s,a]=b.dataset.gha.split(':').map(Number); fill(d,'gh-'+b.dataset.ghb,s,a).then(()=>{ if(!d.isConnected) return; const g=d.closest('.gbub'); if(g){ const h=g.getBoundingClientRect(); if(h.bottom>innerHeight-8) g.style.top=Math.max(8,innerHeight-h.height-8)+'px'; } d.scrollIntoView({block:'nearest'}); }); },true);
+  // the name of a book of meanings: a tap on it opens the book's own page, whole, at the ayah (his ask Dec 22: one tap, no step in between); closing it, or the phone's back key, returns to the same word
+  const ghName=(b,name,s,a)=>SCANS['gh-'+b]?'<button type="button" class="ghb" data-ghb="'+b+'" data-gha="'+s+':'+a+'">'+esc(name)+'، صفحة الكتاب <bdi>pdf</bdi></button>':esc(name);
+  async function zoomAt(slug,s,a){ zoom(slug,-1); const say=x=>{ if(Z.open&&Z._l===-1) Z.querySelector('.tszv').innerHTML='<div class="tsn" style="padding:24px 16px;text-align:center">'+esc(x)+'</div>'; }; let r=null;
+    try{ await data(); r=await find(slug,s,a); }catch(e){ LOG.push(String(e&&e.stack||e)); say('يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.'); return; }
+    if(!r||r.none){ say('لم نجد موضع هذه الآية في صفحات الكتاب.'); return; } if(!Z.open||Z._l!==-1) return;
+    const P=(r.pieces||[]).filter(p=>!p[5]); Z._mk=P; zshow(r.slug,P.length?P[0][0]:r.leaf); }
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ghb]'); if(!b) return; e.stopPropagation(); e.preventDefault(); const [s,a]=b.dataset.gha.split(':').map(Number); zoomAt('gh-'+b.dataset.ghb,s,a); },true);
 
   // ---------- a bayt's commentary ----------
   // <bayt-sharh m="shatibiyya" q="the bayt's words, whole or half"> opens the commentary's own page at that bayt once it shows on the
