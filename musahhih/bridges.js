@@ -64,7 +64,9 @@
       for(const C of cols){ if(!C.length) continue; let x0=Math.min(...C.map(t=>t[1])), x1=Math.max(...C.map(t=>t[1]+t[3])); const y0=Math.min(...C.map(t=>t[2]-t[4])), y1=Math.max(...C.map(t=>t[2]));
         // the whole width of the column these lines stand in, so every ayah keeps the page's own letter size
         for(let k=0;k<2;k++) for(const t of P){ if(t[2]>=fy||t[4]>I.body*1.6) continue; const a0=t[1], a1=a0+t[3]; if(Math.min(a1,x1)-Math.max(a0,x0)>Math.min(a1-a0,x1-x0)*0.5){ x0=Math.min(x0,a0); x1=Math.max(x1,a1); } }
-        out.push({p,r:[x0-4,y0-3,x1+4,y1+I.body*0.42]}); } }
+        // neither the tail of the line above nor the head of the line below
+        let up=-1e9, dn=1e9; const yb=Math.min(...C.filter(t=>!small(t)).map(t=>t[2]).concat(y1)); for(const t of P){ if(t[2]>=fy||small(t)||!t[0].trim()||Math.min(t[1]+t[3],x1)<=Math.max(t[1],x0)) continue; if(t[2]<yb-I.body*0.6) up=Math.max(up,t[2]); if(t[2]>y1+I.body*0.6) dn=Math.min(dn,t[2]-t[4]*0.8); }
+        out.push({p,r:[x0-4,Math.max(y0-3,Math.min(up+I.body*0.3,yb-I.body*0.8)),x1+4,Math.max(y1+I.body*0.26,Math.min(y1+I.body*0.42,dn))]}); } }
     const seen=new Set(); for(const [p,m] of marks){ const k=p+m; if(seen.has(k)) continue; seen.add(k); const n=note(I,pages[p],m); if(n) out.push({p,r:n.r,note:m,t:n.t}); }
     return {pieces:out}; }
   // the notes stand at the page's foot, all in small letters
