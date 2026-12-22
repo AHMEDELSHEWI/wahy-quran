@@ -58,7 +58,7 @@ const CSS=`
 .fw .rad.on{background:#f4faf6}
 .fw .stars button{font-size:15px}
 .fw .ltb{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.fw .ltb button{font:inherit;font-size:15.5px;font-weight:700;min-width:33px;min-height:33px;padding:2px 7px;border-radius:9px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35}.fw .ltb button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
-.fw .ltb~.rad,.fw #fwRl .rad{padding:6px 4px}
+.fw .ltb~.rad,.fw #fwRl .rad{padding:6px 4px}.fw .ltb button{white-space:nowrap}
 .fw .srg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.fw .srg .rad{border:1px solid #d8e6dc;border-radius:7px;padding:0 2px;min-height:23px;justify-content:center;cursor:pointer;gap:0}.fw .srg .rad b{font-size:12.5px;font-weight:600;color:#1f5f35;white-space:nowrap}.fw .srg .rad.on{background:var(--green);border-color:var(--green)}.fw .srg .rad.on b{color:#fff}
 .fwbar{position:fixed;inset-inline:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:41;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:8px 10px;display:flex;align-items:center;gap:8px}
 .fwbar .t{flex:1;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -328,17 +328,20 @@ function openAudio(tab){ const d=dialog('fwAudio','الإذاعات ومكتبة
 const radRow=(r)=>'<div class="rad" data-u="'+esc(r.url)+'" data-n="'+esc(r.name)+'"><span class="t">'+esc(r.name)+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+'</span><button>استمع</button></div>';
 // المشايخ المعتمدون عنده أولًا: الحصري والمنشاوي وأيمن سويد وعبد الرشيد صوفي والمعصراوي وعبد الحكيم عبد اللطيف وعامر عثمان والقاضي ورزق خليل حبة
 const TOP=['الحصري','المنشاوي','سويد','صوفي','المعصراوي','عبدالحكيم عبداللطيف','عبد الحكيم عبد اللطيف','عامر','القاضي','حبة','صابر عبدالحكم','صابر عبد الحكم'];
+const TOPN=['الحصري','المنشاوي','أيمن سويد','عبد الرشيد صوفي','المعصراوي','عبد الحكيم عبد اللطيف','عبد الحكيم عبد اللطيف','عامر عثمان','القاضي','رزق حبة','صابر عبد الحكم','صابر عبد الحكم'];
 const rankN=n=>{ const i=TOP.findIndex(t=>n.includes(t)); return i<0?99:i; };
-function lettersOf(L,nm){ const M=new Map([['★',L.filter(x=>rankN(nm(x))<99).sort((a,b)=>rankN(nm(a))-rankN(nm(b)))]]); if(!M.get('★').length) M.delete('★');
+function lettersOf(L,nm){ const M=new Map();
+  // each of his sheikhs has a button of his own (all of them in one list ran to two screens)
+  for(const x of L.filter(x=>rankN(nm(x))<99).sort((a,b)=>rankN(nm(a))-rankN(nm(b)))){ const c='★'+TOPN[rankN(nm(x))]; if(!M.has(c)) M.set(c,[]); M.get(c).push(x); }
   for(const x of [...L].sort((a,b)=>nm(a).localeCompare(nm(b),'ar'))){ const c=strip(nm(x)).replace(/^ال(?=..)/,'').trim()[0]||'…'; if(!M.has(c)) M.set(c,[]); M.get(c).push(x); } 
-  return new Map([...M].sort((a,b)=>(b[0]==='★')-(a[0]==='★')||a[0].localeCompare(b[0],'ar'))); }
-const letterBar=(M,cur)=>'<div class="ltb">'+[...M.keys()].map(k=>'<button type="button" data-lt="'+k+'" aria-pressed="'+(k===cur)+'">'+(k==='★'?'المشايخ المعتمدون':esc(k))+'</button>').join('')+'</div>';
+  return new Map([...M].sort((a,b)=>(b[0][0]==='★')-(a[0][0]==='★')||(a[0][0]==='★'?0:a[0].localeCompare(b[0],'ar')))); }
+const letterBar=(M,cur)=>'<div class="ltb">'+[...M.keys()].map(k=>'<button type="button" data-lt="'+k+'" aria-pressed="'+(k===cur)+'">'+esc(k.replace('★',''))+'</button>').join('')+'</div>';
 async function radios(tb){ tb.innerHTML='<input type="search" id="fwRq" placeholder="ابحث باسم القارئ أو الإذاعة"><div class="small" style="margin-top:8px">الإذاعات الرسمية</div>'+FIXED.map(radRow).join('')+'<div class="small" style="margin-top:12px">إذاعات القرّاء والتفسير</div><div id="fwRl"><div class="small">جارٍ التحميل…</div></div>';
   tb.onclick=e=>{ const r=e.target.closest('.rad[data-u]'); if(!r) return; if(NOW&&NOW.url===r.dataset.u){ AU.paused?AU.play():AU.pause(); return; } play(r.dataset.u,r.dataset.n); };
   try{ if(!RADIOS){ const j=await api('radios?language=ar','radios'); RADIOS=(j.radios||[]).filter(r=>!NEVER.test(r.name)&&!/السعودية/.test(r.name)&&!NOTQ.test(r.name)).map(r=>({name:r.name.replace(/[-*]+/g,' ').replace(/^\s*أذاعة/,'إذاعة').trim(),url:r.url,sub:radSub(r.url)})); }
     const L=tb.querySelector('#fwRl'), q=tb.querySelector('#fwRq');
     // his rule (Dec 21): no long list to scroll. His sheikhs show first, the others by the first letter of the name
-    const nm=r=>r.name.replace(/^إذاعة\s+/,'').replace(/^(القارئ|الشيخ)\s+/,''), LT=lettersOf(RADIOS,nm); let cur='★';
+    const nm=r=>r.name.replace(/^إذاعة\s+/,'').replace(/^(القارئ|الشيخ)\s+/,''), LT=lettersOf(RADIOS,nm); let cur=[...LT.keys()][0];
     const fill=()=>{ const s=strip(q.value).trim(); const R=s?RADIOS.filter(r=>strip(r.name).includes(s)):LT.get(cur)||[];
       L.innerHTML=(s?'':letterBar(LT,cur))+(R.map(radRow).join('')||'<div class="small">لا نتيجة.</div>'); mark(); };
     L.onclick=e=>{ const x=e.target.closest('[data-lt]'); if(x){ e.stopPropagation(); cur=x.dataset.lt; fill(); } };
