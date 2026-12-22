@@ -35,6 +35,7 @@ const sk=x=>qn(x).replace(/ا/g,'');
         TX.forEach((t,i)=>{ let b=0; const w0=S.length+10; for(let s=0;s===0||s+w0-6<t.length;s+=6){ const w=t.slice(s,s+w0); let n=0; for(const g of tri) if(w.includes(g)) n++; if(n>b) b=n; } const v=b/tri.size; if(v>=0.34) sc.push([i,v]); });
         if(sc.length) C.push({lf,t:line.t,st,sc,x:T.slice(at,at+50)}); } }); }
   log('candidates '+C.length);
+  if(/[?&]heads/.test(location.search)){ const out=[]; for(let lf=1;lf<=N;lf++){ (P[lf]||[]).forEach(p=>{ const b=p[1]; if(!b) return; const T=String(p[0]).replace(/\s+/g,' ').trim(), m=/س\S?و\S?ر\S?[ةه]\s?.{0,14}/.exec(T.slice(0,24)); if(m&&b[3]>250&&(b[3]>600||T.length<30)&&b[2]-b[0]<1900) out.push(lf.toString(36)+'.'+Math.round(b[3]/10).toString(36)+' '+m[0].replace(/سورة\s*/,'').slice(0,12)); }); } document.getElementById('j').textContent=out.join(' | '); log('done'); return; }
   /* best increasing chain: value = score - 0.28 + 0.15 at the start of a paragraph or sentence */
   const M=TL.length, best=new Float64Array(M+1), who=Array(M+1).fill(null); /* best[i]: best chain whose last ayah index < i */
   C.sort((x,y)=>x.lf-y.lf||x.t-y.t); let end=Array(M).fill(null); const val=new Float64Array(M);
