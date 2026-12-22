@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>thumbs</title><style>body{margin:2px;font:10px monospace}div{display:inline-block;width:118px;vertical-align:top;margin:1px}img{width:118px;min-height:120px;display:block;border:1px solid #ccd}</style><script>
+// A test tool, not part of the program: small pictures of leaves. ?id=item&s=stem with ## for the volume&l=12:166-173,15:3-9&r=4
+const P=new URLSearchParams(location.search), E=encodeURIComponent, id=P.get('id'); for(const t of P.get('l').split(',')){ const [v,x]=t.split(':'), [a,b]=x.split('-').map(Number), st=P.get('s').replace('##',v.padStart(2,'0')).replace('#',+v);
+  for(let l=a;l<=(b||a);l++){ const d=document.createElement('div'); d.textContent=v+':'+l; const i=new Image(); i.src='https://archive.org/download/'+id+'/'+[st+'_jp2.zip',st+'_jp2',st+'_'+String(l).padStart(4,'0')+'.jp2'].map(E).join('/')+'&ext=jpg&reduce='+(P.get('r')||4); d.append(i); document.body.append(d); } }
+</script>
