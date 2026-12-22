@@ -31,9 +31,11 @@
       for (var z = 0; z < row.length; z += 2) {
         if (row[z] !== x.w) continue;
         var t = D.T[row[z + 1]];
+        if (t.e && i + t.e >= n) continue;
+        if (t.k === 'maf') last = i + (t.e || 0) === n - 1;      // الهمزة في الكلمة التالية: العبرة بالوقف عليها
+        else last = i === n - 1;
         if (t.m === 1 && last) continue;
         if (t.m === 2 && !last) continue;
-        if (t.e && i + t.e >= n) continue;
         if (t.j === 1 && i === 0) continue;
         if (t.j === 2 && i > 0) continue;
         out.push({ i: i, t: t, id: row[z + 1] });
