@@ -98,8 +98,8 @@
     [/^h1$/, /./, function (T, i, l) { T[i] = h1(T[i], l); }],
     [/^hm|^hma$|^hw$|^hmf$|^hwq$/, /^إبدال الهمزة( ألفًا| واوًا| ياءً)?( مع الإدغام)?$/, function (T, i, l, t) {
       if (/ٱلَّـٰٓـِٔى$/.test(T[i])) { T[i] = T[i].replace(/\u0640\u0654\u0650ى$/, 'ىْ'); return; }
-      if (/^كَهَيْ/.test(T[i])) { T[i] = 'كَهَيَّةِ'; return; } if (/سِىٓءُ$/.test(T[i]) && /^ٱلن/.test(T[i])) { T[i] = 'ٱلنَّسِىُّ'; return; } if (/^فَٱد/.test(T[i])) { T[i] = 'فَٱدَّٰرَٰتُمْ'; return; }
-      var w = T[i], x = /^ٱ[ئؤ]/.test(w) ? w.replace(/^ٱ[ئؤ]\u0652?/, 'ٱ' + (/واوًا/.test(l) ? 'و' : /ياءً/.test(l) ? 'ي' : 'ا')) : sakinHamza(w); if (x !== w) { T[i] = x; return; }
+      if (/مع الإدغام/.test(l) && /ِّ?ىٓء[ًٌٍَُِ]/.test(T[i])) { T[i] = T[i].replace(/ىٓء([ًٌٍَُِ])/, 'ىّ$1'); return; } if (/^كَهَيْ/.test(T[i])) { T[i] = 'كَهَيَّةِ'; return; } if (/سِىٓءُ$/.test(T[i]) && /^ٱلن/.test(T[i])) { T[i] = 'ٱلنَّسِىُّ'; return; } if (/^فَٱد/.test(T[i])) { T[i] = 'فَٱدَّٰرَٰتُمْ'; return; }
+      var w = T[i], x = /^ٱ[ئؤء]/.test(w) ? w.replace(/^ٱ[ئؤء]\u0652?/, 'ٱ' + (/واوًا/.test(l) ? 'و' : /ياءً/.test(l) ? 'ي' : 'ا')) : sakinHamza(w); if (x !== w) { T[i] = x; return; }
       if (/واوًا/.test(l)) T[i] = w.replace(/^أ\u064E/, 'وَ').replace(/ؤ/, 'و').replace(/(\u064F)\u0640?\u0654/, '$1و');
       else if (/ياءً/.test(l)) T[i] = /[ئ]/.test(w) ? w.replace('ئ', 'ي') : /^[أإ]/.test(w) ? w.replace(/^[أإ]/, 'ي') : w.replace(/(\u0650)(?:\u0640?\u0654|[أإء])/, '$1ي').replace(/يٱ/, 'ي');
       else T[i] = /\u064Eأ\u064E/.test(w) ? w.replace(/\u064Eأ\u064E/, '\u064Eا') : w.replace(/أ[\u064B-\u0652]?$/, 'ا').replace(/ء[\u064B-\u0650]$/, '');
@@ -453,8 +453,8 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=(n,a)=>n===1?a[0]:n===2?a[1]:AR(n)+' '+(n%100>=3&&n%100<=10?a[2]:n%100>=11?a[3]:a[4]);
 const BAND=['بند واحد','بندان','بنود','بندًا','بند'], WAJH=['وجه واحد','وجهان','أوجه','وجهًا','وجه'];
-const FILE='data/jam.json?v=9';
-const FILEK='data/jamk.json?v=3', DD={}, LD={}, MT={};
+const FILE='data/jam.json?v=10';
+const FILEK='data/jamk.json?v=4', DD={}, LD={}, MT={};
 const load=f=>DD[f]?Promise.resolve(DD[f]):LD[f]||(LD[f]=fetch(f).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>DD[f]=j).catch(e=>{ LD[f]=null; throw e; }));
 async function matn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=2'); if(!r.ok) throw new Error('http '+r.status); const j=await r.json(), L=[null]; j.chapters.forEach(c=>c.b.forEach(b=>L.push(b))); return MT[k]=L; }
 const S={s:1,a1:1,w1:0,a2:1,w2:null,m:0}; let R=null, pend=false, pick='', grp=-1;
