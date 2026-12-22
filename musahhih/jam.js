@@ -738,8 +738,8 @@ function css(){ J().css(); if(document.getElementById('jamZC')) return; const e=
 #jamZ .op{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #jamZ .op.w{grid-template-columns:1fr}
 #jamZ .op button{border:1.5px solid #cfe3d6;border-radius:14px;background:#fff;color:var(--ink);padding:6px 10px;font-size:16px;line-height:1.6;min-height:52px}
-#jamZ .op u{text-decoration:none;font-family:'Amiri Quran Local',serif;font-size:25px;line-height:1.75;display:block}
-#jamZ .op.w u{display:inline;color:#b3261e;font-size:22px;padding-inline-end:8px}
+#jamZ .op u{text-decoration:none;font-family:'Amiri Quran Local',serif;font-size:25px;line-height:1.75;padding-bottom:9px;display:block}
+#jamZ .op.w u{display:inline;padding-bottom:0;color:#b3261e;font-size:22px;padding-inline-end:8px}
 #jamZ .op small{font-size:14px;color:var(--soft)}
 #jamZ .op .y{border-color:#2e9e5b;background:#eaf7ef}
 #jamZ .op .n{border-color:#d0443a;background:#fdeeec}
