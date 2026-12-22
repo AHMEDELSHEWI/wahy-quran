@@ -30,10 +30,11 @@
     'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
     ,
     // a commentary on a poem: its index (data/sharh-*.json) gives, per bayt, the passage that explains it, already cut
-    'sharh-taqrib':{item:'book-21273-1',br:['ia800406','ia600406'],dir:'/29/items/book-21273-1',stem:'BOOK_21273_1',off:-1,last:475,sharh:1,name:'تقريب المعاني في شرح حرز الأماني',short:'تقريب المعاني',ed:'سيد لاشين أبو الفرح وخالد بن محمد الحافظ العلمي، مكتبة دار الزمان، الطبعة الخامسة'}
+    'sharh-taqrib':{item:'book-21273-1',br:['ia800406','ia600406'],dir:'/29/items/book-21273-1',stem:'BOOK_21273_1',off:-1,last:475,sharh:1,name:'تقريب المعاني في شرح حرز الأماني',short:'تقريب المعاني',ed:'سيد لاشين أبو الفرح وخالد بن محمد الحافظ العلمي، مكتبة دار الزمان، الطبعة الخامسة'},
+    'sharh-ibnnazim':{item:'sherhaltiba_a56646ljezery',br:['ia600801','ia800801'],dir:'/13/items/sherhaltiba_a56646ljezery',stem:'sherhaltiba_aljezery',off:-1,last:344,sharh:1,name:'شرح طيبة النشر في القراءات العشر لابن الناظم',short:'شرح ابن الناظم',ed:'ضبطه وعلق عليه الشيخ أنس مهرة، دار الكتب العلمية'}
   };
   // which commentary each poem has, and its index
-  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'}};
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=1'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
