@@ -1218,9 +1218,9 @@ function overlayHTML(v,W,H){
     // no boxes on words read rightly (they only confuse); a mistake colours the ink of its wrong letters, the rest of the word stays as printed
     // XM (adawat.js): the word the sheikh is saying now while listening ('lw'), and the mutashabihat when shown ('lm'): the word's own ink takes the colour
     const xc=(!hidden&&XM&&o.w>=0)?(XM(a,o.w)||''):'';
-    let c=''; if(mk==='r') c='lr'; else if(mk==='y') c='ly'; else if(xc==='lw') c='lw'; else if(sel===a&&!hidden&&!LIVE_ON()&&mk!=='d') c='ms'; else if(xc) c=xc;
+    let c=''; if(mk==='r') c='lr'; else if(mk==='y') c='ly'; else if(xc==='lw'||xc==='lk') c=xc; else if(sel===a&&!hidden&&!LIVE_ON()&&mk!=='d') c='ms'; else if(xc) c=xc;
     if(!c) continue;
-    if((c==='ms'||c==='lw'||c==='lm')&&IMGSET[v]&&IMGSET[v].scan){ INKS.push(c==='ms'?o:Object.assign({},o,{col:c==='lw'?'#0b57b0':'#7a2bb5'})); continue; } // the chosen ayah on the scan: its own letters turn green, no line under the words (his words «الخط الأصفر ... عامل لخبطة»)
+    if((c==='ms'||c==='lw'||c==='lm'||c==='lk')&&IMGSET[v]&&IMGSET[v].scan){ INKS.push(c==='ms'?o:Object.assign({},o,{col:c==='lw'?'#0b57b0':c==='lk'?'#c0231a':'#7a2bb5'})); continue; } // the chosen ayah on the scan: its own letters turn green, no line under the words (his words «الخط الأصفر ... عامل لخبطة»)
     if((mk==='r'||mk==='y')&&m.L&&m.L[o.w]){ const L0=Math.min(o.x0,o.x1), R0=Math.max(o.x0,o.x1), wd=R0-L0; // only the wrong letters, counted from the right
       for(const [f0,f1,sv] of m.L[o.w]){ let xb=R0-f0*wd+wd*0.04, xa=R0-f1*wd-wd*0.04; if(xb-xa<wd*0.16){ const c2=(xa+xb)/2; xa=c2-wd*0.08; xb=c2+wd*0.08; } xa=Math.max(L0-2,xa); xb=Math.min(R0+2,xb);
         h+='<i class="'+(sv==='r'?'lr':'ly')+'" style="left:'+(xa/W*100).toFixed(2)+'%;top:'+(o.y0/H*100).toFixed(2)+'%;width:'+((xb-xa)/W*100).toFixed(2)+'%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; }
@@ -2125,7 +2125,7 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
       openItem(id,t,g); };
   };
   window.MushafCtx={ page:()=>page, D:()=>D, ayahsOfPage:p=>ayahsOfPage(p), hizbOf:p=>hizbOf(p) }; window.MushafCtx.lay=p=>LAY&&LAY.pages[p-1]; window.MushafCtx.idxNow=()=>idx; window.MushafCtx.mark=(lines)=>wmMark(lines,[Riw.cur()]); window.MushafCtx.riwKey=()=>Riw.cur();
-  Object.assign(window.MushafCtx,{ ayat:()=>ayat, idx:()=>idx, go:p=>go(p), pageOf:a=>pageOf(a), juzOf:p=>juzOf(p), sel:()=>sel, riw:()=>Riw.cur(), riwName:()=>Riw.name(), hidden:()=>hidden, toggleHide:()=>$('hideBtn').click(), lastErrs:()=>lastErrs, isLive:()=>!!live, ready:()=>!!(session||worker), startLive:()=>startLive(), stopLive:()=>stopLive(), cmp:()=>Cmp, setX:f=>{ XM=f||null; try{ drawOverlay(); }catch(e){} }, redraw:()=>{ try{ drawOverlay(); }catch(e){} },
+  Object.assign(window.MushafCtx,{ ayat:()=>ayat, idx:()=>idx, go:p=>go(p), pageOf:a=>pageOf(a), juzOf:p=>juzOf(p), sel:()=>sel, getX:()=>XM, hit:ev=>hitItem(ev), view:()=>view, riw:()=>Riw.cur(), riwName:()=>Riw.name(), hidden:()=>hidden, toggleHide:()=>$('hideBtn').click(), lastErrs:()=>lastErrs, isLive:()=>!!live, ready:()=>!!(session||worker), startLive:()=>startLive(), stopLive:()=>stopLive(), cmp:()=>Cmp, setX:f=>{ XM=f||null; try{ drawOverlay(); }catch(e){} }, redraw:()=>{ try{ drawOverlay(); }catch(e){} },
     mutFind:a=>{ if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } const ai=ayat.indexOf(a); return ai<0?[]:Mutashabih.find(ai,-1,60); },
     select:(a,quiet)=>{ if(!a) return; sel=a; const pg=pageOf(a); if(pg!==page) go(pg); else render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); upd(); } });   // tools in adawat.js   // what the library reader needs from the main mushaf
   fill($('damra'),MUSHAFS);
