@@ -153,7 +153,7 @@
       if(!this.r&&q&&(DUR||/\([^)]{1,3}\)/.test(q))&&this.hasAttribute('b')){ this.r=chapterAt(+this.getAttribute('b')); this.setAttribute('l',babL(this.getAttribute('n'))); if(!have()) this._alt=yt(+this.getAttribute('b')+1,this.getAttribute('l')); }   // (a bayt of al-Durrah is not in this recording: the chapter in the Shatibiyya stands for it)
       if(!this.r&&isFinite(t)) this.r=chapterAt(t); if(this.r&&q&&!have()&&this.r.length===2) this._alt=yt(T.s[this.r[0]-1],this.lab()); this.draw(); }
     lab(){ const r=this.r; return this.getAttribute('l')||(r&&r[1]>r[0]+1?'اسمع الأبيات':r&&r[1]>r[0]?'اسمع البيتين':'اسمع البيت')+' بصوت أحمد الشافعي'; }
-    first(){ const d=this.closest('dialog')||document; return d.querySelector('shafi-play')===this; }
+    first(){ const d=this.closest('[data-wp],dialog')||document; return d.querySelector('shafi-play')===this; }
     draw(){ const r=this.r, id=r&&r[0]+'-'+r[1], on=CUR&&CUR.el===this;
       let h=''; if(!have()||!r) h=this._alt+(this.first()&&!have()?'<div><button type="button" class="shF" data-sh="pick" style="margin-inline:0">أو اسمعه من ملف على جهازك</button></div>':'');
       else h='<button type="button" class="shB'+(on?' on':'')+'" data-sh="go">'+(on?CUR.wait?'… جارٍ التجهيز':'■ إيقاف':'▶ '+esc(this.lab()))+'</button>'+(on&&!CUR.wait&&!CUR.sure||meta().mode==='guess'&&this._was?near():'');
@@ -163,6 +163,6 @@
   const yt=(t,l)=>root.Durus&&Durus.yt&&root.WordRules?Durus.yt(WordRules.YT.id,Math.max(0,t-1),l):'';
   const tagHTML=(t,label,q,bt,bn)=>'<shafi-play'+(q?' q="'+esc(q)+'"':'')+(bt!=null&&bn?' b="'+(+bt)+'" n="'+esc(bn)+'"':'')+(t!=null&&isFinite(+t)?' t="'+(+t)+'"':'')+(label?' l="'+esc(label)+'"':'')+'>'+(t!=null&&isFinite(+t)?yt(+t,label||'اسمع البيت بصوت أحمد الشافعي'):'')+'</shafi-play>';
   // test hook: ?shtest=1 takes a made-up sound (tones, no recitation) from the lab branch in place of a picked file
-  if(/[?&]shtest=1/.test(location.search)) addEventListener('load',()=>setTimeout(async()=>{ if(have()) return; const r=await fetch('https://raw.githubusercontent.com/AHMEDELSHEWI/wahy-quran/lab-matn/engine-lab/test-tones.m4a'); take(new File([await r.blob()],'test-tones.m4a',{type:'audio/mp4'})); },1500));
+  if(/[?&]shtest=1/.test(location.search)) document.addEventListener('DOMContentLoaded',()=>setTimeout(async()=>{ if(have()) return; note('تجربة: جارٍ تنزيل صوت التجربة'); try{ const r=await fetch('https://raw.githubusercontent.com/AHMEDELSHEWI/wahy-quran/lab-matn/engine-lab/test-tones.m4a'); take(new File([await r.blob()],'test-tones.m4a',{type:'audio/mp4'})); }catch(e){ note('تجربة: '+e); } },1500));
   root.Shafi={have,pick,take,drop,play,stop,state,meta,tag:tagHTML,data,yt:n=>T?yt(T.s[n-1],'اسمع'):'',busy:()=>busy||lastNote,cur:()=>CUR,style,_:{baytsOf,chapterAt,check,span,map,blob,T:()=>T,CH:()=>CH,KEY}};
 })(typeof window!=='undefined'?window:globalThis);
