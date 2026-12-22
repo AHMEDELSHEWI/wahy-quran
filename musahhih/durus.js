@@ -29,7 +29,7 @@ window.Durus=(()=>{
   const norm=w=>String(w||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/[ىي]/g,'ي').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه');
   const KN={madd:'المد',ghunnah:'الغنة',haraka:'الحركة',makhraj:'مخرج الحرف',sifa:'صفة الحرف',tafkhim_tarqiq:'التفخيم والترقيق',qalqala:'القلقلة',noon_meem:'النون والميم',idgham:'الإدغام',waqf_ibtida:'الوقف والابتداء',hamz:'الهمز',letter_dropped:'حرف سقط',letter_added:'حرف زائد',word_error:'خطأ في الكلمة',rhythm:'الأداء',other:'تنبيه'};
   const RK=()=>{ try{ return (window.Riw&&Riw.cur&&Riw.cur())||'hafs'; }catch(e){ return 'hafs'; } };
-  const rowsAt=k=>(TK&&TK.items&&TK.items[k]||[]).concat(RK()!=='hafs'&&TK&&TK.riw&&TK.riw[RK()]&&TK.riw[RK()][k]||[]);
+  const rowsAt=k=>(TK&&TK.items&&TK.items[k]||[]).concat((RK()!=='hafs'&&TK&&TK.riw&&TK.riw[RK()]&&TK.riw[RK()][k]||[]).map(r=>{ r.riw=1; return r; }));
   function WHO(r){ const w=TK&&TK.who&&TK.who[r[0]];
     return r[2]===1?'الشيخ صابر عبد الحكم'+(r[9]?'، الحلقة '+AR(r[9]):''):r[2]===2?'د. أيمن سويد':r[2]===3?(w||'مشايخ برنامج «طرق القراءة الصحيحة»'):r[2]===4?'أ. د. أحمد عيسى المعصراوي':(w||'برنامج «تصحيح التلاوة» على قناة المجد'); }
   const mmss=t=>AR(Math.floor(t/60))+':'+AR(String(t%60).padStart(2,'0'));
@@ -80,10 +80,12 @@ window.Durus=(()=>{
   // his rule (Dec 21): no video that may carry ads, so a clip plays only from an ad-free source (row[12] = audio address); YouTube clips stay hidden
   // the sheikhs' written correction of this very word (this ayah first, then the same word elsewhere), shown under a mistake
   function noteFor(a,word,kind){ if(!TK||!TK.items) return null; const w=norm(word); if(!w||w.length<2) return null; const ks=EK[kind]||EK.letter;
-    const same=r=>r[3]&&norm(r[3]).split(' ').includes(w), score=r=>(r[5]?2:0)+(ks.includes(r[4])?3:0)+(r[8]||0);
+    // only a correction of the same kind of mistake; under another riwaya, Hafs notes only on what all riwayat share (makharij, sifat, letters)
+    const ok=r=>ks.includes(r[4])&&(RK()==='hafs'||r.riw||['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4]));
+    const same=r=>r[3]&&norm(r[3]).split(' ').includes(w)&&ok(r), score=r=>(r[5]?2:0)+(norm(r[3])===w?2:0)+(r[8]||0);
     let L=rowsAt(a.s+':'+a.a).filter(same); if(L.length) return {r:L.sort((x,y)=>score(y)-score(x))[0],k:a.s+':'+a.a,here:1};
     if(!NOTEIX){ NOTEIX={}; const add=(d)=>{ for(const k in d) for(const r of d[k]) if(r[5]&&r[8]>=1) for(const x of norm(r[3]).split(' ')) (NOTEIX[x]=NOTEIX[x]||[]).push([k,r]); }; add(TK.items); }
-    L=(NOTEIX[w]||[]).filter(x=>ks.includes(x[1][4])); if(!L.length) return null; L.sort((x,y)=>score(y[1])-score(x[1])); return {r:L[0][1],k:L[0][0]}; }
+    L=(NOTEIX[w]||[]).filter(x=>ok(x[1])); if(!L.length) return null; L.sort((x,y)=>score(y[1])-score(x[1])); return {r:L[0][1],k:L[0][0]}; }
   function noteHTML(a,word,kind,names){ const c=noteFor(a,word,kind); if(!c) return ''; const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
     return '<div class="small" style="margin-top:6px;padding:6px 8px;border-radius:8px;background:#fff8e1;color:#4e342e"><b>تصحيح الشيخ</b> ('+esc(WHO(r))+(c.here?'':'، في «'+esc(r[3])+'» من '+esc(n)+' '+AR(ay))+'): '
       +(r[6]?'الخطأ: '+esc(String(r[6]).replace(/[.،؛ ]+$/,''))+'. الصواب: ':'')+esc(r[7])+'</div>'; }
