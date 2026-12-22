@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>wqf probe</title><style>body{font:12px sans-serif;margin:6px;background:#fff}pre{white-space:pre-wrap;margin:0}</style><pre id="o"></pre>
+<script>
+// developer probe, not part of the program: where a scanned waqf book stands on archive.org and a few words of every page of its OCR
+// ?id=item&p=pdf name contains&k=words per page&f=&t=from/to leaf
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), log=t=>o.textContent+=t+'\n';
+const E=s=>s.split('/').map(encodeURIComponent).join('/');
+(async()=>{ try{ const id=P.get('id'), m=await (await fetch('https://archive.org/metadata/'+id)).json(), F=m.files.map(f=>f.name), tx=F.filter(n=>/_djvu\.txt$/.test(n)&&n.includes(P.get('p')||''))[0];
+  const stem=(tx||F.filter(n=>/\.pdf$/.test(n)&&n.includes(P.get('p')||''))[0]).replace(/_djvu\.txt$|\.pdf$/,'');
+  const hs=[...new Set([m.server,m.d1,m.d2,...(m.workable_servers||[])].filter(Boolean).map(x=>x.split('.')[0]))]; log(JSON.stringify({id,hs,dir:m.dir,stem,tx}));
+  let pn=null, T=null; for(const h of hs){ try{ if(!pn){ const r=await fetch('https://'+h+'.us.archive.org'+m.dir+'/'+E(stem)+'_page_numbers.json'); if(r.ok) pn=await r.json(); } }catch(e){} try{ if(!T){ const r=await fetch('https://'+h+'.us.archive.org'+m.dir+'/'+E(tx)); if(r.ok) T=await r.text(); } }catch(e){} if(pn&&T) break; }
+  if(pn){ const c={}; pn.pages.forEach(p=>{ const n=+p.pageNumber; if(n) c[n-p.leafNum]=(c[n-p.leafNum]||0)+1; }); log('pages '+pn.pages.length+' offs '+JSON.stringify(Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,8))); }
+  if(!T){ log('no text'); return log('DONE'); }
+  const G=T.split('\f'), k=+(P.get('k')||5); log('ocr pages '+G.length+' chars '+T.length);
+  const L=[]; for(let i=+(P.get('f')||0);i<Math.min(G.length,+(P.get('t')||9999));i++){ const W=[...new Set(G[i].replace(/[\u064B-\u065F\u0670\u0640]/g,'').match(/[\u0621-\u064A]{5,}/g)||[])], h=W.slice(2,Math.ceil(W.length*.6)), s=Math.max(1,Math.floor(h.length/k)); L.push(i+':'+h.filter((_,j)=>j%s===0).slice(0,k).join(' ')); }
+  log(L.join(P.get('nl')?'\n':'|')); }catch(e){ log('ERR '+e); } log('DONE'); })();
+</script>
