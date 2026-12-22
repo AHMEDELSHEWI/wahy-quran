@@ -7,19 +7,16 @@
 const o=document.getElementById('o'), J=document.getElementById('j'), log=s=>{ o.textContent+=s+'\n'; }, q=new URLSearchParams(location.search);
 const ITEM='altafser-wa-albian-turaifi', STEM=v=>'التفسير والبيان لأحكام القرآن '+v+'من5 - عبدالعزيز الطريفي';
 let M;
-// a whole volume's OCR (djvu.xml) from the item's own server: every leaf's lines as {x0,x1,t,b,w:[words]}
-const XM={};
-async function vol(v){ if(XM[v]) return XM[v]; const key='https://tb.local/xml/'+v, C=await caches.open('tarifi-ocr-v2'); let hit=await C.match(key), t;
-  if(hit) t=await hit.text(); else { t=''; for(const srv of [M.server,...(M.workable_servers||[])]){ try{ const r=await fetch('https://'+srv+M.dir+'/'+encodeURIComponent(STEM(v))+'_djvu.xml'); if(!r.ok){ log('xml '+v+' '+srv+' '+r.status); continue; } t=await r.text(); break; }catch(e){ log('xml '+v+' '+srv+' '+e); } }
-    if(t) try{ await C.put(key,new Response(t)); }catch(e){ log('cache '+e); } }
-  const un=s=>s.replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
-  const L=t.split('<OBJECT ').slice(1).map(o=>{ const out=[]; for(const ln of o.split('<LINE').slice(1)){ const W=[]; let x0=1e9,x1=0,tt=1e9,b=0; const re=/<WORD[^>]*coords="([^"]+)"[^>]*>([^<]*)</g; let m;
-      while((m=re.exec(ln))){ const c=m[1].split(',').map(Number); W.push(un(m[2])); x0=Math.min(x0,c[0],c[2]); x1=Math.max(x1,c[0],c[2]); tt=Math.min(tt,c[1],c[3]); b=Math.max(b,c[1],c[3]); }
-      if(W.length) out.push({x0,x1,t:tt,b,w:W}); } return out.sort((p,q)=>p.t-q.t); });
-  return XM[v]=L; }
+// one leaf's OCR lines from the archive's book reader: [[text, [x0,y1,x1,y0], …], …]
+const MD={}; const meta=id=>MD[id]||(MD[id]=fetch('https://archive.org/metadata/'+id).then(r=>r.json()));
+async function ocr(id,stem,leaf,say){ const m=await meta(id), key='https://tb.local/'+id+'/'+encodeURIComponent(stem)+'/'+leaf; let C=null; try{ C=await caches.open('tarifi-ocr-v3'); const h=await C.match(key); if(h) return h.json(); }catch(e){}
+  const S=[...new Set([m.server,...(m.workable_servers||[]),m.d1,m.d2].filter(Boolean))];
+  for(let k=0;k<4;k++){ const srv=S[k%S.length]; try{ const r=await fetch('https://'+srv+'/BookReader/BookReaderGetTextWrapper.php?path='+encodeURIComponent(m.dir+'/'+stem+'_djvu.xml').replace(/%2F/g,'/')+'&page='+leaf);
+      const t=await r.text(); if(!r.ok){ say&&log(srv+' '+r.status); continue; } const d=JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); if(C) await C.put(key,new Response(JSON.stringify(d))); return d; }catch(e){ say&&log(srv+' '+e); } }
+  return null; }
 (async()=>{ try{ M=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json());
   const m=q.get('m')||'raw';
   if(m==='meta'){ for(const id of (q.get('ids')||ITEM).split(',')){ const x=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()); log(JSON.stringify(x.metadata)); log(x.server+' '+x.dir+' '+(x.workable_servers||[]).join(' ')); log(x.files.map(f=>f.name+'|'+f.format+'|'+f.size+'|'+(f.filecount||'')).join('\n')); } log('DONE'); return; }
-  if(m==='raw'){ const V=await vol(+q.get('v')||1); log('leaves '+V.length); for(const l of q.get('l').split(',')){ log('== leaf '+l); for(const x of V[+l]||[]) log([x.x0,x.t,x.x1,x.b].join(',')+' :: '+x.w.join(' ')); } log('DONE'); return; }
+  if(m==='raw'){ const id=q.get('id')||ITEM, st=q.get('st')||STEM(+q.get('v')||1); for(const l of q.get('l').split(',')){ const d=await ocr(id,st,+l,1); log('== leaf '+l); for(const p of d||[]) log(p.slice(1).map(b=>b.join(',')).join(' ; ')+' :: '+p[0]); } log('DONE'); return; }
  }catch(e){ log('ERR '+e.stack); } })();
 </script>
