@@ -1,0 +1,13 @@
+78351 ok 35MB 2952s dl 3 hear 482
+103821 ok 28MB 3544s dl 28 hear 578
+128845 ok 18MB 4431s dl 16 hear 715
+151933 ok 11MB 2720s dl 5 hear 443
+249255 ok 21MB 2575s dl 3 hear 434
+290246 ok 19MB 2333s dl 9 hear 388
+62888 ok 17MB 4156s dl 9 hear 706
+131503 ok 7MB 1773s dl 9 hear 282
+164859 ok 43MB 5377s dl 11 hear 919
+222688 ok 19MB 2343s dl 10 hear 392
+249369 ok 28MB 3493s dl 10 hear 539
+289880 ok 24MB 2995s dl 20 hear 322
+259312 ok 182MB 4416s dl 163 hear 434
