@@ -2,8 +2,8 @@
 <script src="cutter.js?v=72"></script><script src="px.js?v=1"></script>
 <script>
 // A test page, not part of the program: where each note that the Quranpedia file takes from a printed book stands in that book's scan.
-// ?bk=words of the book's or writer's name&id=item&from=10&to=340 ; &smp=n shows n of the notes ; &v=leaves shows their lines ; &px=1
-const P=new URLSearchParams(location.search), o=document.getElementById('o'), E=encodeURIComponent, log=x=>o.textContent+=x+'\n';
+// ?bk=words of the book's or writer's name&id=item&from=10&to=340 ; &smp=n shows n of the notes ; &v=leaves shows their lines ; &px=1 (nothing is written on the page then, only the points)
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), E=encodeURIComponent, BF=[], log=x=>{ if(P.has('px')) BF.push(x); else o.textContent+=x+'\n'; };
 let st=P.get('stem'); const id=P.get('id'), sub=P.get('sub')||'', A=+P.get('from'), Z=+P.get('to'), Q=4;
 const nm=s=>Cutter.norm(s).replace(/ى/g,'ي').replace(/ /g,''), tri=s=>{ const t=new Set(); for(let i=0;i<s.length-2;i++) t.add(s.slice(i,i+3)); return t; };
 const url=l=>'https://archive.org/download/'+id+'/'+[...(sub?sub.split('/'):[]),st+'_jp2.zip',st+'_jp2',st+'_'+String(l).padStart(4,'0')+'.jp2'].map(E).join('/')+'&ext=jpg&reduce=2';
@@ -46,5 +46,5 @@ const pool=async(n,F)=>{ const R=[]; let k=A; await Promise.all([...Array(n)].ma
   let r='', lo=[]; for(let l=A;l<=Z;l++){ const I=IM[l]; if(!I) continue; if(I.rule) r+=(r?' ':'')+l+':'+I.rule; const B=I.L.filter(x=>!x.rule&&x.z-x.y>20); const long=B.filter(x=>x.x1-x.x0>I.w*.5); const md=(a)=>a.sort((p,q)=>p-q)[a.length>>1]||0; lo.push([l,md(long.map(x=>x.x0)),md(long.map(x=>x.x1)),B.length?B[0].y:0,B.length?B[B.length-1].z:0,I.w,I.h]); }
   log('RULES '+r+'\nEDGES '+lo.map(x=>x.join(',')).join(' '));
   if(P.has('rows')) log('ROWS '+LN.filter(x=>!x.o).map(x=>[x.l,x.y,x.z,x.x0,x.x1].join(',')).join(' '));
- }catch(e){ log('ERR '+e.stack); } log('DONE'); if(P.has('px')){ const t=o.textContent; o.textContent=''; await PX4(t); } })();
+ }catch(e){ log('ERR '+e.stack); } log('DONE'); if(P.has('px')){ await PX4(BF.join('\n')); } })();
 </script></body></html>
