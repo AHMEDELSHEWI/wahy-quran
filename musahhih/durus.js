@@ -41,10 +41,11 @@ window.Durus=(()=>{
   const startOf=r=>r[10]!=null&&r[11]!=null?r[10]:Math.max(0,r[1]-(r[5]?8:3));
   const mmss=t=>AR(Math.floor(t/60))+':'+AR(String(t%60).padStart(2,'0'));
   function talkRows(a,word){ if(!TK||!TK.items) return []; const L=rowsAt(a.s+':'+a.a).slice(), w=norm(word);
-    if(w) L.sort((x,y)=>(norm(y[3]).includes(w)||w.includes(norm(y[3])))-(norm(x[3]).includes(w)||w.includes(norm(x[3])))); return L; }
+    if(w) L.sort((x,y)=>(norm(y[3]).includes(w)||w.includes(norm(y[3])))-(norm(x[3]).includes(w)||w.includes(norm(x[3])))); 
+    if(RK()!=='hafs') L.sort((x,y)=>(y.riw?1:0)-(x.riw?1:0));   /* the chosen riwaya's own corrections come first */ return L; }
   function talkHTML(L,word,box){ if(!L.length) return ''; const w=norm(word);
     const one=r=>{ const mine=w&&r[3]&&(norm(r[3]).includes(w)||w.includes(norm(r[3])));
-      return '<div style="margin:6px 0;padding:6px 8px;border-radius:8px;background:'+(mine?'#fff8e1':'#f7faf8')+'"><div><b>«'+esc(r[3])+'»</b> · '+esc(KN[r[4]]||'تنبيه')+' · <span class="small">'+esc(WHO(r))+'</span></div>'
+      return '<div style="margin:6px 0;padding:6px 8px;border-radius:8px;background:'+(mine?'#fff8e1':'#f7faf8')+'"><div><b>«'+esc(r[3])+'»</b> · '+esc(KN[r[4]]||'تنبيه')+' · <span class="small">'+esc(WHO(r))+(RK()!=='hafs'&&!r.riw&&!['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4])?'، على رواية حفص':'')+'</span></div>'
         +(r[5]&&r[6]?'<div><span class="small">أخطأ المتصل:</span> '+esc(r[6])+'</div>':'')+'<div><span class="small">'+(r[5]?'التصحيح:':'التنبيه:')+'</span> '+esc(r[7])+'</div>'
         +ytLink(r[0],startOf(r))+'</div>'; };
     let h=L.slice(0,4).map(one).join(''); if(L.length>4) h+='<details><summary>بقية التصحيحات في هذه الآية ('+AR(L.length-4)+')</summary>'+L.slice(4).map(one).join('')+'</details>';
