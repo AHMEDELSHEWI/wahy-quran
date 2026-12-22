@@ -996,7 +996,7 @@ function openWord(k,wi){
   }
   SEC.mut+=h; h=ERRH;
   if(wi>=0&&window.WordRules){ const RS=WordRules.forWord(a,wi,D.rules,V,RULE_VNOW,Engine.chunk);
-    if(RS.length){ const seenBab=new Set(); SEC.mean+='<h3>أحكام هذه الكلمة وأبياتها</h3>'+RS.map(x=>'<div class="err ri"'+' style="border-color:#1d6b3a"><div><span class="t">'+esc(x.name)+'</span></div>'+(x.verse?'<div class="bayt">'+esc(x.verse[0])+'<div class="small">'+esc(x.verse[1])+'</div></div>':'')+(x.bab&&!seenBab.has(x.bab[0])&&seenBab.add(x.bab[0])?'<div class="small">في الشاطبية: '+esc(x.bab[1])+'</div>':'')+'</div>').join(''); } }
+    if(RS.length){ const seenBab=new Set(); SEC.mean+='<h3>أحكام هذه الكلمة وأبياتها</h3>'+RS.map(x=>'<div class="err ri"'+' style="border-color:#1d6b3a"><div><span class="t">'+esc(x.name)+'</span></div>'+(x.verse?'<div class="bayt">'+esc(x.verse[0])+'<div class="small">'+esc(x.verse[1])+'</div></div>':'')+(x.bab&&!seenBab.has(x.bab[0])&&seenBab.add(x.bab[0])?'<div class="small">في الشاطبية: '+esc(x.bab[1])+'</div>'+shafLink(x.bab[0],'اسمع «'+x.bab[1]+'» بصوت أحمد الشافعي (من أول الباب)'):'')+'</div>').join(''); } }
   SEC.qir=(window.Jam?Jam.btn(a,wi):'')+QH;
   if(window.Tafsir) SEC.taf=Tafsir.html()+'<div class="small" style="margin-top:10px">وفي «الموسوعة الموجزة» بطاقة الآية كاملة: <a class="go" style="display:inline-block;text-decoration:none" href="mawsua.html?s='+a.s+'&a='+a.a+'">افتح الموسوعة</a></div>';
   // the panel: word navigation, the ayah's own actions, this word's mistake if any, then one tab per kind
@@ -1076,6 +1076,7 @@ function qirHTML(a,wi){
       +'<ul class="qrd">'+e.rd.map(r=>'<li><b>'+esc((r.r||[]).map(x=>RN[x]||x).join('، '))+'</b>'+(r.x?' (بخُلف)':'')+': '+esc(r.h||'')+'</li>').join('')+(e.b?'<li><b>الباقون</b>: '+esc(e.b)+'</li>':'')+'</ul>';
     if(bayt) h+='<div class="qb">'+String(bayt).split(/\s*(?:\.\.\.|…)\s*/).filter(Boolean).map(x=>WordRules.mark(x,e.w||'',esc)).join('<br>')+'</div>';
     else if(e.bn) h+='<div class="small">موضعه في الشاطبية: '+esc(e.bn)+'.</div>';
+    if(vt!=null) h+=shafLink(vt,'اسمع البيت بصوت أحمد الشافعي'); else if(e.bt!=null&&e.bn) h+=shafLink(e.bt,'اسمع «'+e.bn+'» بصوت أحمد الشافعي (من أول الباب)');
     // (Dec 22, his ask: the commentary is the book's own scanned page at the bayt, tafscan.js; the typed words stand in only when the page cannot be opened)
     const V=(e.v||[]).map((x,i)=>i===vi&&T?T[0]:x), key=(T?T[0]:'')||V[0]||''; if(key&&!seenT.has(key)){ seenT.add(key); const P=T&&T[1]?String(T[1]).split(/\n+/).map(x=>x.trim()).filter(Boolean):[];
       h+='<bayt-sharh m="shatibiyya durrah" q="'+esc(key)+'">'+(P.length?'<div class="qsh"><div class="qshT">شرح البيت من «تقريب المعاني»</div><p>'+esc(P.join(' '))+'</p></div>':'')+'</bayt-sharh>'; }
@@ -1088,6 +1089,8 @@ function qirHTML(a,wi){
   if(QIR.v>=2&&K.length) h+='<details class="qmore2"><summary>القراءات الأربع الشاذة ('+AR(K.length)+')</summary>'+block('',K,'')+'</details>';
   return h+'<div class="small qsrc">المصدر: «الشامل في القراءات العشر»'+(QIR.v>=2?' و«الكامل المفصّل»':'')+'، وشرح الأبيات من «تقريب المعاني» لسيد لاشين أبو الفرح وخالد الحافظ، من ملفك الخاص. ما عليه «يراجعه شيخ» لم يتضح في الكتاب.</div>'+(QIR.v>=2?'':'<div class="small">ملفك قديم وليس فيه القراءات الأربع الشاذة. اختر الملف الجديد qiraat.json.</div>'+QPICK);
 }
+/* Dec 22 (his «الحلقات على اليوتيوب عندي premium»): al-Shafi'i's recording comes back as a plain link that opens his YouTube app at the bayt (or at the bab's start when the bayt has no matched second); no player inside the page */
+function shafLink(t,label){ if(t==null||!isFinite(+t)||!window.Durus||!Durus.yt||!window.WordRules) return ''; return '<div>'+Durus.yt(WordRules.YT.id,Math.max(0,+t-1),label)+'</div>'; }
 // his rule (Dec 21): «لو هيبقى إعلان يبقى ماتشغلوش». Al-Shafi'i's recording is on YouTube and SoundCloud, and both can play ads, so it is not played here; the bayt and its sharh are shown instead.
 function playBayt(t,len,bt,bw){ const box=$('ytBox'); if(!box) return; box.innerHTML=(bt?'<div class="qb">'+WordRules.mark(bt,bw||'',esc)+'</div>':'')+tqHTML(+t,bw); }
 let TQK=null;
