@@ -350,7 +350,12 @@ public class MainActivity extends Activity {
 
         /** Masahif al-Taysir: the publisher's own free PDF, saved on this phone only (never copied anywhere else). */
         @JavascriptInterface public String startUrl(String key, String url, String title) {
-            if (!okKey(key) || url == null || !url.matches("https?://(www\\.)?alwa7y\\.com/downloads/[A-Za-z0-9_-]{1,60}\\.pdf")) return "bad";
+            if (!okKey(key) || url == null) return "bad";
+            boolean tay = url.matches("https?://(www\\.)?alwa7y\\.com/downloads/[A-Za-z0-9_-]{1,60}\\.pdf");
+            // the books of Sheikh Musaed al-Tayyar and Sheikh Abdullah al-Tayyar, from their own sites
+            boolean web = url.matches("https://attyyar\\.org/media/document/[0-9]{4}/[0-9]{2}/[A-Za-z0-9_-]{1,60}\\.pdf")
+                || url.matches("https://draltayyar\\.com/wp-content/uploads/[0-9]{4}/[A-Za-z0-9_-]{1,40}/[A-Za-z0-9_-]{1,60}\\.pdf");
+            if (!tay && !web) return "bad";
             File f = new File(libDir(), key + ".pdf");
             if (f.exists()) return "done";
             SharedPreferences p = libPrefs();
@@ -360,6 +365,7 @@ public class MainActivity extends Activity {
                 if (st == DownloadManager.STATUS_RUNNING || st == DownloadManager.STATUS_PENDING || st == DownloadManager.STATUS_PAUSED) return "running";
                 dm().remove(old);
             }
+            if (web) return enqueue(key, url, title);
             tayEnqueue(key, url, title);
             return "started";
         }
