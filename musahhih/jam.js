@@ -576,7 +576,7 @@ function rows(it,T,ds){ const by=new Map(), own=it.t.some(x=>x.ch&&x.i===it.from
     if(!by.has(x.i)) by.set(x.i,{i:x.i,z:[],r:[],t:T[x.i]}); const r=by.get(x.i); r.z.push(it.at+z);
     let k=x.lab; if(isW(k)) k=T[x.i]===R.words[x.i].t&&x.l.t.D==null&&!x.l.t.o.some(o=>o[2])?k:''; if(gl&&ds.includes('الغنة في اللام')) k=''; if(x.l.t.k==='munf'||x.l.t.k==='mim'){ k=k.replace('صلة الميم مع القصر','صلة الميم'); if(!st&&(ds.includes(k)||ds.includes(k.split(' مع ')[0]))) r.dup=1; }
     if(k&&!r.r.includes(k)) r.r.push(k); });
-  const g=[]; by.forEach(r=>{ if(r.dup&&r.z.length===1) return; const k=(r.z.some(z=>/^(hwq|hw)$/.test(R.loci[z].t.k))?'وقفًا: ':'')+r.r.join('، '); const o=g.find(y=>y.k===k&&k); if(o){ o.w.push(r); } else g.push({k,w:[r]}); }); return g; }
+  const g=[]; [...by.values()].sort((a,b)=>a.i-b.i).forEach(r=>{ if(r.dup&&r.z.length===1) return; const k=(r.z.some(z=>/^(hwq|hw)$/.test(R.loci[z].t.k))?'وقفًا: ':'')+r.r.join('، '); const o=g[g.length-1]; if(k&&o&&o.k===k){ o.w.push(r); } else g.push({k,w:[r]}); }); return g; }
 // في الكبرى: وصف البند مرة واحدة بدل تكراره مع كل اسم
 const dsc=it=>{ const L=it.m.map(m=>[...new Set(m.d.filter(x=>!/^(بلا|الإظهار|إسكان ميم|تحقيق الهمز الساكن|فتح|إظهار الراء)/.test(x)))]); const al=[]; L.forEach(l=>l.forEach(x=>al.includes(x)||al.push(x)));
   const co=al.filter(x=>L.every(l=>l.includes(x))), sk=al.filter(x=>!co.includes(x)), df=sk.filter(x=>x[0]==='ا'&&x.startsWith('السكت')), o=co.concat(sk.filter(x=>!df.includes(x))).slice(0,5); if(df.length) o.push(df.slice(0,2).join(' أو ')); return o.join('، '); };
