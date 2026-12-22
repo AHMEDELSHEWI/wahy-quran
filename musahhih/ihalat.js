@@ -5,7 +5,7 @@
 // A reference that names no place that can be made out is left as it is on the page. Drawing the pages themselves is tafscan.js's work.
 (function(){
   'use strict';
-  const BOOKS={'adwa-al-bayan':'data/ihalat-adwa.json?v=2','tafsir-ibn-al-jawzi':'data/ihalat-zad.json?v=3','ar-tafseer-al-qurtubi':'data/ihalat-qurtubi.json?v=2'}, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), IDX={}, NM=[];
+  const BOOKS={'adwa-al-bayan':'data/ihalat-adwa.json?v=2','tafsir-ibn-al-jawzi':'data/ihalat-zad.json?v=4','ar-tafseer-al-qurtubi':'data/ihalat-qurtubi.json?v=2'}, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), IDX={}, NM=[];
   const index=u=>IDX[u]||(IDX[u]=fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete IDX[u]; throw e; }));
   const names=async()=>{ if(!NM.length){ const d=await TafScan.data(); NM.push(...d.names); } return NM; };
   const name=(s,a)=>NM[s-1]+' '+AR(a);
@@ -25,7 +25,7 @@
   function back(b){ const e=b.closest('.ihb'), d=e&&e.previousElementSibling; if(!d||!d.classList.contains('ihr')) return; shut(d); d.scrollIntoView({block:'center'}); }
   // called by tafscan.js once a passage is on the screen
   async function dress(el,book,s,a,r,opt){ if(!BOOKS[book]) return; let I; try{ I=await index(BOOKS[book]); await names(); }catch(e){ return; } const box=el.querySelector('.tsbox'); if(!box||!el.isConnected) return; css();
-    const v=+String(r.slug).split('#')[1]||1, V=I[v]||{}, own=opt&&opt.own||name(s,a), done=new Set(), P={}; if(r.pieces) for(const p of r.pieces) if(!p[5]) (P[p[0]]=P[p[0]]||[]).push([p[2],p[4]]);
+    const v=+String(r.slug).split('#')[1]||1, V=I[v]||{}, own=opt&&opt.own||name(s,a), done=new Set(), P={}; if(r.pieces) for(const p of r.pieces) (P[p[0]]=P[p[0]]||[]).push([p[2],p[4]]);   // the editor's notes under the passage send the reader on as well
     const go=()=>{ for(const t of [...box.children]){ if(!t.classList.contains('tspn')||t._ih) continue; const q=t.previousElementSibling, l=q&&q.dataset.l; if(!l) continue; t._ih=1; if(done.has(l)) continue; done.add(l); const R=on(V[l],P[l]); if(R.length) t.after(row(book,R,own)); } };
     if(r.pieces){ go(); new MutationObserver(go).observe(box,{childList:true}); }
     else { const p=box.querySelector('.tsp[data-l]'), R=p?on(V[p.dataset.l]):[]; if(R.length) p.after(row(book,R,own)); }
