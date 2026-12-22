@@ -427,7 +427,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="mutashabih.js?v=3"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=8"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=3"></script><script src="gharib-fix.js?v=9"></script><script src="gharib.js?v=5"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=62"></script>
 <script src="tafscan.js?v=30"></script><script src="tafsir.js?v=7"></script>
-<script src="ada.js?v=5"></script><script src="durus.js?v=17"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=7"></script><script src="jam.js?v=34"></script><script src="waqf.js?v=5"></script>
+<script src="ada.js?v=5"></script><script src="durus.js?v=18"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=7"></script><script src="jam.js?v=34"></script><script src="waqf.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -1964,7 +1964,7 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
         let grow=true; while(grow){ grow=false; if(a>0&&QS.indexOf(S.slice(a-1,b))>=0){ a--; grow=true; } if(b<S.length&&QS.indexOf(S.slice(a,b+1))>=0){ b++; grow=true; } }
         if(!best||b-a>best.len){ const pos=QS.indexOf(S.slice(a,b)); best={len:b-a,g:QG[pos+(f-a)],sc:b-a,w:S.slice(a,b)}; } break; } }
     return best&&best.len>=9?best:null; }
-  function bookSay(t,cx,cy){ let b=$('gbub'); if(!b){ b=document.createElement('div'); b.id='gbub'; b.className='gbub'; document.body.appendChild(b); } b.innerHTML='<button class="gx" aria-label="إغلاق">×</button><div>'+t+'</div>'; b.hidden=false; b.querySelector('.gx').onclick=()=>{ b.hidden=true; }; if(alts) b.querySelectorAll('.galt button').forEach(x=>x.onclick=()=>alts.pick(alts.list[+x.dataset.q]));
+  function bookSay(t,cx,cy){ let b=$('gbub'); if(!b){ b=document.createElement('div'); b.id='gbub'; b.className='gbub'; document.body.appendChild(b); } b.innerHTML='<button class="gx" aria-label="إغلاق">×</button><div>'+t+'</div>'; b.hidden=false; b.querySelector('.gx').onclick=()=>{ b.hidden=true; };
     const r=b.getBoundingClientRect(); b.style.left=Math.min(Math.max(8,cx-r.width/2),innerWidth-r.width-8)+'px'; b.style.top=Math.max(8,cy-r.height-28)+'px'; }
   const bookTapInit=()=>{ const V=$('dmV'); if(!V) return; let t=null, t2=null, x0=0, y0=0, n=0; const stop=()=>{ clearTimeout(t); clearTimeout(t2); t=t2=null; };
     V.addEventListener('pointerdown',e=>{ n++; stop(); if(n>1||!doc) return; const el=e.target.closest&&e.target.closest('.pg'); if(!el) return; x0=e.clientX; y0=e.clientY;
@@ -2211,6 +2211,7 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
         window.MushafReaderOnClose=()=>{ sel.value=''; }; openMR(id,t,g); }); return; }
       openItem(id,t,g); };
   };
+  window.Riw=Riw;   /* durus.js reads the riwaya from here: without it the sheikhs' corrections for Qalun, Warsh… never showed (found Dec 22) */
   window.MushafCtx={ page:()=>page, D:()=>D, ayahsOfPage:p=>ayahsOfPage(p), hizbOf:p=>hizbOf(p) }; window.MushafCtx.lay=p=>LAY&&LAY.pages[p-1]; window.MushafCtx.idxNow=()=>idx; window.MushafCtx.mark=(lines)=>wmMark(lines,[Riw.cur()]); window.MushafCtx.riwKey=()=>Riw.cur();
   Object.assign(window.MushafCtx,{ ayat:()=>ayat, idx:()=>idx, go:p=>go(p), pageOf:a=>pageOf(a), juzOf:p=>juzOf(p), sel:()=>sel, getX:()=>XM, hit:ev=>hitItem(ev), view:()=>view, riw:()=>Riw.cur(), riwName:()=>Riw.name(), hidden:()=>hidden, toggleHide:()=>$('hideBtn').click(), lastErrs:()=>lastErrs, isLive:()=>!!live, ready:()=>!!(session||worker), startLive:()=>startLive(), stopLive:()=>stopLive(), cmp:()=>Cmp, setX:f=>{ XM=f||null; try{ drawOverlay(); }catch(e){} }, redraw:()=>{ try{ drawOverlay(); }catch(e){} },
     mutFind:a=>{ if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } const ai=ayat.indexOf(a); return ai<0?[]:Mutashabih.find(ai,-1,60); },

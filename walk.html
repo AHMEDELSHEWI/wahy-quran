@@ -5,8 +5,8 @@
 /* walks through the whole recitation corrector at a phone's size and lists what looks broken on each screen:
    script errors, lists that scroll, things outside the screen, cut text, buttons under something else, empty sheets.
    ?w=360&h=780&page=236&view=imgriw&riw=duri&steps=bars,more,word&show=1  (nothing is sent or deleted; the settings it changes are put back) */
-const Q=new URLSearchParams(location.search), W=+(Q.get('w')||360), H=+(Q.get('h')||780), f=document.getElementById('f'), o=document.getElementById('o');
-f.width=W; f.height=H; if(!Q.get('show')) f.style.cssText='position:absolute;left:-3000px;top:0';
+const Q=new URLSearchParams(location.search), W=+(Q.get('w')||384), H=+(Q.get('h')||785), f=document.getElementById('f'), o=document.getElementById('o');
+f.width=W; f.height=H; /* the frame stays on the screen: a hidden one gets no animation frames and the program never starts */
 const log=t=>{ o.textContent+=t+'\n'; }, wait=ms=>new Promise(r=>setTimeout(r,ms));
 let w,d; const vis=e=>{ const r=e.getBoundingClientRect(); if(r.width<2||r.height<2) return false; const s=w.getComputedStyle(e); return s.visibility==='visible'&&s.display!=='none'&&+s.opacity>.05; };
 const nm=e=>((e.id?'#'+e.id+' ':'')+(e.className&&typeof e.className==='string'?'.'+e.className.split(' ')[0]+' ':'')+(e.getAttribute('aria-label')||e.textContent||'').trim().replace(/\s+/g,' ').slice(0,40));
@@ -17,6 +17,7 @@ async function check(name,ms){ await wait(ms||700); const R=topD(), out=[], seen
   for(const e of errs()) add('ERR '+e);
   if(R!==d.body){ if(R.scrollHeight>R.clientHeight+3) add('SCROLL whole sheet '+R.scrollHeight+'>'+R.clientHeight);
     if((R.innerText||'').trim().replace(/إغلاق/,'').length<6&&!R.querySelector('canvas,img')) add('EMPTY'); }
+  if(R===d.body){ const de=d.documentElement; if(de.scrollHeight>H+2&&w.getComputedStyle(d.body).overflowY!=='hidden') add('PAGE SCROLLS '+de.scrollHeight+'>'+H); if(de.scrollWidth>W+2) add('PAGE WIDER '+de.scrollWidth); }
   const all=[...R.querySelectorAll('*')].filter(e=>R!==d.body||!e.closest('dialog')).filter(vis);
   for(const e of all){ const r=e.getBoundingClientRect(), s=w.getComputedStyle(e), own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
     if((r.right>W+2||r.left<-2)&&r.top<H&&r.bottom>0&&!scroller(e,'x')&&(own||e.tagName==='BUTTON')) add('OUTSIDE-X '+nm(e)+' '+Math.round(r.left)+'..'+Math.round(r.right));
@@ -29,7 +30,7 @@ async function check(name,ms){ await wait(ms||700); const R=topD(), out=[], seen
   log((out.length?'✗ ':'✓ ')+name+(R!==d.body?' ['+(R.id||'dialog')+' '+R.scrollHeight+'/'+R.clientHeight+']':'')); out.forEach(t=>log('    '+t)); return R; }
 const closeAll=()=>{ d.querySelectorAll('dialog[open]').forEach(x=>{ try{ x.close(); }catch(e){} }); d.querySelectorAll('.gbub').forEach(x=>x.hidden=true); };
 const btn=(re,root)=>[...(root||d).querySelectorAll('button,summary,[role=tab],h2')].find(b=>re.test(((b.getAttribute('aria-label')||'')+' '+b.textContent).trim())&&vis(b));
-async function load(extra){ const u='musahhih/index.html?bars=1&page='+(Q.get('page')||236)+(extra||''); f.src=u; await new Promise(r=>f.onload=r); w=f.contentWindow; d=f.contentDocument; errN=0; w.confirm=()=>false; w.alert=t=>log('    ALERT '+t); w.prompt=()=>null; w.open=u=>{ log('    OPEN '+u); return null; };
+async function load(extra){ const u='musahhih/index.html?bars=1&page='+(Q.get('page')||236)+(extra||''); f.src=u; await new Promise(r=>f.onload=r); w=f.contentWindow; d=f.contentDocument; errN=0; { const s=d.createElement('style'); s.textContent='::-webkit-scrollbar{width:0;height:0}'; d.head.append(s); } w.confirm=()=>false; w.alert=t=>log('    ALERT '+t); w.prompt=()=>null; w.open=u=>{ log('    OPEN '+u); return null; };
   for(let i=0;i<60;i++){ const im=d.getElementById('pimg'); if(im&&im.complete&&im.naturalWidth) break; await wait(300); if(i===59) log('✗ page picture did not arrive in 18 s'); } await wait(800); }
 const KEEP=['mus.view4','mus.riw','mus.riwSrc','mus.page','mus.hideLvl','mus.hmCur'], OLD=KEEP.map(k=>[k,localStorage.getItem(k)]);
 const STEPS={

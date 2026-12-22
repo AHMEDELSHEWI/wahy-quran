@@ -19,7 +19,7 @@ window.Durus=(()=>{
   function sbAyat(list){ if(!SB) return []; const out=[], seen=new Set();
     for(const x of list) for(const e of sbAyah(x.s,x.a)) if(!seen.has(e[0])){ seen.add(e[0]); out.push(e); }
     return out.sort((x,y)=>x[2]-y[2]||x[3]-y[3]); }
-  const NAMES=()=>((typeof D!=='undefined'&&D&&D.names)||[]);
+  const NAMES=()=>{ try{ const d=window.MushafCtx&&MushafCtx.D&&MushafCtx.D(); return d&&d.names||[]; }catch(e){ return []; } };
   function swBtn(e,box){ const r=e[1]===e[2]?'صفحة '+AR(e[1]):'الصفحات '+AR(e[1])+'–'+AR(e[2]);
     const ch=TK&&TK.chapters&&TK.chapters[e[0]];
     return '<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="'+box+'">▶ '+(e[3]==='r2'?'إعادة مراجعة · ':'')+r+'</button>'
