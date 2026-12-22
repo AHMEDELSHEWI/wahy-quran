@@ -17,7 +17,7 @@
     // a book in several volumes: data/ibnkathir-idx.json gives, per surah, [first ayah of each passage, volume, leaf of the scan]
     // (found by ik-builder.html from the archive's own OCR of the 15 volumes and the open text of Ibn Kathir)
     'ar-tafsir-ibn-kathir':{item:'tkather13_202512',br:['ia800401'],sub:'تفسير ابن كثير - ط أولاد الشيخ',dir:'/28/items/tkather13_202512/تفسير ابن كثير - ط أولاد الشيخ',
-      vols:VOLS_IK,vstem:v=>'tkather'+String(v).padStart(2,'0'),ik:'data/ibnkathir-idx.json?v=1',cut:1,vocab:'ar-tafsir-ibn-kathir',lead:1,tall:1,fgap:1,ctop:1,notes:1,span:20,head:215,
+      vols:VOLS_IK,vstem:v=>'tkather'+String(v).padStart(2,'0'),ik:'data/ibnkathir-idx.json?v=1',cut:1,vocab:'ar-tafsir-ibn-kathir',lead:1,tall:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:215,
       name:'تفسير القرآن العظيم (تفسير ابن كثير)',ed:'طبعة أولاد الشيخ للتراث، محققة مع تخريج الأحاديث والآثار والحكم عليها'},
     // al-Baghawi, Dar Tayba edition: data/baghawi-idx.json made the same way by ik-builder.html?book=bg (85% of passages found)
     'ar-tafsir-al-baghawi':{item:'quran-tafsir-baghawi-pdf',br:['ia800809','ia600809'],dir:'/6/items/quran-tafsir-baghawi-pdf',
@@ -121,7 +121,21 @@
       const head=!note&&S.head&&y0<S.head+40; R[1]=head?go(y0,0,60,'d'):go(y0,note?14:36,note?30:0,'u'); if(R[3]===y1) R[3]=go(y1,0,note?40:36,'d');
       if(R[3]-R[1]>20){ img.dataset.r=R.join(','); img.parentNode.style.aspectRatio=(x1-x0)+'/'+(R[3]-R[1]); } else return [x0,y0,x1,y1]; }catch(e){ return [x0,y0,x1,y1]; }
     img.dataset.sn=1; return R; }
-  function fit(img){ const k=img.dataset.half==='1'?2:1, [x0,y0,x1,y1]=snap(img,k), w=x1-x0, full=img.naturalWidth*k;
+  // the whole block of a page's notes: from the printed rule under the text down to the next rule (the notes on the manuscripts' readings
+  // stand under a rule of their own and are left out) or to the page's last line; false when there is none
+  function notesBlock(img,k){ const [x0,y0,x1]=img.dataset.r.split(',').map(Number), fw=img.naturalWidth*k, H=img.naturalHeight*k, q=Math.min(1,980/fw), W=Math.round((x1-x0)*q), a=y0-24, h=Math.round((H-30-a)*q); if(h<30) return false;
+    const c=document.createElement('canvas'); c.width=W; c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.fillStyle='#fff'; g.fillRect(0,0,W,h); g.drawImage(img,x0/k,a/k,(x1-x0)/k,h/q/k,0,0,W,h);
+    const d=g.getImageData(0,0,W,h).data, m=new Uint8Array(W*h), row=new Int32Array(h); for(let i=0;i<m.length;i++) if(d[4*i]+d[4*i+1]+d[4*i+2]<430){ m[i]=1; row[(i/W)|0]++; }
+    const R=[], need=W*0.11; for(let y=7;y<h-7;y++){ let run=0, gap=0, hit=0; for(let x=0;x<=W&&!hit;x++){ const on=x<W&&(m[(y-1)*W+x]||m[y*W+x]||m[(y+1)*W+x]); if(on){ run+=1+gap; gap=0; continue; } if(run&&gap<2&&x<W){ gap++; continue; }
+          if(run>=need){ let o=0; for(let j=x-gap-run;j<x-gap;j++) o+=m[(y-6)*W+j]+m[(y+6)*W+j]+m[(y-4)*W+j]+m[(y+4)*W+j]; if(o<run*0.12) hit=1; } run=0; gap=0; } if(hit){ if(!R.length||y-R[R.length-1]>10) R.push(y); else R[R.length-1]=y; } }
+    if(!R.length) return false; const top=R[0]+4, bot=R.length>1?R[1]-4:h; let y1=bot-1; while(y1>top&&row[y1]<2) y1--; let y2=top; while(y2<y1&&row[y2]<1) y2++; if(y1-y2<8) return false;
+    return [x0,Math.round(a+(y2-4)/q),x1,Math.round(a+(y1+5)/q)]; }
+  function whole(img,k){ const box=img.parentNode; let N=null; if(img.crossOrigin==='anonymous') try{ N=notesBlock(img,k); }catch(e){ LOG.push('notes '+e); }
+    if(N){ img.dataset.r=N.join(','); delete img.dataset.wn; img.dataset.sn=1; box.style.aspectRatio=(N[2]-N[0])+'/'+(N[3]-N[1]); return true; }
+    const F=JSON.parse(img.dataset.wn||'[]'); if(!F.length){ box.remove(); return false; }
+    // (no rule found, or the picture's points cannot be read: the single notes, as the OCR placed them)
+    const [bx0,,bx1]=img.dataset.r.split(',').map(Number); F.forEach(([l,a,b,c,e])=>{ const n=box.cloneNode(true), i=n.querySelector('img'); n.classList.remove('wn'); delete i.dataset.wn; i.dataset.r=[a,b,c,e].join(','); n.style.width=(100*(c-a)/(bx1-bx0)).toFixed(2)+'%'; n.style.margin='0 0 0 auto'; n.style.aspectRatio=(c-a)+'/'+(e-b); box.before(n); fetchPic(i); }); box.remove(); return false; }
+  function fit(img){ const k=img.dataset.half==='1'?2:1; if(img.dataset.wn&&!whole(img,k)) return; const [x0,y0,x1,y1]=snap(img,k), w=x1-x0, full=img.naturalWidth*k;
     // (moved by parts of the picture itself: a part of the window's height would shift the page by a line for one pixel of border)
     img.style.width=(100*full/w)+'%'; img.style.left=0; img.style.top=0; img.style.transformOrigin='0 0'; img.style.transform='translate('+(-100*x0/full)+'%,'+(-100*y0/(img.naturalHeight*k))+'%)'; }
 
@@ -143,8 +157,12 @@
       +'<div class="tsp wait" data-ts="zoom" data-l="'+r.leaf+'"><img alt="'+esc(S.name)+'، '+where(S,r.leaf)+'" data-l="'+r.leaf+'"></div>'
       +(r.page?'':'<div class="tsn">موضع الآية في هذه الصفحة أو ما يليها.</div>')+src+'</div>';
     const G=[]; for(const p of r.pieces){ const q=G[G.length-1]; if(q&&q[0][0]===p[0]) q.push(p); else G.push([p]); }
-    const BW=Math.max(...r.pieces.map(p=>p[3]-p[1])), wd=w=>w<BW*0.97?'width:'+(100*w/BW).toFixed(2)+'%;margin:0 0 0 auto;':'';   // (every piece keeps the page's own letter size)
-    const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+'" data-ts="zoom" data-l="'+l+'" style="'+wd(x1-x0)+'aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(!nt&&S.notes&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
+    // (S.wnotes: a book whose notes on the manuscripts stand apart, or are few) each page keeps its whole block of notes, from the printed rule down (single notes picked by the page's
+    // OCR stand in only when the picture's own points cannot be read); a page that holds just a line or two of the passage gets none of its own
+    if(S.wnotes) for(const g of G){ const T=g.filter(p=>!p[5]), N=g.filter(p=>p[5]); if(!T.length||(!N.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.3)) continue;
+      const x0=Math.min(...g.map(p=>p[1])), x1=Math.max(...g.map(p=>p[3])), y=Math.max(...T.map(p=>p[4])); g.length=0; g.push(...T,[T[0][0],x0,y,x1,y+120,1,N]); }
+    const BW=Math.max(...G.flat().map(p=>p[3]-p[1])), wd=w=>w<BW*0.97?'width:'+(100*w/BW).toFixed(2)+'%;margin:0 0 0 auto;':'';   // (every piece keeps the page's own letter size)
+    const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt,wn],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+(wn?' wn':'')+'" data-ts="zoom" data-l="'+l+'" style="'+wd(x1-x0)+'aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(wn?' data-wn="'+esc(JSON.stringify(wn))+'"':'')+(!nt&&S.notes&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
     const F1=r.first||FIRST, n=G.length>F1+1?F1:G.length, lbl=r.label?r.label:r.from===r.to?'الآية '+AR(r.from):'من الآية '+AR(r.from)+' إلى الآية '+AR(r.to), m=G.length-n;
     return '<div class="tsbox" data-tsk="'+slug+'"><div class="tsh">'+(r.label?esc(r.label):esc(S.name.split(' (')[0])+': '+lbl)+'</div>'+G.slice(0,n).map(pg).join('')
       +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+(m===1?'صفحة واحدة':m===2?'صفحتان':AR(m)+' '+(m<11?'صفحات':'صفحة'))+')</button><template>'+G.slice(n).map((g,i)=>pg(g,n+i)).join('')+'</template>':'')+(r.label?'<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'.</div>':src)+'</div>'; }
