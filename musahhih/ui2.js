@@ -101,9 +101,12 @@ window.UI2={toggle:()=>{ if(!quiet()) B.classList.toggle('calm'); },show:()=>B.c
 const fab=$('fab'); if(fab){ const lv=()=>B.classList.toggle('live',fab.classList.contains('on')); new MutationObserver(lv).observe(fab,{attributes:true,attributeFilter:['class']}); lv(); }
 addEventListener('resize',()=>{ try{ fitPage(); }catch(e){} });
 // the page line in the top bar never cuts the page number: the hizb steps out first, then the surah name is shortened
-const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; const sp=p.querySelectorAll(':scope>span'); p.querySelectorAll(':scope>*').forEach(e=>{ e.style.display=''; });
-  if(sp[0]) sp[0].style.flexShrink='0'; const bx=(p.closest('button')||p).getBoundingClientRect(), over=p.scrollWidth>p.clientWidth+1||[...p.children].some(c=>{ if(c.style.display==='none') return false; const q=c.getBoundingClientRect(); return q.width&&(q.left<bx.left-1||q.right>bx.right+1); }); if(sp[0]) sp[0].style.flexShrink=''; if(!over) return; const hz=[...p.children].find(e=>/الحزب/.test(e.textContent)); if(hz){ hz.style.display='none'; const i=hz.previousElementSibling; if(i&&(i.tagName==='I'||/^[\s·|]*$/.test(i.textContent))) i.style.display='none'; } };
-{ const p=$('pinfo'); if(p) new MutationObserver(()=>requestAnimationFrame(fitInfo)).observe(p,{childList:true}); addEventListener('resize',fitInfo); setTimeout(fitInfo,300); }
+const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; p.querySelectorAll(':scope>*').forEach(e=>{ e.style.display=''; });
+  // what the line needs at full length (the surah name's own width even while it is shortened) against the room the bar gives it
+  const cs=getComputedStyle(p), gap=parseFloat(cs.columnGap)||0, room=p.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0); let need=0, n=0;
+  for(const c of p.children){ if(getComputedStyle(c).display==='none') continue; need+=c.tagName==='SPAN'?Math.max(c.scrollWidth,c.getBoundingClientRect().width):c.getBoundingClientRect().width; n++; } need+=gap*Math.max(0,n-1);
+  if(need<=room+1) return; const hz=[...p.children].find(e=>/الحزب/.test(e.textContent)); if(hz){ hz.style.display='none'; const i=hz.previousElementSibling; if(i&&(i.tagName==='I'||/^[\s·|]*$/.test(i.textContent))) i.style.display='none'; } };
+{ const p=$('pinfo'); if(p) new MutationObserver(()=>requestAnimationFrame(fitInfo)).observe(p,{childList:true,subtree:true,characterData:true}); addEventListener('resize',fitInfo); setTimeout(fitInfo,300); }
 // the slider has a strip of its own that nothing enters (his words Dec 22 «الخط الأخضر ظاهر على الكلام والكتابة»): at rest it lies
 // low on the screen under the page, which ends above it; whenever anything shows at the bottom (the bars, the hiding levels, the
 // stop button while reciting, the page result) it rises above all of it on a white strip of its own, so it crosses no word or button
