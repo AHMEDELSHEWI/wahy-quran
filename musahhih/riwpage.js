@@ -74,7 +74,10 @@ let TDOC=null, TDID='';
 async function tdoc(){ const t=tay(); if(!t) return null; if(TDOC&&TDID===t.id) return TDOC; const own=window.OwnLib?await window.OwnLib.get('u:'+t.id):null, k=own?'':(window.TaySaved?window.TaySaved(t.key):''); if(!own&&!k) return null;
   if(TDOC){ try{ TDOC.destroy(); }catch(e){} TDOC=null; } const pj=await pdfjs();
   TDOC=own?await window.OwnLib.doc(pj,own):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; TDID=t.id; return TDOC; }
-const toff=k=>{ try{ return +(localStorage.getItem('mus.toff.'+k)||0); }catch(e){ return 0; } };
+// where Madinah page 1 stands in each publisher file: the cover, the title page and one more come first (checked Dec 22 in
+// TayseerDoryBasry v3.3, 725 pages: file page 394 = Madinah page 391, al-Qasas 36); his own ‹ › move is kept on top of it
+const TFRONT={};
+const toff=k=>{ try{ const v=localStorage.getItem('mus.toff.'+k); return v==null?(TFRONT[k]!=null?TFRONT[k]:3):+v; }catch(e){ return 3; } };
 function tshift(d){ const t=tay(); if(!t) return; try{ localStorage.setItem('mus.toff.'+t.key,String(toff(t.key)+d)); }catch(e){} }
 async function hasTay(){ const t=tay(); return !!(t&&((window.TaySaved&&window.TaySaved(t.key))||(window.OwnLib&&await window.OwnLib.get('u:'+t.id)))); }
 async function taysirPage(p){ const t=tay(); if(!t) return null; const d=await tdoc(); if(!d) return null; const k=p+toff(t.key); if(k<1||k>d.numPages) return null; return draw(d,k); }
