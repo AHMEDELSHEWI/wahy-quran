@@ -87,7 +87,7 @@ function frame(img){ try{ const w=240, h=Math.round(img.naturalHeight*w/img.natu
     if(y0<0||y1-y0<h*0.5) return null; const cols=new Float32Array(w); for(let xx=0;xx<w;xx++){ let n=0; for(let y=y0;y<=y1;y++) n+=ink[y*w+xx]; cols[xx]=n/(y1-y0+1); }
     let best=[0,0], a=-1; for(let xx=0;xx<=w;xx++){ const on=xx<w&&cols[xx]>0.02; if(on&&a<0) a=xx; if(!on&&a>=0){ if(xx-a>best[1]-best[0]) best=[a,xx]; a=-1; } }
     if(best[1]-best[0]<w*0.5) return null; const k=img.naturalWidth/w; return [best[0]*k,y0*k,best[1]*k,(y1+1)*k]; }catch(e){ return null; } }
-function boxes(img,p,L,idx,fr0){ if(!L) return null; const W0=img.naturalWidth, H0=img.naturalHeight; const f=fr0||frame(img)||[W0*0.09,H0*0.155,W0*0.91,H0*0.875];   // the usual frame of these pages, when the picture cannot be read const [x0,y0,x1,y1]=f, lh=(y1-y0)/15, out=[];
+function boxes(img,p,L,idx,fr0){ if(!L) return null; const W0=img.naturalWidth, H0=img.naturalHeight; const f=fr0||frame(img)||[W0*0.09,H0*0.155,W0*0.91,H0*0.875];   /* the usual frame of these pages, when the picture cannot be read */ const [x0,y0,x1,y1]=f, lh=(y1-y0)/15, out=[];
   L.forEach((ln,i)=>{ const top=y0+i*lh, bot=top+lh; if(typeof ln[0]==='string'){ out.push([top,bot]); return; }
     const items=[]; ln.forEach((sg,j)=>{ const [su,an,fr,to]=sg, a=idx[su+':'+an]; if(!a) return; const ws=a.u.split(' '); for(let q=fr;q<to;q++) items.push(Math.max(2,ws[q].replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').length)); if(to===ws.length) items.push(2.2); });
     const tot=items.reduce((s,v)=>s+v,0)||1, bx=[]; let r=x1; for(const v of items){ const wd=(x1-x0)*v/tot; bx.push(r-wd,r); r-=wd; } out.push([top,bot,bx]); });
