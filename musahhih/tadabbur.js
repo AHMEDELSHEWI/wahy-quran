@@ -142,9 +142,13 @@ window.Tadabbur = (() => {
   function card(x, k) { if (x.c === WC) return wcard(x, k); const t = esc(x.t);
     return '<div class="card" data-id="' + x.id + '" data-k="' + k + '"><div class="tx">' + t + '</div>' + media(x) + '<div class="by">' + esc(byLine(x)) + '</div>'
       + '<div class="acts"><button type="button" data-t="fav"' + (isFav(x.id) ? ' class="on">★ محفوظة' : '>☆ احفظها') + '</button><button type="button" data-t="copy">نسخ</button><button type="button" data-t="img">مشاركة صورة</button>'
+      + (tbook(x) ? '<button type="button" data-t="tpg" data-b="' + tbook(x) + '">تفسيره للآية مصوّرًا</button>' : '')
       + '<a target="_blank" rel="noopener" href="https://quranpedia.net/note/' + x.id + '">صفحتها في المصدر</a></div></div>'; }
   // الكتب المطبوعة التي تؤخذ منها وقفات: تُعرض صفحة الكتاب نفسها عند الآية بحواشيها، والنص المكتوب تحتها لمن أراد نسخه أو حفظه
   const NB = [['fath', /فتح الرحمن/], ['kashf', /كشف المعاني/], ['asrar', /[أا]سرار التكرار/]];
+  // ما نُقل من تفسير مصوّر في البرنامج: زرّ يفتح صورة صفحته المطبوعة عند الآية نفسها، والوقفة المكتوبة تبقى فوقها
+  const TB = [['ar-tafsir-as-saadi', /السعدي/], ['adwa-al-bayan', /أضواء البيان|الشنقيطي/], ['tafsir-ibn-uthaymeen', /ابن عثيمين/], ['ar-tafsir-ibn-kathir', /ابن كثير/], ['ar-tafseer-al-qurtubi', /القرطبي/], ['ar-tafsir-al-tabari', /الطبري/], ['ar-tafsir-al-baghawi', /البغوي/], ['tafsir-ibn-al-jawzi', /ابن الجوزي/], ['tafsir-ibn-al-qayyim', /ابن القيم/]];
+  const tbook = x => { if (!window.TafScan) return ''; const w = (x.au || '') + ' ' + (x.bk || ''), b = TB.find(n => n[1].test(w)); return b && TafScan.has(b[0]) ? b[0] : ''; };
   const book = x => { if (!window.TafScan || x.c === WC) return ''; const w = (x.au || '') + ' ' + (x.bk || ''), b = NB.find(n => n[1].test(w)); return b && TafScan.has('nt-' + b[0]) ? b[0] : ''; };
   function cardsOf(L, k) { const done = new Set(); return L.map(x => { const b = book(x); if (!b) return card(x, k); if (done.has(b)) return ''; done.add(b);
     return '<div class="card pgc" data-nt="' + b + '" data-pk="' + k + '"><div class="pgs"></div></div><div class="pgt" hidden>' + L.filter(y => book(y) === b).map(y => card(y, k)).join('') + '</div>'; }).join(''); }
@@ -228,6 +232,9 @@ window.Tadabbur = (() => {
     if (t === 'more') { CUR.shown += 30; render(); return; }
     if (t === 'prev' || t === 'next') { step(t === 'next' ? 1 : -1); return; }
     if (t === 'wij') { openWijdan(); return; }
+    if (t === 'tpg') { const c = b.closest('.card'), o = c.querySelector('.tpgb'); if (o) { o.remove(); b.textContent = 'تفسيره للآية مصوّرًا'; return; }
+      const d = document.createElement('div'), [s, y] = c.dataset.k.split(':').map(Number); d.className = 'tpgb'; c.appendChild(d); b.textContent = 'أخفِ الصورة';
+      TafScan.fill(d, b.dataset.b, s, y).then(r => { if (!r && d.isConnected && !d.textContent.trim()) d.innerHTML = '<div class="small">لا موضع مستقلًّا لهذه الآية في صفحات الكتاب.</div>'; }); return; }
     if (t === 'typed') { const y = b.closest('.pgc').nextElementSibling; y.hidden = !y.hidden; b.textContent = y.hidden ? 'النص المكتوب' : 'أخفِ النص المكتوب'; return; }
     if (t === 'find') { const q = document.getElementById('tdbQ'); find(q ? q.value : ''); return; }
     if (t === 'mine') { const v = (document.getElementById('tdbMine') || {}).value || ''; try { if (window.Adawat && Adawat.setNote) Adawat.setNote(CUR.a, v); else { const M = LS.get('mus.marks', {}), k = CUR.a.s + ':' + CUR.a.a; M[k] = Object.assign(M[k] || { t: Date.now() }, { note: v.trim(), t: Date.now() }); LS.set('mus.marks', M); } } catch (er) {} const ok = document.getElementById('tdbMineOk'); if (ok) ok.textContent = v.trim() ? 'حُفظ.' : 'حُذف.'; return; }

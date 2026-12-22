@@ -83,7 +83,7 @@
   GH(327,{item:'TMI0120',br:['ia800107','ia600107'],dir:'/16/items/TMI0120',st:'TMI0120',n:506,o:-1,last:505,cw:1010,para:40,rot:{310:1},name:'التبيان في تفسير غريب القرآن',ed:'ابن الهائم، تحقيق ضاحي عبد الباقي محمد، دار الغرب الإسلامي، الطبعة الأولى ٢٠٠٣م'});
   // which commentary each poem has, and its index
   // the printed books behind some of the notes of «وقفات وتدبر» (tadabbur.js): data/nt-<book>.json holds each ayah's own items, cut beforehand with the page's footnotes
-  const NT=(b,o)=>{ SCANS['nt-'+b]=Object.assign({solo:1,vols:[[o.n,o.off]],vstem:()=>o.st,ik:'data/nt-'+b+'.json?v=7',al:1,sparse:1,pick:1,cut:1,onecol:1,notes:1,last:o.n-1-o.off,gh:1,tb:1},o); };
+  const NT=(b,o)=>{ SCANS['nt-'+b]=Object.assign({solo:1,vols:[[o.n,o.off]],vstem:()=>o.st,ik:'data/nt-'+b+'.json?v=8',al:1,sparse:1,pick:1,cut:1,onecol:1,notes:1,last:o.n-1-o.off,gh:1,tb:1},o); };
   NT('fath',{item:'1167Pdf',br:['ia600908','ia800908'],dir:'/24/items/1167Pdf',st:'1167  كتاب اقرا اونلاين    pdf  فتح الرحمن بكشف ما يلتبس في القرآن',n:646,off:8,name:'فتح الرحمن بكشف ما يلتبس في القرآن',ed:'زكريا الأنصاري، تحقيق محمد علي الصابوني، دار القرآن الكريم، ١٤٠٣هـ'});
   NT('kashf',{item:'20200903_20200903_1310',br:['ia903206','ia803206'],dir:'/15/items/20200903_20200903_1310',st:'كشف المعاني ابن جماعة',n:416,off:-1,last:383,name:'كشف المعاني في المتشابه من المثاني',ed:'بدر الدين ابن جماعة، تحقيق عبد الجواد خلف، جامعة الدراسات الإسلامية بكراتشي، ١٤١٠هـ'});
   NT('asrar',{item:'20240529_20240529_1045',br:['ia903200','ia803200'],dir:'/26/items/20240529_20240529_1045',st:'أسرار التكرار فى القرآن محمود بن حمزه الكرمانى',n:276,off:-1,last:258,name:'أسرار التكرار في القرآن',ed:'محمود بن حمزة الكرماني، تحقيق عبد القادر أحمد عطا، دار الفضيلة'});
