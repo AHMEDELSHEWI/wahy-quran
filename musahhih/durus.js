@@ -58,17 +58,13 @@ window.Durus=(()=>{
     return h+'<div id="durw"></div></div>'; }
   // نافذة «دروس الصفحة»
   function pageHTML(page,list){ let h='';
-    const sw=swPage(page);
-    h+='<div class="err ada" style="border-color:#2e7d32"><div><span class="t">'+(window.ICO?ICO.book:'')+' درس الشيخ د. أيمن سويد لهذه الصفحة</span><span class="tag">برنامج تصحيح التلاوة</span></div>';
-    h+=sw.length?'<div class="adal">'+sw.map(e=>swBtn(e,'durp')).join('')+'</div>':'<div class="small">لا توجد حلقة لهذه الصفحة في القائمة (الصفحات ٤٦٤–٤٧٦ و٥٠٩ غير موجودة فيها).</div>';
-    h+='<div id="durp"></div></div>';
-    const sb=sbAyat(list);
-    h+='<div class="err ada" style="border-color:#1565c0"><div><span class="t">'+(window.ICO?ICO.radio:'')+' الشيخ صابر عبد الحكم يصحّح للمتصلين</span><span class="tag">من سورة الحج والمفصّل</span></div>';
-    h+=sb.length?'<div class="adal">'+sb.map(e=>sbBtn(e,'durs')).join('')+'</div>':'<div class="small">حلقات الشيخ صابر المنشورة: من سورة محمد إلى آخر المصحف، والحج والفاتحة. ولا حلقة لهذه الصفحة بعد.</div>';
-    h+='<div id="durs"></div></div>';
-    const PT=pageTalks(list); if(PT.length){ h+='<div class="err ada" style="border-color:#b26a00"><div><span class="t">'+(window.ICO?ICO.review:'')+' تصحيحات الشيوخ في هذه الصفحة ('+AR(PT.length)+')</span></div>'
-      +talkHTML(PT.map(x=>x[1]),'','durk').replace(/<b>«/g,'<b>«')+'</div>'; }
-    const it=swIntro(); if(it.length) h+='<details style="margin-top:8px"><summary>مقدمات دورة الشيخ أيمن سويد</summary><div class="adal">'+it.map((e,i)=>'<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="duri">▶ '+['مقدمة الدورة','كيف وصلنا القرآن','فوائد ونصائح'][i]+'</button>').join('')+'</div><div id="duri"></div></details>';
+    // three parts, one line each, the first that has something open (all of them open together ran past the screen)
+    const sw=swPage(page), sb=sbAyat(list), PT=pageTalks(list), first=sw.length?0:sb.length?1:2;
+    const part=(i,ic,t,in_)=>'<details class="durS" name="durS"'+(i===first?' open':'')+'><summary>'+(window.ICO?ICO[ic]:'')+' '+t+'</summary>'+in_+'</details>';
+    h+=part(0,'book','درس د. أيمن سويد لهذه الصفحة',(sw.length?'<div class="adal">'+sw.map(e=>swBtn(e,'durp')).join('')+'</div>':'<div class="small">لا توجد حلقة لهذه الصفحة في القائمة (الصفحات ٤٦٤–٤٧٦ و٥٠٩ غير موجودة فيها).</div>')+'<div id="durp"></div>');
+    h+=part(1,'radio','الشيخ صابر عبد الحكم يصحّح للمتصلين'+(sb.length?' ('+AR(sb.length)+')':''),(sb.length?'<div class="adal">'+sb.map(e=>sbBtn(e,'durs')).join('')+'</div>':'<div class="small">حلقات الشيخ صابر المنشورة: من سورة محمد إلى آخر المصحف، والحج والفاتحة. ولا حلقة لهذه الصفحة بعد.</div>')+'<div id="durs"></div>');
+    if(PT.length) h+=part(2,'review','تصحيحات الشيوخ في هذه الصفحة ('+AR(PT.length)+')',talkHTML(PT.map(x=>x[1]),'','durk'));
+    const it=swIntro(); if(it.length) h+='<details class="durS" name="durS"><summary>'+(window.ICO?ICO.book:'')+' مقدمات دورة الشيخ أيمن سويد</summary><div class="adal">'+it.map((e,i)=>'<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="duri">▶ '+['مقدمة الدورة','كيف وصلنا القرآن','فوائد ونصائح'][i]+'</button>').join('')+'</div><div id="duri"></div></details>';
     return h; }
   // مقطع قصير من جلسة تصحيح حقيقية: خطأ المتصل ثم تصحيح الشيخ فقط (بداية ونهاية من نص الحلقة)
   // نوع خطأ البرنامج → أنواع التصحيح المكتوبة

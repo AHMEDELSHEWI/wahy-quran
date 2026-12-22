@@ -348,6 +348,14 @@ body.ui2 #idx .ixd{margin:2px 0}body.ui2 #idx .ixd>summary{padding:1px 10px}body
 #hmBody .hmHadith{padding:6px 10px;margin:4px 0 6px;font-size:18px;line-height:1.6}#hmBody .hmHadith small{font-size:12px}#hmBody .hmSug{grid-template-columns:1fr 1fr;gap:6px}#hmBody .hmSug button{min-height:46px;padding:5px 8px;font-size:14.5px;line-height:1.35}#hmBody .hmNt{gap:4px}#hmBody .hmNt .hmRow{margin:2px 0}
 #hmBody .hmBadges{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#hmBody .hmBadges>div{padding:8px 3px;min-width:0}#hmBody .hmBadges i{font-size:20px;line-height:1.2}#hmBody .hmBadges b{font-size:13.5px;line-height:1.35}#hmBody .hmBadges small{font-size:11px;line-height:1.35}
 @media(max-width:760px){#hmD .top{padding:8px 12px 6px}#hmD .tabs{margin-top:4px}#hmD .tabs button{min-height:36px;padding:4px 13px}#hmD #hmClose{min-height:34px;padding:3px 14px}}
+.wd .wn .wq{line-height:2.15}
+body.ui2 #ayabox>[data-mut]{display:none}/* it lay under the page slider; the same look-alikes open from the word or the ayah itself */
+body.ui2 #qirD .top{padding:8px 14px 0!important}.qirL{max-height:calc(100dvh - 66px - env(safe-area-inset-top));padding:4px 12px 10px}.qirL h3{font-size:15.5px;margin:6px 0 3px}.qirL .qgr{gap:5px}.qirL .qgr>.qd>summary{min-height:38px;padding:5px 10px;font-size:14px;line-height:1.35}.qirL .qn{font-size:13.5px;padding:0 12px 3px}.qirL>.qi{padding:7px 12px;font-size:15px}
+.qgi{padding-bottom:6px}.qgi.two{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 6px 6px}.qirL .qgr>.qd .qgi.two .qi{margin:0;width:auto;min-width:0;padding:4px 8px;font-size:13.5px;line-height:1.4;min-height:36px;border-radius:9px}
+#dwD .dwg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}#dwD .dwg button{font:inherit;font-size:14px;padding:2px 3px;min-height:33px;border:1px solid #cfe3d6;border-radius:9px;background:#f4faf6;color:#1f5f35;white-space:nowrap}#dwD .dwg small{color:#5a7363;font-size:11.5px}
+.durS{border:1px solid #cfe3d6;border-radius:12px;margin:6px 0;background:#f8fcf9}.durS>summary{padding:9px 12px;font-weight:700;color:#1f5f35;font-size:16px;cursor:pointer}.durS[open]{background:#fff;padding-bottom:8px}.durS>:not(summary){margin-inline:10px}.durS .err{margin-top:0;margin-bottom:0}
+@media(max-width:760px){.fw .lst{gap:6px}.fw .lst>button{padding:8px 12px;font-size:16px}.fw .lst>button small{margin-top:0;font-size:13.5px;line-height:1.5}.fw .card{padding:9px 12px;margin:7px 0}.fw .card h4{margin:0 0 3px}}
+#hmBody .hmTdGo .hmSil{font-size:13px;line-height:1.4}#hmBody .hmTdGo{padding-top:6px}
 </style>
 </head>
 <body>
@@ -438,10 +446,10 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="riwaya.js?v=20"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=29"></script><script src="hidemap.js?v=30"></script><script src="riwpage.js?v=16"></script>
 <script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
-<script src="mutashabih.js?v=3"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=8"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=4"></script><script src="gharib-fix.js?v=9"></script><script src="gharib.js?v=5"></script>
+<script src="mutashabih.js?v=3"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=8"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=5"></script><script src="gharib-fix.js?v=9"></script><script src="gharib.js?v=5"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=63"></script>
 <script src="tafscan.js?v=34"></script><script src="tafsir.js?v=7"></script>
-<script src="ada.js?v=5"></script><script src="durus.js?v=18"></script><script src="himma.js?v=19"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=8"></script><script src="jam.js?v=36"></script><script src="waqf.js?v=5"></script>
+<script src="ada.js?v=5"></script><script src="durus.js?v=19"></script><script src="himma.js?v=20"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=8"></script><script src="jam.js?v=36"></script><script src="waqf.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -2596,7 +2604,7 @@ function qirList(){ const L=$('qirL'); if(!L) return; let h='', loose=null; L.cl
     const top=[];
     for(const g of sl.children){ if(g.tagName!=='OPTGROUP'){ if(g.value) loose=[id,g]; continue; } const it=[...g.children].filter(o=>o.value); if(!it.length) continue;
       const [a,b]=g.label.split(' › '); if(!b){ top.push({lb:a,it,n:it.length}); continue; } let t=top.find(x=>x.sub&&x.lb===a); if(!t) top.push(t={lb:a,sub:[],n:0}); t.sub.push({lb:b,it,n:it.length}); t.n+=it.length; }   /* «A › B»: the groups of one author sit inside one line */
-    const row=t=>{ const m=/^(.*?)\s*\((.{12,})\)$/.exec(t.lb), lb=m?m[1]:t.lb; return '<details class="qd"><summary><span>'+esc(lb)+' <small>('+AR(t.n)+')</small></span></summary>'+(m?'<div class="small qn">'+esc(m[2])+'.</div>':'')+(t.sub?'<div class="qgr">'+t.sub.map(row).join('')+'</div>':t.it.map(o=>'<button class="qi" data-s="'+id+'" data-v="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join(''))+'</details>'; };
+    const row=t=>{ const m=/^(.*?)\s*\((.{12,})\)$/.exec(t.lb), lb=m?m[1]:t.lb; return '<details class="qd"><summary><span>'+esc(lb)+' <small>('+AR(t.n)+')</small></span></summary>'+(m?'<div class="small qn">'+esc(m[2])+'.</div>':'')+(t.sub?'<div class="qgr">'+t.sub.map(row).join('')+'</div>':'<div class="qgi'+(t.it.length>7?' two':'')+'">'+t.it.map(o=>'<button class="qi" data-s="'+id+'" data-v="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join('')+'</div>')+'</details>'; };
     h+='<section class="qsec"><h3>'+ttl+'</h3><div class="qgr">'+top.map(row).join('')+'</div></section>'; }
   if(loose) h+='<button class="qi qmg" data-s="'+loose[0]+'" data-v="'+esc(loose[1].value)+'">'+esc(loose[1].textContent)+'</button>';
   if(window.Waqf) h+='<button class="qi" id="qirWq" style="margin-top:8px;font-weight:700;color:#1f5f35">المكتبة الوقفية: كتب التفسير والقراءات وعلوم القرآن</button>';

@@ -43,7 +43,11 @@
     load().then(() => {
       if (sel.options.length < 2) { const seen = [...new Set(J.t.flatMap(t => t.p.map(p => p[0])))].sort((x, y) => x - y);
         sel.innerHTML = '<option value="0">كل السور</option>' + seen.map(s => '<option value="' + s + '">' + esc(name(s)) + '</option>').join(''); }
-      const draw = () => { body.innerHTML = tableHTML(+sel.value, q.value); };
+      // «كل السور» shows the surahs themselves with how many places each has, all on one screen (the whole table in one run was 200 screens long); a word searched for looks in all of them
+      const grid = () => { const n = new Map(); for (const t of J.t) for (const s of new Set(t.p.map(p => p[0]))) n.set(s, (n.get(s) || 0) + 1);
+        return '<div class="small">' + AR(J.t.length) + ' موضعًا في ' + AR(n.size) + ' سورة. اختر السورة، أو ابحث بكلمة في الجميع.</div><div class="dwg">' + [...n].sort((x, y) => x[0] - y[0]).map(([s, c]) => '<button data-dws="' + s + '">' + esc(name(s).replace(/^سورة /, '')) + ' <small>' + AR(c) + '</small></button>').join('') + '</div>'; };
+      const draw = () => { body.innerHTML = +sel.value || q.value.trim() ? tableHTML(+sel.value, q.value) : grid(); d.scrollTop = 0; };
+      body.onclick = e => { const b = e.target.closest('[data-dws]'); if (b) { sel.value = b.dataset.dws; draw(); } };
       // opens on the surah of the page he is reading when the table has places in it; «كل السور» is one tap away
       if (!q.value) { const cur = String(opt.sura ? opt.sura() : 0); sel.value = [...sel.options].some(o => o.value === cur) ? cur : '0'; }
       sel.onchange = draw; q.oninput = draw; draw();

@@ -29,7 +29,7 @@ async function check(name,ms){ await wait(ms||700); const R=topD(), out=[], seen
     if(e.tagName==='BUTTON'&&r.top>=0&&r.bottom<=H&&r.left>=0&&r.right<=W){ const h=d.elementFromPoint(r.left+r.width/2,r.top+r.height/2); if(h&&!e.contains(h)&&!h.contains(e)) add('COVERED '+nm(e)+' by '+nm(h)); if(!nm(e).replace(/[#.]\S+ /g,'').trim()&&!e.title) add('NONAME '+e.outerHTML.slice(0,80)); if(r.height<26||r.width<24) add('SMALL '+nm(e)+' '+Math.round(r.width)+'x'+Math.round(r.height)); }
     if(e.tagName==='IMG'&&e.complete&&!e.naturalWidth&&e.getAttribute('src')) add('BADIMG '+(e.src||'').slice(0,90)); }
   log((out.length?'✗ ':'✓ ')+name+(R!==d.body?' ['+(R.id||'dialog')+' '+R.scrollHeight+'/'+R.clientHeight+']':'')); out.forEach(t=>log('    '+t)); return R; }
-const closeAll=()=>{ d.querySelectorAll('dialog[open]').forEach(x=>{ try{ x.close(); }catch(e){} }); d.querySelectorAll('.gbub').forEach(x=>x.hidden=true); };
+const closeAll=()=>{ { const e=[...d.querySelectorAll('button')].find(b=>b.textContent.trim()==='إنهاء'&&vis(b)&&!b.closest('dialog')); if(e) e.click(); } d.querySelectorAll('dialog[open]').forEach(x=>{ try{ x.close(); }catch(e){} }); d.querySelectorAll('.gbub').forEach(x=>x.hidden=true); };
 // a real touch comes first, so a sheet opens from where its button is
 const tap=e=>{ e.dispatchEvent(new w.PointerEvent('pointerdown',{bubbles:true,clientX:5,clientY:5})); e.dispatchEvent(new w.PointerEvent('pointerup',{bubbles:true})); e.click(); };
 const btn=(re,root)=>[...(root||d).querySelectorAll('button,summary,[role=tab],h2')].find(b=>re.test(((b.getAttribute('aria-label')||'')+' '+b.textContent).trim())&&vis(b));

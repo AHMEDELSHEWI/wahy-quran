@@ -156,11 +156,13 @@ const Himma=(()=>{
   const wName=g=>g.ser?serName(g):g.name;
   function doneLine(T){ return 'أنجزتَ '+ARn(T.pct)+'٪ من وِرد اليوم ('+ARn(T.done)+' من '+pgOf(T.t)+')'+(T.acc>=0?'، وصحة التلاوة '+ARn(T.acc)+'٪ ('+errN(T.err)+')':''); }
   function leftLine(g,T){ return T.done>=T.t?'أتممتَ وِرد اليوم بحمد الله.':'بقي من وِردك اليوم '+pgN(T.t-T.done)+': '+fromTo(T.nx,T.hi)+(qShort(g)?' '+qShort(g):'')+'.'; }
+  // under the heading «وِرد اليوم» the card says only how much is left and where; the riwaya once, not again when the name holds it
+  function leftShort(g,T){ const q=qShort(g), n=wName(g); return T.done>=T.t?'أتممتَه بحمد الله.':'بقي '+pgN(T.t-T.done)+': '+fromTo(T.nx,T.hi)+(q&&!n.includes(q.replace(/^برواية /,''))?'، '+q:'')+'.'; }
   function todayLine(g){ const T=todayOf(g); if(!T) return '';
     return '<span class="hmTd"><i class="hmTdB"><i style="width:'+T.pct+'%"></i></i>اليوم '+ARn(T.pct)+'٪'+(T.acc>=0?'، الصحة '+ARn(T.acc)+'٪':'')+'</span>'; }
   function todayCard(){ const L=G.filter(g=>dueToday(g)).map(g=>[g,todayOf(g)]).filter(x=>x[1]); if(!L.length) return ''; let h='<h3>وِرد اليوم</h3>';
-    L.forEach(([g,T])=>{ h+='<div class="hmGoal"><button class="hmGo hmTdGo" data-hmtd="'+g.id+'" title="'+E(doneLine(T))+'"><b><span>'+E(wName(g))+'</span><em>'+ARn(T.pct)+'٪'+(T.acc>=0?'، الصحة '+ARn(T.acc)+'٪':'')+'</em></b><span class="hmQ">'+E(leftLine(g,T))+'</span><span class="hmBar"><i style="width:'+T.pct+'%"></i></span>'
-      +(T.sil?'<span class="small hmSil">قراءة دون تسميع: '+pgN(T.sil)+'، ولا تُحسب من الوِرد حتى تُسمِّعها.</span>':'')+'</button>'
+    L.forEach(([g,T])=>{ h+='<div class="hmGoal"><button class="hmGo hmTdGo" data-hmtd="'+g.id+'" title="'+E(doneLine(T))+'"><b><span>'+E(wName(g))+'</span><em>'+ARn(T.pct)+'٪'+(T.acc>=0?'، الصحة '+ARn(T.acc)+'٪':'')+'</em></b><span class="hmQ">'+E(leftShort(g,T))+'</span><span class="hmBar"><i style="width:'+T.pct+'%"></i></span>'
+      +(T.sil?'<span class="small hmSil">قرأتَ دون تسميع '+pgOf(T.sil)+'، ولا تُحسب حتى تُسمَّع.</span>':'')+'</button>'
       +(T.err?'<button class="hmErr" data-hmerr="1">اعرض الأخطاء</button>':'')+'</div>'; });
     return h+'<p class="small">تُحسب الصفحة من الوِرد حين تُسمِّعها كلها والبرنامج يستمع، وبالرواية التي اخترتها له.</p>'; }
 
