@@ -237,7 +237,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       R.forEach((r,k)=>{ if(r.status!=='fulfilled') return; const LL=lines(S,r.value,lv[k],V); PG[lv[k]]=LL; for(const l of LL) L.push(l); }); return lv.length; };
     await more(4); if(!L.length) return null;
     const txt=V.txt||{}; let t=o.f; while(txt[t+1]!=null&&txt[t+1]===txt[o.f]) t++;
-    const a=start(S,L,V,o.AY,Object.assign({},o,{t}),off,o.thr||0.5,0); if(a.i<0) return {miss:true,sc:a.sc};
+    // (an index that holds the height of the passage's first line, or S.oh: a surah that opens at the head of its page: the cut starts there)
+    const py=o.y!=null?L.findIndex(l=>l.leaf===o.pg+off&&l.y0>=o.y-45):-1, a=py>=0?{i:py,sc:1,how:'hq',k:0}:start(S,L,V,o.AY,Object.assign({},o,{t}),off,o.thr||0.5,0); if(a.i<0) return {miss:true,sc:a.sc};
     const ng=txt[t+1]!=null?t+1:null; let ne=ng; if(ng) while(txt[ne+1]!=null&&txt[ne+1]===txt[ng]) ne++;
     const TN=ng?tri(anchor(o.AY,o.s,ng,ne)):null;
     // (al-Tabari often splits one passage's ayat under several headings of his own: a heading that holds this passage's ayat
@@ -253,7 +254,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     let end=-1;
     for(let round=0;round<8&&end<0;round++){ let first=-1;
       for(let i=a.i+1;i<L.length;i++){ const l=L[i];
-        if(l.w[0]==='تفسير'&&l.w[1]==='سوره'){ end=i; break; }
+        if(o.nx&&o.nx.y!=null&&(l.leaf>o.nx.pg+off||l.leaf===o.nx.pg+off&&l.y0>=o.nx.y-45)){ end=i; break; }
+        if(l.w[0]==='تفسير'&&l.w[1]==='سوره'&&!(S.oh&&py>=0&&l.leaf===o.pg+off)){ end=i; break; }
         if(isH(l)&&first<0&&l.leaf>=minLeaf) first=i;
         if(!TN){ if(isH(l)){ end=i; break; } continue; }
         // (the heading is the best such line among the next few: a line just above it may also hold some of its words)
@@ -267,6 +269,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(q&&q.leaf===l.leaf&&q.c===l.c){ q.y0=Math.min(q.y0,l.y0); q.x0=Math.min(q.x0,l.x0); q.x1=Math.max(q.x1,l.x1); q.y1=Math.max(q.y1,l.y1); }
       else{ if(q) q.y1=Math.max(q.y1,q.bot); P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); } }
     if(!P.length) return {miss:true,sc:a.sc};
+    if(S.oh&&py>=0&&o.f===1&&o.y<=300) P[0].y0=Math.min(P[0].y0,o.y);
     // (the OCR may read the passage's last line into the box of the next heading: a cut takes the page down to that heading's
     // top, and when that box is printed large, the whole box, so no line of the passage is ever dropped)
     { const q=P[P.length-1], e=L[end]; if(e&&e.leaf===q.leaf&&e.c===q.c) q.y1=Math.max(q.y1,e.tall?e.y1:e.y0-20); }
@@ -332,13 +335,14 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(end<0&&o.to){ end=L.length-1; incl=true; }   // (the volume's last passage: to the end of its text)
     if(end<0){ end=a.i; while(end+1<L.length&&L[end+1].leaf===L[a.i].leaf) end++; incl=true; }
     // a surah's heading ("تفسير سورة ...") belongs to the next surah, not to this passage
-    for(let i=a.i+1;i<=end;i++){ const w=L[i].w; if(w[0]==='تفسير'&&w[1]==='سوره'){ end=i; incl=false; break; } }
+    for(let i=a.i+1;i<=end;i++){ const w=L[i].w; if(w[0]==='تفسير'&&w[1]==='سوره'&&!(S.oh&&o.y!=null&&L[i].leaf===o.pg+off)){ end=i; incl=false; break; } }
     const P=[];
     for(let i=a.i;i<(incl?end+1:end);i++){ const l=L[i], q=P[P.length-1];
       if(q&&q.leaf===l.leaf&&q.c===l.c){ q.y0=Math.min(q.y0,l.y0); q.x0=Math.min(q.x0,l.x0); q.x1=Math.max(q.x1,l.x1); q.y1=Math.max(q.y1,l.y1); }
       else{ if(q&&!S.ctop){ q.y1=Math.max(q.y1,q.bot); } P.push({leaf:l.leaf,c:l.c,x0:l.x0,y0:q?Math.min(l.y0,l.top):l.y0,x1:l.x1,y1:l.y1,bot:l.bot}); } }
     if(!P.length) return {miss:true,sc:a.sc};
     if(up0&&P[0].leaf===up0.leaf){ P[0].y0=Math.min(P[0].y0,up0.y0); P[0].x0=Math.min(P[0].x0,up0.x0); P[0].x1=Math.max(P[0].x1,up0.x1); }
+    if(S.oh&&o.f===1&&o.y!=null&&o.y<=300&&P[0].leaf===o.pg+off) P[0].y0=Math.min(P[0].y0,o.y);   // (a surah that opens at the head of its page: with its heading)
     // (a short last line the OCR missed: the cut runs down to the top of the next line read on the page)
     { const q=P[P.length-1], e=L[incl?end+1:end]; if(e&&e.leaf===q.leaf&&e.c===q.c&&e.y0>q.y1) q.y1=Math.max(q.y1,e.y0-20); }
     // (S.py: heights taken from the page's own picture, not from its read text: the piece starts and ends just there, whatever was read of the lines beside)
