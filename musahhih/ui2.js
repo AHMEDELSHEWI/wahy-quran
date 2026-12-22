@@ -45,8 +45,8 @@
 // «المزيد» in groups (his rule Dec 18: no boring repetition): what you practise, what you hear, what you study, the program itself.
 // Buttons are moved, never removed; search is in the top bar now, so its second copy here is hidden. Run each time the sheet opens,
 // because some tools add their buttons later.
-const GROUPS=[['الحفظ والمراجعة',[/جمع القراءات/,/خطة الحفظ/,/اختبار الحفظ/,/أخطاء الصفحة/,/معاني الكلمات/,/متون التجويد/,/أرسل تسجيل/]],
-  ['الاستماع والدروس',[/الاستماع والتكرار/,/الإذاعات/,/دروس الصفحة/]],
+const GROUPS=[['الحفظ والمراجعة',[/خطة الحفظ/,/اختبار الحفظ/,/أخطاء الصفحة/,/معاني الكلمات/,/متون التجويد/,/أرسل تسجيل/]],
+  ['الاستماع والدروس والقراءات',[/الاستماع والتكرار/,/الإذاعات/,/دروس الصفحة/,/جمع القراءات/]],
   ['الفهم والتدبر',[/الموسوعة/,/وقفات وتدبر/,/جدول المتشابهات/,/المتشابهات/,/بالجذر/,/العلامات والملاحظات/]],
   ['البرنامج',[/تحميل كل الكتب/]]];
 function groupTools(){ const g=document.querySelector('#toolsD .tgrid'); if(!g) return;
