@@ -1,0 +1,16 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><title>row check</title><style>body{margin:8px;background:#fff;font:13px monospace}pre{white-space:pre-wrap;margin:0}</style></head><body><pre id="o"></pre>
+<script src="cutter.js?v=82"></script><script src="tafscan.js?v=80"></script>
+<script>
+// A test page, not part of the program: ?b=<book>&v=1-3 (or &s=1-114) checks the book's index against the archive's own read text: for every passage, do its ayah's first words stand on the page the index gives (or beside it)?
+// Only the doubtful ones are listed: surah:ayah, the leaf given, the score there, then the best leaf between the passages before and after it and its score. &t=0.4 the score that counts as found
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), log=x=>o.textContent+=x+'\n', SL=P.get('b'), TH=+(P.get('t')||0.4), C=Cutter._;
+(async()=>{ const D=await TafScan.data(), B=TafScan.BOOKS[SL], T={}; const DD=D&&D.ayat?D:null; for(const x of DD?DD.ayat:[]) T[x.k||(x.s+':'+x.a)]=x.u;
+  let I=await (await fetch(B.ik)).json(); if(!Array.isArray(I)) I=I.i||Object.values(I)[0]; const [v0,v1]=(P.get('v')||'1-99').split('-').map(Number), [s0,s1]=(P.get('s')||'1-114').split('-').map(Number), R=[];
+  I.forEach((S,i)=>(S||[]).forEach(r=>R.push([i+1,...r]))); const Q=[], F=[]; R.forEach((r,i)=>{ if(r[2]>=v0&&r[2]<=(v1||v0)&&r[0]>=s0&&r[0]<=(s1||s0)) Q.push(i); }); const all=Q.length; let done=0;
+  const words=(s,f)=>{ let w=[]; for(let a=f;a<f+3&&w.length<9;a++) w=w.concat(Cutter.norm(T[s+':'+a]||'').split(' ').filter(Boolean)); return w.slice(0,10); };
+  const sc=async(S,l,Q)=>{ let d; try{ d=await Cutter.raw(S,l); }catch(e){ return 0; } const L=C.lines({...S,tall:1},d,l,null,true).sort((a,b)=>a.y0-b.y0); let m=0; for(let i=0;i<L.length;i++){ const X=C.tri(L.slice(i,i+4).flatMap(x=>x.w)); let n=0; for(const x of Q) if(X.has(x)) n++; m=Math.max(m,n/Q.size); } return m; };
+  await Promise.all([...Array(16)].map(async()=>{ while(Q.length){ const i=Q.shift(), [s,f,v,pg]=R[i], S=TafScan.BOOKS[TafScan._.vol(SL,v)], q=C.tri(words(s,f)), l=pg+S.off; let near=0, w=0; if(q.size>5) for(const d of [0,1,-1]){ const x=await sc(S,l+d,q); if(x>near){ near=x; w=d; } if(near>=TH+0.15) break; } else near=1;
+      if(near<TH){ const p=R[i-1]&&R[i-1][2]===v?R[i-1][3]+S.off:Math.max(0,l-20), n=R[i+1]&&R[i+1][2]===v?R[i+1][3]+S.off:l+20; let bl=l,b=near; for(let k=Math.max(p,l-40);k<=Math.min(n+1,l+80);k++){ const x=await sc(S,k,q); if(x>b+0.03){ b=x; bl=k; } } F.push([s,f,v,l,near.toFixed(2),bl,b.toFixed(2),p,n]); }
+      if(++done%50===0) document.title=done+'/'+all+' f'+F.length; } }));
+  F.sort((a,b)=>a[0]-b[0]||a[1]-b[1]); log(SL+' rows '+all+' doubtful '+F.length); log(F.map(x=>x.join(' ')).join(' | ')); log('DONE'); })().catch(e=>log('ERR '+e.stack));
+</script></body></html>
