@@ -14,9 +14,40 @@ async function ocr(id,stem,leaf,say){ const m=await meta(id), key='https://tb.lo
   for(let k=0;k<4;k++){ const srv=S[k%S.length]; try{ const r=await fetch('https://'+srv+'/BookReader/BookReaderGetTextWrapper.php?path='+encodeURIComponent(m.dir+'/'+stem+'_djvu.xml').replace(/%2F/g,'/')+'&page='+leaf);
       const t=await r.text(); if(!r.ok){ say&&log(srv+' '+r.status); continue; } const d=JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); if(C) await C.put(key,new Response(JSON.stringify(d))); return d; }catch(e){ say&&log(srv+' '+e); } }
   return null; }
+// one page's ruled lines, read from its picture at a quarter size: long lines (the headings' frames), the short rule above the footnotes, the print's edges
+const Z=4, BR=m=>[...new Set([m.server,...(m.workable_servers||[]),m.d1,m.d2].filter(Boolean))];
+function brURL(srv,m,v,leaf,sc){ const st=STEM(v), f=st+'_jp2/'+st+'_'+String(leaf).padStart(4,'0')+'.jp2';
+  return 'https://'+srv+'/BookReader/BookReaderImages.php?zip='+encodeURIComponent(m.dir+'/'+st+'_jp2.zip').replace(/%2F/g,'/')+'&file='+encodeURIComponent(f).replace(/%2F/g,'/')+'&id='+ITEM+'&scale='+sc+'&rotate=0'; }
+async function pic(v,leaf,sc,k0){ const S=BR(M); for(let k=0;k<5;k++){ try{ const r=await fetch(brURL(S[(leaf+k+(k0||0))%S.length],M,v,leaf,sc)); if(!r.ok) throw r.status; return await createImageBitmap(await r.blob()); }catch(e){ if(k===4) throw e; await new Promise(r=>setTimeout(r,600*(k+1))); } } }
+async function lines(v,leaf){ const key='https://tb.local/fr2/'+v+'/'+leaf, C=await caches.open('tarifi-frames'); const h=await C.match(key); if(h) return h.json();
+  const b=await pic(v,leaf,Z), W=b.width,H=b.height, c=new OffscreenCanvas(W,H), x=c.getContext('2d'); x.drawImage(b,0,0); const d=x.getImageData(0,0,W,H).data;
+  const D=new Uint8Array(W*H); for(let i=0;i<W*H;i++) D[i]=(d[4*i]+d[4*i+1]+d[4*i+2])<480?1:0;
+  const long=[], short=[]; let x0=W,x1=0,y0=H,y1=0; const col=new Uint16Array(W);
+  for(let y=1;y<H-1;y++){ let run=0,best=0,be=0,gap=0,n=0; for(let i=0;i<W;i++){ const on=D[y*W+i]|D[(y-1)*W+i]|D[(y+1)*W+i]; if(D[y*W+i]){ n++; col[i]++; }
+      if(on){ run++; gap=0; if(run>best){ best=run; be=i; } } else if(run&&++gap<=2) run++; else { run=0; gap=0; } }
+    if(n>3){ if(y<y0) y0=y; y1=y; }
+    if(best>W*0.5) long.push([y,best,be-best+1]); else if(best>W*0.13) short.push([y,best,be-best+1,n]); }
+  for(let i=0;i<W;i++) if(col[i]>8){ if(i<x0) x0=i; x1=i; }
+  const g=A=>{ const R=[]; for(const l of A){ const p=R[R.length-1]; if(p&&l[0]-p[1]<=2){ p[1]=l[0]; if(l[1]>p[2]){ p[2]=l[1]; p[3]=l[2]; p[4]=l[3]; } } else R.push([l[0],l[0],l[1],l[2],l[3]]); } return R; };
+  const o={W,H,L:g(long).map(r=>r.slice(0,4)),S:g(short).filter(r=>r[1]-r[0]<=4&&r[4]<r[2]*1.15).map(r=>r.slice(0,4)),b:[x0,y0,x1,y1]};
+  await C.put(key,new Response(JSON.stringify(o))); return o; }
+// frames = two long lines with the frame's two upright sides between them
+const frames=o=>{ const R=[]; const L=o.L.filter(l=>l[0]>o.H*0.075); for(let i=0;i<L.length;i++){ const a=L[i], b=L[i+1]; if(b&&b[0]-a[1]>o.H*0.02&&Math.abs(a[2]-b[2])<o.W*0.06&&Math.abs(a[3]-b[3])<o.W*0.04){ R.push([a[0],b[1],Math.min(a[3],b[3]),a[2]]); i++; } else R.push([a[0],-1,a[3],a[2]]); } return R; };
+async function pool(A,n,f){ let i=0; await Promise.all(Array.from({length:n},async()=>{ while(i<A.length){ const a=A[i++]; await f(a); } })); }
 (async()=>{ try{ M=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json());
   const m=q.get('m')||'raw';
   if(m==='meta'){ for(const id of (q.get('ids')||ITEM).split(',')){ const x=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()); log(JSON.stringify(x.metadata)); log(x.server+' '+x.dir+' '+(x.workable_servers||[]).join(' ')); log(x.files.map(f=>f.name+'|'+f.format+'|'+f.size+'|'+(f.filecount||'')).join('\n')); } log('DONE'); return; }
   if(m==='raw'){ const id=q.get('id')||ITEM, st=q.get('st')||STEM(+q.get('v')||1); for(const l of q.get('l').split(',')){ const d=await ocr(id,st,+l,1); log('== leaf '+l); for(const p of d||[]) log(p.slice(1).map(b=>b.join(',')).join(' ; ')+' :: '+p[0]); } log('DONE'); return; }
+  if(m==='frames'){ const v=+q.get('v'), a=+(q.get('a')||0), b=+q.get('b'), A=[]; for(let l=a;l<b;l++) A.push(l); const R={}; let n=0,bad=[]; const t0=Date.now();
+    await pool(A,+(q.get('n')||10),async l=>{ try{ R[l]=await lines(v,l); }catch(e){ bad.push(l); } n++; if(n%10===0) document.title=n+'/'+A.length; J.textContent=n+'/'+A.length+' '+Math.round((Date.now()-t0)/1000)+'s'; });
+    let nf=0; const out=[]; for(const l of A){ if(!R[l]) continue; const f=frames(R[l]); if(f.length){ nf+=f.length; out.push(l+':'+f.map(r=>r[1]<0?r[0]+'!'+r[3]:r[0]+'-'+r[1]).join(',')); } }
+    log(out.join(' ')); log('N '+nf+' bad '+bad.join(',')); const md=k=>{ const x=A.map(l=>R[l]&&R[l].b[k]).filter(x=>x!=null).sort((p,q)=>p-q); return [x[Math.floor(x.length*.02)],x[x.length>>1],x[Math.floor(x.length*.98)]]; }; log('box '+[0,1,2,3].map(k=>md(k).join('/')).join(' ')+' '+(R[A[5]]||{}).W+'x'+(R[A[5]]||{}).H);
+    if(q.get('s')) log(A.map(l=>R[l]?l+':'+R[l].S.map(r=>r[0]+'.'+r[2]+'@'+r[3]).join(','):'').join(' ')); log('DONE'); return; }
+  // the frames' last lines side by side, to read each heading's [surah: ayah] by eye
+  if(m==='mont'){ const v=+q.get('v'), a=+(q.get('a')||0), b=+q.get('b'), F=[]; for(let l=a;l<b;l++){ const f=frames(await lines(v,l)); f.forEach((r,i)=>F.push([l,i,r])); }
+    const from=+(q.get('f')||0), cnt=+(q.get('c')||60), cw=+(q.get('cw')||470), T=F.slice(from,from+cnt); o.style.cssText='position:absolute;right:0;bottom:0;font-size:9px'; const G=document.createElement('div'); G.style.cssText='display:flex;flex-direction:column;flex-wrap:wrap;height:970px;align-content:flex-start;gap:2px 6px'; document.body.style.margin='2px'; J.replaceWith(G);
+    const CV=T.map(([l,i])=>{ const d=document.createElement('div'); d.style.cssText='display:flex;border-bottom:1px solid #bbb'; const c=document.createElement('canvas'); d.innerHTML='<b style="width:34px;font:11px sans-serif">'+l+(i?'.'+i:'')+'</b>'; d.append(c); G.append(d); return c; });
+    let n=0; await pool(T.map((t,i)=>[t,CV[i]]),8,async([[l,i,r],c])=>{ const im=await pic(v,l,2), k=2, lh=+(q.get('lh')||62)*k, yb=(r[1]<0?r[0]+60:r[1])*k, y=q.get('full')?r[0]*k:Math.max(r[0]*k,yb-lh), hh=yb-y, x=(r[2]-4)*k, w=(r[3]+8)*k; c.width=cw; c.height=Math.round(hh*cw/w); const g=c.getContext('2d'); g.imageSmoothingQuality='high'; g.drawImage(im,x,y,w,hh,0,0,cw,c.height); n++; });
+    document.title='DONE'; log('DONE '+n+'/'+F.length); return; }
  }catch(e){ log('ERR '+e.stack); } })();
 </script>
