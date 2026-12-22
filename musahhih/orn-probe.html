@@ -8,7 +8,7 @@ function rows(im){ const W=im.naturalWidth, H=im.naturalHeight, c=document.creat
 function find(im){ const {W,H,R}=rows(im), k=1<<RED; let i=-1; R.forEach((r,j)=>{ if(r.y<H*.13&&r.m>W*.5) i=j; }); i=i<0?R.findIndex(r=>r.y>H*.1):i+1; const out=[]; let first=1;
   for(;i<R.length;i++){ const r=R[i], w=(r.b-r.a)/W, m=(r.a+r.b)/2/W, h=(r.e-r.y)/H; if(r.y>H*.95) break;
     if(first){ out.push('f'+r.y*k); first=0; }
-    const mid=Math.abs(m-.5)<.07; if(mid&&w>.05&&w<.2&&h<.02&&h>.002){ const q=R.slice(i+1).find(z=>z.b-z.a>W*.2||z.b>W*.75); if(q) out.push('o'+q.y*k); else out.push('e'); }
+    const mid=Math.abs(m-.5)<.07; if(mid&&w>.05&&w<.2&&h<.02&&h>.002){ const q=R.slice(i+1).find(z=>z.b-z.a>W*.2||z.b>W*.75); if(q&&!(q.m>(q.b-q.a)*.8&&q.e-q.y<H*.006)) out.push('o'+q.y*k); else out.push('e'); }
     else if(mid&&w>.12&&w<.36&&h>.025&&h<.09){ const q=R.slice(i+1).find(z=>z.b-z.a>W*.2||z.b>W*.75); if(q) out.push('b'+q.y*k); } }
   return out.join(''); }
 // &tab=1: a table book in colours: the rows are counted by the dark numbers of the right column (y of each, and how many digits), and h marks a surah's frame. &p=0-416 the pages, no index
