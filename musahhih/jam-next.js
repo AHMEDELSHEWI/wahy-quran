@@ -535,8 +535,8 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=(n,a)=>n===1?a[0]:n===2?a[1]:AR(n)+' '+(n%100>=3&&n%100<=10?a[2]:n%100>=11?a[3]:a[4]);
 const BAND=['بند واحد','بندان','بنود','بندًا','بند'], WAJH=['وجه واحد','وجهان','أوجه','وجهًا','وجه'];
-const FILE='data/jam-next.json?t=1797966569';
-const FILEK='data/jamk-next.json?t=1797966569', DD={}, LD={}, MT={};
+const FILE='data/jam-next.json?t=1797966747';
+const FILEK='data/jamk-next.json?t=1797966747', DD={}, LD={}, MT={};
 const load=f=>DD[f]?Promise.resolve(DD[f]):LD[f]||(LD[f]=fetch(f).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>DD[f]=j).catch(e=>{ LD[f]=null; throw e; }));
 async function matn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=2'); if(!r.ok) throw new Error('http '+r.status); const j=await r.json(), L=[null]; j.chapters.forEach(c=>c.b.forEach(b=>L.push(b))); return MT[k]=L; }
 const S={s:1,a1:1,w1:0,a2:1,w2:null,m:0,f:0,pn:'',ev:false,st:0}; let R=null, pend=false, pick='', grp=-1;
@@ -570,7 +570,7 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 #jamD .ps span.p1{background:#fff2c2;color:var(--ink)}
 :is(#jamD,#jamB,#jamZ) .ok{margin:10px 2px 2px;font-size:15px;color:var(--soft)}
 :is(#jamD,#jamB,#jamZ) .ok b{color:var(--green)}
-:is(#jamD,#jamB,#jamZ) .it{padding:7px 0 5px;border-top:1px solid #eef2ef;color:#111}
+:is(#jamD,#jamB,#jamZ) .it{padding:5px 0 4px;border-top:1px solid #eef2ef;color:#111}
 :is(#jamD,#jamB,#jamZ) .jl{font-size:18px;font-weight:700;line-height:1.95}
 :is(#jamD,#jamB,#jamZ) .jl button,:is(#jamD,#jamB,#jamZ) .dt button{display:inline;min-height:0;font:inherit;border:0;border-radius:8px;background:none;padding:0;margin:0;color:inherit;text-align:start;white-space:nowrap}
 :is(#jamD,#jamB,#jamZ) .jl .wk{float:left;color:#7a8a80;width:30px;height:30px;padding:4px;margin-top:2px}
@@ -579,25 +579,28 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 :is(#jamD,#jamB,#jamZ) .jl .h{cursor:pointer;border-radius:8px;color:#14532d}
 :is(#jamD,#jamB,#jamZ) i.c{font-style:normal;color:#1d4ed8;white-space:nowrap}
 :is(#jamD,#jamB,#jamZ) i.m{font-style:normal;font-weight:400;font-size:16px}
-:is(#jamD,#jamB,#jamZ) :is(.it,.pb) u{text-decoration:none;font-family:'Amiri Quran Local',serif;font-weight:400;font-size:21px;padding-inline:1px 3px}
+:is(#jamD,#jamB,#jamZ) :is(.it,.pb) u{text-decoration:none;font-family:'Amiri Quran Local',serif;font-weight:400;font-size:21px;padding-inline:1px 3px;line-height:1.25}
 :is(#jamD,#jamB,#jamZ) .fr,:is(#jamD,#jamB,#jamZ) .pb u.r{color:#c81e1e}
-:is(#jamD,#jamB,#jamZ) .dt{font-size:14.5px;line-height:1.9;color:#6b7570;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;cursor:pointer}
+:is(#jamD,#jamB,#jamZ) .dt{font-size:14.5px;line-height:1.75;color:#6b7570;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;cursor:pointer}
 :is(#jamD,#jamB,#jamZ) .dt.op{display:block}
 :is(#jamD,#jamB,#jamZ) .dt u{font-size:17px}
 :is(#jamD,#jamB,#jamZ) :is(.jl,.dt) [aria-expanded=true]{background:#eaf4ee}
 :is(#jamD,#jamB,#jamZ) .fl{border:1px solid var(--line);border-radius:12px;padding:6px 10px 12px;margin:4px 0;line-height:2.2}
 :is(#jamD,#jamB,#jamZ) .fl i{font-style:normal;color:#b3261e}
 :is(#jamD,#jamB,#jamZ) .fl b{color:var(--green);font-size:15px}
+#jamX{scroll-margin-top:62px}
 #jamD .pn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
 #jamD .pn button,#jamD .sp button,#jamD .ok button,#jamD .fg button{font:inherit;font-size:13.5px;min-height:36px;padding:3px 4px;border:1px solid #cfe3d6;border-radius:12px;background:#fff;color:#1f5f35}
 #jamD .pn button[aria-pressed=true],#jamD .fg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+#jamD #jamO>.ok{margin:6px 2px 0;padding:2px 4px;font-size:14px;background:none}
 #jamD .ok button{min-height:30px;padding:2px 12px;margin-inline-start:8px}
 #jamD .pb{border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:8px;font-size:15px;line-height:1.9}
 #jamD .tr+.tr{border-top:1px solid #eef2ef;margin-top:3px;padding-top:3px}
 #jamD .pb .op{display:inline-block;margin-inline-end:12px}
 #jamD .pb .op small{color:var(--soft)}
 #jamD .pb b{color:#14532d}
-#jamD .kg,#jamD .fg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px}
+#jamD .kg{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 8px;line-height:1.55;margin-bottom:5px}
+#jamD .fg{display:grid;grid-template-columns:repeat(3,1fr)}
 #jamD .fg{gap:5px}
 #jamD .sp{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #jamD .sp button{min-width:84px;font-size:15px}
@@ -695,7 +698,7 @@ function panel(){ const p=S.pn; if(!p||!R) return ''; const O=opts(), t=x=>R.wor
   if(p==='n'){ const f=S.f||(1<<20)-1, b=(m,l)=>'<button data-ft="'+m+'" aria-pressed="'+((f&m)===m&&!!S.f)+'">'+esc(l)+'</button>'; return '<div class="fg">'+K.IM.map((n,i)=>b(3<<2*i,n)+b(1<<2*i,RW[2*i])+b(2<<2*i,RW[2*i+1])).join('')+'</div>'+(S.f?'<div class="sp"><button data-ft="0">الكل</button></div>':''); }
   return ''; }
 const RW=['قالون','ورش','البزي','قنبل','الدوري','السوسي','هشام','ابن ذكوان','شعبة','حفص','خلف','خلاد','أبو الحارث','الدوري','ابن وردان','ابن جماز','رويس','روح','إسحاق','إدريس'];
-function keyH(){ const L=Y().LT, I=Y().IML; let h='<div class="kg">'; K.IM.forEach((n,i)=>{ h+='<span>'+(I[i]?'<b>'+I[i]+'</b> ':'')+n+'</span><span>'+(i&&i<9?'<b>'+L[2*i]+'</b> ':'')+RW[2*i]+'</span><span>'+(i&&i<9?'<b>'+L[2*i+1]+'</b> ':'')+RW[2*i+1]+'</span>'; });
+function keyH(){ const L=Y().LT, I=Y().IML; let h='<div class="kg">'; K.IM.forEach((n,i)=>{ const r=j=>(i&&i<9?'<b>'+L[j]+'</b> ':'')+RW[j]; h+='<span>'+(I[i]?'<b>'+I[i]+'</b> ':'')+n+'<br><small>'+r(2*i)+'، '+r(2*i+1)+'</small></span>'; });
   h+='</div><div class="tr">'+[['كفى','الكوفيون'],['كنز','الكوفيون وابن عامر'],['شفا','حمزة والكسائي وخلف'],['صحبة','شفا وشعبة'],['صحب','شفا وحفص'],['صفا','شعبة وخلف'],['فتى','حمزة وخلف'],['رضى','حمزة والكسائي'],['روى','الكسائي وخلف'],['حما','أبو عمرو ويعقوب'],['ثوى','أبو جعفر ويعقوب']].map(x=>'<b>'+x[0]+'</b> '+x[1]).join('، ')+'.</div>';
   h+='<div class="tr">'+[['س','إسكان ميم الجمع'],['ص','صلتها'],['ق','قصر المد'],['ت','توسطه'],['طول','إشباعه'],['مال','إمالة'],['تق','تقليل'],['مال ة','إمالة هاء التأنيث'],['دغ','إدغام'],['-','فرش']].map(x=>'<i class="c">('+x[0]+')</i> '+x[1]).join('، ')+'. و(ق) و(ت) بلا قيد في المدّ المنفصل. والحكم المتكرر، كالمد وميم الجمع، يُكتب مع أول كلمة، وبقية كلماته في التفصيل.</div>';
   return h+'<details><summary>الرموز من «الطيبة»، الأبيات ٣٧–٤٨</summary><div id="jamKB"></div></details>'; }
@@ -717,7 +720,7 @@ function draw(){ const d=dlg(); const kb=kub(); R=null; head(); const O=d.queryS
     h+='<div class="nt">اضغط أي كلمة لترى شاهدها، ورمز القارئ لترى اسمه وقراءته كاملة.<details><summary>ما لا يشمله الجمع</summary>لا يشمل العارضَ للسكون، ولا الرومَ والإشمام في غير وقف حمزة وهشام، '+(kb?'ولا مراتبَ المد غير الثلاث، ولا التكبير. وضُبط تركيب الأوجه على «مختصر قواعد التحرير» لجابر المصري و«فريدة الدهر» لمحمد إبراهيم سالم':'ولا مدَّ عاصم خمسًا')+'. وما كُتب عليه «للمراجعة» فيه تفصيل، فاعرضه على شيخك.</details></div>';
     O.innerHTML=h; bar2(); keyB(); showEv(); }).catch(e=>{ if(window.console) console.error(e); O.innerHTML='<div class="ok">تعذّر تحميل بيانات الجمع، فتأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; }); }
 function keyB(){ const k=document.getElementById('jamKB'); if(k&&!k.firstChild) matn('tayyiba').then(L=>{ k.innerHTML=[37,38,42,43,44,45,46,47,48].map(i=>'<div class="bt">'+esc(L[i][0])+'<br>'+esc(L[i][1])+'</div>').join(''); }).catch(()=>{}); }
-function click2(b,x){ if(x.pn){ if(x.pn==='cp') copyAll(b); else if(x.pn==='ev'){ S.ev=!S.ev; bar2(); showEv(); } else { S.pn=S.pn===x.pn?'':x.pn; S.st=0; bar2(); keyB(); } return true; }
+function click2(b,x){ if(x.pn){ if(x.pn==='cp') copyAll(b); else if(x.pn==='ev'){ S.ev=!S.ev; bar2(); showEv(); } else { S.pn=S.pn===x.pn?'':x.pn; S.st=0; bar2(); keyB(); if(S.pn) try{ dlg().querySelector('#jamX').scrollIntoView({block:'start'}); }catch(e){} } return true; }
   if(x.sp!=null){ S.st=+x.sp; bar2(); return true; } if(x.pl!=null){ set(places()[+x.pl]); return true; }
   if(x.ft!=null){ const m=+x.ft, c=S.f||0; S.f=m?((c&m)===m?c&~m:c|m):0; if(S.f===(1<<20)-1) S.f=0; if(S.m===SEVEN&&!(S.f&SEVEN)&&S.f) S.m=0; set({}); return true; } return false; }
 
