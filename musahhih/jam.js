@@ -672,7 +672,7 @@ return {open,btn,words,state:S,mushaf:MJ};
    الصور من أرشيف الإنترنت عبر TafScan، ومواضع الآيات في data/jambooks.json (صنعها jb-builder.html). */
 window.JamBooks=(function(){
 'use strict';
-const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks.json?v=4';
+const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks.json?v=5';
 const vols=(L,o)=>L.map((n,i)=>[n,o?o[i]:-1]);
 const B={
  minah:{slug:'jam-minah',t:'المنح الإلهية',g:'السبع',s:{item:'fp38375_202503',br:['ia601403','ia801403'],dir:'/8/items/fp38375_202503',pv:['1–2',3,4,5,6,7,8,9,10,11],st:['01-02_38375','03_142941','04_142942','05_142943','06_142944','07_142945','08_142946','09_142947','10_142948','11_142949'],name:'المنح الإلهية في جمع القراءات السبع من طريق الشاطبية',ed:'خالد بن محمد الحافظ العلمي، مكتبة دار الزمان'}},
@@ -682,7 +682,7 @@ const B={
  budur:{slug:'jam-budur',t:'البدور الزاهرة',g:'العشر الصغرى',s:{item:'aoo_201802',br:['ia801806','ia601806'],dir:'/26/items/aoo_201802',stem:'البدور الزاهرة في القراءات العشر المتواترة',off:0,name:'البدور الزاهرة في القراءات العشر المتواترة',ed:'عبد الفتاح القاضي'}}};
 let IX=null, D=null, cur=null, V=null;
 const N='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-async function index(){ if(IX) return IX; const r=await fetch(FILE); if(!r.ok) throw new Error(r.status); const j=await r.json(); for(const k in j){ let p=0; const x=j[k], P=[]; for(let i=0;i<x.d.length;i++){ p+=N.indexOf(x.d[i]); P.push([p,N.indexOf(x.y[i])/50,N.indexOf(x.s[i/5|0])>>(i%5)&1]); } x.P=P; x.all=x.n.reduce((a,b)=>a+b,0);
+async function index(){ if(IX) return IX; const r=await fetch(FILE); if(!r.ok) throw new Error(r.status); const j=await r.json(); for(const k in j){ const x=j[k], P=[]; let p=x.o||0; for(let i=0;i<x.d.length;i++){ p+=N.indexOf(x.d[i]); P.push([p,N.indexOf(x.y[i])/50,N.indexOf(x.s[i/5|0])>>(i%5)&1]); } x.P=P; x.all=x.n.reduce((a,b)=>a+b,0);
     const T=window.TafScan.BOOKS, b=B[k], s=b.s; if(!T[b.slug]) T[b.slug]=s.st?Object.assign({vols:vols(x.n,s.of),vstem:v=>s.st[v-1]},s):Object.assign({last:x.n[0]},s); }
   return IX=j; }
 // رقم الصفحة في الكتاب كله إلى مجلدها وصورتها فيه
