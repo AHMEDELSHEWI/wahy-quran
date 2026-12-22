@@ -41,13 +41,14 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
   function anaOf(im,key,done){ if(AN.has(key)){ const a=AN.get(key); if(a&&a.then) return null; return a; }
     const go=el=>{ try{ const a=analyse(readPix(el,el.naturalWidth||el.width,el.naturalHeight||el.height)); AN.set(key,a); return a; }catch(e){ return undefined; } };
     const a=go(im); if(a!==undefined) return a;
-    // a picture from another site without leave to read it (the archive's plain page pictures): the same page from the archive's
-    // routes that do give leave (the ones wordmap.js reads its words from), or else the small copy
-    const pg0=typeof page!=='undefined'?page:0; let lay=null; try{ lay=window.RiwPage&&RiwPage.lay(pg0); }catch(e){}
-    const p=(async()=>{ let us=[];
-      try{ if(lay&&lay.arch&&window.WordMap&&WordMap.archiveUrls) us=await WordMap.archiveUrls(...lay.arch); }catch(e){}
-      try{ const sm=window.RiwPage&&RiwPage.small(pg0); if(sm) us.push(sm); }catch(e){}
-      for(const u0 of us){ const u=String(u0).split('#')[0]; try{ const r=await fetch(u,{mode:'cors',credentials:'omit'}); if(!r.ok) continue; const bm=await createImageBitmap(await r.blob()); const a=go(bm); if(a){ AN.set(key,a); done(); return; } }catch(e){} }
+    // a picture from another site without leave to read it (the archive's plain page pictures): the very same picture through
+    // images.weserv.nl, the open image cache wordmap.js also uses (only the archive's public address is sent). Another copy of the
+    // page (the archive's raw scan) is never used: its margins differ, and rows read on it would stretch lines of the shown one
+    const src0=String(im.currentSrc||im.src||''), W0=im.naturalWidth, H0=im.naturalHeight;
+    const p=(async()=>{ if(!/^https:\/\/(www\.)?archive\.org\//.test(src0)||!W0){ AN.set(key,null); return; }
+      const u='https://images.weserv.nl/?url='+encodeURIComponent(src0.replace(/^https:\/\//,''))+'&w=720';
+      try{ const r=await fetch(u,{mode:'cors',credentials:'omit'}); if(r.ok){ const bm=await createImageBitmap(await r.blob());
+        if(Math.abs(bm.height/bm.width-H0/W0)<0.004){ const a=go(bm); if(a){ AN.set(key,a); done(); return; } } } }catch(e){}
       AN.set(key,null); })();
     AN.set(key,p); return null; }
   // ---- the map from the page's own height (0..1) to the screen, and back ----
