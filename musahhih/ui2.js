@@ -105,7 +105,7 @@ window.UI2={toggle:()=>{ if(!quiet()) B.classList.toggle('calm'); },show:()=>B.c
 const fab=$('fab'); if(fab){ const lv=()=>B.classList.toggle('live',fab.classList.contains('on')); new MutationObserver(lv).observe(fab,{attributes:true,attributeFilter:['class']}); lv(); }
 addEventListener('resize',()=>{ try{ fitPage(); }catch(e){} });
 // the page line in the top bar never cuts the page number: the hizb steps out first, then the surah name is shortened
-const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; p.querySelectorAll(':scope>*,.psw').forEach(e=>{ e.style.display=''; });
+const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; p.querySelectorAll(':scope>*,.surw').forEach(e=>{ e.style.display=''; });
   // what the line needs at full length (the surah name's own width even while it is shortened) against the room the bar gives it
   const cs=getComputedStyle(p), gap=parseFloat(cs.columnGap)||0, room=p.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0); let need=0, n=0;
   for(const c of p.children){ const k=getComputedStyle(c); if(k.display==='none') continue; need+=(c.tagName==='SPAN'?Math.max(c.scrollWidth,c.getBoundingClientRect().width):c.getBoundingClientRect().width)+(parseFloat(k.marginLeft)||0)+(parseFloat(k.marginRight)||0); n++; } need+=gap*Math.max(0,n-1);
@@ -114,7 +114,7 @@ const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; p.qu
   // what steps out, one after another, until the surah's name and the page number stand whole (Dec 22: at his phone's width the name read «سورة يو…»)
   const wd=e=>{ const k=getComputedStyle(e); return k.display==='none'?0:e.getBoundingClientRect().width+(parseFloat(k.marginLeft)||0)+(parseFloat(k.marginRight)||0)+gap; };
   const out=re=>{ const x=[...p.children].find(e=>e.tagName==='SPAN'&&re.test(e.textContent)); if(!x) return; const i=x.previousElementSibling; over-=wd(x); x.style.display='none'; if(i&&i.tagName==='I'){ over-=wd(i); i.style.display='none'; } };
-  out(/^الحزب/); if(over<=1) return; const sw=p.querySelector('.psw'); if(sw){ over-=sw.getBoundingClientRect().width; sw.style.display='none'; } if(over<=1) return; out(/^الجزء/); };
+  out(/^الحزب/); if(over<=1) return; const sw=p.querySelector('.surw'); if(sw){ over-=sw.getBoundingClientRect().width; sw.style.display='none'; } if(over<=1) return; out(/^الجزء/); };
 { const p=$('pinfo'); if(p) new MutationObserver(()=>requestAnimationFrame(fitInfo)).observe(p,{childList:true,subtree:true,characterData:true}); addEventListener('resize',fitInfo); setTimeout(fitInfo,300); }
 // the slider has a strip of its own that nothing enters (his words Dec 22 «الخط الأخضر ظاهر على الكلام والكتابة»): at rest it lies
 // low on the screen under the page, which ends above it; whenever anything shows at the bottom (the bars, the hiding levels, the

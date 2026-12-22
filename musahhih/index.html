@@ -335,7 +335,7 @@ body.ui2{caret-color:transparent}body.ui2 input:not([type=range]):not([type=chec
 /* while the mushaf's text is still coming, the waiting line stands in the middle of the empty page, not under the top bar */
 body.ui2 #page>#load{position:fixed;left:0;right:0;top:44%;text-align:center;font-size:17px;font-weight:700;color:#1f5f35;z-index:2;pointer-events:none;padding:0 20px}
 /* every list whole on a phone's screen (his rule Dec 21), measured with walk.html at 384 x 785 (his phone) on Dec 22 */
-.pinfo .psw{text-decoration:none}
+.pinfo .surw{text-decoration:none}
 @media(max-width:760px){body.ui2 dialog.idx{max-height:calc(100dvh - 8px - env(safe-area-inset-top))}body.ui2 dialog.idx:not(.tdrop) .body{max-height:calc(100dvh - 128px)}}
 body.ui2 #toolsD .tclose{position:absolute;top:7px;inset-inline-end:12px;margin:0;min-height:32px;padding:2px 14px;font-size:14.5px}body.ui2 #toolsD .tgrid{gap:5px 6px;padding:9px 12px 6px}body.ui2 #toolsD .tgrid .tsec:first-child{min-height:30px;display:flex;align-items:center}body.ui2 #toolsD .tgrid button{min-height:40px;font-size:14.5px;line-height:1.25;padding:3px 7px}
 body.ui2 #setD:has(>.panel.sop)>.panel:not(.sop){display:none}
@@ -1726,7 +1726,7 @@ window.addEventListener('resize',()=>{ clearTimeout(fitPage.t); fitPage.t=setTim
 const SIDE=p=>p%2?'يمنى':'يسرى';
 function markSide(el,p){ if(!el) return; el.dataset.side=p%2?'r':'l'; }
 const IDXICO='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>';
-function markWhere(){ const a=ayahsOfPage(page)[0], hz=hizbOf(page); markSide($('page'),page); if(FRONTNOW()&&(view!=='imgriw'||window.RiwPage&&RiwPage.cur())){ if($('pinfo')) $('pinfo').innerHTML='<span>'+esc(FRONTLABEL())+'</span>'+(view==='imgriw'?'<i>·</i><span>مصحف '+esc(RiwPage.cur().base)+'</span>':''); $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; const r=$('pRange'); if(r&&!r.dataset.drag) r.value=1; return; } if($('pinfo')) $('pinfo').innerHTML='<span><u class="psw">سورة </u>'+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(page))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(page)+'</span>'; $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; { const r=$('pRange'); if(r&&!r.dataset.drag) r.value=page; } }
+function markWhere(){ const a=ayahsOfPage(page)[0], hz=hizbOf(page); markSide($('page'),page); if(FRONTNOW()&&(view!=='imgriw'||window.RiwPage&&RiwPage.cur())){ if($('pinfo')) $('pinfo').innerHTML='<span>'+esc(FRONTLABEL())+'</span>'+(view==='imgriw'?'<i>·</i><span>مصحف '+esc(RiwPage.cur().base)+'</span>':''); $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; const r=$('pRange'); if(r&&!r.dataset.drag) r.value=1; return; } if($('pinfo')) $('pinfo').innerHTML='<span><u class="surw">سورة </u>'+esc(D.names[a.s-1])+'</span><i>·</i><span>الجزء '+AR(juzOf(page))+'</span>'+(hz?'<i>·</i><span>الحزب '+AR(hz)+'</span>':'')+'<i>·</i><span>صفحة '+AR(page)+'</span>'; $('where').innerHTML=IDXICO+'<span>الفهرس</span>'; { const r=$('pRange'); if(r&&!r.dataset.drag) r.value=page; } }
 // page turn like a printed mushaf (his ask, Dec 20, after Wahy and Tarteel): only the page moves; the lines above it and the buttons under it stay still.
 // The old page is kept on screen until the new one is ready (drawn white), then both slide together: no fade, no jump of the screen.
 const TURN={g:null,w:null,t:null,ft:null}, KEEPIMG=new Map();
@@ -2728,7 +2728,7 @@ async function autoModel0(){
 }
 }
 </script>
-<script src="ui2.js?v=29"></script>
+<script src="ui2.js?v=30"></script>
 <script src="fill.js?v=20"></script>
 </body>
 </html>
