@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><body style="font:14px monospace;direction:ltr"><pre id=o></pre><script>
+const o=document.getElementById('o'), log=t=>o.textContent+=t+'\n';
+const u=new URLSearchParams(location.search).getAll('u');
+(async()=>{ for(const x of u){ const t0=performance.now(); try{ const r=await fetch(x,{mode:'cors'}); const b=await r.blob(); log('OK '+r.status+' '+b.size+' '+Math.round(performance.now()-t0)+'ms '+x); }catch(e){ log('FAIL '+Math.round(performance.now()-t0)+'ms '+e+' '+x); } } log('done'); })();
+</script>
