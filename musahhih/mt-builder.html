@@ -5,7 +5,7 @@
 // ?m=tayyiba&id=item&stem=name&sub=folder&from=10&to=340[&all=1] : the printed line of every bayt, found by the page OCR's words and by
 // the shape of the line (two halves with a blank between them), in the order of the poem. &v=lines of a few leaves with what was seen on them
 const P=new URLSearchParams(location.search), o=document.getElementById('o'), E=encodeURIComponent, log=x=>o.textContent+=x+'\n';
-const id=P.get('id'), st=P.get('stem'), sub=P.get('sub')||'', A=+P.get('from'), Z=+P.get('to'), Q=4;
+let st=P.get('stem'); const id=P.get('id'), sub=P.get('sub')||'', A=+P.get('from'), Z=+P.get('to'), Q=4;
 const nm=s=>Cutter.norm(s).replace(/ى/g,'ي').replace(/ /g,''), tri=s=>{ const t=new Set(); for(let i=0;i<s.length-2;i++) t.add(s.slice(i,i+3)); return t; };
 const url=l=>'https://archive.org/download/'+id+'/'+[...(sub?sub.split('/'):[]),st+'_jp2.zip',st+'_jp2',st+'_'+String(l).padStart(4,'0')+'.jp2'].map(E).join('/')+'&ext=jpg&reduce=2';
 const load=u=>new Promise((ok,no)=>{ const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>ok(i); i.onerror=()=>no(new Error('img')); i.src=u; });
@@ -21,7 +21,7 @@ async function shape(l){ let im=null; for(let k=0;k<4&&!im;k++) try{ im=await lo
   return {w:w*Q,h:h*Q,L,rule:rule*Q}; }
 const pool=async(n,F)=>{ const R=[]; let k=A; await Promise.all([...Array(n)].map(async()=>{ while(k<=Z){ const l=k++; R[l]=await F(l).catch(()=>null); document.title='leaf '+l; } })); return R; };
 (async()=>{ try{ const j=await fetch('data/mutun/'+P.get('m')+'.json?v=2').then(r=>r.json()), T=[], CH=[]; j.chapters.forEach((c,ci)=>c.b.forEach((b,i)=>{ T.push(tri(nm(b[0]+b[1]))); CH.push(i===0); }));
-  const meta=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()), S={item:id,stem:st,dir:meta.dir+(sub?'/'+sub:''),br:[...new Set([meta.d1,meta.d2,meta.server])].filter(Boolean).map(s=>s.split('.')[0])};
+  const meta=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()); if(!st){ const f=(meta.files||[]).filter(f=>/\.pdf$/i.test(f.name)&&f.source==='original'&&(!P.get('like')||f.name.includes(P.get('like'))))[0]; st=f.name.replace(/\.pdf$/i,''); log('STEM '+JSON.stringify(st)); } const S={item:id,stem:st,dir:meta.dir+(sub?'/'+sub:''),br:[...new Set([meta.d1,meta.d2,meta.server])].filter(Boolean).map(s=>s.split('.')[0])};
   const [IM,OC]=await Promise.all([pool(8,shape),pool(10,l=>Cutter.raw(S,l))]);
   // the printed lines in order, each with the OCR's words on it (the words of a paragraph shared by the widths of its lines, two words more on each side)
   const LN=[]; let noi=0,noo=0;
