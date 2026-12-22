@@ -295,6 +295,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(a.i<0) return {miss:true,sc:a.sc};
     // (the OCR can read one printed line as two boxes that overlap: the cut starts at the upper one, so its first line is whole)
     while(a.i>0){ const p=L[a.i-1], l=L[a.i]; if(p.leaf===l.leaf&&p.c===l.c&&!p.tall&&p.y0<l.y0&&p.y1>l.y0+15) a.i--; else break; }
+    // (S.qup: the height given can stand on the second or third line of the ayat quoted at a passage's head: the cut starts at the line above it that holds «قوله تعالى» and the ayah's own first words)
+    if(S.qup&&o.y!=null&&fi<0){ const W=norm(o.AY(o.s,o.f)||'').split(' ').filter(Boolean).slice(0,4), T=tri(W), sc=i=>{ if(!T.size) return 0; const X=tri(L[i].w); let n=0; for(const x of T) if(X.has(x)) n++; return n/T.size; }, kw=i=>/قوله|تعالي/.test(L[i].w.join(' ')), c0=kw(a.i)?sc(a.i):0;
+      for(let i=a.i-1;i>=Math.max(0,a.i-7)&&L[i].leaf===L[a.i].leaf;i--) if(kw(i)&&sc(i)>=0.55&&sc(i)>c0+0.1){ a.i=i; break; } }
     let end=-1, incl=false, b=null, byLead=false;
     if(o.nx){ b=pin(o.nx,a.i+1)||start(S,L,V2,o.AY,Object.assign({pf:o.nx.s===o.s?o.f:null},o.nx),off,thr,a.i+1);
       if(b.i>a.i){ end=b.i; incl=b.k>0; } else b=null; }
