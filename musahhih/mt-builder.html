@@ -57,5 +57,5 @@ const pool=async(n,F)=>{ const R=[]; let k=A; await Promise.all([...Array(n)].ma
     let d=''; at.forEach((x,i)=>{ const v=x?LN[x.k].l+':'+LN[x.k].y+(LN[x.k].bt?'':'~'):'-', w=G[i]||'-'; if(v.replace('~','')!==w) d+=(i+1)+'='+v+(w==='-'?'':' (was '+w+')')+' | '; }); log('DIFF '+d+'\nHALVES '+at.map((x,i)=>x&&!LN[x.k].bt?(i+1)+'('+LN[x.k].l+':'+LN[x.k].y+' '+x.s.toFixed(2)+')':'').filter(Boolean).join(' ')); log('DONE'); return; }
   log('BAYTS '+out); let r='', lo=[]; for(let l=A;l<=Z;l++){ const I=IM[l]; if(!I) continue; if(I.rule) r+=(r?' ':'')+l+':'+I.rule; const B=I.L.filter(x=>!x.rule&&x.z-x.y>20); const long=B.filter(x=>x.x1-x.x0>I.w*.5); const md=(a)=>a.sort((p,q)=>p-q)[a.length>>1]||0; lo.push([l,md(long.map(x=>x.x0)),md(long.map(x=>x.x1)),B.length?B[0].y:0,B.length?B[B.length-1].y:0,B.length>1?B[B.length-2].z:0,I.w,I.h]); }
   log('RULES '+r); if(P.has('ed')) log('EDGES '+lo.map(x=>x.join(',')).join(' ')); 
-  }catch(e){ log('ERR '+e.stack); } log('DONE'); if(P.has('px')) PX(o.textContent); })();
+  }catch(e){ log('ERR '+e.stack); } log('DONE'); if(P.has('px')){ const t=o.textContent; o.textContent=''; PX(t); } })();
 </script></body></html>
