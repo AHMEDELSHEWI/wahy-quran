@@ -35,7 +35,7 @@ const pool=async(n,F)=>{ const R=[]; let k=A; await Promise.all([...Array(n)].ma
     for(const b of B){ const c=(b.y+b.z)/2; let t='',h=0,r=''; K.forEach((k,i)=>{ if(used.has(i)) return; const m=(k.y0+k.y1)/2; if(Math.abs(m-c)<(b.z-b.y)*.5+12){ t+=k.w.join(''); used.add(i); if(k.h) h=k.h; r+=k.r; } }); LN.push({l,y:b.y,z:b.z,x0:b.x0,x1:b.x1,t:nm(t),h,r,n:b.y>ru}); }
     K.forEach((k,i)=>{ if(!used.has(i)) LN.push({l,y:k.y0,z:k.y1,x0:0,x1:k.x1,t:nm(k.w.join('')),h:k.h,r:k.r,o:1,n:k.y0>ru}); }); }
   LN.sort((a,b)=>a.l-b.l||a.y-b.y); log('leaves without picture '+noi+', without OCR '+noo+', lines '+LN.length);
-  if(P.get('v')) for(const l of P.get('v').split(',').map(Number)) for(const x of LN.filter(x=>x.l===l)) log([x.l,x.y,x.z,x.x0,x.x1,x.h||'',x.o?'ocr':'',x.n?'N':'',x.t.slice(0,60),x.r].join(' '));
+  if(P.get('v')) for(const l of P.get('v')==='all'?Array.from({length:Z-A+1},(_,i)=>A+i):P.get('v').split(',').map(Number)) for(const x of LN.filter(x=>x.l===l)) log([x.l,x.y,x.z,x.x0,x.x1,x.h||'',x.o?'ocr':'',x.n?'N':'',x.t,x.r].join(' '));
   // the book's own words as one string (its footnotes left out), then the place most of a note's letter triples point to
   let S1=''; const at=[]; LN.forEach((x,i)=>{ if(x.n) return; at.push([S1.length,i]); S1+=x.t; }); const inv=new Map(); for(let i=0;i<S1.length-3;i++){ const g=S1.slice(i,i+4); let a=inv.get(g); if(!a) inv.set(g,a=[]); a.push(i); }
   const line=p=>{ let a=0,b=at.length-1; while(a<b){ const m=(a+b+1)>>1; if(at[m][0]<=p) a=m; else b=m-1; } return at[a]; };
@@ -46,5 +46,5 @@ const pool=async(n,F)=>{ const R=[]; let k=A; await Promise.all([...Array(n)].ma
   let r='', lo=[]; for(let l=A;l<=Z;l++){ const I=IM[l]; if(!I) continue; if(I.rule) r+=(r?' ':'')+l+':'+I.rule; const B=I.L.filter(x=>!x.rule&&x.z-x.y>20); const long=B.filter(x=>x.x1-x.x0>I.w*.5); const md=(a)=>a.sort((p,q)=>p-q)[a.length>>1]||0; lo.push([l,md(long.map(x=>x.x0)),md(long.map(x=>x.x1)),B.length?B[0].y:0,B.length?B[B.length-1].z:0,I.w,I.h]); }
   log('RULES '+r+'\nEDGES '+lo.map(x=>x.join(',')).join(' '));
   if(P.has('rows')) log('ROWS '+LN.filter(x=>!x.o).map(x=>[x.l,x.y,x.z,x.x0,x.x1].join(',')).join(' '));
- }catch(e){ log('ERR '+e.stack); } log('DONE'); if(P.has('px')){ const t=o.textContent; o.textContent=''; PX(t); } })();
+ }catch(e){ log('ERR '+e.stack); } log('DONE'); if(P.has('px')){ const t=o.textContent; o.textContent=''; await PX4(t); } })();
 </script></body></html>
