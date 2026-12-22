@@ -656,8 +656,10 @@ const MJ=(()=>{ let on=false, base=null, prev='', pg=0, cur=null, KW=null, kwf='
   addEventListener('resize',()=>{ if(on) place(cur?cur.y:null); });
   setTimeout(()=>{ if(!on) back(); },2500);   // أُغلق البرنامج والمصحف مفتوح للجمع: يعود المصحف الذي كان يقرأ منه
   return {on:start,off,active:()=>on,show}; })();
-function open(o){ MJ.off(); const d=dlg(); if(o) set(Object.assign({m:S.m},o)); else { let v=null; const s=C().sel&&C().sel(); if(s) v={s:s.s,a1:s.a,w1:0,a2:s.a,w2:null}; else try{ v=JSON.parse(localStorage.getItem('mus.jam')); }catch(e){}
-    if(!v||!A(v.s,v.a1)||!A(v.s,v.a2)){ const p=C().ayahsOfPage(C().page())[0]; v={s:p?p.s:1,a1:p?p.a:1,w1:0,a2:p?p.a:1,w2:null}; } set(v); }
+function open(o){ MJ.off(); const d=dlg(); if(o) set(Object.assign({m:S.m},o)); else { let v=null; const s=C().sel&&C().sel(); if(s) v={s:s.s,a1:s.a,w1:0,a2:s.a,w2:null}; /* the page on the screen decides: the last place is kept only while its ayah is on this page */
+    const P=C().ayahsOfPage(C().page()), on=x=>x&&P.some(p=>p.s===x.s&&p.a===x.a1); if(v&&!on(v)) v=null;
+    let L=null; try{ L=JSON.parse(localStorage.getItem('mus.jam')); }catch(e){} if(L&&L.m!=null) S.m=L.m; if(!v&&on(L)) v=L;
+    if(!v||!A(v.s,v.a1)||!A(v.s,v.a2)){ const p=P[0]; v={s:p?p.s:1,a1:p?p.a:1,w1:0,a2:p?p.a:1,w2:null}; } set(v); }
   try{ if(!d.open) d.showModal(); }catch(e){ d.setAttribute('open',''); } d.scrollTop=0; }
 // زر في نافذة الكلمة: جمع الآية من هذه الكلمة
 const btn=(a,wi)=>!LIVE&&!/[?&]jam/.test(location.search)?'':'<div style="margin:2px 0 8px"><button type="button" class="jamGo" data-s="'+a.s+'" data-a="'+a.a+'" data-w="'+(wi>0?wi:0)+'" style="font:inherit;font-size:16px;padding:7px 14px;border-radius:18px;border:1px solid var(--green);background:#fff;color:var(--green)">جمع القراءات في هذه الآية</button></div>';

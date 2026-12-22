@@ -22,6 +22,8 @@ const CSS=`
 .adw .res{border-bottom:1px solid var(--line);padding:10px 2px;cursor:pointer}
 .adw .res .q{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:21px;line-height:1.9;color:var(--ink)}
 .adw .res .p{font-size:14px;color:var(--soft)}
+.adw .srP{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;font-size:15px;color:var(--soft)}
+.adw .srP button{min-width:92px}.adw .srP button:disabled{opacity:.35}
 .adw .res mark{background:#fff2c2;color:inherit;border-radius:4px}
 .adw .chips{display:flex;flex-wrap:wrap;gap:6px}
 .adw .chips button{font:inherit;font-size:15px;padding:6px 12px;border-radius:20px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35}
@@ -77,7 +79,7 @@ function search(q){ const nq=norm(q); if(nq.length<2) return {n:0,list:[]}; cons
   for(let ri=0;ri<X.length;ri++){ const r=X[ri]; let i=r.s.indexOf(nq);
     if(i<0){ const nx=X[ri+1]; if(nx&&nx.a.s===r.a.s){ const j=(r.s+nx.s).indexOf(nq); if(j>=0&&j<r.s.length&&j+nq.length>r.s.length){ n++; { const ws=new Set(); for(let w=0;w<r.st.length;w++) if(r.st[w]+1>j||w+1<r.st.length&&r.st[w+1]>j) ws.add(w); out.push({a:r.a,ws,W:r.W,cont:nx.a}); } } } continue; } n++; { const ws=new Set(); while(i>=0){ for(let w=0;w<r.st.length;w++){ const b=r.st[w], e=w+1<r.st.length?r.st[w+1]:r.s.length; if(b<i+nq.length&&e>i) ws.add(w); } i=r.s.indexOf(nq,i+1); } const i0=r.s.indexOf(nq), e0=i0+nq.length; out.push({a:r.a,ws,W:r.W,rk:(r.st.includes(i0)?1:0)+(r.st.includes(e0)||e0===r.s.length?1:0)}); } }
   out.sort((x,y)=>(y.rk||0)-(x.rk||0));   // الكلمة كاملة أولًا، ثم ما كانت جزءًا من كلمة
-  return {n,full:out.filter(x=>x.rk===2).length,list:out.slice(0,150)}; }
+  return {n,full:out.filter(x=>x.rk===2).length,list:out}; }
 function openSearch(){ const d=dialog('adwSrch','البحث في المصحف'), b=d.querySelector('.bd');
   if(!b.dataset.ok){ b.dataset.ok=1;
     b.innerHTML='<input type="search" id="adwQ" placeholder="اكتب كلمة أو جزءًا من آية، أو اسم سورة ورقم آية" aria-label="ابحث في المصحف" autocomplete="off"><div class="small" id="adwN" style="margin:8px 2px">يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.</div><div id="adwR"></div>';
@@ -90,11 +92,19 @@ function openSearch(){ const d=dialog('adwSrch','البحث في المصحف'),
       const ref=parseRef(v); let h='';
       if(ref){ const a=C().idx()[ref.s+':'+ref.a]; if(a) h+='<div class="res" data-k="'+a.s+':'+a.a+'"><div class="p">انتقل إلى '+esc(place(a))+'، صفحة '+AR(C().pageOf(a))+'</div><div class="q">'+esc(a.u.length>140?a.u.slice(0,140)+' …':a.u)+'</div></div>'; }
       const S=search(v);
-      const cnt=n=>AR(n)+(n===1?' آية':n===2?' آية':n<=10?' آيات':' آية'); N.textContent=S.n?(S.full&&S.full<S.n?'اللفظ كلمةً كاملة في '+cnt(S.full)+'، وجزءًا من كلمة في '+cnt(S.n-S.full)+'.':'وُجد في '+cnt(S.n)+'.')+(S.n>S.list.length?' تُعرض أول '+AR(S.list.length)+' نتيجة، والكلمة الكاملة أولًا.':''):(ref?'':'لا توجد آية بهذا اللفظ. جرّب كلمة أقصر أو كلمة أخرى من الآية.');
-      for(const x of S.list){ const a=x.a; let txt=x.W.map((w,i)=>x.ws.has(i)?'<mark>'+esc(w)+'</mark>':esc(w));
+      const cnt=n=>AR(n)+(n===1?' آية':n===2?' آية':n<=10?' آيات':' آية'); N.textContent=S.n?(S.full&&S.full<S.n?'اللفظ كلمةً كاملة في '+cnt(S.full)+'، وجزءًا من كلمة في '+cnt(S.n-S.full)+'.':'وُجد في '+cnt(S.n)+'.'):(ref?'':'لا توجد آية بهذا اللفظ. جرّب كلمة أقصر أو كلمة أخرى من الآية.');
+      const row=x=>{ const a=x.a; let txt=x.W.map((w,i)=>x.ws.has(i)?'<mark>'+esc(w)+'</mark>':esc(w));
         const f=Math.min(...x.ws); if(x.W.length>26){ const s0=Math.max(0,f-8), s1=Math.min(x.W.length,f+18); txt=(s0?['…']:[]).concat(txt.slice(s0,s1)).concat(s1<x.W.length?['…']:[]); }
-        h+='<div class="res" data-k="'+a.s+':'+a.a+'"><div class="q">'+txt.join(' ')+(x.cont?' …':'')+'</div><div class="p">'+esc(place(a))+(x.cont?' وما بعدها':'')+'، صفحة '+AR(C().pageOf(a))+'</div></div>'; }
-      R.innerHTML=h; } }
+        return '<div class="res" data-k="'+a.s+':'+a.a+'"><div class="q">'+txt.join(' ')+(x.cont?' …':'')+'</div><div class="p">'+esc(place(a))+(x.cont?' وما بعدها':'')+'، صفحة '+AR(C().pageOf(a))+'</div></div>'; }
+      // one screen at a time, as many whole results as fit (his rule: no list longer than the screen)
+      R.innerHTML=h; if(!S.list.length) return; const L=S.list, box=document.createElement('div'), nav=document.createElement('div'); nav.className='srP'; R.append(box,nav);
+      const st=[0]; let p=0, end=0;
+      const room=()=>{ const vv=window.visualViewport, H=Math.min(innerHeight,vv?vv.height:innerHeight), m=parseFloat(getComputedStyle(d).maxHeight); return Math.min(H-8,m>0?m:H)-(box.getBoundingClientRect().top-d.getBoundingClientRect().top+d.scrollTop)-62; };
+      const draw=()=>{ box.innerHTML=''; nav.innerHTML=''; const max=room(); let i=st[p]; for(;i<L.length;i++){ box.insertAdjacentHTML('beforeend',row(L[i])); if(i>st[p]&&box.offsetHeight>max){ box.lastElementChild.remove(); break; } } end=i;
+        if(p||end<L.length) nav.innerHTML='<button type="button" class="sec" data-sp="-1"'+(p?'':' disabled')+'>السابقة</button><span>'+AR(st[p]+1)+(end>st[p]+1?' إلى '+AR(end):'')+' من '+AR(L.length)+'</span><button type="button" class="sec" data-sp="1"'+(end<L.length?'':' disabled')+'>التالية</button>'; };
+      nav.onclick=e=>{ const x=e.target.closest('[data-sp]'); if(!x) return; e.stopPropagation(); if(x.dataset.sp==='1'){ if(end>=L.length) return; st[p+1]=end; p++; } else if(p) p--; q.blur(); draw(); };
+      b.refit=()=>{ if(!d.open||!box.isConnected) return; const f=st[p]; st.length=0; st.push(0); p=0; if(f){ st.push(f); p=1; } draw(); }; draw(); }
+    let rt=0; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>b.refit&&b.refit(),200); }); }
   b.querySelector('#adwR').innerHTML=recentHTML(); show(d); setTimeout(()=>{ const q=b.querySelector('#adwQ'); q.focus(); q.select(); },60); }
 function rememberQ(v){ v=v.trim(); if(!v) return; const L=LS.get('mus.srch',[]).filter(x=>x!==v); L.unshift(v); LS.set('mus.srch',L.slice(0,25)); }
 function recentHTML(){ const L=LS.get('mus.srch',[]); if(!L.length) return ''; return '<div class="small" style="margin:6px 2px">آخر ما بحثت عنه:</div><div class="chips">'+L.slice(0,10).map(v=>'<button type="button" data-rq="'+esc(v)+'">'+esc(v)+'</button>').join('')+'</div>'; }

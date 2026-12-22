@@ -453,10 +453,10 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="riwaya.js?v=20"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=33"></script><script src="hidemap.js?v=30"></script><script src="riwpage.js?v=16"></script>
 <script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
-<script src="mutashabih.js?v=3"></script><script src="adawat.js?v=12"></script><script src="tadabbur.js?v=8"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=5"></script><script src="gharib-fix.js?v=9"></script><script src="gharib.js?v=5"></script>
+<script src="mutashabih.js?v=3"></script><script src="adawat.js?v=13"></script><script src="tadabbur.js?v=8"></script><script src="asbab.js?v=5"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=5"></script><script src="gharib-fix.js?v=9"></script><script src="gharib.js?v=5"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=65"></script>
 <script src="tafscan.js?v=38"></script><script src="tafsir.js?v=7"></script>
-<script src="ada.js?v=5"></script><script src="durus.js?v=20"></script><script src="himma.js?v=21"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=10"></script><script src="jam.js?v=39"></script><script src="waqf.js?v=5"></script>
+<script src="ada.js?v=5"></script><script src="durus.js?v=20"></script><script src="himma.js?v=21"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=10"></script><script src="jam.js?v=40"></script><script src="waqf.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -1001,7 +1001,7 @@ function openWord(k,wi){
   if(window.Tafsir) SEC.taf=Tafsir.html()+'<div class="small" style="margin-top:10px">وفي «الموسوعة الموجزة» بطاقة الآية كاملة: <a class="go" style="display:inline-block;text-decoration:none" href="mawsua.html?s='+a.s+'&a='+a.a+'">افتح الموسوعة</a></div>';
   // the panel: word navigation, the ayah's own actions, this word's mistake if any, then one tab per kind
   if(window.Tadabbur) SEC.tad='<div id="wtad" class="small">جارٍ تحميل الوقفات…</div>';
-  if(window.AsbabCut) SEC.asb='<div id="wasb" class="small">جارٍ تحميل صفحة الكتاب…</div>';
+  if(window.AsbabCut&&(!AsbabCut.hasNow||AsbabCut.hasNow(a.s,a.a))) SEC.asb='<div id="wasb" class="small">جارٍ تحميل صفحة الكتاب…</div>';
   if(window.Tarifi&&Tarifi.hasNow(a.s,a.a)) SEC.ahk='<div id="wahk" class="small">جارٍ تحميل صفحة الكتاب…</div>';   // only for an ayah the book treats
   const TABS=[['mean','معنى الكلمة وأحكامها'],['qir','القراءات والشاطبية'],['mut','المتشابهات'+(mutN?' ('+AR(mutN)+')':'')],['taf','التفسير'],['ahk','أحكام القرآن للطريفي'],['tad','التدبر'],['asb','أسباب النزول'],['dur','الأداء والدروس']].filter(([id])=>SEC[id]);
   if(!TABS.some(t=>t[0]===WTAB)) WTAB=TABS.length?TABS[0][0]:'mean';

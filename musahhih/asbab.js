@@ -3,8 +3,8 @@
    data/asbab-idx.json holds each heading «قوله تعالى: …» found in the scan: [surah, ayah, last ayah, leaf, top of its line].
    The page's layout (text column, body, footnotes) is read from the scan's own OCR when the cut is shown. */
 (function(){
-  let IDX=null, SV=null;
-  const load=()=>IDX||(IDX=fetch('data/asbab-idx.json').then(r=>r.json()));
+  let IDX=null, SV=null, NOW=null;
+  const load=()=>IDX||(IDX=fetch('data/asbab-idx.json?v=2').then(r=>r.json()).then(j=>NOW=j).catch(e=>{ IDX=null; throw e; }));
   const meta=()=>SV||(SV=fetch('https://archive.org/metadata/asbab_nozol').then(r=>r.json()).then(m=>({dir:m.dir,br:[m.server,m.d1,m.d2].filter(Boolean).map(s=>s.split('.')[0])})).catch(()=>({dir:'/19/items/asbab_nozol',br:['ia800803']})));
   const GEO=new Map();
   async function geo(leaf){ if(GEO.has(leaf)) return GEO.get(leaf); const p=(async()=>{ const M=await meta(); let d=null;
@@ -34,7 +34,7 @@
     const R=await Promise.all(pages.map(async lf=>[lf,await geo(lf),await img(lf).catch(()=>{ console.warn('asbab img',lf); return null; })]));
     window.AsbabCut&&(AsbabCut.last=R.map(([lf,g,im])=>[lf,!!g,!!im,g]));
     for(const [lf,g,im] of R){ if(!g||!im) continue; const first=lf===e[3];
-      const y0=first?Math.max(g.bt,e[4]-g.bh*0.45):g.bt, nx=g.hd.find(t=>t>(first?e[4]+g.bh*0.6:g.bt-1)), y1=nx!=null?nx-g.bh*0.4:g.bb+g.bh*0.3;
+      const y0=first?Math.max(g.bt,e[4]-g.bh*0.45):g.bt, en=E[i+1], lim=en&&en[3]===lf?en[4]:en&&en[3]<lf?0:null, h0=g.hd.find(t=>t>(first?e[4]+g.bh*0.6:g.bt-1)), nx=lim!=null&&(h0==null||lim<h0)?lim:h0, y1=nx!=null?nx-g.bh*0.4:g.bb+g.bh*0.3;
       if(y1-y0>=g.bh*0.8){ const box=document.createElement('div'); box.className='asbpg'; box.appendChild(piece(im,g,y0,y1));
         if(g.ft&&g.fb>g.ft){ const hr=document.createElement('div'); hr.className='asbhr'; box.appendChild(hr); box.appendChild(piece(im,g,g.ft-g.bh*0.25,g.fb+g.bh*0.3)); }
         const cap=document.createElement('div'); cap.className='asbcap'; cap.textContent='صفحة '+(lf+1).toLocaleString('ar-EG')+' من الكتاب'; box.appendChild(cap); out.appendChild(box); }
@@ -42,8 +42,11 @@
     if(!out.children.length) out.textContent='تعذَّر تحميل صفحة الكتاب الآن.'; el.appendChild(out); }
   async function fill(el,s,a){ el.innerHTML='<div class="small">جارٍ تحميل صفحة الكتاب…</div>'; let J; try{ J=await load(); }catch(e){ el.textContent='تعذَّر تحميل فهرس الكتاب.'; return; }
     const E=J.E, hit=[]; E.forEach((e,i)=>{ if(e[0]===s&&e[1]<=a&&a<=e[2]) hit.push(i); });
-    if(!hit.length){ el.innerHTML='<div class="small">لم أجد لهذه الآية موضعًا في فهرس «أسباب النزول» للواحدي.</div><div class="small" style="margin-top:6px">المصدر: '+J.src+'، الطبعة المصوَّرة.</div>'; return; }
+    if(!hit.length){ el.innerHTML='<div class="small">'+(inT(J,s,a)?'لهذه الآية موضع في كتاب الواحدي، ولم تُربط بها صفحته المصوَّرة بعد.':'ليس لهذه الآية موضع في كتاب الواحدي.')+'</div><div class="small" style="margin-top:6px">المصدر: '+J.src+'، الطبعة المصوَّرة.</div>'; return; }
     el.innerHTML='<div class="small asbsrc">من «أسباب النزول» للواحدي، تحقيق عصام الحميدان، صفحة الكتاب المصوَّرة نفسها مع تخريج المحقق في الحاشية.</div>';
     for(const i of hit){ if(!el.isConnected) return; await cut(el,E,i); } }
-  window.AsbabCut={load,fill,has:async(s,a)=>{ const J=await load(); return J.E.some(e=>e[0]===s&&e[1]<=a&&a<=e[2]); }};
+  /* J.T = the ayat al-Wahidi treats (numbers only); J.E = the headings found in the scan. The section shows only for an ayah of either; before the index has arrived it shows, and says so itself */
+  const inT=(J,s,a)=>((J.T||{})[s]||[]).includes(a), hasNow=(s,a)=>!NOW||NOW.E.some(e=>e[0]===s&&e[1]<=a&&a<=e[2])||inT(NOW,s,a);
+  setTimeout(()=>load().catch(()=>{}),2500);
+  window.AsbabCut={load,fill,hasNow,has:async(s,a)=>{ const J=await load(); return J.E.some(e=>e[0]===s&&e[1]<=a&&a<=e[2]); }};
 })();
