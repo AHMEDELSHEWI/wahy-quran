@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=25;
+const VER=26;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -45,7 +45,11 @@ function core(D,spec){
   for(let k=0.9;k<=1.08;k+=0.006){ const lh=span/NL*k; for(let o=-0.35;o<=0.35;o+=0.02){ const s0=tt+o*lh-(lh*(k-1))/2; let sc=0;
       for(let i=0;i<NL;i++){ const a=s0+i*lh; let m=0,e=0,nm=0,ne=0; for(let y=Math.round(a+lh*0.3);y<a+lh*0.75;y++){ if(y>=0&&y<H){ m+=pr[y]; nm++; } } for(let y=Math.round(a-lh*0.06);y<a+lh*0.06;y++){ if(y>=0&&y<H){ e+=pr[y]; ne++; } } sc+=(nm?m/nm:0)-1.5*(ne?e/ne:0); }
       if(!best||sc>best[0]) best=[sc,s0,lh]; } }
-  const s0=best[1], lh=best[2], lines=[];
+  const lh=best[2]; let s0=best[1]; const lines=[];
+  { /* Dec 22 (Khalaf al-Ashir's volume, blue ornate frame): the frame's inner border can be taken for a first line, every line then one
+       too low. The grid one line up or down is kept when its lines' ink is more alike (text lines carry like amounts of ink; a border row much more or much less) */
+    const dens=o=>{ const d=[]; for(let i=0;i<NL;i++){ const a=o+i*lh; let m=0,n=0; for(let y=Math.round(a+lh*0.3);y<a+lh*0.75;y++){ if(y>=0&&y<H){ m+=pr[y]; n++; } } d.push(n?m/n:0); } const q=[...d].sort((u,v)=>u-v), md=q[q.length>>1]||1e-6; return d.filter(v=>v<md*0.45||v>md*1.9).length; };
+    const b0=dens(s0); let bs=s0, bb=b0; for(const k of [-1,1]){ const o=s0+k*lh; if(o<-lh*0.3||o+NL*lh>H+lh*0.3) continue; const b=dens(o); if(b<bb){ bb=b; bs=o; } } s0=bs; }
   // how clearly the page is fifteen lines: ink in the lines' middles against ink between them (a book's own denser text is not)
   let cm=0,ce=0; for(let i=0;i<NL;i++){ const a=s0+i*lh; for(let y=Math.round(a+lh*0.3);y<a+lh*0.75;y++) if(y>=0&&y<H) cm+=pr[y]; for(let y=Math.round(a-lh*0.08);y<a+lh*0.08;y++) if(y>=0&&y<H) ce+=pr[y]; }
   const contrast=(cm/0.45)/((ce/0.16)+1e-6); for(let i=0;i<NL;i++) lines.push([s0+i*lh,s0+(i+1)*lh]);
