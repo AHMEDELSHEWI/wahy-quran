@@ -230,43 +230,41 @@ function analyze(D,spec){ const T={}; const tries=[null,[0.47,0,1,0.62],[0,0,0.5
    read poorly (Khalaf al-Ashir's ornate rings), the words of a sibling read well are carried over: its text block is laid on this
    picture (shift and scale from the frame, the rows of ink and the empty columns between words), and the notes of this page's own
    margin are tied again to the carried words. */
-function alignTo(D,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Array(N), col=new Uint8Array(N);
+function alignTo(D,E,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Array(N), col=new Uint8Array(N);
   for(let i=0,j=0;j<N;i+=4,j++){ const r=data[i],g=data[i+1],b=data[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r+g+b)/3;
     if(l<140&&mx-mn<80) ink[j]=1; else if(mx-mn>=55&&l<232) col[j]=1; }
-  if(!sib||!sib.frame||!sib.asp||!own||!own.frame) return null;
-  const [fx0,fy0,fx1]=sib.frame, sw=fx1-fx0, as=sib.asp, U0=(own.frame[2]-own.frame[0])*W, X00=own.frame[0]*W;
-  const sl=sib.lines.map(([a,b])=>[(a-fy0)*as/sw,(b-fy0)*as/sw]), lhu=(sl[sl.length-1][1]-sl[0][0])/sl.length;   // the lines in frame widths
-  const xa=Math.round(X00+U0*0.04), xb=Math.round(X00+U0*0.96), P=new Float32Array(H); for(let y=0;y<H;y++){ let s=0; for(let x=xa;x<xb;x++) s+=ink[y*W+x]; P[y]=s; }
-  const CP=new Float64Array(H+1); for(let y=0;y<H;y++) CP[y+1]=CP[y]+P[y];
-  const mean=(a,b)=>{ a=Math.max(0,Math.round(a)); b=Math.min(H-1,Math.round(b)); if(b<a) return 0; return (CP[b+1]-CP[a])/(b-a+1); };
-  // the rows: the middle of each carried line is dark, the boundaries between lines are light
-  const rowSc=(Y0,U)=>{ let m=0,g=0; for(let i=0;i<sl.length;i++){ const a=Y0+sl[i][0]*U, b=Y0+sl[i][1]*U, h=b-a; m+=mean(a+h*0.3,b-h*0.3); if(i) g+=mean(a-h*0.06,a+h*0.06); } const n=sl.length, a0=Y0+sl[0][0]*U, bN=Y0+sl[n-1][1]*U, h0=(bN-a0)/n, out=(mean(a0-h0*0.45,a0-h0*0.08)+mean(bN+h0*0.08,bN+h0*0.45))/2;   /* just above the first line and under the last the page is empty: a grid one line off is refused */
-    return m/n-1.5*g/Math.max(1,n-1)-1.5*out; };
-  // the frames differ between the volumes (each its own ornament), and the scans differ in their proportions: the height is found
-  // from the pitch of the text's own lines, the width from the text block's edges and the empty columns between its words
-  const lh0=lhu*U0, yc=own.frame[1]*H; let R=null;
-  for(let k=0.85;k<=1.1501;k+=0.004){ const V=U0*k; for(let Y0=Math.round(yc-lh0*2.5);Y0<=yc+lh0*2.5;Y0++){ const sc=rowSc(Y0,V); if(!R||sc>R.s) R={s:sc,Y0,V}; } }
-  const cutsOf=it=>{ const c=[]; for(let i=1;i<it.length;i++){ const u=it[i-1], v=it[i]; if(u[4]!==v[4]||String(u[0]).startsWith('B:')||String(v[0]).startsWith('B:')) continue; c.push([(u[2]+v[3])/2,u[4],u[5]]); } return c; };
-  const C=cutsOf(sib.items).map(([x,y0,y1])=>[(x-fx0)/sw,(y0-fy0)*as/sw,(y1-fy0)*as/sw]);
-  const cost=(X0,Y0,U,V)=>{ let s=0; for(const [u,a,b] of C){ const x=Math.round(X0+u*U); if(x<1||x>=W-1) { s+=50; continue; } const h=(b-a)*V, ya=Math.max(0,Math.round(Y0+a*V+h*0.18)), yb=Math.min(H-1,Math.round(Y0+b*V-h*0.12)); for(let y=ya;y<=yb;y+=2){ const j=y*W+x; s+=ink[j]+ink[j-1]+ink[j+1]; } } return s; };
-  let fit={c:1e18}, dbg=''; const dl=Math.max(1,Math.round(R.V*lhu*0.12)), sx0=Math.min(...C.map(c=>c[0]))||0, sx1=Math.max(...C.map(c=>c[0]))||1;
-  // across, first way: the text block's own edges (its lines are justified to one width), from the columns of ink inside the frame
-  { const ya=Math.round(R.Y0+sl[0][0]*R.V), yb=Math.round(R.Y0+sl[sl.length-1][1]*R.V), ca=Math.max(0,Math.round(own.frame[0]*W-W*0.03)), cb=Math.min(W-1,Math.round(own.frame[2]*W+W*0.03)), Q=new Float32Array(W);
-    for(let y=Math.max(0,ya);y<Math.min(H,yb);y++) for(let x=ca;x<=cb;x++) Q[x]+=ink[y*W+x];
-    const th=Math.max(3,(yb-ya)*0.02), run=Math.round(W*0.012); let tx0=-1, tx1=-1;
-    for(let x=ca;x<=cb-run;x++){ let ok=true; for(let q=0;q<run;q++) if(Q[x+q]<th){ ok=false; break; } if(ok){ tx0=x; break; } }
-    for(let x=cb;x>=ca+run;x--){ let ok=true; for(let q=0;q<run;q++) if(Q[x-q]<th){ ok=false; break; } if(ok){ tx1=x; break; } }
-    const its=sib.items.filter(it=>!String(it[0]).startsWith('B:')&&!String(it[0]).startsWith('S:')&&it[2]!=null);
-    if(tx0>0&&tx1>tx0&&its.length){ const s0=(Math.min(...its.map(i=>i[2]))-fx0)/sw, s1=(Math.max(...its.map(i=>i[3]))-fx0)/sw, U=(tx1-tx0)/Math.max(0.1,s1-s0), X0=tx0-s0*U, dm=Math.round(U*0.015);
-      for(let k=0.99;k<=1.0101;k+=0.005){ const U2=U*k, xc2=X0-(U2-U)*(s0+s1)/2; for(let dx=-dm;dx<=dm;dx++) for(let dy=-dl;dy<=dl;dy+=2){ const c=cost(xc2+dx,R.Y0+dy,U2,R.V); if(c<fit.c) fit={c,X0:xc2+dx,Y0:R.Y0+dy,U:U2,V:R.V}; } }
-      dbg='e '+tx0+'-'+tx1+' c'+(fit.c/Math.max(1,C.length)).toFixed(2); } else dbg='e none'; }
-  // across, second way: the block's middle on the frame's middle, the width searched by the cuts
-  if(!spec.sibEdge){ const dxm=Math.round(U0*0.06); let f2={c:1e18}; for(let k=0.86;k<=1.1401;k+=0.01){ const U=U0*k, xc=X00+U0/2-((sx0+sx1)/2)*U; for(let dx=-dxm;dx<=dxm;dx+=3){ const c=cost(xc+dx,R.Y0,U,R.V); if(c<f2.c) f2={c,X0:xc+dx,Y0:R.Y0,U,V:R.V}; } }
-    for(let k=0.99;k<=1.0101;k+=0.0025){ const U=f2.U*k; for(let dx=-4;dx<=4;dx++) for(let dy=-dl;dy<=dl;dy+=2){ const c=cost(f2.X0+dx-(U-f2.U)*(sx0+sx1)/2,R.Y0+dy,U,R.V); if(c<f2.c) f2={c,X0:f2.X0+dx-(U-f2.U)*(sx0+sx1)/2,Y0:R.Y0+dy,U,V:R.V}; } }
-    dbg+=' m c'+(f2.c/Math.max(1,C.length)).toFixed(2); if(f2.c<fit.c) fit=f2; }
-  if(!(fit.c<1e17)) return null;
-  for(let dx=-2;dx<=2;dx++) for(let dy=-2;dy<=2;dy++){ const c=cost(fit.X0+dx,fit.Y0+dy,fit.U,fit.V); if(c<fit.c) fit=Object.assign({},fit,{c,X0:fit.X0+dx,Y0:fit.Y0+dy}); }
-  const {X0,Y0,U,V}=fit, mx=x=>+((X0+(x-fx0)/sw*U)/W).toFixed(4), my=y=>+((Y0+(y-fy0)*as/sw*V)/H).toFixed(4);
+  if(!E||!sib||!sib.frame||!sib.lines||!sib.lines.length||!own) return null;
+  const Ws=E.W, Hs=E.H, ie=(x,y)=>{ const i=(y*Ws+x)*4, r=E.data[i],g=E.data[i+1],b=E.data[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b); return (r+g+b)/3<140&&mx-mn<80?1:0; };
+  // the sibling's text block (its fifteen lines, a little wider), in its own pixels
+  const L0=sib.lines[0][0]*Hs, L1=sib.lines[sib.lines.length-1][1]*Hs, lhs=(L1-L0)/sib.lines.length;
+  const bx0=Math.max(0,Math.round(sib.frame[0]*Ws)), bx1=Math.min(Ws-1,Math.round(sib.frame[2]*Ws)), by0=Math.max(0,Math.round(L0-lhs*0.2)), by1=Math.min(Hs-1,Math.round(L1+lhs*0.2));
+  const sR=new Float32Array(by1-by0+1), sC=new Float32Array(bx1-bx0+1);
+  for(let y=by0;y<=by1;y++) for(let x=bx0;x<=bx1;x++) if(ie(x,y)){ sR[y-by0]++; sC[x-bx0]++; }
+  // matching a profile of the sibling inside this picture's own profile: scale and shift with the best correlation
+  const sm=v=>{ const o=new Float32Array(v.length); for(let i=0;i<v.length;i++){ let t=0,n=0; for(let k=-2;k<=2;k++){ const j=i+k; if(j>=0&&j<v.length){ t+=v[j]; n++; } } o[i]=t/n; } return o; };
+  const ncc=(S,T,k,t)=>{ let n=0,ss=0,tt=0,st=0,sa=0,ta=0; const step=Math.max(1,Math.floor(S.length/400));
+    for(let i=0;i<S.length;i+=step){ const p=t+i*k, j=Math.floor(p); if(j<0||j>=T.length-1) return -2; const f=p-j, tv=T[j]*(1-f)+T[j+1]*f, sv=S[i]; n++; sa+=sv; ta+=tv; ss+=sv*sv; tt+=tv*tv; st+=sv*tv; }
+    const cs=ss-sa*sa/n, ct=tt-ta*ta/n; return cs>0&&ct>0?(st-sa*ta/n)/Math.sqrt(cs*ct):-2; };
+  const fit1=(S,T,k0)=>{ let b={c:-3}; for(let k=k0*0.85;k<=k0*1.15;k+=k0*0.005) for(let t=-Math.round(S.length*0.2);t<T.length-S.length*k*0.8;t+=2){ const c=ncc(S,T,k,t); if(c>b.c) b={c,k,t}; }
+    for(let k=b.k-k0*0.006;k<=b.k+k0*0.006;k+=k0*0.001) for(let t=b.t-3;t<=b.t+3;t+=0.5){ const c=ncc(S,T,k,t); if(c>b.c) b={c,k,t}; } return b; };
+  const k0=W/Ws;
+  // down first, from the rows of the middle columns of this picture (the text surely covers them), then across within those rows
+  const tR0=new Float32Array(H); for(let y=0;y<H;y++){ let t=0; for(let x=Math.round(W*0.3);x<W*0.7;x++) t+=ink[y*W+x]; tR0[y]=t; }
+  const sRm=new Float32Array(by1-by0+1); { const xa=Math.round(bx0+(bx1-bx0)*0.25), xb=Math.round(bx0+(bx1-bx0)*0.75); for(let y=by0;y<=by1;y++) for(let x=xa;x<=xb;x++) if(ie(x,y)) sRm[y-by0]++; }
+  const FY=fit1(sm(sRm),sm(tR0),k0), Y0=FY.t, ky=FY.k;
+  // across: the cuts between the sibling's words fall on empty columns here, and the middles of its words on ink
+  const its=sib.items.filter(it=>it[2]!=null&&!String(it[0]).startsWith('B:')&&!String(it[0]).startsWith('S:')), cu=[], mid=[];
+  for(let i=0;i<its.length;i++){ const v=its[i], ya2=Math.round(Y0+(v[4]*Hs-by0)*ky), yb2=Math.round(Y0+(v[5]*Hs-by0)*ky), h=yb2-ya2, r0=Math.max(0,Math.round(ya2+h*0.2)), r1=Math.min(H-1,Math.round(yb2-h*0.15));
+    mid.push([((v[2]+v[3])/2)*Ws-bx0,r0,r1]); const u=its[i-1]; if(u&&u[4]===v[4]) cu.push([((u[2]+v[3])/2)*Ws-bx0,r0,r1]); }
+  const colInk=(x,r0,r1)=>{ x=Math.round(x); if(x<1||x>=W-1) return -1; let t=0,n=0; for(let y=r0;y<=r1;y+=2){ const j=y*W+x; t+=ink[j]+ink[j-1]+ink[j+1]; n+=3; } return n?t/n:0; };
+  const xs=(X,k)=>{ let c=0,m=0; for(const [x,r0,r1] of cu){ const v=colInk(X+x*k,r0,r1); c+=v<0?1:v; } for(const [x,r0,r1] of mid){ const v=colInk(X+x*k,r0,r1); m+=v<0?0:v; } return m/Math.max(1,mid.length)-c/Math.max(1,cu.length); };
+  const bw=bx1-bx0; let FX={c:-9};
+  for(let k=k0*0.85;k<=k0*1.15;k+=k0*0.004) for(let X=-Math.round(bw*0.1);X<=W-bw*k*0.9;X+=3){ const c=xs(X,k); if(c>FX.c) FX={c,t:X,k}; }
+  for(let k=FX.k-k0*0.005;k<=FX.k+k0*0.005;k+=k0*0.001) for(let X=FX.t-4;X<=FX.t+4;X++){ const c=xs(X,k); if(c>FX.c) FX={c,t:X,k}; }
+  const X0=FX.t, kx=FX.k;
+  const dbg='x'+FX.c.toFixed(2)+' y'+FY.c.toFixed(2)+' k'+(kx/k0).toFixed(3)+'/'+(ky/k0).toFixed(3);
+  if(FX.c<0.15||FY.c<0.5) return {fail:dbg};
+  const mx=x=>+((X0+(x*Ws-bx0)*kx)/W).toFixed(4), my=y=>+((Y0+(y*Hs-by0)*ky)/H).toFixed(4), fx0=sib.frame[0], fy0=sib.frame[1], fx1=sib.frame[2], fit={c:0};
   const items=sib.items.map(([k,w,x0,x1,y0,y1])=>String(k).startsWith('B:')||String(k).startsWith('S:')?[k,w,x0==null?x0:mx(x0),x1==null?x1:mx(x1),my(y0),my(y1)]:[k,w,mx(x0),mx(x1),my(y0),my(y1)]);
   const lines=sib.lines.map(([a,b])=>[my(a),my(b)]);
   // how clean the cuts fall here
@@ -280,7 +278,7 @@ function alignTo(D,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Array(
   for(const n of (own.notes||[]).slice().sort((a,b)=>a[3]-b[3])){ const li=liOf(n[3]*H+lh*0.4); let pick=null, pd=1e9;
     for(const o of cand){ if(used.has(o)) continue; const dd=li-o.li; if(dd<-1||dd>3) continue; const d=dd<0?-dd*1.5:dd*0.3, sc=d*4-o.c*10+(o.m||o.c?0:2.5)+(o.ord<lastOrd?4:0); if(sc<pd){ pd=sc; pick=o; } }
     if(pick){ used.add(pick); lastOrd=pick.ord; notes.push([pick.it[0],pick.it[1],n[2],n[3],n[4],n[5]]); } }
-  const stat=Object.assign({},sib.stat,{cuts,clean,notes:notes.length,sib:1,sibFit:+(fit.c/Math.max(1,C.length)).toFixed(2),sibDbg:dbg});
+  const stat=Object.assign({},sib.stat,{cuts,clean,notes:notes.length,sib:1,sibFit:+((FX.c+FY.c)/2).toFixed(3),sibDbg:dbg});
   return {v:sib.v,lines,items,notes,frame:[mx(fx0),my(fy0),mx(fx1),my(sib.frame[3])],stat,asp:+(H/W).toFixed(5)}; }
 
 // ---------------- the worker ----------------
@@ -289,8 +287,9 @@ let LAST=null; const IMGS=[];
 self.onmessage=async e=>{ const {id,urls,bmp,spec,aw,align,sib,own}=e.data; let err='';
   const draw=b=>{ const s=Math.min(1,(aw||1000)/b.width), W=Math.round(b.width*s), H=Math.round(b.height*s), c=new OffscreenCanvas(W,H), x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); return {data:d.data,W,H}; };
   const read=async (b,u)=>{ const D=draw(b); IMGS.unshift({u,D}); IMGS.length=Math.min(IMGS.length,3); return analyze(D,spec); };
-  if(align){ try{ let D=(IMGS.find(q=>q.u===urls[0])||{}).D||null; if(!D){ const u=urls[0].split('#')[0]; const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok) throw new Error('http '+r.status); D=draw(await createImageBitmap(await r.blob())); IMGS.unshift({u:urls[0],D}); IMGS.length=Math.min(IMGS.length,3); }
-      const a=alignTo(D,sib,own,spec); if(a){ a.q=+score(a).toFixed(3); const cl=a.stat.cuts?a.stat.clean/a.stat.cuts:0; a.ok=a.q>=0.7||(a.stat.ringsFound>=3&&rwOf(a.stat)>=0.8&&cl>=0.85); a.tries=['sib q'+a.q+' fit'+a.stat.sibFit+' '+a.stat.sibDbg]; }
+  const img=async u0=>{ let D=(IMGS.find(q=>q.u===u0)||{}).D||null; if(D) return D; const u=u0.split('#')[0]; const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok) throw new Error('http '+r.status); D=draw(await createImageBitmap(await r.blob())); IMGS.unshift({u:u0,D}); IMGS.length=Math.min(IMGS.length,3); return D; };
+  if(align){ try{ const D=await img(urls[0]), E=await img(urls[1]);
+      const a=alignTo(D,E,sib,own,spec); if(a&&a.fail){ self.postMessage({id,err:'fit '+a.fail}); return; } if(a){ a.q=+score(a).toFixed(3); const cl=a.stat.cuts?a.stat.clean/a.stat.cuts:0; a.ok=a.q>=0.7||(a.stat.ringsFound>=3&&rwOf(a.stat)>=0.8&&cl>=0.85); a.tries=['sib q'+a.q+' fit'+a.stat.sibFit+' '+a.stat.sibDbg]; }
       self.postMessage({id,r:a}); }catch(x){ self.postMessage({id,err:String(x&&x.message||x)}); } return; }
   try{ if(bmp){ self.postMessage({id,r:await read(bmp)}); return; }
     for(let round=0;round<3;round++){ if(round) await new Promise(z=>setTimeout(z,2000*round));   // the archive is sometimes busy: two more rounds
@@ -327,7 +326,7 @@ async function page(o){ const key=o.key+':v'+VER+(o.tag?':'+o.tag:''); if(o.fres
       const nb=r=>(r.stat&&r.stat.bad||[]).length, weak=r=>r.ok===false||nb(r)>=2;
       const why=t=>{ (m.r.tries||(m.r.tries=[])).push('sib: '+t); };
       if(o.sib&&m.u&&weak(m.r)){ try{ const S=await page(o.sib), sr=S&&!S.err?S:null;   // a sibling volume printed from the same pages, read better
-          if(!sr) why('none '+(S&&S.err)); else if(!sr.asp||nb(sr)>=nb(m.r)) why('not better '+nb(sr)); else { const a=await run({align:1,urls:[m.u],sib:sr,own:m.r,spec:Object.assign({},sp,{sibEdge:o.sib.edge?1:0}),aw:o.aw||1000});
+          if(!sr) why('none '+(S&&S.err)); else if(!sr.src||nb(sr)>=nb(m.r)) why('not better '+nb(sr)); else { const a=await run({align:1,urls:[m.u,sr.src],sib:sr,own:m.r,spec:Object.assign({},sp,{sibEdge:o.sib.edge?1:0}),aw:o.aw||1000});
             if(!a.r) why('align '+a.err); else if(o.sib.force||a.r.ok!==false&&a.r.stat.cuts&&a.r.stat.clean/a.r.stat.cuts>=0.8){ a.r.src=m.u; a.r.own={q:m.r.q,bad:m.r.stat.bad}; a.r.tries=(m.r.tries||[]).concat(a.r.tries||[]); m.r=a.r; } else why('refused q'+a.r.q+' clean '+a.r.stat.clean+'/'+a.r.stat.cuts+' fit '+a.r.stat.sibFit+' '+a.r.stat.sibDbg); } }catch(e){ why('err '+e); } }
       else if(o.sib) why('kept');
       MEM.set(key,m.r); put(key,m.r); return chk(m.r); }
