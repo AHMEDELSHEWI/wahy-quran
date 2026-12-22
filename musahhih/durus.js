@@ -2,6 +2,7 @@
 // والشيخ صابر عبد الحكم «برنامج تصحيح التلاوة» على إذاعة القرآن/المجد (آيات محددة).
 // تشغيل من يوتيوب فقط (embed/link)، لا نسخ لأي فيديو. الأزرار تستعمل نفس مشغّل ada.js (data-ada).
 window.Durus=(()=>{
+  // (ytLink below is the one place that opens a YouTube episode: outside the program, in the YouTube app)
   let SW=null, SB=null, TK=null, loading=null;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
@@ -32,6 +33,12 @@ window.Durus=(()=>{
   const rowsAt=k=>(TK&&TK.items&&TK.items[k]||[]).concat((RK()!=='hafs'&&TK&&TK.riw&&TK.riw[RK()]&&TK.riw[RK()][k]||[]).concat(TK&&TK.riw&&TK.riw.multi&&TK.riw.multi[k]||[]).map(r=>{ r.riw=1; return r; }));
   function WHO(r){ const w=TK&&TK.who&&TK.who[r[0]];
     return r[2]===1?'الشيخ صابر عبد الحكم'+(r[9]?'، الحلقة '+AR(r[9]):''):r[2]===2?'د. أيمن سويد':r[2]===3?(w||'مشايخ برنامج «طرق القراءة الصحيحة»'):r[2]===4?'أ. د. أحمد عيسى المعصراوي':r[2]===6?'الشيخ عدنان العرضي في شرح الشاطبية':(w||'برنامج «تصحيح التلاوة» على قناة المجد'); }
+  // his rule: nothing with ads inside the program. He has YouTube Premium in the YouTube app, so the sheikh's voice opens there
+  // (a plain link: the APK hands any outside address to Android, the browser to the app), never in a player inside our page.
+  // From a few seconds before the correction, so the caller's mistake is heard first.
+  function ytLink(id,t,label){ t=Math.max(0,Math.round(t||0));
+    return '<a class="play" style="text-decoration:none;display:inline-block;margin-top:4px" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+(t?'&t='+t+'s':'')+'">▶ '+(label||'اسمع الشيخ')+'<span class="small"> · من '+mmss(t)+' في يوتيوب</span></a>'; }
+  const startOf=r=>r[10]!=null&&r[11]!=null?r[10]:Math.max(0,r[1]-(r[5]?8:3));
   const mmss=t=>AR(Math.floor(t/60))+':'+AR(String(t%60).padStart(2,'0'));
   function talkRows(a,word){ if(!TK||!TK.items) return []; const L=rowsAt(a.s+':'+a.a).slice(), w=norm(word);
     if(w) L.sort((x,y)=>(norm(y[3]).includes(w)||w.includes(norm(y[3])))-(norm(x[3]).includes(w)||w.includes(norm(x[3])))); return L; }
@@ -39,11 +46,11 @@ window.Durus=(()=>{
     const one=r=>{ const mine=w&&r[3]&&(norm(r[3]).includes(w)||w.includes(norm(r[3])));
       return '<div style="margin:6px 0;padding:6px 8px;border-radius:8px;background:'+(mine?'#fff8e1':'#f7faf8')+'"><div><b>«'+esc(r[3])+'»</b> · '+esc(KN[r[4]]||'تنبيه')+' · <span class="small">'+esc(WHO(r))+'</span></div>'
         +(r[5]&&r[6]?'<div><span class="small">أخطأ المتصل:</span> '+esc(r[6])+'</div>':'')+'<div><span class="small">'+(r[5]?'التصحيح:':'التنبيه:')+'</span> '+esc(r[7])+'</div>'
-        +'</div>'; };
+        +ytLink(r[0],startOf(r))+'</div>'; };
     let h=L.slice(0,4).map(one).join(''); if(L.length>4) h+='<details><summary>بقية التصحيحات في هذه الآية ('+AR(L.length-4)+')</summary>'+L.slice(4).map(one).join('')+'</details>';
     return h+'<div id="'+box+'"></div>'; }
   // قسم صغير داخل لوحة الكلمة: درس الصفحة + حلقة الشيخ صابر لهذه الآية
-  function wordHTML(a,page,word){ if(!ready()) return ''; const TL=talkRows(a,word), TH=TL.length?'<h4 style="margin:14px 0 4px">'+(window.ICO?ICO.review:'')+' تصحيحات الشيوخ في هذه الآية ('+AR(TL.length)+')</h4><div class="err ada" style="border-color:#b26a00">'+talkHTML(TL,word,'durt')+'<div class="small">ملخّص بعبارتنا لما قاله الشيخ في حلقات تصحيح التلاوة.</div></div>':'';
+  function wordHTML(a,page,word){ if(!ready()) return ''; const TL=talkRows(a,word), TH=TL.length?'<h4 style="margin:14px 0 4px">'+(window.ICO?ICO.review:'')+' تصحيحات الشيوخ في هذه الآية ('+AR(TL.length)+')</h4><div class="err ada" style="border-color:#b26a00">'+talkHTML(TL,word,'durt')+'<div class="small">ملخّص بعبارتنا لما قاله الشيخ في حلقات تصحيح التلاوة. «اسمع الشيخ» يفتح الحلقة في تطبيق يوتيوب عند موضع التصحيح.</div></div>':'';
     const sw=swPage(page).slice(0,2), sb=sbAyah(a.s,a.a).slice(0,2); if(!sw.length&&!sb.length) return TH;
     let h=TH+'<h4 style="margin:14px 0 4px">'+(window.ICO?ICO.book:'')+' دروس الشيوخ في هذا الموضع</h4><div class="err ada" style="border-color:#2e7d32">';
     if(sw.length) h+='<div><span class="t">د. أيمن سويد — درس هذه الصفحة</span></div><div class="adal">'+sw.map(e=>swBtn(e,'durw')).join('')+'</div>';
@@ -91,7 +98,7 @@ window.Durus=(()=>{
     return rowsAt(a.s+':'+a.a).some(r=>r[5]&&r[8]>=1&&ks.includes(r[4])&&norm(r[3]).split(' ').includes(w)&&(RK()==='hafs'||r.riw||['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4]))); }
   function noteHTML(a,word,kind,names){ const c=noteFor(a,word,kind); if(!c) return ''; const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
     return '<div class="small" style="margin-top:6px;padding:6px 8px;border-radius:8px;background:#fff8e1;color:#4e342e"><b>تصحيح الشيخ</b> ('+esc(WHO(r))+(c.here?'':'، في «'+esc(r[3])+'» من '+esc(n)+' '+AR(ay))+'): '
-      +(r[6]?'الخطأ: '+esc(String(r[6]).replace(/[.،؛ ]+$/,''))+'. الصواب: ':'')+esc(r[7])+'</div>'; }
+      +(r[6]?'الخطأ: '+esc(String(r[6]).replace(/[.،؛ ]+$/,''))+'. الصواب: ':'')+esc(r[7])+'<div>'+ytLink(r[0],startOf(r))+'</div></div>'; }
   let NOTEIX=null;
   function clipHTML(a,word,kind,box,names){ const c=clipFor(a,word,kind); if(!c||!c.r[12]) return noteHTML(a,word,kind,names); const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
     const who=r[2]===1?'الشيخ صابر عبد الحكم':'د. أيمن سويد';
@@ -99,5 +106,5 @@ window.Durus=(()=>{
     return '<div style="margin-top:6px"><button class="play" data-ada="'+esc(r[0])+'" data-t="'+r[10]+'" data-e="'+r[11]+'" data-box="'+box+'">▶ اسمع تصحيح الشيخ<span class="small"> · '+AR(r[11]-r[10])+' ثانية</span></button>'
       +'<div class="small">'+what+'، ويصحّحه '+who+'.'+(r[6]?' الخطأ: '+esc(r[6]):'')+'</div><div id="'+box+'"></div></div>'; }
   function pageTalks(list){ const out=[]; for(const a of list) for(const r of talkRows(a,'')) out.push([a,r]); return out; }
-  return {load,ready,swPage,sbAyah,wordHTML,pageHTML,talkRows,pageTalks,clipFor,clipHTML,noteFor,noteHTML,pit};
+  return {load,ready,swPage,sbAyah,wordHTML,pageHTML,talkRows,pageTalks,clipFor,clipHTML,noteFor,noteHTML,pit,yt:ytLink};
 })();
