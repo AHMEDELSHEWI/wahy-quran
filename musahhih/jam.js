@@ -487,15 +487,15 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 #jamD .ps span.p1{background:#fff2c2;color:var(--ink)}
 #jamD .ok{margin:10px 2px 2px;font-size:15px;color:var(--soft)}
 #jamD .ok b{color:var(--green)}
-#jamD .it{border-top:1px solid var(--line);padding:9px 0 10px}
-#jamD .it .h{display:block;width:100%;text-align:start;font:inherit;font-size:17px;line-height:1.75;border:0;background:none;padding:0;color:var(--ink)}
-#jamD .it .no{display:inline-block;min-width:24px;height:24px;line-height:24px;border-radius:12px;background:var(--green);color:#fff;font-size:14px;text-align:center;padding:0 4px;box-sizing:border-box;margin-inline-end:6px}
+#jamD .it{border-top:1px solid var(--line);padding:3px 0 5px;line-height:2.15}
+#jamD .it .ln button{display:inline;min-height:0;font:inherit;font-size:16px;border:0;border-radius:8px;background:none;padding:0;margin:0;color:var(--ink);text-align:start}
+#jamD .it .no{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:11px;background:var(--green);color:#fff;font-size:13px;text-align:center;padding:0 4px;box-sizing:border-box;margin-inline-end:6px}
 #jamD .it .h b{color:var(--green)}
-#jamD .it .h small{color:var(--soft);font-size:14px}
-#jamD .it .ln{line-height:2.15;margin-top:1px}
-#jamD .it .ln button{display:inline;font:inherit;border:0;background:none;padding:0;margin-inline-end:12px;color:var(--soft);font-size:14.5px;text-align:start}
-#jamD .it .ln u{text-decoration:none;font-family:'Amiri Quran Local',serif;color:#b3261e;font-size:22px;padding-inline-end:3px}
-#jamD .it .ln button[aria-expanded=true]{background:#f3f8f5;border-radius:8px}
+#jamD .it .ln small{color:var(--soft);font-size:14px}
+#jamD .it .ln u{text-decoration:none;font-family:'Amiri Quran Local',serif;color:#b3261e;font-size:21px;padding-inline:2px 5px}
+#jamD .it .ln u.k{color:var(--ink)}
+#jamD .it .ln [data-z]{white-space:nowrap}
+#jamD .it .ln button[aria-expanded=true]{background:#eaf4ee}
 #jamD .it .fl{border:1px solid var(--line);border-radius:12px;padding:6px 10px 12px;margin:4px 0;line-height:2.3}
 #jamD .it .fl i{font-style:normal;color:#b3261e}
 #jamD .rv{font-size:13px;color:#8a5a00;border:1px solid #e7cf9b;border-radius:9px;padding:1px 7px;white-space:nowrap}
@@ -538,6 +538,8 @@ function head(){ const d=dlg(), whole=S.w1===0&&S.w2==null;
   let h=''; for(let a=S.a1;a<=S.a2;a++) W(A(S.s,a)).forEach((t,w)=>{ const on=!(a===S.a1&&w<S.w1||a===S.a2&&S.w2!=null&&w>S.w2); h+='<span data-w="'+a+':'+w+'"'+(on?' class="on"':'')+'>'+esc(t)+'</span> '; });
   d.querySelector('#jamT').innerHTML=h; }
 
+// اختصار أسماء الأوجه في سطر البند، وشرحها في «ما لا يشمله الجمع ومعاني الاختصار»
+const sh=t=>t.replace(/(قصر|توسط|إشباع|فويق القصر|فويق التوسط) المنفصل(?! والمتصل)/g,'$1').replace(/(صلة|إسكان) ميم الجمع/g,'$1 الميم');
 const NM=m=>K.names(m,SYS());
 const PRE={hwq:'وقف حمزة: ',hw:'وقفًا: ',ha_sakt:''};
 // كلمات البند التي فيها خلاف بقراءة صاحبه: كل كلمة مرة واحدة وأحكامها معها
@@ -554,16 +556,18 @@ const dsc=it=>{ const L=it.m.map(m=>[...new Set(m.d.filter(x=>!/^(بلا|الإ�
 function draw(){ const d=dlg(); const kb=kub(); head(); const O=d.querySelector('#jamO'); O.innerHTML='<div class="ok">جارٍ الجمع…</div>';
   load(kb?FILEK:FILE).then(D=>{ if(kb!==kub()) return; R=K.compute(D,words(S),S.m>0?S.m:0,SYS()); const all=LIM(); let h='<div class="ok">'+(R.ok?'<b>'+cnt(R.items.length,BAND)+'</b>، فيها '+cnt(R.pairs,WAJH)+' لـ'+AR(R.rawis)+(kb?' طريقًا':' راويًا')+' بلا نقص ولا تكرار.':'<b style="color:#b3261e">لم يكتمل التحقق من هذا المقطع، فلا تعتمد عليه.</b>')+'</div>';
     R.items.forEach((it,n)=>{ let ms=0; it.m.forEach(m=>ms|=1<<m.r); const w=kb?NM(ms).split('، ').map(n=>({n,d:''})):K.who(it.m), dd=kb?dsc(it):'', full=ms===all&&!w.some(x=>x.d);
-      const T=JamRender(R.words.map(x=>x.t),R.loci,it.p), ds=dd+' '+(w.length===1?w[0].d:''); it.T=T;
-      h+='<div class="it" data-n="'+n+'"><button class="h" data-f="'+n+'" aria-expanded="false"><span class="no">'+AR(it.n)+'</span>'+(full?'<b>'+(S.m>0?'القراء السبعة':'القراء العشرة')+'</b>':((L)=>L[0]+(L.length>1?' <small>ومعه</small> '+L.slice(1).join('، '):''))(w.map(x=>'<b>'+esc(x.n)+'</b>'+(x.d?' <small>('+esc(x.d.split(' | ').join(' أو '))+')</small>':''))))+(dd&&!full?' <small>('+esc(dd)+')</small>':'')+(it.dq.length?' <small>، اختلف المحررون في هذا الوجه</small>':'')+(it.rv?' <span class="rv">للمراجعة</span>':'')+'</button><div class="ln">';
-      const G=rows(it,T,ds); G.forEach(g=>{ g.w.forEach((r,q)=>{ h+='<button data-z="'+r.z.join()+'" data-n="'+n+'" aria-expanded="false"><u>'+esc(r.t||'—')+'</u>'+(q===g.w.length-1?esc(g.k):'')+'</button> '; }); });
-      if(!G.length) h+='<button data-f="'+n+'"><u style="color:inherit">'+esc(T[it.from])+'</u>'+(it.n>1?'':'')+'</button>'; h+='</div></div>'; });
-    h+='<div class="nt">اضغط الكلمة لترى شاهدها، واسم القارئ لترى قراءته كاملة.<details><summary>ما لا يشمله الجمع</summary>العارض للسكون، والروم والإشمام في غير وقف حمزة وهشام، '+(kb?'ومراتب المد غير الثلاث، والتكبير. وضُبط تركيب الأوجه على «مختصر قواعد التحرير» لجابر المصري و«فريدة الدهر» لمحمد إبراهيم سالم':'ومدّ عاصم خمسًا')+'. وما كُتب عليه «للمراجعة» فيه تفصيل، فاعرضه على شيخك.</details></div>';
+      const T=JamRender(R.words.map(x=>x.t),R.loci,it.p), ds=dd+' '+w.map(x=>x.d).join(' '); it.T=T; const G=rows(it,T,ds);
+      let st=null; G.forEach(g=>{ const q=g.w.findIndex(r=>r.i===it.from); if(q>=0){ st=g.w.splice(q,1)[0]; st.k=ds.includes(g.k)?'':g.k; } });
+      const zb=(r,k)=>'<button data-z="'+r.z.join()+'" data-n="'+n+'" aria-expanded="false"><u>'+esc(r.t||'—')+'</u>'+(k?'<small>'+esc(sh(k))+'</small>':'')+'</button> ';
+      h+='<div class="it" data-n="'+n+'"><div class="ln"><span class="no">'+AR(it.n)+'</span>'+(st?zb(st,''):'<button data-f="'+n+'"><u class="k">'+esc(T[it.from]||T.slice(it.from).find(Boolean)||'')+'</u></button> ')
+        +'<button class="h" data-f="'+n+'" aria-expanded="false">'+(full?'<b>'+(S.m>0?'القراء السبعة':'القراء العشرة')+'</b>':(L=>L[0]+(L.length>1?' <small>ومعه</small> '+L.slice(1).join('، '):''))(w.map(x=>'<b>'+esc(x.n)+'</b>'+(x.d?' <small>('+esc(sh(x.d.split(' | ').join(' أو ')))+')</small>':''))))+(dd&&!full?' <small>('+esc(sh(dd))+')</small>':'')+(it.dq.length?' <small>، اختلف المحررون في هذا الوجه</small>':'')+'</button> '+(st&&st.k?'<small>'+esc(sh(st.k))+'</small> ':'');
+      G.forEach(g=>g.w.forEach((r,q)=>{ h+=zb(r,q===g.w.length-1?g.k:''); })); h+=(it.rv?'<span class="rv">للمراجعة</span>':'')+'</div></div>'; });
+    h+='<div class="nt">الكلمة الأولى في البند موضع الرجوع. اضغط أي كلمة لترى شاهدها، واسم القارئ لترى قراءته كاملة.<details><summary>معاني الاختصار، وما لا يشمله الجمع</summary>القصر والتوسط والإشباع بلا قيد: في المدّ المنفصل. ولا يشمل الجمع العارضَ للسكون، ولا الرومَ والإشمام في غير وقف حمزة وهشام، '+(kb?'ولا مراتبَ المد غير الثلاث، ولا التكبير. وضُبط تركيب الأوجه على «مختصر قواعد التحرير» لجابر المصري و«فريدة الدهر» لمحمد إبراهيم سالم':'ولا مدَّ عاصم خمسًا')+'. وما كُتب عليه «للمراجعة» فيه تفصيل، فاعرضه على شيخك.</details></div>';
     O.innerHTML=h; }).catch(()=>{ O.innerHTML='<div class="ok">تعذّر تحميل بيانات الجمع، فتأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; }); }
 
 function shut(d,b){ const e=d.querySelector('.ev,.fl'), f=e&&e._b; if(e) e.remove(); d.querySelectorAll('[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false')); return f===b; }
 function flow(b){ const d=b.closest('.it'), it=R.items[+b.dataset.f]; if(shut(d,b)) return; const red=new Set(it.t.filter(x=>x.ch).map(x=>x.i)), e=document.createElement('div'); e.className='fl q'; e._b=b; b.setAttribute('aria-expanded','true');
-  e.innerHTML=(it.from?'… ':'')+it.T.slice(it.from).map((t,i)=>t?red.has(i+it.from)?'<i>'+esc(t)+'</i>':esc(t):'').filter(Boolean).join(' '); d.querySelector('.ln').before(e); }
+  e.innerHTML=(it.from?'… ':'')+it.T.slice(it.from).map((t,i)=>t?red.has(i+it.from)?'<i>'+esc(t)+'</i>':esc(t):'').filter(Boolean).join(' '); d.querySelector('.ln').after(e); }
 async function evid(b){ const d=b.closest('.it'), it=R.items[+b.dataset.n]; if(shut(d,b)) return; const e=document.createElement('div'); e.className='ev'; e._b=b; b.setAttribute('aria-expanded','true'); d.querySelector('.ln').after(e);
   const lim=LIM(), line=(a,m)=>'<div><b>'+esc(a)+'</b>: '+esc(NM(m))+'</div>', sn={}; let rv=0;
   for(const z of b.dataset.z.split(',')){ const l=R.loci[+z], t=l.t, P=PRE[t.k]||''; let used=0, h=''; t.o.forEach(o=>{ let m=0; o[1].forEach(g=>m|=g[0]); used|=m; if(m&lim) h+=line(P+o[0],m&lim); }); let c=lim&~used; (t.c||[]).forEach(g=>c|=g[0]&lim); if(c&&t.d) h+=line(P+t.d,c); if(t.r) rv=1;
