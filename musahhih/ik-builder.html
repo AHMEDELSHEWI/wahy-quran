@@ -27,7 +27,7 @@ async function ocr(S,leaf){ const N=S.br.length; for(let t=0;t<N+1;t++){ const b
     return JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); }catch(e){} } throw new Error('ocr '+leaf); }
 (async()=>{ try{
   const m=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json()), br=m.server.split('.')[0], ALL=[...new Set([m.server,...(m.workable_servers||[]),m.d1,m.d2].filter(Boolean).map(x=>x.split('.')[0]))]; log('servers '+ALL.join(' '));
-  if(BK.files){ const F={}; for(const f of m.files){ const x=f.name.match(BK.files); if(x) F[+x[1]]=f.name.replace(/\.pdf$/,''); } BK.stem=v=>F[v]; log('files '+Object.keys(F).join(',')+' of '+m.files.filter(f=>/\.pdf$/.test(f.name)).map(f=>f.name).slice(0,30).join(' | ')); }
+  if(BK.files){ const F={}; for(const f of m.files){ const x=f.name.match(BK.files); if(x&&!/_text\.pdf$/.test(f.name)) F[+x[1]]=f.name.replace(/\.pdf$/,''); } BK.stem=v=>F[v]; log('files '+Object.keys(F).join(',')+' of '+m.files.filter(f=>/\.pdf$/.test(f.name)).map(f=>f.name).slice(0,30).join(' | ')); }
   const V=[]; for(let v=1;v<=BK.nv;v++){ const stem=BK.stem(v); if(!stem){ log('no vol '+v); continue; }
     const S={item:ITEM,br:ALL.length?ALL:[br],dir:m.dir+(SUB?'/'+SUB:''),stem}; let n=0, off=0;
     try{ let pn=null; for(const h of [...ALL.map(b=>b+'.us.archive.org'+m.dir),'archive.org/download/'+ITEM]) try{ pn=await fetch('https://'+h+'/'+(SUB?encodeURIComponent2(SUB)+'/':'')+encodeURIComponent2(stem)+'_page_numbers.json').then(r=>r.json()); break; }catch(e){ log('no answer '+h.slice(0,12)); } const P=pn.pages||[]; n=P.length;
