@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>waqf probe</title>
+<style>body{font:12px sans-serif;margin:6px;background:#fff}pre{white-space:pre-wrap;margin:0;direction:ltr}</style><pre id="o"></pre><pre id="s"></pre>
+<script>
+// developer probe, not part of the program: checks the archive.org items of data/waqf-ids.json (or ?ids=a,b): is the item there, its PDFs,
+// size, and the real width of a page. ?from=&to=  &w=1 also reads widths  &raw=1 shows one item's fields. Results kept in localStorage 'wqp'.
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), s=document.getElementById('s'), log=t=>o.textContent+=t+'\n';
+const R=JSON.parse(localStorage.getItem('wqp')||'{}');
+const J=async u=>{ for(let k=0;k<4;k++){ try{ const r=await fetch(u); if(r.ok) return await r.json(); if(r.status===404) return null; }catch(e){} await new Promise(r=>setTimeout(r,1500*(k+1))); } throw new Error('net'); };
+async function one(id){ if(R[id]&&!P.get('redo')&&(!P.get('w')||R[id].w||R[id].x)) return R[id]; let q=R[id]||{}; const m=await J('https://archive.org/metadata/'+encodeURIComponent(id));
+  if(!m||!m.metadata||m.is_dark){ q={x:m&&m.is_dark?'dark':'gone'}; return R[id]=q; }
+  if(P.get('raw')){ const M=Object.assign({},m.metadata); log(JSON.stringify(M).slice(0,1500)); }
+  const F=m.files||[], pdf=F.filter(f=>/\.pdf$/i.test(f.name)&&f.source==='original'); q.n=pdf.length; q.z=pdf.reduce((a,f)=>a+(+f.size||0),0); q.c=+m.metadata.imagecount||0; q.r=m.metadata['access-restricted-item']?1:0;
+  const der=pdf.filter(f=>F.some(x=>x.original===f.name&&/_jp2\.(zip|tar)$/.test(x.name))); q.j=der.length; q.p=m.metadata.ppi||'';
+  if(P.get('w')&&pdf.length){ const f=(der[0]||pdf[0]), b=f.name.replace(/\.pdf$/i,''); 
+    try{ const u='https://'+m.server+'/BookReader/BookReaderJSIA.php?id='+encodeURIComponent(id)+'&itemPath='+encodeURIComponent(m.dir)+'&server='+m.server+'&format=jsonp&subPrefix='+encodeURIComponent(b)+'&requestUri=/details/'+encodeURIComponent(id);
+      const j=await J(u.replace('jsonp','json')); const D=(j&&j.data&&j.data.brOptions&&j.data.brOptions.data||[]).flat(); if(P.get('raw')) log('leaves '+D.length+' '+JSON.stringify(D[3])); const W=D.slice(2,-1).map(x=>+x.width).sort((a,b)=>a-b); q.w=W[W.length>>1]||0; q.l=D.length; }catch(e){ q.w=0; q.e=String(e).slice(0,40); } }
+  return R[id]=q; }
+(async()=>{ const L=P.get('ids')?P.get('ids').split(','):(await (await fetch('data/waqf-ids.json')).json()).slice(+(P.get('from')||0),+(P.get('to')||1e9)); let k=0, d=0;
+  const work=async()=>{ while(k<L.length){ const id=L[k++]; try{ await one(id); }catch(e){ log('ERR '+id+' '+e); } d++; if(d%10===0){ s.textContent=d+'/'+L.length; localStorage.setItem('wqp',JSON.stringify(R)); } } };
+  if(!P.get('show')) await Promise.all(Array.from({length:+(P.get('par')||6)},work)); localStorage.setItem('wqp',JSON.stringify(R));
+  log(L.map(id=>{ const q=R[id]; return id+(q?(q.x?':'+q.x:':'+q.n+','+Math.round(q.z/1e6)+','+q.c+','+(q.w||'')+(q.r?',R':'')+(q.j<q.n?',j'+q.j:'')):':?'); }).join(' ')); s.textContent='DONE '+d; })();
+</script>
