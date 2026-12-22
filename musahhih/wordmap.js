@@ -241,29 +241,31 @@ function alignTo(D,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Array(
   const mean=(a,b)=>{ a=Math.max(0,Math.round(a)); b=Math.min(H-1,Math.round(b)); if(b<a) return 0; return (CP[b+1]-CP[a])/(b-a+1); };
   // the rows: the middle of each carried line is dark, the boundaries between lines are light
   const rowSc=(Y0,U)=>{ let m=0,g=0; for(let i=0;i<sl.length;i++){ const a=Y0+sl[i][0]*U, b=Y0+sl[i][1]*U, h=b-a; m+=mean(a+h*0.3,b-h*0.3); if(i) g+=mean(a-h*0.06,a+h*0.06); } return m/sl.length-1.5*g/Math.max(1,sl.length-1); };
-  // the frames differ between the volumes (each its own ornament), so the scale is found from the text itself: the pitch of its lines
-  let best=null; const lh0=lhu*U0, yc=own.frame[1]*H;
-  for(let k=0.85;k<=1.1501;k+=0.005){ const U=U0*k; for(let Y0=Math.round(yc-lh0*2.5);Y0<=yc+lh0*2.5;Y0++){ const s=rowSc(Y0,U); if(!best||s>best.s) best={s,Y0,U}; } }
-  // the columns: the cuts between carried words fall on empty columns
+  // the frames differ between the volumes (each its own ornament), and the scans differ in their proportions: the height is found
+  // from the pitch of the text's own lines, the width from the text block's edges and the empty columns between its words
+  const lh0=lhu*U0, yc=own.frame[1]*H; let R=null;
+  for(let k=0.85;k<=1.1501;k+=0.004){ const V=U0*k; for(let Y0=Math.round(yc-lh0*2.5);Y0<=yc+lh0*2.5;Y0++){ const sc=rowSc(Y0,V); if(!R||sc>R.s) R={s:sc,Y0,V}; } }
   const cutsOf=it=>{ const c=[]; for(let i=1;i<it.length;i++){ const u=it[i-1], v=it[i]; if(u[4]!==v[4]||String(u[0]).startsWith('B:')||String(v[0]).startsWith('B:')) continue; c.push([(u[2]+v[3])/2,u[4],u[5]]); } return c; };
   const C=cutsOf(sib.items).map(([x,y0,y1])=>[(x-fx0)/sw,(y0-fy0)*as/sw,(y1-fy0)*as/sw]);
-  const cost=(X0,Y0,U)=>{ let s=0; for(const [u,a,b] of C){ const x=Math.round(X0+u*U); if(x<1||x>=W-1) { s+=50; continue; } const h=(b-a)*U, ya=Math.max(0,Math.round(Y0+a*U+h*0.18)), yb=Math.min(H-1,Math.round(Y0+b*U-h*0.12)); for(let y=ya;y<=yb;y+=2){ const j=y*W+x; s+=ink[j]+ink[j-1]+ink[j+1]; } } return s; };
-  // across: the text block's middle kept, then the cuts between words on empty columns
-  let fit={c:1e18}, dbg=''; const dl=Math.max(1,Math.round(lh0*0.12)), dxm=Math.round(U0*0.1), sx0=Math.min(...C.map(c=>c[0]))||0, sx1=Math.max(...C.map(c=>c[0]))||1;
-  for(let k=0.985;k<=1.0151;k+=0.005){ const U=best.U*k; const xc=X00+U0/2-((sx0+sx1)/2)*U; for(let dx=-dxm;dx<=dxm;dx+=2) for(let dy=-dl;dy<=dl;dy+=2){ const X0=xc+dx, c=cost(X0,best.Y0+dy,U); if(c<fit.c) fit={c,X0,Y0:best.Y0+dy,U}; } }
-  // a second way across: the text block's own edges (its lines are justified to one width), found from the columns of ink inside the frame
-  { const ya=Math.round(own.frame[1]*H), yb=Math.round(own.frame[3]*H), ca=Math.max(0,Math.round(own.frame[0]*W-W*0.03)), cb=Math.min(W-1,Math.round(own.frame[2]*W+W*0.03)), Q=new Float32Array(W);
+  const cost=(X0,Y0,U,V)=>{ let s=0; for(const [u,a,b] of C){ const x=Math.round(X0+u*U); if(x<1||x>=W-1) { s+=50; continue; } const h=(b-a)*V, ya=Math.max(0,Math.round(Y0+a*V+h*0.18)), yb=Math.min(H-1,Math.round(Y0+b*V-h*0.12)); for(let y=ya;y<=yb;y+=2){ const j=y*W+x; s+=ink[j]+ink[j-1]+ink[j+1]; } } return s; };
+  let fit={c:1e18}, dbg=''; const dl=Math.max(1,Math.round(R.V*lhu*0.12)), sx0=Math.min(...C.map(c=>c[0]))||0, sx1=Math.max(...C.map(c=>c[0]))||1;
+  // across, first way: the text block's own edges (its lines are justified to one width), from the columns of ink inside the frame
+  { const ya=Math.round(R.Y0+sl[0][0]*R.V), yb=Math.round(R.Y0+sl[sl.length-1][1]*R.V), ca=Math.max(0,Math.round(own.frame[0]*W-W*0.03)), cb=Math.min(W-1,Math.round(own.frame[2]*W+W*0.03)), Q=new Float32Array(W);
     for(let y=Math.max(0,ya);y<Math.min(H,yb);y++) for(let x=ca;x<=cb;x++) Q[x]+=ink[y*W+x];
     const th=Math.max(3,(yb-ya)*0.02), run=Math.round(W*0.012); let tx0=-1, tx1=-1;
     for(let x=ca;x<=cb-run;x++){ let ok=true; for(let q=0;q<run;q++) if(Q[x+q]<th){ ok=false; break; } if(ok){ tx0=x; break; } }
     for(let x=cb;x>=ca+run;x--){ let ok=true; for(let q=0;q<run;q++) if(Q[x-q]<th){ ok=false; break; } if(ok){ tx1=x; break; } }
     const its=sib.items.filter(it=>!String(it[0]).startsWith('B:')&&!String(it[0]).startsWith('S:')&&it[2]!=null);
-    if(tx0>0&&tx1>tx0&&its.length){ const s0=(Math.min(...its.map(i=>i[2]))-fx0)/sw, s1=(Math.max(...its.map(i=>i[3]))-fx0)/sw, U=(tx1-tx0)/Math.max(0.1,s1-s0), X0=tx0-s0*U;
-      let b2=null; for(let Y0=Math.round(yc-lh0*2.5);Y0<=yc+lh0*2.5;Y0++){ const sc=rowSc(Y0,U); if(!b2||sc>b2.s) b2={s:sc,Y0}; }
-      let f2={c:1e18}; const dm=Math.round(U*0.015); for(let k=0.99;k<=1.0101;k+=0.005){ const U2=U*k, xc2=X0-(U2-U)*(s0+s1)/2; for(let dx=-dm;dx<=dm;dx++) for(let dy=-dl;dy<=dl;dy+=2){ const c=cost(xc2+dx,b2.Y0+dy,U2); if(c<f2.c) f2={c,X0:xc2+dx,Y0:b2.Y0+dy,U:U2}; } }
-      dbg='e '+tx0+'-'+tx1+' of '+W+' c'+(fit.c/Math.max(1,C.length)).toFixed(2)+'/'+(f2.c/Math.max(1,C.length)).toFixed(2); if(f2.c<fit.c||spec.sibEdge) fit=f2; } else dbg='e none '+tx0+'-'+tx1; }
-  for(let dx=-2;dx<=2;dx++) for(let dy=-2;dy<=2;dy++){ const c=cost(fit.X0+dx,fit.Y0+dy,fit.U); if(c<fit.c) fit={c,X0:fit.X0+dx,Y0:fit.Y0+dy,U:fit.U}; }
-  const {X0,Y0,U}=fit, mx=x=>+((X0+(x-fx0)/sw*U)/W).toFixed(4), my=y=>+((Y0+(y-fy0)*as/sw*U)/H).toFixed(4);
+    if(tx0>0&&tx1>tx0&&its.length){ const s0=(Math.min(...its.map(i=>i[2]))-fx0)/sw, s1=(Math.max(...its.map(i=>i[3]))-fx0)/sw, U=(tx1-tx0)/Math.max(0.1,s1-s0), X0=tx0-s0*U, dm=Math.round(U*0.015);
+      for(let k=0.99;k<=1.0101;k+=0.005){ const U2=U*k, xc2=X0-(U2-U)*(s0+s1)/2; for(let dx=-dm;dx<=dm;dx++) for(let dy=-dl;dy<=dl;dy+=2){ const c=cost(xc2+dx,R.Y0+dy,U2,R.V); if(c<fit.c) fit={c,X0:xc2+dx,Y0:R.Y0+dy,U:U2,V:R.V}; } }
+      dbg='e '+tx0+'-'+tx1+' c'+(fit.c/Math.max(1,C.length)).toFixed(2); } else dbg='e none'; }
+  // across, second way: the block's middle on the frame's middle, the width searched by the cuts
+  if(!spec.sibEdge){ const dxm=Math.round(U0*0.06); let f2={c:1e18}; for(let k=0.86;k<=1.1401;k+=0.01){ const U=U0*k, xc=X00+U0/2-((sx0+sx1)/2)*U; for(let dx=-dxm;dx<=dxm;dx+=3){ const c=cost(xc+dx,R.Y0,U,R.V); if(c<f2.c) f2={c,X0:xc+dx,Y0:R.Y0,U,V:R.V}; } }
+    for(let k=0.99;k<=1.0101;k+=0.0025){ const U=f2.U*k; for(let dx=-4;dx<=4;dx++) for(let dy=-dl;dy<=dl;dy+=2){ const c=cost(f2.X0+dx-(U-f2.U)*(sx0+sx1)/2,R.Y0+dy,U,R.V); if(c<f2.c) f2={c,X0:f2.X0+dx-(U-f2.U)*(sx0+sx1)/2,Y0:R.Y0+dy,U,V:R.V}; } }
+    dbg+=' m c'+(f2.c/Math.max(1,C.length)).toFixed(2); if(f2.c<fit.c) fit=f2; }
+  if(!(fit.c<1e17)) return null;
+  for(let dx=-2;dx<=2;dx++) for(let dy=-2;dy<=2;dy++){ const c=cost(fit.X0+dx,fit.Y0+dy,fit.U,fit.V); if(c<fit.c) fit=Object.assign({},fit,{c,X0:fit.X0+dx,Y0:fit.Y0+dy}); }
+  const {X0,Y0,U,V}=fit, mx=x=>+((X0+(x-fx0)/sw*U)/W).toFixed(4), my=y=>+((Y0+(y-fy0)*as/sw*V)/H).toFixed(4);
   const items=sib.items.map(([k,w,x0,x1,y0,y1])=>String(k).startsWith('B:')||String(k).startsWith('S:')?[k,w,x0==null?x0:mx(x0),x1==null?x1:mx(x1),my(y0),my(y1)]:[k,w,mx(x0),mx(x1),my(y0),my(y1)]);
   const lines=sib.lines.map(([a,b])=>[my(a),my(b)]);
   // how clean the cuts fall here
