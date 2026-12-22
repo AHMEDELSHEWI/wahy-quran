@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=20;
+const VER=21;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -106,7 +106,7 @@ function core(D,spec){
     const offs=seeds.map(o=>((o.r[3]+o.r[4])/2-lines[o.i][0])/lh).sort((u,v)=>u-v), off=offs[offs.length>>1];
     const scan=({T,tn},thr)=>{ const out=[], best=[];
       for(let i=0;i<spec.lines.length;i++){ const ln=spec.lines[i]; if(!ln||ln.banner){ out.push([]); best.push('-'); continue; } const cy0=lines[i][0]+off*lh, xs=[], vs=[], ys=[];
-        for(let cx=tl-S*0.2;cx<=tr+S*0.2;cx+=d){ let bv=-1, by=cy0; for(let cy=cy0-lh*0.15;cy<=cy0+lh*0.15;cy+=d){ let sv=0, sm=0; const x0=cx-S/2, y0=cy-Hs/2;
+        for(let cx=tl-S*0.2;cx<=tr+S*0.2;cx+=d){ let bv=-1, by=cy0; for(let cy=cy0-lh*0.1;cy<=cy0+lh*0.1;cy+=d){ let sv=0, sm=0; const x0=cx-S/2, y0=cy-Hs/2;
             for(let gy=0;gy<gh;gy++){ const yy=Math.round(y0+gy*d); if(yy<0||yy>=H) continue; const row=yy*W; for(let gx=0;gx<gw;gx++){ const xx=Math.round(x0+gx*d); if(xx<0||xx>=W) continue; if(ink[row+xx]|col[row+xx]){ sv+=T[gy*gw+gx]; sm++; } } }
             const mu=sm/n, vn=Math.sqrt(sm*(1-mu)*(1-mu)+(n-sm)*mu*mu)||1, c=sv/(tn*vn); if(c>bv){ bv=c; by=cy; } }   /* T sums to zero, so the window's own mean drops out of the product */
           xs.push(cx); vs.push(bv); ys.push(by); }
@@ -119,12 +119,12 @@ function core(D,spec){
     const rg=A.out.map(pk=>pk.filter(p=>p[2]>=thr).map(([cx,cy,v])=>[Math.round(cx-S/2),Math.round(cx+S/2),0,0,0,v]).sort((p,q)=>q[0]-p[0]));
     let agree=0, lw=0; rg.forEach((r,i)=>{ if(WANT[i]||r.length){ lw++; if(r.length===WANT[i]) agree++; } });
     return {rg,agree,lw,S,best:A.best,thr:thr.toFixed(2),per:rg.map((r,i)=>r.length+'/'+WANT[i]).join(' ')}; }
-  { const all=[]; RG.forEach((g,i)=>g.forEach(r=>all.push({i,r,w:r[1]-r[0]})));
+  if(!spec.noT){ const all=[]; RG.forEach((g,i)=>g.forEach(r=>all.push({i,r,w:r[1]-r[0]})));
     const cl=[], seen=new Set(); for(const c of all){ const m=all.filter(o=>Math.abs(o.w-c.w)<=c.w*0.15); if(m.length<2&&!(c.w>=lh*0.75&&c.w<=lh*1.45)) continue;   /* one ring found whole is enough to make its picture from */ const key=m.map(o=>o.i+':'+o.r[0]).sort().join(); if(seen.has(key)) continue; seen.add(key); cl.push(m); }
-    const mw=m=>m.reduce((u,o)=>u+o.w,0)/m.length; cl.sort((a,b)=>mw(b)-mw(a)); let tb=null; const dbg=[]; for(const m of cl.slice(0,3)){ if(tb&&tb.agree>=tb.lw*0.7) break; const t=tmatch(m); dbg.push('S'+t.S+' n'+m.length+' thr'+t.thr+' '+t.agree+'/'+t.lw+' ('+t.per+') ['+t.best.join(' ')+']'); if(!tb||t.agree>tb.agree) tb=t; } stat.tmd=dbg.join(' ;; ');
+    const mw=m=>m.reduce((u,o)=>u+o.w,0)/m.length; cl.sort((a,b)=>mw(b)-mw(a)); let tb=null; const dbg=[]; for(const m of cl.slice(0,2)){ if(tb&&tb.agree>=tb.lw*0.7) break; const t=tmatch(m); dbg.push('S'+t.S+' n'+m.length+' thr'+t.thr+' '+t.agree+'/'+t.lw+' ('+t.per+') ['+t.best.join(' ')+']'); if(!tb||t.agree>tb.agree) tb=t; } stat.tmd=dbg.join(' ;; ');
     if(tb&&tb.agree>=Math.max(2,tb.lw*0.5)){ for(let i=0;i<RG.length;i++) RG[i]=tb.rg[i]; rmed=tb.S; stat.tm='T'+tb.S+' '+tb.agree+'/'+tb.lw+' ['+tb.best.join(' ')+']'; } else stat.tm=tb?'no '+tb.agree+'/'+tb.lw:'none'; }
   stat.rc0=RG.map((g,i)=>g.length?(i+1)+':'+g.map(r=>r[2].toFixed(2)+'/'+(r[1]-r[0])).join(' '):'').filter(Boolean).join(' | ')+' med'+rmed;
-  if(rmed&&!/^T/.test(stat.tm)) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>Math.abs((r[1]-r[0])-rmed)<=rmed*0.18+1);
+  if(rmed&&!/^T/.test(stat.tm||'')) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>Math.abs((r[1]-r[0])-rmed)<=rmed*0.18+1);
   const RELI=RG.flat().length>=3;   /* the ring reader works on this page */
   // the rings of a page are printed in one colour: where most are coloured (Damra's gold), a black round letter is not a ring (Dec 22: «فما» and «سنا» on al-Nur p355 were taken for rings and the words after them were lost)
   const rcf=RG.flat().map(r=>r[2]), RCOL=rcf.filter(v=>v>0.5).length>=3&&rcf.filter(v=>v>0.5).length>=rcf.length*0.6; stat.rcf=RG.map((g,i)=>g.length?(i+1)+':'+g.map(r=>r[2].toFixed(2)+'/'+(r[1]-r[0])).join(' '):'').filter(Boolean).join(' | ')+(RCOL?' C':''); if(RCOL) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>r[2]>0.3);
@@ -208,9 +208,9 @@ function findBox(D){ const {data,W,H}=D, m=new Uint8Array(W*H);
   if(!best||best.A>W*H*0.85) return null; const mx=W*0.012, my=H*0.008;
   return [Math.max(0,(best.x0-mx)/W),Math.max(0,(best.y0-my)/H),Math.min(1,(best.x1+mx)/W),Math.min(1,(best.y1+my)/H)].map(v=>+v.toFixed(4)); }
 function analyze(D,spec){ const T={}; const tries=[null,[0.47,0,1,0.62],[0,0,0.53,0.62],[0.47,0,1,0.5],[0,0,0.53,0.5]]; /* a page inside a book: al-Kamil (upper 62%), the Kuwaiti mushaf with the readings' tables under it (upper half) */ let best=null; const fb=findBox(D); if(fb) tries.splice(1,0,fb);
-  for(const c of tries){ let r; if(!c) r=core(D,spec); else { const X0=Math.round(c[0]*D.W), Y0=Math.round(c[1]*D.H), X1=Math.round(c[2]*D.W), Y1=Math.round(c[3]*D.H), w=X1-X0, h=Y1-Y0, d=new Uint8ClampedArray(w*h*4);
+  for(const c of tries){ let r; if(!c) r=core(D,spec); else { const sp2=c===fb?spec:Object.assign({},spec,{noT:1});   /* the ring's picture is searched on the whole page and the found box only: the fixed book crops keep the plain reading */ const X0=Math.round(c[0]*D.W), Y0=Math.round(c[1]*D.H), X1=Math.round(c[2]*D.W), Y1=Math.round(c[3]*D.H), w=X1-X0, h=Y1-Y0, d=new Uint8ClampedArray(w*h*4);
       for(let y=0;y<h;y++) d.set(D.data.subarray(((y+Y0)*D.W+X0)*4,((y+Y0)*D.W+X1)*4),y*w*4);
-      r=core({data:d,W:w,H:h},spec); const fx=v=>+(c[0]+v*(c[2]-c[0])).toFixed(4), fy=v=>+(c[1]+v*(c[3]-c[1])).toFixed(4);
+      r=core({data:d,W:w,H:h},sp2); const fx=v=>+(c[0]+v*(c[2]-c[0])).toFixed(4), fy=v=>+(c[1]+v*(c[3]-c[1])).toFixed(4);
       r.lines=r.lines.map(([a,b])=>[fy(a),fy(b)]); r.items=r.items.map(([k,w2,x0,x1,y0,y1])=>[k,w2,fx(x0),fx(x1),fy(y0),fy(y1)]); r.notes=r.notes.map(([k,w2,x0,y0,x1,y1])=>[k,w2,fx(x0),fy(y0),fx(x1),fy(y1)]); r.frame=[fx(r.frame[0]),fy(r.frame[1]),fx(r.frame[2]),fy(r.frame[3])]; r.crop=c; r.notes=[]; }   /* beside a page inside a book the margin holds the book's own text, not notes */
     r.q=+score(r).toFixed(3); (T.tries||(T.tries=[])).push((c?c.join(','):'full')+' q'+r.q+(r.stat.framed?' F':'')); if(!best||r.q>best.q) best=r; if(!c&&r.q>=0.85) break; }
   const st=best.stat, cl=st.cuts?st.clean/st.cuts:0; best.ok=best.q>=0.7||(st.ringsFound>=3&&rwOf(st)>=0.8&&cl>=0.85); best.tries=T.tries; return best; }
