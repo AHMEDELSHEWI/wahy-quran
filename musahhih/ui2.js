@@ -82,6 +82,19 @@ addEventListener('pagehide',snap); document.addEventListener('visibilitychange',
 // pinched larger: sideways fingers move the enlarged page; back at normal size they turn the page again
 if(window.visualViewport){ const zm=()=>B.classList.toggle('zoomed',visualViewport.scale>1.05); visualViewport.addEventListener('resize',zm); zm(); }
 const mo=$('moreBtn'); if(mo) mo.addEventListener('click',groupTools,true);
+// the page alone (his ask Dec 22 with Wahy, Tadarus and Taysir: «الصفحة واخدة الشاشة كلها… ولو لمست الشاشة تظهر الإعدادات»):
+// at rest only the page shows, filling the screen; a touch that lands on no word brings the two bars over the page (it does not move),
+// a second touch hides them. A word still opens its panel and a long press its meaning; while reciting, the stop button stays.
+B.classList.add('imm','calm');
+const quiet=()=>document.querySelector('dialog[open]')||[...document.querySelectorAll('.gbub')].some(x=>x.offsetParent);
+document.addEventListener('click',e=>{ const t=e.target; if(!t.closest||t.closest('button,a,input,select,textarea,label,summary,dialog,.mbar,.dock,.gbub,#mpick')) return;
+  if(!t.closest('main')&&t!==document.body&&t!==document.documentElement) return; const pg=$('page'); if(pg&&pg.dataset.swiped) return;
+  setTimeout(()=>{ if(quiet()) return; B.classList.toggle('calm'); },0); });
+// for the other readers (the library's mushafs.js and the book window): put class calm-hide on their own bars, and call
+// UI2.toggle() on a touch that lands on no word; UI2.show()/UI2.hide() set it directly
+window.UI2={toggle:()=>{ if(!quiet()) B.classList.toggle('calm'); },show:()=>B.classList.remove('calm'),hide:()=>B.classList.add('calm'),calm:()=>B.classList.contains('calm')};
+const fab=$('fab'); if(fab){ const lv=()=>B.classList.toggle('live',fab.classList.contains('on')); new MutationObserver(lv).observe(fab,{attributes:true,attributeFilter:['class']}); lv(); }
+addEventListener('resize',()=>{ try{ fitPage(); }catch(e){} });
 // the settings (his rule Dec 21: every list whole, no scrolling): opening «الإعدادات» shows the settings alone, each part one line
 // that opens in place, one at a time; closing «المزيد» brings the tiles back next time
 const SD=$('setD'), TD=$('toolsD');

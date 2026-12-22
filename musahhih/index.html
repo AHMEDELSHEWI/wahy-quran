@@ -322,6 +322,7 @@ body.ui2 #musD .mtiles{padding:6px 10px 10px;gap:6px}body.ui2 #musD .mtiles>butt
 body.ui2 #musD .wjb{font-size:14.5px;line-height:1.65;padding:6px 10px}body.ui2 #musD .wjr{margin-top:4px}body.ui2 #musD .wjc{gap:4px;margin:2px 0}body.ui2 #musD .wj{padding:3px 10px;font-size:14px}
 body.ui2{overflow-x:hidden}body.ui2 .riwtop,body.ui2 #prepL,body.ui2 #hmCurBar{display:none!important}body.ui2 .riwn:not(:has([data-ts])){display:none!important}body.ui2 #musD #musF{display:flex;padding:2px 10px}body.ui2 #musD #musF[hidden]{display:none}body.ui2 #musD #musF button{flex:1;min-height:32px;font-size:14px;border-radius:999px}body.ui2 #musD #musP{padding:2px 14px 0}body.ui2 #musD #musP .pslide{margin:0}body.ui2 #musD .mtiles>button{white-space:nowrap;overflow:hidden;min-width:0}body.ui2 #musD .mtiles>button span{overflow:hidden;text-overflow:ellipsis}
 body.ui2 #musD #musP{padding:0 14px;line-height:0}body.ui2 #musD #musP .pslide{margin:0!important}body.ui2 #musD #musP .pslide input{height:22px}body.ui2 #musD .mtiles{padding-top:2px}
+body.ui2.imm{padding-top:env(safe-area-inset-top)}body.ui2.imm .mbar,body.ui2.imm .dock .bbar{transition:none}body.ui2.imm.calm .mbar,body.ui2.imm.calm .dock .bbar{visibility:hidden}body.ui2.imm.calm.live .dock #fab{visibility:visible}body.ui2.imm.calm .calm-hide{visibility:hidden}body.ui2.imm main{padding-bottom:0}body.ui2.imm #page{transition:none}
 </style>
 </head>
 <body>
@@ -1614,10 +1615,11 @@ if(document.fonts) document.fonts.ready.then(()=>fit());
 let HZ=null; fetch('data/meta.json?v=1').then(r=>r.json()).then(j=>{ HZ=j.hizb; if(D) markWhere(); }).catch(()=>{});
 function hizbOf(p){ if(!HZ||!D) return 0; const g=D.pages[p]; let h=0; while(h<HZ.length&&HZ[h]<=g) h++; return h; }
 function fitPage(){ // the whole page between the info line and the bottom bar, with nothing to scroll
-  const bar=document.querySelector('.bbar'), bh=bar?bar.getBoundingClientRect().height:0, ph=$('mbar')?$('mbar').getBoundingClientRect().height:($('pinfo')?$('pinfo').getBoundingClientRect().height:0), avail=innerHeight-bh-ph-($('mbar')?14:26)-(($('pslide')&&$('pslide').offsetHeight)||0);
+  const IMM=document.body.classList.contains('imm');   // the page alone on the screen, the bars over it on a touch (ui2.js)
+  const bar=document.querySelector('.bbar'), bh=IMM?0:bar?bar.getBoundingClientRect().height:0, ph=IMM?0:$('mbar')?$('mbar').getBoundingClientRect().height:($('pinfo')?$('pinfo').getBoundingClientRect().height:0), avail=innerHeight-bh-ph-(IMM?4:$('mbar')?14:26)-(IMM?0:(($('pslide')&&$('pslide').offsetHeight)||0));
   if(avail<200) return; const im=$('pimg'); let asOn=false; try{ asOn=AS.on; }catch(e){}
   if(asOn){ const pic=im&&im.closest('.pic'); if(pic) pic.style.maxWidth='760px'; const mp=$('mp'); if(mp&&!mp.classList.contains('imgwrap')){ mp.style.maxWidth=''; mp.style.margin=''; } return; }
-  if(im&&(im.naturalWidth||(im.closest('.pic')&&+im.closest('.pic').dataset.ratio))){ const pic=im.closest('.pic'); if(pic){ const rt=+pic.dataset.ratio||im.naturalWidth/im.naturalHeight; pic.style.maxWidth=Math.max(240,Math.min(760,avail*rt))+'px'; } return; }
+  if(im&&(im.naturalWidth||(im.closest('.pic')&&+im.closest('.pic').dataset.ratio))){ const pic=im.closest('.pic'); if(pic){ const rt=+pic.dataset.ratio||im.naturalWidth/im.naturalHeight; pic.style.maxWidth=Math.max(240,Math.min(760,avail*rt))+'px'; if(IMM){ const pg=$('page'), w=Math.min(pic.parentNode?pic.parentNode.getBoundingClientRect().width:innerWidth,Math.max(240,Math.min(760,avail*rt))); if(pg) pg.style.marginTop=Math.max(0,Math.round((innerHeight-w/rt)/2))+'px'; } } return; }
   const mp=$('mp'); if(!mp||mp.classList.contains('imgwrap')) return; mp.style.maxWidth=''; mp.style.margin=''; const h=mp.getBoundingClientRect().height, w=mp.getBoundingClientRect().width;
   if(h>avail&&w){ mp.style.maxWidth=Math.max(240,w*avail/h)+'px'; mp.style.margin='0 auto'; fit(); } }
 let aligned=false;
