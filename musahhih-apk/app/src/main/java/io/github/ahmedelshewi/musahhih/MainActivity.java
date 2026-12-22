@@ -237,7 +237,7 @@ public class MainActivity extends Activity {
 
     Lib lib;
     class Lib {
-        @JavascriptInterface public String version() { return "9"; }
+        @JavascriptInterface public String version() { return "10"; }
 
         /** auto-scroll hides the phone's status bar while it runs (his ask Dec 22: nothing on the screen but the pages and its control bar) */
         @JavascriptInterface public void immersive(final boolean on) { runOnUiThread(() -> hideStatusBar(on)); }
@@ -725,6 +725,16 @@ public class MainActivity extends Activity {
     /** status bar hidden (a swipe from the top shows it for a moment); the navigation bar and the Back gesture stay */
     void hideStatusBar(boolean on) {
         immersiveOn = on;
+        // with the status bar hidden, a phone with a camera hole would otherwise keep a black strip there (targetSdk 34 default):
+        // while auto-scroll runs the page may draw beside the camera; the normal layout comes back when it closes
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                WindowManager.LayoutParams lp = getWindow().getAttributes();
+                lp.layoutInDisplayCutoutMode = on ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                        : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
+                getWindow().setAttributes(lp);
+            } catch (Exception e) { }
+        }
         try {
             if (Build.VERSION.SDK_INT >= 30) {
                 android.view.WindowInsetsController c = getWindow().getInsetsController();
