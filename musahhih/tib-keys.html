@@ -3,7 +3,7 @@
 // A test tool, not part of the program: in the scans of the two Tibyan mushafs (?id=Quran22s|Quran21s) the references in the margins, [surah : ayah], have some letters of the
 // surah's name in red where they match a letter of the wording. This lists those references for the mushaf pages ?p=from-to, cut from the scan and labelled with the page. Nothing is stored.
 const P=new URLSearchParams(location.search), o=document.getElementById('o'), g=document.getElementById('g'), E=encodeURIComponent, log=s=>{ o.textContent+=s+'\n'; }, Wd=1504, Z=+(P.get('z')||1.5), MIN=+(P.get('min')||10), OFF=+(P.get('off')||8), CTX=+(P.get('ctx')||0);
-const load=(urls)=>new Promise(res=>{ let t=0; const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>res(im); im.onerror=()=>{ if(++t<urls.length*2) im.src=urls[t%urls.length]+'&t='+t; else res(null); }; im.src=urls[0]; });
+const load=(urls)=>new Promise(res=>{ let t=0; const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>res(im); im.onerror=()=>{ if(++t<urls.length*2) im.src=urls[t%urls.length]+(t>1?(t%urls.length?'?t=':'&t=')+t:''); else res(null); }; im.src=urls[0]; });
 function comps(M,W,H){ const L=new Int32Array(W*H), par=[0], f=x=>{ while(par[x]!==x){ par[x]=par[par[x]]; x=par[x]; } return x; };
   for(let y=0,i=0;y<H;y++) for(let x=0;x<W;x++,i++){ if(!M[i]) continue; let m=0; const t=k=>{ if(!k) return; k=f(k); if(!m) m=k; else if(k!==m){ const a=Math.min(m,k), b=Math.max(m,k); par[b]=a; m=a; } };
     if(x) t(L[i-1]); if(y){ if(x) t(L[i-W-1]); t(L[i-W]); if(x<W-1) t(L[i-W+1]); } if(!m){ m=par.length; par.push(m); } L[i]=m; }
@@ -16,11 +16,11 @@ function refs(d,W,H){ const M=new Uint8Array(W*H), R=new Uint8Array(W*H); for(le
     out.push({x0,x1:c[2],y0,y1,n,pair:!!L}); } return out; }
 (async()=>{ try{ const id=P.get('id')||'Quran22s', m=await (await fetch('https://archive.org/metadata/'+id)).json(), f=m.files.find(x=>/_jp2\.zip$/.test(x.name)), st=f.name.replace('_jp2.zip',''), sv=[m.d1,m.d2].filter(Boolean), [a,b]=(P.get('p')||'138-138').split('-').map(Number);
   const S=new Map(); let k=a, all=0, red=0, bad=[]; const cv=()=>document.createElement('canvas');
-  const one=async p=>{ const l=p+OFF, z=String(l).padStart(4,'0'), im=await load(sv.map(s=>'https://'+s+'/BookReader/BookReaderImages.php?zip='+m.dir+'/'+E(st)+'_jp2.zip&file='+E(st)+'_jp2/'+E(st)+'_'+z+'.jp2&id='+id+'&scale=1&rotate=0')); if(!im){ bad.push(p); return; }
+  const one=async p=>{ const l=p+OFF, z=String(l).padStart(4,'0'), pth=st+'_jp2.zip/'+st+'_jp2/'+st+'_'+z+'.jp2', im=await load(['https://archive.org/download/'+id+'/'+E(pth).replace(/%2F/g,'/')+'&ext=jpg&reduce=0','https://iiif.archive.org/image/iiif/2/'+E(id+'/'+pth)+'/full/max/0/default.jpg']); if(!im){ bad.push(p); return; }
     const W=Wd, H=Math.round(im.naturalHeight*Wd/im.naturalWidth), c=cv(); c.width=W; c.height=H; const x=c.getContext('2d',{willReadFrequently:true}); x.imageSmoothingQuality='high'; x.drawImage(im,0,0,W,H); if(p===a) log('native '+im.naturalWidth+'x'+im.naturalHeight);
     const r=refs(x.getImageData(0,0,W,H).data,W,H); all+=r.length; const q=r.filter(t=>t.n>=MIN).sort((s,t)=>s.y0-t.y0||t.x0-s.x0); red+=q.length;
-    S.set(p,q.map(t=>{ const y0=Math.max(0,t.y0-CTX), h=t.y1-y0, w=t.x1-t.x0+8, e=cv(); e.width=Math.round(w*Z); e.height=Math.round(h*Z); const s=im.naturalWidth/Wd; e.getContext('2d').drawImage(im,(t.x0-4)*s,y0*s,w*s,h*s,0,0,e.width,e.height); return e; })); document.title=S.size+'/'+(b-a+1); };
-  await Promise.all([...Array(6)].map(async()=>{ while(k<=b){ const p=k++; await one(p); } }));
+    S.set(p,q.map(t=>{ const y0=Math.max(0,t.y0-CTX), h=t.y1-y0, w=t.x1-t.x0+8, e=cv(); e.width=Math.round(w*Z); e.height=Math.round(h*Z); const s=im.naturalWidth/Wd; e.getContext('2d').drawImage(im,(t.x0-4)*s,y0*s,w*s,h*s,0,0,e.width,e.height); return e; })); document.title=S.size+'/'+(b-a+1)+' '+red; };
+  await Promise.all([...Array(+(P.get('j')||10))].map(async()=>{ while(k<=b){ const p=k++; await one(p); } }));
   for(let p=a;p<=b;p++) (S.get(p)||[]).forEach((e,i)=>{ const d=document.createElement('div'); d.innerHTML='<b>'+p+'</b>'; d.append(e); g.append(d); });
   log('pages '+a+'-'+b+' refs '+all+' red '+red+' failed '+bad.join(',')+' DONE');
 }catch(e){ log('ERR '+e.stack+' DONE'); } })();
