@@ -531,7 +531,7 @@ body.jamon #page{transition:transform .18s ease-out!important}
 
 function dlg(){ let d=document.getElementById('jamD'); if(d) return d; try{ window.Adawat&&Adawat.style(); }catch(e){} css();
   d=document.createElement('dialog'); d.id='jamD'; d.className='idx wd adw'; d.setAttribute('aria-label','جمع القراءات');
-  d.innerHTML='<div class="top"><b>جمع القراءات</b><span class="tk"><button class="tz" hidden>اختبار</button><button class="bk">الكتب</button><button class="mv">المصحف</button><button class="x">إغلاق</button></span></div><div class="bd"><input type="search" id="jamQ" placeholder="اكتب آية أو جزءًا منها" aria-label="اكتب آية أو جزءًا منها" autocomplete="off"><div id="jamH"></div><div class="jr sg" id="jamM"></div><div class="jr" id="jamR"></div><div id="jamP"></div><div class="ps q" id="jamT"></div><div id="jamO"></div></div>';
+  d.innerHTML='<div class="top"><b>جمع القراءات</b><span class="tk"><button class="tz">اختبار</button><button class="bk">الكتب</button><button class="mv">المصحف</button><button class="x">إغلاق</button></span></div><div class="bd"><input type="search" id="jamQ" placeholder="اكتب آية أو جزءًا منها" aria-label="اكتب آية أو جزءًا منها" autocomplete="off"><div id="jamH"></div><div class="jr sg" id="jamM"></div><div class="jr" id="jamR"></div><div id="jamP"></div><div class="ps q" id="jamT"></div><div id="jamO"></div></div>';
   d.querySelector('.x').onclick=()=>d.close(); d.querySelector('.tz').onclick=()=>JamQuiz.open(S.s,S.a1); d.querySelector('.bk').onclick=()=>JamBooks.open(S.s,S.a1,S.m); d.querySelector('.mv').onclick=()=>{ d.close(); MJ.on({s:S.s,a:S.a1}); }; document.body.appendChild(d);
   let tm=0; const Q=d.querySelector('#jamQ'); Q.oninput=()=>{ clearTimeout(tm); tm=setTimeout(hits,220); };
   Q.onkeydown=e=>{ if(e.key==='Enter'){ clearTimeout(tm); hits(); const b=d.querySelector('#jamH .hit'); if(b) b.click(); Q.blur(); } };
@@ -701,7 +701,9 @@ function make(D,words,Y,lim,kind,rnd,used){
   // من يقرؤها هكذا: الجواب أصحاب الوجه كلهم، والبدائل أصحاب وجه آخر أو زيادة إمام أو نقصه
   const small=F.filter(x=>nm(M[x.k]).length<=60); if(!small.length) return null; const x=pick(small,rnd), m=M[x.k], O=new Set([m]), im=Y.nodes.filter(n=>n.m&&(n.m&lim)===n.m&&bits(n.m).length>1);
   const cand=[]; F.forEach(y=>y!==x&&cand.push(M[y.k])); mix(im,rnd).forEach(n=>{ if((m&n.m)===n.m&&m&~n.m) cand.push(m&~n.m); else if(!(m&n.m)) cand.push(m|n.m); }); mix(im,rnd).forEach(n=>{ if(!(m&n.m)){ const h=im.find(q=>(m&q.m)===q.m); if(h) cand.push(m&~h.m|n.m); else cand.push(n.m); } });
-  for(const c of cand){ if(O.size>=4) break; if(c&&nm(c).length<=60) O.add(c); } if(O.size<3) return null;
+  // بديل من غير أصحاب الوجه، بعدد أسمائهم، حتى لا يدل الاسم المشترك بين الخيارات على الجواب
+  const cn=nm(m).split('، ').length, far=()=>{ let c=0; for(const n of mix(Y.nodes.filter(n=>n.m&&(n.m&lim)===n.m&&!(n.m&m)),rnd)){ if(c&n.m) continue; c|=n.m; if(nm(c).split('، ').length>=cn) break; } return c; };
+  const f1=far(), f2=far(), near=cand.shift(); for(const c of [near,f1,cand.shift(),f2,...cand]){ if(O.size>=4) break; if(c&&nm(c).length<=60) O.add(c); } if(O.size<3) return null;
   return Object.assign(base,{q:'من يقرأ هكذا؟',show:x,o:mix([...O],rnd).map(c=>({w:'',lab:nm(c),ok:c===m?1:0})),wide:1}); }
 G.JamQuizCore={make,sides,ctx,KIND};
 if(typeof module!=='undefined'&&module.exports) module.exports=G.JamQuizCore;
@@ -790,7 +792,7 @@ return {open}; })();
    الصور من أرشيف الإنترنت عبر TafScan، ومواضع الآيات في data/jambooks.json (صنعها jb-builder.html). */
 window.JamBooks=(function(){
 'use strict';
-const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks.json?v=5';
+const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks.json?v=6';
 const vols=(L,o)=>L.map((n,i)=>[n,o?o[i]:-1]);
 const B={
  minah:{slug:'jam-minah',t:'المنح الإلهية',g:'السبع',s:{item:'fp38375_202503',br:['ia601403','ia801403'],dir:'/8/items/fp38375_202503',pv:['1–2',3,4,5,6,7,8,9,10,11],st:['01-02_38375','03_142941','04_142942','05_142943','06_142944','07_142945','08_142946','09_142947','10_142948','11_142949'],name:'المنح الإلهية في جمع القراءات السبع من طريق الشاطبية',ed:'خالد بن محمد الحافظ العلمي، مكتبة دار الزمان'}},
