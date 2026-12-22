@@ -39,7 +39,7 @@ window.Durus=(()=>{
   function ytLink(id,t,label){ t=Math.max(0,Math.round(t||0));
     return '<a class="play" style="text-decoration:none;display:inline-block;margin-top:4px" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+(t?'&t='+t+'s':'')+'">▶ '+(label||'اسمع الشيخ')+'<span class="small"> · من '+mmss(t)+' في يوتيوب</span></a>'; }
   const startOf=r=>r[10]!=null&&r[11]!=null?r[10]:Math.max(0,r[1]-(r[5]?8:3));
-  const mmss=t=>AR(Math.floor(t/60))+':'+AR(String(t%60).padStart(2,'0'));
+  const mmss=t=>{ t=Math.round(t); const p2=x=>AR(String(x).padStart(2,'0')); return t>=3600?AR(Math.floor(t/3600))+':'+p2(Math.floor(t/60)%60)+':'+p2(t%60):AR(Math.floor(t/60))+':'+p2(t%60); };   /* h:mm:ss past an hour (al-Shafi'i's recording runs 3:50:33) */
   function talkRows(a,word){ if(!TK||!TK.items) return []; const L=rowsAt(a.s+':'+a.a).slice(), w=norm(word);
     if(w) L.sort((x,y)=>(norm(y[3]).includes(w)||w.includes(norm(y[3])))-(norm(x[3]).includes(w)||w.includes(norm(x[3])))); 
     if(RK()!=='hafs') L.sort((x,y)=>(y.riw?1:0)-(x.riw?1:0));   /* the chosen riwaya's own corrections come first */ return L; }
