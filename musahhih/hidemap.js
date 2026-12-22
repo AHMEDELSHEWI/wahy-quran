@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=10;
+const VER=11;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -58,7 +58,7 @@ function paperMap(D,box,local){ const {data,W}=D,[x0,y0,x1,y1]=box,NX=local?24:1
 function read(D,o){ const {W,H}=D, F=o.F||{}, fr=frame(D,F), N=(x,y)=>[+(x/W).toFixed(5),+(y/H).toFixed(5)], nx=v=>+(v/W).toFixed(5), ny=v=>+(v/H).toFixed(5); const out={v:VER,ar:+(H/W).toFixed(4),st:{}};
   const na=F.na||F.n, an=na&&F.lr?(na[3]-na[1])*H/((na[2]-na[0])*W)/15/F.lr:1; out.st.an=+an.toFixed(3);   /* a scan served squeezed in height: its ornaments are squeezed as much */ const pts=mkT(o.tpl); if(o.open) return opening(D,o,fr,pts,out,nx,ny,an);
   if(fr.err) return {err:fr.err,dbg:fr.dbg}; const C=canon(D,fr,CW,an), lh=(fr.b-fr.t)/15, Y=c=>(c-C.P)/C.sy+C.y0, X=c=>(c-C.P)/C.s+C.x0;
-  let q=find(C,pts,0.5); const strong=q.filter(c=>c[0]>0.7).length; let cut=0.7; for(let i=0;i<q.length;i++) q[i].r=Math.floor((Y(q[i][2])-fr.t)/lh);
+  let q=find(C,pts,0.5); const strong=q.filter(c=>c[0]>0.7).length; let cut=o.F.cut||0.7;   /* in Damra's volumes nothing else on a page scores above 0.4, and some counts have more numbers than expected */ for(let i=0;i<q.length;i++) q[i].r=Math.floor((Y(q[i][2])-fr.t)/lh);
   // a number printed faint or touched by a letter scores lower: taken too when fewer than expected were found and it stands well above the rest
   let orn=q.filter(c=>c[0]>cut); if(orn.length<o.want){ const rest=q.filter(c=>c[0]<=cut&&c[0]>0.5).slice(0,o.want-orn.length); const nxt=q[orn.length+rest.length]; for(const c of rest) if(!nxt||c[0]-nxt[0]>0.05) orn.push(c); }
   const w=fr.w, ban=[], RU=fr.R; let bas=[]; const row=new Float32Array(H); for(let y=Math.floor(fr.t);y<fr.b;y++){ let s=0; for(let x=fr.l+2;x<fr.r-2;x++) s+=fr.m[y*W+x]; row[y]=s; }
@@ -156,7 +156,7 @@ async function page(o){ const t=Date.now(), r=await page1(o); if(window.HMT&&!r.
 async function page1(o){ const E=edition(o.id); if(!E||o.p<1) return {err:'unknown'}; if(FAIL) return {err:'test'}; const key=o.key+':h'+VER; if(!o.fresh&&MEM.has(key)) return MEM.get(key); if(PEND.has(key)) return PEND.get(key);
   const pr=(async()=>{ if(!o.fresh){ const r=await get(key); if(r&&r.v===VER){ r.t=E.t; r.big=E.big; r.up=E.up; MEM.set(key,r); return r; } }
     const aw=E.big?1500:1000, kd=u=>(String(u).split('#k=')[1]||'o'), big=U=>E.big?U.map(u=>u.replace('/full/1000,','/full/1500,').replace('_w1000.jpg','_w1500.jpg').replace('&w=1000','&w=1500')):U;
-    const T=tpl(E.t), el0=typeof o.el==='function'?await o.el():o.el, bmp=el0?await createImageBitmap(el0):null, go=urls=>run({urls:big(urls),bmp,aw,o:Object.assign({tpl:T.v,sil:T.k,F:{lr:E.lr,hl:E.hl||(o.p<3&&E.hl1),op:E.op,sr:E.sr,sp:E.sp,g:E.g,oo:E.d&&o.p<3?[E.d[o.p%2][0]-.052,.05,E.d[o.p%2][2]+.052,.95]:0,na:E.n&&E.n[o.p%2],n:E.n&&!(E.d&&o.p<3)&&(o.p<3&&E.n1?E.n1:E.n)[o.p%2]}},spec(o.p,o.lines,o.idx))},bmp?[bmp]:[]), ok=m=>!!(m&&m.r&&!m.r.err);
+    const T=tpl(E.t), el0=typeof o.el==='function'?await o.el():o.el, bmp=el0?await createImageBitmap(el0):null, go=urls=>run({urls:big(urls),bmp,aw,o:Object.assign({tpl:T.v,sil:T.k,F:{lr:E.lr,hl:E.hl||(o.p<3&&E.hl1),op:E.op,sr:E.sr,sp:E.sp,g:E.g,cut:E.d?.55:0,oo:E.d&&o.p<3?[E.d[o.p%2][0]-.052,.05,E.d[o.p%2][2]+.052,.95]:0,na:E.n&&E.n[o.p%2],n:E.n&&!(E.d&&o.p<3)&&(o.p<3&&E.n1?E.n1:E.n)[o.p%2]}},spec(o.p,o.lines,o.idx))},bmp?[bmp]:[]), ok=m=>!!(m&&m.r&&!m.r.err);
     /* Measured Dec 22: for some of Damra's volumes (three of the five tried) the archive's own readable pictures answer 500, and its file list can take 11 s, so the copy that needs no list (images.weserv.nl) is asked at once: alone where it answered last time, beside the archive's where nothing is known yet */
     let m; if(bmp||!o.arch) m=await go(o.urls||[]); else { const W=window.WordMap, list=()=>W.archiveUrls(...o.arch).catch(()=>[]).then(L=>L.filter(u=>kd(u)!=='w').concat(o.urls||[])), w=W.weserv?[W.weserv(...o.arch)]:[]; let pf=''; try{ pf=localStorage.getItem('mus.hmr.'+o.arch[0])||''; }catch(e){}
       if(pf==='w'&&w.length){ m=await go(w); if(!ok(m)) m=await go(await list()); }
