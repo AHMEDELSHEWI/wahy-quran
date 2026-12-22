@@ -5,7 +5,7 @@
 // A reference that names no place that can be made out is left as it is on the page. Drawing the pages themselves is tafscan.js's work.
 (function(){
   'use strict';
-  const BOOKS={'adwa-al-bayan':'data/ihalat-adwa.json?v=1','tafsir-ibn-al-jawzi':'data/ihalat-zad.json?v=1','ar-tafseer-al-qurtubi':'data/ihalat-qurtubi.json?v=1'}, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), IDX={}, NM=[];
+  const BOOKS={'adwa-al-bayan':'data/ihalat-adwa.json?v=2','tafsir-ibn-al-jawzi':'data/ihalat-zad.json?v=2','ar-tafseer-al-qurtubi':'data/ihalat-qurtubi.json?v=2'}, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), IDX={}, NM=[];
   const index=u=>IDX[u]||(IDX[u]=fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete IDX[u]; throw e; }));
   const names=async()=>{ if(!NM.length){ const d=await TafScan.data(); NM.push(...d.names); } return NM; };
   const name=(s,a)=>NM[s-1]+' '+AR(a);
