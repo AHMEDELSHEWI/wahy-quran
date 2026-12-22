@@ -465,7 +465,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="riwaya.js?v=20"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=50"></script><script src="hidemap.js?v=30"></script><script src="riwpage.js?v=16"></script>
 <script src="mushafs.js?v=27"></script><script src="ulama.js?v=4"></script>
-<script src="mutashabih.js?v=4"></script><script src="surahkeys.js?v=3"></script><script src="adawat.js?v=14"></script><script src="tadabbur.js?v=12"></script><script src="asbab.js?v=8"></script><script src="tarifi.js?v=2"></script><script src="wqf.js?v=8"></script><script src="dawabit.js?v=7"></script><script src="gharib-fix.js?v=10"></script><script src="gharib.js?v=5"></script>
+<script src="mutashabih.js?v=4"></script><script src="surahkeys.js?v=3"></script><script src="adawat.js?v=14"></script><script src="tadabbur.js?v=13"></script><script src="munim.js?v=1"></script><script src="asbab.js?v=8"></script><script src="tarifi.js?v=2"></script><script src="wqf.js?v=8"></script><script src="dawabit.js?v=7"></script><script src="gharib-fix.js?v=10"></script><script src="gharib.js?v=5"></script>
 <script src="wordrules.js?v=3"></script><script src="shafii.js?v=3"></script><script src="cutter.js?v=85"></script>
 <script src="tafscan.js?v=107"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=4"></script><script src="tafsir.js?v=10"></script>
 <script src="ada.js?v=5"></script><script src="durus.js?v=21"></script><script src="himma.js?v=21"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=11"></script><script src="jam.js?v=42"></script><script src="waqf.js?v=5"></script>
@@ -1033,7 +1033,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
 const WICON={mean:'📘',qir:'📜',wqf:'⏯️',mut:'🔀',taf:'📚',ahk:'⚖️',tad:'💡',asb:'📖',dur:'🎧'}, WSHORT={mean:'المعنى والأحكام',qir:'القراءات والشاطبية',wqf:'الوقف والابتداء',mut:'المتشابهات',taf:'التفسير',ahk:'أحكام القرآن',tad:'التدبر',asb:'أسباب النزول',dur:'الأداء والدروس'};
 // the ayah's reflections: no scanned book is tied to them yet, so the typed notes of the Quranic Encyclopedia, marked as such
 /* sayings and clips of Wijdan al-Ali on this ayah, under his own name, above the encyclopedia's notes */
-function wijFill(el,a){ if(!Tadabbur.wijBox) return; Tadabbur.wijdan(a.s,a.a).then(L=>{ if(el.isConnected&&L.length) el.before(Tadabbur.wijBox(L,a)); }); }
+function wijFill(el,a){ const at=document.createElement('div'); el.before(at); if(window.Munim) Munim.box(a.s,a.a).then(b=>{ if(b&&at.isConnected) at.before(b); }); /* lessons of Dr. Ahmed Abdel Moneim, first */
+  if(!Tadabbur.wijBox) return; Tadabbur.wijdan(a.s,a.a).then(L=>{ if(at.isConnected&&L.length) at.after(Tadabbur.wijBox(L,a)); }); }
 function tadFill(el,a){ wijFill(el,a); Tadabbur.forAyah(a.s,a.a).then(L=>{ if(!el.isConnected) return; if(!L.length){ el.textContent='لا توجد وقفات لهذه الآية في المصدر.'; return; }
   el.className=''; el.innerHTML='<div class="small">نص مكتوب من «الموسوعة القرآنية» (Quranpedia)، ولم تُربط به بعدُ صفحات كتاب مصوَّر.</div>'+L.slice(0,4).map(x=>'<div class="tfbox">'+esc(x.t)+'<div class="small">— '+esc([x.au,x.bk&&x.bk!==x.au?'«'+x.bk+'»':''].filter(Boolean).join('، ')||'لم يُذكر قائلها')+'</div></div>').join('')+(L.length>4?'<button class="go" type="button" data-tadall>كل الوقفات ('+AR(L.length)+')</button>':''); const b=el.querySelector('[data-tadall]'); if(b) b.onclick=()=>Tadabbur.open(a); }).catch(()=>{ if(el.isConnected) el.textContent='تعذّر تحميل الوقفات الآن.'; }); }
 const WHEEL={rot:0,moved:0,raf:0};

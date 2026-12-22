@@ -198,6 +198,7 @@ window.Tadabbur = (() => {
       try { await load(t => { const x = document.getElementById('tdbLd'); if (x) x.textContent = t; }); } catch (e) { b.innerHTML = '<div class="anote">تعذّر تنزيل الوقفات الآن. تأكد من الاتصال بالإنترنت، ثم أعد المحاولة.</div>'; return; } }
     const p = c.page(), A = c.ayahsOfPage(p).filter(a => a.s > 0);
     let h = '<div class="row"><input type="search" id="tdbQ" placeholder="ابحث في الوقفات كلها (مثل: الصبر، الدعاء، الأم)"><button class="sec" type="button" data-t="find">ابحث</button></div><div id="tdbR"></div>' + (WJ.size ? '<div class="row"><button class="sec" type="button" data-t="wij">تدبرات وجدان العلي ومقاطعه (' + AR(WJ.size) + ' آية)</button></div>' : '')
+      + (window.Munim ? '<div class="row"><button class="sec" type="button" data-t="mun">دروس د. أحمد عبد المنعم</button></div>' : '')
       + '<h3 style="color:var(--green);margin:12px 0 6px">آيات هذه الصفحة (' + AR(p) + ')</h3>'
       + A.map(a => { const n = all(a.s + ':' + a.a).length; return '<div class="pl" data-k="' + a.s + ':' + a.a + '"><span><b>' + esc(name(a.s)) + ' ' + AR(a.a) + '</b> <span class="small">' + esc(a.u.split(' ').slice(0, 5).join(' ')) + '…</span></span><span class="small">' + (n ? NUM(n) : 'لا وقفات') + '</span></div>'; }).join('');
     const F = favs(); if (F.length) h += '<h3 style="color:var(--green);margin:14px 0 6px">وقفاتك المحفوظة (' + AR(F.length) + ')</h3>' + F.slice().reverse().map(f => '<div class="pl" data-k="' + f.k + '" data-fid="' + f.id + '"><span>' + esc(f.t) + '</span><span class="small">' + esc((C().idx()[f.k] ? name(C().idx()[f.k].s) + ' ' + AR(C().idx()[f.k].a) : f.k)) + '</span></div>').join('');
@@ -233,7 +234,7 @@ window.Tadabbur = (() => {
     const t = b.dataset.t;
     if (t === 'more') { CUR.shown += 30; render(); return; }
     if (t === 'prev' || t === 'next') { step(t === 'next' ? 1 : -1); return; }
-    if (t === 'wij') { openWijdan(); return; }
+    if (t === 'wij') { openWijdan(); return; } if (t === 'mun') { Munim.list(); return; }
     if (t === 'tpg') { const c = b.closest('.card'), o = c.querySelector('.tpgb'); if (o) { o.remove(); b.textContent = 'تفسيره للآية مصوّرًا'; return; }
       const d = document.createElement('div'), [s, y] = c.dataset.k.split(':').map(Number); d.className = 'tpgb'; c.appendChild(d); b.textContent = 'أخفِ الصورة';
       TafScan.fill(d, b.dataset.b, s, y).then(r => { if (!r && d.isConnected && !d.textContent.trim()) d.innerHTML = '<div class="small">لا موضع مستقلًّا لهذه الآية في صفحات الكتاب.</div>'; }); return; }
