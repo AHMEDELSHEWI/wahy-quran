@@ -6,11 +6,11 @@
 // &txt=1 only the pieces found; &fresh=1 forgets the cuts kept on this device first; &w=500 the width of the column
 const P=new URLSearchParams(location.search), o=document.getElementById('o'), log=x=>o.textContent+=x+'\n', t0=performance.now(), ms=()=>Math.round(performance.now()-t0);
 if(P.has('fresh')) for(const k of Object.keys(localStorage)) if(k.startsWith('mus.cut')) localStorage.removeItem(k);
-if(P.get('w')) document.getElementById('b').style.width=P.get('w')+'px';
+if(P.get('w')) document.getElementById('b').style.width=P.get('w')+'px'; if(P.has('grid')){ o.style.display='none'; const g=document.getElementById('b'); g.style.cssText='width:auto;columns:'+(P.get('grid')||3)+';column-gap:14px'; }   /* &grid=3: only the pictures, in columns */
 document.addEventListener('load',e=>{ const i=e.target; if(i.tagName==='IMG'&&i.dataset.l) log('  img '+i.dataset.l+' '+(i.dataset.big==='1'?'full':'half')+' '+i.naturalWidth+'x'+i.naturalHeight+' at '+ms()); },true);
 (async()=>{ const b=P.get('b')||'ar-tafsir-as-saadi'; for(const x of (P.get('a')||'20:60').split(',')){ const [s,a]=x.split(':').map(Number);
   try{ if(P.has('txt')){ await TafScan.data(); const r=await TafScan.find(b,s,a); log(x+' '+JSON.stringify(r)+' at '+ms()); }
-    else { const d=document.createElement('div'); document.getElementById('b').append(d); const r=await TafScan.fill(d,b,s,a); log(x+' '+JSON.stringify(r)+' at '+ms()); } }catch(e){ log(x+' ERR '+e); } }
+    else { const d=document.createElement('div'); if(P.has('grid')){ const h=document.createElement('b'); h.textContent=x; h.style.color='#c00'; document.getElementById('b').append(h); } document.getElementById('b').append(d); const r=await TafScan.fill(d,b,s,a); log(x+' '+JSON.stringify(r)+' at '+ms()); } }catch(e){ log(x+' ERR '+e); } }
   if(P.has('ov')){ // the whole page with the cut's boxes drawn on it, and where each piece's window really stands
     await new Promise(r=>setTimeout(r,+P.get('ov')||12000));
     for(const i of document.querySelectorAll('.cutp img')){ const a=i.getBoundingClientRect(), b=i.parentNode.getBoundingClientRect(), r=i.dataset.r.split(',').map(Number), k=i.naturalWidth*(i.dataset.half==='1'?2:1)/a.width;
