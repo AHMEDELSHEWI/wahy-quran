@@ -59,7 +59,7 @@
   // named for what it is, a typed text
   const scan=slug=>!!(window.TafScan&&TafScan.has(slug));
   function html(){
-    const chip=t=>'<button class="tf'+(t[0]===cur?' on':'')+'" data-tf="'+t[0]+'"'+'>'+esc(t[1])+'</button>';
+    const chip=t=>'<button class="tf'+(t[0]===cur?' on':'')+'" data-tf="'+t[0]+'"'+'>'+esc(t[2]==='en'?t[1].replace(/ \((?:مترجمًا إلى الإنجليزية|بالإنجليزية)\)$/,''):t[1])+'</button>';   // (the group's own title says they are in English)
     const S=LIST.filter(t=>scan(t[0])), T=LIST.filter(t=>!scan(t[0])&&t[2]!=='en'), E=LIST.filter(t=>!scan(t[0])&&t[2]==='en'&&(t[0]!=='en-bridges'||window.Bridges)), more=(h,L)=>L.length?'<details class="tfmore"'+(L.some(t=>t[0]===cur)?' open':'')+'><summary>'+h+'</summary><div class="tfl">'+L.map(chip).join('')+'</div></details>':'';
     return '<div id="tafsirH" hidden></div>'
       +'<div class="tfl tfmain">'+S.map(chip).join('')+'</div>'

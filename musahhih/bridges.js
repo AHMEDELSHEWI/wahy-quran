@@ -96,11 +96,14 @@
     const d=await pj.getDocument({range:T,length:blob.size,rangeChunkSize:1<<19,disableAutoFetch:true,isEvalSupported:false}).promise; DOC={b:blob.size,d}; return d; }
   async function pageText(d,p){ const g=await d.getPage(p+1), v=g.getViewport({scale:1}), c=await g.getTextContent(); const out=[]; for(const t of c.items){ if(!t.str||!t.str.trim()) continue; const m=t.transform, z=Math.hypot(m[2],m[3])||t.height, q=v.convertToViewportPoint(m[4],m[5]); out.push([t.str,Math.round(q[0]*10)/10,Math.round(q[1]*10)/10,Math.round(t.width*10)/10,Math.round(z*10)/10]); } return out; }
   // the whole book is read once (a few hundred pages), then its map is kept beside the file
-  async function load(say){ if(CUR) return CUR; if(OPEN) return OPEN; return OPEN=(async()=>{ const f=await get(KEY); if(!f) return null; const d=await openDoc(f); let x=await get(IX);
+  async function load(say){ if(CUR) return CUR; if(OPEN) return OPEN; return OPEN=(async()=>{ const f=await file(); if(!f) return null; const d=await openDoc(f); let x=await get(IX);
       if(!x||x.ver!==VER||x.size!==f.size){ const pages=[]; for(let p=0;p<d.numPages;p++){ pages.push(await pageText(d,p)); if(say&&p%6===0) say(Math.floor(p*100/d.numPages)); }
         x={ver:VER,size:f.size,pages,I:build(pages)}; try{ await put(IX,x); }catch(e){} }
       return CUR={d,I:x.I,pages:x.pages,n:d.numPages,name:f.name||''}; })().finally(()=>{ OPEN=null; }); }
-  async function take(f){ CUR=null; if(DOC){ try{ DOC.d.destroy(); }catch(e){} DOC=null; } let kept=1; try{ await del(IX); await put(KEY,f); try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{}); }catch(e){} }catch(e){ kept=0; } return kept; }
+  // (a device whose browser refuses to keep a file as it is keeps its bytes; one with no room shows it for this visit only)
+  let NOW=null; async function file(){ if(NOW) return NOW; const f=await get(KEY); return NOW=f instanceof ArrayBuffer?new Blob([f],{type:'application/pdf'}):f||null; }
+  async function take(f){ CUR=null; NOW=f; if(DOC){ try{ DOC.d.destroy(); }catch(e){} DOC=null; } let kept=1; try{ await del(IX); }catch(e){} try{ await put(KEY,f); }catch(e){ API.err='file: '+(e&&(e.name+' '+e.message)); try{ await put(KEY,await f.arrayBuffer()); }catch(x){ kept=0; API.err+=' / bytes: '+(x&&(x.name+' '+x.message)); } }
+    try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{}); }catch(e){} return kept; }
 
   // ---------- drawing ----------
   async function paint(cv,p,r,cssW){ const g=await CUR.d.getPage(p+1), dpr=Math.min(4,Math.max(2,window.devicePixelRatio||1)), v1=g.getViewport({scale:1}); r=r||[0,0,v1.width,v1.height]; let k=cssW*dpr/(r[2]-r[0]); k=Math.min(k,4000/(r[2]-r[0]),Math.sqrt(16e6/((r[2]-r[0])*(r[3]-r[1]))));
@@ -119,7 +122,7 @@
       +'<div class="brn">فتظهر هنا صفحة الكتاب المطبوع نفسها عند كل آية، ويبقى الملف على جهازك وحده.</div>'
       +'<div class="brl"><a class="bra" href="'+PUB+'" target="_blank" rel="noopener">الكتاب عند ناشره</a><a class="bra" href="'+APP+'" target="_blank" rel="noopener">تطبيق الناشر المجاني</a></div></div>'; }
   async function fill(el,s,a,ok){ css(); ok=ok||(()=>el.isConnected); el._br=[s,a,ok]; el.setAttribute('dir','rtl'); el.innerHTML='<div class="brn">جارٍ الفتح…</div>';
-    if(!CUR&&!(await get(KEY))){ if(ok()) empty(el,s,a); return 'none'; }
+    if(!CUR&&!(await file())){ if(ok()) empty(el,s,a); return 'none'; }
     let C; try{ C=await load(n=>{ if(ok()) el.innerHTML='<div class="brn">يُقرأ الكتاب أول مرة ليُعرف موضع كل آية: '+AR(n)+'٪</div>'; }); }catch(e){ if(ok()) el.innerHTML='<div class="brb"><div class="brn">تعذّر فتح ملف الكتاب. اختره مرة أخرى.</div><button type="button" class="bra" data-br="pick">اختر ملف الكتاب من جهازك</button>'+pick+links(s,a)+'</div>'; API.err=String(e&&e.stack||e); return 'bad'; }
     if(!ok()) return ''; if(!C){ empty(el,s,a); return 'none'; }
     const R=C.I.ok?region(C.I,C.pages,s,a):null, again='<button type="button" class="bra" data-br="pick">اختر ملفًا آخر</button>'+pick;
@@ -145,7 +148,7 @@
     if(k==='pick'){ const f=el&&el.querySelector('input[data-br=file]'); if(f) f.click(); } else if(k==='full'&&CUR) full(+b.dataset.p,el&&el._pieces); },true);
   const box=n=>{ while(n&&!n._br) n=n.parentNode; return n; };
   document.addEventListener('change',async e=>{ const f=e.target; if(!f.dataset||f.dataset.br!=='file') return; e.stopPropagation(); const x=f.files&&f.files[0], el=box(f); f.value=''; if(!x||!el) return;
-    if(!/pdf$/i.test(x.type||'')&&!/\.pdf$/i.test(x.name||'')){ alert('اختر ملفًا بصيغة PDF.'); return; } if(!(await take(x))){ alert('لم يتسع الجهاز لحفظ الملف.'); return; } const [s,a,ok]=el._br; fill(el,s,a,ok); },true);
+    if(!/pdf$/i.test(x.type||'')&&!/\.pdf$/i.test(x.name||'')){ alert('اختر ملفًا بصيغة PDF.'); return; } if(!(await take(x))) alert('لم يتسع الجهاز لحفظ الملف، فسيُعرض الآن فقط دون حفظ.'); const [s,a,ok]=el._br; fill(el,s,a,ok); },true);
 
-  const API=window.Bridges={NAME,fill,take,load,full,has:async()=>!!(await get(KEY)),forget:async()=>{ CUR=null; await del(KEY); await del(IX); },_:{build,region,speaks,numbers,gix,N,QUL}};
+  const API=window.Bridges={NAME,fill,take,load,full,has:async()=>!!(await file()),forget:async()=>{ CUR=NOW=null; await del(KEY); await del(IX); },_:{build,region,speaks,numbers,gix,N,QUL}};
 })();
