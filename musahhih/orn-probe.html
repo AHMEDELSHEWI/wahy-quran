@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>orn</title><style>body{margin:4px;font:12px monospace;white-space:pre-wrap}</style><body><div id="o"></div><script src="px.js?v=1"></script><script>
 // A test tool, not part of the program: finds, on each page that holds a passage of an index, the lines that follow the ornament between two passages (three small stars in the
 // middle of the page), by the page's own picture. ?id=item&s=stem with # for the volume&i=index.json&v=1&n=10 (workers)&k=0/2 (part 0 of 2). Heights are the full scan's.
-const P=new URLSearchParams(location.search), E=s=>encodeURIComponent(s).replace(/'/g,'%27'), id=P.get('id'), RED=2, log=t=>{ document.getElementById('o').textContent+=t+'\n'; };
+const P=new URLSearchParams(location.search), E=s=>encodeURIComponent(s).replace(/'/g,'%27'), id=P.get('id'), RED=+(P.get('red')||2), log=t=>{ document.getElementById('o').textContent+=t+'\n'; };
 function rows(im){ const W=im.naturalWidth, H=im.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0); const d=g.getImageData(0,0,W,H).data, X0=Math.round(W*.05), X1=Math.round(W*.95), R=[]; let r=null;
   for(let y=0;y<H;y++){ let n=0,a=W,b=0; for(let x=X0;x<X1;x++) if(d[(y*W+x)*4]<130){ n++; if(x<a) a=x; if(x>b) b=x; } if(n>1){ if(!r) R.push(r={y,e:y,a,b,n:0,m:0}); r.e=y; r.n+=n; if(n>r.m) r.m=n; if(a<r.a) r.a=a; if(b>r.b) r.b=b; } else r=null; }
   return {W,H,R:R.filter(r=>r.n>5)}; }
@@ -16,6 +16,9 @@ function tab(im){ const W=im.naturalWidth, H=im.naturalHeight, c=document.create
   for(let y=Math.round(H*.13);y<H*.95;y++){ let n=0; for(let x=X0;x<X1;x++) if(dk(x,y)) n++; if(n>0){ if(!r||y-r.e>2) R.push(r={y,e:y,n:0}); r.e=y; r.n+=n; } }
   for(const q of R){ if(q.n<8||q.e-q.y<3) continue; const cols=[]; for(let x=X0;x<X1;x++){ let m=0; for(let y=q.y;y<=q.e;y++) if(dk(x,y)) m++; if(m) cols.push(x); } let dg=1; for(let i=1;i<cols.length;i++) if(cols[i]-cols[i-1]>2) dg++;
     let wide=0; for(let y=q.y;y<=q.e;y+=2){ let a=W,b=0; for(let x=Math.round(W*.05);x<W*.96;x++) if(dk(x,y)){ if(x<a) a=x; if(x>b) b=x; } wide=Math.max(wide,b-a); }
+    // &glyph=1: with each digit's shape in 8x10 points, so that the number itself can be read
+    if(P.has('glyph')){ if((q.e-q.y)*k>75||dg>3||q.e-q.y<4) continue; const cl=[]; for(const x of cols){ const c=cl[cl.length-1]; if(c&&x-c[1]<=2) c[1]=x; else cl.push([x,x]); }
+      out.push(q.y*k+'.'+(q.e-q.y+1)*k+cl.map(c=>{ let a=q.e,b=q.y; for(let y=q.y;y<=q.e;y++) for(let x=c[0];x<=c[1];x++) if(dk(x,y)){ if(y<a) a=y; if(y>b) b=y; } const w=c[1]-c[0]+1, h=b-a+1; let s=''; for(let r=0;r<10;r++){ let v=0; for(let z=0;z<8;z++){ let n=0,m=0; for(let y=Math.floor(a+r*h/10);y<Math.max(Math.floor(a+r*h/10)+1,Math.floor(a+(r+1)*h/10));y++) for(let x=Math.floor(c[0]+z*w/8);x<Math.max(Math.floor(c[0]+z*w/8)+1,Math.floor(c[0]+(z+1)*w/8));x++){ m++; if(dk(x,y)) n++; } if(n*2>=m) v|=1<<z; } s+=v.toString(16).padStart(2,'0'); } return '_'+w+'.'+h+'.'+(a-q.y)+'.'+s; }).join('')); continue; }
     out.push(((q.e-q.y)*k>75?'h':dg>3?'q':dg)+'.'+q.y*k+'.'+(q.e-q.y)*k+'.'+cols[0]*k+'.'+cols[cols.length-1]*k); }
   return out.join(','); }
 (async()=>{ const TAB=P.has('tab'); const I=TAB?[]:await fetch(P.get('i')).then(r=>r.json()), v=+P.get('v'), [kk,kn]=(P.get('k')||'0/1').split('/').map(Number), st=P.get('s').replace('#',v); let L=TAB?Array.from({length:+P.get('p').split('-')[1]-+P.get('p').split('-')[0]+1},(_,i)=>i+ +P.get('p').split('-')[0]).filter((l,i,A)=>i>=A.length*kk/kn&&i<A.length*(kk+1)/kn):[...new Set(I.flat().filter(e=>e[1]===v).map(e=>e[2]))].sort((a,b)=>a-b).filter((l,i,A)=>i>=A.length*kk/kn&&i<A.length*(kk+1)/kn); const out={}, bad=[]; let j=0, t0=Date.now(); log('pages '+L.length);
