@@ -89,7 +89,9 @@ const mo=$('moreBtn'); if(mo) mo.addEventListener('click',groupTools,true);
 // at rest only the page shows, filling the screen; a touch that lands on no word brings the two bars over the page (it does not move),
 // a second touch hides them. In full screen a quick touch on the printed page only shows or hides the bars; holding a word gives its meaning, held on its whole panel; while reciting, the stop button stays.
 B.classList.add('imm'); if(!/[?&]bars=1/.test(location.search)) B.classList.add('calm');   // ?bars=1 opens with the bars shown (for tests)
-const quiet=()=>document.querySelector('dialog[open]')||[...document.querySelectorAll('.gbub,#mpick')].some(x=>!x.hidden&&x.offsetParent)||(window.LPRESS_AT&&Date.now()-window.LPRESS_AT<800);
+// a hold that opened a word (its meaning, its panel or the word picker) is not a touch on the page, however long it was held
+let DOWN_AT=0; document.addEventListener('pointerdown',()=>{ DOWN_AT=Date.now(); },true);
+const quiet=()=>document.querySelector('dialog[open]')||[...document.querySelectorAll('.gbub,#mpick')].some(x=>!x.hidden&&x.getClientRects().length)||(window.LPRESS_AT&&(window.LPRESS_AT>=DOWN_AT||Date.now()-window.LPRESS_AT<800));
 document.addEventListener('click',e=>{ const t=e.target; if(!t.closest||t.closest('button,a,input,select,textarea,label,summary,dialog,.mbar,.dock,.gbub,#mpick')) return;
   if(!t.closest('main')&&t!==document.body&&t!==document.documentElement) return; const pg=$('page'); if(pg&&pg.dataset.swiped) return;
   setTimeout(()=>{ if(quiet()) return; B.classList.toggle('calm'); },0); });
