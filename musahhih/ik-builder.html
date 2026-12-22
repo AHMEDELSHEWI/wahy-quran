@@ -69,7 +69,7 @@ function align(L,GS,V,X,pre,Q){
       for(let i=Math.max(0,li-3);i<=Math.min(L.length-1,li+3);i++){ if(L[i].v!==L[li].v&&Math.abs(i-li)>1) continue; const sc=fit(i,H)-Math.abs(i-li)*0.04; if(sc>bs){ bs=sc; bi=i; } } }
     else { far++; const hi=OL[nx[1]], lo=Math.max(pr?OL[pr[1]]:0,hi-90); li=bi=hi;
       // between the last words known to be before it and the first known to be its own: the line with its first words, or with the ayah itself
-      for(let i=lo;i<=hi;i++){ const sc=Math.max(fit(i,H),fit(i,HQ)-0.05)-(hi-i)*0.002; if(sc>bs){ bs=sc; bi=i; } } if(bs<0.4){ loose.push(g.s+':'+g.f); bi=hi; } }
+      for(let i=lo;i<=hi;i++){ const sc=Math.max(fit(i,H),fit(i,HQ)-0.05)-(hi-i)*0.002+(/^(و)?قوله$/.test(L[i].w[0]||'')&&/^(تعالي|عز|سبحانه)$/.test(L[i].w[1]||'')?0.15:0); if(sc>bs){ bs=sc; bi=i; } } if(bs<0.4){ loose.push(g.s+':'+g.f); bi=hi; } }
     if(bs>=0.25) li=bi; if(li<last) li=last; last=li; g.li=li; }
   const rows={}; for(const g of GS) if(g.li!=null) (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(V[L[g.li].v].vol)+'.'+L[g.li].leaf+'.'+L[g.li].y+(g.e>g.f?'.'+g.e:''));
   log('groups '+GS.length+' placed '+(GS.length-miss.length)+' (after a gap '+far+', heading not seen '+loose.length+': '+loose.slice(0,60).join(' ')+') missing '+miss.length+': '+miss.slice(0,200).join(' '));
