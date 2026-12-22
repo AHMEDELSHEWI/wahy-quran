@@ -28,7 +28,8 @@
   const NAME={}; for(const t of LIST) NAME[t[0]]=t;
   const cache=new Map();
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let cur='ar-tafsir-muyassar'; try{ const v=localStorage.getItem('mus.tafsir'); if(v&&NAME[v]) cur=v; }catch(e){}
+  let cur='ar-tafsir-muyassar'; // (it opens on the last book chosen that has its own pages; a typed text is only for the ayah it was opened at)
+  try{ const v=localStorage.getItem('mus.tafsir'); if(v&&NAME[v]&&window.TafScan&&TafScan.has(v)) cur=v; }catch(e){}
 
   function clean(t){
     t=String(t||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|h\d|li)>/gi,'\n').replace(/<[^>]*>/g,'');
@@ -88,7 +89,7 @@
 
   document.addEventListener('click',e=>{
     const b=e.target.closest&&e.target.closest('[data-tf]');
-    if(b){ e.stopPropagation(); cur=b.dataset.tf; try{ localStorage.setItem('mus.tafsir',cur); }catch(x){}
+    if(b){ e.stopPropagation(); cur=b.dataset.tf; if(scan(cur)) try{ localStorage.setItem('mus.tafsir',cur); }catch(x){}
       document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('on',x.dataset.tf===cur));
       const h=document.getElementById('tafsirH'); if(h&&h.dataset.s) show(+h.dataset.s,+h.dataset.a); return; }
     const m=e.target.closest&&e.target.closest('.tfall');
