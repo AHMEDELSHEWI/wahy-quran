@@ -40,10 +40,11 @@ async function many(){ const X=Cutter._, V=[], CS=await caches.open('ikb-lines-v
   const left={}; for(const [vi] of q) left[vi]=(left[vi]||0)+1; log('to read '+q.length);
   await Promise.all([...Array(24)].map(async()=>{ while(q.length){ const [vi,lf]=q.shift(); try{ const d=await ocr(V[vi].S,lf); PL[vi+':'+lf]=X.lines({...V[vi].S,tall:1,onecol:1},d,lf,null).map(l=>({w:l.w,leaf:l.leaf,y:l.y0,v:vi})); }catch(e){} if(!--left[vi]){ const o={}; for(let l=1;l<V[vi].n;l++) if(PL[vi+':'+l]) o[l]=PL[vi+':'+l]; try{ await CS.put('https://ikb.local/'+BK.taf+'/'+V[vi].vol,new Response(JSON.stringify(o))); }catch(e){} } if(++done%500===0) log('pages '+done); } }));
   const L=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n;lf++){ const a=PL[vi+':'+lf]; if(a) for(const l of a) L.push(l); } }); log('lines '+L.length);
-  const GS=[]; await Promise.all([...Array(114)].map(async(x,i)=>{ let j=[]; try{ j=await fetch(TAF+(i+1)+'.json').then(r=>r.json()); }catch(e){ log('taf '+(i+1)+' '+e); } let prev=null; for(const y of j){ if(!y.text||y.text===prev) continue; prev=y.text; GS.push({s:i+1,f:y.ayah,t:y.text}); } })); GS.sort((a,b)=>a.s-b.s||a.f-b.f);
+  const GS=[]; await Promise.all([...Array(114)].map(async(x,i)=>{ let j=[]; try{ j=await fetch(TAF+(i+1)+'.json').then(r=>r.json()); }catch(e){ log('taf '+(i+1)+' '+e); } let prev=null; let g=null; for(const y of j){ if(!y.text) continue; if(y.text===prev){ g.e=y.ayah; continue; } prev=y.text; GS.push(g={s:i+1,f:y.ayah,e:y.ayah,t:y.text}); } })); GS.sort((a,b)=>a.s-b.s||a.f-b.f);
   log('surahs in the text '+[...new Set(GS.map(g=>g.s))].join(' ')); align(L,GS,V,X,'INFO '+JSON.stringify(info)+'\n'); }
 // the words of the two texts are matched by groups of three that occur once in each, then by two and by one between the places found
-function align(L,GS,V,X,pre){
+function align(L,GS,V,X,pre,Q){
+  if(!Q){ fetch('data/hafs.json?v=2').then(r=>r.json()).then(d=>{ const M={}; for(const x of d.ayat) M[x.s+':'+x.a]=x.u; try{ align(L,GS,V,X,pre,M); }catch(e){ log('ERR '+e.stack); } }); return; }
   const ID=new Map(), T=[], O=[], OL=[]; const wd=t=>Cutter.norm(t.replace(/\[\[[\s\S]*?\]\]/g,' ').replace(/<[^>]*>/g,' ')).split(' ').filter(w=>w.length>1&&!/^[0-9٠-٩]+$/.test(w));
   for(const g of GS){ g.w0=T.length; const W=wd(g.t); g.hw=W.slice(0,14); for(const w of W){ let i=ID.get(w); if(!i) ID.set(w,i=ID.size+1); T.push(i); } g.w1=T.length; }
   L.forEach((l,i)=>{ for(const w of l.w){ if(w.length<2||/^[0-9٠-٩]+$/.test(w)) continue; O.push(ID.get(w)||0); OL.push(i); } });
@@ -57,15 +58,21 @@ function align(L,GS,V,X,pre){
   const calm=(A,w)=>A.filter((p,i)=>{ let ok=0, n=0; for(let j=Math.max(0,i-4);j<=Math.min(A.length-1,i+4);j++){ if(j===i) continue; n++; const q=A[j], dt=Math.abs(p[0]-q[0]), d=Math.abs((p[1]-q[1])-(p[0]-q[0])); if(d<=w+0.35*dt) ok++; } return n<3||ok*2>=n; });
   A=calm(A,25); log('sure '+A.length);
   for(const n of [3,2,1]){ const B=[]; let q=[-1,-1]; for(const p of [...A,[T.length,O.length]]){ const dt=p[0]-q[0], dw=p[1]-q[1]; if(dt>n&&dw>n&&dt<(n===3?1e5:n===2?6000:200)&&dw<(n===3?1e5:n===2?8000:300)) for(const x of run(q[0]+1,p[0],q[1]+1,p[1],n)) B.push(x); if(p[0]<T.length) B.push(p); q=p; } A=calm(B,n===1?6:15); log('by '+n+': '+A.length); }
-  const out=[], miss=[]; let far=0, k=0, last=-1; const TT=A.map(p=>p[0]);
+  const out=[], miss=[]; const loose=[]; let far=0, k=0, last=-1; const TT=A.map(p=>p[0]);
   for(const g of GS){ if(g.w1-g.w0<2){ miss.push(g.s+':'+g.f+'(short)'); continue; } while(k<A.length&&TT[k]<g.w0) k++; const nx=A[k], pr=A[k-1]; if(!nx){ miss.push(g.s+':'+g.f); continue; }
-    const dt=nx[0]-g.w0, gp=pr?nx[1]-pr[1]:1e9; let e=nx[1]-dt; if(pr) e=Math.max(e,pr[1]+1); if(dt>40&&gp>250){ miss.push(g.s+':'+g.f+'('+dt+'/'+gp+')'); continue; } if(dt>12) far++;
-    e=Math.max(0,Math.min(O.length-1,e)); let li=OL[e], bi=li, bs=-1; const H=X.tri(g.hw);
-    // the line itself: of the lines near that place, the one that holds the most of the passage's first words
-    for(let i=Math.max(0,li-3);i<=Math.min(L.length-1,li+3);i++){ if(L[i].v!==L[li].v&&Math.abs(i-li)>1) continue; const W=X.tri(L[i].w.concat(L[i+1]?L[i+1].w:[])); const S0=X.tri(L[i].w); let n=0, m=0; for(const x of H){ if(W.has(x)) n++; if(S0.has(x)) m++; } const sc=(n+m)/(2*(H.size||1))-Math.abs(i-li)*0.04; if(sc>bs){ bs=sc; bi=i; } }
+    // (the printed book may leave out words that the open text gives, even all it says of an ayah: then the ayah has no place)
+    if(nx[0]>=g.w1){ miss.push(g.s+':'+g.f+'(none)'); continue; }
+    const dt=nx[0]-g.w0, H=X.tri(g.hw), HQ=X.tri(Cutter.norm(Q[g.s+':'+g.f]||'').split(' ').filter(w=>w.length>1).slice(0,9)); let li, bi, bs=-1;
+    const fit=(i,T)=>{ const W=X.tri(L[i].w.concat(L[i+1]?L[i+1].w:[])), S0=X.tri(L[i].w); let n=0, m=0; for(const x of T){ if(W.has(x)) n++; if(S0.has(x)) m++; } return (n+m)/(2*(T.size||1)); };
+    if(dt<=12){ let e=nx[1]-dt; if(pr) e=Math.max(e,pr[1]+1); li=bi=OL[Math.max(0,e)];
+      // the line itself: of the lines near that place, the one that holds the most of the passage's first words
+      for(let i=Math.max(0,li-3);i<=Math.min(L.length-1,li+3);i++){ if(L[i].v!==L[li].v&&Math.abs(i-li)>1) continue; const sc=fit(i,H)-Math.abs(i-li)*0.04; if(sc>bs){ bs=sc; bi=i; } } }
+    else { far++; const hi=OL[nx[1]], lo=Math.max(pr?OL[pr[1]]:0,hi-90); li=bi=hi;
+      // between the last words known to be before it and the first known to be its own: the line with its first words, or with the ayah itself
+      for(let i=lo;i<=hi;i++){ const sc=Math.max(fit(i,H),fit(i,HQ)-0.05)-(hi-i)*0.002; if(sc>bs){ bs=sc; bi=i; } } if(bs<0.4){ loose.push(g.s+':'+g.f); bi=hi; } }
     if(bs>=0.25) li=bi; if(li<last) li=last; last=li; g.li=li; }
-  const rows={}; for(const g of GS) if(g.li!=null) (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(V[L[g.li].v].vol)+'.'+L[g.li].leaf+'.'+L[g.li].y);
-  log('groups '+GS.length+' placed '+(GS.length-miss.length)+' (loosely '+far+') missing '+miss.length+': '+miss.slice(0,200).join(' '));
+  const rows={}; for(const g of GS) if(g.li!=null) (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(V[L[g.li].v].vol)+'.'+L[g.li].leaf+'.'+L[g.li].y+(g.e>g.f?'.'+g.e:''));
+  log('groups '+GS.length+' placed '+(GS.length-miss.length)+' (after a gap '+far+', heading not seen '+loose.length+': '+loose.slice(0,60).join(' ')+') missing '+miss.length+': '+miss.slice(0,200).join(' '));
   for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(',')); const txt=(pre||'')+'VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';')+'\nMISS '+miss.join(' ');
   document.getElementById('j').textContent=txt; log('DONE'); if(parent===window||new URLSearchParams(location.search).get('px')) PX(txt); }
 (async()=>{ try{
@@ -106,7 +113,7 @@ function align(L,GS,V,X,pre){
   log('lines '+L.length+' tail '+TAIL+' noq '+NOQ+' th1 '+TH1+' th2 '+TH2+' gap '+GAP+' w '+W0);
   // every passage's text first, to know roughly where in the book it should be (by the share of text before it)
   const GS=[]; for(let s=1;s<=114;s++){ let j=[]; try{ j=await fetch(TAF+s+'.json').then(r=>r.json()); }catch(e){ log('taf '+s+' '+e); }
-    let prev=null; if(s<=(BK.smax||114)) for(const x of j){ if(x.text===prev) continue; prev=x.text; GS.push({s,f:x.ayah,t:x.text}); } if(s%20===0) log('text '+s); }
+    let prev=null; if(s<=(BK.smax||114)) for(const x of j){ if(x.text===prev){ if(GS.length) GS[GS.length-1].e=x.ayah; continue; } prev=x.text; GS.push({s,f:x.ayah,e:x.ayah,t:x.text}); } if(s%20===0) log('text '+s); }
   let tot=0; for(const g of GS){ g.at=tot; tot+=g.t.length; }
   // ?al=1: the whole of the open text is laid along the whole of the OCR, word by word, so every passage's first line is known
   if(new URLSearchParams(location.search).get('al')){ align(L,GS,V,X); return; }

@@ -82,7 +82,12 @@
   function vol(slug,v){ const B=SCANS[slug], k=slug+'#'+v; if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,v,stem:B.vstem(v),off:B.vols[v-1][1],last:B.vols[v-1][0]-1-B.vols[v-1][1]}); return k; }
   async function many(book,s,a){ const B=SCANS[book]; if(B.lastS&&s>B.lastS) return {none:B.lastT}; const I=await index(B.ik), L=I[s-1]||[]; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
     // (a book that does not speak of every ayah: its own text tells whether it has words on this one, and which ayat share them)
-    let ge=0; if(B.sparse){ const V=await Cutter._.vocab(B,s,quranW()), X=V.txt; if(!V.weak){ const x=X[a]; if(!x||!x.trim()) return null; let gs=a; while(X[gs-1]===x) gs--; ge=a; while(X[ge+1]===x) ge++;
+    let ge=0;
+    // (an index laid word by word along the book: each entry holds the passage's first line and its last ayah; an ayah in none of
+    // them has no words in a book that is a selection, and in the others it stands within the passage before it)
+    if(B.al&&k>=0&&(!B.sparse||a<=(L[k][4]||L[k][0]))) ge=B.sparse?(L[k][4]||L[k][0]):0;
+    else if(B.pick) return null;
+    else if(B.sparse){ const V=await Cutter._.vocab(B,s,quranW()), X=V.txt; if(!V.weak){ const x=X[a]; if(!x||!x.trim()) return null; let gs=a; while(X[gs-1]===x) gs--; ge=a; while(X[ge+1]===x) ge++;
         if(k<0||L[k][0]!==gs){ const E=L[k]||L[0]; return E?{slug:vol(book,E[1]),leaf:E[2],near:1}:null; } } }
     if(k<0) return null;
     let [f,v,leaf]=L[k]; const slug=vol(book,v), S=SCANS[slug]; let t=ge||(k+1<L.length?L[k+1][0]-1:suraLen(s));
