@@ -86,7 +86,7 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
 
 <script src="mutashabih.js?v=3"></script>
 <script src="gharib-fix.js?v=9"></script><script src="gharib.js?v=5"></script>
-<script src="tafscan.js?v=58"></script><script src="ihalat.js?v=8"></script>
+<script src="tafscan.js?v=59"></script><script src="ihalat.js?v=8"></script>
 <script src="tafsir.js?v=7"></script>
 <script src="cutter.js?v=72"></script>
 <script src="tarifi.js?v=2"></script>
@@ -289,7 +289,7 @@ function mutFill(){ if(!D||!$('mutT')) return; const a=D.ayat[cur];
       +(same?'<div class="small">الآيتان متطابقتان في اللفظ؛ فالفارق فيما قبلهما وما بعدهما.</div>':'')+'</div>'; }
   // a rule in verse from al-Sakhawi that names this ayah
   if(DAWABIT){ const T=(DAWABIT.t||[]).filter(x=>(x.p||[]).some(p=>p[0]===a.s&&p[1]===a.a)).slice(0,2);
-    for(const x of T){ h+='<div class="tip">'+(x.b||[]).map(b=>esc(b[1])).join('<br>')+(x.c?'<div class="small">'+esc(x.c)+'</div>':'')+'</div>'; }
+    for(const x of T){ const vb=(x.b||[]).map(b=>esc(b[1])).join('<br>'); h+='<div class="tip">'+(window.TafScan&&TafScan.hasSharh('sakhawi')&&x.b&&x.b.length?'<bayt-sharh m="sakhawi" n="'+x.b[0][0]+'-'+x.b[x.b.length-1][0]+'">'+vb+'</bayt-sharh>':vb)+(x.c?'<div class="small">'+esc(x.c)+'</div>':'')+'</div>'; }
     if(T.length) h+='<div class="src">الأبيات من «هداية المرتاب وغاية الحفاظ والطلاب في تبيين متشابه الكتاب» للسخاوي.</div>'; }
   if(!h) { $('sMut').hidden=true; return; }
   $('mutT').innerHTML=(R.length?'<div class="small">المتشابه بالأخضر، والفارق بالأحمر، وما قبله وما بعده بالأحمر. الموضع الأسبق في المصحف أولًا.</div>':'')+h+(R.length?'<div class="src">اضغط على الآية الأخرى لتفتحها.</div>':''); $('sMut').hidden=false;

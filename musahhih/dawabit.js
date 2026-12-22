@@ -20,7 +20,9 @@
     const src = J.src, n0 = t.b[0][0], n1 = t.b[t.b.length - 1][0];
     let h = '<div class="dwc"><div class="dwq">' + t.p.map(([s, a, ph]) => '<div>' + placeBtn(s, a, hereKey === s + ':' + a) + ' <span class="dwt">' + ((opt.line && opt.line(s, a, ph)) || esc(ph)) + '</span></div>').join('') + '</div>';
     if (t.d) h += '<div class="dwd"><b>الفرق:</b> ' + esc(t.d) + '</div>';
-    h += '<div class="dwb"><b>ضابط السخاوي:</b> ' + t.b.map(([n, x]) => esc(x)).join('<br>') + '<div class="small"><a href="' + src.u + t.pg + '">' + esc(src.t) + '، ' + (n0 === n1 ? 'البيت ' + AR(n0) : 'الأبيات ' + AR(n0) + '–' + AR(n1)) + ' · المكتبة الشاملة</a></div></div>';
+    // the printed page itself: the heading, its bayts and the editor's notes that write each place out; the typed bayts stand in when the page cannot be opened
+    const vb = '<b>ضابط السخاوي:</b> ' + t.b.map(([n, x]) => esc(x)).join('<br>') + '<div class="small"><a href="' + src.u + t.pg + '">' + esc(src.t) + '، ' + (n0 === n1 ? 'البيت ' + AR(n0) : 'الأبيات ' + AR(n0) + '–' + AR(n1)) + ' · المكتبة الشاملة</a></div>';
+    h += '<div class="dwb">' + (root.TafScan && root.TafScan.hasSharh('sakhawi') ? '<bayt-sharh m="sakhawi" n="' + n0 + '-' + n1 + '">' + vb + '</bayt-sharh>' : vb) + '</div>';
     h += '<div class="dws"><b>ضابط مقترح</b> <span class="small">(من البرنامج، لا من كتاب)</span>: ' + esc(t.c) + '</div></div>';
     return h;
   }

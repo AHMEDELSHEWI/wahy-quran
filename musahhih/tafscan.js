@@ -68,6 +68,8 @@
     'sharh-ghanim':{item:'alfirdwsiy2018_gmail_1928_201809',br:['ia902803','ia802803'],dir:'/28/items/alfirdwsiy2018_gmail_1928_201809',stem:'شرح المقدمة الجزرية غانم قدوري الحمد  كتاب   اقرا  اونلاين  1928',off:0,last:680,sharh:1,name:'شرح المقدمة الجزرية',short:'شرح المقدمة الجزرية',ed:'غانم قدوري الحمد، مركز الدراسات والمعلومات القرآنية بمعهد الإمام الشاطبي'},
     // (al-Jamzuri's own commentary on his poem with al-Dabbaa's gloss: its file names are too long for the usual address, so its pages come by number; W = the scan's own width; tilt = how far a page was laid aslant on the scanner)
     'sharh-aqrab':{item:'20200310_20200310_1714',pg:1,W:2481,off:0,last:94,sharh:1,tilt:{45:-0.2,46:-0.4,47:0.5,48:-1.3,49:-1.6,50:0.2,51:-1.4,52:1.0,53:-1.6,54:0.6,55:-1.2,56:0.6,57:-0.4,58:0.6,60:-0.9,61:-0.2,62:-0.4,64:-1.1,65:-0.5,66:-0.3,67:0.5,68:-2.2,70:-1.3,71:-0.1,72:-1.3,73:-0.4,75:0.2,76:-1.5,77:-0.6,79:-0.2,80:-0.5,81:-0.9,82:0.1,83:-0.8,84:-0.3,85:-1.2,86:0.1,87:-0.7,88:0.1,89:-1.2,91:-0.4,92:-0.2},name:'أقرب الأقوال على فتح الأقفال شرح تحفة الأطفال',short:'فتح الأقفال مع أقرب الأقوال',ed:'سليمان الجمزوري، وحاشية علي محمد الضباع، تحقيق علي محمد توفيق النحاس، دار الماهر بالقرآن، الطبعة الثانية ١٤٣٦هـ'},
+    // al-Sakhawi's poem on the look-alikes, with the editor's notes that write each place out: a piece holds one heading, its bayts and their notes
+    'sharh-khatib':{item:'20231102_20231102_1739',br:['ia801803','ia601803'],dir:'/16/items/20231102_20231102_1739',stem:'شرح هداية المرتاب وغاية الحفاظ والطلاب - عبد القادر الخطيب',off:-1,last:192,sharh:1,name:'هداية المرتاب وغاية الحفاظ والطلاب في تبيين متشابه الكتاب للسخاوي',short:'هداية المرتاب',ed:'تحقيق عبد القادر الخطيب الحسني'},
     'sharh-zabidi':{item:'newi77_yahoo',br:['ia801908','ia601908'],dir:'/30/items/newi77_yahoo',stem:'الإيضاح شرح الإمام الزبيدي متن الدرة',off:-1,last:455,sharh:1,name:'الإيضاح على متن الدرة في القراءات الثلاث المتممة للعشر للزبيدي',short:'الإيضاح للزبيدي',ed:'حققه وعلق عليه عبد الرازق بن علي بن إبراهيم موسى، دار الضياء'}
   };
   // the books of the words' meanings (gharib.js gives their words; b = the book's number there): data/gharib-<b>.json, made by ik-builder.html?book=gh&gh=<b>&id=<item>&al=1, holds the
@@ -80,7 +82,7 @@
   GH(208,{item:'aakamel18_gmail_20190217_2033',br:['ia801604','ia601604'],dir:'/2/items/aakamel18_gmail_20190217_2033',st:'تذكرة الأريب في تفسير الغريب',n:480,o:-1,last:479,cw:3010,para:60,name:'تذكرة الأريب في تفسير الغريب',ed:'ابن الجوزي، تحقيق طارق فتحي السيد، دار الكتب العلمية'});
   GH(327,{item:'TMI0120',br:['ia800107','ia600107'],dir:'/16/items/TMI0120',st:'TMI0120',n:506,o:-1,last:505,cw:1010,para:40,rot:{310:1},name:'التبيان في تفسير غريب القرآن',ed:'ابن الهائم، تحقيق ضاحي عبد الباقي محمد، دار الغرب الإسلامي، الطبعة الأولى ٢٠٠٣م'});
   // which commentary each poem has, and its index
-  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'}};
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'},sakhawi:{b:'sharh-khatib',ix:'data/sharh-sakhawi.json?v=1',lb:'ضابط السخاوي من «هداية المرتاب»'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
@@ -282,7 +284,7 @@
 
   // ---------- a bayt's commentary ----------
   // <bayt-sharh m="shatibiyya" q="the bayt's words, whole or half"> opens the commentary's own page at that bayt once it shows on the
-  // screen; m may name two poems, and the bayt is looked for in both; n="201" gives the bayt's running number instead. What it holds (a typed text) shows only when the page has no place for it or no line.
+  // screen; m may name two poems, and the bayt is looked for in both; n="201" gives the bayt's running number instead (n="26-28": several bayts together). What it holds (a typed text) shows only when the page has no place for it or no line.
   const nmz=s=>String(s||'').replace(/[\u064b-\u065f\u0670\u0640\u06d6-\u06ed\u200c-\u200f]/g,'').replace(/[أإآاٱ]/g,'ا').replace(/ى|ئ/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/[^ء-ي]/g,'');
   const tri3=s=>{ const o=new Set(); for(let i=0;i<s.length-2;i++) o.add(s.slice(i,i+3)); return o; };
   const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=2').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),w:nmz(b[0]+b[1]),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
@@ -290,10 +292,10 @@
   async function baytNo(k,q){ const L=await matn(k), one=x=>{ const w=nmz(x), T=tri3(w); if(w.length<5) return null; const E=L.map((y,i)=>y.w.includes(w)?i+1:0).filter(Boolean); if(E.length===1) return [E[0],1]; if(T.size<5) return null;
       let b=0,bs=0,b2=0; L.forEach((y,i)=>{ let n=0; for(const g of T) if(y.t.has(g)) n++; n/=T.size; if(n>bs){ b2=bs; bs=n; b=i+1; } else if(n>b2) b2=n; }); return bs>=0.6||(bs>=0.42&&bs>=b2*1.6)?[b,bs]:null; };
     const P=String(q||'').split(/\s\/\s|\.\.+\s*\(|\(إلى/).filter(x=>nmz(x).length>4); for(const x of P){ const r=one(x); if(r) return r; } for(const x of P) for(const y of x.split(/\s{3,}|\.{3,}|…/)){ const r=one(y); if(r) return r; } const h=nmz(P[0]); return (h.length>56&&one(h.slice(0,36)))||[0,0]; }
-  async function sharh(k,q,n){ n=+n||0; if(!n){ let bs=0; for(const m of String(k).split(' ')) if(SHARH[m]){ const [b,s]=await baytNo(m,q); if(b&&s>bs){ bs=s; n=b; k=m; } } } const B=SHARH[k]; if(!B||!n) return null; const I=await index(B.ix), g=I.b[n-1]; if(g==null) return null;
+  async function sharh(k,q,n){ const NN=String(n||'').split('-').map(Number); n=NN[0]||0; if(!n){ let bs=0; for(const m of String(k).split(' ')) if(SHARH[m]){ const [b,s]=await baytNo(m,q); if(b&&s>bs){ bs=s; n=b; k=m; } } } const B=SHARH[k]; if(!B||!n) return null; const I=await index(B.ix); let g=I.b[n-1]; if(NN[1]>n){ const W=new Set(); for(let i=n;i<=NN[1];i++) for(const x of [I.b[i-1]].flat()) if(x!=null) W.add(x); g=W.size?[...W]:null; } if(g==null) return null;
     const pieces=[]; for(const i of (Array.isArray(g)?g:[g])) for(const p of I.g[i]) pieces.push(p); if(!pieces.length) return null;
     const S=SCANS[B.b], T=pieces.filter(p=>!p[5]&&p[0]===pieces[0][0]), few=T.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.3;   // (a page that holds only the bayt's own line brings the next page with it)
-    return {slug:B.b,n,pieces,first:few?2:1,label:'شرح البيت من «'+S.short+'»'}; }
+    return {slug:B.b,n,pieces,first:few?2:1,label:B.lb||'شرح البيت من «'+S.short+'»'}; }
   if(window.customElements&&!customElements.get('bayt-sharh')){
     const see=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(L=>{ for(const e of L) if(e.isIntersecting){ see.unobserve(e.target); e.target.open(); } },{rootMargin:'200px 0px'}):null;
     customElements.define('bayt-sharh',class extends HTMLElement{
