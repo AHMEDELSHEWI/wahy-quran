@@ -70,7 +70,7 @@
   };
   // the books of the words' meanings (gharib.js gives their words; b = the book's number there): data/gharib-<b>.json, made by ik-builder.html?book=gh&gh=<b>&id=<item>&al=1, holds the
   // line where the ayah's words begin
-  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=7',al:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
+  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=8',al:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
   // al-Siraj by al-Khudayri (King Saud University, 2nd ed. 1435): a table of ayah, word and meaning; Kalimat al-Quran by Makhluf (Dar Ibn Hazm, 1418), in colour
   GH(491,{item:'20210319_20210319_1458',br:['ia601805','ia801805'],dir:'/26/items/20210319_20210319_1458',st:'السراج في بيان غريب القرآن',n:350,o:-1,last:351,tab:[110,2770,630,4560,0,0,100,1],name:'السراج في بيان غريب القرآن',ed:'محمد بن عبد العزيز الخضيري، كرسي القرآن الكريم وعلومه بجامعة الملك سعود، الطبعة الثانية ١٤٣٥هـ'});
   GH(1424,{item:'bensaoud_gmail_1418',br:['ia801805','ia601805'],dir:'/9/items/bensaoud_gmail_1418',st:'كلمات القرآن.. تفسير وبيان - حسنين محمد مخلوف (1418) دار ابن حزم ، بالألوان',n:417,o:0,last:416,tab:[100,1850,505,2520,0,0,60,1],name:'كلمات القرآن تفسير وبيان',ed:'حسنين محمد مخلوف، دار ابن حزم، ١٤١٨هـ'});
@@ -78,7 +78,7 @@
   GH(208,{item:'aakamel18_gmail_20190217_2033',br:['ia801604','ia601604'],dir:'/2/items/aakamel18_gmail_20190217_2033',st:'تذكرة الأريب في تفسير الغريب',n:480,o:-1,last:479,cw:3010,para:60,name:'تذكرة الأريب في تفسير الغريب',ed:'ابن الجوزي، تحقيق طارق فتحي السيد، دار الكتب العلمية'});
   GH(327,{item:'TMI0120',br:['ia800107','ia600107'],dir:'/16/items/TMI0120',st:'TMI0120',n:506,o:-1,last:505,cw:1010,para:40,rot:{310:1},name:'التبيان في تفسير غريب القرآن',ed:'ابن الهائم، تحقيق ضاحي عبد الباقي محمد، دار الغرب الإسلامي، الطبعة الأولى ٢٠٠٣م'});
   // which commentary each poem has, and its index
-  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=1'}};
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
@@ -213,12 +213,12 @@
   // ---------- on the page ----------
   function css(){ if(document.getElementById('tafscanCss')) return; const c=document.createElement('style'); c.id='tafscanCss';
     // (a book printed on cream paper in colours: the paper turns white, the thin letters stay dark)
-    { const s=document.createElement('div'); s.style.cssText='position:absolute;width:0;height:0;overflow:hidden'; s.innerHTML='<svg width="0" height="0"><filter id="ghpaper" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.08"/><feFuncG type="linear" slope="1.12"/><feFuncB type="linear" slope="1.28"/></feComponentTransfer><feComponentTransfer><feFuncR type="gamma" exponent="1.8"/><feFuncG type="gamma" exponent="1.8"/><feFuncB type="gamma" exponent="1.8"/></feComponentTransfer></filter><filter id="cyink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 .45 1 0 0 -.45 .25 0 1 0 -.25 0 0 0 1 0"/></filter></svg>'; document.body.append(s); }
+    { const s=document.createElement('div'); s.style.cssText='position:absolute;width:0;height:0;overflow:hidden'; s.innerHTML='<svg width="0" height="0"><filter id="ghpaper" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.08"/><feFuncG type="linear" slope="1.12"/><feFuncB type="linear" slope="1.28"/></feComponentTransfer><feComponentTransfer><feFuncR type="gamma" exponent="1.8"/><feFuncG type="gamma" exponent="1.8"/><feFuncB type="gamma" exponent="1.8"/></feComponentTransfer></filter><filter id="cyink" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.35"/><feFuncG type="linear" slope="1.35"/><feFuncB type="linear" slope="1.35"/></feComponentTransfer><feColorMatrix type="matrix" values="1 0 0 0 0 .6 1 0 0 -.6 .25 0 1 0 -.25 0 0 0 1 0"/></filter></svg>'; document.body.append(s); }
     c.textContent='.tfbox.tfscan{border:0;padding:0;background:#fff;border-radius:0}.tsbox{background:#fff;direction:rtl}.tsh{font-size:16px;font-weight:600;color:#1d6b3a;margin:2px 0 6px;line-height:1.7}'
       +'.tsp{position:relative;box-sizing:content-box;overflow:hidden;background:#fff;direction:ltr;cursor:zoom-in;margin:0 auto}.tsp img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0;border-radius:0;min-height:0}.tsp.cutp img{position:absolute}'
       +'.tsp.wait:not(.cutp){min-height:120px}.tsp.wait img{visibility:hidden}.tsp.wait::after{content:"جارٍ تحميل صفحة الكتاب…";position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#5d6b64;direction:rtl}.tsp.fail{aspect-ratio:auto!important;cursor:default}'
       +'.tsp.cutp:not(.note)+.tsp.note{border-top:1px solid #8a8a8a;margin-top:6px!important}.tspn{font-size:13px;color:#5d6b64;text-align:center;margin:2px 0 10px}.tsn{font-size:15px;color:#5d6b64;line-height:1.8;padding:8px 0;direction:rtl}'
-      +'[data-tsk="sharh-ghanim"] img{filter:url(#cyink)}'   // (its verses are printed in pale blue: made deep enough to read)
+      +'[data-tsk="sharh-ghanim"] img{filter:url(#cyink)}'   // (its verses are printed in pale blue: made deep enough to read; the uploader's pale emblem turns white)
       +'[data-tsk^="gh-1424"] img{filter:url(#ghpaper)}'
       +'.ghb{font:inherit;color:#1d6b3a;background:none;border:0;border-bottom:1px solid #b9c9bd;padding:3px 0;margin:0;cursor:pointer}.ghs{margin:6px 0;background:#fff}'
       +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}'
