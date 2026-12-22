@@ -53,7 +53,7 @@
       name:'زاد المسير في علم التفسير',ed:'ابن الجوزي، تحقيق مجموعة من الباحثين، وزارة الأوقاف والشؤون الإسلامية بدولة قطر والدار الشامية، الطبعة الأولى ١٤٤٣هـ'},
     // Bada'i' al-Tafsir, the tafsir of Ibn al-Qayyim gathered from his books (archive.org item BEDIUETTEFSR02…): data/ibnqayyim-idx.json by ik-builder.html?book=iq&hd=1, from the book's own headings
     // Ibn Uthaymin: each surah printed is an item of its own on the archive (73 items NN.0_20210520…): data/uthaymin-idx.json by ik-builder.html?book=ut
-    'tafsir-ibn-uthaymeen':{item:'',br:[],dir:'',vj:'data/uthaymin-vols.json?v=1',vols:[],vstem:()=>'',ik:'data/uthaymin-idx.json?v=4',al:1,nopg:1,cut:1,vocab:'tafsir-ibn-uthaymeen',onecol:1,lead:1,fgap:1,pys:[2],/* (these surahs' passages were cut beforehand from the pages' own pictures, whole pages with their notes) */ctop:1,notes:1,wnotes:1,span:60,head:235,
+    'tafsir-ibn-uthaymeen':{item:'',br:[],dir:'',vj:'data/uthaymin-vols.json?v=1',vols:[],vstem:()=>'',ik:'data/uthaymin-idx.json?v=5',al:1,nopg:1,cut:1,vocab:'tafsir-ibn-uthaymeen',onecol:1,lead:1,fgap:1,pys:[2,3,4,5,6,18,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43],/* (these surahs' passages were cut beforehand from the pages' own pictures, whole pages with their notes) */ctop:1,notes:1,wnotes:1,span:60,head:235,
       gapT:'لا نجد لتفسير الشيخ ابن عثيمين لهذه السورة جزءًا مطبوعًا مصوَّرًا في الأرشيف العام. اختر تفسيرًا آخر.',
       name:'تفسير القرآن الكريم للشيخ ابن عثيمين',ed:'محمد بن صالح العثيمين'},
     // (not shown until its index is made) 
