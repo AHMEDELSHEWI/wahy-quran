@@ -68,7 +68,7 @@ window.Tadabbur = (() => {
 .tdb .card .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tdb .card .acts button,.tdb .card .acts a{font:inherit;font-size:14px;padding:5px 10px;border-radius:10px;border:1px solid #d6e3da;background:#fff;color:#1d3b28;text-decoration:none}
 .tdb .card .acts .on{background:#fff6d8;border-color:#e6cf7a}
-.tdb .card img{max-width:100%;border-radius:10px;margin-top:8px}
+.tdb .card img:not([data-r]){max-width:100%;border-radius:10px;margin-top:8px}
 .tdb .card video{display:block;width:100%;max-height:62vh;border-radius:10px;background:#f4faf6}
 .tdb .card .vt{font-size:20px;font-weight:600;color:#1f5f35;line-height:1.7}
 .tdb .card .play{font:inherit;font-size:17px;padding:10px 16px;border-radius:12px;border:0;background:var(--green);color:#fff;margin-top:8px}
