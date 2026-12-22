@@ -7,12 +7,19 @@
 const o=document.getElementById('o'), J=document.getElementById('j'), log=s=>{ o.textContent+=s+'\n'; }, q=new URLSearchParams(location.search);
 const ITEM='altafser-wa-albian-turaifi', STEM=v=>'التفسير والبيان لأحكام القرآن '+v+'من5 - عبدالعزيز الطريفي';
 let M;
-async function ocr(v,leaf){ const st=STEM(v), key='https://tb.local/'+v+'/'+leaf, C=await caches.open('tarifi-ocr-v1'), hit=await C.match(key); if(hit) return hit.json();
-  for(let k=0;k<3;k++){ try{ const r=await fetch('https://'+M.server+'/BookReader/BookReaderGetTextWrapper.php?path='+encodeURIComponent(M.dir+'/'+st+'_djvu.xml').replace(/%2F/g,'/')+'&page='+leaf);
-    if(!r.ok) continue; const t=await r.text(), d=JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); await C.put(key,new Response(JSON.stringify(d))); return d; }catch(e){} } return null; }
+// a whole volume's OCR (djvu.xml) from the item's own server: every leaf's lines as {x0,x1,t,b,w:[words]}
+const XM={};
+async function vol(v){ if(XM[v]) return XM[v]; const key='https://tb.local/xml/'+v, C=await caches.open('tarifi-ocr-v2'); let hit=await C.match(key), t;
+  if(hit) t=await hit.text(); else { t=''; for(const srv of [M.server,...(M.workable_servers||[])]){ try{ const r=await fetch('https://'+srv+M.dir+'/'+encodeURIComponent(STEM(v))+'_djvu.xml'); if(!r.ok){ log('xml '+v+' '+srv+' '+r.status); continue; } t=await r.text(); break; }catch(e){ log('xml '+v+' '+srv+' '+e); } }
+    if(t) try{ await C.put(key,new Response(t)); }catch(e){ log('cache '+e); } }
+  const un=s=>s.replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+  const L=t.split('<OBJECT ').slice(1).map(o=>{ const out=[]; for(const ln of o.split('<LINE').slice(1)){ const W=[]; let x0=1e9,x1=0,tt=1e9,b=0; const re=/<WORD[^>]*coords="([^"]+)"[^>]*>([^<]*)</g; let m;
+      while((m=re.exec(ln))){ const c=m[1].split(',').map(Number); W.push(un(m[2])); x0=Math.min(x0,c[0],c[2]); x1=Math.max(x1,c[0],c[2]); tt=Math.min(tt,c[1],c[3]); b=Math.max(b,c[1],c[3]); }
+      if(W.length) out.push({x0,x1,t:tt,b,w:W}); } return out.sort((p,q)=>p.t-q.t); });
+  return XM[v]=L; }
 (async()=>{ try{ M=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json());
   const m=q.get('m')||'raw';
   if(m==='meta'){ for(const id of (q.get('ids')||ITEM).split(',')){ const x=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()); log(JSON.stringify(x.metadata)); log(x.server+' '+x.dir+' '+(x.workable_servers||[]).join(' ')); log(x.files.map(f=>f.name+'|'+f.format+'|'+f.size+'|'+(f.filecount||'')).join('\n')); } log('DONE'); return; }
-  if(m==='raw'){ for(const l of q.get('l').split(',')){ const d=await ocr(+q.get('v')||1,+l); log('== leaf '+l); for(const p of d||[]) log(p.slice(1).map(b=>b.join(',')).join(' ; ')+' :: '+p[0]); } log('DONE'); return; }
+  if(m==='raw'){ const V=await vol(+q.get('v')||1); log('leaves '+V.length); for(const l of q.get('l').split(',')){ log('== leaf '+l); for(const x of V[+l]||[]) log([x.x0,x.t,x.x1,x.b].join(',')+' :: '+x.w.join(' ')); } log('DONE'); return; }
  }catch(e){ log('ERR '+e.stack); } })();
 </script>
