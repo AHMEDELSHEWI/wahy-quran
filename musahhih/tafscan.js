@@ -8,6 +8,7 @@
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const VOLS_BG=[[359,-1],[317,-1],[381,-1],[398,-1],[433,-1],[427,-1],[459,-1],[655,-1]];
   const VOLS_TB=[742,765,774,722,742,744,742,768,700,693,720,671,763,693,665,662,701,666,675,684,623,687,625,764].map(n=>[n,-1]);
+  const VOLS_ZM=[515,441,374,369,560,560,543,556,498,459,482,510,434,394].map(n=>[n+1,0]);   // to the last page of the text itself, before each volume's table of ayat
   const VOLS_QT=[493,511,495,509,498,517,504,512,511,519,481,473,536,459,502,504,500,522,554,513,519,586].map(n=>[n,-1]);
   const VOLS_IK=[[551,-1],[531,-1],[484,-1],[404,-1],[434,-1],[510,-1],[498,-1],[482,-1],[463,-1],[534,-1],[390,-1],[369,-1],[568,-1],[538,-1],[392,-1]];
   const VOLS_AD=[545,617,797,907,960,807,946].map(n=>[n,-1]);
@@ -46,6 +47,10 @@
     'adwa-al-bayan':{item:'adwaa_bayan',br:['ia801404','ia601404'],dir:'/29/items/adwaa_bayan',
       vols:VOLS_AD,vstem:v=>'adwaa_'+v,ik:'data/adwa-idx.json?v=4',al:1,cut:1,vocab:'adwa-al-bayan',sparse:1,lastS:58,lastT:'وقف المؤلف رحمه الله في تفسيره عند آخر سورة المجادلة، فلا صفحات لهذه السورة في الكتاب. اختر تفسيرًا آخر.',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
       name:'أضواء البيان في إيضاح القرآن بالقرآن',ed:'محمد الأمين الشنقيطي، بإشراف بكر بن عبد الله أبو زيد، دار عطاءات العلم ودار ابن حزم'},
+    // Zad al-Masir by Ibn al-Jawzi, Qatar's Ministry of Awqaf and al-Dar al-Shamiyya 2021 (archive.org item 8_20240822_20240822_2324): data/zad-idx.json by ik-builder.html?book=zm; every surah opens at the head of a page
+    'tafsir-ibn-al-jawzi':{item:'8_20240822_20240822_2324',br:['ia801901','ia601901'],dir:'/16/items/8_20240822_20240822_2324',
+      vols:VOLS_ZM,vstem:v=>'زاد المسير في علم التفسير '+v,ik:'data/zad-idx.json?v=1',al:1,cut:1,vocab:'tafsir-ibn-al-jawzi',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
+      name:'زاد المسير في علم التفسير',ed:'ابن الجوزي، تحقيق مجموعة من الباحثين، وزارة الأوقاف والشؤون الإسلامية بدولة قطر والدار الشامية، الطبعة الأولى ١٤٤٣هـ'},
     // Bada'i' al-Tafsir, the tafsir of Ibn al-Qayyim gathered from his books (archive.org item BEDIUETTEFSR02…): data/ibnqayyim-idx.json by ik-builder.html?book=iq&hd=1, from the book's own headings
     // Ibn Uthaymin: each surah printed is an item of its own on the archive (73 items NN.0_20210520…): data/uthaymin-idx.json by ik-builder.html?book=ut
     'tafsir-ibn-uthaymeen':{item:'',br:[],dir:'',vj:'data/uthaymin-vols.json?v=1',vols:[],vstem:()=>'',ik:'data/uthaymin-idx.json?v=1',al:1,nopg:1,cut:1,vocab:'tafsir-ibn-uthaymeen',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:60,head:235,
