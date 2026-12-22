@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=15;
+const VER=16;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -68,7 +68,7 @@ function read(D,o){ const {W,H}=D, F=o.F||{}, fr=frame(D,F), N=(x,y)=>[+(x/W).to
   (o.lines||[]).forEach((ln,i)=>{ if(!ln||ln[0]!=='S') return; const yc=fr.t+(i+.5)*lh; let b=null,bd=1e9; const tops=RU.concat(i===0?[{a:fr.t-1,b:fr.t}]:[]); for(const u of tops) for(const d of RU){ const h=d.b-u.a; if(h<w*0.075||h>w*0.19) continue; const e=Math.abs((u.a+d.b)/2-yc)+Math.abs(h-lh)*0.3; if(e<bd&&Math.abs((u.a+d.b)/2-yc)<lh*0.9){ bd=e; b=[u.a,d.b]; } }
     if(!b){ b=[quiet(yc-lh*0.7,yc-lh*0.35),quiet(yc+lh*0.35,yc+lh*0.7)]; out.st.banGuess=(out.st.banGuess||0)+1; } b=[b[0]-w*0.006,b[1]+w*0.006]; ban.push(b); const nb=(o.lines||[])[i+1]; if(nb&&nb[0]==='B') bas.push([b[1],quiet(b[1]+lh*0.62,b[1]+lh*1.12)]); });
   orn=orn.filter(c=>{ const y=Y(c[2]); return !ban.some(b=>y>b[0]&&y<b[1]); });
-  const L1=(o.lines||[])[0], tr=fr.A&&!(L1&&L1[0]==='S')?RU.filter(g=>g.v>0.72&&g.b>fr.t+2&&g.b-fr.t<lh*0.75&&Math.abs(g.b-fr.A)<fr.w*0.02):[], T1=tr.length?tr[tr.length-1].b:0; /* the inner rule above the first line: the ornament above it stays in sight */ if(T1) out.ct=ny(T1+1);
+  const L1=(o.lines||[])[0], tr=fr.A&&!(L1&&L1[0]==='S')?RU.filter(g=>g.v>0.72&&g.b>fr.t+2&&g.b-fr.t<lh*0.75&&(Math.abs(g.b-fr.A)<fr.w*0.02||(Math.abs(g.a-fr.A)<fr.w*0.02&&g.b-g.a<fr.w*0.09))):[], T1=tr.length?tr[tr.length-1].b:0; /* the inner rule above the first line: the ornament above it stays in sight */ if(T1) out.ct=ny(T1+1);
   Object.assign(out,{frame:[nx(fr.l),ny(fr.t),nx(fr.r),ny(fr.b)],outer:[nx(fr.ol),ny(fr.ot),nx(fr.or),ny(fr.ob)],orn:orn.map(c=>[nx(X(c[1])),ny(Y(c[2])),+(c[3]*(c.nw||1)/C.s/W).toFixed(6),+(c[3]/C.sy/H).toFixed(6)]),ban:ban.map(b=>b.map(ny)),bas:bas.map(b=>b.map(ny)),pm:paperMap(D,[fr.l,fr.t,fr.r,fr.b],false),pg:paperMap(D,[0,0,W-1,H-1],false)});
   Object.assign(out.st,{how:fr.how,n:orn.length,min:orn.length?+Math.min(...orn.map(c=>c[0])).toFixed(2):0,next:q[orn.length]?+q.filter(c=>!orn.includes(c)&&!ban.some(b=>Y(c[2])>b[0]&&Y(c[2])<b[1])).map(c=>c[0]).concat(0)[0].toFixed(2):0,lr:+((fr.b-fr.T0)/w/15).toFixed(4),lr2:+((fr.b-fr.t)/w/15).toFixed(4)});
   return out; }
