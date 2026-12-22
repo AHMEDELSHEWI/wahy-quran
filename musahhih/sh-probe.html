@@ -4,5 +4,8 @@
 // A test page, not part of the program: ?m=shatibiyya&n=201,202 shows the commentary's page at those bayts, with the poem's own text above it
 const P=new URLSearchParams(location.search), m=P.get('m')||'shatibiyya', b=document.getElementById('b'); b.style.width=(P.get('w')||440)+'px';
 (async()=>{ const j=await fetch('data/mutun/'+m+'.json?v=2').then(r=>r.json()), L=[]; j.chapters.forEach(c=>c.b.forEach(x=>L.push(x)));
+  // &strip=1 : only the printed line itself under each bayt's words, many bayts at a time
+  if(P.has('strip')){ for(const n of P.get('n').split(',')){ const r=await TafScan.sharh(m,null,n), S=TafScan.BOOKS[r.slug], [l,x0,y0,x1]=r.pieces[0], H=230, d=document.createElement('div'); d.innerHTML='<p style="background:#eef;margin:4px 0 0;font-size:12px">'+n+' ('+l+') '+L[n-1].join(' … ')+'</p>'; const c=document.createElement('canvas'); c.width=(x1-x0)/4; c.height=H/4; c.style.width='100%'; d.append(c); b.append(d);
+      const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>c.getContext('2d').drawImage(i,x0/4,y0/4,(x1-x0)/4,H/4,0,0,c.width,c.height); i.src=TafScan._.uDL(S,l,2); } return; }
   for(const n of (P.get('n')||'201').split(',')){ const d=document.createElement('div'); d.innerHTML='<p style="background:#eef;margin:8px 0">'+n+' '+L[n-1].join(' … ')+'</p><bayt-sharh m="'+m+'" '+(P.has('t')?'q="'+L[n-1][0].replace(/"/g,'')+'"':'n="'+n+'"')+'>typed words</bayt-sharh>'; b.append(d); } setTimeout(()=>{ document.title='ready'; const e=document.createElement('pre'); e.textContent=TafScan.log.join('\n')+' DONE'; b.append(e); },+P.get('ms')||7000); })();
 </script></body></html>
