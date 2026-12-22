@@ -287,7 +287,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       PG[leaves[k]]=LL; for(const l of LL) L.push(l); });
     if(!L.length) return null;
     // (an index that also holds the height of the passage's first line on its page: the cut starts at that line itself)
-    const pin=(q,from)=>{ if(!q||q.y==null) return null; let bi=-1, bd=45; for(let i=from;i<L.length;i++) if(L[i].leaf===q.pg+off){ const d=Math.abs(L[i].y0-q.y); if(d<bd){ bd=d; bi=i; } } return bi<0?null:{i:bi,sc:1,how:'hq',k:0}; };
+    const pin=(q,from)=>{ if(!q||q.y==null) return null; let bi=-1, bd=45; for(let i=from;i<L.length;i++) if(L[i].leaf===q.pg+off){ const d=Math.abs(L[i].y0-q.y); if(d<bd){ bd=d; bi=i; } } // (a passage that opens its page, or a height given from the page itself: the first line from there on)
+      if(bi<0) for(let i=from;i<L.length;i++) if(L[i].leaf===q.pg+off&&L[i].y0>=q.y-45){ bi=i; break; }
+      return bi<0?null:{i:bi,sc:1,how:'hq',k:0}; };
     const fi=o.top?L.findIndex(l=>l.leaf===o.pg+off):-1;   // (a surah that opens its own volume: from the head of the page, with its heading and its ayat)
     const a=fi>=0?{i:fi,sc:1,how:'hq',k:0}:pin(o,0)||start(S,L,V,o.AY,o,off,thr,0);
     if(a.i<0) return {miss:true,sc:a.sc};
