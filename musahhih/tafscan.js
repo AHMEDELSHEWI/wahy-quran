@@ -129,13 +129,14 @@
     const R=[], need=W*0.11; for(let y=7;y<h-7;y++){ let run=0, gap=0, hit=0; for(let x=0;x<=W&&!hit;x++){ const on=x<W&&(m[(y-1)*W+x]||m[y*W+x]||m[(y+1)*W+x]); if(on){ run+=1+gap; gap=0; continue; } if(run&&gap<2&&x<W){ gap++; continue; }
           if(run>=need){ let o=0; for(let j=x-gap-run;j<x-gap;j++) o+=m[(y-6)*W+j]+m[(y+6)*W+j]+m[(y-4)*W+j]+m[(y+4)*W+j]; if(o<run*0.12) hit=1; } run=0; gap=0; } if(hit){ if(!R.length||y-R[R.length-1]>10) R.push(y); else R[R.length-1]=y; } }
     if(!R.length) return false; const top=R[0]+4, bot=R.length>1?R[1]-4:h; let y1=bot-1; while(y1>top&&row[y1]<2) y1--; let y2=top; while(y2<y1&&row[y2]<1) y2++; if(y1-y2<8) return false;
-    return [x0,Math.round(a+(y2-4)/q),x1,Math.round(a+(y1+5)/q)]; }
+    return [x0,Math.round(a+(y2-4)/q),x1,Math.round(a+(y1+5)/q),Math.round(a+R[0]/q)]; }
   function whole(img,k){ const box=img.parentNode; let N=null; if(img.crossOrigin==='anonymous') try{ N=notesBlock(img,k); }catch(e){ LOG.push('notes '+e); }
-    if(N){ img.dataset.r=N.join(','); delete img.dataset.wn; img.dataset.sn=1; box.style.aspectRatio=(N[2]-N[0])+'/'+(N[3]-N[1]); return true; }
+    if(N){ const ru=N.pop(), pv=box.previousElementSibling, pi=pv&&pv.classList.contains('cutp')&&!pv.classList.contains('note')&&pv.querySelector('img'); if(pi&&pi.dataset.l===img.dataset.l){ pi.dataset.rule=ru; if(pi.dataset.sn) fit(pi); }   // (the text stops at that rule)
+      img.dataset.r=N.join(','); delete img.dataset.wn; img.dataset.sn=1; box.style.aspectRatio=(N[2]-N[0])+'/'+(N[3]-N[1]); return true; }
     const F=JSON.parse(img.dataset.wn||'[]'); if(!F.length){ box.remove(); return false; }
     // (no rule found, or the picture's points cannot be read: the single notes, as the OCR placed them)
     const [bx0,,bx1]=img.dataset.r.split(',').map(Number); F.forEach(([l,a,b,c,e])=>{ const n=box.cloneNode(true), i=n.querySelector('img'); n.classList.remove('wn'); delete i.dataset.wn; i.dataset.r=[a,b,c,e].join(','); n.style.width=(100*(c-a)/(bx1-bx0)).toFixed(2)+'%'; n.style.margin='0 0 0 auto'; n.style.aspectRatio=(c-a)+'/'+(e-b); box.before(n); fetchPic(i); }); box.remove(); return false; }
-  function fit(img){ const k=img.dataset.half==='1'?2:1; if(img.dataset.wn&&!whole(img,k)) return; const [x0,y0,x1,y1]=snap(img,k), w=x1-x0, full=img.naturalWidth*k;
+  function fit(img){ const k=img.dataset.half==='1'?2:1; if(img.dataset.wn&&!whole(img,k)) return; const P=snap(img,k), ru=+img.dataset.rule||0; if(ru&&P[3]>ru-7&&ru-9>P[1]+30){ P[3]=ru-9; img.dataset.r=P.join(','); img.parentNode.style.aspectRatio=(P[2]-P[0])+'/'+(P[3]-P[1]); } const [x0,y0,x1,y1]=P, w=x1-x0, full=img.naturalWidth*k;
     // (moved by parts of the picture itself: a part of the window's height would shift the page by a line for one pixel of border)
     img.style.width=(100*full/w)+'%'; img.style.left=0; img.style.top=0; img.style.transformOrigin='0 0'; img.style.transform='translate('+(-100*x0/full)+'%,'+(-100*y0/(img.naturalHeight*k))+'%)'; }
 
