@@ -182,7 +182,7 @@
   const tri3=s=>{ const o=new Set(); for(let i=0;i<s.length-2;i++) o.add(s.slice(i,i+3)); return o; };
   const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=2').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
   async function baytNo(k,q){ const T=tri3(nmz(q)); if(T.size<6) return 0; const L=await matn(k); let b=0,bs=0; L.forEach((x,i)=>{ let n=0; for(const g of T) if(x.t.has(g)) n++; if(n/T.size>bs){ bs=n/T.size; b=i+1; } }); return bs>=0.6?b:0; }
-  async function sharh(k,q,n){ const B=SHARH[k]; if(!B) return null; n=+n||await baytNo(k,q); if(!n) return null; const I=await index(B.ix), g=I.b[n-1]; if(!g) return null;
+  async function sharh(k,q,n){ const B=SHARH[k]; if(!B) return null; n=+n||await baytNo(k,q); if(!n) return null; const I=await index(B.ix), g=I.b[n-1]; if(g==null) return null;
     const pieces=[]; for(const i of (Array.isArray(g)?g:[g])) for(const p of I.g[i]) pieces.push(p); if(!pieces.length) return null;
     const S=SCANS[B.b]; return {slug:B.b,n,pieces,first:1,label:'شرح البيت من «'+S.short+'»'}; }
   if(window.customElements&&!customElements.get('bayt-sharh')){
