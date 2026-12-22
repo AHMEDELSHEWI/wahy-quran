@@ -105,7 +105,7 @@
   function vol(slug,v){ const B=SCANS[slug], k=slug+'#'+v; if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,v,stem:B.vstem(v),off:B.vols[v-1][1],last:B.vols[v-1][0]-1-B.vols[v-1][1]},B.vat?B.vat[v]:{}); return k; }
   // (a book whose every volume is an item of its own on the archive: [volume, item, servers, folder, file name, leaves, first page's shift])
   async function vats(B){ if(!B.vj||B.vat) return; const J=await index(B.vj), at={}, vs=[]; for(const x of J){ at[x[0]]={item:x[1],br:x[2].split('+'),dir:x[3],stem:x[4],s:x[7]}; vs[x[0]-1]=[x[5],x[6]]; } B.vols=vs; B.vat=at; }
-  async function many(book,s,a){ const B=SCANS[book]; if(B.lastS&&s>B.lastS) return {none:B.lastT}; await vats(B); const I=await index(B.ik), L=I[s-1]||[]; if(!L.length&&B.gapT){ const w=B.vat&&Object.keys(B.vat).find(v=>B.vat[v].s===s); return w?{slug:vol(book,+w),leaf:1,near:1}:{none:B.gapT}; } let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
+  async function many(book,s,a,at){ const B=SCANS[book]; if(B.lastS&&s>B.lastS) return {none:B.lastT}; await vats(B); const I=await index(B.ik), L=I[s-1]||[]; if(!L.length&&B.gapT){ const w=B.vat&&Object.keys(B.vat).find(v=>B.vat[v].s===s); return w?{slug:vol(book,+w),leaf:1,near:1}:{none:B.gapT}; } let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
     // (a book that does not speak of every ayah: its own text tells whether it has words on this one, and which ayat share them)
     let ge=0;
     // (an index laid word by word along the book: each entry holds the passage's first line and its last ayah; an ayah in none of
@@ -116,15 +116,15 @@
         if(k<0||L[k][0]!==gs){ const E=L[k]||L[0]; return E?{slug:vol(book,E[1]),leaf:E[2],near:1}:null; } } }
     // (an ayah before the first one the index holds: the first page of the surah's own volume)
     if(k<0) return B.vj&&L.length?{slug:vol(book,L[0][1]),leaf:Math.min(L[0][2],2),near:1}:null;
-    let [f,v,leaf]=L[k]; const slug=vol(book,v), S=SCANS[slug]; let t=ge||(k+1<L.length?L[k+1][0]-1:suraLen(s));
+    let [f,v,leaf]=L[k]; if(at) leaf=at[0]; const slug=vol(book,v), S=SCANS[slug]; let t=ge||(k+1<L.length?L[k+1][0]-1:suraLen(s));
     let nx=null; const nn=k+1<L.length?[s,L[k+1]]:(I[s]&&I[s][0]?[s+1,I[s][0]]:null);
     if(nn&&nn[1][1]===v){ const M=I[nn[0]-1], j=M.indexOf(nn[1]); nx={s:nn[0],f:nn[1][0],t:j+1<M.length?M[j+1][0]-1:suraLen(nn[0]),pg:nn[1][2],y:nn[1][3]}; }
     // (a book printed as a table, a line for each word: the lines from the ayah's first to the next ayah's, across the page's whole width, the table's own head left out)
     if(B.tab){ const [x0,x1,y0,y1,ex]=B.tab, nq=nn&&nn[1], P=[], el=nq?nq[2]:leaf, ey=nq?(nn[0]===s?nq[3]+ex:Math.min(nq[3],nq[3]-B.tab[5])):y1; for(let l=leaf;l<=Math.min(el,leaf+4);l++){ const a0=l===leaf?Math.max(y0,L[k][3]-16):y0, b0=l===el?Math.min(y1,ey):y1; if(b0-a0>B.tab[6]) P.push([l,x0,a0,x1,b0]); } return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:P.length?P:[[leaf,x0,Math.max(y0,L[k][3]-16),x1,y1]]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
     // the index does not hold, the next passage is cut from where this one ends, a few times at most)
-    for(let hop=0;hop<6;hop++){ const y=hop===0?L[k][3]:null, top=y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?53:53)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+'.'+s+':'+f; let c=kept(key);
-      if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
+    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?53:53)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
+      if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1},at?{span:Math.min(S.span,10)}:{}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
         if(!r||r.miss||!r.pieces) return {slug,leaf};
         c={p:r.pieces,t:r.t||t,n:r.next||0}; keep(key,c); }
       if(c.t>=a||!c.n||c.t>=suraLen(s)) return {slug,from:f,to:Math.min(c.t,suraLen(s)),pieces:c.p};
@@ -134,7 +134,7 @@
   // a book laid out page for page with the mushaf, whose tafsir may run a page ahead of the ayah or behind it; the page after it is shown too when the ayah is the last one explained on its page
   async function shifted(slug,s,a){ const S=SCANS[slug], I=await index(S.dl), at=(s,a)=>{ let d=0; for(const [f,x] of I[s-1]||[]) if(f<=a) d=x; else break; return Math.min(S.last,Math.max(1,pageOf(s,a)+d)); };
     const l=at(s,a), n=a<suraLen(s)?[s,a+1]:s<114?[s+1,1]:null; return {slug,leaf:l+S.off,page:1,more:n&&at(n[0],n[1])>l&&n[0]===s?1:0}; }
-  const find=(slug,s,a)=>{ const S=SCANS[slug]; return S.dl?shifted(slug,s,a):S.ik?many(slug,s,a):S.idx?one(slug,s,a):Promise.resolve({slug,leaf:pageOf(s,a)+S.off,page:1}); };
+  const find=(slug,s,a,at)=>{ const S=SCANS[slug]; return S.dl?shifted(slug,s,a):S.ik?many(slug,s,a,at):S.idx?one(slug,s,a):Promise.resolve({slug,leaf:pageOf(s,a)+S.off,page:1}); };
 
   // ---------- the pictures ----------
   // the archive's own reader gives a page at half its size in a second or two, then the scan's full size takes its place;
@@ -256,13 +256,15 @@
     else if(b.dataset.ts==='again'&&box._re) box._re(); },true);
 
   // fills el with the book's own page for the ayah; ok() tells whether el still waits for this book (another may have been chosen)
-  async function fill(el,slug,s,a,ok){ css(); ok=ok||(()=>el.isConnected); const S=SCANS[slug];
+  // (opt, from ihalat.js: a place another passage refers to; first = how many pages stand before «بقية الكلام», at = [leaf, height] where the place begins inside the passage, which is then cut from there on)
+  async function fill(el,slug,s,a,ok,opt){ css(); ok=ok||(()=>el.isConnected); const S=SCANS[slug];
     el.innerHTML='<div class="tsn">جارٍ فتح '+esc(S.name.split(' (')[0])+'…</div>'; let r;
-    try{ await data(); r=await find(slug,s,a); }catch(e){ LOG.push(String(e&&e.stack||e)); if(ok()) el.innerHTML='<div class="tsn">يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return null; }
+    try{ await data(); r=await find(slug,s,a,opt&&opt.at); }catch(e){ LOG.push(String(e&&e.stack||e)); if(ok()) el.innerHTML='<div class="tsn">يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return null; }
     if(!ok()) return null;
     if(r&&r.none){ el.innerHTML='<div class="tsn">'+esc(r.none)+'</div>'; return null; }
     if(!r){ el.innerHTML='<div class="tsn">'+(S.gh?'لم نجد موضع هذه الآية في صفحات الكتاب.':S.pick?'لم نجد لهذه الآية موضعًا مستقلًا في هذا الكتاب، فهو يجمع ما تكلم عليه من الآيات. اختر تفسيرًا آخر.':'لا يوجد في هذا الكتاب كلام عن هذه الآية. اختر تفسيرًا آخر.')+'</div>'; return null; }
-    el.innerHTML=html(r.slug,r); const box=el.querySelector('.tsbox'); box._re=()=>fill(el,slug,s,a,ok); watch(el); return r; }
+    if(opt&&opt.first&&r.pieces) r=Object.assign({},r,{first:opt.first});
+    el.innerHTML=html(r.slug,r); const box=el.querySelector('.tsbox'); box._re=()=>fill(el,slug,s,a,ok,opt); watch(el); if(window.Ihalat) Ihalat.dress(el,slug,s,a,r,opt); return r; }
 
   // the name of a book of meanings: a tap on it opens the book's own page at the ayah, under the meaning
   const ghName=(b,name,s,a)=>SCANS['gh-'+b]?'<button type="button" class="ghb" data-ghb="'+b+'" data-gha="'+s+':'+a+'">'+esc(name)+'، صفحة الكتاب</button>':esc(name);
