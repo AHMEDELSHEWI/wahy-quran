@@ -44,7 +44,11 @@
   function sheet(){ const s=$('musS'), on=hasTay()&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'; s.hidden=!on;
     const shown=RS();   /* the highlight shows his choice; while a Taysir file is not on the phone yet, a line over the page says so (index.html tayBar) */
     s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rs===shown)));
-    $('musF').hidden=!($('riwPick')&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'); }
+    $('musF').hidden=!($('riwPick')&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw');
+    /* his ask (Dec 22): only the mushaf on the screen; the Taysir file's page match (‹ قبلها، بعدها ›, the publisher's app) lives here, not under the page */
+    let ts=$('musTS'); if(!ts){ ts=document.createElement('div'); ts.id='musTS'; ts.className='mrs'; $('musF').after(ts); }
+    const pq=document.querySelector('div.riwn [data-ts]'), pn=pq&&pq.closest('.riwn'), bs=pn?[...pn.querySelectorAll('button[data-ts],button[onclick*="openTaysir"]')]:[]; ts.hidden=!bs.length;
+    ts.innerHTML=bs.length?'<span class="small">إن لم تطابق صفحةُ الملف صفحةَ المصحف:</span> '+bs.map(b=>b.outerHTML).join(' '):''; }
   mb.onclick=()=>{ sheet(); try{ window.RiwList&&RiwList(); }catch(e){} d.showModal(); };
   $('musClose').onclick=()=>d.close();
   d.addEventListener('click',e=>{ if(e.target===d){ d.close(); return; } const b=e.target.closest('button'); if(!b||b.id==='musClose'||b.dataset.wk) return;   // a wajh chip keeps the sheet open
