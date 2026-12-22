@@ -159,7 +159,7 @@ const Himma=(()=>{
   function todayLine(g){ const T=todayOf(g); if(!T) return '';
     return '<span class="hmTd"><i class="hmTdB"><i style="width:'+T.pct+'%"></i></i>اليوم '+ARn(T.pct)+'٪'+(T.acc>=0?'، الصحة '+ARn(T.acc)+'٪':'')+'</span>'; }
   function todayCard(){ const L=G.filter(g=>dueToday(g)).map(g=>[g,todayOf(g)]).filter(x=>x[1]); if(!L.length) return ''; let h='<h3>وِرد اليوم</h3>';
-    L.forEach(([g,T])=>{ h+='<div class="hmGoal"><button class="hmGo hmTdGo" data-hmtd="'+g.id+'"><b>'+E(wName(g))+'</b><span class="hmQ">'+E(leftLine(g,T))+'</span><span class="hmBar"><i style="width:'+T.pct+'%"></i></span><span class="small">'+E(doneLine(T))+'</span>'
+    L.forEach(([g,T])=>{ h+='<div class="hmGoal"><button class="hmGo hmTdGo" data-hmtd="'+g.id+'" title="'+E(doneLine(T))+'"><b><span>'+E(wName(g))+'</span><em>'+ARn(T.pct)+'٪'+(T.acc>=0?'، الصحة '+ARn(T.acc)+'٪':'')+'</em></b><span class="hmQ">'+E(leftLine(g,T))+'</span><span class="hmBar"><i style="width:'+T.pct+'%"></i></span>'
       +(T.sil?'<span class="small hmSil">قراءة دون تسميع: '+pgN(T.sil)+'، ولا تُحسب من الوِرد حتى تُسمِّعها.</span>':'')+'</button>'
       +(T.err?'<button class="hmErr" data-hmerr="1">اعرض الأخطاء</button>':'')+'</div>'; });
     return h+'<p class="small">تُحسب الصفحة من الوِرد حين تُسمِّعها كلها والبرنامج يستمع، وبالرواية التي اخترتها له.</p>'; }
@@ -257,7 +257,15 @@ const Himma=(()=>{
   function open(t){ if(t) tab=t; render(); document.getElementById('hmD').showModal(); }
   function render(){ const b=document.getElementById('hmBody'); if(!b) return;
     document.querySelectorAll('#hmD .tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.t===tab)));
-    b.innerHTML=tab==='w'?wird():tab==='n'?activity():tab==='b'?badges():family(); }
+    b.innerHTML=tab==='w'?wird():tab==='n'?activity():tab==='b'?badges():family(); b.classList.remove('one'); if(tab==='w'||tab==='n') fold(b); }
+  // his rule (Dec 21): nothing to scroll. Each heading with what stands under it is one line that opens in place; an opened part stands alone
+  // («رجوع» brings the others back). On the first tab today's wird is open from the start with the others listed under it.
+  let SEC={}; function fold(b){ let cur=null, n=0; for(const k of [...b.children]){ const h=k.tagName==='H3'?k:k.classList.contains('hmSer')?k.querySelector('h3'):null;
+      if(h){ const nm=h.textContent.trim(); cur=document.createElement('details'); cur.className='hmSec'; cur.dataset.k=nm; const s=document.createElement('summary'); s.textContent=nm; cur.append(s); b.insertBefore(cur,k); h.remove(); if(k!==h) cur.append(k); n++; }
+      else if(cur) cur.append(k); }
+    const L=[...b.querySelectorAll(':scope>.hmSec')], day=L[0]&&L[0].dataset.k==='وِرد اليوم'?L[0]:null, want=SEC[tab]&&L.find(x=>x.dataset.k===SEC[tab]);
+    const set=x=>{ L.forEach(y=>{ y.open=x?y===x:y===day; }); b.classList.toggle('one',!!x&&x!==day); SEC[tab]=x?x.dataset.k:''; };
+    L.forEach(x=>{ x.firstChild.onclick=ev=>{ ev.preventDefault(); if(x===day){ x.open=!x.open; return; } set(x.open?null:x); }; }); set(want||null); }
   function wird(){ let h='<div class="hmHadith">«أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قلّ»<small>متفق عليه، من حديث عائشة رضي الله عنها</small></div>';
     h+=todayCard(); h+=serCard();
     h+='<h3>وِرد أو ختمة تختار لها روايتها</h3><button class="main hmNew" data-hm="new">+ ورد جديد</button>';
@@ -267,7 +275,7 @@ const Himma=(()=>{
         +'<span class="hmBar"><i style="width:'+pct+'%"></i></span><span class="small">'+(pct>=100?'تمّ بحمد الله ✓':pr.pg?'وصلتَ إلى صفحة '+ARn(g.pos)+'، أنجزتَ '+ARn(pct)+'٪ ('+ARn(pr.done)+' من '+ARn(pr.n)+' صفحة)':'أنجزتَ '+ARn(pct)+'٪ ('+ARn(pr.done)+' من '+ARn(pr.n)+' آية)')+(g.rec?' · يعرض تلاوتك على '+E(SHEIKH[g.rec]||'الشيخ'):'')+'</span>'+(b>=a?strip(a,b):'')+'</button>'
         +'<button class="hmX" data-hmdel="'+G.indexOf(g)+'" aria-label="إزالة الورد">×</button></div>'; }); }
     else h+='<p class="small">لا ورد لك بعد. اختر واحدًا من هذه، أو أنشئ وردك بنفسك.</p>';
-    h+='<h3>اقتراحات</h3><div class="hmSug">'+SUG.map((s,i)=>'<button data-hmsug="'+i+'"><span class="hmIc">'+s.ic+'</span><span>'+E(s.name)+'</span></button>').join('')+'</div>';
+    h+='<h3>اقتراحات</h3><div class="hmSug">'+SUG.map((s,i)=>'<button data-hmsug="'+i+'"><span>'+E(s.name)+'</span></button>').join('')+'</div>';
     h+=ntfHTML();
     return h; }
   function serCard(){ const E2=entries(); if(!E2.length) return '';
@@ -351,7 +359,7 @@ const Himma=(()=>{
     h+='<div class="hmHadith">«من قرأ حرفًا من كتاب الله فله به حسنة، والحسنة بعشر أمثالها»<small>سنن الترمذي (٢٩١٠)، وقال: حسن صحيح غريب</small></div>';
     h+='<h3>إتقانك</h3><div class="hmLeg"><span><i style="background:'+COL.g+'"></i>متقن '+ARn(T.m.g)+'</span><span><i style="background:'+COL.y+'"></i>للمراجعة '+ARn(T.m.y)+'</span><span><i style="background:'+COL.o+'"></i>خطأ واحد '+ARn(T.m.o)+'</span><span><i style="background:'+COL.r+'"></i>أكثر من خطأ '+ARn(T.m.r)+'</span></div><div class="small">ألوان كل سورة وجزء وحزب تراها في الفهرس.</div>';
     return h; }
-  function badges(){ const got=new Set(S.bad||[]); return '<p class="small">تُمنح الأوسمة على أعمال حقيقية في التسميع.</p><div class="hmBadges">'+BAD.map(([id,nm,why])=>'<div class="'+(got.has(id)?'on':'')+'"><i>'+(got.has(id)?'★':'🔒')+'</i><b>'+E(nm)+'</b><small>'+E(why)+'</small></div>').join('')+'</div>'; }
+  function badges(){ const got=new Set(S.bad||[]); return '<p class="small">تُمنح الأوسمة على أعمال حقيقية في التسميع.</p><div class="hmBadges">'+BAD.map(([id,nm,why])=>'<div class="'+(got.has(id)?'on':'')+'"><i>'+(got.has(id)?'★':'☆')+'</i><b>'+E(nm)+'</b><small>'+E(why)+'</small></div>').join('')+'</div>'; }
   function family(){ const T=totals(), s=streak(); let wk=0, wa=0; for(let k=0;k<7;k++){ const d=S.d[today()-k]; if(d){ wk+=d.t; wa+=d.a; } }
     const msg='حصاد أسبوعي مع القرآن: سمّعتُ '+ARn(wa)+' آية في '+hm(wk)+'، ومداومتي '+ARn(s)+' أيام. «خيركم من تعلّم القرآن وعلّمه». شاركوني وردكم.';
     return '<p>شارك أسرتك أو حلقتك حصادك الأسبوعي. تُرسَل الرسالة من هاتفك، ولا يُرفع شيء من تلاوتك.</p><div class="hmMsg">'+E(msg)+'</div><div class="hmRow"><button class="main" data-hm="share">شارك الحصاد</button><button data-hm="copy">انسخ الرسالة</button></div>'

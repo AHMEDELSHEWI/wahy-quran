@@ -44,6 +44,8 @@
       if (sel.options.length < 2) { const seen = [...new Set(J.t.flatMap(t => t.p.map(p => p[0])))].sort((x, y) => x - y);
         sel.innerHTML = '<option value="0">كل السور</option>' + seen.map(s => '<option value="' + s + '">' + esc(name(s)) + '</option>').join(''); }
       const draw = () => { body.innerHTML = tableHTML(+sel.value, q.value); };
+      // opens on the surah of the page he is reading when the table has places in it; «كل السور» is one tap away
+      if (!q.value) { const cur = String(opt.sura ? opt.sura() : 0); sel.value = [...sel.options].some(o => o.value === cur) ? cur : '0'; }
       sel.onchange = draw; q.oninput = draw; draw();
     }).catch(() => { body.innerHTML = '<div class="small">تعذّر تحميل الجدول. افتحه مرة واحدة مع الإنترنت ليُحفظ على جهازك.</div>'; });
   }
