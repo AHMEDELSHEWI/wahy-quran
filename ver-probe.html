@@ -9,6 +9,8 @@
  if(r) try{ await r.update(); say('update asked '+[r.installing&&'installing',r.waiting&&'waiting'].join(' ')); const w=r.installing; if(w) w.addEventListener('statechange',()=>say('state '+w.state)); }catch(e){ say('update error '+e); }
  // the same fetches the installation makes, one by one, to name the one that fails
  try{ const t=await (await fetch(BASE+'index.html?g='+Date.now(),{cache:'reload'})).text(); const L2=[...t.matchAll(/(?:src|href)="([^"\/:#][^"]*\?v=\d+)"/g)].map(m=>m[1]); for(const u of L2){ try{ const q=await fetch(new URL(u,BASE).href,{cache:'reload'}); if(q.status!==200) say('BAD '+q.status+' '+u); }catch(e){ say('FAIL '+u+' '+e); } } say(L2.length+' files asked'); }catch(e){ say(String(e)); }
+ try{ const t=await (await fetch(BASE+'sw.js?h='+Date.now(),{cache:'reload'})).text(); const C0=eval((t.match(/const CORE = (\[[\s\S]*?\]);/)||[])[1]); say('core '+C0.length); const c=await caches.open('probe-x');
+  await Promise.all(C0.map(async u=>{ const t0=performance.now(); try{ const q=await fetch(new Request(new URL(u,BASE).href,{cache:'reload'})); if(q.status!==200){ say('BAD '+q.status+' '+u); return; } await c.put(new URL(u,BASE).href,q); }catch(e){ say('FAIL '+u+' '+e+' '+Math.round(performance.now()-t0)); } })); await caches.delete('probe-x'); say('core asked'); }catch(e){ say('core error '+e); }
  try{ const q=await navigator.storage.estimate(); say('storage '+Math.round(q.usage/1e6)+' of '+Math.round(q.quota/1e6)+' MB'); }catch(e){}
  say('done'); })();
 </script>
