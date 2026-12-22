@@ -135,7 +135,7 @@
     if(B.tab){ const [x0,x1,y0,y1,ex]=B.tab, nq=nn&&nn[1], P=[], el=nq?nq[2]:leaf, ey=nq?(nn[0]===s?nq[3]+ex:Math.min(nq[3],nq[3]-B.tab[5])):y1; for(let l=leaf;l<=Math.min(el,leaf+4);l++){ const a0=l===leaf?(B.tab[7]?L[k][3]:Math.max(y0,L[k][3]-16)):y0, b0=l===el?Math.min(y1,ey):y1; if(b0-a0>B.tab[6]) P.push([l,x0,a0,x1,b0]); } return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:P.length?P:[[leaf,x0,Math.max(y0,L[k][3]-16),x1,y1]]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
     // the index does not hold, the next passage is cut from where this one ends, a few times at most)
-    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?57:68)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
+    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?57:69)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
       if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1},at?{span:Math.min(S.span,10)}:{full:1}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,to:nx||!S.tend?0:S.vols[v-1][0]-1,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
         if(!r||r.miss||!r.pieces) return {slug,leaf};
         if(S.htop&&y===200&&r.pieces[0][2]>S.htop) r.pieces[0][2]=S.htop;   // (the surah's name is drawn, not read as a line: from the head of the page)
@@ -201,8 +201,11 @@
     const d=g.getImageData(0,0,W,h).data, m=new Uint8Array(W*h), row=new Int32Array(h); for(let i=0;i<m.length;i++) if(d[4*i]+d[4*i+1]+d[4*i+2]<430){ m[i]=1; row[(i/W)|0]++; }
     const R=[], sure=new Set(), need=W*0.11; for(let y=7;y<h-7;y++){ let run=0, gap=0, hit=0; for(let x=0;x<=W&&!hit;x++){ const on=x<W&&(m[(y-1)*W+x]||m[y*W+x]||m[(y+1)*W+x]); if(on){ run+=1+gap; gap=0; continue; } if(run&&gap<2&&x<W){ gap++; continue; }
           if(run>=need){ let o=0; for(let j=x-gap-run;j<x-gap;j++) o+=m[(y-6)*W+j]+m[(y+6)*W+j]+m[(y-4)*W+j]+m[(y+4)*W+j]; if(o<run*0.12) hit=row[y-6]+row[y+6]<run*0.2?2:1; } run=0; gap=0; } if(hit){ if(!R.length||y-R[R.length-1]>10) R.push(y); else R[R.length-1]=y; if(hit===2) sure.add(R[R.length-1]); } }
-    return {R,row,h,q,R2:R.slice(1).find(y=>sure.has(y))}; }
-  function notesBlock(img,k){ const [x0,y0,x1]=img.dataset.r.split(',').map(Number), H=img.naturalHeight*k, a=y0-24, F=rulesIn(img,k,x0,x1,a,H-30); if(!F) return false; const {R,row,h,q,R2}=F;
+    return {R,row,h,q,R2:R.slice(1).find(y=>sure.has(y)),s1:sure.has(R[0])}; }
+  function notesBlock(img,k){ const [x0,y0,x1]=img.dataset.r.split(',').map(Number), H=img.naturalHeight*k; let a=y0-24, F=rulesIn(img,k,x0,x1,a,H-30); if(!F) return false;
+    // (the text's last line can be read in one box with the rule under it: then the rule is sought a little higher, and only one that stands alone)
+    if(!F.R.length&&y0>400){ const G=rulesIn(img,k,x0,x1,y0-170,H-30); if(G&&G.R.length&&G.s1){ a=y0-170; F=G; } }
+    const {R,row,h,q,R2}=F;
     if(!R.length) return false; const top=R[0]+4, bot=R2?R2-4:h;   // (the second rule must stand alone on its height: a line of a note is not taken for one)
     let y1=bot-1; while(y1>top&&row[y1]<2) y1--; let y2=top; while(y2<y1&&row[y2]<1) y2++; if(y1-y2<8) return false;
     return [x0,Math.round(a+(y2-4)/q),x1,Math.round(a+(y1+5)/q),Math.round(a+R[0]/q)]; }
