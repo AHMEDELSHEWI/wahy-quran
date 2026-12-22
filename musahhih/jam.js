@@ -134,7 +134,7 @@
     }],
     [/^maf$/, /السكت/, function (T, i) { T[i] = sakt(T[i]); }],
     [/^munf$/, /^قصر/, function (T, i, l, t) { T[i] = t.e ? endMad(T[i]) : T[i].replace(/\u0653/, ''); }],
-    [/^munf$|^mutt$|^hwq$/, /مع السكت/, function (T, i) { T[i] = T[i].replace(/\u0653(?!.*\u0653)/, '\u0653\u06DC'); }],
+    [/^munf$|^mutt$|^hwq$/, /مع السكت/, function (T, i, l, t) { T[i] = t.k === 'munf' && !t.e ? T[i].replace(/\u0653/, '\u0653\u06DC') : t.k === 'mutt' ? T[i].replace(/^(.*\u0653)(?=\u0640?[ءأإؤئ\u0654])/, '$1\u06DC') : T[i].replace(/\u0653(?!.*\u0653)/, '\u0653\u06DC'); }],
     [/^ha_damm$/, /^ضم الهاء$/, function (T, i) { T[i] = T[i].replace(/ه\u0650(?!.*ه\u0650)/, 'ه\u064F'); }],
     [/^mim_sak$/, /^ضم/, function (T, i) { T[i] = T[i].replace(/ه\u0650(م)(?!.*ه)/, 'ه\u064F$1'); }],
     [/^mim_sak$/, /^كسر/, function (T, i) { T[i] = T[i].replace(/م\u064F$/, 'م\u0650'); }],
