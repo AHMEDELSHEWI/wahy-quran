@@ -314,7 +314,7 @@ async function page(o){ const key=o.key+':v'+VER+(o.tag?':'+o.tag:''); if(o.fres
       const why=t=>{ (m.r.tries||(m.r.tries=[])).push('sib: '+t); };
       if(o.sib&&m.u&&weak(m.r)){ try{ const S=await page(o.sib), sr=S&&!S.err?S:null;   // a sibling volume printed from the same pages, read better
           if(!sr) why('none '+(S&&S.err)); else if(!sr.asp||nb(sr)>=nb(m.r)) why('not better '+nb(sr)); else { const a=await run({align:1,urls:[m.u],sib:sr,own:m.r,spec:sp,aw:o.aw||1000});
-            if(!a.r) why('align '+a.err); else if(a.r.ok!==false&&a.r.stat.cuts&&a.r.stat.clean/a.r.stat.cuts>=0.8){ a.r.src=m.u; a.r.own={q:m.r.q,bad:m.r.stat.bad}; a.r.tries=(m.r.tries||[]).concat(a.r.tries||[]); m.r=a.r; } else why('refused q'+a.r.q+' clean '+a.r.stat.clean+'/'+a.r.stat.cuts+' fit '+a.r.stat.sibFit); } }catch(e){ why('err '+e); } }
+            if(!a.r) why('align '+a.err); else if(o.sib.force||a.r.ok!==false&&a.r.stat.cuts&&a.r.stat.clean/a.r.stat.cuts>=0.8){ a.r.src=m.u; a.r.own={q:m.r.q,bad:m.r.stat.bad}; a.r.tries=(m.r.tries||[]).concat(a.r.tries||[]); m.r=a.r; } else why('refused q'+a.r.q+' clean '+a.r.stat.clean+'/'+a.r.stat.cuts+' fit '+a.r.stat.sibFit); } }catch(e){ why('err '+e); } }
       else if(o.sib) why('kept');
       MEM.set(key,m.r); put(key,m.r); return chk(m.r); }
     return {err:m.err||'empty'}; })();
