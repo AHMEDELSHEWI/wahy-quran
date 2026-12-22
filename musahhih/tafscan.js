@@ -93,15 +93,27 @@
     try{ const p=await pic(slug,l,1); if(img.isConnected){ img.dataset.big='1'; if(!small||p.u!==small.u) put(img,p); img.closest('.tsp').classList.remove('wait'); } }
     catch(e){ if(!small&&img.isConnected){ const t=img.closest('.tsp'); t.classList.remove('wait'); t.classList.add('fail'); t.innerHTML='<div class="tsn">لم تُفتح صورة هذه الصفحة الآن، وتحتاج إلى الإنترنت أول مرة. <button type="button" class="tsb" data-ts="again">أعد المحاولة</button></div>'; } } }
   const watch=el=>el.querySelectorAll('img[data-l]').forEach(i=>near?near.observe(i):fetchPic(i));
-  // the piece's window shows its part of the page's picture (a half-size picture is laid out at the scan's own width)
-  function fit(img){ const [x0,y0,x1,y1]=img.dataset.r.split(',').map(Number), w=x1-x0, full=img.naturalWidth*(img.dataset.half==='1'?2:1);
+  // the piece's window shows its part of the page's picture (a half-size picture is laid out at the scan's own width).
+  // An edge that falls on a printed line moves to the blank between two lines, taking the line in whole: a cut never halves a line
+  // and never drops one; at the head of a page it moves down, past the running head.
+  function snap(img,k){ const R=img.dataset.r.split(',').map(Number); if(img.dataset.sn||img.crossOrigin!=='anonymous') return R; const [x0,y0,x1,y1]=R;
+    try{ const b=img.closest('[data-tsk]'), S=SCANS[b&&b.dataset.tsk]||{}, q=0.5, H=img.naturalHeight*k, W=Math.round((x1-x0)*q), note=img.parentNode.classList.contains('note');
+      const rows=(a,z)=>{ a=Math.max(0,Math.round(a)); z=Math.min(H,Math.round(z)); const h=Math.round((z-a)*q), c=document.createElement('canvas'); c.width=W; c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.fillStyle='#fff'; g.fillRect(0,0,W,h);
+        g.drawImage(img,x0/k,a/k,(x1-x0)/k,(z-a)/k,0,0,W,h); const d=g.getImageData(0,0,W,h).data, n=new Array(h); for(let y=0;y<h;y++){ let s=0; for(let x=0,i=y*W*4;x<W;x++,i+=4) if(d[i]+d[i+1]+d[i+2]<330) s++; n[y]=s/W; } return {a,n,at:y=>n[Math.round((y-a)*q)]}; };
+      const go=(y,up,dn,first)=>{ const T=rows(y-up-6,y+dn+6), bl=v=>{ const r=T.at(v); return r!==undefined&&r<0.004; }; if(bl(y)&&bl(y+2)) return y;
+        const U=()=>{ for(let d=2;d<=up;d+=2) if(bl(y-d)&&bl(y-d-2)) return y-d-2; }, N=()=>{ for(let d=2;d<=dn;d+=2) if(bl(y+d)&&bl(y+d+2)) return y+d+2; };
+        const r=first==='u'?(U()??N()):(N()??U()); return r===undefined?y:r; };
+      const head=!note&&S.head&&y0<S.head+40; R[1]=head?go(y0,0,60,'d'):go(y0,note?14:36,note?30:0,'u'); R[3]=go(y1,0,note?40:36,'d');
+      if(R[3]-R[1]>20){ img.dataset.r=R.join(','); img.parentNode.style.aspectRatio=(x1-x0)+'/'+(R[3]-R[1]); } else return [x0,y0,x1,y1]; }catch(e){ return [x0,y0,x1,y1]; }
+    img.dataset.sn=1; return R; }
+  function fit(img){ const k=img.dataset.half==='1'?2:1, [x0,y0,x1,y1]=snap(img,k), w=x1-x0, full=img.naturalWidth*k;
     img.style.width=(100*full/w)+'%'; img.style.left=(-100*x0/w)+'%'; img.style.top=(-100*y0/(y1-y0))+'%'; }
 
   // ---------- on the page ----------
   function css(){ if(document.getElementById('tafscanCss')) return; const c=document.createElement('style'); c.id='tafscanCss';
     c.textContent='.tfbox.tfscan{border:0;padding:0;background:#fff;border-radius:0}.tsbox{background:#fff;direction:rtl}.tsh{font-size:16px;font-weight:600;color:#1d6b3a;margin:2px 0 6px;line-height:1.7}'
       +'.tsp{position:relative;overflow:hidden;background:#fff;direction:ltr;cursor:zoom-in;margin:0 auto}.tsp img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0;border-radius:0;min-height:0}.tsp.cutp img{position:absolute}'
-      +'.tsp.wait{min-height:120px}.tsp.wait img{visibility:hidden}.tsp.wait::after{content:"جارٍ تحميل صفحة الكتاب…";position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#5d6b64;direction:rtl}.tsp.fail{aspect-ratio:auto!important;cursor:default}'
+      +'.tsp.wait:not(.cutp){min-height:120px}.tsp.wait img{visibility:hidden}.tsp.wait::after{content:"جارٍ تحميل صفحة الكتاب…";position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#5d6b64;direction:rtl}.tsp.fail{aspect-ratio:auto!important;cursor:default}'
       +'.tsp.note{border-top:1px solid #8a8a8a;margin-top:6px;padding-top:0}.tspn{font-size:13px;color:#5d6b64;text-align:center;margin:2px 0 10px}.tsn{font-size:15px;color:#5d6b64;line-height:1.8;padding:8px 0;direction:rtl}'
       +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}'
       +'#tsZ{border:0;padding:0;margin:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#fff;color:#1d3b28;overflow:hidden}#tsZ[open]{display:flex;flex-direction:column}#tsZ::backdrop{background:#fff}'
