@@ -29,5 +29,40 @@
     return [...best.values()].sort((x, y) => y.len - x.len || x.other - y.other).slice(0, max || 8);
   }
   function words(ai) { return A[ai].u.split(' '); }
-  root.Mutashabih = { build, find, words, strip };
+  // his ask (Dec 22): at least three words before the similar part and three after it. Both places are walked word by word through
+  // their surah, across as many ayat as it takes: words that still match stay part of the similar stretch ('sh'), then come n words
+  // on each side ('df'). Only the start or the end of a surah gives fewer (start / end say so). from..to are word places in ayah ai.
+  function around(ai, from, to, bi, bf, bt, n) {
+    n = n || 3; const S = g => g < 0 || g >= W.length ? null : A[P[g]].s, sa = A[ai].s, sb = A[bi].s;
+    let a0 = first[ai] + from, a1 = first[ai] + to, b0 = first[bi] + bf, b1 = first[bi] + bt;
+    while (S(a0 - 1) === sa && S(b0 - 1) === sb && W[a0 - 1] === W[b0 - 1]) { a0--; b0--; }
+    while (S(a1) === sa && S(b1) === sb && W[a1] === W[b1]) { a1++; b1++; }
+    return { here: side(a0, a1, n), there: side(b0, b1, n) };
+  }
+  function side(g0, g1, n) {
+    const s = A[P[g0]].s, list = []; let l = g0, r = g1;
+    while (g0 - l < n && l > 0 && A[P[l - 1]].s === s) l--;
+    while (r - g1 < n && r < W.length && A[P[r]].s === s) r++;
+    for (let g = l; g < r; g++) list.push({ i: P[g], w: g - first[P[g]], c: g < g0 || g >= g1 ? 'df' : 'sh' });
+    return { list, start: g0 - l < n, end: r - g1 < n };
+  }
+  // the same three words around a phrase of one ayah (its parts may be separated by «…»)
+  function phrase(ai, ph, n) {
+    const L = words(ai).map(strip); let from = -1, at = 0;
+    for (const seg of String(ph).split('…')) { const Q = seg.trim().split(/\s+/).map(strip).filter(Boolean); if (!Q.length) continue;
+      let j = at; while (j + Q.length <= L.length && !Q.every((x, q) => L[j + q] === x)) j++;
+      if (j + Q.length > L.length) return null; if (from < 0) from = j; at = j + Q.length; }
+    return from < 0 ? null : side(first[ai] + from, first[ai] + at, n || 3);
+  }
+  // one place as a line, in the order of the mushaf: word(item) writes a word, mark(number) an ayah mark after the ayah's last word,
+  // dots stands for words left out; own = the ayah the line is about (its number is already in the heading above it)
+  function line(sd, own, o) {
+    const L = sd.list, out = []; if (!L.length) return '';
+    if (sd.start) out.push(o.edge('أول السورة')); else if (L[0].w > 0) out.push(o.dots);
+    L.forEach((x, k) => { out.push(o.word(x)); const nx = L[k + 1], full = x.w === first[x.i + 1] - first[x.i] - 1;
+      if (full) out.push(o.mark(A[x.i].a)); else if (!nx) { out.push(o.dots); if (x.i !== own) out.push(o.mark(A[x.i].a)); } });
+    if (sd.end) out.push(o.edge('آخر السورة'));
+    return out.join(' ');
+  }
+  root.Mutashabih = { build, find, words, strip, around, phrase, line };
 })(typeof window !== 'undefined' ? window : globalThis);
