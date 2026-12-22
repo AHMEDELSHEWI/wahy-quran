@@ -13,9 +13,9 @@ h1{color:#0f6b4f;font-size:21px;margin:0 0 6px}.small{font-size:13px;color:#555}
 <body>
 <h1>إعادة جلسة تسميع</h1>
 <div class="small">يمرّر تسجيلًا محفوظًا على هذا الجهاز على طريق التسميع نفسه (كل نصف ثانية)، ويكتب ما كان سيُكشف في كل خطوة. لا يُرسل الملف إلى أي مكان.</div>
-<p>الآية التي بدأ منها التسجيل تقريبًا: <input id="from" value="5:96" size="6"> <input type="file" id="f" accept="audio/*,video/*"> <span id="st">جارٍ تجهيز المحرك…</span></p>
+<p>الآية التي بدأ منها التسجيل تقريبًا: <input id="from" value="5:96" size="6"> <input type="file" id="f" accept="audio/*,video/*,.txt"> <span id="st">جارٍ تجهيز المحرك…</span></p>
 <div id="log"></div>
-<script src="engine.js?v=30"></script>
+<script src="engine.js?v=33"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>
 'use strict';
@@ -36,6 +36,7 @@ async function init(){
 const run=async(data,T)=>{ const f={}; f[melN]=new ort.Tensor('float32',data,[1,80,T]); if(rN) f[rN]=new ort.Tensor('int64',BigInt64Array.from([0n]),[1]); const o=(await S.run(f))[S.outputNames[0]]; return {lp:o.data,T:o.dims[1],V:o.dims[2]}; };
 const wordsUpTo=(a,u)=>a.u.slice(0,u).trim();
 async function go(file){
+  if(/\.txt$/i.test(file.name)){ const j=JSON.parse(await file.text()), q=atob(j.audio.base64), u=new Uint8Array(q.length); for(let i=0;i<q.length;i++) u[i]=q.charCodeAt(i); const f1=(j.rep.ayat[0]||{}).ayah; if(f1) $('from').value=f1; log(JSON.stringify({engine:j.rep.engine,lag:j.rep.lag,readerSaysRight:j.readerSaysRight})); file=new File([u],'s.webm',{type:j.audio.type}); }
   const b=await file.arrayBuffer(), ac=new AudioContext(), dec=await ac.decodeAudioData(b); ac.close();
   const n=Math.ceil(dec.duration*16000), oc=new OfflineAudioContext(1,n,16000), s=oc.createBufferSource(); s.buffer=dec; s.connect(oc.destination); s.start(); const x=(await oc.startRendering()).getChannelData(0).slice(0);
   const [ss,aa]=$('from').value.split(':').map(Number), prior=D.ayat.findIndex(a=>a.s===ss&&a.a===aa);

@@ -33,6 +33,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- «أرسل تسجيل آخر جلسة»: only the app picked in the share sheet may read the shared file -->
+        <provider android:name=".ShareFile" android:authorities="io.github.ahmedelshewi.musahhih.share" android:exported="false" android:grantUriPermissions="true" />
         <receiver android:name=".WirdAlarm" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
