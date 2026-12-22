@@ -70,7 +70,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
     // the place on the screen
     let wl=mp.querySelector(':scope>.pic.wlay'); if(!wl){ wl=document.createElement('div'); wl.className='pic wlay'; wl.setAttribute('aria-hidden','true'); wl.innerHTML='<canvas class="wcv"></canvas><div class="ov"></div>'; mp.appendChild(wl); }
     mp.classList.add('warped');
-    const pg=$('page'), top=safeTop(), Wd=Math.round(mp.clientWidth||innerWidth), Hd=Math.max(200,Math.round(innerHeight-top));
+    const pg=$('page'), top=safeTop(), Wd=Math.round(mp.clientWidth||innerWidth), Hd=Math.max(200,Math.round(innerHeight-top-((window.UI2&&UI2.bottom)?UI2.bottom():0)));
     let kx=Wd/cw, ky=kx*SH/SW, Hs=(fy1-fy0)*ky, dw=Wd, ox=0;
     if(Hs>Hd){ const k=Hd/Hs; kx*=k; ky*=k; Hs=Hd; dw=Math.round(cw*kx); ox=Math.round((Wd-dw)/2); }
     // the space left goes into the empty rows between the lines, a like share each, never more than a line and a half each

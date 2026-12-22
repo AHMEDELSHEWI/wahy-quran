@@ -22,13 +22,16 @@
   $('musV').append($('views')); $('musR').append($('riwTop')); if($('riwList')) $('musR').append($('riwList'));
   // only the mushaf under the bar (his words Dec 22 «عاوز بس المصحف تقريبا هو اللي يظهر في الشاشة»): the page slider moves into this sheet,
   // and the riwaya mushaf's PDF picker becomes one line here (its button stays where it was, hidden, and is pressed from here)
-  if($('pslide')) $('musP').append($('pslide'));
+  // the page slider (his words Dec 22 «الخط الأخضر اللي باختار منه السورة سيبه مثبت في الصفحة الرئيسية تحت»، «في كل المصاحف»): fixed at
+  // the bottom of the screen, always there, a thin line with a finger-sized touch area above the phone's own gesture line; it rises
+  // above the bottom bar while the bars show (sliderUp below)
+  if($('pslide')){ const ps=$('pslide'); ps.classList.add('pfix'); B.append(ps); }
   $('musFile').onclick=()=>{ const b=$('riwPick'); if(b) b.click(); };
   const T=$('musT'); for(const id of ['where','qirBtn','asTop']){ const b=$(id); if(b) T.append(b); }
   const as=$('asTop'); if(as&&!as.querySelector('span')){ const s=document.createElement('span'); s.textContent='التمرير التلقائي'; as.append(s); }
   // the line of the current khatma goes under the page (himma.js puts it after .pirow, so .pirow goes there too)
   const row=document.querySelector('.pirow'), sl=$('pslide');
-  if(row&&sl){ sl.insertAdjacentElement('afterend',row); const h=$('hmCurBar'); if(h) row.insertAdjacentElement('afterend',h); }
+  if(row&&$('page')){ $('page').insertAdjacentElement('afterend',row); const h=$('hmCurBar'); if(h) row.insertAdjacentElement('afterend',h); }
   // the label of the bar's button: the riwaya and which mushaf, so the choice is seen without opening anything
   const RS=()=>{ try{ return localStorage.getItem('mus.riwSrc')==='taysir'?'taysir':'damra'; }catch(e){ return 'damra'; } };
   const hasTay=()=>{ try{ return !!(window.RiwPage&&RiwPage.cur()&&RiwPage.tay()); }catch(e){ return false; } };
@@ -95,6 +98,19 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t.closest||t.closes
 window.UI2={toggle:()=>{ if(!quiet()) B.classList.toggle('calm'); },show:()=>B.classList.remove('calm'),hide:()=>B.classList.add('calm'),calm:()=>B.classList.contains('calm')};
 const fab=$('fab'); if(fab){ const lv=()=>B.classList.toggle('live',fab.classList.contains('on')); new MutationObserver(lv).observe(fab,{attributes:true,attributeFilter:['class']}); lv(); }
 addEventListener('resize',()=>{ try{ fitPage(); }catch(e){} });
+// the slider sits right above the bottom bar while the bars show, and low on the screen while they are hidden
+const sliderUp=()=>{ const bb=document.querySelector('.dock .bbar'); B.style.setProperty('--bbh',(bb&&!B.classList.contains('calm')?Math.round(bb.getBoundingClientRect().height):0)+'px'); };
+new MutationObserver(sliderUp).observe(B,{attributes:true,attributeFilter:['class']}); addEventListener('resize',sliderUp); setTimeout(sliderUp,500);
+// the room the slider takes at the bottom of the screen (the page is drawn above it): fitPage and fill.js read it
+window.UI2.bottom=()=>{ const ps=$('pslide'); if(!ps||!ps.classList.contains('pfix')) return 0; const cs=getComputedStyle(ps); if(cs.display==='none') return 0; return Math.round(ps.offsetHeight+(parseFloat(cs.bottom)||0)-(parseFloat(cs.getPropertyValue('--bbh'))||0))+2; };   // the same whether the bars show or not, so the page never moves when they do
+// the same slider for another reader (the library's mushafs.js): UI2.slider({max, value, label:n=>'سورة …، صفحة …', go:n=>{…}})
+// gives {el, set(value,max), remove()} (o.parent: where to put it, e.g. the reader's own dialog, which covers the body); page 1 is on the right, as in the main page; while it is dragged no touch shows or hides the bars
+window.UI2.slider=o=>{ const w=document.createElement('div'); w.className='pslide pfix pext'; w.innerHTML='<input type="range" min="1" step="1" aria-label="الانتقال إلى صفحة"><div class="pbub" hidden></div>';
+  const r=w.querySelector('input'), b=w.querySelector('.pbub'); r.max=o.max||1; r.value=o.value||1;
+  const show=()=>{ const n=+r.value, w0=r.getBoundingClientRect().width, f=(n-1)/Math.max(1,(+r.max)-1); b.textContent=o.label?o.label(n):'صفحة '+n; b.hidden=false; b.style.right=Math.max(0,Math.min(w0-b.offsetWidth,f*w0-b.offsetWidth/2))+'px'; };
+  const end=()=>{ if(!r.dataset.drag) return; delete r.dataset.drag; b.hidden=true; try{ o.go&&o.go(+r.value); }catch(e){} };
+  r.addEventListener('input',()=>{ r.dataset.drag='1'; show(); }); r.addEventListener('change',end); r.addEventListener('pointerup',()=>setTimeout(end,0));
+  (o.parent||B).append(w); B.classList.add('pext-on'); return {el:w,set(v,m){ if(m) r.max=m; if(!r.dataset.drag) r.value=v; },remove(){ w.remove(); if(!document.querySelector('.pslide.pext')) B.classList.remove('pext-on'); }}; };
 // the settings (his rule Dec 21: every list whole, no scrolling): opening «الإعدادات» shows the settings alone, each part one line
 // that opens in place, one at a time; closing «المزيد» brings the tiles back next time
 const SD=$('setD'), TD=$('toolsD');
