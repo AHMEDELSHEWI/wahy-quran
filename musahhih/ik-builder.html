@@ -31,8 +31,11 @@ async function ocr(S,leaf){ const N=S.br.length; for(let t=0;t<N+1;t++){ const b
     const S={item:ITEM,br:ALL.length?ALL:[br],dir:m.dir+(SUB?'/'+SUB:''),stem}; let n=0, off=0;
     try{ const pn=await fetch('https://'+m.server+m.dir+'/'+(SUB?encodeURIComponent(SUB)+'/':'')+encodeURIComponent(stem)+'_page_numbers.json').then(r=>r.json()); const P=pn.pages||[]; n=P.length;
       const c={}; for(const x of P){ const pg=parseInt(x.pageNumber,10); if(pg>0){ const d=x.leafNum-pg; c[d]=(c[d]||0)+1; } } off=+Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]; }catch(e){ // (no page numbers on the archive: the last leaf is the last one with a picture)
+      try{ const j=await fetch('https://'+m.server+'/BookReader/BookReaderJSIA.php?id='+encodeURIComponent(ITEM)+'&itemPath='+encodeURIComponent(m.dir)+'&server='+m.server+'&format=jsonp&subPrefix='+encodeURIComponent((SUB?SUB+'/':'')+stem)).then(r=>r.text());
+        const J=JSON.parse(j.replace(/^[^{]*/,'').replace(/[^}]*$/,'')), P=J.data.brOptions.data.flat(); if(P.length>1){ n=P.length; off=-1; log('vol '+v+' leaves '+n+' (reader) '+P[5].width+'x'+P[5].height+' '+decodeURIComponent(P[5].uri).slice(-160)); } }catch(e){ log('reader '+v+' '+e); }
+      if(n<2){
       const has=l=>new Promise(ok=>{ const i=new Image(); i.onload=()=>ok(i.naturalWidth>1); i.onerror=()=>ok(false); i.src='https://archive.org/download/'+ITEM+'/'+(SUB?encodeURIComponent(SUB)+'/':'')+encodeURIComponent(stem+'_jp2.zip')+'/'+encodeURIComponent(stem+'_jp2')+'/'+encodeURIComponent(stem+'_'+String(l).padStart(4,'0')+'.jp2')+'&ext=jpg&reduce=5'; });
-      const lk='ikb.n.'+ITEM+'.'+v, ln=+localStorage.getItem(lk)||0; let a=ln?ln-1:0, z=ln||1200; while(z-a>1){ const m=(a+z)>>1; if(await has(m)) a=m; else z=m; } n=a+1; off=-1; localStorage.setItem(lk,n); log('vol '+v+' leaves '+n); }
+      const lk='ikb.n.'+ITEM+'.'+v, ln=+localStorage.getItem(lk)||0; let a=ln?ln-1:0, z=ln||1200; while(z-a>1){ const m=(a+z)>>1; if(await has(m)) a=m; else z=m; } n=a+1; off=-1; localStorage.setItem(lk,n); log('vol '+v+' leaves '+n); } }
     V.push({S,n,off,vol:v}); }
   log('vols '+V.map(x=>x.n+'/'+x.off).join(' '));
   // every page's OCR, 12 at a time
