@@ -71,8 +71,8 @@ window.Gharib = (() => {
   const OW = new Map(), esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const b of Object.keys(FIX.own || {})) FIX.own[b].normalize('NFC').split('|').forEach(z => { const i = z.indexOf(' '), k = b + '|' + z.slice(0, i); if (!OW.has(k)) OW.set(k, []); z.slice(i + 1).split(';').forEach(p => { const j = p.indexOf('>'), a = p.slice(0, j); OW.get(k).push([a, p.slice(j + 1), k + ' ' + a]); LOG.own.set(k + ' ' + a, 0); }); });
   function own(e, k) { for (const [a, z, id] of OW.get(e.b + '|' + k) || []) { const hit = () => LOG.own.set(id, LOG.own.get(id) + 1);
-      if (a[0] === '=') { if (e.m === a.slice(1)) { e.h = 2; hit(); } continue; }
-      if (a[0] === '#') { if (e.t.includes(a.slice(1))) { e.t = e.t.replace(a.slice(1), z); hit(); } continue; }
+      if (a[0] === '=') { if (e.m === a.slice(1)) { if (z) e.m = z; else e.h = 2; hit(); } continue; }
+      if (a[0] === '#') { const top = a[1] === '^', y = a.slice(top ? 2 : 1); if (top ? e.t.startsWith(y) : e.t.includes(y)) { e.t = e.t.replace(y, z); hit(); } continue; }
       const end = a.endsWith('$'), x = esc(end ? a.slice(0, -1) : a), R = new RegExp((e.b === 208 ? '(^|[^' + LT + '])' : '()') + x + (end ? '$' : e.b === 208 ? '(?![' + LT + '])' : ''), 'g'), t = e.m.replace(R, (q, p) => p + z); if (t !== e.m) { e.m = t; hit(); } } }
   const T_ = new Map(), W_ = new Map(), H_ = new Map(); const push = (M, k, v) => { if (!M.has(k)) M.set(k, []); M.get(k).push(v); };
   FIX.text.forEach((r, i) => push(T_, r[0] + '|' + r[1], [r, i])); FIX.hold.forEach((r, i) => push(H_, r[0] + '|' + r[1], [r, i]));
