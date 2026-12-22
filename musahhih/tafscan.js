@@ -82,6 +82,9 @@
   GH(208,{item:'aakamel18_gmail_20190217_2033',br:['ia801604','ia601604'],dir:'/2/items/aakamel18_gmail_20190217_2033',st:'تذكرة الأريب في تفسير الغريب',n:480,o:-1,last:479,cw:3010,para:60,name:'تذكرة الأريب في تفسير الغريب',ed:'ابن الجوزي، تحقيق طارق فتحي السيد، دار الكتب العلمية'});
   GH(327,{item:'TMI0120',br:['ia800107','ia600107'],dir:'/16/items/TMI0120',st:'TMI0120',n:506,o:-1,last:505,cw:1010,para:40,rot:{310:1},name:'التبيان في تفسير غريب القرآن',ed:'ابن الهائم، تحقيق ضاحي عبد الباقي محمد، دار الغرب الإسلامي، الطبعة الأولى ٢٠٠٣م'});
   // which commentary each poem has, and its index
+  // the printed books behind some of the notes of «وقفات وتدبر» (tadabbur.js): data/nt-<book>.json holds each ayah's own items, cut beforehand with the page's footnotes
+  const NT=(b,o)=>{ SCANS['nt-'+b]=Object.assign({solo:1,vols:[[o.n,o.off]],vstem:()=>o.st,ik:'data/nt-'+b+'.json?v=1',al:1,sparse:1,pick:1,cut:1,onecol:1,notes:1,last:o.n-1-o.off,gh:1},o); };
+  NT('fath',{item:'1167Pdf',br:['ia600908','ia800908'],dir:'/24/items/1167Pdf',st:'1167  كتاب اقرا اونلاين    pdf  فتح الرحمن بكشف ما يلتبس في القرآن',n:646,off:8,name:'فتح الرحمن بكشف ما يلتبس في القرآن',ed:'زكريا الأنصاري، تحقيق محمد علي الصابوني، دار القرآن الكريم، ١٤٠٣هـ'});
   const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'},sakhawi:{b:'sharh-khatib',ix:'data/sharh-sakhawi.json?v=2',lb:'ضابط السخاوي من «هداية المرتاب»'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
@@ -125,7 +128,7 @@
     let nx=null; const nn=k+1<L.length?[s,L[k+1]]:(I[s]&&I[s][0]?[s+1,I[s][0]]:null);
     if(nn&&nn[1][1]===v){ const M=I[nn[0]-1], j=M.indexOf(nn[1]); nx={s:nn[0],f:nn[1][0],t:j+1<M.length?M[j+1][0]-1:suraLen(nn[0]),pg:nn[1][2],y:nn[1][3]}; }
     // (a book whose passages were cut beforehand from its pages' pictures, line by line, each with the notes its own numbers call)
-    if(L[k][5]) return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:L[k][5]};
+    if(L[k][5]) return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:L[k][5],part:L[k][6]||0};
     // (a book printed as a table, a line for each word: the lines from the ayah's first to the next ayah's, across the page's whole width, the table's own head left out)
     if(B.tab){ const [x0,x1,y0,y1,ex]=B.tab, nq=nn&&nn[1], P=[], el=nq?nq[2]:leaf, ey=nq?(nn[0]===s?nq[3]+ex:Math.min(nq[3],nq[3]-B.tab[5])):y1; for(let l=leaf;l<=Math.min(el,leaf+4);l++){ const a0=l===leaf?(B.tab[7]?L[k][3]:Math.max(y0,L[k][3]-16)):y0, b0=l===el?Math.min(y1,ey):y1; if(b0-a0>B.tab[6]) P.push([l,x0,a0,x1,b0]); } return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:P.length?P:[[leaf,x0,Math.max(y0,L[k][3]-16),x1,y1]]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that

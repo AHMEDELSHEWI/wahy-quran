@@ -72,6 +72,7 @@ window.Tadabbur = (() => {
 .tdb .card video{display:block;width:100%;max-height:62vh;border-radius:10px;background:#f4faf6}
 .tdb .card .vt{font-size:20px;font-weight:600;color:#1f5f35;line-height:1.7}
 .tdb .card .play{font:inherit;font-size:17px;padding:10px 16px;border-radius:12px;border:0;background:var(--green);color:#fff;margin-top:8px}
+.tdb .pgc{border:0;padding:0}
 .wjb>div,.tdb .card{scroll-margin-top:10px}
 .wjb .vt{font-size:19px;font-weight:600;color:#1f5f35;line-height:1.7}
 .wjb .play{font:inherit;font-size:18px;width:100%;min-height:48px;box-sizing:border-box;text-align:center;padding:10px 16px;border-radius:12px;border:0;background:var(--green);color:#fff;margin:4px 0 8px}
@@ -142,6 +143,14 @@ window.Tadabbur = (() => {
     return '<div class="card" data-id="' + x.id + '" data-k="' + k + '"><div class="tx">' + t + '</div>' + media(x) + '<div class="by">' + esc(byLine(x)) + '</div>'
       + '<div class="acts"><button type="button" data-t="fav"' + (isFav(x.id) ? ' class="on">★ محفوظة' : '>☆ احفظها') + '</button><button type="button" data-t="copy">نسخ</button><button type="button" data-t="img">مشاركة صورة</button>'
       + '<a target="_blank" rel="noopener" href="https://quranpedia.net/note/' + x.id + '">صفحتها في المصدر</a></div></div>'; }
+  // الكتب المطبوعة التي تؤخذ منها وقفات: تُعرض صفحة الكتاب نفسها عند الآية بحواشيها، والنص المكتوب تحتها لمن أراد نسخه أو حفظه
+  const NB = [['fath', /فتح الرحمن/], ['kashf', /كشف المعاني/], ['asrar', /[أا]سرار التكرار/]];
+  const book = x => { if (!window.TafScan || x.c === WC) return ''; const w = (x.au || '') + ' ' + (x.bk || ''), b = NB.find(n => n[1].test(w)); return b && TafScan.has('nt-' + b[0]) ? b[0] : ''; };
+  function cardsOf(L, k) { const done = new Set(); return L.map(x => { const b = book(x); if (!b) return card(x, k); if (done.has(b)) return ''; done.add(b);
+    return '<div class="card pgc" data-nt="' + b + '" data-pk="' + k + '"><div class="pgs"></div></div><div class="pgt" hidden>' + L.filter(y => book(y) === b).map(y => card(y, k)).join('') + '</div>'; }).join(''); }
+  function pages(root) { for (const c of root.querySelectorAll('.pgc')) { const [s, a] = c.dataset.pk.split(':').map(Number), box = c.querySelector('.pgs'), t = c.nextElementSibling;
+    TafScan.fill(box, 'nt-' + c.dataset.nt, s, a).then(r => { if (!c.isConnected) return; if (!r) { c.remove(); t.hidden = false; return; }   // لا موضع لها في فهرس الكتاب: يبقى نصها
+      const b = document.createElement('div'); b.className = 'acts'; b.innerHTML = '<button type="button" data-t="typed">النص المكتوب</button>'; c.appendChild(b); if (r.part) t.hidden = false; }); } }
   let CUR = null; // {a, cat, shown}
   const tadarusLink = () => /android/i.test(navigator.userAgent) ? 'https://play.google.com/store/apps/details?id=com.tadarose_quran' : 'https://apps.apple.com/app/id1409992825';
   const wfoot = () => '<div class="src">كلمات وجدان العلي منقولة من موقع «كلم الطيب»، ومقاطعه من «الطريق إلى الله» وأرشيف الإنترنت بلا إعلانات، وما لا يوجد إلا في يوتيوب يُفتح في تطبيقه. وتحتاج المقاطع إلى الإنترنت. ولا يُذكر عند الآية إلا ما ذكرها هو فيه أو كانت عنوان المقطع.</div>';
@@ -157,10 +166,10 @@ window.Tadabbur = (() => {
     let h = '<div class="small">' + esc(place(a.s, a.a)) + '</div><div class="ay">' + esc(a.u) + ' ﴿' + AR(a.a) + '﴾</div>';
     if (!L.length) h += !IDX ? '' : '<div class="anote">لا وقفات لهذه الآية في المصدر بعد. ويمكنك أن تكتب تدبّرك أنت أدناه.</div>';
     else h += '<div class="chips">' + cats.map(c => '<button type="button" data-cat="' + c + '" aria-pressed="' + (c === CUR.cat) + '">' + esc(CAT[c] || 'أخرى') + ' (' + AR(L.filter(x => x.c === c).length) + ')</button>').join('') + '</div>'
-      + sel.slice(0, N).map(x => card(x, a.s + ':' + a.a)).join('') + (N < sel.length ? '<div class="row"><button class="sec" type="button" data-t="more">اعرض المزيد (' + AR(sel.length - N) + ')</button></div>' : '');
+      + cardsOf(sel.slice(0, N), a.s + ':' + a.a) + (N < sel.length ? '<div class="row"><button class="sec" type="button" data-t="more">اعرض المزيد (' + AR(sel.length - N) + ')</button></div>' : '');
     if (!IDX) h += CUR.fail ? '<div class="anote">تعذّر تنزيل بقية الوقفات الآن. تأكد من الاتصال بالإنترنت، ثم أعد المحاولة.</div>' : '<div class="small" id="tdbLd">جارٍ تنزيل بقية الوقفات أول مرة (نحو ١٠ ميجا)، ثم تبقى على جهازك…</div>';
     h += mine(a) + '<div class="row"><button class="sec" type="button" data-t="prev">الآية السابقة</button><button class="sec" type="button" data-t="next">الآية التالية</button></div>' + (CUR.cat === WC ? wfoot() : foot());
-    b.innerHTML = h; }
+    b.innerHTML = h; pages(b); }
   async function open(a, cat) { if (!a) return; const d = dialog(), b = d.querySelector('.bd'); CUR = { a, cat: cat == null ? null : cat, shown: 15 }; d.querySelector('.top b').textContent = 'وقفات وتدبر'; const me = CUR; await wload(); if (CUR !== me) return;
     /* كلمات وجدان العلي على الجهاز، فتظهر فورًا وتُنزَّل بقية الوقفات وراءها، ولا يُعاد الرسم فوق مقطع يعمل أو تدبّر يُكتب */
     if (!IDX && WJ.has(a.s + ':' + a.a)) { render(); show(d); const again = () => { if (CUR !== me || !d.open || d.querySelector('video') || document.activeElement && document.activeElement.id === 'tdbMine') return; const y = b.scrollTop; render(); b.scrollTop = y; }; load().then(again, () => { me.fail = 1; again(); }); return; }
@@ -219,6 +228,7 @@ window.Tadabbur = (() => {
     if (t === 'more') { CUR.shown += 30; render(); return; }
     if (t === 'prev' || t === 'next') { step(t === 'next' ? 1 : -1); return; }
     if (t === 'wij') { openWijdan(); return; }
+    if (t === 'typed') { const y = b.closest('.pgc').nextElementSibling; y.hidden = !y.hidden; b.textContent = y.hidden ? 'النص المكتوب' : 'أخفِ النص المكتوب'; return; }
     if (t === 'find') { const q = document.getElementById('tdbQ'); find(q ? q.value : ''); return; }
     if (t === 'mine') { const v = (document.getElementById('tdbMine') || {}).value || ''; try { if (window.Adawat && Adawat.setNote) Adawat.setNote(CUR.a, v); else { const M = LS.get('mus.marks', {}), k = CUR.a.s + ':' + CUR.a.a; M[k] = Object.assign(M[k] || { t: Date.now() }, { note: v.trim(), t: Date.now() }); LS.set('mus.marks', M); } } catch (er) {} const ok = document.getElementById('tdbMineOk'); if (ok) ok.textContent = v.trim() ? 'حُفظ.' : 'حُذف.'; return; }
     const cd = b.closest('.card'); if (!cd) return; const k = cd.dataset.k, id = /^\d+$/.test(cd.dataset.id) ? +cd.dataset.id : cd.dataset.id, x = findNote(k, id), a = C().idx()[k]; if (!x || !a) return;
