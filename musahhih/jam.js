@@ -89,7 +89,7 @@
     T[i] = T[i].replace(/[\u06E2\u0652]+$/, '').replace(/م\u064F?$/, 'م');
     T[i] += '\u064F\u06E5' + (/التوسط|الإشباع/.test(lab) ? '\u0653' : '');
   }
-  function sakt(w) { return /[\u0621-\u064A]\u0652?$/.test(w) ? w.replace(/\u0652?$/, '\u0652\u06DC') : w + '\u06DC'; }
+  function sakt(w) { return /[\u064B-\u064D]\u06ED?[\u0627\u0649]$/.test(w) ? w + '\u06DC' : /[\u0621-\u064A]\u0652?$/.test(w) ? w.replace(/\u0652?$/, '\u0652\u06DC') : w + '\u06DC'; }
   function naqlIn(w) {                                                                                  // النقل داخل الكلمة
     if (/^(وَ)?ٱلْأ/.test(w)) return w.replace(/لْأ([\u064E\u064F\u0650])/, 'ل$1ا'); return w.replace(/\u0652\u0640?(?:\u0654|ء)\u064Eا/, 'َا').replace(/\u0652\u0640\u0654\u064E\u0640?\u0670/, '\u064E\u0640\u0670').replace(/\u0652\u0640?\u0654([\u064B-\u0650])/, '$1').replace(/\u0652([أإ])([\u064E\u064F\u0650])/, '$2ا')
       .replace(/\u0652ء\u064E?ا/, 'َا').replace(/\u0652[ءؤئ]([\u064B-\u0650])(\u06E2|\u06ED)?/, '$1$2');
@@ -175,6 +175,7 @@
     O.forEach(function (x) {
       if (x.t.k === 'f') { if (x.o[3] && T[x.i + 1] != null) T[x.i + 1] = x.o[3] === '∅' ? '' : x.o[3]; var g = x.o[2]; if (g != null) { if (f[x.i] == null) { f[x.i] = 1; T[x.i] = g; } else T[x.i] = merge(words[x.i], T[x.i], g); } return; }
       if (T[x.i] == null || T[x.i] === '') return;
+      if (/^ترك (النقل|السكت)/.test(x.o[0]) && x.t.k !== 'sakta') return;                                    // الأصل بلا نقل ولا سكت: اللفظ على حاله
       for (var q = 0; q < RULES.length; q++) if (RULES[q][0].test(x.t.k) && RULES[q][1].test(x.o[0])) { RULES[q][2](T, x.i, x.o[0], x.t); break; }
     });
     return T;
@@ -453,8 +454,8 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=(n,a)=>n===1?a[0]:n===2?a[1]:AR(n)+' '+(n%100>=3&&n%100<=10?a[2]:n%100>=11?a[3]:a[4]);
 const BAND=['بند واحد','بندان','بنود','بندًا','بند'], WAJH=['وجه واحد','وجهان','أوجه','وجهًا','وجه'];
-const FILE='data/jam.json?v=10';
-const FILEK='data/jamk.json?v=4', DD={}, LD={}, MT={};
+const FILE='data/jam.json?v=11';
+const FILEK='data/jamk.json?v=5', DD={}, LD={}, MT={};
 const load=f=>DD[f]?Promise.resolve(DD[f]):LD[f]||(LD[f]=fetch(f).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>DD[f]=j).catch(e=>{ LD[f]=null; throw e; }));
 async function matn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=2'); if(!r.ok) throw new Error('http '+r.status); const j=await r.json(), L=[null]; j.chapters.forEach(c=>c.b.forEach(b=>L.push(b))); return MT[k]=L; }
 const S={s:1,a1:1,w1:0,a2:1,w2:null,m:0}; let R=null, pend=false, pick='', grp=-1;
