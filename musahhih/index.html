@@ -1260,7 +1260,7 @@ function drawOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.natura
   if(hidden&&!pageItems(view,page)) h='<i class="mh" style="left:0;top:0;width:100%;height:100%"></i>'+h;
   const inkOn=IMGSET[view]&&IMGSET[view].scan&&!(hidden&&!pageItems(view,page))&&(!im.dataset.pre||hidden||INKS.length||INKW.length||INKC.length); if(!hidden){ INKC=[]; INKW=[]; } // the scan is always shown on pure white paper
   if(inkOn) h='<canvas class="inkc"></canvas>'+h;
-  ov.classList.toggle('hfaint',!!hidden&&HLVL()==='faint'); ov.innerHTML=h; window.__ink={n:INKS.length,col:INKS.filter(o=>o.col).length,w:INKW.length,inkOn:!!inkOn,err:''}; if(inkOn) try{ Ink.paint(ov.querySelector('.inkc'),im,view,page); perfMark('white'); }catch(e){ console.warn(e); window.__ink.err=String(e&&e.stack||e).slice(0,300); } try{ AS.after(); }catch(e){} }
+  ov.classList.toggle('hfaint',!!hidden&&HLVL()==='faint'); ov.innerHTML=h; window.__ink={n:INKS.length,col:INKS.filter(o=>o.col).length,w:INKW.length,inkOn:!!inkOn,err:''}; if(inkOn) try{ Ink.paint(ov.querySelector('.inkc'),im,view,page); perfMark('white'); }catch(e){ console.warn(e); window.__ink.err=String(e&&e.stack||e).slice(0,300); } try{ AS.after(); }catch(e){} try{ window.FILL&&FILL(); }catch(e){} }
 // Hidden text on the scanned print, as Tarteel shows it: a pure white page, and each heard word drawn by its own ink only (its
 // letters, dots and marks), with no box around it that could cut a letter or show a piece of the word beside it (his ask, Dec 18).
 // The scan's paper is turned white once per page; the ink is split into connected pieces, and each piece is given to the word
@@ -1533,9 +1533,9 @@ window.MushafPick=(p,fy,cx,cy,hold,r)=>{ if(!LAY||!LAY.pages[p-1]) return false;
 let cx0=0, cy0=0;
 document.addEventListener('pointerdown',e=>{ const d=$('mpick'); if(d&&!d.hidden&&!d.contains(e.target)) d.hidden=true; },true);
 // a riwaya page not read with confidence (or not yet): pick the word from its line rather than open a wrong one
-function riwPick(ev,hold){ if(!(IMGSET[view]&&IMGSET[view].riw)||FRONTNOW()) return false; const S=SETDATA[view]; if(S&&S.wm&&S.wm[page]) return false; const im=$('pimg'); if(!im||!im.naturalWidth||!window.MushafPick) return false;
+function riwPick(ev,hold){ if(window.FILLEV) ev=FILLEV(ev); if(!(IMGSET[view]&&IMGSET[view].riw)||FRONTNOW()) return false; const S=SETDATA[view]; if(S&&S.wm&&S.wm[page]) return false; const im=$('pimg'); if(!im||!im.naturalWidth||!window.MushafPick) return false;
   const r=im.getBoundingClientRect(); if(ev.clientY<r.top||ev.clientY>r.bottom||ev.clientX<r.left||ev.clientX>r.right) return false; return MushafPick(page,(ev.clientY-r.top)/r.height,ev.clientX,ev.clientY,hold,S&&S.wmu&&S.wmu[page]); }
-function hitItem(ev){ const im=$('pimg'); if(!im||!im.naturalWidth||FRONTNOW()) return null; const r=im.getBoundingClientRect();
+function hitItem(ev){ if(window.FILLEV) ev=FILLEV(ev); const im=$('pimg'); if(!im||!im.naturalWidth||FRONTNOW()) return null; const r=im.getBoundingClientRect();
   const x=(ev.clientX-r.left)/r.width*im.naturalWidth, y=(ev.clientY-r.top)/r.height*im.naturalHeight;
   { const S=SETDATA[view]; if(IMGSET[view]&&IMGSET[view].riw&&S&&S.wm&&S.wm[page]&&window.WordMap) return WordMap.hit(S.wm[page],im.naturalWidth,im.naturalHeight,x,y); } // a note in the margin reaches the word it explains
   const it=pageItems(view,page)||[]; let best=null, bd=1e9;
@@ -1621,7 +1621,7 @@ function fitPage(){ // the whole page between the info line and the bottom bar, 
   const bar=document.querySelector('.bbar'), bh=IMM?0:bar?bar.getBoundingClientRect().height:0, ph=IMM?0:$('mbar')?$('mbar').getBoundingClientRect().height:($('pinfo')?$('pinfo').getBoundingClientRect().height:0), avail=innerHeight-bh-ph-(IMM?4:$('mbar')?14:26)-(IMM?0:(($('pslide')&&$('pslide').offsetHeight)||0));
   if(avail<200) return; const im=$('pimg'); let asOn=false; try{ asOn=AS.on; }catch(e){}
   if(asOn){ const pic=im&&im.closest('.pic'); if(pic) pic.style.maxWidth='760px'; const mp=$('mp'); if(mp&&!mp.classList.contains('imgwrap')){ mp.style.maxWidth=''; mp.style.margin=''; } return; }
-  if(im&&(im.naturalWidth||(im.closest('.pic')&&+im.closest('.pic').dataset.ratio))){ const pic=im.closest('.pic'); if(pic){ const rt=+pic.dataset.ratio||im.naturalWidth/im.naturalHeight; pic.style.maxWidth=Math.max(240,Math.min(760,avail*rt))+'px'; if(IMM){ const pg=$('page'), w=Math.min(pic.parentNode?pic.parentNode.getBoundingClientRect().width:innerWidth,Math.max(240,Math.min(760,avail*rt))); if(pg) pg.style.marginTop=Math.max(0,Math.round((innerHeight-w/rt)/2))+'px'; } } return; }
+  if(im&&(im.naturalWidth||(im.closest('.pic')&&+im.closest('.pic').dataset.ratio))){ const pic=im.closest('.pic'); if(pic){ const rt=+pic.dataset.ratio||im.naturalWidth/im.naturalHeight; pic.style.maxWidth=Math.max(240,Math.min(760,avail*rt))+'px'; if(IMM){ const pg=$('page'), w=Math.min(pic.parentNode?pic.parentNode.getBoundingClientRect().width:innerWidth,Math.max(240,Math.min(760,avail*rt))); if(pg) pg.style.marginTop=Math.max(0,Math.round((innerHeight-w/rt)/2))+'px'; try{ window.FILL&&FILL(); }catch(e){} } } return; }
   const mp=$('mp'); if(!mp||mp.classList.contains('imgwrap')) return; mp.style.maxWidth=''; mp.style.margin=''; const h=mp.getBoundingClientRect().height, w=mp.getBoundingClientRect().width;
   if(h>avail&&w){ mp.style.maxWidth=Math.max(240,w*avail/h)+'px'; mp.style.margin='0 auto'; fit(); } }
 let aligned=false;
@@ -2622,5 +2622,6 @@ async function autoModel0(){
 }
 </script>
 <script src="ui2.js?v=14"></script>
+<script src="fill.js?v=1"></script>
 </body>
 </html>
