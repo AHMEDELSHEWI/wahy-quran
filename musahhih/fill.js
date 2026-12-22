@@ -53,7 +53,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
   // ---- the map from the page's own height (0..1) to the screen, and back ----
   function fwd(L,f){ for(const s of L) if(f<=s[1]) return s[2]+(f-s[0])/(s[1]-s[0]||1)*(s[3]-s[2]); const s=L[L.length-1]; return s[3]+(f-s[1])*(s[3]-s[2])/((s[1]-s[0])||1); }
   function inv(L,y){ for(const s of L) if(y<=s[3]) return s[0]+(y-s[2])/((s[3]-s[2])||1)*(s[1]-s[0]); const s=L[L.length-1]; return s[1]+(y-s[3])*(s[1]-s[0])/((s[3]-s[2])||1); }
-  function off(mp,why){ say('off '+(why||'')); const wl=mp&&mp.querySelector(':scope>.pic.wlay'); if(wl) wl.remove(); if(mp) mp.classList.remove('warped'); if(mp&&mp===$('mp')) M=null; }
+  function off(mp,why){ say('off '+(why||'')); if(!mp||mp===$('mp')) B.classList.remove('filled'); const wl=mp&&mp.querySelector(':scope>.pic.wlay'); if(wl) wl.remove(); if(mp) mp.classList.remove('warped'); if(mp&&mp===$('mp')) M=null; }
   function fill(){ raf=0; const mp=$('mp'); if(!mp) { M=null; return; }
     const pic=mp.querySelector(':scope>.pic:not(.wlay)'), im=$('pimg');
     if(!B.classList.contains('imm')||!pic||!im||pic.classList.contains('front')||asOn()){ off(mp,'gate'); return; }
@@ -91,7 +91,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
     for(const s of L){ const sy=s[0]*SH, sh=(s[1]-s[0])*SH; if(sh<=0) continue; const dy=s[2]*r, dh=(s[3]-s[2])*r;
       try{ if(s[4]){ const m=sy+sh/2; x.drawImage(src,sx,Math.floor(m),sw,1,ox*r,Math.floor(dy),dw*r,Math.ceil(dh)+1); } else x.drawImage(src,sx,sy,sw,sh,ox*r,dy,dw*r,dh); }catch(e){ off(mp); return; } }
     if(pg){ pg.style.marginTop='0px'; const t=wl.getBoundingClientRect().top; const d=top-t; if(Math.abs(d)>0.5) pg.style.marginTop=d+'px'; }
-    M={mp,wl,L,cx0,cw,kx,ox}; say('ok gaps '+gs.length+'/'+A.gaps.length+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
+    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('ok gaps '+gs.length+'/'+A.gaps.length+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
     marks(); }
   // the marks on the page (heard words, hidden text, the chosen ayah), copied to the same places
   function marks(){ if(!M||M.mp!==$('mp')) return; const ov=$('pov'), im=$('pimg'), mo=M.wl.querySelector('.ov'); if(!ov||!im||!mo) return;

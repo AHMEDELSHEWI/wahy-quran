@@ -98,6 +98,10 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t.closest||t.closes
 window.UI2={toggle:()=>{ if(!quiet()) B.classList.toggle('calm'); },show:()=>B.classList.remove('calm'),hide:()=>B.classList.add('calm'),calm:()=>B.classList.contains('calm')};
 const fab=$('fab'); if(fab){ const lv=()=>B.classList.toggle('live',fab.classList.contains('on')); new MutationObserver(lv).observe(fab,{attributes:true,attributeFilter:['class']}); lv(); }
 addEventListener('resize',()=>{ try{ fitPage(); }catch(e){} });
+// the page line in the top bar never cuts the page number: the hizb steps out first, then the surah name is shortened
+const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; const sp=p.querySelectorAll(':scope>span'); p.querySelectorAll(':scope>*').forEach(e=>{ e.style.display=''; });
+  if(p.scrollWidth<=p.clientWidth+1||sp.length<4) return; const hz=sp[2]; if(/الحزب/.test(hz.textContent)){ hz.style.display='none'; const i=hz.previousElementSibling; if(i&&i.tagName==='I') i.style.display='none'; } };
+{ const p=$('pinfo'); if(p) new MutationObserver(()=>requestAnimationFrame(fitInfo)).observe(p,{childList:true}); addEventListener('resize',fitInfo); setTimeout(fitInfo,300); }
 // the slider has a strip of its own that nothing enters (his words Dec 22 «الخط الأخضر ظاهر على الكلام والكتابة»): at rest it lies
 // low on the screen under the page, which ends above it; whenever anything shows at the bottom (the bars, the hiding levels, the
 // stop button while reciting, the page result) it rises above all of it on a white strip of its own, so it crosses no word or button
