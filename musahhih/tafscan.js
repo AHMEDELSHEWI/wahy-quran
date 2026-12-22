@@ -31,10 +31,11 @@
     ,
     // a commentary on a poem: its index (data/sharh-*.json) gives, per bayt, the passage that explains it, already cut
     'sharh-taqrib':{item:'book-21273-1',br:['ia800406','ia600406'],dir:'/29/items/book-21273-1',stem:'BOOK_21273_1',off:-1,last:475,sharh:1,name:'تقريب المعاني في شرح حرز الأماني',short:'تقريب المعاني',ed:'سيد لاشين أبو الفرح وخالد بن محمد الحافظ العلمي، مكتبة دار الزمان، الطبعة الخامسة'},
-    'sharh-ibnnazim':{item:'sherhaltiba_a56646ljezery',br:['ia600801','ia800801'],dir:'/13/items/sherhaltiba_a56646ljezery',stem:'sherhaltiba_aljezery',off:-1,last:344,sharh:1,name:'شرح طيبة النشر في القراءات العشر لابن الناظم',short:'شرح ابن الناظم',ed:'ضبطه وعلق عليه الشيخ أنس مهرة، دار الكتب العلمية'}
+    'sharh-ibnnazim':{item:'sherhaltiba_a56646ljezery',br:['ia600801','ia800801'],dir:'/13/items/sherhaltiba_a56646ljezery',stem:'sherhaltiba_aljezery',off:-1,last:344,sharh:1,name:'شرح طيبة النشر في القراءات العشر لابن الناظم',short:'شرح ابن الناظم',ed:'ضبطه وعلق عليه الشيخ أنس مهرة، دار الكتب العلمية'},
+    'sharh-zabidi':{item:'newi77_yahoo',br:['ia801908','ia601908'],dir:'/30/items/newi77_yahoo',stem:'الإيضاح شرح الإمام الزبيدي متن الدرة',off:-1,last:455,sharh:1,name:'الإيضاح على متن الدرة في القراءات الثلاث المتممة للعشر للزبيدي',short:'الإيضاح للزبيدي',ed:'حققه وعلق عليه عبد الرازق بن علي بن إبراهيم موسى، دار الضياء'}
   };
   // which commentary each poem has, and its index
-  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=1'}};
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=1'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=1'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
@@ -177,12 +178,15 @@
 
   // ---------- a bayt's commentary ----------
   // <bayt-sharh m="shatibiyya" q="the bayt's words, whole or half"> opens the commentary's own page at that bayt once it shows on the
-  // screen; n="201" gives the bayt's running number instead. What it holds (a typed text) shows only when the page has no place for it or no line.
+  // screen; m may name two poems, and the bayt is looked for in both; n="201" gives the bayt's running number instead. What it holds (a typed text) shows only when the page has no place for it or no line.
   const nmz=s=>String(s||'').replace(/[\u064b-\u065f\u0670\u0640\u06d6-\u06ed\u200c-\u200f]/g,'').replace(/[أإآاٱ]/g,'ا').replace(/ى|ئ/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/[^ء-ي]/g,'');
   const tri3=s=>{ const o=new Set(); for(let i=0;i<s.length-2;i++) o.add(s.slice(i,i+3)); return o; };
-  const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=2').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
-  async function baytNo(k,q){ const T=tri3(nmz(q)); if(T.size<6) return 0; const L=await matn(k); let b=0,bs=0; L.forEach((x,i)=>{ let n=0; for(const g of T) if(x.t.has(g)) n++; if(n/T.size>bs){ bs=n/T.size; b=i+1; } }); return bs>=0.6?b:0; }
-  async function sharh(k,q,n){ const B=SHARH[k]; if(!B) return null; n=+n||await baytNo(k,q); if(!n) return null; const I=await index(B.ix), g=I.b[n-1]; if(g==null) return null;
+  const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=2').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),w:nmz(b[0]+b[1]),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
+  // (several bayts together are parted by «/»: the first one counts; a few words of a bayt are enough when no other bayt comes near)
+  async function baytNo(k,q){ const L=await matn(k), one=x=>{ const w=nmz(x), T=tri3(w); if(w.length<5) return null; const E=L.map((y,i)=>y.w.includes(w)?i+1:0).filter(Boolean); if(E.length===1) return [E[0],1]; if(T.size<5) return null;
+      let b=0,bs=0,b2=0; L.forEach((y,i)=>{ let n=0; for(const g of T) if(y.t.has(g)) n++; n/=T.size; if(n>bs){ b2=bs; bs=n; b=i+1; } else if(n>b2) b2=n; }); return bs>=0.6||(bs>=0.42&&bs>=b2*1.6)?[b,bs]:null; };
+    const P=String(q||'').split(/\s\/\s|\.\.+\s*\(|\(إلى/).filter(x=>nmz(x).length>4); for(const x of P){ const r=one(x); if(r) return r; } for(const x of P) for(const y of x.split(/\s{3,}|\.{3,}|…/)){ const r=one(y); if(r) return r; } const h=nmz(P[0]); return (h.length>56&&one(h.slice(0,36)))||[0,0]; }
+  async function sharh(k,q,n){ n=+n||0; if(!n){ let bs=0; for(const m of String(k).split(' ')) if(SHARH[m]){ const [b,s]=await baytNo(m,q); if(b&&s>bs){ bs=s; n=b; k=m; } } } const B=SHARH[k]; if(!B||!n) return null; const I=await index(B.ix), g=I.b[n-1]; if(g==null) return null;
     const pieces=[]; for(const i of (Array.isArray(g)?g:[g])) for(const p of I.g[i]) pieces.push(p); if(!pieces.length) return null;
     const S=SCANS[B.b]; return {slug:B.b,n,pieces,first:1,label:'شرح البيت من «'+S.short+'»'}; }
   if(window.customElements&&!customElements.get('bayt-sharh')){

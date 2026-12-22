@@ -418,7 +418,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
 <script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=5"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=58"></script>
-<script src="tafscan.js?v=10"></script><script src="tafsir.js?v=6"></script>
+<script src="tafscan.js?v=11"></script><script src="tafsir.js?v=6"></script>
 <script src="ada.js?v=5"></script><script src="durus.js?v=15"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=6"></script><script src="jam.js?v=22"></script><script src="waqf.js?v=4"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
@@ -1039,7 +1039,8 @@ function qirHTML(a,wi){
     else if(e.bn) h+='<div class="small">موضعه في الشاطبية: '+esc(e.bn)+'.</div>';
     // (Dec 22, his ask: the commentary is the book's own scanned page at the bayt, tafscan.js; the typed words stand in only when the page cannot be opened)
     const V=(e.v||[]).map((x,i)=>i===vi&&T?T[0]:x), key=(T?T[0]:'')||V[0]||''; if(key&&!seenT.has(key)){ seenT.add(key); const P=T&&T[1]?String(T[1]).split(/\n+/).map(x=>x.trim()).filter(Boolean):[];
-      h+='<bayt-sharh m="shatibiyya" q="'+esc(key)+'">'+(P.length?'<div class="qsh"><div class="qshT">شرح البيت من «تقريب المعاني»</div><p>'+esc(P.join(' '))+'</p></div>':'')+'</bayt-sharh>'; }
+      h+='<bayt-sharh m="shatibiyya durrah" q="'+esc(key)+'">'+(P.length?'<div class="qsh"><div class="qshT">شرح البيت من «تقريب المعاني»</div><p>'+esc(P.join(' '))+'</p></div>':'')+'</bayt-sharh>'; }
+    for(const x of V) if(x&&!seenT.has(x)&&e.vt&&e.vt[V.indexOf(x)]==null){ seenT.add(x); h+='<bayt-sharh m="durrah" q="'+esc(x)+'"></bayt-sharh>'; }
     return h+'</div>'; };
   const block=(T,X,none,open)=>{ if(!X.length) return none?'<div class="small">'+none+'</div>':''; const A=X.filter(near), B=X.filter(e=>!near(e)), main=A.length?A:B;
     let h=(T?'<h3>'+T+(A.length?' في هذه الكلمة':' في هذه الآية')+'</h3>':'')+main.map(card).join('');
