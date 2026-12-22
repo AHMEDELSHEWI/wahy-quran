@@ -164,7 +164,7 @@ const Himma=(()=>{
     L.forEach(([g,T])=>{ h+='<div class="hmGoal"><button class="hmGo hmTdGo" data-hmtd="'+g.id+'" title="'+E(doneLine(T))+'"><b><span>'+E(wName(g))+'</span><em>'+ARn(T.pct)+'٪'+(T.acc>=0?'، الصحة '+ARn(T.acc)+'٪':'')+'</em></b><span class="hmQ">'+E(leftShort(g,T))+'</span><span class="hmBar"><i style="width:'+T.pct+'%"></i></span>'
       +(T.sil?'<span class="small hmSil">قرأتَ دون تسميع '+pgOf(T.sil)+'، ولا تُحسب حتى تُسمَّع.</span>':'')+'</button>'
       +(T.err?'<button class="hmErr" data-hmerr="1">اعرض الأخطاء</button>':'')+'</div>'; });
-    return h+'<p class="small">تُحسب الصفحة من الوِرد حين تُسمِّعها كلها والبرنامج يستمع، وبالرواية التي اخترتها له.</p>'; }
+    return h+'<p class="small">تُحسب الصفحة إذا سمَّعتها كلها برواية الوِرد.</p>'; }
 
   // ---------- reminders: the Android app shows them itself, even when it is closed; a browser only while the page is open ----------
   const KN='mus.ntf'; let NT=Object.assign({on:1,am:'05:45',pm:'21:00',ev:1,qa:'23:00',qb:'05:00',off:{}},ld(KN,{})); if(!NT.off) NT.off={};
