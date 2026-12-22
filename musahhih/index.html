@@ -115,6 +115,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 #dmV{flex:1;overflow:auto;background:#eeede8;-webkit-overflow-scrolling:touch;direction:ltr;touch-action:pan-x pan-y}#dmV .dn{direction:rtl}#dmV .pgs{width:calc(100% * var(--z,1));margin:0 auto}#dmV .pg{width:100%;background:#fff;margin:0 0 6px;aspect-ratio:.7}#dmV canvas{width:100%;height:auto;display:block}
 #dmD .vz{display:flex;gap:14px;justify-content:center;align-items:center;padding:6px;border-top:1px solid #ddd;background:#fbfaf6;font-size:14px}#dmD .vz .go{min-width:44px;font-size:18px}
 #lbD{position:fixed;inset:0;z-index:61;background:#fff;display:none;flex-direction:column}#lbD.on{display:flex}#lbD .dh{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #ddd;background:#fbfaf6}#lbD .dh b{flex:1;font-size:16px}#lbD .go{font:inherit;font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28;text-decoration:none}#lbD .go.main{background:#0F6B4A;color:#fff;border-color:#0F6B4A}
+#tayBar{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:30;background:#fff;border:1px solid #cfe3d6;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.7;color:#1d2b24;direction:rtl;box-shadow:0 2px 8px rgba(0,0,0,.08)}#tayBar b{color:#0F6B4A}#tayBar .tbar{height:4px;background:#e6efe9;border-radius:2px;margin-top:6px;overflow:hidden}#tayBar .tbar i{display:block;height:100%;background:#2f7d4f}#tayBar .tacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#tayBar .go{font:inherit;font-size:14px;padding:6px 10px;border:1px solid #cfd8d2;border-radius:10px;background:#fff;color:#0F6B4A;min-height:36px}#tayBar .go.main{background:#0F6B4A;color:#fff;border-color:#0F6B4A}
 #lbD .nm small.lerr{display:block;color:#a12a1f;white-space:normal;line-height:1.5}#lbD .sum{padding:8px 12px;font-size:14px;line-height:1.7;border-bottom:1px solid #eee}#lbD .sum a{color:#0F6B4A}#lbD .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#lbD .ls{flex:1;overflow:auto;padding:4px 10px 20px}#lbD h4{margin:12px 0 4px;font-size:14px;color:#0F6B4A}#lbD .it{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0ec;font-size:14px}#lbD .it .nm{flex:1;line-height:1.5}#lbD .it small{display:block;color:#666;font-size:12px}
 .vrow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin-bottom:8px}.vrow .views{margin-bottom:0}
 .vmic{border:0;border-radius:24px;background:#2e9e4a;color:#fff;font-weight:700;padding:8px 16px;font-size:15px;box-shadow:0 2px 8px rgba(46,158,74,.35)}.vmic.on{background:#c0392b}
@@ -1460,14 +1461,44 @@ function riwNote(){ const c=window.RiwPage&&RiwPage.cur(), box=$('ayabox'); if(!
     try{ await OwnLib.put('u:'+c.id,x); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(err){ alert('لم يتسع المتصفح لحفظ الملف.'); return; } const i2=$('pimg'); if(i2) delete i2.dataset.pdf; render(); }; } }
 // which mushaf the page is from, in one line over it; and on page 1 the volume's cover and title page before al-Fatiha (his ask Dec 21)
 function riwHead(){ const c=window.RiwPage&&RiwPage.cur(), mp=$('mp'); if(!c||!mp) return;
-  const tt=TAYM()&&RiwPage.tay(), tn=RSRC()==='taysir'&&RiwPage.tay()&&TAYNO[RiwPage.tay().key]; const line='<div class="riwtop">'+(tn?(tn==='dl'?'يُنزَّل مصحف التيسير الآن، ويظهر هنا عند اكتماله.':tn==='old'?'حدِّث التطبيق من «تحديث البرنامج» ليظهر مصحف التيسير.':'مصحف التيسير يظهر في تطبيق أندرويد.')+'<br>':'')+(tt?'مصاحف التيسير: '+esc(tt.title):c.margin?'من هامش مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة':'مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة')+'</div>';
+  const tt=TAYM()&&RiwPage.tay(), tn=RSRC()==='taysir'&&RiwPage.tay()&&TAYNO[RiwPage.tay().key]; const line='<div class="riwtop">'+(tn?(tn==='dl'?'يُنزَّل مصحف التيسير الآن، ويظهر هنا عند اكتماله.':tn==='fail'?'لم يكتمل تنزيل مصحف التيسير.':tn==='old'?'حدِّث التطبيق من «تحديث البرنامج» ليظهر مصحف التيسير.':'مصحف التيسير يظهر في تطبيق أندرويد.')+'<br>':'')+(tt?'مصاحف التيسير: '+esc(tt.title):c.margin?'من هامش مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة':'مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة')+'</div>';
   let h=line;
   mp.insertAdjacentHTML('beforebegin',h); }
-// the Taysir page when his file is not on the device yet: how to have it, in three steps
-function tayHelp(ni){ const t=RiwPage.tay(); if(!t) return;
-  const how=window.TayGet&&window.TayGet(t.key,t.title)?'dl':window.MusahhihLib?'old':'web'; TAYNO[t.key]=how;
-  const i0=$('pimg'); if(i0) i0.dataset.src=''; render();
-  if(how==='dl'){ const w=setInterval(()=>{ if(window.TaySaved(t.key)){ clearInterval(w); delete TAYNO[t.key]; const i2=$('pimg'); if(i2) i2.dataset.src=''; render(); } },2500); } }
+// the Taysir page when his file is not on the device yet (his report Dec 22: pressing «التيسير» seemed to do nothing): the download
+// starts, a line over the page says how far it is with its percentage, why it stopped if it stops, with «أعد المحاولة» and
+// «اختر الملف من جهازي»; Sheikh Damra's page stays under it meanwhile, said in words, never in silence
+const TAYST={}; let TAYPOLL=0;
+function tayHelp(ni){ const t=RiwPage.tay(); if(!t) return; tayGo(t); }
+function tayGo(t){ let how='web', why='';
+  if(window.MusahhihLib){ const r=window.TayGet?window.TayGet(t.key,t.title):false; if(r===false) how='old'; else if(r==='offline'){ how='fail'; why='offline'; } else if(r==='bad'){ how='fail'; why='bad'; } else if(r==='done'){ delete TAYNO[t.key]; delete TAYST[t.key]; tayRe(); return; } else how='dl'; }
+  TAYNO[t.key]=how; TAYST[t.key]={s:how,why,at:Date.now(),p:-1}; tayRe(); if(how==='dl') tayFollow(t); }
+function tayRe(){ const i0=$('pimg'); if(i0) i0.dataset.src=''; render(); }
+function tayFollow(t){ clearInterval(TAYPOLL); TAYPOLL=setInterval(()=>{ const st=TAYST[t.key]; if(!st||st.s!=='dl'){ clearInterval(TAYPOLL); return; }
+  const x=window.TayStat?window.TayStat(t.key):null, s=x&&x.s;
+  if(s==='done'){ clearInterval(TAYPOLL); delete TAYNO[t.key]; delete TAYST[t.key]; tayRe(); return; }
+  if(s==='fail'){ clearInterval(TAYPOLL); st.s='fail'; st.why=x.why||'stop'; TAYNO[t.key]='fail'; tayBar(); return; }
+  if(s==='run'){ st.p=x.t>0?Math.floor((+x.b||0)*100/x.t):-1; st.paused=x.why==='paused'; }
+  else if(Date.now()-st.at>45000){ clearInterval(TAYPOLL); st.s='fail'; st.why='nostart'; TAYNO[t.key]='fail'; }
+  tayBar(); },1500); }
+const TAYWHY={offline:'لا اتصال بالإنترنت الآن',bad:'رفض التطبيق بدء التنزيل',nostart:'لم يبدأ التنزيل من موقع الناشر خلال دقيقة',notpdf:'موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف',stop:'انقطع التنزيل',r1006:'لا تتسع ذاكرة الجهاز للملف',r1001:'تعذَّر حفظ الملف في الجهاز',r1007:'لا تتسع ذاكرة الجهاز للملف'};
+function tayBar(){ let b=$('tayBar'); const t=view==='imgriw'&&RSRC()==='taysir'&&window.RiwPage&&RiwPage.tay(), st=t&&TAYNO[t.key]?(TAYST[t.key]||{s:TAYNO[t.key]}):null;
+  if(!st){ if(b) b.remove(); return; }
+  if(!b){ b=document.createElement('div'); b.id='tayBar'; b.setAttribute('role','status'); document.body.appendChild(b);
+    b.addEventListener('click',e=>{ const x=e.target.closest('button'); if(!x) return; const T=RiwPage.tay(); if(!T) return;
+      if(x.dataset.ta==='again'){ delete TAYNO[T.key]; tayGo(T); }
+      else if(x.dataset.ta==='pick'){ let f=$('tayFile'); if(!f){ f=document.createElement('input'); f.type='file'; f.id='tayFile'; f.accept='application/pdf,.pdf'; f.hidden=true; document.body.appendChild(f);
+          f.onchange=async ev=>{ const y=ev.target.files&&ev.target.files[0]; ev.target.value=''; const T2=RiwPage.tay(); if(!y||!T2) return; if(!/pdf$/i.test(y.type||'')&&!/\.pdf$/i.test(y.name||'')){ alert('اختر ملفًا بصيغة PDF.'); return; }
+            try{ await OwnLib.put('u:'+T2.id,y); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(err){ alert('لم يتسع المتصفح لحفظ الملف.'); return; }
+            clearInterval(TAYPOLL); delete TAYNO[T2.key]; delete TAYST[T2.key]; tayRe(); }; }
+        f.click(); }
+      else if(x.dataset.ta==='damra'){ clearInterval(TAYPOLL); try{ localStorage.setItem('mus.riwSrc','damra'); }catch(err){} delete TAYNO[T.key]; delete TAYST[T.key]; tayRe(); } }); }
+  const nm='مصحف التيسير ('+esc(t.title)+')', pick='<button class="go" data-ta="pick">اختر الملف من جهازي</button>', dm='<button class="go" data-ta="damra">اعرض مصحف الشيخ ضمرة</button>';
+  let h;
+  if(st.s==='dl') h='<b>'+nm+'</b> يُنزَّل الآن من موقع ناشره'+(st.p>=0?': '+AR(st.p)+'٪':'…')+(st.paused?' (متوقف مؤقتًا حتى يعود الاتصال)':'')+'. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.<div class="tbar"><i style="width:'+Math.max(2,st.p)+'%"></i></div>';
+  else if(st.s==='fail') h='لم يكتمل تنزيل <b>'+nm+'</b>: '+(TAYWHY[st.why]||(String(st.why).startsWith('r')?'انقطع التنزيل':'انقطع التنزيل'))+'.'+((+((window.MusahhihLib&&MusahhihLib.version&&MusahhihLib.version())||0))<7?' حدِّث التطبيق أولًا من «تحديث البرنامج» في الإعدادات، ثم اضغط «أعد المحاولة».':'')+' تُعرض الآن صفحة مصحف الشيخ ضمرة.<div class="tacts"><button class="go main" data-ta="again">أعد المحاولة</button>'+pick+dm+'</div>';
+  else if(st.s==='old') h='نسختك من التطبيق لا تنزِّل مصاحف التيسير؛ حدِّثه من «تحديث البرنامج» في الإعدادات، أو اختر ملف '+nm+' إن كان على جهازك. تُعرض الآن صفحة مصحف الشيخ ضمرة.<div class="tacts">'+pick+dm+'</div>';
+  else h=nm+' يُنزَّل في تطبيق أندرويد. وفي المتصفح: نزِّله من موقع ناشره ثم اختره من جهازك. تُعرض الآن صفحة مصحف الشيخ ضمرة.<div class="tacts">'+pick+dm+'</div>';
+  b.innerHTML=h; }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-rs],[data-ts]'); if(!b) return;
   if(b.dataset.rs){ try{ localStorage.setItem('mus.riwSrc',b.dataset.rs); }catch(x){} } else RiwPage.tshift(+b.dataset.ts);
   const im=$('pimg'); if(im) im.dataset.src=''; render(); });
@@ -1580,7 +1611,7 @@ function markViews(){ const sc=view==='img1405'||view==='imggreen';
   const w=$('psw'); if(!w) return;
   w.hidden=true; w.innerHTML=''; }
 function render(){
-  if(!D) return; markViews();
+  if(!D) return; markViews(); try{ tayBar(); }catch(e){}
   hud();
   if(view!=='text' && imagesOk){ renderImage(ayahsOfPage(page)); return; }
   if(!LAY){ const list=ayahsOfPage(page); let h='<div class="q">'; for(const a of list) h+=ayaHTML(a); $('page').className='page text'; $('page').innerHTML=h+'</div>'; markWhere(); return; }
@@ -2011,12 +2042,14 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
     ownShow(f,f.name); markSaved(); };
   // Masahif al-Taysir: their publisher gives each riwaya as a free PDF on its own site (alwa7y.com) and in its app; nothing of them is
   // kept or shown from here: he downloads the file from the publisher once and picks it, and it is drawn from his own copy
-  const TAYS='http://www.alwa7y.com/downloads/', TAYAPP='https://play.google.com/store/apps/details?id=com.alwa7y.mushaf.mushafapplication';
+  const TAYS='https://www.alwa7y.com/downloads/', TAYAPP='https://play.google.com/store/apps/details?id=com.alwa7y.mushaf.mushafapplication';
   // his ask (Dec 21, call): «رابط واحد» saves everything, the Taysir mushafs first; the Android app keeps each publisher PDF on his phone only
   const TLIB=()=>!!(LIB&&typeof LIB.startUrl==='function'), TKEY=id=>'tay_'+id.slice(7), TURL=id=>TAYS+id.slice(7)+'.pdf';
   const tayEntries=()=>allEntries().filter(e=>e.id.startsWith('taysir:'));
-  const tayStart=e=>{ try{ LIB.startUrl(TKEY(e.id),TURL(e.id),e.n); }catch(err){} };
-  window.TayGet=(key,n)=>{ if(!TLIB()||!navigator.onLine) return false; tayStart({id:'taysir:'+key,n:'مصحف التيسير: '+n}); return true; };
+  const tayStart=e=>{ try{ return LIB.startUrl(TKEY(e.id),TURL(e.id),e.n)||''; }catch(err){ return 'bad'; } };
+  /* his report Dec 22 «لما اضغط على مصحف التيسير مفيش اي مصحف»: the answer of the start is kept and shown, never dropped */
+  window.TayGet=(key,n)=>{ if(!TLIB()) return false; if(!navigator.onLine) return 'offline'; return tayStart({id:'taysir:'+key,n:'مصحف التيسير: '+n}); };
+  window.TayStat=key=>{ if(!TLIB()) return null; const k='tay_'+key; try{ return JSON.parse(LIB.status(JSON.stringify([k])))[k]||null; }catch(e){ return null; } };
   window.TaySaved=key=>{ if(!TLIB()) return ''; const k='tay_'+key; try{ const s=JSON.parse(LIB.status(JSON.stringify([k]))); return s[k]&&s[k].s==='done'?k:''; }catch(e){ return ''; } };
   // his ask (Dec 20, call): the kubra and the ten turuq of Nafi' are only inside the publisher's app «مصاحف التيسير», so the library opens it:
   // in the Android app of this program it is started directly; in a browser, Android is asked to open it, else its Google Play page
@@ -2666,7 +2699,7 @@ async function autoModel0(){
 }
 }
 </script>
-<script src="ui2.js?v=26"></script>
+<script src="ui2.js?v=27"></script>
 <script src="fill.js?v=20"></script>
 </body>
 </html>

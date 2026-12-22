@@ -237,7 +237,7 @@ public class MainActivity extends Activity {
 
     Lib lib;
     class Lib {
-        @JavascriptInterface public String version() { return "6"; }
+        @JavascriptInterface public String version() { return "7"; }
 
         // ---------- «وِردي» reminders ----------
         /** the page's wirds and the chosen times; kept here so the reminders come even when the app is closed */
@@ -374,7 +374,8 @@ public class MainActivity extends Activity {
                 dm().remove(old);
             }
             if (web) return enqueue(key, url, title);
-            tayEnqueue(key, url, title);
+            synchronized (MainActivity.this) { if (tayWhy.remove(key) != null) tayWarmAt = 0; }   // a retry after a wrong answer visits the site again first
+            tayEnqueue(key, url.replaceFirst("^http://", "https://"), title);
             return "started";
         }
 
@@ -516,7 +517,7 @@ public class MainActivity extends Activity {
                     if (t != null && !t.toLowerCase().contains("moment") && !t.toLowerCase().contains("wait")) h.postDelayed(MainActivity.this::tayDone, 800);
                 }
             });
-            tayWarm.loadUrl("http://www.alwa7y.com/downloads/");
+            tayWarm.loadUrl("https://www.alwa7y.com/downloads/");
             h.postDelayed(this::tayDone, 15000);   // at the latest
         });
     }
@@ -527,6 +528,7 @@ public class MainActivity extends Activity {
         tayFlush();
     }
     volatile String tayUa = null;
+    final java.util.Map<String, String> tayWhy = new java.util.concurrent.ConcurrentHashMap<>();
     void tayFlush() {
         java.util.List<String[]> q; synchronized (tayQueue) { q = new java.util.ArrayList<>(tayQueue); tayQueue.clear(); }
         for (String[] r : q) { try { lib.enqueueWith(r[0], r[1], r[2], CookieManager.getInstance().getCookie(r[1]), tayUa); } catch (Exception ignored) { } }
@@ -550,11 +552,14 @@ public class MainActivity extends Activity {
                 if (part.exists() && part.length() > 1000 && isPdf(part) && part.renameTo(f)) {
                     p.edit().remove("dl_" + key).apply();
                     o.put("s", "done"); o.put("b", f.length()); o.put("t", f.length());
-                } else { o.put("s", "fail"); }
+                } else {   // the site sent something else (its check page): say so, and let the next try visit the site again
+                    o.put("s", "fail"); o.put("why", "notpdf"); part.delete(); tayWhy.put(key, "notpdf"); tayWarmAt = 0;
+                }
             } else if (st == DownloadManager.STATUS_FAILED) {
                 o.put("s", "fail");
+                try { o.put("why", "r" + c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON))); } catch (Exception ignored) { }
             } else {
-                o.put("s", "run");
+                o.put("s", "run"); if (st == DownloadManager.STATUS_PAUSED) o.put("why", "paused");
             }
         }
         return o;
