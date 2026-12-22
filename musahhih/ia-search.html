@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ia search</title>
+<style>body{font:13px sans-serif;margin:6px;background:#fff}pre{white-space:pre-wrap;margin:0;direction:ltr}.w{display:inline-block;margin:2px;vertical-align:top;border:1px solid #ccc}</style><pre id="o"></pre><div id="c"></div>
+<script>
+// developer probe, not part of the program: finds books on archive.org.
+// ?q=query|query (&rows=) lists text items; ?m=id,id lists files; ?t=id~book:leaf,leaf|id:leaf shows pages (&w=width)
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), c=document.getElementById('c'), log=t=>o.textContent+=t+'\n';
+(async()=>{
+ const seen=new Set();
+ for(const q of (P.get('q')||'').split('|').filter(Boolean)){ log('## '+q); try{
+   const j=await (await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent('('+q+') AND mediatype:texts')+'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=item_size&fl[]=imagecount&rows='+(P.get('rows')||60)+'&output=json')).json();
+   log('n='+j.response.numFound); j.response.docs.forEach(d=>{ if(seen.has(d.identifier)) return; seen.add(d.identifier); log(d.identifier+' | '+String(d.title).slice(0,140)+' | '+(d.creator||'')+' | '+(d.item_size/1e6).toFixed(0)+'MB '+(d.imagecount||'')); }); }catch(e){ log('ERR '+e); } }
+ for(const id of (P.get('m')||'').split(',').filter(Boolean)){ try{ const j=await (await fetch('https://archive.org/metadata/'+id)).json(), M=j.metadata||{};
+   log('## '+id+' | '+M.title+' | '+(M.creator||'')+' | '+(M.publisher||'')+' | up '+(M.publicdate||'').slice(0,10)+' | '+(M.licenseurl||'')+' | '+String(M.description||'').replace(/<[^>]+>/g,' ').slice(0,+P.get('d')||150));
+   const F=j.files||[]; F.filter(f=>/\.pdf$/i.test(f.name)&&f.source==='original').forEach(f=>log('  '+f.name+' = '+f.size+(F.some(x=>x.original===f.name&&/_jp2\.zip$|_jp2\.tar$/.test(x.name))?' jp2':' NOJP2')));
+  }catch(e){ log('## '+id+' ERR '+e); } }
+ for(const e of (P.get('t')||'').split('|').filter(Boolean)){ const i=e.lastIndexOf(':'), [id,bk]=e.slice(0,i).split('~'), h=document.createElement('div'); h.textContent=e; c.append(h);
+   for(const n of e.slice(i+1).split(',')){ const im=new Image(); im.className='w'; im.style.width=(P.get('s')||P.get('w')||250)+'px'; im.onerror=()=>log('img failed '+e+' '+n); im.src='https://archive.org/download/'+id+(bk?'/'+encodeURIComponent(bk):'')+'/page/n'+n+'_w'+(P.get('w')||250)+'.jpg'; c.append(im); } }
+ log('DONE'); })();
+</script>
