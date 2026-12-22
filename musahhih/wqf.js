@@ -14,7 +14,7 @@ const SIGN={1:['ۖ','الوصل أولى مع جواز الوقف'],2:['ۗ','ا�
 const DEF={T:'تم الكلام عنده، ولا يتعلق به ما بعده لفظًا ولا معنى.',K:'ما بعده متعلق به في المعنى دون اللفظ.',H:'يحسن الوقف عليه، ولا يحسن الابتداء بما بعده لتعلقه به لفظًا ومعنى.',J:'يجوز الوقف عليه وتركه.'};
 const GEN={T:'تام',K:'كافٍ',H:'حسن',J:'جائز',V:'وقف',X:'غير تام',N:'لا يوقف عليه',Q:'قبيح'}, COL={g:'#1d6b3a',a:'#9a6a00',r:'#b3261e',n:'#4d5b53'};
 let D=null, P=null;
-const load=()=>P||(P=fetch('data/wqf.json?v=2').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>D=j).catch(e=>{ P=null; throw e; }));
+const load=()=>P||(P=fetch('data/wqf.json?v=3').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>D=j).catch(e=>{ P=null; throw e; }));
 function reg(){ const K=window.TafScan&&TafScan.BOOKS; if(!K) return false; for(const b of B) if(!K[b.k]) K[b.k]=b.s; return true; }
 const cell=(s,a)=>D.S[s-1][a-1], ents=(s,a,j)=>{ const c=cell(s,a); return c[1]&&c[1][j]||[]; }, sign=(s,a,j)=>{ const c=cell(s,a); return c[2]&&c[2][j]||0; };
 /* the kinds the books themselves give (not what they report from others); Ibn al-Anbari knows no «kafi»: his «hasan» holds it, so it counts only where no other book speaks */
@@ -23,7 +23,7 @@ const has=(k,L)=>[...L].some(x=>k.has(x));
 /* a place to stop and begin after, that no book forbids */
 function good(s,a,j,n){ if(j===n-1) return true; const g=sign(s,a,j); if(g>=2&&g<=4) return true; const k=kinds(s,a,j); return has(k,'TKJV')&&!has(k,'NQ')||(k.has('H')&&g===1); }
 const head=(s,a,j)=>{ const k=kinds(s,a,j), p=['T','K','H','J','V'].filter(x=>k.has(x)&&!(x==='V'&&k.size>1)), no=k.has('Q')?'Q':k.has('N')?'N':'';
-  if(p.length) return {t:p.map(x=>GEN[x]).join(' أو ')+(no?'، وقيل: '+GEN[no]:''),c:no?'a':p.some(x=>x!=='H'&&x!=='J')?'g':'a',d:p.length===1&&!no?DEF[p[0]]:'',p:1,h:p.length===1&&p[0]==='H',no};
+  if(p.length) return {t:p.length>2||(no&&p.length>1)?'اختلفت فيه الكتب':p.map(x=>GEN[x]).join(' أو ')+(no?'، وقيل: '+GEN[no]:''),c:no?'a':p.some(x=>x!=='H'&&x!=='J')?'g':'a',d:p.length===1&&!no?DEF[p[0]]:'',p:1,h:p.length===1&&p[0]==='H',no};
   if(no) return {t:GEN[no],c:'r',d:'',no}; if(k.has('X')) return {t:'غير تام',c:'a',d:'',no:'X'}; return null; };
 function pane(el,a,wi,W,nextA){ const s=a.s, n=W.length, c=cell(s,a.a)[0][wi], E=ents(s,a.a,wi), end=wi===n-1, g=sign(s,a.a,wi); let H=E.length?head(s,a.a,wi):null, h='', src='';
   const w3=i=>W.slice(i,i+3).join(' '), pdf=(b,l,t)=>'<button type="button" class="ghb" data-wqz="'+b+':'+l+'">'+(t?esc(t)+'، ':'')+'صفحة الكتاب <bdi>pdf</bdi></button>';
@@ -42,7 +42,7 @@ function pane(el,a,wi,W,nextA){ const s=a.s, n=W.length, c=cell(s,a.a)[0][wi], E
   /* where to begin again: after an accepted stop, or back at the word that follows the last one */
   let b=''; const nx=end?(nextA?nextA.u.split(' ').slice(0,3).join(' '):''):w3(wi+1), ok=good(s,a.a,wi,n)||(H.p&&!H.h&&!H.no);
   let st=wi; while(st>0&&!good(s,a.a,st-1,n)) st--; let to=wi+1; while(to<n-1&&!good(s,a.a,to,n)) to++;
-  const back='ارجع إلى «'+esc(w3(st).split(' ').slice(0,Math.max(2,Math.min(3,wi-st+1))).join(' '))+'»', reach=end?'':', وأقرب وقف بعده «'+esc(W.slice(Math.max(wi+1,to-1),to+1).join(' '))+'» ('+((q=>q?q.t.split('،')[0]:to===n-1?'رأس الآية':'علامة المصحف')(head(s,a.a,to)))+')';
+  const back='ارجع إلى «'+esc(w3(st).split(' ').slice(0,Math.max(2,Math.min(3,wi-st+1))).join(' '))+'»', reach=end?'':', وأقرب وقف بعده «'+esc(W.slice(Math.max(wi+1,to-1),to+1).join(' '))+'» ('+((q=>q?q.t.split('،')[0].replace('اختلفت فيه الكتب','على خلاف'):to===n-1?'رأس الآية':'علامة المصحف')(head(s,a.a,to)))+')';
   if(end) b=nx?'ابتدئ بالآية التي بعدها: «'+esc(nx)+'».':'هذا آخر المصحف.'; else if(ok) b='ابتدئ بما بعده: «'+esc(nx)+'».';
   else if(H.p&&H.no) b='من أخذ بالوقف ابتدأ بما بعده: «'+esc(nx)+'»، ومن منعه وصل.'; else if(H.h) b='لا تبتدئ بما بعده، بل '+back+' وصِل.'; else b='إن انقطع نفسك ف'+back+reach.replace(', ','، ')+'.';
   h+='<div class="wqB"><b>كيف تبتدئ</b> '+b+(end&&E.length&&H.no?' <span>والوقف على رؤوس الآي سنة كما في منار الهدى.</span>':'')+'</div>'; if(g) h+='<div class="wqB"><b>علامة المصحف</b> '+(SIGN[g][0]?'<i>◌'+SIGN[g][0]+'</i> ':'')+SIGN[g][1]+'.</div>';
