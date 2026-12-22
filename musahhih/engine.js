@@ -710,7 +710,8 @@
       const trailing = PG.length - 1 - lastPred;                       // heard groups after the last matched one
       const silent = inp.end >= S.end - HOP && S.rms(0.7) < 0.012;
       const settled = lastPred >= 0 && gT1(lastPred) <= endOut - this.margin;
-      const ayahDone = k >= total && (final || (silent && settled) || (trailing >= 3 && settled));
+      const hush = lastPred >= 0 && trailing === 0 && endOut - gT1(lastPred) >= 40;   // a fan or a street hides the silence: 0.8 s with no letter heard is a stop too
+      const ayahDone = k >= total && (final || ((silent || hush) && settled) || (trailing >= 3 && settled));
       let ge = this.c;
       if (final || ayahDone) ge = k;
       else {

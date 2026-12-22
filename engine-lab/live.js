@@ -1,5 +1,6 @@
 // the live path as the program runs it: sound arrives in small pieces, the tracker follows word by word, and each finished ayah is judged a second time
 'use strict';
+const F0 = globalThis.fetch; globalThis.fetch = (u, o) => F0(u, { signal: AbortSignal.timeout(60000), ...o });
 const L = require('./lib'), J = require('./judge'), { fs, D, idx, SR } = L, path = require('path');
 const rf = globalThis.fetch; globalThis.fetch = (u, o) => /^https?:/.test(u) ? rf(u, o) : Promise.resolve(new Response(fs.readFileSync(L.M + '/' + String(u).split('?')[0])));
 const pageStart = (() => { const P = D.pages; return ai => { let p = 1; while (p < 604 && P[p + 1] <= ai + 1) p++; return P[p] - 1; }; })();
