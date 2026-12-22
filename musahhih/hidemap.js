@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=17;
+const VER=18;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -65,6 +65,8 @@ function read(D,o){ const {W,H}=D, F=o.F||{}, fr=frame(D,F), N=(x,y)=>[+(x/W).to
   let orn=q.filter(c=>c[0]>cut); if(orn.length<o.want){ const rest=q.filter(c=>c[0]<=cut&&c[0]>0.5).slice(0,o.want-orn.length); const nxt=q[orn.length+rest.length]; for(const c of rest) if(!nxt||c[0]-nxt[0]>0.05) orn.push(c); }
   // a scan can squeeze one line sideways (al-Hifz al-Muyassar, page 300): a number still missing is looked for once more, narrower
   if(orn.length<o.want&&!o.F.cut){ const C2=canon(D,fr,Math.round(CW/0.8),an/0.8), f=C2.s/C.s; for(const c of find(C2,pts,0.6)){ if(orn.length>=o.want) break; if(c[0]<0.62) continue; const cx=((c[1]-C2.P)/C2.s+C2.x0-C.x0)*C.s+C.P, cy=((c[2]-C2.P)/C2.sy+C2.y0-C.y0)*C.sy+C.P; if(orn.some(q=>Math.abs(q[1]-cx)<TW*q[3]*0.8&&Math.abs(q[2]-cy)<TH*q[3]*0.8)) continue; const e=[c[0],cx,cy,c[3]]; e.nw=1/f; orn.push(e); out.st.nw=(out.st.nw||0)+1; } }
+  // in Damra's volumes a number that fell between the steps of the search is looked for once more, a step aside
+  if(orn.length<o.want&&o.F.cut){ const dx=1/C.s,dy=1/C.sy,C2=canon(D,{l:fr.l-dx,r:fr.r-dx,t:fr.t-dy,b:fr.b-dy},CW,an); for(const c of find(C2,pts,0.4)){ if(c[0]<cut||orn.length>=o.want) break; const cx=c[1]-1,cy=c[2]-1; if(orn.some(q=>Math.abs(q[1]-cx)<TW*q[3]*0.7&&Math.abs(q[2]-cy)<TH*q[3]*0.8)) continue; orn.push([c[0],cx,cy,c[3]]); out.st.nw=(out.st.nw||0)+1; } }
   const w=fr.w, ban=[], RU=fr.R; let bas=[]; const row=new Float32Array(H); for(let y=Math.floor(fr.t);y<fr.b;y++){ let s=0; for(let x=fr.l+2;x<fr.r-2;x++) s+=fr.m[y*W+x]; row[y]=s; }
   const quiet=(y0,y1)=>{ let b=y0,v=1e9; for(let y=Math.round(y0);y<=y1;y++){ const s=(row[y-1]||0)+(row[y]||0)*2+(row[y+1]||0)+Math.abs(y-(y0+y1)/2)*0.02; if(s<v){ v=s; b=y; } } return b; };
   (o.lines||[]).forEach((ln,i)=>{ if(!ln||ln[0]!=='S') return; const yc=fr.t+(i+.5)*lh; let b=null,bd=1e9; const tops=RU.concat(i===0?[{a:fr.t-1,b:fr.t}]:[]); for(const u of tops) for(const d of RU){ const h=d.b-u.a; if(h<w*0.075||h>w*0.19) continue; const e=Math.abs((u.a+d.b)/2-yc)+Math.abs(h-lh)*0.3; if(e<bd&&Math.abs((u.a+d.b)/2-yc)<lh*0.9){ bd=e; b=[u.a,d.b]; } }
