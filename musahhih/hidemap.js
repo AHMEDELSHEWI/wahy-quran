@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=11;
+const VER=12;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -32,7 +32,7 @@ function frameAt(D,F,V,VA,VB,m,paper,gap,K){ const {W,H}=D,n=F.n,wN=(n[2]-n[0])*
   let l,r,how=2; if(L!==-1){ l=L.b-K+1; r=Rr.a+K-1; } else { how=1; let d=W*0.03,x=null; for(const g of G){ for(const [q,e] of [[n[0]*W,g.b-K+1],[n[2]*W,g.a+K-1]]) if(Math.abs(e-q)<d){ d=Math.abs(e-q); x=e-q; } } if(x==null){ how=0; x=0; } l=Math.round(n[0]*W+x); r=Math.round(n[2]*W+x); }
   const w=r-l,h=hN*w/wN, y0=Math.max(1,Math.floor(n[1]*H-H*0.06)),y1=Math.min(H-2,Math.ceil(n[3]*H+H*0.06)), U=new Float32Array(H); for(let y=y0-1;y<=y1;y++){ let a=-1,z=-99,b=0; for(let x=l;x<=r;x++){ let f=0; for(let q=Math.max(0,y-1);q<=Math.min(H-1,y+1)&&!f;q++) f=m[q*W+x]; if(f){ if(a<0||x-z>gap) a=x; z=x; if(x-a>b) b=x-a; } } U[y]=b/w; }
   const Rs=groups(U,v=>v>0.5); for(const g of Rs){ g.v=0; for(let y=g.a;y<=g.b;y++) g.v=Math.max(g.v,U[y]); g.a++; g.b--; if(g.b<g.a) g.b=g.a; } const S=Rs.filter(g=>g.v>0.62);
-  let q=null,qs=1e9; for(const b of S){ if(Math.abs(b.a-n[3]*H)>H*0.045) continue; let e=Math.abs(b.a-n[3]*H)/h, t=b.a-h, c=0.09; for(const a of S){ const d=Math.abs(a.b-(b.a-h))/h; if(d<0.02&&d*2<c){ c=d*2; t=a.b; } } if(e+c<qs){ qs=e+c; q=[t,b.a]; } }
+  let q=null,qs=1e9; for(const b of S){ if(Math.abs(b.a-n[3]*H)>H*0.045) continue; let e=Math.abs(b.a-n[3]*H)/h+(1-b.v)*0.2, t=b.a-h, c=0.09; /* a line of writing can pass for a weak rule */ for(const a of S){ const d=Math.abs(a.b-(b.a-h))/h, z=d*2+(1-a.v)*0.2; if(d<0.035&&z<c){ c=z; t=a.b; } } if(e+c<qs){ qs=e+c; q=[t,b.a]; } }
   if(!q||qs>0.095) for(const a of S){ const e=Math.abs(a.b-n[1]*H); if(e<H*0.03&&e/h+0.09<qs){ qs=e/h+0.09; q=[a.b,a.b+h]; } } if(!q){ q=[n[1]*H,n[3]*H]; how=Math.min(how,1); }
   let ol=l,or=r; for(const g of G){ if(g.b<=l+K&&l-g.a<w*0.12) ol=Math.min(ol,g.a); if(g.a>=r-K&&g.b-r<w*0.12) or=Math.max(or,g.b); } if(l-ol<w*0.02) ol=l-w*0.06; if(or-r<w*0.02) or=r+w*0.06;
   return {l,r,t:q[0],b:q[1],w,ol:Math.max(0,ol),or:Math.min(W-1,or),ot:Math.max(0,q[0]-w*0.11),ob:Math.min(H-1,q[1]+w*0.09),R:Rs,T0:q[0],paper,m,how}; }
@@ -61,13 +61,15 @@ function read(D,o){ const {W,H}=D, F=o.F||{}, fr=frame(D,F), N=(x,y)=>[+(x/W).to
   let q=find(C,pts,0.5); const strong=q.filter(c=>c[0]>0.7).length; let cut=o.F.cut||0.7;   /* in Damra's volumes nothing else on a page scores above 0.4, and some counts have more numbers than expected */ for(let i=0;i<q.length;i++) q[i].r=Math.floor((Y(q[i][2])-fr.t)/lh);
   // a number printed faint or touched by a letter scores lower: taken too when fewer than expected were found and it stands well above the rest
   let orn=q.filter(c=>c[0]>cut); if(orn.length<o.want){ const rest=q.filter(c=>c[0]<=cut&&c[0]>0.5).slice(0,o.want-orn.length); const nxt=q[orn.length+rest.length]; for(const c of rest) if(!nxt||c[0]-nxt[0]>0.05) orn.push(c); }
+  // a scan can squeeze one line sideways (al-Hifz al-Muyassar, page 300): a number still missing is looked for once more, narrower
+  if(orn.length<o.want&&!o.F.cut){ const C2=canon(D,fr,Math.round(CW/0.8),an/0.8), f=C2.s/C.s; for(const c of find(C2,pts,0.6)){ if(orn.length>=o.want) break; if(c[0]<0.62) continue; const cx=((c[1]-C2.P)/C2.s+C2.x0-C.x0)*C.s+C.P, cy=((c[2]-C2.P)/C2.sy+C2.y0-C.y0)*C.sy+C.P; if(orn.some(q=>Math.abs(q[1]-cx)<TW*q[3]*0.8&&Math.abs(q[2]-cy)<TH*q[3]*0.8)) continue; const e=[c[0],cx,cy,c[3]]; e.nw=1/f; orn.push(e); out.st.nw=(out.st.nw||0)+1; } }
   const w=fr.w, ban=[], RU=fr.R; let bas=[]; const row=new Float32Array(H); for(let y=Math.floor(fr.t);y<fr.b;y++){ let s=0; for(let x=fr.l+2;x<fr.r-2;x++) s+=fr.m[y*W+x]; row[y]=s; }
   const quiet=(y0,y1)=>{ let b=y0,v=1e9; for(let y=Math.round(y0);y<=y1;y++){ const s=(row[y-1]||0)+(row[y]||0)*2+(row[y+1]||0)+Math.abs(y-(y0+y1)/2)*0.02; if(s<v){ v=s; b=y; } } return b; };
   (o.lines||[]).forEach((ln,i)=>{ if(!ln||ln[0]!=='S') return; const yc=fr.t+(i+.5)*lh; let b=null,bd=1e9; const tops=RU.concat(i===0?[{a:fr.t-1,b:fr.t}]:[]); for(const u of tops) for(const d of RU){ const h=d.b-u.a; if(h<w*0.075||h>w*0.19) continue; const e=Math.abs((u.a+d.b)/2-yc)+Math.abs(h-lh)*0.3; if(e<bd&&Math.abs((u.a+d.b)/2-yc)<lh*0.9){ bd=e; b=[u.a,d.b]; } }
     if(!b){ b=[quiet(yc-lh*0.7,yc-lh*0.35),quiet(yc+lh*0.35,yc+lh*0.7)]; out.st.banGuess=(out.st.banGuess||0)+1; } b=[b[0]-w*0.006,b[1]+w*0.006]; ban.push(b); const nb=(o.lines||[])[i+1]; if(nb&&nb[0]==='B') bas.push([b[1],quiet(b[1]+lh*0.62,b[1]+lh*1.12)]); });
   orn=orn.filter(c=>{ const y=Y(c[2]); return !ban.some(b=>y>b[0]&&y<b[1]); });
   const T1=fr.T0>fr.t&&fr.T0-fr.t<lh*0.75&&o.lines&&o.lines[0]&&o.lines[0][0]!=='S'?fr.T0:0; /* the inner rule above the first line: the ornament above it stays in sight */ if(T1) out.ct=ny(T1+1);
-  Object.assign(out,{frame:[nx(fr.l),ny(fr.t),nx(fr.r),ny(fr.b)],outer:[nx(fr.ol),ny(fr.ot),nx(fr.or),ny(fr.ob)],orn:orn.map(c=>[nx(X(c[1])),ny(Y(c[2])),+(c[3]/C.s/W).toFixed(6),+(c[3]/C.sy/H).toFixed(6)]),ban:ban.map(b=>b.map(ny)),bas:bas.map(b=>b.map(ny)),pm:paperMap(D,[fr.l,fr.t,fr.r,fr.b],false),pg:paperMap(D,[0,0,W-1,H-1],false)});
+  Object.assign(out,{frame:[nx(fr.l),ny(fr.t),nx(fr.r),ny(fr.b)],outer:[nx(fr.ol),ny(fr.ot),nx(fr.or),ny(fr.ob)],orn:orn.map(c=>[nx(X(c[1])),ny(Y(c[2])),+(c[3]*(c.nw||1)/C.s/W).toFixed(6),+(c[3]/C.sy/H).toFixed(6)]),ban:ban.map(b=>b.map(ny)),bas:bas.map(b=>b.map(ny)),pm:paperMap(D,[fr.l,fr.t,fr.r,fr.b],false),pg:paperMap(D,[0,0,W-1,H-1],false)});
   Object.assign(out.st,{how:fr.how,n:orn.length,min:orn.length?+Math.min(...orn.map(c=>c[0])).toFixed(2):0,next:q[orn.length]?+q.filter(c=>!orn.includes(c)&&!ban.some(b=>Y(c[2])>b[0]&&Y(c[2])<b[1])).map(c=>c[0]).concat(0)[0].toFixed(2):0,lr:+((fr.b-fr.T0)/w/15).toFixed(4),lr2:+((fr.b-fr.t)/w/15).toFixed(4)});
   return out; }
 // pages 1 and 2: the paper inside the rim is filled from beside the ayah numbers; what the filling goes round is the text
