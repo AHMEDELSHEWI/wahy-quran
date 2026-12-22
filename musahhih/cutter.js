@@ -15,7 +15,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   const TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/';
 
   function ocrURL(S,leaf,i){ return 'https://'+S.br[i]+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='
-    +encodeURIComponent(S.dir+'/'+S.stem+'_djvu.xml').replace(/%2F/g,'/')+'&page='+leaf; }
+    +encodeURIComponent(S.dir+'/'+S.stem+'_djvu.xml').replace(/%2F/g,'/').replace(/'/g,'%27')+'&page='+leaf; }
   async function fetchLeaf(S,leaf){
     const key='https://ocr.local/'+encodeURIComponent(S.item+'/'+S.stem)+'/'+leaf;
     let c=null; try{ c=await caches.open(CACHE); const hit=await c.match(key); if(hit) return await hit.json(); }catch(e){}

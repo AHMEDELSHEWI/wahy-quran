@@ -10,6 +10,7 @@
   const VOLS_TB=[742,765,774,722,742,744,742,768,700,693,720,671,763,693,665,662,701,666,675,684,623,687,625,764].map(n=>[n,-1]);
   const VOLS_QT=[493,511,495,509,498,517,504,512,511,519,481,473,536,459,502,504,500,522,554,513,519,586].map(n=>[n,-1]);
   const VOLS_IK=[[551,-1],[531,-1],[484,-1],[404,-1],[434,-1],[510,-1],[498,-1],[482,-1],[463,-1],[534,-1],[390,-1],[369,-1],[568,-1],[538,-1],[392,-1]];
+  const VOLS_WS=[675,392,422,360,472,444,602,597,355,450,367,374,355,487,554].map(n=>[n,-1]);
   const SCANS={
     'ar-tafsir-muyassar':{item:'ozkorallh_20181029_2134',br:['ia803101','ia903101'],dir:'/18/items/ozkorallh_20181029_2134',stem:'ar_tafseer_meesr_b',off:-1,last:604,name:'التفسير الميسر',ed:'نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة'},
     'ar-tafsir-al-mukhtasar':{item:'tafseer_201605',br:['ia800807','ia600807'],dir:'/7/items/tafseer_201605',stem:'tafseer',off:-1,last:604,name:'المختصر في التفسير',ed:'مركز تفسير للدراسات القرآنية، الطبعة الثانية، بهامش مصحف المدينة'},
@@ -32,6 +33,14 @@
     'ar-tafseer-al-qurtubi':{item:'quran-tafsir-qurtubi-pdf',br:['ia903105','ia803105'],dir:'/14/items/quran-tafsir-qurtubi-pdf',
       vols:VOLS_QT,vstem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0'),ik:'data/qurtubi-idx.json?v=1',cut:1,vocab:'ar-tafseer-al-qurtubi',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
       name:'الجامع لأحكام القرآن (تفسير القرطبي)',ed:'تحقيق عبد الله بن عبد المحسن التركي، مؤسسة الرسالة'},
+    // al-Jalalayn ed. Qabawa beside the mushaf page (archive.org item quran-tafsir-jalalayn-pdf): one page for each page of the mushaf, but the tafsir of an
+    // ayah may stand on the page before or after its own; data/jalalayn-idx.json gives, per surah, [from ayah, how many pages off] (from ik-builder.html?book=jl)
+    'ar-tafsir-al-jalalayn':{item:'quran-tafsir-jalalayn-pdf',br:['ia801404','ia601404'],dir:'/13/items/quran-tafsir-jalalayn-pdf',stem:'tafsir-jalalayn-tafsir',off:0,last:604,dl:'data/jalalayn-idx.json?v=1',
+      name:'تفسير الجلالين',ed:'تحقيق فخر الدين قباوة، بعناية ماهر أديب حبوش، دار اللباب، بهامش المصحف'},
+    // al-Wasit by Tantawi, Dar al-Ma'arif (archive.org item 01-34867): data/wasit-idx.json by ik-builder.html?book=ws (95% of passages found)
+    'ar-tafsir-al-wasit':{item:'01-34867',br:['ia802809','ia902809'],dir:'/31/items/01-34867',
+      vols:VOLS_WS,vstem:v=>String(v).padStart(2,'0')+'_'+(34866+v),ik:'data/wasit-idx.json?v=1',cut:1,vocab:'ar-tafsir-al-wasit',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:235,
+      name:'التفسير الوسيط للقرآن الكريم',ed:'محمد سيد طنطاوي، دار المعارف'},
     'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
     ,
     // a commentary on a poem: its index (data/sharh-*.json) gives, per bayt, the passage that explains it, already cut
@@ -81,12 +90,15 @@
       f=c.t+1; leaf=c.n; nx=null; }
     return {slug,leaf}; }
   const LOG=[];
-  const find=(slug,s,a)=>{ const S=SCANS[slug]; return S.ik?many(slug,s,a):S.idx?one(slug,s,a):Promise.resolve({slug,leaf:pageOf(s,a)+S.off,page:1}); };
+  // a book laid out page for page with the mushaf, whose tafsir may run a page ahead of the ayah or behind it; the page after it is shown too when the ayah is the last one explained on its page
+  async function shifted(slug,s,a){ const S=SCANS[slug], I=await index(S.dl), at=(s,a)=>{ let d=0; for(const [f,x] of I[s-1]||[]) if(f<=a) d=x; else break; return Math.min(S.last,Math.max(1,pageOf(s,a)+d)); };
+    const l=at(s,a), n=a<suraLen(s)?[s,a+1]:s<114?[s+1,1]:null; return {slug,leaf:l+S.off,page:1,more:n&&at(n[0],n[1])>l&&n[0]===s?1:0}; }
+  const find=(slug,s,a)=>{ const S=SCANS[slug]; return S.dl?shifted(slug,s,a):S.ik?many(slug,s,a):S.idx?one(slug,s,a):Promise.resolve({slug,leaf:pageOf(s,a)+S.off,page:1}); };
 
   // ---------- the pictures ----------
   // the archive's own reader gives a page at half its size in a second or two, then the scan's full size takes its place;
   // its image service and its book reader stand behind it when it does not answer
-  const E=encodeURIComponent, pad=n=>String(n).padStart(4,'0'), inzip=(S,l)=>[...(S.sub?S.sub.split('/'):[]),S.stem+'_jp2.zip',S.stem+'_jp2',S.stem+'_'+pad(l)+'.jp2'];
+  const E=s=>encodeURIComponent(s).replace(/'/g,'%27'), pad=n=>String(n).padStart(4,'0'), inzip=(S,l)=>[...(S.sub?S.sub.split('/'):[]),S.stem+'_jp2.zip',S.stem+'_jp2',S.stem+'_'+pad(l)+'.jp2'];
   const uDL=(S,l,red)=>'https://archive.org/download/'+S.item+'/'+inzip(S,l).map(E).join('/')+'&ext=jpg&reduce='+red;
   const uII=(S,l)=>'https://iiif.archive.org/image/iiif/2/'+E(S.item+'/'+inzip(S,l).join('/'))+'/full/max/0/default.jpg';
   const uBR=(S,l,i)=>'https://'+S.br[i]+'.us.archive.org/BookReader/BookReaderImages.php?zip='+E(S.dir+'/'+S.stem+'_jp2.zip').replace(/%2F/g,'/')+'&file='+E(S.stem+'_jp2/'+S.stem+'_'+pad(l)+'.jp2').replace(/%2F/g,'/')+'&id='+S.item+'&scale=1&rotate=0';
@@ -168,7 +180,7 @@
   const FIRST=3;   // a long passage shows its first pages, the rest on a tap
   function html(slug,r){ const S=SCANS[slug], src='<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة.</div>';
     if(!r.pieces) return '<div class="tsbox" data-tsk="'+slug+'">'+(r.page?'':'<div class="tsh">'+esc(S.name.split(' (')[0])+'، '+where(S,r.leaf)+'</div>')
-      +'<div class="tsp wait" data-ts="zoom" data-l="'+r.leaf+'"><img alt="'+esc(S.name)+'، '+where(S,r.leaf)+'" data-l="'+r.leaf+'"></div>'
+      +'<div class="tsp wait" data-ts="zoom" data-l="'+r.leaf+'"><img alt="'+esc(S.name)+'، '+where(S,r.leaf)+'" data-l="'+r.leaf+'"></div>'+(r.more?'<div class="tspn">'+where(S,r.leaf)+'، وتتمة التفسير في الصفحة التي بعدها</div><div class="tsp wait" data-ts="zoom" data-l="'+(r.leaf+1)+'"><img alt="'+esc(S.name)+'، '+where(S,r.leaf+1)+'" data-l="'+(r.leaf+1)+'"></div>':'')
       +(r.page?'':'<div class="tsn">موضع الآية في هذه الصفحة أو ما يليها.</div>')+src+'</div>';
     const G=[]; for(const p of r.pieces){ const q=G[G.length-1]; if(q&&q[0][0]===p[0]) q.push(p); else G.push([p]); }
     // (S.wnotes: a book whose notes on the manuscripts stand apart, or are few) each page keeps its whole block of notes, from the printed rule down (single notes picked by the page's

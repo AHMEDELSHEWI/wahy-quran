@@ -1,10 +1,11 @@
 <!doctype html><meta charset="utf-8"><title>ik builder</title>
 <style>body{font:13px monospace;margin:8px}#j{display:none}#o,#j{white-space:pre-wrap;word-break:break-all}</style><div id="o"></div><div id="j"></div>
-<script src="cutter.js?v=58"></script><script src="px.js?v=1"></script>
+<script src="cutter.js?v=59"></script><script src="px.js?v=1"></script>
 <script>
 // A test tool, not part of the program. It reads the OCR lines of the 15 volumes of Ibn Kathir (Awlad al-Shaykh edition,
 // archive.org item tkather13_202512) and finds, in order, the page where each of Ibn Kathir's passages starts, by the
 // first words of the passage in the open text of Ibn Kathir. Output: per surah "first ayah.volume.leaf" (compact).
+const E1=encodeURIComponent, encodeURIComponent2=x=>E1(x).replace(/'/g,'%27');
 const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
 // ?book=bg: al-Baghawi, Dar Tayba edition (archive.org item quran-tafsir-baghawi-pdf), the same way
 const BK={ik:{item:'tkather13_202512',sub:'تفسير ابن كثير - ط أولاد الشيخ',taf:'ar-tafsir-ibn-kathir',nv:15,stem:v=>'tkather'+String(v).padStart(2,'0')},
@@ -16,26 +17,26 @@ const BK={ik:{item:'tkather13_202512',sub:'تفسير ابن كثير - ط أو�
   // al-Jalalayn; Zad al-Masir (Qatar 2021); Adwa' al-Bayan; al-Wasit; Ibn al-Qayyim (Bada'i' al-Tafsir)
   jl:{item:'quran-tafsir-jalalayn-pdf',sub:'',taf:'ar-tafsir-al-jalalayn',nv:1,stem:()=>'tafsir-jalalayn-tafsir'},
   zm:{item:'Zad-Almaseer-Qatar2021',sub:'',taf:'tafsir-ibn-al-jawzi',nv:15,files:/^زاد المسير في علم التفسير (\d+)\.pdf$/},
-  ad:{item:'adwaa_bayan',sub:'',taf:'adwa-al-bayan',nv:7,files:/^adwaa_(\d+)\.pdf$/},
+  ad:{item:'adwaa_bayan',sub:'',taf:'adwa-al-bayan',smax:58,nv:7,files:/^adwaa_(\d+)\.pdf$/},
   ws:{item:'01-34867',sub:'',taf:'ar-tafsir-al-wasit',nv:15,files:/^(\d+)_348\d\d\.pdf$/},
   iq:{item:'BEDIUETTEFSR02IbnQajjimElDewzijje',sub:'',taf:'tafsir-ibn-al-qayyim',nv:3,files:/(\d+)[^\d]*\.pdf$/}}[new URLSearchParams(location.search).get('book')||'ik'];
 const ITEM=BK.item, SUB=BK.sub, TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/'+BK.taf+'/';
 // the OCR of one page, without keeping it (Cutter.raw keeps every page, too much for a big book)
 async function ocr(S,leaf){ const N=S.br.length; for(let t=0;t<N+1;t++){ const b=S.br[(leaf+t)%N]; try{ const r=await fetch('https://'+b+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='
-    +encodeURIComponent(S.dir+'/'+S.stem+'_djvu.xml').replace(/%2F/g,'/')+'&page='+leaf); if(!r.ok) continue; const t=await r.text();
+    +encodeURIComponent2(S.dir+'/'+S.stem+'_djvu.xml').replace(/%2F/g,'/')+'&page='+leaf); if(!r.ok) continue; const t=await r.text();
     return JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); }catch(e){} } throw new Error('ocr '+leaf); }
 (async()=>{ try{
   const m=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json()), br=m.server.split('.')[0], ALL=[...new Set([m.server,...(m.workable_servers||[]),m.d1,m.d2].filter(Boolean).map(x=>x.split('.')[0]))]; log('servers '+ALL.join(' '));
   if(BK.files){ const F={}; for(const f of m.files){ const x=f.name.match(BK.files); if(x) F[+x[1]]=f.name.replace(/\.pdf$/,''); } BK.stem=v=>F[v]; log('files '+Object.keys(F).join(',')+' of '+m.files.filter(f=>/\.pdf$/.test(f.name)).map(f=>f.name).slice(0,30).join(' | ')); }
   const V=[]; for(let v=1;v<=BK.nv;v++){ const stem=BK.stem(v); if(!stem){ log('no vol '+v); continue; }
     const S={item:ITEM,br:ALL.length?ALL:[br],dir:m.dir+(SUB?'/'+SUB:''),stem}; let n=0, off=0;
-    try{ const pn=await fetch('https://'+m.server+m.dir+'/'+(SUB?encodeURIComponent(SUB)+'/':'')+encodeURIComponent(stem)+'_page_numbers.json').then(r=>r.json()); const P=pn.pages||[]; n=P.length;
+    try{ const pn=await fetch('https://'+m.server+m.dir+'/'+(SUB?encodeURIComponent2(SUB)+'/':'')+encodeURIComponent2(stem)+'_page_numbers.json').then(r=>r.json()); const P=pn.pages||[]; n=P.length;
       const c={}; for(const x of P){ const pg=parseInt(x.pageNumber,10); if(pg>0){ const d=x.leafNum-pg; c[d]=(c[d]||0)+1; } } off=+Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]; }catch(e){ // (no page numbers on the archive: the last leaf is the last one with a picture)
-      try{ const j=await fetch('https://'+m.server+'/BookReader/BookReaderJSIA.php?id='+encodeURIComponent(ITEM)+'&itemPath='+encodeURIComponent(m.dir)+'&server='+m.server+'&format=jsonp&subPrefix='+encodeURIComponent((SUB?SUB+'/':'')+stem)).then(r=>r.text());
+      try{ const j=await fetch('https://'+m.server+'/BookReader/BookReaderJSIA.php?id='+encodeURIComponent2(ITEM)+'&itemPath='+encodeURIComponent2(m.dir)+'&server='+m.server+'&format=jsonp&subPrefix='+encodeURIComponent2((SUB?SUB+'/':'')+stem)).then(r=>r.text());
         const J=JSON.parse(j.replace(/^[^{]*/,'').replace(/[^}]*$/,'')), P=J.data.brOptions.data.flat(); if(P.length>1){ n=P.length; off=-1; log('vol '+v+' leaves '+n+' (reader) '+P[5].width+'x'+P[5].height+' '+decodeURIComponent(P[5].uri).slice(-160)); } }catch(e){ log('reader '+v+' '+e); }
       if(n<2){
-      const has=l=>new Promise(ok=>{ const i=new Image(); i.onload=()=>ok(i.naturalWidth>1); i.onerror=()=>ok(false); i.src='https://archive.org/download/'+ITEM+'/'+(SUB?encodeURIComponent(SUB)+'/':'')+encodeURIComponent(stem+'_jp2.zip')+'/'+encodeURIComponent(stem+'_jp2')+'/'+encodeURIComponent(stem+'_'+String(l).padStart(4,'0')+'.jp2')+'&ext=jpg&reduce=5'; });
-      const lk='ikb.n.'+ITEM+'.'+v, ln=+localStorage.getItem(lk)||0; let a=ln?ln-1:0, z=ln||1200; while(z-a>1){ const m=(a+z)>>1; if(await has(m)) a=m; else z=m; } n=a+1; off=-1; localStorage.setItem(lk,n); log('vol '+v+' leaves '+n); } }
+      const has=l=>new Promise(ok=>{ const i=new Image(); i.onload=()=>ok(i.naturalWidth>1); i.onerror=()=>ok(false); i.src='https://archive.org/download/'+ITEM+'/'+(SUB?encodeURIComponent2(SUB)+'/':'')+encodeURIComponent2(stem+'_jp2.zip')+'/'+encodeURIComponent2(stem+'_jp2')+'/'+encodeURIComponent2(stem+'_'+String(l).padStart(4,'0')+'.jp2')+'&ext=jpg&reduce=5'; });
+      const lk='ikb.n2.'+ITEM+'.'+v, ln=+localStorage.getItem(lk)||0; let a=ln?ln-1:0, z=ln||1200; while(z-a>1){ const m=(a+z)>>1; if(await has(m)) a=m; else z=m; } n=a+1; off=-1; localStorage.setItem(lk,n); log('vol '+v+' leaves '+n); } }
     V.push({S,n,off,vol:v}); }
   log('vols '+V.map(x=>x.n+'/'+x.off).join(' '));
   // every page's OCR, 12 at a time
@@ -61,7 +62,7 @@ async function ocr(S,leaf){ const N=S.br.length; for(let t=0;t<N+1;t++){ const b
   log('lines '+L.length+' tail '+TAIL+' noq '+NOQ+' th1 '+TH1+' th2 '+TH2+' gap '+GAP+' w '+W0);
   // every passage's text first, to know roughly where in the book it should be (by the share of text before it)
   const GS=[]; for(let s=1;s<=114;s++){ let j=[]; try{ j=await fetch(TAF+s+'.json').then(r=>r.json()); }catch(e){ log('taf '+s+' '+e); }
-    let prev=null; for(const x of j){ if(x.text===prev) continue; prev=x.text; GS.push({s,f:x.ayah,t:x.text}); } if(s%20===0) log('text '+s); }
+    let prev=null; if(s<=(BK.smax||114)) for(const x of j){ if(x.text===prev) continue; prev=x.text; GS.push({s,f:x.ayah,t:x.text}); } if(s%20===0) log('text '+s); }
   let tot=0; for(const g of GS){ g.at=tot; tot+=g.t.length; }
   // the rare letter-triples of each line, and where each is found
   const TL=L.map(l=>X.tri(l.w)), DF=new Map(); TL.forEach(T=>{ for(const x of T) DF.set(x,(DF.get(x)||0)+1); });

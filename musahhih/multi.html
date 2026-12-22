@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>multi</title><style>body{margin:0;background:#fff}iframe{border:0;display:block;width:100%}#k{height:60px;border-bottom:2px solid #99c}#p{height:calc(100vh - 62px)}</style>
+<iframe id="k"></iframe><iframe id="p"></iframe>
+<script>
+// A test tool, not part of the program: a long run (?k=page) stays on top while other test pages open under it (#page), one after another.
+const g=i=>document.getElementById(i), k=new URLSearchParams(location.search).get('k'); if(k) g('k').src=k; const go=()=>{ if(location.hash.length>1&&location.hash!=='#ik') g('p').contentWindow.location.replace(decodeURIComponent(location.hash.slice(1))); }; go(); addEventListener('hashchange',go);
+// (#full shows the first page alone: to take its points)
+addEventListener('hashchange',()=>{ if(location.hash==='#ik') { g('k').style.height='100vh'; g('p').style.display='none'; } });
+</script>
