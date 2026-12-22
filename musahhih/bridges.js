@@ -65,18 +65,23 @@
         // the whole width of the column these lines stand in, so every ayah keeps the page's own letter size
         for(let k=0;k<2;k++) for(const t of P){ if(t[2]>=fy||t[4]>I.body*1.6) continue; const a0=t[1], a1=a0+t[3]; if(Math.min(a1,x1)-Math.max(a0,x0)>Math.min(a1-a0,x1-x0)*0.5){ x0=Math.min(x0,a0); x1=Math.max(x1,a1); } }
         // neither the tail of the line above nor the head of the line below
-        let up=-1e9, dn=1e9; const yb=Math.min(...C.filter(t=>!small(t)).map(t=>t[2]).concat(y1)); for(const t of P){ if(t[2]>=fy||small(t)||!t[0].trim()||Math.min(t[1]+t[3],x1)<=Math.max(t[1],x0)) continue; if(t[2]<yb-I.body*0.6) up=Math.max(up,t[2]); if(t[2]>y1+I.body*0.6) dn=Math.min(dn,t[2]-t[4]*0.8); }
-        out.push({p,r:[x0-4,Math.max(y0-3,Math.min(up+I.body*0.3,yb-I.body*0.8)),x1+4,Math.max(y1+I.body*0.26,Math.min(y1+I.body*0.42,dn))]}); } }
-    const seen=new Set(); for(const [p,m] of marks){ const k=p+m; if(seen.has(k)) continue; seen.add(k); const n=note(I,pages[p],m); if(n) out.push({p,r:n.r,note:m,t:n.t}); }
+        let up=-1e9, dn=1e9; const l0=lines(C)[0], yb=l0.every(small)?-1e9:Math.min(...C.filter(t=>!small(t)).map(t=>t[2]).concat(y1)); for(const t of P){ if(t[2]>=fy||small(t)||!t[0].trim()||Math.min(t[1]+t[3],x1)<=Math.max(t[1],x0)) continue; if(t[2]<yb-I.body*0.6) up=Math.max(up,t[2]); if(t[2]>y1+I.body*0.6) dn=Math.min(dn,t[2]-t[4]*0.8); }
+        out.push({p,r:[x0-4,yb<0?y0-3:Math.max(y0-3,Math.min(up+I.body*0.3,yb-I.body*0.8)),x1+4,Math.max(y1+I.body*0.26,Math.min(y1+I.body*0.42,dn))],z:I.body,L:rows(C,it=>{ const X=c=>it[1]+it[3]*wide(it[0].slice(0,c))/(wide(it[0])||1), u=A&&P===pages[A[0]]&&it===P[A[1]]?A[2]:-1, w=B&&P===pages[B[0]]&&it===P[B[1]]?B[2]:-1; let a0=it[1]-1e3, a1=it[1]+it[3]+1e3;
+            if(u>=0) a0=I.pre?X(u+/^\s*/.exec(it[0].slice(u))[0].length):X(tail(it[0],u))+it[4]*0.25; if(w>=0) a1=I.pre?X(w+/^\s*/.exec(it[0].slice(w))[0].length):X(tail(it[0],w)); return [a0,a1]; },I.pre)}); } }
+    const seen=new Set(); for(const [p,m] of marks){ const k=p+m; if(seen.has(k)) continue; seen.add(k); const n=note(I,pages[p],m); if(n) out.push({p,r:n.r,note:m,t:n.t,z:n.z,L:n.L}); }
     return {pieces:out}; }
+  const wide=s=>{ let n=0; for(const c of s) n+=/[\s.,;:'’‘ʻʼ!|()\[\]iljftrI-]/.test(c)?0.29:/[mwMW—…]/.test(c)?0.83:/[A-Z]/.test(c)?0.68:0.48; return n; };   // about how wide the letters are
+  const tail=(s,c)=>c+/^[^\d٠-٩]{0,3}[\d٠-٩]+\s*[)\]}﴿﴾.]?/.exec(s.slice(c)+' ')?.[0].length||c;
+  function rows(C,cut,pre){ return lines(C).map(l=>{ const b=l.reduce((m,t)=>t[4]*t[0].trim().length>m[4]*m[0].trim().length?t:m,l[0]); let a0=-1e9,a1=1e9; if(cut) for(const t of l){ const [u,v]=cut(t); if(u>=t[1]-t[4]) a0=Math.max(a0,u); if(v<=t[1]+t[3]+t[4]) a1=Math.min(a1,v); }
+      return {y:b[2],z:b[4],x0:Math.min(...l.map(t=>t[1])),x1:Math.max(...l.map(t=>t[1]+t[3])),a0,a1,end:pre?0:1,hy:/[A-Za-z][-\u00ad\u2010]\s*$/.test(l[l.length-1][0])?1:0}; }); }
   // the notes stand at the page's foot, all in small letters
   function footTop(I,P){ let y=1e9; const L=lines(P); for(let i=L.length-1;i>=0;i--){ const l=L[i], z=l.reduce((n,t)=>n+t[0].length*t[4],0)/Math.max(1,l.reduce((n,t)=>n+t[0].length,0)); const len=l.reduce((n,t)=>n+t[0].trim().length,0);
       if(z<I.body*0.93) y=Math.min(...l.map(t=>t[2]-t[4])); else if(len>6) break; } return y; }
   function lines(P){ const L=[]; for(const it of [...P].filter(t=>t[0].trim()).sort((a,b)=>a[2]-b[2])){ const q=L[L.length-1]; if(q&&Math.abs(it[2]-q.y)<Math.max(3,it[4]*0.45)) q.push(it); else { const l=[it]; l.y=it[2]; L.push(l); } } L.forEach(l=>l.sort((a,b)=>a[1]-b[1])); return L; }
   function note(I,P,m){ const y=footTop(I,P), L=lines(P.filter(t=>t[2]-t[4]>=y-1)), txt=l=>l.map(t=>t[0]).join(' ').replace(/\s+/g,' ').trim(), rx=/^\s*[(\[]?\s*(Q?\s*\d{1,3}|[*†‡])\s*[)\].:]?(?=\s|\D)/;
     let i=L.findIndex(l=>{ const k=rx.exec(txt(l)); return k&&k[1].replace(/\s/g,'')===m; }); if(i<0) return null; const g=[L[i]]; const cur=parseInt(m.replace(/\D/g,''),10);
-    for(let j=i+1;j<L.length;j++){ const k=rx.exec(txt(L[j])); if(k){ const v=parseInt(k[1].replace(/\D/g,''),10); if(!cur||v===cur+1||v===1) break; } g.push(L[j]); }
-    const F=g.flat(), W=L.flat(); return {t:g.map(txt).join(' '),r:[Math.min(...W.map(t=>t[1]))-4,Math.min(...F.map(t=>t[2]-t[4]))-3,Math.max(...W.map(t=>t[1]+t[3]))+4,Math.max(...F.map(t=>t[2]))+F[0][4]*0.45]}; }
+    for(let j=i+1;j<L.length;j++){ const k=rx.exec(txt(L[j])); if(k){ const v=parseInt(k[1].replace(/\D/g,''),10); if(!cur||v===cur+1||v===1) break; } else if(/^\W*\d{1,4}\W*$/.test(txt(L[j]))) break; g.push(L[j]); }
+    const F=g.flat(), W=L.flat(), z=F.reduce((m,t)=>t[0].length>m[0].length?t:m,F[0])[4], up=i?Math.max(...L[i-1].map(t=>t[2])):-1e9; return {t:g.map(txt).join(' '),z,L:rows(F),r:[Math.min(...W.map(t=>t[1]))-4,Math.max(Math.min(...F.map(t=>t[2]-t[4]))-3,Math.min(up+z*0.3,g[0].y-z*0.8)),Math.max(...W.map(t=>t[1]+t[3]))+4,Math.max(...F.map(t=>t[2]))+F[0][4]*0.45]}; }
 
   // ---------- does a note on the readings speak of the chosen riwaya? ----------
   // «All except for Nafie', Ibn Kathir … read it as», «Hamza, Al-Kesa'i and Khalaf read it as»: the names are compared, letters only
@@ -110,6 +115,17 @@
   // ---------- drawing ----------
   async function paint(cv,p,r,cssW){ const g=await CUR.d.getPage(p+1), dpr=Math.min(4,Math.max(2,window.devicePixelRatio||1)), v1=g.getViewport({scale:1}); r=r||[0,0,v1.width,v1.height]; let k=cssW*dpr/(r[2]-r[0]); k=Math.min(k,4000/(r[2]-r[0]),Math.sqrt(16e6/((r[2]-r[0])*(r[3]-r[1]))));
     const v=g.getViewport({scale:k,offsetX:-r[0]*k,offsetY:-r[1]*k}); cv.width=Math.round((r[2]-r[0])*k); cv.height=Math.round((r[3]-r[1])*k); const c=cv.getContext('2d'); c.fillStyle='#fff'; c.fillRect(0,0,cv.width,cv.height); await g.render({canvasContext:c,viewport:v}).promise; }
+  // on a narrow screen a whole printed line would come out too small to read: the book's own printed words, as they are, are set
+  // one after another at a readable size, from the ayah's first word to its last
+  async function flow(cv,x,cssW,px){ const g=await CUR.d.getPage(x.p+1), dpr=Math.min(3,Math.max(2,window.devicePixelRatio||1)), r=x.r; let k=px*dpr/x.z; k=Math.min(k,8000/(r[2]-r[0]),Math.sqrt(3e7/((r[2]-r[0])*(r[3]-r[1])))); const em=x.z*k, W=Math.round(cssW*em/px), T=document.createElement('canvas');
+    const v=g.getViewport({scale:k,offsetX:-r[0]*k,offsetY:-r[1]*k}); T.width=Math.round((r[2]-r[0])*k); T.height=Math.round((r[3]-r[1])*k); const c=T.getContext('2d',{willReadFrequently:true}); c.fillStyle='#fff'; c.fillRect(0,0,T.width,T.height); await g.render({canvasContext:c,viewport:v}).promise;
+    const words=[]; x.L.forEach((l,i)=>{ const q=x.L[i-1], n=x.L[i+1], base=(l.y-r[1])*k; let t0=base-l.z*k*0.98, t1=base+l.z*k*0.3; if(q&&q.y<l.y) t0=Math.max(t0,(q.y+q.z*0.27-r[1])*k); if(n&&n.y>l.y) t1=Math.min(t1,Math.max(base+l.z*k*0.2,(n.y-n.z*0.98-r[1])*k)); t0=Math.max(0,Math.floor(t0)); t1=Math.min(T.height,Math.ceil(t1)); if(t1-t0<2) return;
+      const D=c.getImageData(0,t0,T.width,t1-t0).data, w4=T.width*4, X0=Math.max(0,Math.floor((l.x0-r[0]-l.z*0.12)*k)), X1=Math.min(T.width,Math.ceil((l.x1-r[0]+l.z*0.12)*k)), need=Math.max(2,l.z*k*0.16); let a=-1,e=-1; const W1=[];
+      for(let X=X0;X<=X1;X++){ let ink=0; if(X<X1) for(let o=X*4;o<D.length;o+=w4) if(D[o]<170||D[o+1]<170||D[o+2]<170){ ink=1; break; } if(ink){ if(a<0) a=X; e=X; } else if(a>=0&&(X-e>need||X===X1)){ W1.push([a,e+1]); a=-1; } }
+      const near=(v,e)=>W1.reduce((m,s,j)=>Math.abs(s[e]/k+r[0]-v)<Math.abs(W1[m][e]/k+r[0]-v)?j:m,0); if(!W1.length) return; let f=0,z=W1.length; if(l.a0>-1e8) f=near(l.a0,0); if(l.a1<1e8) z=l.end?near(l.a1,1)+1:near(l.a1,0);
+      for(let j=f;j<z;j++){ const [u,w]=W1[j]; words.push({x:Math.max(0,u-1),w:w-u+2,y:t0,h:t1-t0,b:base-t0,s:j===f?(j===0&&q&&q.hy?0:em*0.3):Math.max(em*0.1,Math.min(em*0.34,u-W1[j-1][1]))}); } });
+    if(!words.length) return paint(cv,x.p,x.r,cssW); const pad=Math.round(em*0.25), lh=Math.round(em*1.62); let X=pad, n=0; for(const w of words){ if(X>pad) X+=w.s; if(X>pad&&w.s>=em*0.2&&X+w.w>W-pad){ n++; X=pad; } w.X=Math.round(X); w.n=n; X+=w.w; }
+    cv.width=W; cv.height=lh*(n+1); const o=cv.getContext('2d'); o.fillStyle='#fff'; o.fillRect(0,0,W,cv.height); o.globalCompositeOperation='multiply'; for(const w of words) o.drawImage(T,w.x,w.y,w.w,w.h,w.X,Math.round(w.n*lh+em*1.16-w.b),w.w,w.h); cv.parentNode.style.aspectRatio=W+'/'+cv.height; T.width=T.height=1; cv._n=words.length; }
   function css(){ if(document.getElementById('brCss')) return; const c=document.createElement('style'); c.id='brCss';
     c.textContent='.brb{background:#fff;direction:rtl}.brh{font-size:16px;font-weight:600;color:#1d6b3a;margin:2px 0 6px;line-height:1.7}.brn{font-size:15px;color:#5d6b64;line-height:1.8;padding:6px 0;direction:rtl}.brr{font-size:16px;color:#1d3b28;line-height:1.8;padding:4px 0 8px;direction:rtl}'
       +'.brc{position:relative;direction:ltr;cursor:zoom-in;background:#fff}.brc canvas{display:block;width:100%;height:auto}.brc.note{border-top:1px solid #8a8a8a;margin-top:6px}.brc.note+.brc.note{border-top:0;margin-top:0}.brc.mine::before,.brm{content:"";position:absolute;right:0;top:0;bottom:0;width:5px;background:#c9a646;border-radius:3px}'
@@ -133,7 +149,7 @@
     const line=rk==='hafs'||!nm?'':M.length?'رواية '+esc(nm)+' هنا بمعنى آخر، وترجمتها في الحاشية المعلَّمة بخط ذهبي'+(M.every(x=>speaks(x.t,rk)===2)?' (في أحد الوجهين)':'')+'.':'';
     el.innerHTML='<div class="brb"><div class="brh">'+NAME+'</div>'+(line?'<div class="brr">'+line+'</div>':'')+R.pieces.map((x,i)=>'<div class="brc'+(x.note?' note':'')+(mine(x)?' mine':'')+'" data-br="full" data-p="'+x.p+'" style="aspect-ratio:'+(x.r[2]-x.r[0]).toFixed(1)+'/'+(x.r[3]-x.r[1]).toFixed(1)+'"><canvas data-i="'+i+'"></canvas></div>').join('')
       +'<div class="brn">صفحة '+AR(T[0].p+1)+' من ملفك. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة.</div></div>';
-    const w=el.clientWidth||Math.min(innerWidth-32,760); for(const cv of el.querySelectorAll('canvas')){ if(!ok()) return ''; const x=R.pieces[+cv.dataset.i]; try{ await paint(cv,x.p,x.r,w); }catch(e){ API.err=String(e&&e.stack||e); } }
+    const w=el.clientWidth||Math.min(innerWidth-32,760); for(const cv of el.querySelectorAll('canvas')){ if(!ok()) return ''; const x=R.pieces[+cv.dataset.i]; try{ const big=x.note?16:18; if(x.L&&x.L.length&&x.z*w/(x.r[2]-x.r[0])<big*0.78) await flow(cv,x,w,big); else await paint(cv,x.p,x.r,w); }catch(e){ API.err=String(e&&e.stack||e); } }
     el._pieces=R.pieces; return 'ok'; }
   function near(I,s,a){ let g=gix(s,a); while(g>0&&!I.at[g]) g--; return I.at[g]?I.at[g][0]:0; }
 
@@ -152,5 +168,5 @@
   document.addEventListener('change',async e=>{ const f=e.target; if(!f.dataset||f.dataset.br!=='file') return; e.stopPropagation(); const x=f.files&&f.files[0], el=box(f); f.value=''; if(!x||!el) return;
     if(!/pdf$/i.test(x.type||'')&&!/\.pdf$/i.test(x.name||'')){ alert('اختر ملفًا بصيغة PDF.'); return; } if(!(await take(x))) alert('لم يتسع الجهاز لحفظ الملف، فسيُعرض الآن فقط دون حفظ.'); const [s,a,ok]=el._br; fill(el,s,a,ok); },true);
 
-  const API=window.Bridges={NAME,fill,take,load,full,has:async()=>!!(await file()),forget:async()=>{ CUR=NOW=null; await del(KEY); await del(IX); },_:{build,region,speaks,numbers,gix,N,QUL}};
+  const API=window.Bridges={NAME,fill,take,load,full,has:async()=>!!(await file()),forget:async()=>{ CUR=NOW=null; await del(KEY); await del(IX); },_:{build,region,speaks,numbers,gix,N,QUL,flow,use:c=>CUR=c}};
 })();
