@@ -1,0 +1,35 @@
+== 156733 true w2a_play(156733,'khotab') ; w2a_play(257325,'khotab_mirror') ; w2a_play(257326,'khotab_mirror') ; w2a_play(257327,'khotab_mirror')
+156733,khotab 200 https://archive.org/download/210_20190701/2-10_x264.mp4
+    206 https://dn721609.ca.archive.org/0/items/210_20190701/2-10_x264.mp4 bytes 1000000-1000099/215351041 video/mp4
+257325,khotab_mirror 200 https://archive.org/download/210_20190701/2-10.mp4
+    206 https://ia800607.us.archive.org/29/items/210_20190701/2-10.mp4 bytes 1000000-1000099/966978903 video/mp4
+257326,khotab_mirror 200 https://archive.org/download/210_20190701/2-10.mp3
+    206 https://dn721609.ca.archive.org/0/items/210_20190701/2-10.mp3 bytes 1000000-1000099/17191753 audio/mpeg
+257327,khotab_mirror 200 https://www.youtube.com/embed/zn_uZI4poVA?autoplay=1
+== 299638 true w2a_play(299638,'khotab') ; w2a_play(430368,'khotab_mirror') ; w2a_play(430369,'khotab_mirror') ; w2a_play(430370,'khotab_mirror')
+299638,khotab 200 https://archive.org/download/media-way2allah-_4154/060_tfser_swra_alensan_2_wkan_s3ekm_mshkwra__hde_llnas__d_ahmd_3bd_almn3m_med.mp4
+    206 https://ia600108.us.archive.org/35/items/media-way2allah-_4154/060_tfser_swra_alensan_2_wkan_s3ekm_mshkwra__hde_llnas__d_ahmd_3bd_almn3m_med.mp4 bytes 1000000-1000099/79899972 video/mp4
+430368,khotab_mirror 200 https://archive.org/download/media-way2allah-_4154/060_tfser_swra_alensan_2_wkan_s3ekm_mshkwra__hde_llnas__d_ahmd_3bd_almn3m_high.mp4
+    206 https://ia800108.us.archive.org/35/items/media-way2allah-_4154/060_tfser_swra_alensan_2_wkan_s3ekm_mshkwra__hde_llnas__d_ahmd_3bd_almn3m_high.mp4 bytes 1000000-1000099/195560857 video/mp4
+430369,khotab_mirror 200 https://archive.org/download/media-way2allah-_4154/060_tfser_swra_alensan_2_wkan_s3ekm_mshkwra__hde_llnas__d_ahmd_3bd_almn3m.mp3
+    206 https://ia800108.us.archive.org/35/items/media-way2allah-_4154/060_tfser_swra_alensan_2_wkan_s3ekm_mshkwra__hde_llnas__d_ahmd_3bd_almn3m.mp3 bytes 1000000-1000099/16896017 audio/mpeg
+430370,khotab_mirror 200 https://www.youtube.com/embed/eSLlkgScGg8?autoplay=1
+== 96056 true w2a_play(96056,'khotab') ; w2a_play(137676,'khotab_mirror') ; w2a_play(137677,'khotab_mirror')
+96056,khotab 200 https://archive.org/download/dr.ahmed.abd.almon3em_5-6-2014_med/dr.ahmed.abd.almon3em_5-6-2014_med.mp4
+    206 https://dn711103.ca.archive.org/0/items/dr.ahmed.abd.almon3em_5-6-2014_med/dr.ahmed.abd.almon3em_5-6-2014_med.mp4 bytes 1000000-1000099/428792444 video/mp4
+137676,khotab_mirror 200 https://archive.org/download/dr.ahmed.abd.almon3em_5-6-2014_med/dr.ahmed.abd.almon3em_5-6-2014_sound.mp3
+    206 https://dn711103.ca.archive.org/0/items/dr.ahmed.abd.almon3em_5-6-2014_med/dr.ahmed.abd.almon3em_5-6-2014_sound.mp3 bytes 1000000-1000099/33144061 audio/mpeg
+137677,khotab_mirror 200 https://www.youtube.com/embed/jtj_5scl3II?autoplay=1
+== 309276 true w2a_play(309276,'khotab') ; w2a_play(440851,'khotab_mirror')
+309276,khotab 200 https://archive.org/download/media-way2allah-_4783/denk_mt3lk_bmen_d._ahmd_3bd_almn3m_mn_amsea_trbwea_21_-_enh_alkran_med.mp4
+    206 https://ia601601.us.archive.org/33/items/media-way2allah-_4783/denk_mt3lk_bmen_d._ahmd_3bd_almn3m_mn_amsea_trbwea_21_-_enh_alkran_med.mp4 bytes 1000000-1000099/55853810 video/mp4
+440851,khotab_mirror 200 https://archive.org/download/media-way2allah-_4783/denk_mt3lk_bmen_d._ahmd_3bd_almn3m_mn_amsea_trbwea_21_-_enh_alkran.mp3
+    206 https://ia601601.us.archive.org/33/items/media-way2allah-_4783/denk_mt3lk_bmen_d._ahmd_3bd_almn3m_mn_amsea_trbwea_21_-_enh_alkran.mp3 bytes 1000000-1000099/4649615 audio/mpeg
+== 108666 true w2a_play(108666,'khotab') ; w2a_play(161665,'khotab_mirror') ; w2a_play(161666,'khotab_mirror')
+108666,khotab 200 /download/soratfalaq/soratfalaq1.mp4
+161665,khotab_mirror 200 https://archive.org/download/soratfalaq/soratfalaq2.mp3
+    206 https://dn710703.ca.archive.org/0/items/soratfalaq/soratfalaq2.mp3 bytes 1000000-1000099/14204391 audio/mpeg
+161666,khotab_mirror 200 https://www.youtube.com/embed/JZWNMhtoC8c?autoplay=1
+== 8269 true w2a_play(8269,'khotab')
+8269,khotab 200 https://archive.org/download/Taswer-way1/marft-allah-ahmonem.mp4
+    206 https://dn711002.ca.archive.org/0/items/Taswer-way1/marft-allah-ahmonem.mp4 bytes 1000000-1000099/363527812 video/mp4
