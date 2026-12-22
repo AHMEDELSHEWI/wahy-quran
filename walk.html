@@ -4,7 +4,7 @@
 <script>
 /* walks through the whole recitation corrector at a phone's size and lists what looks broken on each screen:
    script errors, lists that scroll, things outside the screen, cut text, buttons under something else, empty sheets.
-   ?w=360&h=780&page=236&view=imgriw&riw=duri&steps=bars,more,word&show=1  (nothing is sent or deleted; the settings it changes are put back) */
+   ?w=360&h=780&page=236&view=imgriw&riw=duri&steps=bars,more,word&hold=regex (stays on that screen)  (nothing is sent or deleted; the settings it changes are put back) */
 const Q=new URLSearchParams(location.search), W=+(Q.get('w')||384), H=+(Q.get('h')||785), f=document.getElementById('f'), o=document.getElementById('o');
 f.width=W; f.height=H; /* the frame stays on the screen: a hidden one gets no animation frames and the program never starts */
 const log=t=>{ o.textContent+=t+'\n'; }, wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -28,7 +28,7 @@ async function check(name,ms){ await wait(ms||700); const R=topD(), out=[], seen
     if(own&&/undefined|NaN|\[object|\bnull\b/.test([...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' '))) add('BADTEXT '+nm(e));
     if(e.tagName==='BUTTON'&&r.top>=0&&r.bottom<=H&&r.left>=0&&r.right<=W){ const h=d.elementFromPoint(r.left+r.width/2,r.top+r.height/2); if(h&&!e.contains(h)&&!h.contains(e)) add('COVERED '+nm(e)+' by '+nm(h)); if(!nm(e).replace(/[#.]\S+ /g,'').trim()&&!e.title) add('NONAME '+e.outerHTML.slice(0,80)); if(r.height<26||r.width<24) add('SMALL '+nm(e)+' '+Math.round(r.width)+'x'+Math.round(r.height)); }
     if(e.tagName==='IMG'&&e.complete&&!e.naturalWidth&&e.getAttribute('src')) add('BADIMG '+(e.src||'').slice(0,90)); }
-  log((out.length?'✗ ':'✓ ')+name+(R!==d.body?' ['+(R.id||'dialog')+' '+R.scrollHeight+'/'+R.clientHeight+']':'')); out.forEach(t=>log('    '+t)); return R; }
+  log((out.length?'✗ ':'✓ ')+name+(R!==d.body?' ['+(R.id||'dialog')+' '+R.scrollHeight+'/'+R.clientHeight+']':'')); out.forEach(t=>log('    '+t)); if(Q.get('hold')&&new RegExp(Q.get('hold')).test(name)){ document.title='walk HOLD'; o.textContent+='HELD\n'; await new Promise(()=>{}); } return R; }
 const closeAll=()=>{ { const e=[...d.querySelectorAll('button')].find(b=>b.textContent.trim()==='إنهاء'&&vis(b)&&!b.closest('dialog')); if(e) e.click(); } d.querySelectorAll('dialog[open]').forEach(x=>{ try{ x.close(); }catch(e){} }); d.querySelectorAll('.gbub').forEach(x=>x.hidden=true); };
 // a real touch comes first, so a sheet opens from where its button is
 const tap=e=>{ e.dispatchEvent(new w.PointerEvent('pointerdown',{bubbles:true,clientX:5,clientY:5})); e.dispatchEvent(new w.PointerEvent('pointerup',{bubbles:true})); e.click(); };
