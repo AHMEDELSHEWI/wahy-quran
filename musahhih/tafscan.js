@@ -266,7 +266,7 @@
     if(!ok()) return null;
     if(r&&r.none){ el.innerHTML='<div class="tsn">'+esc(r.none)+'</div>'; return null; }
     if(!r){ el.innerHTML='<div class="tsn">'+(S.gh?'لم نجد موضع هذه الآية في صفحات الكتاب.':S.pick?'لم نجد لهذه الآية موضعًا مستقلًا في هذا الكتاب، فهو يجمع ما تكلم عليه من الآيات. اختر تفسيرًا آخر.':'لا يوجد في هذا الكتاب كلام عن هذه الآية. اختر تفسيرًا آخر.')+'</div>'; return null; }
-    if(opt&&opt.first&&r.pieces){ const T=r.pieces.filter(p=>!p[5]&&p[0]===r.pieces[0][0]), few=T.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.35; r=Object.assign({},r,{first:opt.first+(few?1:0)}); }   // (a place that opens on a page's last lines brings the next page with it)
+    if(opt&&opt.first&&r.pieces){ const T=r.pieces.filter(p=>!p[5]&&p[0]===r.pieces[0][0]), few=T.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.6; r=Object.assign({},r,{first:opt.first+(few?1:0)}); }   // (a place that opens on a page's last lines brings the next page with it)
     el.innerHTML=html(r.slug,r); const box=el.querySelector('.tsbox'); box._re=()=>fill(el,slug,s,a,ok,opt); watch(el); if(window.Ihalat) Ihalat.dress(el,slug,s,a,r,opt); return r; }
 
   // the name of a book of meanings: a tap on it opens the book's own page at the ayah, under the meaning
