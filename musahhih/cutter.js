@@ -318,6 +318,12 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     { const q=P[P.length-1], e=L[incl?end+1:end]; if(e&&e.leaf===q.leaf&&e.c===q.c&&e.y0>q.y1) q.y1=Math.max(q.y1,e.y0-20); }
     const out=[]; P.forEach((p,k)=>{ out.push([p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]);
       if(S.notes&&(!P[k+1]||P[k+1].leaf!==p.leaf)) for(const n of notesOf(PG[p.leaf],L.slice(a.i,incl?end+1:end).filter(l=>l.leaf===p.leaf))) out.push(n); });
+    // (inside a passage of several pages no line is lost: a page after the first is shown from the height at which this book's pages begin, whatever its first
+    // line read, and a page between the first and the last of which nothing was read as text is shown whole)
+    if(o.y!=null&&!S.gh&&S.onecol){ const med=A=>{ const B=A.slice().sort((x,y)=>x-y); return B[B.length>>1]; }, A=[]; for(const lf of leaves) if(lf!==P[0].leaf&&PG[lf]&&PG[lf].length>3) A.push(PG[lf]); const z=P[P.length-1].leaf;
+      if(A.length>2){ const T=med(A.map(l=>l[0].y0))-14, seen=new Set([P[0].leaf]); for(const p of out) if(!seen.has(p[0])){ seen.add(p[0]); if(!p[5]&&p[2]>T) p[2]=Math.max(0,T); }
+        for(let lf=P[0].leaf+1;lf<z;lf++){ if(seen.has(lf)) continue; const r=R[leaves.indexOf(lf)], n=r&&r.status==='fulfilled'?(r.value||[]).map(x=>norm(x[0]||'')).join(' ').split(' ').filter(w=>w.length>1).length:99; if(n<5) continue;
+          let k=out.findIndex(p=>p[0]>lf); if(k<0) k=out.length; out.splice(k,0,[lf,Math.max(0,med(A.map(l=>Math.min(...l.map(x=>x.x0))))-14),Math.max(0,T),med(A.map(l=>Math.max(...l.map(x=>x.x1))))+14,med(A.map(l=>Math.max(...l.map(x=>x.y1),...(l.feet||[]).map(x=>x.y1))))+14]); } } }
     // (a table of words and meanings is shown at the page's whole width, so no column of it is cut)
     if(S.gh) for(const p of out){ const PL=(PG[p[0]]||[]).concat((PG[p[0]]||{}).feet||[]).filter(l=>l.w.join('').length>1); if(PL.length<4) continue; const u=PL.map(l=>l.x0).sort((x,y)=>x-y), v=PL.map(l=>l.x1).sort((x,y)=>x-y);
       p[1]=Math.max(0,Math.min(p[1],u[Math.floor(u.length*0.03)]-30)); p[3]=Math.max(p[3],v[Math.ceil(v.length*0.97)-1]+30); }
