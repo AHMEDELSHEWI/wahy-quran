@@ -100,6 +100,10 @@ function home(){ frame(); tidyText(); const out=sortOut(); cur=-1;
   TD0.classList.add('tnew','thome'); TD0.classList.remove('tgv','tgs'); if(SD0){ SD0.open=false; SD0.querySelectorAll(':scope>.panel.sop').forEach(x=>x.classList.remove('sop')); } TD0.scrollTop=0; }
 function show(i){ frame(); const out=sortOut(), mine=new Set(out[i]||[]); cur=i; tHdr.querySelector('b').textContent=GROUPS[i][0];
   for(const e of items()) e.classList.toggle('tout',!mine.has(e));
+  // in the group's own order: most used first
+  const g=document.querySelector('#toolsD .tgrid'), bs=out[i].filter(e=>e.tagName==='BUTTON'), ps=out[i].filter(e=>e.matches('.panel'));
+  if(g&&bs.length) g.prepend(...bs);
+  if(ps.length){ const a0=ps.slice().sort((x,y)=>x.compareDocumentPosition(y)&4?-1:1)[0], mk=document.createComment(''); a0.parentNode.insertBefore(mk,a0); for(const q of ps) mk.parentNode.insertBefore(q,mk); mk.remove(); }
   const hasP=[...mine].some(e=>e.matches('.panel')); TD0.classList.remove('thome'); TD0.classList.add('tnew','tgv'); TD0.classList.toggle('tgs',hasP);
   if(SD0){ SD0.open=hasP; SD0.querySelectorAll(':scope>.panel.sop').forEach(x=>x.classList.remove('sop')); }
   TD0.scrollTop=0; const f=tHdr.querySelector('.tback'); if(f) f.focus({preventScroll:true}); }
