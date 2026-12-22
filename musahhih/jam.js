@@ -453,8 +453,8 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=(n,a)=>n===1?a[0]:n===2?a[1]:AR(n)+' '+(n%100>=3&&n%100<=10?a[2]:n%100>=11?a[3]:a[4]);
 const BAND=['بند واحد','بندان','بنود','بندًا','بند'], WAJH=['وجه واحد','وجهان','أوجه','وجهًا','وجه'];
-const FILE='data/jam.json?v=8';
-const FILEK='data/jamk.json?v=2', DD={}, LD={}, MT={};
+const FILE='data/jam.json?v=9';
+const FILEK='data/jamk.json?v=3', DD={}, LD={}, MT={};
 const load=f=>DD[f]?Promise.resolve(DD[f]):LD[f]||(LD[f]=fetch(f).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>DD[f]=j).catch(e=>{ LD[f]=null; throw e; }));
 async function matn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=2'); if(!r.ok) throw new Error('http '+r.status); const j=await r.json(), L=[null]; j.chapters.forEach(c=>c.b.forEach(b=>L.push(b))); return MT[k]=L; }
 const S={s:1,a1:1,w1:0,a2:1,w2:null,m:0}; let R=null, pend=false, pick='', grp=-1;
@@ -733,7 +733,7 @@ function css(){ J().css(); if(document.getElementById('jamZC')) return; const e=
 #jamZ .px{font-family:'Amiri Quran Local',serif;font-size:23px;line-height:2.1;text-align:center}
 #jamZ .px mark{background:#fff2c2;color:inherit;border-radius:8px;padding:0 4px}
 #jamZ .sh{text-align:center;font-family:'Amiri Quran Local',serif;font-size:30px;line-height:1.9;color:#b3261e}
-#jamZ .sh small{display:block;font-family:inherit;font-size:15px;color:var(--soft);line-height:1.5}
+#jamZ .sh small{display:block;margin-top:9px;font-family:"Noto Naskh Arabic",serif;font-size:15px;color:var(--soft);line-height:1.5}
 #jamZ .qq{font-size:18px;font-weight:700;text-align:center;margin:6px 0 10px;line-height:1.6}
 #jamZ .op{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #jamZ .op.w{grid-template-columns:1fr}
