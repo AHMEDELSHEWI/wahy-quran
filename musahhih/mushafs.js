@@ -32,7 +32,7 @@
 #mrD .mb .pn{flex:1;text-align:center;font-size:16px;font-weight:600}
 #mrD .mh,#mrD .mi,#mrD .mb{position:absolute;left:0;right:0;z-index:3}#mrD .mh{top:0}#mrD .mi{top:53px;background:#fbfaf6}#mrD .mi:empty{display:none}#mrD .mb{bottom:0}
 #mrD:not(.bars) .mh,#mrD:not(.bars) .mi,#mrD:not(.bars) .mb{visibility:hidden}
-#mrD .mv{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 44px)}#mrD.bars .pslide.pext{bottom:calc(env(safe-area-inset-bottom,0px) + 60px)}
+#mrD .mv{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 44px)}
 #mrJ{border:1px solid #cfd8d2;border-radius:14px;padding:14px;max-width:420px;width:92vw;background:#fff;color:#1d2b24}#mrJ::backdrop{background:rgba(0,0,0,.25)}
 #mrJ label{display:block;margin:10px 0 4px;font-size:14px;color:#0F6B4A}#mrJ select,#mrJ input{font:inherit;font-size:16px;width:100%;padding:8px;border:1px solid #cfd8d2;border-radius:10px;background:#fff}
 #mrJ .r{display:flex;gap:8px;margin-top:12px}#mrJ .r button{flex:1}`;
@@ -69,7 +69,9 @@
     return 'https://archive.org/download/'+item+(cur.doc?'/'+encodeURIComponent(cur.doc):'')+'/page/n'+n+'_w'+(w||width())+'.jpg'; }
 
   // where the page is: the same line as the main mushaf
-  let SL=null; const slab=n=>{ let s=''; try{ const d=gD(), a=d&&X().ayahsOfPage(n)[0]; if(a) s='سورة '+d.names[a.s-1]+'، '; }catch(e){} return s+'صفحة '+ARN(n); };   /* the surah only where this book's page map is known (every book here is mapped to the Madinah pages) */
+  let SL=null; const slpos=()=>{ if(!SL) return; const mb=W.querySelector('.mb'); SL.el.style.bottom=W.classList.contains('bars')&&mb?(mb.offsetHeight+4)+'px':''; };   /* over the bottom bar when it shows */
+  new MutationObserver(slpos).observe(W,{attributes:true,attributeFilter:['class']}); window.addEventListener('resize',slpos);
+  const slab=n=>{ let s=''; try{ const d=gD(), a=d&&X().ayahsOfPage(n)[0]; if(a) s='سورة '+d.names[a.s-1]+'، '; }catch(e){} return s+'صفحة '+ARN(n); };   /* the surah only where this book's page map is known (every book here is mapped to the Madinah pages) */
   function where(p){ let s='', j=1; while(j<30&&JUZ[j]<=p) j++;
     try{ const d=gD(); const a=d&&X().ayahsOfPage(p)[0]; if(a) s='سورة '+d.names[a.s-1]; }catch(e){}
     let hz=0; try{ hz=X().hizbOf(p); }catch(e){}
@@ -194,7 +196,7 @@
 
   // id: "archive item" or "item/book"; t: title; fb: how to open the whole file (the old viewer); start: page to open at
   async function open(id,t,fb,start){ await data(); await lib(); cur=M[id]; if(!cur) return false; [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
-    $('mrT').textContent=t; W.classList.add('on','bars'); if(SL) SL.remove(); SL=window.UI2&&UI2.slider?UI2.slider({max:604,value:Math.max(1,start|0||1),parent:W,label:slab,go:n=>show(n)}):null;   /* his ask (Dec 22): the green page line fixed at the bottom, in every mushaf */ try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){} hbtn(); $('mrV').classList.remove('zoom'); zload(); $('mrZ').textContent=Z>1?'↺':'🔍';
+    $('mrT').textContent=t; W.classList.add('on','bars'); if(SL) SL.remove(); SL=window.UI2&&UI2.slider?UI2.slider({max:604,value:Math.max(1,start|0||1),parent:W,label:slab,go:n=>show(n)}):null; slpos();   /* his ask (Dec 22): the green page line fixed at the bottom, in every mushaf */ try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){} hbtn(); $('mrV').classList.remove('zoom'); zload(); $('mrZ').textContent=Z>1?'↺':'🔍';
     if(pdf){ try{ pdf.destroy(); }catch(e){} pdf=null; } ownB=window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey(); // his own copy (picked once in the book window) is drawn at the file's own resolution
     let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once
     if(!p){ try{ p=+X().page()||+localStorage.getItem('mus.page')||0; }catch(e){ try{ p=+localStorage.getItem('mus.page')||0; }catch(e2){} } }   // the page on the screen now, then the saved one if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||1; }catch(e){ p=1; } }
