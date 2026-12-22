@@ -1104,6 +1104,7 @@ const RSRC=()=>{ try{ return localStorage.getItem('mus.riwSrc')==='taysir'?'tays
 // a Taysir file not on this device yet: the page shows Sheikh Damra's mushaf meanwhile, with one line above it (his screenshot Dec 21: never a half-empty page)
 const TAYNO={};
 const TAYM=()=>view==='imgriw'&&RSRC()==='taysir'&&!(RIWF&&page===1)&&window.RiwPage&&!!RiwPage.tay()&&!TAYNO[RiwPage.tay().key];
+window.TayShown=()=>{ try{ return !!TAYM(); }catch(e){ return false; } };   // what the page shows now (Taysir chosen but not on this device: Damra)
 // the scans' own front leaves (looked at Dec 21): 1405 print = binding cover, title page; green print = opening ornament page, title page (no binding photo in that upload)
 const SCANFRONT={img1405:['غلاف المجلد','صفحة العنوان'],imggreen:['صفحة الافتتاح','صفحة العنوان']};
 const SFRONT=()=>{ const c=IMGSET[view]; if(!c||!c.scan||!SCANFRONT[view]) return 0; try{ return (c.an().OFF|0)+1; }catch(e){ return 0; } };   // leaves 0..OFF come before page 1 (leaf OFF+1)
@@ -1410,9 +1411,10 @@ let LASTTOUCH=0; addEventListener('pointerdown',()=>{ LASTTOUCH=Date.now(); },tr
 // a page not on the phone yet: its half-size picture (back in a second or two) holds the page's place until the full one comes,
 // so the page box never stands empty or changes its size
 function halfFirst(pv,pp,src){ const PS=IMGSET[pv]; if(!PS||!PS.half||ASRUN()||Own.isOwn(src)) return; const ni=$('pimg'); if(!ni||(ni.complete&&ni.naturalWidth)) return;
-  const put=()=>{ const n2=$('pimg'); if(n2!==ni||(ni.complete&&ni.naturalWidth)) return; const cr=ni.parentNode; if(!cr||cr.querySelector('.plo')) return;
-    const h=new Image(); h.className='plo'; h.alt=''; h.decoding='async'; h.onload=()=>{ if(!h.isConnected) return; const pl=cr.closest('.pic')&&cr.closest('.pic').querySelector('.pload'); if(pl) pl.remove(); };
-    h.onerror=()=>h.remove(); const hs=PS.half(pp); if(!hs) return; h.src=hs; cr.classList.add('ld'); cr.insertBefore(h,ni); };
+  const put=()=>{ const n2=$('pimg'); if(n2!==ni||(ni.complete&&ni.naturalWidth)) return; const cr=ni.parentNode; if(!cr||cr.querySelector('.plo:not([data-old])')) return;
+    const h=new Image(); h.className='plo'; h.alt=''; h.decoding='async'; const old=cr.querySelector('.plo[data-old]');
+    h.onload=()=>{ if($('pimg')!==ni||(ni.complete&&ni.naturalWidth)) return; const pl=cr.closest('.pic')&&cr.closest('.pic').querySelector('.pload'); if(pl) pl.remove(); const o=cr.querySelector('.plo[data-old]'); if(o) o.remove(); cr.classList.add('ld'); cr.insertBefore(h,ni); };   /* the small copy takes the place of the dimmed old page once it is there */
+    h.onerror=()=>{}; const hs=PS.half(pp); if(!hs) return; h.src=hs; if(!old){ cr.classList.add('ld'); cr.insertBefore(h,ni); } };
   if('caches' in window) caches.match(src).then(r=>{ if(!r) put(); }).catch(put); else put(); }
 // under the riwaya's page: which mushaf it is, and how to have it at the PDF's own sharpness
 function riwNote(){ const c=window.RiwPage&&RiwPage.cur(), box=$('ayabox'); if(!c||!box||view!=='imgriw') return; if(!(window.LIBASK=window.LIBASK||{})[c.id]){ LIBASK[c.id]=1; try{ window.LibSave&&window.LibSave(c.id,'مصحف الرواية'); }catch(e){} } const im=$('pimg'), sharp=im&&im.dataset.pdf;
@@ -1437,12 +1439,15 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   const im=$('pimg'); if(im) im.dataset.src=''; render(); });
 function riwChanged(){ RIWF=0; const rk=Riw.cur(); if(rk!=='hafs'){ try{ localStorage.setItem('mus.riwLast',rk); }catch(e){} if(view!=='imgriw'&&window.RiwPage&&RiwPage.cur()){ setView('imgriw'); return; } } markViews(); if(view==='imgriw'){ if(!(window.RiwPage&&RiwPage.cur())) setView(PRINT); else { const im=$('pimg'); if(im) im.dataset.src=''; render(); } } }
 function renderImage(list){
+  try{ setTimeout(()=>{ window.__lastR={view,page}; },0); }catch(e){}
   if(FRONTNOW()&&IMGSET[view].scan){ const u=IMGSET[view].an().iiif(1-RIWF,'full'); markWhere(); if($('pimg')&&$('pimg').dataset.src===u) return;   // a front leaf: the picture as it is, no page number, no marks
     $('page').className='page pg-img'; $('page').innerHTML='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic front"><img id="pimg" data-src="'+u+'" src="'+u+'" alt="'+esc(FRONTLABEL())+'" style="width:100%;height:auto;display:block"></div></div>'; slide=''; return; }
   const src=IMGSET[view].src(page), im=$('pimg'), PRE=IMGSET[view].scan&&!ASRUN()&&!/[?&]noprep=1/.test(location.search), RDY=PRE?PREP.ready(view,page,src):null;
   if(!im || im.dataset.src!==src){
     let h='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic">'+((IMGSET[view].scan||IMGSET[view].riw)&&!ASRUN()&&!RDY?'<div class="pload"></div>':'')+'<div class="crop"><img id="pimg"'+(IMGSET[view].scan&&!PRE?' crossorigin="anonymous"':'')+(PRE?' data-pre="1" data-sh="1"':'')+((IMGSET[view].scan||IMGSET[view].riw)&&!ASRUN()&&!RDY?' style="opacity:0"':'')+' data-src="'+src+'" alt="'+(view==='imgriw'&&RIWF&&page===1&&window.RiwPage?esc(RiwPage.frontLabel(1-RIWF)):'صفحة '+AR(page)+' من مصحف المدينة')+'"'+(PRE?(RDY?' src="'+RDY.url+'"':''):String(src).startsWith('tay:')?'':' src="'+src+'"')+'><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>';
-    slide=''; $('page').className='page pg-img'; const pv0=ASRUN()&&document.querySelector('#pnext .pic'); $('page').innerHTML=h; applyCrop(view,page); if(view==='imgriw'&&!ASRUN()) riwHead(); if(!ASRUN()){ fitPage(); if($('pimg').closest('.pic').dataset.ratio) alignOnce(); } if(!PRE) halfFirst(view,page,src); if(ASRUN()){ const np=$('pimg').closest('.pic'); if(pv0&&!np.style.aspectRatio&&pv0.style.aspectRatio) np.style.aspectRatio=pv0.style.aspectRatio; fitPage(); }
+    const o0=$('pimg'), keep0=view==='imgriw'&&!TURN.g&&!ASRUN()&&o0&&o0.complete&&o0.naturalWidth&&window.__lastR&&window.__lastR.page===page&&window.__lastR.view===view?(o0.currentSrc||o0.src):'';
+    slide=''; $('page').className='page pg-img'; const pv0=ASRUN()&&document.querySelector('#pnext .pic'); $('page').innerHTML=h;
+    if(keep0&&keep0!==src){ const ni0=$('pimg'), cr0=ni0&&ni0.parentNode; if(cr0&&!(ni0.complete&&ni0.naturalWidth)){ const h0=new Image(); h0.className='plo'; h0.alt=''; h0.style.opacity='.45'; h0.dataset.old='1'; h0.src=keep0; cr0.classList.add('ld'); cr0.insertBefore(h0,ni0); } } applyCrop(view,page); if(view==='imgriw'&&!ASRUN()) riwHead(); if(!ASRUN()){ fitPage(); if($('pimg').closest('.pic').dataset.ratio) alignOnce(); } if(!PRE) halfFirst(view,page,src); if(ASRUN()){ const np=$('pimg').closest('.pic'); if(pv0&&!np.style.aspectRatio&&pv0.style.aspectRatio) np.style.aspectRatio=pv0.style.aspectRatio; fitPage(); }
     const ni=$('pimg'), pv=view, pp=IMGSET[view].riw?EP(page):page;
     if(String(src).startsWith('tay:')) RiwPage.taysirPage(pp).then(u=>{ if($('pimg')!==ni) return; if(u){ ni.dataset.tay='1'; ni.dataset.up='1'; ni.src=u; riwNote(); } else tayHelp(ni); }).catch(()=>{ if($('pimg')===ni) tayHelp(ni); });
     if(PRE&&!RDY&&IMGSET[pv].half) setTimeout(()=>{ if($('pimg')!==ni||ni.getAttribute('src')) return; const cr=ni.parentNode; if(!cr||cr.querySelector('.plo')) return;
@@ -1453,7 +1458,7 @@ function renderImage(list){
     // unless the text is hidden, when the cover must be on the page before the page is seen
     const after=()=>{ const S=SETDATA[pv]; if(ni.dataset.pre) $('pov').style.setProperty('--paper','#fff'); else if(S&&S.paper&&S.paper[pp]) $('pov').style.setProperty('--paper',S.paper[pp]); applyCrop(pv,pp); drawOverlay(); fitPage(); if(pv==='img1405'&&!Own.isOwn(ni.dataset.src)&&!ni.dataset.sh&&S&&S.boxes&&S.boxes[pp]&&!new URLSearchParams(location.search).has('nosharp')) sharpenImg(ni); };
     if(IMGSET[pv].riw){ const pc0=ni.closest('.pic'); if(pc0&&!(ni.complete&&ni.naturalWidth)){ let ar=0.69; try{ ar=+localStorage.getItem('mus.riwar')||ar; }catch(e){} pc0.style.aspectRatio=String(ar); pc0.dataset.ratio=ar; fitPage(); } }
-    if(IMGSET[pv].riw) ni.onload=()=>{ perfMark('white'); ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc){ pc.querySelectorAll('.pload').forEach(e=>e.remove()); pc.style.aspectRatio=''; const r=ni.naturalWidth/ni.naturalHeight; pc.dataset.ratio=r; try{ localStorage.setItem('mus.riwar',r.toFixed(4)); }catch(e){} } fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R();
+    if(IMGSET[pv].riw) ni.onload=()=>{ perfMark('white'); ni.style.opacity=''; const pc=ni.closest('.pic'); if(pc){ pc.querySelectorAll('.pload,.plo').forEach(e=>e.remove()); const c0=ni.parentNode; if(c0) c0.classList.remove('ld'); pc.style.aspectRatio=''; const r=ni.naturalWidth/ni.naturalHeight; pc.dataset.ratio=r; try{ localStorage.setItem('mus.riwar',r.toFixed(4)); }catch(e){} } fitPage(); alignOnce(); turnReady(); FIRSTPAGE_R();
       setTimeout(()=>{ if($('pimg')!==ni) return; const S=SETDATA[pv]; if(S&&LAY) S.boxes[pp]=ni.dataset.tay?null:RiwPage.boxes(ni,pp,LAY.pages[pp-1],idx); drawOverlay(); wmRiw(ni,pv,pp);
         // the same page again from the original PDF on this device, at its own sharpness
         if(!ni.dataset.up){ ni.dataset.up='1'; const fullUp=()=>{ const f=RiwPage.full(pp); if(!f||ni.src===f||$('pimg')!==ni) return; const big=new Image(); big.decoding='async'; big.src=f;
@@ -2612,6 +2617,6 @@ async function autoModel0(){
 }
 }
 </script>
-<script src="ui2.js?v=11"></script>
+<script src="ui2.js?v=12"></script>
 </body>
 </html>
