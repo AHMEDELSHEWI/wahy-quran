@@ -179,7 +179,7 @@ const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const KUFI=/^(201910x|mashaf-khalf|20191016_2019101z|20vvv|20191v)/;
 function draft(cv,o){ const E=edition(o.id)||{}, W=o.w||1200, H=Math.round(W*(o.ar||1.41)); cv.width=W; cv.height=H; const x=cv.getContext('2d'); x.fillStyle=o.paper||'#fff'; x.fillRect(0,0,W,H);
   for(const h of o.holes||[]) x.clearRect(h[0]*W,h[1]*H,(h[2]-h[0])*W,(h[3]-h[1])*H); cv.style.opacity=o.alpha||1; if((o.alpha||1)<1) return;   // the faint text is itself on the page, with its own numbers
-  const op=o.p<3, nf=E.n&&(op&&E.n1?E.n1:E.n)[o.p%2], f=nf?nf.slice():op?(E.sr||[.18,.2,.84,.76]):[.09,.155,.91,.875]; if(op&&nf&&!E.n1){ const w=f[2]-f[0],h=f[3]-f[1]; f[0]+=w*.12; f[2]-=w*.12; f[1]+=h*.14; f[3]-=h*.14; }
+  const op=o.p<3, nf=E.n&&(op&&E.n1?E.n1:E.n)[o.p%2], f=nf?nf.slice():op?(E.sr||[.18,.2,.84,.76]):o.p%2?[.095,.122,.80,.868]:[.20,.122,.905,.875]; if(op&&nf&&!E.n1){ const w=f[2]-f[0],h=f[3]-f[1]; f[0]+=w*.12; f[2]-=w*.12; f[1]+=h*.14; f[3]-=h*.14; }
   const a=f[0]*W,b=f[1]*H,c=f[2]*W,d=f[3]*H, L=o.lines||[], n=op?Math.max(L.length,8):15, lh=(d-b)/n, S=(c-a), ink='#6b5a2e', names=o.names||[];
   x.strokeStyle='#b9a66b'; x.lineWidth=Math.max(1.5,S*.004); const g=S*.022; x.strokeRect(a-g,b-g,S+2*g,d-b+2*g); x.lineWidth=Math.max(1,S*.0016); x.strokeRect(a-g*.55,b-g*.55,S+1.1*g,d-b+1.1*g);
   x.textAlign='center'; x.textBaseline='middle'; try{ x.direction='rtl'; }catch(e){} const FF='"Amiri Quran Local","Amiri Quran",Amiri,"Noto Naskh Arabic",serif';
