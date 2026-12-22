@@ -55,6 +55,7 @@
     // Ibn Uthaymin: each surah printed is an item of its own on the archive (73 items NN.0_20210520…): data/uthaymin-idx.json by ik-builder.html?book=ut
     'tafsir-ibn-uthaymeen':{item:'',br:[],dir:'',vj:'data/uthaymin-vols.json?v=1',vols:[],vstem:()=>'',ik:'data/uthaymin-idx.json?v=5',al:1,nopg:1,cut:1,vocab:'tafsir-ibn-uthaymeen',onecol:1,lead:1,fgap:1,pys:[2,3,4,5,6,18,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43],/* (these surahs' passages were cut beforehand from the pages' own pictures, whole pages with their notes) */ctop:1,notes:1,wnotes:1,span:60,head:235,
       gapT:'لا نجد لتفسير الشيخ ابن عثيمين لهذه السورة جزءًا مطبوعًا مصوَّرًا في الأرشيف العام. اختر تفسيرًا آخر.',
+      ends:{6:53,43:45},endT:n=>'آخر ما فسّره الشيخ ابن عثيمين من هذه السورة في المطبوع هو الآية '+String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'. اختر تفسيرًا آخر.',
       name:'تفسير القرآن الكريم للشيخ ابن عثيمين',ed:'محمد بن صالح العثيمين'},
     // (not shown until its index is made) 
     'tafsir-ibn-al-qayyim':{item:'BEDIUETTEFSR02IbnQajjimElDewzijje',br:['ia803209','ia903209'],dir:'/27/items/BEDIUETTEFSR02IbnQajjimElDewzijje',
@@ -74,7 +75,7 @@
   };
   // the books of the words' meanings (gharib.js gives their words; b = the book's number there): data/gharib-<b>.json, made by ik-builder.html?book=gh&gh=<b>&id=<item>&al=1, holds the
   // line where the ayah's words begin
-  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=15',al:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
+  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=16',al:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
   // al-Siraj by al-Khudayri (King Saud University, 2nd ed. 1435): a table of ayah, word and meaning; Kalimat al-Quran by Makhluf (Dar Ibn Hazm, 1418), in colour
   GH(491,{item:'20210319_20210319_1458',br:['ia601805','ia801805'],dir:'/26/items/20210319_20210319_1458',st:'السراج في بيان غريب القرآن',n:350,o:-1,last:351,tab:[110,2770,630,4560,0,0,100,1],name:'السراج في بيان غريب القرآن',ed:'محمد بن عبد العزيز الخضيري، كرسي القرآن الكريم وعلومه بجامعة الملك سعود، الطبعة الثانية ١٤٣٥هـ'});
   GH(1424,{item:'bensaoud_gmail_1418',br:['ia801805','ia601805'],dir:'/9/items/bensaoud_gmail_1418',st:'كلمات القرآن.. تفسير وبيان - حسنين محمد مخلوف (1418) دار ابن حزم ، بالألوان',n:417,o:0,last:416,tab:[100,1850,505,2520,0,0,60,1],name:'كلمات القرآن تفسير وبيان',ed:'حسنين محمد مخلوف، دار ابن حزم، ١٤١٨هـ'});
@@ -115,7 +116,7 @@
   function vol(slug,v){ const B=SCANS[slug], k=slug+'#'+v; if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,v,stem:B.vstem(v),off:B.vols[v-1][1],last:B.vols[v-1][0]-1-B.vols[v-1][1],pn:B.pns&&B.pns[v]},B.vat?B.vat[v]:{}); return k; }
   // (a book whose every volume is an item of its own on the archive: [volume, item, servers, folder, file name, leaves, first page's shift])
   async function vats(B){ if(!B.vj||B.vat) return; const J=await index(B.vj), at={}, vs=[]; for(const x of J){ at[x[0]]={item:x[1],br:x[2].split('+'),dir:x[3],stem:x[4],s:x[7]}; vs[x[0]-1]=[x[5],x[6]]; } B.vols=vs; B.vat=at; }
-  async function many(book,s,a,at){ const B=SCANS[book]; if(B.lastS&&s>B.lastS) return {none:B.lastT}; await vats(B); const I=await index(B.ik), L=I[s-1]||[]; if(!L.length&&B.gapT){ const w=B.vat&&Object.keys(B.vat).find(v=>B.vat[v].s===s); return w?{slug:vol(book,+w),leaf:1,near:1}:{none:B.gapT}; } let k=-1; if(B.pick){ for(let i=0;i<L.length;i++) if(L[i][0]<=a&&a<=(L[i][4]||L[i][0])&&(k<0||L[i][0]>=L[k][0])) k=i; } else for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
+  async function many(book,s,a,at){ const B=SCANS[book]; if(B.lastS&&s>B.lastS) return {none:B.lastT}; if(B.ends&&B.ends[s]&&a>B.ends[s]) return {none:B.endT(B.ends[s])}; await vats(B); const I=await index(B.ik), L=I[s-1]||[]; if(!L.length&&B.gapT){ const w=B.vat&&Object.keys(B.vat).find(v=>B.vat[v].s===s); return w?{slug:vol(book,+w),leaf:1,near:1}:{none:B.gapT}; } let k=-1; if(B.pick){ for(let i=0;i<L.length;i++) if(L[i][0]<=a&&a<=(L[i][4]||L[i][0])&&(k<0||L[i][0]>=L[k][0])) k=i; } else for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
     // (a book that does not speak of every ayah: its own text tells whether it has words on this one, and which ayat share them)
     let ge=0;
     // (an index laid word by word along the book: each entry holds the passage's first line and its last ayah; an ayah in none of
@@ -126,7 +127,7 @@
         if(k<0||L[k][0]!==gs){ const E=L[k]||L[0]; return E?{slug:vol(book,E[1]),leaf:E[2],near:1}:null; } } }
     // (an ayah before the first one the index holds: the first page of the surah's own volume)
     if(k<0) return B.vj&&L.length?{slug:vol(book,L[0][1]),leaf:Math.min(L[0][2],2),near:1}:null;
-    let [f,v,leaf]=L[k]; if(at) leaf=at[0]; const slug=vol(book,v), S=SCANS[slug]; let t=ge||(k+1<L.length?L[k+1][0]-1:suraLen(s));
+    let [f,v,leaf]=L[k]; if(at) leaf=at[0]; const slug=vol(book,v), S=SCANS[slug]; let t=ge||(k+1<L.length?L[k+1][0]-1:(B.ends&&B.ends[s])||suraLen(s));
     let nx=null; const nn=k+1<L.length?[s,L[k+1]]:(I[s]&&I[s][0]?[s+1,I[s][0]]:null);
     if(nn&&nn[1][1]===v){ const M=I[nn[0]-1], j=M.indexOf(nn[1]); nx={s:nn[0],f:nn[1][0],t:j+1<M.length?M[j+1][0]-1:suraLen(nn[0]),pg:nn[1][2],y:nn[1][3]}; }
     // (a book whose passages were cut beforehand from its pages' pictures, line by line, each with the notes its own numbers call)
