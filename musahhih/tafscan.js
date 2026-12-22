@@ -40,7 +40,7 @@
       name:'تفسير الجلالين',ed:'تحقيق فخر الدين قباوة، بعناية ماهر أديب حبوش، دار اللباب، بهامش المصحف'},
     // al-Wasit by Tantawi, Dar al-Ma'arif (archive.org item 01-34867): data/wasit-idx.json by ik-builder.html?book=ws (95% of passages found)
     'ar-tafsir-al-wasit':{item:'01-34867',br:['ia802809','ia902809'],dir:'/31/items/01-34867',
-      vols:VOLS_WS,vstem:v=>String(v).padStart(2,'0')+'_'+(34866+v),ik:'data/wasit-idx.json?v=1',cut:1,vocab:'ar-tafsir-al-wasit',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:235,
+      vols:VOLS_WS,vstem:v=>String(v).padStart(2,'0')+'_'+(34866+v),ik:'data/wasit-idx.json?v=2',al:1,cut:1,vocab:'ar-tafsir-al-wasit',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:235,
       name:'التفسير الوسيط للقرآن الكريم',ed:'محمد سيد طنطاوي، دار المعارف'},
     // Adwa' al-Bayan, Dar Ata'at al-Ilm / Ibn Hazm (archive.org item adwaa_bayan): the author's own seven volumes, to the end of al-Mujadala; data/adwa-idx.json by ik-builder.html?book=ad
     'adwa-al-bayan':{item:'adwaa_bayan',br:['ia801404','ia601404'],dir:'/29/items/adwaa_bayan',
@@ -107,8 +107,8 @@
     if(nn&&nn[1][1]===v){ const M=I[nn[0]-1], j=M.indexOf(nn[1]); nx={s:nn[0],f:nn[1][0],t:j+1<M.length?M[j+1][0]-1:suraLen(nn[0]),pg:nn[1][2],y:nn[1][3]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
     // the index does not hold, the next passage is cut from where this one ends, a few times at most)
-    for(let hop=0;hop<6;hop++){ const y=hop===0?L[k][3]:null, key='mus.cut51.'+slug+(y!=null?'y':'')+'.'+s+':'+f; let c=kept(key);
-      if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,nx,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
+    for(let hop=0;hop<6;hop++){ const y=hop===0?L[k][3]:null, top=y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut51.'+slug+(y!=null?'y':'')+(top?'t':'')+'.'+s+':'+f; let c=kept(key);
+      if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
         if(!r||r.miss||!r.pieces) return {slug,leaf};
         c={p:r.pieces,t:r.t||t,n:r.next||0}; keep(key,c); }
       if(c.t>=a||!c.n||c.t>=suraLen(s)) return {slug,from:f,to:Math.min(c.t,suraLen(s)),pieces:c.p};
