@@ -114,10 +114,10 @@ function core(D,spec){
       const pk=[]; for(let k=0;k<vs.length;k++){ if(vs[k]<0.5) continue; let mx=true; for(let q=Math.max(0,k-Math.round(S*0.6/d));q<=Math.min(vs.length-1,k+Math.round(S*0.6/d));q++) if(vs[q]>vs[k]||(vs[q]===vs[k]&&q<k)){ mx=false; break; } if(mx) pk.push([xs[k],vs[k]]); }
       const r=pk.map(([cx,v])=>[Math.round(cx-S/2),Math.round(cx+S/2),0,0,0,v]).sort((p,q)=>q[0]-p[0]); rg.push(r); best.push(Math.max(-1,...vs).toFixed(2));
       if(WANT[i]||r.length){ lw++; if(r.length===WANT[i]) agree++; } }
-    return {rg,agree,lw,S,best}; }
+    return {rg,agree,lw,S,best,per:rg.map((r,i)=>r.length+'/'+WANT[i]).join(' ')}; }
   { const all=[]; RG.forEach((g,i)=>g.forEach(r=>all.push({i,r,w:r[1]-r[0]})));
     const cl=[], seen=new Set(); for(const c of all){ const m=all.filter(o=>Math.abs(o.w-c.w)<=c.w*0.15); if(m.length<2) continue; const key=m.map(o=>o.i+':'+o.r[0]).sort().join(); if(seen.has(key)) continue; seen.add(key); cl.push(m); }
-    cl.sort((a,b)=>b.length-a.length); let tb=null; for(const m of cl.slice(0,4)){ const t=tmatch(m); if(!tb||t.agree>tb.agree) tb=t; }
+    cl.sort((a,b)=>b.length-a.length); let tb=null; const dbg=[]; for(const m of cl.slice(0,4)){ const t=tmatch(m); dbg.push('S'+t.S+' n'+m.length+' '+t.agree+'/'+t.lw+' ('+t.per+') ['+t.best.join(' ')+']'); if(!tb||t.agree>tb.agree) tb=t; } stat.tmd=dbg.join(' ;; ');
     if(tb&&tb.agree>=Math.max(2,tb.lw*0.5)){ for(let i=0;i<RG.length;i++) RG[i]=tb.rg[i]; rmed=tb.S; stat.tm='T'+tb.S+' '+tb.agree+'/'+tb.lw+' ['+tb.best.join(' ')+']'; } else stat.tm=tb?'no '+tb.agree+'/'+tb.lw:'none'; }
   stat.rc0=RG.map((g,i)=>g.length?(i+1)+':'+g.map(r=>r[2].toFixed(2)+'/'+(r[1]-r[0])).join(' '):'').filter(Boolean).join(' | ')+' med'+rmed;
   if(rmed&&!/^T/.test(stat.tm)) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>Math.abs((r[1]-r[0])-rmed)<=rmed*0.18+1);
