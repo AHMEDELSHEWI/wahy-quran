@@ -279,6 +279,9 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 #jamD .jr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #jamD .jr button,#jamD .jp button{font:inherit;font-size:15px;padding:6px 12px;border-radius:18px;border:1px solid #cfe3d6;background:#fff;color:#1f5f35}
 #jamD .jr button[aria-pressed=true],#jamD .jr button[aria-expanded=true],#jamD .jp button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+#jamD .jr button{flex:1 1 auto}
+#jamD .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #cfe3d6;border-radius:18px;overflow:hidden}
+#jamD .sg button{border:0;border-radius:0;padding:8px 2px}
 #jamD .jp{border:1px solid var(--line);border-radius:14px;padding:8px;margin-top:8px}
 #jamD .jp .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:5px}
 #jamD .jp .g+.g{border-top:1px solid var(--line);margin-top:7px;padding-top:7px}
@@ -312,7 +315,7 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 
 function dlg(){ let d=document.getElementById('jamD'); if(d) return d; try{ window.Adawat&&Adawat.style(); }catch(e){} css();
   d=document.createElement('dialog'); d.id='jamD'; d.className='idx wd adw'; d.setAttribute('aria-label','جمع القراءات');
-  d.innerHTML='<div class="top"><b>جمع القراءات</b><button class="x">إغلاق</button></div><div class="bd"><input type="search" id="jamQ" placeholder="اكتب آية أو جزءًا منها" aria-label="اكتب آية أو جزءًا منها" autocomplete="off"><div id="jamH"></div><div class="jr" id="jamR"></div><div id="jamP"></div><div class="ps q" id="jamT"></div><div id="jamO"></div></div>';
+  d.innerHTML='<div class="top"><b>جمع القراءات</b><button class="x">إغلاق</button></div><div class="bd"><input type="search" id="jamQ" placeholder="اكتب آية أو جزءًا منها" aria-label="اكتب آية أو جزءًا منها" autocomplete="off"><div id="jamH"></div><div class="jr sg" id="jamM"></div><div class="jr" id="jamR"></div><div id="jamP"></div><div class="ps q" id="jamT"></div><div id="jamO"></div></div>';
   d.querySelector('.x').onclick=()=>d.close(); document.body.appendChild(d);
   let tm=0; const Q=d.querySelector('#jamQ'); Q.oninput=()=>{ clearTimeout(tm); tm=setTimeout(hits,220); };
   Q.onkeydown=e=>{ if(e.key==='Enter'){ clearTimeout(tm); hits(); const b=d.querySelector('#jamH .hit'); if(b) b.click(); Q.blur(); } };
@@ -334,7 +337,8 @@ function set(o){ Object.assign(S,o); pend=false; pick=''; draw(); try{ localStor
 
 function head(){ const d=dlg(), whole=S.w1===0&&S.w2==null;
   d.querySelector('#jamR').innerHTML=[['s','سورة '+sura(S.s)],['a1',(S.a1===S.a2?'الآية ':'من الآية ')+AR(S.a1)],['a2','إلى '+AR(S.a2)]].map(([k,t])=>'<button data-pk="'+k+'" aria-expanded="'+(pick===k)+'">'+esc(t)+'</button>').join('')
-    +(whole?'':'<button data-all="1">الآية كاملة</button>')+'<button data-m="0" aria-pressed="'+(S.m===0)+'">العشر الصغرى</button><button data-m="'+KUB+'" aria-pressed="'+kub()+'">العشر الكبرى</button><button data-m="'+SEVEN+'" aria-pressed="'+(S.m===SEVEN)+'">السبع</button>';
+    +(whole?'':'<button data-all="1">الآية كاملة</button>')+'';
+  d.querySelector('#jamM').innerHTML='<button data-m="0" aria-pressed="'+(S.m===0)+'">العشر الصغرى</button><button data-m="'+KUB+'" aria-pressed="'+kub()+'">العشر الكبرى</button><button data-m="'+SEVEN+'" aria-pressed="'+(S.m===SEVEN)+'">السبع</button>';
   const P=d.querySelector('#jamP'); if(!pick){ P.innerHTML=''; } else {
     const isS=pick==='s', N=isS?114:nAy(S.s), st=isS?10:20, cur=S[pick], g=grp<0?Math.floor((cur-1)/st):grp; let h='<div class="jp">';
     if(N>st){ h+='<div class="g">'; for(let i=0;i*st<N;i++) h+='<button data-g="'+i+'" aria-pressed="'+(i===g)+'">'+AR(i*st+1)+'–'+AR(Math.min(N,(i+1)*st))+'</button>'; h+='</div>'; }
