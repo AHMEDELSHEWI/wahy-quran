@@ -31,6 +31,8 @@ async function lines(v,leaf){ const key='https://tb.local/fr3/'+v+'/'+leaf, C=aw
   if(C) await C.put(key,new Response(JSON.stringify(o))).catch(e=>{ ERR['put '+e]=1; }); return o; }
 // frames = two long lines with the frame's two upright sides between them
 const frames=o=>{ const R=[]; const L=o.L.filter(l=>l[0]>o.H*0.075); for(let i=0;i<L.length;i++){ const a=L[i], b=L[i+1]; if(b&&b[0]-a[1]>o.H*0.02&&Math.abs(a[2]-b[2])<o.W*0.06&&Math.abs(a[3]-b[3])<o.W*0.04){ R.push([a[0],b[1],Math.min(a[3],b[3]),a[2]]); i++; } else R.push([a[0],-1,a[3],a[2]]); } return R; };
+// the short rule above the footnotes, on the right of the page
+const foot=o=>{ const f=o.S.filter(r=>r[2]>235&&r[2]<295&&r[3]>570&&r[3]<640&&r[0]>o.H*0.25); return f.length?f[f.length-1][0]:0; };
 async function pool(A,n,f){ let i=0; await Promise.all(Array.from({length:n},async()=>{ while(i<A.length){ const a=A[i++]; await f(a); } })); }
 (async()=>{ try{ M=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json());
   const m=q.get('m')||'raw';
@@ -38,7 +40,7 @@ async function pool(A,n,f){ let i=0; await Promise.all(Array.from({length:n},asy
   if(m==='raw'){ const id=q.get('id')||ITEM, st=q.get('st')||STEM(+q.get('v')||1); for(const l of q.get('l').split(',')){ const d=await ocr(id,st,+l,1); log('== leaf '+l); for(const p of d||[]) log(p.slice(1).map(b=>b.join(',')).join(' ; ')+' :: '+p[0]); } log('DONE'); return; }
   if(m==='frames'){ const v=+q.get('v'), a=+(q.get('a')||0), b=+q.get('b'), A=[]; for(let l=a;l<b;l++) A.push(l); const R={}; let n=0,bad=[]; const t0=Date.now();
     await pool(A,+(q.get('n')||10),async l=>{ try{ R[l]=await lines(v,l); }catch(e){ bad.push(l); ERR['lines '+String(e.stack).slice(0,160)]=1; } n++; if(n%10===0) document.title=n+'/'+A.length; J.textContent=n+'/'+A.length+' '+Math.round((Date.now()-t0)/1000)+'s '+JSON.stringify(ERR); });
-    let nf=0; const out=[]; for(const l of A){ if(!R[l]) continue; const f=frames(R[l]); if(f.length){ nf+=f.length; out.push(l+':'+f.map(r=>r[1]<0?r[0]+'!'+r[3]:r[0]+'-'+r[1]).join(',')); } }
+    let nf=0; const out=[]; for(const l of A){ if(!R[l]) continue; const f=frames(R[l]); if(f.length){ nf+=f.length; out.push(l+':'+f.map(r=>r[1]<0?r[0]+'!'+r[3]:r[0]+'-'+r[1]).join(',')+'/'+foot(R[l])); } }
     log(out.join(' ')); log('N '+nf+' bad '+bad.join(',')+' errors '+JSON.stringify(ERR)); const md=k=>{ const x=A.map(l=>R[l]&&R[l].b[k]).filter(x=>x!=null).sort((p,q)=>p-q); return [x[Math.floor(x.length*.02)],x[x.length>>1],x[Math.floor(x.length*.98)]]; }; log('box '+[0,1,2,3].map(k=>md(k).join('/')).join(' ')+' '+(R[A[5]]||{}).W+'x'+(R[A[5]]||{}).H);
     if(q.get('s')) log(A.map(l=>R[l]?l+':'+R[l].S.map(r=>r[0]+'.'+r[2]+'@'+r[3]).join(','):'').join(' ')); log('DONE'); return; }
   // the frames' last lines side by side, to read each heading's [surah: ayah] by eye
