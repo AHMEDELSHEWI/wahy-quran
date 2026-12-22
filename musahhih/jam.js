@@ -505,6 +505,8 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 :is(#jamD,#jamB) .ev{border-inline-start:3px solid var(--green);padding:4px 10px;font-size:15px;line-height:1.8}
 :is(#jamD,#jamB) .ev .bt{margin-top:6px;font-size:17px;line-height:2;text-align:center}
 :is(#jamD,#jamB) .ev .bt small{display:block;color:var(--soft);font-size:13px;line-height:1.5}
+:is(#jamD,#jamB) .ev .shb{font:inherit;font-size:14px;line-height:1.5;padding:4px 16px;margin:4px 0 2px;border:1px solid #cfe3d6;border-radius:16px;background:#fff;color:#1f5f35}
+:is(#jamD,#jamB) .ev bayt-sharh{text-align:start;font-size:15px}
 :is(#jamD,#jamB) .ev .lo+.lo,:is(#jamD,#jamB) .ev .bt+.lo{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
 :is(#jamD,#jamB) .nt{font-size:14px;color:var(--soft);line-height:1.8;margin-top:14px}
 #jamD .top .tk{display:flex;gap:6px}
@@ -529,8 +531,8 @@ body.jamon #page{transition:transform .18s ease-out!important}
 
 function dlg(){ let d=document.getElementById('jamD'); if(d) return d; try{ window.Adawat&&Adawat.style(); }catch(e){} css();
   d=document.createElement('dialog'); d.id='jamD'; d.className='idx wd adw'; d.setAttribute('aria-label','جمع القراءات');
-  d.innerHTML='<div class="top"><b>جمع القراءات</b><span class="tk"><button class="mv">المصحف</button><button class="x">إغلاق</button></span></div><div class="bd"><input type="search" id="jamQ" placeholder="اكتب آية أو جزءًا منها" aria-label="اكتب آية أو جزءًا منها" autocomplete="off"><div id="jamH"></div><div class="jr sg" id="jamM"></div><div class="jr" id="jamR"></div><div id="jamP"></div><div class="ps q" id="jamT"></div><div id="jamO"></div></div>';
-  d.querySelector('.x').onclick=()=>d.close(); d.querySelector('.mv').onclick=()=>{ d.close(); MJ.on({s:S.s,a:S.a1}); }; document.body.appendChild(d);
+  d.innerHTML='<div class="top"><b>جمع القراءات</b><span class="tk"><button class="bk">الكتب</button><button class="mv">المصحف</button><button class="x">إغلاق</button></span></div><div class="bd"><input type="search" id="jamQ" placeholder="اكتب آية أو جزءًا منها" aria-label="اكتب آية أو جزءًا منها" autocomplete="off"><div id="jamH"></div><div class="jr sg" id="jamM"></div><div class="jr" id="jamR"></div><div id="jamP"></div><div class="ps q" id="jamT"></div><div id="jamO"></div></div>';
+  d.querySelector('.x').onclick=()=>d.close(); d.querySelector('.bk').onclick=()=>JamBooks.open(S.s,S.a1,S.m); d.querySelector('.mv').onclick=()=>{ d.close(); MJ.on({s:S.s,a:S.a1}); }; document.body.appendChild(d);
   let tm=0; const Q=d.querySelector('#jamQ'); Q.oninput=()=>{ clearTimeout(tm); tm=setTimeout(hits,220); };
   Q.onkeydown=e=>{ if(e.key==='Enter'){ clearTimeout(tm); hits(); const b=d.querySelector('#jamH .hit'); if(b) b.click(); Q.blur(); } };
   d.addEventListener('click',click); d.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches('span[data-f]')){ e.preventDefault(); e.target.click(); } }); return d; }
@@ -598,11 +600,12 @@ async function evid(b){ const d=b.closest('.it'), it=R.items[+b.dataset.n]; if(s
   const lim=LIM(), sn={}; let rv=0;
   for(const z of b.dataset.z.split(',')){ const l=R.loci[+z], t=l.t, h=whoH(l,lim); if(t.r) rv=1;
     e.insertAdjacentHTML('beforeend','<div class="lo">'+h+'</div>');
-    for(const x of t.b||[]){ if(sn[x]) continue; sn[x]=1; const k=x[0]==='S'?'shatibiyya':x[0]==='D'?'durrah':'tayyiba'; try{ const L=await matn(k), v=L[+x.slice(1)]; if(v) e.insertAdjacentHTML('beforeend','<div class="bt">'+esc(v[0])+'<br>'+esc(v[1])+'<small>'+(k==='shatibiyya'?'الشاطبية':k==='durrah'?'الدرة':'الطيبة')+'، البيت '+AR(x.slice(1))+'</small></div>'); }catch(q){} } }
+    for(const x of t.b||[]){ if(sn[x]) continue; sn[x]=1; const k=x[0]==='S'?'shatibiyya':x[0]==='D'?'durrah':'tayyiba'; try{ const L=await matn(k), v=L[+x.slice(1)]; if(v) e.insertAdjacentHTML('beforeend','<div class="bt">'+esc(v[0])+'<br>'+esc(v[1])+'<small>'+(k==='shatibiyya'?'الشاطبية':k==='durrah'?'الدرة':'الطيبة')+'، البيت '+AR(x.slice(1))+'</small>'+(window.TafScan&&TafScan.hasSharh&&TafScan.hasSharh(k)?'<button class="shb" data-sh="'+k+'" data-no="'+x.slice(1)+'">الشرح</button>':'')+'</div>'); }catch(q){} } }
   try{ const H=innerHeight; if(e.getBoundingClientRect().bottom>H) e.scrollIntoView({block:e.offsetHeight>H*.6?'start':'nearest'}); }catch(x){}
   if(rv) e.insertAdjacentHTML('beforeend','<div class="rv" style="display:inline-block;white-space:normal">للمراجعة على شيخك</div>'); }
 
-function click(e){ const t=e.target, b=t.closest('button,[data-w],[data-f]'); if(!b) return; const x=b.dataset;
+function sharh(b){ const e=document.createElement('bayt-sharh'); e.setAttribute('m',b.dataset.sh); e.setAttribute('n',b.dataset.no); b.replaceWith(e); }
+function click(e){ const t=e.target, b=t.closest('button,[data-w],[data-f]'); if(!b) return; const x=b.dataset; if(x.sh){ sharh(b); return; }
   if(x.h!=null){ const o=HT[+x.h]; dlg().querySelector('#jamH').innerHTML=''; dlg().querySelector('#jamQ').value=''; set(o); return; }
   if(x.pk){ pick=pick===x.pk?'':x.pk; grp=-1; head(); return; }
   if(x.g!=null){ grp=+x.g; head(); return; }
@@ -629,11 +632,11 @@ const MJ=(()=>{ let on=false, base=null, prev='', pg=0, cur=null, KW=null, kwf='
   function place(y){ const p=document.getElementById('page'), b=bar(); if(!p) return; p.style.transform=''; if(y==null&&innerWidth<900) return; const r=b.getBoundingClientRect();
     if(innerWidth>=900){ const im=document.getElementById('pimg'), q=(im&&im.closest('.pic')||p).getBoundingClientRect(), need=r.right+14-q.left; if(need>0) p.style.transform='translateX('+Math.min(need,Math.max(0,innerWidth-q.right-6))+'px)'; return; }
     const lim=r.top-70; if(y>lim) p.style.transform='translateY('+Math.round(Math.max(lim-y,r.top-innerHeight))+'px)'; }
-  function show(a,w,y){ cur={a,w,y}; const f=file(), k=kub(); load(f).then(D=>{ if(!on||!cur||cur.a!==a||k!==kub()) return; Object.assign(S,{s:a.s,a1:a.a,a2:a.a,w1:0,w2:null}); R=K.compute(D,words(S),S.m>0?S.m:0,SYS()); const lim=LIM(); let h='<div class="hd"><b>'+esc(sura(a.s))+' '+AR(a.a)+'</b>'+seg()+'<button class="x" data-shut="1" aria-label="إغلاق الجمع">إغلاق</button></div><div class="bd">';
+  function show(a,w,y){ cur={a,w,y}; const f=file(), k=kub(); load(f).then(D=>{ if(!on||!cur||cur.a!==a||k!==kub()) return; Object.assign(S,{s:a.s,a1:a.a,a2:a.a,w1:0,w2:null}); R=K.compute(D,words(S),S.m>0?S.m:0,SYS()); const lim=LIM(); let h='<div class="hd"><b>'+esc(sura(a.s))+' '+AR(a.a)+'</b>'+seg()+'<button class="x" data-bk="1">الكتب</button><button class="x" data-shut="1" aria-label="إغلاق الجمع">✕</button></div><div class="bd">';
       if(!R.ok) h+='<div class="ok"><b style="color:#b3261e">لم يكتمل التحقق من هذه الآية، فلا تعتمد عليها.</b></div>';
       const L=w>=0?R.loci.filter(l=>l.i===w):[]; if(L.length){ h+='<div class="wl"><div class="q">'+esc(R.words[w].t)+'</div>'; L.forEach(l=>{ h+=whoH(l,lim); }); h+='</div>'; }
       bar().innerHTML=h+itemsH()+'</div>'; place(y); }).catch(()=>{ bar().innerHTML='<div class="hd"><span class="tx">تعذّر تحميل بيانات الجمع، فتأكد من الاتصال بالإنترنت.</span><button class="x" data-shut="1">إغلاق</button></div>'; }); }
-  function clickB(e){ const b=e.target.closest('button,[data-f]'); if(!b) return; const x=b.dataset; if(x.off){ off(); return; } if(x.shut){ hint(); return; }
+  function clickB(e){ const b=e.target.closest('button,[data-f]'); if(!b) return; const x=b.dataset; if(x.sh){ sharh(b); return; } if(x.off){ off(); return; } if(x.bk){ JamBooks.open(cur.a.s,cur.a.a,S.m); return; } if(x.shut){ hint(); return; }
     if(x.jm!=null){ S.m=+x.jm; try{ localStorage.setItem('mus.jam',JSON.stringify(S)); }catch(q){} const c=cur; load(file()).then(()=>{ C().redraw(); if(c) show(c.a,c.w,c.y); }); return; }
     if(x.f!=null) flow(b); else if(x.z!=null) evid(b); }
   function tap(e){ if(!on||!e.target.closest||!e.target.closest('#page')||!e.target.closest('.pic')) return; const p=document.getElementById('page'); if(p.dataset.swiped||(window.LPRESS_AT&&Date.now()-window.LPRESS_AT<800)) return; if(document.querySelector('dialog[open]')) return;
@@ -664,3 +667,70 @@ const LIVE=true; if(LIVE||/[?&]jam/.test(location.search)) if(!add()) document.a
 if(/[?&]jmus=1/.test(location.search)){ const t=setInterval(()=>{ if(!C()||!C().ayat||!C().ayat()||!C().ayat().length||!C().setX) return; clearInterval(t); setTimeout(()=>MJ.on(),1200); },300); }   // رابط مباشر للتجربة
 return {open,btn,words,state:S,mushaf:MJ};
 })();
+
+/* كتب الجمع بصفحاتها المصوّرة على موضع الآية (طلبه ٢٢ ديسمبر: «واي كتاب متاح pdf يكون العرض pdf على الموضع المحدد»).
+   الصور من أرشيف الإنترنت عبر TafScan، ومواضع الآيات في data/jambooks.json (صنعها jb-builder.html). */
+window.JamBooks=(function(){
+'use strict';
+const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks.json?v=1';
+const vols=(L)=>L.map(n=>[n,-1]);
+const B={
+ minah:{slug:'jam-minah',t:'المنح الإلهية',g:'السبع',s:{item:'fp38375_202503',br:['ia601403','ia801403'],dir:'/8/items/fp38375_202503',pv:['1–2',3,4,5,6,7,8,9,10,11],st:['01-02_38375','03_142941','04_142942','05_142943','06_142944','07_142945','08_142946','09_142947','10_142948','11_142949'],name:'المنح الإلهية في جمع القراءات السبع من طريق الشاطبية',ed:'خالد بن محمد الحافظ العلمي، مكتبة دار الزمان'}},
+ budur:{slug:'jam-budur',t:'البدور الزاهرة',g:'العشر الصغرى',s:{item:'emhaemha',br:['ia601504','ia801504'],dir:'/7/items/emhaemha',stem:'bzqam',off:-1,name:'البدور الزاهرة في القراءات العشر المتواترة',ed:'عبد الفتاح القاضي، دار الكتاب العربي'}},
+ farida:{slug:'jam-farida',t:'فريدة الدهر',g:'العشر الكبرى',s:{item:'FP66545',br:['ia800400','ia600400'],dir:'/0/items/FP66545',pv:[2,3,4],st:['fridad2','fridad3','fridad4'],name:'فريدة الدهر في تأصيل وجمع القراءات العشر',ed:'محمد إبراهيم محمد سالم، دار البيان العربي'}}};
+let IX=null, D=null, cur=null, V=null;
+const N='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+async function index(){ if(IX) return IX; const r=await fetch(FILE); if(!r.ok) throw new Error(r.status); const j=await r.json(); for(const k in j){ let p=0; const x=j[k], P=[]; for(let i=0;i<x.d.length;i++){ p+=N.indexOf(x.d[i]); P.push([p,N.indexOf(x.y[i])/50,N.indexOf(x.s[i/5|0])>>(i%5)&1]); } x.P=P; x.all=x.n.reduce((a,b)=>a+b,0);
+    const T=window.TafScan.BOOKS, b=B[k], s=b.s; if(!T[b.slug]) T[b.slug]=s.st?Object.assign({vols:vols(x.n),vstem:v=>s.st[v-1]},s):Object.assign({last:x.n[0]},s); }
+  return IX=j; }
+// رقم الصفحة في الكتاب كله إلى مجلدها وصورتها فيه
+function at(k,g){ const n=IX[k].n; let v=0; while(v<n.length-1&&g>=n[v]){ g-=n[v]; v++; } return {slug:B[k].s.st?TafScan._.vol(B[k].slug,v+1):B[k].slug,l:g}; }
+const ord=(s,a)=>{ const L=C().ayat(); for(let i=0;i<L.length;i++) if(L[i].s===s&&L[i].a===a) return i; return -1; };
+function css(){ if(document.getElementById('jamBkC')) return; const e=document.createElement('style'); e.id='jamBkC'; e.textContent=`
+#jamBk{border:0;padding:0;margin:0;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;background:#fff;color:var(--ink);overflow:hidden;direction:rtl}
+#jamBk[open]{display:flex;flex-direction:column}#jamBk::backdrop{background:#fff}
+#jamBk .t{display:flex;align-items:center;gap:6px;padding:7px 10px;padding-top:calc(7px + env(safe-area-inset-top))}
+#jamBk .t span{flex:1;text-align:center;font-size:16px;line-height:1.45;color:var(--green);font-weight:600}
+#jamBk .t small{display:block;font-size:13.5px;color:var(--soft);font-weight:400}
+#jamBk .t button,#jamBk .pv{font:inherit;font-size:15px;min-height:42px;padding:4px 12px;border-radius:12px;border:1px solid #cfe3d6;background:#fff;color:#1f5f35}
+#jamBk .t button:disabled{opacity:.35}
+#jamBk .g{display:grid;grid-template-columns:repeat(3,1fr);margin:0 10px 7px;border:1px solid #cfe3d6;border-radius:14px;overflow:hidden}
+#jamBk .g button{font:inherit;font-size:15px;line-height:1.35;border:0;border-radius:0;padding:5px 2px;background:#fff;color:#1f5f35}
+#jamBk .g small{display:block;font-size:12.5px}
+#jamBk .g button[aria-pressed=true]{background:var(--green);color:#fff}
+#jamBk .v{flex:1;overflow:auto;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#jamBk .pv{display:block;margin:8px auto}
+#jamBk .p{position:relative;max-width:860px;margin:0 auto;aspect-ratio:.69;border-bottom:1px solid var(--line);cursor:zoom-in;background:#fff}
+#jamBk .p.on{aspect-ratio:auto}
+#jamBk .p img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+#jamBk .p.w::after{content:"جارٍ تحميل صفحة الكتاب…";position:absolute;inset:0 0 auto;padding-top:30vh;text-align:center;font-size:15px;color:var(--soft)}
+#jamBk .p.er::after{content:"لم تُفتح صورة هذه الصفحة. اضغط لإعادة المحاولة."}
+#jamBk .m{position:absolute;right:0;width:6px;height:7%;background:var(--green);border-radius:4px 0 0 4px}
+#jamBk .n{padding:24px;text-align:center;font-size:16px;color:var(--soft)}`; document.head.appendChild(e); }
+function dlg(){ if(D) return D; css(); D=document.createElement('dialog'); D.id='jamBk'; D.setAttribute('aria-label','كتب جمع القراءات');
+  D.innerHTML='<div class="t"><button data-go="-1">السابقة</button><span></span><button data-go="1">التالية</button><button data-x="1" aria-label="إغلاق">✕</button></div><div class="g"></div><div class="v"></div>';
+  document.body.appendChild(D); V=D.querySelector('.v');
+  D.addEventListener('click',e=>{ const b=e.target.closest('button,.p'); if(!b) return; const x=b.dataset; if(x.x) D.close(); else if(x.go) show(cur.i+(+x.go)); else if(x.b){ cur.k=x.b; try{ localStorage.setItem('mus.jamBk',cur.k); }catch(q){} show(cur.i); } else if(x.up) up();
+    else if(b.classList.contains('er')) pics(b); else if(b.classList.contains('on')) TafScan.zoom(b._at.slug,b._at.l); });
+  V.addEventListener('scroll',()=>{ if(!cur) return; more(); title(); },{passive:true}); return D; }
+function page(g){ const p=document.createElement('div'); p.className='p w'; p.dataset.g=g; p._at=at(cur.k,g); const q=IX[cur.k].P[cur.i]; if(q[0]===g&&q[2]){ const m=document.createElement('i'); m.className='m'; m.style.top=Math.max(0,q[1]*100-1)+'%'; p.append(m); } return p; }
+async function pics(p){ p.classList.remove('er'); p.classList.add('w'); const {slug,l}=p._at; let im=p.querySelector('img'), ok=false; if(!im){ im=document.createElement('img'); im.alt='صفحة '+AR(l+1); im.style.display='none'; p.prepend(im); }
+  for(const big of [0,1]){ if(!p.isConnected) return; try{ const r=await TafScan._.pic(slug,l,big); if(!p.isConnected) return; if(im.src!==r.u){ if(r.c) im.crossOrigin='anonymous'; const h=V.scrollTop, o=p.offsetHeight, above=p.getBoundingClientRect().bottom<V.getBoundingClientRect().top; const sh=()=>{ im.style.display=''; p.classList.remove('w'); p.classList.add('on'); if(!cur.moved) place(); else if(above) V.scrollTop=h+p.offsetHeight-o; }; im.onload=sh; im.src=r.u; } ok=true; }catch(e){} }
+  if(!ok) p.classList.add('er'); }
+// موضع الآية في أعلى الشاشة، وفوقه قليل مما قبله
+function place(){ const q=IX[cur.k].P[cur.i], p=V.querySelector('[data-g="'+q[0]+'"]'); if(!p) return; cur.auto=1; V.scrollTop=p.offsetTop-V.offsetTop+Math.max(0,(q[2]?q[1]-.05:q[1]-.25))*p.offsetHeight; }
+function more(){ const x=IX[cur.k]; while(cur.hi<x.all-1&&(cur.hi<cur.to||V.scrollHeight-V.scrollTop-V.clientHeight<V.clientHeight*1.5)&&V.children.length<60){ const p=page(++cur.hi); V.append(p); pics(p); } }
+function up(){ if(cur.lo<=0) return; cur.moved=1; const h=V.scrollHeight, t=V.scrollTop, p=page(--cur.lo); V.querySelector('.pv').after(p); V.scrollTop=t+V.scrollHeight-h-Math.min(p.offsetHeight,V.clientHeight*.8); pics(p); if(cur.lo<=0) V.querySelector('.pv').remove(); }
+function title(){ const top=V.getBoundingClientRect().top+V.clientHeight*.3; let p=null; for(const x of V.querySelectorAll('.p')){ if(x.getBoundingClientRect().top<=top) p=x; } p=p||V.querySelector('.p'); if(!p) return; const S=TafScan.BOOKS[p._at.slug], y=C().ayat()[cur.i], q=IX[cur.k].P[cur.i];
+  const h=C().D().names[y.s-1]+' '+AR(y.a)+'<small>'+(S.v?'المجلد '+AR(S.pv[S.v-1])+'، ':'')+'صفحة '+AR(p._at.l+1)+(q[2]?'':'، والموضع تقريبي')+'</small>', e=D.querySelector('.t span'); if(e._h!==h){ e._h=h; e.innerHTML=h; } }
+function show(i){ const L=C().ayat(); if(i<0||i>=L.length) return; cur={k:cur.k,i,moved:0}; const P=IX[cur.k].P, g=P[i][0]; cur.lo=cur.hi=g; cur.to=Math.min(g+3,i+1<P.length?P[i+1][0]:g);
+  D.querySelector('.g').innerHTML=Object.keys(B).map(k=>'<button data-b="'+k+'" aria-pressed="'+(k===cur.k)+'">'+B[k].t+'<small>'+B[k].g+'</small></button>').join('');
+  D.querySelector('[data-go="-1"]').disabled=i===0; D.querySelector('[data-go="1"]').disabled=i===L.length-1;
+  V.innerHTML=g>0?'<button class="pv" data-up="1">الصفحة السابقة</button>':''; const p=page(g); V.append(p); place(); pics(p); more(); title(); }
+async function open(s,a,m){ const d=dlg(); let k=m===-1?'farida':m>0?'minah':''; if(!k){ try{ k=localStorage.getItem('mus.jamBk')||''; }catch(e){} if(k!=='minah') k='budur'; }
+  cur=null; V.innerHTML='<div class="n">جارٍ فتح الكتاب…</div>'; try{ if(!d.open) d.showModal(); }catch(e){ d.setAttribute('open',''); } d.classList.remove('tdrop');
+  try{ await index(); }catch(e){ V.innerHTML='<div class="n">يحتاج فهرس الكتاب إلى الاتصال بالإنترنت أول مرة. أغلق وأعد المحاولة.</div>'; return; }
+  cur={k}; const i=ord(s,a); if(i>=0) show(i); }
+for(const t of ['touchstart','wheel','pointerdown','keydown']) addEventListener(t,e=>{ if(cur&&D&&D.contains(e.target)&&e.target.closest('.v')) cur.moved=1; },{passive:true,capture:true});
+if(/[?&]jbk=/.test(location.search)){ const m=/[?&]jbk=(\d+):(\d+)(?::(-?\d+))?/.exec(location.search), t=setInterval(()=>{ if(!m||!C()||!C().ayat||!C().ayat()||!C().ayat().length||!window.TafScan) return; clearInterval(t); open(+m[1],+m[2],+(m[3]||0)); },300); }   // رابط مباشر للتجربة
+return {open}; })();
