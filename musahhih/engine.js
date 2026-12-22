@@ -129,11 +129,14 @@
     const al = opcodes(ref.map(g => g[0]), pred.map(g => g[0]));
     let rs = 0, re = 0;
     const startOf = []; { let s = 0; for (const g of ref) { startOf.push(s); s += g.length; } startOf.push(s); }
+    // every error remembers its group (g), and what was heard there (hg): the second check weighs the two readings against each other
+    let last0 = 0, lastG = null; const tag = (E, from, G) => { if (G) for (let i = from; i < E.length; i++) { E[i].g = G.ri; E[i].hg = G.p; E[i].op = G.op; } };
     for (const [op, ri, pj] of al) {
       const r = ref[ri] || '', p = pred[pj] || '', conf = gConf[pj] ?? 1;
       let uth;
       if (op !== 'insert') { const a = startOf[ri], b = startOf[ri + 1]; uth = [map[a], map[b - 1] + 1]; }
       else { const a = Math.min(startOf[ri], ay.p.length - 1); uth = [map[a], map[a]]; }
+      const n0 = errs.length; tag(errs, last0, lastG); last0 = n0; lastG = { ri, p, op };
       const R = op !== 'insert' ? (rules[ri] || []) : [];
       const named = R.filter(x => KIND[x[0]]);
       if (op === 'insert') { errs.push({ uth, kind: 'insert', exp: '', got: p, conf }); continue; }
@@ -164,6 +167,7 @@
         errs.push({ uth, kind: 'letter', exp: r, got: p, conf });
       }
     }
+    tag(errs, last0, lastG);
     for (const e of errs) { if (!e.sev) e.sev = e.conf < 0.5 ? 'yellow' : 'red'; else if (e.conf < 0.5 && e.sev === 'red') e.sev = 'yellow'; }
     return errs;
   }
@@ -288,6 +292,29 @@
     }
     for (let k = 0; k < L; k++) conf[k] = cnt[k] ? sum[k] / cnt[k] : 0;
     return { first, last, conf };
+  }
+  // total log-probability (forward algorithm over all alignments) that the frames fa..fb carry exactly these sounds
+  function ctcScore(lp, V, fa, fb, ids) {
+    const L = ids.length, S = 2 * L + 1, NEG = -1e30; let p = new Float64Array(S).fill(NEG), c = new Float64Array(S);
+    const add = (a, b) => a < b ? (a < NEG / 2 ? b : b + Math.log1p(Math.exp(a - b))) : (b < NEG / 2 ? a : a + Math.log1p(Math.exp(b - a)));
+    if (fb <= fa) return NEG;
+    p[0] = lp[fa * V]; if (S > 1) p[1] = lp[fa * V + ids[0]];
+    for (let t = fa + 1; t < fb; t++) { const o = t * V;
+      for (let s = 0; s < S; s++) { let v = p[s]; if (s > 0) v = add(v, p[s - 1]); if (s > 1 && (s & 1) && ids[s >> 1] !== ids[(s >> 1) - 1]) v = add(v, p[s - 2]);
+        c[s] = v < NEG / 2 ? NEG : v + lp[o + ((s & 1) ? ids[s >> 1] : 0)]; }
+      [p, c] = [c, p]; }
+    return S > 1 ? add(p[S - 1], p[S - 2]) : p[0];
+  }
+  // how much better the sound fits what was heard than what should have been said (log-likelihood ratio over the group and its two neighbours)
+  function weigh(e, tm, lp, V, T, vocab) {
+    if (e.g == null || !tm) return null; const G = tm.groups, n = G.length, ins = e.op === 'insert';
+    const a = Math.max(0, e.g - 2), b = Math.min(n, e.g + (ins ? 2 : 3));
+    let fa = 0; for (let k = a - 1; k >= 0; k--) { let l = -1; for (let i = tm.gStart[k]; i < tm.gStart[k + 1]; i++) l = Math.max(l, tm.A.last[i]); if (l >= 0) { fa = l + 1; break; } }
+    let fb = T; for (let k = b; k < n; k++) { const o = tm.onset(k); if (o >= 0) { fb = o; break; } }
+    if (fb - fa < 3) return null;
+    const ref = G.slice(a, b), alt = ref.slice(), i = e.g - a; if (ins) alt.splice(i, 0, e.hg || ''); else if (e.op === 'delete') alt.splice(i, 1); else alt[i] = e.hg || '';
+    const id = x => [...x.join('')].map(c => vocab.indexOf(c) + 1), A = id(ref), B = id(alt); if (A.some(x => x < 1) || B.some(x => x < 1) || !A.length || !B.length) return null;
+    return ctcScore(lp, V, fa, fb, B) - ctcScore(lp, V, fa, fb, A);
   }
   // keep an error only if the expected sound is really unlikely where it should be
   // timing of every sound group, and the reader's own pace (frames per haraka)
@@ -773,5 +800,5 @@
     }
     return { lp: out, T: Tall, V };
   }
-  root.Engine = { inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

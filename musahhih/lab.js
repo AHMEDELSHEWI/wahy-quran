@@ -74,3 +74,18 @@ async function main(q){ Q=q; D=await (await fetch('data/hafs.json')).json(); for
     for(const c of conds){ const A=fresh(), t0=performance.now(); let k0=0; await pool(items,async(it,run,k)=>{ let x=await audio(it.key,it.url); if(x.length>29*SR) return; x=condition(x,c,k); const r=await judge(Engine,it.ay,x,run,mode); if(r.no) A.no++; if(r.lost) A.lost++; score(A,it.ay,r.errs,it.truth); }); A.sec=Math.round((performance.now()-t0)/1000); show(s+' ['+c+'] '+mode+' '+A.sec+'s',A); } }
   document.title='LABDONE'; st('انتهى'); }
 window.Lab={main}; })();
+/* ?dump=1: every place where the model heard something else, with its features and whether the hand transcript says the learner really erred there */
+window.LabExtra=async function(L){ const q=L.Q; if(!q.get('dump')) return; const E=Engine, D=L.D, V0=D.vocab, SR=16000;
+  const views=(q.get('views')||'base,x0.93,x1.08,bright').split(','), conds=(q.get('cond')||'clean').split(','), N=+(q.get('n')||400), rows=[]; let items=[]; for(const s of (q.get('sets')||'qdat').split(',')) items=items.concat(s==='qdat'?(await L.qdat()):L.refset(s.slice(4),N,q.get('where')));
+  if(q.get('half')!=null) items=items.filter(x=>x.half===+q.get('half')); items=items.slice(0,N);
+  const bright=x=>{ const a=Math.exp(-2*Math.PI*1500/SR), y=new Float32Array(x.length); let l=0; for(let i=0;i<x.length;i++){ l=a*l+(1-a)*x[i]; y[i]=l+2*(x[i]-l); } return y; };
+  for(const c of conds) await L.pool(items,async(it,run,k)=>{ let x=await L.audio(it.key,it.url); if(x.length>28*SR) return; x=L.condition(x,c,k); const ay=it.ay, O=[];
+    for(const v of views){ const y=v==='base'?x:v==='bright'?bright(x):L.condition(x,v,k); const o=await E.inferLong(y,run); O.push({o,tm:E.timing(ay,o.lp,o.T,o.V,V0),dec:E.ctcGreedy(o.lp,o.T,o.V,V0)}); }
+    const T=it.truth!=null?E.explain(ay,it.truth,null):[], cl=e=>e.kind==='madd'?'m':(e.kind==='ghunnah'||e.kind==='shadda'||e.kind==='tajweed')?'t':'j';
+    const W=[]; { let s=0; for(let i=0;i<=ay.u.length;i++) if(i===ay.u.length||ay.u[i]===' '){ W.push(i); s=i+1; } } const wi=e=>W.findIndex(z=>e.uth[0]<=z);
+    const b=O[0]; if(!b.tm) return; let errs=E.explain(ay,b.dec.text,b.dec.probs); errs=E.joinForms(ay,E.dropStopForms(ay,errs,b.tm)); const V=E.verify(ay,errs.map(e=>({...e})),b.o.lp,b.o.T,b.o.V,V0), qv=V.quality;
+    const hears=errs.map(e=>O.slice(1).map(z=>{ const E2=E.explain(ay,z.dec.text,z.dec.probs); return E2.some(f=>f.g===e.g&&f.op===e.op)?(E2.some(f=>f.g===e.g&&f.op===e.op&&f.hg===e.hg)?2:1):0; }).join(''));
+    errs.forEach((e,i)=>{ if(e.kind==='insert'&&(e.uth[0]<=0||e.uth[0]>=ay.u.length-1)) return; const w=wi(e), t=T.filter(z=>wi(z)===w), same=t.some(z=>z.g===e.g&&cl(z)===cl(e)); let c0=1; { const g=b.tm.gStart; if(e.op!=='insert') for(let j=g[e.g];j<g[e.g+1];j++) c0=Math.min(c0,b.tm.A.conf[j]); }
+      const f=V.find(z=>z.g===e.g&&z.kind===e.kind&&z.op===e.op); rows.push([k,e.g,cl(e)+e.op[0],same?2:t.length?1:0,(e.exp||'')+'>'+(e.got||''),+c0.toFixed(2),+(e.conf??1).toFixed(2),+qv.toFixed(2),f?f.sev[0]:'-',O.map(z=>{ const r=z.tm?E.weigh(e,z.tm,z.o.lp,z.o.V,z.o.T,V0):null; return r==null?'x':r.toFixed(1); }).join('/'),hears[i]].join(',')); });
+    for(const z of T){ if(z.kind==='insert'&&(z.uth[0]<=0||z.uth[0]>=ay.u.length-1)) continue; if(!errs.some(e=>e.g===z.g&&cl(e)===cl(z))) rows.push([k,z.g,cl(z)+z.op[0],'MISS',(z.exp||'')+'>'+(z.got||z.hg||'')].join(',')); } });
+  L.out(rows.join('\n')); document.title='LABDONE '+rows.length; L.st('انتهى'); await new Promise(()=>{}); };
