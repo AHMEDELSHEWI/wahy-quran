@@ -65,6 +65,17 @@ async function heads(L,V,X){ const d=await fetch('data/hafs.json?v=2').then(r=>r
   const rows={}; let last=0; for(const c of K){ if(c.k===last) continue; last=c.k; const l=L[c.i]; (rows[c.s]=rows[c.s]||[]).push(c.a+'.'+V[l.v].vol+'.'+l.leaf+'.'+l.y+(c.t>c.a?'.'+c.t:'')); }
   const out=[]; for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(',')); log('lines like a heading '+seen+' read '+C.length+' in order '+K.length+' ayat '+out.join(',').split(',').filter(Boolean).length+' surahs '+Object.keys(rows).length);
   log('none: '+out.map((x,i)=>x?0:i+1).filter(Boolean).join(' ')); const txt='IDX '+out.join(';'); document.getElementById('j').textContent=txt; log('DONE'); PX(txt); }
+// ?book=iq&toc=1: the book's own printed tables of contents give each passage's ayat and page (data/ibnqayyim-toc.json); here the line its heading stands on is found on that page
+async function tocs(L,V,X){ const d=await fetch('data/hafs.json?v=2').then(r=>r.json()), N=Cutter.norm, A={}; for(const x of d.ayat) A[x.s+':'+x.a]=N(x.u).split(' ').filter(Boolean);
+  const I=await fetch('data/ibnqayyim-toc.json?'+Date.now()).then(r=>r.json()), PG={}; for(const l of L){ const k=V[l.v].vol+':'+l.leaf; (PG[k]=PG[k]||[]).push(l); }
+  const BY={}; I.forEach((Z,s)=>Z.forEach((e,j)=>{ const k=e[1]+':'+e[2]; (BY[k]=BY[k]||[]).push({s:s+1,j,e}); })); let no=0, weak=[], all=0;
+  for(const k in BY){ const E=BY[k], P=PG[k]||[]; all+=E.length; const hq=l=>{ const w=l.w.slice(0,4), i=w.findIndex(x=>/^قو?ل?[هة]?$/.test(x)&&x.length>2||x==='قوله'), j=w.findIndex(x=>/^تعال/.test(x)); return i>=0&&j>i?1:i===0||j>=0&&j<3?0.5:0; };
+    const SC=E.map(q=>{ let W=[]; for(let a=q.e[0];a<=Math.max(q.e[0],Math.min(q.e[4]||q.e[0],q.e[0]+2));a++) W=W.concat(A[q.s+':'+a]||[]); const T=X.tri(W.slice(0,14)); return P.map((l,i)=>{ const g=X.tri(l.w.concat(P[i+1]?P[i+1].w:[])); let n=0; for(const x of T) if(g.has(x)) n++; return hq(l)*0.6+n/(T.size||1); }); });
+    // the best lines for the page's passages, in the order the table gives
+    const m=E.length, n=P.length, B=Array.from({length:m+1},()=>new Float32Array(n+1)), C=Array.from({length:m+1},()=>new Int32Array(n+1)); for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){ const u=B[i][j-1], v=B[i-1][j], w=SC[i-1][j-1]>0.45?B[i-1][j-1]+SC[i-1][j-1]:-1; const z=Math.max(u,v,w); B[i][j]=z; C[i][j]=w>=z?1:z===u?2:3; }
+    let i=m, j=n; while(i>0&&j>0){ const c=C[i][j]; if(c===1){ E[i-1].y=P[j-1].y; E[i-1].sc=SC[i-1][j-1]; i--; j--; } else if(c===2) j--; else i--; }
+    for(const q of E){ if(q.y==null){ no++; weak.push(q.s+':'+q.e[0]+'@'+k+'('+n+')'); } else if(q.sc<0.8) weak.push(q.s+':'+q.e[0]+'@'+k+'.'+q.y+'='+q.sc.toFixed(2)); q.e[3]=q.y==null?null:q.y; } }
+  log('passages '+all+' without a line '+no); log(weak.join(' ')); const txt='IDX '+I.map(Z=>Z.map(e=>[e[0],e[1],e[2],e[3]==null?'':e[3],e[4]].join('.')).join(',')).join(';')+'\nMISS '; document.getElementById('j').textContent=txt; log('DONE'); PX(txt); }
 // ?book=gh&gh=…&id=…&rows=1: a book of the words' meanings, a row for each word: every line read on the pages against every entry, by the letters they share, and the
 // best way through both in the same order
 function rowsGh(L,M,V,X){ const N=Cutter.norm, E=[]; for(const [k,Z] of M){ const [s,a]=k.split(':').map(Number); Z.filter(e=>e.b===BK.gh).forEach((e,i)=>E.push({s,a,i,T:X.tri(N(e.t+' '+e.m).split(' ').filter(Boolean))})); } E.sort((x,y)=>x.s-y.s||x.a-y.a||x.i-y.i); const n=E.length;
@@ -183,6 +194,7 @@ function align(L,GS,V,X,pre,Q){
   const H=new URLSearchParams(location.hash.slice(1)), TAIL=+(H.get('tail')||BK.tail||0), NOQ=H.get('noq')!=null?+H.get('noq'):(BK.noq||0);
   // (a volume's last pages may be its table of contents, which repeats the passages' headings: left out)
   const L=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n-TAIL;lf++){ const a=PL[vi+':'+lf]; if(a) for(const l of a) L.push(l); } });
+  if(new URLSearchParams(location.search).get('toc')){ await tocs(L,V,X); return; }
   if(HD){ await heads(L,V,X); return; }
   const TH1=+(H.get('th1')||0.45), TH2=+(H.get('th2')||0.28), GAP=+(H.get('gap')||400), W0=+(H.get('w')||0.06);
   log('lines '+L.length+' tail '+TAIL+' noq '+NOQ+' th1 '+TH1+' th2 '+TH2+' gap '+GAP+' w '+W0);
