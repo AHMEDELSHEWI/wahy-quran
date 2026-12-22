@@ -59,7 +59,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
       const ba=a+best[0], bb=a+best[1], sg=[]; for(let y=ya;y<=yb;y++) sg.push(rowI(y,ba,bb)); let m=0; for(const v of sg) m+=v; m/=sg.length;
       let L=0, bc=0; const cor=[]; for(let l=3;l<=Math.min(250,(n/3)|0);l++){ let sab=0,saa=0,sbb=0; for(let i=0;i+l<sg.length;i++){ const p=sg[i]-m, q=sg[i+l]-m; sab+=p*q; saa+=p*p; sbb+=q*q; } cor[l]=saa&&sbb?sab/Math.sqrt(saa*sbb):0; }
       let mx=0; for(let l=4;l<cor.length-1;l++) if(cor[l]>cor[l-1]&&cor[l]>=cor[l+1]&&cor[l]>mx) mx=cor[l];
-      if(mx>0.6) for(let l=4;l<cor.length-1;l++) if(cor[l]>cor[l-1]&&cor[l]>=cor[l+1]&&cor[l]>=0.9*mx){ L=l; bc=cor[l]; break; }
+      if(mx>0.45) for(let l=4;l<cor.length-1;l++) if(cor[l]>cor[l-1]&&cor[l]>=cor[l+1]&&cor[l]>=0.85*mx){ L=l; bc=cor[l]; break; }
       const band={x0:ba/w,x1:(bb+1)/w,t:'b',per:L?F(L):0,c:bc};
       if(left){ freeZone(a,ba-1); zones.push(band); freeZone(bb+1,b); } else { freeZone(a,ba-1); zones.push(band); freeZone(bb+1,b); } };
     side(x0,xi0-1,true); side(xi1+1,x1,false); out.zones=zones; return out; }
@@ -105,9 +105,14 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
     if(Hs>Hd){ const k=Hd/Hs; kx*=k; ky*=k; Hs=Hd; dw=Math.round(cw*kx); ox=Math.round((Wd-dw)/2); }
     // the space left goes into the empty rows between the lines, a like share each, never more than a line and a half each
     const gs=A.gaps.filter(g=>g[0]>fy0&&g[1]<fy1); let E=Hd-Hs, L=[], y=0, f=fy0;
+    // where two lines touch (a mark of one reaching the next) no row between them is empty, so they move as one block; the space is
+    // shared so that every line keeps the same step down the page: a block of two lines takes two steps
     const segs=[]; { let a=fy0; for(const g of gs){ segs.push(g[0]-a); a=g[1]; } segs.push(fy1-a); }
-    const med=(segs.slice().sort((p,q)=>p-q)[segs.length>>1]||0)*ky, each=gs.length>=4&&E>2?Math.min(E/gs.length,med*1.5):0, oy=Math.max(0,Math.round((E-each*gs.length)/2));
-    y=oy; for(const g of gs){ if(g[0]>f){ L.push([f,g[0],y,y+(g[0]-f)*ky]); y+=(g[0]-f)*ky; } L.push([g[0],g[1],y,y+(g[1]-g[0])*ky+each,1]); y+=(g[1]-g[0])*ky+each; f=g[1]; }
+    const inner=segs.slice(1,-1).sort((p,q)=>p-q), lo=inner[0]||0, c1=inner.filter(v=>v<=lo*1.45), hl=c1.length?c1[c1.length>>1]:lo;
+    const nl=segs.map((v,i)=>(i===0||i===segs.length-1||!hl)?0:(v<hl*0.6?0:Math.max(1,Math.round(v/hl))));
+    const wt=gs.map((g,j)=>{ const a=nl[j], b=nl[j+1]; return (a&&b?1:(a||b)?0.5:0)+(a?(a-1)/2:0)+(b?(b-1)/2:0); }), sw0=wt.reduce((p,q)=>p+q,0);
+    const lines=nl.reduce((p,q)=>p+q,0), Eu=(lines>=6&&sw0>0&&E>2)?Math.min(E,sw0*1.4*hl*ky):0, each=Eu?Eu/Math.max(1,gs.length):0, oy=Math.max(0,Math.round((E-Eu)/2));
+    y=oy; gs.forEach((g,j)=>{ const ex=Eu*wt[j]/sw0; if(g[0]>f){ L.push([f,g[0],y,y+(g[0]-f)*ky]); y+=(g[0]-f)*ky; } L.push([g[0],g[1],y,y+(g[1]-g[0])*ky+ex,1]); y+=(g[1]-g[0])*ky+ex; f=g[1]; });
     L.push([f,fy1,y,y+(fy1-f)*ky]);
     // drawing
     const cv=wl.querySelector('canvas.wcv'), r=DPR(); wl.style.width=Wd+'px'; wl.style.height=Hd+'px';
@@ -135,7 +140,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
       else if(xi[0]>cL||xi[1]<cR){ for(const s of L){ put(cL,xi[0],s[0],s[1],s[2],s[3]); put(xi[1],cR,s[0],s[1],s[2],s[3]); } }
     }catch(e){ off(mp,'draw '+e.message); return; }
     if(pg){ pg.style.marginTop='0px'; const t=wl.getBoundingClientRect().top; const d=top-t; if(Math.abs(d)>0.5) pg.style.marginTop=d+'px'; }
-    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH):(z.it||[]).length)).join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
+    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH)+'c'+(z.c||0).toFixed(2):(z.it||[]).length)).join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' lines '+nl.join('')+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
     marks(); }
   // the marks on the page (heard words, hidden text, the chosen ayah), copied to the same places
   function marks(){ if(!M||M.mp!==$('mp')) return; const ov=$('pov'), im=$('pimg'), mo=M.wl.querySelector('.ov'); if(!ov||!im||!mo) return;
