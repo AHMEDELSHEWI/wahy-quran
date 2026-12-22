@@ -89,3 +89,11 @@ window.LabExtra=async function(L){ const q=L.Q; if(!q.get('dump')) return; const
       const f=V.find(z=>z.g===e.g&&z.kind===e.kind&&z.op===e.op); rows.push([k,e.g,cl(e)+e.op[0],same?2:t.length?1:0,(e.exp||'')+'>'+(e.got||''),+c0.toFixed(2),+(e.conf??1).toFixed(2),+qv.toFixed(2),f?f.sev[0]:'-',O.map(z=>{ const r=z.tm?E.weigh(e,z.tm,z.o.lp,z.o.V,z.o.T,V0):null; return r==null?'x':r.toFixed(1); }).join('/'),hears[i]].join(',')); });
     for(const z of T){ if(z.kind==='insert'&&(z.uth[0]<=0||z.uth[0]>=ay.u.length-1)) continue; if(!errs.some(e=>e.g===z.g&&cl(e)===cl(z))) rows.push([k,z.g,cl(z)+z.op[0],'MISS',(z.exp||'')+'>'+(z.got||z.hg||'')].join(',')); } });
   L.out(rows.join('\n')); document.title='LABDONE '+rows.length; L.st('انتهى'); await new Promise(()=>{}); };
+/* ?cap=1: how much microphone sound is lost while the screen is busy, with the old and the new way of taking it */
+{ const prev=window.LabExtra; window.LabExtra=async L=>{ if(!L.Q.get('cap')) return prev(L); const secs=10, busy=+(L.Q.get('busy')||300);
+  for(const way of ['script','worklet']){ const ac=new AudioContext({sampleRate:16000}); await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,1500))]); L.out(way+' state '+ac.state);
+    const n=16000*secs, b=ac.createBuffer(1,n,16000), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(i+1)/n*0.9; const s=ac.createBufferSource(); s.buffer=b; const got=[]; let c;
+    if(way==='worklet') c=await Engine.capture(ac,s,x=>got.push(Float32Array.from(x))); else { const p=ac.createScriptProcessor(2048,1,1); p.onaudioprocess=e=>got.push(Float32Array.from(e.inputBuffer.getChannelData(0))); s.connect(p); p.connect(ac.destination); c={kind:'script'}; }
+    s.start(); const t0=performance.now(); while(performance.now()-t0<(secs+1)*1000){ const t=performance.now(); while(performance.now()-t<busy); await new Promise(r=>setTimeout(r,700)); }
+    let samples=0,holes=0,last=0; for(const x of got) for(const v of x) if(v>0){ const i=Math.round(v/0.9*n); if(last&&i>last+3) holes++; if(i>last) samples++; last=i; } L.out(way+' ('+c.kind+') heard '+(100*samples/n).toFixed(1)+'% of the sound, holes '+holes+', screen busy '+busy+' ms in every '+(700+busy)); await ac.close(); }
+  document.title='LABDONE'; L.st('انتهى'); await new Promise(()=>{}); }; }

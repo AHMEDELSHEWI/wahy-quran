@@ -433,9 +433,9 @@
       return true;
     });
   }
-  // Bars for the weight (in nats) of "this other sound was said" against "the right sound was said". Measured on 159 learners whose
-  // recitation was written down by hand (qdat_bench) and on five reference reciters: see engine-lab/. Single hearing: two more are asked for.
-  const BAR = { let: [8, 5, 3, 1], haraka: [8, 5, 3, 1], del: [9, 5, 5, 1], ins: [6, 3, 2, 0], taj: [8, 4, 4, 1], shadda: [8, 5, 3, 1], ghunnah: [5, 2, 2, 0], madd: [8, 4, 3, 1] };
+  // Bars [wrong, check] for the weight (in nats) of "this other sound was said" against "the right sound was said". Set on 159 learners
+  // whose recitation was written down by hand (qdat_bench) and on five reference reciters: see engine-lab/ on the lab-work branch.
+  const BAR = { let: [10, 7], haraka: [10, 7], del: [11, 7], ins: [8, 5], taj: [10, 6], shadda: [10, 7], ghunnah: [7, 4], madd: [10, 6] };
   function setBars(b) { for (const k in b) BAR[k] = b[k]; }
   const barOf = e => e.op === 'insert' ? 'ins' : e.op === 'delete' ? 'del' : BAR[e.kind] ? e.kind : e.kind === 'tajweed' ? 'taj' : 'let';
   // the reader went back and said some words again: the extra run of sounds is the ayah's own text, not something added to it
@@ -448,27 +448,24 @@
       if (!hit) for (let k = i; k < j; k++) out.push(errs[k]); i = j; }
     return out;
   }
-  // keep an error only if the sound itself speaks for it. views: the same recitation heard again a little slower and faster
-  // ({lp,T,V} each): a real mistake is heard every time, a slip of the model's ear usually is not.
-  function verify(ay, errs, lp, T, V, vocab, views) {
+  // keep an error only if the sound itself speaks for it
+  function verify(ay, errs, lp, T, V, vocab) {
     const tm = timing(ay, lp, T, V, vocab);
     if (!tm) return errs;
     const { A, groups, gStart, dur, pace } = tm, map = ay.m;
-    const out = [], VW = (views || []).map(v => ({ v, tm: timing(ay, v.lp, v.T, v.V, vocab) })).filter(x => x.tm), more = VW.length ? 0 : 2;
+    const out = [];
     errs = dropRepeats(ay, joinForms(ay, dropStopForms(ay, errs, tm)), groups);
     // how clearly the model hears this reader overall: a poorly heard ayah gets "check" rather than "wrong"
     let q = 1; if (ADAPT) { const v = Array.from(A.conf).filter(x => x > 0).sort((a, b) => a - b); q = v.length ? v[v.length >> 1] : 1; }
-    const poor = ADAPT && q < 0.55; let wants = false;
+    const poor = ADAPT && q < 0.55;
     for (const e of errs) {
       if (e.kind === 'insert' && (e.uth[0] <= 0 || e.uth[0] >= ay.u.length - 1)) continue; // isti'adha, basmala or the next ayah
       const idx = []; for (let i = 0; i < map.length; i++) if (map[i] >= e.uth[0] && map[i] < e.uth[1]) idx.push(i);
-      const b = BAR[barOf(e)], w0 = weigh(e, tm, lp, V, T, vocab);
-      if (w0 == null) { out.push({ ...e, sev: 'yellow' }); continue; }
-      const L = [w0]; for (const x of VW) { const w = weigh(e, x.tm, x.v.lp, x.v.V, x.v.T, vocab); if (w != null) L.push(w); }
-      const m = L.reduce((x, y) => x + y, 0) / L.length, lo = Math.min(...L); e.weight = Math.round(m * 10) / 10; e.check = Math.round(100 / (1 + Math.exp(Math.max(-9, Math.min(9, m))))) / 100;
-      if (!(m >= b[1] + more && lo >= b[3])) { if (PIT && e.op !== 'insert' && m >= b[1] - 1.5) { let p = false; try { p = PIT(ay, e); } catch (x) {} if (p) out.push({ ...e, sev: 'yellow', pit: 1 }); } continue; }
-      if (!VW.length) wants = true;
-      let red = m >= b[0] + more && lo >= b[2];
+      const b = BAR[barOf(e)], m = weigh(e, tm, lp, V, T, vocab);
+      if (m == null) { out.push({ ...e, sev: 'yellow' }); continue; }
+      e.weight = Math.round(m * 10) / 10; e.check = Math.round(100 / (1 + Math.exp(Math.max(-9, Math.min(9, m))))) / 100;
+      if (m < b[1]) { if (PIT && e.op !== 'insert' && m >= b[1] - 1.5) { let p = false; try { p = PIT(ay, e); } catch (x) {} if (p) out.push({ ...e, sev: 'yellow', pit: 1 }); } continue; }
+      let red = m >= b[0];
       // a strong, whistled saad (al-Sufi's) is heard by the model as sheen; a learner rarely says sheen for saad or seen, so: check, not wrong
       if ((e.kind === 'tajweed' || e.kind === 'letter') && /[صس]/.test(e.exp || '') && /ش/.test(e.got || '') && !/ش/.test(e.exp || '')) red = false;
       if (e.kind === 'madd' && pace > 0 && idx.length) {
@@ -479,7 +476,6 @@
       }
       out.push({ ...e, sev: red ? 'red' : 'yellow' });
     }
-    out.wants = wants;
     if (poor) for (const e of out) if (e.sev !== 'yellow' && !(e.kind === 'delete' && (e.exp || '').length >= 3)) e.sev = 'yellow';
     out.quality = q; out.tm = tm;
     // lengths the letters alone cannot show: a madd or a ghunnah held too short for this reader's pace
@@ -769,20 +765,12 @@
   // second judgement of a finished ayah, on its whole sound at once (the way bench.html measures the engine):
   // the reader's pace comes from the whole ayah, not from the last two words, and every word is judged with both neighbours heard.
   // g0 > 0: the reader was found in the middle of the ayah, so only the groups from g0 on are judged.
-  function recheck(ay, g0, lp, T, V, vocab, views) {
+  function recheck(ay, g0, lp, T, V, vocab) {
     const G = chunk(ay.p), part = g0 > 0 ? subAyah(ay, g0, G.length, G) : ay;
     const dec = ctcGreedy(lp, T, V, vocab); if (dec.text.length < 3) return null;
     const lo = part.m.length ? part.m[0] : 0, hi = part.m.length ? part.m[part.m.length - 1] + 1 : ay.u.length;
-    const v = verify(part, explain(part, dec.text, dec.probs), lp, T, V, vocab, views), f = v.filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
-    f.quality = v.quality; f.tm = v.tm; f.wants = v.wants; return f;
-  }
-  // the same sound a little slower or faster (pitch moves with it, as another voice would)
-  function respeed(x, r) { const n = Math.floor(x.length / r), z = new Float32Array(n); for (let i = 0; i < n; i++) { const p = i * r, a = Math.floor(p), f = p - a; z[i] = x[a] * (1 - f) + (a + 1 < x.length ? x[a + 1] : 0) * f; } return z; }
-  // second judgement with a second and a third hearing, asked for only when the first one found something to show
-  async function secondHearing(ay, g0, audio, o, run, vocab) {
-    const first = recheck(ay, g0, o.lp, o.T, o.V, vocab); if (!first || !first.wants) return first;
-    const vs = []; for (const r of [0.93, 1.08]) vs.push(await inferLong(respeed(audio, r), run));
-    return recheck(ay, g0, o.lp, o.T, o.V, vocab, vs);
+    const v = verify(part, explain(part, dec.text, dec.probs), lp, T, V, vocab), f = v.filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
+    f.quality = v.quality; f.tm = v.tm; return f;
   }
   // microphone sound at the device's own rate (44.1 or 48 kHz) to the model's 16 kHz, with a low-pass filter first:
   // taking every third sample without one folds the hiss of س ص ش ز ث ف (above 8 kHz) back into the hearing range.
@@ -804,6 +792,17 @@
       return Float32Array.from(out);
     }
   }
+  // Microphone sound taken on the browser's audio thread: while the screen is busy (a page turns, marks are drawn) the pieces wait
+  // in line and none is lost. The old ScriptProcessor drops them, and a hole in a word is heard as a mistake. Falls back to it.
+  async function capture(ac, src, onPiece) {
+    if (ac.audioWorklet && typeof AudioWorkletNode !== 'undefined') try {
+      const code = "registerProcessor('mus-cap',class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0;}process(i){const c=i[0]&&i[0][0];if(c)for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===2048){this.port.postMessage(this.b,[this.b.buffer]);this.b=new Float32Array(2048);this.n=0;}}return true;}});";
+      const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' })); try { await ac.audioWorklet.addModule(url); } finally { URL.revokeObjectURL(url); }
+      const n = new AudioWorkletNode(ac, 'mus-cap', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1, channelCountMode: 'explicit' }); n.port.onmessage = e => onPiece(e.data);
+      src.connect(n); n.connect(ac.destination); return { kind: 'worklet', disconnect() { n.port.onmessage = null; n.disconnect(); } };
+    } catch (e) { }
+    const p = ac.createScriptProcessor(2048, 1, 1); p.onaudioprocess = ev => onPiece(ev.inputBuffer.getChannelData(0)); src.connect(p); p.connect(ac.destination); return { kind: 'script', disconnect() { p.onaudioprocess = null; p.disconnect(); } };
+  }
   // the model hears at most 30 s at once: a longer ayah is heard in 28 s pieces that overlap by 4 s, and each
   // output frame is taken from the piece where it lies farthest from an edge (same frame clock as one whole pass)
   async function inferLong(audio, run) {
@@ -819,5 +818,5 @@
     }
     return { lp: out, T: Tall, V };
   }
-  root.Engine = { secondHearing, respeed, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 33, capture, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
