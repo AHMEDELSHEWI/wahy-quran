@@ -73,6 +73,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .wd .wtabs.wwheel button .wi{font-size:24px;line-height:1;pointer-events:none}.wd .wtabs.wwheel button .wl{pointer-events:none}
 .wd .wtabs.wwheel button[aria-selected=true]{background:#1d6b3a;color:#fff;border-color:#c9a646;box-shadow:0 0 0 3px #f3e2a6}
 .wd .wtabs.wwheel .wcen{position:absolute;left:50%;top:50%;width:104px;margin:-40px 0 0 -52px;text-align:center;font-size:16px;font-weight:700;color:#1d6b3a;line-height:1.35;pointer-events:none}.wd .wtabs.wwheel .wcen .wci{display:block;font-size:30px;line-height:1.1}
+.wd .wtabs.wwheel.w8{width:312px;height:312px}.wd .wtabs.wwheel.w8 button{width:82px;height:82px;margin:-41px 0 0 -41px}
 .wd .wtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px;padding:6px 0;border-top:1px solid #e3ebe5;border-bottom:1px solid #e3ebe5}.wd .wtabs button{font-size:15px;padding:7px 12px;border-radius:18px;background:#fff;border:1px solid #b9c9bd;color:#1d3b28}.wd .wtabs button[aria-selected=true]{background:#1d6b3a;color:#fff;border-color:#1d6b3a}.wd .wpane[hidden]{display:none}.wd .wpane>h3:first-child{margin-top:8px}.wd .tfl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.wd .tf{font-size:15px;padding:4px 10px;border-radius:16px;background:#fff;border:1px solid #b9c9bd;color:#1d3b28}.wd .tf.on{background:#1d6b3a;color:#fff;border-color:#1d6b3a}.wd .tfbox{background:#fbfaf5;border:1px solid #e3dcc6;border-radius:10px;padding:10px 12px;margin:8px 0;line-height:1.9;font-size:18px}.wd .tfbox p{margin:0 0 8px}.wd .tftext.cut{max-height:340px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 75%,transparent)}.wd .tfall{margin:6px 0}.wd .tfjump{font-size:15px;margin:4px 0 6px}.wd .tfmore summary{cursor:pointer;color:#1d6b3a;margin:4px 0}.wd h3{font-size:18px;margin:14px 0 4px;color:var(--green)}.wd .tip{background:#f4f8ff;border-right:4px solid #3a6fd8;padding:8px 10px;border-radius:8px;margin:6px 0}.wd .go{font-size:15px;padding:2px 10px;margin-inline-start:6px}
 .idx .top{position:sticky;top:0;background:#fff;padding:10px 12px;border-bottom:1px solid var(--line);z-index:1}
 .idx .tabs{display:flex;gap:6px;margin-top:8px}.idx .tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
@@ -405,8 +406,8 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=32"></script>
 <script src="riwaya.js?v=20"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=15"></script><script src="riwpage.js?v=10"></script>
-<script src="mushafs.js?v=18"></script><script src="ulama.js?v=4"></script>
-<script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=5"></script><script src="asbab.js?v=4"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
+<script src="mushafs.js?v=19"></script><script src="ulama.js?v=4"></script>
+<script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=5"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=1"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
 <script src="wordrules.js?v=3"></script><script src="tafsir.js?v=5"></script><script src="ada.js?v=5"></script><script src="durus.js?v=14"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=5"></script><script src="jam.js?v=10"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
@@ -949,7 +950,8 @@ function openWord(k,wi){
   // the panel: word navigation, the ayah's own actions, this word's mistake if any, then one tab per kind
   if(window.Tadabbur) SEC.tad='<div id="wtad" class="small">جارٍ تحميل الوقفات…</div>';
   if(window.AsbabCut) SEC.asb='<div id="wasb" class="small">جارٍ تحميل صفحة الكتاب…</div>';
-  const TABS=[['mean','معنى الكلمة وأحكامها'],['qir','القراءات والشاطبية'],['mut','المتشابهات'+(mutN?' ('+AR(mutN)+')':'')],['taf','التفسير'],['tad','التدبر'],['asb','أسباب النزول'],['dur','الأداء والدروس']].filter(([id])=>SEC[id]);
+  if(window.Tarifi&&Tarifi.hasNow(a.s,a.a)) SEC.ahk='<div id="wahk" class="small">جارٍ تحميل صفحة الكتاب…</div>';   // only for an ayah the book treats
+  const TABS=[['mean','معنى الكلمة وأحكامها'],['qir','القراءات والشاطبية'],['mut','المتشابهات'+(mutN?' ('+AR(mutN)+')':'')],['taf','التفسير'],['ahk','أحكام القرآن للطريفي'],['tad','التدبر'],['asb','أسباب النزول'],['dur','الأداء والدروس']].filter(([id])=>SEC[id]);
   if(!TABS.some(t=>t[0]===WTAB)) WTAB=TABS.length?TABS[0][0]:'mean';
   $('wdBody').innerHTML=wnavHTML(a,wi)+(window.Adawat?Adawat.bar(a):'')+h
     +wheelHTML(TABS)
@@ -960,7 +962,7 @@ let WTAB='mean';
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#wdBody [data-tib]'); if(b&&WD&&idx[WD[0]]) openTibyan(b.dataset.tib,pageOf(idx[WD[0]])); });
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#wdBody .wtabs [data-wt]'); if(!b) return; if(WHEEL.moved){ WHEEL.moved=0; return; } wheelTo(b.dataset.wt); });
 // the panel's sections on a wheel (his ask Dec 21: «دويرة بتلف زي ترس»): turn it with a finger or tap a section; the one at the top opens below at once
-const WICON={mean:'📘',qir:'📜',mut:'🔀',taf:'📚',tad:'💡',asb:'📖',dur:'🎧'}, WSHORT={mean:'المعنى والأحكام',qir:'القراءات والشاطبية',mut:'المتشابهات',taf:'التفسير',tad:'التدبر',asb:'أسباب النزول',dur:'الأداء والدروس'};
+const WICON={mean:'📘',qir:'📜',mut:'🔀',taf:'📚',ahk:'⚖️',tad:'💡',asb:'📖',dur:'🎧'}, WSHORT={mean:'المعنى والأحكام',qir:'القراءات والشاطبية',mut:'المتشابهات',taf:'التفسير',ahk:'أحكام القرآن',tad:'التدبر',asb:'أسباب النزول',dur:'الأداء والدروس'};
 // the ayah's reflections: no scanned book is tied to them yet, so the typed notes of the Quranic Encyclopedia, marked as such
 /* sayings and clips of Wijdan al-Ali on this ayah, under his own name, above the encyclopedia's notes */
 function wijFill(el,a){ if(!Tadabbur.wijdan) return; Tadabbur.wijdan(a.s,a.a).then(L=>{ if(!el.isConnected||!L.length) return; const v=L.filter(x=>x.v).length, t=L.find(x=>x.w), d=document.createElement('div'); d.className='tfbox';
@@ -968,15 +970,16 @@ function wijFill(el,a){ if(!Tadabbur.wijdan) return; Tadabbur.wijdan(a.s,a.a).th
 function tadFill(el,a){ wijFill(el,a); Tadabbur.forAyah(a.s,a.a).then(L=>{ if(!el.isConnected) return; if(!L.length){ el.textContent='لا توجد وقفات لهذه الآية في المصدر.'; return; }
   el.className=''; el.innerHTML='<div class="small">نص مكتوب من «الموسوعة القرآنية» (Quranpedia)، ولم تُربط به بعدُ صفحات كتاب مصوَّر.</div>'+L.slice(0,4).map(x=>'<div class="tfbox">'+esc(x.t)+'<div class="small">— '+esc([x.au,x.bk&&x.bk!==x.au?'«'+x.bk+'»':''].filter(Boolean).join('، ')||'لم يُذكر قائلها')+'</div></div>').join('')+(L.length>4?'<button class="go" type="button" onclick="Tadabbur.open(idx[\''+a.s+':'+a.a+'\'])">كل الوقفات ('+AR(L.length)+')</button>':''); }).catch(()=>{ if(el.isConnected) el.textContent='تعذّر تحميل الوقفات الآن.'; }); }
 const WHEEL={rot:0,moved:0,raf:0};
-function wheelHTML(T){ return '<div class="wtabs wwheel" role="tablist">'+T.map(([id,l],i)=>'<button type="button" role="tab" data-wt="'+id+'" aria-label="'+esc(l.replace(/<[^>]+>/g,''))+'" aria-selected="'+(id===WTAB)+'"><span class="wi">'+(WICON[id]||'•')+'</span><span class="wl">'+(WSHORT[id]||l)+(id==='mut'&&/\(/.test(l)?' '+l.slice(l.indexOf('(')):'')+'</span></button>').join('')+'<div class="wcen"></div></div>'; }
-function wheelPlace(W,rot){ const bs=W.querySelectorAll('[data-wt]'), n=bs.length, c=145, R=100; bs.forEach((b,i)=>{ const t=(i*360/n+rot)*Math.PI/180; b.style.left=(c+R*Math.sin(t))+'px'; b.style.top=(c-R*Math.cos(t))+'px'; }); }
+function wheelHTML(T){ return '<div class="wtabs wwheel'+(T.length>7?' w8':'')+'" role="tablist">'+T.map(([id,l],i)=>'<button type="button" role="tab" data-wt="'+id+'" aria-label="'+esc(l.replace(/<[^>]+>/g,''))+'" aria-selected="'+(id===WTAB)+'"><span class="wi">'+(WICON[id]||'•')+'</span><span class="wl">'+(WSHORT[id]||l)+(id==='mut'&&/\(/.test(l)?' '+l.slice(l.indexOf('(')):'')+'</span></button>').join('')+'<div class="wcen"></div></div>'; }
+function wheelPlace(W,rot){ const bs=W.querySelectorAll('[data-wt]'), n=bs.length, w8=n>7, c=w8?156:145, R=w8?112:100; bs.forEach((b,i)=>{ const t=(i*360/n+rot)*Math.PI/180; b.style.left=(c+R*Math.sin(t))+'px'; b.style.top=(c-R*Math.cos(t))+'px'; }); }
 function wheelAnim(W,to){ cancelAnimationFrame(WHEEL.raf); const from=WHEEL.rot, t0=performance.now(), D=260;
   const f=now=>{ const k=Math.min(1,(now-t0)/D), e=1-Math.pow(1-k,3); WHEEL.rot=from+(to-from)*e; wheelPlace(W,WHEEL.rot); if(k<1) WHEEL.raf=requestAnimationFrame(f); }; WHEEL.raf=requestAnimationFrame(f); }
 function wheelTo(id,now){ const B=$('wdBody'), W=B&&B.querySelector('.wwheel'); if(!W) return; const bs=[...W.querySelectorAll('[data-wt]')], n=bs.length, i=Math.max(0,bs.findIndex(x=>x.dataset.wt===id)), step=360/n;
   let want=-i*step; want+=Math.round((WHEEL.rot-want)/360)*360; if(now){ cancelAnimationFrame(WHEEL.raf); WHEEL.rot=want; wheelPlace(W,want); } else wheelAnim(W,want);
   WTAB=bs[i].dataset.wt; bs.forEach(x=>x.setAttribute('aria-selected',String(x===bs[i]))); B.querySelectorAll('.wpane').forEach(p=>p.hidden=p.dataset.wp!==WTAB);
   const td=$('wtad'); if(WTAB==='tad'&&td&&!td.dataset.on&&WD){ td.dataset.on='1'; tadFill(td,idx[WD[0]]); }
-  const ab=$('wasb'); if(WTAB==='asb'&&ab&&!ab.dataset.on&&WD){ ab.dataset.on='1'; const q=idx[WD[0]]; AsbabCut.fill(ab,q.s,q.a); }   // the reflections file is large: read only when asked for
+  const ab=$('wasb'); if(WTAB==='asb'&&ab&&!ab.dataset.on&&WD){ ab.dataset.on='1'; const q=idx[WD[0]]; AsbabCut.fill(ab,q.s,q.a); }
+  const ah=$('wahk'); if(WTAB==='ahk'&&ah&&!ah.dataset.on&&WD){ ah.dataset.on='1'; const q=idx[WD[0]]; Tarifi.fill(ah,q.s,q.a); }   // the reflections file is large: read only when asked for
   W.querySelector('.wcen').innerHTML='<span class="wci">'+(WICON[WTAB]||'')+'</span>'+esc(bs[i].getAttribute('aria-label')); }
 document.addEventListener('pointerdown',e=>{ const W=e.target.closest&&e.target.closest('#wdBody .wwheel'); if(!W) return; const r=W.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, ang=ev=>Math.atan2(ev.clientY-cy,ev.clientX-cx)*180/Math.PI;
   const a0=ang(e), r0=WHEEL.rot, x0=e.clientX, y0=e.clientY; WHEEL.moved=0; cancelAnimationFrame(WHEEL.raf);
@@ -1797,13 +1800,14 @@ const BOOKS=[
  ['aakamel18_gmail_20190217_2033','تذكرة الأريب في تفسير الغريب، لابن الجوزي'],
  ['alfirdwsiy2018_gmail_931','التبيان في تفسير غريب القرآن، لابن الهائم'],
  ['20250817_20250817_1344','التبيان في تفسير غريب القرآن، لابن الهائم (تحقيق ضاحي عبد الباقي محمد)']]]];
+BOOKS.push(['كتب أحكام القرآن',[['altafser-wa-albian-turaifi','التفسير والبيان لأحكام القرآن، لعبد العزيز بن مرزوق الطريفي (خمسة مجلدات، دار المنهاج بالرياض، الطبعة الثانية ١٤٣٩هـ)']]]);
 if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar and the two Tibyan mushafs (ulama.js)
 (function(){
   // In the Android app the files are downloaded once at their original quality and kept on the phone.
   // In a browser page this is not possible: the Internet Archive does not let web pages read its files.
   const LIB=window.MusahhihLib||null, APK='https://github.com/AHMEDELSHEWI/wahy-quran/releases/latest/download/musahhih.apk';
   const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
-  let LD=null; const libData=async()=>{ if(!LD){ try{ LD=await (await fetch('data/library.json?v=6')).json(); }catch(e){ LD=null; } } return LD; };
+  let LD=null; const libData=async()=>{ if(!LD){ try{ LD=await (await fetch('data/library.json?v=7')).json(); }catch(e){ LD=null; } } return LD; };
   const filesOf=id=>{ const [item,book]=id.split('/'); const all=(LD&&LD[item])||[]; const fs=book?all.filter(f=>f[0]===book+'.pdf'):all;
     return fs.map(([n,z])=>({path:item+'/'+n,size:z,key:'f'+z})); };      // the key is the file's exact size, so a file shared by two entries is kept once
   const SZ=b=>b>=1073741824?AR((b/1073741824).toFixed(1)).replace('.','٫')+' غيغابايت':AR(Math.max(1,Math.round(b/1048576)))+' ميغابايت';

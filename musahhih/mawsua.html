@@ -100,6 +100,7 @@ dialog.zoom{width:100vw;max-width:100vw;height:100vh;max-height:100vh;border-rad
 <script src="gharib.js?v=1"></script>
 <script src="tafsir.js?v=5"></script>
 <script src="cutter.js?v=58"></script>
+<script src="tarifi.js?v=1"></script>
 <script>
 const DBG=location.search;
 'use strict';
@@ -183,11 +184,12 @@ function show(i){
     +'<section id="sQir"><h2>'+ICO.qir+'القراءات العشر</h2><div id="qirT" class="small">جارٍ الفتح…</div></section>'
     +'<section id="sMut" hidden><h2>'+ICO.mut+'المتشابه اللفظي</h2><div id="mutT"></div></section>'
     +'<section id="sTaf"><h2>'+ICO.book+'التفسير</h2><div class="layers">'+LAYERS.map(([n,L])=>'<div class="layer"><span>'+n+'</span>'+L.map(sl=>'<button class="chip'+(sl===tcur?' on':'')+'" data-t="'+sl+'">'+esc(TNAME(sl).replace(/^تفسير /,''))+'</button>').join('')+'</div>').join('')+'</div><div class="tbox" id="tafT"></div></section>'
+    +'<section id="sAhk" hidden><h2>'+ICO.book+'أحكام القرآن للطريفي</h2><div id="ahkT"></div></section>'
     +'<section id="sNote"><h2>'+ICO.pen+'تدبّري</h2><textarea id="note" placeholder="اكتب ما فتح الله به عليك في هذه الآية. يُحفظ على جهازك، ويظهر أيضًا في «العلامات والملاحظات» في المصحف."></textarea><div class="small" id="noteS"></div></section>'
     +navs
     +'<div class="foot">المصادر: نص المصحف برواية حفص (quran-transcript، رخصة MIT). المعنى الإجمالي صفحةٌ مصوّرة من «التفسير الميسر» المطبوع (مجمع الملك فهد)، و«المختصر في التفسير» كذلك صفحةٌ مصوّرة من طبعته، من أرشيف الإنترنت. التفاسير من مجموعة tafsir_api المفتوحة (رخصة MIT)، وتُقرأ من الإنترنت أول مرة ثم تبقى على الجهاز. معاني الكلمات من ملف Quranpedia لكتب غريب القرآن. المتشابهات مستخرجة آليًّا بمقارنة نص المصحف، وأبيات ضبطها من «هداية المرتاب» للسخاوي. لا يوجد في هذه الموسوعة كلام مكتوب بالذكاء الاصطناعي منسوب إلى عالم.</div>';
   window.scrollTo(0,0);
-  sumFill(); wordsFill(); qirFill(); mutFill(); tafFill(); noteFill();
+  sumFill(); wordsFill(); qirFill(); mutFill(); tafFill(); ahkFill(); noteFill();
 }
 
 // ---------- the general meaning: al-Muyassar ----------
@@ -423,6 +425,8 @@ function mutFill(){ if(!D||!$('mutT')) return; const a=D.ayat[cur];
 
 // ---------- tafsir, one book at a time ----------
 let tseq=0;
+// al-Tarifi's «التفسير والبيان لأحكام القرآن»: its own pages, only for an ayah it treats
+async function ahkFill(){ const a=D.ayat[cur], el=$('ahkT'); if(!window.Tarifi) return; try{ if(await Tarifi.has(a.s,a.a)&&el.isConnected){ $('sAhk').hidden=false; Tarifi.fill(el,a.s,a.a); } }catch(e){} }
 async function tafFill(){ const my=++tseq, a=D.ayat[cur], el=$('tafT'), name=TNAME(tcur);
   el.innerHTML='<div class="small">جارٍ فتح '+esc(name)+'…</div>';
   if(SCANS[tcur]&&SCANS[tcur].ik){ let c=null; try{ c=await ikCut(a,tcur); }catch(e){ if(/dbg=ik/.test(DBG)){ el.innerHTML='<pre dir=ltr>'+esc(String(e&&e.stack||e))+'</pre>'; return; } }
