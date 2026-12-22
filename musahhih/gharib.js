@@ -9,7 +9,7 @@ window.Gharib = (() => {
   // the order the books are shown in: the plainest first
   const ORDER = [491, 1424, 208, 327], FIX = window.GHARIB_FIX || { text: [], word: {}, hamza: '', hold: [], books: [491, 1424], also: [] };
   let IDX = null, LOADING = null, VERSION = '';
-  const LOG = { text: [], word: [], hold: [], hamza: new Map(), marks: new Map(), vowel: new Set() };   // which corrections were laid on (gharib-probe.html checks them)
+  const LOG = { text: [], word: [], hold: [], hamza: new Map(), marks: new Map(), vowel: new Set(), own: new Map(), map: new Map() };   // which corrections were laid on (gharib-probe.html checks them)
   async function raw() {
     let res = null;
     try { const c = await caches.open(CACHE); res = await c.match(URL_); if (!res) { const r = await fetch(URL_); if (!r.ok) throw new Error('http ' + r.status); await c.put(URL_, r.clone()); res = r; } }
@@ -56,11 +56,31 @@ window.Gharib = (() => {
     if (!/﴿[^﴾]*\.\.+﴾?\.?$/.test(m)) m = m.replace(/\s*\.(\s*\.)+$/, b === 491 ? '.' : '');
     return AR(m).replace(/\s*[-–—،؛:]+$/, '').replace(/\s+/g, ' ').trim();
   }
+  // the two older books of the bubble (208, 327): marks of the typed copy taken off, then its words set right
+  const OLD = new Set([208, 327]), LT = '\\u0621-\\u064A';
+  function older(m, b) {
+    m = String(m || '').normalize('NFC').replace(/«\s*[0-9٠-٩]+\s*»/g, ' ').replace(/[\[(]\s*زه\s*[\])]/g, ' ').replace(/[\[(]\s*[0-9٠-٩]+\s*\/\s*[أاب]\s*[\])]/g, ' ').replace(/^\s*[0-9٠-٩]+\s*/, '');
+    if (!/(آي[ةه]|الآي[ةه])\s*[0-9٠-٩]+[\s.]*$/.test(m)) m = m.replace(/\s*[0-9٠-٩]+[\s.]*$/, '');
+    if (b === 208) m = m.replace(/\s*\/\s*/g, ' ');
+    return m.replace(/\[\s+/g, '[').replace(/\s+\]/g, ']').replace(/(^|\s)([بلك])\s+«/g, '$1$2«').replace(/\.(?=[\u0621-\u064A«(﴿])/g, '. ');
+  }
+  // 208 was typed without most of its hamzas and with ه for ة in surahs 2 to 21; the printed book has them all. a word is looked up by its letters
+  const fold = x => x.replace(/[أإآ]/g, 'ا'), MP = new Map();
+  { const Z = FIX.older || {}; for (const w of (Z.a || '').normalize('NFC').split(' ')) if (w) MP.set(fold(w), w); for (const w of (Z.b || '').normalize('NFC').split(' ')) if (w) { MP.set(fold(w), w); MP.set(fold(w).replace(/ة$/, 'ه'), w); MP.set(w.replace(/ة$/, 'ه'), w); } for (const p of (Z.c || '').normalize('NFC').split(' ')) if (p) { const q = p.split('>'); MP.set(q[0], q[1]); } }
+  function spell(tok, at) { const b = bare(tok), w = MP.get(b); if (!w || w === b) return tok; let i = 0, out = ''; for (const c of tok) out += /[\u064B-\u0652\u0670\u0640]/.test(c) ? c : w[i++] || ''; out += w.slice(i); const z = LOG.map.get(tok) || [out, at, 0]; z[2]++; LOG.map.set(tok, z); return out; }
+  const OW = new Map(), esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const b of Object.keys(FIX.own || {})) FIX.own[b].normalize('NFC').split('|').forEach(z => { const i = z.indexOf(' '), k = b + '|' + z.slice(0, i); if (!OW.has(k)) OW.set(k, []); z.slice(i + 1).split(';').forEach(p => { const j = p.indexOf('>'), a = p.slice(0, j); OW.get(k).push([a, p.slice(j + 1), k + ' ' + a]); LOG.own.set(k + ' ' + a, 0); }); });
+  function own(e, k) { for (const [a, z, id] of OW.get(e.b + '|' + k) || []) { const hit = () => LOG.own.set(id, LOG.own.get(id) + 1);
+      if (a[0] === '=') { if (e.m === a.slice(1)) { e.h = 2; hit(); } continue; }
+      if (a[0] === '#') { if (e.t.includes(a.slice(1))) { e.t = e.t.replace(a.slice(1), z); hit(); } continue; }
+      const end = a.endsWith('$'), x = esc(end ? a.slice(0, -1) : a), R = new RegExp((e.b === 208 ? '(^|[^' + LT + '])' : '()') + x + (end ? '$' : e.b === 208 ? '(?![' + LT + '])' : ''), 'g'), t = e.m.replace(R, (q, p) => p + z); if (t !== e.m) { e.m = t; hit(); } } }
   const T_ = new Map(), W_ = new Map(), H_ = new Map(); const push = (M, k, v) => { if (!M.has(k)) M.set(k, []); M.get(k).push(v); };
   FIX.text.forEach((r, i) => push(T_, r[0] + '|' + r[1], [r, i])); FIX.hold.forEach((r, i) => push(H_, r[0] + '|' + r[1], [r, i]));
   const holds = (t, w) => { const n = norm(w); return norm(t).split(/\s+/).some(x => x === n || strip(x) === n || strip(x) === strip(n)); };
   function clean(e, k) {
+    if (OLD.has(e.b)) e.m = older(e.m, e.b);
     e.m = tidy(e.m, e.b); e.t = tidy(e.t, 0);
+    if (OLD.has(e.b)) { const s = +k.split(':')[0]; if (e.b === 208 && s > 1 && s < 22) e.m = e.m.replace(/[\u0621-\u0652\u0670]+/g, t => spell(t, k)); own(e, k); }
     if (e.b === 491) {
       e.m = e.m.replace(/فيِ(?![\u0600-\u06FF])/g, 'فِي').replace(/[\u0621-\u0652\u0670]+/g, t => { if (MK.has(t)) { LOG.marks.set(t, k); return MK.get(t); } return hamza(t, k); });
       for (const [a, z] of VW.get(k) || []) if (e.m.includes(a)) { e.m = e.m.split(a).join(z); LOG.vowel.add(k + ' ' + a); }
