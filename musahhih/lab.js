@@ -90,7 +90,7 @@ window.LabExtra=async function(L){ const q=L.Q; if(!q.get('dump')) return; const
     for(const z of T){ if(z.kind==='insert'&&(z.uth[0]<=0||z.uth[0]>=ay.u.length-1)) continue; if(!errs.some(e=>e.g===z.g&&cl(e)===cl(z))) rows.push([k,z.g,cl(z)+z.op[0],'MISS',(z.exp||'')+'>'+(z.got||z.hg||'')].join(',')); } });
   L.out(rows.join('\n')); document.title='LABDONE '+rows.length; L.st('انتهى'); await new Promise(()=>{}); };
 /* ?cap=1: how much microphone sound is lost while the screen is busy, with the old and the new way of taking it */
-{ const prev=window.LabExtra; window.LabExtra=async L=>{ if(!L.Q.get('cap')) return prev(L); const secs=10, busy=+(L.Q.get('busy')||300);
+{ const $=id=>document.getElementById(id), prev=window.LabExtra; window.LabExtra=async L=>{ if(!L.Q.get('cap')) return prev(L); const secs=10, busy=+(L.Q.get('busy')||300); $('st').innerHTML='<button id="cg">ابدأ</button>'; await new Promise(r=>$('cg').onclick=r);
   for(const way of ['script','worklet']){ const ac=new AudioContext({sampleRate:16000}); await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,1500))]); L.out(way+' state '+ac.state);
     const n=16000*secs, b=ac.createBuffer(1,n,16000), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(i+1)/n*0.9; const s=ac.createBufferSource(); s.buffer=b; const got=[]; let c;
     if(way==='worklet') c=await Engine.capture(ac,s,x=>got.push(Float32Array.from(x))); else { const p=ac.createScriptProcessor(2048,1,1); p.onaudioprocess=e=>got.push(Float32Array.from(e.inputBuffer.getChannelData(0))); s.connect(p); p.connect(ac.destination); c={kind:'script'}; }
