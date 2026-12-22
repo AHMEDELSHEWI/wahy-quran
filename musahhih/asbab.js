@@ -34,7 +34,7 @@
     const R=await Promise.all(pages.map(async lf=>[lf,await geo(lf),await img(lf).catch(()=>{ console.warn('asbab img',lf); return null; })]));
     window.AsbabCut&&(AsbabCut.last=R.map(([lf,g,im])=>[lf,!!g,!!im,g]));
     for(const [lf,g,im] of R){ if(!g||!im) continue; const first=lf===e[3];
-      const y0=first?Math.max(g.bt,e[4]-g.bh*0.45):g.bt, en=E[i+1], lim=en&&en[3]===lf?en[4]:en&&en[3]<lf?0:null, h0=g.hd.find(t=>t>(first?e[4]+g.bh*0.6:g.bt-1)), nx=lim!=null&&(h0==null||lim<h0)?lim:h0, y1=nx!=null?nx-g.bh*0.4:g.bb+g.bh*0.3;
+      const y0=first?Math.max(g.bt,e[4]-g.bh*0.45):g.bt, en=E[i+1], lim=en&&en[3]===lf?(first&&en[4]<=e[4]+g.bh*0.6?null:en[4]):en&&en[3]<lf?0:null, h0=g.hd.find(t=>t>(first?e[4]+g.bh*0.6:g.bt-1)), nx=lim!=null&&(h0==null||lim<h0)?lim:h0, y1=nx!=null?nx-g.bh*0.4:g.bb+g.bh*0.3;
       if(y1-y0>=g.bh*0.8){ const box=document.createElement('div'); box.className='asbpg'; box.appendChild(piece(im,g,y0,y1));
         if(g.ft&&g.fb>g.ft){ const hr=document.createElement('div'); hr.className='asbhr'; box.appendChild(hr); box.appendChild(piece(im,g,g.ft-g.bh*0.25,g.fb+g.bh*0.3)); }
         const cap=document.createElement('div'); cap.className='asbcap'; cap.textContent='صفحة '+(lf+1).toLocaleString('ar-EG')+' من الكتاب'; box.appendChild(cap); out.appendChild(box); }
