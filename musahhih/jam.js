@@ -510,6 +510,8 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 :is(#jamD,#jamB,#jamZ) .ev .lo+.lo,:is(#jamD,#jamB,#jamZ) .ev .bt+.lo{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
 :is(#jamD,#jamB,#jamZ) .nt{font-size:14px;color:var(--soft);line-height:1.8;margin-top:14px}
 #jamD .top .tk{display:flex;gap:6px}
+#jamD .top b,#jamD .top .tk button{white-space:nowrap}
+@media(max-width:440px){#jamD .top{padding-inline:10px;gap:6px}#jamD .top b{font-size:16px}#jamD .top .tk{gap:4px}#jamD .top .tk button{padding-inline:9px;font-size:14px}}
 #jamB{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.10);border-radius:16px 16px 0 0;max-height:46vh;max-height:46dvh;display:flex;flex-direction:column;direction:rtl;padding-bottom:env(safe-area-inset-bottom)}
 #jamB .hd{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:15px}
 #jamB .hd b{color:var(--green);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -692,7 +694,7 @@ function make(D,words,Y,lim,kind,rnd,used){
     const f=line(R.items[0]), c=line(R.items[1]); if(!f||!c||c.lab.length>95) return null; const sn=new Set([c.w+c.lab]), O=[];
     for(const it of mix(R.items.slice(2),rnd)){ const x=line(it); if(!x||x.lab.length>95||sn.has(x.w+x.lab)||x.lab===c.lab&&x.w===c.w) continue; sn.add(x.w+x.lab); O.push(x); if(O.length===3) break; }
     if(O.length<2) return null; const L=mix([Object.assign({ok:1},c),...O],rnd); return {kind,s:words[0].s,a:words[0].a,i:-1,from:R.items[1].from,q:'البند الأول: '+f.nm+'. فما الذي يليه؟',o:L,wide:1}; }
-  const loci=K.loci(D,words), C=[]; for(const l of loci){ if(used&&l.t.k!=='f'&&used.has(l.t.k)) continue; if(loci.some(x=>x!==l&&x.i===l.i&&KIND.has(x.t.k)&&x.t.k!=='ik')) continue; const M=sides(l,Y,lim); if(!M||M.filter(Boolean).length<2) continue; C.push([l,M]); }
+  const loci=K.loci(D,words), C=[]; for(const l of loci){ if(used&&l.t.k!=='f'&&used.has(l.t.k)) continue; if(loci.some(x=>x!==l&&x.i<=l.i+(l.t.e||0)&&x.i+(x.t.k==='ik'?0:x.t.e||0)>=l.i&&KIND.has(x.t.k)&&(x.t.k!=='ik'||x.i!==l.i))) continue; const M=sides(l,Y,lim); if(!M||M.filter(Boolean).length<2) continue; C.push([l,M]); }
   if(!C.length) return null; const [l,M]=pick(C,rnd), F=forms(l,l.i,words,loci).filter(x=>M[x.k]), key=F.map(x=>x.w+'|'+x.lab); if(new Set(key).size<F.length) return null; if(F.some(x=>!x.w)) return null;
   const same=new Set(F.map(x=>x.w)).size<F.length; if(same&&F.some(x=>!x.lab)) return null;
   const base={kind,s:words[0].s,a:words[0].a,i:l.i,e:l.t.e||0,t:l.t,l,K:l.t.k};
@@ -711,7 +713,7 @@ if(typeof module!=='undefined'&&module.exports) module.exports=G.JamQuizCore;
 
 if(typeof window!=='undefined') window.JamQuiz=(function(){
 'use strict';
-const J=()=>window.Jam._, C=()=>window.MushafCtx, KEY='mus.jq', N=10; let D=null, T=null, st={r:'p'}, at0=null;
+const J=()=>window.Jam._, C=()=>window.MushafCtx, KEY='mus.jq', N=+(/[?&]jqn=(\d+)/.exec(location.search)||[0,10])[1], KQ=(/[?&]jqk=(\w+)/.exec(location.search)||[])[1]; let D=null, T=null, st={r:'p'}, at0=null;
 const get=()=>{ try{ return Object.assign({r:'p',bad:[]},JSON.parse(localStorage.getItem(KEY))||{}); }catch(e){ return {r:'p',bad:[]}; } }, put=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} };
 function css(){ J().css(); if(document.getElementById('jamZC')) return; const e=document.createElement('style'); e.id='jamZC'; e.textContent=`
 #jamZ{border:0;padding:0;margin:0 auto;position:fixed;inset:0;width:100%;max-width:720px;height:100vh;height:100dvh;max-height:none;background:#fff;color:var(--ink);direction:rtl}
@@ -762,7 +764,7 @@ function build(D0,again){ const Y=J().SYS(), lim=J().LIM(), P=pool(), Q=[], seen
   const add=q=>{ if(!q||seen.has(q.s+':'+q.a+':'+q.i)) return; seen.add(q.s+':'+q.a+':'+q.i); if(q.K&&q.K!=='f') used.add(q.K); q.id=id(q); Q.push(q); };
   if(again) for(const q of again){ q.o=q.o.slice().sort(()=>R()-.5); delete q.ans; Q.push(q); }
   else { const inP=new Set(P.map(a=>a.s+':'+a.a)); for(const b of st.bad.filter(b=>b.m===J().S.m&&inP.has(b.s+':'+b.a)).slice(0,4)){ const W=words(J().A(b.s,b.a)); for(let t=0;t<40;t++){ const q=JamQuizCore.make(D0,W,Y,lim,b.k,R); if(q&&q.i===b.i){ add(q); break; } } }
-    const kinds=['how','who','how','next','who','how','who','how','next','who']; for(let t=0;Q.length<N&&t<900;t++){ const k=kinds[Q.length], a=P[Math.floor(R()*P.length)]; if(!a) break; const W=words(a); if(k==='next'&&(W.length>13||W.length<3)){ if(t%60) continue; } add(JamQuizCore.make(D0,W,Y,lim,t>400&&k==='next'?'how':k,R,t<500?used:null)); if(t===650) seen.clear(); } }
+    const kinds=KQ?Array(N).fill(KQ):['how','who','how','next','who','how','who','how','next','who']; for(let t=0;Q.length<N&&t<900;t++){ const k=kinds[Q.length], a=P[Math.floor(R()*P.length)]; if(!a) break; const W=words(a); if(k==='next'&&(W.length>13||W.length<3)){ if(t%60) continue; } add(JamQuizCore.make(D0,W,Y,lim,t>400&&k==='next'?'how':k,R,t<500?used:null)); if(t===650) seen.clear(); } }
   return {Q,n:0,ok:0}; }
 async function start(again){ const d=dlg(); seg(); d.querySelector('.pr').innerHTML=''; d.querySelector('.ft').innerHTML=''; const B=d.querySelector('.bd'); B.innerHTML='<div class="qq">جارٍ إعداد الأسئلة…</div>'; const m=J().S.m;
   try{ const x=await J().load(J().file()); if(m!==J().S.m) return; T=build(x,again); }catch(e){ console.warn('jamquiz',e); B.innerHTML='<div class="qq">تعذّر تحميل بيانات القراءات، فتأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; return; }
