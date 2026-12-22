@@ -10,6 +10,7 @@
   const VOLS_TB=[742,765,774,722,742,744,742,768,700,693,720,671,763,693,665,662,701,666,675,684,623,687,625,764].map(n=>[n,-1]);
   const VOLS_QT=[493,511,495,509,498,517,504,512,511,519,481,473,536,459,502,504,500,522,554,513,519,586].map(n=>[n,-1]);
   const VOLS_IK=[[551,-1],[531,-1],[484,-1],[404,-1],[434,-1],[510,-1],[498,-1],[482,-1],[463,-1],[534,-1],[390,-1],[369,-1],[568,-1],[538,-1],[392,-1]];
+  const VOLS_AD=[545,617,797,907,960,807,946].map(n=>[n,-1]);
   const VOLS_WS=[675,392,422,360,472,444,602,597,355,450,367,374,355,487,554].map(n=>[n,-1]);
   const SCANS={
     'ar-tafsir-muyassar':{item:'ozkorallh_20181029_2134',br:['ia803101','ia903101'],dir:'/18/items/ozkorallh_20181029_2134',stem:'ar_tafseer_meesr_b',off:-1,last:604,name:'التفسير الميسر',ed:'نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة'},
@@ -41,6 +42,10 @@
     'ar-tafsir-al-wasit':{item:'01-34867',br:['ia802809','ia902809'],dir:'/31/items/01-34867',
       vols:VOLS_WS,vstem:v=>String(v).padStart(2,'0')+'_'+(34866+v),ik:'data/wasit-idx.json?v=1',cut:1,vocab:'ar-tafsir-al-wasit',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:235,
       name:'التفسير الوسيط للقرآن الكريم',ed:'محمد سيد طنطاوي، دار المعارف'},
+    // Adwa' al-Bayan, Dar Ata'at al-Ilm / Ibn Hazm (archive.org item adwaa_bayan): the author's own seven volumes, to the end of al-Mujadala; data/adwa-idx.json by ik-builder.html?book=ad
+    'adwa-al-bayan':{item:'adwaa_bayan',br:['ia801404','ia601404'],dir:'/29/items/adwaa_bayan',
+      vols:VOLS_AD,vstem:v=>'adwaa_'+v,ik:'data/adwa-idx.json?v=1',cut:1,vocab:'adwa-al-bayan',sparse:1,lastS:58,lastT:'وقف المؤلف رحمه الله في تفسيره عند آخر سورة المجادلة، فلا صفحات لهذه السورة في الكتاب. اختر تفسيرًا آخر.',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
+      name:'أضواء البيان في إيضاح القرآن بالقرآن',ed:'محمد الأمين الشنقيطي'},
     'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
     ,
     // a commentary on a poem: its index (data/sharh-*.json) gives, per bayt, the passage that explains it, already cut
@@ -75,9 +80,12 @@
     keep(key,r.pieces); return {slug,from:g.f,to:g.t,pieces:r.pieces}; }
   // a book of several volumes: [first ayah of each passage, volume, leaf of the scan]
   function vol(slug,v){ const B=SCANS[slug], k=slug+'#'+v; if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,v,stem:B.vstem(v),off:B.vols[v-1][1],last:B.vols[v-1][0]-1-B.vols[v-1][1]}); return k; }
-  async function many(book,s,a){ const B=SCANS[book], I=await index(B.ik), L=I[s-1]||[]; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
+  async function many(book,s,a){ const B=SCANS[book]; if(B.lastS&&s>B.lastS) return {none:B.lastT}; const I=await index(B.ik), L=I[s-1]||[]; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
+    // (a book that does not speak of every ayah: its own text tells whether it has words on this one, and which ayat share them)
+    let ge=0; if(B.sparse){ const V=await Cutter._.vocab(B,s,quranW()), X=V.txt; if(!V.weak){ const x=X[a]; if(!x||!x.trim()) return null; let gs=a; while(X[gs-1]===x) gs--; ge=a; while(X[ge+1]===x) ge++;
+        if(k<0||L[k][0]!==gs){ const E=L[k]||L[0]; return E?{slug:vol(book,E[1]),leaf:E[2],near:1}:null; } } }
     if(k<0) return null;
-    let [f,v,leaf]=L[k]; const slug=vol(book,v), S=SCANS[slug]; let t=k+1<L.length?L[k+1][0]-1:suraLen(s);
+    let [f,v,leaf]=L[k]; const slug=vol(book,v), S=SCANS[slug]; let t=ge||(k+1<L.length?L[k+1][0]-1:suraLen(s));
     let nx=null; const nn=k+1<L.length?[s,L[k+1]]:(I[s]&&I[s][0]?[s+1,I[s][0]]:null);
     if(nn&&nn[1][1]===v){ const M=I[nn[0]-1], j=M.indexOf(nn[1]); nx={s:nn[0],f:nn[1][0],t:j+1<M.length?M[j+1][0]-1:suraLen(nn[0]),pg:nn[1][2]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
@@ -217,6 +225,7 @@
     el.innerHTML='<div class="tsn">جارٍ فتح '+esc(S.name.split(' (')[0])+'…</div>'; let r;
     try{ await data(); r=await find(slug,s,a); }catch(e){ LOG.push(String(e&&e.stack||e)); if(ok()) el.innerHTML='<div class="tsn">يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return null; }
     if(!ok()) return null;
+    if(r&&r.none){ el.innerHTML='<div class="tsn">'+esc(r.none)+'</div>'; return null; }
     if(!r){ el.innerHTML='<div class="tsn">لا يوجد في هذا الكتاب كلام عن هذه الآية. اختر تفسيرًا آخر.</div>'; return null; }
     el.innerHTML=html(r.slug,r); const box=el.querySelector('.tsbox'); box._re=()=>fill(el,slug,s,a,ok); watch(el); return r; }
 
