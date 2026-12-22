@@ -333,8 +333,7 @@ async function fillSess(){ const el=document.getElementById('adwSess'); if(!el) 
 document.addEventListener('click',async e=>{ const b=e.target.closest('[data-sp],[data-ss],[data-sd]'); if(!b) return; const L=await sAll(); const k=+(b.dataset.sp||b.dataset.ss||b.dataset.sd), x=L.find(y=>y.k===k); if(!x) return;
   if(b.dataset.sp){ if(sPlay){ sPlay.pause(); const was=sPlay.dataset.k; sPlay=null; document.querySelectorAll('[data-sp]').forEach(y=>y.textContent='▶ استمع'); if(was==String(k)) return; }
     sPlay=new Audio(URL.createObjectURL(x.v.blob)); sPlay.dataset.k=String(k); b.textContent='❚❚ أوقف'; sPlay.onended=()=>{ b.textContent='▶ استمع'; sPlay=null; }; sPlay.play().catch(()=>{}); }
-  else if(b.dataset.ss){ const ext=/mp4/.test(x.v.blob.type)?'m4a':'webm', f=new File([x.v.blob],'tasmee-'+k+'.'+ext,{type:x.v.blob.type});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:'تسجيل جلسة تسميع'}); }catch(err){} } else { const l=document.createElement('a'); l.href=URL.createObjectURL(f); l.download=f.name; l.click(); } }
+  else if(b.dataset.ss){ await SessRec.sendOne(x.v); }
   else if(b.dataset.sd){ const db=await sdb(); await new Promise(r=>{ const t=db.transaction('s','readwrite'); t.objectStore('s').delete(k); t.oncomplete=r; t.onerror=r; }); fillSess(); } });
 
 window.Adawat={style,setNote,toggleMut,keepSess,fillSess,openSearch,openMarks,openListen,openTest,bar,peek,peekHTML,stopListen,norm,search,parseRef,isMarked};

@@ -237,7 +237,7 @@ public class MainActivity extends Activity {
 
     Lib lib;
     class Lib {
-        @JavascriptInterface public String version() { return "7"; }
+        @JavascriptInterface public String version() { return "8"; }
 
         // ---------- «وِردي» reminders ----------
         /** the page's wirds and the chosen times; kept here so the reminders come even when the app is closed */
@@ -316,6 +316,31 @@ public class MainActivity extends Activity {
         }
 
         /** a copy of the reader's place (page, riwaya, khatmat) kept by the app itself, so it survives if the WebView storage is lost */
+        // «أرسل تسجيل آخر جلسة»: the page hands over one file in pieces (a WebView can neither share nor download it), and Android's own share sheet opens
+        private FileOutputStream shareOut; private File shareFile;
+        @JavascriptInterface public synchronized String shareBegin(String name) {
+            try {
+                if (name == null || !name.matches("[A-Za-z0-9_-]{1,60}\\.[a-z0-9]{1,5}")) return "bad";
+                File d = new File(getCacheDir(), "share"); d.mkdirs();
+                File[] old = d.listFiles(); if (old != null) for (File f : old) f.delete();
+                if (shareOut != null) shareOut.close();
+                shareFile = new File(d, name); shareOut = new FileOutputStream(shareFile); return "ok";
+            } catch (IOException e) { shareOut = null; return "fail"; }
+        }
+        @JavascriptInterface public synchronized String shareChunk(String text) {
+            try { if (shareOut == null || text == null) return "fail"; shareOut.write(text.getBytes("UTF-8")); return "ok"; } catch (IOException e) { return "fail"; }
+        }
+        @JavascriptInterface public synchronized String shareEnd(String mime, String title) {
+            try {
+                if (shareOut == null) return "fail"; shareOut.close(); shareOut = null;
+                final Uri u = Uri.parse("content://" + getPackageName() + ".share/" + shareFile.getName());
+                final Intent i = new Intent(Intent.ACTION_SEND); i.setType(mime); i.putExtra(Intent.EXTRA_STREAM, u); i.putExtra(Intent.EXTRA_SUBJECT, title);
+                i.setClipData(android.content.ClipData.newRawUri(title, u)); i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                runOnUiThread(() -> { try { Intent c = Intent.createChooser(i, title); c.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); startActivity(c); } catch (ActivityNotFoundException ignored) { } });
+                return "ok";
+            } catch (IOException e) { return "fail"; }
+        }
+
         @JavascriptInterface public String keep(String k, String v) {
             if (!okState(k) || v == null || v.length() > 300000) return "bad";
             SharedPreferences.Editor e = statePrefs().edit();

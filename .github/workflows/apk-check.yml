@@ -1,0 +1,17 @@
+name: apk-check
+on:
+  push:
+    branches: [ lab-work ]
+    paths: [ 'musahhih-apk/**', '.github/workflows/apk-check.yml' ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: musahhih-apk }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - working-directory: musahhih-apk
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties && gradle --no-daemon assembleRelease

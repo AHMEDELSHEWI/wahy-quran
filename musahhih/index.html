@@ -2328,7 +2328,7 @@ const Flags=(()=>{ const KEY='mus.flag'; const load=()=>{ try{ return JSON.parse
   const count=()=>Object.keys(load()).length;
   document.addEventListener('click',ev=>{ const b=ev.target.closest&&ev.target.closest('[data-okerr]'); if(!b) return; ev.stopPropagation();
     const [s1,a1,ei]=b.dataset.okerr.split(':').map(Number), k=s1+':'+a1, a=idx[k], e=(SHOWN[k]||[])[ei]; if(!a||!e) return; mark(a,e);
-    lastErrs[k]=(lastErrs[k]||[]).filter(x=>x!==e); render(); document.querySelectorAll('.ecnt[data-k="'+k+'"]').forEach(el=>el.textContent=cntLine(lastErrs[k])); const card=b.closest('.err'); if(card){ card.classList.add('okd'); card.innerHTML='<div class="small">✓ أزلتُ هذه العلامة من «'+esc(mutWords(a)[wordOfChar(a,e.uth[0])]||'')+'». وإن ظهرت مرة أخرى في المكان نفسه فستكون «راجِع» فقط، لا خطأ.</div>'; } },true);
+    lastErrs[k]=(lastErrs[k]||[]).filter(x=>x!==e); render(); document.querySelectorAll('.ecnt[data-k="'+k+'"]').forEach(el=>el.textContent=cntLine(lastErrs[k])); const card=b.closest('.err'); if(card){ card.classList.add('okd'); card.innerHTML='<div class="small">✓ أزلتُ هذه العلامة من «'+esc(mutWords(a)[wordOfChar(a,e.uth[0])]||'')+'». وإن ظهرت مرة أخرى في المكان نفسه فستكون «راجِع» فقط، لا خطأ.</div><div style="margin-top:6px"><button class="go" data-sendsess="1">أرسل التسجيل</button></div>'; } },true);
   return {apply,mark,count};
 })();
 let DEMO=false;
@@ -2457,7 +2457,7 @@ $('run').onclick=async ()=>{
 };
 
 // ---------- live ----------
-let live=null, LOC=null, EXTRA=[], TAY=null, PRE={}, HOLD=null;
+let LASTLAG=null, live=null, LOC=null, EXTRA=[], TAY=null, PRE={}, HOLD=null;
 function preName(a){ return a.a===1?'الاستعاذة':'البسملة'; }
 function drawPre(){ const el=$('pre'); if(!el) return; let h=''; for(const k of ['0:1','0:2']){ const p=PRE[k]; if(!p) continue; const c=p.state==='r'?'red':p.state==='y'?'yellow':p.state==='d'?'done':'sel'; h+='<button class="chip '+c+'" data-pre="'+k+'">'+(k==='0:1'?'الاستعاذة':'البسملة')+(p.state==='l'?' …':p.state==='d'?' ✓':p.state==='r'?' ✗':' ؟')+'</button>'; } el.innerHTML=h; el.style.display=h?'':'none'; }
 function pageOf(a){ const g=ayat.indexOf(a)+1; let p=1; while(p<604&&D.pages[p+1]<=g) p++; return p; }
@@ -2469,15 +2469,24 @@ const SessRec=(()=>{ let mr=null, parts=[], t0=0, keys=new Set();
   let stopped=null, mtype='';
   function stop(){ if(!mr){ stopped=null; return; } const m=mr; mr=null; mtype=m.mimeType; stopped=new Promise(r=>{ m.onstop=r; try{ m.stop(); }catch(e){ r(); } setTimeout(r,1500); }); }
   async function finish(){ if(!stopped) return; await stopped; stopped=null; if(!parts.length) return; const m={mimeType:mtype}; const blob=new Blob(parts,{type:m.mimeType||'audio/webm'});
-    const rep={at:new Date(t0).toISOString(),secs:Math.round((Date.now()-t0)/1000),riwaya:Riw.cur(),ua:navigator.userAgent,ns:NS(),ayat:[...keys].map(k=>{ const a=idx[k]; return {ayah:k,text:a?a.u:'',errs:(lastErrs[k]||[]).map(e=>({sev:e.sev,kind:e.kind,word:a&&e.uth?a.u.slice(e.uth[0],e.uth[1]):'',exp:e.exp,got:e.got,check:e.check}))}; })};
+    const rep={at:new Date(t0).toISOString(),secs:Math.round((Date.now()-t0)/1000),riwaya:Riw.cur(),wajh:(window.RiwX&&RiwX.wajhOf?RiwX.wajhOf(Riw.cur()):null),engine:Engine.VERSION||'',lag:LASTLAG,ua:navigator.userAgent,ns:NS(),ayat:[...keys].map(k=>{ const a=idx[k]; return {ayah:k,text:a?a.u:'',errs:(lastErrs[k]||[]).map(e=>({sev:e.sev,kind:e.kind,word:a&&e.uth?a.u.slice(e.uth[0],e.uth[1]):'',exp:e.exp,got:e.got,check:e.check,weight:e.weight,flagged:e.flagged}))}; })};
     await idbPut('lastSess',{blob,rep}); if(window.Adawat) Adawat.keepSess(blob,rep); const b=$('sendRec'); if(b) b.hidden=false; }
-  async function send(){ const v=await idbGet('lastSess'); if(!v){ alert('لا يوجد تسجيل محفوظ بعد. سمِّع أولًا ثم أوقف التسميع.'); return; }
-    const ext=/mp4/.test(v.blob.type)?'m4a':'webm', stamp=v.rep.at.slice(0,16).replace(/[:T]/g,'-');
-    const fa=new File([v.blob],'tasmee-'+stamp+'.'+ext,{type:v.blob.type}), fj=new File([JSON.stringify(v.rep,null,1)],'tasmee-'+stamp+'.json',{type:'application/json'});
-    if(navigator.canShare&&navigator.canShare({files:[fa,fj]})){ try{ await navigator.share({files:[fa,fj],title:'تسجيل جلسة تسميع'}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
-    for(const f of [fa,fj]){ const a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=f.name; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),1500); } }
-  return {start,stop,finish,seen,send};
+  // one file holds the sound and the marks (and which marks the reader said were wrong): easy to send, and nothing gets lost on the way
+  const b64=bl=>new Promise((r,j)=>{ const f=new FileReader(); f.onload=()=>r(String(f.result).split(',')[1]||''); f.onerror=j; f.readAsDataURL(bl); });
+  async function pack(v){ const keys=new Set((v.rep.ayat||[]).map(x=>x.ayah)); let F={}; try{ F=JSON.parse(localStorage.getItem('mus.flag'))||{}; }catch(e){}
+    const wrong=Object.values(F).filter(o=>keys.has(o.s+':'+o.a)&&o.t>=Date.parse(v.rep.at)).map(o=>({ayah:o.s+':'+o.a,word:o.word,kind:o.kind}));
+    return JSON.stringify({format:'musahhih-session-1',rep:v.rep,readerSaysRight:wrong,audio:{type:v.blob.type,base64:await b64(v.blob)}}); }
+  async function sendOne(v){ const stamp=v.rep.at.slice(0,16).replace(/[:T]/g,'-'), name='tasmee-'+stamp+'.txt', ttl='تسجيل جلسة تسميع', txt=await pack(v), L=window.MusahhihLib;
+    if(L&&typeof L.shareBegin==='function'){ let ok=L.shareBegin(name)==='ok'; for(let i=0;ok&&i<txt.length;i+=262144) ok=L.shareChunk(txt.slice(i,i+262144))==='ok'; if(ok&&L.shareEnd('text/plain',ttl)==='ok') return; }
+    else if(L){ alert('هذه النسخة من التطبيق لا ترسل التسجيل. افتح «المزيد»، ثم «تحديث البرنامج»، ثم أعد الإرسال.'); return; }
+    const f=new File([txt],name,{type:'text/plain'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:ttl}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),1500); }
+  async function send(){ const v=await idbGet('lastSess'); if(!v){ alert('لا يوجد تسجيل محفوظ بعد. سمِّع أولًا ثم أوقف التسميع.'); return; } await sendOne(v); }
+  document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-sendsess]')){ e.stopPropagation(); if(live){ alert('أوقف التسميع أولًا، ثم أرسل التسجيل.'); return; } send(); } });
+  return {start,stop,finish,seen,send,sendOne};
 })();
+window.SessRec=SessRec;
 // the phone's own noise suppression treats a held vowel as noise and fades it: off unless the reader turns it on
 const NS=()=>{ try{ return localStorage.getItem('mus.ns')==='1'; }catch(e){ return false; } };
 { const b=document.getElementById('nsBox'); if(b){ b.checked=NS(); b.onchange=()=>{ try{ localStorage.setItem('mus.ns',b.checked?'1':'0'); }catch(e){} }; } }
@@ -2540,7 +2549,7 @@ function handleStep(r){
     Tas.watch(a,doneUpto[k]);
   }
   if(r.lag!=null&&live){ live.lags.push(r.lag+0.5); if(live.lags.length>8) live.lags.shift();
-    const avg=live.lags.reduce((x,y)=>x+y,0)/live.lags.length;
+    const avg=live.lags.reduce((x,y)=>x+y,0)/live.lags.length; LASTLAG=+avg.toFixed(2);
     $('lat').textContent='الكلمة تُصحَّح بعد حوالي '+AR(avg.toFixed(1))+' ثانية من نطقها. الكلمة التي تقرؤها الآن لا تُحكم حتى تكملها.'+(r.slow?' جهازك أبطأ من قراءتك، فسيتأخر التصحيح قليلًا ولن يضيع. تمهّل أو أغلق التطبيقات الأخرى.':''); }
   render();
 }
