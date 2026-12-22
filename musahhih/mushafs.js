@@ -192,7 +192,7 @@
 
   // id: "archive item" or "item/book"; t: title; fb: how to open the whole file (the old viewer); start: page to open at
   async function open(id,t,fb,start){ await data(); await lib(); cur=M[id]; if(!cur) return false; [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
-    $('mrT').textContent=t; W.classList.add('on','bars'); $('mrV').classList.remove('zoom'); zload(); $('mrZ').textContent=Z>1?'↺':'🔍';
+    $('mrT').textContent=t; W.classList.add('on','bars'); try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){} hbtn(); $('mrV').classList.remove('zoom'); zload(); $('mrZ').textContent=Z>1?'↺':'🔍';
     if(pdf){ try{ pdf.destroy(); }catch(e){} pdf=null; } ownB=window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey(); // his own copy (picked once in the book window) is drawn at the file's own resolution
     let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once
     if(!p){ try{ p=+X().page()||+localStorage.getItem('mus.page')||0; }catch(e){ try{ p=+localStorage.getItem('mus.page')||0; }catch(e2){} } }   // the page on the screen now, then the saved one if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||1; }catch(e){ p=1; } }

@@ -153,5 +153,7 @@ function paint(cv,r,opt){ opt=opt||{}; const W=opt.w||1200,H=Math.round(W*r.ar);
   for(const h of opt.holes||[]) x.clearRect(h[0]*W,h[1]*H,(h[2]-h[0])*W,(h[3]-h[1])*H);
   cv.style.opacity=opt.alpha||1; }
 if(typeof window!=='undefined') window.HideMap={VER,edition,page,have,paint,spec,TC:tpl};
+// for trying it: ?hmt=1&riw=warsh&page=300[&hide=1] or &lib=ITEM[&hide=1]
+try{ const q=typeof location!=='undefined'?new URLSearchParams(location.search):null; if(q&&q.get('hmt')) addEventListener('load',()=>setTimeout(async()=>{ const p=+q.get('page')||1; if(q.get('lib')){ try{ localStorage.setItem('mus.lib.hide',q.get('hide')?'1':'0'); }catch(e){} await MushafReader.ready(); MushafReader.open(q.get('lib'),q.get('lib'),null,p); return; } if(q.get('riw')){ Riw.set(q.get('riw')); setView('imgriw'); } if(q.get('hide')&&!hidden) document.getElementById('hideBtn').click(); },2500)); }catch(e){}
 if(typeof module!=='undefined') module.exports={reader,VER};
 })();
