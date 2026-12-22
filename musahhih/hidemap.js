@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=5;
+const VER=6;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -56,7 +56,7 @@ function paperMap(D,box,local){ const {data,W}=D,[x0,y0,x1,y1]=box,NX=local?24:1
   return {nx:NX,ny:NY,c:out.map(c=>c.map(Math.round))}; }
 // one page. o: {tpl:[grey values], sil:[outline], F:edition, lines:[['S',n]|['B',n]|0,...], want:number of ayah numbers in Hafs's count, open:page 1 or 2}
 function read(D,o){ const {W,H}=D, F=o.F||{}, fr=frame(D,F), N=(x,y)=>[+(x/W).toFixed(5),+(y/H).toFixed(5)], nx=v=>+(v/W).toFixed(5), ny=v=>+(v/H).toFixed(5); const out={v:VER,ar:+(H/W).toFixed(4),st:{}};
-  const an=F.n&&F.lr?(F.n[3]-F.n[1])*H/((F.n[2]-F.n[0])*W)/15/F.lr:1; out.st.an=+an.toFixed(3);   /* a scan served squeezed in height: its ornaments are squeezed as much */ const pts=mkT(o.tpl); if(o.open) return opening(D,o,fr,pts,out,nx,ny,an);
+  const na=F.na||F.n, an=na&&F.lr?(na[3]-na[1])*H/((na[2]-na[0])*W)/15/F.lr:1; out.st.an=+an.toFixed(3);   /* a scan served squeezed in height: its ornaments are squeezed as much */ const pts=mkT(o.tpl); if(o.open) return opening(D,o,fr,pts,out,nx,ny,an);
   if(fr.err) return {err:fr.err,dbg:fr.dbg}; const C=canon(D,fr,CW,an), lh=(fr.b-fr.t)/15, Y=c=>(c-C.P)/C.sy+C.y0, X=c=>(c-C.P)/C.s+C.x0;
   let q=find(C,pts,0.5); const strong=q.filter(c=>c[0]>0.7).length; let cut=0.7; for(let i=0;i<q.length;i++) q[i].r=Math.floor((Y(q[i][2])-fr.t)/lh);
   // a number printed faint or touched by a letter scores lower: taken too when fewer than expected were found and it stands well above the rest
@@ -80,12 +80,12 @@ function opening(D,o,fr,pts,out,nx,ny,an){ const {data,W,H}=D,N=o.F.n; const who
   const dark=new Uint8Array(W*H); for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=(y*W+x)*4,l=lum(data,i),g=bgAt(x,y); if(l<g) dark[y*W+x]=1; }
   // thin cracks in the rim (a scan's joints) are closed to the filling: it runs over paper a little away from the dark, then comes back up to it
   const spread=(M,r)=>{ const t=new Uint8Array(W*H),o=new Uint8Array(W*H); for(let y=0;y<H;y++){ let z=-1e9; const q=y*W; for(let x=0;x<W;x++){ if(M[q+x]) z=x; if(x-z<=r) t[q+x]=1; } z=1e9; for(let x=W-1;x>=0;x--){ if(M[q+x]) z=x; if(z-x<=r) t[q+x]=1; } } for(let x=0;x<W;x++){ let z=-1e9; for(let y=0;y<H;y++){ if(t[y*W+x]) z=y; if(y-z<=r) o[y*W+x]=1; } z=1e9; for(let y=H-1;y>=0;y--){ if(t[y*W+x]) z=y; if(z-y<=r) o[y*W+x]=1; } } return o; };
-  const rr=Math.max(1,Math.round(W/700)), wall=spread(dark,rr);
+  const rr=Math.max(1,Math.round(W/700)), solid=o.F.sp?(()=>{ /* paper printed with a fine screen of dots: the dots are no wall */ const m=dark.slice(),z=new Uint8Array(W*H),q=[],L=W*0.006; for(let j=0;j<W*H;j++){ if(!dark[j]||z[j]) continue; q.length=0; q.push(j); z[j]=1; let i=0,ax=W,bx=0,ay=H,by=0; while(i<q.length){ const k=q[i++],x=k%W,y=k/W|0; if(x<ax)ax=x; if(x>bx)bx=x; if(y<ay)ay=y; if(y>by)by=y; for(const d of [1,-1,W,-W]){ const t=k+d; if(t>=0&&t<W*H&&dark[t]&&!z[t]){ z[t]=1; q.push(t); } } } if(bx-ax<L&&by-ay<L) for(const k of q) m[k]=0; } return m; })():dark, wall=spread(solid,rr);
   const X0=N?Math.max(2,whole.l):2,X1=N?Math.min(W-3,whole.r):W-3;
   const fill=new Uint8Array(W*H),st=[]; for(const c of orn){ const cx=X(c[1]),cy=Y(c[2]),R=c[3]/C.s; for(let a=0;a<24;a++) for(const k of [21,23,25,28]){ const x=Math.round(cx+Math.cos(a/12*Math.PI)*k*R),y=Math.round(cy+Math.sin(a/12*Math.PI)*k*R*1.1*an),j=y*W+x; if(x>0&&y>0&&x<W&&y<H&&!wall[j]&&!fill[j]){ fill[j]=1; st.push(j); } } }
   const oy=orn.map(c=>Y(c[2])),ox=orn.map(c=>X(c[1])),lhh=TH*orn[0][3]/C.sy*1.5, y0=Math.max(1,Math.min(...oy)-lhh*3),y1=Math.min(H-2,Math.max(...oy)+lhh*(o.F.hl?0.75:1.6));
   while(st.length){ const j=st.pop(),x=j%W,y=j/W|0; if(y<y0||y>y1||x<X0||x>X1) continue; for(const k of [j-1,j+1,j-W,j+W]) if(!wall[k]&&!fill[k]&&k%W>1){ fill[k]=1; st.push(k); } }
-  for(let n=0;n<rr+1;n++){ const add=[]; for(let y=Math.max(1,Math.floor(y0));y<=Math.min(H-2,y1);y++) for(let x=1;x<W-1;x++){ const j=y*W+x; if(!fill[j]&&!dark[j]&&(fill[j-1]||fill[j+1]||fill[j-W]||fill[j+W])) add.push(j); } for(const j of add) fill[j]=1; }
+  for(let n=0;n<rr+1;n++){ const add=[]; for(let y=Math.max(1,Math.floor(y0));y<=Math.min(H-2,y1);y++) for(let x=1;x<W-1;x++){ const j=y*W+x; if(!fill[j]&&!solid[j]&&(fill[j-1]||fill[j+1]||fill[j-W]||fill[j+W])) add.push(j); } for(const j of add) fill[j]=1; }
   // the ground of the text: the filled paper with the lines of writing it goes round. A dark piece that lies in it is writing; the rim lies outside it
   const RC=Math.round(lhh*0.6), up=spread(fill,RC), inv=new Uint8Array(W*H); for(let j=0;j<W*H;j++) inv[j]=up[j]?0:1; const out2=spread(inv,RC);
   const lab=new Int32Array(W*H),Q=[]; const run=[]; const hid=new Uint8Array(W*H); let hc=0,big=0,n=0; const inOrn=(x,y)=>orn.some(c=>{ const R=c[3]/C.s, u=Math.round((x-X(c[1]))/R+TW/2-.5), v=Math.round((y-Y(c[2]))/R/an+TH/2-.5); return u>=0&&v>=0&&u<TW&&v<TH&&o.sil[v*TW+u]===1; });
@@ -108,8 +108,8 @@ function opening(D,o,fr,pts,out,nx,ny,an){ const {data,W,H}=D,N=o.F.n; const who
   const hd=hid.slice(); for(let y=2;y<H-2;y++) for(let x=2;x<W-2;x++) if(hid[y*W+x]) for(let b=-2;b<=2;b++) for(let a=-2;a<=2;a++) if(fill[(y+b)*W+x+a]||hid[(y+b)*W+x+a]) hd[(y+b)*W+x+a]=1; for(let y=0;y<H;y++){ let a=-1; for(let x=0;x<=W;x++){ const f=x<W&&hd[y*W+x]&&!inOrn(x,y); if(f&&a<0) a=x; if(!f&&a>=0){ run.push(y,a,x-a); a=-1; } } }
   let fx0=W,fx1=0,fy0=H,fy1=0; for(let y=Math.ceil(y0);y<y1;y+=3) for(let x=0;x<W;x+=3) if(fill[y*W+x]){ if(x<fx0) fx0=x; if(x>fx1) fx1=x; if(y<fy0) fy0=y; if(y>fy1) fy1=y; }
   // the rim ends where a clear strip of paper follows it on each side
-  const rim=()=>{ const g=Math.max(3,Math.round(W*0.007)), ya=Math.max(0,Math.floor(Math.min(...oy)-lhh)),yb=Math.min(H-1,Math.ceil(Math.max(...oy)+lhh)); const col=x=>{ let n=0; for(let y=ya;y<=yb;y++) n+=dark[y*W+x]; return n/(yb-ya+1); }, rw=y=>{ let n=0; for(let x=fx0;x<=fx1;x++) n+=dark[y*W+x]; return n/(fx1-fx0+1); };
-    const go=(f,a,d,lim)=>{ let c=0,seen=0,i=a; for(;i>=0&&i<lim;i+=d){ if(f(i)>0.05){ seen++; c=0; } else c++; if(seen>g&&c>=g) return i-d*c; } return Math.max(0,Math.min(lim-1,i)); };
+  const rim=()=>{ const g=Math.max(3,Math.round(W*(o.F.g||0.007))), ya=Math.max(0,Math.floor(Math.min(...oy)-lhh)),yb=Math.min(H-1,Math.ceil(Math.max(...oy)+lhh)); const col=x=>{ let n=0; for(let y=ya;y<=yb;y++) n+=dark[y*W+x]; return n/(yb-ya+1); }, rw=y=>{ let n=0; for(let x=fx0;x<=fx1;x++) n+=dark[y*W+x]; return n/(fx1-fx0+1); };
+    const go=(f,a,d,lim)=>{ let c=0,seen=0,i=a; for(;i>=0&&i<lim;i+=d){ if(f(i)>0.06){ seen++; c=0; } else c++; if(seen>g&&c>=g) return i-d*c; } return Math.max(0,Math.min(lim-1,i)); };
     return [nx(go(col,fx0,-1,W)),ny(go(rw,fy0,-1,H)),nx(go(col,fx1,1,W)),ny(go(rw,fy1,1,H))]; };
   const box=[fx0,Math.floor(y0),Math.max(fx1,fx0+10),Math.ceil(y1)]; Object.assign(out,{run,rw:W,rh:H,orn:orn.map(c=>[nx(X(c[1])),ny(Y(c[2])),+(c[3]/C.s/W).toFixed(6),+(c[3]/C.sy/H).toFixed(6)]),ban:[],bas:[],frame:[nx(box[0]),ny(box[1]),nx(box[2]),ny(box[3])],pm:paperMap(D,box,!o.F.hl),pg:paperMap(D,[0,0,W-1,H-1],false)}); if(N) out.outer=rim(); else if(!fr.err) out.outer=[nx(fr.ol),ny(fr.ot),nx(fr.or),ny(fr.ob)]; Object.assign(out.st,{hid:hc,big}); return out; }
 return {read,frame,canon,find,mkT,ncc,paperMap,TW,TH,CW}; }
@@ -119,8 +119,8 @@ const TPL={"kuw":["/////////////////////////////////////////////////////////////
 // whether its margins hold the text's own words with the readings (big), or coloured patches on the words (hl)
 const DAM=['bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334','bbbbbbbbbbbbbbbbbbbbb191016_1334','bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333','vvvvvvvvvvvvvvvvvvvvvvv91016_1332','20191016_20191016_1330','zzzzzzzzzzzzzzzzzzzzz16_20191016_1331','xxxxxxxxxxxxxxxxxxxx_1331','20191016_20191bbbbbbbbbbbbbbbbbbbbbb','vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv016_1332','201910xxxxxxxxxxxxxxxxxxxxxx016_1332','mashaf-khalf-an-hamzat-min-alshshatibia-hd','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz','20vvvvvvvvvvvvvvvvvvvvvvvvv_1333','20191016_vvvvvvvvvvvvvvvvvvvvvvvvvvvv','20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333'];
 const ED={musshaf_kuweit:{t:'kuw',lr:.1144,big:1,n:[[.598,.077,.937,.494],[.060,.072,.402,.495]]},'114543':{t:'kam',lr:.1073,big:1,n:[[.560,.073,.967,.527],[.032,.079,.439,.530]]},'140710_202aaaaaaaaaaaaaaaaaaaaaaaaaa':{t:'sha',lr:.1073,big:1,n:[[.562,.077,.943,.485],[.058,.077,.437,.484]]},
-  '20210506_20210506_1355':{t:'sug',lr:.1068,big:1,n:[[.436,.076,.903,.592],[.104,.072,.571,.590]]},'sa71mir_gmail_201603':{t:'kub',lr:.1094,big:1,n:[[.649,.035,.954,.375],[.029,.021,.338,.362]]},'20251001_20251001_0658':{t:'sab',lr:.1156,big:1,n:[[.387,.076,.904,.596],[.109,.076,.628,.596]]},
-  'sa71mir_gmail_20160331_2034':{t:'mas',lr:.117,big:1,hl:1,n:[[.573,.036,.959,.451],[.045,.034,.431,.448]]},'quran-al-hifz-al-muyassar':{t:'muy',lr:.117,big:1,hl:1,n:[[.280,.074,.932,.833],[.067,.070,.717,.834]]},Quran22s:{t:'tib',lr:.1069,big:1,up:1,n:[[.280,.121,.930,.848],[.069,.124,.721,.850]]},Quran21s:{t:'tib',lr:.1069,big:1,up:1,n:[[.529,.047,.931,.449],[.068,.043,.475,.446]]},taysir:{t:'dam',lr:.1021}};
+  '20210506_20210506_1355':{t:'sug',lr:.1068,big:1,n:[[.436,.076,.903,.592],[.104,.072,.571,.590]]},'sa71mir_gmail_201603':{t:'kub',lr:.1094,big:1,n:[[.649,.035,.954,.375],[.029,.021,.338,.362]]},'20251001_20251001_0658':{t:'sab',lr:.1156,big:1,sp:1,hl1:1,n:[[.387,.076,.904,.596],[.109,.076,.628,.596]]},
+  'sa71mir_gmail_20160331_2034':{t:'mas',lr:.117,big:1,hl:1,n:[[.573,.036,.959,.451],[.045,.034,.431,.448]],n1:[[.500,.098,.868,.505],[.142,.098,.523,.505]]},'quran-al-hifz-al-muyassar':{t:'muy',lr:.117,big:1,hl:1,n:[[.280,.074,.932,.833],[.067,.070,.717,.834]]},Quran22s:{t:'tib',lr:.1069,big:1,up:1,g:.004,n:[[.280,.121,.930,.848],[.069,.124,.721,.850]]},Quran21s:{t:'tib',lr:.1069,big:1,up:1,g:.004,n:[[.529,.047,.931,.449],[.068,.043,.475,.446]]},taysir:{t:'dam',lr:.1021}};
 for(const d of DAM) ED[d]={t:'dam',lr:.1037};
 const edition=id=>{ const k=String(id||''); return ED[k]||(k.startsWith('tay')?ED.taysir:null); };
 const TW=36,TH=46,TC={}; function tpl(t){ if(TC[t]) return TC[t]; const b=atob(TPL[t][0]), v=[]; for(let i=0;i<b.length;i++){ const c=b.charCodeAt(i); v.push(c===255?null:c); } const s=atob(TPL[t][1]), k=new Array(TW*TH).fill(0); for(let i=0;i<k.length;i++) k[i]=(s.charCodeAt(i>>3)>>(i&7))&1;
@@ -146,7 +146,7 @@ const MEM=new Map(),PEND=new Map();
 async function page(o){ const E=edition(o.id); if(!E||o.p<1) return {err:'unknown'}; const key=o.key+':h'+VER; if(!o.fresh&&MEM.has(key)) return MEM.get(key); if(PEND.has(key)) return PEND.get(key);
   const pr=(async()=>{ if(!o.fresh){ const r=await get(key); if(r&&r.v===VER){ r.t=E.t; r.big=E.big; r.up=E.up; MEM.set(key,r); return r; } }
     let urls=o.urls||[]; const aw=E.big?1500:1000; if(o.arch&&!o.el){ try{ urls=(await window.WordMap.archiveUrls(...o.arch)).concat(urls); }catch(e){} if(E.big) urls=urls.map(u=>u.replace('/full/1000,','/full/1500,').replace('_w1000.jpg','_w1500.jpg').replace('&w=1000','&w=1500')); }
-    const T=tpl(E.t), el0=typeof o.el==='function'?await o.el():o.el, bmp=el0?await createImageBitmap(el0):null, m=await run({urls,bmp,aw,o:Object.assign({tpl:T.v,sil:T.k,F:{lr:E.lr,hl:E.hl,op:E.op,n:E.n&&E.n[o.p%2]}},spec(o.p,o.lines,o.idx))},bmp?[bmp]:[]);
+    const T=tpl(E.t), el0=typeof o.el==='function'?await o.el():o.el, bmp=el0?await createImageBitmap(el0):null, m=await run({urls,bmp,aw,o:Object.assign({tpl:T.v,sil:T.k,F:{lr:E.lr,hl:E.hl||(o.p<3&&E.hl1),op:E.op,sp:E.sp,g:E.g,na:E.n&&E.n[o.p%2],n:E.n&&(o.p<3&&E.n1?E.n1:E.n)[o.p%2]}},spec(o.p,o.lines,o.idx))},bmp?[bmp]:[]);
     if(!m.r||m.r.err) return {err:(m.r&&m.r.err)||m.err||'empty',dbg:m.r&&(m.r.dbg||m.r.st)}; const r=m.r; put(key,r); r.t=E.t; r.big=E.big; r.up=E.up; r.src=m.u; MEM.set(key,r); return r; })();
   PEND.set(key,pr); try{ return await pr; } finally{ PEND.delete(key); } }
 const have=key=>MEM.get(key+':h'+VER)||null;
