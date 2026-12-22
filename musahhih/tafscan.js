@@ -292,7 +292,8 @@
     const P=String(q||'').split(/\s\/\s|\.\.+\s*\(|\(إلى/).filter(x=>nmz(x).length>4); for(const x of P){ const r=one(x); if(r) return r; } for(const x of P) for(const y of x.split(/\s{3,}|\.{3,}|…/)){ const r=one(y); if(r) return r; } const h=nmz(P[0]); return (h.length>56&&one(h.slice(0,36)))||[0,0]; }
   async function sharh(k,q,n){ n=+n||0; if(!n){ let bs=0; for(const m of String(k).split(' ')) if(SHARH[m]){ const [b,s]=await baytNo(m,q); if(b&&s>bs){ bs=s; n=b; k=m; } } } const B=SHARH[k]; if(!B||!n) return null; const I=await index(B.ix), g=I.b[n-1]; if(g==null) return null;
     const pieces=[]; for(const i of (Array.isArray(g)?g:[g])) for(const p of I.g[i]) pieces.push(p); if(!pieces.length) return null;
-    const S=SCANS[B.b]; return {slug:B.b,n,pieces,first:1,label:'شرح البيت من «'+S.short+'»'}; }
+    const S=SCANS[B.b], T=pieces.filter(p=>!p[5]&&p[0]===pieces[0][0]), few=T.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.15;   // (a page that holds only the bayt's own line brings the next page with it)
+    return {slug:B.b,n,pieces,first:few?2:1,label:'شرح البيت من «'+S.short+'»'}; }
   if(window.customElements&&!customElements.get('bayt-sharh')){
     const see=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(L=>{ for(const e of L) if(e.isIntersecting){ see.unobserve(e.target); e.target.open(); } },{rootMargin:'200px 0px'}):null;
     customElements.define('bayt-sharh',class extends HTMLElement{
