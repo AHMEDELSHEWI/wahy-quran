@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=12;
+const VER=13;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -114,7 +114,7 @@ function opening(D,o,fr,pts,out,nx,ny,an){ const {data,W,H}=D,N=o.F.n; const who
   const rim=()=>{ const g=Math.max(3,Math.round(W*(o.F.g||0.007))), ya=Math.max(0,Math.floor(Math.min(...oy)-lhh)),yb=Math.min(H-1,Math.ceil(Math.max(...oy)+lhh)); const col=x=>{ let n=0; for(let y=ya;y<=yb;y++) n+=dark[y*W+x]; return n/(yb-ya+1); }, rw=y=>{ let n=0; for(let x=fx0;x<=fx1;x++) n+=dark[y*W+x]; return n/(fx1-fx0+1); };
     const go=(f,a,d,lim)=>{ let c=0,seen=0,i=a; for(;i>=0&&i<lim;i+=d){ if(f(i)>0.06){ seen++; c=0; } else c++; if(seen>g&&c>=g) return i-d*c; } return Math.max(0,Math.min(lim-1,i)); };
     return [nx(go(col,fx0,-1,W)),ny(go(rw,fy0,-1,H)),nx(go(col,fx1,1,W)),ny(go(rw,fy1,1,H))]; };
-  const box=[fx0,Math.floor(y0),Math.max(fx1,fx0+10),Math.ceil(y1)]; Object.assign(out,{run,rw:W,rh:H,orn:orn.map(c=>[nx(X(c[1])),ny(Y(c[2])),+(c[3]/C.s/W).toFixed(6),+(c[3]/C.sy/H).toFixed(6)]),ban:[],bas:[],frame:[nx(box[0]),ny(box[1]),nx(box[2]),ny(box[3])],pm:paperMap(D,box,!o.F.hl),pg:paperMap(D,[0,0,W-1,H-1],false)}); if(N) out.outer=rim(); else if(o.F.oo) out.mg=[[W*0.004,(o.F.oo[0]-0.008)*W],[(o.F.oo[2]+0.008)*W,W*0.996]].map(([a,b])=>{ /* a note in the margin beside the frame: its own place is covered, in the margin's own paper */ a=Math.max(0,Math.round(a)); b=Math.min(W-1,Math.round(b)); let x0=W,x1=0,y0=H,y1=0,n=0; const v=[]; const rowN=y=>{ let c=0; for(let x=a;x<=b;x++) c+=dark[y*W+x]; return c; };
+  const box=[fx0,Math.floor(y0),Math.max(fx1,fx0+10),Math.ceil(y1)]; Object.assign(out,{run,rw:W,rh:H,orn:orn.map(c=>[nx(X(c[1])),ny(Y(c[2])),+(c[3]/C.s/W).toFixed(6),+(c[3]/C.sy/H).toFixed(6)]),ban:[],bas:[],frame:[nx(box[0]),ny(box[1]),nx(box[2]),ny(box[3])],pm:paperMap(D,box,!o.F.hl),pg:paperMap(D,[0,0,W-1,H-1],false)}); if(N) out.outer=rim(); else if(o.F.oo) out.mg=[[W*0.004,(o.F.oo[0]-0.016)*W],[(o.F.oo[2]+0.016)*W,W*0.996]].map(([a,b])=>{ /* a note in the margin beside the frame: its own place is covered, in the margin's own paper */ a=Math.max(0,Math.round(a)); b=Math.min(W-1,Math.round(b)); let x0=W,x1=0,y0=H,y1=0,n=0; const v=[]; const rowN=y=>{ let c=0; for(let x=a;x<=b;x++) c+=dark[y*W+x]; return c; };
       for(let y=Math.round(H*0.12);y<H*0.9;y++){ const c=rowN(y); if(!c||c>(b-a)*0.75) continue; for(let x=a;x<=b;x++) if(dark[y*W+x]&&(dark[y*W+x+1]||dark[y*W+W+x])){ n++; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } } if(n<W*0.06) return 0;
       for(let y=y0;y<=y1;y+=2) for(let x=a;x<=b;x+=2) if(!dark[y*W+x]) v.push([lum(data,(y*W+x)*4),(y*W+x)*4]); v.sort((p,q)=>p[0]-q[0]); const m=v[Math.floor(v.length*0.6)]; if(!m) return 0; const g=W*0.008; return [nx(Math.max(0,x0-g)),ny(y0-g),nx(Math.min(b+1,x1+g)),ny(y1+g),data[m[1]],data[m[1]+1],data[m[1]+2]]; }).filter(Boolean); else if(!fr.err) out.outer=[nx(fr.ol),ny(fr.ot),nx(fr.or),ny(fr.ob)]; Object.assign(out.st,{hid:hc,big}); return out; }
 return {read,frame,canon,find,mkT,ncc,paperMap,TW,TH,CW}; }
