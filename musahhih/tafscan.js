@@ -247,7 +247,7 @@
     try{ await data(); r=await find(slug,s,a); }catch(e){ LOG.push(String(e&&e.stack||e)); if(ok()) el.innerHTML='<div class="tsn">يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return null; }
     if(!ok()) return null;
     if(r&&r.none){ el.innerHTML='<div class="tsn">'+esc(r.none)+'</div>'; return null; }
-    if(!r){ el.innerHTML='<div class="tsn">'+(S.gh?'لم نجد موضع هذه الآية في صفحات الكتاب.':'لا يوجد في هذا الكتاب كلام عن هذه الآية. اختر تفسيرًا آخر.')+'</div>'; return null; }
+    if(!r){ el.innerHTML='<div class="tsn">'+(S.gh?'لم نجد موضع هذه الآية في صفحات الكتاب.':S.pick?'لم نجد لهذه الآية موضعًا مستقلًا في هذا الكتاب، فهو يجمع ما تكلم عليه من الآيات. اختر تفسيرًا آخر.':'لا يوجد في هذا الكتاب كلام عن هذه الآية. اختر تفسيرًا آخر.')+'</div>'; return null; }
     el.innerHTML=html(r.slug,r); const box=el.querySelector('.tsbox'); box._re=()=>fill(el,slug,s,a,ok); watch(el); return r; }
 
   // the name of a book of meanings: a tap on it opens the book's own page at the ayah, under the meaning

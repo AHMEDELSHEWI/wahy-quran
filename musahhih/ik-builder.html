@@ -55,6 +55,7 @@ async function heads(L,V,X){ const d=await fetch('data/hafs.json?v=2').then(r=>r
     for(const [n,v,f,q] of up) if(v>best[n]){ c.f.set(n,[f,q]); best[n]=v; bi[n]=k; } });
   let K=[], e=-1, bv=0; for(let n=0;n<NN;n++) if(best[n]>bv){ bv=best[n]; e=n; } for(let p=e>=0?[e,bi[e]]:null;p;){ const c=C[p[1]], g=c.f.get(p[0]); K.push(c); c.n=p[0]; c.bs=g[1]; p=g[0]; } K.reverse(); const n1=K.filter(c=>c.bs>0.5).length;
   K.forEach(c=>{ const x=ALL[c.n]; c.s=x[0]; c.a=x[1]; c.k=c.s*1000+c.a; let t=c.a; while(A[c.s][t+1]){ let n=0; for(const x of A[c.s][t+1]) if(c.Q.has(x)) n++; if(n/(A[c.s][t+1].size||1)<0.6) break; t++; } c.t=t; });
+  K.forEach(c=>{ if(c.su===c.s&&c.nu.length>1&&c.nu[0]===c.a&&c.nu[1]>c.a&&c.nu[1]<A[c.s].length&&c.nu[1]-c.a<31) c.t=Math.max(c.t,c.nu[1]); }); K=K.filter(c=>c.bs>=0.1);
   log('sure '+n1+' weak '+K.filter(c=>c.bs<0.15).length+' named '+C.filter(c=>c.su).length+' named and left '+C.filter(c=>c.su&&!K.includes(c)).length);
   log('LEFT '+C.filter(c=>c.su&&!K.includes(c)).slice(0,30).map(c=>V[L[c.i].v].vol+'.'+L[c.i].leaf+' '+NM[c.su-1]+':'+c.nu.join('/')).join(' | ')); log(K.map(c=>c.s+':'+c.a+' '+V[L[c.i].v].vol+'.'+L[c.i].leaf+' '+c.bs.toFixed(2)+(c.su?' '+NM[c.su-1]+c.nu.join('/'):'')).join(' | '));
   const rows={}; let last=0; for(const c of K){ if(c.k===last) continue; last=c.k; const l=L[c.i]; (rows[c.s]=rows[c.s]||[]).push(c.a+'.'+V[l.v].vol+'.'+l.leaf+'.'+l.y+(c.t>c.a?'.'+c.t:'')); }
