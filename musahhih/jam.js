@@ -505,7 +505,7 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 :is(#jamD,#jamB) .ev{border-inline-start:3px solid var(--green);padding:4px 10px;font-size:15px;line-height:1.8}
 :is(#jamD,#jamB) .ev .bt{margin-top:6px;font-size:17px;line-height:2;text-align:center}
 :is(#jamD,#jamB) .ev .bt small{display:block;color:var(--soft);font-size:13px;line-height:1.5}
-:is(#jamD,#jamB) .ev .shb{font:inherit;font-size:14px;line-height:1.5;padding:4px 16px;margin:4px 0 2px;border:1px solid #cfe3d6;border-radius:16px;background:#fff;color:#1f5f35}
+:is(#jamD,#jamB) .ev .shb{font:inherit;font-size:14px;line-height:1.5;min-height:32px;padding:2px 12px;margin:0;margin-inline-start:10px;border:1px solid #cfe3d6;border-radius:16px;background:#fff;color:#1f5f35}
 :is(#jamD,#jamB) .ev bayt-sharh{text-align:start;font-size:15px}
 :is(#jamD,#jamB) .ev .lo+.lo,:is(#jamD,#jamB) .ev .bt+.lo{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
 :is(#jamD,#jamB) .nt{font-size:14px;color:var(--soft);line-height:1.8;margin-top:14px}
@@ -600,11 +600,11 @@ async function evid(b){ const d=b.closest('.it'), it=R.items[+b.dataset.n]; if(s
   const lim=LIM(), sn={}; let rv=0;
   for(const z of b.dataset.z.split(',')){ const l=R.loci[+z], t=l.t, h=whoH(l,lim); if(t.r) rv=1;
     e.insertAdjacentHTML('beforeend','<div class="lo">'+h+'</div>');
-    for(const x of t.b||[]){ if(sn[x]) continue; sn[x]=1; const k=x[0]==='S'?'shatibiyya':x[0]==='D'?'durrah':'tayyiba'; try{ const L=await matn(k), v=L[+x.slice(1)]; if(v) e.insertAdjacentHTML('beforeend','<div class="bt">'+esc(v[0])+'<br>'+esc(v[1])+'<small>'+(k==='shatibiyya'?'الشاطبية':k==='durrah'?'الدرة':'الطيبة')+'، البيت '+AR(x.slice(1))+'</small>'+(window.TafScan&&TafScan.hasSharh&&TafScan.hasSharh(k)?'<button class="shb" data-sh="'+k+'" data-no="'+x.slice(1)+'">الشرح</button>':'')+'</div>'); }catch(q){} } }
+    for(const x of t.b||[]){ if(sn[x]) continue; sn[x]=1; const k=x[0]==='S'?'shatibiyya':x[0]==='D'?'durrah':'tayyiba'; try{ const L=await matn(k), v=L[+x.slice(1)]; if(v) e.insertAdjacentHTML('beforeend','<div class="bt">'+esc(v[0])+'<br>'+esc(v[1])+'<small>'+(k==='shatibiyya'?'الشاطبية':k==='durrah'?'الدرة':'الطيبة')+'، البيت '+AR(x.slice(1))+(window.TafScan&&TafScan.hasSharh&&TafScan.hasSharh(k)?'<button class="shb" data-sh="'+k+'" data-no="'+x.slice(1)+'">الشرح</button>':'')+'</small></div>'); }catch(q){} } }
   try{ const H=innerHeight; if(e.getBoundingClientRect().bottom>H) e.scrollIntoView({block:e.offsetHeight>H*.6?'start':'nearest'}); }catch(x){}
   if(rv) e.insertAdjacentHTML('beforeend','<div class="rv" style="display:inline-block;white-space:normal">للمراجعة على شيخك</div>'); }
 
-function sharh(b){ const e=document.createElement('bayt-sharh'); e.setAttribute('m',b.dataset.sh); e.setAttribute('n',b.dataset.no); b.replaceWith(e); }
+function sharh(b){ const e=document.createElement('bayt-sharh'); e.setAttribute('m',b.dataset.sh); e.setAttribute('n',b.dataset.no); const t=b.closest('.bt'); b.remove(); t.after(e); }
 function click(e){ const t=e.target, b=t.closest('button,[data-w],[data-f]'); if(!b) return; const x=b.dataset; if(x.sh){ sharh(b); return; }
   if(x.h!=null){ const o=HT[+x.h]; dlg().querySelector('#jamH').innerHTML=''; dlg().querySelector('#jamQ').value=''; set(o); return; }
   if(x.pk){ pick=pick===x.pk?'':x.pk; grp=-1; head(); return; }
