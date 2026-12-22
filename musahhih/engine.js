@@ -857,5 +857,5 @@
     }
     return { lp: out, T: Tall, V };
   }
-  root.Engine = { VERSION: 33, capture, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 34, capture, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
