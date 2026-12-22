@@ -32,7 +32,7 @@ const FC={}; async function files(b){ if(FC[b.i]) return FC[b.i]; const it=b[1];
   return FC[b.i]=L; }
 
 let dl=null, st={g:-1,q:'',p:0,b:null}, starts=[0], T=0;
-const CSS='#wqD{width:100vw;max-width:680px;height:100dvh;max-height:none;margin:0 auto;border:0;border-radius:0;padding:0;background:#fff;color:#1d2b24;overflow:hidden}#wqD[open]{display:flex;flex-direction:column}'
+const CSS='#wqD{width:100%;max-width:680px;height:100dvh;max-height:none;margin:0 auto;border:0;border-radius:0;padding:0;background:#fff;color:#1d2b24;overflow:hidden}#wqD[open]{display:flex;flex-direction:column}'
  +'#wqD .wt{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px}#wqD .wt b{flex:1;font-size:18px;color:#17603a;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'
  +'#wqD button{font:inherit;cursor:pointer}#wqD .wt button,#wqD .wn button{min-height:38px;padding:4px 14px;border-radius:11px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35;font-weight:700;font-size:15px}#wqD .wn button:disabled{opacity:.35}'
  +'#wqD .ws{padding:0 12px 8px}#wqD .ws input{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #cfe3d6;border-radius:12px;padding:6px 14px;font:inherit;font-size:16px;background:#fff;color:inherit}'
@@ -58,7 +58,7 @@ function draw(){ const B=dl.querySelector('#wqB'), N=dl.querySelector('#wqN'), H
   if(!L){ const c=D.g.map((_,i)=>D.b.filter(b=>b[0]===i).length); B.innerHTML='<div class="wg">'+D.g.map((g,i)=>'<button type="button" data-g="'+i+'"><span>'+esc(g)+'</span><small>'+AR(c[i])+'</small></button>').join('')+'</div>'; const r=Math.ceil(D.g.length/2), w=B.firstChild; w.style.gridTemplateRows='repeat('+r+',minmax(0,64px))';
     N.innerHTML='<span>'+books(D.b.length)+' من المكتبة الوقفية (waqfeya.net)</span>'; return; }
   if(!L.length){ B.innerHTML='<div class="we">لا يوجد كتاب بهذه الكلمات.<br>جرِّب كلمة أقصر من اسم الكتاب أو اسم المؤلف.</div>'; return; }
-  B.innerHTML=''; const s=starts[st.p]||0, top=B.getBoundingClientRect(); let i=s; for(;i<L.length;i++){ const b=L[i], e=document.createElement('button'); e.type='button'; e.className='wr'; e.dataset.b=b.i; const x=info(b), y=extra(b);
+  B.innerHTML=''; N.innerHTML='<button type="button" disabled>السابقة</button>'; const s=starts[st.p]||0, top=B.getBoundingClientRect(); let i=s; for(;i<L.length;i++){ const b=L[i], e=document.createElement('button'); e.type='button'; e.className='wr'; e.dataset.b=b.i; const x=info(b), y=extra(b);
     e.innerHTML='<b>'+esc(b[2])+'</b>'+(x?'<span>'+esc(x)+'</span>':'')+(y?'<span>'+esc(y)+'</span>':''); B.append(e); if(e.getBoundingClientRect().bottom>top.bottom+1&&i>s){ e.remove(); break; } }
   if(i<L.length) starts[st.p+1]=i; else starts.length=st.p+1;
   N.innerHTML='<button type="button" data-p="-1"'+(st.p?'':' disabled')+'>السابقة</button><span>'+(L.length===i-s?books(L.length):AR(s+1)+' إلى '+AR(i)+' من '+AR(L.length))+'</span><button type="button" data-p="1"'+(i<L.length?'':' disabled')+'>التالية</button>'; }

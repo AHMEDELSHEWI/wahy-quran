@@ -408,7 +408,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=15"></script><script src="riwpage.js?v=10"></script>
 <script src="mushafs.js?v=19"></script><script src="ulama.js?v=4"></script>
 <script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=5"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=1"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
-<script src="wordrules.js?v=3"></script><script src="tafsir.js?v=5"></script><script src="ada.js?v=5"></script><script src="durus.js?v=14"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=5"></script><script src="jam.js?v=10"></script><script src="waqf.js?v=1"></script>
+<script src="wordrules.js?v=3"></script><script src="tafsir.js?v=5"></script><script src="ada.js?v=5"></script><script src="durus.js?v=14"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=5"></script><script src="jam.js?v=10"></script><script src="waqf.js?v=2"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -1925,7 +1925,7 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
   bookTapInit();
   $('zPg').onclick=()=>{ if(!doc) return; const v=prompt('اكتب رقم الصفحة (من ١ إلى '+AR(doc.numPages)+')'); const n=parseInt(String(v||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)),10); if(n>=1&&n<=doc.numPages){ const f=$('dmV').querySelector('.pg'); $('dmV').scrollTop=(n-1)*(f.offsetHeight+6); } };
   function online(id){ const [item,book]=id.split('/'); $('dmV').hidden=true; $('dmZ').hidden=true; $('dmTabs').hidden=true; const F=$('dmF'); F.hidden=false;
-    F.src=book?'https://archive.org/details/'+item+'/'+encodeURIComponent(book)+'/mode/1up?ui=embed&wrapper=false':'https://archive.org/embed/'+item; }
+    F.src=book?'https://archive.org/details/'+item+'/'+encodeURIComponent(book)+'/mode/1up?ui=embed&view=theater&wrapper=false':'https://archive.org/embed/'+item; }
   function local(i){ stopPoll(); $('dmP').hidden=true; const F=$('dmF'); F.src='about:blank'; F.hidden=true; $('dmV').hidden=false;
     $('dmN').textContent='محفوظ على جهازك بجودته الأصلية، ويعمل دون اتصال. للتكبير اضغط «+»، ولتنتقل إلى صفحة اضغط رقمها.';
     const T=$('dmTabs'); T.hidden=files.length<2; T.innerHTML=files.length<2?'':files.map((f,j)=>'<button class="go'+(j===i?' on':'')+'" data-i="'+j+'">الملف '+AR(j+1)+'</button>').join('');
