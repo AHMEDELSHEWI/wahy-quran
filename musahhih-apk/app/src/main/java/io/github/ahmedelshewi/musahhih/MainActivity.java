@@ -119,7 +119,7 @@ public class MainActivity extends Activity {
             }
 
             @Override
-            public void onPageStarted(WebView v, String url, Bitmap icon) { if (immersiveOn) setImmersive(false); }   // a reload never leaves the status bar hidden
+            public void onPageStarted(WebView v, String url, Bitmap icon) { if (immersiveOn) hideStatusBar(false); }   // a reload never leaves the status bar hidden
 
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) {
@@ -240,7 +240,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String version() { return "9"; }
 
         /** auto-scroll hides the phone's status bar while it runs (his ask Dec 22: nothing on the screen but the pages and its control bar) */
-        @JavascriptInterface public void immersive(final boolean on) { runOnUiThread(() -> setImmersive(on)); }
+        @JavascriptInterface public void immersive(final boolean on) { runOnUiThread(() -> hideStatusBar(on)); }
 
         // ---------- «وِردي» reminders ----------
         /** the page's wirds and the chosen times; kept here so the reminders come even when the app is closed */
@@ -723,7 +723,7 @@ public class MainActivity extends Activity {
     boolean immersiveOn = false;
 
     /** status bar hidden (a swipe from the top shows it for a moment); the navigation bar and the Back gesture stay */
-    void setImmersive(boolean on) {
+    void hideStatusBar(boolean on) {
         immersiveOn = on;
         try {
             if (Build.VERSION.SDK_INT >= 30) {
@@ -743,7 +743,7 @@ public class MainActivity extends Activity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus && immersiveOn) setImmersive(true);
+        if (hasFocus && immersiveOn) hideStatusBar(true);
     }
 
     @Override
