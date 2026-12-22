@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=3;
+const VER=5;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -70,7 +70,7 @@ function read(D,o){ const {W,H}=D, F=o.F||{}, fr=frame(D,F), N=(x,y)=>[+(x/W).to
   Object.assign(out.st,{how:fr.how,n:orn.length,min:orn.length?+Math.min(...orn.map(c=>c[0])).toFixed(2):0,next:q[orn.length]?+q.filter(c=>!orn.includes(c)&&!ban.some(b=>Y(c[2])>b[0]&&Y(c[2])<b[1])).map(c=>c[0]).concat(0)[0].toFixed(2):0,lr:+((fr.b-fr.T0)/w/15).toFixed(4),lr2:+((fr.b-fr.t)/w/15).toFixed(4)});
   return out; }
 // pages 1 and 2: the paper inside the rim is filled from beside the ayah numbers; what the filling goes round is the text
-function opening(D,o,fr,pts,out,nx,ny,an){ const {data,W,H}=D,N=o.F.n; const whole=N?(()=>{ const w=(N[2]-N[0])*W,h=(N[3]-N[1])*H; return {l:Math.max(0,N[0]*W-w*0.08),r:Math.min(W-1,N[2]*W+w*0.08),t:Math.max(0,N[1]*H-h*0.06),b:Math.min(H-1,N[3]*H+h*0.06),w}; })():fr.err?{l:0,t:0,r:W-1,b:H-1,w:W}:{l:fr.l,t:Math.max(0,Math.min(fr.T0,fr.ot)),r:fr.r,b:Math.min(H-1,fr.ob),w:fr.w}; const o1=o.F.op||(N?[0.7,0.85,1.02,1.22,1.45]:0)||[0.42,0.5,0.6,0.75,0.9,1.05,1.2,1.4]; let best=null; const want=o.want;
+function opening(D,o,fr,pts,out,nx,ny,an){ const {data,W,H}=D,N=o.F.n; const whole=N?(()=>{ const w=(N[2]-N[0])*W,h=(N[3]-N[1])*H; return {l:Math.max(0,N[0]*W-w*0.08),r:Math.min(W-1,N[2]*W+w*0.08),t:Math.max(0,N[1]*H-h*0.06),b:Math.min(H-1,N[3]*H+h*0.2),w}; })():fr.err?{l:0,t:0,r:W-1,b:H-1,w:W}:{l:fr.l,t:Math.max(0,Math.min(fr.T0,fr.ot)),r:fr.r,b:Math.min(H-1,fr.ob),w:fr.w}; const o1=o.F.op||(N?[0.7,0.85,1.02,1.22,1.45]:0)||[0.42,0.5,0.6,0.75,0.9,1.05,1.2,1.4]; let best=null; const want=o.want;
   for(const S of o1){ const C=canon(D,whole,Math.round(CW/S),an), q=find(C,pts,0.5), s=q.slice(0,want).reduce((a,c)=>a+c[0],0)-(q[want]?q[want][0]*0.5:0); if(!best||s>best.s) best={s,q,S,C}; }
   const q=best.q, C=best.C, orn=q.slice(0,want).filter(c=>c[0]>0.45), Y=c=>(c-C.P)/C.sy+C.y0, X=c=>(c-C.P)/C.s+C.x0;
   Object.assign(out.st,{open:1,S:best.S,n:orn.length,min:orn.length?+orn[orn.length-1][0].toFixed(2):0,next:q[want]?+q[want][0].toFixed(2):0}); if(!orn.length) return {err:'no numbers',st:out.st};
@@ -79,21 +79,31 @@ function opening(D,o,fr,pts,out,nx,ny,an){ const {data,W,H}=D,N=o.F.n; const who
   const bgAt=(x,y)=>{ let m=0; const i=Math.min(gw-1,x/B|0),j=Math.min(gh-1,y/B|0); for(let b=-1;b<=1;b++) for(let a=-1;a<=1;a++){ const I=i+a,J=j+b; if(I>=0&&J>=0&&I<gw&&J<gh) m=Math.max(m,mx[J*gw+I]); } const own=mx[j*gw+i]; return own<m*0.45?m*0.8:Math.min(m*0.8,own*0.87); };   // a coloured disc beside lighter paper: the spot's own cell counts
   const dark=new Uint8Array(W*H); for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=(y*W+x)*4,l=lum(data,i),g=bgAt(x,y); if(l<g) dark[y*W+x]=1; }
   // thin cracks in the rim (a scan's joints) are closed to the filling: it runs over paper a little away from the dark, then comes back up to it
-  const rr=Math.max(1,Math.round(W/700)), wall=new Uint8Array(W*H); { const t=new Uint8Array(W*H); for(let y=0;y<H;y++){ let z=-99; for(let x=0;x<W;x++){ if(dark[y*W+x]) z=x; if(x-z<=rr) t[y*W+x]=1; } z=1e9; for(let x=W-1;x>=0;x--){ if(dark[y*W+x]) z=x; if(z-x<=rr) t[y*W+x]=1; } } for(let x=0;x<W;x++){ let z=-99; for(let y=0;y<H;y++){ if(t[y*W+x]) z=y; if(y-z<=rr) wall[y*W+x]=1; } z=1e9; for(let y=H-1;y>=0;y--){ if(t[y*W+x]) z=y; if(z-y<=rr) wall[y*W+x]=1; } } }
+  const spread=(M,r)=>{ const t=new Uint8Array(W*H),o=new Uint8Array(W*H); for(let y=0;y<H;y++){ let z=-1e9; const q=y*W; for(let x=0;x<W;x++){ if(M[q+x]) z=x; if(x-z<=r) t[q+x]=1; } z=1e9; for(let x=W-1;x>=0;x--){ if(M[q+x]) z=x; if(z-x<=r) t[q+x]=1; } } for(let x=0;x<W;x++){ let z=-1e9; for(let y=0;y<H;y++){ if(t[y*W+x]) z=y; if(y-z<=r) o[y*W+x]=1; } z=1e9; for(let y=H-1;y>=0;y--){ if(t[y*W+x]) z=y; if(z-y<=r) o[y*W+x]=1; } } return o; };
+  const rr=Math.max(1,Math.round(W/700)), wall=spread(dark,rr);
   const X0=N?Math.max(2,whole.l):2,X1=N?Math.min(W-3,whole.r):W-3;
   const fill=new Uint8Array(W*H),st=[]; for(const c of orn){ const cx=X(c[1]),cy=Y(c[2]),R=c[3]/C.s; for(let a=0;a<24;a++) for(const k of [21,23,25,28]){ const x=Math.round(cx+Math.cos(a/12*Math.PI)*k*R),y=Math.round(cy+Math.sin(a/12*Math.PI)*k*R*1.1*an),j=y*W+x; if(x>0&&y>0&&x<W&&y<H&&!wall[j]&&!fill[j]){ fill[j]=1; st.push(j); } } }
   const oy=orn.map(c=>Y(c[2])),ox=orn.map(c=>X(c[1])),lhh=TH*orn[0][3]/C.sy*1.5, y0=Math.max(1,Math.min(...oy)-lhh*3),y1=Math.min(H-2,Math.max(...oy)+lhh*(o.F.hl?0.75:1.6));
   while(st.length){ const j=st.pop(),x=j%W,y=j/W|0; if(y<y0||y>y1||x<X0||x>X1) continue; for(const k of [j-1,j+1,j-W,j+W]) if(!wall[k]&&!fill[k]&&k%W>1){ fill[k]=1; st.push(k); } }
   for(let n=0;n<rr+1;n++){ const add=[]; for(let y=Math.max(1,Math.floor(y0));y<=Math.min(H-2,y1);y++) for(let x=1;x<W-1;x++){ const j=y*W+x; if(!fill[j]&&!dark[j]&&(fill[j-1]||fill[j+1]||fill[j-W]||fill[j+W])) add.push(j); } for(const j of add) fill[j]=1; }
-  // the dark pieces wholly inside the filled paper
-  const lab=new Int32Array(W*H),Q=[],keep=[]; let n=0; const run=[]; const NB=[1,-1,W,-W,W+1,W-1,-W+1,-W-1];
-  const hid=new Uint8Array(W*H); let hc=0,big=0; const inOrn=(x,y)=>orn.some(c=>{ const R=c[3]/C.s, u=Math.round((x-X(c[1]))/R+TW/2-.5), v=Math.round((y-Y(c[2]))/R/an+TH/2-.5); return u>=0&&v>=0&&u<TW&&v<TH&&o.sil[v*TW+u]===1; });
+  // the ground of the text: the filled paper with the lines of writing it goes round. A dark piece that lies in it is writing; the rim lies outside it
+  const RC=Math.round(lhh*0.6), up=spread(fill,RC), inv=new Uint8Array(W*H); for(let j=0;j<W*H;j++) inv[j]=up[j]?0:1; const out2=spread(inv,RC);
+  const lab=new Int32Array(W*H),Q=[]; const run=[]; const hid=new Uint8Array(W*H); let hc=0,big=0,n=0; const inOrn=(x,y)=>orn.some(c=>{ const R=c[3]/C.s, u=Math.round((x-X(c[1]))/R+TW/2-.5), v=Math.round((y-Y(c[2]))/R/an+TH/2-.5); return u>=0&&v>=0&&u<TW&&v<TH&&o.sil[v*TW+u]===1; });
+  const own=(ax,ay,bx,by)=>inOrn((ax+bx)/2,(ay+by)/2)&&bx-ax<40*orn[0][3]/C.s;
+  // first the pieces the filling goes all the way round
   for(let y=Math.ceil(y0);y<y1;y++) for(let x=1;x<W-1;x++){ const j=y*W+x; if(fill[j]||lab[j]) continue; n++; Q.length=0; Q.push(j); lab[j]=n; let i=0,ax=x,bx=x,ay=y,by=y,edge=0; while(i<Q.length){ const k=Q[i++],kx=k%W,ky=k/W|0; if(kx<ax)ax=kx; if(kx>bx)bx=kx; if(ky<ay)ay=ky; if(ky>by)by=ky; if(kx<2||kx>W-3||ky<=y0||ky>=y1){ edge=1; continue; } for(const d of [1,-1,W,-W]){ const t=k+d; if(!fill[t]&&!lab[t]){ lab[t]=n; Q.push(t); } } }
-    if(edge||by-ay>lhh*2.1||bx-ax>whole.w*0.75){ big++; continue; } if(inOrn((ax+bx)/2,(ay+by)/2)&&bx-ax<40*orn[0][3]/C.s) continue; for(const k of Q) hid[k]=1; hc+=Q.length; }
+    if(edge||by-ay>lhh*2.1||bx-ax>whole.w*0.75){ big++; continue; } if(own(ax,ay,bx,by)) continue; for(const k of Q) hid[k]=1; hc+=Q.length; }
+  // then the writing that comes close to the rim, or runs together over a whole line: its own ink, where it lies in the text's ground
+  const lb2=new Uint8Array(W*H), ya=Math.max(Math.ceil(y0),Math.floor(Math.min(...oy)-lhh*(o.bas||!o.F.hl?1.5:0.62))); for(let y=ya;y<y1;y++) for(let x=1;x<W-1;x++){ const j=y*W+x; if(!dark[j]||hid[j]||lb2[j]) continue; Q.length=0; Q.push(j); lb2[j]=1; let i=0,ax=x,bx=x,ay=y,by=y,inn=0; while(i<Q.length){ const k=Q[i++],kx=k%W,ky=k/W|0; if(!out2[k]) inn++; if(kx<ax)ax=kx; if(kx>bx)bx=kx; if(ky<ay)ay=ky; if(ky>by)by=ky; if(kx<2||kx>W-3||ky<2||ky>H-3) continue; for(const d of [1,-1,W,-W]){ const t=k+d; if(dark[t]&&!lb2[t]){ lb2[t]=1; Q.push(t); } } }
+    if(inn<Q.length*0.9||by-ay>lhh*1.6||bx-ax>whole.w*0.6||own(ax,ay,bx,by)) continue; for(const k of Q) hid[k]=1; hc+=Q.length; }
+  // nothing above the first line is text: the heading there stays
+  if(!o.bas&&o.F.hl) hid.fill(0,0,Math.max(0,Math.floor(Math.min(...oy)-lhh*0.62))*W);
+  // the small light spaces inside and between the letters go with them
+  { const g=spread(hid,rr*2+2); for(let j=0;j<W*H;j++) if(g[j]&&!dark[j]&&!fill[j]&&!out2[j]) hid[j]=1; }
   // the basmala under the heading on page 2 stays: the first line of text there
   if(o.bas){ const r=new Float32Array(H); for(let y=0;y<H;y++) for(let x=0;x<W;x++) r[y]+=hid[y*W+x]; const first=Math.min(...oy); let a=-1; for(let y=0;y<first-lhh*0.45;y++) if(r[y]>0){ if(a<0) a=y; } if(a>=0){ let v=1e9,b=a; for(let y=Math.round(first-lhh*0.95);y<first-lhh*0.4;y++) if(r[y]<=v){ v=r[y]; b=y; } for(let y=0;y<=b;y++) hid.fill(0,y*W,(y+1)*W); out.st.bas=1; } }
   // an edition that marks words with coloured patches (al-Ma'sarawi's, al-Hifz al-Muyassar): the whole paper inside the rim is covered, or the patches would show where the words are
-  if(o.F.hl){ const yb=out.st.bas?Math.min(...oy)-lhh*0.45:0; for(let y=Math.ceil(Math.max(y0,yb));y<y1;y++) for(let x=0;x<W;x++) if(fill[y*W+x]) hid[y*W+x]=1; }
+  if(o.F.hl){ const yb=Math.min(...oy)-lhh*(out.st.bas?0.45:0.62); for(let y=Math.ceil(Math.max(y0,yb));y<y1;y++) for(let x=0;x<W;x++) if(fill[y*W+x]) hid[y*W+x]=1; }
   // two pixels round each letter go with it; kept as runs of each row
   const hd=hid.slice(); for(let y=2;y<H-2;y++) for(let x=2;x<W-2;x++) if(hid[y*W+x]) for(let b=-2;b<=2;b++) for(let a=-2;a<=2;a++) if(fill[(y+b)*W+x+a]||hid[(y+b)*W+x+a]) hd[(y+b)*W+x+a]=1; for(let y=0;y<H;y++){ let a=-1; for(let x=0;x<=W;x++){ const f=x<W&&hd[y*W+x]&&!inOrn(x,y); if(f&&a<0) a=x; if(!f&&a>=0){ run.push(y,a,x-a); a=-1; } } }
   let fx0=W,fx1=0,fy0=H,fy1=0; for(let y=Math.ceil(y0);y<y1;y+=3) for(let x=0;x<W;x+=3) if(fill[y*W+x]){ if(x<fx0) fx0=x; if(x>fx1) fx1=x; if(y<fy0) fy0=y; if(y>fy1) fy1=y; }
@@ -149,7 +159,7 @@ function paint(cv,r,opt){ opt=opt||{}; const W=opt.w||1200,H=Math.round(W*r.ar);
   const s=sprite(r.t); x.globalCompositeOperation='destination-out'; for(const o of r.orn){ const u=o[2]*W,v=o[3]*H; x.drawImage(s,o[0]*W-(TW/2+1)*u,o[1]*H-(TH/2+1)*v,(TW+2)*u,(TH+2)*v); } x.globalCompositeOperation='source-over';
   // the margins repeat the text's words with their readings, so they are covered with it; the frame, its page number and the line above it stay
   if(r.outer){ const g=cells(r.pg),[ol,ot,or,ob]=r.outer.map((v,i)=>v*(i%2?H:W)),pad=(c-a)*(r.st&&r.st.open?0.012:0.05), box=(x0,y0,x1,y1)=>{ if(x1-x0<2||y1-y0<2) return; x.save(); x.beginPath(); x.rect(x0,y0,x1-x0,y1-y0); x.clip(); x.drawImage(g,0,0,W,H); x.restore(); };
-    const y0=r.up?0:ot, y1=r.big?H:Math.min(H,ob+pad*0.3); box(0,y0,Math.max(0,ol-pad),y1); box(Math.min(W,or+pad),y0,W,y1); if(r.big) box(Math.max(0,ol-pad),ob+pad,Math.min(W,or+pad),H); if(r.up) box(Math.max(0,ol-pad),0,Math.min(W,or+pad),ot-pad); }
+    const op=r.st&&r.st.open, y0=r.up?0:Math.floor(op?Math.max(0,ot-H*0.03):ot), xl=Math.floor(Math.max(0,ol-pad)), xr=Math.ceil(Math.min(W,or+pad)), yb=Math.ceil(ob+pad), y1=r.big?Math.min(H,yb+1):Math.min(H,ob+pad*0.3); box(0,y0,xl,y1); box(xr,y0,W,y1); if(r.big) box(0,yb,W,H); if(r.up) box(xl,0,xr,Math.floor(ot-pad)); }
   for(const h of opt.holes||[]) x.clearRect(h[0]*W,h[1]*H,(h[2]-h[0])*W,(h[3]-h[1])*H);
   cv.style.opacity=opt.alpha||1; }
 if(typeof window!=='undefined') window.HideMap={VER,edition,page,have,paint,spec,TC:tpl};
