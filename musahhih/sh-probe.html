@@ -1,0 +1,8 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>sharh probe</title><style>body{margin:8px;background:#fff;font:17px system-ui}</style></head><body><div id="b"></div>
+<script src="cutter.js?v=58"></script><script src="tafscan.js?v=7"></script>
+<script>
+// A test page, not part of the program: ?m=shatibiyya&n=201,202 shows the commentary's page at those bayts, with the poem's own text above it
+const P=new URLSearchParams(location.search), m=P.get('m')||'shatibiyya', b=document.getElementById('b'); b.style.width=(P.get('w')||440)+'px';
+(async()=>{ const j=await fetch('data/mutun/'+m+'.json?v=2').then(r=>r.json()), L=[]; j.chapters.forEach(c=>c.b.forEach(x=>L.push(x)));
+  for(const n of (P.get('n')||'201').split(',')){ const d=document.createElement('div'); d.innerHTML='<p style="background:#eef;margin:8px 0">'+n+' '+L[n-1].join(' … ')+'</p><bayt-sharh m="'+m+'" '+(P.has('t')?'q="'+L[n-1][0].replace(/"/g,'')+'"':'n="'+n+'"')+'>typed words</bayt-sharh>'; b.append(d); } setTimeout(()=>{ document.title='ready'; const e=document.createElement('pre'); e.textContent=TafScan.log.join('\n')+' DONE'; b.append(e); },+P.get('ms')||7000); })();
+</script></body></html>

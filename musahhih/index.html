@@ -418,7 +418,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
 <script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=5"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=58"></script>
-<script src="tafscan.js?v=6"></script><script src="tafsir.js?v=6"></script>
+<script src="tafscan.js?v=7"></script><script src="tafsir.js?v=6"></script>
 <script src="ada.js?v=5"></script><script src="durus.js?v=15"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=5"></script><script src="jam.js?v=22"></script><script src="waqf.js?v=4"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
@@ -1037,10 +1037,9 @@ function qirHTML(a,wi){
       +'<ul class="qrd">'+e.rd.map(r=>'<li><b>'+esc((r.r||[]).map(x=>RN[x]||x).join('، '))+'</b>'+(r.x?' (بخُلف)':'')+': '+esc(r.h||'')+'</li>').join('')+(e.b?'<li><b>الباقون</b>: '+esc(e.b)+'</li>':'')+'</ul>';
     if(bayt) h+='<div class="qb">'+String(bayt).split(/\s*(?:\.\.\.|…)\s*/).filter(Boolean).map(x=>WordRules.mark(x,e.w||'',esc)).join('<br>')+'</div>';
     else if(e.bn) h+='<div class="small">موضعه في الشاطبية: '+esc(e.bn)+'.</div>';
-    const key=T?T[0]:''; if(T&&T[1]&&!seenT.has(key)){ seenT.add(key); const P=String(T[1]).split(/\n+/).map(x=>x.trim()).filter(Boolean), all=P.join(' ');
-      let cut=all.length<=260?all.length:(()=>{ const m=all.slice(0,260).search(/[.!؟][^.!؟]*$/); return m>80?m+1:all.lastIndexOf(' ',260); })();
-      const head=all.slice(0,cut).trim(), rest=all.slice(cut).trim();
-      h+='<div class="qsh"><div class="qshT">شرح البيت من «تقريب المعاني»</div><p>'+esc(head)+(rest?' …':'')+'</p>'+(rest?'<details class="qmore"><summary>اقرأ المزيد</summary><p>'+esc(rest)+'</p></details>':'')+'</div>'; }
+    // (Dec 22, his ask: the commentary is the book's own scanned page at the bayt, tafscan.js; the typed words stand in only when the page cannot be opened)
+    const V=(e.v||[]).map((x,i)=>i===vi&&T?T[0]:x), key=(T?T[0]:'')||V[0]||''; if(key&&!seenT.has(key)){ seenT.add(key); const P=T&&T[1]?String(T[1]).split(/\n+/).map(x=>x.trim()).filter(Boolean):[];
+      h+='<bayt-sharh m="shatibiyya" q="'+esc(key)+'">'+(P.length?'<div class="qsh"><div class="qshT">شرح البيت من «تقريب المعاني»</div><p>'+esc(P.join(' '))+'</p></div>':'')+'</bayt-sharh>'; }
     return h+'</div>'; };
   const block=(T,X,none,open)=>{ if(!X.length) return none?'<div class="small">'+none+'</div>':''; const A=X.filter(near), B=X.filter(e=>!near(e)), main=A.length?A:B;
     let h=(T?'<h3>'+T+(A.length?' في هذه الكلمة':' في هذه الآية')+'</h3>':'')+main.map(card).join('');
@@ -1054,8 +1053,7 @@ function playBayt(t,len,bt,bw){ const box=$('ytBox'); if(!box) return; box.inner
 let TQK=null;
 function tqFor(t){ if(!QIR||!QIR.tq||!QIR.tb) return null; if(!TQK||TQK.src!==QIR.tq) { const ks=Object.keys(QIR.tq); TQK={src:QIR.tq,s:ks,k:ks.map(Number)}; }
   let best=null, bd=1.05; for(const k of TQK.k){ const d=Math.abs(k-t); if(d<bd){ bd=d; best=k; } } if(best==null) return null; const key=TQK.s[TQK.k.indexOf(best)]; return QIR.tb[QIR.tq[key]]||null; }
-function tqHTML(t,bw){ const x=tqFor(t); if(!x) return (QIR&&QIR.tb)?'<div class="tqbox"><div class="small">شرح هذا البيت من «تقريب المعاني» لم يُضَف إلى ملف القراءات بعد.</div></div>':''; const sh=String(x[1]||'').split(/\n+/).filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join(''), long=(x[1]||'').length>700;
-  return '<div class="tqbox"><div class="small" style="color:var(--green);margin-top:8px">البيت وشرحه من «تقريب المعاني» لسيد لاشين أبو الفرح وخالد الحافظ:</div><div class="bayt">'+WordRules.mark(x[0],bw||'',esc)+'</div>'+(sh?'<div class="tftext tqs'+(long?' cut':'')+'">'+sh+'</div>'+(long?'<button class="tfall">أكمل الشرح</button>':''):'<div class="small">لا يوجد شرح لهذا البيت في الكتاب.</div>')+'</div>'; }
+function tqHTML(t,bw){ const x=tqFor(t); if(!x) return ''; return '<div class="tqbox"><div class="bayt">'+WordRules.mark(x[0],bw||'',esc)+'</div><bayt-sharh m="shatibiyya" q="'+esc(x[0])+'"><div class="tftext tqs">'+String(x[1]||'').split(/\n+/).filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></bayt-sharh></div>'; }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-yt]'); if(!b||!$('wd').contains(b)) return; if(e.target.closest('details>summary')) return; e.stopPropagation(); playBayt(b.dataset.yt,b.dataset.len,b.dataset.b,b.dataset.w); },true);
 window.__mus={openWord,playBayt};
 // ---------- mushaf ----------

@@ -28,7 +28,12 @@
       vols:VOLS_TB,vstem:v=>'جامع البيان عن تأويل آي القرآن تفسير الطبري المحقق عبد الله بن عبد المحسن التركي الجزء '+v+' ',ik:'data/tabari-idx.json?v=1',cut:1,vocab:'ar-tafsir-al-tabari',onecol:1,hq:1,fpitch:1,lead:1,fgap:1,ctop:1,notes:1,span:30,head:200,
       name:'جامع البيان عن تأويل آي القرآن (تفسير الطبري)',ed:'تحقيق عبد الله بن عبد المحسن التركي، دار هجر'},
     'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
+    ,
+    // a commentary on a poem: its index (data/sharh-*.json) gives, per bayt, the passage that explains it, already cut
+    'sharh-taqrib':{item:'book-21273-1',br:['ia800406','ia600406'],dir:'/29/items/book-21273-1',stem:'BOOK_21273_1',off:-1,last:475,sharh:1,name:'تقريب المعاني في شرح حرز الأماني',short:'تقريب المعاني',ed:'سيد لاشين أبو الفرح وخالد بن محمد الحافظ العلمي، دار الزمان'}
   };
+  // which commentary each poem has, and its index
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=1'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
@@ -138,9 +143,9 @@
     const G=[]; for(const p of r.pieces){ const q=G[G.length-1]; if(q&&q[0][0]===p[0]) q.push(p); else G.push([p]); }
     const BW=Math.max(...r.pieces.map(p=>p[3]-p[1])), wd=w=>w<BW*0.97?'width:'+(100*w/BW).toFixed(2)+'%;margin:0 0 0 auto;':'';   // (every piece keeps the page's own letter size)
     const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+'" data-ts="zoom" data-l="'+l+'" style="'+wd(x1-x0)+'aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(!nt&&S.notes&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
-    const n=G.length>FIRST+1?FIRST:G.length, lbl=r.from===r.to?'الآية '+AR(r.from):'من الآية '+AR(r.from)+' إلى الآية '+AR(r.to), m=G.length-n;
-    return '<div class="tsbox" data-tsk="'+slug+'"><div class="tsh">'+esc(S.name.split(' (')[0])+': '+lbl+'</div>'+G.slice(0,n).map(pg).join('')
-      +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+AR(m)+' '+(m<11?'صفحات':'صفحة')+')</button><template>'+G.slice(n).map((g,i)=>pg(g,n+i)).join('')+'</template>':'')+src+'</div>'; }
+    const F1=r.first||FIRST, n=G.length>F1+1?F1:G.length, lbl=r.label?r.label:r.from===r.to?'الآية '+AR(r.from):'من الآية '+AR(r.from)+' إلى الآية '+AR(r.to), m=G.length-n;
+    return '<div class="tsbox" data-tsk="'+slug+'"><div class="tsh">'+(r.label?esc(r.label):esc(S.name.split(' (')[0])+': '+lbl)+'</div>'+G.slice(0,n).map(pg).join('')
+      +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+AR(m)+' '+(m<11?'صفحات':'صفحة')+')</button><template>'+G.slice(n).map((g,i)=>pg(g,n+i)).join('')+'</template>':'')+(r.label?'<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'.</div>':src)+'</div>'; }
 
   // the whole page, with the pages before and after it
   let Z=null;
@@ -169,5 +174,22 @@
     if(!r){ el.innerHTML='<div class="tsn">لا يوجد في هذا الكتاب كلام عن هذه الآية. اختر تفسيرًا آخر.</div>'; return null; }
     el.innerHTML=html(r.slug,r); const box=el.querySelector('.tsbox'); box._re=()=>fill(el,slug,s,a,ok); watch(el); return r; }
 
-  window.TafScan={BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic}};
+  // ---------- a bayt's commentary ----------
+  // <bayt-sharh m="shatibiyya" q="the bayt's words, whole or half"> opens the commentary's own page at that bayt once it shows on the
+  // screen; n="201" gives the bayt's running number instead. What it holds (a typed text) shows only when the page has no place for it or no line.
+  const nmz=s=>String(s||'').replace(/[\u064b-\u065f\u0670\u0640\u06d6-\u06ed\u200c-\u200f]/g,'').replace(/[أإآاٱ]/g,'ا').replace(/ى|ئ/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/[^ء-ي]/g,'');
+  const tri3=s=>{ const o=new Set(); for(let i=0;i<s.length-2;i++) o.add(s.slice(i,i+3)); return o; };
+  const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=2').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
+  async function baytNo(k,q){ const T=tri3(nmz(q)); if(T.size<6) return 0; const L=await matn(k); let b=0,bs=0; L.forEach((x,i)=>{ let n=0; for(const g of T) if(x.t.has(g)) n++; if(n/T.size>bs){ bs=n/T.size; b=i+1; } }); return bs>=0.6?b:0; }
+  async function sharh(k,q,n){ const B=SHARH[k]; if(!B) return null; n=+n||await baytNo(k,q); if(!n) return null; const I=await index(B.ix), g=I.b[n-1]; if(!g) return null;
+    const pieces=[]; for(const i of (Array.isArray(g)?g:[g])) for(const p of I.g[i]) pieces.push(p); if(!pieces.length) return null;
+    const S=SCANS[B.b]; return {slug:B.b,n,pieces,first:1,label:'شرح البيت من «'+S.short+'»'}; }
+  if(window.customElements&&!customElements.get('bayt-sharh')){
+    const see=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(L=>{ for(const e of L) if(e.isIntersecting){ see.unobserve(e.target); e.target.open(); } },{rootMargin:'200px 0px'}):null;
+    customElements.define('bayt-sharh',class extends HTMLElement{
+      connectedCallback(){ if(this._on) return; this._on=1; css(); this.style.display='block'; this._alt=document.createElement('div'); while(this.firstChild) this._alt.append(this.firstChild); this.style.minHeight='24px'; if(see) see.observe(this); else this.open(); }
+      async open(){ if(this._done) return; this._done=1; this.innerHTML='<div class="tsn">جارٍ فتح صفحة الشرح…</div>'; let r=null, er=0; try{ r=await sharh(this.getAttribute('m'),this.getAttribute('q'),this.getAttribute('n')); }catch(e){ er=1; LOG.push(String(e&&e.stack||e)); }
+        if(r){ this.innerHTML=html(r.slug,r); watch(this); } else { this.innerHTML=''; if(this._alt.childNodes.length) this.append(this._alt); else if(er) this.innerHTML='<div class="tsn">يحتاج الشرح إلى اتصال بالإنترنت أول مرة.</div>'; else this.style.minHeight=0; } } }); }
+
+  window.TafScan={sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic}};
 })();
