@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><title>asbab sheet</title><style>body{margin:4px;font:12px monospace}div{display:inline-block;margin:2px;width:284px;vertical-align:top}img{width:284px;display:block}</style>
+<script>/* test tool: pages of the scanned book side by side, ?p=18,19,300-303 */
+new URLSearchParams(location.search).get('p').split(',').forEach(x=>{ const [a,b]=x.split('-').map(Number); for(let i=a;i<=(b||a);i++){ const d=document.createElement('div'); d.innerHTML=i+'<img src="https://iiif.archive.org/iiif/asbab_nozol$'+i+'/full/pct:12/0/default.jpg">'; document.body?document.body.append(d):addEventListener('DOMContentLoaded',()=>document.body.append(d)); } });</script><body></body>
