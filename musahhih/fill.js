@@ -10,7 +10,7 @@
    words, hidden text, the chosen ayah) are copied over at the same places, and a touch is carried back to the place it means
    on it (window.FILLEV). ?nowarp=1 shows the page as before. */
 if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventListener('error',e=>{ document.title='F err: '+e.message; }); }
-(()=>{ if(/[?&]nowarp=1/.test(location.search)||!/[?&]fill=1/.test(location.search)) return;   /* TEST GATE */
+(()=>{ if(/[?&]nowarp=1/.test(location.search)) return;
   const $=id=>document.getElementById(id), B=document.body, AN=new Map(), DPR=()=>Math.min(3,window.devicePixelRatio||1);
   let M=null, raf=0; const DBG=/[?&]fdbg=1/.test(location.search), say=t=>{ if(!DBG) return; document.title='F: '+t; let d=document.getElementById('fdbg'); if(!d){ d=document.createElement('div'); d.id='fdbg'; d.style.cssText='position:fixed;left:0;bottom:0;z-index:99;background:#ffd;font:12px monospace;direction:ltr;max-width:100%;white-space:pre-wrap'; document.body.appendChild(d); } d.textContent=t; };
   const css=document.createElement('style'); css.textContent=
@@ -196,7 +196,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
       if(MKS) for(const q of MKS){ x.fillStyle=q[3]; x.fillRect(DX(q[0]),q[2]*r-1,DX(q[1])-DX(q[0]),2); }
     }catch(e){ off(mp,'draw '+e.message); return; }
     if(pg){ pg.style.marginTop='0px'; const t=wl.getBoundingClientRect().top; const d=top-t; if(Math.abs(d)>0.5) pg.style.marginTop=d+'px'; }
-    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('v18 ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH)+'c'+(z.c||0).toFixed(2):(z.it||[]).length)+'['+Math.round(z.x0*1000)+'-'+Math.round(z.x1*1000)+']').join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' lines '+nl.join('')+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
+    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('v19 ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH)+'c'+(z.c||0).toFixed(2):(z.it||[]).length)+'['+Math.round(z.x0*1000)+'-'+Math.round(z.x1*1000)+']').join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' lines '+nl.join('')+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
     marks(); }
   // the marks on the page (heard words, hidden text, the chosen ayah), copied to the same places
   function marks(){ if(!M||M.mp!==$('mp')) return; const ov=$('pov'), im=$('pimg'), mo=M.wl.querySelector('.ov'); if(!ov||!im||!mo) return;
