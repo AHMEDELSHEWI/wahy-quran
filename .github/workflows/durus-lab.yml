@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: mkdir -p out && node engine-lab/pl.js > out/log.txt 2>&1 || true
+      - run: mkdir -p out && node engine-lab/plall.js > out/log.txt 2>&1 || true
       - run: |
           tail -n 40 out/log.txt; mkdir r && cd r && git init -q && cp -r ../out/. . && git add -A && git -c user.name=lab -c user.email=noreply@anthropic.com commit -qm "crawl results"
-          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/lab-durus-pl
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/lab-durus-urls
