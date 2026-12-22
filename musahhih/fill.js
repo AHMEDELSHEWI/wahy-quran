@@ -49,6 +49,27 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
     if(!ia){ out.gaps=runs(free(x0,x1,y0,y1),y0,y1).map(g=>[F(g[0]),F(g[1])]); return out; }
     const xi0=cx-ia, xi1=cx+ia, ya=G[0][0], yb=G[G.length-1][1], n=yb-ya;
     out.gaps=G.map(g=>[F(g[0]),F(g[1])]); out.xi=[xi0/w,(xi1+1)/w]; out.ymid=[F(ya),F(yb)];
+    // the lines themselves: the step between lines from the text's own ink, then, where lines touch and no row between them is
+    // empty, the way between them that crosses the least ink (around the letters, not through them); each line then moves alone
+    { const prof=[]; for(let y=ya;y<=yb;y++) prof.push(rowI(y,xi0,xi1)); let pm=0; for(const v of prof) pm+=v; pm/=prof.length;
+      let P=0, pc=-1; for(let l=Math.max(4,(n/25)|0);l<=Math.max(5,(n/6)|0);l++){ let ab=0,aa=0,bb=0; for(let i=0;i+l<prof.length;i++){ const u=prof[i]-pm, v=prof[i+l]-pm; ab+=u*v; aa+=u*u; bb+=v*v; } const c=aa&&bb?ab/Math.sqrt(aa*bb):0; if(c>pc){ pc=c; P=l; } }
+      // paper colour, for the space opened along such a way
+      { let rs=[],gs2=[],bs=[]; for(let y=ya;y<=yb;y+=3) for(let x=xi0;x<=xi1;x+=7){ const j=y*w+x; if(D[j]) continue; const i=j*4; rs.push(d[i]); gs2.push(d[i+1]); bs.push(d[i+2]); } const md=a=>{ a.sort((p,q)=>p-q); return a[a.length>>1]||255; }; out.paper='rgb('+md(rs)+','+md(gs2)+','+md(bs)+')'; }
+      const seam=(yc,R)=>{ const ys=Math.max(y0+1,Math.round(yc-R)), ye=Math.min(y1-1,Math.round(yc+R)), H2=ye-ys+1, W2=xi1-xi0+1; if(H2<3) return null;
+        let cost=new Float32Array(H2), nx=new Float32Array(H2); const back=new Int8Array(W2*H2);
+        for(let k=0;k<H2;k++) cost[k]=D[(ys+k)*w+xi0]*50+Math.abs(ys+k-yc)/R;
+        for(let x=1;x<W2;x++){ for(let k=0;k<H2;k++){ let b=cost[k], bk=0; if(k>0&&cost[k-1]+0.3<b){ b=cost[k-1]+0.3; bk=-1; } if(k<H2-1&&cost[k+1]+0.3<b){ b=cost[k+1]+0.3; bk=1; }
+            nx[k]=b+D[(ys+k)*w+xi0+x]*50+Math.abs(ys+k-yc)/R*0.2; back[x*H2+k]=bk; } const t=cost; cost=nx; nx=t; }
+        let bk=0; for(let k=1;k<H2;k++) if(cost[k]<cost[bk]) bk=k; const path=new Int32Array(W2); for(let x=W2-1;x>=0;x--){ path[x]=ys+bk; bk+=back[x*H2+bk]; }
+        let crossed=0; for(let x=0;x<W2;x++) crossed+=D[path[x]*w+xi0+x]; if(crossed>W2*0.02) return null;
+        const runs=[]; for(let x=0;x<W2;){ let e=x; while(e+1<W2&&path[e+1]===path[x]) e++; runs.push([(xi0+x)/w,(xi0+e+1)/w,F(path[x])]); x=e+1; } let mean=0; for(let x=0;x<W2;x++) mean+=path[x]; return {runs,y:F(mean/W2)}; };
+      const units=[], joints=[]; const blocks=[]; { let a=y0; for(const g of G){ blocks.push([a,g[0]]); a=g[1]+1; } blocks.push([a,y1]); }
+      blocks.forEach((b,i)=>{ const outer=i===0||i===blocks.length-1, ni=(!outer&&P)?Math.max(1,Math.round((b[1]-b[0])/P)):(outer?0:1);
+        let top=null; const cuts=[]; if(ni>=2){ const hh=(b[1]-b[0])/ni; for(let k=1;k<ni;k++){ const sm=seam(b[0]+k*hh,hh*0.35); if(sm) cuts.push(sm); } }
+        let prevY=F(b[0]), prevRuns=null; for(const c of cuts){ units.push({ty:prevY,by:c.y,top:prevRuns,bot:c.runs,line:1}); joints.push({t:'s',runs:c.runs,y:c.y}); prevY=c.y; prevRuns=c.runs; }
+        units.push({ty:prevY,by:F(b[1]),top:prevRuns,bot:null,line:outer?(cuts.length?1:0):1});
+        if(i<G.length) joints.push({t:'g',g0:F(G[i][0]),g1:F(G[i][1]+1)}); });
+      out.units=units; out.joints=joints; out.step=P?F(P):0; }
     // beside the text area: an ornamented band is drawn by repeating its own pattern; the paper, rules, notes and hizb marks round
     // it keep their shape, each beside its own line, with only the empty paper between them drawn taller
     const zones=[], freeZone=(za,zb)=>{ if(zb<za) return; const ok=free(za,zb,ya,yb), it=[]; for(let y=ya;y<=yb;y++){ if(ok[y]) continue; let e=y; while(e+1<=yb&&(!ok[e+1]||(e+3<=yb&&!ok[e+2])||(e+3<=yb&&!ok[e+3]))) e++; it.push([F(y),F(e+1)]); y=e; }
@@ -104,25 +125,42 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
     let kx=Wd/cw, ky=kx*SH/SW, Hs=(fy1-fy0)*ky, dw=Wd, ox=0;
     if(Hs>Hd){ const k=Hd/Hs; kx*=k; ky*=k; Hs=Hd; dw=Math.round(cw*kx); ox=Math.round((Wd-dw)/2); }
     // the space left goes into the empty rows between the lines, a like share each, never more than a line and a half each
-    const gs=A.gaps.filter(g=>g[0]>fy0&&g[1]<fy1); let E=Hd-Hs, L=[], y=0, f=fy0;
+    let E=Hd-Hs, L=[], y=0, f=fy0, Uo=null; const U=A.units, J=A.joints, ST=A.step||0;
+    if(U&&J&&J.length===U.length-1&&ST>0){
+      // each line on its own step: the space is shared between the joints of the lines (half a share beside the header and the foot)
+      const wtj=J.map((j,k)=>{ const a=U[k].line, b=U[k+1].line; return a&&b?1:(a||b)?0.5:0; }), sw=wtj.reduce((p,q)=>p+q,0), nL=U.filter(u=>u.line).length;
+      const Eu=(nL>=6&&sw>0&&E>2)?Math.min(E,sw*1.4*ST*ky):0, oy=Math.max(0,Math.round((E-Eu)/2)), off=[oy]; for(let k=0;k<J.length;k++) off.push(off[k]+(sw?Eu*wtj[k]/sw:0));
+      const Dk=(k,v)=>off[k]+(v-fy0)*ky; Uo={U,J,off,Dk,Eu};
+      U.forEach((u,k)=>{ const ty=k===0?fy0:u.ty, by=k===U.length-1?fy1:u.by; L.push([ty,by,Dk(k,ty),Dk(k,by)]); const j=J[k]; if(!j) return;
+        if(j.t==='g') L.push([j.g0,j.g1,Dk(k,j.g0),Dk(k+1,j.g1),1]); else L.push([j.y,j.y,Dk(k,j.y),Dk(k+1,j.y),2]); });
+      var gs=J, nl=U.map(u=>u.line), each=Eu/Math.max(1,J.length);
+    } else {
+    var gs=A.gaps.filter(g=>g[0]>fy0&&g[1]<fy1);
     // where two lines touch (a mark of one reaching the next) no row between them is empty, so they move as one block; the space is
     // shared so that every line keeps the same step down the page: a block of two lines takes two steps
     const segs=[]; { let a=fy0; for(const g of gs){ segs.push(g[0]-a); a=g[1]; } segs.push(fy1-a); }
     const inner=segs.slice(1,-1).sort((p,q)=>p-q), lo=inner[0]||0, c1=inner.filter(v=>v<=lo*1.45), hl=c1.length?c1[c1.length>>1]:lo;
-    const nl=segs.map((v,i)=>(i===0||i===segs.length-1||!hl)?0:(v<hl*0.6?0:Math.max(1,Math.round(v/hl))));
+    var nl=segs.map((v,i)=>(i===0||i===segs.length-1||!hl)?0:(v<hl*0.6?0:Math.max(1,Math.round(v/hl))));
     const wt=gs.map((g,j)=>{ const a=nl[j], b=nl[j+1]; return (a&&b?1:(a||b)?0.5:0)+(a?(a-1)/2:0)+(b?(b-1)/2:0); }), sw0=wt.reduce((p,q)=>p+q,0);
-    const lines=nl.reduce((p,q)=>p+q,0), Eu=(lines>=6&&sw0>0&&E>2)?Math.min(E,sw0*1.4*hl*ky):0, each=Eu?Eu/Math.max(1,gs.length):0, oy=Math.max(0,Math.round((E-Eu)/2));
+    const lines=nl.reduce((p,q)=>p+q,0), Eu=(lines>=6&&sw0>0&&E>2)?Math.min(E,sw0*1.4*hl*ky):0, _e=0; var each=Eu?Eu/Math.max(1,gs.length):0; const oy=Math.max(0,Math.round((E-Eu)/2));
     y=oy; gs.forEach((g,j)=>{ const ex=Eu*wt[j]/sw0; if(g[0]>f){ L.push([f,g[0],y,y+(g[0]-f)*ky]); y+=(g[0]-f)*ky; } L.push([g[0],g[1],y,y+(g[1]-g[0])*ky+ex,1]); y+=(g[1]-g[0])*ky+ex; f=g[1]; });
     L.push([f,fy1,y,y+(fy1-f)*ky]);
+    }
     // drawing
     const cv=wl.querySelector('canvas.wcv'), r=DPR(); wl.style.width=Wd+'px'; wl.style.height=Hd+'px';
     if(cv.width!==Math.round(Wd*r)||cv.height!==Math.round(Hd*r)){ cv.width=Math.round(Wd*r); cv.height=Math.round(Hd*r); cv.style.width=Wd+'px'; cv.style.height=Hd+'px'; }
     const x=cv.getContext('2d'); x.setTransform(1,0,0,1,0,0); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
     const DX=fx=>(ox+(fx-cx0)*kx)*r, put=(fa,fb,sa,sb,da,db)=>{ const sh=(sb-sa)*SH; if(sh<=0||db<=da||fb<=fa) return; const X0=DX(fa), X1=DX(fb); x.drawImage(src,fa*SW,sa*SH,(fb-fa)*SW,sh,X0,da*r,X1-X0,(db-da)*r); };
     // the columns: the text area (or the whole page where no text area was found), then each zone beside it, to the edges of the cut
-    const cL=cx0, cR=cx0+cw, Z=(A.zones&&A.xi&&each>0)?A.zones:null, xi=Z?A.xi:[cL,cR];
+    const cL=cx0, cR=cx0+cw, Z=(A.zones&&A.xi&&(each>0||(Uo&&Uo.Eu>0)))?A.zones:null, xi=Z?A.xi:[cL,cR];
     try{
-      for(const s of L){ if(s[4]){ const m=(s[0]+s[1])/2; put(xi[0],xi[1],m,m+1/SH,s[2],s[3]); } else put(xi[0],xi[1],s[0],s[1],s[2],s[3]); }
+      if(Uo&&Z){ const {U,J,Dk}=Uo, at=(R,fx)=>{ for(const q of R) if(fx>=q[0]&&fx<q[1]) return q[2]; return R[R.length-1][2]; };
+        U.forEach((u,k)=>{ const ty=k===0?fy0:u.ty, by=k===U.length-1?fy1:u.by, br=new Set([xi[0],xi[1]]); for(const R of [u.top,u.bot]) if(R) for(const q of R){ if(q[0]>xi[0]&&q[0]<xi[1]) br.add(q[0]); }
+          const xs=[...br].sort((p,q)=>p-q); for(let i=0;i+1<xs.length;i++){ const m=(xs[i]+xs[i+1])/2, t=u.top?at(u.top,m):ty, b=u.bot?at(u.bot,m):by; put(xs[i],xs[i+1],t,b,Dk(k,t),Dk(k,b)); }
+          const j=J[k]; if(!j) return;
+          if(j.t==='g'){ const m=(j.g0+j.g1)/2; put(xi[0],xi[1],m,m+1/SH,Dk(k,j.g0),Dk(k+1,j.g1)); }
+          else { x.fillStyle=A.paper||'#fff'; for(const q of j.runs){ const X0=DX(q[0]), X1=DX(q[1]), a=Dk(k,q[2])*r, b=Dk(k+1,q[2])*r; if(b>a) x.fillRect(Math.floor(X0),Math.floor(a),Math.ceil(X1-X0)+1,Math.ceil(b-a)+1); } } }); }
+      else for(const s of L){ if(s[4]){ const m=(s[0]+s[1])/2; put(xi[0],xi[1],m,m+1/SH,s[2],s[3]); } else put(xi[0],xi[1],s[0],s[1],s[2],s[3]); }
       if(Z){ const ya=A.ymid[0], yb=A.ymid[1], Fy=v=>fwd(L,v);
         for(let i=0;i<Z.length;i++){ const z=Z[i]; let za=z.x0, zb=z.x1; if(z.x1<=xi[0]&&!Z.slice(0,i).some(q=>q.x1<=xi[0])) za=Math.min(za,cL); if(z.x0>=xi[1]&&!Z.slice(i+1).some(q=>q.x0>=xi[1])) zb=Math.max(zb,cR);
           // above and below the lines, every column keeps one place
