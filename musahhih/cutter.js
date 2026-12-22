@@ -279,7 +279,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     return {pieces:out,sc:a.sc,how:'hq',t,next:L[end].leaf,at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
 
   async function cut(o){ const S=o.S, thr=o.thr||0.5, off=S.off; if(S.hq) return cutHQ(o);
-    const lo=o.pg+off-(o.y!=null?0:1), top=Math.min(S.last+off,(o.nx?Math.max(o.nx.pg,o.pg):o.pg)+off+(o.nx&&o.nx.y!=null?0:1)), hi=Math.min(top,lo+(S.span||8));
+    const lo=o.pg+off-(o.y!=null?0:1), top=o.to?o.to:Math.min(S.last+off,(o.nx?Math.max(o.nx.pg,o.pg):o.pg)+off+(o.nx&&o.nx.y!=null?0:1)), hi=Math.min(top,lo+(S.span||8));
     const leaves=[]; for(let lf=Math.max(0,lo);lf<=hi;lf++) leaves.push(lf);
     const V=await vocab(S,o.s,o.quran); V.lead=!!S.lead; const V2=o.nx&&o.nx.s!==o.s?await vocab(S,o.nx.s,o.quran):V; V2.lead=!!S.lead;
     const R=await Promise.allSettled(leaves.map(lf=>raw(S,lf)));
@@ -306,6 +306,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
           // the paragraph's last, short line: its few words are often read badly, so it is taken by its place
           while(end+1<to&&L[end+1].leaf===L[end].leaf&&L[end+1].c===L[end].c&&!L[end+1].tall&&L[end+1].y0-L[end].y1<30
             &&(L[end+1].x1-L[end+1].x0<0.55*(L[end].x1-L[end].x0)||L[end+1].w.join('').length<14)) end++; } } }
+    if(end<0&&o.to){ end=L.length-1; incl=true; }   // (the volume's last passage: to the end of its text)
     if(end<0){ end=a.i; while(end+1<L.length&&L[end+1].leaf===L[a.i].leaf) end++; incl=true; }
     // a surah's heading ("تفسير سورة ...") belongs to the next surah, not to this passage
     for(let i=a.i+1;i<=end;i++){ const w=L[i].w; if(w[0]==='تفسير'&&w[1]==='سوره'){ end=i; incl=false; break; } }

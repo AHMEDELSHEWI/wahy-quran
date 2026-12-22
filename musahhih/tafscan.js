@@ -49,7 +49,7 @@
       name:'أضواء البيان في إيضاح القرآن بالقرآن',ed:'محمد الأمين الشنقيطي، بإشراف بكر بن عبد الله أبو زيد، دار عطاءات العلم ودار ابن حزم'},
     // Zad al-Masir by Ibn al-Jawzi, Qatar's Ministry of Awqaf and al-Dar al-Shamiyya 2021 (archive.org item 8_20240822_20240822_2324): data/zad-idx.json by ik-builder.html?book=zm; every surah opens at the head of a page
     'tafsir-ibn-al-jawzi':{item:'8_20240822_20240822_2324',br:['ia801901','ia601901'],dir:'/16/items/8_20240822_20240822_2324',
-      vols:VOLS_ZM,vstem:v=>'زاد المسير في علم التفسير '+v,ik:'data/zad-idx.json?v=2',al:1,cut:1,vocab:'tafsir-ibn-al-jawzi',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
+      vols:VOLS_ZM,vstem:v=>'زاد المسير في علم التفسير '+v,ik:'data/zad-idx.json?v=2',al:1,cut:1,vocab:'tafsir-ibn-al-jawzi',nofst:1,tend:1,onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
       name:'زاد المسير في علم التفسير',ed:'ابن الجوزي، تحقيق مجموعة من الباحثين، وزارة الأوقاف والشؤون الإسلامية بدولة قطر والدار الشامية، الطبعة الأولى ١٤٤٣هـ'},
     // Bada'i' al-Tafsir, the tafsir of Ibn al-Qayyim gathered from his books (archive.org item BEDIUETTEFSR02…): data/ibnqayyim-idx.json by ik-builder.html?book=iq&hd=1, from the book's own headings
     // Ibn Uthaymin: each surah printed is an item of its own on the archive (73 items NN.0_20210520…): data/uthaymin-idx.json by ik-builder.html?book=ut
@@ -58,7 +58,7 @@
       name:'تفسير القرآن الكريم للشيخ ابن عثيمين',ed:'محمد بن صالح العثيمين'},
     // (not shown until its index is made) 
     '_iq':{item:'BEDIUETTEFSR02IbnQajjimElDewzijje',br:['ia803209','ia903209'],dir:'/27/items/BEDIUETTEFSR02IbnQajjimElDewzijje',
-      vols:[[464,1],[479,-1],[486,-1]],vstem:v=>"BEDĀI'U ET-TEFSĪR   0"+v+'   -   Ibn Qajjim el-Džewzijje',ik:'data/ibnqayyim-idx.json?v=1',al:1,pick:1,sparse:1,cut:1,vocab:'tafsir-ibn-al-qayyim',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:40,head:235,
+      vols:[[452,1],[460,-1],[470,-1]],vstem:v=>"BEDĀI'U ET-TEFSĪR   0"+v+'   -   Ibn Qajjim el-Džewzijje',ik:'data/ibnqayyim-idx.json?v=1',al:1,pick:1,sparse:1,cut:1,vocab:'tafsir-ibn-al-qayyim',onecol:1,fgap:1,ctop:1,notes:1,wnotes:1,nofst:1,tend:1,span:66,head:235,
       name:'بدائع التفسير الجامع لما فسّره الإمام ابن قيّم الجوزية',ed:'جمع يسري السيد محمد، راجعه صالح أحمد الشامي، دار ابن الجوزي'},
     'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
     ,
@@ -105,7 +105,7 @@
   function vol(slug,v){ const B=SCANS[slug], k=slug+'#'+v; if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,v,stem:B.vstem(v),off:B.vols[v-1][1],last:B.vols[v-1][0]-1-B.vols[v-1][1]},B.vat?B.vat[v]:{}); return k; }
   // (a book whose every volume is an item of its own on the archive: [volume, item, servers, folder, file name, leaves, first page's shift])
   async function vats(B){ if(!B.vj||B.vat) return; const J=await index(B.vj), at={}, vs=[]; for(const x of J){ at[x[0]]={item:x[1],br:x[2].split('+'),dir:x[3],stem:x[4],s:x[7]}; vs[x[0]-1]=[x[5],x[6]]; } B.vols=vs; B.vat=at; }
-  async function many(book,s,a,at){ const B=SCANS[book]; if(B.lastS&&s>B.lastS) return {none:B.lastT}; await vats(B); const I=await index(B.ik), L=I[s-1]||[]; if(!L.length&&B.gapT){ const w=B.vat&&Object.keys(B.vat).find(v=>B.vat[v].s===s); return w?{slug:vol(book,+w),leaf:1,near:1}:{none:B.gapT}; } let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
+  async function many(book,s,a,at){ const B=SCANS[book]; if(B.lastS&&s>B.lastS) return {none:B.lastT}; await vats(B); const I=await index(B.ik), L=I[s-1]||[]; if(!L.length&&B.gapT){ const w=B.vat&&Object.keys(B.vat).find(v=>B.vat[v].s===s); return w?{slug:vol(book,+w),leaf:1,near:1}:{none:B.gapT}; } let k=-1; if(B.pick){ for(let i=0;i<L.length;i++) if(L[i][0]<=a&&a<=(L[i][4]||L[i][0])&&(k<0||L[i][0]>=L[k][0])) k=i; } else for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
     // (a book that does not speak of every ayah: its own text tells whether it has words on this one, and which ayat share them)
     let ge=0;
     // (an index laid word by word along the book: each entry holds the passage's first line and its last ayah; an ayah in none of
@@ -124,7 +124,7 @@
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
     // the index does not hold, the next passage is cut from where this one ends, a few times at most)
     for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?53:54)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
-      if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1},at?{span:Math.min(S.span,10)}:{}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
+      if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1},at?{span:Math.min(S.span,10)}:{}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,to:nx||!S.tend?0:S.vols[v-1][0]-1,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
         if(!r||r.miss||!r.pieces) return {slug,leaf};
         c={p:r.pieces,t:r.t||t,n:r.next||0}; keep(key,c); }
       if(c.t>=a||!c.n||c.t>=suraLen(s)) return {slug,from:f,to:Math.min(c.t,suraLen(s)),pieces:c.p};
@@ -192,7 +192,7 @@
     let y1=bot-1; while(y1>top&&row[y1]<2) y1--; let y2=top; while(y2<y1&&row[y2]<1) y2++; if(y1-y2<8) return false;
     return [x0,Math.round(a+(y2-4)/q),x1,Math.round(a+(y1+5)/q),Math.round(a+R[0]/q)]; }
   // a passage whose place was found under the rule of its first page (a note that quotes its words, while the text begins on the next page): that page is left out
-  function noteOnly(img,k){ if(!img.dataset.fst||img.crossOrigin!=='anonymous') return false; delete img.dataset.fst; const [x0,y0,x1]=img.dataset.r.split(',').map(Number); if(y0<450) return false; let F=null; try{ F=rulesIn(img,k,x0,x1,330,y0+170); }catch(e){} if(!F||!F.R.length) return false;
+  function noteOnly(img,k){ if(!img.dataset.fst||img.crossOrigin!=='anonymous') return false; delete img.dataset.fst; const [x0,y0,x1]=img.dataset.r.split(',').map(Number); if(y0<Math.max(450,img.naturalHeight*k*0.25)) return false; let F=null; try{ F=rulesIn(img,k,x0,x1,330,y0+170); }catch(e){} if(!F||!F.R.length) return false;
     // (a rule just under the place found: only when no line of text stands between them)
     { const u=Math.round((y0-344)*F.q), v=F.R[0]-5; let ink=0; for(let y=Math.max(0,u);y<v;y++) ink+=F.row[y]; if(ink>(x1-x0)*F.q*0.8) return false; }
     const box=img.parentNode, l=img.dataset.l; for(let n=box;n;){ const x=n.nextElementSibling, end=n.classList.contains('tspn'); n.remove(); if(end) break; n=x; } LOG.push('page of notes only '+l); return true; }
@@ -231,7 +231,7 @@
     if(S.wnotes) for(const g of G){ const T=g.filter(p=>!p[5]), N=g.filter(p=>p[5]); if(!T.length||(!N.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.3)) continue;
       const x0=Math.min(...g.map(p=>p[1])), x1=Math.max(...g.map(p=>p[3])), y=Math.max(...T.map(p=>p[4])); g.length=0; g.push(...T,[T[0][0],x0,y,x1,y+120,1,N]); }
     const BW=Math.max(...G.flat().map(p=>p[3]-p[1])), wd=w=>w<BW*0.97?'width:'+(100*w/BW).toFixed(2)+'%;margin:0 0 0 auto;':'';   // (every piece keeps the page's own letter size)
-    const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt,wn],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+(wn?' wn':'')+'" data-ts="zoom" data-l="'+l+'" style="'+wd(x1-x0)+'aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(wn?' data-wn="'+esc(JSON.stringify(wn))+'"':'')+(S.wnotes&&!gi&&!j&&G.length>1?' data-fst="1"':'')+(!nt&&S.notes&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
+    const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt,wn],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+(wn?' wn':'')+'" data-ts="zoom" data-l="'+l+'" style="'+wd(x1-x0)+'aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(wn?' data-wn="'+esc(JSON.stringify(wn))+'"':'')+(S.wnotes&&!S.nofst&&!gi&&!j&&G.length>1?' data-fst="1"':'')+(!nt&&S.notes&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
     const F1=r.first||FIRST, n=G.length>F1+1?F1:G.length, lbl=r.label?r.label:r.from===r.to?'الآية '+AR(r.from):'من الآية '+AR(r.from)+' إلى الآية '+AR(r.to), m=G.length-n;
     return '<div class="tsbox" data-tsk="'+slug+'"><div class="tsh">'+(r.label?esc(r.label):esc(S.name.split(' (')[0])+': '+lbl)+'</div>'+G.slice(0,n).map(pg).join('')
       +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+(m===1?'صفحة واحدة':m===2?'صفحتان':AR(m)+' '+(m<11?'صفحات':'صفحة'))+')</button><template>'+G.slice(n).map((g,i)=>pg(g,n+i)).join('')+'</template>':'')+(r.label?'<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'.</div>':src)+'</div>'; }
