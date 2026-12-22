@@ -1,0 +1,18 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>فحص معاني الكلمات</title>
+<body style="font:14px/1.6 sans-serif;background:#fff"><pre id="o" style="white-space:pre-wrap;direction:ltr">…</pre>
+<script src="gharib.js?v=1"></script>
+<script>/* A test page, not part of the program. ?m=stat counts; ?m=quiz&from=1&to=5 lists what the quiz shows; ?m=all&b=<book id>&from=&to= lists a book's entries */
+const Q=new URLSearchParams(location.search), o=document.getElementById('o'), P=(k,d)=>Q.get(k)||d;
+(async()=>{ const m=await Gharib.load(), H=await (await fetch('data/hafs.json?v=2')).json(), ay=H.ayat; const from=+P('from',1), to=+P('to',114), mode=P('m','stat');
+  const sk=t=>Gharib.norm(t).replace(/[اويءى\s]/g,'');
+  const words=s=>{ const out=[], seen=new Set(), drop=[]; ay.filter(x=>x.s===s).forEach(x=>{ const A=sk(x.u), L0=m.get(s+':'+x.a)||[]; const ok=e=>{ const w=Gharib.norm(e.t).split(/\s+/).filter(Boolean); return w.length&&w.every(t=>A.includes(sk(t).replace(/^(وال|فال|بال|كال|ال|و|ف)/,'')||'#')); };
+    const L=L0.filter(ok); L0.filter(e=>!ok(e)).forEach(e=>drop.push({a:x.a,e})); if(!L.length) return; const b0=L[0].b;
+    L.filter(e=>e.b===b0).forEach(e=>{ const k=Gharib.norm(e.t); if(!k||seen.has(k)||!e.m) return; seen.add(k); out.push({s,a:x.a,t:e.t,m:e.m,b:e.b}); }); }); return {out,drop}; };
+  const T=[]; if(mode==='stat'){ const bk={}, q={}, len={}; let dr=0, tot=0; for(const [k,L] of m) for(const e of L){ const z=bk[e.b]=bk[e.b]||{n:0,name:e.name,ch:0,empty:0}; z.n++; z.ch+=(e.m||'').length+(e.t||'').length; if(!(e.m||'').trim()) z.empty++; }
+    const few=[]; for(let s=1;s<=114;s++){ const {out,drop}=words(s); dr+=drop.length; tot+=out.length; if(out.length<8) few.push(s+':'+out.length); out.forEach(w=>{ q[w.b]=(q[w.b]||0)+1; len[w.b]=(len[w.b]||0)+w.m.length+w.t.length; }); }
+    T.push('version '+Gharib.version(),JSON.stringify(bk,null,1),'quiz total '+tot,JSON.stringify(q),JSON.stringify(len),'dropped '+dr,'few '+few.join(' ')); }
+  if(mode==='quiz') for(let s=from;s<=to;s++) words(s).out.forEach(w=>T.push([w.s+':'+w.a,w.b,w.t,w.m].join('|')));
+  if(mode==='drop') for(let s=from;s<=to;s++) words(s).drop.forEach(d=>T.push([s+':'+d.a,d.e.b,d.e.t,d.e.m].join('|')));
+  if(mode==='all') for(const [k,L] of m){ const s=+k.split(':')[0]; if(s<from||s>to) continue; for(const e of L) if(!Q.get('b')||String(e.b)===Q.get('b')) T.push([k,e.b,e.t,e.m].join('|')); }
+  o.textContent=T.join('\n'); document.title='ready '+T.length; })().catch(e=>{ o.textContent='fail '+(e&&e.stack||e); });
+</script></body></html>
