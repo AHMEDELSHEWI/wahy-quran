@@ -338,7 +338,9 @@ body.ui2 #page>#load{position:fixed;left:0;right:0;top:44%;text-align:center;fon
 <body>
 <script>/* the first paint (his words Dec 21: «مفيش واحد على مليار من الثانية»): the page last read is drawn from the device at once, where it
    stood when the program was closed, before the rest of the program has loaded; the full page takes its place without moving */
-(function(){try{var S=JSON.parse(localStorage.getItem('mus.snap')||'null'),q=+new URLSearchParams(location.search).get('page')||+localStorage.getItem('mus.page')||1;
+/* where the program opens (his words Dec 22 «افتح على آخر جزء من الورد غالبا»): a page asked for in the address, else the last page read in the khatma or wird open now (when its riwaya is the one chosen), else the last page shown */
+window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('page');if(u)return u;var c=localStorage.getItem('mus.hmCur');if(c){var G=JSON.parse(localStorage.getItem('mus.goals')||'[]'),g=null;for(var i=0;i<G.length;i++)if(G[i]&&G[i].id===c&&!G[i].arch)g=G[i];var rw=localStorage.getItem('mus.riw')||'hafs';if(g&&g.pos>0&&g.pos<=604&&(!g.riw||g.riw===rw))return +g.pos;}return +localStorage.getItem('mus.page')||1;}catch(e){return 1;}};
+(function(){try{var S=JSON.parse(localStorage.getItem('mus.snap')||'null'),q=STARTP();
 if(!S||S.p!==q||S.w!==innerWidth||(localStorage.getItem('mus.view4')||'')!==S.v0||!('caches' in window))return;
 caches.open('mus-prep-v1').then(function(c){return c.match(S.k)}).then(function(r){return r&&r.blob()}).then(function(b){if(!b)return;
 var d=document.createElement('div');d.id='snap';d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;z-index:3;overflow:hidden;background:#fff;pointer-events:none;left:'+S.r[0]+'px;top:'+S.r[1]+'px;width:'+S.r[2]+'px;height:'+S.r[3]+'px';
@@ -1128,7 +1130,7 @@ const IMGSET={imggreen:{src:p=>ScanGreen.src(p),half:p=>ScanGreen.half(p),alt:p=
               imgriw:{src:p=>!window.RiwPage?'':TAYM()?'tay:'+RiwPage.tay().key+':'+p:RiwPage.src(EP(p)),half:p=>window.RiwPage&&RiwPage.small&&!TAYM()?RiwPage.small(EP(p)):'',riw:true}, // the chosen riwaya's own printed mushaf (Sheikh Tawfiq Damra's), on the Madinah pages
               imgtaj:{src:p=>'../assets/mushaf_pages/'+p+'.jpg',boxes:'data/boxes-taj.json?v=2',lay:'data/layouttaj.json?v=1'}};
 const SETDATA={}; const BSTATE={};
-try{ const p0=Math.max(1,Math.min(604,+new URLSearchParams(location.search).get('page')||+localStorage.getItem('mus.page')||1)), u0=IMGSET[view]&&IMGSET[view].src(p0);
+try{ const p0=Math.max(1,Math.min(604,(window.STARTP?STARTP():+localStorage.getItem('mus.page'))||1)), u0=IMGSET[view]&&IMGSET[view].src(p0);
   page=p0; { const pi=$('pinfo'); if(pi&&!pi.textContent) pi.innerHTML='<span>صفحة '+AR(p0)+'</span>'; const r=$('pRange'); if(r) r.value=p0; }   // the page line shows the page being opened, not page 1
   if(u0){ const i=new Image(); if(IMGSET[view].scan) i.crossOrigin='anonymous'; try{ i.fetchPriority='high'; }catch(e){} i.src=u0; window.__P0=i; } }catch(e){}
 async function loadSet(v){ if(SETDATA[v]) return SETDATA[v]; const c=IMGSET[v]; if(c.riw) return (SETDATA[v]={boxes:{},lay:LAY||{pages:[]}}); if(c.scan) return (SETDATA[v]={boxes:{},paper:{},frame:{},crop:{},lay:LAY||{pages:[]}});
@@ -2612,7 +2614,10 @@ $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden;
     try{ const lr=await LAYP; if(lr.ok) LAY=await lr.json(); }catch(e){}
     /* a page shown from the device's store is ready before this file: its set was made with an empty layout and kept it, so no word on it answered a tap or took a colour until the next launch */
     if(LAY){ for(const v in SETDATA) if(SETDATA[v]&&SETDATA[v].lay&&!(SETDATA[v].lay.pages||[]).length) SETDATA[v].lay=LAY; setTimeout(()=>{ try{ drawOverlay(); }catch(e){} },0); }
-    let p=1; try{ p=+new URLSearchParams(location.search).get('page')||+localStorage.getItem('mus.page')||1 }catch(e){} go(p,'');
+    // the first page drawn is the mushaf that stays: when the riwaya's own mushaf was the last one shown, its list is awaited first (at most 4 s),
+    // so the 1405 print never shows for a moment before it (his words Dec 22 «اول ما افتح البرنامج بيفتح مصحف وبعدين يقلب على مصحف تاني ليه»)
+    try{ if(localStorage.getItem('mus.view4')==='imgriw'&&window.RiwPage&&view===PRINT) await Promise.race([RiwPage.ready.then(()=>{ if(RiwPage.cur()&&view===PRINT) view='imgriw'; }),new Promise(r=>setTimeout(r,4000))]); }catch(e){}
+    let p=1; try{ p=(window.STARTP?STARTP():+localStorage.getItem('mus.page'))||1 }catch(e){} go(p,'');
     // test hook: ?word=2:45:2 opens the word panel of that word (ayah 2:45, word 3), as a tap on it does
     try{ const EQ=new URLSearchParams(location.search).get('errdemo'); if(EQ) setTimeout(()=>{ const A=idx[EQ]; if(A){ sel=A; $('demo').onclick(); const r=$('results'); if(r) r.scrollIntoView(); } },3500); }catch(e){}   // test hook: a made-up mistake card for one ayah
     try{ const TQ=new URLSearchParams(location.search).get('tad'); if(TQ&&window.Tadabbur) setTimeout(()=>{ const A=idx[TQ]; if(A){ sel=A; go(pageOf(A),''); Tadabbur.open(A); } },1500); }catch(e){}
