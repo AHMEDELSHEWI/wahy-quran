@@ -352,6 +352,10 @@ body.ui2 #idx .ixd{margin:2px 0}body.ui2 #idx .ixd>summary{padding:1px 10px}body
 body.ui2 #ayabox>[data-mut]{display:none}/* it lay under the page slider; the same look-alikes open from the word or the ayah itself */
 body.ui2 #qirD .top{padding:8px 14px 0!important}.qirL{max-height:calc(100dvh - 66px - env(safe-area-inset-top));padding:4px 12px 10px}.qirL h3{font-size:15.5px;margin:6px 0 3px}.qirL .qgr{gap:5px}.qirL .qgr>.qd>summary{min-height:38px;padding:5px 10px;font-size:14px;line-height:1.35}.qirL .qn{font-size:13.5px;padding:0 12px 3px}.qirL>.qi{padding:7px 12px;font-size:15px}
 @media(max-width:560px){#wd .wnav{grid-template-columns:.95fr 1.15fr 1.15fr .95fr;gap:4px;margin:2px 0 4px}#wd .wnav .wn{padding:3px 2px}#wd .wnav .wn b{font-size:11.5px;white-space:nowrap}#wd .abar{flex-wrap:nowrap;gap:4px;margin:4px 0}#wd .abar button{flex:1 1 auto;min-width:0;font-size:12px;padding:4px 3px;line-height:1.3;min-height:36px}#wd .wtabs.wwheel{margin:8px auto 6px}}/* the wheel and what it opens rise by a row: the meaning itself began at the foot of the screen */
+.lgE{border:1px solid #f0c9c9;border-inline-start:4px solid var(--red,#c62828);border-radius:10px;margin:4px 0;background:#fff}.lgE.yel{border-color:#e6dfc4;border-inline-start-color:#d9a400}.lgE>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:2px 9px;min-height:44px}.lgE>summary::-webkit-details-marker{display:none}.lgE .wq{font-style:normal;font-family:'Amiri Quran Local','Amiri Quran',serif;font-size:19px;line-height:2;white-space:nowrap;color:#12452a}.lgE span{flex:1;min-width:0;font-size:14px;line-height:1.35}.lgE span small{display:block;font-size:12px;color:#5a6b61}.lgE em{font-style:normal;font-size:12.5px;color:#8a6a14;white-space:nowrap}.lgE>div{padding:0 10px 6px;font-size:15px;line-height:1.7}.lgB{display:flex;gap:8px}.lgP{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.lgS{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}.lgS .lgE{margin:0;min-width:0}.lgS .lgE[open]{grid-column:1/-1}.lgS .lgE summary span{font-size:13px}
+.lgT{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:4px}.lgT button{font:inherit;font-size:13px;line-height:1.3;padding:3px 2px;border:1px solid #cfe3d6;border-radius:9px;background:#f4faf6;color:#1f5f35}.lgT button.cbad{border-color:#eebcbc;background:#fdf3f3;color:#a02626}.lgT small{display:block;font-size:10.5px;color:#5a6b61}.lgW{display:grid;grid-template-columns:1fr 1fr;gap:4px}.lgW button{font:inherit;font-size:13px;line-height:1.35;border:1px solid #e6dfc4;border-radius:9px;background:#fffdf5;color:#1d3b28;padding:2px 6px;min-width:0}.lgW .wq{font-style:normal;font-family:'Amiri Quran Local','Amiri Quran',serif;font-size:18px;line-height:1.9;display:block}
+@media(max-width:560px){dialog.idx .top{padding-top:7px;padding-bottom:7px}#dwD .dwbar{padding:6px 12px}#dwD .dwg button{min-height:28px;line-height:1.2;font-size:13.5px}#dwD .dwg{gap:3px;margin-top:3px}#dwD .dwbar select,#dwD .dwbar input{padding:5px 8px}}
 .qirL.one #qirWq{display:none}.qgi{padding-bottom:6px}.qgi.two{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 6px 6px}.qirL .qgr>.qd .qgi.two .qi{margin:0;width:auto;min-width:0;padding:4px 8px;font-size:13.5px;line-height:1.4;min-height:36px;border-radius:9px}
 #dwD .dwg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}#dwD .dwg button{font:inherit;font-size:14px;padding:2px 3px;min-height:33px;border:1px solid #cfe3d6;border-radius:9px;background:#f4faf6;color:#1f5f35;white-space:nowrap}#dwD .dwg small{color:#5a7363;font-size:11.5px}
 .durS{border:1px solid #cfe3d6;border-radius:12px;margin:6px 0;background:#f8fcf9}.durS>summary{padding:9px 12px;font-weight:700;color:#1f5f35;font-size:16px;cursor:pointer}.durS[open]{background:#fff;padding-bottom:8px}.durS>:not(summary){margin-inline:10px}.durS .err{margin-top:0;margin-bottom:0}
@@ -448,7 +452,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="riwaya.js?v=20"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=30"></script><script src="hidemap.js?v=30"></script><script src="riwpage.js?v=16"></script>
 <script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
-<script src="mutashabih.js?v=3"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=8"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=5"></script><script src="gharib-fix.js?v=9"></script><script src="gharib.js?v=5"></script>
+<script src="mutashabih.js?v=3"></script><script src="adawat.js?v=11"></script><script src="tadabbur.js?v=8"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=5"></script><script src="gharib-fix.js?v=9"></script><script src="gharib.js?v=5"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=63"></script>
 <script src="tafscan.js?v=34"></script><script src="tafsir.js?v=7"></script>
 <script src="ada.js?v=5"></script><script src="durus.js?v=19"></script><script src="himma.js?v=21"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=10"></script><script src="jam.js?v=38"></script><script src="waqf.js?v=5"></script>
@@ -794,15 +798,21 @@ const ELog=(()=>{ const KEY='mus.log', DAY=864e5, GAP=[1,2,4,7,15,30];
   const list=()=>Object.entries(load()).map(([id,o])=>({id,...o})).filter(o=>!o.done).sort((x,y)=>x.due-y.due);
   function badge(){ const n=list().filter(o=>o.due<=Date.now()).length; const b=$('logBtn'); if(b) b.innerHTML=ICO.review+'<span>أخطائي</span>'+(n?'<em class="bd">'+AR(n)+'</em>':''); }
   function when(t){ const d=Math.round((t-Date.now())/DAY); return d<=0?'اليوم':d===1?'غدًا':'بعد '+AR(d)+' أيام'; }
-  function open(){ const L=list(), now=Date.now(); let h='';
-    if(!L.length) h='<div class="ok">لا أخطاء محفوظة بعد. كل خطأ أحمر يُحفظ هنا ويعود للمراجعة بعد يوم، ثم يومين، ثم ٤ أيام، ثم أسبوع.</div>';
-    else { const due=L.filter(o=>o.due<=now); h+='<div class="small">'+(due.length?'لديك '+AR(due.length)+' موضع للمراجعة اليوم. سمِّع الآية، فإن قرأتها صحيحة تأجّلت إلى المراجعة التالية.':'لا توجد مراجعة اليوم.')+'</div>';
-      for(const o of L){ const a=idx[o.s+':'+o.a]; if(!a) continue;
-        h+='<div class="err'+(o.due<=now?'':' yellow')+'"><div><span class="t">'+esc(o.t||'')+'</span><span class="tag">'+(o.due<=now?'راجعها اليوم':esc(when(o.due)))+'</span><span class="tag">أخطأت فيها '+(o.n===1?'مرة واحدة':o.n===2?'مرتين':AR(o.n)+' مرات')+'</span></div>'
-          +'<div class="w"><i class="wq">'+esc(o.word||'')+'</i> — '+esc(placeName(a))+'</div><div>'+esc(o.d||'')+'</div>'
-          +'<div style="margin-top:6px"><button class="go" data-logk="'+o.s+':'+o.a+'">اذهب للآية</button> <button class="go" data-logdel="'+esc(o.id)+'">امسحه</button></div></div>'; } }
-    h=PScore.hist()+Tas.hist()+(window.Adawat?Adawat.peekHTML():'')+h; $('logBody').innerHTML=h; try{ $('logD').showModal(); }catch(e){ $('logD').setAttribute('open',''); } }
-  function del(id){ const L=load(); delete L[id]; save(L); open(); badge(); }
+  // the sheet in parts of one line each (his rule: everything on one screen): his mistakes first, ten at a time, each one a line that opens its words
+  let P0=0; const PER=10;
+  function errPage(L,now){ const n=Math.ceil(L.length/PER); P0=Math.max(0,Math.min(P0,n-1));
+    return L.slice(P0*PER,P0*PER+PER).map(o=>{ const a=idx[o.s+':'+o.a]; if(!a) return '';
+      return '<details class="lgE'+(o.due<=now?'':' yel')+'" name="lgE"><summary><i class="wq">'+esc(o.word||'')+'</i><span>'+esc(D.names[a.s-1])+' '+AR(a.a)+'<small>'+esc(o.t||'')+'</small></span><em>'+(o.due<=now?'اليوم':esc(when(o.due)))+'</em></summary>'
+        +'<div>'+esc(o.d||'')+' <span class="small">أخطأت فيها '+(o.n===1?'مرة واحدة':o.n===2?'مرتين':AR(o.n)+(o.n<=10?' مرات':' مرة'))+'.</span></div><div class="lgB"><button class="go" data-logk="'+o.s+':'+o.a+'">اذهب للآية</button> <button class="go" data-logdel="'+esc(o.id)+'">امسحه</button></div></details>'; }).join('')
+      +(n>1?'<div class="lgP"><button class="go" data-lgp="-1"'+(P0?'':' disabled')+'>السابقة</button><span>'+AR(P0+1)+' من '+AR(n)+'</span><button class="go" data-lgp="1"'+(P0<n-1?'':' disabled')+'>التالية</button></div>':''); }
+  const part=(t,h,on)=>h?'<details class="durS" name="logP"'+(on?' open':'')+'><summary>'+t+'</summary><div>'+h+'</div></details>':'';
+  function open(keep){ const L=list(), now=Date.now(), due=L.filter(o=>o.due<=now).length; if(keep!==true) P0=0;
+    const e=!L.length?'<div class="ok">لا أخطاء محفوظة بعد. كل خطأ أحمر يُحفظ هنا ويعود للمراجعة بعد يوم، ثم يومين، ثم ٤ أيام، ثم أسبوع.</div>'
+      :'<div class="small">'+(due?'سمِّع الآية، فإن قرأتها صحيحة تأجّلت إلى المراجعة التالية.':'لا توجد مراجعة اليوم.')+'</div><div id="lgL">'+errPage(L,now)+'</div>';
+    $('logBody').innerHTML=part('أخطائي'+(L.length?' ('+AR(L.length)+')'+(due?'، منها لليوم '+AR(due):''):''),e,1)+part('نسبة كل صفحة',PScore.hist())+part('درجات التسميع',Tas.hist())+(window.Adawat?Adawat.peekHTML(part):'');
+    try{ if(!$('logD').open) $('logD').showModal(); }catch(e){ $('logD').setAttribute('open',''); } }
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-lgp]'); if(!b) return; P0+=+b.dataset.lgp; $('lgL').innerHTML=errPage(list(),Date.now()); });
+  function del(id){ const L=load(); delete L[id]; save(L); open(true); badge(); }
   function rm(id){ const L=load(); if(L[id]){ delete L[id]; save(L); badge(); } }
   return {record,open,del,rm,badge,list};
 })();
@@ -847,9 +857,7 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
     const msg=sc>=9?'ما شاء الله، حفظ متقن.':sc>=7?'حفظ جيد، راجع المواضع الحمراء.':sc>=5?'هذا الوجه يحتاج إلى مراجعة.':'هذا الوجه يحتاج إلى تثبيت قبل أن تنتقل.';
     $('results').insertAdjacentHTML('afterbegin','<div class="panel tasr"><h2>درجة تسميع الصفحة '+AR(c.p)+': '+AR(sc)+' من ١٠</h2><div>'+msg+'</div><div class="small">سمّعت '+AR(c.ay.size)+' من '+AR(all)+' آية، فيها '+AR(c.red)+' خطأ أحمر، و'+AR(c.yel)+' تنبيه أصفر، واستعنت بالتذكير '+AR(c.hint)+' مرة.'+(best>=0?' أفضل درجة سابقة لهذه الصفحة: '+AR(best)+'.':'')+'</div></div>'); }
   function hist(){ const H=load(), ps=Object.keys(H).map(Number).sort((a,b)=>a-b); if(!ps.length) return '';
-    let h='<h3 style="color:var(--green);margin:14px 0 6px">درجات التسميع</h3><table class="ctab"><tr><th>الصفحة</th><th>آخر درجة</th><th>أحسن درجة</th><th>مرات</th></tr>';
-    for(const p of ps){ const L=H[p], last=L[L.length-1]; h+='<tr'+(last.sc<7?' class="cbad"':'')+'><td><button class="mini" data-tasp="'+p+'">'+AR(p)+'</button></td><td>'+AR(last.sc)+'</td><td>'+AR(Math.max(...L.map(x=>x.sc)))+'</td><td>'+AR(L.length)+'</td></tr>'; }
-    return h+'</table>'; }
+    return '<div class="small">آخر درجة من ١٠، وتحتها الأحسن. اضغط الصفحة لتفتحها.</div><div class="lgT">'+ps.map(p=>{ const L=H[p], last=L[L.length-1]; return '<button data-tasp="'+p+'"'+(last.sc<7?' class="cbad"':'')+'><b>'+AR(p)+'</b> '+AR(last.sc)+'<small>الأحسن '+AR(Math.max(...L.map(x=>x.sc)))+' في '+(L.length===1?'مرة':AR(L.length)+' مرات')+'</small></button>'; }).join('')+'</div>'; }
   document.addEventListener('click',e=>{ const x=e.target.closest&&e.target.closest('[data-tasx],[data-tasp]'); if(!x) return;
     if(x.dataset.tasp){ $('logD').close(); go(+x.dataset.tasp); return; }
     if(x.dataset.tasx==='1'&&shown){ if(cur) cur.hint++; warned.set(shown.ai+':'+shown.r.other+':'+shown.r.here[1],2); box(compare(shown.a,shown.r)); }
@@ -2341,9 +2349,7 @@ const PScore=(()=>{ const KEY='mus.pscore'; const load=()=>{ try{ return JSON.pa
     const msg=st.pct>=98?'ما شاء الله، قراءة متقنة.':st.pct>=93?'قراءة جيدة، راجع الكلمات الحمراء.':st.pct>=85?'هذه الصفحة تحتاج إلى مراجعة.':'هذه الصفحة تحتاج إلى تثبيت قبل أن تنتقل.';
     $('results').insertAdjacentHTML('afterbegin','<div class="panel tasr"><h2>نتيجة الصفحة '+AR(p)+': '+AR(st.pct)+'٪</h2><div>'+msg+'</div><div class="small">قرأت '+AR(st.n)+' كلمة، فيها '+AR(st.red)+' خطأ أحمر و'+AR(st.yel)+' موضع للمراجعة. الأصفر لا يُحسب من النسبة.'+(best>=0?' أفضل نسبة سابقة لهذه الصفحة: '+AR(best)+'٪.':'')+'</div></div>'); }
   function hist(){ const H=load(), ps=Object.keys(H).map(Number).sort((a,b)=>a-b); if(!ps.length) return '';
-    let h='<h3 style="color:var(--green);margin:14px 0 6px">نسبة كل صفحة</h3><table class="ctab"><tr><th>الصفحة</th><th>آخر نسبة</th><th>أحسن نسبة</th><th>مرات</th></tr>';
-    for(const p of ps){ const L=H[p], last=L[L.length-1]; h+='<tr'+(last.pct<93?' class="cbad"':'')+'><td><button class="mini" data-tasp="'+p+'">'+AR(p)+'</button></td><td>'+AR(last.pct)+'٪</td><td>'+AR(Math.max(...L.map(x=>x.pct)))+'٪</td><td>'+AR(L.length)+'</td></tr>'; }
-    return h+'</table>'; }
+    return '<div class="small">آخر نسبة لكل صفحة، وتحتها الأحسن. اضغط الصفحة لتفتحها.</div><div class="lgT">'+ps.map(p=>{ const L=H[p], last=L[L.length-1]; return '<button data-tasp="'+p+'"'+(last.pct<93?' class="cbad"':'')+'><b>'+AR(p)+'</b> '+AR(last.pct)+'٪<small>الأحسن '+AR(Math.max(...L.map(x=>x.pct)))+'٪ في '+(L.length===1?'مرة':AR(L.length)+' مرات')+'</small></button>'; }).join('')+'</div>'; }
   return {track,finish,hist};
 })();
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#hud')){ const g=$('goErr'); if(g) g.click(); } });
