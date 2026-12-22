@@ -9,9 +9,10 @@
    The page as the program built it stays underneath, invisible, for the code that reads it: the marks drawn on it (heard
    words, hidden text, the chosen ayah) are copied over at the same places, and a touch is carried back to the place it means
    on it (window.FILLEV). ?nowarp=1 shows the page as before. */
+if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventListener('error',e=>{ document.title='F err: '+e.message; }); }
 (()=>{ if(/[?&]nowarp=1/.test(location.search)||!/[?&]fill=1/.test(location.search)) return;   /* TEST GATE */
   const $=id=>document.getElementById(id), B=document.body, AN=new Map(), DPR=()=>Math.min(3,window.devicePixelRatio||1);
-  let M=null, raf=0; const DBG=/[?&]fdbg=1/.test(location.search), say=t=>{ if(!DBG) return; let d=document.getElementById('fdbg'); if(!d){ d=document.createElement('div'); d.id='fdbg'; d.style.cssText='position:fixed;left:0;bottom:0;z-index:99;background:#ffd;font:12px monospace;direction:ltr;max-width:100%;white-space:pre-wrap'; document.body.appendChild(d); } d.textContent=t; };
+  let M=null, raf=0; const DBG=/[?&]fdbg=1/.test(location.search), say=t=>{ if(!DBG) return; document.title='F: '+t; let d=document.getElementById('fdbg'); if(!d){ d=document.createElement('div'); d.id='fdbg'; d.style.cssText='position:fixed;left:0;bottom:0;z-index:99;background:#ffd;font:12px monospace;direction:ltr;max-width:100%;white-space:pre-wrap'; document.body.appendChild(d); } d.textContent=t; };
   const css=document.createElement('style'); css.textContent=
     '#mp.warped{position:relative}#mp.warped>.pic:not(.wlay){position:absolute!important;left:0;right:0;top:0;opacity:0!important;pointer-events:none}'+
     '.pic.wlay{position:relative;max-width:none!important;margin:0!important;overflow:hidden;aspect-ratio:auto!important;background:#fff}'+
