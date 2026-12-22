@@ -84,7 +84,7 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
   <div class="small" style="margin:6px 0">يكفي أن تكتب الكلمة بغير تشكيل.</div><div id="qr"></div></div></dialog>
 
 <script src="mutashabih.js?v=3"></script>
-<script src="gharib.js?v=1"></script>
+<script src="gharib-fix.js?v=1"></script><script src="gharib.js?v=2"></script>
 <script src="tafscan.js?v=16"></script>
 <script src="tafsir.js?v=6"></script>
 <script src="cutter.js?v=58"></script>
@@ -189,13 +189,10 @@ function sumFill(){ const el=$('sumT'), a=D.ayat[cur]; el.className=''; TafScan.
 async function wordsFill(){ const a=D.ayat[cur], my=cur;
   let m; try{ m=await Gharib.load(); }catch(e){ return; } if(my!==cur) return;
   const L=m.get(a.s+':'+a.a)||[], seen=new Set(), U=[];
-  // the file sometimes lists the words of the ayat before it too: keep only words found in this ayah
-  const tok=x=>Gharib.norm(x).split(/\s+/).filter(Boolean).map(w=>w.replace(/^[وف](?=..)/,'').replace(/^(ال|بال|كال|لل)(?=..)/,'').replace(/[اويء]/g,'')).filter(Boolean);
-  const here=tok(a.u), has=w=>here.some(x=>x===w||(w.length>=3&&x.includes(w)));
-  for(const e of L){ const k=Gharib.norm(e.t), T=tok(e.t); if(!k||seen.has(k)||!T.length||!T.every(has)) continue; seen.add(k); U.push(e); }
+  // the file sometimes lists the words of the ayat before it too: keep only words found in this ayah, written as the mushaf writes them
+  for(const e of L){ const r=Gharib.locate(a.u,e.t), t=r&&Gharib.inAyah(a.u,e.t), k=Gharib.norm(t||''); if(!k||seen.has(k)) continue; seen.add(k); U.push(Object.assign({},e,{t,at:r[0]})); }
   if(!U.length) return;
-  // keep the mushaf's order of the words
-  const flat=Gharib.norm(a.u); U.sort((x,y)=>{ const ix=flat.indexOf(Gharib.norm(x.t)), iy=flat.indexOf(Gharib.norm(y.t)); return (ix<0?999:ix)-(iy<0?999:iy); });
+  U.sort((x,y)=>x.at-y.at);   // the mushaf's order of the words
   const row=e=>'<div class="w">'+esc(e.t)+'</div><div class="m">'+esc(e.m)+' <span class="small">('+esc(e.name)+')</span></div>';
   const N=6;
   $('wordsT').innerHTML='<div class="wl">'+U.slice(0,N).map(row).join('')+'</div>'

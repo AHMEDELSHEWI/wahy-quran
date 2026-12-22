@@ -416,10 +416,10 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="riwaya.js?v=20"></script><script src="mqcut.js?v=3"></script>
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=18"></script><script src="hidemap.js?v=30"></script><script src="riwpage.js?v=15"></script>
 <script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
-<script src="mutashabih.js?v=3"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=5"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=3"></script><script src="gharib.js?v=1"></script>
+<script src="mutashabih.js?v=3"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=5"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=3"></script><script src="gharib-fix.js?v=1"></script><script src="gharib.js?v=2"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=58"></script>
 <script src="tafscan.js?v=16"></script><script src="tafsir.js?v=6"></script>
-<script src="ada.js?v=5"></script><script src="durus.js?v=15"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=6"></script><script src="jam.js?v=25"></script><script src="waqf.js?v=4"></script>
+<script src="ada.js?v=5"></script><script src="durus.js?v=15"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=7"></script><script src="jam.js?v=25"></script><script src="waqf.js?v=4"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -1514,7 +1514,7 @@ function gharibHTML(r,panel){ const one=e=>'<div class="gm">'+esc(e.m)+'</div><d
   else { h+='<div class="small">لم تذكر كتب الغريب معنى لهذه الكلمة بعينها.</div>'; if(r.all.length) h+='<details><summary>كلمات هذه الآية التي شرحتها الكتب</summary>'+r.all.slice(0,8).map(one).join('')+'</details>'; }
   return h+'<div class="gs">المصدر: الموسوعة القرآنية (quranpedia.net)</div>'; }
 async function gharibFill(el,a,word,panel){ if(!el) return; el.innerHTML=(panel?'<h3>معنى الكلمة</h3>':'')+'<div class="small">'+(Gharib.ready()?'':'جارٍ تحميل معاني الكلمات أول مرة، ثم تعمل دون إنترنت…')+'</div>';
-  try{ const r=await Gharib.forWord(a.s,a.a,word); if(!el.isConnected) return; el.innerHTML=(panel?'<h3>معنى الكلمة</h3>':'')+gharibHTML(r,panel); }
+  try{ const r=await Gharib.forWord(a.s,a.a,word,a.u); if(!el.isConnected) return; el.innerHTML=(panel?'<h3>معنى الكلمة</h3>':'')+gharibHTML(r,panel); }
   catch(e){ if(el.isConnected) el.innerHTML=(panel?'<h3>معنى الكلمة</h3>':'')+'<div class="small">تعذَّر تحميل معاني الكلمات الآن. يلزم الاتصال بالإنترنت مرة واحدة فقط.</div>'; } }
 let LPRESS=0;
 const TAPBARS=()=>document.body.classList.contains('imm');

@@ -365,38 +365,48 @@ const gst=()=>LS.get('mus.gharQ',{best:{},w:{}});
 const gsave=s=>LS.set('mus.gharQ',s);
 const shuffle=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const clip=(t,n)=>{ t=String(t||'').replace(/\s+/g,' ').trim(); return t.length>n?t.slice(0,n).replace(/\s\S*$/,'')+'…':t; };
-async function surahWords(s){ const m=await Gharib.load(); const out=[], seen=new Set(); const c=C();
-  // قد تقع في البيانات كلمة من آية أخرى (كـ«والسابحات» تحت سورة النبإ)، فلا تُقبل إلا كلمة موجودة حروفها في الآية نفسها
-  const sk=t=>Gharib.norm(t).replace(/[اويءى\s]/g,'');
-  c.ayat().filter(x=>x.s===s).forEach(x=>{ const ay=sk(x.u); const L=(m.get(s+':'+x.a)||[]).filter(e=>{ const w=Gharib.norm(e.t).split(/\s+/).filter(Boolean); return w.length&&w.every(t=>ay.includes(sk(t).replace(/^(وال|فال|بال|كال|ال|و|ف)/,'')||'#')); }); if(!L.length) return; const b0=L[0].b;
-    L.filter(e=>e.b===b0).forEach(e=>{ const k=Gharib.norm(e.t); if(!k||seen.has(k)||!e.m) return; seen.add(k); out.push({s,a:x.a,t:e.t,m:e.m,book:e.name}); }); });
+async function surahWords(s){ await Gharib.load(); const out=[], seen=new Set();
+  // الكلمة بنص المصحف نفسه، ولا تُقبل إلا كلمة موجودة في الآية، ومعناها من كتاب مرتّب على الكلمات (gharib.js)
+  C().ayat().filter(x=>x.s===s).forEach(x=>Gharib.toAsk(s+':'+x.a,x.u).forEach(e=>{ const k=Gharib.norm(e.t); if(!k||seen.has(k)) return; seen.add(k); out.push({s,a:x.a,t:e.t,t0:e.t0,m:e.m,book:e.name}); }));
   return out; }
+// الكلمات المحفوظة للمراجعة تأخذ معناها المصحّح، وما أُخرج من الأسئلة يُحذف منها
+async function reviewWords(st){ const by={}, L=[]; let ch=false;
+  for(const k of Object.keys(st.w)){ const [ss,aa,...r]=k.split(':'), t=r.join(':'), S=+ss; if(!by[S]) by[S]=await surahWords(S);
+    const w=by[S].find(x=>x.a===+aa&&x.t===t)||by[S].find(x=>x.a===+aa&&(Gharib.norm(x.t0)===Gharib.norm(t)||Gharib.sk(x.t)===Gharib.sk(t)));
+    if(!w){ delete st.w[k]; ch=true; continue; } const nk=w.s+':'+w.a+':'+w.t; if(nk!==k||st.w[k].m!==w.m){ const o=st.w[k]; delete st.w[k]; st.w[nk]=Object.assign(o,{m:w.m}); ch=true; }
+    if(st.w[nk].due<=Date.now()&&!L.includes(w)) L.push(w); }
+  if(ch) gsave(st); return L; }
+// موضع الكلمة من الآية: الآية كلها إن قصرت، وإلا فما حول الكلمة، والكلمة نفسها بلون مختلف
+function ayahAround(u,t){ const W=String(u).split(/\s+/), r=Gharib.locate(u,t); if(!r) return esc(clip(u,160)); let a=0, z=W.length-1;
+  if(u.length>200){ a=Math.max(0,r[0]-7); z=Math.min(W.length-1,r[1]+7); if(a<=2) a=0; if(z>=W.length-3) z=W.length-1; }
+  return (a?'… ':'')+W.slice(a,z+1).map((x,i)=>a+i===r[0]?'<b style="font-weight:inherit;color:var(--green)">'+esc(x)+(r[0]===r[1]?'</b>':''):a+i===r[1]?esc(x)+'</b>':esc(x)).join(' ')+(z<W.length-1?' …':''); }
 async function openGharib(s){ const d=dialog('fwGh','معاني الكلمات: تعلّم واختبر'), b=d.querySelector('.bd'); show(d); const c=C();
   if(!window.Gharib){ b.innerHTML='<div class="small">لم يُحمَّل كتاب الغريب.</div>'; return; }
   if(!s){ try{ const a=c.ayahsOfPage(c.page()).find(x=>x.s>0); s=a?a.s:1; }catch(e){ s=1; } }
   b.innerHTML='<div class="small">جارٍ تحميل معاني الكلمات… (أول مرة فقط، ثم تعمل بلا إنترنت)</div>';
   let W; try{ W=await surahWords(s); }catch(e){ b.innerHTML='<div class="small">تعذّر تحميل المعاني الآن، فتأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; return; }
-  const st=gst(), stages=[]; for(let i=0;i<W.length;i+=10) stages.push(W.slice(i,i+10));
-  const wk=Object.keys(st.w).filter(k=>st.w[k].due<=Date.now());
+  const st=gst(), RV=await reviewWords(st).catch(()=>[]), stages=[]; for(let i=0;i<W.length;i+=10) stages.push(W.slice(i,i+10));
   const names=c.D().names;
   b.innerHTML='<div class="row" style="margin-top:0"><label class="f">السورة<select id="ghS">'+names.map((n,i)=>'<option value="'+(i+1)+'"'+(i+1===s?' selected':'')+'>'+AR(i+1)+'. '+esc(n)+'</option>').join('')+'</select></label></div>'
-    +'<div class="small">في سورة '+esc(sname(s))+' '+cnt(W.length,'kalima')+' من الغريب، في '+cnt(stages.length,'marhala')+'. كل مرحلة عشر كلمات: تقرأ معانيها، ثم تُختبر فيها. المصدر: '+esc((W[0]||{}).book||'كتب الغريب')+'، من بيانات موسوعة Quranpedia.</div>'
-    +(wk.length?'<div class="row"><button class="pri" id="ghRv">راجع الكلمات التي أخطأت فيها ('+AR(wk.length)+')</button></div>':'')
+    +'<div class="small">في سورة '+esc(sname(s))+' '+cnt(W.length,'kalima')+' من الغريب، في '+cnt(stages.length,'marhala')+'. كل مرحلة عشر كلمات: تقرأ معانيها، ثم تُختبر فيها. المصدر: '+esc([...new Set(W.map(w=>w.book))].map(x=>'«'+x+'»').join(' و')||'كتب الغريب')+'، من بيانات الموسوعة القرآنية.'+(c.riw&&c.riw()!=='hafs'?' والكلمات هنا برواية حفص.':'')+'</div>'
+    +(RV.length?'<div class="row"><button class="pri" id="ghRv">راجع الكلمات التي أخطأت فيها ('+AR(RV.length)+')</button></div>':'')
     +'<div class="stg" style="margin-top:10px">'+stages.map((g,i)=>{ const bs=st.best[s+':'+i]; return '<button data-g="'+i+'"'+(bs!=null&&bs>=8?' class="d"':'')+'>المرحلة '+AR(i+1)+'<br><small>'+(bs!=null?AR(bs)+' من '+AR(g.length):'لم تبدأ')+'</small></button>'; }).join('')+'</div>';
   b.querySelector('#ghS').onchange=e=>openGharib(+e.target.value);
-  const rv=b.querySelector('#ghRv'); if(rv) rv.onclick=async()=>{ const L=[]; for(const k of wk){ const [ss,aa,...t]=k.split(':'); L.push({s:+ss,a:+aa,t:t.join(':'),m:st.w[k].m}); } quiz(L.slice(0,10),null,W); };
+  const rv=b.querySelector('#ghRv'); if(rv) rv.onclick=()=>quiz(RV.slice(0,10),null,W);
   b.querySelector('.stg').onclick=e=>{ const t=e.target.closest('[data-g]'); if(t) learn(+t.dataset.g); };
   function learn(i){ const g=stages[i];
     b.innerHTML='<div class="row" style="margin-top:0"><button class="sec" id="ghBk">→ المراحل</button><b style="color:var(--green)">سورة '+esc(sname(s))+'، المرحلة '+AR(i+1)+'</b></div><div class="small">اقرأ الكلمات ومعانيها، ثم ابدأ الاختبار.</div>'
-      +g.map(w=>'<div class="card"><div class="q">'+esc(w.t)+'</div><div>'+esc(w.m)+'</div><div class="small">سورة '+esc(sname(w.s))+'، الآية '+AR(w.a)+'</div></div>').join('')
+      +g.map(w=>'<div class="card"><div class="q">'+esc(w.t)+'</div><div dir="rtl">'+esc(w.m)+'</div><div class="small">سورة '+esc(sname(w.s))+'، الآية '+AR(w.a)+'</div></div>').join('')
       +'<div class="row"><button class="pri" id="ghGo">ابدأ الاختبار</button></div>';
     b.querySelector('#ghBk').onclick=()=>openGharib(s); b.querySelector('#ghGo').onclick=()=>quiz(g,i,W); d.scrollTop=0; }
-  function quiz(g,si,pool){ let qi=0, score=0; const Q=shuffle(g.slice());
-    function one(){ if(qi>=Q.length) return end(); const w=Q[qi]; const others=shuffle(pool.filter(x=>x.m!==w.m)).slice(0,3).map(x=>x.m); const opts=shuffle([w.m].concat(others));
+  async function quiz(g,si,pool){ let qi=0, score=0; const Q=shuffle(g.slice()), NEAR={};
+    // كلمات السورة أولًا، ثم أقرب السور إليها، حتى تتم أربعة خيارات في أقصر سورة
+    for(const n of new Set(Q.map(w=>w.s))){ NEAR[n]=n===s?[]:[await surahWords(n)]; for(let k=1;k<=3;k++){ const P=[]; for(const x of [n-k,n+k]) if(x>=1&&x<=114) P.push(...await surahWords(x)); NEAR[n].push(P); } }
+    function one(){ if(qi>=Q.length) return end(); const w=Q[qi]; const near=[w.s===s?pool:[]].concat(NEAR[w.s]); const opts=shuffle([w.m].concat(Gharib.wrong(w,near).map(x=>x.m)));   // لا يصح من الخيارات إلا واحد (gharib.js: wrong)
       const ay=c.ayat().find(x=>x.s===w.s&&x.a===w.a);
       b.innerHTML='<div class="small">السؤال '+AR(qi+1)+' من '+AR(Q.length)+'، وأصبت في '+AR(score)+'</div><div class="card"><div class="small">ما معنى</div><div class="q" style="font-size:26px">'+esc(w.t)+'</div>'
-        +(ay?'<div class="small" style="font-family:\'Amiri Quran Local\',serif;font-size:18px;line-height:2">'+esc(clip(ay.u,160))+' <span>(سورة '+esc(sname(w.s))+'، '+AR(w.a)+')</span></div>':'')+'</div>'
-        +opts.map((o,i)=>'<button class="opt" data-o="'+i+'">'+esc(clip(o,150))+'</button>').join('');
+        +(ay?'<div style="font-family:\'Amiri Quran Local\',serif;font-size:18px;line-height:2;color:var(--muted,#555)">'+ayahAround(ay.u,w.t)+'</div>':'')+'<div class="small" dir="rtl">سورة '+esc(sname(w.s))+'، الآية '+AR(w.a)+'</div></div>'
+        +opts.map((o,i)=>'<button class="opt" dir="rtl" data-o="'+i+'">'+esc(o)+'</button>').join('');
       b.onclick=e=>{ const t=e.target.closest('.opt'); if(!t||b.dataset.lock) return; b.dataset.lock=1; const ok=opts[+t.dataset.o]===w.m; const key=w.s+':'+w.a+':'+w.t; const st=gst();
         if(ok){ score++; t.classList.add('ok'); if(st.w[key]){ const bx=(st.w[key].box||0)+1; if(bx>=3) delete st.w[key]; else st.w[key]={m:w.m,box:bx,due:Date.now()+IV[bx]*DAY}; } }
         else { t.classList.add('no'); b.querySelectorAll('.opt').forEach(x=>{ if(opts[+x.dataset.o]===w.m) x.classList.add('ok'); }); st.w[key]={m:w.m,box:0,due:Date.now()+DAY}; }
