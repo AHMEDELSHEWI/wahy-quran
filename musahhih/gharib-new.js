@@ -81,7 +81,7 @@ window.Gharib = (() => {
   // ---------- the words of the ayah that an entry explains ----------
   // The books write the word in everyday spelling, the mushaf in its own (الصلاة / ٱلصَّلَوٰةَ, يا أيها / يَـٰٓأَيُّهَا), so letters are
   // compared without alef, waw, ya and hamza, then the nearest place in full spelling is taken. Returns [first, last] or null.
-  const sk = x => norm(x).replace(/[اويء\s]/g, '').replace(/لل+/g, 'ل').replace(/ص/g, 'س');   // ٱلَّيْل with one lam, بَصْۜطَةً / بسطة
+  const sk = x => norm(x).replace(/[اويء]/g, '').replace(/لل+/g, 'ل').replace(/ص/g, 'س').replace(/\s/g, '');   // ٱلَّيْل with one lam, بَصْۜطَةً / بسطة
   const words = u => String(u).split(/\s+/).map((t, i) => ({ t, i })).filter(x => norm(x.t));
   const dist = (a, b) => { const p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let d = p[0]; p[0] = i; for (let j = 1; j <= b.length; j++) { const o = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, d + (a[i - 1] === b[j - 1] ? 0 : 1)); d = o; } } return p[b.length]; };
   const PRE = /^(و|ف)?(س|ب|ك|ل)?(ال|ل)?/;
