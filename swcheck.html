@@ -7,6 +7,8 @@ const o=document.getElementById('o'), log=t=>{ o.textContent+=t+'\n'; };
 (async()=>{
   try{ for(const r of await navigator.serviceWorker.getRegistrations()) log('reg '+r.scope+' active='+(r.active&&r.active.state)+' waiting='+(r.waiting&&r.waiting.state)+' installing='+(r.installing&&r.installing.state)); }catch(e){ log('reg err '+e); }
   try{ log('caches '+(await caches.keys()).join(', ')); }catch(e){ log('caches err '+e); }
+  try{ const lg=await caches.open('sw-log'); for(const k of await lg.keys()) log('LOG '+(await (await lg.match(k)).text())); }catch(e){ log('log err '+e); }
+  try{ const est=await navigator.storage.estimate(); log('storage used '+Math.round(est.usage/1e6)+' MB of '+Math.round(est.quota/1e6)+' MB'); }catch(e){}
   try{ const c=await caches.keys(); for(const k of c.filter(k=>k.startsWith('shell-'))){ const ca=await caches.open(k); const r=await ca.match(new URL('musahhih/index.html',location.href).href); if(r){ const t=await r.text(); log(k+' index has fill.js: '+/fill\.js/.test(t)+' ui2 '+(t.match(/ui2\.js\?v=\d+/)||[''])[0]); } } }catch(e){ log('shell err '+e); }
   const base=new URL('musahhih/',location.href).href;
   const sw=await (await fetch(base+'sw.js',{cache:'reload'})).text(); log('net sw '+(sw.match(/shell-v\d+/)||[''])[0]);

@@ -1,6 +1,6 @@
 /* مُصحِّح التلاوة — keeps the program on the phone so it opens and corrects without internet. */
 const STATIC = 'static-v1';   // files whose address carries ?v=: a change always changes the address, so they are kept across versions
-const SHELL = 'shell-v440', PAGES = 'pages-v1', MEDIA = 'media-v1';
+const SHELL = 'shell-v441', PAGES = 'pages-v1', MEDIA = 'media-v1';
 const CORE = ['./', 'index.html', 'mawsua.html', 'data/saadi-pages.json?v=1', 'engine.js?v=32', 'riwaya.js?v=20', 'mqcut.js?v=3', 'data/farsh.json?v=2', 'mutashabih.js?v=1', 'adawat.js?v=10', 'tadabbur.js?v=5', 'data/wijdan.json?v=2', 'asbab.js?v=4', 'data/asbab-idx.json', 'tarifi.js?v=2', 'data/tarifi-idx.json?v=1', 'dawabit.js?v=2', 'data/dawabit.json?v=2','gharib.js?v=1', 'wordrules.js?v=3', 'tafsir.js?v=5', 'cutter.js?v=58', 'ada.js?v=5', 'durus.js?v=15','himma.js?v=18','scan1405.js?v=49', 'wordmap.js?v=17','hidemap.js?v=4','riwpage.js?v=13','mushafs.js?v=23','ulama.js?v=4','data/mushafs.json?v=4','data/meta.json?v=1', 'data/talks.json?v=6', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=7', 'data/hafs.json?v=2', 'data/extra.json?v=1', 'data/layout1405.json?v=1', 'data/markers.json?v=1', 'data/banners.json?v=1', 'morph.js?v=4', 'fawaid.js?v=5','jam.js?v=18','data/jam.json?v=8', 'waqf.js?v=4','data/waqf.json?v=4', 'data/jamk.json?v=2', 'ui2.js?v=14', 'fill.js?v=3', 'data/mutun/shatibiyya.json?v=2', 'data/mutun/durrah.json?v=2', 'data/mutun/tayyiba.json?v=2', 'data/mutun/jazariyya.json?v=2', 'data/mutun/tuhfa.json?v=2', 'infer-worker.js',
   'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
 // every file is fetched fresh from the site (never from the browser's own HTTP cache), so a new version never keeps an old file
@@ -11,7 +11,7 @@ const isV = u => /[?&]v=/.test(u.search);
 // cannot be fetched, this version is not installed and the old one keeps working whole, and the browser tries again later.
 // The versions are read from index.html itself, so the page and its files always match even if the list below lags behind.
 const refsOf = html => [...html.matchAll(/(?:src|href)="([^"\/:#][^"]*\?v=\d+)"/g)].map(m => m[1]);
-self.addEventListener('install', e => { e.waitUntil((async () => {
+self.addEventListener('install', e => { e.waitUntil((async () => { try {
   const sh = await caches.open(SHELL), st = await caches.open(STATIC), base = self.registration.scope;
   const get = async href => { const r = await fetch(new Request(href, { cache: 'reload' })); if (r.status !== 200) throw new Error(r.status + ' ' + href); return r; };
   const page = await get(new URL('index.html', base).href), html = await page.clone().text();
@@ -24,6 +24,7 @@ self.addEventListener('install', e => { e.waitUntil((async () => {
   for (const [url, r] of got) await (isV(new URL(url)) ? st : sh).put(url, r);
   await sh.put(new URL('index.html', base).href, page.clone()); await sh.put(new URL('./', base).href, page);
   await self.skipWaiting();
+  } catch (err) { try { const lg = await caches.open('sw-log'); await lg.put(new Request('/sw-log/' + SHELL), new Response(new Date().toISOString() + ' ' + SHELL + ' install failed: ' + (err && (err.name + ' ' + err.message) || err))); await caches.delete(SHELL); } catch (_) {} throw err; }   // the reason is kept for swcheck.html; a half-made cache is removed
 })()); });
 // old copies of a versioned file are removed only once the new version has taken over (the old version may still need them until then)
 self.addEventListener('activate', e => { e.waitUntil((async () => {
