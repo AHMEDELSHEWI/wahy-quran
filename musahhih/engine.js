@@ -628,7 +628,7 @@
       const ambiguous = best.score - second < 3;
       if (ambiguous && prior == null && !SP.has(this.ai[best.pos])) return null;
       if (ambiguous) { // several places fit: take the one nearest the page the reciter is on, if it is close
-        const tied = res.filter(r => best.score - r.score < 3).sort((x, y) => near(y.pos) - near(x.pos));
+        const head = p => this.gi[p] <= 1 && prior != null && Math.abs(this.ai[p] - prior) <= 40 ? 1 : 0, tied = res.filter(r => best.score - r.score < 3).sort((x, y) => (head(y.pos) - head(x.pos)) || (near(y.pos) - near(x.pos)));   // people mostly begin at the head of an ayah
         const tp = tied.find(r => SP.has(this.ai[r.pos])) || tied[0];
         if (prior != null && !SP.has(this.ai[tp.pos]) && Math.abs(this.ai[tp.pos] - prior) > 40) return null;
         tied[0] = tp;
@@ -654,6 +654,7 @@
       if (o.start != null) this.trackFrom(o.start, 0, 0);
     }
     push(x) { this.stream.push(x); }
+    lost() { const S = this.stream; this.mode = 'search'; this.gone = { ai: this.ai, ayS: this.ayS, ayG0: this.ayG0 || 0 }; this.f0 = Math.max(S.base, S.end - 6 * SR); }
     trackFrom(ai, g, from) { this.mode = "track"; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.ayS = from; this.ayG0 = g; this.bad = 0; if (ai !== this.isti && ai !== this.basm) this.prior = ai; }
     info(ai) {
       let v = this.cache.get(ai); if (v) return v;
@@ -669,7 +670,7 @@
       const S = this.stream, out = { mode: this.mode, events: [] };
       const from = this.mode === 'search' ? Math.max(this.f0, S.end - 8 * SR) : this.f0;
       if (S.end - from < 0.6 * SR) return out;
-      const inp = S.window(from, this.mode === 'search' ? S.end : from + ((S.end - from) > 8 * SR ? 10 : 6) * SR), t0 = performance.now();
+      const inp = S.window(from, this.mode === 'search' ? S.end : from + ((S.end - from) > 14 * SR ? 14 : (S.end - from) > 8 * SR ? 10 : 6) * SR), t0 = performance.now();
       const r = await this.run(inp.data, inp.T, inp);
       out.ms = performance.now() - t0; out.lag = (S.end - inp.end) / SR; out.audioEnd = inp.end / SR; out.winSec = (inp.end - from) / SR;
       this.slow = out.lag > 1.5 ? this.slow + 1 : 0; out.slow = this.slow >= 3;
@@ -689,29 +690,37 @@
         if (f.ai === this.basm && this.prior != null && this.prior <= 6) f.ai = 0;                       // al-Fatiha's first ayah
         this.basmFor = null; this.expectStart = false;
         this.trackFrom(f.ai, f.g, Math.max(this.stream.base, absOf(gT0(f.predStart)) - 0.15 * SR));
+        // the same ayah, further on: its sound is still kept from its beginning, so the second judgement covers all of it
+        const w = this.gone; this.gone = null; if (w && w.ai === f.ai && f.g > w.ayG0 + 3 && w.ayS >= S.base) { this.ayS = w.ayS; this.ayG0 = w.ayG0; }
         out.events.push({ t: 'located', ai: f.ai, g: f.g, ambiguous: f.ambiguous }); out.mode = 'track';
         return out;
       }
-      let I = this.info(this.ai); const total = I.G.length;
+      let I = this.info(this.ai); const total = I.G.length, c0 = this.c;
       const lim = Math.min(total, this.cc + PG.length * 2 + 8);
       const ref = I.G.slice(this.cc, lim).map(g => g[0]), pred = PG.map(g => g[0]);
-      const al = alignPrefix(ref, pred, true, 0, lim === total), k = this.cc + al.k,
+      const al = alignPrefix(ref, pred, true, 0, lim === total);
+      let k = this.cc + al.k; const
         skipB = this.ai === this.basm && this.basmFor != null && this.c === 0 && PG.length >= 8 && al.k <= 2, used = PG.length - al.predStart - (al.tail || 0);
       const quality = used ? al.matches / Math.max(used, al.k - (this.c - this.cc)) : 1;
       if (skipB) { out.events.push({ t: 'nobasmala' }); if (this.basmFor >= 0) { this.ai = this.basmFor; this.c = this.cc = 0; } else { this.mode = 'search'; this.expectStart = false; this.cand = null; this.f0 += 0.4 * SR; out.mode = 'search'; } this.basmFor = null; return out; }
-      if (used >= 8 && quality < 0.35) { if (++this.bad >= 3) { this.mode = 'search'; this.f0 = Math.max(S.base, S.end - 6 * SR); out.events.push({ t: 'lost' }); out.mode = 'search'; } return out; }
+      if (used >= 8 && quality < 0.35) { if (++this.bad >= 3) { this.lost(); out.events.push({ t: 'lost' }); out.mode = 'search'; } return out; }
       this.bad = 0;
-      if (PG.length >= 10 && k <= this.c + 1 && k < total && !final) { if (++this.stall >= 3) { this.stall = 0; this.mode = 'search'; this.f0 = Math.max(S.base, S.end - 6 * SR); out.events.push({ t: 'lost' }); out.mode = 'search'; return out; } }
+      if (PG.length >= 10 && k <= this.c + 1 && k < total && !final) { if (++this.stall >= 3) { this.stall = 0; this.lost(); out.events.push({ t: 'lost' }); out.mode = 'search'; return out; } }
       else this.stall = 0;
       // end frame of each matched reference group (deleted groups inherit the previous one)
       const endF = []; let last = -1;
       for (let i = 0; i < al.k; i++) { const p = al.pairs[i]; if (p >= 0) last = gT1(p); endF.push(last); }
       let lastPred = -1; for (let i = al.k - 1; i >= 0; i--) if (al.pairs[i] >= 0) { lastPred = al.pairs[i]; break; }
-      const trailing = PG.length - 1 - lastPred;                       // heard groups after the last matched one
+      let trailing = PG.length - 1 - lastPred;                       // heard groups after the last matched one
       const silent = inp.end >= S.end - HOP && S.rms(0.7) < 0.012;
       const settled = lastPred >= 0 && gT1(lastPred) <= endOut - this.margin;
       const hush = lastPred >= 0 && trailing === 0 && endOut - gT1(lastPred) >= 40;   // a fan or a street hides the silence: 0.8 s with no letter heard is a stop too
-      const ayahDone = k >= total && (final || ((silent || hush) && settled) || (trailing >= 3 && settled));
+      let ayahDone = k >= total && (final || ((silent || hush) && settled) || (trailing >= 3 && settled));
+      if (k < total && k > this.c && lastPred >= 0 && lim === total) {   // a slip in the last word must not keep the ayah open: the reader stopped, or went on to the next ayah
+        const lw = I.word[total - 1], rem = total - k, some = I.word[k - 1] === lw, missed = !some && I.word[k - 1] === lw - 1 && I.word[k] === lw && trailing >= Math.max(2, rem / 2);
+        const still = (silent && settled) || endOut - gT1(PG.length - 1) >= 70;
+        if ((some || missed) && (((still || final) && trailing <= rem + 2) || (some && trailing >= rem + 6 && settled))) { ayahDone = true; k = total; lastPred = Math.min(PG.length - 1, lastPred + rem); trailing = PG.length - 1 - lastPred; }
+      }
       let ge = this.c;
       if (final || ayahDone) ge = k;
       else {
@@ -759,7 +768,7 @@
         if (nx >= 0) { this.ai = nx; this.c = this.cc = 0; this.f0 = from; this.ayS = from; this.ayG0 = 0; if (nx !== this.basm) this.prior = nx; }
         else { this.mode = 'search'; this.f0 = Math.min(S.end, endAbs + 0.05 * SR); this.cand = null; out.events.push({ t: 'search' }); }
         S.drop(this.f0 - SR);
-      } else if (S.end - this.f0 > 12 * SR) { this.f0 = S.end - 9 * SR; this.cc = this.c; }
+      } else if (S.end - this.f0 > (ge > c0 ? 60 : 12) * SR && inp.end - this.f0 > 8 * SR) { this.f0 = S.end - 9 * SR; this.cc = this.c; }
       return out;
     }
   }
