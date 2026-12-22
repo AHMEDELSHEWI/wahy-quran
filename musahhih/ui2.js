@@ -13,10 +13,13 @@
   B.prepend(bar);
   // the sheet
   const d=document.createElement('dialog'); d.className='idx'; d.id='musD'; d.setAttribute('aria-label','المصحف والرواية');
-  d.innerHTML='<div class="top" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px"><b style="font-size:20px;color:var(--green)">المصحف والرواية</b><button id="musClose">إغلاق</button></div>'
-    +'<div class="body"><div><h3>صفحة المصحف</h3><div id="musV"></div></div><div><h3>الرواية</h3><div id="musR"></div></div><div id="musS" hidden><h3>مصحف الرواية من</h3><div class="mrs"><button data-rs="damra">مصحف الشيخ ضمرة</button><button data-rs="taysir">مصحف التيسير</button></div></div><div class="mtiles" id="musT"></div></div>';
+  // one sheet for the mushaf and the riwaya (his ask Dec 22 «ادمج الصفحتين في صفحة واحدة»): the view, Damra or Taysir, the whole riwaya
+  // table with its awjuh, and the index / qiraat / auto-scroll, all on one phone screen (his rule: every list whole, no scrolling)
+  d.innerHTML='<div class="mtop"><div id="musV"></div><button id="musClose">إغلاق</button></div>'
+    +'<div id="musS" hidden class="mrs"><span>مصحف الرواية من</span><button data-rs="damra">الشيخ ضمرة</button><button data-rs="taysir">التيسير</button></div>'
+    +'<div id="musR"></div><div class="mtiles" id="musT"></div>';
   B.append(d);
-  $('musV').append($('views')); $('musR').append($('riwTop'));
+  $('musV').append($('views')); $('musR').append($('riwTop')); if($('riwList')) $('musR').append($('riwList'));
   const T=$('musT'); for(const id of ['where','qirBtn','asTop']){ const b=$(id); if(b) T.append(b); }
   const as=$('asTop'); if(as&&!as.querySelector('span')){ const s=document.createElement('span'); s.textContent='التمرير التلقائي'; as.append(s); }
   // the line of the current khatma goes under the page (himma.js puts it after .pirow, so .pirow goes there too)
@@ -32,9 +35,9 @@
     mb.innerHTML=BOOK+'<span></span>'; mb.lastChild.textContent=(r?r+'، ':'')+vs; }
   function sheet(){ const s=$('musS'), on=hasTay()&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'; s.hidden=!on;
     s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rs===RS()))); }
-  mb.onclick=()=>{ sheet(); d.showModal(); };
+  mb.onclick=()=>{ sheet(); try{ window.RiwList&&RiwList(); }catch(e){} d.showModal(); };
   $('musClose').onclick=()=>d.close();
-  d.addEventListener('click',e=>{ if(e.target===d){ d.close(); return; } const b=e.target.closest('button'); if(!b||b.id==='musClose') return;
+  d.addEventListener('click',e=>{ if(e.target===d){ d.close(); return; } const b=e.target.closest('button'); if(!b||b.id==='musClose'||b.dataset.wk) return;   // a wajh chip keeps the sheet open
     // the page or the next sheet is what he wants to see after a choice
     setTimeout(()=>{ if(d.open) d.close(); label(); },0); });
   new MutationObserver(label).observe($('views'),{subtree:true,attributes:true,attributeFilter:['aria-pressed','hidden']});
