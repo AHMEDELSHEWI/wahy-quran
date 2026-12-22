@@ -185,7 +185,7 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
       else if(xi[0]>cL||xi[1]<cR){ for(const s of L){ put(cL,xi[0],s[0],s[1],s[2],s[3]); put(xi[1],cR,s[0],s[1],s[2],s[3]); } }
     }catch(e){ off(mp,'draw '+e.message); return; }
     if(pg){ pg.style.marginTop='0px'; const t=wl.getBoundingClientRect().top; const d=top-t; if(Math.abs(d)>0.5) pg.style.marginTop=d+'px'; }
-    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH)+'c'+(z.c||0).toFixed(2):(z.it||[]).length)).join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' lines '+nl.join('')+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
+    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('v13 ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH)+'c'+(z.c||0).toFixed(2):(z.it||[]).length)+'['+Math.round(z.x0*1000)+'-'+Math.round(z.x1*1000)+']').join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' lines '+nl.join('')+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
     marks(); }
   // the marks on the page (heard words, hidden text, the chosen ayah), copied to the same places
   function marks(){ if(!M||M.mp!==$('mp')) return; const ov=$('pov'), im=$('pimg'), mo=M.wl.querySelector('.ov'); if(!ov||!im||!mo) return;
