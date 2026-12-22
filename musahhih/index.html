@@ -408,7 +408,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="scan1405.js?v=49"></script><script src="wordmap.js?v=15"></script><script src="riwpage.js?v=10"></script>
 <script src="mushafs.js?v=19"></script><script src="ulama.js?v=4"></script>
 <script src="mutashabih.js?v=1"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=5"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=1"></script><script src="dawabit.js?v=2"></script><script src="gharib.js?v=1"></script>
-<script src="wordrules.js?v=3"></script><script src="tafsir.js?v=5"></script><script src="ada.js?v=5"></script><script src="durus.js?v=14"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=5"></script><script src="jam.js?v=10"></script>
+<script src="wordrules.js?v=3"></script><script src="tafsir.js?v=5"></script><script src="ada.js?v=5"></script><script src="durus.js?v=14"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=5"></script><script src="jam.js?v=10"></script><script src="waqf.js?v=1"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -1807,13 +1807,13 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
   // In a browser page this is not possible: the Internet Archive does not let web pages read its files.
   const LIB=window.MusahhihLib||null, APK='https://github.com/AHMEDELSHEWI/wahy-quran/releases/latest/download/musahhih.apk';
   const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
-  let LD=null; const libData=async()=>{ if(!LD){ try{ LD=await (await fetch('data/library.json?v=7')).json(); }catch(e){ LD=null; } } return LD; };
-  const filesOf=id=>{ const [item,book]=id.split('/'); const all=(LD&&LD[item])||[]; const fs=book?all.filter(f=>f[0]===book+'.pdf'):all;
-    return fs.map(([n,z])=>({path:item+'/'+n,size:z,key:'f'+z})); };      // the key is the file's exact size, so a file shared by two entries is kept once
+  let LD=null; const libData=async()=>{ if(!LD){ try{ LD=await (await fetch('data/library.json?v=7')).json(); }catch(e){ LD=null; } if(window.Waqf) Waqf.feed(LD); } return LD; };
+  const filesOf=id=>{ const [item,book]=id.split('/'); const all=(LD&&LD[item])||[]; const fs=book?all.filter(f=>f[0].replace(/\.pdf$/i,'')===book):all;
+    return fs.map(([n,z,k])=>({path:item+'/'+n,size:z,key:k||'f'+z})); };      // the key is the file's exact size, so a file shared by two entries is kept once
   const SZ=b=>b>=1073741824?AR((b/1073741824).toFixed(1)).replace('.','٫')+' غيغابايت':AR(Math.max(1,Math.round(b/1048576)))+' ميغابايت';
   const stat=keys=>{ if(!LIB||!keys.length) return {}; try{ return JSON.parse(LIB.status(JSON.stringify(keys))); }catch(e){ return {}; } };
   const isDone=(s,k)=>s[k]&&s[k].s==='done';
-  const allEntries=()=>{ const out=[]; [...MUSHAFS,...BOOKS].forEach(([g,l])=>l.forEach(([id,n])=>{ if(!/^https:/.test(id)) out.push({id,n,g}); })); return out; };
+  const allEntries=()=>{ const out=[]; [...MUSHAFS,...BOOKS].forEach(([g,l])=>l.forEach(([id,n])=>{ if(!/^https:/.test(id)) out.push({id,n,g}); })); if(window.Waqf) out.push(...Waqf.kept()); return out; };
   const uniq=fs=>{ const m=new Map(); fs.forEach(f=>m.set(f.key,f)); return [...m.values()]; };
   const libURL=k=>new URL('__lib/'+k+'.pdf',document.baseURI).href;
 
@@ -1919,7 +1919,7 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
   document.body.appendChild(d);
   let cur=null, files=[], tmr=0, title='';
   const stopPoll=()=>{ clearInterval(tmr); tmr=0; };
-  const close=()=>{ d.classList.remove('on'); stopPoll(); $('dmF').src='about:blank'; ++task; if(io){ io.disconnect(); io=null; } vis.clear(); if(doc){ try{ doc.destroy(); }catch(e){} doc=null; } $('dmV').replaceChildren(); if(cur) cur.value=''; };
+  const close=()=>{ d.classList.remove('on'); stopPoll(); $('dmF').src='about:blank'; ++task; if(io){ io.disconnect(); io=null; } vis.clear(); if(doc){ try{ doc.destroy(); }catch(e){} doc=null; } $('dmV').replaceChildren(); if(cur) cur.value=''; const after=window.LibOnClose; window.LibOnClose=null; if(after) after(); };
   $('dmX').onclick=()=>{ try{ AS.close(); }catch(e){} close(); }; $('zAS').onclick=()=>AS.open(); $('zIn').onclick=()=>setZoom(1); $('zOut').onclick=()=>setZoom(-1);
   $('dmV').addEventListener('scroll',()=>{ clearTimeout(showPg.t); showPg.t=setTimeout(showPg,80); },{passive:true});
   bookTapInit();
@@ -1990,6 +1990,7 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
     if(!B.tab&&navigator.pdfViewerEnabled&&!/Android|iPhone|iPad/i.test(navigator.userAgent)){ d.classList.add('on'); $('dmV').hidden=true; F.hidden=false; F.src=B.u; $('dmN').innerHTML=esc(src)+' إن لم يظهر هنا: '+link; return; }
     const w=window.open(B.u,'_blank'); if(w){ try{ w.opener=null; }catch(e){} }
     d.classList.add('on'); $('dmN').textContent=src; say((w?'فُتح الكتاب في صفحة مستقلة. ':'')+link+'<br>وفي <a href="'+APK+'">تطبيق أندرويد</a> يُحفظ على جهازك ويُقرأ هنا دون اتصال.'); }
+  window.LibOpen=(id,t,g,f)=>libData().then(()=>{ if(!LD) LD={}; const i=id.split('/')[0], L=LD[i]||(LD[i]=[]); if(f&&!L.some(x=>x[0]===f[0])) L.push(f); cur=null; return openItem(id,t,g); });   // a book of the Waqfeya library (waqf.js)
   async function openItem(id,t,g){
     if(id.startsWith('taysirapp:')){ openTaysir(); if(cur) cur.value=''; return; }
     if(id.startsWith('web:')){ curId=id; const own=await OwnLib.get('u:'+id); openWeb(id,t,g,own); return; }
@@ -2481,7 +2482,8 @@ function qirList(){ const L=$('qirL'); if(!L) return; let h='', loose=null; L.cl
     const row=t=>{ const m=/^(.*?)\s*\((.{12,})\)$/.exec(t.lb), lb=m?m[1]:t.lb; return '<details class="qd"><summary><span>'+esc(lb)+' <small>('+AR(t.n)+')</small></span></summary>'+(m?'<div class="small qn">'+esc(m[2])+'.</div>':'')+(t.sub?'<div class="qgr">'+t.sub.map(row).join('')+'</div>':t.it.map(o=>'<button class="qi" data-s="'+id+'" data-v="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join(''))+'</details>'; };
     h+='<section class="qsec"><h3>'+ttl+'</h3><div class="qgr">'+top.map(row).join('')+'</div></section>'; }
   if(loose) h+='<button class="qi qmg" data-s="'+loose[0]+'" data-v="'+esc(loose[1].value)+'">'+esc(loose[1].textContent)+'</button>';
-  L.innerHTML=h; }
+  if(window.Waqf) h+='<button class="qi" id="qirWq" style="margin-top:8px;font-weight:700;color:#1f5f35">المكتبة الوقفية: كتب التفسير والقراءات وعلوم القرآن</button>';
+  L.innerHTML=h; const wq=$('qirWq'); if(wq) wq.onclick=e=>{ e.stopPropagation(); $('qirD').close(); Waqf.open(); }; }
 $('qirL').addEventListener('toggle',e=>{ const t=e.target, G=t.parentNode, L=$('qirL'); if(!G||!G.classList||!G.classList.contains('qgr')) return; if(t.open) for(const o of G.children) if(o!==t) o.open=false;
   G.classList.toggle('one',!!G.querySelector(':scope>.qd[open]')); L.classList.toggle('one',!!L.querySelector('.qsec>.qgr.one')); L.querySelectorAll('.qsec').forEach(x=>x.classList.toggle('on',!!x.querySelector(':scope>.qgr.one'))); L.scrollTop=0; },true);
 $('qirL').addEventListener('click',e=>{ const b=e.target.closest('.qi'); if(!b) return; const sl=$(b.dataset.s); sl.value=b.dataset.v; sl.dispatchEvent(new Event('change',{bubbles:true})); $('qirD').close(); }); $('qirClose').onclick=()=>$('qirD').close(); $('qirD').addEventListener('change',e=>{ if(e.target.closest('.tlib')) $('qirD').close(); },true); $('mawBtn').onclick=()=>{ const a=ayahsOfPage(page)[0]; location.href='mawsua.html'+(a?'?s='+a.s+'&a='+a.a:''); }; $('hmBtn').onclick=()=>Himma.open();  $('sendRec').onclick=()=>SessRec.send(); $('hmClose').onclick=()=>$('hmD').close(); $('toolsClose').onclick=()=>$('toolsD').close();
@@ -2606,6 +2608,6 @@ async function autoModel0(){
 }
 }
 </script>
-<script src="ui2.js?v=9"></script>
+<script src="ui2.js?v=10"></script>
 </body>
 </html>
