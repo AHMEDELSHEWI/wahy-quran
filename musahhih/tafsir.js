@@ -53,12 +53,15 @@
     return null;
   }
 
+  // his rule: a tafsir is the edited printed edition's own page (tafscan.js); a book whose pages are not tied yet stays apart,
+  // named for what it is, a typed text
+  const scan=slug=>!!(window.TafScan&&TafScan.has(slug));
   function html(){
     const chip=t=>'<button class="tf'+(t[0]===cur?' on':'')+'" data-tf="'+t[0]+'"'+'>'+esc(t[1])+'</button>';
-    // his ask (Dec 21): one tafsir open, the main ones as small buttons in one row, the rest (and the English ones) behind «تفاسير أخرى»; no second «التفسير» heading under the tab
+    const S=LIST.filter(t=>scan(t[0])), T=LIST.filter(t=>!scan(t[0]));
     return '<div id="tafsirH" hidden></div>'
-      +'<div class="tfl tfmain">'+LIST.filter(t=>t[3]&&t[2]==='ar').map(chip).join('')+'</div>'
-      +'<details class="tfmore"><summary>تفاسير أخرى</summary><div class="tfl">'+LIST.filter(t=>!(t[3]&&t[2]==='ar')).map(chip).join('')+'</div></details>'
+      +'<div class="tfl tfmain">'+S.map(chip).join('')+'</div>'
+      +(T.length?'<details class="tfmore"'+(scan(cur)?'':' open')+'><summary>تفاسير بنص مكتوب، لا صفحات كتاب</summary><div class="tfl">'+T.map(chip).join('')+'</div></details>':'')
       +'<div id="tfBox" class="tfbox"></div>';
   }
 
@@ -66,7 +69,8 @@
   async function show(s,a){
     const box=document.getElementById('tfBox'); if(!box) return;
     const my=++seq, t=NAME[cur];
-    box.setAttribute('dir',t[2]==='en'?'ltr':'rtl');
+    if(scan(cur)){ box.setAttribute('dir','rtl'); box.classList.add('tfscan'); TafScan.fill(box,cur,s,a,()=>my===seq&&box.isConnected); return; }
+    box.classList.remove('tfscan'); box.setAttribute('dir',t[2]==='en'?'ltr':'rtl');
     box.innerHTML='<div class="small">جارٍ فتح '+esc(t[1])+'…</div>';
     let r;
     try{ r=await find(cur,s,a); }
@@ -79,7 +83,7 @@
     box.innerHTML='<div class="tfh"><b>'+esc(t[1])+'</b></div>'+note
       +'<div class="tftext'+(long?' cut':'')+'">'+paras+'</div>'
       +(long?'<button class="tfall">'+'أكمل القراءة'+'</button>':'')
-      +'<div class="small" dir="rtl">المصدر: مجموعة التفاسير المفتوحة tafsir_api، ويُقرأ النص من الإنترنت عند فتحه.</div>';
+      +'<div class="small" dir="rtl">نص مكتوب من مجموعة التفاسير المفتوحة tafsir_api، ولم تُربط به بعدُ صفحات الكتاب المصوَّرة.</div>';
   }
 
   document.addEventListener('click',e=>{
@@ -94,5 +98,5 @@
   },true);
 
   window.Tafsir={LIST,html,show,clean,find,
-    mount(s,a){ const h=document.getElementById('tafsirH'); if(!h) return; h.dataset.s=s; h.dataset.a=a; show(s,a); }};
+    mount(s,a,D){ if(D&&window.TafScan) TafScan.use(D); const h=document.getElementById('tafsirH'); if(!h) return; h.dataset.s=s; h.dataset.a=a; show(s,a); }};
 })();
