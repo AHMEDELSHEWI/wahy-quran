@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ih probe</title><style>body{margin:6px;background:#fff;font:14px system-ui}.r{display:flex;gap:10px;border-bottom:3px solid #1d6b3a;margin:0 0 6px}.c{position:relative;overflow:hidden;border:1px solid #ccc;width:48%;height:210px}.c img{position:absolute;right:0;width:100%}.m{position:absolute;right:0;width:100%;border-top:2px solid red;opacity:.6}</style></head><body><div id="b"></div>
-<script src="cutter.js?v=72"></script><script src="tafscan.js?v=57"></script>
+<script src="cutter.js?v=72"></script><script src="tafscan.js?v=58"></script>
 <script>
 // A test page, not part of the program: random references (?n=8&seed=1&b=adwa-al-bayan&d=data/ihalat-adwa.json), the printed line that refers (right) beside the place it is sent to (left)
 const P=new URLSearchParams(location.search), b=P.get('b')||'adwa-al-bayan', N=+(P.get('n')||8), at=+(P.get('from')||0); let q=+(P.get('seed')||1); const rnd=()=>{ q=(q*1103515245+12345)%2147483648; return q/2147483648; };
