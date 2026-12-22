@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>tarifi builder</title><style>body{font:13px monospace;margin:8px}#o,#j{white-space:pre-wrap;word-break:break-word}</style><div id="o"></div><div id="j"></div>
+<script src="cutter.js?v=58"></script>
+<script>
+// A test tool, not part of the program. Reads the archive's OCR of the five volumes of al-Tarifi's «التفسير والبيان لأحكام
+// القرآن» (Dar al-Minhaj, 2nd ed. 1439, archive.org item altafser-wa-albian-turaifi) and finds every framed heading
+// «قال تعالى: ﴿…﴾ [السورة: الآية]» that opens a passage. ?m=raw&v=1&l=25,26 shows the OCR; ?m=meta the item; ?m=build the index.
+const o=document.getElementById('o'), J=document.getElementById('j'), log=s=>{ o.textContent+=s+'\n'; }, q=new URLSearchParams(location.search);
+const ITEM='altafser-wa-albian-turaifi', STEM=v=>'التفسير والبيان لأحكام القرآن '+v+'من5 - عبدالعزيز الطريفي';
+let M;
+async function ocr(v,leaf){ const st=STEM(v), key='https://tb.local/'+v+'/'+leaf, C=await caches.open('tarifi-ocr-v1'), hit=await C.match(key); if(hit) return hit.json();
+  for(let k=0;k<3;k++){ try{ const r=await fetch('https://'+M.server+'/BookReader/BookReaderGetTextWrapper.php?path='+encodeURIComponent(M.dir+'/'+st+'_djvu.xml').replace(/%2F/g,'/')+'&page='+leaf);
+    if(!r.ok) continue; const t=await r.text(), d=JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); await C.put(key,new Response(JSON.stringify(d))); return d; }catch(e){} } return null; }
+(async()=>{ try{ M=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json());
+  const m=q.get('m')||'raw';
+  if(m==='meta'){ for(const id of (q.get('ids')||ITEM).split(',')){ const x=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()); log(JSON.stringify(x.metadata)); log(x.server+' '+x.dir+' '+(x.workable_servers||[]).join(' ')); log(x.files.map(f=>f.name+'|'+f.format+'|'+f.size+'|'+(f.filecount||'')).join('\n')); } log('DONE'); return; }
+  if(m==='raw'){ for(const l of q.get('l').split(',')){ const d=await ocr(+q.get('v')||1,+l); log('== leaf '+l); for(const p of d||[]) log(p.slice(1).map(b=>b.join(',')).join(' ; ')+' :: '+p[0]); } log('DONE'); return; }
+ }catch(e){ log('ERR '+e.stack); } })();
+</script>
