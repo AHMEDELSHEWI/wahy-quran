@@ -251,6 +251,17 @@ function alignTo(D,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Array(
   // across: the text block's middle kept, then the cuts between words on empty columns
   let fit={c:1e18}; const dl=Math.max(1,Math.round(lh0*0.12)), dxm=Math.round(U0*0.1), sx0=Math.min(...C.map(c=>c[0]))||0, sx1=Math.max(...C.map(c=>c[0]))||1;
   for(let k=0.985;k<=1.0151;k+=0.005){ const U=best.U*k; const xc=X00+U0/2-((sx0+sx1)/2)*U; for(let dx=-dxm;dx<=dxm;dx+=2) for(let dy=-dl;dy<=dl;dy+=2){ const X0=xc+dx, c=cost(X0,best.Y0+dy,U); if(c<fit.c) fit={c,X0,Y0:best.Y0+dy,U}; } }
+  // a second way across: the text block's own edges (its lines are justified to one width), found from the columns of ink inside the frame
+  { const ya=Math.round(own.frame[1]*H), yb=Math.round(own.frame[3]*H), ca=Math.max(0,Math.round(own.frame[0]*W-W*0.03)), cb=Math.min(W-1,Math.round(own.frame[2]*W+W*0.03)), Q=new Float32Array(W);
+    for(let y=Math.max(0,ya);y<Math.min(H,yb);y++) for(let x=ca;x<=cb;x++) Q[x]+=ink[y*W+x];
+    const th=Math.max(3,(yb-ya)*0.02), run=Math.round(W*0.012); let tx0=-1, tx1=-1;
+    for(let x=ca;x<=cb-run;x++){ let ok=true; for(let q=0;q<run;q++) if(Q[x+q]<th){ ok=false; break; } if(ok){ tx0=x; break; } }
+    for(let x=cb;x>=ca+run;x--){ let ok=true; for(let q=0;q<run;q++) if(Q[x-q]<th){ ok=false; break; } if(ok){ tx1=x; break; } }
+    const its=sib.items.filter(it=>!String(it[0]).startsWith('B:')&&!String(it[0]).startsWith('S:')&&it[2]!=null);
+    if(tx0>0&&tx1>tx0&&its.length){ const s0=(Math.min(...its.map(i=>i[2]))-fx0)/sw, s1=(Math.max(...its.map(i=>i[3]))-fx0)/sw, U=(tx1-tx0)/Math.max(0.1,s1-s0), X0=tx0-s0*U;
+      let b2=null; for(let Y0=Math.round(yc-lh0*2.5);Y0<=yc+lh0*2.5;Y0++){ const sc=rowSc(Y0,U); if(!b2||sc>b2.s) b2={s:sc,Y0}; }
+      let f2={c:1e18}; const dm=Math.round(U*0.015); for(let k=0.99;k<=1.0101;k+=0.005){ const U2=U*k, xc2=X0-(U2-U)*(s0+s1)/2; for(let dx=-dm;dx<=dm;dx++) for(let dy=-dl;dy<=dl;dy+=2){ const c=cost(xc2+dx,b2.Y0+dy,U2); if(c<f2.c) f2={c,X0:xc2+dx,Y0:b2.Y0+dy,U:U2}; } }
+      if(f2.c<fit.c) fit=f2; } }
   for(let dx=-2;dx<=2;dx++) for(let dy=-2;dy<=2;dy++){ const c=cost(fit.X0+dx,fit.Y0+dy,fit.U); if(c<fit.c) fit={c,X0:fit.X0+dx,Y0:fit.Y0+dy,U:fit.U}; }
   const {X0,Y0,U}=fit, mx=x=>+((X0+(x-fx0)/sw*U)/W).toFixed(4), my=y=>+((Y0+(y-fy0)*as/sw*U)/H).toFixed(4);
   const items=sib.items.map(([k,w,x0,x1,y0,y1])=>String(k).startsWith('B:')||String(k).startsWith('S:')?[k,w,x0==null?x0:mx(x0),x1==null?x1:mx(x1),my(y0),my(y1)]:[k,w,mx(x0),mx(x1),my(y0),my(y1)]);
