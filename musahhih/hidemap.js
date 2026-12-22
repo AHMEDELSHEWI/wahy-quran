@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=7;
+const VER=8;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -66,6 +66,7 @@ function read(D,o){ const {W,H}=D, F=o.F||{}, fr=frame(D,F), N=(x,y)=>[+(x/W).to
   (o.lines||[]).forEach((ln,i)=>{ if(!ln||ln[0]!=='S') return; const yc=fr.t+(i+.5)*lh; let b=null,bd=1e9; const tops=RU.concat(i===0?[{a:fr.t-1,b:fr.t}]:[]); for(const u of tops) for(const d of RU){ const h=d.b-u.a; if(h<w*0.075||h>w*0.19) continue; const e=Math.abs((u.a+d.b)/2-yc)+Math.abs(h-lh)*0.3; if(e<bd&&Math.abs((u.a+d.b)/2-yc)<lh*0.9){ bd=e; b=[u.a,d.b]; } }
     if(!b){ b=[quiet(yc-lh*0.7,yc-lh*0.35),quiet(yc+lh*0.35,yc+lh*0.7)]; out.st.banGuess=(out.st.banGuess||0)+1; } b=[b[0]-w*0.006,b[1]+w*0.006]; ban.push(b); const nb=(o.lines||[])[i+1]; if(nb&&nb[0]==='B') bas.push([b[1],quiet(b[1]+lh*0.62,b[1]+lh*1.12)]); });
   orn=orn.filter(c=>{ const y=Y(c[2]); return !ban.some(b=>y>b[0]&&y<b[1]); });
+  const T1=fr.T0>fr.t&&fr.T0-fr.t<lh*0.75&&o.lines&&o.lines[0]&&o.lines[0][0]!=='S'?fr.T0:0; /* the inner rule above the first line: the ornament above it stays in sight */ if(T1) out.ct=ny(T1+1);
   Object.assign(out,{frame:[nx(fr.l),ny(fr.t),nx(fr.r),ny(fr.b)],outer:[nx(fr.ol),ny(fr.ot),nx(fr.or),ny(fr.ob)],orn:orn.map(c=>[nx(X(c[1])),ny(Y(c[2])),+(c[3]/C.s/W).toFixed(6),+(c[3]/C.sy/H).toFixed(6)]),ban:ban.map(b=>b.map(ny)),bas:bas.map(b=>b.map(ny)),pm:paperMap(D,[fr.l,fr.t,fr.r,fr.b],false),pg:paperMap(D,[0,0,W-1,H-1],false)});
   Object.assign(out.st,{how:fr.how,n:orn.length,min:orn.length?+Math.min(...orn.map(c=>c[0])).toFixed(2):0,next:q[orn.length]?+q.filter(c=>!orn.includes(c)&&!ban.some(b=>Y(c[2])>b[0]&&Y(c[2])<b[1])).map(c=>c[0]).concat(0)[0].toFixed(2):0,lr:+((fr.b-fr.T0)/w/15).toFixed(4),lr2:+((fr.b-fr.t)/w/15).toFixed(4)});
   return out; }
@@ -167,7 +168,7 @@ const cells=pm=>{ const c=document.createElement('canvas'); c.width=pm.nx; c.hei
 // the cover over the page. opt: {holes:[[x0,y0,x1,y1] shares of the page shown again], alpha: 0.82 for the faint text}
 function paint(cv,r,opt){ opt=opt||{}; const W=opt.w||1200,H=Math.round(W*r.ar); cv.width=W; cv.height=H; const x=cv.getContext('2d'); x.clearRect(0,0,W,H); x.imageSmoothingEnabled=true; const [a,b,c,d]=r.frame.map((v,i)=>v*(i%2?H:W));
   if(r.run){ const k=W/r.rw,p=new Path2D(); for(let i=0;i<r.run.length;i+=3) p.rect(r.run[i+1]*k,r.run[i]*k,r.run[i+2]*k,k+0.4); x.fill(p); x.globalCompositeOperation='source-in'; x.drawImage(cells(r.pm),a,b,c-a,d-b); x.globalCompositeOperation='source-over'; }
-  else { x.drawImage(cells(r.pm),a,b,c-a,d-b); for(const q of r.ban.concat(r.bas)) x.clearRect(a-1,q[0]*H,c-a+2,(q[1]-q[0])*H); }
+  else { x.drawImage(cells(r.pm),a,b,c-a,d-b); for(const q of r.ban.concat(r.bas)) x.clearRect(a-1,q[0]*H,c-a+2,(q[1]-q[0])*H); if(r.ct) x.clearRect(a-1,b-2,c-a+2,r.ct*H-b+2); }
   const s=sprite(r.t); x.globalCompositeOperation='destination-out'; for(const o of r.orn){ const u=o[2]*W,v=o[3]*H; x.drawImage(s,o[0]*W-(TW/2+1)*u,o[1]*H-(TH/2+1)*v,(TW+2)*u,(TH+2)*v); } x.globalCompositeOperation='source-over';
   // the margins repeat the text's words with their readings, so they are covered with it; the frame, its page number and the line above it stay
   if(r.outer){ const g=cells(r.pg),[ol,ot,or,ob]=r.outer.map((v,i)=>v*(i%2?H:W)),pad=(c-a)*(r.st&&r.st.open?0.012:0.05), box=(x0,y0,x1,y1)=>{ if(x1-x0<2||y1-y0<2) return; x.save(); x.beginPath(); x.rect(x0,y0,x1-x0,y1-y0); x.clip(); x.drawImage(g,0,0,W,H); x.restore(); };
@@ -179,7 +180,7 @@ function paint(cv,r,opt){ opt=opt||{}; const W=opt.w||1200,H=Math.round(W*r.ar);
 // take their place once the page is read. A number is written only where the mushaf counts the ayat as the Kufan count does (opt.num).
 const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const KUFI=/^(201910x|mashaf-khalf|20191016_2019101z|20vvv|20191v)/;
-function draft(cv,o){ const E=edition(o.id)||{}, W=o.w||1200, H=Math.round(W*(o.ar||1.41)); cv.width=W; cv.height=H; const x=cv.getContext('2d'); x.fillStyle=o.paper||'#fff'; const pf=o.p>2&&E.d&&E.d[o.p%2];
+function draft(cv,o){ const E=edition(o.id)||{}, W=o.w||1200, H=Math.round(W*(o.ar||1.41)); cv.width=W; cv.height=H; const x=cv.getContext('2d'); const pf=o.p>2&&E.d&&E.d[o.p%2]; x.fillStyle=pf?'#fdf8ed':o.paper||'#fff';
   if(pf){ const [l,t,r,b]=pf; x.fillRect((l-.014)*W,(t-.016)*H,(r-l+.028)*W,(b-t+.032)*H); x.fillRect(0,(t-.03)*H,(l-.054)*W,(b-t+.05)*H); x.fillRect((r+.054)*W,(t-.03)*H,W,(b-t+.05)*H); }   // the printed frame, the page number and the line above stay in sight
   else x.fillRect(0,0,W,H);
   for(const h of o.holes||[]) x.clearRect(h[0]*W,h[1]*H,(h[2]-h[0])*W,(h[3]-h[1])*H); cv.style.opacity=o.alpha||1; if((o.alpha||1)<1) return;   // the faint text is itself on the page, with its own numbers
