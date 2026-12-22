@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=10;
+const VER=11;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -79,7 +79,7 @@ function core(D,spec){
   function split(p,l,r,shares){ const n=shares.length; while(l<r&&p[l]<1) l++; while(r>l&&p[r]<1) r--; if(n<=0) return []; if(n===1) return [[l,r]];
     let gaps=[], g0=-1; for(let x=l;x<=r;x++){ if(p[x]<1){ if(g0<0) g0=x; } else if(g0>=0){ gaps.push([g0,x-1]); g0=-1; } }
     const LW=Math.max(1,r-l), tot=shares.reduce((s,v)=>s+v,0), exp=shares.map(v=>LW*v/tot);
-    const even=()=>{ const o=[]; let rr=r; for(const e of exp){ o.push([rr-e,rr]); rr-=e; } return o; };
+    const even=()=>{ EVN=1; const o=[]; let rr=r; for(const e of exp){ o.push([rr-e,rr]); rr-=e; } return o; };
     if(gaps.length<n-1) return even();
     gaps.sort((u,v)=>(v[1]-v[0])-(u[1]-u[0])); gaps=gaps.slice(0,Math.min(gaps.length,n*3+6)).sort((u,v)=>v[0]-u[0]);
     const M=gaps.length, gw=gaps.map(g=>g[1]-g[0]+1), med=[...gw].sort((u,v)=>u-v)[gw.length>>1]||1;
@@ -92,7 +92,7 @@ function core(D,spec){
     if(bj<0) return even(); const cut=[]; for(let i=n-2,j=bj;i>=0;i--){ cut.unshift(gaps[j]); j=fr[i][j]; }
     const out=[]; let right=r; for(const [c0,c1] of cut){ out.push([c1+1,right]); right=c0-1; } out.push([l,right]); return out; }
   // ---- each line's words on its gaps
-  const items=[], stat={lines:0,ringsOk:0,ringsWant:0,ringsFound:0};
+  const items=[], stat={lines:0,ringsOk:0,ringsWant:0,ringsFound:0,bad:[]}; let EVN=0;   /* bad: lines whose words were not laid with confidence (rings not as the text wants, or too few gaps): a press there asks which word */
   // all the rings of the page are one size: pieces much smaller or larger than most are letters
   const RG=spec.lines.map((ln,i)=>ln&&!ln.banner?rings(i):[]), ws=RG.flat().map(r=>r[1]-r[0]).sort((u,v)=>u-v), rmed=ws.length?ws[ws.length>>1]:0;
   if(rmed) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>Math.abs((r[1]-r[0])-rmed)<=rmed*0.16+1);
@@ -102,7 +102,7 @@ function core(D,spec){
   spec.lines.forEach((ln,i)=>{ const [a,b]=lines[i]; if(!ln) return;
     if(ln.banner){ items.push([ln.banner,0,tl,tr,a,b]); return; }
     stat.lines++; const p=profile(i), words=ln.items.filter(t=>!t.m), want=ln.items.length-words.length, rg=RG[i]; stat.ringsWant+=want; stat.ringsFound+=rg.length; if(want) stat.linesWithRings=(stat.linesWithRings||0)+1;
-    const out=[]; // [k,w,x0,x1]
+    const out=[]; EVN=0; // [k,w,x0,x1]
     const runSplit=(run,left,right)=>{ if(!run.length) return; const bx=split(p,left,right,run.map(t=>t.s)); run.forEach((t,q)=>{ const x=bx[q]; if(x) out.push([t.k,t.w,x[0],x[1]]); }); };
     if(rg.length&&rg.length===want){ stat.ringsOk++; let right=tr, k=0, run=[];
       for(const t of ln.items){ if(!t.m){ run.push(t); continue; } const r=rg[k++]; runSplit(run,r[1]+1,right); run=[]; out.push([t.k,-1,r[0],r[1]]); right=r[0]-1; }
@@ -116,6 +116,7 @@ function core(D,spec){
       const bx=split(p,tl,tr,ln.items.map(t=>t.s)), ok=ln.items.every((t,q)=>!t.m||(bx[q]&&colIn(bx[q][0],bx[q][1],a,b)>0.4));
       if(ok) ln.items.forEach((t,q)=>{ const x=bx[q]; if(x) out.push([t.k,t.m?-1:t.w,x[0],x[1]]); }); else runSplit(words,tl,tr); }
     else runSplit(ln.items,tl,tr);
+    if(EVN||(rg.length&&rg.length!==want)) stat.bad.push(i);
     for(const o of out) items.push([o[0],o[1],o[2],o[3],a,b]); });
   // ---- notes in the margin, each tied to a word of the text
   const notes=[]; const fl=framed&&OUT.l!=null?OUT.l:tl, frr=framed&&OUT.r!=null?OUT.r:tr;

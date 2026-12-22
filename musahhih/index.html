@@ -422,7 +422,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=32"></script>
 <script src="wordfit.js?v=1"></script>
 <script src="riwaya.js?v=20"></script><script src="mqcut.js?v=3"></script>
-<script src="scan1405.js?v=49"></script><script src="wordmap.js?v=19"></script><script src="hidemap.js?v=30"></script><script src="riwpage.js?v=16"></script>
+<script src="scan1405.js?v=49"></script><script src="wordmap.js?v=20"></script><script src="hidemap.js?v=30"></script><script src="riwpage.js?v=16"></script>
 <script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
 <script src="mutashabih.js?v=3"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=6"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=3"></script><script src="gharib-fix.js?v=6"></script><script src="gharib.js?v=4"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=60"></script>
@@ -1139,7 +1139,7 @@ async function loadSet(v){ if(SETDATA[v]) return SETDATA[v]; const c=IMGSET[v]; 
   return (SETDATA[v]={boxes:b,lay:l}); }
 function pageItems(v,p){ // every word and ayah-number on the picture, with its box
   const S=SETDATA[v]; if(!S) return null;
-  if(IMGSET[v]&&IMGSET[v].riw&&S.wm&&S.wm[p]&&window.WordMap){ const im=$('pimg'); if(im&&im.naturalWidth&&v===view) return WordMap.toPx(S.wm[p],im.naturalWidth,im.naturalHeight); } // the words as read from the riwaya page itself
+  if(IMGSET[v]&&IMGSET[v].riw&&S.wm&&S.wm[p]&&window.WordMap){ const im=$('pimg'); if(im&&im.naturalWidth&&v===view){ const R=S.wm[p], it=WordMap.toPx(R,im.naturalWidth,im.naturalHeight), bad=R.stat&&R.stat.bad; if(!bad||!bad.length||!R.lines) return it; const H=im.naturalHeight, BL=bad.map(i=>R.lines[i]).filter(Boolean); return it.filter(o=>{ const c=(o.y0+o.y1)/2/H; return !BL.some(([a,b])=>c>=a&&c<b); }); } } /* a line read without confidence gives no boxes: no wrong underline, and a press there asks which word */ // the words as read from the riwaya page itself
   const B=S.boxes[p], L=S.lay.pages[p-1]; if(!B||!L) return null; const out=[];
   L.forEach((ln,i)=>{ const row=B[i]; if(row&&ln[0]==='B'){ out.push({k:'B:'+ln[1],w:0,x0:null,x1:null,y0:row[0],y1:row[1]}); return; } if(!row||typeof ln[0]==='string') return; const [y0,y1,bx]=row; let q=0;
     const put=(k,w)=>{ if(q*2+1<bx.length) out.push({k,w,x0:bx[q*2],x1:bx[q*2+1],y0,y1}); q++; };
@@ -1598,7 +1598,7 @@ window.MushafPick=(p,fy,cx,cy,hold,r)=>{ if(!LAY||!LAY.pages[p-1]) return false;
 let cx0=0, cy0=0;
 document.addEventListener('pointerdown',e=>{ const d=$('mpick'); if(d&&!d.hidden&&!d.contains(e.target)) d.hidden=true; },true);
 // a riwaya page not read with confidence (or not yet): pick the word from its line rather than open a wrong one
-function riwPick(ev,hold){ if(window.FILLEV) ev=FILLEV(ev); if(!(IMGSET[view]&&IMGSET[view].riw)||FRONTNOW()) return false; const S=SETDATA[view]; if(S&&S.wm&&S.wm[page]) return false; const im=$('pimg'); if(!im||!im.naturalWidth||!window.MushafPick) return false;
+function riwPick(ev,hold){ if(window.FILLEV) ev=FILLEV(ev); if(!(IMGSET[view]&&IMGSET[view].riw)||FRONTNOW()) return false; const S=SETDATA[view]; if(S&&S.wm&&S.wm[page]){ const R=S.wm[page], bad=R.stat&&R.stat.bad, im0=$('pimg'); if(!bad||!bad.length||!R.lines||!im0||!window.MushafPick) return false; const r0=im0.getBoundingClientRect(), fy=(ev.clientY-r0.top)/r0.height; const li=R.lines.findIndex(([a,b])=>fy>=a&&fy<b); if(li<0||bad.indexOf(li)<0) return false; return MushafPick(page,fy,ev.clientX,ev.clientY,hold,R); } const im=$('pimg'); if(!im||!im.naturalWidth||!window.MushafPick) return false;
   const r=im.getBoundingClientRect(); if(ev.clientY<r.top||ev.clientY>r.bottom||ev.clientX<r.left||ev.clientX>r.right) return false; return MushafPick(page,(ev.clientY-r.top)/r.height,ev.clientX,ev.clientY,hold,S&&S.wmu&&S.wmu[page]); }
 function hitItem(ev){ if(window.FILLEV) ev=FILLEV(ev); const im=$('pimg'); if(!im||!im.naturalWidth||FRONTNOW()) return null; const r=im.getBoundingClientRect();
   const x=(ev.clientX-r.left)/r.width*im.naturalWidth, y=(ev.clientY-r.top)/r.height*im.naturalHeight;
