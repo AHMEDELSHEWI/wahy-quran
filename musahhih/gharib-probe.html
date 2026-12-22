@@ -12,7 +12,11 @@ const Q=new URLSearchParams(location.search), o=document.getElementById('o'), P=
     const few=[]; for(let s=1;s<=114;s++){ const {out,drop}=words(s); dr+=drop.length; tot+=out.length; if(out.length<8) few.push(s+':'+out.length); out.forEach(w=>{ q[w.b]=(q[w.b]||0)+1; len[w.b]=(len[w.b]||0)+w.m.length+w.t.length; }); }
     T.push('version '+Gharib.version(),JSON.stringify(bk,null,1),'quiz total '+tot,JSON.stringify(q),JSON.stringify(len),'dropped '+dr,'few '+few.join(' ')); }
   if(mode==='quiz') for(let s=from;s<=to;s++) words(s).out.forEach(w=>T.push([w.s+':'+w.a,w.b,w.t,w.m].join('|')));
+  const ND=x=>Q.get('nd')?String(x).replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,''):x, BK={491:'',1424:'k',208:'j',327:'h'};
+  /* ?m=read compact list of the quiz; &nd=1 without harakat; &f=<regex> only entries whose word=meaning matches; &tok=<regex> the distinct words of the meanings that match, with counts and one place */
+  if(mode==='read'||mode==='readdrop'){ const f=Q.get('f')?new RegExp(Q.get('f')):null, bs=Q.get('b'); for(let s=from;s<=to;s++){ const L=(mode==='read'?words(s).out:words(s).drop.map(d=>({a:d.a,t:d.e.t,m:d.e.m,b:d.e.b}))).filter(w=>(!f||f.test(w.t+'='+w.m))&&(!bs||bs.split(',').includes(String(w.b)))); if(!L.length) continue; T.push('#'+s); let la=0; L.forEach(w=>{ T.push((w.a===la?'':w.a+' ')+(BK[w.b]?BK[w.b]+' ':'')+ND(w.t)+'='+ND(w.m)); la=w.a; }); } }
+  if(mode==='tok'){ const f=new RegExp(Q.get('tok')||'.'), C=new Map(); for(let s=from;s<=to;s++) words(s).out.forEach(w=>(Q.get('w')?w.t:w.m).split(/[\s،؛.:()«»\[\]]+/).forEach(x=>{ if(x&&f.test(x)){ const z=C.get(x)||[0,s+':'+w.a]; z[0]++; C.set(x,z); } })); [...C].sort((x,y)=>y[1][0]-x[1][0]).forEach(([x,z])=>T.push(x+' '+z[0]+' '+z[1])); }
   if(mode==='drop') for(let s=from;s<=to;s++) words(s).drop.forEach(d=>T.push([s+':'+d.a,d.e.b,d.e.t,d.e.m].join('|')));
   if(mode==='all') for(const [k,L] of m){ const s=+k.split(':')[0]; if(s<from||s>to) continue; for(const e of L) if(!Q.get('b')||String(e.b)===Q.get('b')) T.push([k,e.b,e.t,e.m].join('|')); }
-  o.textContent=T.join('\n'); document.title='ready '+T.length; })().catch(e=>{ o.textContent='fail '+(e&&e.stack||e); });
+  o.textContent=T.join(Q.get('nl')?'\n':' ¶ '); document.title='ready '+T.length; })().catch(e=>{ o.textContent='fail '+(e&&e.stack||e); });
 </script></body></html>
