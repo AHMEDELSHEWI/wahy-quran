@@ -162,7 +162,7 @@
   const babL=n=>'اسمع «'+n+'» بصوت أحمد الشافعي (من أول الباب)';
   const yt=(t,l)=>root.Durus&&Durus.yt&&root.WordRules?Durus.yt(WordRules.YT.id,Math.max(0,t-1),l):'';
   const tagHTML=(t,label,q,bt,bn)=>'<shafi-play'+(q?' q="'+esc(q)+'"':'')+(bt!=null&&bn?' b="'+(+bt)+'" n="'+esc(bn)+'"':'')+(t!=null&&isFinite(+t)?' t="'+(+t)+'"':'')+(label?' l="'+esc(label)+'"':'')+'>'+(t!=null&&isFinite(+t)?yt(+t,label||'اسمع البيت بصوت أحمد الشافعي'):'')+'</shafi-play>';
-  // test hook: ?shtest=1 takes a made-up sound (tones, no recitation) from the lab branch in place of a picked file
-  if(/[?&]shtest=1/.test(location.search)) document.addEventListener('DOMContentLoaded',()=>setTimeout(async()=>{ if(have()) return; note('تجربة: جارٍ تنزيل صوت التجربة'); try{ const r=await fetch('https://raw.githubusercontent.com/AHMEDELSHEWI/wahy-quran/lab-matn/engine-lab/test-tones.m4a'); take(new File([await r.blob()],'test-tones.m4a',{type:'audio/mp4'})); }catch(e){ note('تجربة: '+e); } },1500));
+  // test hook: ?shtest=1 takes a made-up file (tones, no recitation; shafi-tones.js builds it on the device) in place of a picked one
+  if(/[?&]shtest=1/.test(location.search)) document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{ if(have()) return; note('تجربة: جارٍ صنع ملف التجربة'); const x=document.createElement('script'); x.src='shafi-tones.js'; x.onload=()=>ShafiTones(0.4).then(take).catch(e=>note('تجربة: '+e)); document.head.appendChild(x); },1500));
   root.Shafi={have,pick,take,drop,play,stop,state,meta,tag:tagHTML,data,yt:n=>T?yt(T.s[n-1],'اسمع'):'',busy:()=>busy||lastNote,cur:()=>CUR,style,_:{baytsOf,chapterAt,check,span,map,blob,T:()=>T,CH:()=>CH,KEY}};
 })(typeof window!=='undefined'?window:globalThis);
