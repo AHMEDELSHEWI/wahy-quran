@@ -1,0 +1,13 @@
+<!doctype html><html lang="ar" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hidemap probe</title>
+<style>body{margin:0;background:#fff;font:13px monospace}#h{position:fixed;right:0;bottom:0;background:#fff;z-index:2}canvas{display:block;position:absolute;top:0}</style></head><body><div id="h">…</div>
+<script src="wordmap.js?v=16"></script>
+<script>
+// ?raw=1&id=ITEM&off=N&p=PAGE[&W=950]: one page of a scan, its upper half on the left and lower half on the right (for making the reader)
+(async()=>{ const Q=new URLSearchParams(location.search), $=i=>document.getElementById(i), id=Q.get('id'), p=+Q.get('p'), leaf=Q.has('leaf')?+Q.get('leaf'):p+(+Q.get('off')||0), W=+Q.get('W')||950;
+  const us=await WordMap.archiveUrls(id,leaf,Q.get('doc')||''); let b=null, used='', err='';
+  for(let r=0;r<3&&!b;r++) for(const u0 of us){ const u=u0.split('#')[0]; try{ const x=await fetch(u+(u.includes('archive.org/')&&!u.includes('weserv')?(u.includes('?')?'&':'?')+'wm=1':''),{mode:'cors',credentials:'omit'}); if(!x.ok){ err+=x.status+' '; continue; } b=await createImageBitmap(await x.blob()); used=u0.split('#k=')[1]; break; }catch(e){ err+=String(e).slice(0,40)+' '; } }
+  if(!b){ $('h').textContent='FAILED '+err; document.title='done'; return; }
+  const H=Math.round(b.height*W/b.width), h2=Math.ceil(H/2);
+  for(const k of [0,1]){ const c=document.createElement('canvas'); c.width=W; c.height=h2; c.style.left=(k*(W+10))+'px'; const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(b,0,-k*h2,W,H); document.body.appendChild(c); }
+  $('h').textContent='W'+W+' H'+H+' half'+h2+' src '+b.width+'x'+b.height+' '+used+' '+err; document.title='done'; })();
+</script></body></html>
