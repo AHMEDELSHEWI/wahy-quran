@@ -597,14 +597,19 @@ const Upd=(()=>{ const L=window.MusahhihLib, apk=!!(L&&L.updateState), st=t=>{ $
     let best=null; for(const x of await r.json()){ const m=/^musahhih-v(\d+)$/.exec(x.tag_name||''); if(!m||x.draft||x.prerelease) continue; const a=(x.assets||[]).find(q=>q.name==='musahhih.apk'); if(a&&(!best||+m[1]>best.n)) best={n:+m[1],url:a.browser_download_url,size:a.size}; }
     return best; }
   const MB=b=>AR((b/1048576).toFixed(1));
+  /* the in-app update of versions before 15 refused every release (its floor of 100000 bytes; the app is about 32 KB): those versions,
+     and any failed update, take the release file in the browser once; installing it over the old one keeps everything saved */
+  const RELAPK='https://github.com/AHMEDELSHEWI/wahy-quran/releases/latest/download/musahhih.apk';
+  const BYHAND='نزِّل الملف في المتصفح الذي فُتح، ثم افتحه واضغط «تحديث» أو «تثبيت» (وإن سألك أندرويد فاسمح بالتثبيت من هذا المصدر). لا يضيع شيء مما حفظتَه.';
+  function byHand(){ st(BYHAND); btn().disabled=false; try{ location.href=RELAPK; }catch(e){} }
   function poll(){ clearInterval(timer); timer=setInterval(()=>{ let o={}; try{ o=JSON.parse(L.updateState()); }catch(e){}
       if(o.s==='dl') st('جارٍ تنزيل النسخة الجديدة: '+(o.t>0?AR(Math.floor(o.b*100/o.t))+'٪ ('+MB(o.b)+' من '+MB(o.t)+' ميجا)':MB(o.b)+' ميجا')+'…');
       else if(o.s==='ready'){ clearInterval(timer); install(); }
-      else if(o.s==='fail'){ clearInterval(timer); btn().disabled=false; st(o.e==='aborted'?'لم يُثبَّت التحديث لأنك ألغيته. اضغط الزر مرة أخرى متى شئت.':'تعذَّر التحديث الآن. تأكَّد من الاتصال، ثم اضغط الزر مرة أخرى.'); } },500); }
+      else if(o.s==='fail'){ clearInterval(timer); btn().disabled=false; if(o.e==='aborted') st('لم يُثبَّت التحديث لأنك ألغيته. اضغط الزر مرة أخرى متى شئت.'); else byHand(); } },500); }
   function install(){ const r=L.installNow();
     if(r==='perm'){ st('يطلب أندرويد إذنًا مرة واحدة: فعِّل «السماح من هذا المصدر» في الشاشة التي فُتحت، ثم ارجع إلى البرنامج، فيكمل التحديث وحده.'); want='install'; return; }
     if(r==='install'){ st('افتح شاشة التثبيت التي ظهرت، واضغط «تحديث». وبعده يُفتح البرنامج بالنسخة الجديدة.'); poll(); return; }
-    btn().disabled=false; st('تعذَّر فتح شاشة التثبيت. اضغط الزر مرة أخرى.'); }
+    byHand(); }
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&want==='install'){ want=''; install(); } });
   async function go(){ btn().disabled=true;
     if(!apk){ // a browser, or an older Android app without the installer
@@ -617,6 +622,7 @@ const Upd=(()=>{ const L=window.MusahhihLib, apk=!!(L&&L.updateState), st=t=>{ $
     st('جارٍ البحث عن نسخة أحدث…');
     try{ const b=await latest(), mine=+L.appVersion()||0; if(!b){ st('تعذَّر العثور على نسخ البرنامج الآن.'); btn().disabled=false; return; }
       if(b.n<=mine){ st('لديك أحدث نسخة من البرنامج (النسخة '+AR(mine)+').'); btn().disabled=false; return; }
+      if(mine<15){ byHand(); return; }
       const r=L.update(b.url); if(r==='started'||r==='busy'){ st('وُجدت النسخة '+AR(b.n)+'، وجارٍ تنزيلها…'); poll(); return; }
       st('تعذَّر بدء التنزيل.'); }catch(e){ st('تعذَّر البحث الآن. تأكَّد من الاتصال، ثم اضغط الزر مرة أخرى.'); }
     btn().disabled=false; }

@@ -304,7 +304,7 @@ public class MainActivity extends Activity {
         /** opens Android's installer for the downloaded file; first asks Android to let this app install updates, if it may not yet */
         @JavascriptInterface public String installNow() {
             File f = updateFile();
-            if (!f.exists() || f.length() < 100000) return "nofile";
+            if (!f.exists() || f.length() < 10000) return "nofile";
             if (!getPackageManager().canRequestPackageInstalls()) {
                 upState = "perm";
                 runOnUiThread(() -> { try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } catch (Exception e) { openOutside(Uri.parse("package:" + getPackageName())); } });
@@ -446,10 +446,21 @@ public class MainActivity extends Activity {
                 while ((n = in.read(b)) > 0) { out.write(b, 0, n); got += n; upGot = got; }
             }
             c.disconnect();
-            if (part.length() < 100000 || (upTotal > 0 && part.length() != upTotal)) throw new IOException("short");
+            if (part.length() < 10000 || (upTotal > 0 && part.length() != upTotal)) throw new IOException("short");
+            checkApk(part);
             done.delete(); if (!part.renameTo(done)) throw new IOException("rename");
             upState = "ready";
         } catch (Exception e) { part.delete(); upErr = String.valueOf(e.getMessage()); upState = "fail"; }
+    }
+
+    /** the downloaded file must be an APK of this same app with a higher build number (the release asset is about 32 KB) */
+    void checkApk(File f) throws IOException {
+        try (FileInputStream in = new FileInputStream(f)) { byte[] b = new byte[4]; if (in.read(b) != 4 || b[0] != 'P' || b[1] != 'K' || b[2] != 3 || b[3] != 4) throw new IOException("notapk"); }
+        android.content.pm.PackageInfo n = getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
+        if (n == null || !getPackageName().equals(n.packageName)) throw new IOException("notapk");
+        long mine; try { android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0); mine = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : (long) pi.versionCode; } catch (Exception e) { mine = 0; }
+        long theirs = Build.VERSION.SDK_INT >= 28 ? n.getLongVersionCode() : (long) n.versionCode;
+        if (theirs <= mine) throw new IOException("older");
     }
 
     void install(File f) {
