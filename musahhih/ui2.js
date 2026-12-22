@@ -25,7 +25,15 @@
   // the page slider (his words Dec 22 «الخط الأخضر اللي باختار منه السورة سيبه مثبت في الصفحة الرئيسية تحت»، «في كل المصاحف»): fixed at
   // the bottom of the screen, always there, a thin line with a finger-sized touch area above the phone's own gesture line; it rises
   // above the bottom bar while the bars show (sliderUp below)
-  if($('pslide')){ const ps=$('pslide'); ps.classList.add('pfix'); B.append(ps); }
+  if($('pslide')){ const ps=$('pslide'); ps.classList.add('pfix'); B.append(ps);
+    // the auto-scroll sign beside the slider's end, always on the main page in every mushaf (his ask Dec 22, marked picture: «بجوار الخط
+    // الأخضر ومش عليه ومش فوقه مباشرة ولكن بجانبه»); the slider is a little shorter for it, one tap starts it
+    if(!$('asSl')){ const a=document.createElement('button'); a.id='asSl'; a.type='button'; a.className='asSl'; a.setAttribute('aria-label','التمرير التلقائي'); a.title='التمرير التلقائي';
+      a.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 5 5-5M7 13l5 5 5-5"/></svg>';
+      for(const ev of ['pointerdown','pointerup','touchstart','touchend']) a.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+      a.addEventListener('click',e=>{ e.stopPropagation(); e.preventDefault(); const t=$('asTop')||$('asBot'); if(t) t.click(); });
+      ps.append(a);
+      const st=document.createElement('style'); st.textContent='body.ui2 #pslide.pfix{padding-left:56px}body.ui2 #pslide .asSl{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:#2f7d4f;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}body.ui2 #pslide .asSl:active{background:#e6f1ea}body.ui2 #pslide.pfix.pup .asSl{top:calc(50% + 0px)}'; document.head.append(st); } }
   $('musFile').onclick=()=>{ const b=$('riwPick'); if(b) b.click(); };
   const T=$('musT'); for(const id of ['where','qirBtn','asTop']){ const b=$(id); if(b) T.append(b); }
   const as=$('asTop'); if(as&&!as.querySelector('span')){ const s=document.createElement('span'); s.textContent='التمرير التلقائي'; as.append(s); }
