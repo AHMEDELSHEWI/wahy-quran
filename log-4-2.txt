@@ -1,0 +1,4 @@
+92390 ERR Cannot assign to read only property 'name' of function 'async function grab(u,f){ let e; for(let i=0;i<5;i++){ try{ const r=await fetch(u); if(!r.ok) throw new Error(r...<omitted>... }'
+106210 ERR Cannot assign to read only property 'name' of function 'async function grab(u,f){ let e; for(let i=0;i<5;i++){ try{ const r=await fetch(u); if(!r.ok) throw new Error(r...<omitted>... }'
+130962 ERR Cannot assign to read only property 'name' of function 'async function grab(u,f){ let e; for(let i=0;i<5;i++){ try{ const r=await fetch(u); if(!r.ok) throw new Error(r...<omitted>... }'
+165798 ERR Cannot assign to read only property 'name' of function 'async function grab(u,f){ let e; for(let i=0;i<5;i++){ try{ const r=await fetch(u); if(!r.ok) throw new Error(r...<omitted>... }'
