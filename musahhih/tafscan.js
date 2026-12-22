@@ -35,7 +35,7 @@
     'sharh-zabidi':{item:'newi77_yahoo',br:['ia801908','ia601908'],dir:'/30/items/newi77_yahoo',stem:'الإيضاح شرح الإمام الزبيدي متن الدرة',off:-1,last:455,sharh:1,name:'الإيضاح على متن الدرة في القراءات الثلاث المتممة للعشر للزبيدي',short:'الإيضاح للزبيدي',ed:'حققه وعلق عليه عبد الرازق بن علي بن إبراهيم موسى، دار الضياء'}
   };
   // which commentary each poem has, and its index
-  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=2'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=2'}};
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
@@ -147,7 +147,7 @@
     const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+'" data-ts="zoom" data-l="'+l+'" style="'+wd(x1-x0)+'aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(!nt&&S.notes&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
     const F1=r.first||FIRST, n=G.length>F1+1?F1:G.length, lbl=r.label?r.label:r.from===r.to?'الآية '+AR(r.from):'من الآية '+AR(r.from)+' إلى الآية '+AR(r.to), m=G.length-n;
     return '<div class="tsbox" data-tsk="'+slug+'"><div class="tsh">'+(r.label?esc(r.label):esc(S.name.split(' (')[0])+': '+lbl)+'</div>'+G.slice(0,n).map(pg).join('')
-      +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+AR(m)+' '+(m<11?'صفحات':'صفحة')+')</button><template>'+G.slice(n).map((g,i)=>pg(g,n+i)).join('')+'</template>':'')+(r.label?'<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'.</div>':src)+'</div>'; }
+      +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+(m===1?'صفحة واحدة':m===2?'صفحتان':AR(m)+' '+(m<11?'صفحات':'صفحة'))+')</button><template>'+G.slice(n).map((g,i)=>pg(g,n+i)).join('')+'</template>':'')+(r.label?'<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'.</div>':src)+'</div>'; }
 
   // the whole page, with the pages before and after it
   let Z=null;
