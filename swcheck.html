@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>sw check</title>
+<pre id="o" style="white-space:pre-wrap;font:12px monospace"></pre>
+<script>
+// diagnostic for the recitation corrector's service worker: what is installed, what is waiting, and whether every file of the
+// next version can be fetched (a single failure keeps the old version)
+const o=document.getElementById('o'), log=t=>{ o.textContent+=t+'\n'; };
+(async()=>{
+  try{ for(const r of await navigator.serviceWorker.getRegistrations()) log('reg '+r.scope+' active='+(r.active&&r.active.state)+' waiting='+(r.waiting&&r.waiting.state)+' installing='+(r.installing&&r.installing.state)); }catch(e){ log('reg err '+e); }
+  try{ log('caches '+(await caches.keys()).join(', ')); }catch(e){ log('caches err '+e); }
+  try{ const c=await caches.keys(); for(const k of c.filter(k=>k.startsWith('shell-'))){ const ca=await caches.open(k); const r=await ca.match(new URL('musahhih/index.html',location.href).href); if(r){ const t=await r.text(); log(k+' index has fill.js: '+/fill\.js/.test(t)+' ui2 '+(t.match(/ui2\.js\?v=\d+/)||[''])[0]); } } }catch(e){ log('shell err '+e); }
+  const base=new URL('musahhih/',location.href).href;
+  const sw=await (await fetch(base+'sw.js',{cache:'reload'})).text(); log('net sw '+(sw.match(/shell-v\d+/)||[''])[0]);
+  const html=await (await fetch(base+'index.html',{cache:'reload'})).text(); log('net index has fill.js: '+/fill\.js/.test(html));
+  const core=eval('['+sw.match(/const CORE = \[([\s\S]*?)\];/)[1]+']');
+  const refs=[...html.matchAll(/(?:src|href)="([^"\/:#][^"]*\?v=\d+)"/g)].map(m=>m[1]);
+  const all=[...new Set(core.concat(refs))].filter(u=>u!=='./'); let bad=0;
+  await Promise.all(all.map(async u=>{ try{ const r=await fetch(new URL(u,base).href,{cache:'reload'}); if(r.status!==200){ bad++; log('BAD '+r.status+' '+u); } }catch(e){ bad++; log('ERR '+u+' '+e); } }));
+  log('checked '+all.length+' bad '+bad);
+})();
+</script>
