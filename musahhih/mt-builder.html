@@ -25,7 +25,7 @@ async function shape(l){ let im=null; for(let k=0;k<4&&!im;k++) try{ im=await lo
 const pool=async(n,F)=>{ const R=[]; let k=A; await Promise.all([...Array(n)].map(async()=>{ while(k<=Z){ const l=k++; R[l]=await F(l).catch(()=>null); document.title='leaf '+l; } })); return R; };
 (async()=>{ try{ const j=await fetch('data/mutun/'+P.get('m')+'.json?v=2').then(r=>r.json()), T=[], CH=[]; j.chapters.forEach((c,ci)=>c.b.forEach((b,i)=>{ T.push(tri(nm(b[0]+b[1]))); CH.push(i===0); }));
   const meta=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()); if(!st){ const f=(meta.files||[]).filter(f=>/\.pdf$/i.test(f.name)&&f.source==='original'&&(!P.get('like')||f.name.includes(P.get('like'))))[0]; st=f.name.replace(/\.pdf$/i,''); log('STEM '+JSON.stringify(st)); } const S={item:id,stem:st,dir:meta.dir+(sub?'/'+sub:''),br:[...new Set([meta.d1,meta.d2,meta.server])].filter(Boolean).map(s=>s.split('.')[0])};
-  const [IM,OC]=await Promise.all([pool(8,shape),pool(10,l=>Cutter.raw(S,l))]);
+  log('SRC '+JSON.stringify([S.br,S.dir])); const [IM,OC]=await Promise.all([pool(8,shape),pool(10,l=>Cutter.raw(S,l))]);
   // the printed lines in order, each with the OCR's words on it (the words of a paragraph shared by the widths of its lines, two words more on each side)
   const LN=[]; let noi=0,noo=0;
   for(let l=A;l<=Z;l++){ const I=IM[l], D=OC[l]; if(!I) noi++; if(!D) noo++; const K=[];
@@ -35,7 +35,7 @@ const pool=async(n,F)=>{ const R=[]; let k=A; await Promise.all([...Array(n)].ma
     K.forEach((k,i)=>{ if(!used.has(i)) LN.push({l,y:k.y0,z:k.y1,x0:0,x1:0,bt:false,t:nm(k.w.join('')),o:1}); }); }
   LN.sort((a,b)=>a.l-b.l||a.y-b.y); log('leaves without picture '+noi+', without OCR '+noo+', lines '+LN.length+', with the shape of a bayt '+LN.filter(x=>x.bt).length+', bayts '+T.length);
   if(CY){ log('BLUE '+LN.filter(x=>x.bt).map(x=>x.l+':'+x.y+'-'+x.z+' '+x.x0+'-'+x.x1+' '+x.t.slice(0,46)).join('\n')+'\nENDBLUE'); }
-  if(P.get('v')){ for(const l of P.get('v').split(',').map(Number)) for(const x of LN.filter(x=>x.l===l)) log([x.l,x.y,x.z,x.x0,x.x1,x.bt?'BAYT':'',x.o?'ocr':'',x.t.slice(0,60)].join(' ')); }
+  if(P.get('v')){ for(const l of P.get('v')==='all'?Array.from({length:Z-A+1},(_,i)=>A+i):P.get('v').split(',').map(Number)) for(const x of LN.filter(x=>x.l===l)) log([x.l,x.y,x.z,x.x0,x.x1,x.bt?'BAYT':'',x.o?'ocr':'',x.t.slice(0,60)].join(' ')); }
   // scores, then the best way through the book in the poem's order
   const inv=new Map(); T.forEach((t,i)=>{ for(const g of t){ let a=inv.get(g); if(!a) inv.set(g,a=[]); a.push(i); } });
   const C=LN.map(x=>{ const c=new Map(); for(const g of tri(x.t)) for(const i of inv.get(g)||[]) c.set(i,(c.get(i)||0)+1); const r=[]; for(const [i,n] of c){ const s=n/T[i].size; if(P.has('hf')?(x.bt&&s>=.16)||(x.hf&&s>=.3):s>=.3||(x.bt&&s>=.16)) r.push([i,s]); } return r; });
