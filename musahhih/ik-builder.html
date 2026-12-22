@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>ik builder</title>
 <style>body{font:13px monospace;margin:8px}#j{display:none}#o,#j{white-space:pre-wrap;word-break:break-all}</style><div id="o"></div><div id="j"></div>
-<script src="cutter.js?v=61"></script><script src="px.js?v=1"></script><script src="gharib-fix.js"></script><script src="gharib.js"></script>
+<script src="cutter.js?v=62"></script><script src="px.js?v=1"></script><script src="gharib-fix.js"></script><script src="gharib.js"></script>
 <script>
 // A test tool, not part of the program. It reads the OCR lines of the 15 volumes of Ibn Kathir (Awlad al-Shaykh edition,
 // archive.org item tkather13_202512) and finds, in order, the page where each of Ibn Kathir's passages starts, by the
@@ -105,10 +105,12 @@ function align(L,GS,V,X,pre,Q){
       for(let i=Math.max(0,li-3);i<=Math.min(L.length-1,li+3);i++){ if(L[i].v!==L[li].v&&Math.abs(i-li)>1) continue; const sc=fit(i,H)-Math.abs(i-li)*0.04; if(sc>bs){ bs=sc; bi=i; } } }
     else { far++; const hi=OL[nx[1]], lo=Math.max(pr?OL[pr[1]]:0,hi-90); li=bi=hi;
       // between the last words known to be before it and the first known to be its own: the line with its first words, or with the ayah itself
-      for(let i=lo;i<=hi;i++){ const sc=Math.max(fit(i,H),fit(i,HQ)-0.05)-(hi-i)*0.002+(/^(و)?قوله$/.test(L[i].w[0]||'')&&/^(تعالي|عز|سبحانه)$/.test(L[i].w[1]||'')?0.15:0); if(sc>bs){ bs=sc; bi=i; } } if(bs<0.4){ loose.push(g.s+':'+g.f); bi=hi; } }
+      for(let i=lo;i<=hi;i++){ const sc=Math.max(fit(i,H),fit(i,HQ)-0.05)-(hi-i)*0.002+(/^(و)?قوله$/.test(L[i].w[0]||'')&&/^(تعالي|عز|سبحانه)$/.test(L[i].w[1]||'')?0.15:0); if(sc>bs){ bs=sc; bi=i; } } if(bs<0.4){ loose.push(g.s+':'+g.f+'('+(hi-(pr?OL[pr[1]]:0))+')');
+        // (no line there reads like its first words, as when the page prints the ayah in the mushaf's script: from the line after the last words before it, so that no line is lost)
+        const l0=pr?OL[pr[1]]+1:0; bi=g.f===1||hi-l0<=25?Math.max(0,Math.min(hi,Math.max(l0,hi-120))):hi-8; if(L[bi].v!==L[hi].v){ bi=hi; while(bi>0&&L[bi-1].v===L[hi].v) bi--; } bs=1; } }
     if(bs>=0.25) li=bi; if(li<last) li=last; last=li; g.li=li; }
   const rows={}; for(const g of GS) if(g.li!=null) (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(V[L[g.li].v].vol)+'.'+L[g.li].leaf+'.'+L[g.li].y+(g.e>g.f?'.'+g.e:''));
-  log('groups '+GS.length+' placed '+(GS.length-miss.length)+' (after a gap '+far+', heading not seen '+loose.length+': '+loose.slice(0,60).join(' ')+') missing '+miss.length+': '+miss.slice(0,200).join(' '));
+  log('groups '+GS.length+' placed '+(GS.length-miss.length)+' (after a gap '+far+', heading not seen '+loose.length+': '+loose.slice(0,400).join(' ')+') missing '+miss.length+': '+miss.slice(0,200).join(' '));
   for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(',')); const txt=(pre||'')+'VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';')+'\nMISS '+miss.join(' ');
   document.getElementById('j').textContent=txt; log('DONE'); if(parent===window||new URLSearchParams(location.search).get('px')) PX(txt); }
 (async()=>{ try{

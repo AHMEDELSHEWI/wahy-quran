@@ -29,7 +29,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
 
   // words a real line of this book may hold: the book's own words for the surah (from the open text collection) and the Quran's;
   // a line made mostly of other "words" is OCR noise, such as the picture of the mushaf page some books print
-  function vocab(S,s,quran){ const k=S.vocab+'|'+s; if(!VOC.has(k)) VOC.set(k,(async()=>{ const V=new Set(quran); V.txt={};
+  function vocab(S,s,quran){ const k=S.vocab+'|'+s; if(!VOC.has(k)) VOC.set(k,(async()=>{ const V=new Set(quran); V.txt={}; if(!S.vocab){ V.weak=true; return V; }
       try{ const j=await fetch(TAF+S.vocab+'/'+s+'.json').then(r=>r.json()); const seen=new Set();
         for(const x of j){ V.txt[x.ayah]=x.text; if(seen.has(x.text)) continue; seen.add(x.text); for(const w of norm(x.text).split(' ')) if(w.length>1) V.add(w); } }catch(e){ V.weak=true; }
       return V; })()); return VOC.get(k); }
@@ -283,7 +283,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const leaves=[]; for(let lf=Math.max(0,lo);lf<=hi;lf++) leaves.push(lf);
     const V=await vocab(S,o.s,o.quran); V.lead=!!S.lead; const V2=o.nx&&o.nx.s!==o.s?await vocab(S,o.nx.s,o.quran):V; V2.lead=!!S.lead;
     const R=await Promise.allSettled(leaves.map(lf=>raw(S,lf)));
-    const L=[], PG={}; R.forEach((r,k)=>{ if(r.status!=='fulfilled') return; const LL=lines(S,r.value,leaves[k],leaves[k]>=(o.nx?o.nx.pg+off-1:1e9)&&V2!==V?V2:V);
+    const L=[], PG={}; R.forEach((r,k)=>{ if(r.status!=='fulfilled') return; const LL=lines(S,r.value,leaves[k],!S.vocab?null:leaves[k]>=(o.nx?o.nx.pg+off-1:1e9)&&V2!==V?V2:V);
       PG[leaves[k]]=LL; for(const l of LL) L.push(l); });
     if(!L.length) return null;
     // (an index that also holds the height of the passage's first line on its page: the cut starts at that line itself)

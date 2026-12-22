@@ -1,8 +1,10 @@
-<!doctype html><meta charset="utf-8"><title>multi</title><style>body{margin:0;background:#fff}iframe{border:0;display:block;width:100%}#k{height:60px;border-bottom:2px solid #99c}#p{height:calc(100vh - 62px)}</style>
-<iframe id="k"></iframe><iframe id="p"></iframe>
+<!doctype html><meta charset="utf-8"><title>multi</title><style>body{margin:0;background:#fff}iframe{border:0;display:block;width:100%}.k{height:30px;border-bottom:2px solid #99c}#p{height:calc(100vh - 128px)}</style>
+<iframe id="k0" class="k"></iframe><iframe id="k1" class="k"></iframe><iframe id="k2" class="k"></iframe><iframe id="k3" class="k"></iframe><iframe id="p"></iframe>
 <script>
-// A test tool, not part of the program: a long run (?k=page) stays on top while other test pages open under it (#page), one after another.
-const g=i=>document.getElementById(i), k=new URLSearchParams(location.search).get('k'); if(k) g('k').src=k; const go=()=>{ if(location.hash.length>1&&location.hash!=='#ik') g('p').contentWindow.location.replace(decodeURIComponent(location.hash.slice(1))); }; go(); addEventListener('hashchange',go);
-// (#full shows the first page alone: to take its points)
-addEventListener('hashchange',()=>{ if(location.hash==='#ik') { g('k').style.height='100vh'; g('p').style.display='none'; } });
+// A test tool, not part of the program: up to four long runs stay on top (#run0=page … #run3=page starts one, encoded) while other test pages open
+// under them (#page), one after another. #show0 … #show3 shows one run alone (to take its points), #show shows all again.
+const g=i=>document.getElementById(i), T=[0,1,2,3,'p'], go=()=>{ const h=location.hash.slice(1); let m; if(m=h.match(/^run(\d)=(.*)$/)){ g('k'+m[1]).contentWindow.location.replace(decodeURIComponent(m[2])); return; }
+  if(m=h.match(/^show(\d?)$/)){ for(const i of T){ const f=g(i==='p'?'p':'k'+i), one=m[1]!==''; f.style.display=one&&String(i)!==m[1]?'none':''; f.style.height=one&&String(i)===m[1]?'100vh':''; } return; }
+  if(h) g('p').contentWindow.location.replace(decodeURIComponent(h)); };
+go(); addEventListener('hashchange',go);
 </script>

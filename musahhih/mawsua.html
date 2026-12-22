@@ -85,9 +85,9 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
 
 <script src="mutashabih.js?v=3"></script>
 <script src="gharib-fix.js?v=9"></script><script src="gharib.js?v=5"></script>
-<script src="tafscan.js?v=28"></script>
+<script src="tafscan.js?v=29"></script>
 <script src="tafsir.js?v=7"></script>
-<script src="cutter.js?v=61"></script>
+<script src="cutter.js?v=62"></script>
 <script src="tarifi.js?v=2"></script>
 <script>
 const DBG=location.search;
@@ -193,7 +193,7 @@ async function wordsFill(){ const a=D.ayat[cur], my=cur;
   for(const e of L){ const r=Gharib.locate(a.u,e.t), t=r&&Gharib.inAyah(a.u,e.t), k=Gharib.norm(t||''); if(!k||seen.has(k)) continue; seen.add(k); U.push(Object.assign({},e,{t,at:r[0]})); }
   if(!U.length) return;
   U.sort((x,y)=>x.at-y.at);   // the mushaf's order of the words
-  const row=e=>'<div class="w">'+esc(e.t)+'</div><div class="m">'+esc(e.m)+' <span class="small">('+esc(e.name)+')</span></div>';
+  const row=e=>'<div class="w">'+esc(e.t)+'</div><div class="m">'+esc(e.m)+' <span class="small">('+TafScan.ghName(e.b,e.name,a.s,a.a)+')</span></div>';
   const N=6;
   $('wordsT').innerHTML='<div class="wl">'+U.slice(0,N).map(row).join('')+'</div>'
     +(U.length>N?'<details><summary class="more">بقية الكلمات ('+AR(U.length-N)+')</summary><div class="wl">'+U.slice(N).map(row).join('')+'</div></details>':'');

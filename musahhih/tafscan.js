@@ -62,6 +62,9 @@
     'sharh-ibnnazim':{item:'sherhaltiba_a56646ljezery',br:['ia600801','ia800801'],dir:'/13/items/sherhaltiba_a56646ljezery',stem:'sherhaltiba_aljezery',off:-1,last:344,sharh:1,name:'شرح طيبة النشر في القراءات العشر لابن الناظم',short:'شرح ابن الناظم',ed:'ضبطه وعلق عليه الشيخ أنس مهرة، دار الكتب العلمية'},
     'sharh-zabidi':{item:'newi77_yahoo',br:['ia801908','ia601908'],dir:'/30/items/newi77_yahoo',stem:'الإيضاح شرح الإمام الزبيدي متن الدرة',off:-1,last:455,sharh:1,name:'الإيضاح على متن الدرة في القراءات الثلاث المتممة للعشر للزبيدي',short:'الإيضاح للزبيدي',ed:'حققه وعلق عليه عبد الرازق بن علي بن إبراهيم موسى، دار الضياء'}
   };
+  // the books of the words' meanings (gharib.js gives their words; b = the book's number there): data/gharib-<b>.json, made by ik-builder.html?book=gh&gh=<b>&id=<item>&al=1, holds the
+  // line where the ayah's words begin
+  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=1',al:1,pick:1,sparse:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
   // which commentary each poem has, and its index
   const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'}};
 
@@ -196,12 +199,13 @@
       +'.tsp{position:relative;box-sizing:content-box;overflow:hidden;background:#fff;direction:ltr;cursor:zoom-in;margin:0 auto}.tsp img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0;border-radius:0;min-height:0}.tsp.cutp img{position:absolute}'
       +'.tsp.wait:not(.cutp){min-height:120px}.tsp.wait img{visibility:hidden}.tsp.wait::after{content:"جارٍ تحميل صفحة الكتاب…";position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#5d6b64;direction:rtl}.tsp.fail{aspect-ratio:auto!important;cursor:default}'
       +'.tsp.cutp:not(.note)+.tsp.note{border-top:1px solid #8a8a8a;margin-top:6px!important}.tspn{font-size:13px;color:#5d6b64;text-align:center;margin:2px 0 10px}.tsn{font-size:15px;color:#5d6b64;line-height:1.8;padding:8px 0;direction:rtl}'
+      +'.ghb{font:inherit;color:#1d6b3a;background:none;border:0;border-bottom:1px solid #b9c9bd;padding:3px 0;margin:0;cursor:pointer}.ghs{margin:6px 0;background:#fff}'
       +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}'
       +'#tsZ{border:0;padding:0;margin:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#fff;color:#1d3b28;overflow:hidden}#tsZ[open]{display:flex;flex-direction:column}#tsZ::backdrop{background:#fff}'
       +'.tszb{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));border-bottom:1px solid #e3ebe5;direction:rtl}.tszb span{flex:1;text-align:center;font-size:15px;line-height:1.5}.tszb button{font:inherit;font-size:15px;min-width:44px;min-height:42px;padding:6px 12px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}.tszb button:disabled{opacity:.35}'
       +'.tszv{flex:1;overflow:auto;direction:ltr;-webkit-overflow-scrolling:touch}.tszv .tsp{width:100%;min-height:60vh}.tszv.big .tsp{width:220%;cursor:zoom-out}';
     document.head.appendChild(c); }
-  const where=(S,l)=>S.nopg?'سورة '+((D&&D.names&&D.names[S.s-1])||''):(S.v?'المجلد '+AR(S.pv?S.pv[S.v-1]:S.v)+'، ':'')+'صفحة '+AR(l-S.off);
+  const where=(S,l)=>S.nopg?'سورة '+((D&&D.names&&D.names[S.s-1])||''):(S.v&&!S.solo?'المجلد '+AR(S.pv?S.pv[S.v-1]:S.v)+'، ':'')+'صفحة '+AR(l-S.off);
   const FIRST=3;   // a long passage shows its first pages, the rest on a tap
   function html(slug,r){ const S=SCANS[slug], src='<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة.</div>';
     if(!r.pieces) return '<div class="tsbox" data-tsk="'+slug+'">'+(r.page?'':'<div class="tsh">'+esc(S.name.split(' (')[0])+'، '+where(S,r.leaf)+'</div>')
@@ -243,8 +247,13 @@
     try{ await data(); r=await find(slug,s,a); }catch(e){ LOG.push(String(e&&e.stack||e)); if(ok()) el.innerHTML='<div class="tsn">يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return null; }
     if(!ok()) return null;
     if(r&&r.none){ el.innerHTML='<div class="tsn">'+esc(r.none)+'</div>'; return null; }
-    if(!r){ el.innerHTML='<div class="tsn">لا يوجد في هذا الكتاب كلام عن هذه الآية. اختر تفسيرًا آخر.</div>'; return null; }
+    if(!r){ el.innerHTML='<div class="tsn">'+(S.gh?'لم نجد موضع هذه الآية في صفحات الكتاب.':'لا يوجد في هذا الكتاب كلام عن هذه الآية. اختر تفسيرًا آخر.')+'</div>'; return null; }
     el.innerHTML=html(r.slug,r); const box=el.querySelector('.tsbox'); box._re=()=>fill(el,slug,s,a,ok); watch(el); return r; }
+
+  // the name of a book of meanings: a tap on it opens the book's own page at the ayah, under the meaning
+  const ghName=(b,name,s,a)=>SCANS['gh-'+b]?'<button type="button" class="ghb" data-ghb="'+b+'" data-gha="'+s+':'+a+'">'+esc(name)+'، صفحة الكتاب</button>':esc(name);
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ghb]'); if(!b) return; e.stopPropagation(); e.preventDefault(); css(); const at=b.closest('.gb,.m,.small')||b, n=at.nextElementSibling;
+    if(n&&n.classList.contains('ghs')){ n.remove(); return; } const d=document.createElement('div'); d.className='ghs'; at.after(d); const [s,a]=b.dataset.gha.split(':').map(Number); fill(d,'gh-'+b.dataset.ghb,s,a).then(()=>{ if(!d.isConnected) return; const g=d.closest('.gbub'); if(g){ const h=g.getBoundingClientRect(); if(h.bottom>innerHeight-8) g.style.top=Math.max(8,innerHeight-h.height-8)+'px'; } d.scrollIntoView({block:'nearest'}); }); },true);
 
   // ---------- a bayt's commentary ----------
   // <bayt-sharh m="shatibiyya" q="the bayt's words, whole or half"> opens the commentary's own page at that bayt once it shows on the
@@ -266,5 +275,5 @@
       async open(){ if(this._done) return; this._done=1; this.innerHTML='<div class="tsn">جارٍ فتح صفحة الشرح…</div>'; let r=null, er=0; try{ r=await sharh(this.getAttribute('m'),this.getAttribute('q'),this.getAttribute('n')); }catch(e){ er=1; LOG.push(String(e&&e.stack||e)); }
         if(r){ this.innerHTML=html(r.slug,r); watch(this); } else { this.innerHTML=''; if(this._alt.childNodes.length) this.append(this._alt); else if(er) this.innerHTML='<div class="tsn">يحتاج الشرح إلى اتصال بالإنترنت أول مرة.</div>'; else this.style.minHeight=0; } } }); }
 
-  window.TafScan={sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic}};
+  window.TafScan={ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic}};
 })();
