@@ -22,6 +22,7 @@ const CSS=`
 .adw .res{border-bottom:1px solid var(--line);padding:10px 2px;cursor:pointer}
 .adw .res .q{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:21px;line-height:1.9;color:var(--ink)}
 .adw .res .p{font-size:14px;color:var(--soft)}
+.adw .res.slim{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 2px;min-height:40px}.adw .res.slim .q{font-size:19px;line-height:1.75}.adw .res.slim .p{flex:none;font-size:13px;line-height:1.35;text-align:end}
 .adw .srP{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;font-size:15px;color:var(--soft)}
 .adw .srP button{min-width:92px}.adw .srP button:disabled{opacity:.35}
 .adw .res mark{background:#fff2c2;color:inherit;border-radius:4px}
@@ -93,7 +94,12 @@ function openSearch(){ const d=dialog('adwSrch','البحث في المصحف'),
       if(ref){ const a=C().idx()[ref.s+':'+ref.a]; if(a) h+='<div class="res" data-k="'+a.s+':'+a.a+'"><div class="p">انتقل إلى '+esc(place(a))+'، صفحة '+AR(C().pageOf(a))+'</div><div class="q">'+esc(a.u.length>140?a.u.slice(0,140)+' …':a.u)+'</div></div>'; }
       const S=search(v);
       const cnt=n=>AR(n)+(n===1?' آية':n===2?' آية':n<=10?' آيات':' آية'); N.textContent=S.n?(S.full&&S.full<S.n?'اللفظ كلمةً كاملة في '+cnt(S.full)+'، وجزءًا من كلمة في '+cnt(S.n-S.full)+'.':'وُجد في '+cnt(S.n)+'.'):(ref?'':'لا توجد آية بهذا اللفظ. جرّب كلمة أقصر أو كلمة أخرى من الآية.');
-      const row=x=>{ const a=x.a; let txt=x.W.map((w,i)=>x.ws.has(i)?'<mark>'+esc(w)+'</mark>':esc(w));
+      // many results: one line each, the words around the match and the place beside them
+      const many=S.list.length>4, bare=w=>w.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').length+1;
+      const slim=x=>{ const a=x.a, W=x.W; let l=Math.min(...x.ws), r=l; while(x.ws.has(r+1)&&r-l<5) r++; let n=0; for(let i=l;i<=r;i++) n+=bare(W[i]);
+        for(let go=1;go;){ go=0; if(r+1<W.length&&n+bare(W[r+1])<=24){ n+=bare(W[++r]); go=1; } if(l>0&&n+bare(W[l-1])<=24){ n+=bare(W[--l]); go=1; } }
+        return '<div class="res slim" data-k="'+a.s+':'+a.a+'"><div class="q">'+(l?'… ':'')+W.slice(l,r+1).map((w,i)=>x.ws.has(l+i)?'<mark>'+esc(w)+'</mark>':esc(w)).join(' ')+(r<W.length-1||x.cont?' …':'')+'</div><div class="p">'+esc(name(a.s))+' '+AR(a.a)+'<br>صفحة '+AR(C().pageOf(a))+'</div></div>'; };
+      const row=x=>{ if(many) return slim(x); const a=x.a; let txt=x.W.map((w,i)=>x.ws.has(i)?'<mark>'+esc(w)+'</mark>':esc(w));
         const f=Math.min(...x.ws); if(x.W.length>26){ const s0=Math.max(0,f-8), s1=Math.min(x.W.length,f+18); txt=(s0?['…']:[]).concat(txt.slice(s0,s1)).concat(s1<x.W.length?['…']:[]); }
         return '<div class="res" data-k="'+a.s+':'+a.a+'"><div class="q">'+txt.join(' ')+(x.cont?' …':'')+'</div><div class="p">'+esc(place(a))+(x.cont?' وما بعدها':'')+'، صفحة '+AR(C().pageOf(a))+'</div></div>'; }
       // one screen at a time, as many whole results as fit (his rule: no list longer than the screen)
