@@ -58,7 +58,7 @@
       name:'تفسير القرآن الكريم للشيخ ابن عثيمين',ed:'محمد بن صالح العثيمين'},
     // (not shown until its index is made) 
     'tafsir-ibn-al-qayyim':{item:'BEDIUETTEFSR02IbnQajjimElDewzijje',br:['ia803209','ia903209'],dir:'/27/items/BEDIUETTEFSR02IbnQajjimElDewzijje',
-      vols:[[452,1],[460,-1],[470,-1]],vstem:v=>"BEDĀI'U ET-TEFSĪR   0"+v+'   -   Ibn Qajjim el-Džewzijje',ik:'data/ibnqayyim-idx.json?v=2',al:1,pick:1,sparse:1,cut:1,vocab:'tafsir-ibn-al-qayyim',onecol:1,fgap:1,ctop:1,notes:1,wnotes:1,nofst:1,tend:1,span:66,head:235,
+      vols:[[452,1],[460,-1],[470,-1]],vstem:v=>"BEDĀI'U ET-TEFSĪR   0"+v+'   -   Ibn Qajjim el-Džewzijje',ik:'data/ibnqayyim-idx.json?v=3',al:1,pick:1,sparse:1,cut:1,vocab:'tafsir-ibn-al-qayyim',onecol:1,fgap:1,ctop:1,notes:1,wnotes:1,nofst:1,ttop:520,tend:1,span:66,head:235,
       name:'بدائع التفسير الجامع لما فسّره الإمام ابن قيّم الجوزية',ed:'جمع يسري السيد محمد، راجعه صالح أحمد الشامي، دار ابن الجوزي'},
     'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
     ,
@@ -69,10 +69,10 @@
   };
   // the books of the words' meanings (gharib.js gives their words; b = the book's number there): data/gharib-<b>.json, made by ik-builder.html?book=gh&gh=<b>&id=<item>&al=1, holds the
   // line where the ayah's words begin
-  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=3',al:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
+  const GH=(b,o)=>{ SCANS['gh-'+b]=Object.assign({solo:1,vols:[[o.n,o.o==null?-1:o.o]],vstem:()=>o.st,ik:'data/gharib-'+b+'.json?v=4',al:1,cut:1,onecol:1,ctop:1,notes:1,span:4,head:200,gh:1},o); };
   // al-Siraj by al-Khudayri (King Saud University, 2nd ed. 1435): a table of ayah, word and meaning; Kalimat al-Quran by Makhluf (Dar Ibn Hazm, 1418), in colour
   GH(491,{item:'20210319_20210319_1458',br:['ia601805','ia801805'],dir:'/26/items/20210319_20210319_1458',st:'السراج في بيان غريب القرآن',n:350,o:-1,last:351,tab:[110,2770,630,4560,-14,600,100],name:'السراج في بيان غريب القرآن',ed:'محمد بن عبد العزيز الخضيري، كرسي القرآن الكريم وعلومه بجامعة الملك سعود، الطبعة الثانية ١٤٣٥هـ'});
-  GH(1424,{item:'bensaoud_gmail_1418',br:['ia801805','ia601805'],dir:'/9/items/bensaoud_gmail_1418',st:'كلمات القرآن.. تفسير وبيان - حسنين محمد مخلوف (1418) دار ابن حزم ، بالألوان',n:417,o:0,last:416,tab:[100,1850,505,2520,-8,230,60],name:'كلمات القرآن تفسير وبيان',ed:'حسنين محمد مخلوف، دار ابن حزم، ١٤١٨هـ'});
+  GH(1424,{item:'bensaoud_gmail_1418',br:['ia801805','ia601805'],dir:'/9/items/bensaoud_gmail_1418',st:'كلمات القرآن.. تفسير وبيان - حسنين محمد مخلوف (1418) دار ابن حزم ، بالألوان',n:417,o:0,last:416,tab:[100,1850,505,2520,-8,0,60],name:'كلمات القرآن تفسير وبيان',ed:'حسنين محمد مخلوف، دار ابن حزم، ١٤١٨هـ'});
   // Tadhkirat al-Arib by Ibn al-Jawzi (ed. Tariq Fathi al-Sayyid, Dar al-Kutub al-Ilmiyya) and al-Tibyan by Ibn al-Ha'im (ed. Dahi Abd al-Baqi, Dar al-Gharb al-Islami 2003), both with their notes
   GH(208,{item:'aakamel18_gmail_20190217_2033',br:['ia801604','ia601604'],dir:'/2/items/aakamel18_gmail_20190217_2033',st:'تذكرة الأريب في تفسير الغريب',n:480,o:-1,last:479,name:'تذكرة الأريب في تفسير الغريب',ed:'ابن الجوزي، تحقيق طارق فتحي السيد، دار الكتب العلمية'});
   GH(327,{item:'TMI0120',br:['ia800107','ia600107'],dir:'/16/items/TMI0120',st:'TMI0120',n:506,o:-1,last:505,name:'التبيان في تفسير غريب القرآن',ed:'ابن الهائم، تحقيق ضاحي عبد الباقي محمد، دار الغرب الإسلامي، الطبعة الأولى ٢٠٠٣م'});
@@ -123,7 +123,7 @@
     if(B.tab){ const [x0,x1,y0,y1,ex]=B.tab, nq=nn&&nn[1], P=[], el=nq?nq[2]:leaf, ey=nq?(nn[0]===s?nq[3]+ex:Math.min(nq[3],nq[3]-B.tab[5])):y1; for(let l=leaf;l<=Math.min(el,leaf+4);l++){ const a0=l===leaf?Math.max(y0,L[k][3]-16):y0, b0=l===el?Math.min(y1,ey):y1; if(b0-a0>B.tab[6]) P.push([l,x0,a0,x1,b0]); } return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:P.length?P:[[leaf,x0,Math.max(y0,L[k][3]-16),x1,y1]]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
     // the index does not hold, the next passage is cut from where this one ends, a few times at most)
-    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?54:56)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
+    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?55:57)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
       if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1},at?{span:Math.min(S.span,10)}:{}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,to:nx||!S.tend?0:S.vols[v-1][0]-1,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
         if(!r||r.miss||!r.pieces) return {slug,leaf};
         if(S.htop&&y===200&&r.pieces[0][2]>S.htop) r.pieces[0][2]=S.htop;   // (the surah's name is drawn, not read as a line: from the head of the page)
@@ -209,11 +209,13 @@
 
   // ---------- on the page ----------
   function css(){ if(document.getElementById('tafscanCss')) return; const c=document.createElement('style'); c.id='tafscanCss';
+    // (a book printed on cream paper in colours: the paper turns white, the thin letters stay dark)
+    { const s=document.createElement('div'); s.style.cssText='position:absolute;width:0;height:0;overflow:hidden'; s.innerHTML='<svg width="0" height="0"><filter id="ghpaper" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.08"/><feFuncG type="linear" slope="1.12"/><feFuncB type="linear" slope="1.28"/></feComponentTransfer><feComponentTransfer><feFuncR type="gamma" exponent="1.8"/><feFuncG type="gamma" exponent="1.8"/><feFuncB type="gamma" exponent="1.8"/></feComponentTransfer></filter></svg>'; document.body.append(s); }
     c.textContent='.tfbox.tfscan{border:0;padding:0;background:#fff;border-radius:0}.tsbox{background:#fff;direction:rtl}.tsh{font-size:16px;font-weight:600;color:#1d6b3a;margin:2px 0 6px;line-height:1.7}'
       +'.tsp{position:relative;box-sizing:content-box;overflow:hidden;background:#fff;direction:ltr;cursor:zoom-in;margin:0 auto}.tsp img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0;border-radius:0;min-height:0}.tsp.cutp img{position:absolute}'
       +'.tsp.wait:not(.cutp){min-height:120px}.tsp.wait img{visibility:hidden}.tsp.wait::after{content:"جارٍ تحميل صفحة الكتاب…";position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#5d6b64;direction:rtl}.tsp.fail{aspect-ratio:auto!important;cursor:default}'
       +'.tsp.cutp:not(.note)+.tsp.note{border-top:1px solid #8a8a8a;margin-top:6px!important}.tspn{font-size:13px;color:#5d6b64;text-align:center;margin:2px 0 10px}.tsn{font-size:15px;color:#5d6b64;line-height:1.8;padding:8px 0;direction:rtl}'
-      +'[data-tsk^="gh-1424"] img{filter:contrast(1.9)}'
+      +'[data-tsk^="gh-1424"] img{filter:url(#ghpaper)}'
       +'.ghb{font:inherit;color:#1d6b3a;background:none;border:0;border-bottom:1px solid #b9c9bd;padding:3px 0;margin:0;cursor:pointer}.ghs{margin:6px 0;background:#fff}'
       +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}'
       +'#tsZ{border:0;padding:0;margin:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#fff;color:#1d3b28;overflow:hidden}#tsZ[open]{display:flex;flex-direction:column}#tsZ::backdrop{background:#fff}'
