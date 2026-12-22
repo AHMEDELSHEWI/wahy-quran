@@ -45,6 +45,7 @@ window.Gharib = (() => {
     m = String(m || '').normalize('NFC').replace(/\u0640/g, '').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '').replace(/\s+/g, ' ').trim();
     m = m.replace(/\{/g, '﴿').replace(/\}/g, '﴾').replace(/"([^"]*)"/g, '«$1»').replace(/"/g, '');
     m = m.replace(/\s*[-–—]\s*صل[^\s]*\s+ال[^\s]*\s+ع[^\s]*\s+و[^\s]*\s*[-–—]\s*/g, ' ﷺ ').replace(/\s*[-–—]\s*(ع[^\s]*\s+السل[^\s]*|عليهما السلام)\s*[-–—]\s*/g, ' $1 ');
+    m = m.replace(/\s*[-–—]\s*((?:رضي|عليهم)[^-–—]{4,40}?)\s*[-–—]\s*/g, ' $1 ').replace(/\s*[-–—]\s*((?:عَ?لَ?يْ?هِ?مَ?ا|رَ?ضِ?يَ?)\s[^-–—]{4,60}?)\s*[-–—]\s*/g, ' $1 ');
     if (b === 1424) m = m.replace(new RegExp('(^|[\\s(«])و([' + HK + ']*)\\s+(?=[\\u0621-\\u064A])', 'g'), '$1و$2');
     m = m.replace(new RegExp('(^|\\s)و([' + HK + ']*)\\s+\\(', 'g'), '$1و$2(');
     m = m.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/«\s+/g, '«').replace(/\s+»/g, '»').replace(/\s+([،؛.:؟!])/g, '$1').replace(/([،؛:])(?=[\u0621-\u064A(«﴿])/g, '$1 ');
@@ -80,20 +81,20 @@ window.Gharib = (() => {
   // ---------- the words of the ayah that an entry explains ----------
   // The books write the word in everyday spelling, the mushaf in its own (الصلاة / ٱلصَّلَوٰةَ, يا أيها / يَـٰٓأَيُّهَا), so letters are
   // compared without alef, waw, ya and hamza, then the nearest place in full spelling is taken. Returns [first, last] or null.
-  const sk = x => norm(x).replace(/[اويء\s]/g, '');
+  const sk = x => norm(x).replace(/[اويء\s]/g, '').replace(/لل+/g, 'ل').replace(/ص/g, 'س');   // ٱلَّيْل with one lam, بَصْۜطَةً / بسطة
   const words = u => String(u).split(/\s+/).map((t, i) => ({ t, i })).filter(x => norm(x.t));
   const dist = (a, b) => { const p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let d = p[0]; p[0] = i; for (let j = 1; j <= b.length; j++) { const o = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, d + (a[i - 1] === b[j - 1] ? 0 : 1)); d = o; } } return p[b.length]; };
   const PRE = /^(و|ف)?(س|ب|ك|ل)?(ال|ل)?/;
   const full = x => String(x).normalize('NFC').replace(/ٰ/g, 'ا').replace(/[ٱ]/g, 'ا').replace(/[\u06E5]/g, 'و').replace(/[\u06E6]/g, 'ي').replace(/[\u06D6-\u06E4\u06E7-\u06ED\u0640\s]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\u0621-\u0652]/g, '');
   function locate(u, t) {
     const W = words(u), S = W.map(x => sk(x.t)); if (!norm(t)) return null;
-    const tn = norm(t).replace(/\s+/g, ''), alt = new Set([sk(t)]), f = PRE.exec(norm(t).split(/\s+/)[0])[0];
-    for (let n = 1; n <= f.length; n++) { const r = norm(t).slice(n); if (r.replace(/\s/g, '').length >= 2) alt.add(sk(r)); }
+    const tn = norm(t).replace(/\s+/g, ''), tt = String(t).replace(/ة/g, 'ت'), alt = new Set([sk(t), sk(tt)]), f = PRE.exec(norm(t).split(/\s+/)[0])[0];
+    for (let n = 1; n <= f.length; n++) { const r = norm(t).slice(n); if (r.replace(/\s/g, '').length >= 2) { alt.add(sk(r)); alt.add(sk(norm(tt).slice(n))); } }
     let best = null; const tf = full(t), tl = norm(t).replace(/\s+/g, '');
     for (let i = 0; i < W.length; i++) { const w0 = norm(W[i].t), p = PRE.exec(w0)[0]; const starts = new Set([0]); for (let n = 1; n <= p.length && w0.length - n >= 2; n++) starts.add(sk(w0.slice(0, n)).length);
       for (const st of starts) for (const q of alt) { let acc = S[i].slice(st), j = i; while (acc.length < q.length && j + 1 < W.length) acc += S[++j]; if (acc !== q) continue;
         for (let e = j; ; e++) { const seg = W.slice(i, e + 1).map(x => x.t).join(' '), l = norm(seg).replace(/\s+/g, ''); let d = dist(l, tl); const d2 = Math.min(...[0, 1, 2, 3].map(n => n <= p.length ? dist(l.slice(n), tl) + n * .3 : 99)); d = Math.min(d, d2);
-          const lim = q.length >= 3 ? Math.max(2, Math.ceil(tl.length * .45)) : q.length === 2 ? 2 : 1; const sc = d * 10 + dist(full(seg), tf) + (e - i) * .01; if (d <= lim && (!best || sc < best[2])) best = [W[i].i, W[e].i, sc];
+          const lim = q.length >= 3 ? Math.max(2, Math.ceil(tl.length * .45)) : q.length === 2 || tl.length >= 4 ? 2 : 1; const sc = d * 10 + dist(full(seg), tf) + (e - i) * .01; if (d <= lim && (!best || sc < best[2])) best = [W[i].i, W[e].i, sc];
           if (e + 1 >= W.length || S[e + 1] !== '') break; } } }
     return best && [best[0], best[1]];
   }
