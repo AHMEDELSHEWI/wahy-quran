@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=12;
+const VER=13;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -62,7 +62,7 @@ function core(D,spec){
     return {out,lab,xa,ya,w}; }
   // a printed ayah number: a closed ring about as tall as most of the line
   function rings(i){ const [a,b]=lines[i], P=pieces(tl-lh*0.3,tr+lh*0.3,a+lh*0.04,b-lh*0.02,Math.max(1,Math.round(lh/40))), out=[];
-    for(const q of P.out){ const w=q.x1-q.x0+1, h=q.y1-q.y0+1; if(w<lh*0.42||h<lh*0.42||w>lh*1.1||h>lh*1.25||w/h<0.6||w/h>1.38) continue;
+    for(const q of P.out){ const w=q.x1-q.x0+1, h=q.y1-q.y0+1; if(w<lh*0.42||h<lh*0.42||w>lh*1.45||h>lh*1.5||w/h<0.6||w/h>1.38) continue;   /* Damra's sun-shaped ring is wider than its line */
       // a ring may carry a small ornament on top (Damra's), so its circle is also tried from the bottom and from the top
       const cx=(q.x0+q.x1)/2, tries=[[(q.y0+q.y1)/2,w/2,h/2],[q.y1-w/2,w/2,w/2],[q.y0+w/2,w/2,w/2]]; let ok=false;
       for(const [cy,rx,ry] of tries){ let hit=0; const S=36;
@@ -72,7 +72,7 @@ function core(D,spec){
         let mid=0, mn=0; for(let y=Math.round(cy-ry*0.4);y<=cy+ry*0.4;y++) for(let x=Math.round(cx-rx*0.4);x<=cx+rx*0.4;x++){ const X=x-P.xa, Y=y-P.ya; if(X>=0&&Y>=0&&X<P.w){ mn++; if(P.lab[Y*P.w+X]===q.n) mid++; } }
         if(hit/S>=0.78&&mid/Math.max(1,mn)<0.3){ ok=true; break; } }
       if(ok) out.push([q.x0,q.x1,q.cc/Math.max(1,q.c)]); }
-    return out.sort((p,q)=>q[0]-p[0]); }
+    return out.filter(r=>!out.some(o=>o!==r&&o[0]<=r[0]&&o[1]>=r[1]&&(o[1]-o[0])>(r[1]-r[0]))).sort((p,q)=>q[0]-p[0]); }   /* a ring's inner circle is not a second ring */
   // the ink of a line, column by column (the line's middle, so marks above and below do not join the words)
   function profile(i){ const [a,b]=lines[i], ya=Math.round(a+lh*0.18), yb=Math.round(b-lh*0.12), p=new Float32Array(W);
     for(let x=tl;x<=tr;x++){ let s=0; for(let y=ya;y<=yb;y++){ const j=y*W+x; s+=ink[j]+col[j]*0.6; } p[x]=s; } return p; }
@@ -95,8 +95,10 @@ function core(D,spec){
   const items=[], stat={lines:0,ringsOk:0,ringsWant:0,ringsFound:0,bad:[]}; let EVN=0;   /* bad: lines whose words were not laid with confidence (rings not as the text wants, or too few gaps): a press there asks which word */
   // all the rings of the page are one size: pieces much smaller or larger than most are letters
   const RG=spec.lines.map((ln,i)=>ln&&!ln.banner?rings(i):[]), ws=RG.flat().map(r=>r[1]-r[0]).sort((u,v)=>u-v), rmed=ws.length?ws[ws.length>>1]:0;
+  const RAW=RG.map(g=>g.slice());
   stat.rc0=RG.map((g,i)=>g.length?(i+1)+':'+g.map(r=>r[2].toFixed(2)+'/'+(r[1]-r[0])).join(' '):'').filter(Boolean).join(' | ')+' med'+rmed;
-  if(rmed) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>Math.abs((r[1]-r[0])-rmed)<=rmed*0.16+1);
+  if(rmed) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>Math.abs((r[1]-r[0])-rmed)<=rmed*0.18+1);
+  const RELI=RG.flat().length>=3;   /* the ring reader works on this page */
   // the rings of a page are printed in one colour: where most are coloured (Damra's gold), a black round letter is not a ring (Dec 22: «فما» and «سنا» on al-Nur p355 were taken for rings and the words after them were lost)
   const rcf=RG.flat().map(r=>r[2]), RCOL=rcf.filter(v=>v>0.5).length>=3&&rcf.filter(v=>v>0.5).length>=rcf.length*0.6; stat.rcf=RG.map((g,i)=>g.length?(i+1)+':'+g.map(r=>r[2].toFixed(2)+'/'+(r[1]-r[0])).join(' '):'').filter(Boolean).join(' | ')+(RCOL?' C':''); if(RCOL) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>r[2]>0.3);
   const colIn=(x0,x1,a,b)=>{ let c=0,n=0; for(let y=Math.round(a+lh*0.15);y<b-lh*0.1;y++) for(let x=Math.max(0,Math.round(x0));x<=Math.min(W-1,x1);x++){ const j=y*W+x; if(ink[j]||col[j]){ n++; if(col[j]) c++; } } return n?c/n:0; };
@@ -116,6 +118,9 @@ function core(D,spec){
     else if(want&&RCOL){ // no ring found where the Madinah page has one: the riwaya may not count an ayah end here (al-Nur 43 «بالأبصار» in Ibn Kathir's count), or the ring touches a letter. The words are laid both ways; the ring is kept only if the place it gets is gold
       const bx=split(p,tl,tr,ln.items.map(t=>t.s)), ok=ln.items.every((t,q)=>!t.m||(bx[q]&&colIn(bx[q][0],bx[q][1],a,b)>0.4));
       if(ok) ln.items.forEach((t,q)=>{ const x=bx[q]; if(x) out.push([t.k,t.m?-1:t.w,x[0],x[1]]); }); else runSplit(words,tl,tr); }
+    else if(want&&RELI){ // no ring found where the Madinah page has one: a riwaya that does not count an ayah end there prints none (al-Nur 43 «بالأبصار» in Ibn Kathir's count). The words are laid with the ring; a ring whose place holds nothing round is dropped and the line laid again
+      const bx=split(p,tl,tr,ln.items.map(t=>t.s)), keep=ln.items.filter((t,q)=>!t.m||!bx[q]||RAW[i].some(r=>r[1]>=bx[q][0]-rmed*0.3&&r[0]<=bx[q][1]+rmed*0.3&&(r[1]-r[0])>=rmed*0.5));
+      if(keep.length===ln.items.length) ln.items.forEach((t,q)=>{ const x=bx[q]; if(x) out.push([t.k,t.m?-1:t.w,x[0],x[1]]); }); else runSplit(keep,tl,tr); }
     else runSplit(ln.items,tl,tr);
     if(EVN||(rg.length&&rg.length!==want)) stat.bad.push(i);
     for(const o of out) items.push([o[0],o[1],o[2],o[3],a,b]); });
