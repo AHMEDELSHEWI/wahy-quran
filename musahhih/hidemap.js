@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=6;
+const VER=7;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -70,8 +70,8 @@ function read(D,o){ const {W,H}=D, F=o.F||{}, fr=frame(D,F), N=(x,y)=>[+(x/W).to
   Object.assign(out.st,{how:fr.how,n:orn.length,min:orn.length?+Math.min(...orn.map(c=>c[0])).toFixed(2):0,next:q[orn.length]?+q.filter(c=>!orn.includes(c)&&!ban.some(b=>Y(c[2])>b[0]&&Y(c[2])<b[1])).map(c=>c[0]).concat(0)[0].toFixed(2):0,lr:+((fr.b-fr.T0)/w/15).toFixed(4),lr2:+((fr.b-fr.t)/w/15).toFixed(4)});
   return out; }
 // pages 1 and 2: the paper inside the rim is filled from beside the ayah numbers; what the filling goes round is the text
-function opening(D,o,fr,pts,out,nx,ny,an){ const {data,W,H}=D,N=o.F.n; const whole=N?(()=>{ const w=(N[2]-N[0])*W,h=(N[3]-N[1])*H; return {l:Math.max(0,N[0]*W-w*0.08),r:Math.min(W-1,N[2]*W+w*0.08),t:Math.max(0,N[1]*H-h*0.06),b:Math.min(H-1,N[3]*H+h*0.2),w}; })():fr.err?{l:0,t:0,r:W-1,b:H-1,w:W}:{l:fr.l,t:Math.max(0,Math.min(fr.T0,fr.ot)),r:fr.r,b:Math.min(H-1,fr.ob),w:fr.w}; const o1=o.F.op||(N?[0.7,0.85,1.02,1.22,1.45]:0)||[0.42,0.5,0.6,0.75,0.9,1.05,1.2,1.4]; let best=null; const want=o.want;
-  for(const S of o1){ const C=canon(D,whole,Math.round(CW/S),an), q=find(C,pts,0.5), s=q.slice(0,want).reduce((a,c)=>a+c[0],0)-(q[want]?q[want][0]*0.5:0); if(!best||s>best.s) best={s,q,S,C}; }
+function opening(D,o,fr,pts,out,nx,ny,an){ const {data,W,H}=D,N=o.F.n; const whole=N?(()=>{ const w=(N[2]-N[0])*W,h=(N[3]-N[1])*H; return {l:Math.max(0,N[0]*W-w*0.08),r:Math.min(W-1,N[2]*W+w*0.08),t:Math.max(0,N[1]*H-h*0.06),b:Math.min(H-1,N[3]*H+h*0.2),w}; })():o.F.sr?(q=>({l:q[0]*W,t:q[1]*H,r:q[2]*W,b:q[3]*H,w:fr.err?W*0.8:fr.w}))(o.F.sr):fr.err?{l:0,t:0,r:W-1,b:H-1,w:W}:{l:fr.l,t:Math.max(0,Math.min(fr.T0,fr.ot)),r:fr.r,b:Math.min(H-1,fr.ob),w:fr.w}; const o1=o.F.op||(N?[1.02,0.85,0.7,1.22,1.45]:o.F.sr?[0.7,0.8,0.6,0.92,1.1]:0)||[0.42,0.5,0.6,0.75,0.9,1.05,1.2,1.4]; let best=null; const want=o.want;
+  for(const S of o1){ const C=canon(D,whole,Math.round(CW/S),an), q=find(C,pts,0.5), s=q.slice(0,want).reduce((a,c)=>a+c[0],0)-(q[want]?q[want][0]*0.5:0); if(!best||s>best.s) best={s,q,S,C}; const g=k=>q[k]?q[k][0]:0; if((g(want-1)>0.7&&g(want)<g(want-1)-0.18)||(o.bas&&g(want-2)>0.7&&g(want-1)<g(want-2)-0.25)) break; }
   const q=best.q, C=best.C, orn=q.slice(0,want).filter(c=>c[0]>0.45), Y=c=>(c-C.P)/C.sy+C.y0, X=c=>(c-C.P)/C.s+C.x0;
   Object.assign(out.st,{open:1,S:best.S,n:orn.length,min:orn.length?+orn[orn.length-1][0].toFixed(2):0,next:q[want]?+q[want][0].toFixed(2):0}); if(!orn.length) return {err:'no numbers',st:out.st};
   // light and dark by the paper around each spot
@@ -120,8 +120,8 @@ const TPL={"kuw":["/////////////////////////////////////////////////////////////
 const DAM=['bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334','bbbbbbbbbbbbbbbbbbbbb191016_1334','bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333','vvvvvvvvvvvvvvvvvvvvvvv91016_1332','20191016_20191016_1330','zzzzzzzzzzzzzzzzzzzzz16_20191016_1331','xxxxxxxxxxxxxxxxxxxx_1331','20191016_20191bbbbbbbbbbbbbbbbbbbbbb','vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv016_1332','201910xxxxxxxxxxxxxxxxxxxxxx016_1332','mashaf-khalf-an-hamzat-min-alshshatibia-hd','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz','20vvvvvvvvvvvvvvvvvvvvvvvvv_1333','20191016_vvvvvvvvvvvvvvvvvvvvvvvvvvvv','20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333'];
 const ED={musshaf_kuweit:{t:'kuw',lr:.1144,big:1,n:[[.598,.077,.937,.494],[.060,.072,.402,.495]]},'114543':{t:'kam',lr:.1073,big:1,n:[[.560,.073,.967,.527],[.032,.079,.439,.530]]},'140710_202aaaaaaaaaaaaaaaaaaaaaaaaaa':{t:'sha',lr:.1073,big:1,n:[[.562,.077,.943,.485],[.058,.077,.437,.484]]},
   '20210506_20210506_1355':{t:'sug',lr:.1068,big:1,n:[[.436,.076,.903,.592],[.104,.072,.571,.590]]},'sa71mir_gmail_201603':{t:'kub',lr:.1094,big:1,n:[[.649,.035,.954,.375],[.029,.021,.338,.362]]},'20251001_20251001_0658':{t:'sab',lr:.1156,big:1,sp:1,hl1:1,n:[[.387,.076,.904,.596],[.109,.076,.628,.596]]},
-  'sa71mir_gmail_20160331_2034':{t:'mas',lr:.117,big:1,hl:1,n:[[.573,.036,.959,.451],[.045,.034,.431,.448]],n1:[[.500,.098,.868,.505],[.142,.098,.523,.505]]},'quran-al-hifz-al-muyassar':{t:'muy',lr:.117,big:1,hl:1,n:[[.280,.074,.932,.833],[.067,.070,.717,.834]]},Quran22s:{t:'tib',lr:.1069,big:1,up:1,g:.004,n:[[.280,.121,.930,.848],[.069,.124,.721,.850]]},Quran21s:{t:'tib',lr:.1069,big:1,up:1,g:.004,n:[[.529,.047,.931,.449],[.068,.043,.475,.446]]},taysir:{t:'dam',lr:.1021}};
-for(const d of DAM) ED[d]={t:'dam',lr:.1037};
+  'sa71mir_gmail_20160331_2034':{t:'mas',lr:.117,big:1,hl:1,n:[[.573,.036,.959,.451],[.045,.034,.431,.448]],n1:[[.500,.098,.868,.505],[.142,.098,.523,.505]]},'quran-al-hifz-al-muyassar':{t:'muy',lr:.117,big:1,hl:1,n:[[.280,.074,.932,.833],[.067,.070,.717,.834]]},Quran22s:{t:'tib',lr:.1069,big:1,up:1,g:.004,n:[[.280,.121,.930,.848],[.069,.124,.721,.850]]},Quran21s:{t:'tib',lr:.1069,big:1,up:1,g:.004,n:[[.529,.047,.931,.449],[.068,.043,.475,.446]]},taysir:{t:'dam',lr:.1021,op:[1.2,1.05,1.4,0.9]}};
+for(const d of DAM) ED[d]={t:'dam',lr:.1037,sr:[.18,.2,.84,.76]};
 const edition=id=>{ const k=String(id||''); return ED[k]||(k.startsWith('tay')?ED.taysir:null); };
 const TW=36,TH=46,TC={}; function tpl(t){ if(TC[t]) return TC[t]; const b=atob(TPL[t][0]), v=[]; for(let i=0;i<b.length;i++){ const c=b.charCodeAt(i); v.push(c===255?null:c); } const s=atob(TPL[t][1]), k=new Array(TW*TH).fill(0); for(let i=0;i<k.length;i++) k[i]=(s.charCodeAt(i>>3)>>(i&7))&1;
   const d=k.slice(); for(let y=0;y<TH;y++) for(let x=0;x<TW;x++) if(k[y*TW+x]) for(let q=-1;q<=1;q++) for(let p=-1;p<=1;p++){ const X=x+p,Y=y+q; if(X>=0&&Y>=0&&X<TW&&Y<TH) d[Y*TW+X]=1; } return TC[t]={v,k:d}; }
@@ -146,7 +146,7 @@ const MEM=new Map(),PEND=new Map();
 async function page(o){ const E=edition(o.id); if(!E||o.p<1) return {err:'unknown'}; const key=o.key+':h'+VER; if(!o.fresh&&MEM.has(key)) return MEM.get(key); if(PEND.has(key)) return PEND.get(key);
   const pr=(async()=>{ if(!o.fresh){ const r=await get(key); if(r&&r.v===VER){ r.t=E.t; r.big=E.big; r.up=E.up; MEM.set(key,r); return r; } }
     let urls=o.urls||[]; const aw=E.big?1500:1000; if(o.arch&&!o.el){ try{ urls=(await window.WordMap.archiveUrls(...o.arch)).concat(urls); }catch(e){} if(E.big) urls=urls.map(u=>u.replace('/full/1000,','/full/1500,').replace('_w1000.jpg','_w1500.jpg').replace('&w=1000','&w=1500')); }
-    const T=tpl(E.t), el0=typeof o.el==='function'?await o.el():o.el, bmp=el0?await createImageBitmap(el0):null, m=await run({urls,bmp,aw,o:Object.assign({tpl:T.v,sil:T.k,F:{lr:E.lr,hl:E.hl||(o.p<3&&E.hl1),op:E.op,sp:E.sp,g:E.g,na:E.n&&E.n[o.p%2],n:E.n&&(o.p<3&&E.n1?E.n1:E.n)[o.p%2]}},spec(o.p,o.lines,o.idx))},bmp?[bmp]:[]);
+    const T=tpl(E.t), el0=typeof o.el==='function'?await o.el():o.el, bmp=el0?await createImageBitmap(el0):null, m=await run({urls,bmp,aw,o:Object.assign({tpl:T.v,sil:T.k,F:{lr:E.lr,hl:E.hl||(o.p<3&&E.hl1),op:E.op,sr:E.sr,sp:E.sp,g:E.g,na:E.n&&E.n[o.p%2],n:E.n&&(o.p<3&&E.n1?E.n1:E.n)[o.p%2]}},spec(o.p,o.lines,o.idx))},bmp?[bmp]:[]);
     if(!m.r||m.r.err) return {err:(m.r&&m.r.err)||m.err||'empty',dbg:m.r&&(m.r.dbg||m.r.st)}; const r=m.r; put(key,r); r.t=E.t; r.big=E.big; r.up=E.up; r.src=m.u; MEM.set(key,r); return r; })();
   PEND.set(key,pr); try{ return await pr; } finally{ PEND.delete(key); } }
 const have=key=>MEM.get(key+':h'+VER)||null;
