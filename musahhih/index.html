@@ -115,7 +115,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 #dmV{flex:1;overflow:auto;background:#eeede8;-webkit-overflow-scrolling:touch;direction:ltr;touch-action:pan-x pan-y}#dmV .dn{direction:rtl}#dmV .pgs{width:calc(100% * var(--z,1));margin:0 auto}#dmV .pg{width:100%;background:#fff;margin:0 0 6px;aspect-ratio:.7}#dmV canvas{width:100%;height:auto;display:block}
 #dmD .vz{display:flex;gap:14px;justify-content:center;align-items:center;padding:6px;border-top:1px solid #ddd;background:#fbfaf6;font-size:14px}#dmD .vz .go{min-width:44px;font-size:18px}
 #lbD{position:fixed;inset:0;z-index:61;background:#fff;display:none;flex-direction:column}#lbD.on{display:flex}#lbD .dh{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #ddd;background:#fbfaf6}#lbD .dh b{flex:1;font-size:16px}#lbD .go{font:inherit;font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28;text-decoration:none}#lbD .go.main{background:#0F6B4A;color:#fff;border-color:#0F6B4A}
-#lbD .sum{padding:8px 12px;font-size:14px;line-height:1.7;border-bottom:1px solid #eee}#lbD .sum a{color:#0F6B4A}#lbD .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#lbD .ls{flex:1;overflow:auto;padding:4px 10px 20px}#lbD h4{margin:12px 0 4px;font-size:14px;color:#0F6B4A}#lbD .it{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0ec;font-size:14px}#lbD .it .nm{flex:1;line-height:1.5}#lbD .it small{display:block;color:#666;font-size:12px}
+#lbD .nm small.lerr{display:block;color:#a12a1f;white-space:normal;line-height:1.5}#lbD .sum{padding:8px 12px;font-size:14px;line-height:1.7;border-bottom:1px solid #eee}#lbD .sum a{color:#0F6B4A}#lbD .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#lbD .ls{flex:1;overflow:auto;padding:4px 10px 20px}#lbD h4{margin:12px 0 4px;font-size:14px;color:#0F6B4A}#lbD .it{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0ec;font-size:14px}#lbD .it .nm{flex:1;line-height:1.5}#lbD .it small{display:block;color:#666;font-size:12px}
 .vrow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin-bottom:8px}.vrow .views{margin-bottom:0}
 .vmic{border:0;border-radius:24px;background:#2e9e4a;color:#fff;font-weight:700;padding:8px 16px;font-size:15px;box-shadow:0 2px 8px rgba(46,158,74,.35)}.vmic.on{background:#c0392b}
 .riwRmz{flex:0 0 100%;font-size:14px;color:#3d5a47;line-height:1.6}
@@ -426,7 +426,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="mutashabih.js?v=3"></script><script src="adawat.js?v=10"></script><script src="tadabbur.js?v=6"></script><script src="asbab.js?v=4"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=3"></script><script src="gharib-fix.js?v=5"></script><script src="gharib.js?v=4"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=59"></script>
 <script src="tafscan.js?v=23"></script><script src="tafsir.js?v=7"></script>
-<script src="ada.js?v=5"></script><script src="durus.js?v=17"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=7"></script><script src="jam.js?v=27"></script><script src="waqf.js?v=4"></script>
+<script src="ada.js?v=5"></script><script src="durus.js?v=17"></script><script src="himma.js?v=18"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=7"></script><script src="jam.js?v=27"></script><script src="waqf.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -1981,13 +1981,19 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
     uniq(files).forEach(f=>{ const x=s[f.key]||{}; tot+=f.size; if(x.s==='done') got+=f.size; else { done=false; got+=Math.max(0,+x.b||0); if(x.s==='fail'||x.s==='none') fail=true; } });
     $('dmP').hidden=false; $('dmB').style.width=(tot?Math.min(100,got*100/tot):0).toFixed(1)+'%';
     if(done){ stopPoll(); $('dmPt').textContent='اكتمل الحفظ ('+SZ(tot)+').'; $('dmL').hidden=false; $('dmR').hidden=true; markSaved(); return; }
-    $('dmPt').textContent=fail?'توقَّف التنزيل.':'حُفظ '+AR(Math.floor(got*100/Math.max(1,tot)))+'٪ ('+SZ(got)+' من '+SZ(tot)+')'; $('dmR').hidden=!fail; }
+    $('dmPt').textContent=fail?(files.map(f=>LMSG[LERR[f.key]]).find(Boolean)||'توقَّف التنزيل.'):'حُفظ '+AR(Math.floor(got*100/Math.max(1,tot)))+'٪ ('+SZ(got)+' من '+SZ(tot)+')'; $('dmR').hidden=!fail; }
   // library.json keeps names with spaces folded; the archive's own list gives the exact name (found by the file's size)
   const MDc={}; async function realPath(f){ const item=f.path.split('/')[0];
     try{ if(!MDc[item]) MDc[item]=fetch('https://archive.org/metadata/'+encodeURIComponent(item)+'/files').then(r=>r.json());
       const j=await MDc[item]; const hit=(j.result||j||[]).find(x=>x&&+x.size===f.size&&/\.pdf$/i.test(x.name||'')); if(hit) return item+'/'+hit.name; }catch(e){ delete MDc[item]; }
     return f.path; }
-  function lstart(f,t){ realPath(f).then(p=>{ try{ LIB.start(f.key,p,t); }catch(e){} }); }
+  /* a refused or failed download says so on its row (his report Dec 22: «كلمات القرآن.. تفسير وبيان» stayed «غير محفوظ» in silence:
+     apps before version 6 refuse any name holding two dots) */
+  const LERR={}; let lerT=0; const lerDraw=()=>{ clearTimeout(lerT); lerT=setTimeout(()=>{ try{ if($('lbL')&&$('lbL').offsetParent) lbDraw(); }catch(e){} },300); };
+  window.LibWhy=(p,r)=>r==='bad'&&/\.\./.test(p||'')&&(+(LIB&&LIB.version&&LIB.version())||0)<6?'old':r==='bad'||r==='err'?'bad':'';
+  const LMSG={old:'لا يُنزَّل هذا الكتاب في نسختك من التطبيق؛ حدِّثه من «تحديث البرنامج» في الإعدادات ثم اضغط «نزّل».',bad:'تعذَّر بدء التنزيل.',fail:'توقَّف التنزيل؛ اضغط «نزّل» لإعادة المحاولة.'};
+  window.LibMsg=k=>LMSG[k]||'';
+  function lstart(f,t){ realPath(f).then(p=>{ let r=''; try{ r=LIB.start(f.key,p,t); }catch(e){ r='err'; } const w=window.LibWhy(p,r); if(w) LERR[f.key]=w; else delete LERR[f.key]; lerDraw(); }); }
   function startAll(fs,t){ fs.forEach(f=>lstart(f,t)); warm(); }
   // any mushaf or book opened anywhere (reader, «مصحف الرواية»): its original PDF is saved on the phone in the background, once
   window.LibSave=(id,t)=>{ if(!LIB||!navigator.onLine) return; libData().then(()=>{ const fs=filesOf(id), s=stat(fs.map(f=>f.key)); const need=fs.filter(f=>!isDone(s,f.key)); if(need.length) startAll(need,t); }).catch(()=>{}); };
@@ -2081,8 +2087,8 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
     $('lbS').innerHTML='محفوظ على جهازك: '+SZ(savedB)+' من '+SZ(total)+'.'+(free>0?' المساحة الفارغة في الجهاز: '+SZ(free)+'.':'')+(running?' التنزيل جارٍ، ويستمر ولو أغلقت البرنامج.':'')
       +'<div class="acts"><button class="go main" id="lbAll"'+(saved.length===all.length?' hidden':'')+'>نزّل الكل ('+SZ(total-savedB)+')</button><button class="go" id="lbDel"'+(saved.length?'':' hidden')+'>احذف كل المحفوظ</button></div>';
     let h='', g0=''; E.forEach(e=>{ const fs=uniq(filesOf(e.id)); if(!fs.length) return; if(e.g!==g0){ g0=e.g; h+='<h4>'+esc(g0)+'</h4>'; }
-      const sz=fs.reduce((a,f)=>a+f.size,0); const dn=fs.every(f=>isDone(s,f.key)); const run=fs.some(f=>s[f.key]&&s[f.key].s==='run'); let got=0; fs.forEach(f=>{ const x=s[f.key]||{}; got+=x.s==='done'?f.size:Math.max(0,+x.b||0); });
-      h+='<div class="it"><div class="nm">'+esc(e.n)+'<small>'+SZ(sz)+' · '+(dn?'محفوظ':run?'يُنزَّل '+AR(Math.floor(got*100/sz))+'٪':'غير محفوظ')+'</small></div>'+(dn?'<button class="go" data-del="'+esc(e.id)+'">احذف</button>':run?'':'<button class="go" data-get="'+esc(e.id)+'">نزّل</button>')+'</div>'; });
+      const sz=fs.reduce((a,f)=>a+f.size,0); const dn=fs.every(f=>isDone(s,f.key)); const run=fs.some(f=>s[f.key]&&s[f.key].s==='run'); const er=dn||run?'':(fs.map(f=>LERR[f.key]).find(Boolean)||(fs.some(f=>s[f.key]&&s[f.key].s==='fail')?'fail':'')); let got=0; fs.forEach(f=>{ const x=s[f.key]||{}; got+=x.s==='done'?f.size:Math.max(0,+x.b||0); });
+      h+='<div class="it"><div class="nm">'+esc(e.n)+'<small>'+SZ(sz)+' · '+(dn?'محفوظ':run?'يُنزَّل '+AR(Math.floor(got*100/sz))+'٪':'غير محفوظ')+'</small>'+(er?'<small class="lerr">'+LMSG[er]+'</small>':'')+'</div>'+(dn?'<button class="go" data-del="'+esc(e.id)+'">احذف</button>':run?'':'<button class="go" data-get="'+esc(e.id)+'">نزّل</button>')+'</div>'; });
     const TR=tayRows(); $('lbL').innerHTML=TR.h+h+webRows(); if(TR.n){ const B=$('lbAll'); if(B&&TR.dn<TR.n){ B.hidden=false; B.textContent='نزّل الكل ('+SZ(total-savedB)+' + مصاحف التيسير)'; } } }
   $('lbS').addEventListener('click',e=>{ const E=allEntries(); const all=uniq(E.flatMap(x=>filesOf(x.id)));
     if(e.target.id==='lbAll'){ const s=stat(all.map(f=>f.key)); const need=all.filter(f=>!isDone(s,f.key)); const nb=need.reduce((a,f)=>a+f.size,0); const free=+LIB.free();

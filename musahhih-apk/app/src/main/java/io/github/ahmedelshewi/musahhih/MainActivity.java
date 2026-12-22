@@ -218,6 +218,14 @@ public class MainActivity extends Activity {
         return d;
     }
 
+    /** "item/file name" on archive.org: no empty part and no part that is exactly "." or ".." (a name may hold two dots, as in «كلمات القرآن.. تفسير وبيان») */
+    static boolean okPath(String path) {
+        if (path == null || path.isEmpty() || path.length() > 600 || path.startsWith("/") || path.indexOf('\\') >= 0) return false;
+        String[] parts = path.split("/", -1);
+        if (parts.length < 2) return false;
+        for (String part : parts) if (part.isEmpty() || part.equals(".") || part.equals("..") || part.trim().isEmpty()) return false;
+        return true;
+    }
     static boolean okKey(String k) { return k != null && k.matches("[A-Za-z0-9_-]{1,80}"); }
 
     SharedPreferences statePrefs() { return getSharedPreferences("state", Context.MODE_PRIVATE); }
@@ -229,7 +237,7 @@ public class MainActivity extends Activity {
 
     Lib lib;
     class Lib {
-        @JavascriptInterface public String version() { return "5"; }
+        @JavascriptInterface public String version() { return "6"; }
 
         // ---------- «وِردي» reminders ----------
         /** the page's wirds and the chosen times; kept here so the reminders come even when the app is closed */
@@ -333,7 +341,7 @@ public class MainActivity extends Activity {
 
         /** path = "item/file name" on archive.org; only archive.org downloads are allowed. */
         @JavascriptInterface public String start(String key, String path, String title) {
-            if (!okKey(key) || path == null || path.contains("..") || path.startsWith("/")) return "bad";
+            if (!okKey(key) || !okPath(path)) return "bad";
             File f = new File(libDir(), key + ".pdf");
             if (f.exists()) return "done";
             SharedPreferences p = libPrefs();

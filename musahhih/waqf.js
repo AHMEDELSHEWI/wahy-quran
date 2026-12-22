@@ -85,7 +85,7 @@ async function click(e){ const t=e.target.closest('button'); if(!t) return; cons
   else if(x.all){ const b=st.b, L=await files(b), S=saved(b,L), need=L.filter((f,i)=>!S[i]), z=need.reduce((a,f)=>a+f.z,0), free=+LIB.free();
     if(free>0&&z>free-300*1048576){ alert('المساحة الفارغة في جهازك '+SZ(free)+'، والمطلوب '+SZ(z)+'. احفظ المجلدات واحدًا واحدًا.'); return; }
     if(!confirm('سيُنزَّل '+SZ(z)+' بجودته الأصلية. يُستحسن أن يكون ذلك على شبكة Wi‑Fi. هل تريد المتابعة؟')) return;
-    need.forEach(f=>{ keep(b,f,true); try{ LIB.start(key(fid(b,f),f.z),b[1]+'/'+f.n,name(b,f,true)); }catch(err){} }); t.textContent='يُحفظ الآن على جهازك'; t.disabled=true; } }
+    let why=''; need.forEach(f=>{ keep(b,f,true); let r=''; try{ r=LIB.start(key(fid(b,f),f.z),b[1]+'/'+f.n,name(b,f,true)); }catch(err){ r='err'; } why=why||(window.LibWhy?window.LibWhy(b[1]+'/'+f.n,r):''); }); t.textContent=why&&window.LibMsg?window.LibMsg(why):'يُحفظ الآن على جهازك'; t.disabled=!why; } }   /* a refused start says so (apps before version 6 refuse names holding two dots) */
 async function open(q){ const d=dlg(); st={g:-1,q:q||'',p:0,b:null}; starts=[0]; d.querySelector('#wqQ').value=st.q; d.querySelector('#wqB').innerHTML='<div class="we">جارٍ التحميل…</div>'; if(!d.open) d.showModal(); d.querySelector('#wqX').focus({preventScroll:true}); try{ await data(); draw(); }catch(e){ d.querySelector('#wqB').innerHTML='<div class="we">تعذَّر تحميل قائمة الكتب. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; } }
 
 const IC='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M9 4v16M5 4h4M5 20h4M9 6h4v14H9M14.2 7.2l3.9-1 3.6 13-3.9 1z"/></svg>';
