@@ -30,14 +30,39 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
     let x0=0,x1=w-1,y0=0,y1=h-1; while(x0<w&&(cc[x0]<2||edge(cc[x0],h,x0)||x0<w*0.03&&cc[x0]>h*0.6)) x0++; while(x1>x0&&(cc[x1]<2||edge(cc[x1],h,x1))) x1--;
     while(y0<h&&(rc[y0]<2||edge(rc[y0],w,y0))) y0++; while(y1>y0&&(rc[y1]<2||edge(rc[y1],w,y1))) y1--;
     if(x1-x0<w*0.3||y1-y0<h*0.3) return null;
-    // per row: ink inside the box, and how many pixels differ from the row above
-    const ink=new Int32Array(h), dif=new Int32Array(h);
-    for(let y=y0;y<=y1;y++){ let n=0,f=0; const o=y*w; for(let x=x0;x<=x1;x++){ n+=D[o+x]; if(y>y0&&D[o+x]!==D[o-w+x]) f++; } ink[y]=n; dif[y]=f; }
-    const bw=x1-x0+1, tol=2+Math.round(bw*0.004), R=Math.max(6,Math.round(h*0.05)), ok=new Uint8Array(h);
-    for(let y=y0+1;y<y1;y++){ if(dif[y]>tol||dif[y+1]>tol) continue; let mn=1e9; for(let k=Math.max(y0,y-R);k<=Math.min(y1,y+R);k++) if(ink[k]<mn) mn=ink[k]; if(ink[y]<=mn+tol) ok[y]=1; }
+    // per row and column range, read at once from running sums: the ink, and how many pixels differ from the row above
+    const W1=w+1, PI=new Int32Array(h*W1), PD=new Int32Array(h*W1);
+    for(let y=0;y<h;y++){ const o=y*w, q=y*W1; let si=0,sd=0; for(let x=0;x<w;x++){ si+=D[o+x]; if(y>0&&D[o+x]!==D[o-w+x]) sd++; PI[q+x+1]=si; PD[q+x+1]=sd; } }
+    const rowI=(y,a,b)=>PI[y*W1+b+1]-PI[y*W1+a], rowD=(y,a,b)=>PD[y*W1+b+1]-PD[y*W1+a];
+    // the rows that may be drawn taller within columns a..b: the same as the rows beside them, and no more ink than the empty rows near them
+    const free=(a,b,ya,yb)=>{ const bw=b-a+1, tol=2+Math.round(bw*0.004), R=Math.max(6,Math.round(h*0.05)), ink=new Int32Array(h), ok=new Uint8Array(h);
+      for(let y=ya;y<=yb;y++) ink[y]=rowI(y,a,b);
+      for(let y=ya+1;y<yb;y++){ if(rowD(y,a,b)>tol||rowD(y+1,a,b)>tol) continue; let mn=1e9; for(let k=Math.max(ya,y-R);k<=Math.min(yb,y+R);k++) if(ink[k]<mn) mn=ink[k]; if(ink[y]<=mn+tol) ok[y]=1; }
+      return ok; };
     // runs of such rows, a row kept off each end so a faint tip of a mark is never drawn taller
-    const gaps=[]; for(let y=y0+1;y<y1;){ if(!ok[y]){ y++; continue; } let e=y; while(e+1<y1&&ok[e+1]) e++; if(e-y>=3) gaps.push([(y+1)/h,e/h]); y=e+1; }
-    return {fx0:x0/w,fx1:(x1+1)/w,fy0:y0/h,fy1:(y1+1)/h,gaps}; }
+    const runs=(ok,ya,yb)=>{ const g=[]; for(let y=ya+1;y<yb;){ if(!ok[y]){ y++; continue; } let e=y; while(e+1<yb&&ok[e+1]) e++; if(e-y>=3) g.push([y+1,e]); y=e+1; } return g; };
+    const F=v=>v/h, out={fx0:x0/w,fx1:(x1+1)/w,fy0:y0/h,fy1:(y1+1)/h,gaps:[],zones:null};
+    // the text area: the widest columns round the middle in which the lines are seen apart; an ornamented border along the sides
+    // changes in every row, so across the whole width no row is empty and nothing could be drawn taller
+    const cx=(x0+x1)>>1, st=Math.max(1,Math.round(w*0.006)); let ia=0, G=[];
+    for(let a=(x1-x0)>>1;a>=(x1-x0)*0.2;a-=st){ const g=runs(free(cx-a,cx+a,y0,y1),y0,y1); if(g.length>=8){ ia=a; G=g; break; } }
+    if(!ia){ out.gaps=runs(free(x0,x1,y0,y1),y0,y1).map(g=>[F(g[0]),F(g[1])]); return out; }
+    const xi0=cx-ia, xi1=cx+ia, ya=G[0][0], yb=G[G.length-1][1], n=yb-ya;
+    out.gaps=G.map(g=>[F(g[0]),F(g[1])]); out.xi=[xi0/w,(xi1+1)/w]; out.ymid=[F(ya),F(yb)];
+    // beside the text area: an ornamented band is drawn by repeating its own pattern; the paper, rules, notes and hizb marks round
+    // it keep their shape, each beside its own line, with only the empty paper between them drawn taller
+    const zones=[], freeZone=(za,zb)=>{ if(zb<za) return; const ok=free(za,zb,ya,yb), it=[]; for(let y=ya;y<=yb;y++){ if(ok[y]) continue; let e=y; while(e+1<=yb&&(!ok[e+1]||(e+3<=yb&&!ok[e+2])||(e+3<=yb&&!ok[e+3]))) e++; it.push([F(y),F(e+1)]); y=e; }
+        zones.push({x0:za/w,x1:(zb+1)/w,t:'f',it}); };
+    const side=(a,b,left)=>{ if(b-a<2){ if(b>=a) freeZone(a,b); return; } const vd=[]; for(let x=a;x<=b;x++){ let c=0; for(let y=ya+1;y<=yb;y++) if(D[y*w+x]!==D[(y-1)*w+x]) c++; vd.push(c/n); }
+      let best=null, bs=0; for(let i=0;i<vd.length;){ if(vd[i]<0.04){ i++; continue; } let j=i; while(j+1<vd.length&&(vd[j+1]>=0.04||(j+2<vd.length&&vd[j+2]>=0.04))) j++; let sm=0; for(let k=i;k<=j;k++) sm+=vd[k]; if(sm>bs&&j-i>=2){ bs=sm; best=[i,j]; } i=j+1; }
+      if(!best){ freeZone(a,b); return; }
+      const ba=a+best[0], bb=a+best[1], sg=[]; for(let y=ya;y<=yb;y++) sg.push(rowI(y,ba,bb)); let m=0; for(const v of sg) m+=v; m/=sg.length;
+      let L=0, bc=0; const cor=[]; for(let l=3;l<=Math.min(250,(n/3)|0);l++){ let sab=0,saa=0,sbb=0; for(let i=0;i+l<sg.length;i++){ const p=sg[i]-m, q=sg[i+l]-m; sab+=p*q; saa+=p*p; sbb+=q*q; } cor[l]=saa&&sbb?sab/Math.sqrt(saa*sbb):0; }
+      let mx=0; for(let l=4;l<cor.length-1;l++) if(cor[l]>cor[l-1]&&cor[l]>=cor[l+1]&&cor[l]>mx) mx=cor[l];
+      if(mx>0.6) for(let l=4;l<cor.length-1;l++) if(cor[l]>cor[l-1]&&cor[l]>=cor[l+1]&&cor[l]>=0.9*mx){ L=l; bc=cor[l]; break; }
+      const band={x0:ba/w,x1:(bb+1)/w,t:'b',per:L?F(L):0,c:bc};
+      if(left){ freeZone(a,ba-1); zones.push(band); freeZone(bb+1,b); } else { freeZone(a,ba-1); zones.push(band); freeZone(bb+1,b); } };
+    side(x0,xi0-1,true); side(xi1+1,x1,false); out.zones=zones; return out; }
   function anaOf(im,key,done){ if(AN.has(key)){ const a=AN.get(key); if(a&&a.then) return null; return a; }
     const go=el=>{ try{ const a=analyse(readPix(el,el.naturalWidth||el.width,el.naturalHeight||el.height)); AN.set(key,a); return a; }catch(e){ return undefined; } };
     const a=go(im); if(a!==undefined) return a;
@@ -88,11 +113,29 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
     const cv=wl.querySelector('canvas.wcv'), r=DPR(); wl.style.width=Wd+'px'; wl.style.height=Hd+'px';
     if(cv.width!==Math.round(Wd*r)||cv.height!==Math.round(Hd*r)){ cv.width=Math.round(Wd*r); cv.height=Math.round(Hd*r); cv.style.width=Wd+'px'; cv.style.height=Hd+'px'; }
     const x=cv.getContext('2d'); x.setTransform(1,0,0,1,0,0); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
-    const sx=cx0*SW, sw=cw*SW;
-    for(const s of L){ const sy=s[0]*SH, sh=(s[1]-s[0])*SH; if(sh<=0) continue; const dy=s[2]*r, dh=(s[3]-s[2])*r;
-      try{ if(s[4]){ const m=sy+sh/2; x.drawImage(src,sx,Math.floor(m),sw,1,ox*r,Math.floor(dy),dw*r,Math.ceil(dh)+1); } else x.drawImage(src,sx,sy,sw,sh,ox*r,dy,dw*r,dh); }catch(e){ off(mp); return; } }
+    const DX=fx=>(ox+(fx-cx0)*kx)*r, put=(fa,fb,sa,sb,da,db)=>{ const sh=(sb-sa)*SH; if(sh<=0||db<=da||fb<=fa) return; const X0=DX(fa), X1=DX(fb); x.drawImage(src,fa*SW,sa*SH,(fb-fa)*SW,sh,X0,da*r,X1-X0,(db-da)*r); };
+    // the columns: the text area (or the whole page where no text area was found), then each zone beside it, to the edges of the cut
+    const cL=cx0, cR=cx0+cw, Z=(A.zones&&A.xi&&each>0)?A.zones:null, xi=Z?A.xi:[cL,cR];
+    try{
+      for(const s of L){ if(s[4]){ const m=(s[0]+s[1])/2; put(xi[0],xi[1],m,m+1/SH,s[2],s[3]); } else put(xi[0],xi[1],s[0],s[1],s[2],s[3]); }
+      if(Z){ const ya=A.ymid[0], yb=A.ymid[1], Fy=v=>fwd(L,v);
+        for(let i=0;i<Z.length;i++){ const z=Z[i]; let za=z.x0, zb=z.x1; if(z.x1<=xi[0]&&!Z.slice(0,i).some(q=>q.x1<=xi[0])) za=Math.min(za,cL); if(z.x0>=xi[1]&&!Z.slice(i+1).some(q=>q.x0>=xi[1])) zb=Math.max(zb,cR);
+          // above and below the lines, every column keeps one place
+          put(za,zb,fy0,ya,Fy(fy0),Fy(ya)); put(za,zb,yb,fy1,Fy(yb),Fy(fy1));
+          const D0=Fy(ya), D1=Fy(yb);
+          if(z.t==='b'&&z.per>0){ const P=z.per, m=Math.floor((yb-ya)/P); if(m>=1){ const rest=(yb-ya)-m*P, T1=D1-rest*ky, nT=Math.max(1,Math.round((T1-D0)/(P*ky))), t=(T1-D0)/nT;
+              for(let k=0;k<nT;k++){ const s0=ya+(k%m)*P; put(za,zb,s0,s0+P,D0+k*t,D0+(k+1)*t); } put(za,zb,yb-rest,yb,T1,D1); continue; } }
+          if(z.t==='b'){ put(za,zb,ya,yb,D0,D1); continue; }
+          // the marks and notes beside the text keep their shape, each centred where its own line now is; the paper between is drawn taller
+          const it=(z.it||[]).map(q=>{ const c=(q[0]+q[1])/2, T=Fy(c); return [q[0],q[1],T-(c-q[0])*ky,T+(q[1]-c)*ky]; });
+          for(let k=0;k<it.length;k++){ const lo=k?it[k-1][3]:D0; if(it[k][2]<lo){ const d=lo-it[k][2]; it[k][2]+=d; it[k][3]+=d; } }
+          for(let k=it.length-1;k>=0;k--){ const hi=k<it.length-1?it[k+1][2]:D1; if(it[k][3]>hi){ const d=it[k][3]-hi; it[k][2]-=d; it[k][3]-=d; } }
+          if(it.some((q,k)=>q[2]<(k?it[k-1][3]:D0)-0.5)){ for(const s of L) put(za,zb,s[0],s[1],s[2],s[3]); continue; }
+          let ps=ya, pd=D0; for(const q of it){ put(za,zb,ps,q[0],pd,q[2]); put(za,zb,q[0],q[1],q[2],q[3]); ps=q[1]; pd=q[3]; } put(za,zb,ps,yb,pd,D1); } }
+      else if(xi[0]>cL||xi[1]<cR){ for(const s of L){ put(cL,xi[0],s[0],s[1],s[2],s[3]); put(xi[1],cR,s[0],s[1],s[2],s[3]); } }
+    }catch(e){ off(mp,'draw '+e.message); return; }
     if(pg){ pg.style.marginTop='0px'; const t=wl.getBoundingClientRect().top; const d=top-t; if(Math.abs(d)>0.5) pg.style.marginTop=d+'px'; }
-    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('ok gaps '+gs.length+'/'+A.gaps.length+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
+    M={mp,wl,L,cx0,cw,kx,ox}; B.classList.add('filled'); window.scrollTo(0,0); say('ok '+(Z?'zones '+Z.map(z=>z.t+(z.t==='b'?Math.round(z.per*SH):(z.it||[]).length)).join(','):'nozones')+' gaps '+gs.length+'/'+A.gaps.length+' each '+each.toFixed(1)+' E '+E.toFixed(0)+' bw '+bw.toFixed(3)+' rf '+rf.toFixed(3)+' src '+src.tagName);
     marks(); }
   // the marks on the page (heard words, hidden text, the chosen ayah), copied to the same places
   function marks(){ if(!M||M.mp!==$('mp')) return; const ov=$('pov'), im=$('pimg'), mo=M.wl.querySelector('.ov'); if(!ov||!im||!mo) return;
