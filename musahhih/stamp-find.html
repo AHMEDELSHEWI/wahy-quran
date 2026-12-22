@@ -1,0 +1,18 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><title>stamp find</title></head><body><pre id="o" style="white-space:pre-wrap;font-size:11px;direction:ltr"></pre>
+<script src="px.js?v=4"></script>
+<script>
+// A test page, not part of the program: finds where a drawn sign (such as the «قوله تعالى» that opens each item of a book) stands on every page of a scan.
+// ?id=item&from=&to=&tp=leaf:x0,y0,x1,y1 (points of the full picture)&xr=x0,x1 (where its left edge may stand)&min=.5 ; &show=1 shows the sign itself ; &px=1
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), BF=[], log=x=>{ if(P.has('px')) BF.push(x); else o.textContent+=x+'\n'; }, E=encodeURIComponent, Q=8, id=P.get('id'); let st=P.get('stem');
+const url=l=>'https://archive.org/download/'+id+'/'+[st+'_jp2.zip',st+'_jp2',st+'_'+String(l).padStart(4,'0')+'.jp2'].map(E).join('/')+'&ext=jpg&reduce=3';
+const load=u=>new Promise((ok,no)=>{ const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>ok(i); i.onerror=()=>no(new Error('img')); i.src=u; });
+async function gray(l){ let im=null; for(let k=0;k<4&&!im;k++) try{ im=await load(url(l)+(k?'&t='+k:'')); }catch(e){ await new Promise(r=>setTimeout(r,1000*(k+1))); } if(!im) return null; const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas'); c.width=w;c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0); const d=g.getImageData(0,0,w,h).data, m=new Float32Array(w*h); for(let i=0;i<w*h;i++) m[i]=(765-d[i*4]-d[i*4+1]-d[i*4+2])/765; return {w,h,m}; }
+(async()=>{ try{ if(!st){ const meta=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()); st=meta.files.filter(f=>/\.pdf$/i.test(f.name)&&f.source==='original')[0].name.replace(/\.pdf$/i,''); }
+  const [tl,tb]=P.get('tp').split(':'), [x0,y0,x1,y1]=tb.split(',').map(v=>Math.round(+v/Q)), T=await gray(+tl), tw=x1-x0, th=y1-y0, t=new Float32Array(tw*th); let s=0; for(let y=0;y<th;y++) for(let x=0;x<tw;x++) s+=t[y*tw+x]=T.m[(y+y0)*T.w+x+x0]; s/=tw*th; let n=0; for(let i=0;i<t.length;i++){ t[i]-=s; n+=t[i]*t[i]; } n=Math.sqrt(n);
+  if(P.has('show')){ const c=document.createElement('canvas'); c.width=tw; c.height=th; const g=c.getContext('2d'), d=g.createImageData(tw,th); for(let i=0;i<t.length;i++){ const v=255*(1-t[i]-s); d.data.set([v,v,v,255],i*4); } g.putImageData(d,0,0); c.style.width=tw*8+'px'; document.body.append(c); }
+  const [a,b]=(P.get('xr')||'0,99999').split(',').map(v=>Math.round(+v/Q)), min=+(P.get('min')||.5), R={}; let k=+P.get('from'); const Z=+P.get('to');
+  await Promise.all([...Array(8)].map(async()=>{ while(k<=Z){ const l=k++, I=await gray(l); document.title='leaf '+l; if(!I){ R[l]='none'; continue; } const H=[];
+    for(let y=0;y+th<I.h;y++){ let bs=0,bx=0; for(let x=Math.max(0,a);x<=Math.min(b,I.w-tw-1);x++){ let sm=0,sq=0,c=0; for(let v=0;v<th;v++){ let p=(y+v)*I.w+x, q=v*tw; for(let u=0;u<tw;u++){ const g=I.m[p+u]; sm+=g; sq+=g*g; c+=g*t[q+u]; } } const vr=sq-sm*sm/(tw*th); if(vr<n*n*.2) continue; const r=c/(n*Math.sqrt(vr)); if(r>bs){ bs=r; bx=x; } } if(bs>=min) H.push([y,bx,bs]); }
+    const out=[]; for(const h of H.sort((p,q)=>q[2]-p[2])) if(out.every(z=>Math.abs(z[0]-h[0])>th*.6)) out.push(h); R[l]=out.sort((p,q)=>p[0]-q[0]).map(h=>h[1]*Q+','+h[0]*Q+','+h[2].toFixed(2)).join(' '); } }));
+  for(const l in R) log(l+' '+R[l]); }catch(e){ log('ERR '+e.stack); } log('DONE'); document.title='DONE'; if(P.has('px')) await PX4(BF.join('\n')); })();
+</script></body></html>
