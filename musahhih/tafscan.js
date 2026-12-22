@@ -30,10 +30,10 @@
     'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
     ,
     // a commentary on a poem: its index (data/sharh-*.json) gives, per bayt, the passage that explains it, already cut
-    'sharh-taqrib':{item:'book-21273-1',br:['ia800406','ia600406'],dir:'/29/items/book-21273-1',stem:'BOOK_21273_1',off:-1,last:475,sharh:1,name:'تقريب المعاني في شرح حرز الأماني',short:'تقريب المعاني',ed:'سيد لاشين أبو الفرح وخالد بن محمد الحافظ العلمي، دار الزمان'}
+    'sharh-taqrib':{item:'book-21273-1',br:['ia800406','ia600406'],dir:'/29/items/book-21273-1',stem:'BOOK_21273_1',off:-1,last:475,sharh:1,name:'تقريب المعاني في شرح حرز الأماني',short:'تقريب المعاني',ed:'سيد لاشين أبو الفرح وخالد بن محمد الحافظ العلمي، مكتبة دار الزمان، الطبعة الخامسة'}
   };
   // which commentary each poem has, and its index
-  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=1'}};
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
@@ -103,7 +103,7 @@
   // An edge that falls on a printed line moves to the blank between two lines, taking the line in whole: a cut never halves a line
   // and never drops one; at the head of a page it moves down, past the running head.
   function snap(img,k){ const R=img.dataset.r.split(',').map(Number); if(img.dataset.sn||img.crossOrigin!=='anonymous') return R; const [x0,y0,x1,y1]=R;
-    try{ const b=img.closest('[data-tsk]'), S=SCANS[b&&b.dataset.tsk]||{}, q=0.5, H=img.naturalHeight*k, W=Math.round((x1-x0)*q), note=img.parentNode.classList.contains('note');
+    try{ const b=img.closest('[data-tsk]'), S=SCANS[b&&b.dataset.tsk]||{}, H=img.naturalHeight*k, zz=Math.max(1,img.naturalWidth*k/1960), q=0.5/zz, W=Math.round((x1-x0)*q), note=img.parentNode.classList.contains('note');
       const rows=(a,z)=>{ a=Math.max(0,Math.round(a)); z=Math.min(H,Math.round(z)); const h=Math.round((z-a)*q), c=document.createElement('canvas'); c.width=W; c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.fillStyle='#fff'; g.fillRect(0,0,W,h);
         g.drawImage(img,x0/k,a/k,(x1-x0)/k,(z-a)/k,0,0,W,h); const d=g.getImageData(0,0,W,h).data, n=new Array(h); for(let y=0;y<h;y++){ let s=0; for(let x=0,i=y*W*4;x<W;x++,i+=4) if(d[i]+d[i+1]+d[i+2]<330) s++; n[y]=s/W; } return {a,n,at:y=>n[Math.round((y-a)*q)]}; };
       // the page's dark points between two heights, and the height of a printed rule there: a long unbroken thin line with white over and under it
@@ -111,11 +111,11 @@
         g.drawImage(img,x0/k,a/k,(x1-x0)/k,(z-a)/k,0,0,W,h); const d=g.getImageData(0,0,W,h).data, m=new Uint8Array(W*h); for(let i=0;i<m.length;i++) m[i]=d[4*i]+d[4*i+1]+d[4*i+2]<420?1:0; return {a,h,m}; };
       const ruleIn=({a,h,m})=>{ const need=Math.max(70,W*0.11); for(let y=9;y<h-9;y++){ let run=0; for(let x=0;x<=W;x++){ const on=x<W&&(m[(y-1)*W+x]||m[y*W+x]||m[(y+1)*W+x]);
             if(on){ run++; continue; } if(run>=need){ let o=0; for(let j=x-run;j<x;j++) o+=m[(y-7)*W+j]+m[(y+7)*W+j]+m[(y-5)*W+j]+m[(y+5)*W+j]; if(o<run*0.12) return a+y/q; } run=0; } } return 0; };
-      const go=(y,up,dn,first)=>{ const T=rows(y-up-6,y+dn+6), bl=v=>{ const r=T.at(v); return r!==undefined&&r<0.004; }; if(bl(y)&&bl(y+2)) return y;
+      const go=(y,up,dn,first)=>{ up*=zz; dn*=zz; const T=rows(y-up-6,y+dn+6), bl=v=>{ const r=T.at(v); return r!==undefined&&r<0.004; }; if(bl(y)&&bl(y+2)) return y;
         const U=()=>{ for(let d=2;d<=up;d+=2) if(bl(y-d)&&bl(y-d-2)) return y-d-2; }, N=()=>{ for(let d=2;d<=dn;d+=2) if(bl(y+d)&&bl(y+d+2)) return y+d+2; };
         const r=first==='u'?(U()??N()):(N()??U()); return r===undefined?y:r; };
       // a passage that runs on to the next page takes this page's text to its end: down to the short rule printed over the notes
-      if(img.dataset.more==='1'){ const h0=y1-20, T=rowsRaw(h0,H-30), r=ruleIn(T); if(r>0&&r>y1-20&&r-y1<H*0.6) R[3]=r-10; }
+      if(img.dataset.more==='1'){ const h0=y1-20, T=rowsRaw(h0,H-30), r=ruleIn(T); if(r>0&&r>y1-20&&r-y1<H*0.6) R[3]=r-10*zz; }
       const head=!note&&S.head&&y0<S.head+40; R[1]=head?go(y0,0,60,'d'):go(y0,note?14:36,note?30:0,'u'); if(R[3]===y1) R[3]=go(y1,0,note?40:36,'d');
       if(R[3]-R[1]>20){ img.dataset.r=R.join(','); img.parentNode.style.aspectRatio=(x1-x0)+'/'+(R[3]-R[1]); } else return [x0,y0,x1,y1]; }catch(e){ return [x0,y0,x1,y1]; }
     img.dataset.sn=1; return R; }

@@ -1,0 +1,53 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><title>matn builder</title></head><body><pre id="o" style="white-space:pre-wrap;font-size:11px;direction:ltr"></pre><div id="b"></div>
+<script src="cutter.js?v=58"></script>
+<script>
+// A test page, not part of the program: where each bayt of a poem stands in the scanned book that explains it.
+// ?m=tayyiba&id=item&stem=name&sub=folder&from=10&to=340[&all=1] : the printed line of every bayt, found by the page OCR's words and by
+// the shape of the line (two halves with a blank between them), in the order of the poem. &v=lines of a few leaves with what was seen on them
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), E=encodeURIComponent, log=x=>o.textContent+=x+'\n';
+const id=P.get('id'), st=P.get('stem'), sub=P.get('sub')||'', A=+P.get('from'), Z=+P.get('to'), Q=4;
+const nm=s=>Cutter.norm(s).replace(/ى/g,'ي').replace(/ /g,''), tri=s=>{ const t=new Set(); for(let i=0;i<s.length-2;i++) t.add(s.slice(i,i+3)); return t; };
+const url=l=>'https://archive.org/download/'+id+'/'+[...(sub?sub.split('/'):[]),st+'_jp2.zip',st+'_jp2',st+'_'+String(l).padStart(4,'0')+'.jp2'].map(E).join('/')+'&ext=jpg&reduce=2';
+const load=u=>new Promise((ok,no)=>{ const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>ok(i); i.onerror=()=>no(new Error('img')); i.src=u; });
+async function shape(l){ let im=null; for(let k=0;k<4&&!im;k++) try{ im=await load(url(l)+(k?'&t='+k:'')); }catch(e){ await new Promise(r=>setTimeout(r,1200*(k+1))); } if(!im) return null;
+  const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas'); c.width=w;c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0); const d=g.getImageData(0,0,w,h).data;
+  const m=new Uint8Array(w*h), X0=Math.round(w*.05), X1=Math.round(w*.95), row=new Int32Array(h); for(let y=6;y<h-6;y++) for(let x=X0;x<X1;x++){ const i=(y*w+x)*4; if(d[i]+d[i+1]+d[i+2]<400){ m[y*w+x]=1; row[y]++; } }
+  const B=[]; for(let y=0;y<h;y++) if(row[y]>1){ let z=y; while(z<h&&row[z]>1) z++; const q=B[B.length-1]; if(q&&y-q[1]<=1) q[1]=z; else B.push([y,z]); y=z; }
+  const L=[]; let rule=0; for(const [y,z] of B){ if(z-y<2) continue; const on=new Uint8Array(w); for(let a=y;a<z;a++) for(let x=X0;x<X1;x++) if(m[a*w+x]) on[x]=1; let x0=X0,x1=X1-1; while(x0<X1&&!on[x0]) x0++; while(x1>x0&&!on[x1]) x1--;
+    let ink=0; for(let x=x0;x<=x1;x++) ink+=on[x]; let g0=0,gx=0,run=0; for(let x=x0;x<=x1;x++){ if(on[x]){ if(run>g0&&x>w*.36&&x-run<w*.64){ g0=run; gx=x-run; } run=0; } else run++; }
+    if(z-y<=5&&x1-x0>w*.1&&ink>(x1-x0)*.93){ if(y>h*.35) rule=y; L.push({y:y*Q,z:z*Q,x0:x0*Q,x1:x1*Q,rule:1}); continue; }
+    let li=0,ri=0; for(let x=x0;x<gx;x++) li+=on[x]; for(let x=gx+g0;x<=x1;x++) ri+=on[x];
+    L.push({y:y*Q,z:z*Q,x0:x0*Q,x1:x1*Q,gap:g0/w,gx:gx/w,bt:g0>=w*.028&&g0<=w*.3&&li>w*.16&&ri>w*.16&&z-y<h*.045}); }
+  return {w:w*Q,h:h*Q,L,rule:rule*Q}; }
+const pool=async(n,F)=>{ const R=[]; let k=A; await Promise.all([...Array(n)].map(async()=>{ while(k<=Z){ const l=k++; R[l]=await F(l).catch(()=>null); document.title='leaf '+l; } })); return R; };
+(async()=>{ try{ const j=await fetch('data/mutun/'+P.get('m')+'.json?v=2').then(r=>r.json()), T=[], CH=[]; j.chapters.forEach((c,ci)=>c.b.forEach((b,i)=>{ T.push(tri(nm(b[0]+b[1]))); CH.push(i===0); }));
+  const meta=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()), S={item:id,stem:st,dir:meta.dir+(sub?'/'+sub:''),br:[...new Set([meta.d1,meta.d2,meta.server])].filter(Boolean).map(s=>s.split('.')[0])};
+  const [IM,OC]=await Promise.all([pool(8,shape),pool(10,l=>Cutter.raw(S,l))]);
+  // the printed lines in order, each with the OCR's words on it (the words of a paragraph shared by the widths of its lines, two words more on each side)
+  const LN=[]; let noi=0,noo=0;
+  for(let l=A;l<=Z;l++){ const I=IM[l], D=OC[l]; if(!I) noi++; if(!D) noo++; const K=[];
+    for(const p of D||[]){ const bx=p.slice(1).filter(b=>b[2]<1e9&&b[3]>=0); if(!bx.length) continue; const w=Cutter.norm(p[0]).split(' ').filter(Boolean), W=bx.reduce((s,b)=>s+b[2]-b[0],0)||1; let a=0,n=0; bx.forEach((b,k)=>{ a+=b[2]-b[0]; const up=k===bx.length-1?w.length:Math.round(w.length*a/W); K.push({y0:b[3],y1:b[1],w:w.slice(Math.max(0,n-2),up+2)}); n=up; }); }
+    const B=I?I.L.filter(x=>!x.rule):[]; const used=new Set();
+    for(const b of B){ const c=(b.y+b.z)/2; let t=''; K.forEach((k,i)=>{ const m=(k.y0+k.y1)/2; if(Math.abs(m-c)<(b.z-b.y)*.5+20||(m>b.y&&m<b.z)){ t+=k.w.join(''); used.add(i); } }); LN.push({l,y:b.y,z:b.z,x0:b.x0,x1:b.x1,bt:b.bt,t:nm(t)}); }
+    K.forEach((k,i)=>{ if(!used.has(i)) LN.push({l,y:k.y0,z:k.y1,x0:0,x1:0,bt:false,t:nm(k.w.join('')),o:1}); }); }
+  LN.sort((a,b)=>a.l-b.l||a.y-b.y); log('leaves without picture '+noi+', without OCR '+noo+', lines '+LN.length+', with the shape of a bayt '+LN.filter(x=>x.bt).length+', bayts '+T.length);
+  if(P.get('v')){ for(const l of P.get('v').split(',').map(Number)) for(const x of LN.filter(x=>x.l===l)) log([x.l,x.y,x.z,x.x0,x.x1,x.bt?'BAYT':'',x.o?'ocr':'',x.t.slice(0,60)].join(' ')); }
+  // scores, then the best way through the book in the poem's order
+  const inv=new Map(); T.forEach((t,i)=>{ for(const g of t){ let a=inv.get(g); if(!a) inv.set(g,a=[]); a.push(i); } });
+  const C=LN.map(x=>{ const c=new Map(); for(const g of tri(x.t)) for(const i of inv.get(g)||[]) c.set(i,(c.get(i)||0)+1); const r=[]; for(const [i,n] of c){ const s=n/T[i].size; if(s>=.3||(x.bt&&s>=.16)) r.push([i,s]); } return r; });
+  const N=T.length, best=new Float64Array(N+2), from=[]; // Fenwick-like: best[i] = best score of a way whose last bayt is i-1 (0 = none)
+  const last=Array(N+1).fill(null), sc=new Float64Array(N+1).fill(-1); sc[0]=0; const pre=new Float64Array(N+1), pi=new Int32Array(N+1);
+  for(let k=0;k<LN.length;k++){ if(!C[k].length) continue; let b=-1,bi=0; for(let i=0;i<=N;i++){ if(sc[i]>b){ b=sc[i]; bi=i; } pre[i]=b; pi[i]=bi; }
+    for(const [i,s] of C[k].sort((a,b)=>b[0]-a[0])){ const gain=(s-.2)+(LN[k].bt?.25:-.1); if(gain<=0) continue; const v=pre[i]+gain; if(v>sc[i+1]){ sc[i+1]=v; last[i+1]={k,s,p:last[pi[i]]&&pi[i]>0?last[pi[i]]:null,i}; } } }
+  let e=0; for(let i=0;i<=N;i++) if(sc[i]>sc[e]) e=i; const W=[]; for(let q=last[e];q;q=q.p) W.push(q); W.reverse(); const at=Array(N).fill(null); for(const q of W) at[q.i]={k:q.k,s:q.s};
+  // bayts between two found ones, when the lines shaped like bayts between them are as many
+  let fill=0; for(let i=0;i<N;i++) if(!at[i]){ let a=i-1; let b=i; while(b<N&&!at[b]) b++; const ka=a>=0?at[a].k:-1, kb=b<N?at[b].k:LN.length; const G=[]; for(let k=ka+1;k<kb;k++) if(LN[k].bt) G.push(k); if(G.length===b-i){ for(let q=i;q<b;q++){ at[q]={k:G[q-i],s:0}; fill++; } } else if(G.length&&b-i>0) { log('? bayts '+(i+1)+'-'+b+' have '+G.length+' lines: '+G.slice(0,12).map(k=>LN[k].l+':'+LN[k].y).join(' ')); } else log('? bayts '+(i+1)+'-'+b+' none between '+(ka>=0?LN[ka].l+':'+LN[ka].y:'-')+' and '+(kb<LN.length?LN[kb].l+':'+LN[kb].y:'-')); i=b-1; }
+  const f=at.filter(Boolean); log('found '+f.length+' of '+N+', by place only '+fill+', weak '+at.map((x,i)=>x&&x.s>0&&x.s<.35?(i+1)+'('+LN[x.k].l+':'+LN[x.k].y+' '+x.s.toFixed(2)+(LN[x.k].bt?'b':'')+')':'').filter(Boolean).join(' '));
+  log('not shaped: '+at.map((x,i)=>x&&!LN[x.k].bt?(i+1)+'('+LN[x.k].l+':'+LN[x.k].y+' '+x.s.toFixed(2)+')':'').filter(Boolean).join(' '));
+  // output: per leaf, the bayts' tops ("n@y" when the numbering jumps); where a chapter's heading stands above its first bayt; the rule over the notes; the text's edges
+  let out='', pl=0, pn=0; at.forEach((x,i)=>{ if(!x) return; const L=LN[x.k]; if(L.l!==pl){ out+=(pl?';':'')+L.l+':'; pl=L.l; } else out+=','; out+=(i!==pn?(i+1)+'@':'')+L.y; pn=i+1;
+    if(CH[i]||P.has('hd')){ let y=0; for(let k=x.k-1;k>=0&&LN[k].l===L.l&&k>=x.k-3;k--){ const q=LN[k], w=IM[L.l].w; if(q.bt||q.o) break; if(q.x0>w*.24&&q.x1<w*.76) y=q.y; else break; } if(y) out+='h'+y; } });
+  log('BAYTS '+out); let r='', lo=[]; for(let l=A;l<=Z;l++){ const I=IM[l]; if(!I) continue; if(I.rule) r+=(r?' ':'')+l+':'+I.rule; const B=I.L.filter(x=>!x.rule&&x.z-x.y>20); const long=B.filter(x=>x.x1-x.x0>I.w*.5); const md=(a)=>a.sort((p,q)=>p-q)[a.length>>1]||0; lo.push([l,md(long.map(x=>x.x0)),md(long.map(x=>x.x1)),B.length?B[0].y:0,B.length?B[B.length-1].y:0,B.length>1?B[B.length-2].z:0,I.w,I.h]); }
+  log('RULES '+r); if(P.has('ed')) log('EDGES '+lo.map(x=>x.join(',')).join(' ')); 
+  }catch(e){ log('ERR '+e.stack); } log('DONE'); })();
+</script></body></html>
