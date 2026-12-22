@@ -117,6 +117,14 @@ let suT=0; const sliderUp=()=>{ suT=0; const ps=$('pslide'), dk=document.querySe
 const suS=()=>{ if(!suT) suT=requestAnimationFrame(sliderUp); };
 new MutationObserver(suS).observe(B,{attributes:true,attributeFilter:['class']}); { const dk=document.querySelector('.dock'); if(dk) new MutationObserver(suS).observe(dk,{attributes:true,childList:true,subtree:true,attributeFilter:['class','hidden','style','aria-pressed']}); }
 addEventListener('resize',suS); setTimeout(suS,500); setTimeout(suS,2000);
+// the line is green from the start (the right) up to the round mark only, pale after it (his words Dec 22 «قبلها خط أخضر بس بعدها
+// مايبقاش خط اخضر»); a slider let go of keeps no focus, so nothing of it stays lit
+const pfOf=r=>{ const a=+r.min||0, b=+r.max||1, v=+r.value; r.style.setProperty('--pf',(b>a?Math.max(0,Math.min(100,(v-a)/(b-a)*100)):0).toFixed(2)+'%'); };
+const pfAll=()=>document.querySelectorAll('.pslide.pfix input[type=range]').forEach(pfOf);
+document.addEventListener('input',e=>{ if(e.target.matches&&e.target.matches('.pslide input[type=range]')) pfOf(e.target); },true);
+document.addEventListener('change',e=>{ if(e.target.matches&&e.target.matches('.pslide input[type=range]')){ pfOf(e.target); setTimeout(()=>{ try{ e.target.blur(); }catch(x){} },0); } },true);
+document.addEventListener('pointerup',e=>{ if(e.target.matches&&e.target.matches('.pslide input[type=range]')) setTimeout(()=>{ try{ e.target.blur(); }catch(x){} },50); },true);
+setInterval(pfAll,400); pfAll();
 // the room the slider takes at the bottom of the screen at rest (the page is drawn above it): fitPage and fill.js read it; the
 // same whether the bars show or not, so the page never moves when they do
 const SAFEB=(()=>{ const d=document.createElement('div'); d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-bottom,0px)'; B.append(d); const h=d.offsetHeight; d.remove(); return h; })();
