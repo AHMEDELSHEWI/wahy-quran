@@ -39,12 +39,24 @@ async function heads(L,V,X){ const d=await fetch('data/hafs.json?v=2').then(r=>r
   for(let i=0;i<L.length;i++){ const l=L[i], w=l.w; if(!w.length||!/^و?قول/.test(w[0])&&!/^و?قوله$/.test(w[1]||'')) continue; const p=L[i-1], top=!p||p.leaf!==l.leaf||p.v!==l.v, gap=top?0:(l.y-p.y)/md, sm=p&&!top&&p.w.join('').length<4; if(!top&&gap<1.3&&!sm) continue; seen++;
     const R=[]; for(let j=i;j<Math.min(L.length,i+4);j++) R.push((L[j].r||L[j].w).join(' ')); let tx=R.join(' '), cut=tx.search(/[\[\]]/); if(cut<12||cut>260) cut=130; if(seen%12===1) show.push((top?'t':'')+gap.toFixed(1)+' '+tx.slice(0,90));
     const q=N(tx.slice(0,cut)).split(' ').filter(x=>x&&!/^(و?قوله?|تعالي|عز|وجل|سبحانه|الله تعالي)$/.test(x)).slice(0,14); if(!q.length) continue; const Q=X.tri(q), r=who(Q,0,6235); C.push({i,Q,n:r[0],bs:r[1],m:r[1]-r[2],top,sure:r[1]>=0.7&&Q.size>=8&&r[1]-r[2]>=0.12}); }
-  const lis=C=>{ const T=[], pv=[]; C.forEach((c,n)=>{ let lo=0, hi=T.length; while(lo<hi){ const m=(lo+hi)>>1; if(C[T[m]].n<=c.n) lo=m+1; else hi=m; } pv[n]=lo>0?T[lo-1]:-1; T[lo]=n; }); const K=[]; for(let n=T.length?T[T.length-1]:-1;n>=0;n=pv[n]) K.push(C[n]); return K.reverse(); };
-  let K=lis(C.filter(c=>c.sure&&!c.top)); const n1=K.length;
-  // the others: only among the ayat between the sure headings around them (a line at the top of a page must be surer still)
-  { const B=[]; let kk=0; for(const c of C){ while(kk<K.length&&K[kk].i<=c.i){ B.push(K[kk]); kk++; } if(B[B.length-1]===c||K.includes(c)) continue; const lo=B.length?B[B.length-1].n:0, hi=K[kk]?K[kk].n:6235; const r=who(c.Q,lo,hi); if(r[1]>=(c.top?0.8:0.55)&&c.Q.size>=5&&hi-lo<400){ c.n=r[0]; c.bs=r[1]; B.push(c); } } K=lis(B); }
+  // (the quoted ayah is printed in the mushaf's script and read badly, so no heading is sure by itself: all of them together are laid along the
+  // mushaf's order, each one earning by the letters it shares with an ayah, by the surah's name and by the ayah's number in its brackets)
+  const nmT=NM.map(x=>X.tri([x])), AD='٠١٢٣٤٥٦٧٨٩', num=s=>(s.replace(/[٠-٩]/g,d=>AD.indexOf(d)).match(/\d+/g)||[]).map(Number); const off=[]; { let n=0; for(let s=1;s<=114;s++){ off[s]=n; n+=A[s].length-1; } }
+  const ED=(a,b)=>{ const m=[...Array(b.length+1).keys()]; for(let i=1;i<=a.length;i++){ let q=m[0]; m[0]=i; for(let j=1;j<=b.length;j++){ const u=m[j]; m[j]=Math.min(m[j]+1,m[j-1]+1,q+(a[i-1]===b[j-1]?0:1)); q=u; } } return m[b.length]; };
+  for(const c of C){ const R=[]; for(let j=c.i;j<Math.min(L.length,c.i+5);j++) R.push((L[j].r||L[j].w).join(' ')); const tx=R.join(' ').slice(0,420); c.tx=tx; c.su=0; c.nu=[]; const WS=N(tx.replace(/[\[\]:\d٠-٩]/g,' ')).split(' ').filter(Boolean);
+    // the first word (or two) that names a surah beside a bracket or a colon and a number
+    const re=/([\u0621-\u064Aـ\u064B-\u0652]{1,12}(?:\s+[\u0621-\u064A]{2,9})?)\s*[:：]\s*[\]\[.\s\u200f\u200e]*([0-9٠-٩]{1,3}(?:\s*[-ـ–]\s*[0-9٠-٩]{1,3})?)/g; let m; while((m=re.exec(tx))&&!c.su){ const w=N(m[1]).split(' ').filter(Boolean); for(const q of [w.join(' '),w[w.length-1]]){ if(!q) continue; let b=9, bs=0; NM.forEach((x,k)=>{ const d=ED(q,x); if(d<b){ b=d; bs=k+1; } }); if(b<=(q.length>5?2:q.length>3?1:0)){ c.su=bs; c.nu=num(tx.slice(m.index,m.index+m[0].length+14)); break; } } } if(!c.nu.length) c.nu=num(tx.slice(0,300)); }
+  const NN=ALL.length; let best=new Float32Array(NN), from=new Array(C.length), bi=new Int32Array(NN).fill(-1);
+  C.forEach((c,k)=>{ const sc=new Map(); let all=0; for(const t of c.Q){ const w=wt(t); all+=w; for(const n of INV.get(t)||[]) sc.set(n,(sc.get(n)||0)+w); }
+    if(c.su) for(const a of c.nu){ const n=off[c.su]+a-1; if(a>0&&a<A[c.su].length&&!sc.has(n)) sc.set(n,0); }
+    // the best chain that ends at an ayah not after n
+    const pm=new Float32Array(NN), pi=new Int32Array(NN); let b=0, x=-1; for(let n=0;n<NN;n++){ if(best[n]>b){ b=best[n]; x=n; } pm[n]=b; pi[n]=x; } const up=[]; c.f=new Map();
+    for(const [n,v] of sc){ let q=v/(all||1); const [s,a]=ALL[n]; if(c.su) q+=c.su===s?0.35:-0.25; if(c.nu.includes(a)) q+=c.su===s?0.4:0.12; q-=c.top?0.5:0.38; if(q<=0) continue; up.push([n,pm[n]+q,pi[n]>=0?[pi[n],bi[pi[n]]]:null,q]); }
+    for(const [n,v,f,q] of up) if(v>best[n]){ c.f.set(n,[f,q]); best[n]=v; bi[n]=k; } });
+  let K=[], e=-1, bv=0; for(let n=0;n<NN;n++) if(best[n]>bv){ bv=best[n]; e=n; } for(let p=e>=0?[e,bi[e]]:null;p;){ const c=C[p[1]], g=c.f.get(p[0]); K.push(c); c.n=p[0]; c.bs=g[1]; p=g[0]; } K.reverse(); const n1=K.filter(c=>c.bs>0.5).length;
   K.forEach(c=>{ const x=ALL[c.n]; c.s=x[0]; c.a=x[1]; c.k=c.s*1000+c.a; let t=c.a; while(A[c.s][t+1]){ let n=0; for(const x of A[c.s][t+1]) if(c.Q.has(x)) n++; if(n/(A[c.s][t+1].size||1)<0.6) break; t++; } c.t=t; });
-  log('sure '+n1); log(show.slice(0,40).join('\n'));
+  log('sure '+n1+' weak '+K.filter(c=>c.bs<0.15).length+' named '+C.filter(c=>c.su).length+' named and left '+C.filter(c=>c.su&&!K.includes(c)).length);
+  log('LEFT '+C.filter(c=>c.su&&!K.includes(c)).slice(0,30).map(c=>V[L[c.i].v].vol+'.'+L[c.i].leaf+' '+NM[c.su-1]+':'+c.nu.join('/')).join(' | ')); log(K.map(c=>c.s+':'+c.a+' '+V[L[c.i].v].vol+'.'+L[c.i].leaf+' '+c.bs.toFixed(2)+(c.su?' '+NM[c.su-1]+c.nu.join('/'):'')).join(' | '));
   const rows={}; let last=0; for(const c of K){ if(c.k===last) continue; last=c.k; const l=L[c.i]; (rows[c.s]=rows[c.s]||[]).push(c.a+'.'+V[l.v].vol+'.'+l.leaf+'.'+l.y+(c.t>c.a?'.'+c.t:'')); }
   const out=[]; for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(',')); log('lines like a heading '+seen+' read '+C.length+' in order '+K.length+' ayat '+out.join(',').split(',').filter(Boolean).length+' surahs '+Object.keys(rows).length);
   log('none: '+out.map((x,i)=>x?0:i+1).filter(Boolean).join(' ')); const txt='IDX '+out.join(';'); document.getElementById('j').textContent=txt; log('DONE'); PX(txt); }
