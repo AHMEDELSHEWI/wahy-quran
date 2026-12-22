@@ -548,7 +548,7 @@
   // alignment of a reference prefix to what was heard. Scores: match +1, mismatch -1, gap -1.
   // freePred: leading heard symbols may be skipped (left-over sound before the window's first word).
   // freeRef: the reference may start anywhere within its first freeRef symbols (used by the locator).
-  function alignPrefix(ref, pred, freePred, freeRef, freeTail) {
+  function alignPrefix(ref, pred, freePred, freeRef, freeTail, anyEnd) {
     const n = ref.length, m = pred.length, W = m + 1, S = new Float32Array((n + 1) * W), B = new Uint8Array((n + 1) * W);
     for (let j = 0; j <= m; j++) { S[j] = freePred ? 0 : -j; B[j] = 2; }
     for (let i = 1; i <= n; i++) { S[i * W] = (freeRef && i <= freeRef) ? 0 : -i; B[i * W] = (freeRef && i <= freeRef) ? 3 : 1; }
@@ -559,6 +559,7 @@
       S[o] = v; B[o] = b;
     }
     let bi = 0, bj = m, bv = -Infinity; for (let i = 0; i <= n; i++) { const v = S[i * W + m]; if (v > bv) { bv = v; bi = i; } }
+    if (anyEnd) for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) { const v = S[i * W + j]; if (v > bv || (v === bv && i > bi)) { bv = v; bi = i; bj = j; } }   // what was heard after the best match is left over
     if (freeTail) for (let j = 0; j < m; j++) { const v = S[n * W + j]; if (v > bv) { bv = v; bi = n; bj = j; } }  // reference ended: later sounds belong to what follows
     const pairs = new Int32Array(Math.max(1, bi)).fill(-1); let i = bi, j = bj, matches = 0, refStart = 0;
     while (i > 0 || j > 0) {
@@ -656,8 +657,20 @@
       if (o.start != null) this.trackFrom(o.start, 0, 0);
     }
     push(x) { this.stream.push(x); }
-    lost() { const S = this.stream; this.mode = 'search'; this.gone = { ai: this.ai, ayS: this.ayS, ayG0: this.ayG0 || 0 }; this.f0 = Math.max(S.base, S.end - 6 * SR); }
+    lost() { const S = this.stream; this.mode = 'search'; this.gone = { ai: this.ai, ayS: this.ayS, ayG0: this.ayG0 || 0, c: this.c }; this.f0 = Math.max(S.base, S.end - 6 * SR); }
     trackFrom(ai, g, from) { this.mode = "track"; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.ayS = from; this.ayG0 = g; this.bad = 0; if (ai !== this.isti && ai !== this.basm) this.prior = ai; }
+    // the reader went back a few words (or to the end of the ayah before) and reads them again: where did he start again?
+    back(al, pred, I) {
+      const cand = [], lim = Math.min(I.G.length, this.c + pred.length + 60);
+      const add = (ai, J, lo, hi) => { for (let g = lo; g < hi; g++) if (g === 0 || J.word[g] !== J.word[g - 1]) cand.push([ai, g]); };
+      const P = this.c < 25 && this.ai > 0 && this.ai !== this.isti && this.ai !== this.basm && this.ayat[this.ai - 1].s === this.ayat[this.ai].s ? this.info(this.ai - 1) : null;
+      if (P) add(this.ai - 1, P, Math.max(0, P.G.length - 50), P.G.length); add(this.ai, I, Math.max(0, this.c - 70), lim);   // further on is tried too: words left out are not words read again
+      const cur = I.G.slice(0, lim).map(g => g[0]), prev = P ? P.G.map(g => g[0]) : null; let best = null;
+      for (const [ai, g] of cand) { const ref = ai === this.ai ? cur.slice(g) : prev.slice(g).concat(cur), a = alignPrefix(ref, pred, true), used = pred.length - a.predStart;
+        if (a.k < 5 || used < 7 || a.matches < 0.7 * Math.max(used, a.k) || a.pairs[0] < 0 || pred[a.pairs[0]] !== ref[0]) continue;
+        if (!best || a.score >= best.score) best = { ai, g, score: a.score, p0: a.pairs[0] }; }
+      return best && best.score >= al.score + 4 && (best.ai !== this.ai || best.g < this.c - 1) ? best : null;
+    }
     info(ai) {
       let v = this.cache.get(ai); if (v) return v;
       const ay = this.ayat[ai], G = chunk(ay.p), st = [0]; G.forEach(g => st.push(st[st.length - 1] + g.length));
@@ -693,7 +706,7 @@
         this.basmFor = null; this.expectStart = false;
         this.trackFrom(f.ai, f.g, Math.max(this.stream.base, absOf(gT0(f.predStart)) - 0.15 * SR));
         // the same ayah, further on: its sound is still kept from its beginning, so the second judgement covers all of it
-        const w = this.gone; this.gone = null; if (w && w.ai === f.ai && f.g > w.ayG0 + 3 && w.ayS >= S.base) { this.ayS = w.ayS; this.ayG0 = w.ayG0; }
+        const w = this.gone; this.gone = null; if (w && w.ai === f.ai && f.g > w.ayG0 + 3 && f.g <= w.c + 20 && w.ayS >= S.base) { this.ayS = w.ayS; this.ayG0 = w.ayG0; }
         out.events.push({ t: 'located', ai: f.ai, g: f.g, ambiguous: f.ambiguous }); out.mode = 'track';
         return out;
       }
@@ -705,9 +718,15 @@
         skipB = this.ai === this.basm && this.basmFor != null && this.c === 0 && PG.length >= 8 && al.k <= 2, used = PG.length - al.predStart - (al.tail || 0);
       const quality = used ? al.matches / Math.max(used, al.k - (this.c - this.cc)) : 1;
       if (skipB) { out.events.push({ t: 'nobasmala' }); if (this.basmFor >= 0) { this.ai = this.basmFor; this.c = this.cc = 0; } else { this.mode = 'search'; this.expectStart = false; this.cand = null; this.f0 += 0.4 * SR; out.mode = 'search'; } this.basmFor = null; return out; }
+      const fit = al.matches / Math.max(1, used, al.k), again = !final && al.k > 3 && k <= this.c && fit >= 0.6;   // again: still reading words that were judged before
+      if (!final && !again && PG.length >= 7 && (k <= this.c + 1 || (used >= 8 && fit < 0.6))) { const bk = this.back(al, pred, I);
+        if (bk) { const f = Math.max(S.base, absOf(gT0(bk.p0)) - 0.12 * SR); this.bad = this.stall = 0; if (bk.ai === this.ai) { this.cc = bk.g; this.f0 = f; } else { this.trackFrom(bk.ai, bk.g, f); out.events.push({ t: 'located', ai: bk.ai, g: bk.g, again: 1 }); } out.again = 1; return out; } }
+      if (again) { this.bad = this.stall = 0; let w = -1; for (let i = al.k - 1; i > 0; i--) { const pi = al.pairs[i]; if (pi >= 0 && gT1(pi) <= endOut - this.margin && pred[pi] === ref[i] && I.word[this.cc + i] !== I.word[this.cc + i - 1]) { w = i; break; } }
+        if (w > 0) { this.f0 = Math.max(S.base, absOf(gT0(al.pairs[w])) - 0.12 * SR); this.cc += w; } else if (inp.end - this.f0 > 5 * SR && inp.end < S.end - HOP) { this.f0 = inp.end - 1.5 * SR; this.cc = this.c; }   // a long rest: wait for the next word, not for the old one
+        return out; }
       if (used >= 8 && quality < 0.35) { if (++this.bad >= 3) { this.lost(); out.events.push({ t: 'lost' }); out.mode = 'search'; } return out; }
       this.bad = 0;
-      if (PG.length >= 10 && k <= this.c + 1 && k < total && !final) { if (++this.stall >= 3) { this.stall = 0; this.lost(); out.events.push({ t: 'lost' }); out.mode = 'search'; return out; } }
+      if (PG.length >= 10 && k <= this.c + 1 && k < total && !final) { if (++this.stall >= (lim === total && total - this.c <= 14 ? 6 : 3)) { this.stall = 0; this.lost(); out.events.push({ t: 'lost' }); out.mode = 'search'; return out; } }
       else this.stall = 0;
       // end frame of each matched reference group (deleted groups inherit the previous one)
       const endF = []; let last = -1;
@@ -718,10 +737,18 @@
       const settled = lastPred >= 0 && gT1(lastPred) <= endOut - this.margin;
       const hush = lastPred >= 0 && trailing === 0 && endOut - gT1(lastPred) >= 40;   // a fan or a street hides the silence: 0.8 s with no letter heard is a stop too
       let ayahDone = k >= total && (final || ((silent || hush) && settled) || (trailing >= 3 && settled));
-      if (k < total && k > this.c && lastPred >= 0 && lim === total) {   // a slip in the last word must not keep the ayah open: the reader stopped, or went on to the next ayah
-        const lw = I.word[total - 1], rem = total - k, some = I.word[k - 1] === lw, missed = !some && I.word[k - 1] === lw - 1 && I.word[k] === lw && trailing >= Math.max(2, rem / 2);
-        const still = (silent && settled) || endOut - gT1(PG.length - 1) >= 70;
-        if ((some || missed) && (((still || final) && trailing <= rem + 2) || (some && trailing >= rem + 6 && settled))) { ayahDone = true; k = total; lastPred = Math.min(PG.length - 1, lastPred + rem); trailing = PG.length - 1 - lastPred; }
+      const al2 = k < total && lim === total && total - k <= 14 ? alignPrefix(ref, pred, true, 0, false, true) : null;
+      if (al2 && al2.k > 0) {   // a slip in the last word must not keep the ayah open: the reader stopped, or went on to the next ayah
+        const lw = I.word[total - 1], k2 = this.cc + al2.k, rem = total - k2, got = w => { let n = 0, h = 0; for (let i = 0; i < total - this.cc && this.cc + i < total; i++) if (I.word[this.cc + i] === w) { n++; if (i < al2.k && al2.pairs[i] >= 0 && ref[i] === pred[al2.pairs[i]]) h++; } return n ? h / n : 0; };
+        let e2 = -1; for (let i = al2.k - 1; i >= 0; i--) if (al2.pairs[i] >= 0) { e2 = al2.pairs[i]; break; }
+        const over = PG.length - 1 - e2;
+        const inLast = I.word[k2 - 1] === lw, before = I.word[this.cc] === lw || got(lw - 1) >= 0.7, some = inLast && got(lw) >= 0.5 && before, missed = !inLast && I.word[k2 - 1] === lw - 1 && I.word[k2] === lw && before && over >= Math.max(2, rem / 2);
+        const still = (silent && gT1(PG.length - 1) <= endOut - this.margin) || endOut - gT1(PG.length - 1) >= 70; let to = -1;
+        if (((inLast && before) || missed) && (still || final) && over <= rem + 2) to = Math.min(PG.length - 1, e2 + rem);
+        else if (((inLast && before) || missed) && over >= 5 && this.ayat[this.ai + 1] && this.ayat[this.ai + 1].s === I.ay.s) {   // the next ayah has begun
+          const a = alignPrefix(this.info(this.ai + 1).G.slice(0, over + 4).map(g => g[0]), pred.slice(e2 + 1), true); if (a.matches >= 5 && a.matches >= 0.7 * Math.max(a.k, over - a.predStart)) to = e2 + a.predStart; }
+        else if (some && over >= rem + 6) to = Math.min(PG.length - 1, e2 + rem);
+        if (to >= al2.predStart && k2 >= this.c) { ayahDone = true; al.predStart = al2.predStart; k = total; lastPred = to; trailing = PG.length - 1 - lastPred; }
       }
       let ge = this.c;
       if (final || ayahDone) ge = k;
