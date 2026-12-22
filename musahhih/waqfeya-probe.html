@@ -18,5 +18,8 @@ async function one(id){ if(R[id]&&!P.get('redo')&&(!P.get('w')||R[id].w||R[id].x
 (async()=>{ const L=P.get('ids')?P.get('ids').split(','):(await (await fetch('data/waqf-ids.json')).json()).slice(+(P.get('from')||0),+(P.get('to')||1e9)); let k=0, d=0;
   const work=async()=>{ while(k<L.length){ const id=L[k++]; try{ await one(id); }catch(e){ log('ERR '+id+' '+e); } d++; if(d%10===0){ s.textContent=d+'/'+L.length; localStorage.setItem('wqp',JSON.stringify(R)); } } };
   if(!P.get('show')) await Promise.all(Array.from({length:+(P.get('par')||6)},work)); localStorage.setItem('wqp',JSON.stringify(R));
-  log(L.map(id=>{ const q=R[id]; return id+(q?(q.x?':'+q.x:':'+q.n+','+Math.round(q.z/1e6)+','+q.c+','+(q.w||'')+(q.r?',R':'')+(q.j<q.n?',j'+q.j:'')):':?'); }).join(' ')); s.textContent='DONE '+d; })();
+  const row=id=>{ const q=R[id]; return id+(q?(q.x?':'+q.x:':'+q.n+','+Math.round(q.z/1e6)+'MB,'+q.c+'p,'+(q.w||'')+(q.r?',R':'')+(q.j<q.n?',j'+q.j:'')):':?'); };
+  if(P.get('low')){ const lim=+P.get('low'), ok=L.filter(i=>R[i]&&!R[i].x&&R[i].n), H={}; ok.forEach(i=>{ const k=R[i].w?Math.floor(R[i].w/250)*250:'none'; H[k]=(H[k]||0)+1; }); log('ok '+ok.length+' total '+Math.round(ok.reduce((a,i)=>a+R[i].z,0)/1e9)+' GB pdfs '+ok.reduce((a,i)=>a+R[i].n,0)+' widths '+JSON.stringify(H));
+    log(L.filter(i=>!R[i]||R[i].x||!R[i].n||!R[i].w||R[i].w<lim||R[i].r).map(row).join(' ')); }
+  else log(L.map(row).join(' ')); s.textContent='DONE '+d; })();
 </script>
