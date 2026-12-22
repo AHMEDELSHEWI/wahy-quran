@@ -100,7 +100,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     // a book printed in one column whose OCR splits the lines in pieces with right edges apart: one column, the whole width
     if(S.onecol&&cols.length){ let a=Math.min(...cols.map(c=>c[0])), b=Math.max(...cols.map(c=>c[1]));
       // (al-Tabari's OCR boxes are often only part of a line: the column's left edge is where the long lines start, not their middle)
-      if(S.hq){ const x0s=L.filter(l=>l.x1-l.x0>200).map(l=>l.x0).sort((p,q)=>p-q); if(x0s.length) a=Math.min(a,x0s[Math.floor(x0s.length*0.1)]); }
+      if(S.hq||S.qup){ const x0s=L.filter(l=>l.x1-l.x0>200).map(l=>l.x0).sort((p,q)=>p-q); if(x0s.length) a=Math.min(a,x0s[Math.floor(x0s.length*0.1)]); }
       cols.length=0; cols.push([a,b]); }
     const colOf=l=>{ let bi=-1, bo=0; for(let i=0;i<cols.length;i++){ const [a,b]=cols[i]; if(l.x0>=a-40&&l.x1<=b+40) return i;
         const ov=Math.min(b,l.x1)-Math.max(a,l.x0); if(ov>bo){ bo=ov; bi=i; } }
