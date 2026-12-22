@@ -242,5 +242,5 @@ async function archiveUrls(item,leaf,doc){ const out=[]; if(!doc&&item==='114543
   const b=await jp2(item,doc); if(!b) return out.concat([weserv(item,leaf,doc)]); const n=String(leaf).padStart(4,'0'), E=encodeURIComponent;
   return out.concat(['https://archive.org/download/'+E(item)+'/'+E(b+'_jp2.zip')+'/'+E(b+'_jp2')+'/'+E(b+'_'+n+'.jp2')+'&ext=jpg&reduce=1#k=j',
     'https://iiif.archive.org/image/iiif/2/'+E(item+'/'+b+'_jp2.zip/'+b+'_jp2/'+b+'_'+n+'.jp2')+'/full/1000,/0/default.jpg#k=i',weserv(item,leaf,doc)]); }
-window.WordMap={VER,archiveUrls,page,spec,toPx,notesPx,hit,analyze,run};
+window.WordMap={VER,archiveUrls,weserv,page,spec,toPx,notesPx,hit,analyze,run};
 })();
