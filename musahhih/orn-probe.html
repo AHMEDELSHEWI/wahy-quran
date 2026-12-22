@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>orn</title><style>body{margin:4px;font:12px monospace;white-space:pre-wrap}</style><body><div id="o"></div><script src="px.js?v=1"></script><script>
+// A test tool, not part of the program: finds, on each page that holds a passage of an index, the lines that follow the ornament between two passages (three small stars in the
+// middle of the page), by the page's own picture. ?id=item&s=stem with # for the volume&i=index.json&v=1&n=10 (workers)&k=0/2 (part 0 of 2). Heights are the full scan's.
+const P=new URLSearchParams(location.search), E=s=>encodeURIComponent(s).replace(/'/g,'%27'), id=P.get('id'), RED=2, log=t=>{ document.getElementById('o').textContent+=t+'\n'; };
+function rows(im){ const W=im.naturalWidth, H=im.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0); const d=g.getImageData(0,0,W,H).data, X0=Math.round(W*.05), X1=Math.round(W*.95), R=[]; let r=null;
+  for(let y=0;y<H;y++){ let n=0,a=W,b=0; for(let x=X0;x<X1;x++) if(d[(y*W+x)*4]<130){ n++; if(x<a) a=x; if(x>b) b=x; } if(n>1){ if(!r) R.push(r={y,e:y,a,b,n:0}); r.e=y; r.n+=n; if(a<r.a) r.a=a; if(b>r.b) r.b=b; } else r=null; }
+  return {W,H,R:R.filter(r=>r.n>5)}; }
+function find(im){ const {W,H,R}=rows(im), k=1<<RED; let i=R.findIndex(r=>r.y<H*.16&&(r.b-r.a)>W*.6&&r.e-r.y<H*.03&&r.n>(r.b-r.a)*.8); i=i<0?R.findIndex(r=>r.y>H*.1):i+1; const out=[]; let first=1;
+  for(;i<R.length;i++){ const r=R[i], w=(r.b-r.a)/W, m=(r.a+r.b)/2/W, h=(r.e-r.y)/H; if(r.y>H*.95) break;
+    if(first){ out.push('f'+r.y*k); first=0; }
+    const mid=Math.abs(m-.5)<.07; if(mid&&w>.05&&w<.2&&h<.02&&h>.002){ const q=R.slice(i+1).find(z=>z.b-z.a>W*.2||z.b>W*.75); if(q) out.push('o'+q.y*k); else out.push('e'); }
+    else if(mid&&w>.12&&w<.36&&h>.025&&h<.09){ const q=R.slice(i+1).find(z=>z.b-z.a>W*.2||z.b>W*.75); if(q) out.push('b'+q.y*k); } }
+  return out.join(''); }
+(async()=>{ const I=await fetch(P.get('i')).then(r=>r.json()), v=+P.get('v'), [kk,kn]=(P.get('k')||'0/1').split('/').map(Number), st=P.get('s').replace('#',v); let L=[...new Set(I.flat().filter(e=>e[1]===v).map(e=>e[2]))].sort((a,b)=>a-b).filter((l,i,A)=>i>=A.length*kk/kn&&i<A.length*(kk+1)/kn); const out={}, bad=[]; let j=0, t0=Date.now(); log('pages '+L.length);
+  const one=l=>new Promise((ok,no)=>{ const im=new Image(); im.crossOrigin='anonymous'; const t=setTimeout(()=>no(1),25000); im.onload=()=>{ clearTimeout(t); ok(im); }; im.onerror=()=>{ clearTimeout(t); no(1); }; im.src='https://archive.org/download/'+id+'/'+[st+'_jp2.zip',st+'_jp2',st+'_'+String(l).padStart(4,'0')+'.jp2'].map(E).join('/')+'&ext=jpg&reduce='+RED; });
+  const work=async()=>{ while(j<L.length){ const l=L[j++]; for(let t=0;t<3&&!out[l];t++) try{ out[l]=find(await one(l))||'-'; }catch(e){} if(!out[l]) bad.push(l); if(j%40===0) log(j+' '+Math.round((Date.now()-t0)/1000)+'s'); } };
+  await Promise.all(Array.from({length:+(P.get('n')||8)},work)); log('bad '+bad.join(' ')); PX('ORN '+v+' '+L.map(l=>l+':'+(out[l]||'x')).join(' ')); log('DONE '+Math.round((Date.now()-t0)/1000)); })();
+</script>
