@@ -19,14 +19,31 @@ const BK={ik:{item:'tkather13_202512',sub:'تفسير ابن كثير - ط أو�
   zm:{item:'Zad-Almaseer-Qatar2021',sub:'',taf:'tafsir-ibn-al-jawzi',nv:15,files:/^زاد المسير في علم التفسير (\d+)\.pdf$/},
   ad:{item:'adwaa_bayan',sub:'',taf:'adwa-al-bayan',smax:58,nv:7,files:/^adwaa_(\d+)\.pdf$/},
   ws:{item:'01-34867',sub:'',taf:'ar-tafsir-al-wasit',nv:15,files:/^(\d+)_348\d\d\.pdf$/},
+  // Ibn Uthaymin: one item of the archive for each surah printed (?book=ut)
+  ut:{items:[...Array(73)].map((x,i)=>{ const n=i+1; return String(n).padStart(2,'0')+'.0_20210520'+(n<=5?'_20210520_1050':n<=15?'_20210520_1051':n<=25?'_20210520_1052':n<=30?'_20210520_1053':n<=32?'_20210520':''); }),sub:'',taf:'tafsir-ibn-uthaymeen',nv:73},
   iq:{item:'BEDIUETTEFSR02IbnQajjimElDewzijje',sub:'',taf:'tafsir-ibn-al-qayyim',nv:3,files:/(\d+)[^\d]*\.pdf$/}}[new URLSearchParams(location.search).get('book')||'ik'];
 const ITEM=BK.item, SUB=BK.sub, TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/'+BK.taf+'/';
 // the OCR of one page, without keeping it (Cutter.raw keeps every page, too much for a big book)
 async function ocr(S,leaf){ const N=S.br.length; for(let t=0;t<N+1;t++){ const b=S.br[(leaf+t)%N]; try{ const r=await fetch('https://'+b+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='
     +encodeURIComponent2(S.dir+'/'+S.stem+'_djvu.xml').replace(/%2F/g,'/')+'&page='+leaf); if(!r.ok) continue; const t=await r.text();
     return JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); }catch(e){} } throw new Error('ocr '+leaf); }
+// a book whose every volume is an item of its own: read, then laid along the open text
+async function many(){ const X=Cutter._, V=[], CS=await caches.open('ikb-lines-v3'), info=[]; let next=0;
+  for(const q of await CS.keys()) if(!q.url.startsWith('https://ikb.local/'+BK.taf+'/')) await CS.delete(q);
+  await Promise.all([...Array(4)].map(async()=>{ while(next<BK.items.length){ const vi=next++, id=BK.items[vi]; try{
+      const m=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()), f=(m.files||[]).find(f=>/\.pdf$/.test(f.name)&&!/_text\.pdf$/.test(f.name)); if(!f){ log('no pdf '+id); continue; }
+      const stem=f.name.replace(/\.pdf$/,''), ALL=[...new Set([m.server,...(m.workable_servers||[])].filter(Boolean).map(x=>x.split('.')[0]))], S={item:id,br:ALL,dir:m.dir,stem}; let n=0, off=0;
+      for(const h of ALL) try{ const pn=await fetch('https://'+h+'.us.archive.org'+m.dir+'/'+encodeURIComponent2(stem)+'_page_numbers.json').then(r=>r.json()), P=pn.pages||[], c={}; n=P.length; for(const x of P){ const pg=parseInt(x.pageNumber,10); if(pg>0){ const d=x.leafNum-pg; c[d]=(c[d]||0)+1; } } off=Object.keys(c).length?+Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]:0; break; }catch(e){}
+      if(!n){ log('no pages '+id); continue; } V.push({S,n,off,vol:vi+1,key:vi}); info.push([vi+1,id,ALL.join('+'),m.dir,stem,n,off]); }catch(e){ log(id+' '+e); } } }));
+  V.sort((a,b)=>a.key-b.key); info.sort((a,b)=>a[0]-b[0]); log('vols '+V.map(x=>x.vol+':'+x.n+'/'+x.off).join(' ')); document.getElementById('j').textContent=JSON.stringify(info);
+  const PL={}, q=[]; let done=0; for(let vi=0;vi<V.length;vi++){ const hit=await CS.match('https://ikb.local/'+BK.taf+'/'+V[vi].vol); if(hit){ const a=await hit.json(); for(const k in a) PL[vi+':'+k]=a[k].map(l=>({w:l.w,leaf:l.leaf,y:l.y,v:vi})); continue; } for(let lf=1;lf<V[vi].n;lf++) q.push([vi,lf]); }
+  const left={}; for(const [vi] of q) left[vi]=(left[vi]||0)+1; log('to read '+q.length);
+  await Promise.all([...Array(24)].map(async()=>{ while(q.length){ const [vi,lf]=q.shift(); try{ const d=await ocr(V[vi].S,lf); PL[vi+':'+lf]=X.lines({...V[vi].S,tall:1,onecol:1},d,lf,null).map(l=>({w:l.w,leaf:l.leaf,y:l.y0,v:vi})); }catch(e){} if(!--left[vi]){ const o={}; for(let l=1;l<V[vi].n;l++) if(PL[vi+':'+l]) o[l]=PL[vi+':'+l]; try{ await CS.put('https://ikb.local/'+BK.taf+'/'+V[vi].vol,new Response(JSON.stringify(o))); }catch(e){} } if(++done%500===0) log('pages '+done); } }));
+  const L=[]; V.forEach((x,vi)=>{ for(let lf=1;lf<x.n;lf++){ const a=PL[vi+':'+lf]; if(a) for(const l of a) L.push(l); } }); log('lines '+L.length);
+  const GS=[]; await Promise.all([...Array(114)].map(async(x,i)=>{ let j=[]; try{ j=await fetch(TAF+(i+1)+'.json').then(r=>r.json()); }catch(e){ log('taf '+(i+1)+' '+e); } let prev=null; for(const y of j){ if(!y.text||y.text===prev) continue; prev=y.text; GS.push({s:i+1,f:y.ayah,t:y.text}); } })); GS.sort((a,b)=>a.s-b.s||a.f-b.f);
+  log('surahs in the text '+[...new Set(GS.map(g=>g.s))].join(' ')); align(L,GS,V,X,'INFO '+JSON.stringify(info)+'\n'); }
 // the words of the two texts are matched by groups of three that occur once in each, then by two and by one between the places found
-function align(L,GS,V,X){
+function align(L,GS,V,X,pre){
   const ID=new Map(), T=[], O=[], OL=[]; const wd=t=>Cutter.norm(t.replace(/\[\[[\s\S]*?\]\]/g,' ').replace(/<[^>]*>/g,' ')).split(' ').filter(w=>w.length>1&&!/^[0-9٠-٩]+$/.test(w));
   for(const g of GS){ g.w0=T.length; const W=wd(g.t); g.hw=W.slice(0,14); for(const w of W){ let i=ID.get(w); if(!i) ID.set(w,i=ID.size+1); T.push(i); } g.w1=T.length; }
   L.forEach((l,i)=>{ for(const w of l.w){ if(w.length<2||/^[0-9٠-٩]+$/.test(w)) continue; O.push(ID.get(w)||0); OL.push(i); } });
@@ -49,9 +66,10 @@ function align(L,GS,V,X){
     if(bs>=0.25) li=bi; if(li<last) li=last; last=li; g.li=li; }
   const rows={}; for(const g of GS) if(g.li!=null) (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(V[L[g.li].v].vol)+'.'+L[g.li].leaf+'.'+L[g.li].y);
   log('groups '+GS.length+' placed '+(GS.length-miss.length)+' (loosely '+far+') missing '+miss.length+': '+miss.slice(0,200).join(' '));
-  for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(',')); const txt='VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';')+'\nMISS '+miss.join(' ');
+  for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(',')); const txt=(pre||'')+'VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';')+'\nMISS '+miss.join(' ');
   document.getElementById('j').textContent=txt; log('DONE'); if(parent===window||new URLSearchParams(location.search).get('px')) PX(txt); }
 (async()=>{ try{
+  if(BK.items){ await many(); return; }
   const m=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json()), br=m.server.split('.')[0], ALL=[...new Set([m.server,...(m.workable_servers||[]),m.d1,m.d2].filter(Boolean).map(x=>x.split('.')[0]))]; log('servers '+ALL.join(' '));
   if(BK.files){ const F={}; for(const f of m.files){ const x=f.name.match(BK.files); if(x&&!/_text\.pdf$/.test(f.name)) F[+x[1]]=f.name.replace(/\.pdf$/,''); } BK.stem=v=>F[v]; log('files '+Object.keys(F).join(',')+' of '+m.files.filter(f=>/\.pdf$/.test(f.name)).map(f=>f.name).slice(0,30).join(' | ')); }
   const V=[]; for(let v=1;v<=BK.nv;v++){ const stem=BK.stem(v); if(!stem){ log('no vol '+v); continue; }
