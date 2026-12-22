@@ -298,6 +298,9 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     let end=-1, incl=false, b=null, byLead=false;
     if(o.nx){ b=pin(o.nx,a.i+1)||start(S,L,V2,o.AY,Object.assign({pf:o.nx.s===o.s?o.f:null},o.nx),off,thr,a.i+1);
       if(b.i>a.i){ end=b.i; incl=b.k>0; } else b=null; }
+    // (S.para: every ayah of the book opens an indented line: the cut goes up to that line where the height given stands inside the paragraph, and stops above the next one)
+    if(S.para&&o.y!=null){ const up=i=>{ const v=L.filter(l=>l.leaf===L[i].leaf&&l.c===L[i].c).map(l=>l.x1).sort((x,y)=>x-y), R=v[Math.floor(v.length*0.8)]; for(let n=0;n<16&&i>0;n++){ const l=L[i], p=L[i-1]; if(l.x1<R-S.para||p.leaf!==l.leaf||p.c!==l.c) break; i--; } return i; };
+      a.i=up(a.i); if(b&&!incl){ const e=up(end); if(e>a.i) end=e; } }
     // where the explanation's own last words stand: the passage ends on that line (the next passage's ayat start under it)
     if(S.lead&&!(b&&b.how==='hq')){ const T=tri(tail(V,o.f)); if(T.size>=8){ let bi=-1, bs=0; const to=b?b.i:L.length;
         for(let i=a.i+1;i<to;i++){ const W=(L[i-1]?L[i-1].w:[]).concat(L[i].w), X=tri(W); let n=0; for(const x of T) if(X.has(x)) n++;
