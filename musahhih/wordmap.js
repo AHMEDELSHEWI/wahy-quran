@@ -268,11 +268,11 @@ function alignTo(D,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Array(
 
 // ---------------- the worker ----------------
 const WSRC='const VER='+VER+';\n'+core.toString()+'\n'+findBox.toString()+'\nconst rwOf='+rwOf.toString()+';\n'+score.toString()+'\n'+analyze.toString()+'\n'+alignTo.toString()+`
-let LAST=null;
+let LAST=null; const IMGS=[];
 self.onmessage=async e=>{ const {id,urls,bmp,spec,aw,align,sib,own}=e.data; let err='';
   const draw=b=>{ const s=Math.min(1,(aw||1000)/b.width), W=Math.round(b.width*s), H=Math.round(b.height*s), c=new OffscreenCanvas(W,H), x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); return {data:d.data,W,H}; };
-  const read=async (b,u)=>{ const D=draw(b); LAST={u,D}; return analyze(D,spec); };
-  if(align){ try{ let D=LAST&&LAST.u===urls[0]?LAST.D:null; if(!D){ const u=urls[0].split('#')[0]; const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok) throw new Error('http '+r.status); D=draw(await createImageBitmap(await r.blob())); LAST={u:urls[0],D}; }
+  const read=async (b,u)=>{ const D=draw(b); IMGS.unshift({u,D}); IMGS.length=Math.min(IMGS.length,3); return analyze(D,spec); };
+  if(align){ try{ let D=(IMGS.find(q=>q.u===urls[0])||{}).D||null; if(!D){ const u=urls[0].split('#')[0]; const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok) throw new Error('http '+r.status); D=draw(await createImageBitmap(await r.blob())); IMGS.unshift({u:urls[0],D}); IMGS.length=Math.min(IMGS.length,3); }
       const a=alignTo(D,sib,own,spec); if(a){ a.q=+score(a).toFixed(3); const cl=a.stat.cuts?a.stat.clean/a.stat.cuts:0; a.ok=a.q>=0.7||(a.stat.ringsFound>=3&&rwOf(a.stat)>=0.8&&cl>=0.85); a.tries=['sib q'+a.q+' fit'+a.stat.sibFit]; }
       self.postMessage({id,r:a}); }catch(x){ self.postMessage({id,err:String(x&&x.message||x)}); } return; }
   try{ if(bmp){ self.postMessage({id,r:await read(bmp)}); return; }
@@ -308,8 +308,11 @@ async function page(o){ const key=o.key+':v'+VER+(o.tag?':'+o.tag:''); if(o.fres
     const sp=spec(o.lines,o.idx); sp.mark=o.mark||[]; const m=await run({urls,bmp:o.bmp,spec:sp,aw:o.aw||1000},o.bmp?[o.bmp]:[]);
     if(m.r&&m.r.items&&m.r.items.length){ m.r.src=m.u||''; if(o.arch&&m.u) try{ localStorage.setItem(rk,kind(m.u)); }catch(e){}
       const nb=r=>(r.stat&&r.stat.bad||[]).length, weak=r=>r.ok===false||nb(r)>=2;
+      const why=t=>{ (m.r.tries||(m.r.tries=[])).push('sib: '+t); };
       if(o.sib&&m.u&&weak(m.r)){ try{ const S=await page(o.sib), sr=S&&!S.err?S:null;   // a sibling volume printed from the same pages, read better
-          if(sr&&sr.asp&&sr.ok!==false&&nb(sr)<nb(m.r)){ const a=await run({align:1,urls:[m.u],sib:sr,own:m.r,spec:sp,aw:o.aw||1000}); if(a.r&&a.r.ok!==false&&a.r.stat.cuts&&a.r.stat.clean/a.r.stat.cuts>=0.8){ a.r.src=m.u; a.r.own={q:m.r.q,bad:m.r.stat.bad}; m.r=a.r; } } }catch(e){} }
+          if(!sr) why('none '+(S&&S.err)); else if(!sr.asp||nb(sr)>=nb(m.r)) why('not better '+nb(sr)); else { const a=await run({align:1,urls:[m.u],sib:sr,own:m.r,spec:sp,aw:o.aw||1000});
+            if(!a.r) why('align '+a.err); else if(a.r.ok!==false&&a.r.stat.cuts&&a.r.stat.clean/a.r.stat.cuts>=0.8){ a.r.src=m.u; a.r.own={q:m.r.q,bad:m.r.stat.bad}; a.r.tries=(m.r.tries||[]).concat(a.r.tries||[]); m.r=a.r; } else why('refused q'+a.r.q+' clean '+a.r.stat.clean+'/'+a.r.stat.cuts+' fit '+a.r.stat.sibFit); } }catch(e){ why('err '+e); } }
+      else if(o.sib) why('kept');
       MEM.set(key,m.r); put(key,m.r); return chk(m.r); }
     return {err:m.err||'empty'}; })();
   PEND.set(key,pr); try{ return await pr; } finally{ PEND.delete(key); } }
