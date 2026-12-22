@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=26;
+const VER=27;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -224,14 +224,60 @@ function analyze(D,spec){ const T={}; const tries=[null,[0.47,0,1,0.62],[0,0,0.5
       r=core({data:d,W:w,H:h},sp2); const fx=v=>+(c[0]+v*(c[2]-c[0])).toFixed(4), fy=v=>+(c[1]+v*(c[3]-c[1])).toFixed(4);
       r.lines=r.lines.map(([a,b])=>[fy(a),fy(b)]); r.items=r.items.map(([k,w2,x0,x1,y0,y1])=>[k,w2,fx(x0),fx(x1),fy(y0),fy(y1)]); r.notes=r.notes.map(([k,w2,x0,y0,x1,y1])=>[k,w2,fx(x0),fy(y0),fx(x1),fy(y1)]); r.frame=[fx(r.frame[0]),fy(r.frame[1]),fx(r.frame[2]),fy(r.frame[3])]; r.crop=c; r.notes=[]; }   /* beside a page inside a book the margin holds the book's own text, not notes */
     r.q=+score(r).toFixed(3); (T.tries||(T.tries=[])).push((c?c.join(','):'full')+' q'+r.q+(r.stat.framed?' F':'')); const fixed=c&&c!==fb; if(!best||(fixed?(best.q<0.6||r.q>best.q+0.12):r.q>best.q)) best=r; if(!c&&r.q>=0.85) break; }   /* a fixed book crop (half a picture) wins only clearly: on a whole mushaf page it sometimes scored a little higher by chance (Khalaf al-Ashir's volume) */
-  const st=best.stat, cl=st.cuts?st.clean/st.cuts:0; best.ok=best.q>=0.7||(st.ringsFound>=3&&rwOf(st)>=0.8&&cl>=0.85); best.tries=T.tries; return best; }
+  const st=best.stat, cl=st.cuts?st.clean/st.cuts:0; best.ok=best.q>=0.7||(st.ringsFound>=3&&rwOf(st)>=0.8&&cl>=0.85); best.tries=T.tries; best.asp=+(D.H/D.W).toFixed(5); return best; }
+/* Damra's three volumes with the Hafs text (Shu'ba, Abu Ja'far or Khalaf al-Ashir in the margin) were printed from the same pages
+   (checked by eye Dec 22 on pages 201 and 402: same lines, same word shapes, only the frame's colour differs). Where one of them is
+   read poorly (Khalaf al-Ashir's ornate rings), the words of a sibling read well are carried over: its text block is laid on this
+   picture (shift and scale from the frame, the rows of ink and the empty columns between words), and the notes of this page's own
+   margin are tied again to the carried words. */
+function alignTo(D,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Array(N), col=new Uint8Array(N);
+  for(let i=0,j=0;j<N;i+=4,j++){ const r=data[i],g=data[i+1],b=data[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(r+g+b)/3;
+    if(l<140&&mx-mn<80) ink[j]=1; else if(mx-mn>=55&&l<232) col[j]=1; }
+  if(!sib||!sib.frame||!sib.asp||!own||!own.frame) return null;
+  const [fx0,fy0,fx1]=sib.frame, sw=fx1-fx0, as=sib.asp, U0=(own.frame[2]-own.frame[0])*W, X00=own.frame[0]*W;
+  const sl=sib.lines.map(([a,b])=>[(a-fy0)*as/sw,(b-fy0)*as/sw]), lhu=(sl[sl.length-1][1]-sl[0][0])/sl.length;   // the lines in frame widths
+  const xa=Math.round(X00+U0*0.04), xb=Math.round(X00+U0*0.96), P=new Float32Array(H); for(let y=0;y<H;y++){ let s=0; for(let x=xa;x<xb;x++) s+=ink[y*W+x]; P[y]=s; }
+  const mean=(a,b)=>{ a=Math.max(0,Math.round(a)); b=Math.min(H-1,Math.round(b)); if(b<a) return 0; let s=0; for(let y=a;y<=b;y++) s+=P[y]; return s/(b-a+1); };
+  // the rows: the middle of each carried line is dark, the boundaries between lines are light
+  const rowSc=(Y0,U)=>{ let m=0,g=0; for(let i=0;i<sl.length;i++){ const a=Y0+sl[i][0]*U, b=Y0+sl[i][1]*U, h=b-a; m+=mean(a+h*0.3,b-h*0.3); if(i) g+=mean(a-h*0.06,a+h*0.06); } return m/sl.length-1.5*g/Math.max(1,sl.length-1); };
+  let best=null; const lh0=lhu*U0, yc=own.frame[1]*H;
+  for(let Y0=Math.round(yc-lh0*2.5);Y0<=yc+lh0*2.5;Y0++){ const s=rowSc(Y0,U0); if(!best||s>best.s) best={s,Y0}; }
+  // the columns: the cuts between carried words fall on empty columns
+  const cutsOf=it=>{ const c=[]; for(let i=1;i<it.length;i++){ const u=it[i-1], v=it[i]; if(u[4]!==v[4]||String(u[0]).startsWith('B:')||String(v[0]).startsWith('B:')) continue; c.push([(u[2]+v[3])/2,u[4],u[5]]); } return c; };
+  const C=cutsOf(sib.items).map(([x,y0,y1])=>[(x-fx0)/sw,(y0-fy0)*as/sw,(y1-fy0)*as/sw]);
+  const cost=(X0,Y0,U)=>{ let s=0; for(const [u,a,b] of C){ const x=Math.round(X0+u*U); if(x<1||x>=W-1) { s+=50; continue; } const h=(b-a)*U, ya=Math.max(0,Math.round(Y0+a*U+h*0.18)), yb=Math.min(H-1,Math.round(Y0+b*U-h*0.12)); for(let y=ya;y<=yb;y+=2){ const j=y*W+x; s+=ink[j]+ink[j-1]+ink[j+1]; } } return s; };
+  let fit={c:1e18}; const dl=Math.max(1,Math.round(lh0*0.15)), dxm=Math.round(U0*0.02);
+  for(let k=0.97;k<=1.0301;k+=0.01){ const U=U0*k; for(let dx=-dxm;dx<=dxm;dx+=2) for(let dy=-dl;dy<=dl;dy+=2){ const X0=X00-(U-U0)/2+dx, c=cost(X0,best.Y0+dy,U); if(c<fit.c) fit={c,X0,Y0:best.Y0+dy,U}; } }
+  for(let dx=-2;dx<=2;dx++) for(let dy=-2;dy<=2;dy++){ const c=cost(fit.X0+dx,fit.Y0+dy,fit.U); if(c<fit.c) fit={c,X0:fit.X0+dx,Y0:fit.Y0+dy,U:fit.U}; }
+  const {X0,Y0,U}=fit, mx=x=>+((X0+(x-fx0)/sw*U)/W).toFixed(4), my=y=>+((Y0+(y-fy0)*as/sw*U)/H).toFixed(4);
+  const items=sib.items.map(([k,w,x0,x1,y0,y1])=>String(k).startsWith('B:')||String(k).startsWith('S:')?[k,w,x0==null?x0:mx(x0),x1==null?x1:mx(x1),my(y0),my(y1)]:[k,w,mx(x0),mx(x1),my(y0),my(y1)]);
+  const lines=sib.lines.map(([a,b])=>[my(a),my(b)]);
+  // how clean the cuts fall here
+  let cuts=0, clean=0; for(let i=1;i<items.length;i++){ const u=items[i-1], v=items[i]; if(u[4]!==v[4]||String(u[0]).startsWith('B:')) continue; const c=Math.round((u[2]+v[3])/2*W); cuts++; let s=0; const h=(u[5]-u[4])*H, ya=Math.round(u[4]*H+h*0.18), yb=Math.round(u[5]*H-h*0.12); for(let y=ya;y<=yb;y++){ const j=y*W+c; s+=ink[j]+col[j]; } if(s<2) clean++; }
+  // this page's own margin notes, tied again to the carried words: coloured, or read otherwise by the riwaya, nearest in line
+  const MK=new Set(spec.mark||[]), lh=(lines.length?(lines[lines.length-1][1]-lines[0][0])/lines.length:0.05)*H, top=lines.length?lines[0][0]*H:0, L=lines.length||15;
+  const liOf=y=>Math.max(0,Math.min(L-1,Math.floor((y-top)/lh)));
+  const wordInk=it=>{ let c=0,n=0; const ya=it[4]*H+lh*0.1, yb=it[5]*H-lh*0.05; for(let y=Math.round(ya);y<yb;y+=2) for(let x=Math.round(it[3]*W);x<=it[2]*W;x+=2){ n++; if(col[y*W+x]) c++; } return n?c/n:0; };
+  const cand=[]; items.forEach((it,ord)=>{ if(it[1]<0||String(it[0]).startsWith('B:')||String(it[0]).startsWith('S:')) return; const c=wordInk([it[0],it[1],it[3],it[2],it[4],it[5]]); cand.push({it,ord,c:c>0.035?c:0,m:MK.has(it[0]+':'+it[1]),li:liOf((it[4]+it[5])/2*H)}); });
+  const notes=[], used=new Set(); let lastOrd=-1;
+  for(const n of (own.notes||[]).slice().sort((a,b)=>a[3]-b[3])){ const li=liOf(n[3]*H+lh*0.4); let pick=null, pd=1e9;
+    for(const o of cand){ if(used.has(o)) continue; const dd=li-o.li; if(dd<-1||dd>3) continue; const d=dd<0?-dd*1.5:dd*0.3, sc=d*4-o.c*10+(o.m||o.c?0:2.5)+(o.ord<lastOrd?4:0); if(sc<pd){ pd=sc; pick=o; } }
+    if(pick){ used.add(pick); lastOrd=pick.ord; notes.push([pick.it[0],pick.it[1],n[2],n[3],n[4],n[5]]); } }
+  const stat=Object.assign({},sib.stat,{cuts,clean,notes:notes.length,sib:1,sibFit:+(fit.c/Math.max(1,C.length)).toFixed(2)});
+  return {v:sib.v,lines,items,notes,frame:[mx(fx0),my(fy0),mx(fx1),my(sib.frame[3])],stat,asp:+(H/W).toFixed(5)}; }
+
 // ---------------- the worker ----------------
-const WSRC='const VER='+VER+';\n'+core.toString()+'\n'+findBox.toString()+'\nconst rwOf='+rwOf.toString()+';\n'+score.toString()+'\n'+analyze.toString()+`
-self.onmessage=async e=>{ const {id,urls,bmp,spec,aw}=e.data; let err='';
-  const read=async b=>{ const s=Math.min(1,(aw||1000)/b.width), W=Math.round(b.width*s), H=Math.round(b.height*s), c=new OffscreenCanvas(W,H), x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); return analyze({data:d.data,W,H},spec); };
+const WSRC='const VER='+VER+';\n'+core.toString()+'\n'+findBox.toString()+'\nconst rwOf='+rwOf.toString()+';\n'+score.toString()+'\n'+analyze.toString()+'\n'+alignTo.toString()+`
+let LAST=null;
+self.onmessage=async e=>{ const {id,urls,bmp,spec,aw,align,sib,own}=e.data; let err='';
+  const draw=b=>{ const s=Math.min(1,(aw||1000)/b.width), W=Math.round(b.width*s), H=Math.round(b.height*s), c=new OffscreenCanvas(W,H), x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); return {data:d.data,W,H}; };
+  const read=async (b,u)=>{ const D=draw(b); LAST={u,D}; return analyze(D,spec); };
+  if(align){ try{ let D=LAST&&LAST.u===urls[0]?LAST.D:null; if(!D){ const u=urls[0].split('#')[0]; const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok) throw new Error('http '+r.status); D=draw(await createImageBitmap(await r.blob())); LAST={u:urls[0],D}; }
+      const a=alignTo(D,sib,own,spec); if(a){ a.q=+score(a).toFixed(3); const cl=a.stat.cuts?a.stat.clean/a.stat.cuts:0; a.ok=a.q>=0.7||(a.stat.ringsFound>=3&&rwOf(a.stat)>=0.8&&cl>=0.85); a.tries=['sib q'+a.q+' fit'+a.stat.sibFit]; }
+      self.postMessage({id,r:a}); }catch(x){ self.postMessage({id,err:String(x&&x.message||x)}); } return; }
   try{ if(bmp){ self.postMessage({id,r:await read(bmp)}); return; }
     for(let round=0;round<3;round++){ if(round) await new Promise(z=>setTimeout(z,2000*round));   // the archive is sometimes busy: two more rounds
-    for(const u0 of urls||[]){ const u=u0.split('#')[0]; try{ const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok){ err+=(err?' | ':'')+new URL(u).host+' '+r.status; continue; } const b=await createImageBitmap(await r.blob()); self.postMessage({id,r:await read(b),u:u0}); return; }catch(x){ err+=(err?' | ':'')+String(x&&x.message||x); } } }
+    for(const u0 of urls||[]){ const u=u0.split('#')[0]; try{ const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok){ err+=(err?' | ':'')+new URL(u).host+' '+r.status; continue; } const b=await createImageBitmap(await r.blob()); self.postMessage({id,r:await read(b,u0),u:u0}); return; }catch(x){ err+=(err?' | ':'')+String(x&&x.message||x); } } }
     self.postMessage({id,err:err||'no url'}); }catch(x){ self.postMessage({id,err:String(x&&x.stack||x)}); } };`;
 let WK=null, SEQ=0; const WAIT=new Map();
 function worker(){ if(WK) return WK; try{ WK=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'}))); WK.onmessage=e=>{ const f=WAIT.get(e.data.id); if(f){ WAIT.delete(e.data.id); f(e.data); } }; WK.onerror=()=>{}; }catch(e){ WK=null; } return WK; }
@@ -260,7 +306,11 @@ async function page(o){ const key=o.key+':v'+VER+(o.tag?':'+o.tag:''); if(o.fres
     const kind=u=>(String(u).split('#k=')[1]||'o'), rk='mus.wmr.'+(o.arch?o.arch[0]:'');
     if(o.arch){ let pref=''; try{ pref=localStorage.getItem(rk)||''; }catch(e){} if(pref) urls=urls.filter(u=>kind(u)===pref).concat(urls.filter(u=>kind(u)!==pref)); }
     const sp=spec(o.lines,o.idx); sp.mark=o.mark||[]; const m=await run({urls,bmp:o.bmp,spec:sp,aw:o.aw||1000},o.bmp?[o.bmp]:[]);
-    if(m.r&&m.r.items&&m.r.items.length){ m.r.src=m.u||''; if(o.arch&&m.u) try{ localStorage.setItem(rk,kind(m.u)); }catch(e){} MEM.set(key,m.r); put(key,m.r); return chk(m.r); }
+    if(m.r&&m.r.items&&m.r.items.length){ m.r.src=m.u||''; if(o.arch&&m.u) try{ localStorage.setItem(rk,kind(m.u)); }catch(e){}
+      const nb=r=>(r.stat&&r.stat.bad||[]).length, weak=r=>r.ok===false||nb(r)>=2;
+      if(o.sib&&m.u&&weak(m.r)){ try{ const S=await page(o.sib), sr=S&&!S.err?S:null;   // a sibling volume printed from the same pages, read better
+          if(sr&&sr.asp&&sr.ok!==false&&nb(sr)<nb(m.r)){ const a=await run({align:1,urls:[m.u],sib:sr,own:m.r,spec:sp,aw:o.aw||1000}); if(a.r&&a.r.ok!==false&&a.r.stat.cuts&&a.r.stat.clean/a.r.stat.cuts>=0.8){ a.r.src=m.u; a.r.own={q:m.r.q,bad:m.r.stat.bad}; m.r=a.r; } } }catch(e){} }
+      MEM.set(key,m.r); put(key,m.r); return chk(m.r); }
     return {err:m.err||'empty'}; })();
   PEND.set(key,pr); try{ return await pr; } finally{ PEND.delete(key); } }
 // the items in the picture's own pixels, as the page code counts them
@@ -293,5 +343,11 @@ async function archiveUrls(item,leaf,doc){ const out=[]; if(!doc&&item==='114543
   const b=await jp2(item,doc); if(!b) return out.concat([weserv(item,leaf,doc)]); const n=String(leaf).padStart(4,'0'), E=encodeURIComponent;
   return out.concat(['https://archive.org/download/'+E(item)+'/'+E(b+'_jp2.zip')+'/'+E(b+'_jp2')+'/'+E(b+'_'+n+'.jp2')+'&ext=jpg&reduce=1#k=j',
     'https://iiif.archive.org/image/iiif/2/'+E(item+'/'+b+'_jp2.zip/'+b+'_jp2/'+b+'_'+n+'.jp2')+'/full/1000,/0/default.jpg#k=i',weserv(item,leaf,doc)]); }
-window.WordMap={VER,archiveUrls,weserv,page,spec,toPx,notesPx,hit,analyze,run};
+// the sibling volume for a page of Damra's Hafs-text volumes: Abu Ja'far's (read best), else Shu'ba's; null for the other volumes
+const HAFSV=['shuba','ibn_wardan','ibn_jammaz','khalaf_al_ashir'];
+function sibOf(rk,pp,lines,idx){ if(HAFSV.indexOf(rk)<0||!window.RiwPage) return null; let R0=null; try{ R0=localStorage.getItem('mus.riw'); }catch(e){ return null; }
+  try{ localStorage.setItem('mus.riw',rk); const me=RiwPage.lay(pp); if(!me) return null;
+    for(const s of ['ibn_wardan','shuba']){ localStorage.setItem('mus.riw',s); const o=RiwPage.lay(pp); if(o&&o.arch&&o.arch[0]!==me.arch[0]) return {key:o.key,tag:s,arch:o.arch,urls:o.urls||[],lines,idx,mark:[]}; } }
+  catch(e){} finally{ try{ if(R0==null) localStorage.removeItem('mus.riw'); else localStorage.setItem('mus.riw',R0); }catch(e){} } return null; }
+window.WordMap={VER,archiveUrls,weserv,page,spec,toPx,notesPx,hit,analyze,run,sibOf};
 })();

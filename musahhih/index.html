@@ -451,7 +451,7 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=34"></script>
 <script src="wordfit.js?v=1"></script>
 <script src="riwaya.js?v=20"></script><script src="mqcut.js?v=3"></script>
-<script src="scan1405.js?v=49"></script><script src="wordmap.js?v=36"></script><script src="hidemap.js?v=30"></script><script src="riwpage.js?v=16"></script>
+<script src="scan1405.js?v=49"></script><script src="wordmap.js?v=37"></script><script src="hidemap.js?v=30"></script><script src="riwpage.js?v=16"></script>
 <script src="mushafs.js?v=26"></script><script src="ulama.js?v=4"></script>
 <script src="mutashabih.js?v=3"></script><script src="adawat.js?v=14"></script><script src="tadabbur.js?v=8"></script><script src="asbab.js?v=8"></script><script src="tarifi.js?v=2"></script><script src="dawabit.js?v=5"></script><script src="gharib-fix.js?v=9"></script><script src="gharib.js?v=5"></script>
 <script src="wordrules.js?v=3"></script><script src="cutter.js?v=67"></script>
@@ -1620,7 +1620,7 @@ document.addEventListener('pointerdown',e=>{ const b=$('gbub'); if(b&&!b.hidden&
 // the words of a printed riwaya page, read from the page itself (wordmap.js): its lines, words, ayah numbers and margin notes
 function wmMark(lines,keys){ const out=[]; if(!window.RiwX) return out; for(const ln of lines||[]) if(typeof ln[0]!=='string') for(const [s0,a0] of ln){ const A=idx[s0+':'+a0]; if(!A) continue; for(const k of keys){ if(!k||k==='hafs') continue; for(const f of RiwX.farshOf(A,k)) for(let w=f.w0;w<=f.w1;w++) out.push(s0+':'+a0+':'+w); } } return out; }
 function wmRiw(ni,pv,pp){ if(!window.WordMap||!window.RiwPage||!LAY||pp<1) return; const T=ni.dataset.tay&&RiwPage.tay(), o=T?{key:'tay:'+T.key+':'+pp}:RiwPage.lay(pp), S=SETDATA[pv]; if(!o||!S) return; const rk=Riw.cur();
-  WordMap.page({key:o.key,tag:rk,arch:(ni.dataset.pdf||T)?null:o.arch,urls:(ni.dataset.pdf||T)?[ni.src]:o.urls,lines:LAY.pages[pp-1],idx,mark:wmMark(LAY.pages[pp-1],[rk])}).then(r=>{ if(!r||r.err){ if(r&&r.r) (S.wmu||(S.wmu={}))[pp]=r.r; if(r&&new URLSearchParams(location.search).has('wmdbg')) console.log('wordmap',r.err); return; } (S.wm||(S.wm={}))[pp]=r; if($('pimg')===ni&&view===pv) drawOverlay(); }); }
+  WordMap.page({key:o.key,tag:rk,arch:(ni.dataset.pdf||T)?null:o.arch,urls:(ni.dataset.pdf||T)?[ni.src]:o.urls,lines:LAY.pages[pp-1],idx,mark:wmMark(LAY.pages[pp-1],[rk]),sib:(ni.dataset.pdf||T||!WordMap.sibOf)?null:WordMap.sibOf(rk,pp,LAY.pages[pp-1],idx)}).then(r=>{ if(!r||r.err){ if(r&&r.r) (S.wmu||(S.wmu={}))[pp]=r.r; if(r&&new URLSearchParams(location.search).has('wmdbg')) console.log('wordmap',r.err); return; } (S.wm||(S.wm={}))[pp]=r; if($('pimg')===ni&&view===pv) drawOverlay(); }); }
 // a word of another mushaf's page (the library reader): a tap opens the word panel, a long press its meaning
 window.MushafWord=(k,w,cx,cy,hold)=>{ const a=idx[k]; if(!a||a.s===0) return; if(hold){ if(w<0||!window.Gharib) return; LPRESS=window.LPRESS_AT=Date.now(); try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} gharibBubble(a,mutWords(a)[w],cx,cy,()=>{ sel=a; upd(); openWord(k,w); }); return; }
   sel=a; upd(); openWord(k,w); };
