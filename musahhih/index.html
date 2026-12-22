@@ -2526,13 +2526,17 @@ window.SessRec=SessRec;
 // the phone's own noise suppression treats a held vowel as noise and fades it: off unless the reader turns it on
 const NS=()=>{ try{ return localStorage.getItem('mus.ns')==='1'; }catch(e){ return false; } };
 { const b=document.getElementById('nsBox'); if(b){ b.checked=NS(); b.onchange=()=>{ try{ localStorage.setItem('mus.ns',b.checked?'1':'0'); }catch(e){} }; } }
+// what the listener has to say, seen for a moment above the bottom bar: the line it used to be written in is off the screen now
+{ const el=document.createElement('div'); el.id='micSay'; el.setAttribute('role','status'); el.hidden=true; el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bbh,96px) + 10px);z-index:61;max-width:min(92vw,520px);background:#fff;color:#1f5f35;border:1px solid #cfe3d6;border-radius:14px;padding:8px 14px;font-size:16px;font-weight:700;line-height:1.5;text-align:center;box-shadow:0 3px 14px rgba(0,0,0,.12);pointer-events:none'; document.body.appendChild(el); let t=0;
+  const SAY=/^(أجهّز|المحرك غير|لم يُفتح|لا يوجد ميكروفون|اقرأ من أي|انتقلتَ|أبحث عن الموضع|خطأ أثناء|أُكمل|توقّف)/, BAD=/^(المحرك غير|لم يُفتح|لا يوجد|خطأ)/;
+  new MutationObserver(()=>{ const x=$('lst').textContent; clearTimeout(t); if(!SAY.test(x)){ el.hidden=true; return; } el.textContent=x; el.style.color=BAD.test(x)?'#b3261e':'#1f5f35'; if(el.hidden) el.hidden=false; if(!/^(أجهّز|أُكمل)/.test(x)) t=setTimeout(()=>{ el.hidden=true; },BAD.test(x)?8000:/^توقّف/.test(x)?1500:3500); }).observe($('lst'),{childList:true,characterData:true,subtree:true}); }
 async function startLive(){
   if(!session&&!(MODELP&&MODELP.done)){ $('lst').textContent='أجهّز محرّك السماع…'; await modelStart(); }
   if(!session){ $('lst').textContent='المحرك غير جاهز. انظر مربع «محرّك السماع» في الأعلى: نزّل الملف واختره.'; $('modelBox').scrollIntoView({behavior:'smooth'}); return; }
   if(!LOC){ $('lst').textContent='أجهّز البحث في المصحف كله…'; await new Promise(r=>setTimeout(r,30)); TAY=ayat.concat(EXTRA); LOC=new Engine.Locator(TAY); }
   let stream;
   try{ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:NS(),autoGainControl:false,channelCount:1}}); }
-  catch(e){ $('lst').textContent='المتصفح لم يسمح بفتح الميكروفون. داخل صفحات Claude لا يعمل الميكروفون، فافتح النسخة المباشرة على رابطها، واسمح للمتصفح باستخدام الميكروفون.'; return; }
+  catch(e){ $('lst').textContent=(e&&e.name==='NotFoundError')?'لا يوجد ميكروفون متصل بهذا الجهاز.':'لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.'; return; }
   const Ctx=window.AudioContext||window.webkitAudioContext; let ac;
   try{ ac=new Ctx({sampleRate:16000}); }catch(e){ ac=new Ctx(); }
   const src=ac.createMediaStreamSource(stream), rs=new Engine.Resampler(ac.sampleRate); let proc=null;
