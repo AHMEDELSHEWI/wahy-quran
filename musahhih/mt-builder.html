@@ -9,16 +9,19 @@ let st=P.get('stem'); const id=P.get('id'), sub=P.get('sub')||'', A=+P.get('from
 const nm=s=>Cutter.norm(s).replace(/ى/g,'ي').replace(/ /g,''), tri=s=>{ const t=new Set(); for(let i=0;i<s.length-2;i++) t.add(s.slice(i,i+3)); return t; };
 const url=l=>'https://archive.org/download/'+id+'/'+[...(sub?sub.split('/'):[]),st+'_jp2.zip',st+'_jp2',st+'_'+String(l).padStart(4,'0')+'.jp2'].map(E).join('/')+'&ext=jpg&reduce=2';
 const load=u=>new Promise((ok,no)=>{ const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>ok(i); i.onerror=()=>no(new Error('img')); i.src=u; });
+const CY=P.has('cy');
 async function shape(l){ let im=null; for(let k=0;k<4&&!im;k++) try{ im=await load(url(l)+(k?'&t='+k:'')); }catch(e){ await new Promise(r=>setTimeout(r,1200*(k+1))); } if(!im) return null;
   const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas'); c.width=w;c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0); const d=g.getImageData(0,0,w,h).data;
-  const m=new Uint8Array(w*h), X0=Math.round(w*.05), X1=Math.round(w*.95), row=new Int32Array(h); for(let y=6;y<h-6;y++) for(let x=X0;x<X1;x++){ const i=(y*w+x)*4; if(d[i]+d[i+1]+d[i+2]<400){ m[y*w+x]=1; row[y]++; } }
+  const m=new Uint8Array(w*h), X0=Math.round(w*.05), X1=Math.round(w*.95), row=new Int32Array(h); for(let y=6;y<h-6;y++) for(let x=X0;x<X1;x++){ const i=(y*w+x)*4; if(d[i]+d[i+1]+d[i+2]<400){ m[y*w+x]=1; row[y]++; } else if(CY&&d[i]<150&&d[i+1]>150&&d[i+2]>150){ m[y*w+x]=2; row[y]++; } }
   const B=[]; for(let y=0;y<h;y++) if(row[y]>1){ let z=y; while(z<h&&row[z]>1) z++; const q=B[B.length-1]; if(q&&y-q[1]<=1) q[1]=z; else B.push([y,z]); y=z; }
   const L=[]; let rule=0; for(const [y,z] of B){ if(z-y<2) continue; const on=new Uint8Array(w); for(let a=y;a<z;a++) for(let x=X0;x<X1;x++) if(m[a*w+x]) on[x]=1; let x0=X0,x1=X1-1; while(x0<X1&&!on[x0]) x0++; while(x1>x0&&!on[x1]) x1--;
     let ink=0; for(let x=x0;x<=x1;x++) ink+=on[x]; let g0=0,gx=0,run=0; for(let x=x0;x<=x1;x++){ if(on[x]){ if(run>g0&&x>w*.36&&x-run<w*.64){ g0=run; gx=x-run; } run=0; } else run++; }
     if(z-y<=5&&x1-x0>w*.1&&ink>(x1-x0)*.93){ if(y>h*.35) rule=y; L.push({y:y*Q,z:z*Q,x0:x0*Q,x1:x1*Q,rule:1}); continue; }
+    let cy=0; if(CY){ let n=0,q=0; for(let a=y;a<z;a++) for(let x=X0;x<X1;x++){ const v=m[a*w+x]; if(v) q++; if(v===2) n++; } cy=q?n/q:0; if(z<h*.17) continue; }
     let li=0,ri=0; for(let x=x0;x<gx;x++) li+=on[x]; for(let x=gx+g0;x<=x1;x++) ri+=on[x];
-    L.push({y:y*Q,z:z*Q,x0:x0*Q,x1:x1*Q,gap:g0/w,gx:gx/w,bt:g0>=w*.028&&g0<=w*.3&&li>w*.16&&ri>w*.16&&z-y<h*.045,hf:x0>w*.46?1:x1<w*.56?2:0}); }
+    L.push({y:y*Q,z:z*Q,x0:x0*Q,x1:x1*Q,gap:g0/w,gx:gx/w,bt:g0>=w*.028&&g0<=w*.3&&li>w*.16&&ri>w*.16&&z-y<h*.045,hf:x0>w*.46?1:x1<w*.56?2:0}); if(CY){ const q=L[L.length-1]; q.cy=cy; q.hf=0; q.bt=cy>.6&&q.x1-q.x0>w*Q*.2; } }
   return {w:w*Q,h:h*Q,L,rule:rule*Q}; }
+// &cy=1: a book that prints the poem in sky blue: a line of the poem is a line all in that colour, under the page's head
 const pool=async(n,F)=>{ const R=[]; let k=A; await Promise.all([...Array(n)].map(async()=>{ while(k<=Z){ const l=k++; R[l]=await F(l).catch(()=>null); document.title='leaf '+l; } })); return R; };
 (async()=>{ try{ const j=await fetch('data/mutun/'+P.get('m')+'.json?v=2').then(r=>r.json()), T=[], CH=[]; j.chapters.forEach((c,ci)=>c.b.forEach((b,i)=>{ T.push(tri(nm(b[0]+b[1]))); CH.push(i===0); }));
   const meta=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()); if(!st){ const f=(meta.files||[]).filter(f=>/\.pdf$/i.test(f.name)&&f.source==='original'&&(!P.get('like')||f.name.includes(P.get('like'))))[0]; st=f.name.replace(/\.pdf$/i,''); log('STEM '+JSON.stringify(st)); } const S={item:id,stem:st,dir:meta.dir+(sub?'/'+sub:''),br:[...new Set([meta.d1,meta.d2,meta.server])].filter(Boolean).map(s=>s.split('.')[0])};
@@ -31,6 +34,7 @@ const pool=async(n,F)=>{ const R=[]; let k=A; await Promise.all([...Array(n)].ma
     for(const b of B){ const c=(b.y+b.z)/2; let t=''; K.forEach((k,i)=>{ const m=(k.y0+k.y1)/2; if(Math.abs(m-c)<(b.z-b.y)*.5+20||(m>b.y&&m<b.z)){ t+=k.w.join(''); used.add(i); } }); LN.push({l,y:b.y,z:b.z,x0:b.x0,x1:b.x1,bt:b.bt,hf:b.hf,t:nm(t)}); }
     K.forEach((k,i)=>{ if(!used.has(i)) LN.push({l,y:k.y0,z:k.y1,x0:0,x1:0,bt:false,t:nm(k.w.join('')),o:1}); }); }
   LN.sort((a,b)=>a.l-b.l||a.y-b.y); log('leaves without picture '+noi+', without OCR '+noo+', lines '+LN.length+', with the shape of a bayt '+LN.filter(x=>x.bt).length+', bayts '+T.length);
+  if(CY){ log('BLUE '+LN.filter(x=>x.bt).map(x=>x.l+':'+x.y+'-'+x.z+' '+x.x0+'-'+x.x1+' '+x.t.slice(0,46)).join('\n')+'\nENDBLUE'); }
   if(P.get('v')){ for(const l of P.get('v').split(',').map(Number)) for(const x of LN.filter(x=>x.l===l)) log([x.l,x.y,x.z,x.x0,x.x1,x.bt?'BAYT':'',x.o?'ocr':'',x.t.slice(0,60)].join(' ')); }
   // scores, then the best way through the book in the poem's order
   const inv=new Map(); T.forEach((t,i)=>{ for(const g of t){ let a=inv.get(g); if(!a) inv.set(g,a=[]); a.push(i); } });
