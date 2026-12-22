@@ -249,7 +249,7 @@ function alignTo(D,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Array(
   const C=cutsOf(sib.items).map(([x,y0,y1])=>[(x-fx0)/sw,(y0-fy0)*as/sw,(y1-fy0)*as/sw]);
   const cost=(X0,Y0,U)=>{ let s=0; for(const [u,a,b] of C){ const x=Math.round(X0+u*U); if(x<1||x>=W-1) { s+=50; continue; } const h=(b-a)*U, ya=Math.max(0,Math.round(Y0+a*U+h*0.18)), yb=Math.min(H-1,Math.round(Y0+b*U-h*0.12)); for(let y=ya;y<=yb;y+=2){ const j=y*W+x; s+=ink[j]+ink[j-1]+ink[j+1]; } } return s; };
   // across: the text block's middle kept, then the cuts between words on empty columns
-  let fit={c:1e18}; const dl=Math.max(1,Math.round(lh0*0.12)), dxm=Math.round(U0*0.1), sx0=Math.min(...C.map(c=>c[0]))||0, sx1=Math.max(...C.map(c=>c[0]))||1;
+  let fit={c:1e18}, dbg=''; const dl=Math.max(1,Math.round(lh0*0.12)), dxm=Math.round(U0*0.1), sx0=Math.min(...C.map(c=>c[0]))||0, sx1=Math.max(...C.map(c=>c[0]))||1;
   for(let k=0.985;k<=1.0151;k+=0.005){ const U=best.U*k; const xc=X00+U0/2-((sx0+sx1)/2)*U; for(let dx=-dxm;dx<=dxm;dx+=2) for(let dy=-dl;dy<=dl;dy+=2){ const X0=xc+dx, c=cost(X0,best.Y0+dy,U); if(c<fit.c) fit={c,X0,Y0:best.Y0+dy,U}; } }
   // a second way across: the text block's own edges (its lines are justified to one width), found from the columns of ink inside the frame
   { const ya=Math.round(own.frame[1]*H), yb=Math.round(own.frame[3]*H), ca=Math.max(0,Math.round(own.frame[0]*W-W*0.03)), cb=Math.min(W-1,Math.round(own.frame[2]*W+W*0.03)), Q=new Float32Array(W);
@@ -261,7 +261,7 @@ function alignTo(D,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Array(
     if(tx0>0&&tx1>tx0&&its.length){ const s0=(Math.min(...its.map(i=>i[2]))-fx0)/sw, s1=(Math.max(...its.map(i=>i[3]))-fx0)/sw, U=(tx1-tx0)/Math.max(0.1,s1-s0), X0=tx0-s0*U;
       let b2=null; for(let Y0=Math.round(yc-lh0*2.5);Y0<=yc+lh0*2.5;Y0++){ const sc=rowSc(Y0,U); if(!b2||sc>b2.s) b2={s:sc,Y0}; }
       let f2={c:1e18}; const dm=Math.round(U*0.015); for(let k=0.99;k<=1.0101;k+=0.005){ const U2=U*k, xc2=X0-(U2-U)*(s0+s1)/2; for(let dx=-dm;dx<=dm;dx++) for(let dy=-dl;dy<=dl;dy+=2){ const c=cost(xc2+dx,b2.Y0+dy,U2); if(c<f2.c) f2={c,X0:xc2+dx,Y0:b2.Y0+dy,U:U2}; } }
-      if(f2.c<fit.c) fit=f2; } }
+      dbg='e '+tx0+'-'+tx1+' of '+W+' c'+(fit.c/Math.max(1,C.length)).toFixed(2)+'/'+(f2.c/Math.max(1,C.length)).toFixed(2); if(f2.c<fit.c) fit=f2; } else dbg='e none '+tx0+'-'+tx1; }
   for(let dx=-2;dx<=2;dx++) for(let dy=-2;dy<=2;dy++){ const c=cost(fit.X0+dx,fit.Y0+dy,fit.U); if(c<fit.c) fit={c,X0:fit.X0+dx,Y0:fit.Y0+dy,U:fit.U}; }
   const {X0,Y0,U}=fit, mx=x=>+((X0+(x-fx0)/sw*U)/W).toFixed(4), my=y=>+((Y0+(y-fy0)*as/sw*U)/H).toFixed(4);
   const items=sib.items.map(([k,w,x0,x1,y0,y1])=>String(k).startsWith('B:')||String(k).startsWith('S:')?[k,w,x0==null?x0:mx(x0),x1==null?x1:mx(x1),my(y0),my(y1)]:[k,w,mx(x0),mx(x1),my(y0),my(y1)]);
@@ -277,7 +277,7 @@ function alignTo(D,sib,own,spec){ const {data,W,H}=D, N=W*H, ink=new Uint8Array(
   for(const n of (own.notes||[]).slice().sort((a,b)=>a[3]-b[3])){ const li=liOf(n[3]*H+lh*0.4); let pick=null, pd=1e9;
     for(const o of cand){ if(used.has(o)) continue; const dd=li-o.li; if(dd<-1||dd>3) continue; const d=dd<0?-dd*1.5:dd*0.3, sc=d*4-o.c*10+(o.m||o.c?0:2.5)+(o.ord<lastOrd?4:0); if(sc<pd){ pd=sc; pick=o; } }
     if(pick){ used.add(pick); lastOrd=pick.ord; notes.push([pick.it[0],pick.it[1],n[2],n[3],n[4],n[5]]); } }
-  const stat=Object.assign({},sib.stat,{cuts,clean,notes:notes.length,sib:1,sibFit:+(fit.c/Math.max(1,C.length)).toFixed(2)});
+  const stat=Object.assign({},sib.stat,{cuts,clean,notes:notes.length,sib:1,sibFit:+(fit.c/Math.max(1,C.length)).toFixed(2),sibDbg:dbg});
   return {v:sib.v,lines,items,notes,frame:[mx(fx0),my(fy0),mx(fx1),my(sib.frame[3])],stat,asp:+(H/W).toFixed(5)}; }
 
 // ---------------- the worker ----------------
@@ -287,7 +287,7 @@ self.onmessage=async e=>{ const {id,urls,bmp,spec,aw,align,sib,own}=e.data; let 
   const draw=b=>{ const s=Math.min(1,(aw||1000)/b.width), W=Math.round(b.width*s), H=Math.round(b.height*s), c=new OffscreenCanvas(W,H), x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); return {data:d.data,W,H}; };
   const read=async (b,u)=>{ const D=draw(b); IMGS.unshift({u,D}); IMGS.length=Math.min(IMGS.length,3); return analyze(D,spec); };
   if(align){ try{ let D=(IMGS.find(q=>q.u===urls[0])||{}).D||null; if(!D){ const u=urls[0].split('#')[0]; const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok) throw new Error('http '+r.status); D=draw(await createImageBitmap(await r.blob())); IMGS.unshift({u:urls[0],D}); IMGS.length=Math.min(IMGS.length,3); }
-      const a=alignTo(D,sib,own,spec); if(a){ a.q=+score(a).toFixed(3); const cl=a.stat.cuts?a.stat.clean/a.stat.cuts:0; a.ok=a.q>=0.7||(a.stat.ringsFound>=3&&rwOf(a.stat)>=0.8&&cl>=0.85); a.tries=['sib q'+a.q+' fit'+a.stat.sibFit]; }
+      const a=alignTo(D,sib,own,spec); if(a){ a.q=+score(a).toFixed(3); const cl=a.stat.cuts?a.stat.clean/a.stat.cuts:0; a.ok=a.q>=0.7||(a.stat.ringsFound>=3&&rwOf(a.stat)>=0.8&&cl>=0.85); a.tries=['sib q'+a.q+' fit'+a.stat.sibFit+' '+a.stat.sibDbg]; }
       self.postMessage({id,r:a}); }catch(x){ self.postMessage({id,err:String(x&&x.message||x)}); } return; }
   try{ if(bmp){ self.postMessage({id,r:await read(bmp)}); return; }
     for(let round=0;round<3;round++){ if(round) await new Promise(z=>setTimeout(z,2000*round));   // the archive is sometimes busy: two more rounds
@@ -325,7 +325,7 @@ async function page(o){ const key=o.key+':v'+VER+(o.tag?':'+o.tag:''); if(o.fres
       const why=t=>{ (m.r.tries||(m.r.tries=[])).push('sib: '+t); };
       if(o.sib&&m.u&&weak(m.r)){ try{ const S=await page(o.sib), sr=S&&!S.err?S:null;   // a sibling volume printed from the same pages, read better
           if(!sr) why('none '+(S&&S.err)); else if(!sr.asp||nb(sr)>=nb(m.r)) why('not better '+nb(sr)); else { const a=await run({align:1,urls:[m.u],sib:sr,own:m.r,spec:sp,aw:o.aw||1000});
-            if(!a.r) why('align '+a.err); else if(o.sib.force||a.r.ok!==false&&a.r.stat.cuts&&a.r.stat.clean/a.r.stat.cuts>=0.8){ a.r.src=m.u; a.r.own={q:m.r.q,bad:m.r.stat.bad}; a.r.tries=(m.r.tries||[]).concat(a.r.tries||[]); m.r=a.r; } else why('refused q'+a.r.q+' clean '+a.r.stat.clean+'/'+a.r.stat.cuts+' fit '+a.r.stat.sibFit); } }catch(e){ why('err '+e); } }
+            if(!a.r) why('align '+a.err); else if(o.sib.force||a.r.ok!==false&&a.r.stat.cuts&&a.r.stat.clean/a.r.stat.cuts>=0.8){ a.r.src=m.u; a.r.own={q:m.r.q,bad:m.r.stat.bad}; a.r.tries=(m.r.tries||[]).concat(a.r.tries||[]); m.r=a.r; } else why('refused q'+a.r.q+' clean '+a.r.stat.clean+'/'+a.r.stat.cuts+' fit '+a.r.stat.sibFit+' '+a.r.stat.sibDbg); } }catch(e){ why('err '+e); } }
       else if(o.sib) why('kept');
       MEM.set(key,m.r); put(key,m.r); return chk(m.r); }
     return {err:m.err||'empty'}; })();
