@@ -188,7 +188,7 @@
         const U=()=>{ for(let d=2;d<=up;d+=2) if(bl(y-d)&&bl(y-d-2)) return y-d-2; }, N=()=>{ for(let d=2;d<=dn;d+=2) if(bl(y+d)&&bl(y+d+2)) return y+d+2; };
         const r=first==='u'?(U()??N()):(N()??U()); return r===undefined?y:r; };
       // a passage that runs on to the next page takes this page's text to its end: down to the short rule printed over the notes
-      if(img.dataset.more==='1'){ const h0=y1-20, T=rowsRaw(h0,H-30), r=ruleIn(T); if(r>0&&r>y1-20&&r-y1<H*0.6) R[3]=r-10*zz; }
+      if(img.dataset.more==='1'&&!S.tb){ const h0=y1-20, T=rowsRaw(h0,H-30), r=ruleIn(T); if(r>0&&r>y1-20&&r-y1<H*0.6) R[3]=r-10*zz; }
       const head=!note&&S.head&&y0<S.head+40; R[1]=head?go(y0,0,60,'d'):go(y0,note?14:36,note?30:0,'u'); if(R[3]===y1) R[3]=S.tb&&!note?go(y1,90,64,'u'):go(y1,0,note?40:64,'d');
       // (a piece whose foot was left loose, so that a short last word is never lost: the white under the last line goes)
       if(S.tb){ const T=rows(R[1],R[3]); let y=T.n.length-1; while(y>20&&T.n[y]<0.0015) y--; const e=R[1]+(y+1)/q+12*zz; if(e<R[3]) R[3]=e; }
