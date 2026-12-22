@@ -180,7 +180,7 @@ function paint(cv,r,opt){ opt=opt||{}; const W=opt.w||1200,H=Math.round(W*r.ar);
 const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const KUFI=/^(201910x|mashaf-khalf|20191016_2019101z|20vvv|20191v)/;
 function draft(cv,o){ const E=edition(o.id)||{}, W=o.w||1200, H=Math.round(W*(o.ar||1.41)); cv.width=W; cv.height=H; const x=cv.getContext('2d'); x.fillStyle=o.paper||'#fff'; const pf=o.p>2&&E.d&&E.d[o.p%2];
-  if(pf){ const [l,t,r,b]=pf; x.fillRect((l-.014)*W,(t-.016)*H,(r-l+.028)*W,(b-t+.032)*H); x.fillRect(0,(t-.03)*H,(l-.075)*W,(b-t+.05)*H); x.fillRect((r+.075)*W,(t-.03)*H,W,(b-t+.05)*H); }   // the printed frame, the page number and the line above stay in sight
+  if(pf){ const [l,t,r,b]=pf; x.fillRect((l-.014)*W,(t-.016)*H,(r-l+.028)*W,(b-t+.032)*H); x.fillRect(0,(t-.03)*H,(l-.054)*W,(b-t+.05)*H); x.fillRect((r+.054)*W,(t-.03)*H,W,(b-t+.05)*H); }   // the printed frame, the page number and the line above stay in sight
   else x.fillRect(0,0,W,H);
   for(const h of o.holes||[]) x.clearRect(h[0]*W,h[1]*H,(h[2]-h[0])*W,(h[3]-h[1])*H); cv.style.opacity=o.alpha||1; if((o.alpha||1)<1) return;   // the faint text is itself on the page, with its own numbers
   const op=o.p<3, nf=E.n&&!E.d&&(op&&E.n1?E.n1:E.n)[o.p%2], f=nf?nf.slice():op?(E.sr||[.18,.2,.84,.76]):E.d?E.d[o.p%2]:o.p%2?[.095,.122,.80,.868]:[.20,.122,.905,.875]; if(op&&nf&&!E.n1){ const w=f[2]-f[0],h=f[3]-f[1]; f[0]+=w*.12; f[2]-=w*.12; f[1]+=h*.14; f[3]-=h*.14; }
