@@ -113,7 +113,7 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
   const mem=()=>memOf(k);
   const hidS=f=>mode==='s'||mode==='b', hidA=f=>mode==='a'||mode==='b';
   const row=(f,hs,ha)=>{ const m=mem()[f.n];
-    return '<div class="bt" data-n="'+f.n+'"><div class="h"><span class="n'+(m?' m':'')+'">'+AR(f.n)+'</span><span class="sp"></span><button data-a="mem">'+(m?'✓ حفظته':'حفظته')+'</button><button data-a="cp">نسخ</button></div>'
+    return '<div class="bt" data-n="'+f.n+'"><div class="h"><span class="n'+(m?' m':'')+'">'+AR(f.n)+'</span><span class="sp"></span><button data-a="mem">'+(m?'✓ حفظته':'حفظته')+'</button><button data-a="cp">نسخ</button>'+(window.TafScan&&TafScan.hasSharh&&TafScan.hasSharh(k)?'<button data-a="shr">الشرح</button>':'')+'</div>'
       +'<div class="sh'+(hs?' hid':'')+'">'+esc(f.s)+'</div>'+(f.a?'<div class="sh a'+(ha?' hid':'')+'">'+esc(f.a)+'</div>':'')+'</div>'; };
   function body(){ let h='';
     if(rev){ const du=dueList(k);
@@ -145,6 +145,8 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
       case 'prev': ci--; draw(); b.parentNode.scrollTop=0; break;
       case 'next': ci++; draw(); b.parentNode.scrollTop=0; break;
       case 'mem': { const m=mem()[nn]; setMem(k,nn,m?null:{box:0,due:Date.now()+DAY,at:Date.now()}); const mb=b.querySelector('.mb'), top=d.scrollTop; mb.innerHTML=body(); d.scrollTop=top; break; }
+      // (the commentary's own scanned page at this bayt, tafscan.js; a second press puts it away)
+      case 'shr': { const o=bt.querySelector('bayt-sharh'); if(o) o.remove(); else { const x=document.createElement('bayt-sharh'); x.setAttribute('m',k); x.setAttribute('n',nn); bt.appendChild(x); } a.setAttribute('aria-pressed',!o); break; }
       case 'cp': { const f=j.flat[nn-1]; const txt=f.s+(f.a?' … '+f.a:'')+'\n('+meta.t+'، البيت '+nn+')'; try{ navigator.clipboard.writeText(txt).then(()=>toast('نسختُ البيت')); }catch(e){} break; }
       case 'ok': { const m=mem()[nn]||{box:0}; const bx=Math.min((m.box||0)+1,IV.length-1); setMem(k,nn,{box:bx,due:Date.now()+IV[bx]*DAY,at:m.at||Date.now()}); draw(); break; }
       case 'no': { const m=mem()[nn]||{}; setMem(k,nn,{box:0,due:Date.now()+DAY,at:m.at||Date.now()}); draw(); break; }
