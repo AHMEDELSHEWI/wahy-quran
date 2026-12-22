@@ -52,7 +52,11 @@ if(/[?&]fdbg=1/.test(location.search)){ document.title='F: loaded'; addEventList
     const findBand=(a,b)=>{ if(b-a<2) return null; const vd=[]; for(let x=a;x<=b;x++){ let c=0; for(let y=ya+1;y<=yb;y++) if(D[y*w+x]!==D[(y-1)*w+x]) c++; vd.push(c/n); }
       let best=null, bs=0; for(let i=0;i<vd.length;){ if(vd[i]<0.04){ i++; continue; } let j=i; while(j+1<vd.length&&(vd[j+1]>=0.04||(j+2<vd.length&&vd[j+2]>=0.04))) j++; let sm=0; for(let k=i;k<=j;k++) sm+=vd[k]; if(sm>bs&&j-i>=2){ bs=sm; best=[a+i,a+j]; } i=j+1; }
       return best; };
-    const bL=findBand(x0,xi0-1), bR=findBand(xi1+1,x1);
+    // the band reaches over its own solid rules and outer tiles, and stops only at plain paper, so no piece of the ornament is left
+    // to be drawn as paper beside it
+    const colS=x=>{ let c=0,k=0; for(let y=ya+1;y<=yb;y++){ const v=D[y*w+x]; if(v) k++; if(v!==D[(y-1)*w+x]) c++; } return c/n>=0.02||k/n>=0.3; };
+    const grow=(bd,a,b)=>{ if(!bd) return bd; for(const dir of [-1,1]){ let x=dir<0?bd[0]-1:bd[1]+1, q=0; while(x>=a&&x<=b){ if(colS(x)){ if(dir<0) bd[0]=x; else bd[1]=x; q=0; } else if(++q>=3) break; x+=dir; } } return bd; };
+    const bL=grow(findBand(x0,xi0-1),x0,xi0-1), bR=grow(findBand(xi1+1,x1),xi1+1,x1);
     // the text area reaches the band on each side, so a word at either end of a line is never split between two ways of drawing
     { const a2=bL?bL[1]+1:xi0, b2=bR?bR[0]-1:xi1; if(a2<xi0||b2>xi1){ const g=runs(free(a2,b2,y0,y1),y0,y1); if(g.length>=G.length-1&&g.length>=8){ xi0=a2; xi1=b2; G=g; ya=G[0][0]; yb=G[G.length-1][1]; n=yb-ya; } } }
     out.gaps=G.map(g=>[F(g[0]),F(g[1])]); out.xi=[xi0/w,(xi1+1)/w]; out.ymid=[F(ya),F(yb)];
