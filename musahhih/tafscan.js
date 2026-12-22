@@ -35,7 +35,7 @@
     'sharh-zabidi':{item:'newi77_yahoo',br:['ia801908','ia601908'],dir:'/30/items/newi77_yahoo',stem:'الإيضاح شرح الإمام الزبيدي متن الدرة',off:-1,last:455,sharh:1,name:'الإيضاح على متن الدرة في القراءات الثلاث المتممة للعشر للزبيدي',short:'الإيضاح للزبيدي',ed:'حققه وعلق عليه عبد الرازق بن علي بن إبراهيم موسى، دار الضياء'}
   };
   // which commentary each poem has, and its index
-  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=2'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=1'}};
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=2'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=2'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
