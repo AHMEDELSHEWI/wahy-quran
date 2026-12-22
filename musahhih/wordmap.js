@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=13;
+const VER=14;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -71,7 +71,7 @@ function core(D,spec){
         // the middle of a ring is open (its digits are pieces of their own, or thin)
         let mid=0, mn=0; for(let y=Math.round(cy-ry*0.4);y<=cy+ry*0.4;y++) for(let x=Math.round(cx-rx*0.4);x<=cx+rx*0.4;x++){ const X=x-P.xa, Y=y-P.ya; if(X>=0&&Y>=0&&X<P.w){ mn++; if(P.lab[Y*P.w+X]===q.n) mid++; } }
         if(hit/S>=0.78&&mid/Math.max(1,mn)<0.3){ ok=true; break; } }
-      if(ok) out.push([q.x0,q.x1,q.cc/Math.max(1,q.c)]); }
+      if(ok) out.push([q.x0,q.x1,q.cc/Math.max(1,q.c),q.y0,q.y1]); }
     return out.filter(r=>!out.some(o=>o!==r&&o[0]<=r[0]&&o[1]>=r[1]&&(o[1]-o[0])>(r[1]-r[0]))).sort((p,q)=>q[0]-p[0]); }   /* a ring's inner circle is not a second ring */
   // the ink of a line, column by column (the line's middle, so marks above and below do not join the words)
   function profile(i){ const [a,b]=lines[i], ya=Math.round(a+lh*0.18), yb=Math.round(b-lh*0.12), p=new Float32Array(W);
@@ -94,10 +94,33 @@ function core(D,spec){
   // ---- each line's words on its gaps
   const items=[], stat={lines:0,ringsOk:0,ringsWant:0,ringsFound:0,bad:[]}; let EVN=0;   /* bad: lines whose words were not laid with confidence (rings not as the text wants, or too few gaps): a press there asks which word */
   // all the rings of the page are one size: pieces much smaller or larger than most are letters
-  const RG=spec.lines.map((ln,i)=>ln&&!ln.banner?rings(i):[]), ws=RG.flat().map(r=>r[1]-r[0]).sort((u,v)=>u-v), rmed=ws.length?ws[ws.length>>1]:0;
+  const RG=spec.lines.map((ln,i)=>ln&&!ln.banner?rings(i):[]), ws=RG.flat().map(r=>r[1]-r[0]).sort((u,v)=>u-v); let rmed=ws.length?ws[ws.length>>1]:0;
   const RAW=RG.map(g=>g.slice());
+  // Dec 22 (al-Nur p355, Damra's sun-shaped rings): a ring is known by its ornament, not by its width. The round pieces that look most
+  // alike are taken as the page's ring, a picture of it is made from them, and each line is searched for that picture; the group whose
+  // picture agrees best with where the Madinah page has its ayah ends is kept (a riwaya counts a few ends otherwise, not most)
+  const WANT=spec.lines.map(ln=>ln&&!ln.banner?ln.items.filter(t=>t.m).length:0);
+  function tmatch(seeds){ const d=2, ww=seeds.map(o=>o.r[1]-o.r[0]+1).sort((u,v)=>u-v), hh=seeds.map(o=>o.r[4]-o.r[3]+1).sort((u,v)=>u-v), S=ww[ww.length>>1], Hs=hh[hh.length>>1];
+    const gw=Math.max(4,Math.round(S/d)), gh=Math.max(4,Math.round(Hs/d)), T=new Float32Array(gw*gh), at=(x,y)=>{ x=Math.round(x); y=Math.round(y); if(x<0||y<0||x>=W||y>=H) return 0; const j=y*W+x; return ink[j]|col[j]; };
+    let off=0; const offs=[];
+    for(const o of seeds){ const cx=(o.r[0]+o.r[1])/2, cy=(o.r[3]+o.r[4])/2; offs.push((cy-lines[o.i][0])/lh); for(let gy=0;gy<gh;gy++) for(let gx=0;gx<gw;gx++) T[gy*gw+gx]+=at(cx-S/2+gx*d,cy-Hs/2+gy*d)/seeds.length; }
+    offs.sort((u,v)=>u-v); off=offs[offs.length>>1]; let tm=0; for(const v of T) tm+=v; tm/=T.length; let tn=0; for(let k=0;k<T.length;k++){ T[k]-=tm; tn+=T[k]*T[k]; } tn=Math.sqrt(tn)||1;
+    const rg=[], best=[]; let agree=0, lw=0;
+    for(let i=0;i<spec.lines.length;i++){ const ln=spec.lines[i]; if(!ln||ln.banner){ rg.push([]); continue; } const cy0=lines[i][0]+off*lh, xs=[], vs=[];
+      for(let cx=tl-S*0.2;cx<=tr+S*0.2;cx+=d){ let bv=-1; for(let cy=cy0-lh*0.12;cy<=cy0+lh*0.12;cy+=d){ let sv=0, s2=0, sm=0; const x0=cx-S/2, y0=cy-Hs/2;
+          for(let gy=0;gy<gh;gy++){ const yy=Math.round(y0+gy*d); if(yy<0||yy>=H) continue; const row=yy*W; for(let gx=0;gx<gw;gx++){ const xx=Math.round(x0+gx*d); if(xx<0||xx>=W) continue; const v=ink[row+xx]|col[row+xx]; if(v){ sv+=T[gy*gw+gx]; sm++; } } }
+          const n=gw*gh, mu=sm/n, vn=Math.sqrt(sm*(1-mu)*(1-mu)+(n-sm)*mu*mu)||1, c=sv/(tn*vn); if(c>bv) bv=c; }   /* T sums to zero, so the window's own mean drops out of the product */
+        xs.push(cx); vs.push(bv); }
+      const pk=[]; for(let k=0;k<vs.length;k++){ if(vs[k]<0.5) continue; let mx=true; for(let q=Math.max(0,k-Math.round(S*0.6/d));q<=Math.min(vs.length-1,k+Math.round(S*0.6/d));q++) if(vs[q]>vs[k]||(vs[q]===vs[k]&&q<k)){ mx=false; break; } if(mx) pk.push([xs[k],vs[k]]); }
+      const r=pk.map(([cx,v])=>[Math.round(cx-S/2),Math.round(cx+S/2),0,0,0,v]).sort((p,q)=>q[0]-p[0]); rg.push(r); best.push(Math.max(-1,...vs).toFixed(2));
+      if(WANT[i]||r.length){ lw++; if(r.length===WANT[i]) agree++; } }
+    return {rg,agree,lw,S,best}; }
+  { const all=[]; RG.forEach((g,i)=>g.forEach(r=>all.push({i,r,w:r[1]-r[0]})));
+    const cl=[], seen=new Set(); for(const c of all){ const m=all.filter(o=>Math.abs(o.w-c.w)<=c.w*0.15); if(m.length<2) continue; const key=m.map(o=>o.i+':'+o.r[0]).sort().join(); if(seen.has(key)) continue; seen.add(key); cl.push(m); }
+    cl.sort((a,b)=>b.length-a.length); let tb=null; for(const m of cl.slice(0,4)){ const t=tmatch(m); if(!tb||t.agree>tb.agree) tb=t; }
+    if(tb&&tb.agree>=Math.max(2,tb.lw*0.5)){ for(let i=0;i<RG.length;i++) RG[i]=tb.rg[i]; rmed=tb.S; stat.tm='T'+tb.S+' '+tb.agree+'/'+tb.lw+' ['+tb.best.join(' ')+']'; } else stat.tm=tb?'no '+tb.agree+'/'+tb.lw:'none'; }
   stat.rc0=RG.map((g,i)=>g.length?(i+1)+':'+g.map(r=>r[2].toFixed(2)+'/'+(r[1]-r[0])).join(' '):'').filter(Boolean).join(' | ')+' med'+rmed;
-  if(rmed) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>Math.abs((r[1]-r[0])-rmed)<=rmed*0.18+1);
+  if(rmed&&!/^T/.test(stat.tm)) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>Math.abs((r[1]-r[0])-rmed)<=rmed*0.18+1);
   const RELI=RG.flat().length>=3;   /* the ring reader works on this page */
   // the rings of a page are printed in one colour: where most are coloured (Damra's gold), a black round letter is not a ring (Dec 22: «فما» and «سنا» on al-Nur p355 were taken for rings and the words after them were lost)
   const rcf=RG.flat().map(r=>r[2]), RCOL=rcf.filter(v=>v>0.5).length>=3&&rcf.filter(v=>v>0.5).length>=rcf.length*0.6; stat.rcf=RG.map((g,i)=>g.length?(i+1)+':'+g.map(r=>r[2].toFixed(2)+'/'+(r[1]-r[0])).join(' '):'').filter(Boolean).join(' | ')+(RCOL?' C':''); if(RCOL) for(let i=0;i<RG.length;i++) RG[i]=RG[i].filter(r=>r[2]>0.3);
