@@ -297,11 +297,11 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     while(a.i>0){ const p=L[a.i-1], l=L[a.i]; if(p.leaf===l.leaf&&p.c===l.c&&!p.tall&&p.y0<l.y0&&p.y1>l.y0+15) a.i--; else break; }
     // (S.qup: the height given can stand on the second or third line of the ayat quoted at a passage's head: the cut starts at the line above it that opens with «قوله تعالى»; when it stands on such a line itself, only at one that quotes the ayah's own first words)
     let up0=null; // (read from the page's lines with none left out: the ayat in the mushaf's letters are read so badly that their line can pass for noise)
-    if(S.qup&&o.y!=null&&fi<0){ const D=R[leaves.indexOf(L[a.i].leaf)], X=D&&D.status==='fulfilled'?lines(S,D.value,L[a.i].leaf,null).filter(l=>l.c===L[a.i].c):[], W=norm(o.AY(o.s,o.f)||'').split(' ').filter(Boolean).slice(0,4), T=tri(W);
+    if(S.qup&&o.y!=null&&fi<0){ const D=R[leaves.indexOf(L[a.i].leaf)], X=D&&D.status==='fulfilled'?lines(S,D.value,L[a.i].leaf,null).filter(l=>S.onecol||l.c===L[a.i].c).sort((p,q)=>p.y0-q.y0):[], W=norm(o.AY(o.s,o.f)||'').split(' ').filter(Boolean).slice(0,4), T=tri(W);
       const sc=l=>{ if(!T.size) return 0; const Y=tri(l.w); let n=0; for(const x of T) if(Y.has(x)) n++; return n/T.size; }, kw=l=>/(^| )[^ ]?قوله تعال/.test(l.w.slice(0,5).join(' ')), z0=X.findIndex(l=>Math.abs(l.y0-o.y)<45), z=z0>=0&&X[z0].leaf===o.pg+off&&X[z0].y0<=L[a.i].y0?z0:X.findIndex(l=>l.y0===L[a.i].y0);
       if(z>0){ const c=X[z], k=kw(c), c0=k?sc(c):0; for(let i=z-1;i>=Math.max(0,z-(k?7:5));i--) if(kw(X[i])&&(!k||sc(X[i])>=0.35&&sc(X[i])>=c0-0.25)){ up0=X[i]; break; } }
       if(window.CUTLOG) window.CUTLOG.push({y:o.y,at:L[a.i].y0,c:L[a.i].c,z,W,up:up0&&up0.y0,X:X.map(l=>[l.y0,l.c,kw(l)?1:0,+sc(l).toFixed(2),l.w.slice(0,4).join(' ')])});
-      if(up0) while(a.i>0&&L[a.i-1].leaf===up0.leaf&&L[a.i-1].c===up0.c&&L[a.i-1].y0>=up0.y0) a.i--; }
+      if(up0) while(a.i>0&&L[a.i-1].leaf===up0.leaf&&L[a.i-1].c===L[a.i].c&&L[a.i-1].y0>=up0.y0) a.i--; }
     let end=-1, incl=false, b=null, byLead=false;
     if(o.nx){ b=pin(o.nx,a.i+1)||start(S,L,V2,o.AY,Object.assign({pf:o.nx.s===o.s?o.f:null},o.nx),off,thr,a.i+1);
       if(b.i>a.i){ end=b.i; incl=b.k>0; } else b=null; }
