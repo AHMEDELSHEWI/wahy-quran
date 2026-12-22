@@ -82,7 +82,7 @@
   GH(208,{item:'aakamel18_gmail_20190217_2033',br:['ia801604','ia601604'],dir:'/2/items/aakamel18_gmail_20190217_2033',st:'تذكرة الأريب في تفسير الغريب',n:480,o:-1,last:479,cw:3010,para:60,name:'تذكرة الأريب في تفسير الغريب',ed:'ابن الجوزي، تحقيق طارق فتحي السيد، دار الكتب العلمية'});
   GH(327,{item:'TMI0120',br:['ia800107','ia600107'],dir:'/16/items/TMI0120',st:'TMI0120',n:506,o:-1,last:505,cw:1010,para:40,rot:{310:1},name:'التبيان في تفسير غريب القرآن',ed:'ابن الهائم، تحقيق ضاحي عبد الباقي محمد، دار الغرب الإسلامي، الطبعة الأولى ٢٠٠٣م'});
   // which commentary each poem has, and its index
-  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'},sakhawi:{b:'sharh-khatib',ix:'data/sharh-sakhawi.json?v=1',lb:'ضابط السخاوي من «هداية المرتاب»'}};
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'},sakhawi:{b:'sharh-khatib',ix:'data/sharh-sakhawi.json?v=2',lb:'ضابط السخاوي من «هداية المرتاب»'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
