@@ -351,6 +351,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(S.py&&o.y!=null){ const p=P[0], q=P[P.length-1]; if(p.leaf===o.pg+off&&p.y0>o.y) p.y0=o.y; if(o.nx&&o.nx.y!=null&&q.leaf===o.nx.pg+off&&o.nx.y-60>q.y0) q.y1=o.nx.y-50; }
     const out=[]; P.forEach((p,k)=>{ out.push([p.leaf,Math.max(0,p.x0-14),Math.max(0,p.y0-14),p.x1+14,p.y1+14]);
       if(S.notes&&(!P[k+1]||P[k+1].leaf!==p.leaf)) for(const n of notesOf(PG[p.leaf],L.slice(a.i,incl?end+1:end).filter(l=>l.leaf===p.leaf))) out.push(n); });
+    // (S.tp: a book whose surahs open after a title page of their own and a blank one: these are no part of the surah before)
+    if(S.tp&&o.nx&&o.nx.s!==o.s&&o.nx.y!=null&&o.nx.y<=700) for(let k=out.length-1;k>0;k--) if(out[k][0]>=o.nx.pg+off-S.tp&&(PG[out[k][0]]||[]).filter(l=>l.w.length>2).length<3) out.splice(k,1);
     if(skip.length) whole(out,skip,PG);
     // (inside a passage of several pages no line is lost: a page after the first is shown from the height at which this book's pages begin, whatever its first
     // line read, and a page between the first and the last of which nothing was read as text is shown whole)
