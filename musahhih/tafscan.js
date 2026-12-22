@@ -49,7 +49,7 @@
       name:'أضواء البيان في إيضاح القرآن بالقرآن',ed:'محمد الأمين الشنقيطي، بإشراف بكر بن عبد الله أبو زيد، دار عطاءات العلم ودار ابن حزم'},
     // Zad al-Masir by Ibn al-Jawzi, Qatar's Ministry of Awqaf and al-Dar al-Shamiyya 2021 (archive.org item 8_20240822_20240822_2324): data/zad-idx.json by ik-builder.html?book=zm; every surah opens at the head of a page
     'tafsir-ibn-al-jawzi':{item:'8_20240822_20240822_2324',br:['ia801901','ia601901'],dir:'/16/items/8_20240822_20240822_2324',
-      vols:VOLS_ZM,vstem:v=>'زاد المسير في علم التفسير '+v,ik:'data/zad-idx.json?v=2',al:1,cut:1,vocab:'tafsir-ibn-al-jawzi',nofst:1,htop:600,tend:1,onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
+      vols:VOLS_ZM,vstem:v=>'زاد المسير في علم التفسير '+v,ik:'data/zad-idx.json?v=2',al:1,cut:1,vocab:'tafsir-ibn-al-jawzi',nofst:1,htop:660,ttop:700,cw:2960,tend:1,onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
       name:'زاد المسير في علم التفسير',ed:'ابن الجوزي، تحقيق مجموعة من الباحثين، وزارة الأوقاف والشؤون الإسلامية بدولة قطر والدار الشامية، الطبعة الأولى ١٤٤٣هـ'},
     // Bada'i' al-Tafsir, the tafsir of Ibn al-Qayyim gathered from his books (archive.org item BEDIUETTEFSR02…): data/ibnqayyim-idx.json by ik-builder.html?book=iq&hd=1, from the book's own headings
     // Ibn Uthaymin: each surah printed is an item of its own on the archive (73 items NN.0_20210520…): data/uthaymin-idx.json by ik-builder.html?book=ut
@@ -123,7 +123,7 @@
     if(B.tab){ const [x0,x1,y0,y1,ex]=B.tab, nq=nn&&nn[1], P=[], el=nq?nq[2]:leaf, ey=nq?(nn[0]===s?nq[3]+ex:Math.min(nq[3],nq[3]-B.tab[5])):y1; for(let l=leaf;l<=Math.min(el,leaf+4);l++){ const a0=l===leaf?Math.max(y0,L[k][3]-16):y0, b0=l===el?Math.min(y1,ey):y1; if(b0-a0>B.tab[6]) P.push([l,x0,a0,x1,b0]); } return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:P.length?P:[[leaf,x0,Math.max(y0,L[k][3]-16),x1,y1]]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
     // the index does not hold, the next passage is cut from where this one ends, a few times at most)
-    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?53:55)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
+    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?54:56)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
       if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1},at?{span:Math.min(S.span,10)}:{}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,to:nx||!S.tend?0:S.vols[v-1][0]-1,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
         if(!r||r.miss||!r.pieces) return {slug,leaf};
         if(S.htop&&y===200&&r.pieces[0][2]>S.htop) r.pieces[0][2]=S.htop;   // (the surah's name is drawn, not read as a line: from the head of the page)
