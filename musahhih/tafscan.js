@@ -44,8 +44,13 @@
       name:'التفسير الوسيط للقرآن الكريم',ed:'محمد سيد طنطاوي، دار المعارف'},
     // Adwa' al-Bayan, Dar Ata'at al-Ilm / Ibn Hazm (archive.org item adwaa_bayan): the author's own seven volumes, to the end of al-Mujadala; data/adwa-idx.json by ik-builder.html?book=ad
     'adwa-al-bayan':{item:'adwaa_bayan',br:['ia801404','ia601404'],dir:'/29/items/adwaa_bayan',
-      vols:VOLS_AD,vstem:v=>'adwaa_'+v,ik:'data/adwa-idx.json?v=2',cut:1,vocab:'adwa-al-bayan',sparse:1,lastS:58,lastT:'وقف المؤلف رحمه الله في تفسيره عند آخر سورة المجادلة، فلا صفحات لهذه السورة في الكتاب. اختر تفسيرًا آخر.',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
+      vols:VOLS_AD,vstem:v=>'adwaa_'+v,ik:'data/adwa-idx.json?v=3',al:1,cut:1,vocab:'adwa-al-bayan',sparse:1,lastS:58,lastT:'وقف المؤلف رحمه الله في تفسيره عند آخر سورة المجادلة، فلا صفحات لهذه السورة في الكتاب. اختر تفسيرًا آخر.',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
       name:'أضواء البيان في إيضاح القرآن بالقرآن',ed:'محمد الأمين الشنقيطي'},
+    // Bada'i' al-Tafsir, the tafsir of Ibn al-Qayyim gathered from his books (archive.org item BEDIUETTEFSR02…): data/ibnqayyim-idx.json by ik-builder.html?book=iq&hd=1, from the book's own headings
+    // (not shown until its index is made) 
+    '_iq':{item:'BEDIUETTEFSR02IbnQajjimElDewzijje',br:['ia803209','ia903209'],dir:'/27/items/BEDIUETTEFSR02IbnQajjimElDewzijje',
+      vols:[[464,1],[479,-1],[486,-1]],vstem:v=>"BEDĀI'U ET-TEFSĪR   0"+v+'   -   Ibn Qajjim el-Džewzijje',ik:'data/ibnqayyim-idx.json?v=1',al:1,pick:1,sparse:1,cut:1,vocab:'tafsir-ibn-al-qayyim',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:40,head:235,
+      name:'بدائع التفسير الجامع لما فسّره الإمام ابن قيّم الجوزية',ed:'جمع يسري السيد محمد، راجعه صالح أحمد الشامي، دار ابن الجوزي'},
     'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
     ,
     // a commentary on a poem: its index (data/sharh-*.json) gives, per bayt, the passage that explains it, already cut
@@ -79,8 +84,10 @@
     if(!r||r.miss||!r.pieces) return {slug,leaf:g.pg+S.off};
     keep(key,r.pieces); return {slug,from:g.f,to:g.t,pieces:r.pieces}; }
   // a book of several volumes: [first ayah of each passage, volume, leaf of the scan]
-  function vol(slug,v){ const B=SCANS[slug], k=slug+'#'+v; if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,v,stem:B.vstem(v),off:B.vols[v-1][1],last:B.vols[v-1][0]-1-B.vols[v-1][1]}); return k; }
-  async function many(book,s,a){ const B=SCANS[book]; if(B.lastS&&s>B.lastS) return {none:B.lastT}; const I=await index(B.ik), L=I[s-1]||[]; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
+  function vol(slug,v){ const B=SCANS[slug], k=slug+'#'+v; if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,v,stem:B.vstem(v),off:B.vols[v-1][1],last:B.vols[v-1][0]-1-B.vols[v-1][1]},B.vat?B.vat[v]:{}); return k; }
+  // (a book whose every volume is an item of its own on the archive: [volume, item, servers, folder, file name, leaves, first page's shift])
+  async function vats(B){ if(!B.vj||B.vat) return; const J=await index(B.vj), at={}, vs=[]; for(const x of J){ at[x[0]]={item:x[1],br:x[2].split('+'),dir:x[3],stem:x[4]}; vs[x[0]-1]=[x[5],x[6]]; } B.vols=vs; B.vat=at; }
+  async function many(book,s,a){ const B=SCANS[book]; if(B.lastS&&s>B.lastS) return {none:B.lastT}; await vats(B); const I=await index(B.ik), L=I[s-1]||[]; if(!L.length&&B.gapT) return {none:B.gapT}; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
     // (a book that does not speak of every ayah: its own text tells whether it has words on this one, and which ayat share them)
     let ge=0;
     // (an index laid word by word along the book: each entry holds the passage's first line and its last ayah; an ayah in none of
