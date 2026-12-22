@@ -1,0 +1,151 @@
+// tafscan.js: the tafsir books as the printed, edited edition's own scanned pages (his rule «الطبعة المصورة المحققة»), used by the
+// word panel (tafsir.js) and the encyclopedia (mawsua.html) alike. The pages stay on archive.org and are kept on the phone once seen.
+// A book that prints the mushaf page with its tafsir beside it shows that page; any other book shows only the passage of the ayah,
+// cut out of its pages on the device (cutter.js), and a tap opens the whole page with the pages before and after it.
+(function(){
+  'use strict';
+  const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const VOLS_BG=[[359,-1],[317,-1],[381,-1],[398,-1],[433,-1],[427,-1],[459,-1],[655,-1]];
+  const VOLS_TB=[742,765,774,722,742,744,742,768,700,693,720,671,763,693,665,662,701,666,675,684,623,687,625,764].map(n=>[n,-1]);
+  const VOLS_IK=[[551,-1],[531,-1],[484,-1],[404,-1],[434,-1],[510,-1],[498,-1],[482,-1],[463,-1],[534,-1],[390,-1],[369,-1],[568,-1],[538,-1],[392,-1]];
+  const SCANS={
+    'ar-tafsir-muyassar':{item:'ozkorallh_20181029_2134',br:['ia803101','ia903101'],dir:'/18/items/ozkorallh_20181029_2134',stem:'ar_tafseer_meesr_b',off:-1,last:604,name:'التفسير الميسر',ed:'نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة'},
+    'ar-tafsir-al-mukhtasar':{item:'tafseer_201605',br:['ia800807','ia600807'],dir:'/7/items/tafseer_201605',stem:'tafseer',off:-1,last:604,name:'المختصر في التفسير',ed:'مركز تفسير للدراسات القرآنية، الطبعة الثانية، بهامش مصحف المدينة'},
+    // a book with its own pages: data/saadi-pages.json gives, per surah, [first ayah of each passage, printed page]
+    // (built from al-Shamela's table of contents of the same edition, book 42)
+    // a book in several volumes: data/ibnkathir-idx.json gives, per surah, [first ayah of each passage, volume, leaf of the scan]
+    // (found by ik-builder.html from the archive's own OCR of the 15 volumes and the open text of Ibn Kathir)
+    'ar-tafsir-ibn-kathir':{item:'tkather13_202512',br:['ia800401'],sub:'تفسير ابن كثير - ط أولاد الشيخ',dir:'/28/items/tkather13_202512/تفسير ابن كثير - ط أولاد الشيخ',
+      vols:VOLS_IK,vstem:v=>'tkather'+String(v).padStart(2,'0'),ik:'data/ibnkathir-idx.json?v=1',cut:1,vocab:'ar-tafsir-ibn-kathir',lead:1,tall:1,fgap:1,ctop:1,notes:1,span:20,head:215,
+      name:'تفسير القرآن العظيم (تفسير ابن كثير)',ed:'طبعة أولاد الشيخ للتراث، محققة مع تخريج الأحاديث والآثار والحكم عليها'},
+    // al-Baghawi, Dar Tayba edition: data/baghawi-idx.json made the same way by ik-builder.html?book=bg (85% of passages found)
+    'ar-tafsir-al-baghawi':{item:'quran-tafsir-baghawi-pdf',br:['ia800809','ia600809'],dir:'/6/items/quran-tafsir-baghawi-pdf',
+      vols:VOLS_BG,vstem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0'),ik:'data/baghawi-idx.json?v=1',cut:1,vocab:'ar-tafsir-al-baghawi',onecol:1,qfirst:1,lead:1,fgap:1,ctop:1,notes:1,span:20,head:275,
+      name:'معالم التنزيل (تفسير البغوي)',ed:'تحقيق محمد عبد الله النمر وعثمان جمعة ضميرية وسليمان مسلم الحرش، دار طيبة'},
+    // al-Tabari, Hajr edition ed. al-Turki (archive.org item elshandawily14829): data/tabari-idx.json by ik-builder.html?book=tb
+    'ar-tafsir-al-tabari':{item:'elshandawily14829',br:['ia801600','ia601600'],dir:'/5/items/elshandawily14829',
+      vols:VOLS_TB,vstem:v=>'جامع البيان عن تأويل آي القرآن تفسير الطبري المحقق عبد الله بن عبد المحسن التركي الجزء '+v+' ',ik:'data/tabari-idx.json?v=1',cut:1,vocab:'ar-tafsir-al-tabari',onecol:1,hq:1,fpitch:1,lead:1,fgap:1,ctop:1,notes:1,span:30,head:200,
+      name:'جامع البيان عن تأويل آي القرآن (تفسير الطبري)',ed:'تحقيق عبد الله بن عبد المحسن التركي، دار هجر'},
+    'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
+  };
+
+  // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
+  let D=null, DP=null, IX=null, LEN=null, QW=null;
+  function use(d){ if(d&&d.ayat&&d!==D){ D=d; IX={}; LEN={}; QW=null; d.ayat.forEach((x,i)=>{ IX[x.s+':'+x.a]=i; LEN[x.s]=Math.max(LEN[x.s]||0,x.a); }); } return D; }
+  async function data(){ if(D) return D; if(!DP) DP=fetch('data/hafs.json?v=2').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ DP=null; throw e; }); return use(await DP); }
+  const suraLen=s=>LEN[s], ayText=(s,a)=>{ const x=D.ayat[IX[s+':'+a]]; return x&&x.u; };
+  function pageOf(s,a){ const n=IX[s+':'+a]+1, P=D.pages; let p=1; while(p<604&&P[p+1]<=n) p++; return p; }
+  function quranW(){ if(!QW){ QW=new Set(); for(const x of D.ayat) for(const w of Cutter.norm(x.u).split(' ')) QW.add(w); } return QW; }
+  const IDX={}; function index(u){ if(!IDX[u]) IDX[u]=fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete IDX[u]; throw e; }); return IDX[u]; }
+  const keep=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }, kept=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
+  const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+
+  // ---------- where the ayah's passage is, and its pieces ----------
+  // a book of one volume with its own page index (al-Sa'di): [first ayah of each passage, printed page]
+  async function one(slug,s,a){ const S=SCANS[slug], I=await index(S.idx), L=I[s-1]||[]; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
+    if(k<0) return {slug,leaf:(L.length?L[0][1]:1)+S.off};
+    const g={s,f:L[k][0],t:k+1<L.length?L[k+1][0]-1:suraLen(s),pg:L[k][1]}, key='mus.cut36s.'+slug+'.'+s+':'+g.f, c=kept(key);
+    if(c) return {slug,from:g.f,to:g.t,pieces:c};
+    let nx=null; if(k+1<L.length) nx={s,f:L[k+1][0],t:k+2<L.length?L[k+2][0]-1:suraLen(s),pg:L[k+1][1]};
+    else if(I[s]&&I[s].length){ const M=I[s]; nx={s:s+1,f:M[0][0],t:M.length>1?M[1][0]-1:suraLen(s+1),pg:M[0][1]}; }
+    let r=null; try{ r=await wait(Cutter.cut({S,AY:ayText,quran:quranW(),s,f:g.f,t:g.t,pg:g.pg,nx}),12000); }catch(e){}
+    if(!r||r.miss||!r.pieces) return {slug,leaf:g.pg+S.off};
+    keep(key,r.pieces); return {slug,from:g.f,to:g.t,pieces:r.pieces}; }
+  // a book of several volumes: [first ayah of each passage, volume, leaf of the scan]
+  function vol(slug,v){ const B=SCANS[slug], k=slug+'#'+v; if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,v,stem:B.vstem(v),off:B.vols[v-1][1],last:B.vols[v-1][0]-1-B.vols[v-1][1]}); return k; }
+  async function many(book,s,a){ const B=SCANS[book], I=await index(B.ik), L=I[s-1]||[]; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
+    if(k<0) return null;
+    let [f,v,leaf]=L[k]; const slug=vol(book,v), S=SCANS[slug]; let t=k+1<L.length?L[k+1][0]-1:suraLen(s);
+    let nx=null; const nn=k+1<L.length?[s,L[k+1]]:(I[s]&&I[s][0]?[s+1,I[s][0]]:null);
+    if(nn&&nn[1][1]===v){ const M=I[nn[0]-1], j=M.indexOf(nn[1]); nx={s:nn[0],f:nn[1][0],t:j+1<M.length?M[j+1][0]-1:suraLen(nn[0]),pg:nn[1][2]}; }
+    // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
+    // the index does not hold, the next passage is cut from where this one ends, a few times at most)
+    for(let hop=0;hop<6;hop++){ const key='mus.cut51.'+slug+'.'+s+':'+f; let c=kept(key);
+      if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,nx,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
+        if(!r||r.miss||!r.pieces) return {slug,leaf};
+        c={p:r.pieces,t:r.t||t,n:r.next||0}; keep(key,c); }
+      if(c.t>=a||!c.n||c.t>=suraLen(s)) return {slug,from:f,to:Math.min(c.t,suraLen(s)),pieces:c.p};
+      f=c.t+1; leaf=c.n; nx=null; }
+    return {slug,leaf}; }
+  const LOG=[];
+  const find=(slug,s,a)=>{ const S=SCANS[slug]; return S.ik?many(slug,s,a):S.idx?one(slug,s,a):Promise.resolve({slug,leaf:pageOf(s,a)+S.off,page:1}); };
+
+  // ---------- the pictures ----------
+  // the archive's own reader gives a page at half its size in a second or two, then the scan's full size takes its place;
+  // its image service and its book reader stand behind it when it does not answer
+  const E=encodeURIComponent, pad=n=>String(n).padStart(4,'0'), inzip=(S,l)=>[...(S.sub?S.sub.split('/'):[]),S.stem+'_jp2.zip',S.stem+'_jp2',S.stem+'_'+pad(l)+'.jp2'];
+  const uDL=(S,l,red)=>'https://archive.org/download/'+S.item+'/'+inzip(S,l).map(E).join('/')+'&ext=jpg&reduce='+red;
+  const uII=(S,l)=>'https://iiif.archive.org/image/iiif/2/'+E(S.item+'/'+inzip(S,l).join('/'))+'/full/max/0/default.jpg';
+  const uBR=(S,l,i)=>'https://'+S.br[i]+'.us.archive.org/BookReader/BookReaderImages.php?zip='+E(S.dir+'/'+S.stem+'_jp2.zip').replace(/%2F/g,'/')+'&file='+E(S.stem+'_jp2/'+S.stem+'_'+pad(l)+'.jp2').replace(/%2F/g,'/')+'&id='+S.item+'&scale=1&rotate=0';
+  const PIC=new Map();
+  const one1=(u,cors)=>new Promise((ok,no)=>{ const im=new Image(); if(cors) im.crossOrigin='anonymous'; im.onload=()=>im.naturalWidth>1?ok(im):no(new Error('empty')); im.onerror=()=>no(new Error('img')); im.src=u; });
+  // the page's address that answered, at half size (big=0) or full size (big=1)
+  function pic(slug,l,big){ const k=slug+'|'+l+'|'+big; if(!PIC.has(k)) PIC.set(k,(async()=>{ const S=SCANS[slug]; let er;
+      for(const [u,c] of [[uDL(S,l,big?0:1),1],[uII(S,l),1],...S.br.map((b,i)=>[uBR(S,l,i),0])]){ try{ const im=await one1(u,c); return {u,c,half:/&reduce=1$/.test(u)}; }catch(e){ er=e; } } throw er; })().catch(e=>{ PIC.delete(k); throw e; }));
+    return PIC.get(k); }
+  function put(img,p){ if(p.c) img.crossOrigin='anonymous'; else img.removeAttribute('crossorigin'); img.dataset.half=p.half?1:0; img.src=p.u; }
+  // a page's (or a piece's) picture: half size first, then full size once it is near the screen
+  const near=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(L=>{ for(const e of L) if(e.isIntersecting){ near.unobserve(e.target); fetchPic(e.target); } },{rootMargin:'1200px 0px'}):null;
+  async function fetchPic(img){ const b=img.closest('[data-tsk]'); if(!b) return; const slug=b.dataset.tsk, l=+img.dataset.l;
+    let small=null; try{ small=await pic(slug,l,0); if(img.isConnected&&img.dataset.big!=='1') put(img,small); img.closest('.tsp').classList.remove('wait'); }catch(e){}
+    if(!img.isConnected) return;
+    try{ const p=await pic(slug,l,1); if(img.isConnected){ img.dataset.big='1'; if(!small||p.u!==small.u) put(img,p); img.closest('.tsp').classList.remove('wait'); } }
+    catch(e){ if(!small&&img.isConnected){ const t=img.closest('.tsp'); t.classList.remove('wait'); t.classList.add('fail'); t.innerHTML='<div class="tsn">لم تُفتح صورة هذه الصفحة الآن، وتحتاج إلى الإنترنت أول مرة. <button type="button" class="tsb" data-ts="again">أعد المحاولة</button></div>'; } } }
+  const watch=el=>el.querySelectorAll('img[data-l]').forEach(i=>near?near.observe(i):fetchPic(i));
+  // the piece's window shows its part of the page's picture (a half-size picture is laid out at the scan's own width)
+  function fit(img){ const [x0,y0,x1,y1]=img.dataset.r.split(',').map(Number), w=x1-x0, full=img.naturalWidth*(img.dataset.half==='1'?2:1);
+    img.style.width=(100*full/w)+'%'; img.style.left=(-100*x0/w)+'%'; img.style.top=(-100*y0/(y1-y0))+'%'; }
+
+  // ---------- on the page ----------
+  function css(){ if(document.getElementById('tafscanCss')) return; const c=document.createElement('style'); c.id='tafscanCss';
+    c.textContent='.tfbox.tfscan{border:0;padding:0;background:#fff;border-radius:0}.tsbox{background:#fff;direction:rtl}.tsh{font-size:16px;font-weight:600;color:#1d6b3a;margin:2px 0 6px;line-height:1.7}'
+      +'.tsp{position:relative;overflow:hidden;background:#fff;direction:ltr;cursor:zoom-in;margin:0 auto}.tsp img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0;border-radius:0;min-height:0}.tsp.cutp img{position:absolute}'
+      +'.tsp.wait{min-height:120px}.tsp.wait::after{content:"جارٍ تحميل صفحة الكتاب…";position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#5d6b64;direction:rtl}.tsp.fail{aspect-ratio:auto!important;cursor:default}'
+      +'.tsp.note{border-top:1px solid #8a8a8a;margin-top:6px;padding-top:0}.tspn{font-size:13px;color:#5d6b64;text-align:center;margin:2px 0 10px}.tsn{font-size:15px;color:#5d6b64;line-height:1.8;padding:8px 0;direction:rtl}'
+      +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}'
+      +'#tsZ{border:0;padding:0;margin:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#fff;color:#1d3b28;overflow:hidden}#tsZ[open]{display:flex;flex-direction:column}#tsZ::backdrop{background:#fff}'
+      +'.tszb{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));border-bottom:1px solid #e3ebe5;direction:rtl}.tszb span{flex:1;text-align:center;font-size:15px;line-height:1.5}.tszb button{font:inherit;font-size:15px;min-width:44px;min-height:42px;padding:6px 12px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}.tszb button:disabled{opacity:.35}'
+      +'.tszv{flex:1;overflow:auto;direction:ltr;-webkit-overflow-scrolling:touch}.tszv .tsp{width:100%;min-height:60vh}.tszv.big .tsp{width:220%;cursor:zoom-out}';
+    document.head.appendChild(c); }
+  const where=(S,l)=>(S.v?'المجلد '+AR(S.pv?S.pv[S.v-1]:S.v)+'، ':'')+'صفحة '+AR(l-S.off);
+  const FIRST=3;   // a long passage shows its first pages, the rest on a tap
+  function html(slug,r){ const S=SCANS[slug], src='<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة.</div>';
+    if(!r.pieces) return '<div class="tsbox" data-tsk="'+slug+'">'+(r.page?'':'<div class="tsh">'+esc(S.name.split(' (')[0])+'، '+where(S,r.leaf)+'</div>')
+      +'<div class="tsp wait" data-ts="zoom" data-l="'+r.leaf+'"><img alt="'+esc(S.name)+'، '+where(S,r.leaf)+'" data-l="'+r.leaf+'"></div>'
+      +(r.page?'':'<div class="tsn">موضع الآية في هذه الصفحة أو ما يليها.</div>')+src+'</div>';
+    const G=[]; for(const p of r.pieces){ const q=G[G.length-1]; if(q&&q[0][0]===p[0]) q.push(p); else G.push([p]); }
+    const pg=g=>g.map(([l,x0,y0,x1,y1,nt])=>'<div class="tsp cutp wait'+(nt?' note':'')+'" data-ts="zoom" data-l="'+l+'" style="aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
+    const n=G.length>FIRST+1?FIRST:G.length, lbl=r.from===r.to?'الآية '+AR(r.from):'من الآية '+AR(r.from)+' إلى الآية '+AR(r.to), m=G.length-n;
+    return '<div class="tsbox" data-tsk="'+slug+'"><div class="tsh">'+esc(S.name.split(' (')[0])+': '+lbl+'</div>'+G.slice(0,n).map(pg).join('')
+      +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+AR(m)+' '+(m<11?'صفحات':'صفحة')+')</button><template>'+G.slice(n).map(pg).join('')+'</template>':'')+src+'</div>'; }
+
+  // the whole page, with the pages before and after it
+  let Z=null;
+  function zoom(slug,l){ css(); if(!Z){ Z=document.createElement('dialog'); Z.id='tsZ';
+      Z.innerHTML='<div class="tszb"><button type="button" data-tz="-1">السابقة</button><span></span><button type="button" data-tz="1">التالية</button><button type="button" data-tz="0" aria-label="إغلاق">✕</button></div><div class="tszv" data-tsk=""><div class="tsp"></div></div>';
+      document.body.appendChild(Z); const V=Z.querySelector('.tszv');
+      Z.addEventListener('click',ev=>{ ev.stopPropagation(); const b=ev.target.closest('[data-tz]'); if(b){ if(b.dataset.tz==='0') Z.close(); else zshow(Z._s,Z._l+(+b.dataset.tz)); return; }
+        if(ev.target.closest('[data-ts=again]')){ zshow(Z._s,Z._l); return; }
+        if(ev.target.tagName==='IMG'){ const r=ev.target.getBoundingClientRect(), fx=(ev.clientX-r.left)/r.width, fy=(ev.clientY-r.top)/r.height, big=V.classList.toggle('big'), q=ev.target.getBoundingClientRect(); if(big){ V.scrollLeft=fx*q.width-V.clientWidth/2; V.scrollTop=fy*q.height-V.clientHeight/2; } } }); }
+    zshow(slug,l); try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } Z.classList.remove('tdrop'); }
+  function zshow(slug,l){ const S=SCANS[slug], V=Z.querySelector('.tszv'); Z._s=slug; Z._l=l; V.dataset.tsk=slug; V.classList.remove('big'); V.scrollTop=0;
+    Z.querySelector('span').textContent=S.name.split(' (')[0]+'، '+where(S,l); Z.querySelector('[data-tz="-1"]').disabled=l<=0; Z.querySelector('[data-tz="1"]').disabled=l>=S.last+S.off;
+    V.innerHTML='<div class="tsp wait"><img alt="" data-l="'+l+'"></div>'; fetchPic(V.querySelector('img')); }
+
+  document.addEventListener('load',e=>{ const im=e.target; if(im&&im.tagName==='IMG'&&im.dataset&&im.dataset.r&&im.closest('.tsp')) fit(im); },true);
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ts]'); if(!b) return; const box=b.closest('[data-tsk]'); if(!box||b.closest('#tsZ')) return; e.stopPropagation();
+    if(b.dataset.ts==='zoom'){ if(!b.classList.contains('fail')) zoom(box.dataset.tsk,+b.dataset.l); }
+    else if(b.dataset.ts==='rest'){ const t=b.nextElementSibling, f=t.content.cloneNode(true), n=[...f.querySelectorAll('img[data-l]')]; b.replaceWith(f); t.remove(); n.forEach(i=>near?near.observe(i):fetchPic(i)); }
+    else if(b.dataset.ts==='again'&&box._re) box._re(); },true);
+
+  // fills el with the book's own page for the ayah; ok() tells whether el still waits for this book (another may have been chosen)
+  async function fill(el,slug,s,a,ok){ css(); ok=ok||(()=>el.isConnected); const S=SCANS[slug];
+    el.innerHTML='<div class="tsn">جارٍ فتح '+esc(S.name.split(' (')[0])+'…</div>'; let r;
+    try{ await data(); r=await find(slug,s,a); }catch(e){ LOG.push(String(e&&e.stack||e)); if(ok()) el.innerHTML='<div class="tsn">يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return null; }
+    if(!ok()) return null;
+    if(!r){ el.innerHTML='<div class="tsn">لا يوجد في هذا الكتاب كلام عن هذه الآية. اختر تفسيرًا آخر.</div>'; return null; }
+    el.innerHTML=html(r.slug,r); const box=el.querySelector('.tsbox'); box._re=()=>fill(el,slug,s,a,ok); watch(el); return r; }
+
+  window.TafScan={BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic}};
+})();

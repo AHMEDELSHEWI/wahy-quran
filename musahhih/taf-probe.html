@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>taf probe</title>
+<style>body{margin:8px;background:#fff;font:17px system-ui}pre{direction:ltr;white-space:pre-wrap;font-size:12px;margin:0}</style></head><body><pre id="o"></pre><div id="b"></div>
+<script src="cutter.js?v=58"></script><script src="tafscan.js?v=1"></script>
+<script>
+// A test page, not part of the program: ?b=book&a=2:255,20:60 shows the book's cut for each ayah, with the time of its pictures.
+// &txt=1 only the pieces found; &fresh=1 forgets the cuts kept on this device first; &w=500 the width of the column
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), log=x=>o.textContent+=x+'\n', t0=performance.now(), ms=()=>Math.round(performance.now()-t0);
+if(P.has('fresh')) for(const k of Object.keys(localStorage)) if(k.startsWith('mus.cut')) localStorage.removeItem(k);
+if(P.get('w')) document.getElementById('b').style.width=P.get('w')+'px';
+document.addEventListener('load',e=>{ const i=e.target; if(i.tagName==='IMG'&&i.dataset.l) log('  img '+i.dataset.l+' '+(i.dataset.big==='1'?'full':'half')+' '+i.naturalWidth+'x'+i.naturalHeight+' at '+ms()); },true);
+(async()=>{ const b=P.get('b')||'ar-tafsir-as-saadi'; for(const x of (P.get('a')||'20:60').split(',')){ const [s,a]=x.split(':').map(Number);
+  try{ if(P.has('txt')){ await TafScan.data(); const r=await TafScan.find(b,s,a); log(x+' '+JSON.stringify(r)+' at '+ms()); }
+    else { const d=document.createElement('div'); document.getElementById('b').append(d); const r=await TafScan.fill(d,b,s,a); log(x+' '+JSON.stringify(r)+' at '+ms()); } }catch(e){ log(x+' ERR '+e); } }
+  log('LOG '+TafScan.log.join('\n')); log('DONE'); })();
+</script></body></html>
