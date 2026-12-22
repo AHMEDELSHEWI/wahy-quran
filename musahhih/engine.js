@@ -463,6 +463,8 @@
       const idx = []; for (let i = 0; i < map.length; i++) if (map[i] >= e.uth[0] && map[i] < e.uth[1]) idx.push(i);
       const b = BAR[barOf(e)], m = weigh(e, tm, lp, V, T, vocab);
       if (m == null) { out.push({ ...e, sev: 'yellow' }); continue; }
+      // a letter cannot lose its vowel before a doubled or a resting letter: no tongue says it, so the model only failed to write the vowel
+      if (e.kind === 'haraka' && e.g != null && (e.got || '').length === 1 && (e.exp || '').length === 2 && e.exp[0] === e.got) { const nx = groups[e.g + 1] || ''; if (nx && (nx.length === 1 || nx[1] === nx[0])) continue; }
       e.weight = Math.round(m * 10) / 10; e.check = Math.round(100 / (1 + Math.exp(Math.max(-9, Math.min(9, m))))) / 100;
       if (m < b[1]) { if (PIT && e.op !== 'insert' && m >= b[1] - 1.5) { let p = false; try { p = PIT(ay, e); } catch (x) {} if (p) out.push({ ...e, sev: 'yellow', pit: 1 }); } continue; }
       let red = m >= b[0];
@@ -768,7 +770,7 @@
         if (nx >= 0) { this.ai = nx; this.c = this.cc = 0; this.f0 = from; this.ayS = from; this.ayG0 = 0; if (nx !== this.basm) this.prior = nx; }
         else { this.mode = 'search'; this.f0 = Math.min(S.end, endAbs + 0.05 * SR); this.cand = null; out.events.push({ t: 'search' }); }
         S.drop(this.f0 - SR);
-      } else if (S.end - this.f0 > (ge > c0 ? 60 : 12) * SR && inp.end - this.f0 > 8 * SR) { this.f0 = S.end - 9 * SR; this.cc = this.c; }
+      } else if (S.end - this.f0 > (ge > c0 ? 40 : 12) * SR && inp.end - this.f0 > 8 * SR) { this.f0 = S.end - 9 * SR; this.cc = this.c; }
       return out;
     }
   }
