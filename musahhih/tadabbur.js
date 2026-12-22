@@ -46,7 +46,7 @@ window.Tadabbur = (() => {
   }
   // كلمات الشيخ وجدان العلي ومقاطعه: «سورة:آية» ← عناصرها، المقاطع أولًا
   let WJ = new Map(), WLOAD = null;
-  function wload() { return WLOAD || (WLOAD = fetch('data/wijdan.json?v=4').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { const m = new Map(), add = (x, o) => { for (const k of x.k) { if (!m.has(k)) m.set(k, []); m.get(k).push(o); } };
+  function wload() { return WLOAD || (WLOAD = fetch('data/wijdan.json?v=5').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { const m = new Map(), add = (x, o) => { for (const k of x.k) { if (!m.has(k)) m.set(k, []); m.get(k).push(o); } };
       for (const v of j.v) add(v, { id: 'wv' + v.i, c: WC, v, t: '«' + v.n + '»', au: 'وجدان العلي', bk: '', web: v.p });
       for (const t of j.t) add(t, { id: 'wt' + t.i, c: WC, w: 1, t: t.t, au: 'وجدان العلي', bk: '', web: 'https://kalemtayeb.com/hekam/' + t.s });
       WJ = m; return m; }).catch(e => { WLOAD = null; return WJ; })); }
@@ -72,6 +72,7 @@ window.Tadabbur = (() => {
 .tdb .card video{display:block;width:100%;max-height:62vh;border-radius:10px;background:#f4faf6}
 .tdb .card .vt{font-size:20px;font-weight:600;color:#1f5f35;line-height:1.7}
 .tdb .card .play{font:inherit;font-size:17px;padding:10px 16px;border-radius:12px;border:0;background:var(--green);color:#fff;margin-top:8px}
+.wjb>div,.tdb .card{scroll-margin-top:10px}
 .wjb .vt{font-size:19px;font-weight:600;color:#1f5f35;line-height:1.7}
 .wjb .play{font:inherit;font-size:18px;width:100%;min-height:48px;box-sizing:border-box;text-align:center;padding:10px 16px;border-radius:12px;border:0;background:var(--green);color:#fff;margin:4px 0 8px}
 .wjb video{display:block;width:100%;max-height:56vh;border-radius:10px;background:#f4faf6;margin:4px 0 8px}
@@ -124,7 +125,7 @@ window.Tadabbur = (() => {
       v.src = S[n]; const p = v.play(); if (p && p.catch) p.catch(() => {}); if (n < S.length - 1) tm = setTimeout(() => { if (!v.readyState) next(); }, 20000); };
     v.addEventListener('loadeddata', () => { ok = true; clearTimeout(tm); m.remove(); });
     v.addEventListener('error', () => { if (v.getAttribute('src')) { at = v.currentTime || at; ok = false; next(); } });
-    v.addEventListener('loadedmetadata', () => { if (at > 1) v.currentTime = at; });   // انقطع الاتصال في أثنائه: يُكمل من حيث وقف
+    v.addEventListener('loadedmetadata', () => { if (at > 1) v.currentTime = at; box.parentElement.scrollIntoView({ block: 'start' }); });   // انقطع الاتصال في أثنائه: يُكمل من حيث وقف
     // أُغلقت النافذة أو تغيّرت الكلمة أو القسم: يسكت المقطع
     v.addEventListener('timeupdate', () => { if (v.paused || document.fullscreenElement) return; if (!v.isConnected) { v.pause(); v.removeAttribute('src'); v.load(); } else if (!v.getClientRects().length) v.pause(); });
     next(); }
