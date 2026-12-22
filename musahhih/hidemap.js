@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=16;
+const VER=17;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -25,7 +25,9 @@ function frame(D,F){ const {W,H}=D, paper=paperOf(D), m=mask(D,paper), gap=Math.
   const lim=Math.max(best.B,...R.filter(g=>g.v>0.72).map(g=>g.b)), low=R.filter(g=>g.v>0.72&&g.a>lim-best.w*0.135); let bot=low.length?low[0].a:Math.min(H,best.B), ob=low.length?low[low.length-1].b:best.B;
   const tops=R.filter(g=>g.v>0.72&&g.b<best.A+best.w*0.2); let top=tops.length?tops[tops.length-1].b:best.A; const T0=top;
   if(F.lr){ const t=bot-15*F.lr*best.w; let d=1e9,q=null; for(const g of tops) if(Math.abs(g.b-t)<d){ d=Math.abs(g.b-t); q=g.b; } top=q!=null&&d<F.lr*best.w*0.45?q:t; }
-  return {l:best.l,r:best.r,t:top,b:bot,w:best.w,ol,or,ot:Math.min(best.A,tops.length?tops[0].a:1e9),ob:Math.max(best.B,ob),R,T0,A:best.A,paper,m}; }
+  // the inner rule itself, where it is seen just under the frame's upper end (alone, or run together with the band above it): the text starts there
+  if(F.cut) for(const g of tops) if(g.b>top&&g.b-top<best.w*0.078&&(Math.abs(g.b-best.A)<best.w*0.02||(g.v>0.97&&g.b>best.A&&g.b<best.A+best.w*0.08))) top=g.b;
+  return {l:best.l,r:best.r,t:top,b:bot,w:best.w,ol,or,ot:Math.min(best.A,tops.length?tops[0].a:1e9),ob:Math.max(best.B,ob),R,T0,paper,m}; }
 // an edition whose frame always stands at one place on the page (F.n: its inside as shares of the page): the rules nearest that place are taken, and where none shows, the place itself
 function frameAt(D,F,V,VA,VB,m,paper,gap,K){ const {W,H}=D,n=F.n,wN=(n[2]-n[0])*W,hN=(n[3]-n[1])*H, G=groups(V,v=>v>hN*0.55); let bs=1e9,L=-1,Rr=-1; const near=(x,q)=>Math.abs(x-q)<W*0.06;
   for(const l of G) for(const r of G){ if(r.a<=l.b) continue; const a=l.b-K+1,b=r.a+K-1,dw=Math.abs(b-a-wN)/wN; if(dw>0.035||!near(a,n[0]*W)||!near(b,n[2]*W)) continue; const e=dw*4+Math.abs(a-n[0]*W)/W; if(e<bs){ bs=e; L=l; Rr=r; } }
@@ -68,7 +70,7 @@ function read(D,o){ const {W,H}=D, F=o.F||{}, fr=frame(D,F), N=(x,y)=>[+(x/W).to
   (o.lines||[]).forEach((ln,i)=>{ if(!ln||ln[0]!=='S') return; const yc=fr.t+(i+.5)*lh; let b=null,bd=1e9; const tops=RU.concat(i===0?[{a:fr.t-1,b:fr.t}]:[]); for(const u of tops) for(const d of RU){ const h=d.b-u.a; if(h<w*0.075||h>w*0.19) continue; const e=Math.abs((u.a+d.b)/2-yc)+Math.abs(h-lh)*0.3; if(e<bd&&Math.abs((u.a+d.b)/2-yc)<lh*0.9){ bd=e; b=[u.a,d.b]; } }
     if(!b){ b=[quiet(yc-lh*0.7,yc-lh*0.35),quiet(yc+lh*0.35,yc+lh*0.7)]; out.st.banGuess=(out.st.banGuess||0)+1; } b=[b[0]-w*0.006,b[1]+w*0.006]; ban.push(b); const nb=(o.lines||[])[i+1]; if(nb&&nb[0]==='B') bas.push([b[1],quiet(b[1]+lh*0.62,b[1]+lh*1.12)]); });
   orn=orn.filter(c=>{ const y=Y(c[2]); return !ban.some(b=>y>b[0]&&y<b[1]); });
-  const L1=(o.lines||[])[0], tr=fr.A&&!(L1&&L1[0]==='S')?RU.filter(g=>g.v>0.72&&g.b>fr.t+2&&g.b-fr.t<lh*0.75&&(Math.abs(g.b-fr.A)<fr.w*0.02||(Math.abs(g.a-fr.A)<fr.w*0.02&&g.b-g.a<fr.w*0.09))):[], T1=tr.length?tr[tr.length-1].b:0; /* the inner rule above the first line: the ornament above it stays in sight */ if(T1) out.ct=ny(T1+1);
+  
   Object.assign(out,{frame:[nx(fr.l),ny(fr.t),nx(fr.r),ny(fr.b)],outer:[nx(fr.ol),ny(fr.ot),nx(fr.or),ny(fr.ob)],orn:orn.map(c=>[nx(X(c[1])),ny(Y(c[2])),+(c[3]*(c.nw||1)/C.s/W).toFixed(6),+(c[3]/C.sy/H).toFixed(6)]),ban:ban.map(b=>b.map(ny)),bas:bas.map(b=>b.map(ny)),pm:paperMap(D,[fr.l,fr.t,fr.r,fr.b],false),pg:paperMap(D,[0,0,W-1,H-1],false)});
   Object.assign(out.st,{how:fr.how,n:orn.length,min:orn.length?+Math.min(...orn.map(c=>c[0])).toFixed(2):0,next:q[orn.length]?+q.filter(c=>!orn.includes(c)&&!ban.some(b=>Y(c[2])>b[0]&&Y(c[2])<b[1])).map(c=>c[0]).concat(0)[0].toFixed(2):0,lr:+((fr.b-fr.T0)/w/15).toFixed(4),lr2:+((fr.b-fr.t)/w/15).toFixed(4)});
   return out; }
@@ -172,7 +174,7 @@ const cells=pm=>{ const c=document.createElement('canvas'); c.width=pm.nx; c.hei
 // the cover over the page. opt: {holes:[[x0,y0,x1,y1] shares of the page shown again], alpha: 0.82 for the faint text}
 function paint(cv,r,opt){ opt=opt||{}; const W=opt.w||1200,H=Math.round(W*r.ar); cv.width=W; cv.height=H; const x=cv.getContext('2d'); x.clearRect(0,0,W,H); x.imageSmoothingEnabled=true; const [a,b,c,d]=r.frame.map((v,i)=>v*(i%2?H:W));
   if(r.run){ const k=W/r.rw,p=new Path2D(); for(let i=0;i<r.run.length;i+=3) p.rect(r.run[i+1]*k,r.run[i]*k,r.run[i+2]*k,k+0.4); x.fill(p); x.globalCompositeOperation='source-in'; x.drawImage(cells(r.pm),a,b,c-a,d-b); x.globalCompositeOperation='source-over'; }
-  else { x.drawImage(cells(r.pm),a,b,c-a,d-b); for(const q of r.ban.concat(r.bas)) x.clearRect(a-1,q[0]*H,c-a+2,(q[1]-q[0])*H); if(r.ct) x.clearRect(a-1,b-2,c-a+2,r.ct*H-b+2); }
+  else { x.drawImage(cells(r.pm),a,b,c-a,d-b); for(const q of r.ban.concat(r.bas)) x.clearRect(a-1,q[0]*H,c-a+2,(q[1]-q[0])*H); }
   const s=sprite(r.t); x.globalCompositeOperation='destination-out'; for(const o of r.orn){ const u=o[2]*W,v=o[3]*H; x.drawImage(s,o[0]*W-(TW/2+1)*u,o[1]*H-(TH/2+1)*v,(TW+2)*u,(TH+2)*v); } x.globalCompositeOperation='source-over';
   // the margins repeat the text's words with their readings, so they are covered with it; the frame, its page number and the line above it stay
   for(const q of r.mg||[]){ x.fillStyle='rgb('+q.slice(4).join()+')'; x.fillRect(q[0]*W,q[1]*H,(q[2]-q[0])*W,(q[3]-q[1])*H); }
