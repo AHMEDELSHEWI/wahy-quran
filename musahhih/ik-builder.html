@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>ik builder</title>
 <style>body{font:13px monospace;margin:8px}#o,#j{white-space:pre-wrap;word-break:break-all}</style><div id="o"></div><div id="j"></div>
-<script src="cutter.js?v=58"></script>
+<script src="cutter.js?v=58"></script><script src="px.js?v=1"></script>
 <script>
 // A test tool, not part of the program. It reads the OCR lines of the 15 volumes of Ibn Kathir (Awlad al-Shaykh edition,
 // archive.org item tkather13_202512) and finds, in order, the page where each of Ibn Kathir's passages starts, by the
@@ -12,7 +12,7 @@ const BK={ik:{item:'tkather13_202512',sub:'تفسير ابن كثير - ط أو�
   // al-Tabari, Hajr edition ed. al-Turki (archive.org item elshandawily14829): volume files named "... الجزء N .pdf"
   tb:{item:'elshandawily14829',sub:'',taf:'ar-tafsir-al-tabari',nv:24,tail:26,noq:1,files:/الجزء (\d+) \.pdf$/},
   // al-Qurtubi, al-Risala edition ed. al-Turki (archive.org item quran-tafsir-qurtubi-pdf)
-  qt:{item:'quran-tafsir-qurtubi-pdf',sub:'',taf:'ar-tafseer-al-qurtubi',nv:24,stem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0')},
+  qt:{item:'quran-tafsir-qurtubi-pdf',sub:'',taf:'ar-tafseer-al-qurtubi',nv:22,stem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0')},
   // al-Jalalayn; Zad al-Masir (Qatar 2021); Adwa' al-Bayan; al-Wasit; Ibn al-Qayyim (Bada'i' al-Tafsir)
   jl:{item:'quran-tafsir-jalalayn-pdf',sub:'',taf:'ar-tafsir-al-jalalayn',nv:1,stem:()=>'tafsir-jalalayn-tafsir'},
   zm:{item:'Zad-Almaseer-Qatar2021',sub:'',taf:'tafsir-ibn-al-jawzi',nv:15,files:/^زاد المسير في علم التفسير (\d+)\.pdf$/},
@@ -37,9 +37,9 @@ async function ocr(S,leaf){ const N=S.br.length; for(let t=0;t<N+1;t++){ const b
   log('vols '+V.map(x=>x.n+'/'+x.off).join(' '));
   // every page's OCR, 12 at a time
   // the lines of each volume are kept in the browser's cache storage, so a second run reads no page again
-  const X=Cutter._, q=[], PL={}, CS=await caches.open('ikb-lines-v1'); let done=0;
+  const X=Cutter._, q=[], PL={}, CS=await caches.open('ikb-lines-v2'); let done=0;
   for(let vi=0;vi<V.length;vi++){ const key='https://ikb.local/'+ITEM+'/'+V[vi].vol, hit=await CS.match(key);
-    if(hit){ const o=await hit.json(); for(const k in o) PL[vi+':'+k]=o[k].map(l=>({w:l.w,leaf:l.leaf,v:vi})); V[vi].cached=1; continue; }
+    if(hit){ const o=JSON.parse(await new Response(hit.body.pipeThrough(new DecompressionStream('gzip'))).text()); for(const k in o) PL[vi+':'+k]=o[k].map(l=>({w:l.w,leaf:l.leaf,v:vi})); V[vi].cached=1; continue; }
     for(let lf=1;lf<V[vi].n;lf++) q.push([vi,lf]); }
   log('cached vols '+V.filter(x=>x.cached).length);
   // (each volume is kept as soon as it is read, so a run that is cut short goes on from there)
@@ -47,7 +47,7 @@ async function ocr(S,leaf){ const N=S.br.length; for(let t=0;t<N+1;t++){ const b
   // (room is made from this tool's own lines of the books already done)
   for(const q of await CS.keys()) if(q.url.startsWith('https://ikb.local/')&&!q.url.startsWith('https://ikb.local/'+ITEM+'/')) await CS.delete(q);
   if(navigator.storage&&navigator.storage.estimate){ const e=await navigator.storage.estimate(); log('room '+Math.round((e.quota-e.usage)/1e6)+' of '+Math.round(e.quota/1e6)+' MB'); }
-  const save=async vi=>{ const o={}; for(let lf=1;lf<V[vi].n;lf++){ const a=PL[vi+':'+lf]; if(a) o[lf]=a.map(l=>({w:l.w,leaf:l.leaf})); } try{ await CS.put('https://ikb.local/'+ITEM+'/'+V[vi].vol,new Response(JSON.stringify(o),{headers:{'content-type':'application/json'}})); log('kept '+V[vi].vol); }catch(e){ log('cache '+e); } };
+  const save=async vi=>{ const o={}; for(let lf=1;lf<V[vi].n;lf++){ const a=PL[vi+':'+lf]; if(a) o[lf]=a.map(l=>({w:l.w,leaf:l.leaf})); } for(let t=0;t<3;t++) try{ const z=await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('gzip'))).blob(); await CS.put('https://ikb.local/'+ITEM+'/'+V[vi].vol,new Response(z)); log('kept '+V[vi].vol+' '+Math.round(z.size/1e3)+' KB'); return; }catch(e){ if(t===2) log('cache '+V[vi].vol+' '+e); await new Promise(r=>setTimeout(r,2000)); } };
   await Promise.all([...Array(24)].map(async()=>{ while(q.length){ const [vi,lf]=q.shift(); try{ const d=await ocr(V[vi].S,lf);
       PL[vi+':'+lf]=X.lines({...V[vi].S,tall:1},d,lf,null).map(l=>({w:l.w,leaf:l.leaf,v:vi})); }catch(e){} left[vi]--; if(!left[vi]) await save(vi); if(++done%500===0) log('pages '+done+'/'+(done+q.length)); } }));
   // one stream of lines through the whole book
@@ -98,12 +98,18 @@ async function ocr(S,leaf){ const N=S.br.length; for(let t=0;t<N+1;t++){ const b
     const [bi,bs]=best(g.TA,lo,hi); if(bi>=0&&bs>=TH2&&g.TA.length>=6){ g.bi=bi; m++; } } return m; };
   for(let r=0;r<3;r++){ const d=vet(), f=fill(); log('check '+r+': dropped '+d+', found again '+f); }
   log('check last: dropped '+vet());
+  // a surah whose first passage is still missing: its heading «سورة …», a short line between the places around it
+  const NM=(await fetch('data/hafs.json?v=2').then(r=>r.json())).names.map(x=>Cutter.norm(x)); const hd=[];
+  for(let k=0;k<GS.length;k++){ const g=GS[k]; if(g.f!==1||g.bi>=0) continue; let a=k-1; while(a>=0&&GS[a].bi<0) a--; let b=k+1; while(b<GS.length&&GS[b].bi<0) b++;
+    const lo=a>=0?GS[a].bi:0, hi=b<GS.length?GS[b].bi:L.length-1; let bi=-1, bs=0; for(let i=lo;i<=hi;i++){ const w=L[i].w; if(!w.length||w.length>8) continue; const t=w.join(' '); let sc=0; if(/سوره|سوره|سور/.test(t)) sc+=1; if(t.includes(NM[g.s-1])) sc+=1.5; if(w.length<=4) sc+=0.3; if(sc>bs){ bs=sc; bi=i; } }
+    if(bs>=2.5){ g.bi=bi; hd.push(g.s+'@'+(V[L[bi].v].vol)+'.'+L[bi].leaf); } else hd.push(g.s+'?'); }
+  log('surah heads '+hd.join(' '));
   let ok=0; const miss=[], rows={};
   for(const g of GS){ if(g.bi>=0){ ok++; (rows[g.s]=rows[g.s]||[]).push(g.f+'.'+(V[L[g.bi].v].vol||L[g.bi].v+1)+'.'+L[g.bi].leaf); } else miss.push(g.s+':'+g.f+'('+Math.round(g.bs*100)+'/'+g.TA.length+')'); }
   log('groups '+GS.length+' dropped out of order '+back+', found in the second pass '+k2);
   log('found '+ok+' missing '+miss.length+': '+miss.slice(0,150).join(' '));
   const out=[]; for(let s=1;s<=114;s++) out.push((rows[s]||[]).join(','));
   document.getElementById('j').textContent='VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';');
-  log('DONE');
+  log('DONE'); PX('VOLS '+V.map(x=>x.n+'/'+x.off).join(' ')+'\nIDX '+out.join(';')+'\nMISS '+miss.join(' '));
  }catch(e){ log('ERR '+e.stack); } })();
 </script>
