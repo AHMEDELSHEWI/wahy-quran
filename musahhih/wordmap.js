@@ -7,7 +7,7 @@
 // text, or the other rawi's) are found too, each tied to the coloured word of the text it explains.
 // Results are kept on the device (IndexedDB), so a page is read once.
 (function(){
-const VER=27;
+const VER=28;
 
 // ---------------- the reading itself (runs in the worker; no DOM) ----------------
 function core(D,spec){
@@ -39,7 +39,8 @@ function core(D,spec){
   const tc=new Float32Array(W); for(let y=T;y<B;y++) for(let x=L;x<R;x++){ const j=y*W+x; tc[x]+=ink[j]; }
   let tl=L, tr=R-1; const tmin=(B-T)*0.004; while(tl<tr&&tc[tl]<tmin) tl++; while(tr>tl&&tc[tr]<tmin) tr--;
   const pr=new Float32Array(H); for(let y=T;y<B;y++){ let s=0; for(let x=tl;x<=tr;x++){ const j=y*W+x; s+=ink[j]+col[j]*0.15; } pr[y]=s/(tr-tl+1); }
-  let tt=T, tb=B-1; while(tt<tb&&pr[tt]<0.004) tt++; while(tb>tt&&pr[tb]<0.004) tb--;
+  const pi=new Float32Array(H); for(let y=T;y<B;y++){ let s=0; for(let x=tl;x<=tr;x++) s+=ink[y*W+x]; pi[y]=s/(tr-tl+1); }   /* black ink alone: the text, not the frame's colour */
+  let tt=T, tb=B-1; while(tt<tb&&pi[tt]<0.004) tt++; while(tb>tt&&pi[tb]<0.004) tb--;
   // fifteen lines, evenly spaced: the spacing and start that put the most ink in the lines' middles and the least between them
   const NL=(spec.lines&&spec.lines.length)||15; let best=null; const span=tb-tt+1;   // fifteen lines, or the eight of the two opening pages
   for(let k=0.9;k<=1.08;k+=0.006){ const lh=span/NL*k; for(let o=-0.35;o<=0.35;o+=0.02){ const s0=tt+o*lh-(lh*(k-1))/2; let sc=0;
@@ -48,8 +49,13 @@ function core(D,spec){
   const lh=best[2]; let s0=best[1]; const lines=[];
   { /* Dec 22 (Khalaf al-Ashir's volume, blue ornate frame): the frame's inner border can be taken for a first line, every line then one
        too low. The grid one line up or down is kept when its lines' ink is more alike (text lines carry like amounts of ink; a border row much more or much less) */
-    const dens=o=>{ const d=[]; for(let i=0;i<NL;i++){ const a=o+i*lh; let m=0,n=0; for(let y=Math.round(a+lh*0.3);y<a+lh*0.75;y++){ if(y>=0&&y<H){ m+=pr[y]; n++; } } d.push(n?m/n:0); } const q=[...d].sort((u,v)=>u-v), md=q[q.length>>1]||1e-6; return d.filter(v=>v<md*0.45||v>md*1.9).length; };
+    const dens=o=>{ const d=[]; for(let i=0;i<NL;i++){ const a=o+i*lh; let m=0,n=0; for(let y=Math.round(a+lh*0.3);y<a+lh*0.75;y++){ if(y>=0&&y<H){ m+=pr[y]; n++; } } d.push(n?m/n:0); } const q=[...d].sort((u,v)=>u-v), md=q[q.length>>1]||1e-6;
+      /* a text line left outside the grid (black ink just under the last line or over the first) means the grid is a line off (Khalaf al-Ashir p503) */
+      const ib=(a,b)=>{ let m=0,n=0; for(let y=Math.round(a);y<b;y++) if(y>=0&&y<H){ m+=pi[y]; n++; } return n?m/n:0; }, di=[]; for(let i=0;i<NL;i++) di.push(ib(o+i*lh+lh*0.3,o+i*lh+lh*0.75)); const mi=[...di].sort((u,v)=>u-v)[NL>>1]||1e-6;
+      return d.filter(v=>v<md*0.45||v>md*1.9).length+(ib(o+NL*lh+lh*0.3,o+NL*lh+lh*0.75)>mi*0.45?2:0)+(ib(o-lh*0.7,o-lh*0.25)>mi*0.45?1:0)+di.filter(v=>v<mi*0.3).length; };
     const b0=dens(s0); let bs=s0, bb=b0; for(const k of [-1,1]){ const o=s0+k*lh; if(o<-lh*0.3||o+NL*lh>H+lh*0.3) continue; const b=dens(o); if(b<bb){ bb=b; bs=o; } } s0=bs; }
+  const gridEdge=(()=>{ const ib=(a,b)=>{ let m=0,n=0; for(let y=Math.round(a);y<b;y++) if(y>=0&&y<H){ m+=pi[y]; n++; } return n?m/n:0; }, di=[]; for(let i=0;i<NL;i++) di.push(ib(s0+i*lh+lh*0.3,s0+i*lh+lh*0.75)); const mi=[...di].sort((u,v)=>u-v)[NL>>1]||1e-6;
+    return (di[0]<mi*0.3?'T':'')+(ib(s0+NL*lh+lh*0.3,s0+NL*lh+lh*0.75)>mi*0.45?'B':''); })();   /* for the probe: first line empty (on the frame), or text under the last line */
   // how clearly the page is fifteen lines: ink in the lines' middles against ink between them (a book's own denser text is not)
   let cm=0,ce=0; for(let i=0;i<NL;i++){ const a=s0+i*lh; for(let y=Math.round(a+lh*0.3);y<a+lh*0.75;y++) if(y>=0&&y<H) cm+=pr[y]; for(let y=Math.round(a-lh*0.08);y<a+lh*0.08;y++) if(y>=0&&y<H) ce+=pr[y]; }
   const contrast=(cm/0.45)/((ce/0.16)+1e-6); for(let i=0;i<NL;i++) lines.push([s0+i*lh,s0+(i+1)*lh]);
@@ -189,7 +195,7 @@ function core(D,spec){
     else { const ln=items.find(it=>it[1]>=0&&Math.floor(((it[4]+it[5])/2-s0)/lh)===li); if(ln) notes.push([ln[0],-1,bx0,ba,bx1,bb]); } }
   // gaps check: how many cuts between words fall on empty columns (a sign the words are where they were put)
   let cuts=0, clean=0; for(let i=1;i<items.length;i++){ const u=items[i-1], v=items[i]; if(u[4]!==v[4]) continue; const c=Math.round((u[2]+v[3])/2); cuts++; let s=0; const ya=Math.round(u[4]+lh*0.18), yb=Math.round(u[5]-lh*0.12); for(let yy=ya;yy<=yb;yy++){ const j=yy*W+c; s+=ink[j]+col[j]; } if(s<2) clean++; }
-  stat.cuts=cuts; stat.clean=clean; stat.contrast=+contrast.toFixed(2); stat.framed=framed; stat.notes=notes.length;
+  stat.cuts=cuts; stat.clean=clean; stat.edge=gridEdge; stat.contrast=+contrast.toFixed(2); stat.framed=framed; stat.notes=notes.length;
   const nx=x=>+(x/W).toFixed(4), ny=y=>+(y/H).toFixed(4);
   return {v:VER,lines:lines.map(([a,b])=>[ny(a),ny(b)]),items:items.map(it=>[it[0],it[1],nx(it[2]),nx(it[3]+1),ny(it[4]),ny(it[5])]),notes:notes.map(n=>[n[0],n[1],nx(n[2]),ny(n[3]),nx(n[4]+1),ny(n[5])]),frame:[nx(tl),ny(s0),nx(tr+1),ny(s0+NL*lh)],stat}; }
 
@@ -325,7 +331,7 @@ async function page(o){ const key=o.key+':v'+VER+(o.tag?':'+o.tag:''); if(o.fres
     if(m.r&&m.r.items&&m.r.items.length){ m.r.src=m.u||''; if(o.arch&&m.u) try{ localStorage.setItem(rk,kind(m.u)); }catch(e){}
       const nb=r=>(r.stat&&r.stat.bad||[]).length, weak=r=>r.ok===false||nb(r)>=2;
       const why=t=>{ (m.r.tries||(m.r.tries=[])).push('sib: '+t); };
-      if(o.sib&&m.u&&weak(m.r)){ try{ const S=await page(o.sib), sr=S&&!S.err?S:null;   // a sibling volume printed from the same pages, read better
+      if(o.sib&&m.u&&weak(m.r)){ try{ let S=await page(o.sib), sr=S&&!S.err?S:null; if((!sr||nb(sr)>=nb(m.r))&&o.sib.alt){ const S2=await page(o.sib.alt); if(S2&&!S2.err&&(!sr||nb(S2)<nb(sr))){ S=S2; sr=S2; } }   /* the second sibling when the first is no better */   // a sibling volume printed from the same pages, read better
           if(!sr) why('none '+(S&&S.err)); else if(!sr.src||nb(sr)>=nb(m.r)) why('not better '+nb(sr)); else { const a=await run({align:1,urls:[m.u,sr.src],sib:sr,own:m.r,spec:Object.assign({},sp,{sibEdge:o.sib.edge?1:0}),aw:o.aw||1000});
             if(!a.r) why('align '+a.err); else if(o.sib.force||a.r.ok!==false&&a.r.stat.cuts&&a.r.stat.clean/a.r.stat.cuts>=0.8){ a.r.src=m.u; a.r.own={q:m.r.q,bad:m.r.stat.bad}; a.r.tries=(m.r.tries||[]).concat(a.r.tries||[]); m.r=a.r; } else why('refused q'+a.r.q+' clean '+a.r.stat.clean+'/'+a.r.stat.cuts+' fit '+a.r.stat.sibFit+' '+a.r.stat.sibDbg); } }catch(e){ why('err '+e); } }
       else if(o.sib) why('kept');
@@ -366,7 +372,7 @@ async function archiveUrls(item,leaf,doc){ const out=[]; if(!doc&&item==='114543
 const HAFSV=['shuba','ibn_wardan','ibn_jammaz','khalaf_al_ashir'];
 function sibOf(rk,pp,lines,idx){ if(HAFSV.indexOf(rk)<0||!window.RiwPage) return null; let R0=null; try{ R0=localStorage.getItem('mus.riw'); }catch(e){ return null; }
   try{ localStorage.setItem('mus.riw',rk); const me=RiwPage.lay(pp); if(!me) return null;
-    for(const s of ['ibn_wardan','shuba']){ localStorage.setItem('mus.riw',s); const o=RiwPage.lay(pp); if(o&&o.arch&&o.arch[0]!==me.arch[0]) return {key:o.key,tag:s,arch:o.arch,urls:o.urls||[],lines,idx,mark:[]}; } }
+    let first=null; for(const s of ['ibn_wardan','shuba']){ localStorage.setItem('mus.riw',s); const o=RiwPage.lay(pp); if(o&&o.arch&&o.arch[0]!==me.arch[0]){ const v={key:o.key,tag:s,arch:o.arch,urls:o.urls||[],lines,idx,mark:[]}; if(!first) first=v; else { first.alt=v; break; } } } return first; }
   catch(e){} finally{ try{ if(R0==null) localStorage.removeItem('mus.riw'); else localStorage.setItem('mus.riw',R0); }catch(e){} } return null; }
 window.WordMap={VER,archiveUrls,weserv,page,spec,toPx,notesPx,hit,analyze,run,sibOf};
 })();
