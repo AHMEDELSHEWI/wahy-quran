@@ -1,11 +1,11 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>taf probe</title>
 <style>body{margin:8px;background:#fff;font:17px system-ui}pre{direction:ltr;white-space:pre-wrap;font-size:12px;margin:0}</style></head><body><pre id="o"></pre><div id="b"></div>
-<script src="cutter.js?v=77"></script><script src="tafscan.js?v=76"></script><script src="ihalat.js?v=8"></script>
+<script src="cutter.js?v=78"></script><script src="tafscan.js?v=76"></script><script src="ihalat.js?v=8"></script>
 <script>
 // A test page, not part of the program: ?b=book&a=2:255,20:60 shows the book's cut for each ayah, with the time of its pictures.
 // &txt=1 only the pieces found; &fresh=1 forgets the cuts kept on this device first; &w=500 the width of the column
 const P=new URLSearchParams(location.search), o=document.getElementById('o'), log=x=>o.textContent+=x+'\n', t0=performance.now(), ms=()=>Math.round(performance.now()-t0);
-if(P.has('fresh')) for(const k of Object.keys(localStorage)) if(k.startsWith('mus.cut')) localStorage.removeItem(k);
+if(P.has('cl')) window.CUTLOG=[]; if(P.has('fresh')) for(const k of Object.keys(localStorage)) if(k.startsWith('mus.cut')) localStorage.removeItem(k);
 if(P.get('w')) document.getElementById('b').style.width=P.get('w')+'px'; if(P.has('grid')){ o.style.display='none'; const g=document.getElementById('b'); g.style.cssText='width:auto;columns:'+(P.get('grid')||3)+';column-gap:14px'; }   /* &grid=3: only the pictures, in columns */
 document.addEventListener('load',e=>{ const i=e.target; if(i.tagName==='IMG'&&i.dataset.l) log('  img '+i.dataset.l+' '+(i.dataset.big==='1'?'full':'half')+' '+i.naturalWidth+'x'+i.naturalHeight+' at '+ms()); },true);
 (async()=>{ const b=P.get('b')||'ar-tafsir-as-saadi'; for(const x of (P.get('a')||'20:60').split(',')){ const [s,a]=x.split(':').map(Number);
@@ -17,5 +17,5 @@ document.addEventListener('load',e=>{ const i=e.target; if(i.tagName==='IMG'&&i.
       log('  piece '+i.dataset.l+' want '+r.join(',')+' shows '+[b.left-a.left,b.top-a.top,b.right-a.left,b.bottom-a.top].map(v=>Math.round(v*k)).join(',')+' img '+i.naturalWidth+'x'+i.naturalHeight+' box '+Math.round(a.width)+'x'+Math.round(a.height)); }
     const seen=new Set(); for(const i of document.querySelectorAll('.cutp img')){ if(seen.has(i.dataset.l)) continue; seen.add(i.dataset.l); const c=document.createElement('canvas'), s=0.35, f=i.dataset.half==='1'?2:1; c.width=i.naturalWidth*f*s; c.height=i.naturalHeight*f*s; const g=c.getContext('2d'); g.drawImage(i,0,0,c.width,c.height);
       g.lineWidth=3; for(const j of document.querySelectorAll('.cutp img[data-l="'+i.dataset.l+'"]')){ const r=j.dataset.r.split(',').map(v=>v*s); g.strokeStyle=j.parentNode.classList.contains('note')?'blue':'red'; g.strokeRect(r[0],r[1],r[2]-r[0],r[3]-r[1]); } document.getElementById('b').prepend(c); } }
-  log('LOG '+TafScan.log.join('\n')); log('DONE'); })();
+  log('LOG '+TafScan.log.join('\n')); if(window.CUTLOG) for(const c of CUTLOG) log(JSON.stringify(c).replace(/\],\[/g,'],\n[')); log('DONE'); })();
 </script></body></html>
