@@ -234,8 +234,8 @@
       +(r.page?'':'<div class="tsn">موضع الآية في هذه الصفحة أو ما يليها.</div>')+src+'</div>';
     const G=[]; for(const p of r.pieces){ const q=G[G.length-1]; if(q&&q[0][0]===p[0]) q.push(p); else G.push([p]); }
     // (S.wnotes: a book whose notes on the manuscripts stand apart, or are few) each page keeps its whole block of notes, from the printed rule down (single notes picked by the page's
-    // OCR stand in only when the picture's own points cannot be read); a page that holds just a line or two of the passage gets none of its own
-    if(S.wnotes) for(const g of G){ const T=g.filter(p=>!p[5]), N=g.filter(p=>p[5]); if(!T.length||(!N.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.3)) continue;
+    // OCR stand in only when the picture's own points cannot be read); a page that holds just one line of the passage gets none of its own
+    if(S.wnotes) for(const g of G){ const T=g.filter(p=>!p[5]), N=g.filter(p=>p[5]); if(!T.length||(!N.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.1)) continue;
       const x0=Math.min(...g.map(p=>p[1])), x1=Math.max(...g.map(p=>p[3])), y=Math.max(...T.map(p=>p[4])); g.length=0; g.push(...T,[T[0][0],x0,y,x1,y+120,1,N]); }
     const BW=Math.max(...G.flat().map(p=>p[3]-p[1])), wd=w=>w<BW*0.97?'width:'+(100*w/BW).toFixed(2)+'%;margin:0 0 0 auto;':'';   // (every piece keeps the page's own letter size)
     const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt,wn],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+(wn?' wn':'')+'" data-ts="zoom" data-l="'+l+'" style="'+wd(x1-x0)+'aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(wn?' data-wn="'+esc(JSON.stringify(wn))+'"':'')+(S.wnotes&&!S.nofst&&!gi&&!j&&G.length>1?' data-fst="1"':'')+(!nt&&S.notes&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
