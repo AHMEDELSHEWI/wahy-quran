@@ -14,6 +14,16 @@ const E=s=>s.split('/').map(encodeURIComponent).join('/');
   let G=T.split('\f'); if(G.length<5){ const gz=async n=>{ for(const h of hs){ try{ const r=await fetch('https://'+h+'.us.archive.org'+m.dir+'/'+E(stem)+n); if(r.ok) return await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text(); }catch(e){ log(n+' '+e); } } };
     const ST=await gz('_hocr_searchtext.txt.gz'), PI=JSON.parse(await gz('_hocr_pageindex.json.gz')); G=PI.map(q=>ST.slice(q[0],q[1])); }
   const k=+(P.get('k')||5); log('ocr pages '+G.length+' chars '+T.length);
+  // ?al=book number of data/wqf.json: the leaf of every ruling, by its quoted words, in order (dynamic programming over the leaves)
+  if(P.get('al')){ const bk=+P.get('al'), D=await (await fetch('data/wqf.json?'+Date.now())).json(), H=await (await fetch('data/hafs.json?v=2')).json(), U={}; H.ayat.forEach(x=>U[x.s+':'+x.a]=x.u.split(' '));
+    const nz=s=>s.replace(/\u0670/g,'').replace(/وٰ/g,'ا').replace(/[^\u0621-\u064A]/g,'').replace(/[أإآٱاءؤئى]/g,'').replace(/ي/g,'').replace(/ة/g,'ه').replace(/ـ/g,'');
+    const f0=+(P.get('f')||0), f1=Math.min(G.length,+(P.get('t')||9999)), PG=[]; for(let i=f0;i<f1;i++) PG.push(new Set((G[i].match(/[\u0621-\u064A]+/g)||[]).map(nz)));
+    const R=[]; for(let s=1;s<=114;s++) D.S[s-1].forEach((y,ai)=>{ const w=y[1]||{}; Object.keys(w).map(Number).sort((a,b)=>a-b).forEach(j=>w[j].forEach(e=>{ if(e[0]!==bk||(e[2]&2)) return; const u=U[s+':'+(ai+1)], q=[]; for(let k=j;k>=0&&q.length<4;k--){ const z=nz(u[k]); if(z.length>1) q.push(z); } R.push({s,a:ai+1,j,p:e[3],q}); })); });
+    const DF={}; PG.forEach(S=>S.forEach(z=>DF[z]=(DF[z]||0)+1)); const N=PG.length, sc=(r,l)=>r.q.reduce((n,z,k)=>n+(PG[l].has(z)?Math.log(N/(DF[z]||1))*(k<2?1:.6)*Math.min(1,z.length/3):0),0);
+    let B=new Float64Array(N), bk0=[]; R.forEach((r,i)=>{ const nb=new Float64Array(N), b=new Int16Array(N); let m=-1e9, mi=0; for(let l=0;l<N;l++){ if(B[l]>m){ m=B[l]; mi=l; } nb[l]=(i?m:-l*.01)+sc(r,l); b[l]=mi; } bk0.push(b); B=nb; });
+    let l=0; for(let i=1;i<N;i++) if(B[i]>B[l]) l=i; const LF=new Array(R.length); for(let i=R.length-1;i>=0;i--){ LF[i]=l; if(i) l=bk0[i][l]; }
+    const hit=R.filter((r,i)=>sc(r,LF[i])>0).length; log('rulings '+R.length+' with a word on their leaf '+hit); const off={}; R.forEach((r,i)=>{ const d=LF[i]+f0-r.p; off[d]=(off[d]||0)+1; }); log('leaf minus page '+JSON.stringify(Object.entries(off).sort((a,b)=>b[1]-a[1]).slice(0,14)));
+    if(P.get('out')){ let last=-1, o=[]; R.forEach((r,i)=>{ if(LF[i]!==last){ last=LF[i]; o.push((last+f0)+'='+r.s+':'+r.a+':'+r.j); } }); log(o.join(' ')); } return log('DONE'); }
   const L=[]; for(let i=+(P.get('f')||0);i<Math.min(G.length,+(P.get('t')||9999));i++){ const W=[...new Set(G[i].replace(/[\u064B-\u065F\u0670\u0640]/g,'').match(/[\u0621-\u064A]{5,}/g)||[])], h=W.slice(2,Math.ceil(W.length*.6)), s=Math.max(1,Math.floor(h.length/k)); L.push(i+':'+h.filter((_,j)=>j%s===0).slice(0,k).join(' ')); }
   log(L.join(P.get('nl')?'\n':'|')); }catch(e){ log('ERR '+e); } log('DONE'); })();
 </script>
