@@ -1,0 +1,109 @@
+== 2_20191016_20191016_1353
+meta 6814ms server ia803109.us.archive.org d1 ia903109.us.archive.org d2 ia803109.us.archive.org dir /6/items/2_20191016_20191016_1353 imagecount undefined prog undefined
+2- أصول القراءات  للشيخ توفيق ضمرة ضمره .pdf|Text PDF
+2- أصول القراءات  للشيخ توفيق ضمرة ضمره _jp2.zip|Single Page Processed JP2 ZIP
+2- أصول القراءات  للشيخ توفيق ضمرة ضمره _page_numbers.json|Page Numbers JSON
+2- أصول القراءات  للشيخ توفيق ضمرة ضمره _scandata.xml|Scandata
+stem 2- أصول القراءات  للشيخ توفيق ضمرة ضمره 
+jsia 274ms pages 437 prog lr first {"width":2550,"height":3301,"uri":"https://ia803109.us.archive.org/BookReader/BookReaderImages.php?zip=/6/items/2_20191016_20191016_1353/2-%20%D8%A3%D8%B5%D9%88%D9%84%20%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%85%D8%B1%D8%A9%20%D8%B6%D9%85%D8%B1%D9%87%20_jp2.zip&file=2-%20%D8%A3%D8%B5%D9%88%D9%84%20%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%85%D8%B1%D8%A9%20%D8%B6%D9%85%D8%B1%D9%87%20_jp2/2-%20%D8%A3%D8%B5%D9%88%D9%84%20%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%85%D8%B1%D8%A9%20%D8%B6%D9%85%D8%B1%D9%87%20_0000.jp2&id=2_20191016_20191016_1353","leafNum":0,"pageType":"Title","pageSide":"R"} titleleaf [{"width":2550,"height":3301,"uri":"https://ia803109.us.archive.org/BookReader/BookReaderImages.php?zip=/6/items/2_20191016_20191016_1353/2-%20%D8%A3%D8%B5%D9%88%D9%84%20%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%
+dl n12 w1000 1275x1651 1159ms
+dl n13 cors ERR 2506ms
+dl n14 w2000 2550x3301 1287ms
+dl n99999 1275x1651 683ms
+uri scale2 1275x1651 885ms  scale1 2550x3301 442ms cors ERR 385ms
+https://ia803109.us.archive.org/BookReader/BookReaderImages.php?zip=/6/items/2_20191016_20191016_1353/2-%20%D8%A3%D8%B5%D9%88%D9%84%20%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%85%D8%B1%D8%A9%20%D8%B6%D9%85%D8%B1%D9%87%20_jp2.zip&file=2-%20%D8%A3%D8%B5%D9%88%D9%84%20%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%85%D8%B1%D8%A9%20%D8%B6%D9%85%D8%B1%D9%87%20_jp2/2-%20%D8%A3%D8%B5%D9%88%D9%84%20%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%85%D8%B1%D8%A9%20%D8%B6%D9%85%D8%B1%D9%87%20_0012.jp2&id=2_20191016_20191016_1353
+== 8xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1016
+meta 5524ms server ia903107.us.archive.org d1 ia903107.us.archive.org d2 ia803107.us.archive.org dir /29/items/8xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1016 imagecount undefined prog undefined
+8- أحلى دروسي في رواية السوسي من قراءة أبي عمرو البصري من طريقي الشاطبية والطيبة  للشيخ توفيق ضمرة ضمره .pdf|Text PDF
+8- أحلى دروسي في رواية السوسي من قراءة أبي عمرو البصري من طريقي الشاطبية والطيبة  للشيخ توفيق ضمرة ضمره _jp2.zip|Single Page Processed JP2 ZIP
+8- أحلى دروسي في رواية السوسي من قراءة أبي عمرو البصري من طريقي الشاطبية والطيبة  للشيخ توفيق ضمرة ضمره _page_numbers.json|Page Numbers JSON
+8- أحلى دروسي في رواية السوسي من قراءة أبي عمرو البصري من طريقي الشاطبية والطيبة  للشيخ توفيق ضمرة ضمره _scandata.xml|Scandata
+stem 8- أحلى دروسي في رواية السوسي من قراءة أبي عمرو البصري من طريقي الشاطبية والطيبة  للشيخ توفيق ضمرة ضمره 
+jsia 323ms pages 375 prog lr first {"width":2480,"height":3509,"uri":"https://ia903107.us.archive.org/BookReader/BookReaderImages.php?zip=/29/items/8xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1016/8-%20%D8%A3%D8%AD%D9%84%D9%89%20%D8%AF%D8%B1%D9%88%D8%B3%D9%8A%20%D9%81%D9%8A%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D8%B3%D9%8A%20%D9%85%D9%86%20%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%20%D8%A3%D8%A8%D9%8A%20%D8%B9%D9%85%D8%B1%D9%88%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%20%D9%85%D9%86%20%D8%B7%D8%B1%D9%8A%D9%82%D9%8A%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B7%D8%A8%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B7%D9%8A%D8%A8%D8%A9%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%85%D8%B1%D8%A9%20%D8%B6%D9%85%D8%B1%D9%87%20_jp2.zip&file=8-%20%D8%A3%D8%AD%D9%84%D9%89%20%D8%AF%D8%B1%D9%88%D8%B3%D9%8A%20%D9%81%D9%8A%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D8%B3%D9%8A%20%D9%85%D9%86%20%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%20%D8%A3%D8%A8%D9%8A%20%D8%B9%D9%85%D8%B1%D9%88%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%20%D9%85%D9%86%20%D8%B7%D8%B1%D9%8A%D9%82%D9%8A%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B7%D8%A8%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B7%D9%8A%D8%A8%D8%A9%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%85%D8%B1%D8%A9%20%D8%B6%D9%85%D8%B1%D9%87%20_jp2/8-%20%D8%A3%D8%AD%D9%84%D9%89%20%D8%AF%D8%B1%D9%88%D8%B3%D9%8A%20%D9%81%D9%8A%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D8%B3%D9%8A%20%D9%85%D9%86%20%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%20%D8%A3%D8%A8%D9%8A%20%D8%B9%D9%85%D8%B1%D9%88%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%20%D9%85%D9%86%20%D8%B7%D8%B1%D9%8A%D9%82%D9%8A%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B7%D8%A8%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B7%D9%8A%D8%A8%D8%A9%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%85%D8%B1%D8%A9%20%D8%B6%D9%85%D8%B1%D9%87%20_0000.jp2&id=8xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1016","leafNum":0,"pageType":"Normal","pageSide":"R"} titleleaf [{"width":2480,"height":3509,"uri":"https://ia903107.us.archive.org/BookReader/BookReaderImages.php?zip=/29/items/8xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1016/8-%20%D8%A3%D8%AD%D9%84%D9%89%20%D8%AF%D8%B1%D9%88%D8%B3%D9%8A%20%D9%81%D9%8A%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D8%B3%D9%8A
+dl n12 w1000 1240x1755 778ms
+dl n13 cors ERR 141ms
+dl n14 w2000 2480x3509 891ms
+dl n99999 1240x1755 6888ms
+uri scale2 1240x1755 467ms  scale1 2480x3509 629ms cors ERR 815ms
+https://ia903107.us.archive.org/BookReader/BookReaderImages.php?zip=/29/items/8xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1016/8-%20%D8%A3%D8%AD%D9%84%D9%89%20%D8%AF%D8%B1%D9%88%D8%B3%D9%8A%20%D9%81%D9%8A%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D8%B3%D9%8A%20%D9%85%D9%86%20%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%20%D8%A3%D8%A8%D9%8A%20%D8%B9%D9%85%D8%B1%D9%88%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%20%D9%85%D9%86%20%D8%B7%D8%B1%D9%8A%D9%82%D9%8A%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B7%D8%A8%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B7%D9%8A%D8%A8%D8%A9%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%85%D8%B1%D8%A9%20%D8%B6%D9%85%D8%B1%D9%87%20_jp2.zip&file=8-%20%D8%A3%D8%AD%D9%84%D9%89%20%D8%AF%D8%B1%D9%88%D8%B3%D9%8A%20%D9%81%D9%8A%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D8%B3%D9%8A%20%D9%85%D9%86%20%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%20%D8%A3%D8%A8%D9%8A%20%D8%B9%D9%85%D8%B1%D9%88%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%20%D9%85%D9%86%20%D8%B7%D8%B1%D9%8A%D9%82%D9%8A%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B7%D8%A8%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B7%D9%8A%D8%A8%D8%A9%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%85%D8%B1%D8%A9%20%D8%B6%D9%85%D8%B1%D9%87%20_jp2/8-%20%D8%A3%D8%AD%D9%84%D9%89%20%D8%AF%D8%B1%D9%88%D8%B3%D9%8A%20%D9%81%D9%8A%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D8%B3%D9%8A%20%D9%85%D9%86%20%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%20%D8%A3%D8%A8%D9%8A%20%D8%B9%D9%85%D8%B1%D9%88%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%20%D9%85%D9%86%20%D8%B7%D8%B1%D9%8A%D9%82%D9%8A%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B7%D8%A8%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B7%D9%8A%D8%A8%D8%A9%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AA%D9%88%D9%81%D9%8A%D9%82%20%D8%B6%D9%85%D8%B1%D8%A9%20%D8%B6%D9%85%D8%B1%D9%87%20_0012.jp2&id=8xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1016
+== fp293_202503/01_293-1
+meta 1033ms server ia800405.us.archive.org d1 ia600405.us.archive.org d2 ia800405.us.archive.org dir /28/items/fp293_202503 imagecount undefined prog rl
+00_293.pdf|Image Container PDF
+00_293_jp2.zip|Single Page Processed JP2 ZIP
+00_293_page_numbers.json|Page Numbers JSON
+00_293_scandata.xml|Scandata
+00_293_text.pdf|Additional Text PDF
+01_293-1.pdf|Image Container PDF
+01_293-1_jp2.zip|Single Page Processed JP2 ZIP
+01_293-1_page_numbers.json|Page Numbers JSON
+01_293-1_scandata.xml|Scandata
+01_293-1_text.pdf|Additional Text PDF
+02_293-2.pdf|Image Container PDF
+02_293-2_jp2.zip|Single Page Processed JP2 ZIP
+02_293-2_page_numbers.json|Page Numbers JSON
+02_293-2_scandata.xml|Scandata
+stem 01_293-1
+jsia 441ms pages 280 prog rl first {"width":2242,"height":3253,"uri":"https://ia800405.us.archive.org/BookReader/BookReaderImages.php?zip=/28/items/fp293_202503/01_293-1_jp2.zip&file=01_293-1_jp2/01_293-1_0000.jp2&id=fp293_202503","leafNum":0,"pageType":"Normal","ppi":300,"pageSide":"L"} titleleaf []
+dl n12 w1000 1121x1627 901ms
+dl n13 cors ERR 368ms
+dl n14 w2000 2239x3255 2226ms
+dl n99999 1121x1627 440ms
+uri scale2 1121x1627 457ms  scale1 2242x3253 793ms cors ERR 397ms
+https://ia800405.us.archive.org/BookReader/BookReaderImages.php?zip=/28/items/fp293_202503/01_293-1_jp2.zip&file=01_293-1_jp2/01_293-1_0012.jp2&id=fp293_202503
+== WAQ69939/01_69939s
+meta 1154ms server ia801404.us.archive.org d1 ia601404.us.archive.org d2 ia801404.us.archive.org dir /13/items/WAQ69939 imagecount undefined prog rl
+00_69939.pdf|Image Container PDF
+00_69939_jp2.zip|Single Page Processed JP2 ZIP
+00_69939_scandata.xml|Scandata
+00_69939_text.pdf|Additional Text PDF
+01_69939s.pdf|Text PDF
+01_69939s_jp2.zip|Single Page Processed JP2 ZIP
+01_69939s_scandata.xml|Scandata
+01_69939sp.pdf|Text PDF
+01_69939sp_jp2.zip|Single Page Processed JP2 ZIP
+01_69939sp_scandata.xml|Scandata
+02_69940s.pdf|Text PDF
+02_69940s_jp2.zip|Single Page Processed JP2 ZIP
+02_69940s_scandata.xml|Scandata
+03_69941s.pdf|Text PDF
+stem 01_69939s
+jsia 322ms pages 545 prog rl first {"width":1913,"height":2870,"uri":"https://ia801404.us.archive.org/BookReader/BookReaderImages.php?zip=/13/items/WAQ69939/01_69939s_jp2.zip&file=01_69939s_jp2/01_69939s_0000.jp2&id=WAQ69939","leafNum":0,"pageType":"Normal","pageSide":"L"} titleleaf []
+dl n12 w1000 1924x2844 953ms
+dl n13 cors ERR 91ms
+dl n14 w2000 1924x2844 4058ms
+dl n99999 1913x2870 5272ms
+uri scale2 1924x2844 3644ms  scale1 1924x2844 3537ms cors ERR 722ms
+https://ia801404.us.archive.org/BookReader/BookReaderImages.php?zip=/13/items/WAQ69939/01_69939s_jp2.zip&file=01_69939s_jp2/01_69939s_0012.jp2&id=WAQ69939
+== fp88713_202507
+meta 4209ms server ia600603.us.archive.org d1 ia600603.us.archive.org d2 ia800603.us.archive.org dir /31/items/fp88713_202507 imagecount undefined prog rl
+88713.pdf|Image Container PDF
+88713_jp2.zip|Single Page Processed JP2 ZIP
+88713_page_numbers.json|Page Numbers JSON
+88713_scandata.xml|Scandata
+88713_text.pdf|Additional Text PDF
+stem 88713
+jsia 439ms pages 696 prog rl first {"width":1960,"height":3018,"uri":"https://ia600603.us.archive.org/BookReader/BookReaderImages.php?zip=/31/items/fp88713_202507/88713_jp2.zip&file=88713_jp2/88713_0000.jp2&id=fp88713_202507","leafNum":0,"pageType":"Normal","ppi":312,"pageSide":"L"} titleleaf []
+dl n12 w1000 1949x2844 5753ms
+dl n13 cors ERR 180ms
+dl n14 w2000 1957x2846 1460ms
+dl n99999 1960x3018 20628ms
+uri scale2 975x1422 1473ms  scale1 1949x2844 3862ms cors ERR 476ms
+https://ia600603.us.archive.org/BookReader/BookReaderImages.php?zip=/31/items/fp88713_202507/88713_jp2.zip&file=88713_jp2/88713_0012.jp2&id=fp88713_202507
+== Quran22s
+meta 4406ms server ia800405.us.archive.org d1 ia600405.us.archive.org d2 ia800405.us.archive.org dir /14/items/Quran22s imagecount undefined prog undefined
+Quran22.pdf|Image Container PDF
+Quran22_jp2.zip|Single Page Processed JP2 ZIP
+Quran22_page_numbers.json|Page Numbers JSON
+Quran22_scandata.xml|Scandata
+Quran22_text.pdf|Additional Text PDF
+stem Quran22
+jsia 254ms pages 714 prog lr first {"width":3876,"height":5700,"uri":"https://ia800405.us.archive.org/BookReader/BookReaderImages.php?zip=/14/items/Quran22s/Quran22_jp2.zip&file=Quran22_jp2/Quran22_0000.jp2&id=Quran22s","leafNum":0,"pageType":"Normal","pageSide":"R"} titleleaf [{"width":3863,"height":5377,"uri":"https://ia800405.us.archive.org/BookReader/BookReaderImages.php?zip=/14/items/Quran22s/Quran22_jp2.zip&file=Quran22_jp2/Quran22_0004.jp2&id=Quran22s","leafNum":4,"pageType":"Title","pageSide":"R"}]
+dl n12 w1000 1928x2696 4907ms
+dl n13 cors ERR 131ms
+dl n14 w2000 3855x5389 4510ms
+dl n99999 1938x2850 1139ms
+uri scale2 1928x2696 1153ms  scale1 3855x5391 1789ms cors ERR 678ms
+https://ia800405.us.archive.org/BookReader/BookReaderImages.php?zip=/14/items/Quran22s/Quran22_jp2.zip&file=Quran22_jp2/Quran22_0012.jp2&id=Quran22s
+embed https://archive.org/details/2_20191016_20191016_1353/mode/1up?ui=embed&wrapper=false http://127.0.0.1:8099/turn-lab/blank.html
+http://127.0.0.1:8099/turn-lab/blank.html
+
