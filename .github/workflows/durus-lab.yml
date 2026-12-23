@@ -4,12 +4,13 @@ on:
     branches: [ lab-durus-q ]
 permissions: { contents: write }
 jobs:
-  oembed:
+  inv:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { s: [ 0, 1, 2 ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
-        run: node engine-lab/oe.js; bash engine-lab/push.sh lab-durus-m1 "$TO"
+        run: node engine-lab/inv3.js ${{ matrix.s }} 3; bash engine-lab/push.sh lab-durus-n${{ matrix.s }} "$TO"
