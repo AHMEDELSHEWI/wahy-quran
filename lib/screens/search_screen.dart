@@ -2,11 +2,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../db/quran_database.dart';
+import '../db/quran_repository.dart';
 import '../models/ayah.dart';
 import 'surah_screen.dart';
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key});
+  final QuranRepository? repository;
+
+  const SearchScreen({super.key, this.repository});
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -18,11 +21,13 @@ class _SearchScreenState extends State<SearchScreen> {
   bool _loading = false;
   Timer? _debounce;
 
+  QuranRepository get _repo => widget.repository ?? QuranDatabase.instance;
+
   void _onChanged(String value) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), () async {
       setState(() => _loading = true);
-      final results = await QuranDatabase.instance.searchAyat(value);
+      final results = await _repo.searchAyat(value);
       if (!mounted) return;
       setState(() {
         _results = results;
@@ -65,31 +70,54 @@ class _SearchScreenState extends State<SearchScreen> {
                           : 'لا توجد نتائج',
                     ),
                   )
-                : ListView.separated(
-                    itemCount: _results.length,
-                    separatorBuilder: (_, __) => const Divider(height: 1),
-                    itemBuilder: (context, index) {
-                      final ayah = _results[index];
-                      return ListTile(
-                        title: Text(
-                          ayah.textUthmani,
-                          textDirection: TextDirection.rtl,
-                          style: const TextStyle(fontSize: 18),
+                : Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
                         ),
-                        subtitle: Text(
-                            'سورة رقم ${ayah.surahId} - الآية ${ayah.ayahNumber}'),
-                        onTap: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  SurahScreen(surahId: ayah.surahId),
-                            ),
-                          );
-                        },
-                      );
-                    },
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(resultCountLabel(_results.length)),
+                        ),
+                      ),
+                      Expanded(
+                        child: ListView.separated(
+                          itemCount: _results.length,
+                          separatorBuilder: (_, __) => const Divider(height: 1),
+                          itemBuilder: (context, index) {
+                            final ayah = _results[index];
+                            return ListTile(
+                              title: Text(
+                                ayah.textUthmani,
+                                textDirection: TextDirection.rtl,
+                                style: const TextStyle(fontSize: 18),
+                              ),
+                              subtitle: Text(
+                                'سورة رقم ${ayah.surahId} - الآية ${ayah.ayahNumber}',
+                              ),
+                              onTap: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) => SurahScreen(
+                                      surahId: ayah.surahId,
+                                      repository: widget.repository,
+                                    ),
+                                  ),
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                    ],
                   ),
       ),
     );
   }
 }
+
+/// How many ayat matched. The repository returns at most 200.
+String resultCountLabel(int count) =>
+    count >= 200 ? 'عدد النتائج: أول 200 آية' : 'عدد النتائج: $count';

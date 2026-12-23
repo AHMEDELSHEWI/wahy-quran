@@ -23,6 +23,5 @@ class Surah {
     );
   }
 
-  String get revelationTypeAr =>
-      revelationType == 'meccan' ? 'مكية' : 'مدنية';
+  String get revelationTypeAr => revelationType == 'meccan' ? 'مكية' : 'مدنية';
 }

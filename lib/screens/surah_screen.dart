@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../db/quran_database.dart';
+import '../db/quran_repository.dart';
 import '../models/ayah.dart';
 import '../models/surah.dart';
 import '../widgets/ayah_tile.dart';
@@ -8,8 +9,14 @@ import '../widgets/ayah_tile.dart';
 class SurahScreen extends StatefulWidget {
   final int surahId;
   final String qiraat;
+  final QuranRepository? repository;
 
-  const SurahScreen({super.key, required this.surahId, this.qiraat = 'hafs'});
+  const SurahScreen({
+    super.key,
+    required this.surahId,
+    this.qiraat = 'hafs',
+    this.repository,
+  });
 
   @override
   State<SurahScreen> createState() => _SurahScreenState();
@@ -18,6 +25,11 @@ class SurahScreen extends StatefulWidget {
 class _SurahScreenState extends State<SurahScreen> {
   late Future<_SurahData> _dataFuture;
 
+  /// The basmalah exactly as al-Fatiha 1:1 in the Tanzil Uthmani text.
+  static const _basmalah = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
+
+  QuranRepository get _repo => widget.repository ?? QuranDatabase.instance;
+
   @override
   void initState() {
     super.initState();
@@ -25,12 +37,22 @@ class _SurahScreenState extends State<SurahScreen> {
   }
 
   Future<_SurahData> _load() async {
-    final surah = await QuranDatabase.instance.getSurahById(widget.surahId);
-    final ayat = await QuranDatabase.instance.getAyatBySurahAndQiraat(
+    final surah = await _repo.getSurahById(widget.surahId);
+    final ayat = await _repo.getAyatBySurahAndQiraat(
       widget.surahId,
       widget.qiraat,
     );
     return _SurahData(surah: surah, ayat: ayat);
+  }
+
+  /// Every surah but at-Tawba opens with the basmalah. Whether it is a
+  /// numbered ayah depends on the counting system: in Hafs (Kufan count) it
+  /// is ayah 1 of al-Fatiha, in the Madani and Basri counts it is not. So the
+  /// header is shown unless the surah's first ayah already is the basmalah.
+  bool _showBasmalahHeader(List<Ayah> ayat) {
+    if (widget.surahId == 9) return false;
+    if (ayat.isEmpty) return true;
+    return !ayat.first.textUthmani.trimLeft().startsWith('بِسۡمِ');
   }
 
   void _showAyahDetails(Ayah ayah) {
@@ -50,12 +72,14 @@ class _SurahScreenState extends State<SurahScreen> {
               ),
               const SizedBox(height: 8),
               Text('الرواية: ${ayah.riwayahAr}'),
-              Text('مرجع الرسم: مصحف المدينة النبوية (طبعة 1405هـ)'),
+              Text('مرجع الرسم: ${ayah.sourceRasmReferenceAr}'),
               const SizedBox(height: 4),
               Text(
-                'حالة التحقق: ${ayah.verificationStatus == "auto_imported_pending_scholar_review" ? "مستوردة آليًا — بانتظار مراجعة علمية نهائية" : ayah.verificationStatus}',
+                'حالة التحقق: ${ayah.verificationStatusAr}',
                 style: TextStyle(
-                  color: Colors.orange.shade800,
+                  color: ayah.hasDocumentedSource
+                      ? Colors.orange.shade800
+                      : Colors.red.shade800,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -90,38 +114,35 @@ class _SurahScreenState extends State<SurahScreen> {
               return Center(child: Text('خطأ: ${snapshot.error}'));
             }
             final ayat = snapshot.data!.ayat;
-            final showBasmalah = widget.surahId != 1 && widget.surahId != 9;
-            return Column(
-              children: [
-                if (showBasmalah)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: Text(
-                      'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(fontFamily: 'AmiriQuran'),
+            return SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (_showBasmalahHeader(ayat))
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Text(
+                        _basmalah,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineSmall
+                            ?.copyWith(fontFamily: 'AmiriQuran'),
+                      ),
                     ),
+                  Wrap(
+                    textDirection: TextDirection.rtl,
+                    children: [
+                      for (final ayah in ayat)
+                        AyahTile(
+                          ayah: ayah,
+                          onLongPress: () => _showAyahDetails(ayah),
+                        ),
+                    ],
                   ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    child: Wrap(
-                      textDirection: TextDirection.rtl,
-                      children: ayat
-                          .map(
-                            (a) => AyahTile(
-                              ayah: a,
-                              onLongPress: () => _showAyahDetails(a),
-                            ),
-                          )
-                          .toList(),
-                    ),
-                  ),
-                ),
-              ],
+                ],
+              ),
             );
           },
         ),
