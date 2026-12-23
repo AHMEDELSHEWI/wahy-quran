@@ -69,13 +69,13 @@ window.AyahShare = (() => {
   const BG = { cream: '#fff9ee', white: '#ffffff' };
   // رأس الصورة: الإطار وفي وسطه اسم السورة، ثم الرواية إن لم تكن حفصًا
   async function headOf(g, s, label) { const bx = 32, bw = W - 64, bh = bw * Ornament.BAND[1] / Ornament.BAND[0], by = 40; const [im] = await Promise.all([art('band', bw, bh), font('kf-names', 'fonts/bsml.woff2').catch(() => null)]);
-    if (!g) return by + bh + (label ? 84 : 0);
+    if (!g) return by + bh + (label ? 106 : 0);
     g.drawImage(im, bx, by, bw, bh); g.fillStyle = '#111'; g.direction = 'rtl'; g.textAlign = 'left'; const cx = W / 2, cy = by + bh / 2;
     if (FT['kf-names']) { let z = 124; const parts = [NAME(s), SURA]; let m, tot; for (;;) { g.font = z + 'px "kf-names"'; m = parts.map(t => g.measureText(t)); tot = m[0].width + m[1].width + z * .16; if (tot <= bw * .345 || z < 60) break; z -= 4; }
       const up = Math.max(...m.map(q => q.actualBoundingBoxAscent)), dn = Math.max(...m.map(q => q.actualBoundingBoxDescent)), y = cy + (up - dn) / 2; let x = cx - tot / 2; g.fillText(parts[0], x, y); g.fillText(parts[1], x + m[0].width + z * .16, y); }
     else { g.textAlign = 'center'; g.font = '84px "Amiri Quran Local"'; g.fillText('سورة ' + name(s), cx, cy + 26); }
-    if (label) { g.textAlign = 'center'; g.font = '42px ' + NUM; g.fillStyle = '#2b5a47'; g.fillText(label, cx, by + bh + 66); }
-    return by + bh + (label ? 84 : 0); }
+    if (label) { g.textAlign = 'center'; g.font = '58px ' + NUM; g.fillStyle = '#2b5a47'; g.fillText(label, cx, by + bh + 80); }
+    return by + bh + (label ? 106 : 0); }
   async function mark(g, y) { const im = await art('ayah', 60, 79); g.font = '38px ' + NUM; g.direction = 'rtl'; const t = 'مُصحِّح التلاوة', w = g.measureText(t).width, x = (W + w + 58) / 2; g.drawImage(im, x - 46, y - 42, 44, 58); g.fillStyle = '#8a6a2c'; g.textAlign = 'right'; g.fillText(t, x - 60, y); }
   // o: {riw, s, from, to, size, align, bg, mark}
   async function draw(o) { const own = OWN.includes(o.riw), riw = own ? o.riw : 'hafs', T = await words(riw, o.s, o.from, o.to);
