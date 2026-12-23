@@ -44,7 +44,7 @@ window.Gharib = (() => {
     return m;
   }
   function tidy(m, b) {
-    m = String(m || '').normalize('NFC').replace(/&nbsp;/g, ' ').replace(/\u0640/g, '').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '').replace(/\s+/g, ' ').trim();
+    m = String(m || '').normalize('NFC').replace(/&nbsp;/g, ' ').replace(/\u0640/g, '').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '').replace(/\s+/g, ' ').trim().replace(/^[\s\u064B-\u0652]+/, '');
     m = m.replace(/\{/g, '﴿').replace(/\}/g, '﴾').replace(/"([^"]*)"/g, '«$1»').replace(/"/g, '');
     m = m.replace(/\s*[-–—]\s*صل[^\s]*\s+ال[^\s]*\s+ع[^\s]*\s+و[^\s]*\s*[-–—]\s*/g, ' ﷺ ').replace(/\s*[-–—]\s*(ع[^\s]*\s+السل[^\s]*|عليهما السلام)\s*[-–—]\s*/g, ' $1 ');
     m = m.replace(/\s*[-–—]\s*((?:رضي|عليهم)[^-–—]{4,40}?)\s*[-–—]\s*/g, ' $1 ').replace(/\s*[-–—]\s*((?:عَ?لَ?يْ?هِ?مَ?ا|رَ?ضِ?يَ?)\s[^-–—]{4,60}?)\s*[-–—]\s*/g, ' $1 ');
