@@ -11,7 +11,7 @@ const end=()=>{ const t=T.join(' ¶\n').replace(/[\u200e\u200f\u202a-\u202e]/g,'
   const m=await Gharib.load(), [s0,s1]=(P.get('s')||'1-114').split('-').map(Number), z1=s1||s0;
   const BE={}; for(const R of I) for(const r of R||[]) for(const q of r[5]) if(!q[5]) BE[q[0]]=Math.max(BE[q[0]]||0,q[4]);
   const EN=new Map(); for(const [k,L] of m){ const [s,a]=k.split(':').map(Number); if(s<s0||s>z1) continue; for(const e of L) if(String(e.b)===b){ if(!EN.has(s)) EN.set(s,[]); EN.get(s).push({s,a,e}); } }
-  const LEX=new Set(); for(const L of m.values()) for(const e of L) N(e.m+' '+e.t).split(' ').forEach(w=>LEX.add(w));
+  const LEX=new Set(), CNT=new Map(); for(const L of m.values()) for(const e of L) N(e.m+' '+e.t).split(' ').forEach(w=>{ LEX.add(w); CNT.set(w,(CNT.get(w)||0)+1); });
   const lev=(x,y)=>{ if(Math.abs(x.length-y.length)>3) return 9; let p=Array.from({length:y.length+1},(_,i)=>i); for(let i=1;i<=x.length;i++){ const q=[i]; for(let j=1;j<=y.length;j++) q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(x[i-1]===y[j-1]?0:1)); p=q; } return p[y.length]; };
   let tot=0, noal=0, nc=0, nd=0;
   // &m=img : pieces of the scanned page. &q=6:110:أتيناها,2:35:: ... = the printed line that holds this word of the meaning (or, with ~, the end of the meaning) with &up= &dn= lines about it
@@ -41,6 +41,7 @@ const end=()=>{ const t=T.join(' ¶\n').replace(/[\u200e\u200f\u202a-\u202e]/g,'
       const f=g[0][1], z=g[g.length-1][1], miss=x.m.length-1-x.m.map(p=>p[1]>=0).lastIndexOf(true), tl=B.slice(z+1,nf), stop=/[.]/.test(B[z].r);
       if(mode==='cut'){ let c=tl.findIndex((y,i)=>MARK.test(y.r||'')&&i>=0); const w=(c<0?tl:tl.slice(0,c+1)); const ok=w.length>miss&&(w.slice(0,2).some(real)||w.filter(real).length>1); if(ok&&(!stop||P.has('all'))){ nc++; log(hd+ent.e.m+' ‖ '+(miss?'('+miss+') ':'')+tl.slice(0,+(P.get('tl')||28)).map(y=>y.r||y.w).join(' ')+' @'+B[z].l); } return; }
       if(mode==='run'){ if(!stop&&!miss&&ent.e.m.split(' ').length>2){ nc++; const v=ent.e.m.split(' '); log(s+':'+ent.a+' '+ent.e.t+'='+(v.length>+(P.get('lw')||9)?'…':'')+v.slice(-(P.get('lw')||9)).join(' ')); } return; }
+      if(mode==='hap'){ const D=[]; x.m.forEach(([w,h])=>{ if(h>=0&&B[h].w!==w.w&&!LEX.has(B[h].w)&&B[h].w.length>2&&CNT.get(w.w)<=(+(P.get('hx')||1))&&/^[\u0600-\u06ff]+$/.test(B[h].w)) D.push(w.r+'>'+(B[h].r||B[h].w).replace(/[.،:»«(){}#0-9٠-٩\[\]"']/g,'')); }); if(D.length){ nd+=D.length; log(s+':'+ent.a+' '+D.join(' ')); } return; }
       if(mode==='sub'){ const X=x.m, ok=c=>c>=0&&c<X.length&&X[c][1]>=0&&B[X[c][1]].w===X[c][0].w, D=[]; const cx=c=>X.slice(Math.max(0,c-2),c).map(p=>p[0].r).join(' ')+' ['+X[c][0].r+'>'; const cy=c=>'] '+X.slice(c+1,c+3).map(p=>p[0].r).join(' ');
         X.forEach(([w,h],c)=>{ if(h>=0){ const v=B[h].w; if(v!==w.w&&LEX.has(v)&&v.length>1) D.push(cx(c)+(B[h].r||v)+cy(c)); } else if(w.w.length>1&&ok(c-1)&&ok(c+1)&&X[c+1][1]===X[c-1][1]+1&&B[X[c+1][1]].y===B[X[c-1][1]].y) D.push(cx(c)+'-'+cy(c)); if(ok(c)&&ok(c+1)&&X[c+1][1]>h+1){ const w2=B.slice(h+1,X[c+1][1]).filter(real); if(w2.length&&!B.slice(h+1,X[c+1][1]).some(y=>MARK.test(y.r||''))) D.push('+ '+w.r+' ['+B.slice(h+1,X[c+1][1]).map(y=>y.r||y.w).join(' ')+'] '+X[c+1][0].r); } });
         if(D.length){ nd+=D.length; log(s+':'+ent.a+' '+D.join(' ؛ ')+' @'+B[z].l); } return; }
