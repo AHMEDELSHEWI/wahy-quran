@@ -1,0 +1,17 @@
+44950 ok 24MB 5961s dl 2 hear 1945
+100899 ok 13MB 3168s dl 17 hear 889
+127053 ok 31MB 3835s dl 3 hear 1056
+[mjpeg @ 0x55a2bc515c80] unable to decode APP fields: Invalid data found when processing input
+    Last message repeated 4 times
+[mjpeg @ 0x55a2bc515c80] No JPEG data found in image
+147579 ok 60MB 3765s dl 29 hear 1030
+222692 ok 50MB 6254s dl 1 hear 1700
+287318 ok 17MB 2112s dl 9 hear 576
+17711 ok 4MB 1021s dl 9 hear 277
+115330 ok 21MB 2584s dl 12 hear 670
+163074 ok 27MB 3406s dl 10 hear 961
+219049 ok 16MB 1958s dl 13 hear 518
+244221 ok 29MB 3575s dl 4 hear 652
+287777 ok 42MB 5229s dl 9 hear 831
+[f32le @ 0x563fb8e3b880] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 12932816 >= 12932816
+100336 ok 266MB 2556s dl 18 hear 424

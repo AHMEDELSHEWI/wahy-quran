@@ -1,0 +1,16 @@
+92390 ok 59MB 3679s dl 2 hear 1063
+106210 ok 32MB 3968s dl 9 hear 1139
+130962 ok 17MB 4216s dl 12 hear 1177
+165798 ok 45MB 5681s dl 10 hear 1551
+272311 ok 34MB 4217s dl 12 hear 1144
+299425 ok 20MB 2543s dl 9 hear 702
+100843 ok 21MB 2576s dl 10 hear 709
+[mjpeg @ 0x561bb3665500] unable to decode APP fields: Invalid data found when processing input
+    Last message repeated 11 times
+[mjpeg @ 0x561bb3665500] No JPEG data found in image
+147034 ok 33MB 2089s dl 15 hear 574
+204554 ok 16MB 2007s dl 1 hear 572
+230404 ok 28MB 3525s dl 16 hear 893
+279663 ok 43MB 5374s dl 2 hear 1050
+297164 ok 7MB 914s dl 9 hear 143
+267281 ok 89MB 916s dl 25 hear 145
