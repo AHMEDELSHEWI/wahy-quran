@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar"><meta charset="utf-8"><title>mk-probe</title><style>body{margin:6px;font:13px/1.35 monospace;direction:ltr;background:#fff}canvas{display:inline-block;margin:3px}</style><pre id="o"></pre><div id="c"></div>
-<script src="scan1405.js?v=probe"></script><script src="vec1405.js?v=probe3"></script>
+<script src="scan1405.js?v=probe"></script><script>document.write('<script src="vec1405.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 /* test tool: the printed ayah marker of the 1405 print, many of them laid over each other so that its outline shows finer than one copy can.
    ?p=20-60 pages · &x=12 enlargement of the mean · &each=1 single markers beside each other */
@@ -17,7 +17,13 @@ const mask=(x,y)=>Math.abs(x)<=20&&Math.abs(y)<=26&&!(Math.hypot(x/12,y/9)<1);
 function err(I,m,T){ let e=0,k=0; for(let y=-HH;y<=HH;y++) for(let x=-HW;x<=HW;x++,k+=3) if(mask(x,y)) for(let c=0;c<3;c++){ const d=S(I,m.x+x,m.y+y,c)-T[k+c]; e+=Math.min(d*d,3000); } return e; }
 function fit(I,m,T){ let b={x:m.x,y:m.y}, e=err(I,b,T); for(const s of [1,.5,.25,.12,.06]) for(let go=1,n=0;go&&n<6;n++){ go=0; for(const [a,c] of [[s,0],[-s,0],[0,s],[0,-s]]){ const q={x:b.x+a,y:b.y+c}, f=err(I,q,T); if(f<e){ e=f; b=q; go=1; } } } b.e=e; return b; }
 const show=(w,h,f,t,sc)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'), I=g.createImageData(w,h); f(I.data); g.putImageData(I,0,0); if(sc) c.style.width=w*sc+'px'; c.title=t; C.append(c); return c; };
-(async()=>{ await Vec1405.load(ps[0]); const A=[]; let bad=[];
+// ?pair=3:3,2:26,2:255 : markers of the print over the same markers of the drawing, at one zoom, with the words around them
+if(Q.get('pair')) (async()=>{ const K=Q.get('pair').split(','), PP=Q.get('pp').split(',').map(Number), U=+Q.get('u')||130, V=+Q.get('v')||62, Z=+Q.get('zm')||1.7, box=document.createElement('div'); box.dir='rtl'; box.style.cssText='display:inline-grid;grid-template-columns:auto repeat('+K.length+',auto);gap:10px 14px;align-items:center;padding:18px;background:#fff;font:600 24px Amiri,serif;color:#174d3a'; const cell=e=>box.append(e), lab=t=>{ const d=document.createElement('div'); d.textContent=t; cell(d); }; const A=[],B=[];
+  for(let i=0;i<K.length;i++){ const p=PP[i], im=await pic(p), I=px(im), M=find(I), o=await Vec1405.layout(p), N=o.items.filter(z=>z.t==='n'); M.sort((a,b)=>Math.abs(a.y-b.y)>14?a.y-b.y:b.x-a.x); const j=N.findIndex(z=>z.k===K[i]), m=M.length===N.length?M[j]:null, z=N[j], r=Vec1405.ring(o.G[z.i]);
+    const mk=()=>{ const c=document.createElement('canvas'); c.width=2*U*Z*2; c.height=2*V*Z*2; c.style.cssText='width:'+2*U*Z+'px;border:1px solid #ddd;border-radius:6px'; return c; }; const a=mk(), g=a.getContext('2d'); g.imageSmoothingQuality='high'; if(m) g.drawImage(im,m.x+.5-U*.46,m.y+.5-V*.47,2*U*.46,2*V*.47,0,0,a.width,a.height); A.push(a);
+    const e=await Vec1405.page(p,0), w=new Image(); w.src=URL.createObjectURL(new Blob([e.svg.replace(/width="\d+" height="\d+"/,'width="'+1200*2*Z+'" height="'+e.H*2*Z+'"')],{type:'image/svg+xml'})); await w.decode(); const b=mk(), h=b.getContext('2d'); h.drawImage(w,-(z.x+r.c[0]*o.k-U)*2*Z,-(z.y+(p<3?r.c[1]*o.k+2.4:-20.3)-V)*2*Z); B.push(b); }
+  lab('طبعتك'); A.forEach(cell); lab('بخط حادّ'); B.forEach(cell); C.append(box); document.title='done'; })().catch(e=>{ log('err '+e.stack); document.title='err'; });
+else (async()=>{ await Vec1405.load(ps[0]); const A=[]; let bad=[];
   await Promise.all([0,1,2].map(async()=>{ while(ps.length){ const p=ps.shift(); try{ const [im,o]=await Promise.all([pic(p),Vec1405.layout(p)]), I=px(im), M=find(I), N=o.items.filter(z=>z.t==='n').map(z=>{ const g=o.G[z.i], r=Vec1405.ring(g); return {x:z.x+r.c[0]*o.k,y:z.y+r.c[1]*o.k,base:z.y,row:z.row,k:z.k,g:r,kk:o.k}; }); 
       M.sort((a,b)=>Math.abs(a.y-b.y)>14?a.y-b.y:b.x-a.x); if(M.length!==N.length) bad.push(p+':'+M.length+'/'+N.length); else M.forEach((m,i)=>m.n=N[i]); M.forEach(m=>A.push({p,I,m})); }catch(e){ bad.push(p+' '+e); } O.textContent='pages left '+ps.length+' markers '+A.length+'\n'; await nap(); } }));
   log('count differs: '+bad.join(' ')); if(!A.length) return;

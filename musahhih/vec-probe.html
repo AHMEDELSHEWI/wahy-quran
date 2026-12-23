@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vec-probe</title>
 <style>body{margin:0;background:#fff;font:20px/1.4 Amiri,serif}.r{display:flex;gap:18px;padding:12px;align-items:flex-start;justify-content:center;flex-wrap:wrap}.r figure{margin:0;text-align:center}.r img{height:var(--h,900px);width:auto;display:block;border:1px solid #ccc}figcaption{padding:6px;color:#174d3a}.z{overflow:hidden;position:relative;border:1px solid #ccc}.z img{position:absolute;border:0;max-width:none}</style>
 <div id="o" class="r"></div>
-<script src="scan1405.js?v=probe"></script><script src="vec1405.js?v=probe"></script>
+<script src="scan1405.js?v=probe"></script><script>document.write('<script src="vec1405.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 /* ?p=1,3,498,604 pages beside the scan · &h=900 height · &ratio=.5 a tall screen · &only=vec|scan · &z=x,y,w (fractions) one place of both, enlarged */
 const Q=new URLSearchParams(location.search), ps=(Q.get('p')||'498').split(',').map(Number), ratio=+Q.get('ratio')||0, only=Q.get('only')||'', O=document.getElementById('o'); document.documentElement.style.setProperty('--h',(Q.get('h')||900)+'px');
