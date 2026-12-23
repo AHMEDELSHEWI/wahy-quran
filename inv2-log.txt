@@ -1,0 +1,88 @@
+200 22193 https://anchor.fm/s/527bec90/podcast/rss
+  feed دكتور أحمد عبدالمنعم - إنه القرآن 20
+200 40744 https://raw.githubusercontent.com/dev-fos/islampodcast/main/أحمد-عبدالمنعم/عن-القرآن.xml
+  feed عن القرآن | د. أحمد عبدالمنعم 31
+200 15845 https://itunes.apple.com/search?media=podcast&limit=50&country=EG&term=أحمد عبد المنعم
+200 191989 https://raw.githubusercontent.com/dev-fos/islampodcast/main/أحمد-عبدالمنعم/تربويات.xml
+  feed تربويات | د. أحمد عبدالمنعم 144
+200 67399 https://raw.githubusercontent.com/dev-fos/islampodcast/main/أحمد-عبدالمنعم/هدى-للناس.xml
+  feed هدى للناس | د. أحمد عبدالمنعم 46
+200 15845 https://itunes.apple.com/search?media=podcast&limit=50&country=SA&term=أحمد عبد المنعم
+200 11614 https://itunes.apple.com/search?media=podcast&limit=50&country=EG&term=أحمد عبدالمنعم
+200 5829 https://anchor.fm/s/c3a7268c/podcast/rss
+  feed كلمات .. أحمد عبدالمنعم 3
+200 11614 https://itunes.apple.com/search?media=podcast&limit=50&country=SA&term=أحمد عبدالمنعم
+200 1994 https://itunes.apple.com/search?media=podcast&limit=50&country=EG&term=إنه القرآن
+200 1994 https://itunes.apple.com/search?media=podcast&limit=50&country=SA&term=إنه القرآن
+200 9467 https://itunes.apple.com/search?media=podcast&limit=50&country=EG&term=د أحمد عبد المنعم القرآن
+200 9467 https://itunes.apple.com/search?media=podcast&limit=50&country=SA&term=د أحمد عبد المنعم القرآن
+200 42 https://itunes.apple.com/search?media=podcast&limit=50&country=EG&term=مجالس القرآن أحمد عبد المنعم
+200 42 https://itunes.apple.com/search?media=podcast&limit=50&country=SA&term=مجالس القرآن أحمد عبد المنعم
+200 129539 https://soundcloud.com/itsthequran
+sc 121362468 tracks 940
+200 91774 https://feeds.soundcloud.com/users/soundcloud:users:121362468/sounds.rss
+  feed إنه القرآن 92
+200 62619 https://archive.org/advancedsearch.php?q=title%3A("أحمد عبد المنعم")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 89
+200 6231 https://archive.org/advancedsearch.php?q=creator%3A("أحمد عبد المنعم")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 14
+200 72380 https://archive.org/advancedsearch.php?q=description%3A("أحمد عبد المنعم")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=jso
+  found 151
+200 21410 https://archive.org/advancedsearch.php?q=subject%3A("أحمد عبد المنعم")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 66
+200 6356 https://archive.org/advancedsearch.php?q=title%3A("احمد عبد المنعم")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 19
+200 2201 https://archive.org/advancedsearch.php?q=creator%3A("احمد عبد المنعم")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 4
+200 7385 https://archive.org/advancedsearch.php?q=description%3A("احمد عبد المنعم")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=jso
+  found 42
+200 2526 https://archive.org/advancedsearch.php?q=subject%3A("احمد عبد المنعم")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 10
+200 45199 https://archive.org/advancedsearch.php?q=title%3A("أحمد عبدالمنعم")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 82
+200 47136 https://archive.org/advancedsearch.php?q=creator%3A("أحمد عبدالمنعم")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 90
+200 4518 https://archive.org/advancedsearch.php?q=description%3A("أحمد عبدالمنعم")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 21
+200 5741 https://archive.org/advancedsearch.php?q=subject%3A("أحمد عبدالمنعم")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 18
+200 3186 https://archive.org/advancedsearch.php?q=title%3A("إنه القرآن")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 8
+200 1390 https://archive.org/advancedsearch.php?q=creator%3A("إنه القرآن")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 3
+200 9830 https://archive.org/advancedsearch.php?q=description%3A("إنه القرآن")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 97
+200 356 https://archive.org/advancedsearch.php?q=subject%3A("إنه القرآن")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 0
+200 380 https://archive.org/advancedsearch.php?q=title%3A("ahmed abd almon3em")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 1
+200 282 https://archive.org/advancedsearch.php?q=creator%3A("ahmed abd almon3em")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 0
+200 290 https://archive.org/advancedsearch.php?q=description%3A("ahmed abd almon3em")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=
+  found 0
+200 282 https://archive.org/advancedsearch.php?q=subject%3A("ahmed abd almon3em")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 0
+200 9064 https://archive.org/advancedsearch.php?q=title%3A("dr.ahmed.abd.almon3em")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=jso
+  found 74
+200 288 https://archive.org/advancedsearch.php?q=creator%3A("dr.ahmed.abd.almon3em")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=j
+  found 0
+200 436 https://archive.org/advancedsearch.php?q=description%3A("dr.ahmed.abd.almon3em")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&outp
+  found 1
+200 429 https://archive.org/advancedsearch.php?q=subject%3A("dr.ahmed.abd.almon3em")&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=j
+  found 1
+200 290 https://archive.org/advancedsearch.php?q=title%3A("ahmed abdelmoneim" quran)&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=j
+  found 0
+200 294 https://archive.org/advancedsearch.php?q=creator%3A("ahmed abdelmoneim" quran)&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output
+  found 0
+200 303 https://archive.org/advancedsearch.php?q=description%3A("ahmed abdelmoneim" quran)&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&ou
+  found 0
+200 294 https://archive.org/advancedsearch.php?q=subject%3A("ahmed abdelmoneim" quran)&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output
+  found 0
+200 241 https://archive.org/advancedsearch.php?q=title%3A(itsthequran)&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 0
+200 244 https://archive.org/advancedsearch.php?q=creator%3A(itsthequran)&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 0
+200 253 https://archive.org/advancedsearch.php?q=description%3A(itsthequran)&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 0
+200 245 https://archive.org/advancedsearch.php?q=subject%3A(itsthequran)&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=mediatype&rows=1000&output=json
+  found 0
