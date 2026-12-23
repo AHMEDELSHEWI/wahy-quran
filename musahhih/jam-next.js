@@ -574,8 +574,8 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=(n,a)=>n===1?a[0]:n===2?a[1]:AR(n)+' '+(n%100>=3&&n%100<=10?a[2]:n%100>=11?a[3]:a[4]);
 const BAND=['بند واحد','بندان','بنود','بندًا','بند'], WAJH=['وجه واحد','وجهان','أوجه','وجهًا','وجه'];
-const FILE='data/jam-next.json?t=1798031918';
-const FILEK='data/jamk-next.json?t=1798031918', DD={}, LD={}, MT={};
+const FILE='data/jam-next.json?t=1798032052';
+const FILEK='data/jamk-next.json?t=1798032052', DD={}, LD={}, MT={};
 const load=f=>DD[f]?Promise.resolve(DD[f]):LD[f]||(LD[f]=fetch(f).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>DD[f]=j).catch(e=>{ LD[f]=null; throw e; }));
 async function matn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=3'); if(!r.ok) throw new Error('http '+r.status); const j=await r.json(), L=[null]; j.chapters.forEach(c=>c.b.forEach(b=>L.push(b))); return MT[k]=L; }
 const S={s:1,a1:1,w1:0,a2:1,w2:null,m:0,f:0,pn:'',ev:false,st:0,way:'',kt:0}; try{ S.way=localStorage.getItem('mus.jamWay')||''; }catch(e){} let R=null, pend=false, pick='', grp=-1;
@@ -741,8 +741,8 @@ function itemsH(){ if(R.view) return viewH(); let h=''; const wd=(L,n)=>{ const 
       +'</div><div class="dt">التفصيل: '+(l.G.length?l.G.map(g=>g.c==='-'?'<span class="fr">- '+wd(g.w,n)[0]+'</span>':esc(g.c)+' ('+wd(g.w,n).join(' و')+')').join(' | '):'—')+(it.dq.length?' | اختلف فيه المحررون':'')+(it.rv?' <span class="rv">للمراجعة</span>':'')+'</div></div>'; });
   return h; }
 // بنود الجمع بالحرف والجمع المركّب: كل بند ما يُقرأ في موضعه وحده، ثم من قرأ به
-function viewH(){ let h=''; const kb=kub(); R.view.forEach((it,n)=>{ const T=it.T=JamRender(R.words.map(x=>x.t),R.loci,it.p), l=Y().line(R,it,T); it.G=l.G; const red={}; l.G.forEach(g=>g.w.forEach(w=>red[w.i]=(red[w.i]||[]).concat(w.z)));
-    const tx=[]; for(let i=it.from;i<(it.to==null?R.words.length:it.to);i++) if(T[i]) tx.push(red[i]?'<button data-z="'+red[i].join()+'" data-n="'+n+'" aria-expanded="false"><u class="fr">'+esc(T[i])+'</u></button>':'<u>'+esc(T[i])+'</u>');
+function viewH(){ let h=''; const kb=kub(); R.view.forEach((it,n)=>{ const T=it.T=JamRender(R.words.map(x=>x.t),R.loci,it.p), l=Y().line(R,it,T); it.G=l.G; const red={}, fr={}; l.G.forEach(g=>g.w.forEach(w=>{ red[w.i]=(red[w.i]||[]).concat(w.z); if(g.c==='-') fr[w.i]=1; }));
+    const tx=[]; for(let i=it.from;i<(it.to==null?R.words.length:it.to);i++) if(T[i]) tx.push(red[i]?'<button data-z="'+red[i].join()+'" data-n="'+n+'" aria-expanded="false"><u'+(fr[i]?' class="fr"':'')+'>'+esc(T[i])+'</u></button>':'<u>'+esc(T[i])+'</u>');
     let c=l.G.filter(g=>g.w.some(w=>w.i>=it.from)).map(g=>g.c).filter(x=>x!=='-'); if(!c.length&&it.to!=null) R.loci.forEach((q,z)=>{ if(q.t.k==='sakta'&&q.i>=it.at0&&q.i<it.to&&/^السكت/.test(it.p[z]?q.t.o[it.p[z]-1][0]:q.t.d)) c=['سكت']; });
     h+='<div class="it'+(it.sub?' sb':'')+'" data-n="'+n+'"><div class="jl">'+(it.sub?'<span class="no">ومعه:</span> ':'<span class="no">'+AR(it.n)+'.</span> ')+(it.from?'… ':'')+tx.join(' ')+' '+(c.length?'<i class="c">('+esc(c.join('، '))+')</i> ':'')+'<span class="h" role="button" tabindex="0" data-f="'+n+'" aria-expanded="false">'+esc(syms(msk(it)))+'</span></div><div class="dt"></div></div>'; });
   return h; }
@@ -766,13 +766,13 @@ const RW=['قالون','ورش','البزي','قنبل','الدوري','السو
 /* المفتاح: رموز القراء على «الطيبة» (الأبيات ٣٧–٤٨)، ورموز الأحكام كما تُكتب في البنود (أُحصيت من المصحف كله) */
 function keyH(){ const L=Y().LT, I=Y().IML, c=x=>'<i class="c">('+x+')</i>', kb=kub(); let h='<div class="kt"><button data-kt="0" aria-pressed="'+!S.kt+'">القراء</button><button data-kt="1" aria-pressed="'+!!S.kt+'">الأحكام</button></div>';
   if(!S.kt){ h+='<div class="kg">'; K.IM.forEach((n,i)=>{ const g=['ب','ج'], r=j=>(i===0?'<i class="g">'+g[j]+'</i> ':i<9?'<b>'+L[2*i+j]+'</b> ':'')+RW[2*i+j]; h+='<span>'+(i?'<b>'+I[i]+'</b> ':'<i class="g">أ</i> ')+n+'<br><small>'+r(0)+'، '+r(1)+'</small></span>'; }); h+='</div>';
-    h+='<div class="kn">أ وب وج رموز «الطيبة»، والبنود تكتب قالون وورشًا باسميهما. ولا رمز فيها لخلف العاشر، و«العا» اختصار له هنا.</div>';
+    h+='<div class="kn">أ وب وج رموز «الطيبة»، والبنود تكتب قالون وورشًا باسميهما. ولا رمز فيها لخلف العاشر، و«العا» اختصار له هنا، وهو المراد بخلف فيما يلي.</div>';
     h+='<div class="kw">'+[['كفى','عاصم وحمزة والكسائي وخلف'],['كنز','كفى وابن عامر'],['شفا','حمزة والكسائي وخلف'],['صحبة','شفا وشعبة'],['صحب','شفا وحفص'],['صفا','شعبة وخلف'],['فتى','حمزة وخلف'],['رضى','حمزة والكسائي'],['روى','الكسائي وخلف'],['حما','أبو عمرو ويعقوب'],['ثوى','أبو جعفر ويعقوب']].map(x=>'<span><b>'+x[0]+'</b> '+x[1]+'</span>').join('')+'</div>';
     h+='<div class="kn">وفي «الطيبة» ست كلمات لا تكتبها البنود، لأن نافعًا يُذكر براوييه، وابن كثير بحرفه: '+[['مدا','نافع وأبو جعفر'],['حق','ابن كثير وأبو عمرو ويعقوب'],['سما','حق ومدا'],['حرم','ابن كثير ومدا'],['عم','ابن عامر ومدا'],['حبر','ابن كثير وأبو عمرو']].map(x=>'<b>'+x[0]+'</b> '+x[1]).join('، ')+'.</div>';
     if(kb) h+='<div class="kn">وتُكتب الطرق بأسمائها: الأزرق والأصبهاني عن ورش، والحلواني والداجوني عن هشام، والنقاش وابن الأخرم (وهما الأخفش) والصوري عن ابن ذكوان، وجعفر والضرير عن دوري الكسائي. ومن ذُكر بلا طريق فله طرقه كلها.</div>';
     return h+'<details><summary>أبيات «الطيبة» في الرموز، ٣٧–٤٨</summary><div id="jamKB"></div></details>'; }
   const row=(t,x)=>'<div class="kr"><b>'+t+':</b> '+x+'</div>';
-  h+='<div class="kn" style="border-top:0">الأخضر قارئ، '+'<i class="c">والأزرق حكم</i>، <span class="fr">والأحمر لفظ تغيّر</span>. فالقاف الخضراء خلاد، '+c('ق')+' القصر.</div>';
+  h+='<div class="kn" style="border-top:0">الأخضر قارئ، '+'<i class="c">والأزرق حكم</i>، <span class="fr">والأحمر لفظ الفرش</span>. فالقاف الخضراء خلاد، '+c('ق')+' القصر.</div>';
   h+=row('المد',c('ق')+' قصر، '+c('ت')+' توسط، '+c('طول')+' إشباع: للمنفصل والمتصل، ولغيرهما مع اسمه نحو '+c('ت البدل')+'، وبعد الحكم نحو '+c('إسقاط ق')+' و'+c('إسقاط مد')+'.')
     +row('ميم الجمع',c('س')+' إسكانها، '+c('ص')+' صلتها، '+c('ص ت')+' و'+c('ص طول')+' صلتها قبل الهمز مع التوسط أو الإشباع.')
     +row('الهمز',c('إبدال')+' و'+c('تسهيل')+' و'+c('حذف')+'، و'+c('إسقاط')+' إحدى الهمزتين، و'+c('إدخال')+' ألف بينهما.')
@@ -1013,7 +1013,7 @@ return {open}; })();
    الصور من أرشيف الإنترنت عبر TafScan، ومواضع الآيات في data/jambooks.json (صنعها jb-builder.html). */
 window.JamBooks=(function(){
 'use strict';
-const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks-next.json?t=1798031918';
+const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks-next.json?t=1798032053';
 const vols=(L,o)=>L.map((n,i)=>[n,o?o[i]:-1]);
 const J3={item:'jam-3-qeraat',br:['ia600400','ia800400'],dir:'/7/items/jam-3-qeraat'}, seq=(a,b)=>Array.from({length:b-a+1},(x,i)=>a+i), MZ='منازل السائرين جمع القراءات العشر الصغرى';
 const B={
