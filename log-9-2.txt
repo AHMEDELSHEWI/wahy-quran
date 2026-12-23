@@ -1,0 +1,16 @@
+93094 ok 31MB 3821s dl 2 hear 810
+107223 ok 31MB 2620s dl 37 hear 814
+136646 ok 23MB 1958s dl 22 hear 422
+188416 ok 17MB 2083s dl 10 hear 447
+287257 ok 16MB 1948s dl 9 hear 403
+299430 ok 16MB 2008s dl 26 hear 432
+104803 ok 17MB 2071s dl 1 hear 445
+[mjpeg @ 0x55fcb3aabb40] unable to decode APP fields: Invalid data found when processing input
+    Last message repeated 2 times
+[mjpeg @ 0x55fcb3aabb40] bits 222 is invalid
+148784 ok 70MB 4400s dl 28 hear 960
+208171 ok 33MB 4067s dl 36 hear 839
+232601 ok 17MB 2185s dl 1 hear 473
+280531 ok 23MB 2853s dl 9 hear 597
+297453 ok 22MB 2730s dl 47 hear 576
+268779 ok 185MB 4570s dl 17 hear 631
