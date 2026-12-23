@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>gharib diff</title><meta name="robots" content="noindex"><style>body{margin:8px;background:#fff;font:13px/1.5 sans-serif}pre{white-space:pre-wrap;margin:0}</style></head><body><pre id="o"></pre>
+<script src="cutter.js?v=86"></script><script src="tafscan.js?v=108"></script><script>document.write('<script src="gharib-fix.js?r='+Date.now()+'"><\/script><script src="gharib.js?r='+Date.now()+'"><\/script>')</script>
+<script>
+// A test page, not part of the program: the word meanings the program shows, laid word by word along the lines the archive read from the printed pages of the same book.
+// ?b=208&s=6-7 ; &m=ocr&l=99-101 the lines of some leaves ; &m=cut words printed between the end of a meaning and the next entry ; &m=dif words that differ, are missing or are too many ; &i=0&n=40000 a piece of a long answer
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), b=P.get('b')||'208', C=Cutter._, N=Cutter.norm, mode=P.get('m')||'cut'; let T=[]; const log=x=>T.push(x);
+const end=()=>{ const t=T.join('\n'), i=+(P.get('i')||0), n=+(P.get('n')||43000); o.textContent=t.slice(i,i+n)+(t.length>i+n?'\n>>> '+(i+n)+' of '+t.length:'\n### end '+t.length); document.title='DONE'; };
+(async()=>{ const S0=TafScan.BOOKS['gh-'+b]; try{ await TafScan._.vats(S0); }catch(e){} const k0=TafScan._.vol('gh-'+b,1), S=TafScan.BOOKS[k0]||S0, I=await (await fetch(S0.ik)).json(), pg=new Map();
+  const page=l=>{ if(!pg.has(l)) pg.set(l,(async()=>{ for(let t=0;t<4;t++) try{ const d=await Cutter.raw(S,l); return C.lines({...S,tall:1},d,l,null,true).sort((x,y)=>x.y0-y.y0||y.x1-x.x1); }catch(e){ await new Promise(r=>setTimeout(r,800)); } log('NOPAGE '+l); return []; })()); return pg.get(l); };
+  if(mode==='ocr'){ const [a,z]=P.get('l').split('-').map(Number); for(let l=a;l<=(z||a);l++){ log('## '+l); (await page(l)).forEach(x=>log(x.y0+(x.why?' ['+x.why+']':'')+' '+(x.r||[]).join(' '))); } return end(); }
+  const m=await Gharib.load(), [s0,s1]=(P.get('s')||'1-114').split('-').map(Number), z1=s1||s0;
+  const EN=new Map(); for(const [k,L] of m){ const [s,a]=k.split(':').map(Number); if(s<s0||s>z1) continue; for(const e of L) if(String(e.b)===b){ if(!EN.has(s)) EN.set(s,[]); EN.get(s).push({s,a,e}); } }
+  const LEX=new Set(); for(const L of m.values()) for(const e of L) N(e.m+' '+e.t).split(' ').forEach(w=>LEX.add(w));
+  const lev=(x,y)=>{ if(Math.abs(x.length-y.length)>3) return 9; let p=Array.from({length:y.length+1},(_,i)=>i); for(let i=1;i<=x.length;i++){ const q=[i]; for(let j=1;j<=y.length;j++) q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(x[i-1]===y[j-1]?0:1)); p=q; } return p[y.length]; };
+  let tot=0, noal=0, nc=0, nd=0;
+  for(let s=s0;s<=z1;s++){ const Q=(EN.get(s)||[]).sort((x,y)=>x.a-y.a); if(!Q.length) continue; tot+=Q.length;
+    const R=I[s-1]||[]; if(!R.length){ log('NOINDEX '+s); continue; } const nx=(I.slice(s).find(r=>r&&r.length)||[])[0], l0=Math.max(0,Math.min(...R.map(r=>r[2]))), l1=nx?nx[2]:Math.max(...R.map(r=>r[2]))+4;
+    const LV=await Promise.all(Array.from({length:l1-l0+1},(_,i)=>page(l0+i))), B=[]; LV.forEach((L,i)=>L.forEach((x,li)=>{ if(x.why&&x.why[0]==='f') return; if(P.get('hd')!=='1'&&li===0&&/سورة|تذكرة|التبيان/.test((x.r||[]).join(' '))&&x.y0<420) return; (x.r||[]).forEach(r=>{ const w=N(r); if(w) w.split(' ').forEach((v,q,W)=>B.push({w:v,r:q===W.length-1?r:'',l:l0+i,y:x.y0})); else if(B.length) B[B.length-1].r+=' '+r; }); }));
+    const A=[]; Q.forEach((q,i)=>{ N(q.e.t).split(' ').filter(Boolean).forEach(w=>A.push({w,i,t:1})); q.e.m.split(/\s+/).forEach(r=>{ N(r).split(' ').filter(Boolean).forEach(w=>A.push({w,i,t:0,r})); }); });
+    const n=A.length, k=B.length, ids=new Map(), id=w=>{ let v=ids.get(w); if(v==null){ v=ids.size; ids.set(w,v); } return v; }, ai=A.map(x=>id(x.w)), bi=B.map(x=>id(x.w)), memo=new Map(), M=ids.size, wd=[...ids.keys()];
+    const sc=(x,y)=>{ if(x===y) return wd[x].length>2?4:2.4; const q=x*M+y; let v=memo.get(q); if(v===undefined){ const a=wd[x], c=wd[y], L=Math.max(a.length,c.length), d=L<3?9:lev(a,c); v=d<=1&&L>2?2:d<=2&&L>4?1.2:d<=3&&L>6?.6:-2; memo.set(q,v); } return v; };
+    const G=-.55, dir=new Uint8Array((n+1)*(k+1)); let prev=new Float32Array(k+1), cur=new Float32Array(k+1); for(let j=1;j<=k;j++){ prev[j]=0; dir[j]=2; } // the words before the first entry cost nothing
+    for(let i=1;i<=n;i++){ cur[0]=prev[0]+G; dir[i*(k+1)]=1; for(let j=1;j<=k;j++){ const d=prev[j-1]+sc(ai[i-1],bi[j-1]), u=prev[j]+G, l=cur[j-1]+(i===n?0:G); if(d>=u&&d>=l){ cur[j]=d; dir[i*(k+1)+j]=3; } else if(u>=l){ cur[j]=u; dir[i*(k+1)+j]=1; } else { cur[j]=l; dir[i*(k+1)+j]=2; } } [prev,cur]=[cur,prev]; }
+    let i=n, j=k; const at=new Int32Array(n).fill(-1); while(i>0||j>0){ const d=dir[i*(k+1)+j]; if(d===3){ if(sc(ai[i-1],bi[j-1])>0) at[i-1]=j-1; i--; j--; } else if(d===1) i--; else j--; }
+    const E=Q.map(()=>({t:[],m:[]})); A.forEach((x,q)=>E[x.i][x.t?'t':'m'].push([x,at[q]]));
+    // the first printed word of each entry (its title, or its meaning when the title was not read)
+    const first=E.map(x=>{ const z=x.t.concat(x.m).find(p=>p[1]>=0); return z?z[1]:-1; });
+    E.forEach((x,q)=>{ const g=x.m.filter(p=>p[1]>=0), ent=Q[q], hd=s+':'+ent.a+' '+ent.e.t+'='; if(g.length<x.m.length*.5){ noal++; if(mode!=='dif2') log('?? '+hd+ent.e.m); return; }
+      const f=g[0][1], z=g[g.length-1][1]; let nf=k; for(let r=q+1;r<Q.length;r++) if(first[r]>=0){ nf=first[r]; break; }
+      const lastOk=x.m[x.m.length-1][1]>=0, tail=B.slice(z+1,nf).map(y=>y.r||y.w).filter(Boolean).join(' ');
+      if(mode==='cut'){ if(N(tail)){ nc++; log(hd+ent.e.m+' ‖'+(B[z].r||'')+'‖ '+tail.slice(0,+(P.get('tl')||160))+' @'+B[z].l); } return; }
+      const out=[]; let p=f; const used=new Set(g.map(y=>y[1])); x.m.forEach(([w,h],c)=>{ if(h<0){ out.push('-'+w.w); return; } if(B[h].w!==w.w) out.push(w.w+'/'+B[h].w+(LEX.has(B[h].w)?'':'~')); }); for(let h=f;h<z;h++) if(!used.has(h)) out.push('+'+B[h].w+(LEX.has(B[h].w)?'':'~'));
+      const real=out.filter(y=>!y.endsWith('~')); if(real.length){ nd++; log(hd+ent.e.m+' ‖ '+real.join(' ')+' ‖ '+B.slice(f,z+1).map(y=>y.r||y.w).join(' ').slice(0,400)+' @'+B[z].l); } });
+    document.title='s'+s; }
+  log('entries '+tot+' not laid '+noal+' tails '+nc+' differ '+nd); end(); })().catch(e=>{ o.textContent='ERR '+(e.stack||e); document.title='ERR'; });
+</script></body></html>
