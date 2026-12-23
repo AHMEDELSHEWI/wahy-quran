@@ -1,0 +1,14 @@
+93183 ok 29MB 3609s dl 3 hear 1044
+107224 ok 43MB 3584s dl 9 hear 1036
+136647 ok 25MB 2107s dl 10 hear 581
+188571 ok 13MB 1651s dl 15 hear 465
+287258 ok 20MB 2477s dl 10 hear 695
+299637 ok 25MB 3067s dl 9 hear 855
+104819 ok 20MB 2467s dl 10 hear 716
+[mjpeg @ 0x555fd903c380] bits 250 is invalid
+148936 ok 64MB 3987s dl 12 hear 1127
+208242 ok 8MB 1061s dl 9 hear 303
+236340 ok 20MB 2454s dl 11 hear 709
+280554 ok 22MB 2687s dl 11 hear 801
+297516 ok 22MB 2745s dl 15 hear 794
+268789 ok 54MB 2886s dl 2 hear 854

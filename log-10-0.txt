@@ -1,0 +1,14 @@
+72990 ok 8MB 1946s dl 2 hear 542
+102462 ok 19MB 2433s dl 9 hear 690
+128372 ok 19MB 4757s dl 13 hear 1368
+149767 ok 16MB 4063s dl 14 hear 1143
+244387 ok 36MB 4485s dl 1 hear 1262
+289454 ok 12MB 1479s dl 9 hear 429
+40963 ok 11MB 2738s dl 9 hear 781
+125872 ok 18MB 2202s dl 10 hear 646
+163192 ok 11MB 1349s dl 9 hear 491
+221256 ok 18MB 2217s dl 10 hear 804
+246684 ok 11MB 696s dl 9 hear 253
+287784 ok 24MB 2968s dl 9 hear 1088
+[png @ 0x558ef7225bc0] Invalid PNG signature 0xFFD8FFE000104A46.
+213085 ok 15MB 1890s dl 9 hear 653
