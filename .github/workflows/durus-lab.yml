@@ -1,0 +1,32 @@
+name: jam-lab
+on:
+  push:
+    branches: [ lab-jam ]
+permissions: { contents: write }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: node engine-lab/jl.js; bash engine-lab/push.sh lab-jam-list "$TO"
+  hear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, max-parallel: 10, matrix: { shard: [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p out engine-lab/cache; curl -sL -o engine-lab/cache/model-int8.onnx https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx
+          node engine-lab/jl.js; rm -f out/list.json
+          P=""; for p in 0 1 2 3; do TODO=todo.json node --max-old-space-size=3500 engine-lab/hear.js ${{ matrix.shard }} 10 $p 4 > out/log-${{ matrix.shard }}-$p.txt 2>&1 & P="$P $!"; done
+          (sleep 200; while true; do bash engine-lab/push.sh lab-jam-${{ matrix.shard }} "$TO" || true; sleep 200; done) & wait $P || true
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: cat out/log-*; bash engine-lab/push.sh lab-jam-${{ matrix.shard }} "$TO"
