@@ -7,7 +7,7 @@
    Vec1405.page(p, ratio)     {svg, W, H, rows, items} for a screen whose width / height is ratio
    Vec1405.words(s, a, p)     the shapes of one ayah in order, for a picture of it */
 (function(){
-  const BASE=(()=>{ try{ return new URL('data/m5/',document.currentScript.src).href; }catch(e){ return 'data/m5/'; } })(), VER='2';
+  const BASE=(()=>{ try{ return new URL('data/m5/',document.currentScript.src).href; }catch(e){ return 'data/m5/'; } })(), VER='3';
   const url=n=>BASE+n+'?v='+VER;
   async function bytes(n){ const r=await fetch(url(n)); if(!r.ok) throw new Error('http '+r.status); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
   // lines (json) then five streams: advances, counts, on-curve bits, x steps, y steps
@@ -26,33 +26,50 @@
   // an ayah number: its ring (as in the print) apart from the digits inside it, and the disc under them
   function ring(g){ if(g.R) return g.R; const w=Math.max(...g.B.map(b=>b[2]-b[0])), big=g.B.map((b,i)=>i).filter(i=>g.B[i][2]-g.B[i][0]>w*0.5); let inn=big[0]; for(const i of big) if(g.B[i][2]-g.B[i][0]<g.B[inn][2]-g.B[inn][0]) inn=i;
     if(inn==null) return g.R={ring:'',num:g.d,disc:''}; const q=g.B[inn], cx=(q[0]+q[2])/2, cy=(q[1]+q[3])/2, r=(q[2]-q[0])/2, rs=[], ns=[]; g.B.forEach((b,i)=>{ const X=(b[0]+b[2])/2-cx, Y=(b[1]+b[3])/2-cy; (big.indexOf(i)<0&&Math.hypot(X,Y)<r*0.8?ns:rs).push(contour(g.C[i])); });
-    return g.R={ring:rs.join(''),num:ns.join(''),disc:contour(g.C[inn]),c:[cx,cy,r]}; }
-  const M=new Map(); let NM=null, BAND=null;
+    let nb=null; g.B.forEach((b,i)=>{ if(big.indexOf(i)<0&&Math.hypot((b[0]+b[2])/2-cx,(b[1]+b[3])/2-cy)<r*0.8) nb=nb?[Math.min(nb[0],b[0]),Math.min(nb[1],b[1]),Math.max(nb[2],b[2]),Math.max(nb[3],b[3])]:b.slice(); });
+    return g.R={ring:rs.join(''),num:ns.join(''),disc:contour(g.C[inn]),c:[cx,cy,r],nb}; }
+  const M=new Map(); let NM=null; const ART={};
   const keepOne=(k,f)=>{ let e=M.get(k); if(!e){ e={p:f()}; e.p.then(v=>{ e.v=v; },()=>M.delete(k)); M.set(k,e); if(M.size>14) for(const q of M.keys()){ if(q!==k){ M.delete(q); break; } } } return e; };
   const load=p=>keepOne(p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse)).p;
   const names=()=>NM||(NM=bytes('names.bin').then(parse).then(r=>r.G).catch(e=>{ NM=null; throw e; }));
-  const band=()=>BAND||(BAND=fetch(url('band.svg')).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.text(); }).then(t=>{ const m=t.match(/^<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>\s*$/); return {vb:m[1],g:m[2]}; }).catch(e=>{ BAND=null; throw e; }));
+  const art=n=>ART[n]||(ART[n]=fetch(url(n+'.svg')).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.text(); }).then(t=>{ const m=t.match(/^<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>\s*$/); return {vb:m[1],g:m[2]}; }).catch(e=>{ delete ART[n]; throw e; })), band=()=>art('band');
 
   const W=1200, INK='#000', RING='#8a6420', DISC='#e4f3e9', STAR='#1a6b4c';
-  // where everything stands. Width 1200; the text block 1144 wide, as in the print; the distance between lines is the print's (0.116 of the
-  // width) or, on a tall screen, up to 1.32 of it, so the page fills the screen while the letters keep their size and shape
-  async function layout(p,ratio){ const {L,G}=await load(p), TW=1148, X0=(W-TW)/2, T=L.filter(l=>Array.isArray(l[0])), wid=l=>l.reduce((s,g)=>s+G[g[0]].adv,0);
-    const full=Math.max(...T.map(wid)), k=p<3?TW*0.8/full:TW/(full<50000?57800:full), N=p<3?8:15, P0=TW*0.1159;
-    let P=P0; if(ratio) P=Math.min(P0*1.32,Math.max(P0,W/ratio/(N+0.42))); if(p<3) P=Math.min(P0*2.1,Math.max(P0*1.45,ratio?W/ratio/(N+1):0));
-    const H=ratio?Math.max(P*(N+0.42),Math.min(W/ratio,P*(N+0.42)*1.02)):P*(N+0.42), top=(H-P*L.length)/2, items=[], rows=[], heads=[]; let last=null;
-    L.forEach((l,i)=>{ const y0=top+P*i, y=y0+P*0.64; if(!Array.isArray(l[0])){ rows.push([y0,y0+P,[]]); heads.push({t:l[0],s:l[1],y0,y1:y0+P,y}); return; }
+  // where everything stands. Width 1200; the text block 1148 wide, as in the print; the distance between lines is the print's (0.116 of the
+  // width) or, on a tall screen, up to 1.32 of it, so the page fills the screen while the letters keep their size and shape. Over the first
+  // line stand the juz and the surah, and under the last one the page's number, as in the print
+  const TW=1148, P0=TW*0.1159, HD=0.5, FT=0.46, CR=1148/1600, BH=230*CR, juz=p=>p>=582?30:p<22?1:Math.floor((p-2)/20)+1;
+  async function layout(p,ratio){ const {L,G}=await load(p), T=L.filter(l=>Array.isArray(l[0])), wid=l=>l.reduce((s,g)=>s+G[g[0]].adv,0);
+    const full=Math.max(...T.map(wid)), op=p<3, k=op?1040/full:TW/(full<50000?57800:full), N=15.42+HD+FT; let P=P0, H, Y=[], hd=0;
+    if(op){ // the two opening pages: a crest and the surah's band over the text, the crest again turned under it, the lines spread between them
+      const top=22+300*CR+BH, bot=300*CR+40, n=L.length-1, min=P0*(p<2?1.5:1.42); H=Math.max(top+bot+min*n+60,ratio?W/ratio:0); P=Math.min((H-top-bot-60)/n,min*1.45); const y0=top+30+(H-top-bot-60-P*n)/2; Y=L.map((l,i)=>i?y0+P*(i-1):22+300*CR); }
+    else { if(ratio) P=Math.min(P0*1.32,Math.max(P0,W/ratio/N)); H=ratio?Math.max(P*N,Math.min(W/ratio,P*N*1.02)):P*N; hd=P*HD; const t=hd+(H-P*N)/2+P*0.21; Y=L.map((l,i)=>t+P*i); }
+    const items=[], rows=[], heads=[]; let last=null;
+    L.forEach((l,i)=>{ const y0=Y[i], h=op&&!i?BH:P, y=y0+h*0.64; if(!Array.isArray(l[0])){ rows.push([y0,y0+h,[]]); heads.push({t:l[0],s:l[1],y0,y1:y0+h,y,row:i}); return; }
       let x=W/2+wid(l)*k/2; const bx=[], carried=l[0][1]==='n';
       l.forEach((g,j)=>{ const q=G[g[0]], w=q.adv*k; x-=w; const it={i:g[0],t:g[1],k:g[2]+':'+g[3],w:g[4],x,y,row:i,x1:x+w}; items.push(it); if(g[1]==='w') last=it;
         if(g[1]==='s'){ const b=last&&last.row===i&&bx.length?bx[bx.length-1]:null; if(b) b[0]=x; } else if(g[1]==='w'){ bx.push([x,x+w]); if(p===254&&g[2]===13&&g[3]===37&&g[4]===7){ const b=bx.pop(), m=b[0]+w*0.42; bx.push([m,b[1]],[b[0],m]); it.w2=8; it.xm=m; } } else if(g[1]==='n') bx.push([x,x+w]); });
       const r=[y0,y0+P,bx.flat()]; if(carried) r[3]=1; rows.push(r); });
-    return {p,L,G,k,P,W,H,items,rows,heads}; }
+    return {p,L,G,k,P,W,H,hd,items,rows,heads,op}; }
   const at=(x,y,k,d,a)=>'<path transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+k.toFixed(6)+')" '+(a||'')+'d="'+d+'"/>';
+  // glyphs of the Complex's title font side by side, from the right; returns the drawing and its width
+  function line(NG,ix,s,gap){ let x=0, h=[], a=1e9, b=-1e9; for(const i of ix){ const g=NG[i]; if(!g) continue; x-=g.adv*s; h.push([x,g]); a=Math.min(a,g.b[1]); b=Math.max(b,g.b[3]); x-=gap||0; } return {w:-x,put:(xr,yc,c)=>h.map(([q,g])=>at(xr+q,yc-(a+b)/2*s,s,g.d,'fill="'+c+'" ')).join('')}; }
+  const digits=n=>String(n).split('').map(d=>147+ +d).reverse();
   function head(o,NG,BD,k,P){ if(o.t==='B'){ const g=NG[115], s=Math.min(k*1.3,W*0.5/(g.b[2]-g.b[0])); return at(W/2-(g.b[0]+g.b[2])/2*s,o.y-P*0.02,s,g.d); }
     // the surah's band and its name in the Complex's own hand
-    const [vx,vy,vw,vh]=BD.vb.split(/\s+/).map(Number), bw=1148, bh=Math.min(bw*vh/vw,P*0.94), y=(o.y0+o.y1-bh)/2, a=NG[0], b=NG[o.s], ga=0.1, sw=(a.adv+b.adv), ink0=Math.min(a.b[1],b.b[1]), ink1=Math.max(a.b[3],b.b[3]), room=bw*0.33, s=Math.min(room/sw,bh*0.56/(ink1-ink0)), cy=(o.y0+o.y1)/2-(ink0+ink1)/2*s, x=W/2+sw*s/2;
+    const [vx,vy,vw,vh]=BD.vb.split(/\s+/).map(Number), bw=1148, bh=Math.min(bw*vh/vw,(o.y1-o.y0)), y=(o.y0+o.y1-bh)/2, a=NG[0], b=NG[o.s], sw=(a.adv+b.adv), ink0=Math.min(a.b[1],b.b[1]), ink1=Math.max(a.b[3],b.b[3]), room=bw*0.33, s=Math.min(room/sw,bh*0.56/(ink1-ink0)), cy=(o.y0+o.y1)/2-(ink0+ink1)/2*s, x=W/2+sw*s/2;
     return '<svg x="'+(W-bw)/2+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+bh.toFixed(1)+'" viewBox="'+BD.vb+'" preserveAspectRatio="none"><use href="#band"/></svg>'+at(x-a.adv*s,cy,s,a.d,'fill="#10261d" ')+at(x-sw*s,cy,s,b.d,'fill="#10261d" '); }
-  const num=(it,g,k)=>{ const r=ring(g); return at(it.x,it.y,k,r.disc,'fill="'+DISC+'" ')+at(it.x,it.y,k,r.ring,'fill="'+RING+'" ')+at(it.x,it.y,k,r.num); };
-  async function page(p,ratio){ const o=await layout(p,ratio), hs=o.heads.length, [NG,BD]=hs?await Promise.all([names(),band()]):[], sur=o.heads.some(h=>h.t==='S'); let h='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+Math.round(o.H)+'" viewBox="0 0 '+W+' '+o.H.toFixed(2)+'">'+(sur?'<defs><g id="band">'+BD.g+'</g></defs>':'')+'<rect width="100%" height="100%" fill="#fff"/>';
+  // the ayah's number: the program's own rosette, and in the middle of it the digits as the Complex's font writes them
+  const ROS=0.8; function num(it,g,k){ const r=ring(g), n=r.nb, R=32.5*ROS, cx=it.x+(r.c?r.c[0]:(g.b[0]+g.b[2])/2)*k, cy=it.y+(r.c?r.c[1]:0)*k; if(!n) return at(it.x,it.y,k,g.d); const w=(n[2]-n[0])*k, h=(n[3]-n[1])*k, s=k*Math.min(1.12,1.78*R/Math.hypot(w,h*0.8)), mx=(n[0]+n[2])/2, my=(n[1]+n[3])/2;
+    return '<use href="#ay" transform="translate('+cx.toFixed(2)+' '+cy.toFixed(2)+') scale('+ROS+')"/>'+at(cx-mx*s,cy-my*s,s,r.num,'fill="#10261d" '); }
+  async function page(p,ratio){ const o=await layout(p,ratio), [NG,AY,BD,CS]=await Promise.all([names(),art('ayah'),o.heads.length?band():null,o.op?art('crest'):null]), sur=o.heads.some(h=>h.t==='S');
+    let h='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+Math.round(o.H)+'" viewBox="0 0 '+W+' '+o.H.toFixed(2)+'"><defs><g id="ay">'+AY.g+'</g>'+(sur?'<g id="band">'+BD.g+'</g>':'')+(CS?'<g id="crest">'+CS.g+'</g>':'')+'</defs><rect width="100%" height="100%" fill="#fff"/>';
+    if(o.op){ const y0=o.heads[0].y0, y1=o.H-300*CR-22, a=26, b=W-26; // the frame of the opening pages
+      const rail=(x,w,c)=>'<rect x="'+x+'" y="'+(y0+BH-6).toFixed(1)+'" width="'+w+'" height="'+(y1-y0-BH+12).toFixed(1)+'" fill="'+c+'"/>';
+      h+=rail(a,14,'#17372b')+rail(a+3.5,7,'#c39a44')+rail(b-14,14,'#17372b')+rail(b-10.5,7,'#c39a44')+'<rect x="'+a+'" y="'+y1.toFixed(1)+'" width="'+(b-a)+'" height="14" fill="#17372b"/><rect x="'+(a+3.5)+'" y="'+(y1+3.5).toFixed(1)+'" width="'+(b-a-7)+'" height="7" fill="#c39a44"/>'
+        +'<use href="#crest" transform="translate(600 '+(y0+3).toFixed(1)+') scale('+CR+')"/><use href="#crest" transform="translate(600 '+(y1+11).toFixed(1)+') scale('+CR+' -'+CR+')"/>'; }
+    else { const s=0.0098, yc=o.hd*0.52, S=[...new Set(o.items.map(z=>+z.k.split(':')[0]))], J=line(NG,[116,116+juz(p)],s,9), Q=line(NG,[0].concat(S.slice(0,3)),s,9), D=line(NG,digits(p),0.0205,1), c='#7c5a1c';
+      h+=J.put(W-34,yc,c)+Q.put(34+Q.w,yc,c)+D.put(W/2+D.w/2,o.H-o.P*FT*0.5,c); }
     for(const e of o.heads) h+=head(e,NG,BD,o.k,o.P);
     for(const it of o.items){ const g=o.G[it.i]; h+=it.t==='n'?num(it,g,o.k):at(it.x,it.y,o.k,g.d,it.t==='h'||it.t==='j'?'fill="'+STAR+'" ':''); }
     o.svg=h+'</svg>'; return o; }
@@ -62,5 +79,5 @@
   const ready=(p,ratio)=>{ const e=U.get(key(p,ratio)); return e&&e.v||null; };
   function trim(p,shown){ for(const [k,e] of U) if(e.v&&Math.abs(e.p-p)>3&&e.v.url!==shown){ URL.revokeObjectURL(e.v.url); U.delete(k); } }
   async function words(s,a,p){ const {L,G}=await load(p), o=[]; for(const l of L) if(Array.isArray(l[0])) for(const g of l) if(g[2]===s&&g[3]===a){ const q=G[g[0]]; o.push({kind:g[1],w:g[4],adv:q.adv,b:q.b,d:q.d,ring:g[1]==='n'?ring(q):null}); } return o; }
-  window.Vec1405={ok:typeof DecompressionStream!=='undefined',load,layout,page,pic,ready,trim,words,names,band,ring,url,VER,colors:{INK,RING,DISC,STAR}};
+  window.Vec1405={ok:typeof DecompressionStream!=='undefined',load,layout,page,pic,ready,trim,words,names,band,art,ring,url,VER,colors:{INK,RING,DISC,STAR}};
 })();
