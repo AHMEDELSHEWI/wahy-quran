@@ -73,7 +73,8 @@ window.RiwX = (() => {
   const MUQ = new Set([2,3,7,10,11,12,13,14,15,19,20,26,27,28,29,30,31,32,36,38,40,41,42,43,44,45,46,50,68]);
   let orig = null, curKey = 'hafs';
   // which words each rawi reads differently from Hafs (data/farsh.json: [firstWord, lastWord, readerBitmask, kind])
-  let FR = null; const FRP = fetch('data/farsh.json?v=2').then(r => r.json()).then(j => { FR = j; }).catch(() => {});
+  let FR = null; const frGet = n => fetch('data/farsh.json?v=3').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { FR = j; }).catch(e => n ? new Promise(s => setTimeout(s, 3000)).then(() => frGet(n - 1)) : undefined); const FRP = frGet(4);   // asked again if the line breaks: without it every reading of the rawi would count as a mistake
+  window.addEventListener('online', () => { if (!FR) frGet(2); });
   const FK_NAME = { other: 'فرش الحروف', imala_taqlil: 'الإمالة أو التقليل', naql: 'النقل', sakt: 'السكت', idgham_kabir: 'الإدغام الكبير', hamz_mufrad: 'الهمز المفرد', waqf_hamza: 'الوقف على الهمز', ha_kinaya_sila: 'هاء الكناية', madd: 'المد', ra_tarqiq: 'ترقيق الراء', mim_jam: 'ميم الجمع', idgham_saghir: 'الإدغام الصغير', ya_idafa: 'ياء الإضافة', hamzatain: 'الهمزتان', waqf_rasm: 'الوقف على مرسوم الخط', ya_zaida: 'الياء الزائدة', lam_taghliz: 'تغليظ اللام', idgham_ghunna: 'الإدغام والغنة' };
   function farshOf(ay, key) { key = key || curKey; if (!FR || key === 'hafs' || !ay) return []; const b = FR.readers.indexOf(key); if (b < 0) return [];
     return (FR.ayat[ay.s + ':' + ay.a] || []).filter(x => (x[2] >> b) & 1).map(x => ({ w0: x[0], w1: x[1], kind: FR.kinds[x[3]] })); }
@@ -304,7 +305,7 @@ window.RiwX = (() => {
   function wajhNote(ay, errs) { const W = AWJUH[curKey], ch = wajhOf(curKey); if (!W || !Object.keys(ch).length) return errs;
     return errs.map(e => { if (e.kind !== 'madd' || !e.rules || !e.rules[0]) return e; const t = e.rules[0][0];
       const id = t === 4 || t === 5 ? 'munfasil' : t === BADAL ? 'badal' : t === 42 ? 'leen' : null; const row = id && W.find(x => x[0] === id); if (!row || !ch[id]) return e;
-      const c = row[3].find(x => x[0] === ch[id]); return c ? { ...e, wajh: 'اخترتَ في ' + row[1] + ' وجه ' + c[1] + '، ولا يُخلط بين الوجهين في القراءة الواحدة، فالزم وجهك أو غيّره من «اختر الرواية».', wajhBayt: row[2] } : e; }); }
+      const c = row[3].find(x => x[0] === ch[id]); return c ? { ...e, wajh: 'اخترتَ في ' + row[1] + ' وجه ' + c[1] + '، ولا يُخلط بين الوجهين في القراءة الواحدة، فالزم وجهك أو غيّره من أوجه راويك، وتظهر بعد الضغط على اسم الرواية أعلى الصفحة.', wajhBayt: row[2] } : e; }); }
   // a short line under the ayah: where this rawi differs from Hafs
   function note(ay, name) { const F = farshOf(ay); if (!F.length) return ''; const W = ay.u.split(' ');
     const fw = F.filter(x => x.kind === 'other' || x.kind === 'ya_idafa' || x.kind === 'ya_zaida').map(x => '«' + W.slice(x.w0, x.w1 + 1).join(' ') + '»'), ok = ay.riwOk || [];

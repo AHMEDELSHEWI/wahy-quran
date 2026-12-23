@@ -8,7 +8,7 @@
 <style>
 @font-face{font-family:"Amiri Quran Local";src:url(fonts/amiri-quran.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"KFGQPC Local";src:local("KFGQPC HAFS Uthmanic Script"),local("KFGQPC Uthmanic Script HAFS"),local("UthmanicHafs1 Ver13"),local("UthmanicHafs")}
-:root{color-scheme:light;--bg:#fff;--ink:#16231d;--soft:#5d6b64;--green:#0f6b4f;--pale:#eef6f1;--gold:#b8892b;--line:#d9e4dd;--blue:#2f5fb8}
+:root{color-scheme:only light;--bg:#fff;--ink:#16231d;--soft:#5d6b64;--green:#0f6b4f;--pale:#eef6f1;--gold:#85600f;--line:#d9e4dd;--blue:#2f5fb8}
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff;color:var(--ink)}
 body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:19px;line-height:1.95;padding-bottom:env(safe-area-inset-bottom)}
@@ -79,17 +79,17 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
 </div>
 <main id="main"><div class="load">جارٍ فتح الموسوعة…</div></main>
 
-<dialog id="dIdx"><div class="dh"><b>فهرس السور</b><button class="ib" data-close>إغلاق</button></div><div class="db"><div class="sg" id="sg"></div></div></dialog>
-<dialog id="dSrch"><div class="dh"><b>البحث في القرآن</b><button class="ib" data-close>إغلاق</button></div><div class="db">
+<dialog id="dIdx" aria-label="فهرس السور"><div class="dh"><b>فهرس السور</b><button class="ib" data-close>إغلاق</button></div><div class="db"><div class="sg" id="sg"></div></div></dialog>
+<dialog id="dSrch" aria-label="البحث في القرآن"><div class="dh"><b>البحث في القرآن</b><button class="ib" data-close>إغلاق</button></div><div class="db">
   <input type="search" id="q" placeholder="كلمة من الآية، أو رقم السورة والآية مثل ٢:٢٥٥">
   <div class="small" style="margin:6px 0">يكفي أن تكتب الكلمة بغير تشكيل.</div><div id="qr"></div></div></dialog>
 
 <script src="mutashabih.js?v=4"></script><script src="surahkeys.js?v=3"></script>
 <script src="gharib-fix.js?v=10"></script><script src="gharib.js?v=5"></script>
-<script src="tafscan.js?v=107"></script><script src="ihalat.js?v=8"></script>
-<script src="bridges.js?v=6"></script><script src="tafsir.js?v=11"></script>
-<script src="cutter.js?v=85"></script>
-<script src="tarifi.js?v=2"></script>
+<script src="tafscan.js?v=108"></script><script src="ihalat.js?v=8"></script>
+<script src="bridges.js?v=7"></script><script src="tafsir.js?v=12"></script>
+<script src="cutter.js?v=86"></script>
+<script src="tarifi.js?v=3"></script>
 <script>
 const DBG=location.search;
 'use strict';
@@ -142,7 +142,7 @@ async function boot(){
   catch(e){ $('main').innerHTML='<div class="load">تعذّر فتح نص المصحف. تحقّق من الاتصال ثم أعد فتح الصفحة.</div>'; return; }
   D.ayat.forEach((a,i)=>idx[a.s+':'+a.a]=i); TafScan.use(D);
   Mutashabih.build(D.ayat); { const FX={'ابراهيم':'إبراهيم','الانسان':'الإنسان','الإنفطار':'الانفطار','الإنشقاق':'الانشقاق'}; D.names=D.names.map(n=>FX[n]||n); } if(window.SurahKeys){ SurahKeys.setNames(D.names); SurahKeys.load().then(()=>mutFill()); }
-  getJSON('data/farsh.json?v=2').then(j=>{ FARSH=j; if(D) qirFill(); }).catch(()=>{});
+  getJSON('data/farsh.json?v=3').then(j=>{ FARSH=j; if(D) qirFill(); }).catch(()=>{});
   getJSON('data/dawabit.json?v=2').then(j=>{ DAWABIT=j; if(D) mutFill(); }).catch(()=>{});
   idbQir().then(()=>{ if(D) qirFill(); });
   $('sg').innerHTML=D.names.map((n,i)=>'<button data-sura="'+(i+1)+'"><i>'+AR(i+1)+'</i>'+esc(n)+'</button>').join('');
@@ -176,7 +176,7 @@ function show(i){
     +'<section id="sAhk" hidden><h2>'+ICO.book+'أحكام القرآن للطريفي</h2><div id="ahkT"></div></section>'
     +'<section id="sNote"><h2>'+ICO.pen+'تدبّري</h2><textarea id="note" placeholder="اكتب ما فتح الله به عليك في هذه الآية. يُحفظ على جهازك، ويظهر أيضًا في «العلامات والملاحظات» في المصحف."></textarea><div class="small" id="noteS"></div></section>'
     +navs
-    +'<div class="foot">المصادر: نص المصحف برواية حفص (quran-transcript، رخصة MIT). المعنى الإجمالي صفحةٌ مصوّرة من «التفسير الميسر» المطبوع (مجمع الملك فهد)، و«المختصر في التفسير» كذلك صفحةٌ مصوّرة من طبعته، من أرشيف الإنترنت. وكذلك كل تفسير له صفحات مصوَّرة، ومحقِّقه ودار نشره مذكوران تحته. والتفاسير التي لم تُربط بها صفحات بعدُ نصٌّ من مجموعة tafsir_api المفتوحة (رخصة MIT)، وتُقرأ من الإنترنت أول مرة ثم تبقى على الجهاز. معاني الكلمات من ملف Quranpedia لكتب غريب القرآن. المتشابهات مستخرجة آليًّا بمقارنة نص المصحف، وأبيات ضبطها من «هداية المرتاب» للسخاوي. لا يوجد في هذه الموسوعة كلام مكتوب بالذكاء الاصطناعي منسوب إلى عالم.</div>';
+    +'<div class="foot">المصادر: نص المصحف برواية حفص (من مجموعة مفتوحة الترخيص). المعنى الإجمالي صفحةٌ مصوّرة من «التفسير الميسر» المطبوع (مجمع الملك فهد)، و«المختصر في التفسير» كذلك صفحةٌ مصوّرة من طبعته، من أرشيف الإنترنت. وكذلك كل تفسير له صفحات مصوَّرة، ومحقِّقه ودار نشره مذكوران تحته. والتفاسير التي لم تُربط بها صفحات بعدُ نصٌّ من مجموعة tafsir_api المفتوحة (رخصة MIT)، وتُقرأ من الإنترنت أول مرة ثم تبقى على الجهاز. معاني الكلمات من ملف Quranpedia لكتب غريب القرآن. المتشابهات مستخرجة آليًّا بمقارنة نص المصحف، وأبيات ضبطها من «هداية المرتاب» للسخاوي. لا يوجد في هذه الموسوعة كلام مكتوب بالذكاء الاصطناعي منسوب إلى عالم.</div>';
   window.scrollTo(0,0);
   sumFill(); wordsFill(); qirFill(); mutFill(); tafFill(); ahkFill(); noteFill();
 }
@@ -218,7 +218,7 @@ function qirFill(){ const el=$('qirT'); if(!el||!D) return; const a=D.ayat[cur],
   }
   if(!FARSH){ return; }
   const L=FARSH.ayat[key]||[], W=a.u.split(' ');
-  if(!L.length){ el.className=''; el.innerHTML='<div class="small">لا خلاف بين القراء العشرة في هذه الآية.</div>'; return; }
+  if(!L.length){ el.className=''; el.innerHTML='<div class="small">لا فرش في هذه الآية. ولترى أحكام الأصول فيها، اضغط الكلمة في المصحف ثم «القراءات والشاطبية».</div>'; return; }
   // the same words with the same kind are joined, so each word shows once
   const G=new Map();
   for(const [w0,w1,mask,kind] of L){ const k=w0+'-'+w1+'-'+kind; let g=G.get(k); if(!g) G.set(k,g={w:W.slice(w0,w1+1).join(' '),kind,r:new Set()});
@@ -226,7 +226,7 @@ function qirFill(){ const el=$('qirT'); if(!el||!D) return; const a=D.ayat[cur],
   const rows=[...G.values()].map(g=>'<div class="qr"><span class="w">'+esc(g.w)+'</span>'+(FARSH.kinds[g.kind]!=='other'?'<span class="k">'+(FK[FARSH.kinds[g.kind]]||'')+'</span>':'')+'<div>يخالف فيها حفصًا: '+esc(readersText([...g.r]))+'.</div></div>');
   const N=4;
   el.className=''; el.innerHTML=rows.slice(0,N).join('')+(rows.length>N?'<details><summary class="more">بقية مواضع الخلاف ('+AR(rows.length-N)+')</summary>'+rows.slice(N).join('')+'</details>':'')
-    +'<div class="src">لترى وجه كل راوٍ وبيته من الشاطبية، اختر ملف القراءات مرة واحدة من المصحف.</div>';
+    +'<div class="src">لترى لفظ كل راوٍ وبيته من الشاطبية، اضغط الكلمة في المصحف ثم «القراءات والشاطبية».</div>';
 }
 
 // ---------- similar wording ----------

@@ -17,7 +17,7 @@
   // table with its awjuh, and the index / qiraat / auto-scroll, all on one phone screen (his rule: every list whole, no scrolling)
   d.innerHTML='<div class="mtop"><div id="musV"></div><button id="musClose">إغلاق</button></div>'
     +'<div id="musS" hidden class="mrs"><span>مصحف الرواية من</span><button data-rs="damra">الشيخ ضمرة</button><button data-rs="taysir">التيسير</button></div>'
-    +'<div id="musR"></div><div id="musF" class="mrs" hidden><button id="musFile">احفظ هذا المصحف على جهازك (ملف PDF)</button></div><div id="musP"></div><div class="mtiles" id="musT"></div>';
+    +'<div id="musR"></div><div id="musF" class="mrs" hidden><button id="musFile">عندك ملف هذا المصحف (PDF)؟ اختره من جهازك</button><a id="musGet" class="go" target="_blank" rel="noopener" hidden>نزِّل ملفه من أرشيف الإنترنت</a></div><div id="musP"></div><div class="mtiles" id="musT"></div>';
   B.append(d);
   $('musV').append($('views')); $('musR').append($('riwTop')); if($('riwList')) $('musR').append($('riwList'));
   // only the mushaf under the bar (his words Dec 22 «عاوز بس المصحف تقريبا هو اللي يظهر في الشاشة»): the page slider moves into this sheet,
@@ -53,6 +53,7 @@
     const shown=RS();   /* the highlight shows his choice; while a Taysir file is not on the phone yet, a line over the page says so (index.html tayBar) */
     s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rs===shown)));
     $('musF').hidden=!($('riwPick')&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw');
+    { const lk=document.querySelector('div.riwn a[href*="archive.org/details/"]'), g=$('musGet'); if(g){ g.hidden=!lk; if(lk) g.href=lk.href; } }   // whoever has no such file is shown where it is
     /* his ask (Dec 22): only the mushaf on the screen; the Taysir file's page match (‹ قبلها، بعدها ›, the publisher's app) lives here, not under the page */
     let ts=$('musTS'); if(!ts){ ts=document.createElement('div'); ts.id='musTS'; ts.className='mrs'; $('musF').after(ts); }
     const pq=document.querySelector('div.riwn [data-ts]'), pn=pq&&pq.closest('.riwn'), bs=pn?[...pn.querySelectorAll('button[data-ts],button[onclick*="openTaysir"]')]:[]; ts.hidden=!bs.length;
@@ -192,5 +193,23 @@ if(SD&&TD){ SD.addEventListener('toggle',()=>{ TD.classList.toggle('setOn',SD.op
 let topT=0; document.addEventListener('pointerdown',e=>{ topT=(e.target.closest&&e.target.closest('.mbar,dialog.tdrop'))?Date.now():0; },true);
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' ') topT=(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.mbar,dialog.tdrop'))?Date.now():0; },true);
 const SM=HTMLDialogElement.prototype.showModal;
-HTMLDialogElement.prototype.showModal=function(){ this.classList.toggle('tdrop',Date.now()-topT<2500); return SM.apply(this,arguments); };
+HTMLDialogElement.prototype.showModal=function(){ this.classList.toggle('tdrop',Date.now()-topT<2500); const was=this.open, r=SM.apply(this,arguments); if(!was) watchD(this); return r; };
+// the phone's Back closes what is open on top, one window at a time, and never leaves the program while something is open (Dec 23:
+// in the app, Back ended the program from almost every window). One history entry stands for each open window; ours are {win:n}
+const ST=[]; let moving=0, tmr=0, tries=0;
+const at=()=>{ try{ return (history.state&&history.state.win)||0; }catch(e){ return 0; } };
+let top=at();   // the last of our entries that still stands (ahead of us after a Back)
+function settle(){ clearTimeout(tmr); if(moving) return; const a=at(), w=ST.length; if(a===w){ tries=0; return; }
+  try{ if(a<w&&a>=top){ for(let k=a+1;k<=w;k++) history.pushState({win:k},''); top=w; return; }   // (after a Back the entry ahead is used again: Chrome passes over entries added without a new touch, and Back would end the program)
+    if(++tries>40){ tries=0; return; } moving=setTimeout(()=>{ moving=0; if(a<w&&at()===a) top=a; settle(); },350); history.go((a<w?Math.min(w,top):w)-a); }catch(e){} }   // a book's own frame may have added steps of its own: gone back over until ours is reached
+addEventListener('popstate',()=>{ if(moving){ clearTimeout(moving); moving=0; settle(); return; } const out=ST.splice(at()).reverse(); for(const t of out){ try{ t.shut(); }catch(e){} } settle(); });   // each window is asked once: one that stays open (a step inside it) or one that opens behind it is kept
+const Win=window.Win={add(el,shut){ if(ST.some(x=>x.el===el)) return; ST.push({el,shut}); settle(); }, gone(el){ const i=ST.findIndex(x=>x.el===el); if(i<0) return; ST.splice(i,1); clearTimeout(tmr); tmr=setTimeout(settle,60); }, open:()=>ST.length,
+  leave(u){ clearTimeout(tmr); clearTimeout(moving); moving=setTimeout(()=>{ moving=0; settle(); },5000); if(at()) location.replace(u); else location.href=u; }};   // another page of the program: no step back is asked while it opens (that would cancel it)
+addEventListener('pageshow',e=>{ if(e.persisted){ clearTimeout(moving); moving=0; top=at(); settle(); } });   // back from another page: whatever lies ahead is not a window of ours
+try{ history.scrollRestoration='manual'; }catch(e){}
+function watchD(d){ const shut=()=>{ if(d.dispatchEvent(new Event('cancel',{cancelable:true}))) d.close(); else Win.add(d,shut); };   // a window with steps inside it (المكتبة الوقفية) goes one step back first
+  if(!d._bk){ d._bk=1; d.addEventListener('close',()=>Win.gone(d)); } Win.add(d,shut); }
+const BOX=[['dmD','dmX',e=>e.classList.contains('on')],['lbD','lbX',e=>e.classList.contains('on')],['mrD','mrX',e=>e.classList.contains('on')],['gbub','',e=>!e.hidden],['mpick','',e=>!e.hidden]];
+const box=()=>{ for(const [id,x,on] of BOX){ const e=$(id); if(!e||e._bk) continue; e._bk=1; const shut=()=>{ const b=x&&$(x); if(b) b.click(); else e.hidden=true; }, see=()=>on(e)?Win.add(e,shut):Win.gone(e); new MutationObserver(see).observe(e,{attributes:true,attributeFilter:['class','hidden']}); see(); } };
+new MutationObserver(box).observe(B,{childList:true}); box(); settle();
 })();

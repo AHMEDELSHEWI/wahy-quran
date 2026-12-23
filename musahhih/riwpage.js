@@ -23,7 +23,7 @@ const IT={
   rawh:['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','رواية روح عن يعقوب',0],
   ruways:['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','رواية روح، وبالهامش ما خالفه فيه رويس',1],
   khalaf_al_ashir:['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','رواية حفص، وبالهامش قراءة خلف العاشر',1]};
-let M=null, LD=null; const ready=(async()=>{ try{ M=(await (await fetch('data/mushafs.json?v=4')).json()).items; }catch(e){ M={}; } try{ LD=await (await fetch('data/library.json?v=6')).json(); }catch(e){ LD={}; } })();
+let M=null, LD=null; const ready=(async()=>{ for(let n=0;!M&&n<4;n++) try{ if(n) await new Promise(r=>setTimeout(r,1500*n)); M=(await (await fetch('data/mushafs.json?v=4')).json()).items; }catch(e){} M=M||{}; try{ LD=await (await fetch('data/library.json?v=7')).json(); }catch(e){ LD={}; } })();
 const riw=()=>{ try{ return localStorage.getItem('mus.riw')||'hafs'; }catch(e){ return 'hafs'; } };
 const BASE={'bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334':'رواية ورش','bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333':'رواية قالون','20191016_20191016_1330':'رواية البزي','zzzzzzzzzzzzzzzzzzzzz16_20191016_1331':'رواية الدوري عن أبي عمرو',
   '20191016_20191bbbbbbbbbbbbbbbbbbbbbb':'رواية هشام','201910xxxxxxxxxxxxxxxxxxxxxx016_1332':'رواية حفص','mashaf-khalf-an-hamzat-min-alshshatibia-hd':'رواية خلف عن حمزة','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz':'رواية أبي الحارث',
@@ -35,7 +35,7 @@ function cur(){ const r=IT[riw()]; if(!r||!M||!M[r[0]]) return null; return {id:
 const NOCOV={'201910xxxxxxxxxxxxxxxxxxxxxx016_1332':1};
 function nfront(c){ const o=c.m.off; return o==null?0:Math.min(2,(o|0)+1); }
 function leaf(c,p){ if(p<=0){ const k=nfront(c)-1+p; return k>=0?k:null; } let o=c.m.off; if(c.m.seg) for(const [a,b] of c.m.seg){ if(p>=a) o=b; } return o==null?null:p+o; }
-const W=()=>Math.max(1000,Math.min(2000,Math.ceil(Math.min(innerWidth,760)*Math.min(devicePixelRatio||1,3)/200)*200));
+const W=()=>Math.max(1000,Math.min(2000,Math.ceil(Math.min(screen.width,screen.height,760)*Math.min(devicePixelRatio||1,3)/200)*200));
 // the archive's book reader pages. Some of these items answer without the header a page needs to read the picture's pixels (Dec 21,
 // Qalun's: refused with it, served without it), so the pictures are asked for plainly, and the lines are placed by the usual frame
 const pg=(c,n,w)=>'https://archive.org/download/'+c.id+'/page/n'+n+(w?'_w'+w:'')+'.jpg';
@@ -47,20 +47,21 @@ function full(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n==
 // the volume's cover and its title page (which riwaya, and whose readings are in the margin), before al-Fatiha
 function cover(){ const c=cur(); if(!c) return []; const o=c.m.off|0, out=[]; for(let n=0;n<Math.min(o,2);n++) out.push(pg(c,n,W())); return out; }
 // the original PDF on this device: his own copy (IndexedDB) or the Android app's saved file
-const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/'; let PJS=null, DOC=null, DOCID='';
+const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/'; let PJS=null, DOC=null, DOCID='', dying=null;
 async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs'); try{ const code=await (await fetch(PJ+'pdf.worker.min.mjs')).text(); m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}); }catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; } return PJS=m; }
 function savedKey(id){ const L=window.MusahhihLib; if(!L||!LD) return ''; const all=LD[id]||[]; const f=all.length===1?all[0]:null; if(!f) return ''; const k='f'+f[1]; try{ const s=JSON.parse(L.status(JSON.stringify([k]))); return s[k]&&s[k].s==='done'?k:''; }catch(e){ return ''; } }
 async function hasPdf(){ const c=cur(); if(!c) return ''; if(window.OwnLib&&await window.OwnLib.get('u:'+c.id)) return 'own'; return savedKey(c.id)?'apk':''; }
-async function doc(c){ if(DOC&&DOCID===c.id) return DOC; if(DOC){ try{ DOC.destroy(); }catch(e){} DOC=null; }
+async function doc(c){ if(DOC&&DOCID===c.id) return DOC; if(DOC){ try{ dying=DOC.destroy().catch(()=>{}); }catch(e){} DOC=null; } await dying;
   const pj=await pdfjs(), own=window.OwnLib?await window.OwnLib.get('u:'+c.id):null, k=own?'':savedKey(c.id); if(!own&&!k) return null;
   DOC=own?await window.OwnLib.doc(pj,own):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; DOCID=c.id; return DOC; }
 // the page drawn from the PDF: as wide as the screen can show sharply (up to 2400 px, 16 million pixels at most); a picture URL
 async function pdfPage(p){ const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null) return null; const d=await doc(c); if(!d||n+1>d.numPages) return null; return draw(d,n+1); }
+const UL=[], keepU=u=>{ UL.push(u); while(UL.length>6) URL.revokeObjectURL(UL.shift()); return u; };   // only the last pages drawn stay in memory
 async function draw(d,k){
   const pg=await d.getPage(k), v0=pg.getViewport({scale:1}), want=Math.min(2400,Math.max(1200,Math.min(innerWidth,760)*Math.min(devicePixelRatio||1,3)*1.5));
   const sc=Math.min(want/v0.width,Math.sqrt(16e6/(v0.width*v0.height))), vp=pg.getViewport({scale:sc}), cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height);
   await pg.render({canvasContext:cv.getContext('2d',{alpha:false}),viewport:vp}).promise;
-  return await new Promise(r=>cv.toBlob(b=>{ cv.width=cv.height=0; r(b?URL.createObjectURL(b):null); },'image/jpeg',0.95)); }
+  return await new Promise(r=>cv.toBlob(b=>{ cv.width=cv.height=0; r(b?keepU(URL.createObjectURL(b)):null); },'image/jpeg',0.95)); }
 // Masahif al-Taysir (his ask Dec 21: «لكل رواية مصحف التيسير pdf»): the publisher gives each riwaya as a free PDF; he downloads it
 // once and picks it, and its page is drawn from his own copy at the same Madinah page. Where its pages begin in the file is not known
 // from here, so he can move the match by a page once, and it is remembered for that file.
@@ -72,7 +73,7 @@ function tay(){ const t=TAY[riw()]; return t?{key:t[0],title:t[1],id:'taysir:'+t
 let TDOC=null, TDID='';
 // his own picked copy, or the one the Android app saved from the publisher's site (__lib/tay_KEY.pdf)
 async function tdoc(){ const t=tay(); if(!t) return null; if(TDOC&&TDID===t.id) return TDOC; const own=window.OwnLib?await window.OwnLib.get('u:'+t.id):null, k=own?'':(window.TaySaved?window.TaySaved(t.key):''); if(!own&&!k) return null;
-  if(TDOC){ try{ TDOC.destroy(); }catch(e){} TDOC=null; } const pj=await pdfjs();
+  if(TDOC){ try{ dying=TDOC.destroy().catch(()=>{}); }catch(e){} TDOC=null; } await dying; const pj=await pdfjs();
   TDOC=own?await window.OwnLib.doc(pj,own):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; TDID=t.id; return TDOC; }
 // where Madinah page 1 stands in each publisher file: the cover, the title page and one more come first (checked Dec 22 in
 // TayseerDoryBasry v3.3, 725 pages: file page 394 = Madinah page 391, al-Qasas 36); his own ‹ › move is kept on top of it

@@ -31,7 +31,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   // a line made mostly of other "words" is OCR noise, such as the picture of the mushaf page some books print
   function vocab(S,s,quran){ const k=S.vocab+'|'+s; if(!VOC.has(k)) VOC.set(k,(async()=>{ const V=new Set(quran); V.txt={}; if(!S.vocab){ V.weak=true; return V; }
       try{ const j=await fetch(TAF+S.vocab+'/'+s+'.json').then(r=>r.json()); const seen=new Set();
-        for(const x of j){ V.txt[x.ayah]=x.text; if(seen.has(x.text)) continue; seen.add(x.text); for(const w of norm(x.text).split(' ')) if(w.length>1) V.add(w); } }catch(e){ V.weak=true; }
+        for(const x of j){ V.txt[x.ayah]=x.text; if(seen.has(x.text)) continue; seen.add(x.text); for(const w of norm(x.text).split(' ')) if(w.length>1) V.add(w); } }catch(e){ V.weak=true; VOC.delete(k); }
       return V; })()); return VOC.get(k); }
   // the first words of the book's own explanation of ayah f (its paragraph marked {f} or {f ـ g}), without quoted ayat
   function talk(V,f){ const t=V&&V.txt&&V.txt[f]; if(!t) return [];
@@ -231,10 +231,10 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
   // Its ayat are those that share its text in the open collection; the pages are read a few at a time until the next
   // heading (the one that holds the next passage's ayat, or else the first heading followed by a whole page) is reached
   async function cutHQ(o){ const S=o.S, off=S.off, last=S.last+off, V=await vocab(S,o.s,o.quran); V.lead=!!S.lead;
-    const PG={}, L=[]; let got=Math.max(0,o.pg+off-2);
+    let lost=S.vocab&&V.weak?1:0; const PG={}, L=[]; let got=Math.max(0,o.pg+off-2);
     const more=async n=>{ const lv=[]; for(let lf=got+1;lf<=Math.min(last,got+n);lf++) lv.push(lf); got=Math.min(last,got+n);
       const R=await Promise.allSettled(lv.map(lf=>raw(S,lf)));
-      R.forEach((r,k)=>{ if(r.status!=='fulfilled') return; const LL=lines(S,r.value,lv[k],V); PG[lv[k]]=LL; for(const l of LL) L.push(l); }); return lv.length; };
+      R.forEach((r,k)=>{ if(r.status!=='fulfilled'){ lost=1; return; } const LL=lines(S,r.value,lv[k],V); PG[lv[k]]=LL; for(const l of LL) L.push(l); }); return lv.length; };
     await more(4); if(!L.length) return null;
     const txt=V.txt||{}; let t=o.f; while(txt[t+1]!=null&&txt[t+1]===txt[o.f]) t++;
     // (an index that holds the height of the passage's first line, or S.oh: a surah that opens at the head of its page: the cut starts there)
@@ -282,7 +282,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       if(PL.length<3) continue; const x0s=PL.map(l=>l.x0).sort((u,v)=>u-v), x1s=PL.map(l=>l.x1).sort((u,v)=>u-v);
       p[1]=Math.max(0,Math.min(p[1],x0s[Math.floor(x0s.length*0.1)]-40)); p[3]=Math.max(p[3],x1s[x1s.length-1]+40); }
     if(skip.length) whole(out,skip,PG);
-    return {pieces:out,sc:a.sc,how:'hq',t,next:L[end].leaf,at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
+    return {pieces:out,part:lost,sc:a.sc,how:'hq',t,next:L[end].leaf,at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
 
   // the pages of a long passage that were not read: each whole, from the height the book's pages begin at to its last line, with its notes
   function whole(out,skip,PG){ const A=Object.values(PG).filter(l=>l&&l.length>3); if(!A.length) return; const med=B=>{ const b=B.slice().sort((x,y)=>x-y); return b[b.length>>1]; }, M=Math.min, X=Math.max, z=out.length?out[out.length-1][0]:0;
@@ -371,7 +371,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     // the index does not hold is reached from here, and does not get this passage in its place)
     let rt; if(byLead&&V.txt&&V.txt[o.f]!=null){ rt=o.f; while(V.txt[rt+1]!=null&&V.txt[rt+1]===V.txt[o.f]) rt++; if(o.t!=null&&rt>=o.t) rt=undefined; }
     const nl=L[incl?end+1:end];
-    return {pieces:out,sc:a.sc,how:a.how,end:b?b.sc:0,eh:b?b.how+'@'+b.i:'lead@'+end,ai:a.i,n:L.length,t:rt,next:rt!=null?(nl?nl.leaf:L[end].leaf):undefined,
+    return {pieces:out,part:R.some(r=>r.status!=='fulfilled')||S.vocab&&(V.weak||V2.weak)?1:0,sc:a.sc,how:a.how,end:b?b.sc:0,eh:b?b.how+'@'+b.i:'lead@'+end,ai:a.i,n:L.length,t:rt,next:rt!=null?(nl?nl.leaf:L[end].leaf):undefined,
       at:[L[a.i].leaf,L[a.i].c,L[a.i].y0]}; }
 
   window.Cutter={cut,norm,anchor,raw,_:{lines,best,talk,vocab,tri}};

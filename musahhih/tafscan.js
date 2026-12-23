@@ -99,19 +99,21 @@
   function quranW(){ if(!QW){ QW=new Set(); for(const x of D.ayat) for(const w of Cutter.norm(x.u).split(' ')) QW.add(w); } return QW; }
   const IDX={}; function index(u){ if(!IDX[u]) IDX[u]=fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete IDX[u]; throw e; }); return IDX[u]; }
   const keep=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }, kept=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
+  // cuts kept by older versions are of no more use, and what could be saved is limited: they go
+  try{ for(const k of Object.keys(localStorage)) if(/^mus\.cut/.test(k)&&!/^mus\.cut(77|58|37s)\./.test(k)) localStorage.removeItem(k); }catch(e){}
   const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
 
   // ---------- where the ayah's passage is, and its pieces ----------
   // a book of one volume with its own page index (al-Sa'di): [first ayah of each passage, printed page]
   async function one(slug,s,a){ const S=SCANS[slug], I=await index(S.idx), L=I[s-1]||[]; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
     if(k<0) return {slug,leaf:(L.length?L[0][1]:1)+S.off};
-    const g={s,f:L[k][0],t:k+1<L.length?L[k+1][0]-1:suraLen(s),pg:L[k][1]}, key='mus.cut36s.'+slug+'.'+s+':'+g.f, c=kept(key);
+    const g={s,f:L[k][0],t:k+1<L.length?L[k+1][0]-1:suraLen(s),pg:L[k][1]}, key='mus.cut37s.'+slug+'.'+s+':'+g.f, c=kept(key);
     if(c) return {slug,from:g.f,to:g.t,pieces:c};
     let nx=null; if(k+1<L.length) nx={s,f:L[k+1][0],t:k+2<L.length?L[k+2][0]-1:suraLen(s),pg:L[k+1][1]};
     else if(I[s]&&I[s].length){ const M=I[s]; nx={s:s+1,f:M[0][0],t:M.length>1?M[1][0]-1:suraLen(s+1),pg:M[0][1]}; }
     let r=null; try{ r=await wait(Cutter.cut({S,AY:ayText,quran:quranW(),s,f:g.f,t:g.t,pg:g.pg,nx}),12000); }catch(e){}
     if(!r||r.miss||!r.pieces) return {slug,leaf:g.pg+S.off};
-    keep(key,r.pieces); return {slug,from:g.f,to:g.t,pieces:r.pieces}; }
+    if(!r.part) keep(key,r.pieces); return {slug,from:g.f,to:g.t,pieces:r.pieces}; }
   // a book of several volumes: [first ayah of each passage, volume, leaf of the scan]
   function vol(slug,v){ const B=SCANS[slug], k=slug+'#'+v; if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,v,stem:B.vstem(v),off:B.vols[v-1][1],last:B.vols[v-1][0]-1-B.vols[v-1][1],pn:B.pns&&B.pns[v]},B.vat?B.vat[v]:{}); return k; }
   // (a book whose every volume is an item of its own on the archive: [volume, item, servers, folder, file name, leaves, first page's shift])
@@ -136,11 +138,11 @@
     if(B.tab){ const [x0,x1,y0,y1,ex]=B.tab, nq=nn&&nn[1], P=[], el=nq?nq[2]:leaf, ey=nq?(nn[0]===s?nq[3]+ex:Math.min(nq[3],nq[3]-B.tab[5])):y1; for(let l=leaf;l<=Math.min(el,leaf+4);l++){ const a0=l===leaf?(B.tab[7]?L[k][3]:Math.max(y0,L[k][3]-16)):y0, b0=l===el?Math.min(y1,ey):y1; if(b0-a0>B.tab[6]) P.push([l,x0,a0,x1,b0]); } return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:P.length?P:[[leaf,x0,Math.max(y0,L[k][3]-16),x1,y1]]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
     // the index does not hold, the next passage is cut from where this one ends, a few times at most)
-    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?57:76)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
+    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?58:77)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
       if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1},at?{span:Math.min(S.span,10)}:{full:1}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,to:nx||!S.tend?0:S.vols[v-1][0]-1,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
         if(!r||r.miss||!r.pieces) return {slug,leaf};
         if(S.htop&&y===200&&r.pieces[0][2]>S.htop) r.pieces[0][2]=S.htop;   // (the surah's name is drawn, not read as a line: from the head of the page)
-        c={p:r.pieces,t:r.t||t,n:r.next||0}; keep(key,c); }
+        c={p:r.pieces,t:r.t||t,n:r.next||0}; if(!r.part) keep(key,c); }
       if(c.t>=a||!c.n||c.t>=suraLen(s)) return {slug,from:f,to:Math.min(c.t,suraLen(s)),pieces:c.p};
       f=c.t+1; leaf=c.n; nx=null; }
     return {slug,leaf}; }
@@ -261,15 +263,14 @@
 
   // the whole page, with the pages before and after it
   let Z=null;
-  function zoom(slug,l){ css(); if(!Z){ Z=document.createElement('dialog'); Z.id='tsZ';
+  function zoom(slug,l){ css(); if(!Z){ Z=document.createElement('dialog'); Z.id='tsZ'; Z.setAttribute('aria-label','صفحة الكتاب مكبَّرة');
       Z.innerHTML='<div class="tszb"><button type="button" data-tz="-1">السابقة</button><span></span><button type="button" data-tz="1">التالية</button><button type="button" data-tz="0" aria-label="إغلاق">✕</button></div><div class="tszv" data-tsk=""><div class="tsp"></div></div>';
       document.body.appendChild(Z); const V=Z.querySelector('.tszv');
-      // (the phone's back key closes the page, not the program)
-      addEventListener('popstate',()=>{ if(Z.open) Z.close(); }); Z.addEventListener('close',()=>{ try{ if(history.state&&history.state.tsZ) history.back(); }catch(e){} });
+      if(!window.Win){ addEventListener('popstate',()=>{ if(Z.open) Z.close(); }); Z.addEventListener('close',()=>{ try{ if(history.state&&history.state.tsZ) history.back(); }catch(e){} }); }   // (mawsua.html has no ui2.js: there the phone's Back is kept here)
       Z.addEventListener('click',ev=>{ ev.stopPropagation(); const b=ev.target.closest('[data-tz]'); if(b){ if(b.dataset.tz==='0') Z.close(); else zshow(Z._s,Z._l+(+b.dataset.tz)); return; }
         if(ev.target.closest('[data-ts=again]')){ zshow(Z._s,Z._l); return; }
         if(ev.target.tagName==='IMG'){ const r=ev.target.getBoundingClientRect(), fx=(ev.clientX-r.left)/r.width, fy=(ev.clientY-r.top)/r.height, big=V.classList.toggle('big'), q=ev.target.getBoundingClientRect(); if(big){ V.scrollLeft=fx*q.width-V.clientWidth/2; V.scrollTop=fy*q.height-V.clientHeight/2; } } }); }
-    Z._mk=null; zshow(slug,l); if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } try{ history.pushState({tsZ:1},''); }catch(e){} } Z.classList.remove('tdrop'); }
+    Z._mk=null; zshow(slug,l); if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } if(!window.Win) try{ history.pushState({tsZ:1},''); }catch(e){} } Z.classList.remove('tdrop'); }
   function zshow(slug,l){ const S=SCANS[slug], V=Z.querySelector('.tszv'); Z._s=slug; Z._l=l; V.dataset.tsk=slug; V.classList.remove('big'); V.scrollTop=0;
     Z.querySelector('span').textContent=S.name.split(' (')[0]+(l<0?'':'، '+where(S,l)); Z.querySelector('[data-tz="-1"]').disabled=l<=0; Z.querySelector('[data-tz="1"]').disabled=l>=S.last+S.off;
     if(l<0){ V.innerHTML='<div class="tsp wait"></div>'; Z.querySelector('[data-tz="1"]').disabled=true; return; }
@@ -308,7 +309,7 @@
   // screen; m may name two poems, and the bayt is looked for in both; n="201" gives the bayt's running number instead (n="26-28": several bayts together). What it holds (a typed text) shows only when the page has no place for it or no line.
   const nmz=s=>String(s||'').replace(/[\u064b-\u065f\u0670\u0640\u06d6-\u06ed\u200c-\u200f]/g,'').replace(/[أإآاٱ]/g,'ا').replace(/ى|ئ/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/[^ء-ي]/g,'');
   const tri3=s=>{ const o=new Set(); for(let i=0;i<s.length-2;i++) o.add(s.slice(i,i+3)); return o; };
-  const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=2').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),w:nmz(b[0]+b[1]),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
+  const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=3').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),w:nmz(b[0]+b[1]),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
   // (several bayts together are parted by «/»: the first one counts; a few words of a bayt are enough when no other bayt comes near)
   async function baytNo(k,q){ const L=await matn(k), one=x=>{ const w=nmz(x), T=tri3(w); if(w.length<5) return null; const E=L.map((y,i)=>y.w.includes(w)?i+1:0).filter(Boolean); if(E.length===1) return [E[0],1]; if(T.size<5) return null;
       let b=0,bs=0,b2=0; L.forEach((y,i)=>{ let n=0; for(const g of T) if(y.t.has(g)) n++; n/=T.size; if(n>bs){ b2=bs; bs=n; b=i+1; } else if(n>b2) b2=n; }); return bs>=0.6||(bs>=0.42&&bs>=b2*1.6)?[b,bs]:null; };

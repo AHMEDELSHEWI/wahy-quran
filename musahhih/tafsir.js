@@ -86,7 +86,7 @@
     box.innerHTML='<div class="tfh"><b>'+esc(t[1])+'</b></div>'+note
       +'<div class="tftext'+(long?' cut':'')+'">'+paras+'</div>'
       +(long?'<button class="tfall">'+'أكمل القراءة'+'</button>':'')
-      +'<div class="small" dir="rtl">نص مكتوب من مجموعة التفاسير المفتوحة tafsir_api، ولم تُربط به بعدُ صفحات الكتاب المصوَّرة.</div>';
+      +'<div class="small" dir="rtl">نص مكتوب من مجموعة تفاسير مفتوحة، ولم تُربط به بعدُ صفحات الكتاب المصوَّرة.</div>';
   }
 
   document.addEventListener('click',e=>{

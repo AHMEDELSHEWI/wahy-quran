@@ -39,11 +39,11 @@ window.MqCut = (() => {
       if (!cutS && !cutE && !lost) break;
       if (cutS || lost) w0 = Math.max(0, w0 - (lost ? 20 : 12)); if (cutE || lost) w1 = Math.min(dK, w1 + (lost ? 20 : 12));
     }
-    ({ x, f0, f1, w0, w1 } = best); if (best.sc < 0.6) throw new Error('لم تُعثر على الآية في التسجيل');
-    if (f0 < 0 || f1 <= f0) throw new Error('لم تُعثر على الآية في التسجيل');
+    ({ x, f0, f1, w0, w1 } = best); if (best.sc < 0.6) throw new Error('لم يُعثَر على الآية في التسجيل');
+    if (f0 < 0 || f1 <= f0) throw new Error('لم يُعثَر على الآية في التسجيل');
     const s0 = Math.max(0, f0 * 0.02 - 0.4 - 0.15), s1 = Math.min(x.length / 16000, f1 * 0.02 - 0.4 + 0.35);
     const ratio = (s1 - s0) / Math.max(0.5, (pe - ps));
-    if (ratio < 0.45 || ratio > 2.4) throw new Error('لم تُعثر على الآية في التسجيل');
+    if (ratio < 0.45 || ratio > 2.4) throw new Error('لم يُعثَر على الآية في التسجيل');
     // fixed points for the next ayat of this surah
     A.push([st, w0 + s0], [en, w0 + s1]); A.sort((p, q) => p[0] - q[0]);
     for (let i = A.length - 1; i > 0; i--) if (A[i][1] < A[i - 1][1] || A[i][0] === A[i - 1][0]) A.splice(i, 1);

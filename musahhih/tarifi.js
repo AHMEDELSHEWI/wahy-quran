@@ -37,7 +37,7 @@
     const c=document.createElement('div'); c.className='tarcap'; c.textContent='المجلد '+AR(v)+'، صفحة '+AR(l+J.off[v-1]); b.appendChild(c);
     b.addEventListener('click',()=>zoom(v,l)); return b; }
   // the whole page, large; a tap enlarges it, the buttons go on through the book
-  function zoom(v,l){ css(); let d=document.getElementById('tarZ'); if(!d){ d=document.createElement('dialog'); d.id='tarZ';
+  function zoom(v,l){ css(); let d=document.getElementById('tarZ'); if(!d){ d=document.createElement('dialog'); d.id='tarZ'; d.setAttribute('aria-label','صفحة الكتاب مكبَّرة');
       d.innerHTML='<div class="tarzb"><button type="button" data-z="1">السابقة</button><span></span><button type="button" data-z="2">التالية</button><button type="button" data-z="0" aria-label="إغلاق">✕</button></div><div class="tarzv"><img alt=""></div>';
       document.body.appendChild(d); const V=d.querySelector('.tarzv');
       d.addEventListener('click',ev=>{ ev.stopPropagation(); const b=ev.target.closest('[data-z]'); if(b){ if(b.dataset.z==='0') d.close(); else show(d,d._v,d._l+(b.dataset.z==='2'?1:-1)); return; }
@@ -53,7 +53,7 @@
     const H=at(s,a); el.className=''; el.innerHTML=''; if(!H.length){ el.textContent='لم يفرد المؤلف هذه الآية بكلام في هذا الكتاب.'; return; }
     const t=document.createElement('div'); t.className='tarsrc'; t.textContent='من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، صفحات الطبعة نفسها (دار المنهاج بالرياض، الثانية ١٤٣٩هـ). اضغط الصفحة لتكبيرها.'; el.appendChild(t);
     H.forEach(e=>{ const N=e[4]-e[2]+1, k=N<=3?N:2; for(let i=0;i<k;i++) el.appendChild(page(e,e[2]+i));
-      if(N>k){ const b=document.createElement('button'); b.type='button'; b.className='tarbtn'; const m=N-k; b.textContent='بقية الكلام على الآية ('+AR(m)+' '+(m<11?'صفحات':'صفحة')+')';
+      if(N>k){ const b=document.createElement('button'); b.type='button'; b.className='tarbtn'; const m=N-k; b.textContent='بقية الكلام على الآية ('+(m===1?'صفحة واحدة':m===2?'صفحتان':AR(m)+' '+(m%100>=3&&m%100<=10?'صفحات':'صفحة'))+')';
         b.addEventListener('click',()=>{ const f=document.createDocumentFragment(); for(let i=k;i<N;i++) f.appendChild(page(e,e[2]+i)); b.replaceWith(f); }); el.appendChild(b); } }); }
   window.Tarifi={load,fill,zoom,hasNow:(s,a)=>at(s,a).length>0,has:async(s,a)=>{ await load(); return at(s,a).length>0; }};
   setTimeout(()=>load().catch(()=>{}),1200);

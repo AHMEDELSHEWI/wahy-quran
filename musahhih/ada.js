@@ -70,14 +70,13 @@ window.Ada=(function(){
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function html(a,wi,qtext){
     if(wi<0) return ''; const L=find(a,wi,qtext); if(!L.length) return '';
-    let h='<h3>'+(window.ICO?ICO.play:'')+' الأداء الصوتي</h3><div class="small">اضغط اسم الشيخ ليُعرَض الفيديو هنا من يوتيوب.</div>';
+    let h='<h3>'+(window.ICO?ICO.play:'')+' الأداء الصوتي</h3><div class="small">اضغط اسم الشيخ، فيُفتح الفيديو في يوتيوب عند موضعه.</div>';
     L.forEach((S,i)=>{ h+='<div class="err ada" style="border-color:#b5651d"><div><span class="t">'+esc(S.t)+'</span><span class="tag">'+esc(S.r)+'</span></div>'+(S.n?'<div>'+esc(S.n)+'</div>':'')+'<div class="adal">'+S.v.map(v=>'<button class="play" data-ada="'+esc(v[0])+'" data-t="'+v[1]+'" data-box="adab'+i+'">▶ '+esc(v[2])+'<span class="small"> · '+esc(v[3])+'</span></button>').join('')+'</div><div id="adab'+i+'"></div></div>'; });
     return h;
   }
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ada]'); if(!b) return; e.preventDefault(); e.stopPropagation();
-    const id=b.dataset.ada, t=+b.dataset.t||0, en=+b.dataset.e||0, box=document.getElementById(b.dataset.box); if(!box) return;
-    box.innerHTML='<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:6px" allow="autoplay; encrypted-media" allowfullscreen src="https://www.youtube.com/embed/'+encodeURIComponent(id)+'?start='+t+(en>t?'&end='+en:'')+'&autoplay=1&playsinline=1&rel=0"></iframe><div style="margin-top:4px"><a class="play" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+(t?'&t='+t+'s':'')+'">افتح في يوتيوب</a></div>';
-    try{ const yb=document.getElementById('ytBox'); if(yb) yb.innerHTML=''; }catch(x){}
+    // YouTube opens outside the program at the second, never inside it (his rule: no advertisements here)
+    const t=+b.dataset.t||0, u='https://www.youtube.com/watch?v='+encodeURIComponent(b.dataset.ada)+(t?'&t='+t+'s':''); const w=window.open(u,'_blank','noopener'); void w;
   },true);
   return {find,html,N};
 })();

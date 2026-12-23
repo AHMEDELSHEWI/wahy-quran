@@ -1,7 +1,7 @@
 /* مُصحِّح التلاوة — keeps the program on the phone so it opens and corrects without internet. */
 const STATIC = 'static-v1';   // files whose address carries ?v=: a change always changes the address, so they are kept across versions
-const SHELL = 'shell-v826', PAGES = 'pages-v1', MEDIA = 'media-v1';
-const CORE = ['./', 'index.html', 'mawsua.html', 'data/saadi-pages.json?v=1', 'engine.js?v=34', 'riwaya.js?v=20', 'mqcut.js?v=3', 'data/farsh.json?v=2', 'mutashabih.js?v=4', 'surahkeys.js?v=3', 'data/surahkeys.json?v=1', 'adawat.js?v=14', 'tadabbur.js?v=13', 'data/wijdan.json?v=5', 'munim.js?v=6', 'data/munim.json?v=6', 'asbab.js?v=8', 'data/asbab-idx.json', 'tarifi.js?v=2', 'data/tarifi-idx.json?v=1', 'wqf.js?v=8', 'data/wqf.json?v=5', 'dawabit.js?v=7', 'data/dawabit.json?v=2','gharib-fix.js?v=10', 'gharib.js?v=5', 'wordrules.js?v=3', 'data/sharh-taqrib.json?v=2', 'data/sharh-tayyiba.json?v=3', 'data/sharh-durrah.json?v=3', 'data/qurtubi-idx.json?v=6', 'data/jalalayn-idx.json?v=1', 'data/wasit-idx.json?v=2', 'data/adwa-idx.json?v=6', 'data/ibnqayyim-idx.json?v=4', 'data/uthaymin-vols.json?v=1', 'data/uthaymin-idx.json?v=5', 'data/zad-idx.json?v=2', 'data/sharh-jazariyya.json?v=2', 'data/sharh-tuhfa.json?v=1', 'data/sharh-sakhawi.json?v=2', 'bridges.js?v=6', 'tafsir.js?v=11', 'tafscan.js?v=107', 'ihalat.js?v=8', 'data/ihalat-adwa.json?v=3', 'data/ihalat-zad.json?v=5', 'data/ihalat-qurtubi.json?v=2', 'data/ibnkathir-idx.json?v=3', 'data/baghawi-idx.json?v=2', 'data/tabari-idx.json?v=5', 'cutter.js?v=85', 'ada.js?v=5', 'durus.js?v=21','himma.js?v=21','scan1405.js?v=49', 'wordmap.js?v=50','hidemap.js?v=30','riwpage.js?v=16','mushafs.js?v=27','ulama.js?v=4','data/mushafs.json?v=4','data/meta.json?v=1', 'data/talks.json?v=7', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=7', 'data/hafs.json?v=2', 'data/extra.json?v=1', 'data/layout1405.json?v=1', 'data/markers.json?v=1', 'data/banners.json?v=1', 'morph.js?v=4', 'fawaid.js?v=11','jam.js?v=46','data/jam.json?v=12', 'waqf.js?v=8','data/waqf.json?v=7', 'data/jamk.json?v=6', 'ui2.js?v=33', 'fill.js?v=20', 'shafii.js?v=3', 'data/shatibiyya-times.json?v=1', 'data/mutun/shatibiyya.json?v=2', 'data/mutun/durrah.json?v=2', 'data/mutun/tayyiba.json?v=2', 'data/mutun/jazariyya.json?v=2', 'data/mutun/tuhfa.json?v=2', 'infer-worker.js',
+const SHELL = 'shell-v827', PAGES = 'pages-v1', MEDIA = 'media-v1';
+const CORE = ['./', 'index.html', 'mawsua.html', 'data/saadi-pages.json?v=1', 'engine.js?v=34', 'riwaya.js?v=21', 'mqcut.js?v=4', 'data/farsh.json?v=3', 'mutashabih.js?v=4', 'surahkeys.js?v=3', 'data/surahkeys.json?v=1', 'adawat.js?v=15', 'tadabbur.js?v=14', 'data/wijdan.json?v=5', 'munim.js?v=6', 'data/munim.json?v=6', 'asbab.js?v=8', 'data/asbab-idx.json?v=4', 'tarifi.js?v=3', 'data/tarifi-idx.json?v=1', 'wqf.js?v=8', 'data/wqf.json?v=5', 'dawabit.js?v=8', 'data/dawabit.json?v=2','gharib-fix.js?v=10', 'gharib.js?v=5', 'wordrules.js?v=3', 'data/sharh-taqrib.json?v=2', 'data/sharh-tayyiba.json?v=3', 'data/sharh-durrah.json?v=3', 'data/qurtubi-idx.json?v=6', 'data/jalalayn-idx.json?v=1', 'data/wasit-idx.json?v=2', 'data/adwa-idx.json?v=6', 'data/ibnqayyim-idx.json?v=4', 'data/uthaymin-vols.json?v=1', 'data/uthaymin-idx.json?v=5', 'data/zad-idx.json?v=2', 'data/sharh-jazariyya.json?v=2', 'data/sharh-tuhfa.json?v=1', 'data/sharh-sakhawi.json?v=2', 'bridges.js?v=7', 'tafsir.js?v=12', 'tafscan.js?v=108', 'ihalat.js?v=8', 'data/ihalat-adwa.json?v=3', 'data/ihalat-zad.json?v=5', 'data/ihalat-qurtubi.json?v=2', 'data/ibnkathir-idx.json?v=3', 'data/baghawi-idx.json?v=2', 'data/tabari-idx.json?v=5', 'cutter.js?v=86', 'ada.js?v=6', 'durus.js?v=22','himma.js?v=22','scan1405.js?v=49', 'wordmap.js?v=50','hidemap.js?v=30','riwpage.js?v=17','mushafs.js?v=28','ulama.js?v=4','data/mushafs.json?v=4','data/meta.json?v=1', 'data/talks.json?v=7', 'data/suwaid.json?v=2', 'data/saber.json?v=1', 'data/stops.json?v=1', 'data/library.json?v=7', 'data/hafs.json?v=2', 'data/extra.json?v=1', 'data/layout1405.json?v=1', 'data/markers.json?v=1', 'data/banners.json?v=1', 'morph.js?v=4', 'fawaid.js?v=12','jam.js?v=46','data/jam.json?v=12', 'waqf.js?v=9','data/waqf.json?v=7', 'data/jamk.json?v=6', 'pubreadings.js?v=1', 'data/jambooks.json?v=7', 'data/boxes-taj.json?v=2', 'data/layouttaj.json?v=1', 'ui2.js?v=34', 'fill.js?v=20', 'shafii.js?v=4', 'data/shatibiyya-times.json?v=1', 'data/mutun/shatibiyya.json?v=3', 'data/mutun/durrah.json?v=3', 'data/mutun/tayyiba.json?v=3', 'data/mutun/jazariyya.json?v=3', 'data/mutun/tuhfa.json?v=3', 'infer-worker.js',
   'ort/ort.wasm.min.js?v=1311', 'ort/ort-wasm-simd-threaded.mjs?v=1311', 'ort/ort-wasm-simd-threaded.wasm?v=1311', 'fonts/amiri-quran.woff2'];
 // every file is fetched fresh from the site (never from the browser's own HTTP cache), so a new version never keeps an old file
 // a versioned file already on the phone is not downloaded again (the 15 MB engine and the 7 MB mushaf text came down on every update before)
@@ -24,16 +24,17 @@ self.addEventListener('install', e => { e.waitUntil((async () => { try {
   const sh = await caches.open(SHELL), st = await caches.open(STATIC), base = self.registration.scope;
   // each file is read to its end as it arrives, and asked for again if the line breaks: answers left unread while the others came
   // were cut by the network («Cache.put() encountered a network error», every first install in the test browser, Dec 22)
-  const get = async href => { for (let n = 0; ; n++) { try { const r = await fetch(new Request(href, { cache: 'reload' })); if (r.status !== 200) { const e = new Error(r.status + ' ' + href); e.http = 1; throw e; }
+  const get = async href => { for (let n = 0; ; n++) { try { const r = await fetch(/ort-wasm|hafs\.json/.test(href) ? href : new Request(href, { cache: 'reload' })); if (r.status !== 200) { const e = new Error(r.status + ' ' + href); e.http = 1; throw e; }
     const b = await r.blob(), t = r.headers.get('content-type'); return new Response(b, { status: 200, headers: t ? { 'content-type': t } : {} }); }
     catch (err) { if (err.http || n > 2) { if (!err.http) throw new Error(err.name + ' ' + err.message + ' ' + href); throw err; } await new Promise(s => setTimeout(s, 1500 * (n + 1))); } } };
   const page = await get(new URL('index.html', base).href), html = await page.clone().text();
   const fromPage = refsOf(html), paths = new Set(fromPage.map(u => u.split('?')[0]));
   const list = [...new Set(CORE.filter(u => !paths.has(u.split('?')[0]) && u !== 'index.html' && u !== './').concat(fromPage))];
   const got = [];
-  await Promise.all(list.map(async u => { const url = new URL(u, base).href;
-    if (isV(new URL(url)) && await st.match(url)) return;
-    got.push([url, await get(url)]); }));
+  // a versioned file is kept the moment it arrives, so an install cut short goes on from there the next time
+  await Promise.all(list.map(async u => { const url = new URL(u, base).href, v = isV(new URL(url));
+    if (v && await st.match(url)) return; const r = await get(url);
+    if (v) await putRoom(st, url, r); else got.push([url, r]); }));
   for (const [url, r] of got) await putRoom(isV(new URL(url)) ? st : sh, url, r);
   await putRoom(sh, new URL('index.html', base).href, page); await putRoom(sh, new URL('./', base).href, page);
   await self.skipWaiting();
@@ -47,6 +48,9 @@ self.addEventListener('activate', e => { e.waitUntil((async () => {
   const want = CORE.concat(pg ? refsOf(await pg.text()) : []);
   for (const u of want) { const url = new URL(u, self.registration.scope); if (isV(url)) keep.set(url.pathname, url.href); }
   for (const k of await st.keys()) { const ku = new URL(k.url), w = keep.get(ku.pathname); if (w && w !== ku.href) await st.delete(k); }
+  // the files fetched only when needed (gharib-*, nt-*, …) are not in the lists above: of each, only the newest copy stays
+  const best = new Map(), num = x => +x.searchParams.get('v') || 0; for (const k of await st.keys()) { const x = new URL(k.url); if (!(best.get(x.pathname) >= num(x))) best.set(x.pathname, num(x)); }
+  for (const k of await st.keys()) { const x = new URL(k.url); if (!keep.has(x.pathname) && num(x) < best.get(x.pathname)) await st.delete(k); }
   await self.clients.claim();
 })()); });
 const isPage = u => /\/(musahhih\/pages|assets\/mushaf_pages)\/\d+\.(png|jpg)$/.test(u.pathname);
@@ -68,6 +72,8 @@ async function pageFirst(req) {
   const saved = await c.match(new URL('index.html', base).href) || await c.match(new URL('./', base).href);
   return saved || networkFirst(req, SHELL);
 }
+// the encyclopedia is one of this version's own files: its saved copy is shown at once, whatever ayah its address names
+async function otherPage(req) { const u = new URL(req.url), c = await caches.open(SHELL); return /mawsua\.html$/.test(u.pathname) && await c.match(u.origin + u.pathname) || networkFirst(req, SHELL); }
 async function networkFirst(req, name) {
   const c = await caches.open(name);
   try { const r = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }); if (r.ok) { c.put(req, r.clone()); return r; }
@@ -86,7 +92,7 @@ self.addEventListener('fetch', e => {
     // pages of the user's own copy of the mushaf, made on this device from their PDF; never on the internet
     if (u.pathname.includes('/musahhih/own/')) { e.respondWith(caches.open('own-v1').then(c => c.match(req, { ignoreSearch: true })).then(r => r || new Response('', { status: 404 }))); return; }
     if (/\/(index\.html)?$/.test(u.pathname)) { e.respondWith(pageFirst(req)); return; }
-    if (req.mode === 'navigate') { e.respondWith(networkFirst(req, SHELL)); return; }   // the program's other pages (the encyclopedia, the test pages) are themselves, never the main page in their place
+    if (req.mode === 'navigate') { e.respondWith(otherPage(req)); return; }   // the program's other pages (the encyclopedia, the test pages) are themselves, never the main page in their place
     e.respondWith(shellFirst(req)); return;
   }
   // a reciter's ayah and tafsir text: kept once heard or read

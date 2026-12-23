@@ -137,7 +137,7 @@
   const NAME='ترجمة فاضل سليمان للقراءات العشر', pick='<input type="file" accept="application/pdf,.pdf" data-br="file" hidden>';
   const lost=()=>API.lost?'<div class="brr brw">لم يُحفظ الملف لضيق مساحة الجهاز، فهو معروض الآن فقط. أفرغ مساحة ثم اختره مرة أخرى.</div>':'';
   function empty(el){ el.innerHTML='<div class="brb"><div class="brh">'+NAME+'</div><button type="button" class="bra on" data-br="pick">اختر ملف الكتاب من جهازك</button>'+pick
-      +'<div class="brn">تختاره مرة واحدة، ثم تظهر صفحة الكتاب هنا عند كل آية.</div></div>'; }
+      +'<div class="brn">هذا الكتاب ليس في البرنامج، لأن حقوقه لناشره. إن كان عندك (PDF) فاختره مرة واحدة، فتظهر صفحته هنا عند كل آية.</div></div>'; }
   async function fill(el,s,a,ok){ css(); ok=ok||(()=>el.isConnected); el._br=[s,a,ok]; el.setAttribute('dir','rtl'); el.innerHTML='<div class="brn">جارٍ الفتح…</div>';
     if(!CUR&&!(await file())){ if(ok()) empty(el); return 'none'; }
     let C; try{ C=await load(n=>{ if(ok()) el.innerHTML='<div class="brn">يُقرأ الكتاب أول مرة ليُعرف موضع كل آية: '+AR(n)+'٪</div>'; }); }catch(e){ if(ok()) el.innerHTML='<div class="brb"><div class="brn">تعذّر فتح ملف الكتاب. اختره مرة أخرى.</div><button type="button" class="bra on" data-br="pick">اختر ملف الكتاب من جهازك</button>'+pick+'</div>'; API.err=String(e&&e.stack||e); return 'bad'; }
@@ -156,10 +156,10 @@
   function near(I,s,a){ let g=gix(s,a); while(g>0&&!I.at[g]) g--; return I.at[g]?I.at[g][0]:0; }
 
   // the whole page, with the pages before and after it
-  let Z=null; function full(p,marks){ css(); if(!Z){ Z=document.createElement('dialog'); Z.id='brZ'; Z.innerHTML='<div class="brzb"><button type="button" data-z="-1">السابقة</button><span></span><button type="button" data-z="1">التالية</button><button type="button" data-z="0" aria-label="إغلاق">✕</button></div><div class="brzv"><div class="brzp"></div></div>'; document.body.appendChild(Z);
-      addEventListener('popstate',()=>{ if(Z.open) Z.close(); }); Z.addEventListener('close',()=>{ try{ if(history.state&&history.state.brZ) history.back(); }catch(e){} });
+  let Z=null; function full(p,marks){ css(); if(!Z){ Z=document.createElement('dialog'); Z.id='brZ'; Z.setAttribute('aria-label','صفحة الكتاب مكبَّرة'); Z.innerHTML='<div class="brzb"><button type="button" data-z="-1">السابقة</button><span></span><button type="button" data-z="1">التالية</button><button type="button" data-z="0" aria-label="إغلاق">✕</button></div><div class="brzv"><div class="brzp"></div></div>'; document.body.appendChild(Z);
+      if(!window.Win){ addEventListener('popstate',()=>{ if(Z.open) Z.close(); }); Z.addEventListener('close',()=>{ try{ if(history.state&&history.state.brZ) history.back(); }catch(e){} }); }   // (mawsua.html has no ui2.js)
       Z.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('[data-z]'); if(b){ if(b.dataset.z==='0') Z.close(); else turn(Z._p+(+b.dataset.z)); return; } const c=e.target.closest('canvas'); if(!c) return; const V=Z.querySelector('.brzv'), r=c.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height, big=V.classList.toggle('big'), q=c.getBoundingClientRect(); if(big){ V.scrollLeft=fx*q.width-V.clientWidth/2; V.scrollTop=fy*q.height-V.clientHeight/2; } }); }
-    Z._m=marks||[]; Z._z=1; if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } Z.classList.remove('tdrop'); try{ history.pushState({brZ:1},''); }catch(e){} } return turn(p); }
+    Z._m=marks||[]; Z._z=1; if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } Z.classList.remove('tdrop'); if(!window.Win) try{ history.pushState({brZ:1},''); }catch(e){} } return turn(p); }
   async function turn(p){ p=Math.max(0,Math.min(CUR.n-1,p)); Z._p=p; Z.querySelector('span').textContent='صفحة '+AR(p+1)+' من '+AR(CUR.n); Z.querySelector('[data-z="-1"]').disabled=p<=0; Z.querySelector('[data-z="1"]').disabled=p>=CUR.n-1;
     const V=Z.querySelector('.brzv'), B=Z.querySelector('.brzp'); const cv=document.createElement('canvas'); await paint(cv,p,null,V.clientWidth*2.2/Math.min(2,window.devicePixelRatio||1)); if(Z._p!==p) return; V.classList.remove('big'); B.replaceChildren(cv);
     const v=(await CUR.d.getPage(p+1)).getViewport({scale:1}); let top=0; Z._m.filter(x=>x.p===p&&!x.note).forEach(x=>{ const m=document.createElement('i'); m.className='brm'; m.style.cssText='bottom:auto;right:auto;left:'+Math.max(0,100*(x.r[0]-6)/v.width)+'%;top:'+100*x.r[1]/v.height+'%;height:'+100*(x.r[3]-x.r[1])/v.height+'%'; B.append(m); top=top||x.r[1]/v.height; });

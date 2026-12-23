@@ -34,10 +34,10 @@
   }
   // the whole table, in mushaf order, with a sura filter and a word search
   function tableHTML(sura, q) {
-    const nq = x => x.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+    const nq = x => String(x).split(/\s+/).map(w => root.Adawat ? root.Adawat.norm(w).replace(/ء/g, '') : w).filter(Boolean).join(' ');
     const Q = q ? nq(q.trim()) : '';
     const L = J.t.filter(t => (!sura || t.p.some(p => p[0] === sura)) && (!Q || nq(t.d + ' ' + t.c + ' ' + t.p.map(p => p[2]).join(' ') + ' ' + t.k).includes(Q)));
-    return '<div class="small">' + AR(L.length) + ' موضعًا من ' + AR(J.t.length) + '.</div>' + L.map(t => card(t, '')).join('');
+    return '<div class="small">' + (L.length === 1 ? 'موضع واحد' : L.length === 2 ? 'موضعان' : AR(L.length) + (L.length % 100 >= 3 && L.length % 100 <= 10 ? ' مواضع' : L.length % 100 > 10 ? ' موضعًا' : ' موضع')) + ' من ' + AR(J.t.length) + '.</div>' + L.map(t => card(t, '')).join('');
   }
   function open() {
     const d = document.getElementById('dwD'); if (!d) return;
