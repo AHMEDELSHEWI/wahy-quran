@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>border probe</title>
+<style>body{margin:0;font:12px sans-serif;display:flex;flex-wrap:wrap}figure{margin:2px;width:230px}img{width:230px;display:block;background:#eee;min-height:100px}</style>
+<script>
+const ids=(new URLSearchParams(location.search).get('ids')||'quran-pdf-madina,quran-kareem-green,20230112_20230112_0812,04mushafalmadinahng549,b0250112nnnnnnn,05mushafalmadinahnew549,02mushafalmadinahm549_201910,1428wasatbeage,20200604_20200604_0932,quran-madinah,20230410_20230410_1301,ahmed_20130331,422595,go2allah93_yahoo_20161121,maktabatythawaab_gmail_20190506,20220401_20220401_0040,20230124_20230124_1027,20211029_20211029_0713,quran-pdf-mushaf-madinah-hafs-1440,noor-book.com-shortcut').split(',');
+const n=new URLSearchParams(location.search).get('n')||'186';
+for(const id of ids) document.write('<figure><img loading="eager" src="https://archive.org/download/'+id+'/page/n'+n+'_w400.jpg"><figcaption>'+id+'</figcaption></figure>');
+</script>

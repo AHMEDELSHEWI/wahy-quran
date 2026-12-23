@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>hide probe</title><pre id="o" style="font:12px monospace;white-space:pre-wrap"></pre>
+<script src="scan1405.js?v=49"></script>
+<script>
+// developer probe: for every page of the 1405 scan, can «إخفاء النص» cover each text line? (?from=1&to=604)
+(async()=>{
+ const o=document.getElementById('o'), q=new URLSearchParams(location.search), A=+(q.get('from')||1), Z=+(q.get('to')||604);
+ const [D,LAY]=await Promise.all([fetch('data/hafs.json?v=2').then(r=>r.json()),fetch('data/layout1405.json?v=1').then(r=>r.json())]);
+ const idx={}; for(const a of D.ayat) idx[a.s+':'+a.a]=a;
+ const MK={w:0,f:0}, STAT=[], bad=[], FR=[], OK={}, FBP=[]; let done=0; const med=a=>(a=a||[],[0,1,2,3,4,5,6,7]).map(i=>{ const v=a.map(x=>x[i]).sort((x,y)=>x-y); return v.length?v[v.length>>1].toFixed(4):'-'; }).join(',');
+ async function one(p){ const L=LAY.pages[p-1]; const im=new Image(); im.crossOrigin='anonymous';
+   await new Promise(r=>{ im.onload=r; im.onerror=r; im.src=Scan1405.src(p); });
+   if(!im.naturalWidth){ bad.push(p+' LOAD'); return; }
+   window.FDBG=q.get('dbg')?[]:null; window.TDBG=q.get('tdbg')?[]:null; window.TPAT=q.get('pat')?[]:null; let r=null; try{ r=Scan1405.analyze(im,L,idx,p); }catch(e){ bad.push(p+' ERR '+e.message); return; }
+   if(window.TPAT&&window.TPAT.length){ const sc=4; for(const e of window.TPAT){ const {P,T}=e, S=T.S, cv=document.createElement('canvas'); cv.width=S*sc*(e.picks.length+1)+10*(e.picks.length+1); cv.height=S*sc; const x=cv.getContext('2d'), id=x.createImageData(S,S);
+       const put=(ox,f)=>{ for(let yy=0;yy<S;yy++) for(let xx=0;xx<S;xx++){ const v=f(xx,yy), k=(yy*S+xx)*4; id.data[k]=id.data[k+1]=id.data[k+2]=v; id.data[k+3]=255; } const t=document.createElement('canvas'); t.width=S; t.height=S; t.getContext('2d').putImageData(id,0,0); x.imageSmoothingEnabled=false; x.drawImage(t,ox,0,S*sc,S*sc); };
+       put(0,(xx,yy)=>T.al[yy*S+xx]?T.t[yy*S+xx]:255); e.picks.forEach(([X,Y],j)=>put((j+1)*(S*sc+10),(xx,yy)=>{ const a=X-T.hs+xx, b=Y-T.hs+yy; return (a<0||b<0||a>=P.W||b>=P.H)?255:P.lum[b*P.W+a]; }));
+       const d=document.createElement('div'); d.textContent=p+' L'+e.line; document.body.appendChild(d); document.body.appendChild(cv); } window.TPAT=[]; }
+   if(window.FDBG) bad.push(p+' DBG '+JSON.stringify(window.FDBG)); if(window.TDBG&&window.TDBG.length) bad.push(p+' '+window.TDBG.join(' | ')); if(!r){ bad.push(p+' NULL'); return; } if(!r.fallback){ OK[p]=r.frame.map((v,i)=>v/(i%2?r.H:r.W)).concat(r.outer.map((v,i)=>v/(i%2?r.H:r.W))); (FR[p%2]=FR[p%2]||[]).push(r.frame.map((v,i)=>v/(i%2?r.H:r.W)).concat(r.outer.map((v,i)=>v/(i%2?r.H:r.W)))); } else { bad.push(p+' fallback frame used'); FBP.push(p); }
+   if(q.get('fbtest')&&!r.fallback){ window.FORCEFB=1; let r2=null; try{ r2=Scan1405.analyze(im,L,idx,p); }catch(e){} window.FORCEFB=0;
+     if(!r2){ bad.push(p+' FB NULL'); } else { const lh=(r.frame[3]-r.frame[1])/15; let dy=0,k=0; L.forEach((ln,i)=>{ if(typeof ln[0]!=='string'&&r.rows[i]&&r2.rows[i]){ dy+=r2.rows[i][0]-r.rows[i][0]; k++; } }); dy=k?dy/k:0;
+       const dx0=r2.frame[0]-r.frame[0], dx1=r2.frame[2]-r.frame[2]; STAT.push([Math.abs(dy)/lh,Math.max(Math.abs(dx0),Math.abs(dx1))/r.W]);
+       if(Math.abs(dy)>lh*0.12||Math.abs(dx0)>r.W*0.015||Math.abs(dx1)>r.W*0.015) bad.push(p+' FB off dy='+(dy/lh).toFixed(2)+'line dx0='+Math.round(dx0)+' dx1='+Math.round(dx1)); } }
+   const miss=[]; L.forEach((ln,i)=>{ if(typeof ln[0]==='string') return; const row=r.rows[i]; if(!row) miss.push(i+1); else { let n=0; ln.forEach(sg=>n+=sg[3]-sg[2]); if(row[2].length/2<n) miss.push((i+1)+'w'+(row[2].length/2)+'/'+n); } });
+   if(miss.length) bad.push(p+' lines '+miss.join(','));
+   // every printed ayah number found, and every line cut into as many pieces as it has words and numbers
+   let want=0; const off=[]; L.forEach((ln,i)=>{ if(typeof ln[0]==='string') return; let n=0; ln.forEach((sg,j)=>{ n+=sg[3]-sg[2]; const a=idx[sg[0]+':'+sg[1]]; if(a&&sg[3]===a.u.split(' ').length&&!Scan1405.carried(L,i,j)){ n++; want++; } });
+     const row=r.rows[i]; if(row&&row[2].length/2!==n) off.push((i+1)+':'+(row[2].length/2)+'/'+n); });
+   MK.w+=want; MK.f+=(r.ros||[]).length; { const sc=(r.ros||[]).length; if(window.SCW) window.SCW.push([p,sc]); } if((r.ros||[]).length!==want) bad.push(p+' numbers found '+(r.ros||[]).length+' of '+want); if(off.length) bad.push(p+' pieces '+off.join(' '));
+ }
+ const ps=[]; if(q.get('pages')) q.get('pages').split(',').forEach(x=>ps.push(+x)); else for(let p=A;p<=Z;p++) ps.push(p); const TOT=ps.length;
+ async function worker(){ while(ps.length){ const p=ps.shift(); await one(p); done++; o.textContent='done '+done+'/'+TOT+'\n'+bad.join('\n'); } }
+ await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
+ const NB={}; for(const p of FBP){ const a=OK[p-2], b=OK[p+2], c=a&&b?a.map((v,i)=>(v+b[i])/2):(a||b); if(c) NB[p]=c.map(v=>+v.toFixed(4)); }
+ const st=i=>{ const v=STAT.map(x=>x[i]).sort((a,b)=>a-b); return v.length?'med '+v[v.length>>1].toFixed(3)+' p95 '+v[Math.floor(v.length*0.95)].toFixed(3)+' max '+v[v.length-1].toFixed(3):'-'; };
+ o.textContent=(STAT.length?'FBTEST n='+STAT.length+' dy(lines) '+st(0)+' | dx(W) '+st(1)+'\n':'')+'numbers found '+MK.f+' of '+MK.w+'\nNB '+JSON.stringify(NB)+'\nFINISHED '+done+'\neven ['+med(FR[0])+']\nodd ['+med(FR[1])+']'+'\n'+bad.join('\n');
+})();
+</script>

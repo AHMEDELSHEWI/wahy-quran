@@ -1,0 +1,107 @@
+// دروس الشيوخ لكل صفحة وآية: د. أيمن سويد «برنامج تصحيح التلاوة» (صفحة صفحة)،
+// والشيخ صابر عبد الحكم «برنامج تصحيح التلاوة» على إذاعة القرآن/المجد (آيات محددة).
+// تشغيل من يوتيوب فقط (embed/link)، لا نسخ لأي فيديو. الأزرار تستعمل نفس مشغّل ada.js (data-ada).
+window.Durus=(()=>{
+  // (ytLink below is the one place that opens a YouTube episode: outside the program, in the YouTube app)
+  let SW=null, SB=null, TK=null, loading=null;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+  function load(){ if(loading) return loading;
+    loading=Promise.all([fetch('data/suwaid.json?v=2').then(r=>r.json()),fetch('data/saber.json?v=1').then(r=>r.json())]).then(([a,b])=>{ SW=a.eps; SB=b.eps; }).catch(e=>{ loading=null; throw e; });
+    fetch('data/talks.json?v=7').then(r=>r.json()).then(j=>{ TK=j; }).catch(()=>{});
+    return loading; }
+  const ready=()=>!!(SW&&SB);
+  // Suwaid: [id, fromPage, toPage, kind('',r2,intro)]
+  function swPage(p){ if(!SW) return []; return SW.filter(e=>e[3]!=='intro'&&e[1]<=p&&p<=e[2]).sort((x,y)=>(x[3]==='r2')-(y[3]==='r2')||(x[2]-x[1])-(y[2]-y[1])); }
+  const swIntro=()=>SW?SW.filter(e=>e[3]==='intro'):[];
+  // Saber: [id, ep, surah, fromAyah, toAyah]
+  function sbAyah(s,a){ if(!SB) return []; return SB.filter(e=>e[2]===s&&e[3]<=a&&a<=e[4]); }
+  function sbAyat(list){ if(!SB) return []; const out=[], seen=new Set();
+    for(const x of list) for(const e of sbAyah(x.s,x.a)) if(!seen.has(e[0])){ seen.add(e[0]); out.push(e); }
+    return out.sort((x,y)=>x[2]-y[2]||x[3]-y[3]); }
+  const NAMES=()=>{ try{ const d=window.MushafCtx&&MushafCtx.D&&MushafCtx.D(); return d&&d.names||[]; }catch(e){ return []; } };
+  function swBtn(e,box){ const r=e[1]===e[2]?'صفحة '+AR(e[1]):'الصفحات '+AR(e[1])+'–'+AR(e[2]);
+    const ch=TK&&TK.chapters&&TK.chapters[e[0]];
+    return '<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="'+box+'">▶ '+(e[3]==='r2'?'إعادة مراجعة · ':'')+r+'</button>'
+      +(ch&&ch.length>1?'<details style="margin:2px 0 6px"><summary class="small">فهرس الدرس ('+AR(ch.length)+')</summary>'+ch.map(c=>'<button class="play" data-ada="'+esc(e[0])+'" data-t="'+c[0]+'" data-box="'+box+'">'+mmss(c[0])+' · '+esc(c[1])+'</button>').join('')+'</details>':''); }
+  function sbBtn(e,box){ const n=NAMES()[e[2]-1]||('سورة '+e[2]);
+    return '<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="'+box+'">▶ الحلقة '+AR(e[1])+'<span class="small"> · '+esc(n)+' '+AR(e[3])+'–'+AR(e[4])+'</span></button>'; }
+  // تصحيحات الشيوخ المكتوبة: كل تصحيح بكلمته ومن أيّ ثانية في الحلقة
+  const norm=w=>String(w||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/[ىي]/g,'ي').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه');
+  const KN={madd:'المد',ghunnah:'الغنة',haraka:'الحركة',makhraj:'مخرج الحرف',sifa:'صفة الحرف',tafkhim_tarqiq:'التفخيم والترقيق',qalqala:'القلقلة',noon_meem:'النون والميم',idgham:'الإدغام',waqf_ibtida:'الوقف والابتداء',hamz:'الهمز',letter_dropped:'حرف سقط',letter_added:'حرف زائد',word_error:'خطأ في الكلمة',rhythm:'الأداء',other:'تنبيه'};
+  const RK=()=>{ try{ return (window.Riw&&Riw.cur&&Riw.cur())||'hafs'; }catch(e){ return 'hafs'; } };
+  const rowsAt=k=>(TK&&TK.items&&TK.items[k]||[]).concat((RK()!=='hafs'&&TK&&TK.riw&&TK.riw[RK()]&&TK.riw[RK()][k]||[]).concat(TK&&TK.riw&&TK.riw.multi&&TK.riw.multi[k]||[]).map(r=>{ r.riw=1; return r; }));
+  function WHO(r){ const w=TK&&TK.who&&TK.who[r[0]];
+    return r[2]===1?'الشيخ صابر عبد الحكم'+(r[9]?'، الحلقة '+AR(r[9]):''):r[2]===2?'د. أيمن سويد':r[2]===3?(w||'مشايخ برنامج «طرق القراءة الصحيحة»'):r[2]===4?'أ. د. أحمد عيسى المعصراوي':r[2]===6?'الشيخ عدنان العرضي في شرح الشاطبية':(w||'برنامج «تصحيح التلاوة» على قناة المجد'); }
+  // his rule: nothing with ads inside the program. He has YouTube Premium in the YouTube app, so the sheikh's voice opens there
+  // (a plain link: the APK hands any outside address to Android, the browser to the app), never in a player inside our page.
+  // From a few seconds before the correction, so the caller's mistake is heard first.
+  function ytLink(id,t,label){ t=Math.max(0,Math.round(t||0));
+    return '<a class="play" style="text-decoration:none;display:inline-block;margin-top:4px" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+(t?'&t='+t+'s':'')+'">▶ '+(label||'اسمع الشيخ')+'<span class="small"> · من '+mmss(t)+' في يوتيوب</span></a>'; }
+  const startOf=r=>r[10]!=null&&r[11]!=null?r[10]:Math.max(0,r[1]-(r[5]?8:3));
+  const mmss=t=>{ t=Math.round(t); const p2=x=>AR(String(x).padStart(2,'0')); return t>=3600?AR(Math.floor(t/3600))+':'+p2(Math.floor(t/60)%60)+':'+p2(t%60):AR(Math.floor(t/60))+':'+p2(t%60); };   /* h:mm:ss past an hour (al-Shafi'i's recording runs 3:50:33) */
+  function talkRows(a,word){ if(!TK||!TK.items) return []; const L=rowsAt(a.s+':'+a.a).slice(), w=norm(word);
+    if(w) L.sort((x,y)=>(norm(y[3]).includes(w)||w.includes(norm(y[3])))-(norm(x[3]).includes(w)||w.includes(norm(x[3])))); 
+    if(RK()!=='hafs') L.sort((x,y)=>(y.riw?1:0)-(x.riw?1:0));   /* the chosen riwaya's own corrections come first */ return L; }
+  function talkHTML(L,word,box){ if(!L.length) return ''; const w=norm(word);
+    const one=r=>{ const mine=w&&r[3]&&(norm(r[3]).includes(w)||w.includes(norm(r[3])));
+      return '<div style="margin:6px 0;padding:6px 8px;border-radius:8px;background:'+(mine?'#fff8e1':'#f7faf8')+'"><div><b>«'+esc(r[3])+'»</b> · '+esc(KN[r[4]]||'تنبيه')+' · <span class="small">'+esc(WHO(r))+(RK()!=='hafs'&&!r.riw&&!['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4])?'، على رواية حفص':'')+'</span></div>'
+        +(r[5]&&r[6]?'<div><span class="small">أخطأ المتصل:</span> '+esc(r[6])+'</div>':'')+'<div><span class="small">'+(r[5]?'التصحيح:':'التنبيه:')+'</span> '+esc(r[7])+'</div>'
+        +ytLink(r[0],startOf(r))+'</div>'; };
+    let h=L.slice(0,4).map(one).join(''); if(L.length>4) h+='<details><summary>بقية التصحيحات في هذه الآية ('+AR(L.length-4)+')</summary>'+L.slice(4).map(one).join('')+'</details>';
+    return h+'<div id="'+box+'"></div>'; }
+  // قسم صغير داخل لوحة الكلمة: درس الصفحة + حلقة الشيخ صابر لهذه الآية
+  function wordHTML(a,page,word){ if(!ready()) return ''; const TL=talkRows(a,word), TH=TL.length?'<h4 style="margin:14px 0 4px">'+(window.ICO?ICO.review:'')+' تصحيحات الشيوخ في هذه الآية ('+AR(TL.length)+')</h4><div class="err ada" style="border-color:#b26a00">'+talkHTML(TL,word,'durt')+'<div class="small">ملخّص بعبارتنا لما قاله الشيخ في حلقات تصحيح التلاوة. «اسمع الشيخ» يفتح الحلقة في تطبيق يوتيوب عند موضع التصحيح.</div></div>':'';
+    const sw=swPage(page).slice(0,2), sb=sbAyah(a.s,a.a).slice(0,2); if(!sw.length&&!sb.length) return TH;
+    let h=TH+'<h4 style="margin:14px 0 4px">'+(window.ICO?ICO.book:'')+' دروس الشيوخ في هذا الموضع</h4><div class="err ada" style="border-color:#2e7d32">';
+    if(sw.length) h+='<div><span class="t">د. أيمن سويد — درس هذه الصفحة</span></div><div class="adal">'+sw.map(e=>swBtn(e,'durw')).join('')+'</div>';
+    if(sb.length) h+='<div style="margin-top:6px"><span class="t">الشيخ صابر عبد الحكم يصحّح تلاوة المتصلين في هذه الآية</span></div><div class="adal">'+sb.map(e=>sbBtn(e,'durw')).join('')+'</div>';
+    return h+'<div id="durw"></div></div>'; }
+  // نافذة «دروس الصفحة»
+  function pageHTML(page,list){ let h='';
+    // three parts, one line each, the first that has something open (all of them open together ran past the screen)
+    const sw=swPage(page), sb=sbAyat(list), PT=pageTalks(list), first=sw.length?0:sb.length?1:2;
+    const part=(i,ic,t,in_)=>'<details class="durS" name="durS"'+(i===first?' open':'')+'><summary>'+(window.ICO?ICO[ic]:'')+' '+t+'</summary>'+in_+'</details>';
+    h+=part(0,'book','درس د. أيمن سويد لهذه الصفحة',(sw.length?'<div class="adal">'+sw.map(e=>swBtn(e,'durp')).join('')+'</div>':'<div class="small">لا توجد حلقة لهذه الصفحة في القائمة (الصفحات ٤٦٤–٤٧٦ و٥٠٩ غير موجودة فيها).</div>')+'<div id="durp"></div>');
+    h+=part(1,'radio','الشيخ صابر عبد الحكم يصحّح للمتصلين'+(sb.length?' ('+AR(sb.length)+')':''),(sb.length?'<div class="adal">'+sb.map(e=>sbBtn(e,'durs')).join('')+'</div>':'<div class="small">حلقات الشيخ صابر المنشورة: من سورة محمد إلى آخر المصحف، والحج والفاتحة. ولا حلقة لهذه الصفحة بعد.</div>')+'<div id="durs"></div>');
+    if(PT.length) h+=part(2,'review','تصحيحات الشيوخ في هذه الصفحة ('+AR(PT.length)+')',talkHTML(PT.map(x=>x[1]),'','durk'));
+    const it=swIntro(); if(it.length) h+='<details class="durS" name="durS"><summary>'+(window.ICO?ICO.book:'')+' مقدمات دورة الشيخ أيمن سويد</summary><div class="adal">'+it.map((e,i)=>'<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="duri">▶ '+['مقدمة الدورة','كيف وصلنا القرآن','فوائد ونصائح'][i]+'</button>').join('')+'</div><div id="duri"></div></details>';
+    return h; }
+  // مقطع قصير من جلسة تصحيح حقيقية: خطأ المتصل ثم تصحيح الشيخ فقط (بداية ونهاية من نص الحلقة)
+  // نوع خطأ البرنامج → أنواع التصحيح المكتوبة
+  const EK={madd:['madd'],ghunnah:['ghunnah','noon_meem','idgham'],shadda:['idgham','sifa','haraka'],haraka:['haraka'],delete:['letter_dropped','word_error'],insert:['letter_added','word_error'],sakt:['waqf_ibtida','rhythm'],tajweed:['qalqala','tafkhim_tarqiq','idgham','noon_meem','sifa'],letter:['makhraj','sifa','tafkhim_tarqiq','hamz','letter_dropped']};
+  let ALLC=null;
+  function allClips(){ if(ALLC) return ALLC; ALLC=[]; if(TK&&TK.items) for(const k in TK.items) for(const r of TK.items[k]) if(r[5]&&r[12]) ALLC.push([k,r]); return ALLC; }
+  function clipFor(a,word,kind){ if(!TK||!TK.items) return null; const w=norm(word), same=r=>w&&r[3]&&(norm(r[3])===w||norm(r[3]).includes(w)||w.includes(norm(r[3])));
+    const here=(TK.items[a.s+':'+a.a]||[]).filter(r=>r[5]&&r[12]);
+    let r=here.find(same); if(r) return {r,k:a.s+':'+a.a,how:'word'};
+    const ks=EK[kind]||EK.letter;
+    // the same word elsewhere, then the same kind of mistake (in this ayah, then anywhere), steady pick per word
+    let L=allClips().filter(x=>w&&norm(x[1][3])===w); if(L.length){ const y=L.find(x=>ks.includes(x[1][4]))||L[0]; return {r:y[1],k:y[0],how:'word'}; }
+    r=here.find(x=>ks.includes(x[4])); if(r) return {r,k:a.s+':'+a.a,how:'kind'};
+    L=allClips().filter(x=>ks.includes(x[1][4])); if(!L.length) return null;
+    let h=0; for(const c of (w||kind||'')) h=(h*31+c.charCodeAt(0))>>>0; const x=L[h%L.length]; return {r:x[1],k:x[0],how:'kind'}; }
+  // his rule (Dec 21): no video that may carry ads, so a clip plays only from an ad-free source (row[12] = audio address); YouTube clips stay hidden
+  // the sheikhs' written correction of this very word (this ayah first, then the same word elsewhere), shown under a mistake
+  function noteFor(a,word,kind){ if(!TK||!TK.items) return null; const w=norm(word); if(!w||w.length<2) return null; const ks=EK[kind]||EK.letter;
+    // only a correction of the same kind of mistake; under another riwaya, Hafs notes only on what all riwayat share (makharij, sifat, letters)
+    const ok=r=>ks.includes(r[4])&&(RK()==='hafs'||r.riw||['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4]));
+    const same=r=>r[3]&&norm(r[3]).split(' ').includes(w)&&ok(r), score=r=>(r[5]?2:0)+(norm(r[3])===w?2:0)+(r[8]||0);
+    let L=rowsAt(a.s+':'+a.a).filter(same); if(L.length) return {r:L.sort((x,y)=>score(y)-score(x))[0],k:a.s+':'+a.a,here:1};
+    if(!NOTEIX){ NOTEIX={}; const add=(d)=>{ for(const k in d) for(const r of d[k]) if(r[5]&&r[8]>=1) for(const x of norm(r[3]).split(' ')) (NOTEIX[x]=NOTEIX[x]||[]).push([k,r]); }; add(TK.items); }
+    L=(NOTEIX[w]||[]).filter(x=>ok(x[1])); if(!L.length) return null; L.sort((x,y)=>score(y[1])-score(x[1])); return {r:L[0][1],k:L[0][0]}; }
+  // a place where a caller was corrected for this same kind of mistake (this ayah only)
+  function pit(a,word,kind){ if(!TK||!TK.items) return false; const w=norm(word); if(!w) return false; const ks=EK[kind]||EK.letter;
+    return rowsAt(a.s+':'+a.a).some(r=>r[5]&&r[8]>=1&&ks.includes(r[4])&&norm(r[3]).split(' ').includes(w)&&(RK()==='hafs'||r.riw||['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4]))); }
+  function noteHTML(a,word,kind,names){ const c=noteFor(a,word,kind); if(!c) return ''; const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
+    return '<div class="small" style="margin-top:6px;padding:6px 8px;border-radius:8px;background:#fff8e1;color:#4e342e"><b>تصحيح الشيخ</b> ('+esc(WHO(r))+(c.here?'':'، في «'+esc(r[3])+'» من '+esc(n)+' '+AR(ay))+'): '
+      +(r[6]?'الخطأ: '+esc(String(r[6]).replace(/[.،؛ ]+$/,''))+'. الصواب: ':'')+esc(r[7])+'<div>'+ytLink(r[0],startOf(r))+'</div></div>'; }
+  let NOTEIX=null;
+  function clipHTML(a,word,kind,box,names){ const c=clipFor(a,word,kind); if(!c||!c.r[12]) return noteHTML(a,word,kind,names); const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
+    const who=r[2]===1?'الشيخ صابر عبد الحكم':'د. أيمن سويد';
+    const what=c.how==='word'?'متصلٌ أخطأ في «'+esc(r[3])+'» ('+esc(n)+' '+AR(ay)+')':'خطأ من النوع نفسه ('+esc(KN[r[4]]||'تنبيه')+') في «'+esc(r[3])+'»، '+esc(n)+' '+AR(ay);
+    return '<div style="margin-top:6px"><button class="play" data-ada="'+esc(r[0])+'" data-t="'+r[10]+'" data-e="'+r[11]+'" data-box="'+box+'">▶ اسمع تصحيح الشيخ<span class="small"> · '+(d=>d===1?'ثانية واحدة':d===2?'ثانيتان':AR(d)+(d>=3&&d<=10?' ثوانٍ':' ثانية'))(r[11]-r[10])+'</span></button>'
+      +'<div class="small">'+what+'، ويصحّحه '+who+'.'+(r[6]?' الخطأ: '+esc(r[6]):'')+'</div><div id="'+box+'"></div></div>'; }
+  function pageTalks(list){ const out=[]; for(const a of list) for(const r of talkRows(a,'')) out.push([a,r]); return out; }
+  return {load,ready,swPage,sbAyah,wordHTML,pageHTML,talkRows,pageTalks,clipFor,clipHTML,noteFor,noteHTML,pit,yt:ytLink};
+})();

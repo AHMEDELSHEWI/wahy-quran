@@ -1,0 +1,10 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ih probe</title><style>body{margin:6px;background:#fff;font:14px system-ui}.r{display:flex;gap:10px;border-bottom:3px solid #1d6b3a;margin:0 0 6px}.c{position:relative;overflow:hidden;border:1px solid #ccc;width:48%;height:210px}.c img{position:absolute;right:0;width:100%}.m{position:absolute;right:0;width:100%;border-top:2px solid red;opacity:.6}</style></head><body><div id="b"></div>
+<script src="cutter.js?v=85"></script><script src="pageturn.js?v=1"></script><script src="tafscan.js?v=107"></script>
+<script>
+// A test page, not part of the program: random references (?n=8&seed=1&b=adwa-al-bayan&d=data/ihalat-adwa.json), the printed line that refers (right) beside the place it is sent to (left)
+const P=new URLSearchParams(location.search), b=P.get('b')||'adwa-al-bayan', N=+(P.get('n')||8), at=+(P.get('from')||0); let q=+(P.get('seed')||1); const rnd=()=>{ q=(q*1103515245+12345)%2147483648; return q/2147483648; };
+(async()=>{ const D=await (await fetch(P.get('d')||'data/ihalat-adwa.json')).json(), B=TafScan.BOOKS[b], I=await (await fetch(B.ik)).json(), R=[]; for(const v in D) for(const l in D[v]) for(const r of D[v][l]) R.push([+v,+l,r]);
+  for(let i=R.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [R[i],R[j]]=[R[j],R[i]]; }
+  R.slice(at,at+N).forEach(([v,l,r],i)=>{ const e=I[r[1]-1].find(x=>x[0]===(r[3]||r[2])), to=r[4]!=null?[e[1],r[4],r[5]]:[e[1],e[2],e[3]], d=document.createElement('div'); d.innerHTML='<div>'+(at+i+1)+') مج'+v+' ص'+l+' ← '+r[1]+':'+r[2]+(r[3]?' ('+r[3]+')':'')+' مج'+to[0]+' ص'+to[1]+'</div>'; const w=document.createElement('div'); w.className='r'; d.append(w);
+    for(const [V,L,y,up] of [[v,l,r[0],150],[...to,20]]){ const S=TafScan.BOOKS[TafScan._.vol(b,V)], c=document.createElement('div'), m=new Image(); c.className='c'; m.onload=()=>{ const k=m.width/(m.naturalWidth*2); m.style.top=(-(y-up)*k)+'px'; }; m.src=TafScan._.uBR(S,L,0).replace('scale=1','scale=2'); c.append(m); w.append(c); } document.getElementById('b').append(d); }); document.title='ready '+R.length; })();
+</script></body></html>

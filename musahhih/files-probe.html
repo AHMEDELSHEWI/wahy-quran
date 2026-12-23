@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>files probe</title><pre id="o" style="font:13px monospace;white-space:pre-wrap"></pre>
+<script>
+// developer probe: original PDF files and sizes of Internet Archive items (?ids=a,b,c)
+const ids=(new URLSearchParams(location.search).get('ids')||'').split(',').filter(Boolean), o=document.getElementById('o');
+(async()=>{ const out={};
+ for(const id of ids){ try{ const j=await (await fetch('https://archive.org/metadata/'+id)).json();
+   const f=(j.files||[]).filter(x=>/\.pdf$/i.test(x.name)&&x.source==='original').map(x=>[x.name,+x.size]);
+   out[id]=f; o.textContent+=id+' | '+(j.metadata&&j.metadata.title)+' | '+f.map(x=>x[0]+' = '+(x[1]/1e6).toFixed(1)+'MB').join(' ; ')+'\n';
+ }catch(e){ o.textContent+=id+' ERROR '+e+'\n'; } }
+ o.textContent+='\nJSON '+JSON.stringify(out); })();
+</script>

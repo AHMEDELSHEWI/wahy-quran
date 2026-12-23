@@ -1,11 +1,33 @@
 name: Flutter CI — تحقق وبناء
 
 # Runs on every branch and pull request, so a break is caught where it is
-# made, not after it reaches main.
+# made, not after it reaches main. Only when the Flutter app or this file
+# changes: the repository also holds web pages (musahhih/ and others) whose
+# changes cannot affect the app and have their own workflow.
 on:
   push:
     branches: ['**']
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'integration_test/**'
+      - 'android/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'analysis_options.yaml'
+      - '.github/workflows/flutter-ci.yml'
   pull_request:
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'integration_test/**'
+      - 'android/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'analysis_options.yaml'
+      - '.github/workflows/flutter-ci.yml'
   workflow_dispatch: {}
 
 concurrency:

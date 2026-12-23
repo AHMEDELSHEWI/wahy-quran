@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Masahif al-Taysir's publisher serves its free PDFs over plain http; only that site is allowed so -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">alwa7y.com</domain>
+    </domain-config>
+</network-security-config>

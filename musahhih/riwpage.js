@@ -1,0 +1,107 @@
+// مصحف الرواية: when one riwaya is chosen, the page of the mushaf printed in that riwaya (the mushafs of Sheikh Tawfiq Damra,
+// on the pages of the Madinah mushaf), at the same page number. The page comes first as the archive's picture, then, when the
+// user has the original PDF on this device (picked once in the book window, or saved by the Android app), it is drawn again from
+// the PDF itself at its own sharpness. Taps on it reach the words and ayat of the page, as on the 1405 page.
+(function(){
+// the mushaf of each rawi: its own when Damra has one, else the one with the rawi's readings in its margin
+const IT={
+  warsh:['bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334','رواية ورش عن نافع من طريق الأزرق',0],
+  qalun:['bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333','رواية قالون عن نافع',0],
+  bazzi:['20191016_20191016_1330','رواية البزي عن ابن كثير',0],
+  qunbul:['20191016_20191016_1330','رواية البزي، وبالهامش ما خالفه فيه قنبل',1],
+  duri_abi_amr:['zzzzzzzzzzzzzzzzzzzzz16_20191016_1331','رواية الدوري عن أبي عمرو',0],
+  susi:['zzzzzzzzzzzzzzzzzzzzz16_20191016_1331','رواية الدوري، وبالهامش ما خالفه فيه السوسي',1],
+  hisham:['20191016_20191bbbbbbbbbbbbbbbbbbbbbb','رواية هشام عن ابن عامر',0],
+  ibn_dhakwan:['20191016_20191bbbbbbbbbbbbbbbbbbbbbb','رواية هشام، وبالهامش ما خالفه فيه ابن ذكوان',1],
+  shuba:['201910xxxxxxxxxxxxxxxxxxxxxx016_1332','رواية حفص، وبالهامش رواية شعبة',1],
+  khalaf_an_hamza:['mashaf-khalf-an-hamzat-min-alshshatibia-hd','رواية خلف عن حمزة',0],
+  khallad:['mashaf-khalf-an-hamzat-min-alshshatibia-hd','رواية خلف، وبالهامش ما خالفه فيه خلاد',1],
+  abu_al_harith:['20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz','رواية أبي الحارث (الليث) عن الكسائي',0],
+  duri_kisai:['20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz','رواية أبي الحارث، وبالهامش ما خالفه فيه الدوري',1],
+  ibn_wardan:['20vvvvvvvvvvvvvvvvvvvvvvvvv_1333','رواية حفص، وبالهامش قراءة أبي جعفر',1],
+  ibn_jammaz:['20vvvvvvvvvvvvvvvvvvvvvvvvv_1333','رواية حفص، وبالهامش قراءة أبي جعفر',1],
+  rawh:['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','رواية روح عن يعقوب',0],
+  ruways:['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','رواية روح، وبالهامش ما خالفه فيه رويس',1],
+  khalaf_al_ashir:['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','رواية حفص، وبالهامش قراءة خلف العاشر',1]};
+let M=null, LD=null; const ready=(async()=>{ for(let n=0;!M&&n<4;n++) try{ if(n) await new Promise(r=>setTimeout(r,1500*n)); M=(await (await fetch('data/mushafs.json?v=6')).json()).items; }catch(e){} M=M||{}; try{ LD=await (await fetch('data/library.json?v=8')).json(); }catch(e){ LD={}; } })();
+let RO=null; const riw=()=>{ if(RO) return RO; try{ return localStorage.getItem('mus.riw')||'hafs'; }catch(e){ return 'hafs'; } };
+const BASE={'bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334':'رواية ورش','bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333':'رواية قالون','20191016_20191016_1330':'رواية البزي','zzzzzzzzzzzzzzzzzzzzz16_20191016_1331':'رواية الدوري عن أبي عمرو',
+  '20191016_20191bbbbbbbbbbbbbbbbbbbbbb':'رواية هشام','201910xxxxxxxxxxxxxxxxxxxxxx016_1332':'رواية حفص','mashaf-khalf-an-hamzat-min-alshshatibia-hd':'رواية خلف عن حمزة','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz':'رواية أبي الحارث',
+  '20vvvvvvvvvvvvvvvvvvvvvvvvv_1333':'رواية حفص','20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv':'رواية روح','20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333':'رواية حفص'};
+function cur(){ const r=IT[riw()]; if(!r||!M||!M[r[0]]) return null; return {id:r[0],title:r[1],margin:!!r[2],base:BASE[r[0]]||'',m:M[r[0]]}; }
+// the leaves before al-Fatiha that are shown as pages of their own: the volume's cover (leaf 0) and its title page (leaf 1).
+// Page 0 is the title page, page -1 the cover. The Hafs item with Shu'ba in its margin was scanned without its cover: both its
+// first leaves are title pages (Dec 21, checked by eye on every item; the other ten begin with a photo of the bound cover).
+const NOCOV={'201910xxxxxxxxxxxxxxxxxxxxxx016_1332':1};
+function nfront(c){ const o=c.m.off; return o==null?0:Math.min(2,(o|0)+1); }
+function leaf(c,p){ if(p<=0){ const k=nfront(c)-1+p; return k>=0?k:null; } let o=c.m.off; if(c.m.seg) for(const [a,b] of c.m.seg){ if(p>=a) o=b; } return o==null?null:p+o; }
+const W=()=>Math.max(1000,Math.min(2000,Math.ceil(Math.min(screen.width,screen.height,760)*Math.min(devicePixelRatio||1,3)/200)*200));
+// the archive's book reader pages. Some of these items answer without the header a page needs to read the picture's pixels (Dec 21,
+// Qalun's: refused with it, served without it), so the pictures are asked for plainly, and the lines are placed by the usual frame
+const pg=(c,n,w)=>'https://archive.org/download/'+c.id+'/page/n'+n+(w?'_w'+w:'')+'.jpg';
+function src(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); if(n==null) return ''; return pg(c,n,W()); }
+// other ways to the same page, tried in turn when one fails: the scan at its own size, then a smaller one
+function alts(p){ const c=cur(); if(!c) return []; const n=leaf(c,p); if(n==null) return []; return [pg(c,n,W()),pg(c,n,0),pg(c,n,600)]; }
+// the scan at its own size (about 3100 px wide): the sharpest copy there is, shown once the first picture is on the page
+function full(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n==null?'':pg(c,n,0); }
+// the volume's cover and its title page (which riwaya, and whose readings are in the margin), before al-Fatiha
+function cover(){ const c=cur(); if(!c) return []; const o=c.m.off|0, out=[]; for(let n=0;n<Math.min(o,2);n++) out.push(pg(c,n,W())); return out; }
+// the original PDF on this device: his own copy (IndexedDB) or the Android app's saved file
+const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/'; let PJS=null, DOC=null, DOCID='', dying=null;
+async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs'); try{ const code=await (await fetch(PJ+'pdf.worker.min.mjs')).text(); m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}); }catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; } return PJS=m; }
+function savedKey(id){ const L=window.MusahhihLib; if(!L||!LD) return ''; const all=LD[id]||[]; const f=all.length===1?all[0]:null; if(!f) return ''; const k='f'+f[1]; try{ const s=JSON.parse(L.status(JSON.stringify([k]))); return s[k]&&s[k].s==='done'?k:''; }catch(e){ return ''; } }
+async function hasPdf(){ const c=cur(); if(!c) return ''; if(window.OwnLib&&await window.OwnLib.get('u:'+c.id)) return 'own'; return savedKey(c.id)?'apk':''; }
+async function doc(c){ if(DOC&&DOCID===c.id) return DOC; if(DOC){ try{ dying=DOC.destroy().catch(()=>{}); }catch(e){} DOC=null; } await dying;
+  const pj=await pdfjs(), own=window.OwnLib?await window.OwnLib.get('u:'+c.id):null, k=own?'':savedKey(c.id); if(!own&&!k) return null;
+  DOC=own?await window.OwnLib.doc(pj,own):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; DOCID=c.id; return DOC; }
+// the page drawn from the PDF: as wide as the screen can show sharply (up to 2400 px, 16 million pixels at most); a picture URL
+async function pdfPage(p){ const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null) return null; const d=await doc(c); if(!d||n+1>d.numPages) return null; return draw(d,n+1); }
+const UL=[], keepU=u=>{ UL.push(u); while(UL.length>6) URL.revokeObjectURL(UL.shift()); return u; };   // only the last pages drawn stay in memory
+async function draw(d,k){
+  const pg=await d.getPage(k), v0=pg.getViewport({scale:1}), want=Math.min(2400,Math.max(1200,Math.min(innerWidth,760)*Math.min(devicePixelRatio||1,3)*1.5));
+  const sc=Math.min(want/v0.width,Math.sqrt(16e6/(v0.width*v0.height))), vp=pg.getViewport({scale:sc}), cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height);
+  await pg.render({canvasContext:cv.getContext('2d',{alpha:false}),viewport:vp}).promise;
+  return await new Promise(r=>cv.toBlob(b=>{ cv.width=cv.height=0; r(b?keepU(URL.createObjectURL(b)):null); },'image/jpeg',0.95)); }
+// Masahif al-Taysir (his ask Dec 21: «لكل رواية مصحف التيسير pdf»): the publisher gives each riwaya as a free PDF; he downloads it
+// once and picks it, and its page is drawn from his own copy at the same Madinah page. Where its pages begin in the file is not known
+// from here, so he can move the match by a page once, and it is remembered for that file.
+const TAY={qalun:['TayseerKaloon','قالون عن نافع'],warsh:['TayseerWarsh','ورش عن نافع من طريق الأزرق'],bazzi:['TayseerKathir','قراءة ابن كثير (البزي وقنبل)'],qunbul:['TayseerKathir','قراءة ابن كثير (البزي وقنبل)'],
+  duri_abi_amr:['TayseerDoryBasry','الدوري عن أبي عمرو'],susi:['TayseerSosy','السوسي عن أبي عمرو'],hisham:['TayseerHesham','هشام عن ابن عامر'],ibn_dhakwan:['TayseerThakwan','ابن ذكوان عن ابن عامر'],
+  shuba:['TayseerAsem','قراءة عاصم (شعبة وحفص)'],khalaf_an_hamza:['TayseerKhalafHamza','خلف عن حمزة'],khallad:['TayseerKhallad','خلاد عن حمزة'],abu_al_harith:['TayseerKesay','قراءة الكسائي'],duri_kisai:['TayseerKesay','قراءة الكسائي'],
+  ibn_wardan:['TayseerJafar','قراءة أبي جعفر'],ibn_jammaz:['TayseerJafar','قراءة أبي جعفر'],rawh:['TayseerYakob','قراءة يعقوب'],ruways:['TayseerYakob','قراءة يعقوب'],khalaf_al_ashir:['TayseerKhalaf10','قراءة خلف العاشر']};
+function tay(){ const t=TAY[riw()]; return t?{key:t[0],title:t[1],id:'taysir:'+t[0],url:'http://www.alwa7y.com/downloads/'+t[0]+'.pdf'}:null; }
+let TDOC=null, TDID='';
+// his own picked copy, or the one the Android app saved from the publisher's site (__lib/tay_KEY.pdf)
+async function tdoc(){ const t=tay(); if(!t) return null; if(TDOC&&TDID===t.id) return TDOC; const own=window.OwnLib?await window.OwnLib.get('u:'+t.id):null, k=own?'':(window.TaySaved?window.TaySaved(t.key):''); if(!own&&!k) return null;
+  if(TDOC){ try{ dying=TDOC.destroy().catch(()=>{}); }catch(e){} TDOC=null; } await dying; const pj=await pdfjs();
+  TDOC=own?await window.OwnLib.doc(pj,own):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; TDID=t.id; return TDOC; }
+// where Madinah page 1 stands in each publisher file: the cover, the title page and one more come first (checked Dec 22 in
+// TayseerDoryBasry v3.3, 725 pages: file page 394 = Madinah page 391, al-Qasas 36); his own ‹ › move is kept on top of it
+const TFRONT={};
+const toff=k=>{ try{ const v=localStorage.getItem('mus.toff.'+k); return v==null?(TFRONT[k]!=null?TFRONT[k]:3):+v; }catch(e){ return 3; } };
+function tshift(d){ const t=tay(); if(!t) return; try{ localStorage.setItem('mus.toff.'+t.key,String(toff(t.key)+d)); }catch(e){} }
+async function hasTay(){ const t=tay(); return !!(t&&((window.TaySaved&&window.TaySaved(t.key))||(window.OwnLib&&await window.OwnLib.get('u:'+t.id)))); }
+async function taysirPage(p){ const t=tay(); if(!t) return null; const d=await tdoc(); if(!d) return null; const k=p+toff(t.key); if(k<1||k>d.numPages) return null; return draw(d,k); }
+// where the fifteen lines are: the rows of ink in the middle of the page (the margin notes stand at the sides), then the widest run
+// of inked columns inside them. Each line's words share its width by their letters, from the right.
+function frame(img){ try{ const w=240, h=Math.round(img.naturalHeight*w/img.naturalWidth), cv=document.createElement('canvas'); cv.width=w; cv.height=h; const x=cv.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,w,h);
+    const d=x.getImageData(0,0,w,h).data, ink=new Uint8Array(w*h); for(let i=0,j=0;i<d.length;i+=4,j++){ const l=(d[i]+d[i+1]+d[i+2])/3, s=Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]); if(l<120&&s<80) ink[j]=1; }
+    const rows=new Float32Array(h); for(let y=0;y<h;y++){ let n=0; for(let xx=Math.floor(w*0.35);xx<w*0.65;xx++) n+=ink[y*w+xx]; rows[y]=n/(w*0.3); }
+    let y0=-1,y1=-1; for(let y=Math.floor(h*0.03);y<h*0.97;y++) if(rows[y]>0.04&&rows[y]<0.6){ if(y0<0) y0=y; y1=y; }
+    if(y0<0||y1-y0<h*0.5) return null; const cols=new Float32Array(w); for(let xx=0;xx<w;xx++){ let n=0; for(let y=y0;y<=y1;y++) n+=ink[y*w+xx]; cols[xx]=n/(y1-y0+1); }
+    let best=[0,0], a=-1; for(let xx=0;xx<=w;xx++){ const on=xx<w&&cols[xx]>0.02; if(on&&a<0) a=xx; if(!on&&a>=0){ if(xx-a>best[1]-best[0]) best=[a,xx]; a=-1; } }
+    if(best[1]-best[0]<w*0.5) return null; const k=img.naturalWidth/w; return [best[0]*k,y0*k,best[1]*k,(y1+1)*k]; }catch(e){ return null; } }
+const usual=(p,W,H)=>{ const c=cur(), E=c&&window.HideMap&&HideMap.edition(c.id), f=E&&E.d&&E.d[p%2]; return f?[f[0]*W,f[1]*H,f[2]*W,f[3]*H]:null; };   // each volume's own usual frame
+function boxes(img,p,L,idx,fr0){ if(!L) return null; const W0=img.naturalWidth, H0=img.naturalHeight; const f=fr0||frame(img)||(p>2?usual(p,W0,H0)||(p%2?[W0*.095,H0*.122,W0*.80,H0*.868]:[W0*.20,H0*.122,W0*.905,H0*.875]):[W0*0.18,H0*0.2,W0*0.84,H0*0.76]);   /* the usual frame of these pages, when the picture cannot be read */ const [x0,y0,x1,y1]=f, lh=(y1-y0)/15, out=[];
+  L.forEach((ln,i)=>{ const top=y0+i*lh, bot=top+lh; if(typeof ln[0]==='string'){ out.push([top,bot]); return; }
+    const items=[]; ln.forEach((sg,j)=>{ const [su,an,fr,to]=sg, a=idx[su+':'+an]; if(!a) return; const ws=a.u.split(' '); for(let q=fr;q<to;q++) items.push(Math.max(2,ws[q].replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').length)); if(to===ws.length) items.push(2.2); });
+    const tot=items.reduce((s,v)=>s+v,0)||1, bx=[]; let r=x1; for(const v of items){ const wd=(x1-x0)*v/tot; bx.push(r-wd,r); r-=wd; } out.push([top,bot,bx]); });
+  return out; }
+function front(){ const c=cur(); return c?nfront(c):0; }
+function frontLabel(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n===0&&!NOCOV[c.id]?'غلاف المجلد':'صفحة العنوان'; }
+// what the word reader needs for this page: a name for the picture, and the picture at a width it can read (pixels readable)
+function lay(p,rk){ if(rk){ RO=rk; try{ return lay(p); }finally{ RO=null; } } const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null||p<1) return null; return {key:c.id+':'+n,arch:[c.id,n],urls:[],margin:c.margin}; }
+// a small copy of the page (about 500 px): the archive makes it in a second or two, and it holds the page's place until the full one comes
+function small(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n==null?'':pg(c,n,500); }
+window.RiwPage={ready,cur,lay,small,tay,hasTay,taysirPage,tshift,has:r=>!!(IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
+})();

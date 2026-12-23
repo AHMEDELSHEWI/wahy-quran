@@ -1,0 +1,11 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>فحص الضغط في الكتب</title>
+<body style="font:14px/1.6 sans-serif;background:#fff"><pre id="o" style="white-space:pre-wrap">…</pre><iframe id="f" style="width:420px;height:600px;border:1px solid #ccc"></iframe>
+<script>const o=document.getElementById('o'), f=document.getElementById('f'), L=[], log=s=>{ L.push(s); o.textContent=L.join('\n'); };
+const Q=new URLSearchParams(location.search), url=Q.get('u'), pages=(Q.get('p')||'3,5,8').split(',').map(Number), YS=(Q.get('y')||'0.25,0.4,0.55,0.7').split(',').map(Number), XS=(Q.get('x')||'0.3,0.5,0.7').split(',').map(Number);
+f.src='index.html?page=1'; f.onload=async()=>{ const w=f.contentWindow; log('loaded; opening '+url);
+  for(let i=0;i<60&&!(w.BookOpenTest);i++) await new Promise(r=>setTimeout(r,500));
+  try{ await w.BookOpenTest(url); }catch(e){ log('open failed: '+e); return; }
+  await new Promise(r=>setTimeout(r,4000));
+  for(const p of pages){ for(const fy of YS) for(const fx of XS){ let r; try{ r=await w.BookTapTest(p,fx,fy); }catch(e){ r='ERR '+e; }
+      log('p'+p+' '+fx+','+fy+': '+(typeof r==='string'?r:('«'+(r.toks[r.at]||'')+'» '+(r.match?('→ '+r.match.k+' كلمة '+r.match.w+' (توافق '+r.sc+')'):'لا مطابقة')+' | '+r.toks.slice(Math.max(0,r.at-3),r.at+4).join(' ')))); } } log('done'); };
+</script></body></html>

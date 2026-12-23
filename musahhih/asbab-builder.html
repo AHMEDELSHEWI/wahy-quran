@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>asbab builder</title>
+<style>body{font:12px monospace;margin:8px}#o,#j{white-space:pre-wrap;word-break:break-all}</style><div id="o"></div><pre id="j"></pre>
+<script>
+/* A test tool, not part of the program. It reads the OCR of al-Wahidi's «أسباب النزول», edited by Isam al-Humaidan
+   (archive.org item asbab_nozol, file asnz), finds every heading «قوله تعالى: ...» and the ayah it quotes, and the
+   geometry of each page (text column, body and footnotes), so the program can show the book's own page cut to one ayah.
+   Output: {E:[[s,a,a2,leaf,top]], G:{leaf:[x0,x1,bodyTop,bodyBot,footTop,footBot]}} */
+const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
+const ITEM='asbab_nozol', STEM='asnz', N=+(new URLSearchParams(location.search).get('n')||487);
+const qn=x=>String(x||'').normalize('NFKC').replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640\u0670]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/[ىی]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/[^\u0621-\u064A]/g,'').replace(/ء/g,'');
+const sk=x=>qn(x).replace(/ا/g,'');
+(async()=>{ try{
+  const H=await fetch('data/hafs.json').then(r=>r.json()); const A=H.ayat.filter(a=>a&&a.s>0);
+  let QS=''; const QA=[]; A.forEach((a,i)=>{ const t=String(a.u).split(' ').map(sk).join(''); QS+=t; for(let k=0;k<t.length;k++) QA.push(i); });
+  log('quran letters '+QS.length);
+  const m=await fetch('https://archive.org/metadata/'+ITEM).then(r=>r.json()); const SV=[m.server,m.d1,m.d2].filter(Boolean).map(s=>s.split('.')[0]);
+  const url=(b,lf)=>'https://'+b+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='+m.dir+'/'+STEM+'_djvu.xml&page='+lf;
+  const P={}, q=[]; for(let lf=1;lf<=N;lf++) q.push(lf); let done=0;
+  await Promise.all([...Array(10)].map(async()=>{ while(q.length){ const lf=q.shift(); for(const b of SV){ try{ const t=await fetch(url(b,lf)).then(r=>r.text()); P[lf]=JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); break; }catch(e){} } if(++done%100===0) log('pages '+done); } }));
+  /* Dec 22, second way: all the places where «قوله» starts a quote, against the ayat the book is known to treat (J.T),
+     chosen together so that they follow the mushaf's order (the first way lost its place after one bad heading) */
+  const J=await fetch('data/asbab-idx.json?x='+Date.now()).then(r=>r.json()); const TL=[]; Object.keys(J.T).map(Number).sort((x,y)=>x-y).forEach(s=>J.T[s].forEach(a=>TL.push([s,a])));
+  J.E.forEach(e=>{ if(!TL.some(t=>t[0]===e[0]&&t[1]===e[1])) TL.push([e[0],e[1]]); }); TL.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+  const TX=TL.map(([s,a])=>{ const i=A.findIndex(x=>x.s===s&&x.a===a), t=String(A[i].u).split(' ').map(sk).join(''), n=A[i+1]&&A[i+1].s===s?String(A[i+1].u).split(' ').map(sk).join('').slice(0,30):''; return t+n; });
+  const C=[]; /* candidates: place in the book, its line, and scores by ayah */
+  for(let lf=1;lf<=N;lf++){ const d=P[lf]; if(!d) continue; const L=[];
+    d.forEach((p,pi)=>p.slice(1).forEach((b,k)=>{ if(b[2]>1e9||b[3]<0) return; L.push({pi,k,t:b[3],b:b[1],h:b[1]-b[3],w:b[2]-b[0]}); })); if(!L.length) continue; L.sort((a,b)=>a.t-b.t);
+    const hs=L.filter(l=>l.w>1500).map(l=>l.h).sort((a,b)=>a-b), bh=hs.length?hs[hs.length>>1]:150, maxB=Math.max(...L.map(l=>l.b));
+    let ft=null; for(let i=0;i<L.length;i++){ if(L[i].t<maxB*0.3) continue; const rest=L.slice(i).filter(l=>!(l.w<450&&l.t>maxB*0.9)); if(rest.length&&rest.every(l=>l.h<bh*0.84)){ ft=L[i]; break; } }
+    d.forEach((p,pi)=>{ const T=String(p[0])+' '+String((d[pi+1]||[''])[0]).slice(0,120), n0=String(p[0]).length, PL=L.filter(l=>l.pi===pi&&(!ft||l.t<ft.t)).sort((a,b)=>a.k-b.k); if(!PL.length) return; const W=PL.reduce((s,l)=>s+l.w,0)||1;
+      const re=/و?ق[وؤ]ل[هةـ]?\s*:?\s*(\S{0,3}ع\S{0,2}ا?ل\S{0,2}|عز\s*و\s*جل|جل\s*ذكره|سبحانه)/g; let mm;
+      while((mm=re.exec(T))){ const at=mm.index; if(at>=n0) break; const f=at/Math.max(1,n0); let acc=0, line=PL[0]; for(const l of PL){ if(acc/W<=f) line=l; acc+=l.w; }
+        const pre=T.slice(Math.max(0,at-4),at), st=at<6||/[.:»)\]؛۔\-ـ–]\s*$/.test(pre)?1:0; let Q=T.slice(at+mm[0].length,at+mm[0].length+130); const cut=Q.search(/[»)﴾\]]|ال[آا]ي[ةه]|نزلت|[أا]خبرنا|\sقال\s/); if(cut>8) Q=Q.slice(0,cut); const S=sk(Q).slice(0,38); if(S.length<5) continue;
+        const tri=new Set(); for(let k=0;k+3<=S.length;k++) tri.add(S.slice(k,k+3)); const sc=[];
+        TX.forEach((t,i)=>{ let b=0; const w0=S.length+10; for(let s=0;s===0||s+w0-6<t.length;s+=6){ const w=t.slice(s,s+w0); let n=0; for(const g of tri) if(w.includes(g)) n++; if(n>b) b=n; } const v=b/tri.size; if(v>=0.34) sc.push([i,v]); });
+        if(sc.length) C.push({lf,t:line.t,st,sc,x:T.slice(at,at+50)}); } }); }
+  log('candidates '+C.length);
+  if(/[?&]heads/.test(location.search)){ const out=[]; for(let lf=1;lf<=N;lf++){ (P[lf]||[]).forEach(p=>{ const b=p[1]; if(!b) return; const T=String(p[0]).replace(/\s+/g,' ').trim(), m=/س\S?و\S?ر\S?[ةه]\s?.{0,14}/.exec(T.slice(0,24)); if(m&&b[3]>250&&(b[3]>600||T.length<30)&&b[2]-b[0]<1900) out.push(lf.toString(36)+'.'+Math.round(b[3]/10).toString(36)+' '+m[0].replace(/سورة\s*/,'').slice(0,12)); }); } document.getElementById('j').textContent=out.join(' | '); log('done'); return; }
+  /* best increasing chain: value = score - 0.28 + 0.15 at the start of a paragraph or sentence */
+  const M=TL.length, best=new Float64Array(M+1), who=Array(M+1).fill(null); /* best[i]: best chain whose last ayah index < i */
+  C.sort((x,y)=>x.lf-y.lf||x.t-y.t); let end=Array(M).fill(null); const val=new Float64Array(M);
+  for(const c of C){ const add=[]; const pm=new Float64Array(M+1), pi=Array(M+1).fill(-1); for(let i=0;i<M;i++){ pm[i+1]=pm[i]; pi[i+1]=pi[i]; if(val[i]>pm[i+1]){ pm[i+1]=val[i]; pi[i+1]=i; } }
+    for(const [i,v] of c.sc){ const g=pm[i]+v-0.28+(c.st?0.15:0); if(v>=0.42||c.st) add.push([i,g,{c,v,i,prev:pi[i]>=0?end[pi[i]]:null}]); } for(const [i,g,n] of add) if(g>val[i]){ val[i]=g; end[i]=n; } }
+  let bi=0; for(let i=0;i<M;i++) if(val[i]>val[bi]) bi=i; const chain=[]; for(let n=end[bi];n;n=n.prev) chain.unshift(n);
+  const got=new Map(chain.map(n=>[n.i,n])); log('chain '+chain.length+' of '+M);
+  let ag=0, dis=[]; J.E.forEach(e=>{ const n=chain.find(n=>TL[n.i][0]===e[0]&&TL[n.i][1]===e[1]); if(n&&n.c.lf===e[3]&&Math.abs(n.c.t-e[4])<200) ag++; else dis.push(e.slice(0,2).join(':')+'@'+e[3]+(n?'/'+n.c.lf:'/-')); }); log('agrees with the old index '+ag+' of '+J.E.length+'; differs '+dis.join(' '));
+  log('weak '+chain.filter(n=>n.v<0.5).map(n=>TL[n.i].join(':')+'@'+n.c.lf+' '+n.v.toFixed(2)+' '+n.c.x.slice(0,34)).join('\n     '));
+  /* one item for each ayah of the list, in order: «-» none, else leaf step from the last found, then its line's top in tens, base 36 */
+  let pl=0; document.getElementById('j').textContent=TL.map((t,i)=>{ const n=got.get(i); if(!n) return '-'; const s=(n.c.lf-pl).toString(36)+'.'+Math.round(n.c.t/10).toString(36); pl=n.c.lf; return s; }).join(' ')+' #'+M;
+  log('done'); }catch(e){ log('ERR '+e.stack); } })();
+</script>

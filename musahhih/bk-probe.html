@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>book probe</title>
+<style>body{margin:6px;background:#fff;font:14px system-ui}pre{direction:ltr;white-space:pre-wrap;font-size:12px;margin:0}img{border:1px solid #ccc;margin:2px;vertical-align:top}</style></head><body><pre id="o"></pre><div id="b"></div>
+<script>
+// A test page, not part of the program: how a scanned book on archive.org is laid out.
+// ?id=item (&re=part of a name) lists each scanned file: its pages, the printed number of leaf 0 (most common), its page size
+// ?id=item&stem=name&sub=folder&leaf=1,2 (&w=500 &red=1) shows pages; &ocr=1 prints their OCR lines with their boxes
+// ?taf=book&s=1,2 (&n=200 &full=1) prints the open text of a tafsir, passage by passage; &sum=1 only counts, for every surah
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), log=x=>o.textContent+=x+'\n', E=encodeURIComponent;
+const TAF='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/';
+(async()=>{ try{
+  if(P.get('taf')){ const b=P.get('taf'), L=P.get('s')?P.get('s').split(',').map(Number):[...Array(114)].map((_,i)=>i+1); let G=0, C=0;
+    for(const s of L){ let j; try{ j=await fetch(TAF+b+'/'+s+'.json').then(r=>r.json()); }catch(e){ log('s'+s+' ERR '+e); continue; }
+      let prev=null, n=0, c=0; const R=[]; for(const x of j){ if(x.text===prev) continue; prev=x.text; n++; c+=x.text.length; if(!P.has('sum')) log('['+s+':'+x.ayah+'] '+x.text.length+' : '+(P.has('full')?x.text:x.text.slice(0,+(P.get('n')||160)).replace(/\n/g,' / '))); }
+      G+=n; C+=c; if(P.has('sum')) o.textContent+=s+':'+j.length+'/'+n+'/'+c+'  '; }
+    log('\nTOTAL groups '+G+' letters '+C); }
+  if(P.get('id')){ const id=P.get('id'), m=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()), base='https://'+m.server+m.dir+'/', re=P.get('re')&&new RegExp(P.get('re'));
+    if(!P.get('leaf')){ log(m.server+' '+m.dir+' d1 '+m.d1+' d2 '+m.d2+' | '+(m.metadata.title||'')+' | '+(m.metadata.uploader||''));
+      const st=m.files.map(f=>f.name).filter(n=>/_djvu\.xml$/.test(n)).map(n=>n.replace(/_djvu\.xml$/,'')).filter(n=>!re||re.test(n));
+      log('jp2: '+m.files.filter(f=>/_jp2\.(zip|tar)$/.test(f.name)).length+' djvu.xml: '+st.length);
+      if(!st.length) log(m.files.map(f=>f.name+' '+f.size).join('\n').slice(0,4000));
+      for(const n of st){ let t=''; try{ const j=await fetch(base+n.split('/').map(E).join('/')+'_page_numbers.json').then(r=>r.json()), pg=j.pages||[], c={}; for(const x of pg){ const q=parseInt(x.pageNumber,10); if(q>0){ const d=x.leafNum-q; c[d]=(c[d]||0)+1; } }
+          t=pg.length+' leaves, leaf-page '+Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x.join('×')).join(' '); }catch(e){ t='no page numbers '+e; }
+        const jp=m.files.find(f=>f.name===n+'_jp2.zip'); log(JSON.stringify(n)+' : '+t+' | jp2 '+(jp?Math.round(jp.size/1e6)+'MB':'NONE')); } }
+    else { const sub=P.get('sub')||'', st=P.get('stem');
+      for(const l of P.get('leaf').split(',')){ const k=String(l).padStart(4,'0'), u='https://archive.org/download/'+id+'/'+[...(sub?sub.split('/'):[]),st+'_jp2.zip',st+'_jp2',st+'_'+k+'.jp2'].map(E).join('/')+'&ext=jpg&reduce='+(P.get('red')||1);
+        if(P.has('ocr')){ const t=await fetch('https://'+m.server+'/BookReader/BookReaderGetTextWrapper.php?path='+E(m.dir+'/'+(sub?sub+'/':'')+st+'_djvu.xml').replace(/%2F/g,'/')+'&page='+l).then(r=>r.text());
+          const d=JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')'))); for(const p of d) log(l+' '+JSON.stringify(p.slice(1).map(b=>[b[0],b[3],b[2],b[1]]))+' '+p[0]); }
+        if(!P.has('noimg')) await new Promise(r=>{ const i=new Image(), t0=performance.now(); i.style.width=(P.get('w')||480)+'px'; i.onload=()=>{ log('leaf '+l+' '+i.naturalWidth+'x'+i.naturalHeight+' '+Math.round(performance.now()-t0)+'ms'); r(); }; i.onerror=()=>{ log('leaf '+l+' IMG FAILED'); r(); }; i.src=u; document.getElementById('b').append(i); }); } } }
+  }catch(e){ log('ERR '+e.stack); } log('DONE'); })();
+</script></body></html>

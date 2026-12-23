@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>sheet</title><style>body{margin:2px;background:#fff;font:9px system-ui}div{display:inline-block;width:92px;margin:1px;vertical-align:top}img{width:92px;height:132px;object-fit:cover;object-position:top}</style></head><body><b id="n"></b><br>
+<script>
+// A test page, not part of the program: ?u=<archive item>&f=1&t=60 shows an item's leaves small, side by side, to see a page that stands the wrong way.
+const q=new URLSearchParams(location.search), A=[]; for(let l=+q.get('f');l<=+q.get('t');l++) A.push(l); let done=0;
+const next=()=>{ const l=A.shift(); if(l==null) return; const d=document.createElement('div'); d.style.order=l; d.id='p'+l; const i=new Image(); let n=0;
+  const src=()=>q.get('iiif')?'https://iiif.archive.org/iiif/'+q.get('u')+'$'+l+'/full/184,/0/default.jpg':'https://archive.org/download/'+q.get('u')+'/page/n'+l+'_w200.jpg';
+  const end=()=>{ document.getElementById('n').textContent=(++done)+(A.length||done<+q.get('t')-+q.get('f')+1?'':' ALL'); next(); };
+  i.onload=end; i.onerror=()=>{ if(n++<2) setTimeout(()=>{ i.src=src()+'?r='+n; },1500); else { d.append(' x'); end(); } }; i.src=src(); d.append(i,''+l); document.body.append(d); };
+for(let k=0;k<8;k++) next();
+</script></body></html>

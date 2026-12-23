@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pdf probe</title>
+<style>body{font:13px monospace;margin:6px;background:#fff}canvas{width:100%;border:1px solid #ccc;display:block;margin:4px 0}pre{white-space:pre-wrap}</style>
+<pre id="o"></pre><div id="c"></div>
+<script type="module">
+// developer probe: can the original PDF of an Internet Archive item be read page by page in the browser (range requests),
+// and at what resolution are its page pictures? ?ids=a,b&p=5 (&show=1 draws the page at its own resolution)
+const q=new URLSearchParams(location.search), ids=(q.get('ids')||'').split(',').filter(Boolean), P=+(q.get('p')||5), o=document.getElementById('o'), log=t=>o.textContent+=t+'\n';
+const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/'; const pj=await import(PJ+'pdf.min.mjs'); pj.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs';
+for(const id of ids){ const [item,book]=id.split('/'); const t0=performance.now();
+  try{ const j=await (await fetch('https://archive.org/metadata/'+encodeURIComponent(item))).json();
+    const pdfs=(j.files||[]).filter(x=>/\.pdf$/i.test(x.name)&&(!book||x.name===book+'.pdf')).map(x=>({n:x.name,s:+x.size,src:x.source})).sort((a,b)=>b.s-a.s);
+    log(id+' | '+pdfs.map(x=>x.n+' '+(x.s/1e6).toFixed(0)+'MB '+x.src).join(' ; '));
+    const f=pdfs[0]; if(!f) continue;
+    const enc=encodeURIComponent(f.n).replace(/%2F/g,'/'), urls=['https://'+(j.d1||j.server)+j.dir+'/'+enc,'https://'+(j.d2||j.server)+j.dir+'/'+enc,'https://archive.org/download/'+item+'/'+enc];
+    let url=null; for(const u of urls){ try{ const r=await fetch(u,{headers:{Range:'bytes=0-1023'}}); log('  try '+u.split('/')[2]+' -> '+r.status+' '+(r.headers.get('content-range')||'')); if(r.status===206||r.status===200){ url=u; break; } }catch(e){ log('  try '+u.split('/')[2]+' -> '+e.message); } }
+    if(!url) continue;
+    const doc=await pj.getDocument({url,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise;
+    const n=Math.min(P,doc.numPages), pg=await doc.getPage(n), v0=pg.getViewport({scale:1}), ol=await pg.getOperatorList(); let iw=0,ih=0;
+    for(let i=0;i<ol.fnArray.length;i++){ const fn=ol.fnArray[i]; if(fn===pj.OPS.paintImageXObject||fn===pj.OPS.paintInlineImageXObject){ const a=ol.argsArray[i]; const w=+(a&&(a[1]||(a[0]&&a[0].width)))||0, h=+(a&&(a[2]||(a[0]&&a[0].height)))||0; if(w>iw){ iw=w; ih=h; } } }
+    log('  OK pages '+doc.numPages+' page '+n+' pt '+v0.width.toFixed(0)+'x'+v0.height.toFixed(0)+' image '+iw+'x'+ih+' in '+((performance.now()-t0)/1000).toFixed(1)+'s');
+    if(q.get('show')){ const sc=(iw||v0.width*3)/v0.width, vp=pg.getViewport({scale:sc}), c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height; await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise; document.getElementById('c').appendChild(c); }
+    doc.destroy();
+  }catch(e){ log('  FAIL '+(e&&e.message||e)); } }
+log('FINISHED');
+</script>

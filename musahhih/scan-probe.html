@@ -1,0 +1,28 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>probe</title><style>body{font:14px sans-serif;margin:6px;background:#fff}.w{display:inline-block;position:relative;width:var(--pw,46%);margin:4px;vertical-align:top}.w img{width:100%;display:block}.w canvas{position:absolute;inset:0;width:100%;height:100%}.t{font-size:12px}</style>
+<div id="log"></div><div id="out"></div>
+<script src="scan1405.js?v=49"></script>
+<script>
+(async()=>{
+  const log=m=>document.getElementById('log').insertAdjacentHTML('beforeend','<div>'+m+'</div>');
+  const q=new URLSearchParams(location.search); if(q.get('big')) document.body.style.setProperty('--pw','97%'); const SC=q.get('set')==='green'?ScanGreen:Scan1405; const pages=(q.get('p')||'22,350').split(',').map(Number);
+  const [D,LAY]=await Promise.all([fetch('data/hafs.json?v=2').then(r=>r.json()),fetch('data/layout1405.json?v=1').then(r=>r.json())]);
+  const idx={}; for(const a of D.ayat) idx[a.s+':'+a.a]=a;
+  for(const p of pages){
+    const w=document.createElement('div'); w.className='w'; const im=new Image(); im.crossOrigin='anonymous'; w.appendChild(im);
+    const t=document.createElement('div'); t.className='t'; t.textContent='p'+p; document.getElementById('out').appendChild(w); w.after(t);
+    const t0=performance.now();
+    await new Promise(r=>{ im.onload=r; im.onerror=()=>{ log('p'+p+' load error'); r(); }; im.src=SC.src(p,q.get('w')||1200); });
+    if(!im.naturalWidth) continue;
+    let res=null; try{ res=SC.analyze(im,LAY.pages[p-1],idx,p); }catch(e){ log('p'+p+' ERR '+e.message); continue; }
+    const dt=Math.round(performance.now()-t0);
+    if(!res){ log('p'+p+' no frame ('+dt+'ms)'); continue; }
+    const c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; w.appendChild(c); const x=c.getContext('2d');
+    x.strokeStyle='#00f'; x.lineWidth=3; const f=res.frame; x.strokeRect(f[0],f[1],f[2]-f[0],f[3]-f[1]);
+    let tot=0; res.rows.forEach((r,i)=>{ x.fillStyle='rgba(255,0,0,.12)'; if(i%2) x.fillRect(0,r[0],c.width,r[1]-r[0]);
+      for(let j=0;j<r[2].length;j+=2){ x.strokeStyle=(j/2)%2?'rgba(0,160,0,.9)':'rgba(220,0,0,.9)'; x.lineWidth=3; x.strokeRect(r[2][j],r[0]+3,r[2][j+1]-r[2][j],r[1]-r[0]-6); tot++; } });
+    x.strokeStyle='rgba(0,0,255,.9)'; x.lineWidth=5; for(const q of (res.ros||[])) x.strokeRect(q[2],q[0],q[3]-q[2],q[1]-q[0]);
+    log('p'+p+' ros '+(res.ros||[]).length+' ok '+dt+'ms, '+im.naturalWidth+'x'+im.naturalHeight+', items '+tot+', paper '+res.paper+', frame '+res.frame.map(Math.round).join(','));
+  }
+})();
+</script></html>

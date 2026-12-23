@@ -1,0 +1,19 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>keys find</title><style>body{font:14px/1.6 sans-serif;background:#fff;margin:8px}pre{white-space:pre-wrap;margin:0}</style><pre id="o"></pre>
+<script>
+// A test tool, not part of the program: reads the archive's OCR of a scanned book (?id=item, &f=words of the file's name) and lists the pages where ?q=regex is found, with the words around it (&c=characters each side).
+// &all=1-9 writes those leaves whole. &img=1-3 shows those leaves side by side (&w=width each). Nothing is stored.
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; }, E=encodeURIComponent;
+const nz=s=>s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ');
+(async()=>{ try{ const id=P.get('id'), m=await (await fetch('https://archive.org/metadata/'+id)).json(), F=(m.files||[]).filter(f=>/_djvu\.xml$/.test(f.name)&&(!P.get('f')||f.name.includes(P.get('f'))));
+  log(id+' | '+(m.metadata.title||'')+' | '+(m.files||[]).filter(f=>/\.pdf$/i.test(f.name)).map(f=>f.name+' '+Math.round(f.size/1e6)+'MB').join(' ; ')); if(!F.length){ log('no OCR\nDONE'); return; }
+  if(P.get('img')){ const A=P.get('img').split('-').map(Number), w=P.get('w')||Math.floor((innerWidth-24)/(A[1]-A[0]+1||1)), st=F[0].name.replace('_djvu.xml',''), sv=[m.d1,m.d2].filter(Boolean); o.textContent=''; document.body.style.margin='2px'; const d=document.body.appendChild(document.createElement('div')); d.style.cssText='display:flex;direction:rtl;gap:4px;align-items:flex-start';
+    await Promise.all([...Array((A[1]||A[0])-A[0]+1)].map((_,i)=>new Promise(res=>{ const l=A[0]+i, z=String(l).padStart(4,'0'), im=new Image(); let t=0; im.style.cssText='width:'+w+'px;height:auto'; im.alt='#'+l; const go=()=>{ im.src='https://'+sv[(l+t)%sv.length]+'/BookReader/BookReaderImages.php?zip='+m.dir+'/'+E(st)+'_jp2.zip&file='+E(st)+'_jp2/'+E(st)+'_'+z+'.jp2&id='+id+'&scale=1&rotate=0'; }; im.onload=res; im.onerror=()=>{ if(++t<4) go(); else res(); }; go(); d.append(im); })));
+    log('DONE'); return; }
+  const stem=F[0].name, br=[m.d1,m.d2].filter(Boolean), zip=(m.files||[]).find(f=>/_jp2\.zip$/.test(f.name)), N=+(P.get('n')||(zip&&zip.filecount?zip.filecount-1:0)||200);
+  const page=async l=>{ for(let t=0;t<4;t++){ try{ const r=await fetch('https://'+br[(l+t)%br.length]+'/BookReader/BookReaderGetTextWrapper.php?path='+E(m.dir+'/'+stem).replace(/%2F/g,'/')+'&page='+l); if(!r.ok) continue; const x=await r.text(), j=JSON.parse(x.slice(x.indexOf('(')>=0&&x.indexOf('(')<20?x.indexOf('(')+1:0,/\)\s*;?\s*$/.test(x)?x.lastIndexOf(')'):undefined)); return nz(j.map(p=>p[0]).join(' ')); }catch(e){} } return null; };
+  const T=[]; let k=0, bad=0, done=0; const A=(P.get('all')||'').split('-').map(Number), lo=P.get('all')?A[0]:0, hi=P.get('all')?(A[1]||A[0]):N-1; k=lo;
+  await Promise.all([...Array(16)].map(async()=>{ while(k<=hi){ const l=k++, t=await page(l); if(t===null) bad++; T[l]=t||''; if(++done%50===0) document.title=done+'/'+N; } }));
+  log('leaves '+(hi-lo+1)+' unread '+bad); if(P.get('all')){ for(let l=lo;l<=hi;l++) log('#'+l+' '+T[l]); log('DONE'); return; }
+  const re=new RegExp(P.get('q')||'اسم السور','g'), c=+(P.get('c')||160); let n=0; T.forEach((t,l)=>{ let x, end=-1; re.lastIndex=0; const S=[]; while((x=re.exec(t))){ n++; const a=Math.max(0,x.index-c), b=Math.min(t.length,x.index+x[0].length+c); if(a<=end) S[S.length-1][1]=b; else S.push([a,b]); end=b; } if(S.length) log('#'+l+' '+S.map(s=>t.slice(s[0],s[1])).join(' … ')); }); log('hits '+n+'\nDONE');
+}catch(e){ log('ERR '+e.stack+'\nDONE'); } })();
+</script></html>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص الكلمات في المصاحف</title>
+<style>body{font:15px/1.6 system-ui,sans-serif;background:#fff;color:#1d2b24;margin:10px}table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #ccd;padding:3px 7px;text-align:center}
+.pg{position:relative;display:inline-block;margin:6px;border:1px solid #ddd;vertical-align:top}.pg img{display:block;width:var(--w,520px)}.pg i{position:absolute;box-sizing:border-box;border:1px solid}
+.pg i.a{background:rgba(0,120,255,.16);border-color:rgba(0,90,200,.6)}.pg i.b{background:rgba(0,170,80,.16);border-color:rgba(0,120,60,.6)}.pg i.r{background:rgba(255,160,0,.3);border-color:#c70}.pg i.n{border:2px solid #d00;background:rgba(255,0,0,.06)}
+.pg i span{position:absolute;top:-1.3em;right:0;font-size:10px;color:#000;background:rgba(255,255,255,.8);white-space:nowrap;line-height:1.2}.cap{font-size:13px;padding:2px 4px}#sum{font-size:16px}</style></head><body>
+<div id="sum">جارٍ الفحص…</div><table id="t"><tr><th>المصحف</th><th>الصفحة</th><th>الإطار</th><th>أرقام الآيات</th><th>الفواصل في فراغ</th><th>الحواشي</th><th>الملاحظة</th></tr></table><div id="v"></div>
+<script src="wordmap.js?v=50"></script><script src="riwpage.js?v=7"></script>
+<script>
+const Q=new URLSearchParams(location.search), $=id=>document.getElementById(id);
+const RAW=['warsh','qalun','bazzi','duri_abi_amr','hisham','shuba','khalaf_an_hamza','abu_al_harith','ibn_wardan','rawh','khalaf_al_ashir'];
+const NAMES={warsh:'ورش',qalun:'قالون',bazzi:'البزي (وقنبل)',duri_abi_amr:'الدوري (والسوسي)',hisham:'هشام (وابن ذكوان)',shuba:'حفص وشعبة',khalaf_an_hamza:'خلف (وخلاد)',abu_al_harith:'أبو الحارث (والدوري)',ibn_wardan:'حفص وأبو جعفر',rawh:'روح (ورويس)',khalaf_al_ashir:'حفص وخلف العاشر'};
+(async()=>{
+  const [H,L,F]=await Promise.all(['data/hafs.json?v=2','data/layout1405.json?v=1','data/farsh.json?v=3'].map(u=>fetch(u).then(r=>r.json()))); await RiwPage.ready;
+  const idx={}; for(const a of H.ayat) idx[a.s+':'+a.a]=a;
+  const mark=(lines,rk)=>{ const b=F.readers.indexOf(rk), out=[]; if(b<0) return out; for(const ln of lines) if(typeof ln[0]!=='string') for(const [s,a] of ln) for(const x of (F.ayat[s+':'+a]||[])) if((x[2]>>b)&1) for(let w=x[0];w<=x[1];w++) out.push(s+':'+a+':'+w); return out; };
+  const ms=(Q.get('m')||'all')==='all'?RAW:Q.get('m').split(','), ps=(Q.get('p')||'1,2,50,300,604').split(',').map(Number), show=Q.has('show'), wpx=+Q.get('w')||520;
+  document.documentElement.style.setProperty('--w',wpx+'px');
+  const RIW0=localStorage.getItem('mus.riw'); const tot={}; let n=0;
+  const jobs=[]; for(const m of ms) for(const p of ps) jobs.push([m,p]);
+  let ji=0; const one=async()=>{ while(ji<jobs.length){ const [m,p]=jobs[ji++];
+    let o; if(m.startsWith('id:')){ const [it,off]=m.slice(3).split('@'); o={key:it+':'+(p+(+off||0)),arch:[it,p+(+off||0)],urls:[]}; } else { localStorage.setItem('mus.riw',m); o=RiwPage.lay(p); } if(!o){ row(m,p,'—','—','—','—','لا صفحة'); continue; }
+    const t0=Date.now(); const sib=new URLSearchParams(location.search).has('nosib')||m.startsWith('id:')?null:WordMap.sibOf(m,p,L.pages[p-1],idx); if(sib&&new URLSearchParams(location.search).has('sibf')) sib.force=1; if(sib&&new URLSearchParams(location.search).has('sibe')) sib.edge=1; let r=await WordMap.page({key:o.key,tag:'probe',fresh:1,arch:o.arch,urls:o.urls,lines:L.pages[p-1],idx,mark:mark(L.pages[p-1],m),sib}); const ms_=Date.now()-t0;
+    const T=tot[m]||(tot[m]={rw:0,ro:0,cu:0,cl:0,pg:0,ok:0,bl:0,bp:0,un:0}); T.pg++;
+    if(r.err&&!r.r){ row(m,p,'—','—','—','—','خطأ: '+r.err+' '+JSON.stringify(o.arch)); continue; } const bad=!!r.r; if(r.r) r=r.r; const s=r.stat; T.ok++; T.rk=(T.rk||0)+s.ringsOk; T.rl=(T.rl||0)+(s.linesWithRings||0); T.bl+=(s.bad||[]).length; if((s.bad||[]).length) T.bp++; if(bad){ T.un++; (T.ul||(T.ul=[])).push(p); } if(s.edge&&s.edge.includes('T')) T.eT=(T.eT||0)+1; if(s.edge&&s.edge.includes('B')) T.eB=(T.eB||0)+1; T.rw+=s.lines; T.ro+=(s.ringsWant?s.ringsOk:0); T.cu+=s.cuts; T.cl+=s.clean;
+    const wl=r.items.length; row(m,p,s.framed?'نعم':'لا',s.ringsOk+' سطرًا وافق، '+s.ringsFound+' من '+s.ringsWant,s.cuts?Math.round(100*s.clean/s.cuts)+'٪':'—',s.notes,wl+' عنصرًا، أسطر مشكوك فيها '+((s.bad||[]).length)+(s.bad&&s.bad.length?' ['+s.bad.map(i=>i+1).join(',')+']':'')+(Q.has('dbg')?' {'+s.tm+' || '+s.tmd+' || '+s.rc0+'}':'')+'، الثقة '+r.q+(bad?' (غير موثوقة: لا تُفتح منها كلمة)':'')+(r.crop?'، صفحة المصحف داخل الصورة':'')+(s.sib?'، منقولة من مجلد شقيق (fit '+s.sibFit+')':'')+(s.edge?'، الشبكة: '+(s.edge.includes('T')?'السطر الأول على الإطار ':'')+(s.edge.includes('B')?'سطر تحت الأخير':''):'')+'، '+ms_+' م.ث'+(r.tries&&/dbg=1/.test(location.search)?' ['+r.tries.join(' | ')+']':''));
+    if(show) draw(m,p,o,r); } };
+  function row(...c){ const tr=document.createElement('tr'); tr.innerHTML=c.map((x,i)=>'<td>'+(i===0?NAMES[x]||x:x)+'</td>').join(''); $('t').appendChild(tr); }
+  // one canvas per page (the snapshot of this page stays short): the picture, words in alternating colours, rings orange, notes red with their word
+  function draw(m,p,o,r){ const im=new Image(); im.onload=()=>{ const W=wpx, H=Math.round(im.naturalHeight*wpx/im.naturalWidth), c=document.createElement('canvas'); c.width=W; c.height=H; c.style.cssText='margin:6px;border:1px solid #ddd;vertical-align:top'; const x=c.getContext('2d'); x.drawImage(im,0,0,W,H); if(Q.has('raw')){ const cap=document.createElement('div'); cap.textContent=m+' '+p; document.body.appendChild(cap); document.body.appendChild(c); return; }
+      let k=0; x.font='10px sans-serif'; x.textAlign='center';
+      for(const [key,w,x0,x1,y0,y1] of r.items){ if(String(key).startsWith('S:')) continue; x.fillStyle=w<0?'rgba(255,160,0,.35)':(k++%2?'rgba(0,120,255,.18)':'rgba(0,170,80,.18)'); x.fillRect(x0*W,y0*H,(x1-x0)*W,(y1-y0)*H); x.strokeStyle='rgba(0,0,0,.35)'; x.strokeRect(x0*W,y0*H,(x1-x0)*W,(y1-y0)*H);
+        const a=idx[key]; if(Q.has('lab')&&a&&w>=0){ x.fillStyle='#000'; x.fillText(a.u.split(' ')[w],(x0+x1)/2*W,y0*H+10); } }
+      for(const [key,w,x0,y0,x1,y1] of r.notes){ x.strokeStyle='#d00'; x.lineWidth=2; x.strokeRect(x0*W,y0*H,(x1-x0)*W,(y1-y0)*H); const it=r.items.find(i=>i[0]===key&&i[1]===w); if(it){ x.beginPath(); x.moveTo((x0+x1)/2*W,y0*H); x.lineTo((it[2]+it[3])/2*W,(it[4]+it[5])/2*H); x.stroke(); } x.lineWidth=1; }
+      x.fillStyle='#000'; x.font='14px sans-serif'; x.textAlign='right'; x.fillText((NAMES[m]||m)+'، صفحة '+p,W-6,16); $('v').appendChild(c); };
+    im.src=r.src||''; }
+  await Promise.all([one(),one(),one()]); if(RIW0) localStorage.setItem('mus.riw',RIW0); else localStorage.removeItem('mus.riw');
+  let h='<b>الخلاصة</b> (السطور التي وافقت فيها أرقامُ الآيات المكتشفة المتوقَّعَ، ونسبة الفواصل الواقعة في فراغ حقيقي):<br>';
+  for(const m of ms){ const T=tot[m]; if(!T) continue; h+=(NAMES[m]||m)+': قُرئت '+T.ok+' من '+T.pg+' صفحات؛ الفواصل في فراغ '+(T.cu?Math.round(100*T.cl/T.cu):0)+'٪؛ أسطر أرقام الآيات الموافقة '+(T.rk||0)+' من '+(T.rl||0)+'؛ أسطر مشكوك فيها '+T.bl+' من '+T.rw+' في '+T.bp+' صفحة؛ صفحات غير موثوقة '+T.un+(T.ul?' ['+T.ul.join(',')+']':'')+'؛ السطر الأول على الإطار '+(T.eT||0)+'؛ سطر تحت الأخير '+(T.eB||0)+'<br>'; }
+  $('sum').innerHTML=h; document.title='تم الفحص';
+})();
+</script></body></html>
