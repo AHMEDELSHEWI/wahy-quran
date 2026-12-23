@@ -372,7 +372,7 @@
     // silence just before a group: frames where the model hears nothing, ending where the group starts (Hamza's sakt)
     const gap = k => { const b = onset(k); if (b < 0) return -1; let a = -1; for (let j = k - 1; j >= 0 && a < 0; j--) a = onset(j); if (a < 0) a = Math.max(0, b - 60);
       let n = 0; for (let t = b - 1; t > a && lp[t * V] > LB; t--) n++; return n; };
-    return { A, groups, gStart, onset, dur, durT, pace, ids, pause, gap, m: ay.m };
+    return { A, groups, gStart, onset, dur, durT, pace, ids, pause, gap, m: ay.m, r: ay.r };
   }
   // groups whose length is judged by time: long madds and two-count ghunnahs
   const CAL = { m4: { scale: 0.6, red: 3.6, yellow: 4.5 }, m6: { scale: 0.52, red: 6.5, yellow: 8 }, gh: { scale: 0.42, red: 1.9, yellow: 2.5 } };
@@ -383,7 +383,7 @@
   function timedLengths(ay, tm, natural) {
     const out = []; if (!tm || !(tm.pace > 0)) return out;
     tm.groups.forEach((g, k) => {
-      const R = ay.r[k] || [], last = k === tm.groups.length - 1 || !!(tm.pause && tm.pause.has(k));
+      const R = (tm.r || ay.r)[k] || [], last = k === tm.groups.length - 1 || !!(tm.pause && tm.pause.has(k));
       const m = R.find(x => TIMED_MADD.includes(x[0]) || (natural && x[0] === 1)), h = R.find(x => TIMED_GH.includes(x[0]) && x[1] === 2);
       if (!m && !h) return; if (tm.onset(k) < 0) return;
       const est = tm.dur(k) / tm.pace;

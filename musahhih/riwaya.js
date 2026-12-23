@@ -248,7 +248,7 @@ window.RiwX = (() => {
       if (q === 'naql' && hz && e.kind === 'delete' && !(errs || []).some(x => x !== e && x.uth && x.kind !== 'delete' && x.uth[0] < e.uth[0] && e.uth[0] - x.uth[1] <= 3)) return false;
       return OWNWAY[q] && OWNWAY[q](e.exp || '', e.got || '', e.kind); }); }
   // «لا إله إلا الله» and its sisters: whoever shortens the munfasil may lengthen it there to four counts, for exaltation (al-Nashr 1/344), from al-Tayyiba
-  const TAZ = /^ل\u064E(?:\u0622|\u0627\u0653) \u0625\u0650ل\u064E\u0640?\u0670ه\u064E \u0625\u0650ل/, tazAt = (u, i) => { const ws = u.lastIndexOf(' ', i) + 1; return TAZ.test(u.slice(ws, ws + 24)); };
+  const TAZ = /^ل\u0651?\u064E(?:\u0622|\u0627\u0653) \u0625\u0650ل\u064E\u0640?\u0670ه\u064E \u0625\u0650ل/, tazAt = (u, i) => { const ws = u.lastIndexOf(' ', i) + 1; return TAZ.test(u.slice(ws, ws + 24)); };
   function keepTm(a, b) { b.tm = a.tm; b.quality = a.quality; return b; }
   function tazim(ay, errs) { if (!eff(curKey).m4.includes(2)) return errs; return keepTm(errs, errs.filter(e => !(e.kind === 'madd' && e.uth && !e.byTime && e.predLen >= 3 && (e.rules || []).some(x => x[0] === 4) && tazAt(ay.u, e.uth[0])))); }
   // Hafs, the words whose ruling goes with the way he reads (awjuh.js): what one way asks for is not a mistake in it
