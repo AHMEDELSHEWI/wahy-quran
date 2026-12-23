@@ -125,7 +125,7 @@ public class WirdAlarm extends BroadcastReceiver {
         String more = "";
         if (done > 0) more += "أنجزتَ " + ar(Math.round(100.0 * done / t)) + "٪ من وِرد اليوم (" + ar(done) + " من " + pgOf(t) + ")"
                 + (acc >= 0 ? "، وصحة التلاوة " + ar(acc) + "٪ (" + errN(err) + ")" : "") + ".";
-        if (sil > 0) more += (more.isEmpty() ? "" : " ") + "وقرأتَ " + pgN(sil) + " دون تسميع، ولا تُحسب حتى تُسمِّعها.";
+        if (sil > 0) more += (more.isEmpty() ? "" : " ") + "وقرأتَ " + pgOf(sil) + " دون تسميع، ولا تُحسب حتى تُسمِّعها.";
         return new String[]{left, more, String.valueOf(t), String.valueOf(done)};
     }
 

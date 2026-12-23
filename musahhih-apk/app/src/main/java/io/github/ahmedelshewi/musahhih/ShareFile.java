@@ -20,7 +20,7 @@ public class ShareFile extends ContentProvider {
         return f;
     }
     @Override public boolean onCreate() { return true; }
-    @Override public String getType(Uri u) { return "text/plain"; }
+    @Override public String getType(Uri u) { String n = u.getLastPathSegment(); return n != null && n.endsWith(".png") ? "image/png" : "text/plain"; }
     @Override public ParcelFileDescriptor openFile(Uri u, String mode) throws FileNotFoundException {
         if (!"r".equals(mode)) throw new FileNotFoundException();
         return ParcelFileDescriptor.open(file(u), ParcelFileDescriptor.MODE_READ_ONLY);

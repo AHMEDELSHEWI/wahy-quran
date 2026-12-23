@@ -95,7 +95,10 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(true);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
-        s.setSupportZoom(false);
+        s.setSupportZoom(true);              // two fingers enlarge the mushaf page (ui2.js waits for it)
+        s.setBuiltInZoomControls(true);
+        s.setDisplayZoomControls(false);
+        s.setTextZoom(100);                  // the program has its own large letters: a large system font made the menus longer than the screen
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         s.setUserAgentString(s.getUserAgentString() + " MusahhihApp/1");
 
@@ -116,6 +119,13 @@ public class MainActivity extends Activity {
             @Override
             public void onReceivedError(WebView v, WebResourceRequest req, WebResourceError err) {
                 if (req.isForMainFrame()) showOffline();
+            }
+
+            /** the system ended the page's own process to free memory: the program opens again, the app does not close */
+            @Override
+            public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
+                if (v == web) { root.removeView(web); web.destroy(); web = null; recreate(); }
+                return true;
             }
 
             @Override
@@ -189,8 +199,7 @@ public class MainActivity extends Activity {
         web.setWebChromeClient(chrome);
 
         String w = wirdOf(getIntent());
-        if (saved != null && w == null) web.restoreState(saved);
-        else web.loadUrl(w != null && !w.isEmpty() ? HOME + "?wird=" + w : HOME);
+        if (saved == null || w != null || web.restoreState(saved) == null) web.loadUrl(w != null && !w.isEmpty() ? HOME + "?wird=" + w : HOME);
         WirdAlarm.schedule(this);
     }
 
@@ -252,7 +261,7 @@ public class MainActivity extends Activity {
             // asked once, when there is a wird to remind of and reminders are on
             boolean any = false;
             try { JSONArray A = new JSONArray(items); for (int i = 0; i < A.length(); i++) if (A.getJSONObject(i).optInt("on", 1) == 1) any = true; any = any && new JSONObject(cfg).optInt("on", 1) == 1; } catch (Exception ignored) { any = false; }
-            SharedPreferences sp = WirdAlarm.prefs(MainActivity.this);
+            SharedPreferences sp = getSharedPreferences("ask", MODE_PRIVATE);   // never in the backup: on a new phone Android has not been asked yet
             if (any && Build.VERSION.SDK_INT >= 33 && !sp.getBoolean("asked", false)
                     && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                 sp.edit().putBoolean("asked", true).apply();
@@ -264,15 +273,15 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String ntfState() {
             if (WirdAlarm.allowed(MainActivity.this)) return "on";
             if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
-                return WirdAlarm.prefs(MainActivity.this).getBoolean("asked", false) ? "denied" : "ask";
+                return getSharedPreferences("ask", MODE_PRIVATE).getBoolean("asked", false) ? "denied" : "ask";
             return "off";
         }
         /** asks Android for the permission, or opens this app's notification settings when Android will not ask again */
         @JavascriptInterface public String ntfAsk() {
             runOnUiThread(() -> {
                 if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-                        && (!WirdAlarm.prefs(MainActivity.this).getBoolean("asked", false) || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS))) {
-                    WirdAlarm.prefs(MainActivity.this).edit().putBoolean("asked", true).apply();
+                        && (!getSharedPreferences("ask", MODE_PRIVATE).getBoolean("asked", false) || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS))) {
+                    getSharedPreferences("ask", MODE_PRIVATE).edit().putBoolean("asked", true).apply();
                     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NTF);
                 } else {
                     try { startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())); }
@@ -294,7 +303,7 @@ public class MainActivity extends Activity {
         /** downloads the new version; only this project's own release files are accepted */
         @JavascriptInterface public String update(String url) {
             if (url == null || !url.matches("https://github\\.com/AHMEDELSHEWI/wahy-quran/releases/download/musahhih-v[0-9]{1,6}/musahhih\\.apk")) return "bad";
-            synchronized (MainActivity.this) { if ("dl".equals(upState) || "install".equals(upState)) return "busy"; upState = "dl"; upGot = 0; upTotal = -1; upErr = ""; }
+            synchronized (MainActivity.this) { if ("dl".equals(upState)) return "busy"; upState = "dl"; upGot = 0; upTotal = -1; upErr = ""; }
             new Thread(() -> download(url)).start();
             return "started";
         }
@@ -333,6 +342,17 @@ public class MainActivity extends Activity {
         @JavascriptInterface public synchronized String shareChunk(String text) {
             try { if (shareOut == null || text == null) return "fail"; shareOut.write(text.getBytes("UTF-8")); return "ok"; } catch (IOException e) { return "fail"; }
         }
+        /** a piece of a picture, as base64 */
+        @JavascriptInterface public synchronized String shareBytes(String b64) {
+            try { if (shareOut == null || b64 == null) return "fail"; shareOut.write(android.util.Base64.decode(b64, android.util.Base64.DEFAULT)); return "ok"; } catch (Exception e) { return "fail"; }
+        }
+        /** words alone, to any app of messages */
+        @JavascriptInterface public String shareText(String text, String title) {
+            if (text == null || text.length() > 20000) return "bad";
+            final Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text).putExtra(Intent.EXTRA_SUBJECT, title);
+            runOnUiThread(() -> { try { startActivity(Intent.createChooser(i, title)); } catch (ActivityNotFoundException ignored) { } });
+            return "ok";
+        }
         @JavascriptInterface public synchronized String shareEnd(String mime, String title) {
             try {
                 if (shareOut == null) return "fail"; shareOut.close(); shareOut = null;
@@ -348,7 +368,7 @@ public class MainActivity extends Activity {
             if (!okState(k) || v == null || v.length() > 300000) return "bad";
             SharedPreferences.Editor e = statePrefs().edit();
             if (v.isEmpty()) e.remove(k); else e.putString(k, v);
-            e.commit();
+            e.apply();
             return "ok";
         }
         @JavascriptInterface public String kept(String k) { return okState(k) ? statePrefs().getString(k, null) : null; }
@@ -420,7 +440,7 @@ public class MainActivity extends Activity {
             r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE);
             r.setDestinationInExternalFilesDir(MainActivity.this, "lib", key + ".part");
             r.setAllowedOverMetered(true);
-            r.setAllowedOverRoaming(true);
+            r.setAllowedOverRoaming(false);
             long id = dm().enqueue(r);
             p.edit().putLong("dl_" + key, id).apply();
             return "started";
@@ -551,6 +571,7 @@ public class MainActivity extends Activity {
             CookieManager.getInstance().setAcceptCookie(true);
             final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
             tayWarm.setWebViewClient(new WebViewClient() {
+                @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) { if (tayWarm == v) tayWarm = null; v.destroy(); return true; }   // else Android ends the app
                 @Override public void onPageFinished(WebView v, String u) {
                     String t = v.getTitle();
                     if (t != null && !t.toLowerCase().contains("moment") && !t.toLowerCase().contains("wait")) h.postDelayed(MainActivity.this::tayDone, 800);
@@ -679,7 +700,7 @@ public class MainActivity extends Activity {
                 + "<p style='font-size:19px;line-height:1.8'>يحتاج البرنامج إلى اتصال بالإنترنت أول مرة يُفتح فيها.<br>تأكَّد من الاتصال، ثم اضغط الزر.</p>"
                 + "<button onclick=\"location.href='" + HOME + "'\" style='font-size:20px;padding:14px 28px;border-radius:12px;"
                 + "border:0;background:#0F6B4A;color:#fff'>أعد المحاولة</button></body></html>";
-        web.loadDataWithBaseURL(HOME, html, "text/html", "utf-8", HOME);
+        if (web != null) web.loadDataWithBaseURL(HOME, html, "text/html", "utf-8", HOME);
     }
 
     @Override
@@ -760,7 +781,7 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (fullView != null) {
             chrome.onHideCustomView();
-        } else if (web.canGoBack()) {
+        } else if (web != null && web.canGoBack()) {
             web.goBack();
         } else {
             super.onBackPressed();
@@ -768,8 +789,16 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onDestroy() {
+        if (upReceiver != null) { try { unregisterReceiver(upReceiver); } catch (Exception ignored) { } upReceiver = null; }
+        if (tayWarm != null) { tayWarm.destroy(); tayWarm = null; }
+        if (web != null) { root.removeView(web); web.destroy(); web = null; }   // the radio stops with the app
+        super.onDestroy();
+    }
+
+    @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
-        web.saveState(out);
+        if (web != null) web.saveState(out);
     }
 }
