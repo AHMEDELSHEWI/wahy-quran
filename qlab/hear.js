@@ -2,6 +2,7 @@
 // for each ayah (and for the same ayah with one long madd cut short, or one word left out), so that the judging can be studied apart.
 // Recordings are read from their own public addresses at run time, used once and removed.
 'use strict';
+globalThis.addEventListener = globalThis.addEventListener || (() => {});
 const L = require('../engine-lab/lib'), { fs, D, idx, SR, M } = L, zlib = require('zlib'), path = require('path');
 const rf = globalThis.fetch; globalThis.fetch = (u, o) => /^https?:/.test(u) ? rf(u, { signal: AbortSignal.timeout(600000), ...o }) : Promise.resolve(new Response(fs.readFileSync(M + '/' + String(u).split('?')[0])));
 const [sh, of] = process.argv.slice(2).map(Number), cfg = JSON.parse(fs.readFileSync(__dirname + '/config.json'));
