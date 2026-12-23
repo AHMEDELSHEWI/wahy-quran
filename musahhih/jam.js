@@ -929,6 +929,7 @@ function css(){ if(document.getElementById('jamLC')) return; const e=document.cr
 #jamD #jamL button.go{background:var(--green);border-color:var(--green);color:#fff}
 #jamD #jamL .s{font-size:14px;color:var(--soft);line-height:1.6;display:flex;justify-content:space-between;gap:8px;padding:0 2px 5px}
 #jamD #jamL .s a{color:#1f5f35}
+#jamD #jamL button:disabled{opacity:.35}
 #jamD #jamL,#jamD #jamS{-webkit-user-select:none;user-select:none}
 #jamD #jamT.pl span{color:#a9b3ae}
 #jamD #jamT.pl span.ly{color:var(--ink)}
@@ -944,6 +945,7 @@ function box(){ const d=$d(); let l=d.querySelector('#jamL'); if(!l){ l=document
 function paint(){ if(!au) return; const p=P&&P[cur], l=box(), st=say||(p?'الوجه '+AR(wj+1)+' من '+AR(p.w.length):cur<0&&clip?'الوصل بين السورتين':''), y=J&&YTS(clip), sec=Math.floor(au.currentTime||at);
   if(!l.firstChild) l.innerHTML='<div class="s"><span role="status"></span><a target="_blank" rel="noopener" hidden>الحلقة في يوتيوب</a><button data-l="x" style="min-height:30px;padding:0 12px;font-size:14px">إنهاء</button></div><div class="r"><button data-l="-1">السابق</button><button data-l="0">أعد الوجه</button><button class="go" data-l="p"></button><button data-l="1">التالي</button></div>';
   const T=(q,t)=>{ const e=l.querySelector(q); if(e.textContent!==t) e.textContent=t; }; T('span',st); T('[data-l=p]',want?'إيقاف':'متابعة');
+  l.querySelectorAll('[data-l="-1"],[data-l="1"]').forEach(b=>{ b.disabled=cur<0; }); T('[data-l="0"]',cur<0?'من أوله':'أعد الوجه');
   const a=l.querySelector('a'); a.hidden=!y; if(y) a.href='https://www.youtube.com/watch?v='+y+'&t='+sec+'s'; }
 const url=c=>BASE+encodeURIComponent(J.c[c-1]);
 function run(){ const q=au.play(); if(q&&q.catch) q.catch(e=>{ if(e&&e.name==='NotAllowedError'){ want=false; paint(); } }); }
@@ -962,15 +964,17 @@ function show(i,w){ if(i!==cur){ cur=i; map=null; const p=P[i], a=ay(p.s), b=ay(
 function tick(){ if(!au||au.seeking||seekTo!=null) return; if(!$d().open){ stop(); return; } const t=au.currentTime; at=t; if(cur<0){ paint(); return; } let i=cur,w=wj; const next=()=>w+1<P[i].w.length?[i,w+1]:P[i+1]&&P[i+1].c===clip?[i+1,0]:null; for(let n;(n=next())&&P[n[0]].w[n[1]].t<=t+0.15;){ i=n[0]; w=n[1]; } if(i!==cur||w!==wj) show(i,w); paint(); }
 function step(k){ k=+k; if(cur<0){ if(!k){ want=true; au.currentTime=0; run(); } return; } let i=cur,w=wj+k; if(w<0){ if(!P[i-1]) return; i--; w=P[i].w.length-1; } else if(w>=P[i].w.length){ if(!P[i+1]) return; i++; w=0; } go(i,w); }
 // بنود البرنامج في المقطع نفسه؛ فإن وافقت أوجه القارئ عددًا وترتيبًا عُلِّم البند الذي يقرؤه
-function drawn(){ if(!au||cur<0||own) return; const R=window.Jam._.R(), p=P[cur]; map=null; if(R&&!R.view&&R.words.length===p.e-p.s+1&&!window.Jam._.MASK()){ const h=p.w.map(x=>x.s-p.s), f=R.items.map(x=>x.from); if(h.length===f.length&&h.every((x,i)=>x<=f[i]+1&&x>=f[i]-4)) map=1; } mark(); }
-function mark(){ const d=$d(), p=P&&P[cur]; d.querySelectorAll('.ly').forEach(x=>x.classList.remove('ly')); d.querySelector('#jamT').classList.toggle('pl',!!(au&&p)); if(!au||!p) return; const q=p.w[wj]; d.querySelectorAll('#jamT span[data-w]').forEach(x=>{ const [a,w]=x.dataset.w.split(':').map(Number), g=pos(S().s,a,w); if(g>=q.s&&g<=q.e) x.classList.add('ly'); }); if(map){ const it=d.querySelector('#jamO .it[data-n="'+wj+'"]'); if(it){ it.classList.add('ly'); try{ it.scrollIntoView({block:'nearest'}); }catch(e){} } } }
+function drawn(){ if(!au||cur<0||own) return; const R=window.Jam._.R(), p=P[cur]; map=null; if(R&&!R.view&&R.words.length===p.e-p.s+1&&!window.Jam._.MASK())map=match(p,R.items.map(x=>x.from)); mark(); }
+// أيُّ بندٍ يقرؤه في كل وجه؛ وما قُطع لأخذ نَفَس ثم أُعيد من كلمة قبله فهو وجه واحد
+function match(p,f){ const N=p.e-p.s, all=p.w.map((x,i)=>[x.s-p.s,x.e-p.s,i]), brk=all.filter((x,i)=>!(i&&all[i-1][1]<N&&x[0]>all[i-1][0]&&x[0]<=all[i-1][1]+1)); for(const L of [all,brk]) if(L.length===f.length&&L.every((x,i)=>x[0]<=f[i]+1&&x[0]>=f[i]-4)){ const m=[]; let k=-1; all.forEach((x,i)=>{ if(L.includes(x)) k++; m[i]=k; }); return m; } return null; }
+function mark(){ const d=$d(), p=P&&P[cur]; d.querySelectorAll('.ly').forEach(x=>x.classList.remove('ly')); d.querySelector('#jamT').classList.toggle('pl',!!(au&&p)); if(!au||!p) return; const q=p.w[wj]; d.querySelectorAll('#jamT span[data-w]').forEach(x=>{ const [a,w]=x.dataset.w.split(':').map(Number), g=pos(S().s,a,w); if(g>=q.s&&g<=q.e) x.classList.add('ly'); }); if(map){ const it=d.querySelector('#jamO .it[data-n="'+map[wj]+'"]'); if(it){ it.classList.add('ly'); try{ it.scrollIntoView({block:'nearest'}); }catch(e){} } } }
 function play(){ make(); want=true; say="جارٍ التحميل…"; bar(); paint(); load().then(()=>{ if(!au) return; bar(); const g=start(), i=find(g); if(i<0||P[i].s-g>60){ stop(); note('لم يُعرف موضع هذه الآية في ختمته بعد.'); return; } let w=P[i].w.findIndex(x=>x.s<=g&&g<=x.e); go(i,Math.max(0,w)); }).catch(()=>{ stop(); note('تعذّر التحميل، فتأكد من الاتصال بالإنترنت.'); }); }
 function note(t){ const e=$d().querySelector('#jamS button.go'); if(e) e.textContent=t; }
 function wasl(){ load().then(()=>{ const v=J.v[S().s]; if(!v) return; make(); want=true; cur=-1; wj=-1; bar(); seek(v[0],v[1]); paint(); }).catch(()=>{}); }
 function stop(){ if(au){ const a=au; au=null; try{ a.pause(); a.removeAttribute('src'); a.load(); }catch(e){} } clip=0; cur=-1; wj=-1; want=false; say=''; seekTo=null; map=null; const d=$d(); if(d){ const l=d.querySelector('#jamL'); if(l) l.remove(); d.querySelectorAll('.ly').forEach(x=>x.classList.remove('ly')); d.querySelector('#jamT').classList.remove('pl'); if(d.open) bar(); } }
 // اختار هو مقطعًا آخر والصوت يعمل: ينتقل القارئ إليه
 function changed(){ bar(); if(au&&!own){ if(P&&S().m!==window.Jam._.KUB){ const g=start(), p=P[cur]; if(cur>=0&&p&&g>=p.s&&g<=p.e) return; const i=find(g); if(i>=0) go(i,0); } } }
-return {changed,drawn,stop,_:{load,P:()=>P,find,st:()=>({cur,wj,clip,want,say,map,t:au&&au.currentTime}),go}};
+return {changed,drawn,stop,_:{load,P:()=>P,find,st:()=>({cur,wj,clip,want,say,map,match,t:au&&au.currentTime}),go}};
 })();
 /* اختبار القراءات (الجزء الرابع من طلبه: «نعم، بهذا الترتيب»): أسئلة من بيانات الجمع نفسها، وشاهد كل جواب من المتن.
    ثلاثة أسئلة: كيف يقرأ فلان هذه الكلمة، ومن يقرؤها هكذا، وما البند التالي في الجمع. */
