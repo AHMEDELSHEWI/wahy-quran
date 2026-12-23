@@ -1,0 +1,12 @@
+p26 ok 43MB 2705s dl 157 hear 434
+s58 ok 66MB 4097s dl 1 hear 469
+t4228 ok 2MB 53s dl 1 hear 5
+t5643 ok 15MB 224s dl 1 hear 20
+t7175 ok 8MB 135s dl 1 hear 12
+t8515 ok 11MB 302s dl 1 hear 27
+t9573 ok 7MB 18s dl 1 hear 1
+t10977 ok 8MB 196s dl 1 hear 18
+t13026 ok 9MB 314s dl 1 hear 28
+t14074 ok 6MB 78s dl 1 hear 7
+t15075 ok 14MB 53s dl 1 hear 5
+t17275 ok 13MB 399s dl 1 hear 37
