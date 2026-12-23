@@ -106,7 +106,7 @@ window.AyahShare = (() => {
     const one = o.from === o.to; return '﴿' + (one ? A[0] : A.map((t, i) => t + ' (' + AR(o.from + i) + ')').join(' ')) + '﴾\n[' + name(o.s) + ': ' + AR(o.from) + (one ? '' : '-' + AR(o.to)) + ']' + (o.label ? '\n' + o.label : ''); }
   // ---------- الشاشة ----------
   const CSS = `
-#shrD{width:min(100vw,560px);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;background:#fff;overflow:hidden;border-radius:0}
+#shrD{width:min(100%,560px);max-width:100%;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;background:#fff;overflow:hidden;border-radius:0}
 #shrD[open]{display:flex;flex-direction:column}
 #shrD .st{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);flex:none}
 #shrD .st b{font-size:20px;color:var(--green)}
@@ -130,6 +130,7 @@ window.AyahShare = (() => {
 #shrD .sg{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:3px;padding:8px}
 #shrD .sg button{min-height:0;padding:0 1px;font-size:clamp(11px,3.3vw,15px);border-radius:7px;border-color:var(--line);overflow:hidden;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 #shrD .sg small{font-size:.72em;color:var(--soft)}#shrD .sg [aria-pressed=true] small{color:#fff}
+@media (max-width:430px){#shrD .rw{padding-inline:10px;gap:6px}#shrD .stp button{width:29px}#shrD .stp label{gap:3px;font-size:13px}#shrD .stp input{width:2em;font-size:17px}#shrD .su{font-size:15px;padding-inline:4px}}
 #shrD [hidden]{display:none!important}`;
   let D = null, S = null, OUT = [], PG = 0, job = 0;
   const ic = { a: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M5 18h14"/></svg>', f: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>' };
