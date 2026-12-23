@@ -1,0 +1,14 @@
+p28 ok 42MB 2610s dl 3 hear 746
+t335 ok 7MB 141s dl 2 hear 39
+t4243 ok 4MB 107s dl 1 hear 30
+[f32le @ 0x56177f0dd080] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 30704 >= 30704
+    Last message repeated 1 times
+t5794 ok 14MB 382s dl 1 hear 108
+t7462 ok 12MB 266s dl 1 hear 74
+t8556 ok 1MB 70s dl 1 hear 18
+t9600 ok 4MB 71s dl 1 hear 19
+t11058 ok 12MB 268s dl 1 hear 75
+t13169 ok 8MB 84s dl 1 hear 24
+t14101 ok 13MB 173s dl 1 hear 49
+t15161 ok 3MB 74s dl 1 hear 20
+t17394 ok 6MB 288s dl 1 hear 80
