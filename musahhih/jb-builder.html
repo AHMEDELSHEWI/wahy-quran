@@ -23,7 +23,7 @@ Object.assign(BK,{
  jamik:{item:'4_20260119_20260119_1514',v0:1,plain:1,num:1,vols:[1,2,3,4,5,6,7,8,9,10,11].map(n=>['جامع القراءات الطيبة، ج'+n+'، مطبوع، تأليف الشيخ عبد الحميد شانوحة'])},
  tayebat:{item:'Tayebat',v0:1,plain:1,num:1,vols:[1,2,3,4,5,6].map(n=>['0'+n+'_Tayebat'])},
  nujum:{item:'fp115757_202603',v0:1,plain:1,num:1,vols:[['115757']]},
- bushra:{item:'00463-pdf-14',v0:1,plain:1,num:1,vols:[['']]}});
+ bushra:{item:'00463-pdf-14',v0:1,plain:1,nc:1,vols:[['']]}});
 const N=Cutter.norm, tri=w=>{ w='#'+w+'#'; const r=[]; for(let i=0;i+3<=w.length;i++) r.push(w.slice(i,i+3)); return r; };
 const gz=async r=>{ const b=await r.arrayBuffer(), u=new Uint8Array(b); if(u[0]!==0x1f) return new TextDecoder().decode(b); return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); };
 (async()=>{ if(Q.get('find')){ for(const t of Q.get('find').split('|')) try{ const j=await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent('title:('+t+') AND mediatype:texts')+'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=imagecount&fl[]=downloads&rows=40&output=json').then(r=>r.json()); log('== '+t+' '+j.response.numFound); j.response.docs.forEach(d=>log(d.identifier+' | '+String(d.title).slice(0,90)+' | '+String(d.creator||'').slice(0,40)+' | '+(d.imagecount||''))); }catch(e){ log('ERR '+e); } log('DONE'); return; }
@@ -53,7 +53,8 @@ const gz=async r=>{ const b=await r.arrayBuffer(), u=new Uint8Array(b); if(u[0]!
         if(mid(L[i])) on=/مال|ماڵ|دغم/.test(L[i].r)?1:0; else if(on&&L[i].x<=mx-75&&!/مال|قليل|قلل|كبير|صغير|دغام|دغم|لابن ذكوان|للاصحاب|لدوري/.test(s)) on=0; if(!on) K.push(...g); i=j; } p.L=K; } }
   if(B.item==='0767Pdf14'){ let on=0; for(const p of P){ const c=p.L.findIndex(q=>q.y>0.3&&/^[^\p{L}\p{N}]*[1١۱]\s*[)(]/u.test(q.r)); if(c>0) p.L.length=c; p.L=p.L.filter(q=>{ if(q.y<0.06) return false; const s=q.w.join(' '); if(on&&/(^| )[وف]?قرا(ت|ه)?( |$)/.test(s)) on=0; const r=!on; if(/منته[يا] (الربع|النصف|الحزب|نصف|ربع)/.test(s)) on=1; return r; });
       p.L.forEach(q=>{ q.n=[...q.r.matchAll(/[\[\]]([٠-٩۰-۹]{1,3}(?:[-–][٠-٩۰-۹]{1,3})*)[\[\]]/g)].flatMap(m=>m[1].split(/[-–]/).map(DG)); }); } }
-  if(B.num) for(const p of P) p.L.forEach(q=>{ q.n=[...q.r.matchAll(/[(\[﴿﴾{«»}]\s*([٠-٩۰-۹0-9]{1,3})\s*[)\]﴾﴿}«»{]/g)].map(m=>DG(m[1])).filter(n=>n>0&&n<287); });
+  if(B.nc) for(const p of P) p.L.forEach(q=>{ const g=/^[\s|.،:]*((?:[٠-٩۰-۹0-9]{1,3}[\s،,.\-–:]*)+)(?=\s|$)/.exec(q.r); q.n=g&&q.y>.08&&q.y<.93?[...g[1].matchAll(/[٠-٩۰-۹0-9]{1,3}/g)].map(m=>DG(m[0])).filter(n=>n>0&&n<287):[]; });
+  else if(B.num) for(const p of P) p.L.forEach(q=>{ q.n=[...q.r.matchAll(/[(\[﴿﴾{«»}]\s*([٠-٩۰-۹0-9]{1,3})\s*[)\]﴾﴿}«»{]/g)].map(m=>DG(m[1])).filter(n=>n>0&&n<287); });
   if(Q.get('raw')){ for(const k of Q.get('raw').split(',')){ const [v,l]=k.split('.').map(Number); P.filter(p=>p.v===v&&p.l===l).forEach(p=>log('=='+k+'\n'+p.L.map(q=>Math.round(q.y*100)+' x'+q.x+' '+q.r).join('\n'))); } log('DONE raw'); return; }
   log('pages '+P.length); if(Q.get('txt')){ const [v,l]=Q.get('txt').split('.').map(Number); log(P.filter(p=>p.v===v&&p.l>=l&&p.l<l+3).map(p=>p.l+': '+p.t.slice(0,1500)).join('\n----\n')); }
   const H=await fetch('data/hafs.json?v=2').then(r=>r.json()), AY=H.ayat;
