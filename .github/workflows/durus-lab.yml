@@ -4,20 +4,12 @@ on:
     branches: [ lab-durus ]
 permissions: { contents: write }
 jobs:
-  hear:
+  inv:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { shard: [ 0, 1, 2, 3, 4, 5 ] } }
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
-        run: |
-          mkdir -p out engine-lab/cache; curl -sL -o engine-lab/cache/model-int8.onnx https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx
-          P=""; for p in 0 1 2 3; do TODO=todo6.json node --max-old-space-size=3500 engine-lab/hear.js ${{ matrix.shard }} 6 $p 4 > out/log-${{ matrix.shard }}-$p.txt 2>&1 & P="$P $!"; done
-          (sleep 200; while true; do bash engine-lab/push.sh lab-durus-f${{ matrix.shard }} "$TO" || true; sleep 240; done) & wait $P || true
-      - if: always()
-        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
-        run: cat out/log-*; bash engine-lab/push.sh lab-durus-f${{ matrix.shard }} "$TO"
+        run: node engine-lab/inv.js; bash engine-lab/push.sh lab-durus-i0 "$TO"
