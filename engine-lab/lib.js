@@ -1,7 +1,7 @@
 // Measuring the listening engine outside the browser. Recordings are read from their own sites at run time and never stored in the repository.
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto'), SR = 16000;
-const M = path.join(__dirname, '..', 'musahhih'), CACHE = path.join(__dirname, 'cache'); fs.mkdirSync(CACHE, { recursive: true });
+const M = process.env.MUS || path.join(__dirname, '..', 'musahhih'), ORT = path.join(__dirname, '..', 'musahhih'), CACHE = path.join(__dirname, 'cache'); fs.mkdirSync(CACHE, { recursive: true });
 globalThis.window = globalThis; globalThis.location = { search: '?nowajh=1' }; globalThis.localStorage = { getItem: () => null, setItem() {} };
 function engine(file) { delete require.cache[require.resolve(file)]; const w = globalThis.Engine; require(file); const E = globalThis.Engine; globalThis.Engine = w; return E; }
 const D = JSON.parse(fs.readFileSync(M + '/data/hafs.json')), idx = {}; for (const a of D.ayat) { if (typeof a.m === 'string') a.m = JSON.parse(a.m); if (typeof a.r === 'string') a.r = JSON.parse(a.r); idx[a.s + ':' + a.a] = a; }
@@ -11,7 +11,7 @@ const p3 = n => String(n).padStart(3, '0'), sleep = ms => new Promise(r => setTi
 async function dl(url, file, opt) { const f = path.join(CACHE, file); if (fs.existsSync(f)) return f; let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(url, opt); if (!r.ok) throw new Error(r.status + ' ' + url.slice(0, 120)); const b = Buffer.from(await r.arrayBuffer()); fs.writeFileSync(f + '.t' + process.pid, b); fs.renameSync(f + '.t' + process.pid, f); return f; } catch (e) { err = e; await sleep(1500 * (i + 1)); } } throw err; }
 function pcm(file, from, to) { const a = ['-v', 'error']; if (from != null) a.push('-ss', String(from)); a.push('-i', file); if (to != null) a.push('-t', String(to - (from || 0))); a.push('-ac', '1', '-ar', '16000', '-f', 'f32le', '-'); const b = cp.execFileSync('ffmpeg', a, { maxBuffer: 1 << 30 }); const x = new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + (b.length & ~3))); let pk = 0; for (const v of x) pk = Math.max(pk, Math.abs(v)); if (pk > 1) for (let i = 0; i < x.length; i++) x[i] /= pk; return x; }
 // ---- the model (same runtime files the program uses)
-async function model(kind) { const f = await dl('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-' + kind + '.onnx', 'model-' + kind + '.onnx'); const ort = require(M + '/ort/ort.wasm.min.js'); ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = 'file://' + M + '/ort/';
+async function model(kind) { const f = await dl('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-' + kind + '.onnx', 'model-' + kind + '.onnx'); const ort = require(ORT + '/ort/ort.wasm.min.js'); ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = 'file://' + ORT + '/ort/';
   const S = await ort.InferenceSession.create(new Uint8Array(fs.readFileSync(f)), { executionProviders: ['wasm'] }), mel = S.inputNames.find(n => /mel/i.test(n)) || S.inputNames[0], rn = S.inputNames.find(n => n !== mel);
   const run = async (data, T) => { const o = await S.run({ [mel]: new ort.Tensor('float32', data, [1, 80, T]), ...(rn ? { [rn]: new ort.Tensor('int64', BigInt64Array.from([BigInt(run.riw || 0)]), [1]) } : {}) }); const x = o[S.outputNames[0]]; return { lp: Float32Array.from(x.data), T: x.dims[1], V: x.dims[2] }; }; run.riw = 0; return run; }
 // ---- conditions
