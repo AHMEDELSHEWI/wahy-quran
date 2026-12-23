@@ -201,10 +201,10 @@
   $('mrJx').onclick=()=>J.close(); $('mrJp').onkeydown=e=>{ if(e.key==='Enter') $('mrJgo').click(); };
 
   // id: "archive item" or "item/book"; t: title; fb: how to open the whole file (the old viewer); start: page to open at
-  async function open(id,t,fb,start){ await data(); await lib(); const own=!!(window.Bayoumi&&window.Bayoumi.own(id)); cur=M[id]||(own?{off:null,own:1}:null); if(!cur) return false; [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
+  async function open(id,t,fb,start){ await data(); await lib(); const own=!!(window.Bayoumi&&window.Bayoumi.own(id)); cur=M[id]||(own?{off:null,own:1}:null); if(!cur) return false; if(cur.own){ const b=window.OwnLib&&await window.OwnLib.get('u:'+id); if(!b||await window.Bayoumi.shift(id,b)==null) return false; } [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
     $('mrT').textContent=t; W.classList.add('on','bars'); if(SL) SL.remove(); SL=window.UI2&&UI2.slider?UI2.slider({max:604,value:Math.max(1,start|0||1),parent:W,label:slab,go:n=>show(n)}):null; slpos();   /* his ask (Dec 22): the green page line fixed at the bottom, in every mushaf */ try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){} hbtn(); $('mrV').classList.remove('zoom'); zload(); $('mrZ').textContent=Z>1?'↺':'🔍';
     if(pdf){ const old=pdf; pdf=null; try{ await old.destroy(); }catch(e){} } ownB=window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey();
-    if(ownB&&window.Bayoumi){ const o=await window.Bayoumi.shift(id,ownB); if(o!=null&&(cur.own||o!==cur.off)) cur=Object.assign({},cur,{off:o,seg:null}); } if(cur.own&&(!ownB||cur.off==null)) return false;   // another copy than the archive's has its own shift // his own copy (picked once in the book window) is drawn at the file's own resolution
+    if(ownB&&window.Bayoumi){ const o=await window.Bayoumi.shift(id,ownB); if(o!=null&&(cur.own||o!==cur.off)) cur=Object.assign({},cur,{off:o,seg:null}); }   // another copy than the archive's has its own shift // his own copy (picked once in the book window) is drawn at the file's own resolution
     let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once
     if(!p){ try{ p=+X().page()||+localStorage.getItem('mus.page')||0; }catch(e){ try{ p=+localStorage.getItem('mus.page')||0; }catch(e2){} } }   // the page on the screen now, then the saved one
     if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||1; }catch(e){ p=1; } }
