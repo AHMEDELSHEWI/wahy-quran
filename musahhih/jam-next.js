@@ -535,8 +535,8 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=(n,a)=>n===1?a[0]:n===2?a[1]:AR(n)+' '+(n%100>=3&&n%100<=10?a[2]:n%100>=11?a[3]:a[4]);
 const BAND=['بند واحد','بندان','بنود','بندًا','بند'], WAJH=['وجه واحد','وجهان','أوجه','وجهًا','وجه'];
-const FILE='data/jam-next.json?t=1797989553';
-const FILEK='data/jamk-next.json?t=1797989553', DD={}, LD={}, MT={};
+const FILE='data/jam-next.json?t=1797989729';
+const FILEK='data/jamk-next.json?t=1797989729', DD={}, LD={}, MT={};
 const load=f=>DD[f]?Promise.resolve(DD[f]):LD[f]||(LD[f]=fetch(f).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>DD[f]=j).catch(e=>{ LD[f]=null; throw e; }));
 async function matn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=2'); if(!r.ok) throw new Error('http '+r.status); const j=await r.json(), L=[null]; j.chapters.forEach(c=>c.b.forEach(b=>L.push(b))); return MT[k]=L; }
 const S={s:1,a1:1,w1:0,a2:1,w2:null,m:0,f:0,pn:'',ev:false,st:0}; let R=null, pend=false, pick='', grp=-1;
@@ -929,7 +929,7 @@ return {open}; })();
    الصور من أرشيف الإنترنت عبر TafScan، ومواضع الآيات في data/jambooks.json (صنعها jb-builder.html). */
 window.JamBooks=(function(){
 'use strict';
-const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks-next.json?t=1797989553';
+const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks-next.json?t=1797989729';
 const vols=(L,o)=>L.map((n,i)=>[n,o?o[i]:-1]);
 const J3={item:'jam-3-qeraat',br:['ia600400','ia800400'],dir:'/7/items/jam-3-qeraat'}, seq=(a,b)=>Array.from({length:b-a+1},(x,i)=>a+i), MZ='منازل السائرين جمع القراءات العشر الصغرى';
 const B={
@@ -1023,7 +1023,7 @@ async function open(s,a,m,bk){ const d=dlg(); let k=bk||(m===-1?'farida':m>0?'mi
   try{ await index(); }catch(e){ V.innerHTML='<div class="n">يحتاج فهرس الكتاب إلى الاتصال بالإنترنت أول مرة. أغلق وأعد المحاولة.</div>'; return; }
   cur={k}; const i=ord(s,a); if(i>=0) show(i); }
 for(const t of ['touchstart','wheel','pointerdown','keydown']) addEventListener(t,e=>{ if(cur&&D&&D.contains(e.target)&&e.target.closest('.v')) cur.moved=1; },{passive:true,capture:true});
-if(/[?&]jbk=/.test(location.search)){ const m=/[?&]jbk=(\d+):(\d+)(?::(-?\d+))?/.exec(location.search), t=setInterval(()=>{ if(!m||!C()||!C().ayat||!C().ayat()||!C().ayat().length||!window.TafScan) return; clearInterval(t); open(+m[1],+m[2],+(m[3]||0)); },300); }   // رابط مباشر للتجربة
+if(/[?&]jbk=/.test(location.search)){ const m=/[?&]jbk=(\d+):(\d+)(?::(-?\d+))?(?::([a-z]+))?/.exec(location.search), t=setInterval(()=>{ if(!m||!C()||!C().ayat||!C().ayat()||!C().ayat().length||!window.TafScan) return; clearInterval(t); open(+m[1],+m[2],+(m[3]||0),m[4]); },300); }   // رابط مباشر للتجربة
 return {open,AR,B}; })();
 /* طرق الجمع عند أهل الأمصار (طلبه ٢٣ ديسمبر ٢٠٢٦: «وطرق الجمع أهل الشام والمدينة ومصر والمغاربة وغيرهم»):
    وصف كل طريقة من كتاب مفتوح على صفحته المطبوعة، ومقطع واحد يجمعه البرنامج بكل طريقة. */
@@ -1041,7 +1041,7 @@ const src=(b,p,t)=>[b,p,t];
 const WY=[
  ['sham','الشام','الجمع بالوقف','يقرأ الراوي الأول إلى وقف يحسن الابتداء بما بعده، ثم يعود إلى أول المقطع لمن لم يندرج معه، قارئًا بعد قارئ، حتى تتم الأوجه.','نسبها ابن الجزري والصفاقسي إلى أهل الشام. وقرأ بها ابن الجزري على عامة شيوخه بمصر والشام.',[['nashr',201,N+'٢٠١'],['ghayth',284,G+'٢٨٤']],'waqf'],
  ['misr','مصر','الجمع بالحرف','إذا بلغ كلمة فيها خلاف أعادها وحدها حتى يستوفي أوجهها، ثم مضى إلى ما بعدها. وما تعلق بكلمتين، كالمد المنفصل، يُستوفى على الثانية.','نسبها ابن الجزري إلى المصريين، وجمعهم الصفاقسي مع المغاربة. غير أن محيسنًا قرأ على عامر عثمان، وهو من مصر، بالجمع بالوقف.',[['nashr',201,N+'٢٠١'],['ghayth',284,G+'٢٨٤'],['hadi',429,'الهادي ١/٤٢٩']],'harf'],
- ['maghrib','المغرب','الإرداف','وصف المنجرة المأخوذ به عندهم بأنه مركب من الجمع بالحرف والجمع بالوقف. ولأهل سوس طريقة تخالف أهل الشمال، ولم يُوقف على صفتها.','خالفه الصفاقسي، فنسب إلى المغاربة الجمع بالحرف. ومثال المغاربة في المد: يبدؤون بإشباع ورش وينتهون بالقصر.',[['hm4',391,'حميتو ٤/٣٩١'],['hm4',400,'حميتو ٤/٤٠٠'],['hm5',75,'حميتو ٥/٧٥'],['abarat',53,'مختصر العبارات ٥٣']],'maghrib'],
+ ['maghrib','المغرب','الإرداف','وصف المنجرة المأخوذ به عندهم بأنه مركب من الجمع بالحرف والجمع بالوقف. ولأهل سوس طريقة تخالف أهل الشمال، ولم يُوقف على صفتها.','خالفه الصفاقسي، فنسب إلى المغاربة الجمع بالحرف. ومثال حميتو «إلا أنفسهم» ثلاث مرات: إشباع ورش، ثم إشباع غيره، ثم القصر.',[['hm4',391,'حميتو ٤/٣٩١'],['hm4',400,'حميتو ٤/٤٠٠'],['hm5',75,'حميتو ٥/٧٥'],['abarat',53,'مختصر العبارات ٥٣']],'maghrib'],
  ['madina','المدينة','مصحف جامعة طيبة','لم يُوقف على كتاب ينسب إلى أهل المدينة طريقة تخصّهم. وفي مصحف الجمع لجامعة طيبة بالمدينة: يبدأ بقالون، ثم يعطف عليه من خالفه.','هذا وصف كتاب معاصر، وليس نسبة إلى أهل المدينة كلهم.',[['*taibah',0,'مصحف الجمع، الآية ٩ من البقرة']],'atf'],
  ['istanbul','إستانبول','طريق إستانبول وطريق مصر','طريقان في ترتيب المراجع والأوجه: طريق إستانبول لأحمد المسيري، وعمدته «التيسير» ثم «تحبير التيسير». وطريق مصر لعلي المنصوري، وعمدته «الشاطبية» و«الدرة».','لكل طريق مسلكان: الائتلاف والصوفي، والمتقن وعطاء الله. وهي في اختيار الأوجه وترتيبها، فلم يُجمع بها المقطع هنا.',[['zubda',17,'زبدة العرفان ١/١٧'],['zubda',19,'١/١٩'],['zubda',22,'١/٢٢'],['zubda',25,'١/٢٥']],''],
  ['jazari','ابن الجزري','المركّب من المذهبين','يبدأ بالقارئ وينظر أكثر القراء موافقة له، فإذا بلغ كلمة اختلفا فيها وقف وأخرجه معه، ثم وصل إلى الوقف، وهكذا حتى ينتهي الخلاف.','ثم يبدأ المقطع التالي بمن ختم به، لا بقالون.',[['nashr',201,N+'٢٠١'],['nashr',202,N+'٢٠٢'],['ghayth',285,G+'٢٨٥']],'jazari'],
@@ -1084,7 +1084,7 @@ function draw(){ const d=dlg(), w=WY.find(x=>x[0]===cur); d.querySelector('.g').
   let h='<h3>'+w[2]+'</h3><p>'+w[3]+'</p><p class="k">'+w[4]+'</p><div class="s">'+w[5].map(s=>'<button data-s="'+s[0]+'|'+s[1]+'">'+s[2]+'</button>').join('')+'</div>';
   if(w[6]){ h+='<div class="x"><h4>المقطع نفسه بهذه الطريقة، جمعه البرنامج بالعشر الصغرى:</h4>'; if(!RD) h+='<p class="k">جارٍ الجمع…</p>'; else { const aya=w[6]==='aya', R=K.compute(RD,aya?seg(0):seg(4,7),0,K.SG); let r=work(R,w[6]); const n=r.length; if(aya) r=r.slice(0,2);
       h+=r.map((x,i)=>'<div class="r">'+AR(i+1)+'. <u>'+x[0]+'</u>'+(x[1]?' <i>('+x[1]+' المنفصل)</i>':'')+'<small>'+x[2]+'</small></div>').join('');
-      if(aya) h+='<div class="r k">وهكذا حتى تُقرأ الآية كاملة '+AR(n)+' مرة.</div>'; if(w[6]==='jazari') h+='<div class="r k">وافقت هنا طريقة الصفاقسي، ويبدأ ما بعدها بمن ختم به: '+r[n-1][2]+'.</div>'; if(w[6]==='tanasub') h+='<div class="r k">أو يُعكس، فيُبدأ بالإشباع ويُختم بالقصر.</div>'; if(!R.ok) h+='<p class="k">لم يكتمل التحقق من هذا المقطع.</p>'; } h+='</div>'; }
+      if(aya) h+='<div class="r k">وهكذا حتى تُقرأ الآية كاملة '+AR(n)+' مرة.</div>'; if(w[6]==='jazari') h+='<div class="r k">وافقت هنا طريقة الصفاقسي، ويبدأ ما بعدها بمن ختم به: '+r[n-1][2]+'.</div>'; if(w[6]==='maghrib') h+='<div class="r k">نصّ الكتاب على ترتيب المد وحده، وترتيب الباقي من عمل البرنامج.</div>'; if(w[6]==='tanasub') h+='<div class="r k">أو يُعكس، فيُبدأ بالإشباع ويُختم بالقصر.</div>'; if(!R.ok) h+='<p class="k">لم يكتمل التحقق من هذا المقطع.</p>'; } h+='</div>'; }
   d.querySelector('.b').innerHTML=h; d.querySelector('.b').scrollTop=0; }
 async function open(k){ if(k) cur=k; const d=dlg(); draw(); try{ if(!d.open) d.showModal(); }catch(e){ d.setAttribute('open',''); } d.classList.remove('tdrop'); if(!RD) try{ RD=await Jam._.load(Jam._.fsg); draw(); }catch(e){ d.querySelector('.x').innerHTML='<p class="k">تحتاج بيانات الجمع إلى الاتصال بالإنترنت أول مرة.</p>'; } }
 if(/[?&]jw=/.test(location.search)){ const t=setInterval(()=>{ if(!C()||!C().ayat||!C().ayat()||!C().ayat().length||!window.TafScan) return; clearInterval(t); open(/[?&]jw=(\w+)/.exec(location.search)[1]); },300); }   // رابط مباشر للتجربة
