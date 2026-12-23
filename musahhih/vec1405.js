@@ -37,8 +37,8 @@
   // where everything stands. Width 1200; the text block 1144 wide, as in the print; the distance between lines is the print's (0.116 of the
   // width) or, on a tall screen, up to 1.32 of it, so the page fills the screen while the letters keep their size and shape
   async function layout(p,ratio){ const {L,G}=await load(p), TW=1148, X0=(W-TW)/2, T=L.filter(l=>Array.isArray(l[0])), wid=l=>l.reduce((s,g)=>s+G[g[0]].adv,0);
-    const full=Math.max(...T.map(wid)), k=TW/(p<3||full<50000?57800:full), N=p<3?8:15, P0=TW*0.1159;
-    let P=P0; if(ratio) P=Math.min(P0*1.32,Math.max(P0,W/ratio/(N+0.42))); if(p<3) P=P0*1.12;
+    const full=Math.max(...T.map(wid)), k=p<3?TW*0.8/full:TW/(full<50000?57800:full), N=p<3?8:15, P0=TW*0.1159;
+    let P=P0; if(ratio) P=Math.min(P0*1.32,Math.max(P0,W/ratio/(N+0.42))); if(p<3) P=Math.min(P0*2.1,Math.max(P0*1.45,ratio?W/ratio/(N+1):0));
     const H=ratio?Math.max(P*(N+0.42),Math.min(W/ratio,P*(N+0.42)*1.02)):P*(N+0.42), top=(H-P*L.length)/2, items=[], rows=[], heads=[]; let last=null;
     L.forEach((l,i)=>{ const y0=top+P*i, y=y0+P*0.64; if(!Array.isArray(l[0])){ rows.push([y0,y0+P,[]]); heads.push({t:l[0],s:l[1],y0,y1:y0+P,y}); return; }
       let x=W/2+wid(l)*k/2; const bx=[], carried=l[0][1]==='n';
@@ -47,7 +47,7 @@
       const r=[y0,y0+P,bx.flat()]; if(carried) r[3]=1; rows.push(r); });
     return {p,L,G,k,P,W,H,items,rows,heads}; }
   const at=(x,y,k,d,a)=>'<path transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+k.toFixed(6)+')" '+(a||'')+'d="'+d+'"/>';
-  function head(o,NG,BD,k,P){ if(o.t==='B'){ const g=NG[115], s=Math.min(k*1.0,W*0.62/(g.b[2]-g.b[0])); return at(W/2-(g.b[0]+g.b[2])/2*s,o.y-P*0.02,s,g.d); }
+  function head(o,NG,BD,k,P){ if(o.t==='B'){ const g=NG[115], s=Math.min(k*1.3,W*0.5/(g.b[2]-g.b[0])); return at(W/2-(g.b[0]+g.b[2])/2*s,o.y-P*0.02,s,g.d); }
     // the surah's band and its name in the Complex's own hand
     const [vx,vy,vw,vh]=BD.vb.split(/\s+/).map(Number), bw=1148, bh=Math.min(bw*vh/vw,P*0.94), y=(o.y0+o.y1-bh)/2, a=NG[0], b=NG[o.s], ga=0.1, sw=(a.adv+b.adv), ink0=Math.min(a.b[1],b.b[1]), ink1=Math.max(a.b[3],b.b[3]), room=bw*0.33, s=Math.min(room/sw,bh*0.56/(ink1-ink0)), cy=(o.y0+o.y1)/2-(ink0+ink1)/2*s, x=W/2+sw*s/2;
     return '<svg x="'+(W-bw)/2+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+bh.toFixed(1)+'" viewBox="'+BD.vb+'" preserveAspectRatio="none"><use href="#band"/></svg>'+at(x-a.adv*s,cy,s,a.d,'fill="#10261d" ')+at(x-sw*s,cy,s,b.d,'fill="#10261d" '); }
