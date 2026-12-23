@@ -9,18 +9,9 @@ android {
         versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
         versionName "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
     }
-    signingConfigs {
-        // Fixed key kept in the repo so each new build installs over the old one.
-        musahhihKey {
-            storeFile file('musahhih.keystore')
-            storePassword 'musahhih'
-            keyAlias 'musahhih'
-            keyPassword 'musahhih'
-        }
-    }
     buildTypes {
-        release { minifyEnabled false; signingConfig signingConfigs.musahhihKey }
-        debug { signingConfig signingConfigs.musahhihKey }
+        // بلا توقيع: يُوقَّع خارج GitHub بمفتاح لا يدخل المستودع
+        release { minifyEnabled false }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
