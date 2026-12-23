@@ -94,8 +94,8 @@ window.Gharib = (() => {
   }
   function load() {
     if (IDX) return Promise.resolve(IDX); if (LOADING) return LOADING;
-    LOADING = raw().then(t => { const j = JSON.parse(t); VERSION = (j.license && j.license.version) || ''; const m = new Map();
-      for (const e of j.data || []) { const k = e.surah + ':' + e.ayah; let L = m.get(k) || []; for (const b of e.meanings || []) for (const w of b.words || []) L.push(clean({ b: b.book_info.id, name: b.book_info.name, author: b.book_info.author, t: w.text, m: w.meaning }, k));
+    LOADING = raw().then(t => { const j = JSON.parse(t), BI = new Map(); VERSION = (j.license && j.license.version) || ''; const m = new Map();
+      for (const e of j.data || []) { const k = e.surah + ':' + e.ayah; let L = m.get(k) || []; for (const b of e.meanings || []) BI.set(b.book_info.id, b.book_info); for (const r of FIX.add || []) if (r[1] === k && BI.has(r[0])) L.push({ b: r[0], name: BI.get(r[0]).name, author: BI.get(r[0]).author, t: r[2], m: r[3] }); for (const b of e.meanings || []) for (const w of b.words || []) L.push(clean({ b: b.book_info.id, name: b.book_info.name, author: b.book_info.author, t: w.text, m: w.meaning }, k));
         L = L.filter(x => x.m && x.h !== 2); L.sort((x, y) => ORDER.indexOf(x.b) - ORDER.indexOf(y.b)); m.set(k, L); }
       IDX = m; return m; }).catch(e => { LOADING = null; throw e; });
     return LOADING;
