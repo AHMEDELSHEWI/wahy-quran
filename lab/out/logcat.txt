@@ -1,0 +1,60 @@
+12-23 15:51:33.504  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.543  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.543  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.544  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.600  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.602  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.603  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.629  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.630  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.630  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.660  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.661  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.661  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.693  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.699  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.699  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.751  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.752  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.752  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.766  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.779  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.779  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.796  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.798  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.799  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.818  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.819  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.820  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.881  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.883  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.884  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.921  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.921  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.979  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:33.980  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.005  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.055  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.056  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.058  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.109  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.115  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.115  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.168  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.174  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.175  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.222  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.226  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:34.227  3254  3254 I chromium: [INFO:CONSOLE(60)] "Uncaught (in promise) TypeError: Failed to fetch", source: http://localhost:8123/wahy-quran/musahhih/sw.js (60)
+12-23 15:51:39.935   525  2417 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.ahmedelshewi.musahhih; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=io.github.ahmedelshewi.musahhih/.RecService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-23 15:51:39.954   525  1523 D ConnectivityService: requestNetwork for uid/pid:10192/3254 activeRequest: null callbackRequest: 124 [NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.ahmedelshewi.musahhih UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-23 15:51:39.956   525   758 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.ahmedelshewi.musahhih UnderlyingNetworks: Null] ]
+12-23 15:51:39.956   525   758 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.ahmedelshewi.musahhih UnderlyingNetworks: Null] ]
+12-23 15:51:39.956   525   758 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.ahmedelshewi.musahhih UnderlyingNetworks: Null] ]
+12-23 15:51:39.956   525   758 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: io.github.ahmedelshewi.musahhih UnderlyingNetworks: Null] ]
+12-23 15:51:45.459   525   578 I AppsFilter: interaction: PackageSetting{677ee06 io.github.ahmedelshewi.musahhih/10192} -> PackageSetting{3c17d7e com.google.android.apps.messaging/10129} BLOCKED
+12-23 15:51:45.459   525   578 I AppsFilter: interaction: PackageSetting{677ee06 io.github.ahmedelshewi.musahhih/10192} -> PackageSetting{b1302df com.google.android.contacts/10154} BLOCKED
+12-23 15:51:48.736   525   578 I AppsFilter: interaction: PackageSetting{677ee06 io.github.ahmedelshewi.musahhih/10192} -> PackageSetting{2166afc com.google.android.apps.messaging/10129} BLOCKED
+12-23 15:51:50.623   525   538 I AppsFilter: interaction: PackageSetting{677ee06 io.github.ahmedelshewi.musahhih/10192} -> PackageSetting{51d5132 com.google.android.settings.intelligence/10118} BLOCKED
+12-23 15:51:54.278   525   578 I AppsFilter: interaction: PackageSetting{677ee06 io.github.ahmedelshewi.musahhih/10192} -> PackageSetting{5051f96 com.google.android.as/10124} BLOCKED
+12-23 15:52:02.737   525   578 I AppsFilter: interaction: PackageSetting{677ee06 io.github.ahmedelshewi.musahhih/10192} -> PackageSetting{4afe882 com.google.android.as/10124} BLOCKED
