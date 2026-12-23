@@ -716,7 +716,7 @@ function draw(){ const d=dlg(); const kb=kub(); R=null; head(); const O=d.queryS
   load(kb?FILEK:FILE).then(D=>{ if(kb!==kub()) return; R=K.compute(D,words(S),MASK(),SYS()); const I=itemsH(); let wr=0, all=0, bad=!R.ok; R.items.forEach(it=>{ const m=Y().unsym(Y().sym(msk(it),kb),kb); if(m!==msk(it)) bad=true; else { wr+=pop(m); all|=m; } }); const N=pop(LIM()); if(wr!==R.pairs||all!==LIM()) bad=true;
     const P=places(), i=P.findIndex(samePl);
     let h=(P.length>1&&i>=0?'<div class="ok">المقطع في '+cnt(P.length,['موضع واحد','موضعين','مواضع','موضعًا','موضع'])+' <button data-pl="'+(i+1)%P.length+'">الموضع التالي</button></div>':'')
-      +'<div class="ok">الأصل رواية حفص، ولا يُذكر إلا ما خالفها.</div><div id="jamX"></div>'+I
+      +'<div class="ok">الأصل رواية حفص، ولا يُذكر إلا ما خالفها. <button onclick="JamWays.open()">طرق الجمع</button></div><div id="jamX"></div>'+I
       +'<div class="mz">'+(bad?'<b class="er">لم يكتمل التحقق من هذا المقطع، فلا تعتمد عليه.</b>':'<span>الأوجه المكتوبة: '+AR(wr)+'، والمنصوصة: '+AR(R.pairs)+' ✓</span><span>'+(kb?'الطرق: ':'الرواة: ')+AR(pop(all))+' من '+AR(N)+' ✓</span>')+'</div>';
     h+='<div class="nt">اضغط أي كلمة لترى شاهدها، ورمز القارئ لترى اسمه وقراءته كاملة.<details><summary>ما لا يشمله الجمع</summary>لا يشمل العارضَ للسكون، ولا الرومَ والإشمام في غير وقف حمزة وهشام، '+(kb?'ولا مراتبَ المد غير الثلاث، ولا التكبير. وضُبط تركيب الأوجه على «مختصر قواعد التحرير» لجابر المصري و«فريدة الدهر» لمحمد إبراهيم سالم':'ولا مدَّ عاصم خمسًا')+'. وما كُتب عليه «للمراجعة» فيه تفصيل، فاعرضه على شيخك.</details></div>';
     O.innerHTML=h; bar2(); keyB(); showEv(); }).catch(e=>{ if(window.console) console.error(e); O.innerHTML='<div class="ok">تعذّر تحميل بيانات الجمع، فتأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; }); }
@@ -803,7 +803,7 @@ const LIVE=true; if(LIVE||/[?&]jam/.test(location.search)) if(!add()) document.a
 (function(){ const m=/[?&]jam=([\d:]+)/.exec(location.search); if(!m) return; if(/[?&]kubra/.test(location.search)) S.m=KUB; const v=m[1].split(':').map(Number);
   const t=setInterval(()=>{ if(!C()||!C().ayat||!C().ayat()||!C().ayat().length||!window.Adawat) return; clearInterval(t); open({s:v[0],a1:v[1]||1,w1:v[2]||0,a2:v[3]||v[1]||1,w2:v[4]==null?null:v[4]}); },300); })();
 if(/[?&]jmus=1/.test(location.search)){ const t=setInterval(()=>{ if(!C()||!C().ayat||!C().ayat()||!C().ayat().length||!C().setX) return; clearInterval(t); setTimeout(()=>MJ.on(),1200); },300); }   // رابط مباشر للتجربة
-return {open,btn,words,state:S,mushaf:MJ,_:{S,KUB,SEVEN,SYS,LIM,load,file:()=>kub()?FILEK:FILE,whoH,bayts,sharh,sura,A,W,AR,esc,css}};
+return {open,btn,words,state:S,mushaf:MJ,_:{fsg:FILE,S,KUB,SEVEN,SYS,LIM,load,file:()=>kub()?FILEK:FILE,whoH,bayts,sharh,sura,A,W,AR,esc,css}};
 })();
 /* اختبار القراءات (الجزء الرابع من طلبه: «نعم، بهذا الترتيب»): أسئلة من بيانات الجمع نفسها، وشاهد كل جواب من المتن.
    ثلاثة أسئلة: كيف يقرأ فلان هذه الكلمة، ومن يقرؤها هكذا، وما البند التالي في الجمع. */
@@ -929,17 +929,36 @@ return {open}; })();
    الصور من أرشيف الإنترنت عبر TafScan، ومواضع الآيات في data/jambooks.json (صنعها jb-builder.html). */
 window.JamBooks=(function(){
 'use strict';
-const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks.json?v=6';
+const C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), FILE='data/jambooks.json?v=7';
 const vols=(L,o)=>L.map((n,i)=>[n,o?o[i]:-1]);
+const J3={item:'jam-3-qeraat',br:['ia600400','ia800400'],dir:'/7/items/jam-3-qeraat'}, seq=(a,b)=>Array.from({length:b-a+1},(x,i)=>a+i), MZ='منازل السائرين جمع القراءات العشر الصغرى';
 const B={
  minah:{slug:'jam-minah',t:'المنح الإلهية',g:'السبع',s:{item:'fp38375_202503',br:['ia601403','ia801403'],dir:'/8/items/fp38375_202503',pv:['1–2',3,4,5,6,7,8,9,10,11],st:['01-02_38375','03_142941','04_142942','05_142943','06_142944','07_142945','08_142946','09_142947','10_142948','11_142949'],name:'المنح الإلهية في جمع القراءات السبع من طريق الشاطبية',ed:'خالد بن محمد الحافظ العلمي، مكتبة دار الزمان'}},
  futuh:{slug:'jam-futuh',t:'الفتوح الباهرة',g:'العشر الصغرى',s:{item:'1_20260701_20260701_0444',br:['ia802809','ia902809'],dir:'/22/items/1_20260701_20260701_0444',pv:[1,2,3,4,5,6],of:[0,-1,-1,-1,-1,-1],st:[1,2,3,4,5,6].map(n=>'الفتوح الباهرة في جمع القراءات العشر المتواترة، ج'+n+' - علي بن عبد المنعم صالح فرج۔عربی۔حق'),name:'الفتوح الباهرة في جمع القراءات العشر المتواترة',ed:'علي بن عبد المنعم صالح فرج، دار خير زاد، الطبعة الأولى'}},
  farida:{slug:'jam-farida',t:'فريدة الدهر',g:'العشر الكبرى',s:{item:'FP66545',br:['ia800400','ia600400'],dir:'/0/items/FP66545',pv:[2,3,4],st:['fridad2','fridad3','fridad4'],name:'فريدة الدهر في تأصيل وجمع القراءات العشر',ed:'محمد إبراهيم محمد سالم، دار البيان العربي'}},
  ghayth:{slug:'jam-ghayth',t:'غيث النفع',g:'السبع',s:{item:'0767Pdf14',br:['ia800707','ia600707'],dir:'/0/items/0767Pdf14',stem:'0767  اقرا اونلاين كتاب    pdf   غيث النفع في القراءات السبع 1-4',off:0,mv:l=>l>=773&&l<=776?l+8:l>=777&&l<=784?l-4:l,pn:l=>l-(l<683?1:l<1015?2:l<1291?3:l<1294?4:5),name:'غيث النفع في القراءات السبع',ed:'علي النوري الصفاقسي، تحقيق سالم بن غرم الله الزهراني، جامعة أم القرى'}},
- budur:{slug:'jam-budur',t:'البدور الزاهرة',g:'العشر الصغرى',s:{item:'aoo_201802',br:['ia801806','ia601806'],dir:'/26/items/aoo_201802',stem:'البدور الزاهرة في القراءات العشر المتواترة',off:0,name:'البدور الزاهرة في القراءات العشر المتواترة',ed:'عبد الفتاح القاضي'}}};
+ budur:{slug:'jam-budur',t:'البدور الزاهرة',g:'العشر الصغرى',s:{item:'aoo_201802',br:['ia801806','ia601806'],dir:'/26/items/aoo_201802',stem:'البدور الزاهرة في القراءات العشر المتواترة',off:0,name:'البدور الزاهرة في القراءات العشر المتواترة',ed:'عبد الفتاح القاضي'}},
+ taibah:{slug:'jam-taibah',t:'مصحف الجمع لجامعة طيبة',g:'العشر الصغرى',s:{...J3,pv:[1,2,3],im:1,st:['1- مصحف جمع القراءات العشر الصغرى إلى آخر التوبة','2- مصحف جمع القراءات العشر الصغرى  إلى آخر العنكبوت','3-  مصحف جمع القراءات العشر الصغرى إلى آخر القرآن'],name:'مصحف جمع القراءات العشر الصغرى',ed:'جامعة طيبة بالمدينة المنورة، تفريغ أريج عبد الحميد وأختيها'}},
+ anwar:{slug:'jam-anwar',t:'الأنوار السنية',g:'العشر الصغرى',s:{...J3,pv:seq(1,30),im:1,st:seq(1,30).map(n=>String(n).padStart(3,'0')+'- الأنوار السنية فى جمع الأى من الدرة والشاطبية'),name:'الأنوار السنية في جمع الآي من الدرة والشاطبية',ed:'ممدوح مصطفى عبد الغني وفاطمة جودة شعلان'}},
+ manarat:{slug:'jam-manarat',t:'منارة السائرين',g:'العشر الصغرى',s:{...J3,pv:seq(1,27),im:1,st:['الفاتحة والبقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال والتوبة','يونس','هود','يوسف','الرعد وابراهيم','الحجر والنحل','الاسراء والكهف','مريم وطه','الأنبياء والحج','المؤمنون والنور والفرقان','الشعراء والنمل والقصص','العنكبوت للسجدة','الأحزاب وسبا وفاطر','يس والصافات وص','الزمر وغافر وفصلت','جزء 25','جزء 26','جزء 27','جزء 28','جزء 29','جزء 30'].map((x,i)=>(i+1)+(i===10?' ':'')+'- '+MZ+(i===17?' ':'  ')+x),name:'منارة السائرين في جمع القراءات العشر الصغرى',ed:'كوثر عبد الفتاح الخولي'}},
+ binali:{slug:'jam-binali',t:'الجمع بالقراءات العشر',g:'العشر الصغرى',s:{...J3,pv:seq(1,26),im:1,st:['01 البقرة 001-141','02 البقرة 142-252','03 البقرة 253-286','04 سورة آل عمران','05 سورة النساء','06 سورة المائدة','07 سورة الأنعام','08 سورة الأعراف','09 سورة الأنفال','10-11 سورة التوبة','11 سورة يونس','12 سورة هود','13 سورة يوسف الرعد وإبراهيم','14 سورتي الحجر والنحل','15 سورتي الإسراء والكهف','16 سورتي مريم وطه','17 سورتي الأنبياء والحج','18 سورتي المؤمنون والنور','19-20 من سورة الفرقان إلى سورة العنكبوت','21 سورة الروم لقمان والسجدة','22 سورة الأحزاب سبأ وفاطر','23-24 من سورة ياس إلى سورة الجاثية','25-26-27 من سورة الأحقاف إلى سورة الحديد','28 جزء قد سمع','29 جزء تبارك','30 جزء عم'],name:'الجمع بالقراءات العشر',ed:'عبد الكريم بن الحبيب بنعلي'}},
+ jamis:{slug:'jam-jamis',t:'جامع القراءات',g:'العشر الصغرى',s:{item:'8_20260119_20260119',br:['ia801402','ia601402'],dir:'/25/items/8_20260119_20260119',pv:seq(1,8),im:1,st:seq(1,8).map(n=>'جامع القراءات، ج'+n+'، مطبوع، تأليف الشيخ عبد الحميد شانوحة'),name:'جامع القراءات',ed:'عبد الحميد شانوحة'}},
+ zubda:{slug:'jam-zubda',t:'زبدة العرفان',g:'العشر الصغرى',s:{item:'1_20260708_20260708_2232',br:['ia800401','ia600401'],dir:'/33/items/1_20260708_20260708_2232',pv:[1,2],of:[0,0],st:['زبدة العرفان في وجوه القرآن 1','زبدة العرفان في وجوه القرآن 2'],name:'زبدة العرفان في وجوه القرآن',ed:'حامد بن عبد الفتاح البالوي، تحقيق مصطفى آتيلا أقدمير'}},
+ tayebat:{slug:'jam-tayebat',t:'الطيبات',g:'العشر الكبرى',s:{item:'Tayebat',br:['ia600702','ia800702'],dir:'/28/items/Tayebat',pv:seq(1,6),im:1,st:seq(1,6).map(n=>'0'+n+'_Tayebat'),name:'الطيبات في جمع الآيات بتحريرات الزيات',ed:'عزة أيوب'}},
+ jamik:{slug:'jam-jamik',t:'جامع القراءات الطيبة',g:'العشر الكبرى',s:{item:'4_20260119_20260119_1514',br:['ia600509','ia800509'],dir:'/33/items/4_20260119_20260119_1514',pv:seq(1,11),im:1,st:seq(1,11).map(n=>'جامع القراءات الطيبة، ج'+n+'، مطبوع، تأليف الشيخ عبد الحميد شانوحة'),name:'جامع القراءات من طريق الطيبة',ed:'عبد الحميد شانوحة'}},
+ bushra:{slug:'jam-bushra',t:'البشرى',g:'العشر الكبرى',s:{item:'00463-pdf-14',br:['ia600403','ia800403'],dir:'/34/items/00463-pdf-14',stem:'00463 كتاب     pdf  الشيخ  محمد  نبهان المصري      14- البشرى في تيسير القراءات العشر الكبرى للشيخ محمد نبهان مصري رحمه الله',off:-1,name:'البشرى في تيسير القراءات العشر الكبرى',ed:'محمد نبهان مصري'}},
+ sayyad:{slug:'jam-sayyad',t:'جمع العشر من الطيبة',g:'العشر الكبرى',end:'هذا الكتاب إلى آخر سورة النحل، ولم يوجد ما بعدها.',s:{item:'q_kobra_3_201908',br:['ia600405','ia800405'],dir:'/10/items/q_kobra_3_201908',pv:seq(1,14),im:1,st:['ـ_الجزء_الأول','ـ_الجزء_الثاني','ـ_الجزء_الثالث','ـ_الجزء_الرابع','ـ_الجزء_االخامس','ـ_الجزء_السادس','ـ_الجزء_السابع','ـ_الجزء_الثامن','ـ_الجزء_التاسع','ـ_الجزء_العاشر','الجزء_الحادي_عشر','الجزء_الثاني_عشر','الجزء_الثالث_عشر','الجزء_الرابع_عشر'].map((x,i)=>String(i+1).padStart(2,'0')+'_جمع_القراءات_العشر_من_طرق_طيبة_النشر_'+x),name:'جمع القراءات العشر من طرق طيبة النشر',ed:'محمود حسنين عطا الصياد'}},
+ adwa:{slug:'jam-adwa',t:'أضواء الفجر',g:0,n:72,s:{...J3,stem:'أضواء الفجر في جمع القراءات العشر',off:0,im:1,name:'أضواء الفجر في جمع القراءات العشر، الجزء الأول',ed:'عبد الحميد يوسف منصور'}},
+ qawaid:{slug:'jam-qawaid',t:'قواعد جمع الطيبة',g:0,n:162,s:{item:'20200630_20200630_0453',br:['ia601901','ia801901'],dir:'/15/items/20200630_20200630_0453',stem:'كتاب قواعد جمع طيبة النشر فى القراءات العشر',off:0,im:1,name:'قواعد جمع طيبة النشر في القراءات العشر',ed:'حسين محمد محمد العشري'}},
+ nur:{slug:'jam-nur',t:'نور القمرين',g:0,n:90,s:{item:'alfirdwsiy142457424247427il_201703',br:['ia800909','ia600909'],dir:'/14/items/alfirdwsiy142457424247427il_201703',stem:'نور القمرين في جمع البصريين اعداد الفقير إلى عفو ربه علي عبد المنعم صالح',off:0,im:1,name:'نور القمرين في جمع البصريين',ed:'علي بن عبد المنعم صالح'}},
+ hady:{slug:'jam-hady',t:'هدي الأحباب',g:0,n:95,s:{item:'alfirdwsi4742474572574427y12ail_201703',br:['ia800803','ia600803'],dir:'/27/items/alfirdwsi4742474572574427y12ail_201703',stem:'هدي الأحباب في جمع الأصحاب من الطيبة اعداد الفقير إلي عفو ربه علي بن عبد المنعم صالح',off:0,im:1,name:'هدي الأحباب في جمع الأصحاب من الطيبة',ed:'علي بن عبد المنعم صالح'}},
+ umda:{slug:'jam-umda',t:'عمدة الخلان',g:0,n:568,o:7,s:{item:'pdf_0324',br:['ia802800','ia902800'],dir:'/16/items/pdf_0324',stem:'pdf_0324',off:6,name:'عمدة الخلان في إيضاح زبدة العرفان',ed:'محمد أمين أفندي، طبعة قديمة'}}};
+// كتب لا تُنسخ هنا: تُباع، أو يمنع أصحابها نسخها
+const SOLD=[['الجواهر الخالدة، ومشرق اليسر، والكنوز الثمينة','أنور صبحي عابدين','تُباع في موقعه alanwaar.net'],['البسط في القراءات العشر','سمر العشا','تمنع مؤلفته نسخه'],['النجوم المنيرة','مالك جليدان','يمنع مؤلفه تصويره إلا بإذن مكتوب'],['التحفة المرضية','محمد إبراهيم سالم','دار البيان العربي'],['الطريقة المثلى في جمع القراءات العشر الصغرى','يسري طه العبد','دار خير زاد'],['إتحاف المهرة في جمع العشرة','قدري بن محمد','حقوق الطبع لمؤلفه']];
+const GR=[['السبع','السبع'],['العشر الصغرى','العشر الصغرى'],['العشر الكبرى','العشر الكبرى'],[0,'تُفتح من أولها']];
 let IX=null, D=null, cur=null, V=null;
-const N='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-async function index(){ if(IX) return IX; const r=await fetch(FILE); if(!r.ok) throw new Error(r.status); const j=await r.json(); for(const k in j){ const x=j[k], P=[]; let p=x.o||0; for(let i=0;i<x.d.length;i++){ p+=N.indexOf(x.d[i]); P.push([p,N.indexOf(x.y[i])/50,N.indexOf(x.s[i/5|0])>>(i%5)&1]); } x.P=P; x.all=x.n.reduce((a,b)=>a+b,0);
+const N='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_.~!*()+=:@';
+async function index(){ if(IX) return IX; const r=await fetch(FILE); if(!r.ok) throw new Error(r.status); const j=await r.json(); for(const k in B) if(!j[k]) j[k]={n:[B[k].n],d:'',fix:1}; for(const k in j){ const x=j[k], P=[]; let p=x.o||0; if(!B[k]){ delete j[k]; continue; } if(x.fix) C().ayat().forEach(()=>P.push([B[k].o||0,0,1])); for(let i=0;i<x.d.length;i++){ p+=N.indexOf(x.d[i]); P.push([p,N.indexOf(x.y[i])/50,N.indexOf(x.s[i/5|0])>>(i%5)&1]); } x.P=P; x.all=x.n.reduce((a,b)=>a+b,0);
     const T=window.TafScan.BOOKS, b=B[k], s=b.s; if(!T[b.slug]) T[b.slug]=s.st?Object.assign({vols:vols(x.n,s.of),vstem:v=>s.st[v-1]},s):Object.assign({last:x.n[0]},s); }
   return IX=j; }
 // رقم الصفحة في الكتاب كله إلى مجلدها وصورتها فيه
@@ -953,10 +972,18 @@ function css(){ if(document.getElementById('jamBkC')) return; const e=document.c
 #jamBk .t small{display:block;font-size:13.5px;color:var(--soft);font-weight:400}
 #jamBk .t button,#jamBk .pv{font:inherit;font-size:15px;min-height:42px;padding:4px 12px;border-radius:12px;border:1px solid #cfe3d6;background:#fff;color:#1f5f35}
 #jamBk .t button:disabled{opacity:.35}
-#jamBk .g{display:grid;grid-template-columns:repeat(5,auto);margin:0 10px 7px;border:1px solid #cfe3d6;border-radius:14px;overflow:hidden}
-#jamBk .g button{font:inherit;font-size:14px;line-height:1.35;border:0;border-radius:0;padding:5px 2px;background:#fff;color:#1f5f35}
-#jamBk .g small{display:block;font-size:12px}
-#jamBk .g button[aria-pressed=true]{background:var(--green);color:#fff}
+#jamBk .g{display:flex;gap:6px;margin:0 10px 7px}
+#jamBk .g button{font:inherit;font-size:15px;min-height:40px;border:1px solid #cfe3d6;border-radius:12px;padding:3px 12px;background:#fff;color:#1f5f35}
+#jamBk .g button:first-child{flex:1;text-align:start;font-weight:600}
+#jamBk .g button[aria-expanded=true]{background:var(--green);color:#fff}
+#jamBk .l{flex:1;min-height:0;overflow:auto;border-top:1px solid var(--line);padding:2px 10px 10px}
+#jamBk.ls .v{display:none}#jamBk:not(.ls) .l{display:none}
+#jamBk .l h4{margin:7px 2px 4px;font-size:14px;color:var(--soft);font-weight:600}
+#jamBk .l div{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#jamBk .l button{font:inherit;font-size:15px;font-weight:600;line-height:1.3;min-height:42px;border:1px solid #cfe3d6;border-radius:11px;padding:2px 10px;background:#fff;color:#1f5f35;text-align:start;overflow:hidden}
+#jamBk .l button small{display:block;font-size:12.5px;font-weight:400;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#jamBk .l button[aria-pressed=true]{background:var(--green);color:#fff}#jamBk .l button[aria-pressed=true] small{color:#fff}
+#jamBk .l p{margin:0;padding:8px 2px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.55}#jamBk .l p small{display:block;font-size:14px;color:var(--soft)}
 #jamBk .v{flex:1;overflow:auto;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #jamBk .pv{display:block;margin:8px auto}
 #jamBk .p{position:relative;max-width:860px;margin:0 auto;aspect-ratio:.69;border-bottom:1px solid var(--line);cursor:zoom-in;background:#fff}
@@ -967,12 +994,15 @@ function css(){ if(document.getElementById('jamBkC')) return; const e=document.c
 #jamBk .m{position:absolute;right:0;width:6px;height:7%;background:var(--green);border-radius:4px 0 0 4px}
 #jamBk .n{padding:24px;text-align:center;font-size:16px;color:var(--soft)}`; document.head.appendChild(e); }
 function dlg(){ if(D) return D; css(); D=document.createElement('dialog'); D.id='jamBk'; D.setAttribute('aria-label','كتب جمع القراءات');
-  D.innerHTML='<div class="t"><button data-go="-1">السابقة</button><span></span><button data-go="1">التالية</button><button data-x="1" aria-label="إغلاق">✕</button></div><div class="g"></div><div class="v"></div>';
+  D.innerHTML='<div class="t"><button data-go="-1">السابقة</button><span></span><button data-go="1">التالية</button><button data-x="1" aria-label="إغلاق">✕</button></div><div class="g"></div><div class="l"></div><div class="v"></div>';
   document.body.appendChild(D); V=D.querySelector('.v');
-  D.addEventListener('click',e=>{ const b=e.target.closest('button,.p'); if(!b) return; const x=b.dataset; if(x.x) D.close(); else if(x.go) show(cur.i+(+x.go)); else if(x.b){ cur.k=x.b; try{ localStorage.setItem('mus.jamBk',cur.k); }catch(q){} show(cur.i); } else if(x.up) up();
+  D.addEventListener('click',e=>{ const b=e.target.closest('button,.p'); if(!b) return; const x=b.dataset; if(x.x) D.close(); else if(x.ls){ if(x.ls==='1') D.classList.toggle('ls'); list(); } else if(x.sold) list(1,1); else if(x.wy) JamWays.open(); else if(x.go) show(cur.i+(+x.go)); else if(x.b){ D.classList.remove('ls'); cur.k=x.b; try{ localStorage.setItem('mus.jamBk',cur.k); }catch(q){} show(cur.i); } else if(x.up) up();
     else if(b.classList.contains('er')) pics(b); else if(b.classList.contains('on')){ const o=TafScan.BOOKS[b._at.slug]; if(b._at.n) o.off=b._at.l-b._at.n; TafScan.zoom(b._at.slug,b._at.l); } });
-  V.addEventListener('scroll',()=>{ if(!cur) return; more(); title(); },{passive:true}); return D; }
-function page(g){ const p=document.createElement('div'); p.className='p w'; p.dataset.g=g; p._at=at(cur.k,g); const q=IX[cur.k].P[cur.i]; if(q[0]===g&&q[2]){ const m=document.createElement('i'); m.className='m'; m.style.top=Math.max(0,q[1]*100-1)+'%'; p.append(m); } return p; }
+  V.addEventListener('scroll',()=>{ if(!cur||cur.none) return; more(); title(); },{passive:true}); return D; }
+function list(z,sold){ const L=D.querySelector('.l'); D.querySelector('.g button').setAttribute('aria-expanded',D.classList.contains('ls'));
+  L.innerHTML=sold?'<h4>لا تُنسخ هنا، لأنها تُباع أو يمنع أصحابها نسخها</h4>'+SOLD.map(x=>'<p>'+x[0]+'<small>'+x[1]+'، '+x[2]+'</small></p>').join('')+'<h4></h4><div><button data-ls="2">رجوع إلى الكتب</button></div>'
+   :GR.map(([g,t])=>'<h4>'+t+'</h4><div>'+Object.keys(B).filter(k=>B[k].g===g).map(k=>'<button data-b="'+k+'" aria-pressed="'+(k===cur.k)+'">'+B[k].t+'<small>'+B[k].s.ed.split('،')[0]+'</small></button>').join('')+(g===0?'<button data-sold="1">كتب لا تُنسخ<small>تُباع أو يُمنع نسخها</small></button>':'')+'</div>').join(''); L.scrollTop=0; }
+function page(g){ const p=document.createElement('div'); p.className='p w'; p.dataset.g=g; p._at=at(cur.k,g); const q=IX[cur.k].P[cur.i]; if(q[0]===g&&q[2]&&!IX[cur.k].fix){ const m=document.createElement('i'); m.className='m'; m.style.top=Math.max(0,q[1]*100-1)+'%'; p.append(m); } return p; }
 async function pics(p){ p.classList.remove('er'); p.classList.add('w'); const {slug,l}=p._at; let im=p.querySelector('img'), ok=false; if(!im){ im=document.createElement('img'); im.alt='صفحة الكتاب'; im.style.display='none'; p.prepend(im); }
   for(const big of [0,1]){ if(!p.isConnected) return; try{ const r=await TafScan._.pic(slug,l,big); if(!p.isConnected) return; if(im.src!==r.u){ if(r.c) im.crossOrigin='anonymous'; const h=V.scrollTop, o=p.offsetHeight, above=p.getBoundingClientRect().bottom<V.getBoundingClientRect().top; const sh=()=>{ im.style.display=''; p.classList.remove('w'); p.classList.add('on'); if(!cur.moved) place(); else if(above) V.scrollTop=h+p.offsetHeight-o; }; im.onload=sh; im.src=r.u; } ok=true; }catch(e){} }
   if(!ok) p.classList.add('er'); }
@@ -981,15 +1011,81 @@ function place(){ const q=IX[cur.k].P[cur.i], p=V.querySelector('[data-g="'+q[0]
 function more(){ const x=IX[cur.k]; while(cur.hi<x.all-1&&(cur.hi<cur.to||V.scrollHeight-V.scrollTop-V.clientHeight<V.clientHeight*1.5)&&V.children.length<60){ const p=page(++cur.hi); V.append(p); pics(p); } }
 function up(){ if(cur.lo<=0) return; cur.moved=1; const h=V.scrollHeight, t=V.scrollTop, p=page(--cur.lo); V.querySelector('.pv').after(p); V.scrollTop=t+V.scrollHeight-h-Math.min(p.offsetHeight,V.clientHeight*.8); pics(p); if(cur.lo<=0) V.querySelector('.pv').remove(); }
 function title(){ const top=V.getBoundingClientRect().top+V.clientHeight*.3; let p=null; for(const x of V.querySelectorAll('.p')){ if(x.getBoundingClientRect().top<=top) p=x; } if(!cur.moved) p=V.querySelector('[data-g="'+IX[cur.k].P[cur.i][0]+'"]'); p=p||V.querySelector('.p'); if(!p) return; const S=TafScan.BOOKS[p._at.slug], y=C().ayat()[cur.i], q=IX[cur.k].P[cur.i];
-  const h=C().D().names[y.s-1]+' '+AR(y.a)+' <small>'+(S.v?'المجلد '+AR(S.pv[S.v-1])+'، ':'')+'صفحة '+AR(p._at.n||p._at.l-S.off)+(q[2]?'':'، والموضع تقريبي')+'</small>', e=D.querySelector('.t span'); if(e._h!==h){ e._h=h; e.innerHTML=h; } }
-function show(i){ const L=C().ayat(); if(i<0||i>=L.length) return; cur={k:cur.k,i,moved:0}; const P=IX[cur.k].P, g=P[i][0]; cur.lo=cur.hi=g; cur.to=Math.min(g+3,i+1<P.length?P[i+1][0]:g);
-  D.querySelector('.g').innerHTML=Object.keys(B).map(k=>'<button data-b="'+k+'" aria-pressed="'+(k===cur.k)+'">'+B[k].t+' <small>'+B[k].g+'</small></button>').join('');
-  D.querySelector('[data-go="-1"]').disabled=i===0; D.querySelector('[data-go="1"]').disabled=i===L.length-1;
+  const h=(IX[cur.k].fix?B[cur.k].t:C().D().names[y.s-1]+' '+AR(y.a))+' <small>'+(S.v?'المجلد '+AR(S.pv[S.v-1])+'، ':'')+(S.im?'صورة ':'صفحة ')+AR(p._at.n||p._at.l+(S.im?1:-S.off))+(!q||q[2]?'':'، والموضع تقريبي')+'</small>', e=D.querySelector('.t span'); if(e._h!==h){ e._h=h; e.innerHTML=h; } }
+function show(i){ const L=C().ayat(); if(i<0||i>=L.length) return; const x=IX[cur.k], P=x.P; D.classList.remove('ls'); cur={k:cur.k,i,moved:0};
+  D.querySelector('.g').innerHTML='<button data-ls="1" aria-expanded="false">'+B[cur.k].t+(B[cur.k].g?'، <small>'+B[cur.k].g+'</small>':'')+' ▾</button><button data-wy="1">طرق الجمع</button>';
+  D.querySelector('[data-go="-1"]').disabled=i===0||!!x.fix; D.querySelector('[data-go="1"]').disabled=i===L.length-1||!!x.fix;
+  if(!P[i]){ const y=L[i], k=cur.k; cur=null; const e=D.querySelector('.t span'); e.innerHTML=e._h=C().D().names[y.s-1]+' '+AR(y.a); V.innerHTML='<div class="n">'+(B[k].end||'')+'</div>'; cur={k,i,moved:1,none:1}; return; }
+  const g=P[i][0]; cur.lo=cur.hi=g; cur.to=Math.min(g+3,i+1<P.length?P[i+1][0]:g);
   V.innerHTML=g>0?'<button class="pv" data-up="1">الصفحة السابقة</button>':''; const p=page(g); V.append(p); place(); pics(p); more(); title(); }
-async function open(s,a,m){ const d=dlg(); let k=m===-1?'farida':m>0?'minah':''; if(!k){ try{ k=localStorage.getItem('mus.jamBk')||''; }catch(e){} if(!/^(minah|budur|ghayth|futuh)$/.test(k)) k='futuh'; }
+async function open(s,a,m,bk){ const d=dlg(); let k=bk||(m===-1?'farida':m>0?'minah':''); if(!k){ try{ k=localStorage.getItem('mus.jamBk')||''; }catch(e){} if(!B[k]||B[k].g===0||B[k].g==='العشر الكبرى') k='futuh'; }
   cur=null; V.innerHTML='<div class="n">جارٍ فتح الكتاب…</div>'; try{ if(!d.open) d.showModal(); }catch(e){ d.setAttribute('open',''); } d.classList.remove('tdrop');
   try{ await index(); }catch(e){ V.innerHTML='<div class="n">يحتاج فهرس الكتاب إلى الاتصال بالإنترنت أول مرة. أغلق وأعد المحاولة.</div>'; return; }
   cur={k}; const i=ord(s,a); if(i>=0) show(i); }
 for(const t of ['touchstart','wheel','pointerdown','keydown']) addEventListener(t,e=>{ if(cur&&D&&D.contains(e.target)&&e.target.closest('.v')) cur.moved=1; },{passive:true,capture:true});
-if(/[?&]jbk=/.test(location.search)){ const m=/[?&]jbk=(\d+):(\d+)(?::(-?\d+))?/.exec(location.search), t=setInterval(()=>{ if(!m||!C()||!C().ayat||!C().ayat()||!C().ayat().length||!window.TafScan) return; clearInterval(t); open(+m[1],+m[2],+(m[3]||0)); },300); }   // رابط مباشر للتجربة
-return {open}; })();
+if(/[?&]jbk=/.test(location.search)){ const m=/[?&]jbk=(\d+):(\d+)(?::(-?\d+))?(?::([a-z]+))?/.exec(location.search), t=setInterval(()=>{ if(!m||!C()||!C().ayat||!C().ayat()||!C().ayat().length||!window.TafScan) return; clearInterval(t); open(+m[1],+m[2],+(m[3]||0),m[4]); },300); }   // رابط مباشر للتجربة
+return {open,AR,B}; })();
+/* طرق الجمع عند أهل الأمصار (طلبه ٢٣ ديسمبر ٢٠٢٦: «وطرق الجمع أهل الشام والمدينة ومصر والمغاربة وغيرهم»):
+   وصف كل طريقة من كتاب مفتوح على صفحته المطبوعة، ومقطع واحد يجمعه البرنامج بكل طريقة. */
+window.JamWays=(function(){
+'use strict';
+const K=window.JamCore, C=()=>window.MushafCtx, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const hm=v=>({item:'qinmrwrch_06',br:['ia800907','ia600907'],dir:'/17/items/qinmrwrch_06',stem:'qinmrwrch_0'+v,off:-1,last:900,name:'قراءة الإمام نافع عند المغاربة، المجلد '+AR(v)});
+const BK={nashr:{item:'35149waq',br:['ia801604','ia601604'],dir:'/3/items/35149waq',stem:'35099',off:-1,last:475,name:'النشر في القراءات العشر، الجزء الثاني'},
+ ghayth:{item:'0767Pdf14',br:['ia800707','ia600707'],dir:'/0/items/0767Pdf14',stem:'0767  اقرا اونلاين كتاب    pdf   غيث النفع في القراءات السبع 1-4',off:1,last:1570,name:'غيث النفع في القراءات السبع'},
+ hadi:{item:'waq45908',br:['ia600408','ia800408'],dir:'/17/items/waq45908',stem:'01_45908',off:-1,last:432,name:'الهادي شرح طيبة النشر، الجزء الأول'},
+ abarat:{item:'waq110515',br:['ia600909','ia800909'],dir:'/19/items/waq110515',stem:'110515',off:-1,last:152,name:'مختصر العبارات لمعجم مصطلحات القراءات'},
+ zubda:{item:'1_20260708_20260708_2232',br:['ia800401','ia600401'],dir:'/33/items/1_20260708_20260708_2232',stem:'زبدة العرفان في وجوه القرآن 1',off:0,last:456,name:'زبدة العرفان في وجوه القرآن، الجزء الأول'},hm4:hm(4),hm5:hm(5)};
+const N='النشر ٢/', G='غيث النفع ';
+const src=(b,p,t)=>[b,p,t];
+const WY=[
+ ['sham','الشام','الجمع بالوقف','يقرأ الراوي الأول إلى وقف يحسن الابتداء بما بعده، ثم يعود إلى أول المقطع لمن لم يندرج معه، قارئًا بعد قارئ، حتى تتم الأوجه.','نسبها ابن الجزري والصفاقسي إلى أهل الشام. وقرأ بها ابن الجزري على عامة شيوخه بمصر والشام.',[['nashr',201,N+'٢٠١'],['ghayth',284,G+'٢٨٤']],'waqf'],
+ ['misr','مصر','الجمع بالحرف','إذا بلغ كلمة فيها خلاف أعادها وحدها حتى يستوفي أوجهها، ثم مضى إلى ما بعدها. وما تعلق بكلمتين، كالمد المنفصل، يُستوفى على الثانية.','نسبها ابن الجزري إلى المصريين، وجمعهم الصفاقسي مع المغاربة. غير أن محيسنًا قرأ على عامر عثمان، وهو من مصر، بالجمع بالوقف.',[['nashr',201,N+'٢٠١'],['ghayth',284,G+'٢٨٤'],['hadi',429,'الهادي ١/٤٢٩']],'harf'],
+ ['maghrib','المغرب','الإرداف','وصف المنجرة المأخوذ به عندهم بأنه مركب من الجمع بالحرف والجمع بالوقف. ولأهل سوس طريقة تخالف أهل الشمال، ولم يُوقف على صفتها.','خالفه الصفاقسي، فنسب إلى المغاربة الجمع بالحرف. ومثال حميتو «إلا أنفسهم» ثلاث مرات: إشباع ورش، ثم إشباع غيره، ثم القصر.',[['hm4',391,'حميتو ٤/٣٩١'],['hm4',400,'حميتو ٤/٤٠٠'],['hm5',75,'حميتو ٥/٧٥'],['abarat',53,'مختصر العبارات ٥٣']],'maghrib'],
+ ['madina','المدينة','مصحف جامعة طيبة','لم يُوقف على كتاب ينسب إلى أهل المدينة طريقة تخصّهم. وفي مصحف الجمع لجامعة طيبة بالمدينة: يبدأ بقالون، ثم يعطف عليه من خالفه.','هذا وصف كتاب معاصر، وليس نسبة إلى أهل المدينة كلهم.',[['*taibah',0,'مصحف الجمع، الآية ٩ من البقرة']],'atf'],
+ ['istanbul','إستانبول','طريق إستانبول وطريق مصر','طريقان في ترتيب المراجع والأوجه: طريق إستانبول لأحمد المسيري، وعمدته «التيسير» ثم «تحبير التيسير». وطريق مصر لعلي المنصوري، وعمدته «الشاطبية» و«الدرة».','لكل طريق مسلكان: الائتلاف والصوفي، والمتقن وعطاء الله. وهي في اختيار الأوجه وترتيبها، فلم يُجمع بها المقطع هنا.',[['zubda',17,'زبدة العرفان ١/١٧'],['zubda',19,'١/١٩'],['zubda',22,'١/٢٢'],['zubda',25,'١/٢٥']],''],
+ ['jazari','ابن الجزري','المركّب من المذهبين','يبدأ بالقارئ وينظر أكثر القراء موافقة له، فإذا بلغ كلمة اختلفا فيها وقف وأخرجه معه، ثم وصل إلى الوقف، وهكذا حتى ينتهي الخلاف.','ثم يبدأ المقطع التالي بمن ختم به، لا بقالون.',[['nashr',201,N+'٢٠١'],['nashr',202,N+'٢٠٢'],['ghayth',285,G+'٢٨٥']],'jazari'],
+ ['safaqusi','الصفاقسي','العطف بالأقرب','يقرأ لقالون إلى الوقف، ومن اندرج معه لا يعيده، ثم يعيد لمن تخلّف، ويقدّم أقربهم خلافًا إلى موضع الوقف، فإن تزاحموا قدّم الأسبق.','بها يجمع هذا البرنامج. وقال محقق «غيث النفع»: هي المعمول بها الآن في أغلب المعاهد. وعدّ الجرمي طريقة ابن الجزري هي المعمول بها.',[['ghayth',284,G+'٢٨٤'],['ghayth',285,G+'٢٨٥'],['hadi',430,'الهادي ١/٤٣٠']],'atf'],
+ ['aya','بالآية','الجمع بالآية','يقرأ الآية إلى آخرها، ثم يعيدها كلها لقارئ بعد قارئ حتى ينتهي الخلاف.','أراد أصحابها السلامة من التركيب، وردّ ابن الجزري بأن كثيرًا من الآيات لا يتم الوقف عليه.',[['nashr',202,N+'٢٠٢'],['abarat',54,'مختصر العبارات ٥٤']],'aya'],
+ ['tanasub','التناسب','ترتيب الماهر','إذا بدأ بالقصر أتى بالمرتبة التي فوقه حتى آخر المراتب، وإذا بدأ بالمد المشبع نزل حتى القصر. وكذلك الفتح ثم التقليل ثم الإمالة.','وشروط الجمع أربعة: رعاية الوقف، والابتداء، وحسن الأداء، وعدم التركيب.',[['nashr',204,N+'٢٠٤'],['abarat',54,'مختصر العبارات ٥٤']],'tanasub']];
+
+const msk=it=>it.m.reduce((m,x)=>m|1<<x.r,0), nm=m=>K.names(m,K.SG), rk=it=>Math.min(...it.m.map(x=>x.r*100+x.k));
+// يُجمع المقطع نفسه بكل طريقة من بيانات الخلاف نفسها: [النص، الحكم، القراء]
+function work(R,kind){ const L=R.loci, T=it=>JamRender(R.words.map(x=>x.t),L,it.p), S=(it,a,b)=>T(it).slice(a,b).filter(Boolean).join(' ');
+  const mz=L.findIndex(l=>l.t.k==='munf'), md=it=>mz<0?'':(it.p[mz]?L[mz].t.o[it.p[mz]-1][0]:L[mz].t.d).split(' ')[0], len=it=>['قصر','توسط','إشباع'].indexOf(md(it)), I=R.items;
+  if(kind==='waqf'||kind==='aya') return I.slice().sort((a,b)=>rk(a)-rk(b)).map(it=>[S(it,0),md(it),nm(msk(it))]);
+  if(kind==='atf'||kind==='jazari') return I.map(it=>[(it.from?'… ':'')+S(it,it.from),md(it),nm(msk(it))]);
+  const col=(z,a,b)=>{ const o=new Map(); I.slice().sort((p,q)=>rk(p)-rk(q)).forEach(it=>{ const k=it.p[z]; if(!o.has(k)) o.set(k,{it,m:0}); o.get(k).m|=msk(it); }); return [...o.values()].map(x=>({t:S(x.it,a,b),d:z===mz?md(x.it):'',n:nm(x.m),l:len(x.it)})); };
+  if(kind==='harf'){ const o=[]; let at=0; const ws=[...new Set(L.map(l=>l.i))]; ws.forEach((w,j)=>{ const z=L.findIndex(l=>l.i===w), two=z===mz, end=j===ws.length-1?R.words.length:w+(two?2:1); col(z,at,end).sort((a,b)=>two?a.l-b.l:0).forEach((x,i)=>o.push([i?x.t.split(' ').slice(w-at).join(' '):x.t,x.d,x.n])); at=end; }); return o; }
+  if(kind==='maghrib'){ const f=it=>it.p.filter((x,z)=>L[z].i<L[mz].i).join(), w=I.find(it=>it.m.some(x=>x.r===1)), g=[f(w)]; I.forEach(it=>{ if(!g.includes(f(it))) g.push(f(it)); }); const a=L[0].i, o=[]; g.forEach((k,j)=>I.filter(it=>f(it)===k).sort((p,q)=>len(q)-len(p)).forEach((it,i)=>{ const s=i?L[mz].i:j?a:0; o.push([(s?'… ':'')+S(it,s),md(it),nm(msk(it))]); })); return o; }
+  if(kind==='tanasub') return col(mz,L[mz].i,R.words.length).sort((a,b)=>a.l-b.l).map(x=>[x.t,x.d,x.n]);
+  return []; }
+
+let D=null, cur='sham', RD=null;
+function css(){ if(document.getElementById('jamWyC')) return; const e=document.createElement('style'); e.id='jamWyC'; e.textContent=`
+#jamW{border:0;padding:0;margin:0 auto;position:fixed;inset:0;width:100%;max-width:680px;height:100vh;height:100dvh;max-height:none;background:#fff;color:#111;overflow:hidden;direction:rtl}
+#jamW[open]{display:flex;flex-direction:column}#jamW::backdrop{background:#fff}
+#jamW button{font:inherit;cursor:pointer;border:1px solid #cfe3d6;background:#fff;color:#1f5f35;border-radius:11px}
+#jamW .t{display:flex;align-items:center;gap:8px;padding:7px 12px;padding-top:calc(7px + env(safe-area-inset-top))}#jamW .t b{flex:1;font-size:18px;color:var(--green)}#jamW .t button{min-height:40px;padding:3px 14px;font-size:15px}
+#jamW .g{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0 12px 6px}#jamW .g button{min-height:36px;font-size:15px;font-weight:600;padding:2px}
+#jamW .g button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+#jamW .b{flex:1;min-height:0;overflow:auto;border-top:1px solid var(--line);padding:5px 14px 10px;font-size:15.5px;line-height:1.65}
+#jamW h3{margin:0;font-size:17px;color:#14532d}#jamW p{margin:0 0 3px}#jamW .k{color:#5b6660;font-size:14.5px;line-height:1.6}
+#jamW .s{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}#jamW .s button{font-size:14px;min-height:34px;padding:2px 10px}
+#jamW .x{border-top:1px solid var(--line);padding-top:4px}#jamW .x h4{margin:0;font-size:14.5px;color:#5b6660;font-weight:600}
+#jamW .r{border-top:1px solid #eef2ef;padding:1px 0 2px;line-height:1.4}#jamW .x h4+.r{border-top:0}
+#jamW .r u{text-decoration:none;font-family:'Amiri Quran Local',serif;font-size:20px;line-height:1.75}#jamW .r i{font-style:normal;color:#1d4ed8;font-size:14px}#jamW .r small{display:block;font-size:14px;color:#14532d;line-height:1.45}`; document.head.append(e); }
+function dlg(){ if(D) return D; css(); D=document.createElement('dialog'); D.id='jamW'; D.setAttribute('aria-label','طرق جمع القراءات');
+  D.innerHTML='<div class="t"><b>طرق جمع القراءات</b><button data-x="1">إغلاق</button></div><div class="g"></div><div class="b"></div>'; document.body.append(D);
+  D.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const x=b.dataset; if(x.x) D.close(); else if(x.w){ cur=x.w; draw(); } else if(x.s){ const [k,p]=x.s.split('|'); if(k[0]==='*') JamBooks.open(2,9,0,k.slice(1)); else { const T=TafScan.BOOKS, s='jw-'+k; if(!T[s]) T[s]=Object.assign({},BK[k]); TafScan.zoom(s,+p+BK[k].off); } } });
+  return D; }
+const seg=(a,b)=>{ const y=C().idx()['2:9'], W=y.u.split(' '); return W.slice(a,b==null?W.length:b+1).map((t,i)=>({s:2,a:9,w:a+i,t})); };
+function draw(){ const d=dlg(), w=WY.find(x=>x[0]===cur); d.querySelector('.g').innerHTML=WY.map(x=>'<button data-w="'+x[0]+'" aria-pressed="'+(x===w)+'">'+x[1]+'</button>').join('');
+  let h='<h3>'+w[2]+'</h3><p>'+w[3]+'</p><p class="k">'+w[4]+'</p><div class="s">'+w[5].map(s=>'<button data-s="'+s[0]+'|'+s[1]+'">'+s[2]+'</button>').join('')+'</div>';
+  if(w[6]){ h+='<div class="x"><h4>المقطع نفسه بهذه الطريقة، جمعه البرنامج بالعشر الصغرى:</h4>'; if(!RD) h+='<p class="k">جارٍ الجمع…</p>'; else { const aya=w[6]==='aya', R=K.compute(RD,aya?seg(0):seg(4,7),0,K.SG); let r=work(R,w[6]); const n=r.length; if(aya) r=r.slice(0,2);
+      h+=r.map((x,i)=>'<div class="r">'+AR(i+1)+'. <u>'+x[0]+'</u>'+(x[1]?' <i>('+x[1]+' المنفصل)</i>':'')+'<small>'+x[2]+'</small></div>').join('');
+      if(aya) h+='<div class="r k">وهكذا حتى تُقرأ الآية كاملة '+AR(n)+' مرة.</div>'; if(w[6]==='jazari') h+='<div class="r k">وافقت هنا طريقة الصفاقسي، ويبدأ ما بعدها بمن ختم به: '+r[n-1][2]+'.</div>'; if(w[6]==='maghrib') h+='<div class="r k">نصّ الكتاب على ترتيب المد وحده، وترتيب الباقي من عمل البرنامج.</div>'; if(w[6]==='tanasub') h+='<div class="r k">أو يُعكس، فيُبدأ بالإشباع ويُختم بالقصر.</div>'; if(!R.ok) h+='<p class="k">لم يكتمل التحقق من هذا المقطع.</p>'; } h+='</div>'; }
+  d.querySelector('.b').innerHTML=h; d.querySelector('.b').scrollTop=0; }
+async function open(k){ if(k) cur=k; const d=dlg(); draw(); try{ if(!d.open) d.showModal(); }catch(e){ d.setAttribute('open',''); } d.classList.remove('tdrop'); if(!RD) try{ RD=await Jam._.load(Jam._.fsg); draw(); }catch(e){ d.querySelector('.x').innerHTML='<p class="k">تحتاج بيانات الجمع إلى الاتصال بالإنترنت أول مرة.</p>'; } }
+if(/[?&]jw=/.test(location.search)){ const t=setInterval(()=>{ if(!C()||!C().ayat||!C().ayat()||!C().ayat().length||!window.TafScan) return; clearInterval(t); open(/[?&]jw=(\w+)/.exec(location.search)[1]); },300); }   // رابط مباشر للتجربة
+return {open,work}; })();
