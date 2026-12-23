@@ -906,7 +906,7 @@ return {open,way,btn,words,state:S,mushaf:MJ,_:{set,MASK,R:()=>R,fsg:FILE,S,KUB,
    المواضع في data/basri.json، والصوت من archive.org بلا إعلان؛ ومقاطع الجزء الأول لها رابط حلقتها في يوتيوب. */
 window.JamListen=(function(){
 'use strict';
-const FILE='data/basri.json?v=1', BASE='https://archive.org/download/05zzzzzzzzzzzzzzd/';
+const FILE='data/basri.json?v=2', BASE='https://archive.org/download/05zzzzzzzzzzzzzzd/';
 let J=null, LD=null, GI=null, H=null, P=null, au=null, clip=0, cur=-1, wj=-1, own=false, map=null, at=0, tries=0, say='', want=false, seekTo=null;
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $d=()=>document.getElementById('jamD');
@@ -929,6 +929,7 @@ function css(){ if(document.getElementById('jamLC')) return; const e=document.cr
 #jamD #jamL button.go{background:var(--green);border-color:var(--green);color:#fff}
 #jamD #jamL .s{font-size:14px;color:var(--soft);line-height:1.6;display:flex;justify-content:space-between;gap:8px;padding:0 2px 5px}
 #jamD #jamL .s a{color:#1f5f35}
+#jamD #jamL,#jamD #jamS{-webkit-user-select:none;user-select:none}
 #jamD #jamT.pl span{color:#a9b3ae}
 #jamD #jamT.pl span.ly{color:var(--ink)}
 #jamD .it.ly{background:#eef7f1;border-radius:6px}
@@ -963,7 +964,7 @@ function step(k){ k=+k; if(cur<0){ if(!k){ want=true; au.currentTime=0; run(); }
 // بنود البرنامج في المقطع نفسه؛ فإن وافقت أوجه القارئ عددًا وترتيبًا عُلِّم البند الذي يقرؤه
 function drawn(){ if(!au||cur<0||own) return; const R=window.Jam._.R(), p=P[cur]; map=null; if(R&&!R.view&&R.words.length===p.e-p.s+1&&!window.Jam._.MASK()){ const h=p.w.map(x=>x.s-p.s), f=R.items.map(x=>x.from); if(h.length===f.length&&h.every((x,i)=>x<=f[i]+1&&x>=f[i]-4)) map=1; } mark(); }
 function mark(){ const d=$d(), p=P&&P[cur]; d.querySelectorAll('.ly').forEach(x=>x.classList.remove('ly')); d.querySelector('#jamT').classList.toggle('pl',!!(au&&p)); if(!au||!p) return; const q=p.w[wj]; d.querySelectorAll('#jamT span[data-w]').forEach(x=>{ const [a,w]=x.dataset.w.split(':').map(Number), g=pos(S().s,a,w); if(g>=q.s&&g<=q.e) x.classList.add('ly'); }); if(map){ const it=d.querySelector('#jamO .it[data-n="'+wj+'"]'); if(it){ it.classList.add('ly'); try{ it.scrollIntoView({block:'nearest'}); }catch(e){} } } }
-function play(){ make(); want=true; say='جارٍ التحميل…'; paint(); load().then(()=>{ if(!au) return; bar(); const g=start(), i=find(g); if(i<0||P[i].s-g>60){ stop(); note('لم يُعرف موضع هذه الآية في ختمته بعد.'); return; } let w=P[i].w.findIndex(x=>x.s<=g&&g<=x.e); go(i,Math.max(0,w)); }).catch(()=>{ stop(); note('تعذّر التحميل، فتأكد من الاتصال بالإنترنت.'); }); }
+function play(){ make(); want=true; say="جارٍ التحميل…"; bar(); paint(); load().then(()=>{ if(!au) return; bar(); const g=start(), i=find(g); if(i<0||P[i].s-g>60){ stop(); note('لم يُعرف موضع هذه الآية في ختمته بعد.'); return; } let w=P[i].w.findIndex(x=>x.s<=g&&g<=x.e); go(i,Math.max(0,w)); }).catch(()=>{ stop(); note('تعذّر التحميل، فتأكد من الاتصال بالإنترنت.'); }); }
 function note(t){ const e=$d().querySelector('#jamS button.go'); if(e) e.textContent=t; }
 function wasl(){ load().then(()=>{ const v=J.v[S().s]; if(!v) return; make(); want=true; cur=-1; wj=-1; bar(); seek(v[0],v[1]); paint(); }).catch(()=>{}); }
 function stop(){ if(au){ const a=au; au=null; try{ a.pause(); a.removeAttribute('src'); a.load(); }catch(e){} } clip=0; cur=-1; wj=-1; want=false; say=''; seekTo=null; map=null; const d=$d(); if(d){ const l=d.querySelector('#jamL'); if(l) l.remove(); d.querySelectorAll('.ly').forEach(x=>x.classList.remove('ly')); d.querySelector('#jamT').classList.remove('pl'); if(d.open) bar(); } }
