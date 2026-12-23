@@ -1,0 +1,66 @@
+/* The 1405H Madinah mushaf in sharp script (his ask, Dec 23 2026: «مصحف ١٤٠٥ كل زيه بنفس جودة وحي»).
+   data/m5/NNN.bin holds one page: its fifteen lines and the outlines of its words, exactly as they are in the King Fahd Complex's
+   own page fonts made from the 1405H print (QCF_P001 … QCF_P604; terms: dm.qurancomplex.gov.sa/copyright-2, free also for websites
+   and programs). Nothing in the shapes is changed. The page is drawn as vector paths, never as text in a font: those fonts sit on
+   Arabic code points, so a font that came late would show wrong letters in a mushaf. The surah band is the program's own drawing.
+   Vec1405.load(p)            the page's lines and shapes
+   Vec1405.page(p, ratio)     {svg, W, H, rows, items} for a screen whose width / height is ratio
+   Vec1405.words(s, a, p)     the shapes of one ayah in order, for a picture of it */
+(function(){
+  const BASE=(()=>{ try{ return new URL('data/m5/',document.currentScript.src).href; }catch(e){ return 'data/m5/'; } })(), VER='1';
+  const url=n=>BASE+n+'?v='+VER;
+  async function bytes(n){ const r=await fetch(url(n)); if(!r.ok) throw new Error('http '+r.status); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
+  // lines (json) then five streams: advances, counts, on-curve bits, x steps, y steps
+  function parse(u){ const dv=new DataView(u.buffer,u.byteOffset); let o=dv.getUint32(0,true)+4; const L=JSON.parse(new TextDecoder().decode(u.subarray(4,o))), S=[];
+    for(let i=0;i<5;i++){ const n=dv.getUint32(o,true); S.push(u.subarray(o+4,o+4+n)); o+=4+n; }
+    const P=[0,0,0,0,0], v=i=>{ let r=0,m=1,b; do{ b=S[i][P[i]++]; r+=(b&127)*m; m*=128; }while(b&128); return r; }, z=i=>{ const n=v(i); return n&1?-(n+1)/2:n/2; }; let bit=0; const G=[];
+    while(P[0]<S[0].length){ const adv=v(0), nc=v(1), C=[]; let x=0,y=0; for(let c=0;c<nc;c++){ const n=v(1), p=[]; for(let k=0;k<n;k++){ x+=z(3); y+=z(4); p.push(x,y,(S[2][bit>>3]>>(bit&7))&1); bit++; } C.push(p); } G.push(shape(adv,C)); }
+    return {L,G}; }
+  // a TrueType contour as an SVG path; coordinates doubled so that the points implied between two controls stay whole numbers
+  function contour(p){ const n=p.length/3; if(n<2) return ''; let st=-1; for(let i=0;i<n;i++) if(p[i*3+2]){ st=i; break; } let sx,sy,i0; if(st<0){ sx=p[0]+p[(n-1)*3]; sy=-(p[1]+p[(n-1)*3+1]); i0=0; } else { sx=2*p[st*3]; sy=-2*p[st*3+1]; i0=st+1; }
+    let d='M'+sx+' '+sy, x=sx,y=sy,cx=null,cy=0; const q=(a,b,c,e)=>{ d+='q'+(a-x)+' '+(b-y)+' '+(c-x)+' '+(e-y); x=c; y=e; };
+    for(let k=0;k<(st<0?n:n-1);k++){ const i=(i0+k)%n, X=2*p[i*3], Y=-2*p[i*3+1]; if(p[i*3+2]){ if(cx!==null){ q(cx,cy,X,Y); cx=null; } else { d+='l'+(X-x)+' '+(Y-y); x=X; y=Y; } } else { if(cx!==null) q(cx,cy,(cx+X)/2,(cy+Y)/2); cx=X; cy=Y; } }
+    if(cx!==null) q(cx,cy,sx,sy); return d+'z'; }
+  function shape(adv,C){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; const B=C.map(p=>{ let a=1e9,b=1e9,c=-1e9,e=-1e9; for(let i=0;i<p.length;i+=3){ const X=2*p[i],Y=-2*p[i+1]; if(X<a)a=X; if(X>c)c=X; if(Y<b)b=Y; if(Y>e)e=Y; } x0=Math.min(x0,a); y0=Math.min(y0,b); x1=Math.max(x1,c); y1=Math.max(y1,e); return [a,b,c,e]; });
+    let d=null; return {adv:2*adv,b:[x0,y0,x1,y1],C,B,get d(){ return d===null?(d=C.map(contour).join('')):d; }}; }
+  // an ayah number: its ring (as in the print) apart from the digits inside it, and the disc under them
+  function ring(g){ if(g.R) return g.R; const w=g.b[2]-g.b[0], big=g.B.map((b,i)=>i).filter(i=>g.B[i][2]-g.B[i][0]>w*0.5); let inn=big[0]; for(const i of big) if(g.B[i][2]-g.B[i][0]<g.B[inn][2]-g.B[inn][0]) inn=i;
+    if(inn==null) return g.R={ring:'',num:g.d,disc:''}; const q=g.B[inn], cx=(q[0]+q[2])/2, cy=(q[1]+q[3])/2, r=(q[2]-q[0])/2, rs=[], ns=[]; g.B.forEach((b,i)=>{ const X=(b[0]+b[2])/2-cx, Y=(b[1]+b[3])/2-cy; (big.indexOf(i)<0&&Math.hypot(X,Y)<r*0.8?ns:rs).push(contour(g.C[i])); });
+    return g.R={ring:rs.join(''),num:ns.join(''),disc:contour(g.C[inn]),c:[cx,cy,r]}; }
+  const M=new Map(); let NM=null, BAND=null;
+  const keepOne=(k,f)=>{ let e=M.get(k); if(!e){ e={p:f()}; e.p.then(v=>{ e.v=v; },()=>M.delete(k)); M.set(k,e); if(M.size>14) for(const q of M.keys()){ if(q!==k){ M.delete(q); break; } } } return e; };
+  const load=p=>keepOne(p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse)).p;
+  const names=()=>NM||(NM=bytes('names.bin').then(parse).then(r=>r.G).catch(e=>{ NM=null; throw e; }));
+  const band=()=>BAND||(BAND=fetch(url('band.svg')).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.text(); }).then(t=>{ const m=t.match(/^<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>\s*$/); return {vb:m[1],g:m[2]}; }).catch(e=>{ BAND=null; throw e; }));
+
+  const W=1200, INK='#000', RING='#8a6420', DISC='#e4f3e9', STAR='#1a6b4c';
+  // where everything stands. Width 1200; the text block 1144 wide, as in the print; the distance between lines is the print's (0.116 of the
+  // width) or, on a tall screen, up to 1.32 of it, so the page fills the screen while the letters keep their size and shape
+  async function layout(p,ratio){ const {L,G}=await load(p), TW=1148, X0=(W-TW)/2, T=L.filter(l=>Array.isArray(l[0])), wid=l=>l.reduce((s,g)=>s+G[g[0]].adv,0);
+    const full=Math.max(...T.map(wid)), k=TW/(p<3||full<50000?57800:full), N=p<3?8:15, P0=TW*0.1159;
+    let P=P0; if(ratio) P=Math.min(P0*1.32,Math.max(P0,W/ratio/(N+0.42))); if(p<3) P=P0*1.12;
+    const H=ratio?Math.max(P*(N+0.42),Math.min(W/ratio,P*(N+0.42)*1.02)):P*(N+0.42), top=(H-P*L.length)/2, items=[], rows=[], heads=[]; let last=null;
+    L.forEach((l,i)=>{ const y0=top+P*i, y=y0+P*0.64; if(!Array.isArray(l[0])){ rows.push([y0,y0+P,[]]); heads.push({t:l[0],s:l[1],y0,y1:y0+P,y}); return; }
+      let x=W/2+wid(l)*k/2; const bx=[], carried=l[0][1]==='n';
+      l.forEach((g,j)=>{ const q=G[g[0]], w=q.adv*k; x-=w; const it={i:g[0],t:g[1],k:g[2]+':'+g[3],w:g[4],x,y,row:i,x1:x+w}; items.push(it); if(g[1]==='w') last=it;
+        if(g[1]==='s'){ const b=last&&last.row===i&&bx.length?bx[bx.length-1]:null; if(b) b[0]=x; } else if(g[1]==='w'){ bx.push([x,x+w]); if(p===254&&g[2]===13&&g[3]===37&&g[4]===7){ const b=bx.pop(), m=b[0]+w*0.42; bx.push([m,b[1]],[b[0],m]); it.w2=8; it.xm=m; } } else if(g[1]==='n') bx.push([x,x+w]); });
+      const r=[y0,y0+P,bx.flat()]; if(carried) r[3]=1; rows.push(r); });
+    return {p,L,G,k,P,W,H,items,rows,heads}; }
+  const at=(x,y,k,d,a)=>'<path transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+k.toFixed(6)+')" '+(a||'')+'d="'+d+'"/>';
+  function head(o,NG,BD,k,P){ if(o.t==='B'){ const g=NG[115], s=Math.min(k*1.0,W*0.62/(g.b[2]-g.b[0])); return at(W/2-(g.b[0]+g.b[2])/2*s,o.y-P*0.02,s,g.d); }
+    // the surah's band and its name in the Complex's own hand
+    const [vx,vy,vw,vh]=BD.vb.split(/\s+/).map(Number), bw=1148, bh=Math.min(bw*vh/vw,P*0.94), y=(o.y0+o.y1-bh)/2, a=NG[0], b=NG[o.s], ga=0.1, sw=(a.adv+b.adv), ink0=Math.min(a.b[1],b.b[1]), ink1=Math.max(a.b[3],b.b[3]), room=bw*0.33, s=Math.min(room/sw,bh*0.56/(ink1-ink0)), cy=(o.y0+o.y1)/2-(ink0+ink1)/2*s, x=W/2+sw*s/2;
+    return '<svg x="'+(W-bw)/2+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+bh.toFixed(1)+'" viewBox="'+BD.vb+'" preserveAspectRatio="none"><use href="#band"/></svg>'+at(x-a.adv*s,cy,s,a.d,'fill="#10261d" ')+at(x-sw*s,cy,s,b.d,'fill="#10261d" '); }
+  const num=(it,g,k)=>{ const r=ring(g); return at(it.x,it.y,k,r.disc,'fill="'+DISC+'" ')+at(it.x,it.y,k,r.ring,'fill="'+RING+'" ')+at(it.x,it.y,k,r.num); };
+  async function page(p,ratio){ const o=await layout(p,ratio), hs=o.heads.length, [NG,BD]=hs?await Promise.all([names(),band()]):[], sur=o.heads.some(h=>h.t==='S'); let h='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+Math.round(o.H)+'" viewBox="0 0 '+W+' '+o.H.toFixed(2)+'">'+(sur?'<defs><g id="band">'+BD.g+'</g></defs>':'')+'<rect width="100%" height="100%" fill="#fff"/>';
+    for(const e of o.heads) h+=head(e,NG,BD,o.k,o.P);
+    for(const it of o.items){ const g=o.G[it.i]; h+=it.t==='n'?num(it,g,o.k):at(it.x,it.y,o.k,g.d,it.t==='h'||it.t==='j'?'fill="'+STAR+'" ':''); }
+    o.svg=h+'</svg>'; return o; }
+  // pages as pictures the page view can use at once; a few stay ready around the open one
+  const U=new Map(), key=(p,r)=>p+':'+(r?r.toFixed(3):'0');
+  function pic(p,ratio){ const k=key(p,ratio); let e=U.get(k); if(!e){ e={p}; e.q=page(p,ratio).then(async o=>{ const u=URL.createObjectURL(new Blob([o.svg],{type:'image/svg+xml'})), im=new Image(); im.src=u; try{ await im.decode(); }catch(x){} delete o.svg; return e.v={url:u,im,W:o.W,H:Math.round(o.H),rows:o.rows,o}; }); e.q.catch(()=>U.delete(k)); U.set(k,e); } return e.q; }
+  const ready=(p,ratio)=>{ const e=U.get(key(p,ratio)); return e&&e.v||null; };
+  function trim(p,shown){ for(const [k,e] of U) if(e.v&&Math.abs(e.p-p)>3&&e.v.url!==shown){ URL.revokeObjectURL(e.v.url); U.delete(k); } }
+  async function words(s,a,p){ const {L,G}=await load(p), o=[]; for(const l of L) if(Array.isArray(l[0])) for(const g of l) if(g[2]===s&&g[3]===a){ const q=G[g[0]]; o.push({kind:g[1],w:g[4],adv:q.adv,b:q.b,d:q.d,ring:g[1]==='n'?ring(q):null}); } return o; }
+  window.Vec1405={ok:typeof DecompressionStream!=='undefined',load,layout,page,pic,ready,trim,words,names,band,ring,url,VER,colors:{INK,RING,DISC,STAR}};
+})();
