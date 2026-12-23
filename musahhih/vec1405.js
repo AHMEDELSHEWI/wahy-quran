@@ -7,7 +7,7 @@
    Vec1405.page(p, ratio)     {svg, W, H, rows, items} for a screen whose width / height is ratio
    Vec1405.words(s, a, p)     the shapes of one ayah in order, for a picture of it */
 (function(){
-  const BASE=(()=>{ try{ return new URL('data/m5/',document.currentScript.src).href; }catch(e){ return 'data/m5/'; } })(), VER='1';
+  const BASE=(()=>{ try{ return new URL('data/m5/',document.currentScript.src).href; }catch(e){ return 'data/m5/'; } })(), VER='2';
   const url=n=>BASE+n+'?v='+VER;
   async function bytes(n){ const r=await fetch(url(n)); if(!r.ok) throw new Error('http '+r.status); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
   // lines (json) then five streams: advances, counts, on-curve bits, x steps, y steps
@@ -24,7 +24,7 @@
   function shape(adv,C){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; const B=C.map(p=>{ let a=1e9,b=1e9,c=-1e9,e=-1e9; for(let i=0;i<p.length;i+=3){ const X=2*p[i],Y=-2*p[i+1]; if(X<a)a=X; if(X>c)c=X; if(Y<b)b=Y; if(Y>e)e=Y; } x0=Math.min(x0,a); y0=Math.min(y0,b); x1=Math.max(x1,c); y1=Math.max(y1,e); return [a,b,c,e]; });
     let d=null; return {adv:2*adv,b:[x0,y0,x1,y1],C,B,get d(){ return d===null?(d=C.map(contour).join('')):d; }}; }
   // an ayah number: its ring (as in the print) apart from the digits inside it, and the disc under them
-  function ring(g){ if(g.R) return g.R; const w=g.b[2]-g.b[0], big=g.B.map((b,i)=>i).filter(i=>g.B[i][2]-g.B[i][0]>w*0.5); let inn=big[0]; for(const i of big) if(g.B[i][2]-g.B[i][0]<g.B[inn][2]-g.B[inn][0]) inn=i;
+  function ring(g){ if(g.R) return g.R; const w=Math.max(...g.B.map(b=>b[2]-b[0])), big=g.B.map((b,i)=>i).filter(i=>g.B[i][2]-g.B[i][0]>w*0.5); let inn=big[0]; for(const i of big) if(g.B[i][2]-g.B[i][0]<g.B[inn][2]-g.B[inn][0]) inn=i;
     if(inn==null) return g.R={ring:'',num:g.d,disc:''}; const q=g.B[inn], cx=(q[0]+q[2])/2, cy=(q[1]+q[3])/2, r=(q[2]-q[0])/2, rs=[], ns=[]; g.B.forEach((b,i)=>{ const X=(b[0]+b[2])/2-cx, Y=(b[1]+b[3])/2-cy; (big.indexOf(i)<0&&Math.hypot(X,Y)<r*0.8?ns:rs).push(contour(g.C[i])); });
     return g.R={ring:rs.join(''),num:ns.join(''),disc:contour(g.C[inn]),c:[cx,cy,r]}; }
   const M=new Map(); let NM=null, BAND=null;
