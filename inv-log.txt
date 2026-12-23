@@ -1,0 +1,66 @@
+cs @huda_lennas سورة الحجرات 200 1261700 new 25
+cs @hudalennas_shorts سورة ق 200 1047977 new 9
+cs @huda_lennas سورة الطور 200 1265542 new 19
+cs @hudalennas_shorts سورة النجم 200 961585 new 2
+cs @huda_lennas سورة الرحمن 200 1286562 new 17
+cs @hudalennas_shorts سورة الواقعة 200 999777 new 5
+cs @huda_lennas سورة المجادلة 200 1287926 new 26
+cs @hudalennas_shorts سورة الحشر 200 947785 new 1
+cs @huda_lennas سورة الصف 200 1336386 new 15
+cs @hudalennas_shorts سورة الجمعة 200 1136111 new 13
+cs @huda_lennas سورة التغابن 200 1287000 new 12
+cs @hudalennas_shorts سورة الطلاق 200 985181 new 4
+cs @huda_lennas سورة الملك 200 1284863 new 12
+cs @hudalennas_shorts سورة القلم 200 1177973 new 15
+cs @huda_lennas سورة المعارج 200 1230434 new 7
+cs @hudalennas_shorts سورة نوح 200 1166305 new 14
+cs @huda_lennas سورة المزمل 200 1198684 new 2
+cs @hudalennas_shorts سورة المدثر 200 1094422 new 7
+cs @huda_lennas سورة الانسان 200 1243959 new 3
+cs @hudalennas_shorts سورة المرسلات 200 1101590 new 8
+cs @huda_lennas سورة النازعات 200 1010904 new 0
+cs @hudalennas_shorts سورة عبس 200 965239 new 1
+cs @huda_lennas سورة الإنفطار 200 943259 new 0
+cs @hudalennas_shorts سورة المطففين 200 937093 new 0
+cs @huda_lennas سورة البروج 200 1043613 new 0
+cs @hudalennas_shorts سورة الطارق 200 937366 new 0
+cs @huda_lennas سورة الغاشية 200 952435 new 0
+cs @hudalennas_shorts سورة الفجر 200 981468 new 1
+cs @huda_lennas سورة الشمس 200 972385 new 0
+cs @hudalennas_shorts سورة الليل 200 1189159 new 8
+cs @huda_lennas سورة الشرح 200 1304792 new 1
+cs @hudalennas_shorts سورة التين 200 934552 new 0
+cs @huda_lennas سورة القدر 200 975656 new 1
+cs @hudalennas_shorts سورة البينة 200 946732 new 0
+cs @huda_lennas سورة العاديات 200 942052 new 0
+cs @hudalennas_shorts سورة القارعة 200 936804 new 0
+cs @huda_lennas سورة العصر 200 960286 new 0
+cs @hudalennas_shorts سورة الهمزة 200 959772 new 0
+cs @huda_lennas سورة قريش 200 1000461 new 1
+cs @hudalennas_shorts سورة الماعون 200 936195 new 0
+cs @huda_lennas سورة الكافرون 200 1003409 new 0
+cs @hudalennas_shorts سورة النصر 200 983973 new 1
+cs @huda_lennas سورة الإخلاص 200 972876 new 0
+cs @hudalennas_shorts سورة الفلق 200 960165 new 1
+cs @ArchiveOfDuaat أحمد عبد المنعم 200 1269920 new 29
+cs @ArchiveOfDuaat أحمد عبد المنعم تفسير 200 1280065 new 22
+cs @ArchiveOfDuaat Ahmed Abdel Moneim 200 1275718 new 17
+cs @hidaya8 أحمد عبد المنعم آية 200 1280472 new 29
+cs @hidaya8 أحمد عبد المنعم القرآن 200 1292166 new 6
+cs @wadhakkir_quran أحمد عبد المنعم سورة 200 1236583 new 25
+cs @wadhakkir_quran أحمد عبد المنعم خطبة 200 1284351 new 18
+cs @itsthequranenglish أحمد عبد المنعم 200 1284911 new 30
+cs @itsthequranenglish أحمد عبد المنعم تفسير 200 1289713 new 6
+cs @itsthequranenglish Ahmed Abdel Moneim 200 1280091 new 19
+cs @manaratplatform أحمد عبد المنعم آية 200 1129534 new 15
+cs @manaratplatform أحمد عبد المنعم القرآن 200 1194895 new 5
+ys ألم يأن للذين آمنوا 200 1361930 new 33
+ys إنا فتحنا لك فتحا مبينا 200 1423063 new 35
+ys وعسى أن تكرهوا شيئا 200 1415087 new 36
+ys لا تقنطوا من رحمة الله 200 1503723 new 36
+ys يا أيها المدثر 200 1395845 new 26
+ys إياك نعبد وإياك نستعين 200 1420881 new 26
+ys حسبنا الله ونعم الوكيل 200 1424934 new 24
+ys لئن شكرتم لأزيدنكم 200 1530560 new 31
+ys لا إكراه في الدين 200 1420720 new 26
+ys ورتل القرآن ترتيلا 200 1496081 new 21
