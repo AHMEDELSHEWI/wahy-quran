@@ -53,6 +53,7 @@
         if(g[1]==='s'){ const b=last&&last.row===i&&bx.length?bx[bx.length-1]:null; if(b) b[0]=x; } else if(g[1]==='w'){ bx.push([x,x+w]); if(p===254&&g[2]===13&&g[3]===37&&g[4]===7){ const b=bx.pop(), m=b[0]+w*0.42; bx.push([m,b[1]],[b[0],m]); it.w2=8; it.xm=m; } } else if(g[1]==='n') bx.push([x,x+w]); });
       const r=[y0,y0+P,bx.flat()]; if(carried) r[3]=1; rows.push(r); });
     return {p,L,G,k,P,W,H,hd,items,rows,heads,op}; }
+  // the sign of the hizb and of its quarters is black (his word, Dec 23); the sajda sign alone keeps STAR
   const at=(x,y,k,d,a)=>'<path transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+k.toFixed(6)+')" '+(a||'')+'d="'+d+'"/>';
   // glyphs of the Complex's title font side by side, from the right; returns the drawing and its width
   function line(NG,ix,s,gap){ let x=0, h=[], a=1e9, b=-1e9; for(const i of ix){ const g=NG[i]; if(!g) continue; x-=g.adv*s; h.push([x,g]); a=Math.min(a,g.b[1]); b=Math.max(b,g.b[3]); x-=gap||0; } return {w:-x,put:(xr,yc,c)=>h.map(([q,g])=>at(xr+q,yc-(a+b)/2*s,s,g.d,'fill="'+c+'" ')).join('')}; }
@@ -76,7 +77,7 @@
     else { const s=0.0098, yc=o.hd*0.52, S=[...new Set(o.items.map(z=>+z.k.split(':')[0]))], J=line(NG,[116,116+juz(p)],s,9), Q=line(NG,[0].concat(S.slice(0,3)),s,9), D=line(NG,digits(p),0.0205,1), c='#7c5a1c';
       h+=J.put(W-34,yc,c)+Q.put(34+Q.w,yc,c)+D.put(W/2+D.w/2,o.H-o.P*FT*0.5,c); }
     for(const e of o.heads) h+=head(e,NG,BD,o.k,o.P);
-    for(const it of o.items){ if(bare&&(it.t==='w'||it.t==='s')) continue; const g=o.G[it.i]; h+=it.t==='n'?num(it,g,o.k,o.op):at(it.x,it.y,o.k,g.d,it.t==='h'||it.t==='j'?'fill="'+STAR+'" ':''); }
+    for(const it of o.items){ if(bare&&(it.t==='w'||it.t==='s')) continue; const g=o.G[it.i]; h+=it.t==='n'?num(it,g,o.k,o.op):at(it.x,it.y,o.k,g.d,it.t==='j'?'fill="'+STAR+'" ':''); }
     o.svg=h+'</svg>'; return o; }
   // every word and ayah number with its place, in the form the program's page view uses; a basmala line stands as B:surah
   function spots(o){ const out=[], R=o.rows; let hi=0; const H=o.heads.slice(); o.items.forEach((z,n)=>{ while(H[hi]&&H[hi].row<z.row){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } const [y0,y1]=R[z.row]; if(z.t==='n') out.push({k:z.k,w:-1,x0:z.x,x1:z.x1,y0,y1}); else if(z.t==='w'){ const s=o.items[n+1]&&o.items[n+1].t==='s'?o.items[n+1].x:z.x; if(z.w2){ out.push({k:z.k,w:z.w,x0:z.xm,x1:z.x1,y0,y1},{k:z.k,w:z.w2,x0:s,x1:z.xm,y0,y1}); } else out.push({k:z.k,w:z.w,x0:s,x1:z.x1,y0,y1}); } }); while(hi<H.length){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } return out; }
