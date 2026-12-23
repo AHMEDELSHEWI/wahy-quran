@@ -468,10 +468,10 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="wordfit.js?v=1"></script>
 <script src="riwaya.js?v=21"></script><script src="mqcut.js?v=4"></script>
 <script src="vec1405.js?v=2"></script><script src="scan1405.js?v=49"></script><script src="wordmap.js?v=51"></script><script src="hidemap.js?v=31"></script><script src="riwpage.js?v=20"></script>
-<script src="pageturn.js?v=1"></script><script src="mushafs.js?v=32"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=2"></script>
+<script src="pageturn.js?v=1"></script><script src="mushafs.js?v=33"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=2"></script>
 <script src="mutashabih.js?v=4"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=1"></script><script src="share.js?v=3"></script><script src="adawat.js?v=17"></script><script src="tadabbur.js?v=15"></script><script src="munim.js?v=6"></script><script src="asbab.js?v=8"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=9"></script><script src="dawabit.js?v=8"></script><script src="gharib-fix.js?v=13"></script><script src="gharib.js?v=7"></script>
 <script src="wordrules.js?v=3"></script><script src="shafii.js?v=4"></script><script src="cutter.js?v=86"></script>
-<script src="tafscan.js?v=109"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=8"></script><script src="huffaz.js?v=4"></script><script src="tafsir.js?v=12"></script>
+<script src="tafscan.js?v=109"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=8"></script><script src="myfiles.js?v=1"></script><script src="huffaz.js?v=5"></script><script src="tafsir.js?v=12"></script>
 <script src="ada.js?v=6"></script><script src="durus.js?v=22"></script><script src="himma.js?v=22"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=14"></script><script src="jam.js?v=49"></script><script src="pubreadings.js?v=1"></script><script src="waqf.js?v=9"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
@@ -2045,7 +2045,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
     // only the bytes of the pages shown are read from the file, so a file of 400 MB opens at once and does not fill the memory
     const doc=(pj,blob)=>{ const T=new pj.PDFDataRangeTransport(blob.size,null); T.requestDataRange=(b,e)=>{ blob.slice(b,e).arrayBuffer().then(buf=>T.onDataRange(b,new Uint8Array(buf))).catch(()=>{}); };
       return pj.getDocument({range:T,length:blob.size,rangeChunkSize:1<<19,disableAutoFetch:true,isEvalSupported:false}).promise; };
-    return { get:k=>tx('readonly',st=>st.get(k)).catch(()=>null), put:(k,b)=>tx('readwrite',st=>st.put(b,k)), del:k=>tx('readwrite',st=>st.delete(k)), keys:()=>tx('readonly',st=>st.getAllKeys()).catch(()=>[]), doc }; })();
+    return { get:k=>tx('readonly',st=>st.get(k)).catch(()=>null).then(x=>x||(/^[uo]:/.test(k)&&window.MyBooks?MyBooks.alias(k):x)), put:(k,b)=>tx('readwrite',st=>st.put(b,k)), del:k=>tx('readwrite',st=>st.delete(k)), keys:()=>tx('readonly',st=>st.getAllKeys()).catch(()=>[]).then(a=>window.MyBooks?MyBooks.aliases().then(b=>a.concat(b)):a), doc }; })();
   // ---------- viewer of a saved file (pdf.js, Apache-2.0, loaded once and kept with the program) ----------
   let PJS=null;
   async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs');
@@ -2920,7 +2920,7 @@ async function needExact0(){
 }
 }
 </script>
-<script src="ui2.js?v=36"></script>
+<script src="ui2.js?v=37"></script>
 <script src="fill.js?v=20"></script>
 </body>
 </html>

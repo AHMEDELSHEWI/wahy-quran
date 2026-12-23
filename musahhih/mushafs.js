@@ -60,8 +60,9 @@
   // a zoomed picture from the archive: its larger copy, as sharp as the scan itself
   function zsharp(im,p){ if(Z<=1||!im||im.tagName!=='IMG') return; const dpr=Math.min(window.devicePixelRatio||1,3), V=$('mrV'), need=Math.min(cur.w||3000,Math.ceil(V.clientWidth*Z*dpr/200)*200);
     if(im.naturalWidth>=need*0.9) return; const u=url(p,need); if(!u||u===im.src) return; const big=new Image(); big.decoding='async'; big.onload=()=>big.decode().catch(()=>{}).then(()=>{ if(im.isConnected&&pg===p){ im.src=big.src; } }); big.src=u; }
-  let cur=null, item='', book='', pg=1, title='', fallback=null, tok=0, pdf=null, pdfKey='', ownB=null;
-  const leaf=p=>{ let o=cur.off; if(cur.seg) for(const [a,b] of cur.seg){ if(p>=a) o=b; } return o==null?null:p+o; };
+  let cur=null, item='', book='', pg=1, title='', fallback=null, tok=0, pdf=null, pdfKey='', ownB=null, PARTS=false, BADP=new Set();
+  const parts=()=>pdfKey==='parts', cid=()=>item+(book?'/'+book:''), mine=p=>{ const h=PARTS&&!BADP.has(p)&&MyBooks.find(cid(),p); return h||null; }, mk=p=>parts()?':'+mine(p).f.k:'';   // his own files of this book, one or many (myfiles.js): leaf p-1 stands for page p, whichever file holds it
+  const leaf=p=>{ if(parts()) return mine(p)?p-1:null; let o=cur.off; if(cur.seg) for(const [a,b] of cur.seg){ if(p>=a) o=b; } return o==null?null:p+o; };
   const pad4=n=>String(n).padStart(4,'0');
   const width=()=>{ const dpr=Math.min(window.devicePixelRatio||1,3); const want=Math.ceil(Math.max(innerWidth,innerHeight*0.72)*dpr/200)*200; return Math.max(800,Math.min(cur.w||2400,want)); };
   function url(p,w){ const n=leaf(p); if(n==null) return '';
@@ -81,7 +82,7 @@
   function savedKey(){ const L=window.MusahhihLib; if(!L||!LD) return ''; const all=LD[item]||[]; const f=book?all.find(x=>x[0]===book+'.pdf'):(all.length===1?all[0]:null); if(!f) return '';
     const k='f'+f[1]; try{ const s=JSON.parse(L.status(JSON.stringify([k]))); return s[k]&&s[k].s==='done'?k:''; }catch(e){ return ''; } }
   let PJS=null, dying=null; async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs'); try{ const code=await (await fetch(PJ+'pdf.worker.min.mjs')).text(); m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}); }catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; } return PJS=m; }
-  async function drawPdf(p,my){ const k=pdfKey; if(!pdf){ const pj=await pdfjs(); await dying; pdf=ownB&&window.OwnLib?await window.OwnLib.doc(pj,ownB):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; }
+  async function drawPdf(p,my){ const k=pdfKey; if(!pdf&&k==='parts') pdf={numPages:1e4,getPage:async q=>{ const h=MyBooks.find(cid(),q); return (await MyBooks.doc(h.f)).getPage(h.i); },destroy:async()=>{}}; if(!pdf){ const pj=await pdfjs(); await dying; const got=ownB&&window.OwnLib?await window.OwnLib.doc(pj,ownB):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; if(k!==pdfKey||pdf){ got.destroy(); if(my!==tok) return; } else pdf=got; }
     if(leaf(p)==null) throw new Error('missing'); const n=leaf(p)+1; if(n<1||n>pdf.numPages) throw new Error('page'); const pp=await pdf.getPage(n); const v0=pp.getViewport({scale:1});
     const V=$('mrV'), dpr=Math.min(window.devicePixelRatio||1,3), zoom=Z>1?Z:1; let sc=Math.min(V.clientWidth*zoom*dpr/v0.width,(V.clientHeight||innerHeight)*zoom*dpr/v0.height); if(zoom>1) sc=V.clientWidth*zoom*dpr/v0.width; sc=Math.min(sc,Math.sqrt(16e6/(v0.width*v0.height)));
     const zk=zoom.toFixed(2)+':'+V.clientWidth+':'+p, pre=PDC.get(zk); let c;
@@ -99,7 +100,7 @@
   let HRO=null; const hcan=()=>!!(window.HideMap&&HideMap.edition(item)&&X().lay);
   function hplace(){ const V=$('mrV'), el=V.querySelector('img,canvas:not(.hmc)'), c=V.querySelector('.hmc'); if(!el||!c) return; c.style.left=el.offsetLeft+'px'; c.style.top=el.offsetTop+'px'; c.style.width=el.offsetWidth+'px'; c.style.height=el.offsetHeight+'px'; }
   function hclear(){ if(HRO){ HRO.disconnect(); HRO=null; } $('mrV').querySelectorAll('.hmc').forEach(c=>c.remove()); }
-  function hopt(p,el){ const n=leaf(p); if(p<1||p>604||n==null||n<0) return null; const C=X(), o={id:item,key:item+(book?'/'+book:'')+':'+n,p,lines:C.lay(p),idx:C.idxNow()}; if(!o.lines||!o.idx) return null;
+  function hopt(p,el){ const n=leaf(p); if(p<1||p>604||n==null||n<0) return null; const C=X(), o={id:item,key:item+(book?'/'+book:'')+':'+n+mk(p),p,lines:C.lay(p),idx:C.idxNow()}; if(!o.lines||!o.idx) return null;
     if(pdfKey){ o.key+=':pdf'; o.el=async()=>{ const g=await pdf.getPage(n+1), v=g.getViewport({scale:1}), vp=g.getViewport({scale:(HideMap.edition(item).big?1500:1000)/v.width}), c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height); await g.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; return c; }; }
     else if(cur.iiif) o.urls=[url(p,1500)]; else o.arch=[item,n,cur.doc||'']; return o; }
   function hbtn(){ const b=$('mrH'); if(!b) return; b.hidden=!hcan(); b.textContent=HID?'إظهار النص':'إخفاء النص'; b.setAttribute('aria-pressed',String(HID)); }
@@ -114,7 +115,7 @@
   // ---------- every word of the page: a tap opens the word panel, a long press its meaning (wordmap.js reads the page itself) ----------
   let WM=null, WMU=null, WMP=0;
   function words(p,el,my){ WM=null; WMU=null; WMP=p; if(p<1||boxOf(p)) return; const C=X(); if(!window.WordMap||!C.lay||!C.lay(p)) return; const n=leaf(p); if(n==null) return;
-    const key=item+(book?'/'+book:'')+':'+n, o={key,tag:C.riwKey?C.riwKey():'',lines:C.lay(p),idx:C.idxNow(),mark:C.mark?C.mark(C.lay(p)):[]};
+    const key=item+(book?'/'+book:'')+':'+n+mk(p), o={key,tag:C.riwKey?C.riwKey():'',lines:C.lay(p),idx:C.idxNow(),mark:C.mark?C.mark(C.lay(p)):[]};
     const go=r=>{ if(my!==tok||!r) return; if(!r.err) WM=r; else if(r.r) WMU=r.r; };
     if(el.tagName==='CANVAS'){ WordMap.page(Object.assign(o,{urls:[]})).then(r=>{ if(r&&!r.err) return go(r); return createImageBitmap(el).then(b=>WordMap.page(Object.assign(o,{bmp:b}))).then(go); }).catch(()=>{}); return; }
     o.urls=cur.iiif?[url(p,1000)]:[]; if(!cur.iiif) o.arch=[item,n,cur.doc||'']; WordMap.page(o).then(go).catch(()=>{}); }
@@ -147,9 +148,10 @@
     if(p<1){ $('mrI').innerHTML='<span>'+(p===1-FRN()?'أول المجلد':'قبل سورة الفاتحة')+'</span>'; $('mrN').textContent='قبل الفاتحة'; $('mrP').disabled=p<=1-FRN(); $('mrG').disabled=false; }
     else $('mrI').innerHTML=where(p); let tw=0; const wt=()=>{ if(my!==tok||p<1) return; const ok=!!gD(); if(ok&&p>=1) $('mrI').innerHTML=where(p); else if(++tw<40) setTimeout(wt,700); }; wt(); if(p>=1){ $('mrN').textContent='صفحة '+ARN(p)+' من ٦٠٤'; $('mrP').disabled=p<=1-FRN(); } $('mrG').disabled=p>=604;
     const V=$('mrV'); if(!KEEP) V.scrollTop=0;
-    if(leaf(p)==null){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
+    if(PARTS&&(mine(p)?!parts():parts())){ if(pdf&&!parts()){ const o=pdf; pdf=null; dying=o.destroy(); } else pdf=null; pdfKey=parts()?savedKey():'parts'; }   // a page that his files lack is shown from the scan
+    if(leaf(p)==null){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent=cur.own?'هذه الصفحة ليست في ملفاتك.':'هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
     T0=performance.now();
-    if(pdfKey){ $('mrS').textContent=''; drawPdf(p,my).catch(()=>{ if(my!==tok) return; if(cur.own){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='لا توجد هذه الصفحة في ملفك. انتقل إلى «التالية» أو «السابقة».'; return; } pdfKey=''; show(p); }); return; }
+    if(pdfKey){ $('mrS').textContent=''; drawPdf(p,my).catch(()=>{ if(my!==tok) return; if(parts()){ BADP.add(p); show(p); return; } if(cur.own){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='لا توجد هذه الصفحة في ملفك. انتقل إلى «التالية» أو «السابقة».'; return; } pdfKey=''; show(p); }); return; }
     // the page on the screen stays until the new one is decoded and ready, so a turn never shows an empty box or a loading line;
     // pages around are fetched and decoded ahead (his ask Dec 21: «يفتح في 0.0001 ثانية مش يكتب جار التحميل»)
     $('mrS').textContent='';
@@ -203,8 +205,8 @@
   // id: "archive item" or "item/book"; t: title; fb: how to open the whole file (the old viewer); start: page to open at
   async function open(id,t,fb,start){ await data(); await lib(); const own=!!(window.Bayoumi&&window.Bayoumi.own(id)); cur=M[id]||(own?{off:null,own:1}:null); if(!cur) return false; if(cur.own){ const b=window.OwnLib&&await window.OwnLib.get('u:'+id); if(!b||await window.Bayoumi.shift(id,b)==null) return false; } [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
     $('mrT').textContent=t; W.classList.add('on','bars'); if(SL) SL.remove(); SL=window.UI2&&UI2.slider?UI2.slider({max:604,value:Math.max(1,start|0||1),parent:W,label:slab,go:n=>show(n)}):null; slpos();   /* his ask (Dec 22): the green page line fixed at the bottom, in every mushaf */ try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){} hbtn(); $('mrV').classList.remove('zoom'); zload(); $('mrZ').textContent=Z>1?'↺':'🔍';
-    if(pdf){ const old=pdf; pdf=null; try{ await old.destroy(); }catch(e){} } ownB=window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey();
-    if(ownB&&window.Bayoumi){ const o=await window.Bayoumi.shift(id,ownB); if(o!=null&&(cur.own||o!==cur.off)) cur=Object.assign({},cur,{off:o,seg:null}); }   // another copy than the archive's has its own shift // his own copy (picked once in the book window) is drawn at the file's own resolution
+    if(pdf){ const old=pdf; pdf=null; try{ await old.destroy(); }catch(e){} } PARTS=false; BADP.clear(); if(window.MyBooks){ try{ await MyBooks.ready(); PARTS=MyBooks.placed(id); }catch(e){} } ownB=!PARTS&&window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey(); // his own copy is drawn at the file's own resolution
+    if(ownB&&window.Bayoumi){ const o=await window.Bayoumi.shift(id,ownB); if(o!=null&&(cur.own||o!==cur.off)) cur=Object.assign({},cur,{off:o,seg:null}); }   // another copy than the archive's has its own shift
     let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once
     if(!p){ try{ p=+X().page()||+localStorage.getItem('mus.page')||0; }catch(e){ try{ p=+localStorage.getItem('mus.page')||0; }catch(e2){} } }   // the page on the screen now, then the saved one
     if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||1; }catch(e){ p=1; } }
