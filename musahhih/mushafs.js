@@ -13,8 +13,8 @@
   const JUZ=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
   const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
   let M=null, LD=null;
-  async function data(){ if(!M){ try{ M=(await (await fetch('data/mushafs.json?v=4')).json()).items; }catch(e){ M={}; } } return M; }
-  async function lib(){ if(!LD){ try{ LD=await (await fetch('data/library.json?v=7')).json(); }catch(e){ LD={}; } } return LD; }
+  async function data(){ if(!M){ try{ M=(await (await fetch('data/mushafs.json?v=5')).json()).items; }catch(e){ M={}; } } return M; }
+  async function lib(){ if(!LD){ try{ LD=await (await fetch('data/library.json?v=8')).json(); }catch(e){ LD={}; } } return LD; }
   function has(id){ return !!(M&&M[id]); }
 
   // ---------- the window ----------
@@ -113,7 +113,7 @@
 
   // ---------- every word of the page: a tap opens the word panel, a long press its meaning (wordmap.js reads the page itself) ----------
   let WM=null, WMU=null, WMP=0;
-  function words(p,el,my){ WM=null; WMU=null; WMP=p; if(p<1) return; const C=X(); if(!window.WordMap||!C.lay||!C.lay(p)) return; const n=leaf(p); if(n==null) return;
+  function words(p,el,my){ WM=null; WMU=null; WMP=p; if(p<1||boxOf(p)) return; const C=X(); if(!window.WordMap||!C.lay||!C.lay(p)) return; const n=leaf(p); if(n==null) return;
     const key=item+(book?'/'+book:'')+':'+n, o={key,tag:C.riwKey?C.riwKey():'',lines:C.lay(p),idx:C.idxNow(),mark:C.mark?C.mark(C.lay(p)):[]};
     const go=r=>{ if(my!==tok||!r) return; if(!r.err) WM=r; else if(r.r) WMU=r.r; };
     if(el.tagName==='CANVAS'){ WordMap.page(Object.assign(o,{urls:[]})).then(r=>{ if(r&&!r.err) return go(r); return createImageBitmap(el).then(b=>WordMap.page(Object.assign(o,{bmp:b}))).then(go); }).catch(()=>{}); return; }
@@ -121,7 +121,13 @@
   function wordAt(e){ const V=$('mrV'), el=V.querySelector('img,canvas'); if(!WM||!el||WMP!==pg) return null; const r=el.getBoundingClientRect(), Wn=el.naturalWidth||el.width, Hn=el.naturalHeight||el.height;
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return null; return WordMap.hit(WM,Wn,Hn,(e.clientX-r.left)/r.width*Wn,(e.clientY-r.top)/r.height*Hn); }
   // a page not read with confidence (or not read yet): the words of the line under the finger to pick from, never a wrong word
-  function pick(e,hold){ const C=X(), V=$('mrV'), el=V.querySelector('img,canvas'); if(WM&&WMP===pg) return false; if(!el||!C.lay||!C.lay(pg)||!window.MushafPick||leaf(pg)==null) return false; const r=el.getBoundingClientRect();
+  // the mushafs that print the Madinah page small in the page's upper outer corner (cur.box = its text on even and odd pages, shares of the picture):
+  // the line is found inside that place, and a touch on the author's notes picks no word
+  const boxOf=p=>cur&&cur.box?(p<3&&cur.box1||cur.box)[p%2]:null;
+  function pick(e,hold){ const C=X(), V=$('mrV'), bx=boxOf(pg);
+    if(bx){ const im=V.querySelector('img,canvas:not(.hmc)'), L=C.lay&&pg>0&&leaf(pg)!=null&&C.lay(pg); if(!im||!L||!window.MushafPick) return false; const r=im.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height; if(fx<bx[0]-.01||fx>bx[2]+.01||fy<bx[1]||fy>bx[3]) return false;
+      const h=(bx[3]-bx[1])/L.length; return window.MushafPick(pg,fy,e.clientX,e.clientY,hold,{lines:L.map((_,i)=>[bx[1]+i*h,bx[1]+(i+1)*h]),frame:bx},fx); }
+    const el=V.querySelector('img,canvas'); if(WM&&WMP===pg) return false; if(!el||!C.lay||!C.lay(pg)||!window.MushafPick||leaf(pg)==null) return false; const r=el.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return false; return window.MushafPick(pg,(e.clientY-r.top)/r.height,e.clientX,e.clientY,hold,WMP===pg?WMU:null); }
   (()=>{ const V=$('mrV'); let t=null, t2=null, x0=0, y0=0, held=0, down=0;
     const stop=()=>{ clearTimeout(t); t=null; clearTimeout(t2); t2=null; };
@@ -195,9 +201,10 @@
   $('mrJx').onclick=()=>J.close(); $('mrJp').onkeydown=e=>{ if(e.key==='Enter') $('mrJgo').click(); };
 
   // id: "archive item" or "item/book"; t: title; fb: how to open the whole file (the old viewer); start: page to open at
-  async function open(id,t,fb,start){ await data(); await lib(); cur=M[id]; if(!cur) return false; [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
+  async function open(id,t,fb,start){ await data(); await lib(); const own=!!(window.Bayoumi&&window.Bayoumi.own(id)); cur=M[id]||(own?{off:null,own:1}:null); if(!cur) return false; [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
     $('mrT').textContent=t; W.classList.add('on','bars'); if(SL) SL.remove(); SL=window.UI2&&UI2.slider?UI2.slider({max:604,value:Math.max(1,start|0||1),parent:W,label:slab,go:n=>show(n)}):null; slpos();   /* his ask (Dec 22): the green page line fixed at the bottom, in every mushaf */ try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){} hbtn(); $('mrV').classList.remove('zoom'); zload(); $('mrZ').textContent=Z>1?'↺':'🔍';
-    if(pdf){ const old=pdf; pdf=null; try{ await old.destroy(); }catch(e){} } ownB=window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey(); // his own copy (picked once in the book window) is drawn at the file's own resolution
+    if(pdf){ const old=pdf; pdf=null; try{ await old.destroy(); }catch(e){} } ownB=window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey();
+    if(ownB&&window.Bayoumi){ const o=await window.Bayoumi.shift(id,ownB); if(o!=null&&(cur.own||o!==cur.off)) cur=Object.assign({},cur,{off:o,seg:null}); } if(cur.own&&(!ownB||cur.off==null)) return false;   // another copy than the archive's has its own shift // his own copy (picked once in the book window) is drawn at the file's own resolution
     let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once
     if(!p){ try{ p=+X().page()||+localStorage.getItem('mus.page')||0; }catch(e){ try{ p=+localStorage.getItem('mus.page')||0; }catch(e2){} } }   // the page on the screen now, then the saved one
     if(!p){ try{ p=+localStorage.getItem('mus.lib.'+id)||1; }catch(e){ p=1; } }
