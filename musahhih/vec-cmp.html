@@ -31,7 +31,7 @@ async function one(p){ const [im,o]=await Promise.all([pic(p),Vec1405.layout(p)]
   const used=new Uint8Array(W*H), drawn=new Uint8Array(W*H); let py=null; const placed=[];
   for(const l of L){ // expected height: the print's own pitch
     const dy=(l.i-mid.i)*o.P*k*best.sc*(p<3?1:1); const ey=best.oy*shr+dy; const lx=l.it[l.it.length-1].x-20, rx=l.it[0].x1+20; const ex=best.ox*shr+(lx-X)*k*best.sc; let b=null; const bw=()=>Math.ceil((rx-lx)*k*best.sc*1.06/shr);
-    { const r=Math.round(o.P*k*(p<3?.9:.35)/shr); b=find(l,best.sc,[Math.round(ex/shr)-8,Math.round(ex/shr)+8],[Math.max(0,Math.round(ey/shr)-r),Math.min(sh-hh,Math.round(ey/shr)+r)],lx,bw(),hh,base); }
+    { const YR=f=>{ const r=Math.round(o.P*k*f/shr), lo=Math.min(sh-hh,Math.max(-hh>>1,Math.round(ey/shr)-r)); return [lo,Math.max(lo,Math.min(sh-(hh>>1),Math.round(ey/shr)+r))]; }, F=(f,xr)=>find(l,best.sc,[Math.round(ex/shr)-xr,Math.round(ex/shr)+xr],YR(f),lx,bw(),hh,base); b=F(p<3?.9:.35,8); if(b.s<.6){ const c=F(1.3,14); if(c.s>b.s+.05) b=c; } }
     placed.push({l,b,lx,rx}); }
   // full size, word by word: every glyph finds its own place within a few pixels, so the print's slight unevenness does not count
   const ov=show?new Uint8ClampedArray(W*H*4).fill(255):null, bad=[]; let nG=0, sumMiss=0, sumInk=0; const DD=D;
