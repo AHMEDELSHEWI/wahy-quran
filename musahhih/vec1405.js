@@ -2,12 +2,12 @@
    data/m5/NNN.bin holds one page: its fifteen lines and the outlines of its words, exactly as they are in the King Fahd Complex's
    own page fonts made from the 1405H print (QCF_P001 … QCF_P604; terms: dm.qurancomplex.gov.sa/copyright-2, free also for websites
    and programs). Nothing in the shapes is changed. The page is drawn as vector paths, never as text in a font: those fonts sit on
-   Arabic code points, so a font that came late would show wrong letters in a mushaf. The surah band is the program's own drawing.
+   Arabic code points, so a font that came late would show wrong letters in a mushaf. The surah band is drawn anew after the band of the print.
    Vec1405.load(p)            the page's lines and shapes
    Vec1405.page(p, ratio)     {svg, W, H, rows, items} for a screen whose width / height is ratio
    Vec1405.words(s, a, p)     the shapes of one ayah in order, for a picture of it */
 (function(){
-  const BASE=(()=>{ try{ return new URL('data/m5/',document.currentScript.src).href; }catch(e){ return 'data/m5/'; } })(), VER='3', AVER='1';
+  const BASE=(()=>{ try{ return new URL('data/m5/',document.currentScript.src).href; }catch(e){ return 'data/m5/'; } })(), VER='3', AVER='2';
   const url=n=>BASE+n+'?v='+(/^\d/.test(n)?VER:VER+AVER);
   async function bytes(n){ const r=await fetch(url(n)); if(!r.ok) throw new Error('http '+r.status); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
   // lines (json) then five streams: advances, counts, on-curve bits, x steps, y steps
@@ -34,9 +34,9 @@
   // the one place the page fonts part from the print of 1405 (found by laying all 604 pages over it): the sign of sajda in Sad 24 opens the line after «وأناب»
   const as1405=(p,o)=>{ if(p===454){ const a=o.L[10], b=o.L[11]; if(a[a.length-1][1]==='j') b.unshift(a.pop()); } return o; };
   const names=()=>NM||(NM=bytes('names.bin').then(parse).then(r=>r.G).catch(e=>{ NM=null; throw e; }));
-  const art=n=>ART[n]||(ART[n]=fetch(url(n+'.svg')).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.text(); }).then(t=>{ const m=t.match(/^<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>\s*$/); return {vb:m[1],g:m[2]}; }).catch(e=>{ delete ART[n]; throw e; })), band=()=>art('band');
+  const art=n=>ART[n]||(ART[n]=fetch(url(n+'.svg')).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.text(); }).then(t=>{ const m=t.match(/^<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>\s*$/); const q=m[1].split(/\s+/).map(Number); return {vb:m[1],vw:q[2],vh:q[3],g:m[2]}; }).catch(e=>{ delete ART[n]; throw e; })), band=()=>art('head');
 
-  const W=1200, INK='#000', RING='#8a6420', DISC='#e4f3e9', STAR='#1a6b4c';
+  const W=1200, INK='#000', RING='#8a6420', DISC='#e4f3e9';
   // where everything stands. Width 1200; the text block 1148 wide, as in the print; the distance between lines is the print's (0.116 of the
   // width) or, on a tall screen, up to 1.32 of it, so the page fills the screen while the letters keep their size and shape. Over the first
   // line stand the juz and the surah, and under the last one the page's number, as in the print
@@ -53,15 +53,21 @@
         if(g[1]==='s'){ const b=last&&last.row===i&&bx.length?bx[bx.length-1]:null; if(b) b[0]=x; } else if(g[1]==='w'){ bx.push([x,x+w]); if(p===254&&g[2]===13&&g[3]===37&&g[4]===7){ const b=bx.pop(), m=b[0]+w*0.42; bx.push([m,b[1]],[b[0],m]); it.w2=8; it.xm=m; } } else if(g[1]==='n') bx.push([x,x+w]); });
       const r=[y0,y0+P,bx.flat()]; if(carried) r[3]=1; rows.push(r); });
     return {p,L,G,k,P,W,H,hd,items,rows,heads,op}; }
-  // the sign of the hizb and of its quarters is black (his word, Dec 23); the sajda sign alone keeps STAR
+  // the sign of the hizb and of its quarters is black (his word, Dec 23), and so is the sajda sign, as in the print
   const at=(x,y,k,d,a)=>'<path transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+k.toFixed(6)+')" '+(a||'')+'d="'+d+'"/>';
   // glyphs of the Complex's title font side by side, from the right; returns the drawing and its width
   function line(NG,ix,s,gap){ let x=0, h=[], a=1e9, b=-1e9; for(const i of ix){ const g=NG[i]; if(!g) continue; x-=g.adv*s; h.push([x,g]); a=Math.min(a,g.b[1]); b=Math.max(b,g.b[3]); x-=gap||0; } return {w:-x,put:(xr,yc,c)=>h.map(([q,g])=>at(xr+q,yc-(a+b)/2*s,s,g.d,'fill="'+c+'" ')).join('')}; }
+  // the surah named over a page, as the print has it (all 90 pages with a heading were compared): the one that takes most of the page, that is
+  // the new one when its band stands in the first seven lines; from page 595 on, and on 591, every surah that begins there
+  const tops=o=>{ const h=o.heads.filter(e=>e.t==='S'), f=+o.items[0].k.split(':')[0]; if(!h.length) return [f]; if(o.p===591||o.p===595) return [f,h[h.length-1].s]; if(o.p>595) return h.map(e=>e.s); return [h[0].row<7?h[0].s:f]; };
   const digits=n=>String(n).split('').map(d=>147+ +d).reverse();
-  function head(o,NG,BD,k,P){ if(o.t==='B'){ const g=NG[115], s=Math.min(k*1.3,W*0.5/(g.b[2]-g.b[0])); return at(W/2-(g.b[0]+g.b[2])/2*s,o.y-P*0.02,s,g.d); }
-    // the surah's band and its name in the Complex's own hand
-    const [vx,vy,vw,vh]=BD.vb.split(/\s+/).map(Number), bw=1148, bh=Math.min(bw*vh/vw,(o.y1-o.y0)), y=(o.y0+o.y1-bh)/2, a=NG[0], b=NG[o.s], sw=(a.adv+b.adv), ink0=Math.min(a.b[1],b.b[1]), ink1=Math.max(a.b[3],b.b[3]), room=bw*0.33, s=Math.min(room/sw,bh*0.56/(ink1-ink0)), cy=(o.y0+o.y1)/2-(ink0+ink1)/2*s, x=W/2+sw*s/2;
-    return '<svg x="'+(W-bw)/2+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+bh.toFixed(1)+'" viewBox="'+BD.vb+'" preserveAspectRatio="none"><use href="#band"/></svg>'+at(x-a.adv*s,cy,s,a.d,'fill="#10261d" ')+at(x-sw*s,cy,s,b.d,'fill="#10261d" '); }
+  function head(o,NG,BD,k,P,op){ if(o.t==='B'){ const g=NG[115], w=g.b[2]-g.b[0], s=op?Math.min(k*1.3,W*0.5/w):686/w; return at(W/2-(g.b[0]+g.b[2])/2*s,o.y+(op?-0.02:0.1)*P,s,g.d); }
+    // the surah's band as in the print of 1405 (his ask, Dec 23: «وزخرفة العنوان مثل المصحف الأساسي … واسم السورة»): drawn from the mean of
+    // its 112 bands laid over each other (hd-probe.html), and the name in the Complex's own hand at the size and place it has in the print
+    const bh=Math.min(BW*BD.vh/BD.vw,o.y1-o.y0-1), cy=(o.y0+o.y1)/2, f=bh/(BW*BD.vh/BD.vw), z=0.023, a=NG[0], b=NG[o.s], q=NP[o.s-1], g=q[3]*10, w=(a.b[2]+b.adv-g-b.b[0])*z, x=W/2+q[2]-w/2-b.b[0]*z;
+    return '<svg x="'+((W-BW)/2).toFixed(1)+'" y="'+(cy-bh/2).toFixed(1)+'" width="'+BW+'" height="'+bh.toFixed(1)+'" viewBox="'+BD.vb+'" preserveAspectRatio="none"><use href="#band"/></svg>'+at(x+(b.adv-g)*z,cy+q[0]*f,z,a.d)+at(x,cy+q[1]*f,z,b.d); }
+  // for every surah, from the print: how far under the band's middle «سورة» and the name stand, how far their middle is off the band's, and how far the two run into each other
+  const BW=1171, NP='43,40,0,36 43,40,0,36 42,39,-1,46 45,41,2,24 42,32,-5,37 45,43,-4,32 43,43,-8,38 43,41,-5,36 37,36,-17,19 44,36,-1,56 41,39,-3,46 43,36,-4,80 41,36,-12,42 42,33,-3,46 38,46,-1,56 44,45,-17,30 40,36,-2,27 40,36,-13,28 42,39,-3,40 42,39,1,41 43,44,-3,26 43,41,-2,80 41,40,-6,14 45,38,-7,30 45,38,-5,43 42,36,3,25 42,36,0,35 43,34,-1,11 46,38,1,36 41,35,-2,15 43,36,-2,34 41,39,-3,36 44,45,-1,38 37,42,-8,15 42,41,-6,78 42,32,-6,30 45,37,-4,33 44,39,0,83 41,40,-5,24 34,44,-6,34 41,34,3,43 41,35,8,28 41,36,-3,35 43,40,2,27 42,38,-4,49 43,40,2,47 44,41,-5,56 41,36,-5,51 43,39,4,54 43,40,2,48 44,38,-4,34 41,39,-7,40 46,35,1,32 37,45,-3,33 41,44,-6,41 42,41,-2,26 43,37,-2,65 43,39,-2,54 44,38,0,46 41,40,-1,40 41,37,-1,34 41,39,-2,40 44,40,0,48 49,43,1,33 42,37,1,42 43,45,-1,67 44,39,-2,35 44,44,-6,42 44,37,-3,66 42,42,-2,26 43,36,-5,64 43,40,-2,53 42,38,-2,32 48,44,-3,29 42,35,-3,36 43,39,-1,26 44,39,-2,43 44,45,3,37 43,39,-3,17 43,39,-2,53 46,46,-1,36 45,39,-2,48 43,41,0,33 42,41,1,30 43,38,-2,54 44,36,-12,37 48,44,-3,50 44,36,-2,42 43,42,-1,44 50,42,-1,44 45,37,1,40 43,39,0,37 42,35,-2,38 43,41,0,58 40,43,-1,19 43,37,-7,49 43,35,-1,35 43,35,-1,41 42,36,-4,48 42,35,0,29 46,36,-2,35 46,39,-2,45 44,36,-1,33 43,37,-2,34 45,38,0,16 40,46,-2,35 41,37,-4,41 42,45,-2,20 41,42,-3,28 41,39,-6,17 46,36,-2,39 42,38,-5,48 40,37,-5,48 41,36,-4,42'.split(' ').map(t=>t.split(',').map(Number));
   // the ayah's marker, as in the print of 1405 (his ask, Dec 23): a brown cap over it and one under it, two green arcs at its sides, and
   // the number in the middle. The outline is our own drawing, measured on the print from some 240 markers laid over each other (mk-probe.html);
   // so are its size against the letters, its height on the line (20.3 over the baseline) and the digits, which are the page font's own
@@ -74,10 +80,11 @@
       const rail=(x,w,c)=>'<rect x="'+x+'" y="'+(y0+BH-6).toFixed(1)+'" width="'+w+'" height="'+(y1-y0-BH+12).toFixed(1)+'" fill="'+c+'"/>';
       h+=rail(a,14,'#17372b')+rail(a+3.5,7,'#c39a44')+rail(b-14,14,'#17372b')+rail(b-10.5,7,'#c39a44')+'<rect x="'+a+'" y="'+y1.toFixed(1)+'" width="'+(b-a)+'" height="14" fill="#17372b"/><rect x="'+(a+3.5)+'" y="'+(y1+3.5).toFixed(1)+'" width="'+(b-a-7)+'" height="7" fill="#c39a44"/>'
         +'<use href="#crest" transform="translate(600 '+(y0+3).toFixed(1)+') scale('+CR+')"/><use href="#crest" transform="translate(600 '+(y1+11).toFixed(1)+') scale('+CR+' -'+CR+')"/>'; }
-    else { const s=0.0098, yc=o.hd*0.52, S=[...new Set(o.items.map(z=>+z.k.split(':')[0]))], J=line(NG,[116,116+juz(p)],s,9), Q=line(NG,[0].concat(S.slice(0,3)),s,9), D=line(NG,digits(p),0.0205,1), c='#7c5a1c';
-      h+=J.put(W-34,yc,c)+Q.put(34+Q.w,yc,c)+D.put(W/2+D.w/2,o.H-o.P*FT*0.5,c); }
-    for(const e of o.heads) h+=head(e,NG,BD,o.k,o.P);
-    for(const it of o.items){ if(bare&&(it.t==='w'||it.t==='s')) continue; const g=o.G[it.i]; h+=it.t==='n'?num(it,g,o.k,o.op):at(it.x,it.y,o.k,g.d,it.t==='j'?'fill="'+STAR+'" ':''); }
+    else { // over the page the juz and the surah, under it its number: black, and as large as in the print
+      const yc=o.hd*0.52, S=tops(o), z=0.0153, J=line(NG,[116,116+juz(p)],0.0171,0), D=line(NG,digits(p),0.033,1); let x=34; h+=J.put(W-34,yc,INK)+D.put(W/2+D.w/2,o.H-o.P*FT*0.5,INK);
+      S.slice().reverse().forEach((s,i)=>{ const Q=line(NG,p>602&&i<S.length-1?[s]:[0,s],z,-350*z); h+=Q.put(x+Q.w,yc,INK); x+=Q.w+(p>602?120:185); }); }
+    for(const e of o.heads) h+=head(e,NG,BD,o.k,o.P,o.op);
+    for(const it of o.items){ if(bare&&(it.t==='w'||it.t==='s')) continue; const g=o.G[it.i]; h+=it.t==='n'?num(it,g,o.k,o.op):at(it.x,it.y,o.k,g.d,''); }
     o.svg=h+'</svg>'; return o; }
   // every word and ayah number with its place, in the form the program's page view uses; a basmala line stands as B:surah
   function spots(o){ const out=[], R=o.rows; let hi=0; const H=o.heads.slice(); o.items.forEach((z,n)=>{ while(H[hi]&&H[hi].row<z.row){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } const [y0,y1]=R[z.row]; if(z.t==='n') out.push({k:z.k,w:-1,x0:z.x,x1:z.x1,y0,y1}); else if(z.t==='w'){ const s=o.items[n+1]&&o.items[n+1].t==='s'?o.items[n+1].x:z.x; if(z.w2){ out.push({k:z.k,w:z.w,x0:z.xm,x1:z.x1,y0,y1},{k:z.k,w:z.w2,x0:s,x1:z.xm,y0,y1}); } else out.push({k:z.k,w:z.w,x0:s,x1:z.x1,y0,y1}); } }); while(hi<H.length){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } return out; }
@@ -89,5 +96,5 @@
   const ready=(p,ratio,bare)=>{ const e=U.get(key(p,ratio,bare)); return e&&e.v||null; };
   function trim(p,shown){ for(const [k,e] of U) if(e.v&&Math.abs(e.p-p)>3&&e.v.url!==shown){ URL.revokeObjectURL(e.v.url); U.delete(k); } }
   async function words(s,a,p){ const {L,G}=await load(p), o=[]; for(const l of L) if(Array.isArray(l[0])) for(const g of l) if(g[2]===s&&g[3]===a){ const q=G[g[0]]; o.push({kind:g[1],w:g[4],adv:q.adv,b:q.b,d:q.d,ring:g[1]==='n'?ring(q):null}); } return o; }
-  window.Vec1405={ok:typeof DecompressionStream!=='undefined',load,layout,page,pic,ready,trim,words,names,band,art,ring,itemPath,url,VER,colors:{INK,RING,DISC,STAR}};
+  window.Vec1405={ok:typeof DecompressionStream!=='undefined',load,layout,page,pic,ready,trim,words,names,band,art,ring,itemPath,url,VER,colors:{INK,RING,DISC}};
 })();
