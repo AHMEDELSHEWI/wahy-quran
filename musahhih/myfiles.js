@@ -5,7 +5,7 @@
 //
 // For a book's own window:
 //   MyBooks.register({id,name,short,pages:604,file:RegExp on the tidied file name (or a function of it),not:RegExp,mus:false for a book that does
-//                     not follow the pages of the mushaf,known:[[bytes,shift]],inner:[words of its text, tidied, no spaces; three must be there],
+//                     not follow the pages of the mushaf,known:[[bytes,shift]] (as in data/mushafs.json: page p is the PDF's page p+shift+1),inner:[words of its text, tidied, no spaces; three must be there],
 //                     say:[phrases of its text, one is enough],open(){}})      Bayoumi's books are registered from bayoumi.js by themselves
 //   await MyBooks.ready()                 the list is read (call before the rest)
 //   MyBooks.find(id,p)                    {f,i}: the file and its page i that hold page p of the book, or null
@@ -76,7 +76,7 @@ async function look(name,b){ const f={name,size:b.size,n:0,book:'',off:null,juz:
     for(let j=0;j<k;j++){ if(j===4&&!txt) break; const i=Math.max(1,Math.min(N,Math.round(1+(N-1)*(j+0.5)/k))), g=await d.getPage(i), t=await g.getTextContent(), s=new Set(); read++; g.cleanup();
       for(const x of t.items){ const v=latin((x.str||'').trim()); if(txt.length<60000) txt+=x.str; if(!/^\d{1,3}$/.test(v)) continue; for(const y of [+v,+[...v].reverse().join('')]) if(y>=1&&y<=TOP) s.add(i-y); }
       if(s.size) seen++; s.forEach(o=>votes.set(o,(votes.get(o)||0)+1)); }
-    const kn=[...BK.values()].map(q=>[q,q.known.find(z=>z[0]===b.size)]).find(q=>q[1]); f.book=kn?kn[0].id:byName(name)||byText(txt,title); if(kn&&kn[0].mus){ f.off=kn[1][1]; f.by='known'; return f; } if(!mus(f.book)){ f.by='whole'; return f; } const P=part(name), rank=[...votes].sort((a,b)=>b[1]-a[1]), A=rank[0], need=Math.max(Math.min(3,k),seen*0.6), won=A&&A[1]>=need&&(!rank[1]||rank[1][1]<A[1])?A[0]:null;
+    const kn=[...BK.values()].map(q=>[q,q.known.find(z=>z[0]===b.size)]).find(q=>q[1]); f.book=kn?kn[0].id:byName(name)||byText(txt,title); if(kn&&kn[0].mus){ f.off=kn[1][1]+1; f.by='known'; return f; } if(!mus(f.book)){ f.by='whole'; return f; } const P=part(name), rank=[...votes].sort((a,b)=>b[1]-a[1]), A=rank[0], need=Math.max(Math.min(3,k),seen*0.6), won=A&&A[1]>=need&&(!rank[1]||rank[1][1]<A[1])?A[0]:null;
     const start=P.juz?JZ[P.juz-1]:P.from||0, len=P.juz?JZ[P.juz]-JZ[P.juz-1]:P.from?P.to-P.from+1:0; let near=null; if(start) for(const [o,c] of rank) if(o>=1-start&&o<=9-start&&c>=Math.max(2,seen*0.5)){ near=o; break; }
     if(near!=null){ f.off=near; f.by='inside'; } else if(won!=null&&(!P.sure||A[1]>=Math.max(4,seen*0.8))){ f.off=won; f.by='inside'; }
     else if(start&&(P.sure||P.from)||start&&!txt&&N>=len&&N<=len+8){ const pre=N-len; f.off=1-start+(pre>0&&pre<=8?pre:0); f.by=pre===0?'count':'guess'; }
@@ -170,7 +170,7 @@ if(window.Bayoumi){ const SH={'by-mawsua1':'موسوعة المتشابهات ١
     register(Object.assign(x,{id:b.id,say:b.part?[]:[ph],file:s=>w.some(a=>a.every(k=>s.includes(k)))&&(!b.part||(b.part===2?vol[0].test(s):!vol[0].test(s))),open:()=>b.mus?window.openTibyan(b.id):window.LibOpen(b.id,b.t,Bayoumi.title)})); }
   SUB.add(()=>Bayoumi.look()); }
 const lead=id=>{ const F=of(id); return F.find(f=>f.off!=null)||F[0]; };
-async function alias(k){ if(!L) await ready(); const f=lead(k.slice(2)); if(!f) return null; return k[0]==='o'?(f.off==null?null:{off:f.off}):blob(f); }
+async function alias(k){ if(!L) await ready(); const f=lead(k.slice(2)); if(!f) return null; return k[0]==='o'?(f.off==null?null:{off:f.off-1}):blob(f); }
 async function aliases(){ if(!L) await ready(); return [...new Set(L.map(f=>f.book).filter(b=>b&&b!=='huffaz'))].map(b=>'u:'+b); }
 const API={register,placed:id=>of(id).some(f=>f.off!=null),alias,aliases,ready,find,last,count:id=>of(id).length,doc,canvas:async(id,p,w)=>{ await ready(); const h=find(id,p); return h?render(h.f,h.i,w):null; },open:openSheet,pick,take,on:f=>{ SUB.add(f); },_:{part,tidy,byName,look,get list(){ return L; },get Z(){ return Z; },draw:()=>draw(),store,drop,JZ,NOW}};
 return API; })();

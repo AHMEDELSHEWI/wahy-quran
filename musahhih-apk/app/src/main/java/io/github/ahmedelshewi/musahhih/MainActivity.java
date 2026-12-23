@@ -167,8 +167,11 @@ public class MainActivity extends Activity {
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
                 i.setType("*/*");
+                // «ملفات كتبي» takes many files in one go (his ask Dec 23): thirty parts of one book are picked together
+                boolean many = p != null && p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE;
+                if (many) i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
                 try {
-                    startActivityForResult(Intent.createChooser(i, "اختر الملف"), REQ_FILE);
+                    startActivityForResult(Intent.createChooser(i, many ? "اختر الملفات" : "اختر الملف"), REQ_FILE);
                 } catch (ActivityNotFoundException e) {
                     pendingFiles = null;
                     return false;
