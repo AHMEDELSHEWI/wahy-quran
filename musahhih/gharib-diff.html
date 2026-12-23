@@ -35,6 +35,7 @@ const end=()=>{ const t=T.join(' ¶\n').replace(/[\u200e\u200f\u202a-\u202e]/g,'
     // the first printed word of each entry (its title, or its meaning when the title was not read)
     const first=E.map(x=>{ const z=x.t.concat(x.m).find(p=>p[1]>=0); return z?z[1]:-1; }), last=E.map(x=>{ const z=x.t.concat(x.m).filter(p=>p[1]>=0).pop(); return z?z[1]:-1; });
     const MARK=/[(#«»*$٭﴿﴾{}\[\]@]|^[-0-9٠-٩۰-۹.]+$/, real=y=>LEX.has(y.w)&&y.w.length>1;
+    if(mode==='top'){ const U=new Set(); E.forEach(x=>x.t.concat(x.m).forEach(p=>p[1]>=0&&U.add(p[1]))); let pv=''; B.forEach((y,h)=>{ E.forEach((x,q)=>{ if(last[q]===h) pv=s+':'+Q[q].a+' '+Q[q].e.t+'=…'+Q[q].e.m.split(' ').slice(-4).join(' '); }); if(!h||B[h-1].l===y.l) return; const w=B.slice(h,h+14).filter(v=>v.l===y.l), f=w.slice(0,4), n0=f.filter((v,i)=>!U.has(h+i)&&v.w.length>1).length; if(!/^[\d٠-٩۰-۹]/.test(y.r||'')&&n0>=(+(P.get('mn')||2))) log(y.l+' '+w.map(v=>v.r||v.w).join(' ')+' ‖ '+pv); }); continue; } // the first words of a page that no entry holds
     if(mode==='img') IMG(s,Q,E,B,LV,l0);
     if(mode!=='img') E.forEach((x,q)=>{ const g=x.m.filter(p=>p[1]>=0), ent=Q[q], hd=s+':'+ent.a+' '+ent.e.t+'=';
       let pz=0, nf=k; for(let r=q-1;r>=0;r--) if(last[r]>=0){ pz=last[r]+1; break; } for(let r=q+1;r<Q.length;r++) if(first[r]>=0){ nf=first[r]; break; }
