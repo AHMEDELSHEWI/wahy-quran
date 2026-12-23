@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>…</title><meta name="robots" content="noindex">
 <body style="font:14px/1.6 sans-serif;background:#fff"><pre id="o" style="white-space:pre-wrap;direction:ltr">…</pre>
 <script>/* A test page, not part of the program: the corrected word meanings as the questions use them. ?js=gharib-new.js tries a file before it goes live */
-const Q=new URLSearchParams(location.search), P=(k,d)=>Q.get(k)||d; document.write('<script src="gharib-fix.js?r='+P('r','0')+'"><\/script><script src="'+P('js','gharib.js').replace(/[^\w.-]/g,'')+'?r='+P('r','0')+'"><\/script>');</script>
+const Q=new URLSearchParams(location.search), P=(k,d)=>Q.get(k)||d; document.write('<script src="'+P('fx','gharib-fix.js').replace(/[^\w.-]/g,'')+'?r='+P('r','0')+'"><\/script><script src="'+P('js','gharib.js').replace(/[^\w.-]/g,'')+'?r='+P('r','0')+'"><\/script>');</script>
 <script>
 (async()=>{ const o=document.getElementById('o'), T=[], m=await Gharib.load(), H=await (await fetch('data/hafs.json?v=2')).json(), ay=H.ayat, mode=P('m','stat'), from=+P('from',1), to=+P('to',114), G=Gharib, BK={491:'س',1424:'م',208:'ج',327:'ه'};
   const ask=s=>{ const seen=new Set(), out=[]; ay.filter(x=>x.s===s).forEach(x=>G.toAsk(s+':'+x.a,x.u).forEach(e=>{ const k=G.norm(e.t); if(seen.has(k)) return; seen.add(k); out.push({s,a:x.a,t:e.t,t0:e.t0,m:e.m,b:e.b}); })); return out; };
