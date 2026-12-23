@@ -1,8 +1,23 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>huf probe</title>
-<style>body{margin:0;background:#fff}iframe{border:0;display:block}</style><div id="b"></div>
+<style>body{margin:0;background:#fff;font:13px monospace}iframe{border:1px solid #ccc;display:block;float:left}pre{margin:0 0 0 10px;float:left;max-width:640px;white-space:pre-wrap}</style><pre id="o"></pre>
 <script>
-// developer probe, not part of the program: how the publisher's own viewer (the Google Drive frame that daralhofaz.com shows) lays out its pages.
-// ?id=drive id&w=frame width&h=frame height&y=how far it is moved up&s=scale&x=tail of the address
-const P=new URLSearchParams(location.search), f=document.createElement('iframe'), w=+(P.get('w')||384), h=+(P.get('h')||800);
-f.src='https://drive.google.com/file/d/'+(P.get('id')||'1CO1YLYv0cuvs3zGUWZa3CLJAdvO-Ft3Z')+'/preview'+(P.get('x')||''); f.style.cssText='width:'+w+'px;height:'+h+'px;transform-origin:0 0;transform:translateY(-'+(P.get('y')||0)+'px) scale('+(P.get('s')||1)+')'; const b=document.getElementById('b'); b.style.cssText='overflow:hidden;height:'+(P.get('vh')||800)+'px;width:'+(P.get('vw')||w)+'px'; b.append(f);
+// developer probe, not part of the program: «مصحف الحفاظ» (huffaz.js) in the whole program at a phone's size.
+// ?p=45 opens that page | &own=pages,front,text gives it a made-up PDF first: so many pages, so many leaves before page 1, text 1 or 0 (a file of
+// pictures) | &no=310 the number written when it asks | &go=300 the page after that | &tap=1 enlarges | &w=&h= the phone's size | &q=address of the program
+// | &list=1 walks the publisher's 61 pages and says where the frame stands for each
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), log=t=>o.textContent+=t+'\n', sleep=t=>new Promise(r=>setTimeout(r,t)), f=document.createElement('iframe');
+f.width=P.get('w')||384; f.height=P.get('h')||785; f.src='index.html?'+(P.get('q')||''); document.body.prepend(f);
+// a small PDF made here: every page has its printed number alone, and other numbers around it as the real margins have
+function make(N,front,text){ const L=['%PDF-1.4\n'], at=[]; let len=L[0].length; const add=(i,s)=>{ at[i]=len; const x=i+' 0 obj\n'+s+'\nendobj\n'; L.push(x); len+=x.length; };
+  add(1,'<</Type/Catalog/Pages 2 0 R>>'); add(2,'<</Type/Pages/Count '+N+'/Kids['+Array.from({length:N},(_,i)=>(4+2*i)+' 0 R').join(' ')+']>>'); add(3,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>');
+  for(let i=0;i<N;i++){ const n=i+1-front, T=(x,y,z,s)=>'BT /F1 '+z+' Tf '+x+' '+y+' Td ('+s+') Tj ET\n'; let c='0.9 0.95 0.9 rg 40 300 515 480 re f 0 g\n'+(text&&n>0?T(270,310,16,n)+T(60,200,10,(i*37)%600+1)+T(60,150,10,(i*91)%604+1)+T(300,150,10,(i%7)+1):''); if(!text) c+='0 0 0 rg '+(40+((i*13)%400))+' 500 60 60 re f\n';
+    add(4+2*i,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R>>>>/Contents '+(5+2*i)+' 0 R>>'); add(5+2*i,'<</Length '+c.length+'>>stream\n'+c+'endstream'); }
+  const M=4+2*N, x=len; L.push('xref\n0 '+M+'\n0000000000 65535 f \n'+Array.from({length:M-1},(_,i)=>String(at[i+1]).padStart(10,'0')+' 00000 n \n').join('')+'trailer<</Size '+M+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF'); return new File([L.join('')],'made-up-'+N+'-'+front+'-'+text+'.pdf',{type:'application/pdf'}); }
+(async()=>{ let W; for(let i=0;i<200;i++){ await sleep(300); W=f.contentWindow; try{ if(W.Huffaz&&W.OwnLib&&W.PageTurn&&W.UI2&&W.MushafCtx.D()) break; }catch(e){} } const H=W.Huffaz, D=W.document, st=()=>{ const Z=H._.Z, v=Z.querySelector('.ptv'), s=Z.querySelector('.hzs'), c=s.querySelector('canvas'); return Z.querySelector('.ptF span').textContent+' | '+Z.querySelector('.hzl').textContent+' | '+(s.hidden?'note: '+Z.querySelector('.ptn').textContent:(c?'canvas '+c.width+'x'+c.height:'frame '+(s._f?s._f.src.slice(32,40)+' leaf '+(s._i+1)+' '+s._f.style.transform:'-')))+' | view '+v.clientWidth+'x'+v.clientHeight+' page '+Math.round(s.getBoundingClientRect().width)+'x'+Math.round(s.getBoundingClientRect().height); };
+  if(P.get('clear')) await H.forget(); await H.open(+(P.get('p')||42)); await sleep(1500); log(st());
+  if(P.get('list')){ for(let p=1;p<=62;p++){ H.show(p); await sleep(30); log(st()); } return; }
+  if(P.get('own')){ const [N,fr,tx]=P.get('own').split(',').map(Number), t=performance.now(); await H.take([make(N,fr,tx)]); await sleep(800); log('took the file in '+Math.round(performance.now()-t)+' ms, shift '+(H._.files[0]&&H._.files[0].off)+' (true: '+fr+')'); log(st()+' '+(H.err||'')); const i=H._.Z.querySelector('.hzl input'); if(i&&P.get('no')){ i.value=P.get('no'); H._.Z.querySelector('[data-hz=set]').click(); await sleep(1500); log('after the number: shift '+H._.files[0].off+' '+st()); } }
+  for(const g of (P.get('go')||'').split(',').filter(Boolean)){ H.show(+g); await sleep(1500); log(st()); }
+  if(P.get('tap')){ const c=H._.Z.querySelector('.hzc'), r=c.getBoundingClientRect(); c.dispatchEvent(new W.MouseEvent('click',{bubbles:true,clientX:r.left+r.width*.7,clientY:r.top+r.height*.2})); await sleep(800); log(st()); }
+  if(P.get('forget')){ await H.forget(); log('forgotten'); } log('DONE'); })();
 </script>

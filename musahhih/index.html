@@ -468,10 +468,10 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="wordfit.js?v=1"></script>
 <script src="riwaya.js?v=21"></script><script src="mqcut.js?v=4"></script>
 <script src="vec1405.js?v=2"></script><script src="scan1405.js?v=49"></script><script src="wordmap.js?v=51"></script><script src="hidemap.js?v=31"></script><script src="riwpage.js?v=18"></script>
-<script src="pageturn.js?v=1"></script><script src="mushafs.js?v=28"></script><script src="ulama.js?v=4"></script>
+<script src="pageturn.js?v=1"></script><script src="mushafs.js?v=28"></script><script src="ulama.js?v=5"></script>
 <script src="mutashabih.js?v=4"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=1"></script><script src="share.js?v=3"></script><script src="adawat.js?v=17"></script><script src="tadabbur.js?v=15"></script><script src="munim.js?v=6"></script><script src="asbab.js?v=8"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=9"></script><script src="dawabit.js?v=8"></script><script src="gharib-fix.js?v=13"></script><script src="gharib.js?v=7"></script>
 <script src="wordrules.js?v=3"></script><script src="shafii.js?v=4"></script><script src="cutter.js?v=86"></script>
-<script src="tafscan.js?v=109"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=8"></script><script src="tafsir.js?v=12"></script>
+<script src="tafscan.js?v=109"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=8"></script><script src="huffaz.js?v=1"></script><script src="tafsir.js?v=12"></script>
 <script src="ada.js?v=6"></script><script src="durus.js?v=22"></script><script src="himma.js?v=22"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=14"></script><script src="jam.js?v=49"></script><script src="pubreadings.js?v=1"></script><script src="waqf.js?v=9"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
@@ -1010,7 +1010,7 @@ function openWord(k,wi){
   if(window.Durus&&Durus.ready()) SEC.dur+=Durus.wordHTML(a,pageOf(a),wi>=0?words[wi]:''); let R=Mutashabih.find(ai,wi,6); if(!R.length&&wi>=0) R=Mutashabih.find(ai,-1,6);   // none at this word: the ayah's own
   if(wi>=0&&window.Gharib) SEC.mean+='<div id="wgh"></div>';
   if(wi>=0&&window.Morph) SEC.mean+='<div id="wmorph"></div>';
-  if(window.openTibyan) SEC.mut+='<div class="tibr"><span>صفحة هذه الآية في:</span><button class="go" type="button" data-tib="Quran22s">التبيان</button><button class="go" type="button" data-tib="Quran21s">التبيان المفصل</button></div>';
+  if(window.openTibyan) SEC.mut+='<div class="tibr"><span>صفحة هذه الآية في:</span><button class="go" type="button" data-tib="Quran22s">التبيان</button><button class="go" type="button" data-tib="Quran21s">التبيان المفصل</button><button class="go" type="button" data-tib="huffaz">الحفاظ</button></div>';
   if(window.Dawabit&&Dawabit.ready()){ const dw=Dawabit.ayahHTML(a.s,a.a); if(dw) SEC.mut+=dw; }
   const ERRH=h; h=''; if(R.length){ mutN=R.length;   // his ask (Dec 21): each pair as a card, earlier place on top, three then «المزيد»
     const cards=[]; let keyed=0;
@@ -2237,7 +2237,7 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
     const w=window.open(B.u,'_blank'); if(w){ try{ w.opener=null; }catch(e){} }
     d.classList.add('on'); $('dmN').textContent=src; say((w?'فُتح الكتاب في صفحة مستقلة. ':'')+link+'<br>وفي <a href="'+APK+'">تطبيق أندرويد</a> يُحفظ على جهازك ويُقرأ هنا دون اتصال.'); }
   window.LibOpen=(id,t,g,f)=>libData().then(()=>{ if(!LD) LD={}; const i=id.split('/')[0], L=LD[i]||(LD[i]=[]); if(f&&!L.some(x=>x[0]===f[0])) L.push(f); cur=null; return openItem(id,t,g); });   // a book of the Waqfeya library (waqf.js)
-  async function openItem(id,t,g){ arcStop(); dmArr();
+  async function openItem(id,t,g){ if(id==='huffaz'){ if(cur) cur.value=''; Huffaz.open(); return; } arcStop(); dmArr();
     if(id.startsWith('taysirapp:')){ openTaysir(); if(cur) cur.value=''; return; }
     if(id.startsWith('web:')){ curId=id; const own=await OwnLib.get('u:'+id); openWeb(id,t,g,own); return; }
     curId=id; const tay=id.startsWith('taysir:'); $('dmO').textContent=tay?'موقع الناشر':'في أرشيف الإنترنت';
@@ -2343,7 +2343,7 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
   const TIB={Quran22s:'مصحف التبيان في متشابهات القرآن',Quran21s:'مصحف التبيان المفصل لمتشابهات القرآن'};
   const openMR=(id,t,g,p)=>{ const MR=window.MushafReader; MR.open(id,t,()=>openItem(id,t,g),p);                                    // the 604 pages; «الملف كاملًا» opens the whole file
         if(LIB&&navigator.onLine) libData().then(()=>{ const fs=filesOf(id), s=stat(fs.map(f=>f.key)); const need=fs.filter(f=>!isDone(s,f.key)); if(need.length) startAll(need,t); }); };
-  window.openTibyan=(id,p)=>{ const w=$('wd'), was=w&&w.open; if(was) w.close(); window.MushafReader.ready().then(()=>{ window.MushafReaderOnClose=()=>{ window.MushafReaderOnClose=null; if(was) try{ w.showModal(); }catch(e){} }; openMR(id,TIB[id],'كتب المتشابهات',p); }); };
+  window.openTibyan=(id,p)=>{ if(id==='huffaz'){ Huffaz.open(p); return; } const w=$('wd'), was=w&&w.open; if(was) w.close(); window.MushafReader.ready().then(()=>{ window.MushafReaderOnClose=()=>{ window.MushafReaderOnClose=null; if(was) try{ w.showModal(); }catch(e){} }; openMR(id,TIB[id],'كتب المتشابهات',p); }); };
   const fill=(sel,groups)=>{ if(!sel) return;
     groups.forEach(([g,list])=>{ const og=document.createElement('optgroup'); og.label=g;
       list.forEach(([id,n])=>{ const o=document.createElement('option'); o.value=id; o.textContent=n; o.dataset.t=n; o.dataset.g=g; og.appendChild(o); });
