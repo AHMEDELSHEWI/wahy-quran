@@ -1,0 +1,4 @@
+'use strict'; globalThis.addEventListener=()=>{}; const J=require('../engine-lab/judge'),{L}=J,E=L.prep(L.engine(L.M+'/engine.js')),D=L.D; const N={},cl=g=>/^ں/.test(g)?'ikhfa':/^۾/.test(g)?'ikhfaM':/^[نم]/.test(g)?'nn/mm':/^[يو]/.test(g)?'idgh':'?';
+for(const r of J.load()){ if(!r.v||/qdat/.test(r.set)||(process.env.SET&&!r.set.includes(process.env.SET))) continue; const ay=L.idx[r.a],o=L.unpack(r.v['int8@base']),tm=E.timing(ay,o.lp,o.T,o.V,D.vocab); if(!tm||!(tm.pace>0)) continue;
+ for(const t of E.timedLengths(ay,tm)) if(t.kind==='ghunnah'&&!t.last){ const k=cl(tm.groups[t.k]); const n=r.set.slice(3,16)+' '+r.c; ((N[k]=N[k]||{})[n]=N[k][n]||[]).push(t.est); } }
+for(const k in N) for(const n in N[k]){ const v=N[k][n].sort((a,b)=>a-b),q=p=>v[Math.floor(p*(v.length-1))].toFixed(1); console.log(k.padEnd(7),n.padEnd(30),'n',v.length,'p1',q(.01),'p3',q(.03),'p5',q(.05),'p10',q(.1),'p25',q(.25),'med',q(.5)); }

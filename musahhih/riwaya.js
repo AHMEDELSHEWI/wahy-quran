@@ -332,7 +332,7 @@ window.RiwX = (() => {
   // and al-Duri). One madd alone can vary by a third, so a wajh is set from the median of the first three places, and a later
   // place is called a mix only when it lies far on the other side.
   // tq: the class that is only read from al-Tayyiba. Before the reading has shown its wajh, one such place is shown for checking and says so.
-  const MUN = (tq, ev) => ({ rule: [4], cut: [['qasr', 4], ['tawassut', 1e9]], off: { qasr: [0, 5.5, 'yellow'], tawassut: [2.8, 1e9, 'red'] }, ev, tq });
+  const MUN = (tq, ev) => ({ rule: [4], cut: [['qasr', 3.1], ['tawassut', 1e9]], off: { qasr: [0, 4.2, 'yellow'], tawassut: [2.8, 1e9, 'red'] }, ev, tq });   // nine reciters, listen lab Dec 23: a munfasil shortened (Jibreel) never above 2.4, a lengthened one never under 3.9
   const SKT = { sk: 1, cut: [['tark', 1.75], ['sakt', 1e9]], off: { tark: [-1, 2.6], sakt: [1, 1e9] }, ev: B227 };
   const TCAT = {
     warsh: { badal: { rule: [BADAL], cut: [['qasr', 3.8], ['tawassut', 9], ['tul', 1e9]], off: { qasr: [0, 5, 'red'], tawassut: [3, 13], tul: [6, 1e9] }, ev: B171 },

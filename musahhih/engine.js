@@ -376,6 +376,9 @@
   }
   // groups whose length is judged by time: long madds and two-count ghunnahs
   const CAL = { m4: { scale: 0.6, red: 3.6, yellow: 4.5 }, m6: { scale: 0.52, red: 6.5, yellow: 8 }, gh: { scale: 0.42, red: 1.9, yellow: 2.5 } };
+  // the shortest a right ghunnah was held (frames of 20 ms) against the reader's pace: a slow reader does not stretch it as much as his
+  // vowels. Set on 159 learners written down by hand and on nine reciters (listen lab, Dec 23): of 123 short noon/meem ghunnahs 19 were seen before, 43 now.
+  const ghMin = (g, p) => /^۾/.test(g) ? 2.5 * p : /^ں/.test(g) ? (p > 8 ? 24 + 1.2 * (p - 8) : 3 * p) : (p > 8 ? 28.8 + (p - 8) : 3.6 * p);
   const TIMED_MADD = [2, 3, 4, 5, 41, 42], TIMED_GH = [14, 15, 16, 18, 19, 20, 21];
   function timedLengths(ay, tm, natural) {
     const out = []; if (!tm || !(tm.pace > 0)) return out;
@@ -494,7 +497,7 @@
       if (e.kind === 'haraka' && e.g != null && (e.got || '').length === 1 && (e.exp || '').length === 2 && e.exp[0] === e.got) { const nx = groups[e.g + 1] || ''; if (nx && !e.sila && (nx.length === 1 || nx[1] === nx[0])) continue; }
       e.weight = Math.round(m * 10) / 10; e.check = Math.round(100 / (1 + Math.exp(Math.max(-9, Math.min(9, m))))) / 100;
       if (m < b[1]) { if (PIT && e.op !== 'insert' && m >= b[1] - 1.5) { let p = false; try { p = PIT(ay, e); } catch (x) {} if (p) out.push({ ...e, sev: 'yellow', pit: 1 }); } continue; }
-      let red = m >= b[0] && !e.addSh;
+      let red = m >= b[0] && !e.addSh && (!e.pair || m >= b[0] + 7);   // two neighbouring changes that only weigh enough together: with an echo or a fan the model makes such pairs up, so check, not wrong (listen lab, Dec 23)
       // a strong, whistled saad (al-Sufi's) is heard by the model as sheen; a learner rarely says sheen for saad or seen, so: check, not wrong
       if ((e.kind === 'tajweed' || e.kind === 'letter') && /[صس]/.test(e.exp || '') && /ش/.test(e.got || '') && !/ش/.test(e.exp || '')) red = false;
       if (e.kind === 'madd' && pace > 0 && idx.length) {
@@ -519,7 +522,7 @@
         // raw lengths run long, so each kind has its own scale to harakat and its own cut-off
         const C = t.kind === 'ghunnah' ? CAL.gh : lo >= 6 ? CAL.m6 : CAL.m4;
         if (!(t.kind === 'ghunnah' || lo >= 4)) continue;
-        if (t.est < C.yellow) { const h = Math.round(t.est * C.scale * 2) / 2;
+        if (t.kind === 'ghunnah' ? dur(t.k) < ghMin(groups[t.k], pace) : t.est < C.yellow) { const h = Math.round(t.est * (t.kind === 'ghunnah' ? 0.38 : C.scale) * 2) / 2;
           out.push({ uth, kind: t.kind, exp: groups[t.k], got: '', rules: [t.rule], expLen: t.allowed, predLen: Math.min(h, lo - 0.5), timed: Math.min(h, lo - 0.5), byTime: 1, sev: t.est < C.red ? 'red' : 'yellow', conf: 1 }); }
       }
     }
@@ -893,5 +896,14 @@
     }
     return { lp: out, T: Tall, V };
   }
-  root.Engine = { VERSION: 35, capture, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  // a red mistake is heard once more, the same sound a little slower and lower: the model's own slips change with it, the reader's do not.
+  // Only what is heard both times stays red; the rest becomes "check". (listen lab, Dec 23: 159 learners, false red 3.1 → 2.4 in 100 words, with echo and noise 6.0 → 4.7)
+  async function secondHearing(ay, g0, audio, o, run, vocab) {
+    const v = recheck(ay, g0, o.lp, o.T, o.V, vocab); if (!v || !v.some(e => e.sev === 'red' && e.uth)) return v;
+    const r = 0.93, n = Math.floor(audio.length / r), z = new Float32Array(n); for (let i = 0; i < n; i++) { const q = i * r, a = Math.floor(q), f = q - a; z[i] = audio[a] * (1 - f) + (audio[a + 1] || 0) * f; }
+    let w = null; try { const o2 = await inferLong(z, run); w = recheck(ay, g0, o2.lp, o2.T, o2.V, vocab); } catch (e) { return v; } if (!w) return v;
+    for (const e of v) if (e.sev === 'red' && e.uth && !w.some(x => x.uth && x.uth[0] <= e.uth[1] + 1 && x.uth[1] >= e.uth[0] - 1)) { e.sev = 'yellow'; e.once = 1; }
+    return v;
+  }
+  root.Engine = { VERSION: 36, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

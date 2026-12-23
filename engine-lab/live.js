@@ -1,5 +1,5 @@
 // the live path as the program runs it: sound arrives in small pieces, the tracker follows word by word, and each finished ayah is judged a second time
-'use strict';
+'use strict'; globalThis.addEventListener = globalThis.addEventListener || (() => {});
 { const c = JSON.parse(require('fs').readFileSync(__dirname + '/config.json')).live, pt = require('path'); if (c && c.both && !process.env.MUS) { for (const [n, d] of Object.entries(c.both)) require('child_process').spawnSync(process.execPath, [__filename, ...process.argv.slice(2)], { stdio: 'inherit', env: { ...process.env, MUS: pt.resolve(__dirname, d), TAGN: n } }); process.exit(0); } }
 const F0 = globalThis.fetch; globalThis.fetch = (u, o) => F0(u, { signal: AbortSignal.timeout(60000), ...o });
 const L = require('./lib'), J = require('./judge'), { fs, D, idx, SR } = L, path = require('path');
