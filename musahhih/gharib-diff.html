@@ -25,13 +25,17 @@ const end=()=>{ const t=T.join(' ¶\n').replace(/[\u200e\u200f\u202a-\u202e]/g,'
     let i=n, j=k; const at=new Int32Array(n).fill(-1); while(i>0||j>0){ const d=dir[i*(k+1)+j]; if(d===3){ if(sc(ai[i-1],bi[j-1])>0) at[i-1]=j-1; i--; j--; } else if(d===1) i--; else j--; }
     const E=Q.map(()=>({t:[],m:[]})); A.forEach((x,q)=>E[x.i][x.t?'t':'m'].push([x,at[q]]));
     // the first printed word of each entry (its title, or its meaning when the title was not read)
-    const first=E.map(x=>{ const z=x.t.concat(x.m).find(p=>p[1]>=0); return z?z[1]:-1; });
-    E.forEach((x,q)=>{ const g=x.m.filter(p=>p[1]>=0), ent=Q[q], hd=s+':'+ent.a+' '+ent.e.t+'='; if(g.length<x.m.length*.5){ noal++; if(mode!=='dif2') log('?? '+hd+ent.e.m); return; }
-      const f=g[0][1], z=g[g.length-1][1]; let nf=k; for(let r=q+1;r<Q.length;r++) if(first[r]>=0){ nf=first[r]; break; }
-      const lastOk=x.m[x.m.length-1][1]>=0, tail=B.slice(z+1,nf).map(y=>y.r||y.w).filter(Boolean).join(' ');
-      if(mode==='cut'){ if(N(tail)){ nc++; log(hd+ent.e.m+' ‖'+(B[z].r||'')+'‖ '+tail.slice(0,+(P.get('tl')||160))+' @'+B[z].l); } return; }
-      const out=[]; let p=f; const used=new Set(g.map(y=>y[1])); x.m.forEach(([w,h],c)=>{ if(h<0){ out.push('-'+w.w); return; } if(B[h].w!==w.w) out.push(w.w+'/'+B[h].w+(LEX.has(B[h].w)?'':'~')); }); for(let h=f;h<z;h++) if(!used.has(h)) out.push('+'+B[h].w+(LEX.has(B[h].w)?'':'~'));
-      const real=out.filter(y=>!y.endsWith('~')); if(real.length){ nd++; log(hd+ent.e.m+' ‖ '+real.join(' ')+' ‖ '+B.slice(f,z+1).map(y=>y.r||y.w).join(' ').slice(0,400)+' @'+B[z].l); } });
+    const first=E.map(x=>{ const z=x.t.concat(x.m).find(p=>p[1]>=0); return z?z[1]:-1; }), last=E.map(x=>{ const z=x.t.concat(x.m).filter(p=>p[1]>=0).pop(); return z?z[1]:-1; });
+    const MARK=/[(#«»*$٭﴿﴾{}\[\]@]|^[-0-9٠-٩۰-۹.]+$/, real=y=>LEX.has(y.w)&&y.w.length>1;
+    E.forEach((x,q)=>{ const g=x.m.filter(p=>p[1]>=0), ent=Q[q], hd=s+':'+ent.a+' '+ent.e.t+'=';
+      let pz=0, nf=k; for(let r=q-1;r>=0;r--) if(last[r]>=0){ pz=last[r]+1; break; } for(let r=q+1;r<Q.length;r++) if(first[r]>=0){ nf=first[r]; break; }
+      if(!g.length||g.length<x.m.length*.4){ noal++; if(mode==='lost') log(hd+ent.e.m+' ‖ '+B.slice(pz,Math.min(nf+2,pz+60)).map(y=>y.r||y.w).join(' ')+' @'+(B[Math.min(pz,k-1)]||{}).l); return; }
+      const f=g[0][1], z=g[g.length-1][1], miss=x.m.length-1-x.m.map(p=>p[1]>=0).lastIndexOf(true), tl=B.slice(z+1,nf), stop=/[.]/.test(B[z].r);
+      if(mode==='cut'){ let c=tl.findIndex((y,i)=>MARK.test(y.r||'')&&i>=0); const w=(c<0?tl:tl.slice(0,c+1)); const ok=w.length>miss&&(w.slice(0,2).some(real)||w.filter(real).length>1); if(ok&&(!stop||P.has('all'))){ nc++; log(hd+ent.e.m+' ‖ '+(miss?'('+miss+') ':'')+tl.slice(0,+(P.get('tl')||28)).map(y=>y.r||y.w).join(' ')+' @'+B[z].l); } return; }
+      if(mode==='run'){ if(!stop&&!miss){ nc++; const v=ent.e.m.split(' '); log(s+':'+ent.a+' '+ent.e.t+'='+(v.length>9?'…':'')+v.slice(-9).join(' ')); } return; }
+      if(mode!=='dif') return;
+      const out=[]; const used=new Set(g.map(y=>y[1])); x.m.forEach(([w,h])=>{ if(h<0) out.push('-'+w.w); else if(B[h].w!==w.w) out.push(w.w+'/'+B[h].w+(LEX.has(B[h].w)?'':'~')); }); for(let h=f;h<z;h++) if(!used.has(h)) out.push('+'+B[h].w+(LEX.has(B[h].w)&&B[h].w.length>1?'':'~'));
+      const rl=out.filter(y=>!y.endsWith('~')); if(rl.length){ nd++; log(hd+ent.e.m+' ‖ '+rl.join(' ')+' ‖ '+B.slice(f,z+1).map(y=>y.r||y.w).join(' ').slice(0,+(P.get('tl')||400))+' @'+B[z].l); } });
     document.title='s'+s; }
   log('entries '+tot+' not laid '+noal+' tails '+nc+' differ '+nd); end(); })().catch(e=>{ o.textContent='ERR '+(e.stack||e); document.title='ERR'; });
 </script></body></html>
