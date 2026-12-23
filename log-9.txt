@@ -1,0 +1,4 @@
+[mjpeg @ 0x558dcf8fe000] unable to decode APP fields: Invalid data found when processing input
+[mjpeg @ 0x558dcf8fe000] dqt: len 51958 is too large
+[mjpeg @ 0x55a5fe0bb000] unable to decode APP fields: Invalid data found when processing input
+[mjpeg @ 0x55a5fe0bb000] dqt: len 51958 is too large

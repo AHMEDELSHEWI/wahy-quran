@@ -1,0 +1,15 @@
+{"err":"riw window.addEventListener is not a function"}
+{"en":"old","set":"qdat","c":"clean","key":"qdat-daccd4a5","a":"5:109","g0":27,"truth":"قَاالُۥۥلَااعِلمَلَنَااااءِننننَكَءَںںںتَعَللَاامُلغُيُۥۥۥۥبڇ","half":0,"riw":"hafs","got":true,"gj":27,"E":[["r","delete",[98,100],"ءَ","",0]],"loc":[[777,27,3.97]]}
+{"en":"old","set":"qdat","c":"clean","key":"qdat-50183645","a":"5:109","g0":27,"truth":"قَاالُۥۥۥلَااعِلمَلَنَااااءِننَكَءَنتَعَللَاامُلغُيُۥۥب","half":0,"riw":"hafs","got":true,"gj":27,"E":[["r","tajweed",[100,101],"ںںں","ن",0]],"loc":[[777,27,3.97]]}
+{"en":"old","set":"qdat","c":"clean","key":"qdat-d7562f7d","a":"5:109","g0":27,"truth":"قَاالُۥۥلَااعِلمَلَنَاااءِننننَكَءَننتَعَللَاامُلغُيُۥۥب","half":0,"riw":"hafs","got":true,"gj":27,"E":[["r","delete",[122,123],"بڇ","",0]],"loc":[[777,27,3.16]]}
+{"en":"old","set":"mq:120:mahmoud-husary/r3:warsh","c":"clean","key":"mq-120-33-1","a":"33:1","g0":0,"truth":null,"half":0,"riw":"warsh","got":true,"gj":0,"E":[["r","tajweed",[21,24],"ييُ","ءُ",0]],"loc":[]}
+{"en":"old","set":"mq:120:mahmoud-husary/r3:warsh","c":"rev250+fan12","key":"mq-120-33-1","a":"33:1","g0":0,"truth":null,"half":0,"riw":"warsh","got":true,"gj":0,"E":[["r","tajweed",[21,24],"ييُ","ءُ",0],["y","letter",[48,50],"طِ","سِ",0]],"loc":[]}
+{"en":"old","set":"mq:270:mahmoud-husary/r5:qalun","c":"clean","key":"mq-270-33-1","a":"33:1","g0":0,"truth":null,"half":0,"riw":"qalun","got":true,"gj":0,"E":[["r","madd",[3,4],"اااا","اا",0],["r","tajweed",[21,24],"ييُ","ءُ",0]],"loc":[]}
+{"en":"old","set":"mq:270:mahmoud-husary/r5:qalun","c":"rev250+fan12","key":"mq-270-33-1","a":"33:1","g0":0,"truth":null,"half":0,"riw":"qalun","got":true,"gj":0,"E":[["r","madd",[3,4],"اااا","اا",0],["r","tajweed",[21,24],"ييُ","ءُ",0]],"loc":[]}
+{"en":"old","set":"mq:269:mahmoud-husary/r4:duri_abi_amr","c":"clean","key":"mq-269-33-1","a":"33:1","g0":0,"truth":null,"half":0,"riw":"duri_abi_amr","got":true,"gj":0,"E":[["r","madd",[3,4],"اااا","اا",0],["r","haraka",[56,58],"كَ","كِ",0],["r","tajweed",[59,60],"اا","ۦۦ",0]],"loc":[]}
+{"en":"old","set":"mq:269:mahmoud-husary/r4:duri_abi_amr","c":"rev250+fan12","key":"mq-269-33-1","a":"33:1","g0":0,"truth":null,"half":0,"riw":"duri_abi_amr","got":true,"gj":0,"E":[["r","madd",[3,4],"اااا","اا",0],["r","letter",[56,58],"كَ","تِ",0],["r","tajweed",[59,60],"اا","ۦۦ",0]],"loc":[]}
+{"en":"old","set":"mq:305:ali-hudhaifi/r3:shuba","c":"clean","key":"mq-305-33-1","a":"33:1","g0":0,"truth":null,"half":0,"riw":"shuba","got":true,"gj":0,"E":[],"loc":[]}
+{"en":"old","set":"mq:305:ali-hudhaifi/r3:shuba","c":"rev250+fan12","key":"mq-305-33-1","a":"33:1","g0":0,"truth":null,"half":0,"riw":"shuba","got":true,"gj":0,"E":[],"loc":[]}
+{"en":"old","set":"mq:65:abdulrasheed-sufi/r2:susi","c":"clean","key":"mq-65-33-1","a":"33:1","g0":0,"truth":null,"half":0,"riw":"susi","got":true,"gj":0,"E":[["r","madd",[3,4],"اااا","اا",0]],"loc":[]}
+{"en":"old","set":"mq:65:abdulrasheed-sufi/r2:susi","c":"rev250+fan12","key":"mq-65-33-1","a":"33:1","g0":0,"truth":null,"half":0,"riw":"susi","got":true,"gj":0,"E":[["r","madd",[3,4],"اااا","اا",0]],"loc":[]}
+{"note":"speed","msPerSec":105,"sec":184}
