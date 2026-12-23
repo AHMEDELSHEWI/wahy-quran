@@ -1,0 +1,16 @@
+<!doctype html><html lang="ar"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>by</title>
+<style>body{margin:0;font:12px monospace}#f{border:0;border-bottom:2px solid #c00;display:block;background:#fff}#o{white-space:pre-wrap;direction:ltr;text-align:left;margin:4px}</style>
+<iframe id="f"></iframe><pre id="o"></pre>
+<script>
+/* dev probe: opens a book of the library reader at a page and holds a finger at given places of it: ?id=quran-10ashr&p=208&at=.9,.06|.6,.3&w=384&h=785&go=1 (go: also turns the page) ; item=<id> opens a book in the book window */
+const Q=new URLSearchParams(location.search), f=document.getElementById('f'), o=document.getElementById('o'), log=t=>{ o.textContent+=t+'\n'; }, wait=ms=>new Promise(r=>setTimeout(r,ms));
+f.width=Q.get('w')||384; f.height=Q.get('h')||785; f.src='musahhih/?page='+(Q.get('p')||1).split(',')[0];
+f.onload=async()=>{ const w=f.contentWindow, d=w.document, $=i=>d.getElementById(i); w.addEventListener('error',e=>log('ERR '+e.message));
+  for(let i=0;i<80&&!(w.openTibyan&&w.MushafReader&&w.MushafPick);i++) await wait(250); await wait(3000);
+  const id=Q.get('id');
+  for(const p of (Q.get('p')||'1').split(',')){ w.openTibyan(id,+p); let im; for(let i=0;i<120;i++){ await wait(250); im=$('mrV').querySelector('img,canvas'); if(im&&(im.naturalWidth||im.width)&&im.alt&&$('mrN').textContent.includes(im.alt.replace('صفحة ',''))) break; if(/ساقطة/.test($('mrS').textContent)) break; } await wait(600);
+    log('p'+p+' | '+$('mrN').textContent+' | '+(im?im.naturalWidth+'x'+im.naturalHeight+' '+(im.dataset.u||'').slice(-60):'no picture')+' | '+$('mrS').textContent);
+    for(const a of (Q.get('at')||'').split('|').filter(Boolean)){ const [x,y]=a.split(',').map(Number), r=im.getBoundingClientRect(), V=$('mrV'), ev=(t)=>V.dispatchEvent(new w.PointerEvent(t,{bubbles:true,isPrimary:true,pointerType:'touch',clientX:r.left+x*r.width,clientY:r.top+y*r.height}));
+      const b0=$('gbub'); if(b0) b0.hidden=true; const bars=$('mrV').parentElement.className; ev('pointerdown'); await wait(420); ev('pointerup'); await wait(500); const b=$('gbub'); log('  '+a+' → '+(b&&!b.hidden?b.querySelector('.gw').textContent+' ['+[...b.querySelectorAll('.galt button')].map(q=>(q.className==='on'?'*':'')+q.textContent).join(' ')+']':'nothing')); } }
+  log('DONE'); };
+</script></html>
