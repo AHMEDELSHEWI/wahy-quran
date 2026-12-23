@@ -1,0 +1,24 @@
+// Judges the dumped model output of qiraat-lab with the engine and riwaya table of a given folder: node qlab/judge.js <musahhih dir> [mode]
+'use strict';
+globalThis.addEventListener = globalThis.addEventListener || (() => {});
+const path = require('path'); process.env.MUS = path.resolve(process.argv[2]); const L = require('../engine-lab/lib'), { fs, D, M } = L, zlib = require('zlib'), DIR = process.env.RES;
+globalThis.fetch = u => Promise.resolve(new Response(fs.readFileSync(M + '/' + String(u).split('?')[0])));
+const E = L.prep(L.engine(M + '/engine.js')); globalThis.Engine = E; if (fs.existsSync(M + '/awjuh.js')) require(M + '/awjuh.js'); require(M + '/riwaya.js'); const X = globalThis.RiwX;
+const ONLY = process.env.ONLY, EX = +(process.env.EX || 0), CH = process.env.WAJH ? JSON.parse(process.env.WAJH) : {};
+const words = u => { const W = []; let s = 0; for (let i = 0; i <= u.length; i++) if (i === u.length || u[i] === ' ') { W.push([s, i]); s = i + 1; } return W; };
+(async () => { await X.ready(); const by = {};
+  for (const f of fs.readdirSync(DIR).filter(f => /^q-.*gz$/.test(f)).sort()) { let t; try { t = zlib.gunzipSync(fs.readFileSync(DIR + '/' + f), { finishFlush: zlib.constants.Z_SYNC_FLUSH }).toString(); } catch (e) { continue; } for (const l of t.split('\n')) { if (!l) continue; let r; try { r = JSON.parse(l); } catch (e) { continue; } if (!r.v || (ONLY && !new RegExp(ONLY).test(r.id))) continue; (by[r.id] = by[r.id] || []).push(r); } }
+  const out = {};
+  for (const id of Object.keys(by).sort()) { const R = by[id], riw = R[0].riw; const c = CH[id] || {}; for (const k in c) X.setWajh(riw, k, c[k]); X.apply(riw, D.ayat); X.setKey(riw); X.tahrirReset();
+    const A = out[id] = { riw, ayat: 0, w: 0, red: 0, yel: 0, cut: [0, 0, 0], drop: [0, 0, 0], ex: {}, k: {}, est: {} };
+    R.sort((a, b) => { const p = a.a.split(':').map(Number), q = b.a.split(':').map(Number); return p[0] - q[0] || p[1] - q[1] || (a.alt ? 1 : 0) - (b.alt ? 1 : 0); }); let sur = 0;
+    for (const r of R) { const a = L.idx[r.a], o = L.unpack(r.v); if (a.s !== sur) { sur = a.s; X.tahrirReset(); }
+      let e = E.recheck(a, 0, o.lp, o.T, o.V, D.vocab) || []; const tm = e.tm; e = X.adjust(a, e, true).filter(z => z.uth); const W = words(a.u), wi = i => { for (let k = 0; k < W.length; k++) if (i <= W[k][1]) return k; return W.length - 1; };
+      if (!r.alt) { const red = new Set(), yel = new Set(); A.ayat++; A.w += W.length; for (const z of e) { const w = wi(z.uth[0]); (z.sev === 'red' ? red : yel).add(w); const n = (z.sev === 'red' ? 'R ' : 'y ') + z.kind + ' ' + a.u.slice(...W[w]) + ' ' + (z.exp || '') + '→' + (z.got || (z.predLen != null ? '#' + z.predLen : '')) + (z.riw ? ' [' + z.riw.slice(0, 18) + ']' : '') + (z.kind === 'tahrir' ? JSON.stringify(z.th).slice(0, 60) : ''); (A.ex[n] = A.ex[n] || []).push(r.a); const kk = (z.sev === 'red' ? 'R ' : 'y ') + z.kind; A.k[kk] = (A.k[kk] || 0) + 1; } A.red += red.size; for (const w of yel) if (!red.has(w)) A.yel++;
+        if (process.env.EST && tm) for (const t of E.timedLengths(a, tm, true)) if (!t.last && t.kind === 'madd') { const id2 = t.rule[0]; (A.est[id2] = A.est[id2] || []).push(+t.est.toFixed(1)); } }
+      else { const X2 = A[r.alt]; X2[0]++; let hit; if (r.alt === 'cut') { let s0 = 0; const G = E.chunk(a.p); for (let i = 0; i < r.g; i++) s0 += G[i].length; const u0 = a.m[s0], u1 = a.m[s0 + G[r.g].length - 1] + 1; hit = e.filter(z => z.uth[0] < u1 + 1 && z.uth[1] > u0 - 1); } else hit = e.filter(z => Math.abs(wi(z.uth[0]) - r.w) <= 1 || wi(z.uth[1] - 1) === r.w); if (hit.some(z => z.sev === 'red')) X2[1]++; else if (hit.length) X2[2]++; else if (process.env.MISS) (A.mi = A.mi || []).push(r.alt + ' ' + r.a + ' ' + (r.g ?? r.w) + ' ' + (r.rule || '') + ' ' + (r.est || '')); } }
+    X.setKey('hafs'); for (const k in c) X.setWajh(riw, k, ''); X.apply('hafs', D.ayat);
+    const p = (x, n) => n ? (100 * x / n).toFixed(1) : '-'; console.log(id.padEnd(22), riw.padEnd(16), 'ayat', A.ayat, 'words', A.w, '| red/100', p(A.red, A.w), 'yel', p(A.yel, A.w), '| madd cut n', A.cut[0], 'red', p(A.cut[1], A.cut[0]), '+y', p(A.cut[1] + A.cut[2], A.cut[0]), '| word dropped n', A.drop[0], 'red', p(A.drop[1], A.drop[0]), '+y', p(A.drop[1] + A.drop[2], A.drop[0]));
+    if (EX) { console.log('   ', JSON.stringify(A.k)); for (const [n, v] of Object.entries(A.ex).sort((x, y) => y[1].length - x[1].length).slice(0, EX)) console.log('    ' + v.length + '× ' + n + '  ' + v.slice(0, 4).join(' ')); if (A.mi) console.log('    missed: ' + A.mi.slice(0, 20).join(' ; ')); }
+    if (process.env.EST) for (const k in A.est) { const v = A.est[k].sort((x, y) => x - y), q = t => v[Math.floor(t * (v.length - 1))]; console.log('    rule', k, 'n', v.length, 'p2', q(.02), 'p10', q(.1), 'p25', q(.25), 'med', q(.5), 'p75', q(.75), 'p90', q(.9), 'p98', q(.98)); } }
+  if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify(out)); process.exit(0); })();

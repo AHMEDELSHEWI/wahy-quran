@@ -1,0 +1,35 @@
+name: listen-lab
+on:
+  push:
+    branches: [ lab-qiraat ]
+    paths: [ 'qlab/listen.json' ]
+permissions: { contents: write }
+concurrency: { group: "listen-lab-${{ github.sha }}", cancel-in-progress: false }
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { shard: [0,1,2,3] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache@v4
+        with: { path: engine-lab/cache, key: 'lab-${{ matrix.shard }}-${{ github.sha }}', restore-keys: 'lab-${{ matrix.shard }}-' }
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: |
+          cp qlab/listen.json engine-lab/config.json; mkdir -p out; export OUT=$PWD/out N=4
+          node -p "require('os').cpus().length"
+          for i in 0 1 2 3; do ( for s in hear; do [ -f engine-lab/$s.js ] && node engine-lab/$s.js $(( ${{ matrix.shard }} * 4 + i )) 16; done ) > out/log-$(( ${{ matrix.shard }} * 4 + i )).txt 2>&1 & done; wait; tail -n 3 out/log-*.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: 'out-${{ matrix.shard }}', path: out }
+  collect:
+    needs: measure
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: |
+          mkdir r && cd r && git init -q && cp -r ../out/. . && git add -A && git -c user.name=lab -c user.email=noreply@anthropic.com commit -qm "results of ${{ github.sha }}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/lab-listen-${{ github.run_number }}
