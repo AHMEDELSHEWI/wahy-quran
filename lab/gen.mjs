@@ -11,3 +11,7 @@ for(let j=1;j<=30;j++) if(j!==12) write('f/b/'+(j===20?'scan0099x.pdf':AR(j)+'.p
 for(let j=1;j<=30;j+=1){ write(`f/c/الحفاظ ج${j}.pdf`,pdf({pages:juz(j),words:HW})); if(j<=8) write(`f/c/tebyan mofassal part ${j}.pdf`,pdf({pages:juz(j,1),W:620})); }
 // d: a whole book, big
 write('f/d/مصحف الحفاظ كامل.pdf',pdf({pages:[...Array(9).fill(null),...Array.from({length:604},(_,i)=>i+1),605,606],words:HW,pad:1500e6}));
+// e: Bayoumi's: whole books by name, a part set, a file with no clue
+const whole=(pre,n=604)=>[...Array(pre).fill(null),...Array.from({length:n},(_,i)=>i+1)];
+write('f/e/المصحف المفسر لأسرار التكرار في القرآن د. ياسر بيومي.pdf',pdf({pages:whole(11),W:640})); write('f/e/موسوعة المتشابهات - المجلد الثاني.pdf',pdf({pages:whole(4,480),W:500})); write('f/e/تفسير الوجوه والنظائر.pdf',pdf({pages:whole(2,700),W:510}));
+write('f/e/المصحف الجامع لعلوم القرآن الكريم.pdf',pdf({pages:whole(6),W:610})); for(let j=1;j<=5;j++) write(`f/e/المعلم لتيسير حفظ القرآن الجزء ${ORD[j-1]}.pdf`,pdf({pages:juz(j,2),W:455})); write('f/e/IMG_4471.pdf',pdf({pages:whole(0,90),text:false,W:470}));
