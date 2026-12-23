@@ -302,7 +302,7 @@ self.onmessage=async e=>{ const {id,urls,bmp,spec,aw,align,sib,own}=e.data; let 
     for(const u0 of urls||[]){ const u=u0.split('#')[0]; try{ const r=await fetch(u.indexOf('archive.org/')>0?u+(u.includes('?')?'&':'?')+'wm=1':u,{mode:'cors',credentials:'omit'}); if(!r.ok){ err+=(err?' | ':'')+new URL(u).host+' '+r.status; continue; } const b=await createImageBitmap(await r.blob()); self.postMessage({id,r:await read(b,u0),u:u0}); return; }catch(x){ err+=(err?' | ':'')+String(x&&x.message||x); } } }
     self.postMessage({id,err:err||'no url'}); }catch(x){ self.postMessage({id,err:String(x&&x.stack||x)}); } };`;
 let WK=null, SEQ=0; const WAIT=new Map();
-function worker(){ if(WK) return WK; try{ WK=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'}))); WK.onmessage=e=>{ const f=WAIT.get(e.data.id); if(f){ WAIT.delete(e.data.id); f(e.data); } }; WK.onerror=()=>{}; }catch(e){ WK=null; } return WK; }
+function worker(){ if(WK) return WK; try{ WK=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'}))); WK.onmessage=e=>{ const f=WAIT.get(e.data.id); if(f){ WAIT.delete(e.data.id); f(e.data); } }; WK.onerror=()=>{ WK=null; const P=[...WAIT.values()]; WAIT.clear(); P.forEach(f=>f({err:'worker'})); }; }catch(e){ WK=null; } return WK; }
 function run(msg,tr){ const w=worker(); if(!w) return Promise.resolve({err:'no worker'}); const id=++SEQ; return new Promise(res=>{ WAIT.set(id,res); setTimeout(()=>{ if(WAIT.has(id)){ WAIT.delete(id); res({err:'timeout'}); } },90000); w.postMessage(Object.assign({id},msg),tr||[]); }); }
 
 // ---------------- what each line should hold (the Madinah line) ----------------
@@ -370,9 +370,9 @@ async function archiveUrls(item,leaf,doc){ const out=[]; if(!doc&&item==='114543
     'https://iiif.archive.org/image/iiif/2/'+E(item+'/'+b+'_jp2.zip/'+b+'_jp2/'+b+'_'+n+'.jp2')+'/full/1000,/0/default.jpg#k=i',weserv(item,leaf,doc)]); }
 // the sibling volume for a page of Damra's Hafs-text volumes: Abu Ja'far's (read best), else Shu'ba's; null for the other volumes
 const HAFSV=['shuba','ibn_wardan','ibn_jammaz','khalaf_al_ashir'];
-function sibOf(rk,pp,lines,idx){ if(HAFSV.indexOf(rk)<0||!window.RiwPage) return null; let R0=null; try{ R0=localStorage.getItem('mus.riw'); }catch(e){ return null; }
-  try{ localStorage.setItem('mus.riw',rk); const me=RiwPage.lay(pp); if(!me) return null;
-    let first=null; for(const s of ['ibn_wardan','shuba']){ localStorage.setItem('mus.riw',s); const o=RiwPage.lay(pp); if(o&&o.arch&&o.arch[0]!==me.arch[0]){ const v={key:o.key,tag:s,arch:o.arch,urls:o.urls||[],lines,idx,mark:[]}; if(!first) first=v; else { first.alt=v; break; } } } return first; }
-  catch(e){} finally{ try{ if(R0==null) localStorage.removeItem('mus.riw'); else localStorage.setItem('mus.riw',R0); }catch(e){} } return null; }
+function sibOf(rk,pp,lines,idx){ if(HAFSV.indexOf(rk)<0||!window.RiwPage) return null;
+  try{ const me=RiwPage.lay(pp,rk); if(!me) return null;
+    let first=null; for(const s of ['ibn_wardan','shuba']){ const o=RiwPage.lay(pp,s); if(o&&o.arch&&o.arch[0]!==me.arch[0]){ const v={key:o.key,tag:s,arch:o.arch,urls:o.urls||[],lines,idx,mark:[]}; if(!first) first=v; else { first.alt=v; break; } } } return first; }
+  catch(e){} return null; }
 window.WordMap={VER,archiveUrls,weserv,page,spec,toPx,notesPx,hit,analyze,run,sibOf};
 })();

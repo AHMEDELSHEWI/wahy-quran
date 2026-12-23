@@ -336,7 +336,7 @@ document.addEventListener('click',e=>{ if(e.target.id==='peekClr'){ LS.set('mus.
 // ---------- ٧) سجل جلسات التسميع: تسجيل كل جلسة وما فيها من أخطاء (آخر ٢٠ جلسة، على الجهاز فقط) ----------
 function sdb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('musahhih-sess',1); r.onupgradeneeded=()=>r.result.createObjectStore('s'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
 async function sAll(){ const db=await sdb(); return new Promise(res=>{ const out=[]; const c=db.transaction('s').objectStore('s').openCursor(); c.onsuccess=()=>{ const x=c.result; if(x){ out.push({k:x.key,v:x.value}); x.continue(); } else res(out); }; c.onerror=()=>res(out); }); }
-async function keepSess(blob,rep){ try{ if(!blob||!blob.size) return; const db=await sdb(), k=Date.now(); await new Promise(r=>{ const t=db.transaction('s','readwrite'); t.objectStore('s').put({blob,rep},k); t.oncomplete=r; t.onerror=r; });
+async function keepSess(blob,rep){ try{ if(!blob||!blob.size) return; const db=await sdb(), k=Date.now(); await new Promise(r=>{ const t=db.transaction('s','readwrite'); t.objectStore('s').put({blob,rep},k); t.oncomplete=r; t.onerror=r; t.onabort=()=>{ try{ toast('لم تتسع ذاكرة الجهاز لتسجيل هذه الجلسة. احذف جلسات قديمة من «أخطائي».'); }catch(e){} r(); }; });
     const L=await sAll(); if(L.length>20){ const t=db.transaction('s','readwrite'); for(const x of L.slice(0,L.length-20)) t.objectStore('s').delete(x.k); } }catch(e){} }
 let sPlay=null;
 async function fillSess(){ const el=document.getElementById('adwSess'); if(!el) return; let L=[]; try{ L=(await sAll()).reverse(); }catch(e){} if(!L.length){ el.innerHTML=''; return; }
@@ -349,8 +349,8 @@ async function fillSess(){ const el=document.getElementById('adwSess'); if(!el) 
         +'<div>'+(a0?esc(place(a0))+(a1&&a1!==a0?' إلى '+esc(place(a1)):'')+'، ':'')+(mins===1?'دقيقة واحدة':mins===2?'دقيقتان':AR(mins)+(mins%100>=3&&mins%100<=10?' دقائق':' دقيقة'))+'.</div>'
         +'<div class="lgB"><button class="go" data-sp="'+x.k+'">▶ استمع</button> <button class="go" data-ss="'+x.k+'">مشاركة</button> <button class="go" data-sd="'+x.k+'">احذفها</button></div></details>'; }).join('')+'</div></div></details>'; }
 document.addEventListener('click',async e=>{ const b=e.target.closest('[data-sp],[data-ss],[data-sd]'); if(!b) return; const L=await sAll(); const k=+(b.dataset.sp||b.dataset.ss||b.dataset.sd), x=L.find(y=>y.k===k); if(!x) return;
-  if(b.dataset.sp){ if(sPlay){ sPlay.pause(); const was=sPlay.dataset.k; sPlay=null; document.querySelectorAll('[data-sp]').forEach(y=>y.textContent='▶ استمع'); if(was==String(k)) return; }
-    sPlay=new Audio(URL.createObjectURL(x.v.blob)); sPlay.dataset.k=String(k); b.textContent='❚❚ أوقف'; sPlay.onended=()=>{ b.textContent='▶ استمع'; sPlay=null; }; sPlay.play().catch(()=>{}); }
+  if(b.dataset.sp){ if(sPlay){ sPlay.pause(); URL.revokeObjectURL(sPlay.src); const was=sPlay.dataset.k; sPlay=null; document.querySelectorAll('[data-sp]').forEach(y=>y.textContent='▶ استمع'); if(was==String(k)) return; }
+    sPlay=new Audio(URL.createObjectURL(x.v.blob)); sPlay.dataset.k=String(k); b.textContent='❚❚ أوقف'; sPlay.onended=()=>{ b.textContent='▶ استمع'; if(sPlay) URL.revokeObjectURL(sPlay.src); sPlay=null; }; sPlay.play().catch(()=>{}); }
   else if(b.dataset.ss){ await SessRec.sendOne(x.v); }
   else if(b.dataset.sd){ const db=await sdb(); await new Promise(r=>{ const t=db.transaction('s','readwrite'); t.objectStore('s').delete(k); t.oncomplete=r; t.onerror=r; }); fillSess(); } });
 

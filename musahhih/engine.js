@@ -168,6 +168,9 @@
       }
     }
     tag(errs, last0, lastG);
+    // the silah of the plural meem left out («عليهمْ» for «عليهمُۥ»): one mistake, though the damma and its waw are two sounds
+    for (let i = errs.length - 1; i > 0; i--) { const d = errs[i], h = errs[i - 1];
+      if (d.kind === 'delete' && h.kind === 'haraka' && /^[\u06E5\u0648]+$/.test(d.exp) && /^\u0645+\u064F$/.test(h.exp) && /^\u0645+[^\u064E\u0650]?$/.test(h.got) && h.g === d.g - 1) { h.uth = [h.uth[0], d.uth[1]]; h.sila = 1; errs.splice(i, 1); } }
     for (const e of errs) { if (!e.sev) e.sev = e.conf < 0.5 ? 'yellow' : 'red'; else if (e.conf < 0.5 && e.sev === 'red') e.sev = 'yellow'; }
     return errs;
   }
@@ -650,7 +653,7 @@
     constructor(o) {
       this.ayat = o.ayat; this.vocab = o.vocab; this.run = o.run; this.loc = o.locator || null; this.prior = o.prior ?? null;
       this.stream = new Stream(); this.mode = 'search'; this.ai = -1; this.c = 0; this.cc = 0; this.f0 = 0; this.bad = 0;
-      this.errs = {}; this.stall = 0; this.margin = o.margin || 25;
+      this.errs = {}; this.fin = {}; this.stall = 0; this.margin = o.margin || 25;
       this.isti = o.isti ?? -1; this.basm = o.basm ?? -1; this.basmFor = null; this.first = new Map();
       this.ayat.forEach((a, i) => { if (a.a === 1 && a.s > 0) this.first.set(a.s, i); });
       if (this.loc) this.loc.special = new Set([this.isti, this.basm].filter(x => x >= 0)); this.cache = new Map(); this.slow = 0;
@@ -769,7 +772,7 @@
         errs = verify(part, errs, r.lp.subarray(fa * r.V, fb * r.V), fb - fa, r.V, this.vocab);
         const a = I.uS[this.c], b = I.uE[ge - 1], ctxA = I.uS[this.cc], endU = I.uE[k - 1];
         errs = errs.filter(e => e.kind === 'insert' ? (e.uth[0] > Math.max(a, ctxA) && e.uth[0] < Math.min(b, I.uS[k - 1])) : (e.uth[0] >= a && e.uth[1] <= b));
-        const kk = this.key(this.ai); (this.errs[kk] = this.errs[kk] || []).push(...errs);
+        const kk = this.key(this.ai); if (this.fin[kk]) { delete this.fin[kk]; this.errs[kk] = []; } (this.errs[kk] = this.errs[kk] || []).push(...errs);
         out.events.push({ t: 'commit', ai: this.ai, from: this.c, to: ge, errs });
         this.c = ge;
         let w0 = ge - 1; while (w0 > 0 && I.word[w0 - 1] === I.word[ge - 1]) w0--;   // context = the word just judged
@@ -787,6 +790,7 @@
         let audio = null; { const a0 = Math.max(S.base, (this.ayS ?? S.base) - 0.3 * SR), a1 = Math.min(S.end, endAbs + 0.3 * SR);
           if (a1 > a0 && (this.ayS ?? S.base) >= S.base) { audio = new Float32Array(a1 - a0); for (let i = 0; i < audio.length; i++) audio[i] = S.sample(a0 + i); } }
         out.events.push({ t: 'ayah', ai: this.ai, errs: this.errs[kk] || [], audio, g0: this.ayG0 || 0, basmFor: this.ai === this.basm ? this.basmFor : undefined });
+        this.fin[kk] = 1;   // read again later in the session: its marks start afresh
         const from = Math.max(S.base, endAbs - 0.35 * SR); let nx = -1;
         if (this.ai === this.basm) { nx = this.basmFor ?? -1; this.basmFor = null; if (nx < 0) this.expectStart = true; }
         else if (this.ai === this.isti && this.basm >= 0) { nx = this.basm; this.basmFor = -1; }
@@ -857,5 +861,5 @@
     }
     return { lp: out, T: Tall, V };
   }
-  root.Engine = { VERSION: 34, capture, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 35, capture, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

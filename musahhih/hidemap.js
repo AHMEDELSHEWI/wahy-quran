@@ -150,7 +150,7 @@ self.onmessage=async e=>{ const {id,urls,bmp,o,aw}=e.data; let err='';
       if(got){ cs.forEach(c=>{ try{ c.abort(); }catch(e){} }); const r=rd(got.b); if(r.st) r.st.net=Date.now()-t0; self.postMessage({id,r,u:got.u}); return; } }
     self.postMessage({id,err:err||'no url'}); }catch(x){ self.postMessage({id,err:String(x&&x.stack||x)}); } };`;
 let WK=null,SEQ=0; const WAIT=new Map();
-function worker(){ if(WK) return WK; try{ WK=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'}))); WK.onmessage=e=>{ const f=WAIT.get(e.data.id); if(f){ WAIT.delete(e.data.id); f(e.data); } }; }catch(e){ WK=null; } return WK; }
+function worker(){ if(WK) return WK; try{ WK=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'}))); WK.onmessage=e=>{ const f=WAIT.get(e.data.id); if(f){ WAIT.delete(e.data.id); f(e.data); } }; WK.onerror=()=>{ WK=null; const P=[...WAIT.values()]; WAIT.clear(); P.forEach(f=>f({err:'worker'})); }; }catch(e){ WK=null; } return WK; }
 function run(msg,tr){ const w=worker(); if(!w) return Promise.resolve({err:'no worker'}); const id=++SEQ; return new Promise(res=>{ WAIT.set(id,res); setTimeout(()=>{ if(WAIT.has(id)){ WAIT.delete(id); res({err:'timeout'}); } },80000); w.postMessage(Object.assign({id},msg),tr||[]); }); }
 // kept on the device: a page is read once, and hides at once afterwards, without a connection too
 let DB=null; function db(){ if(!DB) DB=new Promise(res=>{ try{ const r=indexedDB.open('mus-hidemap',1); r.onupgradeneeded=()=>r.result.createObjectStore('p'); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }catch(e){ res(null); } }); return DB; }

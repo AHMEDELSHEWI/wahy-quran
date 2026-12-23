@@ -167,7 +167,7 @@ const pfAll=()=>document.querySelectorAll('.pslide.pfix input[type=range]').forE
 document.addEventListener('input',e=>{ if(e.target.matches&&e.target.matches('.pslide input[type=range]')) pfOf(e.target); },true);
 document.addEventListener('change',e=>{ if(e.target.matches&&e.target.matches('.pslide input[type=range]')){ pfOf(e.target); setTimeout(()=>{ try{ e.target.blur(); }catch(x){} },0); } },true);
 document.addEventListener('pointerup',e=>{ if(e.target.matches&&e.target.matches('.pslide input[type=range]')) setTimeout(()=>{ try{ e.target.blur(); }catch(x){} },50); },true);
-setInterval(pfAll,400); pfAll();
+setInterval(()=>{ if(!document.hidden) pfAll(); },400); pfAll();
 // the room the slider takes at the bottom of the screen at rest (the page is drawn above it): fitPage and fill.js read it; the
 // same whether the bars show or not, so the page never moves when they do
 const SAFEB=(()=>{ const d=document.createElement('div'); d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-bottom,0px)'; B.append(d); const h=d.offsetHeight; d.remove(); return h; })();

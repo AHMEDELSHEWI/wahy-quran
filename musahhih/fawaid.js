@@ -107,7 +107,7 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
   b.innerHTML='<div class="small">جارٍ تحميل النص…</div>';
   let j; try{ j=await loadMatn(k); }catch(e){ b.innerHTML='<div class="small">تعذّر تحميل النص الآن، فتأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; return; }
   const meta=MATN.find(x=>x.k===k), s=mst(); let ci=(s.cur[k]||0); if(n){ const f=j.flat[n-1]; if(f) ci=f.ci; }
-  let mode=s.mode||'r', q='', rev=false;
+  let mode=s.mode||'r', q='', rev=false, qn=80;
   const head=()=>'<div class="row" style="margin-top:0"><button class="sec" data-a="back">→ المتون</button><b style="font-size:19px;color:var(--green)">'+esc(meta.t)+'</b></div>'
     +'<div class="small">'+esc(j.author||'')+'، وعدد أبياتها '+AR(j.flat.length)+'.'+' المصدر: '+esc(j.source||'المكتبة الشاملة')+'.</div>'
     +'<div class="row"><label class="f">الباب<select data-a="ch">'+j.chapters.map((c,i)=>'<option value="'+i+'"'+(i===ci?' selected':'')+'>'+esc(c.t)+' ('+AR(c.from)+'–'+AR(c.to)+')</option>').join('')+'</select></label>'
@@ -139,7 +139,7 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
     if(q){ const qq=strip(q).trim(), num=+String(q).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
       const hits=num?j.flat.filter(f=>f.n===num):j.flat.filter(f=>strip(f.s+' '+f.a).includes(qq));
       h+='<div class="small">'+(hits.length?'وجدت '+cnt(hits.length,'bayt'):'لم أجد بيتًا فيه هذه الكلمة')+'</div>';
-      hits.slice(0,80).forEach(f=>{ h+='<div class="small" style="margin-top:8px">'+esc(j.chapters[f.ci].t)+'</div>'+row(f,false,false); }); return h; }
+      hits.slice(0,qn).forEach(f=>{ h+='<div class="small" style="margin-top:8px">'+esc(j.chapters[f.ci].t)+'</div>'+row(f,false,false); }); if(hits.length>qn) h+='<div class="row"><button class="sec" data-a="qmore">اعرض بقية الأبيات ('+AR(hits.length-qn)+')</button></div>'; return h; }
     const c=j.chapters[ci]; h+='<div class="ct">'+esc(c.t)+'</div>';
     j.flat.filter(f=>f.ci===ci).forEach(f=>{ h+=row(f,hidS(f),hidA(f)); });
     h+='<div class="row">'+(ci>0?'<button class="sec" data-a="prev">الباب السابق</button>':'')+(ci<j.chapters.length-1?'<button class="sec" data-a="next">الباب التالي</button>':'')+'</div>';
@@ -147,7 +147,7 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
   function draw(keepQ){ if(SH&&SH.cur()&&!keepQ) SH.stop(); b.innerHTML=head()+(SH?'<div data-snd>'+sndHead()+'</div>':'')+'<div class="mb">'+body()+'</div>'; const s=mst(); s.cur[k]=ci; s.mode=mode; LS.set('mus.mutun',s);
     if(keepQ){ const i=b.querySelector('[data-a=q]'); i.focus(); try{ i.setSelectionRange(i.value.length,i.value.length); }catch(e){} }
     if(n){ const el=b.querySelector('.bt[data-n="'+n+'"]'); if(el){ el.scrollIntoView({block:'center'}); el.style.background='#fffbea'; } n=0; } }
-  b.oninput=e=>{ if(e.target.dataset.a==='q'){ q=e.target.value; rev=false; const mb=b.querySelector('.mb'); mb.innerHTML=body(); } };
+  b.oninput=e=>{ if(e.target.dataset.a==='q'){ q=e.target.value; qn=80; rev=false; const mb=b.querySelector('.mb'); mb.innerHTML=body(); } };
   b.onchange=e=>{ if(e.target.dataset.a==='ch'){ ci=+e.target.value; q=''; rev=false; draw(); d.querySelector('.bd').scrollTop=0; } };
   b.onclick=e=>{ const t=e.target;
     if(t.classList.contains('hid')){ t.classList.remove('hid'); return; }
@@ -158,6 +158,7 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
       case 'back': if(SH) SH.stop(); openMutun(); break;
       case 'snd': { const c=SH.cur(); if(c&&c.id==='b'+nn) SH.stop(); else SH.play(nn,nn,b,n=>{ b.querySelectorAll('.bt.now').forEach(e=>e.classList.remove('now')); const e=n&&b.querySelector('.bt[data-n="'+n+'"]'); if(e) e.classList.add('now'); },'b'+nn); break; }
       case 'sbab': { const c=SH.cur(), h=j.chapters[ci]; if(c&&c.id==='bab') SH.stop(); else SH.play(h.from,h.to,b,sndStep,'bab'); break; }
+      case 'qmore': { qn+=200; const mb=b.querySelector('.mb'); mb.innerHTML=body(); break; }
       case 'spick': SH.pick(); break;
       case 'sdrop': if(confirm('يُزال الملف من البرنامج وحده، ويبقى أصله في جهازك. أتريد إزالته؟')) SH.drop(); break;
       case 'prev': ci--; draw(); b.parentNode.scrollTop=0; break;
