@@ -1,0 +1,4 @@
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const R=path.resolve('..'), T={js:'text/javascript',mjs:'text/javascript',html:'text/html',json:'application/json',css:'text/css',woff2:'font/woff2',wasm:'application/wasm',png:'image/png',jpg:'image/jpeg',svg:'image/svg+xml'};
+export const srv=http.createServer((q,s)=>{ let p=decodeURIComponent(q.url.split('?')[0]).replace(/^\/wahy-quran/,''); if(p.endsWith('/')) p+='index.html'; const f=path.join(R,p); if(!f.startsWith(R)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){ s.writeHead(404); return s.end(); } s.writeHead(200,{'content-type':T[f.split('.').pop()]||'application/octet-stream'}); fs.createReadStream(f).pipe(s); }).listen(8123); await new Promise(r=>srv.once('listening',r));
+export const URL0='http://localhost:8123/wahy-quran/musahhih/'; export const tick=ms=>new Promise(r=>setTimeout(r,ms)); fs.mkdirSync('out',{recursive:true});

@@ -1,0 +1,46 @@
+name: lab rec
+on: { push: { branches: [ lab-rec ] } }
+permissions: { contents: write }
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd lab && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core && mkdir -p out && (timeout 700 node web.mjs > out/web.txt 2>&1 || true)
+      - run: |
+          rm -rf lab/node_modules; git config user.name lab; git config user.email noreply@anthropic.com
+          git checkout --orphan lab-rec-web; git reset -q; git add -f lab/out; git commit -qm "out ${{ github.sha }}"; git push -qf origin lab-rec-web
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: |
+          M=musahhih-apk/app/src/main/java/io/github/ahmedelshewi/musahhih/MainActivity.java
+          sed -i 's|https://ahmedelshewi.github.io/wahy-quran/musahhih/|http://localhost:8123/wahy-quran/musahhih/|; s|OWN_HOST = "ahmedelshewi.github.io"|OWN_HOST = "localhost"|; s|super.onCreate(saved);|super.onCreate(saved); WebView.setWebContentsDebuggingEnabled(true);|' $M
+          sed -i 's|<domain includeSubdomains="true">alwa7y.com</domain>|<domain includeSubdomains="true">alwa7y.com</domain><domain includeSubdomains="true">localhost</domain>|' musahhih-apk/app/src/main/res/xml/network_security_config.xml
+          mkdir -p lab/out; cd musahhih-apk && echo "sdk.dir=$ANDROID_HOME" > local.properties && gradle --no-daemon -q assembleDebug > ../lab/out/build.txt 2>&1 || { tail -40 ../lab/out/build.txt; }
+      - run: cd lab && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash lab/emu.sh
+      - run: |
+          rm -rf lab/node_modules; git config user.name lab; git config user.email noreply@anthropic.com
+          git checkout --orphan lab-rec-app; git reset -q; git add -f lab/out; git commit -qm "out ${{ github.sha }}"; git push -qf origin lab-rec-app
