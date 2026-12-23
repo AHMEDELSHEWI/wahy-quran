@@ -2,17 +2,6 @@ name: lab myfiles
 on: { push: { branches: [ lab-myfiles ] } }
 permissions: { contents: write }
 jobs:
-  web:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: bash lab/run2.sh
-      - run: |
-          rm -rf lab/f lab/node_modules; git config user.name lab; git config user.email noreply@anthropic.com
-          git checkout --orphan lab-out; git reset -q; git add -f lab/out; git commit -qm "out ${{ github.sha }}"; git push -qf origin lab-out
   app:
     runs-on: ubuntu-latest
     timeout-minutes: 40
