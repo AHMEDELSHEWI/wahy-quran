@@ -21,7 +21,7 @@ function css(){ if(document.getElementById('hzCss')) return; const s=document.cr
   +'#hzZ .hzs{position:relative;overflow:hidden;background:#fff;direction:ltr}#hzZ .hzs iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff}#hzZ .hzs canvas{display:block;width:100%;height:auto}#hzZ .hzc{position:absolute;inset:0;z-index:2;cursor:zoom-in}#hzZ .hzw{position:absolute;inset:0;z-index:1;background:#fff;display:grid;place-items:start center;padding-top:30vh;font-size:16px;color:#5d6b64;direction:rtl}#hzZ [hidden]{display:none!important}'
   +'#hzZ .pslide.pext{position:relative!important;inset:auto!important;flex:none;width:auto;margin:0 14px}';
   document.head.append(s); }
-function build(){ if(Z) return; css(); const A=PT().arrow; Z=document.createElement('dialog'); Z.id='hzZ'; Z.className='ptW'; Z.setAttribute('aria-label',NAME); Z.tabIndex=-1; Z.setAttribute('autofocus','');
+function build(){ if(Z) return; css(); const A=PT().arrow; Z=document.createElement('dialog'); Z.id='hzZ'; Z.className='ptW'; Z.setAttribute('aria-label',NAME); Z.tabIndex=-1;
   Z.innerHTML='<div class="ptT">'+A(-1)+'<b></b>'+A(1)+'<button type="button" class="ptx" aria-label="إغلاق">✕</button></div><div class="hzl"></div><div class="ptv"><div class="hzs"><div class="hzw" hidden></div><div class="hzc"></div></div><div class="ptn" hidden></div></div><div class="ptF">'+A(-1)+'<span role="status"></span>'+A(1)+'</div><input type="file" accept="application/pdf,.pdf" multiple hidden>';
   document.body.append(Z); V=Z.querySelector('.ptv'); S=Z.querySelector('.hzs'); NT=Z.querySelector('.ptn'); B=Z.querySelector('.ptT b'); F=Z.querySelector('.ptF span'); LN=Z.querySelector('.hzl'); B.textContent=NAME;
   PT().swipe(V,{el:()=>S.hidden?NT:S,can:d=>!ask&&has(n+d),go:(d,x)=>turn(d,x)});
@@ -83,7 +83,7 @@ async function take(L){ if(busy) return; busy=true; const at=n; stage(false); NT
 function askNo(f,at){ const i=Math.max(1,Math.round(f.n/2)); ask={f,i,at}; LN.innerHTML='<label>رقم الصفحة المطبوع هنا: <input inputmode="numeric" maxlength="3" aria-label="رقم الصفحة المطبوع"></label><button type="button" class="hzb" data-hz="set">تثبيت</button>'; F.textContent=NAME; Z.querySelectorAll('.pta').forEach(b=>b.disabled=true); fromFile({f,i},-1,++tok); }
 async function setNo(){ const v=+LN.querySelector('input').value.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)); if(!(v>=1&&v<=LAST)) return; const {f,i,at}=ask; ask=null; f.off=i-v; wipe(); try{ await keep(); }catch(e){} show(at); }
 
-async function open(p){ build(); if(!p) try{ p=X().page(); }catch(e){} if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } Z.classList.remove('tdrop'); } big=false; ask=null; stage(false); NT.textContent='';
+async function open(p){ build(); if(!p) try{ p=X().page(); }catch(e){} if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } Z.classList.remove('tdrop'); Z.focus({preventScroll:true}); } big=false; ask=null; stage(false); NT.textContent='';
   if(!SL&&window.UI2&&UI2.slider){ SL=UI2.slider({max:LAST,value:p||1,parent:Z,label:k=>surah(k)+'صفحة '+AR(k),go:k=>{ if(!ask) show(k); }}); }
   try{ await kept(); }catch(e){ files=files||[]; } if(files.some(f=>f.off==null)) files=files.filter(f=>f.off!=null); show(p||1); V.scrollTop=0; return true; }
 const API={NAME,open,take,show,forget:async()=>{ files=[]; await window.OwnLib.del(KEY); },_:{shift,PUB,get n(){ return n; },get files(){ return files; },get Z(){ return Z; }}};
