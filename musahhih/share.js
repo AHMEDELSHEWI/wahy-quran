@@ -15,7 +15,7 @@ window.AyahShare = (() => {
   const font = (fam, url) => FT[fam] || (FT[fam] = new FontFace(fam, 'url(' + url + V + ') format("woff2")').load().then(f => { document.fonts.add(f); return fam; }).catch(e => { delete FT[fam]; throw e; }));
   const data = k => DT[k] || (DT[k] = fetch('data/share/' + k + '.json' + V).then(r => { if (!r.ok) throw new Error(k); return r.json(); }).catch(e => { delete DT[k]; throw e; }));
   // أول أسماء السور في خط الأسماء، وبعد السورة السابعة والثلاثين فجوة في الترميز
-  const NAME = s => String.fromCharCode(s <= 37 ? 0xFB8C + s : 0xFBD3 + s - 38), SURA = '\uFB8C', BASM = '\uFB51';
+  const NAME = s => String.fromCharCode(s <= 37 ? 0xFB8C + s : 0xFBD3 + s - 38), SURA = '\uFB8C', BASM = ['\uFB51', '\uFB52', '\uFB53'];
   const count = (riw, s) => OWN.includes(riw) ? data(riw).then(d => d.s[s - 1].length) : Promise.resolve(C().ayat().filter(a => a.s === s).length);
   // رقم الآية في عدّ الرواية: [أول، آخر]
   const inRiw = async (riw, s, a) => { if (!OWN.includes(riw)) return [a, a]; const d = await data(riw), m = d.m[s - 1], x = m && m[a - 1]; return x === null ? [1, 1] : x || [a, a]; };
@@ -34,18 +34,16 @@ window.AyahShare = (() => {
   // ---------- السطور ----------
   const probe = document.createElement('canvas').getContext('2d');
   // وحدات لا تنفصل: الكلمة وعلامتها، والكلمة الأخيرة ورقم آيتها
-  function units(T, size) { const U = [], gap = T.qcf ? 0 : size * .27; probe.direction = 'rtl';
+  function units(T, size) { const U = [], gap = size * (T.qcf ? .11 : .27); probe.direction = 'rtl';
     for (const t of T) { if (t.k === 'n') t.w = size * .98; else { probe.font = size + 'px "' + t.f + '"'; t.w = probe.measureText(t.t).width; }
       const u = U[U.length - 1]; if (u && (t.k === 's' || t.k === 'n')) { const g = t.k === 'n' ? size * (T.qcf ? .04 : .16) : 0; u.p.push([t, u.w + g]); u.w += g + t.w; if (t.k === 'n') u.end = 1; } else U.push({ p: [[t, 0]], w: t.w }); }
     U.gap = gap; return U; }
   // أقل عدد من السطور، ثم أعدل توزيع لها
   function lines(U, max) { const n = U.length, g = U.gap, pre = [0]; for (const u of U) pre.push(pre[pre.length - 1] + u.w + g); const wid = (i, j) => pre[j] - pre[i] - g;
-    let k = 1; for (let i = 0, j = 0; j < n; j++) if (wid(i, j + 1) > max && j > i) { k++; i = j; }
-    let best = null; const natural = wid(0, n) / k; const lim = Math.min(max, k === 1 ? max : Math.max(natural * 1.04, max * .0));
-    const run = m => { const cost = Array(n + 1).fill(Infinity), from = Array(n + 1).fill(-1), cnt = Array(n + 1).fill(0); cost[0] = 0;
-      for (let j = 1; j <= n; j++) for (let i = j - 1; i >= 0; i--) { const w = wid(i, j); if (w > m && i < j - 1) break; if (cost[i] === Infinity) continue; const slack = Math.max(0, m - w) / m, last = j === n, c = cost[i] + (last ? slack * slack * .15 : slack * slack) + .0004; if (c < cost[j]) { cost[j] = c; from[j] = i; cnt[j] = cnt[i] + 1; } }
+        const run = m => { const cost = Array(n + 1).fill(Infinity), from = Array(n + 1).fill(-1), cnt = Array(n + 1).fill(0); cost[0] = 0;
+      for (let j = 1; j <= n; j++) for (let i = j - 1; i >= 0; i--) { const w = wid(i, j); if (w > m && i < j - 1) break; if (cost[i] === Infinity) continue; const slack = Math.max(0, m - w) / m, last = j === n, c = cost[i] + (last ? slack * slack * .6 : slack * slack) + .0004; if (c < cost[j]) { cost[j] = c; from[j] = i; cnt[j] = cnt[i] + 1; } }
       const L = []; for (let j = n; j > 0; j = from[j]) L.unshift([from[j], j]); return L; };
-    void lim; void best; return run(max).map(([i, j]) => ({ u: U.slice(i, j), w: wid(i, j) })); }
+    return run(max).map(([i, j]) => ({ u: U.slice(i, j), w: wid(i, j) })); }
   const LH = T => T.qcf ? 1.72 : 1.95;
   const SIZES = [150, 142, 134, 126, 118, 110, 102, 96];
   // حجم الخط يتبع طول النص، والنص الطويل يتوزع على أكثر من صورة عند آخر الآيات ما أمكن
@@ -59,14 +57,12 @@ window.AyahShare = (() => {
     if (pg.length) pages.push(fit(pg)); return { size, lh, pages }; }
   // ---------- الرسم ----------
   const ART = {}; const art = (k, w, h) => { const id = k + Math.round(w); return ART[id] || (ART[id] = Ornament.img(Ornament[k](), w, h)); };
-  async function glyph(g, t, f, size, box) { // حرف في وسط مساحة، بحبره لا بهامشه
-    g.font = size + 'px "' + f + '"'; const m = g.measureText(t), w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent; return { m, w, h, box }; }
   function drawWord(g, t, x, y, size, bold) { // x: يمين الكلمة
     g.font = size + 'px "' + t.f + '"'; g.textAlign = 'left'; g.direction = 'rtl'; const lx = x - t.w; g.save();
     if (t.x) { const p = new Path2D(); p.rect(-10, -10, W + 20, 40000); for (const [a, b, c, d] of t.x) p.rect(lx + (a - .012) * size, y + (b - .012) * size, (c - a + .024) * size, (d - b + .024) * size); g.clip(p, 'evenodd'); }
     g.fillText(t.t, lx, y); if (bold) { g.lineWidth = bold * size; g.lineJoin = 'round'; g.strokeStyle = g.fillStyle; g.strokeText(t.t, lx, y); } g.restore(); }
   function drawNum(g, n, x, y, size, im) { const h = size * 1.22, w = h * 100 / 132, cx = x - size * .49, cy = y - size * (.33); g.drawImage(im, cx - w / 2, cy - h / 2, w, h);
-    const s = AR(n), fs = size * (s.length > 2 ? .3 : .37); g.save(); g.font = fs + 'px ' + NUM; g.textAlign = 'center'; g.direction = 'rtl'; g.fillStyle = '#17372b'; const m = g.measureText(s); g.fillText(s, cx, cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); g.restore(); }
+    const s = AR(n), fs = size * (s.length > 2 ? .335 : .43); g.save(); g.font = fs + 'px ' + NUM; g.textAlign = 'center'; g.direction = 'rtl'; g.fillStyle = '#17372b'; const m = g.measureText(s); const ty = cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2; g.fillText(s, cx, ty); g.lineWidth = fs * .025; g.strokeStyle = '#17372b'; g.strokeText(s, cx, ty); g.restore(); }
   const BG = { cream: '#fff9ee', white: '#ffffff' };
   // رأس الصورة: الإطار وفي وسطه اسم السورة، ثم الرواية إن لم تكن حفصًا
   async function headOf(g, s, label) { const bx = 32, bw = W - 64, bh = bw * Ornament.BAND[1] / Ornament.BAND[0], by = 40; const [im] = await Promise.all([art('band', bw, bh), font('kf-names', 'fonts/bsml.woff2').catch(() => null)]);
@@ -85,16 +81,16 @@ window.AyahShare = (() => {
     const P = plan(T, o, h0 + bh, foot), num = await art('ayah', P.size * 1.22 * 100 / 132 * 1.02, P.size * 1.22 * 1.02), out = [];
     for (let i = 0; i < P.pages.length; i++) { const L = P.pages[i], top = h0 + (i ? 0 : bh), H = Math.round(top + L.length * P.lh + P.size * .34 + foot), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
       g.fillStyle = BG[o.bg] || BG.cream; g.fillRect(0, 0, W, H); await headOf(g, o.s, label);
-      if (basm && !i && FT['kf-names']) { g.fillStyle = '#111'; g.font = '92px "kf-names"'; g.textAlign = 'left'; g.direction = 'rtl'; const m = g.measureText(BASM), w = m.actualBoundingBoxRight + m.actualBoundingBoxLeft; g.fillText(BASM, W / 2 - w / 2 + m.actualBoundingBoxLeft, h0 + 118); }
-      let y = top + P.lh * .5 + P.size * .5; const widest = Math.max(...L.map(l => l.w));
-      L.forEach((l, k) => { const just = o.align === 'fill' && L.length > 1 && l.w > (W - 144) * .72 && !(k === L.length - 1 && i === P.pages.length - 1), full = just ? W - 144 : l.w, ex = just && l.u.length > 1 ? (full - l.w) / (l.u.length - 1) : 0; let x = W / 2 + full / 2; void widest;
-        for (const u of l.u) { for (const [t, dx] of u.p) { g.fillStyle = '#0d0d0d'; if (t.k === 'n') drawNum(g, t.n, x - dx, y, P.size, num); else drawWord(g, t, x - dx, y, P.size, T.bold); } x -= u.w + P.pages[i][k].u.length * 0 + (T.qcf ? 0 : P.size * .27) + ex; }
+      if (basm && !i && FT['kf-names']) { g.fillStyle = '#111'; g.font = '92px "kf-names"'; g.textAlign = 'left'; g.direction = 'rtl'; const w = BASM.map(t => g.measureText(t).width); let x = W / 2 + (w[0] + w[1] + w[2] + 16) / 2; BASM.forEach((t, q) => { x -= w[q]; g.fillText(t, x, h0 + 112); }); }
+      let y = top + P.lh * .5 + P.size * .5;
+      L.forEach((l, k) => { const just = o.align === 'fill' && L.length > 1 && l.w > (W - 144) * .72 && !(k === L.length - 1 && i === P.pages.length - 1), full = just ? W - 144 : l.w, ex = just && l.u.length > 1 ? (full - l.w) / (l.u.length - 1) : 0; let x = W / 2 + full / 2;
+        for (const u of l.u) { for (const [t, dx] of u.p) { g.fillStyle = '#0d0d0d'; if (t.k === 'n') drawNum(g, t.n, x - dx, y, P.size, num); else drawWord(g, t, x - dx, y, P.size, T.bold); } x -= u.w + P.size * (T.qcf ? .11 : .27) + ex; }
         y += P.lh; });
       if (o.mark) await mark(g, H - 44); out.push(cv); }
     return out; }
   // ---------- صورة الوقفة والتدبر: الآية ثم الكلام وصاحبه ----------
   async function note(x, a, by) { const riw = 'hafs', T = await words(riw, a.s, a.a, a.a); await document.fonts.load('40px "Amiri Quran Local"').catch(() => 0);
-    const h0 = await headOf(null, a.s, ''), o = { size: T.length > 40 ? -4 : -2 }, max = W - 144; let z = 110; let U, L; for (;;) { U = units(T, z); L = lines(U, max); if (L.length <= 5 || z <= 64) break; z -= 8; } void o;
+    const h0 = await headOf(null, a.s, ''), max = W - 144; let z = 110; let U, L; for (;;) { U = units(T, z); L = lines(U, max); if (L.length <= 5 || z <= 64) break; z -= 8; }
     const lh = z * LH(T), fs = x.length > 900 ? 44 : x.length > 400 ? 50 : 58, tf = fs + 'px "Noto Naskh Arabic","Amiri Quran Local",serif'; probe.font = tf; probe.direction = 'rtl'; const R = [];
     for (const para of String(x).split('\n')) { let cur = ''; for (const w of para.split(' ')) { const t = cur ? cur + ' ' + w : w; if (probe.measureText(t).width > max && cur) { R.push(cur); cur = w; } else cur = t; } R.push(cur); }
     const y1 = h0 + L.length * lh + z * .5, H = Math.round(y1 + 60 + R.length * fs * 1.75 + 170), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.fillStyle = BG.cream; g.fillRect(0, 0, W, H); await headOf(g, a.s, '');
