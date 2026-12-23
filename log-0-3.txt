@@ -1,0 +1,9 @@
+b31 ok 14MB 860s dl 1 hear 188
+b71 ok 25MB 1560s dl 9 hear 330
+b111 ok 40MB 2490s dl 10 hear 530
+b151 ok 42MB 2601s dl 9 hear 562
+b191 ok 21MB 1325s dl 9 hear 286
+b231 ok 17MB 1061s dl 9 hear 232
+b271 ok 32MB 1975s dl 9 hear 421
+b311 ok 19MB 1196s dl 9 hear 256
+b351 ok 11MB 686s dl 9 hear 87
