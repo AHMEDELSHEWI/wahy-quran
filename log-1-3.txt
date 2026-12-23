@@ -1,0 +1,12 @@
+93954 ok 26MB 3291s dl 2 hear 708
+107840 ok 21MB 2656s dl 9 hear 566
+143168 ok 13MB 1055s dl 12 hear 234
+199714 ok 48MB 6005s dl 10 hear 1288
+287261 ok 16MB 1953s dl 32 hear 427
+303853 ok 20MB 2474s dl 1 hear 523
+108170 ok 9MB 2367s dl 9 hear 511
+149919 ok 14MB 3608s dl 116 hear 767
+212742 ok 34MB 4309s dl 1 hear 927
+237768 ok 3MB 331s dl 9 hear 73
+283008 ok 12MB 1460s dl 6 hear 319
+300887 ok 19MB 2346s dl 9 hear 510
