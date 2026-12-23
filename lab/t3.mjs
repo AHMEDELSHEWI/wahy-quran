@@ -1,0 +1,11 @@
+// by hand: a file with no clue gets its book and number; a full device; memory with a 1.5 GB file
+import {go,URL0,srv,tick} from './env.mjs'; import fs from 'fs'; import {pdf,write} from './mk.mjs'; fs.mkdirSync('f/h',{recursive:true}); write('f/h/scan0007x.pdf',pdf({pages:Array.from({length:20},(_,i)=>82+i),text:false,W:333,H:500}));
+const {c,p}=await go('/tmp/p-h'+Date.now()); await p.goto(URL0+'?myfiles=1'); await p.waitForFunction(()=>document.querySelector('#mbZ[open]'),null,{timeout:60000});
+const add=async L=>{ const [fc]=await Promise.all([p.waitForEvent('filechooser'),p.click('#mbZ [data-a=add]')]); await fc.setFiles(L); await tick(500); await p.waitForFunction(()=>MyBooks._.list.length&&!document.querySelector('.mbp'),null,{timeout:120000}); };
+await add(['f/h/scan0007x.pdf']); console.log(await p.evaluate(()=>document.querySelector('.mbB').innerText)); await p.screenshot({path:'out/h1.png'});
+await p.click('#mbZ [data-a=ed]'); await tick(1500); await p.screenshot({path:'out/h2.png'}); await p.click('#mbZ [data-a=book][data-v=huffaz]'); await p.fill('#mbZ input[inputmode]','٨٤'); await p.screenshot({path:'out/h3.png'}); await p.click('#mbZ [data-a=save]'); await tick(400); await p.screenshot({path:'out/h4.png'});
+console.log(await p.evaluate(()=>JSON.stringify(MyBooks._.list)+JSON.stringify([82,101,102].map(q=>{ const h=MyBooks.find('huffaz',q); return h&&h.i; }))));
+await p.evaluate(()=>{ const o=OwnLib.put; OwnLib.put=(k,b)=>/^mb:f:/.test(k)?Promise.reject(new DOMException('full','QuotaExceededError')):o(k,b); }); await add(['f/c/الحفاظ ج6.pdf','f/c/الحفاظ ج7.pdf']); console.log('FULL',await p.evaluate(()=>document.querySelector('.mbB').innerText)); await p.screenshot({path:'out/h5.png'});
+console.log('shown now', await p.evaluate(async()=>{ const c=await MyBooks.canvas('huffaz',110,500); return c&&c.width; })); await p.reload(); await p.waitForFunction(()=>MyBooks._.list&&document.querySelector('#mbZ[open]'),null,{timeout:60000}); console.log('after reload',await p.evaluate(()=>MyBooks._.list.length));
+await p.goto(URL0); await p.waitForTimeout(6000); await p.evaluate(()=>{ const b=document.getElementById('mbBtn'); console.log(b); }); console.log('tile',await p.evaluate(()=>!!document.getElementById('mbBtn')));
+await c.close(); srv.close();

@@ -1,0 +1,15 @@
+name: lab myfiles
+on: { push: { branches: [ lab-myfiles ], paths: [ 'lab/**', 'musahhih/**', '.github/workflows/lab-myfiles.yml' ] } }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash lab/run.sh
+      - run: |
+          rm -rf lab/f lab/node_modules; git config user.name lab; git config user.email noreply@anthropic.com
+          git checkout --orphan lab-out; git reset -q; git add -f lab/out; git commit -qm "out ${{ github.sha }}"; git push -qf origin lab-out

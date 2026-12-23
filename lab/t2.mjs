@@ -1,0 +1,9 @@
+// after t1: the program is opened again (same device), pages of several books are opened and pictured; then hand corrections; then a full store
+import {go,URL0,srv,tick} from './env.mjs'; const k=process.argv[2]; const {c,p}=await go('/tmp/p-'+k); const say=(...x)=>console.log(...x);
+await p.goto(URL0+'?huf='+(k==='b'?301:62)); await p.waitForSelector('#hzZ .hzs canvas',{timeout:60000}); await tick(500); await p.screenshot({path:'out/'+k+'-huf.png'}); say('kept after reopening', await p.evaluate(()=>MyBooks.count('huffaz')));
+for(const q of [81,82,301,302,604]) { const r=await p.evaluate(async q=>{ const t=performance.now(); Huffaz.show(q); for(let i=0;i<100;i++){ await new Promise(s=>setTimeout(s,50)); const c=document.querySelector('#hzZ .hzs canvas'); if(c&&c.getAttribute('aria-label').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).endsWith(' '+q)) return Math.round(performance.now()-t)+'ms '+c.width+'x'+c.height; } return 'none: '+document.querySelector('#hzZ .ptn').innerText; },q); say('huffaz',q,r); }
+if(k==='b'){ await p.evaluate(()=>Huffaz.show(230)); await tick(500); say('gap',await p.evaluate(()=>document.querySelector('#hzZ .ptn').innerText)); await p.screenshot({path:'out/b-gap.png'}); }
+await p.evaluate(()=>document.querySelector('#hzZ').close()); const T=k==='a'?'Quran22s':'Quran21s';
+if(k!=='b'){ await p.evaluate(([t,q])=>openTibyan(t,q),[T,45]); await tick(4000); await p.screenshot({path:'out/'+k+'-tib45.png'}); say('tibyan',await p.evaluate(()=>{ const e=document.querySelector('#mrV canvas:not(.hmc),#mrV img'); return e?e.tagName+' '+(e.width||e.naturalWidth):'none'; })); }
+if(k==='c'){ await p.evaluate(([t,q])=>openTibyan(t,q),[T,300]); await tick(6000); say('tibyan gap page 300 from the scan',await p.evaluate(()=>{ const e=document.querySelector('#mrV canvas:not(.hmc),#mrV img'); return e?e.tagName+' '+(e.src||''):'none '+document.querySelector('#mrS').innerText; })); }
+await c.close(); srv.close();
