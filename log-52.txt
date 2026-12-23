@@ -1,0 +1,11 @@
+TypeError: window.addEventListener is not a function
+    at /home/runner/work/wahy-quran/wahy-quran/musahhih/riwaya.js:77:10
+    at Object.<anonymous> (/home/runner/work/wahy-quran/wahy-quran/musahhih/riwaya.js:365:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at /home/runner/work/wahy-quran/wahy-quran/qlab/hear.js:16:85
