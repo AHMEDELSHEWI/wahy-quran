@@ -93,7 +93,7 @@
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
   function use(d){ if(d&&d.ayat&&d!==D){ D=d; IX={}; LEN={}; QW=null; d.ayat.forEach((x,i)=>{ IX[x.s+':'+x.a]=i; LEN[x.s]=Math.max(LEN[x.s]||0,x.a); }); } return D; }
-  async function data(){ if(D) return D; if(!DP) DP=fetch('data/hafs.json?v=2').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ DP=null; throw e; }); return use(await DP); }
+  async function data(){ if(D) return D; if(!DP) DP=fetch('data/hafs.json?v=3').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ DP=null; throw e; }); return use(await DP); }
   const suraLen=s=>LEN[s], ayText=(s,a)=>{ const x=D.ayat[IX[s+':'+a]]; return x&&x.u; };
   function pageOf(s,a){ const n=IX[s+':'+a]+1, P=D.pages; let p=1; while(p<604&&P[p+1]<=n) p++; return p; }
   function quranW(){ if(!QW){ QW=new Set(); for(const x of D.ayat) for(const w of Cutter.norm(x.u).split(' ')) QW.add(w); } return QW; }

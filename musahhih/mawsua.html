@@ -138,11 +138,11 @@ function idbQir(){
 const getJSON=u=>fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
 
 async function boot(){
-  try{ [D,META]=await Promise.all([getJSON('data/hafs.json?v=2'),getJSON('data/meta.json?v=1')]); }
+  try{ [D,META]=await Promise.all([getJSON('data/hafs.json?v=3'),getJSON('data/meta.json?v=1')]); }
   catch(e){ $('main').innerHTML='<div class="load">تعذّر فتح نص المصحف. تحقّق من الاتصال ثم أعد فتح الصفحة.</div>'; return; }
   D.ayat.forEach((a,i)=>idx[a.s+':'+a.a]=i); TafScan.use(D);
   Mutashabih.build(D.ayat); { const FX={'ابراهيم':'إبراهيم','الانسان':'الإنسان','الإنفطار':'الانفطار','الإنشقاق':'الانشقاق'}; D.names=D.names.map(n=>FX[n]||n); } if(window.SurahKeys){ SurahKeys.setNames(D.names); SurahKeys.load().then(()=>mutFill()); }
-  getJSON('data/farsh.json?v=3').then(j=>{ FARSH=j; if(D) qirFill(); }).catch(()=>{});
+  getJSON('data/farsh.json?v=4').then(j=>{ FARSH=j; if(D) qirFill(); }).catch(()=>{});
   getJSON('data/dawabit.json?v=2').then(j=>{ DAWABIT=j; if(D) mutFill(); }).catch(()=>{});
   idbQir().then(()=>{ if(D) qirFill(); });
   $('sg').innerHTML=D.names.map((n,i)=>'<button data-sura="'+(i+1)+'"><i>'+AR(i+1)+'</i>'+esc(n)+'</button>').join('');

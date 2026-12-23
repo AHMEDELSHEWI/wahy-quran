@@ -72,10 +72,10 @@ const Himma=(()=>{
   const RW=()=>C.Riw||null;
   const GEN=n=>String(n).replace(/^أبو /,'أبي ');   // after «عن» and «بقراءة»
   function imamOf(k){ const r=RW(); if(!r) return ''; for(const [nm,ks] of r.IM) if(ks.includes(k)) return GEN(nm); return ''; }
-  function tqName(k){ return DUR.includes(k)?'من طريق الدرة':k==='warsh'?'من طريق الأزرق، من الشاطبية':'من طريق الشاطبية'; }
-  function wajhLine(k,w){ const W=window.RiwX&&RiwX.AWJUH[k]; if(!W||!w) return ''; const out=[]; for(const [id,title,,opts] of W){ const c=opts.find(x=>x[0]===w[id]); if(c) out.push(title.split(' (')[0]+' ب'+c[1].split(' (')[0]); } return out.join('، '); }
+  function tqName(k,w){ const T=w&&window.RiwX&&(RiwX.AWJUH[k]||[]).map(([id,,,o])=>o.find(x=>x[0]===w[id])).find(c=>c&&c[3]&&c[3].tq); if(T) return T[0]==='asbahani'?'من طريق الأصبهاني، من الطيبة':'من طريق الطيبة'; return DUR.includes(k)?'من طريق الدرة':k==='warsh'?'من طريق الأزرق، من الشاطبية':'من طريق الشاطبية'; }
+  function wajhLine(k,w){ const W=window.RiwX&&RiwX.rowsOf(k,w); if(!W||!w) return ''; const out=[]; for(const [id,title,,opts] of W){ const c=opts.find(x=>x[0]===w[id]); if(c) out.push(title.split(' (')[0].replace(/ وطريقه(ما)?$/,'')+' ب'+c[1].split(' (')[0]); } return out.join('، '); }
   function qLine(g){ const r=RW(); if(!g.riw||!r) return ''; const k=g.riw;
-    let t='بقراءة '+imamOf(k)+' '+(g.sk==='ishaq'?'برواية إسحاق':g.sk==='idris'?'برواية إدريس':k==='khalaf_al_ashir'?'من روايتي إسحاق وإدريس':'برواية '+r.SN[k])+' '+tqName(k); const wl=wajhLine(k,g.wajh); return t+(wl?'، '+wl:'، بكل الأوجه'); }
+    let t='بقراءة '+imamOf(k)+' '+(g.sk==='ishaq'?'برواية إسحاق':g.sk==='idris'?'برواية إدريس':k==='khalaf_al_ashir'?'من روايتي إسحاق وإدريس':'برواية '+r.SN[k])+' '+tqName(k,g.wajh); const wl=wajhLine(k,g.wajh); return t+(wl?'، '+wl:'، بكل الأوجه'); }
   function pgRange(g){ const [a,b]=range(g.kind,g.from,g.to); if(b<a) return null; return [C.pageOf(C.ayat[a]),C.pageOf(C.ayat[b])]; }
   // the page the reader is on now: kept in the open khatma, if it is in its range and its riwaya is the one chosen
   function onPage(p){ lastP=p; clearTimeout(dwT); dwT=setTimeout(()=>dwell(p),8000); const g=curG(); if(!g){ bar(); return; } const r=pgRange(g); const same=!g.riw||!RW()||RW().cur()===g.riw;
@@ -332,8 +332,8 @@ const Himma=(()=>{
     let h='<fieldset class="hmQF"><legend>القراءة التي تختم بها</legend><label>القراءة<select id="fImam">'+r.IM.map(([nm])=>'<option'+(nm===im?' selected':'')+'>'+nm+'</option>').join('')+'</select></label>';
     const ks=(r.IM.find(x=>x[0]===im)||r.IM[4])[1];
     h+='<label>الرواية<select id="fRiw">'+ks.map(x=>'<option value="'+x+'"'+(x===k?' selected':'')+'>'+E(x==='khalaf_al_ashir'?'إسحاق وإدريس':r.SN[x])+'</option>').join('')+'</select></label>';
-    h+='<label>الطريق<select id="fTq"><option>'+E(tqName(k).replace('من طريق ',''))+'</option>'+(k==='warsh'?'<option disabled>الأصبهاني (لم يُدعم بعد)</option>':'')+'<option disabled>طيبة النشر (لم تُدعم بعد)</option></select></label>';
-    const W=window.RiwX&&RiwX.AWJUH[k]; if(W) h+=W.map(([id,title,,opts])=>'<label>'+E(title)+'<select class="fWj" data-wi="'+id+'">'+[['','كل الأوجه']].concat(opts.map(o=>[o[0],o[1]])).map(([v,l])=>'<option value="'+v+'"'+((w[id]||'')===v?' selected':'')+'>'+E(l)+'</option>').join('')+'</select></label>').join('');
+    h+='<label>الطريق<select id="fTq"><option>'+E(tqName(k,w).replace('من طريق ',''))+'</option>'+'<option disabled>طيبة النشر (ما دُعم منها في الأوجه أدناه)</option></select></label>';
+    const W=window.RiwX&&RiwX.rowsOf(k,w); if(W) h+=W.map(([id,title,,opts,fl])=>'<label>'+E(title)+'<select class="fWj" data-wi="'+id+'">'+(fl&&fl.one?[]:[['','كل الأوجه']]).concat(opts.map(o=>[o[0],o[1]])).map(([v,l])=>'<option value="'+v+'"'+((w[id]||'')===v?' selected':'')+'>'+E(l)+'</option>').join('')+'</select></label>').join('');
     return h+'<div class="small">تُفتح الختمة على هذه الرواية وبهذه الأوجه، ويصحّح البرنامج تلاوتك عليها، ولكل ختمة صفحتها التي وقفتَ عندها.</div></fieldset>'; }
   function readForm(){ const v=id=>document.getElementById(id).value; const kind=v('fKind'); let from=+v('fFrom')||1, to=+v('fTo')||from; if(to<from) [from,to]=[to,from];
     const due=Math.max(today(),Math.floor(new Date(v('fDue')).getTime()/DAY)||today()+30);
@@ -346,6 +346,7 @@ const Himma=(()=>{
     const reQ=(k)=>{ const keep=readForm(), nm=document.getElementById('fName').value; keep.riw=k; keep.wajh={}; wireForm(keep); document.getElementById('fName').value=nm; };
     const fi=document.getElementById('fImam'); if(fi) fi.onchange=()=>{ const r=RW(); reQ((r.IM.find(x=>x[0]===fi.value)||r.IM[4])[1].slice(-1)[0]); };
     const fr=document.getElementById('fRiw'); if(fr) fr.onchange=()=>reQ(fr.value);
+    const ft=document.querySelector('#hmBody .fWj[data-wi="tariq"]'); if(ft) ft.onchange=()=>{ const keep=readForm(), nm=document.getElementById('fName').value; keep.wajh={tariq:ft.value}; wireForm(keep); document.getElementById('fName').value=nm; };
     document.getElementById('fKind').onchange=()=>{ const k=document.getElementById('fKind').value, keep=readForm(); keep.kind=k; keep.from=1; keep.to=1; const nm=keep.name; wireForm(keep); document.getElementById('fName').value=nm; };
     ['fFrom','fTo','fEvery','fDue','fVerb'].forEach(id=>document.getElementById(id).onchange=upd); upd();
     B.dataset.pre=pre&&pre.rec?pre.rec:''; }
