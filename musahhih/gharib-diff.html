@@ -9,7 +9,7 @@ const end=()=>{ const t=T.join(' ¶\n').replace(/[\u200e\u200f\u202a-\u202e]/g,'
   const page=l=>{ if(!pg.has(l)) pg.set(l,(async()=>{ for(let t=0;t<4;t++) try{ const d=await Cutter.raw(S,l); return C.lines({...S,tall:1},d,l,null,true).sort((x,y)=>x.y0-y.y0||y.x1-x.x1); }catch(e){ await new Promise(r=>setTimeout(r,800)); } log('NOPAGE '+l); return []; })()); return pg.get(l); };
   if(mode==='ocr'){ const [a,z]=P.get('l').split('-').map(Number); for(let l=a;l<=(z||a);l++){ log('## '+l); (await page(l)).forEach(x=>log(x.y0+(x.why?' ['+x.why+']':'')+' '+(x.r||[]).join(' '))); } return end(); }
   const m=await Gharib.load(), [s0,s1]=(P.get('s')||'1-114').split('-').map(Number), z1=s1||s0;
-  const BE={}; for(const R of I) for(const r of R||[]) for(const q of r[5]) if(!q[5]) BE[q[0]]=Math.max(BE[q[0]]||0,q[4]);
+  const BE={}; for(const R of I) for(const r of R||[]) for(const q of (r[5]||[])) if(!q[5]) BE[q[0]]=Math.max(BE[q[0]]||0,q[4]);
   const EN=new Map(); for(const [k,L] of m){ const [s,a]=k.split(':').map(Number); if(s<s0||s>z1) continue; for(const e of L) if(String(e.b)===b){ if(!EN.has(s)) EN.set(s,[]); EN.get(s).push({s,a,e}); } }
   const LEX=new Set(), CNT=new Map(); for(const L of m.values()) for(const e of L) N(e.m+' '+e.t).split(' ').forEach(w=>{ LEX.add(w); CNT.set(w,(CNT.get(w)||0)+1); });
   const lev=(x,y)=>{ if(Math.abs(x.length-y.length)>3) return 9; let p=Array.from({length:y.length+1},(_,i)=>i); for(let i=1;i<=x.length;i++){ const q=[i]; for(let j=1;j<=y.length;j++) q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(x[i-1]===y[j-1]?0:1)); p=q; } return p[y.length]; };
