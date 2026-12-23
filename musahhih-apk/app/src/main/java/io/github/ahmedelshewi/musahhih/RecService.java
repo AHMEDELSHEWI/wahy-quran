@@ -38,7 +38,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * «مكتبة القرّاء» without internet (his ask Dec 23): whole surahs from mp3quran.net, straight from its server to the phone.
+ * «مكتبة القرّاء» without internet (his ask Dec 23): whole surahs from mp3quran.net and from «تحبير»
+ * (Sheikh Saber Abdel Hakam's own project, open CC0 licence, files at storage.cms.itqan.dev), straight from their servers to the phone.
  * The list of what is wanted is kept on the phone, so it goes on by itself after the app is closed, the line is cut or the phone restarts;
  * a file cut in the middle goes on from where it stopped. It stops only when done, paused by him, or when the phone is full.
  * Files: rec/<moshaf>/<surah>.mp3, with who reads it in rec/<moshaf>/meta.json.
@@ -93,7 +94,8 @@ public class RecService extends Service {
     static boolean wifiOnly(Context c) { return prefs(c).getBoolean("wifi", true); }
 
     // ---------- asked for by the page ----------
-    static boolean okUrl(String u) { return u != null && u.matches("https://[a-z0-9-]{1,40}\\.mp3quran\\.net/([A-Za-z0-9_-]{1,60}/){1,6}"); }
+    static boolean okUrl(String u) { return u != null && u.matches("https://([a-z0-9-]{1,40}\\.mp3quran\\.net|storage\\.cms\\.itqan\\.dev)/([A-Za-z0-9_-]{1,60}/){1,6}"); }
+    static boolean okHost(String h) { return h != null && (h.endsWith(".mp3quran.net") || h.equals("storage.cms.itqan.dev")); }
 
     static String add(Context c, String json) {
         load(c);
@@ -310,7 +312,7 @@ public class RecService extends Service {
                 code = h.getResponseCode();
                 if (code / 100 != 3) break;
                 String loc = h.getHeaderField("Location"); h.disconnect(); u = new URL(u, loc == null ? "" : loc);
-                if (!"https".equals(u.getProtocol()) || !u.getHost().endsWith(".mp3quran.net")) return "net";   // a hotel's sign-in page and the like
+                if (!"https".equals(u.getProtocol()) || !okHost(u.getHost())) return "net";   // a hotel's sign-in page and the like
             }
             if (code == 416) { p.delete(); return "net"; }
             if (code == 404 || code == 410) { p.delete(); return "gone"; }

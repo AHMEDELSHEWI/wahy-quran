@@ -367,7 +367,7 @@ async function api(path,key){ const k='mus.mq.'+key; const c=LS.get(k,null); if(
 function openAudio(tab){ const d=dialog('fwAudio','الإذاعات ومكتبة القرّاء'), b=d.querySelector('.bd'); show(d); tab=tab||LS.get('mus.fwTab','r'); fit(d,tab==='o');
   const T=[['r','الإذاعات المباشرة'],['q','مكتبة القرّاء']]; if(window.Rec) T.push(['o','دون إنترنت']);
   b.innerHTML='<div class="tabs2'+(T.length>2?' t3':'')+'" role="tablist">'+T.map(x=>'<button role="tab" data-t="'+x[0]+'" aria-selected="'+(tab===x[0])+'">'+x[1]+'</button>').join('')+'</div><div class="tb"></div>'
-    +'<div class="small" style="margin-top:8px">'+(tab==='r'?'يحتاج الاستماع إلى الإنترنت. ':'')+'المصدر: mp3quran.net، وهو مجاني بلا إعلانات.</div>';
+    +'<div class="small" style="margin-top:8px">'+(tab==='r'?'يحتاج الاستماع إلى الإنترنت. ':'')+'المصدر: mp3quran.net'+(tab==='r'?'':'، ومشروع «تحبير» للشيخ صابر عبد الحكم')+'، مجانًا بلا إعلانات.</div>';
   b.querySelector('.tabs2').onclick=e=>{ const t=e.target.closest('[data-t]'); if(t){ LS.set('mus.fwTab',t.dataset.t); openAudio(t.dataset.t); } };
   const tb=b.querySelector('.tb'); if(tab==='r') radios(tb); else if(tab==='o'&&window.Rec) offline(tb); else reciters(tb); place(); }
 const radRow=(r)=>'<div class="rad" data-u="'+esc(r.url)+'" data-n="'+esc(r.name)+'"><span class="t">'+esc(r.name)+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+'</span><button>استمع</button></div>';
@@ -395,7 +395,11 @@ async function radios(tb){ tb.innerHTML='<input type="search" id="fwRq" placehol
   mark(); }
 const riwOf=m=>String(m.name||'').replace(/\s+/g,' ').split(/ -\s*/)[0].replace(/^برواية /,'').trim();
 const kindOf=m=>String(m.name||'').split(/\s+-\s*/).slice(1).join('، ').replace(/-+/g,'').trim()||'مرتل';
-async function recs(){ if(!RECS){ const j=await api('reciters?language=ar','reciters'); RECS=(j.reciters||[]).filter(r=>!NEVER.test(r.name)); } return RECS; }
+async function recs(){ if(!RECS){ const j=await api('reciters?language=ar','reciters'); RECS=(j.reciters||[]).filter(r=>!NEVER.test(r.name)).concat(TAHBEER); } return RECS; }
+// ختمات الشيخ صابر عبد الحكم من مشروعه «تحبير القراءات العشر» (tahbeer.net)، منشورة برخصة مفتوحة CC0 عبر مجتمع إتقان، ١٢٨ كيلوبت ستيريو (قوله ٢٣ ديسمبر ٢٠٢٦: «صابر عبد الحكم معتمد في كل رواياته وقراءاته»).
+// رقم المصحف = ٩٠٠٠٠٠ + رقمه عند إتقان. تُرك منها: ٢١ و٢٢ لأن ملفاتهما واحدة وقد نُشرتا باسم وجهين مختلفين، و٢٧ لأن سورة الفرقان ناقصة منها، و٣١ لأن حفصًا بالتوسط له في mp3quran.net.
+const TAHBEER=[[17,'ورش عن نافع - بتوسط البدل - مرتل'],[18,'ورش عن نافع - بجمع الأوجه - مرتل'],[19,'قالون عن نافع - بالتوسط مع صلة ميم الجمع - مرتل'],[20,'قالون عن نافع - بجمع الأوجه - مرتل'],[24,'البزي عن ابن كثير - مرتل'],[25,'قنبل عن ابن كثير - مرتل'],[26,'قراءة ابن كثير بجمع البزي وقنبل - مرتل'],[28,'الدوري عن أبي عمرو - بقصر المنفصل - مرتل'],[29,'الدوري عن أبي عمرو - بجمع الأوجه - مرتل'],[30,'السوسي عن أبي عمرو - مرتل'],[32,'حفص عن عاصم - بقصر المنفصل - مرتل'],[33,'شعبة عن عاصم - مرتل'],[34,'قراءة عاصم بجمع شعبة وحفص - مرتل']]
+  .map(([i,name])=>({name:'صابر عبدالحكم',moshaf:[{id:900000+i,name,server:'https://storage.cms.itqan.dev/media/uploads/assets/'+i+'/recitations/',surah_total:114,surah_list:Array.from({length:114},(_,k)=>k+1).join(',')}]}));
 // ما تحتاج إليه recit.js من المصحف الواحد
 const recX=(r,m)=>{ const s=String(m.surah_list||'').split(',').map(Number).filter(Boolean); return {m:+m.id,u:String(m.server||'').replace(/\/?$/,'/'),n:String(r.name).trim(),r:riwOf(m),k:kindOf(m),c:s.length,s}; };
 const recH=m=>{ const h=Rec.info().have[m]; return h?{m:+m,u:h.u,n:h.n||'',r:h.r||'',k:h.k||'',c:h.c||h.s.length,s:h.c===114?Array.from({length:114},(_,i)=>i+1):h.s.slice()}:null; };   // من المحفوظ نفسه، حين لا إنترنت
@@ -441,21 +445,21 @@ function surahPage(L,x,back){ const c=C(), RC=window.Rec; let cur=0, mode='p', S
     L.querySelectorAll('.rcm button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===mode)));
     const left=S.filter(n=>!sv.has(n)), all=!left.length, whole=RC.total(x.m)||bytesOf(S), need=SZ?bytesOf(left):Math.max(0,whole-(h?h.b:0)), pc=100*sv.size/S.length, gone=I.gone.filter(g=>g.startsWith(x.m+':')).map(g=>sname(+g.split(':')[1]));
     let m='', b='';
-    if(RC.OLD) m=oldApp;
+    if(RC.needNew(x)) m=oldApp;
     else if(mode==='x'){ m=sv.size?'اضغط سورة محفوظة لحذفها من الجهاز.':'لا سورة محفوظة لهذا القارئ.'; if(sv.size) b='<button class="r" data-a="del">'+(sure?'نعم، احذفها كلها':'احذف الكل ('+GB(h.b)+')')+'</button>'; }
     else if(e){ m='نُزِّلت '+AR(sv.size)+' من '+AR(S.length)+'. '+(I.st==='run'?'':recSay(I)); b=(I.st==='paused'||I.st==='full'||I.st==='stop'?'<button class="p" data-a="go">متابعة</button>':'<button data-a="pz">إيقاف مؤقت</button>')+'<button data-a="off">إلغاء</button>'; }
     else if(all) m='✓ '+(S.length===114?'الختمة كلها محفوظة':'السور كلها محفوظة')+' على الجهاز ('+GB(h.b)+')، وتعمل دون إنترنت.';
     else { m=mode==='d'?'اضغط سورة لتنزيلها.':sv.size?'المحفوظ: '+surN(sv.size)+'، ويعمل دون إنترنت.':'اضغط سورة لتسمعها.'; b='<button class="p" data-a="all">'+(sv.size?'نزّل الباقي':S.length===114?'نزّل الختمة':'نزّل السور كلها')+(need?' ('+GB(need)+')':'')+'</button>'; }
     if(gone.length&&!e) m+=' لا يوفّر المصدر الآن: '+esc(gone.slice(0,6).join('، '))+'.';
     const html='<div class="rgo"><span class="m">'+m+'</span>'+b+'</div>'+(e||(sv.size&&!all)?'<div class="pb"><i style="width:'+pc+'%"></i></div>':''); if(html!==last){ last=html; box.innerHTML=html; } }
-  async function measure(){ if(SZ||!RC||RC.OLD) return; const t=await RC.sizes(x).catch(()=>null); if(t&&t.some(v=>v)&&alive){ SZ=t; last=''; paint(); } }
+  async function measure(){ if(SZ||!RC||RC.needNew(x)) return; const t=await RC.sizes(x).catch(()=>null); if(t&&t.some(v=>v)&&alive){ SZ=t; last=''; paint(); } }
   function room(l){ const I=RC.info(), n=bytesOf(l)||(l.length>=S.length?RC.total(x.m):0); if(I.free>=0&&n&&n+I.keep>I.free){ toast('لا تكفي المساحة: المطلوب '+GB(n)+'، والمتاح '+GB(Math.max(0,I.free-I.keep))+'.'); return false; } return true; }
   function get(l){ if(!room(l)) return; const r=RC.add(x,l); if(r==='bad'||r==='fail') toast('تعذّر بدء التنزيل. أعد المحاولة.'); else if(r==='full') toast('لا تكفي المساحة الباقية في الجهاز.'); }
   L.onclick=async ev=>{ const b=ev.target.closest('[data-m]'), a=ev.target.closest('[data-a]'), r=ev.target.closest('.rad[data-s]');
     if(b){ mode=b.dataset.m; sure=0; last=''; paint(); if(mode==='d') measure(); return; }
     if(a){ const k=a.dataset.a, I=RC.info(), h=I.have[x.m]; if(k==='all'){ get(S.filter(n=>!RC.has(x.m,n))); } else if(k==='pz') RC.pause(true); else if(k==='go') RC.pause(false); else if(k==='off') RC.cancel(x.m); else if(k==='del'){ if(!sure){ sure=1; } else { sure=0; await RC.remove(x.m,0); mode='p'; } } last=''; paint(); return; }
     if(!r) return; const n=+r.dataset.s;
-    if(mode==='d'&&RC&&!RC.OLD){ const q=RC.info().q.find(q=>q.m===x.m); if(RC.has(x.m,n)) toast('سورة '+sname(n)+' محفوظة على الجهاز.'); else if(q&&q.s.includes(n)) RC.cancel(x.m,n); else get([n]); paint(); return; }
+    if(mode==='d'&&RC&&!RC.needNew(x)){ const q=RC.info().q.find(q=>q.m===x.m); if(RC.has(x.m,n)) toast('سورة '+sname(n)+' محفوظة على الجهاز.'); else if(q&&q.s.includes(n)) RC.cancel(x.m,n); else get([n]); paint(); return; }
     if(mode==='x'&&RC){ if(RC.has(x.m,n)){ await RC.remove(x.m,n); toast('حُذفت سورة '+sname(n)+' من الجهاز.'); paint(); } return; }
     if(NOW&&NOW.url===r.dataset.u){ AU.paused?AU.play():AU.pause(); return; } go(n); };
   if(RC) RC.ready().then(()=>{ if(!alive) return; paint(); RC.on(()=>{ if(!alive||!L.isConnected||!G.isConnected) return false; const d=L.closest('dialog'); if(d&&!d.open) return true; paint(); }); if(!RC.total(x.m)) measure(); });
@@ -463,20 +467,20 @@ function surahPage(L,x,back){ const c=C(), RC=window.Rec; let cur=0, mode='p', S
 
 // ---------- «دون إنترنت»: ختمة لكل رواية، وما المحفوظ، وحجمه ----------
 // الترتيب ترتيب رواة القراء العشرة. والقارئ المختار أولًا من مشايخه المعتمدين إن كان له فيها ختمة في المصدر، وإلا فأعلى الختمات جودة (قيست في ٢٣ ديسمبر ٢٠٢٦: الدوري عن الكسائي ١٩٢ كيلوبت، والبزي ١٢٨، وابن ذكوان ويعقوب ليس لهما إلا ختمة واحدة).
-// قنبل: لا ختمة له وحده بعد حذف أحمد ديبان، والباقي ختمة تجمعه مع البزي بجودة ٥٦ كيلوبت، فلا تُحدَّد من تلقاء نفسها.
-const OFR=[['قالون عن نافع',/^قالون/,270],['ورش عن نافع',/^ورش(?!.*الأصبهاني)/,120],['البزي عن ابن كثير',/^البزي/,296],['قنبل عن ابن كثير',/^(البزي و)?قنبل/,116,1],['الدوري عن أبي عمرو',/^الدوري عن أبي عمرو/,269],['السوسي عن أبي عمرو',/^السوسي/,65],['ابن ذكوان عن ابن عامر',/^ابن ذكوان/,196],
+// البزي وقنبل: للشيخ صابر عبد الحكم من مشروع «تحبير» منذ ٢٣ ديسمبر ٢٠٢٦.
+const OFR=[['قالون عن نافع',/^قالون/,270],['ورش عن نافع',/^ورش(?!.*الأصبهاني)/,120],['البزي عن ابن كثير',/^البزي/,900024],['قنبل عن ابن كثير',/^(البزي و)?قنبل/,900025],['الدوري عن أبي عمرو',/^الدوري عن أبي عمرو/,269],['السوسي عن أبي عمرو',/^السوسي/,65],['ابن ذكوان عن ابن عامر',/^ابن ذكوان/,196],
   ['شعبة عن عاصم',/^شعبة/,327],['حفص عن عاصم',/^حفص/,118],['خلف عن حمزة',/^خلف عن حمزة/,64],['الدوري عن الكسائي',/^الدوري عن الكسائي/,180],['رويس وروح عن يعقوب',/يعقوب/,95],['ورش من طريق الأصبهاني',/^ورش.*الأصبهاني/,210,1]];
 // القرّاء المختارون أولًا، لتظهر أسماؤهم ولو لم تصل قائمة المصدر
 const BASE={"116":["muhammad-abdullah/r1/","محمد عبدالحكيم سعيد العبدالله","البزي وقنبل عن ابن كثير - مرتل"],"180":["muftah-saltani/r2/","مفتاح السلطني","الدوري عن الكسائي - مرتل"],"64":["abdulrasheed-sufi/r1/","عبدالرشيد صوفي","خلف عن حمزة - مرتل"],"65":["abdulrasheed-sufi/r2/","عبدالرشيد صوفي","السوسي عن أبي عمرو - مرتل"],"95":["yasser-mazrouei/r1/","ياسر المزروعي","قراءة يعقوب الحضرمي بروايتي رويس وروح - مرتل"],"118":["mahmoud-husary/r1/","محمود خليل الحصري","حفص عن عاصم - مرتل"],"120":["mahmoud-husary/r3/","محمود خليل الحصري","ورش عن نافع - مرتل"],"151":["mahmoud-sheimy/r1/","محمود الشيمي","الدوري عن الكسائي - مرتل"],"196":["muftah-saltani/r5/","مفتاح السلطني","ابن ذكوان عن ابن عامر - مرتل"],"210":["muhammad-abdulkareem/r2/","محمد عبدالكريم","ورش عن نافع من طريق أبي بكر الأصبهاني - مرتل"],"269":["mahmoud-husary/r4/","محمود خليل الحصري","الدوري عن أبي عمرو - مرتل"],"270":["mahmoud-husary/r5/","محمود خليل الحصري","قالون عن نافع - مرتل"],"296":["okasha-kameny/r2/","عكاشة كميني","البزي عن ابن كثير - مرتل"],"327":["saber-abdulhakam/r7/","صابر عبدالحكم","شعبة عن عاصم - المصحف المجود"]};
-const ALLS=Array.from({length:114},(_,i)=>i+1).join(','), baseX=m=>BASE[m]?recX({name:BASE[m][1]},{id:m,server:'https://cdn.mp3quran.net/audio/'+BASE[m][0],name:BASE[m][2],surah_list:ALLS}):null;
-const NOFULL='قنبل: لا ختمة له وحده في المصدر، والمتاح ختمة تجمعه مع البزي بجودة منخفضة، فتُركت بلا تحديد. ولا ختمة كاملة لهشام وخلاد وأبي الحارث وابن وردان وابن جماز وإسحاق وإدريس.';
+const ALLS=Array.from({length:114},(_,i)=>i+1).join(','), baseX=m=>{ const t=TAHBEER.find(r=>r.moshaf[0].id===+m); return t?recX(t,t.moshaf[0]):BASE[m]?recX({name:BASE[m][1]},{id:m,server:'https://cdn.mp3quran.net/audio/'+BASE[m][0],name:BASE[m][2],surah_list:ALLS}):null; };
+const NOFULL='لا ختمة كاملة بعدُ لهشام وخلاد وأبي الحارث وابن وردان وابن جماز وإسحاق وإدريس.';
 // ما بقي في انتظار التنزيل لقارئ محذوف يُلغى، وما حُفظ يبقى حتى يحذفه بنفسه
 function dropBanned(){ const RC=window.Rec; if(!RC||RC.OLD) return; for(const q of RC.info().q.slice()) if(NEVER.test(q.n||'')) RC.cancel(q.m); }
 if(window.Rec) setTimeout(()=>Rec.ready().then(()=>{ Rec.read(); dropBanned(); }).catch(()=>{}),4000);
 async function offline(tb){ let gone=false; const RC=window.Rec; tb.innerHTML='<div class="small">جارٍ التحميل…</div>'; await RC.ready(); RC.read(); dropBanned(); let net=true; try{ await recs(); }catch(e){ net=false; setTimeout(()=>{ if(tb.isConnected&&tb.closest('dialog').open&&!RECS&&!gone) recs().then(()=>{ if(tb.isConnected&&!gone) offline(tb); }).catch(()=>{}); },4000); }
   const X=new Map(); for(const r of RECS||[]) for(const m of r.moshaf||[]) X.set(+m.id,recX(r,m)); const of=m=>{ const x=X.get(m)||recH(m)||baseX(m); return x&&NEVER.test(x.n)?null:x; };
-  const sel=LS.get('mus.recSel',{}), chk=new Set(LS.get('mus.recChk',null)||OFR.filter(r=>!r[3]).map(r=>r[0])); if(!LS.get('mus.recBan',0)){ LS.set('mus.recBan',1); chk.delete('قنبل عن ابن كثير'); if(LS.get('mus.recChk',null)) LS.set('mus.recChk',[...chk]); } let pick=null, last='', tl='';
-  const WAS={180:151};   // المختار قبل ٢٣ ديسمبر: يبقى لمن بدأ تنزيله
+  const sel=LS.get('mus.recSel',{}), chk=new Set(LS.get('mus.recChk',null)||OFR.filter(r=>!r[3]).map(r=>r[0])); if(!LS.get('mus.recBan',0)){ LS.set('mus.recBan',1); chk.delete('قنبل عن ابن كثير'); if(LS.get('mus.recChk',null)) LS.set('mus.recChk',[...chk]); } if(!LS.get('mus.recQun',0)){ LS.set('mus.recQun',1); chk.add('قنبل عن ابن كثير'); if(LS.get('mus.recChk',null)) LS.set('mus.recChk',[...chk]); } let pick=null, last='', tl='';
+  const WAS={180:151,900024:296,900025:116};   // المختار قبل ٢٣ ديسمبر: يبقى لمن بدأ تنزيله
   const midOf=r=>{ const w=WAS[r[2]], J=RC.info(), v=+sel[r[0]]||(w&&(J.have[w]||J.q.some(q=>q.m===w))?w:r[2]); return of(v)?v:r[2]; };
   const optsOf=r=>[...X.values()].filter(x=>r[1].test(x.r)&&x.c>=114&&(r[0]!=='البزي عن ابن كثير'||true)).filter(x=>r[0]!=='حفص عن عاصم'||rankN(x.n)<99).sort((a,b)=>rankN(a.n)-rankN(b.n)||(rankN(a.n)<99?(RC.total(a.m)||9e12)-(RC.total(b.m)||9e12):RC.total(b.m)-RC.total(a.m)));
   const leftOf=m=>{ const h=RC.info().have[m], t=RC.total(m); return h&&h.s.length>=114?0:Math.max(0,t-(h?h.b:0)); };
@@ -496,7 +500,8 @@ async function offline(tb){ let gone=false; const RC=window.Rec; tb.innerHTML='<
   tb.onclick=async e=>{ const a=e.target.closest('[data-a]'), r=e.target.closest('[data-r]'), p=e.target.closest('[data-p]'), o=e.target.closest('[data-o]'), I=RC.info();
     if(a){ const k=a.dataset.a; if(k!=='off'&&k!=='ban') tl=''; if(k==='ban'){ if(tl==='ban'){ tl=''; for(const m of Object.keys(I.have)) if(NEVER.test(I.have[m].n||'')) await RC.remove(+m,0); } else tl='ban'; } if(k==='bk') pick=null; else if(k==='pz') RC.pause(true); else if(k==='go') RC.pause(false); else if(k==='off'){ if(tl==='off'){ RC.cancel(0); tl=''; } else tl='off'; }
       else if(k==='all'){ const P=plan(), need=P.reduce((t,m)=>t+leftOf(m),0); if(I.free>=0&&need+I.keep>I.free){ toast('لا تكفي المساحة: المطلوب '+GB(need)+'، والمتاح '+GB(Math.max(0,I.free-I.keep))+'. ألغِ تحديد بعض الروايات.'); return; }
-        for(const m of P){ const z=RC.add(of(m),of(m).s); if(z!=='ok'&&z!=='done'){ toast(z==='full'?'لا تكفي المساحة الباقية في الجهاز.':'تعذّر بدء التنزيل. أعد المحاولة.'); break; } } }
+        const wait=P.filter(m=>RC.needNew(of(m))); if(wait.length) toast('يحتاج تنزيل '+wait.map(m=>of(m).r.split(' ')[0]).join(' و')+' إلى نسخة أحدث من التطبيق: «الإعدادات»، ثم «البرنامج»، ثم «تحديث البرنامج».');
+        for(const m of P){ if(wait.includes(m)) continue; const z=RC.add(of(m),of(m).s); if(z!=='ok'&&z!=='done'){ toast(z==='full'?'لا تكفي المساحة الباقية في الجهاز.':'تعذّر بدء التنزيل. أعد المحاولة.'); break; } } }
       last=''; draw(); return; }
     if(r&&!r.disabled){ pick=OFR[+r.dataset.r]; last=''; draw(); return; }
     if(p){ const m=+p.dataset.p; sel[pick[0]]=m; LS.set('mus.recSel',sel); pick=null; last=''; draw(); if(!RC.total(m)){ await RC.sizes(of(m)).catch(()=>{}); last=''; if(tb.isConnected) draw(); } return; }

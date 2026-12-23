@@ -250,7 +250,7 @@ public class MainActivity extends Activity {
 
     Lib lib;
     class Lib {
-        @JavascriptInterface public String version() { return "11"; }
+        @JavascriptInterface public String version() { return "12"; }
 
         /** auto-scroll hides the phone's status bar while it runs (his ask Dec 22: nothing on the screen but the pages and its control bar) */
         @JavascriptInterface public void immersive(final boolean on) { runOnUiThread(() -> hideStatusBar(on)); }
