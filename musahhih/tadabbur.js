@@ -210,19 +210,7 @@ window.Tadabbur = (() => {
     for (const k of KEYS) for (const x of all(k)) { const n = x._n || (x._n = norm(x.t)); if (!W.every(w => n.includes(w))) continue; const h = n.slice(0, 120); if (seen.has(h)) continue; seen.add(h); cnt++; if (out.length < 80) out.push([k, x]); }
     const I = C().idx(); r.innerHTML = '<div class="small" style="margin:6px 0">' + (out.length ? (cnt > 80 ? 'وجدت ' + AR(cnt) + ' وقفة فيها «' + esc(q) + '»، وهذه أول ٨٠ منها بترتيب المصحف:' : NUM(cnt) + ' فيها «' + esc(q) + '»، بترتيب المصحف:') : 'لم أجد وقفة فيها: ' + esc(q)) + '</div>'
       + out.map(([k, x]) => { const a = I[k]; return '<div class="pl" data-k="' + k + '"><span>' + esc(x.t.length > 140 ? x.t.slice(0, 140) + '…' : x.t) + '</span><span class="small">' + (a ? esc(name(a.s) + ' ' + AR(a.a)) : k) + '</span></div>'; }).join(''); }
-  async function shareCard(x, a) { const W = 1080, pad = 80, cv = document.createElement('canvas'), g = cv.getContext('2d');
-    const qf = '"KFGQPC Local","Amiri Quran Local",serif', tf = '"Amiri","Noto Naskh Arabic","Segoe UI",serif'; try { await document.fonts.load('40px "Amiri Quran Local"'); } catch (e) {}
-    const wrap = (txt, font, max) => { g.font = font; const out = []; for (const para of String(txt).split('\n')) { let cur = ''; for (const w of para.split(' ')) { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > max && cur) { out.push(cur); cur = w; } else cur = t; } out.push(cur); } return out; };
-    const fs = x.t.length > 600 ? 34 : x.t.length > 300 ? 40 : 46, ayF = (a.u.length > 300 ? 34 : 40) + 'px ' + qf;
-    const LA = wrap(a.u + ' ﴿' + AR(a.a) + '﴾', ayF, W - 2 * pad), LT = wrap(x.t, fs + 'px ' + tf, W - 2 * pad);
-    const H = Math.round(pad * 2 + 90 + LA.length * 70 + 40 + LT.length * fs * 1.8 + 120); cv.width = W; cv.height = H;
-    g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.strokeStyle = '#0f6b4f'; g.lineWidth = 6; g.strokeRect(28, 28, W - 56, H - 56); g.strokeStyle = '#b8892b'; g.lineWidth = 2; g.strokeRect(44, 44, W - 88, H - 88);
-    g.direction = 'rtl'; g.textAlign = 'center'; g.fillStyle = '#0f6b4f'; g.font = 'bold 38px ' + qf; g.fillText('سورة ' + name(a.s), W / 2, pad + 50);
-    let y = pad + 120; g.fillStyle = '#16231d'; g.font = ayF; for (const L of LA) { g.fillText(L, W / 2, y); y += 70; }
-    y += 20; g.fillStyle = '#b8892b'; g.fillRect(W / 2 - 120, y - 30, 240, 3); y += 30;
-    g.fillStyle = '#22302a'; g.font = fs + 'px ' + tf; for (const L of LT) { g.fillText(L, W / 2, y); y += fs * 1.8; }
-    g.fillStyle = '#5d6b64'; g.font = '28px ' + tf; g.fillText(byLine(x), W / 2, H - pad - 10);
-    cv.toBlob(bl => { if (bl) window.GiveFile(bl, 'waqfa-' + a.s + '-' + a.a + '.png', place(a.s, a.a)); }, 'image/png'); }
+  async function shareCard(x, a) { const cv = await AyahShare.note(x.t, a, byLine(x)); cv.toBlob(bl => { if (bl) window.GiveFile(bl, 'waqfa-' + a.s + '-' + a.a + '.png', place(a.s, a.a)); }, 'image/png'); }
   function findNote(k, id) { return all(k).find(x => x.id === id); }
   function onClick(e) { const b = e.target.closest('[data-cat],[data-t],[data-wk],[data-ws],.pl'); if (!b) return;
     if (b.dataset.ws) { openWijdan(b.dataset.ws); return; }

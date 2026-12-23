@@ -127,7 +127,7 @@ function toggleMark(a){ const M=marks(), k=a.s+':'+a.a; if(M[k]&&!M[k].note) del
 function setNote(a,txt){ const M=marks(), k=a.s+':'+a.a; txt=String(txt||'').trim(); const o=M[k]||{t:Date.now(),star:false}; o.note=txt; o.t=Date.now(); if(!o.note&&!o.star) delete M[k]; else M[k]=o; LS.set(MK,M); }
 // شريط في لوحة الآية: علامة، ملاحظة، استمع من هنا، مشاركة صورة
 function bar(a){ style(); const k=a.s+':'+a.a, o=marks()[k]||{};
-  return '<div class="abar" data-ak="'+k+'"><button type="button" data-act="mark"'+(o.star?' class="on"':'')+'>'+(o.star?'★ معلَّمة':'☆ علِّم الآية')+'</button><button type="button" data-act="note"'+(o.note?' class="on"':'')+'>'+(o.note?'✎ ملاحظتك':'✎ أضف ملاحظة')+'</button><button type="button" data-act="listen">▶ استمع من هنا</button><button type="button" data-act="share">مشاركة الآية صورة</button><button type="button" data-act="tad">وقفات وتدبر'+(window.Tadabbur&&Tadabbur.count(a.s,a.a)!=null?' ('+AR(Tadabbur.count(a.s,a.a))+')':'')+'</button></div>'
+  return '<div class="abar" data-ak="'+k+'"><button type="button" data-act="mark"'+(o.star?' class="on"':'')+'>'+(o.star?'★ معلَّمة':'☆ علِّم الآية')+'</button><button type="button" data-act="note"'+(o.note?' class="on"':'')+'>'+(o.note?'✎ ملاحظتك':'✎ أضف ملاحظة')+'</button><button type="button" data-act="listen">▶ استمع من هنا</button><button type="button" data-act="share">مشاركة الآية</button><button type="button" data-act="tad">وقفات وتدبر'+(window.Tadabbur&&Tadabbur.count(a.s,a.a)!=null?' ('+AR(Tadabbur.count(a.s,a.a))+')':'')+'</button></div>'
     +(o.note?'<div class="anote">'+esc(o.note)+'</div>':''); }
 document.addEventListener('click',e=>{ const btn=e.target.closest('.abar [data-act]'); if(!btn) return; const box=btn.closest('.abar'), a=C().idx()[box.dataset.ak]; if(!a) return; const act=btn.dataset.act;
   if(act==='mark'){ toggleMark(a); refreshBar(box,a); }
@@ -136,7 +136,7 @@ document.addEventListener('click',e=>{ const btn=e.target.closest('.abar [data-a
     const an=box.nextElementSibling; if(an&&an.classList.contains('anote')) an.remove(); box.after(ed); const ta=ed.querySelector('textarea'); ta.focus();
     ed.onclick=ev=>{ const n=ev.target.closest('[data-n]'); if(!n) return; if(n.dataset.n==='save') setNote(a,ta.value); else if(n.dataset.n==='del') setNote(a,''); ed.remove(); refreshBar(box,a); }; }
   else if(act==='listen'){ const w=document.getElementById('wd'); if(w&&w.open) w.close(); openListen(a); }
-  else if(act==='share') shareImage(a);
+  else if(act==='share') AyahShare.open(a);
   else if(act==='tad'&&window.Tadabbur) Tadabbur.open(a); });
 function refreshBar(box,a){ const nx=box.nextElementSibling; if(nx&&nx.classList.contains('anote')) nx.remove(); box.outerHTML=bar(a); }
 function openMarks(){ const d=dialog('adwMarks','العلامات والملاحظات'), b=d.querySelector('.bd'), M=marks(), I=C().idx();
@@ -310,18 +310,7 @@ async function endTest(){ const c=C(); if(!TS||TS.wait) return; TS.wait=1; const
   b.onclick=e=>{ const x=e.target.closest('[data-k]'); if(!x) return; d.close(); goAyah(c.idx()[x.dataset.k]); };
   show(d); }
 
-// ---------- ٥) مشاركة الآية صورة ----------
-async function shareImage(a){ const W=1080, pad=80; const cv=document.createElement('canvas'); const g=cv.getContext('2d');
-  const fam='"KFGQPC Local","Amiri Quran Local",serif'; try{ await document.fonts.load('48px "Amiri Quran Local"'); }catch(e){}
-  let fs=a.u.length>500?40:a.u.length>250?46:54; g.font=fs+'px '+fam; g.direction='rtl';
-  const words=a.u.split(' ').concat(['\u06DD'+AR(a.a)]), lines=[]; let cur='';
-  for(const w of words){ const t=cur?cur+' '+w:w; if(g.measureText(t).width>W-2*pad&&cur){ lines.push(cur); cur=w; } else cur=t; } if(cur) lines.push(cur);
-  const lh=fs*1.95, H=Math.max(700,Math.round(pad*2+160+lines.length*lh+110)); cv.width=W; cv.height=H;
-  g.fillStyle='#ffffff'; g.fillRect(0,0,W,H); g.strokeStyle='#0f6b4f'; g.lineWidth=6; g.strokeRect(28,28,W-56,H-56); g.strokeStyle='#b8892b'; g.lineWidth=2; g.strokeRect(44,44,W-88,H-88);
-  g.direction='rtl'; g.textAlign='center'; g.fillStyle='#0f6b4f'; g.font='bold 40px '+fam; g.fillText('سورة '+name(a.s),W/2,pad+70);
-  g.fillStyle='#16231d'; g.font=fs+'px '+fam; let y=pad+160; for(const L of lines){ g.fillText(L,W/2,y); y+=lh; }
-  g.fillStyle='#5d6b64'; g.font='30px '+fam; g.fillText('﴿ '+place(a)+' ﴾',W/2,H-pad-10);
-  cv.toBlob(bl=>{ if(bl) window.GiveFile(bl,'ayah-'+a.s+'-'+a.a+'.png',place(a)); },'image/png'); }
+// ---------- ٥) مشاركة الآية: في share.js ----------
 
 // ---------- ٦) كلمات التذكير في التسميع: تُحفظ لتراجعها ----------
 function peek(a,wd,w){ const L=LS.get('mus.peek',[]); L.push({k:a.s+':'+a.a,w:wd,word:w,t:Date.now()}); LS.set('mus.peek',L.slice(-200)); }
