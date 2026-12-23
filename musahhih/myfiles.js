@@ -88,7 +88,7 @@ async function take(files,id){ if(W||!files.length) return null; const X=[...fil
       const f=await look(x.name,x); if(!f.book&&X.length===1&&id&&f.off!=null) f.book=id; const tw=L.find(g=>g.size===f.size&&g.n===f.n&&g.off===f.off&&g.key===f.key&&g.off!=null); if(tw){ R.again++; continue; }
       if(!(await store(f,x))) R.full++; R.got++; }
     catch(e){ API.err=String(e&&e.stack||e); if(!ENG){ R.net=1; R.left.push(x.name); if(R.left.length>1) break; continue; } R.bad.push([x.name,/assword/.test(String(e&&e.name))?'محميّ بكلمة مرور':'تعذّرت قراءته']); } }
-  kin(); await save().catch(()=>{}); W=null; LASTR=R; if(!L.length) TAB=''; else TAB=id&&of(id).length?id:(books()[0]||'?'); if(L.some(open_))TAB=TAB||'?'; draw(); tell(); return R; }
+  kin(); await save().catch(()=>{}); W=null; LASTR=R; TAB=!L.length?'':L.some(open_)?'?':id&&of(id).length?id:books()[0]||''; draw(); tell(); return R; }
 const open_=f=>!f.book||(f.off==null&&f.by!=='extra');   // still waits for his word
 
 // ---------- the sheet ----------
