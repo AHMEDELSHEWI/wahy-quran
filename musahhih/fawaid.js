@@ -59,9 +59,9 @@ const CSS=`
 .fw .rad button{font:inherit;font-size:15px;min-width:64px;padding:8px 10px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}
 .fw .rad.on{background:#f4faf6}
 .fw .stars button{font-size:15px}
-.fw .ltb{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.fw .ltb button{font:inherit;font-size:15.5px;font-weight:700;min-width:33px;min-height:33px;padding:2px 7px;border-radius:9px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35}.fw .ltb button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.fw .ltb{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.fw .ltb button{font:inherit;font-size:15.5px;font-weight:700;min-width:33px;min-height:38px;padding:2px 7px;border-radius:9px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35}.fw .ltb button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
 .fw .ltb~.rad,.fw #fwRl .rad{padding:6px 4px}.fw .ltb button{white-space:nowrap}
-.fw .srg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.fw .srg .rad{border:1px solid #d8e6dc;border-radius:7px;padding:0 2px;min-height:23px;justify-content:center;cursor:pointer;gap:0}.fw .srg .rad b{font-size:12.5px;font-weight:600;color:#1f5f35;white-space:nowrap}.fw .srg .rad.on{background:var(--green);border-color:var(--green)}.fw .srg .rad.on b{color:#fff}
+.fw .srg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.fw .srg .rad{border:1px solid #d8e6dc;border-radius:7px;padding:0 2px;min-height:23px;justify-content:center;cursor:pointer;gap:0}.fw .srg .rad b{font-size:13px;font-weight:600;color:#1f5f35;white-space:nowrap}.fw .srg .rad.on{background:var(--green);border-color:var(--green)}.fw .srg .rad.on b{color:#fff}
 .fwbar{position:fixed;inset-inline:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:41;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:8px 10px;display:flex;align-items:center;gap:8px}
 .fwbar .t{flex:1;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .fwbar button{font:inherit;font-size:16px;min-width:44px;min-height:40px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}

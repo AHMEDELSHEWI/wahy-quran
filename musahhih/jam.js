@@ -595,7 +595,7 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 #jamD .pn button,#jamD .sp button,#jamD .ok button,#jamD .fg button{font:inherit;font-size:13.5px;min-height:36px;padding:3px 4px;border:1px solid #cfe3d6;border-radius:12px;background:#fff;color:#1f5f35}
 #jamD .pn button[aria-pressed=true],#jamD .fg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 #jamD #jamO>.ok{margin:6px 2px 0;padding:2px 4px;font-size:14px;background:none}
-#jamD .ok button{min-height:30px;padding:2px 12px;margin-inline-start:8px}
+#jamD .ok button{min-height:36px;padding:2px 12px;margin-inline-start:8px}
 #jamD .pb{border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:8px;font-size:15px;line-height:1.9}
 #jamD .tr+.tr{border-top:1px solid #eef2ef;margin-top:3px;padding-top:3px}
 #jamD .pb .op{display:inline-block;margin-inline-end:12px}
@@ -983,7 +983,7 @@ function css(){ if(document.getElementById('jamBkC')) return; const e=document.c
 #jamBk .l h4{margin:7px 2px 4px;font-size:14px;color:var(--soft);font-weight:600}
 #jamBk .l div{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 #jamBk .l button{font:inherit;font-size:15px;font-weight:600;line-height:1.3;min-height:42px;border:1px solid #cfe3d6;border-radius:11px;padding:2px 10px;background:#fff;color:#1f5f35;text-align:start;overflow:hidden}
-#jamBk .l button small{display:block;font-size:12.5px;font-weight:400;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#jamBk .l button small{display:block;font-size:13px;font-weight:400;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #jamBk .l button[aria-pressed=true]{background:var(--green);color:#fff}#jamBk .l button[aria-pressed=true] small{color:#fff}
 #jamBk .l p{margin:0;padding:8px 2px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.55}#jamBk .l p small{display:block;font-size:14px;color:var(--soft)}
 #jamBk .v{flex:1;overflow:auto;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -1073,7 +1073,7 @@ function css(){ if(document.getElementById('jamWyC')) return; const e=document.c
 #jamW .g button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 #jamW .b{flex:1;min-height:0;overflow:auto;border-top:1px solid var(--line);padding:5px 14px 10px;font-size:15.5px;line-height:1.65}
 #jamW h3{margin:0;font-size:17px;color:#14532d}#jamW p{margin:0 0 3px}#jamW .k{color:#5b6660;font-size:14.5px;line-height:1.6}
-#jamW .s{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}#jamW .s button{font-size:14px;min-height:34px;padding:2px 10px}
+#jamW .s{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}#jamW .s button{font-size:14px;min-height:38px;padding:2px 10px}
 #jamW .x{border-top:1px solid var(--line);padding-top:4px}#jamW .x h4{margin:0;font-size:14.5px;color:#5b6660;font-weight:600}
 #jamW .r{border-top:1px solid #eef2ef;padding:1px 0 2px;line-height:1.4}#jamW .x h4+.r{border-top:0}
 #jamW .r u{text-decoration:none;font-family:'Amiri Quran Local',serif;font-size:20px;line-height:1.75}#jamW .r i{font-style:normal;color:#1d4ed8;font-size:14px}#jamW .r small{display:block;font-size:14px;color:#14532d;line-height:1.45}`; document.head.append(e); }
