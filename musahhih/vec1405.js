@@ -30,7 +30,9 @@
     return g.R={ring:rs.join(''),num:ns.join(''),disc:contour(g.C[inn]),c:[cx,cy,r],nb}; }
   const M=new Map(); let NM=null; const ART={};
   const keepOne=(k,f)=>{ let e=M.get(k); if(!e){ e={p:f()}; e.p.then(v=>{ e.v=v; },()=>M.delete(k)); M.set(k,e); if(M.size>14) for(const q of M.keys()){ if(q!==k){ M.delete(q); break; } } } return e; };
-  const load=p=>keepOne(p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse)).p;
+  const load=p=>keepOne(p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse).then(o=>as1405(p,o))).p;
+  // the one place the page fonts part from the print of 1405 (found by laying all 604 pages over it): the sign of sajda in Sad 24 opens the line after «وأناب»
+  const as1405=(p,o)=>{ if(p===454){ const a=o.L[10], b=o.L[11]; if(a[a.length-1][1]==='j') b.unshift(a.pop()); } return o; };
   const names=()=>NM||(NM=bytes('names.bin').then(parse).then(r=>r.G).catch(e=>{ NM=null; throw e; }));
   const art=n=>ART[n]||(ART[n]=fetch(url(n+'.svg')).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.text(); }).then(t=>{ const m=t.match(/^<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>\s*$/); return {vb:m[1],g:m[2]}; }).catch(e=>{ delete ART[n]; throw e; })), band=()=>art('band');
 
@@ -46,7 +48,7 @@
     else { if(ratio) P=Math.min(P0*1.32,Math.max(P0,W/ratio/N)); H=ratio?Math.max(P*N,Math.min(W/ratio,P*N*1.02)):P*N; hd=P*HD; const t=hd+(H-P*N)/2+P*0.21; Y=L.map((l,i)=>t+P*i); }
     const items=[], rows=[], heads=[]; let last=null;
     L.forEach((l,i)=>{ const y0=Y[i], h=op&&!i?BH:P, y=y0+h*0.64; if(!Array.isArray(l[0])){ rows.push([y0,y0+h,[]]); heads.push({t:l[0],s:l[1],y0,y1:y0+h,y,row:i}); return; }
-      let x=W/2+wid(l)*k/2; const bx=[], carried=l[0][1]==='n';
+      let x=W/2+wid(l)*k/2; const bx=[], carried=l[l[0][1]==='j'?1:0][1]==='n';
       l.forEach((g,j)=>{ const q=G[g[0]], w=q.adv*k; x-=w; const it={i:g[0],t:g[1],k:g[2]+':'+g[3],w:g[4],x,y,row:i,x1:x+w}; items.push(it); if(g[1]==='w') last=it;
         if(g[1]==='s'){ const b=last&&last.row===i&&bx.length?bx[bx.length-1]:null; if(b) b[0]=x; } else if(g[1]==='w'){ bx.push([x,x+w]); if(p===254&&g[2]===13&&g[3]===37&&g[4]===7){ const b=bx.pop(), m=b[0]+w*0.42; bx.push([m,b[1]],[b[0],m]); it.w2=8; it.xm=m; } } else if(g[1]==='n') bx.push([x,x+w]); });
       const r=[y0,y0+P,bx.flat()]; if(carried) r[3]=1; rows.push(r); });
