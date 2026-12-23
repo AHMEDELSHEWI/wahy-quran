@@ -958,7 +958,7 @@ const SOLD=[['الجواهر الخالدة، ومشرق اليسر، والكن
 const GR=[['السبع','السبع'],['العشر الصغرى','العشر الصغرى'],['العشر الكبرى','العشر الكبرى'],[0,'تُفتح من أولها']];
 let IX=null, D=null, cur=null, V=null;
 const N='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_.~!*()+=:@';
-async function index(){ if(IX) return IX; const r=await fetch(FILE); if(!r.ok) throw new Error(r.status); const j=await r.json(); for(const k in B) if(!j[k]) j[k]={n:[B[k].n],d:'',fix:1}; for(const k in j){ const x=j[k], P=[]; let p=x.o||0; if(!B[k]){ delete j[k]; continue; } if(x.fix) C().ayat().forEach(()=>P.push([B[k].o||0,0,1])); for(let i=0;i<x.d.length;i++){ p+=N.indexOf(x.d[i]); P.push([p,N.indexOf(x.y[i])/50,N.indexOf(x.s[i/5|0])>>(i%5)&1]); } x.P=P; x.all=x.n.reduce((a,b)=>a+b,0);
+async function index(){ if(IX) return IX; const r=await fetch(FILE).catch(()=>new Promise(z=>setTimeout(z,1500)).then(()=>fetch(FILE))); if(!r.ok) throw new Error(r.status); const j=await r.json(); for(const k in B) if(!j[k]) j[k]={n:[B[k].n],d:'',fix:1}; for(const k in j){ const x=j[k], P=[]; let p=x.o||0; if(!B[k]){ delete j[k]; continue; } if(x.fix) C().ayat().forEach(()=>P.push([B[k].o||0,0,1])); for(let i=0;i<x.d.length;i++){ p+=N.indexOf(x.d[i]); P.push([p,N.indexOf(x.y[i])/50,N.indexOf(x.s[i/5|0])>>(i%5)&1]); } x.P=P; x.all=x.n.reduce((a,b)=>a+b,0);
     const T=window.TafScan.BOOKS, b=B[k], s=b.s; if(!T[b.slug]) T[b.slug]=s.st?Object.assign({vols:vols(x.n,s.of),vstem:v=>s.st[v-1]},s):Object.assign({last:x.n[0]},s); }
   return IX=j; }
 // رقم الصفحة في الكتاب كله إلى مجلدها وصورتها فيه
