@@ -25,15 +25,18 @@ async function one(p){ const [im,o]=await Promise.all([pic(p),Vec1405.layout(p)]
   const find=(l,sc,x0r,y0r,X,wd,hh,base)=>{ let b=null; const a=cv(l.it,wd,hh,k*sc/shr,-X*k*sc/shr,base), pts=[]; let tot=0, u0=1e9,v0=1e9,u1=0,v1=0; for(let y=0;y<hh;y++) for(let x=0;x<wd;x++){ const v=a[y*wd+x]; if(v>.15){ pts.push(x,y,v); tot+=v*v; u0=Math.min(u0,x); u1=Math.max(u1,x+1); v0=Math.min(v0,y); v1=Math.max(v1,y+1); } } for(let oy=y0r[0];oy<=y0r[1];oy++) for(let ox=x0r[0];ox<=x0r[1];ox++){ let s=0; for(let i=0;i<pts.length;i+=3){ const Y=pts[i+1]+oy, Xx=pts[i]+ox; if(Y>=0&&Y<sh&&Xx>=0&&Xx<sw) s+=pts[i+2]*sD[Y*sw+Xx]; } const e=box2(ox+u0,oy+v0+2,ox+u1,oy+v1-2), t=e>1?s/Math.sqrt(tot*e):0; if(!b||t>b.s) b={s:t,ox,oy,sc}; } return b; };
   // scale and place of the block from a full line in the middle, then each line near its expected place
   const g0=L.filter(l=>l.it[0].x1-l.it[l.it.length-1].x>1100), mid0=g0[Math.floor(g0.length/2)]||L[0]; let mid=mid0, best=null; const TB=[]; const hh=Math.round(LH/shr), base=hh*.62; let X=mid.it[mid.it.length-1].x-20;
-  const scs=p<3?[.5,.55,.6,.65,.7,.75,.8,.85,.9]:(OLD?[.68,.695,.71,.725,.74,.755,.77]:[.7,.72,.74,.76,.78,.8,.82,.84,.86,.88,.9,.92,.94]); for(const m of [mid0,...g0.filter(z=>z!==mid0)].slice(0,6)){ mid=m; X=mid.it[mid.it.length-1].x-20; best=null; for(const sc of scs){ const w2=Math.ceil((mid.it[0].x1-X+20)*k*sc/shr); const b=find(mid,sc,[0,Math.max(0,sw-w2)],[Math.round(sh*.05),Math.round(sh*.9)-hh],X,w2,hh,base); if(!best||b.s>best.s) best=b; } TB.push([best,mid,X]); if(best.s>.72) break; }
-  { const t=TB.sort((a,b)=>b[0].s-a[0].s)[0]; best=t[0]; mid=t[1]; X=t[2]; }
+  const scs=p<3?[.5,.55,.6,.65,.7,.75,.8,.85,.9]:(OLD?[.68,.695,.71,.725,.74,.755,.77]:[.7,.72,.74,.76,.78,.8,.82,.84,.86,.88,.9,.92,.94]); for(const m of [mid0,...g0.filter(z=>z!==mid0)].slice(0,6)){ mid=m; X=mid.it[mid.it.length-1].x-20; best=null; for(const sc of scs){ const w2=Math.ceil((mid.it[0].x1-X+20)*k*sc/shr); const b=find(mid,sc,[0,Math.max(0,sw-w2)],[Math.round(sh*.05),Math.round(sh*.9)-hh],X,w2,hh,base); if(!best||b.s>best.s) best=b; } TB.push([best,mid,X]); }
+  let placed=null, PA=-1, KEEP=null; const TB0=TB.slice(); for(const t of TB0){ best=t[0]; mid=t[1]; X=t[2];
   for(let d=.008;d>.0015;d/=2) for(const sg of [-1,1]){ const sc=best.sc+sg*d, w2=Math.ceil((mid.it[0].x1-X+20)*k*sc/shr), b=find(mid,sc,[best.ox-4,best.ox+4],[best.oy-2,best.oy+2],X,w2,hh,base); if(b.s>best.s) best=b; }
   const xl=best.ox*shr-X*k*best.sc*1+X*k*best.sc; // left edge of the crop on the print
-  const used=new Uint8Array(W*H), drawn=new Uint8Array(W*H); let py=null; const placed=[];
+   let py=null; const pl=[];
   for(const l of L){ // expected height: the print's own pitch
     const dy=(l.i-mid.i)*o.P*k*best.sc*(p<3?1:1); const ey=best.oy*shr+dy; const lx=l.it[l.it.length-1].x-20, rx=l.it[0].x1+20; const ex=best.ox*shr+(lx-X)*k*best.sc; let b=null; const bw=()=>Math.ceil((rx-lx)*k*best.sc*1.06/shr);
     { const YR=f=>{ const r=Math.round(o.P*k*f/shr), lo=Math.min(sh-hh,Math.max(-hh>>1,Math.round(ey/shr)-r)); return [lo,Math.max(lo,Math.min(sh-(hh>>1),Math.round(ey/shr)+r))]; }, F=(f,xr)=>find(l,best.sc,[Math.round(ex/shr)-xr,Math.round(ex/shr)+xr],YR(f),lx,bw(),hh,base); b=F(p<3?.9:.35,8); if(b.s<.6){ const c=F(1.3,14); if(c.s>b.s+.05) b=c; } }
-    placed.push({l,b,lx,rx}); }
+    pl.push({l,b,lx,rx}); }
+  const av=pl.reduce((a,q)=>a+q.b.s,0)/pl.length; if(av>PA){ PA=av; placed=pl; KEEP=[best,mid,X]; } if(av>.7) break; }
+  [best,mid,X]=KEEP;
+  const drawn=new Uint8Array(W*H);
   // full size, word by word: every glyph finds its own place within a few pixels, so the print's slight unevenness does not count
   const ov=show?new Uint8ClampedArray(W*H*4).fill(255):null, bad=[]; let nG=0, sumMiss=0, sumInk=0; const DD=D;
   for(const q of placed){ const {l,b,lx}=q, sc=k*best.sc; let ls=0, li=0, dxs=0, dys=0; const xs=b.ox*shr, ys=b.oy*shr+base*shr; let cx=0, cy=0; q.w=[];
