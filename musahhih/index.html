@@ -2032,7 +2032,7 @@ if(window.Ulama) Ulama.into(BOOKS);   // the books of the two sheikhs al-Tayyar 
   const SZ=b=>b>=1073741824?AR((b/1073741824).toFixed(1)).replace('.','٫')+' غيغابايت':AR(Math.max(1,Math.round(b/1048576)))+' ميغابايت';
   const stat=keys=>{ if(!LIB||!keys.length) return {}; try{ return JSON.parse(LIB.status(JSON.stringify(keys))); }catch(e){ return {}; } };
   const isDone=(s,k)=>s[k]&&s[k].s==='done';
-  const allEntries=()=>{ const out=[]; [...MUSHAFS,...BOOKS].forEach(([g,l])=>l.forEach(([id,n])=>{ if(!/^https:/.test(id)) out.push({id,n,g}); })); if(window.Waqf) out.push(...Waqf.kept()); return out; };
+  const allEntries=()=>{ const out=[]; [...MUSHAFS,...BOOKS].forEach(([g,l])=>l.forEach(([id,n])=>{ if(!/^https:/.test(id)&&id!=='huffaz') out.push({id,n,g}); })); if(window.Waqf) out.push(...Waqf.kept()); return out; };
   const uniq=fs=>{ const m=new Map(); fs.forEach(f=>m.set(f.key,f)); return [...m.values()]; };
   const libURL=k=>new URL('__lib/'+k+'.pdf',document.baseURI).href;
 
