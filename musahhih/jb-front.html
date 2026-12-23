@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>jb front</title>
+<style>body{font:13px sans-serif;margin:4px;background:#fff}pre{white-space:pre-wrap;margin:0;direction:rtl}img{margin:2px;border:1px solid #ccc;vertical-align:top}</style><pre id="o"></pre><div id="c"></div>
+<script>
+// developer probe, not part of the program: shows chosen leaves of scanned books and what they say about their rights.
+// ?b=item~part of the file name:0,1,2;item~…  (&w=width) (&r=1 looks in the text for rights and price words) (&g=regex own words) (&k=1 page counts)
+const P=new URLSearchParams(location.search),o=document.getElementById('o'),c=document.getElementById('c'),log=t=>o.textContent+=t+'\n',W=+P.get('w')||330,M={};
+const RX=P.get('g')?new RegExp(P.get('g')):/حقوق|وقف لله|وقفا? |مجان|يباع|للبيع|طبع هذا|إذن|اذن خط|نسخ|الناشر|رقم الإيداع|الايداع|الطبعة/;
+(async()=>{ for(const e of P.get('b').split(';')){ const i=e.lastIndexOf(':'),[it,part='']=e.slice(0,i<0?undefined:i).split('~'),L=i<0?[]:e.slice(i+1).split(',').filter(Boolean).map(Number); try{
+  const m=M[it]||(M[it]=await (await fetch('https://archive.org/metadata/'+it)).json()); const Z=m.files.filter(f=>/_jp2\.zip$/.test(f.name)&&f.name.replace(/ +/g,' ').includes(part)); if(!Z.length){ log('NONE '+e); continue; }
+  const z=Z[0].name, st=z.replace(/_jp2\.zip$/,''); log('## '+it+' | '+st+' | '+m.server+' '+m.dir+' | files '+Z.length);
+  if(P.get('r')||P.get('k')){ const t=await (await fetch('https://archive.org/cors/'+it+'/'+encodeURIComponent(st)+'_djvu.txt').catch(()=>fetch('https://archive.org/download/'+it+'/'+encodeURIComponent(st)+'_djvu.txt'))).text(); const pg=t.split('\f'); log('pages(ff) '+pg.length+' chars '+t.length);
+    if(P.get('r')){ let n=0; pg.forEach((x,k)=>{ if(n>(+P.get('n')||8)) return; const q=x.split('\n').filter(y=>RX.test(y)); if(q.length&&(P.get('g')||k<8||k>pg.length-4)){ n++; log(' p'+k+': '+q.slice(0,4).join(' / ').slice(0,300)); } }); } }
+  const h=document.createElement('div'); h.textContent=st; c.append(h);
+  for(const l of L){ const n=String(l).padStart(4,'0'),im=new Image(W); im.onerror=()=>log('img failed '+st+' '+l); im.src='https://'+m.server+'/BookReader/BookReaderImages.php?zip='+encodeURIComponent(m.dir+'/'+z)+'&file='+encodeURIComponent(st+'_jp2/'+st+'_'+n+'.jp2')+'&id='+it+'&scale='+(P.get('s')||4)+'&rotate=0'; c.append(im); }
+ }catch(x){ log('ERR '+e+' '+x); } } log('DONE'); })();
+</script>
