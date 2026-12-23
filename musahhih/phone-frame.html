@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><title>phone-frame</title><style>body{margin:0;background:#ddd}iframe{border:0;background:#fff;display:block;margin:0 auto}</style>
+<!-- صفحة تجربة: تعرض صفحة من البرنامج بعرض الهاتف. phone-frame.html?w=384&h=785&u=share-probe.html?ui=44:47 (كل ما بعد u= عنوان الصفحة) -->
+<body><script>const s=location.search,i=s.indexOf('u='),q=new URLSearchParams(s.slice(0,i)),u=decodeURIComponent(s.slice(i+2));if(i>0&&/^[\w.-]*(\?|$)/.test(u)){const f=document.createElement('iframe');f.width=+q.get('w')||384;f.height=+q.get('h')||785;f.src=u||'./';document.body.append(f);}</script>
