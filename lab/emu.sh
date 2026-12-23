@@ -1,0 +1,2 @@
+cd lab; adb install -r ../musahhih-apk/app/build/outputs/apk/debug/app-debug.apk; for f in "الحفاظ ج5" "الحفاظ ج6" "الحفاظ ج7" "tebyan mofassal part 2"; do adb push "f/c/$f.pdf" /sdcard/Download/; done; adb shell content call --uri content://media --method scan_volume --arg external_primary; sleep 5
+timeout 480 node emu.mjs 85 > out/log.txt 2>&1; adb exec-out screencap -p > out/end.png; adb logcat -d -t 300 | grep -i "musahhih\|chromium" | tail -40 > out/logcat.txt; true
