@@ -1,0 +1,15 @@
+93053 ok 28MB 3545s dl 3 hear 1006
+107005 ok 24MB 2939s dl 10 hear 836
+136645 ok 21MB 1739s dl 10 hear 491
+188348 ok 16MB 1941s dl 33 hear 558
+287256 ok 17MB 2156s dl 4 hear 605
+299429 ok 18MB 2287s dl 15 hear 647
+104689 ok 16MB 2040s dl 1 hear 718
+[mjpeg @ 0x55a4b69e5240] unable to decode APP fields: Invalid data found when processing input
+[mjpeg @ 0x55a4b69e5240] bits 246 is invalid
+148605 ok 67MB 4186s dl 11 hear 1629
+208169 ok 11MB 1317s dl 39 hear 502
+232475 ok 18MB 2259s dl 4 hear 829
+279667 ok 14MB 1785s dl 10 hear 518
+297450 ok 32MB 3974s dl 53 hear 1059
+268742 ok 77MB 1973s dl 12 hear 381
