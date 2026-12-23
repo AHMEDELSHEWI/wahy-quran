@@ -26,7 +26,8 @@ window.AyahShare = (() => {
       T.bold = .011; T.kf = 1; return T; }
     try { const d = await data('qcf'), P = new Set();
       for (let a = from; a <= to; a++) { const x = d.s[s - 1][a - 1], p = x.match(/^\d+/)[0], g = [...x.slice(p.length)], f = 'qcf' + p.padStart(3, '0'), sp = d.speck[p] || {}; P.add(p); let sg = false;
-        for (const c of g) { if (c === '|') { sg = true; continue; } T.push({ t: c, f, k: sg ? 's' : 'w', x: sp[c] }); sg = false; }
+        for (const c of g) { if (c === '|') { sg = true; continue; } T.push({ t: c, f, k: sg ? 's' : 'w', x: sp[c], z: +p < 3 ? 1.155 : 1 });   // خط الصفحتين الأوليين أصغر من بقية الصفحات
+          sg = false; }
         T.push({ k: 'n', n: a }); }
       await Promise.all([...P].map(p => font('qcf' + p.padStart(3, '0'), 'fonts/qcf/' + p.padStart(3, '0') + '.woff2'))); T.bold = 0; T.qcf = 1; return T; }
     catch (e) { const T = []; await document.fonts.load('40px "Amiri Quran Local"');   // بلا إنترنت: خط البرنامج المحفوظ
@@ -35,7 +36,7 @@ window.AyahShare = (() => {
   const probe = document.createElement('canvas').getContext('2d');
   // وحدات لا تنفصل: الكلمة وعلامتها، والكلمة الأخيرة ورقم آيتها
   function units(T, size) { const U = [], gap = size * (T.qcf ? .11 : .27); probe.direction = 'rtl';
-    for (const t of T) { if (t.k === 'n') t.w = size * .98; else { probe.font = size + 'px "' + t.f + '"'; t.w = probe.measureText(t.t).width; }
+    for (const t of T) { if (t.k === 'n') t.w = size * .98; else { probe.font = size * (t.z || 1) + 'px "' + t.f + '"'; t.w = probe.measureText(t.t).width; }
       const u = U[U.length - 1]; if (u && (t.k === 's' || t.k === 'n')) { const g = t.k === 'n' ? size * (T.qcf ? .06 : .16) : T.qcf ? 0 : size * .2; u.p.push([t, u.w + g]); u.w += g + t.w; if (t.k === 'n') { u.end = 1; if (T.qcf) u.w += size * .1; } } else U.push({ p: [[t, 0]], w: t.w }); }
     U.gap = gap; return U; }
   // أقل عدد من السطور، ثم أعدل توزيع لها
@@ -48,6 +49,8 @@ window.AyahShare = (() => {
   const SIZES = [150, 142, 134, 126, 118, 110, 102, 96];
   // حجم الخط يتبع طول النص، والنص الطويل يتوزع على أكثر من صورة عند آخر الآيات ما أمكن
   function plan(T, o, head, foot) { const max = W - 2 * 72, step = Math.pow(1.13, o.size || 0); let size, L, U;
+    const one = units(T, 150 * step), w1 = one.reduce((x, u) => x + u.w + one.gap, -one.gap), z1 = Math.min(150, Math.floor(150 * max / w1));   // الآية القصيرة في سطر واحد
+    if (z1 >= 104) { U = units(T, z1 * step); L = lines(U, max + 4); if (L.length === 1) return { size: z1 * step, lh: z1 * step * LH(T), pages: [L] }; }
     for (const z of SIZES) { size = z; U = units(T, z * step); L = lines(U, max); if (L.length <= 1 ? L[0].w <= max : head + foot + L.length * z * step * LH(T) <= W * 1.12) break; }
     size *= step; const lh = size * LH(T), room = Math.floor((W * 2 - head - foot) / lh); if (L.length <= room) return { size, lh, pages: [L] };
     // قسّم الآيات على الصور
@@ -58,7 +61,7 @@ window.AyahShare = (() => {
   // ---------- الرسم ----------
   const ART = {}; const art = (k, w, h) => { const id = k + Math.round(w); return ART[id] || (ART[id] = Ornament.img(Ornament[k](), w, h)); };
   function drawWord(g, t, x, y, size, bold) { // x: يمين الكلمة
-    g.font = size + 'px "' + t.f + '"'; g.textAlign = 'left'; g.direction = 'rtl'; const lx = x - t.w; g.save();
+    size *= t.z || 1; g.font = size + 'px "' + t.f + '"'; g.textAlign = 'left'; g.direction = 'rtl'; const lx = x - t.w; g.save();
     if (t.x) { const p = new Path2D(); p.rect(-10, -10, W + 20, 40000); for (const [a, b, c, d] of t.x) p.rect(lx + (a - .012) * size, y + (b - .012) * size, (c - a + .024) * size, (d - b + .024) * size); g.clip(p, 'evenodd'); }
     g.fillText(t.t, lx, y); if (bold) { g.lineWidth = bold * size; g.lineJoin = 'round'; g.strokeStyle = g.fillStyle; g.strokeText(t.t, lx, y); } g.restore(); }
   function drawNum(g, n, x, y, size, im) { const h = size * 1.22, w = h * 100 / 132, cx = x - size * .49, cy = y - size * (.33); g.drawImage(im, cx - w / 2, cy - h / 2, w, h);
@@ -143,7 +146,11 @@ window.AyahShare = (() => {
     try { if (S.kind === 'text') { const t = await text(S); if (id !== job) return; OUT = [t]; pv.innerHTML = '<div class="tx"></div>'; const x = pv.firstChild; x.textContent = t; D.querySelector('.pgs').hidden = true; for (let z = 26; z >= 9; z--) { x.style.fontSize = z + 'px'; if (x.scrollHeight <= x.clientHeight + 1) break; } }
       else { if (!pv.firstChild) pv.innerHTML = '<span style="color:var(--soft)">أُعدّ الصورة…</span>'; const c = await draw(S); if (id !== job) return; OUT = c; PG = Math.min(PG, c.length - 1); page(); }
       go.disabled = false; } catch (e) { if (id !== job) return; pv.innerHTML = '<span style="padding:20px;text-align:center">تعذَّر إعداد الصورة. تأكَّد من الاتصال بالإنترنت، ثم أعد فتح المشاركة.</span>'; console.warn('share', e); } }
-  function page() { const pv = D.querySelector('.pv'), g = D.querySelector('.pgs'), n = OUT.length; pv.replaceChildren(OUT[PG]); g.hidden = n < 2; if (n > 1) g.innerHTML = '<button type="button" data-pg="-1"' + (PG ? '' : ' disabled') + '>السابقة</button><span>الصورة ' + AR(PG + 1) + ' من ' + AR(n) + '</span><button type="button" data-pg="1"' + (PG < n - 1 ? '' : ' disabled') + '>التالية</button>'; }
+  // المعاينة: نسخة مصغَّرة ناعمة، والمرسَل هو الصورة الكاملة
+  function fit(c, pv) { const r = pv.getBoundingClientRect(), dp = Math.min(3, window.devicePixelRatio || 1), k = Math.min(1, (r.width - 16) / c.width, (r.height - 16) / c.height); if (!(k > 0)) return c;
+    const w = Math.round(c.width * k), h = Math.round(c.height * k), v = document.createElement('canvas'); v.width = Math.round(w * dp); v.height = Math.round(h * dp); v.style.cssText = 'width:' + w + 'px;height:' + h + 'px';
+    const g = v.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, v.width, v.height); return v; }
+  function page() { const pv = D.querySelector('.pv'), g = D.querySelector('.pgs'), n = OUT.length; g.hidden = n < 2; if (n > 1 && !g.firstChild) g.innerHTML = '<button type="button">السابقة</button>'; pv.replaceChildren(fit(OUT[PG], pv)); D.querySelector('[data-x=go]').textContent = window.MusahhihLib && n > 1 ? 'مشاركة الصورة المعروضة' : 'مشاركة'; g.hidden = n < 2; if (n > 1) g.innerHTML = '<button type="button" data-pg="-1"' + (PG ? '' : ' disabled') + '>السابقة</button><span>الصورة ' + AR(PG + 1) + ' من ' + AR(n) + '</span><button type="button" data-pg="1"' + (PG < n - 1 ? '' : ' disabled') + '>التالية</button>'; }
   const keep = () => LS.set('mus.share', { kind: S.kind, size: S.size, align: S.align, bg: S.bg, mark: S.mark });
   const sync = () => { for (const k of ['from', 'to']) { const i = D.querySelector('[data-in=' + k + ']'); if (i) i.value = AR(S[k]); } };
   let tm = 0; const soon = () => { clearTimeout(tm); tm = setTimeout(paint, 140); };
