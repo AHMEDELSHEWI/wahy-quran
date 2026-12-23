@@ -1,0 +1,19 @@
+p22 ok 50MB 3129s dl 3 hear 891
+s54 ok 52MB 1623s dl 1 hear 468
+t3891 ok 5MB 110s dl 1 hear 30
+t5555 ok 6MB 165s dl 1 hear 46
+t6944 ok 6MB 288s dl 1 hear 82
+t8442 ok 2MB 35s dl 1 hear 9
+t9514 ok 13MB 151s dl 1 hear 41
+[out#0/f32le @ 0x55646cbe5e40] Output file does not contain any stream
+Error opening output file -.
+Error opening output files: Invalid argument
+t10761 ERR Command failed: ffmpeg -v error -i /tmp/a2 -ac 1 -ar 16000 -f f32le -
+[out#0/f32le @ 0x55646cbe5e40] Output file does not contain any stream
+Error opening output file -.
+Error opening output files: Invalid argument
+
+t12906 ok 15MB 70s dl 1 hear 19
+t13949 ok 15MB 197s dl 1 hear 54
+t14782 ok 15MB 276s dl 1 hear 55
+t16950 ok 4MB 41s dl 1 hear 11
