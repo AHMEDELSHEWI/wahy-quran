@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>huf probe</title>
+<style>body{margin:0;background:#fff}iframe{border:0;display:block}</style><div id="b"></div>
+<script>
+// developer probe, not part of the program: how the publisher's own viewer (the Google Drive frame that daralhofaz.com shows) lays out its pages.
+// ?id=drive id&w=frame width&h=frame height&y=how far it is moved up&s=scale&x=tail of the address
+const P=new URLSearchParams(location.search), f=document.createElement('iframe'), w=+(P.get('w')||384), h=+(P.get('h')||800);
+f.src='https://drive.google.com/file/d/'+(P.get('id')||'1CO1YLYv0cuvs3zGUWZa3CLJAdvO-Ft3Z')+'/preview'+(P.get('x')||''); f.style.cssText='width:'+w+'px;height:'+h+'px;transform-origin:0 0;transform:translateY(-'+(P.get('y')||0)+'px) scale('+(P.get('s')||1)+')'; const b=document.getElementById('b'); b.style.cssText='overflow:hidden;height:'+(P.get('vh')||800)+'px;width:'+(P.get('vw')||w)+'px'; b.append(f);
+</script>
