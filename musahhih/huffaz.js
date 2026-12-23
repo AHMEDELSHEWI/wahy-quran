@@ -16,12 +16,12 @@ let Z=null, V, S, C, NT, B, F, LN, SL=null, n=0, tok=0, big=false, files=null, a
 const FR=new Map(), DOCS=new Map(), CV=new Map();
 
 function css(){ if(document.getElementById('hzCss')) return; const s=document.createElement('style'); s.id='hzCss';
-  s.textContent='#hzZ .hzl{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;direction:rtl;padding:4px 10px;font-size:14px;color:#5d6b64;min-height:36px}#hzZ .hzl:empty{display:none}#hzZ .hzb{font:inherit;font-size:15px;min-height:36px;padding:4px 14px;border:1px solid #b9c9bd;border-radius:12px;background:#fff;color:#1d6b3a;cursor:pointer}'
+  s.textContent='#hzZ:focus{outline:none}#hzZ .hzl{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;direction:rtl;padding:4px 10px;font-size:14px;color:#5d6b64;min-height:36px}#hzZ .hzl:empty{display:none}#hzZ .hzb{font:inherit;font-size:15px;min-height:36px;padding:4px 14px;border:1px solid #b9c9bd;border-radius:12px;background:#fff;color:#1d6b3a;cursor:pointer}'
   +'#hzZ .hzl input{font:inherit;font-size:17px;width:76px;padding:5px;text-align:center;border:1px solid #b9c9bd;border-radius:10px;background:#fff;color:#1d3b28}#hzZ .ptv{position:relative}'
   +'#hzZ .hzs{position:relative;overflow:hidden;background:#fff;direction:ltr}#hzZ .hzs iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff}#hzZ .hzs canvas{display:block;width:100%;height:auto}#hzZ .hzc{position:absolute;inset:0;z-index:2;cursor:zoom-in}#hzZ .hzw{position:absolute;inset:0;z-index:1;background:#fff;display:grid;place-items:start center;padding-top:30vh;font-size:16px;color:#5d6b64;direction:rtl}#hzZ [hidden]{display:none!important}'
   +'#hzZ .pslide.pext{position:relative!important;inset:auto!important;flex:none;width:auto;margin:0 14px}';
   document.head.append(s); }
-function build(){ if(Z) return; css(); const A=PT().arrow; Z=document.createElement('dialog'); Z.id='hzZ'; Z.className='ptW'; Z.setAttribute('aria-label',NAME);
+function build(){ if(Z) return; css(); const A=PT().arrow; Z=document.createElement('dialog'); Z.id='hzZ'; Z.className='ptW'; Z.setAttribute('aria-label',NAME); Z.tabIndex=-1; Z.setAttribute('autofocus','');
   Z.innerHTML='<div class="ptT">'+A(-1)+'<b></b>'+A(1)+'<button type="button" class="ptx" aria-label="إغلاق">✕</button></div><div class="hzl"></div><div class="ptv"><div class="hzs"><div class="hzw" hidden></div><div class="hzc"></div></div><div class="ptn" hidden></div></div><div class="ptF">'+A(-1)+'<span role="status"></span>'+A(1)+'</div><input type="file" accept="application/pdf,.pdf" multiple hidden>';
   document.body.append(Z); V=Z.querySelector('.ptv'); S=Z.querySelector('.hzs'); NT=Z.querySelector('.ptn'); B=Z.querySelector('.ptT b'); F=Z.querySelector('.ptF span'); LN=Z.querySelector('.hzl'); B.textContent=NAME;
   PT().swipe(V,{el:()=>S.hidden?NT:S,can:d=>!ask&&has(n+d),go:(d,x)=>turn(d,x)});
@@ -30,6 +30,7 @@ function build(){ if(Z) return; css(); const A=PT().arrow; Z=document.createElem
   Z.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'){ if(e.key==='Enter'&&ask){ e.preventDefault(); setNo(); } return; } const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0; if(d&&!big){ e.preventDefault(); turn(d,0); } });
   Z.querySelector('input[type=file]').addEventListener('change',e=>{ const L=[...e.target.files]; e.target.value=''; if(L.length) take(L); });
   Z.addEventListener('close',()=>{ ++tok; ask=null; if(SL){ SL.remove(); SL=null; } FR.forEach(f=>f.remove()); FR.clear(); wipe(); DOCS.forEach(q=>q.then(d=>d.destroy()).catch(()=>{})); DOCS.clear(); });
+  if(window.ResizeObserver){ let w=0; new ResizeObserver(()=>{ if(Z.open&&V.clientWidth!==w){ w=V.clientWidth; size(); } }).observe(V); }
   addEventListener('resize',()=>{ if(Z.open){ wipe(); show(n); } }); }
 const has=p=>p>=1&&p<=LAST;
 function turn(d,x){ if(ask||!has(n+d)) return; const e=S.hidden?NT:S; PT().jump(V,e,d,x,()=>{ show(n+d); V.scrollTop=0; V.scrollLeft=V.scrollWidth; }); }
