@@ -4,7 +4,7 @@
          of the Madinah mushaf, so it opens at the ayah's page (data/mushafs.json has the shift; both seen by eye at pages 1 to 604, Dec 23).
    own:  no public copy was found; the book opens from his own PDF, kept on his device alone (OwnLib «u:»+id; its shift, when known, «o:»+id).
    For the picker that sorts his files: w = words that must all stand in the file's name, w2 = another way it is written, pages = pages of the
-   printed book, known = [size in bytes, PDF page of the mushaf's page 1 minus 1] of the files the public has, mus = follows the mushaf's pages.
+   printed book, known = [size in bytes, shift: the PDF page is the mushaf's page + shift + 1] of the files the public has, mus = follows the mushaf's pages.
    The titles: the author's own list at the end of «توجيه القراءات», and the shops' and libraries' pages for the later ones. */
 window.Bayoumi=(()=>{ 'use strict';
 const T='كتب الدكتور ياسر محمد مرسي بيومي', TQ='دار التقوى';
@@ -32,8 +32,8 @@ const books=[
 const M=new Map(books.map(b=>[b.id,b])), get=id=>M.get(id), OWN=id=>String(id).startsWith('own:');
 // the library: the four that open at once, then those that open from his own files
 function into(B){ B.push([T+' › تُفتح الآن (ملوَّنة، '+TQ+')',books.filter(b=>b.live).map(b=>[b.id,b.t])],[T+' › من ملفاتك',books.filter(b=>!b.live).map(b=>[b.id,b.t])]); }
-// the shift of his own copy: the one he or the picker set, else that of a file the public has too, by its exact size
-async function shift(id,blob){ const L=window.OwnLib; if(!L) return null; const o=await L.get('o:'+id); if(o&&Number.isFinite(o.off)) return o.off; const k=blob&&((get(id)||{}).known||[]).find(x=>x[0]===blob.size); return k?k[1]:null; }
+// the shift of his own copy: the one he or the picker set, {off} (the shift) or {front} (how many PDF pages stand before page 1); else that of a file the public has too, by its exact size
+async function shift(id,blob){ const L=window.OwnLib; if(!L) return null; const o=await L.get('o:'+id); if(o&&Number.isFinite(o.off)) return o.off; if(o&&Number.isFinite(o.front)) return o.front-1; const k=blob&&((get(id)||{}).known||[]).find(x=>x[0]===blob.size); return k?k[1]:null; }
 // his own mushaf-like books that are on the device with a known shift: they too open at the ayah's page
 let mine=[]; async function look(){ try{ const L=window.OwnLib, ks=L?await L.keys():[], out=[]; for(const b of books) if(!b.live&&b.mus&&ks.includes('u:'+b.id)&&await shift(b.id,await L.get('u:'+b.id))!=null) out.push(b); mine=out; }catch(e){} return mine; }
 const btn=b=>'<button class="go" type="button" data-tib="'+b.id+'">'+b.s+'</button>';

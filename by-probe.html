@@ -3,14 +3,22 @@
 <iframe id="f"></iframe><pre id="o"></pre>
 <script>
 /* dev probe: opens a book of the library reader at a page and holds a finger at given places of it: ?id=quran-10ashr&p=208&at=.9,.06|.6,.3&w=384&h=785&go=1 (go: also turns the page) ; item=<id> opens a book in the book window */
+function make(N,front,text,W){ const L=['%PDF-1.4\n'], at=[]; let len=L[0].length; const add=(i,s)=>{ at[i]=len; const x=i+' 0 obj\n'+s+'\nendobj\n'; L.push(x); len+=x.length; };
+  add(1,'<</Type/Catalog/Pages 2 0 R>>'); add(2,'<</Type/Pages/Count '+N+'/Kids['+Array.from({length:N},(_,i)=>(4+2*i)+' 0 R').join(' ')+']>>'); add(3,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>');
+  for(let i=0;i<N;i++){ const n=i+1-front, T=(x,y,z,s)=>'BT /F1 '+z+' Tf '+x+' '+y+' Td ('+s+') Tj ET\n'; let c='0.9 0.95 0.9 rg 40 300 515 480 re f 0 g\n'+(text&&n>0?T(270,310,16,n)+T(60,200,10,(i*37)%600+1)+T(60,150,10,(i*91)%604+1)+T(300,150,10,(i%7)+1):''); if(!text) c+='0 0 0 rg '+(40+((i*13)%400))+' 500 60 60 re f\n';
+    add(4+2*i,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R>>>>/Contents '+(5+2*i)+' 0 R>>'); add(5+2*i,'<</Length '+c.length+'>>stream\n'+c+'endstream'); }
+  const M=4+2*N, x=len; L.push('xref\n0 '+M+'\n0000000000 65535 f \n'+Array.from({length:M-1},(_,i)=>String(at[i+1]).padStart(10,'0')+' 00000 n \n').join('')+'trailer<</Size '+M+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF'); return new W.File([L.join('')],'made-up-'+N+'-'+front+'-'+text+'.pdf',{type:'application/pdf'}); }
 const Q=new URLSearchParams(location.search), f=document.getElementById('f'), o=document.getElementById('o'), log=t=>{ o.textContent+=t+'\n'; }, wait=ms=>new Promise(r=>setTimeout(r,ms));
 f.width=Q.get('w')||384; f.height=Q.get('h')||785; f.src='musahhih/?page='+(Q.get('p')||1).split(',')[0];
 f.onload=async()=>{ const w=f.contentWindow, d=w.document, $=i=>d.getElementById(i); w.addEventListener('error',e=>log('ERR '+e.message));
   for(let i=0;i<80&&!(w.openTibyan&&w.MushafReader&&w.MushafPick);i++) await wait(250); await wait(3000);
   const id=Q.get('id');
+  /* own=620,9: a made-up PDF of 620 pages, 9 before page 1, stands for his own file; taken off again at the end */
+  if(Q.get('own')){ const [N,fr]=Q.get('own').split(',').map(Number); if((await w.OwnLib.keys()).includes('u:'+id)) return log('a file is already kept for '+id+', left alone'); await w.OwnLib.put('u:'+id,make(N,fr,1,w)); await w.OwnLib.put('o:'+id,{front:fr}); log('own: shift '+await w.Bayoumi.shift(id,await w.OwnLib.get('u:'+id))+', known to the panel: '+(await w.Bayoumi.look()).map(b=>b.id)+' | '+['mut','qir','taf'].map(k=>k+':'+w.Bayoumi.row(k).replace(/<[^>]*>/g,' ')).join(' ')); }
   for(const p of (Q.get('p')||'1').split(',')){ w.openTibyan(id,+p); let im; for(let i=0;i<120;i++){ await wait(250); im=$('mrV').querySelector('img,canvas'); if(im&&(im.naturalWidth||im.width)&&im.alt&&$('mrN').textContent.includes(im.alt.replace('صفحة ',''))) break; if(/ساقطة/.test($('mrS').textContent)) break; } await wait(600);
     log('p'+p+' | '+$('mrN').textContent+' | '+(im?im.naturalWidth+'x'+im.naturalHeight+' '+(im.dataset.u||'').slice(-60):'no picture')+' | '+$('mrS').textContent);
     if(!im) continue; for(const a of (Q.get('at')||'').split('|').filter(Boolean)){ const [x,y]=a.split(',').map(Number), r=im.getBoundingClientRect(), V=$('mrV'), ev=(t)=>V.dispatchEvent(new w.PointerEvent(t,{bubbles:true,isPrimary:true,pointerType:'touch',clientX:r.left+x*r.width,clientY:r.top+y*r.height}));
       const b0=$('gbub'); if(b0) b0.hidden=true; const bars=$('mrV').parentElement.className; ev('pointerdown'); await wait(420); ev('pointerup'); await wait(500); const b=$('gbub'); log('  '+a+' → '+(b&&!b.hidden?b.querySelector('.gw').textContent+' ['+[...b.querySelectorAll('.galt button')].map(q=>(q.className==='on'?'*':'')+q.textContent).join(' ')+']':'nothing')); } }
+  if(Q.get('own')&&!Q.get('keep')){ await w.OwnLib.del('u:'+id); await w.OwnLib.del('o:'+id); log('made-up file taken off'); }
   log('DONE'); };
 </script></html>

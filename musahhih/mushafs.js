@@ -149,7 +149,7 @@
     const V=$('mrV'); if(!KEEP) V.scrollTop=0;
     if(leaf(p)==null){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
     T0=performance.now();
-    if(pdfKey){ $('mrS').textContent=''; drawPdf(p,my).catch(()=>{ if(my!==tok) return; pdfKey=''; show(p); }); return; }
+    if(pdfKey){ $('mrS').textContent=''; drawPdf(p,my).catch(()=>{ if(my!==tok) return; if(cur.own){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='لا توجد هذه الصفحة في ملفك. انتقل إلى «التالية» أو «السابقة».'; return; } pdfKey=''; show(p); }); return; }
     // the page on the screen stays until the new one is decoded and ready, so a turn never shows an empty box or a loading line;
     // pages around are fetched and decoded ahead (his ask Dec 21: «يفتح في 0.0001 ثانية مش يكتب جار التحميل»)
     $('mrS').textContent='';
