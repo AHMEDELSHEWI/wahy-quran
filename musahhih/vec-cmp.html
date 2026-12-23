@@ -5,7 +5,7 @@
 /* the drawn page against the printed page, line by line: ?p=1-604 (or 3,498) · &n=3 at a time · &old=1 the larger scan · &show=1 the two laid over each other.
    Each line of the drawing is moved and stretched (never reshaped) onto the print; miss = drawn ink with no print under it, extra = print with no drawn ink near it.
    The results stay in localStorage vcmp.<old> so a run goes on where it stopped; ?sum=1 only prints them */
-const Q=new URLSearchParams(location.search), OLD=!!Q.get('old'), ENDS=!!Q.get('ends'), SCL=[], KEY='vcmp.'+(OLD?'o':'n')+(ENDS?'e':SG?'g':''), show=Q.get('show'), RE=!!Q.get('re'), SG=!!Q.get('signs'), out=document.getElementById('o'); let R={}; try{ R=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){} if(Q.get('fresh')) R={};
+const Q=new URLSearchParams(location.search), OLD=!!Q.get('old'), ENDS=!!Q.get('ends'), SG=!!Q.get('signs'), SCL=[], KEY='vcmp.'+(OLD?'o':'n')+(ENDS?'e':SG?'g':''), show=Q.get('show'), RE=!!Q.get('re'), out=document.getElementById('o'); let R={}; try{ R=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){} if(Q.get('fresh')) R={};
 const S=OLD?Scan1405Old:Scan1405; let ps=[]; (Q.get('p')||'1-604').split(',').forEach(x=>{ const [a,b]=x.split('-').map(Number); for(let i=a;i<=(b||a);i++) ps.push(i); }); const FL={}; if(RE) for(const p in R) if(R[p].b&&R[p].b.length) FL[p]=new Set(R[p].b.map(b=>b.slice(0,3).join()));
 /* &ends=1&re=1: the glyphs an ends run was unsure of, looked for again farther along the line; what still does not match is shown, print above drawing */
 const T=1000;   // the text block's width in the comparison
