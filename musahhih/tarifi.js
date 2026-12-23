@@ -18,10 +18,7 @@
   function css(){ if(document.getElementById('tarCss')) return; const c=document.createElement('style'); c.id='tarCss';
     c.textContent='.tarpg{background:#fff;border:1px solid #e6e1d3;border-radius:8px;margin:10px 0;padding:4px;cursor:zoom-in}.tarcut{position:relative;overflow:hidden;background:#fff;direction:ltr}.tarcut img{position:absolute;height:auto;max-width:none;display:block;margin:0}'
       +'.tarhr{border-top:1px solid #8a8a8a;width:34%;margin:6px 6px 6px auto}.tarcap{font-size:13px;color:#555;text-align:center;margin:4px 0 2px}.tarsrc{font-size:14px;color:#444;line-height:1.8;margin-bottom:4px}'
-      +'.tarbtn{display:block;width:100%;font:inherit;font-size:16px;padding:11px;border-radius:12px;border:1.5px solid #1d6b3a;background:#fff;color:#1d6b3a;margin:8px 0}'
-      +'#tarZ{border:0;padding:0;margin:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#fff;color:#1d3b28;overflow:hidden}#tarZ[open]{display:flex;flex-direction:column}#tarZ::backdrop{background:#fff}'
-      +'.tarzb{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #e3ebe5;direction:rtl}.tarzb span{flex:1;text-align:center;font-size:15px}.tarzb button{font:inherit;font-size:15px;min-width:44px;min-height:42px;padding:6px 12px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}.tarzb button:disabled{opacity:.35}'
-      +'.tarzv{flex:1;overflow:auto;direction:ltr;-webkit-overflow-scrolling:touch}.tarzv img{display:block;width:100%;height:auto;max-width:none;margin:0 auto;cursor:zoom-in}.tarzv.big img{width:210%;cursor:zoom-out}';
+      +'.tarbtn{display:block;width:100%;font:inherit;font-size:16px;padding:11px;border-radius:12px;border:1.5px solid #1d6b3a;background:#fff;color:#1d6b3a;margin:8px 0}';
     document.head.appendChild(c); }
   // one piece of a page: the picture stands behind a window of the wanted height
   function piece(v,l,y0,y1){ const [x,w,pw]=box(v,l), h=y1-y0, d=document.createElement('div'); d.className='tarcut'; d.style.aspectRatio=w+' / '+h;
@@ -36,19 +33,13 @@
     else b.appendChild(piece(v,l,y0,BOT));
     const c=document.createElement('div'); c.className='tarcap'; c.textContent='المجلد '+AR(v)+'، صفحة '+AR(l+J.off[v-1]); b.appendChild(c);
     b.addEventListener('click',()=>zoom(v,l)); return b; }
-  // the whole page, large; a tap enlarges it, the buttons go on through the book
-  function zoom(v,l){ css(); let d=document.getElementById('tarZ'); if(!d){ d=document.createElement('dialog'); d.id='tarZ'; d.setAttribute('aria-label','صفحة الكتاب مكبَّرة');
-      d.innerHTML='<div class="tarzb"><button type="button" data-z="1">السابقة</button><span></span><button type="button" data-z="2">التالية</button><button type="button" data-z="0" aria-label="إغلاق">✕</button></div><div class="tarzv"><img alt=""></div>';
-      document.body.appendChild(d); const V=d.querySelector('.tarzv');
-      d.addEventListener('click',ev=>{ ev.stopPropagation(); const b=ev.target.closest('[data-z]'); if(b){ if(b.dataset.z==='0') d.close(); else show(d,d._v,d._l+(b.dataset.z==='2'?1:-1)); return; }
-        if(ev.target.tagName==='IMG'){ const r=ev.target.getBoundingClientRect(), fx=(ev.clientX-r.left)/r.width, fy=(ev.clientY-r.top)/r.height, big=V.classList.toggle('big'); const q=ev.target.getBoundingClientRect(); if(big){ V.scrollLeft=fx*q.width-V.clientWidth/2; V.scrollTop=fy*q.height-V.clientHeight/2; } } });
-      d.addEventListener('close',()=>{ d.querySelector('img').removeAttribute('src'); }); }
-    show(d,v,l); try{ d.showModal(); }catch(e){ d.setAttribute('open',''); } d.classList.remove('tdrop'); }
-  function show(d,v,l){ d._v=v; d._l=l; const V=d.querySelector('.tarzv'), im=d.querySelector('img'); V.scrollTop=0; V.classList.remove('big');
-    d.querySelector('span').textContent='المجلد '+AR(v)+'، صفحة '+AR(l+J.off[v-1]); d.querySelector('[data-z="1"]').disabled=l<=1; d.querySelector('[data-z="2"]').disabled=l>=LAST[v]-1;
-    im.crossOrigin='anonymous'; im.onerror=()=>{ im.onerror=null; im.src=url2(v,l); }; im.src=url(v,l,1);
-    // then the scan's full size in its place
-    const f=new Image(); f.crossOrigin='anonymous'; f.onload=()=>{ if(d.open&&d._v===v&&d._l===l) im.src=f.src; }; f.src=url(v,l,0); }
+  // the whole page, large; a tap enlarges it, a finger to the right or the left (or the arrows) goes on through the book (pageturn.js)
+  let W=null, VN=1; const tim=u=>new Promise((ok,no)=>{ const i=new Image(); i.crossOrigin='anonymous'; i.decoding='async'; i.onload=()=>i.decode().catch(()=>{}).then(()=>ok(i)); i.onerror=()=>no(new Error('img')); i.src=u; });
+  function zoom(v,l){ css(); VN=v; if(!W) W=PageTurn.win('tarZ',{cls:'tarzv',min:()=>1,max:()=>LAST[VN]-1,near:2,title:()=>'التفسير والبيان لأحكام القرآن',label:l=>'المجلد '+AR(VN)+'، صفحة '+AR(l+J.off[VN-1]),
+      el:async l=>{ const v=VN, b=document.createElement('div'); b.className='ptp'; const i=await tim(url(v,l,1)).catch(()=>tim(url2(v,l))); i.alt='المجلد '+AR(v)+'، صفحة '+AR(l+J.off[v-1]); b.append(i); return b; },
+      // then the scan's full size in its place
+      shown:(l,b)=>{ const v=VN, i=b.querySelector('img'); if(b._full) return; b._full=1; tim(url(v,l,0)).then(f=>{ if(b.contains(i)){ f.alt=i.alt; i.replaceWith(f); } }).catch(()=>{ b._full=0; }); }});
+    return W.open(l); }
   async function fill(el,s,a){ css(); try{ await load(); }catch(e){ el.textContent='تعذَّر تحميل فهرس الكتاب.'; return; }
     const H=at(s,a); el.className=''; el.innerHTML=''; if(!H.length){ el.textContent='لم يفرد المؤلف هذه الآية بكلام في هذا الكتاب.'; return; }
     const t=document.createElement('div'); t.className='tarsrc'; t.textContent='من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، صفحات الطبعة نفسها (دار المنهاج بالرياض، الثانية ١٤٣٩هـ). اضغط الصفحة لتكبيرها.'; el.appendChild(t);

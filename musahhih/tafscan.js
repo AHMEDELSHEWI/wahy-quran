@@ -239,10 +239,7 @@
       +'[data-tsk="sharh-ghanim"] img{filter:url(#cyink)}'   // (its verses are printed in pale blue: made deep enough to read; the uploader's pale emblem turns white)
       +'[data-tsk^="gh-1424"] img{filter:url(#ghpaper)}'
       +'button.ghb{font:inherit;font-size:13px;line-height:1.5;color:#1d6b3a;background:none;border:0;border-radius:0;min-height:0;padding:7px 0 9px;margin:-3px 0;cursor:pointer;text-align:start}.ghb bdi{font-family:system-ui,sans-serif;font-size:.95em}.tszm{position:absolute;right:0;width:5px;background:#c9a646;border-radius:3px;pointer-events:none}'
-      +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}'
-      +'#tsZ{border:0;padding:0;margin:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#fff;color:#1d3b28;overflow:hidden}#tsZ[open]{display:flex;flex-direction:column}#tsZ::backdrop{background:#fff}'
-      +'.tszb{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));border-bottom:1px solid #e3ebe5;direction:rtl}.tszb span{flex:1;text-align:center;font-size:15px;line-height:1.5}.tszb button{font:inherit;font-size:15px;min-width:44px;min-height:42px;padding:6px 12px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}.tszb button:disabled{opacity:.35}'
-      +'.tszv{flex:1;overflow:auto;direction:ltr;-webkit-overflow-scrolling:touch}.tszv .tsp{width:100%;min-height:60vh}.tszv.big .tsp{width:220%;cursor:zoom-out}';
+      +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}';
     document.head.appendChild(c); }
   const where=(S,l)=>S.nopg?'سورة '+((D&&D.names&&D.names[S.s-1])||'').replace(/^الإ(?=ن[شف])/,'الا'):(S.v&&!S.solo?'المجلد '+AR(S.pv?S.pv[S.v-1]:S.v)+'، ':'')+'صفحة '+AR(S.pn&&S.pn[l]||l-S.off);
   const FIRST=3;   // a long passage shows its first pages, the rest on a tap
@@ -261,23 +258,18 @@
     return '<div class="tsbox" data-tsk="'+slug+'"><div class="tsh">'+(r.label?esc(r.label):esc(S.name.split(' (')[0])+': '+lbl)+'</div>'+G.slice(0,n).map(pg).join('')
       +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+(m===1?'صفحة واحدة':m===2?'صفحتان':AR(m)+' '+(m<11?'صفحات':'صفحة'))+')</button><template>'+G.slice(n).map((g,i)=>pg(g,n+i)).join('')+'</template>':'')+(r.label?'<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'.</div>':src)+'</div>'; }
 
-  // the whole page, with the pages before and after it
-  let Z=null;
-  function zoom(slug,l){ css(); if(!Z){ Z=document.createElement('dialog'); Z.id='tsZ'; Z.setAttribute('aria-label','صفحة الكتاب مكبَّرة');
-      Z.innerHTML='<div class="tszb"><button type="button" data-tz="-1">السابقة</button><span></span><button type="button" data-tz="1">التالية</button><button type="button" data-tz="0" aria-label="إغلاق">✕</button></div><div class="tszv" data-tsk=""><div class="tsp"></div></div>';
-      document.body.appendChild(Z); const V=Z.querySelector('.tszv');
-      if(!window.Win){ addEventListener('popstate',()=>{ if(Z.open) Z.close(); }); Z.addEventListener('close',()=>{ try{ if(history.state&&history.state.tsZ) history.back(); }catch(e){} }); }   // (mawsua.html has no ui2.js: there the phone's Back is kept here)
-      Z.addEventListener('click',ev=>{ ev.stopPropagation(); const b=ev.target.closest('[data-tz]'); if(b){ if(b.dataset.tz==='0') Z.close(); else zshow(Z._s,Z._l+(+b.dataset.tz)); return; }
-        if(ev.target.closest('[data-ts=again]')){ zshow(Z._s,Z._l); return; }
-        if(ev.target.tagName==='IMG'){ const r=ev.target.getBoundingClientRect(), fx=(ev.clientX-r.left)/r.width, fy=(ev.clientY-r.top)/r.height, big=V.classList.toggle('big'), q=ev.target.getBoundingClientRect(); if(big){ V.scrollLeft=fx*q.width-V.clientWidth/2; V.scrollTop=fy*q.height-V.clientHeight/2; } } }); }
-    Z._mk=null; zshow(slug,l); if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } if(!window.Win) try{ history.pushState({tsZ:1},''); }catch(e){} } Z.classList.remove('tdrop'); }
-  function zshow(slug,l){ const S=SCANS[slug], V=Z.querySelector('.tszv'); Z._s=slug; Z._l=l; V.dataset.tsk=slug; V.classList.remove('big'); V.scrollTop=0;
-    Z.querySelector('span').textContent=S.name.split(' (')[0]+(l<0?'':'، '+where(S,l)); Z.querySelector('[data-tz="-1"]').disabled=l<=0; Z.querySelector('[data-tz="1"]').disabled=l>=S.last+S.off;
-    if(l<0){ V.innerHTML='<div class="tsp wait"></div>'; Z.querySelector('[data-tz="1"]').disabled=true; return; }
-    V.innerHTML='<div class="tsp wait"><img alt="" data-l="'+l+'"></div>'; const im=V.querySelector('img'), M=(Z._mk||[]).filter(p=>p[0]===l);
-    // (the ayah's lines are marked by a thin line at the page's edge, and the page is brought to them)
-    if(M.length){ let done=0; im.addEventListener('load',()=>{ const H=im.naturalHeight*(im.dataset.half==='1'?2:1); if(H<9) return; const y0=Math.min(...M.map(p=>p[2]))/H, y1=Math.max(...M.map(p=>p[4]))/H, b=im.parentNode; b.style.minHeight=0; b.querySelectorAll('.tszm').forEach(x=>x.remove()); const m=document.createElement('i'); m.className='tszm'; m.style.top=100*y0+'%'; m.style.height=100*(y1-y0)+'%'; b.append(m); if(!done){ done=1; V.scrollTop=Math.max(0,y0*im.clientHeight-40); } }); }
-    fetchPic(im); }
+  // the whole page, with the pages before and after it: a finger to the right or the left turns it (pageturn.js)
+  let W=null, WS='', MK=[], MT=0, ZA=null; const zS=()=>SCANS[WS];
+  function mark(b,im,l){ const M=MK.filter(p=>p[0]===l); if(!M.length) return -1; const H=im.naturalHeight*(im.dataset.half==='1'?2:1); if(H<9) return -1; const y0=Math.min(...M.map(p=>p[2]))/H, y1=Math.max(...M.map(p=>p[4]))/H;
+    b.querySelectorAll('.tszm').forEach(x=>x.remove()); const m=document.createElement('i'); m.className='tszm'; m.style.top=100*y0+'%'; m.style.height=100*(y1-y0)+'%'; b.append(m); return y0; }
+  async function leafEl(l){ const slug=WS, b=document.createElement('div'), im=new Image(); b.className='ptp'; im.alt=zS().name+'، '+where(zS(),l); let p; try{ p=await pic(slug,l,0); }catch(e){ p=await pic(slug,l,1); b._full=1; } im.decoding='async'; put(im,p); await im.decode().catch(()=>{}); b.append(im); mark(b,im,l); return b; }
+  function win(){ if(W) return W; css(); W=PageTurn.win('tsZ',{cls:'tszv',min:()=>0,max:()=>zS().last+zS().off,near:2,title:()=>zS().name.split(' (')[0],label:l=>where(zS(),l),el:leafEl,
+      shown:(l,b)=>{ const slug=WS, im=b.querySelector('img'), V=W.V;
+        // (the ayah's lines are marked by a thin line at the page's edge, and the page is brought to them)
+        const y=MK.length?mark(b,im,l):-1; if(y>=0&&MT!==l){ MT=l; V.scrollTop=Math.max(0,y*im.clientHeight-40); }
+        if(!b._full){ b._full=1; pic(slug,l,1).then(async p=>{ const n=new Image(); put(n,p); n.alt=im.alt; await n.decode().catch(()=>{}); if(!n.naturalWidth||WS!==slug) return; im.replaceWith(n); mark(b,n,l); }).catch(()=>{ b._full=0; }); } }}); return W; }
+  const zset=(slug,mk)=>{ WS=slug; MK=mk||[]; MT=0; win().V.dataset.tsk=slug; };
+  function zoom(slug,l,mk){ ZA=null; zset(slug,mk); return W.open(l); }
 
   document.addEventListener('load',e=>{ const im=e.target; if(im&&im.tagName==='IMG'&&im.dataset&&im.dataset.r&&im.closest('.tsp')) fit(im); },true);
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ts]'); if(!b) return; const box=b.closest('[data-tsk]'); if(!box||b.closest('#tsZ')) return; e.stopPropagation();
@@ -298,10 +290,10 @@
 
   // the name of a book of meanings: a tap on it opens the book's own page, whole, at the ayah (his ask Dec 22: one tap, no step in between); closing it, or the phone's back key, returns to the same word
   const ghName=(b,name,s,a)=>SCANS['gh-'+b]?(css(),'')+'<button type="button" class="ghb" data-ghb="'+b+'" data-gha="'+s+':'+a+'">'+esc(name)+'، صفحة الكتاب <bdi>pdf</bdi></button>':esc(name);
-  async function zoomAt(slug,s,a){ zoom(slug,-1); const say=x=>{ if(Z.open&&Z._l===-1) Z.querySelector('.tszv').innerHTML='<div class="tsn" style="padding:24px 16px;text-align:center">'+esc(x)+'</div>'; }; let r=null;
+  async function zoomAt(slug,s,a){ zset(slug); const my=ZA=[]; W.text('جارٍ فتح صفحة الكتاب…'); const still=()=>ZA===my&&W.Z.open, say=x=>{ if(still()) W.text(esc(x)); }; let r=null;
     try{ await data(); r=await find(slug,s,a); }catch(e){ LOG.push(String(e&&e.stack||e)); say('يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.'); return; }
-    if(!r||r.none){ say('لم نجد موضع هذه الآية في صفحات الكتاب.'); return; } if(!Z.open||Z._l!==-1) return;
-    const P=(r.pieces||[]).filter(p=>!p[5]); Z._mk=P; zshow(r.slug,P.length?P[0][0]:r.leaf); }
+    if(!r||r.none){ say('لم نجد موضع هذه الآية في صفحات الكتاب.'); return; } if(!still()) return;
+    const P=(r.pieces||[]).filter(p=>!p[5]); zoom(r.slug,P.length?P[0][0]:r.leaf,P); }
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ghb]'); if(!b) return; e.stopPropagation(); e.preventDefault(); const [s,a]=b.dataset.gha.split(':').map(Number); zoomAt('gh-'+b.dataset.ghb,s,a); },true);
 
   // ---------- a bayt's commentary ----------

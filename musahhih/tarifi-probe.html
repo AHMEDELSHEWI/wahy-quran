@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tarifi probe</title>
 <style>body{margin:0;background:#fff;font:15px sans-serif}#g{display:grid;grid-template-columns:repeat(var(--c,4),1fr);gap:8px;padding:6px}#g>div{border:1px solid #ccc;padding:4px;min-width:0}</style></head><body><div id="g"></div>
-<script src="tarifi.js"></script><script>
+<script src="pageturn.js?v=1"></script><script src="tarifi.js"></script><script>
 /* developer's check: ?a=2:30,4:11 shows what the program shows for these ayat, side by side; c = columns, all=1 opens the rest */
 const q=new URLSearchParams(location.search), g=document.getElementById('g'); g.style.setProperty('--c',q.get('c')||4);
 (q.get('a')||'2:30').split(',').forEach(async k=>{ const [s,a]=k.split(':').map(Number), d=document.createElement('div'), b=document.createElement('div'); d.append(k,b); g.append(d); await Tarifi.fill(b,s,a); b.querySelectorAll('img').forEach(i=>i.loading='eager'); if(q.get('all')){ b.querySelectorAll('.tarbtn').forEach(x=>x.click()); b.querySelectorAll('img').forEach(i=>i.loading='eager'); } });
