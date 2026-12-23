@@ -469,10 +469,10 @@ var t=setInterval(function(){var p=document.getElementById('pimg');if(p&&p.compl
 <script src="riwaya.js?v=21"></script><script src="mqcut.js?v=4"></script>
 <script src="vec1405.js?v=7"></script><script src="scan1405.js?v=49"></script><script src="wordmap.js?v=51"></script><script src="hidemap.js?v=31"></script><script src="riwpage.js?v=20"></script>
 <script src="pageturn.js?v=1"></script><script src="mushafs.js?v=33"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=2"></script>
-<script src="mutashabih.js?v=4"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=1"></script><script src="share.js?v=3"></script><script src="adawat.js?v=17"></script><script src="tadabbur.js?v=15"></script><script src="munim.js?v=6"></script><script src="asbab.js?v=8"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=9"></script><script src="dawabit.js?v=8"></script><script src="gharib-fix.js?v=13"></script><script src="gharib.js?v=7"></script>
+<script src="mutashabih.js?v=4"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=1"></script><script src="share.js?v=3"></script><script src="recit.js?v=1"></script><script src="adawat.js?v=18"></script><script src="tadabbur.js?v=15"></script><script src="munim.js?v=6"></script><script src="asbab.js?v=8"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=9"></script><script src="dawabit.js?v=8"></script><script src="gharib-fix.js?v=13"></script><script src="gharib.js?v=7"></script>
 <script src="wordrules.js?v=3"></script><script src="shafii.js?v=4"></script><script src="cutter.js?v=86"></script>
 <script src="tafscan.js?v=109"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=8"></script><script src="myfiles.js?v=2"></script><script src="huffaz.js?v=5"></script><script src="tafsir.js?v=12"></script>
-<script src="ada.js?v=6"></script><script src="durus.js?v=22"></script><script src="himma.js?v=22"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=14"></script><script src="jam.js?v=49"></script><script src="pubreadings.js?v=1"></script><script src="waqf.js?v=9"></script>
+<script src="ada.js?v=6"></script><script src="durus.js?v=22"></script><script src="himma.js?v=22"></script><script src="morph.js?v=4"></script><script src="fawaid.js?v=15"></script><script src="jam.js?v=49"></script><script src="pubreadings.js?v=1"></script><script src="waqf.js?v=9"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -701,8 +701,8 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
   const MQ={120:['mahmoud-husary/r3','warsh'],39:['saber-abdulhakam/r1','hafs'],289:['ahmad-masarawi/r1','hafs'],270:['mahmoud-husary/r5','qalun'],269:['mahmoud-husary/r4','duri_abi_amr'],305:['ali-hudhaifi/r3','shuba'],65:['abdulrasheed-sufi/r2','susi'],258:['abdulrasheed-sufi/r3','hafs'],64:['abdulrasheed-sufi/r1','khalaf_an_hamza']};
   const recRiwOf=rec=>rec.startsWith('warsh/')?'warsh':rec.startsWith('mq:')?(MQ[rec.slice(3)]||[,'hafs'])[1]:'hafs';
   const TIM=new Map(), MP3=new Map();
-  async function mqTiming(s,id){ const k=id+':'+s; if(TIM.has(k)) return TIM.get(k); const r=await fetch('https://mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+id); if(!r.ok) throw new Error('توقيت الآيات غير متاح'); const j=await r.json(); TIM.set(k,j); return j; }
-  async function rng(url,a,b){ const r=await fetch(url,{headers:{Range:'bytes='+a+'-'+b}}); if(!(r.ok||r.status===206)) throw new Error('الصوت غير متاح'); return new Uint8Array(await r.arrayBuffer()); }
+  async function mqTiming(s,id){ const k=id+':'+s; if(TIM.has(k)) return TIM.get(k); const u='https://mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+id; let j; try{ if(window.Rec) j=await Rec.json(u); else { const r=await fetch(u); if(!r.ok) throw 0; j=await r.json(); } }catch(e){ throw new Error('توقيت الآيات غير متاح'); } TIM.set(k,j); return j; }
+  async function rng(url,a,b){ const sv=window.Rec&&await Rec.bytes(url,a,b); if(sv) return sv; /* saved on the device: recit.js */ const r=await fetch(url,{headers:{Range:'bytes='+a+'-'+b}}); if(!(r.ok||r.status===206)) throw new Error('الصوت غير متاح'); return new Uint8Array(await r.arrayBuffer()); }
   async function mp3Map(url){ if(MP3.has(url)) return MP3.get(url); let u=await rng(url,0,65535), id3=0;
     if(u[0]===73&&u[1]===68&&u[2]===51){ id3=10+((u[6]&127)<<21|(u[7]&127)<<14|(u[8]&127)<<7|(u[9]&127))+((u[5]&16)?10:0); u=await rng(url,id3,id3+65535); }
     let i=0; while(i<u.length-4&&!(u[i]===255&&(u[i+1]&224)===224)) i++; const f=id3+i, b1=u[i+1], b2=u[i+2], ver=(b1>>3)&3, mono=((u[i+3]>>6)&3)===3;
@@ -725,7 +725,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
     const snap=(c,lo,hi)=>{ let b=null; for(const t of gaps) if(t>=lo&&t<=hi&&(b==null||Math.abs(t-c)<Math.abs(b-c))) b=t; return b; };
     const a0=snap(st,st-0.9,st+0.3), a1=snap(en,en-0.9,en+0.5), cs=a0!=null?a0:Math.max(c0,st-0.15), ce=a1!=null?a1:en+0.2;
     const s0=Math.max(0,Math.round((cs-c0)*16000)), n=Math.max(1,Math.round((ce-cs)*16000));
-    return {url,x:x.slice(s0,s0+n),off:cs,end:ce}; }
+    if(window.Rec) Rec.real(url); return {url,x:x.slice(s0,s0+n),off:cs,end:ce}; }
   const p3=n=>String(n).padStart(3,'0');
   function keep(a,x){ if(!x) return; USER.set(a.s+':'+a.a,x.slice(0)); if(USER.size>12) USER.delete(USER.keys().next().value); }
   function keepLive(a,st){ try{ const to=st.end, from=Math.max(st.base,to-30*16000,lastEnd&&lastEnd<to?lastEnd-2*16000:to-30*16000); lastEnd=to; const n=Math.min(30*16000,to-from), x=new Float32Array(n); for(let i=0;i<n;i++) x[i]=st.sample(from+i); keep(a,x); }catch(e){} }
@@ -758,7 +758,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
     tm.groups.forEach((g,k)=>{ const w=wordOfChar(a,a.m[st[k]]), on=tm.onset(k); if(on<0||!out[w]) return; const t=on*0.02-0.4, e=(on+tm.dur(k))*0.02-0.4; if(out[w].t0==null) out[w].t0=Math.max(0,t); out[w].t1=e; });
     for(const t of L){ const w=wordOfChar(a,a.m[st[t.k]]); if(out[w]) out[w].long.push(t); }
     out.tm=tm; return out; }
-  function play(src,t0,t1){ try{ if(player){ player.pause(); } player=new Audio(src); player.currentTime=t0||0; player.play(); if(t1!=null){ const stop=()=>{ if(player.currentTime>=t1){ player.pause(); player.removeEventListener('timeupdate',stop); } }; player.addEventListener('timeupdate',stop); } }catch(e){} }
+  function play(src,t0,t1){ try{ if(player){ player.pause(); } player=new Audio(window.Rec?Rec.now(src):src); player.currentTime=t0||0; player.play(); if(t1!=null){ const stop=()=>{ if(player.currentTime>=t1){ player.pause(); player.removeEventListener('timeupdate',stop); } }; player.addEventListener('timeupdate',stop); } }catch(e){} }
   function wav(x){ const n=x.length, b=new ArrayBuffer(44+n*2), v=new DataView(b), w=(o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); };
     w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,16000,true); v.setUint32(28,32000,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
     for(let i=0;i<n;i++) v.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true); return URL.createObjectURL(new Blob([b],{type:'audio/wav'})); }
@@ -2920,7 +2920,7 @@ async function needExact0(){
 }
 }
 </script>
-<script src="ui2.js?v=37"></script>
+<script src="ui2.js?v=38"></script>
 <script src="fill.js?v=20"></script>
 </body>
 </html>

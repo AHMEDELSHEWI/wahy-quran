@@ -163,7 +163,7 @@ const REC=[
 const p3=n=>String(n).padStart(3,'0');
 const TIMES=n=>n===1?'مرة واحدة':n===2?'مرتان':n<=10?AR(n)+' مرات':AR(n)+' مرة';
 const TIM=new Map();
-async function timing(id,s){ const k=id+':'+s; if(TIM.has(k)) return TIM.get(k); const r=await fetch('https://mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+id); if(!r.ok) throw new Error('t'); const j=await r.json(); TIM.set(k,j); return j; }
+async function timing(id,s){ const k=id+':'+s; if(TIM.has(k)) return TIM.get(k); const u='https://mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+id; let j; if(window.Rec) j=await Rec.json(u); else { const r=await fetch(u); if(!r.ok) throw new Error('t'); j=await r.json(); } TIM.set(k,j); return j; }
 let LP=null; // الحالة الجارية للاستماع
 function openListen(from){ const c=C(); const a0=from||c.sel()||c.ayahsOfPage(c.page()).find(x=>x.s>0); if(!a0) return;
   const d=dialog('adwListen','الاستماع والتكرار'), b=d.querySelector('.bd'), st=LS.get('mus.listen',{}), riw=(()=>{ try{ return c.riw(); }catch(e){ return 'hafs'; } })();
@@ -179,6 +179,7 @@ function openListen(from){ const c=C(); const a0=from||c.sel()||c.ayahsOfPage(c.
     +'<label class="f">السرعة<select id="lsSp">'+[0.75,0.9,1,1.15,1.25,1.5].map(n=>'<option value="'+n+'"'+(n===(st.sp||1)?' selected':'')+'>'+AR(String(n).replace('.','٫'))+'×</option>').join('')+'</select></label></div>'
     +'<div class="row"><label class="f">بعد كل آية<select id="lsGap"><option value="0">لا مهلة</option><option value="1"'+(st.gap===1?' selected':'')+'>مهلة بقدر الآية لأردّدها</option></select></label></div>'
     +'<div class="row"><button class="pri" id="lsGo">▶ ابدأ الاستماع</button></div><div class="small">تُعلَّم الآية التي يقرؤها الشيخ بالأخضر، والكلمة التي ينطقها الآن بالأزرق، بلون حبرها نفسه، وتُقلب الصفحات وحدها.</div>';
+  const warm=()=>{ const q=b.querySelector('#lsRec').value.split(':'); if(window.Rec&&Rec.WEB&&q[0]==='m') Rec.real('https://cdn.mp3quran.net/audio/'+q[2]+'/'+p3(a0.s)+'.mp3'); }; warm(); b.querySelector('#lsRec').addEventListener('change',warm);   // a browser needs the saved copy ready before the press
   b.querySelector('#lsGo').onclick=()=>{ const o={rec:b.querySelector('#lsRec').value,rep:+b.querySelector('#lsRep').value,all:+b.querySelector('#lsAll').value,sp:+b.querySelector('#lsSp').value,gap:+b.querySelector('#lsGap').value};
     LS.set('mus.listen',o); const to=+b.querySelector('#lsTo').value; d.close(); startListen(sAy.filter(x=>x.a>=a0.a&&x.a<=to),o); };
   show(d); }
@@ -238,7 +239,7 @@ function startListen(list,o){ stopListen(); if(window.hush) hush('listen'); if(!
   async function src(a){ if(isE) return {url:'https://everyayah.com/data/'+parts[1]+'/'+p3(a.s)+p3(a.a)+'.mp3'};
     const T=await timing(parts[1],a.s); const t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===a.a); if(!t) throw new Error('t');
     const s0=(t.start_time!=null?t.start_time:t.startTime)/1000, e0=(t.end_time!=null?t.end_time:t.endTime)/1000;
-    return {url:'https://cdn.mp3quran.net/audio/'+parts[2]+'/'+p3(a.s)+'.mp3',t0:Math.max(0,s0-0.1),t1:e0+0.15}; }
+    const u='https://cdn.mp3quran.net/audio/'+parts[2]+'/'+p3(a.s)+'.mp3'; return {url:window.Rec?await Rec.real(u):u,t0:Math.max(0,s0-0.1),t1:e0+0.15}; }   // the copy saved on the device, when there is one (recit.js)
   function playOne(a,done){ if(me.stop) return; src(a).then(S=>{ if(me.stop) return; mark(a);
       const begin=()=>{ au.playbackRate=o.sp; au.play().catch(()=>{ lsBar('اضغط ▶ للمتابعة'); document.getElementById('lsPP').textContent='▶'; }); };
       let t0=0; const fin=()=>{ au.onended=null; au.ontimeupdate=null; const dur=Math.max(1,((S.t1||au.duration||3)-(S.t0||0))/o.sp); if(o.gap){ me.next=done; me.gapT=setTimeout(()=>{ if(!me.stop&&!me.paused&&me.next){ me.next=null; done(); } },dur*1000+400); } else done(); };
@@ -252,7 +253,7 @@ function startListen(list,o){ stopListen(); if(window.hush) hush('listen'); if(!
     if(isE&&a.a===1&&a.s!==1&&a.s!==9&&k===0&&!me.basm){ me.basm=true; lsBar('البسملة'); au.src='https://everyayah.com/data/'+parts[1]+'/001001.mp3'; au.onloadedmetadata=null; au.ontimeupdate=null; au.onended=()=>{ au.onended=null; step(); }; au.playbackRate=o.sp; au.play().catch(()=>{}); return; }
     playOne(a,()=>{ k++; if(k<o.rep) return step(); k=0; me.basm=false; i++; if(i<list.length) return step(); i=0; pass++; if(pass<o.all) return step(); stopListen(); }); }
   // الهاتف لا يسمح بتشغيل الصوت إلا بلمسة: نفتح الصوت صامتًا في لحظة الضغط على «ابدأ»، ثم نبدأ
-  const a0=list[0], first=isE?'https://everyayah.com/data/'+parts[1]+'/'+(a0.a===1&&a0.s!==1&&a0.s!==9?'001001':p3(a0.s)+p3(a0.a))+'.mp3':'https://cdn.mp3quran.net/audio/'+parts[2]+'/'+p3(a0.s)+'.mp3';
+  const a0=list[0], first=isE?'https://everyayah.com/data/'+parts[1]+'/'+(a0.a===1&&a0.s!==1&&a0.s!==9?'001001':p3(a0.s)+p3(a0.a))+'.mp3':(u=>window.Rec?Rec.now(u):u)('https://cdn.mp3quran.net/audio/'+parts[2]+'/'+p3(a0.s)+'.mp3');
   au.onerror=()=>{ if(me.stop) return; lsBar('تعذّر تحميل صوت الشيخ. تأكد من الاتصال بالإنترنت، ثم اضغط ▶.'); me.paused=true; me.next=step; document.getElementById('lsPP').textContent='▶'; };
   au.src=first; au.muted=true; let un; try{ un=au.play(); }catch(e){ un=null; }
   Promise.resolve(un).then(()=>{ au.pause(); },()=>{}).finally(()=>{ au.muted=false; step(); }); }

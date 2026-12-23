@@ -204,6 +204,7 @@ public class MainActivity extends Activity {
         String w = wirdOf(getIntent());
         if (saved == null || w != null || web.restoreState(saved) == null) web.loadUrl(w != null && !w.isEmpty() ? HOME + "?wird=" + w : HOME);
         WirdAlarm.schedule(this);
+        RecService.kick(getApplicationContext());   // recitations asked for earlier and not finished
     }
 
     /** the wird a reminder was tapped for ("" = just open), or null when the app was not opened from a reminder */
@@ -249,10 +250,28 @@ public class MainActivity extends Activity {
 
     Lib lib;
     class Lib {
-        @JavascriptInterface public String version() { return "10"; }
+        @JavascriptInterface public String version() { return "11"; }
 
         /** auto-scroll hides the phone's status bar while it runs (his ask Dec 22: nothing on the screen but the pages and its control bar) */
         @JavascriptInterface public void immersive(final boolean on) { runOnUiThread(() -> hideStatusBar(on)); }
+
+        // ---------- «مكتبة القرّاء» without internet (RecService) ----------
+        /** {st, wifi, free, keep, got, q:[…], cur:[…], gone:[…], have:{moshaf:{n,r,k,u,c,s:[surahs],b}}} */
+        @JavascriptInterface public String recInfo() { return RecService.info(getApplicationContext()); }
+        /** {m, u: the source's folder, n: reciter, r: riwaya, k: kind, c: surahs it has, s:[wanted]} → ok | done | full | fail | bad */
+        @JavascriptInterface public String recAdd(String json) {
+            if (json == null || json.length() > 4000) return "bad";
+            SharedPreferences sp = getSharedPreferences("ask", MODE_PRIVATE);   // Android shows the progress only with this permission; asked once
+            if (Build.VERSION.SDK_INT >= 33 && !sp.getBoolean("asked", false) && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                sp.edit().putBoolean("asked", true).apply();
+                runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NTF));
+            }
+            return RecService.add(getApplicationContext(), json);
+        }
+        @JavascriptInterface public void recCancel(int m, int s) { RecService.cancel(getApplicationContext(), m, s); }
+        @JavascriptInterface public void recRemove(int m, int s) { if (m > 0) RecService.remove(getApplicationContext(), m, s); }
+        @JavascriptInterface public void recPause(boolean on) { RecService.pause(getApplicationContext(), on); }
+        @JavascriptInterface public void recWifi(boolean on) { RecService.wifi(getApplicationContext(), on); }
 
         // ---------- «وِردي» reminders ----------
         /** the page's wirds and the chosen times; kept here so the reminders come even when the app is closed */
@@ -635,12 +654,14 @@ public class MainActivity extends Activity {
         String path = u.getPath();
         if (path == null || !path.startsWith(LIB_PATH)) return null;
         String key = path.substring(LIB_PATH.length()).replace(".pdf", "");
+        java.util.regex.Matcher rec = java.util.regex.Pattern.compile("rec/([0-9]{1,8})/([0-9]{3})\\.mp3").matcher(key);   // a saved recitation: __lib/rec/<moshaf>/<surah>.mp3
+        boolean snd = rec.matches(); String mime = snd ? "audio/mpeg" : "application/pdf";
         Map<String, String> h = new HashMap<>();
         h.put("Access-Control-Allow-Origin", "*");
         h.put("Cache-Control", "no-store");
         h.put("Accept-Ranges", "bytes");
-        File f = new File(libDir(), key + ".pdf");
-        if (!okKey(key) || !f.exists()) {
+        File f = snd ? RecService.file(this, Integer.parseInt(rec.group(1)), Integer.parseInt(rec.group(2))) : new File(libDir(), key + ".pdf");
+        if (!(snd || okKey(key)) || !f.exists()) {
             return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h,
                     new java.io.ByteArrayInputStream(new byte[0]));
         }
@@ -656,7 +677,7 @@ public class MainActivity extends Activity {
                 else { from = Long.parseLong(ab[0]); if (ab.length > 1 && !ab[1].isEmpty()) to = Math.min(len - 1, Long.parseLong(ab[1])); }
                 if (from > to || from >= len) {
                     h.put("Content-Range", "bytes */" + len);
-                    return new WebResourceResponse("application/pdf", null, 416, "Range Not Satisfiable", h,
+                    return new WebResourceResponse(mime, null, 416, "Range Not Satisfiable", h,
                             new java.io.ByteArrayInputStream(new byte[0]));
                 }
                 part = true;
@@ -665,7 +686,7 @@ public class MainActivity extends Activity {
         h.put("Content-Length", String.valueOf(to - from + 1));
         if (part) h.put("Content-Range", "bytes " + from + "-" + to + "/" + len);
         try {
-            return new WebResourceResponse("application/pdf", null, part ? 206 : 200, part ? "Partial Content" : "OK", h,
+            return new WebResourceResponse(mime, null, part ? 206 : 200, part ? "Partial Content" : "OK", h,
                     new Slice(f, from, to - from + 1));
         } catch (IOException e) {
             return null;
@@ -673,10 +694,17 @@ public class MainActivity extends Activity {
     }
 
     static class Slice extends InputStream {
-        final RandomAccessFile raf; long left;
-        Slice(File f, long from, long n) throws IOException { raf = new RandomAccessFile(f, "r"); raf.seek(from); left = n; }
-        @Override public int read() throws IOException { if (left <= 0) return -1; int b = raf.read(); if (b >= 0) left--; return b; }
+        final RandomAccessFile raf; long left, lead;
+        Slice(File f, long from, long n) throws IOException { raf = new RandomAccessFile(f, "r"); raf.seek(from); left = n; lead = from; }
+        // WebView itself skips to the start of a requested range, though this stream already begins there: those bytes are only counted
+        @Override public long skip(long n) throws IOException {
+            if (n <= 0) return 0;
+            if (lead > 0) { long k = Math.min(n, lead); lead -= k; return k; }
+            long k = Math.min(n, left); raf.seek(raf.getFilePointer() + k); left -= k; return k;
+        }
+        @Override public int read() throws IOException { lead = 0; if (left <= 0) return -1; int b = raf.read(); if (b >= 0) left--; return b; }
         @Override public int read(byte[] buf, int off, int n) throws IOException {
+            lead = 0;
             if (left <= 0) return -1;
             int r = raf.read(buf, off, (int) Math.min(n, left));
             if (r > 0) left -= r;

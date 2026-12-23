@@ -6,6 +6,10 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- «مكتبة القرّاء» without internet: the recitations asked for go on coming when the app is closed (RecService) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- «تحديث البرنامج»: installs the newer musahhih.apk over this one; Android always asks before it installs -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- «وِردي» reminders: shown by the app itself at the chosen times, also after the phone restarts -->
@@ -39,6 +43,7 @@
         </activity>
         <!-- «أرسل تسجيل آخر جلسة»: only the app picked in the share sheet may read the shared file -->
         <provider android:name=".ShareFile" android:authorities="io.github.ahmedelshewi.musahhih.share" android:exported="false" android:grantUriPermissions="true" />
+        <service android:name=".RecService" android:exported="false" android:foregroundServiceType="dataSync" />
         <receiver android:name=".WirdAlarm" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

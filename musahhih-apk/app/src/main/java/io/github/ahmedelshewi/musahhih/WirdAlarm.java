@@ -34,6 +34,8 @@ public class WirdAlarm extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent it) {
         if (ACT.equals(it.getAction())) { try { post(c, it.getStringExtra("slot"), false); } catch (Exception ignored) { } }
         schedule(c);
+        String a = it.getAction();   // recitations still being brought go on after a restart of the phone or an update of the app
+        if (Intent.ACTION_BOOT_COMPLETED.equals(a) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(a)) { try { RecService.kick(c.getApplicationContext()); } catch (Exception ignored) { } }
     }
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("wird", Context.MODE_PRIVATE); }
