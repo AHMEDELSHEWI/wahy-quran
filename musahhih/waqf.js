@@ -14,7 +14,7 @@ const kept=()=>Object.entries(kept0()).map(([id,v])=>({id,n:v[2],g:SRC}));
 const put=(LD,item,f)=>{ const L=LD[item]||(LD[item]=[]); if(!L.some(x=>x[0]===f[0])) L.push(f); };
 const feed=LD=>{ if(LD) for(const [id,v] of Object.entries(kept0())) put(LD,id.split('/')[0],v.slice(0,2).concat(key(id,v[1]))); return LD; };
 const key=(id,z)=>{ let h=5381; for(const c of id) h=(h*33^c.charCodeAt(0))>>>0; return 'w'+z+'-'+h.toString(36); };   // two books of one size never share a saved file
-let D=null; const data=async()=>{ if(!D){ D=await (await fetch('data/waqf.json?v=6')).json(); D.b.forEach((b,i)=>{ b.i=i; b.q=' '+nz([b[2],b[3],b[4],b[5]].join(' ')); }); } return D; };
+let D=null; const data=async()=>{ if(!D){ D=await (await fetch('data/waqf.json?v=7')).json(); D.b.forEach((b,i)=>{ b.i=i; b.q=' '+nz([b[2],b[3],b[4],b[5]].join(' ')); }); } return D; };
 
 // the item's own PDFs, from the archive's list
 const FC={}; async function files(b){ if(FC[b.i]) return FC[b.i]; const it=b[1];
@@ -71,7 +71,7 @@ async function book(){ const b=st.b, B=dl.querySelector('#wqB'), N=dl.querySelec
   // a set of many volumes still shows whole: the tiles are drawn closer until they fit
   const v=B.querySelector('.wv'); for(const [c,p,fs] of [[cols,7,15],[Math.min(4,cols+1),4,14],[long?3:5,3,13],[long?3:6,2,12]]){ v.style.gridTemplateColumns='repeat('+c+',minmax(0,1fr))'; v.querySelectorAll('button').forEach(x=>{ x.style.padding=p+'px 4px'; x.style.fontSize=fs+'px'; }); if(B.scrollHeight<=B.clientHeight+1) break; }
   if(B.scrollHeight>B.clientHeight+1) B.style.overflowY='auto'; else B.style.overflowY='';
-  N.innerHTML='<span>من المكتبة الوقفية</span>'; }
+  N.innerHTML='<span>'+(b[5]==='من أرشيف الإنترنت'?'':'من المكتبة الوقفية')+'</span>'; }
 const fid=(b,f)=>b[1]+'/'+f.b;
 function saved(b,L){ if(!LIB) return L.map(()=>false); try{ const s=JSON.parse(LIB.status(JSON.stringify(L.map(f=>key(fid(b,f),f.z))))); return L.map(f=>{ const x=s[key(fid(b,f),f.z)]; return !!(x&&x.s==='done'); }); }catch(e){ return L.map(()=>false); } }
 const name=(b,f,many)=>b[2]+(many&&f.t!=='الكتاب'?'، '+f.t:'');
