@@ -10,7 +10,7 @@ f.onload=async()=>{ const w=f.contentWindow, d=w.document, $=i=>d.getElementById
   const id=Q.get('id');
   for(const p of (Q.get('p')||'1').split(',')){ w.openTibyan(id,+p); let im; for(let i=0;i<120;i++){ await wait(250); im=$('mrV').querySelector('img,canvas'); if(im&&(im.naturalWidth||im.width)&&im.alt&&$('mrN').textContent.includes(im.alt.replace('صفحة ',''))) break; if(/ساقطة/.test($('mrS').textContent)) break; } await wait(600);
     log('p'+p+' | '+$('mrN').textContent+' | '+(im?im.naturalWidth+'x'+im.naturalHeight+' '+(im.dataset.u||'').slice(-60):'no picture')+' | '+$('mrS').textContent);
-    for(const a of (Q.get('at')||'').split('|').filter(Boolean)){ const [x,y]=a.split(',').map(Number), r=im.getBoundingClientRect(), V=$('mrV'), ev=(t)=>V.dispatchEvent(new w.PointerEvent(t,{bubbles:true,isPrimary:true,pointerType:'touch',clientX:r.left+x*r.width,clientY:r.top+y*r.height}));
+    if(!im) continue; for(const a of (Q.get('at')||'').split('|').filter(Boolean)){ const [x,y]=a.split(',').map(Number), r=im.getBoundingClientRect(), V=$('mrV'), ev=(t)=>V.dispatchEvent(new w.PointerEvent(t,{bubbles:true,isPrimary:true,pointerType:'touch',clientX:r.left+x*r.width,clientY:r.top+y*r.height}));
       const b0=$('gbub'); if(b0) b0.hidden=true; const bars=$('mrV').parentElement.className; ev('pointerdown'); await wait(420); ev('pointerup'); await wait(500); const b=$('gbub'); log('  '+a+' → '+(b&&!b.hidden?b.querySelector('.gw').textContent+' ['+[...b.querySelectorAll('.galt button')].map(q=>(q.className==='on'?'*':'')+q.textContent).join(' ')+']':'nothing')); } }
   log('DONE'); };
 </script></html>
