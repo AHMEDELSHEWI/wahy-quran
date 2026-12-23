@@ -12,4 +12,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
-        run: node engine-lab/inv.js; bash engine-lab/push.sh lab-durus-i0 "$TO"
+        run: (node engine-lab/tg.js & node engine-lab/inv2.js & wait); bash engine-lab/push.sh lab-durus-i1 "$TO"
