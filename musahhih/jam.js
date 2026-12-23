@@ -331,7 +331,19 @@
         out.push({ i: i, t: t, id: row[z + 1] });
       }
     });
-    return out;
+    /* إبدال حمزة الهمزة الساكنة وقفًا كإبدال غيره لفظًا، فيندرج معه ولا يُفرد بوجه */
+    return out.filter(function (l) {
+      if (l.t.k !== 'hw' || l.t.m !== 2 || l.t.o.length !== 1) return true;
+      for (var j = 0; j < out.length; j++) {
+        var h = out[j]; if (h.i !== l.i || h.t.k !== 'hm' && h.t.k !== 'hwq') continue;
+        for (var k = 0; k < h.t.o.length; k++) if (h.t.o[k][0] === l.t.o[0][0]) {
+          var t = {}, y; for (y in h.t) t[y] = h.t[y];
+          t.o = h.t.o.map(function (o, n) { return n === k ? [o[0], o[1].concat(l.t.o[0][1])].concat(o.slice(2)) : o; }); t.wq = l.t.o[0][1].reduce(function (q, c) { return q | c[0]; }, 0); t.b = (h.t.b || []).concat((l.t.b || []).filter(function (b) { return (h.t.b || []).indexOf(b) < 0; }));
+          out[j] = { i: h.i, t: t, id: h.id, w: 1 }; h.t = t; return false;
+        }
+      }
+      return true;
+    });
   }
   // ما يصل إليه الراوي فعلًا من خيارات الموضع (صفر: الباقون)، ومنه من له شرط لم يتحقق
   function reach(t, r, Y) { var E = entries(t, r), V = {}, o = {}; E.forEach(function (x) { if (x[1]) for (var q in x[1]) V[q] = 1; }); V = Object.keys(V); (V.length ? Y.assign(r, V) : [{}]).forEach(function (v) { var n = 0; E.forEach(function (x) { if (sat(x[1], v)) { o[x[0]] = 1; n++; } }); if (!n) o[0] = 1; }); return o; }
@@ -713,7 +725,7 @@ function hits(){ const d=dlg(), v=d.querySelector('#jamQ').value.trim(), H=d.que
 const short=L=>L.length>14?L.slice(0,14).join(' ')+' …':L.join(' ');
 
 function words(o){ const out=[]; for(let a=o.a1;a<=o.a2;a++){ const L=W(A(o.s,a)); L.forEach((t,w)=>{ if(a===o.a1&&w<o.w1||a===o.a2&&o.w2!=null&&w>o.w2) return; out.push({s:o.s,a,w,t}); }); } return out; }
-function set(o){ Object.assign(S,o); pend=false; pick=''; S.st=0; draw(); try{ localStorage.setItem('mus.jam',JSON.stringify({s:S.s,a1:S.a1,w1:S.w1,a2:S.a2,w2:S.w2,m:S.m})); }catch(e){} }
+function set(o){ Object.assign(S,o); pend=false; pick=''; S.st=0; draw(); if(window.JamListen) JamListen.changed(); try{ localStorage.setItem('mus.jam',JSON.stringify({s:S.s,a1:S.a1,w1:S.w1,a2:S.a2,w2:S.w2,m:S.m})); }catch(e){} }
 
 function head(){ const d=dlg(), whole=S.w1===0&&S.w2==null;
   d.querySelector('#jamR').innerHTML=[['s','سورة '+sura(S.s)],['a1',(S.a1===S.a2?'الآية ':'من الآية ')+AR(S.a1)],['a2','إلى '+AR(S.a2)]].map(([k,t])=>'<button data-pk="'+k+'" aria-expanded="'+(pick===k)+'">'+esc(t)+'</button>').join('')
@@ -802,7 +814,7 @@ function draw(){ const d=dlg(); const kb=kub(); R=null; head(); const O=d.queryS
       +'<div class="ok">الأصل رواية حفص، ولا يُذكر إلا ما خالفها. <button onclick="JamWays.open(\''+(wk||'safaqusi')+'\')">الطريقة: '+esc(WN[wk]||'العطف بالأقرب')+' ▾</button></div>'+wnote(wk)+'<div id="jamX"></div>'+I
       +'<div class="mz">'+(bad?'<b class="er">لم يكتمل التحقق من هذا المقطع، فلا تعتمد عليه.</b>':(R.view?'<span>كل وجه لكل راوٍ مستوفًى في كل كلمة ✓</span>':'<span>الأوجه المكتوبة: '+AR(wr)+'، والمنصوصة: '+AR(R.pairs)+' ✓</span>')+'<span>'+(kb?'الطرق: ':'الرواة: ')+AR(pop(all))+' من '+AR(N)+' ✓</span>')+'</div>';
     h+='<div class="nt">اضغط أي كلمة لترى شاهدها، ورمز القارئ لترى اسمه وقراءته كاملة.<details><summary>ما لا يشمله الجمع</summary>لا يشمل العارضَ للسكون، ولا الرومَ والإشمام في غير وقف حمزة وهشام، '+(kb?'ولا مراتبَ المد غير الثلاث، ولا التكبير. وضُبط تركيب الأوجه على «مختصر قواعد التحرير» لجابر المصري و«فريدة الدهر» لمحمد إبراهيم سالم':'ولا مدَّ عاصم خمسًا')+'. وما كُتب عليه «للمراجعة» فيه تفصيل، فاعرضه على شيخك.</details></div>';
-    O.innerHTML=h; bar2(); keyB(); showEv(); }).catch(e=>{ if(window.console) console.error(e); O.innerHTML='<div class="ok">تعذّر تحميل بيانات الجمع، فتأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; }); }
+    O.innerHTML=h; bar2(); keyB(); showEv(); if(window.JamListen) JamListen.drawn(); }).catch(e=>{ if(window.console) console.error(e); O.innerHTML='<div class="ok">تعذّر تحميل بيانات الجمع، فتأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; }); }
 function keyB(){ const k=document.getElementById('jamKB'); if(k&&!k.firstChild) matn('tayyiba').then(L=>{ k.innerHTML=[37,38,39,40,42,43,44,45,46,47,48].map(i=>'<div class="bt">'+esc(L[i][0])+'<br>'+esc(L[i][1])+'</div>').join(''); }).catch(()=>{}); }
 function click2(b,x){ if(x.pn){ if(x.pn==='cp') copyAll(b); else if(x.pn==='ev'){ S.ev=!S.ev; bar2(); showEv(); } else { S.pn=S.pn===x.pn?'':x.pn; S.st=0; bar2(); keyB(); if(S.pn) try{ dlg().querySelector('#jamX').scrollIntoView({block:'start'}); }catch(e){} } return true; }
   if(x.kt!=null){ S.kt=+x.kt; bar2(); keyB(); return true; }
@@ -812,7 +824,7 @@ function click2(b,x){ if(x.pn){ if(x.pn==='cp') copyAll(b); else if(x.pn==='ev')
 function shut(d,b){ const e=d.querySelector('.ev:not(.evs),.fl'), f=e&&e._b; if(e) e.remove(); d.querySelectorAll('[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false')); return f===b; }
 function flow(b){ const d=b.closest('.it'), it=VW()[+b.dataset.f]; if(shut(d,b)) return; const e=document.createElement('div'); e.className='fl'; e._b=b; b.setAttribute('aria-expanded','true');
   e.innerHTML='<b>'+esc(NM(msk(it)))+'</b><div class="q">'+full(it)+'</div>'; d.querySelector('.dt').after(e); try{ e.scrollIntoView({block:'nearest'}); }catch(x){} }
-function whoH(l,lim){ const t=l.t, P=PRE[t.k]||'', Y=SYS(), m=[]; let h=''; for(let k=0;k<=t.o.length;k++) m.push(0); for(let r=0;r<Y.N;r++) if(lim>>r&1){ const o=K.reach(t,r,Y); for(const k in o) m[k]|=1<<r; } const line=(a,x)=>'<div><b>'+esc(a)+'</b>: '+esc(NM(x))+'</div>'; t.o.forEach((o,i)=>{ if(m[i+1]) h+=line(P+o[0],m[i+1]); }); if(m[0]&&t.d) h+=line(P+t.d,m[0]); return h; }
+function whoH(l,lim){ const t=l.t, P=PRE[t.k]||'', Y=SYS(), m=[]; let h=''; for(let k=0;k<=t.o.length;k++) m.push(0); for(let r=0;r<Y.N;r++) if(lim>>r&1){ const o=K.reach(t,r,Y); for(const k in o) m[k]|=1<<r; } const line=(a,x)=>'<div><b>'+esc(a)+'</b>: '+esc(NM(x))+'</div>'; t.o.forEach((o,i)=>{ const q=m[i+1]&(t.wq||0), z=m[i+1]&~q; if(z) h+=line(P+o[0],z); if(q) h+=line('وقفًا: '+o[0],q); }); if(m[0]&&t.d) h+=line(P+t.d,m[0]); return h; }
 // أبيات الشاهد، ومع كل بيت شرحه مصوّرًا
 async function bayts(e,bs,sn){ for(const x of bs||[]){ if(sn[x]) continue; sn[x]=1; const k=x[0]==='S'?'shatibiyya':x[0]==='D'?'durrah':'tayyiba'; try{ const L=await matn(k), v=L[+x.slice(1)]; if(v) e.insertAdjacentHTML('beforeend','<div class="bt">'+esc(v[0])+'<br>'+esc(v[1])+' <small>'+(k==='shatibiyya'?'الشاطبية':k==='durrah'?'الدرة':'الطيبة')+'، البيت '+AR(x.slice(1))+(window.TafScan&&TafScan.hasSharh&&TafScan.hasSharh(k)?'<button class="shb" data-sh="'+k+'" data-no="'+x.slice(1)+'">الشرح</button>':'')+'</small></div>'); }catch(q){} } }
 async function evid(b){ const d=b.closest('.it'); if(shut(d,b)) return; const e=document.createElement('div'); e.className='ev'; e._b=b; b.setAttribute('aria-expanded','true'); d.querySelector('.dt').after(e);
@@ -887,7 +899,74 @@ const LIVE=true; if(LIVE||/[?&]jam/.test(location.search)) if(!add()) document.a
 (function(){ const m=/[?&]jam=([\d:]+)/.exec(location.search); if(!m) return; if(/[?&]kubra/.test(location.search)) S.m=KUB; const v=m[1].split(':').map(Number);
   const t=setInterval(()=>{ if(!C()||!C().ayat||!C().ayat()||!C().ayat().length||!window.Adawat) return; clearInterval(t); open({s:v[0],a1:v[1]||1,w1:v[2]||0,a2:v[3]||v[1]||1,w2:v[4]==null?null:v[4]}); },300); })();
 if(/[?&]jmus=1/.test(location.search)){ const t=setInterval(()=>{ if(!C()||!C().ayat||!C().ayat()||!C().ayat().length||!C().setX) return; clearInterval(t); setTimeout(()=>MJ.on(),1200); },300); }   // رابط مباشر للتجربة
-return {open,way,btn,words,state:S,mushaf:MJ,_:{fsg:FILE,S,KUB,SEVEN,SYS,LIM,load,file:()=>kub()?FILEK:FILE,whoH,bayts,sharh,sura,A,W,AR,esc,css}};
+return {open,way,btn,words,state:S,mushaf:MJ,_:{set,MASK,R:()=>R,fsg:FILE,S,KUB,SEVEN,SYS,LIM,load,file:()=>kub()?FILEK:FILE,whoH,bayts,sharh,sura,A,W,AR,esc,css}};
+})();
+
+/* سماع الجمع من ختمة الشيخ فايق البصري بالعشر الصغرى (طلب الشيخ أحمد ٢٣ ديسمبر ٢٠٢٦): الشاشة تتبع القارئ مقطعًا مقطعًا ووجهًا وجهًا.
+   المواضع في data/basri.json، والصوت من archive.org بلا إعلان؛ ومقاطع الجزء الأول لها رابط حلقتها في يوتيوب. */
+window.JamListen=(function(){
+'use strict';
+const FILE='data/basri.json?v=1', BASE='https://archive.org/download/05zzzzzzzzzzzzzzd/';
+let J=null, LD=null, GI=null, H=null, P=null, au=null, clip=0, cur=-1, wj=-1, own=false, map=null, at=0, tries=0, say='', want=false, seekTo=null;
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const $d=()=>document.getElementById('jamD');
+const load=()=>J?Promise.resolve(J):LD||(LD=fetch(FILE).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>{ prep(j); return J=j; }).catch(e=>{ LD=null; throw e; }));
+// كلمات المصحف مرقمة من أوله، وكل مقطع: أول كلمة، وعدد كلماته، ثم لكل وجه وقته وأول كلماته وآخرها
+function prep(j){ GI=[]; H={}; let n=0; H.L=[]; window.MushafCtx.ayat().filter(a=>a.s>0).forEach(a=>{ const c=a.u.split(' ').length; H[a.s+':'+a.a]=n; H.L.push([n,a.s,a.a,c]); n+=c; }); if(n!==j.n) throw new Error('words '+n);
+  P=[]; j.p.forEach((v,ci)=>{ let t=0; for(let i=0;i<v.length;){ const s=v[i++], len=v[i++], k=v[i++], w=[]; for(let x=0;x<k;x++){ t+=v[i++]; const ws=s+v[i++], we=s+len-1-v[i++]; w.push({t:t/10,s:ws,e:we}); } P.push({c:ci+1,s,e:s+len-1,w}); } }); }
+const ay=g=>{ let a=0,b=H.L.length-1; while(a<b){ const m=a+b+1>>1; if(H.L[m][0]<=g) a=m; else b=m-1; } return H.L[a]; };
+const pos=(s,a,w)=>H[s+':'+a]+w;
+const S=()=>window.Jam.state;
+const start=()=>pos(S().s,S().a1,S().w1);
+function find(g){ let b=-1; P.forEach((p,i)=>{ if(p.s<=g&&g<=p.e) { if(b<0||P[b].e<g) b=i; } else if(p.s>g&&(b<0)) b=i; }); return b; }
+const YTS=c=>J.y[c-1];
+function css(){ if(document.getElementById('jamLC')) return; const e=document.createElement('style'); e.id='jamLC'; e.textContent=`
+#jamD #jamS{display:flex;gap:6px;margin-top:8px}
+#jamD #jamS button,#jamD #jamS a,#jamD #jamL button{font:inherit;font-size:15px;min-height:40px;padding:4px 10px;border:1px solid #cfe3d6;border-radius:18px;background:#fff;color:#1f5f35;text-decoration:none;text-align:center;box-sizing:border-box}
+#jamD #jamS button.go{flex:1;background:var(--green);border-color:var(--green);color:#fff}
+#jamD #jamL{position:sticky;bottom:0;z-index:3;background:#fff;border-top:1px solid var(--line);margin:10px -12px -22px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+#jamD #jamL .r{display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1fr;gap:6px}
+#jamD #jamL button.go{background:var(--green);border-color:var(--green);color:#fff}
+#jamD #jamL .s{font-size:14px;color:var(--soft);line-height:1.6;display:flex;justify-content:space-between;gap:8px;padding:0 2px 5px}
+#jamD #jamL .s a{color:#1f5f35}
+#jamD #jamT span.ly{background:#dff0e5}
+#jamD .it.ly{background:#eef7f1;box-shadow:-3px 0 0 var(--green) inset;border-radius:6px}
+#jamD .it{scroll-margin:70px 0 130px}`; document.head.appendChild(e); }
+// زر السماع تحت الآية
+function bar(){ const d=$d(); if(!d) return; css(); let e=d.querySelector('#jamS'); if(!e){ e=document.createElement('div'); e.id='jamS'; d.querySelector('#jamT').after(e); e.onclick=ev=>{ const b=ev.target.closest('button'); if(!b) return; if(b.dataset.l==='go') play(); else wasl(); }; d.addEventListener('close',()=>stop()); }
+  const kb=S().m===window.Jam._.KUB; e.hidden=kb||!!au; e.style.display=e.hidden?'none':''; if(kb){ if(au) stop(); return; }
+  const ws=S().a1===1&&S().w1===0&&S().s>1&&J&&J.v[S().s];
+  e.innerHTML='<button class="go" data-l="go">▶ اسمع الجمع بصوت فايق البصري</button>'+(ws?'<button data-l="ws">الوصل بما قبلها</button>':''); if(!J) load().then(()=>{ if(S().a1===1&&S().w1===0) bar(); }).catch(()=>{}); }
+function box(){ const d=$d(); let l=d.querySelector('#jamL'); if(!l){ l=document.createElement('div'); l.id='jamL'; d.querySelector('.bd').appendChild(l); l.addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return; ev.stopPropagation(); const k=b.dataset.l; if(k==='x') stop(); else if(k==='p') { if(au.paused){ want=true; run(); } else { want=false; au.pause(); } paint(); } else step(k); }); } return l; }
+function paint(){ if(!au) return; const p=P[cur], l=box(), n=p&&p.w.length, st=say||(p?'الوجه '+AR(wj+1)+' من '+AR(n):'الوصل بين السورتين'), y=YTS(clip), sec=Math.floor(au.currentTime||at);
+  const sig=[st,want,y&&Math.floor(sec/5),cur<0].join('|'); if(l.dataset.g===sig) return; l.dataset.g=sig;
+  l.innerHTML='<div class="s"><span role="status">'+st+'</span>'+(y?'<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+y+'&amp;t='+sec+'s">الحلقة في يوتيوب</a>':'')+'<button data-l="x" style="min-height:30px;padding:0 12px;font-size:14px">إنهاء</button></div><div class="r"><button data-l="-1">السابق</button><button data-l="0">أعد الوجه</button><button class="go" data-l="p">'+(want?'إيقاف':'متابعة')+'</button><button data-l="1">التالي</button></div>'; }
+const url=c=>BASE+encodeURIComponent(J.c[c-1]);
+function run(){ const q=au.play(); if(q&&q.catch) q.catch(e=>{ if(e&&e.name==='NotAllowedError'){ want=false; paint(); } }); }
+function seek(c,t){ at=t; if(c===clip&&au.readyState>0&&!au.error){ au.currentTime=t; run(); return; } clip=c; tries=0; seekTo=t; say='جارٍ التحميل…'; au.src=url(c); run(); }
+function make(){ if(au) return; if(window.hush) hush('jam'); au=new Audio(); au.preload='auto';
+  au.addEventListener('loadedmetadata',()=>{ if(seekTo!=null){ if(seekTo>0.3) au.currentTime=seekTo; seekTo=null; } });
+  au.addEventListener('playing',()=>{ say=''; tries=0; paint(); });
+  au.addEventListener('waiting',()=>{ say='جارٍ التحميل…'; paint(); });
+  au.addEventListener('timeupdate',tick);
+  au.addEventListener('pause',()=>{ if(au&&!au.ended&&want&&!au.seeking&&au.readyState>2){ want=false; paint(); } });
+  au.addEventListener('ended',()=>{ const n=P.findIndex(p=>p.c>clip); if(cur<0||n<0){ stop(); return; } go(n,0); });
+  au.addEventListener('error',()=>{ if(!au||!au.getAttribute('src')) return; at=au.currentTime||at; if(++tries<4){ const a=au,c=clip,t=at; setTimeout(()=>{ if(au===a&&clip===c){ seekTo=t; au.src=url(c); if(want) run(); } },1500*tries); return; } want=false; say='تعذّر فتح الصوت، فتأكد من الاتصال بالإنترنت.'; clip=0; paint(); }); }
+// ينتقل إلى الوجه w من المقطع i، وتُعرض بنود ذلك المقطع
+function go(i,w){ const p=P[i]; if(!p) return; want=true; show(i,w); seek(p.c,Math.max(0,p.w[w].t-0.25)); paint(); }
+function show(i,w){ if(i!==cur){ cur=i; map=null; const p=P[i], a=ay(p.s), b=ay(p.e), o={s:a[1],a1:a[2],w1:p.s-a[0],a2:b[2],w2:p.e-b[0]===b[3]-1?null:p.e-b[0]}, s=S(); wj=w; if(['s','a1','w1','a2','w2'].some(k=>o[k]!==s[k])){ own=true; try{ window.Jam._.set(o); } finally { own=false; } } else drawn(); } if(wj!==w){ wj=w; mark(); } }
+function tick(){ if(!au||au.seeking||seekTo!=null) return; if(!$d().open){ stop(); return; } const t=au.currentTime; at=t; if(cur<0){ paint(); return; } let i=cur,w=wj; const next=()=>w+1<P[i].w.length?[i,w+1]:P[i+1]&&P[i+1].c===clip?[i+1,0]:null; for(let n;(n=next())&&P[n[0]].w[n[1]].t<=t+0.15;){ i=n[0]; w=n[1]; } if(i!==cur||w!==wj) show(i,w); paint(); }
+function step(k){ k=+k; if(cur<0){ if(!k){ want=true; au.currentTime=0; run(); } return; } let i=cur,w=wj+k; if(w<0){ if(!P[i-1]) return; i--; w=P[i].w.length-1; } else if(w>=P[i].w.length){ if(!P[i+1]) return; i++; w=0; } go(i,w); }
+// بنود البرنامج في المقطع نفسه؛ فإن وافقت أوجه القارئ عددًا وترتيبًا عُلِّم البند الذي يقرؤه
+function drawn(){ if(!au||cur<0||own) return; const R=window.Jam._.R(), p=P[cur]; map=null; if(R&&!R.view&&R.words.length===p.e-p.s+1&&!window.Jam._.MASK()){ const h=p.w.map(x=>x.s-p.s), f=R.items.map(x=>x.from); if(h.length===f.length&&h.every((x,i)=>x<=f[i]+1&&x>=f[i]-4)) map=1; } mark(); }
+function mark(){ const d=$d(), p=P&&P[cur]; d.querySelectorAll('.ly').forEach(x=>x.classList.remove('ly')); if(!au||!p) return; const q=p.w[wj]; d.querySelectorAll('#jamT span[data-w]').forEach(x=>{ const [a,w]=x.dataset.w.split(':').map(Number), g=pos(S().s,a,w); if(g>=q.s&&g<=q.e) x.classList.add('ly'); }); if(map){ const it=d.querySelector('#jamO .it[data-n="'+wj+'"]'); if(it){ it.classList.add('ly'); try{ it.scrollIntoView({block:'nearest'}); }catch(e){} } } }
+function play(){ make(); want=true; say='جارٍ التحميل…'; load().then(()=>{ if(!au) return; bar(); const g=start(), i=find(g); if(i<0||P[i].s-g>60){ stop(); note('لم يُعرف موضع هذه الآية في ختمته بعد.'); return; } let w=P[i].w.findIndex(x=>x.s<=g&&g<=x.e); go(i,Math.max(0,w)); }).catch(()=>{ stop(); note('تعذّر التحميل، فتأكد من الاتصال بالإنترنت.'); }); }
+function note(t){ const e=$d().querySelector('#jamS button.go'); if(e) e.textContent=t; }
+function wasl(){ load().then(()=>{ const v=J.v[S().s]; if(!v) return; make(); want=true; cur=-1; wj=-1; bar(); seek(v[0],v[1]); paint(); }).catch(()=>{}); }
+function stop(){ if(au){ const a=au; au=null; try{ a.pause(); a.removeAttribute('src'); a.load(); }catch(e){} } clip=0; cur=-1; wj=-1; want=false; say=''; seekTo=null; map=null; const d=$d(); if(d){ const l=d.querySelector('#jamL'); if(l) l.remove(); d.querySelectorAll('.ly').forEach(x=>x.classList.remove('ly')); if(d.open) bar(); } }
+// اختار هو مقطعًا آخر والصوت يعمل: ينتقل القارئ إليه
+function changed(){ bar(); if(au&&!own){ if(P&&S().m!==window.Jam._.KUB){ const g=start(), p=P[cur]; if(cur>=0&&p&&g>=p.s&&g<=p.e) return; const i=find(g); if(i>=0) go(i,0); } } }
+return {changed,drawn,stop,_:{load,P:()=>P,find,st:()=>({cur,wj,clip,want,say,map,t:au&&au.currentTime}),go}};
 })();
 /* اختبار القراءات (الجزء الرابع من طلبه: «نعم، بهذا الترتيب»): أسئلة من بيانات الجمع نفسها، وشاهد كل جواب من المتن.
    ثلاثة أسئلة: كيف يقرأ فلان هذه الكلمة، ومن يقرؤها هكذا، وما البند التالي في الجمع. */
