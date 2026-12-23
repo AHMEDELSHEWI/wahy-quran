@@ -47,7 +47,7 @@
     const f=$('riwTop')&&$('riwTop').firstElementChild, rt=((f||$('riwTop')||{}).textContent||'').replace(/\s+/g,' ');
     const r=rt.replace(/^.*?الرواية:\s*/,'').split(/\s+عن\s|\s*من طريق/)[0].trim();
     const tayOn=/^مصاحف التيسير/.test(((document.querySelector('.riwtop')||{}).textContent||'').trim());   // Taysir really on the screen, not only chosen
-    const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(tayOn?'التيسير':'ضمرة'):'١٤٠٥';
+    const vs=v.v==='imgtaj'?'التجويد':v.v==='imgvec'?'١٤٠٥ بخط حادّ':v.v==='imgriw'?(tayOn?'التيسير':'ضمرة'):'١٤٠٥';
     mb.innerHTML=BOOK+'<span></span>'; mb.lastChild.textContent=(r?r+'، ':'')+vs; }
   function sheet(){ const s=$('musS'), on=hasTay()&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'; s.hidden=!on;
     const shown=RS();   /* the highlight shows his choice; while a Taysir file is not on the phone yet, a line over the page says so (index.html tayBar) */

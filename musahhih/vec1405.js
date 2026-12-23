@@ -7,8 +7,8 @@
    Vec1405.page(p, ratio)     {svg, W, H, rows, items} for a screen whose width / height is ratio
    Vec1405.words(s, a, p)     the shapes of one ayah in order, for a picture of it */
 (function(){
-  const BASE=(()=>{ try{ return new URL('data/m5/',document.currentScript.src).href; }catch(e){ return 'data/m5/'; } })(), VER='3';
-  const url=n=>BASE+n+'?v='+VER;
+  const BASE=(()=>{ try{ return new URL('data/m5/',document.currentScript.src).href; }catch(e){ return 'data/m5/'; } })(), VER='3', AVER='1';
+  const url=n=>BASE+n+'?v='+(/^\d/.test(n)?VER:VER+AVER);
   async function bytes(n){ const r=await fetch(url(n)); if(!r.ok) throw new Error('http '+r.status); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
   // lines (json) then five streams: advances, counts, on-curve bits, x steps, y steps
   function parse(u){ const dv=new DataView(u.buffer,u.byteOffset); let o=dv.getUint32(0,true)+4; const L=JSON.parse(new TextDecoder().decode(u.subarray(4,o))), S=[];
@@ -62,7 +62,7 @@
   // the ayah's number: the program's own rosette, and in the middle of it the digits as the Complex's font writes them
   const ROS=0.8; function num(it,g,k){ const r=ring(g), n=r.nb, R=32.5*ROS, cx=it.x+(r.c?r.c[0]:(g.b[0]+g.b[2])/2)*k, cy=it.y+(r.c?r.c[1]:0)*k; if(!n) return at(it.x,it.y,k,g.d); const w=(n[2]-n[0])*k, h=(n[3]-n[1])*k, s=k*Math.min(1.12,1.78*R/Math.hypot(w,h*0.8)), mx=(n[0]+n[2])/2, my=(n[1]+n[3])/2;
     return '<use href="#ay" transform="translate('+cx.toFixed(2)+' '+cy.toFixed(2)+') scale('+ROS+')"/>'+at(cx-mx*s,cy-my*s,s,r.num,'fill="#10261d" '); }
-  async function page(p,ratio){ const o=await layout(p,ratio), [NG,AY,BD,CS]=await Promise.all([names(),art('ayah'),o.heads.length?band():null,o.op?art('crest'):null]), sur=o.heads.some(h=>h.t==='S');
+  async function page(p,ratio,bare){ const o=await layout(p,ratio), [NG,AY,BD,CS]=await Promise.all([names(),art('ayah'),o.heads.length?band():null,o.op?art('crest'):null]), sur=o.heads.some(h=>h.t==='S');
     let h='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+Math.round(o.H)+'" viewBox="0 0 '+W+' '+o.H.toFixed(2)+'"><defs><g id="ay">'+AY.g+'</g>'+(sur?'<g id="band">'+BD.g+'</g>':'')+(CS?'<g id="crest">'+CS.g+'</g>':'')+'</defs><rect width="100%" height="100%" fill="#fff"/>';
     if(o.op){ const y0=o.heads[0].y0, y1=o.H-300*CR-22, a=26, b=W-26; // the frame of the opening pages
       const rail=(x,w,c)=>'<rect x="'+x+'" y="'+(y0+BH-6).toFixed(1)+'" width="'+w+'" height="'+(y1-y0-BH+12).toFixed(1)+'" fill="'+c+'"/>';
@@ -71,13 +71,17 @@
     else { const s=0.0098, yc=o.hd*0.52, S=[...new Set(o.items.map(z=>+z.k.split(':')[0]))], J=line(NG,[116,116+juz(p)],s,9), Q=line(NG,[0].concat(S.slice(0,3)),s,9), D=line(NG,digits(p),0.0205,1), c='#7c5a1c';
       h+=J.put(W-34,yc,c)+Q.put(34+Q.w,yc,c)+D.put(W/2+D.w/2,o.H-o.P*FT*0.5,c); }
     for(const e of o.heads) h+=head(e,NG,BD,o.k,o.P);
-    for(const it of o.items){ const g=o.G[it.i]; h+=it.t==='n'?num(it,g,o.k):at(it.x,it.y,o.k,g.d,it.t==='h'||it.t==='j'?'fill="'+STAR+'" ':''); }
+    for(const it of o.items){ if(bare&&(it.t==='w'||it.t==='s')) continue; const g=o.G[it.i]; h+=it.t==='n'?num(it,g,o.k):at(it.x,it.y,o.k,g.d,it.t==='h'||it.t==='j'?'fill="'+STAR+'" ':''); }
     o.svg=h+'</svg>'; return o; }
+  // every word and ayah number with its place, in the form the program's page view uses; a basmala line stands as B:surah
+  function spots(o){ const out=[], R=o.rows; let hi=0; const H=o.heads.slice(); o.items.forEach((z,n)=>{ while(H[hi]&&H[hi].row<z.row){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } const [y0,y1]=R[z.row]; if(z.t==='n') out.push({k:z.k,w:-1,x0:z.x,x1:z.x1,y0,y1}); else if(z.t==='w'){ const s=o.items[n+1]&&o.items[n+1].t==='s'?o.items[n+1].x:z.x; if(z.w2){ out.push({k:z.k,w:z.w,x0:z.xm,x1:z.x1,y0,y1},{k:z.k,w:z.w2,x0:s,x1:z.xm,y0,y1}); } else out.push({k:z.k,w:z.w,x0:s,x1:z.x1,y0,y1}); } }); while(hi<H.length){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } return out; }
+  const bas=(o,h)=>{ const n=o.L[h.row]; const S=o.items.find(z=>z.row>h.row); return {k:'B:'+(n&&n[1]||S&&S.k.split(':')[0]),w:0,x0:null,x1:null,y0:h.y0,y1:h.y1}; };
+  const itemPath=(o,it,a)=>at(it.x,it.y,o.k,o.G[it.i].d,a);
   // pages as pictures the page view can use at once; a few stay ready around the open one
-  const U=new Map(), key=(p,r)=>p+':'+(r?r.toFixed(3):'0');
-  function pic(p,ratio){ const k=key(p,ratio); let e=U.get(k); if(!e){ e={p}; e.q=page(p,ratio).then(async o=>{ const u=URL.createObjectURL(new Blob([o.svg],{type:'image/svg+xml'})), im=new Image(); im.src=u; try{ await im.decode(); }catch(x){} delete o.svg; return e.v={url:u,im,W:o.W,H:Math.round(o.H),rows:o.rows,o}; }); e.q.catch(()=>U.delete(k)); U.set(k,e); } return e.q; }
-  const ready=(p,ratio)=>{ const e=U.get(key(p,ratio)); return e&&e.v||null; };
+  const U=new Map(), key=(p,r,b)=>p+':'+(r?r.toFixed(3):'0')+(b?':b':'');
+  function pic(p,ratio,bare){ const k=key(p,ratio,bare); let e=U.get(k); if(!e){ e={p}; e.q=page(p,ratio,bare).then(async o=>{ const u=URL.createObjectURL(new Blob([o.svg],{type:'image/svg+xml'})), im=new Image(); im.src=u; try{ await im.decode(); }catch(x){} delete o.svg; return e.v={url:u,im,W:o.W,H:Math.round(o.H),rows:o.rows,items:spots(o),o}; }); e.q.catch(()=>U.delete(k)); U.set(k,e); } return e.q; }
+  const ready=(p,ratio,bare)=>{ const e=U.get(key(p,ratio,bare)); return e&&e.v||null; };
   function trim(p,shown){ for(const [k,e] of U) if(e.v&&Math.abs(e.p-p)>3&&e.v.url!==shown){ URL.revokeObjectURL(e.v.url); U.delete(k); } }
   async function words(s,a,p){ const {L,G}=await load(p), o=[]; for(const l of L) if(Array.isArray(l[0])) for(const g of l) if(g[2]===s&&g[3]===a){ const q=G[g[0]]; o.push({kind:g[1],w:g[4],adv:q.adv,b:q.b,d:q.d,ring:g[1]==='n'?ring(q):null}); } return o; }
-  window.Vec1405={ok:typeof DecompressionStream!=='undefined',load,layout,page,pic,ready,trim,words,names,band,art,ring,url,VER,colors:{INK,RING,DISC,STAR}};
+  window.Vec1405={ok:typeof DecompressionStream!=='undefined',load,layout,page,pic,ready,trim,words,names,band,art,ring,itemPath,url,VER,colors:{INK,RING,DISC,STAR}};
 })();
