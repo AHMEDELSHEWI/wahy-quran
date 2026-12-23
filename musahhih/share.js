@@ -4,7 +4,7 @@
    وغيرها لا نص مكتوبًا له، فالصورة برواية حفص ومكتوب عليها ذلك. */
 window.AyahShare = (() => {
   'use strict';
-  const V = '?v=1', W = 1600, AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const V = '?v=2', W = 1600, AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const C = () => window.MushafCtx, name = s => C().D().names[s - 1] || '';
   const OWN = ['warsh', 'qalun', 'duri_abi_amr', 'susi', 'shuba', 'bazzi', 'qunbul'];
@@ -22,7 +22,7 @@ window.AyahShare = (() => {
   // كلمات النطاق: [{t: النص، f: الخط، k: 'w' كلمة | 's' علامة تلحق ما قبلها | 'n' رقم آية، x: نقاط شاردة تُحجب}]
   async function words(riw, s, from, to) { const T = [];
     if (OWN.includes(riw)) { const [d] = await Promise.all([data(riw), font('kf-' + riw, 'fonts/riw/' + riw + '.woff2')]);
-      for (let a = from; a <= to; a++) { for (const w of d.s[s - 1][a - 1].split(' ')) if (w) T.push({ t: w, f: 'kf-' + riw, k: 'w' }); T.push({ k: 'n', n: a }); }
+      for (let a = from; a <= to; a++) { for (const w of d.s[s - 1][a - 1].split(' ')) if (w) T.push({ t: w, f: 'kf-' + riw, k: w === '۩' ? 's' : 'w' }); T.push({ k: 'n', n: a }); }
       T.bold = .011; T.kf = 1; return T; }
     try { const d = await data('qcf'), P = new Set();
       for (let a = from; a <= to; a++) { const x = d.s[s - 1][a - 1], p = x.match(/^\d+/)[0], g = [...x.slice(p.length)], f = 'qcf' + p.padStart(3, '0'), sp = d.speck[p] || {}; P.add(p); let sg = false;
@@ -36,7 +36,7 @@ window.AyahShare = (() => {
   // وحدات لا تنفصل: الكلمة وعلامتها، والكلمة الأخيرة ورقم آيتها
   function units(T, size) { const U = [], gap = size * (T.qcf ? .11 : .27); probe.direction = 'rtl';
     for (const t of T) { if (t.k === 'n') t.w = size * .98; else { probe.font = size + 'px "' + t.f + '"'; t.w = probe.measureText(t.t).width; }
-      const u = U[U.length - 1]; if (u && (t.k === 's' || t.k === 'n')) { const g = t.k === 'n' ? size * (T.qcf ? .04 : .16) : 0; u.p.push([t, u.w + g]); u.w += g + t.w; if (t.k === 'n') u.end = 1; } else U.push({ p: [[t, 0]], w: t.w }); }
+      const u = U[U.length - 1]; if (u && (t.k === 's' || t.k === 'n')) { const g = t.k === 'n' ? size * (T.qcf ? .06 : .16) : T.qcf ? 0 : size * .2; u.p.push([t, u.w + g]); u.w += g + t.w; if (t.k === 'n') { u.end = 1; if (T.qcf) u.w += size * .1; } } else U.push({ p: [[t, 0]], w: t.w }); }
     U.gap = gap; return U; }
   // أقل عدد من السطور، ثم أعدل توزيع لها
   function lines(U, max) { const n = U.length, g = U.gap, pre = [0]; for (const u of U) pre.push(pre[pre.length - 1] + u.w + g); const wid = (i, j) => pre[j] - pre[i] - g;
