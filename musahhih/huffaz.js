@@ -47,8 +47,10 @@ function none(p){ stage(false); LN.innerHTML=''; S._f=null;
   NT.innerHTML=files&&files.length?'هذه الصفحة ليست في ملفك.<br>'+pick('اختر ملفًا آخر'):'نشر الناشر على موقعه الأجزاء الثلاثة الأولى وحدها. لتُفتح هذه الصفحة اختر ملف المصحف من جهازك مرة واحدة.<br>'+pick('اختر ملف PDF')+'<br><button type="button" class="hzb" data-hz="pub">تصفّح الأجزاء الثلاثة</button>'; }
 
 // ---------- the publisher's own frame ----------
-function frame(q,i){ let f=FR.get(q.id); if(!f){ f=document.createElement('iframe'); f.title=NAME+'، من موقع الناشر'; f.referrerPolicy='no-referrer'; f.style.width=FW+'px'; f.addEventListener('load',()=>setTimeout(()=>{ f._ok=1; if(S._f===f) wait(false); },900)); f.src='https://drive.google.com/file/d/'+q.id+'/preview'; f.style.visibility='hidden'; FR.set(q.id,f); S.prepend(f); }
-  const h=Math.min(q.n,i+3)*STEP; if(!(f._h>=h)){ f._h=h; f.style.height=h+'px'; } return f; }   // (it draws only what it is tall enough to hold: the pages up to a little past the one wanted)
+function frame(q,i){ let f=FR.get(q.id); if(!f){ f=document.createElement('iframe'); f.title=NAME+'، من موقع الناشر'; f.referrerPolicy='no-referrer'; f.style.width=FW+'px'; f.addEventListener('load',()=>{ f._ld=1; soon(f,2600); }); f.src='https://drive.google.com/file/d/'+q.id+'/preview'; f.style.visibility='hidden'; FR.set(q.id,f); S.prepend(f); }
+  const h=Math.min(q.n,i+3)*STEP; if(!(f._h>=h)){ const far=f._h&&i*STEP>=f._h; f._h=h; f.style.height=h+'px'; if(far&&f._ld) soon(f,1500); } return f; }   // (it draws only what it is tall enough to hold: the pages up to a little past the one wanted)
+// (until its pictures come the frame shows the viewer's own dark ground: white stands over it for that moment)
+function soon(f,ms){ f._ok=0; clearTimeout(f._w); f._w=setTimeout(()=>{ f._ok=1; if(S._f===f) wait(false); },ms); }
 function wait(on,t){ const w=S.querySelector('.hzw'); w.hidden=!on; if(on) w.textContent=t||'جارٍ فتح الصفحة…'; }
 function fromPub(q,p){ stage(true); wipeOn(); const i=p-q.a+q.pre; if(!navigator.onLine&&!FR.has(q.id)){ stage(false); LN.innerHTML=''; NT.textContent='تحتاج هذه الصفحة إلى الإنترنت.'; S._f=null; return; }
   const f=frame(q,i); FR.forEach(x=>x.style.visibility=x===f?'':'hidden'); S._f=f; S._i=i; size(); wait(!f._ok); LN.innerHTML='<span>من موقع الناشر، دار الحفاظ</span>'+pick('ملفي');
