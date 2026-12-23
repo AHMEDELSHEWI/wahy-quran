@@ -44,7 +44,7 @@ window.Gharib = (() => {
     return m;
   }
   function tidy(m, b) {
-    m = String(m || '').normalize('NFC').replace(/\u0640/g, '').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '').replace(/\s+/g, ' ').trim();
+    m = String(m || '').normalize('NFC').replace(/&nbsp;/g, ' ').replace(/\u0640/g, '').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '').replace(/\s+/g, ' ').trim();
     m = m.replace(/\{/g, '﴿').replace(/\}/g, '﴾').replace(/"([^"]*)"/g, '«$1»').replace(/"/g, '');
     m = m.replace(/\s*[-–—]\s*صل[^\s]*\s+ال[^\s]*\s+ع[^\s]*\s+و[^\s]*\s*[-–—]\s*/g, ' ﷺ ').replace(/\s*[-–—]\s*(ع[^\s]*\s+السل[^\s]*|عليهما السلام)\s*[-–—]\s*/g, ' $1 ');
     m = m.replace(/\s*[-–—]\s*((?:رضي|عليهم)[^-–—]{4,40}?)\s*[-–—]\s*/g, ' $1 ').replace(/\s*[-–—]\s*((?:عَ?لَ?يْ?هِ?مَ?ا|رَ?ضِ?يَ?)\s[^-–—]{4,60}?)\s*[-–—]\s*/g, ' $1 ');
@@ -74,6 +74,13 @@ window.Gharib = (() => {
       if (a[0] === '=') { if (e.m === a.slice(1)) { if (z) e.m = z; else e.h = 2; hit(); } continue; }
       if (a[0] === '#') { const top = a[1] === '^', y = a.slice(top ? 2 : 1); if (top ? e.t.startsWith(y) : e.t.includes(y)) { e.t = e.t.replace(y, z); hit(); } continue; }
       const end = a.endsWith('$'), x = esc(end ? a.slice(0, -1) : a), R = new RegExp((e.b === 208 ? '(^|[^' + LT + '])' : '()') + x + (end ? '$' : e.b === 208 ? '(?![' + LT + '])' : ''), 'g'), t = e.m.replace(R, (q, p) => p + z); if (t !== e.m) { e.m = t; hit(); } } }
+  // 1424 (كلمات القرآن): the same list, looked up without the vowel signs, whole words only ; then the slips the typed copy repeats
+  function own24(e, k) { for (const [a, z, id] of OW.get('1424|' + k) || []) {
+      if (a[0] === '#') { const y = a.slice(1); if (bare(e.t).includes(y)) { e.t = bare(e.t).replace(y, z); LOG.own.set(id, LOG.own.get(id) + 1); } continue; }
+      const R = new RegExp('(^|[^' + LT + '])[' + HK + ']*' + [...a].map(c => c === ' ' ? '\\s+' : esc(c) + '[' + HK + ']*').join('') + '(?![' + LT + '])', 'g'), t = e.m.replace(R, (q, p) => p + z); if (t !== e.m) { e.m = t; LOG.own.set(id, LOG.own.get(id) + 1); } } }
+  const S24 = new Map((FIX.spell24 || '').normalize('NFC').split('|').filter(Boolean).map(p => p.split('>')));
+  function copy24(m) { return m.replace(/[\u0621-\u0652\u0670]+/g, t => { const z = S24.get(bare(t)); if (!z) return t; LOG.own.set('24 ' + bare(t), (LOG.own.get('24 ' + bare(t)) || 0) + 1); return z; })
+    .replace(/([^.\s])\.\s*(?=[^\s.)»])/g, '$1، ').replace(/(^|\s)و\s+«/g, '$1و«').replace(/([\u0621-\u0652])\(/g, '$1 (').replace(/\)(?=[\u0621-\u064A])/g, ') '); }
   const T_ = new Map(), W_ = new Map(), H_ = new Map(); const push = (M, k, v) => { if (!M.has(k)) M.set(k, []); M.get(k).push(v); };
   FIX.text.forEach((r, i) => push(T_, r[0] + '|' + r[1], [r, i])); FIX.hold.forEach((r, i) => push(H_, r[0] + '|' + r[1], [r, i]));
   const holds = (t, w) => { const n = norm(w); return norm(t).split(/\s+/).some(x => x === n || strip(x) === n || strip(x) === strip(n)); };
@@ -81,6 +88,7 @@ window.Gharib = (() => {
     if (OLD.has(e.b)) e.m = older(e.m, e.b);
     e.m = tidy(e.m, e.b); e.t = tidy(e.t, 0);
     if (OLD.has(e.b)) { const s = +k.split(':')[0]; if (e.b === 208 && s > 1 && s < 22) e.m = e.m.replace(/[\u0621-\u0652\u0670]+/g, t => spell(t, k)); own(e, k); }
+    if (e.b === 1424) { own24(e, k); e.m = copy24(e.m); }
     if (e.b === 491) {
       e.m = e.m.replace(/فيِ(?![\u0600-\u06FF])/g, 'فِي').replace(/[\u0621-\u0652\u0670]+/g, t => { if (MK.has(t)) { LOG.marks.set(t, k); return MK.get(t); } return hamza(t, k); });
       for (const [a, z] of VW.get(k) || []) if (e.m.includes(a)) { e.m = e.m.split(a).join(z); LOG.vowel.add(k + ' ' + a); }
