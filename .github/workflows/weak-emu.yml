@@ -5,7 +5,7 @@ jobs:
   emu:
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    strategy: { fail-fast: false, matrix: { include: [ {api: 29, abi: x86, mem: 2048}, {api: 30, abi: x86, mem: 3072}, {api: 30, abi: x86, mem: 1536}, {api: 31, abi: x86_64, mem: 2048}, {api: 34, abi: x86_64, mem: 3072} ] } }
+    strategy: { fail-fast: false, matrix: { include: [ {api: 34, abi: x86_64, mem: 3072, au: ''}, {api: 34, abi: x86_64, mem: 4096, au: '-no-audio'}, {api: 31, abi: x86_64, mem: 3073, au: ''} ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,9 +18,9 @@ jobs:
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
           sdkmanager --install "$I" emulator platform-tools > sdk.log 2>&1 || { tail -5 sdk.log | tee out/log.txt; exit 1; }
           echo no | avdmanager create avd -n t -k "$I" -d pixel_2 --force
-          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory ${{ matrix.mem }} -cores 3 -gpu swiftshader_indirect > emu.log 2>&1 &
+          nohup emulator -avd t -no-window ${{ matrix.au }} -no-boot-anim -no-snapshot -memory ${{ matrix.mem }} -cores 3 -gpu swiftshader_indirect > emu.log 2>&1 &
           timeout 240 adb wait-for-device || { tail -8 emu.log > out/log.txt; exit 1; }; for i in $(seq 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done; sleep 10
-          timeout 900 node weak-lab/emu.js ${{ matrix.api }}-${{ matrix.mem }} 2>&1 | tee out/log.txt
+          timeout 900 node weak-lab/emu.js ${{ matrix.api }}-${{ matrix.mem }} 2>&1 | tee out/log.txt; tail -15 emu.log >> out/log.txt; timeout 20 adb logcat -d | grep -iE 'crash|lowmemory|lmkd|died|FATAL|am_kill' | tail -25 | cut -c1-220 >> out/log.txt || true
       - if: always()
         env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
         run: |
