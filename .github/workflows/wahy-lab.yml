@@ -1,0 +1,17 @@
+name: wahy-lab
+on: { push: { branches: [ lab-wahy ] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          mkdir -p out; timeout 1500 bash wahy-lab/job.sh > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; tail -c 5000 out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "wahy-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-wahy-out

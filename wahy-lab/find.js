@@ -1,0 +1,11 @@
+// archive.org: books of his list that the library lacks; which reference books can be searched inside; sizes of the Taysir files
+const fs=require('fs'), E=encodeURIComponent, J=async(u,t=25000)=>{ const r=await fetch(u,{signal:AbortSignal.timeout(t)}); return r.json(); };
+const pool=async(L,n,f)=>{ let i=0; await Promise.all(Array.from({length:n},async()=>{ while(i<L.length){ const k=i++; try{ await f(L[k],k); }catch(e){ console.log('ERR '+JSON.stringify(L[k]).slice(0,120)+' '+e.message); } } })); };
+(async()=>{
+ const Q=['طيبة النشر إيهاب فكري','متن طيبة النشر تحقيق إيهاب','الزهور الندية','الزهور الندية الشاطبية','متن الشاطبية الغامدي','حرز الأماني علي الغامدي','التسهيل لقراءات التنزيل','خاروف القراءات','محمد فهد خاروف','المزهر في شرح الشاطبية','المزهر الشاطبية والدرة','الموضح في جمع','جمع الجمع القراءات السبع','الوافي في شرح الشاطبية','الوسيط في شرح الشاطبية','الوسيط الشاطبية','اليسرى في تيسير القراءات','اليسرى القراءات العشر الصغرى','تسهيل الشاطبية','تقريب المعاني حرز الأماني','شرح الشاطبية السيوطي','شرح شعلة على الشاطبية','كنز المعاني شعلة','متن الربيع رموز القراء','ربح المريد','ربح المريد الشاطبية الإبياري','أصول القراءات العشر من الشاطبية','رموز الشاطبية والدرة'];
+ const F={}; await pool(Q,5,async q=>{ const j=await J('https://archive.org/advancedsearch.php?q='+E('('+q.split(' ').map(w=>'title:('+w+')').join(' AND ')+') AND mediatype:texts')+'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=item_size&fl[]=imagecount&fl[]=publicdate&fl[]=downloads&rows=25&output=json'); F[q]=j.response.docs; });
+ for(const q of Q){ console.log('## '+q+' '+(F[q]||[]).length); for(const d of F[q]||[]) console.log('   '+d.identifier+' | '+String(d.title).slice(0,120)+' | '+(d.creator||'')+' | '+Math.round((d.item_size||0)/1e6)+'MB | '+(d.imagecount||'')+' | '+(d.downloads||0)); }
+ console.log('==== TAYSIR');
+ const html=fs.readFileSync('musahhih/index.html','utf8'), T=[...new Set([...html.matchAll(/'taysir:(\w+)'/g)].map(m=>m[1]))];
+ for(const t of T.slice(0,3)) try{ const r=await fetch('https://www.alwa7y.com/downloads/'+t+'.pdf',{method:'HEAD',redirect:'manual',signal:AbortSignal.timeout(20000)}); console.log(t,r.status,r.headers.get('content-length'),r.headers.get('content-type'),r.headers.get('location')||''); }catch(e){ console.log(t,'ERR',e.message); }
+})();
