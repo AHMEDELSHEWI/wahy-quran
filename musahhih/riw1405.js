@@ -11,18 +11,23 @@
   const K0=1148/57800, FS=74, SW=0.9, GL=492, GR=-60;
   const FD={soon:1,family:'KFGQPC DOORI 1405',font:'fonts/riw/duri_abi_amr.woff2?v=1'};
   // two pages, munfasil short or of four, as he chose it; before he chooses, the Complex's own (own)
-  const two=(nm,k,own,red)=>({...FD,nm,red,data:v=>'data/riw1405/'+k+'-'+v+'.json?v=1',ways:['q','t'],way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf(k)||{}; }catch(e){} return w.munfasil==='tawassut'?'t':w.munfasil==='qasr'?'q':own; }});
+  // each wajh that changes the page is a mushaf of its own, and the page says which one it is (his words, Dec 24: «كل وجه من الروايات له مصحفه»): name()
+  const WJ=k=>{ try{ return G0.RiwX.wajhOf(k)||{}; }catch(e){ return {}; } }, MF={q:'قصر المنفصل',t:'توسط المنفصل'};
+  const two=(nm,k,own,red)=>({...FD,nm,red,books:[[MF.q,{munfasil:'qasr'}],[MF.t,{munfasil:'tawassut'}]],def:{munfasil:own==='q'?'qasr':'tawassut'},name:w=>MF[w],about:'المد المنفصل على وجهك المختار، والترقيم بعدّ هذه الرواية: ٦٢١٧ آية.',data:v=>'data/riw1405/'+k+'-'+v+'.json?v=1',ways:['q','t'],way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf(k)||{}; }catch(e){} return w.munfasil==='tawassut'?'t':w.munfasil==='qasr'?'q':own; }});
   const one=(nm,k,red)=>({...FD,nm,red:red||'الأحمر: ما خالف حفصًا سوى المد والصلة',data:'data/riw1405/'+k+'.json?v=1'});
-  const LIST={shuba:{nm:'شعبة',family:'KFGQPC SHOUBA Uthmanic Script',data:'data/riw1405/shuba.json?v=3',font:'fonts/riw/shuba.woff2?v=1'},
+  const LIST={shuba:{nm:'شعبة',family:'KFGQPC SHOUBA Uthmanic Script',data:'data/riw1405/shuba.json?v=4',font:'fonts/riw/shuba.woff2?v=1'},
     /* Qalun (his ask, Dec 24: «ابدأ بقالون»). The page is the Complex's own print of him: munfasil short, mim al-jam' with sukun; the reader who chose tawassut or
        silah in his awjuh sees that way instead. Written in the marks of the 1405 page, so in the font of the Complex's al-Duri text, which has them all. The ayat are
        numbered in his count (6214); inside, a word keeps its Hafs address, so that a tap, the hiding and the recitation find it */
-    qalun:{nm:'قالون',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/qalun-'+v+'.json?v=2',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['qs','ts','ql','tl'],red:'الأحمر: ما خالف حفصًا سوى المد والصلة',
+    qalun:{nm:'قالون',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/qalun-'+v+'.json?v=2',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['qs','ts','ql','tl'],def:{munfasil:'qasr',silah:'sukun'},books:[['قصر المنفصل وسكون الميم',{munfasil:'qasr',silah:'sukun'}],['قصر المنفصل وصلة الميم',{munfasil:'qasr',silah:'silah'}],['توسط المنفصل وسكون الميم',{munfasil:'tawassut',silah:'sukun'}],['توسط المنفصل وصلة الميم',{munfasil:'tawassut',silah:'silah'}]],
+      name:w=>MF[w[0]]+(w[1]==='l'?' وصلة الميم':' وسكون الميم'),about:'المد المنفصل وميم الجمع على وجهك المختار، والترقيم بعدّ قالون: ٦٢١٤ آية. والأحمر لا يشمل المد ولا الصلة.',
       way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf('qalun')||{}; }catch(e){} return (w.munfasil==='tawassut'?'t':'q')+(w.silah==='silah'?'l':'s'); }},
     /* Warsh by way of al-Azraq (his word, Dec 24: go on through all the rawis, each wajh a mushaf of its own). t/f: the words of ya with two wajhs, with taqlil or with
        fath; 0/1: the madda drawn on the badal or not. Badal of 2 goes with fath, of 4 with taqlil, of 6 with either (al-Budur al-Zahira 1/45); before he chooses, the
        page is the Complex's own print of Warsh (t0). His ayat are 6214 too */
-    warsh:{nm:'ورش من طريق الأزرق',soon:1,family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/warsh-'+v+'.json?v=1',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['t0','t1','f0','f1'],red:'الأحمر: ما خالف حفصًا سوى المد والصلة',
+    warsh:{nm:'ورش من طريق الأزرق',not:()=>WJ('warsh').tariq==='asbahani',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/warsh-'+v+'.json?v=2',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['t0','t1','f0','f1'],def:{tariq:'azraq',yaa:'taqlil'},books:[['قصر البدل وفتح ذوات الياء',{tariq:'azraq',badal:'qasr'}],['توسط البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tawassut'}],['طول البدل وفتح ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'fath'}],['طول البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'taqlil'}]],
+      about:'مد البدل وذوات الياء على وجهك المختار، والترقيم بعدّ ورش: ٦٢١٤ آية. ومد اللين وترقيق الراءات وتغليظ اللامات لا تغيّر الرسم. والأحمر لا يشمل المد ولا الصلة.',
+      name:w=>{ const b=WJ('warsh').badal; return w==='f0'?'قصر البدل مع الفتح':w==='f1'?'طول البدل مع الفتح':w==='t1'?(b==='tul'?'طول البدل مع التقليل':'توسط البدل مع التقليل'):'تقليل ذوات الياء'; },
       way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf('warsh')||{}; }catch(e){} return !w.badal?'t0':w.badal==='qasr'?'f0':w.badal==='tul'&&w.yaa==='fath'?'f1':'t1'; }},
     // the Complex's own texts of al-Duri, al-Susi, al-Bazzi and Qunbul, which are written in the marks of the 1405 page already
     duri_abi_amr:two('الدوري عن أبي عمرو','duri_abi_amr','t','الأحمر: ما خالف حفصًا سوى المد'),
@@ -65,13 +70,17 @@
   const RED='#c0231a', CK='mus.diffCol'; const colour=v=>{ try{ if(v){ localStorage.setItem(CK,v); return v; } return localStorage.getItem(CK)==='black'?'black':'red'; }catch(e){ return v||'red'; } };
   // a picture of a page (an svg in an <img>) sees none of the page's fonts, so the font goes inside it, and only where a word needs it
   const OPEN={}, b64=u=>{ let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s); };
-  const foot=(nm,red,rt)=>(W,y,any)=>(red&&any?'<text x="34" y="'+(y+11).toFixed(1)+'" direction="rtl" text-anchor="end" xml:lang="ar" font-family="system-ui,\'Noto Naskh Arabic\',sans-serif" font-size="'+(rt?29:33)+'" fill="'+RED+'">'+(rt||'الأحمر: ما خالف حفصًا')+'</text>':'')+'<text x="'+(W-34)+'" y="'+(y+11).toFixed(1)+'" direction="rtl" text-anchor="start" xml:lang="ar" font-family="system-ui,\'Noto Naskh Arabic\',sans-serif" font-size="33" fill="#555">رواية '+nm+'، لم يراجعها شيخ بعد</text>';
+  const foot=(c,red,way)=>(W,y,any)=>{ const wn=way&&c.name?c.name(way):'', fs=wn?28:33; return (red&&any?'<text x="34" y="'+(y+11).toFixed(1)+'" direction="rtl" text-anchor="end" xml:lang="ar" font-family="system-ui,\'Noto Naskh Arabic\',sans-serif" font-size="'+fs+'" fill="'+RED+'">الأحمر: ما خالف حفصًا</text>':'')+'<text x="'+(W-34)+'" y="'+(y+11).toFixed(1)+'" direction="rtl" text-anchor="start" xml:lang="ar" font-family="system-ui,\'Noto Naskh Arabic\',sans-serif" font-size="'+fs+'" fill="#555">'+(wn?'مصحف '+c.nm+'، '+wn+'، لم يراجعه شيخ بعد':'رواية '+c.nm+'، لم يراجعها شيخ بعد')+'</text>'; };
   function open(key){ const [rw,way]=key.split('-'), c=LIST[rw]; if(!c) return Promise.reject(new Error('riw1405')); const e=OPEN[key]; if(e) return e.q; const o=OPEN[key]={}, get=async u=>{ const r=await fetch(u); if(!r.ok) throw new Error('http '+r.status); return r; };
     o.q=Promise.all([get(typeof c.data==='function'?c.data(way||c.way()):c.data).then(r=>r.json()),get(c.font).then(r=>r.arrayBuffer())]).then(async([D,B])=>{ const F=await new FontFace(c.family,B.slice(0)).load(); document.fonts.add(F); o.D=D;
-      const css='@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}', mk=r=>G0.Vec1405.make(words(D,{foot:foot(c.nm,r,c.red),mark:r?RED:'',css})); return o.v=[mk(false),mk(true)]; }).catch(x=>{ delete OPEN[key]; throw x; });
+      const css='@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}', mk=r=>G0.Vec1405.make(words(D,{foot:foot(c,r,way||(c.way?c.way():'')),mark:r?RED:'',css})); 
+      if(c.ways&&'serviceWorker' in navigator) setTimeout(()=>c.ways.forEach(w=>fetch(c.data(w)).catch(()=>{})),4000);   // the other ways of this rawi, so that each opens without internet too
+      return o.v=[mk(false),mk(true)]; }).catch(x=>{ delete OPEN[key]; throw x; });
     return o.q; }
-  const has=k=>!!(LIST[k]&&(!LIST[k].soon||/[?&]riwtest/.test(G0.location?G0.location.search:''))&&G0.Vec1405&&G0.Vec1405.ok);
-  const R=G0.Riw1405={words,open,has,LIST,colour,RED,cur:()=>'',red:()=>false};
+  const has=k=>!!(LIST[k]&&!(LIST[k].not&&LIST[k].not())&&(!LIST[k].soon||/[?&]riwtest/.test(G0.location?G0.location.search:''))&&G0.Vec1405&&G0.Vec1405.ok);
+  // the mushafs of a rawi, one for each wajh that changes the page: its name, the awjuh it is written in, and whether it is the one his choice opens
+  const books=k=>{ const c=LIST[k]; if(!c||!c.books||c.soon&&!/[?&]riwtest/.test(G0.location?G0.location.search:'')) return []; const ch=WJ(k); return c.books.map(([t,w])=>({t,w,on:Object.keys(w).every(i=>(ch[i]||(c.def||{})[i])===w[i])})); };
+  const R=G0.Riw1405={words,open,has,books,LIST,colour,RED,cur:()=>'',red:()=>false};
   if(typeof document==='undefined'||!G0.Vec1405) return;
   // the words of an ayah for the share picture, the names and the bands stay those of Vec1405 itself
   const V=G0.Vec1405, O=Object.assign({},V), k=()=>{ const c=R.cur(); return !has(c)?'':LIST[c].way?c+'-'+LIST[c].way():c; };

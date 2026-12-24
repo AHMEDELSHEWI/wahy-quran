@@ -64,6 +64,8 @@ window.RiwX = (() => {
     warsh: [['tariq', 'الطريق', ['فإن لورش من طريق الأزرق مذهبا اختص به', 'النشر ١/٣٣٨', BK + '22642/346'], [['azraq', 'الأزرق', {}, {}], ['asbahani', 'الأصبهاني', { asb: 1, m4: [2, 4], m5: [4], ibdal: 'asb', badal: 0, leenH: 0, raLam: 0, imala: 0 }, { tq: TY, ev: NAS }]], { one: 1 }],
             ['munfasil', 'المد المنفصل', NAS, [['qasr', Q2, { m4: [2], m5: [3, 4, 6] }, { c: 'qasr', pick: ['وإن كان القصر أشهر عنه', 'النشر ١/٣٣٤', BK + '22642/342'] }], ['tawassut', T4, { m4: [4], m5: [4, 6] }, { c: 'tawassut' }]], { when: 'asbahani' }],
             ['badal', 'مد البدل', B171, [['qasr', Q2, { badal: [2] }, { pick: ['وأقوى الأوجه الثلاثة في البدل القصر فينبغي تقديمه على التوسط والطول', 'البدور الزاهرة ١/١٩', BK + '57/15'] }], ['tawassut', T4, { badal: [4] }], ['tul', 'الطول (٦ حركات)', { badal: [6] }]], { when: 'azraq' }],
+            // with badal of 6 the words of ya have both wajhs; with 2 fath alone, with 4 taqlil alone (al-Budur al-Zahira 1/45). It changes the page (riw1405.js), not the listening
+            ['yaa', 'ذوات الياء', ['مد البدل وعليه فتح ذوات الياء مع توسط شيء ومده ... مد البدل وعليه تقليل ذوات الياء', 'البدور الزاهرة ١/٤٥', BK + '57/41'], [['taqlil', 'التقليل', {}], ['fath', 'الفتح', {}]], { when: 'azraq', only: ['badal', 'tul'] }],
             ['leen', 'مد اللين المهموز (شيء، سوء)', B179, [['tawassut', T4, { leen: [4] }], ['tul', 'الطول (٦ حركات)', { leen: [6] }]], { when: 'azraq' }]]
   };
   // awjuh the program cannot hear yet: named, so the teacher knows they are left to him
@@ -78,7 +80,7 @@ window.RiwX = (() => {
   if (typeof location !== 'undefined' && /[?&]nowajh=1/.test(location.search)) WJ = {};   // tests: no chosen wajh
   function wajhOf(key) { return WJ[key] || {}; }
   // the rows that hold for the way chosen; himma.js passes the khatma's own choices
-  const rowsOf = (key, w) => { const ch = w || wajhOf(key), one = (AWJUH[key] || []).find(x => x[4] && x[4].one), v = one && (one[3].find(x => x[0] === ch[one[0]]) || one[3][0])[0]; return (AWJUH[key] || []).filter(x => !(x[4] && x[4].when) || x[4].when === v); };
+  const rowsOf = (key, w) => { const ch = w || wajhOf(key), one = (AWJUH[key] || []).find(x => x[4] && x[4].one), v = one && (one[3].find(x => x[0] === ch[one[0]]) || one[3][0])[0]; return (AWJUH[key] || []).filter(x => (!(x[4] && x[4].when) || x[4].when === v) && !(x[4] && x[4].only && ch[x[4].only[0]] !== x[4].only[1])); };
   // this rawi's rules with his chosen awjuh laid over them
   function eff(key) { const base = P[key]; if (!base) return base; const o = { ...base }, ch = wajhOf(key);
     for (const [id, , , opts] of rowsOf(key)) { const c = opts.find(x => x[0] === ch[id]); if (c) { Object.assign(o, c[2]); continue; }
