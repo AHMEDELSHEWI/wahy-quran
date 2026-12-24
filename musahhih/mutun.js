@@ -17,7 +17,7 @@ const CSS=`
 .fw .mL{display:grid;gap:6px;margin-top:6px}.fw .mL button{font:inherit;text-align:start;padding:7px 12px;border-radius:12px;border:1px solid #cfe3d6;background:#f4faf6;color:#1d3b28;line-height:1.5;display:block;width:100%}
 .fw .mL .a{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.fw .mL b{font-size:17.5px}.fw .mL .a span,.fw .mL small{font-size:13.5px;color:var(--soft)}.fw .mL small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fw .mL small.on{color:#1f5f35}
 .fw .mT{position:sticky;top:var(--mt,46px);z-index:2;background:#fff;display:flex;gap:6px;align-items:center;padding:6px 0;margin:0}.fw .mT button{font:inherit;font-size:15px;min-height:38px;padding:4px 12px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28;white-space:nowrap}.fw .mT button.pri{flex:1;min-width:0;background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
-.fw .mR .h{gap:5px}.fw .mR .h button,.fw .mR .h .shY{padding:4px 9px}.fw .mR .h .pn{padding:4px 7px;line-height:1}.fw .mR .h .pn svg{width:17px;height:17px;vertical-align:-4px}.fw .mR .h .pn.on{background:#fff6dc;border-color:#e2c36b}
+.fw .mR .h{gap:5px}.fw .mR .h button,.fw .mR .h .shY{padding:4px 9px}.fw .mR .h .pn{padding:4px 7px;line-height:1}.fw .mR .h .pn svg{width:17px;height:17px;vertical-align:-4px}.fw .sndx{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft);flex-wrap:wrap}.fw .sndx:not(:empty){margin:6px 0 2px}.fw .sndx button{font:inherit;font-size:14px;padding:4px 10px;border-radius:16px;border:1px solid #cfe3d6;background:#fff;color:#1f5f35}.fw .mR .h{flex-wrap:wrap}.fw .mR .h .pn.on{background:#fff6dc;border-color:#e2c36b}
 .fw .mV{font-size:14px;color:var(--soft);line-height:1.7}.fw .mE{direction:ltr;text-align:left;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#24403a;margin:4px 0 2px}
 .fw .mN{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.7;margin:6px 0 2px;padding:6px 10px;border:1px solid #e2c36b;border-radius:10px;background:#fff;color:var(--ink);resize:none;overflow:hidden}
 .fw .sh canvas{display:block;height:auto;max-width:100%}.fw .sh.hid canvas{visibility:hidden}.fw .sh.im{line-height:0;padding:0}.fw .sh.im.a canvas{margin-inline-start:auto}
@@ -98,14 +98,18 @@ async function reader(d,b,k,j,n){
     +(enOn(k)?'<div class="small" style="margin-top:6px">'+EN_NOTE+'</div>':'')+(mode==='r'||rev?'':'<div class="small" style="margin-top:6px">اضغط على الشطر المخفي لتراه.</div>');
   // (his words Dec 22: «متن الشاطبية أحمد الشافعي صوت على جهازي») the matn in his own file, shafii.js; without a file, each bayt opens the published recording at its second
   const SH=k==='shatibiyya'&&window.Shafi?window.Shafi:null; if(SH){ SH.style(); try{ await SH.data(); }catch(e){} }
-  const sndHead=()=>{ if(!SH) return ''; const w=SH.busy(), c=SH.cur(), all=c&&c.id==='bab'; if(w) return '<div class="shS" role="status">'+esc(w)+'</div>';
+  // (his words Dec 24: «شغل الاتنين وضبط الملف الصوتي كمان») the sound from his file and the sheikh's video in his YouTube app, side by side
+  const sndHead=()=>{ if(!SH) return ''; const w=SH.busy(), c=SH.cur(), all=c&&c.id==='bab', h=j.chapters[ci]; if(w) return '<div class="shS" role="status">'+esc(w)+'</div>';
     if(!SH.have()) return '<div class="row"><button class="sec" data-a="spick">اختر ملف المتن بصوت أحمد الشافعي من جهازك</button></div>';
-    return '<div class="row"><button class="pri" data-a="sbab">'+(all?'■ إيقاف':'▶ اسمع الباب كله')+'</button><button class="sec" data-a="spick">تغيير الملف</button><button class="sec" data-a="sdrop">إزالة الملف</button></div><div class="shS">بصوت أحمد الشافعي من ملفك. '+esc(SH.state())+'</div>'; };
-  const sndRow=n=>{ if(!SH) return ''; if(!SH.have()){ const h=SH.yt(n); return h?h.replace(/<span class="small">[\s\S]*?<\/span>/,'').replace('class="play" style="','class="shY" style="').replace('margin-top:4px',''):''; } const c=SH.cur(), on=c&&c.id==='b'+n; return '<button data-a="snd" aria-pressed="'+!!on+'">'+(on?(c.wait?'… لحظة':'■ إيقاف'):'▶ اسمع')+'</button>'; };
-  const sndPaint=()=>{ if(!SH) return; const x=b.querySelector('[data-snd]'); if(x) x.innerHTML=sndHead(); b.querySelectorAll('.bt[data-n]').forEach(e=>{ const q=e.querySelector('.sndw'); if(q){ const h=sndRow(+e.dataset.n); if(q._h!==h){ q._h=h; q.innerHTML=h; } } }); };
-  if(d._snd) document.removeEventListener('shafi',d._snd); if(SH){ d._snd=()=>{ if(b.querySelector('[data-snd]')) sndPaint(); }; document.addEventListener('shafi',d._snd); }
+    return '<div class="row"><button class="pri" data-a="sbab">'+(all?(c.wait?'… لحظة':'■ إيقاف'):'▶ اسمع الباب كله')+'</button><button class="sec" data-a="spick">تغيير الملف</button><button class="sec" data-a="sdrop">إزالة الملف</button></div><div class="shS">'+esc(SH.state(h.from,h.to))+'</div>'; };
+  let lastSnd=0; const vid=n=>{ const h=SH.yt(n); return h?h.replace(/▶ اسمع/,'▶ الفيديو').replace(/<span class="small">[\s\S]*?<\/span>/,'').replace('class="play" style="','class="shY" style="').replace('margin-top:4px',''):''; };
+  const sndRow=n=>{ if(!SH) return ''; if(!SH.have()) return vid(n); const c=SH.cur(), on=c&&c.id==='b'+n; return '<button data-a="snd" aria-pressed="'+!!on+'">'+(on?(c.wait?'… لحظة':'■ إيقاف'):'▶ الصوت')+'</button>'+vid(n); };
+  // the bayt he heard last can be moved by his own hand, start and end
+  const sndFix=n=>SH&&SH.have()&&lastSnd===n&&!(SH.cur()&&SH.cur().wait)?'<span>البداية</span><button data-a="fx" data-d="-0.5">أبكر</button><button data-a="fx" data-d="0.5">أبعد</button><span>النهاية</span><button data-a="fx" data-d="-0.5" data-e="1">أبكر</button><button data-a="fx" data-d="0.5" data-e="1">أبعد</button>':'';
+  const sndPaint=()=>{ if(!SH) return; const x=b.querySelector('[data-snd]'); if(x) x.innerHTML=sndHead(); b.querySelectorAll('.bt[data-n]').forEach(e=>{ const q=e.querySelector('.sndw'); if(q){ const h=sndRow(+e.dataset.n); if(q._h!==h){ q._h=h; q.innerHTML=h; } } const x=e.querySelector('.sndx'); if(x){ const h=sndFix(+e.dataset.n); if(x._h!==h){ x._h=h; x.innerHTML=h; } } }); };
+  if(d._snd) document.removeEventListener('shafi',d._snd); if(SH){ let was=SH.have()&&!SH.busy(); d._snd=()=>{ if(!b.querySelector('[data-snd]')) return; sndPaint(); const now=SH.have()&&!SH.busy(); if(now&&!was&&d.open&&!rev) SH.prep(j.chapters[ci].from,j.chapters[ci].to); was=now; }; document.addEventListener('shafi',d._snd); if(!d._rest){ d._rest=1; d.addEventListener('close',()=>SH.rest()); } }
   const sndStep=n=>{ b.querySelectorAll('.bt.now').forEach(e=>e.classList.remove('now')); const e=n&&b.querySelector('.bt[data-n="'+n+'"]'); if(e){ e.classList.add('now'); e.scrollIntoView({block:'center',behavior:'smooth'}); } };
-  const row=(f,hs,ha,m)=>'<div class="bt mR" data-n="'+f.n+'"><div class="h"><span class="n'+(m[f.n]?' m':'')+'">'+AR(f.n)+'</span><span class="sp"></span>'+(SH?'<span class="sndw">'+sndRow(f.n)+'</span>':'')+'<button data-a="mem">'+(m[f.n]?'✓ حفظته':'حفظته')+'</button>'+(j.img?'<button data-a="pg">الصفحة</button>':'<button data-a="cp">نسخ</button>')+(hasSharh(k,f.n)?'<button data-a="shr">الشرح</button>':'')+'<button class="pn'+(noteOf(k,f.n)?' on':'')+'" data-a="nt" aria-label="ملاحظة على البيت '+AR(f.n)+'">'+PEN+'</button></div>'
+  const row=(f,hs,ha,m)=>'<div class="bt mR" data-n="'+f.n+'"><div class="h"><span class="n'+(m[f.n]?' m':'')+'">'+AR(f.n)+'</span><span class="sp"></span>'+(SH?'<span class="sndw">'+sndRow(f.n)+'</span>':'')+'<button data-a="mem">'+(m[f.n]?'✓ حفظته':'حفظته')+'</button>'+(j.img?'<button data-a="pg">الصفحة</button>':'<button data-a="cp">نسخ</button>')+(hasSharh(k,f.n)?'<button data-a="shr">الشرح</button>':'')+'<button class="pn'+(noteOf(k,f.n)?' on':'')+'" data-a="nt" aria-label="ملاحظة على البيت '+AR(f.n)+'">'+PEN+'</button></div>'+(SH?'<div class="sndx"></div>':'')
       +half(f,j,0,hs)+half(f,j,1,ha)+variant(j,f.n)+enOf(k,f.n)+noteBox(k,f.n)+'</div>';
   function body(){ let h=''; const m=memOf(k);
     if(rev){ const du=dueList(k);
@@ -124,7 +128,7 @@ async function reader(d,b,k,j,n){
     return h; }
   const after=el=>{ paint(el,j); el.querySelectorAll('.mN').forEach(grow); };
   const mb=()=>{ const e=b.querySelector('.mb'); e.innerHTML=body(); after(e); };
-  function draw(){ if(SH&&SH.cur()) SH.stop(); b.innerHTML=head()+(SH?'<div data-snd>'+sndHead()+'</div>':'')+'<div class="mb">'+body()+'</div>'; after(b); const s=mst(); s.cur[k]=ci; s.mode=mode; LS.set('mus.mutun',s);
+  function draw(){ if(SH&&SH.cur()) SH.stop(); b.innerHTML=head()+(SH?'<div data-snd>'+sndHead()+'</div>':'')+'<div class="mb">'+body()+'</div>'; after(b); if(SH&&SH.have()&&!rev) SH.prep(j.chapters[ci].from,j.chapters[ci].to); const s=mst(); s.cur[k]=ci; s.mode=mode; LS.set('mus.mutun',s);
     if(n){ const el=b.querySelector('.bt[data-n="'+n+'"]'); if(el){ el.scrollIntoView({block:mark?'center':'start'}); if(!mark) d.scrollTop-=d.querySelector('.top').offsetHeight+58; else el.style.background='#fffbea'; } n=0; } else d.scrollTop=0; }
   // آخر بيت وقف عنده: أول بيت ظاهر تحت الشريط
   let tm=0; d._sc=()=>{ clearTimeout(tm); tm=setTimeout(()=>{ if(q||rev||!d.open||!b.querySelector('.mR')) return; const y=d.getBoundingClientRect().top+d.querySelector('.top').offsetHeight+60; for(const e of b.querySelectorAll('.mR')) if(e.getBoundingClientRect().bottom>y+20){ setX('last',k,d.scrollTop<40&&ci===0?null:+e.dataset.n); break; } },250); }; d.addEventListener('scroll',d._sc,{passive:true});
@@ -135,12 +139,13 @@ async function reader(d,b,k,j,n){
     if(a.dataset.m){ if(a.dataset.m==='rev') rev=!rev; else { mode=a.dataset.m; rev=false; } q=''; const t=d.scrollTop; draw(); d.scrollTop=t; return; }
     const bt=a.closest('.bt'), nn=+(a.dataset.n||(bt&&bt.dataset.n));
     switch(a.dataset.a){
-      case 'back': if(SH) SH.stop(); open(); break;
-      case 'hifz': if(SH) SH.stop(); open(k,0,'h'); break;
+      case 'back': if(SH){ SH.stop(); SH.rest(); } open(); break;
+      case 'hifz': if(SH){ SH.stop(); SH.rest(); } open(k,0,'h'); break;
       case 'en': { flipEn(); const t=d.scrollTop; draw(); d.scrollTop=t; break; }
       case 'nt': { const o=bt.querySelector('.mN'); if(o){ if(!o.value.trim()) o.remove(); else o.focus(); } else { bt.insertAdjacentHTML('beforeend',noteBox(k,nn,1)); bt.querySelector('.mN').focus(); } break; }
       case 'pg': TafScan.zoom('matn-salsabil',j.flat[nn-1].im[0]); break;
-      case 'snd': { const c=SH.cur(); if(c&&c.id==='b'+nn) SH.stop(); else SH.play(nn,nn,b,n=>{ b.querySelectorAll('.bt.now').forEach(e=>e.classList.remove('now')); const e=n&&b.querySelector('.bt[data-n="'+n+'"]'); if(e) e.classList.add('now'); },'b'+nn); break; }
+      case 'fx': { SH.stop(); SH.nudge(nn,+a.dataset.d,!!a.dataset.e).then(()=>{ const x=bt.querySelector('[data-a=snd]'); if(x) x.click(); }); break; }
+      case 'snd': { const c=SH.cur(); if(c&&c.id==='b'+nn) SH.stop(); else lastSnd=nn, SH.play(nn,nn,b,n=>{ b.querySelectorAll('.bt.now').forEach(e=>e.classList.remove('now')); const e=n&&b.querySelector('.bt[data-n="'+n+'"]'); if(e) e.classList.add('now'); },'b'+nn); break; }
       case 'sbab': { const c=SH.cur(), h=j.chapters[ci]; if(c&&c.id==='bab') SH.stop(); else SH.play(h.from,h.to,b,sndStep,'bab'); break; }
       case 'qmore': { qn+=200; mb(); break; }
       case 'spick': SH.pick(); break;
