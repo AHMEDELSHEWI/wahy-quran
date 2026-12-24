@@ -1,0 +1,9 @@
+ok   g0 الحفظ والمراجع {"id":"toolsD","box":[588,792],"over":[],"cut":[],"small":0}
+ok   g0 الحفظ والمراجع tool خطة الحفظ والمراجعة {"id":"fwPlan","box":[44,792],"over":[],"cut":[],"small":0}
+ok   g0 الحفظ والمراجع tool اختبار الحفظ {"id":"adwTest","box":[277,792],"over":[],"cut":[],"small":0}
+(no window) g0 الحفظ والمراجع tool أخطاء الصفحة {"none":1,"on":[]}
+FAIL g0 الحفظ والمراجع tool ضوابط المتشابهات {"id":"dwD","box":[8,792],"over":["dwD +1042"],"cut":[],"small":0}
+(no window) g0 الحفظ والمراجع tool إخفاء تلوين المتشابهات {"none":1,"on":[]}
+ok   g0 الحفظ والمراجع tool العلامات والملاحظات {"id":"adwMarks","box":[604,792],"over":[],"cut":[],"small":0}
+errors: none
+FAILED: 1 of 7
