@@ -6,14 +6,21 @@
 // by their number and width; dots, vowels and stop signs go to the letter they stand by; and the paper between is parted at equal distance, so
 // that uncovering one word cuts through no letter of another. Runs in the worker of hidemap.js, on the picture it has already read.
 (function(){
+const RINGH=1.16;
+// the round space of an opening page: the hidden text (o.run: [row, from, length]) marks where the letters are; ink is told from the coloured paper round it. Gives the text's first and last row
+function roundInk(D,o,ink,L0,R0,T0,B0){ const {data,W,H}=D, k=W/o.rw, A=new Int32Array(H).fill(W), Z=new Int32Array(H).fill(-1); let t=H,b=0;
+  for(let i=0;i<o.run.length;i+=3) for(let y=Math.round(o.run[i]*k);y<Math.round((o.run[i]+1)*k)&&y<H;y++){ A[y]=Math.min(A[y],Math.floor(o.run[i+1]*k)); Z[y]=Math.max(Z[y],Math.ceil((o.run[i+1]+o.run[i+2])*k)); if(y<t) t=y; if(y>b) b=y; }
+  ink.fill(0); for(let y=T0;y<=B0;y++){ let x0=W,x1=-1; for(let d=-3;d<=3;d++){ x0=Math.min(x0,A[y+d]); x1=Math.max(x1,Z[y+d]); } for(let x=Math.max(L0,x0);x<=Math.min(R0,x1);x++){ const j=(y*W+x)*4; for(let c=0;c<3;c++){ let w=0; for(let d=-28;d<=28;d+=4){ const X=x+d; if(X>=x0&&X<=x1&&data[j+d*4+c]>w) w=data[j+d*4+c]; } if(data[j+c]<w-Math.max(54,(w-55)*.34)){ ink[j>>2]=1; break; } } } }
+  return [t,b]; }
 function inkmap(D,o){ const {data,W,H}=D, [fl,ft,fr,fb]=o.frame.map((v,i)=>v*(i%2?H:W)), N=W*H;
   const L0=Math.max(0,Math.floor(fl)+1), R0=Math.min(W-1,Math.ceil(fr)-1), T0=Math.max(0,Math.floor(ft)), B0=Math.min(H-1,Math.ceil(fb));
   const h=new Uint32Array(256); let n=0; const lum=i=>(data[i]*3+data[i+1]*6+data[i+2])/10; for(let y=T0;y<B0;y+=2) for(let x=L0;x<R0;x+=2){ h[lum((y*W+x)*4)|0]++; n++; } let paper=240,c=0; for(let v=255;v>=0;v--){ c+=h[v]; if(c>n*0.35){ paper=v; break; } }
   const ink=new Uint8Array(N); for(let y=T0;y<=B0;y++) for(let x=L0;x<=R0;x++){ const i=(y*W+x)*4, l=lum(i), s=Math.max(data[i],data[i+1],data[i+2])-Math.min(data[i],data[i+1],data[i+2]); if(l<paper-75||(s>95&&l<paper-35)) ink[y*W+x]=1; }
+  const op=!!o.run; const RI=op&&roundInk(D,o,ink,L0,R0,T0,B0);
   // the frame's own inner rule, where it lies inside the measured edge: columns (rows) of ink running nearly the whole height (width)
   const colN=x=>{ let q=0; for(let y=T0;y<=B0;y+=2){ const j=y*W+x; q+=ink[j]|ink[j-1]|ink[j+1]|ink[j-2]|ink[j+2]; } return q/((B0-T0)/2); }, rowN=y=>{ let q=0; for(let x=L0;x<=R0;x+=2){ const j=y*W+x; q+=ink[j]|ink[j-W]|ink[j+W]|ink[j-2*W]|ink[j+2*W]; } return q/((R0-L0)/2); };
-  let l=L0,r=R0,t=T0,b=B0,topRule=0; const G=Math.round((R0-L0)*0.03); for(let k=0;k<G;k++){ if(colN(L0+k)>0.6) l=L0+k+3; if(colN(R0-k)>0.6) r=R0-k-3; } // (a surah heading's own lines are nearly as long, but do not reach the frame's sides)
-  const side=(y,xa,xb)=>{ let q=0; for(let x=xa;x<=xb;x++){ let v=0; for(let d=-6;d<=6;d++) v|=ink[(y+d)*W+x]; q+=v; } return q/(xb-xa+1); }, eg=Math.round((r-l)*.03); for(let k=0;k<G*2.4;k++){ const y=T0+k; if(rowN(y)>0.72&&side(y,l+2,l+eg)>.8&&side(y,r-eg,r-2)>.8){ t=y+3; topRule=1; } } if(o.topOnly) return topRule?t:0; for(let k=0;k<G;k++) if(rowN(B0-k)>0.8) b=B0-k-3;
+  let l=L0,r=R0,t=RI?RI[0]-2:T0,b=RI?RI[1]+2:B0,topRule=0; const G=Math.round((R0-L0)*0.03); if(!op) for(let k=0;k<G;k++){ if(colN(L0+k)>0.6) l=L0+k+3; if(colN(R0-k)>0.6) r=R0-k-3; } // (a surah heading's own lines are nearly as long, but do not reach the frame's sides)
+  const side=(y,xa,xb)=>{ let q=0; for(let x=xa;x<=xb;x++){ let v=0; for(let d=-6;d<=6;d++) v|=ink[(y+d)*W+x]; q+=v; } return q/(xb-xa+1); }, eg=Math.round((r-l)*.03); if(!op) for(let k=0;k<G*2.4;k++){ const y=T0+k; if(rowN(y)>0.72&&side(y,l+2,l+eg)>.8&&side(y,r-eg,r-2)>.8){ t=y+3; topRule=1; } } if(o.topOnly) return topRule?t:0; if(!op) for(let k=0;k<G;k++) if(rowN(B0-k)>0.8) b=B0-k-3;
   for(let y=T0;y<=B0;y++) for(let x=L0;x<=R0;x++) if(x<l||x>r||y<t||y>b) ink[y*W+x]=0;
   // printed ayah numbers: taken out of the ink; they part the words
   const rings=(o.orn||[]).map(q=>{ const cx=q[0]*W, cy=q[1]*H, rx=q[2]*W*o.sil.w/2, ry=q[3]*H*o.sil.h/2; return {cx,cy,rx,ry}; });
@@ -23,11 +30,13 @@ function inkmap(D,o){ const {data,W,H}=D, [fl,ft,fr,fb]=o.frame.map((v,i)=>v*(i%
   // the lines: even, their ink densest on the line of writing (the baseline). The printed numbers stand in the middles of their lines
   const NL=o.lines.length, pr=new Float32Array(H); for(let y=t;y<=b;y++){ let q=0; for(let x=l;x<=r;x++) q+=ink[y*W+x]; pr[y]=q/(r-l); }
   const sm=new Float32Array(H); for(let y=2;y<H-2;y++) sm[y]=(pr[y-2]+pr[y-1]*2+pr[y]*3+pr[y+1]*2+pr[y+2])/9;
-  const txt=o.lines.map(ln=>!ln.banner), h0=(b-t)/NL; let best=null; const at=y=>{ y=Math.round(y); return y>=0&&y<H?sm[y]:0; };
-  for(let lh=h0*0.94;lh<=h0*1.02;lh+=0.1) for(let s=t+lh*0.35;s<=t+lh*1.05;s+=1){ let v=0; for(let i=0;i<NL;i++) if(txt[i]) v+=Math.min(0.5,at(s+i*lh))-0.6*at(s+i*lh+lh*0.42); for(const q of rings){ const e=(q.cy-(s-lh*0.12))/lh, d=Math.abs(e-Math.round(e)); v-=d*0.35; } if(!best||v>best[0]) best=[v,s,lh]; }
-  const lh=best[2], base=[]; for(let i=0;i<NL;i++){ const y0=best[1]+i*lh; let m=0,k=y0; if(txt[i]) for(let y=Math.round(y0-lh*0.14);y<=y0+lh*0.14;y++) if(at(y)-Math.abs(y-y0)/lh*0.1>m){ m=at(y)-Math.abs(y-y0)/lh*0.1; k=y; } base.push(k); }
+  const stat0={}, txt=o.lines.map(ln=>!ln.banner), h0=(b-t)/NL; let best=null; const at=y=>{ y=Math.round(y); return y>=0&&y<H?sm[y]:0; };
+  for(let lh=h0*(op?.85:.94);lh<=h0*(op?1.2:1.02);lh+=op?.2:.1) for(let s=t+lh*(op?.2:.35);s<=(op?Math.max(t+lh*.9,b-(NL-1)*lh):t+lh*1.05);s+=1){ let v=0; for(let i=0;i<NL;i++) if(txt[i]) v+=Math.min(0.5,at(s+i*lh))-0.6*at(s+i*lh+lh*0.42); for(const q of rings){ const e=(q.cy-(s-lh*0.12))/lh, d=Math.abs(e-Math.round(e)); v-=d*0.35; } if(!best||v>best[0]) best=[v,s,lh]; }
+  let lh=best[2]; const base=[]; for(let i=0;i<NL;i++){ const y0=best[1]+i*lh; let m=0,k=y0; if(txt[i]) for(let y=Math.round(y0-lh*0.14);y<=y0+lh*0.14;y++) if(at(y)-Math.abs(y-y0)/lh*0.1>m){ m=at(y)-Math.abs(y-y0)/lh*0.1; k=y; } base.push(k); }
   // under two surah headings or more the lines stand closer than on a full page: each is looked for by itself, in step with the one above it
   if(txt.filter(v=>!v).length>=4){ const D=[]; for(let d=-Math.round(lh*.42);d<=lh*.2;d+=2) D.push(d); for(let i=0;i<NL;){ if(!txt[i]){ i++; continue; } let j=i, F=null; const bk=[]; while(j<NL&&txt[j]){ const y0=best[1]+j*lh, G2=D.map(d=>at(y0+d)*1.6-0.8*at(y0+d+lh*.42)-0.5*at(y0+d-lh*.5)-Math.abs(d)/lh*.06), B=D.map(()=>0); if(F){ for(let q=0;q<D.length;q++){ let m=-1e9; for(let k=0;k<D.length;k++){ const g=(lh+D[q]-D[k])/lh, v=F[k]-(g<.82?(.82-g)*4:g>1.06?(g-1.06)*4:0); if(v>m){ m=v; B[q]=k; } } G2[q]+=m; } } bk.push(B); F=G2; j++; } let q=F.indexOf(Math.max(...F)); for(let k=j-1;k>=i;k--){ base[k]=best[1]+k*lh+D[q]; q=bk[k-i][q]; } i=j; } }
+  // the round space of the two opening pages is written smaller than its lines stand apart: from here on lh measures the script, by its printed numbers
+  if(op){ stat0.pitch=+lh.toFixed(1); const ry=rings.map(q=>q.ry).sort((a,b)=>a-b)[rings.length>>1]; if(ry) lh=Math.min(lh,ry*2/RINGH); }
   // connected pieces
   const lab=new Int32Array(N), P=[null], st=new Int32Array(N); const comp=(j0,mask)=>{ const id=P.length; let sp=0; st[sp++]=j0; lab[j0]=id; let n=0,x0=W,x1=0,y0=H,y1=0,sx=0,sy=0; while(sp){ const j=st[--sp], x=j%W, y=(j/W)|0; n++; sx+=x; sy+=y; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const X=x+dx,Y=y+dy; if(X<0||Y<0||X>=W||Y>=H) continue; const k=Y*W+X; if(ink[k]&&!lab[k]){ lab[k]=id; st[sp++]=k; } } } P.push({id,n,x0,x1,y0,y1,cx:sx/n,cy:sy/n}); };
   for(let y=t;y<=b;y++) for(let x=l;x<=r;x++){ const j=y*W+x; if(ink[j]&&!lab[j]) comp(j); }
@@ -40,7 +49,7 @@ function inkmap(D,o){ const {data,W,H}=D, [fl,ft,fr,fb]=o.frame.map((v,i)=>v*(i%
   // each line: its words laid on its pieces, right to left, by how many pieces each word is written in and how wide it is
   const NOL='اأإآٱدذرزوؤء', isL=c=>/[\u0621-\u063A\u0641-\u064A\u0671]/.test(c)&&c!=='\u0640', WD={'ا':.42,'أ':.42,'إ':.42,'آ':.55,'ٱ':.42,'ل':.6,'ب':.65,'ت':.65,'ث':.65,'ن':.65,'ي':.7,'ئ':.65,'س':1.35,'ش':1.35,'ص':1.5,'ض':1.5,'ط':1.3,'ظ':1.3,'ع':.9,'غ':.9,'ف':.8,'ق':.85,'ك':1.9,'م':.8,'ه':.95,'ة':.8,'د':.8,'ذ':.8,'ر':.65,'ز':.65,'و':.8,'ؤ':.8,'ى':.7,'ح':1.1,'ج':1.1,'خ':1.1,'ء':.5}, FIN={'ن':1.25,'ب':1.7,'ت':1.7,'ث':1.7,'س':2,'ش':2,'ص':2.3,'ض':2.3,'ق':1.4,'ف':1.8,'ى':1.35,'ي':1.35,'ل':1.05,'ك':1.4,'ع':1.1,'ح':1.1,'م':.9};
   const paws=u=>{ const out=[]; let cur=null; [...u].forEach((ch,i)=>{ if(!isL(ch)) return; if(ch==='ء'||!cur){ cur=[]; out.push(cur); } cur.push({ch,i}); if(NOL.includes(ch)) cur=null; }); for(const p of out) p.forEach((q,k)=>q.w=k===p.length-1&&FIN[q.ch]?FIN[q.ch]:WD[q.ch]||.8); return out; };
-  const TK=[], stat={cost:[],bad:[],miss:0,cut:0}, INF=1e9;
+  const TK=[], stat=Object.assign(stat0,{cost:[],bad:[],miss:0,cut:0}), INF=1e9;
   const solve=(O,T,unit)=>{ const m=O.length, nT=T.length, dp=Array.from({length:nT+1},()=>new Float64Array(m+1).fill(INF)), fr=Array.from({length:nT+1},()=>new Int32Array(m+1).fill(-1)); dp[0][0]=0;
     for(let a=0;a<=nT;a++) for(let j=0;j<=m;j++){ const v=dp[a][j]; if(v>=INF) continue; const put=(A,J,c,f)=>{ if(v+c<dp[A][J]){ dp[A][J]=v+c; fr[A][J]=f; } };
         if(j<m&&O[j].ring) put(a,j+1,5,1); if(a===nT) continue; const z=T[a]; if(z.m){ if(j<m&&O[j].ring) put(a+1,j+1,0,2); put(a+1,j,5,3); continue; }
@@ -50,7 +59,7 @@ function inkmap(D,o){ const {data,W,H}=D, [fl,ft,fr,fb]=o.frame.map((v,i)=>v*(i%
   const order=(a,b)=>(b.x1+b.x0*0.25)-(a.x1+a.x0*0.25);
   const objs=i=>bodies[i].map(p=>({p,x0:p.x0,x1:p.x1,small:p.small,al:thin(p)})).concat(rings.filter(q=>Math.abs(q.cy-(base[i]-lh*0.12))<lh*0.5).map(q=>({ring:q,x0:q.cx-q.rx,x1:q.cx+q.rx}))).sort(order);
   const toT=items=>items.map(z=>z.m?{m:1,k:z.k}:(()=>{ const pw=paws(z.u); return {k:z.k,w:z.w,pw,n1:pw.length,n0:Math.max(1,pw.filter(p=>p[0].ch!=='ء').length),xs:(z.u.match(/[كۥۦ\u0654\u0640]/g)||[]).length+(/[هكت]م$/.test([...z.u].filter(isL).join(''))?1:0),af:lone(pw[0]),al:lone(pw[pw.length-1]),s:pw.reduce((a,p)=>a+p.reduce((x,q)=>x+q.w,0),0)+pw.length*.12}; })());
-  const unitOf=(O,T)=>{ const ringW=O.reduce((a,q)=>a+(q.ring?q.x1-q.x0:0),0), tot=T.reduce((a,z)=>a+(z.s||0),0)||1; return (r-l-ringW)/tot*0.93; };
+  const unitOf=(O,T)=>{ const ringW=O.reduce((a,q)=>a+(q.ring?q.x1-q.x0:0),0), tot=T.reduce((a,z)=>a+(z.s||0),0)||1; const w=op?O.length?Math.max(...O.map(q=>q.x1))-Math.min(...O.map(q=>q.x0)):1:r-l; return (w-ringW)/tot*(op?.97:.93); };
   // a volume may break its lines a word or two apart from the layout (the last page of Damra's volumes does): where lines do not fit their words, the breaks between them are looked for
   { const OB={}, ob=i=>OB[i]||(OB[i]=objs(i)), cst=(i,it)=>{ if(!it.length) return 1e6; const T=toT(it), O=ob(i); return Math.min(1e6,solve(O,T,unitOf(O,T)).c); };
     for(let i=0;i<NL;){ if(o.lines[i].banner){ i++; continue; } let j=i; while(j<NL&&!o.lines[j].banner) j++; const L=o.lines.slice(i,j); if(j-i>1&&L.some((ln,q)=>cst(i+q,ln.items)/Math.max(1,ln.items.length)>1.3)){
@@ -60,7 +69,7 @@ function inkmap(D,o){ const {data,W,H}=D, [fl,ft,fr,fb]=o.frame.map((v,i)=>v*(i%
       i=j; } }
   o.lines.forEach((ln,i)=>{ if(ln.banner) return; let O=objs(i); const T=toT(ln.items), nT=T.length, unit=unitOf(O,T); let S=solve(O,T,unit);
     // two words printed touching each other are one piece: where the line does not fit, a piece is tried cut at its thinnest place
-    for(let it=0;it<3&&S.c>3.5;it++){ let bs=null; for(const e of O){ if(e.ring||e.x1-e.x0<lh*0.4) continue; const p=e.p, wd=p.x1-p.x0+1, cn=new Float32Array(wd); for(let y=p.y0;y<=p.y1;y++) for(let x=p.x0;x<=p.x1;x++) if(lab[y*W+x]===p.id) cn[x-p.x0]++; const cs=[]; for(let x=Math.round(lh*.1);x<wd-lh*.1;x++){ const v=cn[x]; if(v>lh*0.13) continue; let ok=1; for(let q=-3;q<=3;q++) if(cn[x+q]!=null&&(cn[x+q]<v||(cn[x+q]===v&&q<0))) ok=0; if(ok) cs.push([v,x+p.x0]); } cs.sort((a,b)=>a[0]-b[0]);
+    for(let it=0;it<(op?6:3)&&S.c>3.5;it++){ let bs=null; for(const e of O){ if(e.ring||e.x1-e.x0<lh*0.4) continue; const p=e.p, wd=p.x1-p.x0+1, cn=new Float32Array(wd); for(let y=p.y0;y<=p.y1;y++) for(let x=p.x0;x<=p.x1;x++) if(lab[y*W+x]===p.id) cn[x-p.x0]++; const cs=[]; for(let x=Math.round(lh*.1);x<wd-lh*.1;x++){ const v=cn[x]; if(v>lh*0.13) continue; let ok=1; for(let q=-3;q<=3;q++) if(cn[x+q]!=null&&(cn[x+q]<v||(cn[x+q]===v&&q<0))) ok=0; if(ok) cs.push([v,x+p.x0]); } cs.sort((a,b)=>a[0]-b[0]);
           for(const [v,c] of cs.slice(0,6)){ const O2=O.filter(q=>q!==e).concat([{p,x0:c,x1:p.x1,cut:c,part:1},{p,x0:p.x0,x1:c-1,cut:c,part:2}]).sort(order), s2=solve(O2,T,unit); if(s2.c+2+v/lh*4<(bs?bs.s:S.c)) bs={s:s2.c+2+v/lh*4,S:s2,O:O2,p,c}; } }
       if(!bs) break; const p=bs.p, id=P.length, q={id,n:0,x0:p.x0,x1:bs.c-1,y0:H,y1:0,cx:0,cy:0,li:i,body:1}; let y0=H,y1=0,n=0,sx=0,sy=0; for(let y=p.y0;y<=p.y1;y++) for(let x=p.x0;x<=p.x1;x++){ const j=y*W+x; if(lab[j]!==p.id) continue; if(x<bs.c){ lab[j]=id; q.n++; q.cx+=x; q.cy+=y; if(y<q.y0)q.y0=y; if(y>q.y1)q.y1=y; } else { n++; sx+=x; sy+=y; if(y<y0)y0=y; if(y>y1)y1=y; } }
       q.cx/=q.n||1; q.cy/=q.n||1; P.push(q); Object.assign(p,{n,x0:bs.c,y0,y1,cx:sx/n,cy:sy/n}); O=bs.O.map(z=>z.p===p?{p:z.part===2?q:p,x0:z.x0,x1:z.x1}:z); bodies[i].push(q); S=bs.S; stat.cut++; }
@@ -89,17 +98,17 @@ function inkmap(D,o){ const {data,W,H}=D, [fl,ft,fr,fb]=o.frame.map((v,i)=>v*(i%
   return {W,H,l,r,t,b,lh,base,P,lab,TK,rings,stat,ink,bodies,reg,box:[L0,T0,R0,B0],topRule,paper}; }
 // what is kept of it: for every second row, which piece each stretch of the row belongs to; and each word with its pieces and letters
 function inkpack(D,o){ const M=inkmap(D,o), {W,H,P,TK,reg,lab,lh,base}=M, words=TK.filter(t=>t.w>=0), cost=M.stat.cost.filter(v=>v!=null), avg=cost.reduce((a,v)=>a+v,0)/Math.max(1,cost.length), exact=words.filter(t=>t.pw&&t.ps.length===t.pw.length).length/Math.max(1,words.length);
-  const st={avg:+avg.toFixed(2),exact:+exact.toFixed(2),miss:M.stat.miss,flow:M.stat.flow,bad:M.stat.bad.length,cut:M.stat.cut,max:Math.max(0,...cost)}, ok=words.length>8&&!st.miss&&!st.bad&&avg<0.7&&exact>0.75; if(!ok) return {no:1,st};
+  const st={avg:+avg.toFixed(2),exact:+exact.toFixed(2),miss:M.stat.miss,flow:M.stat.flow,bad:M.stat.bad.length,cut:M.stat.cut,max:Math.max(0,...cost)}, ok=words.length>8&&!st.bad&&(o.run?st.miss<2&&avg<2.2&&exact>0.55:!st.miss&&avg<0.7&&exact>0.75); if(!ok) return {no:1,st};
   const ID=new Map(), n2=id=>{ let q=ID.get(id); if(!q) ID.set(id,q=ID.size+1); return q; }, [X0,Y0,X1,Y1]=M.box, runs=[]; for(let y=Y0;y<=Y1;y+=2){ let c=-9,s=X0; for(let x=X0;x<=X1+1;x++){ const v=x>X1?-9:reg[y*W+x]; if(v===c) continue; if(x>X0) runs.push(c<0?65535:c&&P[c].tk!=null?n2(c):0,x-s); c=v; s=x; } }
   const mk=[]; for(const p of P) if(p&&!p.dead&&p.tk!=null&&!p.body&&ID.has(p.id)) mk.push([ID.get(p.id),p.to&&ID.get(p.to.id)||0,Math.round(p.cx),p.tk]);
   const byT=new Map(); for(const m of mk){ if(!byT.has(m[3])) byT.set(m[3],[]); byT.get(m[3]).push(m.slice(0,3)); }
-  const red=t=>{ let n=0,r=0; for(const p of t.ps) for(let y=p.y0;y<=p.y1;y+=2) for(let x=p.x0;x<=p.x1;x+=2) if(lab[y*W+x]===p.id){ const i=(y*W+x)*4; n++; if(D.data[i]>D.data[i+1]+45&&D.data[i]>D.data[i+2]+35) r++; } return n&&r/n>0.4?1:0; };
+  const red=t=>{ if(o.run) return 0; let n=0,r=0; for(const p of t.ps) for(let y=p.y0;y<=p.y1;y+=2) for(let x=p.x0;x<=p.x1;x+=2) if(lab[y*W+x]===p.id){ const i=(y*W+x)*4; n++; if(D.data[i]>D.data[i+1]+45&&D.data[i]>D.data[i+2]+35) r++; } return n&&r/n>0.4?1:0; };
   return {W,H,x0:X0,y0:Y0,w:X1-X0+1,h:Math.floor((Y1-Y0)/2)+1,runs:Uint16Array.from(runs),n:ID.size,top:M.topRule?M.t-2:0,st,
-    items:TK.map((t,i)=>{ const b=base[t.li], y0=Math.round(b-lh*.72), y1=Math.round(b+lh*.28); if(t.w<0) return t.ring?[t.k,-1,Math.round(t.ring.cx-t.ring.rx),Math.round(t.ring.cx+t.ring.rx),y0,y1]:null; return [t.k,t.w,Math.min(...t.ps.map(p=>p.x0)),Math.max(...t.ps.map(p=>p.x1))+1,y0,y1,t.ps.map(p=>ID.get(p.id)||0),byT.get(i)||[],(t.L||[]).map(z=>[z[0],ID.get(z[1])||0,z[2],z[3]]),red(t)]; }).filter(Boolean)}; }
-const SRC=inkmap.toString()+'\n'+inkpack.toString();
+    items:TK.map((t,i)=>{ const b=base[t.li], y0=Math.round(b-lh*(o.run?.85:.72)), y1=Math.round(b+lh*(o.run?.35:.28)); if(t.w<0) return t.ring?[t.k,-1,Math.round(t.ring.cx-t.ring.rx),Math.round(t.ring.cx+t.ring.rx),y0,y1]:null; return [t.k,t.w,Math.min(...t.ps.map(p=>p.x0)),Math.max(...t.ps.map(p=>p.x1))+1,y0,y1,t.ps.map(p=>ID.get(p.id)||0),byT.get(i)||[],(t.L||[]).map(z=>[z[0],ID.get(z[1])||0,z[2],z[3]]),red(t)]; }).filter(Boolean)}; }
+const SRC='const RINGH='+RINGH+';\n'+roundInk.toString()+'\n'+inkmap.toString()+'\n'+inkpack.toString();
 if(typeof module!=='undefined'){ module.exports={inkmap,inkpack}; return; }
 // the words of the page's lines, right to left, with the ayah ends (an ayah end whose number opens the next line stands there)
-function lines(L,idx){ const sp=window.WordMap?WordMap.spec(L,idx):null; if(!sp) return null; for(const ln of sp.lines) for(const z of ln.items||[]) if(!z.m) z.u=((idx[z.k]||{}).u||'').split(' ')[z.w]||''; return sp.lines; }
+function lines(L,idx,opening){ const sp=window.WordMap?WordMap.spec(L,idx):null; if(!sp) return null; for(const ln of sp.lines) for(const z of ln.items||[]) if(!z.m) z.u=((idx[z.k]||{}).u||'').split(' ')[z.w]||''; return opening?sp.lines.filter(ln=>!ln.banner):sp.lines; }
 const LB=new WeakMap(); function labels(k){ let a=LB.get(k); if(a) return a; a=new Uint16Array(k.w*k.h); let p=0; for(let i=0;i<k.runs.length;i+=2){ const e=p+k.runs[i+1]; if(k.runs[i]) a.fill(k.runs[i],p,e); p=e; } LB.set(k,a); return a; }
 const rgb=c=>{ const n=parseInt(c.slice(1),16); return (255<<24|(n&255)<<16|(n>>8&255)<<8|n>>16)>>>0; };
 // a picture of some pieces: fill[piece] = a colour, or a list of [from, to, colour] across
