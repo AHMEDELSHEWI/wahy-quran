@@ -1,0 +1,18 @@
+4
+model name	: Intel(R) Xeon(R) 6973P-C
+int8 ms per second heard (4 at once) 115
+qdat [clean]                                   clips 159 words 1272 | red   2.5 yel   2.4 | jali n27 red  92.6 +y 100.0 | madd n39 red  84.6 +y  89.7 | taj n146 red  56.2 +y  66.4
+qdat [rev250+fan12]                            clips 159 words 1272 | red   3.5 yel   5.6 | jali n27 red  81.5 +y  88.9 | madd n39 red  84.6 +y  92.3 | taj n146 red  57.5 +y  69.9
+ea:Husary_64kbps [clean]                       clips  29 words  289 | red   0.0 yel   2.1
+ea:Husary_64kbps [rev250+fan12]                clips  29 words  289 | red   0.7 yel   1.7
+ea:Minshawy_Murattal_128kbps [clean]           clips  35 words  384 | red   0.3 yel   1.0
+ea:Minshawy_Murattal_128kbps [rev250+fan12]    clips  35 words  384 | red   1.0 yel   1.6
+ea:Abdul_Basit_Murattal_64kbps [clean]         clips  34 words  373 | red   0.0 yel   0.5
+ea:Abdul_Basit_Murattal_64kbps [rev250+fan12]  clips  34 words  373 | red   0.3 yel   2.1
+ea:Ayman_Sowaid_64kbps [clean]                 clips  29 words  295 | red   0.0 yel   1.0
+ea:Ayman_Sowaid_64kbps [rev250+fan12]          clips  29 words  295 | red   0.3 yel   1.4
+ea:Ghamadi_40kbps [clean]                      clips  36 words  402 | red   1.2 yel   0.5
+ea:Ghamadi_40kbps [rev250+fan12]               clips  36 words  402 | red   0.7 yel   2.2
+ea:Muhammad_Jibreel_128kbps [clean]            clips  36 words  402 | red   6.2 yel   0.2
+ea:Muhammad_Jibreel_128kbps [rev250+fan12]     clips  36 words  402 | red   8.0 yel   1.5
+all reciters                                   clips 398 words 4290 | red   1.7 yel   1.3
