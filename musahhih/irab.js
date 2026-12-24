@@ -5,7 +5,7 @@
    (word + 1000: not found by itself, but it stands between the lines of the two words about it, since the book goes in order) */
 window.Irab=(function(){
 'use strict';
-const ORDER=[1,2,3,4,5,6,7,8,9,11,10,12,13,14,15], START=[0,254,517,750,1041,1324,1646,2029,2483,2876,3390,3732,4262,4715,5237], V=4;
+const ORDER=[1,2,3,4,5,6,7,8,9,11,10,12,13,14,15], START=[0,254,517,750,1041,1324,1646,2029,2483,2876,3390,3732,4262,4715,5237], V=5;
 const VOLS=[[530,1],[481,1],[432,1],[478,1],[418,1],[450,1],[418,1],[450,1],[322,1],[306,1],[352,1],[322,1],[338,1],[304,1],[432,1]];
 const B=window.TafScan&&TafScan.BOOKS; if(!B) return null;
 B.irab={item:'hm3986',br:['ia903203','ia803203'],dir:'/2/items/hm3986',vols:VOLS,vstem:v=>String(v).padStart(3,'0'),pv:[1,2,3,4,5,6,7,8,9,11,10,12,13,14,15],al:1,onecol:1,notes:1,wnotes:1,nofst:1,find:(slug,s,a)=>find(s,a),
