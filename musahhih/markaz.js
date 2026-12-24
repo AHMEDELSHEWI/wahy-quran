@@ -1,0 +1,32 @@
+/* من بيانات مركز تفسير للدراسات القرآنية (tafsir.net)، المشاع الإبداعي: نسب المصنَّف ٤٫٠ (CC BY 4.0), read in place through tfdb.js:
+   «توجيه القراءة» under the word's readings, «رسم الكلمة» under its meaning; and the way from an ayah to its topics in the centre's
+   «موسوعة التفسير الموضوعي للقرآن الكريم» (modoee.com), opened on the centre's own site. The words are the centre's own; only the numbers of words
+   that a spelling note points to are written as places. Markaz.html('taf',a) and Markaz.fill('mean'|'qir',el,a,wi,ayat,mutWords,names). */
+(function(){
+'use strict';
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SRC='<div class="small" style="margin-top:6px">المصدر: <a href="https://tafsir.net" target="_blank" rel="noopener">مركز تفسير للدراسات القرآنية</a>، برخصة <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank" rel="noopener">المشاع الإبداعي</a>';
+const box=(t,b,x)=>'<div class="mkz" style="border:1px solid #cfe3d6;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff"><div style="font-weight:700;color:var(--green);margin-bottom:4px">'+t+'</div><div style="line-height:1.9">'+b+'</div>'+SRC+(x||'')+'</div></div>';
+// the consonants alone: the two spellings of a word (the mushaf's and the everyday one) agree in them
+const sk=s=>String(s).replace(/[ةۃ]/g,'ت').replace(/[^ء-ي]/g,'').replace(/[اأإآىيئؤوء]/g,'').replace(/ـ/g,'');
+let CUM=null;
+function cum(ayat,mw){ if(CUM) return CUM; let n=1; const m=new Map(); for(const a of ayat){ if(!a.s) continue; m.set(a.s+':'+a.a,n); n+=mw(a).length; } return CUM=m; }
+// the centre's rows of the ayah in a table whose rows stand one a word in the mushaf's order: read around the place where they should be
+async function rows(t,a,from,n){ const L=await TfDb.scan(t,Math.max(1,from-4),n+10), R=L.filter(r=>+r.surahNo===a.s&&+r.ayahNo===a.a); if(R.length&&+R[0].wordNo===1&&R[R.length-1]!==L[L.length-1]) return R; if(R.length&&+R[0].wordNo===1&&a.s===114&&a.a===6) return R; return TfDb.at(t,[a.s,a.a]); }
+// our word wi in the centre's count of the ayah's words
+function pick(R,W,wi){ if(R.length===W.length) return R[wi]; const k=sk(W[wi]); let b=null, d=9; R.forEach((r,i)=>{ if(sk(r.word)===k&&Math.abs(i-wi)<d){ b=r; d=Math.abs(i-wi); } }); return b; }
+const HELD=new Map();
+function word(a,wi,ayat,mw){ const key=a.s+':'+a.a; if(!HELD.has(key)){ const W=mw(a), n=cum(ayat,mw).get(key); const p=rows('word_content_rasm',a,n,W.length); HELD.set(key,p); p.catch(()=>HELD.delete(key)); } return HELD.get(key).then(R=>pick(R,mw(a),wi)); }
+async function places(t,names){ const ids=[...new Set([...t.matchAll(/\[(\d+)\]/g)].map(m=>+m[1]))], M={}; await Promise.all(ids.map(async i=>{ const r=await TfDb.row('word_content_rasm',i); if(r) M[i]='('+names[r.surahNo-1]+': '+AR(r.ayahNo)+')'; }));
+  if(ids.some(i=>!M[i])) throw new Error('rasm place'); return [t.replace(/\[(\d+)\]/g,(_,i)=>M[+i]),ids.length>0]; }
+async function fill(kind,el,a,wi,ayat,mw,names){ if(!el||wi<0||!window.TfDb) return; el.innerHTML='';
+  try{ const r=await word(a,wi,ayat,mw); if(!r) return;
+    if(kind==='mean'){ const t=String(r.rasm||'').trim(); if(!t||t==='-') return; const [x,ch]=await places(t,names); if(el.isConnected) el.innerHTML=box('رسم الكلمة',esc(x),ch?'، وكُتبت المواضع بأسماء سورها.':'.'); return; }
+    let q=await TfDb.row('qeraat_info',r._id); if(!q||+q.surahNo!==a.s||+q.ayahNo!==a.a||+q.wordNo!==+r.wordNo) q=(await TfDb.at('qeraat_info',[a.s,a.a,+r.wordNo]))[0];
+    const t=String(q&&q.note||'').trim(); if(!t||t==='-'||!el.isConnected) return; el.innerHTML=box('توجيه القراءة',esc(t),'.');
+  }catch(e){ if(el.isConnected) el.innerHTML=''; } }
+// the encyclopaedia's own page for the ayah (18 volumes, free to read on the centre's site)
+const topics=a=>'https://modoee.com/search?surah='+a.s+'&from='+a.a+'&to='+a.a;
+const html=a=>'<div style="margin:10px 0"><a class="go" style="display:inline-block;text-decoration:none" href="'+topics(a)+'" target="_blank" rel="noopener">موضوعات هذه الآية في موسوعة التفسير الموضوعي</a><div class="small" style="margin-top:4px">في موقع مركز تفسير للدراسات القرآنية، وتحتاج إلى الإنترنت.</div></div>';
+window.Markaz={fill,html,topics,sk};
+})();
