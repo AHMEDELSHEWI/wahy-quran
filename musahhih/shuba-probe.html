@@ -11,7 +11,7 @@ body{margin:0;background:#fff;font:11px sans-serif}#g{display:grid;gap:2px;grid-
  const N4=p=>String(p).padStart(4,'0'), IT='ar_Mushaf_Almadina_Shuba', pics={}, one1=(u,cors)=>new Promise((ok,no)=>{ const im=new Image(); if(cors) im.crossOrigin='anonymous'; im.onload=()=>{ im.C=cors; im.naturalWidth>9?ok(im):no(new Error('empty')); }; im.onerror=()=>no(new Error('pic')); im.src=u; }),
   // with leave to read the picture's pixels where the archive gives it; else the picture alone, at the frame's usual place
   pic=p=>pics[p]||(pics[p]=(async()=>{ const br='https://ia803102.us.archive.org/BookReader/BookReaderImages.php?zip=/29/items/'+IT+'/'+IT+'_jp2.zip&file='+IT+'_jp2/'+IT+'_'+N4(p)+'.jp2&id='+IT+'&scale=1&rotate=0', dl='https://archive.org/download/'+IT+'/page/n'+p+'.jpg';
-   for(const [u,c] of q.get('plain')?[[dl,0],[br,0]]:[[br,1],[dl,1],[dl,0],[br,0]]) try{ return await one1(u,c); }catch(e){} throw new Error('no pic '+p); })()));
+   for(const [u,c] of q.get('plain')?[[dl,0],[br,0]]:[[br,1],[dl,1],[dl,0],[br,0]]) try{ return await one1(u,c); }catch(e){} throw new Error('no pic '+p); })());
  // the inner rule of the printed frame: the nearest long dark line on each side of the middle
  const box=im=>{ const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0); const d=x.getImageData(0,0,W,H).data, dk=(a,b)=>d[(b*W+a)*4]<140?1:0;
    const col=a=>{ let s=0; for(let b=H*0.2|0;b<H*0.8;b+=2) s+=dk(a,b)|dk(a+1,b)|dk(a-1,b); return s/(H*0.3); }, row=b=>{ let s=0; for(let a=W*0.35|0;a<W*0.65;a+=2) s+=dk(a,b)|dk(a,b+1)|dk(a,b-1); return s/(W*0.15); };
