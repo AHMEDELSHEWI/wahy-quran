@@ -1,0 +1,44 @@
+{"riw":"hafs","set":"ea:Husary_64kbps","s":19,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"كٓهيعٓصٓ"}
+{"riw":"hafs","set":"ea:Husary_64kbps","s":19,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"كٓهيعٓصٓ"}
+{"riw":"hafs","set":"ea:Husary_64kbps","s":44,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"حمٓ"}
+{"riw":"hafs","set":"ea:Husary_64kbps","s":44,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"حمٓ"}
+{"riw":"hafs","set":"ea:Ayman_Sowaid_64kbps","s":20,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"طه"}
+{"riw":"hafs","set":"ea:Ayman_Sowaid_64kbps","s":20,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"طه"}
+{"riw":"hafs","set":"ea:Ayman_Sowaid_64kbps","s":45,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"حمٓ"}
+{"riw":"hafs","set":"ea:Ayman_Sowaid_64kbps","s":45,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"حمٓ"}
+{"riw":"hafs","set":"ea:Minshawy_Murattal_128kbps","s":26,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"طسٓمٓ"}
+{"riw":"hafs","set":"ea:Minshawy_Murattal_128kbps","s":26,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"طسٓمٓ"}
+{"riw":"hafs","set":"ea:Minshawy_Murattal_128kbps","s":46,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"حمٓ"}
+{"riw":"hafs","set":"ea:Minshawy_Murattal_128kbps","s":46,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"حمٓ"}
+{"riw":"shuba","set":"mq:305:ali-hudhaifi/r3:shuba","s":27,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":1,"jud":1,"w1":"طسٓ تِلْكَ ءَا"}
+{"riw":"shuba","set":"mq:305:ali-hudhaifi/r3:shuba","s":27,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"طسٓ تِلْكَ ءَا"}
+{"riw":"shuba","set":"mq:305:ali-hudhaifi/r3:shuba","s":50,"w":"basm","c":"clean","miss":[],"un":[],"red":["50:1 د delete دڇ>"],"yel":1,"jud":1,"w1":"قٓ وَٱلْقُرْءَ"}
+{"riw":"shuba","set":"mq:305:ali-hudhaifi/r3:shuba","s":50,"w":"bare","c":"rev300+fan14","miss":["50:1"],"un":[],"red":["50:1 ي madd ۦۦۦۦ>ۦ","50:1 د delete دڇ>"],"yel":0,"jud":1,"w1":"قٓ وَٱلْقُرْءَ","ev":[[0.3,"h",""],[0.9,"h",""],[1.5,"h",""],[2.1,"h","صُۥ"],[2.7,"h","صُ"],[3.3,"h","صُ"],[3.9,"h","صُ"],[4.5,"h","صُصه"],[5.1,"h","صُه"],[5.7,"h","صُاه"],[6.3,"h","صَااهوَلقُر"],[6.9,"h","صَااهوَلقُرءَاانِ"],[7.5,"located","50:1",3],[7.5,"h","صَاااااااهوَلقُرءَاانِلمَجِۦۦ"],[9.3,"ayah","50:1",null],[11.1,"said","50:2"]]}
+{"riw":"qalun","set":"mq:270:mahmoud-husary/r5:qalun","s":28,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"طسٓمٓ"}
+{"riw":"qalun","set":"mq:270:mahmoud-husary/r5:qalun","s":28,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"طسٓمٓ"}
+{"riw":"qalun","set":"mq:270:mahmoud-husary/r5:qalun","s":68,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"نٓ وَٱلْقَلَمِ"}
+{"riw":"qalun","set":"mq:270:mahmoud-husary/r5:qalun","s":68,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"نٓ وَٱلْقَلَمِ"}
+{"riw":"warsh","set":"mq:120:mahmoud-husary/r3:warsh","s":29,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓمٓ"}
+{"riw":"warsh","set":"mq:120:mahmoud-husary/r3:warsh","s":29,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓمٓ"}
+{"riw":"warsh","set":"tb:17:warsh","s":2,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓمٓ"}
+{"riw":"warsh","set":"tb:17:warsh","s":2,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓمٓ"}
+{"riw":"warsh","set":"tb:17:warsh","s":30,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":1,"jud":1,"w1":"الٓمٓ"}
+{"riw":"warsh","set":"tb:17:warsh","s":30,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓمٓ"}
+{"riw":"duri_abi_amr","set":"mq:269:mahmoud-husary/r4:duri_abi_amr","s":3,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓمٓ"}
+{"riw":"duri_abi_amr","set":"mq:269:mahmoud-husary/r4:duri_abi_amr","s":3,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓمٓ"}
+{"riw":"duri_abi_amr","set":"mq:269:mahmoud-husary/r4:duri_abi_amr","s":31,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓمٓ"}
+{"riw":"duri_abi_amr","set":"mq:269:mahmoud-husary/r4:duri_abi_amr","s":31,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓمٓ"}
+{"riw":"susi","set":"mq:65:abdulrasheed-sufi/r2:susi","s":7,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓمٓصٓ"}
+{"riw":"susi","set":"mq:65:abdulrasheed-sufi/r2:susi","s":7,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓمٓصٓ"}
+{"riw":"susi","set":"mq:65:abdulrasheed-sufi/r2:susi","s":32,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":1,"jud":1,"w1":"الٓمٓ"}
+{"riw":"susi","set":"mq:65:abdulrasheed-sufi/r2:susi","s":32,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓمٓ"}
+{"riw":"bazzi","set":"tb:24:bazzi","s":10,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓر تِلْكَ ءَ"}
+{"riw":"bazzi","set":"tb:24:bazzi","s":10,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"الٓر تِلْكَ ءَ"}
+{"riw":"bazzi","set":"tb:24:bazzi","s":36,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"يسٓ"}
+{"riw":"bazzi","set":"tb:24:bazzi","s":36,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":0,"jud":1,"w1":"يسٓ"}
+{"riw":"qunbul","set":"tb:25:qunbul","s":11,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":1,"jud":1,"w1":"الٓر كِتَـٰبٌ "}
+{"riw":"qunbul","set":"tb:25:qunbul","s":11,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":3,"jud":1,"w1":"الٓر كِتَـٰبٌ "}
+{"riw":"qunbul","set":"tb:25:qunbul","s":38,"w":"basm","c":"clean","miss":[],"un":[],"red":[],"yel":2,"jud":1,"w1":"صٓ وَٱلْقُرْءَ"}
+{"riw":"qunbul","set":"tb:25:qunbul","s":38,"w":"bare","c":"rev300+fan14","miss":[],"un":[],"red":[],"yel":4,"jud":1,"w1":"صٓ وَٱلْقُرْءَ"}
+{"riw":"khalaf_an_hamza","set":"mq:64:abdulrasheed-sufi/r1:khalaf_an_hamza","s":12,"err":"no timing"}
+{"riw":"khalaf_an_hamza","set":"mq:64:abdulrasheed-sufi/r1:khalaf_an_hamza","s":40,"err":"no timing"}
