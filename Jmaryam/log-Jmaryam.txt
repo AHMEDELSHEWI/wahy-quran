@@ -1,0 +1,13 @@
+maryam old state {"page":305,"view":"imgriw","hidden":true,"wm":true,"bad":[2],"live":false,"riw":"warsh"}
+maryam old REDS {"sounds":0}
+maryam old {"said":11,"shown":11,"unread":[],"early":[],"missed":[],"d50":1.37,"d90":2.96,"d99":3.35,"gone":0}
+maryam old pages [] end {"page":305,"view":"imgriw","hidden":true,"wm":true,"bad":[2],"live":false,"riw":"warsh"}
+maryam old WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8101/musahhih/engine.js?v=40:98:39)
+    at transform (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:136:60)
+    at Object.apply (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:217:42)
+    at http://12
+maryam new state {"page":305,"view":"imgriw","hidden":true,"wm":true,"bad":[2],"live":false,"riw":"warsh"}
+maryam new REDS {"sounds":6236}
+maryam new {"said":11,"shown":11,"unread":[],"early":[],"missed":[],"d50":1.33,"d90":2.94,"d99":3.35,"gone":0}
+maryam new pages [] end {"page":305,"view":"imgriw","hidden":true,"wm":true,"bad":[2],"live":false,"riw":"warsh"}
