@@ -1,0 +1,7 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+old ready 1902 shell-v890
+old: phone check there? true
+new installed after -1 shell-v894
+page 120 scripts engine.js?v=381,phone.js?v=4,ui2.js?v=46 phone true
+
