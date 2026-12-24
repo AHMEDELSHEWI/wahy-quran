@@ -1,0 +1,80 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+data ready ms 3
+ok   fits empty {"h":391,"c":391,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits firq {"h":673,"c":673,"b":785,"w":0,"cut":[],"small":[]}
+ok   firq numbers "٧٢ كلمة في ٦٦ آية من ٣٠ سورة."
+ok   fits cond {"h":672,"c":672,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits cond-on {"h":450,"c":450,"b":785,"w":0,"cut":[],"small":[]}
+ok   8 past verbs "٨ كلمات في ٨ آيات من ٨ سور."
+ok   fits firq-madi {"h":725,"c":725,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits cond-not {"h":532,"c":532,"b":785,"w":0,"cut":[],"small":[]}
+ok   15 not past ["تبحث عن: آية فيها كلمة جذرها (فرق)، وهي فعل، وليست فعل ماضٍ.\nمسح","١٥ كلمة في ١٥ آية من ١٠ سور."]
+ok   fits lemmas {"h":568,"c":568,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits forms {"h":738,"c":738,"b":785,"w":0,"cut":[],"small":[]}
+ok   40 forms
+ok   fits forms-2 {"h":604,"c":604,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits one-form {"h":423,"c":423,"b":785,"w":0,"cut":[],"small":[]}
+تبحث عن: آية فيها كلمة جذرها (فرق) بصيغة «فَرَقْنَا».
+مسح كلمة واحدة في آية واحدة من سورة واحدة.
+ok   fits surahs {"h":634,"c":634,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits one-surah {"h":739,"c":739,"b":785,"w":0,"cut":[],"small":[]}
+تبحث عن: آية فيها كلمة جذرها (فرق)، في سورة البقرة.
+مسح ١٤ كلمة في ١٣ آية.
+ok   fits pair {"h":654,"c":654,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits pair-done {"h":739,"c":739,"b":785,"w":0,"cut":[],"small":[]}
+تبحث عن: آية فيها كلمة جذرها (فرق)، وبعدها مباشرة كلمة جذرها (بين). ٩ مواضع في ٩ آيات من ٧ سور.
+ok   fits two {"h":715,"c":715,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits two-last {"h":715,"c":715,"b":785,"w":0,"cut":[],"small":[]}
+ok   71 at the end "٧١ موضعًا في ٧١ آية من ٣١ سورة."
+ok   fits two-any {"h":739,"c":739,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits two-cond {"h":744,"c":744,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits two-cond2 {"h":498,"c":498,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits two-long {"h":739,"c":739,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits three {"h":769,"c":769,"b":785,"w":0,"cut":[],"small":[]}
+تبحث عن: آية فيها كلمة جذرها (سمع)، وفيها كلمة جذرها (بصر)، وفيها كلمة جذرها (علم). ٥ آيات من ٥ سور.
+ok   fits scope {"h":532,"c":532,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits scope-res {"h":771,"c":771,"b":785,"w":0,"cut":[],"small":[]}
+ضمن ٧٢ آية من بحثك السابق: آية فيها كلمة جذرها (غفر)، وبعدها مباشرة كلمة جذرها (رحم)
+إلغاء
+تبحث عن: آية فيها كلمة جذرها (توب).
+الشروط
+الصيغ
+السور ١٠
+كلمة ثانية
+١٦ كلمة في ١٥ آية من ١٠ سور.
+ابحث في الن
+ok   fits scope-mana {"h":768,"c":768,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits scope-lafz {"h":605,"c":605,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits unscoped {"h":766,"c":766,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits lafz2 {"h":770,"c":770,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits lafz2-last {"h":744,"c":744,"b":785,"w":0,"cut":[],"small":[]}
+ok   49 at the end "اللفظ كما كتبته في آخر الآية: ٤٩ آية."
+ok   fits lafz2-any {"h":744,"c":744,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits lafz-qul {"h":766,"c":766,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits lafz-qul-first {"h":768,"c":768,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits lafz-long {"h":587,"c":587,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits lafz-none {"h":239,"c":239,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits lafz-question {"h":239,"c":239,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits none {"h":231,"c":231,"b":785,"w":0,"cut":[],"small":[]}
+ok   fits letter {"h":757,"c":757,"b":785,"w":0,"cut":[],"small":[]}
+ok   look-alike link
+open wd 
+after Back 
+ok   fits remembered {"h":513,"c":513,"b":785,"w":0,"cut":[],"small":[]}
+ok   remembered search comes back ["تبحث عن: آية آخرها كلمة جذرها (غفر)، وبعدها مباشرة كلمة جذرها (رحم).\nمسح","٧١ موضعًا في ٧١ آية من ٣١ سورة."]
+ok   opens the page 26
+ok   fits warsh {"h":738,"c":738,"b":785,"w":0,"cut":[],"small":[]}
+ok   says Hafs
+ok   fits ex0 {"h":715,"c":715,"b":785,"w":0,"cut":[],"small":[]}
+تبحث عن: آية آخرها كلمة جذرها (غفر)، وبعدها مباشرة كلمة جذرها (رحم).
+مسح ٧١ موضعًا في ٧١ آية من ٣١ سورة.
+ok   fits ex1 {"h":769,"c":769,"b":785,"w":0,"cut":[],"small":[]}
+تبحث عن: آية أولها كلمة جذرها (قول)، وهي فعل أمر.
+مسح ١٨٩ كلمة في ١٨٩ آية من ٥٢ سورة.
+ok   fits ex2 {"h":739,"c":739,"b":785,"w":0,"cut":[],"small":[]}
+تبحث عن: آية فيها كلمة جذرها (صبر)، وفيها كلمة جذرها (صلو). ٧ آيات من ٥ سور.
+ok   many roots fit []
+time of a common root, ms 0
+logs 
+ALL OK
