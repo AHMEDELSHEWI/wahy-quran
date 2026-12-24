@@ -1,0 +1,20 @@
+v33 Performing Streamed Install
+Success ['versionCode=33', 'firstInstallTime=2026-12-24 15:00:12', 'lastUpdateTime=2026-12-24 15:00:12']
+data before 103540	/data/data/io.github.ahmedelshewi.musahhih
+shot drawer-v33
+new over v33 Performing Streamed Install
+Success ['versionCode=35', 'firstInstallTime=2026-12-24 15:00:12', 'lastUpdateTime=2026-12-24 15:00:49']
+shot drawer-new
+data after 94364	/data/data/io.github.ahmedelshewi.musahhih
+icon at [(439, 1011, 641, 1264)]
+shot home
+overlays ['[ ] com.android.theme.icon.pebble', '[ ] com.android.theme.icon.vessel', '[ ] com.android.theme.icon.taperedrect', '[ ] com.android.theme.icon_pack.rounded.android', '[ ] com.android.theme.icon.teardrop', '[ ] com.android.theme.icon_pack.filled.android', '[ ] com.android.theme.icon.squircle', '[ ] com.android.theme.icon.roundedrect', '[ ] com.android.theme.icon_pack.circular.android', '--- com.android.theme.icon_pack.rounded.launcher', '--- com.android.theme.icon_pack.filled.launcher', '--- com.android.theme.icon_pack.circular.launcher', '[ ] com.android.theme.icon_pack.filled.settings', '[ ] com.android.theme.icon_pack.circular.settings']
+shot drawer-squircle
+shot drawer-roundedrect
+shot drawer-teardrop
+shot splash
+shot open
+alive 6867
+crashes --------- beginning of main
+--------- beginning of kernel
+--------- beginning of system
