@@ -1,0 +1,13 @@
+warshb old state {"page":3,"view":"imgriw","hidden":true,"wm":false,"live":false,"riw":"warsh"}
+warshb old REDS {"sounds":0,"2:7":["ـٰوَةٌۭ  haraka تُ>تَ"],"2:8":["بِمُؤْم letter ء>ۥۥ"]}
+warshb old {"said":74,"shown":74,"unread":[],"early":["2:6:4 -5.3"],"missed":[],"d50":0.35,"d90":1.82,"d99":2.92,"gone":0}
+warshb old pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"warsh"}
+warshb old WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8101/musahhih/engine.js?v=40:98:39)
+    at transform (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:136:60)
+    at Object.apply (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:217:42)
+    at http://12
+warshb new state {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"warsh"}
+warshb new REDS {"sounds":6236}
+warshb new {"said":74,"shown":74,"unread":[],"early":["2:6:4 -4.8"],"missed":[],"d50":0.33,"d90":1.54,"d99":2.75,"gone":0}
+warshb new pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"warsh"}
