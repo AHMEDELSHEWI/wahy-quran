@@ -64,7 +64,7 @@ const CSS=`
 .fw .rad.on{background:#f4faf6}
 .fw .stars button{font-size:15px}
 .fw .ltb{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.fw .ltb button{font:inherit;font-size:15.5px;font-weight:700;min-width:33px;min-height:38px;padding:2px 7px;border-radius:9px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35}.fw .ltb button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
-.fw .ltb~.rad,.fw #fwRl .rad{padding:6px 4px}.fw .ltb button{white-space:nowrap}
+.fw .ltb~.rad,.fw #fwRl .rad{padding:6px 4px}.fw .rad[hidden]{display:none}.fw .fwPg{align-items:center;justify-content:space-between;margin-top:6px}.fw .fwPg button{min-height:42px;min-width:84px}.fw .fwPg button:disabled{opacity:.35}.fw .ltb button{white-space:nowrap}
 .fw .srg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.fw .srg .rad{border:1px solid #d8e6dc;border-radius:7px;padding:0 2px;min-height:23px;justify-content:center;cursor:pointer;gap:0}.fw .srg .rad b{font-size:13px;font-weight:600;color:#1f5f35;white-space:nowrap}.fw .srg .rad.on{background:var(--green);border-color:var(--green)}.fw .srg .rad.on b{color:#fff}
 .fw .srg .rad.sv{background:#e8f6ec;border-color:#7fb893}.fw .srg .rad.sv b::before{content:"✓ ";color:#2e7d32}.fw .srg .rad.qd{background:#fffbe9;border-color:#e2c36b}.fw .srg .rad.dl{background:#fff2c2;border-color:#b98a1c}.fw .srg .rad.on{background:var(--green);border-color:var(--green)}.fw .srg .rad.on b::before{color:#fff}
 .fw .srg .rad small{display:block;font-size:10.5px;line-height:1.1;color:var(--soft)}.fw .srg.sz .rad{flex-direction:column;padding:1px}.fw .srg.sz .rad b{font-size:12px;line-height:1.25}
@@ -399,6 +399,12 @@ function lettersOf(L,nm){ const M=new Map();
   for(const x of [...L].sort((a,b)=>nm(a).localeCompare(nm(b),'ar'))){ const c=strip(nm(x)).replace(/^ال(?=..)/,'').trim()[0]||'…'; if(!M.has(c)) M.set(c,[]); M.get(c).push(x); } 
   return new Map([...M].sort((a,b)=>(b[0][0]==='★')-(a[0][0]==='★')||(a[0][0]==='★'?0:a[0].localeCompare(b[0],'ar')))); }
 const letterBar=(M,cur)=>'<div class="ltb">'+[...M.keys()].map(k=>'<button type="button" data-lt="'+k+'" aria-pressed="'+(k===cur)+'">'+esc(k.replace('★',''))+'</button>').join('')+'</div>';
+// ما لا تسعه الشاشة من القائمة ينقسم صفحات، فلا تُمرَّر القائمة (قاعدته)
+function pageIn(L){ const d=L.closest('dialog'); if(!d||!d.clientHeight) return; const R=[...L.querySelectorAll(':scope>.rad')], over=()=>d.scrollHeight>d.clientHeight+2; if(R.length<3||!over()) return;
+  const nav=document.createElement('div'); nav.className='row fwPg'; nav.innerHTML='<button type="button" class="sec" data-g="-1">السابق</button><span class="small"></span><button type="button" class="sec" data-g="1">التالي</button>'; L.append(nav);
+  const P=[]; for(let i=0;i<R.length;){ R.forEach(x=>x.hidden=true); let k=i; do{ R[k++].hidden=false; }while(k<R.length&&!over()); if(over()&&k-1>i) k--; P.push([i,k]); i=k; }
+  let p=0; const show=()=>{ R.forEach((x,i)=>x.hidden=i<P[p][0]||i>=P[p][1]); nav.children[0].disabled=!p; nav.children[2].disabled=p===P.length-1; nav.children[1].textContent=AR(P[p][0]+1)+' إلى '+AR(P[p][1])+' من '+AR(R.length); };
+  nav.onclick=e=>{ e.stopPropagation(); const b=e.target.closest('[data-g]'); if(b&&!b.disabled){ p+=+b.dataset.g; show(); } }; if(P.length>1) show(); else { R.forEach(x=>x.hidden=false); nav.remove(); } }
 async function radios(tb){ tb.innerHTML='<input type="search" id="fwRq" placeholder="ابحث باسم القارئ أو الإذاعة"><div class="small" style="margin-top:8px">الإذاعات الرسمية</div>'+FIXED.map(radRow).join('')+'<div class="small" style="margin-top:12px">إذاعات القرّاء والتفسير</div><div id="fwRl"><div class="small">جارٍ التحميل…</div></div>';
   tb.onclick=e=>{ const r=e.target.closest('.rad[data-u]'); if(!r) return; if(NOW&&NOW.url===r.dataset.u){ AU.paused?AU.play():AU.pause(); return; } play(r.dataset.u,r.dataset.n); };
   try{ if(!RADIOS){ const j=await api('radios?language=ar','radios'); RADIOS=(j.radios||[]).filter(r=>!NEVER.test(r.name)&&!/السعودية/.test(r.name)&&!NOTQ.test(r.name)).map(r=>({name:r.name.replace(/[-*]+/g,' ').replace(/^\s*أذاعة/,'إذاعة').trim(),url:r.url,sub:radSub(r.url)})); }
@@ -406,7 +412,7 @@ async function radios(tb){ tb.innerHTML='<input type="search" id="fwRq" placehol
     // his rule (Dec 21): no long list to scroll. His sheikhs show first, the others by the first letter of the name
     const nm=r=>r.name.replace(/^إذاعة\s+/,'').replace(/^(القارئ|الشيخ)\s+/,''), LT=lettersOf(RADIOS,nm); let cur=[...LT.keys()][0];
     const fill=()=>{ const s=strip(q.value).trim(); const R=s?RADIOS.filter(r=>strip(r.name).includes(s)):LT.get(cur)||[];
-      L.innerHTML=(s?'':letterBar(LT,cur))+(R.map(radRow).join('')||'<div class="small">لا نتيجة.</div>'); mark(); };
+      L.innerHTML=(s?'':letterBar(LT,cur))+(R.map(radRow).join('')||'<div class="small">لا نتيجة.</div>'); mark(); pageIn(L); };
     L.onclick=e=>{ const x=e.target.closest('[data-lt]'); if(x){ e.stopPropagation(); cur=x.dataset.lt; fill(); } };
     q.oninput=fill; fill(); }
   catch(e){ tb.querySelector('#fwRl').innerHTML='<div class="small">تعذّر جلب قائمة الإذاعات الآن، والإذاعتان الرسميتان فوقها تعملان.</div>'; }
@@ -439,7 +445,7 @@ async function reciters(tb,go){ tb.innerHTML='<div class="small">جارٍ تحم
   function list(){ F.hidden=false; const riw=tb.querySelector('#fwRw').value, s=strip(tb.querySelector('#fwQq').value).trim(); LS.set('mus.fwRec',{riw,q:tb.querySelector('#fwQq').value});
     const rows=[]; RECS.forEach(r=>(r.moshaf||[]).forEach(m=>{ if(riwOf(m)===riw&&(!s||strip(r.name).includes(s))) rows.push({r,m}); })); rows.sort((x,y)=>rankN(x.r.name)-rankN(y.r.name));
     const LT=!s&&rows.length>9?lettersOf(rows,x=>x.r.name):null; if(LT&&!LT.has(lt)) lt=[...LT.keys()][0]; const shown=LT?LT.get(lt):rows.slice(0,200), H=window.Rec?Rec.info().have:{};
-    L.innerHTML=(LT?letterBar(LT,lt):'')+(rows.length?shown.map(x=>[x,rows.indexOf(x)]).map(([x,i])=>{ const h=H[x.m.id]; return '<div class="rad" data-i="'+i+'"><span class="t">'+esc(x.r.name)+'<small>'+esc(kindOf(x.m))+'، '+(x.m.surah_total>=114?'القرآن كاملًا':AR(x.m.surah_total||0)+' سورة')+(h?'، <span style="color:#2e7d32">✓ محفوظ '+(h.s.length>=(x.m.surah_total||114)?'كله':surN(h.s.length))+'</span>':'')+'</small></span><button>السور</button></div>'; }).join(''):'<div class="small">لا قارئ بهذا الاسم في هذه الرواية.</div>');
+    L.innerHTML=(LT?letterBar(LT,lt):'')+(rows.length?shown.map(x=>[x,rows.indexOf(x)]).map(([x,i])=>{ const h=H[x.m.id]; return '<div class="rad" data-i="'+i+'"><span class="t">'+esc(x.r.name)+'<small>'+esc(kindOf(x.m))+'، '+(x.m.surah_total>=114?'القرآن كاملًا':AR(x.m.surah_total||0)+' سورة')+(h?'، <span style="color:#2e7d32">✓ محفوظ '+(h.s.length>=(x.m.surah_total||114)?'كله':surN(h.s.length))+'</span>':'')+'</small></span><button>السور</button></div>'; }).join(''):'<div class="small">لا قارئ بهذا الاسم في هذه الرواية.</div>'); pageIn(L);
     L.onclick=e=>{ const b=e.target.closest('[data-lt]'); if(b){ lt=b.dataset.lt; list(); return; } const row=e.target.closest('.rad[data-i]'); if(row){ const x=rows[+row.dataset.i]; F.hidden=true; surahPage(L,recX(x.r,x.m),list); } }; }
   tb.querySelector('#fwRw').onchange=list; tb.querySelector('#fwQq').oninput=list;
   if(go){ for(const r of RECS) for(const m of r.moshaf||[]) if(+m.id===+go){ F.hidden=true; return surahPage(L,recX(r,m),()=>openAudio('o')); } if(recH(go)){ F.hidden=true; return surahPage(L,recH(go),()=>openAudio('o')); } }
