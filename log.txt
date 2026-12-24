@@ -1,0 +1,12 @@
+ok   rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+ok   bars {"page":[11,2,362,701],"out":"0/0","by":{},"scroll":0}
+dialogs []
+pressed 
+listening after 1
+ok   live {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+calm true
+ok   live2 {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+stopped after 261
+ok   after {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+errors: none
+FAILED: 0
