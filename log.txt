@@ -1,0 +1,27 @@
+engine 2704
+riwaya qalun mq:270
+  ok   prompted after he stopped mid-ayah 8.661
+  ok   at the word he stopped before (67:2, word 5), in sound {"t":37683,"e":"prompt","ai":5242,"w":5,"w1":7,"q":8640,"ok":true,"x":{"t0":31.28,"t1":35.24}}
+  ok   the loudspeaker was not taken for him {"wait":null,"MODE":"free","talking":0,"tries":1,"bowed":false,"place":{"ai":5242,"w":5}}
+  ok   prompted with the next ayah 
+  ok   67:4 from its first word {"t":79283,"e":"prompt","ai":5244,"w":0,"w1":2,"q":8120,"ok":true,"x":{"t0":73.75,"t1":77.37}}
+  ok   a second, longer prompt 
+  ok   longer {"t":88483,"e":"prompt","ai":5244,"w":0,"w1":9,"q":5118,"ok":true,"x":{"t0":73.75,"t1":88.87}}
+  ok   then silence, no third 
+  FAIL no false red ["67:3 letter وُ"]
+  ok   harvest: 67:1 memorised, 67:2 (prompted) not [3,1,9]
+{"t":20032,"e":"warm","k":"67:1","ms":2873,"r":0.07272632305020862}
+{"t":25044,"e":"warm","k":"67:2","ms":4310,"r":0.07420297214065674}
+{"t":36077,"e":"warm","k":"67:3","ms":7594,"r":0.07667031423121806}
+{"t":37683,"e":"prompt","ai":5242,"w":5,"w1":7,"q":8640,"ok":true,"x":{"t0":31.28,"t1":35.24}}
+{"t":37684,"e":"sound","x":"67:2","t0":31.28,"t1":35.24}
+{"t":41704,"e":"said","ok":true}
+{"t":64603,"e":"warm","k":"67:4","ms":3222,"r":0.08127983230012512}
+{"t":79283,"e":"prompt","ai":5244,"w":0,"w1":2,"q":8120,"ok":true,"x":{"t0":73.75,"t1":77.37}}
+{"t":79284,"e":"sound","x":"67:4","t0":73.75,"t1":77.37}
+{"t":83004,"e":"said","ok":true}
+{"t":88483,"e":"prompt","ai":5244,"w":0,"w1":9,"q":5118,"ok":true,"x":{"t0":73.75,"t1":88.87}}
+{"t":88484,"e":"sound","x":"67:4","t0":73.75,"t1":88.87}
+{"t":101550,"e":"said","ok":false}
+errors: none
+FAILED: 1
