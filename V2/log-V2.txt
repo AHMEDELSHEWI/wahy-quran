@@ -1,6 +1,11 @@
-vec new state {"page":141,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
-vec new {"said":34,"shown":34,"unread":[],"early":[],"missed":[],"d50":0.29,"d90":0.94,"d99":2.89,"gone":34}
-vec new pages [[95.17,"PAGE 142"]] end {"page":142,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
-taj new state {"page":562,"view":"imgtaj","hidden":true,"wm":false,"live":false,"riw":"hafs"}
-taj new {"said":38,"shown":38,"unread":[],"early":[],"missed":[],"d50":0.33,"d90":1.5,"d99":2.91,"gone":0}
-taj new pages [] end {"page":562,"view":"imgtaj","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+bazzi-imgriw-2 {"view":"imgriw","page":2,"ink":1,"o":[0.628,0.427,0.656,0.46],"n":2,"pw":3}
+bazzi-imgriw-3 {"view":"imgriw","page":50,"ink":1,"o":[0.813,0.241,0.851,0.29],"n":2,"pw":3}
+bazzi-imgriw-7 {"view":"imgriw","page":151,"ink":1,"o":[0.704,0.237,0.774,0.286],"n":2,"pw":4}
+bazzi-imgriw-10 {"view":"imgriw","page":208,"ink":1,"o":[0.807,0.19,0.85,0.239],"n":2,"pw":3}
+bazzi-imgriw-11 {"view":"imgriw","page":221,"ink":1,"o":[0.757,0.523,0.796,0.572],"n":2,"pw":3}
+bazzi-imgriw-12 {"view":"imgriw","page":235,"ink":1,"o":[0.777,0.627,0.82,0.677],"n":2,"pw":3}
+bazzi-imgriw-13 {"view":"imgriw","page":249,"ink":1,"o":[0.748,0.239,0.805,0.287],"n":2,"pw":4}
+bazzi-imgriw-14 {"view":"imgriw","page":255,"ink":1,"o":[0.747,0.328,0.796,0.377],"n":2,"pw":3}
+bazzi-imgriw-15 {"view":"imgriw","page":262,"ink":1,"o":[0.819,0.232,0.862,0.281],"n":2,"pw":3}
+bazzi-imgriw-19 {"view":"imgriw","page":305,"ink":1,"o":[0.622,0.238,0.787,0.287],"n":1,"pw":5}
+bazzi-imgriw-20 {"view":"imgriw","page":312,"ink":1,"o":[0.777,0.432,0.825,0.481],"n":1,"pw":2}
