@@ -1,0 +1,13 @@
+ok   qv rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+ok   qv hid-rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,750,48,790],["hud",267,752,376,788],["hintBtn",56,752,123,788],["fwHl",0,0,0,0]]
+qv seconds 12.479
+ok   vec rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+ok   vec hid-rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,750,48,790],["hud",267,752,376,788],["hintBtn",56,752,123,788],["fwHl",0,0,0,0]]
+flow ["142px",142,{"top":140,"bottom":44},"311.608px",140.078125]
+ok   vec side-bars {"page":[16,51,760,1380],"out":"0/1047","by":{"pslide":[284,311],"asSl":[284,311],"pRange":[290,317],"bbar":[320,380],"fab":[320,377],"moreBtn":[326,377],"hideBtn":[326,377],"logBtn":[326,377],"hmBtn":[326,377],"!pslide":[284,284]},"scroll":1155}
+ok   vec side {"page":[16,0,760,1380],"out":"0/996","by":{"pslide":[341,380],"pRange":[341,368],"asSl":[344,380],"!pslide":[340,340]},"scroll":1048}
+vec seconds 19.762
+errors: none
+FAILED: 0
