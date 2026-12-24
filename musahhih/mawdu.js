@@ -8,8 +8,8 @@ const KEY='mus.mawd', URL_='data/mawdu.json?v=1', C=()=>window.MushafCtx;
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TINT=['#e4f5e6','#e6effc'];
-let DB=null, P=null;
-const on=()=>{ try{ return localStorage.getItem(KEY)==='1'; }catch(e){ return false; } };
+let DB=null, P=null, FORCE=/[?&]mawd=(1|on|\d+:\d+:on)/.test(location.search);   // FORCE: a trial, not kept
+const on=()=>{ if(FORCE) return true; try{ return localStorage.getItem(KEY)==='1'; }catch(e){ return false; } };
 function load(){ return P||(P=fetch(URL_).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>DB=j).catch(e=>{ P=null; throw e; })); }
 // the passage of ayah a in surah s: its number in the surah, first and last ayah, volume and heading
 function at(s,a){ const L=DB&&DB.s[s-1]; if(!L||!a) return null; let i=0; while(i+1<L.length&&L[i+1][0]<=a) i++; return part(s,i); }
@@ -65,7 +65,7 @@ async function open(s,a){ const c=C(); if(!s){ const z=c.sel(), L=c.ayahsOfPage(
     lay(); b.querySelector('.mwsw').onclick=()=>{ toggle(); const w=b.querySelector('.mwsw'); w.setAttribute('aria-pressed',on()); w.querySelector('b').textContent=on()?'يعمل':'متوقف'; };
     box.onclick=e=>{ const r=e.target.closest('[data-i]'); if(!r) return; const q=part(S,+r.dataset.i), x=c.idx()[S+':'+q.a]; if(!x) return; d.close(); document.querySelectorAll('dialog[open]').forEach(z=>z.close()); if(c.pageOf(x)!==c.page()) c.go(c.pageOf(x)); }; }
   b.refit=()=>{ if(d.open) draw(); }; draw(); d.scrollTop=0; }
-function toggle(v){ const n=v==null?!on():!!v; try{ localStorage.setItem(KEY,n?'1':'0'); }catch(e){} const f=()=>{ try{ C().redraw(); }catch(e){} }; f(); if(n&&!DB) load().then(f).catch(()=>{}); }
+function toggle(v){ const n=v==null?!on():!!v; FORCE=false; try{ localStorage.setItem(KEY,n?'1':'0'); }catch(e){} const f=()=>{ try{ C().redraw(); }catch(e){} }; f(); if(n&&!DB) load().then(f).catch(()=>{}); }
 
 // ---------- the word panel: the ayah's topic, above its tafsir ----------
 function fill(el,s,a){ style(); load().then(()=>{ if(!el.isConnected) return; const q=at(s,a); if(!q) return; el.className='mwp'; el.innerHTML='<b>'+(q.t?'الموضوع: '+esc(q.t):esc(title(q)))+'</b><span class="small">'+range(q)+'</span><button type="button" class="go">موضوعات السورة</button>'; el.querySelector('button').onclick=()=>open(s,a); }).catch(()=>{}); }
@@ -76,6 +76,6 @@ function button(){ const g=document.querySelector('#toolsD .tgrid'); if(!g) retu
   b.onclick=()=>{ if(C()&&C().ayat) open(); }; g.appendChild(b); return true; }
 if(!button()) document.addEventListener('DOMContentLoaded',button); setTimeout(button,1500);
 if(on()) load().catch(()=>{});
-(function(){ const m=/[?&]mawd=([^&]*)/.exec(location.search); if(!m) return; if(m[1]==='1'||m[1]==='on') try{ localStorage.setItem(KEY,'1'); }catch(e){} const t=setInterval(()=>{ if(!C()||!C().ayat||!C().ayat()||!C().ayat().length) return; clearInterval(t); const [s,a]=m[1].split(':').map(Number); if(a) setTimeout(()=>open(s,a),600); },200); })();
+(function(){ const m=/[?&]mawd=([^&]*)/.exec(location.search); if(!m) return; const t=setInterval(()=>{ if(!C()||!C().ayat||!C().ayat()||!C().ayat().length) return; clearInterval(t); const [s,a]=m[1].split(':').map(Number); if(a) setTimeout(()=>open(s,a),600); },200); })();
 return {paint,open,toggle,on,at:(s,a)=>DB?at(s,a):null,load,fill};
 })();
