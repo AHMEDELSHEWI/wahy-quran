@@ -1,5 +1,5 @@
-name: icon on a phone
-on: { push: { branches: [ 'lab-icon' ] } }
+name: icon when shared
+on: { push: { branches: [ 'lab-icon-share' ] } }
 permissions: { contents: write }
 jobs:
   emu:
@@ -21,4 +21,4 @@ jobs:
           python3 t/run.py
       - if: always()
         run: |
-          mkdir r && cd r && git init -q -b lab-icon-${{ matrix.api }} && cp ../out/* . && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "emulator pictures (temporary)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lab-icon-${{ matrix.api }}
+          mkdir r && cd r && git init -q -b lab-icon-share-${{ matrix.api }} && cp ../out/* . && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "emulator pictures (temporary)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lab-icon-share-${{ matrix.api }}
