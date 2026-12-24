@@ -101,7 +101,7 @@ const CSS=`
 .adw .res .bhm{font:inherit;font-size:13px;color:var(--green);background:none;border:0;padding:6px 0;text-decoration:underline}
 .bhN{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 2px 2px;font-size:15px}.bhN button{flex:none;font:inherit;font-size:14px;min-height:36px;border:0;background:none;color:var(--green);text-decoration:underline}
 .bhK{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}.bhK button{flex:none}
-@media (max-height:700px){.bh .chips{gap:4px;margin-top:4px}.bh .chips button,.bhC button{min-height:30px;padding:1px 9px;font-size:13px}.bhG{gap:3px 8px}.bh .bhS{font-size:14px;line-height:1.45;padding:3px 10px}.bhS button,.bhSc button,.bhN button{min-height:30px}.bh .bhK button{padding:4px 12px}.bhN{margin:2px 2px 0}}
+@media (max-height:700px){.bhp #adwK,.bhp .bhS{display:none}.bh .chips{gap:4px;margin-top:2px}.bh .chips button,.bhC button{min-height:30px;padding:1px 9px;font-size:13px}.bhG{gap:3px 8px}.bh .bhS{font-size:14px;line-height:1.4;padding:0 10px}.bhS button,.bhSc button,.bhN button{min-height:30px}.bh .bhK button{padding:4px 12px}.bhN{margin:2px 2px 0}}
 `;
 let styled=0; function style(){ if(styled) return; styled=1; const s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s); }
 const chip=(at,on,x,cls,off)=>'<button type="button" '+at+' aria-pressed="'+!!on+'"'+(cls?' class="'+cls+'"':'')+(off?' disabled':'')+'>'+x+'</button>', num=n=>' <small>'+AR(n)+'</small>';
@@ -154,13 +154,13 @@ function remember(){ if(!T.length||!S.q) return; const x={q:S.q,rel:S.rel,pos:S.
 
 let RB=null, LAST=null, WANT='';
 // نافذة «الجذر» في صندوق البحث: o = {live, set(يغيّر الخانة), list(يعرض الآيات صفحة صفحة), refit}
-async function into(R,q,o){ style(); O=o; RB=R; const live=o.live||(()=>true); q=String(q||'').trim(); LZ.on=0; bindScope(R); R.classList.add('bh'); if(o.refit) o.refit(null);
+async function into(R,q,o){ style(); O=o; RB=R; const live=o.live||(()=>true); q=String(q||'').trim(); LZ.on=0; bindScope(R); R.closest('dialog')&&R.closest('dialog').classList.remove('bhp'); R.classList.add('bh'); if(o.refit) o.refit(null);
   if(!DB) R.innerHTML='<div class="small">جارٍ تحميل بيانات الجذور… (أول مرة فقط، ثم تعمل دون إنترنت)</div>';
   try{ DB=await M().load(); }catch(e){ if(!live()) return; if(e&&e.message==='old'){ R.innerHTML='<div class="small">يحتاج هذا القسم إلى تحديث '+(window.MusahhihLib?'Android System WebView من المتجر':'المتصفح')+'.</div>'; return; } R.innerHTML='<div class="small">تعذّر تحميل البيانات الآن. تأكد من الاتصال بالإنترنت.</div><button type="button" class="sec" style="margin-top:8px">أعد المحاولة</button>'; R.querySelector('button').onclick=e=>{ e.stopPropagation(); into(R,q,o); }; return; }
   if(!live()) return; if(!q){ empty(R); return; }
   if(q!==S.q){ const w0=words(S.q), w1=words(q), n=fresh(q); let i=0; while(i<w0.length&&w0[i]===w1[i]){ n.c[i]=S.c[i]; n.lem[i]=S.lem[i]; n.frm[i]=S.frm[i]; n.pick[i]=S.pick[i]; i++; } S=n; panel=''; cur=0; }   // إضافة كلمة ثانية لا تُسقط شروط الأولى
   T=words(q).map((t,i)=>token(t,S.pick[i])); if(cur>=T.length) cur=0; if(WANT){ S.rel=WANT; WANT=''; } paint(); }
-function paint(){ const R=RB; if(!R||!R.isConnected) return; if(O.refit) O.refit(null);
+function paint(){ const R=RB; if(!R||!R.isConnected) return; const D=R.closest('dialog'); if(D) D.classList.toggle('bhp',!!panel); if(O.refit) O.refit(null);
   const no=T.find(t=>t.none); if(no){ R.innerHTML=scope()+'<div class="small">لم أجد في القرآن «'+esc(no.txt)+'» جذرًا ولا كلمة. جرّب كلمة أخرى.</div>'; bind(R); return; }
   const X=LAST=calc(), n=T.length, mod=S.c.some(c=>Object.keys(c).length)||S.lem.some(Boolean)||S.frm.some(Boolean)||S.sura||S.pos!=='any', cc=S.c.reduce((s,c)=>s+Object.keys(c).length,0);
   let h=scope()+(n===1&&T[0].alt&&T[0].alt.length>1?'<div class="chips" style="margin:0 0 6px">'+T[0].alt.map(r=>chip('data-br="'+esc(r)+'"',r===T[0].root,esc(DB.roots.get(r).disp.split('').join(' ')))).join('')+'</div>':'')
@@ -220,7 +220,7 @@ function bar(R,S1){ const n=LZ.n||{}, multi=n.any!=null; let h=scope(); if(LZ.q)
     const s=S1.n>1?chip('data-bx="lscope"',0,'ابحث في النتائج'):''; if(c.length) h+='<div class="chips">'+c.join('')+'</div>'; if(p.length||s) h+='<div class="chips">'+p.join('')+'<span class="bhT" style="display:contents">'+s+'</span></div>'; }
   if(h) R.insertAdjacentHTML('beforeend','<div class="bh" style="margin-bottom:4px">'+h+'</div>'); }
 const keep=L=>L&&SC?L.filter(x=>SC.keys.has(x.a.s+':'+x.a.a)):L;
-function bindScope(R){ const d=R.closest&&R.closest('dialog'); if(d&&!d.dataset.bh){ d.dataset.bh=1; d.addEventListener('close',()=>{ SC=null; panel=''; }); } }
+function bindScope(R){ const d=R.closest&&R.closest('dialog'); if(d&&!d.dataset.bh){ d.dataset.bh=1; d.addEventListener('close',()=>{ SC=null; panel=''; d.classList.remove('bhp'); }); } }
 
 return {into,lafz,bar,keep,scope,bits,COND,_:{get S(){return S;},set S(x){S=x;},calc,say,token,words,get T(){return T;},set T(x){T=x;},set DB(x){DB=x;},hits,typed,keys,LZ,restore,form,clean,row}};
 })();
