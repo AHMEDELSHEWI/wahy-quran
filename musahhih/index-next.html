@@ -490,11 +490,11 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=39"></script>
 
 <script src="awjuh.js?v=1"></script><script src="riwaya.js?v=24"></script><script src="natija.js?v=2"></script><script src="mqcut.js?v=4"></script>
-<script src="vec1405.js?v=9"></script><script src="riw1405.js?v=4"></script><script src="wordmap.js?v=51"></script><script src="inkmap.js?v=2"></script><script src="hidemap.js?v=33"></script><script src="riwpage.js?v=21"></script>
-<script src="pageturn.js?v=3"></script><script src="mushafs.js?v=35"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=3"></script>
+<script src="vec1405.js?v=9"></script><script src="riw1405.js?v=4"></script><script src="wordmap.js?v=51"></script><script src="inkmap.js?v=2"></script><script src="hidemap.js?v=33"></script><script src="riwpage.js?v=22"></script>
+<script src="pageturn.js?v=3"></script><script src="mushafs.js?v=36"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=4"></script>
 <script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=5"></script><script src="adawat.js?v=27"></script><script src="mawdu.js?v=1"></script><script src="nutq.js?v=1"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
 <script src="wordrules.js?v=4"></script><script src="shafii.js?v=5"></script><script src="cutter.js?v=86"></script>
-<script src="tafscan.js?v=113"></script><script src="irab.js?v=1"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=9"></script><script src="myfiles.js?v=3"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
+<script src="tafscan.js?v=113"></script><script src="irab.js?v=1"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=9"></script><script src="myfiles.js?v=4"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
 <script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="hasad.js?v=1"></script><script src="himma.js?v=27"></script><script src="morph.js?v=8"></script><script src="fawaid.js?v=25"></script><script src="jam.js?v=58"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
@@ -946,25 +946,25 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
   // the last ones he chose on top, the awjuh of the chosen rawi under the grid so the grid never moves
   function recent(){ try{ return JSON.parse(localStorage.getItem('mus.riwRecent')||'[]').filter(k=>SN[k]); }catch(e){ return []; } }
   function codeOf(k){ const r=RZ[k]; if(k==='khalaf_al_ashir') return 'إسحاق (ض) وإدريس (ق)، وفي الطيبة ضمن «كفى» و«شفا» وغيرهما'; return codes(r[0],r[1],r[2]).replace(/^: /,'').replace(/^ \((.*)\)$/,'($1)'); }
-  function chip(k){ return '<button class="rw'+(k===cur?' on':'')+'" data-riw="'+k+'" aria-pressed="'+(k===cur)+'"><b>'+esc(k==='khalaf_al_ashir'?'خلف العاشر':SN[k])+'</b><small>'+esc(codeOf(k))+'</small></button>'; }
+  function chip(k){ return '<button class="rw'+(k===cur?' on':'')+'" data-riw="'+k+'" aria-pressed="'+(k===cur)+'"><b>'+esc(k==='khalaf_al_ashir'?'خلف العاشر':SN[k])+'</b><small>'+(window.TayTab&&TayTab.on()?TayTab.small(k):esc(codeOf(k)))+'</small></button>'; }
   const riwSheet=()=>{ const d=$('musD'); if(d) d.classList.toggle('awj',AWO); };
-  function list(){ riwSheet(); if(AWO) return '<div class="awh"><b>'+esc(name())+'</b><button type="button" data-awj="0">تغيير الرواية</button></div>'+wajhBox(cur)+'<button type="button" class="awk" data-awj="x">تم</button>';
+  function list(){ riwSheet(); if(AWO) return '<div class="awh"><b>'+esc(name())+'</b><button type="button" data-awj="0">تغيير الرواية</button></div>'+(window.TayTab&&TayTab.on()?TayTab.line(cur):'')+wajhBox(cur)+'<button type="button" class="awk" data-awj="x">تم</button>';
     const rc=recent().filter(k=>k!==cur).slice(0,3);
     /* his words Dec 21 «واخدة مكان كبير»: the last ones he chose as one slim row of small chips, names only */
     const wl=RiwX.chosenLine(cur), hasW=RiwX.rowsOf(cur).length;
     const FX=RiwX.factsOf(cur).map(f=>f[3]).join('، ');
     let h='<button type="button" class="awl" data-awj="1"><span>أوجه '+esc(SN[cur].split(' (')[0])+'</span><b>'+esc(hasW?(wl||'كل الأوجه'):FX)+'</b><i>'+(hasW?'تغيير':'عرض')+'</i></button>';
-    h+=rc.length?'<div class="rrec"><span>الأخيرة</span>'+rc.map(k=>'<button class="rrc" data-riw="'+k+'">'+esc(k==='khalaf_al_ashir'?'خلف العاشر':SN[k])+'</button>').join('')+'</div>':'';
+    if(window.TayTab&&TayTab.on()) h=TayTab.hint(); else h+=rc.length?'<div class="rrec"><span>الأخيرة</span>'+rc.map(k=>'<button class="rrc" data-riw="'+k+'">'+esc(k==='khalaf_al_ashir'?'خلف العاشر':SN[k])+'</button>').join('')+'</div>':'';
     h+='<div class="rgrid">'+IM.map(([nm,ks])=>'<div class="rgr"><div class="rgl">'+esc(nm)+'<small>'+esc(imLabel(nm,ks[0]).replace(/^الإمام [^:(]*:? ?/,''))+'</small></div><div class="rgc">'+ks.map(chip).join('')+'</div></div>').join('')+'</div>';
     return h; }   // the awjuh stand first, above the table, and fill the sheet when a rawi is chosen (his ask Dec 24)
   function setRiw(k){ if(!SN[k]) return; if(live&&k!==cur){ stopLive().then(()=>setRiw(k)); return; } cur=k; try{ const r=[k].concat(recent().filter(x=>x!==k)).slice(0,4); localStorage.setItem('mus.riwRecent',JSON.stringify(r)); }catch(e){} try{ if(ayat&&ayat.length) RiwX.apply(k,ayat); }catch(e){ console.warn(e); } /* the live locator indexes the chosen rawi's sounds: rebuild it */ try{ LOC=null; }catch(e){} const x=$('riwSel'); if(x) x.value=cur; try{ localStorage.setItem('mus.riw',cur); }catch(e){} showRmz(); msg(); try{ riwChanged(); }catch(e){} try{ ELog.badge(); }catch(e){} const D=$('musD'); if(D&&D.open) drawL(); }
   const drawL=()=>{ const L=$('riwList'); if(L) L.innerHTML=list(); };
-  window.RiwList=()=>{ AWO=false; WEV=false; drawL(); };
+  window.RiwDraw=drawL; window.RiwList=()=>{ AWO=false; WEV=false; drawL(); };
   document.addEventListener('toggle',e=>{ if(e.target.matches&&e.target.matches('.wjev')) WEV=e.target.open; },true);
   document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-awj]'); if(!t) return; if(t.dataset.awj==='x'){ const D=$('musD'); if(D&&D.open) D.close(); else if($('riwD').open) $('riwD').close(); return; } AWO=t.dataset.awj==='1'; drawL(); const D=$('musD'); if(D) D.scrollTop=0; });   // the merged sheet «المصحف والرواية» draws the table itself (ui2.js)
   document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('#riwTop,#riwClose,[data-riw]'); if(!t) return; const d=$('riwD'); if(!d) return;
     if(t.id==='riwTop'){ RiwList(); if(d.contains($('riwList'))){ d.showModal(); $('riwList').scrollTop=0; } }
-    else if(t.id==='riwClose') d.close(); else { AWO=true; WEV=false; const k=t.dataset.riw; if(k===cur) drawL(); else setRiw(k); const D=$('musD'); if(D) D.scrollTop=0; } }); // one tap picks the rawi and his awjuh take the grid's place at once (his ask Dec 24); «تم» goes back to the page
+    else if(t.id==='riwClose') d.close(); else { AWO=true; WEV=false; const k=t.dataset.riw; if(window.TayTab) TayTab.before(k); if(k===cur) drawL(); else setRiw(k); if(window.TayTab) TayTab.after(); const D=$('musD'); if(D) D.scrollTop=0; } }); // one tap picks the rawi and his awjuh take the grid's place at once (his ask Dec 24); «تم» goes back to the page
   document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-wk]'); if(!t) return; const set=()=>{ RiwX.setWajh(t.dataset.wk,t.dataset.wi,t.dataset.wv,ayat); try{ LOC=null; }catch(x){} showRmz(); drawL(); }; if(live) stopLive().then(set); else set(); });
   document.addEventListener('change',e=>{ if(e.target&&(e.target.id==='riwSel'||e.target.id==='riwTop')){ setRiw(e.target.value); } });
   function msg(){ const el=$('riwState'); if(!el) return; el.textContent=cur==='hafs'?'التصحيح على رواية حفص عن عاصم.':!QIR?'اخترت رواية '+name()+'. اختر ملف القراءات (في الأعلى ضمن «محرّك السماع») لأعرف مواضع الخلاف.':'رواية '+name()+': مواضع الخلاف مع حفص لا تُعلَّم خطأً، وقراءتها تحت كل آية. وراجع شيخك فيها.'; }
@@ -1304,7 +1304,7 @@ function overlayHTML(v,W,H){ INKL=null;
 // printed ayah numbers with their ornament, the surah headings and the basmala stay as they are. Heard words are opened word by word.
 let RHNOW=null; const RHST={};
 function riwHide(im,quiet,q,peek){ if(!window.HideMap||!window.RiwPage||!LAY||!IMGSET[view]||!IMGSET[view].riw) return null; const pp=q||EP(page); if(pp<1||pp>604) return null; const T=!q&&im.dataset.tay&&RiwPage.tay(); if(!q&&!T&&TAYM()) return null; let k,id,a={};
-  if(T){ let to=''; try{ to=localStorage.getItem('mus.toff.'+T.key)||''; }catch(e){} id='tay'; k='tay:'+T.key+':'+pp+':'+to; a.urls=[im.src]; } else { const o=RiwPage.lay(pp); if(!o||!o.arch) return null; id=o.arch[0]; k=o.key; if(!q&&im.dataset.pdf){ k+=':pdf'; a.urls=[im.src]; } else { a.arch=o.arch; a.urls=o.urls; } if(!q&&im.dataset.pdf&&HideMap.have(o.key)) k=o.key; }
+  if(T){ let to='4'; try{ to=localStorage.getItem('mus.toff.'+T.key)||'4'; }catch(e){} id='tay'; k='tay:'+T.key+':'+pp+':'+to; a.urls=[im.src]; } else { const o=RiwPage.lay(pp); if(!o||!o.arch) return null; id=o.arch[0]; k=o.key; if(!q&&im.dataset.pdf){ k+=':pdf'; a.urls=[im.src]; } else { a.arch=o.arch; a.urls=o.urls; } if(!q&&im.dataset.pdf&&HideMap.have(o.key)) k=o.key; }
   if(!HideMap.edition(id)) return null; const r=HideMap.have(k); if(r) return {r}; if(peek) return null; const st=RHST[k]; if(st&&st.err&&Date.now()-st.t<20000) return {wait:1,id,num:T&&Riw.cur&&/^(hafs|shuba|khalaf_an_hamza|khallad|abu_al_harith|duri_kisai|khalaf_al_ashir)$/.test(Riw.cur())}; if(!st||st.err){ RHST[k]={}; HideMap.page(Object.assign(a,{id,key:k,p:pp,lines:LAY.pages[pp-1],idx})).then(r=>{ if(r.err){ RHST[k]={err:r.err,t:Date.now()}; setTimeout(()=>{ if(hidden&&view==='imgriw'&&pp===EP(page)) drawOverlay(); },20500); if(/dbg/.test(location.search)) console.log('hidemap',k,r.err); } else delete RHST[k]; if(view==='imgriw'&&pp===EP(page)) drawOverlay(); /* also a page whose reading began before the text was hidden; and a page not hidden, whose marks now find their letters */ }); }
   return {wait:1,id,num:T&&/^(hafs|shuba|khalaf_an_hamza|khallad|abu_al_harith|duri_kisai|khalaf_al_ashir)$/.test(Riw.cur())}; }
 /* pages are read before they are needed: the next two and the one before while the text is hidden; the page on the screen (then the next one) while it is shown, so that hiding is at once */
@@ -1378,7 +1378,7 @@ const BGJ=(()=>{ let J=null; const off=()=>/[?&]nooff=1/.test(location.search)||
   addEventListener('click',e=>{ if(!e.target.closest||!e.target.closest('#prepB')) return; const p=paused(); try{ localStorage.setItem('mus.prepPause',p?'0':'1'); }catch(x){} if(p&&J){ const n=J.name; J.ended=true; J=null; (n.startsWith('riw:')?riwBackground:vecBackground)(); } else line(); });
   return {start,off}; })();
 // the riwaya's own mushaf saved on the device page by page in the same way (the pictures as the archive gives them)
-const LIM=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]); async function keepRiw(cache,u){ try{ const r=await LIM(fetch(u,{credentials:'omit'}),45000); if(!r.ok) return false; await LIM(cache.put(u,r),60000); return true; }catch(e){ if(/quota/i.test(String(e))) return 'full'; if(!navigator.onLine||/timeout/i.test(String(e))) return false; } try{ const im=new Image(); im.src=u; await LIM(im.decode(),60000); if(im.naturalWidth<300) return false; await cache.put(u,await LIM(fetch(u,{mode:'no-cors',cache:'force-cache'}),45000)); return true; }catch(e){ return /quota/i.test(String(e))?'full':false; } } function riwBackground(){ const c=window.RiwPage&&RiwPage.cur(); if(!c) return; if(navigator.onLine&&!(window.LIBASK=window.LIBASK||{})[c.id]){ window.LIBASK[c.id]=1; try{ window.LibSave&&window.LibSave(c.id,'مصحف الرواية'); }catch(e){} } BGJ.start('riw:'+c.id,async(job)=>{ const cache=await caches.open('pages-v1'), L0=nearest(page), L=[], O=[], K='mus.riwLook.'+c.id; let look=false; try{ look=!localStorage.getItem(K); }catch(e){}
+const LIM=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]); async function keepRiw(cache,u){ try{ const r=await LIM(fetch(u,{credentials:'omit'}),45000); if(!r.ok) return false; await LIM(cache.put(u,r),60000); return true; }catch(e){ if(/quota/i.test(String(e))) return 'full'; if(!navigator.onLine||/timeout/i.test(String(e))) return false; } try{ const im=new Image(); im.src=u; await LIM(im.decode(),60000); if(im.naturalWidth<300) return false; await cache.put(u,await LIM(fetch(u,{mode:'no-cors',cache:'force-cache'}),45000)); return true; }catch(e){ return /quota/i.test(String(e))?'full':false; } } function riwBackground(){ const c=window.RiwPage&&RiwPage.cur(); if(!c||RSRC()==='taysir') return; if(navigator.onLine&&!(window.LIBASK=window.LIBASK||{})[c.id]){ window.LIBASK[c.id]=1; try{ window.LibSave&&window.LibSave(c.id,'مصحف الرواية'); }catch(e){} } BGJ.start('riw:'+c.id,async(job)=>{ const cache=await caches.open('pages-v1'), L0=nearest(page), L=[], O=[], K='mus.riwLook.'+c.id; let look=false; try{ look=!localStorage.getItem(K); }catch(e){}
     for(const q of L0){ const u=RiwPage.src(q), r=u&&await cache.match(u); if(u&&!r) L.push(q); else if(look&&r&&r.type==='opaque') O.push(q); } job.total=604; job.done=604-L.length-O.length; job.say();
     // pages kept by an older version without being able to see the archive's answer: each is looked at once (from the device, nothing downloaded); one that is no picture is dropped and asked for again
     const run=async()=>{ while(O.length&&job.go()){ await job.idle(); if(!job.go()) return; const q=job.near(O), u=RiwPage.src(q), im=new Image(); let ok=false; im.src=u; try{ await LIM(im.decode(),60000); ok=im.naturalWidth>=300; }catch(e){} if(ok) job.done++; else { await cache.delete(u); L.push(q); } job.say(); }
@@ -1395,7 +1395,7 @@ function halfFirst(pv,pp,src){ const PS=IMGSET[pv]; if(!PS||!PS.half||hidden||AS
     h.onerror=()=>{}; const hs=PS.half(pp); if(!hs) return; h.src=hs; if(!old){ cr.classList.add('ld'); cr.insertBefore(h,ni); } };
   if('caches' in window) caches.match(src).then(r=>{ if(!r) put(); }).catch(put); else put(); }
 // under the riwaya's page: which mushaf it is, and how to have it at the PDF's own sharpness
-function riwNote(){ const c=window.RiwPage&&RiwPage.cur(), box=$('ayabox'); if(!c||!box||view!=='imgriw') return; if(!(window.LIBASK=window.LIBASK||{})[c.id]){ LIBASK[c.id]=1; try{ window.LibSave&&window.LibSave(c.id,'مصحف الرواية'); }catch(e){} } const im=$('pimg'), sharp=im&&im.dataset.pdf;
+function riwNote(){ const c=window.RiwPage&&RiwPage.cur(), box=$('ayabox'); if(!c||!box||view!=='imgriw') return; if(RSRC()!=='taysir'&&!(window.LIBASK=window.LIBASK||{})[c.id]){ LIBASK[c.id]=1; try{ window.LibSave&&window.LibSave(c.id,'مصحف الرواية'); }catch(e){} } const im=$('pimg'), sharp=im&&im.dataset.pdf;
   let n=box.querySelector('.riwn'); if(!n){ n=document.createElement('div'); n.className='riwn'; box.prepend(n); }
   const t=RiwPage.tay(), sw=t?'<div class="riwsw" role="group" aria-label="أي مصحف"><button data-rs="damra" aria-pressed="'+(RSRC()!=='taysir')+'">مصحف الشيخ ضمرة</button><button data-rs="taysir" aria-pressed="'+(RSRC()==='taysir')+'">مصحف التيسير</button></div>':'';
   if(t&&TAYM()){ n.innerHTML=sw+(im&&im.dataset.tay?'<br>الصفحة من ملفك بجودته الكاملة. إن لم تطابق صفحةَ المصحف: <button class="go" data-ts="-1">‹ قبلها في الملف</button> <button class="go" data-ts="1">بعدها ›</button> <button class="go" onclick="openTaysir()">افتح تطبيق مصاحف التيسير</button>':''); return; }
@@ -1404,14 +1404,16 @@ function riwNote(){ const c=window.RiwPage&&RiwPage.cur(), box=$('ayabox'); if(!
     try{ await OwnLib.put('u:'+c.id,x); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(err){ alert('لم يتسع المتصفح لحفظ الملف.'); return; } const i2=$('pimg'); if(i2) delete i2.dataset.pdf; render(); }; } }
 // which mushaf the page is from, in one line over it; and on page 1 the volume's cover and title page before al-Fatiha (his ask Dec 21)
 function riwHead(){ const c=window.RiwPage&&RiwPage.cur(), mp=$('mp'); if(!c||!mp) return;
-  const tt=TAYM()&&RiwPage.tay(), tn=RSRC()==='taysir'&&RiwPage.tay()&&TAYNO[RiwPage.tay().key]; const line='<div class="riwtop">'+(tn?(tn==='dl'?'يُنزَّل مصحف التيسير الآن، ويظهر هنا عند اكتماله.':tn==='fail'?'لم يكتمل تنزيل مصحف التيسير.':tn==='old'?'حدِّث التطبيق من «تحديث البرنامج» ليظهر مصحف التيسير.':'مصحف التيسير يظهر في تطبيق أندرويد.')+'<br>':'')+(tt?'مصاحف التيسير: '+esc(tt.title):c.margin?'من هامش مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة':'مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة')+'</div>';
+  const tt=TAYM()&&RiwPage.tay(), tn=RSRC()==='taysir'&&RiwPage.tay()&&TAYNO[RiwPage.tay().key]; const line='<div class="riwtop">'+(tn?(tn==='dl'?'يُنزَّل مصحف التيسير الآن، ويظهر هنا عند اكتماله.':tn==='fail'?'لم يكتمل تنزيل مصحف التيسير.':tn==='wait'?'':tn==='old'?'حدِّث التطبيق من «تحديث البرنامج» ليظهر مصحف التيسير.':'مصحف التيسير يظهر في تطبيق أندرويد.')+'<br>':'')+(tt?'مصاحف التيسير: '+esc(tt.title):c.margin?'من هامش مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة':'مصحف '+esc(c.base)+'، للشيخ توفيق ضمرة')+'</div>';
   let h=line;
   mp.insertAdjacentHTML('beforebegin',h); }
 // the Taysir page when his file is not on the device yet (his report Dec 22: pressing «التيسير» seemed to do nothing): the download
 // starts, a line over the page says how far it is with its percentage, why it stopped if it stops, with «أعد المحاولة» and
 // «اختر الملف من جهازي»; Sheikh Damra's page stays under it meanwhile, said in words, never in silence
 const TAYST={}; let TAYPOLL=0;
-function tayHelp(ni){ const t=RiwPage.tay(); if(!t) return; tayGo(t); }
+function tayHelp(ni){ const t=RiwPage.tay(); if(!t) return; const d=$('musD');
+  if(d&&d.open){ TAYNO[t.key]='wait'; TAYST[t.key]={s:'wait'}; d.addEventListener('close',()=>{ for(const k in TAYNO) if(TAYNO[k]==='wait'){ delete TAYNO[k]; delete TAYST[k]; } const u=view==='imgriw'&&RSRC()==='taysir'&&RiwPage.tay(); if(u&&!TAYNO[u.key]) tayRe(); },{once:true}); tayRe(); return; }   /* the tariq is still being chosen in the sheet: nothing is brought before «تم» */
+  tayGo(t); }
 function tayGo(t){ let how='web', why='';
   if(window.MusahhihLib){ const r=window.TayGet?window.TayGet(t.key,t.title):false; if(r===false) how='old'; else if(r==='offline'){ how='fail'; why='offline'; } else if(r==='bad'){ how='fail'; why='bad'; } else if(r==='done'){ delete TAYNO[t.key]; delete TAYST[t.key]; tayRe(); return; } else how='dl'; }
   TAYNO[t.key]=how; TAYST[t.key]={s:how,why,at:Date.now(),p:-1}; tayRe(); if(how==='dl') tayFollow(t); }
@@ -1420,30 +1422,31 @@ function tayFollow(t){ clearInterval(TAYPOLL); TAYPOLL=setInterval(()=>{ const s
   const x=window.TayStat?window.TayStat(t.key):null, s=x&&x.s;
   if(s==='done'){ clearInterval(TAYPOLL); delete TAYNO[t.key]; delete TAYST[t.key]; tayRe(); return; }
   if(s==='fail'){ clearInterval(TAYPOLL); st.s='fail'; st.why=x.why||'stop'; TAYNO[t.key]='fail'; tayBar(); return; }
-  if(s==='run'){ st.p=x.t>0?Math.floor((+x.b||0)*100/x.t):-1; st.paused=x.why==='paused'; }
+  if(s==='run'){ st.b=+x.b||0; st.t=+x.t||0; st.p=x.t>0?Math.floor((+x.b||0)*100/x.t):-1; st.paused=x.why==='paused'; }
   else if(Date.now()-st.at>45000){ clearInterval(TAYPOLL); st.s='fail'; st.why='nostart'; TAYNO[t.key]='fail'; }
   tayBar(); },1500); }
 const TAYWHY={offline:'لا اتصال بالإنترنت الآن',bad:'رفض التطبيق بدء التنزيل',nostart:'لم يبدأ التنزيل من موقع الناشر خلال دقيقة',notpdf:'موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف',stop:'انقطع التنزيل',r1006:'لا تتسع ذاكرة الجهاز للملف',r1001:'تعذَّر حفظ الملف في الجهاز',r1007:'لا تتسع ذاكرة الجهاز للملف'};
 function tayBar(){ let b=$('tayBar'); const t=view==='imgriw'&&RSRC()==='taysir'&&window.RiwPage&&RiwPage.tay(), st=t&&TAYNO[t.key]?(TAYST[t.key]||{s:TAYNO[t.key]}):null;
-  if(!st){ if(b) b.remove(); return; }
+  if(!st||st.s==='wait'){ if(b) b.remove(); return; }
   if(!b){ b=document.createElement('div'); b.id='tayBar'; b.setAttribute('role','status'); document.body.appendChild(b);
     b.addEventListener('click',e=>{ const x=e.target.closest('button'); if(!x) return; const T=RiwPage.tay(); if(!T) return;
-      if(x.dataset.ta==='again'){ delete TAYNO[T.key]; tayGo(T); }
+      if(x.dataset.ta==='stop'){ clearInterval(TAYPOLL); TayTab.cancel(T.key); }
+      else if(x.dataset.ta==='again'){ delete TAYNO[T.key]; tayGo(T); }
       else if(x.dataset.ta==='pick'){ let f=$('tayFile'); if(!f){ f=document.createElement('input'); f.type='file'; f.id='tayFile'; f.accept='application/pdf,.pdf'; f.hidden=true; document.body.appendChild(f);
           f.onchange=async ev=>{ const y=ev.target.files&&ev.target.files[0]; ev.target.value=''; const T2=RiwPage.tay(); if(!y||!T2) return; if(!/pdf$/i.test(y.type||'')&&!/\.pdf$/i.test(y.name||'')){ alert('اختر ملفًا بصيغة PDF.'); return; }
             try{ await OwnLib.put('u:'+T2.id,y); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(err){ alert('لم يتسع المتصفح لحفظ الملف.'); return; }
             clearInterval(TAYPOLL); delete TAYNO[T2.key]; delete TAYST[T2.key]; tayRe(); }; }
         f.click(); }
-      else if(x.dataset.ta==='damra'){ clearInterval(TAYPOLL); try{ localStorage.setItem('mus.riwSrc','damra'); }catch(err){} delete TAYNO[T.key]; delete TAYST[T.key]; tayRe(); } }); }
-  const nm='مصحف التيسير ('+esc(t.title)+')', pick='<button class="go" data-ta="pick">اختر الملف من جهازي</button>', dm='<button class="go" data-ta="damra">اعرض مصحف الشيخ ضمرة</button>';
+      else if(x.dataset.ta==='damra'){ clearInterval(TAYPOLL); TayTab.off(T.key); } }); }
+  const nm='مصحف التيسير ('+esc(t.title)+')', pick='<button class="go" data-ta="pick">اختر الملف من جهازي</button>', dm='<button class="go" data-ta="damra">'+(Riw.cur()==='hafs'?'اعرض مصحف المدينة':'اعرض مصحف الشيخ ضمرة')+'</button>';
   let h;
-  if(st.s==='dl') h='<b>'+nm+'</b> يُنزَّل الآن من موقع ناشره'+(st.p>=0?': '+AR(st.p)+'٪':'…')+(st.paused?' (متوقف مؤقتًا حتى يعود الاتصال)':'')+'. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.<div class="tbar"><i style="width:'+Math.max(2,st.p)+'%"></i></div>';
+  if(st.s==='dl') h='<b>'+nm+'</b> يُنزَّل الآن من موقع ناشره'+(st.p>=0&&st.t>0?': '+TayTab.mb(st.b)+' من '+TayTab.mb(st.t)+' ميغابايت':window.TayTab&&TayTab.size(t.key)?' ('+TayTab.size(t.key)+')…':'…')+(st.paused?' (متوقف مؤقتًا حتى يعود الاتصال)':'')+'. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.<div class="tbar"><i style="width:'+Math.max(2,st.p)+'%"></i></div><div class="tacts"><button class="go" data-ta="stop">إلغاء التنزيل</button></div>';
   else if(st.s==='fail') h='لم يكتمل تنزيل <b>'+nm+'</b>: '+(TAYWHY[st.why]||(String(st.why).startsWith('r')?'انقطع التنزيل':'انقطع التنزيل'))+'.'+((+((window.MusahhihLib&&MusahhihLib.version&&MusahhihLib.version())||0))<7?' حدِّث التطبيق أولًا من «تحديث البرنامج» في الإعدادات، ثم اضغط «أعد المحاولة».':'')+' تُعرض الآن صفحة مصحف الشيخ ضمرة.<div class="tacts"><button class="go main" data-ta="again">أعد المحاولة</button>'+pick+dm+'</div>';
   else if(st.s==='old') h='نسختك من التطبيق لا تنزِّل مصاحف التيسير؛ حدِّثه من «تحديث البرنامج» في الإعدادات، أو اختر ملف '+nm+' إن كان على جهازك. تُعرض الآن صفحة مصحف الشيخ ضمرة.<div class="tacts">'+pick+dm+'</div>';
   else h=nm+' يُنزَّل في تطبيق أندرويد. وفي المتصفح: نزِّله من موقع ناشره ثم اختره من جهازك. تُعرض الآن صفحة مصحف الشيخ ضمرة.<div class="tacts"><a class="go" target="_blank" rel="noopener" href="https://www.alwa7y.com/downloads/">افتح صفحة التنزيل في موقع ناشره</a>'+pick+dm+'</div>';
   b.innerHTML=h; }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-rs],[data-ts]'); if(!b) return;
-  if(b.dataset.rs){ try{ localStorage.setItem('mus.riwSrc',b.dataset.rs); }catch(x){} } else RiwPage.tshift(+b.dataset.ts);
+  if(b.dataset.rs){ try{ localStorage.setItem('mus.riwSrc',b.dataset.rs); }catch(x){} if(view==='imgriw'&&!RiwPage.cur()){ setView(PRINT); return; } } else RiwPage.tshift(+b.dataset.ts);
   const im=$('pimg'); if(im) im.dataset.src=''; render(); });
 function riwChanged(){ RIWF=0; const rk=Riw.cur(); if(rk!=='hafs'){ try{ localStorage.setItem('mus.riwLast',rk); }catch(e){} let w=''; try{ w=localStorage.getItem('mus.riwVw')||''; }catch(e){} if(VECR(rk)&&w!=='riw'){ setView(PRINT); return; } if(view!=='imgriw'&&window.RiwPage&&RiwPage.cur()){ setView('imgriw'); return; } } markViews(); if(view==='imgriw'){ if(!(window.RiwPage&&RiwPage.cur())) setView(PRINT); else { const im=$('pimg'); if(im) im.dataset.src=''; render(); } } else if(view==='imgvec') render(); }
 // ---------- «مصحف المدينة ١٤٠٥ هجرية»: the 1405H mushaf drawn in outlines (vec1405.js), sharp at any size (his ask Dec 23) ----------
@@ -1748,7 +1751,8 @@ const MUSHAFS=[
  ['20210506_20210506_1355','دار الصحابة: القراءات العشر الصغرى، من طريقي الشاطبية والدرة (ملوَّن)'],
  ['sa71mir_gmail_201603','دار الصحابة: القراءات العشر الكبرى، من طريق طيبة النشر'],
  ['20251001_20251001_0658','دار الصحابة: القراءات السبع، من طريق الشاطبية'],
- ['sa71mir_gmail_20160331_2034','مصحف التجويد وبهامشه القراءات العشر المتواترة، للشيخ أحمد عيسى المعصراوي']]],
+ ['sa71mir_gmail_20160331_2034','مصحف التجويد وبهامشه القراءات العشر المتواترة، للشيخ أحمد عيسى المعصراوي'],
+ ['2022_20221104_202211','مصحف اليسرى في تيسير القراءات العشر الصغرى بالترميز اللوني، لأبي العلا محمد أبو العلا (نسخة ٢٠٢٢)']]],
  ['مصاحف القراءات بإشراف الشيخ توفيق ضمرة',[
  ['bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334','ورش عن نافع من طريق الأزرق'],
  ['bbbbbbbbbbbbbbbbbbbbb191016_1334','ورش عن نافع من طريق الأصبهاني'],
@@ -1856,6 +1860,10 @@ const BOOKS=[
  ['qiraat-ashr/Qiraat_Ashr_2','البدور الزاهرة (الجزء الثاني)'],
  ['qiraat-ashr/Qiraat_Ashr_3','البدور الزاهرة (الجزء الثالث)'],
  ['qiraat-ashr/Qiraat_Ashr_4','البدور الزاهرة (الجزء الرابع)']]],
+ ['شروح الشاطبية وأصول القراءات',[
+ ['noor-book.com_20240527','الوسيط في شرح الشاطبية كاملًا، لصبري سلامة (الإصدار الإلكتروني الثالث)'],
+ ['20210725_20210725_1026','الملخص المفيد في أصول القراءات العشر من طريقي الشاطبية والدرة، لمحمد عماد محيسن (ملوَّن)'],
+ ['mamdouhmostafa1212_gmail_201612','أصول القراءات العشر من الشاطبية']]],
  ['كتب المتشابهات',[
  ['Quran17_201609','دليل الحفاظ في متشابه الألفاظ (ملوَّن، طبعة دار ابن حزم)'],
  ['Hidayet_Murtab','هداية المرتاب وغاية الحفاظ والطلاب في تبيين متشابه الكتاب، للسخاوي'],
@@ -1881,7 +1889,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
   // In a browser page this is not possible: the Internet Archive does not let web pages read its files.
   const LIB=window.MusahhihLib||null, APK='https://github.com/AHMEDELSHEWI/wahy-quran/releases/latest/download/musahhih.apk';
   const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/'+(Promise.withResolvers&&URL.parse?'':'legacy/')+'build/';
-  let LD=null; const libData=async()=>{ if(!LD){ try{ LD=await (await fetch('data/library.json?v=8')).json(); }catch(e){ LD=null; } if(LD) for(const k in LX) if(!(LD[k]&&LD[k].length)) LD[k]=LX[k]; if(window.Waqf) Waqf.feed(LD); } return LD; };
+  let LD=null; const libData=async()=>{ if(!LD){ try{ LD=await (await fetch('data/library.json?v=9')).json(); }catch(e){ LD=null; } if(LD) for(const k in LX) if(!(LD[k]&&LD[k].length)) LD[k]=LX[k]; if(window.Waqf) Waqf.feed(LD); } return LD; };
   // a book of the library that library.json lacks (exact name and size of its files): the archive's own list is asked once and kept, so it too is saved on the phone and counted
   let LX={}, LM=null; try{ LX=JSON.parse(localStorage.getItem('mus.libx'))||{}; }catch(e){}
   const libMore=()=>LM||(LM=(async()=>{ await libData(); let c=0; if(!LIB||!LD||!navigator.onLine) return c; for(const it of new Set(allEntries().map(e=>e.id.split('/')[0]))) if(/^[\w.-]+$/.test(it)&&!(LD[it]&&LD[it].length)) try{ const j=await (await fetch('https://archive.org/metadata/'+it+'/files')).json(), A=(j.result||j||[]).filter(x=>x&&/\.pdf$/i.test(x.name||'')&&+x.size>0), O=A.filter(x=>x.source==='original'), F=(O.length?O:A.filter(x=>!/_text\.pdf$/i.test(x.name))).map(x=>[x.name,+x.size]).sort((a,b)=>a[0].localeCompare(b[0],'en',{numeric:true})); if(F.length){ LD[it]=LX[it]=F; c++; } }catch(e){} if(c){ try{ localStorage.setItem('mus.libx',JSON.stringify(LX)); }catch(e){} markSaved(); } return c; })().finally(()=>{ LM=null; }));
@@ -2811,7 +2819,7 @@ async function needExact0(){
 }
 }
 </script>
-<script src="ui2.js?v=51"></script>
+<script src="taytab.js?v=1"></script><script src="maraji.js?v=1"></script><script src="ui2.js?v=52"></script>
 <script>if(/[?&]fill=1/.test(location.search)) document.write('<script src="fill.js?v=20"><\/script>');</script>
 </body>
 </html>
