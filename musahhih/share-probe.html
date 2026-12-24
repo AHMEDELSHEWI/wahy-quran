@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>share-probe</title>
 <style>:root{--green:#0f6b4f;--line:#d9e4dd;--soft:#5d6b64;--ink:#16231d}*{box-sizing:border-box}@font-face{font-family:"Amiri Quran Local";src:url(fonts/amiri-quran.woff2) format("woff2")}body{margin:0;background:#ddd;font:14px sans-serif}canvas{width:var(--w,800px);margin:6px;display:inline-block;vertical-align:top}</style>
-<div id="o"></div><script>document.write(["ornament.js","share.js"].map(f=>`<script src="${f}?t=${Date.now()}"><\/script>`).join(""))</script><script>
+<div id="o"></div><script>document.write(["vec1405.js","ornament.js","share.js"].map(f=>location.search.includes("next=1")&&f[0]!=="v"?f.replace(".js","-next.js"):f).map(f=>`<script src="${f}?t=${Date.now()}"><\/script>`).join(""))</script><script>
 // ?q=44:47-47:hafs,2:255-255:warsh &size= &align=fill &bg=white &w=700
 (async()=>{ const p=new URLSearchParams(location.search), D=await (await fetch('data/hafs.json')).json(), I={}; for(const a of D.ayat) I[a.s+':'+a.a]=a; window.MushafCtx={D:()=>D,ayat:()=>D.ayat,idx:()=>I,riw:()=>'hafs'};
  document.body.style.setProperty('--w',(p.get('w')||800)+'px'); const o=document.getElementById('o'); const NM={warsh:'ورش عن نافع',qalun:'قالون عن نافع',duri_abi_amr:'الدوري عن أبي عمرو',susi:'السوسي عن أبي عمرو',shuba:'شعبة عن عاصم',bazzi:'البزي عن ابن كثير',qunbul:'قنبل عن ابن كثير'};
