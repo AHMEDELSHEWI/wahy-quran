@@ -1,0 +1,48 @@
+api 30 webview ['versionName=83.0.4103.106']
+v27: Performing Streamed Install
+Success
+shot out/01-v27-open.png 140568
+v27 texts 
+new over old: Performing Streamed Install
+Success
+shot out/02-new-open.png 140017
+new texts 
+shot out/03-bars.png 140017
+bars مُصحِّح التلاوة | متصفح هاتفك قديم، وقد تظهر بعض الشاشات ناقصة | حدِّث هذين البرنامجين من متجر جوجل، ثم أغلق مُصحِّ | Android System WebView | Android System WebView | Google Chrome | Google Chrome | لا يضيع شيء مما حفظتَه. | تابع الآن | صفحة ١ من مصحف المدينة | الانتقال إلى صفحة | التمرير التلقائي
+shot out/04-offline.png 140327
+offline 
+Back on the page:  esumedActivity: ActivityRecord{2d2e065 u0 com.google.android.apps.nexuslauncher/.NexusLaun
+shot out/05-return.png 139348
+NOT FOUND البحث في المصحف
+NOT FOUND البحث في المصحف
+shot out/06-search.png 139420
+search مُصحِّح التلاوة | متصفح هاتفك قديم، وقد تظهر بعض الشاشات ناقصة | حدِّث هذين البرنامجين من متجر جوجل، ثم أغلق مُصحِّ | Android System WebView | Android System WebView | Google Chrome | Google Chrome | لا يضيع شيء مما حفظتَه. | تابع الآن | صفحة ١ من مصحف المدينة | الانتقال إلى صفحة | التمرير التلقائي
+alive True {2d2e065 u0 com.google.android.apps.nexuslauncher/.NexusLaun
+NOT FOUND ^ ?الإعدادات
+NOT FOUND ^ ?الإعدادات
+shot out/07-settings.png 519672
+settings Apps list | Thursday, Dec 24 Thursday, Dec 24 | Messages Messages | Chrome Chrome | Search | Voice search
+alive True {2d2e065 u0 com.google.android.apps.nexuslauncher/.NexusLaun
+NOT FOUND السورة والجزء والحزب
+NOT FOUND السورة والجزء والحزب
+shot out/08-index.png 520305
+index Apps list | Thursday, Dec 24 Thursday, Dec 24 | Messages Messages | Chrome Chrome | Search | Voice search
+alive True {2d2e065 u0 com.google.android.apps.nexuslauncher/.NexusLaun
+alarms 6
+crashes --------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+js 12-24 02:09:57.553  5923  5923 I chromium: [INFO:CONSOLE(2257)] "Error: no available backend found. ERR: [wasm] Error: WebAssembly SIMD is not supported in the current environment.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (2257)
+12-24 02:10:52.408  6494  6545 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://ahmedelshewi.github.io/favicon.ico" resulted in a network error response: the promise was rejected.", source:  (0)
+12-24 02:10:52.409  6494  6545 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (0)
+12-24 02:10:52.679  6494  6494 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (0)
+12-24 02:10:52.809  6494  6545 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2.zip%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_0002.jp2/full/full/0/default.jpg" resulted in a network error response: the promise was rejected.", source:  (0)
+12-24 02:10:52.809  6494  6545 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2.zip%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_0001.jp2/full/full/0/default.jpg" resulted in a network error response: the promise was rejected.", source:  (0)
+12-24 02:10:52.810  6494  6545 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (0)
+12-24 02:10:52.810  6494  6545 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (0)
+12-24 02:10:52.816  6494  6545 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2.zip%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_0000.jp2/full/full/0/default.jpg" resulted in a network error response: the promise was rejected.", source:  (0)
+12-24 02:10:52.816  6494  6545 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (0)
+12-24 02:10:53.739  6494  6494 I chromium: [INFO:CONSOLE(2257)] "Error: no available backend found. ERR: [wasm] Error: WebAssembly SIMD is not supported in the current environment.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (2257)
+12-24 02:11:12.424  6494  6494 I chromium: [INFO:CONSOLE(2257)] "Error: no available backend found. ERR: [wasm] Error: WebAssembly SIMD is not supported in the current environment.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (2257)
+12-24 02:11:25.996  6494  6494 I chromium: [INFO:CONSOLE(2257)] "Error: no available backend found. ERR: [wasm] Error: WebAssembly SIMD is not supported in the current environment.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (2257)
+
