@@ -1,0 +1,6 @@
+ok   v147 rest {"page":[7,2,370,672],"out":"0/0","by":{},"scroll":0}
+ok   v147 hid-rest {"page":[7,2,370,672],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,678,48,718],["hud",267,680,376,716],["hintBtn",56,680,123,716],["fwHl",0,0,0,0]]
+v147 seconds 12.822
+errors: none
+FAILED: 0
