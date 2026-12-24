@@ -41,7 +41,7 @@
     hisham:{...two('هشام عن ابن عامر','hisham','t','الأحمر: ما خالف حفصًا سوى المد'),about:KI}, ibn_dhakwan:{...one('ابن ذكوان عن ابن عامر','ibn_dhakwan'),about:KI},
     khalaf_an_hamza:HZ('خلف عن حمزة','khalaf_an_hamza','s',['السكت على المفصول','ترك السكت على المفصول'],['sakt','tark']), khallad:HZ('خلاد عن حمزة','khallad','n',['السكت على «أل» و«شيء»','ترك السكت'],['sakt','tark']),
     abu_al_harith:{...one('أبو الحارث عن الكسائي','abu_al_harith','الأحمر: ما خالف حفصًا سوى المد'),about:KW}, duri_kisai:{...one('الدوري عن الكسائي','duri_kisai','الأحمر: ما خالف حفصًا سوى المد'),about:KW},
-    ibn_wardan:{...one('ابن وردان عن أبي جعفر','ibn_wardan','الأحمر: ما خالف حفصًا سوى المد والصلة والإخفاء'),about:KU,data:'data/riw1405/ibn_wardan.json?v=1',soon:1}, ibn_jammaz:{...one('ابن جماز عن أبي جعفر','ibn_jammaz','الأحمر: ما خالف حفصًا سوى المد والصلة والإخفاء'),about:KU,soon:1},
+    ibn_wardan:{...one('ابن وردان عن أبي جعفر','ibn_wardan','الأحمر: ما خالف حفصًا سوى المد والصلة والإخفاء'),about:KI,data:'data/riw1405/ibn_wardan.json?v=1'}, ibn_jammaz:{...one('ابن جماز عن أبي جعفر','ibn_jammaz','الأحمر: ما خالف حفصًا سوى المد والصلة والإخفاء'),about:KI},
     ruways:{...two('رويس عن يعقوب','ruways','q','الأحمر: ما خالف حفصًا سوى المد'),about:KU,soon:1}, rawh:{...two('روح عن يعقوب','rawh','q','الأحمر: ما خالف حفصًا سوى المد'),about:KU,soon:1},
     khalaf_al_ashir:{...one('خلف العاشر','khalaf_al_ashir','الأحمر: ما خالف حفصًا سوى المد'),about:KW,soon:1}};
   // the short form of the data (qalun): F the forms, W the words of an ayah as pairs [word, form*2+red], X a stop sign that goes (1) or comes, N the number of an
