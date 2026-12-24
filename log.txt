@@ -1,0 +1,55 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+ok   fits home5 {"h":641,"c":641,"w":0,"cut":[]}
+سورة المائدة ▾
+فيها ١٣٨ كلمة من الغريب
+ابدأ المرحلة ١٠
+المرحلة ١
+١٠ كلمات
+المرحلة ٢
+١٠ كلمات
+المرحلة ٣
+١٠ كلمات
+المرحلة ٤
+١٠ كلمات
+المرحلة ٥
+١٠ كلمات
+المرحلة ٦
+
+ok   page marked
+ok   starts at the page "ابدأ المرحلة ١٠ | 9"
+ok   fits home2 {"h":521,"c":521,"w":0,"cut":[]}
+ok   fits home108 {"h":309,"c":309,"w":0,"cut":[]}
+ok   fits home7 {"h":473,"c":473,"w":0,"cut":[]}
+ok   fits surahs0 {"h":651,"c":651,"w":0,"cut":[]}
+في القرآن كله ٦٥٥٢ كلمة من الغريب
+FAIL fits learn67 {"h":736,"c":671,"w":0,"cut":[]}
+ok   fits q1 {"h":539,"c":539,"w":0,"cut":[]}
+ok   fits q1-right {"h":602,"c":602,"w":0,"cut":[]}
+ok   fits q2-wrong {"h":602,"c":602,"w":0,"cut":[]}
+ok   one learned, one to come back [["2:ليبلوكم"],["67:4:يَنقَلِبْ"],2]
+ok   on the page of the word "562 يَنقَلِبْ، الآية ٤\nعد إلى الاختبار\n✕ ink={\"n\":10,\"vec\":1} blue=1"
+ok   the word is blue
+ok   Back returns to the test
+ok   blue taken off
+book window fwGh,tsZ
+ok   fits home67-stopped {"h":434,"c":434,"w":0,"cut":[]}
+ok   offers to go on
+ok   same question number ["→ المراحل السؤال ٣ من ١٠، أصبت في ١","→ المراحل السؤال ٣ من ١٠، أصبت في ١"]
+ok   fits end67 {"h":374,"c":374,"w":0,"cut":[]}
+ok   ended [{"67:0":9},{},9,9]
+ok   next stage opens "→ المراحل سورة الملك، المرحلة ٢"
+ok   gold
+كلمة واحدة مما أخطأت فيه تعود إليك في موعد المراجعة. | الإطار الأخضر: كلمات الصفحة المفتوحة. المعاني من «السراج في بيان غريب القرآن».
+ok   fits home2-review {"h":581,"c":581,"w":0,"cut":[]}
+ابدأ المرحلة ١
+راجع كلمة واحدة أخطأت فيها
+ok   fits end-review {"h":263,"c":263,"w":0,"cut":[]}
+ok   promoted [{"67:4:يَنقَلِبْ":{"m":"يَرْجِعْ.","box":1,"due":1798243200000}},10]
+ok   old progress kept [7,20]
+ok   fits home114-old {"h":309,"c":309,"w":0,"cut":[]}
+ok   fits surahs1 {"h":651,"c":651,"w":0,"cut":[]}
+longest [ 249, 71, 23 ]
+longest stage: most over the screen 16
+logs 
+1 FAILED
