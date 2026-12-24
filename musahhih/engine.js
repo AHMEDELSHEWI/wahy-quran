@@ -541,10 +541,10 @@
   // short window (the word being read plus one word of context), so the cost per step stays small
   // however long the ayah is.
   class Stream {
-    constructor() { tables(); this.W = melFilters(); this.pcm = new Float32Array(SR * 60); this.base = 0; this.len = 0; this.frames = new Map(); this.fr = new Float32Array(NFFT); this.pw = new Float32Array(NFFT / 2 + 1); }
+    constructor() { tables(); this.W = melFilters(); this.pcm = new Float32Array(SR * 150); this.base = 0; this.len = 0; this.frames = new Map(); this.fr = new Float32Array(NFFT); this.pw = new Float32Array(NFFT / 2 + 1); }
     get end() { return this.base + this.len; }
     push(x) {
-      if (this.len + x.length > this.pcm.length) this.drop(this.end + x.length - SR * 45);
+      if (this.len + x.length > this.pcm.length) this.drop(this.end + x.length - SR * 130);
       this.pcm.set(x, this.len); this.len += x.length;
     }
     drop(abs) { // forget audio before absolute sample abs
@@ -737,7 +737,7 @@
         this.basmFor = null; this.expectStart = false;
         this.trackFrom(f.ai, f.g, Math.max(this.stream.base, absOf(gT0(f.predStart)) - 0.15 * SR));
         // the same ayah, further on: its sound is still kept from its beginning, so the second judgement covers all of it
-        const w = this.gone; this.gone = null; if (w && w.ai === f.ai && f.g > w.ayG0 + 3 && f.g <= w.c + 20 && w.ayS >= S.base) { this.ayS = w.ayS; this.ayG0 = w.ayG0; }
+        const w = this.gone; this.gone = null; if (w && w.ai === f.ai && f.g <= w.c + 20 && w.ayS >= S.base) { this.ayS = w.ayS; this.ayG0 = w.ayG0; }
         out.events.push({ t: 'located', ai: f.ai, g: f.g, ambiguous: f.ambiguous }); out.mode = 'track';
         return out;
       }
@@ -835,6 +835,9 @@
         if (nx >= 0) { this.ai = nx; this.c = this.cc = 0; this.f0 = from; this.ayS = from; this.ayG0 = 0; if (nx !== this.basm) this.prior = nx; }
         else { this.mode = 'search'; this.f0 = Math.min(S.end, endAbs + 0.05 * SR); this.cand = null; out.events.push({ t: 'search' }); }
         S.drop(this.f0 - SR);
+      } else if (final && this.c > 0 && (this.ayS ?? S.base) >= S.base) {   // he stopped inside the ayah: its sound so far, for the same second judgement
+        const a0 = Math.max(S.base, (this.ayS ?? S.base) - 0.3 * SR), audio = new Float32Array(Math.max(0, S.end - a0)); for (let i = 0; i < audio.length; i++) audio[i] = S.sample(a0 + i);
+        out.events.push({ t: 'part', ai: this.ai, audio, g0: this.ayG0 || 0, read: { g1: this.c, mid: I.word[this.c - 1] === I.word[this.c] } });
       } else if (S.end - this.f0 > (ge > c0 ? 40 : 12) * SR && inp.end - this.f0 > 8 * SR) { this.f0 = S.end - 9 * SR; this.cc = this.c; this.moved = true; }
       return out;
     }
@@ -842,11 +845,11 @@
   // second judgement of a finished ayah, on its whole sound at once (the way bench.html measures the engine):
   // the reader's pace comes from the whole ayah, not from the last two words, and every word is judged with both neighbours heard.
   // g0 > 0: the reader was found in the middle of the ayah, so only the groups from g0 on are judged.
-  function recheck(ay, g0, lp, T, V, vocab) {
+  function recheck(ay, g0, lp, T, V, vocab, cut) {
     const G = chunk(ay.p), part = g0 > 0 ? subAyah(ay, g0, G.length, G) : ay;
     const dec = ctcGreedy(lp, T, V, vocab); if (dec.text.length < 3) return null;
     const lo = part.m.length ? part.m[0] : 0, hi = part.m.length ? part.m[part.m.length - 1] + 1 : ay.u.length;
-    const v = verify(part, explain(part, dec.text, dec.probs), lp, T, V, vocab), f = v.filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
+    const v = verify(part, explain(part, dec.text, dec.probs), lp, T, V, vocab, cut), f = v.filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
     const G0 = g0 > 0 && (lo === 0 || ay.u[lo - 1] === ' '); if (G0) { let we = ay.u.indexOf(' ', lo); if (we < 0) we = ay.u.length; const e1 = firstLetters(ay.u, lo, we, 1); for (let i = f.length - 1; i >= 0; i--) { const e = f[i]; if (e.uth && e.uth[0] < e1 && (e.kind === 'ghunnah' || (e.kind === 'shadda' && e.predLen < (e.expLen || [2])[0]))) f.splice(i, 1); } }
     f.quality = v.quality; f.tm = v.tm; return f;
   }
@@ -896,14 +899,66 @@
     }
     return { lp: out, T: Tall, V };
   }
+  // The reader went back over some words, or over the whole ayah, to remember what comes next: that is no mistake. The sound is read as
+  // passes over the text (a pass may begin again at the head of any word already reached), one reading is kept for every word (the
+  // cleaner one, and the later when they are alike) and the kept pieces are joined, so the ayah is judged, timed and played back once.
+  // Before this (his phone, Dec 24) the extra words were counted against him, and the words' times all fell on the last pass.
+  function passes(part, dec, g0) {
+    const R = chunk(part.p), P = chunk(dec.text), n = R.length, m = P.length; if (n < 4 || m < n * 0.5 + 4) return null;
+    const st = []; { let i = 0; for (const g of R) { st.push(i); i += g.length; } } const word = []; { let w = 0, last = part.m[0]; for (let i = 0; i < n; i++) { const c = part.m[st[i]]; for (let x = last; x < c; x++) if (part.u[x] === ' ') w++; if (c > last) last = c; word.push(w); } }
+    const head = []; for (let i = 0; i < n; i++) if (!i || word[i] !== word[i - 1]) head.push(i);
+    const W = n + 1, S = new Float32Array((m + 1) * W), B = new Uint8Array((m + 1) * W), F = new Int32Array(m + 1), JUMP = 4, sim = (a, b) => a === b ? 1 : a[0] === b[0] ? 0.8 : -1;
+    for (let i = 0; i <= n; i++) { S[i] = g0 > 0 ? -0.3 * Math.abs(i - g0) : -i; B[i] = 1; }   // found in the middle of the ayah (g0): he may have gone back before that place too
+    for (let j = 1; j <= m; j++) { const o = j * W, q = o - W; let bv = -1e9, bi = 0;
+      for (let i = 0; i <= n; i++) { let v = S[q + i] - (i === 0 ? 0.2 : 1), b = 2; if (i > 0) { const d = S[q + i - 1] + sim(R[i - 1], P[j - 1]); if (d >= v) { v = d; b = 0; } if (S[o + i - 1] - 1 > v) { v = S[o + i - 1] - 1; b = 1; } } S[o + i] = v; B[o + i] = b; }
+      // a new pass: from the best place reached back to the head of a word not after it
+      const suf = new Float32Array(n + 2).fill(-1e9), at = new Int32Array(n + 2); for (let i = n; i > 0; i--) { suf[i] = suf[i + 1]; at[i] = at[i + 1]; if (S[o + i] > suf[i]) { suf[i] = S[o + i]; at[i] = i; } }
+      for (const h of head) { const v = suf[h + 1] - JUMP; if (v > S[o + h]) { S[o + h] = v; B[o + h] = 3; const k = o + h; JB.set(k, at[h + 1]); for (let i = h + 1; i <= n; i++) { const x = S[o + i - 1] - 1; if (x > S[o + i]) { S[o + i] = x; B[o + i] = 1; } else break; } } } }
+    let i = 0, bv = -1e9; for (let x = 0; x <= n; x++) { const v = S[m * W + x] - (n - x) * 0.5; if (v >= bv) { bv = v; i = x; } }
+    let j = m, cur = { a: 0, pairs: [] }; const out = [cur]; let end = i;
+    while (j > 0 || i > 0) { const k = j * W + i, b = B[k]; if (j === 0) break;   if (b === 3) { cur.from = i; cur.to = end; cur.j0 = j; const f = JB.get(k); i = f; end = f; cur = { pairs: [] }; out.push(cur); continue; }
+      if (b === 0) { cur.pairs.push([i - 1, j - 1]); i--; j--; } else if (b === 1) i--; else { if (i) cur.pairs.push([-1, j - 1]); j--; } }
+    cur.from = i; cur.to = end; cur.j0 = j; JB.clear(); out.reverse(); if (out.length < 2) return null; let e = m; for (let x = out.length - 1; x >= 0; x--) { out[x].j1 = e; e = out[x].j0; out[x].pairs.reverse(); }
+    return { R, P, word, passes: out };
+  }
+  const JB = new Map(), JUNK = new Set();   // JUNK: a long stretch of other words before this word (he read another ayah and came back): left out
+  // the kept reading of every word, as pieces of the sound: [first second, last second]
+  function pickPasses(part, dec, g0) { const X = passes(part, dec, g0); if (!X) return null; const { R, P, word, passes: Q } = X, nw = word[word.length - 1] + 1, ps = []; { let i = 0; for (const g of P) { ps.push(i); i += g.length; } ps.push(i); }
+    const T0 = j => dec.times[ps[j]] * 0.02 - 0.4, T1 = j => dec.times[ps[j + 1] - 1] * 0.02 - 0.4, cost = Q.map(() => new Float32Array(nw).fill(99)), a0 = Q.map(() => new Int32Array(nw).fill(-1)), a1 = Q.map(() => new Int32Array(nw).fill(-1)), size = new Int32Array(nw); word.forEach(w => size[w]++); JUNK.clear();
+    Q.forEach((q, k) => { const c = new Float32Array(nw), seen = new Int32Array(nw); let w = -1, extra = 0; for (const [i, j] of q.pairs) { if (i < 0) { if (w >= 0) extra++; continue; } const x = word[i]; if (x !== w) { if (extra >= 14) JUNK.add(k * 4096 + x); else if (w >= 0) { c[w] += extra / 2; c[x] += extra / 2; } w = x; } else c[w] += extra; extra = 0;
+        seen[x]++; c[x] += R[i] === P[j] ? 0 : R[i][0] === P[j][0] ? 0.4 : 1; if (a0[k][x] < 0) a0[k][x] = j; a1[k][x] = j; }
+      for (let x = 0; x < nw; x++) if (seen[x]) cost[k][x] = c[x] + (size[x] - seen[x]); });
+    // one reading per word: changing from one pass to another costs a little, a later pass is preferred when nothing tells them apart
+    const N = Q.length, D = [], BK = []; for (let x = 0; x < nw; x++) { D.push([]); BK.push([]); for (let k = 0; k < N; k++) { const own = Math.min(99, cost[k][x]) + 0.02 * (N - 1 - k); let b = 0, v = 0; if (x) { v = 1e9; for (let p = 0; p < N; p++) { const z = D[x - 1][p] + (p === k ? 0 : 0.6); if (z < v) { v = z; b = p; } } } D[x][k] = v + own; BK[x][k] = b; } }
+    let k = 0; for (let p = 1; p < N; p++) if (D[nw - 1][p] < D[nw - 1][k]) k = p; const pick = Array(nw); for (let x = nw - 1; x >= 0; x--) { pick[x] = k; k = BK[x][k]; }
+    const seg = []; let w0 = -1; for (let x = 0; x < nw; x++) { const p = pick[x]; if (a0[p][x] < 0) continue; const L = seg[seg.length - 1]; if (L && L.p === p && !JUNK.has(p * 4096 + x)) L.j1 = a1[p][x]; else seg.push({ p, j0: a0[p][x], j1: a1[p][x] }); if (w0 < 0) w0 = x; }
+    if (!seg.length) return null; const out = seg.map(s => { const pv = s.j0 > 0 ? T1(s.j0 - 1) : -9, nx = s.j1 + 1 < P.length ? T0(s.j1 + 1) : 1e9; return [Math.max(0, Math.max(T0(s.j0) - 0.2, (pv + T0(s.j0)) / 2)), Math.min(T1(s.j1) + 0.7, nx - 0.04)]; }); out.g0 = g0 > 0 ? word.indexOf(w0) : 0; return out; }
+  function joinPieces(x, seg) { const f = 80, L = []; let n = 0; for (const [a, b] of seg) { const p = Math.max(0, Math.round(a * SR)), q = Math.min(x.length, Math.round(b * SR)); if (q - p < 400) continue; const y = x.slice(p, q); for (let i = 0; i < f; i++) { y[i] *= i / f; y[y.length - 1 - i] *= i / f; } L.push(y); n += y.length; } const z = new Float32Array(n); let o = 0; for (const y of L) { z.set(y, o); o += y.length; } return z; }
+  // the ayah read once: the sound itself when nothing was said again (null), else the joined sound with what the model hears in it
+  async function onePass(ay, g0, audio, o, run, vocab) { const seg = pickPasses(ay, ctcGreedy(o.lp, o.T, o.V, vocab), g0); if (!seg) return null;
+    const z = joinPieces(audio, seg); if (z.length < 0.5 * SR) return null; return { audio: z, o: await inferLong(z, run), seg, g0: seg.g0 }; }
+  // the judgement of a finished ayah from its sound. The answer carries the sound that was judged (audio) and the place it starts from (g0):
+  // the words' times (tm) belong to that sound, and «قراءتك» plays from it.
+  // read: { g1, mid } when he stopped inside the ayah: only the first g1 sounds were read (mid: the last word was cut in its middle).
+  async function look(ay, g0, audio, run, vocab, slow, read) { let cut = null, part = ay, us = 0;
+    if (read && read.g1 > 0) { part = sliceAyah(ay, read.g1); const m = part.m; if (!m.length || read.g1 <= (g0 || 0)) return null; us = ay.u.lastIndexOf(' ', m[m.length - 1]) + 1; let e = ay.u.indexOf(' ', us); if (e < 0) e = ay.u.length; cut = e - 1; }
+    let o = await inferLong(audio, run), again = false; const P = await onePass(part, g0 || 0, audio, o, run, vocab); if (P) { audio = P.audio; o = P.o; g0 = P.g0; again = true; }
+    let v = slow || audio.length > 25 * SR ? recheck(part, g0 || 0, o.lp, o.T, o.V, vocab, cut) : await secondHearing(part, g0 || 0, audio, o, run, vocab, cut); if (!v) return null;
+    if (read && read.mid) { const f = v.filter(e => !e.uth || e.uth[1] <= us); f.quality = v.quality; f.tm = v.tm; v = f; }
+    v.audio = audio; v.g0 = g0 || 0; v.again = again; v.times = wordTimes(part, g0 || 0, v.tm); return v; }
+  // where each word of the ayah lies in the judged sound: [[start, end] or null], in seconds
+  function wordTimes(ay, g0, tm) { const out = Array(ay.u.split(' ').length).fill(null); if (!tm || !tm.groups) return out;
+    const G = chunk(ay.p), part = g0 > 0 ? subAyah(ay, g0, G.length, G) : ay; if (part.r.length !== tm.groups.length) return out;
+    const wi = c => { let n = 0; for (let i = 0; i < c; i++) if (ay.u[i] === ' ') n++; return n; };
+    tm.groups.forEach((g, k) => { const on = tm.onset(k), w = wi(part.m[tm.gStart[k]]); if (on < 0) return; const t0 = Math.max(0, on * 0.02 - 0.4), t1 = Math.max(t0, (on + tm.dur(k)) * 0.02 - 0.4); if (!out[w]) out[w] = [t0, t1]; else out[w][1] = t1; }); return out; }
   // a red mistake is heard once more, the same sound a little slower and lower: the model's own slips change with it, the reader's do not.
   // Only what is heard both times stays red; the rest becomes "check". (listen lab, Dec 23: 159 learners, false red 3.1 → 2.4 in 100 words, with echo and noise 6.0 → 4.7)
-  async function secondHearing(ay, g0, audio, o, run, vocab) {
-    const v = recheck(ay, g0, o.lp, o.T, o.V, vocab); if (!v || !v.some(e => e.sev === 'red' && e.uth)) return v;
+  async function secondHearing(ay, g0, audio, o, run, vocab, cut) {
+    const v = recheck(ay, g0, o.lp, o.T, o.V, vocab, cut); if (!v || !v.some(e => e.sev === 'red' && e.uth)) return v;
     const r = 0.93, n = Math.floor(audio.length / r), z = new Float32Array(n); for (let i = 0; i < n; i++) { const q = i * r, a = Math.floor(q), f = q - a; z[i] = audio[a] * (1 - f) + (audio[a + 1] || 0) * f; }
-    let w = null; try { const o2 = await inferLong(z, run); w = recheck(ay, g0, o2.lp, o2.T, o2.V, vocab); } catch (e) { return v; } if (!w) return v;
+    let w = null; try { const o2 = await inferLong(z, run); w = recheck(ay, g0, o2.lp, o2.T, o2.V, vocab, cut); } catch (e) { return v; } if (!w) return v;
     for (const e of v) if (e.sev === 'red' && e.uth && !w.some(x => x.uth && x.uth[0] <= e.uth[1] + 1 && x.uth[1] >= e.uth[0] - 1)) { e.sev = 'yellow'; e.once = 1; }
     return v;
   }
-  root.Engine = { VERSION: 36, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 37, passes, pickPasses, onePass, look, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

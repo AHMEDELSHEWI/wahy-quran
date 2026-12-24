@@ -1,1 +1,8 @@
-{"why": "live path, run 2: ayah found in the middle, rules by the part read", "live": {"both": {"old": "old", "new": "../musahhih"}, "clips": [["qdat", 159, ["clean", "rev250+fan12"]], ["ea:Muhammad_Jibreel_64kbps", 50, ["clean"]], ["mq:120:mahmoud-husary/r3:warsh", 50, ["clean"]], ["mq:270:mahmoud-husary/r5:qalun", 50, ["clean"]], ["mq:269:mahmoud-husary/r4:duri_abi_amr", 50, ["clean"]], ["mq:305:ali-hudhaifi/r3:shuba", 50, ["clean"]], ["mq:65:abdulrasheed-sufi/r2:susi", 50, ["clean"]]], "sessions": [["ea:Husary_64kbps:2.177-182", ["clean", "rev250+fan12"], ["plain", "rep", "mid", "join"]], ["ea:Minshawy_Murattal_128kbps:12.41-50", ["clean", "rev250+fan12"], ["plain", "rep", "mid", "gap"]], ["ea:Abdul_Basit_Murattal_64kbps:22.8-16", ["clean"], ["plain", "rep", "join"]], ["ea:Husary_64kbps:69.1-25", ["clean"], ["plain", "rep"]], ["ea:Muhammad_Jibreel_64kbps:2.4-14", ["clean"], ["plain"]], ["ea:Muhammad_Jibreel_64kbps:36.13-27", ["clean"], ["plain"]]]}}
+{"why":"repeats, stops, and the piece played for a word; before and after","live":{"both":{"old":"old","new":"../musahhih"},
+"clips":[["qdat",159,["clean"]],["mq:270:mahmoud-husary/r5:qalun",40,["clean"]],["mq:120:mahmoud-husary/r3:warsh",40,["clean"]]],
+"sessions":[["ea:Husary_64kbps:2.8-15",["clean","rev250+fan12"],["plain","whole","half","twice","rep","stop","stop again"]],
+["ea:Minshawy_Murattal_128kbps:12.41-48",["clean"],["plain","whole","half","twice"]],
+["ea:Muhammad_Jibreel_64kbps:36.13-22",["clean"],["plain","whole","half","twice"]],
+["ea:Abdul_Basit_Murattal_64kbps:22.8-13",["clean"],["plain","whole","half"]],
+["mq:270:mahmoud-husary/r5:qalun:2.8-15",["clean"],["plain","whole","half","twice"]],
+["mq:120:mahmoud-husary/r3:warsh:2.8-15",["clean"],["plain","whole","half","twice"]]]}}
