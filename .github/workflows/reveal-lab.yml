@@ -27,6 +27,10 @@ jobs:
           OLD=$(jq -r .old reveal-lab/go.json); git fetch -q --depth 1 origin $OLD && git archive $OLD musahhih | tar x -C /tmp/old; mkdir -p /tmp/old/assets && ln -s $PWD/assets/mushaf_pages /tmp/old/assets/mushaf_pages
           timeout 3000 bash -c "$C" > out/log-${{ matrix.j.n }}.txt 2>&1 || echo "exit $?" >> out/log-${{ matrix.j.n }}.txt; tail -c 5000 out/log-${{ matrix.j.n }}.txt
       - if: always()
+        run: |
+          # page pictures leave this machine only sealed: the pages are not ours to publish
+          cd out && L=$(ls *.jpg *.png *.img 2>/dev/null || true); if [ -n "$L" ]; then tar czf /tmp/p.tgz $L && openssl smime -encrypt -binary -aes-256-cbc -outform DER -in /tmp/p.tgz -out pics.enc ../reveal-lab/lab.crt && rm -f $L; fi
+      - if: always()
         env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git", N: "${{ matrix.j.n }}" }
         run: |
           git config --global user.name lab; git config --global user.email noreply@anthropic.com
