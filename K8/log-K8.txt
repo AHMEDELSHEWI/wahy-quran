@@ -1,6 +1,1 @@
-ReferenceError: norm is not defined
-    at Locator.find (/home/runner/work/wahy-quran/wahy-quran/musahhih/engine.js:636:58)
-    at Tracker.step (/home/runner/work/wahy-quran/wahy-quran/musahhih/engine.js:792:54)
-    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at async /home/runner/work/wahy-quran/wahy-quran/reveal-lab/open.js:15:30
-exit 1
+{"hafs basm clean":[6,0,0],"hafs bare rev300+fan14":[6,0,0],"shuba basm clean":[2,0,0],"shuba bare rev300+fan14":[2,0,0],"qalun basm clean":[2,0,0],"qalun bare rev300+fan14":[2,0,0],"warsh basm clean":[3,0,0],"warsh bare rev300+fan14":[3,0,0],"duri_abi_amr basm clean":[2,0,0],"duri_abi_amr bare rev300+fan14":[2,0,0],"susi basm clean":[2,0,0],"susi bare rev300+fan14":[2,0,0],"bazzi basm clean":[2,0,0],"bazzi bare rev300+fan14":[2,0,0],"qunbul basm clean":[2,0,0],"qunbul bare rev300+fan14":[2,0,0]}
