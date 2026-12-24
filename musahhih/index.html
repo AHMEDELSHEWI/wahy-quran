@@ -133,7 +133,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .page.pg-img{padding:6px;background:#fff}
 .pload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6b5d38;font-size:15px;pointer-events:none}.ov{position:absolute;inset:0;pointer-events:none}.ov i{position:absolute;border-radius:4px}.ov canvas.hmc{position:absolute;left:0;top:0;width:100%;height:100%}.ov .hmw{position:absolute;left:0;right:0;top:46%;text-align:center;font-weight:400;font-size:15px;color:#6b5d38;opacity:0;animation:hmw 0s .7s forwards}@keyframes hmw{to{opacity:1}}
 /* the wrong letters only: a colour laid over the page with 'lighten' turns the dark ink red (or amber) and leaves the paper as it is */
-.ov .lr,.ov .ly,.ov .lw,.ov .lm{border-radius:0;mix-blend-mode:lighten}.ov .lr{background:#d0101e}.ov .ly{background:#e08a00}.ov .lw{background:#0b57b0}.ov .lm{background:#7a2bb5}.ov canvas.tjk{position:absolute;inset:0;width:100%;height:100%}
+.ov .lr,.ov .ly,.ov .lw,.ov .lm{border-radius:0;mix-blend-mode:lighten}.ov .lr{background:#d0101e}.ov .ly{background:#e08a00}.ov .lw{background:#0b57b0}.ov .lm{background:#7a2bb5}.ov canvas.tjk,.ov canvas.inkl,.ov canvas.inkb{position:absolute;inset:0;width:100%;height:100%}.ov canvas.inkl{mix-blend-mode:lighten}.ov canvas.inkb{filter:url(#inkblk)}
 .ov .mr{background:rgba(200,16,46,.28);box-shadow:inset 0 -3px 0 #c8102e}.ov .my{background:rgba(255,184,0,.32);box-shadow:inset 0 -3px 0 #d88a00}
 .ov .md{background:rgba(46,158,74,.22)}.ov .mc{background:rgba(46,158,74,.38);box-shadow:inset 0 -3px 0 #2e9e4a}.ov .ms{background:transparent;box-shadow:none;border-radius:0}
 .ov .mh{background:var(--paper,#fbfaf7);border-radius:0}.ov.hfaint .mh{opacity:.82}.ov .mb svg{width:100%;height:100%;display:block;overflow:visible}.ov .mb .o{fill:var(--paper,#fbfaf7);stroke:#3d3d3d;stroke-width:2.2}.ov .mb .i{fill:none;stroke:#3d3d3d;stroke-width:1.1}.ov .mb .fl{fill:var(--paper,#fbfaf7);stroke:#3d3d3d;stroke-width:1.3}.ov .mb .lf{fill:none;stroke:#3d3d3d;stroke-width:1.4;stroke-linecap:round}.ov .mb text{font:bold 19px 'Amiri','Amiri Quran Local',serif;fill:#2b2b2b;text-anchor:middle;dominant-baseline:middle}.ov .mg{background:#e4e1da;border-radius:0}
@@ -395,6 +395,7 @@ body.ui2 #qirD .top{padding:8px 14px 0!important}.qirL{max-height:calc(100dvh - 
 d.innerHTML='<div style="font-size:25px;font-weight:700;color:#1f5f35;margin-bottom:10px">'+(hard?'متصفح هاتفك قديم، ولا يستطيع فتح البرنامج':'متصفح هاتفك قديم، وقد تظهر بعض الشاشات ناقصة')+'</div>'+(A?'حدِّث '+(app?'هذين البرنامجين':'متصفحك')+' من متجر جوجل، ثم أغلق مُصحِّح التلاوة وافتحه مرة أخرى.'+(app?'<a style="'+b+'" href="'+P+'com.google.android.webview">Android System WebView</a>':'')+'<a style="'+b+'" href="'+P+'com.android.chrome">Google Chrome</a>':'حدِّث متصفحك أو نظام جهازك إلى أحدث نسخة، ثم افتح البرنامج مرة أخرى.')+'<div style="font-size:17px;color:#5b6b63;margin-top:12px">لا يضيع شيء مما حفظتَه.</div>'+(hard?'':'<button type="button" style="margin-top:14px;font-size:18px;padding:10px 22px;border:1px solid #b9c9bd;border-radius:12px;background:#fff;color:#1f5f35">تابع الآن</button>');var g=d.querySelector('button');if(g)g.onclick=function(){try{localStorage.setItem('mus.oldOk','1')}catch(e){}d.parentNode.removeChild(d)};document.body.appendChild(d)})()</script>
 <script>/* where the program opens (his words Dec 22 «افتح على آخر جزء من الورد غالبا»): a page asked for in the address, else the last page read in the khatma or wird open now (when its riwaya is the one chosen), else the last page shown */
 window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('page');if(u)return u;var c=localStorage.getItem('mus.hmCur');if(c){var G=JSON.parse(localStorage.getItem('mus.goals')||'[]'),g=null;for(var i=0;i<G.length;i++)if(G[i]&&G[i].id===c&&!G[i].arch)g=G[i];var rw=localStorage.getItem('mus.riw')||'hafs';var t=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),now=!g||g.every==='once'||g.posK===t||(g.every==='week'&&t-g.posK<7)||(g.every==='night'&&g.posK===Math.floor((Date.now()-144e5-new Date().getTimezoneOffset()*6e4)/864e5));if(g&&now&&!g.fin&&g.pos>0&&g.pos<=604&&(!g.riw||g.riw===rw))return +g.pos;}return +localStorage.getItem('mus.page')||1;}catch(e){return 1;}};</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inkblk" color-interpolation-filters="sRGB"><feColorMatrix values="0 1 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></svg>
 <header><h1>مُصحِّح التلاوة</h1><button class="hsrch" id="adwS2" aria-label="البحث في المصحف" title="البحث في المصحف"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="vmic" id="vmic" aria-label="ابدأ التسميع"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg> ابدأ التسميع</button></header>
 <main>
 <section>
@@ -465,9 +466,9 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=381"></script>
 
 <script src="awjuh.js?v=1"></script><script src="riwaya.js?v=24"></script><script src="natija.js?v=2"></script><script src="mqcut.js?v=4"></script>
-<script src="vec1405.js?v=8"></script><script src="wordmap.js?v=51"></script><script src="hidemap.js?v=31"></script><script src="riwpage.js?v=21"></script>
+<script src="vec1405.js?v=8"></script><script src="wordmap.js?v=51"></script><script src="inkmap.js?v=1"></script><script src="hidemap.js?v=32"></script><script src="riwpage.js?v=21"></script>
 <script src="pageturn.js?v=3"></script><script src="mushafs.js?v=35"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=3"></script>
-<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=3"></script><script src="adawat.js?v=20"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=7"></script>
+<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=4"></script><script src="adawat.js?v=20"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=7"></script>
 <script src="wordrules.js?v=4"></script><script src="shafii.js?v=5"></script><script src="cutter.js?v=86"></script>
 <script src="tafscan.js?v=111"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=9"></script><script src="myfiles.js?v=3"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
 <script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="himma.js?v=26"></script><script src="morph.js?v=5"></script><script src="fawaid.js?v=22"></script><script src="jam.js?v=57"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
@@ -1187,8 +1188,12 @@ async function loadSet(v){ if(SETDATA[v]) return SETDATA[v]; const c=IMGSET[v]; 
 function pageItems(v,p){ // every word and ayah-number on the picture, with its box
   const S=SETDATA[v]; if(!S) return null;
   if(IMGSET[v]&&IMGSET[v].vec) return S.items[p]||null;
+  if(v===view&&p===page&&IMGSET[v]&&IMGSET[v].riw){ const k=inkNow(), im=$('pimg'); if(k&&im&&im.naturalWidth) return InkMap.items(k,im.naturalWidth,im.naturalHeight).concat(bannerItems(S,p,k,im)); }
   if(IMGSET[v]&&IMGSET[v].riw&&S.wm&&S.wm[p]&&window.WordMap){ const im=$('pimg'); if(im&&im.naturalWidth&&v===view){ const R=S.wm[p], it=WordMap.toPx(R,im.naturalWidth,im.naturalHeight), bad=R.stat&&R.stat.bad; if(!bad||!bad.length||!R.lines) return it; const H=im.naturalHeight, BL=bad.map(i=>R.lines[i]).filter(Boolean); return it.filter(o=>{ const c=(o.y0+o.y1)/2/H; return !BL.some(([a,b])=>c>=a&&c<b); }); } } /* a line read without confidence gives no boxes: no wrong underline, and a press there asks which word */ // the words as read from the riwaya page itself
   return boxItems(S,p); }
+// the riwaya page on the screen, read piece by piece (inkmap.js), when it has been read already
+function inkNow(){ if(!window.InkMap||!IMGSET[view]||!IMGSET[view].riw) return null; const im=$('pimg'); if(!im||!im.naturalWidth) return null; const q=riwHide(im,true,0,true); return q&&q.r&&q.r.ink||null; }
+function bannerItems(S,p,k,im){ const L=LAY&&LAY.pages[p-1]||[], out=[], H=im.naturalHeight, r=riwHide(im,true,0,true), b=r&&r.r&&r.r.bas||[]; let n=0; L.forEach(ln=>{ if(ln[0]==='B'){ const q=b[n++]; if(q) out.push({k:'B:'+ln[1],w:0,x0:null,x1:null,y0:q[0]*H,y1:q[1]*H}); } }); return out; }
 function boxItems(S,p){ const B=S.boxes[p], L=S.lay.pages[p-1]; if(!B||!L) return null; const out=[];
   L.forEach((ln,i)=>{ const row=B[i]; if(row&&ln[0]==='B'){ out.push({k:'B:'+ln[1],w:0,x0:null,x1:null,y0:row[0],y1:row[1]}); return; } if(!row||typeof ln[0]==='string') return; const [y0,y1,bx]=row; let q=0;
     const put=(k,w)=>{ if(q*2+1<bx.length) out.push({k,w,ln:i,x0:bx[q*2],x1:bx[q*2+1],y0,y1}); q++; };
@@ -1204,15 +1209,19 @@ function wordOfChar(a,pos){ let n=0; for(let i=0;i<pos&&i<a.u.length;i++) if(a.u
 function wordsDone(a,pos){ if(!pos) return 0; if(pos>=a.u.length) return a.u.split(' ').length; const sp=a.u.indexOf(' ',pos); return sp<0?a.u.split(' ').length:wordOfChar(a,sp); }
 function marksFor(a){ // word index -> 'r' | 'y' | 'd'
   const m=marksOf(a); if(!hidden) return m; const S=SEEN[a.s+':'+a.a], h={L:{},cur:m.cur}; if(S) for(const w of S){ h[w]=m[w]||'d'; if(m.L[w]) h.L[w]=m.L[w]; } return h; }   // a hidden page: a word he has not read has no mark at all, so nothing uncovers it
+// where a letter stands in its word, as shares of the word's width from the right: letters are not equally wide, and a last letter is wider
+const LWD={'ا':.42,'أ':.42,'إ':.42,'آ':.55,'ٱ':.42,'ل':.6,'ب':.65,'ت':.65,'ث':.65,'ن':.65,'ي':.7,'ئ':.65,'س':1.35,'ش':1.35,'ص':1.5,'ض':1.5,'ط':1.3,'ظ':1.3,'ك':1.4,'ر':.65,'ز':.65,'ح':1.1,'ج':1.1,'خ':1.1,'ء':.5}, LFIN={'ن':1.25,'ب':1.7,'ت':1.7,'ث':1.7,'س':2,'ش':2,'ص':2.3,'ض':2.3,'ق':1.4,'ف':1.8,'ى':1.35,'ي':1.35,'ل':1.05};
+function letShare(u,base,f,l){ const w=base.map((i,j)=>(j===base.length-1&&LFIN[u[i]])||LWD[u[i]]||.85), t=w.reduce((a,v)=>a+v,0), at=n=>w.slice(0,n).reduce((a,v)=>a+v,0)/t; return [at(f),at(l+1)]; }
 function marksOf(a){
   const k=a.s+':'+a.a, m={}, errs=lastErrs[k]||[], dn=doneUpto[k]||0;
   if(dn){ const wd=wordsDone(a,dn); for(let w=0;w<wd;w++) m[w]='d'; m.cur=wd-1; }
   else if(errs.length||lastErrs[k]) for(let w=0;w<=a.u.split(' ').length;w++) m[w]='d';
   m.L={}; const LET=/[\u0621-\u063A\u0641-\u064A\u0671]/;
-  for(const e of errs){ const w0=wordOfChar(a,e.uth[0]), w1=wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1)); for(let w=w0;w<=w1;w++) m[w]=(e.sev==='red'||m[w]==='r')?'r':'y';
+  // only what is judged a mistake is coloured: a place the program is not sure of is listed for review after the reading, and nothing on the page looks like a mistake that is not one (his words Dec 24)
+  for(const e of errs){ if(e.sev!=='red') continue; const w0=wordOfChar(a,e.uth[0]), w1=wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1)); for(let w=w0;w<=w1;w++) m[w]=(e.sev==='red'||m[w]==='r')?'r':'y';
     if(w0===w1){ const sv=e.sev==='red'?'r':'y'; let ws=a.u.lastIndexOf(' ',e.uth[0]-1)+1, we=a.u.indexOf(' ',e.uth[0]); if(we<0) we=a.u.length; const base=[]; for(let i=ws;i<we;i++) if(LET.test(a.u[i])) base.push(i);
       let f=base.findIndex(i=>i>=e.uth[0]&&i<Math.max(e.uth[1],e.uth[0]+1)), l=-1; base.forEach((i,j)=>{ if(i>=e.uth[0]&&i<Math.max(e.uth[1],e.uth[0]+1)) l=j; });
-      if(f<0){ f=Math.max(0,base.filter(i=>i<e.uth[0]).length-1); l=f; } if(base.length) (m.L[w0]=m.L[w0]||[]).push([f/base.length,(l+1)/base.length,sv]); } }
+      if(f<0){ f=Math.max(0,base.filter(i=>i<e.uth[0]).length-1); l=f; } if(base.length) { const [f0,f1]=letShare(a.u,base,f,l); (m.L[w0]=m.L[w0]||[]).push([f0,f1,sv,base[f]-ws,base[l]-ws]); } } }
   return m; }
 let BAN=null; FIRSTPAGE.then(()=>fetch('data/banners.json?v=1')).then(r=>r.json()).then(j=>{ BAN=j; if(hidden) drawOverlay(); }).catch(()=>{});
 let MKS=null; FIRSTPAGE.then(()=>fetch('data/markers.json?v=1')).then(r=>r.json()).then(j=>{ MKS=j; if(hidden) drawOverlay(); }).catch(()=>{});
@@ -1244,7 +1253,8 @@ function hideHTML(it,W,H,cache){ // hidden text, Tarteel-like: plain page, faint
   for(const m of mk){ const a=idx[m[0]+':'+m[1]]; if(!a) continue; h+=box('mb',m[2]-d/2,m[2]+d/2,m[3]-dh*0.56,m[3]+dh*0.44,MARK_SVG(AR(m[1]))); }
   return h; }
 const LIVE_ON=()=>{ try{ return !!live; }catch(e){ return false; } };
-function overlayHTML(v,W,H){
+let INKL=null;
+function overlayHTML(v,W,H){ INKL=null;
   const it=pageItems(v,page); if(!it) return ''; let h=''; const cache={};
   if(hidden&&!RHNOW) h+=hideHTML(it,W,H,cache);
   for(const o of it){
@@ -1256,6 +1266,7 @@ function overlayHTML(v,W,H){
     const xc=(!hidden&&XM&&o.w>=0)?(XM(a,o.w)||''):'';
     let c=''; if(mk==='r') c='lr'; else if(mk==='y') c='ly'; else if(xc==='lw'||xc==='lk') c=xc; else if(sel===a&&!hidden&&!LIVE_ON()&&mk!=='d') c='ms'; else if(xc) c=xc;
     if(!c) continue;
+    if(o.ink&&c!=='ms'){ if(o.w<0) continue; const E=INKL||(INKL=[]); if((mk==='r'||mk==='y')&&m.L&&m.L[o.w]) for(const q of m.L[o.w]) E.push([o.ink,INKC[q[2]==='r'?'lr':'ly'],q[3],q[4]]); else E.push([o.ink,INKC[c]||INKC.lm]); continue; }
     if((mk==='r'||mk==='y')&&m.L&&m.L[o.w]){ const L0=Math.min(o.x0,o.x1), R0=Math.max(o.x0,o.x1), wd=R0-L0; // only the wrong letters, counted from the right
       for(const [f0,f1,sv] of m.L[o.w]){ let xb=R0-f0*wd+wd*0.04, xa=R0-f1*wd-wd*0.04; if(xb-xa<wd*0.16){ const c2=(xa+xb)/2; xa=c2-wd*0.08; xb=c2+wd*0.08; } xa=Math.max(L0-2,xa); xb=Math.min(R0+2,xb);
         h+='<i class="'+(sv==='r'?'lr':'ly')+'" style="left:'+(xa/W*100).toFixed(2)+'%;top:'+(o.y0/H*100).toFixed(2)+'%;width:'+((xb-xa)/W*100).toFixed(2)+'%;height:'+((o.y1-o.y0)/H*100).toFixed(2)+'%"></i>'; }
@@ -1265,9 +1276,9 @@ function overlayHTML(v,W,H){
 // the riwaya's printed mushaf with its text hidden (his ask Dec 22): hidemap.js reads the page, and only the text of the ayat is covered; the
 // printed ayah numbers with their ornament, the surah headings and the basmala stay as they are. Heard words are opened word by word.
 let RHNOW=null; const RHST={};
-function riwHide(im,quiet,q){ if(!window.HideMap||!window.RiwPage||!LAY||!IMGSET[view]||!IMGSET[view].riw) return null; const pp=q||EP(page); if(pp<1||pp>604) return null; const T=!q&&im.dataset.tay&&RiwPage.tay(); if(!q&&!T&&TAYM()) return null; let k,id,a={};
+function riwHide(im,quiet,q,peek){ if(!window.HideMap||!window.RiwPage||!LAY||!IMGSET[view]||!IMGSET[view].riw) return null; const pp=q||EP(page); if(pp<1||pp>604) return null; const T=!q&&im.dataset.tay&&RiwPage.tay(); if(!q&&!T&&TAYM()) return null; let k,id,a={};
   if(T){ let to=''; try{ to=localStorage.getItem('mus.toff.'+T.key)||''; }catch(e){} id='tay'; k='tay:'+T.key+':'+pp+':'+to; a.urls=[im.src]; } else { const o=RiwPage.lay(pp); if(!o||!o.arch) return null; id=o.arch[0]; k=o.key; if(!q&&im.dataset.pdf){ k+=':pdf'; a.urls=[im.src]; } else { a.arch=o.arch; a.urls=o.urls; } if(!q&&im.dataset.pdf&&HideMap.have(o.key)) k=o.key; }
-  if(!HideMap.edition(id)) return null; const r=HideMap.have(k); if(r) return {r}; const st=RHST[k]; if(st&&st.err&&Date.now()-st.t<20000) return {wait:1,id,num:T&&Riw.cur&&/^(hafs|shuba|khalaf_an_hamza|khallad|abu_al_harith|duri_kisai|khalaf_al_ashir)$/.test(Riw.cur())}; if(!st||st.err){ RHST[k]={}; HideMap.page(Object.assign(a,{id,key:k,p:pp,lines:LAY.pages[pp-1],idx})).then(r=>{ if(r.err){ RHST[k]={err:r.err,t:Date.now()}; setTimeout(()=>{ if(hidden&&view==='imgriw'&&pp===EP(page)) drawOverlay(); },20500); if(/dbg/.test(location.search)) console.log('hidemap',k,r.err); } else delete RHST[k]; if(hidden&&view==='imgriw'&&pp===EP(page)) drawOverlay(); /* also a page whose reading began before the text was hidden */ }); }
+  if(!HideMap.edition(id)) return null; const r=HideMap.have(k); if(r) return {r}; if(peek) return null; const st=RHST[k]; if(st&&st.err&&Date.now()-st.t<20000) return {wait:1,id,num:T&&Riw.cur&&/^(hafs|shuba|khalaf_an_hamza|khallad|abu_al_harith|duri_kisai|khalaf_al_ashir)$/.test(Riw.cur())}; if(!st||st.err){ RHST[k]={}; HideMap.page(Object.assign(a,{id,key:k,p:pp,lines:LAY.pages[pp-1],idx})).then(r=>{ if(r.err){ RHST[k]={err:r.err,t:Date.now()}; setTimeout(()=>{ if(hidden&&view==='imgriw'&&pp===EP(page)) drawOverlay(); },20500); if(/dbg/.test(location.search)) console.log('hidemap',k,r.err); } else delete RHST[k]; if(view==='imgriw'&&pp===EP(page)) drawOverlay(); /* also a page whose reading began before the text was hidden; and a page not hidden, whose marks now find their letters */ }); }
   return {wait:1,id,num:T&&/^(hafs|shuba|khalaf_an_hamza|khallad|abu_al_harith|duri_kisai|khalaf_al_ashir)$/.test(Riw.cur())}; }
 /* pages are read before they are needed: the next two and the one before while the text is hidden; the page on the screen (then the next one) while it is shown, so that hiding is at once */
 function riwHideAhead(){ if(view!=='imgriw'||TAYM()) return; for(const q of hidden?[page+1,page-1,page+2]:[page,page+1]) if(q>0&&q<605) riwHide($('pimg'),true,q); }
@@ -1289,14 +1300,24 @@ function riwHoles(W,H,orn){ const S=SETDATA[view], out=[], cache={}, first=HLVL(
 function riwDraft(cv,im,q){ const pp=EP(page), W=im.naturalWidth, H=im.naturalHeight, holes=riwHoles(W,H);
   HideMap.draft(cv,{id:q.id,num:q.num,p:pp,lines:LAY.pages[pp-1],idx,names:D.names,ar:H/W,w:Math.min(1400,Math.max(800,W)),holes,alpha:HLVL()==='faint'?0.82:1,paper:getComputedStyle(cv).getPropertyValue('--paper').trim()||'#fbfaf7'}); }
 function riwCover(cv,im,r){ const W=im.naturalWidth, H=im.naturalHeight;
-  HideMap.paint(cv,r,{w:Math.min(1600,Math.max(800,W)),holes:riwHoles(W,H,r.orn),alpha:HLVL()==='faint'?0.82:1}); }
+  const cache={}, first=HLVL()==='first', see=(k,w)=>{ const a=idx[k]; if(!a) return 0; const m=cache[k]||(cache[k]=marksFor(a)); return m[w]?1:first?2:0; };
+  HideMap.paint(cv,r,Object.assign({w:Math.min(1600,Math.max(800,W)),alpha:HLVL()==='faint'?0.82:1},r.ink?{open:see}:{holes:riwHoles(W,H,r.orn)})); }
+// the colours on a riwaya page by its own ink: a wrong letter takes the red alone, with its dots and vowels, and nothing of its neighbours does.
+// The volume prints in red the words its riwaya reads otherwise; while he recites they are shown in the page's black, so that red means a mistake and nothing else
+function riwInk(im,ov,L){ const k=inkNow(); if(!k) return; const W=Math.min(1600,Math.max(800,im.naturalWidth)), H=Math.round(W*im.naturalHeight/im.naturalWidth), mk=c=>{ const v=document.createElement('canvas'); v.className=c; v.width=W; v.height=H; return v; };
+  const seen={}, vis=(q,w)=>!hidden||!!(seen[q]||(seen[q]=marksFor(idx[q])))[w], B=LIVE_ON()||hidden||L.some(q=>q[1]===INKC.lr)?k.items.filter(o=>o[9]&&idx[o[0]]&&vis(o[0],o[1])):[];
+  if(B.length){ const v=mk('inkb'), x=v.getContext('2d'); InkMap.put(x,k,InkMap.colours(k,B.map(o=>[o,'#000000'])),W,H); x.globalCompositeOperation='source-in'; x.drawImage(im,0,0,W,H); ov.appendChild(v); }
+  if(L.length){ const v=mk('inkl'); InkMap.put(v.getContext('2d'),k,InkMap.colours(k,L),W,H); ov.appendChild(v); } }
+const INKC={lr:'#d0101e',ly:'#e08a00',lw:'#0b57b0',lk:'#0b57b0',lm:'#7a2bb5'};
 function drawOverlay(){ if(IMGSET[view]&&IMGSET[view].vec){ vecOverlay(); return; } const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.naturalWidth) return; if(FRONTNOW()){ ov.innerHTML=''; return; }
   RHNOW=hidden&&IMGSET[view]&&IMGSET[view].riw?riwHide(im):null; if(RHNOW&&RHNOW.r){ const S=SETDATA[view], fr=RHNOW.r.frame, W=im.naturalWidth, H=im.naturalHeight, pp=EP(page); if(S&&LAY&&!RHNOW.r.run&&!(S.wm&&S.wm[pp])&&!(S.hf||(S.hf={}))[pp]){ S.hf[pp]=1; S.boxes[pp]=RiwPage.boxes(im,pp,LAY.pages[pp-1],idx,[fr[0]*W,fr[1]*H,fr[2]*W,fr[3]*H]); } } /* the words' places by the page's real frame, where the words themselves were not read */
   let h=overlayHTML(view,im.naturalWidth,im.naturalHeight);
+  // while he recites this runs many times a second: a riwaya page is drawn again only when a word opened or a mark came
+  const RK=IMGSET[view]&&IMGSET[view].riw?inkNow():null; if(RK){ const c={}, q=[view,page,im.src,im.naturalWidth,hidden?1:0,HLVL(),LIVE_ON()?1:0,h,RK.items.map(o=>o[1]<0||!idx[o[0]]?'':(c[o[0]]||(c[o[0]]=marksFor(idx[o[0]])))[o[1]]||'-').join(''),JSON.stringify((INKL||[]).map(z=>[z[0][0],z[0][1],z[1],z[2],z[3]]))].join('|'); if(ov.__sig===q&&ov.__k===RK&&(!hidden||ov.querySelector('.hmc'))){ try{ AS.after(); }catch(e){} return; } ov.__sig=q; ov.__k=RK; } else ov.__sig='';
   if(RHNOW) h='<canvas class="hmc"></canvas>'+h; else
   // the text is hidden but this page's lines could not be read: the whole page is covered, so no word can show
   if(hidden&&!pageItems(view,page)) h='<i class="mh" style="left:0;top:0;width:100%;height:100%"></i>'+h;
-  ov.classList.toggle('hfaint',!!hidden&&HLVL()==='faint'); ov.innerHTML=h; if(view==='imgtaj'&&!hidden) try{ tajInk(im,ov); }catch(e){} if(RHNOW) try{ if(RHNOW.r){ riwCover(ov.querySelector('.hmc'),im,RHNOW.r); setTimeout(riwHideAhead,300); } else riwDraft(ov.querySelector('.hmc'),im,RHNOW); }catch(e){ console.warn(e); const c=ov.querySelector('.hmc'); if(c) c.style.background='var(--paper,#fbfaf7)'; } else riwHideSoon(); try{ AS.after(); }catch(e){} try{ window.FILL&&FILL(); }catch(e){} }
+  ov.classList.toggle('hfaint',!!hidden&&HLVL()==='faint'); ov.innerHTML=h; if(view==='imgtaj'&&!hidden) try{ tajInk(im,ov); }catch(e){} const IL=INKL||[]; if(RHNOW) try{ if(RHNOW.r){ riwCover(ov.querySelector('.hmc'),im,RHNOW.r); setTimeout(riwHideAhead,300); } else riwDraft(ov.querySelector('.hmc'),im,RHNOW); }catch(e){ console.warn(e); const c=ov.querySelector('.hmc'); if(c) c.style.background='var(--paper,#fbfaf7)'; } else riwHideSoon(); if(IMGSET[view]&&IMGSET[view].riw) try{ riwInk(im,ov,IL); }catch(e){ console.warn(e); } try{ AS.after(); }catch(e){} try{ window.FILL&&FILL(); }catch(e){} }
 // the mutashabihat on the tajweed mushaf: only the black ink of the word turns violet; the letters that carry a ruling keep their own colour
 // (laying violet over the word changed the red of the madd and washed the rest). A pixel counts as black ink when it is dark and colourless, or
 // within two pixels of such a one (the soft edge of the letter), so the grey letters and the coloured ones are left as printed
@@ -2253,7 +2274,7 @@ function hud(){ const el=$('hud'); if(!el||!D) return; const st=pageStat(page); 
   const sig=page+':'+st.red+':'+st.yel; if(HUDLAST&&HUDLAST.split(':')[0]==page&&sig!==HUDLAST&&st.red>+HUDLAST.split(':')[1]) { el.classList.add('bump'); try{ if(live&&navigator.vibrate) navigator.vibrate(60); }catch(e){} }
   HUDLAST=sig;
   const cnt=(n,one,two,few,many)=>CW(n,'',one,two,few,many);
-  el.innerHTML='<b>'+AR(Math.round(st.pct))+'٪</b><span class="hl">'+(st.red?'<span class="hr">'+cnt(st.red,'خطأ واحد','خطآن','أخطاء','خطأً')+'</span>':'<span class="hg">لا أخطاء</span>')+(st.yel?'<span class="hy">'+cnt(st.yel,'موضع للمراجعة','موضعان للمراجعة','مواضع للمراجعة','موضعًا للمراجعة')+'</span>':'')+'</span>'; }
+  el.innerHTML='<b>'+AR(Math.round(st.pct))+'٪</b><span class="hl">'+(st.red?'<span class="hr">'+cnt(st.red,'خطأ واحد','خطآن','أخطاء','خطأً')+'</span>':'<span class="hg">لا أخطاء</span>')+(st.yel&&!LIVE_ON()?'<span class="hy">'+cnt(st.yel,'موضع للمراجعة','موضعان للمراجعة','مواضع للمراجعة','موضعًا للمراجعة')+'</span>':'')+'</span>'; }
 const PScore=(()=>{ const KEY='mus.pscore'; const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>{ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} };
   let cur=null; // page being recited live
   function track(p){ if(!live){ cur=null; return; } const q=cur; cur=p; if(q!==null&&q!==p) looksDone().then(()=>finish(q)); }
@@ -2500,11 +2521,9 @@ function liveTurn(a,done){ if(QUIET) return; const p=pageOf(a); if(p===page){ LI
   if(seq||done){ LIVEPG=0; go(p); } else LIVEPG=p; }
 let QUIET=false;   // the correction comes after the reading: nothing on the page moves or is marked while he reads
 const quietly=f=>{ QUIET=!!(live&&live.quiet); try{ return f(); }finally{ QUIET=false; } };
-let AGAIN=null;   // an ayah he went back in: nothing is marked in it until he finishes it, for reading it again is no mistake (his words Dec 24)
 function handleStep(r){ return quietly(()=>handleStep0(r)); }
 function handleStep0(r){
   if(!r) return; const LST=QUIET?{}:$('lst'); const tr=live?live.tr:null; if(r.said) for(const [ai,w] of r.said) if(TAY[ai]) sawWord(TAY[ai].s+':'+TAY[ai].a,w);
-  if(r.again&&tr&&TAY[tr.ai]&&TAY[tr.ai].s>0){ const k=TAY[tr.ai].s+':'+TAY[tr.ai].a; if(AGAIN!==k){ AGAIN=k; if(lastErrs[k]&&(lastErrs[k].length)) lastErrs[k]=[]; } }
   for(const e of r.events){
     const a=e.ai!=null?TAY[e.ai]:null, k=a?a.s+':'+a.a:'';
     if(e.t==='maybe') LST.textContent='أظن أني وجدت موضعك… استمر في القراءة.';
@@ -2513,8 +2532,8 @@ function handleStep0(r){
     else if(e.t==='nobasmala'){ delete PRE['0:2']; drawPre(); }
     else if(e.t==='lost') LST.textContent='انتقلتَ إلى موضع آخر… أبحث عنه الآن.';
     else if(e.t==='part'){ if(a.s>0) look2(a,e); }
-    else if(e.t==='commit'&&tr&&AGAIN!==k){ lastErrs[k]=Himma.filter(Flags.apply(a,Riw.adjust(a,RiwX.adjust(a,(tr.errs[k]||[]).map(x=>Object.assign({},x)))))).map(x=>Object.assign({},x,{sev:'yellow'})); }   // while the ayah is read, marks are provisional (yellow): the whole-ayah judgement at its end decides
-    else if(e.t==='ayah'){ if(AGAIN===k) AGAIN=null; delete doneUpto[k]; if(a&&a.s>0&&LIVEPG&&pageOf(a)===LIVEPG) liveTurn(a,true);
+    /* nothing is marked while the ayah is read: the one judgement is made on its whole sound when it ends, and only that one is shown, so what turns red stays red (his words Dec 24: «كل شوية تطلع حاجة بالأحمر ... وبعدها تتغير لونها للأسود») */
+    else if(e.t==='ayah'){ delete doneUpto[k]; if(a&&a.s>0&&LIVEPG&&pageOf(a)===LIVEPG) liveTurn(a,true);
       if(a.s>0&&e.audio){ look2(a,e); } else { Tas.ayah(a,e.errs); a.judgedFrom=fromOf(a,e.g0); show(a,e.errs.slice(),null,true); a.judgedFrom=0; if(a.s>0&&!QUIET&&(lastErrs[k]||[]).some(x=>x.sev==='red')) Himma.mistake(); }
       if(a.s===0){ const st=e.errs.some(x=>x.sev==='red')?'r':e.errs.length?'y':'d'; PRE[k]={state:st};
         if(a.a===2){ const s2=e.basmFor>=0&&TAY[e.basmFor]?TAY[e.basmFor].s:null; if(s2) BSTATE[s2]=st; }

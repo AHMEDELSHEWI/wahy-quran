@@ -5,9 +5,11 @@
    Arabic code points, so a font that came late would show wrong letters in a mushaf. The surah band is drawn anew after the band of the print.
    Vec1405.load(p)            the page's lines and shapes
    Vec1405.page(p, ratio)     {svg, W, H, rows, items} for a screen whose width / height is ratio
-   Vec1405.words(s, a, p)     the shapes of one ayah in order, for a picture of it */
+   Vec1405.words(s, a, p)     the shapes of one ayah in order, for a picture of it
+   Vec1405.make(f)            another drawer, whose pages pass through f(p, page, load) first: a riwaya's page (riw1405.js) */
 (function(){
   const BASE=(()=>{ try{ return new URL('data/m5/',document.currentScript.src).href; }catch(e){ return 'data/m5/'; } })(), VER='3', AVER='2';
+  function make(VecRiw){
   const url=n=>BASE+n+'?v='+(/^\d/.test(n)?VER:VER+AVER);
   async function bytes(n){ const r=await fetch(url(n)); if(!r.ok) throw new Error('http '+r.status); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
   // lines (json) then five streams: advances, counts, on-curve bits, x steps, y steps
@@ -30,7 +32,7 @@
     return g.R={ring:rs.join(''),num:ns.join(''),disc:contour(g.C[inn]),c:[cx,cy,r],nb}; }
   const M=new Map(); let NM=null; const ART={};
   const keepOne=(k,f)=>{ let e=M.get(k); if(!e){ e={p:f()}; e.p.then(v=>{ e.v=v; },()=>M.delete(k)); M.set(k,e); if(M.size>14) for(const q of M.keys()){ if(q!==k){ M.delete(q); break; } } } return e; };
-  const load=p=>keepOne(p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse).then(o=>as1405(p,o))).p;
+  const load=p=>keepOne(p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse).then(o=>as1405(p,o)).then(o=>VecRiw?VecRiw(p,o,load0):o)).p, load0=p=>keepOne('h'+p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse).then(o=>as1405(p,o))).p;
   // the one place the page fonts part from the print of 1405 (found by laying all 604 pages over it): the sign of sajda in Sad 24 opens the line after «وأناب»
   const as1405=(p,o)=>{ if(p===454){ const a=o.L[10], b=o.L[11]; if(a[a.length-1][1]==='j') b.unshift(a.pop()); } return o; };
   const names=()=>NM||(NM=bytes('names.bin').then(parse).then(r=>r.G).catch(e=>{ NM=null; throw e; }));
@@ -41,7 +43,7 @@
   // width) or, on a tall screen, up to 1.32 of it, so the page fills the screen while the letters keep their size and shape. Over the first
   // line stand the juz and the surah, and under the last one the page's number, as in the print
   const TW=1148, P0=TW*0.1159, HD=0.5, FT=0.46, CR=1148/1600, BH=230*CR, juz=p=>p>=582?30:p<22?1:Math.floor((p-2)/20)+1;
-  async function layout(p,ratio){ const {L,G}=await load(p), T=L.filter(l=>Array.isArray(l[0])), wid=l=>l.reduce((s,g)=>s+G[g[0]].adv,0);
+  async function layout(p,ratio){ const {L,G,css,foot}=await load(p), T=L.filter(l=>Array.isArray(l[0])), wid=l=>l.reduce((s,g)=>s+G[g[0]].adv,0);
     const full=Math.max(...T.map(wid)), op=p<3, k=op?1040/full:TW/(full<50000?57800:full), N=15.42+HD+FT; let P=P0, H, Y=[], hd=0;
     if(op){ // the two opening pages: a crest and the surah's band over the text, the crest again turned under it, the lines spread between them
       const top=22+300*CR+BH, bot=300*CR+40, n=L.length-1, min=P0*(p<2?1.5:1.42); H=Math.max(top+bot+min*n+60,ratio?W/ratio:0); P=Math.min((H-top-bot-60)/n,min*1.45); const y0=top+30+(H-top-bot-60-P*n)/2; Y=L.map((l,i)=>i?y0+P*(i-1):22+300*CR); }
@@ -52,7 +54,7 @@
       l.forEach((g,j)=>{ const q=G[g[0]], w=q.adv*k; x-=w; const it={i:g[0],t:g[1],k:g[2]+':'+g[3],w:g[4],x,y,row:i,x1:x+w}; items.push(it); if(g[1]==='w') last=it;
         if(g[1]==='s'){ const b=last&&last.row===i&&bx.length?bx[bx.length-1]:null; if(b) b[0]=x; } else if(g[1]==='w'){ bx.push([x,x+w]); if(p===254&&g[2]===13&&g[3]===37&&g[4]===7){ const b=bx.pop(), m=b[0]+w*0.42; bx.push([m,b[1]],[b[0],m]); it.w2=8; it.xm=m; } } else if(g[1]==='n') bx.push([x,x+w]); });
       const r=[y0,y0+P,bx.flat()]; if(carried) r[3]=1; rows.push(r); });
-    return {p,L,G,k,P,W,H,hd,items,rows,heads,op}; }
+    return {p,L,G,css,foot,k,P,W,H,hd,items,rows,heads,op}; }
   // the sign of the hizb and of its quarters is black (his word, Dec 23), and so is the sajda sign, as in the print
   const at=(x,y,k,d,a)=>'<path transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+k.toFixed(6)+')" '+(a||'')+'d="'+d+'"/>';
   // glyphs of the Complex's title font side by side, from the right; returns the drawing and its width
@@ -75,7 +77,7 @@
   function num(it,g,k,big){ const r=ring(g), n=r.nb; if(!n) return at(it.x,it.y,k,g.d); const cx=it.x+r.c[0]*k, cy=it.y+(big?r.c[1]*k+2.4:AYY);
     return '<use href="#ay" transform="translate('+cx.toFixed(2)+' '+cy.toFixed(2)+')"/>'+at(cx-(n[0]+n[2])/2*k,cy+0.4-(n[1]+n[3])/2*k,k,r.num); }
   async function page(p,ratio,bare){ const o=await layout(p,ratio), [NG,BD,CS]=await Promise.all([names(),o.heads.length?band():null,o.op?art('crest'):null]), sur=o.heads.some(h=>h.t==='S');
-    let h='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+Math.round(o.H)+'" viewBox="0 0 '+W+' '+o.H.toFixed(2)+'"><defs><g id="ay">'+AYAH+'</g>'+(sur?'<g id="band">'+BD.g+'</g>':'')+(CS?'<g id="crest">'+CS.g+'</g>':'')+'</defs><rect width="100%" height="100%" fill="#fff"/>';
+    let h='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+Math.round(o.H)+'" viewBox="0 0 '+W+' '+o.H.toFixed(2)+'"><defs>'+(o.css?'<style>'+o.css+'</style>':'')+'<g id="ay">'+AYAH+'</g>'+(sur?'<g id="band">'+BD.g+'</g>':'')+(CS?'<g id="crest">'+CS.g+'</g>':'')+'</defs><rect width="100%" height="100%" fill="#fff"/>';
     if(o.op){ const y0=o.heads[0].y0, y1=o.H-300*CR-22, a=26, b=W-26; // the frame of the opening pages
       const rail=(x,w,c)=>'<rect x="'+x+'" y="'+(y0+BH-6).toFixed(1)+'" width="'+w+'" height="'+(y1-y0-BH+12).toFixed(1)+'" fill="'+c+'"/>';
       h+=rail(a,14,'#17372b')+rail(a+3.5,7,'#c39a44')+rail(b-14,14,'#17372b')+rail(b-10.5,7,'#c39a44')+'<rect x="'+a+'" y="'+y1.toFixed(1)+'" width="'+(b-a)+'" height="14" fill="#17372b"/><rect x="'+(a+3.5)+'" y="'+(y1+3.5).toFixed(1)+'" width="'+(b-a-7)+'" height="7" fill="#c39a44"/>'
@@ -84,12 +86,13 @@
       const yc=o.hd*0.52, S=tops(o), z=0.0153, J=line(NG,[116,116+juz(p)],0.0171,0), D=line(NG,digits(p),0.033,1); let x=34; h+=J.put(W-34,yc,INK)+D.put(W/2+D.w/2,o.H-o.P*FT*0.5,INK);
       S.slice().reverse().forEach((s,i)=>{ const Q=line(NG,p>602&&i<S.length-1?[s]:[0,s],z,-350*z); h+=Q.put(x+Q.w,yc,INK); x+=Q.w+(p>602?120:S.length>2?107:185); }); }
     for(const e of o.heads) h+=head(e,NG,BD,o.k,o.P,o.op);
-    for(const it of o.items){ if(bare&&(it.t==='w'||it.t==='s')) continue; const g=o.G[it.i]; h+=it.t==='n'?num(it,g,o.k,o.op):at(it.x,it.y,o.k,g.d,''); }
+    for(const it of o.items){ if(bare&&(it.t==='w'||it.t==='s')) continue; const g=o.G[it.i]; h+=it.t==='n'?num(it,g,o.k,o.op):g.draw?g.draw(it.x,it.y,o.k,''):at(it.x,it.y,o.k,g.d,''); }
+    if(o.foot&&!o.op) h+=o.foot(W,o.H-o.P*FT*0.5);
     o.svg=h+'</svg>'; return o; }
   // every word and ayah number with its place, in the form the program's page view uses; a basmala line stands as B:surah
   function spots(o){ const out=[], R=o.rows; let hi=0; const H=o.heads.slice(); o.items.forEach((z,n)=>{ while(H[hi]&&H[hi].row<z.row){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } const [y0,y1]=R[z.row]; if(z.t==='n') out.push({k:z.k,w:-1,x0:z.x,x1:z.x1,y0,y1}); else if(z.t==='w'){ const s=o.items[n+1]&&o.items[n+1].t==='s'?o.items[n+1].x:z.x; if(z.w2){ out.push({k:z.k,w:z.w,x0:z.xm,x1:z.x1,y0,y1},{k:z.k,w:z.w2,x0:s,x1:z.xm,y0,y1}); } else out.push({k:z.k,w:z.w,x0:s,x1:z.x1,y0,y1}); } }); while(hi<H.length){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } return out; }
   const bas=(o,h)=>{ const n=o.L[h.row]; const S=o.items.find(z=>z.row>h.row); return {k:'B:'+(n&&n[1]||S&&S.k.split(':')[0]),w:0,x0:null,x1:null,y0:h.y0,y1:h.y1}; };
-  const itemPath=(o,it,a)=>at(it.x,it.y,o.k,o.G[it.i].d,a);
+  const itemPath=(o,it,a)=>{ const g=o.G[it.i]; return g.draw?g.draw(it.x,it.y,o.k,a||''):at(it.x,it.y,o.k,g.d,a); };
   // pages as pictures the page view can use at once; a few stay ready around the open one
   const U=new Map(), key=(p,r,b)=>p+':'+(r?r.toFixed(3):'0')+(b?':b':'');
   function pic(p,ratio,bare){ const k=key(p,ratio,bare); let e=U.get(k); if(!e){ e={p}; e.q=page(p,ratio,bare).then(async o=>{ const u=URL.createObjectURL(new Blob([o.svg],{type:'image/svg+xml'})), im=new Image(); im.src=u; try{ await im.decode(); }catch(x){} delete o.svg; return e.v={url:u,im,W:o.W,H:Math.round(o.H),rows:o.rows,items:spots(o),o}; }); e.q.catch(()=>U.delete(k)); U.set(k,e); } return e.q; }
@@ -99,5 +102,6 @@
   // the volume's own front leaves, before page 1 (his ask, Dec 21: every mushaf with its cover): 0 the binding, 1 the title page, 2 the leaf before
   // al-Fatiha; pictures of the printed volume on the Internet Archive (item mushaf_madinah_tercetak), never copied here
   const LF='02. مصحف المدينة الإصدار القديم - 1405_1985', leaf=n=>'https://iiif.archive.org/image/iiif/2/'+encodeURIComponent('mushaf_madinah_tercetak/'+LF+'_jp2.zip/'+LF+'_jp2/'+LF+'_000'+n+'.jp2')+'/full/full/0/default.jpg';
-  window.Vec1405={leaf,ok:typeof DecompressionStream!=='undefined',load,layout,page,pic,ready,trim,words,names,band,art,ring,itemPath,url,VER,colors:{INK,RING,DISC}};
+  return {leaf,make,ok:typeof DecompressionStream!=='undefined',load,layout,page,pic,ready,trim,words,names,band,art,ring,itemPath,url,VER,colors:{INK,RING,DISC}}; }
+  window.Vec1405=make(null);
 })();

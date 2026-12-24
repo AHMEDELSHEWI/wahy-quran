@@ -3,9 +3,9 @@
      ?from=0&n=48 which places, &pages=303,358 all places of these pages, &line=1 whole lines, &k=2:51:6,... these words, &ph=150 the print with the lines around it. Above: the print. Under it: our drawing, the word in red. -->
 <style>@font-face{font-family:"KFGQPC SHOUBA Uthmanic Script";src:url(fonts/riw/shuba.woff2) format("woff2")}
 body{margin:0;background:#fff;font:11px sans-serif}#g{display:grid;gap:2px;grid-template-columns:repeat(var(--c),1fr)}.c{border:1px solid #bbb;overflow:hidden}.c>div{position:relative;overflow:hidden}.c>b{display:block;font-weight:400;height:12px;line-height:12px;direction:ltr;text-align:center}svg,canvas{position:absolute}</style></head><body><div id="g" aria-hidden="true"></div>
-<script src="riw1405.js?v=1"></script><script>(async()=>{ const q=new URLSearchParams(location.search), $=document.getElementById('g');
- const [src,D]=await Promise.all([fetch('vec1405.js?riw=1').then(r=>r.text()),fetch('data/riw1405/shuba.json?t='+Date.now()).then(r=>r.json()),document.fonts.load('40px "KFGQPC SHOUBA Uthmanic Script"','بِيُوت')]);
- const w={VecRiw:Riw1405.make(D,{mark:'#b00020'})}; new Function('window','document',Riw1405.patch(src))(w,{currentScript:null}); const V=w.Vec1405;
+<script src="vec1405.js?v=9"></script><script src="riw1405.js?v=4"></script><script>(async()=>{ const q=new URLSearchParams(location.search), $=document.getElementById('g');
+ const [D]=await Promise.all([fetch('data/riw1405/shuba.json?t='+Date.now()).then(r=>r.json()),document.fonts.load('40px "KFGQPC SHOUBA Uthmanic Script"','بِيُوت')]);
+ const V=Vec1405.make(Riw1405.words(D,{mark:'#b00020'}));
  const all=Object.keys(D.words).map(k=>[k,D.words[k].p]); let L=q.get('k')?q.get('k').split(',').map(k=>all.find(x=>x[0]===k)).filter(Boolean):q.get('pages')?all.filter(x=>q.get('pages').split(',').includes(''+x[1])):all.slice(+q.get('from')||0,(+q.get('from')||0)+(+q.get('n')||48));
  const line=q.get('line'), CW=line?620:+q.get('w')||236, CH=line?74:+q.get('h')||74, PH=+q.get('ph')||CH; $.style.setProperty('--c',Math.floor(innerWidth/(CW+4))); document.title='0/'+L.length; let done=0;
  const N4=p=>String(p).padStart(4,'0'), IT='ar_Mushaf_Almadina_Shuba', pics={}, one1=(u,cors)=>new Promise((ok,no)=>{ const im=new Image(); if(cors) im.crossOrigin='anonymous'; im.onload=()=>{ im.C=cors; im.naturalWidth>9?ok(im):no(new Error('empty')); }; im.onerror=()=>no(new Error('pic')); im.src=u; }),
