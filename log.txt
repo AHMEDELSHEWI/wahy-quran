@@ -1,0 +1,6 @@
+engine 5254
+riwaya qalun mq:270
+REDS [ '67:3 letter وُ' ]
+
+errors: none
+FAILED: 0
