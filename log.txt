@@ -1,0 +1,6 @@
+engine 831
+riwaya hafs Husary_128kbps
+REDS [ '1:7 madd ا,delete لِّ,delete ي,delete ن' ]
+
+errors: none
+FAILED: 0
