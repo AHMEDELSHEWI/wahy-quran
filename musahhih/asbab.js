@@ -1,10 +1,11 @@
 /* Asbab al-Nuzul shown as the edited printed book's own page, cut to the ayah (his rule «الطبعة المصورة المحققة»):
    al-Wahidi, «أسباب النزول», edited by Isam al-Humaidan, with the editor's takhrij and grading in the footnotes.
    data/asbab-idx.json holds each heading «قوله تعالى: …» found in the scan: [surah, ayah, last ayah, leaf, top of its line, 1 = all up to the next one].
+   2 in the last place = the same as 1, and the line of the heading on its leaf is not known: the first heading that the page's own text shows is taken, and the whole page when none is read.
    The page's layout (text column, body, footnotes) is read from the scan's own OCR when the cut is shown. */
 (function(){
   let IDX=null, SV=null, NOW=null;
-  const load=()=>IDX||(IDX=fetch('data/asbab-idx.json?v=4').then(r=>r.json()).then(j=>NOW=j).catch(e=>{ IDX=null; throw e; }));
+  const load=()=>IDX||(IDX=fetch('data/asbab-idx.json?v=5').then(r=>r.json()).then(j=>NOW=j).catch(e=>{ IDX=null; throw e; }));
   const meta=()=>SV||(SV=fetch('https://archive.org/metadata/asbab_nozol').then(r=>r.json()).then(m=>({dir:m.dir,br:[m.server,m.d1,m.d2].filter(Boolean).map(s=>s.split('.')[0])})).catch(()=>({dir:'/19/items/asbab_nozol',br:['ia800803']})));
   const GEO=new Map();
   async function geo(leaf){ if(GEO.has(leaf)) return GEO.get(leaf); const p=(async()=>{ const M=await meta(); let d=null;
@@ -35,7 +36,8 @@
     window.AsbabCut&&(AsbabCut.last=R.map(([lf,g,im])=>[lf,!!g,!!im,g]));
     for(const [lf,g,im] of R){ if(!g||!im) continue; const first=lf===e[3]; if(!first&&g.bt>1000) break;   /* a title page: the next surah */
      
-      const y0=first?Math.max(g.bt,e[4]-g.bh*0.45):g.bt, lim=en&&en[3]===lf?en[4]:en&&en[3]<lf?0:null, h0=to||e[5]?null:g.hd.find(t=>t>(first?e[4]+g.bh*0.6:g.bt-1)), nx=lim!=null&&(h0==null||lim<h0)?lim:h0, y1=nx!=null?nx-g.bh*0.4:g.bb+g.bh*0.3;
+      const T2=x=>x[5]===2?(g.hd.length?g.hd[0]:null):x[4], top=first?T2(e):null;
+      const y0=first&&top!=null?Math.max(g.bt,top-g.bh*0.45):g.bt, lim=en&&en[3]===lf?T2(en):en&&en[3]<lf?0:null, h0=to||e[5]?null:g.hd.find(t=>t>(first?e[4]+g.bh*0.6:g.bt-1)), nx=lim!=null&&(h0==null||lim<h0)?lim:h0, y1=nx!=null?nx-g.bh*0.4:g.bb+g.bh*0.3;
       if(y1-y0>=g.bh*0.8){ const box=document.createElement('div'); box.className='asbpg'; box.appendChild(piece(im,g,y0,y1));
         if(g.ft&&g.fb>g.ft){ const hr=document.createElement('div'); hr.className='asbhr'; box.appendChild(hr); box.appendChild(piece(im,g,g.ft-g.bh*0.25,g.fb+g.bh*0.3)); }
         const cap=document.createElement('div'); cap.className='asbcap'; cap.textContent='صفحة '+(lf+1).toLocaleString('ar-EG')+' من الكتاب'; box.appendChild(cap); out.appendChild(box); }

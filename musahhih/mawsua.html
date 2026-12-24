@@ -84,10 +84,10 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
   <input type="search" id="q" placeholder="كلمة من الآية، أو رقم السورة والآية مثل ٢:٢٥٥">
   <div class="small" style="margin:6px 0">يكفي أن تكتب الكلمة بغير تشكيل.</div><div id="qr"></div></div></dialog>
 
-<script src="mutashabih.js?v=4"></script><script src="surahkeys.js?v=3"></script>
-<script src="gharib-fix.js?v=13"></script><script src="gharib.js?v=7"></script>
-<script src="pageturn.js?v=3"></script><script src="tafscan.js?v=109"></script><script src="ihalat.js?v=8"></script>
-<script src="bridges.js?v=8"></script><script src="tafsir.js?v=12"></script>
+<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script>
+<script src="gharib-fix.js?v=14"></script><script src="gharib.js?v=7"></script>
+<script src="pageturn.js?v=3"></script><script src="tafscan.js?v=111"></script><script src="ihalat.js?v=8"></script>
+<script src="bridges.js?v=9"></script><script src="tafsir.js?v=12"></script>
 <script src="cutter.js?v=86"></script>
 <script src="tarifi.js?v=4"></script>
 <script>
@@ -136,14 +136,15 @@ function idbQir(){
   return QIRP;
 }
 const getJSON=u=>fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
+const farshGet=()=>getJSON('data/farsh.json?v=4').then(j=>{ FARSH=j; if(D) qirFill(); }).catch(()=>{ FARSH=0; if(D) qirFill(); });   // 0: لم يصل الملف
 
 async function boot(){
   try{ [D,META]=await Promise.all([getJSON('data/hafs.json?v=3'),getJSON('data/meta.json?v=1')]); }
   catch(e){ $('main').innerHTML='<div class="load">تعذّر فتح نص المصحف. تحقّق من الاتصال ثم أعد فتح الصفحة.</div>'; return; }
   D.ayat.forEach((a,i)=>idx[a.s+':'+a.a]=i); TafScan.use(D);
   Mutashabih.build(D.ayat); { const FX={'ابراهيم':'إبراهيم','الانسان':'الإنسان','الإنفطار':'الانفطار','الإنشقاق':'الانشقاق'}; D.names=D.names.map(n=>FX[n]||n); } if(window.SurahKeys){ SurahKeys.setNames(D.names); SurahKeys.load().then(()=>mutFill()); }
-  getJSON('data/farsh.json?v=4').then(j=>{ FARSH=j; if(D) qirFill(); }).catch(()=>{});
-  getJSON('data/dawabit.json?v=2').then(j=>{ DAWABIT=j; if(D) mutFill(); }).catch(()=>{});
+  farshGet();
+  getJSON('data/dawabit.json?v=3').then(j=>{ DAWABIT=j; if(D) mutFill(); }).catch(()=>{});
   idbQir().then(()=>{ if(D) qirFill(); });
   $('sg').innerHTML=D.names.map((n,i)=>'<button data-sura="'+(i+1)+'"><i>'+AR(i+1)+'</i>'+esc(n)+'</button>').join('');
   const q=new URLSearchParams(location.search); let s=+EN(q.get('s')||''), a=+EN(q.get('a')||'');
@@ -158,7 +159,7 @@ function whereText(i){ const a=D.ayat[i];
   return 'سورة '+D.names[a.s-1]+' · الآية '+AR(a.a)+' · الجزء '+AR(partOf(META.juz,i))+' · الحزب '+AR(partOf(META.hizb,i))+' · صفحة '+AR(pageOf(i)); }
 
 // ---------- one ayah ----------
-function show(i){
+function show(i){ noteNow();
   if(i==null||i<0||i>=D.ayat.length) return; cur=i; const a=D.ayat[i];
   LS.set('maw.last',a.s+':'+a.a);
   try{ history.replaceState(null,'','?s='+a.s+'&a='+a.a); }catch(e){}
@@ -176,7 +177,7 @@ function show(i){
     +'<section id="sAhk" hidden><h2>'+ICO.book+'أحكام القرآن للطريفي</h2><div id="ahkT"></div></section>'
     +'<section id="sNote"><h2>'+ICO.pen+'تدبّري</h2><textarea id="note" placeholder="اكتب ما فتح الله به عليك في هذه الآية. يُحفظ على جهازك، ويظهر أيضًا في «العلامات والملاحظات» في المصحف."></textarea><div class="small" id="noteS"></div></section>'
     +navs
-    +'<div class="foot">المصادر: نص المصحف برواية حفص (من مجموعة مفتوحة الترخيص). المعنى الإجمالي صفحةٌ مصوّرة من «التفسير الميسر» المطبوع (مجمع الملك فهد)، و«المختصر في التفسير» كذلك صفحةٌ مصوّرة من طبعته، من أرشيف الإنترنت. وكذلك كل تفسير له صفحات مصوَّرة، ومحقِّقه ودار نشره مذكوران تحته. والتفاسير التي لم تُربط بها صفحات بعدُ نصٌّ من مجموعة tafsir_api المفتوحة (رخصة MIT)، وتُقرأ من الإنترنت أول مرة ثم تبقى على الجهاز. معاني الكلمات من ملف Quranpedia لكتب غريب القرآن. المتشابهات مستخرجة آليًّا بمقارنة نص المصحف، وأبيات ضبطها من «هداية المرتاب» للسخاوي. لا يوجد في هذه الموسوعة كلام مكتوب بالذكاء الاصطناعي منسوب إلى عالم.</div>';
+    +'<div class="foot">المصادر: نص المصحف برواية حفص (من مجموعة مفتوحة الترخيص). المعنى الإجمالي صفحةٌ مصوّرة من «التفسير الميسر» المطبوع (مجمع الملك فهد)، و«المختصر في التفسير» كذلك صفحةٌ مصوّرة من طبعته، من أرشيف الإنترنت. وكذلك كل تفسير له صفحات مصوَّرة، ومحقِّقه ودار نشره مذكوران تحته. والتفاسير التي لم تُربط بها صفحات بعدُ نصٌّ من مجموعة tafsir_api المفتوحة (رخصة MIT)، وتُقرأ من الإنترنت أول مرة ثم تبقى على الجهاز. معاني الكلمات من بيانات «الموسوعة القرآنية» لكتب غريب القرآن. المتشابهات مستخرجة آليًّا بمقارنة نص المصحف، وأبيات ضبطها من «هداية المرتاب» للسخاوي. لا يوجد في هذه الموسوعة كلام مكتوب بالذكاء الاصطناعي منسوب إلى عالم.</div>';
   window.scrollTo(0,0);
   sumFill(); wordsFill(); qirFill(); mutFill(); tafFill(); ahkFill(); noteFill();
 }
@@ -211,14 +212,14 @@ function qirFill(){ const el=$('qirT'); if(!el||!D) return; const a=D.ayat[cur],
       +(e.v&&e.v[0]?'<div class="bayt">'+esc(e.v[0])+'</div>':'')+'</div>';
     const N=4;
     let h=T.length?T.slice(0,N).map(item).join('')+(T.length>N?'<details><summary class="more">بقية مواضع الخلاف ('+AR(T.length-N)+')</summary>'+T.slice(N).map(item).join('')+'</details>':'')
-      :'<div class="small">لا خلاف بين القراء العشرة في هذه الآية.</div>';
+      :'<div class="small">لا يذكر كتاب «الشامل» خلافًا في هذه الآية بين القراء العشرة.</div>';
     if(K.length) h+='<details><summary class="more">القراءات الأربع الشاذة ('+AR(K.length)+')</summary>'+K.map(item).join('')+'</details>';
     el.className=''; el.innerHTML=h+'<div class="src">من ملف القراءات الخاص المحفوظ على جهازك («الشامل في القراءات العشر» و«الكامل المفصّل»)، والأبيات من الشاطبية والدرة.</div>';
     return;
   }
-  if(!FARSH){ return; }
+  if(!FARSH){ if(FARSH===0){ el.innerHTML='تعذّر فتح القراءات. تأكد من الاتصال بالإنترنت. <button class="chip">أعد المحاولة</button>'; el.querySelector('button').onclick=()=>{ FARSH=null; el.textContent='جارٍ الفتح…'; farshGet(); }; } return; }
   const L=FARSH.ayat[key]||[], W=a.u.split(' ');
-  if(!L.length){ el.className=''; el.innerHTML='<div class="small">لا فرش في هذه الآية. ولترى أحكام الأصول فيها، اضغط الكلمة في المصحف ثم «القراءات والشاطبية».</div>'; return; }
+  if(!L.length){ el.className=''; el.innerHTML='<div class="small">لا فرش في هذه الآية. ولترى أحكام الأصول فيها، اضغط مطوَّلًا على الكلمة في المصحف، ثم «افتح الآية كلها»، ثم «القراءات والشاطبية».</div>'; return; }
   // the same words with the same kind are joined, so each word shows once
   const G=new Map();
   for(const [w0,w1,mask,kind] of L){ const k=w0+'-'+w1+'-'+kind; let g=G.get(k); if(!g) G.set(k,g={w:W.slice(w0,w1+1).join(' '),kind,r:new Set()});
@@ -226,7 +227,7 @@ function qirFill(){ const el=$('qirT'); if(!el||!D) return; const a=D.ayat[cur],
   const rows=[...G.values()].map(g=>'<div class="qr"><span class="w">'+esc(g.w)+'</span>'+(FARSH.kinds[g.kind]!=='other'?'<span class="k">'+(FK[FARSH.kinds[g.kind]]||'')+'</span>':'')+'<div>يخالف فيها حفصًا: '+esc(readersText([...g.r]))+'.</div></div>');
   const N=4;
   el.className=''; el.innerHTML=rows.slice(0,N).join('')+(rows.length>N?'<details><summary class="more">بقية مواضع الخلاف ('+AR(rows.length-N)+')</summary>'+rows.slice(N).join('')+'</details>':'')
-    +'<div class="src">لترى لفظ كل راوٍ وبيته من الشاطبية، اضغط الكلمة في المصحف ثم «القراءات والشاطبية».</div>';
+    +'<div class="src">لترى لفظ كل راوٍ وبيته من الشاطبية، اضغط مطوَّلًا على الكلمة في المصحف، ثم «افتح الآية كلها»، ثم «القراءات والشاطبية».</div>';
 }
 
 // ---------- similar wording ----------
@@ -266,7 +267,7 @@ function refine(A,B,sa,sb){ const ia=[],ib=[]; sa.forEach((v,k)=>{ if(!v) ia.pus
 
 // the similar part, with three words before it and three after in red (his ask, Dec 22), across ayat when one is short
 function mutRow(i,W,S,sd,label,from,to,key){ const a=D.ayat[i];
-  const q=Mutashabih.line(sd,i,{word:x=>{ const inn=x.i===i&&x.w>=from&&x.w<to, t=Mutashabih.words(x.i)[x.w]; if(key&&key.i===x.i&&key.w===x.w) return paintKey(t,inn?S[x.w]:x.c==='sh',key); return inn?paint([W[x.w]],[S[x.w]]):'<span class="'+(x.c==='sh'?'sm':'df')+'">'+esc(t)+'</span>'; },
+  const q=Mutashabih.line(sd,i,{word:x=>{ const inn=x.i===i&&x.w>=from&&x.w<to, t=Mutashabih.words(x.i)[x.w], st=inn?S[x.w]:x.c!=='sh'?false:!x.v?true:x.v.length?x.v:false; /* a shared word whose vowels differ: those letters in red */ if(key&&key.i===x.i&&key.w===x.w) return paintKey(t,st,key); return paint([inn?W[x.w]:t],[st]); },
     tie:s=>'<span style="white-space:nowrap">'+s+'</span>',mark:n=>'<span class="cx">﴿'+AR(n)+'﴾</span>',dots:'<span class="cx">…</span>',edge:s=>'<span class="cx">«'+s+'»</span>'});
   return '<div class="mrow"><div class="p">سورة '+(key?SurahKeys.nameHTML(a.s,key):esc(D.names[a.s-1]))+'، الآية '+AR(a.a)+(label?' <span class="here">('+label+')</span>':'')+'</div><div class="q"'+(i!==cur?' data-open="'+i+'" style="cursor:pointer"':'')+'>'+q+'</div></div>'; }
 function mutFill(){ if(!D||!$('mutT')) return; const a=D.ayat[cur];
@@ -279,12 +280,14 @@ function mutFill(){ if(!D||!$('mutT')) return; const a=D.ayat[cur];
     const whole=shared>=0.6*Math.min(Wa.length,Wb.length);
     let fa=whole?0:r.here[0], ta=whole?Wa.length:r.here[1], fb=whole?0:r.there[0], tb=whole?Wb.length:r.there[1];
     let sa,sb;
-    if(whole) [sa,sb]=refine(Wa,Wb,sa0,sb0);
+    const vd=(k,j)=>{ if(sa[k]===true&&sb[j]===true){ const d=Mutashabih.vdiff(Wa[k],Wb[j],Wa[k+1]||null,Wb[j+1]||null); if(d) sa[k]=sb[j]=d.length?d:false; } };   /* the same letters with other vowels (إِنَّ / أَنَّ) are not the same word */
+    if(whole){ [sa,sb]=refine(Wa,Wb,sa0,sb0); const ia=[],ib=[]; sa0.forEach((v,k)=>{ if(v) ia.push(k); }); sb0.forEach((v,k)=>{ if(v) ib.push(k); }); ia.forEach((k,t)=>vd(k,ib[t])); }
     else { sa=Wa.map(()=>true); sb=Wb.map(()=>true);
       // a word that differs by only a letter (سريع / لسريع) belongs to the similar part, with that letter in red
       const near=(x,y)=>{ if(Mutashabih.strip(x)===Mutashabih.strip(y)) return [true,true]; return lettersDiff(x,y); };
       let k=0; while(k<2&&fa>0&&fb>0){ const d=near(Wa[fa-1],Wb[fb-1]); if(!d) break; fa--; fb--; sa[fa]=d[0]; sb[fb]=d[1]; if(d[0]!==true) k++; }
-      k=0; while(k<2&&ta<Wa.length&&tb<Wb.length){ const d=near(Wa[ta],Wb[tb]); if(!d) break; sa[ta]=d[0]; sb[tb]=d[1]; ta++; tb++; if(d[0]!==true) k++; } }
+      k=0; while(k<2&&ta<Wa.length&&tb<Wb.length){ const d=near(Wa[ta],Wb[tb]); if(!d) break; sa[ta]=d[0]; sb[tb]=d[1]; ta++; tb++; if(d[0]!==true) k++; }
+      for(let q=fa;q<ta;q++) vd(q,fb+q-fa); }
     const X=Mutashabih.around(cur,fa,ta,r.other,fb,tb,3);
     const same=whole&&sa.every(x=>x===true)&&sb.every(x=>x===true);
     // the letter that ties each wording to its surah's name, only where its word is among those shown
@@ -329,22 +332,34 @@ function onlyThis(t,n){ const M=[...t.matchAll(/\{(\d+)\}/g)]; if(M.length<2) re
 
 // ---------- my own reflection (shared with the mushaf's notes) ----------
 function noteFill(){ const a=D.ayat[cur], k=a.s+':'+a.a, M=LS.get('mus.marks',{}); $('note').value=(M[k]&&M[k].note)||''; $('noteS').textContent=''; }
-let nt=null;
+let nt=null; const noteNow=()=>{ if(nt){ clearTimeout(nt); nt=null; noteSave(); } };   /* ما كُتب يُحفظ قبل الانتقال إلى آية أخرى أو مغادرة الصفحة */
 function noteSave(){ const a=D.ayat[cur], k=a.s+':'+a.a, M=LS.get('mus.marks',{}), txt=$('note').value.trim();
   const o=M[k]||{t:Date.now(),star:false}; o.note=txt; o.t=Date.now(); if(!o.note&&!o.star) delete M[k]; else M[k]=o; LS.set('mus.marks',M); $('noteS').textContent=txt?'حُفظ.':''; }
 
 // ---------- search ----------
-const strip=s=>Mutashabih.strip(String(s)).replace(/[^\u0621-\u064A ]/g,'').replace(/ة/g,'ه').replace(/[ؤئ]/g,'ء').replace(/\s+/g,' ').trim();
+// كلمات المصحف وما يكتبه القارئ بالرسم المعتاد، كما في البحث الرئيسي (adawat.js: norm وfold): «الكتاب» = «ٱلْكِتَـٰبُ»
+const TM='[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]*', R_IN=new RegExp('([\\u06E5\\u06E6])(?='+TM+'[\\u0621-\\u063A\\u0641-\\u064A\\u0671])','g'), R_LL=new RegExp('((?:^|\\s)(?:[وفبك]'+TM+')?ٱل)(?='+TM+'ي'+TM+'ل|\\u0651?\\u064E?\\u0651?\\u0640\\u0670'+TM+'(?:ت|\\u0654)|[\\u064B-\\u0652]*ذ\\u064E)','g');
+function norm(s){ s=String(s); const tsh=/[\u064B-\u0652]/.test(s);
+  if(tsh) s=s.replace(/[ايى]\u06DF/g,'').replace(/\u06E7/g,'ي').replace(/\u06E8/g,'ن').replace(/ى\u0650\u06E6/g,'يي').replace(R_IN,(m,c)=>c==='\u06E5'?'و':'ي').replace(R_LL,'$1ل');
+  return s.replace(/([\u064B\u064E])ى(?![\u0670\u064B-\u0652])/g,'$1').replace(/ى(?=[\u0670])/g,'').replace(/ى/g,tsh?'ي':'').replace(/وٰ/g,'ا').replace(/\u0670/g,'ا')
+  .replace(/[ٱأإآ]/g,m=>m==='آ'?'ءا':m==='ٱ'?'ا':'ء').replace(/[ؤئ\u0654\u0655]/g,'ء').replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640]/g,'').replace(/ة/g,'ه').replace(/ا/g,'').replace(/([وي])\1+/g,'$1').replace(/[^\u0621-\u064A]/g,''); }
+const fold=s=>s.replace(/\u0670/g,'ا').replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+const NW=new Map(), nw=w=>{ let v=NW.get(w); if(v==null) NW.set(w,v=norm(w).replace(/ء/g,'')); return v; }, noY=w=>w.replace(/ي$/,'');
 let FLAT=null;
-function search(t){ const box=$('qr'); t=EN(t.trim()); if(!t){ box.innerHTML=''; return; }
-  const m=t.match(/^(\d{1,3})\s*[:\/\-\s.،]\s*(\d{1,3})$/);
-  if(m&&idx[+m[1]+':'+ +m[2]]!=null){ box.innerHTML='<div class="res" data-open="'+idx[+m[1]+':'+ +m[2]]+'"><div class="p">افتح سورة '+esc(D.names[+m[1]-1])+'، الآية '+AR(+m[2])+'</div></div>'; return; }
-  const n=strip(t); if(n.length<2){ box.innerHTML=''; return; }
-  const out=[]; D.names.forEach((nm,i)=>{ if(strip(nm).includes(n)) out.push('<div class="res" data-open="'+idx[(i+1)+':1']+'"><div class="p">سورة '+esc(nm)+'</div></div>'); });
-  if(!FLAT) FLAT=D.ayat.map(a=>strip(a.u));
-  let c=0; for(let i=0;i<FLAT.length&&c<40;i++) if(FLAT[i].includes(n)){ c++; const a=D.ayat[i];
-    out.push('<div class="res" data-open="'+i+'"><div class="q">'+esc(a.u)+'</div><div class="p">سورة '+esc(D.names[a.s-1])+'، الآية '+AR(a.a)+'</div></div>'); }
-  box.innerHTML=out.join('')||'<div class="small">لم أجد هذه الكلمة. جرّب كتابتها بغير «ال» أو بحروف أقل.</div>';
+function search(t){ const box=$('qr'), say=x=>'<div class="small">'+x+'</div>'; t=EN(t.trim()); if(!t){ box.innerHTML=''; return; }
+  const row=(i,h)=>'<div role="button" class="res" data-open="'+i+'">'+h+'</div>';
+  const m=t.match(/^(\d{1,3})\s*[:\/\-\s.،]\s*(\d{1,3})$/), k=!m&&t.match(/^(?:سور[ةه])?\s*(.+?)(?:[\s،,:]*(?:ال)?[اآ]ي[ةه])?[\s،,:]*(\d{1,3})?$/), kn=k?fold(k[1]):'';
+  const s=m?+m[1]:kn?D.names.map(fold).findIndex(x=>x===kn||x==='ال'+kn||x==='ال '+kn)+1:0, a=m?+m[2]:k&&k[2]?+k[2]:0;
+  if(m||s&&a){ const i=idx[s+':'+a]; box.innerHTML=i!=null?row(i,'<div class="p">افتح سورة '+esc(D.names[s-1])+'، الآية '+AR(a)+'</div>'):say(D.names[s-1]?'عدد آيات سورة '+esc(D.names[s-1])+' '+AR(D.ayat.filter(x=>x.s===s).length)+'.':'عدد سور القرآن ١١٤.'); return; }
+  const out=[]; D.names.forEach((nm,i)=>{ if(i===s-1||kn.length>1&&fold(nm).includes(kn)) out.push(row(idx[(i+1)+':1'],'<div class="p">سورة '+esc(nm)+'</div>')); });
+  t=t.replace(/(^|\s)([وفبلك]{0,2})شئ(?=\s|$)/g,'$1$2شيء').replace(/ىء/g,'يء'); const T=t.split(/\s+/);
+  if(!FLAT) FLAT=D.ayat.map(x=>x.u.split(' ').map(nw));
+  let L=[]; if(T.map(nw).join('').length>1) for(const [f,g] of [[nw],[w=>nw(w.replace(/ة$/,'ت'))],[w=>noY(nw(w)),noY]]){ const q=T.map(f), n=q.join(''); if(n.length<2) continue;   // ثم «امرأت عمران»، ثم «عيسي»
+    FLAT.forEach((W,i)=>{ if(g) W=W.map(g); const r=q.length===1?(W.includes(n)?2:W.some(w=>w.includes(n))?1:0):W.join('').includes(n)?1:0; if(r) L.push([i,r]); }); if(L.length) break; }
+  const N=L.length; L=L.filter(x=>x[1]===2).concat(L.filter(x=>x[1]===1)).slice(0,40);   // الكلمة كاملة أولًا
+  if(N>40) out.push(say('وُجد في '+AR(N)+(N%100>=3&&N%100<=10?' آيات':' آية')+'، وهذه أول ٤٠ منها. اكتب كلمة أخرى معها لتضيق النتائج.'));
+  for(const [i] of L){ const x=D.ayat[i]; out.push(row(i,'<div class="q">'+esc(x.u)+'</div><div class="p">سورة '+esc(D.names[x.s-1])+'، الآية '+AR(x.a)+'</div>')); }
+  box.innerHTML=out.join('')||say(T.map(nw).join('').length<2?'اكتب حرفًا آخر على الأقل ليبدأ البحث.':'لا توجد آية بهذا اللفظ. جرّب كلمة أقصر أو كلمة أخرى من الآية.');
 }
 
 // ---------- events ----------
@@ -362,7 +377,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.t){ tcur=t.dataset.t; LS.set('maw.tafsir',tcur); document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.t===tcur)); tafFill(); return; }
   if(t.hasAttribute('data-all')){ const x=t.parentNode.querySelector('.tt'); if(x) x.classList.remove('cut'); t.remove(); }
 });
-document.addEventListener('input',e=>{ if(e.target.id==='note'){ clearTimeout(nt); nt=setTimeout(noteSave,600); } });
+document.addEventListener('input',e=>{ if(e.target.id==='note'){ clearTimeout(nt); nt=setTimeout(noteNow,600); } });
+addEventListener('pagehide',noteNow); document.addEventListener('visibilitychange',()=>{ if(document.hidden) noteNow(); });
 document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(e.key==='ArrowLeft') show(cur+1); if(e.key==='ArrowRight') show(cur-1); });
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 boot();

@@ -18,14 +18,20 @@ let DB=null, LOADING=null;
 async function raw(){ let res=null;
   try{ const c=await caches.open(CACHE); res=await c.match(FILE); if(!res){ const r=await fetch(FILE); if(!r.ok) throw new Error('http '+r.status); await c.put(FILE,r.clone()); res=r; } }
   catch(e){ if(!res){ const r=await fetch(FILE); if(!r.ok) throw e; res=r; } }
-  const buf=await res.arrayBuffer();
-  try{ return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }catch(e){ return new TextDecoder().decode(buf); } }
+  const buf=await res.arrayBuffer(), u=new Uint8Array(buf); if(u[0]!==0x1f||u[1]!==0x8b) return new TextDecoder().decode(buf);
+  if(typeof DecompressionStream==='undefined') throw new Error('old');
+  try{ return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }catch(e){ try{ await (await caches.open(CACHE)).delete(FILE); }catch(x){} throw e; } }
 const rk=s=>sk(s).replace(/ء/g,'ا');   // مفتاح الجذر: الهمزة بأي صورة ألف
 function parse(t){ const W=new Map(), roots=new Map(), lems=new Map();
     for(const line of t.split(/\r?\n/)){ if(line.charCodeAt(0)!==40) continue; const p=line.split('\t'); const m=/^\((\d+):(\d+):(\d+):(\d+)\)/.exec(p[0]); if(!m) continue;
       const k=m[1]+':'+m[2], w=+m[3]; let A=W.get(k); if(!A){ A=[]; W.set(k,A); } let wd=A[w-1]; if(!wd){ wd=A[w-1]={seg:[],root:'',lem:'',pos:''}; }
       const F=(p[3]||'').split('|'), seg={f:p[1],t:p[2],k:F[0],F}; wd.seg.push(seg);
       if(F[0]==='STEM'){ wd.pos=p[2]; for(const x of F){ if(x.startsWith('ROOT:')) wd.root=ar(x.slice(5)).replace(/ا/g,'أ'); else if(x.startsWith('LEM:')) wd.lem=ar(x.slice(4)); } } }
+    /* four ayat where the corpus writes as one word what the mushaf writes as two («بَعْدَ مَا» in البقرة ١٨١، الأنفال ٦، الرعد ٣٧; «إِلْ يَاسِينَ» in الصافات ١٣٠):
+       the word is parted by its segments, so that every later word of the ayah carries the mushaf's own number */
+    for(const [k,i] of [['2:181',2],['8:6',3],['13:37',7],['37:130',2]]){ const A=W.get(k), wd=A&&A[i]; if(!wd) continue; const one=wd.seg.length===1&&/ /.test(wd.seg[0].f); if(!one&&!(wd.seg.length===2&&wd.seg[1].f==='maA')) continue;
+      const mk=(S,n)=>{ const o={seg:one?[Object.assign({},S[0],{f:S[0].f.split(' ')[n]})]:S,root:'',lem:'',pos:''}; for(const q of S) if(q.k==='STEM'){ o.pos=q.t; if(!one||!n) for(const x of q.F){ if(x.startsWith('ROOT:')) o.root=ar(x.slice(5)).replace(/ا/g,'أ'); else if(x.startsWith('LEM:')) o.lem=ar(x.slice(4)); } } return o; };
+      A.splice(i,1,mk(one?wd.seg:wd.seg.slice(0,1),0),mk(one?wd.seg:wd.seg.slice(1),1)); }
     for(const [k,A] of W){ const [s,a]=k.split(':').map(Number); A.forEach((wd,i)=>{ if(!wd) return; wd.form=ar(wd.seg.map(x=>x.f).join(''));
       if(wd.root){ const key=rk(wd.root); let r=roots.get(key); if(!r){ r=[]; r.disp=wd.root; roots.set(key,r); } r.push({s,a,w:i,lem:wd.lem,pos:wd.pos}); }
       if(wd.lem){ const n=(lems.get(wd.lem)||0)+1; lems.set(wd.lem,n); } }); }
@@ -58,7 +64,7 @@ function describe(wd){ const out=[];
     const has=x=>F.includes(x), sp=(F.find(x=>x.startsWith('SP:'))||'').slice(3);
     let d=POS[s.t]||s.t;
     if(s.t==='V'){ d=(has('IMPV')?'فعل أمر':has('IMPF')?'فعل مضارع':'فعل ماضٍ')+(has('PASS')?' مبني للمجهول':'');
-      const mood=F.find(x=>x.startsWith('MOOD:')); if(mood) d+=({'MOOD:IND':'، مرفوع','MOOD:SUBJ':'، منصوب','MOOD:JUS':'، مجزوم'})[mood]||''; else if(has('IMPF')) d+='، مرفوع';
+      const mood=F.find(x=>x.startsWith('MOOD:')), mh=({'MOOD:SUBJ':' في محل نصب','MOOD:JUS':' في محل جزم'})[mood]||'', nisw=has('IMPF')&&F.some(x=>/^[23]FP$/.test(x)), tawk=has('IMPF')&&!nisw&&F.some(x=>/^(?:[123]MS|3FS|1S|1P)$/.test(x))&&wd.seg.some(q=>q.F[1]==='+n:EMPH');   /* the imperfect is mabni with nun al-niswa, and with nun al-tawkid when nothing stands between it and the verb (النحو الواضح ١/ ١١٥ القاعدة ٣٦، ٢/ ١٧٨؛ إعراب القرآن وبيانه ١/ ٣٢٩، ٥/ ٢٠٤) */ if(nisw) d+='، مبني على السكون لاتصاله بنون النسوة'+mh; else if(tawk) d+='، مبني على الفتح لاتصاله بنون التوكيد'+mh; else if(mood) d+=({'MOOD:IND':'، مرفوع','MOOD:SUBJ':'، منصوب','MOOD:JUS':'، مجزوم'})[mood]||''; else if(has('IMPF')) d+='، مرفوع';
       const fm=F.find(x=>/^\(\w+\)$/.test(x)); if(fm&&FORM[fm]) d+='، '+FORM[fm]; }
     else if(s.t==='N'||s.t==='ADJ'||s.t==='PN'){ if(has('PCPL')) d=(has('ACT')?'اسم فاعل':'اسم مفعول'); else if(has('VN')) d='مصدر';
       if(s.t==='ADJ'&&has('PCPL')) d+=' (صفة)';
@@ -104,18 +110,20 @@ async function open(q){ const d=dialog(), b=d.querySelector('.bd'); try{ if(!d.o
     +'<div id="mrfR" style="margin-top:10px"></div><div class="small" style="margin-top:12px">المصدر: المدونة القرآنية العربية (Quranic Arabic Corpus) الإصدار ٠٫٤، كايس دوكس، corpus.quran.com، برخصة GNU GPL.</div>';
   const R=b.querySelector('#mrfR'), I=b.querySelector('#mrfQ'); let pf='all', tm=0;
   R.innerHTML='<div class="small">جارٍ تحميل بيانات الجذور… (أول مرة فقط، ثم تعمل دون إنترنت)</div>';
-  let db; try{ db=await load(); }catch(e){ R.innerHTML='<div class="small">تعذّر تحميل البيانات الآن، فتأكد من الاتصال بالإنترنت ثم أعد المحاولة.</div>'; return; }
+  let db; try{ db=await load(); }catch(e){ if(e&&e.message==='old'){ R.innerHTML='<div class="small">يحتاج هذا القسم إلى تحديث '+(window.MusahhihLib?'Android System WebView من المتجر':'المتصفح')+'.</div>'; return; } R.innerHTML='<div class="small">تعذّر تحميل البيانات الآن. تأكد من الاتصال بالإنترنت.</div><button type="button" class="sec" style="margin-top:8px">أعد المحاولة</button>'; R.querySelector('button').onclick=()=>open(I.value); return; }
   const c=C(), ayat=c.ayat(), find=(s,a)=>ayat.find(x=>x.s===s&&x.a===a);
-  function rootsFor(qs){ const t=sk(qs); if(!t) return [];
-    if(db.roots.has(rk(qs))) return [rk(qs)];
-    // كلمة مكتوبة: جذور كل كلمة في القرآن تطابق حروفها
-    const t2=sk2(qs), set=new Map();
-    for(const [k,A] of db.W) for(const wd of A){ if(wd&&wd.root&&(sk(wd.form)===t||sk2(wd.form)===t2)) set.set(rk(wd.root),(set.get(rk(wd.root))||0)+1); }
-    return [...set.entries()].sort((x,y)=>y[1]-x[1]).map(x=>x[0]); }
+  const madA=s=>String(s||'').replace(/آ/g,'ءا'), alf=s=>madA(s).replace(/وٰ/g,'ا').replace(/\u0670/g,'ا'),
+    LV=[s=>sk(madA(s)), s=>sk(alf(s)).replace(/ا/g,''), s=>sk(alf(s)).replace(/[اء]/g,''), sk2];   // الأقرب رسمًا أولًا: بحروفها كلها، ثم بلا ألف، ثم بلا ألف ولا همزة، ثم بلا حروف المد
+  const ixR=i=>{ db.ix=db.ix||[]; if(db.ix[i]) return db.ix[i]; const f=LV[i], M=db.ix[i]=new Map();      // يُبنى مرة واحدة عند أول حاجة إليه
+    for(const [,A] of db.W) for(const wd of A){ if(!wd) continue; const r=wd.root?rk(wd.root):''; for(const t of new Set([f(wd.form),f(wd.lem)])){ if(!t) continue; let e=M.get(t); if(!e) M.set(t,e=new Map()); e.set(r,(e.get(r)||0)+1); if(!r&&!e.pos) e.pos=wd.pos; } } return M; };
+  function rootsFor(qs){ if(!sk(qs)) return []; if(db.roots.has(rk(qs))) return [rk(qs)];
+    for(let i=0;i<LV.length;i++){ const t=LV[i](qs), e=t&&ixR(i).get(t); if(!e) continue; const bare=e.get('')||0, L=[...e].filter(x=>x[0]).sort((x,y)=>y[1]-x[1]);
+      return bare>L.reduce((s,x)=>s+x[1],0)?{no:POS[e.pos]||''}:L.map(x=>x[0]); }      // أكثرها بلا جذر: اسم علم أو حرف أو ضمير
+    return []; }
   function ayahHTML(o){ const a=find(o.s,o.a); if(!a) return ''; const toks=a.u.split(' '); let n=-1;
     return toks.map(tk=>{ if(/^[\u06D6-\u06ED\u06DD]+$/.test(tk)) return esc(tk); n++; return n===o.w?'<mark style="background:#fff2c2;border-radius:4px">'+esc(tk)+'</mark>':esc(tk); }).join(' '); }
   function show(){ const qs=I.value.trim(); if(!qs){ R.innerHTML='<div class="small">اكتب جذرًا بحروفه، أو كلمة من القرآن لأعرض جذرها ومشتقاته.</div>'; return; }
-    const rs=rootsFor(qs); if(!rs.length){ R.innerHTML='<div class="small">لم أجد جذرًا بهذه الحروف، فجرّب كلمة أخرى من القرآن.</div>'; return; }
+    const rs=rootsFor(qs); if(rs.no!=null){ R.innerHTML='<div class="small">لا جذر لهذه الكلمة في المدونة'+(rs.no?'، فهي '+rs.no:'')+'.</div>'; return; } if(!rs.length){ R.innerHTML='<div class="small">لم أجد جذرًا بهذه الحروف، فجرّب كلمة أخرى من القرآن.</div>'; return; }
     const r=rs[0], RD=db.roots.get(r).disp; let L=db.roots.get(r).filter(o=>pf==='all'||(pf==='V'?o.pos==='V':o.pos!=='V'));
     const byLem=new Map(); L.forEach(o=>{ const k=o.lem||'—'; if(!byLem.has(k)) byLem.set(k,[]); byLem.get(k).push(o); });
     const surs=new Set(L.map(o=>o.s)).size;
@@ -124,8 +132,8 @@ async function open(q){ const d=dialog(), b=d.querySelector('.bd'); try{ if(!d.o
       +'<div>ورد '+cnt(L.length,'mara')+' في '+cnt(surs,'sura')+'، في '+cnt(byLem.size,'sigha')+'.</div></div>';
     [...byLem.entries()].sort((x,y)=>y[1].length-x[1].length).forEach(([lem,os])=>{
       h+='<details class="res" style="cursor:default"><summary style="cursor:pointer"><span class="q" style="font-family:\'Amiri Quran Local\',serif;font-size:22px">'+esc(lem)+'</span> <span class="small">('+cnt(os.length,'mara')+')</span></summary>'
-        +os.slice(0,150).map(o=>'<div class="res" data-s="'+o.s+'" data-a="'+o.a+'"><div class="q" style="font-family:\'Amiri Quran Local\',serif">'+ayahHTML(o)+'</div><div class="p">سورة '+esc(c.D().names[o.s-1])+'، الآية '+AR(o.a)+'</div></div>').join('')
-        +(os.length>150?'<div class="small">وغيرها '+AR(os.length-150)+' موضعًا.</div>':'')+'</details>'; });
+        +os.slice(0,150).map(o=>'<div role="button" class="res" data-s="'+o.s+'" data-a="'+o.a+'"><div class="q" style="font-family:\'Amiri Quran Local\',serif">'+ayahHTML(o)+'</div><div class="p">سورة '+esc(c.D().names[o.s-1])+'، الآية '+AR(o.a)+'</div></div>').join('')
+        +(os.length>150?'<div class="small">وغيرها '+(m=>m===1?'موضع واحد':m===2?'موضعان':AR(m)+(m%100>=3&&m%100<=10?' مواضع':m%100>10?' موضعًا':' موضع'))(os.length-150)+'.</div>':'')+'</details>'; });
     R.innerHTML=h; }
   b.oninput=e=>{ if(e.target.id==='mrfQ'){ clearTimeout(tm); tm=setTimeout(show,250); } };
   b.onclick=e=>{ const p=e.target.closest('[data-p]'); if(p){ pf=p.dataset.p; b.querySelectorAll('#mrfP button').forEach(x=>x.setAttribute('aria-pressed',x===p)); show(); return; }

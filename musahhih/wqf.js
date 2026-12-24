@@ -4,6 +4,14 @@
    reports it from another | 2 = from a range he names, leaf of the scan, words]]}, {word: the mushaf's sign}]. */
 (function(){ 'use strict';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* the books' words are stored as the builder cut them: a bracket whose partner fell outside the piece is dropped, and a piece that stops on a particle,
+   on the opening of the next sentence or on a comma ends with «…», so that a cut sentence is not read as the author's whole word */
+const DNG=new Set('على في من عن إلى و أو ثم أن لأن لأنه وقوله قوله والوقف وكذلك قال وقال وقيل إلا حتى بين عند كما أي إن وإن فإن إذا وأما وهو ولا لم لن قد وقد التي الذي الذين بأن كأن وأن مثل نحو يعني بل لكن ولكن أم وعلى وفي ومن وعن ولم'.split(' ')), PR={')':'(',']':'[','}':'{','»':'«'};
+function tidy(x){ x=String(x||''); const st=[], lone=new Set();
+  for(let i=0;i<x.length;i++){ const c=x[i]; if('([{«'.includes(c)) st.push(i); else if(PR[c]){ let j=st.length-1; while(j>=0&&x[st[j]]!==PR[c]) j--; if(j<0) lone.add(i); else { st.splice(j+1).forEach(k=>lone.add(k)); st.pop(); } } }
+  st.forEach(k=>lone.add(k)); let t=''; for(let i=0;i<x.length;i++) if(!lone.has(i)) t+=x[i]; t=t.replace(/\s{2,}/g,' ').trim();
+  if(/[،:؛,]$/.test(t)) return t.replace(/\s*[،:؛,]+$/,'')+' …';
+  const m=t.match(/([\u0621-\u064A\u064B-\u0652\u0670]+)$/); return m&&DNG.has(m[1].replace(/[\u064B-\u0652\u0670]/g,''))?t+' …':t; }
 const B=[
  {k:'wq-manar',t:'منار الهدى',by:'الأشموني',s:{item:'waq74850',br:['ia801401','ia601401'],dir:'/3/items/waq74850',stem:'74850',off:-1,last:881,name:'منار الهدى في بيان الوقف والابتدا',ed:'أحمد بن محمد الأشموني، علّق عليه شريف أبو العلا العدوي، دار الكتب العلمية، ١٤٢٢هـ'}},
  {k:'wq-muktafa',t:'المكتفى',by:'الداني',s:{item:'AAlexandrina-029052',br:['ia802804','ia902804'],dir:'/11/items/AAlexandrina-029052',stem:'029052_المكتفى_فى_الوقف_والابتدا_فى_كتاب_الله_عز_وجل',off:3,last:705,name:'المكتفى في الوقف والابتدا',ed:'أبو عمرو الداني، تحقيق يوسف المرعشلي، مؤسسة الرسالة، ١٤٠٧هـ'}},
@@ -35,7 +43,7 @@ function pane(el,a,wi,W,nextA){ const s=a.s, n=W.length, c=cell(s,a.a)[0][wi], E
     const O='TKHJVXNQR'; G.sort((x,y)=>(x.r-y.r)||O.indexOf(D.T[x.L[0][1]][1])-O.indexOf(D.T[y.L[0][1]][1]));
     let best=-1,bl=0; G.forEach((q,i)=>{ q.x=q.L.map(e=>e.length>4?D.X[e[4]]:'').filter((x,i,L)=>x&&!L.some((y,k)=>k!==i&&y&&(k<i?y.includes(x.slice(0,30)):y.length>x.length&&y.includes(x.slice(0,30))))); const m=q.x.join('').length*(q.r?.5:1)*(q.L[0][2]&2?.6:1); if(m>bl){ bl=m; best=i; } });
     h+='<div class="wqL">'+G.map((q,i)=>'<div class="wqR'+(q.x.length?' wqx':'')+(i===best?' on':'')+'" data-wqr="'+i+'"><b>'+q.L.map(e=>D.T[e[1]][0]).filter((x,i,L)=>L.indexOf(x)===i).map(x=>esc(x==='ردّ'?'لم يرتضه':x)).join(' / ')+'</b><span>'+esc(B[q.b].t)+'، '+esc(B[q.b].by)+(q.r?' (ينقله عن غيره)':'')+'</span>'+pdf(q.b,q.L[0][3])+'</div>').join('')+'</div>'
-      +G.map((q,i)=>q.x.length?'<div class="wqX" data-wqt="'+i+'"'+(i===best?'':' hidden')+'><small>'+(q.L[0][2]&2?'مما عمّه قول ':'نص ')+esc(B[q.b].by)+':</small> '+q.x.map(x=>esc(x)).join('<br>')+'</div>':'').join('');
+      +G.map((q,i)=>q.x.length?'<div class="wqX" data-wqt="'+i+'"'+(i===best?'':' hidden')+'><small>'+(q.L[0][2]&2?'مما عمّه قول ':'نص ')+esc(B[q.b].by)+':</small> '+q.x.map(x=>esc(tidy(x))).join('<br>')+'</div>':'').join('');
     if(E.some(e=>e.length>4&&/قرأ|قراءة|قرئ|القراء/.test(D.X[e[4]]))) src='قد يتغير الحكم هنا بتغير القراءة كما في النص.'; }
   else if(c==='y') { H={t:'رأس آية',c:'g',d:'',p:1}; h='<div class="wqX"><small>استنباط البرنامج:</small> لم نجد لهذا الموضع حكمًا في الكتب الأربعة، والوقف على رؤوس الآي سنة كما في منار الهدى. '+pdf(0,RAS)+'</div>'; }
   /* no book speaks of it but the mushaf carries a stop sign: the sign rules, not the program's own rule */
@@ -63,5 +71,5 @@ async function fill(el,a,wi,W,nextA){ css(); try{ await load(); if(W.length!==ce
 document.addEventListener('click',e=>{ const t=e.target.closest&&e.target, z=t&&t.closest('[data-wqz]'); if(z){ e.stopPropagation(); e.preventDefault(); if(!reg()) return; const [b,l]=z.dataset.wqz.split(':').map(Number); TafScan.zoom(B[b].k,l); return; }
   const cu=t&&t.closest('.wqX.cut'); if(cu){ cu.classList.remove('cut'); cu.dataset.open='1'; return; }
   const r=t&&t.closest('.wqx[data-wqr]'); if(r){ const p=r.closest('.wqP'), i=r.dataset.wqr; p.querySelectorAll('.wqR').forEach(x=>x.classList.toggle('on',x===r)); p.querySelectorAll('[data-wqt]').forEach(x=>{ x.hidden=x.dataset.wqt!==i; if(!x.hidden) x.dataset.open='1'; }); } },true);
-window.Wqf={fill,pane,load,head:(s,a,j)=>D&&head(s,a,j),BOOKS:B};
+window.Wqf={fill,pane,load,head:(s,a,j)=>D&&head(s,a,j),BOOKS:B,tidy};
 })();

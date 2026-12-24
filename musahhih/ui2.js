@@ -74,7 +74,7 @@
 // a group only shows its own and hides the rest. Anything no group claims goes to «البرنامج», so nothing is ever lost.
 const SVG=d=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 const GROUPS=[
-  ['الحفظ والمراجعة','<path d="M6 3h12v18l-6-4-6 4z"/>',[/خطة الحفظ/,/اختبار الحفظ/,/أخطاء الصفحة/,/جدول المتشابهات/,/تلوين المتشابهات/,/العلامات والملاحظات/]],
+  ['الحفظ والمراجعة','<path d="M6 3h12v18l-6-4-6 4z"/>',[/خطة الحفظ/,/اختبار الحفظ/,/أخطاء الصفحة/,/ضوابط المتشابهات/,/تلوين المتشابهات/,/العلامات والملاحظات/]],
   ['التسميع والتصحيح','<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',[/^\s*التسميع المباشر/,/صحِّح تسجيلًا|صحح تسجيلا/,/^\s*عند الخطأ/,/محرّك السماع|محرك السماع/]],
   ['الاستماع والدروس','<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',[/الاستماع والتكرار/,/الإذاعات/,/دروس الصفحة/]],
   ['القراءات والتجويد','<path d="M2 5c3-1 6-1 10 1 4-2 7-2 10-1v14c-3-1-6-1-10 1-4-2-7-2-10-1z"/><path d="M12 6v14"/>',[/جمع القراءات/,/متون التجويد/]],
@@ -98,7 +98,7 @@ function frame(){ if(tHome) return; tHome=document.createElement('div'); tHome.i
   tHome.addEventListener('click',e=>{ const b=e.target.closest('[data-g]'); if(b) show(+b.dataset.g); }); }
 function home(){ frame(); tidyText(); const out=sortOut(); cur=-1;
   tHome.innerHTML='<b class="tttl">الإعدادات</b>'+GROUPS.map(([n,ic],i)=>out[i].length?'<button type="button" class="tgo" data-g="'+i+'">'+SVG(ic)+'<span><b>'+n+'</b><small>'+out[i].map(txt).join('، ')+'</small></span></button>':'').join('');
-  TD0.classList.add('tnew','thome'); TD0.classList.remove('tgv','tgs'); if(SD0){ SD0.open=false; SD0.querySelectorAll(':scope>.panel.sop').forEach(x=>x.classList.remove('sop')); } TD0.scrollTop=0; }
+  TD0.classList.add('tnew','thome'); TD0.classList.remove('tgv','tgs'); if(SD0){ SD0.open=false; SD0.querySelectorAll(':scope>.panel.sop').forEach(x=>x.classList.remove('sop')); sopA(); } TD0.scrollTop=0; }
 function show(i){ frame(); const out=sortOut(), mine=new Set(out[i]||[]); cur=i; tHdr.querySelector('b').textContent=GROUPS[i][0];
   for(const e of items()) e.classList.toggle('tout',!mine.has(e));
   // in the group's own order: most used first
@@ -106,7 +106,7 @@ function show(i){ frame(); const out=sortOut(), mine=new Set(out[i]||[]); cur=i;
   if(g&&bs.length) g.prepend(...bs);
   if(ps.length){ const a0=ps.slice().sort((x,y)=>x.compareDocumentPosition(y)&4?-1:1)[0], mk=document.createComment(''); a0.parentNode.insertBefore(mk,a0); for(const q of ps) mk.parentNode.insertBefore(q,mk); mk.remove(); }
   const hasP=[...mine].some(e=>e.matches('.panel')); TD0.classList.remove('thome'); TD0.classList.add('tnew','tgv'); TD0.classList.toggle('tgs',hasP);
-  if(SD0){ SD0.open=hasP; SD0.querySelectorAll(':scope>.panel.sop').forEach(x=>x.classList.remove('sop')); }
+  if(SD0){ SD0.open=hasP; SD0.querySelectorAll(':scope>.panel.sop').forEach(x=>x.classList.remove('sop')); sopA(); }
   TD0.scrollTop=0; const f=tHdr.querySelector('.tback'); if(f) f.focus({preventScroll:true}); }
 // for walk.html and tests: every tool and setting line shown at once
 function all(){ frame(); tidyText(); for(const e of items()) e.classList.remove('tout'); TD0.classList.remove('thome'); TD0.classList.add('tnew','tgv','tgs'); if(SD0) SD0.open=true; }
@@ -173,11 +173,15 @@ window.UI2.slider=o=>{ const w=document.createElement('div'); w.className='pslid
 // the settings (his rule Dec 21: every list whole, no scrolling): opening «الإعدادات» shows the settings alone, each part one line
 // that opens in place, one at a time; closing «المزيد» brings the tiles back next time
 const SD=$('setD'), TD=$('toolsD');
+function sopA(){ const D=$('setD'); if(D) D.querySelectorAll(':scope>.panel>h2').forEach(h=>{ h.setAttribute('role','button'); h.tabIndex=0; h.setAttribute('aria-expanded',h.parentElement.classList.contains('sop')); }); }   // told to a screen reader: each part's heading is a button, open or closed
 if(SD&&TD){ SD.addEventListener('toggle',()=>{ TD.classList.toggle('setOn',SD.open&&!TD.classList.contains('tnew'));
     if(SD.open){ const mb=$('modelBox'); if(mb&&mb.style.borderColor) open1(mb); TD.scrollTop=0; } });
   TD.addEventListener('close',()=>{ SD.open=false; });
-  function open1(p){ SD.querySelectorAll(':scope>.panel.sop').forEach(x=>{ if(x!==p) x.classList.remove('sop'); }); if(p) p.classList.toggle('sop'); }
+  function open1(p){ SD.querySelectorAll(':scope>.panel.sop').forEach(x=>{ if(x!==p) x.classList.remove('sop'); }); if(p) p.classList.toggle('sop'); sopA(); }
+  sopA(); SD.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#setD>.panel>h2')){ e.preventDefault(); open1(e.target.parentElement); } });
   SD.addEventListener('click',e=>{ const h=e.target.closest&&e.target.closest('#setD>.panel>h2'); if(h) open1(h.parentElement); }); }
+// one group open at a time also where the browser does not know <details name> (before Chrome 120)
+if(typeof HTMLDetailsElement!=='undefined'&&!('name' in HTMLDetailsElement.prototype)) document.addEventListener('toggle',e=>{ const t=e.target, n=t&&t.open&&t.getAttribute&&t.getAttribute('name'); if(n) document.querySelectorAll('details[open][name="'+n+'"]').forEach(o=>{ if(o!==t) o.open=false; }); },true);
 // a list opens where its button is (his words Dec 21 «بطلع فوق اختار الرواية… وتظهر لي تحت ليه؟»): anything opened from the top bar,
 // or from the sheet that drops from it, drops down right under the bar; the bottom bar's lists still rise from the bottom
 let topT=0; document.addEventListener('pointerdown',e=>{ topT=(e.target.closest&&e.target.closest('.mbar,dialog.tdrop'))?Date.now():0; },true);
@@ -193,13 +197,17 @@ function settle(){ clearTimeout(tmr); if(moving) return; const a=at(), w=ST.leng
   try{ if(a<w&&a>=top){ for(let k=a+1;k<=w;k++) history.pushState({win:k},''); top=w; return; }   // (after a Back the entry ahead is used again: Chrome passes over entries added without a new touch, and Back would end the program)
     if(++tries>40){ tries=0; return; } moving=setTimeout(()=>{ moving=0; if(a<w&&at()===a) top=a; settle(); },350); history.go((a<w?Math.min(w,top):w)-a); }catch(e){} }   // a book's own frame may have added steps of its own: gone back over until ours is reached
 addEventListener('popstate',()=>{ if(moving){ clearTimeout(moving); moving=0; settle(); return; } const out=ST.splice(at()).reverse(); for(const t of out){ try{ t.shut(); }catch(e){} } settle(); });   // each window is asked once: one that stays open (a step inside it) or one that opens behind it is kept
-const Win=window.Win={add(el,shut){ if(ST.some(x=>x.el===el)) return; ST.push({el,shut}); settle(); }, gone(el){ const i=ST.findIndex(x=>x.el===el); if(i<0) return; ST.splice(i,1); clearTimeout(tmr); tmr=setTimeout(settle,60); }, open:()=>ST.length,
+const Win=window.Win={add(el,shut,low){ if(ST.some(x=>x.el===el)) return; if(low) ST.unshift({el,shut}); else ST.push({el,shut}); settle(); }, gone(el){ const i=ST.findIndex(x=>x.el===el); if(i<0) return; ST.splice(i,1); clearTimeout(tmr); tmr=setTimeout(settle,60); }, open:()=>ST.length,
   leave(u){ clearTimeout(tmr); clearTimeout(moving); moving=setTimeout(()=>{ moving=0; settle(); },5000); if(at()) location.replace(u); else location.href=u; }};   // another page of the program: no step back is asked while it opens (that would cancel it)
 addEventListener('pageshow',e=>{ if(e.persisted){ clearTimeout(moving); moving=0; top=at(); settle(); } });   // back from another page: whatever lies ahead is not a window of ours
 try{ history.scrollRestoration='manual'; }catch(e){}
-function watchD(d){ const shut=()=>{ if(d.dispatchEvent(new Event('cancel',{cancelable:true}))) d.close(); else Win.add(d,shut); };   // a window with steps inside it (المكتبة الوقفية) goes one step back first
+// the step before this one inside the same window, by its own button or its open fold: الإعدادات، وِردي، المتون، الخطة، القراءات …
+const inner=d=>{ const q=[...d.querySelectorAll('.qirL .qgr.one>.qd[open]')].pop(); return q?{click(){ q.open=false; }}:[...d.querySelectorAll('button')].find(x=>/^(رجوع|→ |‹ كل )/.test(x.textContent.trim())&&!x.closest('[hidden]')&&x.getClientRects().length)||d.querySelector('#hmBody.one>.hmSec[open]>summary,.fw .one>.hpS[open]>summary'); };
+function watchD(d){ const shut=()=>{ const k=inner(d); if(k){ k.click(); if(d.open){ Win.add(d,shut); return; } } if(d.dispatchEvent(new Event('cancel',{cancelable:true}))) d.close(); else Win.add(d,shut); };   // a window with steps inside it (المكتبة الوقفية) goes one step back first
   if(!d._bk){ d._bk=1; d.addEventListener('close',()=>Win.gone(d)); } Win.add(d,shut); }
-const BOX=[['dmD','dmX',e=>e.classList.contains('on')],['lbD','lbX',e=>e.classList.contains('on')],['mrD','mrX',e=>e.classList.contains('on')],['gbub','',e=>!e.hidden],['mpick','',e=>!e.hidden]];
-const box=()=>{ for(const [id,x,on] of BOX){ const e=$(id); if(!e||e._bk) continue; e._bk=1; const shut=()=>{ const b=x&&$(x); if(b) b.click(); else e.hidden=true; }, see=()=>on(e)?Win.add(e,shut):Win.gone(e); new MutationObserver(see).observe(e,{attributes:true,attributeFilter:['class','hidden']}); see(); } };
+const BOX=[['dmD','dmX',e=>e.classList.contains('on')],['lbD','lbX',e=>e.classList.contains('on')],['mrD','mrX',e=>e.classList.contains('on')],['gbub','',e=>!e.hidden],['mpick','',e=>!e.hidden],
+  // what runs over the page: Back stops it before it leaves the program (1: under any window that is open, so the window closes first and the sound goes on)
+  ['tsbar','[data-ts=end]',e=>!e.hidden,1],['lsbar','#lsX',e=>!e.hidden,1],['fwBar','#fwX',e=>!e.hidden,1],['fab','fab',e=>e.classList.contains('on')&&($('tsbar')||{hidden:true}).hidden,1]];
+const box=()=>{ for(const [id,x,on,low] of BOX){ const e=$(id); if(!e||e._bk) continue; e._bk=1; const shut=()=>{ const b=x&&($(x)||e.querySelector(x)); if(b) b.click(); else e.hidden=true; }, see=()=>on(e)?Win.add(e,shut,low):Win.gone(e); new MutationObserver(see).observe(e,{attributes:true,attributeFilter:['class','hidden']}); see(); } };
 new MutationObserver(box).observe(B,{childList:true}); box(); settle();
 })();

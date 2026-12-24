@@ -3,30 +3,30 @@
    live: a coloured scan that the public put on the Internet Archive, linked from there and read page by page; one page of the book for each page
          of the Madinah mushaf, so it opens at the ayah's page (data/mushafs.json has the shift; both seen by eye at pages 1 to 604, Dec 23).
    own:  no public copy was found; the book opens from his own PDF, kept on his device alone (OwnLib «u:»+id; its shift, when known, «o:»+id).
-   For the picker that sorts his files: w = words that must all stand in the file's name, w2 = another way it is written, pages = pages of the
-   printed book, known = [size in bytes, shift: the PDF page is the mushaf's page + shift + 1] of the files the public has, mus = follows the mushaf's pages.
+   For the picker that sorts his files: w = words that must all stand in the file's name (joined by _ : one after the other), w2 = another way it is written, pages = pages of the
+   printed book, known = [size in bytes, shift: the PDF page is the mushaf's page + shift + 1, and where its scan lacks leaves the pieces [from page, shift] of data/mushafs.json] of the files the public has, mus = follows the mushaf's pages.
    The titles: the author's own list at the end of «توجيه القراءات», and the shops' and libraries' pages for the later ones. */
 window.Bayoumi=(()=>{ 'use strict';
 const T='كتب الدكتور ياسر محمد مرسي بيومي', TQ='دار التقوى';
 const books=[
  {id:'Quran22s',live:1,mus:1,s:'التبيان',t:'مصحف التبيان في متشابهات القرآن',w:'تبيان متشابهات',pages:714,known:[[373848284,8]]},
  {id:'Quran21s',live:1,mus:1,s:'التبيان المفصل',t:'مصحف التبيان المفصل لمتشابهات القرآن',w:'تبيان مفصل',pages:758,known:[[406680362,8],[411970579,8],[411977258,8],[410976972,8]]},
- {id:'fpquran-gami-uolom',live:1,mus:1,s:'الجامع لعلوم القرآن',t:'المصحف الجامع لعلوم القرآن الكريم',w:'جامع علوم القرآن',pages:715,known:[[1068327874,8],[1068292839,8]]},
- {id:'quran-10ashr',live:1,mus:1,s:'توجيه القراءات',t:'مصحف توجيه القراءات العشر وكشف أسرارها البلاغية والإعجازية',w:'توجيه القراءات',pages:702,known:[[143418448,14]]},
+ {id:'fpquran-gami-uolom',live:1,mus:1,s:'الجامع لعلوم القرآن',t:'المصحف الجامع لعلوم القرآن الكريم',w:'مصحف جامع علوم القرآن',w2:'جامع علوم القرآن بيومي',pages:715,known:[[1068327874,8],[1068292839,8]]},
+ {id:'quran-10ashr',live:1,mus:1,s:'توجيه القراءات',t:'مصحف توجيه القراءات العشر وكشف أسرارها البلاغية والإعجازية',w:'مصحف توجيه القراءات',w2:'توجيه القراءات كشف اسرار',pages:702,known:[[143418448,14,[[1,14],[33,null],[35,12]]]]},
  {id:'own:by-takrar',mus:1,s:'أسرار التكرار',t:'المصحف المفسر لأسرار التكرار في القرآن',w:'مفسر تكرار',w2:'اسرار التكرار بيومي',pages:672},
  {id:'own:by-tarmiz',mus:1,s:'الترميز اللوني',t:'مصحف ضبط المتشابهات بالترميز اللوني للآيات',w:'ضبط المتشابهات ترميز'},
  {id:'own:by-muallim',mus:1,s:'المعلم',t:'المصحف المعلم لتيسير حفظ القرآن',w:'معلم تيسير حفظ',pages:750},
- {id:'own:by-mawduat',mus:1,s:'المفهرس',t:'المصحف المفهرس لشرح موضوعات القرآن',w:'مفهرس موضوعات'},
- {id:'own:by-mawadi',mus:1,s:'مواضيع القرآن',t:'المصحف المفهرس لمواضيع القرآن الكريم',w:'مفهرس مواضيع'},
+ {id:'own:by-mawduat',mus:1,s:'المفهرس',t:'المصحف المفهرس لشرح موضوعات القرآن',w:'مصحف مفهرس موضوعات'},
+ {id:'own:by-mawadi',mus:1,s:'مواضيع القرآن',t:'المصحف المفهرس لمواضيع القرآن الكريم',w:'مصحف مفهرس مواضيع'},
  {id:'own:by-tafmawdu',mus:1,s:'التفسير الموضوعي',t:'مصحف التفسير الموضوعي لآيات القرآن الكريم',w:'مصحف التفسير الموضوعي'},
- {id:'own:by-kalimat',mus:1,s:'معاني الكلمات',t:'مصحف معاني كلمات القرآن الكريم',w:'مصحف معاني كلمات'},
+ {id:'own:by-kalimat',mus:1,s:'معاني الكلمات',t:'مصحف معاني كلمات القرآن الكريم',w:'مصحف_معاني_كلمات'},
  {id:'own:by-mawsua1',t:'موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الأول',w:'موسوعه المتشابهات',w2:'المتشابهات لتسهيل',pages:633,part:1},
  {id:'own:by-mawsua2',t:'موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الثاني',w:'موسوعه المتشابهات',w2:'المتشابهات لتسهيل',pages:481,part:2},
  {id:'own:by-fath',t:'الفتح الرباني في ضبط متشابه اللفظ القرآني',w:'فتح رباني ضبط'},
  {id:'own:by-baqara',t:'متشابهات سورة البقرة',w:'متشابهات سوره البقره'},
- {id:'own:by-wujuh',t:'تفسير الوجوه والنظائر في القرآن الكريم',w:'وجوه نظائر',pages:726},
- {id:'own:by-ijaz1',p:'دار اللؤلؤة',t:'تفسير الإعجاز اللغوي في القرآن الكريم، المجلد الأول',w:'اعجاز لغوي',part:1},
- {id:'own:by-ijaz2',p:'دار اللؤلؤة',t:'تفسير الإعجاز اللغوي في القرآن الكريم، المجلد الثاني',w:'اعجاز لغوي',part:2},
+ {id:'own:by-wujuh',t:'تفسير الوجوه والنظائر في القرآن الكريم',w:'تفسير وجوه نظائر',w2:'وجوه نظائر بيومي',pages:726},
+ {id:'own:by-ijaz1',p:'دار اللؤلؤة',t:'تفسير الإعجاز اللغوي في القرآن الكريم، المجلد الأول',w:'تفسير اعجاز لغوي',w2:'اعجاز لغوي بيومي',part:1},
+ {id:'own:by-ijaz2',p:'دار اللؤلؤة',t:'تفسير الإعجاز اللغوي في القرآن الكريم، المجلد الثاني',w:'تفسير اعجاز لغوي',w2:'اعجاز لغوي بيومي',part:2},
  {id:'own:by-1700',p:'دار اللؤلؤة',t:'١٧٠٠ آية تفهم خطأ في القرآن، مع بيان المعنى والفهم الصحيح',w:'ايه تفهم خطا',pages:527},
  {id:'own:by-dalil',t:'دليل المشتاقين إلى كيفية تعلم وحفظ القرآن الكريم',w:'دليل المشتاقين'}];
 const M=new Map(books.map(b=>[b.id,b])), get=id=>M.get(id), OWN=id=>String(id).startsWith('own:');

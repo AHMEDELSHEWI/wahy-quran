@@ -92,20 +92,21 @@ public class WirdAlarm extends BroadcastReceiver {
 
     // ---------- the words, in fusha, with Arabic-Indic digits ----------
     static String ar(long n) { String s = String.valueOf(n), d = "٠١٢٣٤٥٦٧٨٩"; StringBuilder b = new StringBuilder(); for (char ch : s.toCharArray()) b.append(Character.isDigit(ch) ? d.charAt(ch - '0') : ch); return b.toString(); }
-    static String pgN(int n) { return n == 1 ? "صفحة واحدة" : n == 2 ? "صفحتان" : n <= 10 ? ar(n) + " صفحات" : ar(n) + " صفحة"; }
-    static String pgOf(int n) { return n == 1 ? "صفحة" : n == 2 ? "صفحتين" : n <= 10 ? ar(n) + " صفحات" : ar(n) + " صفحة"; }
-    static String errN(int n) { return n == 0 ? "بلا أخطاء" : n == 1 ? "خطأ واحد" : n == 2 ? "خطآن" : n <= 10 ? ar(n) + " أخطاء" : ar(n) + " خطأ"; }
+    static boolean few(int n) { return n % 100 >= 3 && n % 100 <= 10; }   // ١٠٣ صفحات
+    static String pgN(int n) { return n == 1 ? "صفحة واحدة" : n == 2 ? "صفحتان" : few(n) ? ar(n) + " صفحات" : ar(n) + " صفحة"; }
+    static String pgOf(int n) { return n == 1 ? "صفحة" : n == 2 ? "صفحتين" : few(n) ? ar(n) + " صفحات" : ar(n) + " صفحة"; }
+    static String errN(int n) { return n == 0 ? "بلا أخطاء" : n == 1 ? "خطأ واحد" : n == 2 ? "خطآن" : few(n) ? ar(n) + " أخطاء" : ar(n) + (n % 100 > 10 ? " خطأً" : " خطأ"); }
     static String fromTo(int a, int b) { return a >= b ? "صفحة " + ar(a) : "من صفحة " + ar(a) + " إلى " + ar(b); }
 
     /** today's share of one wird: {left line, done line, t, done}, or null when nothing is left for today */
     static String[] compute(JSONObject o, LocalDate day) {
-        String k = o.optString("k"), dk = o.optString("dk");
+        String k = o.optString("k"), dk = o.optString("dk"), lp = "";   // lp: the pages that are left, in the page's own words (a page missed among those recited)
         int s = o.optInt("s"), e = o.optInt("e"), t, done = 0, from, to, sil = 0, acc = -1, err = 0;
         if ("once".equals(k)) {
             int hi = o.optInt("hi");
             if (hi >= e) return null;
             if (day.toString().equals(dk) && o.optInt("t") > 0) {
-                int p0 = o.optInt("p0"); t = o.optInt("t"); done = o.optInt("done"); from = o.optInt("nx", p0 + 1); to = o.optInt("hiT", p0 + t);
+                int p0 = o.optInt("p0"); t = o.optInt("t"); done = o.optInt("done"); from = o.optInt("nx", p0 + 1); to = o.optInt("hiT", p0 + t); lp = o.optString("lp");
                 sil = o.optInt("sil"); acc = o.optInt("acc", -1); err = o.optInt("err");
             } else {
                 int p0 = Math.max(hi, s - 1), rem = e - p0; if (rem <= 0) return null;
@@ -116,16 +117,16 @@ public class WirdAlarm extends BroadcastReceiver {
         } else {
             String ev = o.optString("ev");
             if ("fri".equals(ev) && day.getDayOfWeek() != DayOfWeek.FRIDAY) return null;
-            LocalDate pk = "week".equals(ev) ? day.with(TemporalAdjusters.previousOrSame(DayOfWeek.SATURDAY)) : day;
+            LocalDate pk = "week".equals(ev) ? day.with(TemporalAdjusters.previousOrSame(DayOfWeek.SATURDAY)) : "night".equals(ev) && LocalTime.now().getHour() < 4 ? day.minusDays(1) : day;   // a night lasts until four in the morning, as on the page
             t = e - s + 1; to = e;
-            if (pk.toString().equals(dk)) { done = o.optInt("done"); from = o.optInt("nx", s); sil = o.optInt("sil"); acc = o.optInt("acc", -1); err = o.optInt("err"); }
+            if (pk.toString().equals(dk)) { done = o.optInt("done"); from = o.optInt("nx", s); lp = o.optString("lp"); sil = o.optInt("sil"); acc = o.optInt("acc", -1); err = o.optInt("err"); }
             else from = s;
         }
         if (t <= 0 || done >= t) return null;
         String q = o.optString("q");
-        String left = "بقي من وِردك اليوم " + pgN(t - done) + ": " + fromTo(from, to) + (q.isEmpty() ? "" : " " + q) + ".";
+        String left = "بقيت من وِردك اليوم " + pgN(t - done) + ": " + (lp.isEmpty() ? fromTo(from, to) : lp) + (q.isEmpty() ? "" : " " + q) + ".";
         String more = "";
-        if (done > 0) more += "أنجزتَ " + ar(Math.round(100.0 * done / t)) + "٪ من وِرد اليوم (" + ar(done) + " من " + pgOf(t) + ")"
+        if (done > 0) more += "أنجزتَ " + ar(100L * done / t) + "٪ من وِرد اليوم (" + ar(done) + " من " + pgOf(t) + ")"
                 + (acc >= 0 ? "، وصحة التلاوة " + ar(acc) + "٪ (" + errN(err) + ")" : "") + ".";
         if (sil > 0) more += (more.isEmpty() ? "" : " ") + "وقرأتَ " + pgOf(sil) + " دون تسميع، ولا تُحسب حتى تُسمِّعها.";
         return new String[]{left, more, String.valueOf(t), String.valueOf(done)};

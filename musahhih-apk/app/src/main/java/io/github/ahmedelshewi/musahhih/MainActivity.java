@@ -757,7 +757,13 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int code, int result, Intent data) {
         super.onActivityResult(code, result, data);
-        if (code != REQ_FILE || pendingFiles == null) return;
+        if (code != REQ_FILE) return;
+        if (pendingFiles == null) {   // Android ended the program, or its page, while the files were being chosen: the page that asked for them is gone, and he is told so
+            if (result == RESULT_OK && data != null && !isFinishing()) new android.app.AlertDialog.Builder(this)
+                    .setMessage("لم تصل الملفات إلى البرنامج، لأن أندرويد أغلقه أثناء اختيارها ليوفر الذاكرة. ارجع إلى الموضع نفسه، واخترها مرة أخرى.")
+                    .setPositiveButton("حسنًا", null).show();
+            return;
+        }
         Uri[] out = null;
         if (result == RESULT_OK && data != null) {
             if (data.getClipData() != null) {

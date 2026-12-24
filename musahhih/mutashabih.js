@@ -37,8 +37,38 @@
     let a0 = first[ai] + from, a1 = first[ai] + to, b0 = first[bi] + bf, b1 = first[bi] + bt;
     while (S(a0 - 1) === sa && S(b0 - 1) === sb && W[a0 - 1] === W[b0 - 1]) { a0--; b0--; }
     while (S(a1) === sa && S(b1) === sb && W[a1] === W[b1]) { a1++; b1++; }
-    return { here: side(a0, a1, n), there: side(b0, b1, n) };
+    const R = { here: side(a0, a1, n), there: side(b0, b1, n) };
+    // the same letters are not always the same word (إِنَّ / أَنَّ، أُنزِلَ / أَنزَلَ، ٱللَّهُ / ٱللَّهِ): a shared word whose own marks differ carries v, one flag per letter.
+    // Words are paired from the left as far as the two stretches run in step, then from the right.
+    const rw = g => A[P[g]].u.split(' ')[g - first[P[g]]], nxt = g => g + 1 < first[P[g] + 1] ? rw(g + 1) : null, at = (sd, g) => sd.list.find(x => x.i === P[g] && x.w === g - first[P[g]]);
+    const pair = (ga, gb) => { if (W[ga] !== W[gb]) return false; const d = vdiff(rw(ga), rw(gb), nxt(ga), nxt(gb)); if (d) { const x = at(R.here, ga), y = at(R.there, gb); if (x) x.v = d; if (y) y.v = d; } return true; };
+    const na = a1 - a0, nb = b1 - b0; let l = 0; while (l < na && l < nb && pair(a0 + l, b0 + l)) l++;
+    for (let r = 1; r <= na - l && r <= nb - l && pair(a1 - r, b1 - r); r++);
+    return R;
   }
+  // a word's letters, each with the marks that are the word's own. What the next word puts on it is left out: the madd sign, a sukun, the shape of a
+  // tanween, a sila letter, the dagger alif of a last ya, an idgham shadda on the first letter
+  const MK = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u08D3-\u08FF]/, CTX = /[\u0640\u0652\u0653\u06D6-\u06E2\u06E5\u06E6\u06ED]/g;
+  function clusters(w) { const C = []; for (const ch of String(w)) { if (C.length && MK.test(ch)) C[C.length - 1] += ch; else C.push(ch); } return C; }
+  function own(w) {
+    const C = clusters(w).map(c => c[0] + [...c.slice(1).replace(CTX, '').replace(/\u08F0/g, '\u064B').replace(/\u08F1/g, '\u064C').replace(/\u08F2/g, '\u064D')].sort().join(''));
+    if (C.length) { C[0] = C[0].replace(/\u0651/, ''); const z = C.length - 1; if (C[z][0] === 'ى') C[z] = C[z].replace(/\u0670/, ''); }
+    return C;
+  }
+  // do two words of the same letters differ in what is their own? null = no; else one flag per letter (true = the same there), [] when the letters
+  // do not pair. na, nb = the word after each in its ayah: a vowel that only joins the word to a wasl hamza is not a difference
+  function vdiff(wa, wb, na, nb) {
+    const a = own(wa), b = own(wb); if (a.length !== b.length) return [];
+    const f = a.map((c, i) => c === b[i]), d = []; f.forEach((x, i) => { if (!x) d.push(i); }); if (!d.length) return null;
+    const i = d[0];
+    if (d.length === 1 && a[i][0] === b[i][0] && a.slice(i + 1).every(c => c === 'ا')) {   // the last spoken letter
+      const va = a[i].slice(1).replace(/\u0651/, ''), vb = b[i].slice(1).replace(/\u0651/, ''), v = va || vb, nx = va ? na : nb, L = a[i][0];
+      if ((!va || !vb) && nx && nx[0] === 'ٱ' && (v === '\u0650' || (v === '\u064F' && (L === 'م' || L === 'و')) || (v === '\u064E' && L === 'ن' && strip(wa) === 'من'))) return null;
+    }
+    return f;
+  }
+  // a word with the letters that differ wrapped in a span of class cls; a word whose letters do not pair is wrapped whole
+  function paintV(t, f, esc, cls) { const C = clusters(t), o = '<span class="' + cls + '">'; return f.length !== C.length ? o + esc(t) + '</span>' : C.map((c, i) => f[i] ? esc(c) : o + esc(c) + '</span>').join(''); }
   // every place of the mushaf that has these words in a row (global word numbers g0..g1-1), as the number of its first word
   function places(g0, g1) {
     const n = g1 - g0, l = n >= 3 && idx3 ? idx3.get(W[g0] + ' ' + W[g0 + 1] + ' ' + W[g0 + 2]) : null, out = [];
@@ -72,5 +102,5 @@
     if (sd.end) out.push(o.edge('آخر السورة'));
     return out.join(' ');
   }
-  root.Mutashabih = { build, find, words, strip, around, phrase, line, places, raw };
+  root.Mutashabih = { build, find, words, strip, around, phrase, line, places, raw, vdiff, paintV, clusters };
 })(typeof window !== 'undefined' ? window : globalThis);

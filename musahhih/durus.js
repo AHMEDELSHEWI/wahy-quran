@@ -6,10 +6,10 @@ window.Durus=(()=>{
   let SW=null, SB=null, TK=null, loading=null;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-  function load(){ if(loading) return loading;
+  let tkp=null; const talks=()=>TK?Promise.resolve():tkp||(tkp=fetch('data/talks.json?v=8').then(r=>r.json()).then(j=>{ TK=j; }).catch(()=>{ tkp=null; }));   // asked for again when it did not come
+  function load(){ const t=talks(); if(loading) return loading.then(()=>t);
     loading=Promise.all([fetch('data/suwaid.json?v=2').then(r=>r.json()),fetch('data/saber.json?v=1').then(r=>r.json())]).then(([a,b])=>{ SW=a.eps; SB=b.eps; }).catch(e=>{ loading=null; throw e; });
-    fetch('data/talks.json?v=7').then(r=>r.json()).then(j=>{ TK=j; }).catch(()=>{});
-    return loading; }
+    return loading.then(()=>t); }
   const ready=()=>!!(SW&&SB);
   // Suwaid: [id, fromPage, toPage, kind('',r2,intro)]
   function swPage(p){ if(!SW) return []; return SW.filter(e=>e[3]!=='intro'&&e[1]<=p&&p<=e[2]).sort((x,y)=>(x[3]==='r2')-(y[3]==='r2')||(x[2]-x[1])-(y[2]-y[1])); }
@@ -25,7 +25,7 @@ window.Durus=(()=>{
     return '<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="'+box+'">▶ '+(e[3]==='r2'?'إعادة مراجعة · ':'')+r+'</button>'
       +(ch&&ch.length>1?'<details style="margin:2px 0 6px"><summary class="small">فهرس الدرس ('+AR(ch.length)+')</summary>'+ch.map(c=>'<button class="play" data-ada="'+esc(e[0])+'" data-t="'+c[0]+'" data-box="'+box+'">'+mmss(c[0])+' · '+esc(c[1])+'</button>').join('')+'</details>':''); }
   function sbBtn(e,box){ const n=NAMES()[e[2]-1]||('سورة '+e[2]);
-    return '<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="'+box+'">▶ الحلقة '+AR(e[1])+'<span class="small"> · '+esc(n)+' '+AR(e[3])+'–'+AR(e[4])+'</span></button>'; }
+    return '<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="'+box+'">▶ الحلقة'+(e[1]?' '+AR(e[1]):'')+'<span class="small"> · '+esc(n)+' '+AR(e[3])+'–'+AR(e[4])+'</span></button>'; }
   // تصحيحات الشيوخ المكتوبة: كل تصحيح بكلمته ومن أيّ ثانية في الحلقة
   const norm=w=>String(w||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/[ىي]/g,'ي').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه');
   const KN={madd:'المد',ghunnah:'الغنة',haraka:'الحركة',makhraj:'مخرج الحرف',sifa:'صفة الحرف',tafkhim_tarqiq:'التفخيم والترقيق',qalqala:'القلقلة',noon_meem:'النون والميم',idgham:'الإدغام',waqf_ibtida:'الوقف والابتداء',hamz:'الهمز',letter_dropped:'حرف سقط',letter_added:'حرف زائد',word_error:'خطأ في الكلمة',rhythm:'الأداء',other:'تنبيه'};
@@ -45,7 +45,7 @@ window.Durus=(()=>{
     if(RK()!=='hafs') L.sort((x,y)=>(y.riw?1:0)-(x.riw?1:0));   /* the chosen riwaya's own corrections come first */ return L; }
   function talkHTML(L,word,box){ if(!L.length) return ''; const w=norm(word);
     const one=r=>{ const mine=w&&r[3]&&(norm(r[3]).includes(w)||w.includes(norm(r[3])));
-      return '<div style="margin:6px 0;padding:6px 8px;border-radius:8px;background:'+(mine?'#fff8e1':'#f7faf8')+'"><div><b>«'+esc(r[3])+'»</b> · '+esc(KN[r[4]]||'تنبيه')+' · <span class="small">'+esc(WHO(r))+(RK()!=='hafs'&&!r.riw&&!['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4])?'، على رواية حفص':'')+'</span></div>'
+      return '<div style="margin:6px 0;padding:6px 8px;border-radius:8px;background:'+(mine?'#fff8e1':'#f7faf8')+'"><div>'+(r[3]?'<b>«'+esc(r[3])+'»</b> · ':'')+esc(KN[r[4]]||'تنبيه')+' · <span class="small">'+esc(WHO(r))+(RK()!=='hafs'&&!r.riw&&!['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4])?'، على رواية حفص':'')+'</span></div>'
         +(r[5]&&r[6]?'<div><span class="small">أخطأ المتصل:</span> '+esc(r[6])+'</div>':'')+'<div><span class="small">'+(r[5]?'التصحيح:':'التنبيه:')+'</span> '+esc(r[7])+'</div>'
         +ytLink(r[0],startOf(r))+'</div>'; };
     let h=L.slice(0,4).map(one).join(''); if(L.length>4) h+='<details><summary>بقية التصحيحات في هذه الآية ('+AR(L.length-4)+')</summary>'+L.slice(4).map(one).join('')+'</details>';
@@ -64,7 +64,7 @@ window.Durus=(()=>{
     const part=(i,ic,t,in_)=>'<details class="durS" name="durS"'+(i===first?' open':'')+'><summary>'+(window.ICO?ICO[ic]:'')+' '+t+'</summary>'+in_+'</details>';
     h+=part(0,'book','درس د. أيمن سويد لهذه الصفحة',(sw.length?'<div class="adal">'+sw.map(e=>swBtn(e,'durp')).join('')+'</div>':'<div class="small">لا توجد حلقة لهذه الصفحة في القائمة (الصفحات ٤٦٤–٤٧٦ و٥٠٩ غير موجودة فيها).</div>')+'<div id="durp"></div>');
     h+=part(1,'radio','الشيخ صابر عبد الحكم يصحّح للمتصلين'+(sb.length?' ('+AR(sb.length)+')':''),(sb.length?'<div class="adal">'+sb.map(e=>sbBtn(e,'durs')).join('')+'</div>':'<div class="small">حلقات الشيخ صابر المنشورة: من سورة محمد إلى آخر المصحف، والحج والفاتحة. ولا حلقة لهذه الصفحة بعد.</div>')+'<div id="durs"></div>');
-    if(PT.length) h+=part(2,'review','تصحيحات الشيوخ في هذه الصفحة ('+AR(PT.length)+')',talkHTML(PT.map(x=>x[1]),'','durk'));
+    if(PT.length) h+=part(2,'review','تصحيحات الشيوخ في هذه الصفحة ('+AR(PT.length)+')',(G=>G.map(([k,a,L],i)=>'<details name="durG" style="margin:4px 0;border:1px solid var(--line);border-radius:9px"'+(G.length===1?' open':'')+'><summary style="padding:5px 10px">'+esc(NAMES()[a.s-1]||'سورة '+AR(a.s))+' '+AR(a.a)+' ('+AR(L.length)+')</summary>'+talkHTML(L,'','durk'+i)+'</details>').join(''))([...PT.reduce((m,[a,r])=>{ const k=a.s+':'+a.a; if(!m.has(k)) m.set(k,[k,a,[]]); m.get(k)[2].push(r); return m; },new Map()).values()]));   // each ayah of the page under its own line
     const it=swIntro(); if(it.length) h+='<details class="durS" name="durS"><summary>'+(window.ICO?ICO.book:'')+' مقدمات دورة الشيخ أيمن سويد</summary><div class="adal">'+it.map((e,i)=>'<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="duri">▶ '+['مقدمة الدورة','كيف وصلنا القرآن','فوائد ونصائح'][i]+'</button>').join('')+'</div><div id="duri"></div></details>';
     return h; }
   // مقطع قصير من جلسة تصحيح حقيقية: خطأ المتصل ثم تصحيح الشيخ فقط (بداية ونهاية من نص الحلقة)
@@ -83,17 +83,17 @@ window.Durus=(()=>{
     let h=0; for(const c of (w||kind||'')) h=(h*31+c.charCodeAt(0))>>>0; const x=L[h%L.length]; return {r:x[1],k:x[0],how:'kind'}; }
   // his rule (Dec 21): no video that may carry ads, so a clip plays only from an ad-free source (row[12] = audio address); YouTube clips stay hidden
   // the sheikhs' written correction of this very word (this ayah first, then the same word elsewhere), shown under a mistake
-  function noteFor(a,word,kind){ if(!TK||!TK.items) return null; const w=norm(word); if(!w||w.length<2) return null; const ks=EK[kind]||EK.letter;
+  function noteFor(a,word,kind,raw){ if(!TK||!TK.items) return null; const w=norm(word); if(!w||w.length<2) return null; const ks=EK[kind]||EK.letter;
     // only a correction of the same kind of mistake; under another riwaya, Hafs notes only on what all riwayat share (makharij, sifat, letters)
     const ok=r=>ks.includes(r[4])&&(RK()==='hafs'||r.riw||['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4]));
     const same=r=>r[3]&&norm(r[3]).split(' ').includes(w)&&ok(r), score=r=>(r[5]?2:0)+(norm(r[3])===w?2:0)+(r[8]||0);
     let L=rowsAt(a.s+':'+a.a).filter(same); if(L.length) return {r:L.sort((x,y)=>score(y)-score(x))[0],k:a.s+':'+a.a,here:1};
     if(!NOTEIX){ NOTEIX={}; const add=(d)=>{ for(const k in d) for(const r of d[k]) if(r[5]&&r[8]>=1) for(const x of norm(r[3]).split(' ')) (NOTEIX[x]=NOTEIX[x]||[]).push([k,r]); }; add(TK.items); }
-    L=(NOTEIX[w]||[]).filter(x=>ok(x[1])); if(!L.length) return null; L.sort((x,y)=>score(y[1])-score(x[1])); return {r:L[0][1],k:L[0][0]}; }
+    if(!['letter','tajweed','madd','ghunnah'].includes(kind)||w.length<4||!raw) return null;   /* a note is borrowed from another ayah only for the same word with the same vowels */ const vw=s=>String(s).replace(/[^\u064B-\u0652\u0670]/g,''), IX=window.MushafCtx&&MushafCtx.idxNow&&MushafCtx.idxNow(); L=(NOTEIX[w]||[]).filter(x=>ok(x[1])&&norm(x[1][3])===w&&(((IX&&IX[x[0]])||{}).u||'').split(' ').some(z=>norm(z)===w&&vw(z)===vw(raw))); if(!L.length) return null; L.sort((x,y)=>score(y[1])-score(x[1])); return {r:L[0][1],k:L[0][0]}; }
   // a place where a caller was corrected for this same kind of mistake (this ayah only)
   function pit(a,word,kind){ if(!TK||!TK.items) return false; const w=norm(word); if(!w) return false; const ks=EK[kind]||EK.letter;
     return rowsAt(a.s+':'+a.a).some(r=>r[5]&&r[8]>=1&&ks.includes(r[4])&&norm(r[3]).split(' ').includes(w)&&(RK()==='hafs'||r.riw||['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4]))); }
-  function noteHTML(a,word,kind,names){ const c=noteFor(a,word,kind); if(!c) return ''; const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
+  function noteHTML(a,word,kind,names){ const c=noteFor(a,word,kind,word); if(!c) return ''; const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
     return '<div class="small" style="margin-top:6px;padding:6px 8px;border-radius:8px;background:#fff8e1;color:#4e342e"><b>تصحيح الشيخ</b> ('+esc(WHO(r))+(c.here?'':'، في «'+esc(r[3])+'» من '+esc(n)+' '+AR(ay))+'): '
       +(r[6]?'الخطأ: '+esc(String(r[6]).replace(/[.،؛ ]+$/,''))+'. الصواب: ':'')+esc(r[7])+'<div>'+ytLink(r[0],startOf(r))+'</div></div>'; }
   let NOTEIX=null;

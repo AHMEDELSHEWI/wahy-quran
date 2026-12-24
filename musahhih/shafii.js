@@ -75,7 +75,7 @@
   const meta=()=>{ try{ return JSON.parse(localStorage.getItem(LSK)||'null'); }catch(e){ return null; } }, save=m=>{ try{ m?localStorage.setItem(LSK,JSON.stringify(m)):localStorage.removeItem(LSK); }catch(e){} };
   const nz=s=>String(s||'').replace(/\([^)]*إلى[^)]*\)/g,' / ').replace(/[\u064b-\u065f\u0670\u0640\u06d6-\u06ed\u200c-\u200f]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى|ئ/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/[^ء-ي]/g,''), tri=s=>{ const o=new Set(); for(let i=0;i<s.length-2;i++) o.add(s.slice(i,i+3)); return o; };
   let DP=null, T=null, CH=null, BY=null, IX=null;   // times, chapters [{t,from,to}], bayts, sounds index
-  const data=()=>DP||(DP=Promise.all(['data/shatibiyya-times.json?v=1','data/mutun/shatibiyya.json?v=3','data/mutun/durrah.json?v=3'].map(u=>fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status+' '+u); return r.json(); }))).then(([t,m,d])=>{ T=t; CH=[]; let n=0; const flat=j=>j.chapters.flatMap(c=>c.b); m.chapters.forEach(c=>{ CH.push({t:c.t,from:n+1,to:n+=c.b.length}); });
+  const data=()=>DP||(DP=Promise.all(['data/shatibiyya-times.json?v=1','data/mutun/shatibiyya.json?v=4','data/mutun/durrah.json?v=4'].map(u=>fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status+' '+u); return r.json(); }))).then(([t,m,d])=>{ T=t; CH=[]; let n=0; const flat=j=>j.chapters.flatMap(c=>c.b); m.chapters.forEach(c=>{ CH.push({t:c.t,from:n+1,to:n+=c.b.length}); });
     const prep=b=>{ const w=nz(b[0]+b[1]); return {w,t:tri(w),raw:b[0]+' '+(b[1]||'')}; }; BY=flat(m).map(prep); BY.dur=flat(d).map(prep); IX=index(BY.map(b=>b.raw)); }).catch(e=>{ DP=null; throw e; }));
   // words quoted from the matn (a bayt, half of one, or several) → [first bayt, last bayt], or null (al-Durrah's bayts are not in this recording)
   let DUR=0;

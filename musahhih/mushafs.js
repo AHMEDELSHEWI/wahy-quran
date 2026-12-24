@@ -11,7 +11,7 @@
   const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const X=()=>window.MushafCtx||{}; const gD=()=>{ try{ return X().D(); }catch(e){ return null; } };
   const JUZ=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
-  const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+  const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/'+(Promise.withResolvers&&URL.parse?'':'legacy/')+'build/';
   let M=null, LD=null;
   async function data(){ if(!M){ try{ M=(await (await fetch('data/mushafs.json?v=6')).json()).items; }catch(e){ M={}; } } return M; }
   async function lib(){ if(!LD){ try{ LD=await (await fetch('data/library.json?v=8')).json(); }catch(e){ LD={}; } } return LD; }
@@ -54,7 +54,8 @@
   let Z=1, ZX=0.5; const ZK=()=>'mus.mrz.'+item+(book?'/'+book:'');
   const zload=()=>{ Z=1; ZX=0.5; try{ const o=JSON.parse(localStorage.getItem(ZK())||'null'); if(o&&o.z>1){ Z=Math.min(5,o.z); ZX=+o.x||0; } }catch(e){} };
   const zsave=()=>{ try{ if(Z>1) localStorage.setItem(ZK(),JSON.stringify({z:+Z.toFixed(2),x:+ZX.toFixed(3)})); else localStorage.removeItem(ZK()); }catch(e){} };
-  function zfit(el){ const V=$('mrV'); if(!el) return; V.classList.toggle('zoom',Z>1); if(Z>1){ el.style.width=(Z*100)+'%'; el.style.maxHeight='none'; } else { el.style.width=''; el.style.maxHeight=((V.clientHeight||innerHeight)-(parseFloat(getComputedStyle(V).paddingBottom)||0))+'px'; } const b=$('mrZ'); if(b) b.textContent=Z>1?'↺':'🔍'; }
+  function zfit(el){ const V=$('mrV'); if(!el) return; V.classList.toggle('zoom',Z>1); if(Z>1){ el.style.width=(Z*100)+'%'; el.style.maxHeight='none'; } else { el.style.width=''; el.style.maxHeight=((V.clientHeight||innerHeight)-(parseFloat(getComputedStyle(V).paddingBottom)||0))+'px'; } zbtn(); }
+  function zbtn(){ const b=$('mrZ'); if(b){ b.textContent=Z>1?'↺':'🔍'; b.setAttribute('aria-label',Z>1?'الحجم الأصلي':'تكبير'); } }
   function zpos(top){ const V=$('mrV'); if(Z<=1) return; V.scrollLeft=ZX*Math.max(0,V.scrollWidth-V.clientWidth); if(top) V.scrollTop=0; }
   function zkeep(){ const V=$('mrV'), m=V.scrollWidth-V.clientWidth; if(Z>1&&m>0) ZX=V.scrollLeft/m; }
   // a zoomed picture from the archive: its larger copy, as sharp as the scan itself
@@ -144,21 +145,22 @@
   // ---------- one page ----------
   // the leaves before al-Fatiha (the volume's cover, its title pages) stay in the book, before page 1 and with no page number (his ask Dec 21)
   const FRN=()=>{ const o=cur&&cur.seg?cur.seg.reduce((m,[a,b])=>a<=1?b:m,cur.off):cur&&cur.off; return Math.max(0,Math.min(8,o|0)); };
-  function show(p,how){ p=Math.max(1-FRN(),Math.min(604,p|0)); pg=p; const my=++tok; if(SL) SL.set(Math.max(1,p)); if(p>=1) try{ localStorage.setItem('mus.lib.'+item+(book?'/'+book:''),p); }catch(e){}
+  function show(p,how){ p=Math.max(1-FRN(),Math.min(604,p|0)); pg=p; const my=++tok; if(!how) BADP.delete(p);   /* عاد إليها: تُجرَّب قراءتها من ملفه من جديد */ if(SL) SL.set(Math.max(1,p)); if(p>=1) try{ localStorage.setItem('mus.lib.'+item+(book?'/'+book:''),p); }catch(e){}
     if(p<1){ $('mrI').innerHTML='<span>'+(p===1-FRN()?'أول المجلد':'قبل سورة الفاتحة')+'</span>'; $('mrN').textContent='قبل الفاتحة'; $('mrP').disabled=p<=1-FRN(); $('mrG').disabled=false; }
     else $('mrI').innerHTML=where(p); let tw=0; const wt=()=>{ if(my!==tok||p<1) return; const ok=!!gD(); if(ok&&p>=1) $('mrI').innerHTML=where(p); else if(++tw<40) setTimeout(wt,700); }; wt(); if(p>=1){ $('mrN').textContent='صفحة '+ARN(p)+' من ٦٠٤'; $('mrP').disabled=p<=1-FRN(); } $('mrG').disabled=p>=604;
     const V=$('mrV'); if(!KEEP) V.scrollTop=0;
     if(PARTS&&(mine(p)?!parts():parts())){ if(pdf&&!parts()){ const o=pdf; pdf=null; dying=o.destroy(); } else pdf=null; pdfKey=parts()?savedKey():'parts'; }   // a page that his files lack is shown from the scan
-    if(leaf(p)==null){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent=cur.own?'هذه الصفحة ليست في ملفاتك.':'هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
+    if(leaf(p)==null){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent=cur.own?(BADP.has(p)?'تعذَّرت قراءة هذه الصفحة من ملفك. انتقل إلى غيرها، ثم ارجع إليها.':'هذه الصفحة ليست في ملفاتك.'):'هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
     T0=performance.now();
-    if(pdfKey){ $('mrS').textContent=''; drawPdf(p,my).catch(()=>{ if(my!==tok) return; if(parts()){ BADP.add(p); show(p); return; } if(cur.own){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='لا توجد هذه الصفحة في ملفك. انتقل إلى «التالية» أو «السابقة».'; return; } pdfKey=''; show(p); }); return; }
+    if(pdfKey){ $('mrS').textContent=''; drawPdf(p,my).catch(e=>{ if(my!==tok) return; const gone=/^(missing|page)$/.test(e&&e.message); if(how!=='again'&&!gone){ setTimeout(()=>{ if(my===tok) show(p,'again'); },400); return; }   /* قراءة تعثَّرت مرة: تُعاد قبل أن يُحكم على الصفحة */
+      if(parts()){ BADP.add(p); show(p,'bad'); return; } if(cur.own){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent=gone?'لا توجد هذه الصفحة في ملفك. انتقل إلى «التالية» أو «السابقة».':'تعذَّرت قراءة هذه الصفحة من ملفك. انتقل إلى غيرها، ثم ارجع إليها.'; return; } pdfKey=''; show(p,'bad'); }); return; }
     // the page on the screen stays until the new one is decoded and ready, so a turn never shows an empty box or a loading line;
     // pages around are fetched and decoded ahead (his ask Dec 21: «يفتح في 0.0001 ثانية مش يكتب جار التحميل»)
     $('mrS').textContent='';
     const put=im=>{ if(my!==tok) return; im.dataset.u=im.dataset.u||url(p); hclear(); const old=V.querySelector('img,canvas'); if(old){ old.remove(); if(old.tagName==='IMG'&&old.dataset.u&&old.complete&&old.naturalWidth) IMC.set(old.dataset.u,Promise.resolve(old)); } V.insertBefore(im,$('mrS')); zfit(im); zpos(!KEEP); KEEP=0; zsharp(im,p); $('mrS').textContent=''; hide(p,im,my); words(p,im,my); perf(p);
       for(const q of [p+1,p-1,p+2,p+3,p-2]) if(q>=1-FRN()&&q<=604&&leaf(q)!=null&&leaf(q)>=0&&!IMC.has(url(q))){ const n=new Image(); n.decoding='async'; n.alt='صفحة '+ARN(q); n.dataset.u=url(q); n.src=url(q); IMC.set(url(q),n.decode().then(()=>n).catch(()=>null)); }
       for(const k of [...IMC.keys()]){ if(![p-2,p-1,p+1,p+2,p+3].some(q=>url(q)===k)) IMC.delete(k); } };
-    const ready=IMC.get(url(p)); if(ready){ IMC.delete(url(p)); ready.then(n=>{ if(my!==tok) return; if(n) put(n); else show(p); }); return; }
+    const ready=IMC.get(url(p)); if(ready){ IMC.delete(url(p)); ready.then(n=>{ if(my!==tok) return; if(n) put(n); else show(p,how); }); return; }
     const im=new Image(); im.decoding='async'; im.alt='صفحة '+ARN(p); let tries=0;
     im.onload=()=>{ if(my!==tok) return; im.decode().catch(()=>{}).then(()=>put(im)); };
     im.onerror=()=>{ if(my!==tok) return; if(++tries<3){ setTimeout(()=>{ if(my===tok) im.src=url(p)+(cur.iiif?'':'?r='+tries); },900*tries); return; }
@@ -208,7 +210,7 @@
 
   // id: "archive item" or "item/book"; t: title; fb: how to open the whole file (the old viewer); start: page to open at
   async function open(id,t,fb,start){ await data(); await lib(); const own=!!(window.Bayoumi&&window.Bayoumi.own(id)); cur=M[id]||(own?{off:null,own:1}:null); if(!cur) return false; if(cur.own){ const b=window.OwnLib&&await window.OwnLib.get('u:'+id); if(!b||await window.Bayoumi.shift(id,b)==null) return false; } [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
-    $('mrT').textContent=t; W.classList.add('on','bars'); if(SL) SL.remove(); SL=window.UI2&&UI2.slider?UI2.slider({max:604,value:Math.max(1,start|0||1),parent:W,label:slab,go:n=>show(n)}):null; slpos();   /* his ask (Dec 22): the green page line fixed at the bottom, in every mushaf */ try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){} hbtn(); $('mrV').classList.remove('zoom'); zload(); $('mrZ').textContent=Z>1?'↺':'🔍';
+    $('mrT').textContent=t; W.classList.add('on','bars'); if(SL) SL.remove(); SL=window.UI2&&UI2.slider?UI2.slider({max:604,value:Math.max(1,start|0||1),parent:W,label:slab,go:n=>show(n)}):null; slpos();   /* his ask (Dec 22): the green page line fixed at the bottom, in every mushaf */ try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){} hbtn(); $('mrV').classList.remove('zoom'); zload(); zbtn();
     if(pdf){ const old=pdf; pdf=null; try{ await old.destroy(); }catch(e){} } PARTS=false; BADP.clear(); if(window.MyBooks){ try{ await MyBooks.ready(); PARTS=MyBooks.placed(id); }catch(e){} } ownB=!PARTS&&window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey(); // his own copy is drawn at the file's own resolution
     if(ownB&&window.Bayoumi){ const o=await window.Bayoumi.shift(id,ownB); if(o!=null&&(cur.own||o!==cur.off)) cur=Object.assign({},cur,{off:o,seg:null}); }   // another copy than the archive's has its own shift
     let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once

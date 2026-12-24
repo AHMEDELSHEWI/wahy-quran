@@ -26,19 +26,19 @@ function build(){ if(Z) return; css(); const A=PT().arrow; Z=document.createElem
   document.body.append(Z); V=Z.querySelector('.ptv'); S=Z.querySelector('.hzs'); NT=Z.querySelector('.ptn'); B=Z.querySelector('.ptT b'); F=Z.querySelector('.ptF span'); LN=Z.querySelector('.hzl'); B.textContent=NAME;
   PT().swipe(V,{el:()=>S.hidden?NT:S,can:d=>has(n+d),go:(d,x)=>turn(d,x)});
   Z.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('button'); if(!b){ if(e.target.closest('.hzc')) zoom(e); return; }
-    if(b.classList.contains('ptx')) Z.close(); else if(b.dataset.pt) turn(+b.dataset.pt,0); else if(b.dataset.hz==='pick') { if(mine()) MB().open('huffaz'); else MB().pick('huffaz'); } else if(b.dataset.hz==='pub') show(1); });
+    if(b.classList.contains('ptx')) Z.close(); else if(b.dataset.pt) turn(+b.dataset.pt,0); else if(b.dataset.hz==='pick') { if(mine()) MB().open('huffaz'); else MB().pick('huffaz'); } else if(b.dataset.hz==='pub') show(1); else if(b.dataset.hz==='re'){ FR.forEach((f,id)=>{ if(!f._ld){ f.remove(); FR.delete(id); } }); show(n); } });
   Z.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return; const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0; if(d&&!big){ e.preventDefault(); turn(d,0); } });
   MB().on(()=>{ if(Z.open){ wipe(); slide(); show(n); } });
   Z.addEventListener('close',()=>{ ++tok; if(SL){ SL.remove(); SL=null; } FR.forEach(f=>f.remove()); FR.clear(); wipe(); });
   if(window.ResizeObserver){ let w=0; new ResizeObserver(()=>{ if(Z.open&&V.clientWidth!==w){ w=V.clientWidth; size(); } }).observe(V); }
-  addEventListener('resize',()=>{ if(Z.open){ wipe(); show(n); } }); }
+  addEventListener('resize',()=>{ if(Z.open){ wipe(); show(n); } }); addEventListener('online',()=>{ if(Z.open&&!NT.hidden) show(n); }); }
 const mine=()=>MB().count('huffaz')>0, last=()=>mine()?MB().last('huffaz'):LAST, has=p=>p>=1&&p<=last();
 function turn(d,x){ if(!has(n+d)) return; const e=S.hidden?NT:S; PT().jump(V,e,d,x,()=>{ show(n+d); V.scrollTop=0; V.scrollLeft=V.scrollWidth; }); }
 function zoom(e){ const r=S.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height; big=!big; size(); const q=S.getBoundingClientRect(); if(big){ V.scrollLeft=fx*q.width-V.clientWidth/2; V.scrollTop=fy*q.height-V.clientHeight/2; } }
 // the page's width on the screen, and the frame moved so that its page n fills exactly that
 function size(){ const w=V.clientWidth*(big?2.2:1); V.classList.toggle('big',big); S.style.width=w+'px'; const f=S._f; if(f){ S.style.height=(w*PH/PW)+'px'; f.style.transform='scale('+(w/PW)+') translate('+-M+'px,'+-S._i*STEP+'px)'; } else S.style.height=''; }
 function surah(p){ if(p>LAST) return ''; try{ const a=X().ayahsOfPage(p)[0]; return a?'سورة '+X().D().names[a.s-1]+'، ':''; }catch(e){ return ''; } }
-const pick=t=>'<button type="button" class="hzb" data-hz="pick">'+t+'</button>';
+const pick=t=>'<button type="button" class="hzb" data-hz="pick">'+t+'</button>', again=()=>'<button type="button" class="hzb" data-hz="re">أعد المحاولة</button> '+pick(mine()?'ملفات كتبي':'اختر ملفات PDF');
 
 function show(p){ p=Math.max(1,Math.min(last(),p|0||1)); n=p; const my=++tok; try{ localStorage.setItem('mus.lib.huffaz',p); }catch(e){}
   F.textContent=surah(p)+'صفحة '+AR(p); if(SL) SL.set(p); PT().state(Z,{n:p,has}); if(own(p)) return fromFile(p,my); const q=PUB.find(q=>p>=q.a&&p<=q.b); return q?fromPub(q,p):none(p); }
@@ -50,10 +50,12 @@ function none(p){ stage(false); LN.innerHTML=''; S._f=null;
 function frame(q,i){ let f=FR.get(q.id); if(!f){ f=document.createElement('iframe'); f.title=NAME+'، من موقع الناشر'; f.referrerPolicy='no-referrer'; f.style.width=FW+'px'; f.addEventListener('load',()=>{ f._ld=1; soon(f,2600); }); f.src='https://drive.google.com/file/d/'+q.id+'/preview'; f.style.visibility='hidden'; FR.set(q.id,f); S.prepend(f); }
   const h=Math.min(q.n,i+3)*STEP; if(!(f._h>=h)){ const far=f._h&&i*STEP>=f._h; f._h=h; f.style.height=h+'px'; if(far&&f._ld) soon(f,1500); } return f; }   // (it draws only what it is tall enough to hold: the pages up to a little past the one wanted)
 // (until its pictures come the frame shows the viewer's own dark ground: white stands over it for that moment)
-function soon(f,ms){ f._ok=0; clearTimeout(f._w); f._w=setTimeout(()=>{ f._ok=1; if(S._f===f) wait(false); },ms); }
+function soon(f,ms){ f._ok=0; clearTimeout(f._w); f._w=setTimeout(()=>{ f._ok=1; if(S._f!==f) return; if(f._late){ f._late=0; stage(true); size(); } wait(false); },ms); }
 function wait(on,t){ const w=S.querySelector('.hzw'); w.hidden=!on; if(on) w.textContent=t||'جارٍ فتح الصفحة…'; }
-function fromPub(q,p){ stage(true); wipeOn(); const i=p-q.a+q.pre; if(!navigator.onLine&&!FR.has(q.id)){ stage(false); LN.innerHTML=''; NT.textContent='تحتاج هذه الصفحة إلى الإنترنت.'; S._f=null; return; }
-  const f=frame(q,i); FR.forEach(x=>x.style.visibility=x===f?'':'hidden'); S._f=f; S._i=i; size(); wait(!f._ok); LN.innerHTML='<span>من موقع الناشر، دار الحفاظ</span>'+pick('ملفاتي');
+function fromPub(q,p){ stage(true); wipeOn(); const i=p-q.a+q.pre; if(!navigator.onLine&&!(FR.get(q.id)||{})._ld){ stage(false); LN.innerHTML=''; NT.innerHTML='تحتاج هذه الصفحة إلى الإنترنت، أو إلى ملفاتك.<br>'+again(); S._f=null; return; }
+  const f=frame(q,i); FR.forEach(x=>x.style.visibility=x===f?'':'hidden'); S._f=f; S._i=i; size(); wait(!f._ok); LN.innerHTML='<span>من موقع الناشر، دار الحفاظ</span>'+pick('ملفات كتبي');
+  // nothing after 20 seconds: said, with a way on; if the frame comes after all, it is shown
+  clearTimeout(f._t); f._late=0; if(!f._ld) f._t=setTimeout(()=>{ if(f._ld||S._f!==f||!Z.open) return; f._late=1; stage(false); NT.innerHTML='تعذّر فتح الصفحة من موقع الناشر.<br>'+again(); },20000);
   const nx=PUB[PUB.indexOf(q)+1]; if(nx&&p>=q.b-1) frame(nx,nx.pre); FR.forEach((x,id)=>{ if(id!==q.id&&!(nx&&id===nx.id)&&FR.size>2){ x.remove(); FR.delete(id); } }); }
 
 // ---------- his own files (myfiles.js keeps them and knows which one holds the page) ----------
@@ -67,7 +69,7 @@ async function fromFile(p,my){ stage(true); S._f=null; FR.forEach(f=>f.style.vis
   for(const d of [1,-1]) if(has(p+d)&&own(p+d)) draw(p+d); for(const [k,q] of [...CV]) if(Math.abs(k-p)>1){ CV.delete(k); q.then(x=>{ if(x&&x!==C) x.width=x.height=0; }).catch(()=>{}); } }
 
 function slide(){ if(SL){ SL.remove(); SL=null; } if(window.UI2&&UI2.slider) SL=UI2.slider({max:last(),value:n||1,parent:Z,label:k=>surah(k)+'صفحة '+AR(k),go:k=>show(k)}); }
-async function open(p){ build(); if(!p) try{ p=X().page(); }catch(e){} if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } Z.classList.remove('tdrop'); Z.focus({preventScroll:true}); } big=false; stage(false); NT.textContent='';
+async function open(p){ build(); if(!p&&Z.open) p=n; if(!p) try{ p=X().page(); }catch(e){} if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } Z.classList.remove('tdrop'); Z.focus({preventScroll:true}); } big=false; stage(false); NT.textContent='';
   try{ await MB().ready(); }catch(e){} n=p||1; slide(); show(n); V.scrollTop=0; return true; }
 const API={NAME,open,show,_:{PUB,get n(){ return n; },get Z(){ return Z; }}};
 { const q=/[?&]huf=(\d+)/.exec(location.search); if(q){ const t=setInterval(()=>{ try{ if(!X().D()||!window.PageTurn||!window.OwnLib||!MB()) return; }catch(e){ return; } clearInterval(t); open(+q[1]); },300); } }   // a test address: ?huf=45
