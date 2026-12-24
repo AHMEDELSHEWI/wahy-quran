@@ -583,7 +583,9 @@ if(!addButtons()) document.addEventListener('DOMContentLoaded',addButtons);
 setTimeout(addButtons,1500);
 
 // ---------- الإخفاء المتدرّج (كبرنامج «بركة»): يظهر اختيار الدرجة تحت الصفحة ما دام النص مخفيًّا ----------
-const HL=[['full','كامل','إخفاء كامل'],['faint','باهت','نص باهت'],['first','أوائل','أوائل الكلمات']];
+// «باهت» taken out (he crossed it out on the picture, Dec 24 2026); whoever had it on goes back to the full hiding
+try{ if(localStorage.getItem('mus.hideLvl')==='faint') localStorage.setItem('mus.hideLvl','full'); }catch(e){}
+const HL=[['full','كامل','إخفاء كامل'],['first','أوائل','أوائل الكلمات']];
 function hideLevels(){ const btn=document.getElementById('hideBtn'), top=document.querySelector('.dock .dtop'); if(!btn||!top) return false;
   if(document.getElementById('fwHl')) return true; style();
   const bar=document.createElement('div'); bar.id='fwHl'; bar.setAttribute('role','group'); bar.setAttribute('aria-label','درجة الإخفاء');

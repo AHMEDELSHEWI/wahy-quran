@@ -33,7 +33,7 @@
 #mrD .mb .pn{flex:1;text-align:center;font-size:15px;font-weight:600}
 /* every button in one place at the bottom (his words Dec 24 2026 «خلي الاختيارات كلها قريبة من بعض»): the page line, the slider, then two small rows */
 #mrD .mbx{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#fff;border-top:1px solid #dfe9e2;border-radius:14px 14px 0 0;box-shadow:0 -2px 10px rgba(0,0,0,.06);padding:2px 6px calc(3px + env(safe-area-inset-bottom))}
-#mrD .mbx .mi{border:0;padding:2px 4px;font-size:14px;line-height:22px;flex-wrap:nowrap;white-space:nowrap}#mrD .mbx .mi:empty{display:none}#mrD .mbx .mh,#mrD .mbx .mb{border:0;background:none;padding:2px 0;gap:5px;flex-wrap:nowrap}
+#mrD .mbx .mi{border:0;padding:2px 4px;font-size:14px;line-height:22px;flex-wrap:nowrap;white-space:nowrap}#mrD .mbx .mi{display:none}#mrD .mbx .mh,#mrD .mbx .mb{border:0;background:none;padding:2px 0;gap:5px;flex-wrap:nowrap}
 #mrD .mbx .mh{padding-top:32px}#mrD .mbx .b{min-height:36px;height:36px;padding:0 9px;font-size:14px;white-space:nowrap}#mrD .mbx .mh b{text-align:center;font-size:14px}#mrD .mbx .hb{flex:none}
 #mrD:not(.bars) .mbx{visibility:hidden}
 #mrD .mv{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 44px)}
