@@ -1,0 +1,8 @@
+// the new books and mushaf of the library, and his own-file books
+const {serve,chrome,sleep}=require('./cdp.js');
+(async()=>{ await serve(process.cwd(),8105); const C=await chrome({port:9505}); await C.go('http://127.0.0.1:8105/musahhih/?page=50&bars=1'); console.log('ready',await C.until('window.MushafCtx&&MushafCtx.ayat&&MushafCtx.ayat().length&&window.LibOpen',120000)); await sleep(2500);
+ console.log(await C.js(`JSON.stringify(BOOKS.filter(g=>/شروح|من ملفاتك/.test(g[0])).map(g=>[g[0],g[1].length]))`));
+ await C.js(`MushafReader.ready().then(()=>MushafReader.open('2022_20221104_202211','مصحف اليسرى',()=>{},50))`); await sleep(9000); await C.shot('l-yusra50'); await C.js(`MushafReader.open('2022_20221104_202211','مصحف اليسرى',()=>{},604)`); await sleep(8000); await C.shot('l-yusra604'); await C.js(`document.querySelectorAll('.on').forEach(e=>{ if(e.id&&/^mr/.test(e.id)) e.classList.remove('on'); })`);
+ for(const [i,t] of [['noor-book.com_20240527','الوسيط'],['20210725_20210725_1026','الملخص'],['own:sh-muzhir','المزهر في شرح الشاطبية والدرة']]){ await C.js(`(LibOpen('${i}','${t}','كتب'),1)`); await sleep(9000); await C.shot('l-'+i.replace(/\W/g,'_')); }
+ console.log(await C.js(`JSON.stringify(['المزهر في شرح الشاطبية والدرة.pdf','شرح شعلة على الشاطبية.pdf','متن الشاطبية - تحقيق علي الغامدي - جودة عالية.pdf','طيبة النشر - ايهاب فكري.pdf','تسهيل الشاطبية شرح الأصول.pdf','التسهيل لقراءات التنزيل.pdf','الزهور الندية.pdf','ربح المريد.pdf','رموز الشاطبية والدرة.pdf','الموضح في جمع الجمع.pdf','التبيان المفصل.pdf','متن الربيع.pdf','شرح السيوطي على الشاطبية.pdf','تفسير السيوطي.pdf','متن الشاطبية.pdf'].map(n=>n+' > '+MyBooks._.byName(n)))`));
+ console.log(C.logs.join('\n')); process.exit(0); })().catch(e=>{ console.log('FAIL',e); process.exit(1); });

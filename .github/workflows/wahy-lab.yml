@@ -16,3 +16,26 @@ jobs:
         env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
         run: |
           mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "wahy-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-wahy-out-${{ matrix.j }}
+  emu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          mkdir -p out; [ -f wahy-lab/jobs/emu.on ] || exit 0
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
+          I="system-images;android-34;google_apis;x86_64"
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager --install "$I" emulator platform-tools > sdk.log 2>&1 || { tail -5 sdk.log | tee out/log.txt; exit 1; }
+          echo no | avdmanager create avd -n t -k "$I" -d pixel_2 --force
+          nohup emulator -avd t -no-window -no-boot-anim -no-snapshot -memory 4096 -cores 3 -gpu swiftshader_indirect > emu.log 2>&1 &
+          timeout 240 adb wait-for-device; for i in $(seq 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done; sleep 10
+          timeout 600 node wahy-lab/emu.js 2>&1 | tee out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "wahy-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-wahy-out-emu

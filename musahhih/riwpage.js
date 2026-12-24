@@ -24,7 +24,7 @@ const IT={
   ruways:['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','رواية روح، وبالهامش ما خالفه فيه رويس',1],
   hafs:['201910xxxxxxxxxxxxxxxxxxxxxx016_1332','رواية حفص، وبالهامش رواية شعبة',0],   // only under the Taysir file of Hafs, while it is on its way (Dec 24)
   khalaf_al_ashir:['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','رواية حفص، وبالهامش قراءة خلف العاشر',1]};
-let M=null, LD=null; const ready=(async()=>{ for(let n=0;!M&&n<4;n++) try{ if(n) await new Promise(r=>setTimeout(r,1500*n)); M=(await (await fetch('data/mushafs.json?v=6')).json()).items; }catch(e){} M=M||{}; try{ LD=await (await fetch('data/library.json?v=8')).json(); }catch(e){ LD={}; } })();
+let M=null, LD=null; const ready=(async()=>{ for(let n=0;!M&&n<4;n++) try{ if(n) await new Promise(r=>setTimeout(r,1500*n)); M=(await (await fetch('data/mushafs.json?v=7')).json()).items; }catch(e){} M=M||{}; try{ LD=await (await fetch('data/library.json?v=9')).json(); }catch(e){ LD={}; } })();
 let RO=null; const riw=()=>{ if(RO) return RO; try{ return localStorage.getItem('mus.riw')||'hafs'; }catch(e){ return 'hafs'; } };
 const BASE={'bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334':'رواية ورش','bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333':'رواية قالون','20191016_20191016_1330':'رواية البزي','zzzzzzzzzzzzzzzzzzzzz16_20191016_1331':'رواية الدوري عن أبي عمرو',
   '20191016_20191bbbbbbbbbbbbbbbbbbbbbb':'رواية هشام','201910xxxxxxxxxxxxxxxxxxxxxx016_1332':'رواية حفص','mashaf-khalf-an-hamzat-min-alshshatibia-hd':'رواية خلف عن حمزة','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz':'رواية أبي الحارث',

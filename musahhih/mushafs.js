@@ -13,8 +13,8 @@
   const JUZ=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
   const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/'+(Promise.withResolvers&&URL.parse?'':'legacy/')+'build/';
   let M=null, LD=null;
-  async function data(){ if(!M){ try{ M=(await (await fetch('data/mushafs.json?v=6')).json()).items; }catch(e){ M={}; } } return M; }
-  async function lib(){ if(!LD){ try{ LD=await (await fetch('data/library.json?v=8')).json(); }catch(e){ LD={}; } } return LD; }
+  async function data(){ if(!M){ try{ M=(await (await fetch('data/mushafs.json?v=7')).json()).items; }catch(e){ M={}; } } return M; }
+  async function lib(){ if(!LD){ try{ LD=await (await fetch('data/library.json?v=9')).json(); }catch(e){ LD={}; } } return LD; }
   function has(id){ return !!(M&&M[id]); }
 
   // ---------- the window ----------

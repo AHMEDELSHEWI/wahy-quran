@@ -1,1 +1,1 @@
-timeout 280 node wahy-lab/tay.js
+timeout 250 node wahy-lab/tay.js
