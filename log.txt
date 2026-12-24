@@ -1,0 +1,9 @@
+ok   g2 الاستماع والدر {"id":"toolsD","box":[485,640],"over":[],"cut":[],"small":0}
+ok   g2 الاستماع والدر tool الاستماع والتكرار {"id":"adwListen","box":[14,640],"over":[],"cut":[],"small":0}
+FAIL g2 الاستماع والدر tool الإذاعات ومكتبة القرّاء {"id":"fwAudio","box":[8,640],"over":["fwAudio +61"],"cut":[],"small":0}
+ok   g2 الاستماع والدر tool دروس الصفحة {"id":"durD","box":[272,640],"over":[],"cut":[],"small":0}
+ok   g3 القراءات والتج {"id":"toolsD","box":[526,640],"over":[],"cut":[],"small":0}
+FAIL g3 القراءات والتج tool جمع القراءات {"id":"jamD","box":[0,640],"over":["jamD +1522"],"cut":[],"small":0}
+ok   g3 القراءات والتج tool متون التجويد والقراءات {"id":"fwMutun","box":[136,640],"over":[],"cut":[],"small":0}
+errors: none
+FAILED: 2 of 7
