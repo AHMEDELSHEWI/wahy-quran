@@ -1,4 +1,1 @@
-[{"n":"bench-int8","c":"for i in 0 1 2 3; do ( node weak-lab/bench.js int8 $i 4 ) & done; wait; node weak-lab/bench-sum.js int8"},
-{"n":"bench-int8-37","c":"for i in 0 1 2 3; do ( ENG=$PWD/weak-lab/engine37.js node weak-lab/bench.js int8 $i 4 ) & done; wait; node weak-lab/bench-sum.js int8"},
-{"n":"bench-fp32","c":"for i in 0 1 2 3; do ( node weak-lab/bench.js fp32 $i 4 ) & done; wait; node weak-lab/bench-sum.js fp32"},
-{"n":"pace","c":"for i in 0 1 2 3; do ( node weak-lab/pace.js $i 4 ) & done; wait; node weak-lab/pace-sum.js"}]
+[{"n":"ses-a","c":"node weak-lab/session.js fast,ear2,little"},{"n":"ses-b","c":"node weak-lab/session.js s07,s13stop"},{"n":"ses-c","c":"node weak-lab/session.js s13,s04,s07live"},{"n":"ui","c":"node weak-lab/ui.js"}]

@@ -23,7 +23,7 @@ const sec=x=>{ const v=Math.round(x*10)/10; return v===1?'ثانية واحدة'
 const mb=b=>AR(Math.round(b/1048576))+' ميغابايت', big=b=>b>=1073741824?AR((b/1073741824).toFixed(1).replace(/\.0$/,''))+' غيغابايت':mb(b);
 
 async function device(){ const o={cores:navigator.hardwareConcurrency||0,ram:navigator.deviceMemory||0,ua:navigator.userAgent}; let m=/Android ([\d.]+)(?:; ([^;)]+?))?(?: Build|\))/.exec(o.ua);
-  o.os=m?m[1]:''; o.model=m&&m[2]&&m[2]!=='K'?m[2]:''; o.chrome=(/Chrome\/(\d+)/.exec(o.ua)||[])[1]||''; o.app=!!window.MusahhihLib;
+  o.os=m?m[1]:''; o.model=m&&m[2]&&m[2]!=='K'?m[2]:''; o.chrome=(/Chrome\/(\d+)/.exec(o.ua)||[])[1]||''; o.app=!!window.MusahhihLib; try{ const b=+(o.app&&MusahhihLib.free?MusahhihLib.free():-1); if(b>0) o.room=b; }catch(e){}
   try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platformVersion']); if(h.model) o.model=h.model; if(h.platformVersion&&/android/i.test(navigator.userAgentData.platform||'')) o.os=h.platformVersion.replace(/(\.0)+$/,''); }catch(e){}
   try{ const e=await navigator.storage.estimate(); o.free=e.quota-e.usage; o.used=e.usage; }catch(e){} return o; }
 
@@ -58,7 +58,7 @@ function table(r){ const d=r.dev, row=(a,b)=>b?'<div class="phr"><span>'+a+'</sp
    +(ok?row('يظهر التصحيح بعد نطق الكلمة بـ',sec(r.live.late))+row('وأبطأ الكلمات بعد',sec(r.live.slow))+row('الحكم الأخير بعد ختام الآية',sec(r.live.look))+(r.riw==='hafs'?row('كلمات الشيخ التي حُكم بصحتها',AR(r.live.right)+' من '+AR(r.live.words)):''):r.rtf?row('التصحيح المباشر',esc(r.liveErr||'لم يُقَس')):'')
    +(r.open?row('فتح المحرك',sec(r.open)):'')+(r.mem?row('ذاكرة المحرك',mb(r.mem)):'')
    +row('ذاكرة الهاتف',d.ram?(d.ram>=8?AR(d.ram)+' غيغابايت أو أكثر':d.ram<1?mb(d.ram*1073741824):AR(d.ram)+' غيغابايت تقريبًا'):'')
-   +row('المساحة المتاحة للبرنامج',d.free?big(d.free):'')
+   +row('المساحة المتاحة في الهاتف',d.room?big(d.room):'')
    +row('الهاتف',esc([d.model,d.os?'أندرويد '+AR(d.os):'',d.cores?cnt(d.cores,'معالج واحد','معالجان','معالجات','معالجًا'):''].filter(Boolean).join('، ')))
    +row(d.app?'التطبيق والمتصفح':'المتصفح',(d.app?'تطبيق أندرويد، ':'')+(d.chrome?'كروم '+AR(d.chrome):'غير معروف'))
    +row('الوضع المختار',esc(plan(r)[0])); }
@@ -67,13 +67,14 @@ const Q=new URLSearchParams(location.search), LSg=k=>{ try{ return localStorage.
 const NAMES={live:['الكامل، يصحّح وأنت تقرأ','يظهر الخطأ بعد الكلمة مباشرة'],after:['بعد القراءة','يظهر التصحيح حين تقف، وبالدقة نفسها'],light:['الخفيف، بلا تصحيح','تسمع نفسك والشيخ، وتقارن بأذنك']};
 // seconds of work for one second of sound: measured on every use of the engine, kept for the next opening
 let RATE=+LSg('mus.rate')||0, seenN=0; const LIVE_MAX=0.5;
-function used(ms,T){ const x=ms/(T*10); if(!(x>0)||T<150) return; seenN++; RATE=RATE&&seenN>1?RATE*0.8+x*0.2:x; if(seenN===3||seenN%25===0) LSs('mus.rate',RATE.toFixed(3)); }
+function used(ms,T){ const x=ms/(T*10); if(!(x>0)||T<150) return; seenN++; RATE=RATE?RATE*0.8+x*0.2:x; if(seenN===3||seenN%25===0) LSs('mus.rate',RATE.toFixed(3)); }
 const wish=()=>Q.get('mode')||LSg('mus.mode')||'auto';
-function choose(rate){ const w=wish(); return w!=='auto'&&NAMES[w]?w:(rate||RATE)>LIVE_MAX?'after':'live'; }
+function choose(rate){ const w=wish(); return w!=='auto'&&NAMES[w]?w:auto(rate||RATE); }
+const auto=r=>r>(LSg('mus.auto')==='after'?LIVE_MAX-0.08:LIVE_MAX)?'after':'live';   // a phone at the border does not change its way from one day to the next
 // a phone with little memory: the engine (about 110 MB) is opened when he recites and closed when he has finished, not kept open while he reads the mushaf
 const little=()=>(navigator.deviceMemory&&navigator.deviceMemory<=2)||Q.get('little')==='1'||wish()==='light';
 // little room in the store: the whole mushaf is not saved by itself; what he opens is saved, and the rest when he asks
-let ROOM=null; (async()=>{ try{ const e=await navigator.storage.estimate(); ROOM=(e.quota-e.usage)/1048576; }catch(e){} })();
+let ROOM=null; (async()=>{ try{ const e=await navigator.storage.estimate(); ROOM=(e.quota-e.usage)/1048576; }catch(e){} try{ const b=+(window.MusahhihLib&&MusahhihLib.free?MusahhihLib.free():-1); if(b>0) ROOM=b/1048576; }catch(e){} })();   // a browser does not say how full the phone is; the app does
 const tight=()=>ROOM!=null&&ROOM<300&&LSg('mus.saveAll')!=='1';
 // what one minute of reading asks him to wait once he stops: about 2.6 seconds of listening for each second read (weak lab, Dec 24), less what was done while he read
 const waitFor=r=>Math.max(5,Math.round((2.6*r-0.9)*60/5)*5);
@@ -82,7 +83,7 @@ function sheet(title,lines,btns){ return new Promise(res=>{ dlg(); let d=$('phN'
     d.innerHTML='<div class="phw"><div class="phh">'+title+'</div>'+lines.map(([a,b])=>'<div class="phl"><b>'+a+'</b><span>'+b+'</span></div>').join('')+'<div class="pha">'+btns.map(([k,t],i)=>'<button class="go'+(i?'':' phmain')+'" data-k="'+k+'">'+t+'</button>').join('')+'</div></div>';
     let done=null; d.onclick=e=>{ const b=e.target.closest('[data-k]'); if(b){ done=b.dataset.k; d.close(); } }; d.onclose=()=>res(done); d.showModal(); }); }
 // before a recitation: the way this phone will work, told first where it costs him anything. Answers false when he does not go on
-async function before(){ const E=window.MusEng, m=choose(); if(m==='light'){ await light(wish()==='light'?null:''); return false; }
+async function before(){ const m=choose(); if(wish()==='auto') LSs('mus.auto',m==='light'?null:m); if(m==='light'){ await light(wish()==='light'?null:''); return false; }
   const key='mus.told.'+m; if(m==='live'){ if(RATE<=0.3||LSg(key)) return true;
       const k=await sheet('يتأخر التصحيح قليلًا في هاتفك',[['السرعة','يظهر الخطأ بعد نطق الكلمة بثانية إلى ثلاث ثوانٍ، لأن الهاتف أبطأ من الهواتف الحديثة.'],['الدقة','كاملة، لا ينقص منها شيء.']],[['go','ابدأ التسميع'],['after','أرِني التصحيح بعد أن أقف']]);
       if(!k) return false; LSs(key,'1'); if(k==='after'){ setMode('after'); return before(); } return true; }
@@ -91,9 +92,25 @@ async function before(){ const E=window.MusEng, m=choose(); if(m==='light'){ awa
   if(!k) return false; if(k!=='go'){ setMode(k); if(k==='live') LSs('mus.told.live','1'); return k==='live'?true:before(); } LSs(key,'1'); return true; }
 function setMode(m){ LSs('mus.mode',m==='auto'?null:m); draw(); }
 // the engine could not be had or could not run: why, what is left to him, and what he can do
-async function failed(net){ const old=typeof WebAssembly!=='object'||!simd(); const why=net?'لم يكتمل تنزيل محرّك السماع. حجمه ٢٣ ميغابايت، ويُنزَّل مرة واحدة.':old?'متصفح هاتفك أقدم من أن يشغّل محرّك السماع. حدِّث «كروم» من متجر التطبيقات، ثم افتح البرنامج مرة أخرى.':'لم تكفِ ذاكرة الهاتف لتشغيل محرّك السماع. أغلق التطبيقات الأخرى ثم حاول مرة أخرى.';
+const old=()=>typeof WebAssembly!=='object'||!simd()||Q.get('nosimd')==='1';
+async function failed(net){ const why=net?'لم يكتمل تنزيل محرّك السماع. حجمه ٢٣ ميغابايت، ويُنزَّل مرة واحدة.':old()?'متصفح هاتفك أقدم من أن يشغّل محرّك السماع. حدِّث «كروم» و«عارض الويب في النظام» من متجر التطبيقات، ثم افتح البرنامج مرة أخرى.':'لم تكفِ ذاكرة الهاتف لتشغيل محرّك السماع. أغلق التطبيقات الأخرى ثم حاول مرة أخرى.';
   const k=await sheet('لا يعمل التصحيح الآن',[['السبب',why],['يبقى لك','المصحف كله، وإخفاء النص، وتلاوات القرّاء، وتسجيل صوتك لتقارنه بالشيخ.'],['ما ينقص','لا يخبرك البرنامج بخطأ التلاوة، فاعرضها على شيخ.']],[['again','حاول مرة أخرى'],['light','سجِّل بلا تصحيح']]);
   if(k==='light') light(''); return k==='again'; }
+// at opening: '' the engine is brought and opened now, 'lazy' it is on the phone and opens when he recites, 'wait' it is not brought before he asks
+const metered=()=>{ const c=navigator.connection; return Q.get('cell')==='1'||!!(c&&(c.saveData||c.type==='cellular')); };
+async function later(has){ if(old()||wish()==='light') return 'wait'; const h=await has('model-int8')||await has('model'); return h?(little()?'lazy':''):metered()?'wait':''; }
+async function fetchOk(has){ if(old()||!metered()||await has('model-int8')||await has('model')) return true;
+  const k=await sheet('يحتاج التصحيح إلى تنزيل محرّك السماع',[['الحجم','٢٣ ميغابايت، مرة واحدة. وأنت الآن على بيانات الجوال.'],['بعدها','يعمل التصحيح دون إنترنت.']],[['go','نزّله الآن'],['wait','لاحقًا على شبكة لاسلكية'],['light','سجِّل بلا تصحيح']]); if(k==='light') light(''); return k==='go'; }
+// the phone's store is full or nearly so: what is saved and what is not is said, and he chooses
+let TOLDF=false; function full(eng){ if(TOLDF) return; TOLDF=true; note(eng?'لا تتسع ذاكرة الهاتف لحفظ محرّك السماع، فسيُنزَّل كل مرة. احذف ما لا تحتاجه ليُحفظ.':'امتلأت ذاكرة الهاتف، فلم تُحفظ بقية صفحات المصحف. ما لم يُحفظ يُفتح بالإنترنت.',9000); }
+// known beforehand only in the app: the whole mushaf (about 50 MB) is not put on a nearly full phone without asking
+function askRoom(){ if(!tight()||LSg('mus.saveAll')) return; clearTimeout(stripT); strip('<span class="pht">المساحة الباقية في هاتفك قليلة. أأحفظ المصحف كله للعمل دون إنترنت؟ يحتاج نحو ٥٠ ميغابايت.</span><div class="phbtn"><button class="go phmain" data-r="1">احفظه كله</button><button class="go" data-r="0">ما أفتحه فقط</button></div>');
+  W.onclick=e=>{ const b=e.target.closest('[data-r]'); if(!b) return; LSs('mus.saveAll',b.dataset.r); strip(''); W.onclick=null; }; }
+setTimeout(()=>{ if(!(window.MusEng&&MusEng.info().live)) askRoom(); },12000);
+// two engines: only a phone with room and speed to spare
+const strong=()=>Q.get('ear2')?Q.get('ear2')==='1':(navigator.hardwareConcurrency||0)>=6&&(navigator.deviceMemory||0)>=8&&RATE>0&&RATE<0.3;
+// he reads faster than the phone follows: said once
+function behind(L){ if(L.warn) return; const b=L.fd.back; if(!L.quiet&&b>10){ L.warn=1; note('تأخّر التصحيح عن قراءتك، ولن يضيع منها شيء. تمهّل، أو قف ليلحق بك.',6000); } else if(L.quiet&&b*RATE>420){ L.warn=1; note('قرأتَ قدرًا كبيرًا. قف الآن ليصحّحه الهاتف، ثم أكمل.',9000); } }
 const simd=()=>{ try{ return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11])); }catch(e){ return false; } };
 
 // ---------- the sound in line ----------
@@ -127,10 +144,10 @@ let MR=null, MY=null, MYU=''; async function light(why){ const c=window.MushafCt
 const f0={};
 
 // ---------- the choice, always at hand: الإعدادات ← التسميع والتصحيح ← وضع التسميع ----------
-function body(){ const w=LSg('mus.mode')||'auto', now=choose(), eng=window.MusEng&&MusEng.info();
+function body(){ const w=LSg('mus.mode')||'auto';
   const cost={live:RATE>LIVE_MAX?'يتأخر في هاتفك كثيرًا عن قراءتك':RATE>0.3?'يتأخر في هاتفك ثانية إلى ثلاث':'يظهر الخطأ بعد الكلمة مباشرة',after:RATE>LIVE_MAX?'الدقة كاملة، والانتظار نحو '+mins(waitFor(RATE))+' لكل دقيقة':'الدقة كاملة، ويظهر الخطأ حين تقف',light:'لا يخبرك بالخطأ. للهاتف الذي لا يشغّل المحرك'};
   const row=(k,t,x)=>'<label class="phm"><input type="radio" name="phmode" value="'+k+'"'+(w===k?' checked':'')+'><span><b>'+t+'</b><small>'+x+'</small></span></label>';
-  return row('auto','تلقائي','يختار البرنامج ما يناسب هاتفك، واختار الآن: '+NAMES[LSg('mus.mode')?((RATE>LIVE_MAX)?'after':'live'):now][0])+['live','after','light'].map(k=>row(k,NAMES[k][0],cost[k])).join('')+(RATE?'<div class="phn">'+(RATE<1?'هاتفك أسرع من الصوت '+cnt(Math.max(1,Math.round(1/RATE)),'مرة واحدة','مرتين','مرات','مرة'):'هاتفك أبطأ من سرعة القراءة')+'.</div>':''); }
+  return row('auto','تلقائي','يختار البرنامج ما يناسب هاتفك، واختار الآن: '+NAMES[auto(RATE)][0])+['live','after','light'].map(k=>row(k,NAMES[k][0],cost[k])).join('')+(RATE?'<div class="phn">'+(RATE<1?'هاتفك أسرع من الصوت '+cnt(Math.max(1,Math.round(1/RATE)),'مرة واحدة','مرتين','مرات','مرة'):'هاتفك أبطأ من سرعة القراءة')+'.</div>':''); }
 let PANEL=null; function draw(){ if(PANEL&&PANEL.isConnected) PANEL.innerHTML=body(); const d=$('phMB'); if(d) d.innerHTML=body(); }
 function panel(){ const sd=$('setD'); if(!sd||PANEL) return; const p=document.createElement('div'); p.className='panel'; p.id='phModeP'; p.innerHTML='<h2>وضع التسميع</h2><div id="phModeB"></div>'; const m=$('modelBox'); m?m.parentNode.insertBefore(p,m):sd.appendChild(p); PANEL=p.lastChild; draw(); }
 document.addEventListener('change',e=>{ if(e.target&&e.target.name==='phmode'){ const v=e.target.value; LSs('mus.told.'+v,null); setMode(v); } });
@@ -152,7 +169,7 @@ async function run(){ if(busy) return; const E=window.MusEng, B=$('phB'); busy=t
   finally{ busy=false; draw(); } }
 function open(){ const d=dlg(); if(!d.open) d.showModal(); return run(); }
 function button(){ const g=document.querySelector('#toolsD .tgrid'); if(!g||$('phBtn')) return; const b=document.createElement('button'); b.id='phBtn'; b.type='button'; b.textContent='اختبر هاتفك'; b.onclick=()=>setTimeout(open,30); g.appendChild(b); panel(); }
-window.Phone={open,last:()=>LAST,mode:()=>choose(),before,failed,feeder,used,rate:()=>RATE,little,tight,saveAll(){ LSs('mus.saveAll','1'); },note,progress,clear:()=>{ clearTimeout(stripT); strip(''); },openModes,light,slow:+Q.get('slow')||0,none:Q.get('noeng')==='1'};
+window.Phone={later,fetchOk,old,full,strong,behind,open,last:()=>LAST,mode:()=>choose(),before,failed,feeder,used,rate:()=>RATE,little,tight,saveAll(){ LSs('mus.saveAll','1'); },note,progress,clear:()=>{ clearTimeout(stripT); strip(''); },openModes,light,slow:+Q.get('slow')||0,none:Q.get('noeng')==='1'};
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',button); else button();
 if(/[?&]phone=1/.test(location.search)) addEventListener('load',()=>{ let n=0; const t=setInterval(()=>{ if((window.MusEng&&MusEng.D())||++n>200){ clearInterval(t); open(); } },150); });
 })();
