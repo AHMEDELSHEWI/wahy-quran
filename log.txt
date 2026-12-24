@@ -1,0 +1,39 @@
+from https://ahmedelshewi.github.io/wahy-quran/musahhih/ pageturn.js?v=4
+program ready 1132 ms
+=== reader
+  ok   swipe 18 px, 50 ms  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe 20 px, 400 ms  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe 30 px, 120 ms  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe 45 px, 1200 ms  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe 120 px, 60 ms  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe 330 px, 250 ms  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe 330 px, 1800 ms  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe slanting 60/42 px  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe one jump of 40 px  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe at once 2 moves  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe begins 10 px down, then sideways  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe taken by the browser in the middle  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe rests 0.4 s, then sideways  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe right after a push upwards  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   swipe screen slightly enlarged (1.1)  [صفحة ٥٠ من ٦٠٤ > صفحة ٥١ من ٦٠٤ > صفحة ٥٠ من ٦٠٤]
+  ok   a tap that shakes 3 px turns nothing  [صفحة ٥٠ من ٦٠٤]
+  ok   nothing left moved
+=== huffaz
+  ok   swipe 18 px, 50 ms  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe 20 px, 400 ms  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe 30 px, 120 ms  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe 45 px, 1200 ms  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe 120 px, 60 ms  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe 330 px, 250 ms  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe 330 px, 1800 ms  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe slanting 60/42 px  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe one jump of 40 px  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe at once 2 moves  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe begins 10 px down, then sideways  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe taken by the browser in the middle  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe rests 0.4 s, then sideways  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe right after a push upwards  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   swipe screen slightly enlarged (1.1)  [سورة البقرة، صفحة ١٠ > سورة البقرة، صفحة ١١ > سورة البقرة، صفحة ١٠]
+  ok   a tap that shakes 3 px turns nothing  [سورة البقرة، صفحة ١٠]
+errors on the page: none
+FAILED: 0
