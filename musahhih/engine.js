@@ -621,7 +621,7 @@
       this.code = code; this.codes = codes; this.sym = Int32Array.from(sym); this.ai = Int32Array.from(ai); this.gi = Int32Array.from(gi);
       const idx = new Map(), s = this.sym;
       for (let p = 0; p + 4 <= s.length; p++) { const key = ((s[p] * 64 + s[p + 1]) * 64 + s[p + 2]) * 64 + s[p + 3]; let l = idx.get(key); if (!l) idx.set(key, l = []); l.push(p); }
-      this.idx = idx; this.start = Uint8Array.from(ayat, a => a.a === 1 && a.s > 0 ? 1 : 0);
+      this.idx = idx; this.start = Uint8Array.from(ayat, a => a.a === 1 && a.s > 0 ? 1 : 0); this.sura = Uint8Array.from(ayat, a => Math.max(0, a.s));
     }
     symbols(groups) { return groups.map(g => this.codes.get(g[0]) || 0); }
     // q: heard symbols; prior: global ayah index to prefer when several places fit equally
@@ -632,14 +632,14 @@
         for (let k = 0; k < this.start.length; k++) {
           if (!this.start[k]) continue; const s0 = this.first[k], s1 = Math.min(this.sym.length, s0 + Math.ceil(q.length * 1.4) + 8);
           const al = alignPrefix(this.sym.subarray(s0, s1), q, true, 0, true); const used = q.length - al.predStart - (al.tail || 0);
-          if (al.k < 4 || used < 5 || al.pairs[0] < 0 || al.pairs[1] < 0) continue; const norm = al.matches / Math.max(used, al.k);
+          const O = OPENS.has(this.sura[k]), hd = O ? (al.pairs[0] >= 0) + (al.pairs[1] >= 0) + (al.pairs[2] >= 0) : 0; if (al.k < 4 || used < 5 || (O ? hd < 2 : al.pairs[0] < 0 || al.pairs[1] < 0)) continue;   // the first of the letters may be lost at the edge of what was listened to const norm = al.matches / Math.max(used, al.k);
           C.push({ ai: k, g: 0, predStart: al.predStart, norm, score: al.score, ambiguous: false, start: true });
         }
         C.sort((x, y) => y.score - x.score); const best = C[0], sec = C[1];
         if (best && best.norm >= 0.75) {
           if (!sec || best.score - sec.score >= 3) return best;
           // «الٓمٓ» opens six surahs: the one on the page he has before him
-          if (prior != null && best.norm >= 0.8 && best.score >= 6) { const T = C.filter(c => best.score - c.score < 3 && Math.abs(c.ai - prior) <= 40); if (T.length === 1) return T[0]; }
+          if (prior != null && best.norm >= 0.8 && best.score >= 6) { const T = C.filter(c => best.score - c.score < (OPENS.has(this.sura[c.ai]) ? 5 : 3) && c.norm >= 0.7 && Math.abs(c.ai - prior) <= 40); if (T.length === 1) return T[0]; }
           if (q.length >= 20 && prior != null) { const tied = C.filter(c => best.score - c.score < 3).sort((x, y) => Math.abs(x.ai - prior) - Math.abs(y.ai - prior)); return tied[0]; }
           return null;   // several surahs begin alike: wait for more words
         }
@@ -743,6 +743,7 @@
       if (al.k < n || m < Math.max(n > 2 ? 2 : 1, n * 0.5)) return null;
       return { ai: j, from: Math.max(S.base, (inp.t0 - inp.lead + 2 * dec.times[cs[p0]]) * HOP - 0.2 * SR) };
     }
+    letters(ai) { const a = this.ayat[ai]; return !!a && OPENS.has(a.s) && (a.a === 1 || a.s === 42 && a.a === 2) && this.info(ai).word.filter(w => w === 0).length >= 5; }
     // the place was left before it was sure: what was kept there was not said there
     unsaid() { const L = [...this.held, ...this.wait]; if (L.length) this.left = L; for (const [ai, w] of L) { const h = this.saidW.get(this.key(ai)); if (h) h.delete(w); } if (this.held.length) this.saidT = Math.min(this.saidT, this.sure); if (this.wait.length) this.saidT = Math.min(this.saidT, this.sureW); this.held = []; this.wait = []; this.same = this.doubt = 0; }
     lost() { this.unsaid(); this.far = 8; const S = this.stream; this.mode = 'search'; this.gone = { ai: this.ai, ayS: this.ayS, ayG0: this.ayG0 || 0, c: this.c }; this.f0 = Math.max(S.base, S.end - 6 * SR); }
@@ -776,7 +777,8 @@
       const S = this.stream, out = { mode: this.mode, events: [] };
       const from = this.mode === 'search' ? Math.max(this.f0, S.end - this.far * SR) : this.f0;
       if (S.end - from < 0.6 * SR) return out;
-      const inp = S.window(from, this.mode === 'search' ? S.end : from + ((S.end - from) > 14 * SR ? 14 : (S.end - from) > 8 * SR ? 10 : 6) * SR), t0 = performance.now();
+      const letters = this.mode !== 'search' && this.c === 0 && this.letters(this.ai);   // «الٓمٓصٓ» alone may last twelve seconds and more: one word, heard whole
+      const inp = S.window(from, this.mode === 'search' ? S.end : from + (letters && (S.end - from) > 14 * SR ? 19 : (S.end - from) > 14 * SR ? 14 : (S.end - from) > 8 * SR ? 10 : 6) * SR), t0 = performance.now();
       const r = await this.run(inp.data, inp.T, inp);
       out.ms = performance.now() - t0; out.lag = (S.end - inp.end) / SR; out.audioEnd = inp.end / SR; out.winSec = (inp.end - from) / SR;
       this.slow = out.lag > 1.5 ? this.slow + 1 : 0; out.slow = this.slow >= 3;
@@ -847,7 +849,7 @@
         const lw = I.word[total - 1], k2 = this.cc + al2.k, rem = total - k2, got = w => { let n = 0, h = 0; for (let i = 0; i < total - this.cc && this.cc + i < total; i++) if (I.word[this.cc + i] === w) { n++; if (i < al2.k && al2.pairs[i] >= 0 && ref[i] === pred[al2.pairs[i]]) h++; } return n ? h / n : 0; };
         let e2 = -1; for (let i = al2.k - 1; i >= 0; i--) if (al2.pairs[i] >= 0) { e2 = al2.pairs[i]; break; }
         const over = PG.length - 1 - e2;
-        const inLast = I.word[k2 - 1] === lw, before = I.word[this.cc] === lw || got(lw - 1) >= 0.7, some = inLast && got(lw) >= 0.5 && before, missed = !inLast && I.word[k2 - 1] === lw - 1 && I.word[k2] === lw && before && over >= Math.max(2, rem / 2);
+        const inLast = I.word[k2 - 1] === lw, before = lw === 0 ? got(0) >= 0.5 : I.word[this.cc] === lw || got(lw - 1) >= 0.7, some = inLast && got(lw) >= 0.5 && before, missed = !inLast && I.word[k2 - 1] === lw - 1 && I.word[k2] === lw && before && over >= Math.max(2, rem / 2);
         const still = (silent && gT1(PG.length - 1) <= endOut - this.margin) || endOut - gT1(PG.length - 1) >= 70; let to = -1;
         if (((inLast && before) || missed) && (still || final) && over <= rem + 2) to = Math.min(PG.length - 1, e2 + rem);
         else if (((inLast && before) || missed) && over >= 5 && this.ayat[this.ai + 1] && this.ayat[this.ai + 1].s === I.ay.s) {   // the next ayah has begun
@@ -895,7 +897,7 @@
         const kk = this.key(this.ai);
         // the ayah is over, and most of it was heard: a word of it that was passed over or not heard for sure is no longer a secret; it shows with its verdict
         if (this.ai !== this.isti && this.ai !== this.basm) { let h = this.saidW.get(kk); if (!h) this.saidW.set(kk, h = new Set()); const w0 = I.word[this.ayG0 || 0], nW = I.word[total - 1] + 1, L = []; let c = 0; for (let w = w0; w < nW; w++) if (h.has(w)) c++; else L.push(w);
-          if (L.length && (c >= (nW - w0) / 2 || nW === 1 && al.matches >= Math.max(2, total * 0.4))) { const X = L.map(w => (h.add(w), [this.ai, w, 1])); if (this.doubt) this.held.push(...X); else out.said = (out.said || []).concat(X); } }
+          if (L.length && (c >= (nW - w0) / 2 || nW === 1 && Math.max(al.matches, al2 ? al2.matches : 0) >= Math.max(2, total * 0.4))) { const X = L.map(w => (h.add(w), [this.ai, w, 1])); if (this.doubt) this.held.push(...X); else out.said = (out.said || []).concat(X); } }
         const endAbs = lastPred >= 0 ? absOf(gT1(lastPred) + 1) : S.end;
         // the whole ayah's sound, kept before it is forgotten: for the second, whole-ayah judgement and for «اسمع نفسك»
         let audio = null; { const a0 = Math.max(S.base, (this.ayS ?? S.base) - 0.3 * SR), a1 = Math.min(S.end, endAbs + 0.3 * SR, lastPred >= 0 && lastPred + 1 < PG.length && gT0(lastPred + 1) - gT1(lastPred) >= 15 ? Math.max(endAbs, absOf(gT0(lastPred + 1)) - 0.04 * SR) : S.end);
@@ -915,7 +917,7 @@
       } else if (final && this.c > 0 && (this.ayS ?? S.base) >= S.base) {   // he stopped inside the ayah: its sound so far, for the same second judgement
         const a0 = Math.max(S.base, (this.ayS ?? S.base) - 0.3 * SR), audio = new Float32Array(Math.max(0, S.end - a0)); for (let i = 0; i < audio.length; i++) audio[i] = S.sample(a0 + i);
         out.events.push({ t: 'part', ai: this.ai, audio, g0: this.ayG0 || 0, read: { g1: this.c, mid: I.word[this.c - 1] === I.word[this.c] } });
-      } else if (S.end - this.f0 > (ge > c0 ? 40 : 12) * SR && inp.end - this.f0 > 8 * SR) { this.f0 = S.end - 9 * SR; this.cc = this.c; this.moved = true; }
+      } else if (S.end - this.f0 > (ge > c0 ? 40 : letters ? 21 : 12) * SR && inp.end - this.f0 > 8 * SR) { this.f0 = S.end - 9 * SR; this.cc = this.c; this.moved = true; }
       return out;
     }
   }
