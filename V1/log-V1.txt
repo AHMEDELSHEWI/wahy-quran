@@ -1,16 +1,15 @@
-sfull new state {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
-sfull new {"said":53,"shown":53,"unread":[],"early":[],"missed":[],"d50":0.5,"d90":3.9,"d99":8.54,"gone":0}
-sfull new pages [] end {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
-sfull new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
-    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
-    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
-    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
-    at http://12
-warsh new state {"page":562,"view":"imgriw","hidden":true,"wm":true,"bad":[3,5,10,11,12],"live":false,"riw":"warsh"}
-warsh new {"said":26,"shown":26,"unread":[],"early":[],"missed":[],"d50":0.44,"d90":3.14,"d99":4.14,"gone":0}
-warsh new pages [] end {"page":562,"view":"imgriw","hidden":true,"wm":true,"bad":[3,5,10,11,12],"live":false,"riw":"warsh"}
-warsh new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
-    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
-    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
-    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
-    at http://12
+khalaf_an_hamza-imgriw-2 {"view":"imgriw","page":2,"ink":1,"o":[0.638,0.415,0.666,0.452],"n":2,"pw":3}
+khalaf_an_hamza-imgriw-3 {"view":"imgriw","page":50,"ink":1,"o":[0.845,0.184,0.887,0.243],"n":2,"pw":3}
+khalaf_an_hamza-imgriw-7 {"view":"imgriw","page":151,"ink":1,"o":[0.727,0.176,0.801,0.234],"n":2,"pw":4}
+khalaf_an_hamza-imgriw-10 {"view":"imgriw","page":208,"ink":1,"o":[0.842,0.115,0.887,0.173],"n":2,"pw":3}
+khalaf_an_hamza-imgriw-11 {"view":"imgriw","page":221,"ink":1,"o":[0.735,0.521,0.774,0.578],"n":2,"pw":3}
+khalaf_an_hamza-imgriw-12 {"view":"imgriw","page":235,"ink":1,"o":[0.764,0.651,0.806,0.708],"n":2,"pw":3}
+khalaf_an_hamza-imgriw-13 {"view":"imgriw","page":249,"ink":1,"o":[0.745,0.184,0.802,0.241],"n":2,"pw":4}
+khalaf_an_hamza-imgriw-14 {"view":"imgriw","page":255,"ink":1,"o":[0.72,0.294,0.77,0.351],"n":2,"pw":3}
+khalaf_an_hamza-imgriw-15 {"view":"imgriw","page":262,"ink":1,"o":[0.831,0.179,0.875,0.236],"n":2,"pw":3}
+khalaf_an_hamza-imgriw-19 {"view":"imgriw","page":305,"ink":1,"o":[0.622,0.183,0.793,0.24],"n":1,"pw":5}
+khalaf_an_hamza-imgriw-20 {"view":"imgriw","page":312,"ink":1,"o":[0.828,0.415,0.878,0.472],"n":1,"pw":2}
+khalaf_an_hamza-imgriw-26 {"view":"imgriw","page":367,"ink":1,"o":[0.726,0.121,0.793,0.18],"n":1,"pw":3}
+khalaf_an_hamza-imgriw-27 {"view":"imgriw","page":377,"ink":1,"o":[0.751,0.118,0.81,0.176],"n":1,"pw":2}
+khalaf_an_hamza-imgriw-28 {"view":"imgriw","page":385,"ink":1,"o":[0.704,0.585,0.782,0.642],"n":1,"pw":3}
+khalaf_an_hamza-imgriw-29 {"view":"imgriw","page":396,"ink":1,"o":[0.824,0.587,0.868,0.645],"n":2,"pw":3}
