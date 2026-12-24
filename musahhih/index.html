@@ -23,8 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.9 "Noto Naskh Ar
 header{background:var(--green);color:#fff;padding:14px 16px}
 header h1{margin:0;font-size:30px;line-height:1.3}
 header p{margin:4px 0 0;font-size:16px;opacity:.92}
-main{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}   /* one column: the second one stood empty, and the page sat to one side of a wide screen */
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 button,select,input[type=number]{font:inherit;font-size:17px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:4px 14px}
 button{cursor:pointer}
@@ -134,7 +133,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .page.pg-img{padding:6px;background:#fff}
 .pload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6b5d38;font-size:15px;pointer-events:none}.ov{position:absolute;inset:0;pointer-events:none}.ov i{position:absolute;border-radius:4px}.ov canvas.hmc{position:absolute;left:0;top:0;width:100%;height:100%}.ov .hmw{position:absolute;left:0;right:0;top:46%;text-align:center;font-weight:400;font-size:15px;color:#6b5d38;opacity:0;animation:hmw 0s .7s forwards}@keyframes hmw{to{opacity:1}}
 /* the wrong letters only: a colour laid over the page with 'lighten' turns the dark ink red (or amber) and leaves the paper as it is */
-.ov .lr,.ov .ly,.ov .lw,.ov .lm{border-radius:0;mix-blend-mode:lighten}.ov .lr{background:#d0101e}.ov .ly{background:#e08a00}.ov .lw{background:#0b57b0}.ov .lm{background:#7a2bb5}
+.ov .lr,.ov .ly,.ov .lw,.ov .lm{border-radius:0;mix-blend-mode:lighten}.ov .lr{background:#d0101e}.ov .ly{background:#e08a00}.ov .lw{background:#0b57b0}.ov .lm{background:#7a2bb5}.ov canvas.tjk{position:absolute;inset:0;width:100%;height:100%}
 .ov .mr{background:rgba(200,16,46,.28);box-shadow:inset 0 -3px 0 #c8102e}.ov .my{background:rgba(255,184,0,.32);box-shadow:inset 0 -3px 0 #d88a00}
 .ov .md{background:rgba(46,158,74,.22)}.ov .mc{background:rgba(46,158,74,.38);box-shadow:inset 0 -3px 0 #2e9e4a}.ov .ms{background:transparent;box-shadow:none;border-radius:0}
 .ov .mh{background:var(--paper,#fbfaf7);border-radius:0}.ov.hfaint .mh{opacity:.82}.ov .mb svg{width:100%;height:100%;display:block;overflow:visible}.ov .mb .o{fill:var(--paper,#fbfaf7);stroke:#3d3d3d;stroke-width:2.2}.ov .mb .i{fill:none;stroke:#3d3d3d;stroke-width:1.1}.ov .mb .fl{fill:var(--paper,#fbfaf7);stroke:#3d3d3d;stroke-width:1.3}.ov .mb .lf{fill:none;stroke:#3d3d3d;stroke-width:1.4;stroke-linecap:round}.ov .mb text{font:bold 19px 'Amiri','Amiri Quran Local',serif;fill:#2b2b2b;text-anchor:middle;dominant-baseline:middle}.ov .mg{background:#e4e1da;border-radius:0}
@@ -432,7 +431,7 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 <div class="small" id="mdlHint">مرة واحدة فقط: <a href="https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx">نزّل ملف المحرك (٢٣ ميغابايت)</a>، ثم اختره هنا، فيُحفظ في جهازك ولا تحتاجه مرة أخرى.</div>
 <div id="exactState" class="small"></div>
 <div class="small" style="margin-top:10px"><b>ملف قراءات خاص (اختياري):</b> <label class="btn" style="display:inline-block;cursor:pointer;padding:2px 10px;border:1px solid var(--line);border-radius:8px">اختر ملف القراءات<input type="file" id="qfile" style="display:none"></label> <span id="qState"></span><br>القراءات وأبياتها تظهر من دونه. وهو لمن عنده ملف «الشامل» وشرح «تقريب المعاني»، ويبقى على جهازه وحده.</div>
-<div style="margin-top:8px"><label class="file">اختر ملف المحرك<input id="model" type="file" accept=".onnx,application/octet-stream"></label></div>
+<div style="margin-top:8px" id="mdlPick"><label class="file">اختر ملف المحرك<input id="model" type="file" accept=".onnx,application/octet-stream"></label></div>
 </div>
 <div class="panel">
 <h2>التسميع المباشر</h2>
@@ -464,10 +463,10 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 <script src="awjuh.js?v=1"></script><script src="riwaya.js?v=22"></script><script src="mqcut.js?v=4"></script>
 <script src="vec1405.js?v=8"></script><script src="wordmap.js?v=51"></script><script src="hidemap.js?v=31"></script><script src="riwpage.js?v=21"></script>
 <script src="pageturn.js?v=3"></script><script src="mushafs.js?v=35"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=3"></script>
-<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="adawat.js?v=19"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=14"></script><script src="gharib.js?v=7"></script>
+<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="adawat.js?v=19"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=7"></script>
 <script src="wordrules.js?v=4"></script><script src="shafii.js?v=5"></script><script src="cutter.js?v=86"></script>
 <script src="tafscan.js?v=111"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=9"></script><script src="myfiles.js?v=3"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
-<script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="himma.js?v=24"></script><script src="morph.js?v=5"></script><script src="fawaid.js?v=21"></script><script src="jam.js?v=57"></script><script src="pubreadings.js?v=1"></script><script src="waqf.js?v=10"></script>
+<script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="himma.js?v=25"></script><script src="morph.js?v=5"></script><script src="fawaid.js?v=21"></script><script src="jam.js?v=57"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -1054,7 +1053,7 @@ async function qLoadFile(f){
 }
 document.addEventListener('change',async e=>{ const i=e.target; if(!i||!(i.id==='qfile'||i.classList.contains('qf'))) return; const ok=await qLoadFile(i.files[0]); i.value=''; if(ok&&$('wd').open&&WD) openWord(WD[0],WD[1]); });
 idbGet('qiraat').then(t=>{ if(t) try{ setQir(JSON.parse(t)); }catch(e){} if(!QIR) qShow(); });
-let PUBR=null, PUBP=null; const pubMatn=k=>fetch('data/mutun/'+k+'.json?v=3').then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); });
+let PUBR=null, PUBP=null; const pubMatn=k=>fetch('data/mutun/'+k+'.json?v=4').then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); });
 function pubLoad(){ return PUBP||(PUBP=Promise.all([Jam._.load(Jam._.fsg||'data/jam.json?v=14'),pubMatn('shatibiyya'),pubMatn('durrah')]).then(([jam,S,Du])=>{ PUBR=PubReadings.make({JamCore,jam,mutun:{shatibiyya:S,durrah:Du},ayah:(s,x)=>idx[s+':'+x],suraName:s=>D.names[s-1]}); }).catch(e=>{ PUBP=null; throw e; })); }
 function pubHTML(a,wi){ const here=wi>=0?PUBR.pubReadings(a.s,a.a,{w:wi}):null, on=here&&!here.none, rest=PUBR.pubReadings(a.s,a.a,on?{notW:wi}:{});
   let h='<h3>القراءات العشر'+(on?' في هذه الكلمة':' في هذه الآية')+'</h3>'+PUBR.html(on?here:rest,esc);
@@ -1271,7 +1270,19 @@ function drawOverlay(){ if(IMGSET[view]&&IMGSET[view].vec){ vecOverlay(); return
   if(RHNOW) h='<canvas class="hmc"></canvas>'+h; else
   // the text is hidden but this page's lines could not be read: the whole page is covered, so no word can show
   if(hidden&&!pageItems(view,page)) h='<i class="mh" style="left:0;top:0;width:100%;height:100%"></i>'+h;
-  ov.classList.toggle('hfaint',!!hidden&&HLVL()==='faint'); ov.innerHTML=h; if(RHNOW) try{ if(RHNOW.r){ riwCover(ov.querySelector('.hmc'),im,RHNOW.r); setTimeout(riwHideAhead,300); } else riwDraft(ov.querySelector('.hmc'),im,RHNOW); }catch(e){ console.warn(e); const c=ov.querySelector('.hmc'); if(c) c.style.background='var(--paper,#fbfaf7)'; } else riwHideSoon(); try{ AS.after(); }catch(e){} try{ window.FILL&&FILL(); }catch(e){} }
+  ov.classList.toggle('hfaint',!!hidden&&HLVL()==='faint'); ov.innerHTML=h; if(view==='imgtaj'&&!hidden) try{ tajInk(im,ov); }catch(e){} if(RHNOW) try{ if(RHNOW.r){ riwCover(ov.querySelector('.hmc'),im,RHNOW.r); setTimeout(riwHideAhead,300); } else riwDraft(ov.querySelector('.hmc'),im,RHNOW); }catch(e){ console.warn(e); const c=ov.querySelector('.hmc'); if(c) c.style.background='var(--paper,#fbfaf7)'; } else riwHideSoon(); try{ AS.after(); }catch(e){} try{ window.FILL&&FILL(); }catch(e){} }
+// the mutashabihat on the tajweed mushaf: only the black ink of the word turns violet; the letters that carry a ruling keep their own colour
+// (laying violet over the word changed the red of the madd and washed the rest). A pixel counts as black ink when it is dark and colourless, or
+// within two pixels of such a one (the soft edge of the letter), so the grey letters and the coloured ones are left as printed
+function tajInk(im,ov){ const L=[...ov.querySelectorAll('i.lm')]; if(!L.length) return; const W=im.naturalWidth, H=im.naturalHeight, key=im.src+'|'+L.map(e=>e.getAttribute('style')).join('|'); if(ov.__tj&&ov.__tj.key===key){ L.forEach(e=>e.remove()); ov.prepend(ov.__tj.cv); return; } const src=document.createElement('canvas'); src.width=W; src.height=H; const sx=src.getContext('2d',{willReadFrequently:true}); sx.drawImage(im,0,0);
+  const cv=document.createElement('canvas'); cv.className='tjk'; cv.width=W; cv.height=H; const cx=cv.getContext('2d'), C=[0x7a,0x2b,0xb5];
+  for(const el of L){ const s=el.style, x=Math.max(0,Math.floor(parseFloat(s.left)/100*W)), y=Math.max(0,Math.floor(parseFloat(s.top)/100*H)), w=Math.min(W-x,Math.ceil(parseFloat(s.width)/100*W)), h=Math.min(H-y,Math.ceil(parseFloat(s.height)/100*H)); if(w<1||h<1) continue;
+    const I=sx.getImageData(x,y,w,h), d=I.data, n=w*h, lum=new Uint8Array(n), ch=new Uint8Array(n); let m=new Uint8Array(n);
+    for(let k=0;k<n;k++){ const r=d[4*k], g=d[4*k+1], b=d[4*k+2]; lum[k]=(r+g+b)/3; ch[k]=Math.max(r,g,b)-Math.min(r,g,b); m[k]=lum[k]<80&&ch[k]<45?1:0; }
+    for(let t=0;t<2;t++){ const e=m.slice(); for(let k=0;k<n;k++) if(m[k]){ const c=k%w; if(c) e[k-1]=1; if(c<w-1) e[k+1]=1; if(k>=w) e[k-w]=1; if(k<n-w) e[k+w]=1; } m=e; }
+    for(let k=0;k<n;k++){ if(!m[k]||ch[k]>=60){ d[4*k+3]=0; continue; } const q=Math.max(0,Math.min(1,(lum[k]-36)/219)); for(let c=0;c<3;c++) d[4*k+c]=C[c]+(255-C[c])*q; d[4*k+3]=255; }
+    cx.putImageData(I,x,y); el.remove(); }
+  ov.prepend(cv); ov.__tj={key,cv}; }
 let XM=null;
 // graduated hiding (his ask Dec 21, as in «بركة»): full cover, faded text, or only the first letters of each word (chosen in fawaid.js)
 const HLVL=()=>{ try{ return localStorage.getItem('mus.hideLvl')||'full'; }catch(e){ return 'full'; } };
@@ -2621,7 +2632,7 @@ $('asBtn').onclick=()=>AS.open();
 { const R0=render; render=function(){ const r=R0.apply(this,arguments); try{ AS.after(); }catch(e){} return r; }; }
 $('hintBtn').onclick=()=>Tas.hint();
 $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden; if(!hidden) Tas.finish(); $('hideBtn').setAttribute('aria-pressed',String(hidden)); $('hideBtn').innerHTML=hidden?ICO.eye+'<span>إظهار النص</span>':ICO.eyeoff+'<span>إخفاء النص</span>'; render(); };
-{ const ms=$('modelState'), hint=$('mdlHint'); if(ms&&hint){ const f=()=>{ hint.hidden=/^\s*✓/.test(ms.textContent||''); }; new MutationObserver(f).observe(ms,{childList:true,characterData:true,subtree:true}); f(); } }
+{ const ms=$('modelState'), hint=$('mdlHint'); if(ms&&hint){ const f=()=>{ const ok=/^\s*✓ المحرك جاهز/.test(ms.textContent||''); hint.hidden=/^\s*✓/.test(ms.textContent||''); $('mdlPick').hidden=ok; }; new MutationObserver(f).observe(ms,{childList:true,characterData:true,subtree:true}); f(); } }
 // ---------- start ----------
 (async()=>{
   const EXP=fetch('data/extra.json?v=1'), LAYP=fetch('data/layout1405.json?v=1');
