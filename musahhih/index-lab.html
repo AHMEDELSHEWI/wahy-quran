@@ -481,7 +481,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 let D = null, ayat = [], idx = {}, page = 1, sel = null, audio16 = null, session = null, exact = null, lastErrs = {}, doneUpto = {};
 // SEEN: ayah -> the words he has truly read (Tracker.said). On a hidden page these alone are shown, whatever is known of the ayah's mistakes or of the
 // place being followed (his rule Dec 24: «تظهر كل كلمة قرأتها كلمة كلمة ولا تظهر كل الآية مرة واحدة قبل قراءتها ولا تظهر الآية التي بعدها»)
-let SEEN = {}; const sawWord=(k,w)=>(SEEN[k]||(SEEN[k]=new Set())).add(w), sawAll=(a,to)=>{ const n=to==null?a.u.split(' ').length:wordsDone(a,to); for(let w=0;w<n;w++) sawWord(a.s+':'+a.a,w); };
+let SEEN = {}; window.__LAB={saw:(k,w)=>sawWord(k,w),err:(k,e)=>{ (lastErrs[k]=lastErrs[k]||[]).push(e); },clear:()=>{ SEEN={}; lastErrs={}; },draw:()=>render()}; const sawWord=(k,w)=>(SEEN[k]||(SEEN[k]=new Set())).add(w), sawAll=(a,to)=>{ const n=to==null?a.u.split(' ').length:wordsDone(a,to); for(let w=0;w<n;w++) sawWord(a.s+':'+a.a,w); };
 const T9632 = 'https://shamela.ws/book/9632/', J581 = 'https://shamela.ws/book/581/';
 // verified verses (Shamela verify, wording identical; text as printed there)
 const V = {
@@ -2751,3 +2751,4 @@ async function needExact0(){
 <script>if(/[?&]fill=1/.test(location.search)) document.write('<script src="fill.js?v=20"><\/script>');</script>
 </body>
 </html>
+<script>/* test address only: ?lab=riw:shuba,sel:18:86,hide,saw:18:86,red:18:86:11 */(()=>{const q=new URLSearchParams(location.search).get('lab');if(!q)return;const w=ms=>new Promise(r=>setTimeout(r,ms));(async()=>{for(;;){await w(300);const C=window.MushafCtx,i=document.getElementById('pimg');if(C&&C.D&&C.D()&&C.lay&&C.lay(1)&&i&&i.complete&&i.naturalWidth&&window.__LAB)break;}const C=window.MushafCtx;for(const c of q.split(',')){const [n,...r]=c.split(':'),k=r[0]+':'+r[1],a=C.idx()[k];if(n==='sel')C.select(a);if(n==='hide')C.toggleHide();if(n==='saw')a.u.split(' ').forEach((x,j)=>{if(r[2]==null||j<+r[2])__LAB.saw(k,j)});if(n==='red'){const W=a.u.split(' ');let p=0;for(let j=0;j<+r[2];j++)p+=W[j].length+1;__LAB.err(k,{kind:'replace',sev:'red',uth:r[3]?[p+ +r[3],p+ +r[3]+1]:[p,p+W[+r[2]].length]});}if(n==='go')C.go(+r[0]);if(n==='view')document.querySelector('#views button[data-v='+r[0]+']').click();if(n==='wait')await w(+r[0]);if(n==='st')document.title='LAB '+C.view()+' '+C.riw()+' '+Vec1405.rk()+' p'+C.page()+' words '+C.ayat().filter(x=>x.s>0).reduce((t,x)=>t+x.u.split(' ').length,0);__LAB.draw();await w(600);}if(!/^LAB/.test(document.title))document.title='LAB done '+C.view()+' '+C.riw()+' '+Vec1405.rk();})().catch(e=>document.title='LAB ERR '+e.message)})();</script>
