@@ -1,0 +1,28 @@
+name: bahth-lab
+on: { push: { branches: [ lab-bahth ], paths: [ 'bahth-lab/jobs.json' ] } }
+permissions: { contents: write }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { j: "${{ steps.x.outputs.j }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: bahth-lab }
+      - id: x
+        run: echo "j=$(jq -c . bahth-lab/jobs.json)" >> $GITHUB_OUTPUT
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { j: "${{ fromJSON(needs.list.outputs.j) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1; mkdir -p out; (nproc; grep -m1 'model name' /proc/cpuinfo) > out/log.txt; timeout 780 bash -c "$C" >> out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; tail -c 6000 out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "bahth-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-bahth-${{ matrix.j.n }}

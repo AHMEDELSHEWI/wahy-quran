@@ -155,7 +155,7 @@ const MODES=[['lafz','اللفظ','اكتب كلمة أو جزءًا من آية
 function slimRow(a,W,ws,at,cont){ let l=at!=null?at:Math.min(...ws), r=l; while(ws.has(r+1)&&r-l<5) r++; let n=0; for(let i=l;i<=r;i++) n+=bare(W[i]);
   for(let go=1;go;){ go=0; if(r+1<W.length&&n+bare(W[r+1])<=24){ n+=bare(W[++r]); go=1; } if(l>0&&n+bare(W[l-1])<=24){ n+=bare(W[--l]); go=1; } }
   return '<div role="button" class="res slim" data-k="'+a.s+':'+a.a+'"><div class="q">'+(l?'… ':'')+W.slice(l,r+1).map((w,i)=>ws.has(l+i)?'<mark>'+esc(w)+'</mark>':esc(w)).join(' ')+(r<W.length-1||cont?' …':'')+'</div><div class="p">'+esc(name(a.s))+' '+AR(a.a)+'<br>صفحة '+AR(C().pageOf(a))+'</div></div>'; }
-function openSearch(o){ const d=dialog('adwSrch','البحث في المصحف'), b=d.querySelector('.bd');
+function openSearch(o){ if(!window.Bahth){ const x=document.createElement('script'); x.src='bahth.js?v=1'; x.onload=()=>openSearch(o); document.head.appendChild(x); return; } const d=dialog('adwSrch','البحث في المصحف'), b=d.querySelector('.bd');
   if(!b.dataset.ok){ b.dataset.ok=1;
     b.innerHTML='<input type="search" id="adwQ" placeholder="اكتب كلمة أو جزءًا من آية، أو اسم سورة ورقم آية" aria-label="ابحث في المصحف" autocomplete="off"><div class="chips" id="adwK" style="margin-top:8px"></div><div class="small" id="adwN" style="margin:8px 2px">يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.</div><div id="adwR"></div>';
     let t=0, md='lafz', sq=0; const q=b.querySelector('#adwQ'), K=b.querySelector('#adwK');
@@ -167,26 +167,27 @@ function openSearch(o){ const d=dialog('adwSrch','البحث في المصحف')
     function other(v,R,N){ const my=sq, live=()=>my===sq; b.refit=null;
       if(md==='sual'){ N.textContent=''; window.Sual.run(v,{R,b,d,q,live,run,i:b.ask}); return; }
       if(md==='maraji'){ N.textContent=''; window.Maraji.find(v,R); return; }
-      if(md==='jidhr'){ N.textContent=''; if(!v){ R.innerHTML='<div class="small">اكتب جذرًا بحروفه، أو كلمة من القرآن، فتظهر كل مشتقات جذرها ومواضعها.</div>'; return; } window.Morph.into(R,v,{live,set:r=>{ q.value=r; run(); },list:(box,L)=>{ box.innerHTML=''; b.refit=pager(d,box,L,x=>slimRow(x.a,x.a.u.split(' '),x.ws,x.w),92,()=>q.blur()); }}); return; }
+      if(md==='jidhr'){ N.textContent=''; window.Bahth.into(R,v,{live,set,refit:f=>{ b.refit=f; },list:(box,L,row)=>{ box.innerHTML=''; b.refit=pager(d,box,L,row,92,()=>q.blur()); }}); return; }
       N.textContent='يبحث في كلام «التفسير الميسر» (مجمع الملك فهد) على الآية، لا في لفظها.'; if(!v||mfold(v).length<2){ R.innerHTML=''; return; }
       if(!MN){ R.innerHTML='<div class="small">جارٍ تجهيز البحث بالمعنى، أول مرة فقط: <span id="adwM">٠</span> من ١١٤ سورة</div>'; meanLoad(n=>{ const e=document.getElementById('adwM'); if(e) e.textContent=AR(n); }).then(()=>{ if(live()) run(); },()=>{ if(live()){ R.innerHTML='<div class="small">تعذّر التجهيز الآن. تأكد من الاتصال بالإنترنت.</div><button type="button" class="sec" style="margin-top:8px">أعد المحاولة</button>'; R.querySelector('button').onclick=e=>{ e.stopPropagation(); run(); }; } }); return; }
-      const L=searchMean(v); R.innerHTML=''; if(!L||!L.length){ N.textContent=L?'لا توجد آية بهذا المعنى في كلام «التفسير الميسر». جرّب كلمة أخرى تؤدي المعنى.':'اكتب كلمة أوضح للمعنى الذي تريده.'; return; }
+      const L=Bahth.keep(searchMean(v)); R.innerHTML=Bahth.scope(); if(!L||!L.length){ N.textContent=L?'لا توجد آية بهذا المعنى في كلام «التفسير الميسر». جرّب كلمة أخرى تؤدي المعنى.':'اكتب كلمة أوضح للمعنى الذي تريده.'; return; }
       N.textContent='أقرب الآيات إلى هذا المعنى في كلام «التفسير الميسر»، والأقرب أولًا.';
       b.refit=pager(d,R,L,x=>'<div role="button" class="res slim" data-k="'+x.a.s+':'+x.a.a+'"><div class="q">'+esc(cutA(x.a.u,64))+'</div><div class="p">'+esc(name(x.a.s))+' '+AR(x.a.a)+'<br>صفحة '+AR(C().pageOf(x.a))+'</div></div>',62,()=>q.blur()); }
+    const set=x=>{ q.value=x; q.blur(); run(); };
     function run(){ const v=q.value.trim(), R=b.querySelector('#adwR'), N=b.querySelector('#adwN'); sq++; if(md!=='lafz') return other(v,R,N);
-      if(!v){ N.textContent='يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.'; R.innerHTML=recentHTML(); return; }
+      if(!v){ N.textContent='يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.'; R.innerHTML=Bahth.scope()+recentHTML(); return; }
       const pl=parsePlace(v), ref=pl||parseRef(v); let h=''; if(!ref&&window.Sual&&window.Sual.isQ(v)) h='<div role="button" class="res" data-toask="1"><div class="p">هذا سؤال؟ اضغط لترى جوابه من الكتب</div></div>';
       if(pl) h+=pl.say?'<p class="small">'+pl.say+'</p>':'<div role="button" class="res" data-pg="'+pl.p+'"><div class="p">انتقل إلى '+pl.t+(pl.a?'، صفحة '+AR(pl.p):'')+'</div>'+(pl.a?'<div class="q">'+esc(cutA(pl.a.u,140))+'</div>':'')+'</div>'; else
       if(ref){ const a=C().idx()[ref.s+':'+ref.a]; if(a) h+='<div role="button" class="res" data-k="'+a.s+':'+a.a+'"><div class="p">انتقل إلى '+esc(place(a))+'، صفحة '+AR(C().pageOf(a))+'</div><div class="q">'+esc(cutA(a.u,140))+'</div></div>'; else { const nm=C().D().names[ref.s-1], n=nm&&C().ayat().filter(x=>x.s===ref.s).length; h+='<p class="small">'+(nm?'عدد آيات سورة '+esc(nm)+' '+AR(n)+'.':'عدد سور القرآن ١١٤.')+'</p>'; } }
-      const S=search(v);
-      const cnt=n=>n===1?'آية واحدة':n===2?'آيتين':AR(n)+(n%100>=3&&n%100<=10?' آيات':' آية'); N.textContent=S.n?(S.full&&S.full<S.n?'اللفظ كلمةً كاملة في '+cnt(S.full)+(S.near?'، وما يقاربه في ':'، وجزءًا من كلمة في ')+cnt(S.n-S.full)+'.':'وُجد في '+cnt(S.n)+'.'):(ref?'':norm(v).length<2||soft(norm(v)).length<2?'اكتب حرفًا آخر على الأقل ليبدأ البحث.':'لا توجد آية بهذا اللفظ. جرّب كلمة أقصر أو كلمة أخرى من الآية.');
+      const S=Bahth.lafz(v,search,R,run,set);
+      const cnt=n=>n===1?'آية واحدة':n===2?'آيتين':AR(n)+(n%100>=3&&n%100<=10?' آيات':' آية'); N.textContent=S.n?(S.full&&S.full<S.n?'اللفظ كلمةً كاملة في '+cnt(S.full)+(S.near?'، وما يقاربه في ':'، وجزءًا من كلمة في ')+cnt(S.n-S.full)+'.':'وُجد في '+cnt(S.n)+'.'):(ref?'':norm(v).length<2||soft(norm(v)).length<2?'اكتب حرفًا آخر على الأقل ليبدأ البحث.':'لا توجد آية بهذا اللفظ. جرّب كلمة أقصر أو كلمة أخرى من الآية.'); if(S.note) N.textContent=S.note;
       // many results: one line each, the words around the match and the place beside them
       const many=S.list.length>4;
       const slim=x=>slimRow(x.a,x.W,x.ws,x.at,x.cont);
-      const row=x=>{ if(many) return slim(x); const a=x.a; let txt=x.W.map((w,i)=>x.ws.has(i)?'<mark>'+esc(w)+'</mark>':esc(w));
+      const row=x=>{ if(x.html) return x.html(); if(many) return slim(x); const a=x.a; let txt=x.W.map((w,i)=>x.ws.has(i)?'<mark>'+esc(w)+'</mark>':esc(w));
         const f=x.at!=null?x.at:Math.min(...x.ws); if(x.W.length>26){ const s0=Math.max(0,f-8), s1=Math.min(x.W.length,f+18); txt=(s0?['…']:[]).concat(txt.slice(s0,s1)).concat(s1<x.W.length?['…']:[]); }
         return '<div role="button" class="res" data-k="'+a.s+':'+a.a+'"><div class="q">'+txt.join(' ')+(x.cont?' …':'')+'</div><div class="p">'+esc(place(a))+(x.cont?' وما بعدها':'')+'، صفحة '+AR(C().pageOf(a))+'</div></div>'; }
-      R.innerHTML=h; if(S.list.length) b.refit=pager(d,R,S.list,row,62,()=>q.blur()); else b.refit=null; } b.run=run;
+      R.innerHTML=h; Bahth.bar(R,S); if(S.list.length) b.refit=pager(d,R,S.list,row,62,()=>q.blur()); else b.refit=null; } b.run=run;
   }
   o=o&&o.mode?o:{}; b.ask=o.i!=null?o.i:null; b.mode(o.mode||'lafz'); b.querySelector('#adwQ').value=o.q||''; b.run(); show(d); b.run(); setTimeout(()=>{ const q=b.querySelector('#adwQ'); q.focus(); q.select(); },60); }
 function rememberQ(v){ v=v.trim(); if(!v) return; const L=LS.get('mus.srch',[]).filter(x=>x!==v); L.unshift(v); LS.set('mus.srch',L.slice(0,25)); }
