@@ -50,11 +50,11 @@
     const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(tayOn?'التيسير':'ضمرة'):'١٤٠٥';
     mb.innerHTML=BOOK+'<span></span>'; mb.lastChild.textContent=(r?r+'، ':'')+vs; }
   function sheet(){ const s=$('musS'), on=hasTay()&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'; s.hidden=!on;
-    { let n=$('musN'); if(!n){ n=document.createElement('div'); n.id='musN'; n.style.cssText='padding:2px 10px;font-size:14px;line-height:1.7;color:#3a5a45'; s.after(n);
+    { let n=$('musN'); if(!n){ n=document.createElement('div'); n.id='musN'; n.style.cssText='padding:2px 10px;font-size:13px;line-height:1.5;color:#5a7363'; s.after(n);
         n.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; Riw1405.colour(b.dataset.c); sheet(); try{ MushafCtx.recolour(); }catch(x){} }; }
       const k=window.Vec1405&&Vec1405.rk?Vec1405.rk():'hafs', vv=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset; n.hidden=k==='hafs'||!vv||vv.v!=='imgvec';
-      if(!n.hidden){ const c=Riw1405.colour(), B=(v,t)=>'<button data-c="'+v+'" aria-pressed="'+(c===v)+'">'+t+'</button>';
-        n.innerHTML='<div>ما خالف حفصًا من الكلمات:</div><div class="mrs" role="group" aria-label="لون الكلمات المخالفة لحفص">'+B('red','بالأحمر')+B('black','بالأسود')+'</div><div style="font-size:13px;color:#5b6b63">وتكون سوداء أثناء التسميع وفي نتيجته، فالأحمر فيهما للخطأ وحده. رواية '+Riw1405.LIST[k].nm+' هنا لم يراجعها شيخ مُجاز بعد.</div>'; } }
+      if(!n.hidden){ const c=Riw1405.colour(), B=(v,t)=>'<button data-c="'+v+'" aria-pressed="'+(c===v)+'" style="flex:1;min-height:34px;font-size:14px;font-weight:700;border-radius:999px;padding:2px 8px;'+(c===v?'background:#e3f1e8;border:1px solid #2e9e4a;color:#17603a':'background:#fff;border:1px solid #cfe3d6;color:#3a5a45')+'">'+t+'</button>';
+        n.innerHTML='<div style="display:flex;align-items:center;gap:6px" role="group" aria-label="لون الكلمات المخالفة لحفص"><b style="flex:none">ما خالف حفصًا</b>'+B('red','بالأحمر')+B('black','بالأسود')+'</div><div style="font-size:12.5px">أسود أثناء التسميع، فالأحمر فيه للخطأ وحده. لم يراجع هذه الصفحات شيخ مُجاز بعد.</div>'; } }
     const shown=RS();   /* the highlight shows his choice; while a Taysir file is not on the phone yet, a line over the page says so (index.html tayBar) */
     s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rs===shown)));
     $('musF').hidden=!($('riwPick')&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw');
