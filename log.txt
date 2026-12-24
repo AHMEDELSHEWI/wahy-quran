@@ -1,0 +1,8 @@
+ok   g4 الفهم والتدبرا {"id":"toolsD","box":[431,640],"over":[],"cut":[],"small":0}
+(no window) g4 الفهم والتدبرا tool الموسوعة الموجزة {"none":1,"on":[]}
+ok   g4 الفهم والتدبرا tool وقفات وتدبر {"id":"tdbD","box":[44,640],"over":[],"cut":[],"small":0}
+ok   g4 الفهم والتدبرا tool معاني الكلمات: تعلّم واختبر {"id":"fwGh","box":[189,640],"over":[],"cut":[],"small":0}
+ok   g4 الفهم والتدبرا tool البحث بالجذر والتحليل الصرفي {"id":"adwSrch","box":[265,640],"over":[],"cut":[],"small":0}
+ok   g4 الفهم والتدبرا tool موضوعات السور وتلوين الصفحة بها {"id":"mwD","box":[38,640],"over":[],"cut":[],"small":0}
+errors: none
+FAILED: 0 of 6
