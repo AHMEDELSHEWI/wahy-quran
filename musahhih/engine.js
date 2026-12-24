@@ -5,7 +5,7 @@
   // ---------- log-mel (Whisper / faster-whisper style) ----------
   function hzToMel(f) { const fsp = 200 / 3; if (f < 1000) return f / fsp; return 15 + Math.log(f / 1000) / (Math.log(6.4) / 27); }
   function melToHz(m) { const fsp = 200 / 3; if (m < 15) return m * fsp; return 1000 * Math.exp((Math.log(6.4) / 27) * (m - 15)); }
-  let _filters = null, _cos = null, _sin = null, _win = null;
+  let _filters = null, _win = null;
   function melFilters() {
     if (_filters) return _filters;
     const nb = NFFT / 2 + 1, fft = new Float64Array(nb);
@@ -23,16 +23,33 @@
     return (_filters = W);
   }
   function tables() {
-    if (_cos) return;
-    const nb = NFFT / 2 + 1;
-    _cos = new Float32Array(nb * NFFT); _sin = new Float32Array(nb * NFFT); _win = new Float32Array(NFFT);
-    for (let n = 0; n < NFFT; n++) _win[n] = 0.5 - 0.5 * Math.cos(2 * Math.PI * n / NFFT);
-    for (let k = 0; k < nb; k++) for (let n = 0; n < NFFT; n++) {
-      const a = 2 * Math.PI * k * n / NFFT; _cos[k * NFFT + n] = Math.cos(a); _sin[k * NFFT + n] = Math.sin(a);
-    }
+    if (_win) return;
+    _win = new Float32Array(NFFT); for (let n = 0; n < NFFT; n++) _win[n] = 0.5 - 0.5 * Math.cos(2 * Math.PI * n / NFFT);
   }
+  // the power of the 201 bands of one 400-sample frame. The 400 real samples are taken as 200 complex ones, turned by a transform of
+  // 5, 5, 4 and 2, and put apart again: the same values as summing every band sample by sample (which cost a weak phone more than a tenth
+  // of its time), differing only in the last digits of the arithmetic.
+  const power = (() => { const N = NFFT / 2, RAD = [5, 5, 4, 2]; let S = null, are, aim, bre, bim, ucs, usn;
+    const init = () => { are = new Float64Array(N); aim = new Float64Array(N); bre = new Float64Array(N); bim = new Float64Array(N); S = []; let n = N, s = 1;
+      for (const r of RAD) { const m = n / r, wr = new Float64Array(m * r), wi = new Float64Array(m * r); for (let p = 0; p < m; p++) for (let q = 0; q < r; q++) { const a = -2 * Math.PI * p * q / n; wr[p * r + q] = Math.cos(a); wi[p * r + q] = Math.sin(a); } S.push([r, m, s, wr, wi]); n = m; s *= r; }
+      ucs = new Float64Array(N + 1); usn = new Float64Array(N + 1); for (let k = 0; k <= N; k++) { ucs[k] = Math.cos(2 * Math.PI * k / NFFT); usn[k] = -Math.sin(2 * Math.PI * k / NFFT); } };
+    const C1 = Math.cos(2 * Math.PI / 5), C2 = Math.cos(4 * Math.PI / 5), S1 = Math.sin(2 * Math.PI / 5), S2 = Math.sin(4 * Math.PI / 5);
+    return (fr, pw) => { if (!S) init(); let xr = are, xi = aim, yr = bre, yi = bim; for (let i = 0; i < N; i++) { xr[i] = fr[2 * i]; xi[i] = fr[2 * i + 1]; }
+      for (const [r, m, s, wr, wi] of S) { for (let p = 0; p < m; p++) for (let q = 0; q < s; q++) { const i0 = q + s * p, sm = s * m, o = q + s * r * p, w = p * r;
+          const put = (j, a, b) => { yr[o + s * j] = a * wr[w + j] - b * wi[w + j]; yi[o + s * j] = a * wi[w + j] + b * wr[w + j]; };
+          const a0 = xr[i0], b0 = xi[i0], a1 = xr[i0 + sm], b1 = xi[i0 + sm];
+          if (r === 2) { put(0, a0 + a1, b0 + b1); put(1, a0 - a1, b0 - b1); continue; }
+          const a2 = xr[i0 + 2 * sm], b2 = xi[i0 + 2 * sm], a3 = xr[i0 + 3 * sm], b3 = xi[i0 + 3 * sm];
+          if (r === 4) { const p0 = a0 + a2, q0 = b0 + b2, p1 = a0 - a2, q1 = b0 - b2, p2 = a1 + a3, q2 = b1 + b3, p3 = a1 - a3, q3 = b1 - b3; put(0, p0 + p2, q0 + q2); put(1, p1 + q3, q1 - p3); put(2, p0 - p2, q0 - q2); put(3, p1 - q3, q1 + p3); continue; }
+          const a4 = xr[i0 + 4 * sm], b4 = xi[i0 + 4 * sm], pa = a1 + a4, pb = b1 + b4, ma = a1 - a4, mb = b1 - b4, qa = a2 + a3, qb = b2 + b3, na = a2 - a3, nb = b2 - b3;
+          const ra = a0 + C1 * pa + C2 * qa, rb = b0 + C1 * pb + C2 * qb, ta = a0 + C2 * pa + C1 * qa, tb = b0 + C2 * pb + C1 * qb, ua = S1 * mb + S2 * nb, ub = S1 * ma + S2 * na, va = S2 * mb - S1 * nb, vb = S2 * ma - S1 * na;
+          put(0, a0 + pa + qa, b0 + pb + qb); put(1, ra + ua, rb - ub); put(2, ta + va, tb - vb); put(3, ta - va, tb + vb); put(4, ra - ua, rb + ub); }
+        let t = xr; xr = yr; yr = t; t = xi; xi = yi; yi = t; }
+      for (let k = 0; k <= N; k++) { const i = k % N, j = (N - k) % N, er = (xr[i] + xr[j]) / 2, ei = (xi[i] - xi[j]) / 2, or = (xi[i] + xi[j]) / 2, oi = (xr[j] - xr[i]) / 2, re = er + or * ucs[k] - oi * usn[k], im = ei + or * usn[k] + oi * ucs[k]; pw[k] = re * re + im * im; } }; })();
+  // each of the 80 sums reads only the few bands under it
+  let _span = null; const spans = W => { if (_span) return _span; const nb = NFFT / 2 + 1; _span = new Uint8Array(NMEL * 2); for (let m = 0; m < NMEL; m++) { let a = 0, b = nb; while (a < nb && !W[m * nb + a]) a++; while (b > a && !W[m * nb + b - 1]) b--; _span[2 * m] = a; _span[2 * m + 1] = b; } return _span; };
   function logMel(x) {
-    tables(); const W = melFilters(), nb = NFFT / 2 + 1, pad = NFFT / 2;
+    tables(); const W = melFilters(), Z = spans(W), nb = NFFT / 2 + 1, pad = NFFT / 2;
     const L = x.length, P = new Float32Array(L + 2 * pad);
     for (let i = 0; i < P.length; i++) { let j = i - pad; if (j < 0) j = -j; if (j >= L) j = 2 * (L - 1) - j; P[i] = x[Math.max(0, Math.min(L - 1, j))]; }
     const nFrames = 1 + Math.floor((P.length - NFFT) / HOP) - 1; // drop last frame
@@ -41,14 +58,10 @@
     for (let t = 0; t < nFrames; t++) {
       const o = t * HOP;
       for (let n = 0; n < NFFT; n++) fr[n] = P[o + n] * _win[n];
-      for (let k = 0; k < nb; k++) {
-        let re = 0, im = 0; const b = k * NFFT;
-        for (let n = 0; n < NFFT; n++) { re += fr[n] * _cos[b + n]; im -= fr[n] * _sin[b + n]; }
-        pw[k] = re * re + im * im;
-      }
+      power(fr, pw);
       for (let m = 0; m < NMEL; m++) {
         let s = 0; const b = m * nb;
-        for (let k = 0; k < nb; k++) s += W[b + k] * pw[k];
+        for (let k = Z[2 * m]; k < Z[2 * m + 1]; k++) s += W[b + k] * pw[k];
         const v = Math.log10(Math.max(s, 1e-10)); out[m * nFrames + t] = v; if (v > mx) mx = v;
       }
     }
@@ -184,12 +197,8 @@
   function frameLog(P, o, W, fr, pw) {
     const nb = NFFT / 2 + 1, col = new Float32Array(NMEL);
     for (let n = 0; n < NFFT; n++) fr[n] = P(o + n) * _win[n];
-    for (let k = 0; k < nb; k++) {
-      let re = 0, im = 0; const b = k * NFFT;
-      for (let n = 0; n < NFFT; n++) { re += fr[n] * _cos[b + n]; im -= fr[n] * _sin[b + n]; }
-      pw[k] = re * re + im * im;
-    }
-    for (let m = 0; m < NMEL; m++) { let s = 0; const b = m * nb; for (let k = 0; k < nb; k++) s += W[b + k] * pw[k]; col[m] = Math.log10(Math.max(s, 1e-10)); }
+    power(fr, pw); const Z = spans(W);
+    for (let m = 0; m < NMEL; m++) { let s = 0; const b = m * nb; for (let k = Z[2 * m]; k < Z[2 * m + 1]; k++) s += W[b + k] * pw[k]; col[m] = Math.log10(Math.max(s, 1e-10)); }
     return col;
   }
   class LiveMel {
@@ -1003,5 +1012,5 @@
     for (const e of v) if (e.sev === 'red' && e.uth && !w.some(x => x.uth && x.uth[0] <= e.uth[1] + 1 && x.uth[1] >= e.uth[0] - 1)) { e.sev = 'yellow'; e.once = 1; }
     return v;
   }
-  root.Engine = { VERSION: 37, passes, pickPasses, onePass, look, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 38, passes, pickPasses, onePass, look, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
