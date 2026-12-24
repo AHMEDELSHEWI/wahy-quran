@@ -1,0 +1,11 @@
+// the reference books: where each one's text index is, how the search answers a phrase and spellings, and the leaves of its pages
+const fs=require('fs'), E=encodeURIComponent, J=async(u,t=40000)=>{ for(let i=0;i<3;i++) try{ const r=await fetch(u,{signal:AbortSignal.timeout(t)}); return await r.json(); }catch(e){ if(i===2) throw e; } };
+const pool=async(L,n,f)=>{ let i=0; await Promise.all(Array.from({length:n},async()=>{ while(i<L.length){ const k=i++; try{ await f(L[k],k); }catch(e){ console.log('ERR',JSON.stringify(L[k]).slice(0,80),e.message); } } })); };
+const IT=['book-21273-1','sherhaltiba_a56646ljezery','newi77_yahoo','alfirdwsiy2018_gmail_1928_201809','FP25654','alfirdwsiy2018_gmail_1545_201809','emhaemha','1102Pdf_201804','habeb-elrahman_hotmail','20200927_20200927_1142','noor-book.com_20240527','20231203_20231203_2141','qiraat-ashr','FP166114','FP120354','FP25655','FP29653','WAQ142851','FP66545','FP31087'];
+const ALSO=JSON.parse(fs.readFileSync('musahhih/data/waqf.json','utf8')).books||[]; 
+(async()=>{ const lib=fs.readFileSync('musahhih/index.html','utf8'); const M={};
+ await pool(IT,6,async it=>{ const m=await J('https://archive.org/metadata/'+E(it)); const f=(m.files||[]).map(x=>x.name), dj=f.filter(x=>/_djvu\.txt$/.test(x)).map(x=>x.replace(/_djvu\.txt$/,'')); M[it]={server:m.server,d1:m.d1,d2:m.d2,dir:m.dir,title:m.metadata&&m.metadata.title,dj}; console.log(it,'|',M[it].title,'|',m.server,m.d1,m.d2,m.dir,'\n     ',dj.slice(0,14).join(' ;; ')); });
+ fs.writeFileSync('out/meta.json',JSON.stringify(M));
+ const ask=async(it,doc,q)=>{ const m=M[it], t=Date.now(); const j=await J('https://'+m.server+'/fulltext/inside.php?item_id='+E(it)+'&doc='+E(doc)+'&path='+E(m.dir)+'&q='+E(q)); return {n:(j.matches||[]).length,ms:Date.now()-t,s:(j.matches||[]).slice(0,2).map(x=>x.text.replace(/\s+/g,' ').slice(0,170)+' p'+(x.par[0]&&x.par[0].page)+' b'+(x.par[0]&&(x.par[0].boxes||[]).length))}; };
+ for(const it of ['book-21273-1','newi77_yahoo','1102Pdf_201804']) for(const q of ['الإدغام الكبير','"الإدغام الكبير"','"الادغام الكبير"','الإمالة','الامالة','امالة','إمالة','"باب الإدغام"','سكت','السكت على الساكن','"ملك يوم الدين"','مالك يوم الدين']) try{ const r=await ask(it,M[it].dj[0],q); console.log(it,'<',q,'>',r.n,r.ms+'ms',r.s.join(' || ')); }catch(e){ console.log(it,q,'ERR',e.message); }
+})();
