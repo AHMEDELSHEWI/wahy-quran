@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>sual lab</title>
+<style>body{font:14px/1.5 sans-serif;margin:6px;display:flex;gap:8px;align-items:flex-start;background:#fff}iframe{border:1px solid #999;flex:none}pre{white-space:pre-wrap;margin:0;flex:1;direction:rtl}</style>
+<iframe id="f"></iframe><pre id="o">…</pre>
+<script>
+/* Test page of «اسأل»: drives the program in a frame of a phone's size and writes what each question brought. ?p=page&w=&h=&q=a|b|c or ?set=dev&from=0&n=10 */
+const P=new URLSearchParams(location.search), f=document.getElementById('f'), o=document.getElementById('o'), S=ms=>new Promise(r=>setTimeout(r,ms)); f.width=P.get('w')||384; f.height=P.get('h')||785;
+(async()=>{ let Q=(P.get('q')||'').split('|').filter(Boolean); if(P.get('set')){ const L=await (await fetch(P.get('set')+'.json?x='+Date.now())).json(); Q=L.map(x=>Array.isArray(x)?x[0]:x.q).slice(+P.get('from')||0,(+P.get('from')||0)+(+P.get('n')||10)); }
+ f.src=(P.get('p')||'sual-next.html')+'?page='+(P.get('page')||'10'); let W; for(let i=0;i<120;i++){ await S(500); W=f.contentWindow; try{ if(W.Sual&&W.MushafCtx&&W.MushafCtx.ayat&&W.MushafCtx.ayat()&&W.MushafCtx.ayat().length&&W.__mus) break; }catch(e){} } await S(800); o.textContent='';
+ const err=[]; W.addEventListener('error',e=>err.push(e.message)); const cw=W.console.warn; W.console.warn=(...a)=>{ err.push(a.map(x=>x&&x.message||x).join(' ')); cw.apply(W.console,a); };
+ for(const q of Q.length?Q:['']){ const t=performance.now(); W.Adawat.openSearch({mode:P.get('mode')||'sual',q}); const D=W.document; let i=0; for(;i<+(P.get('t')||160);i++){ await S(250); const b=D.getElementById('sxB'); if(!q||P.get('mode')||(b&&!/جارٍ/.test(b.textContent))) break; } await S(+(P.get('s')||700)); const d=D.getElementById('adwSrch'), x=D.getElementById('sxW'), b=D.getElementById('sxB'), st=W.Sual._.state();
+  const vis=e=>!e.hidden&&e.offsetHeight>0; o.append('■ '+q+'\n['+(st?st.kind:'')+'] '+(x&&x.querySelector('.sxa')?x.querySelector('.sxa').textContent.slice(0,110):'')+'\n'+(b?[...b.children].filter(vis).map(e=>'· '+e.innerText.replace(/\s+/g,' ').slice(0,+(P.get('len')||230))).join('\n'):(x?x.innerText.slice(0,400):''))+'\n«'+Math.round(performance.now()-t)+'ms, over '+(d.scrollHeight-d.clientHeight)+', h '+d.offsetHeight+'»'+(err.length?' ERR '+err.splice(0).join(' / ').slice(0,300):'')+'\n\n'); }
+ o.append('END'); document.title='done'; })();
+</script>
