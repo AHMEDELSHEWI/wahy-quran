@@ -14,10 +14,10 @@
     // a: attributes from the page view for a word drawn over the page (its colour, its opacity)
     const at=(a,n,d)=>{ const m=a&&new RegExp('(?:^| )'+n+'="([^"]*)"').exec(a); return m?m[1]:d; };
     const path=(d,x,y,kx,k,c,a)=>'<path '+(a||(c?'fill="'+c+'" ':''))+'transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+kx.toFixed(6)+' '+k.toFixed(6)+')" d="'+d+'"/>';
-    return async (p,o,load0)=>{ const G=o.G.slice(), L=[]; let font=false;
+    return async (p,o,load0)=>{ const G=o.G.slice(), L=[]; let font=false, any=false;
       const put=g=>{ G.push(g); return G.length-1; };
       for(const l of o.L){ if(!Array.isArray(l[0])||!l.some(g=>g[1]==='w'&&D.words[g[2]+':'+g[3]+':'+g[4]])){ L.push(l); continue; }
-        const old=l.reduce((s,g)=>s+G[g[0]].adv,0), row=[]; let drop=null;   // row: {g, q (shape), adv, draw(x,y,k,sx)}
+        any=true; const old=l.reduce((s,g)=>s+G[g[0]].adv,0), row=[]; let drop=null;   // row: {g, q (shape), adv, draw(x,y,k,sx)}
         for(const g of l){ if(g[1]==='s'&&drop===g[2]+':'+g[3]+':'+g[4]){ drop=null; continue; } const key=g[2]+':'+g[3]+':'+g[4], e=g[1]==='w'?D.words[key]:null, was=G[g[0]];
           if(!e){ row.push({g,q:was,adv:was.adv}); continue; }
           if(e.g){ const q=(await load0(e.g[0])).G[e.g[1]]; row.push({g,q,adv:q.adv,c:col,ch:1}); }
@@ -34,23 +34,27 @@
           return [put(z),...r.g.slice(1)]; })); }
       // the ayah's number stands at the right of its own room
       for(const l of L) if(Array.isArray(l[0])) for(const g of l){ const z=G[g[0]]; if(z.shift){ z.C=z.C.map(C=>C.map((v,i)=>i%3?v:v+z.shift/2)); z.B=z.B.map(b=>[b[0]+z.shift,b[1],b[2]+z.shift,b[3]]); z.b=[z.b[0]+z.shift,z.b[1],z.b[2]+z.shift,z.b[3]]; } }
-      return {L,G,css:font?opt.css||'':'',foot:opt.foot}; }; }
+      return {L,G,css:font?opt.css||'':'',foot:opt.foot&&((W,y)=>opt.foot(W,y,any))}; }; }
+  // the words that differ from Hafs in red or in black, as the reader chose (his ask, Dec 24: «لك الاختيار أن تكون بالأحمر أو تكون بالأسود», for every
+  // riwaya, so it belongs to no one of them). R.red(p), given by the program, says whether page p shows them red now: never while reciting, over a
+  // hidden page or beside the marks of a recitation, where red means a mistake
+  const RED='#c0231a', CK='mus.diffCol'; const colour=v=>{ try{ if(v){ localStorage.setItem(CK,v); return v; } return localStorage.getItem(CK)==='black'?'black':'red'; }catch(e){ return v||'red'; } };
   // a picture of a page (an svg in an <img>) sees none of the page's fonts, so the font goes inside it, and only where a word needs it
   const OPEN={}, b64=u=>{ let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s); };
-  const foot=nm=>(W,y)=>'<text x="'+(W-34)+'" y="'+(y+11).toFixed(1)+'" direction="rtl" text-anchor="start" xml:lang="ar" font-family="system-ui,\'Noto Naskh Arabic\',sans-serif" font-size="33" fill="#555">رواية '+nm+'، لم يراجعها شيخ بعد</text>';
+  const foot=(nm,red)=>(W,y,any)=>(red&&any?'<text x="34" y="'+(y+11).toFixed(1)+'" direction="rtl" text-anchor="end" xml:lang="ar" font-family="system-ui,\'Noto Naskh Arabic\',sans-serif" font-size="33" fill="'+RED+'">الأحمر: ما خالف حفصًا</text>':'')+'<text x="'+(W-34)+'" y="'+(y+11).toFixed(1)+'" direction="rtl" text-anchor="start" xml:lang="ar" font-family="system-ui,\'Noto Naskh Arabic\',sans-serif" font-size="33" fill="#555">رواية '+nm+'، لم يراجعها شيخ بعد</text>';
   function open(key){ const c=LIST[key]; if(!c) return Promise.reject(new Error('riw1405')); const e=OPEN[key]; if(e) return e.q; const o=OPEN[key]={}, get=async u=>{ const r=await fetch(u); if(!r.ok) throw new Error('http '+r.status); return r; };
     o.q=Promise.all([get(c.data).then(r=>r.json()),get(c.font).then(r=>r.arrayBuffer())]).then(async([D,B])=>{ const F=await new FontFace(c.family,B.slice(0)).load(); document.fonts.add(F); o.D=D;
-      return o.v=G0.Vec1405.make(words(D,{foot:foot(c.nm),css:'@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}'})); }).catch(x=>{ delete OPEN[key]; throw x; });
+      const css='@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}', mk=r=>G0.Vec1405.make(words(D,{foot:foot(c.nm,r),mark:r?RED:'',css})); return o.v=[mk(false),mk(true)]; }).catch(x=>{ delete OPEN[key]; throw x; });
     return o.q; }
   const has=k=>!!(LIST[k]&&G0.Vec1405&&G0.Vec1405.ok);
-  const R=G0.Riw1405={words,open,has,LIST,cur:()=>''};
+  const R=G0.Riw1405={words,open,has,LIST,colour,RED,cur:()=>'',red:()=>false};
   if(typeof document==='undefined'||!G0.Vec1405) return;
   // the words of an ayah for the share picture, the names and the bands stay those of Vec1405 itself
   const V=G0.Vec1405, O=Object.assign({},V), k=()=>{ const c=R.cur(); return has(c)?c:''; };
-  for(const f of ['load','layout','page','pic']) V[f]=(...a)=>{ const c=k(); return c?open(c).then(v=>v[f](...a)):O[f](...a); };
-  V.ready=(...a)=>{ const c=k(); if(!c) return O.ready(...a); const v=OPEN[c]&&OPEN[c].v; return v?v.ready(...a):null; };
-  V.trim=(...a)=>{ O.trim(...a); for(const c in OPEN) if(OPEN[c].v) OPEN[c].v.trim(...a); };
-  V.rk=()=>k()||'hafs';
+  for(const f of ['load','layout','page','pic']) V[f]=(...a)=>{ const c=k(); return c?open(c).then(v=>v[+!!R.red(a[0])][f](...a)):O[f](...a); };
+  V.ready=(...a)=>{ const c=k(); if(!c) return O.ready(...a); const v=OPEN[c]&&OPEN[c].v; return v?v[+!!R.red(a[0])].ready(...a):null; };
+  V.trim=(...a)=>{ O.trim(...a); for(const c in OPEN) if(OPEN[c].v) OPEN[c].v.forEach(v=>v.trim(...a)); };
+  V.rk=p=>{ const c=k(); return (c||'hafs')+(c&&p&&R.red(p)?'!':''); };
   // a word that the rawi has otherwise than Hafs, written in his own font (the word sheets, whose books follow Hafs): '' where the two agree
   R.word=(s,a,w)=>{ const c=k(), e=c&&OPEN[c]&&OPEN[c].D&&OPEN[c].D.words[s+':'+a+':'+w]; return e?'<span style="font-family:\''+LIST[c].family+'\'">'+e.t+'</span>':''; };
 })(typeof window!=='undefined'?window:globalThis);

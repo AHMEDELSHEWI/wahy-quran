@@ -10,7 +10,7 @@ button,input{font:inherit;min-height:44px;padding:0 14px;border:1px solid #bbb;b
 <div class="n">نموذج للتجربة برواية شعبة، لم يراجعه شيخ مُجاز بعد، فلا يُعتمد في التلاوة.</div>
 <div id="v" aria-live="polite">جارٍ التحميل…</div>
 <nav><button id="a">السابقة</button><input id="p" inputmode="numeric" aria-label="رقم الصفحة"><button id="b">التالية</button><button id="m" aria-pressed="false">لوّن ما يخالف حفصًا</button></nav>
-<script src="vec1405.js?v=9"></script><script src="riw1405.js?v=3"></script>
+<script src="vec1405.js?v=9"></script><script src="riw1405.js?v=4"></script>
 <script>(async()=>{ const $=i=>document.getElementById(i), q=new URLSearchParams(location.search); let p=Math.min(604,Math.max(1,+q.get('p')||303)), mark=q.get('mark')==='1', turn=0;
   try{ const [D]=await Promise.all([fetch('data/riw1405/shuba.json?v=3').then(r=>r.json()),document.fonts.load('40px "KFGQPC SHOUBA Uthmanic Script"','بِيُوت')]);
     // each colour has a drawer of its own, since the drawer keeps the pages it made

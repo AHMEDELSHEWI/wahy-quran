@@ -50,7 +50,11 @@
     const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(tayOn?'التيسير':'ضمرة'):'١٤٠٥';
     mb.innerHTML=BOOK+'<span></span>'; mb.lastChild.textContent=(r?r+'، ':'')+vs; }
   function sheet(){ const s=$('musS'), on=hasTay()&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'; s.hidden=!on;
-    { let n=$('musN'); if(!n){ n=document.createElement('div'); n.id='musN'; n.className='small'; n.style.cssText='margin:6px 2px;line-height:1.7'; s.after(n); } const k=window.Vec1405&&Vec1405.rk?Vec1405.rk():'hafs', vv=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset; n.hidden=k==='hafs'||!vv||vv.v!=='imgvec'; if(!n.hidden) n.textContent='مصحف المدينة ١٤٠٥ برواية '+Riw1405.LIST[k].nm+' لم يراجعه شيخ مُجاز بعد.'; }
+    { let n=$('musN'); if(!n){ n=document.createElement('div'); n.id='musN'; n.style.cssText='padding:2px 10px;font-size:14px;line-height:1.7;color:#3a5a45'; s.after(n);
+        n.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; Riw1405.colour(b.dataset.c); sheet(); try{ MushafCtx.recolour(); }catch(x){} }; }
+      const k=window.Vec1405&&Vec1405.rk?Vec1405.rk():'hafs', vv=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset; n.hidden=k==='hafs'||!vv||vv.v!=='imgvec';
+      if(!n.hidden){ const c=Riw1405.colour(), B=(v,t)=>'<button data-c="'+v+'" aria-pressed="'+(c===v)+'">'+t+'</button>';
+        n.innerHTML='<div>ما خالف حفصًا من الكلمات:</div><div class="mrs" role="group" aria-label="لون الكلمات المخالفة لحفص">'+B('red','بالأحمر')+B('black','بالأسود')+'</div><div style="font-size:13px;color:#5b6b63">وتكون سوداء أثناء التسميع وفي نتيجته، فالأحمر فيهما للخطأ وحده. رواية '+Riw1405.LIST[k].nm+' هنا لم يراجعها شيخ مُجاز بعد.</div>'; } }
     const shown=RS();   /* the highlight shows his choice; while a Taysir file is not on the phone yet, a line over the page says so (index.html tayBar) */
     s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rs===shown)));
     $('musF').hidden=!($('riwPick')&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw');
