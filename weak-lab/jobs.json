@@ -1,1 +1,1 @@
-[{"n": "ses-b", "c": "node weak-lab/session.js s07"}, {"n": "ses-c", "c": "node weak-lab/session.js s13stop"}, {"n": "ses-d", "c": "node weak-lab/session.js ear2"}]
+[{"n": "ui", "c": "node weak-lab/ui.js"}, {"n": "cap", "c": "node weak-lab/session.js cap,cap3"}, {"n": "up", "c": "node weak-lab/upgrade.js 023150d"}]

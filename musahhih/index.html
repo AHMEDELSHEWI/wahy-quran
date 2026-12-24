@@ -2341,7 +2341,7 @@ function engFree(){ clearTimeout(FREET); if(!(window.Phone&&Phone.little())) ret
 const WORKER={worker:true}; let worker=null, wseq=0, workerMs=0, ENGOPEN=0, ENGMEM=0; const wpend=new Map();
 function startWorker(buf){ return new Promise(res=>{
   const T0=performance.now();
-  let w; try{ w=new Worker('infer-worker.js?v=4'); }catch(e){ return res(false); }
+  let w; try{ w=new Worker('infer-worker.js?v=4'+(/[?&]cap=(\d+)/.test(location.search)?'&cap='+RegExp.$1:'')); }catch(e){ return res(false); }
   const to=setTimeout(()=>{ try{w.terminate()}catch(e){} res(false); },90000);
   w.onerror=()=>{ clearTimeout(to); try{w.terminate()}catch(e){} res(false); };
   w.onmessage=e=>{ const m=e.data;
@@ -2711,7 +2711,7 @@ async function needExact0(){
 }
 }
 </script>
-<script src="ui2.js?v=45"></script>
+<script src="ui2.js?v=46"></script>
 <script>if(/[?&]fill=1/.test(location.search)) document.write('<script src="fill.js?v=20"><\/script>');</script>
 </body>
 </html>

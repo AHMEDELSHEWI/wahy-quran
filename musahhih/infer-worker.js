@@ -1,8 +1,8 @@
 /* مُصحِّح التلاوة — runs the listening model away from the page, so the screen and the microphone never wait for it. */
 // The engine asks for its memory with room to grow to 4 GB. A phone whose browser is a 32-bit program (most cheap and old phones) has not that
 // much room to give, and the engine never started there: the same memory is then asked for with a smaller ceiling. It needs far less than any of them.
-let MEM = null;
-{ const M = WebAssembly.Memory, N = function (d) { let err; for (const top of [65536, 16384, 8192, 4096, 3072]) { if (top > (d.maximum || top) || top < d.initial) continue;
+let MEM = null; const CAP = +new URLSearchParams(location.search).get('cap') || 65536;   // cap= : a test of such a browser
+{ const M = WebAssembly.Memory, N = function (d) { let err; for (const top of [65536, 16384, 8192, 4096, 3072]) { if (top > (d.maximum || top) || top < d.initial || top > CAP) continue;
     try { return MEM = new M(d.maximum ? Object.assign({}, d, { maximum: top }) : d); } catch (e) { err = e; } } throw err || new RangeError('memory'); };
   N.prototype = M.prototype; WebAssembly.Memory = N; }
 const mem = () => { try { return MEM ? MEM.buffer.byteLength : 0; } catch (e) { return 0; } };

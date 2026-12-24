@@ -5,7 +5,7 @@ jobs:
   emu:
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    strategy: { fail-fast: false, matrix: { include: [ {api: 26, abi: x86, mem: 2048}, {api: 28, abi: x86, mem: 2048}, {api: 29, abi: x86, mem: 2048}, {api: 30, abi: x86, mem: 3072}, {api: 30, abi: x86, mem: 1536}, {api: 31, abi: x86_64, mem: 2048}, {api: 34, abi: x86_64, mem: 3072} ] } }
+    strategy: { fail-fast: false, matrix: { include: [ {api: 28, abi: x86, mem: 2048}, {api: 29, abi: x86, mem: 2048}, {api: 30, abi: x86, mem: 3072}, {api: 30, abi: x86, mem: 1536}, {api: 31, abi: x86_64, mem: 2048}, {api: 34, abi: x86_64, mem: 3072} ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,5 +24,5 @@ jobs:
       - if: always()
         env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
         run: |
-          mkdir -p out; for f in out/*.png; do [ -f "$f" ] && convert "$f" -resize 432x -quality 80 "${f%.png}.jpg"; done; rm -f out/*.png
+          mkdir -p out
           mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "weak-emu results" && git push -qf "$TO" HEAD:refs/heads/lab-weak-emu-${{ matrix.api }}-${{ matrix.mem }}
