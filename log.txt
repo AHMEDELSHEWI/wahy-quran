@@ -1,0 +1,56 @@
+api 30 webview ['versionName=83.0.4103.106']
+v27: Performing Streamed Install
+Success
+shot out/01-v27-open.png 414563
+v27 texts 
+new over old: Performing Streamed Install
+Success
+shot out/02-new-open.png 139801
+new texts 
+shot out/03-bars.png 150894
+bars Welcome to Chrome | By using Chrome, you agree to the Google Terms of  | Help make Chrome better by sending usage statistic | Accept &amp; continue
+NOT FOUND ^ ?الإعدادات
+NOT FOUND ^ ?الإعدادات
+NOT FOUND الكتب والعمل دون
+NOT FOUND ملفات كتبي
+shot out/04-my-files.png 301085
+Chrome/ChromeOS/GooglebookOS Additional Terms of S | Google Chrome | Google Chrome | Chrome/ChromeOS/GooglebookOS Additional Terms of S | Last modified: 30 September, 2025 | By using Chrome or ChromeOS, you agree to the Goog | https://policies.google.com/terms | https://policies.google.com/terms | and these Google Chrome and ChromeOS Additional Te | These Google Chrome and ChromeOS Additional Terms  | Your use of certain components of Chrome and Chrom | AVC | THIS PRODUCT IS LICENSED UNDER THE AVC PATENT PORT | HTTPS://WWW.VIA-LA.COM | HTTPS://WWW.VIA-LA.COM | . | Change language or region | English - United States | Close tab | Connection is secure. Site information
+NOT FOUND اختر الملفات|اختر ملفات|اختر
+NOT FOUND ^ ?الإعدادات
+NOT FOUND ^ ?الإعدادات
+NOT FOUND الكتب والعمل دون
+NOT FOUND ملفات كتبي
+shot out/05-my-files.png 150938
+Welcome to Chrome | By using Chrome, you agree to the Google Terms of  | Help make Chrome better by sending usage statistic | Accept &amp; continue
+NOT FOUND اختر الملفات|اختر ملفات|اختر
+NOT FOUND وِردي
+NOT FOUND وِردي
+NOT FOUND أخطائي للمراجعة|أخطائي
+NOT FOUND أخطائي للمراجعة|أخطائي
+NOT FOUND المصحف والرواية
+NOT FOUND المصحف والرواية
+NOT FOUND السورة والجزء والحزب
+NOT FOUND السورة والجزء والحزب
+NOT FOUND البحث في المصحف
+NOT FOUND البحث في المصحف
+NOT FOUND ^ ?الإعدادات
+NOT FOUND ^ ?الإعدادات
+shot out/06-after-backs.png 301650
+shot out/07-offline.png 140792
+offline 
+Back on the page:  bActivity t13} ResumedActivity: ActivityRecord{9ca5bf7 u0 com.android.chrome/org.chromium.
+shot out/08-return.png 139948
+alarms 6
+crashes --------- beginning of system
+--------- beginning of main
+--------- beginning of kernel
+js 12-24 01:53:54.011  5968  5968 I chromium: [INFO:CONSOLE(2257)] "Error: no available backend found. ERR: [wasm] Error: WebAssembly SIMD is not supported in the current environment.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (2257)
+12-24 01:53:55.972  5968  5968 I chromium: [INFO:CONSOLE(2257)] "Error: no available backend found. ERR: [wasm] Error: WebAssembly SIMD is not supported in the current environment.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (2257)
+12-24 01:57:39.650  5968  5968 I chromium: [INFO:CONSOLE(2257)] "Error: no available backend found. ERR: [wasm] Error: WebAssembly SIMD is not supported in the current environment.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (2257)
+12-24 02:01:20.039  8924  8962 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://ahmedelshewi.github.io/favicon.ico" resulted in a network error response: the promise was rejected.", source:  (0)
+12-24 02:01:20.039  8924  8962 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (0)
+12-24 02:01:21.313  8924  8924 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (0)
+12-24 02:01:23.066  8924  8924 I chromium: [INFO:CONSOLE(2257)] "Error: no available backend found. ERR: [wasm] Error: WebAssembly SIMD is not supported in the current environment.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (2257)
+12-24 02:01:40.525  8924  8924 I chromium: [INFO:CONSOLE(2257)] "Error: no available backend found. ERR: [wasm] Error: WebAssembly SIMD is not supported in the current environment.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (2257)
+12-24 02:01:53.056  8924  8924 I chromium: [INFO:CONSOLE(2257)] "Error: no available backend found. ERR: [wasm] Error: WebAssembly SIMD is not supported in the current environment.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (2257)
+
