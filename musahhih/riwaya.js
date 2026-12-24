@@ -47,6 +47,7 @@ window.RiwX = (() => {
   const T4 = 'التوسط (٤ حركات)', Q2 = 'القصر (حركتان)';
   const Y4 = [['qasr', Q2, { m4: [2], m5: [3, 4] }, { c: 'qasr', pick: NSQ }], ['tawassut', T4, { m4: [4], m5: [4, 6] }, { c: 'tawassut', tq: TY, ev: FD5 }]];
   const B22 = ['ومدهم وسط وما انفصل اقصرن ... ألا حز وبعد الهمز واللين أصلا', 'الدرة المضية ٢٢', BK + '7749/4'];
+  const BD12 = ['وَصِلْ ضَمَّ مِيْمِ الْجَمْعِ أَصْلٌ', 'الدرة المضية ١٣', BK + '7749/3'];
   const AWJUH = {
     hafs: [['munfasil', 'المد المنفصل وطريقه', B168, [['tawassut', T4, { m4: [4], m5: [4, 5, 6] }, { c: 'tawassut', pick: HM }], ['fuwayq', 'فويق التوسط (٥ حركات)', { m4: [5], m5: [5, 6] }, { c: 'tawassut', ev: HM }],
       ['qasr_misbah', 'القصر من المصباح (حركتان)', { m4: [2], m5: [4, 6] }, { c: 'qasr', tq: TY, pkg: 'misbah', ev: HM1 }], ['qasr_rawda', 'القصر من روضة المعدَّل (حركتان)', { m4: [2], m5: [4, 6] }, { c: 'qasr', tq: TY, pkg: 'rawda', ev: HM2 }]]]],
@@ -89,6 +90,19 @@ window.RiwX = (() => {
   function tariqOf(key) { for (const [id] of rowsOf(key)) { const c = optOf(key, id); if (c && c[3] && c[3].tq) return c[3].tq; } return /^(ibn_wardan|ibn_jammaz|ruways|rawh|khalaf_al_ashir)$/.test(key) ? 'الدرة' : 'الشاطبية'; }
   const maddOf = key => { const pr = eff(key);
     return { 4: pr.m4, 5: pr.m5, [BADAL]: pr.badal ? (Array.isArray(pr.badal) ? pr.badal : [2, 4, 6]) : [2], 42: pr.leen || [4, 6] }; };
+  // what is read in one way only, said outright from the very values the correction uses (his words Dec 24: «ماتقوله مد المنفصل حركتان وميم الجمع على الصلة»,
+  // «وفي كل رواية»): the munfasil's length and mim al-jam', wherever the rawi has no choice in them. [id, title, value, short, [evidence…]]
+  const CNT = { 2: Q2, 3: 'فويق القصر (٣ حركات)', 4: T4, 5: 'فويق التوسط (٥ حركات)', 6: 'الطول (٦ حركات)' }, WFQ = t => [t, 'الوافي ٧٤', BK + '38075/72'];
+  const DUR = /^(ibn_wardan|ibn_jammaz|ruways|rawh|khalaf_al_ashir)$/, NSM = t => [t, 'النشر ١/٢٧٤', BK + '22642/282'];
+  const B112 = ['وَمِنْ قَبْلِ هَمْزِ الْقَطْعِ صِلْهَا لِوَرْشِهِمْ ... وَأَسْكَنَهاَ الْبَاقُونَ بَعْدُ لِتَكْمُلَا', 'متن الشاطبية ١١٢', SH + '15'];
+  function factsOf(key) { const pr = eff(key), W = rowsOf(key).map(x => x[0]), out = [], asbh = !!pr.asb;
+    if (!W.includes('munfasil')) { const L = pr.m4;
+      out.push(['munfasil', 'المد المنفصل', L.map(n => CNT[n]).join(' أو '), L.map(n => CNT[n]).join(' أو '), DUR.test(key) ? [B22, L[0] === 4 ? BD18 : ['وأما المكي والسوسي وأبو جعفر ويعقوب فليس لهم في المنفصل إلا القصر', 'البدور الزاهرة ١/١٨', BK + '57/14']]
+        : L[0] === 2 ? [B169, WFQ('أنّ للسوسي وابن كثير فيه القصر حركتين قولا واحدا')] : [WFQ(L[0] === 6 ? 'وأن لورش وحمزة المد ست حركات' : 'وأن لباقي القراء غير ورش وحمزة التوسط أربع حركات')]]); }
+    if (!W.includes('silah')) { const v = pr.silah;
+      out.push(['silah', 'ميم الجمع قبل متحرك', v === 'always' ? 'الصلة بواو' : v === 'hamza' ? 'الصلة' + (asbh ? ' بطول المنفصل' : ' (٦ حركات)') + ' قبل همزة القطع، والإسكان في غيرها' : 'الإسكان', v === 'always' ? 'صلة الميم' : v === 'hamza' ? 'صلة الميم قبل الهمز' : 'إسكان الميم',
+        DUR.test(key) ? [v === 'always' ? BD12 : NSM('والباقون بإسكان الميم في جميع القرآن')] : v === 'always' ? [B111] : v === 'hamza' && asbh ? [NSM('الصلة إذا وقع بعد ميم الجمع همزة قطع')] : [B112]]); }
+    return out; }
   function chosenLine(key) { const ch = wajhOf(key), out = []; for (const [id, , , opts] of rowsOf(key)) { const c = opts.find(x => x[0] === ch[id]); if (c) out.push(c[1].split(' (')[0]); } return out.join('، '); }
   function setWajh(key, id, val, ayat) { const ch = { ...wajhOf(key) }; if (val) ch[id] = val; else delete ch[id]; WJ[key] = ch; if (key === curKey) tahrirReset();
     try { localStorage.setItem('mus.wajh', JSON.stringify(WJ)); } catch (e) {} if (ayat && key === curKey) apply(key, ayat); }
@@ -429,5 +443,5 @@ window.RiwX = (() => {
     return h + '</div>'; }
   // every rawi who reads a word of this ayah differently from Hafs (all twenty rawis, whatever rawi is chosen)
   function allOf(ay) { if (!FR || !ay) return []; return (FR.ayat[ay.s + ':' + ay.a] || []).map(x => ({ w0: x[0], w1: x[1], who: FR.readers.filter((r, i) => r !== 'hafs' && ((x[2] >> i) & 1)), kind: FR.kinds[x[3]], kname: FK_NAME[FR.kinds[x[3]]] || 'خلاف' })).filter(x => x.who.length); }
-  return { P, apply, transform, adjust, setKey, note, farshOf, allOf, ready: () => (asb() ? Promise.all([FRP, faGet()]) : FRP), rowsOf, key: () => curKey, WHY, AWJUH, AWJUH_NOT, wajhOf, setWajh, chosenLine, eff, tahrirReset, heardWajh, tahrirLine, tahrirDump, tLocks: () => tLocks(), TCAT, tariqOf, optOf, placeNote };
+  return { P, apply, transform, adjust, setKey, note, farshOf, allOf, ready: () => (asb() ? Promise.all([FRP, faGet()]) : FRP), rowsOf, key: () => curKey, WHY, AWJUH, AWJUH_NOT, wajhOf, setWajh, chosenLine, factsOf, eff, tahrirReset, heardWajh, tahrirLine, tahrirDump, tLocks: () => tLocks(), TCAT, tariqOf, optOf, placeNote };
 })();
