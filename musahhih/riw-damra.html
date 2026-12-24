@@ -36,4 +36,4 @@ body{margin:0;background:#fff;font:11px sans-serif}#g{display:grid;gap:2px;grid-
    (async()=>{ try{ const o=await V.page(p), i=k.lastIndexOf(':'), it=o.items.find(z=>z.t==='w'&&z.k===k.slice(0,i)&&z.w===+k.slice(i+1)); const z=CH/(o.P*1.02), cx=it?(it.x+it.x1)/2:600, row=it?it.row:7, cy=o.rows[row][0]+o.P*0.52;
      const d=e.children[2], sh=d.attachShadow({mode:'closed'}); sh.innerHTML='<style>svg{position:absolute}</style>'+o.svg; const v=sh.lastElementChild; v.setAttribute('width',1200*z); v.setAttribute('height',o.H*z); v.style.left=(CW/2-cx*z)+'px'; v.style.top=(CH/2-cy*z)+'px';
      const I=await pic(p), im=I.im.cloneNode(), s=z/I.SX, [a,y]=I.at(U(cx),row); im.width=I.W*s; im.height=I.H*s; e.children[1].append(im); im.style.left=(CW/2-a*s)+'px'; im.style.top=(CH/2-y*s)+'px'; }catch(x){ lb.textContent+=' '+x.message; } done++; document.title=done+'/'+L.length; })(); }
-})();</script></body></html>
+})().catch(e=>{ document.getElementById('o').textContent=String(e&&e.stack||e); document.title='error'; });</script></body></html>
