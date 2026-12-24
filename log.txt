@@ -1,0 +1,24 @@
+ok   lib rest {"page":[0,67,384,541],"out":"0/0","by":{},"scroll":0}
+ok   v1 rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+     v1 bars {"panel":87,"row1":34,"info":"","slider":[8,376],"lv":"كامل|أوائل","two":0,"bad":[]}
+     v1 hid-bars {"panel":87,"row1":34,"info":"","slider":[8,271],"lv":"كامل|أوائل","two":0,"bad":[]}
+ok   v1 hid-rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,750,48,790],["hud",267,752,376,788],["hintBtn",56,752,123,788],["fwHl",0,0,0,0]]
+     v1 live-bars {"panel":87,"row1":34,"info":"","slider":0,"lv":"كامل|أوائل","two":0,"bad":[]}
+v1 seconds 12.759
+ok   v604 rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+     v604 bars {"panel":87,"row1":34,"info":"","slider":[8,376],"lv":"كامل|أوائل","two":0,"bad":[]}
+     v604 hid-bars {"panel":87,"row1":34,"info":"","slider":[8,271],"lv":"كامل|أوائل","two":0,"bad":[]}
+ok   v604 hid-rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,750,48,790],["hud",267,752,376,788],["hintBtn",56,752,123,788],["fwHl",0,0,0,0]]
+     v604 live-bars {"panel":87,"row1":34,"info":"","slider":0,"lv":"كامل|أوائل","two":0,"bad":[]}
+v604 seconds 12.748
+ok   v187 rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+     v187 bars {"panel":87,"row1":34,"info":"","slider":[8,376],"lv":"كامل|أوائل","two":0,"bad":[]}
+     v187 hid-bars {"panel":87,"row1":34,"info":"","slider":[8,271],"lv":"كامل|أوائل","two":0,"bad":[]}
+ok   v187 hid-rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,750,48,790],["hud",267,752,376,788],["hintBtn",56,752,123,788],["fwHl",0,0,0,0]]
+     v187 live-bars {"panel":87,"row1":34,"info":"","slider":0,"lv":"كامل|أوائل","two":0,"bad":[]}
+v187 seconds 12.708
+errors: none
+FAILED: 0
