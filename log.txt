@@ -1,0 +1,13 @@
+android 14
+Performing Streamed Install
+Success
+ful {"code":-32602,"message":"Invalid InterceptionId."}
+ful {"code":-32602,"message":"Invalid InterceptionId."}
+ful {"code":-32602,"message":"Invalid InterceptionId."}
+ful {"code":-32602,"message":"Invalid InterceptionId."}
+new page 244 served 159 Chrome/113 app 29
+hisham TayseerHesham NOT SAVED {"tay_TayseerHesham":{"b":12059,"t":12059,"s":"fail","why":"notpdf"}}
+ibn_dhakwan TayseerThakwan NOT SAVED {"tay_TayseerThakwan":{"b":12125,"t":12125,"s":"fail","why":"notpdf"}}
+shuba TayseerAsem NOT SAVED {"tay_TayseerAsem":{"b":12133,"t":12133,"s":"fail","why":"notpdf"}}
+hafs TayseerHafs NOT SAVED {"tay_TayseerHafs":{"b":12113,"t":12113,"s":"fail","why":"notpdf"}}
+hafs:munfasil:qasr TayseerHafsKasr NOT SAVED {"tay_TayseerHafsKasr":{"b":12117,"t":12117,"s":"fail","why":"notpdf"}}
