@@ -70,7 +70,8 @@ let RATE=+LSg('mus.rate')||0, seenN=0; const LIVE_MAX=0.36;   // following him a
 function used(ms,T){ const x=ms/(T*10); if(!(x>0)||T<150) return; seenN++; RATE=RATE?RATE*0.8+x*0.2:x; if(seenN===3||seenN%25===0) LSs('mus.rate',RATE.toFixed(3)); }
 const wish=()=>Q.get('mode')||LSg('mus.mode')||'auto';
 function choose(rate){ const w=wish(); return w!=='auto'&&NAMES[w]?w:auto(rate||RATE); }
-const auto=r=>r>(LSg('mus.auto')==='after'?LIVE_MAX-0.06:LIVE_MAX)?'after':'live';   // a phone at the border does not change its way from one day to the next
+const lim=()=>navigator.deviceMemory<=2||Q.get('little')==='1'?0.22:LIVE_MAX;   // where memory is short the speed comes and goes (Android 12 with 2 GB: 0.3 at the end, words 24 s late before it)
+const auto=r=>r>(LSg('mus.auto')==='after'?lim()-0.06:lim())?'after':'live';   // a phone at the border does not change its way from one day to the next
 // a phone with little memory: the engine (about 110 MB) is opened when he recites and closed when he has finished, not kept open while he reads the mushaf
 const little=()=>(navigator.deviceMemory&&navigator.deviceMemory<=2)||Q.get('little')==='1'||wish()==='light';
 // little room in the store: the whole mushaf is not saved by itself; what he opens is saved, and the rest when he asks
@@ -88,7 +89,7 @@ async function before(){ const m=choose(); if(wish()==='auto') LSs('mus.auto',m=
       const k=await sheet('يتأخر التصحيح قليلًا في هاتفك',[['السرعة','يظهر الخطأ بعد نطق الكلمة بثانية إلى ثلاث ثوانٍ، لأن الهاتف أبطأ من الهواتف الحديثة.'],['الدقة','كاملة، لا ينقص منها شيء.']],[['go','ابدأ التسميع'],['after','أرِني التصحيح بعد أن أقف']]);
       if(!k) return false; LSs(key,'1'); if(k==='after'){ setMode('after'); return before(); } return true; }
   if(LSg(key)) return true; const slow=RATE>LIVE_MAX;
-  const k=await sheet(slow?'هاتفك لا يلحق بسرعة القراءة':'التصحيح بعد القراءة',[['متى يظهر الخطأ؟','بعد أن تقف، لا وأنت تقرأ.'],['الانتظار',slow?'كل دقيقة تقرؤها تحتاج بعدها إلى نحو '+mins(waitFor(RATE))+'. فاقرأ مقطعًا قصيرًا ثم قف.':'ثوانٍ قليلة بعد أن تقف.'],['الدقة','كاملة، كما في أقوى الهواتف. ولا يضيع شيء من صوتك.'],['إخفاء النص','لا تنكشف الكلمات وأنت تقرأ، بل حين تقف.']],[['go','ابدأ التسميع'],['live',slow?'صحِّح وأنا أقرأ، ولو تأخر':'صحِّح وأنا أقرأ'],['light','بلا تصحيح']]);
+  const k=await sheet(slow?'هاتفك لا يلحق بسرعة القراءة':'التصحيح بعد القراءة',[['متى يظهر الخطأ؟','بعد أن تقف، لا وأنت تقرأ.'],['الانتظار',slow?'كل دقيقة تقرؤها تحتاج بعدها إلى نحو '+mins(waitFor(RATE))+'. فاقرأ مقطعًا قصيرًا ثم قف.':lim()<LIVE_MAX?'ثوانٍ بعد أن تقف، وقد يطول إذا امتلأت ذاكرة الهاتف. فأغلق التطبيقات الأخرى.':'ثوانٍ قليلة بعد أن تقف.'],['الدقة','كاملة، كما في أقوى الهواتف. ولا يضيع شيء من صوتك.'],['إخفاء النص','لا تنكشف الكلمات وأنت تقرأ، بل حين تقف.']],[['go','ابدأ التسميع'],['live',slow?'صحِّح وأنا أقرأ، ولو تأخر':'صحِّح وأنا أقرأ'],['light','بلا تصحيح']]);
   if(!k) return false; if(k!=='go'){ setMode(k); if(k==='live') LSs('mus.told.live','1'); return k==='live'?true:before(); } LSs(key,'1'); return true; }
 function setMode(m){ LSs('mus.mode',m==='auto'?null:m); draw(); }
 // the engine could not be had or could not run: why, what is left to him, and what he can do

@@ -342,7 +342,7 @@ function scoreQ(){ const c=C(); if(!TS||TS.i<0) return; const ai=TS.Q[TS.i], E=c
   for(let j=0;j<TS.o.l;j++){ const a=c.ayat()[ai+j]; const e=E[a.s+':'+a.a]; if(e){ said++; for(const x of e){ if(x.sev==='red') red++; else yel++; } } }
   TS.res.push({ai,red,yel,said,peek:TS.peek}); TS.peek=0; }
 async function nextQ(){ const c=C(); if(!TS||TS.wait) return; if(TS.i>=0&&c.looks){ TS.wait=1; await c.looks(); if(!TS) return; TS.wait=0; } scoreQ(); TS.i++; if(TS.i>=TS.Q.length) return endTest();
-  const a=c.ayat()[TS.Q[TS.i]], E=c.lastErrs(); for(let j=0;j<TS.o.l;j++){ const x=c.ayat()[TS.Q[TS.i]+j]; delete E[x.s+':'+x.a]; }
+  const a=c.ayat()[TS.Q[TS.i]], E=c.lastErrs(); for(let j=0;j<TS.o.l;j++){ const x=c.ayat()[TS.Q[TS.i]+j]; delete E[x.s+':'+x.a]; if(c.unsee) c.unsee(x.s+':'+x.a); }
   c.select(a,true); if(!c.isLive()&&c.ready()) c.startLive();
   const W=a.u.split(' '), cue=a.a===1?'أول سورة '+name(a.s):esc(place(a));
   tsBar('<div class="small">السؤال '+AR(TS.i+1)+' من '+AR(TS.Q.length)+' — اقرأ '+(TS.o.l===1?'آية واحدة':TS.o.l===2?'آيتين':AR(TS.o.l)+' آيات')+' من:</div><div class="q">'+cue+'</div>'
