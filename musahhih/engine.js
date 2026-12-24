@@ -726,7 +726,7 @@
       const pred = PG.map(x => x[0]), ref = I.G.slice(0, Math.min(I.G.length, g + 4)).map(x => x[0]), al = alignPrefix(ref, pred, true), cc = this.cc, w0 = this.w0; this.cc = 0; this.w0 = -1;
       const out = this.said(al, ref, pred, I, i => dec.times[cs[i]], i => dec.times[cs[i + 1] - 1], Math.floor((inp.end / HOP - inp.t0 + inp.lead) / 2), u => (inp.t0 - inp.lead + 2 * u) * HOP, false); this.cc = cc; this.w0 = w0; return out;
     }
-    lost() { for (const [ai, w] of this.held) { const h = this.saidW.get(this.key(ai)); if (h) h.delete(w); } this.held = []; this.doubt = 0; const S = this.stream; this.mode = 'search'; this.gone = { ai: this.ai, ayS: this.ayS, ayG0: this.ayG0 || 0, c: this.c }; this.f0 = Math.max(S.base, S.end - 6 * SR); }
+    lost() { for (const [ai, w] of this.held) { const h = this.saidW.get(this.key(ai)); if (h) h.delete(w); } if (this.held.length) this.saidT = this.sure; this.held = []; this.doubt = 0; const S = this.stream; this.mode = 'search'; this.gone = { ai: this.ai, ayS: this.ayS, ayG0: this.ayG0 || 0, c: this.c }; this.f0 = Math.max(S.base, S.end - 6 * SR); }
     trackFrom(ai, g, from) { this.mode = "track"; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.ayS = from; this.ayG0 = g; this.bad = 0; this.ayE = null; this.w0 = this.info(ai).word[g] || 0; if (ai !== this.isti && ai !== this.basm) this.prior = ai; }
     // the reader went back a few words (or to the end of the ayah before) and reads them again: where did he start again?
     back(al, pred, I) {
@@ -777,7 +777,7 @@
         // the same ayah, further on: its sound is still kept from its beginning, so the second judgement covers all of it
         const w = this.gone; this.gone = null; if (w) this.ayE = this.saidT;   // a sound that was a word before is not a word here too
         if (w && w.ai === f.ai && f.g <= w.c + 20 && w.ayS >= S.base) { this.ayS = w.ayS; this.ayG0 = w.ayG0; }
-        this.held = []; this.doubt = f.start || f.ai === p0 ? 0 : f.rival ? 16 : this.gone || p0 == null || Math.abs(f.ai - p0) > 15 ? 14 : 0;   // how much must be heard here before its words are shown
+        this.held = []; this.sure = this.saidT; this.doubt = f.start || f.ai === p0 ? 0 : f.rival ? 16 : this.gone || p0 == null || Math.abs(f.ai - p0) > 15 ? 14 : 0;   // how much must be heard here before its words are shown
         out.events.push({ t: 'located', ai: f.ai, g: f.g, ambiguous: f.ambiguous }); out.mode = 'track';
         if (f.g > 0 && f.ai !== this.isti && f.ai !== this.basm) { const b = await this.saidBefore(f.ai, f.g, absOf(gT0(f.predStart))); if (b.length) out.said = b; }
         return out;
@@ -860,7 +860,7 @@
       while (sh > this.c && sh < total && I.word[sh - 1] === I.word[sh]) sh--;
       out.upto = this.c > 0 ? I.uE[this.c - 1] : 0; out.shown = sh > 0 ? I.uE[sh - 1] : 0; out.reach = k > 0 ? I.uE[k - 1] : 0; out.ai = this.ai;
       if (this.c >= total) {
-        if (this.held.length) { out.said = (out.said || []).concat(this.held); this.held = []; this.doubt = 0; }   // a whole ayah was heard here: the place is sure
+        if (this.held.length && (final || I.G.length >= this.doubt)) { out.said = (out.said || []).concat(this.held); this.held = []; this.doubt = 0; }   // a whole ayah was heard here: the place is sure, unless it is as short as «خلق الإنسان», whose words open another ayah too
         const kk = this.key(this.ai);
         const endAbs = lastPred >= 0 ? absOf(gT1(lastPred) + 1) : S.end;
         // the whole ayah's sound, kept before it is forgotten: for the second, whole-ayah judgement and for «اسمع نفسك»
