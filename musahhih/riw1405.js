@@ -15,7 +15,7 @@
   const WJ=k=>{ try{ return G0.RiwX.wajhOf(k)||{}; }catch(e){ return {}; } }, MF={q:'قصر المنفصل',t:'توسط المنفصل'};
   const two=(nm,k,own,red)=>({...FD,nm,red,books:[[MF.q,{munfasil:'qasr'}],[MF.t,{munfasil:'tawassut'}]],def:{munfasil:own==='q'?'qasr':'tawassut'},name:w=>MF[w],about:'الترقيم بعدّ هذه الرواية: ٦٢١٧ آية.',data:v=>'data/riw1405/'+k+'-'+v+'.json?v=2',ways:['q','t'],way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf(k)||{}; }catch(e){} return w.munfasil==='tawassut'?'t':w.munfasil==='qasr'?'q':own; }});
   const one=(nm,k,red)=>({...FD,nm,red:red||'الأحمر: ما خالف حفصًا سوى المد والصلة',data:'data/riw1405/'+k+'.json?v=3'});
-  const KU='الترقيم على العدّ الكوفي كمصحف حفص.';
+  const KU='الترقيم على العدّ الكوفي كمصحف حفص.', KI=KU+' والكلمة التي له فيها وجهان مرسومة على ما في مصحفه المطبوع.';
   const LIST={shuba:{nm:'شعبة',family:'KFGQPC SHOUBA Uthmanic Script',data:'data/riw1405/shuba.json?v=4',font:'fonts/riw/shuba.woff2?v=1'},
     /* Qalun (his ask, Dec 24: «ابدأ بقالون»). The page is the Complex's own print of him: munfasil short, mim al-jam' with sukun; the reader who chose tawassut or
        silah in his awjuh sees that way instead. Written in the marks of the 1405 page, so in the font of the Complex's al-Duri text, which has them all. The ayat are
@@ -35,7 +35,7 @@
     susi:two('السوسي عن أبي عمرو','susi','q','الأحمر: ما خالف حفصًا سوى المد'),
     bazzi:one('البزي عن ابن كثير','bazzi'), qunbul:one('قنبل عن ابن كثير','qunbul'),
     // the rawis who have no text of the Complex: their readings word by word (quran-corrector/jam), in the forms its other texts have; numbered as Hafs, as their prints are
-    hisham:{...two('هشام عن ابن عامر','hisham','t','الأحمر: ما خالف حفصًا سوى المد'),about:KU,soon:1}, ibn_dhakwan:{...one('ابن ذكوان عن ابن عامر','ibn_dhakwan'),about:KU,soon:1}};
+    hisham:{...two('هشام عن ابن عامر','hisham','t','الأحمر: ما خالف حفصًا سوى المد'),about:KI}, ibn_dhakwan:{...one('ابن ذكوان عن ابن عامر','ibn_dhakwan'),about:KI}};
   // the short form of the data (qalun): F the forms, W the words of an ayah as pairs [word, form*2+red], X a stop sign that goes (1) or comes, N the number of an
   // ayah's end (0: he does not end there), E the ends that are his alone
   function full(D){ if(!D.F||D.words) return D; const W=D.words={}; for(const a in D.W){ const l=D.W[a]; for(let i=0;i<l.length;i+=2){ const f=D.F[l[i+1]>>1], red=l[i+1]&1; W[a+':'+l[i]]=!f?{gone:1,red}:typeof f[0]==='number'?{g:f,t:f[2],red}:{t:f[0],x:[f[1],f[2]],y:[f[3],f[4]],k:f[5],red}; } } return D; }
