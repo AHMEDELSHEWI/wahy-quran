@@ -19,7 +19,7 @@
 
   // ---------- the window ----------
   const css=document.createElement('style');
-  css.textContent=`#mrD{position:fixed;inset:0;z-index:62;background:#fff;display:none;flex-direction:column;color:#1d2b24}#mrD.on{display:flex}#mrD [hidden]{display:none!important}
+  css.textContent=`#mrD{position:fixed;inset:0;z-index:62;background:#fff;display:none;flex-direction:column;color:#1d2b24}#mrD.on{display:flex;overflow:hidden}#mrD [hidden]{display:none!important}
 #mrD .mh{display:flex;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid #e3e0d6;background:#fbfaf6}#mrD .mh b{flex:1;font-size:15px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mrD .b{font:inherit;font-size:15px;padding:7px 12px;border:1px solid #cfd8d2;border-radius:10px;background:#fff;color:#0F6B4A;cursor:pointer;min-height:40px}#mrD .b:disabled{opacity:.4}
 #mrD .mi{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:4px 8px;font-size:14px;color:#0F6B4A;border-bottom:1px solid #f0ede4}#mrD .mi i{color:#b9b3a3;font-style:normal}
@@ -185,8 +185,12 @@
     const end=e=>{ if(!PINCH||e.touches.length>=2) return; PINCH=null; ZEND=Date.now(); if(Z<1.08) Z=1; zkeep(); zsave(); if(Z<=1){ const o=V.querySelector('img,canvas'); if(o) zfit(o); } else redraw(); };
     V.addEventListener('touchend',end); V.addEventListener('touchcancel',end); })();
   // swipe like the main mushaf: drag to the right for the next page, to the left for the previous one
-  (()=>{ let x0=null,y0=0,t0=0; const V=$('mrV');
-    let e0=0; V.addEventListener('pointerdown',e=>{ if(PINCH||(e.pointerType==='mouse'&&e.button!==0)) return; x0=e.clientX; y0=e.clientY; t0=Date.now(); const m=V.scrollWidth-V.clientWidth; e0=Z<=1||m<=2?3:(V.scrollLeft<=2?1:V.scrollLeft>=m-2?2:0); });
+  (()=>{ let x0=null,y0=0,t0=0; const V=$('mrV'), PT=window.PageTurn;
+    // any sideways movement of the finger, light or long, turns the page (his words Dec 24); the page follows it, and the new one comes in from the other side
+    if(PT){ let IN=null; const w=()=>V.clientWidth, land=()=>{ const q=IN; IN=null; if(q){ clearTimeout(q.t); V.style.transform=''; } return q; };
+      new MutationObserver(L=>{ if(!IN||!L.some(m=>[...m.addedNodes].some(n=>/^(IMG|CANVAS)$/.test(n.tagName)&&!n.classList.contains('hmc')))) return; const q=land(); if(V.animate) V.animate([{transform:'translateX('+(-q.d*w()+q.x)+'px)'},{transform:'none'}],{duration:170,easing:'cubic-bezier(.2,.7,.3,1)'}); }).observe(V,{childList:true});
+      PT.swipe(V,{el:()=>{ if(IN) land(); return V; },can:d=>!PINCH&&ZEND<Date.now()-300&&pg+d>=1-FRN()&&pg+d<=604,go:(d,x)=>{ W.classList.remove('bars'); land(); IN={d,x,t:setTimeout(()=>{ const q=land(); if(q&&q.x&&V.animate) V.animate([{transform:'translateX('+q.x+'px)'},{transform:'none'}],{duration:120}); },220)}; V.style.transform=x?'translateX('+x+'px)':''; show(pg+d); }}); }
+    let e0=0; V.addEventListener('pointerdown',e=>{ if(PT&&e.pointerType!=='mouse') return; if(PINCH||(e.pointerType==='mouse'&&e.button!==0)) return; x0=e.clientX; y0=e.clientY; t0=Date.now(); const m=V.scrollWidth-V.clientWidth; e0=Z<=1||m<=2?3:(V.scrollLeft<=2?1:V.scrollLeft>=m-2?2:0); });
     V.addEventListener('pointerup',e=>{ if(x0==null) return; const dx=e.clientX-x0, dy=e.clientY-y0; x0=null; if(PINCH||ZEND>Date.now()-400) return; if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-t0<900){ const nx=dx>0; if(e0===3||(nx&&e0===1)||(!nx&&e0===2)) show(pg+(nx?1:-1)); } });
     V.addEventListener('pointercancel',()=>{ x0=null; });
     document.addEventListener('keydown',e=>{ if(!W.classList.contains('on')||J.open) return; if(e.key==='ArrowLeft') show(pg+1); else if(e.key==='ArrowRight') show(pg-1); else if(e.key==='Escape') close(); }); })();

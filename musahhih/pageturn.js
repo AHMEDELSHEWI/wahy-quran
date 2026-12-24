@@ -20,26 +20,38 @@ st.textContent='.pta{flex:none;display:inline-grid;place-items:center;width:52px
  +'.ptv{flex:1;min-height:0;overflow:auto;direction:ltr;background:#fff;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.ptp{position:relative;box-sizing:content-box;width:100%;min-height:60vh;margin:0;background:#fff}.ptp img,.ptp canvas{display:block;width:100%;height:auto;max-width:none;max-height:none;margin:0;border:0;border-radius:0;cursor:zoom-in;-webkit-user-drag:none}.ptv.big .ptp{width:220%}.ptv.big .ptp img,.ptv.big .ptp canvas{cursor:zoom-out}'
  +'.ptg{position:absolute!important;z-index:2;margin:0!important;overflow:hidden!important;pointer-events:none}.ptn{padding:34vh 20px 0;text-align:center;font-size:16px;line-height:1.9;color:#5d6b64;direction:rtl}.ptn button{font:inherit;font-size:16px;margin-top:10px;padding:9px 18px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a}';
 (document.head||document.documentElement).appendChild(st);
-const enlarged=()=>!!(window.visualViewport&&visualViewport.scale>1.05);   // (two fingers enlarged the whole screen: a finger moves it, and turns nothing)
 const X=x=>'translateX('+x+'px)', MS=170;
 
 // ---------- the finger ----------
 // o.el() = what moves with it, o.can(d) = is there a page that way (1 the next, -1 the one before), o.go(d,x) = turn, x = how far the page was drawn
-function swipe(V,o){ let s=null;
+// Any sideways movement turns the page: a light flick, a short one or a very long one (his words Dec 24 2026: «أي سحبة خفيفة قصيرة طويلة طويلة جدا لمحة»).
+// Left alone: a finger that goes up or down, one drawn out and brought back to its place, and one that moves an enlarged page about before its edge is reached.
+function swipe(V,o){ let s=null; const LEAST=8;
   const mv=x=>{ const e=o.el(); if(e) e.style.transform=x?X(x):''; }, back=q=>{ if(q&&q.on) settle(o.el(),q.x); };
-  V.addEventListener('touchstart',e=>{ if(e.touches.length>1||enlarged()){ back(s); s=null; return; } const el=o.el(); if(el){ if(el._pj) el._pj(); if(el.getAnimations) el.getAnimations().forEach(a=>a.cancel()); }   // (a finger that comes down while a page is still moving: the page lands at once, else its sideways place reads as an enlarged page)
-    const t=e.touches[0], m=V.scrollWidth-V.clientWidth;
-    s={x0:t.clientX,y0:t.clientY,on:0,x:0,big:m>2,l:V.scrollLeft<=2,r:V.scrollLeft>=m-2,v:0,px:t.clientX,pt:e.timeStamp};
+  // (the whole screen enlarged by two fingers: how it stands; an enlargement so slight that he may not have noticed it counts as none)
+  const view=()=>{ const w=window.visualViewport; if(!w||w.scale<1.15) return null; const W=document.documentElement.clientWidth; return {l:w.offsetLeft<=2,r:w.offsetLeft+w.width>=W-2}; };
+  V.addEventListener('touchstart',e=>{ if(e.touches.length>1){ back(s); s=null; return; } const el=o.el(); if(el){ if(el._pj) el._pj(); if(el.getAnimations) el.getAnimations().forEach(a=>a.cancel()); }   // (a finger that comes down while a page is still moving: the page lands at once, else its sideways place reads as an enlarged page)
+    const t=e.touches[0], m=V.scrollWidth-V.clientWidth, z=view(), wide=m>2;
+    s={x0:t.clientX,y0:t.clientY,x:0,dx:0,dy:0,on:0,big:wide||!!z,l:(!wide||V.scrollLeft<=2)&&(!z||z.l),r:(!wide||V.scrollLeft>=m-2)&&(!z||z.r),tall:V.scrollHeight-V.clientHeight>2,top:V.scrollTop,far:0,t0:e.timeStamp};
     // (the picture under the finger may be changed for its sharper one meanwhile: its later touches then reach only the picture itself)
     const T=e.target, w=f=>q=>{ if(!V.contains(T)) f(q); }, m1=w(move), m2=w(end), m3=w(gone), off=()=>{ T.removeEventListener('touchmove',m1); for(const n of ['touchend','touchcancel']){ T.removeEventListener(n,m2); T.removeEventListener(n,m3); T.removeEventListener(n,off); } };
     T.addEventListener('touchmove',m1,{passive:false}); T.addEventListener('touchend',m2); T.addEventListener('touchcancel',m3); T.addEventListener('touchend',off); T.addEventListener('touchcancel',off); },{passive:true});
-  const move=e=>{ if(!s) return; if(e.touches.length>1){ back(s); s=null; return; } const t=e.touches[0], dx=t.clientX-s.x0, dy=t.clientY-s.y0;
-    if(!s.on){ if(Math.hypot(dx,dy)<8) return; if(Math.abs(dx)<Math.abs(dy)*1.3||!e.cancelable||(s.big&&!(dx>0?s.l:s.r))){ s=null; return; } s.on=1; }
-    e.preventDefault(); const dt=e.timeStamp-s.pt; if(dt>0){ s.v=s.v*0.4+0.6*(t.clientX-s.px)/dt; s.px=t.clientX; s.pt=e.timeStamp; }
-    s.dx=dx; s.x=o.can(dx>0?1:-1)?dx:dx*0.2; mv(s.x); };
-  const end=e=>{ const q=s; s=null; if(!q||!q.on) return; const d=q.dx>0?1:-1, a=Math.abs(q.dx), v=e.timeStamp-q.pt>90?0:q.v*d;
-    if(o.can(d)&&(a>=(q.big?60:44)||(a>18&&v>0.35))&&v>-0.25) o.go(d,q.x); else back(q); }, gone=()=>{ back(s); s=null; };
-  V.addEventListener('touchmove',move,{passive:false}); V.addEventListener('touchend',end); V.addEventListener('touchcancel',gone); }
+  const open=q=>!q.big||(q.dx>0?q.l:q.r);
+  const see=(q,t)=>{ q.dx=t.clientX-q.x0; q.dy=t.clientY-q.y0; q.far=Math.max(q.far,Math.abs(q.dx)); };
+  // is it a sideways movement? A page with nothing above or under it to go to allows a more slanting one
+  const side=(q,k)=>Math.abs(q.dx)>Math.abs(q.dy)*(k||(q.tall?1:0.6));
+  const move=e=>{ if(!s) return; if(e.touches.length>1){ back(s); s=null; return; } see(s,e.touches[0]);
+    if(!s.on){ if(s.no||Math.hypot(s.dx,s.dy)<6) return; if(!side(s)){ if(Math.hypot(s.dx,s.dy)>14||s.tall) s.no=1; return; } if(!open(s)){ s=null; return; } s.on=1; }
+    if(e.cancelable) e.preventDefault(); s.x=o.can(s.dx>0?1:-1)?s.dx:s.dx*0.2; mv(s.x); };
+  // did it turn a page? (s.no: it began up or down; it still counts when it ended clearly sideways and the page hardly moved)
+  const done=(q,ms)=>{ const a=Math.abs(q.dx), d=q.dx>0?1:-1; if(a<LEAST||a<q.far*0.35||!open(q)||!o.can(d)) return 0;
+    if(q.on) return a>=(q.big?24:LEAST)?d:0; if(q.no) return a>30&&side(q,1.5)&&Math.abs(V.scrollTop-q.top)<40?d:0;
+    return !q.big&&a>=10&&ms<300&&side(q,1.2)?d:0; };   // (a flick so short that the browser told nothing of it before the finger left)
+  const end=e=>{ const q=s; s=null; if(!q) return; if(e.changedTouches&&e.changedTouches[0]) see(q,e.changedTouches[0]); const d=done(q,e.timeStamp-q.t0); if(d){ if(e.cancelable) e.preventDefault(); o.go(d,q.on?q.x:0); } else back(q); };
+  // (the browser took the finger away in the middle: what he had drawn by then is judged all the same)
+  const gone=()=>{ const q=s; s=null; if(!q) return; const d=q.on&&Math.abs(q.dx)>30?done(q,999):0; if(d) o.go(d,q.x); else back(q); };
+  V.addEventListener('touchmove',move,{passive:false}); V.addEventListener('touchend',end); V.addEventListener('touchcancel',gone);
+  V.addEventListener('contextmenu',e=>{ if(/^(IMG|CANVAS)$/.test(e.target.tagName)) e.preventDefault(); }); }   // (a slow finger must not bring up the browser's picture menu)
 function settle(e,x){ if(!e) return; e.style.transform=''; if(x&&e.animate) e.animate([{transform:X(x)},{transform:X(0)}],{duration:120,easing:'ease-out'}); }
 
 // ---------- one page at a time ----------
