@@ -13,9 +13,11 @@ let CUM=null;
 const mw=a=>a.u.split(' ');
 function cum(ayat){ if(CUM) return CUM; let n=1; const m=new Map(); for(const a of ayat){ if(!a.s) continue; m.set(a.s+':'+a.a,n); n+=mw(a).length; } return CUM=m; }
 // the centre's rows of the ayah in a table whose rows stand one a word in the mushaf's order: read around the place where they should be
-async function rows(t,a,from,n){ const L=await TfDb.scan(t,Math.max(1,from-4),n+10), R=L.filter(r=>+r.surahNo===a.s&&+r.ayahNo===a.a); if(R.length&&+R[0].wordNo===1&&R[R.length-1]!==L[L.length-1]) return R; if(R.length&&+R[0].wordNo===1&&a.s===114&&a.a===6) return R; return TfDb.at(t,[a.s,a.a]); }
+async function rows(t,a,from,n){ const L=await TfDb.scan(t,Math.max(1,from-4),n+10), me=r=>+r.surahNo===a.s&&+r.ayahNo===a.a, i=L.findIndex(r=>me(r)&&+r.wordNo===1); let j=L.length-1; while(j>=0&&!me(L[j])) j--;
+  if(i>=0&&j-i+1>=n-1&&j-i+1<=n+1) return L.slice(i,j+1);   // all that stand between its first and last word (two rows of the file carry each other's place)
+  return TfDb.at(t,[a.s,a.a]); }
 // our word wi in the centre's count of the ayah's words
-function pick(R,W,wi){ if(R.length===W.length) return R[wi]; const k=sk(W[wi]); let b=null, d=9; R.forEach((r,i)=>{ if(sk(r.word)===k&&Math.abs(i-wi)<d){ b=r; d=Math.abs(i-wi); } }); return b; }
+function pick(R,W,wi){ if(R.length===W.length) return R[wi]; const k=sk(W[wi]); if(k.length<2) return null; let b=null, d=9; R.forEach((r,i)=>{ if(sk(r.word)===k&&Math.abs(i-wi)<d){ b=r; d=Math.abs(i-wi); } }); return b; }
 const HELD=new Map();
 function word(a,wi,ayat){ const key=a.s+':'+a.a; if(!HELD.has(key)){ const W=mw(a), n=cum(ayat).get(key); const p=rows('word_content_rasm',a,n,W.length); HELD.set(key,p); p.catch(()=>HELD.delete(key)); } return HELD.get(key).then(R=>pick(R,mw(a),wi)); }
 async function places(t,names){ const ids=[...new Set([...t.matchAll(/\[(\d+)\]/g)].map(m=>+m[1]))], M={}; await Promise.all(ids.map(async i=>{ const r=await TfDb.row('word_content_rasm',i); if(r) M[i]='('+names[r.surahNo-1]+': '+AR(r.ayahNo)+')'; }));
@@ -23,7 +25,7 @@ async function places(t,names){ const ids=[...new Set([...t.matchAll(/\[(\d+)\]/
 async function fill(kind,el,a,wi,ayat,names){ if(!el||wi<0||!window.TfDb) return; el.innerHTML='';
   try{ const r=await word(a,wi,ayat); if(!r) return;
     if(kind==='mean'){ const t=String(r.rasm||'').trim(); if(!t||t==='-') return; const [x,ch]=await places(t,names); if(el.isConnected) el.innerHTML=box('رسم الكلمة',esc(x),ch?'، وكُتبت المواضع بأسماء سورها.':'.'); return; }
-    let q=await TfDb.row('qeraat_info',r._id); if(!q||+q.surahNo!==a.s||+q.ayahNo!==a.a||+q.wordNo!==+r.wordNo) q=(await TfDb.at('qeraat_info',[a.s,a.a,+r.wordNo]))[0];
+    const N=await TfDb.scan('qeraat_info',Math.max(1,r._id-1),3), q=N.some(x=>+x.surahNo===a.s&&+x.ayahNo===a.a)?N.find(x=>x._id===r._id):null;   // the two tables stand row for row
     const t=String(q&&q.note||'').trim(); if(!t||t==='-'||!el.isConnected) return; el.innerHTML=box('توجيه القراءة',esc(t),'.');
   }catch(e){ if(el.isConnected) el.innerHTML=''; } }
 // the encyclopaedia's own page for the ayah (18 volumes, free to read on the centre's site)

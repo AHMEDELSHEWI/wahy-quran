@@ -120,7 +120,7 @@ window.RiwX = (() => {
   const MUQ = new Set([2,3,7,10,11,12,13,14,15,19,20,26,27,28,29,30,31,32,36,38,40,41,42,43,44,45,46,50,68]);
   let orig = null, curKey = 'hafs';
   // which words each rawi reads differently from Hafs (data/farsh.json: [firstWord, lastWord, readerBitmask, kind])
-  let FR = null; const frGet = n => fetch('data/farsh.json?v=4').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { FR = j; }).catch(e => n ? new Promise(s => setTimeout(s, 3000)).then(() => frGet(n - 1)) : undefined); const FRP = frGet(4);   // asked again if the line breaks: without it every reading of the rawi would count as a mistake
+  let FR = null; const frGet = n => fetch('data/farsh.json?v=5').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { FR = j; }).catch(e => n ? new Promise(s => setTimeout(s, 3000)).then(() => frGet(n - 1)) : undefined); const FRP = frGet(4);   // asked again if the line breaks: without it every reading of the rawi would count as a mistake
   window.addEventListener('online', () => { if (!FR) frGet(2); });
   // al-Asbahani's own words (data/farsh-as.json, made from the kubra jam' table), asked for only when he is chosen
   let FA = null, FAP = null; const asb = () => curKey === 'warsh' && eff('warsh').asb, faGet = () => FAP || (FAP = fetch('data/farsh-as.json?v=1').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { FA = j; }).catch(() => { FAP = null; }));
