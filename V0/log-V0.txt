@@ -1,16 +1,9 @@
-s109 new state {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
-s109 new {"said":27,"shown":27,"unread":[],"early":[],"missed":[],"d50":0.53,"d90":1.32,"d99":2.66,"gone":0}
-s109 new pages [] end {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
-s109 new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
-    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
-    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
-    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
-    at http://12
-qalun new state {"page":562,"view":"imgriw","hidden":true,"wm":true,"bad":[12],"live":false,"riw":"qalun"}
-qalun new {"said":25,"shown":25,"unread":[],"early":[],"missed":[],"d50":0.57,"d90":3.08,"d99":4.67,"gone":0}
-qalun new pages [] end {"page":562,"view":"imgriw","hidden":true,"wm":true,"bad":[12],"live":false,"riw":"qalun"}
-qalun new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
-    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
-    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
-    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
-    at http://12
+qalun-imgriw-2 {"view":"imgriw","page":2,"ink":1,"o":[0.617,0.436,0.643,0.467],"n":2,"pw":3}
+qalun-imgriw-3 {"view":"imgriw","page":50,"ink":1,"o":[0.8,0.263,0.829,0.308],"n":2,"pw":3}
+qalun-imgriw-7 {"view":"imgriw","page":151,"ink":1,"o":[0.693,0.254,0.759,0.3],"n":2,"pw":4}
+qalun-imgriw-10 {"view":"imgriw","page":208,"ink":1,"o":[0.787,0.214,0.837,0.261],"n":2,"pw":3}
+qalun-imgriw-11 {"view":"imgriw","page":221,"ink":1,"o":[0.739,0.53,0.776,0.577],"n":2,"pw":3}
+qalun-imgriw-12 {"view":"imgriw","page":235,"ink":0}
+qalun-imgriw-13 {"view":"imgriw","page":249,"ink":1,"o":[0.733,0.259,0.786,0.304],"n":2,"pw":4}
+qalun-imgriw-14 {"view":"imgriw","page":255,"ink":1,"o":[0.736,0.347,0.781,0.392],"n":2,"pw":3}
+qalun-imgriw-15 {"view":"imgriw","page":262,"ink":1,"o":[0.801,0.257,0.84,0.304],"n":2,"pw":3}
