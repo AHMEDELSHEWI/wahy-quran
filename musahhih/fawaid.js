@@ -385,7 +385,7 @@ async function api(path,key){ const k='mus.mq.'+key; const c=LS.get(k,null); if(
 function openAudio(tab){ const d=dialog('fwAudio','الإذاعات ومكتبة القرّاء'), b=d.querySelector('.bd'); show(d); tab=tab||LS.get('mus.fwTab','r'); fit(d,tab==='o');
   const T=[['r','الإذاعات المباشرة'],['q','مكتبة القرّاء']]; if(window.Rec) T.push(['o','دون إنترنت']);
   b.innerHTML='<div class="tabs2'+(T.length>2?' t3':'')+'" role="tablist">'+T.map(x=>'<button role="tab" data-t="'+x[0]+'" aria-selected="'+(tab===x[0])+'">'+x[1]+'</button>').join('')+'</div><div class="tb"></div>'
-    +'<div class="small" style="margin-top:8px">'+(tab==='r'?'يحتاج الاستماع إلى الإنترنت. ':'')+'المصدر: mp3quran.net'+(tab==='r'?'':'، ومشروع «تحبير» للشيخ صابر عبد الحكم')+'، مجانًا بلا إعلانات.</div>';
+    +'<div class="small" style="margin-top:8px">'+'المصدر: mp3quran.net'+(tab==='r'?'':'، ومشروع «تحبير» للشيخ صابر عبد الحكم')+(tab==='r'?'، ويحتاج إلى الإنترنت.':'، مجانًا بلا إعلانات.')+'</div>';
   b.querySelector('.tabs2').onclick=e=>{ const t=e.target.closest('[data-t]'); if(t){ LS.set('mus.fwTab',t.dataset.t); openAudio(t.dataset.t); } };
   const tb=b.querySelector('.tb'); if(tab==='r') radios(tb); else if(tab==='o'&&window.Rec) offline(tb); else reciters(tb); place(); }
 const radRow=(r)=>'<div class="rad" data-u="'+esc(r.url)+'" data-n="'+esc(r.name)+'"><span class="t">'+esc(r.name)+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+'</span><button>استمع</button></div>';

@@ -140,7 +140,9 @@ const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; p.qu
   const wd=e=>{ const k=getComputedStyle(e); return k.display==='none'?0:e.getBoundingClientRect().width+(parseFloat(k.marginLeft)||0)+(parseFloat(k.marginRight)||0)+gap; };
   const out=re=>{ const x=[...p.children].find(e=>e.tagName==='SPAN'&&re.test(e.textContent)); if(!x) return; const i=x.previousElementSibling; over-=wd(x); x.style.display='none'; if(i&&i.tagName==='I'){ over-=wd(i); i.style.display='none'; } };
   out(/^الحزب/); if(over<=1) return; const sw=p.querySelector('.surw'); if(sw){ over-=sw.getBoundingClientRect().width; sw.style.display='none'; } if(over<=1) return; out(/^الجزء/); };
-{ const p=$('pinfo'); if(p) new MutationObserver(()=>requestAnimationFrame(fitInfo)).observe(p,{childList:true,subtree:true,characterData:true}); addEventListener('resize',fitInfo); setTimeout(fitInfo,300); }
+{ const p=$('pinfo'); if(p) new MutationObserver(()=>requestAnimationFrame(fitInfo)).observe(p,{childList:true,subtree:true,characterData:true}); addEventListener('resize',fitInfo); setTimeout(fitInfo,300);
+  // the name of the mushaf beside it comes later and takes room, and so do the letters of the font: the line is measured again
+  if(p&&window.ResizeObserver){ let w0=0; new ResizeObserver(()=>{ const w=p.clientWidth; if(w!==w0){ w0=w; requestAnimationFrame(fitInfo); } }).observe(p); } if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitInfo); }
 // the slider has a strip of its own that nothing enters (his words Dec 22 «الخط الأخضر ظاهر على الكلام والكتابة»): at rest it lies
 // low on the screen under the page, which ends above it; whenever anything shows at the bottom (the bars, the hiding levels, the
 // stop button while reciting, the page result) it rises above all of it on a white strip of its own, so it crosses no word or button
