@@ -1,0 +1,16 @@
+engine 750
+riwaya hafs Husary_128kbps
+  ok   prompted after he stopped mid-ayah 5.165
+  ok   at the word he stopped before (67:2, word 5), in sound {"t":31497,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5120,"ok":true,"x":{"t0":9.02,"t1":13}}
+  ok   the loudspeaker was not taken for him {"wait":null,"MODE":"free","talking":0,"tries":1,"bowed":false,"place":{"ai":5242,"w":5}}
+  ok   the right word after the mistake 
+[["67:1",[]],["67:2",[]],["67:3",["red letter 15,17","red tajweed 17,19","red letter 19,21"]]]
+  ok   harvest: 67:1 memorised, 67:2 (prompted) not [3,1,9]
+{"t":31497,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5120,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":31497,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":35557,"e":"said","ok":true}
+{"t":72897,"e":"right","k":"67:3","w":2}
+{"t":72947,"e":"sound","x":"67:3","t0":1.96,"t1":4.3}
+{"t":75377,"e":"said","ok":true}
+errors: none
+FAILED: 0
