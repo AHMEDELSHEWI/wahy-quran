@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SRC='<div class="small" style="margin-top:6px">المصدر: <a href="https://tafsir.net" target="_blank" rel="noopener">مركز تفسير للدراسات القرآنية</a>، برخصة <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank" rel="noopener">المشاع الإبداعي</a>';
+const SRC='<div class="small" style="margin-top:6px">المصدر: <a style="color:inherit" href="https://tafsir.net" target="_blank" rel="noopener">مركز تفسير للدراسات القرآنية</a>، برخصة <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank" rel="noopener">المشاع الإبداعي</a>';
 const box=(t,b,x)=>'<div class="mkz" style="border:1px solid #cfe3d6;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff"><div style="font-weight:700;color:var(--green);margin-bottom:4px">'+t+'</div><div style="line-height:1.9">'+b+'</div>'+SRC+(x||'')+'</div></div>';
 // the consonants alone: the two spellings of a word (the mushaf's and the everyday one) agree in them
 const sk=s=>String(s).replace(/[ةۃ]/g,'ت').replace(/[^ء-ي]/g,'').replace(/[اأإآىيئؤوء]/g,'').replace(/ـ/g,'');
@@ -27,6 +27,7 @@ async function fill(kind,el,a,wi,ayat,names){ if(!el||wi<0||!window.TfDb) return
     if(kind==='mean'){ const t=String(r.rasm||'').trim(); if(!t||t==='-') return; const [x,ch]=await places(t,names); if(el.isConnected) el.innerHTML=box('رسم الكلمة',esc(x),ch?'، وكُتبت المواضع بأسماء سورها.':'.'); return; }
     const N=await TfDb.scan('qeraat_info',Math.max(1,r._id-1),3), q=N.some(x=>+x.surahNo===a.s&&+x.ayahNo===a.a)?N.find(x=>x._id===r._id):null;   // the two tables stand row for row
     const t=String(q&&q.note||'').trim(); if(!t||t==='-'||!el.isConnected) return; el.innerHTML=box('توجيه القراءة',esc(t),'.');
+    const h=el.parentNode&&[...el.parentNode.querySelectorAll('h3')].find(x=>/في هذه الكلمة/.test(x.textContent)), u=h&&h.nextElementSibling&&h.nextElementSibling.querySelector('ul'); if(u) u.after(el);   // right under who reads what, before the long pages of the commentaries
   }catch(e){ if(el.isConnected) el.innerHTML=''; } }
 // the encyclopaedia's own page for the ayah (18 volumes, free to read on the centre's site)
 const topics=a=>'https://modoee.com/search?surah='+a.s+'&from='+a.a+'&to='+a.a;
