@@ -1,0 +1,16 @@
+ok   qal rest {"page":[2,31,356,491],"out":"0/0","by":{},"scroll":0}
+     qal bars {"panel":87,"row1":34,"info":"","slider":[8,352],"lv":"كامل|أوائل","two":0,"bad":[]}
+     qal hid-bars {"panel":87,"row1":34,"info":"","slider":[8,247],"lv":"كامل|أوائل","two":0,"bad":[]}
+ok   qal hid-rest {"page":[2,31,356,491],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,598,48,638],["hud",243,600,352,636],["hintBtn",56,600,123,636],["fwHl",0,0,0,0]]
+     qal live-bars {"panel":87,"row1":34,"info":"","slider":0,"lv":"كامل|أوائل","two":0,"bad":[]}
+qal seconds 15.4
+ok   baz rest {"page":[2,28,356,497],"out":"0/0","by":{},"scroll":0}
+     baz bars {"panel":87,"row1":34,"info":"","slider":[8,352],"lv":"كامل|أوائل","two":0,"bad":[]}
+     baz hid-bars {"panel":87,"row1":34,"info":"","slider":[8,247],"lv":"كامل|أوائل","two":0,"bad":[]}
+ok   baz hid-rest {"page":[2,28,356,497],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,598,48,638],["hud",243,600,352,636],["hintBtn",56,600,123,636],["fwHl",0,0,0,0]]
+     baz live-bars {"panel":87,"row1":34,"info":"","slider":0,"lv":"كامل|أوائل","two":0,"bad":[]}
+baz seconds 15.259
+errors: none
+FAILED: 0
