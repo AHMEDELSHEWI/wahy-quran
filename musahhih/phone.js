@@ -129,6 +129,8 @@ let stripT=0; const note=(t,ms)=>{ clearTimeout(stripT); strip('<span>'+t+'</spa
 function progress(done,all,onStop){ clearTimeout(stripT); const p=all>0?Math.max(0,Math.min(1,done/all)):0, rest=Math.round((all-done)*Math.max(RATE,0.02)); if(!W||W.hidden||!W.querySelector('.phb')) { strip('<span class="pht"></span><div class="phb"><i></i></div><button class="go">اكتفِ بما صُحِّح</button>'); }
   W.querySelector('button').onclick=onStop; W.querySelector('.pht').textContent='أُصحّح ما قرأته'+(rest>=5?'، وبقي نحو '+mins(Math.ceil(rest/5)*5):'')+'…'; W.querySelector('.phb i').style.width=Math.round(p*100)+'%'; }
 
+function part(){ const h=document.querySelector('#natD .nh'); if(!h) return; const p=document.createElement('p'); p.textContent='هذا ما صُحِّح قبل أن تكتفي، وبقية قراءتك لم تُصحَّح.'; h.appendChild(p); }
+
 // ---------- without the engine: he hears himself, then the sheikh ----------
 let MR=null, MY=null, MYU=''; async function light(why){ let go=0; const c=window.MushafCtx, a=c&&c.ayahsOfPage(c.page()).find(x=>x.s>0); dlg();
   if(why!=null&&!LSg('mus.told.light')){ const k=await sheet('التسميع بلا تصحيح',[['ما يعمل','تسجِّل صوتك، ثم تسمعه وتسمع الشيخ في الآيات نفسها.'],['ما ينقص','لا يخبرك البرنامج بالخطأ، فقارن بأذنك، واعرض قراءتك على شيخ.']],[['go','سجِّل قراءتي'],['modes','غيِّر الوضع']]); if(k==='modes'){ openModes(); return; } if(!k) return; LSs('mus.told.light','1'); go=1; }
@@ -168,7 +170,7 @@ async function run(){ if(busy) return; const E=window.MusEng, B=$('phB'); busy=t
   finally{ busy=false; draw(); } }
 function open(){ const d=dlg(); if(!d.open) d.showModal(); return run(); }
 function button(){ const g=document.querySelector('#toolsD .tgrid'); if(!g||$('phBtn')) return; const b=document.createElement('button'); b.id='phBtn'; b.type='button'; b.textContent='اختبر هاتفك'; b.onclick=()=>setTimeout(open,30); g.appendChild(b); panel(); }
-window.Phone={later,fetchOk,old,full,strong,behind,open,last:()=>LAST,mode:()=>choose(),before,failed,feeder,used,rate:()=>RATE,little,tight,saveAll(){ LSs('mus.saveAll','1'); },note,progress,clear:()=>{ clearTimeout(stripT); strip(''); },openModes,light,slow:+Q.get('slow')||0,none:Q.get('noeng')==='1'};
+window.Phone={later,fetchOk,old,full,strong,behind,open,last:()=>LAST,mode:()=>choose(),before,failed,feeder,used,rate:()=>RATE,little,tight,saveAll(){ LSs('mus.saveAll','1'); },note,progress,clear:()=>{ clearTimeout(stripT); strip(''); },part,openModes,light,slow:+Q.get('slow')||0,none:Q.get('noeng')==='1'};
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',button); else button();
 if(/[?&]phone=1/.test(location.search)) addEventListener('load',()=>{ let n=0; const t=setInterval(()=>{ if((window.MusEng&&MusEng.D())||++n>200){ clearInterval(t); open(); } },150); });
 })();

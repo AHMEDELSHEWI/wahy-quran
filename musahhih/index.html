@@ -361,6 +361,8 @@ body.ui2 #toolsD .tclose{position:absolute;top:7px;inset-inline-end:12px;margin:
 body.ui2 #setD:has(>.panel.sop)>.panel:not(.sop){display:none}
 body.ui2 #musD .riwList .rgrid{gap:3px}body.ui2 #musD .mtiles{gap:5px}body.ui2 #musD .mtiles>button{padding:2px 3px!important;gap:4px}body.ui2 #musD .mtiles>button,body.ui2 #musD .mtiles>button span{font-size:clamp(13px,3.6vw,14px)}body.ui2 #musD .mtiles>button svg{width:15px;height:15px}
 body.ui2 #idx .ixd{margin:2px 0}body.ui2 #idx .ixd>summary{padding:1px 10px}body.ui2 #idx .ixgr.c2{gap:3px}body.ui2 #idx .ixgr.c2 .ixg{padding:2px 6px 5px}
+/* a short phone: the closed groups stand two in a row, so that the whole index is on one screen */
+@media(max-height:760px) and (min-width:340px){body.ui2 #idx .body:has(>.ixd){display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;gap:4px 5px;align-items:start}body.ui2 #idx .body:has(>.ixd)>*{grid-column:1/-1;margin:0}body.ui2 #idx .body>.ixd:not([open]){grid-column:auto}body.ui2 #idx .body>.ixd:not([open])>summary{padding:4px 7px;font-size:13.5px;white-space:nowrap;overflow:hidden}}
 /* the wird sheet in parts that open one at a time (its first tab was more than five screens long) */
 .hmSec{border:1px solid #cfe3d6;border-radius:12px;margin:6px 0;background:#f8fcf9}.hmSec>summary{padding:9px 12px;font-weight:700;color:#1f5f35;font-size:16px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}.hmSec>summary::-webkit-details-marker{display:none}.hmSec>summary::after{content:"";flex:none;margin-inline-start:10px;width:8px;height:8px;border:solid #5a7363;border-width:0 2px 2px 0;transform:rotate(45deg)}.hmSec[open]{background:#fff;padding:0 10px 8px}.hmSec[open]>summary{padding-inline:2px}.hmSec[open]>summary::after{transform:rotate(-135deg)}
 #hmBody.one>:not(.hmSec[open]){display:none}#hmBody.one .hmSec[open]>summary::after{content:"رجوع ‹";width:auto;height:auto;border:0;transform:none;color:#8a6a14;font-size:14px}
@@ -2458,7 +2460,7 @@ async function startLive0(){ hush('mic'); const PH=window.Phone;
   });
   if(!live||live.stopping){ proc.disconnect(); return; }   // stopped while the microphone was opening
   $('mic').textContent='إيقاف'; $('mic').classList.add('on'); $('fab').innerHTML=ICO.stop; $('fab').classList.add('on'); $('vmic').innerHTML=ICO.stop+' إيقاف التسميع'; $('vmic').classList.add('on');
-  $('lst').textContent='اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.'; $('lat').textContent=''; if(live.quiet) PH.note('أستمع إليك. اقرأ، وحين تقف يظهر التصحيح.');
+  $('lst').textContent='اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.'; $('lat').textContent=''; if(live.quiet) PH.note('أستمع إليك. اقرأ، وحين تقف يظهر التصحيح.',6000);
   live.timer=setTimeout(loop,300); SCR.on(); Himma.on(); SessRec.start(stream); if(window.RiwX&&RiwX.tahrirReset) RiwX.tahrirReset(); $('hintBtn').hidden=!hidden;
 }
 // while he recites, the page he is on stays put: it turns by itself only when he reads on from its last ayah into the next page,
@@ -2548,7 +2550,7 @@ async function stopLive0(){
       const a=TAY[L.tr.ai]; if(a&&!r.events.some(e=>e.t==='part')){ const k=a.s+':'+a.a; if(L.tr.c>0&&doneUpto[k]) quietly(()=>show(a,(L.tr.errs[k]||[]).slice(),null,true,doneUpto[k])); } } }catch(e){ console.warn(e); }
   { let ok=false; LOOKQ.then(()=>{ ok=true; }); await 0; while(!ok&&!L.enough) await new Promise(r=>setTimeout(r,60)); }
   clearInterval(tick); Phone.clear(); L.quiet=false; drawPre(); engFree();
-  live=null; SCR.off(); Himma.off(); SessRec.finish(); if(!hidden) PScore.finish(); Tas.finish(); if(Nat.size()) Nat.open(); $('hintBtn').hidden=true; $('mic').textContent='ابدأ التسميع'; $('mic').classList.remove('on'); $('fab').innerHTML=ICO.mic; $('fab').classList.remove('on'); $('vmic').innerHTML=ICO.mic+' ابدأ التسميع'; $('vmic').classList.remove('on'); $('lvl').style.width='0'; $('lst').textContent='توقّف التسميع.'; render();
+  live=null; SCR.off(); Himma.off(); SessRec.finish(); if(!hidden) PScore.finish(); Tas.finish(); if(Nat.size()){ Nat.open(); if(L.enough) Phone.part(); } $('hintBtn').hidden=true; $('mic').textContent='ابدأ التسميع'; $('mic').classList.remove('on'); $('fab').innerHTML=ICO.mic; $('fab').classList.remove('on'); $('vmic').innerHTML=ICO.mic+' ابدأ التسميع'; $('vmic').classList.remove('on'); $('lvl').style.width='0'; $('lst').textContent='توقّف التسميع.'; render();
 }
 function clearMarks(all){ lastErrs={}; doneUpto={}; if(all!==false){ Nat.clear(); Cmp.clear(); } $('st').textContent=''; render(); }
 $('reset').onclick=async()=>{ if(live) await stopLive(); clearMarks(true); PRE={}; for(const k in BSTATE) delete BSTATE[k]; drawPre(); $('lst').textContent='مُسحت العلامات. ابدأ من جديد متى شئت.'; };
