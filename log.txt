@@ -1,0 +1,5 @@
+ERR Error: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:217
+    at <anonymous>:1:221 in (()=>{ localStorage.clear(); localStorage.setItem('mus.riw','warsh'); localStorage.setItem('mus.view4','imgriw'); localS
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/asfal-lab/cdp.js:12:165)
+    at async /home/runner/work/wahy-quran/wahy-quran/asfal-lab/run.js:9:112
