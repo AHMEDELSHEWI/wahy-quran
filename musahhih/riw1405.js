@@ -35,7 +35,7 @@
       way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf('warsh')||{}; }catch(e){} return w.tariq==='asbahani'?(w.munfasil==='tawassut'?'at':'aq'):!w.badal?'t0':w.badal==='qasr'?'f0':w.badal==='tul'&&w.yaa==='fath'?'f1':'t1'; }},
     /* Hafs with the munfasil shortened, by the Tayyiba: al-Misbah and Rawdat al-Mu'addal, each with the words it asks for (awjuh.js: Hidayat al-Qari 1/292-294); every
        other wajh of his is the 1405 page itself */
-    hafs:{nm:'حفص عن عاصم',sh:'حفص',not:()=>!/^qasr/.test(WJ('hafs').munfasil||''),dif:'طريق الشاطبية',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/hafs-'+v+'.json?v=1',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['m','r'],def:{munfasil:'tawassut'},
+    hafs:{nm:'حفص عن عاصم',sh:'حفص',not:()=>!/^qasr/.test(WJ('hafs').munfasil||''),dif:'الشاطبية',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/hafs-'+v+'.json?v=1',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['m','r'],def:{munfasil:'tawassut'},
       books:[['توسط المنفصل، الشاطبية',{munfasil:'tawassut'}],['قصر المنفصل من المصباح',{munfasil:'qasr_misbah'}],['قصر المنفصل من روضة المعدَّل',{munfasil:'qasr_rawda'}]],about:'الأحمر: ما خالف طريق الشاطبية سوى المد. رُسم من كتب القراءات، ولم نجد مصحفًا مطبوعًا بهذا الوجه نقابله به.',
       name:w=>'قصر المنفصل من '+(w==='r'?'روضة المعدَّل':'المصباح'),way:()=>WJ('hafs').munfasil==='qasr_rawda'?'r':'m'},
     // the Complex's own texts of al-Duri, al-Susi, al-Bazzi and Qunbul, which are written in the marks of the 1405 page already
