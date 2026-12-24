@@ -1,0 +1,6 @@
+engine 3049
+riwaya warsh mq:120
+REDS [ '67:2 tajweed م', '67:3 letter وُ' ]
+
+errors: none
+FAILED: 0
