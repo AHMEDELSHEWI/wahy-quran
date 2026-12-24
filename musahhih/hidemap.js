@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=21;
+const VER=22;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -173,8 +173,8 @@ async function page1(o){ const E=edition(o.id); if(!E||o.p<1) return {err:'unkno
       if(pf==='w'&&w.length){ m=await go(w); if(!ok(m)) m=await go(await list()); }
       else if(pf){ const L=await list(); m=await go(L.filter(u=>kd(u)===pf).concat(L.filter(u=>kd(u)!==pf),w)); }
       else m=await new Promise(res=>{ let n=2; const f=q=>{ if(ok(q)||!--n) res(q); }; go(w).then(f); list().then(go).then(f); }); }
-    const oldk=o.key+':h19', keep=r=>{ r.t=E.t; r.big=E.big; r.up=E.up; r.nb=E.nb; return r; };
-    if(!m.r||m.r.err){ const r9=o.fresh?null:await get(oldk); if(r9&&r9.frame){ MEM.set(key,keep(r9)); return r9; }   /* no connection: the page as an older version read it */ return {err:(m.r&&m.r.err)||m.err||'empty',dbg:m.r&&(m.r.dbg||m.r.st)}; } const r=m.r; put(key,r); del(oldk); r.t=E.t; r.big=E.big; r.up=E.up; r.nb=E.nb; r.src=m.u; if(o.arch&&m.u) try{ localStorage.setItem('mus.hmr.'+o.arch[0],String(m.u).split('#k=')[1]||''); }catch(e){} MEM.set(key,r); return r; })();
+    const oldk=[o.key+':h21',o.key+':h19'], keep=r=>{ r.t=E.t; r.big=E.big; r.up=E.up; r.nb=E.nb; return r; };
+    if(!m.r||m.r.err){ const r9=o.fresh?null:await get(oldk[0])||await get(oldk[1]); if(r9&&r9.frame){ MEM.set(key,keep(r9)); return r9; }   /* no connection: the page as an older version read it */ return {err:(m.r&&m.r.err)||m.err||'empty',dbg:m.r&&(m.r.dbg||m.r.st)}; } const r=m.r; put(key,r); oldk.forEach(k=>del(k)); r.t=E.t; r.big=E.big; r.up=E.up; r.nb=E.nb; r.src=m.u; if(o.arch&&m.u) try{ localStorage.setItem('mus.hmr.'+o.arch[0],String(m.u).split('#k=')[1]||''); }catch(e){} MEM.set(key,r); return r; })();
   PEND.set(key,pr); try{ return await pr; } finally{ PEND.delete(key); } }
 const have=key=>FAIL?null:MEM.get(key+':h'+VER)||null;
 const SP={}; function sprite(t){ if(SP[t]) return SP[t]; const c=document.createElement('canvas'); c.width=TW+2; c.height=TH+2; const x=c.getContext('2d'),I=x.createImageData(TW,TH),k=tpl(t).k; for(let i=0;i<k.length;i++) I.data[i*4+3]=k[i]?255:0; x.putImageData(I,1,1); return SP[t]=c; }
