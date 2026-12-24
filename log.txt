@@ -1,0 +1,10 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+quota 50 ReferenceError: Phone is not defined
+    at <anonymous>:1:19
+    at <anonymous>:1:42 in Phone.last()
+
+quota 25 ReferenceError: Phone is not defined
+    at <anonymous>:1:19
+    at <anonymous>:1:42 in Phone.last()
+
