@@ -1,0 +1,10 @@
+sound 65.8 s
+live after 1
+done after 246
+marks 112:1:  | 112:2:  | 112:3:  | 112:4:  | 113:1:  | 113:2:  | 113:3: r delete,r delete,r delete | 113:4:  | 113:5: 
+today {"n":20811,"r":{"hafs":{"6221":[1,0,4],"6222":[1,0,2],"6223":[1,0,4],"6224":[1,0,5],"6225":[1,0,4],"6226":[1,0,4],"6227":[3,3,5],"6228":[1,0,5],"6229":[1,0,5]}}}
+  ok   al-Ikhlas memorised "333333933"
+  ok   the cut ayah is not memorised "333333933"
+  ok   the portion was recorded by itself [{"i":0,"d":"2026-12-24","r":5,"e":0,"n":"","auto":1},{"i":1,"d":"2026-12-24","r":3,"e":3,"n":"","auto":1}]
+
+FAILED: 0
