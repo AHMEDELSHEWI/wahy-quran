@@ -1,0 +1,33 @@
+name: times-lab-c
+on:
+  push:
+    branches: [ lab-qiraat ]
+    paths: [ 'qlab/times-c.json' ]
+permissions: { contents: write }
+jobs:
+  hear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { shard: [0,1,2,3] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: |
+          mkdir -p out; export OUT=$PWD/out
+          node -e "require('./engine-lab/lib').dl('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx','model-int8.onnx').then(()=>process.exit(0))"
+          cp qlab/times-c.json qlab/times.json
+          for i in 0 1 2 3; do node qlab/times.js $(( ${{ matrix.shard }} * 4 + i )) 16 > out/log-$(( ${{ matrix.shard }} * 4 + i )).txt 2>&1 & done; wait; tail -n 3 out/log-*.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: 'out-${{ matrix.shard }}', path: out }
+  collect:
+    needs: hear
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: |
+          du -sh out; mkdir r && cd r && git init -q && cp -r ../out/. . && git add -A && git -c user.name=lab -c user.email=noreply@anthropic.com commit -qm "results of ${{ github.sha }}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/lab-timesc-${{ github.run_number }}
