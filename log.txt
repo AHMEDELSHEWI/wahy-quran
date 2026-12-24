@@ -1,0 +1,40 @@
+api 33 webview ['versionName=109.0.5414.123', 'versionName=109.0.5414.123']
+v27: Performing Streamed Install
+Success
+shot out/01-v27-open.png 246491
+v27 texts 
+new over old: Performing Streamed Install
+Success
+shot out/02-new-open.png 245851
+new texts 
+shot out/03-bars.png 241900
+bars مُصحِّح التلاوة | السورة والجزء والحزب، اضغط للفهرس | المصحف والرواية | البحث في المصحف | صفحة ١ من مصحف المدينة | وِردي ونشاطي | أخطائي للمراجعة | ابدأ التسميع | إخفاء النص | الإعدادات | 1, الانتقال إلى صفحة | التمرير التلقائي
+shot out/04-offline.png 246532
+offline 
+Back on the page:   ResumedActivity: ActivityRecord{9dc137a u0 com.google.android.apps.nexuslauncher/.NexusLa
+shot out/05-return.png 242011
+NOT FOUND البحث في المصحف
+tap البحث في المصحف -> البحث في المصحف  (10, 76, 128, 181)
+shot out/06-search.png 222334
+search مُصحِّح التلاوة | البحث في المصحف | البحث في المصحف | إغلاق | يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العث
+alive True 078f4 u0 io.github.ahmedelshewi.musahhih/.MainActivity} t11}
+tap ^ ?الإعدادات -> الإعدادات  (0, 1708, 220, 1853)
+shot out/07-settings.png 314056
+settings مُصحِّح التلاوة | الإعدادات | الإعدادات | الحفظ والمراجعة خطة الحفظ والمراجعة، اختبار الحفظ، | التسميع والتصحيح التسميع المباشر، صحِّح تسجيلًا، ع | الاستماع والدروس الاستماع والتكرار، الإذاعات ومكتب | القراءات والتجويد جمع القراءات، متون التجويد والقر | الفهم والتدبر الموسوعة الموجزة، وقفات وتدبر، معاني | الكتب والعمل دون إنترنت ملفات كتبي، المكتبة الوقفي | البرنامج تحديث البرنامج، أرسل تسجيل آخر جلسة | إغلاق
+alive True 078f4 u0 io.github.ahmedelshewi.musahhih/.MainActivity} t11}
+tap السورة والجزء والحزب -> السورة والجزء والحزب، اضغط للفهرس  (469, 63, 1057, 196)
+shot out/08-index.png 244327
+index مُصحِّح التلاوة | الفهرس | اذهب إلى… | إغلاق | السور | الأجزاء | الأحزاب | رقم الصفحة | ١–١٠ الفاتحة … يونس | ١ الفاتحة صفحة ١ | ٢ البقرة صفحة ٢ | ٣ آل عمران صفحة ٥٠ | ٤ النساء صفحة ٧٧ | ٥ المائدة صفحة ١٠٦
+alive True 078f4 u0 io.github.ahmedelshewi.musahhih/.MainActivity} t11}
+alarms 16
+crashes 
+js 12-24 02:11:41.962  7267  7267 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (0)
+12-24 02:11:42.463  7267  7267 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://ahmedelshewi.github.io/favicon.ico" resulted in a network error response: the promise was rejected.", source:  (0)
+12-24 02:11:42.464  7267  7267 I chromium: [INFO:CONSOLE(73)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (73)
+12-24 02:11:42.570  7267  7267 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2.zip%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_0001.jp2/full/full/0/default.jpg" resulted in a network error response: the promise was rejected.", source:  (0)
+12-24 02:11:42.571  7267  7267 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2.zip%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_0002.jp2/full/full/0/default.jpg" resulted in a network error response: the promise was rejected.", source:  (0)
+12-24 02:11:42.571  7267  7267 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2.zip%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_0000.jp2/full/full/0/default.jpg" resulted in a network error response: the promise was rejected.", source:  (0)
+12-24 02:11:42.571  7267  7267 I chromium: [INFO:CONSOLE(67)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (67)
+12-24 02:11:42.571  7267  7267 I chromium: [INFO:CONSOLE(67)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (67)
+12-24 02:11:42.571  7267  7267 I chromium: [INFO:CONSOLE(67)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (67)
+
