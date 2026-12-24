@@ -1,0 +1,6 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>notes</title><body style="background:#fff;font:15px sans-serif"><pre id="o" style="white-space:pre-wrap">…</pre>
+<script>window.TFDB_CH=1048576;</script><script src="tfdb.js?v=2"></script><script>
+/* test page: the short notes of the centre's guidance of readings and how often each comes (many only say «mentioned before»), ?max= length, ?f=words in it, ?rasm=1 the spelling notes that name other words */
+const P=new URLSearchParams(location.search),o=document.getElementById('o');(async()=>{const t=P.get('rasm')?'word_content_rasm':'qeraat_info',c=P.get('rasm')?'rasm':'note',n=await TfDb.last(t),Q=await TfDb.scan(t,1,n),M=new Map();const mx=+P.get('max')||70,f=P.get('f');for(const r of Q){const s=String(r[c]||'').trim();if(!s||s==='-')continue;if(f?!new RegExp(f).test(s):s.length>mx)continue;const e=M.get(s)||[0,r.surahNo+':'+r.ayahNo+':'+r.wordNo];e[0]++;M.set(s,e);}
+o.textContent=M.size+'\n'+[...M].sort((a,b)=>b[1][0]-a[1][0]).slice(+P.get('from')||0,(+P.get('from')||0)+(+P.get('n')||80)).map(([s,e])=>e[0]+' × '+e[1]+' '+s.slice(0,+P.get('cut')||160)).join('\n')+'\nrequests';})().catch(e=>o.textContent='ERR '+e+' requests');
+</script></body></html>
