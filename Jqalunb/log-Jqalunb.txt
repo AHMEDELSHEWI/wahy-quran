@@ -1,0 +1,13 @@
+qalunb old state {"page":3,"view":"imgriw","hidden":true,"wm":false,"live":false,"riw":"qalun"}
+qalunb old REDS {"sounds":0,"2:6":["رْهُمْ insert >ۥۥ"],"2:7":["بِهِمْ  tajweed م>مُ","بِهِمْ insert >ۥۥ","رِهِمْ  tajweed م>مُ","رِهِمْ insert >ۥۥ","لَهُمْ  tajweed م>مُ","لَهُمْ insert >ۥۥ"],"2:9":["سَهُمْ  tajweed م>مُ","سَهُمْ insert >ۥۥ"],"2:10":["لَهُمْ  tajweed م>مُ","لَهُمْ insert >ۥۥ"],"2:11":["لَهُمْ  tajweed م>مُ","لَهُمْ insert >ۥۥ"],"2:12":["َّهُمْ  tajweed م>مُ","َّهُمْ insert >ۥۥ"]}
+qalunb old {"said":74,"shown":74,"unread":[],"early":[],"missed":[],"d50":0.41,"d90":1.4,"d99":2.51,"gone":0}
+qalunb old pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"qalun"}
+qalunb old WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8101/musahhih/engine.js?v=40:98:39)
+    at transform (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:136:60)
+    at Object.apply (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:217:42)
+    at http://12
+qalunb new state {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"qalun"}
+qalunb new REDS {"sounds":6236}
+qalunb new {"said":74,"shown":74,"unread":[],"early":[],"missed":[],"d50":0.38,"d90":1.19,"d99":2.46,"gone":0}
+qalunb new pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"qalun"}
