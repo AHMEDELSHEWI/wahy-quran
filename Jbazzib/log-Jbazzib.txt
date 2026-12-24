@@ -1,0 +1,13 @@
+bazzib old state {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"bazzi"}
+bazzib old REDS {"sounds":0,"2:6":["رْهُمْ  tajweed م>مُ","رْهُمْ insert >ۥۥ"],"2:7":["بِهِمْ  tajweed م>مُ","بِهِمْ insert >ۥۥ","َلَىٰٓ  madd اااا>اا","رِهِمْ  tajweed م>مُ","رِهِمْ insert >ۥۥ","ـٰوَةٌۭ  haraka تُ>تَ","لَهُمْ  tajweed م>مُ","لَهُمْ insert >ۥۥ"],"2:9":["ِلَّآ  madd اااا>اا","سَهُمْ insert >ۥۥ"],"2:10":["هِم مّ insert >ۥۥ","هِم مَّرَ ghunnah ممممَ>مَ","لَهُمْ  tajweed م>مُ","لَهُمْ insert >ۥۥ"],"2:11":["لَهُمْ  tajweed م>مُ","لَهُمْ insert >ۥۥ","َالُوٓا madd ۥۥۥۥ>ۥۥ"],"2:12":["أَلَآ  madd اااا>اا","َّهُمْ  tajweed م>مُ","َّهُمْ insert >ۥۥ"]}
+bazzib old {"said":74,"shown":74,"unread":[],"early":[],"missed":[],"d50":0.54,"d90":2.13,"d99":2.97,"gone":0}
+bazzib old pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"bazzi"}
+bazzib old WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8101/musahhih/engine.js?v=40:98:39)
+    at transform (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:136:60)
+    at Object.apply (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:217:42)
+    at http://12
+bazzib new state {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"bazzi"}
+bazzib new REDS {"sounds":6236,"2:7":["ـٰوَةٌۭ  haraka تُ>تَ"]}
+bazzib new {"said":74,"shown":74,"unread":[],"early":[],"missed":[],"d50":0.49,"d90":2.12,"d99":2.92,"gone":0}
+bazzib new pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"bazzi"}
