@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bridges-probe</title>
 <!-- test of bridges.js on a made-up book (filler words, true ayah numbers): ?a=18:86&riw=warsh, ?put=1 keeps it as his copy, ?forget=1 removes it -->
-<body style="font:16px system-ui;margin:12px"><div id="log" dir="ltr"></div><div id="box"></div><script src="pageturn.js?v=2"></script><script src="bridges.js?v=6"></script><script>
+<body style="font:16px system-ui;margin:12px"><div id="log" dir="ltr"></div><div id="box"></div><script src="pageturn.js?v=3"></script><script src="bridges.js?v=6"></script><script>
 (async()=>{ const q=new URLSearchParams(location.search), log=x=>{ const d=document.createElement('div'); d.textContent=x; document.getElementById('log').append(d); };
   try{ const e=await navigator.storage.estimate(); log('used '+Math.round(e.usage/1e6)+' of '+Math.round(e.quota/1e6)+' MB, on the device: '+await Bridges.has()); }catch(e){}
   if(q.get('forget')){ await Bridges.forget(); log('forgotten: '+!(await Bridges.has())); return; }

@@ -26,11 +26,13 @@ const X=x=>'translateX('+x+'px)', MS=170;
 // o.el() = what moves with it, o.can(d) = is there a page that way (1 the next, -1 the one before), o.go(d,x) = turn, x = how far the page was drawn
 // Any sideways movement turns the page: a light flick, a short one or a very long one (his words Dec 24 2026: «أي سحبة خفيفة قصيرة طويلة طويلة جدا لمحة»).
 // Left alone: a finger that goes up or down, one drawn out and brought back to its place, and one that moves an enlarged page about before its edge is reached.
+// (a slow finger can count for a moment as a hold on a word, which brings the word's meaning over the page: once the finger turns the page, that meaning goes, also when its text comes a little late)
+let BT=[]; const calm=()=>{ BT.forEach(clearTimeout); BT=[]; }, hush=()=>{ const f=()=>{ for(const i of ['gbub','mpick']){ const b=document.getElementById(i); if(b) b.hidden=true; } }; calm(); f(); BT=[60,200,450].map(ms=>setTimeout(f,ms)); };
 function swipe(V,o){ let s=null; const LEAST=8;
   const mv=x=>{ const e=o.el(); if(e) e.style.transform=x?X(x):''; }, back=q=>{ if(q&&q.on) settle(o.el(),q.x); };
   // (the whole screen enlarged by two fingers: how it stands; an enlargement so slight that he may not have noticed it counts as none)
   const view=()=>{ const w=window.visualViewport; if(!w||w.scale<1.15) return null; const W=document.documentElement.clientWidth; return {l:w.offsetLeft<=2,r:w.offsetLeft+w.width>=W-2}; };
-  V.addEventListener('touchstart',e=>{ if(e.touches.length>1){ back(s); s=null; return; } const el=o.el(); if(el){ if(el._pj) el._pj(); if(el.getAnimations) el.getAnimations().forEach(a=>a.cancel()); }   // (a finger that comes down while a page is still moving: the page lands at once, else its sideways place reads as an enlarged page)
+  V.addEventListener('touchstart',e=>{ calm(); if(e.touches.length>1){ back(s); s=null; return; } const el=o.el(); if(el){ if(el._pj) el._pj(); if(el.getAnimations) el.getAnimations().forEach(a=>a.cancel()); }   // (a finger that comes down while a page is still moving: the page lands at once, else its sideways place reads as an enlarged page)
     const t=e.touches[0], m=V.scrollWidth-V.clientWidth, z=view(), wide=m>2;
     s={x0:t.clientX,y0:t.clientY,x:0,dx:0,dy:0,on:0,big:wide||!!z,l:(!wide||V.scrollLeft<=2)&&(!z||z.l),r:(!wide||V.scrollLeft>=m-2)&&(!z||z.r),tall:V.scrollHeight-V.clientHeight>2,top:V.scrollTop,far:0,t0:e.timeStamp};
     // (the picture under the finger may be changed for its sharper one meanwhile: its later touches then reach only the picture itself)
@@ -47,9 +49,9 @@ function swipe(V,o){ let s=null; const LEAST=8;
   const done=(q,ms)=>{ const a=Math.abs(q.dx), d=q.dx>0?1:-1; if(a<LEAST||a<q.far*0.35||!open(q)||!o.can(d)) return 0;
     if(q.on) return a>=(q.big?24:LEAST)?d:0; if(q.no) return a>30&&side(q,1.5)&&Math.abs(V.scrollTop-q.top)<40?d:0;
     return !q.big&&a>=10&&ms<300&&side(q,1.2)?d:0; };   // (a flick so short that the browser told nothing of it before the finger left)
-  const end=e=>{ const q=s; s=null; if(!q) return; if(e.changedTouches&&e.changedTouches[0]) see(q,e.changedTouches[0]); const d=done(q,e.timeStamp-q.t0); if(d){ if(e.cancelable) e.preventDefault(); o.go(d,q.on?q.x:0); } else back(q); };
+  const end=e=>{ const q=s; s=null; if(!q) return; if(e.changedTouches&&e.changedTouches[0]) see(q,e.changedTouches[0]); const d=done(q,e.timeStamp-q.t0); if(d){ if(e.cancelable) e.preventDefault(); hush(); o.go(d,q.on?q.x:0); } else back(q); };
   // (the browser took the finger away in the middle: what he had drawn by then is judged all the same)
-  const gone=()=>{ const q=s; s=null; if(!q) return; const d=q.on&&Math.abs(q.dx)>30?done(q,999):0; if(d) o.go(d,q.x); else back(q); };
+  const gone=()=>{ const q=s; s=null; if(!q) return; const d=q.on&&Math.abs(q.dx)>30?done(q,999):0; if(d){ hush(); o.go(d,q.x); } else back(q); };
   V.addEventListener('touchmove',move,{passive:false}); V.addEventListener('touchend',end); V.addEventListener('touchcancel',gone);
   V.addEventListener('contextmenu',e=>{ if(/^(IMG|CANVAS)$/.test(e.target.tagName)) e.preventDefault(); }); }   // (a slow finger must not bring up the browser's picture menu)
 function settle(e,x){ if(!e) return; e.style.transform=''; if(x&&e.animate) e.animate([{transform:X(x)},{transform:X(0)}],{duration:120,easing:'ease-out'}); }
