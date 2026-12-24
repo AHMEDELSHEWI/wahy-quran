@@ -1,1 +1,16 @@
 arafs new state {"page":151,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"shuba"}
+arafs new {"said":20,"shown":20,"unread":[],"early":[],"missed":[],"d50":0.52,"d90":4.7,"d99":4.73,"gone":0}
+arafs new pages [] end {"page":151,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"shuba"}
+arafs new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=25:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=25:217:42)
+    at http://12
+maryam new state {"page":305,"view":"imgriw","hidden":true,"wm":true,"bad":[2],"live":false,"riw":"warsh"}
+maryam new {"said":11,"shown":11,"unread":[],"early":[],"missed":[],"d50":0.8,"d90":2.41,"d99":3.09,"gone":0}
+maryam new pages [] end {"page":305,"view":"imgriw","hidden":true,"wm":true,"bad":[2],"live":false,"riw":"warsh"}
+maryam new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=25:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=25:217:42)
+    at http://12
