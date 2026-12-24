@@ -54,7 +54,7 @@
         n.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; Riw1405.colour(b.dataset.c); sheet(); try{ MushafCtx.recolour(); }catch(x){} }; }
       const k=window.Vec1405&&Vec1405.rk?Vec1405.rk():'hafs', vv=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset; n.hidden=k==='hafs'||!vv||vv.v!=='imgvec';
       if(!n.hidden){ const c=Riw1405.colour(), B=(v,t)=>'<button data-c="'+v+'" aria-pressed="'+(c===v)+'" style="flex:1;min-height:34px;font-size:14px;font-weight:700;border-radius:999px;padding:2px 8px;'+(c===v?'background:#e3f1e8;border:1px solid #2e9e4a;color:#17603a':'background:#fff;border:1px solid #cfe3d6;color:#3a5a45')+'">'+t+'</button>';
-        n.innerHTML='<div style="display:flex;align-items:center;gap:6px" role="group" aria-label="لون الكلمات المخالفة لحفص"><b style="flex:none">ما خالف حفصًا</b>'+B('red','بالأحمر')+B('black','بالأسود')+'</div><div style="font-size:12.5px">أسود أثناء التسميع، فالأحمر فيه للخطأ وحده. لم يراجع هذه الصفحات شيخ مُجاز بعد.</div>'; } }
+        n.innerHTML='<div style="display:flex;align-items:center;gap:6px" role="group" aria-label="لون الكلمات المخالفة لحفص"><b style="flex:none">ما خالف حفصًا</b>'+B('red','بالأحمر')+B('black','بالأسود')+'</div><div style="font-size:12.5px">'+(/^qalun/.test(k)?'المد المنفصل وميم الجمع على وجهك المختار، والترقيم بعدّ قالون: ٦٢١٤ آية. ':'')+'أسود أثناء التسميع، فالأحمر فيه للخطأ وحده. لم يراجع هذه الصفحات شيخ مُجاز بعد.</div>'; } }
     const shown=tw?'taysir':on?RS():'';   /* the four mushafs, one of them lit; while a Taysir file is not on the phone yet, a line over the page says so (index.html tayBar) */
     s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mv===shown)));
     $('musF').hidden=!($('riwPick')&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw');
@@ -131,13 +131,13 @@ B.classList.add('imm'); if(!/[?&]bars=1/.test(location.search)) B.classList.add(
 // a hold that opened a word (its meaning, its panel or the word picker) is not a touch on the page, however long it was held
 let DOWN_AT=0; document.addEventListener('pointerdown',()=>{ DOWN_AT=Date.now(); },true);
 const quiet=()=>document.querySelector('dialog[open]')||[...document.querySelectorAll('.gbub,#mpick')].some(x=>!x.hidden&&x.getClientRects().length)||(window.LPRESS_AT&&(window.LPRESS_AT>=DOWN_AT||Date.now()-window.LPRESS_AT<800));
-document.addEventListener('click',e=>{ const t=e.target; if(!t.closest||t.closest('button,a,input,select,textarea,label,summary,dialog,.mbar,.dock,.gbub,#mpick')) return;
+document.addEventListener('click',e=>{ const t=e.target; if(!t.closest||t.closest('button,a,input,select,textarea,label,summary,dialog,.mbar,.dock,.gbub,#mpick,#mutbox')) return;
   if(!t.closest('main')&&t!==document.body&&t!==document.documentElement) return; const pg=$('page'); if(pg&&pg.dataset.swiped) return;
   setTimeout(()=>{ if(quiet()) return; B.classList.toggle('calm'); },0); });
 // for the other readers (the library's mushafs.js and the book window): put class calm-hide on their own bars, and call
 // UI2.toggle() on a touch that lands on no word; UI2.show()/UI2.hide() set it directly
 window.UI2={tools:i=>{ if(i==null) all(); else show(i); },toolsHome:()=>home(),toggle:()=>{ if(!quiet()) B.classList.toggle('calm'); },show:()=>B.classList.remove('calm'),hide:()=>B.classList.add('calm'),calm:()=>B.classList.contains('calm')};
-const fab=$('fab'); if(fab){ const lv=()=>B.classList.toggle('live',fab.classList.contains('on')); new MutationObserver(lv).observe(fab,{attributes:true,attributeFilter:['class']}); lv(); }
+const fab=$('fab'); if(fab){ const lv=()=>{ const on=fab.classList.contains('on'); if(on&&!B.classList.contains('live')) B.classList.add('calm'); B.classList.toggle('live',on); };   /* a recitation begins: the bars leave, the page takes the screen again */ new MutationObserver(lv).observe(fab,{attributes:true,attributeFilter:['class']}); lv(); }
 addEventListener('resize',()=>{ try{ fitPage(); }catch(e){} });
 // the page line in the top bar never cuts the page number: the hizb steps out first, then the surah name is shortened
 const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; p.querySelectorAll(':scope>*,.surw').forEach(e=>{ e.style.display=''; });
@@ -158,7 +158,7 @@ const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; p.qu
 // stop button while reciting, the page result) it rises above all of it on a white strip of its own, so it crosses no word or button
 let suT=0; const sliderUp=()=>{ suT=0; const ps=$('pslide'), dk=document.querySelector('.dock'); if(!ps) return; let top=innerHeight;
   if(dk) for(const el of dk.querySelectorAll('button,a,input,select,[role=status],[role=progressbar],.hint,.hud')){   /* only what is drawn: the empty boxes that hold them don't count */ const r=el.getBoundingClientRect(); if(r.height<4||r.width<4||r.top>=innerHeight) continue; const cs=getComputedStyle(el); if(cs.visibility!=='visible'||cs.display==='none'||+cs.opacity===0) continue; if(r.top<top) top=r.top; }
-  const up=Math.max(0,Math.round(innerHeight-top)); B.style.setProperty('--bbh',up+'px'); ps.classList.toggle('pup',up>0); };
+  const up=Math.max(0,Math.round(innerHeight-top)); B.style.setProperty('--bbh',up+'px'); ps.classList.toggle('pup',up>0); B.classList.toggle('lsn',!!(seen($('lsbar'))||seen($('fwBar')))); refit(); };
 const suS=()=>{ if(!suT) suT=requestAnimationFrame(sliderUp); };
 new MutationObserver(suS).observe(B,{attributes:true,attributeFilter:['class']}); { const dk=document.querySelector('.dock'); if(dk) new MutationObserver(suS).observe(dk,{attributes:true,childList:true,subtree:true,attributeFilter:['class','hidden','style','aria-pressed']}); }
 addEventListener('resize',suS); setTimeout(suS,500); setTimeout(suS,2000);
@@ -170,10 +170,41 @@ document.addEventListener('input',e=>{ if(e.target.matches&&e.target.matches('.p
 document.addEventListener('change',e=>{ if(e.target.matches&&e.target.matches('.pslide input[type=range]')){ pfOf(e.target); setTimeout(()=>{ try{ e.target.blur(); }catch(x){} },0); } },true);
 document.addEventListener('pointerup',e=>{ if(e.target.matches&&e.target.matches('.pslide input[type=range]')) setTimeout(()=>{ try{ e.target.blur(); }catch(x){} },50); },true);
 setInterval(()=>{ if(!document.hidden) pfAll(); },400); pfAll();
-// the room the slider takes at the bottom of the screen at rest (the page is drawn above it): fitPage and fill.js read it; the
-// same whether the bars show or not, so the page never moves when they do
-const SAFEB=(()=>{ const d=document.createElement('div'); d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-bottom,0px)'; B.append(d); const h=d.offsetHeight; d.remove(); return h; })();
-window.UI2.bottom=()=>{ const ps=$('pslide'); if(!ps||!ps.classList.contains('pfix')||getComputedStyle(ps).display==='none') return 0; return 30+10+SAFEB+4; };
+// where the page may stand (his pictures Dec 24: «الصفحة مش مضبوطة في الأسفل»; the bars used to lie over its first and last lines).
+// At rest it has the whole screen but one strip of 44 px at the bottom, the slider's. All that stays on the screen while he recites or
+// listens (the stop button, the mistakes counter, «ذكّرني», the listener's words, the bars of listening and of «تسميع بلا لمس») takes the
+// slider's place in that strip, so the page keeps its size and its place from the first word to the last. Only when the bars are called by a
+// touch does the page draw in whole between them, and it returns as it was when they go. Nothing lies over a line in either state.
+// bottom() = the strip (vecRatio, fill.js); room() = {top, bottom} now (fitPage). A new bar that stays at the top or the bottom: add its id below.
+const SAFE=document.createElement('div'); SAFE.style.cssText='position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-bottom,0px);border-top:env(safe-area-inset-top,0px) solid transparent'; B.append(SAFE);
+const safeB=()=>SAFE.clientHeight, safeT=()=>SAFE.offsetHeight-SAFE.clientHeight, STRIP=44, TOPS=['mbar','tsbar'], BOTS=['fthB','lsbar','fwBar','phW','mutbox'];
+function seen(el){ if(!el||el.hidden||el.closest('dialog')) return null; const r=el.getBoundingClientRect(); if(r.height<4||r.width<4) return null; const cs=getComputedStyle(el); return cs.visibility==='visible'&&cs.display!=='none'?r:null; }
+window.UI2.top=safeT;
+window.UI2.bottom=()=>{ const ps=$('pslide'); if(!ps||!ps.classList.contains('pfix')||getComputedStyle(ps).display==='none') return 0; return STRIP+safeB(); };
+window.UI2.room=()=>{ let top=safeT(), bot=window.UI2.bottom(); if(B.classList.contains('asOn')||B.classList.contains('jamon')) return {top,bottom:bot}; const up=r=>{ if(r) bot=Math.max(bot,Math.round(innerHeight-r.top)); };
+  for(const i of TOPS){ const r=seen($(i)); if(r) top=Math.max(top,Math.round(r.bottom)); } for(const i of BOTS){ const e=$(i); if(e&&!e.classList.contains('open')) up(seen(e)); }
+  if(!B.classList.contains('calm')){ up(seen($('pslide'))); bot=Math.max(bot,parseFloat(B.style.getPropertyValue('--bbh'))||0); } return {top,bottom:bot}; };
+let RM=''; function refit(){ const r=window.UI2.room(), k=r.top+' '+r.bottom+' '+innerHeight; if(k===RM) return; const was=RM; RM=k; const m=$('mp'), P=$('page'), pc=m&&m.querySelector('.pic'), q=was&&pc&&pc.getBoundingClientRect(); try{ fitPage(); }catch(e){}
+  // it draws in and out in one short movement, never a jump
+  if(!q||!pc.animate||P.classList.contains('turning')||m.style.transform||matchMedia('(prefers-reduced-motion:reduce)').matches) return; const n=pc.getBoundingClientRect(); if(!q.width||!n.width||Math.abs(q.width-n.width)<2) return;
+  pc.animate([{transformOrigin:'0 0',transform:'translate('+(q.left-n.left)+'px,'+(q.top-n.top)+'px) scale('+q.width/n.width+')'},{transformOrigin:'0 0',transform:'none'}],{duration:150,easing:'cubic-bezier(.2,.7,.3,1)'}); }
+{ const m=$('mutbox'); if(m){ let by=0; m.addEventListener('click',e=>{ if(e.target.closest('[data-tasx]')) by=Date.now(); else m.classList.toggle('open'); },true); new MutationObserver(()=>m.classList.toggle('open',Date.now()-by<600&&!m.hidden)).observe(m,{childList:true}); } }
+{ const RO=window.ResizeObserver?new ResizeObserver(suS):null, W=new Set(), look=()=>{ for(const i of [...TOPS,...BOTS]){ const e=$(i); if(e&&!W.has(e)){ W.add(e); if(RO) RO.observe(e); suS(); } } }; if(RO) RO.observe(SAFE); new MutationObserver(look).observe(B,{childList:true}); look(); }
+{ const S='env(safe-area-inset-bottom,0px)', C='body.ui2.imm.calm', st=document.createElement('style'), LINE='left:8px!important;right:8px!important;transform:none!important;width:auto!important;max-width:none!important;bottom:calc('+S+' + 2px)!important;min-height:40px;box-sizing:border-box;border:0!important;box-shadow:none!important;border-radius:0!important;background:#fff'; st.textContent=
+  C+'.live .dock #fab{position:fixed;left:8px;bottom:calc('+S+' + 2px);width:40px;height:40px;min-height:0;margin:0;border:0;box-shadow:none;padding:0;display:grid;place-items:center}'+C+'.live .dock #fab .ic{width:22px;height:22px}'
+  +C+' .dock .dtop{position:fixed;left:56px;right:8px;bottom:calc('+S+' + 2px);height:40px;padding:0;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:space-between}'+C+':not(.live) .dock .dtop>*{visibility:hidden}'+C+' .dock .dtop>#fwHl{display:none!important}'
+  +'body.ui2 #page[data-side=r]::after{left:-2px}body.ui2 #page[data-side=l]::after{right:-2px}'   /* the ribbon ends at the screen's edge: two points past it made odd pages wider than the screen */
+  +'body.ui2 .dock .hint{min-height:36px;height:36px;padding:0 14px}body.ui2 .dock .hud{height:36px;min-height:0;flex:none;padding:0 10px;gap:8px;box-shadow:none;white-space:nowrap}body.ui2 .dock .hud b{font-size:19px}body.ui2 .dock .hud .hl{flex-direction:row;gap:10px}'+C+' .dock .hint{height:36px;min-height:36px;padding:0 14px;margin-inline-start:auto;white-space:nowrap}'
+  +'body.ui2 #fwHl button{min-height:36px;line-height:22px}body.ui2 #pslide.pfix .asSl{min-height:0}body.ui2 #pslide.pfix.pup .asSl{height:30px}'
+  // the look-alike's warning and the reminded word used to come under the page, where nobody sees them on a page that fills the screen: one line in the strip, a touch opens it whole
+  +'body.ui2.imm #mutbox:not([hidden]){position:fixed;z-index:21;right:8px;left:8px;bottom:var(--bbh,0px);margin:0;min-height:40px;box-sizing:border-box;padding:2px 8px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.35;font-size:15px;cursor:pointer}'+C+' #mutbox:not([hidden]){left:138px;bottom:calc('+S+' + 2px);height:40px;border:0;background:#fff;font-size:14px;overflow:hidden}body.ui2.imm #mutbox .mq{line-height:34px;font-size:23px}body.ui2.imm #mutbox:not(.open)>:nth-child(n+2){display:none}body.ui2.imm #mutbox:not(.open)>b:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#7a5a0a}body.ui2.imm #mutbox:not(.open)>b:first-child:not(:only-child)::before{content:"▴ "}'
+  +'body.ui2.imm #mutbox.open:not([hidden]){display:block;left:8px;height:auto;max-height:62vh;overflow:auto;bottom:calc('+S+' + 44px);border:1px solid #e8d9b0;background:#fffdf5;padding:10px 12px;text-align:start;font-size:16px;line-height:1.9;box-shadow:0 3px 14px rgba(0,0,0,.14)}'
+  +C+' #micSay:not([hidden]),'+C+' #phW:not([hidden]),'+C+' #fthS:not([hidden]){'+LINE+';padding:2px 6px!important}'+C+' #micSay:not([hidden]){display:flex;align-items:center;justify-content:center;font-size:15px!important;line-height:1.3!important}'+C+' #phW:not([hidden]){font-size:15.5px;line-height:1.35}'+C+' #fthS:not([hidden]){font-size:23px;line-height:38px}'
+  +C+'.live #micSay:not([hidden]),'+C+'.live #phW:not([hidden]),'+C+'.live #fthS:not([hidden]),'+C+'.live .hmToast{left:56px!important}'+C+' .hmToast{bottom:calc('+S+' + 4px)}'
+  +'body.ui2:not(.calm) #micSay,body.ui2:not(.calm) #fthS{bottom:var(--bbh,96px)!important}body.ui2:not(.calm) #phW{bottom:calc(var(--bbh,96px) + 32px)}'
+  +'body.ui2.fthb #fthB:not([hidden]){'+LINE+';padding:0;display:flex;align-items:center;gap:8px;font-size:15.5px;line-height:1.3}body.ui2.fthb #fthB>span{flex:1;min-width:0;text-align:start}body.ui2.fthb #fthB div{margin:0;gap:6px;flex:none}body.ui2.fthb #fthB button{flex:none;min-height:38px;padding:0 10px;font-size:15px;white-space:nowrap}body.ui2.fthb #fthS:not([hidden]){left:8px!important;bottom:calc('+S+' + 44px)!important}'
+  +'body.ui2>#lsbar,body.ui2>#fwBar{inset-inline:0;bottom:calc(var(--bbh,0px) + 30px);border-radius:0;border-width:1px 0 0;box-shadow:none;padding:2px 8px}'+C+'>#lsbar,'+C+'>#fwBar{bottom:'+S+';border:0;height:44px;box-sizing:border-box}'+C+'>#lsbar button,'+C+'>#fwBar button{min-height:38px}'+C+'.lsn>#pslide{visibility:hidden}'
+  +'body.ui2.scrl>#pslide:not(.pup){bottom:0;height:calc(44px + '+S+');padding-bottom:'+S+';background:#fff;box-sizing:border-box}'; document.head.append(st); }
 // the same slider for another reader (the library's mushafs.js): UI2.slider({max, value, label:n=>'سورة …، صفحة …', go:n=>{…}})
 // gives {el, set(value,max), remove()} (o.parent: where to put it, e.g. the reader's own dialog, which covers the body); page 1 is on the right, as in the main page; while it is dragged no touch shows or hides the bars
 window.UI2.slider=o=>{ const w=document.createElement('div'); w.className='pslide pfix pext'; w.innerHTML='<input type="range" min="1" step="1" aria-label="الانتقال إلى صفحة"><div class="pbub" hidden></div>';

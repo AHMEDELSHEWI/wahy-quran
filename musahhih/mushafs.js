@@ -55,7 +55,7 @@
   let Z=1, ZX=0.5; const ZK=()=>'mus.mrz.'+item+(book?'/'+book:'');
   const zload=()=>{ Z=1; ZX=0.5; try{ const o=JSON.parse(localStorage.getItem(ZK())||'null'); if(o&&o.z>1){ Z=Math.min(5,o.z); ZX=+o.x||0; } }catch(e){} };
   const zsave=()=>{ try{ if(Z>1) localStorage.setItem(ZK(),JSON.stringify({z:+Z.toFixed(2),x:+ZX.toFixed(3)})); else localStorage.removeItem(ZK()); }catch(e){} };
-  function zfit(el){ const V=$('mrV'); if(!el) return; V.classList.toggle('zoom',Z>1); if(Z>1){ el.style.width=(Z*100)+'%'; el.style.maxHeight='none'; } else { el.style.width=''; el.style.maxHeight=((V.clientHeight||innerHeight)-(parseFloat(getComputedStyle(V).paddingBottom)||0))+'px'; } zbtn(); }
+  function zfit(el){ const V=$('mrV'); if(!el) return; V.classList.toggle('zoom',Z>1); if(Z>1){ el.style.width=(Z*100)+'%'; el.style.maxHeight='none'; } else { el.style.width=''; el.style.maxHeight=((V.clientHeight||innerHeight)-(parseFloat(getComputedStyle(V).paddingBottom)||0)-(parseFloat(getComputedStyle(V).paddingTop)||0))+'px'; } zbtn(); }
   function zbtn(){ const b=$('mrZ'); if(b){ b.textContent=Z>1?'↺':'🔍'; b.setAttribute('aria-label',Z>1?'الحجم الأصلي':'تكبير'); } }
   function zpos(top){ const V=$('mrV'); if(Z<=1) return; V.scrollLeft=ZX*Math.max(0,V.scrollWidth-V.clientWidth); if(top) V.scrollTop=0; }
   function zkeep(){ const V=$('mrV'), m=V.scrollWidth-V.clientWidth; if(Z>1&&m>0) ZX=V.scrollLeft/m; }
@@ -72,8 +72,10 @@
     return 'https://archive.org/download/'+item+(cur.doc?'/'+encodeURIComponent(cur.doc):'')+'/page/n'+n+'_w'+(w||width())+'.jpg'; }
 
   // where the page is: the same line as the main mushaf
-  let SL=null; const slpos=()=>{ if(!SL) return; const mb=W.querySelector('.mb'); SL.el.style.bottom=W.classList.contains('bars')&&mb?(mb.offsetHeight+4)+'px':''; };   /* over the bottom bar when it shows */
-  new MutationObserver(slpos).observe(W,{attributes:true,attributeFilter:['class']}); window.addEventListener('resize',slpos);
+  // the slider stands over the bottom bar when it shows, and the page is drawn in whole between the bars, never under them (his pictures Dec 24); at rest it has the screen again
+  let SL=null; const slpos=()=>{ const on=W.classList.contains('bars'), mb=W.querySelector('.mb'), mi=$('mrI'), V=$('mrV'), bh=on&&mb?mb.offsetHeight:0, th=on?W.querySelector('.mh').offsetHeight:0; if(mi) mi.style.top=th?th+'px':''; if(SL) SL.el.style.bottom=bh?(bh+4)+'px':'';
+    if(!V) return; const t=th?(th+(mi?mi.offsetHeight:0))+'px':'', b=bh?(bh+38)+'px':''; if(V.style.paddingTop===t&&V.style.paddingBottom===b) return; V.style.paddingTop=t; V.style.paddingBottom=b; const o=V.querySelector('img,canvas:not(.hmc)'); if(o) zfit(o); try{ hplace(); }catch(e){} };
+  new MutationObserver(slpos).observe(W,{attributes:true,attributeFilter:['class']}); window.addEventListener('resize',slpos); if(window.ResizeObserver){ const o=new ResizeObserver(slpos); o.observe($('mrI')); o.observe(W.querySelector('.mb')); }
   const slab=n=>{ let s=''; try{ const d=gD(), a=d&&X().ayahsOfPage(n)[0]; if(a) s='سورة '+d.names[a.s-1]+'، '; }catch(e){} return s+'صفحة '+ARN(n); };   /* the surah only where this book's page map is known (every book here is mapped to the Madinah pages) */
   function where(p){ let s='', j=1; while(j<30&&JUZ[j]<=p) j++;
     try{ const d=gD(); const a=d&&X().ayahsOfPage(p)[0]; if(a) s='سورة '+d.names[a.s-1]; }catch(e){}

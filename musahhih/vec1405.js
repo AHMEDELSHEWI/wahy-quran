@@ -31,7 +31,7 @@
     let nb=null; g.B.forEach((b,i)=>{ if(big.indexOf(i)<0&&Math.hypot((b[0]+b[2])/2-cx,(b[1]+b[3])/2-cy)<r*0.8) nb=nb?[Math.min(nb[0],b[0]),Math.min(nb[1],b[1]),Math.max(nb[2],b[2]),Math.max(nb[3],b[3])]:b.slice(); });
     return g.R={ring:rs.join(''),num:ns.join(''),disc:contour(g.C[inn]),c:[cx,cy,r],nb}; }
   const M=new Map(); let NM=null; const ART={};
-  const keepOne=(k,f)=>{ let e=M.get(k); if(!e){ e={p:f()}; e.p.then(v=>{ e.v=v; },()=>M.delete(k)); M.set(k,e); if(M.size>14) for(const q of M.keys()){ if(q!==k){ M.delete(q); break; } } } return e; };
+  const keepOne=(k,f)=>{ let e=M.get(k); if(!e){ e={p:f()}; e.p.then(v=>{ e.v=v; },()=>M.delete(k)); M.set(k,e); if(M.size>22) for(const q of M.keys()){ if(q!==k){ M.delete(q); break; } } } return e; };
   const load=p=>keepOne(p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse).then(o=>as1405(p,o)).then(o=>VecRiw?VecRiw(p,o,load0):o)).p, load0=p=>keepOne('h'+p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse).then(o=>as1405(p,o))).p;
   // the one place the page fonts part from the print of 1405 (found by laying all 604 pages over it): the sign of sajda in Sad 24 opens the line after «وأناب»
   const as1405=(p,o)=>{ if(p===454){ const a=o.L[10], b=o.L[11]; if(a[a.length-1][1]==='j') b.unshift(a.pop()); } return o; };
@@ -90,7 +90,7 @@
     if(o.foot&&!o.op) h+=o.foot(W,o.H-o.P*FT*0.5);
     o.svg=h+'</svg>'; return o; }
   // every word and ayah number with its place, in the form the program's page view uses; a basmala line stands as B:surah
-  function spots(o){ const out=[], R=o.rows; let hi=0; const H=o.heads.slice(); o.items.forEach((z,n)=>{ while(H[hi]&&H[hi].row<z.row){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } const [y0,y1]=R[z.row]; if(z.t==='n') out.push({k:z.k,w:-1,x0:z.x,x1:z.x1,y0,y1}); else if(z.t==='w'){ const s=o.items[n+1]&&o.items[n+1].t==='s'?o.items[n+1].x:z.x; if(z.w2){ out.push({k:z.k,w:z.w,x0:z.xm,x1:z.x1,y0,y1},{k:z.k,w:z.w2,x0:s,x1:z.xm,y0,y1}); } else out.push({k:z.k,w:z.w,x0:s,x1:z.x1,y0,y1}); } }); while(hi<H.length){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } return out; }
+  function spots(o){ const out=[], R=o.rows; let hi=0; const H=o.heads.slice(); o.items.forEach((z,n)=>{ while(H[hi]&&H[hi].row<z.row){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } const [y0,y1]=R[z.row]; if(z.t==='n'){ if(z.w!=='+') out.push({k:z.k,w:-1,x0:z.x,x1:z.x1,y0,y1}); } else if(z.t==='w'){ const s=o.items[n+1]&&o.items[n+1].t==='s'?o.items[n+1].x:z.x; if(z.w2){ out.push({k:z.k,w:z.w,x0:z.xm,x1:z.x1,y0,y1},{k:z.k,w:z.w2,x0:s,x1:z.xm,y0,y1}); } else out.push({k:z.k,w:z.w,x0:s,x1:z.x1,y0,y1}); } }); while(hi<H.length){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } return out; }
   const bas=(o,h)=>{ const n=o.L[h.row]; const S=o.items.find(z=>z.row>h.row); return {k:'B:'+(n&&n[1]||S&&S.k.split(':')[0]),w:0,x0:null,x1:null,y0:h.y0,y1:h.y1}; };
   const itemPath=(o,it,a)=>{ const g=o.G[it.i]; return g.draw?g.draw(it.x,it.y,o.k,a||''):at(it.x,it.y,o.k,g.d,a); };
   // pages as pictures the page view can use at once; a few stay ready around the open one
