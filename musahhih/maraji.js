@@ -33,7 +33,8 @@ const STOP=new Set('في من عن على علي الي إلى ما هو هي ا
 const clean=s=>strip(s).replace(/["'«»“”()\[\]{}:!?؟،؛.*~^\\\/]/g,' ').replace(/\s+/g,' ').trim();
 // one word is asked for with what joins it («الإمالة، وإمالة، بالإمالة»), several words as they stand together
 function ask(v,loose){ const W=clean(v).split(' ').filter(Boolean); if(!W.length) return ''; if(W.length>1&&!loose) return '"'+W.join(' ')+'"'; if(loose) return W.filter(w=>!STOP.has(w)&&w.length>1).join(' ');
-  const w=W[0].replace(/^ال(?=.{3})/,''); return w.length<3?W[0]:[w,'ال'+w,'وال'+w,'بال'+w,'لل'+w,'و'+w,'ب'+w,'فال'+w].join(' '); }
+  const w=W[0].replace(/^ال(?=.{3})/,''); return w.length<3?W[0]:[w,'ال'+w,'وال'+w,'بال'+w].join(' ');   // (more than four and some of the books answer nothing)
+ }
 // ---------- the archive ----------
 const SV={}, T=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
 async function where(b,fresh){ const it=b[0]; if(!fresh) return SV[it]||{h:b[4]+'.us.archive.org',d:'/'+b[5]+'/items/'+it}; const m=await T(fetch('https://archive.org/metadata/'+E(it)).then(r=>r.json()),15000); if(!m.server) throw new Error('item'); return SV[it]={h:m.server,d:m.dir}; }
@@ -82,7 +83,7 @@ function words(v,R,live,loose,wait){ const S=MT.map(m=>({k:m[0],t:m[1],m:1})).co
   function home(){ sub=null; R.innerHTML=note(); const L=done<S.length?S:S.filter(s=>s.e||s.r.length);
     if(done===S.length&&!L.some(s=>s.r&&s.r.length)){ const many=!loose&&nz(v).split(' ').filter(w=>w.length>1&&!STOP.has(w)).length>1; R.innerHTML='<div class="marN">'+(bad===S.length||!navigator.onLine?'البحث في الكتب يحتاج إلى اتصال بالإنترنت.':many?'لم تُوجد هذه العبارة بلفظها.':'لم يُوجد في هذه الكتب. جرّب كلمة أخرى.')+'</div>'+(bad?'<button type="button" class="marF" data-ma="again">أعد المحاولة</button> ':'')+(many&&bad<S.length?'<button type="button" class="marF" data-ma="loose">ابحث عن كلماتها في موضع واحد</button>':''); return; }
     lay(R,L,tile,'marG'); }
-  function list(s){ sub=s; R.innerHTML='<div class="marB"><b>'+esc(s.m?s.t:s.b[3])+'<br><span style="font-weight:400;font-size:13.5px;color:#5a7363">'+cnt(s.r.length)+(s.m?'':'، من قراءة آلية')+'</span></b><button type="button" data-ma="home">كل المراجع</button></div>';
+  function list(s){ sub=s; if(s.b) for(const v of new Set(s.r.slice(0,12).map(x=>x.v))) window.PageTurn.list(s.b[0]+'/'+[].concat(s.b[1])[v]).catch(()=>{});   /* the book's pages are looked up while he reads the list */  R.innerHTML='<div class="marB"><b>'+esc(s.m?s.t:s.b[3])+'<br><span style="font-weight:400;font-size:13.5px;color:#5a7363">'+cnt(s.r.length)+(s.m?'':'، من قراءة آلية')+'</span></b><button type="button" data-ma="home">كل المراجع</button></div>';
     lay(R,s.r,(x)=>s.m?'<button type="button" class="mh" data-mb="'+x.n+'">'+esc(x.b[0])+' … '+esc(x.b[1])+'<small>'+esc(strip(x.c))+'، البيت '+AR(x.n)+'</small></button>':'<button type="button" class="mh" data-mh="'+s.r.indexOf(x)+'">'+snip(x.t)+'<small>'+(Array.isArray(s.b[1])?'المجلد '+AR(x.v+1)+'، ':'')+'صفحة الملف '+AR(x.p+1)+'</small></button>','marL',62); }
   function got(s,r,e){ if(!live()) return; s.r=r||null; s.e=e?1:0; if(e) bad++; done++; if(sub) return; if(done===S.length){ home(); return; } const el=R.querySelector('[data-mn="'+S.indexOf(s)+'"]'); if(el) el.outerHTML=tile(s); }
   R.onclick=e=>{ const b=e.target.closest('[data-ma],[data-mn],[data-mb],[data-mh]'); if(!b||!live()) return; e.stopPropagation(); const a=document.activeElement; if(a&&a.blur&&a.tagName==='INPUT') a.blur(); const x=b.dataset;
