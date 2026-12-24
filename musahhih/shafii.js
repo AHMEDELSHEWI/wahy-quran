@@ -89,7 +89,9 @@
   // local alignment of what was heard to the matn (or to a stretch of it): the bayt starts it crosses, each with its own second
   function hear(H,ix,b0,b1){ const f=ix.at[b0-1], G=ix.g.slice(f,ix.at[b1]), n=H.c.length, m=G.length; if(n<12) return null; let prev=new Float32Array(m+1), best=0,bi=0,bj=0; const W=m+1, D=new Uint8Array((n+1)*W);
     let sec=0; const rowBest=[]; for(let i=1;i<=n;i++){ const cur=new Float32Array(m+1), h=H.c[i-1], nr=NEAR[h]||''; for(let j=1;j<=m;j++){ const g=G[j-1]; let s=prev[j-1]+(g===h?2:nr.includes(g)?0.3:-1.2), d=1; const u=prev[j]-1, l=cur[j-1]-1; if(u>s){ s=u; d=2; } if(l>s){ s=l; d=3; } if(s<=0){ s=0; d=0; } cur[j]=s; D[i*W+j]=d; if(s>best){ best=s; bi=i; bj=j; } } prev=cur; if(i===n) rowBest.push(prev); }
-    let i=bi,j=bj, hit=0; const P=[]; while(i>0&&j>0){ const d=D[i*W+j]; if(!d) break; if(d===1){ if(G[j-1]===H.c[i-1]) hit++; P.push([f+j-1,H.t[i-1]]); i--; j--; } else if(d===2) i--; else j--; } P.reverse(); if(P.length<10) return null;
+    let i=bi,j=bj, hit=0; const P=[]; while(i>0&&j>0){ const d=D[i*W+j]; if(!d) break; if(d===1){ if(G[j-1]===H.c[i-1]) hit++; P.push([f+j-1,H.t[i-1],i-1]); i--; j--; } else if(d===2) i--; else j--; } P.reverse(); if(P.length<10) return null;
+    // a bayt's last letters are taken where they come first: the same letter in the title read after it («سورة الـ…») costs the alignment nothing more
+    for(let k=1,q=b0;k<P.length;k++){ const [g,,u]=P[k]; while(q<ix.at.length-1&&ix.at[q]<=g) q++; if(ix.at[q]-g<=4) for(let v=P[k-1][2]+1;v<u;v++) if(H.c[v]===H.c[u]){ P[k]=[g,H.t[v],v]; break; } }
     // the runner-up, away from the best place, says how sure this is
     const last=rowBest[0]; for(let q=1;q<=m;q++) if(Math.abs(q-bj)>60&&last[q]>sec) sec=last[q];
     const starts={}; for(let b=b0;b<=b1;b++){ const a=ix.at[b-1]; let q=P.findIndex(p=>p[0]>=a); if(q>=0&&P[q][0]<=a+3&&P[q][0]<ix.at[b]&&P[0][0]<=a) starts[b]=P[q][1]-(P[q][0]-a)*0.16; }
