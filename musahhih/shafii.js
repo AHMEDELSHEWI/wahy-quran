@@ -74,11 +74,19 @@
   function rest(x,t0,A,Z,side){ const L=loud(x), n=L.length, S=Array.from(L).sort((p,q)=>p-q), th=S[Math.floor(n*0.8)]-14, i0=Math.max(0,Math.round((A-t0)/0.02)), i1=Math.min(n,Math.round((Z-t0)/0.02)); let b=null;
     for(let i=i0;i<i1;){ if(L[i]>=th){ i++; continue; } let j=i; while(j<i1&&L[j]<th) j++; const w=j-i; if(w>=(side?7:5)&&(!b||side>0||!side&&w>b[1]-b[0])) b=[i,j]; i=j; if(b&&side<0) break; }
     if(!b){ let m=1e9,k=i0; for(let i=side<0?i0:Math.min(i1-1,i0+Math.floor((i1-i0)*0.25)),e=side<0?Math.min(i1,i0+70):i1;i<e;i++) if(L[i]<=m){ m=L[i]; k=i; } b=[k,k]; } return {a:t0+b[0]*0.02,z:t0+b[1]*0.02,w:(b[1]-b[0])*0.02}; }
+  // a chapter's title is read beside the bayt, and a letter of the title can stand for one of the bayt's own («سورة الـ…» after «…لا»): the bayt's
+  // last (or first) ten letters are held against every place near by, all together, and the place where they fit best is taken, the nearer to the bayt when two are equal
+  function beside(P,H,ix,g0,lo,hi,d){ const W=10, eq=(c,G)=>c===G?2:(NEAR[c]||'').includes(G)?0.3:-1.2; let b=-1e9,at=-1;
+    for(let u=d<0?lo:hi;d<0?u<=hi:u>=lo;u-=d){ let p=[]; for(let j=0;j<=W+6;j++) p[j]=-j; for(let i=1;i<=W;i++){ const c=[-i], G=ix.g[g0+d*(i-1)]; for(let j=1;j<=W+6;j++){ const h=H.c[u+d*(j-1)]; c[j]=Math.max(p[j-1]+(h?eq(h,G):-3),p[j]-1,c[j-1]-1); } p=c; } const v=Math.max(...p); if(v>b+0.01){ b=v; at=u; } } return at; }
   // from what was heard: where bayt n begins and ends in the file; null when its first or last letters were not heard
-  function edges(h,ix,n,x,t0,T){ const a=ix.at[n-1], z=ix.at[n], P=h.pairs, i=P.findIndex(p=>p[0]>=a), k=P.findIndex(p=>p[0]>=z), last=k<0?P.length-1:k-1; if(i<0||last<i||P[i][0]>a+4||P[last][0]<z-5) return null;
+  function edges(h,ix,n,x,t0,T){ const a=ix.at[n-1], z=ix.at[n], P=h.pairs.slice(), i=P.findIndex(p=>p[0]>=a), k=P.findIndex(p=>p[0]>=z), last=k<0?P.length-1:k-1; if(i<0||last<i||P[i][0]>a+4||P[last][0]<z-5) return null;
+    if(T.e[n]!=null){ const lo=P.find(p=>p[0]>=z-12), hi=P.find(p=>p[0]>=z+6), u=beside(P,h.H,ix,z-1,lo[2],hi?hi[2]:h.H.c.length-1,-1); if(u>=0) P[last]=[z-1,h.H.t[u],u]; }
+    if(n>1&&T.e[n-1]!=null){ const hi=P.find(p=>p[0]>=a+12)||P[last], lo=P.filter(p=>p[0]<a-6).pop(), u=beside(P,h.H,ix,a,lo?lo[2]:0,hi[2],1); if(u>=0) P[i]=[a,h.H.t[u],u]; }
     const first=P[i][1]-(P[i][0]-a)*0.16, end=P[last][1]+(z-1-P[last][0])*0.16, title=n>1&&T.e[n-1]!=null, before=i>0&&P[i-1][0]>=a-6?P[i-1][1]:Math.max(t0,first-(title?4:2.2)), tail=T.e[n]!=null, next=k>=0&&P[k][0]<=z+4?P[k][1]-(P[k][0]-z)*0.16:Math.min(t0+x.length/SR,end+4);
     if(first-t0<0.4&&t0>0.5||t0+x.length/SR-end<0.9) return null;
-    const p=rest(x,t0,Math.min(before,first-0.1),first,title?1:0), q=rest(x,t0,end,Math.max(next,end+0.12),tail||k<0?-1:0);
+    let p=rest(x,t0,Math.min(before,first-0.1),first,title?1:0), q=rest(x,t0,end,Math.max(next,end+0.12),tail||k<0?-1:0);
+    // beside a title a rest there must be; none found: the letter at the edge was itself misheard, so two letters more of the bayt are let in
+    if(title&&p.w<0.14&&P[i+2]){ const o=rest(x,t0,Math.min(before,first-0.1),P[i+2][1],1); if(o.w>=0.14) p=o; } if(tail&&q.w<0.14&&P[last-2]){ const o=rest(x,t0,P[last-2][1],Math.max(next,end+0.12),-1); if(o.w>=0.14) q=o; }
     return [Math.max(0,Math.max(p.a,p.z-0.18)),Math.min(q.z,q.a+0.3)]; }
   // =============================================================== which bayt is heard (the listening engine's sounds against the matn)
   const SUN='تثدذرزسشصضطظلن';
@@ -90,13 +98,11 @@
   function hear(H,ix,b0,b1){ const f=ix.at[b0-1], G=ix.g.slice(f,ix.at[b1]), n=H.c.length, m=G.length; if(n<12) return null; let prev=new Float32Array(m+1), best=0,bi=0,bj=0; const W=m+1, D=new Uint8Array((n+1)*W);
     let sec=0; const rowBest=[]; for(let i=1;i<=n;i++){ const cur=new Float32Array(m+1), h=H.c[i-1], nr=NEAR[h]||''; for(let j=1;j<=m;j++){ const g=G[j-1]; let s=prev[j-1]+(g===h?2:nr.includes(g)?0.3:-1.2), d=1; const u=prev[j]-1, l=cur[j-1]-1; if(u>s){ s=u; d=2; } if(l>s){ s=l; d=3; } if(s<=0){ s=0; d=0; } cur[j]=s; D[i*W+j]=d; if(s>best){ best=s; bi=i; bj=j; } } prev=cur; if(i===n) rowBest.push(prev); }
     let i=bi,j=bj, hit=0; const P=[]; while(i>0&&j>0){ const d=D[i*W+j]; if(!d) break; if(d===1){ if(G[j-1]===H.c[i-1]) hit++; P.push([f+j-1,H.t[i-1],i-1]); i--; j--; } else if(d===2) i--; else j--; } P.reverse(); if(P.length<10) return null;
-    // a bayt's last letters are taken where they come first: the same letter in the title read after it («سورة الـ…») costs the alignment nothing more
-    for(let k=1,q=b0;k<P.length;k++){ const [g,,u]=P[k]; while(q<ix.at.length-1&&ix.at[q]<=g) q++; if(ix.at[q]-g<=4) for(let v=P[k-1][2]+1;v<u;v++) if(H.c[v]===H.c[u]){ P[k]=[g,H.t[v],v]; break; } }
     // the runner-up, away from the best place, says how sure this is
     const last=rowBest[0]; for(let q=1;q<=m;q++) if(Math.abs(q-bj)>60&&last[q]>sec) sec=last[q];
     const starts={}; for(let b=b0;b<=b1;b++){ const a=ix.at[b-1]; let q=P.findIndex(p=>p[0]>=a); if(q>=0&&P[q][0]<=a+3&&P[q][0]<ix.at[b]&&P[0][0]<=a) starts[b]=P[q][1]-(P[q][0]-a)*0.16; }
     const bayt=p=>{ let b=b0; while(b<b1&&ix.at[b]<=p) b++; return b; };
-    return {score:best/n,sure:best/Math.max(1,sec),hit:hit/n,from:bayt(P[0][0]),to:bayt(P[P.length-1][0]),starts,pairs:P}; }
+    return {score:best/n,sure:best/Math.max(1,sec),hit:hit/n,from:bayt(P[0][0]),to:bayt(P[P.length-1][0]),starts,pairs:P,H}; }
   root.ShafCore={demux,pcm,wav,rest,edges,frames,loud,breath,skT,skP,index,hear,NB};
   if(typeof document==='undefined') return;
   // =============================================================== the bayts and their seconds
