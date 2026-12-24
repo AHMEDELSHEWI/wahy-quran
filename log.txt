@@ -1,0 +1,86 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+{"s":"ea:Husary_64kbps:2.177-182","c":"clean","p":"rtf0.7","sec":317.1434375,"n":6,"ok":6,"extra":0,"red":0,"yel":0,"words":142,"lost":0,"track":504.0200000000003,"look":485.84000000000003}
+{"s":"ea:Husary_64kbps:2.177-182","c":"clean","p":"step4","sec":317.1434375,"n":6,"ok":6,"extra":0,"red":0,"yel":0,"words":142,"lost":0,"track":689.1400000000007,"look":483.5200000000001}
+{"s":"ea:Husary_64kbps:2.177-182","c":"clean","p":"step2.5","sec":317.1434375,"n":6,"ok":6,"extra":0,"red":0,"yel":0,"words":142,"lost":0,"track":873.1800000000006,"look":490.4800000000001}
+{"s":"ea:Husary_64kbps:2.177-182","c":"clean","p":"rtf0.25","sec":317.1434375,"n":6,"ok":6,"extra":0,"red":0,"yel":0,"words":142,"lost":0,"track":1424.939999999999,"look":490.4800000000001}
+{"s":"ea:Husary_64kbps:2.177-182","c":"clean","p":"step9","sec":317.1434375,"n":6,"ok":6,"extra":0,"red":0,"yel":0,"words":142,"lost":0,"track":499.40000000000043,"look":466.60000000000014}
+{"s":"ea:Husary_64kbps:2.177-182","c":"rev250+fan12","p":"rtf0.7","sec":317.1434375,"n":6,"ok":6,"extra":0,"red":2,"yel":3,"words":142,"lost":0,"track":504.0000000000003,"look":485.88000000000005}
+{"s":"ea:Husary_64kbps:2.177-182","c":"clean","p":"step6","sec":317.1434375,"n":6,"ok":6,"extra":0,"red":0,"yel":0,"words":142,"lost":0,"track":583.6400000000003,"look":483.5400000000001}
+{"s":"ea:Husary_64kbps:2.177-182","c":"rev250+fan12","p":"rtf0.25","sec":317.1434375,"n":6,"ok":6,"extra":0,"red":2,"yel":3,"words":142,"lost":0,"track":1419.7000000000005,"look":490.5200000000001}
+{"s":"ea:Husary_64kbps:2.177-182","c":"rev250+fan12","p":"step4","sec":317.1434375,"n":6,"ok":6,"extra":0,"red":2,"yel":2,"words":142,"lost":0,"track":686.8200000000005,"look":482.18000000000006}
+{"s":"ea:Husary_64kbps:2.177-182","c":"rev250+fan12","p":"step9","sec":317.1434375,"n":6,"ok":6,"extra":0,"red":1,"yel":2,"words":142,"lost":0,"track":501.5200000000004,"look":466.98000000000013}
+{"s":"ea:Minshawy_Murattal_128kbps:12.41-50","c":"clean","p":"rtf0.7","sec":246.9759375,"n":10,"ok":10,"extra":0,"red":4,"yel":2,"words":164,"lost":0,"track":405.0200000000002,"look":339.36000000000007}
+{"s":"ea:Minshawy_Murattal_128kbps:12.41-50","c":"clean","p":"step4","sec":246.9759375,"n":10,"ok":10,"extra":0,"red":4,"yel":2,"words":164,"lost":0,"track":485.4800000000004,"look":339.1000000000001}
+{"s":"ea:Husary_64kbps:2.177-182","c":"rev250+fan12","p":"step6","sec":317.1434375,"n":6,"ok":6,"extra":0,"red":1,"yel":2,"words":142,"lost":0,"track":590.3800000000002,"look":482.2000000000001}
+{"s":"ea:Husary_64kbps:2.177-182","c":"rev250+fan12","p":"step2.5","sec":317.1434375,"n":6,"ok":6,"extra":0,"red":2,"yel":4,"words":142,"lost":0,"track":889.6200000000006,"look":490.5200000000001}
+{"s":"ea:Minshawy_Murattal_128kbps:12.41-50","c":"clean","p":"step9","sec":246.9759375,"n":10,"ok":10,"extra":0,"red":4,"yel":2,"words":164,"lost":0,"track":376.58000000000015,"look":344.80000000000007}
+{"s":"ea:Minshawy_Murattal_128kbps:12.41-50","c":"rev250+fan12","p":"rtf0.7","sec":246.9759375,"n":10,"ok":10,"extra":0,"red":9,"yel":1,"words":164,"lost":0,"track":405.00000000000017,"look":363.5200000000001}
+{"s":"ea:Minshawy_Murattal_128kbps:12.41-50","c":"clean","p":"step2.5","sec":246.9759375,"n":10,"ok":10,"extra":0,"red":4,"yel":2,"words":164,"lost":0,"track":599.6600000000004,"look":339.52000000000004}
+{"s":"ea:Minshawy_Murattal_128kbps:12.41-50","c":"clean","p":"rtf0.25","sec":246.9759375,"n":10,"ok":10,"extra":0,"red":4,"yel":1,"words":164,"lost":0,"track":1142.5800000000002,"look":339.52000000000004}
+{"s":"ea:Minshawy_Murattal_128kbps:12.41-50","c":"rev250+fan12","p":"step4","sec":246.9759375,"n":10,"ok":9,"extra":0,"red":5,"yel":2,"words":146,"lost":1,"track":533.9600000000005,"look":288.86}
+{"s":"ea:Minshawy_Murattal_128kbps:12.41-50","c":"rev250+fan12","p":"step9","sec":246.9759375,"n":10,"ok":10,"extra":0,"red":8,"yel":3,"words":164,"lost":0,"track":388.54000000000013,"look":368.80000000000007}
+{"s":"ea:Minshawy_Murattal_128kbps:12.41-50","c":"clean","p":"step6","sec":246.9759375,"n":10,"ok":10,"extra":0,"red":4,"yel":2,"words":164,"lost":0,"track":419.46000000000004,"look":359.0400000000001}
+{"s":"ea:Abdul_Basit_Murattal_64kbps:22.8-16","c":"clean","p":"rtf0.7","sec":198.957125,"n":9,"ok":9,"extra":0,"red":0,"yel":0,"words":134,"lost":0,"track":342.06000000000006,"look":251.74}
+{"s":"ea:Minshawy_Murattal_128kbps:12.41-50","c":"rev250+fan12","p":"rtf0.25","sec":246.9759375,"n":10,"ok":9,"extra":0,"red":8,"yel":5,"words":146,"lost":1,"track":1135.6599999999992,"look":300.06}
+{"s":"ea:Abdul_Basit_Murattal_64kbps:22.8-16","c":"clean","p":"step4","sec":198.957125,"n":9,"ok":9,"extra":0,"red":0,"yel":0,"words":134,"lost":0,"track":399.04000000000025,"look":250.48000000000008}
+{"s":"ea:Abdul_Basit_Murattal_64kbps:22.8-16","c":"clean","p":"step9","sec":198.957125,"n":9,"ok":9,"extra":0,"red":0,"yel":0,"words":134,"lost":0,"track":329.40000000000003,"look":244.84000000000003}
+{"s":"ea:Abdul_Basit_Murattal_64kbps:22.8-16","c":"rev250+fan12","p":"rtf0.7","sec":198.957125,"n":9,"ok":9,"extra":0,"red":1,"yel":1,"words":134,"lost":0,"track":342.06000000000006,"look":276.56000000000006}
+{"s":"ea:Minshawy_Murattal_128kbps:12.41-50","c":"rev250+fan12","p":"step6","sec":246.9759375,"n":10,"ok":9,"extra":0,"red":5,"yel":6,"words":146,"lost":1,"track":470.32000000000005,"look":304.5}
+{"s":"ea:Minshawy_Murattal_128kbps:12.41-50","c":"rev250+fan12","p":"step2.5","sec":246.9759375,"n":10,"ok":9,"extra":0,"red":7,"yel":5,"words":146,"lost":1,"track":649.9000000000001,"look":296.9600000000001}
+{"s":"ea:Abdul_Basit_Murattal_64kbps:22.8-16","c":"rev250+fan12","p":"step4","sec":198.957125,"n":9,"ok":9,"extra":0,"red":1,"yel":2,"words":134,"lost":0,"track":411.70000000000033,"look":250.50000000000003}
+{"s":"ea:Abdul_Basit_Murattal_64kbps:22.8-16","c":"rev250+fan12","p":"step9","sec":198.957125,"n":9,"ok":9,"extra":0,"red":1,"yel":2,"words":134,"lost":0,"track":329.38000000000005,"look":244.86}
+{"s":"ea:Abdul_Basit_Murattal_64kbps:22.8-16","c":"clean","p":"step2.5","sec":198.957125,"n":9,"ok":9,"extra":0,"red":0,"yel":0,"words":134,"lost":0,"track":483.02000000000044,"look":254.16000000000008}
+{"s":"ea:Abdul_Basit_Murattal_64kbps:22.8-16","c":"clean","p":"rtf0.25","sec":198.957125,"n":9,"ok":9,"extra":0,"red":0,"yel":0,"words":134,"lost":0,"track":920.8800000000003,"look":254.42000000000007}
+{"s":"ea:Alafasy_64kbps:3.26-34","c":"clean","p":"rtf0.7","sec":217.5564375,"n":9,"ok":9,"extra":0,"red":0,"yel":0,"words":164,"lost":0,"track":358.8800000000001,"look":284.92}
+{"s":"ea:Alafasy_64kbps:3.26-34","c":"clean","p":"step4","sec":217.5564375,"n":9,"ok":9,"extra":0,"red":0,"yel":0,"words":164,"lost":0,"track":422.52000000000027,"look":284.08000000000004}
+{"s":"ea:Abdul_Basit_Murattal_64kbps:22.8-16","c":"clean","p":"step6","sec":198.957125,"n":9,"ok":9,"extra":0,"red":0,"yel":0,"words":134,"lost":0,"track":342.81999999999994,"look":250.48000000000008}
+{"s":"ea:Abdul_Basit_Murattal_64kbps:22.8-16","c":"rev250+fan12","p":"rtf0.25","sec":198.957125,"n":9,"ok":9,"extra":0,"red":1,"yel":1,"words":134,"lost":0,"track":918.0400000000002,"look":279.23999999999995}
+{"s":"ea:Alafasy_64kbps:3.26-34","c":"clean","p":"step9","sec":217.5564375,"n":9,"ok":9,"extra":0,"red":1,"yel":0,"words":164,"lost":0,"track":320.06,"look":285.42}
+{"s":"ea:Alafasy_64kbps:3.26-34","c":"rev250+fan12","p":"rtf0.7","sec":217.5564375,"n":9,"ok":9,"extra":0,"red":1,"yel":1,"words":164,"lost":0,"track":346.8800000000001,"look":284.68}
+{"s":"ea:Abdul_Basit_Murattal_64kbps:22.8-16","c":"rev250+fan12","p":"step6","sec":198.957125,"n":9,"ok":9,"extra":0,"red":1,"yel":2,"words":134,"lost":0,"track":327.44,"look":250.48000000000005}
+{"s":"ea:Abdul_Basit_Murattal_64kbps:22.8-16","c":"rev250+fan12","p":"step2.5","sec":198.957125,"n":9,"ok":9,"extra":0,"red":1,"yel":2,"words":134,"lost":0,"track":485.5800000000001,"look":279.24}
+{"s":"ea:Alafasy_64kbps:3.26-34","c":"rev250+fan12","p":"step9","sec":217.5564375,"n":9,"ok":9,"extra":0,"red":1,"yel":3,"words":164,"lost":0,"track":316.06,"look":285.40000000000003}
+{"s":"ea:Alafasy_64kbps:3.26-34","c":"rev250+fan12","p":"step4","sec":217.5564375,"n":9,"ok":9,"extra":0,"red":0,"yel":1,"words":164,"lost":0,"track":431.04000000000036,"look":284.12000000000006}
+{"s":"ea:Alafasy_64kbps:3.26-34","c":"clean","p":"step2.5","sec":217.5564375,"n":9,"ok":9,"extra":0,"red":0,"yel":0,"words":164,"lost":0,"track":499.5800000000001,"look":284.92}
+{"s":"ea:Hudhaify_64kbps:18.45-54","c":"clean","p":"rtf0.7","sec":207.6880625,"n":10,"ok":10,"extra":0,"red":1,"yel":2,"words":166,"lost":0,"track":351.4400000000001,"look":307.14000000000004}
+{"s":"ea:Hudhaify_64kbps:18.45-54","c":"clean","p":"step4","sec":207.6880625,"n":10,"ok":10,"extra":0,"red":1,"yel":2,"words":166,"lost":0,"track":421.6400000000002,"look":306.26}
+{"s":"ea:Alafasy_64kbps:3.26-34","c":"clean","p":"rtf0.25","sec":217.5564375,"n":9,"ok":9,"extra":0,"red":0,"yel":0,"words":164,"lost":0,"track":1009.86,"look":284.92}
+{"s":"ea:Hudhaify_64kbps:18.45-54","c":"clean","p":"step9","sec":207.6880625,"n":10,"ok":10,"extra":0,"red":1,"yel":2,"words":166,"lost":0,"track":325.24000000000007,"look":263.24}
+{"s":"ea:Hudhaify_64kbps:18.45-54","c":"rev250+fan12","p":"rtf0.7","sec":207.6880625,"n":10,"ok":10,"extra":0,"red":1,"yel":3,"words":166,"lost":0,"track":351.44000000000005,"look":326.26000000000005}
+{"s":"ea:Alafasy_64kbps:3.26-34","c":"clean","p":"step6","sec":217.5564375,"n":9,"ok":9,"extra":0,"red":0,"yel":0,"words":164,"lost":0,"track":361.6000000000001,"look":276.24}
+{"s":"ea:Alafasy_64kbps:3.26-34","c":"rev250+fan12","p":"rtf0.25","sec":217.5564375,"n":9,"ok":9,"extra":0,"red":1,"yel":1,"words":164,"lost":0,"track":1011.1600000000005,"look":284.68000000000006}
+{"s":"ea:Hudhaify_64kbps:18.45-54","c":"rev250+fan12","p":"step4","sec":207.6880625,"n":10,"ok":10,"extra":0,"red":1,"yel":2,"words":166,"lost":0,"track":420.3400000000002,"look":325.76000000000005}
+{"s":"ea:Hudhaify_64kbps:18.45-54","c":"rev250+fan12","p":"step9","sec":207.6880625,"n":10,"ok":10,"extra":0,"red":1,"yel":3,"words":166,"lost":0,"track":325.26000000000005,"look":282.34}
+{"s":"ea:Alafasy_64kbps:3.26-34","c":"rev250+fan12","p":"step6","sec":217.5564375,"n":9,"ok":9,"extra":0,"red":0,"yel":1,"words":164,"lost":0,"track":360.8800000000001,"look":276.24000000000007}
+{"s":"ea:Alafasy_64kbps:3.26-34","c":"rev250+fan12","p":"step2.5","sec":217.5564375,"n":9,"ok":9,"extra":0,"red":1,"yel":1,"words":164,"lost":0,"track":498.32000000000005,"look":284.68000000000006}
+{"s":"ea:Ghamadi_40kbps:36.13-30","c":"clean","p":"rtf0.7","sec":199.32425,"n":18,"ok":18,"extra":0,"red":1,"yel":5,"words":161,"lost":0,"track":329.4200000000001,"look":337}
+{"s":"ea:Ghamadi_40kbps:36.13-30","c":"clean","p":"step4","sec":199.32425,"n":18,"ok":18,"extra":0,"red":1,"yel":6,"words":161,"lost":0,"track":404.52000000000015,"look":336.6199999999999}
+{"s":"ea:Hudhaify_64kbps:18.45-54","c":"clean","p":"step2.5","sec":207.6880625,"n":10,"ok":10,"extra":0,"red":1,"yel":2,"words":166,"lost":0,"track":492.4600000000002,"look":307.18}
+{"s":"ea:Ghamadi_40kbps:36.13-30","c":"clean","p":"step9","sec":199.32425,"n":18,"ok":17,"extra":0,"red":2,"yel":5,"words":153,"lost":0,"track":328.50000000000006,"look":340.94}
+{"s":"ea:Ghamadi_40kbps:36.13-30","c":"rev250+fan12","p":"rtf0.7","sec":199.32425,"n":18,"ok":18,"extra":0,"red":1,"yel":4,"words":161,"lost":0,"track":347.4600000000001,"look":324.59999999999997}
+{"s":"ea:Hudhaify_64kbps:18.45-54","c":"clean","p":"rtf0.25","sec":207.6880625,"n":10,"ok":10,"extra":0,"red":1,"yel":2,"words":166,"lost":0,"track":971.3600000000004,"look":307.18}
+{"s":"ea:Ghamadi_40kbps:36.13-30","c":"rev250+fan12","p":"step4","sec":199.32425,"n":18,"ok":18,"extra":0,"red":1,"yel":4,"words":161,"lost":0,"track":393.7200000000001,"look":324.0399999999999}
+{"s":"ea:Ghamadi_40kbps:36.13-30","c":"rev250+fan12","p":"step9","sec":199.32425,"n":18,"ok":17,"extra":0,"red":2,"yel":5,"words":153,"lost":0,"track":328.4800000000001,"look":328.28}
+{"s":"ea:Hudhaify_64kbps:18.45-54","c":"clean","p":"step6","sec":207.6880625,"n":10,"ok":10,"extra":0,"red":1,"yel":2,"words":166,"lost":0,"track":341.0400000000001,"look":298.21999999999997}
+{"s":"ea:Hudhaify_64kbps:18.45-54","c":"rev250+fan12","p":"rtf0.25","sec":207.6880625,"n":10,"ok":10,"extra":0,"red":1,"yel":2,"words":166,"lost":0,"track":970.14,"look":326.28000000000003}
+{"s":"ea:Hudhaify_64kbps:18.45-54","c":"rev250+fan12","p":"step6","sec":207.6880625,"n":10,"ok":10,"extra":0,"red":1,"yel":3,"words":166,"lost":0,"track":341.02000000000004,"look":317.32}
+{"s":"ea:Hudhaify_64kbps:18.45-54","c":"rev250+fan12","p":"step2.5","sec":207.6880625,"n":10,"ok":10,"extra":0,"red":1,"yel":2,"words":166,"lost":0,"track":493.1200000000001,"look":326.28000000000003}
+{"s":"ea:Ghamadi_40kbps:36.13-30","c":"clean","p":"step2.5","sec":199.32425,"n":18,"ok":18,"extra":0,"red":1,"yel":5,"words":161,"lost":0,"track":471.1600000000001,"look":336.99999999999994}
+{"s":"ea:Ghamadi_40kbps:36.13-30","c":"clean","p":"rtf0.25","sec":199.32425,"n":18,"ok":18,"extra":0,"red":1,"yel":6,"words":168,"lost":0,"track":938.8999999999996,"look":333.70000000000005}
+{"s":"ea:Ghamadi_40kbps:36.13-30","c":"rev250+fan12","p":"rtf0.25","sec":199.32425,"n":18,"ok":18,"extra":0,"red":1,"yel":4,"words":168,"lost":0,"track":939.0800000000012,"look":321.3}
+{"s":"ea:Ghamadi_40kbps:36.13-30","c":"clean","p":"step6","sec":199.32425,"n":18,"ok":18,"extra":0,"red":1,"yel":6,"words":161,"lost":0,"track":358.06000000000006,"look":332.52}
+{"s":"ea:Ghamadi_40kbps:36.13-30","c":"rev250+fan12","p":"step6","sec":199.32425,"n":18,"ok":18,"extra":0,"red":1,"yel":4,"words":161,"lost":0,"track":360.42000000000013,"look":320.12}
+{"s":"ea:Ghamadi_40kbps:36.13-30","c":"rev250+fan12","p":"step2.5","sec":199.32425,"n":18,"ok":18,"extra":0,"red":1,"yel":4,"words":168,"lost":0,"track":449.0199999999999,"look":321.3}
+clean          rtf0.25   sessions 6 ayat 62/62 extra 0 words 938 red/100 0.64 yellow/100 0.96 lost 0 | engine work per second of recitation: following 4.62 judging 1.45
+clean          rtf0.7    sessions 6 ayat 62/62 extra 0 words 931 red/100 0.64 yellow/100 0.97 lost 0 | engine work per second of recitation: following 1.65 judging 1.45
+clean          step2.5   sessions 6 ayat 62/62 extra 0 words 931 red/100 0.64 yellow/100 0.97 lost 0 | engine work per second of recitation: following 2.46 judging 1.45
+clean          step4     sessions 6 ayat 62/62 extra 0 words 931 red/100 0.64 yellow/100 1.07 lost 0 | engine work per second of recitation: following 2.03 judging 1.44
+clean          step6     sessions 6 ayat 62/62 extra 0 words 931 red/100 0.64 yellow/100 1.07 lost 0 | engine work per second of recitation: following 1.73 judging 1.44
+clean          step9     sessions 6 ayat 61/62 extra 0 words 923 red/100 0.87 yellow/100 0.98 lost 0 | engine work per second of recitation: following 1.57 judging 1.40
+rev250+fan12   rtf0.25   sessions 6 ayat 61/62 extra 0 words 920 red/100 1.52 yellow/100 1.74 lost 1 | engine work per second of recitation: following 4.61 judging 1.44
+rev250+fan12   rtf0.7    sessions 6 ayat 62/62 extra 0 words 931 red/100 1.61 yellow/100 1.40 lost 0 | engine work per second of recitation: following 1.66 judging 1.49
+rev250+fan12   step2.5   sessions 6 ayat 61/62 extra 0 words 920 red/100 1.41 yellow/100 1.96 lost 1 | engine work per second of recitation: following 2.50 judging 1.44
+rev250+fan12   step4     sessions 6 ayat 61/62 extra 0 words 913 red/100 1.10 yellow/100 1.42 lost 1 | engine work per second of recitation: following 2.07 judging 1.41
+rev250+fan12   step6     sessions 6 ayat 61/62 extra 0 words 913 red/100 0.99 yellow/100 1.97 lost 1 | engine work per second of recitation: following 1.77 judging 1.41
+rev250+fan12   step9     sessions 6 ayat 61/62 extra 0 words 923 red/100 1.52 yellow/100 1.95 lost 0 | engine work per second of recitation: following 1.58 judging 1.42
