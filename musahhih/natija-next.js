@@ -10,7 +10,7 @@ let NOTE='', busy=0, seq=0;
 const css=document.createElement('style'); css.textContent=`
 #natD{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:#fff;color:#1d2b24}
 #natD[open]{display:flex;flex-direction:column}#natD .nin{width:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;min-height:0;flex:1}
-#natD .nh{padding:8px 14px 8px;border-bottom:1px solid #e3ebe5}#natD .nh1{display:flex;align-items:center;gap:10px}#natD .nh h2{flex:1;min-width:0;margin:0;font-size:18px;color:#17603a;line-height:1.4}#natD .nh p{margin:2px 0 0;font-size:16px;line-height:1.5;color:#4b5a51;display:flex;align-items:center;flex-wrap:wrap;gap:0 4px}#natD .nh p b{color:#c8102e}#natD .nh p b.g{color:#17703c}
+#natD .nh{padding:8px 14px 8px;border-bottom:1px solid #e3ebe5}#natD .nh1{display:flex;align-items:center;gap:10px}#natD .nh h2{flex:1;min-width:0;margin:0;font-size:18px;color:#17603a;line-height:1.4}#natD .nh p{margin:2px 0 0;font-size:16px;line-height:1.5;color:#4b5a51;display:flex;align-items:center;flex-wrap:wrap}#natD .nh p b{color:#c8102e}#natD .nh p b.g{color:#17703c}
 #natD .nh p .npc{font-size:22px;font-weight:800;color:#17603a;margin-inline-end:8px}#natD .nx{flex:none;min-height:38px;padding:2px 14px;border:1px solid #cfe3d5;border-radius:12px;background:#fff;color:#1f5f35;font-weight:700;font-size:15px}
 #natD .nb{flex:1;overflow-y:auto;padding:4px 14px 18px;overscroll-behavior:contain}
 #natD .na{padding:10px 0 12px;border-bottom:1px solid #e3ebe5}#natD .nq{font-family:"KFGQPC Local","Amiri Quran Local","Amiri Quran",serif;font-size:25px;line-height:1.95;text-align:center;margin:0 0 2px}#natD .nq .e-red,#natD .nw .e-red{color:#d00000}#natD .nq .an{font-family:inherit;font-size:20px;color:#8a6a1f}
