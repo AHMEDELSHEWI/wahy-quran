@@ -43,10 +43,12 @@
     abu_al_harith:{...one('أبو الحارث عن الكسائي','abu_al_harith','الأحمر: ما خالف حفصًا سوى المد'),about:KW}, duri_kisai:{...one('الدوري عن الكسائي','duri_kisai','الأحمر: ما خالف حفصًا سوى المد'),about:KW},
     ibn_wardan:{...one('ابن وردان عن أبي جعفر','ibn_wardan','الأحمر: ما خالف حفصًا سوى المد والصلة والإخفاء'),about:KI,data:'data/riw1405/ibn_wardan.json?v=3'}, ibn_jammaz:{...one('ابن جماز عن أبي جعفر','ibn_jammaz','الأحمر: ما خالف حفصًا سوى المد والصلة والإخفاء'),about:KI},
     ruways:{...two('رويس عن يعقوب','ruways','q','الأحمر: ما خالف حفصًا سوى المد'),about:KI}, rawh:{...two('روح عن يعقوب','rawh','q','الأحمر: ما خالف حفصًا سوى المد'),about:KI},
-    khalaf_al_ashir:{...one('خلف العاشر','khalaf_al_ashir','الأحمر: ما خالف حفصًا سوى المد'),about:KW,soon:1}};
+    khalaf_al_ashir:{...one('خلف العاشر','khalaf_al_ashir','الأحمر: ما خالف حفصًا سوى المد'),about:KW}};
   // the short form of the data (qalun): F the forms, W the words of an ayah as pairs [word, form*2+red], X a stop sign that goes (1) or comes, N the number of an
   // ayah's end (0: he does not end there), E the ends that are his alone
-  function full(D){ if(!D.F||D.words) return D; const W=D.words={}; for(const a in D.W){ const l=D.W[a]; for(let i=0;i<l.length;i+=2){ const f=D.F[l[i+1]>>1], red=l[i+1]&1; W[a+':'+l[i]]=!f?{gone:1,red}:typeof f[0]==='number'?{g:f,t:f[2],red}:{t:f[0],x:[f[1],f[2]],y:[f[3],f[4]],k:f[5],red}; } } return D; }
+  function full(D){ if(!D.F||D.words) return D; const W=D.words={}; for(const a in D.W){ const l=D.W[a]; for(let i=0;i<l.length;i+=2){ const f=D.F[l[i+1]>>1], red=l[i+1]&1; W[a+':'+l[i]]=!f?{gone:1,red}:typeof f[0]==='number'?{g:f,t:f[2],red}:{t:f[0],x:[f[1],f[2]],y:[f[3],f[4]],k:f[5],o:f[6],red}; } } return D; }
+  // a hamza read as ya and written on an alif («فَبِأَيِّ» of al-Asbahani): over the alif, which stands at o, a small ya and its fatha, as his printed mushaf has it
+  const over=(o,x,y,kx,z,f,op,fam)=>[['\u06e6',o+.12,-.69,.7],['\u00a0\u064e',o-.07,-.84,1]].map(([t,dx,dy,s])=>'<text transform="translate('+(x+dx*z*kx).toFixed(2)+' '+(y+dy*z).toFixed(2)+')" direction="rtl" text-anchor="start" xml:lang="ar" style="font-family:\''+fam+'\'" font-size="'+(z*s).toFixed(2)+'" fill="'+f+'"'+(op?' opacity="'+op+'"':'')+'>'+t+'</text>').join('');
   function words(D,opt){ opt=opt||{}; full(D); const X=D.X||{}, N=D.N||{}, E=D.E||{}; const RC=opt.mark||'#000', fam=opt.family||LIST[D.riwaya].family;
     // a: attributes from the page view for a word drawn over the page (its colour, its opacity)
     const at=(a,n,d)=>{ const m=a&&new RegExp('(?:^| )'+n+'="([^"]*)"').exec(a); return m?m[1]:d; };
@@ -60,7 +62,7 @@
           if(!e) row.push({g,q:was,adv:was.adv});
           else if(e.gone);
           else if(e.g){ const q=(await load0(e.g[0])).G[e.g[1]]; row.push({g,q,adv:q.adv,c:col,ch:1}); }
-          else { const em=FS/K0, x0=e.x[0]*em, x1=e.x[1]*em, q={C:[],B:[],d:'',b:[GL,e.y[0]*em,GL+x1-x0,e.y[1]*em]}; font=true; row.push({g,q,adv:x1-x0+GL+GR,ch:1,txt:e.k||e.t,x0,sx:1,c:col}); }
+          else { const em=FS/K0, x0=e.x[0]*em, x1=e.x[1]*em, q={C:[],B:[],d:'',b:[GL,e.y[0]*em,GL+x1-x0,e.y[1]*em]}; font=true; row.push({g,q,adv:x1-x0+GL+GR,ch:1,txt:e.k||e.t,o:e.o,x0,sx:1,c:col}); }
           if(e&&e.drop||w&&X[key]===1) drop=key;
           const sg=e&&e.sign||w&&Array.isArray(X[key])&&X[key]; if(sg){ const q=(await load0(sg[0])).G[sg[1]]; row.push({g:[0,'s',...g.slice(2)],q,adv:q.adv,c:e&&e.sign?col:'#000'}); }
           if(w&&E[key]){ const q=(await load0(E[key][0])).G[E[key][1]]; row.push({g:[0,'n',g[2],g[3],'+'],q,adv:q.adv}); } }
@@ -69,7 +71,7 @@
           if(per<lim){ all=(old-lim*n)/sum(); per=lim; } }                                                                                                                       // then the whole line, evenly
         let c=0; L.push(row.map(r=>{ const s=r.g[1]!=='s'&&c<n?(c++,per):0, w=r.adv*all+s, q=r.q, kx=all*(r.sx||1);
           const z={adv:w,b:q.b,C:q.C,B:q.B,d:q.d}; const num=r.g[1]==='n';
-          if(r.txt) z.draw=(x,y,k,a)=>{ const f=at(a,'fill',r.c), op=at(a,'opacity',''), sw=at(a,'stroke','')?1.1:0; return '<text transform="translate('+(x+s*k+(GL-r.x0)*kx*k).toFixed(2)+' '+y.toFixed(2)+')'+(kx!==1?' scale('+kx.toFixed(4)+' 1)':'')+'" direction="rtl" text-anchor="start" xml:lang="ar" style="font-family:\''+fam+'\'" font-size="'+(FS*k/K0).toFixed(2)+'" fill="'+f+'"'+(op?' opacity="'+op+'"':'')+' stroke="'+f+'" stroke-width="'+(SW*k/K0+sw).toFixed(2)+'" stroke-linejoin="round">'+r.txt+'</text>'; };
+          if(r.txt) z.draw=(x,y,k,a)=>{ const f=at(a,'fill',r.c), op=at(a,'opacity',''), sw=at(a,'stroke','')?1.1:0; return '<text transform="translate('+(x+s*k+(GL-r.x0)*kx*k).toFixed(2)+' '+y.toFixed(2)+')'+(kx!==1?' scale('+kx.toFixed(4)+' 1)':'')+'" direction="rtl" text-anchor="start" xml:lang="ar" style="font-family:\''+fam+'\'" font-size="'+(FS*k/K0).toFixed(2)+'" fill="'+f+'"'+(op?' opacity="'+op+'"':'')+' stroke="'+f+'" stroke-width="'+(SW*k/K0+sw).toFixed(2)+'" stroke-linejoin="round">'+r.txt+'</text>'+(r.o?over(r.o,(x+s*k+(GL-r.x0)*kx*k),y,kx,FS*k/K0,f,op,fam):''); };
           else if(num) z.shift=s; else if(s||all!==1||r.c) z.draw=(x,y,k,a)=>path(q.d,x+s*k,y,k*all,k,r.c,a);
           return [put(z),...r.g.slice(1)]; })); }
       // the ayah's number stands at the right of its own room
