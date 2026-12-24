@@ -1,0 +1,7 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+old ready 2256 shell-v916
+old: phone check there? false
+new installed after -1 shell-v917
+page 120 scripts adawat.js?v=29,morph.js?v=9,bahth.js?v=1,ui2.js?v=53 phone true
+
