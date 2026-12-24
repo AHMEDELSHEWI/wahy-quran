@@ -362,7 +362,7 @@ body.ui2 #setD:has(>.panel.sop)>.panel:not(.sop){display:none}
 body.ui2 #musD .riwList .rgrid{gap:3px}body.ui2 #musD .mtiles{gap:5px}body.ui2 #musD .mtiles>button{padding:2px 3px!important;gap:4px}body.ui2 #musD .mtiles>button,body.ui2 #musD .mtiles>button span{font-size:clamp(13px,3.6vw,14px)}body.ui2 #musD .mtiles>button svg{width:15px;height:15px}
 body.ui2 #idx .ixd{margin:2px 0}body.ui2 #idx .ixd>summary{padding:1px 10px}body.ui2 #idx .ixgr.c2{gap:3px}body.ui2 #idx .ixgr.c2 .ixg{padding:2px 6px 5px}
 /* the wird sheet in parts that open one at a time (its first tab was more than five screens long) */
-.hmSec{border:1px solid #cfe3d6;border-radius:12px;margin:6px 0;background:#f8fcf9}.hmSec>summary{padding:9px 12px;font-weight:700;color:#1f5f35;font-size:16px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}.hmSec>summary::-webkit-details-marker{display:none}.hmSec>summary::after{content:"";width:8px;height:8px;border:solid #5a7363;border-width:0 2px 2px 0;transform:rotate(45deg)}.hmSec[open]{background:#fff;padding:0 10px 8px}.hmSec[open]>summary{padding-inline:2px}.hmSec[open]>summary::after{transform:rotate(-135deg)}
+.hmSec{border:1px solid #cfe3d6;border-radius:12px;margin:6px 0;background:#f8fcf9}.hmSec>summary{padding:9px 12px;font-weight:700;color:#1f5f35;font-size:16px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}.hmSec>summary::-webkit-details-marker{display:none}.hmSec>summary::after{content:"";flex:none;margin-inline-start:10px;width:8px;height:8px;border:solid #5a7363;border-width:0 2px 2px 0;transform:rotate(45deg)}.hmSec[open]{background:#fff;padding:0 10px 8px}.hmSec[open]>summary{padding-inline:2px}.hmSec[open]>summary::after{transform:rotate(-135deg)}
 #hmBody.one>:not(.hmSec[open]){display:none}#hmBody.one .hmSec[open]>summary::after{content:"رجوع ‹";width:auto;height:auto;border:0;transform:none;color:#8a6a14;font-size:14px}
 /* «وِرد جديد» and «الترتيب والتخطي» on one screen: fields two by two, ten khatmat to a page, one line each */
 #hmBody .hmForm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 8px;align-items:end}#hmBody .hmForm>.w2,#hmBody .hmForm>.hmRow,#hmBody .hmForm>.hmQF,#hmBody .hmForm>.hmPlan{grid-column:1/-1;margin:0}#hmBody .hmForm label{font-size:14.5px;line-height:1.35;gap:1px;min-width:0}#hmBody .hmForm label[hidden]{display:none}#hmBody .hmForm input,#hmBody .hmForm select{font-size:16px;padding:4px 8px;min-height:40px;width:100%;min-width:0;box-sizing:border-box}#hmBody .hmForm #fRange:not([hidden]),#hmBody .hmForm .hmQF{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 8px;align-items:end}#hmBody .hmForm .hmQF{padding:2px 8px 8px}#hmBody .hmForm .hmQF legend{font-size:14.5px;line-height:1.35}#hmBody .hmForm .hmPlan{padding:6px 10px;font-size:15px;line-height:1.55}#hmBody.hmF>h3{margin:4px 0;font-size:17px}@media(max-width:374px){#hmBody .hmForm{gap:3px 6px}#hmBody .hmForm input,#hmBody .hmForm select{min-height:36px;padding:2px 8px}}
@@ -389,6 +389,8 @@ body.ui2 #qirD .top{padding:8px 14px 0!important}.qirL{max-height:calc(100dvh - 
 </style>
 </head>
 <body>
+<script>/* a browser too old to read the program's files (seen Dec 24 on Android 10 with the WebView it was sold with: the page waited for ever on «جارٍ تحميل نص المصحف»): say so, and what to do. Written in the oldest form of the language on purpose */(function(){var hard=0;try{new Function('var a,b=a?.c;b=a??1;b=class{d=1}')}catch(e){hard=1}/* an engine of the years 2020-2021 opens it with faults: he may go on */if(!hard){if([].at)return;try{if(localStorage.getItem('mus.oldOk'))return}catch(e){}}var app=!!window.MusahhihLib||/; wv\)/.test(navigator.userAgent),A=/Android/.test(navigator.userAgent),P='https://play.google.com/store/apps/details?id=',b='display:block;margin:10px auto;padding:12px;max-width:300px;border-radius:12px;background:#1f5f35;color:#fff;text-decoration:none;font-family:sans-serif;font-size:19px;direction:ltr',d=document.createElement('div');d.id='oldWeb';d.dir='rtl';d.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#fff;color:#1d2b24;padding:14vh 22px 20px;font-size:21px;line-height:1.9;text-align:center;overflow:auto';
+d.innerHTML='<div style="font-size:25px;font-weight:700;color:#1f5f35;margin-bottom:10px">'+(hard?'متصفح هاتفك قديم، ولا يستطيع فتح البرنامج':'متصفح هاتفك قديم، وقد تظهر بعض الشاشات ناقصة')+'</div>'+(A?'حدِّث '+(app?'هذين البرنامجين':'متصفحك')+' من متجر جوجل، ثم أغلق مُصحِّح التلاوة وافتحه مرة أخرى.'+(app?'<a style="'+b+'" href="'+P+'com.google.android.webview">Android System WebView</a>':'')+'<a style="'+b+'" href="'+P+'com.android.chrome">Google Chrome</a>':'حدِّث متصفحك أو نظام جهازك إلى أحدث نسخة، ثم افتح البرنامج مرة أخرى.')+'<div style="font-size:17px;color:#5b6b63;margin-top:12px">لا يضيع شيء مما حفظتَه.</div>'+(hard?'':'<button type="button" style="margin-top:14px;font-size:18px;padding:10px 22px;border:1px solid #b9c9bd;border-radius:12px;background:#fff;color:#1f5f35">تابع الآن</button>');var g=d.querySelector('button');if(g)g.onclick=function(){try{localStorage.setItem('mus.oldOk','1')}catch(e){}d.parentNode.removeChild(d)};document.body.appendChild(d)})()</script>
 <script>/* where the program opens (his words Dec 22 «افتح على آخر جزء من الورد غالبا»): a page asked for in the address, else the last page read in the khatma or wird open now (when its riwaya is the one chosen), else the last page shown */
 window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('page');if(u)return u;var c=localStorage.getItem('mus.hmCur');if(c){var G=JSON.parse(localStorage.getItem('mus.goals')||'[]'),g=null;for(var i=0;i<G.length;i++)if(G[i]&&G[i].id===c&&!G[i].arch)g=G[i];var rw=localStorage.getItem('mus.riw')||'hafs';var t=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),now=!g||g.every==='once'||g.posK===t||(g.every==='week'&&t-g.posK<7)||(g.every==='night'&&g.posK===Math.floor((Date.now()-144e5-new Date().getTimezoneOffset()*6e4)/864e5));if(g&&now&&!g.fin&&g.pos>0&&g.pos<=604&&(!g.riw||g.riw===rw))return +g.pos;}return +localStorage.getItem('mus.page')||1;}catch(e){return 1;}};</script>
 <header><h1>مُصحِّح التلاوة</h1><button class="hsrch" id="adwS2" aria-label="البحث في المصحف" title="البحث في المصحف"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="vmic" id="vmic" aria-label="ابدأ التسميع"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg> ابدأ التسميع</button></header>
@@ -458,15 +460,15 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 </main>
 
 <script>window.ICO={"mic": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6\"/></svg>", "stop": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"1.5\" fill=\"currentColor\"/></svg>", "eyeoff": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3l18 18M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 9 4.5 10 7a12 12 0 0 1-3.2 4.3M6.6 6.6C4.4 8 2.8 10 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2\"/></svg>", "eye": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12c1-2.5 5-7 10-7s9 4.5 10 7c-1 2.5-5 7-10 7S3 14.5 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "review": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 3-6.7L3 8\"/><path d=\"M3 3v5h5M12 7v5l3 2\"/></svg>", "list": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h12M9 12h12M9 18h12\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>", "book": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 5c3-1 6-1 10 1 4-2 7-2 10-1v14c-3-1-6-1-10 1-4-2-7-2-10-1z\"/><path d=\"M12 6v14\"/></svg>", "head": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 14v-2a8 8 0 0 1 16 0v2\"/><rect x=\"2.5\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/><rect x=\"17.5\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/></svg>", "check": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.5 2.5L16 9.5\"/></svg>", "gear": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>", "play": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M10 9.5v5l4.5-2.5z\" fill=\"currentColor\"/></svg>", "radio": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 8l10-5\"/><circle cx=\"8\" cy=\"14\" r=\"2\"/><path d=\"M14 13h4M14 16h4\"/></svg>"};</script>
-<script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine-next.js?t=1798076482"></script>
+<script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine-next.js?t=1798077356"></script>
 
-<script src="awjuh.js?v=1"></script><script src="riwaya-next.js?t=1798076482"></script><script src="natija-next.js?t=1798076482"></script><script src="mqcut.js?v=4"></script>
+<script src="awjuh.js?v=1"></script><script src="riwaya-next.js?t=1798077356"></script><script src="natija-next.js?t=1798077356"></script><script src="mqcut.js?v=4"></script>
 <script src="vec1405.js?v=8"></script><script src="wordmap.js?v=51"></script><script src="hidemap.js?v=31"></script><script src="riwpage.js?v=21"></script>
 <script src="pageturn.js?v=3"></script><script src="mushafs.js?v=35"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=3"></script>
-<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="adawat.js?v=19"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=7"></script>
+<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=1"></script><script src="adawat.js?v=19"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=7"></script>
 <script src="wordrules.js?v=4"></script><script src="shafii.js?v=5"></script><script src="cutter.js?v=86"></script>
 <script src="tafscan.js?v=111"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=9"></script><script src="myfiles.js?v=3"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
-<script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="himma-next.js?t=1798076482"></script><script src="morph.js?v=5"></script><script src="fawaid.js?v=22"></script><script src="jam.js?v=57"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
+<script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="himma-next.js?t=1798077356"></script><script src="morph.js?v=5"></script><script src="fawaid.js?v=22"></script><script src="jam.js?v=57"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -653,7 +655,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
     ['tb:24','صابر عبد الحكم','bazzi',{}],['tb:25','صابر عبد الحكم','qunbul',{}],
     ['mq:269','الحصري','duri_abi_amr',{munfasil:'qasr'}],['tb:27','صابر عبد الحكم','duri_abi_amr',{munfasil:'tawassut'}],['mq:65','عبد الرشيد صوفي','susi',{munfasil:'qasr'}],
     ['mx:196','مفتاح السلطني','ibn_dhakwan',{munfasil:'tawassut'},'muftah-saltani/r5'],['mq:64','عبد الرشيد صوفي','khalaf_an_hamza',{sakt:'sakt'}],['mx:180','مفتاح السلطني','duri_kisai',{},'muftah-saltani/r2'],
-    ['mx:95','ياسر المزروعي','rawh',{munfasil:'qasr'},'yasser-mazrouei/r1']];
+    ['mx:95','ياسر المزروعي','rawh',{munfasil:'qasr'},'yasser-mazrouei/r1'],['mx:95r','ياسر المزروعي','ruways',{munfasil:'qasr'},'yasser-mazrouei/r1']];
   // whole-surah recordings from mp3quran.net, cut to the ayah with the site's own ayah times
   const MQ={120:'mahmoud-husary/r3',39:'saber-abdulhakam/r1',289:'ahmad-masarawi/r1',270:'mahmoud-husary/r5',269:'mahmoud-husary/r4',305:'ali-hudhaifi/r3',65:'abdulrasheed-sufi/r2',258:'abdulrasheed-sufi/r3',64:'abdulrasheed-sufi/r1'};
   const recOf=id=>RECS.find(r=>r[0]===id), recRiwOf=id=>(recOf(id)||[,,'hafs'])[2];
@@ -673,7 +675,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
   function byteAt(m,t){ if(m.toc){ const p=Math.max(0,Math.min(99.999,t/m.dur*100)), j=Math.floor(p), fa=m.toc[j], fb=j<99?m.toc[j+1]:256; return Math.floor(m.f+(fa+(fb-fa)*(p-j))/256*m.bytes); } return Math.floor(m.f+t*m.cbr); }
   // surahs without ayah times of their own: the times were found by the listening model (rec-lab, data/ayt), and the sound is cut there as it is
   const AYT=new Map(), aytUrl=(rec,s)=>rec.startsWith('tb:')?'https://storage.cms.itqan.dev/media/uploads/assets/'+rec.slice(3)+'/recitations/'+p3(s)+'.mp3':'https://cdn.mp3quran.net/audio/'+recOf(rec)[4]+'/'+p3(s)+'.mp3';
-  async function aytAyah(a,rec){ if(!AYT.has(rec)){ const r=await fetch('data/ayt/'+rec.replace(':','')+'.json?v=1'); if(!r.ok) throw new Error('مواضع الآيات غير متاحة'); AYT.set(rec,await r.json()); } const t=(AYT.get(rec)[a.s]||[])[a.a-1]; if(!t) throw new Error('الآية غير متاحة في هذا التسجيل');
+  async function aytAyah(a,rec){ if(!AYT.has(rec)){ const r=await fetch('data/ayt/'+rec.replace(/[:r]/g,'')+'.json?v=1'); if(!r.ok) throw new Error('مواضع الآيات غير متاحة'); AYT.set(rec,await r.json()); } const t=(AYT.get(rec)[a.s]||[])[a.a-1]; if(!t) throw new Error('الآية غير متاحة في هذا التسجيل');
     const st=t[0]/1000, en=t[1]/1000, url=aytUrl(rec,a.s), m=await mp3Map(url), c0=Math.max(0,st-0.3), u=await rng(url,byteAt(m,c0),byteAt(m,en+0.3)), x=await decode16(u.buffer.slice(0)), s0=Math.round((st-c0)*16000); if(window.Rec) Rec.real(url); return {url,x:x.slice(s0,s0+Math.round((en-st)*16000)),off:st,end:en}; }
   async function mqAyah(a,id){ const folder=MQ[id]; const T=await mqTiming(a.s,id); const t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===a.a); if(!t) throw new Error('توقيت الآية غير متاح');
     const st=(t.start_time!=null?t.start_time:t.startTime)/1000, en=(t.end_time!=null?t.end_time:t.endTime)/1000, url='https://cdn.mp3quran.net/audio/'+folder+'/'+p3(a.s)+'.mp3';
@@ -730,51 +732,25 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
       p.onended=over; p.onerror=()=>{ if(player===p) hush(); }; p.play().catch(()=>{ if(player===p) hush(); }); if(t1!=null) stopT=setInterval(()=>{ if(player===p&&p.currentTime>=t1) over(); },40); }; next(0); }
   function wav(x){ const n=x.length, b=new ArrayBuffer(44+n*2), v=new DataView(b), w=(o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); };
     w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,16000,true); v.setUint32(28,32000,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
-    for(let i=0;i<n;i++) v.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true); return URL.createObjectURL(new Blob([b],{type:'audio/wav'})); }
-  let REC=RECS[0][0]; try{ REC=localStorage.getItem('mus.rec')||REC; }catch(e){} const RECR={[recRiwOf(REC)]:REC}, setRec=r=>{ REC=r; RECR[recRiwOf(r)]=r; try{ localStorage.setItem('mus.rec',r); }catch(e){} };   // the last sheikh chosen in each riwaya
-  /* rec: the sheikh of this comparison. one of another riwaya only when he chose him here (pick); his own choice is not written over */
-  async function open(key,bx,pick){ if(bx){ if(pick) bx.dataset.pick=1; else pick=bx.dataset.pick; } let rec=REC; try{ const my=Riw.cur(); if(!pick&&recRiwOf(rec)!==my){ const alt=RECS.find(r=>recRiwOf(r[0])===my); rec=RECR[my]||(alt?alt[0]:rec); } }catch(e){} const a=idx[key], box=bx||$('cmp-'+a.s+'-'+a.a); if(!box) return;
-    const sel='<select class="cmprec" aria-label="القارئ">'+RECS.map(([f,n])=>'<option value="'+f+'"'+(f===rec?' selected':'')+'>'+n+'</option>').join('')+'</select>';
-    box.innerHTML='<div class="small">جارٍ تحميل قراءة الشيخ…</div>';
-    try{ const sh=await sheikh(a,rec); const ux=USER.get(key);
-      const [ts,tu]=await Promise.all([judgeTiming(a,sh.x), ux?judgeTiming(a,ux,true):null]);
-      const uurl=ux?wav(ux):null, WS=ts?words(a,ts):null, WU=tu?words(a,tu):null, mw=mutWords(a);
-      const errW=[...new Set((lastErrs[key]||[]).filter(e=>e.uth).map(e=>wordOfChar(a,e.uth[0])))].filter(w=>WU&&WU[w]&&WU[w].t0!=null).slice(0,6);
-      let h='<div class="cmp"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+sel+'<button class="go" data-cplay="s">▶ اسمع الشيخ</button>'+(uurl?'<button class="go" data-cplay="u">▶ اسمع نفسك</button>':'')+'</div>'
-        +(errW.length?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'+errW.map(w=>'<button class="go" data-uw="'+w+'">▶ اسمع نفسك في «'+esc(mw[w]||'')+'»</button><button class="go" data-cw="'+w+'">▶ الشيخ في «'+esc(mw[w]||'')+'»</button>').join('')+'</div>':'');
-      if(!WS) h+='<div class="small">المحرك لم يُحمَّل بعد، فلا أستطيع قياس المدود. يمكنك سماع الشيخ فقط.</div>';
-      else { const rows=[], recRiw=recRiwOf(rec), myRiw=(()=>{ try{ return Riw.cur(); }catch(e){ return 'hafs'; } })(), skip=myRiw!==recRiw?Riw.spans(a):[];
-        let skipped=0, unclear=0;
-        const gconf=(tm,k)=>{ let c=1; for(let i=tm.gStart[k];i<tm.gStart[k+1];i++) c=Math.min(c,tm.A.conf[i]||0); return c; };
-        const LBL={2:'مد لازم',4:'مد منفصل',5:'مد متصل',6:'مد اللين',7:'مد عارض للسكون',41:'مد البدل',42:'مد اللين المهموز'};
-        WS.forEach((x,w)=>{ if(!x.long.length) return; const u=WU&&WU[w];
-          if(skip.some(sp=>w>=sp[0]&&w<=sp[1])){ skipped+=x.long.length; return; }
-          for(const t of x.long){ const r0=t.rule[0]; if(t.kind!=='ghunnah'&&(r0===1||r0===3)) continue;   // natural madd: too short to measure reliably by time
-            const allowed=t.kind==='ghunnah'?[2]:t.allowed.slice().sort((p,q)=>p-q), ut=u&&u.long.find(y=>y.k===t.k);
-            // the sheikh's own choice among the allowed lengths, then the reader's length relative to his
-            const sv=allowed.length===1?allowed[0]:allowed.reduce((b,v)=>Math.abs(v-Engine.harakat(t))<Math.abs(b-Engine.harakat(t))?v:b,allowed[0]);
-            let mine=ut&&t.est>0?sv*ut.est/t.est:null;
-            const sure=mine!=null&&gconf(WU.tm,t.k)>=0.25&&gconf(WS.tm,t.k)>=0.25&&mine>=0.35*allowed[0]&&mine<=2.2*allowed[allowed.length-1]+1;
-            if(mine!=null&&!sure){ unclear++; mine=null; }
-            const near=mine!=null?Math.min(...allowed.map(v=>Math.abs(v-mine))):0, bad=mine!=null&&near>=1;
-            const lbl=t.kind==='ghunnah'?'غنة':(LBL[r0]||'مد');
-            rows.push('<tr'+(bad?' class="cbad"':'')+'><td><i class="wq">'+esc(mw[w]||'')+'</i><button class="mini" data-cw="'+w+'" aria-label="اسمع الشيخ في هذه الكلمة">▶</button></td><td>'+lbl+(allowed.length>1?'<div class="small">'+allowed.map(AR).join(' أو ')+'</div>':'')+'</td><td>'+AR(sv)+'</td><td>'+(mine!=null?AR(Math.round(mine*2)/2):(ut?'<span class="small">غير واضح، راجِع</span>':'—'))+(u&&u.t0!=null?'<button class="mini" data-uw="'+w+'" aria-label="اسمع نفسك في هذه الكلمة">▶</button>':'')+'</td></tr>'); } });
-        h+='<div class="small" style="margin-top:6px">طولك يُقاس بطول الشيخ في المدّ نفسه، فلا أثر للسرعة، ويُقبل أي وجه جائز. الأحمر: بعيد عن كل الأوجه بحركة أو أكثر. ولا يُقاس المد الطبيعي.</div>'
-          +(skipped?'<div class="small" style="color:#6b4e12">هذا الشيخ يقرأ برواية '+({warsh:'ورش',hafs:'حفص',qalun:'قالون',duri_abi_amr:'الدوري',shuba:'شعبة',susi:'السوسي'}[recRiw]||'حفص')+'، وأنت اخترت رواية '+esc(Riw.name())+'، فتركتُ المقارنة في '+CW(skipped,'','موضع خلاف واحد','موضعي خلاف','مواضع خلاف','موضع خلاف')+'.</div>':'')
-          +'<table class="ctab"><tr><th>الكلمة</th><th>النوع</th><th>الشيخ</th><th>أنت</th></tr>'+rows.join('')+'</table>'
-          +(unclear?'<div class="small">'+CW(unclear,'','موضع واحد لم يتضح لي فيه صوتك، فلم أقِسه','موضعان لم يتضح لي فيهما صوتك، فلم أقِسهما','مواضع لم يتضح لي فيها صوتك، فلم أقِسها','موضعًا لم يتضح لي فيها صوتك، فلم أقِسها')+'. قرّب الهاتف وأعد التسميع إن شئت.</div>':'')
-          +(ux?'':'<div class="small">سمِّع الآية أولًا (أو اختر تسجيلك) لأقارن قراءتك بقراءته.</div>'); }
-
-      box.innerHTML=h+'</div>';
-      const uStart=WU?Math.max(0,(WU.find(x=>x.t0!=null)||{t0:0.2}).t0-0.2):0;
-      box.onclick=ev=>{ const b=ev.target.closest('[data-cplay],[data-cw],[data-uw]'); if(!b) return;
-        if(b.dataset.cplay==='s') play(sh.url,sh.off||0,sh.end); else if(b.dataset.cplay==='u') play(uurl,uStart);
-        else if(b.dataset.uw!=null&&WU){ const x=WU[+b.dataset.uw]; if(x&&x.t0!=null) play(uurl,Math.max(0,x.t0-0.2),x.t1+0.4); }
-        else if(b.dataset.cw!=null&&WS){ const x=WS[+b.dataset.cw]; if(x&&x.t0!=null) play(sh.url,(sh.off||0)+Math.max(0,x.t0-0.2),(sh.off||0)+x.t1+0.4); } };
-      box.querySelector('.cmprec').onchange=ev=>{ setRec(ev.target.value); open(key,box,1); };
-    }catch(e){ box.innerHTML='<div class="small">لم أستطع تحميل قراءة الشيخ الآن ('+esc(EMSG(e))+'). تأكد من الاتصال بالإنترنت وحاول مرة أخرى.</div><button class="go" data-cmp="'+key+'">حاول مرة أخرى</button>'; } }
-  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cmp]'); if(b){ e.stopPropagation(); open(b.dataset.cmp,b.closest('.cmpbox')); } },true);
-  return {keep,keepLive,open,setRec,sheikh0,judgeTiming,words};
+    for(let i=0;i<n;i++) v.setInt16(44+i*2,x[i],true); return URL.createObjectURL(new Blob([b],{type:'audio/wav'})); }
+  // which sheikh: the one he picked for this riwaya, else the one whose wajh is nearest to his own (his words Dec 24: he read the plural meem joined and
+  // was given al-Husary's sukun beside it)
+  let PICK={}; try{ PICK=JSON.parse(localStorage.getItem('mus.recs')||'{}')||{}; }catch(e){}
+  const riwNow=()=>{ try{ return Riw.cur(); }catch(e){ return 'hafs'; } }, AYOK=new Set([]), mine=()=>{ const r=riwNow(); return RECS.filter(x=>x[2]===r&&(!/^(tb|mx):/.test(x[0])||AYOK.has(x[0]))); };   // AYOK: the recordings whose ayah times are in data/ayt
+  // his awjuh: what he chose, else what he was heard reading in this session
+  function myWajh(){ const r=riwNow(), o=Object.assign({},RiwX.heardWajh?RiwX.heardWajh():{},RiwX.wajhOf(r)); if(r==='hafs'&&/^qasr/.test(o.munfasil||'')) o.munfasil='qasr'; if(o.munfasil==='fuwayq') o.munfasil='tawassut'; if(r==='warsh'&&!o.tariq) o.tariq='azraq'; return o; }
+  const WT_={silah:3,tariq:9,sakt:3,munfasil:2,badal:2,leen:1}, off_=(x,m)=>Object.keys(x[3]).filter(c=>m[c]&&m[c]!==x[3][c]);
+  function best(){ const L=mine(), m=myWajh(); let b=null, bs=1e9; for(const x of L){ const q=off_(x,m).reduce((t,c)=>t+(WT_[c]||1),0); if(q<bs){ bs=q; b=x; } } return b; }
+  function current(){ const p=PICK[riwNow()], L=mine(); if(p&&L.some(x=>x[0]===p)) return p; const b=best(); return b?b[0]:RECS[0][0]; }
+  const pick=id=>{ PICK[riwNow()]=id; try{ localStorage.setItem('mus.recs',JSON.stringify(PICK)); }catch(e){} };
+  const setRec=id=>{ const x=recOf(id); if(!x) return; PICK[x[2]]=id; try{ localStorage.setItem('mus.recs',JSON.stringify(PICK)); }catch(e){} };
+  const WN={munfasil:{t:'المد المنفصل',qasr:'القصر',tawassut:'التوسط',tul:'الطول'},silah:{t:'ميم الجمع',sukun:'الإسكان',silah:'الصلة'},badal:{t:'البدل',qasr:'القصر',tawassut:'التوسط',tul:'الطول'},leen:{t:'اللين المهموز',tawassut:'التوسط',tul:'الطول'},sakt:{t:'الساكن قبل الهمز',sakt:'السكت',tark:'ترك السكت'},tariq:{t:'الطريق',azraq:'الأزرق',asbahani:'الأصبهاني'}};
+  const WS_={munfasil:{qasr:'قصر المنفصل',tawassut:'توسط المنفصل',tul:'طول المنفصل'},silah:{sukun:'إسكان الميم',silah:'صلة الميم'},badal:{qasr:'قصر البدل',tawassut:'توسط البدل',tul:'طول البدل'},sakt:{sakt:'السكت',tark:'ترك السكت'},tariq:{asbahani:'طريق الأصبهاني'}}, wjOf=x=>Object.keys(x[3]).map(c=>(WS_[c]||{})[x[3][c]]).filter(Boolean);
+  const options=()=>{ const L=mine(), c=current(), two=new Set(L.map(x=>JSON.stringify(x[3]))).size>1; return (L.length?L:RECS.filter(x=>x[2]==='hafs').slice(0,1)).map(x=>'<option value="'+x[0]+'"'+(x[0]===c?' selected':'')+'>'+esc(x[1]+(two&&wjOf(x).length?': '+wjOf(x).join('، '):''))+'</option>').join(''); };
+  // one line when the sheikh's wajh is not his: both are right, so nothing is counted
+  function wajhLine(){ const L=mine(); if(!L.length) return 'لا توجد ختمة معتمدة برواية '+Riw.name()+' حتى الآن، فالصوت هنا للحصري برواية حفص، والحكم على قراءتك بأحكام روايتك.'; const x=recOf(current()), m=myWajh(), d=off_(x,m).filter(c=>WN[c]&&WN[c][m[c]]); if(!d.length) return '';
+    return 'يقرأ الشيخ ب'+d.map(c=>WN[c][x[3][c]].replace(/^ال/,'ال')+' في '+WN[c].t).join(' وب')+'، ووجهك '+d.map(c=>WN[c][m[c]]).join(' و')+' صحيح ولا يُحسب خطأ.'; }
+  return {keep,hasOwn,own,sheikhAt,chain,hush,options,pick,current,wajhLine,setRec,sheikh0,RECS,clear(){ hush(); for(const k of [...USER.keys()]) drop(k); }};
 })();
 // ---------- my mistakes: kept on this phone, brought back for review (1, 2, 4, 7, 15, 30 days) ----------
 const logPre=a=>{ const k=Riw.cur(); return (k==='hafs'?'':k+'|')+a.s+':'+a.a+':'; };
@@ -2269,9 +2245,9 @@ const Flags=(()=>{ const KEY='mus.flag'; const load=()=>{ try{ return JSON.parse
   const count=()=>Object.keys(load()).length;
   document.addEventListener('click',ev=>{ const b=ev.target.closest&&ev.target.closest('[data-okerr]'); if(!b) return; ev.stopPropagation();
     const [cn,ei]=b.dataset.okerr.split(':').map(Number), S=SHOWN[cn]; if(!S) return; const k=S.k, a=idx[k], e=S.errs[ei]; if(!a||!e) return; const lid=id(a,e), was={f:load()[lid],l:ELog.get(lid),h:b.closest('.err')&&b.closest('.err').innerHTML,errs:lastErrs[k],gen:lastErrs,a,e,k,lid}; mark(a,e); UNDO.set(b.dataset.okerr,was);
-    lastErrs[k]=(lastErrs[k]||[]).filter(x=>x!==e); render(); document.querySelectorAll('.ecnt[data-k="'+k+'"]').forEach(el=>el.textContent=cntLine(lastErrs[k])); const card=b.closest('.err'); if(card){ card.classList.add('okd'); card.innerHTML='<div class="small">✓ أزلتُ هذه العلامة من «'+esc(mutWords(a)[wordOfChar(a,e.uth[0])]||'')+'». وإن ظهرت مرة أخرى في المكان نفسه فستكون «راجِع» فقط، لا خطأ.</div><div style="margin-top:6px"><button class="go" data-sendsess="1">أرسل التسجيل</button> <button class="go" data-okundo="'+b.dataset.okerr+'">تراجع</button></div>'; } },true);
+    lastErrs[k]=(lastErrs[k]||[]).filter(x=>x!==e); render(); document.querySelectorAll('.ecnt[data-k="'+k+'"]').forEach(el=>el.textContent=cntLine(lastErrs[k])); const card=b.closest('.err'); if(card){ card.classList.add('okd'); card.innerHTML='<div class="small">✓ أزلتُ هذه العلامة من «'+esc(mutWords(a)[wordOfChar(a,e.uth[0])]||'')+'». وإن ظهرت مرة أخرى في المكان نفسه فستكون «راجِع» فقط، لا خطأ.</div><div style="margin-top:6px"><button class="go" data-sendsess="1">أرسل التسجيل</button> <button class="go" data-okundo="'+b.dataset.okerr+'">تراجع</button></div>'; } Nat.tally(); },true);
   document.addEventListener('click',ev=>{ const b=ev.target.closest&&ev.target.closest('[data-okundo]'); if(!b) return; ev.stopPropagation(); const u=UNDO.get(b.dataset.okundo); if(!u) return; UNDO.delete(b.dataset.okundo);
-    const F=load(); if(u.f) F[u.lid]=u.f; else delete F[u.lid]; save(F); ELog.put(u.lid,u.l); const L=lastErrs[u.k]||[], cn=+b.dataset.okundo.split(':')[0], late=Object.keys(SHOWN).some(n=>+n>cn&&SHOWN[n].k===u.k); if(u.gen===lastErrs&&!late&&u.errs&&u.errs.includes(u.e)&&!L.includes(u.e)) lastErrs[u.k]=L.concat(u.e).sort((x,y)=>(x.uth?x.uth[0]:0)-(y.uth?y.uth[0]:0)); render();
+    const F=load(); if(u.f) F[u.lid]=u.f; else delete F[u.lid]; save(F); ELog.put(u.lid,u.l); const L=lastErrs[u.k]||[], cn=+b.dataset.okundo.split(':')[0], late=Object.keys(SHOWN).some(n=>+n>cn&&SHOWN[n].k===u.k); if(u.gen===lastErrs&&!late&&u.errs&&u.errs.includes(u.e)&&!L.includes(u.e)) lastErrs[u.k]=L.concat(u.e).sort((x,y)=>(x.uth?x.uth[0]:0)-(y.uth?y.uth[0]:0)); render(); Nat.tally();
     document.querySelectorAll('.ecnt[data-k="'+u.k+'"]').forEach(el=>el.textContent=cntLine(lastErrs[u.k]||[])); const card=b.closest('.err'); if(card&&u.h){ card.classList.remove('okd'); card.innerHTML=u.h; } },true);
   return {apply,mark,count};
 })();
@@ -2305,7 +2281,7 @@ $('demo').onclick=()=>{
   $('st').textContent='هذا مثال مصنوع: قصّرتُ مدًّا وغيّرتُ حركة، لترى كيف تظهر النتيجة.'; toRes();
 };
 // the result is written under the page: the settings close and the page goes to it
-function toRes(){ const d=$('toolsD'); if(d&&d.open) d.close(); setTimeout(()=>$('results').scrollIntoView({behavior:'smooth'}),60); }
+function toRes(){ const d=$('toolsD'); if(d&&d.open) d.close(); setTimeout(()=>Nat.open(),60); }
 // ---------- audio ----------
 $('audio').onchange=async ev=>{
   const f=ev.target.files[0]; if(!f) return; needExact(); $('audioName').textContent=f.name; $('st').textContent='جارٍ قراءة التسجيل…';
@@ -2356,13 +2332,14 @@ async function loadModel(buf, from, kind){
 // ---------- listening model in a background worker ----------
 // the listening model was trained on Hafs (0) and Warsh (1): it is told which of the two the reader follows
 const MFLAG=()=>{ try{ return USE_MFLAG&&Riw.cur()==='warsh'?1:0; }catch(e){ return 0; } }, USE_MFLAG=true;
-const WORKER={worker:true}; let worker=null, wseq=0, workerMs=0; const wpend=new Map();
+const WORKER={worker:true}; let worker=null, wseq=0, workerMs=0, ENGOPEN=0, ENGMEM=0; const wpend=new Map();
 function startWorker(buf){ return new Promise(res=>{
-  let w; try{ w=new Worker('infer-worker.js?v=1'); }catch(e){ return res(false); }
+  const T0=performance.now();
+  let w; try{ w=new Worker('infer-worker.js?v=3'); }catch(e){ return res(false); }
   const to=setTimeout(()=>{ try{w.terminate()}catch(e){} res(false); },90000);
   w.onerror=()=>{ clearTimeout(to); try{w.terminate()}catch(e){} res(false); };
   w.onmessage=e=>{ const m=e.data;
-    if(m.t==='ok'){ clearTimeout(to); workerMs=m.ms2s||0; worker=w; w.onmessage=ev=>{ const x=ev.data, p=wpend.get(x.id); if(!p) return; wpend.delete(x.id); if(x.t==='out') p.res(x); else p.rej(new Error(x.msg)); };
+    if(m.t==='ok'){ clearTimeout(to); workerMs=m.ms2s||0; ENGOPEN=(performance.now()-T0)/1000; ENGMEM=m.mem||0; worker=w; w.onmessage=ev=>{ const x=ev.data, p=wpend.get(x.id); if(!p) return; wpend.delete(x.id); if(x.mem) ENGMEM=x.mem; if(x.t==='out') p.res(x); else p.rej(new Error(x.msg)); };
       w.onerror=()=>{ if(worker!==w) return; worker=null; session=null; MODELP=null; const P=[...wpend.values()]; wpend.clear(); P.forEach(p=>p.rej(new Error('توقف محرك السماع'))); try{ w.terminate(); }catch(e){} if(live&&!live.stopping) stopLive().then(()=>{ $('lst').textContent='خطأ أثناء الاستماع: توقف محرك السماع. اضغط الزر ليبدأ من جديد.'; }); };   // the engine fell while listening: nothing waits for it for ever, and the next press starts it again
       res(true); }
     else if(m.t==='err'){ clearTimeout(to); try{w.terminate()}catch(e){} res(false); } };
@@ -2375,6 +2352,10 @@ async function runModel(data,T){
   const feeds={}; feeds[melN]=new ort.Tensor('float32',data,[1,80,T]); if(rN) feeds[rN]=new ort.Tensor('int64',BigInt64Array.from([BigInt(MFLAG())]),[1]);
   const out=await S.run(feeds); const o=out[S.outputNames[0]]; return {lp:o.data,T:o.dims[1],V:o.dims[2]};
 }
+// what phone.js («اختبر هاتفك») measures with: the same engine, the same sheikh's sound and the same place finder as a real session
+window.MusEng={ run:runModel, start:()=>modelStart(), D:()=>D, ayah:k=>idx[k], sheikh:(a,r)=>Cmp.sheikh0(a,r),
+  locator(){ if(!LOC){ TAY=ayat.concat(EXTRA); LOC=new Engine.Locator(TAY); } const two=EXTRA.length===2; return {loc:LOC,ayat:TAY,isti:two?ayat.length:-1,basm:two?ayat.length+1:-1}; },
+  info:()=>({ready:!!(session||worker),worker:!!worker,live:!!live,net:NETFAIL,open:ENGOPEN,mem:ENGMEM,riw:Riw.cur()}) };
 async function loadExact(buf){
   try{ exact=await withTimeout(ort.InferenceSession.create(new Uint8Array(buf),{executionProviders:['wasm']}),120000,'المحرك الأدق'); $('exactState').textContent='المحرك الأدق جاهز: يصحّح التسجيلات التي ترفعها.'; return true; }
   catch(e){ exact=null; $('exactState').textContent='المحرك الأدق لم يعمل على هذا الجهاز، والسريع يكفي.'; return false; }
@@ -2390,7 +2371,7 @@ $('run').onclick=async ()=>{
       const out=await S.run(feeds), x=out[S.outputNames[0]]; return {lp:x.data,T:x.dims[1],V:x.dims[2]}; }:runModel;
 const rr=await Engine.inferLong(audio16,runX), dec=Engine.ctcGreedy(rr.lp,rr.T,rr.V,D.vocab);
     if(dec.text.length<3){ $('st').textContent='لم أسمع قراءة واضحة. اقترب من الهاتف وقلّل الضوضاء ثم أعد التسجيل.'; }
-    else { const errs=await Engine.secondHearing(a,0,audio16,rr,runX,D.vocab)||Engine.verify(a,Engine.explain(a,dec.text,dec.probs),o.data,o.dims[1],o.dims[2],D.vocab); Cmp.keep(a,audio16); show(a,errs,dec.text); $('st').textContent='تم.'; toRes(); }
+    else { const errs=await Engine.look(a,0,audio16,runX,D.vocab)||Engine.verify(a,Engine.explain(a,dec.text,dec.probs),rr.lp,rr.T,rr.V,D.vocab); Cmp.keep(a,errs.audio||audio16,errs.times); show(a,errs,dec.text); $('st').textContent='تم.'; Nat.open(); }
   }catch(e){ $('st').textContent='حدث خطأ أثناء التصحيح: '+EMSG(e); }
   upd();
 };
@@ -2542,8 +2523,8 @@ async function stopLive0(){
       const a=TAY[L.tr.ai]; if(a&&!r.events.some(e=>e.t==='part')){ const k=a.s+':'+a.a; if(L.tr.c>0&&doneUpto[k]) show(a,(L.tr.errs[k]||[]).slice(),null,true,doneUpto[k]); } } }catch(e){}
   await looksDone(); live=null; SCR.off(); Himma.off(); SessRec.finish(); if(!hidden) PScore.finish(); Tas.finish(); if(Nat.size()) Nat.open(); $('hintBtn').hidden=true; $('mic').textContent='ابدأ التسميع'; $('mic').classList.remove('on'); $('fab').innerHTML=ICO.mic; $('fab').classList.remove('on'); $('vmic').innerHTML=ICO.mic+' ابدأ التسميع'; $('vmic').classList.remove('on'); $('lvl').style.width='0'; $('lst').textContent='توقّف التسميع.'; render();
 }
-function clearMarks(all){ lastErrs={}; doneUpto={}; if(all!==false) $('results').innerHTML=''; $('st').textContent=''; render(); }
-$('reset').onclick=async()=>{ if(live) await stopLive(); clearMarks(true); PRE={}; for(const k in BSTATE) delete BSTATE[k]; drawPre(); $('results').innerHTML=''; $('lst').textContent='مُسحت العلامات. ابدأ من جديد متى شئت.'; };
+function clearMarks(all){ lastErrs={}; doneUpto={}; if(all!==false){ Nat.clear(); Cmp.clear(); } $('st').textContent=''; render(); }
+$('reset').onclick=async()=>{ if(live) await stopLive(); clearMarks(true); PRE={}; for(const k in BSTATE) delete BSTATE[k]; drawPre(); $('lst').textContent='مُسحت العلامات. ابدأ من جديد متى شئت.'; };
 $('mic').onclick=()=>live?stopLive():startLive();
 $('fab').onclick=()=>live?stopLive():startLive();
 if(window.Dawabit){ Dawabit.init({names:()=>D&&D.names,sura:()=>{ const A=ayahsOfPage(page).find(x=>x.s>0); return A?A.s:0; },line:(su,aa,ph,key)=>{ const x=idx[su+':'+aa]; if(!x) return ''; if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } const i=ayat.indexOf(x), sd=Mutashabih.phrase(i,ph,3); return sd?Mutashabih.line(sd,i,mutFmt(i,null,key)):''; },keys:P=>{ if(!window.SurahKeys||!D) return []; if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } return SurahKeys.places(P.map(([su,aa,ph])=>{ const i=ayat.indexOf(idx[su+':'+aa]), sd=i<0?null:Mutashabih.phrase(i,ph,3); return sd&&{i,sd}; })); },pageOf:(su,aa)=>{ const x=idx[su+':'+aa]; return x?pageOf(x):0; },go:p=>go(p)}); $('dwBtn').onclick=()=>Dawabit.open(); $('dwClose').onclick=()=>$('dwD').close(); }
@@ -2565,7 +2546,7 @@ $('qirL').addEventListener('toggle',e=>{ const t=e.target, G=t.parentNode, L=$('
 $('qirL').addEventListener('click',e=>{ const b=e.target.closest('.qi'); if(!b) return; const sl=$(b.dataset.s); sl.value=b.dataset.v; sl.dispatchEvent(new Event('change',{bubbles:true})); $('qirD').close(); }); $('qirClose').onclick=()=>$('qirD').close(); $('qirD').addEventListener('change',e=>{ if(e.target.closest('.tlib')) $('qirD').close(); },true); $('mawBtn').onclick=()=>{ const a=ayahsOfPage(page)[0]; const u='mawsua.html'+(a?'?s='+a.s+'&a='+a.a:''); if(window.Win&&Win.leave) Win.leave(u); else location.href=u; }; $('hmBtn').onclick=()=>Himma.open();  $('sendRec').onclick=()=>SessRec.send(); $('hmClose').onclick=()=>$('hmD').close(); $('toolsClose').onclick=()=>$('toolsD').close();
 $('toolsD').addEventListener('change',e=>{ if(e.target.closest('.tlib')) $('toolsD').close(); },true); $('toolsD').addEventListener('click',e=>{ if(e.target===$('toolsD')||e.target.closest('.tgrid button')) $('toolsD').close(); },true);
 $('vmic').onclick=()=>live?stopLive():startLive();
-$('goErr').onclick=()=>{ if($('results').textContent.trim()) toRes(); else if(window.Adawat&&Adawat.toast) Adawat.toast('لا نتائج بعد. سمِّع الصفحة أولًا.'); };
+$('goErr').onclick=()=>{ if(Nat.size()) Nat.open(); else if(window.Adawat&&Adawat.toast) Adawat.toast('لا نتائج بعد. سمِّع الصفحة أولًا.'); };
 // ---------- auto-scroll: the pages run upward at a speed the reader chooses, one page after another ----------
 const AS=(()=>{ let on=false, run=false, v=20, raf=0, last=0, acc=0, lock=null;
   try{ v=Math.max(1,Math.min(60,+localStorage.getItem('mus.asv')||20)); }catch(e){}
@@ -2660,6 +2641,8 @@ $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden;
     let p=1; try{ p=(window.STARTP?STARTP():+localStorage.getItem('mus.page'))||1 }catch(e){} go(p,'');
     FIRSTPAGE.then(()=>setTimeout(late,300));   // after the page, never before it
     // test hook: ?word=2:45:2 opens the word panel of that word (ayah 2:45, word 3), as a tap on it does
+    try{ const TQ=new URLSearchParams(location.search).get('ayttest'); if(TQ) setTimeout(async()=>{ const o=document.createElement('pre'); o.dir='ltr'; o.style.cssText='position:fixed;inset:0;z-index:99;background:#fff;white-space:pre-wrap;font-size:13px;margin:0;padding:6px;overflow:auto'; document.body.append(o); const lev=(x,y)=>{ let pr=Array.from({length:y.length+1},(_,j)=>j); for(let i=1;i<=x.length;i++){ const cu=[i]; for(let j=1;j<=y.length;j++) cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(x[i-1]===y[j-1]?0:1)); pr=cu; } return 1-pr[y.length]/Math.max(x.length,y.length); };
+      for(const rec of TQ.split(',')) for(const k of (new URLSearchParams(location.search).get('ay')||'2:14,2:200,36:40,55:33,67:15').split(',')){ try{ const a=idx[k], v=await Cmp.sheikh0(a,rec), r=await Engine.inferLong(v.x,runModel), g=Engine.ctcGreedy(r.lp,r.T,r.V,D.vocab).text, T=Engine.wordTimes(a,0,Engine.timing(a,r.lp,r.T,r.V,D.vocab)); o.textContent+=rec+' '+k+' '+(v.x.length/16000).toFixed(1)+' s, like the text '+lev(g,a.p.replace(/ /g,'')).toFixed(2)+', words placed '+T.filter(Boolean).length+'/'+a.u.split(' ').length+'\n'; }catch(e){ o.textContent+=rec+' '+k+' '+(e.message||e)+'\n'; } } o.textContent+='end\n'; },4000); }catch(e){}   // test hook: are the ayat of a whole-surah recording cut where they should be
     try{ const EQ=new URLSearchParams(location.search).get('errdemo'); if(EQ) setTimeout(()=>{ const A=idx[EQ]; if(A){ sel=A; Nat.demo(A).catch(e=>{ document.body.insertAdjacentHTML('beforeend','<pre dir="ltr" style="position:fixed;inset:60px 0 auto;z-index:99;background:#fff;white-space:pre-wrap;font-size:13px">'+esc(e&&e.stack||e)+'</pre>'); }); } },3500); }catch(e){}   // test hook: a made-up mistake card for one ayah
     try{ const TQ=new URLSearchParams(location.search).get('tad'); if(TQ&&window.Tadabbur) setTimeout(()=>{ const A=idx[TQ]; if(A){ sel=A; go(pageOf(A),''); Tadabbur.open(A); } },1500); }catch(e){}
     try{ const WQ=new URLSearchParams(location.search).get('word'); if(WQ) setTimeout(()=>{ const [s,a,w]=WQ.split(':').map(Number), A=idx[s+':'+a]; if(A){ sel=A; go(pageOf(A),''); openWord(s+':'+a,w); } },2500); }catch(e){}
@@ -2703,7 +2686,7 @@ async function needExact0(){
 }
 }
 </script>
-<script src="ui2-next.js?t=1798076482"></script>
+<script src="ui2-next.js?t=1798077356"></script>
 <script>if(/[?&]fill=1/.test(location.search)) document.write('<script src="fill.js?v=20"><\/script>');</script>
 </body>
 </html>

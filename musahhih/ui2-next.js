@@ -75,7 +75,7 @@
 const SVG=d=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 const GROUPS=[
   ['الحفظ والمراجعة','<path d="M6 3h12v18l-6-4-6 4z"/>',[/خطة الحفظ/,/اختبار الحفظ/,/أخطاء الصفحة/,/ضوابط المتشابهات/,/تلوين المتشابهات/,/العلامات والملاحظات/]],
-  ['التسميع والتصحيح','<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',[/^\s*التسميع المباشر/,/صحِّح تسجيلًا|صحح تسجيلا/,/^\s*عند الخطأ/,/محرّك السماع|محرك السماع/]],
+  ['التسميع والتصحيح','<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',[/^\s*التسميع المباشر/,/صحِّح تسجيلًا|صحح تسجيلا/,/^\s*عند الخطأ/,/محرّك السماع|محرك السماع/,/اختبر هاتفك/]],
   ['الاستماع والدروس','<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',[/الاستماع والتكرار/,/الإذاعات/,/دروس الصفحة/]],
   ['القراءات والتجويد','<path d="M2 5c3-1 6-1 10 1 4-2 7-2 10-1v14c-3-1-6-1-10 1-4-2-7-2-10-1z"/><path d="M12 6v14"/>',[/جمع القراءات/,/متون التجويد/]],
   ['الفهم والتدبر','<path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/>',[/الموسوعة/,/وقفات وتدبر/,/معاني الكلمات/,/بالجذر/]],
@@ -135,11 +135,11 @@ const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; p.qu
   const cs=getComputedStyle(p), gap=parseFloat(cs.columnGap)||0, room=p.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0); let need=0, n=0;
   for(const c of p.children){ const k=getComputedStyle(c); if(k.display==='none') continue; need+=(c.tagName==='SPAN'?Math.max(c.scrollWidth,c.getBoundingClientRect().width):c.getBoundingClientRect().width)+(parseFloat(k.marginLeft)||0)+(parseFloat(k.marginRight)||0); n++; } need+=gap*Math.max(0,n-1);
   if(/[?&]fdbg=2/.test(location.search)) document.title='fit '+Math.round(need)+'/'+Math.round(room)+' n'+n;
-  if(need<=room+1) return; let over=need-room;
+  if(need<=room-1) return; let over=need-room+1;   /* half a dot too much already cuts the name with «…», and widths come rounded */
   // what steps out, one after another, until the surah's name and the page number stand whole (Dec 22: at his phone's width the name read «سورة يو…»)
   const wd=e=>{ const k=getComputedStyle(e); return k.display==='none'?0:e.getBoundingClientRect().width+(parseFloat(k.marginLeft)||0)+(parseFloat(k.marginRight)||0)+gap; };
   const out=re=>{ const x=[...p.children].find(e=>e.tagName==='SPAN'&&re.test(e.textContent)); if(!x) return; const i=x.previousElementSibling; over-=wd(x); x.style.display='none'; if(i&&i.tagName==='I'){ over-=wd(i); i.style.display='none'; } };
-  out(/^الحزب/); if(over<=1) return; const sw=p.querySelector('.surw'); if(sw){ over-=sw.getBoundingClientRect().width; sw.style.display='none'; } if(over<=1) return; out(/^الجزء/); };
+  out(/^الحزب/); if(over<=0) return; const sw=p.querySelector('.surw'); if(sw){ over-=sw.getBoundingClientRect().width; sw.style.display='none'; } if(over<=0) return; out(/^الجزء/); };
 { const p=$('pinfo'); if(p) new MutationObserver(()=>requestAnimationFrame(fitInfo)).observe(p,{childList:true,subtree:true,characterData:true}); addEventListener('resize',fitInfo); setTimeout(fitInfo,300);
   // the name of the mushaf beside it comes later and takes room, and so do the letters of the font: the line is measured again
   if(p&&window.ResizeObserver){ let w0=0; new ResizeObserver(()=>{ const w=p.clientWidth; if(w!==w0){ w0=w; requestAnimationFrame(fitInfo); } }).observe(p); } if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitInfo); }

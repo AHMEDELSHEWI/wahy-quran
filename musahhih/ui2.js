@@ -17,7 +17,7 @@
   // table with its awjuh, and the index / qiraat / auto-scroll, all on one phone screen (his rule: every list whole, no scrolling)
   d.innerHTML='<div class="mtop"><div id="musV"></div><button id="musClose">إغلاق</button></div>'
     +'<div id="musS" hidden class="mrs"><span>مصحف الرواية من</span><button data-rs="damra">الشيخ ضمرة</button><button data-rs="taysir">التيسير</button></div>'
-    +'<div id="musR"></div><div id="musF" class="mrs" hidden><button id="musFile">عندك ملف هذا المصحف (PDF)؟ اختره من جهازك</button><a id="musGet" class="go" target="_blank" rel="noopener" hidden>نزِّل ملفه من أرشيف الإنترنت</a></div><div id="musP"></div><div class="mtiles" id="musT"></div>';
+    +'<div id="musR"></div><div id="musF" class="mrs" hidden><button id="musFile">اختر ملفه (PDF) من جهازك</button><a id="musGet" class="go" target="_blank" rel="noopener" hidden>نزِّله من الأرشيف</a></div><div id="musP"></div><div class="mtiles" id="musT"></div>';
   B.append(d);
   $('musV').append($('views')); $('musR').append($('riwTop')); if($('riwList')) $('musR').append($('riwList'));
   // only the mushaf under the bar (his words Dec 22 «عاوز بس المصحف تقريبا هو اللي يظهر في الشاشة»): the page slider moves into this sheet,
@@ -135,14 +135,14 @@ const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; p.qu
   const cs=getComputedStyle(p), gap=parseFloat(cs.columnGap)||0, room=p.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0); let need=0, n=0;
   for(const c of p.children){ const k=getComputedStyle(c); if(k.display==='none') continue; need+=(c.tagName==='SPAN'?Math.max(c.scrollWidth,c.getBoundingClientRect().width):c.getBoundingClientRect().width)+(parseFloat(k.marginLeft)||0)+(parseFloat(k.marginRight)||0); n++; } need+=gap*Math.max(0,n-1);
   if(/[?&]fdbg=2/.test(location.search)) document.title='fit '+Math.round(need)+'/'+Math.round(room)+' n'+n;
-  if(need<=room+1) return; let over=need-room;
+  if(need<=room-1) return; let over=need-room+1;   /* half a dot too much already cuts the name with «…», and widths come rounded */
   // what steps out, one after another, until the surah's name and the page number stand whole (Dec 22: at his phone's width the name read «سورة يو…»)
   const wd=e=>{ const k=getComputedStyle(e); return k.display==='none'?0:e.getBoundingClientRect().width+(parseFloat(k.marginLeft)||0)+(parseFloat(k.marginRight)||0)+gap; };
   const out=re=>{ const x=[...p.children].find(e=>e.tagName==='SPAN'&&re.test(e.textContent)); if(!x) return; const i=x.previousElementSibling; over-=wd(x); x.style.display='none'; if(i&&i.tagName==='I'){ over-=wd(i); i.style.display='none'; } };
-  out(/^الحزب/); if(over<=1) return; const sw=p.querySelector('.surw'); if(sw){ over-=sw.getBoundingClientRect().width; sw.style.display='none'; } if(over<=1) return; out(/^الجزء/); };
+  out(/^الحزب/); if(over<=0) return; const sw=p.querySelector('.surw'); if(sw){ over-=sw.getBoundingClientRect().width; sw.style.display='none'; } if(over<=0) return; out(/^الجزء/); };
 { const p=$('pinfo'); if(p) new MutationObserver(()=>requestAnimationFrame(fitInfo)).observe(p,{childList:true,subtree:true,characterData:true}); addEventListener('resize',fitInfo); setTimeout(fitInfo,300);
   // the name of the mushaf beside it comes later and takes room, and so do the letters of the font: the line is measured again
-  if(p&&window.ResizeObserver){ let w0=0; new ResizeObserver(()=>{ const w=p.clientWidth; if(w!==w0){ w0=w; requestAnimationFrame(fitInfo); } }).observe(p); } if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitInfo); }
+  if(p&&window.ResizeObserver){ let w0=0; new ResizeObserver(()=>{ const w=p.clientWidth; if(w!==w0){ w0=w; requestAnimationFrame(fitInfo); } }).observe(p); } if(document.fonts){ if(document.fonts.ready) document.fonts.ready.then(fitInfo); if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',()=>requestAnimationFrame(fitInfo)); } for(const t of [1200,3500]) setTimeout(fitInfo,t); }
 // the slider has a strip of its own that nothing enters (his words Dec 22 «الخط الأخضر ظاهر على الكلام والكتابة»): at rest it lies
 // low on the screen under the page, which ends above it; whenever anything shows at the bottom (the bars, the hiding levels, the
 // stop button while reciting, the page result) it rises above all of it on a white strip of its own, so it crosses no word or button
