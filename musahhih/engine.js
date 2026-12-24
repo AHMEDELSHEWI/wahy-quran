@@ -632,7 +632,7 @@
         for (let k = 0; k < this.start.length; k++) {
           if (!this.start[k]) continue; const s0 = this.first[k], s1 = Math.min(this.sym.length, s0 + Math.ceil(q.length * 1.4) + 8);
           const al = alignPrefix(this.sym.subarray(s0, s1), q, true, 0, true); const used = q.length - al.predStart - (al.tail || 0);
-          const O = OPENS.has(this.sura[k]), hd = O ? (al.pairs[0] >= 0) + (al.pairs[1] >= 0) + (al.pairs[2] >= 0) : 0; if (al.k < 4 || used < 5 || (O ? hd < 2 : al.pairs[0] < 0 || al.pairs[1] < 0)) continue;   // the first of the letters may be lost at the edge of what was listened to const norm = al.matches / Math.max(used, al.k);
+          const O = OPENS.has(this.sura[k]), hd = O ? (al.pairs[0] >= 0) + (al.pairs[1] >= 0) + (al.pairs[2] >= 0) : 0; if (al.k < 4 || used < 5 || (O ? hd < 2 : al.pairs[0] < 0 || al.pairs[1] < 0)) continue;   /* the first of the letters may be lost at the edge of what was listened to */ const norm = al.matches / Math.max(used, al.k);
           C.push({ ai: k, g: 0, predStart: al.predStart, norm, score: al.score, ambiguous: false, start: true });
         }
         C.sort((x, y) => y.score - x.score); const best = C[0], sec = C[1];
