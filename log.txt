@@ -1,0 +1,8 @@
+ok   g4 الفهم والتدبرا {"id":"toolsD","box":[583,792],"over":[],"cut":[],"small":0}
+FAIL g4 الفهم والتدبرا tool الموسوعة الموجزة {"none":1,"on":[]}
+ERR Error: ReferenceError: UI2 is not defined
+    at <anonymous>:1:16
+    at <anonymous>:1:24 in UI2.show()
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/asfal-lab/cdp.js:12:165)
+    at async shut (/home/runner/work/wahy-quran/wahy-quran/asfal-lab/sheets.js:8:453)
+    at async /home/runner/work/wahy-quran/wahy-quran/asfal-lab/sheets.js:15:120
