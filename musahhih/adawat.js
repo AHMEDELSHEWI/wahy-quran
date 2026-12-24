@@ -28,6 +28,7 @@ const CSS=`
 .adw .res mark{background:#fff2c2;color:inherit;border-radius:4px}
 .adw .chips{display:flex;flex-wrap:wrap;gap:6px}
 .adw .chips button{font:inherit;font-size:15px;padding:6px 12px;border-radius:20px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35}
+.adw .chips.mrl button{min-height:36px;padding:2px 10px;font-size:14px}
 .adw .chips button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
 .adw table{border-collapse:collapse;width:100%;font-size:15px}.adw td,.adw th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:start}
 .abar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}

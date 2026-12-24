@@ -127,7 +127,7 @@ async function into(R,q,o){ let pf=(o&&o.pf)||'all', db; const live=(o&&o.live)|
       +'<div style="margin:2px 2px 6px"><b style="color:var(--green)">الجذر '+esc(spaced(RD))+'</b>: '+cnt(L.length,'mara')+' في '+cnt(surs,'sura')+'، '+cnt(byLem.size,'sigha')+'.</div>'
       +(has('V')&&has('N')?'<div class="chips" style="margin-bottom:6px">'+Object.keys(POSG).map(k=>chip('data-p="'+k+'"',k===pf,POSG[k])).join('')+'</div>':'')
       +(F.length>1?'<div class="chips mrl" style="gap:5px">'+chip('data-l=""',!sel,'كل الصيغ')+F.map(([l,os])=>chip('data-l="'+esc(l)+'"',l===sel,'<span style="font-family:\'Amiri Quran Local\',serif">'+esc(l)+'</span> '+AR(os.length))).join('')+'</div>':'')
-      +'<div class="mrL"></div><div class="small" style="margin-top:4px;font-size:12px">المصدر: المدونة القرآنية العربية، كايس دوكس، corpus.quran.com، برخصة GNU GPL.</div>';
+      +'<div class="mrL"></div><div class="small" style="margin-top:4px;font-size:12px">المصدر: المدونة القرآنية العربية، corpus.quran.com، GNU GPL</div>';
     const P=new Map(); for(const x of (sel?byLem.get(sel):L)){ const a=find(x.s,x.a); if(!a) continue; const k=x.s+':'+x.a, W=a.u.split(' '); let n=-1, at=-1; W.forEach((tk,i)=>{ if(/^[\u06D6-\u06ED\u06DD]+$/.test(tk)) return; if(++n===x.w) at=i; }); if(at<0) continue; const e=P.get(k); if(e) e.ws.add(at); else P.set(k,{a,ws:new Set([at]),w:at}); }
     o.list(R.querySelector('.mrL'),[...P.values()]);
   const again=y=>into(R,q,Object.assign({},o,{pf,lem:sel},y));
