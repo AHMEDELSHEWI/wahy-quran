@@ -1,0 +1,59 @@
+4
+model name	: Intel(R) Xeon(R) 6973P-C
+ok   fits home5 {"h":691,"c":691,"w":0,"cut":[]}
+سورة المائدة ▾
+فيها ١٣٨ كلمة من الغريب
+ابدأ المرحلة ١٠
+المرحلة ١
+١٠ كلمات
+المرحلة ٢
+١٠ كلمات
+المرحلة ٣
+١٠ كلمات
+المرحلة ٤
+١٠ كلمات
+المرحلة ٥
+١٠ كلمات
+المرحلة ٦
+
+ok   page marked
+ok   starts at the page "ابدأ المرحلة ١٠ | 9"
+ok   fits home2 {"h":521,"c":521,"w":0,"cut":[]}
+ok   fits home108 {"h":319,"c":319,"w":0,"cut":[]}
+ok   fits home7 {"h":473,"c":473,"w":0,"cut":[]}
+ok   fits surahs0 {"h":746,"c":746,"w":0,"cut":[]}
+في القرآن كله ٦٥٥٢ كلمة من الغريب
+ok   fits learn67 {"h":736,"c":736,"w":0,"cut":[]}
+ok   fits q1 {"h":640,"c":640,"w":0,"cut":[]}
+ok   fits q1-right {"h":703,"c":703,"w":0,"cut":[]}
+ok   fits q2-wrong {"h":665,"c":665,"w":0,"cut":[]}
+ok   one learned, one to come back [["3:فطور"],["67:4:ثُمَّ ٱرْجِعِ ٱلْبَصَرَ كَرَّتَيْنِ"],2]
+ok   on the page of the word "562 ثُمَّ ٱرْجِعِ ٱلْبَصَرَ كَرَّتَيْنِ، الآية ٤\nعد إلى الاختبار\n✕ ink={\"n\":10,\"vec\":1} blue=4"
+ok   the word is blue
+ok   Back returns to the test
+ok   blue taken off
+book window fwGh,tsZ
+ok   fits home67-stopped {"h":454,"c":454,"w":0,"cut":[]}
+ok   offers to go on
+ok   same question number ["→ المراحل السؤال ٣ من ١٠، أصبت في ١","→ المراحل السؤال ٣ من ١٠، أصبت في ١"]
+ok   fits end67 {"h":350,"c":350,"w":0,"cut":[]}
+ok   ended [{"67:0":9},{},9,9]
+ok   next stage opens "→ المراحل سورة الملك، المرحلة ٢"
+ok   gold
+كلمة واحدة مما أخطأت فيه تعود إليك في موعد المراجعة. | الإطار الأخضر: كلمات الصفحة المفتوحة. المعاني من «السراج في بيان غريب القرآن».
+ok   fits home2-review {"h":521,"c":521,"w":0,"cut":[]}
+ابدأ المرحلة ١
+راجع كلمة واحدة أخطأت فيها
+ok   fits end-review {"h":279,"c":279,"w":0,"cut":[]}
+ok   promoted [{"67:4:ثُمَّ ٱرْجِعِ ٱلْبَصَرَ كَرَّتَيْنِ":{"m":"أَعِدِ النَّظَرَ مَرَّةً بَعْدَ مَرَّةٍ.","box":1,"due":1798243200000}},10]
+ok   old progress kept [7,20]
+ok   fits home114-old {"h":319,"c":319,"w":0,"cut":[]}
+ok   fits surahs1 {"h":746,"c":746,"w":0,"cut":[]}
+ok   blue on Shuba page "imgvec shuba 602"
+ok   back to the words
+ok   says the text is hidden
+ok   bar closed
+longest [ 249, 71, 23 ]
+longest stage: most over the screen 0
+logs 
+ALL OK
