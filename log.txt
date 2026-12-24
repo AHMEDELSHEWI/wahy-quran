@@ -1,0 +1,15 @@
+v33 Performing Streamed Install
+Success ['versionCode=33', 'lastUpdateTime=2026-12-24 15:00:29', 'firstInstallTime=2026-12-24 15:00:29']
+data before 129512	/data/data/io.github.ahmedelshewi.musahhih
+shot drawer-v33
+new over v33 Performing Streamed Install
+Success ['versionCode=35', 'lastUpdateTime=2026-12-24 15:01:04', 'firstInstallTime=2026-12-24 15:00:29']
+shot drawer-new
+data after 137504	/data/data/io.github.ahmedelshewi.musahhih
+icon at [(442, 1554, 638, 1862)]
+shot home
+overlays []
+shot splash
+shot open
+alive 5903
+crashes 
