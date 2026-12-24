@@ -1,0 +1,13 @@
+arafq old state {"page":151,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"qalun"}
+arafq old REDS {"sounds":0,"7:3":["كُم مّ insert >ۥۥ","كُم مِّن  ghunnah ممممِ>مِ"]}
+arafq old {"said":28,"shown":28,"unread":[],"early":[],"missed":[],"d50":0.49,"d90":2.62,"d99":4.15,"gone":0}
+arafq old pages [] end {"page":151,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"qalun"}
+arafq old WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8101/musahhih/engine.js?v=40:98:39)
+    at transform (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:136:60)
+    at Object.apply (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:217:42)
+    at http://12
+arafq new state {"page":151,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"qalun"}
+arafq new REDS {"sounds":6236}
+arafq new {"said":28,"shown":28,"unread":[],"early":[],"missed":[],"d50":0.47,"d90":2.73,"d99":4.25,"gone":0}
+arafq new pages [] end {"page":151,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"qalun"}
