@@ -20,7 +20,7 @@ self.onmessage = async e => {
       ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = m.paths;
       S = await ort.InferenceSession.create(new Uint8Array(m.buf), { executionProviders: ['wasm'] }); m.buf = null;
       melN = S.inputNames.find(n => /mel/i.test(n)) || S.inputNames[0]; rN = S.inputNames.find(n => n !== melN) || '';
-      await run(new Float32Array(80 * 200), 200); const t0 = performance.now(); await run(new Float32Array(80 * 200), 200);   // the first run also sets the engine up: the second is what the phone can do
+      await run(new Float32Array(80 * 200), 200); const t0 = performance.now(); await run(new Float32Array(80 * 200), 200); if (m.slow) while (performance.now() - t0 < m.slow * 2000) await new Promise(r => setTimeout(r, 5));   // the first run also sets the engine up: the second is what the phone can do
       postMessage({ t: 'ok', ms2s: performance.now() - t0, mem: mem() });
     } catch (err) { postMessage({ t: 'err', msg: String((err && err.message) || err) }); }
     return;

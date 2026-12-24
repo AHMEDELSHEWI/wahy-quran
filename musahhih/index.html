@@ -2350,7 +2350,7 @@ function startWorker(buf){ return new Promise(res=>{
       res(true); }
     else if(m.t==='err'){ clearTimeout(to); try{w.terminate()}catch(e){} res(false); } };
   const ob=new URL('ort/',document.baseURI).href;
-  w.postMessage({t:'load',buf,ortUrl:window.ORT_CDN?window.ORT_CDN+'ort.wasm.min.js':ob+'ort.wasm.min.js?v=1311',paths:window.ORT_CDN||{mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'}},[buf]);   // handed over, not copied: 23 MB less at the moment memory is tightest
+  w.postMessage({t:'load',buf,slow:window.Phone?Phone.slow:0,ortUrl:window.ORT_CDN?window.ORT_CDN+'ort.wasm.min.js':ob+'ort.wasm.min.js?v=1311',paths:window.ORT_CDN||{mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'}},[buf]);   // handed over, not copied: 23 MB less at the moment memory is tightest
 }); }
 async function runModel(data,T){
   if(!worker&&!session){ await modelStart(); if(!worker&&!session) throw new Error('محرّك السماع لم يُحمَّل بعد'); }
@@ -2360,7 +2360,7 @@ async function runModel(data,T){
   const out=await S.run(feeds); const o=out[S.outputNames[0]]; return {lp:o.data,T:o.dims[1],V:o.dims[2]};
 }
 // what phone.js («اختبر هاتفك») measures with: the same engine, the same sheikh's sound and the same place finder as a real session
-window.MusEng={ run:runModel, start:()=>modelStart(), D:()=>D, ayah:k=>idx[k], sheikh:(a,r)=>Cmp.sheikh0(a,r),
+window.MusEng={ run:runModel, look:(d,T)=>runLook(d,T), two:async()=>{ ear2(); for(let i=0;i<80&&EAR2==='opening';i++) await new Promise(r=>setTimeout(r,100)); }, ears:()=>EAR2&&EAR2.run?2:1, start:()=>modelStart(), D:()=>D, ayah:k=>idx[k], sheikh:(a,r)=>Cmp.sheikh0(a,r),
   locator(){ if(!LOC){ TAY=ayat.concat(EXTRA); LOC=new Engine.Locator(TAY); } const two=EXTRA.length===2; return {loc:LOC,ayat:TAY,isti:two?ayat.length:-1,basm:two?ayat.length+1:-1}; },
   info:()=>({ready:!!(session||worker),worker:!!worker,live:!!live,heard:live?live.tr.stream.end/16000:0,back:live?live.fd.back:0,at:live?live.tr.mode+' '+live.tr.ai:'',net:NETFAIL,open:ENGOPEN,mem:ENGMEM,riw:Riw.cur()}) };
 async function loadExact(buf){
@@ -2541,7 +2541,7 @@ async function stopLive0(){
   try{ if(L.proc) L.proc.disconnect(); L.stream.getTracks().forEach(t=>t.stop()); L.ac.close(); }catch(e){}
   $('mic').textContent='…'; $('lst').textContent='أُكمل تصحيح آخر ما قرأته…';
   // a phone that was behind catches up with the whole of what he read, and says how far it has gone; he may stop it and take what is done
-  const T0=performance.now(), left=()=>L.fd.back*3.1+L.looks*1.4; let all=left(); const tell=()=>{ all=Math.max(all,left()); if(performance.now()-T0>1200) Phone.progress(all-left(),all,()=>{ L.enough=true; }); }, tick=setInterval(tell,500);
+  const T0=performance.now(), left=()=>L.fd.back*1.9+L.looks; let all=left(); const tell=()=>{ all=Math.max(all,left()); if(performance.now()-T0>1200) Phone.progress(all-left(),all,()=>{ L.enough=true; }); }, tick=setInterval(tell,500);
   try{ while(L.busy&&!L.enough) await new Promise(r=>setTimeout(r,60)); L.busy=true;
     for(let n=0;(L.fd.left>0)&&!L.enough;){ const e0=L.tr.stream.end, b0=L.fd.left; const r=await L.tr.step(false); L.fd.seen(r,e0); handleStep(r); if(L.fd.left<b0) n=0; else if(++n>6) break; }
     if(L.tr.mode==='track'&&!L.enough){ const r=await L.tr.step(true); L.fd.seen(null,L.tr.stream.end); handleStep(r);

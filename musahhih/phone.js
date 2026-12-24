@@ -34,11 +34,11 @@ async function speed(E,say){ const out=[]; for(const s of [3,6,6,6,10]){ const T
 async function listen(E,say){ const D=E.D(), A=AYAT.map(k=>E.ayah(k)), X=[]; for(const a of A) X.push((await E.sheikh(a,WHO)).x);
   const gap=Math.round(0.5*SR), n=X.reduce((s,x)=>s+x.length+gap,0)+SR, all=new Float32Array(n), at=[]; { let p=0; for(const x of X){ at.push(p); all.set(x,p); p+=x.length+gap; } }
   const L=E.locator(), prior=L.ayat.indexOf(A[0]), Eng=window.Engine; let tr;
-  const O={ayat:L.ayat,vocab:D.vocab,run:E.run,locator:L.loc,prior,isti:L.isti,basm:L.basm}; tr=new Eng.Tracker(O);
+  const O={ayat:L.ayat,vocab:D.vocab,run:E.run,locator:L.loc,prior,isti:L.isti,basm:L.basm}; tr=new Eng.Tracker(O); const fd=feeder(tr); if(strong()) await E.two();
   const seen={}, looks=[], errs={}; let t0=performance.now(), fed=0, stop=false, look=Promise.resolve(); const now=()=>(performance.now()-t0)/1000;
-  const feed=setInterval(()=>{ const to=Math.min(n,Math.floor(now()*SR/2048)*2048); while(fed<to){ const e=Math.min(n,fed+2048); tr.push(all.subarray(fed,e)); fed=e; } say(Math.min(1,fed/n)); },60);
-  try{ while(!stop){ const r=await tr.step(false), t=now();
-      for(const e of r.events){ const a=e.ai!=null&&L.ayat[e.ai], k=a?a.s+':'+a.a:''; if(e.t==='ayah'&&a&&a.s>0){ (seen[k]=seen[k]||[]).push([a.u.length,t]); const q=performance.now(); if(e.audio) look=look.then(async()=>{ try{ errs[k]=(Eng.look?await Eng.look(a,e.g0||0,e.audio,E.run,D.vocab):await Eng.secondHearing(a,e.g0||0,e.audio,await Eng.inferLong(e.audio,E.run),E.run,D.vocab))||[]; }catch(x){ console.warn(x); } looks.push((performance.now()-q)/1000); }); } }
+  const feed=setInterval(()=>{ const to=Math.min(n,Math.floor(now()*SR/2048)*2048); while(fed<to){ const e=Math.min(n,fed+2048); fd.push(all.subarray(fed,e)); fed=e; } say(Math.min(1,fed/n)); },60);
+  try{ while(!stop){ const e0=tr.stream.end, r=await tr.step(false), t=now(); fd.seen(r,e0);
+      for(const e of r.events){ const a=e.ai!=null&&L.ayat[e.ai], k=a?a.s+':'+a.a:''; if(e.t==='ayah'&&a&&a.s>0){ (seen[k]=seen[k]||[]).push([a.u.length,t]); const q=performance.now(); if(e.audio) look=look.then(async()=>{ try{ errs[k]=(Eng.look?await Eng.look(a,e.g0||0,e.audio,E.look,D.vocab,false,e.read):await Eng.secondHearing(a,e.g0||0,e.audio,await Eng.inferLong(e.audio,E.run),E.run,D.vocab))||[]; }catch(x){ console.warn(x); } looks.push((performance.now()-q)/1000); }); } }
       if(r.mode==='track'&&r.ai>=0&&r.upto!=null){ const a=L.ayat[r.ai], k=a.s+':'+a.a; (seen[k]=seen[k]||[]).push([r.upto,t]); }
       if(t>n/SR+20||(t>n/SR+1&&seen[AYAT[AYAT.length-1]]&&errs[AYAT[AYAT.length-1]])) stop=true;
       await wait(r.ms!=null?20:150); } }finally{ clearInterval(feed); }
@@ -76,8 +76,8 @@ const little=()=>(navigator.deviceMemory&&navigator.deviceMemory<=2)||Q.get('lit
 // little room in the store: the whole mushaf is not saved by itself; what he opens is saved, and the rest when he asks
 let ROOM=null; (async()=>{ try{ const e=await navigator.storage.estimate(); ROOM=(e.quota-e.usage)/1048576; }catch(e){} try{ const b=+(window.MusahhihLib&&MusahhihLib.free?MusahhihLib.free():-1); if(b>0) ROOM=b/1048576; }catch(e){} })();   // a browser does not say how full the phone is; the app does
 const tight=()=>ROOM!=null&&ROOM<300&&LSg('mus.saveAll')!=='1';
-// what one minute of reading asks him to wait once he stops: about 3.1 seconds of listening for each second read (pace.js), less what was done while he read
-const waitFor=r=>Math.max(5,Math.round((3.1*r-0.95)*60/5)*5);
+// what one minute of reading asks him to wait once he stops: about 2.4 seconds of listening for each second read (session.js at 0.7 and 1.3: 38 and 136 s a minute), less what was done while he read
+const waitFor=r=>Math.max(5,Math.round((2.4*r-0.95)*60/5)*5);
 const mins=s=>s<50?cnt(s,'ثانية','ثانيتين','ثوانٍ','ثانية'):s<75?'دقيقة':s<100?'دقيقة ونصف':cnt(Math.round(s/60),'دقيقة','دقيقتين','دقائق','دقيقة');
 function sheet(title,lines,btns){ return new Promise(res=>{ dlg(); let d=$('phN'); if(!d){ d=document.createElement('dialog'); d.className='idx wd'; d.id='phN'; document.body.appendChild(d); } d.setAttribute('aria-label',title);
     d.innerHTML='<div class="phw"><div class="phh">'+title+'</div>'+lines.map(([a,b])=>'<div class="phl"><b>'+a+'</b><span>'+b+'</span></div>').join('')+'<div class="pha">'+btns.map(([k,t],i)=>'<button class="go'+(i?'':' phmain')+'" data-k="'+k+'">'+t+'</button>').join('')+'</div></div>';
