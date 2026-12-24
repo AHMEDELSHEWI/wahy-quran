@@ -1,0 +1,64 @@
+api 34 webview ['versionName=113.0.5672.136', 'versionName=113.0.5672.136']
+v27: Performing Streamed Install
+Success
+shot out/01-v27-open.png 198453
+v27 texts مُصحِّح التلاوة | صفحة ١ من مصحف المدينة | 1, الانتقال إلى صفحة | التمرير التلقائي
+new over old: Performing Streamed Install
+Success
+shot out/02-new-open.png 198400
+new texts 
+shot out/03-bars.png 202478
+bars مُصحِّح التلاوة | السورة والجزء والحزب، اضغط للفهرس | المصحف والرواية | البحث في المصحف | صفحة ١ من مصحف المدينة | وِردي ونشاطي | أخطائي للمراجعة | ابدأ التسميع | إخفاء النص | الإعدادات | 1, الانتقال إلى صفحة | التمرير التلقائي
+tap ^ ?الإعدادات -> الإعدادات  (0, 1708, 220, 1853)
+tap الكتب والعمل دون -> الكتب والعمل دون إنترنت ملفات كتبي، المكتبة الوقفية، تلاوات  (21, 1438, 1044, 1664)
+tap ملفات كتبي -> ملفات كتبي  (540, 1428, 1044, 1538)
+shot out/04-my-files.png 82309
+مُصحِّح التلاوة | ملفات كتبي | ملفات كتبي | إغلاق | اختر ملفات PDF كلها مرة واحدة، فيتعرّف البرنامج عل | تُحفظ الملفات على جهازك وحده. | اختر الملفات
+tap اختر الملفات|اختر ملفات|اختر -> اختر الملفات  (782, 493, 1047, 606)
+shot out/05-picker.png 86722
+picker cumentsui.picker.PickActivity t9} ResumedActivity: ActivityRecord{34110eb u0 com.google.android.documentsui/co Images | Audio | Videos | Documents | BROWSE FILES IN OTHER APPS | Drive Drive | Media Media | Photos Photos | Recent files | Grid view | Show roots | Recent | Search | More options | kitab.pdf | 1:54 AM, 44 B, PDF document
+shot out/06-picker-cancelled.png 202051
+cancelled: alive True مُصحِّح التلاوة | السورة والجزء والحزب، اضغط للفهرس | المصحف والرواية | البحث في المصحف | صفحة ١ من مصحف المدينة | وِردي ونشاطي | أخطائي للمراجعة | ابدأ التسميع | إخفاء النص | الإعدادات | 1, الانتقال إلى صفحة | التمرير التلقائي
+NOT FOUND ^ ?الإعدادات
+tap ^ ?الإعدادات -> الإعدادات  (0, 1708, 220, 1853)
+tap الكتب والعمل دون -> الكتب والعمل دون إنترنت ملفات كتبي، المكتبة الوقفية، تلاوات  (21, 1438, 1044, 1664)
+tap ملفات كتبي -> ملفات كتبي  (540, 1428, 1044, 1538)
+shot out/07-my-files.png 83108
+مُصحِّح التلاوة | ملفات كتبي | ملفات كتبي | إغلاق | اختر ملفات PDF كلها مرة واحدة، فيتعرّف البرنامج عل | تُحفظ الملفات على جهازك وحده. | اختر الملفات
+tap اختر الملفات|اختر ملفات|اختر -> اختر الملفات  (782, 493, 1047, 606)
+shot out/08-picker2.png 87403
+tap kitab -> kitab.pdf  (189, 823, 355, 880)
+shot out/09-after-kill.png 47474
+after the kill مُصحِّح التلاوة | ملفات كتبي | ملفات كتبي | إغلاق | ملف لم يُقرأ: «kitab» (تعذّرت قراءته). | أضف ملفات
+NOT FOUND حسنًا
+tap وِردي -> وِردي ونشاطي  (847, 1708, 1065, 1853)
+shot out/10-wird.png 228191
+wird مُصحِّح التلاوة | وِردي ونشاطي | وِردي ونشاطي | إغلاق | الأوراد | نشاطي | الأوسمة | أسرتي | «أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قلّ» | متفق عليه، من حديث عائشة رضي الله عنها | ختمات القراءات | وِرد أو ختمة تختار لها روايتها | اقتراحات | تنبيهات الوِرد
+after Back: alive True umedActivity: ActivityRecord{db68764 u0 io.github.ahmedelshewi.musahhih/.MainActivity t11}
+tap أخطائي للمراجعة|أخطائي -> أخطائي للمراجعة  (632, 1708, 850, 1853)
+shot out/11-log.png 217979
+log مُصحِّح التلاوة | سجل أخطائي | سجلّ أخطائي للمراجعة | إغلاق | أخطائي | لا أخطاء محفوظة بعد. كل خطأ أحمر يُحفظ هنا ويعود ل
+after Back: alive True umedActivity: ActivityRecord{db68764 u0 io.github.ahmedelshewi.musahhih/.MainActivity t11}
+tap المصحف والرواية -> المصحف والرواية  (141, 76, 456, 181)
+shot out/12-mushaf-sheet.png 337012
+mushaf-sheet مُصحِّح التلاوة | المصحف والرواية | مصحف المدينة ١٤٠٥ هجرية | مصحف التجويد | إغلاق | أوجه حفص كل الأوجه تغيير | نافع | (أ) | قالون (ب) | ورش (ج) | ابن كثير | (د) | البزي (هـ) | قنبل (ز) | أبو عمرو | (ح) | الدوري (ط) | السوسي (ي) | ابن عامر | (ك)
+after Back: alive True umedActivity: ActivityRecord{db68764 u0 io.github.ahmedelshewi.musahhih/.MainActivity t11}
+tap السورة والجزء والحزب -> السورة والجزء والحزب، اضغط للفهرس  (469, 63, 1057, 196)
+shot out/13-index.png 0
+index 
+after Back: alive True 
+no nodes
+NOT FOUND البحث في المصحف
+NOT FOUND البحث في المصحف
+no nodes
+NOT FOUND ^ ?الإعدادات
+NOT FOUND ^ ?الإعدادات
+shot out/14-after-backs.png 0
+shot out/15-offline.png 0
+offline 
+Back on the page:  
+shot out/16-return.png 0
+alarms adb: no devices/emulators found
+0
+crashes TIMEOUT
+js TIMEOUT
