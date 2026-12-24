@@ -14,7 +14,12 @@
        silah in his awjuh sees that way instead. Written in the marks of the 1405 page, so in the font of the Complex's al-Duri text, which has them all. The ayat are
        numbered in his count (6214); inside, a word keeps its Hafs address, so that a tap, the hiding and the recitation find it */
     qalun:{nm:'قالون',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/qalun-'+v+'.json?v=2',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['qs','ts','ql','tl'],red:'الأحمر: ما خالف حفصًا سوى المد والصلة',
-      way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf('qalun')||{}; }catch(e){} return (w.munfasil==='tawassut'?'t':'q')+(w.silah==='silah'?'l':'s'); }}};
+      way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf('qalun')||{}; }catch(e){} return (w.munfasil==='tawassut'?'t':'q')+(w.silah==='silah'?'l':'s'); }},
+    /* Warsh by way of al-Azraq (his word, Dec 24: go on through all the rawis, each wajh a mushaf of its own). t/f: the words of ya with two wajhs, with taqlil or with
+       fath; 0/1: the madda drawn on the badal or not. Badal of 2 goes with fath, of 4 with taqlil, of 6 with either (al-Budur al-Zahira 1/45); before he chooses, the
+       page is the Complex's own print of Warsh (t0). His ayat are 6214 too */
+    warsh:{nm:'ورش من طريق الأزرق',soon:1,family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/warsh-'+v+'.json?v=1',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['t0','t1','f0','f1'],red:'الأحمر: ما خالف حفصًا سوى المد والصلة',
+      way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf('warsh')||{}; }catch(e){} return !w.badal?'t0':w.badal==='qasr'?'f0':w.badal==='tul'&&w.yaa==='fath'?'f1':'t1'; }}};
   // the short form of the data (qalun): F the forms, W the words of an ayah as pairs [word, form*2+red], X a stop sign that goes (1) or comes, N the number of an
   // ayah's end (0: he does not end there), E the ends that are his alone
   function full(D){ if(!D.F||D.words) return D; const W=D.words={}; for(const a in D.W){ const l=D.W[a]; for(let i=0;i<l.length;i+=2){ const f=D.F[l[i+1]>>1], red=l[i+1]&1; W[a+':'+l[i]]=!f?{gone:1,red}:typeof f[0]==='number'?{g:f,t:f[2],red}:{t:f[0],x:[f[1],f[2]],y:[f[3],f[4]],k:f[5],red}; } } return D; }
@@ -57,7 +62,7 @@
     o.q=Promise.all([get(typeof c.data==='function'?c.data(way||c.way()):c.data).then(r=>r.json()),get(c.font).then(r=>r.arrayBuffer())]).then(async([D,B])=>{ const F=await new FontFace(c.family,B.slice(0)).load(); document.fonts.add(F); o.D=D;
       const css='@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}', mk=r=>G0.Vec1405.make(words(D,{foot:foot(c.nm,r,c.red),mark:r?RED:'',css})); return o.v=[mk(false),mk(true)]; }).catch(x=>{ delete OPEN[key]; throw x; });
     return o.q; }
-  const has=k=>!!(LIST[k]&&G0.Vec1405&&G0.Vec1405.ok);
+  const has=k=>!!(LIST[k]&&(!LIST[k].soon||/[?&]riwtest/.test(G0.location?G0.location.search:''))&&G0.Vec1405&&G0.Vec1405.ok);
   const R=G0.Riw1405={words,open,has,LIST,colour,RED,cur:()=>'',red:()=>false};
   if(typeof document==='undefined'||!G0.Vec1405) return;
   // the words of an ayah for the share picture, the names and the bands stay those of Vec1405 itself
