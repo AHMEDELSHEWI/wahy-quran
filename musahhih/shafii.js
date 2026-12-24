@@ -85,8 +85,8 @@
     const first=P[i][1]-(P[i][0]-a)*0.16, end=P[last][1]+(z-1-P[last][0])*0.16, title=n>1&&T.e[n-1]!=null, before=i>0&&P[i-1][0]>=a-6?P[i-1][1]:Math.max(t0,first-(title?4:2.2)), tail=T.e[n]!=null, next=k>=0&&P[k][0]<=z+4?P[k][1]-(P[k][0]-z)*0.16:Math.min(t0+x.length/SR,end+4);
     if(first-t0<0.4&&t0>0.5||t0+x.length/SR-end<0.9) return null;
     let p=rest(x,t0,Math.min(before,first-0.1),first,title?1:0), q=rest(x,t0,end,Math.max(next,end+0.12),tail||k<0?-1:0);
-    // beside a title a rest there must be; none found: the letter at the edge was itself misheard, so two letters more of the bayt are let in
-    if(title&&p.w<0.14&&P[i+2]){ const o=rest(x,t0,Math.min(before,first-0.1),P[i+2][1],1); if(o.w>=0.14) p=o; } if(tail&&q.w<0.14&&P[last-2]){ const o=rest(x,t0,P[last-2][1],Math.max(next,end+0.12),-1); if(o.w>=0.14) q=o; }
+    // beside a title a rest there must be; none found: the letter at the edge was itself misheard, so two letters more of the bayt are let in, for a plain pause only (a stop inside a word is shorter)
+    if(title&&p.w<0.14&&P[i+2]){ const o=rest(x,t0,Math.min(before,first-0.1),P[i+2][1],1); if(o.w>=0.28) p=o; } if(tail&&q.w<0.14&&P[last-2]){ const o=rest(x,t0,P[last-2][1],Math.max(next,end+0.12),-1); if(o.w>=0.28) q=o; }
     return [Math.max(0,Math.max(p.a,p.z-0.18)),Math.min(q.z,q.a+0.3)]; }
   // =============================================================== which bayt is heard (the listening engine's sounds against the matn)
   const SUN='تثدذرزسشصضطظلن';
@@ -195,11 +195,12 @@
   async function take(f){ stop(); const say=t=>{ busy=t; paint(); }; say('جارٍ فتح الملف…');
     try{ const len=await lenOf(f); if(len<0){ busy=''; note('لم يُفتح هذا الملف على أنه صوت. اختر ملف متن الشاطبية بصيغة m4a أو mp3.'); return; } if(len&&len<600){ busy=''; note('هذا الملف أقصر من متن الشاطبية كاملًا. اختر ملف المتن كله.'); return; }
       say('جارٍ حفظ الملف في البرنامج، مرة واحدة…'); let kept=true; try{ await own().put(KEY,f); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){ kept=false; }
-      PREP++; BLOB=f; MP=null; if(URLX){ URL.revokeObjectURL(URLX); URLX=''; } const o=was(f), m=o||{name:f.name,size:f.size,dur:len,mode:'same',adj:{}}; save(m); if(!o){ say('جارٍ ضبط أوقات الأبيات على ملفك…'); save(await check(m,say)); } busy=''; note(kept?'':'لم تتسع ذاكرة الجهاز لحفظ الملف، فسيعمل الآن فقط حتى تُغلق البرنامج.');
+      PREP++; BLOB=f; MP=null; if(URLX){ URL.revokeObjectURL(URLX); URLX=''; } const o=was(f), m=o||{name:f.name,size:f.size,dur:len,mode:'same',adj:{}}; if(kept) delete m.lost; else m.lost=1; save(m); if(!o){ say('جارٍ ضبط أوقات الأبيات على ملفك…'); save(await check(m,say)); } busy=''; note(kept?'':'لم تتسع ذاكرة الجهاز لحفظ الملف، فسيعمل الآن فقط حتى تُغلق البرنامج.');
     }catch(e){ console.warn('shafi',e); busy=''; note('تعذّر تجهيز الملف، فأعد المحاولة.'); } }
   async function drop(){ PREP++; stop(); save(null); BLOB=null; MP=null; if(URLX){ URL.revokeObjectURL(URLX); URLX=''; if(AU) AU.removeAttribute('src'); } try{ await own().del(KEY); }catch(e){} paint(); }
   // what the program knows about the file, in one line; with a chapter's bayts, how many of them have been heard and set
-  function state(a,z){ const m=meta(); if(!m) return ''; if(!ear()&&!m.heard) return 'محرّك السماع غير جاهز، فالمواضع تقريبية حتى يعمل.'; const c=a?count(a,z):0, N=a?z-a+1:0; return a&&c>=N?'ضُبطت أبيات هذا الباب كلها بالسماع.':a?'يضبط البرنامج أبيات هذا الباب بالسماع: '+AR(c)+' من '+AR(N)+'.':''; }
+  function state(a,z){ const m=meta(), s=m?told(m,a,z):''; return m&&m.lost?'لم تتسع ذاكرة الجهاز لحفظ الملف، فسيطلبه البرنامج مرة أخرى بعد إغلاقه. '+s:s; }
+  function told(m,a,z){ if(!ear()&&!m.heard) return 'محرّك السماع غير جاهز، فالمواضع تقريبية حتى يعمل.'; const c=a?count(a,z):0, N=a?z-a+1:0; return a&&c>=N?'ضُبطت أبيات هذا الباب كلها بالسماع.':a?'يضبط البرنامج أبيات هذا الباب بالسماع: '+AR(c)+' من '+AR(N)+'.':''; }
   // =============================================================== on the screen
   let css=0; const style=()=>{ if(css) return; css=1; const s=document.createElement('style'); s.textContent='shafi-play{display:block;margin:4px 0}.shB{font:inherit;font-size:16px;line-height:1.7;padding:4px 14px;border:1px solid #0f6b4f;color:#0f6b4f;background:#fff;border-radius:10px;cursor:pointer;text-align:right;max-width:100%}.shB.on{background:#0f6b4f;color:#fff}.shB[disabled]{opacity:.6}.shS{font-size:14px;color:#555;line-height:1.7;margin-top:4px}.shS.w{color:#8a5a00}.shF{font:inherit;font-size:14px;padding:2px 10px;margin:4px 0 0 6px;border:1px solid #bbb;background:#fff;color:#222;border-radius:8px;cursor:pointer}'; document.head.appendChild(s); };
   const near='<div class="shS w">الموضع تقريبي.</div>', NUD='<div class="shN"><button type="button" class="shF" data-sh="-1">ابدأ قبله بثانية</button><button type="button" class="shF" data-sh="1">ابدأ بعده بثانية</button></div>';
