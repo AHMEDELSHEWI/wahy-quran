@@ -1,0 +1,9 @@
+ok   vec rest {"page":[7,2,370,672],"out":"0/0","by":{},"scroll":0}
+ok   vec hid-rest {"page":[7,2,370,672],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,678,48,718],["hud",267,680,376,716],["hintBtn",56,680,123,716],["fwHl",0,0,0,0]]
+flow ["142px",142,{"top":140,"bottom":44},"292.978px",140.078125]
+ok   vec side-bars {"page":[2,51,716,1300],"out":"0/967","by":{"pslide":[284,311],"asSl":[284,311],"pRange":[290,317],"bbar":[320,380],"fab":[320,377],"moreBtn":[326,377],"hideBtn":[326,377],"logBtn":[326,377],"hmBtn":[326,377],"!pslide":[284,284]},"scroll":1075}
+ok   vec side {"page":[2,0,716,1300],"out":"0/916","by":{"pslide":[341,380],"pRange":[341,368],"asSl":[344,380],"!pslide":[340,340]},"scroll":968}
+vec seconds 20.673
+errors: none
+FAILED: 0
