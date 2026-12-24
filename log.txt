@@ -1,0 +1,8 @@
+chrome ['versionName=113.0.5672.136']
+shot a-chrome
+shot b-page
+tap menu_button|More options|Customize and control  com.android.chrome:id/menu_button_wrapper 
+shot c-menu
+tap ^Share|Share…|Share\.\.\. Share… com.android.chrome:id/title Share…
+shot d-share
+[' android:id/content ', ' com.android.chrome:id/coordinator ', ' com.android.chrome:id/compositor_view_holder ', '  Web View', ' com.android.chrome:id/sheet_container ', ' com.android.chrome:id/bottom_sheet List of sharing options.', ' com.android.chrome:id/bottom_sheet_content ', ' com.android.chrome:id/share_sheet_scrollview ', ' com.android.chrome:id/image_preview ', 'مُصحِّح التلاوة com.android.chrome:id/title_preview ', 'ahmedelshewi.github.io/wahy-quran/musahhih/ com.android.chro', ' com.android.chrome:id/share_sheet_other_apps ', ' com.android.chrome:id/layout ', ' com.android.chrome:id/icon ', 'Gmail com.android.chrome:id/text ', ' com.android.chrome:id/layout ', ' com.android.chrome:id/icon ', 'Messages com.android.chrome:id/text ', ' com.android.chrome:id/layout ', ' com.android.chrome:id/icon ', 'Copy to clipboard com.android.chrome:id/text ', ' com.android.chrome:id/layout ', ' com.android.chrome:id/icon ', 'More com.android.chrome:id/text ', ' com.android.chrome:id/share_sheet_divider ', ' com.android.chrome:id/share_sheet_chrome_apps ', ' com.android.chrome:id/layout ', ' com.android.chrome:id/icon ', 'Screenshot com.android.chrome:id/text ', ' com.android.chrome:id/layout ']
