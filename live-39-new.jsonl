@@ -1,0 +1,6 @@
+{"en":"new","set":"qdat","c":"clean","key":"qdat-c0f16635","a":"5:109","g0":27,"truth":"قَاالُۥۥلَااعِلمَلَنَااااءِننننَكَءَنننتَعَللَاامُلغُيُۥۥب","half":1,"riw":"hafs","got":true,"gj":27,"E":[["y","delete",[115,116],"ل","",0],["y","haraka",[117,119],"غُ","غ",0]],"loc":[[777,27,3.16]]}
+{"en":"new","set":"qdat","c":"clean","key":"qdat-ff470ebe","a":"5:109","g0":27,"truth":"قَاالُۥۥلَااعِلمَلَنَااءِننَكَءَنتَعَللَاامُلغُيُۥۥب","half":1,"riw":"hafs","got":false,"gj":0,"E":[],"part":0,"loc":[]}
+{"en":"new","set":"qdat","c":"clean","key":"qdat-5c311296","a":"5:109","g0":27,"truth":"قَاالُۥۥلَااعِلمَاالَنَااءِننَكَءَنتَااعَللَاامُلغُيُۥۥب","half":1,"riw":"hafs","got":true,"gj":27,"E":[["r","insert",[80,80],"","نَ",0],["r","letter",[80,82],"مَ","اا",0],["r","tajweed",[100,101],"ںںں","ن",0],["r","insert",[102,102],"","اا",0],["y","tajweed",[122,123],"بڇ","ط",0],["y","tahrir",[87,88],"","",0]],"loc":[[777,27,3.97]]}
+{"en":"new","set":"mq:270:mahmoud-husary/r5:qalun","c":"clean","key":"mq-270-90-14","a":"90:14","g0":0,"truth":null,"half":0,"riw":"qalun","got":true,"gj":0,"E":[],"loc":[]}
+{"en":"new","set":"mq:120:mahmoud-husary/r3:warsh","c":"clean","key":"mq-120-90-14","a":"90:14","g0":0,"truth":null,"half":0,"riw":"warsh","got":true,"gj":0,"E":[],"loc":[]}
+{"note":"speed","msPerSec":72,"sec":30}

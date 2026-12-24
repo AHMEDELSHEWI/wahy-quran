@@ -1,0 +1,7 @@
+{"en":"new","set":"qdat","c":"clean","key":"qdat-f6f73fa4","a":"5:109","g0":27,"truth":"قَاالُۥۥلَااعِلمَلَنَااااءِننننَكَءَںںںتَعَللَاامُلغُيُۥۥۥۥبڇ","half":1,"riw":"hafs","got":true,"gj":27,"E":[["r","delete",[98,100],"ءَ","",0]],"loc":[[777,27,3.16]]}
+{"en":"new","set":"qdat","c":"clean","key":"qdat-e1bc925f","a":"5:109","g0":27,"truth":"قَاالُۥۥلَااعِلمَلَنَااااءِننننَكَءَنتَعَللَاامُلغُيُۥۥب","half":1,"riw":"hafs","got":true,"gj":27,"E":[["r","tajweed",[100,101],"ںںں","م",0],["r","tajweed",[122,123],"بڇ","ف",0]],"loc":[[777,27,2.51]]}
+{"en":"new","set":"qdat","c":"clean","key":"qdat-1a9c4f94","a":"5:109","g0":27,"truth":"قَاالُۥۥلَااعِلمَلَنَااااءِننننَكَءَنتَعَللَاامُلغُيُۥۥۥۥبڇ","half":1,"riw":"hafs","got":true,"gj":27,"E":[["r","tajweed",[100,101],"ںںں","ن",0]],"loc":[[777,27,3.97]]}
+{"en":"new","set":"qdat","c":"clean","key":"qdat-a5c34253","a":"5:109","g0":27,"truth":"قَاالُۥۥلَااعِلمَلَنَااااءِننننَكَءَںںںتَعَللَاامُلغُيُۥۥۥۥبڇ","half":1,"riw":"hafs","got":true,"gj":27,"E":[],"loc":[[777,27,4.99]]}
+{"en":"new","set":"mq:270:mahmoud-husary/r5:qalun","c":"clean","key":"mq-270-64-4","a":"64:4","g0":0,"truth":null,"half":0,"riw":"qalun","got":true,"gj":0,"E":[["y","ghunnah",[105,106],"۾۾۾","",0]],"loc":[]}
+{"en":"new","set":"mq:120:mahmoud-husary/r3:warsh","c":"clean","key":"mq-120-64-4","a":"64:4","g0":0,"truth":null,"half":0,"riw":"warsh","got":true,"gj":0,"E":[],"loc":[]}
+{"note":"speed","msPerSec":76,"sec":59}
