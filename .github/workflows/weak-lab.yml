@@ -1,5 +1,5 @@
 name: weak-lab
-on: { push: { branches: [ lab-weak ] } }
+on: { push: { branches: [ lab-weak ], paths: [ 'weak-lab/jobs.json' ] } }
 permissions: { contents: write }
 jobs:
   list:
