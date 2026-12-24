@@ -1,1 +1,1 @@
-timeout 400 node wahy-lab/srch.js
+timeout 240 node wahy-lab/mar.js q

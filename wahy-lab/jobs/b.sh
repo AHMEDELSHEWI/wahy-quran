@@ -1,1 +1,1 @@
-timeout 1200 node wahy-lab/toff.js
+timeout 240 node wahy-lab/mar.js n
