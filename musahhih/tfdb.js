@@ -3,11 +3,11 @@
    A very small reader of the SQLite file format, tables only. TfDb.at(table,[s,a,w]) gives the rows of an ayah or a word; TfDb.row(table,rowid); TfDb.scan(table,from,n). */
 (function(){
 'use strict';
-const URL_=window.TFDB_URL||'https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data/resolve/main/quran.db', CH=16384, KEEP='mus-tfdb-v1';
+const URL_=window.TFDB_URL||'https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data/resolve/dbbfa77518a724a10e72d8d7fd48d2d36a50fa9e/quran.db', CH=window.TFDB_CH||16384, KEEP=window.TFDB_CH?'':'mus-tfdb-v1';   // one fixed edition of the file, so that pieces kept on the device always belong together
 const MEM=new Map(); let HEAD=null;
 // one piece of CH bytes, from memory, from the device, or from the centre's file
 function piece(i){ if(MEM.has(i)) return MEM.get(i); const p=(async()=>{ const key='https://tfdb.local/'+CH+'/'+i; let C=null;
-    try{ C=await caches.open(KEEP); const h=await C.match(key); if(h) return new Uint8Array(await h.arrayBuffer()); }catch(e){}
+    if(KEEP) try{ C=await caches.open(KEEP); const h=await C.match(key); if(h) return new Uint8Array(await h.arrayBuffer()); }catch(e){}
     const r=await fetch(URL_,{headers:{Range:'bytes='+i*CH+'-'+((i+1)*CH-1)}}); if(r.status!==206) throw new Error('tfdb '+r.status);
     const b=await r.arrayBuffer(); try{ if(C) await C.put(key,new Response(b.slice(0))); }catch(e){} return new Uint8Array(b); })();
   MEM.set(i,p); p.catch(()=>MEM.delete(i)); return p; }
