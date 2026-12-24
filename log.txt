@@ -1,0 +1,39 @@
+android 14
+Performing Streamed Install
+Success
+new page 74 served 96 Chrome/113 app 29
+#mbM ok
+#musS [data-mv=taysir] ok
+{"v":"imgvec","r":"hafs","bar":"","lib":"{\"tay_TayseerKhallad\":{\"s\":\"none\"}}","fit":"musD 550/550"}
+#musD [data-riw=khallad] ok
+#musD .awk ok
+{"v":"imgriw","r":"khallad","bar":"مصحف التيسير (خلاد عن حمزة) يُنزَّل الآن من موقع ناشره (٩٦ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإلغاء التنزيل","lib":"{\"tay_TayseerKhallad\":{\"s\":\"none\"}}","fit":""}
+{"v":"imgriw","r":"khallad","bar":"مصحف التيسير (خلاد عن حمزة) يُنزَّل الآن من موقع ناشره: ٠ من ٩٦ ميغابايت. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإلغاء التنزيل","lib":"{\"tay_TayseerKhallad\":{\"b\":10453667,\"t\":100922843,\"s\":\"run\"}}","fit":""}
+{"v":"imgriw","r":"khallad","bar":"مصحف التيسير (خلاد عن حمزة) يُنزَّل الآن من موقع ناشره: ٣١ من ٩٦ ميغابايت. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإلغاء التنزيل","lib":"{\"tay_TayseerKhallad\":{\"b\":44089971,\"t\":100922843,\"s\":\"run\"}}","fit":""}
+{"v":"imgriw","r":"khallad","bar":"مصحف التيسير (خلاد عن حمزة) يُنزَّل الآن من موقع ناشره: ٦٠ من ٩٦ ميغابايت. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإلغاء التنزيل","lib":"{\"tay_TayseerKhallad\":{\"b\":62762087,\"t\":100922843,\"s\":\"run\"}}","fit":""}
+{"v":"imgriw","r":"khallad","bar":"مصحف التيسير (خلاد عن حمزة) يُنزَّل الآن من موقع ناشره: ٨٤ من ٩٦ ميغابايت. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإلغاء التنزيل","lib":"{\"tay_TayseerKhallad\":{\"b\":88028879,\"t\":100922843,\"s\":\"run\"}}","fit":""}
+{"v":"imgriw","r":"khallad","bar":"","lib":"{\"tay_TayseerKhallad\":{\"s\":\"done\",\"b\":100922843,\"t\":100922843}}","fit":""}
+{"v":"imgriw","r":"khallad","bar":"","lib":"{\"tay_TayseerKhallad\":{\"s\":\"done\",\"b\":100922843,\"t\":100922843}}","fit":""}
+{"v":"imgriw","r":"khallad","bar":"","lib":"{\"tay_TayseerKhallad\":{\"s\":\"done\",\"b\":100922843,\"t\":100922843}}","fit":""}
+{"v":"imgriw","r":"khallad","bar":"","lib":"{\"tay_TayseerKhallad\":{\"s\":\"done\",\"b\":100922843,\"t\":100922843}}","fit":""}
+files run-as: package not debuggable: io.github.ahmedelshewi.musahhih
+-rwxrws--- 1 u0_a192 ext_data_rw 100922843 2026-12-24 05:59 tay_TayseerKhallad.pdf
+#mbM ok
+خلاد
+محفوظ
+#tayBar [data-ta=stop] NO
+after cancel {"v":"imgriw","r":"khallad","bar":"","lib":"{\"tay_TayseerKhallad\":{\"s\":\"done\",\"b\":100922843,\"t\":100922843}}","fit":""} files run-as: package not debuggable: io.github.ahmedelshewi.musahhih
+-rwxrws--- 1 u0_a192 ext_data_rw 100922843 2026-12-24 05:59 tay_TayseerKhallad.pdf
+search 4613
+{"v":"imgriw","r":"khallad","bar":"","lib":"{\"tay_TayseerKhallad\":{\"s\":\"done\",\"b\":100922843,\"t\":100922843}}","fit":"adwSrch 665/665"}
+#adwR [data-mn="6"] ok
+#adwR [data-mh] ok
+page 416
+FAIL Error: closed
+    at ws.onclose (/home/runner/work/wahy-quran/wahy-quran/wahy-lab/cdp.js:7:73)
+    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:843:20)
+    at WebSocket.dispatchEvent (node:internal/event_target:776:26)
+    at fireEvent (node:internal/deps/undici/undici:12142:14)
+    at Socket.onSocketClose (node:internal/deps/undici/undici:12557:7)
+    at Socket.emit (node:events:531:35)
+    at TCP.<anonymous> (node:net:347:12)
