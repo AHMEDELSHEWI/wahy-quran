@@ -1,0 +1,7 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+old ready 1727 shell-v897
+old: phone check there? true
+new installed after -1 shell-v902
+page 120 scripts gharib-fix.js?v=15,gharib.js?v=8,fawaid.js?v=23,ui2.js?v=50 phone true
+
