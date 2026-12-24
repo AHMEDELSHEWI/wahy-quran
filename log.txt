@@ -1,0 +1,24 @@
+engine 1250
+riwaya hafs Husary_128kbps
+  ok   prompted after he stopped mid-ayah 5.061
+  ok   at the word he stopped before (67:2, word 5), in sound {"t":32796,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5040,"ok":true,"x":{"t0":9.02,"t1":13}}
+  ok   the loudspeaker was not taken for him {"wait":null,"MODE":"free","talking":0,"tries":1,"bowed":false,"place":{"ai":5242,"w":5}}
+  ok   prompted with the next ayah 
+  ok   67:4 from its first word {"t":79196,"e":"prompt","ai":5244,"w":0,"w1":2,"q":5871,"ok":true,"x":{"t0":0.38,"t1":4.02}}
+  ok   a second, longer prompt 
+  ok   longer {"t":88796,"e":"prompt","ai":5244,"w":0,"w1":9,"q":5157,"ok":true,"x":{"t0":0.38,"t1":18.129}}
+  ok   then silence, no third 
+  ok   no false red []
+  ok   harvest: 67:1 memorised, 67:2 (prompted) not [3,1,3]
+{"t":32796,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5040,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":32797,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":38797,"e":"copy"}
+{"t":42779,"e":"said","ok":true}
+{"t":79196,"e":"prompt","ai":5244,"w":0,"w1":2,"q":5871,"ok":true,"x":{"t0":0.38,"t1":4.02}}
+{"t":79196,"e":"sound","x":"67:4","t0":0.38,"t1":4.02}
+{"t":83276,"e":"said","ok":true}
+{"t":88796,"e":"prompt","ai":5244,"w":0,"w1":9,"q":5157,"ok":true,"x":{"t0":0.38,"t1":18.129}}
+{"t":88796,"e":"sound","x":"67:4","t0":0.38,"t1":18.129}
+{"t":101836,"e":"said","ok":false}
+errors: none
+FAILED: 0
