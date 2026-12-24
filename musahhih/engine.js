@@ -684,7 +684,7 @@
       this.errs = {}; this.fin = {}; this.stall = 0; this.margin = o.margin || 25;
       this.isti = o.isti ?? -1; this.basm = o.basm ?? -1; this.basmFor = null; this.first = new Map();
       this.ayat.forEach((a, i) => { if (a.a === 1 && a.s > 0) this.first.set(a.s, i); });
-      if (this.loc) this.loc.special = new Set([this.isti, this.basm].filter(x => x >= 0)); this.cache = new Map(); this.slow = 0; this.saidW = new Map(); this.held = []; this.doubt = 0; this.ayE = null; this.w0 = -1;
+      if (this.loc) this.loc.special = new Set([this.isti, this.basm].filter(x => x >= 0)); this.cache = new Map(); this.slow = 0; this.saidW = new Map(); this.held = []; this.doubt = 0; this.ayE = null; this.w0 = -1; this.saidT = -Infinity;
       if (o.start != null) this.trackFrom(o.start, 0, 0);
     }
     push(x) { this.stream.push(x); }
@@ -704,9 +704,9 @@
       for (const x of W) { if (!x.hit || had.has(x.w)) continue;
         const over = x.after >= 2, near = x.w === 0 || x.w === this.w0 || had.has(x.w - 1);
         if (!over && !(x.end && (tail || t1(x.l) <= endOut - 12)) && !(tail && x.hit >= x.n / 2)) continue;   // still being said
-        if (x.hit < (over && near ? Math.max(1, Math.ceil(x.n * 0.34)) : x.n <= 2 ? x.n : Math.ceil(x.n * 0.6))) continue;
+        if (x.hit < (over && near ? Math.max(1, Math.ceil(x.n * 0.5)) : x.n <= 2 ? x.n : Math.ceil(x.n * 0.6))) continue;
         if (!near && !(x.run >= 7 && x.run >= 0.7 * x.of)) continue;           // words were passed over before it
-        had.add(x.w); out.push([this.ai, x.w, x.hit]); }
+        had.add(x.w); this.saidT = Math.max(this.saidT, absOf(t1(x.l))); out.push([this.ai, x.w, x.hit]); }
       if (!this.doubt) return out;                                             // the place itself is not sure yet: kept until enough was heard there
       this.held.push(...out); if (this.held.reduce((s, x) => s + x[2], 0) < this.doubt) return []; const h = this.held; this.held = []; this.doubt = 0; return h;
     }
@@ -759,8 +759,9 @@
         this.basmFor = null; this.expectStart = false; const p0 = this.prior;
         this.trackFrom(f.ai, f.g, Math.max(this.stream.base, absOf(gT0(f.predStart)) - 0.15 * SR));
         // the same ayah, further on: its sound is still kept from its beginning, so the second judgement covers all of it
-        const w = this.gone; this.gone = null; if (w && w.ai === f.ai && f.g <= w.c + 20 && w.ayS >= S.base) { this.ayS = w.ayS; this.ayG0 = w.ayG0; }
-        this.held = []; this.doubt = f.start ? 0 : f.rival ? 20 : this.gone || p0 == null || Math.abs(f.ai - p0) > 15 ? 14 : 0;   // how much must be heard here before its words are shown
+        const w = this.gone; this.gone = null; if (w) this.ayE = this.saidT;   // a sound that was a word before is not a word here too
+        if (w && w.ai === f.ai && f.g <= w.c + 20 && w.ayS >= S.base) { this.ayS = w.ayS; this.ayG0 = w.ayG0; }
+        this.held = []; this.doubt = f.start || f.ai === p0 ? 0 : f.rival ? 16 : this.gone || p0 == null || Math.abs(f.ai - p0) > 15 ? 14 : 0;   // how much must be heard here before its words are shown
         out.events.push({ t: 'located', ai: f.ai, g: f.g, ambiguous: f.ambiguous }); out.mode = 'track';
         return out;
       }
@@ -842,6 +843,7 @@
       while (sh > this.c && sh < total && I.word[sh - 1] === I.word[sh]) sh--;
       out.upto = this.c > 0 ? I.uE[this.c - 1] : 0; out.shown = sh > 0 ? I.uE[sh - 1] : 0; out.reach = k > 0 ? I.uE[k - 1] : 0; out.ai = this.ai;
       if (this.c >= total) {
+        if (this.held.length) { out.said = (out.said || []).concat(this.held); this.held = []; this.doubt = 0; }   // a whole ayah was heard here: the place is sure
         const kk = this.key(this.ai);
         const endAbs = lastPred >= 0 ? absOf(gT1(lastPred) + 1) : S.end;
         // the whole ayah's sound, kept before it is forgotten: for the second, whole-ayah judgement and for «اسمع نفسك»
