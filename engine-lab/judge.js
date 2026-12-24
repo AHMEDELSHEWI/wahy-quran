@@ -1,0 +1,18 @@
+// judging apart from the model: reads results/hear-*.jsonl.gz and scores an engine file against the hand transcripts
+'use strict';
+const L = require('./lib'), { fs } = L, zlib = require('zlib'), DIR = process.env.RES || __dirname + '/results';
+function load() { const R = []; for (const f of fs.readdirSync(DIR).filter(f => /^hear-.*gz$/.test(f)).sort()) for (const l of zlib.gunzipSync(fs.readFileSync(DIR + '/' + f)).toString().split('\n')) if (l) R.push(JSON.parse(l)); return R; }
+const words = ay => { const W = []; let s = 0; for (let i = 0; i <= ay.u.length; i++) if (i === ay.u.length || ay.u[i] === ' ') { W.push([s, i]); s = i + 1; } return W; };
+const wix = (W, e) => { const p = e.uth ? e.uth[0] : 0; for (let i = 0; i < W.length; i++) if (p <= W[i][1]) return i; return W.length - 1; };
+const cls = e => e.kind === 'madd' ? 'madd' : (e.kind === 'ghunnah' || e.kind === 'shadda' || e.kind === 'tajweed') ? 'taj' : 'jali';
+const truthOf = (E, ay, g0, t) => { if (t == null) return []; const G = E.chunk(ay.p), part = g0 > 0 ? E.subAyah(ay, g0, G.length, G) : ay, lo = part.m[0]; return E.explain(part, t, null).filter(e => !(e.kind === 'insert' && (e.uth[0] <= lo || e.uth[0] >= ay.u.length - 1))); };
+const fresh = () => ({ c: 0, w: 0, rf: 0, yf: 0, ex: {}, k: {} });
+function score(A, ay, g0, errs, T, E) { const W = words(ay), G = E.chunk(ay.p); let w0 = 0; if (g0) { let n = 0; for (let i = 0; i < g0; i++) n += G[i].length; w0 = wix(W, { uth: [ay.m[n]] }); } A.c++; A.w += W.length - w0;
+  for (let w = w0; w < W.length; w++) { const f = X => X.filter(e => wix(W, e) === w), t = f(T), r = f(errs.filter(e => e.sev === 'red')), y = f(errs.filter(e => e.sev !== 'red')), hard = t.filter(e => e.sev === 'red');
+    for (const k of new Set(hard.map(cls))) { const a = A.k[k] = A.k[k] || { t: 0, r: 0, y: 0 }; a.t++; if (r.length) a.r++; else if (y.length) a.y++; }
+    if (r.length && !t.length) { A.rf++; for (const e of r) { const z = e.kind + ' ' + ay.u.slice(...W[w]) + ' ' + (e.exp || '') + '→' + (e.got || (e.predLen != null ? '#' + e.predLen : '')); A.ex[z] = (A.ex[z] || 0) + 1; } } if (y.length && !r.length && !t.length) A.yf++; } }
+const line = (n, A) => { const p = (a, b) => b ? (100 * a / b).toFixed(1).padStart(5) : '   - '; let s = n.padEnd(46) + ' clips ' + String(A.c).padStart(3) + ' words ' + String(A.w).padStart(4) + ' | red ' + p(A.rf, A.w) + ' yel ' + p(A.yf, A.w); for (const k of ['jali', 'madd', 'taj']) if (A.k[k]) s += ' | ' + k + ' n' + A.k[k].t + ' red ' + p(A.k[k].r, A.k[k].t) + ' +y ' + p(A.k[k].r + A.k[k].y, A.k[k].t); return s; };
+module.exports = { load, words, wix, cls, truthOf, fresh, score, line, L };
+if (require.main === module) { const file = process.argv[2] || L.M + '/engine.js', E = L.prep(L.engine(require('path').resolve(file))), v = process.argv[3] || 'int8@base', ex = +(process.env.EX || 0), S = {};
+  for (const r of load()) { if (!r.v || !r.a || !r.v[v]) continue; const ay = L.idx[r.a], o = L.unpack(r.v[v]), T = truthOf(E, ay, r.g0, r.truth), n = r.set + ' [' + r.c + ']' + (process.env.HALF && r.truth != null ? ' h' + r.half : ''); const vs = ['int8@x0.93', 'int8@x1.08'].filter(k => r.v[k] && !process.env.ONE).map(k => L.unpack(r.v[k])); let first = E.recheck(ay, r.g0, o.lp, o.T, o.V, L.D.vocab); const errs = (first && first.wants && vs.length ? E.recheck(ay, r.g0, o.lp, o.T, o.V, L.D.vocab, vs) : first) || []; score(S[n] = S[n] || fresh(), ay, r.g0, errs, T, E); }
+  for (const [n, A] of Object.entries(S)) { console.log(line(n, A)); if (ex) console.log('    ' + Object.entries(A.ex).sort((a, b) => b[1] - a[1]).slice(0, ex).map(x => x[1] + '× ' + x[0]).join(' ؛ ')); } }

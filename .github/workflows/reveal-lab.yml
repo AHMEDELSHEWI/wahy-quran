@@ -1,0 +1,41 @@
+name: reveal-lab
+on: { push: { branches: [ lab-reveal ], paths: [ 'reveal-lab/go.json' ] } }
+permissions: { contents: write }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { j: "${{ steps.x.outputs.j }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: reveal-lab }
+      - id: x
+        run: echo "j=$(jq -c .jobs reveal-lab/go.json)" >> $GITHUB_OUTPUT
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy: { fail-fast: false, matrix: { j: "${{ fromJSON(needs.list.outputs.j) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache@v4
+        with: { path: engine-lab/cache, key: "reveal-${{ matrix.j.n }}-${{ github.sha }}", restore-keys: "reveal-${{ matrix.j.n }}-" }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1; mkdir -p out /tmp/old
+          OLD=$(jq -r .old reveal-lab/go.json); git fetch -q --depth 1 origin $OLD && git archive $OLD musahhih | tar x -C /tmp/old; mkdir -p /tmp/old/assets && ln -s $PWD/assets/mushaf_pages /tmp/old/assets/mushaf_pages
+          timeout 3000 bash -c "$C" > out/log-${{ matrix.j.n }}.txt 2>&1 || echo "exit $?" >> out/log-${{ matrix.j.n }}.txt; tail -c 5000 out/log-${{ matrix.j.n }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "out-${{ matrix.j.n }}", path: out }
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: |
+          mkdir r && cd r && git init -q && cp -r ../out/. . && git add -A && git -c user.name=lab -c user.email=noreply@anthropic.com commit -qm "results of ${{ github.sha }}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/lab-reveal-out

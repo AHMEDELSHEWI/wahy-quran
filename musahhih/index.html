@@ -479,6 +479,9 @@ const $ = id => document.getElementById(id);
 const AR = n => (typeof n==='number'?String(n).replace('.','٫'):String(n)).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D = null, ayat = [], idx = {}, page = 1, sel = null, audio16 = null, session = null, exact = null, lastErrs = {}, doneUpto = {};
+// SEEN: ayah -> the words he has truly read (Tracker.said). On a hidden page these alone are shown, whatever is known of the ayah's mistakes or of the
+// place being followed (his rule Dec 24: «تظهر كل كلمة قرأتها كلمة كلمة ولا تظهر كل الآية مرة واحدة قبل قراءتها ولا تظهر الآية التي بعدها»)
+let SEEN = {}; const sawWord=(k,w)=>(SEEN[k]||(SEEN[k]=new Set())).add(w), sawAll=(a,to)=>{ const n=to==null?a.u.split(' ').length:wordsDone(a,to); for(let w=0;w<n;w++) sawWord(a.s+':'+a.a,w); };
 const T9632 = 'https://shamela.ws/book/9632/', J581 = 'https://shamela.ws/book/581/';
 // verified verses (Shamela verify, wording identical; text as printed there)
 const V = {
@@ -1121,6 +1124,8 @@ function tajClasses(a){
 function ayaCls(a){
   const errs = lastErrs[a.s+':'+a.a]||[], cls = new Array(a.u.length).fill(''), ins=new Set();
   const tj=tajClasses(a); for(let i=0;i<cls.length;i++) cls[i]=tj[i];
+  if(hidden){ const S=SEEN[a.s+':'+a.a], base=cls.slice(); let w=0; const on=cls.map((c,i)=>{ if(a.u[i]===' ') w++; return !!(S&&S.has(w)); }); cls.forEach((c,i)=>{ if(on[i]) cls[i]=(c?c+' ':'')+'e-done'; });
+    for(const e of errs) for(let i=e.uth[0];i<e.uth[1]&&i<cls.length;i++) if(on[i]) cls[i]=(cls[i].includes('e-red')||e.sev==='red')?'e-red':'e-yellow'; return cls.map(c=>c||null); }
   let dn = doneUpto[a.s+':'+a.a]||(lastErrs[a.s+':'+a.a]?a.u.length:0); if(dn>0&&dn<a.u.length){ const sp=a.u.indexOf(' ',dn); dn=sp<0?a.u.length:sp; }   // shown a whole word at a time
   for(let i=0;i<dn&&i<cls.length;i++) cls[i]=(cls[i]?cls[i]+' ':'')+'e-done';
   for(const e of errs){ if(e.uth[0]===e.uth[1]){ ins.add(Math.max(0,e.uth[0]-1)); continue; } for(let i=e.uth[0];i<e.uth[1]&&i<cls.length;i++) cls[i]= (cls[i].includes('e-red')||e.sev==='red')?'e-red':'e-yellow'; }
@@ -1180,9 +1185,10 @@ function pageItems(v,p){ // every word and ayah-number on the picture, with its 
   const S=SETDATA[v]; if(!S) return null;
   if(IMGSET[v]&&IMGSET[v].vec) return S.items[p]||null;
   if(IMGSET[v]&&IMGSET[v].riw&&S.wm&&S.wm[p]&&window.WordMap){ const im=$('pimg'); if(im&&im.naturalWidth&&v===view){ const R=S.wm[p], it=WordMap.toPx(R,im.naturalWidth,im.naturalHeight), bad=R.stat&&R.stat.bad; if(!bad||!bad.length||!R.lines) return it; const H=im.naturalHeight, BL=bad.map(i=>R.lines[i]).filter(Boolean); return it.filter(o=>{ const c=(o.y0+o.y1)/2/H; return !BL.some(([a,b])=>c>=a&&c<b); }); } } /* a line read without confidence gives no boxes: no wrong underline, and a press there asks which word */ // the words as read from the riwaya page itself
-  const B=S.boxes[p], L=S.lay.pages[p-1]; if(!B||!L) return null; const out=[];
+  return boxItems(S,p); }
+function boxItems(S,p){ const B=S.boxes[p], L=S.lay.pages[p-1]; if(!B||!L) return null; const out=[];
   L.forEach((ln,i)=>{ const row=B[i]; if(row&&ln[0]==='B'){ out.push({k:'B:'+ln[1],w:0,x0:null,x1:null,y0:row[0],y1:row[1]}); return; } if(!row||typeof ln[0]==='string') return; const [y0,y1,bx]=row; let q=0;
-    const put=(k,w)=>{ if(q*2+1<bx.length) out.push({k,w,x0:bx[q*2],x1:bx[q*2+1],y0,y1}); q++; };
+    const put=(k,w)=>{ if(q*2+1<bx.length) out.push({k,w,ln:i,x0:bx[q*2],x1:bx[q*2+1],y0,y1}); q++; };
     if(row[3]){ const pv=L[i-1][L[i-1].length-1]; put(pv[0]+':'+pv[1],-1); }
     ln.forEach((sg,j)=>{ const [su,an,f,t]=sg, k=su+':'+an, n=idx[k].u.split(' ').length;
       for(let w=f;w<t;w++) put(k,w);
@@ -1194,6 +1200,8 @@ function wordOfChar(a,pos){ let n=0; for(let i=0;i<pos&&i<a.u.length;i++) if(a.u
 // words fully heard when the tracker's mark stands at character pos (it can stop on a word's last haraka, before the space)
 function wordsDone(a,pos){ if(!pos) return 0; if(pos>=a.u.length) return a.u.split(' ').length; const sp=a.u.indexOf(' ',pos); return sp<0?a.u.split(' ').length:wordOfChar(a,sp); }
 function marksFor(a){ // word index -> 'r' | 'y' | 'd'
+  const m=marksOf(a); if(!hidden) return m; const S=SEEN[a.s+':'+a.a], h={L:{},cur:m.cur}; if(S) for(const w of S){ h[w]=m[w]||'d'; if(m.L[w]) h.L[w]=m.L[w]; } return h; }   // a hidden page: a word he has not read has no mark at all, so nothing uncovers it
+function marksOf(a){
   const k=a.s+':'+a.a, m={}, errs=lastErrs[k]||[], dn=doneUpto[k]||0;
   if(dn){ const wd=wordsDone(a,dn); for(let w=0;w<wd;w++) m[w]='d'; m.cur=wd-1; }
   else if(errs.length||lastErrs[k]) for(let w=0;w<=a.u.split(' ').length;w++) m[w]='d';
@@ -1261,10 +1269,24 @@ function riwHide(im,quiet,q){ if(!window.HideMap||!window.RiwPage||!LAY||!IMGSET
 /* pages are read before they are needed: the next two and the one before while the text is hidden; the page on the screen (then the next one) while it is shown, so that hiding is at once */
 function riwHideAhead(){ if(view!=='imgriw'||TAYM()) return; for(const q of hidden?[page+1,page-1,page+2]:[page,page+1]) if(q>0&&q<605) riwHide($('pimg'),true,q); }
 let RHQ=0; function riwHideSoon(){ clearTimeout(RHQ); if(!hidden&&IMGSET[view]&&IMGSET[view].riw) RHQ=setTimeout(()=>{ if(!hidden&&!FRONTNOW()) riwHideAhead(); },900); }
-function riwDraft(cv,im,q){ const pp=EP(page), W=im.naturalWidth, H=im.naturalHeight, holes=[], cache={}; for(const o of pageItems(view,page)||[]){ if(o.x0==null||o.w<0||String(o.k).startsWith('B:')) continue; const m=cache[o.k]||(cache[o.k]=marksFor(idx[o.k])); if(m[o.w]) holes.push([Math.min(o.x0,o.x1)/W,o.y0/H,Math.max(o.x0,o.x1)/W,o.y1/H]); }
+// the parts of the riwaya page to open: the words he has read. Where the words' places were read from the page itself each opens alone. Where they are
+// only reckoned (a line read without confidence, or a page not read yet) a word opens once the one after it is read too, so that no part of an
+// unread word is ever seen; the ayah's last word opens up to its printed number
+function riwHoles(W,H,orn){ const S=SETDATA[view], out=[], cache={}, first=HLVL()==='first', wm=S&&S.wm&&S.wm[page], saw=o=>o&&o.w>=0&&!!(cache[o.k]||(cache[o.k]=marksFor(idx[o.k])))[o.w], add=(a,y0,b,y1)=>{ if(b>a) out.push([a/W,y0/H,b/W,y1/H]); };
+  if(wm) for(const o of pageItems(view,page)||[]){ if(o.x0==null||o.w<0||String(o.k).startsWith('B:')) continue; const a=Math.min(o.x0,o.x1), b=Math.max(o.x0,o.x1); if(saw(o)) add(a,o.y0,b,o.y1); else if(first) add(Math.max(a,b-Math.max((o.y1-o.y0)*0.5,(b-a)*0.3)),o.y0,b,o.y1); }
+  const bad=wm?new Set(wm.stat&&wm.stat.bad&&wm.lines?wm.stat.bad:[]):null; if(bad&&!bad.size) return out;
+  const rows=new Map(); for(const o of S?boxItems(S,page)||[]:[]){ if(o.x0==null||o.ln==null||(bad&&!bad.has(o.ln))) continue; if(!rows.has(o.ln)) rows.set(o.ln,[]); rows.get(o.ln).push(o); }
+  for(const [ln,L] of rows){ let y0=L[0].y0, y1=L[0].y1; if(bad&&wm.lines[ln]){ y0=wm.lines[ln][0]*H; y1=wm.lines[ln][1]*H; } const all=L.every(o=>o.w<0||saw(o)), lo=o=>Math.min(o.x0,o.x1), hi=o=>Math.max(o.x0,o.x1), pad=(y1-y0)*.25;
+    if(all){ add(Math.min(...L.map(lo))-pad,y0,Math.max(...L.map(hi))+pad,y1); continue; }
+    L.forEach((o,i)=>{ if(o.w<0) return; let a=lo(o), b=hi(o); const pv=L[i-1], nx=L[i+1]; if(!saw(o)){ if(first) add(Math.max(a,b-Math.max((y1-y0)*0.5,(b-a)*0.3)),y0,b,y1); return; }
+      if(!pv) b+=pad; else if(!saw(pv)) b-=(b-a)*.35;
+      if(!nx) a-=pad; else if(nx.w<0){ const c=(lo(nx)+hi(nx))/2, R=(orn||[]).filter(r=>r[1]*H>=y0&&r[1]*H<y1).sort((p,q)=>Math.abs(p[0]*W-c)-Math.abs(q[0]*W-c))[0]; if(R&&Math.abs(R[0]*W-c)<W*.12) a=R[0]*W; else if(!saw(L[i+2])) return; } else if(!saw(nx)) return;
+      add(a,y0,b,y1); }); }
+  return out; }
+function riwDraft(cv,im,q){ const pp=EP(page), W=im.naturalWidth, H=im.naturalHeight, holes=riwHoles(W,H);
   HideMap.draft(cv,{id:q.id,num:q.num,p:pp,lines:LAY.pages[pp-1],idx,names:D.names,ar:H/W,w:Math.min(1400,Math.max(800,W)),holes,alpha:HLVL()==='faint'?0.82:1,paper:getComputedStyle(cv).getPropertyValue('--paper').trim()||'#fbfaf7'}); }
-function riwCover(cv,im,r){ const W=im.naturalWidth,H=im.naturalHeight,holes=[],cache={},first=HLVL()==='first'; for(const o of pageItems(view,page)||[]){ if(o.x0==null||o.w<0||String(o.k).startsWith('B:')) continue; const m=cache[o.k]||(cache[o.k]=marksFor(idx[o.k])), a=Math.min(o.x0,o.x1), b=Math.max(o.x0,o.x1), lh=o.y1-o.y0; if(m[o.w]) holes.push([a/W,o.y0/H,b/W,o.y1/H]); else if(first) holes.push([Math.max(a,b-Math.max(lh*0.5,(b-a)*0.3))/W,o.y0/H,b/W,o.y1/H]); }
-  HideMap.paint(cv,r,{w:Math.min(1600,Math.max(800,W)),holes,alpha:HLVL()==='faint'?0.82:1}); }
+function riwCover(cv,im,r){ const W=im.naturalWidth, H=im.naturalHeight;
+  HideMap.paint(cv,r,{w:Math.min(1600,Math.max(800,W)),holes:riwHoles(W,H,r.orn),alpha:HLVL()==='faint'?0.82:1}); }
 function drawOverlay(){ if(IMGSET[view]&&IMGSET[view].vec){ vecOverlay(); return; } const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.naturalWidth) return; if(FRONTNOW()){ ov.innerHTML=''; return; }
   RHNOW=hidden&&IMGSET[view]&&IMGSET[view].riw?riwHide(im):null; if(RHNOW&&RHNOW.r){ const S=SETDATA[view], fr=RHNOW.r.frame, W=im.naturalWidth, H=im.naturalHeight, pp=EP(page); if(S&&LAY&&!RHNOW.r.run&&!(S.wm&&S.wm[pp])&&!(S.hf||(S.hf={}))[pp]){ S.hf[pp]=1; S.boxes[pp]=RiwPage.boxes(im,pp,LAY.pages[pp-1],idx,[fr[0]*W,fr[1]*H,fr[2]*W,fr[3]*H]); } } /* the words' places by the page's real frame, where the words themselves were not read */
   let h=overlayHTML(view,im.naturalWidth,im.naturalHeight);
@@ -2138,7 +2160,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
   };
   window.Riw=Riw;   /* durus.js reads the riwaya from here: without it the sheikhs' corrections for Qalun, Warsh… never showed (found Dec 22) */
   window.MushafCtx={ page:()=>page, D:()=>D, ayahsOfPage:p=>ayahsOfPage(p), hizbOf:p=>hizbOf(p) }; window.MushafCtx.lay=p=>LAY&&LAY.pages[p-1]; window.MushafCtx.idxNow=()=>idx; window.MushafCtx.mark=(lines)=>wmMark(lines,[Riw.cur()]); window.MushafCtx.riwKey=()=>Riw.cur();
-  Object.assign(window.MushafCtx,{ ayat:()=>ayat, idx:()=>idx, go:p=>go(p), pageOf:a=>pageOf(a), juzOf:p=>juzOf(p), sel:()=>sel, getX:()=>XM, hit:ev=>hitItem(ev), view:()=>view, riw:()=>Riw.cur(), riwName:()=>Riw.name(), hidden:()=>hidden, toggleHide:()=>$('hideBtn').click(), lastErrs:()=>lastErrs, isLive:()=>!!live, ready:()=>!!(session||worker), startLive:()=>startLive(), stopLive:()=>stopLive(), looks:()=>looksDone(), cmp:()=>Cmp, setX:f=>{ XM=f||null; try{ drawOverlay(); }catch(e){} }, redraw:()=>{ try{ drawOverlay(); }catch(e){} },
+  Object.assign(window.MushafCtx,{ ayat:()=>ayat, idx:()=>idx, go:p=>go(p), pageOf:a=>pageOf(a), juzOf:p=>juzOf(p), sel:()=>sel, getX:()=>XM, hit:ev=>hitItem(ev), view:()=>view, riw:()=>Riw.cur(), riwName:()=>Riw.name(), hidden:()=>hidden, toggleHide:()=>$('hideBtn').click(), lastErrs:()=>lastErrs, unsee:k=>{ delete SEEN[k]; delete doneUpto[k]; if(live&&live.tr&&live.tr.saidW) live.tr.saidW.delete(k); }, isLive:()=>!!live, ready:()=>!!(session||worker), startLive:()=>startLive(), stopLive:()=>stopLive(), looks:()=>looksDone(), cmp:()=>Cmp, setX:f=>{ XM=f||null; try{ drawOverlay(); }catch(e){} }, redraw:()=>{ try{ drawOverlay(); }catch(e){} },
     mutFind:a=>{ if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } const ai=ayat.indexOf(a); return ai<0?[]:Mutashabih.find(ai,-1,60); },
     select:(a,quiet)=>{ if(!a) return; sel=a; const pg=pageOf(a); if(pg!==page) go(pg); else render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); upd(); } });   // tools in adawat.js   // what the library reader needs from the main mushaf
   fill($('damra'),MUSHAFS);
@@ -2373,7 +2395,7 @@ $('run').onclick=async ()=>{
       const out=await S.run(feeds), x=out[S.outputNames[0]]; return {lp:x.data,T:x.dims[1],V:x.dims[2]}; }:runModel;
 const rr=await Engine.inferLong(audio16,runX), dec=Engine.ctcGreedy(rr.lp,rr.T,rr.V,D.vocab);
     if(dec.text.length<3){ $('st').textContent='لم أسمع قراءة واضحة. اقترب من الهاتف وقلّل الضوضاء ثم أعد التسجيل.'; }
-    else { const errs=await Engine.look(a,0,audio16,runX,D.vocab)||Engine.verify(a,Engine.explain(a,dec.text,dec.probs),rr.lp,rr.T,rr.V,D.vocab); Cmp.keep(a,errs.audio||audio16,errs.times); show(a,errs,dec.text); $('st').textContent='تم.'; Nat.open(); }
+    else { const errs=await Engine.look(a,0,audio16,runX,D.vocab)||Engine.verify(a,Engine.explain(a,dec.text,dec.probs),rr.lp,rr.T,rr.V,D.vocab); Cmp.keep(a,errs.audio||audio16,errs.times); sawAll(a); show(a,errs,dec.text); $('st').textContent='تم.'; Nat.open(); }
   }catch(e){ $('st').textContent='حدث خطأ أثناء التصحيح: '+EMSG(e); }
   upd();
 };
@@ -2464,7 +2486,8 @@ function liveTurn(a,done){ const p=pageOf(a); if(p===page){ LIVEPG=0; return; }
   if(seq||done){ LIVEPG=0; go(p); } else LIVEPG=p; }
 let AGAIN=null;   // an ayah he went back in: nothing is marked in it until he finishes it, for reading it again is no mistake (his words Dec 24)
 function handleStep(r){
-  if(!r) return; const tr=live?live.tr:null; if(r.again&&tr&&TAY[tr.ai]&&TAY[tr.ai].s>0){ const k=TAY[tr.ai].s+':'+TAY[tr.ai].a; if(AGAIN!==k){ AGAIN=k; if(lastErrs[k]&&(lastErrs[k].length)) lastErrs[k]=[]; } }
+  if(!r) return; const tr=live?live.tr:null; if(r.said) for(const [ai,w] of r.said) if(TAY[ai]) sawWord(TAY[ai].s+':'+TAY[ai].a,w);
+  if(r.again&&tr&&TAY[tr.ai]&&TAY[tr.ai].s>0){ const k=TAY[tr.ai].s+':'+TAY[tr.ai].a; if(AGAIN!==k){ AGAIN=k; if(lastErrs[k]&&(lastErrs[k].length)) lastErrs[k]=[]; } }
   for(const e of r.events){
     const a=e.ai!=null?TAY[e.ai]:null, k=a?a.s+':'+a.a:'';
     if(e.t==='maybe') $('lst').textContent='أظن أني وجدت موضعك… استمر في القراءة.';
@@ -2525,7 +2548,7 @@ async function stopLive0(){
       const a=TAY[L.tr.ai]; if(a&&!r.events.some(e=>e.t==='part')){ const k=a.s+':'+a.a; if(L.tr.c>0&&doneUpto[k]) show(a,(L.tr.errs[k]||[]).slice(),null,true,doneUpto[k]); } } }catch(e){}
   await looksDone(); live=null; SCR.off(); Himma.off(); SessRec.finish(); if(!hidden) PScore.finish(); Tas.finish(); if(Nat.size()) Nat.open(); $('hintBtn').hidden=true; $('mic').textContent='ابدأ التسميع'; $('mic').classList.remove('on'); $('fab').innerHTML=ICO.mic; $('fab').classList.remove('on'); $('vmic').innerHTML=ICO.mic+' ابدأ التسميع'; $('vmic').classList.remove('on'); $('lvl').style.width='0'; $('lst').textContent='توقّف التسميع.'; render();
 }
-function clearMarks(all){ lastErrs={}; doneUpto={}; if(all!==false){ Nat.clear(); Cmp.clear(); } $('st').textContent=''; render(); }
+function clearMarks(all){ lastErrs={}; doneUpto={}; SEEN={}; if(all!==false){ Nat.clear(); Cmp.clear(); } $('st').textContent=''; render(); }
 $('reset').onclick=async()=>{ if(live) await stopLive(); clearMarks(true); PRE={}; for(const k in BSTATE) delete BSTATE[k]; drawPre(); $('lst').textContent='مُسحت العلامات. ابدأ من جديد متى شئت.'; };
 $('mic').onclick=()=>live?stopLive():startLive();
 $('fab').onclick=()=>live?stopLive():startLive();
@@ -2650,7 +2673,7 @@ $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden;
     try{ const m=/[#&]qdemo=([^&]+)/.exec(location.hash); if(m){ const b=atob(decodeURIComponent(m[1]).replace(/-/g,'+').replace(/_/g,'/')); setQir(JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))); history.replaceState(null,'',location.pathname+location.search); } }catch(e){ console.warn(e); }
     // test hook: ?page=296&sim=18:25:99,18:26:8 shows the page hidden with those words already heard (ayah:words), as during listening
     try{ const SIM=new URLSearchParams(location.search).get('sim'); if(SIM) setTimeout(()=>{ for(const t of SIM.split(',')){ const [s,a,n]=t.split(':').map(Number), A=idx[s+':'+a]; if(!A) continue;
-      let pos=0; for(let i=0;i<n;i++){ const sp=A.u.indexOf(' ',pos+1); pos=sp<0?A.u.length:sp; if(sp<0) break; } doneUpto[s+':'+a]=pos; }
+      let pos=0; for(let i=0;i<n;i++){ const sp=A.u.indexOf(' ',pos+1); pos=sp<0?A.u.length:sp; if(sp<0) break; } doneUpto[s+':'+a]=pos; for(let i=0;i<n&&i<A.u.split(' ').length;i++) sawWord(s+':'+a,i); }
       if(!hidden) $('hideBtn').click(); else drawOverlay(); },2500); }catch(e){}
   }catch(e){ console.error('start',e&&e.stack||e); let l=$('load'); if(!l&&!D){ l=document.createElement('div'); l.className='status'; l.id='load'; $('page').prepend(l); } if(l) l.innerHTML='تعذَّر تحميل نص المصحف. يحتاج البرنامج إلى الإنترنت في أول فتح له، فتأكَّد من الاتصال.<br><button class="go" onclick="location.reload()">أعد المحاولة</button>'; }
   // the listening engine (15 MB runtime + the model) is prepared only once the first page is on the screen and the phone is idle,
