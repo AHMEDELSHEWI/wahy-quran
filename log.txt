@@ -1,0 +1,8 @@
+chrome ['versionName=83.0.4103.106']
+shot a-chrome
+shot b-page
+tap menu_button|More options|Customize and control  com.android.chrome:id/menu_button_wrapper 
+shot c-menu
+tap ^Share|Share…|Share\.\.\. Share… com.android.chrome:id/title Share…
+shot d-share
+[' android:id/content ', ' android:id/contentPanel ', ' android:id/chooser_header ', ' android:id/drag ', 'Share android:id/title ', ' android:id/profile_tabhost ', ' android:id/tabcontent ', ' android:id/profile_pager ', ' android:id/resolver_list ', ' android:id/content_preview_text_area ', ' android:id/content_preview_text_layout ', 'https://ahmedelshewi.github.io/wahy-quran/musahhih/ android:', ' android:id/chooser_action_row ', 'Copy android:id/chooser_copy_button ', 'No recommended people to share with android:id/chooser_row_t', ' android:id/icon ', 'Chrome android:id/text1 ', 'Print android:id/text2 ', ' android:id/icon ', 'Bluetooth android:id/text1 ', ' android:id/icon ', 'Gmail android:id/text1 ', ' android:id/icon ', 'Messages android:id/text1 ', 'Apps list  Apps list', ' android:id/navigationBarBackground ']
