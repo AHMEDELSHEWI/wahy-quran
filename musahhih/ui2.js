@@ -135,11 +135,11 @@ const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; p.qu
   const cs=getComputedStyle(p), gap=parseFloat(cs.columnGap)||0, room=p.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0); let need=0, n=0;
   for(const c of p.children){ const k=getComputedStyle(c); if(k.display==='none') continue; need+=(c.tagName==='SPAN'?Math.max(c.scrollWidth,c.getBoundingClientRect().width):c.getBoundingClientRect().width)+(parseFloat(k.marginLeft)||0)+(parseFloat(k.marginRight)||0); n++; } need+=gap*Math.max(0,n-1);
   if(/[?&]fdbg=2/.test(location.search)) document.title='fit '+Math.round(need)+'/'+Math.round(room)+' n'+n;
-  if(need<=room+1) return; let over=need-room;
+  if(need<=room-1) return; let over=need-room+1;   /* half a dot too much already cuts the name with «…», and widths come rounded */
   // what steps out, one after another, until the surah's name and the page number stand whole (Dec 22: at his phone's width the name read «سورة يو…»)
   const wd=e=>{ const k=getComputedStyle(e); return k.display==='none'?0:e.getBoundingClientRect().width+(parseFloat(k.marginLeft)||0)+(parseFloat(k.marginRight)||0)+gap; };
   const out=re=>{ const x=[...p.children].find(e=>e.tagName==='SPAN'&&re.test(e.textContent)); if(!x) return; const i=x.previousElementSibling; over-=wd(x); x.style.display='none'; if(i&&i.tagName==='I'){ over-=wd(i); i.style.display='none'; } };
-  out(/^الحزب/); if(over<=1) return; const sw=p.querySelector('.surw'); if(sw){ over-=sw.getBoundingClientRect().width; sw.style.display='none'; } if(over<=1) return; out(/^الجزء/); };
+  out(/^الحزب/); if(over<=0) return; const sw=p.querySelector('.surw'); if(sw){ over-=sw.getBoundingClientRect().width; sw.style.display='none'; } if(over<=0) return; out(/^الجزء/); };
 { const p=$('pinfo'); if(p) new MutationObserver(()=>requestAnimationFrame(fitInfo)).observe(p,{childList:true,subtree:true,characterData:true}); addEventListener('resize',fitInfo); setTimeout(fitInfo,300);
   // the name of the mushaf beside it comes later and takes room, and so do the letters of the font: the line is measured again
   if(p&&window.ResizeObserver){ let w0=0; new ResizeObserver(()=>{ const w=p.clientWidth; if(w!==w0){ w0=w; requestAnimationFrame(fitInfo); } }).observe(p); } if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitInfo); }
