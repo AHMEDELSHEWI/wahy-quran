@@ -83,11 +83,11 @@
   // the signs the print has in its margins (his mushaf, all 604 pages gone through): the page on which each quarter of a hizb begins, and the
   // pages of the sajdas. There is no margin here, so that the page keeps its size: they stand over the page, between the juz and the surah
   const HZ='5.2.2.2.3.3.2.3.2.3.2.3.2.3.2.3.2.2.3.2.3.2.3.3.2.3.2.3.2.3.2.3.2.3.2.3.2.3.3.2.2.2.3.3.2.3.2.2.3.2.3.3.2.3.3.2.2.2.2.3.3.2.2.4.2.3.3.3.2.2.2.3.2.3.2.3.2.2.3.2.3.2.3.3.2.3.2.3.2.2.2.3.2.3.2.4.2.3.2.3.2.2.3.3.2.3.3.2.3.2.3.2.2.3.2.3.3.2.2.3.2.2.3.3.3.2.2.3.2.2.3.3.2.2.3.3.2.3.3.2.2.2.3.3.2.3.2.2.3.3.2.3.2.2.3.3.2.2.3.3.2.3.3.3.2.3.2.2.3.1.3.2.2.3.3.3.2.2.3.2.3.2.3.3.2.3.2.3.2.3.2.3.2.2.2.3.2.3.3.3.3.2.3.3.2.2.2.3.2.2.3.2.3.2.3.3.2.3.3.3.1.4.2.2.2.2.3.3.3.2.2.3.3.2.2.2.3.2.3'.split('.').reduce((a,d)=>(a.push((a[a.length-1]||0)+ +d),a),[]), SJ=[176,251,272,293,309,334,341,365,379,416,454,480,528,589,597], signs=p=>HZ.indexOf(p)>=0||SJ.indexOf(p)>=0;
-  function sign(o,NG,SG,x0,x1,yc){ const q=HZ.indexOf(o.p)+1, L=[], w=(id,z)=>{ const m=SG.g.match(new RegExp('<path id="'+id+'" data-b="([^"]+)" d="([^"]+)"')), b=m[1].split(' ').map(Number); L.push({w:(b[2]-b[0])*z,put:(xr,y)=>at(xr-b[2]*z,y,z,m[2])}); }, z=SZ;
-    if(q){ if(q%4) w('q'+q%4,z); w('hizb',z); const D=line(NG,digits(Math.floor(q/4)+1),0.026,1); L.push({w:D.w,put:(xr,y)=>D.put(xr,y+DY,INK)}); } if(SJ.indexOf(o.p)>=0){ if(q) L.push({w:14,put:()=>''}); w('sajda',z); }
+  function sign(o,NG,SG,x0,x1,yc){ const q=HZ.indexOf(o.p)+1, L=[], w=(id,z)=>{ const m=SG.g.match(new RegExp('<path id="'+id+'" data-b="([^"]+)" d="([^"]+)"')), b=m[1].split(' ').map(Number); L.push({w:(b[2]-b[0])*z,put:(xr,y)=>at(xr-b[2]*z,y+13,z,m[2])}); }, z=SZ;
+    if(q){ if(q%4) w('q'+q%4,z); w('hizb',z); const D=line(NG,digits(Math.floor(q/4)+1),0.026,1); L.push({w:D.w,put:(xr,y)=>D.put(xr,y,INK)}); } if(SJ.indexOf(o.p)>=0){ if(q) L.push({w:14,put:()=>''}); w('sajda',z); }
     const gp=13, T=L.reduce((s,e)=>s+e.w+gp,-gp), room=x1-x0-60, f=Math.min(1,room/T), c=Math.min(x1-30-T*f/2,Math.max(x0+30+T*f/2,W/2)); let x=T/2, g=''; for(const e of L){ g+=e.put(x,0); x-=e.w+gp; }
     return '<g transform="translate('+c.toFixed(1)+' '+yc.toFixed(1)+') scale('+f.toFixed(3)+')">'+g+'</g>'; }
-  const SZ=0.0171, DY=0;
+  const SZ=0.185;
   async function page(p,ratio,bare){ const o=await layout(p,ratio), [NG,BD,CS,SG]=await Promise.all([names(),o.heads.length?band():null,o.op?art('open'):null,o.op||!signs(p)?null:art('signs')]), sur=o.heads.some(h=>h.t==='S');
     let h='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+Math.round(o.H)+'" viewBox="0 0 '+W+' '+o.H.toFixed(2)+'"><defs>'+(o.css?'<style>'+o.css+'</style>':'')+'<g id="ay">'+AYAH+'</g>'+(sur?'<g id="band">'+BD.g+'</g>':'')+(CS?CS.g:'')+'</defs><rect width="100%" height="100%" fill="#fff"/>';
     if(o.op){ const y0=o.heads[0].y0, y1=o.H-300*CR-22, a=26, b=W-26; // the frame of the opening pages
