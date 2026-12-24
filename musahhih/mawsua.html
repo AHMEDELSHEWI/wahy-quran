@@ -149,7 +149,7 @@ const farshGet=()=>getJSON('data/farsh.json?v=7').then(j=>{ FARSH=j; if(D) qirFi
 // who reads how, in words, with what holds only in waqf or only in wasl: the program's own data (data/jam.json, from which the word panel in the
 // mushaf speaks too). data/farsh.json, which only names who differs from Hafs, is asked for when that data does not come
 let PUB=null, PUBQ=null; const addJS=u=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>{ s.remove(); no(new Error(u)); }; document.head.append(s); });
-const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON('data/jam.json?v=20'),window.JamCore||addJS('jam.js?v=66'),window.PubReadings||addJS('pubreadings.js?v=2')]);
+const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON('data/jam.json?v=20'),window.JamCore||addJS('jam.js?v=67'),window.PubReadings||addJS('pubreadings.js?v=2')]);
   PUB=PubReadings.make({JamCore,jam,mutun:{},ayah:(s,x)=>{ const i=idx[s+':'+x]; return i==null?null:D.ayat[i]; },suraName:s=>D.names[s-1]}); if(D) qirFill(); })().catch(e=>{ PUBQ=null; return farshGet(); }));
 
 async function boot(){
