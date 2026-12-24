@@ -582,19 +582,25 @@ function addButtons(){ const g=document.querySelector('#toolsD .tgrid'); if(!g) 
 if(!addButtons()) document.addEventListener('DOMContentLoaded',addButtons);
 setTimeout(addButtons,1500);
 
-// ---------- الإخفاء المتدرّج (كبرنامج «بركة»): يظهر اختيار الدرجة تحت الصفحة ما دام النص مخفيًّا ----------
-// «باهت» taken out (he crossed it out on the picture, Dec 24 2026); whoever had it on goes back to the full hiding
+// ---------- نوع الإخفاء (Dec 24 2026, after his «حاسس ان فيه حاجة غلط» on the row above the buttons): the two kinds left that row. One touch on «إخفاء» hides
+// at once with the kind he used last, and the two kinds show over the button itself; one touch picks the other. The list leaves by itself, or at the next touch
+// anywhere. Holding the button opens it again. «باهت» was taken out on his word the same day; whoever had it on goes back to the full hiding ----------
 try{ if(localStorage.getItem('mus.hideLvl')==='faint') localStorage.setItem('mus.hideLvl','full'); }catch(e){}
-const HL=[['full','كامل','إخفاء كامل'],['first','أوائل','أوائل الكلمات']];
-function hideLevels(){ const btn=document.getElementById('hideBtn'), top=document.querySelector('.dock .dtop'); if(!btn||!top) return false;
-  if(document.getElementById('fwHl')) return true; style();
-  const bar=document.createElement('div'); bar.id='fwHl'; bar.setAttribute('role','group'); bar.setAttribute('aria-label','درجة الإخفاء');
-  bar.style.cssText='display:flex;gap:6px;justify-content:center;flex:1 1 100%';
-  const cur=()=>{ try{ return localStorage.getItem('mus.hideLvl')||'full'; }catch(e){ return 'full'; } };
-  const draw=()=>{ bar.innerHTML=HL.map(([k,t,n])=>'<button type="button" aria-label="'+n+'" title="'+n+'" data-l="'+k+'" aria-pressed="'+(cur()===k)+'" style="font:inherit;font-size:15px;padding:6px 12px;border-radius:18px;border:1px solid '+(cur()===k?'var(--green)':'#cfe3d6')+';background:'+(cur()===k?'var(--green)':'#f4faf6')+';color:'+(cur()===k?'#fff':'#1f5f35')+'">'+t+'</button>').join(''); };
-  bar.onclick=e=>{ const b=e.target.closest('[data-l]'); if(!b) return; try{ localStorage.setItem('mus.hideLvl',b.dataset.l); }catch(x){} draw(); try{ C().redraw(); }catch(x){} };
-  const sync=()=>{ bar.style.display=btn.getAttribute('aria-pressed')==='true'?'flex':'none'; };
-  draw(); sync(); top.appendChild(bar); new MutationObserver(sync).observe(btn,{attributes:true,attributeFilter:['aria-pressed']}); return true; }
+const HL=[['full','إخفاء كامل'],['first','أوائل الكلمات ظاهرة']];
+function hideLevels(){ const btn=document.getElementById('hideBtn'); if(!btn) return false; if(document.getElementById('fwHl')) return true;
+  const st=document.createElement('style'); st.textContent='#fwHl{position:fixed;z-index:60;background:#fff;border:1px solid #d5e3da;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:4px;width:214px;box-sizing:border-box}#fwHl[hidden]{display:none}'
+    +'#fwHl button{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;margin:0;padding:4px 10px;border:0;border-radius:10px;background:none;box-shadow:none;color:#1d2b24;font:inherit;font-size:16px;font-weight:600;text-align:start;white-space:nowrap}#fwHl button[aria-checked=true]{background:#eaf5ee;color:#17603a;font-weight:700}#fwHl button svg{width:19px;height:19px;flex:none;visibility:hidden}#fwHl button[aria-checked=true] svg{visibility:visible}'
+    +'#fwHl::after{content:"";position:absolute;bottom:-7px;left:var(--tip,50%);width:12px;height:12px;margin-left:-6px;background:#fff;border:1px solid #d5e3da;border-width:0 1px 1px 0;transform:rotate(45deg)}#hideBtn{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}'; document.head.append(st);
+  const m=document.createElement('div'); m.id='fwHl'; m.hidden=true; m.dir='rtl'; m.setAttribute('role','menu'); m.setAttribute('aria-label','نوع الإخفاء'); document.body.append(m);
+  const cur=()=>{ try{ return localStorage.getItem('mus.hideLvl')||'full'; }catch(e){ return 'full'; } }, on=()=>btn.getAttribute('aria-pressed')==='true'; let T=0, HT=0, held=0;
+  const shut=()=>{ clearTimeout(T); m.hidden=true; }, open=()=>{ const r=btn.getBoundingClientRect(); if(!r.width||document.body.classList.contains('calm')) return;
+    m.innerHTML=HL.map(([k,n])=>'<button type="button" role="menuitemradio" data-l="'+k+'" aria-checked="'+(cur()===k)+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'+n+'</button>').join('');
+    m.hidden=false; const w=m.offsetWidth, c=r.left+r.width/2, x=Math.max(8,Math.min(innerWidth-w-8,c-w/2)); m.style.left=x+'px'; m.style.bottom=(innerHeight-r.top+7)+'px'; m.style.setProperty('--tip',(c-x)+'px'); clearTimeout(T); T=setTimeout(shut,6000); };
+  m.addEventListener('click',e=>{ const b=e.target.closest('[data-l]'); if(!b) return; const was=cur(); try{ localStorage.setItem('mus.hideLvl',b.dataset.l); }catch(x){} shut(); if(was!==b.dataset.l) try{ C().redraw(); }catch(x){} });
+  document.addEventListener('pointerdown',e=>{ if(!m.hidden&&!m.contains(e.target)&&!btn.contains(e.target)) shut(); },true);
+  btn.addEventListener('click',e=>{ if(held){ held=0; e.stopImmediatePropagation(); e.preventDefault(); return; } if(e.isTrusted) setTimeout(()=>{ if(on()) open(); else shut(); },0); },true);
+  btn.addEventListener('pointerdown',()=>{ held=0; clearTimeout(HT); HT=setTimeout(()=>{ if(!on()) btn.click(); held=1; open(); },480); }); for(const n of ['pointerup','pointercancel','pointerleave']) btn.addEventListener(n,()=>clearTimeout(HT)); btn.addEventListener('contextmenu',e=>e.preventDefault());
+  new MutationObserver(()=>{ if(!on()) shut(); }).observe(btn,{attributes:true,attributeFilter:['aria-pressed']}); new MutationObserver(()=>{ if(!m.hidden&&document.body.classList.contains('calm')) shut(); }).observe(document.body,{attributes:true,attributeFilter:['class']}); addEventListener('resize',shut); return true; }
 if(!hideLevels()){ document.addEventListener('DOMContentLoaded',hideLevels); setTimeout(hideLevels,1500); }
 
 // رابط مباشر للتجربة: ?fw=mutun:shatibiyya:107 أو ?fw=plan أو ?fw=audio أو ?fw=gharib:78 أو ?fw=morph:علم
