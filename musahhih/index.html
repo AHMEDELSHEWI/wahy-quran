@@ -2362,7 +2362,7 @@ async function runModel(data,T){
 // what phone.js («اختبر هاتفك») measures with: the same engine, the same sheikh's sound and the same place finder as a real session
 window.MusEng={ run:runModel, start:()=>modelStart(), D:()=>D, ayah:k=>idx[k], sheikh:(a,r)=>Cmp.sheikh0(a,r),
   locator(){ if(!LOC){ TAY=ayat.concat(EXTRA); LOC=new Engine.Locator(TAY); } const two=EXTRA.length===2; return {loc:LOC,ayat:TAY,isti:two?ayat.length:-1,basm:two?ayat.length+1:-1}; },
-  info:()=>({ready:!!(session||worker),worker:!!worker,live:!!live,net:NETFAIL,open:ENGOPEN,mem:ENGMEM,riw:Riw.cur()}) };
+  info:()=>({ready:!!(session||worker),worker:!!worker,live:!!live,heard:live?live.tr.stream.end/16000:0,back:live?live.fd.back:0,at:live?live.tr.mode+' '+live.tr.ai:'',net:NETFAIL,open:ENGOPEN,mem:ENGMEM,riw:Riw.cur()}) };
 async function loadExact(buf){
   try{ exact=await withTimeout(ort.InferenceSession.create(new Uint8Array(buf),{executionProviders:['wasm']}),120000,'المحرك الأدق'); $('exactState').textContent='المحرك الأدق جاهز: يصحّح التسجيلات التي ترفعها.'; return true; }
   catch(e){ exact=null; $('exactState').textContent='المحرك الأدق لم يعمل على هذا الجهاز، والسريع يكفي.'; return false; }
@@ -2530,7 +2530,7 @@ async function secondLook(a,e){ const k=a.s+':'+a.a, part=e.t==='part'; let errs
   if(!part) Tas.ayah(a,errs); { const sl=errs.slice(); sl.tm=errs.tm; sl.quality=errs.quality; quietly(()=>show(a,sl,null,true,part?doneUpto[k]:undefined)); } a.judgedFrom=0; if(!(live&&live.quiet)&&(lastErrs[k]||[]).some(x=>x.sev==='red')) Himma.mistake(); }
 async function loop(){
   if(!live||live.busy) return; live.busy=true; let r=null; const L=live;
-  try{ const e0=L.tr.stream.end; r=await L.tr.step(false); L.fd.seen(e0); handleStep(r); Phone.behind(L); }
+  try{ const e0=L.tr.stream.end; r=await L.tr.step(false); L.fd.seen(r,e0); handleStep(r); Phone.behind(L); }
   catch(e){ $('lst').textContent='خطأ أثناء الاستماع: '+EMSG(e); }
   if(live){ live.busy=false; if(!live.stopping) live.timer=setTimeout(loop, r&&r.ms!=null?20:150); }
 }
@@ -2543,8 +2543,8 @@ async function stopLive0(){
   // a phone that was behind catches up with the whole of what he read, and says how far it has gone; he may stop it and take what is done
   const T0=performance.now(), left=()=>L.fd.back+1.4*L.looks; let all=left(); const tell=()=>{ all=Math.max(all,left()); if(performance.now()-T0>1200) Phone.progress(all-left(),all,()=>{ L.enough=true; }); }, tick=setInterval(tell,500);
   try{ while(L.busy&&!L.enough) await new Promise(r=>setTimeout(r,60)); L.busy=true;
-    for(let n=0;(L.fd.left>0)&&!L.enough;){ const e0=L.tr.stream.end, b0=L.fd.left; const r=await L.tr.step(false); L.fd.seen(e0); handleStep(r); if(L.fd.left<b0) n=0; else if(++n>6) break; }
-    if(L.tr.mode==='track'&&!L.enough){ const r=await L.tr.step(true); L.fd.seen(L.tr.stream.end); handleStep(r);
+    for(let n=0;(L.fd.left>0)&&!L.enough;){ const e0=L.tr.stream.end, b0=L.fd.left; const r=await L.tr.step(false); L.fd.seen(r,e0); handleStep(r); if(L.fd.left<b0) n=0; else if(++n>6) break; }
+    if(L.tr.mode==='track'&&!L.enough){ const r=await L.tr.step(true); L.fd.seen(null,L.tr.stream.end); handleStep(r);
       const a=TAY[L.tr.ai]; if(a&&!r.events.some(e=>e.t==='part')){ const k=a.s+':'+a.a; if(L.tr.c>0&&doneUpto[k]) quietly(()=>show(a,(L.tr.errs[k]||[]).slice(),null,true,doneUpto[k])); } } }catch(e){ console.warn(e); }
   { let ok=false; LOOKQ.then(()=>{ ok=true; }); await 0; while(!ok&&!L.enough) await new Promise(r=>setTimeout(r,60)); }
   clearInterval(tick); Phone.clear(); L.quiet=false; drawPre(); engFree();

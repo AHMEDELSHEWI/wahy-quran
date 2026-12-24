@@ -83,7 +83,7 @@ function sheet(title,lines,btns){ return new Promise(res=>{ dlg(); let d=$('phN'
     d.innerHTML='<div class="phw"><div class="phh">'+title+'</div>'+lines.map(([a,b])=>'<div class="phl"><b>'+a+'</b><span>'+b+'</span></div>').join('')+'<div class="pha">'+btns.map(([k,t],i)=>'<button class="go'+(i?'':' phmain')+'" data-k="'+k+'">'+t+'</button>').join('')+'</div></div>';
     let done=null; d.onclick=e=>{ const b=e.target.closest('[data-k]'); if(b){ done=b.dataset.k; d.close(); } }; d.onclose=()=>res(done); d.showModal(); }); }
 // before a recitation: the way this phone will work, told first where it costs him anything. Answers false when he does not go on
-async function before(){ const m=choose(); if(wish()==='auto') LSs('mus.auto',m==='light'?null:m); if(m==='light'){ await light(wish()==='light'?null:''); return false; }
+async function before(){ const m=choose(); if(wish()==='auto') LSs('mus.auto',m==='light'?null:m); if(m==='light'){ await light(''); return false; }
   const key='mus.told.'+m; if(m==='live'){ if(RATE<=0.3||LSg(key)) return true;
       const k=await sheet('يتأخر التصحيح قليلًا في هاتفك',[['السرعة','يظهر الخطأ بعد نطق الكلمة بثانية إلى ثلاث ثوانٍ، لأن الهاتف أبطأ من الهواتف الحديثة.'],['الدقة','كاملة، لا ينقص منها شيء.']],[['go','ابدأ التسميع'],['after','أرِني التصحيح بعد أن أقف']]);
       if(!k) return false; LSs(key,'1'); if(k==='after'){ setMode('after'); return before(); } return true; }
@@ -121,7 +121,7 @@ function feeder(tr){ let q=[], n=0, end=0, over=false; const S=tr.stream; const 
   const f={ get left(){ return n; }, get back(){ return (n+Math.max(0,S.end-end))/SR; },
     push(y){ if(!n&&S.end+y.length<=end+STEP+SR){ put(y); return; } const k=new Int16Array(y.length); for(let i=0;i<y.length;i++){ const v=y[i]; k[i]=v>=1?32767:v<=-1?-32768:Math.round(v*32767); } q.push(k); n+=k.length; f.pour(); },
     pour(){ while(q.length&&S.end+q[0].length<=end+STEP){ const k=q.shift(), y=new Float32Array(k.length); for(let i=0;i<k.length;i++) y[i]=k[i]/32767; n-=k.length; put(y); } if(q.length&&S.end<end+0.05*SR){ const k=q.shift(), y=Float32Array.from(k,v=>v/32767); n-=k.length; put(y); } },
-    seen(r){ if(r&&r.audioEnd!=null) end=Math.max(end,Math.round(r.audioEnd*SR)); f.pour(); } };
+    seen(r,e0){ end=Math.max(end,r&&r.audioEnd!=null?Math.round(r.audioEnd*SR):e0); f.pour(); } };   // e0: where the sound ended when a step with nothing to hear began
   return f; }
 
 // ---------- while he reads with the correction to come after, and while the engine catches up ----------
