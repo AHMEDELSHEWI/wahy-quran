@@ -605,7 +605,10 @@ function baytOpen(b){ const o=b.nextElementSibling; if(o&&o.tagName==='BAYT-SHAR
 // itself into it (never in the middle of listening; then when the program is next brought back to the screen, so a result just shown is not lost)
 if('serviceWorker' in navigator){ const had=!!navigator.serviceWorker.controller; let REG=null, NEWV=false;
   // a new version waits for the next return to the program unless it came in the first seconds after opening, so reading is never cut by a reload
-  const reload=force=>{ let busy=false; try{ busy=!!live||!!document.querySelector('dialog[open],#dmD.on,#mrD.on,#lbD.on')||['lsbar','fwBar','tsbar','asbar'].some(id=>{ const x=document.getElementById(id); return x&&!x.hidden; }); }catch(e){} if(busy||(!force&&performance.now()>10000&&document.visibilityState==='visible')){ NEWV=window.NEWPAGE=true; return; } NEWV=false; location.reload(); };
+  const reload=force=>{ let busy=false; try{ busy=!!live||!!document.querySelector('dialog[open],#dmD.on,#mrD.on,#lbD.on')||['lsbar','fwBar','tsbar','asbar'].some(id=>{ const x=document.getElementById(id); return x&&!x.hidden; }); }catch(e){} if(busy||(!force&&performance.now()>10000&&document.visibilityState==='visible')){ NEWV=window.NEWPAGE=true; return; }
+    /* never twice within a minute by itself: while the site changes over, version after version could take over and the page was reloaded into each (seen Dec 24) */
+    if(!force) try{ if(Date.now()-(+sessionStorage.getItem('swReload')||0)<6e4){ NEWV=window.NEWPAGE=true; return; } sessionStorage.setItem('swReload',Date.now()); }catch(e){}
+    NEWV=false; location.reload(); };
   // registered once the first page is on the screen: on a first visit it saves the whole program (with the 15 MB engine), and that waits for the page
   const regGo=()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ REG=r; try{ r.update(); }catch(e){} }).catch(()=>{});
   if(had) regGo(); else addEventListener('load',()=>Promise.race([typeof FIRSTPAGE!=='undefined'?FIRSTPAGE:null,new Promise(r=>setTimeout(r,8000))].filter(Boolean)).then(()=>setTimeout(regGo,1500)));
