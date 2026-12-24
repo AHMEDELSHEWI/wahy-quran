@@ -1,0 +1,19 @@
+name: matn-lab
+on:
+  push:
+    branches: [ lab-matn ]
+permissions: { contents: write }
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { s: [ list, m4a, dash, mp3, adts-off, m4a-lin ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: mkdir -p out && timeout 1800 node engine-lab/matn.js ${{ matrix.s }} > out/log.txt 2>&1 || true
+      - run: |
+          tail -n 40 out/log.txt; mkdir r && cd r && git init -q && cp ../out/log.txt . && git add -A && git -c user.name=lab -c user.email=noreply@anthropic.com commit -qm "matn results"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/lab-matn-r-${{ matrix.s }}
