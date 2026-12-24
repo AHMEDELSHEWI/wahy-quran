@@ -1,0 +1,18 @@
+name: barra-lab
+on: { push: { branches: [ lab-barra ] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { j: [ {n: war, i: bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334, o: 3}, {n: qal, i: bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333, o: 3}, {n: baz, i: 20191016_20191016_1330, o: 3}, {n: dur, i: zzzzzzzzzzzzzzzzzzzzz16_20191016_1331, o: 5}, {n: his, i: 20191016_20191bbbbbbbbbbbbbbbbbbbbbb, o: 2}, {n: haf, i: 201910xxxxxxxxxxxxxxxxxxxxxx016_1332, o: 2}, {n: khl, i: mashaf-khalf-an-hamzat-min-alshshatibia-hd, o: 2}, {n: abh, i: 20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz, o: 3}, {n: jaf, i: 20vvvvvvvvvvvvvvvvvvvvvvvvv_1333, o: 3}, {n: raw, i: 20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv, o: 3}, {n: ash, i: 20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333, o: 3} ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          mkdir -p out; timeout 900 node margins-lab/outside.js ${{ matrix.j.i }} ${{ matrix.j.o }} > out/log.txt 2>&1 || true; cat out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "barra results" && git push -qf "$TO" HEAD:refs/heads/lab-barra-${{ matrix.j.n }}
