@@ -1,1 +1,1 @@
-timeout 100 node wahy-lab/var.js
+timeout 100 node wahy-lab/books.js

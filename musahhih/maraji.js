@@ -48,7 +48,7 @@ const MX={}; const matn=k=>MX[k]||(MX[k]=fetch('data/mutun/'+k+'.json?v=4').then
 async function inMatn(k,v){ const L=await matn(k), z=nz(v), W=z.split(' ').filter(w=>w.length>1); if(!z) return []; const w1=W.length===1?W[0].replace(/^ال(?=.{3})/,''):''; return L.filter(x=>w1?(w1.length<4?new RegExp(' (?:و|ف|ب|ل|ك)?(?:ال|لل)?'+w1+' ').test(x.z):x.z.includes(w1)):x.z.includes(z)); }
 // ---------- a page of the book, with the words marked on it ----------
 let WN=null, cur=null;
-function win(){ if(WN) return WN; const P=window.PageTurn; WN=P.win('marW',{title:()=>cur?cur.b[2]:'',label:k=>'صفحة الملف '+AR(k+1)+(cur&&Array.isArray(cur.b[1])?'، المجلد '+AR(cur.v+1):''),min:()=>0,max:()=>cur&&cur.L?cur.L.length-1:0,near:1,
+function win(){ if(WN) return WN; css(); const P=window.PageTurn; WN=P.win('marW',{title:()=>cur?cur.b[2]:'',label:k=>'صفحة الملف '+AR(k+1)+(cur&&Array.isArray(cur.b[1])?'، المجلد '+AR(cur.v+1):''),min:()=>0,max:()=>cur&&cur.L?cur.L.length-1:0,near:1,
     el:async k=>{ const c=cur, p=c.L[k]; if(!p) throw new Error('page'); const need=Math.max(900,Math.min(1600,innerWidth*Math.min(devicePixelRatio||1,3))); let s=1; while(p.w/(s*2)>=need) s*=2; const im=new Image(); im.decoding='async'; im.alt='صفحة الكتاب '+AR(k+1); im.dataset.u=p.u;
       await T(new Promise((ok,no)=>{ im.onload=()=>im.naturalWidth>1?ok():no(new Error('empty')); im.onerror=()=>no(new Error('img')); im.src=p.u+'&scale='+s; }),60000);
       const d=document.createElement('div'); d.className='ptp'; const i=document.createElement('div'); i.className='marp'; i.append(im); d.append(i);
