@@ -167,7 +167,7 @@ function openSearch(o){ if(!window.Bahth){ const x=document.createElement('scrip
     function other(v,R,N){ const my=sq, live=()=>my===sq; b.refit=null;
       if(md==='sual'){ N.textContent=''; window.Sual.run(v,{R,b,d,q,live,run,i:b.ask}); return; }
       if(md==='maraji'){ N.textContent=''; window.Maraji.find(v,R); return; }
-      if(md==='jidhr'){ N.textContent=''; window.Bahth.into(R,v,{live,set,refit:f=>{ b.refit=f; },list:(box,L,row)=>{ box.innerHTML=''; b.refit=pager(d,box,L,row,92,()=>q.blur()); }}); return; }
+      if(md==='jidhr'){ N.textContent=''; window.Bahth.into(R,v,{live,set,refit:f=>{ b.refit=f; },list:(box,L,row)=>{ box.innerHTML=''; b.refit=pager(d,box,L,row,100,()=>q.blur()); }}); return; }
       N.textContent='يبحث في كلام «التفسير الميسر» (مجمع الملك فهد) على الآية، لا في لفظها.'; if(!v||mfold(v).length<2){ R.innerHTML=''; return; }
       if(!MN){ R.innerHTML='<div class="small">جارٍ تجهيز البحث بالمعنى، أول مرة فقط: <span id="adwM">٠</span> من ١١٤ سورة</div>'; meanLoad(n=>{ const e=document.getElementById('adwM'); if(e) e.textContent=AR(n); }).then(()=>{ if(live()) run(); },()=>{ if(live()){ R.innerHTML='<div class="small">تعذّر التجهيز الآن. تأكد من الاتصال بالإنترنت.</div><button type="button" class="sec" style="margin-top:8px">أعد المحاولة</button>'; R.querySelector('button').onclick=e=>{ e.stopPropagation(); run(); }; } }); return; }
       const L=Bahth.keep(searchMean(v)); R.innerHTML=Bahth.scope(); if(!L||!L.length){ N.textContent=L?'لا توجد آية بهذا المعنى في كلام «التفسير الميسر». جرّب كلمة أخرى تؤدي المعنى.':'اكتب كلمة أوضح للمعنى الذي تريده.'; return; }
@@ -187,7 +187,7 @@ function openSearch(o){ if(!window.Bahth){ const x=document.createElement('scrip
       const row=x=>{ if(x.html) return x.html(); if(many) return slim(x); const a=x.a; let txt=x.W.map((w,i)=>x.ws.has(i)?'<mark>'+esc(w)+'</mark>':esc(w));
         const f=x.at!=null?x.at:Math.min(...x.ws); if(x.W.length>26){ const s0=Math.max(0,f-8), s1=Math.min(x.W.length,f+18); txt=(s0?['…']:[]).concat(txt.slice(s0,s1)).concat(s1<x.W.length?['…']:[]); }
         return '<div role="button" class="res" data-k="'+a.s+':'+a.a+'"><div class="q">'+txt.join(' ')+(x.cont?' …':'')+'</div><div class="p">'+esc(place(a))+(x.cont?' وما بعدها':'')+'، صفحة '+AR(C().pageOf(a))+'</div></div>'; }
-      R.innerHTML=h; Bahth.bar(R,S); if(S.list.length) b.refit=pager(d,R,S.list,row,62,()=>q.blur()); else b.refit=null; } b.run=run;
+      R.innerHTML=h; Bahth.bar(R,S); if(S.list.length) b.refit=pager(d,R,S.list,row,76,()=>q.blur()); else b.refit=null; } b.run=run;
   }
   o=o&&o.mode?o:{}; b.ask=o.i!=null?o.i:null; b.mode(o.mode||'lafz'); b.querySelector('#adwQ').value=o.q||''; b.run(); show(d); b.run(); setTimeout(()=>{ const q=b.querySelector('#adwQ'); q.focus(); q.select(); },60); }
 function rememberQ(v){ v=v.trim(); if(!v) return; const L=LS.get('mus.srch',[]).filter(x=>x!==v); L.unshift(v); LS.set('mus.srch',L.slice(0,25)); }

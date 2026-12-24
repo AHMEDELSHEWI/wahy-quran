@@ -99,6 +99,9 @@ const CSS=`
 .bh .chips button:disabled{opacity:.35}.bh .qf{font-family:"Amiri Quran Local",serif;font-size:17px;line-height:1.6}
 .bhSc{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:#1d3b28;border-bottom:1px solid var(--line);margin-bottom:6px}
 .adw .res .bhm{font:inherit;font-size:13px;color:var(--green);background:none;border:0;padding:6px 0;text-decoration:underline}
+.bhN{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 2px 2px;font-size:15px}.bhN button{flex:none;font:inherit;font-size:14px;min-height:36px;border:0;background:none;color:var(--green);text-decoration:underline}
+.bhK{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}.bhK button{flex:none}
+@media (max-height:700px){.bh .chips{gap:4px;margin-top:4px}.bh .chips button,.bhC button{min-height:30px;padding:1px 9px;font-size:13px}.bhG{gap:3px 8px}.bh .bhS{font-size:14px;line-height:1.45;padding:3px 10px}.bhS button,.bhSc button,.bhN button{min-height:30px}.bh .bhK button{padding:4px 12px}.bhN{margin:2px 2px 0}}
 `;
 let styled=0; function style(){ if(styled) return; styled=1; const s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s); }
 const chip=(at,on,x,cls,off)=>'<button type="button" '+at+' aria-pressed="'+!!on+'"'+(cls?' class="'+cls+'"':'')+(off?' disabled':'')+'>'+x+'</button>', num=n=>' <small>'+AR(n)+'</small>';
@@ -112,25 +115,25 @@ const LK=new Map(), like=a=>{ const k=a.s+':'+a.a; let v=LK.get(k); if(v==null){
 function openLike(v){ const [s,a,w]=v.split(':'); if(!window.__mus) return; try{ document.getElementById('adwSrch').close(); }catch(e){} const A=C().idx()[s+':'+a]; C().select(A); __mus.openWord(s+':'+a,+w); const b=document.querySelector('#wdBody .wtabs [data-wt="mut"]'); if(b) setTimeout(()=>b.click(),30); }
 // أزرار كثيرة: صفحة صفحة بما تتسع له الشاشة، فلا تمرير
 function pages(R,items,draw){ const d=R.closest('dialog'), box=document.createElement('div'), nav=document.createElement('div'); box.className='bhC'; nav.className='srP'; R.append(box,nav); const st=[0]; let p=0;
-  const show=()=>{ const vv=window.visualViewport, H=Math.min(innerHeight,vv?vv.height:innerHeight), mx=parseFloat(getComputedStyle(d).maxHeight), room=Math.max(120,Math.min(H-8,mx>0?mx:H)-(box.getBoundingClientRect().top-d.getBoundingClientRect().top+d.scrollTop)-74); box.innerHTML=''; nav.innerHTML=''; let i=st[p];
+  const show=()=>{ const vv=window.visualViewport, H=Math.min(innerHeight,vv?vv.height:innerHeight), mx=parseFloat(getComputedStyle(d).maxHeight), room=Math.max(120,Math.min(H-8,mx>0?mx:H)-(box.getBoundingClientRect().top-d.getBoundingClientRect().top+d.scrollTop)-88); box.innerHTML=''; nav.innerHTML=''; let i=st[p];
     for(;i<items.length;i++){ box.insertAdjacentHTML('beforeend',draw(items[i])); if(i>st[p]&&box.offsetHeight>room){ box.lastElementChild.remove(); break; } }
     if(p||i<items.length){ nav.innerHTML='<button type="button" class="sec" data-g="-1"'+(p?'':' disabled')+'>السابقة</button><span>'+AR(st[p]+1)+' إلى '+AR(i)+' من '+AR(items.length)+'</span><button type="button" class="sec" data-g="1"'+(i<items.length?'':' disabled')+'>التالية</button>'; nav.onclick=e=>{ const b=e.target.closest('[data-g]'); if(!b) return; e.stopPropagation(); if(b.dataset.g==='1') st[++p]=i; else p--; show(); }; } };
   show(); return ()=>{ if(!box.isConnected) return; st.length=1; p=0; show(); }; }
 
-const back='<div class="row" style="margin:8px 0 0"><button type="button" class="sec" data-bx="back">رجوع إلى النتائج</button></div>';
+const back=t=>'<div class="bhK"><span class="small">'+(t||'')+'</span><button type="button" class="sec" data-bx="back">رجوع إلى النتائج</button></div>';
 const which=()=>T.length>1?'<div class="chips">'+T.map((t,i)=>chip('data-bi="'+i+'"',i===cur,esc(t.disp||t.txt))).join('')+'</div>':'';
 function condPanel(R){ const L=T[cur].occ.filter(o=>!SC||SC.keys.has(o.s+':'+o.a)), c=S.c[cur], keep=L.filter(o=>(!S.lem[cur]||o.lem===S.lem[cur])&&(!S.frm[cur]||form(o)===S.frm[cur])).map(o=>bits(W(o.s,o.a,o.w))), any=keep.reduce((s,b)=>s|b,0);
   const cnt=k=>{ const d={}; for(const x in c) if(!GRP[k].includes(x)||c[x]<0&&x!==k) d[x]=c[x]; d[k]=1; return keep.filter(b=>okc(b,d)).length; };
-  let h=which()+'<div class="bhG">'; for(const [g,X] of COND){ const Y=X.filter(x=>any&BIT[x[0]]); if(!Y.length) continue; h+='<span>'+g+'</span><div class="chips">'+Y.map(([k,t])=>{ const n=cnt(k), v=c[k]||0; return chip('data-bc="'+k+'"',v>0,(v<0?'غير ':'')+t+num(n),v<0?'no':'',!n&&!v); }).join('')+'</div>'; }
-  R.innerHTML=h+'</div><div class="small" style="margin-top:6px">المسة تشترط، والثانية تستبعد، والثالثة تلغي.</div>'+back; }
+  let h=which()+'<div class="bhG">'; for(const [g,X] of COND){ const Y=X.filter(x=>any&BIT[x[0]]&&(c[x[0]]||cnt(x[0]))); if(!Y.length) continue; h+='<span>'+g+'</span><div class="chips">'+Y.map(([k,t])=>{ const n=cnt(k), v=c[k]||0; return chip('data-bc="'+k+'"',v>0,(v<0?'غير ':'')+t+num(n),v<0?'no':'',!n&&!v); }).join('')+'</div>'; }
+  R.innerHTML=h+'</div>'+back('لمسة تشترط، وثانية تستبعد، وثالثة تلغي.'); }
 function formPanel(R){ const src=panel==='lem'?filt(cur,'l'):filt(cur,'f'), m=new Map(); for(const o of src){ const k=panel==='lem'?o.lem||'—':form(o), e=m.get(k); if(e) e.n++; else m.set(k,{k,n:1,i:m.size}); }
   const L=[...m.values()]; if(S.sort!=='mus') L.sort((x,y)=>y.n-x.n||x.i-y.i); const v=panel==='lem'?S.lem[cur]:S.frm[cur];
   R.innerHTML=which()+'<div class="chips">'+chip('data-bp="lem"',panel==='lem','أصول الكلمات')+chip('data-bp="frm"',panel==='frm','الصيغ بحركاتها')+'</div><div class="chips">'+chip('data-bs="n"',S.sort!=='mus','الأكثر ورودًا')+chip('data-bs="mus"',S.sort==='mus','بترتيب المصحف')+'</div>'
     +'<div class="small" style="margin-top:6px">'+(panel==='lem'?pl(L.length,'كلمة واحدة','كلمتان','كلمات','كلمة')+' من هذا الجذر':pl(L.length,'صيغة واحدة','صيغتان','صيغ','صيغة'))+'، والرقم عدد مرات الورود.</div>'; const box=document.createElement('div'); box.className='chips'; box.style.display='block'; box.style.margin='0'; R.append(box);
-  const re=pages(box,L,x=>chip('data-bf="'+esc(x.k)+'"',v===x.k,'<span class="qf">'+esc(x.k)+'</span>'+num(x.n))); R.insertAdjacentHTML('beforeend',back); return re; }
+  const re=pages(box,L,x=>chip('data-bf="'+esc(x.k)+'"',v===x.k,'<span class="qf">'+esc(x.k)+'</span>'+num(x.n))); R.insertAdjacentHTML('beforeend',back()); return re; }
 function surPanel(R,sur){ const N=C().D().names, L=[...sur].sort((x,y)=>S.sort==='mus'?x[0]-y[0]:y[1]-x[1]||x[0]-y[0]);
   R.innerHTML='<div class="chips">'+chip('data-bs="n"',S.sort!=='mus','الأكثر آيات')+chip('data-bs="mus"',S.sort==='mus','بترتيب المصحف')+'</div><div class="small" style="margin-top:6px">في '+inSur(L.length)+'، والرقم عدد الآيات في كل سورة.</div>'; const box=document.createElement('div'); box.className='chips'; box.style.display='block'; box.style.margin='0'; R.append(box);
-  const re=pages(box,(S.sura?[[0,0]]:[]).concat(L),x=>x[0]?chip('data-bu="'+x[0]+'"',S.sura===x[0],esc(N[x[0]-1])+num(x[1])):chip('data-bu="0"',0,'كل السور')); R.insertAdjacentHTML('beforeend',back); return re; }
+  const re=pages(box,(S.sura?[[0,0]]:[]).concat(L),x=>x[0]?chip('data-bu="'+x[0]+'"',S.sura===x[0],esc(N[x[0]-1])+num(x[1])):chip('data-bu="0"',0,'كل السور')); R.insertAdjacentHTML('beforeend',back()); return re; }
 // ما يكثر مع الكلمة: بعدها مباشرة، وفي آياتها (بقدر ما يزيد على المعتاد، فلا يتصدر الشائع في كل القرآن)
 let DF=null; function pairPanel(R){ const L=filt(0), nx=new Map(), co=new Map(), me=T[0].root, seen=new Set();
   if(!DF){ DF=new Map(); for(const A of DB.W.values()) for(const r of new Set(A.map(w=>w&&w.root?M().rk(w.root):'').filter(Boolean))) DF.set(r,(DF.get(r)||0)+1); }
@@ -138,7 +141,7 @@ let DF=null; function pairPanel(R){ const L=filt(0), nx=new Map(), co=new Map(),
   for(const o of L){ const k=o.s+':'+o.a, A=DB.W.get(k), y=A[o.w+1]; if(y&&y.root){ const r=M().rk(y.root); if(!nxs.has(k+r)){ nxs.add(k+r); up(nx,r); } } if(!seen.has(k)){ seen.add(k); for(const r of new Set(A.map(w=>w&&w.root?M().rk(w.root):''))) if(r&&r!==me) up(co,r); } }
   const n=seen.size, tot=DB.W.size, N1=[...nx].sort((x,y)=>y[1]-x[1]).slice(0,10), N2=[...co].filter(x=>x[1]>1).sort((x,y)=>y[1]*Math.log(y[1]*tot/(n*DF.get(y[0])))-x[1]*Math.log(x[1]*tot/(n*DF.get(x[0])))).slice(0,16), b=(r,k)=>chip('data-b2="'+k+':'+esc(DB.roots.get(r[0]).disp)+'"',0,esc(DB.roots.get(r[0]).disp)+num(r[1]));
   R.innerHTML='<div class="small" style="margin:8px 2px 0">اكتب الكلمتين معًا في خانة البحث، أو اختر جذرًا يصحب هذه الكلمة. والرقم عدد الآيات.</div>'
-    +(N1.length?'<div class="small" style="margin:10px 2px 0"><b>بعدها مباشرة</b></div><div class="chips">'+N1.map(r=>b(r,'seq')).join('')+'</div>':'')+(N2.length?'<div class="small" style="margin:10px 2px 0"><b>معها في الآية</b></div><div class="chips">'+N2.map(r=>b(r,'any')).join('')+'</div>':'')+back; }
+    +(N1.length?'<div class="small" style="margin:10px 2px 0"><b>بعدها مباشرة</b></div><div class="chips">'+N1.map(r=>b(r,'seq')).join('')+'</div>':'')+(N2.length?'<div class="small" style="margin:10px 2px 0"><b>معها في الآية</b></div><div class="chips">'+N2.map(r=>b(r,'any')).join('')+'</div>':'')+back(); }
 
 const EX=[['آخرها «غفور رحيم»',{q:'غفر رحم',rel:'seq',pos:'last'}],['أولها فعل أمر من «قال»',{q:'قول',pos:'first',c:[{amr:1}]}],['فيها الصبر والصلاة',{q:'صبر صلو',rel:'any'}]];
 function empty(R){ const L=LS.get('mus.bahth',[]); T=[]; S=fresh('');
@@ -163,11 +166,11 @@ function paint(){ const R=RB; if(!R||!R.isConnected) return; if(O.refit) O.refit
     +'<div class="bhS"><span><b>تبحث عن:</b> '+say()+'.</span>'+(mod?'<button type="button" data-bx="clear">مسح</button>':'')+'</div>';
   if(!panel){ if(n>1) h+='<div class="chips">'+REL.filter(([r])=>X.rels[r]||r===S.rel).map(([r,t])=>chip('data-bl="'+r+'"',r===S.rel,(n>2?({seq:'متتالية',ord:'بهذا الترتيب',not:'دون الأخيرة'})[r]||t:t)+num(X.rels[r]||0))).join('')+'</div>';
     if(posable()&&(X.poss.first||X.poss.last||S.pos!=='any')) h+='<div class="chips">'+POS.filter(([p])=>X.poss[p]||p===S.pos).map(([p,t])=>chip('data-bq="'+p+'"',p===S.pos,t+num(X.poss[p]))).join('')+'</div>';
-    h+='<div class="chips bhT">'+chip('data-bx="cond"',0,'الشروط'+(cc?num(cc):''))+chip('data-bx="form"',0,'الصيغ')+chip('data-bx="sur"',0,'السور'+num(X.sur.size))+(n===1?chip('data-bx="pair"',0,'كلمة ثانية'):'')+(X.res.size>1?chip('data-bx="scope"',0,'ابحث في النتائج'):'')+'</div>'; }
+    h+='<div class="chips bhT">'+chip('data-bx="cond"',0,'الشروط'+(cc?num(cc):''))+chip('data-bx="form"',0,'الصيغ')+chip('data-bx="sur"',0,'السور'+num(X.sur.size))+(n===1?chip('data-bx="pair"',0,'كلمة ثانية'):'')+'</div>'; }
   R.innerHTML=h+'<div class="bhB"></div>'; const B=R.querySelector('.bhB'); bind(R); let re=null;
   if(panel==='cond') condPanel(B); else if(panel==='lem'||panel==='frm') re=formPanel(B); else if(panel==='sur') re=surPanel(B,X.sur); else if(panel==='pair') pairPanel(B);
   if(panel){ if(O.refit) O.refit(re); return; }
-  const m=X.res.size, ks=new Set([...X.res.keys()].map(k=>k.split(':')[0])).size, oc=occ1(X); B.innerHTML='<div style="margin:6px 2px 2px;font-size:15px">'+(m?(n===1||S.rel==='seq'?(n===1?nWord(oc):pl(oc,'موضع واحد','موضعان','مواضع','موضعًا'))+' في '+inAya(m):nAya(m))+(S.sura?'':' من '+inSur(ks))+'.':'لا توجد آية بهذه الشروط. خفّف شرطًا أو غيّر العلاقة بين الكلمتين.')+'</div><div class="mrL"></div><div class="small" style="margin-top:4px;font-size:12px">'+(C().riwKey&&C().riwKey()!=='hafs'?'العدّ والتحليل على رواية حفص. ':'')+'المصدر: المدونة القرآنية العربية، corpus.quran.com، GNU GPL</div>';
+  const m=X.res.size, ks=new Set([...X.res.keys()].map(k=>k.split(':')[0])).size, oc=occ1(X); B.innerHTML='<div class="bhN"><span>'+(m?(n===1||S.rel==='seq'?(n===1?nWord(oc):pl(oc,'موضع واحد','موضعان','مواضع','موضعًا'))+' في '+inAya(m):nAya(m))+(S.sura?'':' من '+inSur(ks))+'.':'لا توجد آية بهذه الشروط. خفّف شرطًا أو غيّر العلاقة بين الكلمتين.')+'</span>'+(m>1?'<button type="button" data-bx="scope">ابحث في النتائج</button>':'')+'</div><div class="mrL"></div><div class="small" style="margin-top:4px;font-size:12px">'+(C().riwKey&&C().riwKey()!=='hafs'?'العدّ والتحليل على رواية حفص. ':'')+'المصدر: المدونة القرآنية العربية، corpus.quran.com، GNU GPL</div>';
   const I=C().idx(), rows=[...X.res].map(([k,x])=>({a:I[k],x})).filter(r=>r.a).sort((p,q)=>p.a.s-q.a.s||p.a.a-q.a.a), mut=n>1||S.pos!=='any';
   if(rows.length) O.list(B.querySelector('.mrL'),rows,r=>{ const at=toks(r.a).at, w=r.x.ws.map(i=>at[i]); return row(r.a,S.pos==='last'?w.slice(-T.length):w,0,mut); }); }
 function bind(R){  if(R.dataset.bh) return; R.dataset.bh=1;
