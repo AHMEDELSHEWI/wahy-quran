@@ -23,6 +23,8 @@
     const prvW=(words[wi-1]||'').replace(/[\u0670\u06D6-\u06ED]/g,''), prvN=wi>0&&/(\u0646\u0652?|[\u064B-\u064D\u08F0-\u08F2][\u0627\u0649]?)$/.test(prvW)&&!/\u0646\u0651/.test(prvW.slice(-2)), lr=/^[\u0644\u0631]/.test(bare);
     for(const id of wordRules(a,wi,chunk)){ const nm=rulesDict[id]&&rulesDict[id][0]; if(!nm) continue;
       let vk=RULE_V[id]; if(+id===22&&prvN&&lr) vk='idghamNoG';   // nun or tanween merged into lam or ra: al-Tuhfa's idgham without ghunnah
+      if(+id===13&&/ن[\u0652\u06E1]?[وي]/.test(w)){   // دنيا، صنوان، قنوان، بنيان: nun before waw or ya in one word is izhar mutlaq (al-Tuhfa 11), not halqi
+        out.push({name:'الإظهار المطلق',verse:['إِلَّا إِذَا كَانَا بِكِلْمَةٍ فَلاَ ... تُدْغِمْ كَدُنْيَا ثُمَّ صِنْوَانٍ تَلاَ','تحفة الأطفال',null],bab:BAB.noon}); continue; }
       if(!vk&&!RB[id]) continue; add(nm, vk, RB[id]); }
     if(/ر/.test(bare)) add('الراء: التفخيم والترقيق',null,'ra');
     if(/^ء?ا?[وف]?[بت]?(?:الله|اللهم|لله)$/.test(bare.replace(/[ٱأإآ]/g,'ا'))) add('لام لفظ الجلالة',null,'lam');

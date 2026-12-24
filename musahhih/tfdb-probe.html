@@ -1,0 +1,10 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>tfdb</title><body style="background:#fff;font:15px sans-serif"><pre id="o" style="white-space:pre-wrap">…</pre>
+<script src="tfdb.js?v=1"></script><script>
+/* test page for tfdb.js: ?schema=1 | ?at=table;s:a[:w]|table;s:a… | ?scan=table,from,n | &cut=N */
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), cut=+P.get('cut')||1500; let t0=performance.now();
+const show=r=>Object.entries(r).filter(([k])=>k!=='_id').map(([k,v])=>k+'='+String(v==null?'∅':v).slice(0,cut)).join(' ¦ ');
+(async()=>{ const L=[]; try{ if(P.get('schema')){ const H=await TfDb.open(); L.push('ps '+H.ps); for(const t in H.T) L.push(t+' ['+(await TfDb.last(t))+'] '+H.T[t].cols.map(c=>c.n+(c.id?'*':'')).join(', ')); }
+  if(P.get('at')) for(const q of P.get('at').split('|')){ const [t,k]=q.split(';'); const R=await TfDb.at(t,k.split(':').map(Number)); L.push('## '+q+' '+R.length); R.forEach(r=>L.push(show(r))); }
+  if(P.get('scan')){ const [t,f,n]=P.get('scan').split(','); (await TfDb.scan(t,+f,+n)).forEach(r=>L.push(r._id+' '+show(r))); }
+ }catch(e){ L.push('ERR '+e); } L.push(Math.round(performance.now()-t0)+' ms, '+performance.getEntriesByType('resource').filter(x=>/quran\.db/.test(x.name)).length+' requests'); o.textContent=L.join('\n'); document.title='done'; })();
+</script></body></html>

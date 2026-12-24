@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>الموسوعة القرآنية الموجزة</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=1">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-180.png?v=1">
 <style>
 @font-face{font-family:"Amiri Quran Local";src:url(fonts/amiri-quran.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"KFGQPC Local";src:local("KFGQPC HAFS Uthmanic Script"),local("KFGQPC Uthmanic Script HAFS"),local("UthmanicHafs1 Ver13"),local("UthmanicHafs")}
@@ -89,11 +93,11 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
   <div class="small" style="margin:6px 0">يكفي أن تكتب الكلمة بغير تشكيل.</div><div id="qr"></div></div></dialog>
 
 <script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script>
-<script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=7"></script>
-<script src="pageturn.js?v=3"></script><script src="tafscan.js?v=111"></script><script src="ihalat.js?v=8"></script>
+<script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
+<script src="pageturn.js?v=4"></script><script src="tafscan.js?v=115"></script><script src="ihalat.js?v=8"></script>
 <script src="bridges.js?v=9"></script><script src="tafsir.js?v=12"></script>
 <script src="cutter.js?v=86"></script>
-<script src="tarifi.js?v=4"></script>
+<script src="tarifi.js?v=5"></script>
 <script>
 const DBG=location.search;
 'use strict';
@@ -140,12 +144,12 @@ function idbQir(){
   return QIRP;
 }
 const getJSON=u=>fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
-const farshGet=()=>getJSON('data/farsh.json?v=4').then(j=>{ FARSH=j; if(D) qirFill(); }).catch(()=>{ FARSH=0; if(D) qirFill(); });   // 0: لم يصل الملف
+const farshGet=()=>getJSON('data/farsh.json?v=5').then(j=>{ FARSH=j; if(D) qirFill(); }).catch(()=>{ FARSH=0; if(D) qirFill(); });   // 0: لم يصل الملف
 
 // who reads how, in words, with what holds only in waqf or only in wasl: the program's own data (data/jam.json, from which the word panel in the
 // mushaf speaks too). data/farsh.json, which only names who differs from Hafs, is asked for when that data does not come
 let PUB=null, PUBQ=null; const addJS=u=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>{ s.remove(); no(new Error(u)); }; document.head.append(s); });
-const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON('data/jam.json?v=14'),window.JamCore||addJS('jam.js?v=58'),window.PubReadings||addJS('pubreadings.js?v=2')]);
+const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON('data/jam.json?v=15'),window.JamCore||addJS('jam.js?v=59'),window.PubReadings||addJS('pubreadings.js?v=2')]);
   PUB=PubReadings.make({JamCore,jam,mutun:{},ayah:(s,x)=>{ const i=idx[s+':'+x]; return i==null?null:D.ayat[i]; },suraName:s=>D.names[s-1]}); if(D) qirFill(); })().catch(e=>{ PUBQ=null; return farshGet(); }));
 
 async function boot(){
@@ -157,6 +161,7 @@ async function boot(){
   idbQir().then(()=>{ if(QIR) qirFill(); else pubGet(); });
   $('sg').innerHTML=D.names.map((n,i)=>'<button data-sura="'+(i+1)+'"><i>'+AR(i+1)+'</i>'+esc(n)+'</button>').join('');
   const q=new URLSearchParams(location.search); let s=+EN(q.get('s')||''), a=+EN(q.get('a')||'');
+  Sura.view=q.get('v')||'a'; if(q.get('p')) Sura.part=q.get('p'); if(s&&!a) a=1;
   if(idx[s+':'+a]==null){ const last=LS.get('maw.last',''); if(idx[last]!=null) [s,a]=last.split(':').map(Number); else { s=1; a=1; } }
   show(idx[s+':'+a]);
 }
@@ -171,12 +176,13 @@ function whereText(i){ const a=D.ayat[i];
 function show(i){ noteNow();
   if(i==null||i<0||i>=D.ayat.length) return; cur=i; const a=D.ayat[i];
   LS.set('maw.last',a.s+':'+a.a);
-  try{ history.replaceState(null,'','?s='+a.s+'&a='+a.a); }catch(e){}
+  try{ history.replaceState(null,'','?s='+a.s+'&a='+a.a+(Sura.view==='a'?'':'&v='+Sura.view)); }catch(e){}
   $('bMus').href='index.html?page='+pageOf(i);
   document.title='سورة '+D.names[a.s-1]+' '+AR(a.a)+' — الموسوعة القرآنية الموجزة';
+  if(Sura.view!=='a'){ Sura.draw(); return; }
   const navs='<div class="nav"><button data-go="-1"'+(i===0?' disabled':'')+'>→ الآية السابقة</button><button data-go="1"'+(i===D.ayat.length-1?' disabled':'')+'>الآية التالية ←</button></div>';
   $('main').innerHTML=
-    '<div class="where">'+whereText(i)+'</div>'
+    Sura.tabs()+'<div class="where">'+whereText(i)+'</div>'
     +'<div class="aya">'+esc(a.u)+' <span class="n">﴿'+AR(a.a)+'﴾</span></div>'+navs
     +'<section id="sSum"><h2>'+ICO.sum+'المعنى الإجمالي</h2><div id="sumT" class="small">جارٍ الفتح…</div></section>'
     +'<section id="sWords" hidden><h2>'+ICO.word+'معاني الكلمات</h2><div id="wordsT"></div></section>'
@@ -197,13 +203,13 @@ let seq=0;
 function sumFill(){ const el=$('sumT'), a=D.ayat[cur]; el.className=''; TafScan.fill(el,'ar-tafsir-muyassar',a.s,a.a); }
 
 // ---------- meanings of words ----------
-async function wordsFill(){ const a=D.ayat[cur], my=cur;
-  let m; try{ m=await Gharib.load(); }catch(e){ return; } if(my!==cur) return;
-  const L=m.get(a.s+':'+a.a)||[], seen=new Set(), U=[];
-  // the file sometimes lists the words of the ayat before it too: keep only words found in this ayah, written as the mushaf writes them
+// (the file sometimes lists the words of the ayat before it too: keep only words found in this ayah, written as the mushaf writes them, in its order)
+function wordsOf(a,m){ const L=m.get(a.s+':'+a.a)||[], seen=new Set(), U=[];
   for(const e of L){ const r=Gharib.locate(a.u,e.t), t=r&&Gharib.inAyah(a.u,e.t), k=Gharib.norm(t||''); if(!k||seen.has(k)) continue; seen.add(k); U.push(Object.assign({},e,{t,at:r[0]})); }
-  if(!U.length) return;
-  U.sort((x,y)=>x.at-y.at);   // the mushaf's order of the words
+  return U.sort((x,y)=>x.at-y.at); }
+async function wordsFill(){ const a=D.ayat[cur], my=cur;
+  let m; try{ m=await Gharib.load(); }catch(e){ return; } if(my!==cur||!$('wordsT')) return;
+  const U=wordsOf(a,m); if(!U.length) return;
   const row=e=>'<div class="w">'+esc(e.t)+'</div><div class="m">'+esc(e.m)+' <span class="small">('+TafScan.ghName(e.b,e.name,a.s,a.a)+')</span></div>';
   const N=6;
   $('wordsT').innerHTML='<div class="wl">'+U.slice(0,N).map(row).join('')+'</div>'
@@ -349,7 +355,7 @@ function onlyThis(t,n){ const M=[...t.matchAll(/\{(\d+)\}/g)]; if(M.length<2) re
 // ---------- my own reflection (shared with the mushaf's notes) ----------
 function noteFill(){ const a=D.ayat[cur], k=a.s+':'+a.a, M=LS.get('mus.marks',{}); $('note').value=(M[k]&&M[k].note)||''; $('noteS').textContent=''; }
 let nt=null; const noteNow=()=>{ if(nt){ clearTimeout(nt); nt=null; noteSave(); } };   /* ما كُتب يُحفظ قبل الانتقال إلى آية أخرى أو مغادرة الصفحة */
-function noteSave(){ const a=D.ayat[cur], k=a.s+':'+a.a, M=LS.get('mus.marks',{}), txt=$('note').value.trim();
+function noteSave(){ if(!$('note')) return; const a=D.ayat[cur], k=a.s+':'+a.a, M=LS.get('mus.marks',{}), txt=$('note').value.trim();
   const o=M[k]||{t:Date.now(),star:false}; o.note=txt; o.t=Date.now(); if(!o.note&&!o.star) delete M[k]; else M[k]=o; LS.set('mus.marks',M); $('noteS').textContent=txt?'حُفظ.':''; }
 
 // ---------- search ----------
@@ -395,9 +401,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{ if(e.target.id==='note'){ clearTimeout(nt); nt=setTimeout(noteNow,600); } });
 addEventListener('pagehide',noteNow); document.addEventListener('visibilitychange',()=>{ if(document.hidden) noteNow(); });
-document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(e.key==='ArrowLeft') show(cur+1); if(e.key==='ArrowRight') show(cur-1); });
+document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(Sura.view!=='a') return; if(e.key==='ArrowLeft') show(cur+1); if(e.key==='ArrowRight') show(cur-1); });
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
-boot();
 </script>
+<script src="sura.js?v=3"></script>
+<script>boot();</script>
 </body>
 </html>

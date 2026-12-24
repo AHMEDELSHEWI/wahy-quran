@@ -67,6 +67,10 @@
     'sharh-taqrib':{item:'book-21273-1',br:['ia800406','ia600406'],dir:'/29/items/book-21273-1',stem:'BOOK_21273_1',off:-1,last:475,sharh:1,name:'تقريب المعاني في شرح حرز الأماني',short:'تقريب المعاني',ed:'سيد لاشين أبو الفرح وخالد بن محمد الحافظ العلمي، مكتبة دار الزمان، الطبعة الخامسة'},
     'sharh-ibnnazim':{item:'sherhaltiba_a56646ljezery',br:['ia600801','ia800801'],dir:'/13/items/sherhaltiba_a56646ljezery',stem:'sherhaltiba_aljezery',off:-1,last:344,sharh:1,name:'شرح طيبة النشر في القراءات العشر لابن الناظم',short:'شرح ابن الناظم',ed:'ضبطه وعلق عليه الشيخ أنس مهرة، دار الكتب العلمية'},
     'sharh-ghanim':{item:'alfirdwsiy2018_gmail_1928_201809',br:['ia902803','ia802803'],dir:'/28/items/alfirdwsiy2018_gmail_1928_201809',stem:'شرح المقدمة الجزرية غانم قدوري الحمد  كتاب   اقرا  اونلاين  1928',off:0,last:680,sharh:1,name:'شرح المقدمة الجزرية',short:'شرح المقدمة الجزرية',ed:'غانم قدوري الحمد، مركز الدراسات والمعلومات القرآنية بمعهد الإمام الشاطبي'},
+    // al-Dani on the Khaqaniyya: the only known manuscript breaks off after the 31st bayt
+    'sharh-dani':{item:'20240516_20240516_2139',br:['ia800103','ia600103'],dir:'/26/items/20240516_20240516_2139',stem:'شرح قصيدة ابي مزاحم-ابو عمرو الداني',off:-1,last:84,sharh:1,name:'شرح قصيدة أبي مزاحم الخاقاني',short:'شرح الداني',ed:'أبو عمرو الداني'},
+    // the printed poem itself, opened whole from mutun.js
+    'matn-salsabil':{item:'20210407_20210407_2143',br:['ia600708','ia800708'],dir:'/25/items/20210407_20210407_2143',stem:'متن السلسبيل الشافي',off:-29,last:46,sharh:1,name:'متن السلسبيل الشافي',short:'السلسبيل الشافي',ed:'عثمان بن سليمان مراد، تحقيق د. حامد بن خير الله سعيد'},
     // (al-Jamzuri's own commentary on his poem with al-Dabbaa's gloss: its file names are too long for the usual address, so its pages come by number; W = the scan's own width; tilt = how far a page was laid aslant on the scanner)
     'sharh-aqrab':{item:'20200310_20200310_1714',pg:1,W:2481,off:0,last:94,sharh:1,tilt:{45:-0.2,46:-0.4,47:0.5,48:-1.3,49:-1.6,50:0.2,51:-1.4,52:1.0,53:-1.6,54:0.6,55:-1.2,56:0.6,57:-0.4,58:0.6,60:-0.9,61:-0.2,62:-0.4,64:-1.1,65:-0.5,66:-0.3,67:0.5,68:-2.2,70:-1.3,71:-0.1,72:-1.3,73:-0.4,75:0.2,76:-1.5,77:-0.6,79:-0.2,80:-0.5,81:-0.9,82:0.1,83:-0.8,84:-0.3,85:-1.2,86:0.1,87:-0.7,88:0.1,89:-1.2,91:-0.4,92:-0.2},name:'أقرب الأقوال على فتح الأقفال شرح تحفة الأطفال',short:'فتح الأقفال مع أقرب الأقوال',ed:'سليمان الجمزوري، وحاشية علي محمد الضباع، تحقيق علي محمد توفيق النحاس، دار الماهر بالقرآن، الطبعة الثانية ١٤٣٦هـ'},
     // al-Sakhawi's poem on the look-alikes, with the editor's notes that write each place out: a piece holds one heading, its bayts and their notes
@@ -88,7 +92,7 @@
   NT('fath',{item:'1167Pdf',br:['ia600908','ia800908'],dir:'/24/items/1167Pdf',st:'1167  كتاب اقرا اونلاين    pdf  فتح الرحمن بكشف ما يلتبس في القرآن',n:646,off:8,name:'فتح الرحمن بكشف ما يلتبس في القرآن',ed:'زكريا الأنصاري، تحقيق محمد علي الصابوني، دار القرآن الكريم، ١٤٠٣هـ'});
   NT('kashf',{item:'20200903_20200903_1310',br:['ia903206','ia803206'],dir:'/15/items/20200903_20200903_1310',st:'كشف المعاني ابن جماعة',n:416,off:-1,last:383,name:'كشف المعاني في المتشابه من المثاني',ed:'بدر الدين ابن جماعة، تحقيق عبد الجواد خلف، جامعة الدراسات الإسلامية بكراتشي، ١٤١٠هـ'});
   NT('asrar',{item:'20240529_20240529_1045',br:['ia903200','ia803200'],dir:'/26/items/20240529_20240529_1045',st:'أسرار التكرار فى القرآن محمود بن حمزه الكرمانى',n:276,off:-1,last:258,name:'أسرار التكرار في القرآن',ed:'محمود بن حمزة الكرماني، تحقيق عبد القادر أحمد عطا، دار الفضيلة'});
-  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=3'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'},sakhawi:{b:'sharh-khatib',ix:'data/sharh-sakhawi.json?v=2',lb:'ضابط السخاوي من «هداية المرتاب»'}};
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=3'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'},khaqaniyya:{b:'sharh-dani',ix:'data/sharh-khaqaniyya.json?v=1'},sakhawi:{b:'sharh-khatib',ix:'data/sharh-sakhawi.json?v=2',lb:'ضابط السخاوي من «هداية المرتاب»'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
@@ -150,7 +154,7 @@
   // a book laid out page for page with the mushaf, whose tafsir may run a page ahead of the ayah or behind it; the page after it is shown too when the ayah is the last one explained on its page
   async function shifted(slug,s,a){ const S=SCANS[slug], I=await index(S.dl), at=(s,a)=>{ let d=0; for(const [f,x] of I[s-1]||[]) if(f<=a) d=x; else break; return Math.min(S.last,Math.max(1,pageOf(s,a)+d)); };
     const l=at(s,a), n=a<suraLen(s)?[s,a+1]:s<114?[s+1,1]:null; return {slug,leaf:l+S.off,page:1,more:n&&at(n[0],n[1])>l&&n[0]===s?1:0}; }
-  const find=(slug,s,a,at)=>{ const S=SCANS[slug]; return S.dl?shifted(slug,s,a):S.ik?many(slug,s,a,at):S.idx?one(slug,s,a):Promise.resolve({slug,leaf:pageOf(s,a)+S.off,page:1}); };
+  const find=(slug,s,a,at)=>{ const S=SCANS[slug]; return S.find?S.find(slug,s,a):S.dl?shifted(slug,s,a):S.ik?many(slug,s,a,at):S.idx?one(slug,s,a):Promise.resolve({slug,leaf:pageOf(s,a)+S.off,page:1}); };
 
   // ---------- the pictures ----------
   // the archive's own reader gives a page at half its size in a second or two, then the scan's full size takes its place;
@@ -277,6 +281,9 @@
     else if(b.dataset.ts==='rest'){ const t=b.nextElementSibling, f=t.content.cloneNode(true), n=[...f.querySelectorAll('img[data-l]')]; b.replaceWith(f); t.remove(); n.forEach(i=>near?near.observe(i):fetchPic(i)); }
     else if(b.dataset.ts==='again'&&box._re) box._re(); },true);
 
+  // a finger drawn sideways over a page shown in a panel: the whole page after it, or before it, opens (his words Dec 24: any swipe, in every book)
+  if(window.PageTurn) PageTurn.inline('.tsp[data-ts="zoom"]:not(.fail)',(b,d)=>{ const x=b.closest('[data-tsk]'), S=x&&SCANS[x.dataset.tsk]; if(S) zoom(x.dataset.tsk,Math.max(0,Math.min(S.last+S.off,+b.dataset.l+d))); });
+
   // fills el with the book's own page for the ayah; ok() tells whether el still waits for this book (another may have been chosen)
   // (opt, from ihalat.js: a place another passage refers to; first = how many pages stand before «بقية الكلام», at = [leaf, height] where the place begins inside the passage, which is then cut from there on)
   async function fill(el,slug,s,a,ok,opt){ css(); ok=ok||(()=>el.isConnected); const S=SCANS[slug];
@@ -317,5 +324,9 @@
       async open(){ if(this._done) return; this._done=1; this.innerHTML='<div class="tsn">جارٍ فتح صفحة الشرح…</div>'; let r=null, er=0; try{ r=await sharh(this.getAttribute('m'),this.getAttribute('q'),this.getAttribute('n')); }catch(e){ er=1; LOG.push(String(e&&e.stack||e)); }
         if(r){ this.innerHTML=html(r.slug,r); watch(this); } else { this.innerHTML=''; if(this._alt.childNodes.length) this.append(this._alt); else if(er) this.innerHTML='<div class="tsn">يحتاج الشرح إلى اتصال بالإنترنت أول مرة.</div>'; else this.style.minHeight=0; } } }); }
 
-  window.TafScan={ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
+  // one page of a book, shown whole where it is asked for (sura.js); a tap opens it with the pages around it
+  function page(el,slug,leaf){ css(); el.innerHTML='<div class="tsh">'+esc(where(SCANS[slug],leaf))+'</div>'+html(slug,{slug,leaf,page:1}); el.querySelector('.tsbox')._re=()=>page(el,slug,leaf); watch(el); }
+  // a place found by another file (irab.js): {slug, pieces, label}
+  function shown(el,slug,r){ css(); el.innerHTML=html(slug,r); el.querySelector('.tsbox')._re=()=>shown(el,slug,r); watch(el); }
+  window.TafScan={page,show:shown,ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,at:zoomAt,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
 })();

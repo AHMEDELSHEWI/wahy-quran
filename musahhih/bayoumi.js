@@ -29,9 +29,24 @@ const books=[
  {id:'own:by-ijaz2',p:'دار اللؤلؤة',t:'تفسير الإعجاز اللغوي في القرآن الكريم، المجلد الثاني',w:'تفسير اعجاز لغوي',w2:'اعجاز لغوي بيومي',part:2},
  {id:'own:by-1700',p:'دار اللؤلؤة',t:'١٧٠٠ آية تفهم خطأ في القرآن، مع بيان المعنى والفهم الصحيح',w:'ايه تفهم خطا',pages:527},
  {id:'own:by-dalil',t:'دليل المشتاقين إلى كيفية تعلم وحفظ القرآن الكريم',w:'دليل المشتاقين'}];
+// the books of the readings in his list (his pictures, Dec 24 2026) that are sold, or whose owners forbid copying, or of which no whole public copy was found: each opens from his own PDF
+const G2='كتب القراءات › من ملفاتك', L2=[
+ ['sh-ghamdi','متن الشاطبية، تحقيق علي الغامدي','الشاطبية للغامدي','شاطبيه غامدي'],
+ ['tb-fikri','طيبة النشر في القراءات العشر، تحقيق إيهاب فكري','الطيبة لإيهاب فكري','طيبه فكري'],
+ ['sh-tashil','التسهيل لقراءات التنزيل من الشاطبية والدرة، لمحمد فهد خاروف','التسهيل لخاروف','تسهيل لقراءات التنزيل','تسهيل خاروف',1],
+ ['sh-muzhir','المزهر في شرح الشاطبية والدرة','المزهر','مزهر شاطبيه'],
+ ['sh-shula','شرح شعلة على الشاطبية','شرح شعلة','شعله شاطبيه','كنز المعاني شعله'],
+ ['sh-tashilusul','تسهيل الشاطبية (شرح الأصول)، لعزة عبد الرحيم سليمان','تسهيل الشاطبية','تسهيل_الشاطبيه'],
+ ['sh-zuhur','الزهور الندية في شرح متن الشاطبية','الزهور الندية','زهور نديه'],
+ ['sh-suyuti','شرح الشاطبية، للسيوطي','شرح السيوطي','شاطبيه سيوطي'],
+ ['jm-muwaddih','الموضح في جمع الجمع','الموضح في الجمع','موضح جمع_الجمع'],
+ ['mt-rabi','متن الربيع','متن الربيع','متن_الربيع'],
+ ['wr-ribh','ربح المريد','ربح المريد','ربح المريد'],
+ ['sh-rumuz','رموز الشاطبية والدرة','رموز الشاطبية','رموز الشاطبيه']];
+for(const x of L2) books.push({id:'own:'+x[0],g:G2,t:x[1],s:x[2],w:x[3],w2:x[4],mus:x[5]});
 const M=new Map(books.map(b=>[b.id,b])), get=id=>M.get(id), OWN=id=>String(id).startsWith('own:');
 // the library: the four that open at once, then those that open from his own files
-function into(B){ B.push([T+' › تُفتح الآن (ملوَّنة، '+TQ+')',books.filter(b=>b.live).map(b=>[b.id,b.t])],[T+' › من ملفاتك',books.filter(b=>!b.live).map(b=>[b.id,b.t])]); }
+function into(B){ B.push([T+' › تُفتح الآن (ملوَّنة، '+TQ+')',books.filter(b=>b.live).map(b=>[b.id,b.t])],[T+' › من ملفاتك',books.filter(b=>!b.live&&!b.g).map(b=>[b.id,b.t])],[G2,books.filter(b=>b.g).map(b=>[b.id,b.t])]); }
 // the shift of his own copy: the one he or the picker set, {off} (the shift) or {front} (how many PDF pages stand before page 1); else that of a file the public has too, by its exact size
 async function shift(id,blob){ const L=window.OwnLib; if(!L) return null; const o=await L.get('o:'+id); if(o&&Number.isFinite(o.off)) return o.off; if(o&&Number.isFinite(o.front)) return o.front-1; const k=blob&&((get(id)||{}).known||[]).find(x=>x[0]===blob.size); return k?k[1]:null; }
 // his own mushaf-like books that are on the device with a known shift: they too open at the ayah's page
