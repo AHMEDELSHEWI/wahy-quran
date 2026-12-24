@@ -1,0 +1,10 @@
+ok   g1 التسميع والتصح {"id":"toolsD","box":[304,720],"over":[],"cut":[],"small":0}
+ok   g1 التسميع والتصح panel وضع التسميع {"id":"toolsD","box":[261,720],"over":[],"cut":[],"small":0}
+ok   g1 التسميع والتصح panel التسميع المباشر {"id":"toolsD","box":[350,720],"over":[],"cut":[],"small":0}
+ok   g1 التسميع والتصح panel صحِّح تسجيلًا {"id":"toolsD","box":[306,720],"over":[],"cut":[],"small":0}
+ok   g1 التسميع والتصح panel عند الخطأ {"id":"toolsD","box":[351,720],"over":[],"cut":[],"small":0}
+ok   g1 التسميع والتصح panel محرّك السماع {"id":"toolsD","box":[389,720],"over":[],"cut":[],"small":0}
+ok   g1 التسميع والتصح tool تسميع بلا لمس {"id":"fthM","box":[201,720],"over":[],"cut":[],"small":0}
+ok   g1 التسميع والتصح tool اختبر هاتفك {"id":"phD","box":[526,720],"over":[],"cut":[],"small":0}
+errors: none
+FAILED: 0 of 8
