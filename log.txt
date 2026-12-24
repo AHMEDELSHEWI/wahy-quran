@@ -1,0 +1,36 @@
+8099
+android 14 x86_64,arm64-v8a MemTotal:        2534336 kB
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+    Valid package com.google.android.webview (versionName: 113.0.5672.136, versionCode: 567263637, targetSdkVersion: 34) is  installed/enabled for all users
+Performing Streamed Install
+Success
+bash arg: -p
+  bash arg: io.github.ahmedelshewi.musahhih
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+Events injected: 1
+## Network stats: elapsed time=91ms (0ms mobile, 0ms wifi, 91ms not connected)
+socket webview_devtools_remote_3671
+ua Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36 MusahhihApp/1
+has {"oldWeb":false,"phone":true,"mus":true,"mem":2,"cores":3,"text":"اختبر هاتفك\nإغلاق\nأقيس سرعة المحرك…\nيستغرق نصف دقيقة تقريبًا. أبقِ الشاشة مفتوحة."}
+check ms 50126 {"at":1798083945384,"dev":{"cores":3,"ram":2,"ua":"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36 MusahhihApp/1","os":"14","model":"sdk_gphone64_x86_64","chrome":"113","app":true,"room":5156990976,"free":3660751580,"used":76117693},"rtf":0.1746499999999999,"live":{"late":2.0313999999999943,"slow":5.978599999999991,"look":3.7377999999999885,"words":20,"judged":20,"right":20},"open":4.240199999999997,"mem":108789760,"riw":"hafs","rate":0.13443334371310042}
+state {"info":{"ready":true,"worker":true,"live":false,"heard":0,"back":0,"at":"","net":false,"open":4.240199999999997,"mem":108789760,"riw":"hafs"},"mode":"live","steps":"✓ المحرك جاهز"}
+
+closed
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2646/jwks/1f20b74e-f2e3-47fd-a8fb-80c6bb421971/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2646/jwks/1f20b74e-f2e3-47fd-a8fb-80c6bb421971 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2646.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x1920, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x1920
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 36865 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
