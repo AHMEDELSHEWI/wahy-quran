@@ -13,20 +13,20 @@
   // two pages, munfasil short or of four, as he chose it; before he chooses, the Complex's own (own)
   // each wajh that changes the page is a mushaf of its own, and the page says which one it is (his words, Dec 24: «كل وجه من الروايات له مصحفه»): name()
   const WJ=k=>{ try{ return G0.RiwX.wajhOf(k)||{}; }catch(e){ return {}; } }, MF={q:'قصر المنفصل',t:'توسط المنفصل'};
-  const two=(nm,k,own,red)=>({...FD,nm,red,books:[[MF.q,{munfasil:'qasr'}],[MF.t,{munfasil:'tawassut'}]],def:{munfasil:own==='q'?'qasr':'tawassut'},name:w=>MF[w],about:'المد المنفصل على وجهك المختار، والترقيم بعدّ هذه الرواية: ٦٢١٧ آية.',data:v=>'data/riw1405/'+k+'-'+v+'.json?v=1',ways:['q','t'],way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf(k)||{}; }catch(e){} return w.munfasil==='tawassut'?'t':w.munfasil==='qasr'?'q':own; }});
+  const two=(nm,k,own,red)=>({...FD,nm,red,books:[[MF.q,{munfasil:'qasr'}],[MF.t,{munfasil:'tawassut'}]],def:{munfasil:own==='q'?'qasr':'tawassut'},name:w=>MF[w],about:'الترقيم بعدّ هذه الرواية: ٦٢١٧ آية.',data:v=>'data/riw1405/'+k+'-'+v+'.json?v=1',ways:['q','t'],way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf(k)||{}; }catch(e){} return w.munfasil==='tawassut'?'t':w.munfasil==='qasr'?'q':own; }});
   const one=(nm,k,red)=>({...FD,nm,red:red||'الأحمر: ما خالف حفصًا سوى المد والصلة',data:'data/riw1405/'+k+'.json?v=1'});
   const LIST={shuba:{nm:'شعبة',family:'KFGQPC SHOUBA Uthmanic Script',data:'data/riw1405/shuba.json?v=4',font:'fonts/riw/shuba.woff2?v=1'},
     /* Qalun (his ask, Dec 24: «ابدأ بقالون»). The page is the Complex's own print of him: munfasil short, mim al-jam' with sukun; the reader who chose tawassut or
        silah in his awjuh sees that way instead. Written in the marks of the 1405 page, so in the font of the Complex's al-Duri text, which has them all. The ayat are
        numbered in his count (6214); inside, a word keeps its Hafs address, so that a tap, the hiding and the recitation find it */
     qalun:{nm:'قالون',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/qalun-'+v+'.json?v=2',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['qs','ts','ql','tl'],def:{munfasil:'qasr',silah:'sukun'},books:[['قصر المنفصل وسكون الميم',{munfasil:'qasr',silah:'sukun'}],['قصر المنفصل وصلة الميم',{munfasil:'qasr',silah:'silah'}],['توسط المنفصل وسكون الميم',{munfasil:'tawassut',silah:'sukun'}],['توسط المنفصل وصلة الميم',{munfasil:'tawassut',silah:'silah'}]],
-      name:w=>MF[w[0]]+(w[1]==='l'?' وصلة الميم':' وسكون الميم'),about:'المد المنفصل وميم الجمع على وجهك المختار، والترقيم بعدّ قالون: ٦٢١٤ آية. والأحمر لا يشمل المد ولا الصلة.',
+      name:w=>MF[w[0]]+(w[1]==='l'?' وصلة الميم':' وسكون الميم'),about:'الترقيم بعدّ قالون: ٦٢١٤ آية. والأحمر لا يشمل المد ولا الصلة.',
       way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf('qalun')||{}; }catch(e){} return (w.munfasil==='tawassut'?'t':'q')+(w.silah==='silah'?'l':'s'); }},
     /* Warsh by way of al-Azraq (his word, Dec 24: go on through all the rawis, each wajh a mushaf of its own). t/f: the words of ya with two wajhs, with taqlil or with
        fath; 0/1: the madda drawn on the badal or not. Badal of 2 goes with fath, of 4 with taqlil, of 6 with either (al-Budur al-Zahira 1/45); before he chooses, the
        page is the Complex's own print of Warsh (t0). His ayat are 6214 too */
     warsh:{nm:'ورش من طريق الأزرق',sh:'ورش (الأزرق)',not:()=>WJ('warsh').tariq==='asbahani',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/warsh-'+v+'.json?v=2',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['t0','t1','f0','f1'],def:{tariq:'azraq',yaa:'taqlil'},books:[['قصر البدل وفتح ذوات الياء',{tariq:'azraq',badal:'qasr'}],['توسط البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tawassut'}],['طول البدل وفتح ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'fath'}],['طول البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'taqlil'}]],
-      about:'مد البدل وذوات الياء على وجهك المختار، والترقيم بعدّ ورش: ٦٢١٤ آية. ومد اللين وترقيق الراءات وتغليظ اللامات لا تغيّر الرسم. والأحمر لا يشمل المد ولا الصلة.',
+      about:'الترقيم بعدّ ورش: ٦٢١٤ آية. والأحمر لا يشمل المد ولا الصلة. ومد اللين وترقيق الراءات وتغليظ اللامات لا تغيّر الرسم.',
       name:w=>{ const b=WJ('warsh').badal; return w==='f0'?'قصر البدل مع الفتح':w==='f1'?'طول البدل مع الفتح':w==='t1'?(b==='tul'?'طول البدل مع التقليل':'توسط البدل مع التقليل'):'تقليل ذوات الياء'; },
       way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf('warsh')||{}; }catch(e){} return !w.badal?'t0':w.badal==='qasr'?'f0':w.badal==='tul'&&w.yaa==='fath'?'f1':'t1'; }},
     // the Complex's own texts of al-Duri, al-Susi, al-Bazzi and Qunbul, which are written in the marks of the 1405 page already

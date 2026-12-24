@@ -65,7 +65,7 @@ window.RiwX = (() => {
             ['munfasil', 'المد المنفصل', NAS, [['qasr', Q2, { m4: [2], m5: [3, 4, 6] }, { c: 'qasr', pick: ['وإن كان القصر أشهر عنه', 'النشر ١/٣٣٤', BK + '22642/342'] }], ['tawassut', T4, { m4: [4], m5: [4, 6] }, { c: 'tawassut' }]], { when: 'asbahani' }],
             ['badal', 'مد البدل', B171, [['qasr', Q2, { badal: [2] }, { pick: ['وأقوى الأوجه الثلاثة في البدل القصر فينبغي تقديمه على التوسط والطول', 'البدور الزاهرة ١/١٩', BK + '57/15'] }], ['tawassut', T4, { badal: [4] }], ['tul', 'الطول (٦ حركات)', { badal: [6] }]], { when: 'azraq' }],
             // with badal of 6 the words of ya have both wajhs; with 2 fath alone, with 4 taqlil alone (al-Budur al-Zahira 1/45). It changes the page (riw1405.js), not the listening
-            ['yaa', 'ذوات الياء', ['مد البدل وعليه فتح ذوات الياء مع توسط شيء ومده ... مد البدل وعليه تقليل ذوات الياء', 'البدور الزاهرة ١/٤٥', BK + '57/41'], [['taqlil', 'التقليل', {}], ['fath', 'الفتح', {}]], { when: 'azraq', only: ['badal', 'tul'] }],
+            ['yaa', 'ذوات الياء', ['مد البدل وعليه فتح ذوات الياء مع توسط شيء ومده ... مد البدل وعليه تقليل ذوات الياء', 'البدور الزاهرة ١/٤٥', BK + '57/41'], [['taqlil', 'التقليل', {}], ['fath', 'الفتح', {}]], { when: 'azraq', only: ['badal', 'tul'], bk: 1 }],
             ['leen', 'مد اللين المهموز (شيء، سوء)', B179, [['tawassut', T4, { leen: [4] }], ['tul', 'الطول (٦ حركات)', { leen: [6] }]], { when: 'azraq' }]]
   };
   // awjuh the program cannot hear yet: named, so the teacher knows they are left to him
