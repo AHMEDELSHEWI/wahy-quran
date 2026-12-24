@@ -1,0 +1,11 @@
+android 14
+Performing Streamed Install
+Success
+ful {"code":-32602,"message":"Invalid InterceptionId."}
+ful {"code":-32602,"message":"Invalid InterceptionId."}
+new page 45 served 138 Chrome/113 app 29
+hafs TayseerHafs saved after 17051 shown 31946
+hafs:munfasil:qasr_rawda TayseerHafsKasr saved after 7801 shown 22325
+khalaf_an_hamza TayseerKhalafHamza saved after 9464 shown 19956
+khallad TayseerKhallad saved after 8643 shown 19167
+
