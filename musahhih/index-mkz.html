@@ -89,7 +89,7 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 .wd .wtabs.wwheel button .wi{font-size:24px;line-height:1;pointer-events:none}.wd .wtabs.wwheel button .wl{pointer-events:none}
 .wd .wtabs.wwheel button[aria-selected=true]{background:#1d6b3a;color:#fff;border-color:#c9a646;box-shadow:0 0 0 3px #f3e2a6}
 .wd .wtabs.wwheel .wcen{position:absolute;left:50%;top:50%;width:104px;margin:-40px 0 0 -52px;text-align:center;font-size:16px;font-weight:700;color:#1d6b3a;line-height:1.35;pointer-events:none}.wd .wtabs.wwheel .wcen .wci{display:block;font-size:30px;line-height:1.1}
-.wd .wtabs.wwheel.w8{width:312px;height:312px}.wd .wtabs.wwheel.w8 button{width:82px;height:82px;margin:-41px 0 0 -41px}.wd .wtabs.wwheel.w9 button{width:75px;height:75px;margin:-37.5px 0 0 -37.5px;padding:2px;gap:1px;font-size:12px;line-height:1.2}.wd .wtabs.wwheel.w9 button .wi{font-size:21px}
+.wd .wtabs.wwheel.w8{width:312px;height:312px}.wd .wtabs.wwheel.w8 button{width:82px;height:82px;margin:-41px 0 0 -41px}.wd .wtabs.wwheel.w9 button{width:75px;height:75px;margin:-37.5px 0 0 -37.5px;padding:2px;gap:1px;font-size:12px;line-height:1.2}.wd .wtabs.wwheel.w9 button .wi{font-size:21px}.wd .wtabs.wwheel.w10 button{width:71px;height:71px;margin:-35.5px 0 0 -35.5px;font-size:11.5px;line-height:1.15}.wd .wtabs.wwheel.w10 button .wi{font-size:19px}
 .wd .wtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px;padding:6px 0;border-top:1px solid #e3ebe5;border-bottom:1px solid #e3ebe5}.wd .wtabs button{font-size:15px;padding:7px 12px;border-radius:18px;background:#fff;border:1px solid #b9c9bd;color:#1d3b28}.wd .wtabs button[aria-selected=true]{background:#1d6b3a;color:#fff;border-color:#1d6b3a}.wd .wpane[hidden]{display:none}.wd .wpane>h3:first-child{margin-top:8px}.wd .tfl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.wd .tf{font-size:15px;padding:4px 10px;border-radius:16px;background:#fff;border:1px solid #b9c9bd;color:#1d3b28}.wd .tf.on{background:#1d6b3a;color:#fff;border-color:#1d6b3a}.wd .tfbox{background:#fbfaf5;border:1px solid #e3dcc6;border-radius:10px;padding:10px 12px;margin:8px 0;line-height:1.9;font-size:18px}.wd .tfbox p{margin:0 0 8px}.wd .tftext.cut{max-height:340px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 75%,transparent)}.wd .tfall{margin:6px 0}.wd .tfjump{font-size:15px;margin:4px 0 6px}.wd .tfmore summary{cursor:pointer;color:#1d6b3a;margin:4px 0}.wd h3{font-size:18px;margin:14px 0 4px;color:var(--green)}.wd .tip{background:#f4f8ff;border-right:4px solid #3a6fd8;padding:8px 10px;border-radius:8px;margin:6px 0}.wd .go{font-size:15px;padding:2px 10px;margin-inline-start:6px}
 .idx .top{position:sticky;top:0;background:#fff;padding:10px 12px;border-bottom:1px solid var(--line);z-index:1}
 .idx .tabs{display:flex;gap:6px;margin-top:8px}.idx .tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
@@ -491,13 +491,13 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 <script>window.ICO={"mic": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6\"/></svg>", "stop": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"1.5\" fill=\"currentColor\"/></svg>", "eyeoff": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3l18 18M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 9 4.5 10 7a12 12 0 0 1-3.2 4.3M6.6 6.6C4.4 8 2.8 10 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2\"/></svg>", "eye": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12c1-2.5 5-7 10-7s9 4.5 10 7c-1 2.5-5 7-10 7S3 14.5 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "review": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 3-6.7L3 8\"/><path d=\"M3 3v5h5M12 7v5l3 2\"/></svg>", "list": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h12M9 12h12M9 18h12\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>", "book": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 5c3-1 6-1 10 1 4-2 7-2 10-1v14c-3-1-6-1-10 1-4-2-7-2-10-1z\"/><path d=\"M12 6v14\"/></svg>", "head": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 14v-2a8 8 0 0 1 16 0v2\"/><rect x=\"2.5\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/><rect x=\"17.5\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/></svg>", "check": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.5 2.5L16 9.5\"/></svg>", "gear": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>", "play": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M10 9.5v5l4.5-2.5z\" fill=\"currentColor\"/></svg>", "radio": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 8l10-5\"/><circle cx=\"8\" cy=\"14\" r=\"2\"/><path d=\"M14 13h4M14 16h4\"/></svg>"};</script>
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=39"></script>
 
-<script src="awjuh.js?v=1"></script><script src="riwaya.js?v=24"></script><script src="natija.js?v=2"></script><script src="mqcut.js?v=4"></script>
+<script src="awjuh.js?v=1"></script><script src="riwaya.js?v=25"></script><script src="natija.js?v=2"></script><script src="mqcut.js?v=4"></script>
 <script src="vec1405.js?v=9"></script><script src="riw1405.js?v=4"></script><script src="wordmap.js?v=51"></script><script src="inkmap.js?v=2"></script><script src="hidemap.js?v=33"></script><script src="riwpage.js?v=22"></script>
 <script src="pageturn.js?v=3"></script><script src="mushafs.js?v=36"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=4"></script>
-<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=5"></script><script src="adawat.js?v=26"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
+<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=5"></script><script src="adawat.js?v=28"></script><script src="mawdu.js?v=10"></script><script src="nutq.js?v=10"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
 <script src="wordrules.js?v=4"></script><script src="shafii.js?v=5"></script><script src="cutter.js?v=86"></script>
-<script src="tafscan.js?v=113"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=9"></script><script src="myfiles.js?v=4"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
-<script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="hasad.js?v=1"></script><script src="himma.js?v=27"></script><script src="morph.js?v=8"></script><script src="fawaid.js?v=25"></script><script src="mutun.js?v=1"></script><script src="jam.js?v=58"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
+<script src="tafscan.js?v=114"></script><script src="irab.js?v=10"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=9"></script><script src="myfiles.js?v=4"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
+<script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="hasad.js?v=2"></script><script src="himma.js?v=27"></script><script src="morph.js?v=8"></script><script src="tfdb.js?v=2"></script><script src="markaz.js?v=3"></script><script src="fawaid.js?v=27"></script><script src="fath.js?v=1"></script><script src="mutun.js?v=1"></script><script src="jam.js?v=59"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -755,8 +755,12 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
     const v={url,x}; return keepC(k,v); }
   // the place of each word in the sheikh's sound of this ayah
   const WT=new Map();
+  async function timesOf(a,rec,v){ if(!ENGON()) throw new Error('محرّك السماع لم يُحمَّل بعد'); const id=rec+'/'+a.s+':'+a.a; let T=WT.get(id); if(!T){ const o=await Engine.inferLong(v.x,runModel); T=Engine.wordTimes(a,0,Engine.timing(a,o.lp,o.T,o.V,D.vocab)); WT.set(id,T); if(WT.size>60) WT.delete(WT.keys().next().value); } return T; }
+  // words w0 to w1 of an ayah in the sheikh's sound, or the whole ayah: its address and seconds, and the sound itself (fath.js: he prompts the reader)
+  async function piece(a,w0,w1){ const rec=current(), v=await sheikh(a,rec), off=v.off||0; if(w0==null) return {k:a.s+':'+a.a,url:v.url,t0:off,t1:v.end!=null?v.end:null,x:v.x}; const T=await timesOf(a,rec,v); let i=w0, j=w1; while(i>0&&!T[i]) i--; while(j<T.length-1&&!T[j]) j++; if(!T[i]) throw new Error('لم يُعثر على الكلمة في تسجيل الشيخ');
+    const n=v.x.length/16000, t0=Math.max(0,T[i][0]-0.1), t1=j>=T.length-1||!T[j]?n:Math.min(n,T[j+1]?Math.max(T[j][1],Math.min(T[j][1]+0.2,T[j+1][0])):T[j][1]+0.2); return {k:a.s+':'+a.a,w:[i,j],url:v.url,t0:off+t0,t1:off+t1,x:v.x.slice(Math.round(t0*16000),Math.round(t1*16000))}; }
   async function sheikhAt(k,w){ const a=idx[k], rec=current(), v=await sheikh(a,rec), off=v.off||0; if(w==null) return [[v.url,off,v.end!=null?v.end:null]];
-    if(!ENGON()) throw new Error('محرّك السماع لم يُحمَّل بعد'); const id=rec+'/'+k; let T=WT.get(id); if(!T){ const o=await Engine.inferLong(v.x,runModel); T=Engine.wordTimes(a,0,Engine.timing(a,o.lp,o.T,o.V,D.vocab)); WT.set(id,T); if(WT.size>60) WT.delete(WT.keys().next().value); }
+    const T=await timesOf(a,rec,v);
     return T[w]?[[v.url,off+Math.max(0,T[w][0]-0.2),off+T[w][1]+0.35]]:null; }
   // plays pieces one after another: [[address, from, to or null], …]
   let stopT=0, onEnd=null; function hush(){ clearInterval(stopT); if(player){ player.onended=player.onerror=null; try{ player.pause(); }catch(e){} player=null; } const f=onEnd; onEnd=null; if(f) f(); }
@@ -782,7 +786,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
   // one line when the sheikh's wajh is not his: both are right, so nothing is counted
   function wajhLine(){ const L=mine(); if(!L.length) return 'لا توجد ختمة معتمدة برواية '+Riw.name()+' حتى الآن، فالصوت هنا للحصري برواية حفص، والحكم على قراءتك بأحكام روايتك.'; const x=recOf(current()), m=myWajh(), d=off_(x,m).filter(c=>WN[c]&&WN[c][m[c]]); if(!d.length) return '';
     return 'يقرأ الشيخ ب'+d.map(c=>WN[c][x[3][c]].replace(/^ال/,'ال')+' في '+WN[c].t).join(' وب')+'، ووجهك '+d.map(c=>WN[c][m[c]]).join(' و')+' صحيح ولا يُحسب خطأ.'; }
-  return {keep,hasOwn,own,sheikhAt,chain,hush,options,pick,current,wajhLine,setRec,sheikh0,RECS,clear(){ hush(); for(const k of [...USER.keys()]) drop(k); }};
+  return {keep,hasOwn,own,sheikhAt,piece,has:()=>mine().length>0,chain,hush,options,pick,current,wajhLine,setRec,sheikh0,RECS,clear(){ hush(); for(const k of [...USER.keys()]) drop(k); }};
 })();
 // ---------- my mistakes: kept on this phone, brought back for review (1, 2, 4, 7, 15, 30 days) ----------
 const logPre=a=>{ const k=Riw.cur(); return (k==='hafs'?'':k+'|')+a.s+':'+a.a+':'; };
@@ -855,6 +859,8 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
         if(cur) cur.warn++; break; } } }
   function hint(){ if(!live||!sel) return; const a=sel, k=a.s+':'+a.a, wd=wordsDone(a,doneUpto[k]||0), w=mutWords(a)[wd]; if(!w) return;
     { const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; } if(window.Adawat) Adawat.peek(a,wd,w); box('<div>الكلمة التالية: <b class="mq">'+esc(w)+'</b></div>'); hideT=setTimeout(()=>box(''),4000); }
+  // the reciter prompted him (fath.js): a reminder like «ذكّرني», and the word is not written
+  function helped(a,wd){ if(!live||!a||!hidden) return; const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; if(window.Adawat) Adawat.peek(a,wd,mutWords(a)[wd]||''); }
   function ayah(a,errs){ if(!on()||!a||a.s===0) return; watch(a,a.u.length); const p=pageOf(a); if(cur&&cur.p!==p) finish(); if(!cur){ cur={p,ay:new Set(),red:0,yel:0,hint:PH[p]||0,warn:0,t:Date.now()}; delete PH[p]; }
     const k=a.s+':'+a.a; if(cur.ay.has(k)) return; cur.ay.add(k); for(const e of errs){ if(e.sev==='red') cur.red++; else cur.yel++; } }
   function finish(){ if(!live) for(const p in PH) delete PH[p]; box(''); const c=cur; cur=null; warned.clear(); pend=[]; if(!c||!c.ay.size) return;
@@ -868,7 +874,7 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
     if(x.dataset.tasp){ $('logD').close(); go(+x.dataset.tasp); return; }
     if(x.dataset.tasx==='1'&&shown){ if(cur) cur.hint++; warned.set(shown.ai+':'+shown.r.other+':'+shown.r.here[1],2); box(compare(shown.a,shown.r)); }
     else box(''); });
-  return {watch,hint,ayah,finish,hist};
+  return {watch,hint,helped,ayah,finish,hist};
 })();
 // ---------- riwaya: which transmission the reciter follows; uses the private readings file on this phone ----------
 // «مصحف المدينة ١٤٠٥ هجرية» and «مصحف التجويد» are in Hafs 'an 'Asim, so they are always read with Hafs; any other riwaya is read on
@@ -1001,14 +1007,15 @@ $('wd').addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest
 function openWord(k,wi){
   WD=[k,wi];
   const a=idx[k]; if(!a||a.s===0) return; const ai=ayat.indexOf(a); if(!mutReady){ Mutashabih.build(ayat); mutReady=true; }
-  const words=a.u.split(' '); $('wdT').textContent=(wi>=0?'«'+mutWords(a)[wi]+'» — ':'')+placeName(a); { const rw=rword(a,wi); if(rw) $('wdT').innerHTML='«'+rw+'»، وفي رواية حفص «'+esc(mutWords(a)[wi])+'» — '+esc(placeName(a)); }
+  const words=a.u.split(' '); $('wdT').textContent=(wi>=0?'«'+mutWords(a)[wi]+'» — ':'')+placeName(a); { const rw=rword(a,wi); if(rw) $('wdT').innerHTML='«'+rw+'»، وفي رواية حفص «'+esc(mutWords(a)[wi])+'» — '+esc(placeName(a)); } if(wi>=0&&window.Nutq) $('wdT').insertAdjacentHTML('afterbegin',Nutq.button(k,wi));
   let h=''; const SEC={mean:'',qir:'',mut:'',taf:'',dur:''}; let mutN=0;   // his ask (Dec 21): one heading per kind, in order, nothing twice
   const errs=(lastErrs[k]||[]).filter(e=>wi<0||(wordOfChar(a,e.uth[0])<=wi&&wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1))>=wi));
   if(errs.length){ h+='<h3>الخطأ في تلاوتك هنا</h3>'; for(const e of errs){ const x=describe(e); h+='<div class="err'+(e.sev==='red'?'':' yellow')+'"><div><span class="t">'+x.t+'</span>'+(x.r?'<span class="tag">'+esc(x.r)+'</span>':'')+'</div><div>'+esc(x.d)+'</div>'+evidence(e)+'</div>'; } }
   const QH=(window.RiwX&&RiwX.placeNote?RiwX.placeNote(a):'')+qirHTML(a,wi); if(window.Ada){ const q0=QH.split('<details')[0]; SEC.dur+=Ada.html(a,wi,/في هذه الكلمة/.test(q0)?q0.replace(/<[^>]+>/g,' '):''); }
-  if(window.Durus&&Durus.ready()) SEC.dur+=Durus.wordHTML(a,pageOf(a),wi>=0?words[wi]:''); let R=Mutashabih.find(ai,wi,1000); if(!R.length&&wi>=0) R=Mutashabih.find(ai,-1,1000); const REST=R.slice(6); R=R.slice(0,6);   // none at this word: the ayah's own. Six as cards, the others named under them, the nearest first (no place is left out unsaid)
+  if(window.Durus&&Durus.ready()) SEC.dur+=Durus.wordHTML(a,pageOf(a),wi>=0?words[wi]:''); if(wi>=0&&window.Nutq) SEC.dur+='<div class="small" style="margin-top:10px">زمن كل كلمة في تلاوتي الحصري والمنشاوي: <a href="https://github.com/cpfair/quran-align" target="_blank" rel="noopener">quran-align</a>، كولن فير، برخصة CC BY 4.0.</div>'; let R=Mutashabih.find(ai,wi,1000); if(!R.length&&wi>=0) R=Mutashabih.find(ai,-1,1000); const REST=R.slice(6); R=R.slice(0,6);   // none at this word: the ayah's own. Six as cards, the others named under them, the nearest first (no place is left out unsaid)
   if(wi>=0&&window.Gharib) SEC.mean+='<div id="wgh"></div>';
-  if(wi>=0&&window.Morph) SEC.mean+='<div id="wmorph"></div>';
+  if(wi>=0&&window.Markaz) SEC.mean+='<div id="wmkm"></div>';   /* the word's spelling in the mushaf, from the open data of Markaz Tafsir */
+  SEC.irb=(window.Irab?'<div id="wirb" class="small">جارٍ فتح صفحة الكتاب…</div>':'')+(wi>=0&&window.Morph?'<div id="wmorph" style="margin-top:12px"></div>':'');
   if(window.openTibyan) SEC.mut+='<div class="tibr"><span>صفحة هذه الآية في:</span><button class="go" type="button" data-tib="Quran22s">التبيان</button><button class="go" type="button" data-tib="Quran21s">التبيان المفصل</button><button class="go" type="button" data-tib="huffaz">الحفاظ</button>'+(window.Bayoumi?Bayoumi.row('mut'):'')+'</div>';
   if(window.Dawabit&&Dawabit.ready()){ const dw=Dawabit.ayahHTML(a.s,a.a); if(dw) SEC.mut+=dw; }
   const ERRH=h; h=''; if(R.length){ mutN=R.length+REST.length;   // his ask (Dec 21): each pair as a card, earlier place on top, three then «المزيد»
@@ -1024,18 +1031,18 @@ function openWord(k,wi){
   SEC.mut+=h; h=ERRH;
   if(wi>=0&&window.WordRules){ const RS=WordRules.forWord(a,wi,D.rules,V,RULE_VNOW,Engine.chunk);
     if(RS.length){ const seenBab=new Set(); SEC.mean+='<h3>أحكام هذه الكلمة وأبياتها</h3>'+RS.map(x=>'<div class="err ri"'+' style="border-color:#1d6b3a"><div><span class="t">'+esc(x.name)+'</span></div>'+(x.verse?'<div class="bayt">'+esc(x.verse[0])+'<div class="small">'+esc(x.verse[1])+'</div></div>':'')+(x.bab&&!seenBab.has(x.bab[0])&&seenBab.add(x.bab[0])?'<div class="small">في الشاطبية: '+esc(x.bab[1])+'</div>'+shafLink(x.bab[0],'اسمع «'+x.bab[1]+'» بصوت أحمد الشافعي (من أول الباب)'):'')+'</div>').join(''); } }
-  SEC.qir=(window.Jam?Jam.btn(a,wi):'')+(window.openTibyan&&window.Bayoumi?'<div class="tibr"><span>صفحة هذه الآية في:</span>'+Bayoumi.row('qir')+'</div>':'')+QH;
-  if(window.Tafsir) SEC.taf=(window.openTibyan&&window.Bayoumi?'<div class="tibr"><span>صفحة هذه الآية في:</span>'+Bayoumi.row('taf')+'</div>':'')+Tafsir.html()+'<div class="small" style="margin-top:10px">وفي «الموسوعة الموجزة» بطاقة الآية كاملة: <a class="go" style="display:inline-block;text-decoration:none" href="mawsua.html?s='+a.s+'&a='+a.a+'">افتح الموسوعة</a></div>';
+  SEC.qir=(window.Jam?Jam.btn(a,wi):'')+(window.openTibyan&&window.Bayoumi?'<div class="tibr"><span>صفحة هذه الآية في:</span>'+Bayoumi.row('qir')+'</div>':'')+QH+(wi>=0&&window.Markaz?'<div id="wmkq"></div>':'');
+  if(window.Tafsir) SEC.taf=(window.Mawdu?'<div id="wmaw"></div>':'')+(window.openTibyan&&window.Bayoumi?'<div class="tibr"><span>صفحة هذه الآية في:</span>'+Bayoumi.row('taf')+'</div>':'')+Tafsir.html()+'<div class="small" style="margin-top:10px">وفي «الموسوعة الموجزة» بطاقة الآية كاملة: <a class="go" style="display:inline-block;text-decoration:none" href="mawsua.html?s='+a.s+'&a='+a.a+'">افتح الموسوعة</a></div>'+(window.Markaz?Markaz.html(a):'');
   // the panel: word navigation, the ayah's own actions, this word's mistake if any, then one tab per kind
   if(wi>=0&&window.Wqf) SEC.wqf='<div id="wwqf" class="small">جارٍ تحميل أحكام الوقف…</div>';
   if(window.Tadabbur) SEC.tad='<div id="wtad" class="small">جارٍ تحميل الوقفات…</div>';
   if(window.AsbabCut&&(!AsbabCut.hasNow||AsbabCut.hasNow(a.s,a.a))) SEC.asb='<div id="wasb" class="small">جارٍ تحميل صفحة الكتاب…</div>';
   if(window.Tarifi&&Tarifi.hasNow(a.s,a.a)) SEC.ahk='<div id="wahk" class="small">جارٍ تحميل صفحة الكتاب…</div>';   // only for an ayah the book treats
-  const TABS=[['mean','معنى الكلمة وأحكامها'],['qir','القراءات والشاطبية'],['wqf','الوقف والابتداء'],['mut','المتشابهات'+(mutN?' ('+AR(mutN)+')':'')],['taf','التفسير'],['ahk','أحكام القرآن للطريفي'],['tad','التدبر'],['asb','أسباب النزول'],['dur','الأداء والدروس']].filter(([id])=>SEC[id]);
+  const TABS=[['mean','معنى الكلمة وأحكامها'],['irb','الإعراب والصرف'],['qir','القراءات والشاطبية'],['wqf','الوقف والابتداء'],['mut','المتشابهات'+(mutN?' ('+AR(mutN)+')':'')],['taf','التفسير'],['ahk','أحكام القرآن للطريفي'],['tad','التدبر'],['asb','أسباب النزول'],['dur','الأداء والدروس']].filter(([id])=>SEC[id]);
   if(!TABS.some(t=>t[0]===WTAB)) WTAB=TABS.length?TABS[0][0]:'mean';
   $('wdBody').innerHTML=wnavHTML(a,wi)+(window.Adawat?Adawat.bar(a):'')+h
     +wheelHTML(TABS)
-    +TABS.map(([id])=>'<section class="wpane" data-wp="'+id+'"'+(id===WTAB?'':' hidden')+'>'+SEC[id]+'</section>').join(''); if(window.Tafsir) Tafsir.mount(a.s,a.a,D); if(wi>=0&&$('wgh')) gharibFill($('wgh'),a,mutWords(a)[wi],true); if(wi>=0&&$('wmorph')) Morph.mount($('wmorph'),a,wi,mutWords(a)[wi]); try{ $('wd').showModal(); }catch(e){ $('wd').setAttribute('open',''); } wheelTo(WTAB,true);
+    +TABS.map(([id])=>'<section class="wpane" data-wp="'+id+'"'+(id===WTAB?'':' hidden')+'>'+SEC[id]+'</section>').join(''); if(window.Tafsir) Tafsir.mount(a.s,a.a,D); if(window.Mawdu&&$('wmaw')) Mawdu.fill($('wmaw'),a.s,a.a); if(wi>=0&&$('wgh')) gharibFill($('wgh'),a,mutWords(a)[wi],true); if(wi>=0&&$('wmorph')) Morph.mount($('wmorph'),a,wi,mutWords(a)[wi]); try{ $('wd').showModal(); }catch(e){ $('wd').setAttribute('open',''); } wheelTo(WTAB,true);
   if(!(LATE&&LATE.ok)) late().then(()=>{ const d=$('wd'); if(LATE&&LATE.ok&&d.open&&WD[0]===k&&WD[1]===wi&&!(d.scrollTop>4||$('wdBody').scrollTop>4||d.querySelector('.anoteE'))) openWord(k,wi); });   // opened before the lessons and the rules came: drawn again with them, unless he reads on or writes
   // no autoplay: nothing plays by itself (his rule on ads)
 }
@@ -1044,7 +1051,7 @@ let WTAB='mean';
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#wdBody [data-tib]'); if(b&&WD&&idx[WD[0]]) openTibyan(b.dataset.tib,pageOf(idx[WD[0]])); });
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#wdBody .wtabs [data-wt]'); if(!b) return; if(WHEEL.moved){ WHEEL.moved=0; return; } wheelTo(b.dataset.wt); });
 // the panel's sections on a wheel (his ask Dec 21: «دويرة بتلف زي ترس»): turn it with a finger or tap a section; the one at the top opens below at once
-const WICON={mean:'📘',qir:'📜',wqf:'⏯️',mut:'🔀',taf:'📚',ahk:'⚖️',tad:'💡',asb:'📖',dur:'🎧'}, WSHORT={mean:'المعنى والأحكام',qir:'القراءات والشاطبية',wqf:'الوقف والابتداء',mut:'المتشابهات',taf:'التفسير',ahk:'أحكام القرآن',tad:'التدبر',asb:'أسباب النزول',dur:'الأداء والدروس'};
+const WICON={mean:'📘',irb:'🖋️',qir:'📜',wqf:'⏯️',mut:'🔀',taf:'📚',ahk:'⚖️',tad:'💡',asb:'📖',dur:'🎧'}, WSHORT={mean:'المعنى والأحكام',irb:'الإعراب والصرف',qir:'القراءات والشاطبية',wqf:'الوقف والابتداء',mut:'المتشابهات',taf:'التفسير',ahk:'أحكام القرآن',tad:'التدبر',asb:'أسباب النزول',dur:'الأداء والدروس'};
 // the ayah's reflections: no scanned book is tied to them yet, so the typed notes of the Quranic Encyclopedia, marked as such
 /* sayings and clips of Wijdan al-Ali on this ayah, under his own name, above the encyclopedia's notes */
 function wijFill(el,a){ const at=document.createElement('div'); el.before(at); if(window.Munim) Munim.box(a.s,a.a).then(b=>{ if(b&&at.isConnected) at.before(b); }); /* lessons of Dr. Ahmed Abdel Moneim, first */
@@ -1052,16 +1059,18 @@ function wijFill(el,a){ const at=document.createElement('div'); el.before(at); i
 function tadFill(el,a){ wijFill(el,a); Tadabbur.forAyah(a.s,a.a).then(L=>{ if(!el.isConnected) return; if(!L.length){ el.textContent='لا توجد وقفات لهذه الآية في المصدر.'; return; }
   el.className=''; el.innerHTML='<div class="small">نص مكتوب من «الموسوعة القرآنية»، ولم تُربط به بعدُ صفحات كتاب مصوَّر.</div>'+L.slice(0,4).map(x=>'<div class="tfbox">'+esc(x.t)+'<div class="small">— '+esc([x.au,x.bk&&x.bk!==x.au?'«'+x.bk+'»':''].filter(Boolean).join('، ')||'لم يُذكر قائلها')+'</div></div>').join('')+(L.length>4?'<button class="go" type="button" data-tadall>كل الوقفات ('+AR(L.length)+')</button>':''); const b=el.querySelector('[data-tadall]'); if(b) b.onclick=()=>Tadabbur.open(a); }).catch(()=>{ if(el.isConnected) el.textContent='تعذّر تحميل الوقفات الآن.'; }); }
 const WHEEL={rot:0,moved:0,raf:0};
-function wheelHTML(T){ return '<div class="wtabs wwheel'+(T.length>8?' w8 w9':T.length>7?' w8':'')+'" role="tablist">'+T.map(([id,l],i)=>'<button type="button" role="tab" data-wt="'+id+'" aria-label="'+esc(l.replace(/<[^>]+>/g,''))+'" aria-selected="'+(id===WTAB)+'"><span class="wi">'+(WICON[id]||'•')+'</span><span class="wl">'+(WSHORT[id]||l)+(id==='mut'&&/\(/.test(l)?' '+l.slice(l.indexOf('(')):'')+'</span></button>').join('')+'<div class="wcen"></div></div>'; }
-function wheelPlace(W,rot){ const bs=W.querySelectorAll('[data-wt]'), n=bs.length, w8=n>7, c=w8?156:145, R=n>8?118:w8?112:100; bs.forEach((b,i)=>{ const t=(i*360/n+rot)*Math.PI/180; b.style.left=(c+R*Math.sin(t))+'px'; b.style.top=(c-R*Math.cos(t))+'px'; }); }
+function wheelHTML(T){ return '<div class="wtabs wwheel'+(T.length>9?' w8 w9 w10':T.length>8?' w8 w9':T.length>7?' w8':'')+'" role="tablist">'+T.map(([id,l],i)=>'<button type="button" role="tab" data-wt="'+id+'" aria-label="'+esc(l.replace(/<[^>]+>/g,''))+'" aria-selected="'+(id===WTAB)+'"><span class="wi">'+(WICON[id]||'•')+'</span><span class="wl">'+(WSHORT[id]||l)+(id==='mut'&&/\(/.test(l)?' '+l.slice(l.indexOf('(')):'')+'</span></button>').join('')+'<div class="wcen"></div></div>'; }
+function wheelPlace(W,rot){ const bs=W.querySelectorAll('[data-wt]'), n=bs.length, w8=n>7, c=w8?156:145, R=n>9?120:n>8?118:w8?112:100; bs.forEach((b,i)=>{ const t=(i*360/n+rot)*Math.PI/180; b.style.left=(c+R*Math.sin(t))+'px'; b.style.top=(c-R*Math.cos(t))+'px'; }); }
 function wheelAnim(W,to){ cancelAnimationFrame(WHEEL.raf); const from=WHEEL.rot, t0=performance.now(), D=260;
   const f=now=>{ const k=Math.min(1,(now-t0)/D), e=1-Math.pow(1-k,3); WHEEL.rot=from+(to-from)*e; wheelPlace(W,WHEEL.rot); if(k<1) WHEEL.raf=requestAnimationFrame(f); }; WHEEL.raf=requestAnimationFrame(f); }
 function wheelTo(id,now){ const B=$('wdBody'), W=B&&B.querySelector('.wwheel'); if(!W) return; const bs=[...W.querySelectorAll('[data-wt]')], n=bs.length, i=Math.max(0,bs.findIndex(x=>x.dataset.wt===id)), step=360/n;
   let want=-i*step; want+=Math.round((WHEEL.rot-want)/360)*360; if(now){ cancelAnimationFrame(WHEEL.raf); WHEEL.rot=want; wheelPlace(W,want); } else wheelAnim(W,want);
   WTAB=bs[i].dataset.wt; bs.forEach(x=>x.setAttribute('aria-selected',String(x===bs[i]))); B.querySelectorAll('.wpane').forEach(p=>p.hidden=p.dataset.wp!==WTAB);
+  if(window.Markaz&&WD&&(WTAB==='mean'||WTAB==='qir')){ const mk=$(WTAB==='mean'?'wmkm':'wmkq'); if(mk&&!mk.dataset.on){ mk.dataset.on='1'; Markaz.fill(WTAB,mk,idx[WD[0]],WD[1],ayat,D.names); } }
   const td=$('wtad'); if(WTAB==='tad'&&td&&!td.dataset.on&&WD){ td.dataset.on='1'; tadFill(td,idx[WD[0]]); }
   const ab=$('wasb'); if(WTAB==='asb'&&ab&&!ab.dataset.on&&WD){ ab.dataset.on='1'; const q=idx[WD[0]]; AsbabCut.fill(ab,q.s,q.a); }
   const ah=$('wahk'); if(WTAB==='ahk'&&ah&&!ah.dataset.on&&WD){ ah.dataset.on='1'; const q=idx[WD[0]]; Tarifi.fill(ah,q.s,q.a); }   // the reflections file is large: read only when asked for
+  const ib=$('wirb'); if(WTAB==='irb'&&ib&&!ib.dataset.on&&WD){ ib.dataset.on='1'; const q=idx[WD[0]]; Irab.fill(ib,q.s,q.a,WD[1],WD[1]>=0?mutWords(q)[WD[1]]:''); }
   const wq=$('wwqf'); if(WTAB==='wqf'&&wq&&!wq.dataset.on&&WD){ wq.dataset.on='1'; const q=idx[WD[0]], nx=ayat[ayat.indexOf(q)+1]; Wqf.fill(wq,q,WD[1],mutWords(q),nx&&nx.s?nx:null); }
   W.querySelector('.wcen').innerHTML='<span class="wci">'+(WICON[WTAB]||'')+'</span>'+esc(bs[i].getAttribute('aria-label')); }
 document.addEventListener('pointerdown',e=>{ const W=e.target.closest&&e.target.closest('#wdBody .wwheel'); if(!W) return; const r=W.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, ang=ev=>Math.atan2(ev.clientY-cy,ev.clientX-cx)*180/Math.PI;
@@ -1090,7 +1099,7 @@ async function qLoadFile(f){
 document.addEventListener('change',async e=>{ const i=e.target; if(!i||!(i.id==='qfile'||i.classList.contains('qf'))) return; const ok=await qLoadFile(i.files[0]); i.value=''; if(ok&&$('wd').open&&WD) openWord(WD[0],WD[1]); });
 idbGet('qiraat').then(t=>{ if(t) try{ setQir(JSON.parse(t)); }catch(e){} if(!QIR) qShow(); });
 let PUBR=null, PUBP=null; const pubMatn=k=>fetch('data/mutun/'+k+'.json?v=4').then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); });
-function pubLoad(){ return PUBP||(PUBP=Promise.all([Jam._.load(Jam._.fsg||'data/jam.json?v=14'),pubMatn('shatibiyya'),pubMatn('durrah')]).then(([jam,S,Du])=>{ PUBR=PubReadings.make({JamCore,jam,mutun:{shatibiyya:S,durrah:Du},ayah:(s,x)=>idx[s+':'+x],suraName:s=>D.names[s-1]}); }).catch(e=>{ PUBP=null; throw e; })); }
+function pubLoad(){ return PUBP||(PUBP=Promise.all([Jam._.load(Jam._.fsg||'data/jam.json?v=15'),pubMatn('shatibiyya'),pubMatn('durrah')]).then(([jam,S,Du])=>{ PUBR=PubReadings.make({JamCore,jam,mutun:{shatibiyya:S,durrah:Du},ayah:(s,x)=>idx[s+':'+x],suraName:s=>D.names[s-1]}); }).catch(e=>{ PUBP=null; throw e; })); }
 function pubHTML(a,wi){ const here=wi>=0?PUBR.pubReadings(a.s,a.a,{w:wi}):null, on=here&&!here.none, rest=PUBR.pubReadings(a.s,a.a,on?{notW:wi}:{});
   let h='<h3>القراءات العشر'+(on?' في هذه الكلمة':' في هذه الآية')+'</h3>'+PUBR.html(on?here:rest,esc);
   if(on&&!rest.none) h+='<details class="qmore2"><summary>بقية مواضع الخلاف في الآية ('+AR(rest.loci.length)+')</summary>'+PUBR.html(rest,esc)+'</details>';
@@ -1341,7 +1350,7 @@ function riwInk(im,ov,L){ const k=inkNow(); if(!k) return; const W=Math.min(1600
 const INKC={lr:'#d0101e',ly:'#e08a00',lw:'#0b57b0',lk:'#0b57b0',lm:'#7a2bb5'};
 function drawOverlay(){ if(IMGSET[view]&&IMGSET[view].vec){ vecOverlay(); return; } const im=$('pimg'), ov=$('pov'); if(!im||!ov||!im.naturalWidth) return; if(FRONTNOW()){ ov.innerHTML=''; return; }
   RHNOW=hidden&&IMGSET[view]&&IMGSET[view].riw?riwHide(im):null; if(RHNOW&&RHNOW.r){ const S=SETDATA[view], fr=RHNOW.r.frame, W=im.naturalWidth, H=im.naturalHeight, pp=EP(page); if(S&&LAY&&!RHNOW.r.run&&!(S.wm&&S.wm[pp])&&!(S.hf||(S.hf={}))[pp]){ S.hf[pp]=1; S.boxes[pp]=RiwPage.boxes(im,pp,LAY.pages[pp-1],idx,[fr[0]*W,fr[1]*H,fr[2]*W,fr[3]*H]); } } /* the words' places by the page's real frame, where the words themselves were not read */
-  let h=overlayHTML(view,im.naturalWidth,im.naturalHeight);
+  let h=overlayHTML(view,im.naturalWidth,im.naturalHeight); MWD(im,!IMGSET[view]||!IMGSET[view].riw||inkNow()?pageItems(view,page):null,im.naturalWidth,im.naturalHeight);
   // while he recites this runs many times a second: a riwaya page is drawn again only when a word opened or a mark came
   const RK=IMGSET[view]&&IMGSET[view].riw?inkNow():null; if(RK){ const c={}, q=[view,page,im.src,im.naturalWidth,hidden?1:0,HLVL(),LIVE_ON()?1:0,h,RK.items.map(o=>o[1]<0||!idx[o[0]]?'':(c[o[0]]||(c[o[0]]=marksFor(idx[o[0]])))[o[1]]||'-').join(''),JSON.stringify((INKL||[]).map(z=>[z[0][0],z[0][1],z[1],z[2],z[3]]))].join('|'); if(ov.__sig===q&&ov.__k===RK&&(!hidden||ov.querySelector('.hmc'))){ try{ AS.after(); }catch(e){} return; } ov.__sig=q; ov.__k=RK; } else ov.__sig='';
   if(RHNOW) h='<canvas class="hmc"></canvas>'+h; else
@@ -1472,6 +1481,8 @@ function vecRender(list){ try{ setTimeout(()=>{ window.__lastR={view,page}; },0)
 // page, over a page that carries the marks of a recitation, or under another tool's colours
 if(window.Riw1405) Riw1405.red=p=>Riw1405.colour()==='red'&&!hidden&&!XM&&!LIVE_ON()&&!!D&&!ayahsOfPage(p).some(a=>{ const k=a.s+':'+a.a; return doneUpto[k]||k in lastErrs; });
 const VECC={ms:'#17804f',lw:'#0b57b0',lk:'#c0231a',lm:'#7a2bb5',r:'#d0101e',y:'#c77700'};
+// the page tinted by the topics of its ayat, only when he asks for it (mawdu.js): never while reciting, on a hidden page, or over the marks of a recitation
+const MWD=(im,it,W,H)=>{ try{ if(window.Mawdu) Mawdu.paint(im,it,W,H,!hidden&&!LIVE_ON()&&!ayahsOfPage(page).some(a=>{ const k=a.s+':'+a.a; return doneUpto[k]||k in lastErrs; })); }catch(e){} };
 function vecOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||im.dataset.vr==null||!D) return; const p=+im.dataset.p, hid=!!hidden; if(p!==page) return;
   if(im.dataset.rk!==Vec1405.rk(p)){ im.dataset.rk=Vec1405.rk(p); im.dataset.bare=''; }   /* the riwaya's own words turn red or black (vecRed) */
   if(im.dataset.bare!=null&&im.dataset.bare!==String(hid)){ if(hid&&!Vec1405.ready(p,+im.dataset.vr,true)) im.style.opacity='0'; vecShow(im,p,+im.dataset.vr,hid); }   // hidden words leave the screen at once
@@ -1489,7 +1500,7 @@ function vecOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||im.dataset.
     if(ex==='first') h=cut(x1-Math.max(o.P*.42,w*.3),x1+2,path(c)); else { if(c) h=path(c); if(ex) for(const q of ex.split(';')){ const [f0,f1,sv]=q.split(','); let b=x1-f0*w+w*.04, a=x1-f1*w-w*.04; if(b-a<w*.16){ const m=(a+b)/2; a=m-w*.08; b=m+w*.08; } a=Math.max(x0-2,a); b=Math.min(x1+2,b); h+=cut(a,b,path(VECC[sv]||VECC.r)); } }
     let el=V.el.get(i); if(!el){ el=document.createElementNS('http://www.w3.org/2000/svg','g'); V.g.appendChild(el); V.el.set(i,el); } el.innerHTML=h; V.st.set(i,k); }
   ov.querySelectorAll('i').forEach(e=>e.remove()); let bh=''; for(const z of v.items) if(z.k.startsWith('B:')){ const st=BSTATE[z.k.slice(2)]; if(st&&st!=='d') bh+='<i class="'+(st==='r'?'lr':'ly')+'" style="left:15%;top:'+(z.y0/o.H*100).toFixed(2)+'%;width:70%;height:'+((z.y1-z.y0)/o.H*100).toFixed(2)+'%"></i>'; } if(bh) ov.insertAdjacentHTML('beforeend',bh);
-  window.__ink={n:want.size,vec:1}; try{ AS.after(); }catch(e){} }
+  window.__ink={n:want.size,vec:1}; MWD(im,v.items,o.W,v.H); try{ AS.after(); }catch(e){} }
 // all its pages saved on the device in the background, nearest first, as for the other mushafs
 function vecBackground(){ BGJ.start('vec',async job=>{ window.__vbg=job; const c=await caches.open('static-v1'), have=new Set((await c.keys()).map(r=>r.url)), u=q=>Vec1405.url(String(q).padStart(3,'0')+'.bin'); for(const n of ['names.bin','head.svg','crest.svg']){ const x=Vec1405.url(n); if(!have.has(x)) try{ const r=await fetch(x); if(r.ok&&!(await c.match(x))) await c.put(x,r); }catch(e){} } for(const n of [0,1,2]) fetch(Vec1405.leaf(n)).catch(()=>{});   /* the front leaves: kept by sw.js as they are fetched */
     const L=nearest(page).filter(q=>!have.has(u(q))); job.total=604; job.done=604-L.length; job.say();
@@ -2235,7 +2246,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
   };
   window.Riw=Riw;   /* durus.js reads the riwaya from here: without it the sheikhs' corrections for Qalun, Warsh… never showed (found Dec 22) */
   window.MushafCtx={ page:()=>page, D:()=>D, ayahsOfPage:p=>ayahsOfPage(p), hizbOf:p=>hizbOf(p) }; window.MushafCtx.lay=p=>LAY&&LAY.pages[p-1]; window.MushafCtx.idxNow=()=>idx; window.MushafCtx.mark=(lines)=>wmMark(lines,[Riw.cur()]); window.MushafCtx.riwKey=()=>Riw.cur(); window.MushafCtx.recolour=()=>render(); window.MushafCtx.riwBack=()=>{ const l=localStorage.getItem('mus.riwLast'); if(VECR(l)&&Riw.cur()==='hafs') Riw.set(l); };
-  Object.assign(window.MushafCtx,{ ayat:()=>ayat, idx:()=>idx, go:p=>go(p), pageOf:a=>pageOf(a), juzOf:p=>juzOf(p), sel:()=>sel, getX:()=>XM, hit:ev=>hitItem(ev), view:()=>view, riw:()=>Riw.cur(), riwName:()=>Riw.name(), hidden:()=>hidden, toggleHide:()=>$('hideBtn').click(), lastErrs:()=>lastErrs, unsee:k=>{ delete SEEN[k]; delete doneUpto[k]; if(live&&live.tr&&live.tr.saidW) live.tr.saidW.delete(k); }, isLive:()=>!!live, ready:()=>ENGON(), startLive:()=>startLive(), stopLive:()=>stopLive(), looks:()=>settled(), cmp:()=>Cmp, setX:f=>{ XM=f||null; try{ drawOverlay(); }catch(e){} }, redraw:()=>{ try{ drawOverlay(); }catch(e){} },
+  Object.assign(window.MushafCtx,{ ayat:()=>ayat, idx:()=>idx, go:p=>go(p), pageOf:a=>pageOf(a), juzOf:p=>juzOf(p), sel:()=>sel, getX:()=>XM, hit:ev=>hitItem(ev), view:()=>view, riw:()=>Riw.cur(), riwName:()=>Riw.name(), hidden:()=>hidden, toggleHide:()=>$('hideBtn').click(), lastErrs:()=>lastErrs, unsee:k=>{ delete SEEN[k]; delete doneUpto[k]; if(live&&live.tr&&live.tr.saidW) live.tr.saidW.delete(k); }, isLive:()=>!!live, ready:()=>ENGON(), startLive:()=>startLive(), stopLive:()=>stopLive(), looks:()=>settled(), help:(a,w)=>Tas.helped(a,w), cmp:()=>Cmp, setX:f=>{ XM=f||null; try{ drawOverlay(); }catch(e){} }, redraw:()=>{ try{ drawOverlay(); }catch(e){} },
     mutFind:a=>{ if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } const ai=ayat.indexOf(a); return ai<0?[]:Mutashabih.find(ai,-1,60); },
     select:(a,quiet)=>{ if(!a) return; sel=a; const pg=pageOf(a); if(pg!==page) go(pg); else render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); upd(); } });   // tools in adawat.js   // what the library reader needs from the main mushaf
   fill($('damra'),MUSHAFS);
@@ -2493,7 +2504,7 @@ function pageOf(a){ const g=ayat.indexOf(a)+1; let p=1; while(p<604&&D.pages[p+1
 const SessRec=(()=>{ let mr=null, parts=[], t0=0, keys=new Set();
   function start(stream){ parts=[]; keys=new Set(); t0=Date.now(); try{ const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
       mr=new MediaRecorder(stream,mt?{mimeType:mt,audioBitsPerSecond:48000}:undefined); mr.ondataavailable=e=>{ if(e.data&&e.data.size) parts.push(e.data); }; mr.start(2000); }catch(e){ mr=null; } }
-  const seen=k=>keys.add(k);
+  const seen=k=>keys.add(k), hold=on=>{ try{ if(mr) on?mr.state==='recording'&&mr.pause():mr.state==='paused'&&mr.resume(); }catch(e){} };   // the reciter's voice (fath.js) is not kept in his recording
   let stopped=null, mtype='';
   function stop(){ if(!mr){ stopped=null; return; } const m=mr; mr=null; mtype=m.mimeType; stopped=new Promise(r=>{ m.onstop=r; try{ m.stop(); }catch(e){ r(); } setTimeout(r,1500); }); }
   async function finish(){ if(!stopped) return; await stopped; stopped=null; if(!parts.length) return; const m={mimeType:mtype}; const blob=new Blob(parts,{type:m.mimeType||'audio/webm'});
@@ -2512,7 +2523,7 @@ const SessRec=(()=>{ let mr=null, parts=[], t0=0, keys=new Set();
     const a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),1500); }
   async function send(){ const v=await idbGet('lastSess'); if(!v){ alert('لا يوجد تسجيل محفوظ بعد. سمِّع أولًا ثم أوقف التسميع.'); return; } await sendOne(v); }
   document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-sendsess]')){ e.stopPropagation(); if(live){ alert('أوقف التسميع أولًا، ثم أرسل التسجيل.'); return; } send(); } });
-  return {start,stop,finish,seen,send,sendOne};
+  return {start,stop,finish,seen,hold,send,sendOne};
 })();
 window.SessRec=SessRec;
 // hands a file over: the app's own share sheet, else the browser's, else a download; every «مشاركة» and «صدِّر» goes through it
@@ -2556,12 +2567,12 @@ async function startLive0(){ hush('mic'); const PH=window.Phone;
   proc=live.proc=await Engine.capture(ac,src,x=>{
     const y=rs.push(x);
     let pk=0; for(const v of y) pk=Math.max(pk,Math.abs(v)); $('lvl').style.width=Math.min(100,pk*250)+'%';
-    if(live&&live.tr===tr) live.fd.push(y);
+    if(live&&live.tr===tr){ const z=window.Fath?Fath.hear(y):y; if(z) live.fd.push(z); }   // null: the reciter is speaking (fath.js)
   });
   if(!live||live.stopping){ proc.disconnect(); return; }   // stopped while the microphone was opening
   $('mic').textContent='إيقاف'; $('mic').classList.add('on'); $('fab').innerHTML=ICO.stop; $('fab').classList.add('on'); $('vmic').innerHTML=ICO.stop+' إيقاف التسميع'; $('vmic').classList.add('on');
   $('lst').textContent='اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.'; $('lat').textContent=''; if(live.quiet) PH.note('أستمع إليك. اقرأ، وحين تقف يظهر التصحيح.',6000);
-  live.timer=setTimeout(loop,300); SCR.on(); Himma.on(); SessRec.start(stream); if(window.RiwX&&RiwX.tahrirReset) RiwX.tahrirReset(); $('hintBtn').hidden=!hidden;
+  if(window.Fath) Fath.begin(live); live.timer=setTimeout(loop,300); SCR.on(); Himma.on(); SessRec.start(stream); if(window.RiwX&&RiwX.tahrirReset) RiwX.tahrirReset(); $('hintBtn').hidden=!hidden;
 }
 // while he recites, the page he is on stays put: it turns by itself only when he reads on from its last ayah into the next page,
 // or once he has recited a whole ayah elsewhere (never on a first guess, a similar ayah, or a stumble)
@@ -2632,16 +2643,16 @@ async function secondLook(a,e){ const k=a.s+':'+a.a, part=e.t==='part'; let errs
   // he went back and read only the end of this ayah again: what was found before that place stays
   if(live){ const R=live.raw||(live.raw={}), p=R[k]; if(p&&from>p.from){ add=true; const E2=p.errs.filter(x=>x.uth&&x.uth[1]<=from).concat(errs); E2.tm=errs.tm; E2.quality=errs.quality; errs=E2; a.judgedFrom=p.from; } R[k]={errs:errs.slice(),from:a.judgedFrom||0}; }
   if(live&&live.tr) live.tr.errs[k]=errs.slice(); Cmp.keep(a,v?v.audio:e.audio,v?v.times:null,add);
-  if(!part) Tas.ayah(a,errs); { const sl=errs.slice(); sl.tm=errs.tm; sl.quality=errs.quality; quietly(()=>show(a,sl,null,true,part?doneUpto[k]:undefined)); } a.judgedFrom=0; if(!(live&&live.quiet)&&(lastErrs[k]||[]).some(x=>x.sev==='red')) Himma.mistake(); }
+  if(!part) Tas.ayah(a,errs); { const sl=errs.slice(); sl.tm=errs.tm; sl.quality=errs.quality; quietly(()=>show(a,sl,null,true,part?doneUpto[k]:undefined)); } a.judgedFrom=0; if(!(live&&live.quiet)&&(lastErrs[k]||[]).some(x=>x.sev==='red')) Himma.mistake(); if(window.Fath&&live&&!live.stopping) Fath.wrong(a,lastErrs[k]); }
 async function loop(){
-  if(!live||live.busy) return; live.busy=true; let r=null; const L=live;
-  try{ const e0=L.tr.stream.end; r=await L.tr.step(false); L.fd.seen(r,e0); handleStep(r); Phone.behind(L); }
+  if(!live||live.busy) return; if(window.Fath&&Fath.holds()){ live.timer=setTimeout(loop,120); return; } live.busy=true; let r=null; const L=live;
+  try{ const e0=L.tr.stream.end; r=await L.tr.step(false); L.fd.seen(r,e0); handleStep(r); if(window.Fath) Fath.step(r); Phone.behind(L); }
   catch(e){ $('lst').textContent='خطأ أثناء الاستماع: '+EMSG(e); }
   if(live){ live.busy=false; if(!live.stopping) live.timer=setTimeout(loop, r&&r.ms!=null?20:150); }
 }
 function stopLive(){ if(!live) return Promise.resolve(); return live.stopP||(live.stopP=stopLive0()); }   // every caller waits for the one end
 async function stopLive0(){
-  const L=live; L.stopping=true; clearTimeout(L.timer);
+  const L=live; L.stopping=true; clearTimeout(L.timer); if(window.Fath) Fath.end();
   SessRec.stop();
   try{ if(L.proc) L.proc.disconnect(); L.stream.getTracks().forEach(t=>t.stop()); L.ac.close(); }catch(e){}
   $('mic').textContent='…'; $('lst').textContent='أُكمل تصحيح آخر ما قرأته…';
@@ -2818,7 +2829,7 @@ async function needExact0(){
 }
 }
 </script>
-<script src="taytab.js?v=1"></script><script src="maraji.js?v=1"></script><script src="ui2.js?v=51"></script>
+<script src="taytab.js?v=1"></script><script src="maraji.js?v=1"></script><script src="ui2.js?v=53"></script>
 <script>if(/[?&]fill=1/.test(location.search)) document.write('<script src="fill.js?v=20"><\/script>');</script>
 </body>
 </html>

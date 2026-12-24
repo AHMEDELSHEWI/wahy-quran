@@ -18,5 +18,8 @@ const o=document.getElementById('o'), log=t=>{ o.textContent+=t+'\n'; };
   const all=[...new Set(core.concat(refs))].filter(u=>u!=='./'); let bad=0;
   await Promise.all(all.map(async u=>{ try{ const r=await fetch(new URL(u,base).href,{cache:'reload'}); if(r.status!==200){ bad++; log('BAD '+r.status+' '+u); } }catch(e){ bad++; log('ERR '+u+' '+e); } }));
   log('checked '+all.length+' bad '+bad);
+  // when each file was put on the site, and whether a saved versioned file is the same as the site's own
+  for(const u of ['sw.js','index.html','fawaid.js','mutun.js','data/mutun/tuhfa.json','fonts/amiri-quran.woff2']) try{ const r=await fetch(new URL(u+'?h='+Date.now(),base).href,{cache:'reload'}); log('last-modified '+r.headers.get('last-modified')+' '+u); }catch(e){}
+  try{ const st=await caches.open('static-v1'); let n=0; for(const u of refs){ const h=await st.match(new URL(u,base).href); if(!h) continue; n++; const x=await h.text(), y=await (await fetch(new URL(u,base).href,{cache:'reload'})).text(); if(x!==y) log('SAVED COPY DIFFERS '+u+' '+x.length+' '+y.length); } log('compared '+n+' saved files'); }catch(e){ log('cmp err '+e); }
 })();
 </script>
