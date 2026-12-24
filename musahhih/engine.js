@@ -704,11 +704,18 @@
       for (const x of W) { if (!x.hit || had.has(x.w)) continue;
         const over = x.after >= 2, near = x.w === 0 || x.w === this.w0 || had.has(x.w - 1);
         if (!over && !(x.end && (tail || t1(x.l) <= endOut - 12)) && !(tail && x.hit >= x.n / 2)) continue;   // still being said
-        if (x.hit < (over && near ? Math.max(1, Math.ceil(x.n * 0.5)) : x.n <= 2 ? x.n : Math.ceil(x.n * 0.6))) continue;
+        if (x.hit < (x.n <= 2 ? (over && near ? 1 : x.n) : Math.ceil(x.n * 0.6)) && !(over && near && x.put >= x.n * 0.75 && x.hit >= x.n * 0.34)) continue;   // a word said with a slip was said all the same
         if (!near && !(x.run >= 7 && x.run >= 0.7 * x.of)) continue;           // words were passed over before it
         had.add(x.w); this.saidT = Math.max(this.saidT, absOf(t1(x.l))); out.push([this.ai, x.w, x.hit]); }
       if (!this.doubt) return out;                                             // the place itself is not sure yet: kept until enough was heard there
       this.held.push(...out); if (this.held.reduce((s, x) => s + x[2], 0) < this.doubt) return []; const h = this.held; this.held = []; this.doubt = 0; return h;
+    }
+    // he was found inside an ayah: were the words before that place said too? Its own sound just before is heard once more, against the ayah's head
+    async saidBefore(ai, g, at) {
+      const S = this.stream, I = this.info(ai), a0 = Math.max(S.base, this.ayE == null ? 0 : this.ayE, at - 11 * SR); if (at - a0 < 0.4 * SR) return [];
+      const inp = S.window(a0, at + 0.7 * SR), r = await this.run(inp.data, inp.T, inp), dec = ctcGreedy(r.lp, r.T, r.V, this.vocab), PG = chunk(dec.text), cs = []; { let k = 0; for (const x of PG) { cs.push(k); k += x.length; } cs.push(k); }
+      const pred = PG.map(x => x[0]), ref = I.G.slice(0, Math.min(I.G.length, g + 4)).map(x => x[0]), al = alignPrefix(ref, pred, true), cc = this.cc, w0 = this.w0; this.cc = 0; this.w0 = -1;
+      const out = this.said(al, ref, pred, I, i => dec.times[cs[i]], i => dec.times[cs[i + 1] - 1], Math.floor((inp.end / HOP - inp.t0 + inp.lead) / 2), u => (inp.t0 - inp.lead + 2 * u) * HOP, false); this.cc = cc; this.w0 = w0; return out;
     }
     lost() { for (const [ai, w] of this.held) { const h = this.saidW.get(this.key(ai)); if (h) h.delete(w); } this.held = []; this.doubt = 0; const S = this.stream; this.mode = 'search'; this.gone = { ai: this.ai, ayS: this.ayS, ayG0: this.ayG0 || 0, c: this.c }; this.f0 = Math.max(S.base, S.end - 6 * SR); }
     trackFrom(ai, g, from) { this.mode = "track"; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.ayS = from; this.ayG0 = g; this.bad = 0; this.ayE = null; this.w0 = this.info(ai).word[g] || 0; if (ai !== this.isti && ai !== this.basm) this.prior = ai; }
@@ -763,6 +770,7 @@
         if (w && w.ai === f.ai && f.g <= w.c + 20 && w.ayS >= S.base) { this.ayS = w.ayS; this.ayG0 = w.ayG0; }
         this.held = []; this.doubt = f.start || f.ai === p0 ? 0 : f.rival ? 16 : this.gone || p0 == null || Math.abs(f.ai - p0) > 15 ? 14 : 0;   // how much must be heard here before its words are shown
         out.events.push({ t: 'located', ai: f.ai, g: f.g, ambiguous: f.ambiguous }); out.mode = 'track';
+        if (f.g > 0 && f.ai !== this.isti && f.ai !== this.basm) { const b = await this.saidBefore(f.ai, f.g, absOf(gT0(f.predStart))); if (b.length) out.said = b; }
         return out;
       }
       let I = this.info(this.ai); const total = I.G.length, c0 = this.c;
