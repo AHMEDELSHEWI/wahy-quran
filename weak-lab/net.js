@@ -1,0 +1,10 @@
+// what a first visit brings down from the live site, by part, until the engine is ready and the program's own files are saved
+const {chrome,sleep}=require('./cdp.js'); const B=process.argv[2]||'https://ahmedelshewi.github.io/wahy-quran/musahhih/';
+(async()=>{ const C=await chrome({port:9341}); await C.cmd('Network.enable'); const T=[]; const {session}=require('./cdp.js');
+  // the service worker's own downloads are seen on its own target
+  const L=async()=>(await fetch('http://127.0.0.1:9341/json/list')).json(); let SW=null, WK=null;
+  const t0=Date.now(); C.cmd('Page.navigate',{url:B}).catch(()=>{}); for(let i=0;i<200&&!SW;i++){ const x=(await L()).find(t=>t.type==='service_worker'); if(x){ SW=await session(x.webSocketDebuggerUrl); await SW.cmd('Network.enable'); } else await sleep(20); }
+  console.log('engine ready ms',await C.until('window.MusEng&&MusEng.info().ready',120000)); await sleep(45000);
+  const sum=(m,name)=>{ const G={}; let tot=0; for(const x of m.values()){ if(x.sw&&name==='page') continue; const u=x.u.split('?')[0], k=/ort-wasm|ort\.wasm/.test(u)?'engine runtime':/onnx|huggingface|hf\.co/.test(u)?'engine model':/\/data\/m5|vec/.test(u)?'mushaf page shapes':/\/data\//.test(u)?'data':/font|woff/.test(u)?'fonts':/\.js$|\.html$|\/$|\.mjs$/.test(u)?'program':/\.(png|jpg|svg)/.test(u)?'pictures':'other'; G[k]=G[k]||[0,0]; G[k][0]+=x.n; G[k][1]++; tot+=x.n; } console.log(name,'total MB',(tot/1e6).toFixed(1),JSON.stringify(Object.fromEntries(Object.entries(G).map(([k,v])=>[k,[+(v[0]/1e6).toFixed(2),v[1]]])))); return m; };
+  sum(C.net,'page'); if(SW) sum(SW.net,'sw'); for(const m of [C.net,SW&&SW.net]) if(m) console.log([...m.values()].sort((a,b)=>b.n-a.n).slice(0,14).map(x=>(x.n/1e6).toFixed(2)+' '+x.enc+' '+(x.sw?'SW ':'')+x.u.slice(0,110)).join('\n'));
+  console.log('storage',JSON.stringify(await C.js('navigator.storage.estimate()'))); await C.go(B+'?phone=1'); await C.until('window.Phone&&Phone.last()',120000); console.log('live check',JSON.stringify(await C.js('Phone.last()'))); await C.shot('live-phone'); process.exit(0); })().catch(e=>{ console.log('ERR',e); process.exit(1); });
