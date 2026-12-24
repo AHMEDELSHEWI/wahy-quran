@@ -96,5 +96,8 @@
   const ready=(p,ratio,bare)=>{ const e=U.get(key(p,ratio,bare)); return e&&e.v||null; };
   function trim(p,shown){ for(const [k,e] of U) if(e.v&&Math.abs(e.p-p)>3&&e.v.url!==shown){ URL.revokeObjectURL(e.v.url); U.delete(k); } }
   async function words(s,a,p){ const {L,G}=await load(p), o=[]; for(const l of L) if(Array.isArray(l[0])) for(const g of l) if(g[2]===s&&g[3]===a){ const q=G[g[0]]; o.push({kind:g[1],w:g[4],adv:q.adv,b:q.b,d:q.d,ring:g[1]==='n'?ring(q):null}); } return o; }
-  window.Vec1405={ok:typeof DecompressionStream!=='undefined',load,layout,page,pic,ready,trim,words,names,band,art,ring,itemPath,url,VER,colors:{INK,RING,DISC}};
+  // the volume's own front leaves, before page 1 (his ask, Dec 21: every mushaf with its cover): 0 the binding, 1 the title page, 2 the leaf before
+  // al-Fatiha; pictures of the printed volume on the Internet Archive (item mushaf_madinah_tercetak), never copied here
+  const LF='02. مصحف المدينة الإصدار القديم - 1405_1985', leaf=n=>'https://iiif.archive.org/image/iiif/2/'+encodeURIComponent('mushaf_madinah_tercetak/'+LF+'_jp2.zip/'+LF+'_jp2/'+LF+'_000'+n+'.jp2')+'/full/full/0/default.jpg';
+  window.Vec1405={leaf,ok:typeof DecompressionStream!=='undefined',load,layout,page,pic,ready,trim,words,names,band,art,ring,itemPath,url,VER,colors:{INK,RING,DISC}};
 })();
