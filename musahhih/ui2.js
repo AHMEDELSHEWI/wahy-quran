@@ -1,7 +1,7 @@
 /* مُصحِّح التلاوة — the page first (his asks on a call, Dec 21 2026: «حاسس إني طالع نازل طالع نازل»، «صفحة المصحف هي اللي في الأول فوق
    وتقريبًا ثابتة»، «تكبر الصفحة… الخط صغير»، «لازم الهوامش تكون ظاهرة»).
-   One thin bar stays at the top: where you are (tap: the index), «المصحف والرواية» (one sheet with the views, the riwaya,
-   Sheikh Damra's or the Taysir mushaf, the index, the ten-qiraat mushafs and auto-scroll), and search. The old rows are moved,
+   All its buttons are in two small rows at the bottom, shown by a touch: where you are (tap: the index) and the slider, then وِردي, أخطائي,
+   «المصحف والرواية» (one sheet with the views, the riwaya, Damra's or the Taysir mushaf, the index, the ten-qiraat mushafs), the microphone, hiding, search, settings. The old rows are moved,
    not copied, so every button keeps its own handler. The page itself fills the width under the bar; pinch to enlarge it more. */
 (()=>{ const $=id=>document.getElementById(id); if(!$('views')||!$('pinfo')) return;
   const B=document.body; B.classList.add('ui2');
@@ -9,8 +9,11 @@
   // the bar
   const bar=document.createElement('div'); bar.className='mbar'; bar.id='mbar';
   const mb=document.createElement('button'); mb.className='mbm'; mb.id='mbM'; mb.setAttribute('aria-haspopup','dialog'); mb.setAttribute('aria-label','المصحف والرواية');
-  bar.append($('pinfo'),mb); if($('adwS2')) bar.append($('adwS2'));
-  B.prepend(bar);
+  // every button in one place at the bottom (his words Dec 24 2026: «وياريت مش حاجات فوق اختارها وانزل تحت … خلي الاختيارات كلها قريبة من
+  // بعض», «كبر حجم صفحة المصحف وصغر اللي حواليه»): two small rows. The first says where you are (a touch: the index) with the page slider,
+  // or the hiding levels and the result; the second has the seven buttons. Nothing is left at the top; the empty bar stays only for code that asks for it
+  const DT=document.querySelector('.dock .dtop'), BB=document.querySelector('.bbar'), S2=$('adwS2'); bar.hidden=true; B.prepend(bar);
+  DT.prepend($('pinfo')); mb.classList.add('bb'); BB.insertBefore(mb,$('fab')); if(S2){ S2.classList.add('bb'); if(!S2.querySelector('span')) S2.insertAdjacentHTML('beforeend','<span>بحث</span>'); $('hideBtn').after(S2); }
   // the sheet
   const d=document.createElement('dialog'); d.className='idx'; d.id='musD'; d.setAttribute('aria-label','المصحف والرواية');
   // one sheet for the mushaf and the riwaya (his ask Dec 22 «ادمج الصفحتين في صفحة واحدة»): the view, Damra or Taysir, the whole riwaya
@@ -25,7 +28,7 @@
   // the page slider (his words Dec 22 «الخط الأخضر اللي باختار منه السورة سيبه مثبت في الصفحة الرئيسية تحت»، «في كل المصاحف»): fixed at
   // the bottom of the screen, always there, a thin line with a finger-sized touch area above the phone's own gesture line; it rises
   // above the bottom bar while the bars show (sliderUp below)
-  if($('pslide')){ const ps=$('pslide'); ps.classList.add('pfix'); B.append(ps);
+  if($('pslide')){ const ps=$('pslide'); ps.classList.add('pfix'); DT.append(ps);
     // the auto-scroll sign beside the slider's end, always on the main page in every mushaf (his ask Dec 22, marked picture: «بجوار الخط
     // الأخضر ومش عليه ومش فوقه مباشرة ولكن بجانبه»); the slider is a little shorter for it, one tap starts it
     if(!$('asSl')){ const a=document.createElement('button'); a.id='asSl'; a.type='button'; a.className='asSl'; a.setAttribute('aria-label','التمرير التلقائي'); a.title='التمرير التلقائي';
@@ -48,7 +51,7 @@
     const r=rt.replace(/^.*?الرواية:\s*/,'').split(/\s+عن\s|\s*من طريق/)[0].trim();
     const tayOn=/^مصاحف التيسير/.test(((document.querySelector('.riwtop')||{}).textContent||'').trim());   // Taysir really on the screen, not only chosen
     const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(tayOn?'التيسير':'ضمرة'):'١٤٠٥';
-    mb.innerHTML=BOOK+'<span></span>'; mb.lastChild.textContent=(r?r+'، ':'')+vs; }
+    mb.innerHTML=BOOK+'<span></span>'; { const full=(r?r+'، ':'')+vs; mb.lastChild.textContent=full.length>11&&r?r:full.replace('،',''); mb.setAttribute('aria-label','المصحف والرواية: '+full); } }
   function sheet(){ const s=$('musS'), on=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw', tw=!!(window.TayTab&&TayTab.on());
     { let n=$('musN'); if(!n){ n=document.createElement('div'); n.id='musN'; n.style.cssText='padding:2px 10px;font-size:13px;line-height:1.5;color:#5a7363'; s.after(n);
         n.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; Riw1405.colour(b.dataset.c); sheet(); try{ MushafCtx.recolour(); }catch(x){} }; }
@@ -137,29 +140,20 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t.closest||t.closes
 // for the other readers (the library's mushafs.js and the book window): put class calm-hide on their own bars, and call
 // UI2.toggle() on a touch that lands on no word; UI2.show()/UI2.hide() set it directly
 window.UI2={tools:i=>{ if(i==null) all(); else show(i); },toolsHome:()=>home(),toggle:()=>{ if(!quiet()) B.classList.toggle('calm'); },show:()=>B.classList.remove('calm'),hide:()=>B.classList.add('calm'),calm:()=>B.classList.contains('calm')};
+{ const h=$('hideBtn'); if(h){ const k=()=>B.classList.toggle('hidt',h.getAttribute('aria-pressed')==='true'); new MutationObserver(k).observe(h,{attributes:true,attributeFilter:['aria-pressed']}); k(); } }
 const fab=$('fab'); if(fab){ const lv=()=>{ const on=fab.classList.contains('on'); if(on&&!B.classList.contains('live')) B.classList.add('calm'); B.classList.toggle('live',on); };   /* a recitation begins: the bars leave, the page takes the screen again */ new MutationObserver(lv).observe(fab,{attributes:true,attributeFilter:['class']}); lv(); }
 addEventListener('resize',()=>{ try{ fitPage(); }catch(e){} });
-// the page line in the top bar never cuts the page number: the hizb steps out first, then the surah name is shortened
-const fitInfo=()=>{ const p=$('pinfo'); if(!p||!p.closest('.mbar')) return; p.querySelectorAll(':scope>*,.surw').forEach(e=>{ e.style.display=''; });
-  // what the line needs at full length (the surah name's own width even while it is shortened) against the room the bar gives it
-  const cs=getComputedStyle(p), gap=parseFloat(cs.columnGap)||0, room=p.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0); let need=0, n=0;
-  for(const c of p.children){ const k=getComputedStyle(c); if(k.display==='none') continue; need+=(c.tagName==='SPAN'?Math.max(c.scrollWidth,c.getBoundingClientRect().width):c.getBoundingClientRect().width)+(parseFloat(k.marginLeft)||0)+(parseFloat(k.marginRight)||0); n++; } need+=gap*Math.max(0,n-1);
-  if(/[?&]fdbg=2/.test(location.search)) document.title='fit '+Math.round(need)+'/'+Math.round(room)+' n'+n;
-  if(need<=room-1) return; let over=need-room+1;   /* half a dot too much already cuts the name with «…», and widths come rounded */
-  // what steps out, one after another, until the surah's name and the page number stand whole (Dec 22: at his phone's width the name read «سورة يو…»)
-  const wd=e=>{ const k=getComputedStyle(e); return k.display==='none'?0:e.getBoundingClientRect().width+(parseFloat(k.marginLeft)||0)+(parseFloat(k.marginRight)||0)+gap; };
-  const out=re=>{ const x=[...p.children].find(e=>e.tagName==='SPAN'&&re.test(e.textContent)); if(!x) return; const i=x.previousElementSibling; over-=wd(x); x.style.display='none'; if(i&&i.tagName==='I'){ over-=wd(i); i.style.display='none'; } };
-  out(/^الحزب/); if(over<=0) return; const sw=p.querySelector('.surw'); if(sw){ over-=sw.getBoundingClientRect().width; sw.style.display='none'; } if(over<=0) return; out(/^الجزء/); };
-{ const p=$('pinfo'); if(p) new MutationObserver(()=>requestAnimationFrame(fitInfo)).observe(p,{childList:true,subtree:true,characterData:true}); addEventListener('resize',fitInfo); setTimeout(fitInfo,300);
-  // the name of the mushaf beside it comes later and takes room, and so do the letters of the font: the line is measured again
-  if(p&&window.ResizeObserver){ let w0=0; new ResizeObserver(()=>{ const w=p.clientWidth; if(w!==w0){ w0=w; requestAnimationFrame(fitInfo); } }).observe(p); } if(document.fonts){ if(document.fonts.ready) document.fonts.ready.then(fitInfo); if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',()=>requestAnimationFrame(fitInfo)); } for(const t of [1200,3500]) setTimeout(fitInfo,t); }
+// the line that says where you are never cuts the page number and never pushes its row into two: the juz steps out first, then the surah's name;
+// only when even that is not enough does the row become two (css below reads data-fit and data-two)
+const fitInfo=()=>{ const p=$('pinfo'), t=p&&p.parentNode; if(!t||!t.classList.contains('dtop')||B.classList.contains('calm')) return; const f0=p.dataset.fit, over=()=>t.scrollWidth>t.clientWidth+1; delete t.dataset.two; let f=0; for(;f<4;f++){ p.dataset.fit=f; if(!over()) break; } if(f>3) t.dataset.two='1'; };
+{ const p=$('pinfo'); if(p) new MutationObserver(()=>suS()).observe(p,{childList:true}); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>suS()); }
 // the slider has a strip of its own that nothing enters (his words Dec 22 «الخط الأخضر ظاهر على الكلام والكتابة»): at rest it lies
 // low on the screen under the page, which ends above it; whenever anything shows at the bottom (the bars, the hiding levels, the
 // stop button while reciting, the page result) it rises above all of it on a white strip of its own, so it crosses no word or button
-let suT=0; const sliderUp=()=>{ suT=0; const ps=$('pslide'), dk=document.querySelector('.dock'); if(!ps) return; let top=innerHeight;
-  if(dk) for(const el of dk.querySelectorAll('button,a,input,select,[role=status],[role=progressbar],.hint,.hud')){   /* only what is drawn: the empty boxes that hold them don't count */ const r=el.getBoundingClientRect(); if(r.height<4||r.width<4||r.top>=innerHeight) continue; const cs=getComputedStyle(el); if(cs.visibility!=='visible'||cs.display==='none'||+cs.opacity===0) continue; if(r.top<top) top=r.top; }
-  const up=Math.max(0,Math.round(innerHeight-top)); B.style.setProperty('--bbh',up+'px'); ps.classList.toggle('pup',up>0); B.classList.toggle('lsn',!!(seen($('lsbar'))||seen($('fwBar')))); refit(); };
-const suS=()=>{ if(!suT) suT=requestAnimationFrame(sliderUp); };
+let PAN=0, suT=0; const sliderUp=()=>{ suT=0; fitInfo(); const ps=$('pslide'), dk=document.querySelector('.dock'); if(!ps) return; let top=innerHeight;
+  if(dk&&!B.classList.contains('calm')){ const r=seen(dk); if(r) top=r.top; } else if(dk) for(const el of dk.querySelectorAll('button,a,input,select,[role=status],[role=progressbar],.hint,.hud')){   /* only what is drawn: the empty boxes that hold them don't count */ if(ps.contains(el)) continue; const r=el.getBoundingClientRect(); if(r.height<4||r.width<4||r.top>=innerHeight) continue; const cs=getComputedStyle(el); if(cs.visibility!=='visible'||cs.display==='none'||+cs.opacity===0) continue; if(r.top<top) top=r.top; }
+  const up=Math.max(0,Math.round(innerHeight-top)); B.style.setProperty('--bbh',up+'px'); ps.classList.toggle('pup',up>0); if(!B.classList.contains('calm')&&up>60) PAN=up; B.classList.toggle('lsn',!!(seen($('lsbar'))||seen($('fwBar')))); refit(); };
+function suS(){ if(!suT) suT=requestAnimationFrame(sliderUp); }
 new MutationObserver(suS).observe(B,{attributes:true,attributeFilter:['class']}); { const dk=document.querySelector('.dock'); if(dk) new MutationObserver(suS).observe(dk,{attributes:true,childList:true,subtree:true,attributeFilter:['class','hidden','style','aria-pressed']}); }
 addEventListener('resize',suS); setTimeout(suS,500); setTimeout(suS,2000);
 // the line is green from the start (the right) up to the round mark only, pale after it (his words Dec 22 «قبلها خط أخضر بس بعدها
@@ -177,13 +171,13 @@ setInterval(()=>{ if(!document.hidden) pfAll(); },400); pfAll();
 // touch does the page draw in whole between them, and it returns as it was when they go. Nothing lies over a line in either state.
 // bottom() = the strip (vecRatio, fill.js); room() = {top, bottom} now (fitPage). A new bar that stays at the top or the bottom: add its id below.
 const SAFE=document.createElement('div'); SAFE.style.cssText='position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-bottom,0px);border-top:env(safe-area-inset-top,0px) solid transparent'; B.append(SAFE);
-const safeB=()=>SAFE.clientHeight, safeT=()=>SAFE.offsetHeight-SAFE.clientHeight, STRIP=44, TOPS=['mbar','tsbar'], BOTS=['fthB','lsbar','fwBar','phW','mutbox'];
+const safeB=()=>SAFE.clientHeight, safeT=()=>SAFE.offsetHeight-SAFE.clientHeight, STRIP=44, TOPS=['tsbar'], BOTS=['fthB','lsbar','fwBar','phW','mutbox'];
 function seen(el){ if(!el||el.hidden||el.closest('dialog')) return null; const r=el.getBoundingClientRect(); if(r.height<4||r.width<4) return null; const cs=getComputedStyle(el); return cs.visibility==='visible'&&cs.display!=='none'?r:null; }
 window.UI2.top=safeT;
-window.UI2.bottom=()=>{ const ps=$('pslide'); if(!ps||!ps.classList.contains('pfix')||getComputedStyle(ps).display==='none') return 0; return STRIP+safeB(); };
+window.UI2.bottom=()=>{ const ps=$('pslide'); if(!ps||!ps.classList.contains('pfix')||B.classList.contains('asOn')||B.classList.contains('pext-on')) return 0; return STRIP+safeB(); };
 window.UI2.room=()=>{ let top=safeT(), bot=window.UI2.bottom(); if(B.classList.contains('asOn')||B.classList.contains('jamon')) return {top,bottom:bot}; const up=r=>{ if(r) bot=Math.max(bot,Math.round(innerHeight-r.top)); };
   for(const i of TOPS){ const r=seen($(i)); if(r) top=Math.max(top,Math.round(r.bottom)); } for(const i of BOTS){ const e=$(i); if(e&&!e.classList.contains('open')) up(seen(e)); }
-  if(!B.classList.contains('calm')){ up(seen($('pslide'))); bot=Math.max(bot,parseFloat(B.style.getPropertyValue('--bbh'))||0); } return {top,bottom:bot}; };
+  if(!B.classList.contains('calm')){ const dk=document.querySelector('.dock'); up(seen(dk)); bot=Math.max(bot,parseFloat(B.style.getPropertyValue('--bbh'))||0); } return {top,bottom:bot,pan:Math.max(bot,Math.min(PAN||87+safeB(),130))}; };   /* pan: what the two rows take when they show; a page that ends above them stands there from the start and does not move when they come */
 let RM=''; function refit(){ const r=window.UI2.room(), k=r.top+' '+r.bottom+' '+innerHeight; if(k===RM) return; const was=RM; RM=k; const m=$('mp'), P=$('page'), pc=m&&m.querySelector('.pic'), q=was&&pc&&pc.getBoundingClientRect(); try{ fitPage(); }catch(e){}
   // it draws in and out in one short movement, never a jump
   if(!q||!pc.animate||P.classList.contains('turning')||m.style.transform||matchMedia('(prefers-reduced-motion:reduce)').matches) return; const n=pc.getBoundingClientRect(); if(!q.width||!n.width||Math.abs(q.width-n.width)<2) return;
@@ -192,19 +186,37 @@ let RM=''; function refit(){ const r=window.UI2.room(), k=r.top+' '+r.bottom+' '
 { const RO=window.ResizeObserver?new ResizeObserver(suS):null, W=new Set(), look=()=>{ for(const i of [...TOPS,...BOTS]){ const e=$(i); if(e&&!W.has(e)){ W.add(e); if(RO) RO.observe(e); suS(); } } }; if(RO) RO.observe(SAFE); new MutationObserver(look).observe(B,{childList:true}); look(); }
 { const S='env(safe-area-inset-bottom,0px)', C='body.ui2.imm.calm', st=document.createElement('style'), LINE='left:8px!important;right:8px!important;transform:none!important;width:auto!important;max-width:none!important;bottom:calc('+S+' + 2px)!important;min-height:40px;box-sizing:border-box;border:0!important;box-shadow:none!important;border-radius:0!important;background:#fff'; st.textContent=
   C+'.live .dock #fab{position:fixed;left:8px;bottom:calc('+S+' + 2px);width:40px;height:40px;min-height:0;margin:0;border:0;box-shadow:none;padding:0;display:grid;place-items:center}'+C+'.live .dock #fab .ic{width:22px;height:22px}'
-  +C+' .dock .dtop{position:fixed;left:56px;right:8px;bottom:calc('+S+' + 2px);height:40px;padding:0;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:space-between}'+C+':not(.live) .dock .dtop>*{visibility:hidden}'+C+' .dock .dtop>#fwHl{display:none!important}'
+  +C+' .dock .dtop{position:fixed;left:56px;right:8px;bottom:calc('+S+' + 2px);height:40px;padding:0;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:space-between}'+C+':not(.live) .dock .dtop>*:not(#pslide),'+C+' .dock .dtop>#pinfo{visibility:hidden}'+C+' .dock .dtop>#fwHl{display:none!important}'
   +'body.ui2 #page[data-side=r]::after{left:-2px}body.ui2 #page[data-side=l]::after{right:-2px}'   /* the ribbon ends at the screen's edge: two points past it made odd pages wider than the screen */
   +'body.ui2 .dock .hint{min-height:36px;height:36px;padding:0 14px}body.ui2 .dock .hud{height:36px;min-height:0;flex:none;padding:0 10px;gap:8px;box-shadow:none;white-space:nowrap}body.ui2 .dock .hud b{font-size:19px}body.ui2 .dock .hud .hl{flex-direction:row;gap:10px}'+C+' .dock .hint{height:36px;min-height:36px;padding:0 14px;margin-inline-start:auto;white-space:nowrap}'
-  +'body.ui2 #fwHl button{min-height:36px;line-height:22px}body.ui2 #pslide.pfix .asSl{min-height:0}body.ui2 #pslide.pfix.pup .asSl{height:30px}'
+  +'body.ui2 #fwHl button{min-height:36px;line-height:22px}body.ui2 #pslide.pfix .asSl{min-height:0}'
   // the look-alike's warning and the reminded word used to come under the page, where nobody sees them on a page that fills the screen: one line in the strip, a touch opens it whole
   +'body.ui2.imm #mutbox:not([hidden]){position:fixed;z-index:21;right:8px;left:8px;bottom:var(--bbh,0px);margin:0;min-height:40px;box-sizing:border-box;padding:2px 8px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.35;font-size:15px;cursor:pointer}'+C+' #mutbox:not([hidden]){left:138px;bottom:calc('+S+' + 2px);height:40px;border:0;background:#fff;font-size:14px;overflow:hidden}body.ui2.imm #mutbox .mq{line-height:34px;font-size:23px}body.ui2.imm #mutbox:not(.open)>:nth-child(n+2){display:none}body.ui2.imm #mutbox:not(.open)>b:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#7a5a0a}body.ui2.imm #mutbox:not(.open)>b:first-child:not(:only-child)::before{content:"▴ "}'
   +'body.ui2.imm #mutbox.open:not([hidden]){display:block;left:8px;height:auto;max-height:62vh;overflow:auto;bottom:calc('+S+' + 44px);border:1px solid #e8d9b0;background:#fffdf5;padding:10px 12px;text-align:start;font-size:16px;line-height:1.9;box-shadow:0 3px 14px rgba(0,0,0,.14)}'
   +C+' #micSay:not([hidden]),'+C+' #phW:not([hidden]),'+C+' #fthS:not([hidden]){'+LINE+';padding:2px 6px!important}'+C+' #micSay:not([hidden]){display:flex;align-items:center;justify-content:center;font-size:15px!important;line-height:1.3!important}'+C+' #phW:not([hidden]){font-size:15.5px;line-height:1.35}'+C+' #fthS:not([hidden]){font-size:23px;line-height:38px}'
   +C+'.live #micSay:not([hidden]),'+C+'.live #phW:not([hidden]),'+C+'.live #fthS:not([hidden]),'+C+'.live .hmToast{left:56px!important}'+C+' .hmToast{bottom:calc('+S+' + 4px)}'
-  +'body.ui2:not(.calm) #micSay,body.ui2:not(.calm) #fthS{bottom:var(--bbh,96px)!important}body.ui2:not(.calm) #phW{bottom:calc(var(--bbh,96px) + 32px)}'
+  +'body.ui2:not(.calm) #micSay,body.ui2:not(.calm) #fthS{bottom:var(--bbh,96px)!important}body.ui2:not(.calm) #phW{bottom:var(--bbh,96px)}'
   +'body.ui2.fthb #fthB:not([hidden]){'+LINE+';padding:0;display:flex;align-items:center;gap:8px;font-size:15.5px;line-height:1.3}body.ui2.fthb #fthB>span{flex:1;min-width:0;text-align:start}body.ui2.fthb #fthB div{margin:0;gap:6px;flex:none}body.ui2.fthb #fthB button{flex:none;min-height:38px;padding:0 10px;font-size:15px;white-space:nowrap}body.ui2.fthb #fthS:not([hidden]){left:8px!important;bottom:calc('+S+' + 44px)!important}'
-  +'body.ui2>#lsbar,body.ui2>#fwBar{inset-inline:0;bottom:calc(var(--bbh,0px) + 30px);border-radius:0;border-width:1px 0 0;box-shadow:none;padding:2px 8px}'+C+'>#lsbar,'+C+'>#fwBar{bottom:'+S+';border:0;height:44px;box-sizing:border-box}'+C+'>#lsbar button,'+C+'>#fwBar button{min-height:38px}'+C+'.lsn>#pslide{visibility:hidden}'
-  +'body.ui2.scrl>#pslide:not(.pup){bottom:0;height:calc(44px + '+S+');padding-bottom:'+S+';background:#fff;box-sizing:border-box}'; document.head.append(st); }
+  +'body.ui2>#lsbar,body.ui2>#fwBar{inset-inline:0;bottom:var(--bbh,0px);border-radius:0;border-width:1px 0 0;box-shadow:none;padding:2px 8px}'+C+'>#lsbar,'+C+'>#fwBar{bottom:'+S+';border:0;height:44px;box-sizing:border-box}'+C+'>#lsbar button,'+C+'>#fwBar button{min-height:38px}'+C+'.lsn #pslide{visibility:hidden}'
+  +(N=>  // the two rows (Dec 24): 34 + 48 px and their edges
+    '.mbar[hidden]{display:none!important}'+N+' .dock{background:#fff;border-top:1px solid #dfe9e2;border-radius:14px 14px 0 0;box-shadow:0 -2px 10px rgba(0,0,0,.06);pointer-events:auto;padding:3px 0 '+S+'}'
+    +N+' .dock .dtop{max-width:640px;margin:0 auto;padding:0 8px;min-height:34px;gap:6px;flex-wrap:nowrap;align-items:center;justify-content:space-between}'+N+' .dock .dtop[data-two]{flex-wrap:wrap;justify-content:center;row-gap:3px}'
+    +N+' .dock .bbar{border:0;box-shadow:none;border-radius:0;background:none;padding:0 4px 1px;align-items:center;gap:0}'
+    +N+' .dock .bb{min-height:48px;height:48px;padding:2px 0;gap:1px;font-size:12.5px;line-height:1.3;border-radius:10px;justify-content:center;width:auto;max-width:none;background:none;border:0;color:#2d5a3d;font-weight:700;overflow:visible}'+N+' .dock .bb[aria-pressed=true]{background:#e3f2e8}'+N+' .dock .bb svg{width:22px;height:22px;flex:none}'+N+' .dock .bb.mbm{flex:1.3 1 0;color:#17603a}'+N+' .dock .bb.mbm span{max-width:100%;overflow:hidden;text-overflow:ellipsis}'
+    +N+' .dock .fab{width:46px;height:46px;min-height:0;margin:0 5px;border:0;padding:0;display:grid;place-items:center;box-shadow:none}'+N+' .dock .fab .ic{width:25px;height:25px}'
+    +N+' #pinfo{order:0;flex:none;width:auto;margin:0;padding:0 9px;height:32px;min-height:0;gap:7px;flex-wrap:nowrap;white-space:nowrap;font-size:14px;line-height:30px;border:1px solid #cfe3d6;border-radius:16px;background:#f4faf6}'+N+' #pinfo i,'+N+' #pinfo .surw{display:none}'+N+' #pinfo span:nth-of-type(3):not(:last-of-type){display:none}'+N+' #pinfo span:nth-of-type(n+2){border-inline-start:1.5px solid #c9d8cf;padding-inline-start:7px;line-height:16px}'
+    +N+' #pinfo:not([data-fit="0"]) span:nth-of-type(2):not(:last-of-type){display:none}'+N+' #pinfo[data-fit="2"] span:first-of-type:not(:last-of-type),'+N+' #pinfo[data-fit="3"] span:first-of-type:not(:last-of-type){display:none}'+N+' #pinfo[data-fit="2"] span:last-of-type,'+N+' #pinfo[data-fit="3"] span:last-of-type{border:0;padding:0}'
+    +N+' .dock .dtop>#hud{order:1;height:32px;padding:0 8px;gap:6px;border-radius:10px;border-inline-start-width:5px}'+N+' .dock #hud b{font-size:17px}'+N+' .dock #hud .hl{font-size:14px;gap:8px}'+N+' .dock .dtop>#hintBtn{order:2;height:32px;min-height:32px;padding:0 11px;font-size:14.5px;white-space:nowrap}'
+    +N+' .dock .dtop>#fwHl{order:3;flex:none!important;gap:4px!important}'+N+' #fwHl button{min-height:32px!important;height:32px;padding:0 10px!important;font-size:14.5px!important;line-height:30px!important;white-space:nowrap}'
+    +N+' .dock .dtop>#pslide.pfix{order:4;position:relative;inset:auto;bottom:auto;flex:1 1 0;min-width:120px;height:34px;padding:0 4px 0 38px;box-shadow:none;background:none;z-index:1}'+N+' #pslide.pfix input{height:34px}'+N+' #pslide .asSl{left:0;width:34px;height:34px;min-height:0}'+N+' #pslide .pbub{margin-right:4px}'
+    +N+'.live #pslide.pfix,'+N+'.live #pinfo,'+N+'.hidt #pslide.pfix{display:none}'
+    +'@media(max-height:500px) and (min-width:600px){'+N+' .dock{display:flex;align-items:center}'+N+' .dock .dtop{flex:1 1 0;min-width:0;margin:0}'+N+' .dock .bbar{flex:0 0 380px;margin:0}}')('body.ui2.imm:not(.calm)')
+  // every list whole on a short phone too (his words Dec 24 «كل الاختيارات ماتكونش محتاجة scroll»): its rows draw closer, nothing is taken out
+  +'body.ui2 #idx .tabs button{white-space:nowrap}@media(max-width:380px){body.ui2 #idx .tabs{gap:5px}body.ui2 #idx .tabs button{padding:4px 9px}}'
+  +'@media(max-height:780px){#fwPlan input:not([type=checkbox]):not([type=radio]),#fwPlan select{min-height:36px!important;height:36px;padding-top:2px!important;padding-bottom:2px!important}#fwPlan .top{padding-top:5px;padding-bottom:5px}#fwPlan .bd{zoom:.92}}@media(max-height:660px){#fwPlan .bd{zoom:.86}}@media(max-height:780px){body.ui2 #toolsD.thome #tHome{gap:5px;padding:8px 12px 6px}body.ui2 #toolsD .tgo{min-height:50px;padding:5px 12px}body.ui2 #toolsD .tgo small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12.5px;line-height:1.35}body.ui2 #toolsD .tgo b{font-size:15.5px;line-height:1.4}'
+  +'#qirD .top{padding:5px 12px 0!important}#qirD .top button{min-height:34px;padding:2px 12px}body.ui2 #qirD .qirL{max-height:calc(100dvh - 54px);padding:2px 10px 8px}body.ui2 #qirD .qirL h3{margin:3px 0 2px;font-size:14.5px}body.ui2 #qirD .qirL .qgr{gap:4px}body.ui2 #qirD .qirL .qgr>.qd>summary{min-height:36px;padding:3px 8px;font-size:13px;line-height:1.25}body.ui2 #qirD .qirL>.qi{padding:4px 12px;margin:4px 0;font-size:14px}body.ui2 #qirD .qirL .qgr>.qd .qi{padding-top:4px;padding-bottom:4px;font-size:14px;line-height:1.35}body.ui2 #qirD .qirL .qgr>.qd .qgi.two .qi{padding:1px 6px;font-size:12.5px;line-height:1.2;min-height:30px}'
+  +'body.ui2 #idx .top{padding:5px 12px}body.ui2 #idx .tabs button{min-height:34px}body.ui2 #idx .body{padding:4px 10px 6px}body.ui2 #idx .ixgr{gap:3px}body.ui2 #idx .c6 .ixg{padding:2px}}'
+  +'body.ui2.scrl.calm #pslide{bottom:0;height:calc(44px + '+S+');padding-bottom:'+S+';background:#fff;box-sizing:border-box}'; document.head.append(st); }
 // the same slider for another reader (the library's mushafs.js): UI2.slider({max, value, label:n=>'سورة …، صفحة …', go:n=>{…}})
 // gives {el, set(value,max), remove()} (o.parent: where to put it, e.g. the reader's own dialog, which covers the body); page 1 is on the right, as in the main page; while it is dragged no touch shows or hides the bars
 window.UI2.slider=o=>{ const w=document.createElement('div'); w.className='pslide pfix pext'; w.innerHTML='<input type="range" min="1" step="1" aria-label="الانتقال إلى صفحة"><div class="pbub" hidden></div>';

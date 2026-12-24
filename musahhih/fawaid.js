@@ -583,13 +583,13 @@ if(!addButtons()) document.addEventListener('DOMContentLoaded',addButtons);
 setTimeout(addButtons,1500);
 
 // ---------- الإخفاء المتدرّج (كبرنامج «بركة»): يظهر اختيار الدرجة تحت الصفحة ما دام النص مخفيًّا ----------
-const HL=[['full','إخفاء كامل'],['faint','نص باهت'],['first','أوائل الكلمات']];
+const HL=[['full','كامل','إخفاء كامل'],['faint','باهت','نص باهت'],['first','أوائل','أوائل الكلمات']];
 function hideLevels(){ const btn=document.getElementById('hideBtn'), top=document.querySelector('.dock .dtop'); if(!btn||!top) return false;
   if(document.getElementById('fwHl')) return true; style();
   const bar=document.createElement('div'); bar.id='fwHl'; bar.setAttribute('role','group'); bar.setAttribute('aria-label','درجة الإخفاء');
   bar.style.cssText='display:flex;gap:6px;justify-content:center;flex:1 1 100%';
   const cur=()=>{ try{ return localStorage.getItem('mus.hideLvl')||'full'; }catch(e){ return 'full'; } };
-  const draw=()=>{ bar.innerHTML=HL.map(([k,t])=>'<button type="button" data-l="'+k+'" aria-pressed="'+(cur()===k)+'" style="font:inherit;font-size:15px;padding:6px 12px;border-radius:18px;border:1px solid '+(cur()===k?'var(--green)':'#cfe3d6')+';background:'+(cur()===k?'var(--green)':'#f4faf6')+';color:'+(cur()===k?'#fff':'#1f5f35')+'">'+t+'</button>').join(''); };
+  const draw=()=>{ bar.innerHTML=HL.map(([k,t,n])=>'<button type="button" aria-label="'+n+'" title="'+n+'" data-l="'+k+'" aria-pressed="'+(cur()===k)+'" style="font:inherit;font-size:15px;padding:6px 12px;border-radius:18px;border:1px solid '+(cur()===k?'var(--green)':'#cfe3d6')+';background:'+(cur()===k?'var(--green)':'#f4faf6')+';color:'+(cur()===k?'#fff':'#1f5f35')+'">'+t+'</button>').join(''); };
   bar.onclick=e=>{ const b=e.target.closest('[data-l]'); if(!b) return; try{ localStorage.setItem('mus.hideLvl',b.dataset.l); }catch(x){} draw(); try{ C().redraw(); }catch(x){} };
   const sync=()=>{ bar.style.display=btn.getAttribute('aria-pressed')==='true'?'flex':'none'; };
   draw(); sync(); top.appendChild(bar); new MutationObserver(sync).observe(btn,{attributes:true,attributeFilter:['aria-pressed']}); return true; }

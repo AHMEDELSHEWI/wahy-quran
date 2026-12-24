@@ -24,7 +24,7 @@ const IT={
   ruways:['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','رواية روح، وبالهامش ما خالفه فيه رويس',1],
   hafs:['201910xxxxxxxxxxxxxxxxxxxxxx016_1332','رواية حفص، وبالهامش رواية شعبة',0],   // only under the Taysir file of Hafs, while it is on its way (Dec 24)
   khalaf_al_ashir:['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','رواية حفص، وبالهامش قراءة خلف العاشر',1]};
-let M=null, LD=null; const ready=(async()=>{ for(let n=0;!M&&n<4;n++) try{ if(n) await new Promise(r=>setTimeout(r,1500*n)); M=(await (await fetch('data/mushafs.json?v=7')).json()).items; }catch(e){} M=M||{}; try{ LD=await (await fetch('data/library.json?v=9')).json(); }catch(e){ LD={}; } })();
+let M=null, LD=null, TR=null; const TQ=fetch('data/riwtrim.json?v=1').then(x=>x.json()).catch(()=>null); const ready=(async()=>{ for(let n=0;!M&&n<4;n++) try{ if(n) await new Promise(r=>setTimeout(r,1500*n)); M=(await (await fetch('data/mushafs.json?v=7')).json()).items; }catch(e){} M=M||{}; try{ TR=await TQ; }catch(e){} try{ LD=await (await fetch('data/library.json?v=9')).json(); }catch(e){ LD={}; } })();
 let RO=null; const riw=()=>{ if(RO) return RO; try{ return localStorage.getItem('mus.riw')||'hafs'; }catch(e){ return 'hafs'; } };
 const BASE={'bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334':'رواية ورش','bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333':'رواية قالون','20191016_20191016_1330':'رواية البزي','zzzzzzzzzzzzzzzzzzzzz16_20191016_1331':'رواية الدوري عن أبي عمرو',
   '20191016_20191bbbbbbbbbbbbbbbbbbbbbb':'رواية هشام','201910xxxxxxxxxxxxxxxxxxxxxx016_1332':'رواية حفص','mashaf-khalf-an-hamzat-min-alshshatibia-hd':'رواية خلف عن حمزة','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz':'رواية أبي الحارث',
@@ -111,5 +111,10 @@ function frontLabel(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); retu
 function lay(p,rk){ if(rk){ RO=rk; try{ return lay(p); }finally{ RO=null; } } const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null||p<1) return null; return {key:c.id+':'+n,arch:[c.id,n],urls:[],margin:c.margin}; }
 // a small copy of the page (about 500 px): the archive makes it in a second or two, and it holds the page's place until the full one comes
 function small(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n==null?'':pg(c,n,500); }
-window.RiwPage={ready,cur,lay,small,tay,tayAlt,hasTay,taysirPage,tshift,has:r=>!!(r!=='hafs'&&IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
+// the page without its empty margins (his ask Dec 24: «كبر حجم صفحة المصحف»): the part of the picture that holds everything printed on it, the
+// margin's readings included, as [left, top, right, bottom] shares. Measured on all 604 pages of each volume (data/riwtrim.json: w, h = the size kept for
+// the whole volume so that the script stays one size from page to page; x = where it stands on each page; e = the few pages that need more room)
+function trim(p){ const c=cur(), t=c&&TR&&TR[c.id]; if(!t||!(p>=1&&p<=604)) return null; if(t.e[p]) return t.e[p]; const s=t.x.substr((p-1)*4,4), x=parseInt(s.slice(0,2),36)/1000, y=parseInt(s.slice(2),36)/1000; return [x,y,x+t.w,y+t.h]; }
+const shape=()=>{ const c=cur(), t=c&&TR&&TR[c.id]; return t&&t.a||0; };   // the usual width of the volume's pictures over their height
+window.RiwPage={ready,trim,shape,cur,lay,small,tay,tayAlt,hasTay,taysirPage,tshift,has:r=>!!(r!=='hafs'&&IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
 })();

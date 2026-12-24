@@ -29,19 +29,22 @@
 #mrD .mv.zoom{display:block;touch-action:pan-x pan-y}#mrD .mv.zoom img,#mrD .mv.zoom canvas{max-width:none;max-height:none;margin:0}
 #mrD .ms{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:#34443b;pointer-events:none;padding:0 18px;text-align:center;line-height:1.7}
 #mrD .mb{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #e3e0d6;background:#fbfaf6}
-#mrD .mv canvas.hmc{position:absolute;max-width:none;max-height:none!important;margin:0;pointer-events:none}#mrD .mb{flex-wrap:wrap}#mrD .mb .hb{flex:0 0 100%}#mrY{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;background:#fff;border:1px solid #cfd8d2;border-radius:10px;padding:8px 14px;font-size:15px;z-index:4;white-space:nowrap}
-#mrD .mb .pn{flex:1;text-align:center;font-size:16px;font-weight:600}
-#mrD .mh,#mrD .mi,#mrD .mb{position:absolute;left:0;right:0;z-index:3}#mrD .mh{top:0}#mrD .mi{top:53px;background:#fbfaf6}#mrD .mi:empty{display:none}#mrD .mb{bottom:0}
-#mrD:not(.bars) .mh,#mrD:not(.bars) .mi,#mrD:not(.bars) .mb{visibility:hidden}
+#mrD .mv canvas.hmc{position:absolute;max-width:none;max-height:none!important;margin:0;pointer-events:none}#mrY{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;background:#fff;border:1px solid #cfd8d2;border-radius:10px;padding:8px 14px;font-size:15px;z-index:4;white-space:nowrap}
+#mrD .mb .pn{flex:1;text-align:center;font-size:15px;font-weight:600}
+/* every button in one place at the bottom (his words Dec 24 2026 «خلي الاختيارات كلها قريبة من بعض»): the page line, the slider, then two small rows */
+#mrD .mbx{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#fff;border-top:1px solid #dfe9e2;border-radius:14px 14px 0 0;box-shadow:0 -2px 10px rgba(0,0,0,.06);padding:2px 6px calc(3px + env(safe-area-inset-bottom))}
+#mrD .mbx .mi{border:0;padding:2px 4px;font-size:14px;line-height:22px;flex-wrap:nowrap;white-space:nowrap}#mrD .mbx .mi:empty{display:none}#mrD .mbx .mh,#mrD .mbx .mb{border:0;background:none;padding:2px 0;gap:5px;flex-wrap:nowrap}
+#mrD .mbx .mh{padding-top:32px}#mrD .mbx .b{min-height:36px;height:36px;padding:0 9px;font-size:14px;white-space:nowrap}#mrD .mbx .mh b{text-align:center;font-size:14px}#mrD .mbx .hb{flex:none}
+#mrD:not(.bars) .mbx{visibility:hidden}
 #mrD .mv{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 44px)}
 #mrJ{border:1px solid #cfd8d2;border-radius:14px;padding:14px;max-width:420px;width:92vw;background:#fff;color:#1d2b24}#mrJ::backdrop{background:rgba(0,0,0,.25)}
 #mrJ label{display:block;margin:10px 0 4px;font-size:14px;color:#0F6B4A}#mrJ select,#mrJ input{font:inherit;font-size:16px;width:100%;padding:8px;border:1px solid #cfd8d2;border-radius:10px;background:#fff}
 #mrJ .r{display:flex;gap:8px;margin-top:12px}#mrJ .r button{flex:1}`;
   document.head.appendChild(css);
   const W=document.createElement('div'); W.id='mrD'; W.setAttribute('role','dialog'); W.setAttribute('aria-label','قارئ المصحف'); W.dir='rtl';
-  W.innerHTML='<div class="mh"><button class="b" id="mrX">✕ إغلاق</button><b id="mrT"></b><button class="b" id="mrF" title="الملف كاملًا بمقدمته وملاحقه">الملف كاملًا</button></div>'
-   +'<div class="mi" id="mrI"></div><div class="mv" id="mrV"><div class="ms" id="mrS"></div></div>'
-   +'<div class="mb"><button class="b hb" id="mrH" hidden>إخفاء النص</button><button class="b" id="mrP">‹ السابقة</button><button class="b pn" id="mrN" aria-label="انتقل إلى صفحة أو سورة أو جزء"></button><button class="b" id="mrZ" aria-label="تكبير">🔍</button><button class="b" id="mrG">التالية ›</button></div>';
+  W.innerHTML='<div class="mv" id="mrV"><div class="ms" id="mrS"></div></div><div class="mbx"><div class="mi" id="mrI"></div>'
+   +'<div class="mh"><button class="b" id="mrX">✕ إغلاق</button><b id="mrT"></b><button class="b hb" id="mrH" hidden>إخفاء النص</button><button class="b" id="mrF" title="الملف كاملًا بمقدمته وملاحقه">الملف كاملًا</button></div>'
+   +'<div class="mb"><button class="b" id="mrP">‹ السابقة</button><button class="b pn" id="mrN" aria-label="انتقل إلى صفحة أو سورة أو جزء"></button><button class="b" id="mrZ" aria-label="تكبير">🔍</button><button class="b" id="mrG">التالية ›</button></div></div>';
   document.body.appendChild(W);
   const J=document.createElement('dialog'); J.id='mrJ'; J.setAttribute('aria-label','انتقل إلى صفحة'); J.dir='rtl';
   J.innerHTML='<b style="font-size:17px;color:#0F6B4A">انتقل إلى</b><label for="mrJp">رقم الصفحة (١–٦٠٤)</label><input id="mrJp" type="number" min="1" max="604" inputmode="numeric">'
@@ -73,9 +76,10 @@
 
   // where the page is: the same line as the main mushaf
   // the slider stands over the bottom bar when it shows, and the page is drawn in whole between the bars, never under them (his pictures Dec 24); at rest it has the screen again
-  let SL=null; const slpos=()=>{ const on=W.classList.contains('bars'), mb=W.querySelector('.mb'), mi=$('mrI'), V=$('mrV'), bh=on&&mb?mb.offsetHeight:0, th=on?W.querySelector('.mh').offsetHeight:0; if(mi) mi.style.top=th?th+'px':''; if(SL) SL.el.style.bottom=bh?(bh+4)+'px':'';
-    if(!V) return; const t=th?(th+(mi?mi.offsetHeight:0))+'px':'', b=bh?(bh+38)+'px':''; if(V.style.paddingTop===t&&V.style.paddingBottom===b) return; V.style.paddingTop=t; V.style.paddingBottom=b; const o=V.querySelector('img,canvas:not(.hmc)'); if(o) zfit(o); try{ hplace(); }catch(e){} };
-  new MutationObserver(slpos).observe(W,{attributes:true,attributeFilter:['class']}); window.addEventListener('resize',slpos); if(window.ResizeObserver){ const o=new ResizeObserver(slpos); o.observe($('mrI')); o.observe(W.querySelector('.mb')); }
+  let SL=null, BH=0; const slpos=()=>{ const on=W.classList.contains('bars'), bx=W.querySelector('.mbx'), V=$('mrV'), bh=on&&bx?bx.offsetHeight:0; if(SL) SL.el.style.bottom=bh?(innerHeight-W.querySelector('.mh').getBoundingClientRect().top-32)+'px':'';
+    if(!V) return; if(bh) BH=bh; const o0=V.querySelector('img,canvas:not(.hmc)'), nw=o0&&(o0.naturalWidth||o0.width), nh=o0&&(o0.naturalHeight||o0.height), stay=!bh&&BH&&nw&&Z<=1&&V.clientWidth*nh/nw<=innerHeight-BH-2;   /* a page that ends above the buttons does not move when they come and go */
+    const b=bh||stay?((bh||BH)+2)+'px':''; if(V.style.paddingBottom===b) return; V.style.paddingBottom=b; const o=V.querySelector('img,canvas:not(.hmc)'); if(o) zfit(o); try{ hplace(); }catch(e){} };
+  new MutationObserver(slpos).observe(W,{attributes:true,attributeFilter:['class']}); window.addEventListener('resize',slpos); if(window.ResizeObserver){ const o=new ResizeObserver(slpos); o.observe($('mrI')); o.observe(W.querySelector('.mbx')); }
   const slab=n=>{ let s=''; try{ const d=gD(), a=d&&X().ayahsOfPage(n)[0]; if(a) s='سورة '+d.names[a.s-1]+'، '; }catch(e){} return s+'صفحة '+ARN(n); };   /* the surah only where this book's page map is known (every book here is mapped to the Madinah pages) */
   function where(p){ let s='', j=1; while(j<30&&JUZ[j]<=p) j++;
     try{ const d=gD(); const a=d&&X().ayahsOfPage(p)[0]; if(a) s='سورة '+d.names[a.s-1]; }catch(e){}
@@ -194,7 +198,7 @@
     // any sideways movement of the finger, light or long, turns the page (his words Dec 24); the page follows it, and the new one comes in from the other side
     if(PT){ let IN=null; const w=()=>V.clientWidth, land=()=>{ const q=IN; IN=null; if(q){ clearTimeout(q.t); V.style.transform=''; } return q; };
       new MutationObserver(L=>{ if(L.some(m=>m.addedNodes.length||m.removedNodes.length)) V.classList.remove('turning'); if(!IN||!L.some(m=>[...m.addedNodes].some(n=>/^(IMG|CANVAS)$/.test(n.tagName)&&!n.classList.contains('hmc')))) return; const q=land(); if(V.animate) V.animate([{transform:'translateX('+(-q.d*w()+q.x)+'px)'},{transform:'none'}],{duration:170,easing:'cubic-bezier(.2,.7,.3,1)'}); }).observe(V,{childList:true});
-      PT.swipe(V,{ta:0,zones:[W.querySelector('.mh'),W.querySelector('.mb')],el:()=>{ if(IN) land(); return V; },can:d=>!PINCH&&ZEND<Date.now()-300&&pg+d>=1-FRN()&&pg+d<=604,go:(d,x)=>{ W.classList.remove('bars'); land(); IN={d,x,t:setTimeout(()=>{ const q=land(); if(!q||!V.querySelector('img,canvas')) return; if(!$('mrS').textContent) $('mrS').textContent='جارٍ فتح الصفحة…'; if(V.classList.contains('turning')) return; V.classList.add('turning'); if(V.animate) V.animate([{transform:'translateX('+(-q.d*w()+q.x)+'px)'},{transform:'none'}],{duration:150,easing:'cubic-bezier(.2,.7,.3,1)'}); },120)}; V.style.transform=x?'translateX('+x+'px)':''; show(pg+d); }}); }
+      PT.swipe(V,{ta:0,zones:[W.querySelector('.mbx')],el:()=>{ if(IN) land(); return V; },can:d=>!PINCH&&ZEND<Date.now()-300&&pg+d>=1-FRN()&&pg+d<=604,go:(d,x)=>{ W.classList.remove('bars'); land(); IN={d,x,t:setTimeout(()=>{ const q=land(); if(!q||!V.querySelector('img,canvas')) return; if(!$('mrS').textContent) $('mrS').textContent='جارٍ فتح الصفحة…'; if(V.classList.contains('turning')) return; V.classList.add('turning'); if(V.animate) V.animate([{transform:'translateX('+(-q.d*w()+q.x)+'px)'},{transform:'none'}],{duration:150,easing:'cubic-bezier(.2,.7,.3,1)'}); },120)}; V.style.transform=x?'translateX('+x+'px)':''; show(pg+d); }}); }
     let e0=0; V.addEventListener('pointerdown',e=>{ if(PT&&e.pointerType!=='mouse') return; if(PINCH||(e.pointerType==='mouse'&&e.button!==0)) return; x0=e.clientX; y0=e.clientY; t0=Date.now(); const m=V.scrollWidth-V.clientWidth; e0=Z<=1||m<=2?3:(V.scrollLeft<=2?1:V.scrollLeft>=m-2?2:0); });
     V.addEventListener('pointerup',e=>{ if(x0==null) return; const dx=e.clientX-x0, dy=e.clientY-y0; x0=null; if(PINCH||ZEND>Date.now()-400) return; if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-t0<900){ const nx=dx>0; if(e0===3||(nx&&e0===1)||(!nx&&e0===2)) show(pg+(nx?1:-1)); } });
     V.addEventListener('pointercancel',()=>{ x0=null; });
