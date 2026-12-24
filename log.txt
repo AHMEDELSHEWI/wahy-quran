@@ -1,0 +1,17 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+blank browser                      renderer anon/shared/peak MB 30/0/145 | all anon 283
+just open                          renderer anon/shared/peak MB 112/4/255 | all anon 372
+page on the screen                 renderer anon/shared/peak MB 291/5/486 | all anon 556
+heap [79,97]
+highest while the engine opens 328
+engine open                        renderer anon/shared/peak MB 325/5/480 | all anon 636
+after the pages near were saved    renderer anon/shared/peak MB 330/3/533 | all anon 673
+after a clean-up                   renderer anon/shared/peak MB 278/3/533 | all anon 601
+highest during the session 373 {"at":1798077891865,"dev":{"cores":4,"ram":16,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","os":"","model":"","chrome":"159","app":false,"free":10737418240,"used":106899991},"rtf":0.0876392857142855,"live":{"late":0.7443000000000035,"slow":2.8241999999999967,"look":3.1733999999999942,"words":20,"judged":20,"right":20},"open":0.7892999999999957,"mem":108724224,"riw":"hafs"}
+after the session                  renderer anon/shared/peak MB 296/4/475 | all anon 511
+
+ceiling 650 MB:  DIED 
+    CLOSED
+ceiling 600 MB:  DIED 
+    CLOSED
