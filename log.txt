@@ -1,0 +1,8 @@
+old kept after 1715 shell-v913
+  FAIL the old one has it not 
+new kept after -1 shell-v913
+  ok   page kept 
+  ok   the sheet opens 
+  ok   its file is saved for no internet 
+errors: none
+FAILED: 1
