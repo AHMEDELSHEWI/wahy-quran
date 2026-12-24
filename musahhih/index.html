@@ -2447,7 +2447,7 @@ async function startLive0(){ hush('mic'); const PH=window.Phone;
   const prior=ayat.indexOf(sel&&pageOf(sel)===page?sel:ayahsOfPage(page)[0]); LIVEPG=0;   // the page he is on, not an ayah picked earlier on another page
   const NI=EXTRA.length===2?ayat.length:-1, NB=EXTRA.length===2?ayat.length+1:-1; PRE={}; drawPre();
   const tr=new Engine.Tracker({ayat:TAY,vocab:D.vocab,run:runModel,locator:LOC,prior,isti:NI,basm:NB});
-  live={stream,ac,proc,tr,fd:PH.feeder(tr),quiet:PH.mode()==='after',looks:0,busy:false,timer:0,stopping:false,lags:[]}; HOLD=null; if(PH.strong()) ear2();
+  live={stream,ac,proc,tr,fd:PH.feeder(tr,PH.mode()==='after'),quiet:PH.mode()==='after',looks:0,busy:false,timer:0,stopping:false,lags:[]}; HOLD=null; if(PH.strong()) ear2();
   // a call or another program took the microphone: the session ends and says so, instead of listening to nothing
   { const L=live; for(const k of stream.getAudioTracks()) k.onended=()=>{ if(live===L&&!L.stopping) stopLive().then(()=>{ $('lst').textContent='خطأ أثناء الاستماع: انقطع الميكروفون. اضغط الزر لتكمل.'; }); }; }
   clearMarks(false);
@@ -2541,7 +2541,7 @@ async function stopLive0(){
   try{ if(L.proc) L.proc.disconnect(); L.stream.getTracks().forEach(t=>t.stop()); L.ac.close(); }catch(e){}
   $('mic').textContent='…'; $('lst').textContent='أُكمل تصحيح آخر ما قرأته…';
   // a phone that was behind catches up with the whole of what he read, and says how far it has gone; he may stop it and take what is done
-  const T0=performance.now(), left=()=>L.fd.back+1.4*L.looks; let all=left(); const tell=()=>{ all=Math.max(all,left()); if(performance.now()-T0>1200) Phone.progress(all-left(),all,()=>{ L.enough=true; }); }, tick=setInterval(tell,500);
+  const T0=performance.now(), left=()=>L.fd.back*3.1+L.looks*1.4; let all=left(); const tell=()=>{ all=Math.max(all,left()); if(performance.now()-T0>1200) Phone.progress(all-left(),all,()=>{ L.enough=true; }); }, tick=setInterval(tell,500);
   try{ while(L.busy&&!L.enough) await new Promise(r=>setTimeout(r,60)); L.busy=true;
     for(let n=0;(L.fd.left>0)&&!L.enough;){ const e0=L.tr.stream.end, b0=L.fd.left; const r=await L.tr.step(false); L.fd.seen(r,e0); handleStep(r); if(L.fd.left<b0) n=0; else if(++n>6) break; }
     if(L.tr.mode==='track'&&!L.enough){ const r=await L.tr.step(true); L.fd.seen(null,L.tr.stream.end); handleStep(r);
