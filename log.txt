@@ -1,0 +1,5 @@
+ok   the page after a turn is where the page before it was [[2,90,380,524],[2,90,380,525],152]
+strip [["pic cut",368,508],["pic cut",368,508],["pic cut",368,508]]
+ok   whole after the scroll [2,90,380,525]
+errors: none
+FAILED: 0
