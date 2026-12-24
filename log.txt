@@ -1,0 +1,11 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+quota 100 ms 47375 {"at":1798080686046,"dev":{"cores":4,"ram":16,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","os":"","model":"","chrome":"159","app":false,"free":10737418240,"used":2109},"rtf":0.05572142857142483,"live":{"late":0.5361999999999547,"slow":2.3912999999999887,"look":1.4618999999999651,"words":20,"judged":20,"right":20},"open":0.5998999999999651,"mem":108724224,"riw":"hafs"}
+642,642,790
+
+quota 50 ms 63000 {"at":1798080737643,"dev":{"cores":4,"ram":16,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","os":"","model":"","chrome":"159","app":false,"free":10737418240,"used":2109},"rtf":0.32101785714285713,"live":{"late":1.0384374999999935,"slow":3.509799999999988,"look":3.1089000000000233,"words":20,"judged":20,"right":20},"open":4.192,"mem":108789760,"riw":"hafs"}
+642,642,790
+
+quota 25 ms 89706 {"at":1798080807087,"dev":{"cores":4,"ram":16,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","os":"","model":"","chrome":"159","app":false,"free":10737418240,"used":2111},"rtf":0.6394714285714311,"live":{"late":3.268400000000023,"slow":6.501400000000023,"look":7.21270000000007,"words":20,"judged":20,"right":20},"open":8.198,"mem":108789760,"riw":"hafs"}
+642,642,790
+
