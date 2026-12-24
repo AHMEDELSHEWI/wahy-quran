@@ -88,7 +88,7 @@
     const gp=13, T=L.reduce((s,e)=>s+e.w+gp,-gp), room=x1-x0-60, f=Math.min(1,room/T), c=Math.min(x1-30-T*f/2,Math.max(x0+30+T*f/2,W/2)); let x=T/2, g=''; for(const e of L){ g+=e.put(x,0); x-=e.w+gp; }
     return '<g transform="translate('+c.toFixed(1)+' '+yc.toFixed(1)+') scale('+f.toFixed(3)+')">'+g+'</g>'; }
   const SZ=0.185;
-  async function page(p,ratio,bare){ const o=await layout(p,ratio), [NG,BD,CS,SG]=await Promise.all([names(),o.heads.length?band():null,o.op?art('open'):null,o.op||!signs(p)?null:art('signs')]), sur=o.heads.some(h=>h.t==='S');
+  async function page(p,ratio,bare){ const o=await layout(p,ratio), [NG,BD,CS,SG]=await Promise.all([names(),o.heads.length?band():null,o.op?art('open').catch(()=>null):null,o.op||!signs(p)?null:art('signs').catch(()=>null)]), sur=o.heads.some(h=>h.t==='S');
     let h='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+Math.round(o.H)+'" viewBox="0 0 '+W+' '+o.H.toFixed(2)+'"><defs>'+(o.css?'<style>'+o.css+'</style>':'')+'<g id="ay">'+AYAH+'</g>'+(sur?'<g id="band">'+BD.g+'</g>':'')+(CS?CS.g:'')+'</defs><rect width="100%" height="100%" fill="#fff"/>';
     if(o.op){ const y0=o.heads[0].y0, y1=o.H-300*CR-22, a=26, b=W-26; // the frame of the opening pages
       const top=y0+BH-6, hf=y1-top, n=Math.max(3,Math.round(hf/96)), box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y.toFixed(1)+'" width="'+w+'" height="'+h.toFixed(1)+'" fill="'+c+'"/>', GO='#b58a35', DK='#10182f';
