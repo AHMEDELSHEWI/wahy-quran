@@ -39,7 +39,7 @@
   const OPEN={}, b64=u=>{ let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s); };
   const foot=nm=>(W,y)=>'<text x="'+(W-34)+'" y="'+(y+11).toFixed(1)+'" direction="rtl" text-anchor="start" xml:lang="ar" font-family="system-ui,\'Noto Naskh Arabic\',sans-serif" font-size="33" fill="#555">رواية '+nm+'، لم يراجعها شيخ بعد</text>';
   function open(key){ const c=LIST[key]; if(!c) return Promise.reject(new Error('riw1405')); const e=OPEN[key]; if(e) return e.q; const o=OPEN[key]={}, get=async u=>{ const r=await fetch(u); if(!r.ok) throw new Error('http '+r.status); return r; };
-    o.q=Promise.all([get(c.data).then(r=>r.json()),get(c.font).then(r=>r.arrayBuffer())]).then(async([D,B])=>{ const F=await new FontFace(c.family,B.slice(0)).load(); document.fonts.add(F);
+    o.q=Promise.all([get(c.data).then(r=>r.json()),get(c.font).then(r=>r.arrayBuffer())]).then(async([D,B])=>{ const F=await new FontFace(c.family,B.slice(0)).load(); document.fonts.add(F); o.D=D;
       return o.v=G0.Vec1405.make(words(D,{foot:foot(c.nm),css:'@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}'})); }).catch(x=>{ delete OPEN[key]; throw x; });
     return o.q; }
   const has=k=>!!(LIST[k]&&G0.Vec1405&&G0.Vec1405.ok);
@@ -51,4 +51,6 @@
   V.ready=(...a)=>{ const c=k(); if(!c) return O.ready(...a); const v=OPEN[c]&&OPEN[c].v; return v?v.ready(...a):null; };
   V.trim=(...a)=>{ O.trim(...a); for(const c in OPEN) if(OPEN[c].v) OPEN[c].v.trim(...a); };
   V.rk=()=>k()||'hafs';
+  // a word that the rawi has otherwise than Hafs, written in his own font (the word sheets, whose books follow Hafs): '' where the two agree
+  R.word=(s,a,w)=>{ const c=k(), e=c&&OPEN[c]&&OPEN[c].D&&OPEN[c].D.words[s+':'+a+':'+w]; return e?'<span style="font-family:\''+LIST[c].family+'\'">'+e.t+'</span>':''; };
 })(typeof window!=='undefined'?window:globalThis);
