@@ -1,0 +1,7 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+left alone at opening {"ready":false,"worker":false,"live":false,"heard":0,"back":0,"at":"","net":false,"open":0,"mem":0,"riw":"hafs"}
+sheet 1
+phN 412/412
+live after 821 mark left null null
+fell 
