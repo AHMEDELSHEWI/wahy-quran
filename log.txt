@@ -1,0 +1,30 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+total 39.7
+   13.9 349577 array
+    8.4 553371 object Array
+    6.1 86759 string
+    3.3 813 native system / ExternalStringData
+    0.8 19292 code
+    0.5 16007 object Object
+    0.4 3375 native blink::ImmutableCSSPropertyValueSet
+    0.3 6006 object shape
+    0.3 944 native blink::HeapHashTableBacking<blink::HashT
+    0.3 9313 closure
+    0.3 4138 native system / FunctionTemplateInfo
+    0.2 2274 native blink::UniqueElementData
+    0.2 1172 native blink::LayoutSVGPath
+    0.2 2987 native blink::ComputedStyle
+    0.2 1156 native blink::CachedMatchedProperties
+    0.1 1713 native blink::SVGTransform
+    0.1 1774 native blink::StyleRule
+    0.1 47 native blink::ScriptResource
+    0.1 5877 native blink::CSSNumericLiteralValue
+    0.1 1211 native SVGPathElement
+    0.1 827 native blink::SVGElementRareData
+    0.1 1814 native SVGAnimatedTransformList
+---
+0.62 native | system / ExternalStringData | 
+{
+const $ = id => document.getElementBy.2 / backing_store
+0.30 native | system / ExternalStringData | /* كتابة الكلمة كما يقرؤها صاحب البند: ا.2 / backing_store
