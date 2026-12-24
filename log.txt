@@ -1,0 +1,32 @@
+api 33 webview ['versionName=109.0.5414.123', 'versionName=109.0.5414.123']
+v27: Performing Streamed Install
+Success
+shot out/01-v27-open.png 198497
+v27 texts 
+new over old: Performing Streamed Install
+Success
+shot out/02-new-open.png 198120
+new texts 
+shot out/03-bars.png 202179
+bars مُصحِّح التلاوة | السورة والجزء والحزب، اضغط للفهرس | المصحف والرواية | البحث في المصحف | صفحة ١ من مصحف المدينة | وِردي ونشاطي | أخطائي للمراجعة | ابدأ التسميع | إخفاء النص | الإعدادات | 1, الانتقال إلى صفحة | التمرير التلقائي
+shot out/04-offline.png 199473
+offline 
+Back on the page:   ResumedActivity: ActivityRecord{d3e5ba4 u0 com.google.android.apps.nexuslauncher/.NexusLa
+shot out/05-return.png 202894
+NOT FOUND البحث في المصحف
+tap البحث في المصحف -> البحث في المصحف  (10, 76, 128, 181)
+shot out/06-search.png 217998
+search مُصحِّح التلاوة | البحث في المصحف | البحث في المصحف | إغلاق | يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العث
+alive True 1a55f u0 io.github.ahmedelshewi.musahhih/.MainActivity} t11}
+tap ^ ?الإعدادات -> الإعدادات  (0, 1708, 220, 1853)
+shot out/07-settings.png 305255
+settings مُصحِّح التلاوة | الإعدادات | الإعدادات | الحفظ والمراجعة خطة الحفظ والمراجعة، اختبار الحفظ، | التسميع والتصحيح التسميع المباشر، صحِّح تسجيلًا، ع | الاستماع والدروس الاستماع والتكرار، الإذاعات ومكتب | القراءات والتجويد جمع القراءات، متون التجويد والقر | الفهم والتدبر الموسوعة الموجزة، وقفات وتدبر، معاني | الكتب والعمل دون إنترنت ملفات كتبي، المكتبة الوقفي | البرنامج تحديث البرنامج، أرسل تسجيل آخر جلسة | إغلاق
+alive True 1a55f u0 io.github.ahmedelshewi.musahhih/.MainActivity} t11}
+tap السورة والجزء والحزب -> السورة والجزء والحزب، اضغط للفهرس  (469, 63, 1057, 196)
+shot out/08-index.png 0
+index 
+alive True 
+alarms adb: no devices/emulators found
+0
+crashes TIMEOUT
+js TIMEOUT
