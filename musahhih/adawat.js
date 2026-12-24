@@ -352,7 +352,7 @@ function startListen(list,o){ stopListen(); if(window.hush) hush('listen'); if(!
   Promise.resolve(un).then(()=>{ au.pause(); },()=>{}).finally(()=>{ au.muted=false; step(); }); }
 
 // ---------- ٤) اختبار الحفظ: مواضع عشوائية من محفوظك، تبدأ منها والنص مخفي ----------
-let TS=null;
+let TS=null, VOICE=false;   // VOICE: the reciter opens each question and the next one comes by itself (fath.js)
 function juzOfAyah(a){ return C().juzOf?C().juzOf(C().pageOf(a)):0; }
 function openTest(){ const c=C(), d=dialog('adwTest','اختبار الحفظ'), b=d.querySelector('.bd'), st=LS.get('mus.test',{}), N=c.D().names;
   const opt=(v,t,cur)=>'<option value="'+v+'"'+(v===cur?' selected':'')+'>'+t+'</option>';
@@ -361,18 +361,19 @@ function openTest(){ const c=C(), d=dialog('adwTest','اختبار الحفظ'),
     +'<div class="row" id="tsS"><label class="f">من سورة<select id="tsS0">'+N.map((n,i)=>opt(i+1,AR(i+1)+' '+esc(n),st.s0||67)).join('')+'</select></label><label class="f">إلى سورة<select id="tsS1">'+N.map((n,i)=>opt(i+1,AR(i+1)+' '+esc(n),st.s1||114)).join('')+'</select></label></div>'
     +'<div class="row" id="tsJ"><label class="f">من الجزء<select id="tsJ0">'+Array.from({length:30},(_,i)=>opt(i+1,'الجزء '+AR(i+1),st.j0||30)).join('')+'</select></label><label class="f">إلى الجزء<select id="tsJ1">'+Array.from({length:30},(_,i)=>opt(i+1,'الجزء '+AR(i+1),st.j1||30)).join('')+'</select></label></div>'
     +'<div class="row"><label class="f">عدد الأسئلة<select id="tsN">'+[3,5,10,15,20].map(n=>opt(n,AR(n),st.n||5)).join('')+'</select></label><label class="f">طول السؤال<select id="tsL">'+[1,2,3,5].map(n=>opt(n,n===1?'آية واحدة':n===2?'آيتان':AR(n)+' آيات',st.l||2)).join('')+'</select></label></div>'
-    +'<div class="row"><button class="pri" id="tsGo">ابدأ الاختبار</button></div><div id="tsH"></div>';
+    +'<div class="row"><button class="pri" id="tsGo">ابدأ الاختبار</button>'+(window.Fath?'<button id="tsGoV">بصوت القارئ، بلا لمس</button>':'')+'</div><div id="tsH"></div>';
   const by=()=>b.querySelector('#tsBy [aria-pressed=true]').dataset.by, sync=()=>{ b.querySelector('#tsS').hidden=by()!=='s'; b.querySelector('#tsJ').hidden=by()!=='j'; };
   b.querySelector('#tsBy').onclick=e=>{ const x=e.target.closest('[data-by]'); if(!x) return; b.querySelectorAll('#tsBy button').forEach(y=>y.setAttribute('aria-pressed',String(y===x))); sync(); }; sync();
   b.querySelector('#tsH').innerHTML=testHist();
-  b.querySelector('#tsGo').onclick=()=>{ const o={by:by(),s0:+b.querySelector('#tsS0').value,s1:+b.querySelector('#tsS1').value,j0:+b.querySelector('#tsJ0').value,j1:+b.querySelector('#tsJ1').value,n:+b.querySelector('#tsN').value,l:+b.querySelector('#tsL').value};
+  const tv=b.querySelector('#tsGoV'); if(tv) tv.onclick=()=>{ VOICE=true; b.querySelector('#tsGo').onclick(); };
+  b.querySelector('#tsGo').onclick=()=>{ const vo=VOICE; VOICE=false; const o={by:by(),s0:+b.querySelector('#tsS0').value,s1:+b.querySelector('#tsS1').value,j0:+b.querySelector('#tsJ0').value,j1:+b.querySelector('#tsJ1').value,n:+b.querySelector('#tsN').value,l:+b.querySelector('#tsL').value};
     if(o.s0>o.s1) [o.s0,o.s1]=[o.s1,o.s0]; if(o.j0>o.j1) [o.j0,o.j1]=[o.j1,o.j0]; LS.set('mus.test',o);
     const pool=c.ayat().filter(a=>a.s>0&&(o.by==='s'?a.s>=o.s0&&a.s<=o.s1:(j=>j>=o.j0&&j<=o.j1)(c.juzOf(c.pageOf(a)))));
     // لا نبدأ من أول سورة إلا نادرًا، ولا من آية لا يتسع ما بعدها لطول السؤال
     const ok=pool.filter(a=>{ const nx=c.ayat()[c.ayat().indexOf(a)+o.l-1]; return nx&&nx.s===a.s; });
     if(!ok.length){ alert('النطاق قصير جدًّا لهذا الطول. اختر نطاقًا أوسع.'); return; }
     const Q=[], used=new Set(); let guard=0; while(Q.length<o.n&&guard++<5000){ const a=ok[Math.floor(Math.random()*ok.length)], ai=c.ayat().indexOf(a); if([...used].some(u=>Math.abs(u-ai)<o.l+1)) continue; used.add(ai); Q.push(ai); }
-    d.close(); startTest(Q,o); if(Q.length<o.n) toast('النطاق يتسع '+(Q.length===1?'لسؤال واحد':Q.length===2?'لسؤالين':'لـ'+AR(Q.length)+(Q.length<=10?' أسئلة':' سؤالًا'))+' بهذا الطول.'); };
+    d.close(); startTest(Q,Object.assign({},o,{voice:vo})); if(Q.length<o.n) toast('النطاق يتسع '+(Q.length===1?'لسؤال واحد':Q.length===2?'لسؤالين':'لـ'+AR(Q.length)+(Q.length<=10?' أسئلة':' سؤالًا'))+' بهذا الطول.'); };
   show(d); }
 function testHist(){ const H=LS.get('mus.testH',[]); if(!H.length) return '';
   return '<h3 style="color:var(--green);margin:8px 0 2px">نتائجك السابقة</h3>'
@@ -386,7 +387,7 @@ function scoreQ(){ const c=C(); if(!TS||TS.i<0) return; const ai=TS.Q[TS.i], E=c
   TS.res.push({ai,red,yel,said,peek:TS.peek}); TS.peek=0; }
 async function nextQ(){ const c=C(); if(!TS||TS.wait) return; if(TS.i>=0&&c.looks){ TS.wait=1; await c.looks(); if(!TS) return; TS.wait=0; } scoreQ(); TS.i++; if(TS.i>=TS.Q.length) return endTest();
   const a=c.ayat()[TS.Q[TS.i]], E=c.lastErrs(); for(let j=0;j<TS.o.l;j++){ const x=c.ayat()[TS.Q[TS.i]+j]; delete E[x.s+':'+x.a]; if(c.unsee) c.unsee(x.s+':'+x.a); }
-  c.select(a,true); if(!c.isLive()&&c.ready()) c.startLive();
+  c.select(a,true); const vo=TS.o.voice&&window.Fath; if(vo){ const T0=TS, i=TS.i; Fath.ask(TS.Q[i],TS.o.l,()=>{ if(TS===T0&&TS.i===i) nextQ(); },()=>{ if(TS===T0&&TS.i===i) TS.peek++; }); } else if(!c.isLive()&&c.ready()) c.startLive();
   const W=a.u.split(' '), cue=a.a===1?'أول سورة '+name(a.s):esc(place(a));
   tsBar('<div class="small">السؤال '+AR(TS.i+1)+' من '+AR(TS.Q.length)+' — اقرأ '+(TS.o.l===1?'آية واحدة':TS.o.l===2?'آيتين':AR(TS.o.l)+' آيات')+' من:</div><div class="q">'+cue+'</div>'
     +(c.ready()?'':'<div class="small" style="color:var(--amber)">محرك السماع غير جاهز، فلن تُحسب الأخطاء. اختر ملف المحرك من «الإعدادات».</div>')

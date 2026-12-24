@@ -25,7 +25,8 @@ const Hasad=(()=>{
   function on(){ live=true; }
   function off(){ if(live){ live=false; offAt=Date.now(); offHid=hidNow(); } }
   // judged after he stopped («بعد الانتهاء»): as the page was when he stopped
-  const fromMem=a=>{ if(!(live||Date.now()-offAt>6e5?hidNow():offHid)) return false; const k=a.s+':'+a.a; return !ld('mus.peek',[]).some(p=>p.k===k&&Date.now()-p.t<9e5); };
+  const fromMem=a=>{ if(!(live||Date.now()-offAt>6e5?hidNow():offHid)) return false; const k=a.s+':'+a.a; if(window.Fath&&Fath.helped(k)) return false;   // the reciter had just said it to him (التلقين)
+    return !ld('mus.peek',[]).some(p=>p.k===k&&Date.now()-p.t<9e5); };
   const JALI=/^(letter|haraka|insert|delete|shadda|farsh|word)$/;
 
   // ---------- an ayah finished ----------

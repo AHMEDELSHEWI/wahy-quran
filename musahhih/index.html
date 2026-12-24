@@ -494,10 +494,10 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 <script src="awjuh.js?v=1"></script><script src="riwaya.js?v=24"></script><script src="natija.js?v=2"></script><script src="mqcut.js?v=4"></script>
 <script src="vec1405.js?v=9"></script><script src="riw1405.js?v=4"></script><script src="wordmap.js?v=51"></script><script src="inkmap.js?v=2"></script><script src="hidemap.js?v=33"></script><script src="riwpage.js?v=22"></script>
 <script src="pageturn.js?v=3"></script><script src="mushafs.js?v=36"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=4"></script>
-<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=5"></script><script src="adawat.js?v=26"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
+<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=5"></script><script src="adawat.js?v=27"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
 <script src="wordrules.js?v=4"></script><script src="shafii.js?v=5"></script><script src="cutter.js?v=86"></script>
 <script src="tafscan.js?v=113"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=9"></script><script src="myfiles.js?v=4"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
-<script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="hasad.js?v=1"></script><script src="himma.js?v=27"></script><script src="morph.js?v=8"></script><script src="fawaid.js?v=25"></script><script src="mutun.js?v=1"></script><script src="jam.js?v=58"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
+<script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="hasad.js?v=2"></script><script src="himma.js?v=27"></script><script src="morph.js?v=8"></script><script src="fawaid.js?v=25"></script><script src="fath.js?v=1"></script><script src="mutun.js?v=1"></script><script src="jam.js?v=58"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -755,8 +755,12 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
     const v={url,x}; return keepC(k,v); }
   // the place of each word in the sheikh's sound of this ayah
   const WT=new Map();
+  async function timesOf(a,rec,v){ if(!ENGON()) throw new Error('محرّك السماع لم يُحمَّل بعد'); const id=rec+'/'+a.s+':'+a.a; let T=WT.get(id); if(!T){ const o=await Engine.inferLong(v.x,runModel); T=Engine.wordTimes(a,0,Engine.timing(a,o.lp,o.T,o.V,D.vocab)); WT.set(id,T); if(WT.size>60) WT.delete(WT.keys().next().value); } return T; }
+  // words w0 to w1 of an ayah in the sheikh's sound, or the whole ayah: its address and seconds, and the sound itself (fath.js: he prompts the reader)
+  async function piece(a,w0,w1){ const rec=current(), v=await sheikh(a,rec), off=v.off||0; if(w0==null) return {k:a.s+':'+a.a,url:v.url,t0:off,t1:v.end!=null?v.end:null,x:v.x}; const T=await timesOf(a,rec,v); let i=w0, j=w1; while(i>0&&!T[i]) i--; while(j<T.length-1&&!T[j]) j++; if(!T[i]) throw new Error('لم يُعثر على الكلمة في تسجيل الشيخ');
+    const n=v.x.length/16000, t0=Math.max(0,T[i][0]-0.1), t1=j>=T.length-1||!T[j]?n:Math.min(n,T[j+1]?Math.max(T[j][1],Math.min(T[j][1]+0.2,T[j+1][0])):T[j][1]+0.2); return {k:a.s+':'+a.a,w:[i,j],url:v.url,t0:off+t0,t1:off+t1,x:v.x.slice(Math.round(t0*16000),Math.round(t1*16000))}; }
   async function sheikhAt(k,w){ const a=idx[k], rec=current(), v=await sheikh(a,rec), off=v.off||0; if(w==null) return [[v.url,off,v.end!=null?v.end:null]];
-    if(!ENGON()) throw new Error('محرّك السماع لم يُحمَّل بعد'); const id=rec+'/'+k; let T=WT.get(id); if(!T){ const o=await Engine.inferLong(v.x,runModel); T=Engine.wordTimes(a,0,Engine.timing(a,o.lp,o.T,o.V,D.vocab)); WT.set(id,T); if(WT.size>60) WT.delete(WT.keys().next().value); }
+    const T=await timesOf(a,rec,v);
     return T[w]?[[v.url,off+Math.max(0,T[w][0]-0.2),off+T[w][1]+0.35]]:null; }
   // plays pieces one after another: [[address, from, to or null], …]
   let stopT=0, onEnd=null; function hush(){ clearInterval(stopT); if(player){ player.onended=player.onerror=null; try{ player.pause(); }catch(e){} player=null; } const f=onEnd; onEnd=null; if(f) f(); }
@@ -782,7 +786,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
   // one line when the sheikh's wajh is not his: both are right, so nothing is counted
   function wajhLine(){ const L=mine(); if(!L.length) return 'لا توجد ختمة معتمدة برواية '+Riw.name()+' حتى الآن، فالصوت هنا للحصري برواية حفص، والحكم على قراءتك بأحكام روايتك.'; const x=recOf(current()), m=myWajh(), d=off_(x,m).filter(c=>WN[c]&&WN[c][m[c]]); if(!d.length) return '';
     return 'يقرأ الشيخ ب'+d.map(c=>WN[c][x[3][c]].replace(/^ال/,'ال')+' في '+WN[c].t).join(' وب')+'، ووجهك '+d.map(c=>WN[c][m[c]]).join(' و')+' صحيح ولا يُحسب خطأ.'; }
-  return {keep,hasOwn,own,sheikhAt,chain,hush,options,pick,current,wajhLine,setRec,sheikh0,RECS,clear(){ hush(); for(const k of [...USER.keys()]) drop(k); }};
+  return {keep,hasOwn,own,sheikhAt,piece,has:()=>mine().length>0,chain,hush,options,pick,current,wajhLine,setRec,sheikh0,RECS,clear(){ hush(); for(const k of [...USER.keys()]) drop(k); }};
 })();
 // ---------- my mistakes: kept on this phone, brought back for review (1, 2, 4, 7, 15, 30 days) ----------
 const logPre=a=>{ const k=Riw.cur(); return (k==='hafs'?'':k+'|')+a.s+':'+a.a+':'; };
@@ -855,6 +859,8 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
         if(cur) cur.warn++; break; } } }
   function hint(){ if(!live||!sel) return; const a=sel, k=a.s+':'+a.a, wd=wordsDone(a,doneUpto[k]||0), w=mutWords(a)[wd]; if(!w) return;
     { const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; } if(window.Adawat) Adawat.peek(a,wd,w); box('<div>الكلمة التالية: <b class="mq">'+esc(w)+'</b></div>'); hideT=setTimeout(()=>box(''),4000); }
+  // the reciter prompted him (fath.js): a reminder like «ذكّرني», and the word is not written
+  function helped(a,wd){ if(!live||!a||!hidden) return; const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; if(window.Adawat) Adawat.peek(a,wd,mutWords(a)[wd]||''); }
   function ayah(a,errs){ if(!on()||!a||a.s===0) return; watch(a,a.u.length); const p=pageOf(a); if(cur&&cur.p!==p) finish(); if(!cur){ cur={p,ay:new Set(),red:0,yel:0,hint:PH[p]||0,warn:0,t:Date.now()}; delete PH[p]; }
     const k=a.s+':'+a.a; if(cur.ay.has(k)) return; cur.ay.add(k); for(const e of errs){ if(e.sev==='red') cur.red++; else cur.yel++; } }
   function finish(){ if(!live) for(const p in PH) delete PH[p]; box(''); const c=cur; cur=null; warned.clear(); pend=[]; if(!c||!c.ay.size) return;
@@ -868,7 +874,7 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
     if(x.dataset.tasp){ $('logD').close(); go(+x.dataset.tasp); return; }
     if(x.dataset.tasx==='1'&&shown){ if(cur) cur.hint++; warned.set(shown.ai+':'+shown.r.other+':'+shown.r.here[1],2); box(compare(shown.a,shown.r)); }
     else box(''); });
-  return {watch,hint,ayah,finish,hist};
+  return {watch,hint,helped,ayah,finish,hist};
 })();
 // ---------- riwaya: which transmission the reciter follows; uses the private readings file on this phone ----------
 // «مصحف المدينة ١٤٠٥ هجرية» and «مصحف التجويد» are in Hafs 'an 'Asim, so they are always read with Hafs; any other riwaya is read on
@@ -2235,7 +2241,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
   };
   window.Riw=Riw;   /* durus.js reads the riwaya from here: without it the sheikhs' corrections for Qalun, Warsh… never showed (found Dec 22) */
   window.MushafCtx={ page:()=>page, D:()=>D, ayahsOfPage:p=>ayahsOfPage(p), hizbOf:p=>hizbOf(p) }; window.MushafCtx.lay=p=>LAY&&LAY.pages[p-1]; window.MushafCtx.idxNow=()=>idx; window.MushafCtx.mark=(lines)=>wmMark(lines,[Riw.cur()]); window.MushafCtx.riwKey=()=>Riw.cur(); window.MushafCtx.recolour=()=>render(); window.MushafCtx.riwBack=()=>{ const l=localStorage.getItem('mus.riwLast'); if(VECR(l)&&Riw.cur()==='hafs') Riw.set(l); };
-  Object.assign(window.MushafCtx,{ ayat:()=>ayat, idx:()=>idx, go:p=>go(p), pageOf:a=>pageOf(a), juzOf:p=>juzOf(p), sel:()=>sel, getX:()=>XM, hit:ev=>hitItem(ev), view:()=>view, riw:()=>Riw.cur(), riwName:()=>Riw.name(), hidden:()=>hidden, toggleHide:()=>$('hideBtn').click(), lastErrs:()=>lastErrs, unsee:k=>{ delete SEEN[k]; delete doneUpto[k]; if(live&&live.tr&&live.tr.saidW) live.tr.saidW.delete(k); }, isLive:()=>!!live, ready:()=>ENGON(), startLive:()=>startLive(), stopLive:()=>stopLive(), looks:()=>settled(), cmp:()=>Cmp, setX:f=>{ XM=f||null; try{ drawOverlay(); }catch(e){} }, redraw:()=>{ try{ drawOverlay(); }catch(e){} },
+  Object.assign(window.MushafCtx,{ ayat:()=>ayat, idx:()=>idx, go:p=>go(p), pageOf:a=>pageOf(a), juzOf:p=>juzOf(p), sel:()=>sel, getX:()=>XM, hit:ev=>hitItem(ev), view:()=>view, riw:()=>Riw.cur(), riwName:()=>Riw.name(), hidden:()=>hidden, toggleHide:()=>$('hideBtn').click(), lastErrs:()=>lastErrs, unsee:k=>{ delete SEEN[k]; delete doneUpto[k]; if(live&&live.tr&&live.tr.saidW) live.tr.saidW.delete(k); }, isLive:()=>!!live, ready:()=>ENGON(), startLive:()=>startLive(), stopLive:()=>stopLive(), looks:()=>settled(), help:(a,w)=>Tas.helped(a,w), cmp:()=>Cmp, setX:f=>{ XM=f||null; try{ drawOverlay(); }catch(e){} }, redraw:()=>{ try{ drawOverlay(); }catch(e){} },
     mutFind:a=>{ if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } const ai=ayat.indexOf(a); return ai<0?[]:Mutashabih.find(ai,-1,60); },
     select:(a,quiet)=>{ if(!a) return; sel=a; const pg=pageOf(a); if(pg!==page) go(pg); else render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); upd(); } });   // tools in adawat.js   // what the library reader needs from the main mushaf
   fill($('damra'),MUSHAFS);
@@ -2493,7 +2499,7 @@ function pageOf(a){ const g=ayat.indexOf(a)+1; let p=1; while(p<604&&D.pages[p+1
 const SessRec=(()=>{ let mr=null, parts=[], t0=0, keys=new Set();
   function start(stream){ parts=[]; keys=new Set(); t0=Date.now(); try{ const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
       mr=new MediaRecorder(stream,mt?{mimeType:mt,audioBitsPerSecond:48000}:undefined); mr.ondataavailable=e=>{ if(e.data&&e.data.size) parts.push(e.data); }; mr.start(2000); }catch(e){ mr=null; } }
-  const seen=k=>keys.add(k);
+  const seen=k=>keys.add(k), hold=on=>{ try{ if(mr) on?mr.state==='recording'&&mr.pause():mr.state==='paused'&&mr.resume(); }catch(e){} };   // the reciter's voice (fath.js) is not kept in his recording
   let stopped=null, mtype='';
   function stop(){ if(!mr){ stopped=null; return; } const m=mr; mr=null; mtype=m.mimeType; stopped=new Promise(r=>{ m.onstop=r; try{ m.stop(); }catch(e){ r(); } setTimeout(r,1500); }); }
   async function finish(){ if(!stopped) return; await stopped; stopped=null; if(!parts.length) return; const m={mimeType:mtype}; const blob=new Blob(parts,{type:m.mimeType||'audio/webm'});
@@ -2512,7 +2518,7 @@ const SessRec=(()=>{ let mr=null, parts=[], t0=0, keys=new Set();
     const a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),1500); }
   async function send(){ const v=await idbGet('lastSess'); if(!v){ alert('لا يوجد تسجيل محفوظ بعد. سمِّع أولًا ثم أوقف التسميع.'); return; } await sendOne(v); }
   document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-sendsess]')){ e.stopPropagation(); if(live){ alert('أوقف التسميع أولًا، ثم أرسل التسجيل.'); return; } send(); } });
-  return {start,stop,finish,seen,send,sendOne};
+  return {start,stop,finish,seen,hold,send,sendOne};
 })();
 window.SessRec=SessRec;
 // hands a file over: the app's own share sheet, else the browser's, else a download; every «مشاركة» and «صدِّر» goes through it
@@ -2556,12 +2562,12 @@ async function startLive0(){ hush('mic'); const PH=window.Phone;
   proc=live.proc=await Engine.capture(ac,src,x=>{
     const y=rs.push(x);
     let pk=0; for(const v of y) pk=Math.max(pk,Math.abs(v)); $('lvl').style.width=Math.min(100,pk*250)+'%';
-    if(live&&live.tr===tr) live.fd.push(y);
+    if(live&&live.tr===tr){ const z=window.Fath?Fath.hear(y):y; if(z) live.fd.push(z); }   // null: the reciter is speaking (fath.js)
   });
   if(!live||live.stopping){ proc.disconnect(); return; }   // stopped while the microphone was opening
   $('mic').textContent='إيقاف'; $('mic').classList.add('on'); $('fab').innerHTML=ICO.stop; $('fab').classList.add('on'); $('vmic').innerHTML=ICO.stop+' إيقاف التسميع'; $('vmic').classList.add('on');
   $('lst').textContent='اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.'; $('lat').textContent=''; if(live.quiet) PH.note('أستمع إليك. اقرأ، وحين تقف يظهر التصحيح.',6000);
-  live.timer=setTimeout(loop,300); SCR.on(); Himma.on(); SessRec.start(stream); if(window.RiwX&&RiwX.tahrirReset) RiwX.tahrirReset(); $('hintBtn').hidden=!hidden;
+  if(window.Fath) Fath.begin(live); live.timer=setTimeout(loop,300); SCR.on(); Himma.on(); SessRec.start(stream); if(window.RiwX&&RiwX.tahrirReset) RiwX.tahrirReset(); $('hintBtn').hidden=!hidden;
 }
 // while he recites, the page he is on stays put: it turns by itself only when he reads on from its last ayah into the next page,
 // or once he has recited a whole ayah elsewhere (never on a first guess, a similar ayah, or a stumble)
@@ -2632,16 +2638,16 @@ async function secondLook(a,e){ const k=a.s+':'+a.a, part=e.t==='part'; let errs
   // he went back and read only the end of this ayah again: what was found before that place stays
   if(live){ const R=live.raw||(live.raw={}), p=R[k]; if(p&&from>p.from){ add=true; const E2=p.errs.filter(x=>x.uth&&x.uth[1]<=from).concat(errs); E2.tm=errs.tm; E2.quality=errs.quality; errs=E2; a.judgedFrom=p.from; } R[k]={errs:errs.slice(),from:a.judgedFrom||0}; }
   if(live&&live.tr) live.tr.errs[k]=errs.slice(); Cmp.keep(a,v?v.audio:e.audio,v?v.times:null,add);
-  if(!part) Tas.ayah(a,errs); { const sl=errs.slice(); sl.tm=errs.tm; sl.quality=errs.quality; quietly(()=>show(a,sl,null,true,part?doneUpto[k]:undefined)); } a.judgedFrom=0; if(!(live&&live.quiet)&&(lastErrs[k]||[]).some(x=>x.sev==='red')) Himma.mistake(); }
+  if(!part) Tas.ayah(a,errs); { const sl=errs.slice(); sl.tm=errs.tm; sl.quality=errs.quality; quietly(()=>show(a,sl,null,true,part?doneUpto[k]:undefined)); } a.judgedFrom=0; if(!(live&&live.quiet)&&(lastErrs[k]||[]).some(x=>x.sev==='red')) Himma.mistake(); if(window.Fath&&live&&!live.stopping) Fath.wrong(a,lastErrs[k]); }
 async function loop(){
-  if(!live||live.busy) return; live.busy=true; let r=null; const L=live;
-  try{ const e0=L.tr.stream.end; r=await L.tr.step(false); L.fd.seen(r,e0); handleStep(r); Phone.behind(L); }
+  if(!live||live.busy) return; if(window.Fath&&Fath.holds()){ live.timer=setTimeout(loop,120); return; } live.busy=true; let r=null; const L=live;
+  try{ const e0=L.tr.stream.end; r=await L.tr.step(false); L.fd.seen(r,e0); handleStep(r); if(window.Fath) Fath.step(r); Phone.behind(L); }
   catch(e){ $('lst').textContent='خطأ أثناء الاستماع: '+EMSG(e); }
   if(live){ live.busy=false; if(!live.stopping) live.timer=setTimeout(loop, r&&r.ms!=null?20:150); }
 }
 function stopLive(){ if(!live) return Promise.resolve(); return live.stopP||(live.stopP=stopLive0()); }   // every caller waits for the one end
 async function stopLive0(){
-  const L=live; L.stopping=true; clearTimeout(L.timer);
+  const L=live; L.stopping=true; clearTimeout(L.timer); if(window.Fath) Fath.end();
   SessRec.stop();
   try{ if(L.proc) L.proc.disconnect(); L.stream.getTracks().forEach(t=>t.stop()); L.ac.close(); }catch(e){}
   $('mic').textContent='…'; $('lst').textContent='أُكمل تصحيح آخر ما قرأته…';
@@ -2818,7 +2824,7 @@ async function needExact0(){
 }
 }
 </script>
-<script src="taytab.js?v=1"></script><script src="maraji.js?v=1"></script><script src="ui2.js?v=51"></script>
+<script src="taytab.js?v=1"></script><script src="maraji.js?v=1"></script><script src="ui2.js?v=52"></script>
 <script>if(/[?&]fill=1/.test(location.search)) document.write('<script src="fill.js?v=20"><\/script>');</script>
 </body>
 </html>
