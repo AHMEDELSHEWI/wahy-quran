@@ -50,6 +50,7 @@
     const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(tayOn?'التيسير':'ضمرة'):'١٤٠٥';
     mb.innerHTML=BOOK+'<span></span>'; mb.lastChild.textContent=(r?r+'، ':'')+vs; }
   function sheet(){ const s=$('musS'), on=hasTay()&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'; s.hidden=!on;
+    { let n=$('musN'); if(!n){ n=document.createElement('div'); n.id='musN'; n.className='small'; n.style.cssText='margin:6px 2px;line-height:1.7'; s.after(n); } const k=window.Vec1405&&Vec1405.rk?Vec1405.rk():'hafs', vv=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset; n.hidden=k==='hafs'||!vv||vv.v!=='imgvec'; if(!n.hidden) n.textContent='مصحف المدينة ١٤٠٥ برواية '+Riw1405.LIST[k].nm+' لم يراجعه شيخ مُجاز بعد.'; }
     const shown=RS();   /* the highlight shows his choice; while a Taysir file is not on the phone yet, a line over the page says so (index.html tayBar) */
     s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rs===shown)));
     $('musF').hidden=!($('riwPick')&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw');

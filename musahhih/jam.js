@@ -874,12 +874,12 @@ const MJ=(()=>{ let on=false, base=null, prev='', pg=0, cur=null, KW=null, kwf='
   function tap(e){ if(!on||!e.target.closest||!e.target.closest('#page')||!e.target.closest('.pic')) return; const p=document.getElementById('page'); if(p.dataset.swiped||(window.LPRESS_AT&&Date.now()-window.LPRESS_AT<800)) return; if(document.querySelector('dialog[open]')) return;
     const o=C().hit(e), a=o&&C().idx()[o.k]; if(!a||!(a.s>0)) return; e.preventDefault(); e.stopPropagation(); const im=document.getElementById('pimg').getBoundingClientRect(), t=/translateY\((-?\d+)/.exec(p.style.transform||''); show(a,o.w,e.clientY-(t?+t[1]:0)+18); try{ C().select(a,true); }catch(q){} }
   function start(o){ if(on||!C()||!C().setX) return; on=true; S.f=0; css(); document.body.classList.add('jamon'); if(window.UI2) UI2.hide(); base=C().getX?C().getX():null;
-    prev=C().view?C().view():''; if(prev&&prev!=='imgvec'){ try{ localStorage.setItem('mus.jamPrev',prev); }catch(e){} const b=document.querySelector('#views button[data-v=imgvec]'); if(b) b.click(); } else prev='';
+    prev=C().view?C().view():''; if(prev&&(prev!=='imgvec'||C().riwKey&&C().riwKey()!=='hafs')){ try{ localStorage.setItem('mus.jamPrev',prev); }catch(e){} const b=document.querySelector('#views button[data-v=imgvec]'); if(b) b.click(); } else prev='';
     hint(); pg=C().page(); const go=()=>{ if(on) C().setX(X); }; load(file()).then(go).catch(go); const a=o&&A(o.s,o.a); if(a){ const q=C().pageOf(a); if(q!==C().page()) C().go(q); pg=q; }
     document.addEventListener('click',tap,true); iv=setInterval(()=>{ if(C().page()!==pg){ pg=C().page(); if(cur) hint(); } if(C().isLive()) off(); },300); }
   let iv=0;
   function off(){ if(!on) return; on=false; clearInterval(iv); document.removeEventListener('click',tap,true); document.body.classList.remove('jamon'); const p=document.getElementById('page'); if(p) p.style.transform=''; const b=document.getElementById('jamB'); if(b) b.remove(); C().setX(base); back(); }
-  function back(){ let v=''; try{ v=localStorage.getItem('mus.jamPrev')||''; localStorage.removeItem('mus.jamPrev'); }catch(e){} if(!v) return; const b=document.querySelector('#views button[data-v="'+v+'"]'); if(b&&!b.hidden) b.click(); }
+  function back(){ let v=''; try{ v=localStorage.getItem('mus.jamPrev')||''; localStorage.removeItem('mus.jamPrev'); }catch(e){} if(!v) return; if(v==='imgvec'){ C().riwBack&&C().riwBack(); return; } const b=document.querySelector('#views button[data-v="'+v+'"]'); if(b&&!b.hidden) b.click(); }
   addEventListener('resize',()=>{ if(on) place(cur?cur.y:null); });
   // إن أُغلق البرنامج والمصحف مفتوح للجمع عاد المصحف الذي كان يقرأ منه في أول الصفحة (index.html)، قبل أن يُرسم شيء
   return {on:start,off,active:()=>on,show}; })();
