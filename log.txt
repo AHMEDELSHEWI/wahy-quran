@@ -1,0 +1,73 @@
+from https://ahmedelshewi.github.io/wahy-quran/musahhih/ pageturn.js?v=4
+program ready 877 ms
+=== tarifi
+  page area 55,683,386
+  ok   finger to the right: next page  [المجلد ٢، صفحة ٦٠٨ -> المجلد ٢، صفحة ٦٠٩ after 323 ms]
+  ok   finger to the left: back  [المجلد ٢، صفحة ٦٠٨ after 190 ms]
+  ok   quick short flick  [المجلد ٢، صفحة ٦٠٩]
+  ok   quick short flick back  [المجلد ٢، صفحة ٦٠٨]
+  ok   swipe 18 px, 50 ms  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe 20 px, 400 ms  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe 30 px, 120 ms  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe 45 px, 1200 ms  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe 120 px, 60 ms  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe 330 px, 250 ms  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe 330 px, 1800 ms  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe slanting 60/42 px  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe one jump of 40 px  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe at once 2 moves  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe begins 10 px down, then sideways  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe taken by the browser in the middle  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe rests 0.4 s, then sideways  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe right after a push upwards  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   swipe screen slightly enlarged (1.1)  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   a tap that shakes 3 px turns nothing  [المجلد ٢، صفحة ٦٠٨]
+  ok   out and back again: nothing  [المجلد ٢، صفحة ٦٠٨]
+  ok   finger up: no turn  [المجلد ٢، صفحة ٦٠٨]
+  scrolled 0 -> 0
+  ok   top arrows stand  [[[352,27,52,44,"الصفحة السابقة"],[80,27,52,44,"الصفحة التالية"]]]
+  ok   top arrows turn  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   bottom arrows stand  [[[352,762,52,44,"الصفحة السابقة"],[30,762,52,44,"الصفحة التالية"]]]
+  ok   bottom arrows turn  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦٠٩ > المجلد ٢، صفحة ٦٠٨]
+  ok   three quick turns and back  [المجلد ٢، صفحة ٦٠٨ > المجلد ٢، صفحة ٦١١ > المجلد ٢، صفحة ٦٠٨]
+  ok   two fingers: no turn  [المجلد ٢، صفحة ٦٠٨]
+  ok   sideways finger on the enlarged screen: no turn (scale 5.00)  [المجلد ٢، صفحة ٦٠٨]
+  ok   a tap enlarges  [true,234,463]
+  ok   moving inside the enlarged page: no turn  [المجلد ٢، صفحة ٦٠٨]
+  moved to true,100,463
+  ok   enlarged, at its left edge: next page, still enlarged  [المجلد ٢، صفحة ٦٠٩ true,463,463]
+  ok   enlarged, at its right edge: back  [المجلد ٢، صفحة ٦٠٨]
+  ok   a second tap brings it back
+  ok   first page: stays, its arrow is dim  [المجلد ٢، صفحة ٥٦٩ none]
+  ok   the phone Back closes it
+=== jam
+  page area 105,631,386
+  ok   finger to the right: next page  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ -> الأنعام ١١١ المجلد ٢، صفحة ١٣٠ after 309 ms]
+  ok   finger to the left: back  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ after 289 ms]
+  ok   quick short flick  [الأنعام ١١١ المجلد ٢، صفحة ١٣٠]
+  ok   quick short flick back  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe 18 px, 50 ms  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe 20 px, 400 ms  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe 30 px, 120 ms  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe 45 px, 1200 ms  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe 120 px, 60 ms  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe 330 px, 250 ms  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe 330 px, 1800 ms  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe slanting 60/42 px  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe one jump of 40 px  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe at once 2 moves  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe begins 10 px down, then sideways  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe taken by the browser in the middle  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe rests 0.4 s, then sideways  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe right after a push upwards  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   swipe screen slightly enlarged (1.1)  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   a tap that shakes 3 px turns nothing  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   out and back again: nothing  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   top arrows stand  [[[348,29,52,44,"الصفحة السابقة"],[79,29,52,44,"الصفحة التالية"]]]
+  ok   top arrows turn  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   bottom arrows stand  [[[352,761,52,44,"الصفحة السابقة"],[30,761,52,44,"الصفحة التالية"]]]
+  ok   bottom arrows turn  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+  ok   three quick turns and back  [الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١٢ المجلد ٢، صفحة ١٣٢ > الأنعام ١١٠ المجلد ٢، صفحة ١٢٩]
+next ayah: الأنعام ١١٠ المجلد ٢، صفحة ١٢٩ > الأنعام ١١١ المجلد ٢، صفحة ١٣٠
+errors on the page: none
+FAILED: 0
