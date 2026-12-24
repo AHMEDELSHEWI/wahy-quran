@@ -677,7 +677,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
   function byteAt(m,t){ if(m.toc){ const p=Math.max(0,Math.min(99.999,t/m.dur*100)), j=Math.floor(p), fa=m.toc[j], fb=j<99?m.toc[j+1]:256; return Math.floor(m.f+(fa+(fb-fa)*(p-j))/256*m.bytes); } return Math.floor(m.f+t*m.cbr); }
   // surahs without ayah times of their own: the times were found by the listening model (rec-lab, data/ayt), and the sound is cut there as it is
   const AYT=new Map(), aytUrl=(rec,s)=>rec.startsWith('tb:')?'https://storage.cms.itqan.dev/media/uploads/assets/'+rec.slice(3)+'/recitations/'+p3(s)+'.mp3':'https://cdn.mp3quran.net/audio/'+recOf(rec)[4]+'/'+p3(s)+'.mp3';
-  async function aytAyah(a,rec){ if(!AYT.has(rec)){ const r=await fetch('data/ayt/'+rec.replace(/[:r]/g,'')+'.json?v=1'); if(!r.ok) throw new Error('مواضع الآيات غير متاحة'); AYT.set(rec,await r.json()); } const t=(AYT.get(rec)[a.s]||[])[a.a-1]; if(!t) throw new Error('الآية غير متاحة في هذا التسجيل');
+  async function aytAyah(a,rec){ if(!AYT.has(rec)){ const r=await fetch('data/ayt/'+rec.replace(/[:r]/g,'')+'.json?v=2'); if(!r.ok) throw new Error('مواضع الآيات غير متاحة'); AYT.set(rec,await r.json()); } const t=(AYT.get(rec)[a.s]||[])[a.a-1]; if(!t) throw new Error('الآية غير متاحة في هذا التسجيل');
     const st=t[0]/1000, en=t[1]/1000, url=aytUrl(rec,a.s), m=await mp3Map(url), c0=Math.max(0,st-0.3), u=await rng(url,byteAt(m,c0),byteAt(m,en+0.3)), x=await decode16(u.buffer.slice(0)), s0=Math.round((st-c0)*16000); if(window.Rec) Rec.real(url); return {url,x:x.slice(s0,s0+Math.round((en-st)*16000)),off:st,end:en}; }
   async function mqAyah(a,id){ const folder=MQ[id]; const T=await mqTiming(a.s,id); const t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===a.a); if(!t) throw new Error('توقيت الآية غير متاح');
     const st=(t.start_time!=null?t.start_time:t.startTime)/1000, en=(t.end_time!=null?t.end_time:t.endTime)/1000, url='https://cdn.mp3quran.net/audio/'+folder+'/'+p3(a.s)+'.mp3';
@@ -738,7 +738,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
   // which sheikh: the one he picked for this riwaya, else the one whose wajh is nearest to his own (his words Dec 24: he read the plural meem joined and
   // was given al-Husary's sukun beside it)
   let PICK={}; try{ PICK=JSON.parse(localStorage.getItem('mus.recs')||'{}')||{}; }catch(e){}
-  const riwNow=()=>{ try{ return Riw.cur(); }catch(e){ return 'hafs'; } }, AYOK=new Set([]), mine=()=>{ const r=riwNow(); return RECS.filter(x=>x[2]===r&&(!/^(tb|mx):/.test(x[0])||AYOK.has(x[0]))); };   // AYOK: the recordings whose ayah times are in data/ayt
+  const riwNow=()=>{ try{ return Riw.cur(); }catch(e){ return 'hafs'; } }, AYOK=new Set(['tb:17','tb:19','tb:24','tb:25','tb:27','tb:32','tb:33','mx:210','mx:196','mx:180','mx:95','mx:95r']), mine=()=>{ const r=riwNow(); return RECS.filter(x=>x[2]===r&&(!/^(tb|mx):/.test(x[0])||AYOK.has(x[0]))); };   // AYOK: the recordings whose ayah times are in data/ayt
   // his awjuh: what he chose, else what he was heard reading in this session
   function myWajh(){ const r=riwNow(), o=Object.assign({},RiwX.heardWajh?RiwX.heardWajh():{},RiwX.wajhOf(r)); if(r==='hafs'&&/^qasr/.test(o.munfasil||'')) o.munfasil='qasr'; if(o.munfasil==='fuwayq') o.munfasil='tawassut'; if(r==='warsh'&&!o.tariq) o.tariq='azraq'; return o; }
   const WT_={silah:3,tariq:9,sakt:3,munfasil:2,badal:2,leen:1}, off_=(x,m)=>Object.keys(x[3]).filter(c=>m[c]&&m[c]!==x[3][c]);
