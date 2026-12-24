@@ -26,16 +26,9 @@ jobs:
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1; mkdir -p out /tmp/old
           OLD=$(jq -r .old reveal-lab/go.json); git fetch -q --depth 1 origin $OLD && git archive $OLD musahhih | tar x -C /tmp/old; mkdir -p /tmp/old/assets && ln -s $PWD/assets/mushaf_pages /tmp/old/assets/mushaf_pages
           timeout 3000 bash -c "$C" > out/log-${{ matrix.j.n }}.txt 2>&1 || echo "exit $?" >> out/log-${{ matrix.j.n }}.txt; tail -c 5000 out/log-${{ matrix.j.n }}.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "out-${{ matrix.j.n }}", path: out }
-  collect:
-    needs: run
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: out, merge-multiple: true }
-      - run: |
-          mkdir r && cd r && git init -q && cp -r ../out/. . && git add -A && git -c user.name=lab -c user.email=noreply@anthropic.com commit -qm "results of ${{ github.sha }}"
-          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/lab-reveal-out
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git", N: "${{ matrix.j.n }}" }
+        run: |
+          git config --global user.name lab; git config --global user.email noreply@anthropic.com
+          for i in 1 2 3 4 5 6 7 8 9 10; do rm -rf /tmp/o; git clone -q --depth 1 -b lab-reveal-out "$TO" /tmp/o 2>/dev/null || { mkdir -p /tmp/o; cd /tmp/o; git init -q -b lab-reveal-out .; git remote add origin "$TO"; cd - >/dev/null; }
+            rm -rf /tmp/o/$N; mkdir -p /tmp/o/$N; cp -r out/. /tmp/o/$N/; echo ${{ github.sha }} > /tmp/o/$N/sha.txt; if (cd /tmp/o && git add -A && git commit -qm "$N" && git push -q origin HEAD:lab-reveal-out); then break; fi; sleep $((RANDOM % 12 + 3)); done
