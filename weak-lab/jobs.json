@@ -1,1 +1,1 @@
-[{"n": "up", "c": "node weak-lab/upgrade.js bbba1889033412107f278793d524058e2845a4f7"}, {"n": "ses-a", "c": "node weak-lab/session.js fast"}, {"n": "ses-c", "c": "node weak-lab/session.js s13stop"}]
+[{"n":"live","c":"BASE=https://ahmedelshewi.github.io/wahy-quran/musahhih/ node weak-lab/session.js probe,probe7"}]

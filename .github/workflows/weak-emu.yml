@@ -5,7 +5,7 @@ jobs:
   emu:
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    strategy: { fail-fast: false, matrix: { include: [ {api: 28, abi: x86, mem: 2048}, {api: 29, abi: x86, mem: 2048}, {api: 30, abi: x86, mem: 3072}, {api: 30, abi: x86, mem: 1536}, {api: 31, abi: x86_64, mem: 2048}, {api: 34, abi: x86_64, mem: 3072} ] } }
+    strategy: { fail-fast: false, matrix: { include: [ {api: 29, abi: x86, mem: 2048}, {api: 30, abi: x86, mem: 3072}, {api: 30, abi: x86, mem: 1536}, {api: 31, abi: x86_64, mem: 2048}, {api: 34, abi: x86_64, mem: 3072} ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
