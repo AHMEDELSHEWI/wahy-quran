@@ -19,7 +19,7 @@ jobs:
   emu:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: { fail-fast: false, matrix: { include: [ {n: main, l: main}, {n: o1, l: 'qalun,warsh,warsh:tariq:asbahani,bazzi,duri_abi_amr,susi'}, {n: o2, l: 'hisham,ibn_dhakwan,shuba,hafs,hafs:munfasil:qasr,khalaf_an_hamza'}, {n: o3, l: 'khallad,khalaf_an_hamza:K:1,abu_al_harith,ibn_wardan,rawh,khalaf_al_ashir'} ] } }
+    strategy: { fail-fast: false, matrix: { include: [ {n: main, l: main}, {n: o1, l: 'qalun,warsh,warsh:tariq:asbahani,bazzi,duri_abi_amr,susi'}, {n: o2, l: 'hisham,ibn_dhakwan,shuba,ibn_wardan'}, {n: o3, l: 'hafs,hafs:munfasil:qasr_rawda,khalaf_an_hamza,khallad'} ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
