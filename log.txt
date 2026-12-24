@@ -1,0 +1,16 @@
+ok   qal rest {"page":[2,90,380,524],"out":"0/0","by":{},"scroll":0}
+     qal bars {"panel":87,"row1":34,"info":"","slider":[8,376],"lv":"","two":0,"bad":[]}
+     qal hid-bars {"panel":87,"row1":34,"info":"","slider":[8,376],"lv":"","two":0,"bad":[]}
+ok   qal hid-rest {"page":[2,90,380,524],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,750,48,790],["hud",283,752,376,788],["hintBtn",56,752,118,788],["fwHl",0,0,0,0]]
+     qal live-bars {"panel":87,"row1":34,"info":"","slider":0,"lv":"","two":0,"bad":[]}
+qal seconds 17.302
+ok   baz rest {"page":[2,87,380,530],"out":"0/0","by":{},"scroll":0}
+     baz bars {"panel":87,"row1":34,"info":"","slider":[8,376],"lv":"","two":0,"bad":[]}
+     baz hid-bars {"panel":87,"row1":34,"info":"","slider":[8,376],"lv":"","two":0,"bad":[]}
+ok   baz hid-rest {"page":[2,87,380,530],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,750,48,790],["hud",283,752,376,788],["hintBtn",56,752,118,788],["fwHl",0,0,0,0]]
+     baz live-bars {"panel":87,"row1":34,"info":"","slider":0,"lv":"","two":0,"bad":[]}
+baz seconds 17.331
+errors: none
+FAILED: 0
