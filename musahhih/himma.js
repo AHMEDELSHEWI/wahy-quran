@@ -75,6 +75,7 @@ const Himma=(()=>{
   function imamOf(k){ const r=RW(); if(!r) return ''; for(const [nm,ks] of r.IM) if(ks.includes(k)) return GEN(nm); return ''; }
   function tqName(k,w){ const T=w&&window.RiwX&&(RiwX.AWJUH[k]||[]).map(([id,,,o])=>o.find(x=>x[0]===w[id])).find(c=>c&&c[3]&&c[3].tq); if(T) return T[0]==='asbahani'?'من طريق الأصبهاني، من الطيبة':'من طريق الطيبة'; return DUR.includes(k)?'من طريق الدرة':k==='warsh'?'من طريق الأزرق، من الشاطبية':'من طريق الشاطبية'; }
   function wajhLine(k,w){ const W=window.RiwX&&RiwX.rowsOf(k,w); if(!W||!w) return ''; const out=[]; for(const [id,title,,opts] of W){ if(id==='tariq') continue; /* tqName has said it */ const c=opts.find(x=>x[0]===w[id]); if(c) out.push(title.split(' (')[0].replace(/ وطريقه(ما)?$/,'')+' ب'+c[1].split(' (')[0]); } return out.join('، '); }
+  function qTail(g){ const r=RW(); if(!g.riw||!r) return ''; const wl=wajhLine(g.riw,g.wajh); return tqName(g.riw,g.wajh)+(wl?'، '+wl:'، بكل الأوجه'); }
   function qLine(g){ const r=RW(); if(!g.riw||!r) return ''; const k=g.riw;
     let t='بقراءة '+imamOf(k)+' '+(g.sk==='ishaq'?'برواية إسحاق':g.sk==='idris'?'برواية إدريس':k==='khalaf_al_ashir'?'من روايتي إسحاق وإدريس':'برواية '+r.SN[k])+' '+tqName(k,g.wajh); const wl=wajhLine(k,g.wajh); return t+(wl?'، '+wl:'، بكل الأوجه'); }
   function pgRange(g){ const [a,b]=range(g.kind,g.from,g.to); if(b<a) return null; return [C.pageOf(C.ayat[a]),C.pageOf(C.ayat[b])]; }
@@ -299,7 +300,7 @@ const Himma=(()=>{
       else h+='<p class="small">ختمة بعد ختمة، كل واحدة برواية: تبدأ برواة الشاطبية الأربعة عشر بترتيبها، ثم رواة الدرة الستة، فتتمّ القراءات العشر الصغرى في عشرين ختمة. ويضبط البرنامج الرواية في كل ختمة، ويحفظ صفحتها.</p>';
       return h+'<div class="hmRow"><button class="main" data-hms="go">ابدأ الختمة رقم ١: برواية '+E((SER?entry(serList()[0]):E2[0]).lab)+'</button><button data-hms="ord">الترتيب والتخطي</button></div></div>'; }
     const g=serGoal(SER.at), e=entry(SER.at), r=pgRange(g), pr=progress(g), pct=Math.floor(100*pr.done/(pr.n||1)), n=serNext(SER.at), en=n&&entry(n);
-    h+='<button class="hmGo hmSerC" data-hms="go"><b>'+E(serName(g))+'</b><span class="hmQ">'+E(qLine(g))+'</span><span class="small">من طرق '+grp(e)+'</span>'
+    h+='<button class="hmGo hmSerC" data-hms="go"><b>'+E(serName(g))+'</b><span class="hmQ">'+E(qTail(g))+'</span>'
       +'<span class="hmBar"><i style="width:'+pct+'%"></i></span><span class="small">'+(g.pos?'وصلتَ إلى صفحة '+ARn(g.pos)+' من '+ARn(r[1])+'، أنجزتَ '+ARn(pct)+'٪':'لم تبدأ هذه الختمة بعد')+'</span>'
       +'<span class="small">'+(en?'التالية: الختمة رقم '+ARn(serNo(n))+' برواية '+E(en.lab)+(grp(en)!==grp(e)?'، من طرق '+grp(en):''):'وهذه آخر ختمات القراءات')+'</span></button>';
     const L=serList(), done=G.filter(x=>x.ser&&x.done);

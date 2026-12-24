@@ -201,7 +201,32 @@
       var F = [], U = []; res.loci.forEach(function (L) { (L.mixed ? U : F).push(L); });
       return F.map(card).join('') + (U.length ? '<details class="qmore2"><summary>أحكام الأصول في ' + (res.loci.every(function (L) { return L.w === U[0].w; }) ? 'هذه الكلمة' : 'كلمات الفرش') + ' (' + AR(U.length) + ')</summary>' + U.map(card).join('') + '</details>' : '');
     }
-    return { pubReadings: pubReadings, text: text, html: html, entries: entries, rawiView: rawiView, env: env };   // rawiView: للتحقق والاختبار
+    // ---- العرض الموجز للموسوعة: كل موضع بلفظه ومن يقرأ به ومتى، والباقون بلفظهم بلا سرد أسمائهم. ومواضع الأصول التي حكمها واحد تُجمع في سطر.
+    function brief(res, esc) {
+      var F = [], U = [], by = {};
+      res.loci.forEach(function (L) {
+        var line = function (R) {
+          var lab = R.silent ? 'لم تصفها مصادر البرنامج' : R.label, f = L.farsh ? formTxt(R, L) : '', q = R;
+          if (R.isRest && R.who) q = { who: 'الباقون', khulf: R.khulf };
+          // وصفٌ هو نفسه لفظ القراءة («مَالِكِ») يُكتب مرة واحدة برسم المصحف
+          var word = !R.silent && L.farsh && lab.split(' ').every(function (x) { return /[\u064B-\u0652]/.test(x); });
+          f = f.replace(/[«»]/g, '');
+          return '<div>' + (word ? '<span class="w">' + esc(f || lab) + '</span>' : '<b>' + esc(lab) + '</b>' + (f ? ' <span class="w">' + esc(f) + '</span>' : '')) + ': ' + esc(whoLine(q)) + '</div>';
+        };
+        var body = L.readings.map(line).join('') + (L.rest ? line(L.rest) : '');
+        var next = L.when.some(function (x) { return x.indexOf('مع الكلمة التالية') === 0; }), when = L.when.filter(function (x) { return x.indexOf('مع الكلمة التالية') !== 0; });
+        if (next && L.nextAyah) when.unshift('مع أول الآية التالية');
+        var word = L.word + (next && !L.nextAyah ? ' ' + L.next : ''), tag = when.join('، ');
+        var k = (L.farsh ? 'f' : '') + tag + '|' + (L.review ? 1 : 0) + '|' + body, g = by[k];
+        if (!g) { g = by[k] = { words: [], tag: tag, review: L.review, body: body }; (L.farsh ? F : U).push(g); }
+        if (g.words.indexOf(word) < 0) g.words.push(word);
+      });
+      var card = function (g) {
+        return '<div class="qr"><span class="w">' + g.words.map(esc).join('، ') + '</span>' + (g.tag ? '<span class="k">' + esc(g.tag) + '</span>' : '') + (g.review ? '<span class="k rv">يراجعه شيخ</span>' : '') + g.body + '</div>';
+      };
+      return { farsh: F.map(card), usul: U.map(card) };
+    }
+    return { pubReadings: pubReadings, text: text, html: html, brief: brief, entries: entries, rawiView: rawiView, env: env };   // rawiView: للتحقق والاختبار
   }
 
   G.PubReadings = { make: make, AR: AR };
