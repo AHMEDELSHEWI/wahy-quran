@@ -1,0 +1,11 @@
+old kept after 1765 shell-v904
+old has the harvest? false
+new kept after 33 shell-v905
+  ok   khatma kept  [{"id":"old1","name":"ختمتي القديمة","verb":"qr","kind":"all","from":1,"to":1,"every":"once","due":20831,"start":20801,"riw":"hafs","wajh":{},"pos":120,"posK":20811,"hi":119,"dz":{"k":20811,"p0":119,"t":24,"ai":[],"w":0,"e":0,"sp":[]},"fin":0}]
+  ok   plan kept
+  ok   days recited kept
+  ok   opens at its page  [120]
+  ok   the tajweed of files: adad saved
+محفوظ ٠ ٠٪  مراجَع ٠ ٠٪  متلوّ ٢٠٠ ٣٫٢٪
+errors: none
+FAILED: 0
