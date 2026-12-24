@@ -1,0 +1,66 @@
+8099
+android 12 x86_64,arm64-v8a MemTotal:        3043432 kB
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 91.0.4472.114)
+    Valid package com.google.android.webview (versionName: 91.0.4472.114, versionCode: 447211487, targetSdkVersion: 31) is  installed/enabled for all users
+Performing Streamed Install
+Success
+bash arg: -p
+  bash arg: io.github.ahmedelshewi.musahhih
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+Events injected: 1
+## Network stats: elapsed time=168ms (0ms mobile, 0ms wifi, 168ms not connected)
+socket webview_devtools_remote_2847
+ua Mozilla/5.0 (Linux; Android 12; sdk_gphone64_x86_64 Build/SE1A.220826.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/91.0.4472.114 Mobile Safari/537.36 MusahhihApp/1
+has {"oldWeb":"block","phone":true,"mus":true,"mem":2,"cores":3,"text":"متصفح هاتفك قديم، وقد تظهر بعض الشاشات ناقصة\nحدِّث هذين البرنامجين من متجر جوجل، ثم أغلق مُصحِّح التلاوة وافتحه مرة أخرى.\nAndroid System WebView\nGoogle Chrome\nل"}
+after going on {"oldWeb":false,"mus":true,"old":false}
+check ms 158823 {"at":1798083037925,"dev":{"cores":3,"ram":2,"ua":"Mozilla/5.0 (Linux; Android 12; sdk_gphone64_x86_64 Build/SE1A.220826.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/91.0.4472.114 Mobile Safari/537.36 MusahhihApp/1","os":"12","model":"sdk_gphone64_x86_64","chrome":"91","app":true,"room":5627129856,"free":3664214458,"used":72654815},"rtf":0.8600392857142865,"live":{"late":3.101837499999995,"slow":6.609799999999989,"look":3.5941000000000347,"words":20,"judged":20,"right":20},"open":9.839300000000003,"mem":108789760,"riw":"hafs"}
+state {"info":{"ready":true,"worker":true,"live":false,"heard":0,"back":0,"at":"","net":false,"open":9.839300000000003,"mem":108789760,"riw":"hafs"},"mode":"live","steps":"✓ المحرك جاهز"}
+
+session {"info":{"ready":true,"worker":true,"live":true,"heard":6.144,"back":0.768,"at":"search -1","net":false,"open":9.839300000000003,"mem":108789760,"riw":"hafs"}}
+Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+        TOTAL    93852    23888    18148    31909   116012    35367    26176     4353
+           TOTAL PSS:    93852            TOTAL RSS:   116012       TOTAL SWAP PSS:    31909
+ERR 
+INFO         | Scanning /run/user/1001/avd/running/2640/jwks/1182e37f-76f3-48ae-99d3-5b885e2e1d86 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2640.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x1920, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x1920
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 38967 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+ERROR        | Failed to find ColorBuffer: 106
+ERROR        | Failed to bind to texture: invalid color buffer.
+12-24 03:32:25.273   535   852 I ActivityManager: Process com.google.android.calendar (pid 4366) has died: cch+65 CEM 
+12-24 03:32:25.382   181   181 I lowmemorykiller: Kill 'com.google.android.youtube' (5008), uid 10124, oom_score_adj 965 to free 30372kB rss, 35388kB swap; reason: low watermark is breached and swap is low (207776kB < 22
+12-24 03:32:25.408   181   181 I lowmemorykiller: Kill 'com.google.process.gapps' (4924), uid 10100, oom_score_adj 955 to free 30788kB rss, 24552kB swap; reason: low watermark is breached and swap is low (210784kB < 2282
+12-24 03:32:25.413   535  1827 I ActivityManager: Process com.google.android.youtube (pid 5008) has died: cch+65 CEM 
+12-24 03:32:25.421   535   575 I ActivityManager: Process com.google.process.gapps (pid 4924) has died: cch+55 CEM 
+12-24 03:32:25.428   181   181 I lowmemorykiller: Kill 'com.google.android.apps.messaging' (5299), uid 10101, oom_score_adj 955 to free 45328kB rss, 37428kB swap; reason: low watermark is breached and swap is low (213120
+12-24 03:32:25.435   535  1826 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(uid/pid:10124/5008, android.os.BinderProxy@761ff15)
+12-24 03:32:25.437   535   877 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(uid/pid:10124/5008, android.os.BinderProxy@3ca581b)
+12-24 03:32:25.437   535   842 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(uid/pid:10124/5008, android.os.BinderProxy@fb0322a)
+12-24 03:32:25.437   535  2027 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(uid/pid:10124/5008, android.os.BinderProxy@3e1edb8)
+12-24 03:32:25.448   535   970 I ActivityManager: Process com.google.android.apps.messaging (pid 5299) has died: cch+55 CEM 
+12-24 03:32:29.672   181   181 I lowmemorykiller: Kill 'com.google.android.webview:webview_service' (6630), uid 10109, oom_score_adj 995 to free 13744kB rss, 38348kB swap; reason: low watermark is breached and swap is lo
+12-24 03:32:29.678   181   181 I lowmemorykiller: Kill 'com.google.android.apps.wallpaper' (6655), uid 10126, oom_score_adj 985 to free 13436kB rss, 38640kB swap; reason: low watermark is breached and swap is low (225892
+12-24 03:32:29.688   535  1825 I ActivityManager: Process com.google.android.webview:webview_service (pid 6630) has died: cch+95 CEM 
+12-24 03:32:29.755   535   970 I ActivityManager: Process com.google.android.apps.wallpaper (pid 6655) has died: cch+85 CEM 
+12-24 03:32:29.786   181   181 I lowmemorykiller: Kill 'com.google.android.gm' (6328), uid 10119, oom_score_adj 975 to free 13416kB rss, 43440kB swap; reason: low watermark is breached and swap is low (216336kB < 228256k
+12-24 03:32:29.800   181   181 I lowmemorykiller: Kill 'android.process.media' (1754), uid 10064, oom_score_adj 965 to free 14492kB rss, 40496kB swap; reason: low watermark is breached and swap is low (222800kB < 228256k
+12-24 03:32:29.801   535  1292 I ActivityManager: Process com.google.android.gm (pid 6328) has died: cch+75 CEM 
+12-24 03:32:29.818   181   181 I lowmemorykiller: Kill 'com.android.settings' (6696), uid 1000, oom_score_adj 955 to free 15288kB rss, 38168kB swap; reason: low watermark is breached and swap is low (227216kB < 228256kB)
+12-24 03:32:29.835   535  3662 I ActivityManager: Process android.process.media (pid 1754) has died: cch+65 CEM 
+12-24 03:32:29.918   535  1836 I ActivityManager: Process com.android.settings (pid 6696) has died: cch+55 CEM 
+12-24 03:32:29.931   181   181 I lowmemorykiller: Kill 'com.google.android.apps.photos' (5955), uid 10118, oom_score_adj 945 to free 15336kB rss, 44216kB swap; reason: low watermark is breached and swap is low (213424kB 
+12-24 03:32:29.939   535  1851 I ActivityManager: Process com.google.android.apps.photos (pid 5955) has died: cch+45 CEM 
+12-24 03:32:29.940   181   181 I lowmemorykiller: Kill 'com.google.android.permissioncontroller' (779), uid 10136, oom_score_adj 935 to free 15464kB rss, 41128kB swap; reason: low watermark is breached and swap is low (2
+12-24 03:32:29.955   535   841 I ActivityManager: Process com.google.android.permissioncontroller (pid 779) has died: cch+35 CEM 
