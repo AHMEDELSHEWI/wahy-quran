@@ -254,6 +254,7 @@ public class MainActivity extends Activity {
 
         /** auto-scroll hides the phone's status bar while it runs (his ask Dec 22: nothing on the screen but the pages and its control bar) */
         @JavascriptInterface public void immersive(final boolean on) { runOnUiThread(() -> hideStatusBar(on)); }
+        @JavascriptInterface public void swipeZone(final boolean on) { runOnUiThread(() -> bookEdges(on)); }
 
         // ---------- «مكتبة القرّاء» without internet (RecService) ----------
         /** {st, wifi, free, keep, got, q:[…], cur:[…], gone:[…], have:{moshaf:{n,r,k,u,c,s:[surahs],b}}} */
@@ -806,6 +807,24 @@ public class MainActivity extends Activity {
                 d.setSystemUiVisibility(on ? (View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY) : 0);
             }
         } catch (Exception e) { }
+    }
+
+    boolean edgesOn = false, edgesSet = false;
+
+    /** while a book's page is open, a finger that starts at the very edge of the screen turns the page instead of being taken as Back:
+     *  the phone allows this on 200 dp of each edge, so Back still works above and below the middle */
+    void bookEdges(boolean on) {
+        edgesOn = on;
+        if (Build.VERSION.SDK_INT < 29 || web == null) return;
+        if (!edgesSet) { edgesSet = true; web.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> { if (r - l != or - ol || b - t != ob - ot) bookEdges(edgesOn); }); }
+        java.util.List<android.graphics.Rect> z = new java.util.ArrayList<>();
+        if (on) {
+            float d = getResources().getDisplayMetrics().density;
+            int w = web.getWidth(), h = web.getHeight(), side = Math.round(48 * d), half = Math.round(100 * d), mid = Math.round(h * 0.56f);
+            z.add(new android.graphics.Rect(0, mid - half, side, mid + half));
+            z.add(new android.graphics.Rect(w - side, mid - half, w, mid + half));
+        }
+        web.setSystemGestureExclusionRects(z);
     }
 
     @Override

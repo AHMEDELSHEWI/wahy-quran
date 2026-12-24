@@ -281,6 +281,9 @@
     else if(b.dataset.ts==='rest'){ const t=b.nextElementSibling, f=t.content.cloneNode(true), n=[...f.querySelectorAll('img[data-l]')]; b.replaceWith(f); t.remove(); n.forEach(i=>near?near.observe(i):fetchPic(i)); }
     else if(b.dataset.ts==='again'&&box._re) box._re(); },true);
 
+  // a finger drawn sideways over a page shown in a panel: the whole page after it, or before it, opens (his words Dec 24: any swipe, in every book)
+  if(window.PageTurn) PageTurn.inline('.tsp[data-ts="zoom"]:not(.fail)',(b,d)=>{ const x=b.closest('[data-tsk]'), S=x&&SCANS[x.dataset.tsk]; if(S) zoom(x.dataset.tsk,Math.max(0,Math.min(S.last+S.off,+b.dataset.l+d))); });
+
   // fills el with the book's own page for the ayah; ok() tells whether el still waits for this book (another may have been chosen)
   // (opt, from ihalat.js: a place another passage refers to; first = how many pages stand before «بقية الكلام», at = [leaf, height] where the place begins inside the passage, which is then cut from there on)
   async function fill(el,slug,s,a,ok,opt){ css(); ok=ok||(()=>el.isConnected); const S=SCANS[slug];
