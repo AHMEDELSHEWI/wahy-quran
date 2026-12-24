@@ -4,7 +4,7 @@ permissions: { contents: write }
 jobs:
   emu:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { api: [30, 33, 34] } }
+    strategy: { fail-fast: false, matrix: { api: [30, 33], gpu: [swiftshader_indirect, guest] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -15,9 +15,9 @@ jobs:
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
           sdkmanager --install "$I" emulator platform-tools > sdk.log 2>&1 || { tail -5 sdk.log; echo "::error::sdk"; exit 1; }
           echo no | avdmanager create avd -n t -k "$I" -d pixel_2 --force
-          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory 3072 -cores 3 -gpu swiftshader_indirect > emu.log 2>&1 &
+          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory 3072 -cores 3 -gpu ${{ matrix.gpu }} > emu.log 2>&1 &
           timeout 240 adb wait-for-device || { echo "::error::emu $(tail -8 emu.log | tr '\n' '|')"; exit 1; }; for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done; sleep 10
           python3 t/run.py ${{ matrix.api }}
       - if: always()
         run: |
-          for f in out/*.png; do convert "$f" -resize 432x -quality 80 "${f%.png}.jpg" 2>/dev/null || cp "$f" "${f%.png}.jpg"; done; rm -f out/*.png; mkdir r && cd r && git init -q -b apk-shots-${{ matrix.api }} && cp ../out/* . && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "emulator pictures (temporary)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk-shots-${{ matrix.api }}
+          for f in out/*.png; do convert "$f" -resize 432x -quality 80 "${f%.png}.jpg" 2>/dev/null || cp "$f" "${f%.png}.jpg"; done; rm -f out/*.png; mkdir r && cd r && git init -q -b apk-shots-${{ matrix.api }}-${{ matrix.gpu }} && cp ../out/* . && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "emulator pictures (temporary)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk-shots-${{ matrix.api }}-${{ matrix.gpu }}
