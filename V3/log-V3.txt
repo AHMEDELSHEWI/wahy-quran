@@ -1,0 +1,10 @@
+ibn_wardan-imgriw-2 {"view":"imgriw","page":2,"ink":1,"o":[0.676,0.443,0.704,0.476],"n":2,"pw":3}
+ibn_wardan-imgriw-3 {"view":"imgriw","page":50,"ink":1,"o":[0.841,0.252,0.878,0.301],"n":2,"pw":3}
+ibn_wardan-imgriw-7 {"view":"imgriw","page":151,"ink":1,"o":[0.699,0.241,0.769,0.29],"n":2,"pw":4}
+ibn_wardan-imgriw-10 {"view":"imgriw","page":208,"ink":1,"o":[0.857,0.198,0.9,0.246],"n":2,"pw":3}
+ibn_wardan-imgriw-11 {"view":"imgriw","page":221,"ink":1,"o":[0.72,0.533,0.759,0.582],"n":2,"pw":3}
+ibn_wardan-imgriw-12 {"view":"imgriw","page":235,"ink":1,"o":[0.736,0.644,0.778,0.693],"n":2,"pw":3}
+ibn_wardan-imgriw-13 {"view":"imgriw","page":249,"ink":1,"o":[0.714,0.252,0.771,0.299],"n":2,"pw":4}
+ibn_wardan-imgriw-14 {"view":"imgriw","page":255,"ink":1,"o":[0.715,0.345,0.763,0.394],"n":2,"pw":3}
+ibn_wardan-imgriw-15 {"view":"imgriw","page":262,"ink":1,"o":[0.866,0.249,0.907,0.297],"n":2,"pw":3}
+ibn_wardan-imgriw-19 {"view":"imgriw","page":305,"ink":1,"o":[0.607,0.251,0.774,0.3],"n":1,"pw":5}
