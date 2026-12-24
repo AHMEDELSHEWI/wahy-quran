@@ -1,0 +1,7 @@
+old kept after 1823 shell-v937
+  FAIL the old one has it not 
+new kept after 36 shell-v938
+  ok   page kept 
+  ok   the page stands between the bars [2,0,702.96875,709]
+errors: none
+FAILED: 1
