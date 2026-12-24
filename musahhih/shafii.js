@@ -77,11 +77,12 @@
   // a chapter's title is read beside the bayt, and a letter of the title can stand for one of the bayt's own («سورة الـ…» after «…لا»): the bayt's
   // last (or first) ten letters are held against every place near by, all together, and the place where they fit best is taken, the nearer to the bayt when two are equal
   function beside(P,H,ix,g0,lo,hi,d){ const W=10, eq=(c,G)=>c===G?2:(NEAR[c]||'').includes(G)?0.3:-1.2; let b=-1e9,at=-1;
-    for(let u=d<0?lo:hi;d<0?u<=hi:u>=lo;u-=d){ let p=[]; for(let j=0;j<=W+6;j++) p[j]=-j; for(let i=1;i<=W;i++){ const c=[-i], G=ix.g[g0+d*(i-1)]; for(let j=1;j<=W+6;j++){ const h=H.c[u+d*(j-1)]; c[j]=Math.max(p[j-1]+(h?eq(h,G):-3),p[j]-1,c[j-1]-1); } p=c; } const v=Math.max(...p); if(v>b+0.01){ b=v; at=u; } } return at; }
+    for(let u=d<0?lo:hi;d<0?u<=hi:u>=lo;u-=d){ let p=[]; for(let j=0;j<=W+6;j++) p[j]=-j; for(let i=1;i<=W;i++){ const c=[-i], G=ix.g[g0+d*(i-1)]; for(let j=1;j<=W+6;j++){ const h=H.c[u+d*(j-1)]; c[j]=Math.max(p[j-1]+(h?eq(h,G):-3),p[j]-1,c[j-1]-1); } p=c; } const v=Math.max(...p); if(v>b+0.01){ b=v; at=u; } }
+    if(at<0) return null; let k=0; while(k<5&&eq(H.c[at],ix.g[g0+d*k])<0) k++; return [g0+d*(k<5?k:0),H.t[at],at]; }   // (the letter heard there may be the bayt's second or third)
   // from what was heard: where bayt n begins and ends in the file; null when its first or last letters were not heard
   function edges(h,ix,n,x,t0,T){ const a=ix.at[n-1], z=ix.at[n], P=h.pairs.slice(), i=P.findIndex(p=>p[0]>=a), k=P.findIndex(p=>p[0]>=z), last=k<0?P.length-1:k-1; if(i<0||last<i||P[i][0]>a+4||P[last][0]<z-5) return null;
-    if(T.e[n]!=null){ const lo=P.find(p=>p[0]>=z-12), hi=P.find(p=>p[0]>=z+6), u=beside(P,h.H,ix,z-1,lo[2],hi?hi[2]:h.H.c.length-1,-1); if(u>=0) P[last]=[z-1,h.H.t[u],u]; }
-    if(n>1&&T.e[n-1]!=null){ const hi=P.find(p=>p[0]>=a+12)||P[last], lo=P.filter(p=>p[0]<a-6).pop(), u=beside(P,h.H,ix,a,lo?lo[2]:0,hi[2],1); if(u>=0) P[i]=[a,h.H.t[u],u]; }
+    if(T.e[n]!=null){ const lo=P.find(p=>p[0]>=z-12), hi=P.find(p=>p[0]>=z+6), u=beside(P,h.H,ix,z-1,lo[2],hi?hi[2]:h.H.c.length-1,-1); if(u) P[last]=u; }
+    if(n>1&&T.e[n-1]!=null){ const hi=P.find(p=>p[0]>=a+12)||P[last], lo=P.filter(p=>p[0]<a-6).pop(), u=beside(P,h.H,ix,a,lo?lo[2]:0,hi[2],1); if(u) P[i]=u; }
     const first=P[i][1]-(P[i][0]-a)*0.16, end=P[last][1]+(z-1-P[last][0])*0.16, title=n>1&&T.e[n-1]!=null, before=i>0&&P[i-1][0]>=a-6?P[i-1][1]:Math.max(t0,first-(title?4:2.2)), tail=T.e[n]!=null, next=k>=0&&P[k][0]<=z+4?P[k][1]-(P[k][0]-z)*0.16:Math.min(t0+x.length/SR,end+4);
     if(first-t0<0.4&&t0>0.5||t0+x.length/SR-end<0.9) return null;
     let p=rest(x,t0,Math.min(before,first-0.1),first,title?1:0), q=rest(x,t0,end,Math.max(next,end+0.12),tail||k<0?-1:0);
@@ -165,7 +166,8 @@
     if(M&&m.mode==='same') try{ const p=await pcm(M,b,s-4,Math.max(s+4,e+4)); if(p){ const k=breath(p.x,p.t0,s,-1.8,1.8), z=breath(p.x,p.t0,e,-1.8,1.8,T.e[n]!=null); if(k) st=Math.max(k.a,k.z-0.15); if(z) en=Math.min(z.z-0.05,z.a+0.3); } }catch(x){}
     if(en<st+4) en=st+(endOf(n)-T.s[n-1]); return [R2(st),R2(en),0]; }
   // the bayts of the chapter on the screen are set one after another while he reads, so that a press answers at once
-  let PRI=0, PREP=0; async function prep(from,to){ const id=++PREP; if(!have()) return; await ready(); if(id!==PREP||!(await wake())||!(await map())) return; let miss=0;
+  const GONE='لم يعد الملف محفوظًا في البرنامج، فاختره مرة أخرى.';
+  let PRI=0, PREP=0; async function prep(from,to){ const id=++PREP; if(!have()) return; try{ if(!(await blob())){ gone(); note(GONE); return; } }catch(e){ return; } await ready(); if(id!==PREP||!(await wake())||!(await map())) return; let miss=0;
     for(let n=from;n<=to&&miss<4;n++){ if(id!==PREP||!have()) return; if(isSet(n)) continue; while(PRI&&id===PREP) await new Promise(r=>setTimeout(r,200)); let r=null; try{ r=await lock(()=>id===PREP&&!isSet(n)?locate(n):1); }catch(e){} miss=r?0:miss+1; paint(); await new Promise(r=>setTimeout(r,30)); } }
   const count=(a,z)=>{ const m=meta(); let c=0; if(m&&m.adj) for(let n=a;n<=z;n++) if(m.adj[n]&&m.adj[n][2]) c++; return c; };
   // his own hand has the last word: the start (or the end) of one bayt is moved, and stays so
@@ -180,7 +182,7 @@
   async function play(from,to,el,step,id){ stop(); const c=CUR={id:id||from+'-'+to,from,to,n:from,el,step,wait:1,on:0,end:1e9,base:0}; paint();
     try{ if(!AU){ AU=new Audio(); AU.preload='auto'; AU.addEventListener('timeupdate',tick); AU.addEventListener('ended',()=>stop()); }
       let b; try{ b=await blob(); }catch(e){ if(CUR===c){ stop(); note('تعذّرت قراءة الملف الآن، فأعد المحاولة.'); } return; }
-      if(!b){ gone(); stop(); note('لم يعد الملف محفوظًا في البرنامج، فاختره مرة أخرى.'); return; }
+      if(!b){ gone(); stop(); note(GONE); return; }
       const s=await span(from); if(CUR!==c) return; const M=await map(), long=to-from>4; c.sure=s[2]; let z=to===from?s:null; if(!long&&!z){ z=await span(to); if(CUR!==c) return; }
       if(z&&z[1]<=s[0]) z=[s[0],s[0]+(endOf(to)-T.s[from-1]),0];
       if(M&&!long){ const w=await wav(M,b,s[0],z[1]); if(CUR!==c) return; c.base=s[0]; await src(w); }   // (the clip ends by itself at the bayt's end)
