@@ -1,0 +1,64 @@
+api 33 webview ['versionName=109.0.5414.123', 'versionName=109.0.5414.123']
+v27: Performing Streamed Install
+Success
+shot out/01-v27-open.png 198785
+v27 texts 
+new over old: Performing Streamed Install
+Success
+shot out/02-new-open.png 198096
+new texts 
+shot out/03-bars.png 202156
+bars مُصحِّح التلاوة | السورة والجزء والحزب، اضغط للفهرس | المصحف والرواية | البحث في المصحف | صفحة ١ من مصحف المدينة | وِردي ونشاطي | أخطائي للمراجعة | ابدأ التسميع | إخفاء النص | الإعدادات | 1, الانتقال إلى صفحة | التمرير التلقائي
+tap ^ ?الإعدادات -> الإعدادات  (0, 1708, 220, 1853)
+tap الكتب والعمل دون -> الكتب والعمل دون إنترنت ملفات كتبي، المكتبة الوقفية، تلاوات  (21, 1438, 1044, 1664)
+tap ملفات كتبي -> ملفات كتبي  (540, 1428, 1044, 1538)
+shot out/04-my-files.png 82396
+مُصحِّح التلاوة | ملفات كتبي | ملفات كتبي | إغلاق | اختر ملفات PDF كلها مرة واحدة، فيتعرّف البرنامج عل | تُحفظ الملفات على جهازك وحده. | اختر الملفات
+tap اختر الملفات|اختر ملفات|اختر -> اختر الملفات  (782, 493, 1047, 606)
+shot out/05-picker.png 82942
+picker cumentsui.picker.PickActivity} t10} ResumedActivity: ActivityRecord{4a65c5e u0 com.google.android.documentsui/ Images | Audio | Videos | Documents | BROWSE FILES IN OTHER APPS | Drive Drive | Photos Photos | Recent files | Grid view | Show roots | Recent | Search | More options | kitab.pdf | 1:55 AM, 44 B, PDF document | Preview the file kitab.pdf
+shot out/06-picker-cancelled.png 82396
+cancelled: alive True مُصحِّح التلاوة | ملفات كتبي | ملفات كتبي | إغلاق | اختر ملفات PDF كلها مرة واحدة، فيتعرّف البرنامج عل | تُحفظ الملفات على جهازك وحده. | اختر الملفات
+tap ^ ?الإعدادات -> الإعدادات  (0, 1708, 220, 1853)
+tap الكتب والعمل دون -> الكتب والعمل دون إنترنت ملفات كتبي، المكتبة الوقفية، تلاوات  (21, 1438, 1044, 1664)
+tap ملفات كتبي -> ملفات كتبي  (540, 1428, 1044, 1538)
+shot out/07-my-files.png 83180
+مُصحِّح التلاوة | ملفات كتبي | ملفات كتبي | إغلاق | اختر ملفات PDF كلها مرة واحدة، فيتعرّف البرنامج عل | تُحفظ الملفات على جهازك وحده. | اختر الملفات
+tap اختر الملفات|اختر ملفات|اختر -> اختر الملفات  (782, 493, 1047, 606)
+shot out/08-picker2.png 83654
+tap kitab -> kitab.pdf  (189, 826, 355, 883)
+shot out/09-after-kill.png 47638
+after the kill مُصحِّح التلاوة | ملفات كتبي | ملفات كتبي | إغلاق | ملف لم يُقرأ: «kitab» (تعذّرت قراءته). | أضف ملفات
+NOT FOUND حسنًا
+NOT FOUND وِردي
+tap وِردي -> وِردي ونشاطي  (847, 1708, 1065, 1853)
+shot out/10-wird.png 228336
+wird مُصحِّح التلاوة | وِردي ونشاطي | وِردي ونشاطي | إغلاق | الأوراد | نشاطي | الأوسمة | أسرتي | «أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قلّ» | متفق عليه، من حديث عائشة رضي الله عنها | ختمات القراءات | وِرد أو ختمة تختار لها روايتها | اقتراحات | تنبيهات الوِرد
+after Back: alive True medActivity: ActivityRecord{b40ab3a u0 io.github.ahmedelshewi.musahhih/.MainActivity} t10}
+tap أخطائي للمراجعة|أخطائي -> أخطائي للمراجعة  (632, 1708, 850, 1853)
+shot out/11-log.png 218137
+log مُصحِّح التلاوة | سجل أخطائي | سجلّ أخطائي للمراجعة | إغلاق | أخطائي | لا أخطاء محفوظة بعد. كل خطأ أحمر يُحفظ هنا ويعود ل
+after Back: alive True medActivity: ActivityRecord{b40ab3a u0 io.github.ahmedelshewi.musahhih/.MainActivity} t10}
+tap المصحف والرواية -> المصحف والرواية  (141, 76, 456, 181)
+shot out/12-mushaf-sheet.png 337156
+mushaf-sheet مُصحِّح التلاوة | المصحف والرواية | مصحف المدينة ١٤٠٥ هجرية | مصحف التجويد | إغلاق | أوجه حفص كل الأوجه تغيير | نافع | (أ) | قالون (ب) | ورش (ج) | ابن كثير | (د) | البزي (هـ) | قنبل (ز) | أبو عمرو | (ح) | الدوري (ط) | السوسي (ي) | ابن عامر | (ك)
+after Back: alive True medActivity: ActivityRecord{b40ab3a u0 io.github.ahmedelshewi.musahhih/.MainActivity} t10}
+tap السورة والجزء والحزب -> السورة والجزء والحزب، اضغط للفهرس  (469, 63, 1057, 196)
+shot out/13-index.png 0
+index 
+after Back: alive True 
+no nodes
+NOT FOUND البحث في المصحف
+NOT FOUND البحث في المصحف
+no nodes
+NOT FOUND ^ ?الإعدادات
+NOT FOUND ^ ?الإعدادات
+shot out/14-after-backs.png 0
+shot out/15-offline.png 0
+offline 
+Back on the page:  
+shot out/16-return.png 0
+alarms adb: no devices/emulators found
+0
+crashes TIMEOUT
+js TIMEOUT
