@@ -1,0 +1,65 @@
+8099
+android 14 x86_64,arm64-v8a MemTotal:        3050428 kB
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+    Valid package com.google.android.webview (versionName: 113.0.5672.136, versionCode: 567263637, targetSdkVersion: 34) is  installed/enabled for all users
+Performing Streamed Install
+Success
+bash arg: -p
+  bash arg: io.github.ahmedelshewi.musahhih
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+Events injected: 1
+## Network stats: elapsed time=25ms (0ms mobile, 0ms wifi, 25ms not connected)
+socket webview_devtools_remote_3963
+ua Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36 MusahhihApp/1
+has {"oldWeb":false,"phone":true,"mus":true,"mem":2,"cores":3,"text":"اختبر هاتفك\nإغلاق\nأقيس التصحيح على تلاوة الشيخ الحصري…\nيستغرق نصف دقيقة تقريبًا. أبقِ الشاشة مفتوحة."}
+check ms 43499 {"at":1798083005448,"dev":{"cores":3,"ram":2,"ua":"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36 MusahhihApp/1","os":"14","model":"sdk_gphone64_x86_64","chrome":"113","app":true,"room":5123276800,"free":3659885533,"used":76983740},"rtf":0.17710714285714288,"live":{"late":1.1496000000000057,"slow":3.903437499999999,"look":2.6405,"words":20,"judged":20,"right":20},"open":3.7575,"mem":108789760,"riw":"hafs"}
+state {"info":{"ready":true,"worker":true,"live":false,"heard":0,"back":0,"at":"","net":false,"open":3.7575,"mem":108789760,"riw":"hafs"},"mode":"live","steps":"✓ المحرك جاهز"}
+
+session {"info":{"ready":true,"worker":true,"live":true,"heard":6.144,"back":0.64,"at":"search -1","net":false,"open":3.7575,"mem":108789760,"riw":"hafs"}}
+Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+        TOTAL    85653    53796     9764      205   223140    42841    33913     5208
+           TOTAL PSS:    85653            TOTAL RSS:   223140       TOTAL SWAP PSS:      205
+ERR 
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2449/jwks/6d50d9ec-7e06-484d-a3fc-67f6d24561a5/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2449/jwks/6d50d9ec-7e06-484d-a3fc-67f6d24561a5 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2449.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x1920, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x1920
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 30889 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+12-24 03:30:46.232  1817  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-24 03:30:46.274  5425  5867 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.341  5425  5867 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.381  1817  2278 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-24 03:30:46.425  5425  5778 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.503  5425  5778 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.517  1817  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-24 03:30:46.591  5425  5867 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.594  5425  5867 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.635  1817  2278 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-24 03:30:46.714  5425  5865 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.749  5425  5865 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.763  5425  5865 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.776  5425  5767 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.794  5425  5767 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.858  5425  5767 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.875  5425  5687 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.917  5425  5687 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.923  5425  5865 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.929  5425  5682 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.935  5425  5825 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.974  5425  5828 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:46.986  5425  5841 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:47.015  5425  5687 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-24 03:30:47.024  5425  5841 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
