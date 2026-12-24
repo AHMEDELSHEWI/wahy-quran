@@ -17,7 +17,7 @@
   const one=(nm,k,red)=>({...FD,nm,red:red||'الأحمر: ما خالف حفصًا سوى المد والصلة',data:'data/riw1405/'+k+'.json?v=3'});
   const KU='الترقيم على العدّ الكوفي كمصحف حفص.', KI=KU+' والكلمة التي له فيها وجهان مرسومة على ما في مصحفه المطبوع.';
   // Hamza: the sakt drawn or not is a mushaf of its own; WJ's key sakt = sakt | tark
-  const HZ=(nm,k,own,T,v)=>({...FD,nm,red:'الأحمر: ما خالف حفصًا سوى المد والسكت وترك الغنة',books:[[T[0],{sakt:v[0]}],[T[1],{sakt:v[1]}]],def:{sakt:own==='s'?'sakt':'tark'},name:w=>w==='s'?T[0]:T[1],about:KU+' والسين الصغيرة علامة السكت، والنقطة بعد الصاد علامة إشمامها زايًا.',data:w=>'data/riw1405/'+k+'-'+w+'.json?v=1',ways:['s','n'],way:()=>(WJ(k).sakt||(own==='s'?'sakt':'tark'))==='sakt'?'s':'n',soon:1});
+  const HZ=(nm,k,own,T,v)=>({...FD,nm,red:'الأحمر: ما خالف حفصًا سوى المد والسكت وترك الغنة',books:[[T[0],{sakt:v[0]}],[T[1],{sakt:v[1]}]],def:{sakt:own==='s'?'sakt':'tark'},name:w=>w==='s'?T[0]:T[1],about:KU+' والسين الصغيرة علامة السكت، والنقطة بعد الصاد علامة إشمامها زايًا، وما يُمال عند الوقف وحده مكتوب بالأسود.'+(k==='khallad'?' والكلمة التي له فيها وجهان مرسومة على الوجه المقدَّم.':''),data:w=>'data/riw1405/'+k+'-'+w+'.json?v=1',ways:['s','n'],way:()=>(WJ(k).sakt||(own==='s'?'sakt':'tark'))==='sakt'?'s':'n'});
   const LIST={shuba:{nm:'شعبة',family:'KFGQPC SHOUBA Uthmanic Script',data:'data/riw1405/shuba.json?v=4',font:'fonts/riw/shuba.woff2?v=1'},
     /* Qalun (his ask, Dec 24: «ابدأ بقالون»). The page is the Complex's own print of him: munfasil short, mim al-jam' with sukun; the reader who chose tawassut or
        silah in his awjuh sees that way instead. Written in the marks of the 1405 page, so in the font of the Complex's al-Duri text, which has them all. The ayat are
