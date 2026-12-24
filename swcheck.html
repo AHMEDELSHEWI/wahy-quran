@@ -10,6 +10,8 @@ const Q=new URLSearchParams(location.search), probe=()=>new Promise(r=>{ const t
 (async()=>{
   if(Q.has('reset')) for(const r of await navigator.serviceWorker.getRegistrations()) log('taken off '+r.scope+' '+await r.unregister());
   if(Q.has('probe')){ await probe(); return; }
+  // ?reload: when this tab's program last reloaded itself, and which version each of twenty requests for sw.js is answered with
+  if(Q.has('reload')){ log('reloaded itself at '+new Date(+sessionStorage.getItem('swReload')||0).toISOString()+', now '+new Date().toISOString()); const n={}; for(let i=0;i<20;i++){ const r=await fetch('musahhih/sw.js',{cache:'reload'}), t=await r.text(), k=(t.match(/shell-v\d+/)||[''])[0]+' '+t.length+' '+r.headers.get('last-modified'); n[k]=(n[k]||0)+1; } log(JSON.stringify(n)); for(const r of await navigator.serviceWorker.getRegistrations()) for(const w of ['active','waiting','installing']) if(r[w]) log(w+' '+r[w].state+' '+r[w].scriptURL); log((await caches.keys()).join(' ')); return; }
   try{ for(const r of await navigator.serviceWorker.getRegistrations()) log('reg '+r.scope+' active='+(r.active&&r.active.state)+' waiting='+(r.waiting&&r.waiting.state)+' installing='+(r.installing&&r.installing.state)); }catch(e){ log('reg err '+e); }
   try{ log('caches '+(await caches.keys()).join(', ')); }catch(e){ log('caches err '+e); }
   try{ const lg=await caches.open('sw-log'); for(const k of await lg.keys()) log('LOG '+(await (await lg.match(k)).text())); }catch(e){ log('log err '+e); }
