@@ -1,0 +1,6 @@
+ReferenceError: norm is not defined
+    at Locator.find (/home/runner/work/wahy-quran/wahy-quran/musahhih/engine.js:636:58)
+    at Tracker.step (/home/runner/work/wahy-quran/wahy-quran/musahhih/engine.js:792:54)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /home/runner/work/wahy-quran/wahy-quran/reveal-lab/open.js:15:30
+exit 1
