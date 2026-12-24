@@ -1,0 +1,11 @@
+ok   war rest {"page":[2,66,380,500],"out":"0/0","by":{},"scroll":0}
+     war bars {"panel":87,"row1":34,"info":"الأنعام الجزء ٨ صفحة ١٥٠","bad":[]}
+     war hid-bars {"panel":87,"row1":34,"info":"الأنعام الجزء ٨ صفحة ١٥٠","bad":[]}
+ok   war hid-rest {"page":[2,66,380,500],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,678,48,718],["hud",111,680,220,716],["hintBtn",56,680,103,716],["fwHl",0,0,0,0]]
+     war live-bars {"panel":87,"row1":34,"info":"سورة الأنعام·الجزء ٨·الحزب ١٥·صفحة ١٥٠","bad":[]}
+     war listen-bars {"panel":87,"row1":34,"info":"الأنعام الجزء ٨ صفحة ١٥٠","bad":[]}
+flow ["158px",158,{"top":140,"bottom":44,"pan":87},"404.133px",140.078125]
+war seconds 19.604
+errors: none
+FAILED: 0
