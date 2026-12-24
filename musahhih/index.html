@@ -463,7 +463,7 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 <script src="awjuh.js?v=1"></script><script src="riwaya.js?v=22"></script><script src="mqcut.js?v=4"></script>
 <script src="vec1405.js?v=8"></script><script src="wordmap.js?v=51"></script><script src="hidemap.js?v=31"></script><script src="riwpage.js?v=21"></script>
 <script src="pageturn.js?v=3"></script><script src="mushafs.js?v=35"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=3"></script>
-<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="adawat.js?v=19"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=7"></script>
+<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=1"></script><script src="adawat.js?v=19"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=7"></script>
 <script src="wordrules.js?v=4"></script><script src="shafii.js?v=5"></script><script src="cutter.js?v=86"></script>
 <script src="tafscan.js?v=111"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=9"></script><script src="myfiles.js?v=3"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
 <script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="himma.js?v=25"></script><script src="morph.js?v=5"></script><script src="fawaid.js?v=22"></script><script src="jam.js?v=57"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
@@ -2351,13 +2351,14 @@ async function loadModel(buf, from, kind){
 // ---------- listening model in a background worker ----------
 // the listening model was trained on Hafs (0) and Warsh (1): it is told which of the two the reader follows
 const MFLAG=()=>{ try{ return USE_MFLAG&&Riw.cur()==='warsh'?1:0; }catch(e){ return 0; } }, USE_MFLAG=true;
-const WORKER={worker:true}; let worker=null, wseq=0, workerMs=0; const wpend=new Map();
+const WORKER={worker:true}; let worker=null, wseq=0, workerMs=0, ENGOPEN=0, ENGMEM=0; const wpend=new Map();
 function startWorker(buf){ return new Promise(res=>{
-  let w; try{ w=new Worker('infer-worker.js?v=1'); }catch(e){ return res(false); }
+  const T0=performance.now();
+  let w; try{ w=new Worker('infer-worker.js?v=3'); }catch(e){ return res(false); }
   const to=setTimeout(()=>{ try{w.terminate()}catch(e){} res(false); },90000);
   w.onerror=()=>{ clearTimeout(to); try{w.terminate()}catch(e){} res(false); };
   w.onmessage=e=>{ const m=e.data;
-    if(m.t==='ok'){ clearTimeout(to); workerMs=m.ms2s||0; worker=w; w.onmessage=ev=>{ const x=ev.data, p=wpend.get(x.id); if(!p) return; wpend.delete(x.id); if(x.t==='out') p.res(x); else p.rej(new Error(x.msg)); };
+    if(m.t==='ok'){ clearTimeout(to); workerMs=m.ms2s||0; ENGOPEN=(performance.now()-T0)/1000; ENGMEM=m.mem||0; worker=w; w.onmessage=ev=>{ const x=ev.data, p=wpend.get(x.id); if(!p) return; wpend.delete(x.id); if(x.mem) ENGMEM=x.mem; if(x.t==='out') p.res(x); else p.rej(new Error(x.msg)); };
       w.onerror=()=>{ if(worker!==w) return; worker=null; session=null; MODELP=null; const P=[...wpend.values()]; wpend.clear(); P.forEach(p=>p.rej(new Error('توقف محرك السماع'))); try{ w.terminate(); }catch(e){} if(live&&!live.stopping) stopLive().then(()=>{ $('lst').textContent='خطأ أثناء الاستماع: توقف محرك السماع. اضغط الزر ليبدأ من جديد.'; }); };   // the engine fell while listening: nothing waits for it for ever, and the next press starts it again
       res(true); }
     else if(m.t==='err'){ clearTimeout(to); try{w.terminate()}catch(e){} res(false); } };
@@ -2370,6 +2371,10 @@ async function runModel(data,T){
   const feeds={}; feeds[melN]=new ort.Tensor('float32',data,[1,80,T]); if(rN) feeds[rN]=new ort.Tensor('int64',BigInt64Array.from([BigInt(MFLAG())]),[1]);
   const out=await S.run(feeds); const o=out[S.outputNames[0]]; return {lp:o.data,T:o.dims[1],V:o.dims[2]};
 }
+// what phone.js («اختبر هاتفك») measures with: the same engine, the same sheikh's sound and the same place finder as a real session
+window.MusEng={ run:runModel, start:()=>modelStart(), D:()=>D, ayah:k=>idx[k], sheikh:(a,r)=>Cmp.sheikh0(a,r),
+  locator(){ if(!LOC){ TAY=ayat.concat(EXTRA); LOC=new Engine.Locator(TAY); } const two=EXTRA.length===2; return {loc:LOC,ayat:TAY,isti:two?ayat.length:-1,basm:two?ayat.length+1:-1}; },
+  info:()=>({ready:!!(session||worker),worker:!!worker,live:!!live,net:NETFAIL,open:ENGOPEN,mem:ENGMEM,riw:Riw.cur()}) };
 async function loadExact(buf){
   try{ exact=await withTimeout(ort.InferenceSession.create(new Uint8Array(buf),{executionProviders:['wasm']}),120000,'المحرك الأدق'); $('exactState').textContent='المحرك الأدق جاهز: يصحّح التسجيلات التي ترفعها.'; return true; }
   catch(e){ exact=null; $('exactState').textContent='المحرك الأدق لم يعمل على هذا الجهاز، والسريع يكفي.'; return false; }

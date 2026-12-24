@@ -1,4 +1,11 @@
 /* مُصحِّح التلاوة — runs the listening model away from the page, so the screen and the microphone never wait for it. */
+// The engine asks for its memory with room to grow to 4 GB. A phone whose browser is a 32-bit program (most cheap and old phones) has not that
+// much room to give, and the engine never started there: the same memory is then asked for with a smaller ceiling. It needs far less than any of them.
+let MEM = null;
+{ const M = WebAssembly.Memory, N = function (d) { let err; for (const top of [65536, 16384, 8192, 4096, 3072]) { if (top > (d.maximum || top) || top < d.initial) continue;
+    try { return MEM = new M(d.maximum ? Object.assign({}, d, { maximum: top }) : d); } catch (e) { err = e; } } throw err || new RangeError('memory'); };
+  N.prototype = M.prototype; WebAssembly.Memory = N; }
+const mem = () => { try { return MEM ? MEM.buffer.byteLength : 0; } catch (e) { return 0; } };
 let S = null, melN = '', rN = '';
 async function run(d, T, riw) {
   const f = {}; f[melN] = new ort.Tensor('float32', d, [1, 80, T]);
@@ -11,15 +18,15 @@ self.onmessage = async e => {
     try {
       importScripts(m.ortUrl);
       ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = m.paths;
-      S = await ort.InferenceSession.create(new Uint8Array(m.buf), { executionProviders: ['wasm'] });
+      S = await ort.InferenceSession.create(new Uint8Array(m.buf), { executionProviders: ['wasm'] }); m.buf = null;
       melN = S.inputNames.find(n => /mel/i.test(n)) || S.inputNames[0]; rN = S.inputNames.find(n => n !== melN) || '';
       const t0 = performance.now(); await run(new Float32Array(80 * 200), 200);
-      postMessage({ t: 'ok', ms2s: performance.now() - t0 });
+      postMessage({ t: 'ok', ms2s: performance.now() - t0, mem: mem() });
     } catch (err) { postMessage({ t: 'err', msg: String((err && err.message) || err) }); }
     return;
   }
   if (m.t === 'run') {
-    try { const o = await run(m.data, m.T, m.riw); const d = new Float32Array(o.data); postMessage({ t: 'out', id: m.id, data: d, dims: o.dims }, [d.buffer]); }
+    try { const o = await run(m.data, m.T, m.riw); const d = new Float32Array(o.data); if (o.dispose) o.dispose(); postMessage({ t: 'out', id: m.id, data: d, dims: o.dims, mem: mem() }, [d.buffer]); }
     catch (err) { postMessage({ t: 'err', id: m.id, msg: String((err && err.message) || err) }); }
   }
 };
