@@ -1,0 +1,7 @@
+engine 1638
+riwaya hafs Husary_128kbps
+  ok   no prompt in an ordinary session []
+  ok   no false red []
+
+errors: none
+FAILED: 0
