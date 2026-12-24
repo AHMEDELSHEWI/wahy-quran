@@ -4,7 +4,12 @@
 // diagnostic for the recitation corrector's service worker: what is installed, what is waiting, and whether every file of the
 // next version can be fetched (a single failure keeps the old version)
 const o=document.getElementById('o'), log=t=>{ o.textContent+=t+'\n'; };
+// ?probe: does the worker in place answer at all (a small picture opened under it, timed); ?reset: take the worker off, so that the
+// program opens from the site again. The saved pages, recitations and settings stay. (Dec 24: a worker that answered nothing kept the test browser from opening anything)
+const Q=new URLSearchParams(location.search), probe=()=>new Promise(r=>{ const t=performance.now(), f=document.createElement('iframe'); f.width=f.height=40; const end=x=>{ log('probe '+x+' '+Math.round(performance.now()-t)+' ms'); r(); }; f.onload=()=>end('answered'); setTimeout(()=>end('NO ANSWER'),20000); f.src='musahhih/icons/icon-32.png?p='+Date.now(); document.body.append(f); });
 (async()=>{
+  if(Q.has('reset')) for(const r of await navigator.serviceWorker.getRegistrations()) log('taken off '+r.scope+' '+await r.unregister());
+  if(Q.has('probe')){ await probe(); return; }
   try{ for(const r of await navigator.serviceWorker.getRegistrations()) log('reg '+r.scope+' active='+(r.active&&r.active.state)+' waiting='+(r.waiting&&r.waiting.state)+' installing='+(r.installing&&r.installing.state)); }catch(e){ log('reg err '+e); }
   try{ log('caches '+(await caches.keys()).join(', ')); }catch(e){ log('caches err '+e); }
   try{ const lg=await caches.open('sw-log'); for(const k of await lg.keys()) log('LOG '+(await (await lg.match(k)).text())); }catch(e){ log('log err '+e); }
