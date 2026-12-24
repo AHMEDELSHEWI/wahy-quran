@@ -1,0 +1,24 @@
+name: book turn on a phone
+on: { push: { branches: [ 'lab-turn-app' ] } }
+permissions: { contents: write }
+jobs:
+  emu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { v: [v31, v33] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
+          I="system-images;android-34;google_apis;x86_64"
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager --install "$I" emulator platform-tools > sdk.log 2>&1 || { tail -5 sdk.log; exit 1; }
+          echo no | avdmanager create avd -n t -k "$I" -d pixel_2 --force
+          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory 3072 -cores 3 -gpu guest > emu.log 2>&1 &
+          timeout 240 adb wait-for-device; for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 15
+          timeout 420 node t/run.mjs ${{ matrix.v }}
+      - if: always()
+        run: |
+          mkdir r && cd r && git init -q -b lab-turn-app-${{ matrix.v }} && cp ../out/* . && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "emulator pictures (temporary)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lab-turn-app-${{ matrix.v }}
