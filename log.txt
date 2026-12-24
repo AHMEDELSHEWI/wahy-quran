@@ -1,0 +1,11 @@
+ok   g5 الكتب والعمل د {"id":"toolsD","box":[488,720],"over":[],"cut":[],"small":0}
+ok   g5 الكتب والعمل د panel العمل بدون إنترنت {"id":"toolsD","box":[264,720],"over":[],"cut":[],"small":0}
+ok   g5 الكتب والعمل د tool ملفات كتبي {"id":"mbZ","box":[0,720],"over":[],"cut":[],"small":0}
+ok   g5 الكتب والعمل د tool المكتبة الوقفية {"id":"wqD","box":[0,720],"over":[],"cut":[],"small":0}
+ok   g5 الكتب والعمل د tool تلاوات القرّاء دون إنترنت {"id":"fwAudio","box":[8,720],"over":[],"cut":[],"small":0}
+(no window) g5 الكتب والعمل د tool تحميل كل الكتب والمصاحف مرة واحدة {"none":1,"on":["lbD"]}
+ok   g6 البرنامجتحديث  {"id":"toolsD","box":[537,720],"over":[],"cut":[],"small":0}
+ok   g6 البرنامجتحديث  panel تحديث البرنامج {"id":"toolsD","box":[440,720],"over":[],"cut":[],"small":0}
+(no window) g6 البرنامجتحديث  tool أرسل تسجيل آخر جلسة {"none":1,"on":[]}
+errors: DIALOG لا يوجد تسجيل محفوظ بعد. سمِّع أولًا ثم أوقف التسميع.
+FAILED: 0 of 9
