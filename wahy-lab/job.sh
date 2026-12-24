@@ -1,3 +1,1 @@
-node -e '
-(async()=>{ const u="https://www.alwa7y.com/tayseer/"; const r=await fetch(u), h=await r.text(); console.log(r.status,r.url,h.length); for(const m of h.matchAll(/(?:href|src)="([^"]+)"/g)) { let x=m[1]; try{x=decodeURIComponent(x)}catch(e){} if(!/\.(css|js|woff|ico)/.test(x)) console.log(x); } console.log(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").slice(0,3000));
- for(const x of [...new Set([...h.matchAll(/href="([^"]+\.pdf)"/gi)].map(m=>m[1]))]) try{ const q=await fetch(new URL(x,u),{method:"HEAD"}); console.log(q.status,q.headers.get("content-length"),decodeURIComponent(q.url)); }catch(e){ console.log(x,e.message); } })()'
+(timeout 500 node wahy-lab/tay.js > out/tay.txt 2>&1) & (timeout 900 node wahy-lab/toff.js > out/toff.txt 2>&1) & wait

@@ -22,13 +22,15 @@ const IT={
   ibn_jammaz:['20vvvvvvvvvvvvvvvvvvvvvvvvv_1333','رواية حفص، وبالهامش قراءة أبي جعفر',1],
   rawh:['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','رواية روح عن يعقوب',0],
   ruways:['20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv','رواية روح، وبالهامش ما خالفه فيه رويس',1],
+  hafs:['201910xxxxxxxxxxxxxxxxxxxxxx016_1332','رواية حفص، وبالهامش رواية شعبة',0],   // only under the Taysir file of Hafs, while it is on its way (Dec 24)
   khalaf_al_ashir:['20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333','رواية حفص، وبالهامش قراءة خلف العاشر',1]};
 let M=null, LD=null; const ready=(async()=>{ for(let n=0;!M&&n<4;n++) try{ if(n) await new Promise(r=>setTimeout(r,1500*n)); M=(await (await fetch('data/mushafs.json?v=6')).json()).items; }catch(e){} M=M||{}; try{ LD=await (await fetch('data/library.json?v=8')).json(); }catch(e){ LD={}; } })();
 let RO=null; const riw=()=>{ if(RO) return RO; try{ return localStorage.getItem('mus.riw')||'hafs'; }catch(e){ return 'hafs'; } };
 const BASE={'bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334':'رواية ورش','bbbbbbbbbbbbbbbbbbbbbbbbbbb191016_1333':'رواية قالون','20191016_20191016_1330':'رواية البزي','zzzzzzzzzzzzzzzzzzzzz16_20191016_1331':'رواية الدوري عن أبي عمرو',
   '20191016_20191bbbbbbbbbbbbbbbbbbbbbb':'رواية هشام','201910xxxxxxxxxxxxxxxxxxxxxx016_1332':'رواية حفص','mashaf-khalf-an-hamzat-min-alshshatibia-hd':'رواية خلف عن حمزة','20191016_2019101zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz':'رواية أبي الحارث',
   '20vvvvvvvvvvvvvvvvvvvvvvvvv_1333':'رواية حفص','20191016_20vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv':'رواية روح','20191vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv1333':'رواية حفص'};
-function cur(){ const r=IT[riw()]; if(!r||!M||!M[r[0]]) return null; return {id:r[0],title:r[1],margin:!!r[2],base:BASE[r[0]]||'',m:M[r[0]]}; }
+const tsrc=()=>{ try{ return localStorage.getItem('mus.riwSrc')==='taysir'; }catch(e){ return false; } };
+function cur(){ const k=riw(), r=IT[k]; if(!r||!M||!M[r[0]]||k==='hafs'&&!tsrc()) return null; return {id:r[0],title:r[1],margin:!!r[2],base:BASE[r[0]]||'',m:M[r[0]]}; }
 // the leaves before al-Fatiha that are shown as pages of their own: the volume's cover (leaf 0) and its title page (leaf 1).
 // Page 0 is the title page, page -1 the cover. The Hafs item with Shu'ba in its margin was scanned without its cover: both its
 // first leaves are title pages (Dec 21, checked by eye on every item; the other ten begin with a photo of the bound cover).
@@ -69,7 +71,13 @@ const TAY={qalun:['TayseerKaloon','قالون عن نافع'],warsh:['TayseerWar
   duri_abi_amr:['TayseerDoryBasry','الدوري عن أبي عمرو'],susi:['TayseerSosy','السوسي عن أبي عمرو'],hisham:['TayseerHesham','هشام عن ابن عامر'],ibn_dhakwan:['TayseerThakwan','ابن ذكوان عن ابن عامر'],
   shuba:['TayseerAsem','قراءة عاصم (شعبة وحفص)'],khalaf_an_hamza:['TayseerKhalafHamza','خلف عن حمزة'],khallad:['TayseerKhallad','خلاد عن حمزة'],abu_al_harith:['TayseerKesay','قراءة الكسائي'],duri_kisai:['TayseerKesay','قراءة الكسائي'],
   ibn_wardan:['TayseerJafar','قراءة أبي جعفر'],ibn_jammaz:['TayseerJafar','قراءة أبي جعفر'],rawh:['TayseerYakob','قراءة يعقوب'],ruways:['TayseerYakob','قراءة يعقوب'],khalaf_al_ashir:['TayseerKhalaf10','قراءة خلف العاشر']};
-function tay(){ const t=TAY[riw()]; return t?{key:t[0],title:t[1],id:'taysir:'+t[0],url:'http://www.alwa7y.com/downloads/'+t[0]+'.pdf'}:null; }
+// the file follows the chosen way: al-Asbahani for Warsh and shortening for Hafs are wajhs he picks in the awjuh; Khalaf's mushaf from the
+// Tayyiba is picked beside its name (Dec 24)
+const wj=(k,id)=>{ try{ return RiwX.wajhOf(k)[id]||''; }catch(e){ return ''; } }, tK=()=>{ try{ return localStorage.getItem('mus.tayK')==='tayyiba'; }catch(e){ return false; } };
+function tayOf(k){ if(k==='hafs') return /^qasr/.test(wj(k,'munfasil'))?['TayseerHafsKasr','حفص عن عاصم، بقصر المنفصل']:['TayseerHafs','حفص عن عاصم'];
+  if(k==='warsh'&&wj(k,'tariq')==='asbahani') return ['TayseerWarshAsbhany','ورش عن نافع من طريق الأصبهاني']; if(k==='khalaf_an_hamza'&&tK()) return ['TayseerKhalafHamzaTayeba','خلف عن حمزة من طريق الطيبة']; return TAY[k]; }
+const tayAlt=k=>k==='khalaf_an_hamza'?[['shatibiyya','من الشاطبية',!tK()],['tayyiba','من الطيبة',tK()]]:null;
+function tay(r){ const t=tayOf(r||riw()); return t?{key:t[0],title:t[1],id:'taysir:'+t[0],url:'http://www.alwa7y.com/downloads/'+t[0]+'.pdf'}:null; }
 let TDOC=null, TDID='';
 // his own picked copy, or the one the Android app saved from the publisher's site (__lib/tay_KEY.pdf)
 async function tdoc(){ const t=tay(); if(!t) return null; if(TDOC&&TDID===t.id) return TDOC; const own=window.OwnLib?await window.OwnLib.get('u:'+t.id):null, k=own?'':(window.TaySaved?window.TaySaved(t.key):''); if(!own&&!k) return null;
@@ -103,5 +111,5 @@ function frontLabel(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); retu
 function lay(p,rk){ if(rk){ RO=rk; try{ return lay(p); }finally{ RO=null; } } const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null||p<1) return null; return {key:c.id+':'+n,arch:[c.id,n],urls:[],margin:c.margin}; }
 // a small copy of the page (about 500 px): the archive makes it in a second or two, and it holds the page's place until the full one comes
 function small(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n==null?'':pg(c,n,500); }
-window.RiwPage={ready,cur,lay,small,tay,hasTay,taysirPage,tshift,has:r=>!!(IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
+window.RiwPage={ready,cur,lay,small,tay,tayAlt,hasTay,taysirPage,tshift,has:r=>!!(r!=='hafs'&&IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
 })();

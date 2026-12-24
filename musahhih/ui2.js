@@ -16,7 +16,7 @@
   // one sheet for the mushaf and the riwaya (his ask Dec 22 «ادمج الصفحتين في صفحة واحدة»): the view, Damra or Taysir, the whole riwaya
   // table with its awjuh, and the index / qiraat / auto-scroll, all on one phone screen (his rule: every list whole, no scrolling)
   d.innerHTML='<div class="mtop"><div id="musV"></div><button id="musClose">إغلاق</button></div>'
-    +'<div id="musS" hidden class="mrs"><span>مصحف الرواية من</span><button data-rs="damra">الشيخ ضمرة</button><button data-rs="taysir">التيسير</button></div>'
+    +'<div id="musS" class="mrs" role="group" aria-label="مصحف الرواية"><button type="button" data-mv="damra">مصحف الشيخ ضمرة</button><button type="button" data-mv="taysir">مصاحف التيسير</button></div>'
     +'<div id="musR"></div><div id="musF" class="mrs" hidden><button id="musFile">اختر ملفه (PDF) من جهازك</button><a id="musGet" class="go" target="_blank" rel="noopener" hidden>نزِّله من الأرشيف</a></div><div id="musP"></div><div class="mtiles" id="musT"></div>';
   B.append(d);
   $('musV').append($('views')); $('musR').append($('riwTop')); if($('riwList')) $('musR').append($('riwList'));
@@ -49,14 +49,14 @@
     const tayOn=/^مصاحف التيسير/.test(((document.querySelector('.riwtop')||{}).textContent||'').trim());   // Taysir really on the screen, not only chosen
     const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(tayOn?'التيسير':'ضمرة'):'١٤٠٥';
     mb.innerHTML=BOOK+'<span></span>'; mb.lastChild.textContent=(r?r+'، ':'')+vs; }
-  function sheet(){ const s=$('musS'), on=hasTay()&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'; s.hidden=!on;
+  function sheet(){ const s=$('musS'), on=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw', tw=!!(window.TayTab&&TayTab.on());
     { let n=$('musN'); if(!n){ n=document.createElement('div'); n.id='musN'; n.style.cssText='padding:2px 10px;font-size:13px;line-height:1.5;color:#5a7363'; s.after(n);
         n.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; Riw1405.colour(b.dataset.c); sheet(); try{ MushafCtx.recolour(); }catch(x){} }; }
       const k=window.Vec1405&&Vec1405.rk?Vec1405.rk():'hafs', vv=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset; n.hidden=k==='hafs'||!vv||vv.v!=='imgvec';
       if(!n.hidden){ const c=Riw1405.colour(), B=(v,t)=>'<button data-c="'+v+'" aria-pressed="'+(c===v)+'" style="flex:1;min-height:34px;font-size:14px;font-weight:700;border-radius:999px;padding:2px 8px;'+(c===v?'background:#e3f1e8;border:1px solid #2e9e4a;color:#17603a':'background:#fff;border:1px solid #cfe3d6;color:#3a5a45')+'">'+t+'</button>';
         n.innerHTML='<div style="display:flex;align-items:center;gap:6px" role="group" aria-label="لون الكلمات المخالفة لحفص"><b style="flex:none">ما خالف حفصًا</b>'+B('red','بالأحمر')+B('black','بالأسود')+'</div><div style="font-size:12.5px">أسود أثناء التسميع، فالأحمر فيه للخطأ وحده. لم يراجع هذه الصفحات شيخ مُجاز بعد.</div>'; } }
-    const shown=RS();   /* the highlight shows his choice; while a Taysir file is not on the phone yet, a line over the page says so (index.html tayBar) */
-    s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rs===shown)));
+    const shown=tw?'taysir':on?RS():'';   /* the four mushafs, one of them lit; while a Taysir file is not on the phone yet, a line over the page says so (index.html tayBar) */
+    s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mv===shown)));
     $('musF').hidden=!($('riwPick')&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw');
     { const lk=document.querySelector('div.riwn a[href*="archive.org/details/"]'), g=$('musGet'); if(g){ g.hidden=!lk; if(lk) g.href=lk.href; } }   // whoever has no such file is shown where it is
     /* his ask (Dec 22): only the mushaf on the screen; the Taysir file's page match (‹ قبلها، بعدها ›, the publisher's app) lives here, not under the page */
@@ -64,7 +64,11 @@
     const pq=document.querySelector('div.riwn [data-ts]'), pn=pq&&pq.closest('.riwn'), bs=pn?[...pn.querySelectorAll('button[data-ts],button[onclick*="openTaysir"]')]:[]; ts.hidden=!bs.length;
     ts.innerHTML=bs.length?'<span class="small">إن لم تطابق صفحةُ الملف صفحةَ المصحف:</span> '+bs.map(b=>b.outerHTML).join(' '):''; }
   d.addEventListener('click',()=>setTimeout(()=>{ if(d.open) sheet(); },0));   // another riwaya or view picked in the open sheet: its rows follow at once
-  mb.onclick=()=>{ sheet(); try{ window.RiwList&&RiwList(); }catch(e){} d.showModal(); };
+  // «التيسير» turns the table to its files (size, download, saved) and stays open for the rawi; «ضمرة» opens his page at once, or waits for a rawi while the mushaf is Hafs's
+  $('musS').addEventListener('click',e=>{ const b=e.target.closest('[data-mv]'); if(!b||!window.TayTab) return; e.stopPropagation(); if(b.dataset.mv==='taysir'){ TayTab.set(true); RiwList(); sheet(); return; }
+    TayTab.set(false); try{ localStorage.setItem('mus.riwSrc','damra'); }catch(x){} const v=document.querySelector('#views [data-v=imgriw]'); if(v&&!v.hidden&&window.RiwPage&&(RiwPage.cur()||RiwPage.has(localStorage.getItem('mus.riwLast')||''))){ d.close(); const im=$('pimg'); if(im) im.dataset.src=''; v.click(); label(); return; } RiwList(); sheet(); });
+  $('views').addEventListener('click',()=>{ if(window.TayTab) TayTab.set(false); });
+  mb.onclick=()=>{ try{ window.TayTab&&TayTab.open(); }catch(e){} sheet(); try{ window.RiwList&&RiwList(); }catch(e){} d.showModal(); };
   $('musClose').onclick=()=>d.close();
   d.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-awj="0"]')) sheet(); if(e.target===d){ d.close(); return; } const b=e.target.closest('button'); if(!b||b.id==='musClose'||b.dataset.wk||b.dataset.riw||b.dataset.awj) return;   // a wajh chip keeps the sheet open
     // the page or the next sheet is what he wants to see after a choice
