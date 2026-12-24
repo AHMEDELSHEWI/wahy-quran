@@ -1,0 +1,23 @@
+ok   v147 rest {"page":[17,2,326,592],"out":"0/0","by":{},"scroll":0}
+     v147 bars {"panel":87,"row1":34,"info":"الأنعام|الجزء ٨|صفحة ١٤٧","fit":"0","two":0,"bad":[]}
+     v147 hid-bars {"panel":87,"row1":34,"info":"الأنعام|الجزء ٨|صفحة ١٤٧","fit":"0","two":0,"bad":[]}
+ok   v147 hid-rest {"page":[17,2,326,592],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,598,48,638],["hud",109,600,218,636],["hintBtn",56,600,101,636],["fwHl",0,0,0,0]]
+FAIL v147 live-bars {"panel":87,"row1":34,"info":"الأنعام|ص ١٤٧","fit":"2","two":0,"bad":["cut hintBtn"]}
+v147 seconds 12.988
+ok   shu rest {"page":[17,2,326,592],"out":"0/0","by":{},"scroll":0}
+     shu bars {"panel":87,"row1":34,"info":"الأنعام|الجزء ٨|صفحة ١٥٠","fit":"0","two":0,"bad":[]}
+     shu hid-bars {"panel":87,"row1":34,"info":"الأنعام|الجزء ٨|صفحة ١٥٠","fit":"0","two":0,"bad":[]}
+ok   shu hid-rest {"page":[17,2,326,592],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,598,48,638],["hud",109,600,218,636],["hintBtn",56,600,101,636],["fwHl",0,0,0,0]]
+FAIL shu live-bars {"panel":87,"row1":34,"info":"الأنعام|ص ١٥٠","fit":"2","two":0,"bad":["cut hintBtn"]}
+shu seconds 12.573
+ok   taj rest {"page":[2,22,356,552],"out":"0/0","by":{},"scroll":34}
+     taj bars {"panel":87,"row1":34,"info":"الأنعام|الجزء ٨|صفحة ١٥٠","fit":"0","two":0,"bad":[]}
+     taj hid-bars {"panel":87,"row1":34,"info":"الأنعام|الجزء ٨|صفحة ١٥٠","fit":"0","two":0,"bad":[]}
+ok   taj hid-rest {"page":[2,22,356,552],"out":"0/0","by":{},"scroll":34}
+strip [["fab",8,598,48,638],["hud",109,600,218,636],["hintBtn",56,600,101,636],["fwHl",0,0,0,0]]
+FAIL taj live-bars {"panel":87,"row1":34,"info":"الأنعام|ص ١٥٠","fit":"2","two":0,"bad":["cut hintBtn"]}
+taj seconds 12.969
+errors: none
+FAILED: 3
