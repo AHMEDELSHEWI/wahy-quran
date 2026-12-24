@@ -1,0 +1,1 @@
+taj new state {"page":562,"view":"imgtaj","hidden":true,"wm":false,"live":false,"riw":"hafs"}

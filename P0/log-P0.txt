@@ -1,0 +1,30 @@
+shuba-145-map-now {"view":"imgriw","page":145,"hidden":true,"wm":true,"stat":{"lines":15,"ringsOk":1,"ringsWant":6,"ringsFound":1,"bad":[],"tm":"no 0/6","tmd":"S60 n1 thr0.42 0/6 (0/0 0/1 0/0 0/1 0/1 0/0 0/0 0/1 0/0 0/0 0/0 0/1 0/0 0/0 0/1) [0.21 0.39 0.23 0.37 0.40 0.23 0.17 0.49 0.15 0.17 0.18 0.28 0.18 0.16 0.34]","rc0":"5:0.00/59 med59","rcf":"5:0.00/59","linesWithRings":6,"cuts":94,"clean":94,"edge":"","contrast":48.94,"framed":true,"notes":1},"ok":true,"mk":["مِّمَّا ا","عَمَّا م","ٱلرَّحْمَةِ ٱ","مِنۢ ن","أَنشَأَكُم أ","إِنَّ إ","أَنتُم م","عَلَىٰ ل","تَعْلَمُونَ ت","ٱلدَّارِ ر","وَجَعَلُوا۟ ل","ٱلْحَرْثِ ٱ","لِلَّهِ ه","كَانَ ا","ٱللَّهِ ٱ"]}
+WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=381:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://1
+shuba-147-map-now {"view":"imgriw","page":147,"hidden":true,"wm":false,"mk":["مِّنَ ن","ٱثْنَيْنِ ن","ٱلْأُنثَيَيْنِ ٱ","ٱلْأُنثَيَيْنِ ن","صَـٰدِقِينَ ق","ٱلْبَقَرِ ٱ","أَمِ م","أَرْحَامُ ح","إِذْ إ","أَظْلَمُ م","كَذِبًۭا ب","إِنَّ إ","ٱلظَّـٰلِمِينَ ن","مَآ ا","طَاعِمٍۢ ط","مَيْتَةً ة","لَحْمَ ح","فِسْقًا ف","فَمَنِ ن"]}
+WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=381:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://1
+shuba-148-map-now {"view":"imgriw","page":148,"hidden":true,"wm":true,"stat":{"lines":15,"ringsOk":1,"ringsWant":5,"ringsFound":1,"bad":[],"tm":"no 0/5","tmd":"S61 n1 thr0.42 0/5 (0/0 0/1 0/0 0/0 0/0 0/1 0/1 0/0 0/0 0/1 0/0 0/0 0/0 0/0 0/1) [0.17 0.35 0.16 0.17 0.18 0.32 0.50 0.16 0.17 0.40 0.16 0.15 0.17 0.15 0.32]","rc0":"3:0.00/33 | 7:0.00/60 med60","rcf":"7:0.00/60","linesWithRings":5,"cuts":117,"clean":117,"edge":"","contrast":42.94,"framed":true,"notes":1},"ok":true,"mk":["فَقُل ل","وَلَا ل","ٱلْمُجْرِمِينَ ٱ","شَآءَ ء","ءَابَآؤُنَا ا","كَذَٰلِكَ ك","حَتَّىٰ ى","عِندَكُم د","إِن إ","أَنتُمْ م","ٱلْحُجَّةُ ح","أَجْمَعِينَ أ","يَشْهَدُونَ ن","فَإِن إ","وَلَا و","بِـَٔايَـٰتِنَا ا","وَهُم ه","أَتْلُ أ"]}
+WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=381:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://1
+shuba-149-map-now {"view":"imgriw","page":149,"hidden":true,"wm":true,"stat":{"lines":15,"ringsOk":3,"ringsWant":6,"ringsFound":3,"bad":[11],"tm":"no 1/6","tmd":"S60 n3 thr0.32 1/6 (0/0 0/0 0/0 0/1 0/0 0/0 0/1 0/0 1/1 0/1 0/0 0/1 0/0 0/0 0/1) [0.26 0.27 0.29 0.36 0.26 0.22 0.46 0.23 0.55 0.33 0.25 0.34 0.27 0.29 0.43] ;; S40 n2 thr0.32 0/15 (5/0 3/0 6/0 4/1 4/0 3/0 8/1 3/0 4/1 4/1 6/0 6/1 2/0 2/0 7/1) [0.47 0.39 0.41 0.39 0.40 0.38 0.76 0.34 0.39 0.79 0.39 0.39 0.44 0.34 0.39]","rc0":"4:0.00/59 | 7:0.00/53 0.00/39 | 10:0.00/36 | 12:0.00/60 med53","rcf":"4:0.00/59 | 7:0.00/53 | 12:0.00/60","linesWithRings":6,"cuts":117,"clean":108,"edge":"","contrast":33.1,"framed":true,"notes":1},"ok":true,"mk":["مَالَ ل","أَحْسَنُ س","ٱلْكَيْلَ ٱ","نَفْسًا ا","فَٱعْدِلُوا۟ د","وَبِعَهْدِ و","بِهِۦ ه","صِرَٰطِى ط","ٱلسُّبُلَ ٱ","ذَٰلِكُمْ م","ثُمَّ م","عَلَى ع","شَىْءٍۢ ء","رَبِّهِمْ ه","مُبَارَكٌۭ م","أَن ن","عَلَىٰ ل","كُنَّا ك"]}
+WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=381:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://1
+shuba-150-map-now {"view":"imgriw","page":150,"hidden":true,"wm":true,"stat":{"lines":15,"ringsOk":0,"ringsWant":8,"ringsFound":0,"bad":[],"tm":"none","tmd":"","rc0":" med0","rcf":"","linesWithRings":8,"cuts":148,"clean":148,"edge":"","contrast":42.11,"framed":true,"notes":0},"ok":true,"mk":["إِلَّآ ا","يَأْتِىَ ت","ءَايَـٰتِ ء","ءَايَـٰتِ ت","إِيمَـٰنُهَا ـ","قَبْلُ ق","خَيْرًۭا ا","إِنَّ ن","شِيَعًۭا ش","إِنَّمَآ ا","يُنَبِّئُهُم ئ","جَآءَ ج","وَمَن ن","إِلَّا ل","قُلْ ق","صِرَٰطٍۢ ط","إِبْرَٰهِيمَ ه","ٱلْمُشْرِكِينَ ٱ","وَمَحْيَاىَ ى","لَا ا","وَأَنَا۠ و","ٱللَّهِ ه"]}
+WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=381:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://1

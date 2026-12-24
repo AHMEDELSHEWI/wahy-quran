@@ -1,0 +1,1 @@
+turn new state {"page":6,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}

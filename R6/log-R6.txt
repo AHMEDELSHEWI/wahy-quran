@@ -1,0 +1,18 @@
+bazzi-255-map-new {"view":"imgriw","page":255,"hidden":true,"wm":false,"mk":["كَفَرُوا۟ ا","بِٱللَّهِ ل","عِندَهُۥ ع","أَنزَلْنَـٰهُ ه","ٱلظُّلُمَـٰتِ ل","إِلَىٰ إ","ٱلَّذِى ى","وَمَا م","مِنْ م","ٱلْحَيَوٰةَ ة","عَن ن","أُو۟لَـٰٓئِكَ أ","أَرْسَلْنَا ا","قَوْمِهِۦ م"]}
+WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://12
+ibn_wardan-604-map-new {"view":"imgriw","page":604,"hidden":true,"wm":false,"mk":["ٱللَّهُ ه","يَلِدْ ل","لَّهُۥ ل","بِرَبِّ ب","خَلَقَ ل","وَقَبَ و","ٱلْعُقَدِ د","حَسَدَ س"]}
+WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://12
+abu_al_harith-50-map-new {"view":"imgriw","page":50,"hidden":true,"wm":true,"stat":{"lines":13,"ringsOk":8,"ringsWant":9,"ringsFound":9,"bad":[],"tm":"T62 8/8 [- - 0.86 0.84 0.23 0.80 0.83 0.74 0.21 0.21 0.17 0.17 0.36 0.86 0.84]","tmd":"S62 n5 thr0.36 8/8 (0/0 0/0 2/2 1/1 0/0 1/1 1/1 1/1 0/0 0/0 0/0 0/0 1/1 1/1 1/1) [- - 0.86 0.84 0.23 0.80 0.83 0.74 0.21 0.21 0.17 0.17 0.36 0.86 0.84]","rc0":"3:0.00/62 0.00/62 | 4:0.00/62 | 6:0.00/62 | 7:0.00/62 | 8:0.00/62 | 13:0.00/62 | 14:0.00/62 | 15:0.00/62 med62","rcf":"3:0.00/62 0.00/62 | 4:0.00/62 | 6:0.00/62 | 7:0.00/62 | 8:0.00/62 | 13:0.00/62 | 14:0.00/62 | 15:0.00/62","linesWithRings":8,"cuts":131,"clean":130,"edge":"","contrast":6.98,"framed":true,"notes":0},"ok":true,"mk":["لَآ ا","ٱلْقَيُّومُ ي","مُصَدِّقًۭا م","ٱلتَّوْرَىٰةَ ة","لِّلنَّاسِ ن","كَفَرُوا۟ ك","شَدِيدٌۭ د","إِنَّ ن","شَىْءٌۭ ش","ٱلسَّمَآءِ ء","ٱلْأَرْحَامِ ر","إِلَّا إ","ٱلَّذِىٓ ى","ءَايَـٰتٌۭ ي","وَأُخَرُ و","قُلُوبِهِمْ م","مِنْهُ ن","وَمَا و","وَٱلرَّٰسِخُونَ ن"]}
+WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://12

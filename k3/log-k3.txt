@@ -1,0 +1,3 @@
+back new state {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+back new {"said":38,"shown":38,"unread":[],"early":[],"missed":[],"d50":0.32,"d90":1.19,"d99":2.35,"gone":0}
+back new pages [] end {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}

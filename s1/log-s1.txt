@@ -1,0 +1,12 @@
+vec old ERR SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:212
+    at <anonymous>:1:217 in (()=>{ localStorage.setItem('mus.riw',"hafs"); localStorage.setItem('mus.view4',"imgvec"); localStorage.setItem('mus.pag
+vec new state {"page":141,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+vec new {"said":34,"shown":34,"unread":[],"early":[],"missed":[],"d50":0.42,"d90":0.99,"d99":3.01,"gone":34}
+vec new pages [[95.69,"PAGE 142"]] end {"page":142,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+vskip old ERR SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:212
+    at <anonymous>:1:217 in (()=>{ localStorage.setItem('mus.riw',"hafs"); localStorage.setItem('mus.view4',"imgvec"); localStorage.setItem('mus.pag
+vskip new state {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+vskip new {"said":33,"shown":33,"unread":[],"early":[],"missed":[],"d50":0.49,"d90":4.04,"d99":6.54,"gone":0}
+vskip new pages [] end {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}

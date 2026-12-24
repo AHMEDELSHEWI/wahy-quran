@@ -1,0 +1,6 @@
+taj new state {"page":562,"view":"imgtaj","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+taj new {"said":38,"shown":38,"unread":[],"early":[],"missed":[],"d50":0.21,"d90":0.82,"d99":2.63,"gone":0}
+taj new pages [] end {"page":562,"view":"imgtaj","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+rahman new state {"page":531,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+rahman new {"said":26,"shown":25,"unread":["55:3:0","55:3:1"],"early":[],"missed":["55:14:0","55:14:1","55:16:3"],"d50":-0.18,"d90":2.24,"d99":5.32,"gone":14}
+rahman new pages [[42.5,"PAGE 532"]] end {"page":532,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}

@@ -1,0 +1,22 @@
+s109 old ERR SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:213
+    at <anonymous>:1:218 in (()=>{ localStorage.setItem('mus.riw',"shuba"); localStorage.setItem('mus.view4',"imgriw"); localStorage.setItem('mus.pa
+s109 new state {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+s109 new {"said":27,"shown":27,"unread":[],"early":[],"missed":[],"d50":0.45,"d90":0.83,"d99":1.92,"gone":0}
+s109 new pages [] end {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+s109 new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=37:85:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=23:122:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=23:203:42)
+    at http://12
+smid old ERR SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:213
+    at <anonymous>:1:218 in (()=>{ localStorage.setItem('mus.riw',"shuba"); localStorage.setItem('mus.view4',"imgriw"); localStorage.setItem('mus.pa
+smid new state {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+smid new {"said":19,"shown":19,"unread":[],"early":[],"missed":[],"d50":0.48,"d90":2.6,"d99":3.94,"gone":0}
+smid new pages [] end {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+smid new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=37:85:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=23:122:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=23:203:42)
+    at http://12

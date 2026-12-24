@@ -1,0 +1,6 @@
+turn new state {"page":6,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+turn new {"said":52,"shown":52,"unread":[],"early":[],"missed":[],"d50":0.47,"d90":1.49,"d99":3.11,"gone":30}
+turn new pages [[65.01,"PAGE 7"]] end {"page":7,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+jump new state {"page":582,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+jump new {"said":24,"shown":24,"unread":[],"early":[],"missed":[],"d50":0.47,"d90":7.78,"d99":9.37,"gone":0}
+jump new pages [] end {"page":582,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}

@@ -1,0 +1,11 @@
+s109 new state {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+s109 new {"said":27,"shown":27,"unread":[],"early":[],"missed":[],"d50":0.48,"d90":0.81,"d99":1.65,"gone":0}
+s109 new pages [] end {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+s109 new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://12
+vec new state {"page":141,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+vec new {"said":34,"shown":34,"unread":[],"early":[],"missed":[],"d50":0.36,"d90":0.74,"d99":3,"gone":34}
+vec new pages [[94.74,"PAGE 142"]] end {"page":142,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}

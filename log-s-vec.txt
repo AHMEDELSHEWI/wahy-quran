@@ -1,0 +1,4 @@
+vec old ERR SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:212
+    at <anonymous>:1:217 in (()=>{ localStorage.setItem('mus.riw',"hafs"); localStorage.setItem('mus.view4',"imgvec"); localStorage.setItem('mus.pag
+vec new state {"page":141,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}

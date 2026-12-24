@@ -1,0 +1,6 @@
+vec new state {"page":141,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+vec new {"said":34,"shown":34,"unread":[],"early":[],"missed":[],"d50":0.42,"d90":0.79,"d99":3.11,"gone":34}
+vec new pages [[94.86,"PAGE 142"]] end {"page":142,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+vskip new state {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+vskip new {"said":33,"shown":33,"unread":[],"early":[],"missed":[],"d50":0.4,"d90":3.81,"d99":5.65,"gone":0}
+vskip new pages [] end {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}

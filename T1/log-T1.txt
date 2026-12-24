@@ -1,0 +1,16 @@
+sfull new state {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+sfull new {"said":53,"shown":53,"unread":[],"early":[],"missed":[],"d50":0.54,"d90":4.55,"d99":9.11,"gone":0}
+sfull new pages [] end {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+sfull new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://12
+warsh new state {"page":562,"view":"imgriw","hidden":true,"wm":false,"live":false,"riw":"warsh"}
+warsh new {"said":26,"shown":26,"unread":[],"early":[],"missed":[],"d50":0.5,"d90":3.57,"d99":5.53,"gone":0}
+warsh new pages [] end {"page":562,"view":"imgriw","hidden":true,"wm":true,"bad":[3,5,10,11,12],"live":false,"riw":"warsh"}
+warsh new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://12

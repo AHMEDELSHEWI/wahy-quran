@@ -1,0 +1,12 @@
+rahman new state {"page":531,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+rahman new {"said":26,"shown":25,"unread":[],"early":[],"missed":["55:16:3"],"d50":0.09,"d90":5.96,"d99":9.27,"gone":14}
+rahman new pages [[42.67,"PAGE 532"]] end {"page":532,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+jump new state {"page":582,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+jump new {"said":24,"shown":24,"unread":[],"early":[],"missed":[],"d50":0.84,"d90":8.35,"d99":11.04,"gone":0}
+jump new pages [] end {"page":582,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+fatiha new state {"page":1,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+fatiha new {"said":15,"shown":15,"unread":[],"early":[],"missed":[],"d50":0.4,"d90":1.6,"d99":2.32,"gone":0}
+fatiha new pages [] end {"page":1,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+faint new state {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+faint new {"said":15,"shown":15,"unread":[],"early":[],"missed":[],"d50":0.33,"d90":1.64,"d99":2.98,"gone":0}
+faint new pages [] end {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}

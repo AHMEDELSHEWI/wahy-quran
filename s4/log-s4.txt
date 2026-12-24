@@ -1,0 +1,18 @@
+jump old ERR SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:212
+    at <anonymous>:1:217 in (()=>{ localStorage.setItem('mus.riw',"hafs"); localStorage.setItem('mus.view4',"imgvec"); localStorage.setItem('mus.pag
+jump new state {"page":582,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+jump new {"said":24,"shown":22,"unread":[],"early":[],"missed":["78:1:0","78:17:0"],"d50":0.48,"d90":3.93,"d99":6.5,"gone":0}
+jump new pages [] end {"page":582,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+fatiha old ERR SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:210
+    at <anonymous>:1:215 in (()=>{ localStorage.setItem('mus.riw',"hafs"); localStorage.setItem('mus.view4',"imgvec"); localStorage.setItem('mus.pag
+fatiha new state {"page":1,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+fatiha new {"said":15,"shown":15,"unread":[],"early":[],"missed":[],"d50":0.47,"d90":1.87,"d99":2.59,"gone":0}
+fatiha new pages [] end {"page":1,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+faint old ERR SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:213
+    at <anonymous>:1:218 in (()=>{ localStorage.setItem('mus.riw',"hafs"); localStorage.setItem('mus.view4',"imgvec"); localStorage.setItem('mus.pag
+faint new state {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+faint new {"said":15,"shown":15,"unread":[],"early":[],"missed":[],"d50":0.41,"d90":1.84,"d99":3.18,"gone":0}
+faint new pages [] end {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}

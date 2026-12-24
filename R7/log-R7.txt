@@ -1,0 +1,18 @@
+shuba-1-map-new {"view":"imgriw","page":1,"hidden":true,"wm":false,"mk":["ٱلرَّحْمَـٰنِ ن","ٱلْعَـٰلَمِينَ ل","ٱلدِّينِ ٱ","ٱهْدِنَا ا"]}
+WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://12
+shuba-2-map-new {"view":"imgriw","page":2,"hidden":true,"wm":false,"mk":["ٱلْكِتَـٰبُ ب","لِّلْمُتَّقِينَ ت","ٱلصَّلَوٰةَ ٱ","يُؤْمِنُونَ ن","أُنزِلَ ز"]}
+WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://12
+khallad-2-map-new {"view":"imgriw","page":2,"hidden":true,"wm":false,"mk":["ٱلْكِتَـٰبُ ب","لِّلْمُتَّقِينَ ت","ٱلصَّلَوٰةَ ٱ","يُؤْمِنُونَ ن","أُنزِلَ ز"]}
+WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=39:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://12

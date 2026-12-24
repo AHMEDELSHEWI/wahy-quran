@@ -1,0 +1,11 @@
+taj new state {"page":562,"view":"imgtaj","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+taj new {"said":38,"shown":38,"unread":[],"early":[],"missed":[],"d50":0.42,"d90":1.96,"d99":3.3,"gone":0}
+taj new pages [] end {"page":562,"view":"imgtaj","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+qalun new state {"page":562,"view":"imgriw","hidden":true,"wm":true,"bad":[12],"live":false,"riw":"qalun"}
+qalun new {"said":25,"shown":25,"unread":[],"early":[],"missed":[],"d50":0.53,"d90":3.55,"d99":5.01,"gone":0}
+qalun new pages [] end {"page":562,"view":"imgriw","hidden":true,"wm":true,"bad":[12],"live":false,"riw":"qalun"}
+qalun new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=381:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=24:217:42)
+    at http://1

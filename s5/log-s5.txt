@@ -1,0 +1,17 @@
+turn old ERR SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:210
+    at <anonymous>:1:215 in (()=>{ localStorage.setItem('mus.riw',"hafs"); localStorage.setItem('mus.view4',"imgvec"); localStorage.setItem('mus.pag
+turn new state {"page":6,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+turn new {"said":52,"shown":52,"unread":[],"early":[],"missed":[],"d50":0.41,"d90":1.25,"d99":3.27,"gone":30}
+turn new pages [[65.37,"PAGE 7"]] end {"page":7,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+qalun old ERR SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:213
+    at <anonymous>:1:218 in (()=>{ localStorage.setItem('mus.riw',"qalun"); localStorage.setItem('mus.view4',"imgriw"); localStorage.setItem('mus.pa
+qalun new state {"page":562,"view":"imgriw","hidden":true,"wm":false,"live":false,"riw":"qalun"}
+qalun new {"said":25,"shown":25,"unread":[],"early":[],"missed":[],"d50":0.53,"d90":2.64,"d99":3.7,"gone":0}
+qalun new pages [] end {"page":562,"view":"imgriw","hidden":true,"wm":true,"bad":[12],"live":false,"riw":"qalun"}
+qalun new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=37:85:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=23:122:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=23:203:42)
+    at http://12
