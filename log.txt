@@ -1,0 +1,22 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+engine ready ms 3447
+page total MB 30.4 {"program":[0.71,47],"mushaf page shapes":[3.18,48],"engine runtime":[0.02,1],"fonts":[0.12,3],"data":[1.97,18],"other":[0.01,5],"engine model":[23.19,1],"pictures":[1.18,6]}
+sw total MB 0.0 {}
+23.19  https://us.aws.cdn.hf.co/xet-bridge-us/6aed860b64d410cca4444625/d82a1a0c695ece259331a5cf250ad7542c60073ef6c2a5
+1.42 gzip https://ahmedelshewi.github.io/wahy-quran/musahhih/data/hafs.json?v=3
+0.28  https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%
+0.28  https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%
+0.26 gzip https://ahmedelshewi.github.io/wahy-quran/musahhih/data/talks.json?v=8
+0.18  https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%
+0.18  https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%
+0.16 gzip https://ahmedelshewi.github.io/wahy-quran/musahhih/data/m5/names.bin?v=32
+0.15 gzip https://ahmedelshewi.github.io/wahy-quran/musahhih/
+0.13  https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%
+0.13  https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%
+0.09  https://fonts.gstatic.com/s/notonaskharabic/v44/RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN2DHV20Lg.woff2
+0.09 gzip https://ahmedelshewi.github.io/wahy-quran/musahhih/data/m5/030.bin?v=3
+0.09 gzip https://ahmedelshewi.github.io/wahy-quran/musahhih/data/m5/037.bin?v=3
+
+storage {"quota":10844771946,"usage":107353706,"usageDetails":{"caches":84162304,"indexedDB":23176847,"serviceWorkerRegistrations":14555}}
+live check {"at":1798077427732,"dev":{"cores":4,"ram":16,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","os":"","model":"","chrome":"159","app":false,"free":10737418240,"used":107488618},"rtf":0.07029285714285652,"live":{"late":0.7251000000000065,"slow":2.3471999999999973,"look":2.454899999999994,"words":20,"judged":20,"right":20},"open":0.3311999999999971,"mem":108724224,"riw":"hafs"}
