@@ -1,5 +1,26 @@
-old ready 1793 shell-v888
-old: said there? false
-new installed after -1 shell-v897
-page 120 scripts engine.js?v=39,natija.js?v=2,adawat.js?v=20 said true
+fatal: couldn't find remote ref 9ee5a9b
+node:child_process:991
+    throw err;
+    ^
 
+Error: Command failed: git fetch -q --depth 1 origin 9ee5a9b && mkdir -p /tmp/old && git archive 9ee5a9b musahhih | tar x -C /tmp/old
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execSync (node:child_process:988:15)
+    at Object.<anonymous> (/home/runner/work/wahy-quran/wahy-quran/reveal-lab/upgrade.js:3:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19) {
+  status: 128,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 3577,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v22.24.0
+exit 1
