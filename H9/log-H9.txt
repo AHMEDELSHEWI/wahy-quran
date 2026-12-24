@@ -1,0 +1,22 @@
+s109 new state {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+s109 new {"said":27,"shown":27,"unread":[],"early":[],"missed":[],"d50":0.55,"d90":1.32,"d99":2.66,"gone":0}
+s109 new pages [] end {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+s109 new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=40:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=25:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=25:217:42)
+    at http://12
+smid new state {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+smid new {"said":19,"shown":19,"unread":[],"early":[],"missed":[],"d50":0.57,"d90":3.33,"d99":4.67,"gone":0}
+smid new pages [] end {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+smid new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=40:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=25:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=25:217:42)
+    at http://12
+rahman new state {"page":531,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+rahman new {"said":26,"shown":25,"unread":[],"early":[],"missed":["55:16:3"],"d50":0.47,"d90":6.8,"d99":10.56,"gone":14}
+rahman new pages [[43.09,"PAGE 532"]] end {"page":532,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+jump new state {"page":582,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+jump new {"said":24,"shown":20,"unread":["78:4:0"],"early":[],"missed":["78:17:0","78:17:1","78:17:2","78:17:3","78:17:4"],"d50":0.53,"d90":4.96,"d99":9.79,"gone":0}
+jump new pages [] end {"page":582,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
