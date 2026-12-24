@@ -7,7 +7,7 @@ jobs:
   measure:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: { s: [ mp3-e0, mp3-e1, mp3-e2 ] } }
+    strategy: { fail-fast: false, matrix: { s: [ mp3-e0, mp3-e1, mp3-e2, m4a ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

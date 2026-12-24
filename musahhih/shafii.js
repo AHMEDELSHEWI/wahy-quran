@@ -77,11 +77,12 @@
   // a chapter's title is read beside the bayt, and a letter of the title can stand for one of the bayt's own («سورة الـ…» after «…لا»): the bayt's
   // last (or first) ten letters are held against every place near by, all together, and the place where they fit best is taken, the nearer to the bayt when two are equal
   function beside(P,H,ix,g0,lo,hi,d){ const W=10, eq=(c,G)=>c===G?2:(NEAR[c]||'').includes(G)?0.3:-1.2; let b=-1e9,at=-1;
-    for(let u=d<0?lo:hi;d<0?u<=hi:u>=lo;u-=d){ let p=[]; for(let j=0;j<=W+6;j++) p[j]=-j; for(let i=1;i<=W;i++){ const c=[-i], G=ix.g[g0+d*(i-1)]; for(let j=1;j<=W+6;j++){ const h=H.c[u+d*(j-1)]; c[j]=Math.max(p[j-1]+(h?eq(h,G):-3),p[j]-1,c[j-1]-1); } p=c; } const v=Math.max(...p); if(v>b+0.01){ b=v; at=u; } } return at; }
+    for(let u=d<0?lo:hi;d<0?u<=hi:u>=lo;u-=d){ let p=[]; for(let j=0;j<=W+6;j++) p[j]=-j; for(let i=1;i<=W;i++){ const c=[-i], G=ix.g[g0+d*(i-1)]; for(let j=1;j<=W+6;j++){ const h=H.c[u+d*(j-1)]; c[j]=Math.max(p[j-1]+(h?eq(h,G):-3),p[j]-1,c[j-1]-1); } p=c; } const v=Math.max(...p); if(v>b+0.01){ b=v; at=u; } }
+    if(at<0) return null; let k=0; while(k<5&&eq(H.c[at],ix.g[g0+d*k])<0) k++; return [g0+d*(k<5?k:0),H.t[at],at]; }   // (the letter heard there may be the bayt's second or third)
   // from what was heard: where bayt n begins and ends in the file; null when its first or last letters were not heard
   function edges(h,ix,n,x,t0,T){ const a=ix.at[n-1], z=ix.at[n], P=h.pairs.slice(), i=P.findIndex(p=>p[0]>=a), k=P.findIndex(p=>p[0]>=z), last=k<0?P.length-1:k-1; if(i<0||last<i||P[i][0]>a+4||P[last][0]<z-5) return null;
-    if(T.e[n]!=null){ const lo=P.find(p=>p[0]>=z-12), hi=P.find(p=>p[0]>=z+6), u=beside(P,h.H,ix,z-1,lo[2],hi?hi[2]:h.H.c.length-1,-1); if(u>=0) P[last]=[z-1,h.H.t[u],u]; }
-    if(n>1&&T.e[n-1]!=null){ const hi=P.find(p=>p[0]>=a+12)||P[last], lo=P.filter(p=>p[0]<a-6).pop(), u=beside(P,h.H,ix,a,lo?lo[2]:0,hi[2],1); if(u>=0) P[i]=[a,h.H.t[u],u]; }
+    if(T.e[n]!=null){ const lo=P.find(p=>p[0]>=z-12), hi=P.find(p=>p[0]>=z+6), u=beside(P,h.H,ix,z-1,lo[2],hi?hi[2]:h.H.c.length-1,-1); if(u) P[last]=u; }
+    if(n>1&&T.e[n-1]!=null){ const hi=P.find(p=>p[0]>=a+12)||P[last], lo=P.filter(p=>p[0]<a-6).pop(), u=beside(P,h.H,ix,a,lo?lo[2]:0,hi[2],1); if(u) P[i]=u; }
     const first=P[i][1]-(P[i][0]-a)*0.16, end=P[last][1]+(z-1-P[last][0])*0.16, title=n>1&&T.e[n-1]!=null, before=i>0&&P[i-1][0]>=a-6?P[i-1][1]:Math.max(t0,first-(title?4:2.2)), tail=T.e[n]!=null, next=k>=0&&P[k][0]<=z+4?P[k][1]-(P[k][0]-z)*0.16:Math.min(t0+x.length/SR,end+4);
     if(first-t0<0.4&&t0>0.5||t0+x.length/SR-end<0.9) return null;
     let p=rest(x,t0,Math.min(before,first-0.1),first,title?1:0), q=rest(x,t0,end,Math.max(next,end+0.12),tail||k<0?-1:0);
