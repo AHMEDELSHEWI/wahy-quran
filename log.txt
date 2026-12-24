@@ -1,0 +1,14 @@
+ok   vec rest {"page":[2,6,408,859],"out":"0/0","by":{},"scroll":0}
+     vec bars {"panel":87,"row1":34,"info":"","slider":[8,404],"lv":"","two":0,"bad":[]}
+     vec hid-bars {"panel":87,"row1":34,"info":"","slider":[8,404],"lv":"","two":0,"bad":[]}
+ok   vec hid-rest {"page":[2,6,408,859],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,873,48,913],["hud",311,875,404,911],["hintBtn",56,875,118,911],["fwHl",0,0,0,0]]
+     vec live-bars {"panel":87,"row1":34,"info":"","slider":0,"lv":"","two":0,"bad":[]}
+     vec listen-bars {"panel":87,"row1":34,"info":"","slider":[8,404],"lv":"","two":0,"bad":[]}
+flow ["142px",142,{"top":140,"bottom":44,"pan":87},"345.368px",140.078125]
+ok   vec side-bars {"page":[78,16,760,1380],"out":"0/984","by":{"dock":[360,408],"adwS2":[363,408],"bbar":[363,408],"hideBtn":[363,408],"mbM":[363,408],"logBtn":[363,408],"hmBtn":[363,408],"fab":[366,408],"pslide":[372,402],"asSl":[372,402],"pRange":[372,402],"!pslide":[371,371]},"scroll":1055}
+     vec side-bars {"panel":53,"row1":34,"info":"","slider":[396,907],"lv":"","two":0,"bad":[]}
+ok   vec side {"page":[78,16,760,1380],"out":"0/984","by":{"pRange":[369,396],"pslide":[399,408],"!pslide":[368,368]},"scroll":1046}
+vec seconds 20.754
+errors: none
+FAILED: 0
