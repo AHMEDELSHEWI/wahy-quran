@@ -506,12 +506,12 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=40"></script>
 
 <script src="awjuh.js?v=1"></script><script src="riwaya.js?v=29"></script><script src="natija.js?v=2"></script><script src="mqcut.js?v=4"></script>
-<script src="vec1405.js?v=11"></script><script src="riw1405.js?v=21"></script><script src="wordmap.js?v=51"></script><script src="inkmap.js?v=3"></script><script src="hidemap.js?v=34"></script><script src="riwpage.js?v=23"></script>
+<script src="vec1405.js?v=11"></script><script src="riw1405.js?v=22"></script><script src="wordmap.js?v=51"></script><script src="inkmap.js?v=3"></script><script src="hidemap.js?v=34"></script><script src="riwpage.js?v=23"></script>
 <script src="pageturn.js?v=4"></script><script src="mushafs.js?v=40"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=4"></script>
 <script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=6"></script><script src="sual.js?v=12"></script><script src="adawat.js?v=30"></script><script src="mawdu.js?v=10"></script><script src="nutq.js?v=10"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=5"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
 <script src="wordrules.js?v=5"></script><script src="shafii.js?v=9"></script><script src="cutter.js?v=86"></script>
 <script src="tafscan.js?v=115"></script><script src="irab.js?v=10"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=9"></script><script src="myfiles.js?v=4"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
-<script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="hasad.js?v=2"></script><script src="himma.js?v=27"></script><script src="morph.js?v=9"></script><script src="bahth.js?v=1"></script><script src="tfdb.js?v=2"></script><script src="markaz.js?v=5"></script><script src="fawaid.js?v=30"></script><script src="fath.js?v=1"></script><script src="mutun.js?v=3"></script><script src="jam.js?v=65"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
+<script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="hasad.js?v=2"></script><script src="himma.js?v=27"></script><script src="morph.js?v=9"></script><script src="bahth.js?v=1"></script><script src="tfdb.js?v=2"></script><script src="markaz.js?v=5"></script><script src="fawaid.js?v=30"></script><script src="fath.js?v=1"></script><script src="mutun.js?v=3"></script><script src="jam.js?v=66"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -990,11 +990,11 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
   document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('#riwTop,#riwClose,[data-riw]'); if(!t) return; const d=$('riwD'); if(!d) return;
     if(t.id==='riwTop'){ RiwList(); if(d.contains($('riwList'))){ d.showModal(); $('riwList').scrollTop=0; } }
     else if(t.id==='riwClose') d.close(); else { AWO=true; WEV=false; const k=t.dataset.riw; if(window.TayTab) TayTab.before(k); if(k===cur) drawL(); else setRiw(k); if(window.TayTab) TayTab.after(); const D=$('musD'); if(D) D.scrollTop=0; } }); // one tap picks the rawi and his awjuh take the grid's place at once (his ask Dec 24); «تم» goes back to the page
-  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-wk]'); if(!t) return; const set=()=>{ RiwX.setWajh(t.dataset.wk,t.dataset.wi,t.dataset.wv,ayat); try{ LOC=null; }catch(x){} showRmz(); drawL(); try{ if(view==='imgvec'&&VECR(Riw.cur())) render(); else if(t.dataset.wi==='tariq') riwChanged(); }catch(x){} /* the page is drawn again in that wajh */ }; if(live) stopLive().then(set); else set(); });
+  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-wk]'); if(!t) return; const set=()=>{ RiwX.setWajh(t.dataset.wk,t.dataset.wi,t.dataset.wv,ayat); try{ LOC=null; }catch(x){} showRmz(); drawL(); try{ if(view==='imgvec'&&(VECR(Riw.cur())||Riw.cur()==='hafs')) render(); else if(t.dataset.wi==='tariq') riwChanged(); }catch(x){} /* the page is drawn again in that wajh */ }; if(live) stopLive().then(set); else set(); });
   document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-book]'); if(!t) return; const k=t.dataset.bk, b=Riw1405.books(k)[+t.dataset.book]; if(!b||k!==cur) return; const set=()=>{ for(const i in b.w) RiwX.setWajh(k,i,b.w[i],ayat); try{ LOC=null; }catch(x){} try{ localStorage.setItem('mus.riwVw','vec'); }catch(x){} showRmz(); setView('imgvec'); drawL(); }; if(live) stopLive().then(set); else set(); });
   document.addEventListener('change',e=>{ if(e.target&&(e.target.id==='riwSel'||e.target.id==='riwTop')){ setRiw(e.target.value); } });
   function msg(){ const el=$('riwState'); if(!el) return; el.textContent=cur==='hafs'?'التصحيح على رواية حفص عن عاصم.':!QIR?'اخترت رواية '+name()+'. اختر ملف القراءات (في الأعلى ضمن «محرّك السماع») لأعرف مواضع الخلاف.':'رواية '+name()+': مواضع الخلاف مع حفص لا تُعلَّم خطأً، وقراءتها تحت كل آية. وراجع شيخك فيها.'; }
-  return {sel,adjust,note,msg,name,spans,showRmz,cur:()=>cur,IM,SN,set:setRiw,wajh:(k,id,v)=>{ RiwX.setWajh(k,id,v,ayat); try{ LOC=null; }catch(x){} showRmz(); try{ if(view==='imgvec'&&VECR(cur)) render(); }catch(x){} }};
+  return {sel,adjust,note,msg,name,spans,showRmz,cur:()=>cur,IM,SN,set:setRiw,wajh:(k,id,v)=>{ RiwX.setWajh(k,id,v,ayat); try{ LOC=null; }catch(x){} showRmz(); try{ if(view==='imgvec'&&(VECR(cur)||cur==='hafs')) render(); }catch(x){} }};
 })();
 Riw.showRmz();
 // ---------- tap a word: its mistake, its look-alike ayat, a memorising tip ----------
@@ -2855,7 +2855,7 @@ async function needExact0(){
 }
 }
 </script>
-<script src="taytab.js?v=1"></script><script src="maraji.js?v=1"></script><script src="ui2.js?v=60"></script>
+<script src="taytab.js?v=1"></script><script src="maraji.js?v=1"></script><script src="ui2.js?v=61"></script>
 <script>if(/[?&]fill=1/.test(location.search)) document.write('<script src="fill.js?v=20"><\/script>');</script>
 </body>
 </html>
