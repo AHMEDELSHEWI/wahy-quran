@@ -4,7 +4,7 @@ permissions: { contents: write }
 jobs:
   emu:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { api: [29, 34] } }
+    strategy: { fail-fast: false, matrix: { api: [30, 33, 34] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -14,8 +14,8 @@ jobs:
           I="system-images;android-${{ matrix.api }};google_apis;x86_64"
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
           sdkmanager --install "$I" emulator platform-tools > sdk.log 2>&1 || { tail -5 sdk.log; echo "::error::sdk"; exit 1; }
-          echo no | avdmanager create avd -n t -k "$I" -d pixel_4 --force
-          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -gpu swiftshader_indirect > emu.log 2>&1 &
+          echo no | avdmanager create avd -n t -k "$I" -d pixel_2 --force
+          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory 3072 -cores 3 -gpu swiftshader_indirect > emu.log 2>&1 &
           timeout 240 adb wait-for-device || { echo "::error::emu $(tail -8 emu.log | tr '\n' '|')"; exit 1; }; for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done; sleep 10
           python3 t/run.py ${{ matrix.api }}
       - if: always()
