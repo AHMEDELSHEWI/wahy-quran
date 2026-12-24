@@ -216,7 +216,9 @@ async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد
 // =====================================================================
 const hst=()=>LS.get('mus.hifz',{plans:[],cur:null});
 const hsave=s=>LS.set('mus.hifz',s);
-function pieces(P){ const c=C(), A=c.ayat(); const ss=[]; for(let s=P.from;s<=P.to;s++) ss.push(s); if(P.dir==='b') ss.reverse();
+const PCS=new Map();
+function pieces(P){ const pk=[P.from,P.to,P.dir,P.unit,P.amt].join(); if(PCS.has(pk)) return PCS.get(pk); const x=pieces0(P); if(x.length){ if(PCS.size>12) PCS.clear(); PCS.set(pk,x); } return x; }
+function pieces0(P){ const c=C(), A=c.ayat(); const ss=[]; for(let s=P.from;s<=P.to;s++) ss.push(s); if(P.dir==='b') ss.reverse();
   const segs=[], len=x=>(x.u||'').length+8;
   if(P.unit==='a'){ for(const s of ss){ const L=A.filter(x=>x.s===s); const g0=[];
       for(let i=0;i<L.length;i+=P.amt) g0.push(L.slice(i,i+P.amt));
@@ -291,21 +293,24 @@ function planForm(b,P0,onSave){ b.classList.remove('one'); const c=C(), names=c.
     if(t.id==='hfX'){ openPlan(); return; }
     if(t.id==='hfOk'){ const P=read(); if(!P.days.length) return; if(!P.name) P.name='حفظ من سورة '+sname(P.from)+(P.to!==P.from?' إلى سورة '+sname(P.to):''); onSave(P); } };
   sum(); }
+const rkey=()=>{ try{ return window.Riw&&Riw.cur()||'hafs'; }catch(e){ return 'hafs'; } };
+function addPlan(np){ const s=hst(); np.id='h'+Date.now(); np.done=[]; np.skip=[]; np.rv={pos:0}; np.riw=rkey(); s.plans.push(np); s.cur=np.id; hsave(s); return np.id; }
+const newPlan=np=>{ addPlan(np); openPlan(); };
 function openPlan(){ const d=dialog('fwPlan','خطة الحفظ والمراجعة'), b=d.querySelector('.bd'); show(d); const s=hst();
   let P=s.plans.find(x=>x.id===s.cur)||s.plans[0];
-  if(!P){ planForm(b,null,np=>{ const s=hst(); np.id='h'+Date.now(); np.done=[]; np.skip=[]; np.rv={pos:0}; s.plans.push(np); s.cur=np.id; hsave(s); openPlan(); }); return; }
+  if(!P){ planForm(b,null,newPlan); return; }
   const segs=pieces(P), sch=schedule(P,segs), c=C(); const D0=new Set(P.done.map(x=>x.i)), kn=P.done.length; let k=0; while(D0.has(k)) k++;
   const ayDone=P.done.reduce((t,x)=>t+((segs[x.i]||{}).n||0),0), ayAll=segs.reduce((t,g)=>t+g.n,0), pct=ayAll?Math.round(100*ayDone/ayAll):0;
   const tdy=today(), doneToday=P.done.filter(x=>x.d===tdy), study=isStudy(P,tdy), started=P.start<=tdy;
   let h='<div class="row" style="margin:0 0 4px"><b style="font-size:19px;color:var(--green);flex:1">'+esc(P.name)+'</b>'+(s.plans.length>1?'<select id="hpSel" style="max-width:48%">'+s.plans.map(x=>'<option value="'+x.id+'"'+(x.id===P.id?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>':'')+'</div>'
     +'<div class="bar"><i style="width:'+pct+'%"></i></div><div class="small">'+(kn?'حفظت '+cnt(ayDone,'aya',1)+' من '+AR(ayAll)+' ('+AR(pct)+'٪)، وأنهيت '+cnt(kn,'hissa',1)+' من '+AR(segs.length)+'.':'في الخطة '+cnt(segs.length,'hissa')+'، فيها '+cnt(ayAll,'aya')+'.')+((P.skip||[]).length?' وأجّلت '+cnt(P.skip.length,'hissa',1)+'.':'')
-    +(k<segs.length?' الختام المتوقّع: '+esc(dateAr(sch[sch.length-1])):' أتممت الخطة، فبارك الله لك.')+'</div>';
+    +(k<segs.length?' الختام المتوقّع: '+esc(dateAr(sch[sch.length-1])):' أتممت الخطة، فبارك الله لك.')+(P.riw&&P.riw!=='hafs'&&window.Riw?' الرواية: '+esc(Riw.SN[P.riw]||'')+'.':'')+'</div>';
   // كل قسم سطر واحد يُفتح وحده، فتبقى الخطة كلها في شاشة واحدة
   const due=k<segs.length&&study&&started&&!doneToday.length, skipT=(P.skip||[]).includes(tdy), far=farSlice(P,segs), on=k<segs.length?'d':far?'f':'l', part=(id,t,x)=>'<details class="card hpS" name="hpS" data-p="'+id+'"'+(on===id?' open':'')+'><summary>'+t+'</summary><div>'+x+'</div></details>';
   // حصة اليوم
   if(k<segs.length){ const g=segs[k];
     const when=due?'':!started?'تبدأ الخطة '+dayAr(P.start,1)+'.':(doneToday.length?'أنجزت حصة اليوم، والقادمة ':skipT?'أجّلت حصة اليوم، والقادمة ':'اليوم ليس من أيام الحفظ، والحصة القادمة ')+dayAr(sch[0],1)+'.';
-    h+=part('d',due?'حصة اليوم':'الحصة القادمة',(when?'<div class="small">'+esc(when)+'</div>':'')+'<div class="big" style="font-size:20px">'+esc(segTxt(g))+'</div><div class="small">الحصة رقم '+AR(k+1)+'، '+cnt(g.n,'aya')+'.</div>'
+    h+=part('d',due?'حصة اليوم':'الحصة القادمة',(when?'<div class="small">'+esc(when)+'</div>':'')+'<div class="big" style="font-size:20px">'+esc(segTxt(g))+'</div><div class="small">الحصة رقم '+AR(k+1)+'، '+cnt(g.n,'aya')+'. وإذا سمّعتَها كلها والنص مخفي سُجِّلت وحدها.</div>'
       +'<div class="row"><button class="sec" data-a="open" data-s="'+g.s+'" data-y="'+g.a1+'">افتح الموضع</button><button class="pri" data-a="tasmi" data-s="'+g.s+'" data-y="'+g.a1+'">سمِّع غيبًا</button></div>'
       +'<div class="row"><button class="pri" data-a="done">أنجزت هذه الحصة</button>'+(due?'<button class="sec" data-a="skip">أجّل حصة اليوم</button>':skipT?'<button class="sec" data-a="unskip">ألغِ التأجيل</button>':'')+'</div>'); }
   // المراجعة القريبة
@@ -323,17 +328,18 @@ function openPlan(){ const d=dialog('fwPlan','خطة الحفظ والمراجع
   b.classList.remove('one'); b.querySelectorAll('.hpS').forEach((x,i,L)=>{ x.ontoggle=()=>{ if(x.open) L.forEach(o=>{ if(o!==x) o.open=false; }); const q=b.querySelector('.hpS[open]'), d0=b.querySelector('.hpS[data-p=d]'); b.classList.toggle('one',!!q&&q!==d0); if(!q&&d0&&d0!==x) d0.open=true; if(x.open&&x.dataset.p==='l'){ const R=b.querySelector('#hpL'); R.innerHTML=''; b.refit=Adawat.pager(d,R,P.done.slice().reverse(),rowL); } }; if(x.open) x.ontoggle(); });
   const save=()=>{ const s=hst(); const i=s.plans.findIndex(x=>x.id===P.id); if(i>=0) s.plans[i]=P; s.cur=P.id; hsave(s); };
   const sel=b.querySelector('#hpSel'); if(sel) sel.onchange=()=>{ const s=hst(); s.cur=sel.value; hsave(s); openPlan(); };
+  const inRiw=()=>{ if(P.riw&&window.Riw&&Riw.cur()!==P.riw) try{ Riw.set(P.riw); }catch(e){} };   // the plan is memorised in one riwaya: its places open in it
   b.onclick=e=>{ const t=e.target.closest('[data-a]'); if(!t) return; const a=t.dataset.a;
-    const goA=()=>{ const A=c.ayat().find(x=>x.s===+t.dataset.s&&x.a===+t.dataset.y); if(A){ d.close(); c.select(A); } return A; };
+    const goA=()=>{ const A=c.ayat().find(x=>x.s===+t.dataset.s&&x.a===+t.dataset.y); if(A){ d.close(); inRiw(); c.select(A); } return A; };
     if(a==='open') goA();
-    else if(a==='page'){ d.close(); c.go(+t.dataset.p); }
+    else if(a==='page'){ d.close(); inRiw(); c.go(+t.dataset.p); }
     else if(a==='tasmi'){ if(goA()){ setTimeout(()=>{ try{ if(!c.hidden()) c.toggleHide(); }catch(e){} toast('أخفيتُ النص. اضغط زر التسميع وابدأ من أول الحصة.'); },350); } }
     else if(a==='skip'){ P.skip=(P.skip||[]).concat(today()); save(); toast('أجّلتُ حصة اليوم، وأعدتُ توزيع الباقي.'); openPlan(); }
     else if(a==='unskip'){ P.skip=P.skip.filter(x=>x!==today()); save(); openPlan(); }
     else if(a==='undo'){ P.done.pop(); save(); openPlan(); }
     else if(a==='rvdone'){ const f=farSlice(P,segs); P.rv={pos:((P.rv||{}).pos||0)+(f?f.pages.length:0),d:today()}; save(); openPlan(); }
     else if(a==='del'){ if(!confirm('أتحذف خطة «'+P.name+'» وسجلها؟')) return; const s=hst(); s.plans=s.plans.filter(x=>x.id!==P.id); s.cur=s.plans[0]&&s.plans[0].id; hsave(s); openPlan(); }
-    else if(a==='new') planForm(b,null,np=>{ const s=hst(); np.id='h'+Date.now(); np.done=[]; np.skip=[]; np.rv={pos:0}; s.plans.push(np); s.cur=np.id; hsave(s); openPlan(); });
+    else if(a==='new') planForm(b,null,newPlan);
     else if(a==='edit') planForm(b,P,np=>{ remap(P,np); save(); openPlan(); });
     else if(a==='done') doneForm(); };
   function doneForm(){ let errN=0; try{ const L=c.lastErrs(); const g=segs[k], o=(s,a)=>s*1000+ +a; for(const q in L||{}){ const [s,a]=q.split(':').map(Number); if(o(s,a)>=o(g.s,g.a1)&&o(s,a)<=o(g.s2||g.s,g.a2)) errN+=(L[q]||[]).filter(e=>e.sev==='red').length; } }catch(e){}
@@ -346,6 +352,26 @@ function openPlan(){ const d=dialog('fwPlan','خطة الحفظ والمراجع
       if(t.id==='hdOk'){ const r=+(b.querySelector('#hdR [aria-pressed=true]')||{dataset:{r:4}}).dataset.r;
         P.done.push({i:k,d:today(),r,e:+b.querySelector('#hdE').value||0,n:b.querySelector('#hdN').value.trim()}); save(); toast('سجّلتُ الحصة، بارك الله في حفظك.'); openPlan(); } }; }
 }
+
+// The plan as the wird sheet and the harvest see it (himma.js, hasad.js). heard(): a portion recited whole from memory is recorded by itself,
+// with the mistakes heard in it, and so is the day's far review; nothing has to be ticked.
+let AIX=null; const aidx=a=>{ if(!AIX){ AIX=new Map(); C().ayat().forEach((x,i)=>AIX.set(x,i)); } return AIX.get(a); };
+const nextOf=P=>{ const D=new Set(P.done.map(x=>x.i)); let k=0; while(D.has(k)) k++; return k; };
+window.Hifz={ add:T=>addPlan(Object.assign({},T,{days:T.days.slice(),start:today(),pre:null})),
+  drop(id){ const s=hst(); s.plans=s.plans.filter(x=>x.id!==id); if(s.cur===id) s.cur=s.plans[0]&&s.plans[0].id||null; hsave(s); },
+  open(id){ const s=hst(); if(s.plans.some(x=>x.id===id)){ s.cur=id; hsave(s); } openPlan(); },
+  create(){ const d=dialog('fwPlan','خطة الحفظ والمراجعة'); show(d); planForm(d.querySelector('.bd'),null,newPlan); },
+  lengthOf(T){ const n=pieces(T).length, w=T.days.length; return w===7?'في '+cnt(n,'yawm',2):cnt(n,'hissa')+'، '+cnt(w,'yawm')+' في الأسبوع'; },
+  list:()=>hst().plans.map(P=>{ const n=pieces(P), a=n.reduce((t,g)=>t+g.n,0), d=P.done.reduce((t,x)=>t+((n[x.i]||{}).n||0),0); return {id:P.id,name:P.name,pct:a?Math.floor(100*d/a):0,end:nextOf(P)>=n.length}; }),
+  due:()=>hst().plans.map(P=>{ const n=pieces(P), k=nextOf(P), t=today(), D=P.done.filter(x=>x.d===t); if(P.start>t) return null; const far=farSlice(P,n), rv=far&&!far.doneToday?'المراجعة: '+cnt(far.pages.length,'page'):'';
+    if(D.length) return {id:P.id,name:P.name,done:!rv,txt:(D.length===1?'أنجزتَ حصة اليوم':'أنجزتَ '+cnt(D.length,'hissa',1)+' اليوم')+(rv?'، وبقيت '+rv:'')+'.'}; if(k>=n.length||!isStudy(P,t)) return rv?{id:P.id,name:P.name,done:false,txt:rv+'.'}:null;
+    return {id:P.id,name:P.name,done:false,txt:segTxt(n[k])+(rv?'، و'+rv:'')+'.'}; }).filter(Boolean),
+  byHand(o){ const S=new Set(); hst().plans.forEach(P=>{ const n=pieces(P); P.done.forEach(x=>{ if(!x.auto) ((n[x.i]||{}).A||[]).forEach(a=>{ const i=aidx(a); if(!(o[i]&2)) S.add(i); }); }); }); return S.size; },
+  heard(M,riw){ if(!M.size) return; const s=hst(), t=today(), got=[]; let ch=0;
+    s.plans.forEach(P=>{ if(P.riw&&P.riw!==riw) return; const n=pieces(P); for(;;){ const k=nextOf(P), g=n[k]; if(!g||!g.A.every(a=>M.has(aidx(a)))) break; const e=g.A.reduce((z,a)=>z+M.get(aidx(a)),0); P.done.push({i:k,d:t,r:e===0?5:e<=2?4:e<=5?3:2,e,n:'',auto:1}); ch=1; got.push('سجّلتُ حصة الحفظ: '+segTxt(g)+(e?'، والأخطاء '+AR(e):'، بلا أخطاء')+'.'); }
+      const f=farSlice(P,n); if(f&&!f.doneToday){ const mine=new Set(); if(P.pre) C().ayat().forEach(a=>{ if(a.s>=P.pre.from&&a.s<=P.pre.to) mine.add(a); }); P.done.forEach(x=>{ if(x.d!==t) ((n[x.i]||{}).A||[]).forEach(a=>mine.add(a)); });
+        const A=f.pages.flatMap(p=>C().ayahsOfPage(p).filter(a=>mine.has(a))); if(A.length&&A.every(a=>M.has(aidx(a)))){ P.rv={pos:((P.rv||{}).pos||0)+f.pages.length,d:t}; ch=1; got.push('سجّلتُ المراجعة البعيدة لليوم.'); } } });
+    if(!ch) return; hsave(s); const tell=()=>{ if(C().isLive&&C().isLive()) return setTimeout(tell,1500); toast(got.slice(0,2).join(' ')); }; tell(); } };
 
 // =====================================================================
 // ٣) الإذاعات ومكتبة القرّاء (mp3quran.net، مجاني بلا إعلانات)
