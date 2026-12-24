@@ -1,0 +1,13 @@
+ok   shown {"hidden":false,"lvl":"full","list":0,"slider":[8,352],"row":[557,34],"dock":87,"page":[29,2,302,549]}
+ok   one touch hides, the list is open {"hidden":true,"lvl":"full","list":[14,483,228,585],"slider":[8,352],"row":[557,34],"dock":87,"page":[29,2,302,549]}
+ok   the other kind {"hidden":true,"lvl":"first","list":0,"slider":[8,352],"row":[557,34],"dock":87,"page":[29,2,302,549]}
+ok   same row, same page ""
+ok   one touch shows {"hidden":false,"lvl":"first","list":0,"slider":[8,352],"row":[557,34],"dock":87,"page":[29,2,302,549]}
+ok   hides with the last kind ""
+ok   holding opens it again, still hidden [14,482,228,584]
+ok   leaves by itself ""
+ok   a touch on the page closes it "ui2 imm vecv hidt calm"
+ok   reciting: same row, same page {"hidden":true,"lvl":"full","list":0,"slider":0,"row":[557,34],"dock":87,"page":[29,2,302,549]}
+ok   after it the slider is back {"hidden":true,"lvl":"full","list":0,"slider":[8,352],"row":[557,34],"dock":87,"page":[29,2,302,549]}
+errors: none
+FAILED: 0
