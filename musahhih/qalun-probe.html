@@ -7,7 +7,7 @@ body{margin:0;background:#fff;font:11px sans-serif}#g{display:grid;gap:2px;grid-
 <script src="vec1405.js?t=2"></script><script src="riw1405.js?t=2"></script><script>(async()=>{ const q=new URLSearchParams(location.search), $=document.getElementById('g'), O=document.getElementById('o');
  const D=await fetch('data/riw1405/qalun-'+(q.get('way')||'qs')+'.json?t='+Date.now()).then(r=>r.json()); await document.fonts.load('40px "KFGQPC DOORI 1405"','بِيُوت');
  const V=Vec1405.make(Riw1405.words(D,{mark:'#b00020',family:'KFGQPC DOORI 1405'})), IT='20210608_20210608_1353';
- const src=p=>'https://ia800406.us.archive.org/BookReader/BookReaderImages.php?id='+IT+'&itemPath=%2F20%2Fitems%2F'+IT+'&server=ia800406.us.archive.org&page=n'+(p+3)+'.jpg';
+ const NM='مصحف قالون بقصر المنفصل وإسكان ميم الجمع', FN=p=>NM+'_jp2/'+NM+'_'+String(p+3).padStart(4,'0')+'.jp2', src=p=>'https://ia800406.us.archive.org/BookReader/BookReaderImages.php?zip='+encodeURIComponent('/20/items/'+IT+'/'+NM+'_jp2.zip')+'&file='+encodeURIComponent(FN(p))+'&id='+IT+'&scale=1&rotate=0';
  const pics={}, pic=(p,c)=>pics[p]||(pics[p]=new Promise((ok,no)=>{ const im=new Image(); if(c) im.crossOrigin='anonymous'; im.onload=()=>ok(im); im.onerror=()=>no(new Error('pic '+p)); im.src=src(p); }));
  const X0=0.0497, XW=0.7335, Y0=+(q.get('y0')||0.0654), YP=+(q.get('yp')||0.0621), red=k=>D.words[k]&&D.words[k].red!==0;
  // the words of all pages: found page by page, since the data hold no page
