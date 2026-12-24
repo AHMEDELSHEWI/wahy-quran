@@ -317,5 +317,7 @@
       async open(){ if(this._done) return; this._done=1; this.innerHTML='<div class="tsn">جارٍ فتح صفحة الشرح…</div>'; let r=null, er=0; try{ r=await sharh(this.getAttribute('m'),this.getAttribute('q'),this.getAttribute('n')); }catch(e){ er=1; LOG.push(String(e&&e.stack||e)); }
         if(r){ this.innerHTML=html(r.slug,r); watch(this); } else { this.innerHTML=''; if(this._alt.childNodes.length) this.append(this._alt); else if(er) this.innerHTML='<div class="tsn">يحتاج الشرح إلى اتصال بالإنترنت أول مرة.</div>'; else this.style.minHeight=0; } } }); }
 
-  window.TafScan={ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
+  // one page of a book, shown whole where it is asked for (sura.js); a tap opens it with the pages around it
+  function page(el,slug,leaf){ css(); el.innerHTML='<div class="tsh">'+esc(where(SCANS[slug],leaf))+'</div>'+html(slug,{slug,leaf,page:1}); el.querySelector('.tsbox')._re=()=>page(el,slug,leaf); watch(el); }
+  window.TafScan={page,ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
 })();

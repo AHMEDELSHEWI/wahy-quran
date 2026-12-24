@@ -137,12 +137,19 @@ function meanLoad(tell){ if(MN) return Promise.resolve(MN); if(MNP) return MNP;
   MNP=(async()=>{ const out=new Map(); let n=0, k=1; const one=async s=>{ let er; for(let t=0;t<3;t++){ try{ const r=await fetch(MNU+s+'.json'); if(!r.ok) throw new Error(r.status); const j=await r.json(); for(const x of j.ayahs||[]) out.set((x.surah||s)+':'+x.ayah,mfold(x.text)); tell&&tell(++n); return; }catch(e){ er=e; } } throw er; };
     await Promise.all(Array.from({length:8},async()=>{ while(k<=114) await one(k++); })); return MN=out; })().catch(e=>{ MNP=null; throw e; }); return MNP; }
 const MST=new Set('في من عن على الي ما هو هي ان او لا ثم قد كل هذا هذه ذلك التي الذي الذين'.split(' '));
-// الكلمة بلا سوابقها الشائعة (و، ف، ب، ل، ك، ال)، فيقع «الصبر» على «بالصبر، والصبر، صبر»
-const stem=w=>{ let x=w.replace(/^[وف](?=.{4})/,'').replace(/^(?:بال|كال|لل|ال)(?=.{2})/,''); return x; };
-function searchMean(q){ const Q=mfold(q).split(' ').filter(w=>w.length>1&&!MST.has(w)).map(stem); if(!Q.length) return null; const L=[];
-  for(const a of C().ayat()){ const t=MN.get(a.s+':'+a.a); if(!t) continue; const W=t.split(' '); let sc=0, ok=1; for(const k of Q){ let b=0; for(const w of W){ if(!w.includes(k)) continue; const s=stem(w); b=Math.max(b,s===k?3:s.startsWith(k)?2:k.length>3?1:0); if(b===3) break; } if(!b){ ok=0; break; } sc+=b; } if(ok) L.push({a,sc:sc+(t.includes(mfold(q))?1:0)}); }
-  return L.sort((x,y)=>y.sc-x.sc); }
+// الكلمة بلا سوابقها ولواحقها الشائعة، فيقع «الوالدين» على «والديه، بوالدته»، و«الصبر» على «بالصبر، والصبر»
+const stem=w=>{ if(/^و?ب?والد/.test(w)) return 'والد'; let x=w.replace(/^[وف](?=.{4})/,'').replace(/^(?:بال|كال|لل|ال)(?=.{2})/,'').replace(/^[بل](?=.{4})/,''); const y=x.replace(/(?:هما|كما|هم|هن|كم|كن|ها|نا|ه|ك)$/,''); if(y.length>=3) x=y; const z=x.replace(/(?:تين|ين|ون|ان|ات|ت|ي|ا)$/,''); return z.length>=(y===x&&x!==w?3:2)?z:x; };
+let MW=null;   // جذوع كلمات كل آية، تُحسب مرة واحدة
+function searchMean(q){ const Q=[...new Set(mfold(q).split(' ').filter(w=>w.length>1&&!MST.has(w)).map(stem))]; if(!Q.length) return null;
+  if(!MW){ MW=new Map(); const S=new Map(), st=w=>{ let v=S.get(w); if(v==null) S.set(w,v=stem(w)); return v; }; for(const [k,t] of MN) MW.set(k,t.split(' ').map(st)); }
+  const hit=(W,k)=>{ let b=0; for(const s of W){ if(s===k) return 1; if(k.length>2&&s.startsWith(k)) b=0.6; else if(!b&&k.length>3&&s.includes(k)) b=0.4; } return b; };
+  const A=C().ayat(), H=[], df=Q.map(()=>0); for(const a of A){ const W=MW.get(a.s+':'+a.a); if(!W) continue; const h=Q.map(k=>hit(W,k)); if(!h.some(Boolean)) continue; h.forEach((x,i)=>{ if(x) df[i]++; }); H.push({a,h,n:h.filter(Boolean).length}); }
+  const w=df.map(n=>Math.log(1+A.length/(n||1))), L=H.map(x=>({a:x.a,n:x.n,sc:x.h.reduce((s,v,i)=>s+v*w[i],0)})).sort((x,y)=>y.n-x.n||y.sc-x.sc), all=L.filter(x=>x.n===Q.length);   // الكلمة النادرة أدلّ من الشائعة
+  if(all.length>=5||Q.length===1) return all; const top=Math.max(...w); return all.concat(L.filter(x=>x.n<Q.length&&x.sc>=top*0.6).sort((x,y)=>y.sc-x.sc).slice(0,60)); }
 const MODES=[['lafz','اللفظ','اكتب كلمة أو جزءًا من آية، أو اسم سورة ورقم آية'],['jidhr','الجذر','اكتب جذرًا أو كلمة، مثل: ع ل م، أو يعلمون'],['mana','المعنى','اكتب معنى تبحث عنه، مثل: بر الوالدين'],['maraji','المراجع','اكتب كلمة لأبحث عنها في الكتب المرجعية']];
+function slimRow(a,W,ws,at,cont){ let l=at!=null?at:Math.min(...ws), r=l; while(ws.has(r+1)&&r-l<5) r++; let n=0; for(let i=l;i<=r;i++) n+=bare(W[i]);
+  for(let go=1;go;){ go=0; if(r+1<W.length&&n+bare(W[r+1])<=24){ n+=bare(W[++r]); go=1; } if(l>0&&n+bare(W[l-1])<=24){ n+=bare(W[--l]); go=1; } }
+  return '<div role="button" class="res slim" data-k="'+a.s+':'+a.a+'"><div class="q">'+(l?'… ':'')+W.slice(l,r+1).map((w,i)=>ws.has(l+i)?'<mark>'+esc(w)+'</mark>':esc(w)).join(' ')+(r<W.length-1||cont?' …':'')+'</div><div class="p">'+esc(name(a.s))+' '+AR(a.a)+'<br>صفحة '+AR(C().pageOf(a))+'</div></div>'; }
 function openSearch(o){ const d=dialog('adwSrch','البحث في المصحف'), b=d.querySelector('.bd');
   if(!b.dataset.ok){ b.dataset.ok=1;
     b.innerHTML='<input type="search" id="adwQ" placeholder="اكتب كلمة أو جزءًا من آية، أو اسم سورة ورقم آية" aria-label="ابحث في المصحف" autocomplete="off"><div class="chips" id="adwK" style="margin-top:8px"></div><div class="small" id="adwN" style="margin:8px 2px">يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.</div><div id="adwR"></div>';
@@ -154,7 +161,7 @@ function openSearch(o){ const d=dialog('adwSrch','البحث في المصحف')
     b.querySelector('#adwR').onclick=e=>{ const g=e.target.closest('[data-pg]'); if(g){ rememberQ(q.value); d.close(); C().go(+g.dataset.pg); return; } const r=e.target.closest('[data-k]'); if(!r) return; const a=C().idx()[r.dataset.k]; if(!a) return; rememberQ(q.value); d.close(); goAyah(a); };
     function other(v,R,N){ const my=sq, live=()=>my===sq; b.refit=null;
       if(md==='maraji'){ N.textContent=''; window.Maraji.find(v,R); return; }
-      if(md==='jidhr'){ N.textContent=''; if(!v){ R.innerHTML='<div class="small">اكتب جذرًا بحروفه، أو كلمة من القرآن، فتظهر كل مشتقات جذرها ومواضعها.</div>'; return; } window.Morph.into(R,v,{live,set:r=>{ q.value=r; run(); },go:a=>{ rememberQ(q.value); d.close(); goAyah(a); }}); return; }
+      if(md==='jidhr'){ N.textContent=''; if(!v){ R.innerHTML='<div class="small">اكتب جذرًا بحروفه، أو كلمة من القرآن، فتظهر كل مشتقات جذرها ومواضعها.</div>'; return; } window.Morph.into(R,v,{live,set:r=>{ q.value=r; run(); },list:(box,L)=>{ box.innerHTML=''; b.refit=pager(d,box,L,x=>slimRow(x.a,x.a.u.split(' '),x.ws,x.w),92,()=>q.blur()); }}); return; }
       N.textContent='يبحث في كلام «التفسير الميسر» (مجمع الملك فهد) على الآية، لا في لفظها.'; if(!v||mfold(v).length<2){ R.innerHTML=''; return; }
       if(!MN){ R.innerHTML='<div class="small">جارٍ تجهيز البحث بالمعنى، أول مرة فقط: <span id="adwM">٠</span> من ١١٤ سورة</div>'; meanLoad(n=>{ const e=document.getElementById('adwM'); if(e) e.textContent=AR(n); }).then(()=>{ if(live()) run(); },()=>{ if(live()){ R.innerHTML='<div class="small">تعذّر التجهيز الآن. تأكد من الاتصال بالإنترنت.</div><button type="button" class="sec" style="margin-top:8px">أعد المحاولة</button>'; R.querySelector('button').onclick=e=>{ e.stopPropagation(); run(); }; } }); return; }
       const L=searchMean(v); R.innerHTML=''; if(!L||!L.length){ N.textContent=L?'لا توجد آية بهذا المعنى في كلام «التفسير الميسر». جرّب كلمة أخرى تؤدي المعنى.':'اكتب كلمة أوضح للمعنى الذي تريده.'; return; }
@@ -169,9 +176,7 @@ function openSearch(o){ const d=dialog('adwSrch','البحث في المصحف')
       const cnt=n=>n===1?'آية واحدة':n===2?'آيتين':AR(n)+(n%100>=3&&n%100<=10?' آيات':' آية'); N.textContent=S.n?(S.full&&S.full<S.n?'اللفظ كلمةً كاملة في '+cnt(S.full)+(S.near?'، وما يقاربه في ':'، وجزءًا من كلمة في ')+cnt(S.n-S.full)+'.':'وُجد في '+cnt(S.n)+'.'):(ref?'':norm(v).length<2||soft(norm(v)).length<2?'اكتب حرفًا آخر على الأقل ليبدأ البحث.':'لا توجد آية بهذا اللفظ. جرّب كلمة أقصر أو كلمة أخرى من الآية.');
       // many results: one line each, the words around the match and the place beside them
       const many=S.list.length>4;
-      const slim=x=>{ const a=x.a, W=x.W; let l=x.at!=null?x.at:Math.min(...x.ws), r=l; while(x.ws.has(r+1)&&r-l<5) r++; let n=0; for(let i=l;i<=r;i++) n+=bare(W[i]);
-        for(let go=1;go;){ go=0; if(r+1<W.length&&n+bare(W[r+1])<=24){ n+=bare(W[++r]); go=1; } if(l>0&&n+bare(W[l-1])<=24){ n+=bare(W[--l]); go=1; } }
-        return '<div role="button" class="res slim" data-k="'+a.s+':'+a.a+'"><div class="q">'+(l?'… ':'')+W.slice(l,r+1).map((w,i)=>x.ws.has(l+i)?'<mark>'+esc(w)+'</mark>':esc(w)).join(' ')+(r<W.length-1||x.cont?' …':'')+'</div><div class="p">'+esc(name(a.s))+' '+AR(a.a)+'<br>صفحة '+AR(C().pageOf(a))+'</div></div>'; };
+      const slim=x=>slimRow(x.a,x.W,x.ws,x.at,x.cont);
       const row=x=>{ if(many) return slim(x); const a=x.a; let txt=x.W.map((w,i)=>x.ws.has(i)?'<mark>'+esc(w)+'</mark>':esc(w));
         const f=x.at!=null?x.at:Math.min(...x.ws); if(x.W.length>26){ const s0=Math.max(0,f-8), s1=Math.min(x.W.length,f+18); txt=(s0?['…']:[]).concat(txt.slice(s0,s1)).concat(s1<x.W.length?['…']:[]); }
         return '<div role="button" class="res" data-k="'+a.s+':'+a.a+'"><div class="q">'+txt.join(' ')+(x.cont?' …':'')+'</div><div class="p">'+esc(place(a))+(x.cont?' وما بعدها':'')+'، صفحة '+AR(C().pageOf(a))+'</div></div>'; }
