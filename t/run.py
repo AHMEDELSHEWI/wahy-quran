@@ -9,9 +9,9 @@ def ver(): return re.findall(r'(?:versionCode=\d+|firstInstallTime=[^\n\r]*|last
 W,H=map(int,re.search(r'(\d+)x(\d+)',adb('shell wm size')).groups())
 def drawer(n):
     adb('shell input keyevent 3'); time.sleep(3); adb('shell input swipe %d %d %d %d 300'%(W//2,int(H*.8),W//2,int(H*.15))); time.sleep(4); shot(n)
-say('v29',adb('install -r t/v29.apk',180).strip()[-40:],ver()); adb('shell pm grant %s android.permission.POST_NOTIFICATIONS'%P)
-adb('shell am start -n %s/.MainActivity'%P); time.sleep(25); say('data before',adb('shell su 0 du -s /data/data/'+P).strip()); drawer('drawer-v29')
-say('new over v29',adb('install -r t/new.apk',180).strip()[-40:],ver()); time.sleep(4); drawer('drawer-new'); say('data after',adb('shell su 0 du -s /data/data/'+P).strip())
+say('v33',adb('install -r t/v33.apk',180).strip()[-40:],ver()); adb('shell pm grant %s android.permission.POST_NOTIFICATIONS'%P)
+adb('shell am start -n %s/.MainActivity'%P); time.sleep(25); say('data before',adb('shell su 0 du -s /data/data/'+P).strip()); drawer('drawer-v33')
+say('new over v33',adb('install -r t/new.apk',180).strip()[-40:],ver()); time.sleep(4); drawer('drawer-new'); say('data after',adb('shell su 0 du -s /data/data/'+P).strip())
 # the icon laid on the home screen: a long press in the drawer, then dropped
 adb('shell uiautomator dump /sdcard/u.xml',60); x=adb('exec-out cat /sdcard/u.xml'); m=[re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',s) for s in re.findall(r'<node [^>]*?>',x) if 'التلاوة' in s]; m=[tuple(map(int,q.groups())) for q in m if q]; say('icon at',m)
 if m:
