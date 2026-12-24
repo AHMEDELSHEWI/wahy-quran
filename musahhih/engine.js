@@ -693,7 +693,7 @@
       this.errs = {}; this.fin = {}; this.stall = 0; this.margin = o.margin || 25;
       this.isti = o.isti ?? -1; this.basm = o.basm ?? -1; this.basmFor = null; this.first = new Map();
       this.ayat.forEach((a, i) => { if (a.a === 1 && a.s > 0) this.first.set(a.s, i); });
-      if (this.loc) this.loc.special = new Set([this.isti, this.basm].filter(x => x >= 0)); this.cache = new Map(); this.slow = 0; this.saidW = new Map(); this.held = []; this.wait = []; this.same = 0; this.doubt = 0; this.ayE = null; this.w0 = -1; this.saidT = -Infinity;
+      if (this.loc) this.loc.special = new Set([this.isti, this.basm].filter(x => x >= 0)); this.cache = new Map(); this.slow = 0; this.saidW = new Map(); this.held = []; this.wait = []; this.same = 0; this.left = null; this.doubt = 0; this.ayE = null; this.w0 = -1; this.saidT = -Infinity;
       if (o.start != null) this.trackFrom(o.start, 0, 0);
     }
     push(x) { this.stream.push(x); }
@@ -729,7 +729,7 @@
       const out = this.said(al, ref, pred, I, i => dec.times[cs[i]], i => dec.times[cs[i + 1] - 1], Math.floor((inp.end / HOP - inp.t0 + inp.lead) / 2), u => (inp.t0 - inp.lead + 2 * u) * HOP, false); this.cc = cc; this.w0 = w0; return out;
     }
     // the place was left before it was sure: what was kept there was not said there
-    unsaid() { for (const [ai, w] of [...this.held, ...this.wait]) { const h = this.saidW.get(this.key(ai)); if (h) h.delete(w); } if (this.held.length) this.saidT = Math.min(this.saidT, this.sure); if (this.wait.length) this.saidT = Math.min(this.saidT, this.sureW); this.held = []; this.wait = []; this.same = this.doubt = 0; }
+    unsaid() { const L = [...this.held, ...this.wait]; if (L.length) this.left = L; for (const [ai, w] of L) { const h = this.saidW.get(this.key(ai)); if (h) h.delete(w); } if (this.held.length) this.saidT = Math.min(this.saidT, this.sure); if (this.wait.length) this.saidT = Math.min(this.saidT, this.sureW); this.held = []; this.wait = []; this.same = this.doubt = 0; }
     lost() { this.unsaid(); const S = this.stream; this.mode = 'search'; this.gone = { ai: this.ai, ayS: this.ayS, ayG0: this.ayG0 || 0, c: this.c }; this.f0 = Math.max(S.base, S.end - 6 * SR); }
     trackFrom(ai, g, from) { this.unsaid(); this.mode = "track"; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.ayS = from; this.ayG0 = g; this.bad = 0; this.ayE = null; this.w0 = this.info(ai).word[g] || 0; if (ai !== this.isti && ai !== this.basm) this.prior = ai; }
     // the reader went back a few words (or to the end of the ayah before) and reads them again: where did he start again?
@@ -787,6 +787,9 @@
         this.sure = this.saidT; this.doubt = f.start || f.ai === p0 ? 0 : f.rival ? 16 : this.gone || p0 == null || Math.abs(f.ai - p0) > 15 ? 14 : 0;   // how much must be heard here before its words are shown
         out.events.push({ t: 'located', ai: f.ai, g: f.g, ambiguous: f.ambiguous }); out.mode = 'track';
         if (f.g > 0 && f.ai !== this.isti && f.ai !== this.basm) { const b = await this.saidBefore(f.ai, f.g, absOf(gT0(f.predStart))); if (b.length) out.said = b; }
+        // the words heard were the other ayah's that opens alike («خلق الإنسان من صلصال», taken at first for «خلق الإنسان»)
+        if (this.left && w && f.g > 0) { const I = this.info(f.ai), key = this.key(f.ai), h = this.saidW.get(key) || new Set(), n = this.left.every(x => x[0] === this.left[0][0]) ? this.alike(this.left[0][0], f.ai) : 0; this.saidW.set(key, h);
+          if (n && I.word[f.g] <= n + 1) { const b = this.left.filter(x => x[1] < n && !h.has(x[1])).map(x => (h.add(x[1]), [f.ai, x[1], x[2]])); if (this.doubt) this.held.push(...b); else if (b.length) out.said = (out.said || []).concat(b); } } this.left = null;
         return out;
       }
       let I = this.info(this.ai); const total = I.G.length, c0 = this.c;
