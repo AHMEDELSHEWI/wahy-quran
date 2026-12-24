@@ -150,7 +150,7 @@
   // a book laid out page for page with the mushaf, whose tafsir may run a page ahead of the ayah or behind it; the page after it is shown too when the ayah is the last one explained on its page
   async function shifted(slug,s,a){ const S=SCANS[slug], I=await index(S.dl), at=(s,a)=>{ let d=0; for(const [f,x] of I[s-1]||[]) if(f<=a) d=x; else break; return Math.min(S.last,Math.max(1,pageOf(s,a)+d)); };
     const l=at(s,a), n=a<suraLen(s)?[s,a+1]:s<114?[s+1,1]:null; return {slug,leaf:l+S.off,page:1,more:n&&at(n[0],n[1])>l&&n[0]===s?1:0}; }
-  const find=(slug,s,a,at)=>{ const S=SCANS[slug]; return S.dl?shifted(slug,s,a):S.ik?many(slug,s,a,at):S.idx?one(slug,s,a):Promise.resolve({slug,leaf:pageOf(s,a)+S.off,page:1}); };
+  const find=(slug,s,a,at)=>{ const S=SCANS[slug]; return S.find?S.find(slug,s,a):S.dl?shifted(slug,s,a):S.ik?many(slug,s,a,at):S.idx?one(slug,s,a):Promise.resolve({slug,leaf:pageOf(s,a)+S.off,page:1}); };
 
   // ---------- the pictures ----------
   // the archive's own reader gives a page at half its size in a second or two, then the scan's full size takes its place;
@@ -319,5 +319,7 @@
 
   // one page of a book, shown whole where it is asked for (sura.js); a tap opens it with the pages around it
   function page(el,slug,leaf){ css(); el.innerHTML='<div class="tsh">'+esc(where(SCANS[slug],leaf))+'</div>'+html(slug,{slug,leaf,page:1}); el.querySelector('.tsbox')._re=()=>page(el,slug,leaf); watch(el); }
-  window.TafScan={page,ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
+  // a place found by another file (irab.js): {slug, pieces, label}
+  function shown(el,slug,r){ css(); el.innerHTML=html(slug,r); el.querySelector('.tsbox')._re=()=>shown(el,slug,r); watch(el); }
+  window.TafScan={page,show:shown,ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
 })();

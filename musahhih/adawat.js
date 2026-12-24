@@ -33,6 +33,8 @@ const CSS=`
 .adw table{border-collapse:collapse;width:100%;font-size:15px}.adw td,.adw th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:start}
 .abar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
 .abar button{font:inherit;font-size:15px;padding:7px 12px;border-radius:20px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35}
+.abar .mkcs{display:flex;flex:1 1 100%;gap:4px}.abar .mkcs button{padding:0;width:44px;height:40px;border-radius:12px;border-color:transparent;background:none;display:flex;align-items:center;justify-content:center}.abar .mkcs button[aria-pressed=true]{border-color:#8a8f8c}.abar .mkcs i{width:24px;height:24px;border-radius:50%}
+.mkf{display:flex;gap:4px;margin:4px 0}.mkf button{font:inherit;font-size:15px;min-width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;padding:0 10px}.mkf button[aria-pressed=true]{border:2px solid var(--green)}.mkf i{width:22px;height:22px;border-radius:50%}
 .abar button.on{background:#fff6dc;border-color:var(--gold);color:#6b4d10}
 .atoast{position:fixed;left:12px;right:12px;bottom:88px;z-index:60;background:#fff;border:1px solid #d9cdea;border-radius:12px;padding:12px 14px;font-size:16px;box-shadow:0 6px 24px rgba(0,0,0,.12);color:#2b1f3d}.atoast[hidden]{display:none!important}
 .anote{background:#fffbea;border:1px solid #ecd89a;border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:16px;white-space:pre-wrap}
@@ -193,6 +195,10 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-rq]'); if
 const MK='mus.marks';
 const marks=()=>LS.get(MK,{});
 function isMarked(k){ return !!marks()[k]; }
+// a mark has one of five colours, chosen after it is put (as in «بركة»); gold is the first and is not written
+const MKC=[['#d9a400','ذهبي'],['#2e9e5b','أخضر'],['#2f74d0','أزرق'],['#d0453b','أحمر'],['#8a4fc4','بنفسجي']];
+const mkc=o=>MKC[o&&o.c||0]||MKC[0], starH=o=>o.star?'<span style="color:'+mkc(o)[0]+'">★</span> ':'';
+function setColour(a,c){ const M=marks(), o=M[a.s+':'+a.a]; if(!o) return; if(c) o.c=c; else delete o.c; LS.set(MK,M); }
 function toggleMark(a){ const M=marks(), k=a.s+':'+a.a; if(M[k]&&!M[k].note) delete M[k]; else if(M[k]) M[k].star=!M[k].star; else M[k]={t:Date.now(),star:true}; if(M[k]&&!M[k].star&&!M[k].note) delete M[k]; LS.set(MK,M); }
 function setNote(a,txt){ const M=marks(), k=a.s+':'+a.a; txt=String(txt||'').trim(); const o=M[k]||{t:Date.now(),star:false}; o.note=txt; o.t=Date.now(); if(!o.note&&!o.star) delete M[k]; else M[k]=o; LS.set(MK,M); }
 // شريط في لوحة الآية: علامة، ملاحظة، استمع من هنا، مشاركة صورة
@@ -203,10 +209,13 @@ document.addEventListener('visibilitychange',()=>{ const ed=document.hidden&&doc
 function bar(a){ style(); const k=a.s+':'+a.a;
   const ed=document.querySelector('.anoteE'); if(ed&&ed.dataset.ak!==k) keepNote(ed); else if(ed){ const v=ed.querySelector('textarea').value; setTimeout(()=>{ if(document.querySelector('.anoteE')) return; const n=document.querySelector('.abar[data-ak="'+k+'"] [data-act="note"]'); if(n){ n.click(); const t=document.querySelector('.anoteE textarea'); if(t) t.value=v; } },0); }   // the panel is drawn again while he writes
   const o=marks()[k]||{};
-  return '<div class="abar" data-ak="'+k+'"><button type="button" data-act="mark"'+(o.star?' class="on"':'')+'>'+(o.star?'★ معلَّمة':'☆ علِّم الآية')+'</button><button type="button" data-act="note"'+(o.note?' class="on"':'')+'>'+(o.note?'✎ ملاحظتك':'✎ أضف ملاحظة')+'</button><button type="button" data-act="listen">▶ استمع من هنا</button><button type="button" data-act="share">مشاركة الآية</button><button type="button" data-act="tad">وقفات وتدبر'+(window.Tadabbur&&Tadabbur.count(a.s,a.a)!=null?' ('+AR(Tadabbur.count(a.s,a.a))+')':'')+'</button></div>'
+  return '<div class="abar" data-ak="'+k+'"><button type="button" data-act="mark"'+(o.star?' class="on"':'')+'>'+(o.star?starH(o)+'معلَّمة':'☆ علِّم الآية')+'</button><button type="button" data-act="note"'+(o.note?' class="on"':'')+'>'+(o.note?'✎ ملاحظتك':'✎ أضف ملاحظة')+'</button><button type="button" data-act="listen">▶ استمع من هنا</button><button type="button" data-act="share">مشاركة الآية</button><button type="button" data-act="tad">وقفات وتدبر'+(window.Tadabbur&&Tadabbur.count(a.s,a.a)!=null?' ('+AR(Tadabbur.count(a.s,a.a))+')':'')+'</button>'+(window.Hifz&&Hifz.create?'<button type="button" data-act="plan">خطة حفظ</button>':'')
+    +(o.star?'<span class="mkcs" role="group" aria-label="لون العلامة">'+MKC.map((m,i)=>'<button type="button" data-act="col" data-c="'+i+'" aria-label="'+m[1]+'" aria-pressed="'+((o.c||0)===i)+'"><i style="background:'+m[0]+'"></i></button>').join('')+'</span>':'')+'</div>'
     +(o.note?'<div class="anote">'+esc(o.note)+'</div>':''); }
 document.addEventListener('click',e=>{ const btn=e.target.closest('.abar [data-act]'); if(!btn) return; const box=btn.closest('.abar'), a=C().idx()[box.dataset.ak]; if(!a) return; const act=btn.dataset.act;
   if(act==='mark'){ toggleMark(a); refreshBar(box,a); }
+  else if(act==='col'){ setColour(a,+btn.dataset.c); refreshBar(box,a); }
+  else if(act==='plan'){ const w=document.getElementById('wd'); if(w&&w.open) w.close(); Hifz.create({name:'حفظ سورة '+C().D().names[a.s-1],from:a.s,to:a.s,dir:'f'}); }
   else if(act==='note'){ const old=(marks()[box.dataset.ak]||{}).note||''; const nx=box.nextElementSibling; if(nx&&nx.classList.contains('anoteE')) return;
     const ed=document.createElement('div'); ed.className='anoteE'; ed.dataset.ak=box.dataset.ak; ed.innerHTML='<textarea rows="3" style="font:inherit;font-size:17px;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:8px">'+esc(old)+'</textarea><div class="abar"><button type="button" data-n="save">احفظ الملاحظة</button>'+(old?'<button type="button" data-n="del">احذفها</button>':'')+'<button type="button" data-n="x">إلغاء</button></div>';
     const an=box.nextElementSibling; if(an&&an.classList.contains('anote')) an.remove(); box.after(ed); const ta=ed.querySelector('textarea'); ta.focus();
@@ -215,19 +224,20 @@ document.addEventListener('click',e=>{ const btn=e.target.closest('.abar [data-a
   else if(act==='share') AyahShare.open(a);
   else if(act==='tad'&&window.Tadabbur) Tadabbur.open(a); });
 function refreshBar(box,a){ const nx=box.nextElementSibling; if(nx&&nx.classList.contains('anote')) nx.remove(); box.outerHTML=bar(a); }
-function openMarks(){ const d=dialog('adwMarks','العلامات والملاحظات'), b=d.querySelector('.bd'), M=marks(), I=C().idx();
-  const L=Object.entries(M).map(([k,o])=>({k,o,a:I[k]})).filter(x=>x.a).sort((x,y)=>(C().ayat().indexOf(x.a))-(C().ayat().indexOf(y.a)));
+function openMarks(F){ if(typeof F!=='number') F=-1; const d=dialog('adwMarks','العلامات والملاحظات'), b=d.querySelector('.bd'), M=marks(), I=C().idx();
+  const L=Object.entries(M).map(([k,o])=>({k,o,a:I[k]})).filter(x=>x.a&&(F<0||x.o.star&&(x.o.c||0)===F)).sort((x,y)=>(C().ayat().indexOf(x.a))-(C().ayat().indexOf(y.a)));
   let h='';
   // the page now open is not worth a row: the last page he recited to the program is
   const lp=[...Object.entries(LS.get('mus.pscore',{})),...Object.entries(LS.get('mus.tas',{}))].map(([p,x])=>[+p,((x&&x[x.length-1])||{}).t||0]).sort((x,y)=>y[1]-x[1])[0]; if(lp&&lp[0]!==C().page()) h+='<div role="button" class="res slim" data-pg="'+lp[0]+'"><div style="font-size:16px">آخر صفحة تلوتها على المصحِّح</div><div class="p">صفحة '+AR(lp[0])+'</div></div>';
+  const used=[...new Set(Object.values(M).filter(o=>o.star).map(o=>o.c||0))].sort(); if(used.length>1) h+='<div class="mkf" role="group" aria-label="لون العلامات"><button type="button" data-mf="-1" aria-pressed="'+(F<0)+'">الكل</button>'+used.map(c=>'<button type="button" data-mf="'+c+'" aria-label="'+MKC[c][1]+'" aria-pressed="'+(F===c)+'"><i style="background:'+MKC[c][0]+'"></i></button>').join('')+'</div>';
   if(!L.length) h+='<div class="ok" style="margin-top:10px">لا علامات بعد. اضغط مطوَّلًا على رقم أي آية في المصحف، ثم «علِّم الآية» أو «أضف ملاحظة».</div>';
   else { h+='<div class="small" style="margin:8px 2px">'+(L.length===1?'آية واحدة':L.length===2?'آيتان':AR(L.length)+(L.length%100>=3&&L.length%100<=10?' آيات':' آية'))+'، مرتبة بترتيب المصحف.</div><div id="adwML"></div>'; }
   const row=x=>{ if(L.length>3){ const W=x.a.u.split(' '); let i=0, n=0; while(i<W.length&&(n+=bare(W[i]))<=24) i++; i=i||1;   // many marks: one line each, with the first words of the ayah, and his note under it
-      return '<div role="button" class="res slim" style="flex-wrap:wrap;row-gap:0" data-k="'+x.k+'"><div class="q">'+esc(W.slice(0,i).join(' '))+(i<W.length?' …':'')+'</div><div class="p">'+(x.o.star?'★ ':'')+esc(name(x.a.s))+' '+AR(x.a.a)+'<br>صفحة '+AR(C().pageOf(x.a))+'</div>'+(x.o.note?'<div class="anote" style="flex:1 1 100%;margin:0 0 4px;padding:2px 8px;line-height:1.5">'+esc(x.o.note)+'</div>':'')+'</div>'; }
-    return '<div role="button" class="res" data-k="'+x.k+'"><div class="p">'+(x.o.star?'★ ':'')+esc(place(x.a))+'، صفحة '+AR(C().pageOf(x.a))+'</div><div class="q">'+esc(cutA(x.a.u,120))+'</div>'+(x.o.note?'<div class="anote" style="margin:6px 0 0">'+esc(x.o.note)+'</div>':'')+'</div>'; };
+      return '<div role="button" class="res slim" style="flex-wrap:wrap;row-gap:0" data-k="'+x.k+'"><div class="q">'+esc(W.slice(0,i).join(' '))+(i<W.length?' …':'')+'</div><div class="p">'+starH(x.o)+esc(name(x.a.s))+' '+AR(x.a.a)+'<br>صفحة '+AR(C().pageOf(x.a))+'</div>'+(x.o.note?'<div class="anote" style="flex:1 1 100%;margin:0 0 4px;padding:2px 8px;line-height:1.5">'+esc(x.o.note)+'</div>':'')+'</div>'; }
+    return '<div role="button" class="res" data-k="'+x.k+'"><div class="p">'+starH(x.o)+esc(place(x.a))+'، صفحة '+AR(C().pageOf(x.a))+'</div><div class="q">'+esc(cutA(x.a.u,120))+'</div>'+(x.o.note?'<div class="anote" style="margin:6px 0 0">'+esc(x.o.note)+'</div>':'')+'</div>'; };
   if(L.length) h+='<div class="row"><button class="sec" id="adwExp">صدِّر العلامات والملاحظات</button></div>';
   b.innerHTML=h;
-  b.onclick=e=>{ const r=e.target.closest('[data-k]'), p=e.target.closest('[data-pg]');
+  b.onclick=e=>{ const r=e.target.closest('[data-k]'), p=e.target.closest('[data-pg]'), mf=e.target.closest('[data-mf]'); if(mf){ openMarks(+mf.dataset.mf); return; }
     if(r){ d.close(); goAyah(I[r.dataset.k]); } else if(p){ d.close(); C().go(+p.dataset.pg); }
     else if(e.target.id==='adwExp'){ const txt=L.map(x=>place(x.a)+(x.o.star?' ★':'')+'\n'+x.a.u+(x.o.note?'\nملاحظتي: '+x.o.note:'')).join('\n\n'); window.GiveFile(new Blob([txt],{type:'text/plain'}),'alamati.txt','علاماتي وملاحظاتي'); } };
   show(d); d.scrollTop=0; b.refit=L.length?pager(d,b.querySelector('#adwML'),L,row):null; }

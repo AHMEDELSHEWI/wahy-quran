@@ -360,7 +360,7 @@ const nextOf=P=>{ const D=new Set(P.done.map(x=>x.i)); let k=0; while(D.has(k)) 
 window.Hifz={ add:T=>addPlan(Object.assign({},T,{days:T.days.slice(),start:today(),pre:null})),
   drop(id){ const s=hst(); s.plans=s.plans.filter(x=>x.id!==id); if(s.cur===id) s.cur=s.plans[0]&&s.plans[0].id||null; hsave(s); },
   open(id){ const s=hst(); if(s.plans.some(x=>x.id===id)){ s.cur=id; hsave(s); } openPlan(); },
-  create(){ const d=dialog('fwPlan','خطة الحفظ والمراجعة'); show(d); planForm(d.querySelector('.bd'),null,newPlan); },
+  create(o){ const d=dialog('fwPlan','خطة الحفظ والمراجعة'); show(d); planForm(d.querySelector('.bd'),o?Object.assign({name:'',from:78,to:114,dir:'f',unit:'a',amt:5,days:[0,1,2,3,4,6],near:5,far:2,start:today(),pre:null},o):null,newPlan); },   // o: a plan begun from an ayah's own bar (adawat.js)
   lengthOf(T){ const n=pieces(T).length, w=T.days.length; return w===7?'في '+cnt(n,'yawm',2):cnt(n,'hissa')+'، '+cnt(w,'yawm')+' في الأسبوع'; },
   list:()=>hst().plans.map(P=>{ const n=pieces(P), a=n.reduce((t,g)=>t+g.n,0), d=P.done.reduce((t,x)=>t+((n[x.i]||{}).n||0),0); return {id:P.id,name:P.name,pct:a?Math.floor(100*d/a):0,end:nextOf(P)>=n.length}; }),
   due:()=>hst().plans.map(P=>{ const n=pieces(P), k=nextOf(P), t=today(), D=P.done.filter(x=>x.d===t); if(P.start>t) return null; const far=farSlice(P,n), rv=far&&!far.doneToday?'المراجعة: '+cnt(far.pages.length,'page'):'';
