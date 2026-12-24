@@ -57,7 +57,7 @@
     o.q=Promise.all([get(typeof c.data==='function'?c.data(way||c.way()):c.data).then(r=>r.json()),get(c.font).then(r=>r.arrayBuffer())]).then(async([D,B])=>{ const F=await new FontFace(c.family,B.slice(0)).load(); document.fonts.add(F); o.D=D;
       const css='@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}', mk=r=>G0.Vec1405.make(words(D,{foot:foot(c.nm,r,c.red),mark:r?RED:'',css})); return o.v=[mk(false),mk(true)]; }).catch(x=>{ delete OPEN[key]; throw x; });
     return o.q; }
-  const has=k=>!!(LIST[k]&&!LIST[k].soon&&G0.Vec1405&&G0.Vec1405.ok);
+  const has=k=>!!(LIST[k]&&(!LIST[k].soon||/[?&]riwtest/.test(G0.location?G0.location.search:''))&&G0.Vec1405&&G0.Vec1405.ok);
   const R=G0.Riw1405={words,open,has,LIST,colour,RED,cur:()=>'',red:()=>false};
   if(typeof document==='undefined'||!G0.Vec1405) return;
   // the words of an ayah for the share picture, the names and the bands stay those of Vec1405 itself
@@ -66,6 +66,9 @@
   V.ready=(...a)=>{ const c=k(); if(!c) return O.ready(...a); const v=OPEN[c]&&OPEN[c].v; return v?v[+!!R.red(a[0])].ready(...a):null; };
   V.trim=(...a)=>{ O.trim(...a); for(const c in OPEN) if(OPEN[c].v) OPEN[c].v.forEach(v=>v.trim(...a)); };
   V.rk=p=>{ const c=k(); return (c||'hafs')+(c&&p&&R.red(p)?'!':''); };
+  // the number that ayah a of surah s (Hafs's count) has in the rawi's count: the one that ends with it, or the one it runs into; 0 where the rawi counts as Hafs
+  R.num=(s,a)=>{ const c=k(), D=c&&OPEN[c]&&OPEN[c].D; if(!D||!D.N) return 0; const e=D.num||(D.num={}); if(!e[s]){ const l=e[s]=[]; for(const x in D.N) if(D.N[x]===0){ const q=x.split(':'); if(+q[0]===s) l.push([+q[1],-1]); } for(const x in D.E){ const q=x.split(':'); if(+q[0]===s) l.push([+q[1],1]); } }
+    let n=a; for(const [b,d] of e[s]) if(d>0?b<=a:b<a) n+=d; return Math.max(1,n); };
   // a word that the rawi has otherwise than Hafs, written in his own font (the word sheets, whose books follow Hafs): '' where the two agree
   R.word=(s,a,w)=>{ const c=k(), e=c&&OPEN[c]&&OPEN[c].D&&OPEN[c].D.words[s+':'+a+':'+w]; return e&&e.t&&e.red!==0?'<span style="font-family:\''+LIST[c.split('-')[0]].family+'\'">'+e.t+'</span>':''; };
 })(typeof window!=='undefined'?window:globalThis);
