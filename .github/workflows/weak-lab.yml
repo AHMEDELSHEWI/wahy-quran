@@ -21,7 +21,7 @@ jobs:
         with: { node-version: 22 }
       - env: { C: "${{ matrix.j.c }}" }
         run: |
-          mkdir -p out; (nproc; grep -m1 'model name' /proc/cpuinfo) > out/log.txt; timeout 3000 bash -c "$C" >> out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; tail -c 6000 out/log.txt
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1; mkdir -p out; (nproc; grep -m1 'model name' /proc/cpuinfo) > out/log.txt; timeout 3000 bash -c "$C" >> out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; tail -c 6000 out/log.txt
       - if: always()
         env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
         run: |

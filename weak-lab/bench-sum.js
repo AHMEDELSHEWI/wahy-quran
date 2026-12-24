@@ -1,0 +1,3 @@
+const J=require('../engine-lab/judge'), fs=require('fs'); const kind=process.argv[2], S={}; let ms=0, sec=0; const add=(a,b)=>{ for(const k in b) if(typeof b[k]==='number') a[k]=(a[k]||0)+b[k]; else add(a[k]=a[k]||{},b[k]); };
+for(const f of fs.readdirSync('/tmp').filter(f=>f.startsWith('b-'+kind+'-'))){ const d=JSON.parse(fs.readFileSync('/tmp/'+f)); ms+=d.ms; sec+=d.sec; add(S,d.S); }
+console.log(kind,'ms per second heard (4 at once)',(ms/sec).toFixed(0)); for(const [n,A] of Object.entries(S)) console.log(J.line(n,A)); const R={c:0,w:0,rf:0,yf:0,k:{},ex:{}}; for(const [n,A] of Object.entries(S)) if(n.startsWith('ea:')) add(R,A); console.log(J.line('all reciters',R)); process.exit(0);
