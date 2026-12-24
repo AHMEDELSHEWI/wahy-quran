@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=20;
+const VER=21;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
