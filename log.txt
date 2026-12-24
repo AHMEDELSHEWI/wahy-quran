@@ -1,0 +1,38 @@
+from https://ahmedelshewi.github.io/wahy-quran/musahhih/ pageturn.js?v=4
+program ready 879 ms
+pdf pages 1
+=== pdf
+  page area 187,550,386
+  ok   finger to the right: next page  [صفحة ١ من ١٧١ -> صفحة ٢ من ١٧١ after 301 ms]
+  ok   finger to the left: back  [صفحة ١ من ١٧١ after 319 ms]
+  ok   quick short flick  [صفحة ٢ من ١٧١]
+  ok   quick short flick back  [صفحة ١ من ١٧١]
+  ok   swipe 18 px, 50 ms  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe 20 px, 400 ms  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe 30 px, 120 ms  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe 45 px, 1200 ms  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe 120 px, 60 ms  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe 330 px, 250 ms  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe 330 px, 1800 ms  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe slanting 60/42 px  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe one jump of 40 px  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe at once 2 moves  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe begins 10 px down, then sideways  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe taken by the browser in the middle  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe rests 0.4 s, then sideways  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe right after a push upwards  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   swipe screen slightly enlarged (1.1)  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   a tap that shakes 3 px turns nothing  [صفحة ١ من ١٧١]
+  ok   out and back again: nothing  [صفحة ١ من ١٧١]
+  ok   top arrows stand  [[[354,133,52,46,"الصفحة السابقة"],[28,133,52,46,"الصفحة التالية"]]]
+  ok   top arrows turn  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   bottom arrows stand  [[[354,764,52,46,"الصفحة السابقة"],[28,764,52,46,"الصفحة التالية"]]]
+  ok   bottom arrows turn  [صفحة ١ من ١٧١ > صفحة ٢ من ١٧١ > صفحة ١ من ١٧١]
+  ok   three quick turns and back  [صفحة ١ من ١٧١ > صفحة ٤ من ١٧١ > صفحة ١ من ١٧١]
+  ok   first page: stays, its arrow is dim  [صفحة ١ من ١٧١ none]
+  ok   last page: stays, its arrow is dim  [صفحة ١٧١ من ١٧١ none]
+  ok   enlarged file, inside the page: no turn  [صفحة ١ من ١٧١ / 193 / 386 / 5 > صفحة ١ من ١٧١ / 118 / 386 / 5]
+  ok   enlarged file, at the edge: next  [صفحة ٢ من ١٧١ / 0 / 386 / 1005]
+  ok   auto-scroll still runs
+errors on the page: none
+FAILED: 0
