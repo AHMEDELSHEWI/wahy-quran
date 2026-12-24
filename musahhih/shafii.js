@@ -72,13 +72,21 @@
   // the rest between two bayts, looked for only between the last letter heard of one and the first letter heard of the next.
   // side 1: the last rest there (a chapter's title comes before the bayt), -1: the first (a title follows it), 0: the longest
   function rest(x,t0,A,Z,side){ const L=loud(x), n=L.length, S=Array.from(L).sort((p,q)=>p-q), th=S[Math.floor(n*0.8)]-14, i0=Math.max(0,Math.round((A-t0)/0.02)), i1=Math.min(n,Math.round((Z-t0)/0.02)); let b=null;
-    for(let i=i0;i<i1;){ if(L[i]>=th){ i++; continue; } let j=i; while(j<i1&&L[j]<th) j++; const w=j-i; if(w>=(side?11:5)&&(!b||side>0||!side&&w>b[1]-b[0])) b=[i,j]; i=j; if(b&&side<0) break; }
-    if(!b){ let m=1e9,k=i0; for(let i=Math.min(i1-1,i0+Math.floor((i1-i0)*0.25));i<i1;i++) if(L[i]<=m){ m=L[i]; k=i; } b=[k,k]; } return {a:t0+b[0]*0.02,z:t0+b[1]*0.02,w:(b[1]-b[0])*0.02}; }
+    for(let i=i0;i<i1;){ if(L[i]>=th){ i++; continue; } let j=i; while(j<i1&&L[j]<th) j++; const w=j-i; if(w>=(side?7:5)&&(!b||side>0||!side&&w>b[1]-b[0])) b=[i,j]; i=j; if(b&&side<0) break; }
+    if(!b){ let m=1e9,k=i0; for(let i=side<0?i0:Math.min(i1-1,i0+Math.floor((i1-i0)*0.25)),e=side<0?Math.min(i1,i0+70):i1;i<e;i++) if(L[i]<=m){ m=L[i]; k=i; } b=[k,k]; } return {a:t0+b[0]*0.02,z:t0+b[1]*0.02,w:(b[1]-b[0])*0.02}; }
+  // a chapter's title is read beside the bayt, and a letter of the title can stand for one of the bayt's own («سورة الـ…» after «…لا»): the bayt's
+  // last (or first) ten letters are held against every place near by, all together, and the place where they fit best is taken, the nearer to the bayt when two are equal
+  function beside(P,H,ix,g0,lo,hi,d){ const W=10, eq=(c,G)=>c===G?2:(NEAR[c]||'').includes(G)?0.3:-1.2; let b=-1e9,at=-1;
+    for(let u=d<0?lo:hi;d<0?u<=hi:u>=lo;u-=d){ let p=[]; for(let j=0;j<=W+6;j++) p[j]=-j; for(let i=1;i<=W;i++){ const c=[-i], G=ix.g[g0+d*(i-1)]; for(let j=1;j<=W+6;j++){ const h=H.c[u+d*(j-1)]; c[j]=Math.max(p[j-1]+(h?eq(h,G):-3),p[j]-1,c[j-1]-1); } p=c; } const v=Math.max(...p); if(v>b+0.01){ b=v; at=u; } } return at; }
   // from what was heard: where bayt n begins and ends in the file; null when its first or last letters were not heard
-  function edges(h,ix,n,x,t0,T){ const a=ix.at[n-1], z=ix.at[n], P=h.pairs, i=P.findIndex(p=>p[0]>=a), k=P.findIndex(p=>p[0]>=z), last=k<0?P.length-1:k-1; if(i<0||last<i||P[i][0]>a+4||P[last][0]<z-5) return null;
+  function edges(h,ix,n,x,t0,T){ const a=ix.at[n-1], z=ix.at[n], P=h.pairs.slice(), i=P.findIndex(p=>p[0]>=a), k=P.findIndex(p=>p[0]>=z), last=k<0?P.length-1:k-1; if(i<0||last<i||P[i][0]>a+4||P[last][0]<z-5) return null;
+    if(T.e[n]!=null){ const lo=P.find(p=>p[0]>=z-12), hi=P.find(p=>p[0]>=z+6), u=beside(P,h.H,ix,z-1,lo[2],hi?hi[2]:h.H.c.length-1,-1); if(u>=0) P[last]=[z-1,h.H.t[u],u]; }
+    if(n>1&&T.e[n-1]!=null){ const hi=P.find(p=>p[0]>=a+12)||P[last], lo=P.filter(p=>p[0]<a-6).pop(), u=beside(P,h.H,ix,a,lo?lo[2]:0,hi[2],1); if(u>=0) P[i]=[a,h.H.t[u],u]; }
     const first=P[i][1]-(P[i][0]-a)*0.16, end=P[last][1]+(z-1-P[last][0])*0.16, title=n>1&&T.e[n-1]!=null, before=i>0&&P[i-1][0]>=a-6?P[i-1][1]:Math.max(t0,first-(title?4:2.2)), tail=T.e[n]!=null, next=k>=0&&P[k][0]<=z+4?P[k][1]-(P[k][0]-z)*0.16:Math.min(t0+x.length/SR,end+4);
     if(first-t0<0.4&&t0>0.5||t0+x.length/SR-end<0.9) return null;
-    const p=rest(x,t0,Math.min(before,first-0.1),first,title?1:0), q=rest(x,t0,end,Math.max(next,end+0.12),tail||k<0?-1:0);
+    let p=rest(x,t0,Math.min(before,first-0.1),first,title?1:0), q=rest(x,t0,end,Math.max(next,end+0.12),tail||k<0?-1:0);
+    // beside a title a rest there must be; none found: the letter at the edge was itself misheard, so two letters more of the bayt are let in
+    if(title&&p.w<0.14&&P[i+2]){ const o=rest(x,t0,Math.min(before,first-0.1),P[i+2][1],1); if(o.w>=0.14) p=o; } if(tail&&q.w<0.14&&P[last-2]){ const o=rest(x,t0,P[last-2][1],Math.max(next,end+0.12),-1); if(o.w>=0.14) q=o; }
     return [Math.max(0,Math.max(p.a,p.z-0.18)),Math.min(q.z,q.a+0.3)]; }
   // =============================================================== which bayt is heard (the listening engine's sounds against the matn)
   const SUN='تثدذرزسشصضطظلن';
@@ -89,12 +97,12 @@
   // local alignment of what was heard to the matn (or to a stretch of it): the bayt starts it crosses, each with its own second
   function hear(H,ix,b0,b1){ const f=ix.at[b0-1], G=ix.g.slice(f,ix.at[b1]), n=H.c.length, m=G.length; if(n<12) return null; let prev=new Float32Array(m+1), best=0,bi=0,bj=0; const W=m+1, D=new Uint8Array((n+1)*W);
     let sec=0; const rowBest=[]; for(let i=1;i<=n;i++){ const cur=new Float32Array(m+1), h=H.c[i-1], nr=NEAR[h]||''; for(let j=1;j<=m;j++){ const g=G[j-1]; let s=prev[j-1]+(g===h?2:nr.includes(g)?0.3:-1.2), d=1; const u=prev[j]-1, l=cur[j-1]-1; if(u>s){ s=u; d=2; } if(l>s){ s=l; d=3; } if(s<=0){ s=0; d=0; } cur[j]=s; D[i*W+j]=d; if(s>best){ best=s; bi=i; bj=j; } } prev=cur; if(i===n) rowBest.push(prev); }
-    let i=bi,j=bj, hit=0; const P=[]; while(i>0&&j>0){ const d=D[i*W+j]; if(!d) break; if(d===1){ if(G[j-1]===H.c[i-1]) hit++; P.push([f+j-1,H.t[i-1]]); i--; j--; } else if(d===2) i--; else j--; } P.reverse(); if(P.length<10) return null;
+    let i=bi,j=bj, hit=0; const P=[]; while(i>0&&j>0){ const d=D[i*W+j]; if(!d) break; if(d===1){ if(G[j-1]===H.c[i-1]) hit++; P.push([f+j-1,H.t[i-1],i-1]); i--; j--; } else if(d===2) i--; else j--; } P.reverse(); if(P.length<10) return null;
     // the runner-up, away from the best place, says how sure this is
     const last=rowBest[0]; for(let q=1;q<=m;q++) if(Math.abs(q-bj)>60&&last[q]>sec) sec=last[q];
     const starts={}; for(let b=b0;b<=b1;b++){ const a=ix.at[b-1]; let q=P.findIndex(p=>p[0]>=a); if(q>=0&&P[q][0]<=a+3&&P[q][0]<ix.at[b]&&P[0][0]<=a) starts[b]=P[q][1]-(P[q][0]-a)*0.16; }
     const bayt=p=>{ let b=b0; while(b<b1&&ix.at[b]<=p) b++; return b; };
-    return {score:best/n,sure:best/Math.max(1,sec),hit:hit/n,from:bayt(P[0][0]),to:bayt(P[P.length-1][0]),starts,pairs:P}; }
+    return {score:best/n,sure:best/Math.max(1,sec),hit:hit/n,from:bayt(P[0][0]),to:bayt(P[P.length-1][0]),starts,pairs:P,H}; }
   root.ShafCore={demux,pcm,wav,rest,edges,frames,loud,breath,skT,skP,index,hear,NB};
   if(typeof document==='undefined') return;
   // =============================================================== the bayts and their seconds
@@ -116,9 +124,12 @@
   const endOf=n=>T.e[n]!=null?T.e[n]:T.s[n];
   // =============================================================== the file on this device
   let BLOB=null, MP=null, URLX='', AU=null; const own=()=>root.OwnLib;
-  const blob=async()=>BLOB||(BLOB=await own().get(KEY)||null);
-  const map=()=>MP||(MP=blob().then(b=>b?demux(b):null).catch(()=>null));
+  // a failed read is tried again and is never taken for a file that is gone
+  const read=()=>(own().read||own().get)(KEY), blob=async()=>BLOB||(BLOB=await read().catch(()=>new Promise(r=>setTimeout(r,700)).then(read))||null);
+  const map=()=>MP||(MP=blob().then(b=>b?demux(b):null).catch(()=>{ MP=null; return null; }));
   const have=()=>!!meta();
+  // the file is gone from the device: what was learned of it stays, for the same file picked again
+  const gone=()=>{ const m=meta(); MP=null; if(m) try{ localStorage.setItem(LSK+'.was',JSON.stringify(m)); }catch(e){} save(null); }, was=f=>{ try{ const m=JSON.parse(localStorage.getItem(LSK+'.was')||'null'); return m&&m.v===V&&m.ok&&m.heard&&m.name===f.name&&m.size===f.size?m:null; }catch(e){ return null; } };
   async function lenOf(b){ const a=new Audio(), u=URL.createObjectURL(b); try{ return await new Promise(res=>{ const to=setTimeout(()=>res(0),15000); a.preload='metadata'; a.onloadedmetadata=()=>{ clearTimeout(to); res(isFinite(a.duration)?a.duration:0); }; a.onerror=()=>{ clearTimeout(to); res(-1); }; a.src=u; }); }finally{ a.removeAttribute('src'); URL.revokeObjectURL(u); } }
   const ear=()=>root.MatnEar&&root.MatnEar.ready()?root.MatnEar:null, wake=async()=>{ if(!ear()&&root.MatnEar&&root.MatnEar.wake) try{ await Promise.race([root.MatnEar.wake(),new Promise(r=>setTimeout(r,15000))]); }catch(e){} return ear(); };
   let Q=Promise.resolve(); const lock=f=>{ const p=Q.then(f,f); Q=p.catch(()=>{}); return p; };   // one stretch is heard at a time
@@ -168,7 +179,8 @@
   const src=async(u,at)=>{ if(URLX) URL.revokeObjectURL(URLX); URLX=URL.createObjectURL(u); await new Promise((res,rej)=>{ const to=setTimeout(res,at?8000:4000), ok=()=>{ clearTimeout(to); AU.onloadedmetadata=AU.onerror=AU.onseeked=null; res(); }; AU.onerror=()=>{ clearTimeout(to); AU.onloadedmetadata=AU.onseeked=null; rej(AU.error||new Error('audio')); }; AU.onloadedmetadata=()=>{ if(at){ AU.onseeked=ok; AU.currentTime=at; } else ok(); }; AU.src=URLX; }); };
   async function play(from,to,el,step,id){ stop(); const c=CUR={id:id||from+'-'+to,from,to,n:from,el,step,wait:1,on:0,end:1e9,base:0}; paint();
     try{ if(!AU){ AU=new Audio(); AU.preload='auto'; AU.addEventListener('timeupdate',tick); AU.addEventListener('ended',()=>stop()); }
-      const b=await blob(); if(!b){ save(null); stop(); note('لم يعد الملف محفوظًا في البرنامج، فاختره مرة أخرى.'); return; }
+      let b; try{ b=await blob(); }catch(e){ if(CUR===c){ stop(); note('تعذّرت قراءة الملف الآن، فأعد المحاولة.'); } return; }
+      if(!b){ gone(); stop(); note('لم يعد الملف محفوظًا في البرنامج، فاختره مرة أخرى.'); return; }
       const s=await span(from); if(CUR!==c) return; const M=await map(), long=to-from>4; c.sure=s[2]; let z=to===from?s:null; if(!long&&!z){ z=await span(to); if(CUR!==c) return; }
       if(z&&z[1]<=s[0]) z=[s[0],s[0]+(endOf(to)-T.s[from-1]),0];
       if(M&&!long){ const w=await wav(M,b,s[0],z[1]); if(CUR!==c) return; c.base=s[0]; await src(w); }   // (the clip ends by itself at the bayt's end)
@@ -183,7 +195,7 @@
   async function take(f){ stop(); const say=t=>{ busy=t; paint(); }; say('جارٍ فتح الملف…');
     try{ const len=await lenOf(f); if(len<0){ busy=''; note('لم يُفتح هذا الملف على أنه صوت. اختر ملف متن الشاطبية بصيغة m4a أو mp3.'); return; } if(len&&len<600){ busy=''; note('هذا الملف أقصر من متن الشاطبية كاملًا. اختر ملف المتن كله.'); return; }
       say('جارٍ حفظ الملف في البرنامج، مرة واحدة…'); let kept=true; try{ await own().put(KEY,f); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){ kept=false; }
-      PREP++; BLOB=f; MP=null; if(URLX){ URL.revokeObjectURL(URLX); URLX=''; } const m={name:f.name,size:f.size,dur:len,mode:'same',adj:{}}; save(m); say('جارٍ ضبط أوقات الأبيات على ملفك…'); save(await check(m,say)); busy=''; note(kept?'':'لم تتسع ذاكرة الجهاز لحفظ الملف، فسيعمل الآن فقط حتى تُغلق البرنامج.');
+      PREP++; BLOB=f; MP=null; if(URLX){ URL.revokeObjectURL(URLX); URLX=''; } const o=was(f), m=o||{name:f.name,size:f.size,dur:len,mode:'same',adj:{}}; save(m); if(!o){ say('جارٍ ضبط أوقات الأبيات على ملفك…'); save(await check(m,say)); } busy=''; note(kept?'':'لم تتسع ذاكرة الجهاز لحفظ الملف، فسيعمل الآن فقط حتى تُغلق البرنامج.');
     }catch(e){ console.warn('shafi',e); busy=''; note('تعذّر تجهيز الملف، فأعد المحاولة.'); } }
   async function drop(){ PREP++; stop(); save(null); BLOB=null; MP=null; if(URLX){ URL.revokeObjectURL(URLX); URLX=''; if(AU) AU.removeAttribute('src'); } try{ await own().del(KEY); }catch(e){} paint(); }
   // what the program knows about the file, in one line; with a chapter's bayts, how many of them have been heard and set
