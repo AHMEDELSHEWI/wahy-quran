@@ -274,11 +274,12 @@ window.RiwX = (() => {
       for (const z of Z) { if (z.d >= SAKT_ON) continue; const none = z.d <= SAKT_OFF;
         const cw = wajhOf(curKey).sakt; if ((curKey === 'khallad' || z.maf) && (cw === 'tark' || none)) continue;   // both are read; one kept to the end is judged in tahrir
         out.push({ uth: z.uth, kind: 'sakt', exp: '', got: '', sev: curKey === 'khalaf_an_hamza' && none ? 'red' : 'yellow', conf: 1, saktNone: none ? 1 : 0, timed: Math.round(z.d * 10) / 10, wajhBayt: B227 }); } }
+    const own = new Set();
     for (const e of errs) {
       if (!e.uth) { out.push(e); continue; }
       if (e.byTime && e.kind === 'madd') { const nm = ay.m.find(v => v >= e.uth[1]); if (nm != null && errs.some(x => x !== e && x.uth && !x.byTime && x.uth[0] <= nm + 3 && x.uth[1] >= nm)) continue; }
       if ((e.rules || []).some(x => x[0] === 43)) { out.push({ ...e, sev: 'yellow', rules: [], riw: 'إخفاء النون والتنوين عند الغين والخاء (الدرة ٤٢)' }); continue; }
-      { const h0 = S.find(s => s.mode === 'opt' && e.uth[0] < s.b && e.uth[1] > s.a); if (h0 && optOk(h0, e)) continue; }
+      { const h0 = S.find(s => s.mode === 'opt' && e.uth[0] < s.b && e.uth[1] > s.a); if (h0 && optOk(h0, e)) { if (full && h0.why === 'silah') own.add(h0); continue; } }
       const w0 = wordIdx(ay.u, e.uth[0]), w1 = wordIdx(ay.u, Math.max(e.uth[0], e.uth[1] - 1)), C = F.filter(x => w1 >= x.w0 && w0 <= x.w1);
       if (e.addSh && (F.some(x => x.w0 <= w0 && x.w1 >= w0 - 1) || S.some(s => e.uth[0] < s.b && e.uth[1] > s.a))) continue;
       if (S.some(s => s.why === 'ghunnah' && e.uth[0] < s.b && e.uth[1] > s.a) && ownWay(['idgham_ghunna'], e)) { const wg = ay.u.split(' ')[w1]; if (!ay.riwOk.includes(wg)) ay.riwOk.push(wg); continue; }
@@ -320,6 +321,7 @@ window.RiwX = (() => {
       if (pr.raLam && /^[رل]/.test(e.exp || '') && e.kind !== 'delete' && e.kind !== 'insert') { out.push({ ...e, sev: 'yellow', riw: WHY.raLam }); continue; }
       out.push(e);
     }
+    if (full && !ay.judgedFrom) { SIL[0] += S.filter(s => s.mode === 'opt' && s.why === 'silah').length; SIL[1] += own.size; }
     return tahrir(ay, wajhNote(ay, out), errs.tm, errs.quality);
   }
   // ---- tahrir al-turuq: in one reading, the wajh taken at its first place is kept to the end, and two awjuh that the
@@ -345,7 +347,9 @@ window.RiwX = (() => {
   // pairs the muharrirun do not join: [a, b, allowed(wajh of a, wajh of b)]
   const TJOIN = { warsh: [['badal', 'leen', (b, l) => !(l === 'tul' && b !== 'tul')]] };
   const TS = { key: null, seen: new Map(), t: 0 };   // 's:a' -> {i, nat:[], ref:{cat:[]}, obs:[{cat, est, uth, w}]}
-  function tahrirReset() { TS.key = null; TS.seen = new Map(); TS.t = 0; }
+  function tahrirReset() { TS.key = null; TS.seen = new Map(); TS.t = 0; SIL = [0, 0]; }
+  // the awjuh heard in this session, for choosing the sheikh whose wajh is nearest to his
+  let SIL = [0, 0]; function heardWajh() { const o = {}; try { if (TS.key === curKey) { const { lock } = tLocks(); for (const c of Object.keys(lock)) o[c] = lock[c].v; } } catch (e) {} if (curKey === 'qalun' && SIL[0] + SIL[1] > 1) o.silah = SIL[1] * 2 > SIL[0] ? 'silah' : 'sukun'; return o; }
   const med = v => { const x = v.slice().sort((a, b) => a - b); return x.length ? x[x.length >> 1] : NaN; };
   const CL = { qasr: 'القصر', tawassut: 'التوسط', tul: 'الطول' };
   const tLabel = (key, cat, v) => { if (key === 'hafs' && v === 'tawassut') return 'المد'; if (cat === 'munfasil' && CL[v]) return CL[v]; const row = rowsOf(key).find(x => x[0] === cat), o = row && row[3].find(x => x[0] === v); return o ? o[1].split(' (')[0] : v; };
@@ -425,5 +429,5 @@ window.RiwX = (() => {
     return h + '</div>'; }
   // every rawi who reads a word of this ayah differently from Hafs (all twenty rawis, whatever rawi is chosen)
   function allOf(ay) { if (!FR || !ay) return []; return (FR.ayat[ay.s + ':' + ay.a] || []).map(x => ({ w0: x[0], w1: x[1], who: FR.readers.filter((r, i) => r !== 'hafs' && ((x[2] >> i) & 1)), kind: FR.kinds[x[3]], kname: FK_NAME[FR.kinds[x[3]]] || 'خلاف' })).filter(x => x.who.length); }
-  return { P, apply, transform, adjust, setKey, note, farshOf, allOf, ready: () => (asb() ? Promise.all([FRP, faGet()]) : FRP), rowsOf, key: () => curKey, WHY, AWJUH, AWJUH_NOT, wajhOf, setWajh, chosenLine, eff, tahrirReset, tahrirLine, tahrirDump, tLocks: () => tLocks(), TCAT, tariqOf, optOf, placeNote };
+  return { P, apply, transform, adjust, setKey, note, farshOf, allOf, ready: () => (asb() ? Promise.all([FRP, faGet()]) : FRP), rowsOf, key: () => curKey, WHY, AWJUH, AWJUH_NOT, wajhOf, setWajh, chosenLine, eff, tahrirReset, heardWajh, tahrirLine, tahrirDump, tLocks: () => tLocks(), TCAT, tariqOf, optOf, placeNote };
 })();

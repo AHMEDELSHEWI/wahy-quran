@@ -17,7 +17,7 @@
   // table with its awjuh, and the index / qiraat / auto-scroll, all on one phone screen (his rule: every list whole, no scrolling)
   d.innerHTML='<div class="mtop"><div id="musV"></div><button id="musClose">إغلاق</button></div>'
     +'<div id="musS" hidden class="mrs"><span>مصحف الرواية من</span><button data-rs="damra">الشيخ ضمرة</button><button data-rs="taysir">التيسير</button></div>'
-    +'<div id="musR"></div><div id="musF" class="mrs" hidden><button id="musFile">عندك ملف هذا المصحف (PDF)؟ اختره من جهازك</button><a id="musGet" class="go" target="_blank" rel="noopener" hidden>نزِّل ملفه من أرشيف الإنترنت</a></div><div id="musP"></div><div class="mtiles" id="musT"></div>';
+    +'<div id="musR"></div><div id="musF" class="mrs" hidden><button id="musFile">اختر ملفه (PDF) من جهازك</button><a id="musGet" class="go" target="_blank" rel="noopener" hidden>نزِّله من الأرشيف</a></div><div id="musP"></div><div class="mtiles" id="musT"></div>';
   B.append(d);
   $('musV').append($('views')); $('musR').append($('riwTop')); if($('riwList')) $('musR').append($('riwList'));
   // only the mushaf under the bar (his words Dec 22 «عاوز بس المصحف تقريبا هو اللي يظهر في الشاشة»): the page slider moves into this sheet,

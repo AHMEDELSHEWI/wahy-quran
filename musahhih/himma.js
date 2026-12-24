@@ -395,7 +395,7 @@ const Himma=(()=>{
     const d=document.getElementById('hmD'); if(d&&d.open) d.close(); setCur(g.id); const A=C.ayat[a];
     if(hasPos(g)){ C.go(g.pos); say('تابع '+(g.ser?serName(g):g.name)+' من صفحة '+ARn(g.pos)+'.'); return; }
     if(g.ser){ C.go(1); say(serName(g)+'، '+tqName(g.riw)+'. تبدأ من سورة الفاتحة.'); return; }
-    C.select(A); C.go(C.pageOf(A)); say(g.rec?'ابدأ التسميع من هنا. وبعد أن تسمّع آية تجد في نتيجتها زر «قارن قراءتك بالشيخ» لتعرض تلاوتك على '+(SHEIKH[g.rec]||'الشيخ')+'.':'وِردك يبدأ من هنا: سورة '+C.D.names[A.s-1]+'، الآية '+ARn(A.a)+'.'); }
+    C.select(A); C.go(C.pageOf(A)); say(g.rec?'ابدأ التسميع من هنا. وفي نتيجة التسميع تسمع تلاوتك بجوار تلاوة '+(SHEIKH[g.rec]||'الشيخ')+'.':'وِردك يبدأ من هنا: سورة '+C.D.names[A.s-1]+'، الآية '+ARn(A.a)+'.'); }
 
   document.addEventListener('click',ev=>{ const y=ev.target.closest&&ev.target.closest('[data-hmcur]'); if(!y) return; const k=y.dataset.hmcur, g=(k==='next'||k==='fin')&&SER&&SER.at?serGoal(SER.at):curG();
     if(k==='end'){ setCur(''); if($('hmD')&&$('hmD').open) render(); } else if(k==='back'&&g) startGoal(g); else if(k==='open') open('w');
