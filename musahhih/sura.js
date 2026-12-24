@@ -11,7 +11,7 @@ let view='a', part=LS.get('maw.ilm','t'), layer=LS.get('maw.layer','m'), fs=Math
 const css=document.createElement('style'); css.textContent=
  '.seg{display:flex;gap:0;border:1px solid #b9c9bd;border-radius:14px;overflow:hidden;margin:4px 0 8px}.seg button{flex:1;border:0;background:#fff;color:#1d3b28;padding:7px 4px;font-size:17px;line-height:1.5}.seg button+button{border-inline-start:1px solid #dbe6de}.seg button[aria-pressed=true]{background:var(--green);color:#fff}'
 +'.sn{display:flex;align-items:center;gap:6px;margin:2px 0 6px}.sn b{flex:1;text-align:center;font-size:21px;color:var(--green);font-weight:700;line-height:1.5}.sn b small{display:block;font-size:14px;font-weight:400;color:var(--soft);line-height:1.4}.sn button{width:46px;height:44px;border:1px solid #cfdcd3;border-radius:12px;background:#fff;color:#1d6b3a;font-size:20px;flex:none}.sn button:disabled{opacity:.3}'
-+'.chs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chs .chip{padding:3px 11px}'
++'.chs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chs .chip{padding:3px 11px}.chs.five{gap:4px;flex-wrap:nowrap}.chs.five .chip{flex:1 1 auto;padding:4px 2px;font-size:15px;white-space:nowrap}'
 +'.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:6px 0;line-height:1.75}.kv dt{color:var(--soft);font-size:16px}.kv dd{margin:0;font-size:18px}'
 +'.pgb{font:inherit;font-size:15px;color:#1d6b3a;background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:4px}.nms{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.nms button{font-size:17px;border:1px solid #d8cfa8;background:#fffdf5;border-radius:10px;padding:2px 10px;color:#5b4410}'
 +'.six{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}.six div{border:1px solid var(--line);border-radius:12px;text-align:center;padding:4px 2px;line-height:1.5}.six b{display:block;font-size:22px}.six span{font-size:14px;color:var(--soft)}.six .on{border:2px solid var(--green);background:var(--pale)}.six .on span{color:var(--green)}'
@@ -28,7 +28,7 @@ add('si-fd1',{item:'20250926_20250926_1233',v:1,off:-1,last:375,name:'موسوع
 add('si-fd2',Object.assign({},B['si-fd1'],{v:2,off:376,last:525}));
 const pgBtn=(k,p,t)=>'<button type="button" class="pgb" data-sp="'+k+':'+p+'">'+t+'، صفحة الكتاب <bdi>pdf</bdi></button>';
 
-const load=()=>IL?Promise.resolve(IL):ILP||(ILP=getJSON('data/sura-ilm.json?v=1').then(j=>IL=j).catch(e=>{ ILP=null; throw e; }));
+const load=()=>IL?Promise.resolve(IL):ILP||(ILP=getJSON('data/sura-ilm.json?v=2').then(j=>IL=j).catch(e=>{ ILP=null; throw e; }));
 const range=s=>{ const f=idx[s+':1']; let e=f; while(e+1<D.ayat.length&&D.ayat[e+1].s===s) e++; return [f,e]; };
 const ayT=n=>n===1?'آية واحدة':n===2?'آيتان':AR(n)+(n%100>=3&&n%100<=10?' آيات':' آية');
 const tabs=()=>'<div class="seg" role="group" aria-label="ما يُعرض">'+Object.keys(V).map(k=>'<button type="button" data-sv="'+k+'" aria-pressed="'+(k===view)+'">'+V[k]+'</button>').join('')+'</div>';
@@ -63,7 +63,7 @@ function town(){ let k='hafs'; try{ k=localStorage.getItem('mus.riw')||'hafs'; }
 const who=m=>{ const L=[]; if((m&3)===3) L.push('المدنيان'); else { if(m&1) L.push(SCH[0]); if(m&2) L.push(SCH[1]); } for(let i=2;i<6;i++) if(m&(1<<i)) L.push(SCH[i]); return L; };
 const bits=m=>{ let n=0; for(;m;m&=m-1) n++; return n; };
 function ilm(s){ const [f,e]=range(s), my=seq; if(!PARTS.some(x=>x[0]===part)) part='t'; s0=0;
-  $('main').innerHTML=tabs()+head(s,'السورة '+AR(s)+' في ترتيب المصحف')+'<div class="chs">'+PARTS.map(x=>'<button type="button" class="chip'+(x[0]===part?' on':'')+'" data-si="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div id="ilT"><div class="small">جارٍ الفتح…</div></div>'; window.scrollTo(0,0);
+  $('main').innerHTML=tabs()+head(s,'السورة '+AR(s)+' في ترتيب المصحف')+'<div class="chs five">'+PARTS.map(x=>'<button type="button" class="chip'+(x[0]===part?' on':'')+'" data-si="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div id="ilT"><div class="small">جارٍ الفتح…</div></div>'; window.scrollTo(0,0);
   load().then(()=>{ if(my===seq) ({t:tarif,c:adad,m:maqsad,f:fadail,h:ihsa})[part]($('ilT'),s,IL[s-1],f,e); },()=>{ if(my===seq){ $('ilT').innerHTML='<div class="small">تعذّر فتح بيانات السور. تأكد من الاتصال بالإنترنت.</div><button type="button" class="chip">أعد المحاولة</button>'; $('ilT').querySelector('button').onclick=()=>ilm(s); } }); }
 const kv=L=>'<dl class="kv">'+L.filter(Boolean).map(x=>'<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>').join('')+'</dl>';
 function tarif(el,s,r,f,e){ const p0=pageOf(f), p1=pageOf(e), j0=partOf(META.juz,f), j1=partOf(META.juz,e), to=(a,b)=>a===b?AR(a):AR(a)+' إلى '+AR(b);
@@ -74,7 +74,7 @@ function tarif(el,s,r,f,e){ const p0=pageOf(f), p1=pageOf(e), j0=partOf(META.juz
     +'<h2 style="margin-top:8px">أسماؤها</h2>'+(r.nm.length?'<div class="small">أسماؤها الأخرى كما جمعتها منيرة الدوسري؛ اضغط على الاسم لترى دليله ودرجته في صفحة الكتاب.</div><div class="nms">'+r.nm.map(x=>'<button type="button" data-sp="si-names:'+x[1]+'">'+esc(x[0])+'</button>').join('')+'</div>':'<div class="small">لم يذكر لها كتاب «أسماء سور القرآن وفضائلها» اسمًا آخر في فهرسه.</div>')
     +pgBtn('si-names',r.np,'أسماء سور القرآن وفضائلها'); }
 function adad(el,s,r){ const T=town(), mn=Math.min(...r.c), mx=Math.max(...r.c), N=9;
-  const row=d=>{ const a=D.ayat[idx[s+':'+d[0]]], W=a.u.split(' '), w=d[1], l=Math.max(0,w-3), n=bits(d[2]), not=n>3; return '<div class="df1"><span class="q">'+(l?'… ':'')+W.slice(l,w).map(esc).join(' ')+' <b>'+esc(W[w])+'</b></span><span class="n">'+AR(d[0])+'</span><span class="y">'+(not?'لم يعدّها: '+who(63&~d[2]).join('، '):'عدّها: '+who(d[2]).join('، '))+(d[3]?' <button type="button" class="pgb" style="padding:0" data-note="'+esc(d[3])+'">*</button>':'')+'</span></div>'; };
+  const row=d=>{ const a=D.ayat[idx[s+':'+d[0]]], W=a.u.split(' '), w=d[1], l=Math.max(0,w-2), n=bits(d[2]), not=n>3; return '<div class="df1"><span class="q">'+(l?'… ':'')+W.slice(l,w).map(esc).join(' ')+' <b>'+esc(W[w])+'</b></span><span class="n">'+AR(d[0])+'</span><span class="y">'+(not?'لم يعدّها: '+who(63&~d[2]).join('، '):'عدّها: '+who(d[2]).join('، '))+(d[3]?' <button type="button" class="pgb" style="padding:0" data-note="'+esc(d[3])+'">*</button>':'')+'</span></div>'; };
   el.innerHTML='<div class="six">'+r.c.map((n,i)=>'<div'+(T.on.includes(i)?' class="on"':'')+'><b>'+AR(n)+'</b><span>'+SCH[i]+'</span></div>').join('')+'</div><div class="small">'+T.t+'.</div>'
     +(r.d.length?'<h2 style="margin-top:8px">المواضع المختلف في عدّها ('+AR(r.d.length)+')</h2><div class="small">الكلمة الملوَّنة هي رأس الآية عند من عدّها، والرقم آيتها في عدّ الكوفيين.</div>'+r.d.slice(0,N).map(row).join('')+(r.d.length>N?'<details><summary class="more">بقية المواضع ('+AR(r.d.length-N)+')</summary>'+r.d.slice(N).map(row).join('')+'</details>':''):'<p>اتفق أهل العدد كلهم على عدد آيها ومواضع رؤوسها.</p>')
     +(mn===mx&&r.d.length?'<div class="small">فالعدد واحد عند الجميع، والخلاف في المواضع.</div>':'')+pgBtn('si-dani',r.ds,'البيان في عدّ آي القرآن للداني'); }
