@@ -1,0 +1,22 @@
+from https://ahmedelshewi.github.io/wahy-quran/musahhih/ pageturn.js?v=4
+program ready 1268 ms
+  ok   a thumb rests at the edge of the screen  [4 > 5 > 4]
+  ok   a second finger touches in the middle of the turn  [4 > 5 > 4]
+  ok   two fingers that enlarge turn nothing  [5]
+  ok   enlarged by two fingers: a short pull moves the page only
+  ok   enlarged by two fingers: a pull past the edge turns  [4 > 6]
+  ok   the book is still open
+  ok   on the bar under the page  [6 > 7 > 6]
+  ok   enlarged: a short pull moves the page only  [229 > 183]
+  ok   enlarged: a long pull past the edge turns  [7]
+  ok   slow network: seven quick swipes, seven pages  [1:ptp,-2 2:ptp,-2 3:ptp,-2 4:ptn,-2 5:ptn,-2 6:ptn,-2 7:ptn,-2]
+  ok   slow network: a page still on its way stands white
+  ok   slow network: back  [13]
+  ok   the picture comes into its place
+  ok   reader, slow network: six quick swipes, six pages  [1,2,3,4,5,6]
+  ok   reader: the page he left is not shown
+  ok   reader: the page comes
+  ok   in a panel: the page after opens  [41,-1 صفحة ٤٣ / التفسير الميسر، صفحة ٤٣]
+  ok   in a panel: the page before opens  [41,-1 صفحة ٤١ / التفسير الميسر، صفحة ٤١]
+errors on the page: none
+FAILED: 0
