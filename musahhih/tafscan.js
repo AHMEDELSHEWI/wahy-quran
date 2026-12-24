@@ -325,5 +325,5 @@
   function page(el,slug,leaf){ css(); el.innerHTML='<div class="tsh">'+esc(where(SCANS[slug],leaf))+'</div>'+html(slug,{slug,leaf,page:1}); el.querySelector('.tsbox')._re=()=>page(el,slug,leaf); watch(el); }
   // a place found by another file (irab.js): {slug, pieces, label}
   function shown(el,slug,r){ css(); el.innerHTML=html(slug,r); el.querySelector('.tsbox')._re=()=>shown(el,slug,r); watch(el); }
-  window.TafScan={page,show:shown,ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
+  window.TafScan={page,show:shown,ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,at:zoomAt,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
 })();
