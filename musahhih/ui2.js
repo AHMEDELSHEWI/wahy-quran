@@ -60,7 +60,7 @@
     ts.innerHTML=bs.length?'<span class="small">إن لم تطابق صفحةُ الملف صفحةَ المصحف:</span> '+bs.map(b=>b.outerHTML).join(' '):''; }
   mb.onclick=()=>{ sheet(); try{ window.RiwList&&RiwList(); }catch(e){} d.showModal(); };
   $('musClose').onclick=()=>d.close();
-  d.addEventListener('click',e=>{ if(e.target===d){ d.close(); return; } const b=e.target.closest('button'); if(!b||b.id==='musClose'||b.dataset.wk) return;   // a wajh chip keeps the sheet open
+  d.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-awj="0"]')) sheet(); if(e.target===d){ d.close(); return; } const b=e.target.closest('button'); if(!b||b.id==='musClose'||b.dataset.wk||b.dataset.riw||b.dataset.awj) return;   // a wajh chip keeps the sheet open
     // the page or the next sheet is what he wants to see after a choice
     setTimeout(()=>{ if(d.open) d.close(); label(); },0); });
   new MutationObserver(label).observe($('views'),{subtree:true,attributes:true,attributeFilter:['aria-pressed','hidden']});
