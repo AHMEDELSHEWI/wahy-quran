@@ -639,7 +639,7 @@
         if (best && best.norm >= 0.75) {
           if (!sec || best.score - sec.score >= 3) return best;
           // «الٓمٓ» opens six surahs: the one on the page he has before him
-          if (prior != null && best.norm >= 0.8 && best.score >= 6) { const T = C.filter(c => best.score - c.score < (OPENS.has(this.sura[c.ai]) ? 5 : 3) && c.norm >= 0.7 && Math.abs(c.ai - prior) <= 40); if (T.length === 1) return T[0]; }
+          if (prior != null && best.norm >= 0.8 && best.score >= 6) { const T = C.filter(c => best.score - c.score < (OPENS.has(this.sura[c.ai]) ? 5 : 3) && c.norm >= 0.7 && Math.abs(c.ai - prior) <= 40); T.sort((x, y) => Math.abs(x.ai - prior) - Math.abs(y.ai - prior)); if (T.length === 1 || T.length && Math.abs(T[0].ai - prior) <= 15 && Math.abs(T[1].ai - prior) > 2 * Math.abs(T[0].ai - prior) + 8) return T[0]; }
           if (q.length >= 20 && prior != null) { const tied = C.filter(c => best.score - c.score < 3).sort((x, y) => Math.abs(x.ai - prior) - Math.abs(y.ai - prior)); return tied[0]; }
           return null;   // several surahs begin alike: wait for more words
         }
