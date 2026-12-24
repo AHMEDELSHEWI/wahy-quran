@@ -82,7 +82,7 @@ function inkpack(D,o){ const M=inkmap(D,o), {W,H,P,TK,reg,lab,lh,base}=M, words=
   const ID=new Map(), n2=id=>{ let q=ID.get(id); if(!q) ID.set(id,q=ID.size+1); return q; }, [X0,Y0,X1,Y1]=M.box, runs=[]; for(let y=Y0;y<=Y1;y+=2){ let c=-9,s=X0; for(let x=X0;x<=X1+1;x++){ const v=x>X1?-9:reg[y*W+x]; if(v===c) continue; if(x>X0) runs.push(c<0?65535:c&&P[c].tk!=null?n2(c):0,x-s); c=v; s=x; } }
   const mk=[]; for(const p of P) if(p&&!p.dead&&p.tk!=null&&!p.body&&ID.has(p.id)) mk.push([ID.get(p.id),p.to&&ID.get(p.to.id)||0,Math.round(p.cx),p.tk]);
   const byT=new Map(); for(const m of mk){ if(!byT.has(m[3])) byT.set(m[3],[]); byT.get(m[3]).push(m.slice(0,3)); }
-  const red=t=>{ let n=0,r=0; for(const p of t.ps) for(let y=p.y0;y<=p.y1;y+=2) for(let x=p.x0;x<=p.x1;x+=2) if(lab[y*W+x]===p.id){ const i=(y*W+x)*4; n++; if(D.data[i]>D.data[i+1]+70&&D.data[i]>D.data[i+2]+50) r++; } return n&&r/n>0.45?1:0; };
+  const red=t=>{ let n=0,r=0; for(const p of t.ps) for(let y=p.y0;y<=p.y1;y+=2) for(let x=p.x0;x<=p.x1;x+=2) if(lab[y*W+x]===p.id){ const i=(y*W+x)*4; n++; if(D.data[i]>D.data[i+1]+45&&D.data[i]>D.data[i+2]+35) r++; } return n&&r/n>0.4?1:0; };
   return {W,H,x0:X0,y0:Y0,w:X1-X0+1,h:Math.floor((Y1-Y0)/2)+1,runs:Uint16Array.from(runs),n:ID.size,top:M.topRule?M.t-2:0,st,
     items:TK.map((t,i)=>{ const b=base[t.li], y0=Math.round(b-lh*.72), y1=Math.round(b+lh*.28); if(t.w<0) return t.ring?[t.k,-1,Math.round(t.ring.cx-t.ring.rx),Math.round(t.ring.cx+t.ring.rx),y0,y1]:null; return [t.k,t.w,Math.min(...t.ps.map(p=>p.x0)),Math.max(...t.ps.map(p=>p.x1))+1,y0,y1,t.ps.map(p=>ID.get(p.id)||0),byT.get(i)||[],(t.L||[]).map(z=>[z[0],ID.get(z[1])||0,z[2],z[3]]),red(t)]; }).filter(Boolean)}; }
 const SRC=inkmap.toString()+'\n'+inkpack.toString();
