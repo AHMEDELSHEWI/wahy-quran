@@ -400,7 +400,7 @@ addEventListener('pagehide',noteNow); document.addEventListener('visibilitychang
 document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(Sura.view!=='a') return; if(e.key==='ArrowLeft') show(cur+1); if(e.key==='ArrowRight') show(cur-1); });
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 </script>
-<script src="sura.js?v=2"></script>
+<script src="sura.js?v=3"></script>
 <script>boot();</script>
 </body>
 </html>

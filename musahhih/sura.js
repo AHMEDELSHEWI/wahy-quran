@@ -28,7 +28,7 @@ add('si-fd1',{item:'20250926_20250926_1233',v:1,off:-1,last:375,name:'موسوع
 add('si-fd2',Object.assign({},B['si-fd1'],{v:2,off:376,last:525}));
 const pgBtn=(k,p,t)=>'<button type="button" class="pgb" data-sp="'+k+':'+p+'">'+t+'، صفحة الكتاب <bdi>pdf</bdi></button>';
 
-const load=()=>IL?Promise.resolve(IL):ILP||(ILP=getJSON('data/sura-ilm.json?v=2').then(j=>IL=j).catch(e=>{ ILP=null; throw e; }));
+const load=()=>IL?Promise.resolve(IL):ILP||(ILP=getJSON('data/sura-ilm.json?v=3').then(j=>IL=j).catch(e=>{ ILP=null; throw e; }));
 const range=s=>{ const f=idx[s+':1']; let e=f; while(e+1<D.ayat.length&&D.ayat[e+1].s===s) e++; return [f,e]; };
 const ayT=n=>n===1?'آية واحدة':n===2?'آيتان':AR(n)+(n%100>=3&&n%100<=10?' آيات':' آية');
 const tabs=()=>'<div class="seg" role="group" aria-label="ما يُعرض">'+Object.keys(V).map(k=>'<button type="button" data-sv="'+k+'" aria-pressed="'+(k===view)+'">'+V[k]+'</button>').join('')+'</div>';
@@ -79,7 +79,7 @@ function adad(el,s,r){ const T=town(), mn=Math.min(...r.c), mx=Math.max(...r.c),
     +(r.d.length?'<h2 style="margin-top:8px">المواضع المختلف في عدّها ('+AR(r.d.length)+')</h2><div class="small">الكلمة الملوَّنة هي رأس الآية عند من عدّها، والرقم آيتها في عدّ الكوفيين.</div>'+r.d.slice(0,N).map(row).join('')+(r.d.length>N?'<details><summary class="more">بقية المواضع ('+AR(r.d.length-N)+')</summary>'+r.d.slice(N).map(row).join('')+'</details>':''):'<p>اتفق أهل العدد كلهم على عدد آيها ومواضع رؤوسها.</p>')
     +(mn===mx&&r.d.length?'<div class="small">فالعدد واحد عند الجميع، والخلاف في المواضع.</div>':'')+pgBtn('si-dani',r.ds,'البيان في عدّ آي القرآن للداني'); }
 const book=(el,k,p,t)=>{ el.innerHTML='<div class="small">'+t+'</div><div id="bkP"></div>'; TafScan.page($('bkP'),k,p+B[k].off); };
-function maqsad(el,s,r){ book(el,'si-mq'+r.mq[0],r.mq[1],'مقصود السورة عند البقاعي، في هذه الصفحة أو أول التي بعدها. اضغط على الصفحة لتكبيرها وتقليب ما بعدها.'); }
+function maqsad(el,s,r){ book(el,'si-mq'+r.mq[0],r.mq[1],'مقصود السورة عند البقاعي، تحت عنوان «مقصودها» في هذه الصفحة. اضغط على الصفحة لتكبيرها وتقليب ما بعدها.'); }
 function fadail(el,s,r){ book(el,'si-fd'+r.fd[0],r.fd[1],'ما صحّ في فضلها مع تخريجه عند الطرهوني، يبدأ من هذه الصفحة. والسور التي لم يصح في فضلها حديث يخصها يذكرها مع أخواتها في باب واحد.'); }
 
 // ---------- إحصاء يحسبه البرنامج ----------
