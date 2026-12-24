@@ -1,0 +1,54 @@
+ready 2
+  ok   one screen: الأوراد  [{"scroll":0,"bottom":1529,"h":785,"wide":0}]
+وِرد اليوم | خطط جاهزة | ختمات القراءات | أورادي | تنبيهات الوِرد
+  ok   one screen: خطط جاهزة  [{"scroll":0,"bottom":767,"h":785,"wide":0}]
+  ok   one screen: بعد الإضافة  [{"scroll":0,"bottom":1561,"h":785,"wide":0}]
+  ok   one press adds the plan  [{"id":"zwmnorh","name":"وجهان بعد كل صلاة","verb":"qr","kind":"all","from":1,"to":1,"every":"once","due":20871,"start":20811,"per":5,"riw":"hafs","wajh":{},"hi":0,"dz":{"k":20811,"p0":0,"t":10,"ai":[],"w":0,"e":0,"sp":[]}}]
+  ok   undo
+  ok   one screen: خطط جاهزة  [{"scroll":0,"bottom":767,"h":785,"wide":0}]
+  ok   one screen: خطط جاهزة  [{"scroll":0,"bottom":767,"h":785,"wide":0}]
+  ok   memorising plan added  [{"name":"حفظ القرآن، عشر آيات كل يوم","from":1,"to":114,"dir":"f","unit":"a","amt":10,"days":[0,1,2,3,4,5,6],"near":5,"far":5,"start":"2026-12-24","pre":null,"id":"h1798090987995","done":[],"skip":[],"rv":{"pos":0},"riw":"hafs"}]
+  ok   memorising plan undone, the old one stays
+  ok   one screen: أورادي  [{"scroll":0,"bottom":767,"h":785,"wide":0}]
+  ok   the plan opens
+  ok   read from the page: recited only  [11111110]
+  ok   from memory: memorised  [33333330]
+  ok   a ghunnah slip still memorised, a letter slip not  [b33339333]
+due [
+  {
+    id: 'hOld',
+    name: 'جزء عمّ من سورة الناس',
+    done: false,
+    txt: 'سورة الإخلاص من الآية ١ إلى ٤، صفحة ٦٠٤.'
+  }
+]
+done now [
+  { i: 0, d: '2026-12-21', r: 4, e: 0, n: '' },
+  { i: 1, d: '2026-12-22', r: 4, e: 1, n: '' },
+  { i: 2, d: '2026-12-24', r: 5, e: 0, n: '', auto: 1 }
+]
+  ok   a portion said from memory is recorded alone
+  ok   «my reading is right»: the ayah is memorised after all  [b33333333]
+  ok   said again on another day: reviewed  [77773]
+  ok   one screen: الحصاد  [{"scroll":0,"bottom":1197,"h":785,"wide":0}]
+نصيبك من المصحف | السور | أداء الأسبوع | المداومة | إحصاءات | إتقانك
+محفوظ ٤٧ ٠٫٨٪  مراجَع ٣٩ ٠٫٦٪  متلوّ ٢٤٦ ٤٪ // محفوظك ٦٢٩ كلمة، ومنه ٦ صفحات كاملة. المجموع ٦٢١٤ آية بعدّ مصحف ورش.
+  ok   one screen: السور  [{"scroll":0,"bottom":767,"h":785,"wide":0}]
+  ok   one screen: أداء الأسبوع  [{"scroll":0,"bottom":767,"h":785,"wide":0}]
+  ok   one screen: المداومة  [{"scroll":0,"bottom":767,"h":785,"wide":0}]
+  ok   one screen: إحصاءات  [{"scroll":0,"bottom":767,"h":785,"wide":0}]
+  ok   one screen: إتقانك  [{"scroll":0,"bottom":767,"h":785,"wide":0}]
+  ok   one screen: طلابي  [{"scroll":0,"bottom":1275,"h":785,"wide":0}]
+  ok   one screen: طلابي، اثنان  [{"scroll":0,"bottom":1275,"h":785,"wide":0}]
+his khatma stands at 1
+  ok   the student starts empty  [[]]
+  ok   the owner packed
+  ok   one screen: طلابي، والطالب يسمّع  [{"scroll":0,"bottom":1251,"h":790,"wide":0}]
+  ok   back to the owner: everything as it was  [["mus.page 120 > 1"]]
+  ok   second student in
+  ok   left for two hours: back to the owner
+  ok   an exchange cut short is finished
+  ok   and back
+  ok   a full store: he stays in his own file, whole  [{"cur":"me","list":[{"id":"ttducmx","n":"طالب أول"},{"id":"6yeh5sx","n":"طالبة ثانية"}],"at":1798091018863}]
+errors on the page: DIALOG لا تتسع ذاكرة الجهاز للانتقال إلى الطالب الآن، وملفك كما هو. احذف بعض ما حفظتَه من الكتب أو التلاوات ثم أعد المحاولة.
+FAILED: 0
