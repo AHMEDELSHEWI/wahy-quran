@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>irab sheet</title><style>body{margin:0;font:13px sans-serif;background:#fff}.c{display:inline-block;vertical-align:top;margin:3px;border:1px solid #999;padding:3px}.c>b{display:block;direction:ltr}#g{direction:ltr}</style><div id="g"></div>
-<script src="cutter.js"></script><script src="pageturn.js"></script><script>document.write("<script src=tafscan.js?t="+Date.now()+"><\/script><script src=irab.js?t="+Date.now()+"><\/script>")</script>
+<script src="cutter.js"></script><script src="pageturn.js"></script><script>document.write("<script src=tafscan.js?v="+Date.now()+"><\/script><script src=irab.js?v="+Date.now()+"><\/script>")</script>
 <script>/* a test page, not part of the program: the places irab.js finds, many side by side. ?q=2:10,2:10:1 (a passage, or the lines of one word) &pg=3:50 (a whole leaf) &w=360 &max=pieces of each */
 (async()=>{ const Q=new URLSearchParams(location.search), g=document.getElementById('g'), w=+(Q.get('w')||360), max=+(Q.get('max')||2), d=await TafScan.data(), J=[];
   const box=t=>{ const c=document.createElement('div'); c.className='c'; c.style.width=w+'px'; c.innerHTML='<b>'+t+'</b><div dir="rtl"></div>'; g.append(c); return c.lastChild; };
