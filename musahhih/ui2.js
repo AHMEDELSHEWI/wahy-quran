@@ -63,6 +63,7 @@
     let ts=$('musTS'); if(!ts){ ts=document.createElement('div'); ts.id='musTS'; ts.className='mrs'; $('musF').after(ts); }
     const pq=document.querySelector('div.riwn [data-ts]'), pn=pq&&pq.closest('.riwn'), bs=pn?[...pn.querySelectorAll('button[data-ts],button[onclick*="openTaysir"]')]:[]; ts.hidden=!bs.length;
     ts.innerHTML=bs.length?'<span class="small">إن لم تطابق صفحةُ الملف صفحةَ المصحف:</span> '+bs.map(b=>b.outerHTML).join(' '):''; }
+  d.addEventListener('click',()=>setTimeout(()=>{ if(d.open) sheet(); },0));   // another riwaya or view picked in the open sheet: its rows follow at once
   mb.onclick=()=>{ sheet(); try{ window.RiwList&&RiwList(); }catch(e){} d.showModal(); };
   $('musClose').onclick=()=>d.close();
   d.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-awj="0"]')) sheet(); if(e.target===d){ d.close(); return; } const b=e.target.closest('button'); if(!b||b.id==='musClose'||b.dataset.wk||b.dataset.riw||b.dataset.awj) return;   // a wajh chip keeps the sheet open

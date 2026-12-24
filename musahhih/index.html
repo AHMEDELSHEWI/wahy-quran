@@ -5,7 +5,7 @@
 <script>/* one sound at a time: whatever starts stops what sounded before it (radio, the sheikh, a lesson, his own recitation) */(function(){var P=HTMLMediaElement.prototype,p0=P.play,last=null;P.play=function(){if(!this.muted){if(last&&last!==this&&!last.paused){try{last.pause()}catch(e){}}last=this}return p0.apply(this,arguments)};window.HUSH=function(){if(last&&!last.paused){try{last.pause()}catch(e){}}}})();</script>
 <script>/* measures for perf-probe.html: long tasks and errors */window.__LT=[];window.__ERR=[];try{new PerformanceObserver(l=>{for(const e of l.getEntries())__LT.push(e.duration)}).observe({type:"longtask",buffered:true})}catch(e){}addEventListener("error",e=>{__ERR.push(String(e.message||(e.target&&(e.target.src||e.target.href))||"?").slice(0,160))},true);addEventListener("unhandledrejection",e=>{__ERR.push("rej "+String(e.reason&&e.reason.message||e.reason).slice(0,160))});</script>
 <script>/* the page, the riwaya and the khatmat are also kept in the Android app's own storage, and brought back if the WebView lost them */(function(){var B=window.MusahhihLib,K=['mus.page','mus.riw','mus.wajh','mus.goals','mus.hmCur','mus.hmSer','mus.ntf','mus.log','mus.marks','mus.hifz','mus.mutun','mus.hm','mus.hml','mus.tas','mus.pscore','mus.flag'];if(!B||typeof B.keep!=='function'||typeof B.kept!=='function')return;try{K.forEach(function(k){if(localStorage.getItem(k)==null){var v=B.kept(k);if(v!=null&&v!=='')localStorage.setItem(k,v);}});}catch(e){}var S=Storage.prototype.setItem,R=Storage.prototype.removeItem;Storage.prototype.setItem=function(k,v){S.call(this,k,v);if(this===localStorage&&K.indexOf(k)>=0){try{B.keep(k,String(v));}catch(e){}}};Storage.prototype.removeItem=function(k){R.call(this,k);if(this===localStorage&&K.indexOf(k)>=0){try{B.keep(k,'');}catch(e){}}};})();</script>
-<script>/* the program was closed while the print was open for the jam' only: the mushaf he was reading comes back before anything is drawn */(function(){try{var L=localStorage,v=L.getItem('mus.jamPrev');if(!v)return;L.removeItem('mus.jamPrev');var r=L.getItem('mus.riwLast');if(v==='imgriw'){if(!r||r==='hafs')return;L.setItem('mus.riw',r);}L.setItem('mus.view4',v);}catch(e){}})();
+<script>/* the program was closed while the print was open for the jam' only: the mushaf he was reading comes back before anything is drawn */(function(){try{var L=localStorage,v=L.getItem('mus.jamPrev');if(!v)return;L.removeItem('mus.jamPrev');var r=L.getItem('mus.riwLast');if(v==='imgriw'||v==='imgvec'){if(!r||r==='hafs')return;L.setItem('mus.riw',r);}L.setItem('mus.view4',v);}catch(e){}})();
 /* the 1405 scan was replaced by the drawn mushaf (his ask Dec 24: «اعتمد مصحف ١٤٠٥ بخط حاد… والغي المصحف طبعة ١٤٠٥»): whoever had it open finds the new one at the same page */(function(){try{var L=localStorage,o={print:1,img1405:1,imggreen:1,text:1};if(o[L.getItem('mus.view4')])L.setItem('mus.view4','imgvec');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مُصحِّح التلاوة</title>
@@ -466,12 +466,12 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=39"></script>
 
 <script src="awjuh.js?v=1"></script><script src="riwaya.js?v=24"></script><script src="natija.js?v=2"></script><script src="mqcut.js?v=4"></script>
-<script src="vec1405.js?v=8"></script><script src="wordmap.js?v=51"></script><script src="inkmap.js?v=1"></script><script src="hidemap.js?v=32"></script><script src="riwpage.js?v=21"></script>
+<script src="vec1405.js?v=9"></script><script src="riw1405.js?v=4"></script><script src="wordmap.js?v=51"></script><script src="inkmap.js?v=1"></script><script src="hidemap.js?v=32"></script><script src="riwpage.js?v=21"></script>
 <script src="pageturn.js?v=3"></script><script src="mushafs.js?v=35"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=3"></script>
 <script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=5"></script><script src="adawat.js?v=20"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=7"></script>
 <script src="wordrules.js?v=4"></script><script src="shafii.js?v=5"></script><script src="cutter.js?v=86"></script>
 <script src="tafscan.js?v=111"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=9"></script><script src="myfiles.js?v=3"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
-<script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="himma.js?v=26"></script><script src="morph.js?v=5"></script><script src="fawaid.js?v=22"></script><script src="jam.js?v=57"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
+<script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="himma.js?v=26"></script><script src="morph.js?v=5"></script><script src="fawaid.js?v=22"></script><script src="jam.js?v=58"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
 <script>
@@ -848,7 +848,9 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
 // «مصحف المدينة ١٤٠٥ هجرية» and «مصحف التجويد» are in Hafs 'an 'Asim, so they are always read with Hafs; any other riwaya is read on
 // its own mushaf (his ask Dec 21). The last other riwaya is kept, and comes back with «مصحف الرواية». On opening, a page left
 // on one of the Hafs prints with another riwaya is put back in order the same way.
-try{ const v4=localStorage.getItem('mus.view4'), r0=localStorage.getItem('mus.riw'); if(r0&&r0!=='hafs'){ if(v4&&v4!=='imgriw'){ localStorage.setItem('mus.riwLast',r0); localStorage.setItem('mus.riw','hafs'); } else if(!v4) localStorage.setItem('mus.view4','imgriw'); } }catch(e){}
+// the riwayat whose own sharp 1405 page is here (riw1405.js; his ask Dec 24: «منه نسخة لكل قراءة ورواية»): they stay in «مصحف المدينة ١٤٠٥ هجرية»
+const VECR=k=>!!(window.Riw1405&&Riw1405.has(k)); if(window.Riw1405) Riw1405.cur=()=>Riw.cur();
+try{ const v4=localStorage.getItem('mus.view4'), r0=localStorage.getItem('mus.riw'); if(r0&&r0!=='hafs'&&!(v4==='imgvec'&&VECR(r0))){ if(v4&&v4!=='imgriw'){ localStorage.setItem('mus.riwLast',r0); localStorage.setItem('mus.riw','hafs'); } else if(!v4) localStorage.setItem('mus.view4','imgriw'); } }catch(e){}
 const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shuba','شعبة عن عاصم',['shuba','asim']],['qalun','قالون عن نافع',['qalun','nafi']],['warsh','ورش عن نافع',['warsh','nafi']],
   ['bazzi','البزي عن ابن كثير',['bazzi','ibn_kathir']],['qunbul','قنبل عن ابن كثير',['qunbul','ibn_kathir']],['duri_abi_amr','الدوري عن أبي عمرو',['duri_abi_amr','abu_amr']],['susi','السوسي عن أبي عمرو',['susi','abu_amr']],
   ['hisham','هشام عن ابن عامر',['hisham','ibn_amir']],['ibn_dhakwan','ابن ذكوان عن ابن عامر',['ibn_dhakwan','ibn_amir']],['khalaf_an_hamza','خلف عن حمزة',['khalaf_an_hamza','hamza']],['khallad','خلاد عن حمزة',['khallad','hamza']],
@@ -973,7 +975,7 @@ $('wd').addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest
 function openWord(k,wi){
   WD=[k,wi];
   const a=idx[k]; if(!a||a.s===0) return; const ai=ayat.indexOf(a); if(!mutReady){ Mutashabih.build(ayat); mutReady=true; }
-  const words=a.u.split(' '); $('wdT').textContent=(wi>=0?'«'+mutWords(a)[wi]+'» — ':'')+placeName(a);
+  const words=a.u.split(' '); $('wdT').textContent=(wi>=0?'«'+mutWords(a)[wi]+'» — ':'')+placeName(a); { const rw=rword(a,wi); if(rw) $('wdT').innerHTML='«'+rw+'»، وفي رواية حفص «'+esc(mutWords(a)[wi])+'» — '+esc(placeName(a)); }
   let h=''; const SEC={mean:'',qir:'',mut:'',taf:'',dur:''}; let mutN=0;   // his ask (Dec 21): one heading per kind, in order, nothing twice
   const errs=(lastErrs[k]||[]).filter(e=>wi<0||(wordOfChar(a,e.uth[0])<=wi&&wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1))>=wi));
   if(errs.length){ h+='<h3>الخطأ في تلاوتك هنا</h3>'; for(const e of errs){ const x=describe(e); h+='<div class="err'+(e.sev==='red'?'':' yellow')+'"><div><span class="t">'+x.t+'</span>'+(x.r?'<span class="tag">'+esc(x.r)+'</span>':'')+'</div><div>'+esc(x.d)+'</div>'+evidence(e)+'</div>'; } }
@@ -1416,7 +1418,7 @@ function tayBar(){ let b=$('tayBar'); const t=view==='imgriw'&&RSRC()==='taysir'
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-rs],[data-ts]'); if(!b) return;
   if(b.dataset.rs){ try{ localStorage.setItem('mus.riwSrc',b.dataset.rs); }catch(x){} } else RiwPage.tshift(+b.dataset.ts);
   const im=$('pimg'); if(im) im.dataset.src=''; render(); });
-function riwChanged(){ RIWF=0; const rk=Riw.cur(); if(rk!=='hafs'){ try{ localStorage.setItem('mus.riwLast',rk); }catch(e){} if(view!=='imgriw'&&window.RiwPage&&RiwPage.cur()){ setView('imgriw'); return; } } markViews(); if(view==='imgriw'){ if(!(window.RiwPage&&RiwPage.cur())) setView(PRINT); else { const im=$('pimg'); if(im) im.dataset.src=''; render(); } } }
+function riwChanged(){ RIWF=0; const rk=Riw.cur(); if(rk!=='hafs'){ try{ localStorage.setItem('mus.riwLast',rk); }catch(e){} let w=''; try{ w=localStorage.getItem('mus.riwVw')||''; }catch(e){} if(VECR(rk)&&w!=='riw'){ setView(PRINT); return; } if(view!=='imgriw'&&window.RiwPage&&RiwPage.cur()){ setView('imgriw'); return; } } markViews(); if(view==='imgriw'){ if(!(window.RiwPage&&RiwPage.cur())) setView(PRINT); else { const im=$('pimg'); if(im) im.dataset.src=''; render(); } } else if(view==='imgvec') render(); }
 // ---------- «مصحف المدينة ١٤٠٥ هجرية»: the 1405H mushaf drawn in outlines (vec1405.js), sharp at any size (his ask Dec 23) ----------
 // the page is drawn for this screen's own shape, so it fills it. Hidden text is a page drawn without its words, never a cover over them; the
 // words that are heard, chosen or wrong are drawn over the page, each by its own outline.
@@ -1425,24 +1427,28 @@ function vecRatio(){ const IMM=document.body.classList.contains('imm'), K='mus.v
   if(av>=200&&!(innerWidth>innerHeight&&innerHeight<500)) r=Math.round(Math.min(760,innerWidth)/av*1000)/1000; if(window.UI2&&UI2.bottom) try{ localStorage.setItem(K,JSON.stringify([wh,r])); }catch(e){} return r; }
 function vecSize(){ const im=$('pimg'); if(!im||!im.dataset.vr||ASRUN()) return; const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='range') return; if(Math.abs(vecRatio()-(+im.dataset.vr))>.02) render(); }
 function vecPut(p,r,hid){ const R=Vec1405.ready(p,r,hid), key='vec:'+p+':'+r, rt=R?R.W/R.H:(r||.62);
-  $('page').innerHTML='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic" data-ratio="'+rt+'" style="aspect-ratio:'+rt+'"><div class="crop"><img id="pimg" data-src="'+key+'" data-vr="'+r+'" data-p="'+p+'" alt="صفحة '+AR(p)+' من مصحف المدينة"'+(R?'':' style="opacity:0"')+'><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>'; slide='';
+  $('page').innerHTML='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic" data-ratio="'+rt+'" style="aspect-ratio:'+rt+'"><div class="crop"><img id="pimg" data-src="'+key+'" data-vr="'+r+'" data-rk="'+Vec1405.rk(p)+'" data-p="'+p+'" alt="صفحة '+AR(p)+' من مصحف المدينة"'+(R?'':' style="opacity:0"')+'><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>'; slide='';
   const im=$('pimg'); im.onload=()=>{ if($('pimg')!==im) return; im.style.opacity=''; perfMark('white'); fitPage(); alignOnce(); if(D) vecOverlay(); turnReady(); FIRSTPAGE_R(); }; vecShow(im,p,r,hid); fitPage(); return im; }
-function vecShow(im,p,r,hid){ const put=v=>{ if($('pimg')!==im||im.dataset.bare===String(!!hid)&&im.src===v.url) return; im.dataset.bare=String(!!hid); im.__v=v; const S=SETDATA.imgvec||(SETDATA.imgvec={boxes:{},items:{},lay:LAY||{pages:[]}}); S.items[p]=v.items; S.boxes[p]=v.rows; const pc=im.closest('.pic'); pc.style.aspectRatio=v.W+' / '+v.H; pc.dataset.ratio=v.W/v.H; im.src=v.url; };
+function vecShow(im,p,r,hid){ const put=v=>{ if($('pimg')!==im||im.dataset.rk!==Vec1405.rk(p)||im.dataset.bare===String(!!hid)&&im.src===v.url) return; im.dataset.bare=String(!!hid); im.__v=v; const S=SETDATA.imgvec||(SETDATA.imgvec={boxes:{},items:{},lay:LAY||{pages:[]}}); S.items[p]=v.items; S.boxes[p]=v.rows; const pc=im.closest('.pic'); pc.style.aspectRatio=v.W+' / '+v.H; pc.dataset.ratio=v.W/v.H; im.src=v.url; };
   const R=Vec1405.ready(p,r,hid); if(R){ put(R); return; }
   Vec1405.pic(p,r,hid).then(put).catch(()=>{ if($('pimg')!==im||!D) return; if(!im.dataset.again){ im.dataset.again='1'; setTimeout(()=>{ if($('pimg')===im) vecShow(im,p,r,hid); },1200); return; } TXTPG=view+':'+page; render(); }); }   // neither on the device nor reachable: the page's text, as for the other mushafs
 function vecRender(list){ try{ setTimeout(()=>{ window.__lastR={view,page}; },0); }catch(e){} if(!SETDATA.imgvec) SETDATA.imgvec={boxes:{},items:{},lay:LAY||{pages:[]}}; const r=vecRatio(), im=$('pimg'), p=page;
-  if(!im||im.dataset.vr==null||+im.dataset.p!==p||Math.abs(+im.dataset.vr-r)>.02){ $('page').className='page pg-img'; vecPut(p,r,hidden); }
+  if(!im||im.dataset.vr==null||+im.dataset.p!==p||String(im.dataset.rk).replace('!','')!==Vec1405.rk()||Math.abs(+im.dataset.vr-r)>.02){ $('page').className='page pg-img'; vecPut(p,r,hidden); }
   drawOverlay(); markWhere(); const hid=hidden; setTimeout(async()=>{ if(view!=='imgvec'||page!==p) return; if(p===1) for(const n of [2,1,0]) KEEPIMG.has('leaf'+n)||KEEPIMG.set('leaf'+n,Object.assign(new Image(),{src:Vec1405.leaf(n)}));   /* the volume's front leaves, one swipe away */ const rr=+($('pimg')&&$('pimg').dataset.vr||r); for(const q of [p+1,p-1,p+2]) if(q>=1&&q<=604){ if(page!==p||view!=='imgvec') return; try{ await Vec1405.pic(q,rr,hid); }catch(e){} await new Promise(z=>window.requestIdleCallback?requestIdleCallback(z,{timeout:500}):setTimeout(z,60)); }
     if(page===p&&!ASRUN()){ const i2=$('pimg'); Vec1405.trim(p,i2&&i2.src); vecBackground(); } },TURN.g||TURN.w?420:60);
   const show=sel&&list.includes(sel)?sel:null; const ab=$('ayabox'); if(ab) ab.innerHTML=show&&!LIVE_ON()?'<button class="go" data-mut="'+show.s+':'+show.a+'">متشابهات هذه الآية</button>':''; }
+// whether page p shows the riwaya's own words in red now: his choice (riw1405.js), and never where red means a mistake: while reciting, on a hidden
+// page, over a page that carries the marks of a recitation, or under another tool's colours
+if(window.Riw1405) Riw1405.red=p=>Riw1405.colour()==='red'&&!hidden&&!XM&&!LIVE_ON()&&!!D&&!ayahsOfPage(p).some(a=>{ const k=a.s+':'+a.a; return doneUpto[k]||k in lastErrs; });
 const VECC={ms:'#17804f',lw:'#0b57b0',lk:'#c0231a',lm:'#7a2bb5',r:'#d0101e',y:'#c77700'};
 function vecOverlay(){ const im=$('pimg'), ov=$('pov'); if(!im||!ov||im.dataset.vr==null||!D) return; const p=+im.dataset.p, hid=!!hidden; if(p!==page) return;
+  if(im.dataset.rk!==Vec1405.rk(p)){ im.dataset.rk=Vec1405.rk(p); im.dataset.bare=''; }   /* the riwaya's own words turn red or black (vecRed) */
   if(im.dataset.bare!=null&&im.dataset.bare!==String(hid)){ if(hid&&!Vec1405.ready(p,+im.dataset.vr,true)) im.style.opacity='0'; vecShow(im,p,+im.dataset.vr,hid); }   // hidden words leave the screen at once
   const v=im.__v; if(!v) return; const o=v.o; let V=ov.__v; if(!V||V.o!==o){ ov.innerHTML='<svg viewBox="0 0 '+o.W+' '+o.H.toFixed(2)+'" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:hidden"><g></g></svg>'; V=ov.__v={o,svg:ov.firstChild,g:ov.firstChild.firstChild,el:new Map(),st:new Map()}; }
-  ov.style.setProperty('mix-blend-mode',hid?'normal':'lighten'); const lv=hid?HLVL():'', cache={}, want=new Map(); let last=null;
+  ov.style.setProperty('mix-blend-mode',hid?'normal':'lighten'); const red=im.dataset.rk.endsWith('!'), lv=hid?HLVL():'', cache={}, want=new Map(); let last=null;
   o.items.forEach((it,i)=>{ if(it.t!=='w'&&it.t!=='s') return; if(it.t==='s'){ if(hid&&last&&(last.seen||lv==='faint')) want.set(i,last.seen?'#000|1':'#000|.16'); return; }
     const a=idx[it.k]; last={seen:false}; if(!a) return; const m=cache[it.k]||(cache[it.k]=marksFor(a)), mk=m[it.w]||(it.w2?m[it.w2]:'')||''; const xc=(!hid&&XM)?(XM(a,it.w)||(it.w2?XM(a,it.w2):'')||''):''; let c='';
-    if(mk==='r'||mk==='y') c=VECC[mk]; else if(xc==='lw'||xc==='lk') c=VECC[xc]; else if(sel===a&&!hid&&!LIVE_ON()&&mk!=='d') c=VECC.ms; else if(xc&&VECC[xc]) c=VECC[xc];
+    if(mk==='r'||mk==='y') c=VECC[mk]; else if(xc==='lw'||xc==='lk') c=VECC[xc]; else if(sel===a&&!hid&&!LIVE_ON()&&mk!=='d'&&!(red&&Riw1405.word(a.s,a.a,it.w))) c=VECC.ms; else if(xc&&VECC[xc]) c=VECC[xc];
     const L=(mk==='r'||mk==='y')&&m.L&&m.L[it.w];
     if(hid){ if(mk){ last.seen=true; want.set(i,(L||!c?'#000':c)+'|1'+(L?'|'+L.map(q=>q.join(',')).join(';'):'')); } else if(lv==='faint') want.set(i,'#000|.16'); else if(lv==='first') want.set(i,'#000|1|first'); return; }
     if(L) want.set(i,'|1|'+L.map(q=>q.join(',')).join(';')); else if(c) want.set(i,c+'|1'); });
@@ -1511,8 +1517,10 @@ async function gharibFill(el,a,word,panel){ if(!el) return; el.innerHTML=(panel?
   catch(e){ if(el.isConnected) el.innerHTML=(panel?'<h3>معنى الكلمة</h3>':'')+'<div class="small">تعذَّر تحميل معاني الكلمات الآن. يلزم الاتصال بالإنترنت مرة واحدة فقط.</div>'; } }
 let LPRESS=0;
 const TAPBARS=()=>document.body.classList.contains('imm');
-function gharibBubble(a,word,cx,cy,more,alts){ let b=$('gbub'); if(!b){ b=document.createElement('div'); b.id='gbub'; b.className='gbub'; document.body.appendChild(b); }
-  b.innerHTML='<button class="gx" aria-label="إغلاق">×</button><div class="gw">'+esc(word)+'</div>'+(alts&&alts.list.length>1?'<div class="galt">'+alts.list.map((x,q)=>'<button type="button" data-q="'+q+'"'+(x.on?' class="on"':'')+'>'+esc(x.label)+'</button>').join('')+'</div>':'')+'<div id="gbody"></div>'+(more?'<button class="gall" type="button">افتح الآية كلها: القراءات والتفسير والمتشابهات</button>':''); b.hidden=false; b.style.fontSize='';
+// on the riwaya's own page the word is named as the rawi reads it, and Hafs's, which the books explain, after it
+const rword=(a,w)=>{ try{ return view==='imgvec'&&w>=0&&window.Riw1405&&Riw1405.word&&Riw1405.word(a.s,a.a,w)||''; }catch(e){ return ''; } };
+function gharibBubble(a,word,cx,cy,more,alts,wi){ let b=$('gbub'); if(!b){ b=document.createElement('div'); b.id='gbub'; b.className='gbub'; document.body.appendChild(b); }
+  b.innerHTML='<button class="gx" aria-label="إغلاق">×</button><div class="gw">'+(rword(a,wi)?rword(a,wi)+' <span style="font-size:.62em;color:#6b6b6b">وفي رواية حفص: '+esc(word)+'</span>':esc(word))+'</div>'+(alts&&alts.list.length>1?'<div class="galt">'+alts.list.map((x,q)=>'<button type="button" data-q="'+q+'"'+(x.on?' class="on"':'')+'>'+esc(x.label)+'</button>').join('')+'</div>':'')+'<div id="gbody"></div>'+(more?'<button class="gall" type="button">افتح الآية كلها: القراءات والتفسير والمتشابهات</button>':''); b.hidden=false; b.style.fontSize='';
   b.querySelector('.gx').onclick=()=>{ b.hidden=true; }; if(alts) b.querySelectorAll('.galt button').forEach(x=>x.onclick=()=>alts.pick(alts.list[+x.dataset.q])); if(more) b.querySelector('.gall').onclick=()=>{ b.hidden=true; more(); }; b.dataset.at=Date.now(); b.onclick=more?(e=>{ if(Date.now()-(+b.dataset.at||0)<300||(e.target.closest&&e.target.closest('button,a,summary,details,.gb,.gs,.galt'))) return; b.hidden=true; more(); }):null;
   /* his ask (Dec 22): the whole meaning at once, no scrolling: as wide as the screen allows, the text made smaller until it fits, and set above or below the finger, whichever side has room */
   const place=()=>{ const H=innerHeight; for(let f=23;f>=14;f--){ b.style.fontSize=f+'px'; if(b.scrollHeight<=H*0.86) break; } const r=b.getBoundingClientRect(); let y=cy-r.height-24; if(y<8) y=cy+24; if(y+r.height>H-8) y=Math.max(8,H-r.height-8); b.style.top=y+'px'; };
@@ -1523,11 +1531,11 @@ document.addEventListener('pointerdown',e=>{ const b=$('gbub'); if(b&&!b.hidden&
   let DN=0; P.addEventListener('pointerdown',e=>{ stop(); DN=Date.now(); if(!e.target.closest('.pic')||(!window.Gharib&&!TAPBARS())) return; x0=e.clientX; y0=e.clientY; const ev={clientX:x0,clientY:y0};
     t=setTimeout(()=>{ t=null; if(riwPick(ev,!TAPBARS())){ LPRESS=window.LPRESS_AT=Date.now(); return; } const o=hitItem(ev); if(!o||String(o.k).startsWith('B:')) return; const a=idx[o.k]; if(!a||a.s===0) return; if(o.w<0){ LPRESS=window.LPRESS_AT=Date.now(); sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); upd(); openWord(o.k,-1); return; }   /* the ayah's number held: its whole panel at once */ LPRESS=window.LPRESS_AT=Date.now(); try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){}
       const full=()=>{ t2=null; const b=$('gbub'); if(b) b.hidden=true; LPRESS=window.LPRESS_AT=Date.now(); sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); };
-      if(!window.Gharib){ full(); return; } gharibBubble(a,mutWords(a)[o.w],x0,y0,full); },250); });   /* his ask Dec 22 («عند الضغط على كلمة للمعنى مباشرة يفتح الدائرة»): a hold gives the meaning only, however long; a tap on the meaning box opens the panel */   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)
+      if(!window.Gharib){ full(); return; } gharibBubble(a,mutWords(a)[o.w],x0,y0,full,null,o.w); },250); });   /* his ask Dec 22 («عند الضغط على كلمة للمعنى مباشرة يفتح الدائرة»): a hold gives the meaning only, however long; a tap on the meaning box opens the panel */   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)   // held on: the whole ayah's panel (readings, Shatibiyya, meanings, tafsir, i'rab)
   P.addEventListener('pointermove',e=>{ if((t||t2)&&Math.hypot(e.clientX-x0,e.clientY-y0)>8) stop(); });
   P.addEventListener('pointerup',()=>{ stop(); if((window.LPRESS_AT||0)>=DN) LPRESS=window.LPRESS_AT=Date.now(); }); P.addEventListener('pointercancel',stop);   /* the lifting finger after a hold is never a tap */
   /* test hook: ?bub=s:a:word-number opens that word's meanings in the bubble */
-  { const bq=new URLSearchParams(location.search).get('bub'); if(bq){ const [bs,ba,bw]=bq.split(':').map(Number); const go=()=>{ const a=D&&D.ayat&&D.ayat.find(x=>x.s===bs&&x.a===ba); if(!a){ setTimeout(go,500); return; } setTimeout(()=>gharibBubble(a,mutWords(a)[bw],innerWidth/2,innerHeight*.4,()=>{}),1500); }; go(); } }
+  { const bq=new URLSearchParams(location.search).get('bub'); if(bq){ const [bs,ba,bw]=bq.split(':').map(Number); const go=()=>{ const a=D&&D.ayat&&D.ayat.find(x=>x.s===bs&&x.a===ba); if(!a){ setTimeout(go,500); return; } setTimeout(()=>gharibBubble(a,mutWords(a)[bw],innerWidth/2,innerHeight*.4,()=>{},null,bw),1500); }; go(); } }
   /* test hook: ?hold=fx,fy[,ms] holds the page picture at that place (fractions of the picture), as a finger would */
   { const hq=new URLSearchParams(location.search).get('hold'); if(hq){ const [fx,fy,ms]=hq.split(',').map(Number); const go=()=>{ const im=$('pimg'); if(!im||!im.naturalWidth){ setTimeout(go,500); return; } setTimeout(()=>{ const r=im.getBoundingClientRect(), x=r.left+fx*r.width, y=r.top+fy*r.height, o={clientX:x,clientY:y,bubbles:true,pointerId:1,isPrimary:true}; im.dispatchEvent(new PointerEvent('pointerdown',o)); setTimeout(()=>im.dispatchEvent(new PointerEvent('pointerup',o)),ms||400); },2500); }; go(); } }
   P.addEventListener('contextmenu',e=>{ if(e.target.closest('.pic')) e.preventDefault(); });
@@ -2183,7 +2191,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
       openItem(id,t,g); };
   };
   window.Riw=Riw;   /* durus.js reads the riwaya from here: without it the sheikhs' corrections for Qalun, Warsh… never showed (found Dec 22) */
-  window.MushafCtx={ page:()=>page, D:()=>D, ayahsOfPage:p=>ayahsOfPage(p), hizbOf:p=>hizbOf(p) }; window.MushafCtx.lay=p=>LAY&&LAY.pages[p-1]; window.MushafCtx.idxNow=()=>idx; window.MushafCtx.mark=(lines)=>wmMark(lines,[Riw.cur()]); window.MushafCtx.riwKey=()=>Riw.cur();
+  window.MushafCtx={ page:()=>page, D:()=>D, ayahsOfPage:p=>ayahsOfPage(p), hizbOf:p=>hizbOf(p) }; window.MushafCtx.lay=p=>LAY&&LAY.pages[p-1]; window.MushafCtx.idxNow=()=>idx; window.MushafCtx.mark=(lines)=>wmMark(lines,[Riw.cur()]); window.MushafCtx.riwKey=()=>Riw.cur(); window.MushafCtx.recolour=()=>render(); window.MushafCtx.riwBack=()=>{ const l=localStorage.getItem('mus.riwLast'); if(VECR(l)&&Riw.cur()==='hafs') Riw.set(l); };
   Object.assign(window.MushafCtx,{ ayat:()=>ayat, idx:()=>idx, go:p=>go(p), pageOf:a=>pageOf(a), juzOf:p=>juzOf(p), sel:()=>sel, getX:()=>XM, hit:ev=>hitItem(ev), view:()=>view, riw:()=>Riw.cur(), riwName:()=>Riw.name(), hidden:()=>hidden, toggleHide:()=>$('hideBtn').click(), lastErrs:()=>lastErrs, unsee:k=>{ delete SEEN[k]; delete doneUpto[k]; if(live&&live.tr&&live.tr.saidW) live.tr.saidW.delete(k); }, isLive:()=>!!live, ready:()=>ENGON(), startLive:()=>startLive(), stopLive:()=>stopLive(), looks:()=>settled(), cmp:()=>Cmp, setX:f=>{ XM=f||null; try{ drawOverlay(); }catch(e){} }, redraw:()=>{ try{ drawOverlay(); }catch(e){} },
     mutFind:a=>{ if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } const ai=ayat.indexOf(a); return ai<0?[]:Mutashabih.find(ai,-1,60); },
     select:(a,quiet)=>{ if(!a) return; sel=a; const pg=pageOf(a); if(pg!==page) go(pg); else render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); upd(); } });   // tools in adawat.js   // what the library reader needs from the main mushaf
@@ -2194,7 +2202,8 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
 })();
 
 $('views').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return; const v=b.dataset.v;
-  if(v==='imgriw'){ let last=''; try{ last=localStorage.getItem('mus.riwLast')||''; }catch(e){} if(Riw.cur()==='hafs'&&last&&last!=='hafs') Riw.set(last); setView('imgriw'); }
+  if(v==='imgriw'){ let last=''; try{ last=localStorage.getItem('mus.riwLast')||''; }catch(e){} if(VECR(Riw.cur()==='hafs'?last:Riw.cur())) try{ localStorage.setItem('mus.riwVw','riw'); }catch(e){} if(Riw.cur()==='hafs'&&last&&last!=='hafs') Riw.set(last); setView('imgriw'); }
+  else if(v==='imgvec'&&VECR(Riw.cur())&&!document.body.classList.contains('jamon')){ try{ localStorage.setItem('mus.riwVw','vec'); }catch(e){} setView(v); }   /* the riwaya stays: this mushaf has its pages */
   else { setView(v); if(Riw.cur()!=='hafs'){ try{ localStorage.setItem('mus.riwLast',Riw.cur()); }catch(e){} Riw.set('hafs'); } } });
 $('page').addEventListener('click',ev=>{ if($('page').dataset.swiped||Date.now()-LPRESS<800) return; let s=ev.target.closest('.aya')||ev.target.closest('.chip'); if(!s&&TAPBARS()&&ev.target.closest('.pic')) return; /* full screen: a quick touch on the printed page shows or hides the bars (ui2.js); holding a word opens it */ if(!s&&ev.target.closest('.pic')&&riwPick(ev,false)) return; if(!s&&ev.target.closest('.pic')){ const o=hitItem(ev); if(o){ s={dataset:{k:o.k}}; const a=idx[o.k]; if(a&&a.s>0&&o.w>=0&&!o.k.startsWith('B:')){ sel=a; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); openWord(o.k,o.w); return; } } } if(!s) return; sel=idx[s.dataset.k]; if(!sel) return; render(); $('selInfo').textContent='الآية المختارة: سورة '+D.names[sel.s-1]+'، الآية '+AR(sel.a); upd(); if(s.dataset.wi!=null&&sel.s>0) openWord(s.dataset.k,+s.dataset.wi); }); // a word of the typeset page opens the same word panel as the printed pages
 $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2').onclick=()=>go(page-1);
@@ -2534,7 +2543,7 @@ function handleStep0(r){
     else if(e.t==='part'){ if(a.s>0) look2(a,e); }
     /* nothing is marked while the ayah is read: the one judgement is made on its whole sound when it ends, and only that one is shown, so what turns red stays red (his words Dec 24: «كل شوية تطلع حاجة بالأحمر ... وبعدها تتغير لونها للأسود») */
     else if(e.t==='ayah'){ delete doneUpto[k]; if(a&&a.s>0&&LIVEPG&&pageOf(a)===LIVEPG) liveTurn(a,true);
-      if(a.s>0&&e.audio){ look2(a,e); } else { Tas.ayah(a,e.errs); a.judgedFrom=fromOf(a,e.g0); show(a,e.errs.slice(),null,true); a.judgedFrom=0; if(a.s>0&&!QUIET&&(lastErrs[k]||[]).some(x=>x.sev==='red')) Himma.mistake(); }
+      if(a.s>0&&e.audio){ look2(a,e); } else { Tas.ayah(a,e.errs); a.judgedFrom=fromOf(a,e.g0); show(a,a.s>0?e.errs.map(unsure):e.errs.slice(),null,true); a.judgedFrom=0; if(a.s>0&&!QUIET&&(lastErrs[k]||[]).some(x=>x.sev==='red')) Himma.mistake(); }
       if(a.s===0){ const st=e.errs.some(x=>x.sev==='red')?'r':e.errs.length?'y':'d'; PRE[k]={state:st};
         if(a.a===2){ const s2=e.basmFor>=0&&TAY[e.basmFor]?TAY[e.basmFor].s:null; if(s2) BSTATE[s2]=st; }
         drawPre(); } }
@@ -2570,9 +2579,12 @@ let EAR2=null; async function ear2(){ if(EAR2||!worker) return; EAR2='opening'; 
   w.onmessage=e=>{ const m=e.data; if(m.t==='ok'){ EAR2={run:(data,T)=>new Promise((res,rej)=>{ const id=++n; pend.set(id,{res,rej}); w.postMessage({t:'run',id,data,T,riw:MFLAG(),slow:window.Phone?Phone.slow:0},[data.buffer]); })}; return; } if(m.id==null){ w.onerror(); EAR2='no'; return; } const p=pend.get(m.id); if(!p) return; pend.delete(m.id); if(m.t==='out') p.res({lp:m.data,T:m.dims[1],V:m.dims[2]}); else p.rej(new Error(m.msg)); };
   const ob=new URL('ort/',document.baseURI).href; w.postMessage({t:'load',buf:b,ortUrl:window.ORT_CDN?window.ORT_CDN+'ort.wasm.min.js':ob+'ort.wasm.min.js?v=1311',paths:window.ORT_CDN||{mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'}},[b]); }
 const runLook=(d,T)=>EAR2&&EAR2.run?EAR2.run(d,T):runModel(d,T);
+// what was heard once only, while he was reading, is never a mistake: it is listed for review
+const unsure=e=>e.sev==='red'?{...e,sev:'yellow'}:e;
 async function secondLook(a,e){ const k=a.s+':'+a.a, part=e.t==='part'; let errs=e.errs||(live&&live.tr&&live.tr.errs[k])||[], v=null;
   // the sound is heard whole; what he read twice or more is judged by its cleanest reading (Engine.look); what comes out red is heard once more, on every phone: a slow one takes longer over it and never judges with less
   try{ v=await Engine.look(a,e.g0||0,e.audio,runLook,D.vocab,false,e.read); if(v) errs=v; }catch(err){ console.warn(err); }
+  if(!v){ const q=errs; errs=q.map(unsure); errs.tm=q.tm; errs.quality=q.quality; }
   const from=a.judgedFrom=fromOf(a,v?v.g0:e.g0); let add=false;
   // he went back and read only the end of this ayah again: what was found before that place stays
   if(live){ const R=live.raw||(live.raw={}), p=R[k]; if(p&&from>p.from){ add=true; const E2=p.errs.filter(x=>x.uth&&x.uth[1]<=from).concat(errs); E2.tm=errs.tm; E2.quality=errs.quality; errs=E2; a.judgedFrom=p.from; } R[k]={errs:errs.slice(),from:a.judgedFrom||0}; }
@@ -2595,7 +2607,7 @@ async function stopLive0(){
   try{ while(L.busy&&!L.enough) await new Promise(r=>setTimeout(r,60)); L.busy=true;
     for(let n=0;(L.fd.left>0)&&!L.enough;){ const e0=L.tr.stream.end, b0=L.fd.left; const r=await L.tr.step(false); L.fd.seen(r,e0); handleStep(r); if(L.fd.left<b0) n=0; else if(++n>6) break; }
     if(L.tr.mode==='track'&&!L.enough){ const r=await L.tr.step(true); L.fd.seen(null,L.tr.stream.end); handleStep(r);
-      const a=TAY[L.tr.ai]; if(a&&!r.events.some(e=>e.t==='part')){ const k=a.s+':'+a.a; if(L.tr.c>0&&doneUpto[k]) quietly(()=>show(a,(L.tr.errs[k]||[]).slice(),null,true,doneUpto[k])); } } }catch(e){ console.warn(e); }
+      const a=TAY[L.tr.ai]; if(a&&!r.events.some(e=>e.t==='part')){ const k=a.s+':'+a.a; if(L.tr.c>0&&doneUpto[k]) quietly(()=>show(a,(L.tr.errs[k]||[]).map(unsure),null,true,doneUpto[k])); } } }catch(e){ console.warn(e); }
   { let ok=false; LOOKQ.then(()=>{ ok=true; }); await 0; while(!ok&&!L.enough) await new Promise(r=>setTimeout(r,60)); }
   clearInterval(tick); Phone.clear(); L.quiet=false; drawPre(); engFree();
   live=null; SCR.off(); Himma.off(); SessRec.finish(); if(!hidden) PScore.finish(); Tas.finish(); if(Nat.size()){ Nat.open(); if(L.enough) Phone.part(); } $('hintBtn').hidden=true; $('mic').textContent='ابدأ التسميع'; $('mic').classList.remove('on'); $('fab').innerHTML=ICO.mic; $('fab').classList.remove('on'); $('vmic').innerHTML=ICO.mic+' ابدأ التسميع'; $('vmic').classList.remove('on'); $('lvl').style.width='0'; $('lst').textContent='توقّف التسميع.'; render();
@@ -2763,7 +2775,7 @@ async function needExact0(){
 }
 }
 </script>
-<script src="ui2.js?v=46"></script>
+<script src="ui2.js?v=50"></script>
 <script>if(/[?&]fill=1/.test(location.search)) document.write('<script src="fill.js?v=20"><\/script>');</script>
 </body>
 </html>
