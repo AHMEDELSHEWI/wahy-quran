@@ -874,7 +874,7 @@ const MJ=(()=>{ let on=false, base=null, prev='', pg=0, cur=null, KW=null, kwf='
   function tap(e){ if(!on||!e.target.closest||!e.target.closest('#page')||!e.target.closest('.pic')) return; const p=document.getElementById('page'); if(p.dataset.swiped||(window.LPRESS_AT&&Date.now()-window.LPRESS_AT<800)) return; if(document.querySelector('dialog[open]')) return;
     const o=C().hit(e), a=o&&C().idx()[o.k]; if(!a||!(a.s>0)) return; e.preventDefault(); e.stopPropagation(); const im=document.getElementById('pimg').getBoundingClientRect(), t=/translateY\((-?\d+)/.exec(p.style.transform||''); show(a,o.w,e.clientY-(t?+t[1]:0)+18); try{ C().select(a,true); }catch(q){} }
   function start(o){ if(on||!C()||!C().setX) return; on=true; S.f=0; css(); document.body.classList.add('jamon'); if(window.UI2) UI2.hide(); base=C().getX?C().getX():null;
-    prev=C().view?C().view():''; if(prev&&prev!=='img1405'&&prev!=='imggreen'){ try{ localStorage.setItem('mus.jamPrev',prev); }catch(e){} const b=document.querySelector('#views button[data-v=print]'); if(b) b.click(); } else prev='';
+    prev=C().view?C().view():''; if(prev&&prev!=='imgvec'){ try{ localStorage.setItem('mus.jamPrev',prev); }catch(e){} const b=document.querySelector('#views button[data-v=imgvec]'); if(b) b.click(); } else prev='';
     hint(); pg=C().page(); const go=()=>{ if(on) C().setX(X); }; load(file()).then(go).catch(go); const a=o&&A(o.s,o.a); if(a){ const q=C().pageOf(a); if(q!==C().page()) C().go(q); pg=q; }
     document.addEventListener('click',tap,true); iv=setInterval(()=>{ if(C().page()!==pg){ pg=C().page(); if(cur) hint(); } if(C().isLive()) off(); },300); }
   let iv=0;

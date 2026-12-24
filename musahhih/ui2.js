@@ -47,7 +47,7 @@
     const f=$('riwTop')&&$('riwTop').firstElementChild, rt=((f||$('riwTop')||{}).textContent||'').replace(/\s+/g,' ');
     const r=rt.replace(/^.*?الرواية:\s*/,'').split(/\s+عن\s|\s*من طريق/)[0].trim();
     const tayOn=/^مصاحف التيسير/.test(((document.querySelector('.riwtop')||{}).textContent||'').trim());   // Taysir really on the screen, not only chosen
-    const vs=v.v==='imgtaj'?'التجويد':v.v==='imgvec'?'١٤٠٥ بخط حادّ':v.v==='imgriw'?(tayOn?'التيسير':'ضمرة'):'١٤٠٥';
+    const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(tayOn?'التيسير':'ضمرة'):'١٤٠٥';
     mb.innerHTML=BOOK+'<span></span>'; mb.lastChild.textContent=(r?r+'، ':'')+vs; }
   function sheet(){ const s=$('musS'), on=hasTay()&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw'; s.hidden=!on;
     const shown=RS();   /* the highlight shows his choice; while a Taysir file is not on the phone yet, a line over the page says so (index.html tayBar) */
@@ -111,16 +111,6 @@ function show(i){ frame(); const out=sortOut(), mine=new Set(out[i]||[]); cur=i;
 // for walk.html and tests: every tool and setting line shown at once
 function all(){ frame(); tidyText(); for(const e of items()) e.classList.remove('tout'); TD0.classList.remove('thome'); TD0.classList.add('tnew','tgv','tgs'); if(SD0) SD0.open=true; }
 function groupTools(){ home(); }
-// remember where the page stood and which prepared picture it was, so the next opening draws it at once (see the script at the top of <body>)
-const SV=(()=>{ const e=document.querySelector('script[src*="scan1405.js"]'); return e?(e.getAttribute('src').split('v=')[1]||'0'):'0'; })();
-function snap(){ try{ const hb=$('hideBtn'); if(hb&&hb.getAttribute('aria-pressed')==='true'){ localStorage.removeItem('mus.snap'); return; }   // the hidden text is never shown by the first paint
-    const im=$('pimg'); if(!im||!im.complete||!im.naturalWidth||im.style.opacity||!/^blob:/.test(im.src)) return; const pic=im.closest('.pic'), cr=im.closest('.crop'); if(!pic||!cr) return;
-    const v0=localStorage.getItem('mus.view4')||'', pv=v0==='imggreen'?'imggreen':(v0===''||v0==='img1405'||v0==='print')?'img1405':''; if(!pv) return;
-    const m=/صفحة\s+([٠-٩0-9]+)/.exec(im.alt||''); if(!m) return; const q=+m[1].replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)); const b=pic.getBoundingClientRect();
-    localStorage.setItem('mus.snap',JSON.stringify({p:q,v0,w:innerWidth,k:new URL('__prep/'+pv+'/'+SV+'/'+q+'.jpg',location.href).href,r:[Math.round(b.left+scrollX),Math.round(b.top+scrollY),Math.round(b.width),Math.round(b.height)],c:cr.style.cssText}));
-  }catch(e){} }
-document.addEventListener('load',e=>{ if(e.target&&e.target.id==='pimg') setTimeout(snap,400); },true);
-addEventListener('pagehide',snap); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') snap(); });
 // pinched larger: sideways fingers move the enlarged page; back at normal size they turn the page again
 if(window.visualViewport){ const zm=()=>B.classList.toggle('zoomed',visualViewport.scale>1.05); visualViewport.addEventListener('resize',zm); zm(); }
 const mo=$('moreBtn'); if(mo) mo.addEventListener('click',groupTools,true);
