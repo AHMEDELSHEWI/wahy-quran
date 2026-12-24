@@ -1,1 +1,1 @@
-[{"n":"net","c":"node weak-lab/net.js"},{"n":"up","c":"node weak-lab/upgrade.js 57fbb61f8aec888102162351e1747b97f75b51fd"},{"n":"mem","c":"node weak-lab/mem.js 1200,900,700,550"}]
+[{"n":"opts","c":"node weak-lab/opts.js"}]
