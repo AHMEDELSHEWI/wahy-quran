@@ -116,24 +116,24 @@ async function into(R,q,o){ let pf=(o&&o.pf)||'all', db; const live=(o&&o.live)|
     for(let i=0;i<LV.length;i++){ const t=LV[i](qs), e=t&&ixR(i).get(t); if(!e) continue; const bare=e.get('')||0, L=[...e].filter(x=>x[0]).sort((x,y)=>y[1]-x[1]);
       return bare>L.reduce((s,x)=>s+x[1],0)?{no:POS[e.pos]||''}:L.map(x=>x[0]); }      // أكثرها بلا جذر: اسم علم أو حرف أو ضمير
     return []; }
-  function ayahHTML(o){ const a=find(o.s,o.a); if(!a) return ''; const toks=a.u.split(' '); let n=-1;
-    return toks.map(tk=>{ if(/^[\u06D6-\u06ED\u06DD]+$/.test(tk)) return esc(tk); n++; return n===o.w?'<mark style="background:#fff2c2;border-radius:4px">'+esc(tk)+'</mark>':esc(tk); }).join(' '); }
   const qs=String(q||'').trim(); if(!qs){ R.innerHTML='<div class="small">اكتب جذرًا بحروفه، أو كلمة من القرآن لأعرض جذرها ومشتقاته.</div>'; return; }
     const rs=rootsFor(qs); if(rs.no!=null){ R.innerHTML='<div class="small">لا جذر لهذه الكلمة في المدونة'+(rs.no?'، فهي '+rs.no:'')+'.</div>'; return; } if(!rs.length){ R.innerHTML='<div class="small">لم أجد جذرًا بهذه الحروف، فجرّب كلمة أخرى من القرآن.</div>'; return; }
     const r=rs[0], RD=db.roots.get(r).disp; let L=db.roots.get(r).filter(o=>pf==='all'||(pf==='V'?o.pos==='V':o.pos!=='V'));
+    // صيغ الجذر أزرار، وتحتها مواضع الصيغة المختارة صفحةً صفحة، فلا قائمة أطول من الشاشة
     const byLem=new Map(); L.forEach(o=>{ const k=o.lem||'—'; if(!byLem.has(k)) byLem.set(k,[]); byLem.get(k).push(o); });
-    const surs=new Set(L.map(o=>o.s)).size;
-    let h='<div class="chips" style="margin-bottom:8px">'+Object.keys(POSG).map(k=>'<button type="button" data-p="'+k+'" aria-pressed="'+(k===pf)+'">'+POSG[k]+'</button>').join('')+'</div>'+(rs.length>1?'<div class="chips" style="margin-bottom:8px">'+rs.slice(0,6).map(x=>'<button type="button" data-r="'+esc(db.roots.get(x).disp)+'" aria-pressed="'+(x===r)+'">'+esc(spaced(db.roots.get(x).disp))+'</button>').join('')+'</div>':'')
-      +'<div class="card" style="border:1px solid var(--line);border-radius:14px;padding:10px 12px"><div style="font-size:22px;font-weight:700;color:var(--green)">الجذر '+esc(spaced(RD))+'</div>'
-      +'<div>ورد '+cnt(L.length,'mara')+' في '+cnt(surs,'sura')+'، في '+cnt(byLem.size,'sigha')+'.</div></div>';
-    [...byLem.entries()].sort((x,y)=>y[1].length-x[1].length).forEach(([lem,os])=>{
-      h+='<details class="res" style="cursor:default"><summary style="cursor:pointer"><span class="q" style="font-family:\'Amiri Quran Local\',serif;font-size:22px">'+esc(lem)+'</span> <span class="small">('+cnt(os.length,'mara')+')</span></summary>'
-        +os.slice(0,150).map(o=>'<div role="button" class="res" data-s="'+o.s+'" data-a="'+o.a+'"><div class="q" style="font-family:\'Amiri Quran Local\',serif">'+ayahHTML(o)+'</div><div class="p">سورة '+esc(c.D().names[o.s-1])+'، الآية '+AR(o.a)+'</div></div>').join('')
-        +(os.length>150?'<div class="small">وغيرها '+(m=>m===1?'موضع واحد':m===2?'موضعان':AR(m)+(m%100>=3&&m%100<=10?' مواضع':m%100>10?' موضعًا':' موضع'))(os.length-150)+'.</div>':'')+'</details>'; });
-    R.innerHTML=h+'<div class="small" style="margin-top:12px">المصدر: المدونة القرآنية العربية (Quranic Arabic Corpus) الإصدار ٠٫٤، كايس دوكس، corpus.quran.com، برخصة GNU GPL.</div>';
-  R.querySelectorAll('[data-p]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); into(R,q,Object.assign({},o,{pf:x.dataset.p})); });
-  R.querySelectorAll('[data-r]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); o.set(x.dataset.r); });
-  R.querySelectorAll('.res[data-s]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); const a=find(+x.dataset.s,+x.dataset.a); if(a) o.go(a); }); }
+    const surs=new Set(L.map(o=>o.s)).size, F=[...byLem.entries()].sort((x,y)=>y[1].length-x[1].length), chip=(at,on,x)=>'<button type="button" '+at+' aria-pressed="'+!!on+'">'+x+'</button>', has=k=>db.roots.get(r).some(o=>k==='V'?o.pos==='V':o.pos!=='V');
+    const sel=byLem.has(o.lem)?o.lem:'';
+    R.innerHTML=(rs.length>1?'<div class="chips" style="margin-bottom:6px">'+rs.slice(0,6).map(x=>chip('data-r="'+esc(db.roots.get(x).disp)+'"',x===r,esc(spaced(db.roots.get(x).disp)))).join('')+'</div>':'')
+      +'<div style="margin:2px 2px 6px"><b style="color:var(--green)">الجذر '+esc(spaced(RD))+'</b>: '+cnt(L.length,'mara')+' في '+cnt(surs,'sura')+'، '+cnt(byLem.size,'sigha')+'.</div>'
+      +(has('V')&&has('N')?'<div class="chips" style="margin-bottom:6px">'+Object.keys(POSG).map(k=>chip('data-p="'+k+'"',k===pf,POSG[k])).join('')+'</div>':'')
+      +(F.length>1?'<div class="chips mrl" style="gap:5px">'+chip('data-l=""',!sel,'كل الصيغ')+F.map(([l,os])=>chip('data-l="'+esc(l)+'"',l===sel,'<span style="font-family:\'Amiri Quran Local\',serif">'+esc(l)+'</span> '+AR(os.length))).join('')+'</div>':'')
+      +'<div class="mrL"></div><div class="small" style="margin-top:4px;font-size:12px">المصدر: المدونة القرآنية العربية، corpus.quran.com، GNU GPL</div>';
+    const P=new Map(); for(const x of (sel?byLem.get(sel):L)){ const a=find(x.s,x.a); if(!a) continue; const k=x.s+':'+x.a, W=a.u.split(' '); let n=-1, at=-1; W.forEach((tk,i)=>{ if(/^[\u06D6-\u06ED\u06DD]+$/.test(tk)) return; if(++n===x.w) at=i; }); if(at<0) continue; const e=P.get(k); if(e) e.ws.add(at); else P.set(k,{a,ws:new Set([at]),w:at}); }
+    o.list(R.querySelector('.mrL'),[...P.values()]);
+  const again=y=>into(R,q,Object.assign({},o,{pf,lem:sel},y));
+  R.querySelectorAll('[data-p]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); again({pf:x.dataset.p,lem:''}); });
+  R.querySelectorAll('[data-l]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); again({lem:x.dataset.l}); });
+  R.querySelectorAll('[data-r]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); o.set(x.dataset.r); }); }
 
 return {load,mount,open,into,describe,ar,parse,rk,sk};
 })();

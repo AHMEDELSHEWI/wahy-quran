@@ -1,0 +1,1 @@
+(async()=>{ for(const i of ['2022_20221104_202211','noor-book.com_20240527','20210725_20210725_1026','mamdouhmostafa1212_gmail_201612']){ const m=await (await fetch('https://archive.org/metadata/'+i)).json(); console.log(i+'\t'+JSON.stringify(m.files.filter(f=>/\.pdf$/i.test(f.name)&&!/_text\.pdf$/.test(f.name)).map(f=>[f.name,+f.size]))); } })();

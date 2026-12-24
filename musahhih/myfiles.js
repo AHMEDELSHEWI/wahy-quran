@@ -208,7 +208,7 @@ if(window.Bayoumi){ const SH={'by-mawsua1':'موسوعة المتشابهات ١
   for(const b of Bayoumi.books){ const w=[b.w,b.w2].filter(Boolean).map(x=>tidy(x).split(' ')), vol=[/ثاني|(?:^|\D)2(?:\D|$)/,/اول|(?:^|\D)1(?:\D|$)/], o=BK.get(b.id), ph=tidy(b.t.split('،')[0]).replace(/[^\u0621-\u064A]+/g,'');
     const x={mus:!!b.mus,known:(b.known||[]),name:b.t,short:b.s||SH[b.id.slice(4)]||b.t.slice(0,24)};
     if(o){ Object.assign(o,{known:x.known}); continue; }
-    register(Object.assign(x,{id:b.id,say:b.part?[]:[ph],file:s=>w.some(a=>a.every(k=>s.includes(k.replace(/_/g,' '))))&&(!b.part||(b.part===2?vol[0].test(s):!vol[0].test(s))),open:()=>b.mus?openAt(b.id,b.t):window.LibOpen(b.id,b.t,Bayoumi.title)})); }
+    register(Object.assign(x,{id:b.id,say:b.part||b.g?[]:[ph],file:s=>w.some(a=>a.every(k=>s.includes(k.replace(/_/g,' '))))&&(!b.part||(b.part===2?vol[0].test(s):!vol[0].test(s))),open:()=>b.mus?openAt(b.id,b.t):window.LibOpen(b.id,b.t,b.g||Bayoumi.title)})); }
   SUB.add(()=>Bayoumi.look()); }
 // a mushaf opens at the ayah's page when the pages of one of his files are known (or he has none: the live copy); else his file opens as it is
 function openAt(id,t){ return !of(id).length||of(id).some(f=>f.off!=null)?window.openTibyan(id):window.LibOpen(id,t,window.Bayoumi?Bayoumi.title:''); }
