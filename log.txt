@@ -1,0 +1,87 @@
+api 29 webview ['versionName=74.0.3729.185']
+v27: Performing Streamed Install
+Success
+shot out/01-v27-open.png 143483
+v27 texts 
+new over old: Performing Streamed Install
+Success
+shot out/02-new-open.png 144125
+new texts 
+shot out/03-bars.png 144125
+bars مُصحِّح التلاوة | مُصحِّح التلاوة | البحث في المصحف | ابدأ التسميع | مصحف المدينة ١٤٠٥ هجرية | مصحف التجويد | اختر الرواية | فهرس السور والأجزاء والصفحات | مصاحف القراءات العشر وكتبها | السورة والجزء والحزب، اضغط للفهرس | التمرير التلقائي | جارٍ تحميل نص المصحف… | الانتقال إلى صفحة | وِردي ونشاطي
+tap وِردي -> وِردي ونشاطي  (855, 1983, 1069, 2134)
+shot out/04-wird.png 144542
+wird مُصحِّح التلاوة | مُصحِّح التلاوة | البحث في المصحف | ابدأ التسميع | مصحف المدينة ١٤٠٥ هجرية | مصحف التجويد | اختر الرواية | فهرس السور والأجزاء والصفحات | مصاحف القراءات العشر وكتبها | السورة والجزء والحزب، اضغط للفهرس | التمرير التلقائي | جارٍ تحميل نص المصحف… | الانتقال إلى صفحة | وِردي ونشاطي | أخطائي للمراجعة | ابدأ التسميع | إخفاء النص | الإعدادات
+after Back: alive True esumedActivity:ActivityRecord{1f8aa03 u0 com.google.android.apps.nexuslauncher/.NexusLaunc
+NOT FOUND أخطائي للمراجعة|أخطائي
+NOT FOUND أخطائي للمراجعة|أخطائي
+NOT FOUND المصحف والرواية
+NOT FOUND المصحف والرواية
+NOT FOUND السورة والجزء والحزب
+NOT FOUND السورة والجزء والحزب
+NOT FOUND البحث في المصحف
+NOT FOUND البحث في المصحف
+NOT FOUND ^ ?الإعدادات
+NOT FOUND ^ ?الإعدادات
+shot out/05-after-backs.png 623972
+NOT FOUND ^ ?الإعدادات
+NOT FOUND ^ ?الإعدادات
+NOT FOUND الكتب والعمل دون
+NOT FOUND ملفات كتبي
+shot out/06-my-files.png 624403
+Apps list | Thursday, Dec 24 Thursday, Dec 24 | Messages Messages | Chrome Chrome | Search | Voice search
+NOT FOUND اختر الملفات|اختر ملفات|اختر
+tap ^ ?الإعدادات -> الإعدادات  (11, 1983, 225, 2134)
+NOT FOUND الكتب والعمل دون
+NOT FOUND ملفات كتبي
+shot out/07-my-files.png 144304
+مُصحِّح التلاوة | مُصحِّح التلاوة | البحث في المصحف | ابدأ التسميع | مصحف المدينة ١٤٠٥ هجرية | مصحف التجويد | اختر الرواية | فهرس السور والأجزاء والصفحات | مصاحف القراءات العشر وكتبها | السورة والجزء والحزب، اضغط للفهرس | التمرير التلقائي | جارٍ تحميل نص المصحف… | الانتقال إلى صفحة | وِردي ونشاطي | أخطائي للمراجعة | ابدأ التسميع | إخفاء النص | الإعدادات
+tap اختر الملفات|اختر ملفات|اختر -> اختر الرواية  (459, 413, 1056, 564)
+shot out/08-picker2.png 144396
+NOT FOUND kitab
+NOT FOUND Downloads|Download
+NOT FOUND kitab
+shot out/09-picker2-b.png 144396
+مُصحِّح التلاوة | مُصحِّح التلاوة | البحث في المصحف | ابدأ التسميع | مصحف المدينة ١٤٠٥ هجرية | مصحف التجويد | اختر الرواية | فهرس السور والأجزاء والصفحات | مصاحف القراءات العشر وكتبها | السورة والجزء والحزب، اضغط للفهرس | التمرير التلقائي | جارٍ تحميل نص المصحف… | الانتقال إلى صفحة | وِردي ونشاطي | أخطائي للمراجعة | ابدأ التسميع | إخفاء النص | الإعدادات
+shot out/10-after-kill.png 145060
+after the kill مُصحِّح التلاوة | مُصحِّح التلاوة | البحث في المصحف | ابدأ التسميع | مصحف المدينة ١٤٠٥ هجرية | مصحف التجويد | اختر الرواية | فهرس السور والأجزاء والصفحات | مصاحف القراءات العشر وكتبها | السورة والجزء والحزب، اضغط للفهرس | التمرير التلقائي | جارٍ تحميل نص المصحف… | الانتقال إلى صفحة | وِردي ونشاطي | أخطائي للمراجعة | ابدأ التسميع | إخفاء النص | الإعدادات
+NOT FOUND حسنًا
+shot out/11-offline.png 145950
+offline 
+Back on the page:  esumedActivity:ActivityRecord{1f8aa03 u0 com.google.android.apps.nexuslauncher/.NexusLaunc
+shot out/12-return.png 144303
+alarms 0
+crashes 	at android.app.ActivityManager$1.create(ActivityManager.java:4054)
+12-24 01:42:13.672  6813  6826 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4051)
+12-24 01:42:13.672  6813  6826 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:38)
+12-24 01:42:13.672  6813  6826 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4042)
+12-24 01:42:13.672  6813  6826 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:145)
+12-24 01:42:13.672  6813  6826 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+12-24 01:42:13.672  6813  6826 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-24 01:42:13.672  6813  6826 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2187)
+js 12-24 01:41:30.550  6520  6520 I chromium: [INFO:CONSOLE(52)] "Uncaught SyntaxError: Unexpected token .", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ui2.js?v=41 (52)
+12-24 01:46:07.307  6520  6520 I chromium: [INFO:CONSOLE(136)] "Uncaught SyntaxError: Unexpected token ?", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/engine.js?v=36 (136)
+12-24 01:46:07.661  6520  6520 I chromium: [INFO:CONSOLE(98)] "Uncaught SyntaxError: Unexpected token ?", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/cutter.js?v=86 (98)
+12-24 01:46:07.666  6520  6520 I chromium: [INFO:CONSOLE(193)] "Uncaught SyntaxError: Unexpected token ?", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/tafscan.js?v=111 (193)
+12-24 01:46:07.675  6520  6520 I chromium: [INFO:CONSOLE(72)] "Uncaught SyntaxError: Unexpected token .", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/bridges.js?v=9 (72)
+12-24 01:46:08.244  6520  6520 I chromium: [INFO:CONSOLE(6)] "Uncaught SyntaxError: Unexpected token .", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ort/ort.wasm.min.js?v=1311 (6)
+12-24 01:46:08.247  6520  6520 I chromium: [INFO:CONSOLE(6)] "Uncaught SyntaxError: Unexpected token .", source: https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js (6)
+12-24 01:46:08.247  6520  6520 I chromium: [INFO:CONSOLE(1618)] "Uncaught SyntaxError: Unexpected token ?", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (1618)
+12-24 01:46:08.247  6520  6520 I chromium: [INFO:CONSOLE(52)] "Uncaught SyntaxError: Unexpected token .", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ui2.js?v=41 (52)
+12-24 01:48:21.412  8916  8916 I chromium: [INFO:CONSOLE(136)] "Uncaught SyntaxError: Unexpected token ?", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/engine.js?v=36 (136)
+12-24 01:48:21.526  8916  8916 I chromium: [INFO:CONSOLE(98)] "Uncaught SyntaxError: Unexpected token ?", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/cutter.js?v=86 (98)
+12-24 01:48:21.528  8916  8916 I chromium: [INFO:CONSOLE(193)] "Uncaught SyntaxError: Unexpected token ?", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/tafscan.js?v=111 (193)
+12-24 01:48:21.530  8916  8916 I chromium: [INFO:CONSOLE(72)] "Uncaught SyntaxError: Unexpected token .", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/bridges.js?v=9 (72)
+12-24 01:48:21.553  8916  8916 I chromium: [INFO:CONSOLE(6)] "Uncaught SyntaxError: Unexpected token .", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ort/ort.wasm.min.js?v=1311 (6)
+12-24 01:48:21.562  8916  8916 I chromium: [INFO:CONSOLE(6)] "Uncaught SyntaxError: Unexpected token .", source: https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js (6)
+12-24 01:48:21.569  8916  8916 I chromium: [INFO:CONSOLE(1618)] "Uncaught SyntaxError: Unexpected token ?", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (1618)
+12-24 01:48:21.572  8916  8916 I chromium: [INFO:CONSOLE(52)] "Uncaught SyntaxError: Unexpected token .", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ui2.js?v=41 (52)
+12-24 01:48:52.587  8916  8916 I chromium: [INFO:CONSOLE(136)] "Uncaught SyntaxError: Unexpected token ?", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/engine.js?v=36 (136)
+12-24 01:48:52.914  8916  8916 I chromium: [INFO:CONSOLE(98)] "Uncaught SyntaxError: Unexpected token ?", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/cutter.js?v=86 (98)
+12-24 01:48:52.919  8916  8916 I chromium: [INFO:CONSOLE(193)] "Uncaught SyntaxError: Unexpected token ?", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/tafscan.js?v=111 (193)
+12-24 01:48:52.925  8916  8916 I chromium: [INFO:CONSOLE(72)] "Uncaught SyntaxError: Unexpected token .", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/bridges.js?v=9 (72)
+12-24 01:48:52.980  8916  8916 I chromium: [INFO:CONSOLE(6)] "Uncaught SyntaxError: Unexpected token .", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ort/ort.wasm.min.js?v=1311 (6)
+12-24 01:48:53.022  8916  8916 I chromium: [INFO:CONSOLE(6)] "Uncaught SyntaxError: Unexpected token .", source: https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js (6)
+12-24 01:48:53.024  8916  8916 I chromium: [INFO:CONSOLE(1618)] "Uncaught SyntaxError: Unexpected token ?", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (1618)
+12-24 01:48:53.026  8916  8916 I chromium: [INFO:CONSOLE(52)] "Uncaught SyntaxError: Unexpected token .", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ui2.js?v=41 (52)
+
