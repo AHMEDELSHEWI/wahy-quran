@@ -1,0 +1,14 @@
+turn new state {"page":6,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+turn new {"said":52,"shown":52,"unread":[],"early":[],"missed":[],"d50":0.25,"d90":0.96,"d99":3.02,"gone":30}
+turn new pages [[64.91,"PAGE 7"]] end {"page":7,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+after new state {"page":141,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+after new {"said":34,"shown":34,"unread":[],"early":[],"missed":[],"d50":0.27,"d90":0.73,"d99":2.94,"gone":0}
+after new pages [] end {"page":141,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+warsh new state {"page":562,"view":"imgriw","hidden":true,"wm":true,"bad":[3,5,9,10,11,12],"live":false,"riw":"warsh"}
+warsh new {"said":26,"shown":26,"unread":[],"early":[],"missed":[],"d50":0.43,"d90":1.9,"d99":2.88,"gone":0}
+warsh new pages [] end {"page":562,"view":"imgriw","hidden":true,"wm":true,"bad":[3,5,9,10,11,12],"live":false,"riw":"warsh"}
+warsh new WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8102/musahhih/engine.js?v=40:98:39)
+    at transform (http://127.0.0.1:8102/musahhih/riwaya.js?v=25:136:60)
+    at Object.apply (http://127.0.0.1:8102/musahhih/riwaya.js?v=25:217:42)
+    at http://12
