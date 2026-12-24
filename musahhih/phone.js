@@ -50,7 +50,7 @@ async function listen(E,say){ const D=E.D(), A=AYAT.map(k=>E.ayah(k)), X=[]; for
     let c=0; a.u.split(' ').forEach((w,j)=>{ c+=w.length; const s=S.find(z=>z[0]>=c); if(s){ judged++; if(end[j]!=null) late.push(Math.max(0,s[1]-(at[i]/SR+end[j]))); if(!(errs[k]||[]).some(e=>e.sev==='red'&&e.uth&&e.uth[0]<c&&e.uth[1]>c-w.length)) right++; } c++; }); }
   return {late:med(late),slow:top9(late),look:med(looks),words,judged,right}; }
 
-function plan(r){ return NAMES[r.rtf?choose(r.rtf):'light']; }
+function plan(r){ return NAMES[r.rtf?choose(r.rate||r.rtf):'light']; }
 function table(r){ const d=r.dev, row=(a,b)=>b?'<div class="phr"><span>'+a+'</span><b>'+b+'</b></div>':''; const f=1/r.rtf, ok=r.live&&r.live.judged;
   const head=!r.rtf?'لم يعمل محرّك السماع على هذا الهاتف':r.live&&ok&&r.live.late<=1.6?'هاتفك يشغّل البرنامج كاملًا وبأسرع أداء':r.rtf<0.7?'هاتفك يشغّل البرنامج كاملًا':'هاتفك أبطأ من سرعة القراءة';
   return '<div class="phh">'+head+'</div>'
@@ -96,9 +96,15 @@ const old=()=>typeof WebAssembly!=='object'||!simd()||Q.get('nosimd')==='1';
 async function failed(net){ const why=net?'لم يكتمل تنزيل محرّك السماع. حجمه ٢٣ ميغابايت، ويُنزَّل مرة واحدة.':old()?'متصفح هاتفك أقدم من أن يشغّل محرّك السماع. حدِّث «كروم» و«عارض الويب في النظام» من متجر التطبيقات، ثم افتح البرنامج مرة أخرى.':'لم تكفِ ذاكرة الهاتف لتشغيل محرّك السماع. أغلق التطبيقات الأخرى ثم حاول مرة أخرى.';
   const k=await sheet('لا يعمل التصحيح الآن',[['السبب',why],['يبقى لك','المصحف كله، وإخفاء النص، وتلاوات القرّاء، وتسجيل صوتك لتقارنه بالشيخ.'],['ما ينقص','لا يخبرك البرنامج بخطأ التلاوة، فاعرضها على شيخ.']],[['again','حاول مرة أخرى'],['light','سجِّل بلا تصحيح']]);
   if(k==='light') light(''); return k==='again'; }
+// a phone whose memory runs out closes the whole page while the engine is being opened (seen Dec 24, Android 12 with 2 GB): the page would open it again by
+// itself and fall again. A mark is left while it opens; a mark found at the next start means it fell: it is then opened only when he asks, after being told
+let FELL=+LSg('mus.fell')||0; if(LSg('mus.eopen')||Q.get('fell')==='1'){ LSs('mus.eopen',null); FELL++; LSs('mus.fell',FELL); }
+function opening(st){ if(st==='begin') LSs('mus.eopen','1'); else { LSs('mus.eopen',null); if(st==='ok'&&FELL){ FELL=0; LSs('mus.fell',null); } } }
+addEventListener('pagehide',()=>LSs('mus.eopen',null));
+async function fellOk(){ if(!FELL) return true; const k=await sheet('أغلق الهاتف البرنامج حين فُتح محرّك السماع',[['السبب','لم تكفِ ذاكرة الهاتف.'],['ما يفيد','أغلق التطبيقات الأخرى، ثم حاول مرة أخرى. وقد يُغلق البرنامج ثانية.'],['بلا تصحيح','يبقى لك المصحف كله وتلاوات القرّاء، وتسجيل صوتك لتقارنه بالشيخ. ولا يخبرك البرنامج بالخطأ.']],[['again','حاول مرة أخرى'],['light','سجِّل بلا تصحيح']]); if(k==='light') light(''); return k==='again'; }
 // at opening: '' the engine is brought and opened now, 'lazy' it is on the phone and opens when he recites, 'wait' it is not brought before he asks
 const metered=()=>{ const c=navigator.connection; return Q.get('cell')==='1'||!!(c&&(c.saveData||c.type==='cellular')); };
-async function later(has){ if(old()||wish()==='light') return 'wait'; const h=await has('model-int8')||await has('model'); return h?(little()?'lazy':''):metered()?'wait':''; }
+async function later(has){ if(old()||wish()==='light') return 'wait'; const h=await has('model-int8')||await has('model'); return h?(little()||FELL?'lazy':''):metered()?'wait':''; }
 async function fetchOk(has){ if(old()||!metered()||await has('model-int8')||await has('model')) return true;
   const k=await sheet('يحتاج التصحيح إلى تنزيل محرّك السماع',[['الحجم','٢٣ ميغابايت، مرة واحدة. وأنت الآن على بيانات الجوال.'],['بعدها','يعمل التصحيح دون إنترنت.']],[['go','نزّله الآن'],['wait','لاحقًا على شبكة لاسلكية'],['light','سجِّل بلا تصحيح']]); if(k==='light') light(''); return k==='go'; }
 // the phone's store is full or nearly so: what is saved and what is not is said, and he chooses
@@ -163,14 +169,14 @@ async function run(){ if(busy) return; const E=window.MusEng, B=$('phB'); busy=t
     await E.start(); const i=E.info(); if(!i.ready){ r.err=i.net?'لم يكتمل تنزيل المحرك. تأكَّد من الاتصال بالإنترنت.':'لم يستطع المتصفح تشغيله'; }
     else { let k=0; say('أقيس سرعة المحرك…',0.1); r.rtf=await speed(E,()=>say('أقيس سرعة المحرك…',0.1+0.04*++k));
       if(r.rtf<2.5) try{ say('أقيس التصحيح على تلاوة الشيخ الحصري…',0.32); r.live=await listen(E,p=>say('أقيس التصحيح على تلاوة الشيخ الحصري…',0.32+0.6*p)); }catch(e){ r.liveErr=navigator.onLine?'تعذَّر إحضار تلاوة الشيخ':'يحتاج إلى الإنترنت'; console.warn(e); }
-      const j=E.info(); r.open=j.open; r.mem=j.mem; r.riw=j.riw; }
+      const j=E.info(); r.open=j.open; r.mem=j.mem; r.riw=j.riw; r.rate=RATE; }
     LAST=r; try{ localStorage.setItem('mus.phone',JSON.stringify({at:r.at,rtf:r.rtf,open:r.open,mem:r.mem,live:r.live,v:1})); }catch(e){}
     B.innerHTML=table(r)+'<div class="phn">لم يُرسَل شيء من هاتفك. صوِّر هذه الشاشة.</div><div class="pha"><button class="go" id="phR">أعد الاختبار</button></div>'; $('phR').onclick=run;
   }catch(e){ console.warn(e); B.innerHTML='<div class="phh">لم يكتمل الاختبار</div><div class="phn">'+esc(String(e&&e.message||e))+'</div><div class="pha"><button class="go" id="phR">أعد الاختبار</button></div>'; $('phR').onclick=run; }
   finally{ busy=false; draw(); } }
 function open(){ const d=dlg(); if(!d.open) d.showModal(); return run(); }
 function button(){ const g=document.querySelector('#toolsD .tgrid'); if(!g||$('phBtn')) return; const b=document.createElement('button'); b.id='phBtn'; b.type='button'; b.textContent='اختبر هاتفك'; b.onclick=()=>setTimeout(open,30); g.appendChild(b); panel(); }
-window.Phone={later,fetchOk,old,full,strong,behind,open,last:()=>LAST,mode:()=>choose(),before,failed,feeder,used,rate:()=>RATE,little,tight,saveAll(){ LSs('mus.saveAll','1'); },note,progress,clear:()=>{ clearTimeout(stripT); strip(''); },part,openModes,light,slow:+Q.get('slow')||0,none:Q.get('noeng')==='1'};
+window.Phone={opening,fellOk,later,fetchOk,old,full,strong,behind,open,last:()=>LAST,mode:()=>choose(),before,failed,feeder,used,rate:()=>RATE,little,tight,saveAll(){ LSs('mus.saveAll','1'); },note,progress,clear:()=>{ clearTimeout(stripT); strip(''); },part,openModes,light,slow:+Q.get('slow')||0,none:Q.get('noeng')==='1'};
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',button); else button();
 if(/[?&]phone=1/.test(location.search)) addEventListener('load',()=>{ let n=0; const t=setInterval(()=>{ if((window.MusEng&&MusEng.D())||++n>200){ clearInterval(t); open(); } },150); });
 })();
