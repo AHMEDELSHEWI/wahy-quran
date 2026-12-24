@@ -506,7 +506,7 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 <script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=39"></script>
 
 <script src="awjuh.js?v=1"></script><script src="riwaya.js?v=25"></script><script src="natija.js?v=2"></script><script src="mqcut.js?v=4"></script>
-<script src="vec1405.js?v=10"></script><script src="riw1405.js?v=5"></script><script src="wordmap.js?v=51"></script><script src="inkmap.js?v=2"></script><script src="hidemap.js?v=33"></script><script src="riwpage.js?v=22"></script>
+<script src="vec1405.js?v=10"></script><script src="riw1405.js?v=6"></script><script src="wordmap.js?v=51"></script><script src="inkmap.js?v=2"></script><script src="hidemap.js?v=33"></script><script src="riwpage.js?v=22"></script>
 <script src="pageturn.js?v=4"></script><script src="mushafs.js?v=37"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=4"></script>
 <script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=5"></script><script src="sual.js?v=12"></script><script src="adawat.js?v=30"></script><script src="mawdu.js?v=10"></script><script src="nutq.js?v=10"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=5"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
 <script src="wordrules.js?v=5"></script><script src="shafii.js?v=6"></script><script src="cutter.js?v=86"></script>
@@ -1005,6 +1005,8 @@ function mutLine(sd,own,tw,key){ return '<div class="mq">'+Mutashabih.line(sd,ow
 function mutKey(X){ return window.SurahKeys&&SurahKeys.pair(X.here,X.there)||{}; }
 function mutPair(ai,r){ return Mutashabih.around(ai,r.here[0],r.here[1],r.other,r.there[0],r.there[1],3); }
 function placeName(a){ return 'سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); }
+/* the same by the count of the page on the screen, with Hafs's number beside it where the two differ (the books go by Hafs's) */
+function placeHere(a){ const n=AYN(a); return 'سورة '+D.names[a.s-1]+'، الآية '+AR(n)+(n!==a.a?' (وبعدّ حفص '+AR(a.a)+')':''); }
 function placeKey(a,key){ return 'سورة '+(key?SurahKeys.nameHTML(a.s,key):esc(D.names[a.s-1]))+'، الآية '+AR(a.a); }
 let WD=null;
 function wnavNb(a,d){ let i=ayat.indexOf(a)+d; while(i>=0&&i<ayat.length&&!(ayat[i].s>0)) i+=d; return (i>=0&&i<ayat.length)?ayat[i]:null; }
@@ -1012,8 +1014,8 @@ function wnavHTML(a,wi){ const n=mutWords(a).length, P=wnavNb(a,-1), N=wnavNb(a,
   if(wi>0) pw=[a,wi-1]; else if(P) pw=[P,mutWords(P).length-1];
   if(wi<0) nw=[a,0]; else if(wi<n-1) nw=[a,wi+1]; else if(N) nw=[N,0];
   const key=x=>x[0].s+':'+x[0].a, b=(x,lab,sub,side)=>x?'<button class="wn '+side+'" data-nav="'+key(x)+'|'+x[1]+'"><b>'+lab+'</b><span>'+sub+'</span></button>':'<button class="wn '+side+'" disabled><b>'+lab+'</b><span>لا يوجد</span></button>';
-  const ww=x=>'<i class="wq">'+esc(mutWords(x[0])[x[1]])+'</i>'+(x[0]!==a?'<small>'+esc(placeName(x[0]))+'</small>':'');
-  const an=x=>esc((x.s!==a.s?D.names[x.s-1]+' ':'')+AR(x.a));   // one compact row: previous on the right, next on the left
+  const ww=x=>'<i class="wq">'+esc(mutWords(x[0])[x[1]])+'</i>'+(x[0]!==a?'<small>'+esc('سورة '+D.names[x[0].s-1]+'، الآية '+AR(AYN(x[0])))+'</small>':'');
+  const an=x=>esc((x.s!==a.s?D.names[x.s-1]+' ':'')+AR(AYN(x)));   // one compact row: previous on the right, next on the left
   return '<div class="wnav">'+b(P?[P,0]:null,'الآية السابقة',P?an(P):'','r')+b(pw,'الكلمة السابقة',pw?ww(pw):'','r')+b(nw,'الكلمة التالية',nw?ww(nw):'','l')
     +b(N?[N,0]:null,'الآية التالية',N?an(N):'','l')+'</div>'; }
 $('wd').addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-nav]'); if(!b) return; e.stopPropagation(); const [k,w]=b.dataset.nav.split('|'); const t=idx[k]; if(!t) return;
@@ -1022,7 +1024,7 @@ $('wd').addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest
 function openWord(k,wi){
   WD=[k,wi];
   const a=idx[k]; if(!a||a.s===0) return; const ai=ayat.indexOf(a); if(!mutReady){ Mutashabih.build(ayat); mutReady=true; }
-  const words=a.u.split(' '); $('wdT').textContent=(wi>=0?'«'+mutWords(a)[wi]+'» — ':'')+placeName(a); { const rw=rword(a,wi); if(rw) $('wdT').innerHTML='«'+rw+'»، وفي رواية حفص «'+esc(mutWords(a)[wi])+'» — '+esc(placeName(a)); } if(wi>=0&&window.Nutq) $('wdT').insertAdjacentHTML('afterbegin',Nutq.button(k,wi));
+  const words=a.u.split(' '); $('wdT').textContent=(wi>=0?'«'+mutWords(a)[wi]+'» — ':'')+placeHere(a); { const rw=rword(a,wi); if(rw) $('wdT').innerHTML='«'+rw+'»، وفي رواية حفص «'+esc(mutWords(a)[wi])+'» — '+esc(placeHere(a)); } if(wi>=0&&window.Nutq) $('wdT').insertAdjacentHTML('afterbegin',Nutq.button(k,wi));
   let h=''; const SEC={mean:'',qir:'',mut:'',taf:'',dur:''}; let mutN=0;   // his ask (Dec 21): one heading per kind, in order, nothing twice
   const errs=(lastErrs[k]||[]).filter(e=>wi<0||(wordOfChar(a,e.uth[0])<=wi&&wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1))>=wi));
   if(errs.length){ h+='<h3>الخطأ في تلاوتك هنا</h3>'; for(const e of errs){ const x=describe(e); h+='<div class="err'+(e.sev==='red'?'':' yellow')+'"><div><span class="t">'+x.t+'</span>'+(x.r?'<span class="tag">'+esc(x.r)+'</span>':'')+'</div><div>'+esc(x.d)+'</div>'+evidence(e)+'</div>'; } }
@@ -2605,7 +2607,7 @@ function handleStep0(r){
   for(const e of r.events){
     const a=e.ai!=null?TAY[e.ai]:null, k=a?a.s+':'+a.a:'';
     if(e.t==='maybe') LST.textContent='أظن أني وجدت موضعك… استمر في القراءة.';
-    else if(e.t==='located'){ if(a.s>0){ liveTurn(a,false); sel=a; LST.textContent='وجدتك: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a)+'. تابِع القراءة وأنا أتابعك كلمة كلمة.'; } else { PRE[k]={state:'l'}; drawPre(); LST.textContent='أسمع '+preName(a)+'…'; } }
+    else if(e.t==='located'){ if(a.s>0){ liveTurn(a,false); sel=a; LST.textContent='وجدتك: سورة '+D.names[a.s-1]+'، الآية '+AR(AYN(a))+'. تابِع القراءة وأنا أتابعك كلمة كلمة.'; } else { PRE[k]={state:'l'}; drawPre(); LST.textContent='أسمع '+preName(a)+'…'; } }
     else if(e.t==='search') LST.textContent='أبحث عن الموضع الذي تقرؤه…';
     else if(e.t==='nobasmala'){ delete PRE['0:2']; drawPre(); }
     else if(e.t==='lost') LST.textContent='انتقلتَ إلى موضع آخر… أبحث عنه الآن.';
@@ -2621,7 +2623,7 @@ function handleStep0(r){
   if(tr&&r.mode==='track'&&tr.ai>=0&&tr.ai<ayat.length){
     const a=ayat[tr.ai], k=a.s+':'+a.a;
     PScore.track(pageOf(a));
-    if(sel!==a){ liveTurn(a,false); sel=a; LST.textContent='تابِع: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a)+'.'; }
+    if(sel!==a){ liveTurn(a,false); sel=a; LST.textContent='تابِع: سورة '+D.names[a.s-1]+'، الآية '+AR(AYN(a))+'.'; }
     // r.ai: the ayah that this step's place belongs to. At the end of an ayah the follower already stands on the next one, and the end of the first
     // used to be taken as a place in the second, which uncovered it at once (his report Dec 24)
     if(r.events.some(e=>e.t==='located'&&e.g>0)) HOLD=k;
