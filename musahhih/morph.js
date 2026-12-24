@@ -99,19 +99,15 @@ async function mount(el,a,wi,word){ if(!el) return; el.innerHTML='<div class="sm
     +'<div class="small" style="margin-top:6px">المصدر: المدونة القرآنية العربية، corpus.quran.com</div></div>';
   const b=el.querySelector('.mrRoot'); if(b) b.onclick=()=>{ try{ document.getElementById('wd').close(); }catch(e){} open(wd.root); }; }
 
-// ---------- نافذة البحث بالجذر ----------
-function dialog(){ let d=document.getElementById('mrfD'); if(d) return d; try{ window.Adawat&&Adawat.style(); }catch(e){}
-  d=document.createElement('dialog'); d.id='mrfD'; d.className='idx wd adw'; d.setAttribute('aria-label','البحث بالجذر والتحليل الصرفي');
-  d.innerHTML='<div class="top"><b>البحث بالجذر والتحليل الصرفي</b><button class="x">إغلاق</button></div><div class="bd"></div>'; d.querySelector('.x').onclick=()=>d.close(); document.body.appendChild(d); return d; }
+// ---------- البحث بالجذر: يُعرض داخل نافذة البحث الواحدة (adawat.js) ----------
 const POSG={all:'الكل',N:'الأسماء',V:'الأفعال'};
-async function open(q){ const d=dialog(), b=d.querySelector('.bd'); try{ if(!d.open) d.showModal(); }catch(e){ d.setAttribute('open',''); }
-  b.innerHTML='<div class="row"><label class="f">اكتب جذرًا أو كلمة<input type="search" id="mrfQ" placeholder="مثلًا: ع ل م، أو: يعلمون" value="'+esc(q||'')+'"></label></div>'
-    +'<div class="chips" id="mrfP">'+Object.keys(POSG).map(k=>'<button type="button" data-p="'+k+'" aria-pressed="'+(k==='all')+'">'+POSG[k]+'</button>').join('')+'</div>'
-    +'<div id="mrfR" style="margin-top:10px"></div><div class="small" style="margin-top:12px">المصدر: المدونة القرآنية العربية (Quranic Arabic Corpus) الإصدار ٠٫٤، كايس دوكس، corpus.quran.com، برخصة GNU GPL.</div>';
-  const R=b.querySelector('#mrfR'), I=b.querySelector('#mrfQ'); let pf='all', tm=0;
-  R.innerHTML='<div class="small">جارٍ تحميل بيانات الجذور… (أول مرة فقط، ثم تعمل دون إنترنت)</div>';
-  let db; try{ db=await load(); }catch(e){ if(e&&e.message==='old'){ R.innerHTML='<div class="small">يحتاج هذا القسم إلى تحديث '+(window.MusahhihLib?'Android System WebView من المتجر':'المتصفح')+'.</div>'; return; } R.innerHTML='<div class="small">تعذّر تحميل البيانات الآن. تأكد من الاتصال بالإنترنت.</div><button type="button" class="sec" style="margin-top:8px">أعد المحاولة</button>'; R.querySelector('button').onclick=()=>open(I.value); return; }
-  const c=C(), ayat=c.ayat(), find=(s,a)=>ayat.find(x=>x.s===s&&x.a===a);
+function open(q){ window.Adawat.openSearch({mode:'jidhr',q:q||''}); }
+// يكتب نتائج الجذر في الصندوق R؛ set يغيّر ما في خانة البحث، وgo يفتح الآية، وlive يقول هل ما زال هذا البحث هو المطلوب
+async function into(R,q,o){ let pf=(o&&o.pf)||'all', db; const live=(o&&o.live)||(()=>true);
+  if(!DB) R.innerHTML='<div class="small">جارٍ تحميل بيانات الجذور… (أول مرة فقط، ثم تعمل دون إنترنت)</div>';
+  try{ db=await load(); }catch(e){ if(!live()) return; if(e&&e.message==='old'){ R.innerHTML='<div class="small">يحتاج هذا القسم إلى تحديث '+(window.MusahhihLib?'Android System WebView من المتجر':'المتصفح')+'.</div>'; return; } R.innerHTML='<div class="small">تعذّر تحميل البيانات الآن. تأكد من الاتصال بالإنترنت.</div><button type="button" class="sec" data-again style="margin-top:8px">أعد المحاولة</button>'; R.querySelector('button').onclick=e=>{ e.stopPropagation(); into(R,q,o); }; return; }
+  if(!live()) return;
+  const c=C(), find=(s,a)=>c.idx()[s+':'+a];
   const madA=s=>String(s||'').replace(/آ/g,'ءا'), alf=s=>madA(s).replace(/وٰ/g,'ا').replace(/\u0670/g,'ا'),
     LV=[s=>sk(madA(s)), s=>sk(alf(s)).replace(/ا/g,''), s=>sk(alf(s)).replace(/[اء]/g,''), sk2];   // الأقرب رسمًا أولًا: بحروفها كلها، ثم بلا ألف، ثم بلا ألف ولا همزة، ثم بلا حروف المد
   const ixR=i=>{ db.ix=db.ix||[]; if(db.ix[i]) return db.ix[i]; const f=LV[i], M=db.ix[i]=new Map();      // يُبنى مرة واحدة عند أول حاجة إليه
@@ -122,24 +118,22 @@ async function open(q){ const d=dialog(), b=d.querySelector('.bd'); try{ if(!d.o
     return []; }
   function ayahHTML(o){ const a=find(o.s,o.a); if(!a) return ''; const toks=a.u.split(' '); let n=-1;
     return toks.map(tk=>{ if(/^[\u06D6-\u06ED\u06DD]+$/.test(tk)) return esc(tk); n++; return n===o.w?'<mark style="background:#fff2c2;border-radius:4px">'+esc(tk)+'</mark>':esc(tk); }).join(' '); }
-  function show(){ const qs=I.value.trim(); if(!qs){ R.innerHTML='<div class="small">اكتب جذرًا بحروفه، أو كلمة من القرآن لأعرض جذرها ومشتقاته.</div>'; return; }
+  const qs=String(q||'').trim(); if(!qs){ R.innerHTML='<div class="small">اكتب جذرًا بحروفه، أو كلمة من القرآن لأعرض جذرها ومشتقاته.</div>'; return; }
     const rs=rootsFor(qs); if(rs.no!=null){ R.innerHTML='<div class="small">لا جذر لهذه الكلمة في المدونة'+(rs.no?'، فهي '+rs.no:'')+'.</div>'; return; } if(!rs.length){ R.innerHTML='<div class="small">لم أجد جذرًا بهذه الحروف، فجرّب كلمة أخرى من القرآن.</div>'; return; }
     const r=rs[0], RD=db.roots.get(r).disp; let L=db.roots.get(r).filter(o=>pf==='all'||(pf==='V'?o.pos==='V':o.pos!=='V'));
     const byLem=new Map(); L.forEach(o=>{ const k=o.lem||'—'; if(!byLem.has(k)) byLem.set(k,[]); byLem.get(k).push(o); });
     const surs=new Set(L.map(o=>o.s)).size;
-    let h=(rs.length>1?'<div class="chips" style="margin-bottom:8px">'+rs.slice(0,6).map(x=>'<button type="button" data-r="'+esc(db.roots.get(x).disp)+'" aria-pressed="'+(x===r)+'">'+esc(spaced(db.roots.get(x).disp))+'</button>').join('')+'</div>':'')
+    let h='<div class="chips" style="margin-bottom:8px">'+Object.keys(POSG).map(k=>'<button type="button" data-p="'+k+'" aria-pressed="'+(k===pf)+'">'+POSG[k]+'</button>').join('')+'</div>'+(rs.length>1?'<div class="chips" style="margin-bottom:8px">'+rs.slice(0,6).map(x=>'<button type="button" data-r="'+esc(db.roots.get(x).disp)+'" aria-pressed="'+(x===r)+'">'+esc(spaced(db.roots.get(x).disp))+'</button>').join('')+'</div>':'')
       +'<div class="card" style="border:1px solid var(--line);border-radius:14px;padding:10px 12px"><div style="font-size:22px;font-weight:700;color:var(--green)">الجذر '+esc(spaced(RD))+'</div>'
       +'<div>ورد '+cnt(L.length,'mara')+' في '+cnt(surs,'sura')+'، في '+cnt(byLem.size,'sigha')+'.</div></div>';
     [...byLem.entries()].sort((x,y)=>y[1].length-x[1].length).forEach(([lem,os])=>{
       h+='<details class="res" style="cursor:default"><summary style="cursor:pointer"><span class="q" style="font-family:\'Amiri Quran Local\',serif;font-size:22px">'+esc(lem)+'</span> <span class="small">('+cnt(os.length,'mara')+')</span></summary>'
         +os.slice(0,150).map(o=>'<div role="button" class="res" data-s="'+o.s+'" data-a="'+o.a+'"><div class="q" style="font-family:\'Amiri Quran Local\',serif">'+ayahHTML(o)+'</div><div class="p">سورة '+esc(c.D().names[o.s-1])+'، الآية '+AR(o.a)+'</div></div>').join('')
         +(os.length>150?'<div class="small">وغيرها '+(m=>m===1?'موضع واحد':m===2?'موضعان':AR(m)+(m%100>=3&&m%100<=10?' مواضع':m%100>10?' موضعًا':' موضع'))(os.length-150)+'.</div>':'')+'</details>'; });
-    R.innerHTML=h; }
-  b.oninput=e=>{ if(e.target.id==='mrfQ'){ clearTimeout(tm); tm=setTimeout(show,250); } };
-  b.onclick=e=>{ const p=e.target.closest('[data-p]'); if(p){ pf=p.dataset.p; b.querySelectorAll('#mrfP button').forEach(x=>x.setAttribute('aria-pressed',x===p)); show(); return; }
-    const rr=e.target.closest('[data-r]'); if(rr){ I.value=rr.dataset.r; show(); return; }
-    const res=e.target.closest('.res[data-s]'); if(res){ const a=find(+res.dataset.s,+res.dataset.a); if(a){ d.close(); c.select(a); } } };
-  show(); }
+    R.innerHTML=h+'<div class="small" style="margin-top:12px">المصدر: المدونة القرآنية العربية (Quranic Arabic Corpus) الإصدار ٠٫٤، كايس دوكس، corpus.quran.com، برخصة GNU GPL.</div>';
+  R.querySelectorAll('[data-p]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); into(R,q,Object.assign({},o,{pf:x.dataset.p})); });
+  R.querySelectorAll('[data-r]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); o.set(x.dataset.r); });
+  R.querySelectorAll('.res[data-s]').forEach(x=>x.onclick=e=>{ e.stopPropagation(); const a=find(+x.dataset.s,+x.dataset.a); if(a) o.go(a); }); }
 
-return {load,mount,open,describe,ar,parse,rk,sk};
+return {load,mount,open,into,describe,ar,parse,rk,sk};
 })();
