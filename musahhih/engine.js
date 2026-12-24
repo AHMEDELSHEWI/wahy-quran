@@ -998,7 +998,7 @@
   async function look(ay, g0, audio, run, vocab, slow, read) { let cut = null, part = ay, us = 0;
     if (read && read.g1 > 0) { part = sliceAyah(ay, read.g1); const m = part.m; if (!m.length || read.g1 <= (g0 || 0)) return null; us = ay.u.lastIndexOf(' ', m[m.length - 1]) + 1; let e = ay.u.indexOf(' ', us); if (e < 0) e = ay.u.length; cut = e - 1; }
     let o = await inferLong(audio, run), again = false; const P = await onePass(part, g0 || 0, audio, o, run, vocab); if (P) { audio = P.audio; o = P.o; g0 = P.g0; again = true; }
-    let v = slow || audio.length > 25 * SR ? recheck(part, g0 || 0, o.lp, o.T, o.V, vocab, cut) : await secondHearing(part, g0 || 0, audio, o, run, vocab, cut); if (!v) return null;
+    let v = slow ? recheck(part, g0 || 0, o.lp, o.T, o.V, vocab, cut) : await secondHearing(part, g0 || 0, audio, o, run, vocab, cut); if (!v) return null;
     if (read && read.mid) { const f = v.filter(e => !e.uth || e.uth[1] <= us); f.quality = v.quality; f.tm = v.tm; v = f; }
     if (P) v = keepSeams(ay, v, P.seams);
     v.audio = audio; v.g0 = g0 || 0; v.again = again; v.times = wordTimes(part, g0 || 0, v.tm); return v; }
@@ -1014,14 +1014,27 @@
     const G = chunk(ay.p), part = g0 > 0 ? subAyah(ay, g0, G.length, G) : ay; if (part.r.length !== tm.groups.length) return out;
     const wi = c => { let n = 0; for (let i = 0; i < c; i++) if (ay.u[i] === ' ') n++; return n; };
     tm.groups.forEach((g, k) => { const on = tm.onset(k), w = wi(part.m[tm.gStart[k]]); if (on < 0) return; const t0 = Math.max(0, on * 0.02 - 0.4), t1 = Math.max(t0, (on + tm.dur(k)) * 0.02 - 0.4); if (!out[w]) out[w] = [t0, t1]; else out[w][1] = t1; }); return out; }
-  // a red mistake is heard once more, the same sound a little slower and lower: the model's own slips change with it, the reader's do not.
-  // Only what is heard both times stays red; the rest becomes "check". (listen lab, Dec 23: 159 learners, false red 3.1 → 2.4 in 100 words, with echo and noise 6.0 → 4.7)
+  // a red mistake is heard twice more: the same sound a little slower and lower, then a little faster and higher. The model's own slips change with
+  // it, the reader's do not. Only what is judged wrong all three times stays red; the rest becomes "check", listed after the reading and never coloured.
+  // (his report Dec 24, an ijaza holder told he had mistakes by the hundreds; 159 learners: false red 2.4 → 1.4 in 100 words, with echo 3.2 → 1.7, with
+  // more echo and noise 4.7 → 2.0; the letter slips no longer red are all still listed.) A long ayah, which used to be heard once only, is heard again
+  // around each red place: from three words before it to three words after it.
+  function stretch(audio, r) { const n = Math.floor(audio.length / r), z = new Float32Array(n); for (let i = 0; i < n; i++) { const q = i * r, a = Math.floor(q), f = q - a; z[i] = audio[a] * (1 - f) + (audio[a + 1] || 0) * f; } return z; }
+  async function hearAgain(ay, g0, audio, r, run, vocab, cut, v) {
+    if (audio.length <= 25 * SR) { const o = await inferLong(stretch(audio, r), run); return recheck(ay, g0, o.lp, o.T, o.V, vocab, cut); }
+    const W = []; { let a = 0; for (const w of ay.u.split(' ')) { W.push([a, a + w.length]); a += w.length + 1; } } const at = p => { let i = 0; while (i < W.length - 1 && p > W[i][1]) i++; return i; };
+    const t = v.wt || (v.wt = wordTimes(ay, g0, v.tm)), have = t.map((x, i) => x ? i : -1).filter(i => i >= 0); if (have.length < 8) return null;
+    const lo = have[0], hi = have[have.length - 1], R = []; for (const e of v) if (e.sev === 'red' && e.uth) { const a = Math.max(lo, at(e.uth[0]) - 3), b = Math.min(hi, at(e.uth[1] - 1) + 3), L = R[R.length - 1]; if (L && a <= L[1] + 1) L[1] = Math.max(L[1], b); else R.push([a, b]); }
+    const G = chunk(ay.p), st = [0]; G.forEach(g => st.push(st[st.length - 1] + g.length)); const out = [];
+    for (let [a, b] of R) { while (a > lo && !t[a]) a--; while (b < hi && !t[b]) b++; const x0 = a === lo ? 0 : Math.max(0, t[a][0] - 0.12), x1 = b === hi ? audio.length / SR : t[b][1] + 0.25, z = audio.slice(Math.round(x0 * SR), Math.round(x1 * SR)); if (z.length < SR) continue;
+      let ga = a === lo ? g0 : G.findIndex((g, i) => ay.m[st[i]] >= W[a][0]), gb = b === W.length - 1 ? G.length : G.findIndex((g, i) => ay.m[st[i]] >= W[b][1]); if (gb < 0) gb = G.length; if (ga < 0 || gb - ga < 4) continue;
+      const o = await inferLong(stretch(z, r), run), w = recheck(gb < G.length ? sliceAyah(ay, gb) : ay, ga, o.lp, o.T, o.V, vocab, b === W.length - 1 ? cut : W[b][1] - 1); if (w) out.push(...w); }
+    return out; }
   async function secondHearing(ay, g0, audio, o, run, vocab, cut) {
-    const v = recheck(ay, g0, o.lp, o.T, o.V, vocab, cut); if (!v || !v.some(e => e.sev === 'red' && e.uth)) return v;
-    const r = 0.93, n = Math.floor(audio.length / r), z = new Float32Array(n); for (let i = 0; i < n; i++) { const q = i * r, a = Math.floor(q), f = q - a; z[i] = audio[a] * (1 - f) + (audio[a + 1] || 0) * f; }
-    let w = null; try { const o2 = await inferLong(z, run); w = recheck(ay, g0, o2.lp, o2.T, o2.V, vocab, cut); } catch (e) { return v; } if (!w) return v;
-    for (const e of v) if (e.sev === 'red' && e.uth && !w.some(x => x.uth && x.uth[0] <= e.uth[1] + 1 && x.uth[1] >= e.uth[0] - 1)) { e.sev = 'yellow'; e.once = 1; }
+    const v = recheck(ay, g0, o.lp, o.T, o.V, vocab, cut); if (!v) return v; const red = () => v.some(e => e.sev === 'red' && e.uth), long = audio.length > 25 * SR;
+    for (const r of [0.93, 1.08]) { if (!red()) break; let w = null; try { w = await hearAgain(ay, g0, audio, r, run, vocab, cut, v); } catch (e) { w = null; } if (!w) continue;
+      for (const e of v) if (e.sev === 'red' && e.uth && !w.some(x => x.uth && (x.sev === 'red' || (long && e.kind === 'madd')) && x.uth[0] <= e.uth[1] + 1 && x.uth[1] >= e.uth[0] - 1)) { e.sev = 'yellow'; e.once = 1; } }
     return v;
   }
-  root.Engine = { VERSION: 38, passes, pickPasses, onePass, look, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 39, stretch, hearAgain, passes, pickPasses, onePass, look, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

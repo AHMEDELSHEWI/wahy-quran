@@ -64,7 +64,7 @@ function table(r){ const d=r.dev, row=(a,b)=>b?'<div class="phr"><span>'+a+'</sp
    +row('الوضع المختار',esc(plan(r)[0])); }
 // ---------- the way of working ----------
 const Q=new URLSearchParams(location.search), LSg=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, LSs=(k,v)=>{ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v); }catch(e){} };
-const NAMES={live:['الكامل، يصحّح وأنت تقرأ','يظهر الخطأ بعد الكلمة مباشرة'],after:['بعد القراءة','يظهر التصحيح حين تقف، وبالدقة نفسها'],light:['الخفيف، بلا تصحيح','تسمع نفسك والشيخ، وتقارن بأذنك']};
+const NAMES={live:['الكامل، يصحّح وأنت تقرأ','يظهر الخطأ عند تمام الآية'],after:['بعد القراءة','يظهر التصحيح حين تقف، وبالدقة نفسها'],light:['الخفيف، بلا تصحيح','تسمع نفسك والشيخ، وتقارن بأذنك']};
 // seconds of work for one second of sound: measured on every use of the engine, kept for the next opening
 let RATE=+LSg('mus.rate')||0, seenN=0; const LIVE_MAX=0.36;   // following him and judging each ayah whole cost about 3 seconds of listening for a second read (pace.js, Dec 24: 34 ayat, 16 minutes): above this the phone falls further and further behind
 function used(ms,T){ const x=ms/(T*10); if(!(x>0)||T<150) return; seenN++; RATE=RATE?RATE*0.8+x*0.2:x; if(seenN===3||seenN%25===0) LSs('mus.rate',RATE.toFixed(3)); }
@@ -153,7 +153,7 @@ const f0={};
 
 // ---------- the choice, always at hand: الإعدادات ← التسميع والتصحيح ← وضع التسميع ----------
 function body(nm){ const w=LSg('mus.mode')||'auto';
-  const cost={live:RATE>LIVE_MAX?'يتأخر في هاتفك كثيرًا عن قراءتك':RATE>0.22?'يتأخر في هاتفك ثانية إلى ثلاث':'يظهر الخطأ بعد الكلمة مباشرة',after:RATE>LIVE_MAX?'الدقة كاملة، والانتظار نحو '+mins(waitFor(RATE))+' لكل دقيقة':'الدقة كاملة، ويظهر الخطأ حين تقف',light:'لا يخبرك بالخطأ. للهاتف الذي لا يشغّل المحرك'};
+  const cost={live:RATE>LIVE_MAX?'يتأخر في هاتفك كثيرًا عن قراءتك':RATE>0.22?'يظهر الخطأ بعد تمام الآية بقليل':'يظهر الخطأ عند تمام الآية',after:RATE>LIVE_MAX?'الدقة كاملة، والانتظار نحو '+mins(waitFor(RATE))+' لكل دقيقة':'الدقة كاملة، ويظهر الخطأ حين تقف',light:'لا يخبرك بالخطأ. للهاتف الذي لا يشغّل المحرك'};
   const row=(k,t,x)=>'<label class="phm"><input type="radio" name="'+nm+'" value="'+k+'"'+(w===k?' checked':'')+'><span><b>'+t+'</b><small>'+x+'</small></span></label>';
   return row('auto','تلقائي','يختار البرنامج ما يناسب هاتفك، واختار الآن: '+NAMES[auto(RATE)][0])+['live','after','light'].map(k=>row(k,NAMES[k][0],cost[k])).join('')+(RATE?'<div class="phn">'+(RATE<1?'هاتفك أسرع من الصوت '+cnt(Math.max(1,Math.round(1/RATE)),'مرة واحدة','مرتين','مرات','مرة'):'هاتفك أبطأ من سرعة القراءة')+'.</div>':''); }
 let PANEL=null; function draw(){ if(PANEL&&PANEL.isConnected) PANEL.innerHTML=body('phmode'); const d=$('phMB'); if(d) d.innerHTML=body('phmode2'); }
