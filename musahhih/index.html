@@ -2503,15 +2503,16 @@ function handleStep(r){
         if(a.a===2){ const s2=e.basmFor>=0&&TAY[e.basmFor]?TAY[e.basmFor].s:null; if(s2) BSTATE[s2]=st; }
         drawPre(); } }
   }
-  if(tr&&r.mode==='track'&&tr.ai>=ayat.length&&TAY[tr.ai]){ const a=TAY[tr.ai], k=a.s+':'+a.a; if(!PRE[k]||PRE[k].state!=='l'){ if(!PRE[k]) { PRE[k]={state:'l'}; drawPre(); } } if(r.upto!=null) doneUpto[k]=Math.max(doneUpto[k]||0,r.shown||r.upto||0); }
+  if(tr&&r.mode==='track'&&tr.ai>=ayat.length&&TAY[tr.ai]){ const a=TAY[tr.ai], k=a.s+':'+a.a; if(!PRE[k]||PRE[k].state!=='l'){ if(!PRE[k]) { PRE[k]={state:'l'}; drawPre(); } } if(r.upto!=null&&r.ai===tr.ai) doneUpto[k]=Math.max(doneUpto[k]||0,r.shown||r.upto||0); }
   if(tr&&r.mode==='track'&&tr.ai>=0&&tr.ai<ayat.length){
     const a=ayat[tr.ai], k=a.s+':'+a.a;
     PScore.track(pageOf(a));
     if(sel!==a){ liveTurn(a,false); sel=a; $('lst').textContent='تابِع: سورة '+D.names[a.s-1]+'، الآية '+AR(a.a)+'.'; }
-    // a page that is hidden shows only what was heard: never more on a jump the tracker has not confirmed, and never less afterwards
+    // r.ai: the ayah that this step's place belongs to. At the end of an ayah the follower already stands on the next one, and the end of the first
+    // used to be taken as a place in the second, which uncovered it at once (his report Dec 24)
     if(r.events.some(e=>e.t==='located'&&e.g>0)) HOLD=k;
     if(HOLD===k&&r.events.some(e=>e.t==='commit'&&TAY[e.ai]===a&&e.to>e.from)) HOLD=null;
-    if(r.upto!=null&&HOLD!==k) doneUpto[k]=Math.max(doneUpto[k]||0,r.shown||r.upto||0);
+    if(r.upto!=null&&r.ai===tr.ai&&HOLD!==k) doneUpto[k]=Math.max(doneUpto[k]||0,r.shown||r.upto||0);
     Tas.watch(a,doneUpto[k]);
   }
   if(r.lag!=null&&live){ live.lags.push(r.lag+0.5); if(live.lags.length>8) live.lags.shift();
