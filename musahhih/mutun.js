@@ -21,7 +21,7 @@ const CSS=`
 .fw .mV{font-size:14px;color:var(--soft);line-height:1.7}.fw .mE{direction:ltr;text-align:left;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#24403a;margin:4px 0 2px}
 .fw .mN{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.7;margin:6px 0 2px;padding:6px 10px;border:1px solid #e2c36b;border-radius:10px;background:#fff;color:var(--ink);resize:none;overflow:hidden}
 .fw .sh canvas{display:block;height:auto;max-width:100%}.fw .sh.hid canvas{visibility:hidden}.fw .sh.im{line-height:0;padding:0}.fw .sh.im.a canvas{margin-inline-start:auto}
-.fw .sh .w.x{color:transparent;background:#e6efe9;border-radius:6px;cursor:pointer;user-select:none}
+.fw .sh .w.x{color:transparent;background:linear-gradient(#dfebe4,#dfebe4) center/100% 56% no-repeat;cursor:pointer;user-select:none}
 .fw .mG{display:flex;align-items:center;gap:8px;font-size:16px}.fw .mG .sp{flex:1}.fw .mG button{font:inherit;font-size:20px;line-height:1;width:40px;height:36px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}.fw .mG b{min-width:62px;text-align:center}
 .fw .mC{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}.fw .mC .sh{font-size:23px}
 .fw .mS{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0 0}.fw .mS.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.fw .mS button{font:inherit;font-size:14.5px;min-height:38px;padding:2px;border-radius:10px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35;white-space:nowrap}.fw .mS button[aria-pressed=true]{background:#e3f1e8;border-color:var(--green);font-weight:700}

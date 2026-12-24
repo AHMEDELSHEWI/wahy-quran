@@ -1,5 +1,5 @@
 // فوائد من البرامج القرآنية الأخرى (طلب الشيخ أحمد، ٢١ ديسمبر ٢٠٢٦): أُعيد بناء الفكرة لا نقل المحتوى.
-// ١) متون التجويد والقراءات (كبرنامج «متون»): الشاطبية والدرة والطيبة والجزرية والتحفة من المكتبة الشاملة، للقراءة والحفظ والمراجعة.
+// ١) متون التجويد والقراءات (كبرنامج «متون»): في ملف mutun.js، ويُفتح من هنا.
 // ٢) خطة الحفظ والمراجعة (كبرنامج «مُفصّل» و«بركة»): مقدار وأيام وتاريخ ختام، من الأول أو من الآخر، مراجعة قريبة وبعيدة، وتأجيل يعيد الجدولة.
 // ٣) الإذاعات ومكتبة القرّاء (كإذاعة القرآن الكريم وTvQuran والمنشاوي): بث مباشر وسور كاملة من mp3quran.net، بلا إعلانات.
 // ٤) معاني الكلمات: تعلّم واختبر (كبرنامج «غريب»): مراحل لكل سورة، بطاقات ثم أسئلة، ومراجعة ما أخطأت فيه.
@@ -114,102 +114,10 @@ function toast(t){ let el=document.getElementById('fwToast'); if(!el){ style(); 
   const h=[...document.querySelectorAll('dialog[open]')].pop()||document.body; if(el.parentNode!==h) h.appendChild(el);   // داخل الورقة المفتوحة وإلا اختفت وراءها
   el.textContent=t; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,3500); }
 
-// =====================================================================
-// ١) متون التجويد والقراءات
-// =====================================================================
-const MATN=[
-  {k:'shatibiyya',t:'الشاطبية',d:'حرز الأماني ووجه التهاني في القراءات السبع، للإمام الشاطبي'},
-  {k:'durrah',t:'الدرة المضية',d:'في القراءات الثلاث المتممة للعشر، لابن الجزري'},
-  {k:'tayyiba',t:'طيبة النشر',d:'في القراءات العشر، لابن الجزري'},
-  {k:'jazariyya',t:'المقدمة الجزرية',d:'فيما يجب على قارئ القرآن أن يعلمه، لابن الجزري'},
-  {k:'tuhfa',t:'تحفة الأطفال',d:'في تجويد القرآن، للجمزوري'}];
-const MT={};   // النصوص المحمّلة
-async function loadMatn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=4'); if(!r.ok) throw new Error('http '+r.status);
-  const j=await r.json(); let n=0; j.flat=[]; j.chapters.forEach((c,ci)=>{ c.t=String(c.t).replace(/\s*\([٠-٩0-9]+\)\s*/g,' ').replace(/\s+:\s+/,'، ').replace(/^\s*[ًٌٍَُِّْ]+/,'').trim(); c.from=n+1; c.b.forEach(b=>{ n++; j.flat.push({n,ci,s:b[0],a:b[1]}); }); c.to=n; }); MT[k]=j; return j; }
-const mst=()=>LS.get('mus.mutun',{mem:{},mode:'r',cur:{}});
-const IV=[1,2,4,8,16,32,64];   // أيام المراجعة بعد كل تذكّر
-function memOf(k){ const s=mst(); return s.mem[k]||{}; }
-function setMem(k,n,v){ const s=mst(); s.mem[k]=s.mem[k]||{}; if(v) s.mem[k][n]=v; else delete s.mem[k][n]; LS.set('mus.mutun',s); }
-function dueList(k){ const m=memOf(k), t=new Date().setHours(23,59,59,999); return Object.keys(m).map(Number).filter(n=>(m[n].due||0)<=t).sort((a,b)=>a-b); }
-
+// ١) المتون في ملفها mutun.js
+const openMutun=(k,n)=>{ if(window.Mutun) Mutun.open(k,n); };
 // تعذّر التحميل: الجملة ومعها زر يعيد المحاولة
 function failed(b,t,again,back){ b.innerHTML='<div class="small">'+t+' تأكد من الاتصال بالإنترنت.</div><div class="row"><button type="button" class="sec">أعد المحاولة</button>'+(back?'<button type="button" class="sec">'+back[0]+'</button>':'')+'</div>'; const B=b.querySelectorAll('.row button'); B[0].onclick=again; if(back) B[1].onclick=back[1]; }
-async function openMutun(k,n){ const d=dialog('fwMutun','متون التجويد والقراءات'), b=d.querySelector('.bd'); show(d);
-  if(!k){ b.innerHTML='<div class="small">نصوص المنظومات كما في المكتبة الشاملة، تقرؤها بيتًا بيتًا، وتحفظها بإخفاء شطر أو بيت، وتراجع ما حفظته في مواعيد متباعدة.</div><div class="lst" style="margin-top:10px"></div>';
-    const L=b.querySelector('.lst');
-    MATN.forEach(m=>{ const bt=document.createElement('button'); const mm=Object.keys(memOf(m.k)).length, du=dueList(m.k).length;
-      bt.innerHTML='<b>'+esc(m.t)+'</b><small>'+esc(m.d)+'</small><small>'+(mm?'حفظت '+cnt(mm,'bayt',1)+(du?'، وللمراجعة اليوم '+cnt(du,'bayt'):''):'لم تحفظ منها شيئًا بعد')+'</small>';
-      bt.onclick=()=>openMutun(m.k); L.appendChild(bt); });
-    return; }
-  b.innerHTML='<div class="small">جارٍ تحميل النص…</div>';
-  let j; try{ j=await loadMatn(k); }catch(e){ failed(b,'تعذّر تحميل النص الآن.',()=>openMutun(k,n),['→ المتون',()=>openMutun()]); return; }
-  const meta=MATN.find(x=>x.k===k), s=mst(); if(k==='tayyiba'&&!s.t2&&j.chapters.length>63){ if(s.cur&&s.cur.tayyiba>=11) s.cur.tayyiba++; s.t2=1; LS.set('mus.mutun',s); }   /* the Tayyiba's sakt bab is now a chapter of its own, the twelfth: a chapter saved by its number moves with it */
-  let ci=Math.min(s.cur[k]||0,j.chapters.length-1); if(n){ const f=j.flat[n-1]; if(f) ci=f.ci; }
-  let mode=s.mode||'r', q='', rev=false, qn=80;
-  const head=()=>'<div class="row" style="margin-top:0"><button class="sec" data-a="back">→ المتون</button><b style="font-size:19px;color:var(--green)">'+esc(meta.t)+'</b></div>'
-    +'<div class="small">'+esc(j.author||'')+'، وعدد أبياتها '+AR(j.flat.length)+(k==='durrah'?' (وعدَّها الناظم ٢٤٠ بحساب الجُمَّل في البيت ٢٣٥)':'')+'.'+' المصدر: '+esc(j.source||'المكتبة الشاملة')+'.</div>'
-    +'<div class="row"><label class="f">الباب<select data-a="ch">'+j.chapters.map((c,i)=>'<option value="'+i+'"'+(i===ci?' selected':'')+'>'+esc(c.t)+' ('+AR(c.from)+'–'+AR(c.to)+')</option>').join('')+'</select></label>'
-    +'<label class="f">ابحث في الأبيات<input type="search" data-a="q" placeholder="كلمة من البيت أو رقمه" value="'+esc(q)+'"></label></div>'
-    +'<div class="chips" data-a="mode">'+[['r','قراءة'],['a','أخفِ الشطر الثاني'],['s','أخفِ الشطر الأول'],['b','أخفِ البيت كله']].map(x=>'<button type="button" data-m="'+x[0]+'" aria-pressed="'+(mode===x[0]&&!rev)+'">'+x[1]+'</button>').join('')
-    +'<button type="button" data-m="rev" aria-pressed="'+rev+'">المراجعة ('+AR(dueList(k).length)+')</button></div>'
-    +'<div class="small" style="margin-top:6px">'+(mode==='r'||rev?'':'اضغط على الشطر المخفي لتراه، ثم علّم البيت «حفظته» إذا أتقنته.')+'</div>';
-  const mem=()=>memOf(k);
-  // (his words Dec 22: «متن الشاطبية أحمد الشافعي صوت على جهازي») the matn in his own file, shafii.js; without a file, each bayt opens the published recording at its second
-  const SH=k==='shatibiyya'&&window.Shafi?window.Shafi:null; if(SH){ SH.style(); try{ await SH.data(); }catch(e){} }
-  const sndHead=()=>{ if(!SH) return ''; const w=SH.busy(), c=SH.cur(), ch=j.chapters[ci], all=c&&c.id==='bab'; if(w) return '<div class="shS" role="status">'+esc(w)+'</div>';
-    if(!SH.have()) return '<div class="row"><button class="sec" data-a="spick">اختر ملف المتن بصوت أحمد الشافعي من جهازك</button></div>';
-    return '<div class="row"><button class="pri" data-a="sbab">'+(all?'■ إيقاف':'▶ اسمع الباب كله')+'</button><button class="sec" data-a="spick">تغيير الملف</button><button class="sec" data-a="sdrop">إزالة الملف</button></div><div class="shS">بصوت أحمد الشافعي من ملفك. '+esc(SH.state())+'</div>'; };
-  const sndRow=n=>{ if(!SH) return ''; if(!SH.have()){ const h=SH.yt(n); return h?h.replace(/<span class="small">[\s\S]*?<\/span>/,'').replace('class="play" style="','class="shY" style="').replace('margin-top:4px',''):''; } const c=SH.cur(), on=c&&c.id==='b'+n; return '<button data-a="snd" aria-pressed="'+!!on+'">'+(on?(c.wait?'… لحظة':'■ إيقاف'):'▶ اسمع')+'</button>'; };
-  const sndPaint=()=>{ if(!SH) return; const x=b.querySelector('[data-snd]'); if(x) x.innerHTML=sndHead(); b.querySelectorAll('.bt[data-n]').forEach(e=>{ const q=e.querySelector('.sndw'); if(q){ const h=sndRow(+e.dataset.n); if(q._h!==h){ q._h=h; q.innerHTML=h; } } }); };
-  if(SH){ if(d._snd) document.removeEventListener('shafi',d._snd); d._snd=()=>{ if(b.querySelector('[data-snd]')) sndPaint(); }; document.addEventListener('shafi',d._snd); }
-  const sndStep=n=>{ b.querySelectorAll('.bt.now').forEach(e=>e.classList.remove('now')); const e=n&&b.querySelector('.bt[data-n="'+n+'"]'); if(e){ e.classList.add('now'); e.scrollIntoView({block:'center',behavior:'smooth'}); } };
-  const hidS=f=>mode==='s'||mode==='b', hidA=f=>mode==='a'||mode==='b';
-  const row=(f,hs,ha)=>{ const m=mem()[f.n];
-    return '<div class="bt" data-n="'+f.n+'"><div class="h"><span class="n'+(m?' m':'')+'">'+AR(f.n)+'</span><span class="sp"></span>'+(SH?'<span class="sndw">'+sndRow(f.n)+'</span>':'')+'<button data-a="mem">'+(m?'✓ حفظته':'حفظته')+'</button><button data-a="cp">نسخ</button>'+(window.TafScan&&TafScan.hasSharh&&TafScan.hasSharh(k)?'<button data-a="shr">الشرح</button>':'')+'</div>'
-      +'<div class="sh'+(hs?' hid':'')+'">'+esc(f.s)+'</div>'+(f.a?'<div class="sh a'+(ha?' hid':'')+'">'+esc(f.a)+'</div>':'')+'</div>'; };
-  function body(){ let h='';
-    if(rev){ const du=dueList(k);
-      if(!du.length) return '<div class="card">لا أبيات للمراجعة اليوم. احفظ أبياتًا جديدة، وستعود إليك هنا بعد يوم، ثم يومين، ثم أربعة، وهكذا.</div>';
-      const f=j.flat[du[0]-1];
-      return '<div class="card"><h4>بيت '+AR(f.n)+' من '+esc(j.chapters[f.ci].t)+'</h4><div class="small">بقي للمراجعة اليوم '+cnt(du.length,'bayt')+'. اقرأ الشطر الأول، وتذكّر الثاني، ثم اضغط عليه لتتأكد.</div>'
-        +'<div class="sh">'+esc(f.s)+'</div><div class="sh a hid">'+esc(f.a)+'</div>'
-        +'<div class="row"><button class="pri" data-a="ok" data-n="'+f.n+'">تذكّرته</button><button class="sec" data-a="no" data-n="'+f.n+'">نسيته</button></div></div>'; }
-    if(q){ const qq=strip(q).trim(), num=+String(q).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-      const hits=num?j.flat.filter(f=>f.n===num):j.flat.filter(f=>strip(f.s+' '+f.a).includes(qq));
-      h+='<div class="small">'+(hits.length?'وجدت '+cnt(hits.length,'bayt',1)+'.':num?'لا بيت بهذا الرقم في هذا المتن، وعدد أبياته '+AR(j.flat.length)+'.':'لم أجد بيتًا فيه هذه الكلمة.')+'</div>';
-      hits.slice(0,qn).forEach(f=>{ h+='<div class="small" style="margin-top:8px">'+esc(j.chapters[f.ci].t)+'</div>'+row(f,false,false); }); if(hits.length>qn) h+='<div class="row"><button class="sec" data-a="qmore">اعرض بقية الأبيات ('+AR(hits.length-qn)+')</button></div>'; return h; }
-    const c=j.chapters[ci]; h+='<div class="ct">'+esc(c.t)+'</div>';
-    j.flat.filter(f=>f.ci===ci).forEach(f=>{ h+=row(f,hidS(f),hidA(f)); });
-    h+='<div class="row">'+(ci>0?'<button class="sec" data-a="prev">الباب السابق</button>':'')+(ci<j.chapters.length-1?'<button class="sec" data-a="next">الباب التالي</button>':'')+'</div>';
-    return h; }
-  function draw(keepQ){ if(SH&&SH.cur()&&!keepQ) SH.stop(); b.innerHTML=head()+(SH?'<div data-snd>'+sndHead()+'</div>':'')+'<div class="mb">'+body()+'</div>'; const s=mst(); s.cur[k]=ci; s.mode=mode; LS.set('mus.mutun',s);
-    if(keepQ){ const i=b.querySelector('[data-a=q]'); i.focus(); try{ i.setSelectionRange(i.value.length,i.value.length); }catch(e){} }
-    if(n){ const el=b.querySelector('.bt[data-n="'+n+'"]'); if(el){ el.scrollIntoView({block:'center'}); el.style.background='#fffbea'; } n=0; } }
-  b.oninput=e=>{ if(e.target.dataset.a==='q'){ q=e.target.value; qn=80; rev=false; const mb=b.querySelector('.mb'); mb.innerHTML=body(); } };
-  b.onchange=e=>{ if(e.target.dataset.a==='ch'){ ci=+e.target.value; q=''; rev=false; draw(); d.querySelector('.bd').scrollTop=0; } };
-  b.onclick=e=>{ const t=e.target;
-    if(t.classList.contains('hid')){ t.classList.remove('hid'); return; }
-    const a=t.closest('[data-a],[data-m]'); if(!a) return;
-    if(a.dataset.m){ if(a.dataset.m==='rev') rev=!rev; else { mode=a.dataset.m; rev=false; } q=''; draw(); return; }
-    const bt=a.closest('.bt'), nn=+(a.dataset.n||(bt&&bt.dataset.n));
-    switch(a.dataset.a){
-      case 'back': if(SH) SH.stop(); openMutun(); break;
-      case 'snd': { const c=SH.cur(); if(c&&c.id==='b'+nn) SH.stop(); else SH.play(nn,nn,b,n=>{ b.querySelectorAll('.bt.now').forEach(e=>e.classList.remove('now')); const e=n&&b.querySelector('.bt[data-n="'+n+'"]'); if(e) e.classList.add('now'); },'b'+nn); break; }
-      case 'sbab': { const c=SH.cur(), h=j.chapters[ci]; if(c&&c.id==='bab') SH.stop(); else SH.play(h.from,h.to,b,sndStep,'bab'); break; }
-      case 'qmore': { qn+=200; const mb=b.querySelector('.mb'); mb.innerHTML=body(); break; }
-      case 'spick': SH.pick(); break;
-      case 'sdrop': if(confirm('يُزال الملف من البرنامج وحده، ويبقى أصله في جهازك. أتريد إزالته؟')) SH.drop(); break;
-      case 'prev': ci--; draw(); b.parentNode.scrollTop=0; break;
-      case 'next': ci++; draw(); b.parentNode.scrollTop=0; break;
-      case 'mem': { const m=mem()[nn]; setMem(k,nn,m?null:{box:0,due:Date.now()+DAY,at:Date.now()}); const mb=b.querySelector('.mb'), top=d.scrollTop; mb.innerHTML=body(); d.scrollTop=top; break; }
-      // (the commentary's own scanned page at this bayt, tafscan.js; a second press puts it away)
-      case 'shr': { const o=bt.querySelector('bayt-sharh'); if(o) o.remove(); else { const x=document.createElement('bayt-sharh'); x.setAttribute('m',k); x.setAttribute('n',nn); bt.appendChild(x); } a.setAttribute('aria-pressed',!o); break; }
-      case 'cp': { const f=j.flat[nn-1]; const txt=f.s+(f.a?' … '+f.a:'')+'\n('+meta.t+'، البيت '+AR(nn)+')', no=()=>toast('تعذَّر النسخ.'); try{ navigator.clipboard.writeText(txt).then(()=>toast('نسختُ البيت'),no); }catch(e){ no(); } break; }
-      case 'ok': { const m=mem()[nn]||{box:0}; const bx=Math.min((m.box||0)+1,IV.length-1); setMem(k,nn,{box:bx,due:Date.now()+IV[bx]*DAY,at:m.at||Date.now()}); draw(); break; }
-      case 'no': { const m=mem()[nn]||{}; setMem(k,nn,{box:0,due:Date.now()+DAY,at:m.at||Date.now()}); draw(); break; }
-    } };
-  draw();
-}
 
 // =====================================================================
 // ٢) خطة الحفظ والمراجعة
@@ -692,5 +600,5 @@ if(!hideLevels()){ document.addEventListener('DOMContentLoaded',hideLevels); set
   const t=setInterval(()=>{ if(!window.MushafCtx||!MushafCtx.ayat||!MushafCtx.ayat()||!MushafCtx.ayat().length) return; clearInterval(t);
     if(w==='mutun') openMutun(x,+y||0); else if(w==='plan') openPlan(); else if(w==='audio') openAudio(x); else if(w==='gharib') openGharib(+x||0); else if(w==='morph'&&window.Morph) Morph.open(x||''); },300); })();
 
-window.Fawaid={openMutun,openPlan,openAudio,openGharib,play};
+window.Fawaid={openMutun,openPlan,openAudio,openGharib,play,_:{esc,strip,cnt,LS,dialog,show,toast,failed}};
 })();
