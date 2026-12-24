@@ -1,0 +1,21 @@
+ok   vec rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+FAIL vec bars {"page":[2,6,380,737],"out":"0/0","by":{"mbar":[8,50],"adwS2":[8,41],"mbM":[8,41],"pinfo":[8,47],"asSl":[686,728],"pslide":[692,719],"pRange":[698,725],"bbar":[725,740],"fab":[728,740],"moreBtn":[734,740],"hideBtn":[734,740],"logBtn":[734,740],"hmBtn":[734,740],"!mbar":[6,6],"!pslide":[692,692]},"scroll":0}
+FAIL vec hid-bars {"page":[2,6,380,737],"out":"0/0","by":{"mbar":[8,50],"adwS2":[8,41],"mbM":[8,41],"pinfo":[8,47],"asSl":[635,680],"pslide":[644,671],"pRange":[647,674],"fwHl":[674,716],"fab":[722,740],"bbar":[725,740],"moreBtn":[734,740],"hideBtn":[734,740],"logBtn":[734,740],"hmBtn":[734,740],"!mbar":[6,6],"!pslide":[643,643]},"scroll":0}
+ok   vec hid-rest {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+FAIL vec live-hid {"page":[2,6,380,737],"out":"0/0","by":{"mbar":[8,50],"adwS2":[8,41],"mbM":[8,41],"pinfo":[8,47],"hintBtn":[620,662],"hud":[620,662],"fwHl":[674,716],"fab":[722,740],"bbar":[725,740],"moreBtn":[734,740],"hideBtn":[734,740],"logBtn":[734,740],"hmBtn":[734,740],"!mbar":[6,6]},"scroll":0}
+FAIL vec live-bars {"page":[2,6,380,737],"out":"0/0","by":{"mbar":[8,50],"adwS2":[8,41],"mbM":[8,41],"pinfo":[8,47],"hintBtn":[620,662],"hud":[620,662],"fwHl":[674,716],"fab":[722,740],"bbar":[725,740],"moreBtn":[734,740],"hideBtn":[734,740],"logBtn":[734,740],"hmBtn":[734,740],"!mbar":[6,6]},"scroll":0}
+FAIL vec live-say {"page":[2,6,380,737],"out":"0/0","by":{"hud":[620,662],"fab":[722,740],"!micSay":[519,519]},"scroll":0}
+FAIL vec live {"page":[2,6,380,737],"out":"0/0","by":{"fab":[722,740]},"scroll":0}
+FAIL vec done {"page":[2,6,380,737],"out":"0/0","by":{"asSl":[635,680],"pslide":[644,671],"pRange":[647,674],"hud":[677,716],"!pslide":[643,643]},"scroll":0}
+FAIL vec talqin {"page":[2,6,380,737],"out":"0/0","by":{"fthB":[710,740]},"scroll":0}
+FAIL vec listen {"page":[2,6,380,737],"out":"0/0","by":{"lsbar":[659,713]},"scroll":0}
+FAIL vec listen-bars {"page":[2,6,380,737],"out":"0/0","by":{"mbar":[8,50],"adwS2":[8,41],"mbM":[8,41],"pinfo":[8,47],"lsbar":[659,713],"pslide":[692,719],"asSl":[716,728],"pRange":[716,725],"bbar":[725,740],"fab":[728,740],"moreBtn":[734,740],"hideBtn":[734,740],"logBtn":[734,740],"hmBtn":[734,740],"!mbar":[6,6],"!pslide":[692,692]},"scroll":0}
+FAIL vec test {"page":[2,6,380,737],"out":"0/0","by":{"tsbar":[8,140]},"scroll":0}
+ok   vec after {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+ok   vec h848 {"page":[2,6,380,792],"out":"0/0","by":{},"scroll":0}
+ok   vec h792 {"page":[2,6,380,737],"out":"0/0","by":{},"scroll":0}
+FAIL vec side-bars {"page":[16,0,760,1380],"out":"0/996","by":{"mbar":[2,50],"pinfo":[2,47],"adwS2":[8,41],"mbM":[8,41],"asSl":[278,320],"pslide":[284,311],"pRange":[290,317],"bbar":[320,380],"fab":[320,377],"moreBtn":[326,377],"hideBtn":[326,377],"logBtn":[326,377],"hmBtn":[326,377],"!mbar":[0,0],"!pslide":[284,284]},"scroll":1004}
+FAIL vec side {"page":[16,0,760,1380],"out":"0/996","by":{"asSl":[338,380],"pslide":[344,371],"pRange":[344,371],"!pslide":[344,344]},"scroll":1004}
+vec seconds 19.302
+errors: none
+FAILED: 13
