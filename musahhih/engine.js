@@ -753,7 +753,7 @@
       if (!final && !again && PG.length >= 7 && (k <= this.c + 1 || (used >= 8 && fit < 0.6))) { const bk = this.back(al, pred, I);
         if (bk) { const f = Math.max(S.base, absOf(gT0(bk.p0)) - 0.12 * SR); this.bad = this.stall = 0; if (bk.ai === this.ai) { this.cc = bk.g; this.f0 = f; } else { this.trackFrom(bk.ai, bk.g, f); out.events.push({ t: 'located', ai: bk.ai, g: bk.g, again: 1 }); } out.again = 1; return out; } }
       if (!final && k <= this.c && (PG.length ? endOut - gT1(PG.length - 1) >= 125 : this.cc === this.c && inp.end - this.f0 > 2.5 * SR)) { this.bad = this.stall = 0; this.f0 = inp.end - 1.2 * SR; this.cc = this.c; this.moved = true; return out; }
-      if (again) { this.bad = this.stall = 0; let w = -1; for (let i = al.k - 1; i > 0; i--) { const pi = al.pairs[i]; if (pi >= 0 && gT1(pi) <= endOut - this.margin && pred[pi] === ref[i] && I.word[this.cc + i] !== I.word[this.cc + i - 1]) { w = i; break; } }
+      if (again) { out.again = 1; this.bad = this.stall = 0; let w = -1; for (let i = al.k - 1; i > 0; i--) { const pi = al.pairs[i]; if (pi >= 0 && gT1(pi) <= endOut - this.margin && pred[pi] === ref[i] && I.word[this.cc + i] !== I.word[this.cc + i - 1]) { w = i; break; } }
         if (w > 0) { this.f0 = Math.max(S.base, absOf(gT0(al.pairs[w])) - 0.12 * SR); this.cc += w; } else if (inp.end - this.f0 > 5 * SR && inp.end < S.end - HOP) { this.f0 = inp.end - 1.5 * SR; this.cc = this.c; }   // a long rest: wait for the next word, not for the old one
         return out; }
       if (used >= 8 && quality < 0.35) { if (++this.bad >= 3) { this.lost(); out.events.push({ t: 'lost' }); out.mode = 'search'; } return out; }
@@ -850,6 +850,7 @@
     const dec = ctcGreedy(lp, T, V, vocab); if (dec.text.length < 3) return null;
     const lo = part.m.length ? part.m[0] : 0, hi = part.m.length ? part.m[part.m.length - 1] + 1 : ay.u.length;
     const v = verify(part, explain(part, dec.text, dec.probs), lp, T, V, vocab, cut), f = v.filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
+    if (g0 > 0 && lo > 0 && ay.u[lo - 1] !== ' ') { let we = ay.u.indexOf(' ', lo); if (we < 0) we = ay.u.length; for (let i = f.length - 1; i >= 0; i--) if (f[i].uth && f[i].uth[0] < we) f.splice(i, 1); }   // he was found in the middle of a word: that word is not judged
     const G0 = g0 > 0 && (lo === 0 || ay.u[lo - 1] === ' '); if (G0) { let we = ay.u.indexOf(' ', lo); if (we < 0) we = ay.u.length; const e1 = firstLetters(ay.u, lo, we, 1); for (let i = f.length - 1; i >= 0; i--) { const e = f[i]; if (e.uth && e.uth[0] < e1 && (e.kind === 'ghunnah' || (e.kind === 'shadda' && e.predLen < (e.expLen || [2])[0]))) f.splice(i, 1); } }
     f.quality = v.quality; f.tm = v.tm; return f;
   }
@@ -931,12 +932,12 @@
     // one reading per word: changing from one pass to another costs a little, a later pass is preferred when nothing tells them apart
     const N = Q.length, D = [], BK = []; for (let x = 0; x < nw; x++) { D.push([]); BK.push([]); for (let k = 0; k < N; k++) { const own = Math.min(99, cost[k][x]) + 0.02 * (N - 1 - k); let b = 0, v = 0; if (x) { v = 1e9; for (let p = 0; p < N; p++) { const z = D[x - 1][p] + (p === k ? 0 : 0.6); if (z < v) { v = z; b = p; } } } D[x][k] = v + own; BK[x][k] = b; } }
     let k = 0; for (let p = 1; p < N; p++) if (D[nw - 1][p] < D[nw - 1][k]) k = p; const pick = Array(nw); for (let x = nw - 1; x >= 0; x--) { pick[x] = k; k = BK[x][k]; }
-    const seg = []; let w0 = -1; for (let x = 0; x < nw; x++) { const p = pick[x]; if (a0[p][x] < 0) continue; const L = seg[seg.length - 1]; if (L && L.p === p && !JUNK.has(p * 4096 + x)) L.j1 = a1[p][x]; else seg.push({ p, j0: a0[p][x], j1: a1[p][x] }); if (w0 < 0) w0 = x; }
-    if (!seg.length) return null; const out = seg.map(s => { const pv = s.j0 > 0 ? T1(s.j0 - 1) : -9, nx = s.j1 + 1 < P.length ? T0(s.j1 + 1) : 1e9; return [Math.max(0, Math.max(T0(s.j0) - 0.2, (pv + T0(s.j0)) / 2)), Math.min(T1(s.j1) + 0.7, nx - 0.04)]; }); out.g0 = g0 > 0 ? word.indexOf(w0) : 0; return out; }
+    const seg = [], seams = []; let w0 = -1; for (let x = 0; x < nw; x++) { const p = pick[x]; if (a0[p][x] < 0) continue; const L = seg[seg.length - 1]; if (L && L.p === p && !JUNK.has(p * 4096 + x)) L.j1 = a1[p][x]; else { if (L) seams.push(x); seg.push({ p, j0: a0[p][x], j1: a1[p][x] }); } if (w0 < 0) w0 = x; }
+    if (!seg.length) return null; const out = seg.map(s => { const pv = s.j0 > 0 ? T1(s.j0 - 1) : -9, nx = s.j1 + 1 < P.length ? T0(s.j1 + 1) : 1e9; return [Math.max(0, Math.max(T0(s.j0) - 0.2, (pv + T0(s.j0)) / 2)), Math.min(T1(s.j1) + 0.7, nx - 0.04)]; }); out.g0 = g0 > 0 ? word.indexOf(w0) : 0; out.seams = seams; return out; }
   function joinPieces(x, seg) { const f = 80, L = []; let n = 0; for (const [a, b] of seg) { const p = Math.max(0, Math.round(a * SR)), q = Math.min(x.length, Math.round(b * SR)); if (q - p < 400) continue; const y = x.slice(p, q); for (let i = 0; i < f; i++) { y[i] *= i / f; y[y.length - 1 - i] *= i / f; } L.push(y); n += y.length; } const z = new Float32Array(n); let o = 0; for (const y of L) { z.set(y, o); o += y.length; } return z; }
   // the ayah read once: the sound itself when nothing was said again (null), else the joined sound with what the model hears in it
   async function onePass(ay, g0, audio, o, run, vocab) { const seg = pickPasses(ay, ctcGreedy(o.lp, o.T, o.V, vocab), g0); if (!seg) return null;
-    const z = joinPieces(audio, seg); if (z.length < 0.5 * SR) return null; return { audio: z, o: await inferLong(z, run), seg, g0: seg.g0 }; }
+    const z = joinPieces(audio, seg); if (z.length < 0.5 * SR) return null; return { audio: z, o: await inferLong(z, run), seg, g0: seg.g0, seams: seg.seams }; }
   // the judgement of a finished ayah from its sound. The answer carries the sound that was judged (audio) and the place it starts from (g0):
   // the words' times (tm) belong to that sound, and «قراءتك» plays from it.
   // read: { g1, mid } when he stopped inside the ayah: only the first g1 sounds were read (mid: the last word was cut in its middle).
@@ -945,7 +946,15 @@
     let o = await inferLong(audio, run), again = false; const P = await onePass(part, g0 || 0, audio, o, run, vocab); if (P) { audio = P.audio; o = P.o; g0 = P.g0; again = true; }
     let v = slow || audio.length > 25 * SR ? recheck(part, g0 || 0, o.lp, o.T, o.V, vocab, cut) : await secondHearing(part, g0 || 0, audio, o, run, vocab, cut); if (!v) return null;
     if (read && read.mid) { const f = v.filter(e => !e.uth || e.uth[1] <= us); f.quality = v.quality; f.tm = v.tm; v = f; }
+    if (P) v = keepSeams(ay, v, P.seams);
     v.audio = audio; v.g0 = g0 || 0; v.again = again; v.times = wordTimes(part, g0 || 0, v.tm); return v; }
+  // where two readings of his meet, the words were not said one after the other: what joins them (idgham, ikhfa, the last vowel) is not judged there.
+  // And a run of extra sounds in one word is what was left of a word he began and began again
+  function keepSeams(ay, v, seams) { const W = []; { let a = 0; for (const w of ay.u.split(' ')) { W.push([a, a + w.length]); a += w.length + 1; } }
+    const J = seams.filter(x => x > 0).map(x => [lastLetters(ay.u, W[x - 1][0], W[x - 1][1], 1), firstLetters(ay.u, W[x][0], W[x][1], 1)]), ins = new Map();
+    for (const e of v) if (e.kind === 'insert' && e.uth) { const w = W.findIndex(z => e.uth[0] <= z[1]); ins.set(w, (ins.get(w) || 0) + 1); }
+    const f = v.filter(e => { if (!e.uth) return true; if (e.kind === 'insert') return !(ins.get(W.findIndex(z => e.uth[0] <= z[1])) > 1) && !J.some(([a, b]) => e.uth[0] >= a && e.uth[0] <= b);
+      return !(e.kind !== 'madd' && J.some(([a, b]) => e.uth[0] < b && e.uth[1] > a)); }); f.quality = v.quality; f.tm = v.tm; return f; }
   // where each word of the ayah lies in the judged sound: [[start, end] or null], in seconds
   function wordTimes(ay, g0, tm) { const out = Array(ay.u.split(' ').length).fill(null); if (!tm || !tm.groups) return out;
     const G = chunk(ay.p), part = g0 > 0 ? subAyah(ay, g0, G.length, G) : ay; if (part.r.length !== tm.groups.length) return out;
@@ -960,5 +969,5 @@
     for (const e of v) if (e.sev === 'red' && e.uth && !w.some(x => x.uth && x.uth[0] <= e.uth[1] + 1 && x.uth[1] >= e.uth[0] - 1)) { e.sev = 'yellow'; e.once = 1; }
     return v;
   }
-  root.Engine = { VERSION: 37, passes, pickPasses, onePass, look, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 37, passes, pickPasses, onePass, look, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
