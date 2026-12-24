@@ -1,0 +1,22 @@
+ok   qal rest {"page":[4,101,380,552],"out":"0/0","by":{},"scroll":0}
+ok   qal bars {"page":[4,101,380,552],"out":"0/0","by":{},"scroll":0}
+FAIL qal hid-bars {"page":[4,101,380,552],"out":"0/0","by":{"asSl":[640,649],"pslide":[649,649],"!pslide":[648,648]},"scroll":0}
+ok   qal hid-rest {"page":[4,101,380,552],"out":"0/0","by":{},"scroll":0}
+FAIL qal live-hid {"page":[4,101,380,552],"out":"0/0","by":{"hintBtn":[625,649],"hud":[625,649]},"scroll":0}
+FAIL qal live-bars {"page":[4,101,380,552],"out":"0/0","by":{"hintBtn":[625,649],"hud":[625,649]},"scroll":0}
+FAIL qal live-say {"page":[4,101,380,552],"out":"0/0","by":{"hud":[625,649],"!micSay":[524,524]},"scroll":0}
+ok   qal live {"page":[4,101,380,552],"out":"0/0","by":{},"scroll":0}
+FAIL qal done {"page":[4,101,380,552],"out":"0/0","by":{"asSl":[640,649],"pslide":[649,649],"!pslide":[648,648]},"scroll":0}
+qal seconds 14.045
+ok   baz rest {"page":[4,106,380,540],"out":"0/0","by":{},"scroll":0}
+ok   baz bars {"page":[4,106,380,540],"out":"0/0","by":{},"scroll":0}
+FAIL baz hid-bars {"page":[4,106,380,540],"out":"0/0","by":{"asSl":[642,645]},"scroll":0}
+ok   baz hid-rest {"page":[4,106,380,540],"out":"0/0","by":{},"scroll":0}
+FAIL baz live-hid {"page":[4,106,380,540],"out":"0/0","by":{"hintBtn":[624,645],"hud":[624,645]},"scroll":0}
+FAIL baz live-bars {"page":[4,106,380,540],"out":"0/0","by":{"hintBtn":[624,645],"hud":[624,645]},"scroll":0}
+FAIL baz live-say {"page":[4,106,380,540],"out":"0/0","by":{"hud":[624,645],"!micSay":[524,524]},"scroll":0}
+ok   baz live {"page":[4,106,380,540],"out":"0/0","by":{},"scroll":0}
+FAIL baz done {"page":[4,106,380,540],"out":"0/0","by":{"asSl":[642,645]},"scroll":0}
+baz seconds 13.48
+errors: none
+FAILED: 10
