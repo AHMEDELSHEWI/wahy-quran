@@ -1,0 +1,8 @@
+[mp3float @ 0x55b4399990c0] Header missing
+[aist#0:0/mp3 @ 0x55b4399bf200] [dec:mp3float @ 0x55b43999ad00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55df2aae6140] Header missing
+[aist#0:0/mp3 @ 0x55df2ab0c180] [dec:mp3float @ 0x55df2aae7c80] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55a37f100140] Header missing
+[aist#0:0/mp3 @ 0x55a37f126180] [dec:mp3float @ 0x55a37f101c80] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55775ae530c0] Header missing
+[aist#0:0/mp3 @ 0x55775ae79200] [dec:mp3float @ 0x55775ae54d00] Error submitting packet to decoder: Invalid data found when processing input
