@@ -1,0 +1,30 @@
+install rming Streamed Install
+Success
+gestures  2
+pid 4377 density Physical density: 420 Physical size: 1080x1920
+ready true pageturn.js?v=4 414x687 2.625 Chrome/113
+book true
+page box 198.8511962890625,634.8571472167969,687
+  ok   start 0 [open صفحة ١ > open صفحة ٢]
+  ok   start 1 [open صفحة ٢ > open صفحة ٣]
+  ok   start 2 [open صفحة ٣ > open صفحة ٤]
+  ok   flick 40 ms right [open صفحة ٤ > open صفحة ٥]
+  ok   flick 40 ms left [open صفحة ٥ > open صفحة ٤]
+  ok   short 100 ms right [open صفحة ٤ > open صفحة ٥]
+  ok   short 100 ms left [open صفحة ٥ > open صفحة ٤]
+  ok   short slow 500 ms right [open صفحة ٤ > open صفحة ٥]
+  ok   short slow 500 ms left [open صفحة ٥ > open صفحة ٤]
+  ok   middle 200 ms right [open صفحة ٤ > open صفحة ٥]
+  ok   middle 200 ms left [open صفحة ٥ > open صفحة ٤]
+  ok   long 300 ms right [open صفحة ٤ > open صفحة ٥]
+  ok   long 300 ms left [open صفحة ٥ > open صفحة ٤]
+  ok   long slow 1500 ms right [open صفحة ٤ > open صفحة ٥]
+  ok   long slow 1500 ms left [open صفحة ٥ > open صفحة ٤]
+  ok   light 35 px 80 ms right [open صفحة ٤ > open صفحة ٥]
+  ok   light 35 px 80 ms left [open صفحة ٥ > open صفحة ٤]
+  FAIL 6 px from the edge 150 ms right [open صفحة ٤ > CLOSED صفحة ٤]
+  FAIL 6 px from the edge 150 ms left [open صفحة ١ > CLOSED صفحة ١]
+  FAIL 6 px from the edge 400 ms right [open صفحة ١ > CLOSED صفحة ١]
+  FAIL 6 px from the edge 400 ms left [open صفحة ١ > CLOSED صفحة ١]
+  FAIL 20 px from the edge 150 ms right [open صفحة ١ > CLOSED صفحة ١]
+  FAIL 20 px from the edge 150 ms left [open صفحة ١ > CLOSED صفحة ١]
