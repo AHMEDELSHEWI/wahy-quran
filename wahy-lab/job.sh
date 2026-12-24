@@ -1,1 +1,2 @@
-node wahy-lab/find.js
+export NEW="20200315_20200315_0126 sa71mir_gmail_20160330_1639 a955n 20200927_20200927_1142 20210928_20210928_1856 alfirdwsiy2018_gmail_1545_201809 rain_bow2020_yahoo_20180402 noor-book.com_20240527 20231203_20231203_2141 www.maktbah.net-1_20240330 usra_mos7ef_qeraat aa2top_yahoo sa71mir_gmail_20160330_1556 2022_20221104_202211 aa2top_yahoo_2 40_20260114_202601 15-easouliman-tasheel-shatibiah 1102Pdf_201804 habeb-elrahman_hotmail AAskZad-1113207 20210725_20210725_1026 mamdouhmostafa1212_gmail_201612"
+node wahy-lab/ocr.js
