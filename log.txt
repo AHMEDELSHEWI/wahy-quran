@@ -1,0 +1,27 @@
+
+android 9 x86,armeabi-v7a,armeabi MemTotal:        2046868 kB
+Current WebView Update Service state
+  Current WebView package (name, version): (com.android.chrome, 69.0.3497.100)
+    Valid package com.android.chrome (versionName: 69.0.3497.100, versionCode: 349710017, targetSdkVersion: 28) is  installed/enabled for all users
+    Valid package com.google.android.webview (versionName: 69.0.3497.100, versionCode: 349710065, targetSdkVersion: 28) is NOT installed
+Starting: Intent { act=android.intent.action.VIEW dat=http://localhost:8099/... cmp=org.chromium.webview_shell/.WebViewBrowserActivity }
+socket webview_devtools_remote_3258
+ua Mozilla/5.0 (Linux; Android 9; AOSP on IA Emulator Build/PSR1.180720.122; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/69.0.3497.100 Mobile Safari/537.36
+has {"oldWeb":"block","phone":true,"mus":false,"mem":2,"cores":3,"text":"متصفح هاتفك قديم، ولا يستطيع فتح البرنامج\nحدِّث هذين البرنامجين من متجر جوجل، ثم أغلق مُصحِّح التلاوة وافتحه مرة أخرى.\nAndroid System WebView\nGoogle Chrome\nلا ي"}
+after going on {"oldWeb":true,"mus":false,"old":true}
+told 
+EXC SyntaxError: Unexpected token ? @engine.js?v=38:148:69
+EXC SyntaxError: Unexpected token ? @cutter.js?v=86:97:36
+EXC SyntaxError: Unexpected token ? @tafscan.js?v=111:192:33
+EXC SyntaxError: Unexpected token . @bridges.js?v=9:71:81
+EXC SyntaxError: Unexpected token . @ort.wasm.min.js?v=1311:5:3376
+EXC SyntaxError: Unexpected token . @ort.wasm.min.js:5:3376
+EXC SyntaxError: Unexpected token ? @?phone=1:1616:77
+EXC SyntaxError: Unexpected token . @ui2.js?v=46:51:125
+EXC SyntaxError: Unexpected token ? @engine.js?v=38:148:69
+EXC SyntaxError: Unexpected token ? @cutter.js?v=86:97:36
+EXC SyntaxError: Unexpected token ? @tafscan.js?v=111:192:33
+EXC SyntaxError: Unexpected token . @bridges.js?v=9:71:81
+EXC SyntaxError: Unexpected token . @ort.wasm.min.js?v=1311:5:3376
+EXC SyntaxError: Unexpected token . @ort.wasm.min.js:5:3376
+EXC SyntaxError: Unexpected token ? @?phone=1:1616:77
