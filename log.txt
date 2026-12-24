@@ -1,0 +1,16 @@
+ok   qal rest {"page":[2,54,380,524],"out":"0/0","by":{},"scroll":0}
+     qal bars {"panel":87,"row1":34,"info":"الأعراف الجزء ٨ صفحة ١٥١","bad":[]}
+     qal hid-bars {"panel":87,"row1":34,"info":"الأعراف الجزء ٨ صفحة ١٥١","bad":[]}
+ok   qal hid-rest {"page":[2,54,380,524],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,678,48,718],["hud",111,680,220,716],["hintBtn",56,680,103,716],["fwHl",0,0,0,0]]
+     qal live-bars {"panel":87,"row1":34,"info":"سورة الأعراف·الجزء ٨·الحزب ١٦·صفحة ١٥١","bad":[]}
+qal seconds 16.355
+ok   baz rest {"page":[2,51,380,530],"out":"0/0","by":{},"scroll":0}
+     baz bars {"panel":87,"row1":34,"info":"الأنعام الجزء ٨ صفحة ١٤٧","bad":[]}
+     baz hid-bars {"panel":87,"row1":34,"info":"الأنعام الجزء ٨ صفحة ١٤٧","bad":[]}
+ok   baz hid-rest {"page":[2,51,380,530],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,678,48,718],["hud",111,680,220,716],["hintBtn",56,680,103,716],["fwHl",0,0,0,0]]
+     baz live-bars {"panel":87,"row1":34,"info":"سورة الأنعام·الجزء ٨·الحزب ١٥·صفحة ١٤٧","bad":[]}
+baz seconds 17.733
+errors: none
+FAILED: 0
