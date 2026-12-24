@@ -1,0 +1,13 @@
+shubab old state {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"shuba"}
+shubab old REDS {"sounds":0}
+shubab old {"said":74,"shown":74,"unread":[],"early":[],"missed":[],"d50":0.47,"d90":0.86,"d99":3.55,"gone":0}
+shubab old pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"shuba"}
+shubab old WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8101/musahhih/engine.js?v=40:98:39)
+    at transform (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:136:60)
+    at Object.apply (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:217:42)
+    at http://12
+shubab new state {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"shuba"}
+shubab new REDS {"sounds":6236}
+shubab new {"said":74,"shown":74,"unread":[],"early":[],"missed":[],"d50":0.47,"d90":0.78,"d99":3.31,"gone":0}
+shubab new pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"shuba"}
