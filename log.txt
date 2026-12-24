@@ -1,0 +1,27 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+assets 0.0
+onnx 0.0
+.gitattributes 0.0
+README.md 0.0
+assets/banner.png 1.4
+assets/daghia-ai-recite.png 0.1
+assets/daghia.webp 0.3
+config.json 0.0
+imam.py 0.0
+inference.py 0.0
+model.safetensors 82.5
+modeling.py 0.0
+onnx/model-fp32.onnx 82.5
+onnx/model-int8.onnx 23.2
+warsh.py 0.0
+mel of 30 s takes ms per second of sound 25.5
+int8 as now                    open ms 442 | ms per second of sound  3s:86.3 6s:81.0 10s:85.4 28s:110.1 | MB after open 65 peak 120 | sum 398755106 | in mel,riwaya out logprobs
+int8 no arena                  open ms 432 | ms per second of sound  3s:83.4 6s:80.3 10s:84.5 28s:110.0 | MB after open 65 peak 120 | sum 398755106 | in mel,riwaya out logprobs
+int8 no pattern                open ms 447 | ms per second of sound  3s:82.7 6s:80.7 10s:84.8 28s:109.8 | MB after open 65 peak 120 | sum 398755106 | in mel,riwaya out logprobs
+int8 no arena no pattern       open ms 442 | ms per second of sound  3s:83.2 6s:79.9 10s:84.5 28s:109.5 | MB after open 65 peak 120 | sum 398755106 | in mel,riwaya out logprobs
+int8 no prepack                open ms 436 | ms per second of sound  3s:83.0 6s:80.0 10s:83.9 28s:109.5 | MB after open 65 peak 120 | sum 398755106 | in mel,riwaya out logprobs
+int8 device alloc init         open ms 447 | ms per second of sound  3s:82.8 6s:79.8 10s:84.0 28s:109.4 | MB after open 65 peak 120 | sum 398755106 | in mel,riwaya out logprobs
+int8 graph basic               open ms 414 | ms per second of sound  3s:84.2 6s:81.5 10s:85.9 28s:111.4 | MB after open 65 peak 120 | sum 1626755059 | in mel,riwaya out logprobs
+int8 graph off                 open ms 333 | ms per second of sound  3s:83.9 6s:81.4 10s:85.5 28s:111.2 | MB after open 65 peak 120 | sum 1626755059 | in mel,riwaya out logprobs
+fp32 as now                    open ms 613 | ms per second of sound  3s:112.6 6s:108.1 10s:110.7 28s:134.6 | MB after open 262 peak 315 | sum -1203200601 | in mel,riwaya out logprobs
