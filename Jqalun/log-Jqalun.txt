@@ -1,0 +1,13 @@
+qalun old state {"page":562,"view":"imgriw","hidden":true,"wm":false,"live":false,"riw":"qalun"}
+qalun old REDS {"sounds":0}
+qalun old {"said":25,"shown":25,"unread":[],"early":[],"missed":[],"d50":0.62,"d90":3.35,"d99":4.99,"gone":0}
+qalun old pages [] end {"page":562,"view":"imgriw","hidden":true,"wm":true,"bad":[12],"live":false,"riw":"qalun"}
+qalun old WARNING TypeError: Cannot set properties of null (setting 'lastIndex')
+    at Object.chunk (http://127.0.0.1:8101/musahhih/engine.js?v=40:98:39)
+    at transform (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:136:60)
+    at Object.apply (http://127.0.0.1:8101/musahhih/riwaya.js?v=25:217:42)
+    at http://12
+qalun new state {"page":562,"view":"imgriw","hidden":true,"wm":false,"live":false,"riw":"qalun"}
+qalun new REDS {"sounds":6236}
+qalun new {"said":25,"shown":25,"unread":[],"early":[],"missed":[],"d50":0.61,"d90":3.07,"d99":4.82,"gone":0}
+qalun new pages [] end {"page":562,"view":"imgriw","hidden":true,"wm":true,"bad":[12],"live":false,"riw":"qalun"}
