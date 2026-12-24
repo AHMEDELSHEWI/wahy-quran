@@ -1,0 +1,24 @@
+ok   lib rest {"page":[0,18,384,541],"out":"0/0","by":{},"scroll":0}
+ok   v1 rest {"page":[2,3,380,670],"out":"0/0","by":{},"scroll":0}
+     v1 bars {"panel":87,"row1":34,"info":"الفاتحة الجزء ١ صفحة ١","bad":[]}
+     v1 hid-bars {"panel":87,"row1":34,"info":"الفاتحة الجزء ١ صفحة ١","bad":[]}
+ok   v1 hid-rest {"page":[2,3,380,670],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,678,48,718],["hud",111,680,220,716],["hintBtn",56,680,103,716],["fwHl",0,0,0,0]]
+     v1 live-bars {"panel":87,"row1":34,"info":"سورة الفاتحة·الجزء ١·الحزب ١·صفحة ١","bad":[]}
+v1 seconds 12.902
+ok   v604 rest {"page":[7,2,370,672],"out":"0/0","by":{},"scroll":0}
+     v604 bars {"panel":87,"row1":34,"info":"الإخلاص الجزء ٣٠ صفحة ٦٠٤","bad":[]}
+     v604 hid-bars {"panel":87,"row1":34,"info":"الإخلاص الجزء ٣٠ صفحة ٦٠٤","bad":[]}
+ok   v604 hid-rest {"page":[7,2,370,672],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,678,48,718],["hud",111,680,220,716],["hintBtn",56,680,103,716],["fwHl",0,0,0,0]]
+     v604 live-bars {"panel":87,"row1":34,"info":"سورة الإخلاص·الجزء ٣٠·الحزب ٦٠·صفحة ٦٠٤","bad":[]}
+v604 seconds 12.697
+ok   v187 rest {"page":[7,2,370,672],"out":"0/0","by":{},"scroll":0}
+     v187 bars {"panel":87,"row1":34,"info":"التوبة الجزء ١٠ صفحة ١٨٧","bad":[]}
+     v187 hid-bars {"panel":87,"row1":34,"info":"التوبة الجزء ١٠ صفحة ١٨٧","bad":[]}
+ok   v187 hid-rest {"page":[7,2,370,672],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,678,48,718],["hud",111,680,220,716],["hintBtn",56,680,103,716],["fwHl",0,0,0,0]]
+     v187 live-bars {"panel":87,"row1":34,"info":"سورة التوبة·الجزء ١٠·الحزب ١٩·صفحة ١٨٧","bad":[]}
+v187 seconds 12.775
+errors: none
+FAILED: 0
