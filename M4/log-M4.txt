@@ -1,7 +1,0 @@
-==> out/l-16.txt <==
-
-==> out/l-17.txt <==
-
-==> out/l-18.txt <==
-
-==> out/l-19.txt <==
