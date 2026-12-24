@@ -1,6 +1,6 @@
 name: apk screens test
 on: { push: { branches: [ 'claude/apk-screens-test' ] } }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   emu:
     runs-on: ubuntu-latest
@@ -18,6 +18,6 @@ jobs:
           nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -gpu swiftshader_indirect > emu.log 2>&1 &
           timeout 240 adb wait-for-device || { echo "::error::emu $(tail -8 emu.log | tr '\n' '|')"; exit 1; }; for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done; sleep 10
           python3 t/run.py ${{ matrix.api }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: 'shots-${{ matrix.api }}', path: out }
+      - if: always()
+        run: |
+          for f in out/*.png; do convert "$f" -resize 432x -quality 80 "${f%.png}.jpg" 2>/dev/null || cp "$f" "${f%.png}.jpg"; done; rm -f out/*.png; mkdir r && cd r && git init -q -b apk-shots-${{ matrix.api }} && cp ../out/* . && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "emulator pictures (temporary)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk-shots-${{ matrix.api }}
