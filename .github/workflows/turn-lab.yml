@@ -1,0 +1,18 @@
+name: turn-lab
+on:
+  push:
+    branches: [ lab-turn ]
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { s: [ a, b, c, d, e, g, h ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out; if [ ${{ matrix.s }} = f ]; then S=sweep.js; else S="run.js ${{ matrix.s }}"; fi; BASE=https://ahmedelshewi.github.io/wahy-quran/musahhih/ timeout 700 node turn-lab/$S > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email lab@users.noreply.github.com && git add -A && git commit -qm "turn-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-turn-${{ matrix.s }}
