@@ -467,7 +467,7 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 <script src="awjuh.js?v=1"></script><script src="riwaya.js?v=24"></script><script src="natija.js?v=2"></script><script src="mqcut.js?v=4"></script>
 <script src="vec1405.js?v=8"></script><script src="wordmap.js?v=51"></script><script src="hidemap.js?v=31"></script><script src="riwpage.js?v=21"></script>
 <script src="pageturn.js?v=3"></script><script src="mushafs.js?v=35"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=3"></script>
-<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=2"></script><script src="adawat.js?v=20"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=7"></script>
+<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=5"></script><script src="recit.js?v=2"></script><script src="phone.js?v=3"></script><script src="adawat.js?v=20"></script><script src="tadabbur.js?v=16"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=4"></script><script src="wqf.js?v=10"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=7"></script>
 <script src="wordrules.js?v=4"></script><script src="shafii.js?v=5"></script><script src="cutter.js?v=86"></script>
 <script src="tafscan.js?v=111"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=9"></script><script src="myfiles.js?v=3"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
 <script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="himma.js?v=26"></script><script src="morph.js?v=5"></script><script src="fawaid.js?v=22"></script><script src="jam.js?v=57"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=10"></script>
@@ -680,7 +680,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
   function byteAt(m,t){ if(m.toc){ const p=Math.max(0,Math.min(99.999,t/m.dur*100)), j=Math.floor(p), fa=m.toc[j], fb=j<99?m.toc[j+1]:256; return Math.floor(m.f+(fa+(fb-fa)*(p-j))/256*m.bytes); } return Math.floor(m.f+t*m.cbr); }
   // surahs without ayah times of their own: the times were found by the listening model (rec-lab, data/ayt), and the sound is cut there as it is
   const AYT=new Map(), aytUrl=(rec,s)=>rec.startsWith('tb:')?'https://storage.cms.itqan.dev/media/uploads/assets/'+rec.slice(3)+'/recitations/'+p3(s)+'.mp3':'https://cdn.mp3quran.net/audio/'+recOf(rec)[4]+'/'+p3(s)+'.mp3';
-  async function aytAyah(a,rec){ if(!AYT.has(rec)){ const r=await fetch('data/ayt/'+rec.replace(/[:r]/g,'')+'.json?v=1'); if(!r.ok) throw new Error('مواضع الآيات غير متاحة'); AYT.set(rec,await r.json()); } const t=(AYT.get(rec)[a.s]||[])[a.a-1]; if(!t) throw new Error('الآية غير متاحة في هذا التسجيل');
+  async function aytAyah(a,rec){ if(!AYT.has(rec)){ const r=await fetch('data/ayt/'+rec.replace(/[:r]/g,'')+'.json?v=2'); if(!r.ok) throw new Error('مواضع الآيات غير متاحة'); AYT.set(rec,await r.json()); } const t=(AYT.get(rec)[a.s]||[])[a.a-1]; if(!t) throw new Error('الآية غير متاحة في هذا التسجيل');
     const st=t[0]/1000, en=t[1]/1000, url=aytUrl(rec,a.s), m=await mp3Map(url), c0=Math.max(0,st-0.3), u=await rng(url,byteAt(m,c0),byteAt(m,en+0.3)), x=await decode16(u.buffer.slice(0)), s0=Math.round((st-c0)*16000); if(window.Rec) Rec.real(url); return {url,x:x.slice(s0,s0+Math.round((en-st)*16000)),off:st,end:en}; }
   async function mqAyah(a,id){ const folder=MQ[id]; const T=await mqTiming(a.s,id); const t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===a.a); if(!t) throw new Error('توقيت الآية غير متاح');
     const st=(t.start_time!=null?t.start_time:t.startTime)/1000, en=(t.end_time!=null?t.end_time:t.endTime)/1000, url='https://cdn.mp3quran.net/audio/'+folder+'/'+p3(a.s)+'.mp3';
@@ -741,7 +741,7 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
   // which sheikh: the one he picked for this riwaya, else the one whose wajh is nearest to his own (his words Dec 24: he read the plural meem joined and
   // was given al-Husary's sukun beside it)
   let PICK={}; try{ PICK=JSON.parse(localStorage.getItem('mus.recs')||'{}')||{}; }catch(e){}
-  const riwNow=()=>{ try{ return Riw.cur(); }catch(e){ return 'hafs'; } }, AYOK=new Set([]), mine=()=>{ const r=riwNow(); return RECS.filter(x=>x[2]===r&&(!/^(tb|mx):/.test(x[0])||AYOK.has(x[0]))); };   // AYOK: the recordings whose ayah times are in data/ayt
+  const riwNow=()=>{ try{ return Riw.cur(); }catch(e){ return 'hafs'; } }, AYOK=new Set(['tb:17','tb:19','tb:24','tb:25','tb:27','tb:32','tb:33','mx:210','mx:196','mx:180','mx:95','mx:95r']), mine=()=>{ const r=riwNow(); return RECS.filter(x=>x[2]===r&&(!/^(tb|mx):/.test(x[0])||AYOK.has(x[0]))); };   // AYOK: the recordings whose ayah times are in data/ayt
   // his awjuh: what he chose, else what he was heard reading in this session
   function myWajh(){ const r=riwNow(), o=Object.assign({},RiwX.heardWajh?RiwX.heardWajh():{},RiwX.wajhOf(r)); if(r==='hafs'&&/^qasr/.test(o.munfasil||'')) o.munfasil='qasr'; if(o.munfasil==='fuwayq') o.munfasil='tawassut'; if(r==='warsh'&&!o.tariq) o.tariq='azraq'; return o; }
   const WT_={silah:3,tariq:9,sakt:3,munfasil:2,badal:2,leen:1}, off_=(x,m)=>Object.keys(x[3]).filter(c=>m[c]&&m[c]!==x[3][c]);
@@ -2369,6 +2369,7 @@ const WORKER={worker:true}; let worker=null, wseq=0, workerMs=0, ENGOPEN=0, ENGM
 function startWorker(buf){ return new Promise(res=>{
   const T0=performance.now();
   let w; try{ w=new Worker('infer-worker.js?v=4'+(/[?&]cap=(\d+)/.test(location.search)?'&cap='+RegExp.$1:'')); }catch(e){ return res(false); }
+  { const r0=res; res=ok=>{ if(window.Phone) Phone.opening(ok?'ok':'end'); r0(ok); }; if(window.Phone) Phone.opening('begin'); }
   const to=setTimeout(()=>{ try{w.terminate()}catch(e){} res(false); },90000);
   w.onerror=()=>{ clearTimeout(to); try{w.terminate()}catch(e){} res(false); };
   w.onmessage=e=>{ const m=e.data;
@@ -2461,6 +2462,7 @@ let STARTING=false;
 async function startLive(){ if(live||STARTING) return; STARTING=true; try{ await startLive0(); }finally{ STARTING=false; } }
 async function startLive0(){ hush('mic'); const PH=window.Phone;
   if(PH.mode()==='light'||!(session||worker)&&!(await PH.fetchOk(idbHas))){ if(PH.mode()==='light') await PH.before(); return; }
+  if(!(session||worker)&&!(await PH.fellOk())) return;
   if(!session){ $('lst').textContent='أجهّز محرّك السماع…'; await modelStart(); }
   if(!session){ $('lst').textContent=''; if(await PH.failed(NETFAIL)) return startLive0(); return; }
   if(!(await PH.before())){ $('lst').textContent=''; return; }

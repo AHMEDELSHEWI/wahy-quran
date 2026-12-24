@@ -12,7 +12,7 @@ button,input{font:inherit;min-height:44px;padding:0 14px;border:1px solid #bbb;b
 <nav><button id="a">السابقة</button><input id="p" inputmode="numeric" aria-label="رقم الصفحة"><button id="b">التالية</button><button id="m" aria-pressed="false">لوّن ما يخالف حفصًا</button></nav>
 <script src="riw1405.js?v=1"></script>
 <script>(async()=>{ const $=i=>document.getElementById(i), q=new URLSearchParams(location.search); let p=Math.min(604,Math.max(1,+q.get('p')||303)), mark=q.get('mark')==='1', turn=0;
-  try{ const [src,D]=await Promise.all([fetch('vec1405.js?riw=1').then(r=>r.text()),fetch('data/riw1405/shuba.json?v=1').then(r=>r.json()),document.fonts.load('40px "KFGQPC SHOUBA Uthmanic Script"','بِيُوت')]);
+  try{ const [src,D]=await Promise.all([fetch('vec1405.js?riw=1').then(r=>r.text()),fetch('data/riw1405/shuba.json?v=2').then(r=>r.json()),document.fonts.load('40px "KFGQPC SHOUBA Uthmanic Script"','بِيُوت')]);
     // each colour has a drawer of its own, since the drawer keeps the pages it made
     const mk=c=>{ const w=Object.create(null); w.VecRiw=Riw1405.make(D,{mark:c}); new Function('window','document',Riw1405.patch(src))(w,{currentScript:null}); return w.Vec1405; }, V=[mk('#000'),mk('#b00020')];
     const show=async()=>{ const t=++turn, o=await V[mark?1:0].page(p); if(t!==turn) return; $('v').innerHTML=o.svg; $('v').firstChild.setAttribute('role','img'); $('v').firstChild.setAttribute('aria-label','صفحة '+p); $('p').value=p; $('m').setAttribute('aria-pressed',mark); $('m').textContent=mark?'كل الكلمات بالأسود':'لوّن ما يخالف حفصًا'; history.replaceState(null,'','?p='+p+(mark?'&mark=1':'')); };
