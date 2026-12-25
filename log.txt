@@ -1,0 +1,112 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+now word memory before { page: 112, all: 294 } after { page: 269, all: 458 }
+all 440 ms
+-- by file
+   216 (program)
+    89 (garbage collector)
+    52 mutashabih.js
+    41 showModal
+     8 openWord
+     7 markaz.js
+     4 requestAnimationFrame
+     3 rasm.js
+     3 tafscan.js
+     1 f
+     1 RegExp: [ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿـ]
+     1 
+     1 pageturn.js
+     1 fetch
+     1 pubreadings.js
+     1 tafsir.js
+     1 RegExp: [ۥۦ]
+     1 ada.js
+     1 wordrules.js
+     1 far.js
+     1 gharibFill
+     1 pushState
+     1 appendChild
+     0 setTimeout
+     0 pubHTML
+     0 morph.js
+     0 pageOf
+     0 qirHTML
+     0 createObjectURL
+     0 mawdu.js
+-- self
+   216 (program) :0:-1
+    89 (garbage collector) :0:-1
+    41 showModal :0:-1
+    27 build mutashabih.js:7:16
+    18 strip mutashabih.js:5:16
+     8 openWord :1085:17
+     6  mutashabih.js:9:17
+     4 mw markaz.js:13:9
+     4 requestAnimationFrame :0:-1
+     3 fam rasm.js:31:36
+     2 cum markaz.js:14:12
+     1 f :1:641
+     1 RegExp: [ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿـ] :0:-1
+     1 fetch :0:-1
+     1 RegExp: [ۥۦ] :0:-1
+     1 use tafscan.js:99:14
+     1  tafscan.js:99:85
+     1 find ada.js:62:15
+     1 forWord wordrules.js:20:18
+     1 gharibFill :1649:25
+     1 pushState :0:-1
+     1 entries pubreadings.js:10:18
+     1 mount tafsir.js:104:9
+     1 appendChild :0:-1
+     1 word markaz.js:22:13
+     0 setTimeout :0:-1
+     0 pubHTML :1181:16
+     0  :1180:143
+-- with what it calls
+   440 (root) :0
+   216 (program) :0
+   119 openWord :1085
+   116  :1
+    89 (garbage collector) :0
+    54 build mutashabih.js:7
+    41 HTMLDialogElement.showModal ui2.js:255
+    41 showModal :0
+    27  mutashabih.js:9
+    21 strip mutashabih.js:5
+     7 wheelTo :1144
+     7 fill markaz.js:37
+     7 word markaz.js:22
+     6 cum markaz.js:14
+     5 f :1
+     4  :1187
+     4 mw markaz.js:13
+     4 requestAnimationFrame :0
+     3 tree rasm.js:37
+     3  rasm.js:39
+     3 MutationObserver.observe.childList rasm.js:39
+     3 fam rasm.js:31
+     3 text rasm.js:35
+     2 qirHTML :1185
+     2 mount tafsir.js:104
+     2 pubHTML :1181
+     1 use tafscan.js:99
+     1 RegExp: [ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿـ] :0
+     1 pubReadings pubreadings.js:70
+     1 gharibFill :1649
+     1 fill tafscan.js:304
+     1 fetch :0
+     1 load pageturn.js:111
+     1  tafscan.js:177
+     1 pull pageturn.js:115
+     1 pump pageturn.js:112
+     1  pageturn.js:111
+     1 RegExp: [ۥۦ] :0
+     1 pfAll ui2.js:172
+     1  ui2.js:176
+     1  tafscan.js:99
+     1 find ada.js:62
+     1 html ada.js:71
+     1 forWord wordrules.js:20
+     1  far.js:14
+heap after 33.544756 canvases  imgs 1200x2303 1570x2294
+
