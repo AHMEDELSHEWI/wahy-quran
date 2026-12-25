@@ -1,0 +1,133 @@
+multiple true
+ms 1367
+14.pdf | 21 | huffaz | -260 | 14 | inside
+2.pdf | 20 | huffaz | -21 | 2 | inside
+20.pdf | 20 | huffaz | -381 | 20 | inside
+26.pdf | 20 | huffaz | -501 | 26 | inside
+8.pdf | 20 | huffaz | -141 | 8 | inside
+WhatsApp doc 1005.pdf | 20 | huffaz | -81 | 5 | inside
+WhatsApp doc 1011.pdf | 21 | huffaz | -200 | 11 | inside
+WhatsApp doc 1017.pdf | 20 | huffaz | -321 | 17 | inside
+WhatsApp doc 1023.pdf | 20 | huffaz | -441 | 23 | inside
+WhatsApp doc 1029.pdf | 20 | huffaz | -561 | 29 | inside
+juz_03.pdf | 20 | huffaz | -41 | 3 | inside
+juz_09.pdf | 20 | huffaz | -161 | 9 | inside
+juz_15.pdf | 20 | huffaz | -281 | 15 | inside
+juz_21.pdf | 21 | huffaz | -400 | 21 | inside
+juz_27.pdf | 20 | huffaz | -521 | 27 | inside
+التبيان في متشابهات القرآن ياسر بيومي.pdf | 612 | Quran22s | 8 | 0 | inside
+الجزء ١.pdf | 22 | huffaz | 1 | 1 | inside
+الجزء ١٣.pdf | 20 | huffaz | -241 | 13 | inside
+الجزء ١٩.pdf | 20 | huffaz | -361 | 19 | inside
+الجزء ٢٥.pdf | 20 | huffaz | -481 | 25 | inside
+الجزء ٧.pdf | 22 | huffaz | -119 | 7 | inside
+جزء10 (1).pdf | 19 | huffaz | -181 | 10 | inside
+جزء16 (1).pdf | 20 | huffaz | -301 | 16 | inside
+جزء22 (1).pdf | 20 | huffaz | -421 | 22 | inside
+جزء28 (1).pdf | 21 | huffaz | -540 | 28 | inside
+جزء4 (1).pdf | 20 | huffaz | -61 | 4 | inside
+مصحف الحفاظ الجزء الثامن عشر.pdf | 20 | huffaz | -341 | 18 | inside
+مصحف الحفاظ الجزء الثاني عشر.pdf | 20 | huffaz | -221 | 12 | inside
+مصحف الحفاظ الجزء الثلاثون.pdf | 23 | huffaz | -581 | 30 | inside
+مصحف الحفاظ الجزء الرابع والعشرون.pdf | 20 | huffaz | -461 | 24 | inside
+مصحف الحفاظ الجزء السادس.pdf | 19 | huffaz | -101 | 6 | inside
+مقدمة مصحف الحفاظ.pdf | 3 | huffaz |  | 0 | extra
+undefined [ 730, 730 ] 
+ملف لم يُقرأ: «صورة» (ليس ملف PDF).
+
+ملف واحد مكرر، فلم يُحفظ ثانية.
+
+الحفاظ (٣١)
+التبيان (١)
+
+الأجزاء الثلاثون كاملة.
+
+١
+٢
+٣
+٤
+٥
+٦
+٧
+٨
+٩
+١٠
+١١
+١٢
+١٣
+١٤
+١٥
+١٦
+١٧
+١٨
+١٩
+٢٠
+٢١
+٢٢
+٢٣
+٢٤
+٢٥
+٢٦
+٢٧
+٢٨
+٢٩
+٣٠
+مقدمة مصحف الحفاظ
+افتح الحفاظ
+أضف ملفات
+أسماء ما ينقصك
+كل الملفات
+٣٢ ملفًا، ١ ميغابايت، على جهازك وحده
+{"huffaz":[31,0,null,null],"Quran21s":[0,604,1,604],"Quran22s":[1,0,null,null]}
+kept after reopening 31
+huffaz 81 53ms 1690x2374
+huffaz 82 54ms 1690x2374
+huffaz 301 52ms 1690x2374
+huffaz 302 52ms 1690x2374
+huffaz 604 68ms 1690x2374
+tibyan CANVAS 768
+### e
+multiple true
+ms 857
+IMG_4471.pdf | 90 |  |  | 0 | 
+المصحف الجامع لعلوم القرآن الكريم.pdf | 610 | fpquran-gami-uolom | 6 | 0 | inside
+المصحف المفسر لأسرار التكرار في القرآن د. ياسر بيومي.pdf | 615 | own:by-takrar | 11 | 0 | inside
+المعلم لتيسير حفظ القرآن الجزء الأول.pdf | 23 | own:by-muallim | 2 | 1 | inside
+المعلم لتيسير حفظ القرآن الجزء الثالث.pdf | 22 | own:by-muallim | -39 | 3 | inside
+المعلم لتيسير حفظ القرآن الجزء الثاني.pdf | 22 | own:by-muallim | -19 | 2 | inside
+المعلم لتيسير حفظ القرآن الجزء الخامس.pdf | 22 | own:by-muallim | -79 | 5 | inside
+المعلم لتيسير حفظ القرآن الجزء الرابع.pdf | 22 | own:by-muallim | -59 | 4 | inside
+تفسير الوجوه والنظائر.pdf | 702 | own:by-wujuh |  | 0 | whole
+موسوعة المتشابهات - المجلد الثاني.pdf | 484 | own:by-mawsua2 |  | 0 | whole
+undefined [ 730, 730 ] 
+الجامع لعلوم القرآن (١)
+أسرار التكرار (١)
+المعلم (٥)
+موسوعة المتشابهات ٢ (١)
+الوجوه والنظائر (١)
+تحتاج إليك (١)
+
+من أي كتاب هذا الملف؟
+
+IMG_4471
+
+الحفاظ
+التبيان
+التبيان المفصل
+كتاب آخر
+انظر
+احذفه من البرنامج
+أضف ملفات
+أسماء ما ينقصك
+كل الملفات
+١٠ ملفات، ١ ميغابايت، على جهازك وحده
+{"huffaz":[0,604,1,604],"Quran21s":[0,604,1,604],"Quran22s":[0,604,1,604]}
+books [ 33, 730, 730 ]
+chosen own:by-dalil whole
+own:by-takrar 300 CANVAS 768 | 
+own:by-muallim 90 CANVAS 768 | 
+own:by-muallim 400 none | هذه الصفحة ليست في ملفاتك.
+fpquran-gami-uolom 45 CANVAS 768 | 
+whole 2 | نسختك من جهازك («تفسير الوجوه والنظائر.pdf»)، بجودة ملفها الأصلية، محفوظة في هذا المتصفح وحده ولا تُرسَل إلى أي مكان. لل
+known size: page 300 is PDF page [ 'Quran22s', 9, 309, 'should be 309', 10, 11 ]
+row ،أسرار التكرار،،المعلم،
