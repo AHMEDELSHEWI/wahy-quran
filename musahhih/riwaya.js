@@ -465,5 +465,5 @@ window.RiwX = (() => {
     return h + '</div>'; }
   // every rawi who reads a word of this ayah differently from Hafs (all twenty rawis, whatever rawi is chosen)
   function allOf(ay) { if (!FR || !ay) return []; return (FR.ayat[ay.s + ':' + ay.a] || []).map(x => ({ w0: x[0], w1: x[1], who: FR.readers.filter((r, i) => r !== 'hafs' && ((x[2] >> i) & 1)), kind: FR.kinds[x[3]], kname: FK_NAME[FR.kinds[x[3]]] || 'خلاف' })).filter(x => x.who.length); }
-  return { have, need, P, apply, transform, adjust, setKey, note, farshOf, allOf, ready: () => (asb() ? Promise.all([FRP, faGet()]) : FRP), rowsOf, key: () => curKey, WHY, AWJUH, AWJUH_NOT, wajhOf, setWajh, chosenLine, factsOf, eff, tahrirReset, heardWajh, tahrirLine, tahrirDump, tLocks: () => tLocks(), TCAT, tariqOf, optOf, placeNote };
+  return { have, need, readersOf, P, apply, transform, adjust, setKey, note, farshOf, allOf, ready: () => (asb() ? Promise.all([FRP, faGet()]) : FRP), rowsOf, key: () => curKey, WHY, AWJUH, AWJUH_NOT, wajhOf, setWajh, chosenLine, factsOf, eff, tahrirReset, heardWajh, tahrirLine, tahrirDump, tLocks: () => tLocks(), TCAT, tariqOf, optOf, placeNote };
 })();
