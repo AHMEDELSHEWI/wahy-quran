@@ -1,40 +1,30 @@
 {
-"z": 8,
-"out": "lab-hams-8",
+"z": 9,
+"out": "lab-hams-r1",
 "jobs": [
 {
-"tag": "per",
-"i": 0,
-"n": 2,
-"pre": "node hams/fetch.js",
-"cmd": "node hams/per.js"
+"tag": "tr",
+"p": 1,
+"pre": "export SEED=0; bash hams/pre-train.sh tr1.json none",
+"cmd": "SEED=0 FROM='engine-lab/cache/from/*.pt' TCFG=hams/tr1.json python3 hams/train.py"
 },
 {
-"tag": "per",
-"i": 1,
-"n": 2,
-"pre": "node hams/fetch.js",
-"cmd": "node hams/per.js"
+"tag": "tr",
+"p": 1,
+"pre": "export SEED=1; bash hams/pre-train.sh tr1.json none",
+"cmd": "SEED=1 FROM='engine-lab/cache/from/*.pt' TCFG=hams/tr1.json python3 hams/train.py"
 },
 {
-"tag": "live",
-"i": 0,
-"n": 2,
-"pre": "node hams/fetch.js",
-"cmd": "CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"
+"tag": "tr",
+"p": 1,
+"pre": "export SEED=2; bash hams/pre-train.sh tr1.json none",
+"cmd": "SEED=2 FROM='engine-lab/cache/from/*.pt' TCFG=hams/tr1.json python3 hams/train.py"
 },
 {
-"tag": "live",
-"i": 1,
-"n": 2,
-"pre": "node hams/fetch.js",
-"cmd": "CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"
-},
-{
-"tag": "now",
-"p": 4,
-"pre": "bash hams/realget.sh",
-"cmd": "node hams/real.js"
+"tag": "tr",
+"p": 1,
+"pre": "export SEED=3; bash hams/pre-train.sh tr1.json none",
+"cmd": "SEED=3 FROM='engine-lab/cache/from/*.pt' TCFG=hams/tr1.json python3 hams/train.py"
 }
 ]
 }
