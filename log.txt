@@ -1,0 +1,105 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+now idx memory before { page: 230, all: 413 } after { page: 245, all: 429 }
+all 230 ms
+-- by file
+   168 (program)
+    12 idxTab
+    12 showModal
+    11 himma.js
+     6 vec1405.js
+     4 idxAgain
+     2 
+     2 click
+     2 scrollIntoView
+     2 requestAnimationFrame
+     1 fihris
+     1 ui2.js
+     1 f
+     1 rasm.js
+     1 surahPage
+     1 get ayat
+     1 $.onclick
+     1 pushState
+     0 setProperty
+     0 getElementById
+     0 num
+     0 querySelectorAll
+     0 AR
+-- self
+   168 (program) :0:-1
+    12 idxTab :1879:15
+    12 showModal :0:-1
+     8 surahRange0 himma.js:59:144
+     4 idxAgain :1878:17
+     2 get d vec1405.js:27:59
+     2 click :0:-1
+     2 scrollIntoView :0:-1
+     2 contour vec1405.js:22:18
+     2 requestAnimationFrame :0:-1
+     2 q vec1405.js:23:57
+     2 strip himma.js:63:16
+     1 fihris :1869:15
+     1  :1875:17
+     1 f :1:736
+     1 surahRange himma.js:59:34
+     1 fitInfo ui2.js:158:14
+     1 surahPage :1862:18
+     1 get ayat :2346:1233
+     1 $.onclick :1904:62
+     1 pushState :0:-1
+     1 uth rasm.js:14:14
+     0 text rasm.js:35:15
+     0  :4:90
+     0 pfOf ui2.js:171:11
+     0 setProperty :0:-1
+     0 getElementById :0:-1
+     0 num :1871:12
+-- with what it calls
+   230 (root) :0
+   168 (program) :0
+    34 idxTab :1879
+    32  :1
+    32 click :0
+    31 $.onclick :1904
+    24 idxAgain :1878
+    24  :1869
+    22 fihris :1869
+    14  :1875
+    12 HTMLDialogElement.showModal ui2.js:255
+    12 showModal :0
+    10 surahRange himma.js:59
+    10 range himma.js:60
+     9 surahRange0 himma.js:59
+     7  :1870
+     6 get d vec1405.js:27
+     4 contour vec1405.js:22
+     3 f :1
+     2 scrollIntoView :0
+     2 idxCur :1905
+     2 requestAnimationFrame :0
+     2 q vec1405.js:23
+     2 strip himma.js:63
+     1  ui2.js:176
+     1 fitInfo ui2.js:158
+     1 sliderUp ui2.js:163
+     1 text rasm.js:35
+     1 tree rasm.js:37
+     1  rasm.js:39
+     1 MutationObserver.observe.childList rasm.js:39
+     1 pfAll ui2.js:172
+     1 surahPage :1862
+     1 get ayat :2346
+     1 pushState :0
+     1 settle ui2.js:261
+     1 add ui2.js:265
+     1 watchD ui2.js:271
+     1 pfOf ui2.js:171
+     1 AR :4
+     1 uth rasm.js:14
+     1 num :1871
+     0  :4
+     0 setProperty :0
+     0 getElementById :0
+heap after 21.094744 canvases  imgs 1200x2303
+
