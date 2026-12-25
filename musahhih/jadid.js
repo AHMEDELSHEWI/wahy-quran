@@ -1,7 +1,7 @@
 /* «تحديث البرنامج أوتوماتيك … وتيجي رسالة ان فيه تحديث جديد» «في أول ما تفتح البرنامج» (his ask, Dec 25 2026).
    The page's own files renew themselves (sw.js). This file says it at opening, in the 44 px strip at the bottom where the slider stands, so nothing
    lies over the mushaf: first one sentence of what is new (data/jadid.json, "news": the last one, shown once, gone at a touch), then, in the
-   Android app, a newer app with «ثبِّت الآن». From Android 12 on the app of build 36 or later installs without a question, by the button or by itself
+   Android app, a newer app with «ثبِّت الآن». From Android 12 on the app of build 37 or later installs without a question, by the button or by itself
    some minutes after he left the program (Quiet.java); an older app has Android ask once. «لاحقًا» keeps it quiet for three days.
    Whoever publishes a change he would notice puts one short sentence at the end of "news" in data/jadid.json; "app" there = the newest app's number. */
 window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWorker&&navigator.serviceWorker.controller), DAY=864e5, HOUR=36e5, EVERY=6*HOUR, BYE='يُثبَّت التحديث الآن. إن أُغلق البرنامج فافتحه من جديد.';
@@ -36,7 +36,7 @@ window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWo
     else if(k==='hand'){ busy=false; put('hand','افتح الملف بعد تنزيله، واضغط «تحديث».',[['n','حسنًا',()=>{ set('later',Date.now()); offerN=0; hide(); }]]); }
     else if(k==='back'){ busy=false; offer(); }
     else { busy=false; put('hand','لم يكتمل التحديث.',[['y','أعد المحاولة',go],['n','لاحقًا',()=>{ set('later',Date.now()); offerN=0; hide(); }]]); } }
-  // Android's answer can be lost in the apps before build 36 (seen on Android 13, 14 and 17, mostly right after its permission), and then its question
+  // Android's answer can be lost in the apps before build 37 (seen on Android 13, 14 and 17, mostly right after its permission), and then its question
   // never shows. The page had the focus and lost it = the question is on the screen. It still has it after five seconds = asked once more by itself.
   // It never had it (nothing touched yet) = nobody can tell, so the button simply stands there again
   function asking(){ let had=false, n=0; const q=quiet(), end=q?120:20;   /* without a question the phone may need its time to put it in */
