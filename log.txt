@@ -1,0 +1,4 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+base warm, middle of 6 on one machine: page seen 3296 program over it 3296 ready for a touch 3393 [[3105,3105,3197],[3296,3296,3393],[3194,3194,3295],[3395,3395,3489],[3340,3340,3397],[3203,3203,3303]]
+now warm, middle of 6 on one machine: page seen 1291 program over it 2925 ready for a touch 2946 [[1219,2832,2849],[1309,1687,2898],[1307,2925,2940],[1291,3288,3302],[1124,3203,3301],[1212,2919,2946]]
