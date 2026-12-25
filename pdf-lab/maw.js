@@ -1,0 +1,5 @@
+// the encyclopedia and the windows opened from the ayah's page
+const {start,sleep}=require('./bench.js'), {chrome}=require('./cdp.js'), fs=require('fs'); fs.mkdirSync('out',{recursive:true});
+(async()=>{ const C=await start(); const log=console.log; await C.cmd('Page.navigate',{url:'http://127.0.0.1:8099/musahhih/mawsua.html?s=18&a=10'}); await sleep(6000); log('page',await C.js('location.pathname+" "+!!window.PageTurn.pix+" "+!!window.TafScan+" "+document.body.innerText.length')); await C.shot('mawsua');
+ for(const [n,js] of [['muyassar','TafScan.zoom("ar-tafsir-muyassar",300)'],['tarifi','window.Tarifi?Tarifi.load().then(()=>Tarifi.zoom(1,60)):0']]){ log('RESULT mawsua-'+n,JSON.stringify(await C.js(`__t(()=>{ ${js} },'win')`))); await sleep(800); await C.shot('mawsua-'+n); await C.js(`[...document.querySelectorAll('.ptW')].filter(z=>z.open).forEach(z=>z.close())`).catch(()=>{}); await sleep(500); }
+ log('sura page',await C.js('typeof window.Sura')); log('errors: '+(C.logs.join('\n')||'none')); process.exit(0); })().catch(e=>{ console.log('ERR',e.stack); process.exit(0); });

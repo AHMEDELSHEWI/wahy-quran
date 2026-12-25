@@ -1,0 +1,18 @@
+name: pdf-lab
+on:
+  push:
+    branches: [ lab-pdf ]
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { s: [ live ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out; set -o pipefail; bash pdf-lab/job.sh "${{ matrix.s }}" 2>&1 | tee out/log.txt || echo "exit $?" >> out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email lab@users.noreply.github.com && git add -A && git commit -qm "pdf-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-pdf-${{ matrix.s }}
