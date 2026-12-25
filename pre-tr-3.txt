@@ -1,0 +1,163 @@
+total 161160
+drwxr-xr-x 2 runner runner     4096 Dec 25 08:28 .
+drwxr-xr-x 3 runner runner     4096 Dec 25 08:27 ..
+-rw-r--r-- 1 runner runner 41250984 Dec 25 08:27 lab-hams-r1-p0.pt
+-rw-r--r-- 1 runner runner 41250984 Dec 25 08:27 lab-hams-r1-p1.pt
+-rw-r--r-- 1 runner runner 41250984 Dec 25 08:27 lab-hams-r1-p2.pt
+-rw-r--r-- 1 runner runner 41250984 Dec 25 08:28 lab-hams-r1-p3.pt
+real/train-normal 800
+real/train-whisper 800
+real/val-normal 169
+real/val-whisper 169
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+[mp3float @ 0x55829ccbf040] Header missing
+[aist#0:0/mp3 @ 0x55829ccb1e00] [dec:mp3float @ 0x55829ccbea00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55829ccbf040] Header missing
+[aist#0:0/mp3 @ 0x55829ccb1e00] [dec:mp3float @ 0x55829ccbea00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55829ccbf040] Header missing
+[aist#0:0/mp3 @ 0x55829ccb1e00] [dec:mp3float @ 0x55829ccbea00] Error submitting packet to decoder: Invalid data found when processing input
+fetch failed
+fetch failed
+[mp3float @ 0x55aa6262f040] Header missing
+[aist#0:0/mp3 @ 0x55aa62621e00] [dec:mp3float @ 0x55aa6262ea00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55aa6262f040] Header missing
+[aist#0:0/mp3 @ 0x55aa62621e00] [dec:mp3float @ 0x55aa6262ea00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55f3f12dc040] Header missing
+[aist#0:0/mp3 @ 0x55f3f12cee00] [dec:mp3float @ 0x55f3f12dba00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55f3f12dc040] Header missing
+[aist#0:0/mp3 @ 0x55f3f12cee00] [dec:mp3float @ 0x55f3f12dba00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55831cdc9100] Header missing
+[aist#0:0/mp3 @ 0x55831cdbbe00] [dec:mp3float @ 0x55831cdbbb80] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55831cdc9100] Header missing
+[aist#0:0/mp3 @ 0x55831cdbbe00] [dec:mp3float @ 0x55831cdbbb80] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x558bbd0a6040] Header missing
+[aist#0:0/mp3 @ 0x558bbd098e40] [dec:mp3float @ 0x558bbd0a5a00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x558bbd0a6040] Header missing
+[aist#0:0/mp3 @ 0x558bbd098e40] [dec:mp3float @ 0x558bbd0a5a00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x558bbd0a6040] Header missing
+[aist#0:0/mp3 @ 0x558bbd098e40] [dec:mp3float @ 0x558bbd0a5a00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x558bbd0a6040] Header missing
+[aist#0:0/mp3 @ 0x558bbd098e40] [dec:mp3float @ 0x558bbd0a5a00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x558bbd0a6040] Header missing
+[aist#0:0/mp3 @ 0x558bbd098e40] [dec:mp3float @ 0x558bbd0a5a00] Error submitting packet to decoder: Invalid data found when processing input
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+[mp3float @ 0x55ce133d8040] Header missing
+[aist#0:0/mp3 @ 0x55ce133cb0c0] [dec:mp3float @ 0x55ce133d7a00] Error submitting packet to decoder: Invalid data found when processing input
+fetch failed
+[mp3float @ 0x55aaaac07040] Header missing
+[aist#0:0/mp3 @ 0x55aaaabf9fc0] [dec:mp3float @ 0x55aaaac06a00] Error submitting packet to decoder: Invalid data found when processing input
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+fetch failed
+[mp3float @ 0x557f3088ed00] invalid new backstep -1
+[mp3float @ 0x558b14cf0d00] invalid new backstep -1
+[mp3float @ 0x558d4ee07800] invalid new backstep -1
+[mp3float @ 0x55a34c288f00] invalid new backstep -1
+[mp3float @ 0x5637a50c3ec0] invalid new backstep -1
+[mp3float @ 0x5653455406c0] invalid new backstep -1
+[mp3float @ 0x55712f6fd6c0] invalid new backstep -1
+[mp3float @ 0x562a04c776c0] invalid new backstep -1
+fetch failed
+[mp3float @ 0x5614742d6840] invalid new backstep -1
+[mp3float @ 0x55a000402180] Header missing
+[aist#0:0/mp3 @ 0x55a0004281c0] [dec:mp3float @ 0x55a000403cc0] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x556e1439a180] Header missing
+[aist#0:0/mp3 @ 0x556e143c01c0] [dec:mp3float @ 0x556e1439bcc0] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x563768b8c180] Header missing
+[aist#0:0/mp3 @ 0x563768bb21c0] [dec:mp3float @ 0x563768b8dcc0] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x563ebd4c85c0] invalid new backstep -1
+[mp3float @ 0x5589f0ab70c0] Header missing
+[aist#0:0/mp3 @ 0x5589f0add200] [dec:mp3float @ 0x5589f0ab8d00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x56421c8b10c0] Header missing
+[aist#0:0/mp3 @ 0x56421c8d7200] [dec:mp3float @ 0x56421c8b2d00] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55fa40a5c540] invalid new backstep -1
+[mp3float @ 0x5574189e0180] Header missing
+[aist#0:0/mp3 @ 0x557418a061c0] [dec:mp3float @ 0x5574189e1cc0] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x5569891a3880] invalid new backstep -1
+[mp3float @ 0x55aa677a4840] invalid new backstep -1
+Husary_128kbps 198
+Minshawy_Murattal_128kbps 194
+Ayman_Sowaid_64kbps 196
+Husary_Muallim_128kbps 196
+Abdul_Basit_Murattal_192kbps 195
+Hudhaify_128kbps 196
+Mohammad_al_Tablaway_128kbps 192
+MaherAlMuaiqly128kbps 196
+Abdurrahmaan_As_Sudais_192kbps 195
+Saood_ash_Shuraym_128kbps 197
+Abdullah_Basfar_192kbps 191
+Muhammad_Ayyoub_128kbps 195
+Ali_Jaber_64kbps 195
+Nasser_Alqatami_128kbps 195
+Abu_Bakr_Ash_Shaatree_128kbps 196
+Hani_Rifai_192kbps 193
+khalefa_al_tunaiji_64kbps 194
+aziz_alili_128kbps 197
+Fares_Abbad_64kbps 196
+Muhsin_Al_Qasim_192kbps 192
+mahmoud_husary_r3 312
+mahmoud_husary_r5 336
+mahmoud_husary_r4 336
+ali_hudhaifi_r3 336
+abdulrasheed_sufi_r2 288
+muhammad_abdulkareem_r2 312
+muftah_saltani_r5 192
+yasser_mazrouei_r1 192
+hours 24.8
+-rw-r--r-- 1 runner runner 1113698891 Dec 25 08:37 fl-train.tgz
+talkers 900
