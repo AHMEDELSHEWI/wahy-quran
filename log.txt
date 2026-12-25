@@ -1,0 +1,5 @@
+(page) page {"none":1}
+ERR wird X.C.press is not a function
+ERR log X.C.press is not a function
+errors: none
+FAILED: 2 of 1
