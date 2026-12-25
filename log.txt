@@ -1,0 +1,33 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+[
+  'complete',
+  { seen: {}, gap: 49.900000000000034, dcl: 417, page: 789 },
+  'object',
+  'undefined',
+  'object',
+  null,
+  '',
+  79
+]
+[
+  'complete',
+  { seen: {}, gap: 49.900000000000034, dcl: 417, page: 789 },
+  'object',
+  'undefined',
+  'object',
+  null,
+  '',
+  79
+]
+[
+  'complete',
+  { seen: {}, gap: 49.900000000000034, dcl: 417, page: 789 },
+  'object',
+  'undefined',
+  'object',
+  null,
+  '',
+  79
+]
+
