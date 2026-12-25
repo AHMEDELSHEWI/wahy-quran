@@ -344,7 +344,7 @@ const Himma=(()=>{
       else if(o==='dn'&&i<ord.length-1){ [ord[i+1],ord[i]]=[ord[i],ord[i+1]]; pg=Math.floor((i+1)/PG); draw(); }
       else if(o==='sk'){ if(x.checked) sk[ord[i]]=1; else delete sk[ord[i]]; draw(); }
       else if(o==='def'){ ord.splice(0,ord.length,...entries().map(e=>e.k)); for(const k in sk) delete sk[k]; pg=0; draw(); }
-      else if(o==='save'&&ord.every(k=>sk[k])) alert('أبقِ ختمة واحدة على الأقل.');
+      else if(o==='save'&&ord.every(k=>sk[k])) Say('أبقِ ختمة واحدة على الأقل.');
       else if(o==='save'||o==='st'){ const at=o==='st'?ord[i]:(SER&&SER.at&&!sk[SER.at]?SER.at:(ord.find(k=>!sk[k])||'')); SER={order:ord.slice(),skip:sk,at:SER?SER.at:''}; saveS(); B.onclick=null;
         if(o==='st'){ serStart(at); } else { if(SER.at&&sk[SER.at]) { SER.at=at; saveS(); } tab='w'; render(); } } };
     draw(); }
@@ -424,7 +424,7 @@ const Himma=(()=>{
     if(x.dataset.hmerr!=null){ $('hmD').close(); const lb=$('logBtn'); if(lb) lb.click(); return; }
     if(x.dataset.hms==='go'){ return serStart(SER&&SER.at?SER.at:(SER?serList()[0]:entries()[0].k)); }
     if(x.dataset.hms==='ord') return serOrder();
-    if(x.dataset.hmdel!=null){ if(confirm('أأزيل هذا الوِرد؟')){ const gd=G[+x.dataset.hmdel]; if(gd&&gd.id===CUR) setCur(''); G.splice(+x.dataset.hmdel,1); saveG(); render(); } return; }
+    if(x.dataset.hmdel!=null){ Ask('أأزيل هذا الوِرد؟',{yes:'نعم، أزِله',red:1}).then(ok=>{ if(!ok) return; const gd=G[+x.dataset.hmdel]; if(gd&&gd.id===CUR) setCur(''); G.splice(+x.dataset.hmdel,1); saveG(); render(); }); return; }
     if(x.dataset.hmsug!=null) return ready(+x.dataset.hmsug);
     if(x.dataset.hmad){ const A=ADDED; ADDED=null; if(!A) return; if(x.dataset.hmad==='undo'){ if(A.hz) Hifz.drop(A.hz); else { if(CUR===A.id) setCur(''); G=G.filter(g=>g.id!==A.id); saveG(); } SEC={}; render(); return; }
       if(A.hz){ $('hmD').close(); Hifz.open(A.hz); return; } const g=G.find(z=>z.id===A.id); if(g) startGoal(g); return; }

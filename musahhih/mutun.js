@@ -149,7 +149,7 @@ async function reader(d,b,k,j,n){
       case 'sbab': { const c=SH.cur(), h=j.chapters[ci]; if(c&&c.id==='bab') SH.stop(); else SH.play(h.from,h.to,b,sndStep,'bab'); break; }
       case 'qmore': { qn+=200; mb(); break; }
       case 'spick': SH.pick(); break;
-      case 'sdrop': if(confirm('يُزال الملف من البرنامج وحده، ويبقى أصله في جهازك. أتريد إزالته؟')) SH.drop(); break;
+      case 'sdrop': Ask('يُزال الملف من البرنامج وحده، ويبقى أصله في جهازك. أتريد إزالته؟',{yes:'نعم، أزِله',red:1}).then(ok=>{ if(ok) SH.drop(); }); break;
       case 'prev': ci--; draw(); break;
       case 'next': ci++; draw(); setX('last',k,j.chapters[ci].from); break;
       case 'mem': { const m=!memOf(k)[nn]; setMem(k,nn,m?newMem():null); a.textContent=m?'✓ حفظته':'حفظته'; bt.querySelector('.n').classList.toggle('m',m); const g=b.querySelector('[data-a=hifz]'); if(g) g.textContent='حفظ اليوم: '+AR(doneToday(k))+' من '+AR(goalOf(k)); break; }

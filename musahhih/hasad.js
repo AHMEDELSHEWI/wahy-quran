@@ -120,15 +120,15 @@ const Hasad=(()=>{
     if(w.list.length<12) h+='<div class="hmRow hsA"><input id="hsNm" maxlength="24" autocomplete="off" placeholder="اسم الطالب"><button class="main" data-hsadd="1">أضف طالبًا</button></div>';
     return h+'<p class="small">لكل طالب خطته وحصاده وأخطاؤه، منفصلة عن ملفك. اضغط «يسمّع الآن» وأعطه الهاتف، ثم عُد إلى ملفك بعد أن يفرغ. ولا يخرج من هاتفك اسم ولا تلاوة.</p>'; }
   function sClick(x,again){ const w=W(); if(!w) return; if(x.dataset.hsadd){ const el=document.getElementById('hsNm'), n=(el&&el.value||'').trim().replace(/\s+/g,' '); if(!n){ el&&el.focus(); return; } w.add(n); again(); }
-    else if(x.dataset.hsx){ const s=who().list.find(z=>z.id===x.dataset.hsx); if(s&&confirm('أأزيل «'+s.n+'» وكل ما سُجّل له من خطط وحصاد وتلاوات؟ لا يمكن استرجاعه.')){ w.del(s.id); if(window.Adawat) Adawat.sess.forget(s.id); again(); } }
-    else if(x.dataset.hsu){ const r=w.go(x.dataset.hsu); if(r) alert(r); } }
+    else if(x.dataset.hsx){ const s=who().list.find(z=>z.id===x.dataset.hsx); if(s) Ask('أأزيل «'+s.n+'» وكل ما سُجّل له من خطط وحصاد وتلاوات؟ لا يمكن استرجاعه.',{yes:'نعم، أزِله',red:1}).then(ok=>{ if(ok){ w.del(s.id); if(window.Adawat) Adawat.sess.forget(s.id); again(); } }); }
+    else if(x.dataset.hsu){ const r=w.go(x.dataset.hsu); if(r) Say(r); } }
   // the student's name stands in place of «وِردي» in the lower bar, and the program goes back to its owner by itself after two hours without use
   function mark(){ const s=student(); document.body.classList.toggle('hsOn',!!s); return s?E(s.n):''; }
   const idle=()=>{ const w=who(); if(w.cur!=='me'&&!document.hidden&&W().stale()&&!(CX()&&CX().isLive&&CX().isLive())) W().go('me'); };
   document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(student()) W().touch(); } else idle(); });
   setInterval(()=>{ if(student()&&live) W().touch(); },6e4);
 
-  function init(c){ C=c; const s=student(), w=W(); if(s) w.touch(); const x=who(); if(x.err&&w.clear){ w.clear(); setTimeout(()=>alert('لا تتسع ذاكرة الجهاز للانتقال إلى الطالب الآن، وملفك كما هو. احذف بعض ما حفظتَه من الكتب أو التلاوات ثم أعد المحاولة.'),900); } }
+  function init(c){ C=c; const s=student(), w=W(); if(s) w.touch(); const x=who(); if(x.err&&w.clear){ w.clear(); setTimeout(()=>Say('لا تتسع ذاكرة الجهاز للانتقال إلى الطالب الآن، وملفك كما هو. احذف بعض ما حفظتَه من الكتب أو التلاوات ثم أعد المحاولة.'),900); } }
   return {init,ayah,on,off,html,click,students,sClick,mark,student,memToday,today:week,reset(){ SP=0; WS=6; if(SC!=='all'&&!H.b[SC]) SC='all'; },_:()=>H};
 })();
 window.Hasad=Hasad;

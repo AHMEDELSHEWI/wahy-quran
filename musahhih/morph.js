@@ -116,6 +116,7 @@ function ixR(db,i){ db.ix=db.ix||[]; if(db.ix[i]) return db.ix[i]; const f=LV[i]
   for(const [,A] of db.W) for(const wd of A){ if(!wd) continue; const r=wd.root?rk(wd.root):''; for(const t of new Set([f(wd.form),f(wd.lem)])){ if(!t) continue; let e=M.get(t); if(!e) M.set(t,e=new Map()); e.set(r,(e.get(r)||0)+1); if(!r&&!e.pos) e.pos=wd.pos; } } return M; }
 // جذور كلمة كُتبت: {r:[الجذور]} أو {lv,t,pos} لما لا جذر له، أو null
 function rootsFor(db,qs){ if(!sk(qs)) return null; if(db.roots.has(rk(qs))) return {r:[rk(qs)]};
+  const nl=sk(qs).replace(/^[وف]?[بك]?ال(?=..)|^[وف]?لل(?=..)/,''); if(nl!==sk(qs)&&!ixR(db,0).get(LV[0](qs))){ const r=rootsFor(db,nl); if(r) return r; }
   for(let i=0;i<LV.length;i++){ const t=LV[i](qs), e=t&&ixR(db,i).get(t); if(!e) continue; const bare=e.get('')||0, L=[...e].filter(x=>x[0]).sort((x,y)=>y[1]-x[1]);
     return bare>L.reduce((s,x)=>s+x[1],0)?{lv:i,t,pos:POS[e.pos]||''}:{r:L.map(x=>x[0])}; }      // أكثرها بلا جذر: اسم علم أو حرف أو ضمير
   return null; }

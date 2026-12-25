@@ -51,21 +51,22 @@ window.Durus=(()=>{
     let h=L.slice(0,4).map(one).join(''); if(L.length>4) h+='<details><summary>بقية التصحيحات في هذه الآية ('+AR(L.length-4)+')</summary>'+L.slice(4).map(one).join('')+'</details>';
     return h+'<div id="'+box+'"></div>'; }
   // قسم صغير داخل لوحة الكلمة: درس الصفحة + حلقة الشيخ صابر لهذه الآية
-  function wordHTML(a,page,word){ if(!ready()) return ''; const TL=talkRows(a,word), TH=TL.length?'<h4 style="margin:14px 0 4px">'+(window.ICO?ICO.review:'')+' تصحيحات الشيوخ في هذه الآية ('+AR(TL.length)+')</h4><div class="err ada" style="border-color:#b26a00">'+talkHTML(TL,word,'durt')+'<div class="small">ملخّص بعبارتنا لما قاله الشيخ في حلقات تصحيح التلاوة. «اسمع الشيخ» يفتح الحلقة في تطبيق يوتيوب عند موضع التصحيح.</div></div>':'';
+  function wordHTML(a,page,word){ if(!ready()) return ''; const TL=talkRows(a,word), TH=TL.length?'<h4 style="margin:14px 0 4px">'+IC('teacher')+' تصحيحات الشيوخ في هذه الآية ('+AR(TL.length)+')</h4><div class="err ada" style="border-color:#b26a00">'+talkHTML(TL,word,'durt')+'<div class="small">ملخّص بعبارتنا لما قاله الشيخ في حلقات تصحيح التلاوة. «اسمع الشيخ» يفتح الحلقة في تطبيق يوتيوب عند موضع التصحيح.</div></div>':'';
     const sw=swPage(page).slice(0,2), sb=sbAyah(a.s,a.a).slice(0,2); if(!sw.length&&!sb.length) return TH;
-    let h=TH+'<h4 style="margin:14px 0 4px">'+(window.ICO?ICO.book:'')+' دروس الشيوخ في هذا الموضع</h4><div class="err ada" style="border-color:#2e7d32">';
+    let h=TH+'<h4 style="margin:14px 0 4px">'+IC('lesson')+' دروس الشيوخ في هذا الموضع</h4><div class="err ada" style="border-color:#2e7d32">';
     if(sw.length) h+='<div><span class="t">د. أيمن سويد — درس هذه الصفحة</span></div><div class="adal">'+sw.map(e=>swBtn(e,'durw')).join('')+'</div>';
     if(sb.length) h+='<div style="margin-top:6px"><span class="t">الشيخ صابر عبد الحكم يصحّح تلاوة المتصلين في هذه الآية</span></div><div class="adal">'+sb.map(e=>sbBtn(e,'durw')).join('')+'</div>';
     return h+'<div id="durw"></div></div>'; }
+  const IC=n=>window.Rmz?Rmz.svg(n,null,22):'';
   // نافذة «دروس الصفحة»
   function pageHTML(page,list){ let h='';
     // three parts, one line each, the first that has something open (all of them open together ran past the screen)
     const sw=swPage(page), sb=sbAyat(list), PT=pageTalks(list), first=sw.length?0:sb.length?1:2;
-    const part=(i,ic,t,in_)=>'<details class="durS" name="durS"'+(i===first?' open':'')+'><summary>'+(window.ICO?ICO[ic]:'')+' '+t+'</summary>'+in_+'</details>';
-    h+=part(0,'book','درس د. أيمن سويد لهذه الصفحة',(sw.length?'<div class="adal">'+sw.map(e=>swBtn(e,'durp')).join('')+'</div>':'<div class="small">لا توجد حلقة لهذه الصفحة في القائمة (الصفحات ٤٦٤–٤٧٦ و٥٠٩ غير موجودة فيها).</div>')+'<div id="durp"></div>');
+    const part=(i,ic,t,in_)=>'<details class="durS" name="durS"'+(i===first?' open':'')+'><summary>'+IC(ic)+' '+t+'</summary>'+in_+'</details>';
+    h+=part(0,'lesson','درس د. أيمن سويد لهذه الصفحة',(sw.length?'<div class="adal">'+sw.map(e=>swBtn(e,'durp')).join('')+'</div>':'<div class="small">لا توجد حلقة لهذه الصفحة في القائمة (الصفحات ٤٦٤–٤٧٦ و٥٠٩ غير موجودة فيها).</div>')+'<div id="durp"></div>');
     h+=part(1,'radio','الشيخ صابر عبد الحكم يصحّح للمتصلين'+(sb.length?' ('+AR(sb.length)+')':''),(sb.length?'<div class="adal">'+sb.map(e=>sbBtn(e,'durs')).join('')+'</div>':'<div class="small">حلقات الشيخ صابر المنشورة: من سورة محمد إلى آخر المصحف، والحج والفاتحة. ولا حلقة لهذه الصفحة بعد.</div>')+'<div id="durs"></div>');
-    if(PT.length) h+=part(2,'review','تصحيحات الشيوخ في هذه الصفحة ('+AR(PT.length)+')',(G=>G.map(([k,a,L],i)=>'<details name="durG" style="margin:4px 0;border:1px solid var(--line);border-radius:9px"'+(G.length===1?' open':'')+'><summary style="padding:5px 10px">'+esc(NAMES()[a.s-1]||'سورة '+AR(a.s))+' '+AR(a.a)+' ('+AR(L.length)+')</summary>'+talkHTML(L,'','durk'+i)+'</details>').join(''))([...PT.reduce((m,[a,r])=>{ const k=a.s+':'+a.a; if(!m.has(k)) m.set(k,[k,a,[]]); m.get(k)[2].push(r); return m; },new Map()).values()]));   // each ayah of the page under its own line
-    const it=swIntro(); if(it.length) h+='<details class="durS" name="durS"><summary>'+(window.ICO?ICO.book:'')+' مقدمات دورة الشيخ أيمن سويد</summary><div class="adal">'+it.map((e,i)=>'<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="duri">▶ '+['مقدمة الدورة','كيف وصلنا القرآن','فوائد ونصائح'][i]+'</button>').join('')+'</div><div id="duri"></div></details>';
+    if(PT.length) h+=part(2,'teacher','تصحيحات الشيوخ في هذه الصفحة ('+AR(PT.length)+')',(G=>G.map(([k,a,L],i)=>'<details name="durG" style="margin:4px 0;border:1px solid var(--line);border-radius:9px"'+(G.length===1?' open':'')+'><summary style="padding:5px 10px">'+esc(NAMES()[a.s-1]||'سورة '+AR(a.s))+' '+AR(a.a)+' ('+AR(L.length)+')</summary>'+talkHTML(L,'','durk'+i)+'</details>').join(''))([...PT.reduce((m,[a,r])=>{ const k=a.s+':'+a.a; if(!m.has(k)) m.set(k,[k,a,[]]); m.get(k)[2].push(r); return m; },new Map()).values()]));   // each ayah of the page under its own line
+    const it=swIntro(); if(it.length) h+='<details class="durS" name="durS"><summary>'+IC('lesson')+' مقدمات دورة الشيخ أيمن سويد</summary><div class="adal">'+it.map((e,i)=>'<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="duri">▶ '+['مقدمة الدورة','كيف وصلنا القرآن','فوائد ونصائح'][i]+'</button>').join('')+'</div><div id="duri"></div></details>';
     return h; }
   // مقطع قصير من جلسة تصحيح حقيقية: خطأ المتصل ثم تصحيح الشيخ فقط (بداية ونهاية من نص الحلقة)
   // نوع خطأ البرنامج → أنواع التصحيح المكتوبة

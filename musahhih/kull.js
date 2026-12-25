@@ -62,14 +62,14 @@ function click(e){ const b=e.target.closest('[data-a]'); if(!b) return; const a=
   if(a==='start') start(); else if(a==='pz') Rec.pause(true); else if(a==='go') Rec.pause(false); else if(a==='off'){ if(sure){ sure=0; stop(); } else sure=1; }
   else if(a==='re'){ err=''; load(); } else if(a==='app'){ location.href=new URL('../kull/',location.href).href; }
   else if(a==='mgr'){ $('kuD').close(); LibMgr(); return; }
-  else if(a==='upd'){ $('kuD').close(); const d=$('toolsD'); if(d&&!d.open) d.showModal(); try{ UI2.tools(6); }catch(x){} setTimeout(()=>{ const u=$('updGo'); if(u) u.click(); },150); return; }
+  else if(a==='upd'){ $('kuD').close(); UI2.setting('updBox'); setTimeout(()=>{ const u=$('updGo'); if(u) u.click(); },150); return; }
   draw(); }
 async function load(){ if(!B) return draw(); if(P){ have(); return draw(); } draw(); try{ P=await plan(); have(); }catch(e){ console.warn(e); err='تعذَّر حساب الأحجام. تأكد من الاتصال بالإنترنت.'; } draw(); }
 function open(){ const d=box(); last=''; sure=0; Fawaid._.show(d); load(); if(APP&&!T) T=setInterval(()=>{ if(!document.hidden&&d.open&&P&&(info().on)) draw(); },1500); }
 // سطر في «الحفظ على الجهاز»: ما حُفظ من الوقفية، ويُحذف من هنا
 let rw=['',0]; function row(){ if(!APP) return ''; if(Date.now()-rw[1]>15000){ let w={n:0}; try{ w=JSON.parse(B.allWaqf(false)); }catch(e){} rw=[w.n?'<h4>المكتبة الوقفية</h4><div class="it"><div class="nm">كتب الوقفية المحفوظة<small>'+AR(w.n)+(w.n>10?' ملفًا':w.n>2?' ملفات':' ملف')+'، '+GB(w.b)+'</small></div><button class="go" data-kdel="1">احذف</button></div>':'',Date.now()]; } return rw[0]; }
 function wipe(){ if(APP) try{ B.allWaqf(true); }catch(e){} rw=['',0]; }
-document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-kdel]'); if(b&&confirm('هل تريد حذف كل كتب المكتبة الوقفية المحفوظة من جهازك؟')) { wipe(); b.closest('.it').remove(); } });
+document.addEventListener('click',async e=>{ const b=e.target.closest&&e.target.closest('[data-kdel]'); if(b&&await Ask('هل تريد حذف كل كتب المكتبة الوقفية المحفوظة من جهازك؟',{yes:'نعم، احذفها',red:1})) { wipe(); b.closest('.it').remove(); } });
 if(/[?&]kull=1/.test(location.search)){ const t=setInterval(()=>{ if(!window.LibPlan||!window.Fawaid||!window.Waqf||!$('dmD')) return; clearInterval(t); open(); },250); }
 else if(APP&&get().on) setTimeout(()=>{ const I=info(); if(I.on&&I.st!=='idle'&&I.st!=='paused'&&!off.has(0)) extra(); },25000);
 return {APP,open,row,wipe,plan,_:{info,P:()=>P}}; })();
