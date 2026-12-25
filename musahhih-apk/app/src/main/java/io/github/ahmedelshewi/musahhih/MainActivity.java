@@ -201,11 +201,14 @@ public class MainActivity extends Activity {
         };
         web.setWebChromeClient(chrome);
 
-        String w = wirdOf(getIntent());
-        if (saved == null || w != null || web.restoreState(saved) == null) web.loadUrl(w != null && !w.isEmpty() ? HOME + "?wird=" + w : HOME);
+        String w = wirdOf(getIntent()); boolean all = saved == null && kullOf(getIntent());
+        if (saved == null || w != null || web.restoreState(saved) == null) web.loadUrl(all ? HOME + "?kull=1" : w != null && !w.isEmpty() ? HOME + "?wird=" + w : HOME);
         WirdAlarm.schedule(this);
         RecService.kick(getApplicationContext());   // recitations asked for earlier and not finished
     }
+
+    /** the link «نزِّل كل شيء» (musahhih://kull, from the page kull/ of the site): it only opens the screen; the download starts by his own press there */
+    static boolean kullOf(Intent it) { Uri u = it == null ? null : it.getData(); return u != null && "musahhih".equals(u.getScheme()) && "kull".equals(u.getHost()); }
 
     /** the wird a reminder was tapped for ("" = just open), or null when the app was not opened from a reminder */
     static String wirdOf(Intent it) {
@@ -218,6 +221,7 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent it) {
         super.onNewIntent(it);
         setIntent(it);
+        if (kullOf(it) && web != null) { web.evaluateJavascript("(function(){try{if(window.Kull){Kull.open();return 1;}}catch(e){}location.href='" + HOME + "?kull=1';})()", null); return; }
         String w = wirdOf(it);
         if (w != null && !w.isEmpty() && web != null)
             web.evaluateJavascript("(function(){try{if(typeof Himma!=='undefined'&&Himma.goWird){Himma.goWird('" + w + "');return 1;}}catch(e){}location.href='" + HOME + "?wird=" + w + "';})()", null);
@@ -262,17 +266,31 @@ public class MainActivity extends Activity {
         /** {m, u: the source's folder, n: reciter, r: riwaya, k: kind, c: surahs it has, s:[wanted]} → ok | done | full | fail | bad */
         @JavascriptInterface public String recAdd(String json) {
             if (json == null || json.length() > 4000) return "bad";
+            askNtf(); return RecService.add(getApplicationContext(), json);
+        }
+        private void askNtf() {
             SharedPreferences sp = getSharedPreferences("ask", MODE_PRIVATE);   // Android shows the progress only with this permission; asked once
             if (Build.VERSION.SDK_INT >= 33 && !sp.getBoolean("asked", false) && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                 sp.edit().putBoolean("asked", true).apply();
                 runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NTF));
             }
-            return RecService.add(getApplicationContext(), json);
         }
         @JavascriptInterface public void recCancel(int m, int s) { RecService.cancel(getApplicationContext(), m, s); }
         @JavascriptInterface public void recRemove(int m, int s) { if (m > 0) RecService.remove(getApplicationContext(), m, s); }
         @JavascriptInterface public void recPause(boolean on) { RecService.pause(getApplicationContext(), on); }
         @JavascriptInterface public void recWifi(boolean on) { RecService.wifi(getApplicationContext(), on); }
+
+        // ---------- «نزِّل كل شيء» (Books.java): every book, mushaf and recitation, in one list, over Wi-Fi ----------
+        /** the wanted list in its order (see Books) → ok | bad | full | fail */
+        @JavascriptInterface public String allSet(String json) { if (json == null || json.length() > 4000000) return "bad"; askNtf(); return RecService.allSet(getApplicationContext(), json); }
+        /** {on, st, wifi, free, keep, got, slow, gone, sec:[{g,z,b,n,c}], rec:{g,z,b,n,c}, cur:[…]} */
+        @JavascriptInterface public String allInfo() { return RecService.allInfo(getApplicationContext()); }
+        /** nothing more is brought; what is saved stays */
+        @JavascriptInterface public void allStop() { RecService.allStop(getApplicationContext()); }
+        /** the volumes of a Waqfeya item as they were when it was brought, [[name, size]…], for opening it without internet */
+        @JavascriptInterface public String allItem(String item) { RecService.load(getApplicationContext()); return Books.item(item); }
+        /** {n, b} of the Waqfeya volumes on the phone; with true they are deleted */
+        @JavascriptInterface public String allWaqf(boolean delete) { RecService.load(getApplicationContext()); return Books.waqf(delete); }
 
         // ---------- «وِردي» reminders ----------
         /** the page's wirds and the chosen times; kept here so the reminders come even when the app is closed */
@@ -462,7 +480,7 @@ public class MainActivity extends Activity {
             r.setDescription("مكتبة مصحح التلاوة");
             r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE);
             r.setDestinationInExternalFilesDir(MainActivity.this, "lib", key + ".part");
-            r.setAllowedOverMetered(true);
+            r.setAllowedOverMetered(!(key.startsWith("tay_") && Books.on));   // the Taysir mushafs of «نزِّل كل شيء» wait for Wi-Fi like the rest of it
             r.setAllowedOverRoaming(false);
             long id = dm().enqueue(r);
             p.edit().putLong("dl_" + key, id).apply();
@@ -489,6 +507,7 @@ public class MainActivity extends Activity {
             if (id >= 0) { dm().remove(id); p.edit().remove("dl_" + key).apply(); }
             new File(libDir(), key + ".part").delete();
             new File(libDir(), key + ".pdf").delete();
+            RecService.load(getApplicationContext()); Books.drop(key);
             return "ok";
         }
     }
