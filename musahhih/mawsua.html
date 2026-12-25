@@ -92,9 +92,9 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
   <input type="search" id="q" placeholder="كلمة من الآية، أو رقم السورة والآية مثل ٢:٢٥٥">
   <div class="small" style="margin:6px 0">يكفي أن تكتب الكلمة بغير تشكيل.</div><div id="qr"></div></div></dialog>
 
-<script src="rasm.js?v=1"></script><script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script>
+<script src="rasm.js?v=2"></script><script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script>
 <script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
-<script src="pageturn.js?v=4"></script><script src="tafscan.js?v=116"></script><script src="ihalat.js?v=8"></script>
+<script src="pageturn.js?v=4"></script><script src="tafscan.js?v=117"></script><script src="ihalat.js?v=8"></script>
 <script src="bridges.js?v=9"></script><script src="tafsir.js?v=12"></script>
 <script src="cutter.js?v=86"></script>
 <script src="tarifi.js?v=5"></script>
@@ -149,7 +149,7 @@ const farshGet=()=>getJSON('data/farsh.json?v=7').then(j=>{ FARSH=j; if(D) qirFi
 // who reads how, in words, with what holds only in waqf or only in wasl: the program's own data (data/jam.json, from which the word panel in the
 // mushaf speaks too). data/farsh.json, which only names who differs from Hafs, is asked for when that data does not come
 let PUB=null, PUBQ=null; const addJS=u=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>{ s.remove(); no(new Error(u)); }; document.head.append(s); });
-const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON('data/jam.json?v=20'),window.JamCore||addJS('jam.js?v=70'),window.PubReadings||addJS('pubreadings.js?v=2')]);
+const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON('data/jam.json?v=20'),window.JamCore||addJS('jam.js?v=71'),window.PubReadings||addJS('pubreadings.js?v=2')]);
   PUB=PubReadings.make({JamCore,jam,mutun:{},ayah:(s,x)=>{ const i=idx[s+':'+x]; return i==null?null:D.ayat[i]; },suraName:s=>D.names[s-1]}); if(D) qirFill(); })().catch(e=>{ PUBQ=null; return farshGet(); }));
 
 async function boot(){

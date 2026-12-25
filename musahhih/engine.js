@@ -526,6 +526,8 @@
       }
       out.push({ ...e, sev: red ? 'red' : 'yellow' });
     }
+    // «يضعّف» for «يضاعف», «معجّزين» for «معاجزين»: the alif left out and the next letter doubled, both heard well: each bears the other out
+    for (const e of out) if (e.op === 'delete' && e.sev === 'yellow' && LONGV.test(e.exp || '')) { const f = out.find(x => x.addSh && x.g != null && x.g === e.g + 1 && x.weight >= 8); if (f) { e.sev = f.sev = 'red'; } }
     if (poor) for (const e of out) if (e.sev !== 'yellow' && !(e.kind === 'delete' && (e.exp || '').length >= 3)) e.sev = 'yellow';
     out.quality = q; out.tm = tm;
     // lengths the letters alone cannot show: a madd or a ghunnah held too short for this reader's pace

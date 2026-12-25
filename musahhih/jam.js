@@ -661,7 +661,7 @@ const BAND=['بند واحد','بندان','بنود','بندًا','بند'], WA
 const FILE='data/jam.json?v=21';
 const FILEK='data/jamk.json?v=17', DD={}, LD={}, MT={};
 const load=f=>DD[f]?Promise.resolve(DD[f]):LD[f]||(LD[f]=fetch(f).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>DD[f]=j).catch(e=>{ LD[f]=null; throw e; }));
-async function matn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=5'); if(!r.ok) throw new Error('http '+r.status); const j=await r.json(), L=[null]; j.chapters.forEach(c=>c.b.forEach(b=>L.push(b))); return MT[k]=L; }
+async function matn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=6'); if(!r.ok) throw new Error('http '+r.status); const j=await r.json(), L=[null]; j.chapters.forEach(c=>c.b.forEach(b=>L.push(b))); return MT[k]=L; }
 const RJS='<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 const S={s:1,a1:1,w1:0,a2:1,w2:null,m:0,f:0,pn:'',ev:false,st:0,way:'',kt:0}; try{ S.way=localStorage.getItem('mus.jamWay')||''; }catch(e){} let R=null, pend=false, pick='', grp=-1;
 const SEVEN=16383, KUB=-1; const kub=()=>S.m===KUB, SYS=()=>kub()?K.KB:K.SG, B20=(1<<20)-1, FM=()=>{ if(!S.f) return SYS().ALL; if(!kub()) return S.f; let m=0; KT.forEach((a,i)=>{ if(S.f>>i&1) a.forEach(j=>m|=1<<j); }); return m; }, LIM=()=>S.m>0?S.m&FM():FM();
