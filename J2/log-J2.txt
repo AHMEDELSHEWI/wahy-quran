@@ -1,0 +1,40 @@
+hleave old state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hleave old REDS {"sounds":0,"18:104":["ُمْ يَحْ letter يَ>اا","ْ يَحْس letter ح>تُ","يَحْسَبُ letter سَ>رَ","حْسَبُون haraka بُ>ببِ","سَبُونَ tajweed ۥۥ>ۦۦ","َبُونَ أ letter نَ>وَ","َ صُنْع delete ن>","صُنْعًا delete عَ>","ُنْعًا delete اا>"]}
+hleave old {"said":15,"shown":16,"unread":["18:104:10"],"early":[],"missed":[],"d50":0.48,"d90":2.99,"d99":4.75,"gone":0}
+hleave old SOUND [[25.09,["18:104 7 letter","18:104 7 letter","18:104 7 letter","18:104 7 haraka","18:104 7 tajweed","18:104 7 letter","18:104 10 delete","18:104 10 delete","18:104 10 delete"]]]
+hleave old RED [first,gone] {"18:104 7 letter":[25.13,null],"18:104 7 haraka":[25.13,null],"18:104 7 tajweed":[25.13,null],"18:104 10 delete":[25.13,null]}
+hleave old SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":16.1488125} ayah said until 19.0288125 sound after the word [8.94]
+hleave old pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hleave new state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hleave new REDS {"sounds":0,"18:104":["ُمْ يَحْ letter يَ>اا","ْ يَحْس letter ح>تُ","يَحْسَبُ letter سَ>رَ","حْسَبُون haraka بُ>ببِ","سَبُونَ tajweed ۥۥ>ۦۦ","َبُونَ أ letter نَ>وَ","َ صُنْع delete ن>","صُنْعًا delete عَ>","ُنْعًا delete اا>"]}
+hleave new {"said":15,"shown":16,"unread":["18:104:10"],"early":[],"missed":[],"d50":0.51,"d90":2.82,"d99":5.06,"gone":0}
+hleave new SOUND [[19.69,["18:104 7 letter early"]],[20.92,["18:104 7 letter early","18:104 7 letter early"]],[25.41,["18:104 7 letter","18:104 7 letter early","18:104 7 letter","18:104 7 haraka","18:104 7 tajweed","18:104 7 letter early","18:104 10 delete","18:104 10 delete","18:104 10 delete"]]]
+hleave new RED [first,gone] {"18:104 7 letter":[19.76,null],"18:104 7 haraka":[25.46,null],"18:104 7 tajweed":[25.46,null],"18:104 10 delete":[25.46,null]}
+hleave new SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":16.1488125} ayah said until 19.0288125 sound after the word [3.54,4.77,9.26]
+hleave new pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hclean old state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hclean old REDS {"sounds":0}
+hclean old {"said":39,"shown":39,"unread":[],"early":[],"missed":[],"d50":0.42,"d90":0.89,"d99":2.82,"gone":0}
+hclean old SOUND []
+hclean old RED [first,gone] {}
+hclean old pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hclean new state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hclean new REDS {"sounds":0}
+hclean new {"said":39,"shown":39,"unread":[],"early":[],"missed":[],"d50":0.41,"d90":0.7,"d99":2.82,"gone":0}
+hclean new SOUND []
+hclean new RED [first,gone] {}
+hclean new pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hshort old state {"page":601,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hshort old REDS {"sounds":0,"104:3":["يَحْسَبُ haraka سَ>سِ"]}
+hshort old {"said":20,"shown":20,"unread":[],"early":[],"missed":[],"d50":0.22,"d90":1.66,"d99":3.32,"gone":0}
+hshort old SOUND [[27.08,["104:3 0 haraka"]]]
+hshort old RED [first,gone] {"104:3 0 haraka":[27.16,null]}
+hshort old SLIP {"k":"104:3","w":0,"t0":16.347,"t1":17.607} ayah said until 23.923375 sound after the word [9.47]
+hshort old pages [] end {"page":601,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hshort new state {"page":601,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hshort new REDS {"sounds":0,"104:3":["يَحْسَبُ haraka سَ>سِ"]}
+hshort new {"said":20,"shown":20,"unread":[],"early":[],"missed":[],"d50":0.25,"d90":1.55,"d99":3.21,"gone":0}
+hshort new SOUND [[18.87,["104:3 0 haraka early"]]]
+hshort new RED [first,gone] {"104:3 0 haraka":[18.95,null]}
+hshort new SLIP {"k":"104:3","w":0,"t0":16.347,"t1":17.607} ayah said until 23.923375 sound after the word [1.26]
+hshort new pages [] end {"page":601,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
