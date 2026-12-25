@@ -1,0 +1,24 @@
+name: lab-f5
+on: { push: { branches: [ lab-f5 ] } }
+permissions: { contents: write }
+env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { j: ["live0","live1","fast2","fast3"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1; mkdir -p out/old out/new /tmp/old; git fetch -q --depth 1 origin 3cf367950db6864129258bc29dd743b3949117fd && git archive 3cf367950db6864129258bc29dd743b3949117fd musahhih | tar x -C /tmp/old
+          node -e "require('./engine-lab/lib').dl('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx','model-int8.onnx').then(()=>process.exit(0))"
+          J="${{ matrix.j }}"; K=${J%%[0-9]*}; I=${J#$K}
+          case $K in
+            hear) for i in 0 1 2 3; do OUT=$PWD/out node f5lab/hear.js $((I*4+i)) 8 > out/log-$i.txt 2>&1 & done; wait;;
+            live) cp f5lab/live.json haraka/f5.json; for i in 0 1; do for v in old new; do M=$PWD/musahhih; [ $v = old ] && M=/tmp/old/musahhih; MUS=$M CFGF=f5.json OUT=$PWD/out/$v node haraka/live.js $((I*2+i)) 4 > out/log-$v-$i.txt 2>&1 & done; done; wait;;
+            fast) mkdir -p /tmp/a /tmp/b; for i in 0 1; do for v in old new; do M=$PWD/musahhih; [ $v = old ] && M=/tmp/old/musahhih; (cd out/$v && MUS=$M timeout 2000 node ../../reveal-lab/fast.js $((I*2+i)) 8 > ../log-$v-$i.txt 2>&1) & done; done; wait;;
+          esac; tail -n 3 out/log-*.txt; ls -R out | head -40
+      - if: always()
+        run: cd out && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm lab && git push -qf "$TO" HEAD:refs/heads/lab-f5-${{ matrix.j }}
