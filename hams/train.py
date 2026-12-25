@@ -126,8 +126,8 @@ def batch(cl, ns, r, bs):
         if k == 'clean': continue
         y = Y[i, :n[i]]; y = colour(y, r); l = loud(y); u = r.random()
         for _ in range(1 if u < .8 else 2):
-            if r.random() < .15: break
-            z = ns.get(r.choices(['bab', 'talk', 'rec', 'hum'], [.3, .2, .15, .35])[0], n[i], r, cl); db = r.uniform(-1, 22) if k == 'low' else r.uniform(2, 26); y = y + z * l / (loud(z) + 1e-9) * 10 ** (-db / 20)
+            if r.random() < CFG.get('still', .15): break
+            z = ns.get(r.choices(['bab', 'talk', 'rec', 'hum'], CFG.get('nk', [.3, .2, .15, .35]))[0], n[i], r, cl); db = r.uniform(*CFG.get('low', [-1, 22])) if k == 'low' else r.uniform(*CFG.get('whis', [2, 26])); y = y + z * l / (loud(z) + 1e-9) * 10 ** (-db / 20)
         Y[i, :n[i]] = y * 10 ** (-r.uniform(0, 30) / 20)
     pad = lambda z: F.pad(z, (lead, lead)); ln = torch.tensor([(m + 2 * lead) // 320 for m in n]); return pad(A), pad(Y), torch.tensor(R), ln, kinds
 

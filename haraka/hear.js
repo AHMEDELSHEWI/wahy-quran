@@ -1,0 +1,17 @@
+// Slips of one vowel, from real voices: a sheikh who reads in another riwaya is judged as if he read Hafs, at the words where the two differ by one vowel only.
+// Written out: the judgement of the program as it is, what the model heard, and what it hears when the sound is cut soon after the vowel.
+'use strict'; globalThis.addEventListener = globalThis.addEventListener || (() => {});
+const F0 = globalThis.fetch; globalThis.fetch = (u, o) => F0(u, { signal: AbortSignal.timeout(120000), ...o });
+const L = require('../engine-lab/lib'), { fs, D, idx, SR } = L, zlib = require('zlib');
+const [sh, of] = process.argv.slice(2).map(Number), IT = JSON.parse(fs.readFileSync(__dirname + '/items.json')), CONDS = ['clean', 'tempo1.5', 'rev250+fan12'], T0 = Date.now();
+(async () => { const E = L.prep(L.engine(L.M + '/engine.js')), run = await L.model('int8'); const f = fs.createWriteStream(process.env.OUT + '/h-' + sh + '.jsonl.gz'), z = zlib.createGzip({ level: 9 }); z.pipe(f); const w = o => z.write(JSON.stringify(o) + '\n');
+  // the same surah file is asked for once in a shard
+  const key = x => x[0] + ' ' + x[1].split(':')[0], K = [...new Set(IT.map(key))].sort(), load = Array(of).fill(0), own = new Map(), cnt = {}; IT.forEach(x => cnt[key(x)] = (cnt[key(x)] || 0) + 1); K.sort((a, b) => cnt[b] - cnt[a] || (a < b ? -1 : 1)); for (const k of K) { let m = 0; for (let i = 1; i < of; i++) if (load[i] < load[m]) m = i; load[m] += cnt[k]; own.set(k, m); }
+  const mine = IT.filter(x => own.get(key(x)) === sh).sort((a, b) => key(a) < key(b) ? -1 : 1);
+  for (const [src, k, g, to, said] of mine) { if (Date.now() - T0 > 48 * 60000) { w({ note: 'budget' }); break; } try { const [s, a] = k.split(':'), it = (await L.setItems(E, src + ':' + s + '.' + a + '-' + a, 0, () => true))[0]; if (!it) { w({ err: 'none ' + src + ' ' + k }); continue; } const x0 = await it.load(), ay = it.ay; if (x0.length > 45 * SR) { w({ skip: k, src, sec: x0.length / SR }); continue; }
+      for (const c of CONDS) { const x = L.condition(x0, c, +a), o = await E.inferLong(x, run), v = await E.secondHearing(ay, 0, x, o, run, D.vocab); if (!v || !v.tm) { w({ err: 'nov ' + src + ' ' + k + ' ' + c }); continue; } const tm = v.tm, on = tm.onset(g), en = on + tm.dur(g);
+        const r = { src, k, g, to, said, c, sec: +(x.length / SR).toFixed(1), W: ay.u.split(' ').length, q: +(v.quality || 0).toFixed(2), E: v.map(e => [e.sev[0], e.kind, e.uth, e.exp, e.got ?? e.predLen, e.g ?? null, e.weight ?? null, e.once ? 1 : 0]), v: L.pack(o), en };
+        if (on >= 0 && c !== 'tempo1.5' || on >= 0) { const wd = i => ay.u.slice(0, ay.m[tm.gStart[i]]).split(' ').length - 1; let g0 = g; const w0 = Math.max(0, wd(g) - 2); while (g0 > 0 && wd(g0 - 1) >= w0) g0--; const a0 = Math.max(0, tm.onset(g0) < 0 ? on - 60 : tm.onset(g0)); r.g0 = g0; r.win = [];
+          for (const d of [0.1, 0.2, 0.35, 0.5, 0.8]) { const p = Math.max(0, Math.round((a0 * 0.02 - 0.4 - 0.12) * SR)), q = Math.min(x.length, Math.round((en * 0.02 - 0.4 + d) * SR)); if (q - p < 0.3 * SR) continue; const y = x.slice(p, q), row = [d]; for (const sp of [1, 0.93, 1.08]) { const o2 = await E.inferLong(sp === 1 ? y : E.stretch(y, sp), run); row.push(L.pack(o2)); } r.win.push(row); } }
+        w(r); } } catch (e) { w({ err: src + ' ' + k + ' ' + String(e.stack || e).slice(0, 200) }); } }
+  z.end(); await new Promise(r => f.on('finish', r)); process.exit(0); })().catch(e => { console.error(e); process.exit(1); });
