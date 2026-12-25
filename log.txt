@@ -1,0 +1,26 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+first [
+  {
+    seen: {},
+    gap: 333.3000000000002,
+    dcl: 529,
+    early: 740,
+    page: 1439,
+    all: 1467,
+    gone: 2029
+  },
+  50
+]
+whole after 2810 [ [ 'rec-v1', 'static-v1', 'shell-v988' ], '' ]
+44
+
+no line 1016 {
+  seen: {},
+  gap: 383.29999999999995,
+  dcl: 124,
+  early: 364,
+  page: 505,
+  all: 863,
+  gone: 914
+}
