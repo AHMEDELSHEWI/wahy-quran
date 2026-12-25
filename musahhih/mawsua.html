@@ -94,10 +94,10 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
 
 <script src="rasm.js?v=2"></script><script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script>
 <script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
-<script src="pageturn.js?v=4"></script><script src="tafscan.js?v=117"></script><script src="ihalat.js?v=8"></script>
-<script src="bridges.js?v=9"></script><script src="tafsir.js?v=12"></script>
+<script src="pageturn.js?v=5"></script><script src="tafscan.js?v=118"></script><script src="ihalat.js?v=8"></script>
+<script src="bridges.js?v=10"></script><script src="tafsir.js?v=12"></script>
 <script src="cutter.js?v=86"></script>
-<script src="tarifi.js?v=5"></script>
+<script src="tarifi.js?v=6"></script>
 <script>
 const DBG=location.search;
 'use strict';
@@ -405,7 +405,7 @@ addEventListener('pagehide',noteNow); document.addEventListener('visibilitychang
 document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(Sura.view!=='a') return; if(e.key==='ArrowLeft') show(cur+1); if(e.key==='ArrowRight') show(cur-1); });
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 </script>
-<script src="sura.js?v=4"></script>
+<script src="sura.js?v=5"></script>
 <script>boot();</script>
 </body>
 </html>

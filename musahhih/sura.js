@@ -64,7 +64,11 @@ const who=m=>{ const L=[]; if((m&3)===3) L.push('المدنيان'); else { if(m
 const bits=m=>{ let n=0; for(;m;m&=m-1) n++; return n; };
 function ilm(s){ const [f,e]=range(s), my=seq; if(!PARTS.some(x=>x[0]===part)) part='t'; s0=0;
   $('main').innerHTML=tabs()+head(s,'السورة '+AR(s)+' في ترتيب المصحف')+'<div class="chs five">'+PARTS.map(x=>'<button type="button" class="chip'+(x[0]===part?' on':'')+'" data-si="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div id="ilT"><div class="small">جارٍ الفتح…</div></div>'; window.scrollTo(0,0);
-  load().then(()=>{ if(my===seq) ({t:tarif,c:adad,m:maqsad,f:fadail,h:ihsa})[part]($('ilT'),s,IL[s-1],f,e); },()=>{ if(my===seq){ $('ilT').innerHTML='<div class="small">تعذّر فتح بيانات السور. تأكد من الاتصال بالإنترنت.</div><button type="button" class="chip">أعد المحاولة</button>'; $('ilT').querySelector('button').onclick=()=>ilm(s); } }); }
+  load().then(()=>{ if(my===seq) ({t:tarif,c:adad,m:maqsad,f:fadail,h:ihsa})[part]($('ilT'),s,IL[s-1],f,e); near(); },()=>{ if(my===seq){ $('ilT').innerHTML='<div class="small">تعذّر فتح بيانات السور. تأكد من الاتصال بالإنترنت.</div><button type="button" class="chip">أعد المحاولة</button>'; $('ilT').querySelector('button').onclick=()=>ilm(s); } }); }
+// the book pages these buttons lead to are made ready while he reads (the nearest ones, one after another), and at once when a finger comes down on one
+const spOf=b=>{ const i=b.dataset.sp.lastIndexOf(':'), k=b.dataset.sp.slice(0,i); return [k,+b.dataset.sp.slice(i+1)+B[k].off]; };
+async function near(){ const my=seq, S=new Set(); if(!TafScan.warm) return; for(const b of [...$('ilT').querySelectorAll('.pgb[data-sp]'),...$('ilT').querySelectorAll('.nms [data-sp]')]) S.add(b.dataset.sp); let n=0; for(const x of S){ if(my!==seq||++n>10) return; await TafScan.warm(...spOf({dataset:{sp:x}}),2); } }
+document.addEventListener('pointerdown',ev=>{ const b=ev.target.closest&&ev.target.closest('[data-sp]'); if(b&&TafScan.warm) TafScan.warm(...spOf(b),0); },{passive:true});
 const kv=L=>'<dl class="kv">'+L.filter(Boolean).map(x=>'<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>').join('')+'</dl>';
 function tarif(el,s,r,f,e){ const p0=pageOf(f), p1=pageOf(e), j0=partOf(META.juz,f), j1=partOf(META.juz,e), to=(a,b)=>a===b?AR(a):AR(a)+' إلى '+AR(b);
   el.innerHTML=kv([['النزول',r.nz+' '+pgBtn('si-dani',r.ds,'الداني')],

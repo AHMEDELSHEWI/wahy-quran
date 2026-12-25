@@ -588,7 +588,7 @@ async function bayts(u,matn){ const own=u[3], ex=EXTRA[u[0]]||{}; let k=matn&&(o
 async function sharh(k,q,n){ const r=await TafScan.sharh(k,q,n||'').catch(()=>null); if(r) TafScan.zoom(r.slug,r.pieces[0][0],r.pieces.filter(p=>!p[5])); else root.Adawat.toast('لم نجد صفحة الشرح الآن. تأكد من الاتصال بالإنترنت.'); }
 
 const SCH=['المدني الأول','المدني الأخير','المكي','الكوفي','البصري','الشامي'];
-async function sura(kind,s){ const B=books(), I=await json('data/sura-ilm.json?v=3'), r=I[s-1], z=(k,p)=>()=>TafScan.zoom(k,p+B[k].off,[]), dani=p=>['البيان في عدّ آي القرآن، الداني',act(PAGE,z('si-dani',p))];
+async function sura(kind,s){ const B=books(), I=await json('data/sura-ilm.json?v=3'), r=I[s-1]; let wn=0; const z=(k,p)=>{ if(wn++<4&&TafScan.warm) TafScan.warm(k,p+B[k].off,2); return ()=>TafScan.zoom(k,p+B[k].off,[]); },   /* (the first pages these lead to are made ready beforehand) */ dani=p=>['البيان في عدّ آي القرآن، الداني',act(PAGE,z('si-dani',p))];
   const pg=(k,p,t,by)=>'<div class="sxs">'+t+'</div><div class="sxg" data-pgk="'+k+'" data-pgl="'+(p+B[k].off)+'"></div><div class="sxb"><span>'+by+'</span>'+act(PAGE,z(k,p))+'</div>';
   if(kind==='makki') return card('<b>'+esc(r.nz)+'</b>',...dani(r.ds));
   if(kind==='order') return card(r.o?'ترتيبها في النزول <b>'+AR(r.o)+'</b> من ١١٣ في رواية جابر بن زيد التي ساقها الداني.':'لم تُذكر الفاتحة في رواية جابر بن زيد التي ساقها الداني.',...dani(135));
