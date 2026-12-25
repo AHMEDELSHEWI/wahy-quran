@@ -1,0 +1,22 @@
+engine there 1498
+
+shuba|tb:33:18:0-3|18:1-3|shot
+  ok   riwaya "shuba"
+  ok   the panel needs no scrolling 
+  took 31.4 s for 52.2 s speed 0.07664362066745314 { sec: 52.245333333333335, ms: 21900.4, found: 0, whole: false } at first track 2140 page 293
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 52, 742792, 'audio/x-m4a' ]
+
+shuba|tb:33:55:10-18|55:10-18
+  ok   riwaya "shuba"
+  took 43.9 s for 81.9 s speed 0.0755261231162451 { sec: 81.856, ms: 35077.3, found: 0, whole: false } at first track 4910 page 531
+  FAIL ayat {"miss":[],"more":["55:19"]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 82, 1181454, 'audio/x-m4a' ]
+
+FAILED: 1
