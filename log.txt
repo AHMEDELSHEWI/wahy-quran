@@ -1,0 +1,25 @@
+06:53:03 API 34 14
+06:53:04 Performing Streamed Install
+Success
+06:53:28 Performing Streamed Install
+Success
+06:53:42   ok   the link opens the closed app on the screen «نزِّل كل شيء» 
+06:53:45   ok   data and page kept 36 ["150","yes",150]
+06:53:45   ok   nothing starts by itself 
+Warning: Activity not started, its current task has been brought to the front
+06:53:49   ok   the link with the app open 
+06:53:57 state run saved 38358040 at once 3
+06:53:57   ok   the button starts it over Wi-Fi "run"
+06:54:01   ok   message 
+06:54:04   ok   updated while it downloads [2448,37]
+06:54:10 service after the update false top com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+06:54:30   ok   data and page kept 37 ["150","yes",150]
+06:54:39   ok   the download goes on ["run",38358040,129303345]
+06:54:39 page errors none
+06:54:40 crashes none
+06:54:40 FAILED: 0
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 40778 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
