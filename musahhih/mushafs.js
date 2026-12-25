@@ -39,7 +39,7 @@
 #mrD .mv{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 44px)}
 #mrJ{border:1px solid #cfd8d2;border-radius:14px;padding:14px;max-width:420px;width:92vw;background:#fff;color:#1d2b24}#mrJ::backdrop{background:rgba(0,0,0,.25)}
 #mrJ label{display:block;margin:10px 0 4px;font-size:14px;color:#0F6B4A}#mrJ select,#mrJ input{font:inherit;font-size:16px;width:100%;padding:8px;border:1px solid #cfd8d2;border-radius:10px;background:#fff}
-#mrJ .r{display:flex;gap:8px;margin-top:12px}#mrJ .r button{flex:1}`;
+#mrJm{margin-top:6px;font-size:14px;color:#a33}#mrRe{pointer-events:auto;margin-top:10px}#mrJ .r{display:flex;gap:8px;margin-top:12px}#mrJ .r button{flex:1}`;
   document.head.appendChild(css);
   const W=document.createElement('div'); W.id='mrD'; W.setAttribute('role','dialog'); W.setAttribute('aria-label','قارئ المصحف'); W.dir='rtl';
   W.innerHTML='<div class="mv" id="mrV"><div class="ms" id="mrS"></div></div><div class="mbx"><div class="mi" id="mrI"></div>'
@@ -47,7 +47,7 @@
    +'<div class="mb"><button class="b" id="mrP">‹ السابقة</button><button class="b pn" id="mrN" aria-label="انتقل إلى صفحة أو سورة أو جزء"></button><button class="b" id="mrZ" aria-label="تكبير">'+Rmz.svg('find',null,22)+'</button><button class="b" id="mrG">التالية ›</button></div></div>';
   document.body.appendChild(W);
   const J=document.createElement('dialog'); J.id='mrJ'; J.setAttribute('aria-label','انتقل إلى صفحة'); J.dir='rtl';
-  J.innerHTML='<b style="font-size:17px;color:#0F6B4A">انتقل إلى</b><label for="mrJp">رقم الصفحة (١–٦٠٤)</label><input id="mrJp" type="number" min="1" max="604" inputmode="numeric">'
+  J.innerHTML='<b style="font-size:17px;color:#0F6B4A">انتقل إلى</b><label for="mrJp">رقم الصفحة (١–٦٠٤)</label><input id="mrJp" type="number" min="1" max="604" inputmode="numeric"><div id="mrJm" role="alert" hidden>اكتب رقم صفحة من ١ إلى ٦٠٤.</div>'
    +'<label for="mrJs">السورة</label><select id="mrJs"></select><label for="mrJj">الجزء</label><select id="mrJj"></select>'
    +'<div class="r"><button class="b" id="mrJgo">انتقل</button><button class="b" id="mrJx">إلغاء</button></div>';
   document.body.appendChild(J);
@@ -65,7 +65,7 @@
   // a zoomed picture from the archive: its larger copy, as sharp as the scan itself
   function zsharp(im,p){ if(Z<=1||!im||im.tagName!=='IMG') return; const dpr=Math.min(window.devicePixelRatio||1,3), V=$('mrV'), need=Math.min(cur.w||3000,Math.ceil(V.clientWidth*Z*dpr/200)*200);
     if(im.naturalWidth>=need*0.9) return; if(!url(p,need)||im._big>=need) return; im._big=need; pimg(p,0,need).then(big=>{ if(im.isConnected&&pg===p&&big.naturalWidth>im.naturalWidth) im.src=big.src; }).catch(()=>{ im._big=0; }); }
-  let cur=null, item='', book='', pg=1, title='', fallback=null, tok=0, pdf=null, pdfKey='', ownB=null, PARTS=false, BADP=new Set();
+  let cur=null, item='', book='', pg=1, title='', fallback=null, tok=0, pdfKey='', ownB=null, PARTS=false, BADP=new Set();
   const parts=()=>pdfKey==='parts', cid=()=>item+(book?'/'+book:''), mine=p=>{ const h=PARTS&&!BADP.has(p)&&MyBooks.find(cid(),p); return h||null; }, mk=p=>parts()?':'+mine(p).f.k:'';   // his own files of this book, one or many (myfiles.js): leaf p-1 stands for page p, whichever file holds it
   const leaf=p=>{ if(parts()) return mine(p)?p-1:null; let o=cur.off; if(cur.seg) for(const [a,b] of cur.seg){ if(p>=a) o=b; } return o==null?null:p+o; };
   const pad4=n=>String(n).padStart(4,'0');
@@ -77,7 +77,7 @@
   // the page's picture from the book's own server, kept on the device (PageTurn.pix); the archive's plain page picture, which cannot be kept, when that does not come
   let QB=null, QI=''; const qBook=()=>{ const id=item+(cur.iiif||cur.doc?'/'+(cur.iiif||cur.doc):''); if(QI!==id){ QI=id; const f=!!cur.iiif; QB=PIX.info(id).then(q=>f?PIX.byNumber(q):q).catch(()=>{ if(QI===id) QI=''; return null; }); } return QB; };
   const plain=(p,w)=>new Promise((ok,no)=>{ const im=new Image(); im.decoding='async'; im.onload=()=>im.decode().catch(()=>{}).then(()=>ok(im)); im.onerror=()=>no(new Error('img')); im.src=url(p,w); });
-  async function pimg(p,pri,w){ const k=url(p), n=leaf(p); let im=null; const q=await qBook(); if(q) try{ im=await PIX.toImg(await PIX.get(q,n,PIX.rFor(q,w||width()*0.95),pri)); if(!q.w) q.w=im.naturalWidth*2; }catch(e){ if(e.message==='left') throw e; } if(!im) im=await plain(p,w); im.alt='صفحة '+ARN(p); im.dataset.u=k; return im; }
+  async function pimg(p,pri,w){ const k=url(p), n=leaf(p); let im=null; const q=await qBook(); if(q) try{ im=await PIX.shot(q,n,PIX.rFor(q,w||width()*0.95),pri); if(!q.w) q.w=im.naturalWidth*2; }catch(e){ if(e.message==='left') throw e; } if(!im) im=await plain(p,w); im.alt='صفحة '+ARN(p); im.dataset.u=k; return im; }
   // where the page is: the same line as the main mushaf
   // the slider stands over the bottom bar when it shows, and the page is drawn in whole between the bars, never under them (his pictures Dec 24); at rest it has the screen again
   let SL=null, BH=0; const slpos=()=>{ const on=W.classList.contains('bars'), bx=W.querySelector('.mbx'), V=$('mrV'), bh=on&&bx?bx.offsetHeight:0; if(SL) SL.el.style.bottom=bh?(innerHeight-W.querySelector('.mh').getBoundingClientRect().top-32)+'px':'';
@@ -94,18 +94,22 @@
   function savedKey(){ const L=window.MusahhihLib; if(!L||!LD) return ''; const all=LD[item]||[]; const f=book?all.find(x=>x[0]===book+'.pdf'):(all.length===1?all[0]:null); if(!f) return '';
     const k='f'+f[1]; try{ const s=JSON.parse(L.status(JSON.stringify([k]))); return s[k]&&s[k].s==='done'?k:''; }catch(e){ return ''; } }
   const PIX=window.PageTurn.pix;   // one reader of PDF files and one store of page pictures for the whole program (pageturn.js)
-  async function drawPdf(p,my){ const k=pdfKey; if(!pdf&&k==='parts') pdf={numPages:1e4,getPage:async q=>{ const h=MyBooks.find(cid(),q); return (await MyBooks.doc(h.f)).getPage(h.i); },destroy:async()=>{}}; if(!pdf){ const got=ownB?await PIX.doc('own:'+cid()+':'+ownB.size,ownB):await PIX.doc('lib:'+k,new URL('__lib/'+k+'.pdf',document.baseURI).href); if(k!==pdfKey||pdf){ if(my!==tok) return; } else pdf=got; }
+  // (the file is asked for by name at every page, never held here: only the last three files stay open, and one that was closed meanwhile is opened again)
+  const file=()=>pdfKey==='parts'?Promise.resolve({numPages:1e4,getPage:async q=>{ const h=MyBooks.find(cid(),q); return (await MyBooks.doc(h.f)).getPage(h.i); }}):ownB?PIX.doc('own:'+cid()+':'+ownB.size,ownB):PIX.doc('lib:'+pdfKey,new URL('__lib/'+pdfKey+'.pdf',document.baseURI).href);
+  // the pages drawn ahead, and the pictures: let go when the book closes, and when another one takes its place in the open window
+  function flush(){ ++tok; IMC.clear(); PDC.forEach(pr=>pr.then(cc=>{ if(cc) cc.width=cc.height=0; })); PDC.clear(); }
+  async function drawPdf(p,my){ const bk=cid()+'|'+pdfKey+'|', pdf=await file(); if(my!==tok) return;
     if(leaf(p)==null) throw new Error('missing'); const n=leaf(p)+1; if(n<1||n>pdf.numPages) throw new Error('page'); const pp=await pdf.getPage(n); const v0=pp.getViewport({scale:1});
     const V=$('mrV'), dpr=Math.min(window.devicePixelRatio||1,3), zoom=Z>1?Z:1; let sc=Math.min(V.clientWidth*zoom*dpr/v0.width,(V.clientHeight||innerHeight)*zoom*dpr/v0.height); if(zoom>1) sc=V.clientWidth*zoom*dpr/v0.width; sc=Math.min(sc,Math.sqrt(16e6/(v0.width*v0.height)));
-    const zk=zoom.toFixed(2)+':'+V.clientWidth+':'+p, pre=PDC.get(zk); let c;
+    const zk=bk+zoom.toFixed(2)+':'+V.clientWidth+':'+p, pre=PDC.get(zk); let c;
     if(pre){ PDC.delete(zk); c=await pre; }
     if(!c){ const vp=pp.getViewport({scale:sc}); c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height); await pp.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; }
     if(my!==tok){ c.width=c.height=0; return; }
     // the pages around are drawn now, one after another, so the next turn finds its page ready
-    setTimeout(()=>{ if(my!==tok) return; (async()=>{ for(const q of zoom>1.5?[p+1]:[p+1,p-1,p+2,p+3,p-2]){ if(my!==tok) return; const z2=zoom.toFixed(2)+':'+V.clientWidth+':'+q; if(PDC.has(z2)||q<1||q>604||leaf(q)==null) continue;
-      const m=leaf(q)+1; if(m<1||m>pdf.numPages) continue; const pr=(async()=>{ const g=await pdf.getPage(m), w0=g.getViewport({scale:1}); let s2=Math.min(V.clientWidth*zoom*dpr/w0.width,(V.clientHeight||innerHeight)*zoom*dpr/w0.height); if(zoom>1) s2=V.clientWidth*zoom*dpr/w0.width; s2=Math.min(s2,Math.sqrt(16e6/(w0.width*w0.height))); const v2=g.getViewport({scale:s2}), cc=document.createElement('canvas'); cc.width=Math.floor(v2.width); cc.height=Math.floor(v2.height); await g.render({canvasContext:cc.getContext('2d',{alpha:false}),viewport:v2}).promise; return cc; })().catch(()=>null);
+    setTimeout(()=>{ if(my!==tok) return; (async()=>{ for(const q of zoom>1.5?[p+1]:[p+1,p-1,p+2,p+3,p-2]){ if(my!==tok) return; const z2=bk+zoom.toFixed(2)+':'+V.clientWidth+':'+q; if(PDC.has(z2)||q<1||q>604||leaf(q)==null) continue;
+      const m=leaf(q)+1; if(m<1||m>pdf.numPages) continue; const pr=(async()=>{ const g=await (await file()).getPage(m), w0=g.getViewport({scale:1}); let s2=Math.min(V.clientWidth*zoom*dpr/w0.width,(V.clientHeight||innerHeight)*zoom*dpr/w0.height); if(zoom>1) s2=V.clientWidth*zoom*dpr/w0.width; s2=Math.min(s2,Math.sqrt(16e6/(w0.width*w0.height))); const v2=g.getViewport({scale:s2}), cc=document.createElement('canvas'); cc.width=Math.floor(v2.width); cc.height=Math.floor(v2.height); await g.render({canvasContext:cc.getContext('2d',{alpha:false}),viewport:v2}).promise; return cc; })().catch(()=>null);
       PDC.set(z2,pr); await pr; }
-      for(const k of [...PDC.keys()]){ const q=+k.split(':')[2]; if(Math.abs(q-pg)>3){ PDC.get(k).then(cc=>{ if(cc){ cc.width=cc.height=0; } }); PDC.delete(k); } } })(); },60);
+      for(const k of [...PDC.keys()]){ const q=+k.slice(k.lastIndexOf(':')+1); if(Math.abs(q-pg)>3){ PDC.get(k).then(cc=>{ if(cc){ cc.width=cc.height=0; } }); PDC.delete(k); } } })(); },60);
     hclear(); const old=V.querySelector('canvas,img'); if(old) old.remove(); V.insertBefore(c,$('mrS')); zfit(c); zpos(!KEEP); KEEP=0; $('mrS').textContent=''; hide(p,c,my); words(p,c,my); perf(p); }
   // ---------- the text hidden (his ask Dec 22): hidemap.js reads the page and covers the ayat alone; the printed ayah numbers with their ornament and the surah headings stay ----------
   let HID=false; try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){}
@@ -113,7 +117,7 @@
   function hplace(){ const V=$('mrV'), el=V.querySelector('img,canvas:not(.hmc)'), c=V.querySelector('.hmc'); if(!el||!c) return; c.style.left=el.offsetLeft+'px'; c.style.top=el.offsetTop+'px'; c.style.width=el.offsetWidth+'px'; c.style.height=el.offsetHeight+'px'; }
   function hclear(){ if(HRO){ HRO.disconnect(); HRO=null; } $('mrV').querySelectorAll('.hmc').forEach(c=>c.remove()); }
   function hopt(p,el){ const n=leaf(p); if(p<1||p>604||n==null||n<0) return null; const C=X(), o={id:item,key:item+(book?'/'+book:'')+':'+n+mk(p),p,lines:C.lay(p),idx:C.idxNow()}; if(!o.lines||!o.idx) return null;
-    if(pdfKey){ o.key+=':pdf'; o.el=async()=>{ const g=await pdf.getPage(n+1), v=g.getViewport({scale:1}), vp=g.getViewport({scale:(HideMap.edition(item).big?1500:1000)/v.width}), c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height); await g.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; return c; }; }
+    if(pdfKey){ o.key+=':pdf'; o.el=async()=>{ const g=await (await file()).getPage(n+1), v=g.getViewport({scale:1}), vp=g.getViewport({scale:(HideMap.edition(item).big?1500:1000)/v.width}), c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height); await g.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; return c; }; }
     else if(cur.iiif) o.urls=[url(p,1500)]; else o.arch=[item,n,cur.doc||'']; return o; }
   function hbtn(){ const b=$('mrH'); if(!b) return; b.hidden=!hcan(); b.textContent=HID?'إظهار النص':'إخفاء النص'; b.setAttribute('aria-pressed',String(HID)); }
   function hide(p,el,my){ hclear(); hbtn(); if(!HID||p<1||!hcan()) return; const o=hopt(p,el); if(!o) return; const c=document.createElement('canvas'); c.className='hmc'; el.insertAdjacentElement('afterend',c); hplace(); if(window.ResizeObserver){ HRO=new ResizeObserver(hplace); HRO.observe(el); HRO.observe($('mrV')); }
@@ -160,24 +164,25 @@
     if(p<1){ $('mrI').innerHTML='<span>'+(p===1-FRN()?'أول المجلد':'قبل سورة الفاتحة')+'</span>'; $('mrN').textContent='قبل الفاتحة'; $('mrP').disabled=p<=1-FRN(); $('mrG').disabled=false; }
     else $('mrI').innerHTML=where(p); let tw=0; const wt=()=>{ if(my!==tok||p<1) return; const ok=!!gD(); if(ok&&p>=1) $('mrI').innerHTML=where(p); else if(++tw<40) setTimeout(wt,700); }; wt(); if(p>=1){ $('mrN').textContent='صفحة '+ARN(p)+' من ٦٠٤'; $('mrP').disabled=p<=1-FRN(); } $('mrG').disabled=p>=604;
     const V=$('mrV'); if(!KEEP) V.scrollTop=0;
-    if(PARTS&&(mine(p)?!parts():parts())){ pdf=null; pdfKey=parts()?savedKey():'parts'; }   // a page that his files lack is shown from the scan
+    if(PARTS&&(mine(p)?!parts():parts()))pdfKey=parts()?savedKey():'parts';   // a page that his files lack is shown from the scan
     if(leaf(p)==null){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent=cur.own?(BADP.has(p)?'تعذَّرت قراءة هذه الصفحة من ملفك. انتقل إلى غيرها، ثم ارجع إليها.':'هذه الصفحة ليست في ملفاتك.'):'هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
     T0=performance.now();
-    if(pdfKey){ $('mrS').textContent=''; drawPdf(p,my).catch(e=>{ if(my!==tok) return; const gone=/^(missing|page)$/.test(e&&e.message); if(how!=='again'&&!gone){ setTimeout(()=>{ if(my===tok) show(p,'again'); },400); return; }   /* قراءة تعثَّرت مرة: تُعاد قبل أن يُحكم على الصفحة */
+    $('mrS').innerHTML=V.querySelector('img,canvas')?'':'<span class="ptw">جارٍ فتح الصفحة…</span>';   /* (nothing to look at meanwhile: the word comes when the page is late) */
+    if(pdfKey){ drawPdf(p,my).catch(e=>{ if(my!==tok) return; const gone=/^(missing|page)$/.test(e&&e.message); if(how!=='again'&&!gone){ setTimeout(()=>{ if(my===tok) show(p,'again'); },400); return; }   /* قراءة تعثَّرت مرة: تُعاد قبل أن يُحكم على الصفحة */
       if(parts()){ BADP.add(p); show(p,'bad'); return; } if(cur.own){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent=gone?'لا توجد هذه الصفحة في ملفك. انتقل إلى «التالية» أو «السابقة».':'تعذَّرت قراءة هذه الصفحة من ملفك. انتقل إلى غيرها، ثم ارجع إليها.'; return; } pdfKey=''; show(p,'bad'); }); return; }
     // the page on the screen stays until the new one is decoded and ready, so a turn never shows an empty box or a loading line;
     // pages around are fetched and decoded ahead (his ask Dec 21: «يفتح في 0.0001 ثانية مش يكتب جار التحميل»)
-    $('mrS').textContent='';
     const put=im=>{ if(my!==tok) return; im.dataset.u=im.dataset.u||url(p); hclear(); const old=V.querySelector('img,canvas'); if(old){ old.remove(); if(old.tagName==='IMG'&&old.dataset.u&&old.complete&&old.naturalWidth) IMC.set(old.dataset.u,Promise.resolve(old)); } V.insertBefore(im,$('mrS')); zfit(im); zpos(!KEEP); KEEP=0; zsharp(im,p); $('mrS').textContent=''; hide(p,im,my); words(p,im,my); perf(p);
       for(const q of [p+1,p-1,p+2,p+3,p-2]) if(q>=1-FRN()&&q<=604&&leaf(q)!=null&&leaf(q)>=0&&!IMC.has(url(q))){ const k=url(q); IMC.set(k,pimg(q,1).catch(()=>{ IMC.delete(k); return null; })); }
       for(const k of [...IMC.keys()]){ if(![p-2,p-1,p+1,p+2,p+3].some(q=>url(q)===k)) IMC.delete(k); } };
     const ready=IMC.get(url(p)); if(ready){ IMC.delete(url(p)); ready.then(n=>{ if(my!==tok) return; if(n) put(n); else show(p,how); }); return; }
     let tries=0; qBook().then(q=>{ if(q&&my===tok) PIX.leave(q,leaf(p),4); });
     const ask=()=>pimg(p,0).then(im=>{ if(my===tok) put(im); },()=>{ if(my!==tok) return; if(++tries<3){ setTimeout(()=>{ if(my===tok) ask(); },900*tries); return; }
-      $('mrS').innerHTML=''; $('mrS').textContent=navigator.onLine?'تعذَّر تحميل هذه الصفحة من أرشيف الإنترنت. اضغط «التالية» أو «السابقة» ثم ارجع إليها، أو افتح «الملف كاملًا».':'لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.'; });
+      hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove();   /* the page he left does not stay under another page's number */
+      $('mrS').innerHTML='<div>'+(navigator.onLine?'تعذَّر تحميل هذه الصفحة من أرشيف الإنترنت.':'لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.')+'<br><button type="button" class="b" id="mrRe">أعد المحاولة</button></div>'; const b=$('mrRe'); b.onpointerup=e=>e.stopPropagation(); b.onclick=()=>show(pg); });
     ask(); }
 
-  function close(){ W.classList.remove('on'); if(SL){ SL.remove(); SL=null; } ++tok; IMC.clear(); PDC.forEach(pr=>pr.then(cc=>{ if(cc) cc.width=cc.height=0; })); PDC.clear(); pdf=null; const V=$('mrV'); V.classList.remove('zoom'); hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); if(window.MushafReaderOnClose) try{ window.MushafReaderOnClose(); }catch(e){} }
+  function close(){ W.classList.remove('on'); if(SL){ SL.remove(); SL=null; } flush(); const V=$('mrV'); V.classList.remove('zoom'); hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); if(window.MushafReaderOnClose) try{ window.MushafReaderOnClose(); }catch(e){} }
   $('mrX').onclick=close;
   $('mrF').onclick=()=>{ const f=fallback; close(); if(f) f(); };
   $('mrP').onclick=()=>show(pg-1); $('mrG').onclick=()=>show(pg+1);
@@ -213,15 +218,15 @@
   $('mrN').onclick=()=>{ const ss=surahStarts(); let names=[]; try{ names=gD().names||[]; }catch(e){}
     $('mrJs').innerHTML='<option value="">—</option>'+names.map((n,i)=>ss[i+1]?'<option value="'+ss[i+1]+'">'+ARN(i+1)+'. '+escH(n)+' (صفحة '+ARN(ss[i+1])+')</option>':'').join('');
     $('mrJj').innerHTML='<option value="">—</option>'+JUZ.map((p,i)=>'<option value="'+p+'">الجزء '+ARN(i+1)+' (صفحة '+ARN(p)+')</option>').join('');
-    $('mrJp').value=pg; try{ J.showModal(); }catch(e){ J.setAttribute('open',''); } };
+    $('mrJp').value=pg; $('mrJm').hidden=true; try{ J.showModal(); }catch(e){ J.setAttribute('open',''); } };
   $('mrJs').onchange=()=>{ if($('mrJs').value) $('mrJp').value=$('mrJs').value; }; $('mrJj').onchange=()=>{ if($('mrJj').value) $('mrJp').value=$('mrJj').value; };
-  $('mrJgo').onclick=()=>{ const v=parseInt(String($('mrJp').value).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)),10); J.close(); if(v>=1&&v<=604) show(v); };
+  $('mrJgo').onclick=()=>{ const v=parseInt(String($('mrJp').value).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)),10); if(!(v>=1&&v<=604)){ $('mrJm').hidden=false; $('mrJp').focus(); return; } J.close(); show(v); }; $('mrJp').oninput=()=>{ $('mrJm').hidden=true; };
   $('mrJx').onclick=()=>J.close(); $('mrJp').onkeydown=e=>{ if(e.key==='Enter') $('mrJgo').click(); };
 
   // id: "archive item" or "item/book"; t: title; fb: how to open the whole file (the old viewer); start: page to open at
-  async function open(id,t,fb,start){ await data(); await lib(); const own=!!(window.Bayoumi&&window.Bayoumi.own(id)); cur=M[id]||(own?{off:null,own:1}:null); if(!cur) return false; if(cur.own){ const b=window.OwnLib&&await window.OwnLib.get('u:'+id); if(!b||await window.Bayoumi.shift(id,b)==null) return false; } [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
+  async function open(id,t,fb,start){ await data(); await lib(); const own=!!(window.Bayoumi&&window.Bayoumi.own(id)); cur=M[id]||(own?{off:null,own:1}:null); if(!cur) return false; if(cur.own){ const b=window.OwnLib&&await window.OwnLib.get('u:'+id); if(!b||await window.Bayoumi.shift(id,b)==null) return false; } flush(); PARTS=false; pdfKey=''; ownB=null; [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
     $('mrT').textContent=t; W.classList.add('on','bars'); if(SL) SL.remove(); SL=window.UI2&&UI2.slider?UI2.slider({max:604,value:Math.max(1,start|0||1),parent:W,label:slab,go:n=>show(n)}):null; slpos();   /* his ask (Dec 22): the green page line fixed at the bottom, in every mushaf */ try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){} hbtn(); $('mrV').classList.remove('zoom'); zload(); zbtn();
-    pdf=null; PARTS=false; BADP.clear(); if(window.MyBooks){ try{ await MyBooks.ready(); PARTS=MyBooks.placed(id); }catch(e){} } ownB=!PARTS&&window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey(); // his own copy is drawn at the file's own resolution
+    PARTS=false; BADP.clear(); if(window.MyBooks){ try{ await MyBooks.ready(); PARTS=MyBooks.placed(id); }catch(e){} } ownB=!PARTS&&window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey(); // his own copy is drawn at the file's own resolution
     if(ownB&&window.Bayoumi){ const o=await window.Bayoumi.shift(id,ownB); if(o!=null&&(cur.own||o!==cur.off)) cur=Object.assign({},cur,{off:o,seg:null}); }   // another copy than the archive's has its own shift
     let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once
     if(!p){ try{ p=+X().page()||+localStorage.getItem('mus.page')||0; }catch(e){ try{ p=+localStorage.getItem('mus.page')||0; }catch(e2){} } }   // the page on the screen now, then the saved one

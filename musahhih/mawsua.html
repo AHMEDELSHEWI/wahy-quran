@@ -19,9 +19,10 @@ body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-siz
 button{font:inherit;cursor:pointer}
 .top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:8px 12px}
 .top h1{font-size:19px;margin:0;color:var(--green);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:560px){.top h1 .lg{display:none}}
+
 .ib{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:12px;padding:6px 10px;font-size:16px;display:inline-flex;align-items:center;gap:5px;text-decoration:none}
 .ib svg{width:20px;height:20px}
+@media(max-width:560px){.top h1 .lg,#bSrch .tx{display:none}.top{gap:6px;padding:8px 10px}.top h1{font-size:18px}.ib{padding:6px 8px;font-size:15px}}
 main{max-width:760px;margin:0 auto;padding:8px 14px 40px}
 .where{color:var(--soft);font-size:16px;text-align:center;margin:8px 0 2px}
 .where i{display:inline-block;width:1px;height:13px;margin:0 9px;background:#b9c7be;vertical-align:middle;font-size:0}
@@ -67,9 +68,17 @@ dialog::backdrop{background:rgba(0,0,0,.25)}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
 .dh b{color:var(--green);font-size:19px}
 .db{padding:10px 14px 18px;overflow:auto;max-height:calc(86vh - 56px)}
-.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
-.sg button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 6px;font-size:17px;text-align:right}
-.sg button i{font-style:normal;color:var(--soft);font-size:14px;margin-inline-end:4px}
+/* the surah index: the same as the mushaf's own (index.html, fihris), one surah to a line */
+#dIdx{width:min(640px,97vw);height:94vh;height:94dvh;max-height:none}#dIdx[open]{display:flex;flex-direction:column;overflow:hidden}#dIdx .dh{padding:6px 14px;flex:none}#dIdx .db{flex:1;min-height:0;max-height:none;display:flex;overflow:hidden;padding:6px}
+.fh{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;background:#fff;color:#111;border:12px solid #9a7a3c;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cdefs%3E%3Cg id='m'%3E%3Cpath d='M0 0h20v12h-20z' fill='%23f3f8f1'/%3E%3Cpath d='M0 1.5L7 6L0 10.5zM20 1.5L13 6L20 10.5z' fill='%233f9468'/%3E%3Cpath d='M10 1.6L16 6L10 10.4L4 6z' fill='%23fff' stroke='%23b0563c' stroke-width='1.3'/%3E%3Cpath d='M10 4L13 6L10 8L7 6z' fill='%23b0563c'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23m' x='12'/%3E%3Cuse href='%23m' x='12' y='32'/%3E%3Cg transform='translate(12 12) rotate(90)'%3E%3Cuse href='%23m'/%3E%3C/g%3E%3Cg transform='translate(44 12) rotate(90)'%3E%3Cuse href='%23m'/%3E%3C/g%3E%3Cg fill='%23f3f8f1'%3E%3Cpath d='M0 0h12v12h-12zM32 0h12v12h-12zM0 32h12v12h-12zM32 32h12v12h-12z'/%3E%3C/g%3E%3Cg fill='%233f9468'%3E%3Cpath d='M6 1.8L10.2 6L6 10.2L1.8 6zM38 1.8L42.2 6L38 10.2L33.8 6zM6 33.8L10.2 38L6 42.2L1.8 38zM38 33.8L42.2 38L38 42.2L33.8 38z'/%3E%3C/g%3E%3Cpath d='M.6 .6h42.8v42.8h-42.8zM11.4 11.4h21.2v21.2h-21.2z' fill='none' stroke='%239a7a3c' stroke-width='1.2'/%3E%3C/svg%3E") 12 round}
+.fhT{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:clamp(15px,4.7vw,21px);line-height:1.9;text-align:center;white-space:nowrap;padding:0 2px}
+.fhR{display:grid;grid-template-columns:minmax(0,1fr) 42px 44px 50px 58px;align-items:stretch;position:relative;width:100%;margin:0;padding:0;border:0;border-radius:0;background:#fff;color:#111;text-align:center}
+.fhR>span{display:flex;align-items:center;justify-content:center;min-width:0;border-inline-start:1px solid #333}.fhR>span:first-child{border-inline-start:0!important}
+.fhR>span:first-child,.fhR>span:nth-child(5),.fhH>span{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:17px;line-height:1.5}.fhR>span:first-child{font-size:20px}
+.fhH{border-top:1.5px solid #333;border-bottom:3px double #333;flex:none}.fhH>span{min-height:34px;font-size:15px!important}.fhH>span:first-child{font-size:18px!important}
+.fhL{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.fhL::-webkit-scrollbar{display:none}
+.fhL>.fhR{min-height:47px}.fhL>.cur{background:#e6f3ea}.fhL>.fhR:active{background:#eef6f0}
+.fhN{height:2.75em;font-size:15px;fill:#111;max-width:92%}.fhD{height:1em;font-size:14.5px;fill:#111}
 input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
 .res{padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer}
 .res .q{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:25px;line-height:1.9}
@@ -82,12 +91,12 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
 <div class="top">
   <h1>الموسوعة<span class="lg"> القرآنية الموجزة</span></h1>
   <button class="ib" id="bIdx" title="فهرس السور"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>السور</button>
-  <button class="ib" id="bSrch" title="البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>بحث</button>
+  <button class="ib" id="bSrch" title="البحث" aria-label="البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="tx">بحث</span></button>
   <a class="ib" id="bMus" href="index.html" title="المصحف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5zM12 6v14.5"/></svg>المصحف</a>
 </div>
 <main id="main"><div class="load">جارٍ فتح الموسوعة…</div></main>
 
-<dialog id="dIdx" aria-label="فهرس السور"><div class="dh"><b>فهرس السور</b><button class="ib" data-close>إغلاق</button></div><div class="db"><div class="sg" id="sg"></div></div></dialog>
+<dialog id="dIdx" aria-label="فهرس السور"><div class="dh"><b>فهرس السور</b><button class="ib" data-close>إغلاق</button></div><div class="db" id="sg"></div></dialog>
 <dialog id="dSrch" aria-label="البحث في القرآن"><div class="dh"><b>البحث في القرآن</b><button class="ib" data-close>إغلاق</button></div><div class="db">
   <input type="search" id="q" placeholder="كلمة من الآية، أو رقم السورة والآية مثل ٢:٢٥٥">
   <div class="small" style="margin:6px 0">يكفي أن تكتب الكلمة بغير تشكيل.</div><div id="qr"></div></div></dialog>
@@ -159,7 +168,6 @@ async function boot(){
   Mutashabih.build(D.ayat); { const FX={'ابراهيم':'إبراهيم','الانسان':'الإنسان','الإنفطار':'الانفطار','الإنشقاق':'الانشقاق'}; D.names=D.names.map(n=>FX[n]||n); } if(window.SurahKeys){ SurahKeys.setNames(D.names); SurahKeys.load().then(()=>mutFill()); }
   getJSON('data/dawabit.json?v=3').then(j=>{ DAWABIT=j; if(D) mutFill(); }).catch(()=>{});
   idbQir().then(()=>{ if(QIR) qirFill(); else pubGet(); });
-  $('sg').innerHTML=D.names.map((n,i)=>'<button data-sura="'+(i+1)+'"><i>'+AR(i+1)+'</i>'+esc(n)+'</button>').join('');
   const q=new URLSearchParams(location.search); let s=+EN(q.get('s')||''), a=+EN(q.get('a')||'');
   Sura.view=q.get('v')||'a'; if(q.get('p')) Sura.part=q.get('p'); if(s&&!a) a=1;
   if(idx[s+':'+a]==null){ const last=LS.get('maw.last',''); if(idx[last]!=null) [s,a]=last.split(':').map(Number); else { s=1; a=1; } }
@@ -173,16 +181,17 @@ function whereText(i){ const a=D.ayat[i];
   return ['سورة '+esc(D.names[a.s-1]),'الآية '+AR(a.a),'الجزء '+AR(partOf(META.juz,i)),'الحزب '+AR(partOf(META.hizb,i)),'صفحة '+AR(pageOf(i))].map(x=>'<span style="white-space:nowrap">'+x+'</span>').join('<i>،</i>'); }
 
 // ---------- one ayah ----------
+let OUT=0; const here=()=>{ const a=D.ayat[cur]; try{ history.replaceState(null,'','?s='+a.s+'&a='+a.a+(Sura.view==='a'?'':'&v='+Sura.view)); }catch(e){} };   // (OUT: the step of a closed list is on its way out of the history, and the address is written after it)
 function show(i){ noteNow();
   if(i==null||i<0||i>=D.ayat.length) return; cur=i; const a=D.ayat[i];
   LS.set('maw.last',a.s+':'+a.a);
-  try{ history.replaceState(null,'','?s='+a.s+'&a='+a.a+(Sura.view==='a'?'':'&v='+Sura.view)); }catch(e){}
+  if(!OUT) here();
   $('bMus').href='index.html?page='+pageOf(i);
   document.title='سورة '+D.names[a.s-1]+' '+AR(a.a)+' — الموسوعة القرآنية الموجزة';
   if(Sura.view!=='a'){ Sura.draw(); return; }
   const navs='<div class="nav"><button data-go="-1"'+(i===0?' disabled':'')+'>→ الآية السابقة</button><button data-go="1"'+(i===D.ayat.length-1?' disabled':'')+'>الآية التالية ←</button></div>';
   $('main').innerHTML=
-    Sura.tabs()+'<div class="where">'+whereText(i)+'</div>'
+    Sura.tabs()+'<div class="where">'+whereText(i)+'</div>'+((localStorage.getItem('mus.riw')||'hafs')==='hafs'?'':'<div class="small" style="text-align:center">النص والعدّ برواية حفص</div>')
     +'<div class="aya">'+esc(a.u)+' <span class="n">﴿'+AR(a.a)+'﴾</span></div>'+navs
     +'<section id="sSum"><h2>'+ICO.sum+'المعنى الإجمالي</h2><div id="sumT" class="small">جارٍ الفتح…</div></section>'
     +'<section id="sWords" hidden><h2>'+ICO.word+'معاني الكلمات</h2><div id="wordsT"></div></section>'
@@ -386,9 +395,25 @@ function search(t){ const box=$('qr'), say=x=>'<div class="small">'+x+'</div>'; 
 }
 
 // ---------- events ----------
-function openDlg(d){ try{ d.showModal(); }catch(e){ d.setAttribute('open',''); } }
-function closeDlg(d){ try{ d.close(); }catch(e){ d.removeAttribute('open'); } }
-$('bIdx').onclick=()=>openDlg($('dIdx'));
+// (the phone's Back closes the list that is open, and only then leaves the page)
+function openDlg(d){ try{ d.showModal(); }catch(e){ d.setAttribute('open',''); } try{ history.pushState({dlg:d.id},''); }catch(e){} }
+function closeDlg(d){ try{ d.close(); }catch(e){ d.removeAttribute('open'); } undo(); }
+function undo(){ if(!OUT&&history.state&&history.state.dlg){ OUT=1; history.back(); } }
+for(const i of ['dIdx','dSrch']) $(i).addEventListener('close',undo);
+addEventListener('popstate',()=>{ OUT=0; for(const i of ['dIdx','dSrch']) if($(i).open) $(i).close(); if(D) here(); });
+// the surahs as in the mushaf's index (index.html, fihris): the names in Thuluth and the digits are outlines from data/m5/names.bin (vec1405.js), asked for at the first opening; until they come, or where they cannot, plain letters
+const FMD=new Set([2,3,4,5,8,9,13,22,24,33,47,48,49,55,57,58,59,60,61,62,63,64,65,66,76,98,99,110]); let FNG=null, FNW=0;
+function fihris(){ const cs=D.ayat[cur].s, was=document.querySelector('#sg .fhL');
+  if(!FNG&&!FNW){ FNW=1; (window.Vec1405?Promise.resolve():addJS('vec1405.js?v=11')).then(()=>{ if(!Vec1405.ok) throw 0; return Vec1405.names(); }).then(g=>{ FNG=g; if($('dIdx').open) fihris(); },()=>{ FNW=0; }); }
+  const name=(n,i)=>{ if(!FNG) return esc(n); const g=FNG[i+1], w=g.b[2]-g.b[0]; return '<svg class="fhN" aria-hidden="true" viewBox="'+g.b[0]+' -4020 '+w+' 4350" style="width:'+(w/4350*2.75).toFixed(3)+'em"><path d="'+g.d+'"/></svg>'; };
+  const num=n=>{ if(!FNG) return AR(n); let x=0, h=''; for(const c of String(n)){ h+='<use href="#fhd'+c+'" x="'+x+'"/>'; x+=FNG[147+ +c].adv; } return '<svg class="fhD" aria-hidden="true" viewBox="0 -560 '+x+' 1350" style="width:'+(x/1350).toFixed(3)+'em">'+h+'</svg>'; };
+  const cell=(...a)=>a.map(x=>'<span>'+x+'</span>').join(''), len=[]; for(const a of D.ayat) len[a.s]=a.a;
+  $('sg').innerHTML='<div class="fh">'+(FNG?'<svg width="0" height="0" style="position:absolute" aria-hidden="true">'+[0,1,2,3,4,5,6,7,8,9].map(d=>'<path id="fhd'+d+'" d="'+FNG[147+d].d+'"/>').join('')+'</svg>':'')
+    +'<div class="fhT">فِهْرِسٌ بِأَسْمَاءِ السُّوَرِ وَبَيَانِ المَكِّيِّ وَالمَدَنِيِّ مِنْهَا</div><div class="fhR fhH">'+cell('السُّورَة','رَقْمُهَا','آيَاتُهَا','الصَّفْحَة','')+'</div><div class="fhL">'
+    +D.names.map((n,i)=>{ const s=i+1, k=len[s], pg=pageOf(idx[s+':1']), md=FMD.has(s);
+      return '<button class="fhR'+(s===cs?' cur':'')+'" data-sura="'+s+'" aria-label="سورة '+esc(n)+'، '+(md?'مدنية':'مكية')+'، عدد آياتها '+AR(k)+'، صفحة '+AR(pg)+'">'+cell(name(n,i),num(s),num(k),num(pg),md?'مَدَنِيَّة':'مَكِّيَّة')+'</button>'; }).join('')+'</div></div>';
+  const L=document.querySelector('#sg .fhL'), c=L.querySelector('.cur'); if(was) L.scrollTop=was.scrollTop; else if(c) c.scrollIntoView({block:'center'}); }
+$('bIdx').onclick=()=>{ if(!D) return; $('sg').textContent=''; openDlg($('dIdx')); fihris(); };
 $('bSrch').onclick=()=>{ openDlg($('dSrch')); setTimeout(()=>$('q').focus(),50); };
 let st=null; $('q').addEventListener('input',e=>{ clearTimeout(st); st=setTimeout(()=>search(e.target.value),250); });
 document.addEventListener('click',e=>{

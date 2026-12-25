@@ -152,6 +152,9 @@ const pix=(()=>{ const STORE='pages-v1', LSK='mus.ia', NF=new Set(); let K={}; t
     if(z>6e7||(net.effectiveType&&net.effectiveType!=='4g')) return; const c=await store(); if(!c||await c.match(corsU(q)).catch(()=>1)) return; try{ const e=await navigator.storage.estimate(); if(e.quota-e.usage<z*5) return; }catch(e){}
     try{ const r=await fetch(corsU(q),{mode:'cors',credentials:'omit',priority:'low'}); if(!r.ok) throw 0; const b=await r.blob(); if(b.size===z){ await c.put(corsU(q),new Response(b,{headers:{'content-type':'application/pdf'}})); if(q._no) q._no=0; await own(q); } }catch(e){ SV.delete(q); } }
   const toImg=async b=>{ const u=URL.createObjectURL(b), im=new Image(); im.decoding='async'; im.src=u; setTimeout(()=>URL.revokeObjectURL(u),60000); await im.decode().catch(()=>new Promise((ok,no)=>{ if(im.complete&&im.naturalWidth) ok(); else { im.onload=ok; im.onerror=()=>no(new Error('img')); } })); if(!(im.naturalWidth>1)) throw new Error('empty'); return im; };
+  // a kept copy that cannot be read is thrown away and the page asked for again (with no connection it is left: the fault may be a full memory, not the copy)
+  const toss=async k=>{ if(!navigator.onLine) return; MEM.delete(k); const c=await store(); if(c) await c.delete(k,{ignoreVary:true}).catch(()=>{}); };
+  const shot=(q,l,r,pri,once)=>get(q,l,r,pri,once).then(b=>toImg(b).catch(async e=>{ if(!navigator.onLine) throw e; await toss(key(q,l,r)); return toImg(await get(q,l,r,pri,once)); }));
   const rFor=(q,need)=>{ if(!q.w) return 1; let r=0; while(r<3&&q.w/(1<<(r+1))>=need*0.92) r++; return r; };
   // a page drawn from the book's file is kept as a picture too, once he has stayed on it a moment: the next time it shows before the file is even opened
   const dkey=(q,l,w)=>key(q,l,0)+'&drawn='+Math.round(w), keep=(k,c)=>new Promise(z=>{ if(!c||!c.isConnected||c.width<100) return z(0); c.toBlob(b=>{ if(b&&b.size>500) save(k,b).then(()=>z(1),()=>z(0)); else z(0); },'image/webp',0.95); });
@@ -161,26 +164,28 @@ const pix=(()=>{ const STORE='pages-v1', LSK='mus.ia', NF=new Set(); let K={}; t
     const box=document.createElement('div'); box.className='ptp'; box._pix={q,l,o}; const put=(im,r)=>{ if(o.alt){ im.alt=o.alt; im.setAttribute('aria-label',o.alt); } if(im.tagName==='CANVAS') im.setAttribute('role','img'); im._r=r; const old=box.querySelector('img,canvas'); if(old){ old.replaceWith(im); if(old.tagName==='CANVAS') old.width=old.height=0; } else box.prepend(im); if(o.put) o.put(box,im,l,r); };
     const p=(async()=>{ const r0=rFor(q,o.need());
       // (this page's picture is on the device already: nothing shows sooner, and the book's file is opened meanwhile for the pages after it)
-      const Q0=own(q), b0=await here(key(q,l,r0)); if(b0) try{ put(await toImg(b0),r0); return box; }catch(e){}
-      const b1=q.f&&await here(dkey(q,l,o.need())); if(b1) try{ put(await toImg(b1),-1); return box; }catch(e){}
+      const Q0=own(q), b0=await here(key(q,l,r0)); if(b0) try{ put(await toImg(b0),r0); return box; }catch(e){ await toss(key(q,l,r0)); }
+      const b1=q.f&&await here(dkey(q,l,o.need())); if(b1) try{ put(await toImg(b1),-1); return box; }catch(e){ await toss(dkey(q,l,o.need())); }
       const d=await Q0; if(d&&l+1<=d.numPages) try{ dr=drawAt(d,l+1,o.need(),hot?0:1); const c=await dr; put(c,-1); now.then(()=>nap(900)).then(()=>keep(dkey(q,l,o.need()),c)); return box; }catch(e){}
       const r=r0; return new Promise((ok,no)=>{ let full=0, tries=0;
-        const main=()=>get(q,l,r,hot?0:1).then(toImg).then(im=>{ full=1; if(!q.w){ q.w=im.naturalWidth<<r; } put(im,r); ok(box); if(r&&im.naturalWidth<o.need()*0.8) get(q,l,r-1,hot?0:2).then(toImg).then(x=>{ if(box.querySelector('img')===im) put(x,r-1); }).catch(()=>{}); },
+        const main=()=>shot(q,l,r,hot?0:1).then(im=>{ full=1; if(!q.w){ q.w=im.naturalWidth<<r; } put(im,r); ok(box); if(r&&im.naturalWidth<o.need()*0.8) shot(q,l,r-1,hot?0:2).then(x=>{ if(box.querySelector('img')===im) put(x,r-1); }).catch(()=>{}); },
           e=>{ if(!box.firstElementChild){ no(e); return; } if(++tries<6&&e.message!=='left') setTimeout(()=>{ if(box.isConnected) main(); },2500*tries); });   // (only the lighter copy came: the full one is asked for again)
         main(); now.then(async()=>{ get(q,l,r,0).catch(()=>{}); await nap(120); if(full) return; first(q,l,net.downlink&&net.downlink<1.5?r+1:r).then(toImg).then(im=>{ if(!full){ put(im,r); im._r=r; ok(box); } }).catch(()=>{}); }); }); })();
     p.catch(()=>{}); p.hurry=hurry; return p; }
   // the same for a book whose place is still being looked up (Q = the answer to come)
   function later(Q,l,o){ let go=null, h=!!o.now; const P=Promise.resolve(Q).then(q=>{ if(!q) throw new Error('place'); const p=el(q,l,Object.assign({},o,{now:h})); go=p.hurry; return p; }); P.catch(()=>{}); P.hurry=()=>{ h=true; if(go) go(); }; return P; }
+  // is anything of this book on the device: its own file, or a page seen before
+  const some=async q=>{ if(await own(q)) return true; const c=await store(), p=IA+'download/'+EE(q.i)+'/'; return !!c&&(await c.keys()).some(x=>x.url.startsWith(p)); };
   // enlarged: the scan's full size, or the page drawn again for the larger size, takes the picture's place
   async function sharp(box,big){ const x=box&&box._pix; if(!x||x.busy) return; const im=box.querySelector('img,canvas'); if(!im||box._full) return; x.busy=1; try{ const d=await own(x.q); if(d){ const c=await drawAt(d,x.l+1,x.o.need()*(big||2.2),0); const i1=box.querySelector('img,canvas'); if(box.isConnected&&i1){ box._full=1; i1.replaceWith(c); if(i1.tagName==='CANVAS') i1.width=i1.height=0; c._r=-1; c.setAttribute('role','img'); if(x.o.alt) c.setAttribute('aria-label',x.o.alt); if(x.o.put) x.o.put(box,c,x.l,-1); } }
-      else if(im._r){ const f=await get(x.q,x.l,0,0,1).then(toImg), i2=box.querySelector('img'); if(i2&&f.naturalWidth>i2.naturalWidth){ if(x.o.alt) f.alt=x.o.alt; f._r=0; i2.replaceWith(f); if(x.o.put) x.o.put(box,f,x.l,0); } box._full=1; } }catch(e){} x.busy=0; }
+      else if(im._r){ const f=await shot(x.q,x.l,0,0,1), i2=box.querySelector('img'); if(i2&&f.naturalWidth>i2.naturalWidth){ if(x.o.alt) f.alt=x.o.alt; f._r=0; i2.replaceWith(f); if(x.o.put) x.o.put(box,f,x.l,0); } box._full=1; } }catch(e){} x.busy=0; }
   const drop=b=>{ const c=b&&b.querySelector&&b.querySelector('canvas'); if(c) c.width=c.height=0; };
   // the place of a book whose servers no longer answer is looked up again, once
   const lost=id=>{ if(NF.has(id)) return false; NF.add(id); delete K[id]; IP.delete(id); return true; };
   const need=V=>Math.max(800,Math.min(1600,Math.round((V&&V.clientWidth||innerWidth)*Math.min(window.devicePixelRatio||1,3))));
   // a page that a button on the screen leads to: made ready before he presses it
   const warm=(q,l,w,pri)=>dear()&&pri!==0?Promise.resolve():own(q).then(d=>{ if(!d) return get(q,l,rFor(q,w||need()),pri==null?2:pri); }).catch(()=>{});
-  return {here,keep,info,placed,byNumber,later,meta,fileOf,key,get,el,sharp,drop,leave,own,save:save1,warm,need,lost,pdfjs,doc,toImg,rFor,num,has:id=>!!K[id]}; })();
+  return {here,keep,some,info,placed,byNumber,later,meta,fileOf,key,get,el,sharp,drop,leave,own,save:save1,warm,need,lost,pdfjs,doc,toImg,shot,rFor,num,has:id=>!!K[id]}; })();
 
 // ---------- one page at a time ----------
 // o.min(), o.max(); o.el(n) = the page's element, ready to be seen (or a promise of it); o.say(n,waiting); o.shown(n,el,first); o.near = how many pages are kept ready ahead (one behind); o.left = the book is read from the left
@@ -221,7 +226,7 @@ function win(id,o){ const Z=document.createElement('dialog'); Z.id=id; Z.classNa
   Z.addEventListener('keydown',ev=>{ const d=ev.key==='ArrowLeft'?1:ev.key==='ArrowRight'?-1:0; if(d&&!V.classList.contains('big')){ ev.preventDefault(); R.turn(d); } });
   Z.addEventListener('close',()=>{ if(Z.open) return; R.clear(); if(o.closed) o.closed(); });   // (told a moment late: by then the window may be open again on another page)
   const show=()=>{ if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } if(!window.Win) try{ history.pushState({pt:id},''); }catch(e){} } Z.classList.remove('tdrop'); };
-  return {Z,V,R,open(k){ R.clear(); V.classList.remove('big'); show(); whole(); return R.go(k,0,1); },
+  return {Z,V,R,open(k){ k=Math.max(o.min(),Math.min(o.max(),k)); R.clear();   /* (never a page the book does not have: that left the window empty) */ V.classList.remove('big'); show(); whole(); return R.go(k,0,1); },
     text(h){ R.clear(); V.classList.remove('big'); show(); B.textContent=o.title(); S.textContent=''; Z.querySelectorAll('.pta').forEach(b=>b.disabled=true); const e=document.createElement('div'); e.className='ptn'; e.innerHTML=h; V.replaceChildren(e); }}; }
 
 // ---------- pages that stand one under another ----------

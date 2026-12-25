@@ -144,8 +144,8 @@ dialog.idx::backdrop{background:rgba(0,0,0,.35)}
 #dmD .bar,#lbD .bar{flex:1;height:8px;background:#e6ece7;border-radius:6px;overflow:hidden;min-width:60px}#dmD .bar i,#lbD .bar i{display:block;height:100%;width:0;background:#0F6B4A}
 #dmD .dt{display:flex;gap:6px;padding:4px 10px;overflow-x:auto}#dmD .dt .on{background:#0F6B4A;color:#fff}
 #dmD{overflow:hidden}#dmD .dna{display:flex;align-items:center;padding:0 4px}#dmD .dna .dn{flex:1;min-width:0;text-align:center}#dmD .pta{height:46px}#dmA{background:#fff}
-#dmV{flex:1;overflow:auto;background:#eeede8;-webkit-overflow-scrolling:touch;direction:ltr;touch-action:pan-x pan-y}#dmV .dn{direction:rtl}#dmV .pgs{width:calc(100% * var(--z,1));margin:0 auto}#dmV .pg{width:100%;background:#fff;margin:0 0 6px;aspect-ratio:.7}#dmV canvas,#dmV .pg img{width:100%;height:auto;display:block}
-#dmD .vz{display:flex;gap:2px;justify-content:space-between;align-items:center;padding:3px 4px;border-top:1px solid #ddd;background:#fbfaf6;font-size:14px}#dmD .vz{flex:none}#dmD .vz .go{min-width:44px;font-size:18px;line-height:1.3;height:42px;min-height:0;margin:0;padding:4px 10px}#dmD .dh b{line-height:1.4}
+#dmV{flex:1;overflow:auto;background:#fff;-webkit-overflow-scrolling:touch;direction:ltr;touch-action:pan-x pan-y}#dmV .dn{direction:rtl}#dmV .pgs{width:calc(100% * var(--z,1));margin:0 auto}#dmV .pg{width:100%;background:#fff;margin:0;border-bottom:1px solid #dfe9e2;aspect-ratio:.7}#dmV canvas,#dmV .pg img{width:100%;height:auto;display:block}
+#dmD .vz{display:flex;gap:2px;justify-content:space-between;align-items:center;padding:3px 4px;border-top:1px solid #ddd;background:#fbfaf6;font-size:14px}#dmD .vz{flex:none}#dmD .vz .go{min-width:44px;font-size:18px;line-height:1.3;height:42px;min-height:0;margin:0;padding:4px 10px}#dmD .dh b{line-height:1.4}@media(max-width:375px){#dmD .dh{gap:5px;padding:8px 6px}#dmD .dh .go{font-size:13px;padding:6px}}
 #lbD{position:fixed;inset:0;z-index:61;background:#fff;display:none;flex-direction:column}#lbD.on{display:flex}#lbD .dh{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #ddd;background:#fbfaf6}#lbD .dh b{flex:1;font-size:16px}#lbD .go{font:inherit;font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28;text-decoration:none}#lbD .go.main{background:#0F6B4A;color:#fff;border-color:#0F6B4A}
 #tayBar{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:30;background:#fff;border:1px solid #cfe3d6;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.7;color:#1d2b24;direction:rtl;box-shadow:0 2px 8px rgba(0,0,0,.08)}#tayBar b{color:#0F6B4A}#tayBar .tbar{height:4px;background:#e6efe9;border-radius:2px;margin-top:6px;overflow:hidden}#tayBar .tbar i{display:block;height:100%;background:#2f7d4f}#tayBar .tacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#tayBar .go{font:inherit;font-size:14px;padding:6px 10px;border:1px solid #cfd8d2;border-radius:10px;background:#fff;color:#0F6B4A;min-height:36px}#tayBar .go.main{background:#0F6B4A;color:#fff;border-color:#0F6B4A}
 #lbD .nm small.lerr{display:block;color:#a12a1f;white-space:normal;line-height:1.5}#lbD .sum{padding:8px 12px;font-size:14px;line-height:1.7;border-bottom:1px solid #eee}#lbD .sum a{color:#0F6B4A}#lbD .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#lbD .ls{flex:1;overflow:auto;padding:4px 10px 20px}#lbD h4{margin:12px 0 4px;font-size:14px;color:#0F6B4A}#lbD .it{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0ec;font-size:14px}#lbD .it .nm{flex:1;line-height:1.5}#lbD .it small{display:block;color:#666;font-size:13px}
@@ -2029,16 +2029,16 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
   // ---------- viewer of a saved file (pdf.js, Apache-2.0, loaded once and kept with the program) ----------
   const PIX=PageTurn.pix;   /* one reader of PDF files for the whole program, and the files opened last stay open (pageturn.js) */
   const warm=()=>{ fetch(PJ+'pdf.min.mjs').catch(()=>{}); fetch(PJ+'pdf.worker.min.mjs').catch(()=>{}); };
-  const ZS=[1,1.5,2,3,4,6]; let doc=null, zi=0, io=null, task=0, ARC=null; const vis=new Set();
+  const ZS=[1,1.5,2,3,4,6]; let doc=null, dsrc=null, zi=0, io=null, task=0, ARC=null; const vis=new Set();
   async function draw(el){ const z=ZS[zi], n=+el.dataset.n; if(!doc||el.dataset.z==String(z)) return; el.dataset.z=z; const my=doc;
-    try{ const pg=await my.getPage(n); const v0=pg.getViewport({scale:1}); const dpr=Math.min(window.devicePixelRatio||1,3);
+    try{ const pg=await (await PIX.doc(...dsrc)).getPage(n);   /* the file by its name, not the one held here: it may have been closed while other books were open */ const v0=pg.getViewport({scale:1}); const dpr=Math.min(window.devicePixelRatio||1,3);
       let sc=el.clientWidth*dpr/v0.width; const maxA=16e6; if(v0.width*v0.height*sc*sc>maxA) sc=Math.sqrt(maxA/(v0.width*v0.height));
       const vp=pg.getViewport({scale:sc}); const c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
       el.style.aspectRatio=(v0.width/v0.height).toFixed(4); if(dmTo) dmGo(dmTo,1);
       await pg.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise;
       if(my!==doc||el.dataset.z!=String(z)||!vis.has(el)){ c.width=c.height=0; return; }
       const old=el.querySelector('canvas'); if(old){ old.width=old.height=0; } el.replaceChildren(c); { const {P,i}=pgAt(); if(P[i]===el) snapSoon(); }
-    }catch(e){ delete el.dataset.z; } }
+    }catch(e){ delete el.dataset.z; if(my===doc&&vis.has(el)&&!el._again){ el._again=1; setTimeout(()=>{ if(my===doc&&vis.has(el)) draw(el); },400); } } }
   function drop(el){ delete el.dataset.z; const c=el.querySelector('canvas'); if(c) c.width=c.height=0; if(el.firstChild) el.replaceChildren(); }
   // a word or a Quran phrase pressed in a book (his ask Dec 21, call): the page's own text is read at the finger and the words around
   // it are found in the Quran; held a quarter second: the word's meaning, held on: the whole ayah's panel. A page that is only a
@@ -2046,7 +2046,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
   const BTX=new Map(); let QW=null, QI=null;
   const qn=x=>String(x||'').normalize('NFKC').replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640\u0670]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A]/g,'').replace(/ء/g,'');
   const qIndex=()=>{ if(QW) return; QW=[]; QI=new Map(); for(const a of ayat){ if(!a||a.s===0) continue; String(a.u).split(' ').forEach((w,i)=>{ const n=qn(w); if(!n) return; const g=QW.length; QW.push({k:a.s+':'+a.a,w:i,n}); let L=QI.get(n); if(!L) QI.set(n,L=[]); L.push(g); }); } };
-  const bookText=n=>{ if(!BTX.has(n)) BTX.set(n,(async()=>{ const pg=await doc.getPage(n), v=pg.getViewport({scale:1}), tc=await pg.getTextContent(); return {v,items:tc.items.filter(i=>i.str&&i.str.trim())}; })()); return BTX.get(n); };
+  const bookText=n=>{ if(!BTX.has(n)) BTX.set(n,(async()=>{ const pg=await (await PIX.doc(...dsrc)).getPage(n), v=pg.getViewport({scale:1}), tc=await pg.getTextContent(); return {v,items:tc.items.filter(i=>i.str&&i.str.trim())}; })()); return BTX.get(n); };
   /* the letters of the line under the finger (no spaces, no alif, no marks: a PDF often splits words and letters), both ways round, and the letter under it */
   const sk=x=>qn(x).replace(/ا/g,'');
   let QS=null, QG=null; const qSkel=()=>{ if(QS) return; qIndex(); const parts=[], gs=[]; for(let g=0;g<QW.length;g++){ const t=sk(QW[g].n); parts.push(t); for(let k=0;k<t.length;k++) gs.push(g); } QS=parts.join(''); QG=Int32Array.from(gs); };
@@ -2091,7 +2091,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
     const sk=dmSK=(curId||'')+'|'+(url instanceof Blob?'own'+url.size:url), s0=dmS0[sk], sm=s0&&s0[0]===(dmP0[s0[3]]||1)?s0:null; let si=null; const sp=sm?PIX.here(snapU(sk)).then(b=>b&&PIX.toImg(b)).then(im=>{ if(!im||my!==task) return; si=im; if(doc){ const e=V.querySelectorAll('.pgs>.pg')[sm[0]-1]; if(e&&!e.firstChild){ e.style.aspectRatio=sm[1]; e.append(im); if(dmTo) dmGo(dmTo,1); } return; } const g=document.createElement('div'), e=document.createElement('div'); g.className='pgs'; e.className='pg'; e.style.aspectRatio=sm[1]; e.append(im); g.append(e); V.style.setProperty('--z',ZS[sm[2]]||1); V.replaceChildren(g); V.scrollTop=0; V.scrollLeft=(V.scrollWidth-V.clientWidth)/2; $('zPg').textContent='صفحة '+AR(sm[0]); }).catch(()=>{}):null;
     if(io){ io.disconnect(); io=null; } vis.clear(); BTX.clear(); dmPK=''; doc=null;
     try{ await PIX.pdfjs(); }catch(e){ if(my===task) V.innerHTML='<div class="dn">الملف محفوظ على جهازك، لكن عارض الكتب لم يُحمَّل بعد. اتصل بالإنترنت مرة واحدة وافتح أي كتاب، وبعدها تُفتح الكتب دون اتصال.</div>'; return; }
-    try{ const dd=await PIX.doc(url instanceof Blob?'own:'+curId+':'+url.size:/__lib\/(.+)\.pdf$/.test(url)?'lib:'+RegExp.$1:url,url); if(sp) await Promise.race([sp.then(()=>new Promise(r=>setTimeout(r,30))),new Promise(r=>setTimeout(r,250))]); if(my!==task) return; doc=dd;
+    try{ const src=[url instanceof Blob?'own:'+curId+':'+url.size:/__lib\/(.+)\.pdf$/.test(url)?'lib:'+RegExp.$1:url,url], dd=await PIX.doc(...src); if(sp) await Promise.race([sp.then(()=>new Promise(r=>setTimeout(r,30))),new Promise(r=>setTimeout(r,250))]); if(my!==task) return; doc=dd; dsrc=src;
       const v1=(await doc.getPage(1)).getViewport({scale:1}); const wrap=document.createElement('div'); wrap.className='pgs';
       for(let i=1;i<=doc.numPages;i++){ const w=document.createElement('div'); w.className='pg'; w.dataset.n=i; w.style.aspectRatio=(v1.width/v1.height).toFixed(4); wrap.appendChild(w); }
       try{ zi=Math.max(0,Math.min(ZS.length-1,+localStorage.getItem('mus.dmz.'+curId)||0)); }catch(e){}   // the size he chose for this book
@@ -2136,7 +2136,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
   PageTurn.tapZoom($('dmA'),big=>{ if(big&&ARC) ARC.sharp(); });
   d.addEventListener('click',e=>{ const b=e.target.closest('.pta'); if(b) pgTurn(+b.dataset.pt,0); });
   const arcStop=()=>{ if(ARC){ const a=ARC; ARC=null; a.stop(); } $('dmA').hidden=true; for(const i of ['zAS','zIn','zOut']) $(i).hidden=false; };
-  $('zPg').onclick=()=>{ const all=ARC?ARC.all:doc?doc.numPages:0; if(!all) return; const v=prompt('اكتب رقم الصفحة (من ١ إلى '+AR(all)+')'); const n=parseInt(String(v||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)),10); if(ARC){ if(n>=1&&n<=all) ARC.R.go(n-1,0); return; } if(n>=1&&n<=doc.numPages) dmGo(n); };
+  $('zPg').onclick=()=>{ const all=ARC?ARC.all:doc?doc.numPages:0; if(!all) return; const v=prompt('اكتب رقم الصفحة (من ١ إلى '+AR(all)+')'); const n=parseInt(String(v||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)),10); if(v==null) return; if(!(n>=1&&n<=all)){ alert('اكتب رقم صفحة من ١ إلى '+AR(all)+'.'); return; } if(ARC) ARC.R.go(n-1,0); else dmGo(n); };
   // a book read from the archive is shown page by page here, so that a finger turns it; the archive's own viewer stands in only when its pages cannot be had one by one
   function online(id,j){ const fs=id.includes('/')?[]:filesOf(id), id0=id; j|=0; if(fs.length>1) id+='/'+fs[j].path.slice(id0.length+1).replace(/\.pdf$/i,''); arcStop(); ++task;   /* an item of several files: each has its tab, as when they are saved on the phone */
     if(io){ io.disconnect(); io=null; } vis.clear(); doc=null; $('dmV').replaceChildren(); $('dmV').hidden=true; { const T=$('dmTabs'); T.hidden=fs.length<2; T.innerHTML=fs.length<2?'':fs.map((f,k)=>'<button class="go'+(k===j?' on':'')+'" data-on="'+k+'">الملف '+AR(k+1)+'</button>').join(''); } frame('about:blank'); $('dmF').hidden=true;
@@ -2237,13 +2237,15 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
     await libData(); const [item,book]=id.split('/'); title=t;
     $('dmT').textContent=t; $('dmO').href='https://archive.org/details/'+item+(book?'/'+encodeURIComponent(book):'');
     $('dmP').hidden=true; $('dmL').hidden=true; $('dmR').hidden=true; files=filesOf(id); d.classList.add('on');
-    if(!navigator.onLine&&(!LIB||!files.length)){ stopPoll(); noNet(); return; }
+    /* no connection: the pages he has read before are on the device all the same (PageTurn.pix) */
+    const seen=async()=>{ const f=id.includes('/')?[]:files; try{ return await PIX.some(await PIX.info(f.length>1?item+'/'+f[0].path.slice(item.length+1).replace(/\.pdf$/i,''):id)); }catch(e){ return false; } }, again=()=>{ stopPoll(); online(id); $('dmN').textContent='لا يوجد اتصال الآن، فلا يُفتح من الكتاب إلا الصفحات المحفوظة على جهازك.'; };
+    if(!navigator.onLine&&(!LIB||!files.length)){ const y=await seen(); if(curId!==id||!d.classList.contains('on')) return; if(y) again(); else { stopPoll(); noNet(); } return; }
     if(!LIB){ online(id); $('dmN').innerHTML=esc(g)+'، بصور أرشيف الإنترنت المصغَّرة. لتقرأه بجودة ملفه الأصلية: اضغط «نسختي من الجهاز» واختر ملف الكتاب من هاتفك مرة واحدة، أو استعمل <a href="'+APK+'">تطبيق أندرويد</a> الذي ينزّل الملف الأصلي نفسه.'; return; }
     const saving=()=>{ startAll(files.filter(f=>!isDone(stat([f.key]),f.key)),t); $('dmN').textContent='يُحفظ الآن على جهازك بجودته الأصلية ('+SZ(uniq(files).reduce((a,f)=>a+f.size,0))+')، ويُعرض في أثناء ذلك من أرشيف الإنترنت. بعد اكتمال الحفظ يُفتح من جهازك دون اتصال.'; progress(); tmr=setInterval(progress,1000); };
     if(!files.length){ online(id); $('dmN').textContent=g+'، كما رُفع على أرشيف الإنترنت، ويحتاج إلى اتصال.'; libMore().then(()=>{ if(curId!==id||!d.classList.contains('on')||!(files=filesOf(id)).length) return; stopPoll(); saving(); }); return; }
     const s=stat(files.map(f=>f.key));
     if(files.every(f=>isDone(s,f.key))){ local(0); return; }
-    if(!navigator.onLine){ $('dmF').hidden=true; $('dmV').hidden=true; $('dmZ').hidden=true; $('dmN').textContent='هذا الكتاب لم يُحفظ على جهازك بعد، ويحتاج إلى اتصال أول مرة.'; return; }
+    if(!navigator.onLine){ const y=await seen(); if(curId!==id||!d.classList.contains('on')) return; if(y){ again(); return; } $('dmF').hidden=true; $('dmV').hidden=true; $('dmZ').hidden=true; $('dmN').textContent='هذا الكتاب لم يُحفظ على جهازك بعد، ويحتاج إلى اتصال أول مرة.'; return; }
     online(id); saving(); }
 
   // ---------- «الحفظ على الجهاز»: everything in the library, its size, and what is already saved ----------
