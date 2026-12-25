@@ -1,0 +1,32 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+base  FIRST page on the screen ms        {"seen":{},"gap":1016.5999999999999,"dcl":555,"all":1755,"page":4948}
+base    brought until then               {"program":0.96,"engine runtime":0.02,"other":0.04,"data":1.44,"fonts":0.1,"pages":0.8,"hosts":{"127.0.0.1":3.44,"rr2---sn-ojn4v5-5b.gvt1.com":0.46,"fonts.gstatic.com":0.12,"fonts.googleapis.com":0.02}}
+base    main thread busy ms              1122 longest 934
+base    turns right after, ms            [89,729,29,496]
+base    saved for no connection after ms 24585
+base    brought until then               {"program":2.07,"engine runtime":3.88,"other":0.39,"data":5.94,"fonts":0.51,"pages":2.61,"hosts":{"127.0.0.1":15.37,"rr2---sn-ojn4v5-5b.gvt1.com":0.46,"fonts.gstatic.com":0.12,"fonts.googleapis.com":0.02,"iiif.archive.org":0.61,"us.aws.cdn.hf.co":15.47}}
+base  memory after                       {"page":294,"all":579}
+base  heap MB                            [110,158]
+
+base  AGAIN page on the screen ms        {"seen":{},"gap":883.2,"dcl":399,"all":1093,"page":2619}
+base    main thread busy ms              1952 longest 896
+
+base  AGAIN2 page on the screen ms       {"seen":{},"gap":1000,"dcl":304,"all":998,"page":2746}
+base    main thread busy ms              2374 longest 982
+base    ten turns ms                     [29,29,29,29,29,29,29,99,94,4]
+base    longest stall in each            [33,17,17,17,33,17,17,100,100,50]
+base    memory                           {"page":433,"all":639}
+base    screens [ms, longest stall]      {"index":[197,283],"mushaf sheet":[31,17],"settings":[28,17],"wird":[37,33],"mistakes":[24,17],"search":[19,17],"word panel":[260,233],"qiraat":[102,100],"jam":[24,67],"meaning bubble":[274,17]}
+base    memory after the screens         {"page":656,"all":890}
+base  heap MB                            [147,206]
+base  store                              {"rec-v1":[0,0,""],"static-v1":[647,55.3,"pages 39.07, wasm 3.86, hafs-p.json 3.78, wqf.json 0.57, qalun-ql.json 0.47, qalun-tl.json 0.40, open.svg 0.30, boxes-taj.json 0.27"],"shell-v986":[6,2.2,"quranic-corpus-morphology-#.#. 1.09, index.html 0.53,  0.53, amiri-quran.woff# 0.05, mawsua.html 0.04, jadid.json 0.00"],"media-v1":[4,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.12, css# 0.02"],"pages-v1":[5,1.7,"ar_tafseer_meesr_b_#.jp#&ext=j 1.14, default.jpg 0.59"],"mus-tfdb-v1":[6,0.1,"# 0.10"],"gharib-v1":[1,0.7,"meanings.json.gz 0.75"],"qac-v1":[1,1.1,"quranic-corpus-morphology-#.#. 1.09"],"idb":"model-int8 23.2","est":[88.8,{"caches":65581824,"indexedDB":23177172,"serviceWorkerRegistrations":21040}]}
+
+base  NOLINE page on the screen ms       {"seen":{},"gap":1000,"dcl":298,"all":1088,"page":2887}
+base    main thread busy ms              2664 longest 980
+LOST net::ERR_FAILED  527.bin?v=3
+LOST net::ERR_FAILED  528.bin?v=3
+LOST net::ERR_FAILED  529.bin?v=3
+LOST net::ERR_FAILED  530.bin?v=3
+LOST net::ERR_FAILED  531.bin?v=3
+LOST net::ERR_FAILED  532.bin?v=3
