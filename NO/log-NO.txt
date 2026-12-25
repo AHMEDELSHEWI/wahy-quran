@@ -1,0 +1,5 @@
+oldcut engine ready after 1220 ms
+oldcut mic1.pcm while reciting: judged 18:106 | says تابِع: سورة الكهف، الآية ١٠٧.
+oldcut ended after 211 ms
+oldcut mic1.pcm marks [["18:106","r tajweed وَ>ءَ «هُزُوًا»"],["18:107"],["18:108"]]
+oldcut asked for the data 27 times
