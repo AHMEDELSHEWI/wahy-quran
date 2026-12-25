@@ -1,0 +1,22 @@
+open says TypeError Failed to fetch
+set 1s {"page":50,"riw":"susi","im":true,"again":"1","txt":"","wt":"يُحضَّر مصحف السوسي…","msg":false}
+set 2s {"page":50,"riw":"susi","im":false,"again":null,"txt":"imgvec:50:susi-q","wt":"","msg":true}
+set 3s {"page":50,"riw":"susi","im":false,"again":null,"txt":"imgvec:50:susi-q","wt":"","msg":true}
+set 4s {"page":50,"riw":"susi","im":false,"again":null,"txt":"imgvec:50:susi-q","wt":"","msg":true}
+turn 51 1s {"page":51,"riw":"susi","im":true,"again":"1","txt":"","wt":"يُحضَّر مصحف السوسي…","msg":false}
+turn 51 2s {"page":51,"riw":"susi","im":false,"again":null,"txt":"imgvec:51:susi-q","wt":"","msg":true}
+turn 51 3s {"page":51,"riw":"susi","im":false,"again":null,"txt":"imgvec:51:susi-q","wt":"","msg":true}
+turn 51 4s {"page":51,"riw":"susi","im":false,"again":null,"txt":"imgvec:51:susi-q","wt":"","msg":true}
+go1 1s {"page":1,"riw":"susi","im":true,"again":"1","txt":"","wt":"يُحضَّر مصحف السوسي…","msg":false}
+go1 2s {"page":1,"riw":"susi","im":false,"again":null,"txt":"imgvec:1:susi-q","wt":"","msg":true}
+go1 3s {"page":1,"riw":"susi","im":false,"again":null,"txt":"imgvec:1:susi-q","wt":"","msg":true}
+go1 4s {"page":1,"riw":"susi","im":false,"again":null,"txt":"imgvec:1:susi-q","wt":"","msg":true}
+go1 5s {"page":1,"riw":"susi","im":false,"again":null,"txt":"imgvec:1:susi-q","wt":"","msg":true}
+set+turn 1s {"page":2,"riw":"rawh","im":true,"again":"1","txt":"","wt":"يُحضَّر مصحف روح…","msg":false}
+set+turn 2s {"page":2,"riw":"rawh","im":false,"again":null,"txt":"imgvec:2:rawh-q","wt":"","msg":true}
+set+turn 3s {"page":2,"riw":"rawh","im":false,"again":null,"txt":"imgvec:2:rawh-q","wt":"","msg":true}
+set+turn 4s {"page":2,"riw":"rawh","im":false,"again":null,"txt":"imgvec:2:rawh-q","wt":"","msg":true}
+set+turn 5s {"page":2,"riw":"rawh","im":false,"again":null,"txt":"imgvec:2:rawh-q","wt":"","msg":true}
+set+turn 6s {"page":2,"riw":"rawh","im":false,"again":null,"txt":"imgvec:2:rawh-q","wt":"","msg":true}
+LOGS none
+FAILED 0
