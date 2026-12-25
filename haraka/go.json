@@ -1,1 +1,1 @@
-{"z":1,"shards":16,"out":"lab-haraka-1","cmd":"node haraka/hear.js"}
+{"z":2,"shards":14,"out":"lab-haraka-2","cmd":"node haraka/live.js"}

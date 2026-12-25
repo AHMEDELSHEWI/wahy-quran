@@ -694,7 +694,7 @@
     constructor(o) {
       this.ayat = o.ayat; this.vocab = o.vocab; this.run = o.run; this.loc = o.locator || null; this.prior = o.prior ?? null;
       this.stream = new Stream(); this.mode = 'search'; this.ai = -1; this.c = 0; this.cc = 0; this.f0 = 0; this.bad = 0;
-      this.errs = {}; this.fin = {}; this.stall = 0; this.margin = o.margin || 25;
+      this.errs = {}; this.fin = {}; this.told = new Map(); this.quick = o.quick === false ? null : { after: 2, rest: 6, ...(o.quick || {}) }; this.stall = 0; this.margin = o.margin || 25;
       this.isti = o.isti ?? -1; this.basm = o.basm ?? -1; this.basmFor = null; this.first = new Map();
       this.ayat.forEach((a, i) => { if (a.a === 1 && a.s > 0) this.first.set(a.s, i); });
       if (this.loc) this.loc.special = new Set([this.isti, this.basm].filter(x => x >= 0)); this.cache = new Map(); this.slow = 0; this.saidW = new Map(); this.held = []; this.wait = []; this.same = 0; this.left = null; this.doubt = 0; this.ayE = null; this.w0 = -1; this.saidT = -Infinity;
@@ -743,6 +743,25 @@
       if (al.k < n || m < Math.max(n > 2 ? 2 : 1, n * 0.5)) return null;
       return { ai: j, from: Math.max(S.base, (inp.t0 - inp.lead + 2 * dec.times[cs[p0]]) * HOP - 0.2 * SR) };
     }
+    // A slip that needs nothing more to be judged (another vowel, another letter, a word left out) is told as soon as it is heard, while he is
+    // still at the next letters, not at the ayah's end (his words Dec 25: «صوت الخطأ بيتأخر جدا»). Lengths (madd, ghunnah) wait for the whole ayah:
+    // they are measured by his own pace. What is told here is only a candidate: Engine.sure() hears it twice more before anything sounds or turns red.
+    early(al, ref, pred, I, r, cs, dec, gT0, gT1, endOut, absOf, inp, k) {
+      const Q = this.quick, n = al.k, cc = this.cc, out = [], hit = i => al.pairs[i] >= 0 && pred[al.pairs[i]] === ref[i], key = this.key(this.ai);
+      const after = []; { let c = 0; for (let i = n - 1; i >= 0; i--) { after[i] = c; if (hit(i) && gT1(al.pairs[i]) <= endOut - Q.rest) c++; } } if (!n || after[0] < Q.after) return out;
+      let used = 0, m = 0; for (let i = 0; i < n; i++) if (al.pairs[i] >= 0) { used++; if (hit(i)) m++; } if (used < 4 || m < 0.7 * n) return out;   // the place itself is not sure
+      let lp = -1; for (let i = n - 1; i >= 0; i--) if (al.pairs[i] >= 0) { lp = al.pairs[i]; break; }
+      const part = subAyah(I.ay, cc, k, I.G), pc = cs[al.predStart], pe = cs[lp + 1], text = [...dec.text].slice(pc, pe).join(''), fa = Math.max(0, gT0(al.predStart) - 5), fb = Math.min(r.T, gT1(lp) + 12);
+      let E = explain(part, text, dec.probs.slice(pc, pe)); if (!E.length) return out; E = verify(part, E, r.lp.subarray(fa * r.V, fb * r.V), fb - fa, r.V, this.vocab, null);
+      let told = this.told.get(key); if (!told) this.told.set(key, told = new Set());
+      for (const e of E) { if (e.sev !== 'red' || e.g == null || after[e.g] < Q.after || !(hit(e.g + 1) || hit(e.g + 2)) || !(e.g < 1 || hit(e.g - 1) || e.g > 1 && hit(e.g - 2)) || !this.plain(e)) continue; const g = cc + e.g; if (told.has(g) || g < (this.ayG0 || 0) + (this.ayG0 ? 2 : 0) || (this.moved && e.g < 3) || (cc > 0 && e.g === 0)) continue;
+        let a = g; const w = Math.max(0, I.word[g] - 2); while (a > cc && I.word[a - 1] >= w) a--; const p0 = al.pairs[a - cc] >= 0 ? al.pairs[a - cc] : al.predStart, at = Math.max(this.stream.base, absOf(gT0(p0)) - 0.12 * SR);
+        told.add(g); const n0 = Math.round(inp.end - at), audio = new Float32Array(n0); for (let i = 0; i < n0; i++) audio[i] = this.stream.sample(Math.round(at) + i);
+        out.push({ ai: this.ai, g, g0: a, g1: k, e, audio, w: I.word[g] }); }
+      return out;
+    }
+    // the kinds that can be told at once
+    plain(e) { return e.kind === 'haraka' && !e.sila || (e.kind === 'letter' && e.op === 'replace' && !e.addSh); }
     letters(ai) { const a = this.ayat[ai]; return !!a && OPENS.has(a.s) && (a.a === 1 || a.s === 42 && a.a === 2) && this.info(ai).word.filter(w => w === 0).length >= 5; }
     // the place was left before it was sure: what was kept there was not said there
     unsaid() { const L = [...this.held, ...this.wait]; if (L.length) this.left = L; for (const [ai, w] of L) { const h = this.saidW.get(this.key(ai)); if (h) h.delete(w); } if (this.held.length) this.saidT = Math.min(this.saidT, this.sure); if (this.wait.length) this.saidT = Math.min(this.saidT, this.sureW); this.held = []; this.wait = []; this.same = this.doubt = 0; }
@@ -857,6 +876,7 @@
         else if (some && over >= rem + 6) to = Math.min(PG.length - 1, e2 + rem);
         if (to >= al2.predStart && k2 >= this.c) { said = this.said(al2, ref, pred, I, gT0, gT1, endOut, absOf, true); if (said.length) out.said = (out.said || []).concat(said); ayahDone = true; al.predStart = al2.predStart; k = total; lastPred = to; trailing = PG.length - 1 - lastPred; }
       }
+      if (!final && this.quick && this.ai !== this.isti && this.ai !== this.basm) { const q = this.early(al, ref, pred, I, r, cs, dec, gT0, gT1, endOut, absOf, inp, k); if (q.length) out.quick = q; }
       let ge = this.c;
       if (final || ayahDone) ge = k;
       else {
@@ -903,7 +923,7 @@
         let audio = null; { const a0 = Math.max(S.base, (this.ayS ?? S.base) - 0.3 * SR), a1 = Math.min(S.end, endAbs + 0.3 * SR, lastPred >= 0 && lastPred + 1 < PG.length && gT0(lastPred + 1) - gT1(lastPred) >= 15 ? Math.max(endAbs, absOf(gT0(lastPred + 1)) - 0.04 * SR) : S.end);
           if (a1 > a0 && (this.ayS ?? S.base) >= S.base) { audio = new Float32Array(a1 - a0); for (let i = 0; i < audio.length; i++) audio[i] = S.sample(a0 + i); } }
         out.events.push({ t: 'ayah', ai: this.ai, errs: this.errs[kk] || [], audio, g0: this.ayG0 || 0, basmFor: this.ai === this.basm ? this.basmFor : undefined });
-        this.fin[kk] = 1;   // read again later in the session: its marks start afresh
+        this.told.delete(kk); this.fin[kk] = 1;   // read again later in the session: its marks start afresh
         const from = Math.max(S.base, endAbs - 0.35 * SR); let nx = -1;
         if (this.ai === this.basm) { nx = this.basmFor ?? -1; this.basmFor = null; if (nx < 0) this.expectStart = true; }
         else if (this.ai === this.isti && this.basm >= 0) { if (this.prior != null && this.prior <= 6) nx = 0; else { nx = this.basm; this.basmFor = -1; } }
@@ -1044,6 +1064,10 @@
   // (his report Dec 24, an ijaza holder told he had mistakes by the hundreds; 159 learners: false red 2.4 → 1.4 in 100 words, with echo 3.2 → 1.7, with
   // more echo and noise 4.7 → 2.0; the letter slips no longer red are all still listed.) A long ayah, which used to be heard once only, is heard again
   // around each red place: from three words before it to three words after it.
+  // the early candidate (Tracker.early) heard twice more, a little slower and a little faster: true only if the same sound is heard wrong each time
+  async function sure(ay, q, run, vocab) { const G = chunk(ay.p), part = q.g1 < G.length ? sliceAyah(ay, q.g1) : ay, e = q.e;
+    const one = async r => { const o = await inferLong(stretch(q.audio, r), run), v = recheck(part, q.g0, o.lp, o.T, o.V, vocab, null); return !!v && v.some(x => x.sev === 'red' && x.kind === e.kind && x.uth && x.uth[0] === e.uth[0] && (x.got || '') === (e.got || '')); };
+    return await one(0.93) && await one(1.08); }
   function stretch(audio, r) { const n = Math.floor(audio.length / r), z = new Float32Array(n); for (let i = 0; i < n; i++) { const q = i * r, a = Math.floor(q), f = q - a; z[i] = audio[a] * (1 - f) + (audio[a + 1] || 0) * f; } return z; }
   async function hearAgain(ay, g0, audio, r, run, vocab, cut, v) {
     if (audio.length <= 25 * SR) { const o = await inferLong(stretch(audio, r), run); return recheck(ay, g0, o.lp, o.T, o.V, vocab, cut); }
@@ -1061,5 +1085,5 @@
       for (const e of v) if (e.sev === 'red' && e.uth && !w.some(x => x.uth && (x.sev === 'red' || (long && e.kind === 'madd')) && x.uth[0] <= e.uth[1] + 1 && x.uth[1] >= e.uth[0] - 1)) { e.sev = 'yellow'; e.once = 1; } }
     return v;
   }
-  root.Engine = { VERSION: 40, stretch, hearAgain, passes, pickPasses, onePass, look, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 41, sure, stretch, hearAgain, passes, pickPasses, onePass, look, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
