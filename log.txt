@@ -1,0 +1,7 @@
+ok   fath {"id":"fthM","box":[429,915],"over":[],"cut":[],"out":[],"small":0}
+ok   fath speaking {"id":"fthM","box":[429,915],"over":[],"cut":[],"out":[],"small":0}
+said 7 on false
+stopped: on false
+ok   fath options {"id":"fthM","box":[188,915],"over":[],"cut":[],"out":[],"small":0}
+errors: none
+FAILED: 0 of 3
