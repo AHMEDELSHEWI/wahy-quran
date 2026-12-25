@@ -1,0 +1,8 @@
+ready 217 1028
+sw shell-v983
+[114,114,"مَكِّيَّة",447,494,0]
+after a finger [114,114,"مَكِّيَّة",-93,-46,540]
+longest stall ms 6
+shell rec-v1,static-v1,shell-v983
+errors: none
+exit 0
