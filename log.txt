@@ -1,0 +1,36 @@
+07:27:43 API 37 17 webview 145.0.7632.218
+07:27:47 install 35 Performing Streamed Install
+Success
+07:28:02   ok   app 35 opens 
+07:28:05   ok   no app message while there is none 
+07:28:07 36 Performing Streamed Install
+Success
+07:28:26   ok   message 
+07:28:27   ok   put off 
+07:28:31   ok   dark screen: nothing planned 
+07:28:41   ok   a window open in the program: nothing planned 
+Warning: Activity not started, its current task has been brought to the front
+07:28:50   FAIL left: planned 
+Warning: Activity not started, its current task has been brought to the front
+07:28:56   ok   back: not planned any more 
+07:28:56   ok   not asked again at opening 
+07:28:59   ok   busy: nothing planned 
+07:28:59       tag=*walarm*:io.github.ahmedelshewi.musahhih.WIRD
+      tag=*walarm*:io.github.ahmedelshewi.musahhih.WIRD
+          type=RTC_WAKEUP tag=*walarm*:io.github.ahmedelshewi.musahhih.WIRD 
+          type=RTC_WAKEUP tag=*walarm*:io.github.ahmedelshewi.musahhih.WIRD 
+          type=ELAPSED_WAKEUP tag=*walarm*:io.github.ahmedelshewi.musahhih.QUIET_GO 
+          type=RTC_WAKEUP tag=*walarm*:io.github.ahmedelshewi.musahhih.WIRD 
+          type=RTC_WAKEUP tag=*walarm*:io.github.ahmedelshewi.musahhih.WIRD 
+          type=RTC_WAKEUP tag=*walarm*:io.github.ahmedelshewi.musahhih.WIRD 
+          type=RTC_WAKEUP tag=*walarm*:io.github.ahmedelshewi.musahhih.WIRD 
+          type=RTC_WAKEUP tag=*walarm*:io.github.ahmedelshewi.musahhih.WIRD 
+          type=RTC_WAKEUP tag=*walarm*:io.github.ahmedelshewi.musahhih.WIRD 
+          type=RTC_WAKEUP tag=*walarm*:io.github.ahmedelshewi.musahhih.WIRD 
+
+07:28:59 FAILED: 1
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Created VkInstance:0x55ab8910b800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55ab8910b800 for application:'' engine:''.
+INFO         | Created VkInstance:0x55ab95d7d000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55ab95d7d000 for application:'' engine:''.
