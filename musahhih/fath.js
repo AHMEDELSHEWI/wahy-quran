@@ -1,0 +1,169 @@
+/* تسميع بلا لمس (قوله ٢٤ ديسمبر ٢٠٢٦: «استفد كذلك من تطبيق المسمع إن أمكن»). الفكرة من «المُسمِّع»، والعمل هنا كله على محرك البرنامج في الهاتف: لا يخرج الصوت منه، ولا يُستعمل ذكاء خارجي ولا مفتاح.
+   Nothing was copied from that program (AGPL-3.0; its page was read for the idea only).
+   1. الفتح: he is silent for as many seconds as he chose, so the approved reciter of his riwaya says the next words, then waits. Twice at one place at most.
+   2. التلقين: the reciter says a few ayat, he repeats them as often as he chose, and after three steps the passage whole.
+   3. في الصلاة: a black screen and no sound but the prompt; none at the end of a surah, nor after a takbir.
+   4. الاختبار: adawat.js picks the places; the reciter opens the ayah and he goes on (Fath.ask).
+   The reciter is never taken for him: while the reciter speaks, and a third of a second after, the microphone's sound is dropped before the engine
+   (hear → null), the listening loop rests (holds) and the session's recording is paused. The place comes from the tracker (engine.js), which is not changed.
+   Words he was prompted are written as reminders (Adawat.peek), and ayat of the talqin are told to the harvest (helped), so neither counts as memorised.
+   Hooks in index.html: hear, holds, step, wrong, begin, end; Cmp.piece gives the reciter's words. Test: ?fathlog=1 keeps window.FathLog. */
+window.Fath=(()=>{ 'use strict';
+const $=id=>document.getElementById(id), SR=16000, wait=ms=>new Promise(r=>setTimeout(r,ms)), now=()=>performance.now(), C=()=>window.MushafCtx;
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LOG=/[?&]fathlog=1/.test(location.search)?(window.FathLog=[]):null, log=(e,x)=>{ if(LOG) LOG.push(Object.assign({t:Math.round(now()),e},x)); };
+const S=Object.assign({sec:5,all:false,fix:false,step:3,times:3,hide:true},(()=>{ try{ return JSON.parse(localStorage.getItem('mus.fath'))||{}; }catch(e){ return {}; } })()), save=()=>{ try{ localStorage.setItem('mus.fath',JSON.stringify(S)); }catch(e){} };
+
+// ---------- the state of one session ----------
+let MODE='', L=null, tm=0, run=0;             // run: a number that changes when whatever is going on is stopped
+let talking=0, deaf=0, hold=0;                // the reciter speaks; the microphone is not heard until; the loop rests
+let lastV=0, floor=0.002, lastH=0, empty=false, fed=0, VO=[], bowed=false, RCH=null, tries=0, at='', key='', AUDIO=null, WR=null, WAIT=null;
+const HELP=new Map();                         // ayat the reciter said to him just before he read them
+const helped=k=>{ const t=HELP.get(k); return !!t&&Date.now()-t<9e5; };
+const on=()=>!!L&&S.sec>0&&(!!MODE||S.all);
+// a phone lets sound start only after a touch: opened in the touch that starts the session, used where the player itself is refused
+let AC=null; const unlock=()=>{ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} };
+
+function begin(l){ L=l; run++; fed=l.tr.stream.end; VO=[]; talking=deaf=hold=0; lastV=lastH=now(); empty=false; bowed=false; tries=0; at=key=''; AUDIO=WR=WAIT=RCH=null; clearInterval(tm); tm=setInterval(tick,100); }
+function end(){ run++; hush(); clearInterval(tm); L=null; hold=0; talking=0; if(WAIT){ const w=WAIT; WAIT=null; w.res(false); } if(MODE){ const m=MODE; MODE=''; if(m==='salah') dark(false); if(m==='talqin'){ bar(''); uncover(); } } box(''); }
+
+// ---------- what the microphone gives ----------
+// quiet is measured against the room itself: a fan is not a voice, and a whisper in a quiet room is one
+function hear(y){ if(!L) return y; const t=now(); if(talking||t<deaf) return null; if(!on()&&!S.fix) return y;
+  let q=0; for(let i=0;i<y.length;i+=2) q+=y[i]*y[i]; const r=Math.sqrt(q/(y.length/2||1)); floor=r<floor?floor*0.7+r*0.3:Math.min(0.03,floor*1.004+1e-7);
+  const v=r>Math.max(0.0016,floor*3.2); fed+=y.length; if(v) lastV=t; VO.push([fed,v?y.length:0]); if(VO.length>400) VO.splice(0,100); return y; }
+// the takbir as the engine writes it. In the Quran the name stands before «أكبر» with a kasra or inside an ayah that is being followed
+const TAKBIR=/ل+َ?ا+هُءَكبَ/;
+function step(r){ if(!L||!r) return; const t=now(), tr=L.tr;
+  if(r.heard!=null){ if(r.heard){ lastH=t; empty=false; } else empty=true; }
+  const k=tr.mode==='track'?tr.ai+'/'+tr.c:''; if((k&&k!==at)||(r.said&&r.said.length)){ if(at&&k&&k.split('/')[1]!=='0'){ bowed=false; } at=k||at; tries=0; if(r.said&&r.said.length) lastV=Math.max(lastV,t-900); }
+  if(r.heard&&TAKBIR.test(r.heard)&&!(tr.ai>=0&&/أَكْبَرُ/.test((tr.ayat[tr.ai]||{}).u||''))){ if(!bowed) log('takbir'); bowed=true; }
+  if(r.ai!=null&&r.reach!=null) RCH={ai:r.ai,to:r.reach};
+  if(WAIT) for(const e of r.events||[]) if(e.t==='ayah'&&e.ai===WAIT.ai){ const w=WAIT; WAIT=null; w.res(true); break; } }
+const holds=()=>hold>0||!!talking;
+// the next word at the place where he stopped, or null when there is nothing to prompt
+function place(){ const tr=L.tr, N=C().ayat().length; let ai, c; if(tr.mode==='track'){ ai=tr.ai; c=tr.c; } else if(tr.gone&&MODE!=='salah'){ ai=tr.gone.ai; c=tr.gone.c; } else return null;
+  if(!(ai>=0&&ai<N)) return null; const I=tr.info(ai); if(RCH&&RCH.ai===ai&&tr.mode==='track'){ let k=c; while(k<I.G.length&&I.uE[k]<=RCH.to) k++; c=k; }   // heard to its end though not judged yet
+  if(c>=I.G.length) return null; const a=tr.ayat[ai]; if(!c&&a.a===1&&!(WAIT&&WAIT.from===ai)) return null;   // a surah ended: nothing is asked of him
+  return {ai,a,w:I.word[c],c,n:a.u.split(' ').length}; }
+const bare=w=>w.replace(/[^ء-يٱٰـ]/g,'').replace(/ـ/g,'').length;
+// how much is said: two or three words that can stand; the second time, up to eight
+function upto(p,big){ const W=p.a.u.split(' '); let i=p.w, n=0, l=0; const nw=big?8:2, nl=big?60:9; while(i<W.length){ n++; l+=bare(W[i]); i++; if(n>=nw&&(l>=nl||n>=nw+2)&&bare(W[i-1])>=4) break; if(n>=nw+4) break; } if(W.length-i===1) i=W.length; return i-1; }
+// one ayah's own file is taken whole, so that a word in its middle can be reached at once (its server does not hand out parts); a whole surah is read in parts
+const BL=new Map(); async function near(x){ if(!(x.t0>0.05)||!/everyayah\.com/.test(x.url)) return x; let u=BL.get(x.url); if(!u){ const r=await fetch(x.url); if(!r.ok) return x; u=URL.createObjectURL(await r.blob()); BL.set(x.url,u); if(BL.size>8){ const k=BL.keys().next().value; URL.revokeObjectURL(BL.get(k)); BL.delete(k); } } return Object.assign(x,{at:u}); }
+const piece=(ai,w0,w1)=>C().cmp().piece(C().ayat()[ai],w0,w1).then(x=>near(x).catch(()=>x)), hasRec=()=>{ try{ return C().cmp().has(); }catch(e){ return false; } };
+function ready(p,big){ const w1=upto(p,big), k=p.ai+'/'+p.w+'/'+w1; if(key!==k){ key=k; const q={k,w1,x:null,bad:false,t:now()}; AUDIO=q; if(!hasRec()) q.bad=true; else piece(p.ai,p.w,w1).then(x=>{ q.x=x; load(x); },e=>{ q.bad=true; log('nopiece',{m:String(e&&e.message||e)}); }); } return AUDIO; }
+
+// a quick phone gets the reciter's next ayah ready while he reads this one; a slow one waits for his silence
+let WM=0, WK=''; function warm(){ const tr=L.tr, r=window.Phone?Phone.rate():1; if(WM||now()-lastV>350||!on()||!hasRec()||!(r>0&&r<0.3)||L.fd.back>1||tr.mode!=='track') return; const ai=tr.c?tr.ai+1:tr.ai, a=C().ayat()[ai]; if(!a||!(a.s>0)||WK===a.s+':'+a.a||tr.ai>=C().ayat().length) return; WK=a.s+':'+a.a; WM=1; const t0=now(); piece(ai,0,0).catch(()=>{}).then(()=>{ WM=0; log('warm',{k:WK,ms:Math.round(now()-t0),r}); }); }
+function tick(){ if(!L||L.stopping||talking||hold) return; const t=now(); if(t<deaf) return; warm();
+  const q=Math.max(t-lastV,empty&&L.fd.back<1?t-lastH:0); if(WR&&WR.soon&&q>=400&&S.fix&&MODE!=='salah'){ const w=WR; WR=null; right(w); return; } if(q<900) return;   // a room that is never quiet: then what counts is that the engine hears no letter
+  if(WR&&S.fix&&MODE!=='salah'){ const w=WR; WR=null; if(t-w.t<25000){ right(w); return; } }
+  if(WAIT&&(MODE==='test'||MODE==='talqin')&&L.fd.back<=2&&q>=(S.sec?S.sec*1600:12000)&&(!S.sec||tries>=2)){ log('stuck'); const w=WAIT; WAIT=null; if(MODE==='talqin'){ if(STUCK){ WAIT=w; lastV=now()+6e5; return; } STUCK=AGAIN=true; w.res(false); } else w.res(true); return; }   // no answer after two prompts: the next question; in the talqin the reciter says it once more, then waits
+  if(!on()) return; if(L.fd.back>2) return; const p=place(); if(!p) return; const sal=MODE==='salah', top=sal&&!p.c;
+  if(tries>=(top?1:2)) return;
+  if(sal&&(bowed||(top&&after()))) return;
+  const A=ready(p,tries>0); if(q<S.sec*1000||(!A.x&&!A.bad)||t-A.t<700) return;   // the place itself has stood still
+  tries++; const w1=A.w1; if(MODE==='test'&&HLP) HLP(); if(!sal||p.c) try{ C().help&&C().help(p.a,p.w); }catch(e){}
+  log('prompt',{ai:p.ai,w:p.w,w1,q:Math.round(q),ok:!!A.x,x:A.x?{t0:A.x.t0,t1:A.x.t1}:null});
+  if(A.x) say([A.x]).then(k=>{ if(!k&&L&&!sal) show(p,w1); }); else if(!sal){ show(p,w1); lastV=now(); } else lastV=now(); }
+// something was said after the ayah's end that is not the next ayah: he bowed, or spoke to someone
+function after(){ const e=L.tr.ayE; if(e==null) return false; let n=0; for(const [f,v] of VO) if(v&&f>e+0.45*SR) n+=v; return n>0.6*SR; }
+// a mistake (red: heard three times), and he asked to be told the right word: said at his first pause. A slip told while he reads (soon) is answered as soon as he is
+// silent for less than half a second, and the sheikh's word is fetched the moment the slip is known (his words Dec 25: «بيتأخر جدا في التصحيح لو أخطأت»)
+function wrong(a,E,soon){ if(!L||!S.fix||MODE==='salah'||!a) return; const e=(E||[]).find(x=>x.sev==='red'&&x.uth&&/^(letter|haraka|insert|delete|shadda|farsh|word)$/.test(x.kind)); if(!e) return; const w=a.u.slice(0,e.uth[0]).split(' ').length-1; WR={a,w,t:now(),soon}; if(hasRec()){ const n=a.u.split(' ').length; WR.x=piece(C().ayat().indexOf(a),Math.max(0,w-1),Math.min(n-1,w)).then(x=>{ load(x); return x; }); WR.x.catch(()=>{}); } }
+async function right(o){ const r=run; if(!o.x) return; try{ const x=await o.x; if(r!==run||talking||hold) return; if(now()-lastV<(o.soon?200:700)){ if(!WR&&now()-o.t<25000) WR=o; return; } log('right',{k:o.a.s+':'+o.a.a,w:o.w,after:Math.round(now()-o.t)}); { const tr=L.tr; if(tr.mode==='track') (L.cuts||(L.cuts=[])).push({ai:tr.ai,w:tr.info(tr.ai).word[tr.c]||0}); } await say([x]); }catch(e){} }
+
+// ---------- the reciter's voice ----------
+let EL=null, SRC=null; const PRE_=new Map();
+const urlOf=x=>x.at?x.at:window.Rec?Rec.now(x.url):x.url;
+// the sound is opened and set to its place before it is needed, so that it comes at once
+function load(x){ if(PRE_.has(x)) return PRE_.get(x); const p=new Audio(); p.preload='auto'; p.src=urlOf(x); if(x.t0>0.02){ const f=()=>{ try{ p.currentTime=x.t0; }catch(e){} }; p.readyState>0?f():p.addEventListener('loadedmetadata',f,{once:true}); } p.load(); PRE_.set(x,p); if(PRE_.size>6){ const k=PRE_.keys().next().value; PRE_.delete(k); } return p; }
+function hush(){ if(EL){ try{ EL.pause(); }catch(e){} EL=null; } if(SRC){ try{ SRC.stop(); }catch(e){} SRC=null; } PRE_.clear(); }
+// his full-quality file; where the phone refuses the player, or the file does not open, the copy already heard by the engine
+function one(x,r){ return new Promise(res=>{ let done=0, iv=0, guard=0; const fin=k=>{ if(done) return; done=1; clearInterval(iv); clearTimeout(guard); if(EL===p){ try{ p.pause(); }catch(e){} EL=null; } p.onended=p.onerror=null; res(k); };
+    const p=load(x), copy=()=>{ if(done) return; clearInterval(iv); clearTimeout(guard); p.onended=p.onerror=null; try{ p.pause(); }catch(e){} if(!AC||AC.state!=='running'||!x.x){ done=1; res(false); return; } const b=AC.createBuffer(1,x.x.length,SR); b.copyToChannel(x.x,0); const s=AC.createBufferSource(); s.buffer=b; s.connect(AC.destination); done=1; SRC=s; s.onended=()=>{ if(SRC===s) SRC=null; res(true); }; s.start(); log('copy'); };
+    EL=p; p.volume=1; p.onended=()=>fin(true); p.onerror=copy; const go=()=>{ if(done||r!==run) return fin(false); watch(); p.play().then(()=>{ log('sound',{x:x.k,t0:x.t0,t1:x.t1}); },copy); };
+    const watch=()=>guard=setTimeout(()=>{ if(p.currentTime<=x.t0+0.02) copy(); },2500);
+    iv=setInterval(()=>{ if(r!==run) return fin(false); if(x.t1==null) return; const l=x.t1-p.currentTime; if(l<0.09) p.volume=Math.max(0,l/0.09); if(l<=0) fin(true); },20);
+    if(p.readyState>=2&&!p.seeking) go(); else { let n=0; const w=setInterval(()=>{ if(done){ clearInterval(w); return; } if(p.readyState>=2&&!p.seeking){ clearInterval(w); go(); } else if(++n>50){ clearInterval(w); x.x&&AC&&AC.state==='running'?copy():go(); } },50); } }); }
+async function say(X,each){ const r=run; talking++; let ok=true; try{ if(window.SessRec&&SessRec.hold) SessRec.hold(true); for(let i=0;i<X.length;i++){ if(r!==run){ ok=false; break; } let x=X[i]; if(typeof x==='function') x=await x(); if(r!==run){ ok=false; break; } if(each) each(i); ok=await one(x,r); if(!ok) break; } }
+  catch(e){ log('fail',{m:String(e&&e.message||e)}); ok=false; } finally{ if(r===run){ let lt=0; try{ lt=Math.min(400,1000*(AC&&AC.outputLatency||0)); }catch(e){} deaf=now()+330+lt; talking=0; lastV=lastH=deaf; empty=false; setTimeout(()=>{ if(window.SessRec&&SessRec.hold) SessRec.hold(false); },340+lt); } } log('said',{ok}); return ok; }
+
+// where there is no approved recitation, or no sound: the words are written for a moment
+let boxT=0; function box(h){ let b=$('fthS'); if(!b){ if(!h) return; css(); b=document.createElement('div'); b.id='fthS'; b.setAttribute('role','status'); document.body.append(b); } clearTimeout(boxT); b.innerHTML=h; b.hidden=!h; if(h) boxT=setTimeout(()=>box(''),5000); }
+function show(p,w1){ box(esc(p.a.u.split(' ').slice(p.w,w1+1).join(' '))); log('shown'); }
+
+// ---------- the follower is set at a place that the program itself chose ----------
+async function from(ai,w,last){ hold++; const r=run; try{ while(L&&L.busy) await wait(30); if(!L||r!==run) return false; const tr=L.tr, A=C().ayat(); for(let i=ai;i<=last;i++) C().unsee(A[i].s+':'+A[i].a); const I=tr.info(ai); let g=w?I.word.indexOf(w):0; if(g<0) g=0; tr.trackFrom(ai,g,tr.stream.end); tr.gone=null; at=ai+'/'+g; tries=0; bowed=false; RCH=null; lastV=lastH=now(); empty=false; return true; } finally{ hold--; } }
+// true when the last ayah was finished, false when he passed on by hand or stopped
+function heard(ai,frm){ return new Promise(res=>{ if(WAIT) WAIT.res(false); WAIT={ai,from:frm,res}; }); }
+async function live(mode){ unlock(); if(L) MODE=mode; else { MODE=mode; if(mode==='salah') dark(true); await C().startLive(); for(let i=0;i<20&&!L;i++) await wait(50); } if(!L){ MODE=''; dark(false); return false; } if(mode==='salah') dark(true); else if(mode!=='free'&&$('lst')) $('lst').textContent='';   // «اقرأ من أي موضع» is not for him here
+  return true; }
+
+// ---------- 2. التلقين ----------
+let HID=false; const cover=h=>{ if(!S.hide||C().hidden()===h) return; C().toggleHide(); HID=h; }, uncover=()=>{ if(HID&&C().hidden()) C().toggleHide(); HID=false; };
+async function talqin(i0,i1){ const A=C().ayat(); if(!(await live('talqin'))) return; const r=run, ok=()=>r===run&&MODE==='talqin', n=S.step; let g0=i0, k=0;
+  const whole=async(a,b)=>{ if(!ok()) return; bar('اقرأ المقطع كله',true); cover(true); if(!(await say([()=>piece(a,0,Math.min(2,A[a].u.split(' ').length-1))]))&&!ok()) return; if(!(await from(a,0,b))) return; STUCK=true; await heard(b,a); };
+  for(let s=i0;s<=i1&&ok();s+=n){ const e=Math.min(i1,s+n-1);
+    for(let t=1;t<=S.times&&ok();t++){ STUCK=false; const speak=async()=>{ bar('استمع إلى القارئ'); cover(false); for(let i=s;i<=e;i++) HELP.set(A[i].s+':'+A[i].a,Date.now()); const L0=[]; for(let i=s;i<=e;i++) L0.push(()=>{ if(i<e) piece(A.indexOf(A[i+1])).then(load,()=>{}); return piece(i); }); return say(L0,j=>C().select(A[s+j],true)); };
+      if(!(await speak())){ if(!ok()) return; bar('تعذَّر إحضار صوت القارئ. تأكَّد من الاتصال، ثم اضغط «أعد القارئ».'); }
+      for(;;){ if(!ok()) return; C().select(A[s],true); cover(true); if(S.times>1) bar('أعِد: المرة '+AR(t)+' من '+AR(S.times),true); else bar('أعِد ما سمعت',true); if(!(await from(s,0,e))) return; AGAIN=false; const d=await heard(e,s); if(!ok()) return; if(!d&&AGAIN){ await speak(); continue; } break; } }
+    k++; if(ok()&&(k%3===0||e===i1)&&e-g0+1>n){ await whole(g0,e); g0=e+1; } }
+  if(ok()){ log('done'); C().stopLive(); } }
+let AGAIN=false, STUCK=false, HLP=null;
+function bar(t,btn){ let b=$('fthB'); if(!b){ if(!t) return; css(); b=document.createElement('div'); b.id='fthB'; document.body.append(b); b.onclick=e=>{ const x=e.target.closest('[data-f]'); if(!x) return; if(x.dataset.f==='end') C().stopLive(); else if(WAIT){ AGAIN=x.dataset.f==='again'; const w=WAIT; WAIT=null; w.res(false); } }; }
+  b.hidden=!t; document.body.classList.toggle('fthb',!!t); if(t) b.innerHTML='<span role="status">'+t+'</span><div>'+(btn?'<button data-f="again">أعد القارئ</button><button data-f="next">التالي</button>':'')+'<button data-f="end">إنهاء</button></div>'; }
+
+// ---------- 4. الاختبار: the reciter opens the place, he goes on; done() when the last ayah of the question is over ----------
+async function ask(ai,l,done,help){ HLP=help||null; const A=C().ayat(), a=A[ai], n=a.u.split(' ').length; if(!(await live('test'))) return false; const r=run; let w=n>=5?3:Math.floor(n/2);
+  const ok=n===1&&ai>0&&A[ai-1].s===a.s?await say([()=>piece(ai-1)]):await say([()=>piece(ai,0,Math.max(0,w-1))]); if(n===1) w=0; if(r!==run) return false; if(!ok){ show({a,w:0},Math.max(0,w-1)); w=0; } if(!(await from(ai,w,ai+l-1))) return false;
+  const d=await heard(ai+l-1,ai); if(d&&r===run) done(); return true; }
+
+// ---------- 3. في الصلاة ----------
+function dark(on){ let d=$('fthD'); const app=window.MusahhihLib; if(!on){ if(!d) return; d.remove(); if(window.Win) Win.gone(d); try{ app&&app.immersive?app.immersive(false):document.fullscreenElement&&document.exitFullscreen().catch(()=>{}); }catch(e){} return; }
+  if(d) return; css(); d=document.createElement('div'); d.id='fthD'; d.innerHTML='<p>كبِّر واقرأ. ستُظلم الشاشة، ولا تسمع شيئًا إلا إذا نسيت، فيذكِّرك الشيخ.<br>اضغط مطوَّلًا للخروج.</p>'; document.body.append(d); setTimeout(()=>d.classList.add('off'),6000);
+  let t=0; const quit=()=>{ clearTimeout(t); if(L) C().stopLive(); else dark(false); }, up=()=>clearTimeout(t); d.addEventListener('pointerdown',()=>{ clearTimeout(t); t=setTimeout(quit,900); }); for(const k of ['pointerup','pointercancel','pointerleave']) d.addEventListener(k,up); for(const k of ['click','touchmove','contextmenu']) d.addEventListener(k,e=>{ e.preventDefault(); e.stopPropagation(); },{passive:false});
+  if(window.Win) Win.add(d,quit); try{ if(app){ app.immersive&&app.immersive(true); } else { const q=document.documentElement.requestFullscreen; q&&q.call(document.documentElement,{navigationUI:'hide'}).catch(()=>{}); } }catch(e){} }
+
+// ---------- the sheet: one screen ----------
+function css(){ if($('fthCss')) return; const s=document.createElement('style'); s.id='fthCss'; s.textContent=`
+#fthM{padding:0}#fthM .top{display:flex;justify-content:space-between;align-items:center;gap:8px}#fthM .top b{font-size:20px;color:var(--green)}#fthM .bd{padding:8px 14px 14px;color:#1d3b28}
+#fthM .g4{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fthM .g4 button{min-height:84px;border:1px solid #cfe3d6;border-radius:14px;background:#f4faf6;color:#1f5f35;padding:8px 10px;text-align:center;line-height:1.5}#fthM .g4 button[disabled]{opacity:.45}#fthM .g4 button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;background:#fff;padding:12px 8px 10px}#fthM .g4 b{display:block;font-size:19px}#fthM .fo{margin-top:10px;border:1px solid #d5dde6;border-radius:13px;padding:0 12px}#fthM .fo summary{display:flex;align-items:center;gap:8px;min-height:44px;font-size:17px;font-weight:700;color:#45566A;list-style:none;cursor:pointer}#fthM .fo summary::-webkit-details-marker{display:none}#fthM .fo summary span{flex:1}#fthM .fo summary::after{content:"";width:8px;height:8px;border:solid #5a7363;border-width:0 2px 2px 0;transform:rotate(45deg)}#fthM .fo[open] summary::after{transform:rotate(-135deg)}@media(max-height:720px){#fthM .bd:has(.fo[open]) .g4 small,#fthM .bd:has(.fo[open]) .g4 .rmzT{display:none}#fthM .bd:has(.fo[open]) .g4 button{min-height:44px;padding:6px}#fthM .r{padding:6px 0}}#fthM .g4 small{display:block;font-size:15px;color:#33443a;font-weight:400}
+#fthM .r{padding:9px 0;border-top:1px solid #e3ebe5;font-size:16px;line-height:1.5}#fthM .g4+.r{margin-top:12px}#fthM .ch{display:flex;gap:6px;margin-top:5px}#fthM .ch button{flex:1;min-width:0;min-height:42px;padding:2px 4px;border:1px solid #cfe3d6;border-radius:11px;background:#fff;color:#1f5f35;font-size:16px;font-weight:700}#fthM .ch button[aria-pressed=true]{background:#1f5f35;color:#fff}
+#fthM label.r{display:flex;gap:10px;align-items:center}#fthM label.r input{width:20px;height:20px;accent-color:#1f5f35;flex:none}#fthM select{font:inherit;min-height:42px;border:1px solid #cfe3d6;border-radius:11px;background:#fff;color:#1f5f35;padding:2px 8px;max-width:100%;flex:1;min-width:0}#fthM .s2{display:flex;gap:10px}#fthM .s2 label{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:15px}#fthM .go1{width:100%;min-height:50px;border:0;border-radius:14px;background:#1f5f35;color:#fff;font-size:19px;font-weight:700;margin-top:8px}#fthM .no{font-size:15px;line-height:1.7;color:#7a5a12;padding:8px 0 0}
+#fthS{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bbh,96px) + 10px);z-index:62;width:max-content;max-width:min(92vw,520px);box-sizing:border-box;background:#fff;color:#1d3b28;border:1px solid #cfe3d6;border-radius:14px;padding:4px 18px 8px;-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:27px;line-height:1.9;text-align:center;box-shadow:0 3px 14px rgba(0,0,0,.12)}
+body.fthb .dock{visibility:hidden!important}body.fthb .dock *{visibility:hidden!important}#fthB{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(5px + env(safe-area-inset-bottom));z-index:60;width:min(94vw,520px);box-sizing:border-box;background:#fff;color:#1f5f35;border:1px solid #cfe3d6;border-radius:14px;padding:3px 8px 6px;box-shadow:0 1px 8px rgba(0,0,0,.1);font-size:16px;font-weight:700;text-align:center;line-height:1.5}#fthB div{display:flex;gap:8px;margin-top:2px}#fthB button{flex:1;min-height:40px;border:1px solid #cfe3d6;border-radius:11px;background:#f4faf6;color:#1f5f35;font-size:16px;font-weight:700}#fthB[hidden],#fthS[hidden]{display:none}
+#fthD{position:fixed;inset:0;z-index:2147483000;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:center}#fthD p{color:#8a8a8a;font-size:19px;line-height:2;text-align:center;margin:0 24px;transition:none}#fthD.off p{visibility:hidden}`; document.head.append(s); }
+const chips=(k,L0,v)=>'<div class="ch" data-k="'+k+'">'+L0.map(([x,t])=>'<button type="button" data-v="'+x+'" aria-pressed="'+(x===v)+'">'+t+'</button>').join('')+'</div>';
+function dlg(){ css(); let d=$('fthM'); if(d) return d; d=document.createElement('dialog'); d.className='idx wd'; d.id='fthM'; d.setAttribute('aria-label','تسميع بلا لمس'); document.body.append(d); d.addEventListener('click',tap); d.addEventListener('change',chg); return d; }
+const head=(t,b)=>'<div class="top">'+(b?'<button data-f="home">رجوع</button>':'')+'<b>'+t+'</b><button data-f="x">إغلاق</button></div>';
+function open(){ const d=dlg(); let sel='', late=false; try{ sel=hasRec()?C().cmp().options():''; }catch(e){} try{ late=window.Phone&&Phone.mode()!=='live'; }catch(e){}
+  /* four things at the first look, an icon and a few plain words each; the rest behind one line (his words Dec 25: «مش فاهم دي خالص») */
+  const tile=(f,ic,t,w,off)=>'<button data-f="'+f+'"'+(off?' disabled':'')+'>'+Rmz.chip(ic,null,50)+'<b>'+t+'</b><small>'+w+'</small></button>', SECS=[[3,'٣ ثوانٍ'],[5,'٥ ثوانٍ'],[8,'٨ ثوانٍ'],[12,'١٢ ثانية'],[0,'لا يساعد']];
+  d.innerHTML=head('تسميع بلا لمس')+'<div class="bd">'+(window.Sharh?Sharh.btn('fath'):'')+'<div class="g4">'+tile('free','mic','سمِّع','اقرأ، وإن نسيت أكمل لك الشيخ')+tile('talqin','repeat','التلقين','يقرأ الشيخ، وتعيد بعده',!sel)+tile('salah','salah','في الصلاة','شاشة مظلمة، ولا صوت إلا إذا نسيت',!sel)+tile('test','test','الاختبار','يبدأ الشيخ، وتكمل أنت')+'</div>'
+    +'<details class="fo"><summary>'+Rmz.svg('tune',null,24)+'<span>الخيارات</span></summary><div class="r">يساعدك الشيخ إذا سكتَّ'+chips('sec',SECS,S.sec)+'</div>'
+    +(sel?'<label class="r">الشيخ <select data-rec>'+sel+'</select></label>':'')
+    +'<label class="r"><input type="checkbox" data-c="all"'+(S.all?' checked':'')+'>'+Rmz.svg('reciters',null,24)+'<span>ساعدني إذا نسيت، في كل تسميع</span></label>'
+    +'<label class="r"><input type="checkbox" data-c="fix"'+(S.fix?' checked':'')+'>'+Rmz.svg('onerr',null,24)+'<span>أسمعني الصواب إذا أخطأت</span></label></details>'
+    +(sel?'':'<div class="no">لا توجد ختمة معتمدة برواية '+esc(C().riwName())+' حتى الآن، فإذا سكتَّ كُتب لك ما بعد وقوفك. والتلقين والصلاة ينتظران ختمة بها.</div>')
+    +(late?'<div class="no">هاتفك يصحّح بعد القراءة، فقد تتأخر المساعدة.</div>':'')+'</div>'; if(!d.open) d.showModal(); }
+const AYA=n=>n===1?'آية':n===2?'آيتان':AR(n)+' آيات';
+function openTalqin(){ const d=dlg(), c=C(), P=c.ayahsOfPage(c.page()).filter(x=>x.s>0), s0=c.sel(), a0=s0&&s0.s>0&&P.includes(s0)?s0:P[0], SU=c.ayat().filter(x=>x.s===a0.s), pe=P.filter(x=>x.s===a0.s).pop();
+  const op=(v,to)=>SU.map(x=>'<option value="'+x.a+'"'+(x===v?' selected':'')+'>'+AR(x.a)+(to&&x===pe?' (آخر الصفحة)':to&&x===SU[SU.length-1]?' (آخر السورة)':'')+'</option>').join('');
+  d.innerHTML=head('التلقين',true)+'<div class="bd" data-s="'+a0.s+'"><div class="r" style="border:0">سورة '+esc(c.D().names[a0.s-1])+'<div class="s2"><label>من الآية<select data-t="a">'+op(a0)+'</select></label><label>إلى الآية<select data-t="b">'+op(pe,1)+'</select></label></div></div>'
+    +'<div class="r">يقرأ القارئ في كل مرة'+chips('step',[1,2,3,5].map(n=>[n,AYA(n)]),S.step)+'</div><div class="r">وتعيدها'+chips('times',[[1,'مرة'],[2,'مرتين'],[3,'٣ مرات'],[5,'٥ مرات']],S.times)+'</div>'
+    +'<label class="r"><input type="checkbox" data-c="hide"'+(S.hide?' checked':'')+'><span>أخفِ النص حين أعيد</span></label><button class="go1" data-f="tgo">ابدأ التلقين</button></div>'; }
+function chg(e){ const t=e.target; if(t.dataset.c){ S[t.dataset.c]=t.checked; save(); } else if(t.matches('[data-rec]')) C().cmp().pick(t.value); else if(t.dataset.t==='a'){ const b=$('fthM').querySelector('[data-t=b]'); if(+b.value<+t.value) b.value=t.value; } else if(t.dataset.t==='b'){ const a=$('fthM').querySelector('[data-t=a]'); if(+a.value>+t.value) a.value=t.value; } }
+async function tap(e){ const d=$('fthM'); if(e.target===d){ d.close(); return; } const b=e.target.closest('button'); if(!b) return; const ch=b.closest('[data-k]'); if(ch){ S[ch.dataset.k]=+b.dataset.v; save(); ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); return; }
+  const f=b.dataset.f; if(f==='x') d.close(); else if(f==='home') open(); else if(f==='talqin') openTalqin(); else if(f==='test'){ d.close(); Adawat.openTest(); }
+  else if(f==='free'||f==='salah'){ d.close(); start(f); }
+  else if(f==='tgo'){ const s=+d.querySelector('[data-s]').dataset.s, A=C().ayat(), i=x=>A.findIndex(y=>y.s===s&&y.a===+d.querySelector('[data-t='+x+']').value); const p=[i('a'),i('b')]; d.close(); talqin(...p); } }
+const start=m=>live(m);
+// no tone and no tremor in prayer
+if(typeof Himma!=='undefined'&&Himma.mistake){ const m0=Himma.mistake; Himma.mistake=()=>{ if(MODE!=='salah') m0(); }; }
+// in the settings, first of «التسميع والتصحيح»; a long press on the microphone opens it too
+{ const g=document.querySelector('#toolsD .tgrid'); if(g){ const b=document.createElement('button'); b.type='button'; b.id='fthO'; b.textContent='تسميع بلا لمس'; b.onclick=()=>setTimeout(open,0); g.append(b); }
+  const f=$('fab'); if(f){ let t=0, big=0; f.addEventListener('pointerdown',()=>{ big=0; clearTimeout(t); t=setTimeout(()=>{ if(!C().isLive()){ big=1; open(); } },650); }); for(const k of ['pointerup','pointerleave','pointercancel']) f.addEventListener(k,()=>clearTimeout(t)); f.addEventListener('click',e=>{ if(big){ big=0; e.preventDefault(); e.stopImmediatePropagation(); } },true); f.addEventListener('contextmenu',e=>e.preventDefault()); } }
+return {hear,holds,step,wrong,begin,end,helped,open,start,talqin,ask,mode:()=>MODE,set:o=>{ Object.assign(S,o); save(); },state:()=>({wait:WAIT&&{from:WAIT.from,ai:WAIT.ai},MODE,talking,tries,bowed,place:L&&place()&&{ai:place().ai,w:place().w}}),upto};
+})();

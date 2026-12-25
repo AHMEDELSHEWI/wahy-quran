@@ -21,9 +21,10 @@ window.Tadabbur = (() => {
     try { const c = await caches.open(CACHE); res = await c.match(URL_); if (!res) { const r = await fetch(URL_); if (!r.ok) throw new Error('http ' + r.status); await c.put(URL_, r.clone()); res = r; } }
     catch (e) { if (!res) { const r = await fetch(URL_); if (!r.ok) throw e; res = r; } }
     if (onp) onp('جارٍ فتح الوقفات…');
-    const buf = await res.arrayBuffer();
+    const buf = await res.arrayBuffer(), u = new Uint8Array(buf); if (u[0] !== 0x1f || u[1] !== 0x8b) return new TextDecoder().decode(buf);
+    if (typeof DecompressionStream === 'undefined') throw new Error('old');
     try { return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
-    catch (e) { return new TextDecoder().decode(buf); }
+    catch (e) { try { await (await caches.open(CACHE)).delete(URL_); } catch (x) {} throw e; }
   }
   // حروف العرض المتصلة (ﻟﻮ) إلى حروفها العادية، وتنظيف المسافات
   const clean = s => String(s || '').replace(/[\uFB50-\uFDFF\uFE70-\uFEFF]+/g, m => m.normalize('NFKC')).replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
@@ -58,7 +59,7 @@ window.Tadabbur = (() => {
 
   // ---------- العرض ----------
   const CSS = `
-.tdb .ay{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:23px;line-height:2;color:var(--ink);background:#f7fbf8;border:1px solid #dbeadf;border-radius:12px;padding:8px 12px;margin:4px 0 10px}
+.tdb .ay{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:26px;line-height:2;color:var(--ink);background:#f7fbf8;border:1px solid #dbeadf;border-radius:12px;padding:8px 12px;margin:4px 0 10px}
 .tdb .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .tdb .chips button{font:inherit;font-size:15px;padding:6px 12px;border-radius:20px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35}
 .tdb .chips button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
@@ -90,16 +91,18 @@ window.Tadabbur = (() => {
 .tdb .row input[type=search]{font:inherit;font-size:17px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;flex:1 1 200px}
 .tdb .pl{border-bottom:1px solid var(--line);padding:9px 2px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
 .tdb .pl b{font-weight:600}
+.tdb .pgx .pl{padding:3px 2px;min-height:38px;align-items:center}.tdb .two .pgx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}.tdb details>div{padding:0 10px 6px}.tdb .two2{flex-wrap:nowrap}.tdb .two2 .sec{flex:1 1 0;padding:5px 8px;font-size:15px;line-height:1.4}
 .tdb mark{background:#fff2c2;color:inherit;border-radius:4px}`;
   let styled = false;
   function style() { if (styled) return; styled = true; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); try { window.Adawat && Adawat.style && Adawat.style(); } catch (e) {} }
   function dialog() { style(); let d = document.getElementById('tdbD');
     if (!d) { d = document.createElement('dialog'); d.id = 'tdbD'; d.className = 'idx wd adw tdb'; d.setAttribute('aria-label', 'وقفات وتدبر');
       d.innerHTML = '<div class="top"><b>وقفات وتدبر</b><button class="x">إغلاق</button></div><div class="bd"></div>';
-      d.querySelector('.x').onclick = () => d.close(); document.body.appendChild(d); d.addEventListener('click', onClick); d.addEventListener('close', () => { for (const v of d.querySelectorAll('video')) stop(v); }); }
+      d.querySelector('.x').onclick = () => d.close(); document.body.appendChild(d); d.addEventListener('click', onClick); d.addEventListener('close', () => { keepMine(); for (const v of d.querySelectorAll('video')) stop(v); }); }
     return d; }
   function show(d) { try { if (!d.open) d.showModal(); } catch (e) { d.setAttribute('open', ''); } d.querySelector('.bd').scrollTop = 0; }
-  const NUM = n => n === 1 ? 'وقفة واحدة' : n === 2 ? 'وقفتان' : n <= 10 ? AR(n) + ' وقفات' : AR(n) + ' وقفة';
+  const NUM = n => n === 1 ? 'وقفة واحدة' : n === 2 ? 'وقفتان' : AR(n) + (n % 100 >= 3 && n % 100 <= 10 ? ' وقفات' : ' وقفة'), AYN = n => AR(n) + (n % 100 >= 3 && n % 100 <= 10 ? ' آيات' : ' آية');
+  const failBox = e => '<div class="anote">' + (e && e.message === 'old' ? 'يحتاج هذا القسم إلى تحديث ' + (window.MusahhihLib ? 'Android System WebView من المتجر' : 'المتصفح') + '.' : 'تعذّر تنزيل الوقفات الآن. تأكد من الاتصال بالإنترنت.<br><button type="button" class="sec" style="margin-top:8px" data-t="again">أعد المحاولة</button>') + '</div>';
   const name = s => (C() && C().D().names[s - 1]) || '';
   const place = (s, a) => 'سورة ' + name(s) + '، الآية ' + AR(a);
   const FAV = 'mus.tadFav';
@@ -160,12 +163,14 @@ window.Tadabbur = (() => {
   let CUR = null; // {a, cat, shown}
   const tadarusLink = () => /android/i.test(navigator.userAgent) ? 'https://play.google.com/store/apps/details?id=com.tadarose_quran' : 'https://apps.apple.com/app/id1409992825';
   const wfoot = () => '<div class="src">كلمات وجدان العلي منقولة من موقع «كلم الطيب»، ومقاطعه من «الطريق إلى الله» وأرشيف الإنترنت بلا إعلانات، وما لا يوجد إلا في يوتيوب يُفتح في تطبيقه. وتحتاج المقاطع إلى الإنترنت. ولا يُذكر عند الآية إلا ما ذكرها هو فيه أو كانت عنوان المقطع.</div>';
-  function foot() { return IDX ? '<div class="src">المصدر: «الموسوعة القرآنية» (Quranpedia) من مركز أصول، نسخة بياناتها ' + esc(VERSION || '') + '، وفيها ' + AR(TOTAL) + ' وقفة وفائدة لكتّابٍ وكتبٍ مذكورة عند كل وقفة. وتعمل هنا بلا إنترنت بعد أول تنزيل.'
+  function foot() { return IDX ? '<div class="src">المصدر: «الموسوعة القرآنية» من مركز أصول، نسخة بياناتها ' + esc(VERSION || '') + '، وفيها ' + AR(TOTAL) + ' وقفة وفائدة لكتّابٍ وكتبٍ مذكورة عند كل وقفة. وتعمل هنا بلا إنترنت بعد أول تنزيل.'
     + '<br>ولتطبيق «تدارس القرآن» وقفاتٌ أخرى يكتبها قرّاؤه ولا يتيح نسخها، فيمكنك فتحه من هنا: <a target="_blank" rel="noopener" href="' + tadarusLink() + '">تطبيق تدارس القرآن</a>.</div>' : ''; }
+  function setMine(a, v) { try { if (window.Adawat && Adawat.setNote) Adawat.setNote(a, v); else { const M = LS.get('mus.marks', {}), k = a.s + ':' + a.a; M[k] = Object.assign(M[k] || { t: Date.now() }, { note: v.trim(), t: Date.now() }); LS.set('mus.marks', M); } } catch (er) {} }
+  function keepMine() { const t = document.getElementById('tdbMine'), a = t && C().idx()[t.dataset.ak]; if (a && t.value.trim() !== ((LS.get('mus.marks', {})[t.dataset.ak] || {}).note || '').trim()) setMine(a, t.value); }
   function mine(a) { const M = LS.get('mus.marks', {}), o = M[a.s + ':' + a.a] || {};
-    return '<div class="mine"><h3 style="color:var(--green);margin:14px 0 6px">تدبّري لهذه الآية</h3><textarea rows="3" id="tdbMine" placeholder="اكتب ما وقفت عنده في هذه الآية…">' + esc(o.note || '') + '</textarea>'
+    return '<div class="mine"><h3 style="color:var(--green);margin:14px 0 6px">تدبّري لهذه الآية</h3><textarea rows="3" id="tdbMine" data-ak="' + a.s + ':' + a.a + '" placeholder="اكتب ما وقفت عنده في هذه الآية…">' + esc(o.note || '') + '</textarea>'
       + '<div class="row"><button class="sec" type="button" data-t="mine">احفظ تدبّري</button><span class="small" id="tdbMineOk"></span></div><div class="small">يُحفظ على جهازك، ويظهر أيضًا في «العلامات والملاحظات» وفي الموسوعة.</div></div>'; }
-  function render() { const d = dialog(), b = d.querySelector('.bd'), a = CUR.a, L = all(a.s + ':' + a.a);
+  function render() { keepMine(); const d = dialog(), b = d.querySelector('.bd'), a = CUR.a, L = all(a.s + ':' + a.a);
     const cats = ORDER.filter(c => L.some(x => x.c === c)).concat([...new Set(L.map(x => x.c))].filter(c => !ORDER.includes(c)));
     if (CUR.cat == null || !cats.includes(CUR.cat)) CUR.cat = cats[0];
     const sel = L.filter(x => x.c === CUR.cat), N = Math.min(sel.length, CUR.shown);
@@ -173,43 +178,54 @@ window.Tadabbur = (() => {
     if (!L.length) h += !IDX ? '' : '<div class="anote">لا وقفات لهذه الآية في المصدر بعد. ويمكنك أن تكتب تدبّرك أنت أدناه.</div>';
     else h += '<div class="chips">' + cats.map(c => '<button type="button" data-cat="' + c + '" aria-pressed="' + (c === CUR.cat) + '">' + esc(CAT[c] || 'أخرى') + ' (' + AR(L.filter(x => x.c === c).length) + ')</button>').join('') + '</div>'
       + cardsOf(sel.slice(0, N), a.s + ':' + a.a) + (N < sel.length ? '<div class="row"><button class="sec" type="button" data-t="more">اعرض المزيد (' + AR(sel.length - N) + ')</button></div>' : '');
-    if (!IDX) h += CUR.fail ? '<div class="anote">تعذّر تنزيل بقية الوقفات الآن. تأكد من الاتصال بالإنترنت، ثم أعد المحاولة.</div>' : '<div class="small" id="tdbLd">جارٍ تنزيل بقية الوقفات أول مرة (نحو ١٠ ميغابايت)، ثم تبقى على جهازك…</div>';
+    if (!IDX) h += CUR.fail ? failBox(CUR.fail).replace('تنزيل الوقفات', 'تنزيل بقية الوقفات') : '<div class="small" id="tdbLd">جارٍ تنزيل بقية الوقفات أول مرة (نحو ١٠ ميغابايت)، ثم تبقى على جهازك…</div>';
     h += mine(a) + '<div class="row"><button class="sec" type="button" data-t="prev">الآية السابقة</button><button class="sec" type="button" data-t="next">الآية التالية</button></div>' + (CUR.cat === WC ? wfoot() : foot());
     b.innerHTML = h; pages(b); }
-  async function open(a, cat) { if (!a) return; const d = dialog(), b = d.querySelector('.bd'); CUR = { a, cat: cat == null ? null : cat, shown: 15 }; d.querySelector('.top b').textContent = 'وقفات وتدبر'; const me = CUR; await wload(); if (CUR !== me) return;
+  async function open(a, cat) { if (!a) return; keepMine(); const d = dialog(), b = d.querySelector('.bd'); CUR = { a, cat: cat == null ? null : cat, shown: 15 }; d.querySelector('.top b').textContent = 'وقفات وتدبر'; const me = CUR; await wload(); if (CUR !== me) return;
     /* كلمات وجدان العلي على الجهاز، فتظهر فورًا وتُنزَّل بقية الوقفات وراءها، ولا يُعاد الرسم فوق مقطع يعمل أو تدبّر يُكتب */
-    if (!IDX && WJ.has(a.s + ':' + a.a)) { render(); show(d); const again = () => { if (CUR !== me || !d.open || d.querySelector('video') || document.activeElement && document.activeElement.id === 'tdbMine') return; const y = b.scrollTop; render(); b.scrollTop = y; }; load().then(again, () => { me.fail = 1; again(); }); return; }
+    if (!IDX && WJ.has(a.s + ':' + a.a)) { render(); show(d); const again = () => { if (CUR !== me || !d.open || d.querySelector('video') || document.activeElement && document.activeElement.id === 'tdbMine') return; const y = b.scrollTop; render(); b.scrollTop = y; }; load().then(again, e => { me.fail = e || 1; again(); }); return; }
     if (!IDX) { b.innerHTML = '<div class="small" id="tdbLd">جارٍ تنزيل الوقفات أول مرة (نحو ١٠ ميغابايت)، ثم تبقى على جهازك وتعمل بلا إنترنت…</div>'; show(d);
-      try { await load(t => { const x = document.getElementById('tdbLd'); if (x) x.textContent = t; }); } catch (e) { b.innerHTML = '<div class="anote">تعذّر تنزيل الوقفات الآن. تأكد من الاتصال بالإنترنت، ثم أعد المحاولة.</div>' + mine(a); return; } }
+      try { await load(t => { const x = document.getElementById('tdbLd'); if (x) x.textContent = t; }); } catch (e) { if (CUR === me) b.innerHTML = failBox(e) + mine(a); return; }
+      if (CUR !== me || !d.open) return; }   /* أُغلقت النافذة في أثناء التنزيل: لا تُفتح من نفسها */
     render(); show(d); }
   function step(dir) { const c = C(), ay = c.ayat(), i = ay.indexOf(CUR.a) + dir; if (i < 0 || i >= ay.length || ay[i].s === 0) return; try { c.select(ay[i], true); } catch (e) {} if (!IDX) { open(ay[i], CUR.cat); return; } CUR = { a: ay[i], cat: CUR.cat, shown: 15 }; render(); dialog().querySelector('.bd').scrollTop = 0; }
   // صفحة كاملة: آيات الصفحة بعدد وقفاتها، والبحث في الوقفات كلها، والمحفوظة
   /* السور كلها في شاشة واحدة بلا تمرير، ثم آيات السورة المختارة أو المقاطع المرئية مكانها */
-  function openWijdan(sel) { const d = dialog(), b = d.querySelector('.bd'); CUR = null; d.querySelector('.top b').textContent = 'تدبرات وجدان العلي';
+  function openWijdan(sel) { keepMine(); const d = dialog(), b = d.querySelector('.bd'); CUR = null; d.querySelector('.top b').textContent = 'تدبرات وجدان العلي';
     const K = [...WJ].map(([k, L]) => { const [s, a] = k.split(':').map(Number); return { k, s, a, v: L.some(x => x.v) }; }).sort((p, q) => p.s - q.s || p.a - q.a), V = K.filter(x => x.v);
     const ay = (x, nm) => '<button type="button" data-wk="' + x.k + '"' + (x.v ? ' class="vid">▶ ' : '>') + (nm ? esc(name(x.s)) + ' ' : '') + AR(x.a) + '</button>';
     let h;
     if (sel) h = '<div class="row"><button class="sec" type="button" data-t="wij">‹ كل السور</button><b style="color:#1f5f35">' + (sel === 'v' ? 'الآيات التي لها مقطع مرئي' : 'سورة ' + esc(name(+sel)) + '، اختر الآية') + '</b></div><div class="wsur">' + (sel === 'v' ? V.map(x => ay(x, 1)) : K.filter(x => x.s === +sel).map(x => ay(x))).join('') + '</div>';
-    else h = '<div class="row"><button class="play" type="button" style="font:inherit" data-ws="v">▶ المقاطع المرئية (' + AR(V.length) + ')</button><span class="small">أو اختر السورة (' + AR(K.length) + ' آية)</span></div><div class="wgrid">'
+    else h = '<div class="row"><button class="play" type="button" style="font:inherit" data-ws="v">▶ المقاطع المرئية (' + AR(V.length) + ')</button><span class="small">أو اختر السورة (' + AYN(K.length) + ')</span></div><div class="wgrid">'
       + [...new Set(K.map(x => x.s))].map(s => '<button type="button" data-ws="' + s + '">' + esc(name(s)) + '</button>').join('') + '</div>';
     b.innerHTML = h + (sel ? wfoot() : ''); show(d); }
-  async function openPage() { const d = dialog(), b = d.querySelector('.bd'), c = C(); d.querySelector('.top b').textContent = 'وقفات وتدبر'; CUR = null; await wload();
+  const part = (id, t, on) => '<details class="durS" name="tdbP" id="' + id + '"' + (on ? ' open' : '') + '><summary>' + t + '</summary><div></div></details>';
+  async function openPage() { keepMine(); let bad = null; const d = dialog(), b = d.querySelector('.bd'), c = C(); d.querySelector('.top b').textContent = 'وقفات وتدبر'; CUR = null; await wload();
     if (!IDX) { b.innerHTML = '<div class="small" id="tdbLd">جارٍ تنزيل الوقفات أول مرة (نحو ١٠ ميغابايت)، ثم تبقى على جهازك وتعمل بلا إنترنت…</div>'; show(d);
-      try { await load(t => { const x = document.getElementById('tdbLd'); if (x) x.textContent = t; }); } catch (e) { b.innerHTML = '<div class="anote">تعذّر تنزيل الوقفات الآن. تأكد من الاتصال بالإنترنت، ثم أعد المحاولة.</div>'; return; } }
+      try { await load(t => { const x = document.getElementById('tdbLd'); if (x) x.textContent = t; }); } catch (e) { bad = e || 1; } if (CUR || !d.open || !document.getElementById('tdbLd')) return; }
     const p = c.page(), A = c.ayahsOfPage(p).filter(a => a.s > 0);
-    let h = '<div class="row"><input type="search" id="tdbQ" placeholder="ابحث في الوقفات كلها (مثل: الصبر، الدعاء، الأم)"><button class="sec" type="button" data-t="find">ابحث</button></div><div id="tdbR"></div>' + (WJ.size ? '<div class="row"><button class="sec" type="button" data-t="wij">تدبرات وجدان العلي ومقاطعه (' + AR(WJ.size) + ' آية)</button></div>' : '')
-      + (window.Munim ? '<div class="row"><button class="sec" type="button" data-t="mun">دروس د. أحمد عبد المنعم</button></div>' : '')
-      + '<h3 style="color:var(--green);margin:12px 0 6px">آيات هذه الصفحة (' + AR(p) + ')</h3>'
-      + A.map(a => { const n = all(a.s + ':' + a.a).length; return '<div class="pl" data-k="' + a.s + ':' + a.a + '"><span><b>' + esc(name(a.s)) + ' ' + AR(a.a) + '</b> <span class="small">' + esc(a.u.split(' ').slice(0, 5).join(' ')) + '…</span></span><span class="small">' + (n ? NUM(n) : 'لا وقفات') + '</span></div>'; }).join('');
-    const F = favs(); if (F.length) h += '<h3 style="color:var(--green);margin:14px 0 6px">وقفاتك المحفوظة (' + AR(F.length) + ')</h3>' + F.slice().reverse().map(f => '<div class="pl" data-k="' + f.k + '" data-fid="' + f.id + '"><span>' + esc(f.t) + '</span><span class="small">' + esc((C().idx()[f.k] ? name(C().idx()[f.k].s) + ' ' + AR(C().idx()[f.k].a) : f.k)) + '</span></div>').join('');
-    b.innerHTML = h + foot(); show(d);
-    const q = b.querySelector('#tdbQ'); q.onkeydown = e => { if (e.key === 'Enter') find(q.value); }; }
-  function find(q) { const r = document.getElementById('tdbR'); if (!r) return; const nq = norm(q); if (nq.length < 2) { r.innerHTML = ''; return; } const W = nq.split(' ');
+    let h = (bad ? failBox(bad) : '<div class="row"><input type="search" id="tdbQ" placeholder="ابحث في الوقفات كلها (مثل: الصبر، الدعاء، الأم)"><button class="sec" type="button" data-t="find">ابحث</button></div><div id="tdbR"></div>') + '<div id="tdbL"><div class="row two2">' + (WJ.size ? '<button class="sec" type="button" data-t="wij">تدبرات وجدان العلي ومقاطعه (' + AYN(WJ.size) + ')</button>' : '')
+      + (window.Munim ? '<button class="sec" type="button" data-t="mun">دروس د. أحمد عبد المنعم</button>' : '') + '</div>'
+      + part('tdbA', 'آيات الصفحة ' + AR(p) + (A.length > 8 ? '، وعدد وقفات كل آية' : ''), 1);
+    /* كل قائمة في شاشة واحدة: الآيات الكثيرة في عمودين، وما زاد فبزر «التالية» */
+    const two = A.length > 8, sn = !two || new Set(A.map(a => a.s)).size > 1;
+    const rowA = a => { const n = all(a.s + ':' + a.a).length, W = a.u.split(' '); let i = 0, l = 0; while (i < W.length && (l += Adawat.bare(W[i])) <= (two ? sn ? 9 : 14 : 24)) i++; i = i || 1;
+      return '<div role="button" class="pl" data-k="' + a.s + ':' + a.a + '"><span><b>' + (sn ? esc(name(a.s)) + ' ' : '') + AR(a.a) + '</b> <span class="small">' + esc(W.slice(0, i).join(' ')) + (i < W.length ? '…' : '') + '</span></span><span class="small">' + (two ? n || IDX ? AR(n) : '' : n ? NUM(n) : IDX ? 'لا وقفات' : '') + '</span></div>'; };
+    const rowF = f => '<div role="button" class="pl" data-k="' + f.k + '" data-fid="' + f.id + '"><span>' + esc(f.t) + '</span><span class="small">' + esc((C().idx()[f.k] ? name(C().idx()[f.k].s) + ' ' + AR(C().idx()[f.k].a) : f.k)) + '</span></div>';
+    const F = favs().reverse(); if (F.length) h += part('tdbF', 'وقفاتك المحفوظة (' + AR(F.length) + ')');
+    b.innerHTML = h + (two ? '' : foot()) + '</div>'; show(d);
+    const lay = (id, L, row, cls) => { const x = b.querySelector('#' + id); if (!x) return; const R = x.querySelector('div'); R.className = cls || ''; x.ontoggle = () => { R.innerHTML = ''; if (!x.open) return; for (const o of b.querySelectorAll('details')) if (o !== x) o.open = false; b.refit = x._rf = Adawat.pager(d, R, L, row); }; if (x.open) x.ontoggle(); };
+    lay('tdbA', A, rowA, two ? 'two' : ''); lay('tdbF', F, rowF);
+    const q = b.querySelector('#tdbQ'); if (q) q.onkeydown = e => { if (e.key === 'Enter') find(q.value); }; }
+  /* القائمة المفتوحة تُقاس من جديد كلما زاد فوقها سطر أو زال */
+  function relay() { const x = document.querySelector('#tdbL details[open]'); if (x && x._rf) { x.closest('.bd').refit = x._rf; x._rf(); } }
+  function find(q) { const r = document.getElementById('tdbR'), rest = document.getElementById('tdbL'), d = dialog(); if (!r) return; const nq = norm(q); r.innerHTML = ''; rest.hidden = false; if (nq.length < 2) { relay(); return; } const W = nq.split(' ');
     if (!KEYS) KEYS = [...new Set([...IDX.keys(), ...WJ.keys()])].sort((p, q) => { const [a, b] = p.split(':').map(Number), [c, d] = q.split(':').map(Number); return a - c || b - d; });
     const out = [], seen = new Set(); let cnt = 0;
-    for (const k of KEYS) for (const x of all(k)) { const n = x._n || (x._n = norm(x.t)); if (!W.every(w => n.includes(w))) continue; const h = n.slice(0, 120); if (seen.has(h)) continue; seen.add(h); cnt++; if (out.length < 80) out.push([k, x]); }
-    const I = C().idx(); r.innerHTML = '<div class="small" style="margin:6px 0">' + (out.length ? (cnt > 80 ? 'وجدت ' + AR(cnt) + ' وقفة فيها «' + esc(q) + '»، وهذه أول ٨٠ منها بترتيب المصحف:' : NUM(cnt) + ' فيها «' + esc(q) + '»، بترتيب المصحف:') : 'لم أجد وقفة فيها: ' + esc(q)) + '</div>'
-      + out.map(([k, x]) => { const a = I[k]; return '<div class="pl" data-k="' + k + '"><span>' + esc(x.t.length > 140 ? x.t.slice(0, 140) + '…' : x.t) + '</span><span class="small">' + (a ? esc(name(a.s) + ' ' + AR(a.a)) : k) + '</span></div>'; }).join(''); }
+    for (const k of KEYS) for (const x of all(k)) { const n = x._n || (x._n = norm(x.t)); if (!W.every(w => n.includes(w))) continue; const h = n.slice(0, 120); if (seen.has(h)) continue; seen.add(h); cnt++; out.push([k, x]); }
+    const I = C().idx(); if (!out.length) { r.innerHTML = '<div class="small" style="margin:6px 0">لم أجد وقفة فيها: ' + esc(q) + '</div>'; relay(); return; }
+    rest.hidden = true; r.innerHTML = '<div class="row"><button class="sec" type="button" data-t="unf" style="padding:5px 12px">→ رجوع</button><span class="small" style="flex:1">' + NUM(cnt) + ' فيها «' + esc(q) + '»، بترتيب المصحف</span></div>'; try { document.activeElement.blur(); } catch (e) {}
+    d.querySelector('.bd').refit = Adawat.pager(d, r, out, ([k, x]) => { const a = I[k]; return '<div role="button" class="pl" data-k="' + k + '"><span>' + esc(x.t.length > 140 ? x.t.slice(0, 140).replace(/\s+\S*$/, '') + '…' : x.t) + '</span><span class="small">' + (a ? esc(name(a.s) + ' ' + AR(a.a)) : k) + '</span></div>'; }); }
   async function shareCard(x, a) { const cv = await AyahShare.note(x.t, a, byLine(x)); cv.toBlob(bl => { if (bl) window.GiveFile(bl, 'waqfa-' + a.s + '-' + a.a + '.png', place(a.s, a.a)); }, 'image/png'); }
   function findNote(k, id) { return all(k).find(x => x.id === id); }
   function onClick(e) { const b = e.target.closest('[data-cat],[data-t],[data-wk],[data-ws],.pl'); if (!b) return;
@@ -220,17 +236,19 @@ window.Tadabbur = (() => {
     const t = b.dataset.t;
     if (t === 'more') { CUR.shown += 30; render(); return; }
     if (t === 'prev' || t === 'next') { step(t === 'next' ? 1 : -1); return; }
+    if (t === 'unf') { document.getElementById('tdbR').innerHTML = ''; document.getElementById('tdbL').hidden = false; relay(); return; }
     if (t === 'wij') { openWijdan(); return; } if (t === 'mun') { Munim.list(); return; }
     if (t === 'tpg') { const c = b.closest('.card'), o = c.querySelector('.tpgb'); if (o) { o.remove(); b.textContent = 'تفسيره للآية مصوّرًا'; return; }
       const d = document.createElement('div'), [s, y] = c.dataset.k.split(':').map(Number); d.className = 'tpgb'; c.appendChild(d); b.textContent = 'أخفِ الصورة';
       TafScan.fill(d, b.dataset.b, s, y).then(r => { if (!r && d.isConnected && !d.textContent.trim()) d.innerHTML = '<div class="small">لا موضع مستقلًّا لهذه الآية في صفحات الكتاب.</div>'; }); return; }
     if (t === 'typed') { const y = b.closest('.pgc').nextElementSibling; y.hidden = !y.hidden; b.textContent = y.hidden ? 'النص المكتوب' : 'أخفِ النص المكتوب'; return; }
     if (t === 'find') { const q = document.getElementById('tdbQ'); find(q ? q.value : ''); return; }
-    if (t === 'mine') { const v = (document.getElementById('tdbMine') || {}).value || ''; try { if (window.Adawat && Adawat.setNote) Adawat.setNote(CUR.a, v); else { const M = LS.get('mus.marks', {}), k = CUR.a.s + ':' + CUR.a.a; M[k] = Object.assign(M[k] || { t: Date.now() }, { note: v.trim(), t: Date.now() }); LS.set('mus.marks', M); } } catch (er) {} const ok = document.getElementById('tdbMineOk'); if (ok) ok.textContent = v.trim() ? 'حُفظ.' : 'حُذف.'; return; }
+    if (t === 'again') { if (CUR) open(CUR.a, CUR.cat); else openPage(); return; }
+    if (t === 'mine') { const v = (document.getElementById('tdbMine') || {}).value || ''; setMine(CUR.a, v); const ok = document.getElementById('tdbMineOk'); if (ok) ok.textContent = v.trim() ? 'حُفظ.' : 'حُذف.'; return; }
     const cd = b.closest('.card'); if (!cd) return; const k = cd.dataset.k, id = /^\d+$/.test(cd.dataset.id) ? +cd.dataset.id : cd.dataset.id, x = findNote(k, id), a = C().idx()[k]; if (!x || !a) return;
     if (t === 'play') { play(b.closest('.vbox'), x); return; }
-    if (t === 'fav') { let F = favs(); if (F.some(f => f.id === id)) F = F.filter(f => f.id !== id); else F.push({ id, k, t: x.t.length > 120 ? x.t.slice(0, 120) + '…' : x.t, ts: Date.now() }); LS.set(FAV, F); b.outerHTML = '<button type="button" data-t="fav"' + (isFav(id) ? ' class="on">★ محفوظة' : '>☆ احفظها') + '</button>'; return; }
-    if (t === 'copy') { const txt = x.t + '\n' + byLine(x) + '\n﴿' + a.u + '﴾ [' + place(a.s, a.a) + ']'; try { navigator.clipboard.writeText(txt); b.textContent = 'نُسخت'; } catch (er) {} return; }
+    if (t === 'fav') { let F = favs(); if (F.some(f => f.id === id)) F = F.filter(f => f.id !== id); else F.push({ id, k, t: x.t.length > 120 ? x.t.slice(0, 120).replace(/\s+\S*$/, '') + '…' : x.t, ts: Date.now() }); LS.set(FAV, F); b.outerHTML = '<button type="button" data-t="fav"' + (isFav(id) ? ' class="on">★ محفوظة' : '>☆ احفظها') + '</button>'; return; }
+    if (t === 'copy') { const txt = x.t + '\n' + byLine(x) + '\n﴿' + a.u + '﴾ [' + place(a.s, a.a) + ']'; const no = () => { b.textContent = 'تعذَّر النسخ'; }; try { navigator.clipboard.writeText(txt).then(() => { b.textContent = 'نُسخت ✓'; }, no); } catch (er) { no(); } return; }
     if (t === 'img') shareCard(x, a); }
   return { load, ready, forAyah, wijdan, wijBox, count, open, openPage, openWijdan: () => wload().then(() => openWijdan()) };
 })();

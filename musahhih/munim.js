@@ -37,7 +37,7 @@
     const x = document.createElement('div'); x.className = 'mp'; const lab = k && (t || k !== 4) ? 'من ' + mmss(s) : 'من أوله';
     if (l[3] || l[4]) x.appendChild(btn('▶ اسمع الشيخ، ' + lab, () => play(x, l, s, !l[3]))); else if (l[5]) x.appendChild(ytLink(l, s, lab)); else x.appendChild(l[10] ? btn('▶ شاهد مقطع الشيخ' + (l[2] ? '، ومدته ' + mmss(l[2]) : ''), () => tgShow(x, l)) : tgLink(l));
     d.appendChild(x); return d; }
-  const COUNT = n => n === 1 ? 'موضع آخر' : n === 2 ? 'موضعان آخران' : n <= 10 ? AR(n) + ' مواضع أخرى' : AR(n) + ' موضعًا آخر', BP = 5;
+  const COUNT = n => n === 1 ? 'موضع آخر' : n === 2 ? 'موضعان آخران' : n % 100 >= 3 && n % 100 <= 10 ? AR(n) + ' مواضع أخرى' : AR(n) + (n % 100 > 10 ? ' موضعًا آخر' : ' موضع آخر'), BP = 5;
   // بقية المواضع: خمسة في الشاشة، الأوضح شرحًا أولًا، وعند اختيار أحدها يُفتح وحده في مكان القائمة
   function rest(o, R, from) { o.innerHTML = ''; for (const r of R.slice(from, from + BP)) { const l = J.L[r[0]], [, t, k] = r, s = Math.max(0, t - (k ? 4 : 0)), b = btn('', () => { o.innerHTML = ''; o.appendChild(row(r)); o.appendChild(btn('‹ بقية المواضع', () => rest(o, R, from), 'mv')); }, 'ml'); b.style.margin = '6px 0 0'; b.style.display = 'block';
       b.innerHTML = '<div>' + esc(l[0]) + '</div><div class="small">' + esc([k === 2 || k === 3 ? 'يشرحها' : k === 0 ? 'من آيات الدرس' : KIND[k], l[9] ? 'مقطع قصير' : s ? 'من ' + mmss(s) : ''].filter(Boolean).join('، ')) + '</div>'; o.appendChild(b); }
@@ -55,7 +55,7 @@
   const nameOf = s => { if (NM[s]) return NM[s]; try { return window.MushafCtx.D().names[s - 1]; } catch (e) { return AR(s); } };
   const PER = 9;
   const nrm = t => String(t).replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^\u0621-\u064A\u0660-\u06690-9]+/g, ' ').trim();
-  async function list(sel, from, q) { await load(); const d = dlg(), b = d.querySelector('.bd'); from = from || 0; if (!J) b.innerHTML = '<div class="small">تعذّر تحميل القائمة الآن. أعد المحاولة بعد قليل.</div>';
+  async function list(sel, from, q) { await load(); const d = dlg(), b = d.querySelector('.bd'); from = from || 0; if (!J) { b.innerHTML = '<div class="small">تعذّر تحميل القائمة الآن. تأكد من الاتصال بالإنترنت.</div>'; b.appendChild(btn('أعد المحاولة', () => list(sel, from, q), 'mv')); }
     else if (sel == null) { const S = [...new Set(J.L.map(l => l[7]).filter(Boolean))].sort((x, y) => x - y), N = J.L.filter(l => !l[7] && !l[9]).length, H = J.L.filter(l => l[9]).length;
       b.innerHTML = '<div class="small">اختر السورة، وعدد دروسها ومقاطعها بجانبها</div><div class="wgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:3px;margin-top:4px"></div>'; const g = b.querySelector('.wgrid');
       for (const s of S) { const x = btn(nameOf(s) + ' ' + AR(J.L.filter(l => l[7] === s).length), () => list(s), 'wg'); g.appendChild(x); }

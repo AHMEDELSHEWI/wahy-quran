@@ -11,36 +11,40 @@
   const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const X=()=>window.MushafCtx||{}; const gD=()=>{ try{ return X().D(); }catch(e){ return null; } };
   const JUZ=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
-  const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+  const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/'+(Promise.withResolvers&&URL.parse?'':'legacy/')+'build/';
   let M=null, LD=null;
-  async function data(){ if(!M){ try{ M=(await (await fetch('data/mushafs.json?v=6')).json()).items; }catch(e){ M={}; } } return M; }
-  async function lib(){ if(!LD){ try{ LD=await (await fetch('data/library.json?v=8')).json(); }catch(e){ LD={}; } } return LD; }
+  async function data(){ if(!M){ try{ M=(await (await fetch('data/mushafs.json?v=7')).json()).items; }catch(e){ M={}; } } return M; }
+  async function lib(){ if(!LD){ try{ LD=await (await fetch('data/library.json?v=9')).json(); }catch(e){ LD={}; } } return LD; }
   function has(id){ return !!(M&&M[id]); }
 
   // ---------- the window ----------
   const css=document.createElement('style');
-  css.textContent=`#mrD{position:fixed;inset:0;z-index:62;background:#fff;display:none;flex-direction:column;color:#1d2b24}#mrD.on{display:flex}#mrD [hidden]{display:none!important}
+  css.textContent=`#mrD{position:fixed;inset:0;z-index:62;background:#fff;display:none;flex-direction:column;color:#1d2b24}#mrD.on{display:flex;overflow:hidden}#mrD [hidden]{display:none!important}
 #mrD .mh{display:flex;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid #e3e0d6;background:#fbfaf6}#mrD .mh b{flex:1;font-size:15px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mrD .b{font:inherit;font-size:15px;padding:7px 12px;border:1px solid #cfd8d2;border-radius:10px;background:#fff;color:#0F6B4A;cursor:pointer;min-height:40px}#mrD .b:disabled{opacity:.4}
 #mrD .mi{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:4px 8px;font-size:14px;color:#0F6B4A;border-bottom:1px solid #f0ede4}#mrD .mi i{color:#b9b3a3;font-style:normal}
 #mrD .mv{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;background:#fff;touch-action:pan-y pinch-zoom;position:relative}
 #mrD .mv img,#mrD .mv canvas{display:block;max-width:100%;max-height:100%;height:auto;margin:0 auto;object-fit:contain;user-select:none;-webkit-user-drag:none}
-#mrD .mv{direction:ltr}#mrD .ms{direction:rtl}#mrD .mv.zoom{display:block;touch-action:pan-x pan-y}#mrD .mv.zoom img,#mrD .mv.zoom canvas{max-width:none;max-height:none;margin:0}
+#mrD .mv{direction:ltr}#mrD .ms{direction:rtl}#mrD .mv.turning img,#mrD .mv.turning canvas{visibility:hidden}
+#mrD .mv.zoom{display:block;touch-action:pan-x pan-y}#mrD .mv.zoom img,#mrD .mv.zoom canvas{max-width:none;max-height:none;margin:0}
 #mrD .ms{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:#34443b;pointer-events:none;padding:0 18px;text-align:center;line-height:1.7}
 #mrD .mb{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #e3e0d6;background:#fbfaf6}
-#mrD .mv canvas.hmc{position:absolute;max-width:none;max-height:none!important;margin:0;pointer-events:none}#mrD .mb{flex-wrap:wrap}#mrD .mb .hb{flex:0 0 100%}#mrY{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;background:#fff;border:1px solid #cfd8d2;border-radius:10px;padding:8px 14px;font-size:15px;z-index:4;white-space:nowrap}
-#mrD .mb .pn{flex:1;text-align:center;font-size:16px;font-weight:600}
-#mrD .mh,#mrD .mi,#mrD .mb{position:absolute;left:0;right:0;z-index:3}#mrD .mh{top:0}#mrD .mi{top:53px;background:#fbfaf6}#mrD .mi:empty{display:none}#mrD .mb{bottom:0}
-#mrD:not(.bars) .mh,#mrD:not(.bars) .mi,#mrD:not(.bars) .mb{visibility:hidden}
+#mrD .mv canvas.hmc{position:absolute;max-width:none;max-height:none!important;margin:0;pointer-events:none}#mrY{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;background:#fff;border:1px solid #cfd8d2;border-radius:10px;padding:8px 14px;font-size:15px;z-index:4;white-space:nowrap}
+#mrD .mb .pn{flex:1;text-align:center;font-size:15px;font-weight:600}
+/* every button in one place at the bottom (his words Dec 24 2026 «خلي الاختيارات كلها قريبة من بعض»): the page line, the slider, then two small rows */
+#mrD .mbx{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#fff;border-top:1px solid #dfe9e2;border-radius:14px 14px 0 0;box-shadow:0 -2px 10px rgba(0,0,0,.06);padding:2px 6px calc(3px + env(safe-area-inset-bottom))}
+#mrD .mbx .mi{border:0;padding:2px 4px;font-size:14px;line-height:22px;flex-wrap:nowrap;white-space:nowrap}#mrD .mbx .mi{display:none}#mrD .mbx .mh,#mrD .mbx .mb{border:0;background:none;padding:2px 0;gap:5px;flex-wrap:nowrap}
+#mrD .mbx .mh{padding-top:32px}#mrD .mbx .b{min-height:36px;height:36px;padding:0 9px;font-size:14px;white-space:nowrap}#mrD .mbx .mh b{text-align:center;font-size:14px}#mrD .mbx .hb{flex:none}
+#mrD:not(.bars) .mbx{visibility:hidden}
 #mrD .mv{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 44px)}
 #mrJ{border:1px solid #cfd8d2;border-radius:14px;padding:14px;max-width:420px;width:92vw;background:#fff;color:#1d2b24}#mrJ::backdrop{background:rgba(0,0,0,.25)}
 #mrJ label{display:block;margin:10px 0 4px;font-size:14px;color:#0F6B4A}#mrJ select,#mrJ input{font:inherit;font-size:16px;width:100%;padding:8px;border:1px solid #cfd8d2;border-radius:10px;background:#fff}
 #mrJ .r{display:flex;gap:8px;margin-top:12px}#mrJ .r button{flex:1}`;
   document.head.appendChild(css);
   const W=document.createElement('div'); W.id='mrD'; W.setAttribute('role','dialog'); W.setAttribute('aria-label','قارئ المصحف'); W.dir='rtl';
-  W.innerHTML='<div class="mh"><button class="b" id="mrX">✕ إغلاق</button><b id="mrT"></b><button class="b" id="mrF" title="الملف كاملًا بمقدمته وملاحقه">الملف كاملًا</button></div>'
-   +'<div class="mi" id="mrI"></div><div class="mv" id="mrV"><div class="ms" id="mrS"></div></div>'
-   +'<div class="mb"><button class="b hb" id="mrH" hidden>إخفاء النص</button><button class="b" id="mrP">‹ السابقة</button><button class="b pn" id="mrN" aria-label="انتقل إلى صفحة أو سورة أو جزء"></button><button class="b" id="mrZ" aria-label="تكبير">🔍</button><button class="b" id="mrG">التالية ›</button></div>';
+  W.innerHTML='<div class="mv" id="mrV"><div class="ms" id="mrS"></div></div><div class="mbx"><div class="mi" id="mrI"></div>'
+   +'<div class="mh"><button class="b" id="mrX">✕ إغلاق</button><b id="mrT"></b><button class="b hb" id="mrH" hidden>إخفاء النص</button><button class="b" id="mrF" title="الملف كاملًا بمقدمته وملاحقه">الملف كاملًا</button></div>'
+   +'<div class="mb"><button class="b" id="mrP">‹ السابقة</button><button class="b pn" id="mrN" aria-label="انتقل إلى صفحة أو سورة أو جزء"></button><button class="b" id="mrZ" aria-label="تكبير">'+Rmz.svg('find',null,22)+'</button><button class="b" id="mrG">التالية ›</button></div></div>';
   document.body.appendChild(W);
   const J=document.createElement('dialog'); J.id='mrJ'; J.setAttribute('aria-label','انتقل إلى صفحة'); J.dir='rtl';
   J.innerHTML='<b style="font-size:17px;color:#0F6B4A">انتقل إلى</b><label for="mrJp">رقم الصفحة (١–٦٠٤)</label><input id="mrJp" type="number" min="1" max="604" inputmode="numeric">'
@@ -54,12 +58,13 @@
   let Z=1, ZX=0.5; const ZK=()=>'mus.mrz.'+item+(book?'/'+book:'');
   const zload=()=>{ Z=1; ZX=0.5; try{ const o=JSON.parse(localStorage.getItem(ZK())||'null'); if(o&&o.z>1){ Z=Math.min(5,o.z); ZX=+o.x||0; } }catch(e){} };
   const zsave=()=>{ try{ if(Z>1) localStorage.setItem(ZK(),JSON.stringify({z:+Z.toFixed(2),x:+ZX.toFixed(3)})); else localStorage.removeItem(ZK()); }catch(e){} };
-  function zfit(el){ const V=$('mrV'); if(!el) return; V.classList.toggle('zoom',Z>1); if(Z>1){ el.style.width=(Z*100)+'%'; el.style.maxHeight='none'; } else { el.style.width=''; el.style.maxHeight=((V.clientHeight||innerHeight)-(parseFloat(getComputedStyle(V).paddingBottom)||0))+'px'; } const b=$('mrZ'); if(b) b.textContent=Z>1?'↺':'🔍'; }
+  function zfit(el){ const V=$('mrV'); if(!el) return; V.classList.toggle('zoom',Z>1); if(Z>1){ el.style.width=(Z*100)+'%'; el.style.maxHeight='none'; } else { el.style.width=''; el.style.maxHeight=((V.clientHeight||innerHeight)-(parseFloat(getComputedStyle(V).paddingBottom)||0)-(parseFloat(getComputedStyle(V).paddingTop)||0))+'px'; } zbtn(); }
+  function zbtn(){ const b=$('mrZ'); if(b){ if(Z>1) b.textContent='↺'; else b.innerHTML=Rmz.svg('find',null,22); b.setAttribute('aria-label',Z>1?'الحجم الأصلي':'تكبير'); } }
   function zpos(top){ const V=$('mrV'); if(Z<=1) return; V.scrollLeft=ZX*Math.max(0,V.scrollWidth-V.clientWidth); if(top) V.scrollTop=0; }
   function zkeep(){ const V=$('mrV'), m=V.scrollWidth-V.clientWidth; if(Z>1&&m>0) ZX=V.scrollLeft/m; }
   // a zoomed picture from the archive: its larger copy, as sharp as the scan itself
   function zsharp(im,p){ if(Z<=1||!im||im.tagName!=='IMG') return; const dpr=Math.min(window.devicePixelRatio||1,3), V=$('mrV'), need=Math.min(cur.w||3000,Math.ceil(V.clientWidth*Z*dpr/200)*200);
-    if(im.naturalWidth>=need*0.9) return; const u=url(p,need); if(!u||u===im.src) return; const big=new Image(); big.decoding='async'; big.onload=()=>big.decode().catch(()=>{}).then(()=>{ if(im.isConnected&&pg===p){ im.src=big.src; } }); big.src=u; }
+    if(im.naturalWidth>=need*0.9) return; if(!url(p,need)||im._big>=need) return; im._big=need; pimg(p,0,need).then(big=>{ if(im.isConnected&&pg===p&&big.naturalWidth>im.naturalWidth) im.src=big.src; }).catch(()=>{ im._big=0; }); }
   let cur=null, item='', book='', pg=1, title='', fallback=null, tok=0, pdf=null, pdfKey='', ownB=null, PARTS=false, BADP=new Set();
   const parts=()=>pdfKey==='parts', cid=()=>item+(book?'/'+book:''), mine=p=>{ const h=PARTS&&!BADP.has(p)&&MyBooks.find(cid(),p); return h||null; }, mk=p=>parts()?':'+mine(p).f.k:'';   // his own files of this book, one or many (myfiles.js): leaf p-1 stands for page p, whichever file holds it
   const leaf=p=>{ if(parts()) return mine(p)?p-1:null; let o=cur.off; if(cur.seg) for(const [a,b] of cur.seg){ if(p>=a) o=b; } return o==null?null:p+o; };
@@ -69,9 +74,16 @@
     if(cur.iiif){ const st=cur.iiif; return 'https://iiif.archive.org/image/iiif/2/'+encodeURIComponent(item+'/'+st+'_jp2.zip/'+st+'_jp2/'+st+'_'+pad4(n)+'.jp2')+'/full/'+Math.min(w||width(),2000)+',/0/default.jpg'; }
     return 'https://archive.org/download/'+item+(cur.doc?'/'+encodeURIComponent(cur.doc):'')+'/page/n'+n+'_w'+(w||width())+'.jpg'; }
 
+  // the page's picture from the book's own server, kept on the device (PageTurn.pix); the archive's plain page picture, which cannot be kept, when that does not come
+  let QB=null, QI=''; const qBook=()=>{ const id=item+(cur.iiif||cur.doc?'/'+(cur.iiif||cur.doc):''); if(QI!==id){ QI=id; const f=!!cur.iiif; QB=PIX.info(id).then(q=>f?PIX.byNumber(q):q).catch(()=>{ if(QI===id) QI=''; return null; }); } return QB; };
+  const plain=(p,w)=>new Promise((ok,no)=>{ const im=new Image(); im.decoding='async'; im.onload=()=>im.decode().catch(()=>{}).then(()=>ok(im)); im.onerror=()=>no(new Error('img')); im.src=url(p,w); });
+  async function pimg(p,pri,w){ const k=url(p), n=leaf(p); let im=null; const q=await qBook(); if(q) try{ im=await PIX.toImg(await PIX.get(q,n,PIX.rFor(q,w||width()*0.95),pri)); if(!q.w) q.w=im.naturalWidth*2; }catch(e){ if(e.message==='left') throw e; } if(!im) im=await plain(p,w); im.alt='صفحة '+ARN(p); im.dataset.u=k; return im; }
   // where the page is: the same line as the main mushaf
-  let SL=null; const slpos=()=>{ if(!SL) return; const mb=W.querySelector('.mb'); SL.el.style.bottom=W.classList.contains('bars')&&mb?(mb.offsetHeight+4)+'px':''; };   /* over the bottom bar when it shows */
-  new MutationObserver(slpos).observe(W,{attributes:true,attributeFilter:['class']}); window.addEventListener('resize',slpos);
+  // the slider stands over the bottom bar when it shows, and the page is drawn in whole between the bars, never under them (his pictures Dec 24); at rest it has the screen again
+  let SL=null, BH=0; const slpos=()=>{ const on=W.classList.contains('bars'), bx=W.querySelector('.mbx'), V=$('mrV'), bh=on&&bx?bx.offsetHeight:0; if(SL) SL.el.style.bottom=bh?(innerHeight-W.querySelector('.mh').getBoundingClientRect().top-32)+'px':'';
+    if(!V) return; if(bh) BH=bh; const o0=V.querySelector('img,canvas:not(.hmc)'), nw=o0&&(o0.naturalWidth||o0.width), nh=o0&&(o0.naturalHeight||o0.height), stay=!bh&&BH&&nw&&Z<=1&&V.clientWidth*nh/nw<=innerHeight-BH-2;   /* a page that ends above the buttons does not move when they come and go */
+    const b=bh||stay?((bh||BH)+2)+'px':''; if(V.style.paddingBottom===b) return; V.style.paddingBottom=b; const o=V.querySelector('img,canvas:not(.hmc)'); if(o) zfit(o); try{ hplace(); }catch(e){} };
+  new MutationObserver(slpos).observe(W,{attributes:true,attributeFilter:['class']}); window.addEventListener('resize',slpos); if(window.ResizeObserver){ const o=new ResizeObserver(slpos); o.observe($('mrI')); o.observe(W.querySelector('.mbx')); }
   const slab=n=>{ let s=''; try{ const d=gD(), a=d&&X().ayahsOfPage(n)[0]; if(a) s='سورة '+d.names[a.s-1]+'، '; }catch(e){} return s+'صفحة '+ARN(n); };   /* the surah only where this book's page map is known (every book here is mapped to the Madinah pages) */
   function where(p){ let s='', j=1; while(j<30&&JUZ[j]<=p) j++;
     try{ const d=gD(); const a=d&&X().ayahsOfPage(p)[0]; if(a) s='سورة '+d.names[a.s-1]; }catch(e){}
@@ -81,8 +93,8 @@
   // ---------- a saved copy on the phone (Android app) ----------
   function savedKey(){ const L=window.MusahhihLib; if(!L||!LD) return ''; const all=LD[item]||[]; const f=book?all.find(x=>x[0]===book+'.pdf'):(all.length===1?all[0]:null); if(!f) return '';
     const k='f'+f[1]; try{ const s=JSON.parse(L.status(JSON.stringify([k]))); return s[k]&&s[k].s==='done'?k:''; }catch(e){ return ''; } }
-  let PJS=null, dying=null; async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs'); try{ const code=await (await fetch(PJ+'pdf.worker.min.mjs')).text(); m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}); }catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; } return PJS=m; }
-  async function drawPdf(p,my){ const k=pdfKey; if(!pdf&&k==='parts') pdf={numPages:1e4,getPage:async q=>{ const h=MyBooks.find(cid(),q); return (await MyBooks.doc(h.f)).getPage(h.i); },destroy:async()=>{}}; if(!pdf){ const pj=await pdfjs(); await dying; const got=ownB&&window.OwnLib?await window.OwnLib.doc(pj,ownB):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; if(k!==pdfKey||pdf){ got.destroy(); if(my!==tok) return; } else pdf=got; }
+  const PIX=window.PageTurn.pix;   // one reader of PDF files and one store of page pictures for the whole program (pageturn.js)
+  async function drawPdf(p,my){ const k=pdfKey; if(!pdf&&k==='parts') pdf={numPages:1e4,getPage:async q=>{ const h=MyBooks.find(cid(),q); return (await MyBooks.doc(h.f)).getPage(h.i); },destroy:async()=>{}}; if(!pdf){ const got=ownB?await PIX.doc('own:'+cid()+':'+ownB.size,ownB):await PIX.doc('lib:'+k,new URL('__lib/'+k+'.pdf',document.baseURI).href); if(k!==pdfKey||pdf){ if(my!==tok) return; } else pdf=got; }
     if(leaf(p)==null) throw new Error('missing'); const n=leaf(p)+1; if(n<1||n>pdf.numPages) throw new Error('page'); const pp=await pdf.getPage(n); const v0=pp.getViewport({scale:1});
     const V=$('mrV'), dpr=Math.min(window.devicePixelRatio||1,3), zoom=Z>1?Z:1; let sc=Math.min(V.clientWidth*zoom*dpr/v0.width,(V.clientHeight||innerHeight)*zoom*dpr/v0.height); if(zoom>1) sc=V.clientWidth*zoom*dpr/v0.width; sc=Math.min(sc,Math.sqrt(16e6/(v0.width*v0.height)));
     const zk=zoom.toFixed(2)+':'+V.clientWidth+':'+p, pre=PDC.get(zk); let c;
@@ -144,28 +156,28 @@
   // ---------- one page ----------
   // the leaves before al-Fatiha (the volume's cover, its title pages) stay in the book, before page 1 and with no page number (his ask Dec 21)
   const FRN=()=>{ const o=cur&&cur.seg?cur.seg.reduce((m,[a,b])=>a<=1?b:m,cur.off):cur&&cur.off; return Math.max(0,Math.min(8,o|0)); };
-  function show(p,how){ p=Math.max(1-FRN(),Math.min(604,p|0)); pg=p; const my=++tok; if(SL) SL.set(Math.max(1,p)); if(p>=1) try{ localStorage.setItem('mus.lib.'+item+(book?'/'+book:''),p); }catch(e){}
+  function show(p,how){ p=Math.max(1-FRN(),Math.min(604,p|0)); pg=p; const my=++tok; if(!how) BADP.delete(p);   /* عاد إليها: تُجرَّب قراءتها من ملفه من جديد */ if(SL) SL.set(Math.max(1,p)); if(p>=1) try{ localStorage.setItem('mus.lib.'+item+(book?'/'+book:''),p); }catch(e){}
     if(p<1){ $('mrI').innerHTML='<span>'+(p===1-FRN()?'أول المجلد':'قبل سورة الفاتحة')+'</span>'; $('mrN').textContent='قبل الفاتحة'; $('mrP').disabled=p<=1-FRN(); $('mrG').disabled=false; }
     else $('mrI').innerHTML=where(p); let tw=0; const wt=()=>{ if(my!==tok||p<1) return; const ok=!!gD(); if(ok&&p>=1) $('mrI').innerHTML=where(p); else if(++tw<40) setTimeout(wt,700); }; wt(); if(p>=1){ $('mrN').textContent='صفحة '+ARN(p)+' من ٦٠٤'; $('mrP').disabled=p<=1-FRN(); } $('mrG').disabled=p>=604;
     const V=$('mrV'); if(!KEEP) V.scrollTop=0;
-    if(PARTS&&(mine(p)?!parts():parts())){ if(pdf&&!parts()){ const o=pdf; pdf=null; dying=o.destroy(); } else pdf=null; pdfKey=parts()?savedKey():'parts'; }   // a page that his files lack is shown from the scan
-    if(leaf(p)==null){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent=cur.own?'هذه الصفحة ليست في ملفاتك.':'هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
+    if(PARTS&&(mine(p)?!parts():parts())){ pdf=null; pdfKey=parts()?savedKey():'parts'; }   // a page that his files lack is shown from the scan
+    if(leaf(p)==null){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent=cur.own?(BADP.has(p)?'تعذَّرت قراءة هذه الصفحة من ملفك. انتقل إلى غيرها، ثم ارجع إليها.':'هذه الصفحة ليست في ملفاتك.'):'هذه الصفحة ساقطة من النسخة المصوَّرة المرفوعة لهذا المصحف، فلا تُعرض. انتقل إلى «التالية» أو «السابقة».'; return; }
     T0=performance.now();
-    if(pdfKey){ $('mrS').textContent=''; drawPdf(p,my).catch(()=>{ if(my!==tok) return; if(parts()){ BADP.add(p); show(p); return; } if(cur.own){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent='لا توجد هذه الصفحة في ملفك. انتقل إلى «التالية» أو «السابقة».'; return; } pdfKey=''; show(p); }); return; }
+    if(pdfKey){ $('mrS').textContent=''; drawPdf(p,my).catch(e=>{ if(my!==tok) return; const gone=/^(missing|page)$/.test(e&&e.message); if(how!=='again'&&!gone){ setTimeout(()=>{ if(my===tok) show(p,'again'); },400); return; }   /* قراءة تعثَّرت مرة: تُعاد قبل أن يُحكم على الصفحة */
+      if(parts()){ BADP.add(p); show(p,'bad'); return; } if(cur.own){ hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); $('mrS').textContent=gone?'لا توجد هذه الصفحة في ملفك. انتقل إلى «التالية» أو «السابقة».':'تعذَّرت قراءة هذه الصفحة من ملفك. انتقل إلى غيرها، ثم ارجع إليها.'; return; } pdfKey=''; show(p,'bad'); }); return; }
     // the page on the screen stays until the new one is decoded and ready, so a turn never shows an empty box or a loading line;
     // pages around are fetched and decoded ahead (his ask Dec 21: «يفتح في 0.0001 ثانية مش يكتب جار التحميل»)
     $('mrS').textContent='';
     const put=im=>{ if(my!==tok) return; im.dataset.u=im.dataset.u||url(p); hclear(); const old=V.querySelector('img,canvas'); if(old){ old.remove(); if(old.tagName==='IMG'&&old.dataset.u&&old.complete&&old.naturalWidth) IMC.set(old.dataset.u,Promise.resolve(old)); } V.insertBefore(im,$('mrS')); zfit(im); zpos(!KEEP); KEEP=0; zsharp(im,p); $('mrS').textContent=''; hide(p,im,my); words(p,im,my); perf(p);
-      for(const q of [p+1,p-1,p+2,p+3,p-2]) if(q>=1-FRN()&&q<=604&&leaf(q)!=null&&leaf(q)>=0&&!IMC.has(url(q))){ const n=new Image(); n.decoding='async'; n.alt='صفحة '+ARN(q); n.dataset.u=url(q); n.src=url(q); IMC.set(url(q),n.decode().then(()=>n).catch(()=>null)); }
+      for(const q of [p+1,p-1,p+2,p+3,p-2]) if(q>=1-FRN()&&q<=604&&leaf(q)!=null&&leaf(q)>=0&&!IMC.has(url(q))){ const k=url(q); IMC.set(k,pimg(q,1).catch(()=>{ IMC.delete(k); return null; })); }
       for(const k of [...IMC.keys()]){ if(![p-2,p-1,p+1,p+2,p+3].some(q=>url(q)===k)) IMC.delete(k); } };
-    const ready=IMC.get(url(p)); if(ready){ IMC.delete(url(p)); ready.then(n=>{ if(my!==tok) return; if(n) put(n); else show(p); }); return; }
-    const im=new Image(); im.decoding='async'; im.alt='صفحة '+ARN(p); let tries=0;
-    im.onload=()=>{ if(my!==tok) return; im.decode().catch(()=>{}).then(()=>put(im)); };
-    im.onerror=()=>{ if(my!==tok) return; if(++tries<3){ setTimeout(()=>{ if(my===tok) im.src=url(p)+(cur.iiif?'':'?r='+tries); },900*tries); return; }
-      $('mrS').innerHTML=''; $('mrS').textContent=navigator.onLine?'تعذَّر تحميل هذه الصفحة من أرشيف الإنترنت. اضغط «التالية» أو «السابقة» ثم ارجع إليها، أو افتح «الملف كاملًا».':'لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.'; };
-    im.src=url(p); }
+    const ready=IMC.get(url(p)); if(ready){ IMC.delete(url(p)); ready.then(n=>{ if(my!==tok) return; if(n) put(n); else show(p,how); }); return; }
+    let tries=0; qBook().then(q=>{ if(q&&my===tok) PIX.leave(q,leaf(p),4); });
+    const ask=()=>pimg(p,0).then(im=>{ if(my===tok) put(im); },()=>{ if(my!==tok) return; if(++tries<3){ setTimeout(()=>{ if(my===tok) ask(); },900*tries); return; }
+      $('mrS').innerHTML=''; $('mrS').textContent=navigator.onLine?'تعذَّر تحميل هذه الصفحة من أرشيف الإنترنت. اضغط «التالية» أو «السابقة» ثم ارجع إليها، أو افتح «الملف كاملًا».':'لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.'; });
+    ask(); }
 
-  function close(){ W.classList.remove('on'); if(SL){ SL.remove(); SL=null; } ++tok; IMC.clear(); PDC.forEach(pr=>pr.then(cc=>{ if(cc) cc.width=cc.height=0; })); PDC.clear(); if(pdf){ try{ dying=pdf.destroy().catch(()=>{}); }catch(e){} pdf=null; } const V=$('mrV'); V.classList.remove('zoom'); hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); if(window.MushafReaderOnClose) try{ window.MushafReaderOnClose(); }catch(e){} }
+  function close(){ W.classList.remove('on'); if(SL){ SL.remove(); SL=null; } ++tok; IMC.clear(); PDC.forEach(pr=>pr.then(cc=>{ if(cc) cc.width=cc.height=0; })); PDC.clear(); pdf=null; const V=$('mrV'); V.classList.remove('zoom'); hclear(); const o=V.querySelector('img,canvas'); if(o) o.remove(); if(window.MushafReaderOnClose) try{ window.MushafReaderOnClose(); }catch(e){} }
   $('mrX').onclick=close;
   $('mrF').onclick=()=>{ const f=fallback; close(); if(f) f(); };
   $('mrP').onclick=()=>show(pg-1); $('mrG').onclick=()=>show(pg+1);
@@ -185,8 +197,12 @@
     const end=e=>{ if(!PINCH||e.touches.length>=2) return; PINCH=null; ZEND=Date.now(); if(Z<1.08) Z=1; zkeep(); zsave(); if(Z<=1){ const o=V.querySelector('img,canvas'); if(o) zfit(o); } else redraw(); };
     V.addEventListener('touchend',end); V.addEventListener('touchcancel',end); })();
   // swipe like the main mushaf: drag to the right for the next page, to the left for the previous one
-  (()=>{ let x0=null,y0=0,t0=0; const V=$('mrV');
-    let e0=0; V.addEventListener('pointerdown',e=>{ if(PINCH||(e.pointerType==='mouse'&&e.button!==0)) return; x0=e.clientX; y0=e.clientY; t0=Date.now(); const m=V.scrollWidth-V.clientWidth; e0=Z<=1||m<=2?3:(V.scrollLeft<=2?1:V.scrollLeft>=m-2?2:0); });
+  (()=>{ let x0=null,y0=0,t0=0; const V=$('mrV'), PT=window.PageTurn;
+    // any sideways movement of the finger, light or long, turns the page (his words Dec 24); the page follows it, and the new one comes in from the other side
+    if(PT){ let IN=null; const w=()=>V.clientWidth, land=()=>{ const q=IN; IN=null; if(q){ clearTimeout(q.t); V.style.transform=''; } return q; };
+      new MutationObserver(L=>{ if(L.some(m=>m.addedNodes.length||m.removedNodes.length)) V.classList.remove('turning'); if(!IN||!L.some(m=>[...m.addedNodes].some(n=>/^(IMG|CANVAS)$/.test(n.tagName)&&!n.classList.contains('hmc')))) return; const q=land(); if(V.animate) V.animate([{transform:'translateX('+(-q.d*w()+q.x)+'px)'},{transform:'none'}],{duration:170,easing:'cubic-bezier(.2,.7,.3,1)'}); }).observe(V,{childList:true});
+      PT.swipe(V,{ta:0,zones:[W.querySelector('.mbx')],el:()=>{ if(IN) land(); return V; },can:d=>!PINCH&&ZEND<Date.now()-300&&pg+d>=1-FRN()&&pg+d<=604,go:(d,x)=>{ W.classList.remove('bars'); land(); IN={d,x,t:setTimeout(()=>{ const q=land(); if(!q||!V.querySelector('img,canvas')) return; if(!$('mrS').textContent) $('mrS').textContent='جارٍ فتح الصفحة…'; if(V.classList.contains('turning')) return; V.classList.add('turning'); if(V.animate) V.animate([{transform:'translateX('+(-q.d*w()+q.x)+'px)'},{transform:'none'}],{duration:150,easing:'cubic-bezier(.2,.7,.3,1)'}); },120)}; V.style.transform=x?'translateX('+x+'px)':''; show(pg+d); }}); }
+    let e0=0; V.addEventListener('pointerdown',e=>{ if(PT&&e.pointerType!=='mouse') return; if(PINCH||(e.pointerType==='mouse'&&e.button!==0)) return; x0=e.clientX; y0=e.clientY; t0=Date.now(); const m=V.scrollWidth-V.clientWidth; e0=Z<=1||m<=2?3:(V.scrollLeft<=2?1:V.scrollLeft>=m-2?2:0); });
     V.addEventListener('pointerup',e=>{ if(x0==null) return; const dx=e.clientX-x0, dy=e.clientY-y0; x0=null; if(PINCH||ZEND>Date.now()-400) return; if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-t0<900){ const nx=dx>0; if(e0===3||(nx&&e0===1)||(!nx&&e0===2)) show(pg+(nx?1:-1)); } });
     V.addEventListener('pointercancel',()=>{ x0=null; });
     document.addEventListener('keydown',e=>{ if(!W.classList.contains('on')||J.open) return; if(e.key==='ArrowLeft') show(pg+1); else if(e.key==='ArrowRight') show(pg-1); else if(e.key==='Escape') close(); }); })();
@@ -204,8 +220,8 @@
 
   // id: "archive item" or "item/book"; t: title; fb: how to open the whole file (the old viewer); start: page to open at
   async function open(id,t,fb,start){ await data(); await lib(); const own=!!(window.Bayoumi&&window.Bayoumi.own(id)); cur=M[id]||(own?{off:null,own:1}:null); if(!cur) return false; if(cur.own){ const b=window.OwnLib&&await window.OwnLib.get('u:'+id); if(!b||await window.Bayoumi.shift(id,b)==null) return false; } [item,book]=id.split('/'); book=book||''; title=t; fallback=fb;
-    $('mrT').textContent=t; W.classList.add('on','bars'); if(SL) SL.remove(); SL=window.UI2&&UI2.slider?UI2.slider({max:604,value:Math.max(1,start|0||1),parent:W,label:slab,go:n=>show(n)}):null; slpos();   /* his ask (Dec 22): the green page line fixed at the bottom, in every mushaf */ try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){} hbtn(); $('mrV').classList.remove('zoom'); zload(); $('mrZ').textContent=Z>1?'↺':'🔍';
-    if(pdf){ const old=pdf; pdf=null; try{ await old.destroy(); }catch(e){} } PARTS=false; BADP.clear(); if(window.MyBooks){ try{ await MyBooks.ready(); PARTS=MyBooks.placed(id); }catch(e){} } ownB=!PARTS&&window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey(); // his own copy is drawn at the file's own resolution
+    $('mrT').textContent=t; W.classList.add('on','bars'); if(SL) SL.remove(); SL=window.UI2&&UI2.slider?UI2.slider({max:604,value:Math.max(1,start|0||1),parent:W,label:slab,go:n=>show(n)}):null; slpos();   /* his ask (Dec 22): the green page line fixed at the bottom, in every mushaf */ try{ HID=localStorage.getItem('mus.lib.hide')==='1'; }catch(e){} hbtn(); $('mrV').classList.remove('zoom'); zload(); zbtn();
+    pdf=null; PARTS=false; BADP.clear(); if(window.MyBooks){ try{ await MyBooks.ready(); PARTS=MyBooks.placed(id); }catch(e){} } ownB=!PARTS&&window.OwnLib?await window.OwnLib.get('u:'+id):null; pdfKey=ownB?'own':savedKey(); // his own copy is drawn at the file's own resolution
     if(ownB&&window.Bayoumi){ const o=await window.Bayoumi.shift(id,ownB); if(o!=null&&(cur.own||o!==cur.off)) cur=Object.assign({},cur,{off:o,seg:null}); }   // another copy than the archive's has its own shift
     let p=start|0;                                                   // the same page as the main mushaf, to compare readings at once
     if(!p){ try{ p=+X().page()||+localStorage.getItem('mus.page')||0; }catch(e){ try{ p=+localStorage.getItem('mus.page')||0; }catch(e2){} } }   // the page on the screen now, then the saved one

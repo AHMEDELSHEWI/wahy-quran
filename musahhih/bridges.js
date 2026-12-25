@@ -95,10 +95,11 @@
   let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open('mus-ownlib',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }));
   const tx=async(m,f)=>{ const D=await db(); return new Promise((res,rej)=>{ const t=D.transaction('f',m), q=f(t.objectStore('f')); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }); };
   const get=k=>tx('readonly',o=>o.get(k)).catch(()=>null), put=(k,v)=>tx('readwrite',o=>o.put(v,k)), del=k=>tx('readwrite',o=>o.delete(k));
-  const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/'; let PJS=null, DOC=null, CUR=null, OPEN=null;
-  async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs'); try{ const code=await (await fetch(PJ+'pdf.worker.min.mjs')).text(); m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}); }catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; } return PJS=m; }
+  const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/'+(Promise.withResolvers&&URL.parse?'':'legacy/')+'build/'; let PJS=null, DOC=null, CUR=null, OPEN=null;
+  const pdfjs=()=>window.PageTurn.pix.pdfjs();   // (one reader of PDF files for the whole program: pageturn.js)
+
   async function openDoc(blob){ if(DOC&&DOC.b===blob.size) return DOC.d; const pj=await pdfjs(); const T=new pj.PDFDataRangeTransport(blob.size,null); T.requestDataRange=(b,e)=>{ blob.slice(b,e).arrayBuffer().then(x=>T.onDataRange(b,new Uint8Array(x))).catch(()=>{}); };
-    const d=await pj.getDocument({range:T,length:blob.size,rangeChunkSize:1<<19,disableAutoFetch:true,isEvalSupported:false,cMapUrl:PJ.replace('build/','cmaps/'),cMapPacked:true,standardFontDataUrl:PJ.replace('build/','standard_fonts/')}).promise; DOC={b:blob.size,d}; return d; }
+    const d=await pj.getDocument({range:T,length:blob.size,rangeChunkSize:1<<19,disableAutoFetch:true,isEvalSupported:false,cMapUrl:PJ.replace(/(?:legacy\/)?build\/$/,'cmaps/'),cMapPacked:true,standardFontDataUrl:PJ.replace(/(?:legacy\/)?build\/$/,'standard_fonts/')}).promise; DOC={b:blob.size,d}; return d; }
   async function pageText(d,p){ const g=await d.getPage(p+1), v=g.getViewport({scale:1}), c=await g.getTextContent(); const out=[]; for(const t of c.items){ if(!t.str||!t.str.trim()) continue; const m=t.transform, z=Math.hypot(m[2],m[3])||t.height, q=v.convertToViewportPoint(m[4],m[5]); out.push([t.str,Math.round(q[0]*10)/10,Math.round(q[1]*10)/10,Math.round(t.width*10)/10,Math.round(z*10)/10]); } return out; }
   // the whole book is read once (a few hundred pages), then its map is kept beside the file
   async function load(say){ if(CUR) return CUR; if(OPEN) return OPEN; return OPEN=(async()=>{ const f=await file(); if(!f) return null; const d=await openDoc(f); let x=await get(IX);

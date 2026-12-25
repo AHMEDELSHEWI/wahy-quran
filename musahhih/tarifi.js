@@ -27,7 +27,7 @@
     im.onload=()=>{ if(im.naturalWidth>1200) put(im.naturalWidth/2); };
     let n=0; im.onerror=()=>{ n++; if(n===1){ setTimeout(()=>{ im.src=url2(v,l); },400); } else if(n===2){ im.remove(); d.style.aspectRatio='auto'; d.style.direction='rtl'; d.innerHTML='<div class="tarcap">تعذَّر تحميل هذه الصفحة الآن.</div>'; } };
     im.crossOrigin='anonymous'; im.src=url(v,l,1); d.appendChild(im); return d; }
-  function page(e,l){ const v=e[1], b=document.createElement('div'); b.className='tarpg';
+  function page(e,l){ const v=e[1], b=document.createElement('div'); b.className='tarpg'; b.dataset.v=v; b.dataset.l=l;
     const y0=l===e[2]?e[3]:TOP, end=l===e[4]&&e[5];
     if(end){ if(e[5]-y0>14) b.appendChild(piece(v,l,y0,e[5])); if(e[6]){ const hr=document.createElement('div'); hr.className='tarhr'; b.appendChild(hr); b.appendChild(piece(v,l,e[6]+6,BOT)); } }
     else b.appendChild(piece(v,l,y0,BOT));
@@ -35,11 +35,11 @@
     b.addEventListener('click',()=>zoom(v,l)); return b; }
   // the whole page, large; a tap enlarges it, a finger to the right or the left (or the arrows) goes on through the book (pageturn.js)
   let W=null, VN=1; const tim=u=>new Promise((ok,no)=>{ const i=new Image(); i.crossOrigin='anonymous'; i.decoding='async'; i.onload=()=>i.decode().catch(()=>{}).then(()=>ok(i)); i.onerror=()=>no(new Error('img')); i.src=u; });
-  function zoom(v,l){ css(); VN=v; if(!W) W=PageTurn.win('tarZ',{cls:'tarzv',min:()=>1,max:()=>LAST[VN]-1,near:2,title:()=>'التفسير والبيان لأحكام القرآن',label:l=>'المجلد '+AR(VN)+'، صفحة '+AR(l+J.off[VN-1]),
-      el:async l=>{ const v=VN, b=document.createElement('div'); b.className='ptp'; const i=await tim(url(v,l,1)).catch(()=>tim(url2(v,l))); i.alt='المجلد '+AR(v)+'، صفحة '+AR(l+J.off[v-1]); b.append(i); return b; },
-      // then the scan's full size in its place
-      shown:(l,b)=>{ const v=VN, i=b.querySelector('img'); if(b._full) return; b._full=1; tim(url(v,l,0)).then(f=>{ if(b.contains(i)){ f.alt=i.alt; i.replaceWith(f); } }).catch(()=>{ b._full=0; }); }});
-    return W.open(l); }
+  function zoom(v,l){ css(); VN=v; if(!W) W=PageTurn.win('tarZ',{cls:'tarzv',min:()=>1,max:()=>LAST[VN]-1,near:4,file:()=>qv(VN),left0:(k,f)=>qv(VN).then(q=>q&&PageTurn.pix.leave(q,k,f)),title:()=>'التفسير والبيان لأحكام القرآن',label:l=>'المجلد '+AR(VN)+'، صفحة '+AR(l+J.off[VN-1]),
+      el:(l,now)=>{ const v=VN, p=PageTurn.pix.later(qv(v),l,{now,need:()=>PageTurn.pix.need(W&&W.V),alt:'المجلد '+AR(v)+'، صفحة '+AR(l+J.off[v-1])}), r=p.catch(e=>{ if(e.message==='left') throw e; return old(v,l); }); r.hurry=p.hurry; return r; }}); return W.open(l); }
+  const QV={}; const qv=v=>QV[v]||(QV[v]=PageTurn.pix.info(ID+'/'+stem(v)).then(PageTurn.pix.byNumber).catch(()=>{ delete QV[v]; return null; }));
+  const old=async(v,l)=>{ const b=document.createElement('div'); b.className='ptp'; const i=await tim(url(v,l,1)).catch(()=>tim(url2(v,l))); i.alt='المجلد '+AR(v)+'، صفحة '+AR(l+J.off[v-1]); b.append(i); return b; };
+  PageTurn.inline('.tarpg',(b,d)=>{ const v=+b.dataset.v; zoom(v,Math.max(1,Math.min(LAST[v]-1,+b.dataset.l+d))); });
   async function fill(el,s,a){ css(); try{ await load(); }catch(e){ el.textContent='تعذَّر تحميل فهرس الكتاب.'; return; }
     const H=at(s,a); el.className=''; el.innerHTML=''; if(!H.length){ el.textContent='لم يفرد المؤلف هذه الآية بكلام في هذا الكتاب.'; return; }
     const t=document.createElement('div'); t.className='tarsrc'; t.textContent='من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، صفحات الطبعة نفسها (دار المنهاج بالرياض، الثانية ١٤٣٩هـ). اضغط الصفحة لتكبيرها.'; el.appendChild(t);

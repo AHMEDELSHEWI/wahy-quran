@@ -1,0 +1,6 @@
+<!doctype html><html lang="ar"><meta charset="utf-8"><title>wd-probe</title><style>body{margin:0;background:#fff}canvas{display:block}</style><canvas id="c" width="1200" height="940"></canvas>
+<script>
+/* test tool: words drawn large in the program's own fonts, for tracing. ?f=file,file & ?t=words split by | & s= size */
+const Q=new URLSearchParams(location.search), g=document.getElementById('c').getContext('2d'); (async()=>{ g.fillStyle='#fff'; g.fillRect(0,0,1200,940); g.fillStyle='#000'; g.direction='rtl'; g.textAlign='right'; let y=+Q.get('y0')||90; const T=(Q.get('t')||'رُبْع|نِصْف|ثَلَاثَة أَرْبَاع|الحِزْب|سَجْدَة').split('|'), s=+Q.get('s')||80; let n=0;
+  for(const f of (Q.get('f')||'').split(',')){ const nm='f'+(n++); if(f){ const F=new FontFace(nm,'url(fonts/'+f+'.woff2)'); await F.load(); document.fonts.add(F); } g.font=s+'px '+(f?nm:'serif'); let x=1190; for(const w of T){ if(x-g.measureText(w).width<10){ x=1190; y+=s*(+Q.get('lh')||1.7); } g.fillText(w,x,y); x-=g.measureText(w).width+s*.6; } y+=s*(+Q.get('lh')||1.7); } document.title='done'; })().catch(e=>{ document.title='err '+e; });
+</script></html>

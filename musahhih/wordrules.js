@@ -9,6 +9,8 @@
     ha:[1799,'باب هاء الكناية'],mim:[1251,'بيت ميم الجمع (سورة أم القرآن)'],basmala:[1127,'باب البسملة'],istiadha:[1070,'باب الاستعاذة']};
   const RB={1:'madd',2:'madd',3:'madd',4:'madd',5:'madd',6:'madd',7:'madd',13:'noon',14:'noon',15:'noon',16:'noon',20:'noon',22:'idgham',23:'noon',28:'hamzatain'};
   function strip(w){ return String(w||'').replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g,''); }
+  // mim al-jam' at the end of a word, also with the helping damma before a sakin («عَلَيْهِمُ ٱلْقِتَالُ», الشاطبية ١١٣-١١٥); the dual «هُمَا» and the verbs of «حكم» and «كتم» are not it
+  function mimJ(w){ return /(?:[هكت]ّ?ُ|هِ)مُ?$/.test(w.replace(/[ْۡ۟]/g,''))&&!/(?:ح[ْۡ]كُم|[ينتأ]َك[ْۡ]تُم)[ُْۡ]?$/.test(w); }
   function wordRules(a,wi,chunk){
     const ids=new Set(); if(!a||!a.p) return ids; const g=chunk(a.p); let st=0;
     g.forEach((grp,k)=>{ const u=a.m[st]; st+=grp.length; if(u==null) return; let w=0; for(let x=0;x<u;x++) if(a.u[x]===' ') w++; if(w===wi) for(const r of (a.r[k]||[])) ids.add(r[0]); });
@@ -21,17 +23,24 @@
     const prvW=(words[wi-1]||'').replace(/[\u0670\u06D6-\u06ED]/g,''), prvN=wi>0&&/(\u0646\u0652?|[\u064B-\u064D\u08F0-\u08F2][\u0627\u0649]?)$/.test(prvW)&&!/\u0646\u0651/.test(prvW.slice(-2)), lr=/^[\u0644\u0631]/.test(bare);
     for(const id of wordRules(a,wi,chunk)){ const nm=rulesDict[id]&&rulesDict[id][0]; if(!nm) continue;
       let vk=RULE_V[id]; if(+id===22&&prvN&&lr) vk='idghamNoG';   // nun or tanween merged into lam or ra: al-Tuhfa's idgham without ghunnah
+      if(+id===13&&/ن[\u0652\u06E1]?[وي]/.test(w)){   // دنيا، صنوان، قنوان، بنيان: nun before waw or ya in one word is izhar mutlaq (al-Tuhfa 11), not halqi
+        out.push({name:'الإظهار المطلق',verse:['إِلَّا إِذَا كَانَا بِكِلْمَةٍ فَلاَ ... تُدْغِمْ كَدُنْيَا ثُمَّ صِنْوَانٍ تَلاَ','تحفة الأطفال',null],bab:BAB.noon}); continue; }
       if(!vk&&!RB[id]) continue; add(nm, vk, RB[id]); }
     if(/ر/.test(bare)) add('الراء: التفخيم والترقيق',null,'ra');
-    if(/(^|[وفبل])?(ٱ|ا)?لل?ه(م)?$/.test(bare.replace(/[ٱأإآ]/g,'ا'))&&/لله|الله/.test(bare.replace(/[ٱأإآ]/g,'ا'))) add('لام لفظ الجلالة',null,'lam');
-    // which hamza chapter fits this word: two hamzas in the word, a sakin hamza, or a hamza that starts the word
-    const hz=(w.match(/[ءأإؤئٔ]/g)||[]).length;
-    if(hz>=2) add('الهمزتان من كلمة',null,'hamzatain');
-    else if(/[ءأإؤئ][ْۡ]/.test(w)) add('الهمز المفرد الساكن',null,'hamz');
-    else if(/^[وفبلك]?[أإ]/.test(w)&&wi>0) add('الهمزة أول الكلمة: النقل والسكت عند من يقرأ بهما',null,'naql');
-    else if(hz) add('الهمزة وأحكامها عند القراء',null,'hamz');
+    if(/^ء?ا?[وف]?[بت]?(?:الله|اللهم|لله)$/.test(bare.replace(/[ٱأإآ]/g,'ا'))) add('لام لفظ الجلالة',null,'lam');
+    // which hamza chapter fits this word. Two hamzas of one word only when they meet with nothing but marks between them, or the istifham hamza stands before the wasl hamza of «ال» (ءَآلذَّكَرَيْنِ، ءَآلْـَٔـٰنَ، ءَآللَّهُ): الوافي ص ٨٤-٨٩.
+    // Naql and sakt (الوافي ص ١٠٤-١٠٦): the hamza after lam al-ta'rif, or the hamza that opens a word whose neighbour before it ends in a tanween or a sakin that is not a madd letter; after mim al-jam' there is no naql, only the sakt (البدور الزاهرة ١/ ٢٠).
+    const hz=(w.match(/[ءأإؤئٔ]/g)||[]).length, two=/[ءأإؤئ][\u064B-\u0653]*(?:[ءأإؤئ]|[اوىي]?\u0654|\u0640\u0654|ا\u06EC)/.test(w)||/^ءال(ذكرين|ا?ن|له)$/.test(bare.replace(/[ٱأإآ]/g,'ا')), sak=/[ءأإؤئ][ْۡ]/.test(w);
+    let nq=null;
+    if(/^(?:[وفبكل][\u064B-\u0652]*)*(?:ٱ|ءَا\u0653)?لْ(?:[أإء]|ـ?[\u064B-\u0650]?ٔ)/.test(w)) nq='الهمزة بعد لام التعريف: النقل والسكت عند من يقرأ بهما';
+    else if(wi>0&&/^[ءأإ]/.test(w)&&/(?:[\u064B-\u064D\u08F0-\u08F2][اى]?|ْا?)$/.test(prvW)) nq=mimJ(prvW)?'الهمزة أول الكلمة بعد ميم الجمع: السكت عند من يقرأ به':'الهمزة أول الكلمة بعد ساكن صحيح: النقل والسكت عند من يقرأ بهما';
+    else if(/^[وفبلك]*شا?[يى](?:ء|ا)$/.test(bare)) nq='«شيء» و«شيئًا»: السكت على الياء عند من يقرأ به';   // الشاطبية ٢٢٨، الوافي ص ١٠٥
+    if(two) add('الهمزتان من كلمة',null,'hamzatain');
+    else if(sak) add('الهمز المفرد الساكن',null,'hamz');
+    if(nq) add(nq,null,'naql');
+    else if(!two&&!sak&&hz) add('الهمزة وأحكامها عند القراء',null,'hamz');
     if(/ه[ُِ][ۥۦ]ٓ?$/.test(w)) add('هاء الكناية',null,'ha');
-    if(/(هُم|كُم|تُم|هِم|هُمَا)$/.test(w.replace(/[ْۡ۟]/g,''))) add('ميم الجمع',null,'mim');
+    if(mimJ(w)) add('ميم الجمع',null,'mim');
     if(wi===words.length-1) add('الوقف على آخر الكلمة',null,'waqf');
     return out;
   }

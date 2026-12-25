@@ -5,7 +5,7 @@
 // ornament (TPL below, made from its pages), the headings by the rules above and below them. The cover takes the paper's own colour.
 // The two opening pages have a rim that is no rectangle: there the text's own ink is found inside the rim and covered letter by letter.
 (function(){
-const VER=19;
+const VER=22;
 function reader(){
 const TW=36,TH=46,CW=400;
 const lum=(d,i)=>(d[i]*3+d[i+1]*6+d[i+2])/10;
@@ -56,10 +56,13 @@ function paperMap(D,box,local){ const {data,W}=D,[x0,y0,x1,y1]=box,NX=local?24:1
   const med=[0,1,2].map(z=>all.map(c=>c[z]).sort((a,b)=>a-b)[all.length>>1]), lim=local?90:9, ok=C.map(c=>Math.max(...c.map((v,z)=>Math.abs(v-med[z])))<=lim);
   const out=C.map((c,i)=>{ if(ok[i]) return c; const X=i%NX,Y=i/NX|0; for(let R=1;R<Math.max(NX,NY);R++){ const g=[]; for(let y=Y-R;y<=Y+R;y++) for(let x=X-R;x<=X+R;x++) if(x>=0&&y>=0&&x<NX&&y<NY&&ok[y*NX+x]) g.push(C[y*NX+x]); if(g.length) return [0,1,2].map(z=>g.reduce((a,c)=>a+c[z],0)/g.length); } return med; });
   return {nx:NX,ny:NY,c:out.map(c=>c.map(Math.round))}; }
+// the long upright rules that end an opening page's frame: what lies beyond them is margin, what lies between is never covered
+function rules(D){ const {data,W,H}=D, dk=(x,y)=>{ const i=(y*W+x)*4; return data[i]*3+data[i+1]*6+data[i+2]<1500; }, F=x=>{ let c=0,t=0; for(let y=Math.round(H*.3);y<H*.75;y+=2){ t++; for(let q=-3;q<=3;q++) if(dk(x+q,y)){ c++; break; } } return c/t; };
+  let l=-1,r=-1; for(let x=8;x<W*.4;x++) if(F(x)>.85){ l=x-3; break; } for(let x=W-9;x>W*.6;x--) if(F(x)>.85){ r=x+3; break; } /* and the ornament beyond the rule, where there is one */ const orn=x=>{ let c=0,t=0; for(let y=Math.round(H*.3);y<H*.75;y+=2){ const i=(y*W+x)*4, v=[data[i],data[i+1],data[i+2]]; t++; if(Math.max(...v)-Math.min(...v)>70||dk(x,y)) c++; } return c/t; }; if(l>=0) for(let k=0,g=0;k<W*.045&&g<6&&l>4;k++){ if(orn(l-k-1)>.12) { l-=k+1; k=0; g=0; } else g++; } if(r>=0) for(let k=0,g=0;k<W*.045&&g<6&&r<W-4;k++){ if(orn(r+k+1)>.12){ r+=k+1; k=0; g=0; } else g++; } const w=(r-l)/W; return l>=0&&r>=0&&w>.7&&w<.93?[l/W,r/W]:null; }
 // one page. o: {tpl:[grey values], sil:[outline], F:edition, lines:[['S',n]|['B',n]|0,...], want:number of ayah numbers in Hafs's count, open:page 1 or 2}
 function read(D,o){ const {W,H}=D, F=o.F||{}, fr=frame(D,F), N=(x,y)=>[+(x/W).toFixed(5),+(y/H).toFixed(5)], nx=v=>+(v/W).toFixed(5), ny=v=>+(v/H).toFixed(5); const out={v:VER,ar:+(H/W).toFixed(4),st:{}};
-  const na=F.na||F.n, an=na&&F.lr?(na[3]-na[1])*H/((na[2]-na[0])*W)/15/F.lr:1; out.st.an=+an.toFixed(3);   /* a scan served squeezed in height: its ornaments are squeezed as much */ const pts=mkT(o.tpl); if(o.open) return opening(D,o,fr,pts,out,nx,ny,an);
-  if(fr.err) return {err:fr.err,dbg:fr.dbg}; const C=canon(D,fr,CW,an), lh=(fr.b-fr.t)/15, Y=c=>(c-C.P)/C.sy+C.y0, X=c=>(c-C.P)/C.s+C.x0;
+  const na=F.na||F.n, an=na&&F.lr?(na[3]-na[1])*H/((na[2]-na[0])*W)/15/F.lr:1; out.st.an=+an.toFixed(3);   /* a scan served squeezed in height: its ornaments are squeezed as much */ const pts=mkT(o.tpl); if(o.open){ if(F.oo){ const e=rules(D); if(e){ F.oo=[e[0]+.01,F.oo[1],e[1]-.01,F.oo[3]]; out.st.rule=1; } } return opening(D,o,fr,pts,out,nx,ny,an); }
+  if(fr.err) return {err:fr.err,dbg:fr.dbg}; if(o.T) fr.t=o.T; const C=canon(D,fr,CW,an), lh=(fr.b-fr.t)/15, Y=c=>(c-C.P)/C.sy+C.y0, X=c=>(c-C.P)/C.s+C.x0;
   let q=find(C,pts,0.5); const strong=q.filter(c=>c[0]>0.7).length; let cut=o.F.cut||0.7;   /* in Damra's volumes nothing else on a page scores above 0.4, and some counts have more numbers than expected */ for(let i=0;i<q.length;i++) q[i].r=Math.floor((Y(q[i][2])-fr.t)/lh);
   // a number printed faint or touched by a letter scores lower: taken too when fewer than expected were found and it stands well above the rest
   let orn=q.filter(c=>c[0]>cut); if(orn.length<o.want){ const rest=q.filter(c=>c[0]<=cut&&c[0]>0.5).slice(0,o.want-orn.length); const nxt=q[orn.length+rest.length]; for(const c of rest) if(!nxt||c[0]-nxt[0]>0.05) orn.push(c); }
@@ -140,9 +143,9 @@ const TW=36,TH=46,TC={}; function tpl(t){ if(TC[t]) return TC[t]; const b=atob(T
 // what the Madinah page holds: its headings and basmalas by line, and how many ayat end on it
 function spec(p,lines,idx){ const seen=new Set(); (lines||[]).forEach(ln=>{ if(typeof ln[0]!=='string') ln.forEach(([s,a,f,t])=>{ const o=idx&&idx[s+':'+a]; if(o&&t===o.u.split(' ').length) seen.add(s+':'+a); }); });
   return {lines:(lines||[]).map(ln=>typeof ln[0]==='string'?[ln[0],ln[1]]:0),want:seen.size,open:p<3,bas:p===2}; }
-const WSRC='const VER='+VER+';\nconst RD=('+reader.toString()+`)();
+const WSRC='const VER='+VER+';\n'+(typeof window!=='undefined'&&window.InkMap?InkMap.SRC:'const inkpack=null;')+'\nconst RD=('+reader.toString()+`)();
 self.onmessage=async e=>{ const {id,urls,bmp,o,aw}=e.data; let err='';
-  const rd=b=>{ const s=Math.min(1,aw/b.width),W=Math.round(b.width*s),H=Math.round(b.height*s),c=new OffscreenCanvas(W,H),x=c.getContext('2d',{willReadFrequently:true}); x.imageSmoothingQuality='high'; x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); const t=Date.now(), r=RD.read({data:d.data,W,H},o); if(r.st) r.st.ms=Date.now()-t; return r; };
+  const rd=b=>{ const s=Math.min(1,aw/b.width),W=Math.round(b.width*s),H=Math.round(b.height*s),c=new OffscreenCanvas(W,H),x=c.getContext('2d',{willReadFrequently:true}); x.imageSmoothingQuality='high'; x.drawImage(b,0,0,W,H); const d=x.getImageData(0,0,W,H); const t=Date.now(); let r=RD.read({data:d.data,W,H},o); /* a band of the frame's ornament taken for paper: the inner rule is looked for, and the page read again from there */ if(inkpack&&o.ink&&!r.err&&!r.run) try{ const T=inkmap({data:d.data,W,H},{frame:r.frame,topOnly:1}); if(T&&T>r.frame[1]*H+W*0.008){ const q=RD.read({data:d.data,W,H},Object.assign({},o,{T:T-2})); if(!q.err&&q.orn.length>=r.orn.length){ q.st.top=1; r=q; } } }catch(x){} if(r.st) r.st.ms=Date.now()-t; if(inkpack&&o.ink&&!r.err&&(!r.run||r.st.open)) try{ const t2=Date.now(), k=inkpack({data:d.data,W,H},{frame:r.frame,run:r.run,rw:r.rw,orn:r.orn,ban:r.ban,bas:r.bas,sil:{w:RD.TW,h:RD.TH,k:o.sil},lines:o.ink}); k.st.ms=Date.now()-t2; r.st.ink=k.st; if(!k.no){ r.ink=k; } }catch(x){ r.st.ink=String(x&&x.message||x).slice(0,90); } return r; };
   try{ if(bmp){ self.postMessage({id,r:rd(bmp)}); return; }
     /* the archive is slow at times (4 to 22 s for a page nobody asked for lately), and each way to the picture is slow at its own moment: the second way is asked 1.5 s after the first, and so on, and the first answer is used */
     for(let n=0;n<3;n++){ if(n) await new Promise(z=>setTimeout(z,1500*n)); const L=urls||[], cs=[]; const t0=Date.now(), got=await new Promise(done=>{ let left=L.length, over=0; if(!left) return done(null); let next=()=>{};
@@ -155,6 +158,7 @@ function run(msg,tr){ const w=worker(); if(!w) return Promise.resolve({err:'no w
 // kept on the device: a page is read once, and hides at once afterwards, without a connection too
 let DB=null; function db(){ if(!DB) DB=new Promise(res=>{ try{ const r=indexedDB.open('mus-hidemap',1); r.onupgradeneeded=()=>r.result.createObjectStore('p'); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }catch(e){ res(null); } }); return DB; }
 const get=async k=>{ const d=await db(); return d?new Promise(res=>{ try{ const q=d.transaction('p').objectStore('p').get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }catch(e){ res(null); } }):null; };
+const del=async k=>{ const d=await db(); try{ d&&d.transaction('p','readwrite').objectStore('p').delete(k); }catch(e){} };
 const put=async(k,v)=>{ const d=await db(); try{ d&&d.transaction('p','readwrite').objectStore('p').put(v,k); }catch(e){} };
 const MEM=new Map(),PEND=new Map();
 // o: {id: which mushaf, key: this picture, arch:[item,leaf,doc] | urls | el (a canvas), p: Madinah page, lines, idx}
@@ -163,13 +167,14 @@ async function page(o){ const t=Date.now(), r=await page1(o); if(window.HMT&&!r.
 async function page1(o){ const E=edition(o.id); if(!E||o.p<1) return {err:'unknown'}; if(FAIL) return {err:'test'}; const key=o.key+':h'+VER; if(!o.fresh&&MEM.has(key)) return MEM.get(key); if(PEND.has(key)) return PEND.get(key);
   const pr=(async()=>{ if(!o.fresh){ const r=await get(key); if(r&&r.v===VER){ r.t=E.t; r.big=E.big; r.up=E.up; r.nb=E.nb; MEM.set(key,r); return r; } }
     const aw=E.big?1500:1000, kd=u=>(String(u).split('#k=')[1]||'o'), big=U=>E.big?U.map(u=>u.replace('/full/1000,','/full/1500,').replace('_w1000.jpg','_w1500.jpg').replace('&w=1000','&w=1500')):U;
-    const T=tpl(E.t), el0=typeof o.el==='function'?await o.el():o.el, bmp=el0?await createImageBitmap(el0):null, go=urls=>run({urls:big(urls),bmp,aw,o:Object.assign({tpl:T.v,sil:T.k,F:{lr:E.lr,hl:E.hl||(o.p<3&&E.hl1),op:E.op,sr:E.sr,sp:E.sp,g:E.g,cut:E.d?.55:0,oo:E.d&&o.p<3?[E.d[o.p%2][0]-.052,.05,E.d[o.p%2][2]+.052,.95]:0,na:E.n&&E.n[o.p%2],n:E.n&&!(E.d&&o.p<3)&&(o.p<3&&E.n1?E.n1:E.n)[o.p%2]}},spec(o.p,o.lines,o.idx))},bmp?[bmp]:[]), ok=m=>!!(m&&m.r&&!m.r.err);
+    const T=tpl(E.t), el0=typeof o.el==='function'?await o.el():o.el, bmp=el0?await createImageBitmap(el0):null, go=urls=>run({urls:big(urls),bmp,aw,o:Object.assign({tpl:T.v,sil:T.k,F:{lr:E.lr,hl:E.hl||(o.p<3&&E.hl1),op:E.op,sr:E.sr,sp:E.sp,g:E.g,cut:E.d?.55:0,oo:E.d&&o.p<3?[E.d[o.p%2][0]-.052,.05,E.d[o.p%2][2]+.052,.95]:0,na:E.n&&E.n[o.p%2],n:E.n&&!(E.d&&o.p<3)&&(o.p<3&&E.n1?E.n1:E.n)[o.p%2]}},spec(o.p,o.lines,o.idx),{ink:(E.t==='dam'||E.t==='tay'||o.id==='tay')&&window.InkMap&&o.lines&&o.idx?InkMap.lines(o.lines,o.idx,o.p<3):null})},bmp?[bmp]:[]), ok=m=>!!(m&&m.r&&!m.r.err);
     /* Measured Dec 22: for some of Damra's volumes (three of the five tried) the archive's own readable pictures answer 500, and its file list can take 11 s, so the copy that needs no list (images.weserv.nl) is asked at once: alone where it answered last time, beside the archive's where nothing is known yet */
     let m; if(bmp||!o.arch) m=await go(o.urls||[]); else { const W=window.WordMap, list=()=>W.archiveUrls(...o.arch).catch(()=>[]).then(L=>L.filter(u=>kd(u)!=='w').concat(o.urls||[])), w=W.weserv?[W.weserv(...o.arch)]:[]; let pf=''; try{ pf=localStorage.getItem('mus.hmr.'+o.arch[0])||''; }catch(e){}
       if(pf==='w'&&w.length){ m=await go(w); if(!ok(m)) m=await go(await list()); }
       else if(pf){ const L=await list(); m=await go(L.filter(u=>kd(u)===pf).concat(L.filter(u=>kd(u)!==pf),w)); }
       else m=await new Promise(res=>{ let n=2; const f=q=>{ if(ok(q)||!--n) res(q); }; go(w).then(f); list().then(go).then(f); }); }
-    if(!m.r||m.r.err) return {err:(m.r&&m.r.err)||m.err||'empty',dbg:m.r&&(m.r.dbg||m.r.st)}; const r=m.r; put(key,r); r.t=E.t; r.big=E.big; r.up=E.up; r.nb=E.nb; r.src=m.u; if(o.arch&&m.u) try{ localStorage.setItem('mus.hmr.'+o.arch[0],String(m.u).split('#k=')[1]||''); }catch(e){} MEM.set(key,r); return r; })();
+    const oldk=[o.key+':h21',o.key+':h19'], keep=r=>{ r.t=E.t; r.big=E.big; r.up=E.up; r.nb=E.nb; return r; };
+    if(!m.r||m.r.err){ const r9=o.fresh?null:await get(oldk[0])||await get(oldk[1]); if(r9&&r9.frame){ MEM.set(key,keep(r9)); return r9; }   /* no connection: the page as an older version read it */ return {err:(m.r&&m.r.err)||m.err||'empty',dbg:m.r&&(m.r.dbg||m.r.st)}; } const r=m.r; put(key,r); oldk.forEach(k=>del(k)); r.t=E.t; r.big=E.big; r.up=E.up; r.nb=E.nb; r.src=m.u; if(o.arch&&m.u) try{ localStorage.setItem('mus.hmr.'+o.arch[0],String(m.u).split('#k=')[1]||''); }catch(e){} MEM.set(key,r); return r; })();
   PEND.set(key,pr); try{ return await pr; } finally{ PEND.delete(key); } }
 const have=key=>FAIL?null:MEM.get(key+':h'+VER)||null;
 const SP={}; function sprite(t){ if(SP[t]) return SP[t]; const c=document.createElement('canvas'); c.width=TW+2; c.height=TH+2; const x=c.getContext('2d'),I=x.createImageData(TW,TH),k=tpl(t).k; for(let i=0;i<k.length;i++) I.data[i*4+3]=k[i]?255:0; x.putImageData(I,1,1); return SP[t]=c; }
@@ -183,6 +188,7 @@ function paint(cv,r,opt){ opt=opt||{}; const W=opt.w||1200,H=Math.round(W*r.ar);
   for(const q of r.mg||[]){ x.fillStyle='rgb('+q.slice(4).join()+')'; x.fillRect(q[0]*W,q[1]*H,(q[2]-q[0])*W,(q[3]-q[1])*H); }
   if(r.outer){ const g=cells(r.pg),[ol,ot,or,ob]=r.outer.map((v,i)=>v*(i%2?H:W)),pad=(c-a)*(r.st&&r.st.open?0.012:r.t==='dam'?0.014:0.05), box=(x0,y0,x1,y1)=>{ if(x1-x0<2||y1-y0<2) return; x.save(); x.beginPath(); x.rect(x0,y0,x1-x0,y1-y0); x.clip(); x.drawImage(g,0,0,W,H); x.restore(); };
     const op=r.st&&r.st.open, y0=r.up?0:Math.floor(op?Math.max(0,ot-H*0.03):ot), xl=Math.floor(Math.max(0,ol-pad)), xr=Math.ceil(Math.min(W,or+pad)), yb=Math.ceil(ob+(r.big&&!op?0:pad)), y1=r.big?Math.min(H,yb+1):Math.min(H,ob+pad*0.3); box(0,y0,xl,y1); box(xr,y0,W,y1); if(r.big) box(0,yb,W,H); if(r.up) box(xl,0,xr,Math.floor(ot-pad)); }
+  if(opt.open&&r.ink){ x.globalCompositeOperation='destination-out'; InkMap.put(x,r.ink,InkMap.open(r.ink,opt.open),W,H); x.globalCompositeOperation='source-over'; }   // the words he has read, each by its own ink (inkmap.js)
   for(const h of opt.holes||[]) x.clearRect(h[0]*W,h[1]*H,(h[2]-h[0])*W,(h[3]-h[1])*H);
   cv.style.opacity=opt.alpha||1; }
 // until the page is read (or when it cannot be): never an empty sheet and never the ayat. The whole page is covered, and its frame, surah

@@ -67,6 +67,10 @@
     'sharh-taqrib':{item:'book-21273-1',br:['ia800406','ia600406'],dir:'/29/items/book-21273-1',stem:'BOOK_21273_1',off:-1,last:475,sharh:1,name:'تقريب المعاني في شرح حرز الأماني',short:'تقريب المعاني',ed:'سيد لاشين أبو الفرح وخالد بن محمد الحافظ العلمي، مكتبة دار الزمان، الطبعة الخامسة'},
     'sharh-ibnnazim':{item:'sherhaltiba_a56646ljezery',br:['ia600801','ia800801'],dir:'/13/items/sherhaltiba_a56646ljezery',stem:'sherhaltiba_aljezery',off:-1,last:344,sharh:1,name:'شرح طيبة النشر في القراءات العشر لابن الناظم',short:'شرح ابن الناظم',ed:'ضبطه وعلق عليه الشيخ أنس مهرة، دار الكتب العلمية'},
     'sharh-ghanim':{item:'alfirdwsiy2018_gmail_1928_201809',br:['ia902803','ia802803'],dir:'/28/items/alfirdwsiy2018_gmail_1928_201809',stem:'شرح المقدمة الجزرية غانم قدوري الحمد  كتاب   اقرا  اونلاين  1928',off:0,last:680,sharh:1,name:'شرح المقدمة الجزرية',short:'شرح المقدمة الجزرية',ed:'غانم قدوري الحمد، مركز الدراسات والمعلومات القرآنية بمعهد الإمام الشاطبي'},
+    // al-Dani on the Khaqaniyya: the only known manuscript breaks off after the 31st bayt
+    'sharh-dani':{item:'20240516_20240516_2139',br:['ia800103','ia600103'],dir:'/26/items/20240516_20240516_2139',stem:'شرح قصيدة ابي مزاحم-ابو عمرو الداني',off:-1,last:84,sharh:1,name:'شرح قصيدة أبي مزاحم الخاقاني',short:'شرح الداني',ed:'أبو عمرو الداني'},
+    // the printed poem itself, opened whole from mutun.js
+    'matn-salsabil':{item:'20210407_20210407_2143',br:['ia600708','ia800708'],dir:'/25/items/20210407_20210407_2143',stem:'متن السلسبيل الشافي',off:-29,last:46,sharh:1,name:'متن السلسبيل الشافي',short:'السلسبيل الشافي',ed:'عثمان بن سليمان مراد، تحقيق د. حامد بن خير الله سعيد'},
     // (al-Jamzuri's own commentary on his poem with al-Dabbaa's gloss: its file names are too long for the usual address, so its pages come by number; W = the scan's own width; tilt = how far a page was laid aslant on the scanner)
     'sharh-aqrab':{item:'20200310_20200310_1714',pg:1,W:2481,off:0,last:94,sharh:1,tilt:{45:-0.2,46:-0.4,47:0.5,48:-1.3,49:-1.6,50:0.2,51:-1.4,52:1.0,53:-1.6,54:0.6,55:-1.2,56:0.6,57:-0.4,58:0.6,60:-0.9,61:-0.2,62:-0.4,64:-1.1,65:-0.5,66:-0.3,67:0.5,68:-2.2,70:-1.3,71:-0.1,72:-1.3,73:-0.4,75:0.2,76:-1.5,77:-0.6,79:-0.2,80:-0.5,81:-0.9,82:0.1,83:-0.8,84:-0.3,85:-1.2,86:0.1,87:-0.7,88:0.1,89:-1.2,91:-0.4,92:-0.2},name:'أقرب الأقوال على فتح الأقفال شرح تحفة الأطفال',short:'فتح الأقفال مع أقرب الأقوال',ed:'سليمان الجمزوري، وحاشية علي محمد الضباع، تحقيق علي محمد توفيق النحاس، دار الماهر بالقرآن، الطبعة الثانية ١٤٣٦هـ'},
     // al-Sakhawi's poem on the look-alikes, with the editor's notes that write each place out: a piece holds one heading, its bayts and their notes
@@ -88,12 +92,12 @@
   NT('fath',{item:'1167Pdf',br:['ia600908','ia800908'],dir:'/24/items/1167Pdf',st:'1167  كتاب اقرا اونلاين    pdf  فتح الرحمن بكشف ما يلتبس في القرآن',n:646,off:8,name:'فتح الرحمن بكشف ما يلتبس في القرآن',ed:'زكريا الأنصاري، تحقيق محمد علي الصابوني، دار القرآن الكريم، ١٤٠٣هـ'});
   NT('kashf',{item:'20200903_20200903_1310',br:['ia903206','ia803206'],dir:'/15/items/20200903_20200903_1310',st:'كشف المعاني ابن جماعة',n:416,off:-1,last:383,name:'كشف المعاني في المتشابه من المثاني',ed:'بدر الدين ابن جماعة، تحقيق عبد الجواد خلف، جامعة الدراسات الإسلامية بكراتشي، ١٤١٠هـ'});
   NT('asrar',{item:'20240529_20240529_1045',br:['ia903200','ia803200'],dir:'/26/items/20240529_20240529_1045',st:'أسرار التكرار فى القرآن محمود بن حمزه الكرمانى',n:276,off:-1,last:258,name:'أسرار التكرار في القرآن',ed:'محمود بن حمزة الكرماني، تحقيق عبد القادر أحمد عطا، دار الفضيلة'});
-  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=2'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'},sakhawi:{b:'sharh-khatib',ix:'data/sharh-sakhawi.json?v=2',lb:'ضابط السخاوي من «هداية المرتاب»'}};
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=3'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'},khaqaniyya:{b:'sharh-dani',ix:'data/sharh-khaqaniyya.json?v=1'},sakhawi:{b:'sharh-khatib',ix:'data/sharh-sakhawi.json?v=2',lb:'ضابط السخاوي من «هداية المرتاب»'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
   function use(d){ if(d&&d.ayat&&d!==D){ D=d; IX={}; LEN={}; QW=null; d.ayat.forEach((x,i)=>{ IX[x.s+':'+x.a]=i; LEN[x.s]=Math.max(LEN[x.s]||0,x.a); }); } return D; }
-  async function data(){ if(D) return D; if(!DP) DP=fetch('data/hafs.json?v=2').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ DP=null; throw e; }); return use(await DP); }
+  async function data(){ if(D) return D; if(!DP) DP=fetch('data/hafs.json?v=3').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ DP=null; throw e; }); return use(await DP); }
   const suraLen=s=>LEN[s], ayText=(s,a)=>{ const x=D.ayat[IX[s+':'+a]]; return x&&x.u; };
   function pageOf(s,a){ const n=IX[s+':'+a]+1, P=D.pages; let p=1; while(p<604&&P[p+1]<=n) p++; return p; }
   function quranW(){ if(!QW){ QW=new Set(); for(const x of D.ayat) for(const w of Cutter.norm(x.u).split(' ')) QW.add(w); } return QW; }
@@ -150,7 +154,7 @@
   // a book laid out page for page with the mushaf, whose tafsir may run a page ahead of the ayah or behind it; the page after it is shown too when the ayah is the last one explained on its page
   async function shifted(slug,s,a){ const S=SCANS[slug], I=await index(S.dl), at=(s,a)=>{ let d=0; for(const [f,x] of I[s-1]||[]) if(f<=a) d=x; else break; return Math.min(S.last,Math.max(1,pageOf(s,a)+d)); };
     const l=at(s,a), n=a<suraLen(s)?[s,a+1]:s<114?[s+1,1]:null; return {slug,leaf:l+S.off,page:1,more:n&&at(n[0],n[1])>l&&n[0]===s?1:0}; }
-  const find=(slug,s,a,at)=>{ const S=SCANS[slug]; return S.dl?shifted(slug,s,a):S.ik?many(slug,s,a,at):S.idx?one(slug,s,a):Promise.resolve({slug,leaf:pageOf(s,a)+S.off,page:1}); };
+  const find=(slug,s,a,at)=>{ const S=SCANS[slug]; return S.find?S.find(slug,s,a):S.dl?shifted(slug,s,a):S.ik?many(slug,s,a,at):S.idx?one(slug,s,a):Promise.resolve({slug,leaf:pageOf(s,a)+S.off,page:1}); };
 
   // ---------- the pictures ----------
   // the archive's own reader gives a page at half its size in a second or two, then the scan's full size takes its place;
@@ -163,7 +167,16 @@
   const PIC=new Map();
   const one1=(u,cors)=>new Promise((ok,no)=>{ const im=new Image(); if(cors) im.crossOrigin='anonymous'; im.onload=()=>im.naturalWidth>1?ok(im):no(new Error('empty')); im.onerror=()=>no(new Error('img')); im.src=u; });
   // the page's address that answered, at half size (big=0) or full size (big=1)
-  function pic(slug,l,big){ const k=slug+'|'+l+'|'+big; if(!PIC.has(k)) PIC.set(k,(async()=>{ const S=SCANS[slug]; let er; const uPG=n=>'https://archive.org/download/'+S.item+'/page/n'+l+'_w'+n+'.jpg', w=big?2000:1000;
+  // where this book stands (PageTurn.pix): written beside it above, or looked up by the name of its file; a leaf here is the number of its picture, and in the books marked pg its place in the archive's own order
+  const PX=()=>window.PageTurn&&PageTurn.pix, QM=new WeakMap();
+  function qOf(S){ if(QM.has(S)) return QM.get(S); const P=PX(), flat=q=>P.byNumber(q); let p;
+    if(!P||!S.item) p=Promise.resolve(null); else if(S.pg) p=P.info(S.item); else { const id=S.item+'/'+(S.sub?S.sub+'/':'')+S.stem; p=P.placed(id).then(q=>q?flat(q):S.br.length&&S.dir&&!S.sub?{i:S.item,h:S.br.map(b=>b+'.us.archive.org'),d:S.dir,z:S.stem+'_jp2.zip',s:S.stem+'_jp2/'+S.stem+'_',x:'.jp2',g:[]}:P.info(id).then(flat)); }
+    p=p.catch(()=>{ QM.delete(S); return null; }); QM.set(S,p); return p; }
+  // (the pictures used last stay in memory; the older ones come again from the device)
+  function pic(slug,l,big,pri){ const k=slug+'|'+l+'|'+big; if(PIC.size>70){ const [k0,p0]=PIC.entries().next().value; PIC.delete(k0); p0.then(x=>{ if(/^blob:/.test(x.u)) setTimeout(()=>URL.revokeObjectURL(x.u),120000); },()=>{}); }
+    if(PIC.has(k)){ const p=PIC.get(k); PIC.delete(k); PIC.set(k,p); } else PIC.set(k,(async()=>{ const S=SCANS[slug]; let er;
+      const q=await qOf(S); if(q) try{ const u=URL.createObjectURL(await PX().get(q,l,big?0:1,pri==null?(big?1:0):pri)), im=await one1(u,1); if(!q.w) q.w=im.naturalWidth*(big?1:2); if(S.rot&&S.rot[l]&&!(S.rot[l]!==2&&im.naturalWidth<im.naturalHeight)) return {u:await turned(im,S.rot[l]),c:1,half:!big}; return {u,c:1,half:!big}; }catch(e){ er=e; }
+      const uPG=n=>'https://archive.org/download/'+S.item+'/page/n'+l+'_w'+n+'.jpg', w=big?2000:1000;
       for(const [u,c] of S.pg?[[uPG(w),0],[uPG(w)+'?r=1',0],[uPG(big?1800:900),0]]:[[uDL(S,l,big?0:1),1],[uII(S,l),1],...S.br.map((b,i)=>[uBR(S,l,i),0])]){ try{ const im=await one1(u,c), half=/&reduce=1$/.test(u); if(S.rot&&S.rot[l]&&(S.pg||c||!/&rotate=[1-9]/.test(u))&&!(S.rot[l]!==2&&im.naturalWidth<im.naturalHeight)) return {u:await turned(im,S.rot[l]),c:1,half}; return {u,c,half}; }catch(e){ er=e; } } throw er; })().catch(e=>{ PIC.delete(k); throw e; }));
     return PIC.get(k); }
   function put(img,p){ if(p.c) img.crossOrigin='anonymous'; else img.removeAttribute('crossorigin'); img.dataset.half=p.half?1:0; img.src=p.u; }
@@ -236,8 +249,8 @@
       +'.tsp{position:relative;box-sizing:content-box;overflow:hidden;background:#fff;direction:ltr;cursor:zoom-in;margin:0 auto}.tsp img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0;border-radius:0;min-height:0}.tsp.cutp img{position:absolute}'
       +'.tsp.wait:not(.cutp){min-height:120px}.tsp.wait img{visibility:hidden}.tsp.wait::after{content:"جارٍ تحميل صفحة الكتاب…";position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#5d6b64;direction:rtl}.tsp.fail{aspect-ratio:auto!important;cursor:default}'
       +'.tsp.cutp:not(.note)+.tsp.note{border-top:1px solid #8a8a8a;margin-top:6px!important}.tspn{font-size:13px;color:#5d6b64;text-align:center;margin:2px 0 10px}.tsn{font-size:15px;color:#5d6b64;line-height:1.8;padding:8px 0;direction:rtl}'
-      +'[data-tsk="sharh-ghanim"] img{filter:url(#cyink)}'   // (its verses are printed in pale blue: made deep enough to read; the uploader's pale emblem turns white)
-      +'[data-tsk^="gh-1424"] img{filter:url(#ghpaper)}'
+      +'[data-tsk="sharh-ghanim"] :is(img,canvas){filter:url(#cyink)}'   // (its verses are printed in pale blue: made deep enough to read; the uploader's pale emblem turns white)
+      +'[data-tsk^="gh-1424"] :is(img,canvas){filter:url(#ghpaper)}'
       +'button.ghb{font:inherit;font-size:13px;line-height:1.5;color:#1d6b3a;background:none;border:0;border-radius:0;min-height:0;padding:7px 0 9px;margin:-3px 0;cursor:pointer;text-align:start}.ghb bdi{font-family:system-ui,sans-serif;font-size:.95em}.tszm{position:absolute;right:0;width:5px;background:#c9a646;border-radius:3px;pointer-events:none}'
       +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}';
     document.head.appendChild(c); }
@@ -260,14 +273,20 @@
 
   // the whole page, with the pages before and after it: a finger to the right or the left turns it (pageturn.js)
   let W=null, WS='', MK=[], MT=0, ZA=null; const zS=()=>SCANS[WS];
-  function mark(b,im,l){ const M=MK.filter(p=>p[0]===l); if(!M.length) return -1; const H=im.naturalHeight*(im.dataset.half==='1'?2:1); if(H<9) return -1; const y0=Math.min(...M.map(p=>p[2]))/H, y1=Math.max(...M.map(p=>p[4]))/H;
+  function mark(b,im,l){ const M=MK.filter(p=>p[0]===l); if(!M.length) return -1; const H=im._r<0?(im.naturalHeight||im.height)*(b._w||NaN)/(im.naturalWidth||im.width):im.naturalHeight*(im._r>0?1<<im._r:im.dataset.half==='1'?2:1); if(!(H>8)) return -1; const y0=Math.min(...M.map(p=>p[2]))/H, y1=Math.max(...M.map(p=>p[4]))/H;
     b.querySelectorAll('.tszm').forEach(x=>x.remove()); const m=document.createElement('i'); m.className='tszm'; m.style.top=100*y0+'%'; m.style.height=100*(y1-y0)+'%'; b.append(m); return y0; }
-  async function leafEl(l){ const slug=WS, b=document.createElement('div'), im=new Image(); b.className='ptp'; im.alt=zS().name+'، '+where(zS(),l); let p; try{ p=await pic(slug,l,0); }catch(e){ p=await pic(slug,l,1); b._full=1; } im.decoding='async'; put(im,p); await im.decode().catch(()=>{}); b.append(im); mark(b,im,l); return b; }
-  function win(){ if(W) return W; css(); W=PageTurn.win('tsZ',{cls:'tszv',min:()=>0,max:()=>zS().last+zS().off,near:2,title:()=>zS().name.split(' (')[0],label:l=>where(zS(),l),el:leafEl,
-      shown:(l,b)=>{ const slug=WS, im=b.querySelector('img'), V=W.V;
+  async function leafOld(l){ const slug=WS, b=document.createElement('div'), im=new Image(); b.className='ptp'; im.alt=zS().name+'، '+where(zS(),l); let p; try{ p=await pic(slug,l,0); }catch(e){ p=await pic(slug,l,1); b._full=1; } im.decoding='async'; put(im,p); await im.decode().catch(()=>{}); b.append(im); mark(b,im,l); return b; }
+  // (a page laid wrongly on the scanner is turned first: it goes the older way)
+  function leafEl(l,now){ const S=zS(); if(!PX()||S.rot&&S.rot[l]) return leafOld(l); const Q=qOf(S), p=PX().later(Q,l,{now,need:()=>PX().need(W&&W.V),alt:S.name+'، '+where(S,l),put:async(b,im)=>{ if(im._r<0){ const q=await Q; b._w=S.W||q&&q.w; } if(MK.length&&zS()===S) mark(b,im,l); }});
+    const r=p.catch(e=>{ if(e.message==='left') throw e; return leafOld(l); }); r.hurry=p.hurry; return r; }
+  function win(){ if(W) return W; css(); W=PageTurn.win('tsZ',{cls:'tszv',min:()=>0,max:()=>zS().last+zS().off,near:4,title:()=>zS().name.split(' (')[0],label:l=>where(zS(),l),el:leafEl,file:()=>qOf(zS()),left0:(k,f)=>{ const q=qOf(zS()); q.then(q=>q&&PX().leave(q,k,f)); },
+      shown:(l,b)=>{ const im=b.querySelector('img,canvas'), V=W.V;
         // (the ayah's lines are marked by a thin line at the page's edge, and the page is brought to them)
-        const y=MK.length?mark(b,im,l):-1; if(y>=0&&MT!==l){ MT=l; V.scrollTop=Math.max(0,y*im.clientHeight-40); }
-        if(!b._full){ b._full=1; pic(slug,l,1).then(async p=>{ const n=new Image(); put(n,p); n.alt=im.alt; await n.decode().catch(()=>{}); if(!n.naturalWidth||WS!==slug) return; im.replaceWith(n); mark(b,n,l); }).catch(()=>{ b._full=0; }); } }}); return W; }
+        const y=MK.length&&im?mark(b,im,l):-1; if(y>=0&&MT!==l){ MT=l; V.scrollTop=Math.max(0,y*im.clientHeight-40); }
+        if(!b._pix&&!b._full&&V.classList.contains('big')){ b._full=1; const slug=WS; pic(slug,l,1).then(async p=>{ const n=new Image(); put(n,p); n.alt=im.alt; await n.decode().catch(()=>{}); if(!n.naturalWidth||WS!==slug) return; im.replaceWith(n); mark(b,n,l); }).catch(()=>{ b._full=0; }); } },
+      zoomed:big=>{ if(big&&W.R.el&&!W.R.el._pix) W.R.go(W.R.n,0); }}); return W; }
+  // a page some button leads to, made ready before he presses it (l = its leaf)
+  const warm=(slug,l,pri)=>{ const S=SCANS[slug]; if(S&&PX()&&!(S.rot&&S.rot[l])) return qOf(S).then(q=>q&&PX().warm(q,l,0,pri)); };
   const zset=(slug,mk)=>{ WS=slug; MK=mk||[]; MT=0; win().V.dataset.tsk=slug; };
   function zoom(slug,l,mk){ ZA=null; zset(slug,mk); return W.open(l); }
 
@@ -276,6 +295,9 @@
     if(b.dataset.ts==='zoom'){ if(!b.classList.contains('fail')) zoom(box.dataset.tsk,+b.dataset.l); }
     else if(b.dataset.ts==='rest'){ const t=b.nextElementSibling, f=t.content.cloneNode(true), n=[...f.querySelectorAll('img[data-l]')]; b.replaceWith(f); t.remove(); n.forEach(i=>near?near.observe(i):fetchPic(i)); }
     else if(b.dataset.ts==='again'&&box._re) box._re(); },true);
+
+  // a finger drawn sideways over a page shown in a panel: the whole page after it, or before it, opens (his words Dec 24: any swipe, in every book)
+  if(window.PageTurn) PageTurn.inline('.tsp[data-ts="zoom"]:not(.fail)',(b,d)=>{ const x=b.closest('[data-tsk]'), S=x&&SCANS[x.dataset.tsk]; if(S) zoom(x.dataset.tsk,Math.max(0,Math.min(S.last+S.off,+b.dataset.l+d))); });
 
   // fills el with the book's own page for the ayah; ok() tells whether el still waits for this book (another may have been chosen)
   // (opt, from ihalat.js: a place another passage refers to; first = how many pages stand before «بقية الكلام», at = [leaf, height] where the place begins inside the passage, which is then cut from there on)
@@ -301,7 +323,7 @@
   // screen; m may name two poems, and the bayt is looked for in both; n="201" gives the bayt's running number instead (n="26-28": several bayts together). What it holds (a typed text) shows only when the page has no place for it or no line.
   const nmz=s=>String(s||'').replace(/[\u064b-\u065f\u0670\u0640\u06d6-\u06ed\u200c-\u200f]/g,'').replace(/[أإآاٱ]/g,'ا').replace(/ى|ئ/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/[^ء-ي]/g,'');
   const tri3=s=>{ const o=new Set(); for(let i=0;i<s.length-2;i++) o.add(s.slice(i,i+3)); return o; };
-  const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=3').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),w:nmz(b[0]+b[1]),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
+  const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=6').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),w:nmz(b[0]+b[1]),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
   // (several bayts together are parted by «/»: the first one counts; a few words of a bayt are enough when no other bayt comes near)
   async function baytNo(k,q){ const L=await matn(k), one=x=>{ const w=nmz(x), T=tri3(w); if(w.length<5) return null; const E=L.map((y,i)=>y.w.includes(w)?i+1:0).filter(Boolean); if(E.length===1) return [E[0],1]; if(T.size<5) return null;
       let b=0,bs=0,b2=0; L.forEach((y,i)=>{ let n=0; for(const g of T) if(y.t.has(g)) n++; n/=T.size; if(n>bs){ b2=bs; bs=n; b=i+1; } else if(n>b2) b2=n; }); return bs>=0.6||(bs>=0.42&&bs>=b2*1.6)?[b,bs]:null; };
@@ -317,5 +339,9 @@
       async open(){ if(this._done) return; this._done=1; this.innerHTML='<div class="tsn">جارٍ فتح صفحة الشرح…</div>'; let r=null, er=0; try{ r=await sharh(this.getAttribute('m'),this.getAttribute('q'),this.getAttribute('n')); }catch(e){ er=1; LOG.push(String(e&&e.stack||e)); }
         if(r){ this.innerHTML=html(r.slug,r); watch(this); } else { this.innerHTML=''; if(this._alt.childNodes.length) this.append(this._alt); else if(er) this.innerHTML='<div class="tsn">يحتاج الشرح إلى اتصال بالإنترنت أول مرة.</div>'; else this.style.minHeight=0; } } }); }
 
-  window.TafScan={ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
+  // one page of a book, shown whole where it is asked for (sura.js); a tap opens it with the pages around it
+  function page(el,slug,leaf){ css(); el.innerHTML='<div class="tsh">'+esc(where(SCANS[slug],leaf))+'</div>'+html(slug,{slug,leaf,page:1}); el.querySelector('.tsbox')._re=()=>page(el,slug,leaf); watch(el); }
+  // a place found by another file (irab.js): {slug, pieces, label}
+  function shown(el,slug,r){ css(); el.innerHTML=html(slug,r); el.querySelector('.tsbox')._re=()=>shown(el,slug,r); watch(el); }
+  window.TafScan={warm,page,show:shown,ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,at:zoomAt,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
 })();
