@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+cut     old version whole                  shell-v985
+cut     opened with                        shell-v985
+cut     line lost midway, versions whole   shell-v987
+cut     opens without the line             [true,"new",6]
+cut     new version whole after ms         2
+cut     versions kept                      shell-v987
+cut     then, no line at all               [{"seen":{},"gap":300.1,"dcl":174,"early":420,"page":543,"all":843,"gone":896},true,"clear",77,6]
+cut     his own things                     ["{\"2:255\":{\"c\":1,\"t\":\"x\"}}","{\"a\":1}",300000,200000,"77"]
+cut     turn                               29
+cut     old text file gone                 ["/data/mushafs.json?v=7",true,172]
+cut     large files read                   [1734513,623146,763389,647804,14848852,true]
+cut     faults                             []
