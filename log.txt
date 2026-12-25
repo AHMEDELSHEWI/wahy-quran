@@ -1,0 +1,5 @@
+page /musahhih/mawsua.html true true 3005
+RESULT mawsua-muyassar [899,1581]
+RESULT mawsua-tarifi [1307,1985]
+sura page object
+errors: none
