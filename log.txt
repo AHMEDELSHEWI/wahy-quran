@@ -1,0 +1,49 @@
+07:15:51 API 30 11 webview 83.0.4103.106
+07:15:51 install 35 Performing Streamed Install
+Success
+
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermissionInternal(PermissionManagerService.java:1451)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:1410)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:2287)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:249)
+	at android.os.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:98)
+	at android.os.ShellCommand.exec(ShellCommand.java:44)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21646)
+	at android.os.Binder.shellCommand(Binder.java:929)
+	at android.os.Binder.onTransact(Binder.java:813)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4603)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4305)
+	at android.os.Binder.execTransactInternal(Binder.java:1159)
+	at android.os.Binder.execTransact(Binder.java:1123)
+07:15:56   ok   app 35 opens 
+07:15:59   ok   no app message while there is none 
+07:16:03   ok   old app: message "تحديث جديد للتطبيقثبِّت الآنلاحقًا"
+07:16:09 finger on ثبِّت الآن
+07:16:15 after press فعِّل «السماح من هذا المصدر»، ثم ارجع إلى البرنامج. com.android.settings/.Settings$ManageAppExternalSourcesActivity
+07:16:20 after the permission com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity pid 6208
+07:16:23 Android asks: com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity Install
+07:16:24   ok   35 -> 36 put in 36
+07:16:34 line ثُبِّتت النسخة ٣٦ من التطبيق.
+07:16:34   ok   data and page kept 36 ["150","yes",150]
+07:16:34 quietState no
+07:16:36   ok   message 
+07:16:37 says اضغط «تحديث» في نافذة أندرويد.
+07:16:40 Android asks: Install
+07:16:40   ok   36 -> 37 with one question [445,37]
+07:16:46 opens by itself? com.google.android.apps.nexuslauncher/.NexusLauncherActivity pid 6808
+07:16:49 line ثُبِّتت النسخة ٣٧ من التطبيق.
+07:16:50   ok   data and page kept 37 ["150","yes",150]
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+07:17:07   ok   an older file under a newer number refused [37,"",""]
+07:17:12   ok   data and page kept offline ["150","yes",150]
+07:17:12 bar offline تحديث جديد للتطبيقثبِّت الآنلاحقًا
+07:17:12 page errors EXC TypeError: Failed to update a ServiceWorker for scope ('http://localhost:8123/wahy-quran/musahhih/') with script ('http://localhost:8123/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script.
+07:17:12 crashes none
+07:17:12 FAILED: 0
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 27226 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
