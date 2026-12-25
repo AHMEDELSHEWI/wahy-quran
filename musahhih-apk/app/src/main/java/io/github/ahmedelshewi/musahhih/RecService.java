@@ -52,7 +52,7 @@ public class RecService extends Service {
 
     // ---------- what is on the phone ----------
     static final class Have { String meta = "{}"; final TreeMap<Integer, Long> s = new TreeMap<>(); }
-    static final class Cur { int m, s; volatile long b, t; }
+    static final class Cur { int m, s; volatile long b, t; Books.E e; }   // e: a book of «نزِّل كل شيء» (Books.java) in place of a surah
     static TreeMap<Integer, Have> have;                    // read from the folder once, then kept in step
     static JSONArray q;                                    // [{m,u,n,r,k,s:[...]}], first = now
     static final List<Cur> cur = new ArrayList<>();
@@ -69,7 +69,9 @@ public class RecService extends Service {
     static File part(Context c, int m, int s) { return new File(dir(c, m), nnn(s) + ".part"); }
     static long free(Context c) { try { return new StatFs(root(c).getPath()).getAvailableBytes(); } catch (Exception e) { return -1; } }
 
+    static File books(Context c) { File d = c.getExternalFilesDir("lib"); if (d == null) d = new File(c.getFilesDir(), "lib"); d.mkdirs(); return d; }   // the library's own folder, as MainActivity.libDir()
     static void load(Context c) {
+        Books.load(books(c), new File(c.getFilesDir(), "kull.json"));
         synchronized (L) {
             if (have != null) return;
             TreeMap<Integer, Have> h = new TreeMap<>();
@@ -159,6 +161,33 @@ public class RecService extends Service {
     }
     static boolean queued(int m) { for (int i = 0; i < q.length(); i++) if (q.optJSONObject(i) != null && q.optJSONObject(i).optInt("m") == m) return true; return false; }
 
+    // ---------- «نزِّل كل شيء» ----------
+    /** the whole list, over Wi-Fi only; the recitations in it are asked for one by one with add() */
+    static String allSet(Context c, String json) {
+        load(c); String r = Books.set(json); if (!"ok".equals(r)) return r;
+        prefs(c).edit().putBoolean("paused", false).putBoolean("wifi", true).commit(); if ("full".equals(st)) st = "idle";
+        return kick(c) ? "ok" : "fail";
+    }
+    static void allStop(Context c) { load(c); Books.stop(); poke(); }
+    static String allInfo(Context c) {
+        load(c);
+        try {
+            JSONObject o = Books.info(); boolean some; JSONObject R = o.optJSONObject("rec");
+            synchronized (L) {
+                some = q.length() > 0 || Books.pending();
+                if (R != null) {
+                    long b = 0, n = 0, w = 0; JSONArray I = R.getJSONArray("r"); Set<Integer> ids = new HashSet<>(); for (int i = 0; i < I.length(); i++) ids.add(I.getInt(i));
+                    for (int m : ids) { Have h = have.get(m); if (h != null) { n += h.s.size(); for (long x : h.s.values()) b += x; } }
+                    for (int i = 0; i < q.length(); i++) { JSONObject e = q.getJSONObject(i); if (ids.contains(e.getInt("m"))) w += e.getJSONArray("s").length(); }
+                    synchronized (cur) { for (Cur x : cur) if (x.e == null && ids.contains(x.m)) b += x.b; }
+                    R.put("b", b).put("c", n).put("n", n + w);
+                }
+                for (Cur x : new ArrayList<>(cur)) if (x.e == null) { String t = ""; for (int i = 0; i < q.length(); i++) if (q.getJSONObject(i).getInt("m") == x.m) t = q.getJSONObject(i).optString("r"); o.getJSONArray("cur").put(new JSONObject().put("m", x.m).put("s", x.s).put("n", t).put("b", x.b).put("z", x.t)); }
+            }
+            return o.put("st", !some ? "idle" : paused(c) ? "paused" : me == null && !"full".equals(st) ? "stop" : st).put("wifi", wifiOnly(c)).put("free", free(c)).put("keep", Books.KEEP).put("got", got).toString();
+        } catch (Exception e) { return "{}"; }
+    }
+
     static void pause(Context c, boolean on) {
         load(c); prefs(c).edit().putBoolean("paused", on).commit();
         if (on) poke(); else { if ("full".equals(st)) st = "idle"; kick(c); }
@@ -171,7 +200,7 @@ public class RecService extends Service {
             synchronized (L) {
                 o.put("st", q.length() == 0 ? "idle" : paused(c) ? "paused" : me == null && !"full".equals(st) ? "stop" : st).put("wifi", wifiOnly(c)).put("free", free(c)).put("keep", KEEP).put("got", got);
                 o.put("q", new JSONArray(q.toString()));
-                JSONArray C = new JSONArray(); synchronized (cur) { for (Cur x : cur) C.put(new JSONObject().put("m", x.m).put("s", x.s).put("b", x.b).put("t", x.t)); } o.put("cur", C);
+                JSONArray C = new JSONArray(); synchronized (cur) { for (Cur x : cur) if (x.e == null) C.put(new JSONObject().put("m", x.m).put("s", x.s).put("b", x.b).put("t", x.t)); } o.put("cur", C);
                 JSONArray G = new JSONArray(); for (String g : gone) G.put(g); o.put("gone", G);
                 JSONObject H = new JSONObject();
                 for (Map.Entry<Integer, Have> e : have.entrySet()) {
@@ -188,7 +217,7 @@ public class RecService extends Service {
     /** starts (or wakes) the service when something is wanted and nothing holds it back */
     static boolean kick(Context c) {
         load(c);
-        synchronized (L) { if (q.length() == 0 || paused(c)) return true; }
+        synchronized (L) { if ((q.length() == 0 && !Books.pending()) || paused(c)) return true; }
         if (me != null) { poke(); return true; }
         try { c.startForegroundService(new Intent(c, RecService.class)); return true; } catch (Exception e) { return false; }   // Android refuses it from the background; it starts when the app is opened
     }
@@ -236,13 +265,17 @@ public class RecService extends Service {
         try { if (on) { if (!wake.isHeld()) wake.acquire(6 * 3600 * 1000L); if (!wl.isHeld()) wl.acquire(); } else { if (wake.isHeld()) wake.release(); if (wl.isHeld()) wl.release(); } } catch (Exception ignored) { }
     }
 
-    /** the next surah nobody is bringing; null = none */
+    /** the next book or surah nobody is bringing, in the order he was shown: the books before the recitations, the recitations, the rest; null = none */
     Cur next() {
+        Books.E e = Books.next(1); if (e == null) { Cur x = surah(); if (x != null) return x; e = Books.next(2); }
+        if (e == null) return null; Cur x = new Cur(); x.e = e; synchronized (cur) { cur.add(x); } return x;
+    }
+    Cur surah() {
         synchronized (L) { synchronized (cur) {
             for (int i = 0; i < q.length(); i++) {
                 JSONObject e = q.optJSONObject(i); if (e == null) continue; int m = e.optInt("m"); JSONArray T = e.optJSONArray("s"); if (T == null) continue;
                 for (int j = 0; j < T.length(); j++) {
-                    int s = T.optInt(j); boolean busy = false; for (Cur x : cur) if (x.m == m && x.s == s) busy = true;
+                    int s = T.optInt(j); boolean busy = false; for (Cur x : cur) if (x.e == null && x.m == m && x.s == s) busy = true;
                     if (!busy) { Cur x = new Cur(); x.m = m; x.s = s; cur.add(x); return x; }
                 }
             }
@@ -266,7 +299,7 @@ public class RecService extends Service {
         for (int i = 0; i < WORKERS; i++) { Thread t = new Thread(this::work, "rec" + i); crew.add(t); t.start(); }
         while (!halted()) {
             int left; synchronized (L) { left = q.length(); }
-            if (left == 0) break;
+            if (left == 0 && !Books.pending()) break;
             String ln = line(); if (!ln.isEmpty()) st = ln; else if (fails >= 6) st = "net"; else if (!"full".equals(st)) st = "run";
             locks("run".equals(st)); show();
             synchronized (cur) { try { cur.wait("run".equals(st) ? 1500 : 20000); } catch (InterruptedException ignored) { } }
@@ -274,18 +307,30 @@ public class RecService extends Service {
         stop = true; poke();
         for (Thread t : crew) { try { t.join(20000); } catch (InterruptedException ignored) { } }
         locks(false);
-        boolean done; synchronized (L) { done = q.length() == 0; }
+        boolean done; synchronized (L) { done = q.length() == 0 && !Books.pending(); }
+        boolean whole = done && Books.on; if (whole) Books.finish();
         me = null; if (done) st = "idle";
-        if (done || "full".equals(st)) last(done);
+        if (done || "full".equals(st)) last(done, whole || Books.on);
         stopForeground(true); stopSelf();
-        synchronized (L) { if (q.length() > 0 && !paused(this) && !"full".equals(st)) kick(getApplicationContext()); }   // something was asked for in the last moment
+        synchronized (L) { if ((q.length() > 0 || Books.pending()) && !paused(this) && !"full".equals(st)) kick(getApplicationContext()); }   // something was asked for in the last moment
     }
 
+    final Books.Ask ask = new Books.Ask() {
+        public boolean off() { return stop || paused(RecService.this) || (wifiOnly(RecService.this) && !line().isEmpty()); }
+        public long free() { return RecService.free(RecService.this); }
+        public void got(long n) { synchronized (cur) { got += n; } }
+    };
     void work() {
         while (!halted()) {
             if (!line().isEmpty()) { rest(20000); continue; }
             Cur x = next(); if (x == null) { rest(3000); continue; }
             try {
+                if (x.e != null) {
+                    String r = Books.after(x.e, Books.bring(x.e, ask)); if ("ok".equals(r)) { fails = 0; rest(400); } else if ("full".equals(r)) st = "full";
+                    else if ("net".equals(r)) { fails++; synchronized (cur) { cur.remove(x); } x = null; rest(Math.min(60000, 1500L << Math.min(5, fails / WORKERS))); }
+                    else rest(400);   // easy on the source
+                    continue;
+                }
                 String r = bring(x);
                 if ("ok".equals(r)) { fails = 0; finish(x.m, x.s); }
                 else if ("gone".equals(r)) { gone.add(x.m + ":" + x.s); finish(x.m, x.s); }
@@ -325,7 +370,7 @@ public class RecService extends Service {
             } else { from = 0; total = len; }
             if (total < 1000) return "net";
             x.b = from; x.t = total;
-            if (free(this) < total - from + KEEP) return "full";
+            if (free(this) < total - from + (Books.on ? Books.KEEP : KEEP)) return "full";
             try (InputStream in = h.getInputStream(); RandomAccessFile out = new RandomAccessFile(p, "rw")) {
                 out.setLength(from); out.seek(from); byte[] b = new byte[131072]; int n, k = 0;
                 while ((n = in.read(b)) > 0) {
@@ -359,7 +404,18 @@ public class RecService extends Service {
     }
 
     // ---------- the notification, in fusha ----------
+    /** the whole of «نزِّل كل شيء» in one line: {title, text, permille, 1000} */
+    String[] whole() {
+        try {
+            JSONObject o = new JSONObject(allInfo(this)); long z = 0, b = 0; JSONArray S = o.getJSONArray("sec"); for (int i = 0; i < S.length(); i++) { z += S.getJSONObject(i).getLong("z"); b += S.getJSONObject(i).getLong("b"); }
+            JSONObject R = o.optJSONObject("rec"); if (R != null) { z += R.getLong("z"); b += R.getLong("b"); }
+            String s = "net".equals(st) ? "انقطع الاتصال، ويُستأنف التنزيل وحده حين يعود" : "wifi".equals(st) ? "ينتظر التنزيل شبكة واي فاي" : "نُزِّل " + gb(b) + " من " + gb(Math.max(z, b)) + " غيغابايت";
+            return new String[]{"تنزيل الكتب والمصاحف والتلاوات", s, String.valueOf(Math.min(1000, z == 0 ? 0 : b * 1000 / z)), "1000"};
+        } catch (Exception e) { return new String[]{"تنزيل الكتب والمصاحف والتلاوات", "", "0", "1000"}; }
+    }
+    static String gb(long b) { return WirdAlarm.ar(b / 1000000000L) + "٫" + WirdAlarm.ar(b % 1000000000L / 100000000L); }
     String[] words() {
+        if (Books.on) return whole();
         synchronized (L) {
             JSONObject e = q.optJSONObject(0); if (e == null) return new String[]{"تنزيل التلاوات", "", "0", "0"};
             int c = e.optInt("c", 114), left = e.optJSONArray("s") == null ? 0 : e.optJSONArray("s").length(); Have h = have.get(e.optInt("m")); int in = h == null ? 0 : h.s.size();
@@ -384,9 +440,9 @@ public class RecService extends Service {
     }
     String shown = "";
     void show() { String k = String.join("|", words()); if (k.equals(shown)) return; shown = k; try { nm().notify(NID, note()); } catch (Exception ignored) { } }
-    void last(boolean done) {
+    void last(boolean done, boolean all) {
         try { nm().notify(NDONE, new Notification.Builder(this, CH).setSmallIcon(R.drawable.ic_stat).setContentIntent(open()).setAutoCancel(true)
-                .setContentTitle(done ? "اكتمل تنزيل التلاوات" : "توقف تنزيل التلاوات").setContentText(done ? "تسمعها الآن دون إنترنت." : "لا تكفي المساحة الباقية في الهاتف.").build()); } catch (Exception ignored) { }
+                .setContentTitle(all ? (done ? "اكتمل تنزيل الكتب والمصاحف والتلاوات" : "توقف التنزيل") : done ? "اكتمل تنزيل التلاوات" : "توقف تنزيل التلاوات").setContentText(done ? (all ? "تعمل كلها الآن دون إنترنت." : "تسمعها الآن دون إنترنت.") : "لا تكفي المساحة الباقية في الهاتف.").build()); } catch (Exception ignored) { }
     }
 
     @Override public void onDestroy() {
