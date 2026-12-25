@@ -14,7 +14,7 @@ jobs:
           set +e
           cd lab; npm init -y >/dev/null; npm i --no-audit --no-fund playwright-core >/dev/null; mkdir -p out
           if [ ${{ matrix.k }} = new ]; then timeout 240 node t6.mjs > out/log.txt 2>&1
-          else node gen.mjs; (timeout 200 node t1.mjs a; timeout 100 node t2.mjs a; echo '### e'; timeout 120 node t1.mjs e; timeout 100 node t5.mjs) > out/log.txt 2>&1; fi
+          else node gen.mjs; (timeout 100 node t1.mjs a; timeout 60 node t2.mjs a; echo '### e'; timeout 80 node t1.mjs e; timeout 60 node t5.mjs) > out/log.txt 2>&1; fi
           true
       - run: |
           rm -rf lab/f lab/node_modules; git config user.name lab; git config user.email noreply@anthropic.com
