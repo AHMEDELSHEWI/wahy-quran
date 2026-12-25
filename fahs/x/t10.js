@@ -1,0 +1,10 @@
+// the page's memory after each kind of opening
+const {S,pdf,boot,sleep,T}=require('./lib.js'); (async()=>{ const A='f399401194'; S.pdf={[A]:pdf(630,[1,.6,.6],'KUWAIT')}; const C=await boot(384,785,8241,{lib:[A,'f7755921']}); await C.start(); const m=async n=>{ await sleep(1500); await C.cmd('HeapProfiler.collectGarbage'); await C.cmd('HeapProfiler.collectGarbage'); const x=await C.cmd('Runtime.getHeapUsage'); console.log(n,(x.usedSize/1e6).toFixed(1),'back',((x.backingStorageSize||0)/1e6).toFixed(1)); };
+ await m('start'); await sleep(8000); await m('start+10s');
+ await T('zoom',async()=>{ await C.J(`(async()=>{ await TafScan.zoom(TafScan._.vol('ar-tafsir-al-baghawi',1),40); return 1; })()`); await sleep(1500); await C.js(`document.querySelector('#tsZ .ptx').click()`); await m('zoom'); });
+ await T('reader',async()=>{ await C.J(`MushafReader.open('musshaf_kuweit','مصحف الكويت',()=>{},150)`); await sleep(3000); await m('reader open'); await C.js(`document.getElementById('mrX').click()`); await m('reader closed'); });
+ await T('asbab',async()=>{ await C.J(`(async()=>{ const d=document.createElement('div'); document.body.append(d); await AsbabCut.fill(d,2,26); await new Promise(r=>setTimeout(r,2500)); d.remove(); return 1; })()`); await m('asbab'); });
+ await T('sadi',async()=>{ await C.J(`(async()=>{ const d=document.createElement('div'); document.body.append(d); await TafScan.fill(d,'ar-tafsir-as-saadi',2,26); await new Promise(r=>setTimeout(r,2500)); d.remove(); return 1; })()`); await m('sadi'); });
+ await T('lib',async()=>{ await C.J(`(LibOpen('tatemah','كتاب التتمة','تجربة'),1)`); await sleep(3000); await C.js(`document.getElementById('dmX').click()`); await m('lib'); });
+ await T('baghawi',async()=>{ await C.J(`(async()=>{ const d=document.createElement('div'); document.body.append(d); await TafScan.fill(d,'ar-tafsir-al-baghawi',2,26); await new Promise(r=>setTimeout(r,2500)); d.remove(); return 1; })()`); await m('baghawi'); });
+ console.log('errors',C.logs.slice(0,8).join('\n')); process.exit(0); })().catch(e=>{ console.log('ERR',e.stack); process.exit(0); });

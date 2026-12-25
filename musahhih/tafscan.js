@@ -16,8 +16,6 @@
   const SCANS={
     'ar-tafsir-muyassar':{item:'ozkorallh_20181029_2134',br:['ia803101','ia903101'],dir:'/18/items/ozkorallh_20181029_2134',stem:'ar_tafseer_meesr_b',off:-1,last:604,name:'التفسير الميسر',ed:'نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة'},
     'ar-tafsir-al-mukhtasar':{item:'tafseer_201605',br:['ia800807','ia600807'],dir:'/7/items/tafseer_201605',stem:'tafseer',off:-1,last:604,name:'المختصر في التفسير',ed:'مركز تفسير للدراسات القرآنية، الطبعة الثانية، بهامش مصحف المدينة'},
-    // a book with its own pages: data/saadi-pages.json gives, per surah, [first ayah of each passage, printed page]
-    // (built from al-Shamela's table of contents of the same edition, book 42)
     // a book in several volumes: data/ibnkathir-idx.json gives, per surah, [first ayah of each passage, volume, leaf of the scan]
     // (found by ik-builder.html from the archive's own OCR of the 15 volumes and the open text of Ibn Kathir)
     'ar-tafsir-ibn-kathir':{item:'tkather13_202512',br:['ia800401'],sub:'تفسير ابن كثير - ط أولاد الشيخ',dir:'/28/items/tkather13_202512/تفسير ابن كثير - ط أولاد الشيخ',
@@ -92,6 +90,8 @@
   NT('fath',{item:'1167Pdf',br:['ia600908','ia800908'],dir:'/24/items/1167Pdf',st:'1167  كتاب اقرا اونلاين    pdf  فتح الرحمن بكشف ما يلتبس في القرآن',n:646,off:8,name:'فتح الرحمن بكشف ما يلتبس في القرآن',ed:'زكريا الأنصاري، تحقيق محمد علي الصابوني، دار القرآن الكريم، ١٤٠٣هـ'});
   NT('kashf',{item:'20200903_20200903_1310',br:['ia903206','ia803206'],dir:'/15/items/20200903_20200903_1310',st:'كشف المعاني ابن جماعة',n:416,off:-1,last:383,name:'كشف المعاني في المتشابه من المثاني',ed:'بدر الدين ابن جماعة، تحقيق عبد الجواد خلف، جامعة الدراسات الإسلامية بكراتشي، ١٤١٠هـ'});
   NT('asrar',{item:'20240529_20240529_1045',br:['ia903200','ia803200'],dir:'/26/items/20240529_20240529_1045',st:'أسرار التكرار فى القرآن محمود بن حمزه الكرمانى',n:276,off:-1,last:258,name:'أسرار التكرار في القرآن',ed:'محمود بن حمزة الكرماني، تحقيق عبد القادر أحمد عطا، دار الفضيلة'});
+  // al-Wahidi's «أسباب النزول» (asbab.js finds the pieces). Its scan is 3747 points wide: half of that is sharp enough here, and a quarter of the memory
+  SCANS['asbab']={item:'asbab_nozol',br:['ia600803','ia800803'],dir:'/19/items/asbab_nozol',stem:'asnz',pg:1,head:400,half:1,low:1,off:-1,last:488,notes:1,wnotes:1,name:'أسباب النزول',ed:'الواحدي، تحقيق عصام الحميدان'};
   const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=3'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'},khaqaniyya:{b:'sharh-dani',ix:'data/sharh-khaqaniyya.json?v=1'},sakhawi:{b:'sharh-khatib',ix:'data/sharh-sakhawi.json?v=2',lb:'ضابط السخاوي من «هداية المرتاب»'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
@@ -104,20 +104,18 @@
   const IDX={}; function index(u){ if(!IDX[u]) IDX[u]=fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete IDX[u]; throw e; }); return IDX[u]; }
   const keep=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }, kept=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
   // cuts kept by older versions are of no more use, and what could be saved is limited: they go
-  try{ for(const k of Object.keys(localStorage)) if(/^mus\.cut/.test(k)&&!/^mus\.cut(77|58|37s)\./.test(k)) localStorage.removeItem(k); }catch(e){}
+  try{ for(const k of Object.keys(localStorage)) if(/^mus\.cut/.test(k)&&!/^mus\.cut(77|58)\./.test(k)) localStorage.removeItem(k); localStorage.removeItem('mus.cut77.ar-tafsir-ibn-kathir#9.18:60'); }catch(e){}
   const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
 
   // ---------- where the ayah's passage is, and its pieces ----------
-  // a book of one volume with its own page index (al-Sa'di): [first ayah of each passage, printed page]
-  async function one(slug,s,a){ const S=SCANS[slug], I=await index(S.idx), L=I[s-1]||[]; let k=-1; for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
-    if(k<0) return {slug,leaf:(L.length?L[0][1]:1)+S.off};
-    const g={s,f:L[k][0],t:k+1<L.length?L[k+1][0]-1:suraLen(s),pg:L[k][1]}, key='mus.cut37s.'+slug+'.'+s+':'+g.f, c=kept(key);
-    if(c) return {slug,from:g.f,to:g.t,pieces:c};
-    let nx=null; if(k+1<L.length) nx={s,f:L[k+1][0],t:k+2<L.length?L[k+2][0]-1:suraLen(s),pg:L[k+1][1]};
-    else if(I[s]&&I[s].length){ const M=I[s]; nx={s:s+1,f:M[0][0],t:M.length>1?M[1][0]-1:suraLen(s+1),pg:M[0][1]}; }
-    let r=null; try{ r=await wait(Cutter.cut({S,AY:ayText,quran:quranW(),s,f:g.f,t:g.t,pg:g.pg,nx}),12000); }catch(e){}
-    if(!r||r.miss||!r.pieces) return {slug,leaf:g.pg+S.off};
-    if(!r.part) keep(key,r.pieces); return {slug,from:g.f,to:g.t,pieces:r.pieces}; }
+  // al-Sa'di, printed in three columns: every passage opens with its own number, «﴿٢٣ ـ ٢٩﴾», and data/saadi-pages.json holds where each number stands, read beforehand from the pages' own pictures:
+  // p = per surah [first ayah, leaf, column from the right, height], g = per leaf [how far it was laid aslant, the four edges of the columns from the right, each column's top, each column's foot].
+  // A passage goes from its number to the next one, column by column, so it never begins in its middle
+  async function one(slug,s,a){ const S=SCANS[slug], I=await index(S.idx); if(!I.p){ const L=I[s-1]||[], e=L.filter(x=>x[0]<=a).pop()||L[0]; return {slug,leaf:(e?e[1]:1)+S.off}; }   // (an older copy of the file, with page numbers only: the whole page)
+    if(!S.tilt){ S.tilt={}; for(const l in I.g) if(I.g[l][0]) S.tilt[l]=-I.g[l][0]; }
+    const L=I.p[s-1]; let k=0; for(let i=0;i<L.length;i++) if(L[i][0]<=a) k=i; const [f,l0,c0,y0]=L[k], n=L[k+1]||(I.p[s]||[])[0], P=[];
+    for(let l=l0,c=c0,y=y0;;){ const G=I.g[l]; if(!G) break; const end=n&&n[1]===l&&n[2]===c, y1=end?n[3]:G[8+c]; if(y==null) y=G[5+c]; if(y1-y>30) P.push([l,G[c+2],y,G[c+1],y1]); if(end) break; y=null; if(++c>2){ c=0; l++; } if(n&&(l>n[1]||l===n[1]&&c>n[2])) break; }
+    return P.length?{slug,from:f,to:L[k+1]?L[k+1][0]-1:suraLen(s),pieces:P,exact:1}:{slug,leaf:l0}; }
   // a book of several volumes: [first ayah of each passage, volume, leaf of the scan]
   function vol(slug,v){ const B=SCANS[slug], k=slug+'#'+v; if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,v,stem:B.vstem(v),off:B.vols[v-1][1],last:B.vols[v-1][0]-1-B.vols[v-1][1],pn:B.pns&&B.pns[v]},B.vat?B.vat[v]:{}); return k; }
   // (a book whose every volume is an item of its own on the archive: [volume, item, servers, folder, file name, leaves, first page's shift])
@@ -137,7 +135,7 @@
     let nx=null; const nn=k+1<L.length?[s,L[k+1]]:(I[s]&&I[s][0]?[s+1,I[s][0]]:null);
     if(nn&&nn[1][1]===v){ const M=I[nn[0]-1], j=M.indexOf(nn[1]); nx={s:nn[0],f:nn[1][0],t:j+1<M.length?M[j+1][0]-1:suraLen(nn[0]),pg:nn[1][2],y:nn[1][3]}; }
     // (a book whose passages were cut beforehand from its pages' pictures, line by line, each with the notes its own numbers call)
-    if(L[k][5]) return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:L[k][5],part:L[k][6]||0,whole:B.pys&&B.pys.includes(s)?1:0};
+    if(L[k][5]) return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:L[k][5].filter(p=>p[0]<=S.last+S.off),part:L[k][6]||0,whole:B.pys&&B.pys.includes(s)?1:0};
     // (a book printed as a table, a line for each word: the lines from the ayah's first to the next ayah's, across the page's whole width, the table's own head left out)
     if(B.tab){ const [x0,x1,y0,y1,ex]=B.tab, nq=nn&&nn[1], P=[], el=nq?nq[2]:leaf, ey=nq?(nn[0]===s?nq[3]+ex:Math.min(nq[3],nq[3]-B.tab[5])):y1; for(let l=leaf;l<=Math.min(el,leaf+4);l++){ const a0=l===leaf?(B.tab[7]?L[k][3]:Math.max(y0,L[k][3]-16)):y0, b0=l===el?Math.min(y1,ey):y1; if(b0-a0>B.tab[6]) P.push([l,x0,a0,x1,b0]); } return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:P.length?P:[[leaf,x0,Math.max(y0,L[k][3]-16),x1,y1]]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
@@ -174,7 +172,7 @@
     p=p.catch(()=>{ QM.delete(S); return null; }); QM.set(S,p); return p; }
   // (the pictures used last stay in memory; the older ones come again from the device)
   function pic(slug,l,big,pri){ const k=slug+'|'+l+'|'+big; if(PIC.size>70){ const [k0,p0]=PIC.entries().next().value; PIC.delete(k0); p0.then(x=>{ if(/^blob:/.test(x.u)) setTimeout(()=>URL.revokeObjectURL(x.u),120000); },()=>{}); }
-    if(PIC.has(k)){ const p=PIC.get(k); PIC.delete(k); PIC.set(k,p); } else PIC.set(k,(async()=>{ const S=SCANS[slug]; let er;
+    if(PIC.has(k)){ const p=PIC.get(k); PIC.delete(k); PIC.set(k,p); } else PIC.set(k,(async()=>{ const S=SCANS[slug]; let er; if(S.half&&big) return pic(slug,l,0,pri);
       const q=await qOf(S); if(q) try{ const u=URL.createObjectURL(await PX().get(q,l,big?0:1,pri==null?(big?1:0):pri)), im=await one1(u,1); if(!q.w) q.w=im.naturalWidth*(big?1:2); if(S.rot&&S.rot[l]&&!(S.rot[l]!==2&&im.naturalWidth<im.naturalHeight)) return {u:await turned(im,S.rot[l]),c:1,half:!big}; return {u,c:1,half:!big}; }catch(e){ er=e; }
       const uPG=n=>'https://archive.org/download/'+S.item+'/page/n'+l+'_w'+n+'.jpg', w=big?2000:1000;
       for(const [u,c] of S.pg?[[uPG(w),0],[uPG(w)+'?r=1',0],[uPG(big?1800:900),0]]:[[uDL(S,l,big?0:1),1],[uII(S,l),1],...S.br.map((b,i)=>[uBR(S,l,i),0])]){ try{ const im=await one1(u,c), half=/&reduce=1$/.test(u); if(S.rot&&S.rot[l]&&(S.pg||c||!/&rotate=[1-9]/.test(u))&&!(S.rot[l]!==2&&im.naturalWidth<im.naturalHeight)) return {u:await turned(im,S.rot[l]),c:1,half}; return {u,c,half}; }catch(e){ er=e; } } throw er; })().catch(e=>{ PIC.delete(k); throw e; }));
@@ -201,9 +199,10 @@
         g.drawImage(img,x0/k,a/k,(x1-x0)/k,(z-a)/k,0,0,W,h); const d=g.getImageData(0,0,W,h).data, m=new Uint8Array(W*h); for(let i=0;i<m.length;i++) m[i]=d[4*i]+d[4*i+1]+d[4*i+2]<420?1:0; return {a,h,m}; };
       const ruleIn=({a,h,m})=>{ const need=Math.max(70,W*0.11); for(let y=9;y<h-9;y++){ let run=0; for(let x=0;x<=W;x++){ const on=x<W&&(m[(y-1)*W+x]||m[y*W+x]||m[(y+1)*W+x]);
             if(on){ run++; continue; } if(run>=need){ let o=0; for(let j=x-run;j<x;j++) o+=m[(y-7)*W+j]+m[(y+7)*W+j]+m[(y-5)*W+j]+m[(y+5)*W+j]; if(o<run*0.12) return a+y/q; } run=0; } } return 0; };
-      const go=(y,up,dn,first)=>{ up*=zz; dn*=zz; const T=rows(y-up-6,y+dn+6), bl=v=>{ const r=T.at(v); return r!==undefined&&r<0.004; }; if(bl(y)&&bl(y+2)) return y;
+      const go=(y,up,dn,first)=>{ up*=zz; dn*=zz; const T=rows(y-up-6,y+Math.max(dn,S.low?64:0)+6), bl=v=>{ const r=T.at(v); return r!==undefined&&r<0.004; }; if(bl(y)&&bl(y+2)) return y;
         const U=()=>{ for(let d=2;d<=up;d+=2) if(bl(y-d)&&bl(y-d-2)) return y-d-2; }, N=()=>{ for(let d=2;d<=dn;d+=2) if(bl(y+d)&&bl(y+d+2)) return y+d+2; };
-        const r=first==='u'?(U()??N()):(N()??U()); return r===undefined?y:r; };
+        const r=first==='u'?(U()??N()):(N()??U()); if(r===undefined&&S.low){ let m=9, q=y; for(let d=-up;d<=60;d+=2){ const v=T.at(y+d); if(v!==undefined&&v<m){ m=v; q=y+d; } } return q; }   // (no white at all between two lines that lean: where the ink is least)
+        return r===undefined?y:r; };
       // a passage that runs on to the next page takes this page's text to its end: down to the short rule printed over the notes
       if(img.dataset.more==='1'&&!S.tb){ const h0=y1-20, T=rowsRaw(h0,H-30), r=ruleIn(T); if(r>0&&r>y1-20&&r-y1<H*0.6) R[3]=r-10*zz; }
       const head=!note&&S.head&&y0<S.head+40; R[1]=head?go(y0,0,60,'d'):go(y0,note?14:36,note?30:0,'u'); if(R[3]===y1) R[3]=S.tb&&!note?go(y1,90,64,'u'):go(y1,0,note?40:64,'d');
@@ -266,10 +265,10 @@
     if(S.wnotes&&!r.whole) for(const g of G){ const T=g.filter(p=>!p[5]), N=g.filter(p=>p[5]); if(!T.length||(!N.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.1)) continue;
       const x0=Math.min(...g.map(p=>p[1])), x1=Math.max(...g.map(p=>p[3])), y=Math.max(...T.map(p=>p[4])); g.length=0; g.push(...T,[T[0][0],x0,y,x1,y+120,1,N]); }
     const BW=Math.max(...G.flat().map(p=>p[3]-p[1])), wd=w=>w<BW*0.97?'width:'+(100*w/BW).toFixed(2)+'%;margin:0 0 0 auto;':'';   // (every piece keeps the page's own letter size)
-    const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt,wn],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+(wn?' wn':'')+'" data-ts="zoom" data-l="'+l+'" style="'+wd(x1-x0)+'aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(wn?' data-wn="'+esc(JSON.stringify(wn))+'"':'')+(S.wnotes&&!r.whole&&!S.nofst&&!gi&&!j&&G.length>1?' data-fst="1"':'')+(!nt&&S.notes&&!r.whole&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
+    const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt,wn],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+(wn?' wn':'')+'" data-ts="zoom" data-l="'+l+'" style="'+wd(x1-x0)+'aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(r.exact?' data-sn="1"':'')+(wn?' data-wn="'+esc(JSON.stringify(wn))+'"':'')+(S.wnotes&&!r.whole&&!S.nofst&&!gi&&!j&&G.length>1?' data-fst="1"':'')+(!nt&&S.notes&&!r.whole&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
     const F1=r.first||FIRST, n=G.length>F1+1?F1:G.length, lbl=r.label?r.label:r.from===r.to?'الآية '+AR(r.from):'من الآية '+AR(r.from)+' إلى الآية '+AR(r.to), m=G.length-n;
-    return '<div class="tsbox" data-tsk="'+slug+'"><div class="tsh">'+(r.label?esc(r.label):esc(S.name.split(' (')[0])+': '+lbl)+'</div>'+G.slice(0,n).map(pg).join('')
-      +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+(m===1?'صفحة واحدة':m===2?'صفحتان':AR(m)+' '+(m<11?'صفحات':'صفحة'))+')</button><template>'+G.slice(n).map((g,i)=>pg(g,n+i)).join('')+'</template>':'')+(r.label?'<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'.</div>':src)+'</div>'; }
+    return '<div class="tsbox" data-tsk="'+slug+'">'+(r.bare?'':'<div class="tsh">'+(r.label?esc(r.label):esc(S.name.split(' (')[0])+': '+lbl)+'</div>')+G.slice(0,n).map(pg).join('')
+      +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+(m===1?'صفحة واحدة':m===2?'صفحتان':AR(m)+' '+(m<11?'صفحات':'صفحة'))+')</button><template>'+G.slice(n).map((g,i)=>pg(g,n+i)).join('')+'</template>':'')+(r.bare?'':r.label?'<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'.</div>':src)+'</div>'; }
 
   // the whole page, with the pages before and after it: a finger to the right or the left turns it (pageturn.js)
   let W=null, WS='', MK=[], MT=0, ZA=null; const zS=()=>SCANS[WS];
