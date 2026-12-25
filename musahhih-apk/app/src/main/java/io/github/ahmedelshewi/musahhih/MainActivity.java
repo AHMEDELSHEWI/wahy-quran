@@ -160,6 +160,12 @@ public class MainActivity extends Activity {
                 });
             }
 
+            // the page's own notices and questions, with Arabic buttons whatever the phone's language, and without the site's address above them
+            @Override
+            public boolean onJsAlert(WebView v, String url, String message, android.webkit.JsResult r) { return pageSays(url, message, r, false); }
+            @Override
+            public boolean onJsConfirm(WebView v, String url, String message, android.webkit.JsResult r) { return pageSays(url, message, r, true); }
+
             @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (pendingFiles != null) pendingFiles.onReceiveValue(null);
@@ -201,10 +207,26 @@ public class MainActivity extends Activity {
         };
         web.setWebChromeClient(chrome);
 
-        String w = wirdOf(getIntent()); boolean all = saved == null && kullOf(getIntent());
+        // a window that Android closed and opens again keeps the intent it was first opened with: the reminder of then does not take him from his place now
+        String w = saved == null ? wirdOf(getIntent()) : null; boolean all = saved == null && kullOf(getIntent());
         if (saved == null || w != null || web.restoreState(saved) == null) web.loadUrl(all ? HOME + "?kull=1" : w != null && !w.isEmpty() ? HOME + "?wird=" + w : HOME);
         WirdAlarm.schedule(this);
         RecService.kick(getApplicationContext());   // recitations asked for earlier and not finished
+    }
+
+    /** false = Android shows its own box, as it does for any other site */
+    boolean pageSays(String url, String message, final android.webkit.JsResult r, boolean ask) {
+        Uri u = url == null ? null : Uri.parse(url);
+        if (u == null || !OWN_HOST.equalsIgnoreCase(u.getHost()) || isFinishing() || isDestroyed()) return false;
+        try {
+            android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(this).setMessage(message)
+                    .setPositiveButton("حسنًا", (d, i) -> r.confirm()).setOnCancelListener(d -> r.cancel());
+            if (ask) b.setNegativeButton("إلغاء", (d, i) -> r.cancel());
+            android.app.AlertDialog d = b.create();
+            if (d.getWindow() != null) d.getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+            d.show();
+            return true;
+        } catch (Exception e) { return false; }
     }
 
     /** the link «نزِّل كل شيء» (musahhih://kull, from the page kull/ of the site): it only opens the screen; the download starts by his own press there */
@@ -331,6 +353,16 @@ public class MainActivity extends Activity {
             });
             return "asked";
         }
+        /** may the reminder come at its very minute? yes | no (from Android 14 on it may come late until he allows «المنبهات والتذكيرات») */
+        @JavascriptInterface public String wirdExact() {
+            try { return Build.VERSION.SDK_INT < 31 || ((android.app.AlarmManager) getSystemService(ALARM_SERVICE)).canScheduleExactAlarms() ? "yes" : "no"; } catch (Exception e) { return "yes"; }
+        }
+        /** opens Android's own screen where he allows it; the reminders are set again when he does (WirdAlarm) */
+        @JavascriptInterface public String wirdExactAsk() {
+            if (Build.VERSION.SDK_INT < 31) return "no";
+            runOnUiThread(() -> { try { startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + getPackageName()))); } catch (Exception ignored) { } });
+            return "asked";
+        }
         /** shows today's reminder now, to try it */
         @JavascriptInterface public String wirdTest() {
             try { int n = WirdAlarm.post(MainActivity.this, "am", true); return n < 0 ? "off" : "ok"; } catch (Exception e) { return "fail"; }
@@ -348,7 +380,7 @@ public class MainActivity extends Activity {
             new Thread(() -> download(url)).start();
             return "started";
         }
-        /** {s: idle|dl|ready|perm|install|fail, b: bytes, t: total, e: error} */
+        /** {s: idle|dl|ready|perm|install|fail, b: bytes, t: total, e: error (full = no room on the phone, date = the phone's date is wrong)} */
         @JavascriptInterface public String updateState() {
             JSONObject o = new JSONObject();
             try { o.put("s", upState); o.put("b", upGot); o.put("t", upTotal); o.put("e", upErr); } catch (Exception ignored) { }
@@ -572,7 +604,7 @@ public class MainActivity extends Activity {
             checkApk(part);
             done.delete(); if (!part.renameTo(done)) throw new IOException("rename");
             upState = "ready";
-        } catch (Exception e) { part.delete(); upErr = String.valueOf(e.getMessage()); upState = "fail"; }
+        } catch (Exception e) { part.delete(); String m = String.valueOf(e.getMessage()); upErr = Books.badClock(e) ? "date" : m.contains("ENOSPC") || m.contains("No space left") ? "full" : m; upState = "fail"; }
     }
 
     /** the downloaded file must be an APK of this same app with a higher build number (the release asset is about 32 KB) */
