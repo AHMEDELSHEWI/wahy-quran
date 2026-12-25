@@ -1,0 +1,82 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+base x6 page 2267 dcl 1312 busy 1221 longest 399
+events 20105 navs 3254 254486363 {"data":{"documentLoaderURL":"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&nomodel=1","isLoadingMainFrame":true,"isOutermostMainFrame":tr | 3254 254491271 {"data":{"documentLoaderURL":"","isLoadingMainFrame":true,"isOutermostMainFrame":true,"navigationId":"53996FEBCDFA7B8B3412F57FCB871DF1"},"fr | 3254 255644616 {"data":{"documentLoaderURL":"","isLoadingMainFrame":false,"isOutermostMainFrame":false,"navigationId":"B09C4F8C23C87AE6B9A2BE20BD8EF30F"}," | 3254 255650084 {"data":{"documentLoaderURL":"about:blank","isLoadingMainFrame":false,"isOutermostMainFrame":false,"navigationId":"55A317F93044A51E99F175F6E | 3254 256508563 {"data":{"documentLoaderURL":"","isLoadingMainFrame":true,"isOutermostMainFrame":true,"navigationId":"378DFD60C0CB2A987830F43E05C46E72"},"fr | 3254 256624442 {"data":{"documentLoaderURL":"","isLoadingMainFrame":true,"isOutermostMainFrame":true,"navigationId":"91D27799ECDABD508F87A5F84818DE46"},"fr | 3254 256856971 {"data":{"documentLoaderURL":"","isLoadingMainFrame":true,"isOutermostMainFrame":true,"navigationId":"7D864372E0791324180110DD4C39C956"},"fr | 3254 256994712 {"data":{"documentLoaderURL":"","isLoadingMainFrame":true,"isOutermostMainFrame":true,"navigationId":"2267F29BA70FFBC4732DA4BBDED33D11"},"fr | 3254 257201927 {"data":{"documentLoaderURL":"","isLoadingMainFrame":true,"isOutermostMainFrame":true,"navigationId":"621E24B5189B04ED4717FAD02B703CA2"},"fr
+-- own time until the page
+   186 v8.run
+   169 Layout
+   141 ParseHTML
+   104 V8.ParseFunction
+   104 UpdateLayoutTree
+    89 DecodedDataDocumentParser::AppendBytes
+    82 V8.PreParse
+    79 V8.ParseProgram
+    55 FunctionCall
+    40 V8.CompileIgnition
+    31 HTMLDocumentParser::MaybeFetchQueuedPreloads
+    28 V8.CompileCode
+    27 Paint
+    25 V8.GC_SCAVENGER_SCAVENGE_PARALLEL
+    22 v8.callFunction
+    16 PrePaint
+-- own time after it
+    93 DecodedDataDocumentParser::AppendBytes
+    38 FunctionCall
+    20 v8.callFunction
+    19 Layout
+    14 UpdateLayoutTree
+    10 DecompressionStream Inflate
+     8 V8.ParseFunction
+     7 V8.CompileIgnition
+     7 FireAnimationFrame
+     7 V8.GC_SCAVENGER_SCAVENGE_PARALLEL
+     5 V8.GC_SCAVENGER_SCAVENGE
+     4 V8.CompileCode
+     4 TimerFire
+     4 V8.GC_HEAP_ENSURE_SWEEPING_COMPLETED
+-- longest pieces
+   948 +  283 ParseHTML :
+   957 +  254 EvaluateScript ?bars=1&nooff=1&nomodel=1:511
+   958 +   71 v8.compile ?bars=1&nooff=1&nomodel=1:511
+   150 +   69 ParseHTML :
+    58 +   62 DecodedDataDocumentParser::AppendBytes :
+   372 +   53 Layout :
+  2025 +   41 DecodedDataDocumentParser::AppendBytes :
+   541 +   40 ParseHTML :
+   742 +   38 ParseHTML :
+   818 +   37 ParseHTML :
+  1233 +   35 FireAnimationFrame :
+  1233 +   35 FunctionCall ui2.js?v=63:163
+   546 +   35 EvaluateScript riwaya.js?v=34:1
+  2511 +   32 DecodedDataDocumentParser::AppendBytes :
+  2374 +   31 DecodedDataDocumentParser::AppendBytes :
+  2719 +   30 DecodedDataDocumentParser::AppendBytes :
+   493 +   30 ParseHTML :
+   664 +   29 ParseHTML :
+   305 +   28 Layout :
+   826 +   28 EvaluateScript himma.js?v=29:1
+   751 +   28 EvaluateScript gharib.js?v=8:1
+  2226 +   25 FunctionCall ?bars=1&nooff=1&nomodel=1:1541
+   668 +   25 EvaluateScript mushafs.js?v=42:1
+   456 +   24 Layout :
+   500 +   23 EvaluateScript rmz.js?v=2:1
+  2230 +   21 MajorGC :
+   902 +   20 ParseHTML :
+   858 +   19 ParseHTML :
+  2141 +   19 DecodedDataDocumentParser::AppendBytes :
+   926 +   19 ParseHTML :
+  1115 +   18 Layout :
+  2679 +   17 MinorGC :
+   642 +   17 ParseHTML :
+   433 +   17 ParseHTML :
+   700 +   17 ParseHTML :
+  1215 +   16 EvaluateScript ui2.js?v=63:1
+   907 +   15 EvaluateScript ort.wasm.min.js?v=1311:1
+   723 +   15 ParseHTML :
+   358 +   14 UpdateLayoutTree :
+   886 +   14 ParseHTML :
+  1244 +   13 Layout :
+   864 +   13 EvaluateScript fawaid.js?v=33:1
+  1740 +   13 MinorGC :
+   785 +   13 ParseHTML :
+   803 +   12 ParseHTML :
