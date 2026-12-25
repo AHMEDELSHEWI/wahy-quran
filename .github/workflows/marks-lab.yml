@@ -1,0 +1,21 @@
+name: marks-lab
+on: { push: { branches: [ lab-marks ] } }
+permissions: { contents: write }
+concurrency: { group: marks-lab, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy: { fail-fast: false, matrix: { j: [ { n: a, c: "node marks-lab/marks.js 384x785" }, { n: b, c: "node marks-lab/marks.js 360x640" }, { n: u, c: "node marks-lab/upgrade.js" } ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          mkdir -p out /tmp/old; git fetch -q --depth 1 origin 5d094fd5822a545c4b0e0d66ac5a341214fbc1b9 && git archive FETCH_HEAD musahhih | tar x -C /tmp/old
+          timeout 540 bash -c "$C" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "marks-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-marks-${{ matrix.j.n }}
