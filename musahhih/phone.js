@@ -177,7 +177,7 @@ async function run(){ if(busy) return; const E=window.MusEng, B=$('phB'); busy=t
   finally{ busy=false; draw(); } }
 function open(){ const d=dlg(); if(!d.open) d.showModal(); return run(); }
 function button(){ const g=document.querySelector('#toolsD .tgrid'); if(!g||$('phBtn')) return; const b=document.createElement('button'); b.id='phBtn'; b.type='button'; b.textContent='اختبر هاتفك'; b.onclick=()=>setTimeout(open,30); g.appendChild(b); panel(); }
-window.Phone={opening,fellOk,later,fetchOk,old,full,strong,behind,open,last:()=>LAST,mode:()=>choose(),before,failed,feeder,used,rate:()=>RATE,little,tight,saveAll(){ LSs('mus.saveAll','1'); },note,progress,clear:()=>{ clearTimeout(stripT); strip(''); },part,openModes,light,slow:+Q.get('slow')||0,none:Q.get('noeng')==='1'};
+window.Phone={metered,opening,fellOk,later,fetchOk,old,full,strong,behind,open,last:()=>LAST,mode:()=>choose(),before,failed,feeder,used,rate:()=>RATE,little,tight,saveAll(){ LSs('mus.saveAll','1'); },note,progress,clear:()=>{ clearTimeout(stripT); strip(''); },part,openModes,light,slow:+Q.get('slow')||0,none:Q.get('noeng')==='1'};
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',button); else button();
 if(/[?&]phone=1/.test(location.search)) addEventListener('load',()=>{ let n=0; const t=setInterval(()=>{ if((window.MusEng&&MusEng.D())||++n>200){ clearInterval(t); open(); } },150); });
 })();

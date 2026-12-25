@@ -499,10 +499,10 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 <script src="rasm.js?v=2"></script><script>if(/dbg/.test(location.search)){window.addEventListener("error",e=>{const d=document.createElement("pre");d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#fee;font-size:12px;white-space:pre-wrap";d.textContent=e.message+" @"+e.lineno+":"+e.colno;document.body.appendChild(d)});}</script><script src="engine.js?v=43"></script>
 
 <script src="rmz.js?v=2"></script><script src="sharh.js?v=1"></script>
-<script src="awjuh.js?v=1"></script><script src="riwaya.js?v=34"></script><script src="natija.js?v=5"></script><script src="mqcut.js?v=4"></script>
+<script src="awjuh.js?v=1"></script><script src="riwaya.js?v=34"></script><script src="hams.js?v=1"></script><script src="natija.js?v=5"></script><script src="mqcut.js?v=4"></script>
 <script src="vec1405.js?v=11"></script><script src="riw1405.js?v=27"></script><script src="wordmap.js?v=52"></script><script src="inkmap.js?v=3"></script><script src="hidemap.js?v=34"></script><script src="riwpage.js?v=24"></script>
 <script src="pageturn.js?v=5"></script><script src="mushafs.js?v=42"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=4"></script>
-<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=6"></script><script src="recit.js?v=2"></script><script src="phone.js?v=6"></script><script src="jadid.js?v=1"></script><script src="sual.js?v=15"></script><script src="adawat.js?v=34"></script><script src="mawdu.js?v=10"></script><script src="nutq.js?v=10"></script><script src="tadabbur.js?v=17"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=6"></script><script src="wqf.js?v=11"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
+<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=6"></script><script src="recit.js?v=2"></script><script src="phone.js?v=7"></script><script src="jadid.js?v=1"></script><script src="sual.js?v=15"></script><script src="adawat.js?v=34"></script><script src="mawdu.js?v=10"></script><script src="nutq.js?v=10"></script><script src="tadabbur.js?v=17"></script><script src="munim.js?v=7"></script><script src="asbab.js?v=9"></script><script src="tarifi.js?v=6"></script><script src="wqf.js?v=11"></script><script src="dawabit.js?v=9"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
 <script src="wordrules.js?v=5"></script><script src="shafii.js?v=11"></script><script src="cutter.js?v=86"></script>
 <script src="tafscan.js?v=118"></script><script src="irab.js?v=10"></script><script src="ihalat.js?v=8"></script><script src="bridges.js?v=10"></script><script src="myfiles.js?v=4"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=12"></script>
 <script src="ada.js?v=7"></script><script src="durus.js?v=23"></script><script src="hasad.js?v=2"></script><script src="himma.js?v=29"></script><script src="morph.js?v=9"></script><script src="bahth.js?v=2"></script><script src="tfdb.js?v=2"></script><script src="markaz.js?v=5"></script><script src="fawaid.js?v=33"></script><script src="fath.js?v=4"></script><script src="mutun.js?v=6"></script><script src="jam.js?v=73"></script><script src="pubreadings.js?v=2"></script><script src="waqf.js?v=11"></script><script src="kull.js?v=1"></script>
@@ -764,19 +764,19 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
     if(recRiwOf(rec)==='hafs'||recRiwOf(rec)==='shuba'||rec==='mq:64'||/^(tb|mx):/.test(rec)||rec.includes('aldosary')||!ENGON()) return sheikh0(a,rec);
     let best=null, bs=-1;
     for(const d of [0,1,-1]){ const b=idx[a.s+':'+(a.a+d)]; if(!b) continue; let v; try{ v=await sheikh0(b,rec); }catch(e){ continue; }
-      try{ const inp=Engine.prepareInput(v.x.length>30*16000?v.x.subarray(0,30*16000):v.x); const o=await runModel(inp.data,inp.T); const t=Engine.ctcGreedy(o.data||o.lp,o.dims?o.dims[1]:o.T,o.dims?o.dims[2]:o.V,D.vocab).text; const sc=sim(t,a.p); if(sc>bs){ bs=sc; best=v; } if(sc>0.8) break; }catch(e){ if(!best) best=v; break; } }
+      try{ const inp=Engine.prepareInput(v.x.length>30*16000?v.x.subarray(0,30*16000):v.x); const o=await runModel(inp.data,inp.T,'voice'); const t=Engine.ctcGreedy(o.data||o.lp,o.dims?o.dims[1]:o.T,o.dims?o.dims[2]:o.V,D.vocab).text; const sc=sim(t,a.p); if(sc>bs){ bs=sc; best=v; } if(sc>0.8) break; }catch(e){ if(!best) best=v; break; } }
     if(!best) throw new Error('الصوت غير متاح'); return keepC(k,best); }
   async function sheikh0(a,rec){ const k=rec+'/'+a.s+':'+a.a; if(CACHE.has(k)) return CACHE.get(k);
     if(rec==='mq:64'){ // no ayah times for this one: found by the model, guided by his own Hafs times
       if(!ENGON()) throw new Error('اختر ملف المحرك أولًا ليُعثر على الآية في تسجيل الشيخ');
-      const v=await MqCut.ayah(a,'abdulrasheed-sufi/r1',258,'abdulrasheed-sufi/r3',{timing:mqTiming,map:mp3Map,byteAt,rng,decode:decode16,infer:x=>Engine.inferLong(x,runModel),vocab:D.vocab}); return keepC(k,v); }
+      const v=await MqCut.ayah(a,'abdulrasheed-sufi/r1',258,'abdulrasheed-sufi/r3',{timing:mqTiming,map:mp3Map,byteAt,rng,decode:decode16,infer:x=>Engine.inferLong(x,runVoice),vocab:D.vocab}); return keepC(k,v); }
     if(rec.startsWith('mq:')){ const v=await mqAyah(a,rec.slice(3)); return keepC(k,v); }
     if(/^(tb|mx):/.test(rec)) return keepC(k,await aytAyah(a,rec));
     const url='https://everyayah.com/data/'+rec+'/'+p3(a.s)+p3(a.a)+'.mp3', r=await fetch(url); if(!r.ok) throw new Error('الصوت غير متاح'); const b=await r.arrayBuffer(); const x=await decode16(b.slice(0));
     const v={url,x}; return keepC(k,v); }
   // the place of each word in the sheikh's sound of this ayah
   const WT=new Map();
-  async function timesOf(a,rec,v){ if(!ENGON()) throw new Error('محرّك السماع لم يُحمَّل بعد'); const id=rec+'/'+a.s+':'+a.a; let T=WT.get(id); if(!T){ const o=await Engine.inferLong(v.x,runModel); T=Engine.wordTimes(a,0,Engine.timing(a,o.lp,o.T,o.V,D.vocab)); WT.set(id,T); if(WT.size>60) WT.delete(WT.keys().next().value); } return T; }
+  async function timesOf(a,rec,v){ if(!ENGON()) throw new Error('محرّك السماع لم يُحمَّل بعد'); const id=rec+'/'+a.s+':'+a.a; let T=WT.get(id); if(!T){ const o=await Engine.inferLong(v.x,runVoice); T=Engine.wordTimes(a,0,Engine.timing(a,o.lp,o.T,o.V,D.vocab)); WT.set(id,T); if(WT.size>60) WT.delete(WT.keys().next().value); } return T; }
   // words w0 to w1 of an ayah in the sheikh's sound, or the whole ayah: its address and seconds, and the sound itself (fath.js: he prompts the reader)
   async function piece(a,w0,w1){ const rec=current(), v=await sheikh(a,rec), off=v.off||0; if(w0==null) return {k:a.s+':'+a.a,url:v.url,t0:off,t1:v.end!=null?v.end:null,x:v.x}; const T=await timesOf(a,rec,v); let i=w0, j=w1; while(i>0&&!T[i]) i--; while(j<T.length-1&&!T[j]) j++; if(!T[i]) throw new Error('لم يُعثر على الكلمة في تسجيل الشيخ');
     const n=v.x.length/16000, t0=Math.max(0,T[i][0]-0.1), t1=j>=T.length-1||!T[j]?n:Math.min(n,T[j+1]?Math.max(T[j][1],Math.min(T[j][1]+0.2,T[j+1][0])):T[j][1]+0.2); return {k:a.s+':'+a.a,w:[i,j],url:v.url,t0:off+t0,t1:off+t1,x:v.x.slice(Math.round(t0*16000),Math.round(t1*16000))}; }
@@ -2540,30 +2540,33 @@ const MFLAG=()=>{ try{ return USE_MFLAG&&Riw.cur()==='warsh'?1:0; }catch(e){ ret
 // a phone with little memory opens the engine only when something is to be heard, and closes it two minutes after the last use (phone.js: little)
 let LAZY=false, WAITM=false, FREET=0; const ENGON=()=>!!(session||worker)||LAZY;
 function engFree(){ clearTimeout(FREET); if(!(window.Phone&&Phone.little())) return; FREET=setTimeout(()=>{ if(live||STARTING||wpend.size||!worker) return engFree(); const w=worker; worker=null; session=null; MODELP=null; LAZY=true; try{ w.terminate(); }catch(e){} },120000); }
+const runVoice=(d,T)=>runModel(d,T,'voice');
 const WORKER={worker:true}; let worker=null, wseq=0, workerMs=0, ENGOPEN=0, ENGMEM=0; const wpend=new Map();
 function startWorker(buf){ return new Promise(res=>{
   const T0=performance.now();
-  let w; try{ w=new Worker('infer-worker.js?v=4'+(/[?&]cap=(\d+)/.test(location.search)?'&cap='+RegExp.$1:'')); }catch(e){ return res(false); }
+  let w; try{ w=new Worker('infer-worker.js?v=5'+(/[?&]cap=(\d+)/.test(location.search)?'&cap='+RegExp.$1:'')); }catch(e){ return res(false); }
   { const r0=res; res=ok=>{ if(window.Phone) Phone.opening(ok?'ok':'end'); r0(ok); }; if(window.Phone) Phone.opening('begin'); }
   const to=setTimeout(()=>{ try{w.terminate()}catch(e){} res(false); },90000);
   w.onerror=()=>{ clearTimeout(to); try{w.terminate()}catch(e){} res(false); };
   w.onmessage=e=>{ const m=e.data;
-    if(m.t==='ok'){ clearTimeout(to); workerMs=m.ms2s||0; if(window.Phone&&workerMs) Phone.used(workerMs,200); ENGOPEN=(performance.now()-T0)/1000; ENGMEM=m.mem||0; worker=w; w.onmessage=ev=>{ const x=ev.data, p=wpend.get(x.id); if(!p) return; wpend.delete(x.id); if(x.mem) ENGMEM=x.mem; if(x.t==='out') p.res(x); else p.rej(new Error(x.msg)); };
+    if(m.t==='ok'){ clearTimeout(to); workerMs=m.ms2s||0; if(window.Phone&&workerMs) Phone.used(workerMs,200); ENGOPEN=(performance.now()-T0)/1000; ENGMEM=m.mem||0; worker=w; if(window.Hams) Hams.give(w); w.onmessage=ev=>{ const x=ev.data, p=wpend.get(x.id); if(!p) return; wpend.delete(x.id); if(x.mem) ENGMEM=x.mem; if(x.t==='out') p.res(x); else p.rej(new Error(x.msg)); };
       w.onerror=()=>{ if(worker!==w) return; worker=null; session=null; MODELP=null; const P=[...wpend.values()]; wpend.clear(); P.forEach(p=>p.rej(new Error('توقف محرك السماع'))); try{ w.terminate(); }catch(e){} if(live&&!live.stopping) stopLive().then(()=>{ $('lst').textContent='خطأ أثناء الاستماع: توقف محرك السماع. اضغط الزر ليبدأ من جديد.'; }); };   // the engine fell while listening: nothing waits for it for ever, and the next press starts it again
       res(true); }
     else if(m.t==='err'){ clearTimeout(to); try{w.terminate()}catch(e){} res(false); } };
   const ob=new URL('ort/',document.baseURI).href;
   w.postMessage({t:'load',buf,slow:window.Phone?Phone.slow:0,ortUrl:window.ORT_CDN?window.ORT_CDN+'ort.wasm.min.js':ob+'ort.wasm.min.js?v=1311',paths:window.ORT_CDN||{mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'}},[buf]);   // handed over, not copied: 23 MB less at the moment memory is tightest
 }); }
-async function runModel(data,T){
+// way: 'live' (what he recites now: the engine that suits it is chosen, hams.js), 'voice' (a sheikh's sound: always the first engine), 'state' (as the live one was last chosen)
+async function runModel(data,T,way){
+  if(way===undefined||typeof way!=='string') way=live?'live':'voice'; if(way==='state') way=window.Hams&&Hams.ear()?'ear':'voice';
   if(!worker&&!session){ await modelStart(); if(!worker&&!session) throw new Error('محرّك السماع لم يُحمَّل بعد'); }
-  if(worker){ const id=++wseq; const m=await new Promise((res,rej)=>{ wpend.set(id,{res,rej}); worker.postMessage({t:'run',id,data,T,riw:MFLAG(),slow:window.Phone?Phone.slow:0},[data.buffer]); }); if(m.ms&&window.Phone) Phone.used(m.ms,T); if(LAZY||!live) engFree(); return {lp:m.data,T:m.dims[1],V:m.dims[2]}; }
+  if(worker){ const id=++wseq; const m=await new Promise((res,rej)=>{ wpend.set(id,{res,rej}); worker.postMessage({t:'run',id,data,T,way,riw:MFLAG(),slow:window.Phone?Phone.slow:0},[data.buffer]); }); if(m.st&&live&&window.Hams) Hams.note(m.st); if(m.ms&&window.Phone) Phone.used(m.ms,T); if(LAZY||!live) engFree(); return {lp:m.data,T:m.dims[1],V:m.dims[2]}; }
   const S=session; const names=S.inputNames, melN=names.find(n=>/mel/i.test(n))||names[0], rN=names.find(n=>n!==melN);
   const feeds={}; feeds[melN]=new ort.Tensor('float32',data,[1,80,T]); if(rN) feeds[rN]=new ort.Tensor('int64',BigInt64Array.from([BigInt(MFLAG())]),[1]);
   const out=await S.run(feeds); const o=out[S.outputNames[0]]; return {lp:o.data,T:o.dims[1],V:o.dims[2]};
 }
 // what phone.js («اختبر هاتفك») measures with: the same engine, the same sheikh's sound and the same place finder as a real session
-window.MusEng={ run:runModel, look:(d,T)=>runLook(d,T), two:async()=>{ ear2(); for(let i=0;i<80&&EAR2==='opening';i++) await new Promise(r=>setTimeout(r,100)); }, ears:()=>EAR2&&EAR2.run?2:1, start:()=>modelStart(), D:()=>D, ayah:k=>idx[k], sheikh:(a,r)=>Cmp.sheikh0(a,r),
+window.MusEng={ run:(d,T)=>runModel(d,T,'voice'), live:(d,T)=>runModel(d,T,'live'), kept:{get:idbGet,put:idbPut}, look:(d,T)=>runLook(d,T), two:async()=>{ ear2(); for(let i=0;i<80&&EAR2==='opening';i++) await new Promise(r=>setTimeout(r,100)); }, ears:()=>EAR2&&EAR2.run?2:1, start:()=>modelStart(), D:()=>D, ayah:k=>idx[k], sheikh:(a,r)=>Cmp.sheikh0(a,r),
   locator(){ if(!LOC){ TAY=ayat.concat(EXTRA); LOC=new Engine.Locator(TAY); } const two=EXTRA.length===2; return {loc:LOC,ayat:TAY,isti:two?ayat.length:-1,basm:two?ayat.length+1:-1}; },
   info:()=>({ready:!!(session||worker),worker:!!worker,live:!!live,heard:live?live.tr.stream.end/16000:0,back:live?live.fd.back:0,at:live?live.tr.mode+' '+live.tr.ai:'',net:NETFAIL,open:ENGOPEN,mem:ENGMEM,riw:Riw.cur()}) };
 async function loadExact(buf){
@@ -2655,7 +2658,7 @@ async function startLive0(){ hush('mic'); if(Himma.warm) Himma.warm(); const PH=
   live={sid:SESS,stream,ac,proc,tr,fd:PH.feeder(tr,PH.mode()==='after'),quiet:PH.mode()==='after',told:{},done:{},looks:0,busy:false,timer:0,stopping:false,lags:[]}; HOLD=null; if(live.quiet) tr.quick=null; if(PH.strong()) ear2();
   // a call or another program took the microphone: the session ends and says so, instead of listening to nothing
   { const L=live; for(const k of stream.getAudioTracks()) k.onended=()=>{ if(live===L&&!L.stopping) stopLive().then(()=>{ $('lst').textContent='خطأ أثناء الاستماع: انقطع الميكروفون. اضغط الزر لتكمل.'; }); }; }
-  clearMarks(false);
+  clearMarks(false); if(window.Hams) Hams.begin(); if(worker) worker.postMessage({t:'fresh'});
   proc=live.proc=await Engine.capture(ac,src,x=>{
     const y=rs.push(x);
     let pk=0; for(const v of y) pk=Math.max(pk,Math.abs(v)); $('lvl').style.width=Math.min(100,pk*250)+'%';
@@ -2676,7 +2679,7 @@ function liveTurn(a,done){ if(QUIET) return; const p=pageOf(a); if(p===page){ LI
   if(seq||done){ LIVEPG=0; go(p); } else LIVEPG=p; }
 let QUIET=false;   // the correction comes after the reading: nothing on the page moves or is marked while he reads
 const quietly=f=>{ QUIET=!!(live&&live.quiet); try{ return f(); }finally{ QUIET=false; } };
-function handleStep(r){ return quietly(()=>handleStep0(r)); }
+function handleStep(r){ return quietly(()=>{ handleStep0(r); if(r&&!QUIET&&window.Hams) Hams.step(r,live,x=>{ if(window.Phone) Phone.note(x,7000); }); }); }
 function handleStep0(r){
   if(!r) return; const LST=QUIET?{}:$('lst'); const tr=live?live.tr:null; if(r.said) for(const [ai,w] of r.said) if(TAY[ai]) sawWord(TAY[ai].s+':'+TAY[ai].a,w);
   if(r.quick&&!QUIET&&tr) for(const q of r.quick) tellSoon(TAY[q.ai],q);
@@ -2727,7 +2730,7 @@ let TELLQ=Promise.resolve(), TELLN=0;
 const oneRed=(a,e)=>{ const x=Himma.filter(Flags.apply(a,Riw.adjust(a,RiwX.adjust(a,[{...e}],false)))); return x.find(z=>z.sev==='red'&&z.uth&&z.kind===e.kind); };
 function tellSoon(a,q){ const L=live, k=a.s+':'+a.a; if(!L||!(a.s>0)||!dataIn()||inCut(a,q.w)) return; const j=a.judgedFrom; a.judgedFrom=0; let ok=null; try{ ok=oneRed(a,q.e); }finally{ a.judgedFrom=j; } if(!ok) return;
   if(++TELLN>3){ TELLN--; return; }   // the phone is behind: the ayah's end will tell
-  TELLQ=TELLQ.then(()=>Engine.sure(a,q,L.looks>0.1?runModel:runLook,D.vocab)).then(yes=>{ if(!yes||live!==L) return; const T=L.told||(L.told={}), e={...q.e,k,early:1}; (T[k]||(T[k]=[])).push(e); L.tellAt=performance.now(); if(L.stopping) return;
+  TELLQ=TELLQ.then(()=>Engine.sure(a,q,L.looks>0.1?(d,T)=>runModel(d,T,'state'):runLook,D.vocab)).then(yes=>{ if(!yes||live!==L) return; const T=L.told||(L.told={}), e={...q.e,k,early:1}; (T[k]||(T[k]=[])).push(e); L.tellAt=performance.now(); if(L.stopping) return;
     if(!(L.done||(L.done={}))[k]){ if(!doneUpto[k]){ let n=0,c=0; while(c<a.u.length&&n<=q.w){ if(a.u[c]===' ') n++; c++; } doneUpto[k]=Math.max(1,c-1); } lastErrs[k]=keepTold(k,(lastErrs[k]||[]).slice()); render(); } Himma.mistake(); if(window.Fath) Fath.wrong(a,[e],true); }).catch(x=>console.warn(x)).then(()=>{ TELLN--; }); }
 // what was told while he read stays in the ayah's judgement; true when the judgement holds a mistake that has not sounded yet
 function keepTold(k,errs){ const T=live&&live.told&&live.told[k]; if(!T) return errs; const at=(x,e)=>x.uth&&x.uth[0]<e.uth[1]&&x.uth[1]>e.uth[0]; for(const e of T){ const i=errs.findIndex(x=>at(x,e)&&x.kind===e.kind); if(i>=0){ errs[i].sev='red'; errs[i].early=1; delete errs[i].once; } else errs.push({...e,sev:'red'}); } errs.sort((x,y)=>(x.uth?x.uth[0]:0)-(y.uth?y.uth[0]:0)); return errs; }
@@ -2735,11 +2738,11 @@ function keepTold(k,errs){ const T=live&&live.told&&live.told[k]; if(!T) return 
 const looksDone=()=>LOOKQ.then(()=>{});
 async function settled(){ const t=performance.now(), L=live; await new Promise(r=>setTimeout(r,600)); while(live===L&&L&&(L.fd.back>1.5||L.looks>0.1)&&performance.now()-t<90000) await new Promise(r=>setTimeout(r,150)); await Promise.race([LOOKQ,new Promise(r=>setTimeout(r,8000))]); }
 // a strong phone (six cores and 6 GB or more): a second engine judges the finished ayah while the first goes on following the reader
-let EAR2=null; async function ear2(){ if(EAR2||!worker) return; EAR2='opening'; const b=await idbGet('model-int8'); if(!b){ EAR2=null; return; } const W=worker; let w; try{ w=new Worker('infer-worker.js?v=4'); }catch(e){ return; }
+let EAR2=null; async function ear2(){ if(EAR2||!worker) return; EAR2='opening'; const b=await idbGet('model-int8'); if(!b){ EAR2=null; return; } const W=worker; let w; try{ w=new Worker('infer-worker.js?v=5'); }catch(e){ return; }
   const pend=new Map(); let n=0; w.onerror=()=>{ EAR2=null; for(const p of pend.values()) p.rej(new Error('ear2')); pend.clear(); try{ w.terminate(); }catch(e){} };
-  w.onmessage=e=>{ const m=e.data; if(m.t==='ok'){ EAR2={run:(data,T)=>new Promise((res,rej)=>{ const id=++n; pend.set(id,{res,rej}); w.postMessage({t:'run',id,data,T,riw:MFLAG(),slow:window.Phone?Phone.slow:0},[data.buffer]); })}; return; } if(m.id==null){ w.onerror(); EAR2='no'; return; } const p=pend.get(m.id); if(!p) return; pend.delete(m.id); if(m.t==='out') p.res({lp:m.data,T:m.dims[1],V:m.dims[2]}); else p.rej(new Error(m.msg)); };
+  w.onmessage=e=>{ const m=e.data; if(m.t==='ear') return; if(m.t==='ok'){ if(window.Hams) Hams.give(w); EAR2={run:(data,T)=>new Promise((res,rej)=>{ const id=++n; pend.set(id,{res,rej}); w.postMessage({t:'run',id,data,T,way:window.Hams&&Hams.ear()?'ear':'voice',riw:MFLAG(),slow:window.Phone?Phone.slow:0},[data.buffer]); })}; return; } if(m.id==null){ w.onerror(); EAR2='no'; return; } const p=pend.get(m.id); if(!p) return; pend.delete(m.id); if(m.t==='out') p.res({lp:m.data,T:m.dims[1],V:m.dims[2]}); else p.rej(new Error(m.msg)); };
   const ob=new URL('ort/',document.baseURI).href; w.postMessage({t:'load',buf:b,ortUrl:window.ORT_CDN?window.ORT_CDN+'ort.wasm.min.js':ob+'ort.wasm.min.js?v=1311',paths:window.ORT_CDN||{mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'}},[b]); }
-const runLook=(d,T)=>EAR2&&EAR2.run?EAR2.run(d,T):runModel(d,T);
+const runLook=(d,T)=>EAR2&&EAR2.run?EAR2.run(d,T):runModel(d,T,'state');
 // what was heard once only, while he was reading, is never a mistake: it is listed for review
 const unsure=e=>e.sev==='red'?{...e,sev:'yellow'}:e;
 async function secondLook(a,e){ const k=a.s+':'+a.a, part=e.t==='part'; let errs=e.errs||(live&&live.tr&&live.tr.errs[k])||[], v=null;

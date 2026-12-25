@@ -7,6 +7,11 @@ let MEM = null; const CAP = +new URLSearchParams(location.search).get('cap') || 
   N.prototype = M.prototype; WebAssembly.Memory = N; }
 const mem = () => { try { return MEM ? MEM.buffer.byteLength : 0; } catch (e) { return 0; } };
 let S = null, melN = '', rN = '';
+// the second engine, for a whisper and a low voice among people (hams.js says when it is followed)
+let H = null, R = null; async function second(d, T, riw) { const m = H.inputNames.find(n => /mel/i.test(n)), f = { [m]: new ort.Tensor('float32', d, [1, 80, T]) }, r = H.inputNames.find(n => n !== m); if (r) f[r] = new ort.Tensor('int64', BigInt64Array.from([BigInt(riw | 0)]), [1]);
+  const o = await H.run(f), x = o[H.outputNames[0]], w = o[H.outputNames[1]]; return { data: x.data, lp: x.data, dims: x.dims, T: x.dims[1], V: x.dims[2], wh: w && w.data }; }
+async function answer(m) { if (!H || !R || !m.way || m.way === 'voice') return run(m.data, m.T, m.riw); if (m.way === 'ear') return second(m.data, m.T, m.riw);
+  const q = R.need(); let a = null, b = null; if (q !== 'voice') b = await second(m.data, m.T, m.riw); if (q !== 'ear') { a = await run(m.data, m.T, m.riw); a = { data: a.data, lp: a.data, dims: a.dims, T: a.dims[1], V: a.dims[2] }; } return R.pick(a, b, m.data, m.T); }
 async function run(d, T, riw) {
   const f = {}; f[melN] = new ort.Tensor('float32', d, [1, 80, T]);
   if (rN) f[rN] = new ort.Tensor('int64', BigInt64Array.from([BigInt(riw | 0)]), [1]);
@@ -25,8 +30,10 @@ self.onmessage = async e => {
     } catch (err) { postMessage({ t: 'err', msg: String((err && err.message) || err) }); }
     return;
   }
+  if (m.t === 'fresh') { if (R) R.fresh(); return; }
+  if (m.t === 'ear') { try { if (!S) return; importScripts('hams.js?v=1'); const h = await ort.InferenceSession.create(new Uint8Array(m.buf), { executionProviders: ['wasm'] }); m.buf = null; H = h; await second(new Float32Array(80 * 200), 200, 0); R = Hams.router(); postMessage({ t: 'ear', ok: true, mem: mem() }); } catch (err) { H = null; postMessage({ t: 'ear', ok: false, msg: String((err && err.message) || err) }); } return; }
   if (m.t === 'run') {
-    try { const t0 = performance.now(), o = await run(m.data, m.T, m.riw); if (m.slow) while (performance.now() - t0 < m.slow * m.T * 10) await new Promise(r => setTimeout(r, 5));   /* ?slow=: a phone that slow */ const ms = performance.now() - t0; const d = new Float32Array(o.data); if (o.dispose) o.dispose(); postMessage({ t: 'out', id: m.id, data: d, dims: o.dims, ms, mem: mem() }, [d.buffer]); }
+    try { const t0 = performance.now(), o = await answer(m); if (m.slow) while (performance.now() - t0 < m.slow * m.T * 10) await new Promise(r => setTimeout(r, 5));   /* ?slow=: a phone that slow */ const ms = performance.now() - t0; const d = new Float32Array(o.data); if (o.dispose) o.dispose(); postMessage({ t: 'out', id: m.id, data: d, dims: Array.from(o.dims), ms, mem: mem(), st: m.way === 'live' && R ? { ear: R.st.ear, wh: R.st.wh, like: R.st.like, p: R.st.p } : null }, [d.buffer]); }
     catch (err) { postMessage({ t: 'err', id: m.id, msg: String((err && err.message) || err) }); }
   }
 };
