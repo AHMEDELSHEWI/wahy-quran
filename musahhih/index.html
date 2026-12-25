@@ -70,7 +70,8 @@ input[type=number]{width:96px}
 .ln .aya.sel{background:rgba(46,140,85,.13);box-shadow:0 0 0 2px rgba(110,185,140,.75);padding:.12em .1em .2em;border-radius:.35em;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ln .aya.num.sel{padding:.2em .15em}
 .num{color:var(--gold);font-size:.8em;white-space:nowrap}
 .t6{color:#8b1a1a}.t45{color:#d6337f}.t246{color:#e8772e}.t2{color:#b8892b}.tg{color:#2e9e4a}.tq{color:#3aa3e0}.tf{color:#245f8f}.ts{color:#a7a7a7}
-.page.text{background:#fffaf0}
+.page.text{background:#fff}
+.vecwt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;color:#1d3b28}
 .mp{--fs:22px;--lh:40px;max-width:600px;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .mp .ph{display:flex;justify-content:space-between;font-size:14px;color:#6b4e12;padding:0 4px 4px;border-bottom:1px solid #e9d9b0;margin-bottom:6px}
 .lines{font-family:"Amiri Quran Local","Amiri Quran","KFGQPC Local",serif;font-size:var(--fs)}
@@ -79,7 +80,7 @@ input[type=number]{width:96px}
 .ln .w{padding:0 .04em;line-height:1}
 .ln.c{justify-content:center;gap:.4em}
 .ln.sq{justify-content:flex-start;transform-origin:right center}
-.ln.sh{justify-content:center;border:3px double #b8892b;border-radius:6px;background:linear-gradient(90deg,#f3e6c4,#fffaf0 18%,#fffaf0 82%,#f3e6c4);height:calc(var(--lh) * .86);margin:calc(var(--lh) * .07) 0;color:#0f4d3a;font-family:"Amiri Quran Local","Amiri Quran",serif;font-size:calc(var(--fs) * .95)}
+.ln.sh{justify-content:center;border:3px double #b8892b;border-radius:6px;background:linear-gradient(90deg,#f3e6c4,#fff 18%,#fff 82%,#f3e6c4);height:calc(var(--lh) * .86);margin:calc(var(--lh) * .07) 0;color:#0f4d3a;font-family:"Amiri Quran Local","Amiri Quran",serif;font-size:calc(var(--fs) * .95)}
 .ln.bs{justify-content:center}
 .ln .num{font-size:.62em;margin:0 .1em}
 .pnum{text-align:center;margin-top:6px}.pnum span{display:inline-block;min-width:2.6em;padding:0 .5em;border:2px double #b8892b;border-radius:14px;font-size:15px;color:#6b4e12;background:#fff}
@@ -1272,7 +1273,7 @@ const VFRONT=['غلاف المجلد','صفحة العنوان','قبل سورة
 const FRONTNOW=()=>RIWF>0&&page===1, FRONTLABEL=()=>view==='imgriw'&&window.RiwPage?RiwPage.frontLabel(1-RIWF):VFRONT[3-RIWF]||VFRONT[2];
 let RIWF=0; const FRONTMAX=()=>view==='imgriw'?(window.RiwPage&&RiwPage.cur()?RiwPage.front():0):view==='imgvec'?3:0, EP=p=>(view==='imgriw'&&RIWF&&page===1&&p===1)?1-RIWF:p;
 let view=PRINT; try{ const v=(/[?&]view=(\w+)/.exec(location.search)||[])[1]||localStorage.getItem('mus.view4'); view=v==='imgtaj'?v:PRINT; if(v==='imgriw'&&window.RiwPage) RiwPage.ready.then(()=>{ if(RiwPage.cur()&&view===PRINT){ view='imgriw'; render(); } else markViews(); }); else if(window.RiwPage) RiwPage.ready.then(()=>markViews()); }catch(e){}
-let imagesOk=true, hidden=false, TXTPG='';
+let imagesOk=true, hidden=false, TXTPG=''; const TXK=()=>view+':'+page+':'+(view==='imgvec'&&window.Vec1405&&Vec1405.rk?Vec1405.rk():'');
 let FIRSTPAGE_R; const FIRSTPAGE=new Promise(r=>FIRSTPAGE_R=r); setTimeout(()=>FIRSTPAGE_R(),6000);   // resolved when the first page picture is on the screen (or after 6 s)
 function setView(v){ if(!IMGSET[v]||v==='imgvec') v=PRINT; view=v; RIWF=0; aligned=false; try{localStorage.setItem('mus.view4',v)}catch(e){} render(); }
 function chipClass(a){ const k=a.s+':'+a.a, e=lastErrs[k]||[]; let c=''; if(e.some(x=>x.sev==='red')) c='red'; else if(e.length) c='yellow'; else if(doneUpto[k]) c='done'; return 'chip '+c+(sel===a?' sel':''); }
@@ -1348,7 +1349,7 @@ function hideHTML(it,W,H,cache){ // hidden text, Tarteel-like: plain page, faint
     let y0=r.y0===top?Math.max(0,top-8):r.y0, y1=r.y1===bot?Math.min(H,bot+8):r.y1;
     for(const b of ((BAN&&BAN[view]&&BAN[view][page])||[])){ if(Math.abs(b[0]-r.y1)<=3) y1=Math.max(y1,b[2]+0.6); if(Math.abs(b[1]-r.y0)<=3) y0=Math.min(y0,b[3]+0.4); }
     const holes=[];
-    for(const o of r.items){ if(o.x0==null){ if(o.k.startsWith('B:')&&BSTATE[o.k.slice(2)]) holes.push([L,R]); continue; }
+    for(const o of r.items){ if(o.x0==null){ if(o.k.startsWith('B:')) holes.push([L,R]); continue; }
       const a=idx[o.k]; if(o.w<0) continue; const m=cache[o.k]||(cache[o.k]=marksFor(a)); if(!m[o.w]){ if(HLVL()==='first'){ const a2=Math.min(o.x0,o.x1), b2=Math.max(o.x0,o.x1); holes.push([Math.max(a2,b2-Math.max(rh*0.5,(b2-a2)*0.3)),b2]); } continue; }
       holes.push([Math.min(o.x0,o.x1),Math.max(o.x0,o.x1)]); }
     holes.sort((a,b)=>a[0]-b[0]); let x=L;
@@ -1541,10 +1542,11 @@ function vecRatio(){ const IMM=document.body.classList.contains('imm'), K='mus.v
 function vecSize(){ const im=$('pimg'); if(!im||!im.dataset.vr||ASRUN()) return; const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='range') return; if(Math.abs(vecRatio()-(+im.dataset.vr))>.02) render(); }
 function vecPut(p,r,hid){ const R=Vec1405.ready(p,r,hid), key='vec:'+p+':'+r, rt=R?R.W/R.H:(r||.62);
   $('page').innerHTML='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic" data-ratio="'+rt+'" style="aspect-ratio:'+rt+'"><div class="crop"><img id="pimg" data-src="'+key+'" data-vr="'+r+'" data-rk="'+Vec1405.rk(p)+'" data-p="'+p+'" alt="صفحة '+AR(p)+' من مصحف المدينة"'+(R?'':' style="opacity:0"')+'><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>'; slide='';
-  const im=$('pimg'); im.onload=()=>{ if($('pimg')!==im) return; im.style.opacity=''; perfMark('white'); fitPage(); alignOnce(); if(D) vecOverlay(); turnReady(); FIRSTPAGE_R(); }; vecShow(im,p,r,hid); fitPage(); return im; }
+  const im=$('pimg'); im.onload=()=>{ if($('pimg')!==im) return; im.style.opacity=''; const wt=im.parentNode.querySelector('.vecwt'); if(wt) wt.remove(); perfMark('white'); fitPage(); alignOnce(); if(D) vecOverlay(); turnReady(); FIRSTPAGE_R(); }; vecShow(im,p,r,hid); fitPage(); return im; }
 function vecShow(im,p,r,hid){ const put=v=>{ if($('pimg')!==im||im.dataset.rk!==Vec1405.rk(p)||im.dataset.bare===String(!!hid)&&im.src===v.url) return; im.dataset.bare=String(!!hid); im.__v=v; const S=SETDATA.imgvec||(SETDATA.imgvec={boxes:{},items:{},lay:LAY||{pages:[]}}); S.items[p]=v.items; S.boxes[p]=v.rows; const pc=im.closest('.pic'); pc.style.aspectRatio=v.W+' / '+v.H; pc.dataset.ratio=v.W/v.H; im.src=v.url; fitPage(); };
   const R=Vec1405.ready(p,r,hid); if(R){ put(R); return; }
-  Vec1405.pic(p,r,hid).then(put).catch(()=>{ if($('pimg')!==im||!D) return; if(!im.dataset.again){ im.dataset.again='1'; setTimeout(()=>{ if($('pimg')===im) vecShow(im,p,r,hid); },1200); return; } TXTPG=view+':'+page; render(); }); }   // neither on the device nor reachable: the page's text, as for the other mushafs
+  if(!im.dataset.wt){ im.dataset.wt='1'; setTimeout(()=>{ const c=$('pimg')===im&&im.style.opacity==='0'&&im.closest('.crop'); if(c&&!c.querySelector('.vecwt')) c.insertAdjacentHTML('beforeend','<div class="vecwt">'+(Vec1405.rk()==='hafs'?'تُحضَّر الصفحة…':'يُحضَّر مصحف '+esc(Riw.SN[Riw.cur()]||'الرواية')+'…')+'</div>'); },700); }
+  Vec1405.pic(p,r,hid).then(put).catch(e=>{ if($('pimg')!==im||!D) return; if(!im.dataset.again&&!(e&&e.name==='AbortError')){ im.dataset.again='1'; setTimeout(()=>{ if($('pimg')===im) vecShow(im,p,r,hid); },1200); return; } TXTPG=TXK(); render(); }); }   // neither on the device nor reachable: the page's text, as for the other mushafs
 function vecRender(list){ try{ setTimeout(()=>{ window.__lastR={view,page}; },0); }catch(e){} if(!SETDATA.imgvec) SETDATA.imgvec={boxes:{},items:{},lay:LAY||{pages:[]}}; const r=vecRatio(), im=$('pimg'), p=page;
   if(!im||im.dataset.vr==null||+im.dataset.p!==p||String(im.dataset.rk).replace(/~?!$/,'')!==Vec1405.rk()||Math.abs(+im.dataset.vr-r)>.02){ $('page').className='page pg-img'; vecPut(p,r,hidden); }
   drawOverlay(); markWhere(); const hid=hidden; setTimeout(async()=>{ if(view!=='imgvec'||page!==p) return; if(p===1) for(const n of [2,1,0]) KEEPIMG.has('leaf'+n)||KEEPIMG.set('leaf'+n,Object.assign(new Image(),{src:Vec1405.leaf(n)}));   /* the volume's front leaves, one swipe away */ const rr=+($('pimg')&&$('pimg').dataset.vr||r); for(const q of [p+1,p-1,p+2]) if(q>=1&&q<=604){ if(page!==p||view!=='imgvec') return; try{ await Vec1405.pic(q,rr,hid); }catch(e){} await new Promise(z=>window.requestIdleCallback?requestIdleCallback(z,{timeout:500}):setTimeout(z,60)); }
@@ -1713,7 +1715,7 @@ function markViews(){
 function render(){
   if(!D) return; document.body.classList.toggle('vecv',view==='imgvec'); markViews(); try{ tayBar(); }catch(e){}
   hud();
-  const tx=TXTPG===view+':'+page; if(!tx) TXTPG=''; if(view!=='text' && imagesOk && !tx){ renderImage(ayahsOfPage(page)); return; }
+  const tx=!!TXTPG&&TXTPG===TXK(); if(!tx) TXTPG=''; if(view!=='text' && imagesOk && !tx){ renderImage(ayahsOfPage(page)); return; }
   if(!LAY){ const list=ayahsOfPage(page); let h='<div class="q">'; for(const a of list) h+=ayaHTML(a); $('page').className='page text'; $('page').innerHTML=h+'</div>'; markWhere(); return; }
   const lines=LAY.pages[page-1], wr=LAY.w[page]||null, cache={}; const first=lines.find(l=>Array.isArray(l[0])); const fa=first?idx[first[0][0]+':'+first[0][1]]:null;
   let h='<div class="mp'+(slide?' '+slide:'')+'" id="mp"><div class="ph"><span>سورة '+esc(D.names[(fa?fa.s:1)-1])+'</span><span>الجزء '+AR(juzOf(page))+'</span></div><div class="lines">';
@@ -1730,8 +1732,8 @@ function render(){
   h+='</div><div class="pnum"><span>'+AR(page)+'</span></div></div>';
   slide='';
   $('page').className='page text'+(hidden?' hide':''); $('page').innerHTML=h;
-  if(tx){ $('page').insertAdjacentHTML('afterbegin','<div class="txtmiss" style="text-align:center;font-size:15px;line-height:1.6;padding:4px 12px">'+(navigator.onLine?'تعذَّر تحميل صورة هذه الصفحة، فعُرض نصها.':'لا يوجد اتصال، وصورة هذه الصفحة لم تُحفظ على جهازك بعد، فعُرض نصها.')+' <button class="go" id="riwRetry" style="font:inherit;padding:3px 14px;border:1px solid #b9c9bd;border-radius:10px;background:#fff;color:#1d3b28">أعد المحاولة</button></div>'); $('riwRetry').onclick=()=>{ TXTPG=''; render(); }; }
-  markWhere(); fit(); fitPage(); alignOnce();
+  if(tx){ $('page').insertAdjacentHTML('afterbegin','<div class="txtmiss" style="text-align:center;font-size:15px;line-height:1.6;padding:4px 12px">'+(view==='imgvec'&&Riw.cur()!=='hafs'&&Vec1405.rk()!=='hafs'?(n=>navigator.onLine?'تعذَّر تحميل مصحف '+n+'، فهذا نص رواية حفص.':'لا يوجد اتصال، ومصحف '+n+' لم يُحفظ على جهازك بعد، فهذا نص رواية حفص. افتحه مرة واحدة مع الإنترنت ليبقى.')(esc(Riw.SN[Riw.cur()]||'الرواية')):navigator.onLine?'تعذَّر تحميل صورة هذه الصفحة، فعُرض نصها.':'لا يوجد اتصال، وصورة هذه الصفحة لم تُحفظ على جهازك بعد، فعُرض نصها.')+' <button class="go" id="riwRetry" style="font:inherit;padding:3px 14px;border:1px solid #b9c9bd;border-radius:10px;background:#fff;color:#1d3b28">أعد المحاولة</button></div>'); $('riwRetry').onclick=()=>{ TXTPG=''; render(); }; }
+  markWhere(); fit(); fitPage(); alignOnce(); if(document.fonts&&document.fonts.load){ const w=$('page').querySelector('.ln .w'); if(w) document.fonts.load('20px '+getComputedStyle(w).fontFamily,'بِسْمِ ٱللَّهِ').then(()=>{ if(w.isConnected){ fit(); fitPage(); } }).catch(()=>{}); }   // the lines are measured again once their script has come
 }
 let LAY=null, slide='';
 function juzOf(p){ let j=1; if(LAY) while(j<30&&LAY.juz[j]<=p) j++; return j; }

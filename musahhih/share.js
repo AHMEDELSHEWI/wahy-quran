@@ -209,9 +209,13 @@ window.AyahShare = (() => {
     if (!L && r.n > 1 && navigator.canShare) { const go = D.querySelector('[data-x=go]'); go.disabled = true; go.textContent = 'تُعدّ الصور…'; const F = await files(r).catch(() => null); if (R !== r || !D.open) return; go.disabled = false; go.textContent = 'مشاركة';
       if (F && navigator.canShare({ files: F })) { try { await navigator.share({ files: F, title: t }); return; } catch (e) { if (e && e.name === 'AbortError') return; if (e && e.name === 'NotAllowedError') { go.textContent = 'الصور جاهزة، اضغط لمشاركتها'; return; } } } }   // المتصفح لا يفتح المشاركة إذا طال الانتظار بعد الضغطة
     const b = CUR && await blob(CUR); if (b) window.GiveFile(b, nm(r, i), t); }
+  // نص المجمع على وجه واحد من أوجه الرواية: يُذكر إن خالف ما اختاره القارئ
+  function other(k) { const w = window.RiwX && RiwX.wajhOf(k) || {};
+    if (k === 'warsh') return w.tariq === 'asbahani' ? 'النص هنا من طريق الأزرق، لا من طريق الأصبهاني.' : w.yaa === 'fath' || w.badal === 'qasr' ? 'النص هنا على تقليل ذوات الياء.' : '';
+    const b = window.Riw1405 && Riw1405.books(k)[{ qalun: 0, duri_abi_amr: 1, susi: 0 }[k]]; return b && !b.on ? 'النص هنا على ' + b.t + '.' : ''; }
   async function open(a) { if (!D) build(); const riw = C().riw ? C().riw() : 'hafs', own = OWN.includes(riw), rn = C().riwName ? C().riwName() : '';
     S = Object.assign(LS.get('mus.share', { kind: 'img', size: 0, align: 'center', bg: 'cream', mark: true }), { riw, s: a.s, from: a.a, to: a.a, max: 1, note: '', label: '' });
-    if (own) S.label = 'برواية ' + rn; else if (riw !== 'hafs') { S.label = 'برواية حفص عن عاصم'; S.note = 'لا يوجد نص مكتوب معتمد لرواية ' + rn + ' في البرنامج، فالآية هنا برواية حفص عن عاصم.'; }
+    if (own) { S.label = 'برواية ' + rn + (riw === 'warsh' ? ' من طريق الأزرق' : ''); S.note = other(riw); } else if (riw !== 'hafs') { S.label = 'برواية حفص عن عاصم'; S.note = 'لا يوجد نص مكتوب معتمد لرواية ' + rn + ' في البرنامج، فالآية هنا برواية حفص عن عاصم.'; }
     PG = 0; ++job; clearTimeout(tm); tm = 0; drop(); SLOW = new Set(); const s = S; if (S.kind !== 'text') font('kf-names', 'fonts/bsml.woff2').catch(() => 0);
     D.innerHTML = '<div class="st"><b>مشاركة</b><button type="button" data-x="close">إغلاق</button></div><div class="pv"><span style="color:var(--soft)">أُعدّ ' + (S.kind === 'text' ? 'النص' : 'الصورة') + '…</span></div>'; if (!D.open) { D.showModal(); D.classList.remove('tdrop'); }   // نص الرواية قد يتأخر وصوله، فلا تبقى الصفحة بيضاء
     try { if (own) { const [x, y] = await inRiw(riw, a.s, a.a); s.from = x; s.to = y; } s.max = await count(riw, a.s); }
