@@ -1,0 +1,20 @@
+BIG ["ok",[{"g":0,"k":"f399401194","i":"musshaf_kuweit","n":"مصحف_دولة_الكويت_للقراءات_العشر_ملون.pdf","z":399401194},{"g":0,"k":"f139333160","i":"20210506_20210506_1355","n":"مصحف دار الصحابة في القراءات العشر المتواترة من طريق الشاطبية والدرة (ملون).pdf","z":139333160},{"g":1,"k":"f373848284","i":"Quran22s","n":"Quran22.pdf","z":373848284},{"g":1,"k":"f289699228","i":"Quran17_201609","n":"Quran17.pdf","z":289699228}]]
+PASS two at a time at most 2
+f139333160.dl 4872229, f399401194.dl 4062984
+PASS goes on after the app is closed f139333160.dl 7206949, f399401194.dl 6930184 > f139333160.dl 13580325, f399401194.dl 19382024
+kill 
+PASS list kept after the process was killed f139333160.dl 13662245, f399401194.dl 19676936 > f139333160.dl 25554976, f399401194.dl 38419942
+restart f139333160.dl 25587744, f399401194.dl 38485478 > f139333160.pdf 139333160, f373848284.dl 124780296, f399401194.dl 67089888 > f139333160.pdf 139333160, f373848284.dl 239173384, f399401194.dl 77280736
+  * ServiceRecord{d80a906 u0 io.github.ahmedelshewi.musahhih/.RecService}
+
+PASS goes on by itself after the phone restarts 
+after restart run 0:1/2 1:0/2
+PASS stops with 1 GiB left full 1071345664
+PASS goes on when there is room run
+f139333160.pdf 139333160, f289699228.pdf 289699228, f373848284.pdf 373848284, f399401194.dl 349992126
+FAIL the large files whole 0:1/2 1:2/2
+PASS sizes as at the source 
+ERR page.evaluate: TypeError: Cannot read properties of null (reading 'click')
+    at eval (eval at evaluate (:377:30), <anonymous>:1:50)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
