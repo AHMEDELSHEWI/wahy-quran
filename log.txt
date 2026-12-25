@@ -1,0 +1,4 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+now bazzi 15 s no line 791 [{"seen":{},"gap":233.3,"dcl":122,"early":299,"page":645,"all":644,"gone":708},52,"bazzi!",""]
+turns without a line [ 17, 30, 28, 28, 28 ]
