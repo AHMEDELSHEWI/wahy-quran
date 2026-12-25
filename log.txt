@@ -1,0 +1,27 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+now   FIRST page on the screen ms        {"seen":{},"gap":116.70000000000073,"dcl":3613,"early":7429,"page":13941}
+now     brought until then               {"program":0.97,"pages":0.24,"data":1.29,"other":0.04,"fonts":0.1,"engine runtime":0.02,"hosts":{"127.0.0.1":1.94,"rr2---sn-o097znzr.gvt1.com":0.46,"fonts.gstatic.com":0.12,"fonts.googleapis.com":0.02}}
+now     main thread busy ms              339 longest 134
+now     turns right after, ms            [6216,29,28,5095]
+now     saved for no connection after ms 144789
+now     brought until then               {"program":2.07,"pages":0.98,"data":5.63,"other":0.39,"fonts":0.51,"engine runtime":3.88,"hosts":{"127.0.0.1":13.42,"rr2---sn-o097znzr.gvt1.com":0.46,"fonts.gstatic.com":0.12,"fonts.googleapis.com":0.02,"iiif.archive.org":0.61,"us.aws.cdn.hf.co":13.87}}
+now   memory after                       {"page":194,"all":399}
+now   heap MB                            [79,81]
+
+now   AGAIN page on the screen ms        {"seen":{},"gap":1400,"dcl":690,"early":1796,"page":2112,"all":3498,"gone":3822}
+now     main thread busy ms              2890 longest 1374
+
+now   AGAIN2 page on the screen ms       {"seen":{},"gap":1316.7000000000003,"dcl":708,"early":1606,"page":1928,"all":3213,"gone":3699}
+now     main thread busy ms              3439 longest 1276
+now     ten turns ms                     [27,28,28,29,28,28,29,92,84,95]
+now     longest stall in each            [33,33,17,17,17,17,17,83,83,100]
+now     memory                           {"page":450,"all":651}
+now     screens [ms, longest stall]      {"index":[1105,1083],"mushaf sheet":[98,100],"settings":[95,83],"wird":[171,167],"mistakes":[27,17],"search":[28,17],"word panel":[578,550],"qiraat":[199,183],"jam":[202,283],"meaning bubble":[298,33]}
+now     memory after the screens         {"page":659,"all":889}
+now   heap MB                            [140,194]
+now   store                              {"rec-v1":[0,0,""],"static-v1":[608,52.9,"pages 35.74, wasm 3.86, hafs-p.json 3.78, warsh-t#.json 0.74, warsh-f#.json 0.68, wqf.json 0.57, warsh-aq.json 0.37, warsh-at.json 0.31"],"shell-v987":[6,2.2,"quranic-corpus-morphology-#.#. 1.09, index.html 0.53,  0.53, amiri-quran.woff# 0.05, mawsua.html 0.04, jadid.json 0.00"],"media-v1":[4,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.12, css# 0.02"],"pages-v1":[5,1.7,"ar_tafseer_meesr_b_#.jp#&ext=j 1.14, default.jpg 0.59"],"mus-tfdb-v1":[6,0.1,"# 0.10"],"gharib-v1":[1,0.7,"meanings.json.gz 0.75"],"qac-v1":[1,1.1,"quranic-corpus-morphology-#.#. 1.09"],"idb":"model-int8 23.2","est":[89.1,{"caches":65868800,"indexedDB":23177172,"serviceWorkerRegistrations":21040}]}
+
+now   NOLINE page on the screen ms       {"seen":{},"gap":1466.6,"dcl":605,"early":1707,"page":2008,"all":3404,"gone":3822}
+now     main thread busy ms              3440 longest 1293
+
