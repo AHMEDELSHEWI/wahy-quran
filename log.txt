@@ -1,0 +1,4 @@
+RESULT names {"open":[1594,1881],"sharp":[0,1881],"turnQuick":1766,"turn":"2 max 1339","fast":"1381 max 1914","jump":[3235,1879],"again":[973,1879],"anew":[429,1879]}
+RESULT tarifi {"open":[2400,1985],"sharp":[0,1985],"turnQuick":1401,"turn":"2 max 824","fast":"2755 max 3942","jump":[1880,1985],"again":[3712,1985],"anew":[228,1985]}
+RESULT arc {"open":[1139,1755],"sharp":[0,1755],"turnQuick":3,"turn":"2 max 2","fast":"73 max 685","jump":[753,1755],"again":[21,1755],"anew":[1339,1755]}
+
