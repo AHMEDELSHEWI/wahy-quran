@@ -7,7 +7,7 @@
 window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWorker&&navigator.serviceWorker.controller), DAY=864e5, HOUR=36e5, EVERY=6*HOUR, BYE='يُثبَّت التحديث الآن. إن أُغلق البرنامج فافتحه من جديد.';
   const get=k=>{ try{ return JSON.parse(localStorage.getItem('mus.jd.'+k)); }catch(e){ return null; } }, set=(k,v)=>{ try{ localStorage.setItem('mus.jd.'+k,JSON.stringify(v)); }catch(e){} };
   const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), mine=()=>{ try{ return +L.appVersion()||0; }catch(e){ return 0; } }, quiet=()=>{ try{ return !!L.quietState&&L.quietState()==='yes'; }catch(e){ return false; } };
-  let U=null, W=null, J={}, lines=[], shown='', offerN=0, busy=false, tried=0, tm=0;
+  let U=null, W=null, J={}, lines=[], shown='', offerN=0, busy=false, tried=0, tm=0, last='';
   function box(){ if(W) return W; const st=document.createElement('style'), S='env(safe-area-inset-bottom,0px)';
     st.textContent='#jdW{position:fixed;left:0;right:0;bottom:0;height:calc(44px + '+S+');padding:0 10px '+S+';z-index:26;box-sizing:border-box;background:#fff;color:#17402b;display:none;align-items:center;gap:8px;font-size:16.5px;line-height:1.3;font-weight:600}'
       +'body.ui2.imm.calm:not(.live):not(.lsn):not(.asOn):not(.jamon)>#jdW:not([hidden]){display:flex}body:has(#phW:not([hidden]),#mutbox:not([hidden]),#micSay:not([hidden]),#fthB:not([hidden]))>#jdW{display:none!important}'
@@ -26,12 +26,12 @@ window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWo
   document.addEventListener('pointerdown',()=>{ if(shown==='line'&&vis()) setTimeout(gone,60); },true);
   // ---- a newer app
   function offer(){ put('app','تحديث جديد للتطبيق',[['y','ثبِّت الآن',go],['n','لاحقًا',()=>{ set('later',Date.now()); offerN=0; hide(); }]]); }
-  function go(){ if(busy) return; busy=true; shown='run';
+  function go(){ if(busy) return; busy=true; clearTimeout(tm); shown='run';
     if(quiet()){ put('run',BYE); setTimeout(()=>U.start(offerN),1200); } else { put('run','يُنزَّل التحديث…'); U.start(offerN); } }
   // what the updater of index.html says while it works: short words for the strip (the settings panel shows its own, longer ones)
-  function say(k,x){ if(!busy) return;
+  function say(k,x){ if(!busy) return; last=k;
     if(k==='dl') put('run','يُنزَّل التحديث: '+AR(x)+'٪');
-    else if(k==='perm') put('run','فعِّل «السماح من هذا المصدر»، ثم ارجع إلى البرنامج.');
+    else if(k==='perm'){ set('perm',Date.now()); put('run','فعِّل «السماح من هذا المصدر»، ثم ارجع إلى البرنامج.'); }
     else if(k==='install') put('run',quiet()?BYE:'اضغط «تحديث» في نافذة أندرويد.');
     else if(k==='hand'){ busy=false; put('hand','افتح الملف بعد تنزيله، واضغط «تحديث».',[['n','حسنًا',()=>{ set('later',Date.now()); offerN=0; hide(); }]]); }
     else if(k==='back'){ busy=false; offer(); }
@@ -41,12 +41,16 @@ window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWo
     if(n<=me) return;
     // without a question later on: the file is brought now, silently; it goes in by itself after he leaves, or at once by the button
     if(quiet()){ if(!await U.bring(n)) return; } else if(navigator.onLine===false) return;
+    // Android closes an app the moment it is allowed to install (seen on Android 11 and later): he comes back to a fresh page, and the update he asked for goes on
+    const p=+get('perm')||0; if(p){ set('perm',0); if(Date.now()-p<5*6e4){ offerN=n; go(); return; } }
     if(Date.now()-(+get('later')||0)<3*DAY) return; offerN=n; next(); }
   async function boot(u){ if(U) return; U=u; try{ J=await (await fetch('data/jadid.json')).json(); }catch(e){}
     const N=(J.news||[]).slice(-1)[0], seen=get('news'), me=L?mine():0, was=+get('mine')||0;
     if(me&&was&&me>was) lines.push({t:'ثُبِّتت النسخة '+AR(me)+' من التطبيق.',seen:()=>set('mine',me)}); else if(me) set('mine',me);
     if(N&&N!==seen){ if(HAD||seen!=null) lines.unshift({t:'الجديد: '+N,seen:()=>set('news',N)}); else set('news',N); }   // someone who opens it for the first time needs no news
     next(); look(); }
-  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ if(U&&Date.now()-tried>HOUR) look(); }
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ if(U&&Date.now()-tried>HOUR) look();
+      if(busy&&last==='install') setTimeout(()=>{ if(busy&&last==='install'&&document.visibilityState==='visible'){ busy=false; offer(); } },4000); }   /* he left Android's question without an answer: the button is there again */
+   
     else if(L&&L.leaving&&!(window.MusBusy&&window.MusBusy())) try{ L.leaving(); }catch(e){} });
   return {boot,say,look}; })();
