@@ -1,0 +1,4 @@
+4
+model name	: Intel(R) Xeon(R) 6973P-C
+now bazzi 3 s no line 771 [{"seen":{},"gap":233.3,"dcl":128,"early":267,"page":380,"all":630,"gone":687},52,"bazzi!",""]
+turns without a line [ 29, 29, 27, 27, 28 ]
