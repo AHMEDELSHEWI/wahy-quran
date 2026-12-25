@@ -1,1 +1,1 @@
-{"t": 5, "old": "cff1e395a34343bb554c482d7a241b78ddcef9eb", "jobs": [{"n": "F1", "c": "node reveal-lab/screen.js fstop,fgo old,new"}, {"n": "F2", "c": "node reveal-lab/screen.js fok,hagain new"}]}
+{"t": 6, "old": "cff1e395a34343bb554c482d7a241b78ddcef9eb", "jobs": [{"n": "G1", "c": "node reveal-lab/screen.js fstop,fgo new"}, {"n": "G2", "c": "node reveal-lab/screen.js falif,falif2 old,new"}, {"n": "G3", "c": "node reveal-lab/screen.js fcl,qalunb new"}, {"n": "G4", "c": "node reveal-lab/upgrade.js 650296c8cb08115da93a6e25406e374cadb13f75"}]}
