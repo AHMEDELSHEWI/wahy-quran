@@ -1,0 +1,32 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+base  FIRST page on the screen ms        {"seen":{},"gap":216.59999999999854,"dcl":9008,"page":18997}
+base    brought until then               {"program":0.95,"engine runtime":0.02,"other":0.04,"data":2.18,"pages":0.16,"hosts":{"127.0.0.1":2.95,"rr4---sn-vgqskn6r.gvt1.com":0.46,"fonts.gstatic.com":0.12,"fonts.googleapis.com":0.02}}
+base    main thread busy ms              570 longest 158
+base    turns right after, ms            [5227,29,3312,63]
+base    saved for no connection after ms 151000
+base    brought until then               {"program":2.03,"engine runtime":3.88,"other":0.39,"data":6.58,"pages":0.57,"fonts":0.41,"hosts":{"127.0.0.1":13.91,"rr4---sn-vgqskn6r.gvt1.com":0.46,"fonts.gstatic.com":0.12,"fonts.googleapis.com":0.02,"iiif.archive.org":0.61,"us.aws.cdn.hf.co":14.78}}
+base  memory after                       {"page":159,"all":365}
+base  heap MB                            [54,55]
+
+base  AGAIN page on the screen ms        {"seen":{},"gap":416.70000000000005,"dcl":1406,"page":2287}
+base    main thread busy ms              1907 longest 396
+
+base  AGAIN2 page on the screen ms       {"seen":{},"gap":300.10000000000014,"dcl":1298,"page":2094}
+base    main thread busy ms              1719 longest 301
+base    ten turns ms                     [29,29,29,29,29,30,29,81,93,92]
+base    longest stall in each            [17,17,17,17,17,17,17,100,100,83]
+base    memory                           {"page":343,"all":544}
+base    screens [ms, longest stall]      {"index":[120,100],"mushaf sheet":[25,17],"settings":[26,17],"wird":[45,17],"mistakes":[26,17],"search":[21,17],"word panel":[902,717],"qiraat":[101,1167],"jam":[26,33],"meaning bubble":[288,17]}
+base    memory after the screens         {"page":483,"all":711}
+base  heap MB                            [171,216]
+base  store                              {"rec-v1":[0,0,""],"static-v1":[608,73.4,"pages 36.55, wasm 14.87, hafs.json 6.83, wqf.json 2.55, talks.json 0.94, boxes-taj.json 0.76, jamk.json 0.73, jam.json 0.64"],"shell-v981":[6,2.2,"quranic-corpus-morphology-#.#. 1.09, index.html 0.52,  0.52, amiri-quran.woff# 0.05, mawsua.html 0.04, jadid.json 0.00"],"media-v1":[4,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.12, css# 0.02"],"pages-v1":[5,1.7,"ar_tafseer_meesr_b_#.jp#&ext=j 1.14, default.jpg 0.59"],"gharib-v1":[1,0.7,"meanings.json.gz 0.75"],"qac-v1":[1,1.1,"quranic-corpus-morphology-#.#. 1.09"],"mus-tfdb-v1":[6,0.1,"# 0.10"],"idb":"model-int8 23.2","est":[109.1,{"caches":85932032,"indexedDB":23177172,"serviceWorkerRegistrations":18109}]}
+
+base  NOLINE page on the screen ms       {"seen":{},"gap":300.00000000000006,"dcl":1305,"page":2094}
+base    main thread busy ms              1988 longest 313
+LOST net::ERR_FAILED  524.bin?v=3
+LOST net::ERR_FAILED  525.bin?v=3
+LOST net::ERR_FAILED  526.bin?v=3
+LOST net::ERR_FAILED  527.bin?v=3
+LOST net::ERR_FAILED  528.bin?v=3
+LOST net::ERR_FAILED  529.bin?v=3
