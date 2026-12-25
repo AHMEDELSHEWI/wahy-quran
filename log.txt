@@ -1,0 +1,18 @@
+sw installed 1909
+CORE riw ["data/riwtrim.json?v=1","data/riw1405/shuba.json?v=4","data/riw1405/qalun-qs.json?v=2","data/riw1405/qalun-ts.json?v=2","data/riw1405/qalun-ql.json?v=2","data/riw1405/qalun-tl.json?v=2","fonts/riw/duri_abi_amr.woff2?v=1","fonts/riw/shuba.woff2?v=1","riwaya.js?v=34","riw1405.js?v=27","riwpage.js?v=24"]
+0.6s {"page":42,"view":"imgvec","riw":"warsh","rk":"warsh-t0!","shown":false,"txt":""}
+5s {"page":42,"view":"imgvec","riw":"warsh","rk":null,"shown":false,"txt":"imgvec:42"} TEXT لا يوجد اتصال، وصورة هذه الصفحة لم تُحفظ على جهازك بعد، فعُرض نصها. أعد المحاولة سورة البقرة الجزء ٣ تِلْكَ ٱلرُّسُلُ فَضَّلْنَا بَعْضَهُمْ عَلَىٰ بَعْضࣲ مِّنْهُم مَّن كَلَّمَ ٱللَّهُ وَرَفَعَ بَعْضَهُمْ دَرَجَـٰتࣲ وَءَاتَيْنَا عِيسَى ٱبْنَ مَرْيَمَ ٱلْبَيِّنَ
+hafs text line numbers? ٢٥٣,٢٥٤,٢٥٥,٢٥٦
+p1 لا يوجد اتصال، وصورة هذه الصفحة لم تُحفظ على جهازك بعد، فعُرض نصها. أعد المحاولة سورة الفاتحة الجزء ١ سُورَةُ الفاتحة بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ١ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ ٢ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ٣ مَـٰلِكِ يَوْمِ ٱلدِّينِ ٤ إِيَّ
+hidden {"page":43,"view":"imgvec","riw":"warsh","rk":null,"shown":false,"txt":"imgvec:43"}
+qalun offline {"page":43,"view":"imgvec","riw":"qalun","rk":null,"shown":false,"txt":"imgvec:43"}
+qalun offline after reload {"page":43,"view":"imgvec","riw":"qalun","rk":"qalun-qs!","shown":true,"txt":""}
+Hafs+share offline
+online with qalun {"page":43,"view":"imgvec","riw":"qalun","rk":"qalun-qs!","shown":true,"txt":""} ["data/riwtrim.json?v=1","data/riw1405/shuba.json?v=4","data/riw1405/qalun-qs.json?v=2","data/riw1405/qalun-ts.json?v=2","data/riw1405/qalun-ql.json?v=2","data/riw1405/qalun-tl.json?v=2","fonts/riw/duri_abi_amr.woff2?v=1","fonts/riw/shuba.woff2?v=1","riwaya.js?v=34","riw1405.js?v=27","riwpage.js?v=24","data/riw1405/qalun-qs.json?v=3","data/riw1405/qalun-ts.json?v=3","data/riw1405/qalun-tl.json?v=3","data/riw1405/qalun-ql.json?v=3"]
+new version 1303
+after the update ["data/riwtrim.json?v=1","data/riw1405/shuba.json?v=4","fonts/riw/duri_abi_amr.woff2?v=1","fonts/riw/shuba.woff2?v=1","riwaya.js?v=34","riw1405.js?v=27","riwpage.js?v=24","data/riw1405/qalun-qs.json?v=2","data/riw1405/qalun-ts.json?v=2","data/riw1405/qalun-ql.json?v=2","data/riw1405/qalun-tl.json?v=2","data/riw1405/qalun-qs.json?v=3"]
+offline after the update {"page":43,"view":"imgvec","riw":"qalun","rk":"qalun-qs!","shown":true,"txt":""}
+data used is the old copy: false
+LOGS EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8105/musahhih/') with script ('http://127.0.0.1:8105/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8105/musahhih/') with script ('http://127.0.0.1:8105/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+FAILED 0
