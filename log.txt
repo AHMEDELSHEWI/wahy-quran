@@ -1,0 +1,34 @@
+تسميع بلا لمس | back: fthM -> toolsD | esc: fthM -> toolsD | out: fthM -> page | x: fthM -> page
+وضع التسميع | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> toolsD | out: toolsD(panel) -> page | x: toolsD(panel) -> page
+التسميع المباشر | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> toolsD | out: toolsD(panel) -> page | x: toolsD(panel) -> page
+عند الخطأ | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> toolsD | out: toolsD(panel) -> page | x: toolsD(panel) -> page
+صحِّح تسجيلًا | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> toolsD | out: toolsD(panel) -> page | x: toolsD(panel) -> page
+خطة الحفظ والمراجعة | back: fwPlan -> toolsD | esc: fwPlan -> toolsD | out: fwPlan -> page | x: fwPlan -> page
+اختبار الحفظ | back: adwTest -> toolsD | esc: adwTest -> toolsD | out: adwTest -> page | x: adwTest -> page
+أخطاء الصفحة | no window
+ضوابط المتشابهات | back: dwD -> toolsD | esc: dwD -> toolsD | out: full (8) | x: dwD -> page
+العلامات والملاحظات | back: adwMarks -> toolsD | esc: adwMarks -> toolsD | out: adwMarks -> page | x: adwMarks -> page
+الاستماع والتكرار | back: adwListen -> toolsD | esc: adwListen -> toolsD | out: adwListen -> page | x: adwListen -> page
+الإذاعات والقرّاء | back: fwAudio -> toolsD | esc: fwAudio -> toolsD | out: full (8) | x: fwAudio -> page
+دروس الصفحة | back: durD -> toolsD | esc: durD -> toolsD | out: durD -> page | x: durD -> page
+جمع القراءات | back: jamD -> toolsD | esc: jamD -> toolsD | out: full (0) | x: jamD -> toolsD
+متون التجويد والقراءات | back: fwMutun -> toolsD | esc: fwMutun -> toolsD | out: fwMutun -> page | x: fwMutun -> page
+معاني الكلمات | back: fwGh -> toolsD | esc: fwGh -> toolsD | out: fwGh -> page | x: fwGh -> page
+وقفات وتدبر | back: tdbD -> toolsD | esc: tdbD -> toolsD | out: tdbD -> page | x: tdbD -> page
+موضوعات السور | back: mwD -> toolsD | esc: mwD -> toolsD | out: mwD -> page | x: mwD -> page
+البحث بالجذر | back: adwSrch -> toolsD | esc: adwSrch -> toolsD | out: adwSrch -> page | x: adwSrch -> page
+ملفات كتبي | back: mbZ -> toolsD | esc: mbZ -> toolsD | out: full (0) | x: mbZ -> page
+المكتبة الوقفية | back: wqD -> toolsD | esc: wqD -> toolsD | out: full (0) | x: wqD -> page
+تلاوات دون إنترنت | back: fwAudio -> toolsD | esc: fwAudio -> toolsD | out: full (8) | x: fwAudio -> page
+نزِّل كل شيء | back: kuD -> toolsD | esc: kuD -> toolsD | out: kuD -> page | x: kuD -> page
+العمل دون إنترنت | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> toolsD | out: toolsD(panel) -> page | x: toolsD(panel) -> page
+تحديث البرنامج | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> toolsD | out: toolsD(panel) -> page | x: toolsD(panel) -> page
+محرّك السماع | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> toolsD | out: toolsD(panel) -> page | x: toolsD(panel) -> page
+اختبر هاتفك | back: phD -> toolsD | esc: phD -> toolsD | out: phD -> page | x: phD -> page
+أرسل آخر جلسة | no window
+#hmBtn | back: hmD -> toolsD | esc: hmD -> page | out: hmD -> page
+#logBtn | back: natD -> page | esc: natD -> page | out: full
+#mbM | back: musD -> page | esc: musD -> page | out: musD -> page
+#adwS2 | back: adwSrch -> page | esc: adwSrch -> page | out: adwSrch -> page
+#moreBtn | back: toolsD -> page | esc: toolsD -> page | out: toolsD -> page
+errors 
