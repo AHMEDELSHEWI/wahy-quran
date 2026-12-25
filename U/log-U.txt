@@ -1,0 +1,111 @@
+384x792 badge ٩٢
+384x792 ask هل نبدأ من الصفر؟ | أمسح ٤٠٠ خطأ (شعبة ٣٠٨، حفص ٩٢)، ونِسَب صفحتين. | يبقى كل ما عداها كما هو: تسجيلاتك ووِردك وحفظك وكتبك وإعداداتك. ويمكنك التراجع خلال سبعة أيام. | نعم، ابدأ من الصفر | لا
+384x792 kept before yes 400
+384x792 after [null,null,null,null,"{\"keep\":1}","{\"q\":{\"n\":1}}"] badge none zero btn hidden true sheet fits [ 456, 792, 792, true ]
+384x792 back 401 / {"302":[{"t":1798177664684,"pct":69.2,"n":100,"red":3,"yel":1}]} / {"303":[{"t":1798177664684,"sc":0,"n":9,"of":9,"red":20,"yel":4,"hint":0}]} / [{"k":"18:60","w":2,"word":"x","t":1798177664684}] / 
+384x792 top chips 0 none
+384x792 istiadha in the result 0
+384x792 
+360x640 badge ٩٢
+360x640 ask هل نبدأ من الصفر؟ | أمسح ٤٠٠ خطأ (شعبة ٣٠٨، حفص ٩٢)، ونِسَب صفحتين. | يبقى كل ما عداها كما هو: تسجيلاتك ووِردك وحفظك وكتبك وإعداداتك. ويمكنك التراجع خلال سبعة أيام. | نعم، ابدأ من الصفر | لا
+360x640 kept before yes 400
+360x640 after [null,null,null,null,"{\"keep\":1}","{\"q\":{\"n\":1}}"] badge none zero btn hidden true sheet fits [ 270, 640, 640, true ]
+360x640 back 401 / {"302":[{"t":1798177672774,"pct":69.2,"n":100,"red":3,"yel":1}]} / {"303":[{"t":1798177672774,"sc":0,"n":9,"of":9,"red":20,"yel":4,"hint":0}]} / [{"k":"18:60","w":2,"word":"x","t":1798177672774}] / 
+360x640 top chips 0 none
+360x640 istiadha in the result 0
+360x640 
+hafs-412x915 after the upgrade: open 15 aside 273 others {"shuba":90} badge ١٥ old list kept 400
+hafs-412x915 log {"MODE":"old","VIEW":"card","F":"","POS":0,"PG":0,"n":15,"cards":0} fits
+hafs-412x915 list fits
+hafs-412x915 doubt {"MODE":"old","VIEW":"list","F":"?","POS":0,"PG":0,"n":273,"cards":0} fits
+hafs-412x915 doubt card fits
+hafs-412x915 peek fits
+hafs-412x915 others fits
+hafs-412x915 pages fits
+hafs-412x915 sess fits
+hafs-412x915 levels [[56,2,"letter",3,3],[56,13,"madd",3,3],[57,3,"haraka",1,2],[57,4,"delete",3,3],[58,0,"shadda",3,3],[59,3,"ghunnah",2,2],[60,0,"insert",2,2]]
+hafs-412x915 result {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":6,"cards":7} fits
+hafs-412x915 rawi words - next at the end off false
+hafs-412x915 now list fits
+hafs-412x915 fine 22 -> 21 fits
+hafs-412x915 undone 22
+hafs-412x915 page marks [[56,"2=3,13=3"],[57,"3=1,4=3"],[58,"0=3"],[59,"3=2"],[60,"0=2"]] rk hafs red words 2
+hafs-412x915 touch on 18:56 2 -> {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":6,"cards":7} سورة الكهف، الآية ٥٦
+hafs-412x915 al-Fatiha after al-Kahf {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":7} سورة الفاتحة، ١ إلى ٧ ١٠٠٪ لا أخطاء، بارك الله فيك fits
+hafs-412x915 أخطائي after it {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":7}
+hafs-412x915 the older ones {"MODE":"old","VIEW":"card","F":"","POS":0,"PG":0,"n":22,"cards":7}
+hafs-412x915 zero fits
+hafs-412x915 zeroed 0 null fits
+hafs-412x915 back 22 254
+qalun-384x785 after the upgrade: open 15 aside 273 others {"hafs":90} badge ١٥ old list kept 400
+qalun-384x785 log {"MODE":"old","VIEW":"card","F":"","POS":0,"PG":0,"n":15,"cards":0} fits
+qalun-384x785 list fits
+qalun-384x785 doubt {"MODE":"old","VIEW":"list","F":"?","POS":0,"PG":0,"n":273,"cards":0} fits
+qalun-384x785 doubt card fits
+qalun-384x785 peek fits
+qalun-384x785 others fits
+qalun-384x785 pages fits
+qalun-384x785 sess fits
+qalun-384x785 levels [[56,2,"letter",3,3],[56,13,"madd",3,3],[57,3,"haraka",1,2],[57,4,"delete",3,3],[58,0,"shadda",3,3],[59,3,"ghunnah",2,2],[60,0,"insert",2,2]]
+qalun-384x785 result {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":6,"cards":7} fits
+qalun-384x785 rawi words - next at the end off false
+qalun-384x785 now list fits
+qalun-384x785 fine 22 -> 22 fits
+qalun-384x785 undone 22
+qalun-384x785 page marks [[56,"2=3,13=3"],[57,"3=1,4=3"],[58,"0=3"],[59,"3=2"],[60,"0=2"]] rk qalun-qs~! red words 2
+qalun-384x785 touch on 18:56 2 -> {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":6,"cards":7} سورة الكهف، الآية ٥٥
+qalun-384x785 al-Fatiha after al-Kahf {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":7} سورة الفاتحة، ١ إلى ٧ ١٠٠٪ لا أخطاء، بارك الله فيك fits
+qalun-384x785 أخطائي after it {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":7}
+qalun-384x785 the older ones {"MODE":"old","VIEW":"card","F":"","POS":0,"PG":0,"n":22,"cards":7}
+qalun-384x785 zero fits
+qalun-384x785 zeroed 0 null fits
+qalun-384x785 back 22 256
+shuba-384x792 after the upgrade: open 15 aside 273 others {"hafs":90} badge ١٥ old list kept 400
+shuba-384x792 log {"MODE":"old","VIEW":"card","F":"","POS":0,"PG":0,"n":15,"cards":0} fits
+shuba-384x792 list fits
+shuba-384x792 doubt {"MODE":"old","VIEW":"list","F":"?","POS":0,"PG":0,"n":273,"cards":0} fits
+shuba-384x792 doubt card fits
+shuba-384x792 peek fits
+shuba-384x792 others fits
+shuba-384x792 pages fits
+shuba-384x792 sess fits
+shuba-384x792 levels [[56,2,"letter",3,3],[56,13,"madd",3,3],[57,3,"haraka",1,2],[57,4,"delete",3,3],[58,0,"shadda",3,3],[59,3,"ghunnah",2,2],[60,0,"insert",2,2]]
+shuba-384x792 result {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":6,"cards":7} fits
+shuba-384x792 rawi words - next at the end off false
+shuba-384x792 now list fits
+shuba-384x792 fine 22 -> 22 fits
+shuba-384x792 undone 22
+shuba-384x792 page marks [[56,"2=3,13=3"],[57,"3=1,4=3"],[58,"0=3"],[59,"3=2"],[60,"0=2"]] rk shuba~! red words 2
+shuba-384x792 touch on 18:56 2 -> {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":6,"cards":7} سورة الكهف، الآية ٥٦
+shuba-384x792 al-Fatiha after al-Kahf {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":7} سورة الفاتحة، ١ إلى ٧ ١٠٠٪ لا أخطاء، بارك الله فيك fits
+shuba-384x792 أخطائي after it {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":7}
+shuba-384x792 the older ones {"MODE":"old","VIEW":"card","F":"","POS":0,"PG":0,"n":22,"cards":7}
+shuba-384x792 zero fits
+shuba-384x792 zeroed 0 null fits
+shuba-384x792 back 22 256
+warsh-360x640 after the upgrade: open 15 aside 273 others {"hafs":90} badge ١٥ old list kept 400
+warsh-360x640 log {"MODE":"old","VIEW":"card","F":"","POS":0,"PG":0,"n":15,"cards":0} CUT fine قراءتي صحيحة 65>59
+warsh-360x640 list fits
+warsh-360x640 doubt {"MODE":"old","VIEW":"list","F":"?","POS":0,"PG":0,"n":273,"cards":0} fits
+warsh-360x640 doubt card fits
+warsh-360x640 peek fits
+warsh-360x640 others fits
+warsh-360x640 pages fits
+warsh-360x640 sess fits
+warsh-360x640 levels [[56,2,"letter",3,3],[56,13,"madd",3,3],[58,0,"shadda",3,3],[59,3,"ghunnah",2,2],[60,0,"insert",2,2]]
+warsh-360x640 result {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":5,"cards":7} CUT fine قراءتي صحيحة 65>59
+warsh-360x640 card 2 CUT fine قراءتي صحيحة 65>59
+warsh-360x640 card 3 CUT fine قراءتي صحيحة 65>59
+warsh-360x640 card 4 CUT fine قراءتي صحيحة 65>59
+warsh-360x640 rawi words ٱلۡقُرۭيٰٓ لِمُهۡلَكِهِم next at the end off false
+warsh-360x640 now list fits
+warsh-360x640 fine 20 -> 20 CUT fine قراءتي صحيحة 65>59
+warsh-360x640 undone 20
+warsh-360x640 page marks [[56,"2=3,13=3"],[58,"0=3"],[59,"3=2"],[60,"0=2"]] rk warsh-t0~! red words 2
+warsh-360x640 touch on 18:56 2 -> {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":5,"cards":7} سورة الكهف، الآية ٥٥
+warsh-360x640 al-Fatiha after al-Kahf {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":7} سورة الفاتحة، ١ إلى ٧ ١٠٠٪ لا أخطاء، بارك الله فيك fits
+warsh-360x640 أخطائي after it {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":7}
+warsh-360x640 the older ones {"MODE":"old","VIEW":"card","F":"","POS":0,"PG":0,"n":20,"cards":7}
+warsh-360x640 zero fits
+warsh-360x640 zeroed 0 null fits
+warsh-360x640 back 20 256

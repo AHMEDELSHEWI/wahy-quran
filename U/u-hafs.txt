@@ -1,0 +1,23 @@
+hafs-412x915 after the upgrade: open 15 aside 273 others {"shuba":90} badge ١٥ old list kept 400
+hafs-412x915 log {"MODE":"old","VIEW":"card","F":"","POS":0,"PG":0,"n":15,"cards":0} fits
+hafs-412x915 list fits
+hafs-412x915 doubt {"MODE":"old","VIEW":"list","F":"?","POS":0,"PG":0,"n":273,"cards":0} fits
+hafs-412x915 doubt card fits
+hafs-412x915 peek fits
+hafs-412x915 others fits
+hafs-412x915 pages fits
+hafs-412x915 sess fits
+hafs-412x915 levels [[56,2,"letter",3,3],[56,13,"madd",3,3],[57,3,"haraka",1,2],[57,4,"delete",3,3],[58,0,"shadda",3,3],[59,3,"ghunnah",2,2],[60,0,"insert",2,2]]
+hafs-412x915 result {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":6,"cards":7} fits
+hafs-412x915 rawi words - next at the end off false
+hafs-412x915 now list fits
+hafs-412x915 fine 22 -> 21 fits
+hafs-412x915 undone 22
+hafs-412x915 page marks [[56,"2=3,13=3"],[57,"3=1,4=3"],[58,"0=3"],[59,"3=2"],[60,"0=2"]] rk hafs red words 2
+hafs-412x915 touch on 18:56 2 -> {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":6,"cards":7} سورة الكهف، الآية ٥٦
+hafs-412x915 al-Fatiha after al-Kahf {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":7} سورة الفاتحة، ١ إلى ٧ ١٠٠٪ لا أخطاء، بارك الله فيك fits
+hafs-412x915 أخطائي after it {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":7}
+hafs-412x915 the older ones {"MODE":"old","VIEW":"card","F":"","POS":0,"PG":0,"n":22,"cards":7}
+hafs-412x915 zero fits
+hafs-412x915 zeroed 0 null fits
+hafs-412x915 back 22 254
