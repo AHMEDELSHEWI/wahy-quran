@@ -1,0 +1,36 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+idle { page: 155, all: 413 }
+base cpu 50 idle { page: 142, all: 327 }
+engine opened in 4196 ms { page: 274, all: 454 }
+engine at rest { page: 275, all: 455 }
+base cpu 50 run 1 {"at":1798215515486,"rtf":0.2108964285714293,"live":{"late":1.4681374999999974,"slow":4.349037500000005,"look":6.403800000000003,"words":20,"judged":20,"right":20},"open":4.099099999999998,"mem":108789760,"riw":"hafs","rate":0.19274953891220437}
+base cpu 50 run 2 {"at":1798215577790,"rtf":0.18897142857142948,"live":{"late":1.6486374999999782,"slow":5.08723749999999,"look":6.210700000000012,"words":20,"judged":20,"right":20},"open":4.099099999999998,"mem":108789760,"riw":"hafs","rate":0.19560351639229218}
+highest while reciting 371 after { page: 333, all: 523 }
+main thread busy 16363 of 122691
+  9023 (program) :0
+  3346 fam rasm.js:30
+   650 (garbage collector) :0
+   572  engine.js:37
+   501 requestAnimationFrame :0
+   348 logMel engine.js:51
+   209 decode16 :755
+   183 say phone.js:167
+   174 MutationObserver.observe.childList rasm.js:37
+   155 put engine.js:39
+   129 sample engine.js:575
+   121 now phone.js:38
+    77 code engine.js:628
+    76 forcedAlign engine.js:268
+    70 setProperty :0
+    66  :1
+    62 ctcScore engine.js:312
+    62 listen phone.js:34
+    61 f :1
+    59 getComputedStyle :0
+    56 push phone.js:128
+    53 pushState :0
+    42  phone.js:39
+    34 frameLog engine.js:197
+    21 Locator engine.js:627
+
