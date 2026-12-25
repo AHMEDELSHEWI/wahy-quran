@@ -1,0 +1,23 @@
+sdk 17 metered 9
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=musahhih://kull/... }
+PASS the link opens the closed app on the screen 
+مصاحف الروايات والقراءات | ٢٧ مصحفًا، ومصاحف التيسير (لا يُعرف حجمها قبل تنزيلها) | ٤٫٣ غيغابايت | كتب القراءات والمتشابهات | ٧٤ كتابًا | ١٫٩ غيغابايت | التلاوات كاملة بالروايات | ١٣ ختمة كاملة | ٢٥٫٦ غيغابايت | كتب المشايخ | ٣٠ كتابًا | ١٫٨ غيغابايت | المكتبة الوقفية | ٧٩٩ كتابًا | ٤٠٫٧ غيغابايت | المطلوب ٧٤٫٢ غيغابايت، والفارغ في الهاتف ٨٫٠ غيغابايت. | لا تتسع المساحة للكل. يبدأ التنزيل بهذا الترتيب، ويقف حين لا يبقى في الهاتف إلا غيغابايت واحد. ولك أن تلغي تحديد ما لا تريد. | لا ختمة كاملة بعدُ لهشام وخلاد وأبي الحارث وابن وردان وابن جماز وإسحاق وإدريس. | ابدأ التنزيل بشبكة واي فاي | يستمر وحده بعد إغلاق البرنامج، ويُستأنف إذا انقطعت الشبكة أو أُعيد تشغيل الهاتف.
+PASS nothing starts before his press 
+Warning: Activity not started, its current task has been brought to the front
+PASS the link with the app open 
+PICK [{"g":0,"k":"f21179545","i":"140710_202aaaaaaaaaaaaaaaaaaaaaaaaaa","n":"140710p.pdf","z":21179545},{"g":1,"k":"f236424","i":"mamdouhmostafa1212_gmail_201612","n":"أصول القراءات العشر من الشاطبية.pdf","z":236424},{"g":1,"k":"f601470","i":"25_20191016","n":"25- اسعاد الناس بطريق القواس - من رواية حفص لقراءة عاصم من طريق جامع البيان للشيخ توفيق ضمرة ضمره .pdf","z":601470},{"g":2,"z":3000000,"r":[269]},{"g":3,"k":"f24153879","i":"altafser-wa-albian-turaifi","n":"التفسير والبيان لأحكام القرآن 2من5 - عبدالعزيز الطريفي.pdf","z":24153879},{"g":3,"k":"web_m17","u":"https://attyyar.org/media/document/2026/12/23JRsmygBWus7A.pdf","z":3145728},{"g":4,"i":"fp95815_202507","p":"w","z":1000000},{"g":4,"i":"waq52916","p":"w","z":1000000},{"g":4,"i":"alfirdwsiy142457424247427il_201703","p":"w","z":2000000,"o":["نور القمرين في جمع البصريين اعداد الفقير إلى عفو ربه علي عبد المنعم صالح"]}]
+allSet ok
+{"on":false,"slow":false,"gone":0,"sec":[{"g":0,"z":21179545,"b":21179545,"n":1,"c":1},{"g":1,"z":837894,"b":837894,"n":2,"c":2},{"g":3,"z":27299607,"b":27299607,"n":2,"c":2},{"g":4,"z":4081330,"b":4081330,"n":3,"c":3}],"cur":[],"rec":{"g":2,"z":3000000,"r":[269],"b":2534275,"c":3,"n":3},"st":"idle","wifi":true,"free":7621984256,"keep":1073741824,"got":56087404} f21179545.pdf 21179545, f236424.pdf 236424, f24153879.pdf 24153879, f601470.pdf 601470, w1432769-19sjupt.pdf 1432769, w2117116-1rnp6qi.pdf 2117116, w531445-kg9cod.pdf 531445, web_m17.pdf 3300481
+PASS small files of every section saved 0:1/1 1:2/2 3:2/2 4:3/3 rec 3/3 gone 0
+PASS the service ended by itself 
+PASS every file is a PDF 8
+PASS nothing fetched twice 
+BIG ["ok",[{"g":0,"k":"f399401194","i":"musshaf_kuweit","n":"مصحف_دولة_الكويت_للقراءات_العشر_ملون.pdf","z":399401194},{"g":0,"k":"f139333160","i":"20210506_20210506_1355","n":"مصحف دار الصحابة في القراءات العشر المتواترة من طريق الشاطبية والدرة (ملون).pdf","z":139333160},{"g":1,"k":"f373848284","i":"Quran22s","n":"Quran22.pdf","z":373848284},{"g":1,"k":"f289699228","i":"Quran17_201609","n":"Quran17.pdf","z":289699228}]]
+PASS two at a time at most 2
+f139333160.dl 3389477, f21179545.pdf 21179545, f236424.pdf 236424, f24153879.pdf 24153879, f399401194.dl 4243208, f601470.pdf 601470, w1432769-19sjupt.pdf 1432769, w2117116-1rnp6qi.pdf 2117116, w531445-kg9cod.pdf 531445, web_m17.pdf 3300481
+PASS says the line is cut net
+PASS goes on from where it stopped 10368813 10677768
+PASS Wi-Fi off: waits, uses no mobile data wifi 0
+PASS goes on with Wi-Fi 
+PASS paused paused
+PASS resumed 
