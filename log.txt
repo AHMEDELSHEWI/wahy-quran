@@ -1,0 +1,17 @@
+engine there 1980
+
+hafs|tb:32:18|18:1-110|ext=mp3,wait=3000
+  ok   riwaya "hafs"
+  took 711.6 s for 2018.5 s speed 0.06402066858354494 {
+  sec: 2018.5077551020408,
+  ms: 703278.6000000001,
+  found: 0,
+  whole: false
+} at first track 2140 page 293
+  ok   ayat {"miss":[],"more":[]}
+  red 1 {"18:70":["haraka ٱتَّبَعْتَنِى ع>عَ"]}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept 0
+
+FAILED: 0
