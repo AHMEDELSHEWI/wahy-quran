@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <script>/* one sound at a time: whatever starts stops what sounded before it (radio, the sheikh, a lesson, his own recitation) */(function(){var P=HTMLMediaElement.prototype,p0=P.play,last=null;P.play=function(){if(!this.muted){if(last&&last!==this&&!last.paused){try{last.pause()}catch(e){}}last=this}return p0.apply(this,arguments)};window.HUSH=function(){if(last&&!last.paused){try{last.pause()}catch(e){}}}})();</script>
 <script>/* measures for perf-probe.html: long tasks and errors */window.__LT=[];window.__ERR=[];try{new PerformanceObserver(l=>{for(const e of l.getEntries())__LT.push(e.duration)}).observe({type:"longtask",buffered:true})}catch(e){}addEventListener("error",e=>{__ERR.push(String(e.message||(e.target&&(e.target.src||e.target.href))||"?").slice(0,160))},true);addEventListener("unhandledrejection",e=>{__ERR.push("rej "+String(e.reason&&e.reason.message||e.reason).slice(0,160))});</script>
-<script>/* the page, the riwaya and the khatmat are also kept in the Android app's own storage, and brought back if the WebView lost them */(function(){var B=window.MusahhihLib,K=['mus.page','mus.riw','mus.wajh','mus.goals','mus.hmCur','mus.hmSer','mus.ntf','mus.log','mus.marks','mus.hifz','mus.mutun','mus.mtn','mus.mutP','mus.hm','mus.hml','mus.tas','mus.pscore','mus.flag','mus.hs','mus.who'],Q=/^mus\.p\.[a-z0-9]+$/;if(!B||typeof B.keep!=='function'||typeof B.kept!=='function')return;try{K.forEach(function(k){if(localStorage.getItem(k)==null){var v=B.kept(k);if(v!=null&&v!=='')localStorage.setItem(k,v);}});var W=JSON.parse(localStorage.getItem('mus.who')||'null');if(W)W.list.map(function(x){return x.id;}).concat('me').forEach(function(i){var k='mus.p.'+i;if(localStorage.getItem(k)==null){var v=B.kept(k);if(v)localStorage.setItem(k,v);}});}catch(e){}var S=Storage.prototype.setItem,R=Storage.prototype.removeItem;Storage.prototype.setItem=function(k,v){S.call(this,k,v);if(this===localStorage&&(K.indexOf(k)>=0||Q.test(k))){try{B.keep(k,String(v));}catch(e){}}};Storage.prototype.removeItem=function(k){R.call(this,k);if(this===localStorage&&(K.indexOf(k)>=0||Q.test(k))){try{B.keep(k,'');}catch(e){}}};})();</script>
+<script>/* the page, the riwaya and the khatmat are also kept in the Android app's own storage, and brought back if the WebView lost them */(function(){var B=window.MusahhihLib,K=['mus.page','mus.riw','mus.wajh','mus.goals','mus.hmCur','mus.hmSer','mus.ntf','mus.log','mus.marks','mus.hifz','mus.mutun','mus.mtn','mus.mutP','mus.hm','mus.hml','mus.tas','mus.pscore','mus.flag','mus.hs','mus.who','mus.zero'],Q=/^mus\.p\.[a-z0-9]+$/;if(!B||typeof B.keep!=='function'||typeof B.kept!=='function')return;try{K.forEach(function(k){if(localStorage.getItem(k)==null){var v=B.kept(k);if(v!=null&&v!=='')localStorage.setItem(k,v);}});var W=JSON.parse(localStorage.getItem('mus.who')||'null');if(W)W.list.map(function(x){return x.id;}).concat('me').forEach(function(i){var k='mus.p.'+i;if(localStorage.getItem(k)==null){var v=B.kept(k);if(v)localStorage.setItem(k,v);}});}catch(e){}var S=Storage.prototype.setItem,R=Storage.prototype.removeItem;Storage.prototype.setItem=function(k,v){S.call(this,k,v);if(this===localStorage&&(K.indexOf(k)>=0||Q.test(k))){try{B.keep(k,String(v));}catch(e){}}};Storage.prototype.removeItem=function(k){R.call(this,k);if(this===localStorage&&(K.indexOf(k)>=0||Q.test(k))){try{B.keep(k,'');}catch(e){}}};})();</script>
 <script>/* «طلابي» (hasad.js): one phone, several reciters. The personal keys of the one who recites now are the live ones; the others' wait in mus.p.<id> («me» is the owner).
 The exchange is made here, before any script reads a key: his own keys are packed first, then the other's are laid out; cut short in the middle, it is finished at the next start. */
-window.HasadWho=(function(){var P=['mus.page','mus.riw','mus.riwLast','mus.wajh','mus.goals','mus.hmCur','mus.hmSer','mus.log','mus.marks','mus.hifz','mus.hm','mus.hml','mus.hs','mus.tas','mus.pscore','mus.flag','mus.peek'],L=window.localStorage,A=7200000;
+window.HasadWho=(function(){var P=['mus.page','mus.riw','mus.riwLast','mus.wajh','mus.goals','mus.hmCur','mus.hmSer','mus.log','mus.marks','mus.hifz','mus.hm','mus.hml','mus.hs','mus.tas','mus.pscore','mus.flag','mus.peek','mus.zero'],L=window.localStorage,A=7200000;
 /* the poems (mutun.js) were shared before Dec 24: they are each reciter's own from the first start in which the owner is the one who recites */
 try{if(L.getItem('mus.mutP'))P.push('mus.mutun','mus.mtn');else if((JSON.parse(L.getItem('mus.who')||'null')||{cur:'me'}).cur==='me'){L.setItem('mus.mutP','1');P.push('mus.mutun','mus.mtn');}}catch(e){}
 function get(){try{var w=JSON.parse(L.getItem('mus.who'));if(w&&w.cur&&w.list)return w;}catch(e){}return {cur:'me',list:[]};}function set(w){L.setItem('mus.who',JSON.stringify(w));}
@@ -450,7 +450,7 @@ window.STARTP=function(){try{var u=+new URLSearchParams(location.search).get('pa
 </div>
 
 <dialog class="idx wd" id="wd" aria-label="الكلمة"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b id="wdT" style="font-size:20px;color:var(--green)"></b><button id="wdClose">إغلاق</button></div><div id="wdBody" style="padding:4px 14px 16px"></div></dialog>
-<dialog class="idx wd" id="durD" aria-label="دروس الصفحة"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b id="durT" style="font-size:20px;color:var(--green)">دروس الصفحة</b><button id="durClose">إغلاق</button></div><div id="durBody" style="padding:4px 14px 16px"></div></dialog><dialog class="idx wd" id="logD" aria-label="سجل أخطائي"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">سجلّ أخطائي للمراجعة</b><button id="logClose">إغلاق</button></div><div id="logBody" style="padding:4px 14px 16px"></div></dialog>
+<dialog class="idx wd" id="durD" aria-label="دروس الصفحة"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b id="durT" style="font-size:20px;color:var(--green)">دروس الصفحة</b><button id="durClose">إغلاق</button></div><div id="durBody" style="padding:4px 14px 16px"></div></dialog><dialog class="idx wd" id="logD" aria-label="سجل أخطائي"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green);flex:1">أخطائي</b><button id="logZero" style="margin-inline-end:8px;color:#b3261e;border-color:#eebcbc">ابدأ من الصفر</button><button id="logClose">إغلاق</button></div><div id="logBody" style="padding:4px 14px 16px"></div></dialog>
 <dialog class="idx wd" id="riwD" aria-label="اختر الرواية"><div class="top" style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">اختر الرواية</b><button id="riwClose">إغلاق</button></div><div id="riwList" class="riwList"></div></dialog>
 <dialog class="idx" id="idx" aria-label="الفهرس"><div class="top"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">اذهب إلى…</b><button id="idxClose">إغلاق</button></div>
 <div class="tabs" role="tablist"><button role="tab" data-t="s" aria-selected="true">السور</button><button role="tab" data-t="j" aria-selected="false">الأجزاء</button><button role="tab" data-t="h" aria-selected="false">الأحزاب</button><button role="tab" data-t="p" aria-selected="false">رقم الصفحة</button></div></div>
@@ -836,14 +836,29 @@ const ELog=(()=>{ const KEY='mus.log', DAY=864e5, GAP=[1,2,4,7,15,30], day0=(n,t
   function open(keep){ const L=ord(), M=L.filter(own).length, now=day0(1)-1, due=L.filter(o=>o.due<=now&&own(o)).length; if(keep!==true) P0=0;
     const e=!L.length?'<div class="ok">لا أخطاء محفوظة بعد. كل خطأ أحمر يُحفظ هنا ويعود للمراجعة بعد يوم، ثم يومين، ثم ٤ أيام، ثم أسبوع، ثم ١٥ يومًا، ثم شهر.</div>'
       :'<div class="small">'+(!M?'لا أخطاء محفوظة لك في رواية '+esc(Riw.SN[Riw.cur()]||'')+'.':due?'سمِّع الآية، فإن قرأتها صحيحة تأجّلت إلى المراجعة التالية.':'لا توجد مراجعة اليوم.')+'</div><div id="lgL">'+errPage(L,now)+'</div>';
-    $('logBody').innerHTML=part('أخطائي'+(M?' ('+AR(M)+')'+(due?'، منها لليوم '+AR(due):''):''),e,1)+part('نسبة كل صفحة',PScore.hist())+part('درجات التسميع',Tas.hist())+(window.Adawat?Adawat.peekHTML(part):'');
+    const Z=Zero.kept(), zc=Zero.count(); $('logZero').hidden=!(zc.n||zc.p||Nat.size()||Object.keys(lastErrs).length);
+    $('logBody').innerHTML=(Z?'<div style="display:flex;align-items:center;gap:10px;background:#f3f9f5;border:1px solid #cfe3d6;border-radius:12px;padding:6px 12px;margin:6px 0;font-size:15.5px;line-height:1.5"><span style="flex:1">بدأتَ من الصفر'+(Z.n?'، ومُسح '+CW(Z.n,'','خطأ واحد','خطآن','أخطاء','خطأً'):'')+'.</span><button class="go" id="zeroBack">تراجع</button></div>':'')+part('أخطائي'+(M?' ('+AR(M)+')'+(due?'، منها لليوم '+AR(due):''):''),e,1)+part('نسبة كل صفحة',PScore.hist())+part('درجات التسميع',Tas.hist())+(window.Adawat?Adawat.peekHTML(part):'');
     try{ if(!$('logD').open) $('logD').showModal(); }catch(e){ $('logD').setAttribute('open',''); } }
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-lgp]'); if(!b) return; P0+=+b.dataset.lgp; $('lgL').innerHTML=errPage(ord(),day0(1)-1); });
   function del(id){ const L=load(); delete L[id]; save(L); open(true); badge(); }
   function rm(id){ const L=load(); if(L[id]){ delete L[id]; save(L); badge(); } }
   return {record,open,del,rm,badge,list,get,put};
 })();
+// «ابدأ من الصفر» (his words Dec 25: «لو عاوز أمسح كل أخطائي لنبدأ من الصفر»): his mistakes in every riwaya, the pages' percentages, the words he was reminded of and the
+// marks of the last recitation go at his own press, and only then. What went is kept on the phone for seven days, so that he can take it back
+const Zero=(()=>{ const KEYS=['mus.log','mus.pscore','mus.tas','mus.peek'], KZ='mus.zero', WEEK=7*864e5, get=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, obj=x=>{ try{ return JSON.parse(x)||{}; }catch(e){ return {}; } };
+  function count(){ const L=Object.values(obj(get('mus.log'))).filter(o=>o&&!o.done&&o.s), R={}; for(const o of L) R[o.r||'hafs']=(R[o.r||'hafs']||0)+1; return {n:L.length,R,p:new Set(Object.keys(obj(get('mus.pscore'))).concat(Object.keys(obj(get('mus.tas'))))).size}; }
+  const kept=()=>{ const z=obj(get(KZ)); if(!z.t) return null; if(Date.now()-z.t>WEEK){ localStorage.removeItem(KZ); return null; } return z; };
+  async function go(){ if(live) await stopLive(); const c=count(), z={t:Date.now(),n:c.n,v:{}}, was=kept(); for(const k of KEYS){ const v=get(k); if(v!=null) z.v[k]=v; } if(was&&!c.n&&!c.p) return;
+    for(const k of KEYS) localStorage.removeItem(k); try{ localStorage.setItem(KZ,JSON.stringify(z)); }catch(e){ for(const k in z.v) localStorage.setItem(k,z.v[k]); throw e; }
+    clearMarks(true); ELog.badge(); }
+  // taken back: what went returns, and what he recited since stays with it
+  function back(){ const z=kept(); if(!z) return; for(const k in z.v){ const o=obj(z.v[k]), n=obj(get(k)); let v; if(Array.isArray(o)) v=o.concat(Array.isArray(n)?n:[]); else if(k==='mus.log') v=Object.assign(o,n); else { v=o; for(const p in n) v[p]=(o[p]||[]).concat(n[p]); } localStorage.setItem(k,JSON.stringify(v)); } localStorage.removeItem(KZ); ELog.badge(); render(); }
+  const what=()=>{ const c=count(), nm=k=>esc((Riw.SN[k]||k).split(' عن ')[0]), r=Object.entries(c.R).sort((x,y)=>y[1]-x[1]); return (c.n?CW(c.n,'','خطأ واحدًا','خطأين','أخطاء','خطأً')+(r.length>1?' ('+r.slice(0,4).map(([k,n])=>nm(k)+' '+AR(n)).join('، ')+(r.length>4?'، وغيرها':'')+')':''):'علامات آخر تلاوة')+(c.p?'، ونِسَب '+CW(c.p,'','صفحة واحدة','صفحتين','صفحات','صفحة'):''); };
+  return {count,kept,go,back,what}; })();
 $('logBtn').onclick=()=>ELog.open(); $('logClose').onclick=()=>$('logD').close();
+$('logZero').onclick=()=>{ $('logBody').innerHTML='<div style="text-align:center;font-size:18px;line-height:1.8;padding:14px 4px"><b style="font-size:21px;color:var(--green)">هل نبدأ من الصفر؟</b><div style="margin:8px 0">أمسح '+Zero.what()+'.</div><div style="font-size:16px;color:#4b5a51">يبقى كل ما عداها كما هو: تسجيلاتك ووِردك وحفظك وكتبك وإعداداتك. ويمكنك التراجع خلال سبعة أيام.</div><div style="display:flex;gap:10px;justify-content:center;margin-top:16px"><button class="go" id="zeroYes" style="min-height:48px;font-size:18px;background:#b3261e;border-color:#b3261e;color:#fff">نعم، ابدأ من الصفر</button><button class="go" id="zeroNo" style="min-height:48px;font-size:18px">لا</button></div></div>'; };
+$('logD').addEventListener('click',e=>{ const t=e.target.id; if(t==='zeroNo') ELog.open(); else if(t==='zeroBack'){ Zero.back(); ELog.open(); } else if(t==='zeroYes'){ e.target.disabled=true; Zero.go().catch(x=>console.warn(x)).then(()=>ELog.open()); } });
 function openDurus(){ const body=$('durBody'); $('durT').textContent='دروس الصفحة '+AR(page); body.innerHTML='<div class="small">لحظة…</div>'; try{ $('durD').showModal(); }catch(e){ $('durD').setAttribute('open',''); }
   if(!window.Durus){ body.innerHTML='<div class="small">لم تُحمَّل الدروس. أغلق البرنامج وافتحه مرة أخرى.</div>'; return; }
   Durus.load().then(()=>{ body.innerHTML=Durus.pageHTML(page,ayahsOfPage(page)); }).catch(()=>{ body.innerHTML='<div class="small">أحتاج إلى اتصال بالإنترنت لجلب قائمة الدروس.</div>'; }); }
@@ -2407,7 +2422,7 @@ const redN=n=>CW(n,'لا أخطاء','خطأ واحد','خطآن','أخطاء','
 function cntLine(errs){ const r=errs.filter(e=>e.sev==='red').length, y=errs.length-r; return redN(r)+'، و'+yelN(y)+'.'; }
 function show(a, errs, heard, append, upto){
   const raw=Flags.apply(a,Riw.adjust(a,RiwX.adjust(a,errs,true))); errs=Himma.filter(raw); lastErrs[a.s+':'+a.a]=errs; if(live) SessRec.seen(a.s+':'+a.a); const card=++CARDN; SHOWN[card]={k:a.s+':'+a.a,errs}; render(); if(a.s>0&&!DEMO){ ELog.record(a,errs,upto,raw); if(upto==null) Himma.ayah(a,raw); }
-  Nat.put(a,errs,card,upto,heard);   // drawn by natija.js
+  if(a.s>0) Nat.put(a,errs,card,upto,heard);   // drawn by natija.js
 }
 function wordPlain(a,pos){ let s=a.u.lastIndexOf(' ',pos-1)+1, e=a.u.indexOf(' ',pos); if(e<0) e=a.u.length; return a.u.slice(s,e); }
 function wordAt(a,pos){ // the uthmani word containing pos, wrong letters marked
@@ -2534,7 +2549,8 @@ const rr=await Engine.inferLong(audio16,runX), dec=Engine.ctcGreedy(rr.lp,rr.T,r
 // ---------- live ----------
 let LASTLAG=null, live=null, LOC=null, EXTRA=[], TAY=null, PRE={}, HOLD=null;
 function preName(a){ return a.a===1?'الاستعاذة':'البسملة'; }
-function drawPre(){ const el=$('pre'); if(!el||QUIET) return; let h=''; for(const k of ['0:1','0:2']){ const p=PRE[k]; if(!p) continue; const c=p.state==='r'?'red':p.state==='y'?'yellow':p.state==='d'?'done':'sel'; h+='<button class="chip '+c+'" data-pre="'+k+'">'+(k==='0:1'?'الاستعاذة':'البسملة')+(p.state==='l'?' …':p.state==='d'?' ✓':p.state==='r'?' ✗':' ؟')+'</button>'; } el.innerHTML=h; el.style.display=h?'':'none'; }
+/* nothing stands at the top of the page (his words Dec 25 on the two chips that stood here: «دي معناها ايه الاستعاذة دي؟»): the isti'adha and the basmala before a surah are followed, and never a mistake */
+function drawPre(){ const el=$('pre'); if(el){ el.innerHTML=''; el.style.display='none'; } }
 function pageOf(a){ const g=ayat.indexOf(a)+1; let p=1; while(p<604&&D.pages[p+1]<=g) p++; return p; }
 // ---------- the last session's recording, so the reader can send it when the program judged wrongly ----------
 const SessRec=(()=>{ let mr=null, parts=[], t0=0, keys=new Set();
@@ -2599,7 +2615,7 @@ async function startLive0(){ hush('mic'); const PH=window.Phone;
   live={stream,ac,proc,tr,fd:PH.feeder(tr,PH.mode()==='after'),quiet:PH.mode()==='after',looks:0,busy:false,timer:0,stopping:false,lags:[]}; HOLD=null; if(PH.strong()) ear2();
   // a call or another program took the microphone: the session ends and says so, instead of listening to nothing
   { const L=live; for(const k of stream.getAudioTracks()) k.onended=()=>{ if(live===L&&!L.stopping) stopLive().then(()=>{ $('lst').textContent='خطأ أثناء الاستماع: انقطع الميكروفون. اضغط الزر لتكمل.'; }); }; }
-  clearMarks(false);
+  clearMarks(true);   // each recitation has a result of its own: al-Fatiha read clean was shown with the mistakes of al-Kahf (Dec 25)
   proc=live.proc=await Engine.capture(ac,src,x=>{
     const y=rs.push(x);
     let pk=0; for(const v of y) pk=Math.max(pk,Math.abs(v)); $('lvl').style.width=Math.min(100,pk*250)+'%';
@@ -2634,7 +2650,7 @@ function handleStep0(r){
     /* nothing is marked while the ayah is read: the one judgement is made on its whole sound when it ends, and only that one is shown, so what turns red stays red (his words Dec 24: «كل شوية تطلع حاجة بالأحمر ... وبعدها تتغير لونها للأسود») */
     else if(e.t==='ayah'){ delete doneUpto[k]; if(a&&a.s>0&&LIVEPG&&pageOf(a)===LIVEPG) liveTurn(a,true);
       if(a.s>0&&e.audio){ look2(a,e); } else { Tas.ayah(a,e.errs); a.judgedFrom=fromOf(a,e.g0); show(a,a.s>0?e.errs.map(unsure):e.errs.slice(),null,true); a.judgedFrom=0; if(a.s>0&&!QUIET&&(lastErrs[k]||[]).some(x=>x.sev==='red')) Himma.mistake(); }
-      if(a.s===0){ const st=e.errs.some(x=>x.sev==='red')?'r':e.errs.length?'y':'d'; PRE[k]={state:st};
+      if(a.s===0){ const st='d'; PRE[k]={state:st};
         if(a.a===2){ const s2=e.basmFor>=0&&TAY[e.basmFor]?TAY[e.basmFor].s:null; if(s2) BSTATE[s2]=st; }
         drawPre(); } }
   }
