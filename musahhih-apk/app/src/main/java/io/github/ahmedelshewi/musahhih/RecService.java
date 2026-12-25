@@ -184,7 +184,7 @@ public class RecService extends Service {
                 }
                 for (Cur x : new ArrayList<>(cur)) if (x.e == null) { String t = ""; for (int i = 0; i < q.length(); i++) if (q.getJSONObject(i).getInt("m") == x.m) t = q.getJSONObject(i).optString("r"); o.getJSONArray("cur").put(new JSONObject().put("m", x.m).put("s", x.s).put("n", t).put("b", x.b).put("z", x.t)); }
             }
-            return o.put("st", !some ? "idle" : paused(c) ? "paused" : me == null && !"full".equals(st) ? "stop" : st).put("wifi", wifiOnly(c)).put("free", free(c)).put("keep", Books.KEEP).put("got", got).toString();
+            return o.put("st", !some ? "idle" : paused(c) ? "paused" : me == null && !"full".equals(st) ? "stop" : st).put("wifi", wifiOnly(c)).put("free", free(c)).put("keep", Books.KEEP).put("got", got).put("why", Books.clock ? "date" : "").toString();
         } catch (Exception e) { return "{}"; }
     }
 
@@ -198,7 +198,7 @@ public class RecService extends Service {
         load(c); JSONObject o = new JSONObject();
         try {
             synchronized (L) {
-                o.put("st", q.length() == 0 ? "idle" : paused(c) ? "paused" : me == null && !"full".equals(st) ? "stop" : st).put("wifi", wifiOnly(c)).put("free", free(c)).put("keep", KEEP).put("got", got);
+                o.put("st", q.length() == 0 ? "idle" : paused(c) ? "paused" : me == null && !"full".equals(st) ? "stop" : st).put("wifi", wifiOnly(c)).put("free", free(c)).put("keep", KEEP).put("got", got).put("why", Books.clock ? "date" : "");
                 o.put("q", new JSONArray(q.toString()));
                 JSONArray C = new JSONArray(); synchronized (cur) { for (Cur x : cur) if (x.e == null) C.put(new JSONObject().put("m", x.m).put("s", x.s).put("b", x.b).put("t", x.t)); } o.put("cur", C);
                 JSONArray G = new JSONArray(); for (String g : gone) G.put(g); o.put("gone", G);
@@ -388,8 +388,8 @@ public class RecService extends Service {
             if (!isMp3(p)) { p.delete(); return "net"; }
             if (!wanted(x.m, x.s)) { p.delete(); return "off"; }
             if (!p.renameTo(f)) return "full";
-            keep(x, f); return "ok";
-        } catch (Exception e) { return free(this) < 20L * 1024 * 1024 ? "full" : "net"; }
+            Books.clock = false; keep(x, f); return "ok";
+        } catch (Exception e) { Books.clock = Books.badClock(e); return free(this) < 20L * 1024 * 1024 ? "full" : "net"; }
         finally { if (h != null) h.disconnect(); }
     }
     static boolean isMp3(File f) {
@@ -409,17 +409,18 @@ public class RecService extends Service {
         try {
             JSONObject o = new JSONObject(allInfo(this)); long z = 0, b = 0; JSONArray S = o.getJSONArray("sec"); for (int i = 0; i < S.length(); i++) { z += S.getJSONObject(i).getLong("z"); b += S.getJSONObject(i).getLong("b"); }
             JSONObject R = o.optJSONObject("rec"); if (R != null) { z += R.getLong("z"); b += R.getLong("b"); }
-            String s = "net".equals(st) ? "انقطع الاتصال، ويُستأنف التنزيل وحده حين يعود" : "wifi".equals(st) ? "ينتظر التنزيل شبكة واي فاي" : "نُزِّل " + gb(b) + " من " + gb(Math.max(z, b)) + " غيغابايت";
+            String s = "net".equals(st) ? cut() : "wifi".equals(st) ? "ينتظر التنزيل شبكة واي فاي" : "نُزِّل " + gb(b) + " من " + gb(Math.max(z, b)) + " غيغابايت";
             return new String[]{"تنزيل الكتب والمصاحف والتلاوات", s, String.valueOf(Math.min(1000, z == 0 ? 0 : b * 1000 / z)), "1000"};
         } catch (Exception e) { return new String[]{"تنزيل الكتب والمصاحف والتلاوات", "", "0", "1000"}; }
     }
+    static String cut() { return Books.clock ? "تاريخ الهاتف غير صحيح، فاضبطه ليُستأنف التنزيل" : "انقطع الاتصال، ويُستأنف التنزيل وحده حين يعود"; }
     static String gb(long b) { return WirdAlarm.ar(b / 1000000000L) + "٫" + WirdAlarm.ar(b % 1000000000L / 100000000L); }
     String[] words() {
         if (Books.on) return whole();
         synchronized (L) {
             JSONObject e = q.optJSONObject(0); if (e == null) return new String[]{"تنزيل التلاوات", "", "0", "0"};
             int c = e.optInt("c", 114), left = e.optJSONArray("s") == null ? 0 : e.optJSONArray("s").length(); Have h = have.get(e.optInt("m")); int in = h == null ? 0 : h.s.size();
-            String s = "net".equals(st) ? "انقطع الاتصال، ويُستأنف التنزيل وحده حين يعود" : "wifi".equals(st) ? "ينتظر التنزيل شبكة واي فاي" : "نُزِّلت " + WirdAlarm.ar(in) + " من " + WirdAlarm.ar(Math.min(c, in + left));
+            String s = "net".equals(st) ? cut() : "wifi".equals(st) ? "ينتظر التنزيل شبكة واي فاي" : "نُزِّلت " + WirdAlarm.ar(in) + " من " + WirdAlarm.ar(Math.min(c, in + left));
             if (q.length() > 1) s += "، وبعدها " + (q.length() == 2 ? "تلاوة أخرى" : q.length() == 3 ? "تلاوتان" : q.length() <= 11 ? WirdAlarm.ar(q.length() - 1) + " تلاوات" : WirdAlarm.ar(q.length() - 1) + " تلاوة");
             return new String[]{e.optString("r") + "، " + e.optString("n"), s, String.valueOf(in), String.valueOf(in + left)};
         }

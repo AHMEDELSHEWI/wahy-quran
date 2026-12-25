@@ -1,0 +1,36 @@
+name: lab-apkf5
+on: { push: { branches: [ lab-apkf5 ] } }
+permissions: { contents: write }
+env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+jobs:
+  emu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy: { fail-fast: false, matrix: { v: [ "34", "37" ] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "musahhih\nmusahhih-apk\njlab" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          mkdir -p jlab/out jlab/apk; echo "sdk.dir=$ANDROID_HOME" > musahhih-apk/local.properties
+          (cd musahhih-apk && gradle --no-daemon assembleRelease 2>&1 | tail -30) | tee jlab/out/build.txt; ls -l musahhih-apk/app/build/outputs/apk/release >> jlab/out/build.txt
+          M=musahhih-apk/app/src/main/java/io/github/ahmedelshewi/musahhih/MainActivity.java
+          sed -i 's|https://ahmedelshewi.github.io/wahy-quran/musahhih/|http://localhost:8123/wahy-quran/musahhih/|; s|OWN_HOST = "ahmedelshewi.github.io"|OWN_HOST = "localhost"|; s|super.onCreate(saved);|super.onCreate(saved); WebView.setWebContentsDebuggingEnabled(true);|' $M
+          sed -i 's|<domain includeSubdomains="true">alwa7y.com</domain>|<domain includeSubdomains="true">alwa7y.com</domain><domain includeSubdomains="true">localhost</domain>|' musahhih-apk/app/src/main/res/xml/network_security_config.xml
+          (cd musahhih-apk && gradle --no-daemon -q assembleDebug 2>&1 | tail -30) >> jlab/out/build.txt; cp musahhih-apk/app/build/outputs/apk/debug/app-debug.apk jlab/apk/app.apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          I=$(sdkmanager --list 2>/dev/null | grep -oE "system-images;android-${{ matrix.v }}(\.[0-9]+)?;(google_apis|google_apis_ps16k|default|google_apis_playstore);x86_64" | sort -u | awk '/;google_apis;/{print 0,$0} /;google_apis_ps16k;/{print 1,$0} /;default;/{print 2,$0} /playstore;/{print 3,$0}' | sort -k1,1n | head -1 | cut -d' ' -f2); echo "image $I" | tee -a jlab/out/build.txt
+          sdkmanager --install "$I" emulator platform-tools > sdk.log 2>&1 || tail -5 sdk.log
+          echo no | avdmanager create avd -n t -k "$I" -d pixel_6 --force || true
+          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 -gpu guest > emu.log 2>&1 &
+          timeout 300 adb wait-for-device; for i in $(seq 120); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 15
+          cd jlab; timeout 900 node t.js > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        run: cd jlab/out && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "lab" && git push -qf "$TO" HEAD:refs/heads/lab-apkf5-${{ matrix.v }}
