@@ -1,0 +1,59 @@
+## a book kept whole on the device, then no connection
+{"on":true,"v":"","a":"IMG صفحة الكتاب ١ ","pg":"صفحة ١ من ٣١","n":"تجربة، بصور أرشيف الإنترنت المصغَّرة. لتقرأه بجودة ملفه الأصلية: اضغط «نسختي من الجهاز» واختر ملف الكتاب من هاتفك مرة واحدة، أو استعمل تطبيق أندرويد الذي ينزّل الملف الأصلي نفسه."}
+page 2 {"on":true,"v":"","a":"IMG صفحة الكتاب ٢ ","pg":"صفحة ٢ من ٣١","n":"تجربة، بصور أرشيف الإنترنت المصغَّرة. لتقرأه بجودة ملفه الأصلية: اضغط «نسختي من الجهاز» واختر ملف الكتاب من هاتفك مرة واحدة، أو استعمل تطبيق أندرويد الذي ينزّل الملف الأصلي نفسه."}
+kept:
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0000.jp2&ext=jpg&reduce=2
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0000.jp2&ext=jpg&reduce=1
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0001.jp2&ext=jpg&reduce=2
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0002.jp2&ext=jpg&reduce=2
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0003.jp2&ext=jpg&reduce=2
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0004.jp2&ext=jpg&reduce=2
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0001.jp2&ext=jpg&reduce=1
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0002.jp2&ext=jpg&reduce=1
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0003.jp2&ext=jpg&reduce=1
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0004.jp2&ext=jpg&reduce=1
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0005.jp2&ext=jpg&reduce=2
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0005.jp2&ext=jpg&reduce=1
+https://archive.org/cors/tatemah/tatemah.pdf
+offline {"on":true,"v":"","a":"IMG صفحة الكتاب ٢ ","pg":"صفحة ٢ من ٣١","n":"لا يوجد اتصال الآن، فلا يُفتح من الكتاب إلا الصفحات المحفوظة على جهازك."}
+the same page through PageTurn.pix offline: IMG 500
+## a kept picture that is damaged
+damaged 1
+iiif away {"t":"","i":true,"f":"المجلد ٢، صفحة ٤١"} asked https://ia600809.us.archive.org/view_archive.php?archive=/6/
+again {"t":"","i":true,"f":"المجلد ٢، صفحة ٤١"}
+iiif back, 20 s {"t":"","i":true,"f":"المجلد ٢، صفحة ٤١"} 1000
+## last page of Ibn Uthaymin
+تفسير القرآن الكريم للشيخ ابن عثيمين: الآية ٦٠سورة الرومتفسير القرآن الكريم للشيخ ابن عثيمين، محمد بن صالح العثيمين. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة.
+window {"open":true,"title":"تفسير القرآن الكريم للشيخ ابن عثيمين","foot":"سورة الروم","body":"<div class=\"ptp\"><img decoding=\"async\" src=\"blob:http://127.0.0.1:8202/7d2c533b-aa48-43a6-b350-7fce1b01adf4\" alt=\"تفسير القرآن الكريم للشيخ ابن عثيمين، سورة الروم\" aria-label=\"تفسير القرآن الكريم للشي","dis":"false,true,false,true"}
+## turned on its side, no connection
+upright {"t":"","i":1000,"f":"المجلد ٣، صفحة ٦١"}
+on its side, offline {"t":"","i":1000,"f":"المجلد ٣، صفحة ٦١"}
+## asbab after a cut
+no line: تعذَّر تحميل صفحة الكتاب الآن.أعد المحاولة
+line back: من «أسباب النزول» للواحدي، تحقيق عصام الحميدان، صفحة الكتاب المصوَّرة نفسها مع تخريج المحقق في الحاشية. اضغط عليها لتفتح الصفحة كاملة.صفحة ٢٣ asked 2
+another ayah: من «أسباب النزول» للواحدي، تحقيق عصام الحميدان، صفحة الكتاب المصوَّرة نفسها مع تخريج المحقق في الحاشية. اضغط عليها لتفتح الصفحة كاملة.صفحة ٤٤
+errors 
+2 2 1261 ia801902 200 12810
+2 2 1261 ia801902 200 12810
+2 2 1261 ia601902 200 12810
+2 2 1261 ia601902 200 12810
+2 2 1262 ia801902 503 2516
+2 2 1262 ia801902 503 2516
+2 2 1262 ia601902 503 2516
+2 2 1262 ia601902 503 2515
+23 39 513 ia600407 200 11560
+23 39 513 ia600407 200 11560
+23 39 513 ia800407 200 11560
+23 39 513 ia800407 200 11560
+23 39 514 ia600407 503 2474
+23 39 514 ia600407 503 2472
+23 39 514 ia800407 503 2510
+23 39 514 ia800407 503 2510
+28 49 63 ia600609 200 12455
+28 49 63 ia600609 200 12455
+28 49 63 ia800609 200 12455
+28 49 63 ia800609 200 12455
+28 49 64 ia600609 503 2522
+28 49 64 ia600609 503 2521
+28 49 64 ia800609 503 2523
+28 49 64 ia800609 503 2522
