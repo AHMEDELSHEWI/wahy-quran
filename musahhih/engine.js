@@ -754,11 +754,22 @@
       const part = subAyah(I.ay, cc, k, I.G), pc = cs[al.predStart], pe = cs[lp + 1], text = [...dec.text].slice(pc, pe).join(''), fa = Math.max(0, gT0(al.predStart) - 5), fb = Math.min(r.T, gT1(lp) + 12);
       let E = explain(part, text, dec.probs.slice(pc, pe)); if (!E.length) return out; E = verify(part, E, r.lp.subarray(fa * r.V, fb * r.V), fb - fa, r.V, this.vocab, null);
       let told = this.told.get(key); if (!told) this.told.set(key, told = new Set());
+      const H = cs.slice(al.predStart, lp + 1).map((c, i) => [...dec.text].slice(c, cs[al.predStart + i + 1]).join('')), from = q => { for (let i = q; i < n; i++) if (al.pairs[i] >= 0) return al.pairs[i] - al.predStart; return 0; };
       for (const e of E) { if (e.sev !== 'red' || e.g == null || after[e.g] < Q.after || !(hit(e.g + 1) || hit(e.g + 2)) || !(e.g < 1 || hit(e.g - 1) || e.g > 1 && hit(e.g - 2)) || !this.plain(e)) continue; const g = cc + e.g; if (told.has(g) || g < (this.ayG0 || 0) + (this.ayG0 ? 2 : 0) || (this.moved && e.g < 3) || (cc > 0 && e.g === 0)) continue;
         let a = g; const w = Math.max(0, I.word[g] - 2); while (a > cc && I.word[a - 1] >= w) a--; const p0 = al.pairs[a - cc] >= 0 ? al.pairs[a - cc] : al.predStart, at = Math.max(this.stream.base, absOf(gT0(p0)) - 0.12 * SR);
+        // he may have gone back: what follows a pause can be words of before, laid on words that look like them («وهم يحسبون» on «أنهم يحسنون», 18:104)
+        { let b1 = g, b2 = g; while (b1 > 0 && I.word[b1 - 1] >= I.word[g] - 1) b1--; while (b2 > 0 && I.word[b2 - 1] >= I.word[g]) b2--; b1 = Math.max(b1, cc); b2 = Math.max(b2, cc); const x = this.elsewhere(H.slice(from(b1 - cc)), b1, cc + n), y = this.elsewhere(H.slice(from(b2 - cc)), b2, cc + n); if (x[1] < x[0] || y[1] < y[0] - 1) continue; }
         told.add(g); const n0 = Math.round(inp.end - at), audio = new Float32Array(n0); for (let i = 0; i < n0; i++) audio[i] = this.stream.sample(Math.round(at) + i);
         out.push({ ai: this.ai, g, g0: a, g1: k, e, audio, w: I.word[g] }); }
       return out;
+    }
+    // what was heard against its own place (from group a to b), and against the best other place in this ayah and the one before: how many sounds differ
+    elsewhere(H, a, b) {
+      const G = this.info(this.ai).G, n = H.length, far = [];
+      const dist = (R, skip) => { let p = new Int32Array(R.length + 1), best = n; for (let i = 1; i <= n; i++) { const c = new Int32Array(R.length + 1); c[0] = i; for (let j = 1; j <= R.length; j++) c[j] = Math.min(p[j - 1] + (R[j - 1] === H[i - 1] ? 0 : 1), p[j] + 1, c[j - 1] + 1); p = c; } for (let j = 0; j <= R.length; j++) if (!skip(j)) best = Math.min(best, p[j]); return best; };
+      let own = n; { const R = G.slice(a, b); let p = R.map((x, j) => j + 1); p.unshift(0); for (let i = 1; i <= n; i++) { const c = [i]; for (let j = 1; j <= R.length; j++) c[j] = Math.min(p[j - 1] + (R[j - 1] === H[i - 1] ? 0 : 1), p[j] + 1, c[j - 1] + 1); p = c; } own = p[R.length]; }
+      far.push(dist(G, j => Math.abs(j - b) <= 4)); if (this.ai > 0 && this.ayat[this.ai - 1].s === this.ayat[this.ai].s) far.push(dist(this.info(this.ai - 1).G, () => false));
+      return [own, Math.min(...far)];
     }
     // the kinds that can be told at once
     plain(e) { return e.kind === 'haraka' && !e.sila || (e.kind === 'letter' && e.op === 'replace' && !e.addSh); }
