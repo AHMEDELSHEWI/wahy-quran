@@ -1,0 +1,31 @@
+18:22:06 Performing Streamed Install
+Success 37
+
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermissionInternal(PermissionManagerService.java:1451)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:1410)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:2287)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:249)
+	at android.os.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:98)
+	at android.os.ShellCommand.exec(ShellCommand.java:44)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21646)
+	at android.os.Binder.shellCommand(Binder.java:929)
+	at android.os.Binder.onTransact(Binder.java:813)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4603)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4305)
+	at android.os.Binder.execTransactInternal(Binder.java:1159)
+	at android.os.Binder.execTransact(Binder.java:1123)
+18:22:55 
+18:23:13 مُصحِّح التلاوة|متصفح هاتفك قديم، وقد تظهر بعض الشاشات ناقصة|حدِّث هذين البرنامجين من متجر جوجل، ثم أغلق مُصحِّح التلاوة وافتحه مرة أخرى.|Android System WebView|Google Chrome|لا يضيع شيء مما حفظتَه.|تابع الآن|صفحة ١ من مصحف المدينة|الانتقال إلى صفحة|التمرير التلقائي
+18:23:14 Performing Streamed Install
+Success 39
+18:23:42 
+18:24:03 Welcome to Chrome|By using Chrome, you agree to the Google Terms of Service, and the Google Chrome and Chrome OS Additional Terms of Service.|Help make Chrome better by sending usage statistics and crash reports to Google.|Accept &amp; continue
+adb: failed to install v37.apk: Failure [INSTALL_FAILED_VERSION_DOWNGRADE]
+
+18:24:09 version 39 downgrade ERR Performing Streamed Install
+adb: failed to install v37.apk: Failure [INSTALL_FAILED_VERSION_DOWNGRADE]
+
+
+18:24:09 crashes none
