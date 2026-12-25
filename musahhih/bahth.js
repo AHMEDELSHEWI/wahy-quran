@@ -96,7 +96,7 @@ const CSS=`
 .bh .bhT button{background:#fff;color:#1d3b28;border-color:#b9c9bd}
 .bhG{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;align-items:center;margin-top:4px}.bhG>span{font-size:14px;color:var(--soft)}.bhG .chips{margin:0}
 .bhC{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.bh .chips button.no,.bh .chips button.no[aria-pressed]{background:#fff;color:var(--red);border-color:var(--red)}
-.bh .chips button:disabled{opacity:.35}.bh .qf{font-family:"Amiri Quran Local",serif;font-size:17px;line-height:1.6}
+.bh .chips button:disabled{opacity:.35}.bh .qf{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:21px;line-height:1.6}
 .bhSc{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:#1d3b28;border-bottom:1px solid var(--line);margin-bottom:6px}
 .adw .res .bhm{font:inherit;font-size:13px;color:var(--green);background:none;border:0;padding:6px 0;text-decoration:underline}
 .bhN{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 2px 2px;font-size:15px}.bhN button{flex:none;font:inherit;font-size:14px;min-height:36px;border:0;background:none;color:var(--green);text-decoration:underline}

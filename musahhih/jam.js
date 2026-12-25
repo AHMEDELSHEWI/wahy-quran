@@ -661,7 +661,7 @@ const BAND=['بند واحد','بندان','بنود','بندًا','بند'], WA
 const FILE='data/jam.json?v=21';
 const FILEK='data/jamk.json?v=17', DD={}, LD={}, MT={};
 const load=f=>DD[f]?Promise.resolve(DD[f]):LD[f]||(LD[f]=fetch(f).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>DD[f]=j).catch(e=>{ LD[f]=null; throw e; }));
-async function matn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=4'); if(!r.ok) throw new Error('http '+r.status); const j=await r.json(), L=[null]; j.chapters.forEach(c=>c.b.forEach(b=>L.push(b))); return MT[k]=L; }
+async function matn(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=5'); if(!r.ok) throw new Error('http '+r.status); const j=await r.json(), L=[null]; j.chapters.forEach(c=>c.b.forEach(b=>L.push(b))); return MT[k]=L; }
 const S={s:1,a1:1,w1:0,a2:1,w2:null,m:0,f:0,pn:'',ev:false,st:0,way:'',kt:0}; try{ S.way=localStorage.getItem('mus.jamWay')||''; }catch(e){} let R=null, pend=false, pick='', grp=-1;
 const SEVEN=16383, KUB=-1; const kub=()=>S.m===KUB, SYS=()=>kub()?K.KB:K.SG, B20=(1<<20)-1, FM=()=>{ if(!S.f) return SYS().ALL; if(!kub()) return S.f; let m=0; KT.forEach((a,i)=>{ if(S.f>>i&1) a.forEach(j=>m|=1<<j); }); return m; }, LIM=()=>S.m>0?S.m&FM():FM();
 const KT=[[0],[1,2],[3],[4],[5],[6],[7,8],[9,10,11],[12],[13],[14],[15],[16],[17,18],[19],[20],[21],[22],[23],[24]];   // طرق كل راوٍ في الكبرى
@@ -682,7 +682,7 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 #jamD .stp button,#jamD .nx button,#jamD .pls button{font:inherit;font-size:14.5px;min-height:38px;padding:2px 11px;border:1px solid #cfe3d6;border-radius:12px;background:#fff;color:#1f5f35;white-space:nowrap}
 #jamD .stp button:disabled{opacity:.35}
 #jamD .stp .pl{overflow:hidden;text-overflow:ellipsis;background:#eaf4ee}
-#jamD .stp .pl u,#jamD .nx u{text-decoration:none;font-family:'Amiri Quran Local',serif;font-size:19px;line-height:1.3}
+#jamD .stp .pl u,#jamD .nx u{text-decoration:none;-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:22px;line-height:1.3}
 #jamD .stp button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 #jamD .nx{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center;font-size:14.5px;color:#5b6660}
 #jamD .pls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0}
@@ -708,12 +708,12 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 #jamD .rnd button.dn{background:#eaf4ee}
 #jamD .rnd button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 #jamD .ws{font-size:15px;line-height:1.8;color:#26332c}
-#jamD .ws u,#jamB .ws u,#jamZ .ws u{text-decoration:none;font-family:'Amiri Quran Local',serif;font-size:20px;line-height:1.3;color:#c81e1e}
+#jamD .ws u,#jamB .ws u,#jamZ .ws u{text-decoration:none;-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:23px;line-height:1.3;color:#c81e1e}
 :is(#jamB,#jamZ) .ws{font-size:15px;line-height:1.8}
 #jamD .sv{display:flex;align-items:center;gap:6px;border-bottom:1px solid #eef2ef}
 #jamD .sv button{font:inherit;border:0;background:none;color:var(--ink);min-height:40px;padding:2px 6px}
 #jamD .sv .o{flex:1;min-width:0;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#jamD .sv .o span{font-family:'Amiri Quran Local',serif;font-size:19px}
+#jamD .sv .o span{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:22px}
 #jamD .sv small{color:#5b6660;white-space:nowrap}
 :is(#jamD,#jamB,#jamZ) .nb{font:inherit;font-size:13.5px;min-height:30px;padding:1px 10px;margin:3px 0 2px;margin-inline-end:6px;border:1px solid #cfe3d6;border-radius:15px;background:#fff;color:#1f5f35}
 :is(#jamD,#jamB,#jamZ) .nb0{display:inline-block;font-size:13.5px;color:#5b6660;margin:4px 0;margin-inline-end:8px}
@@ -730,7 +730,7 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 #jamD .jp .n{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
 #jamD .jp button{padding:6px 4px;border-radius:10px}
 #jamD .hit{display:block;width:100%;text-align:start;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);margin-top:6px}
-:is(#jamD,#jamB,#jamZ) .q{font-family:'Amiri Quran Local',serif;font-size:24px;line-height:2.2}
+:is(#jamD,#jamB,#jamZ) .q{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:26px;line-height:2.2}
 #jamD .hit .q{font-size:19px;line-height:1.9}
 #jamD .ps{margin-top:10px;padding:4px 10px 12px;border:1px solid var(--line);border-radius:14px}
 #jamD .ps span{cursor:pointer;border-radius:8px;padding:0 2px;color:#a9b3ae}
@@ -747,7 +747,7 @@ function css(){ if(document.getElementById('jamCss')) return; const e=document.c
 :is(#jamD,#jamB,#jamZ) .jl .h{cursor:pointer;border-radius:8px;color:#14532d}
 :is(#jamD,#jamB,#jamZ) i.c{font-style:normal;color:#1d4ed8;white-space:nowrap}
 :is(#jamD,#jamB,#jamZ) i.m{font-style:normal;font-weight:400;font-size:16px}
-:is(#jamD,#jamB,#jamZ) :is(.it,.pb) u{text-decoration:none;font-family:'Amiri Quran Local',serif;font-weight:400;font-size:21px;padding-inline:1px 3px;line-height:1.25}
+:is(#jamD,#jamB,#jamZ) :is(.it,.pb) u{text-decoration:none;-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-weight:400;font-size:24px;padding-inline:1px 3px;line-height:1.25}
 :is(#jamD,#jamB,#jamZ) .fr,:is(#jamD,#jamB,#jamZ) .pb u.r{color:#c81e1e}
 :is(#jamD,#jamB,#jamZ) .dt{font-size:14.5px;line-height:1.75;color:#6b7570;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;cursor:pointer}
 :is(#jamD,#jamB,#jamZ) .dt.op{display:block}
@@ -1225,16 +1225,16 @@ function css(){ J().css(); if(document.getElementById('jamZC')) return; const e=
 #jamZ .pr i.y{background:#2e9e5b}#jamZ .pr i.n{background:#d0443a}#jamZ .pr i.c{background:#b9c9bf}
 #jamZ .bd{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 14px 12px}
 #jamZ .rf{font-size:14px;color:var(--soft)}
-#jamZ .px{font-family:'Amiri Quran Local',serif;font-size:23px;line-height:2.1;text-align:center}
+#jamZ .px{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:26px;line-height:2.1;text-align:center}
 #jamZ .px mark{background:#fff2c2;color:inherit;border-radius:8px;padding:0 4px}
-#jamZ .sh{text-align:center;font-family:'Amiri Quran Local',serif;font-size:30px;line-height:1.9;color:#b3261e}
+#jamZ .sh{text-align:center;-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:30px;line-height:1.9;color:#b3261e}
 #jamZ .sh small{display:block;margin-top:9px;font-family:"Noto Naskh Arabic",serif;font-size:15px;color:var(--soft);line-height:1.5}
 #jamZ .qq{font-size:18px;font-weight:700;text-align:center;margin:6px 0 10px;line-height:1.6}
 #jamZ .op{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #jamZ .op.w{grid-template-columns:1fr}
 #jamZ .op.w button{padding-bottom:12px}
 #jamZ .op button{border:1.5px solid #cfe3d6;border-radius:14px;background:#fff;color:var(--ink);padding:6px 10px;font-size:16px;line-height:1.6;min-height:52px}
-#jamZ .op u{text-decoration:none;font-family:'Amiri Quran Local',serif;font-size:25px;line-height:1.75;padding-bottom:9px;display:block}
+#jamZ .op u{text-decoration:none;-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:25px;line-height:1.75;padding-bottom:9px;display:block}
 #jamZ .op.w u{display:inline;padding-bottom:0;color:#b3261e;font-size:22px;padding-inline-end:8px}
 #jamZ .op small{font-size:14px;color:var(--soft)}
 #jamZ .op .y{border-color:#2e9e5b;background:#eaf7ef}
@@ -1246,7 +1246,7 @@ function css(){ J().css(); if(document.getElementById('jamZC')) return; const e=
 #jamZ .ft .pri{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
 #jamZ .sc{text-align:center;font-size:40px;font-weight:700;color:var(--green);margin:18px 0 6px}
 #jamZ .bl{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 2px;text-align:start;font-size:15px}
-#jamZ .bl u{text-decoration:none;font-family:'Amiri Quran Local',serif;font-size:21px;color:#b3261e}
+#jamZ .bl u{text-decoration:none;-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:24px;color:#b3261e}
 #jamZ .bl small{color:var(--soft);font-size:14px;white-space:nowrap}`; document.head.appendChild(e); }
 function dlg(){ let d=document.getElementById('jamZ'); if(d) return d; css(); d=document.createElement('dialog'); d.id='jamZ'; d.setAttribute('aria-label','اختبار القراءات');
   d.innerHTML='<div class="t"><b>اختبار القراءات</b><button data-x="1">إغلاق</button></div><div class="cf"><div class="sg" data-g="m"></div><div class="sg" data-g="r"></div></div><div class="pr"></div><div class="bd"></div><div class="ft"></div>';

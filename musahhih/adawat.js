@@ -20,7 +20,7 @@ const CSS=`
 .adw .pri{font:inherit;font-size:18px;font-weight:700;padding:12px 18px;border-radius:12px;border:0;background:var(--green);color:#fff;min-width:140px}
 .adw .sec{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}
 .adw .res{border-bottom:1px solid var(--line);padding:10px 2px;cursor:pointer}
-.adw .res .q{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:21px;line-height:1.9;color:var(--ink)}
+.adw .res .q{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:25px;line-height:1.9;color:var(--ink)}
 .adw .res .p{font-size:14px;color:var(--soft)}
 .adw .res.slim{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 2px;min-height:40px}.adw .res.slim .q{font-size:19px;line-height:1.75}.adw .res.slim .p{flex:none;font-size:13px;line-height:1.35;text-align:end}
 .adw .srP{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;font-size:15px;color:var(--soft)}
@@ -43,7 +43,7 @@ const CSS=`
 .lsbar button{font:inherit;font-size:16px;min-width:44px;min-height:40px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}
 .lsbar[hidden],.tsbar[hidden],.adw [hidden]{display:none!important}
 .tsbar{position:fixed;inset-inline:8px;top:calc(8px + env(safe-area-inset-top));z-index:40;background:#fff;border:2px solid var(--gold);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:10px 12px}
-.tsbar .q{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:22px;color:var(--green)}
+.tsbar .q{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:24px;color:var(--green)}
 .tsbar .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .tsbar button{font:inherit;font-size:16px;padding:8px 14px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}
 .tsbar button.pri{background:var(--green);color:#fff;border:0;font-weight:700}
@@ -156,7 +156,7 @@ const MODES=[['lafz','اللفظ','اكتب كلمة أو جزءًا من آية
 function slimRow(a,W,ws,at,cont){ let l=at!=null?at:Math.min(...ws), r=l; while(ws.has(r+1)&&r-l<5) r++; let n=0; for(let i=l;i<=r;i++) n+=bare(W[i]);
   for(let go=1;go;){ go=0; if(r+1<W.length&&n+bare(W[r+1])<=24){ n+=bare(W[++r]); go=1; } if(l>0&&n+bare(W[l-1])<=24){ n+=bare(W[--l]); go=1; } }
   return '<div role="button" class="res slim" data-k="'+a.s+':'+a.a+'"><div class="q">'+(l?'… ':'')+W.slice(l,r+1).map((w,i)=>ws.has(l+i)?'<mark>'+esc(w)+'</mark>':esc(w)).join(' ')+(r<W.length-1||cont?' …':'')+'</div><div class="p">'+esc(name(a.s))+' '+AR(a.a)+'<br>صفحة '+AR(C().pageOf(a))+'</div></div>'; }
-function openSearch(o){ if(!window.Bahth){ const x=document.createElement('script'); x.src='bahth.js?v=1'; x.onload=()=>openSearch(o); document.head.appendChild(x); return; } const d=dialog('adwSrch','البحث في المصحف'), b=d.querySelector('.bd');
+function openSearch(o){ if(!window.Bahth){ const x=document.createElement('script'); x.src='bahth.js?v=2'; x.onload=()=>openSearch(o); document.head.appendChild(x); return; } const d=dialog('adwSrch','البحث في المصحف'), b=d.querySelector('.bd');
   if(!b.dataset.ok){ b.dataset.ok=1;
     b.innerHTML='<input type="search" id="adwQ" placeholder="اكتب كلمة أو جزءًا من آية، أو اسم سورة ورقم آية" aria-label="ابحث في المصحف" autocomplete="off"><div class="chips" id="adwK" style="margin-top:8px"></div><div class="small" id="adwN" style="margin:8px 2px">يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.</div><div id="adwR"></div>';
     let t=0, md='lafz', sq=0; const q=b.querySelector('#adwQ'), K=b.querySelector('#adwK');

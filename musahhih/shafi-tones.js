@@ -14,5 +14,5 @@ window.ShafiTones=async function(shift){
   return new File(P,'صوت-تجربة.m4a',{type:'audio/mp4'}); };
 
 /* for tests only: an ear that "hears" the made-up file, where bayt n stands at its published second plus the shift given */
-window.ShafiTones.ear=function(shift){ let T=null; const got=(async()=>{ const [t,m]=await Promise.all(['data/shatibiyya-times.json?v=1','data/mutun/shatibiyya.json?v=4'].map(u=>fetch(u).then(r=>r.json()))); const C=ShafCore, B=m.chapters.flatMap(c=>c.b).map(b=>C.skT(b[0]+' '+b[1])); T=B.map((x,i)=>[t.s[i]+shift+0.05,(t.e[i+1]!=null?t.e[i+1]:t.s[i+1])+shift-1.1,x]); })();
+window.ShafiTones.ear=function(shift){ let T=null; const got=(async()=>{ const [t,m]=await Promise.all(['data/shatibiyya-times.json?v=1','data/mutun/shatibiyya.json?v=5'].map(u=>fetch(u).then(r=>r.json()))); const C=ShafCore, B=m.chapters.flatMap(c=>c.b).map(b=>C.skT(b[0]+' '+b[1])); T=B.map((x,i)=>[t.s[i]+shift+0.05,(t.e[i+1]!=null?t.e[i+1]:t.s[i+1])+shift-1.1,x]); })();
   window.MatnEar={ready:()=>true,wake:async()=>true,hear:async(x,t0)=>{ await got; await new Promise(r=>setTimeout(r,globalThis.process?1:900)); const z=t0+x.length/16000; let text='', times=[]; for(const [a,e,s] of T) if(e>t0&&a<z) for(let i=0;i<s.length;i++){ const q=a+(e-a)*i/s.length; if(q>t0&&q<z){ text+=s[i]; times.push((q-t0+0.4)/0.02); } } return {text,times}; }}; };
