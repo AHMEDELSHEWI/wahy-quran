@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-180.png?v=2">
 <style>
 @font-face{font-family:"Amiri Quran Local";src:url(fonts/amiri-quran.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"KFGQPC Local";src:local("KFGQPC HAFS Uthmanic Script"),local("KFGQPC Uthmanic Script HAFS"),local("UthmanicHafs1 Ver13"),local("UthmanicHafs")}
+/* the King Fahd Complex's own script, unaltered (fonts/README-KFGQPC.md), for every Quran word outside the mushaf page; rasm.js writes the words in its encoding */@font-face{font-family:"KFGQPC Local";src:url(fonts/riw/duri_abi_amr.woff2?v=1) format("woff2");unicode-range:U+20,U+610-61A,U+621-65F,U+670-6D3,U+6D5-6DC,U+6DE-6ED,U+200C-200F;font-display:swap}
 :root{color-scheme:only light;--bg:#fff;--ink:#16231d;--soft:#5d6b64;--green:#0f6b4f;--pale:#eef6f1;--gold:#85600f;--line:#d9e4dd;--blue:#2f5fb8}
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff;color:var(--ink)}
@@ -25,7 +25,7 @@ button{font:inherit;cursor:pointer}
 main{max-width:760px;margin:0 auto;padding:8px 14px 40px}
 .where{color:var(--soft);font-size:16px;text-align:center;margin:8px 0 2px}
 .where i{display:inline-block;width:1px;height:13px;margin:0 9px;background:#b9c7be;vertical-align:middle;font-size:0}
-.aya{font-family:"KFGQPC Local","Amiri Quran Local","Amiri Quran",serif;font-size:31px;line-height:2.3;text-align:center;margin:4px 0 8px;padding:10px 6px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.aya{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:32px;line-height:2.3;text-align:center;margin:4px 0 8px;padding:10px 6px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
 .aya .n{font-size:22px;color:var(--gold);white-space:nowrap}
 .nav{display:flex;gap:10px;justify-content:space-between;margin:6px 0 4px}
 .nav button{flex:1;border:1px solid #b9c9bd;background:#fff;color:#1d3b28;border-radius:14px;padding:10px;font-size:18px}
@@ -40,19 +40,19 @@ p{margin:0 0 8px}
 .more{border:0;background:none;color:var(--green);padding:2px 0;font-size:16px;text-decoration:underline}
 .cut{max-height:15.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .wl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}
-.wl .w{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:23px;color:#7a4b00;white-space:nowrap}
+.wl .w{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:27px;color:#7a4b00;white-space:nowrap}
 .wl .m{font-size:18px}
 .qr{padding:6px 0;border-bottom:1px dashed var(--line)}
 .qr:last-child{border-bottom:0}
-.qr .w{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:23px;color:#7a4b00}
-.qr .k{font-size:14px;color:#fff;background:var(--blue);border-radius:10px;padding:0 8px;margin-inline-start:6px}
+.qr .w{display:inline-block;line-height:1.95;-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:27px;color:#7a4b00}
+.qr .k{display:inline-block;vertical-align:middle;line-height:1.75;font-size:14px;color:#fff;background:var(--blue);border-radius:10px;padding:0 8px;margin-inline-start:6px}
 .qr .k.rv{background:#8f5a00}
 .qr div b{font-weight:600}
 .qr div .w{font-size:21px}
-.qr .bayt{font-size:16px;color:#4b3a12;background:#fbf7ea;border-radius:8px;padding:2px 8px;margin-top:3px}
+.qr .bayt .rz,.rz{color:#c8102e;font-weight:400}.qr .bayt{font-family:"Amiri Quran Local",serif;font-size:21px;line-height:2.05;text-align:center;color:#3a2c08;background:#fbf7ea;border-radius:8px;padding:2px 8px;margin-top:3px}
 .ms{padding:6px 0}
-.ms .q{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:23px;line-height:2}
-.ms{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:8px 0}.ms .mrow+.mrow{border-top:1px dashed var(--line);margin-top:4px;padding-top:4px}.ms .sm{color:#0f7a3c}.ms .df{color:#c8102e;font-weight:700}.ms .here{color:var(--green);font-weight:700}.ms .cx{font-size:18px;color:#7b8781}
+.ms .q{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:26px;line-height:2}
+.ms{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:8px 0}.ms .mrow+.mrow{border-top:1px dashed var(--line);margin-top:4px;padding-top:4px}.ms .sm{color:#0f7a3c}.ms .df{color:#c8102e}.ms .here{color:var(--green);font-weight:700}.ms .cx{font-size:18px;color:#7b8781}
 .ms .p{font-size:15px;color:var(--soft)}
 .tip{background:#f4f8ff;border-right:4px solid var(--blue);padding:6px 10px;border-radius:8px;margin:6px 0;font-size:17px}
 .layers{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
@@ -72,7 +72,7 @@ dialog::backdrop{background:rgba(0,0,0,.25)}
 .sg button i{font-style:normal;color:var(--soft);font-size:14px;margin-inline-end:4px}
 input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
 .res{padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer}
-.res .q{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:21px;line-height:1.9}
+.res .q{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:25px;line-height:1.9}
 .res .p{font-size:14px;color:var(--soft)}
 .load{text-align:center;color:var(--soft);padding:40px 10px}
 .foot{font-size:14px;color:var(--soft);margin-top:14px;line-height:1.8}
@@ -92,9 +92,9 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
   <input type="search" id="q" placeholder="كلمة من الآية، أو رقم السورة والآية مثل ٢:٢٥٥">
   <div class="small" style="margin:6px 0">يكفي أن تكتب الكلمة بغير تشكيل.</div><div id="qr"></div></div></dialog>
 
-<script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script>
+<script src="rasm.js?v=1"></script><script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script>
 <script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
-<script src="pageturn.js?v=4"></script><script src="tafscan.js?v=115"></script><script src="ihalat.js?v=8"></script>
+<script src="pageturn.js?v=4"></script><script src="tafscan.js?v=116"></script><script src="ihalat.js?v=8"></script>
 <script src="bridges.js?v=9"></script><script src="tafsir.js?v=12"></script>
 <script src="cutter.js?v=86"></script>
 <script src="tarifi.js?v=5"></script>
@@ -149,7 +149,7 @@ const farshGet=()=>getJSON('data/farsh.json?v=7').then(j=>{ FARSH=j; if(D) qirFi
 // who reads how, in words, with what holds only in waqf or only in wasl: the program's own data (data/jam.json, from which the word panel in the
 // mushaf speaks too). data/farsh.json, which only names who differs from Hafs, is asked for when that data does not come
 let PUB=null, PUBQ=null; const addJS=u=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>{ s.remove(); no(new Error(u)); }; document.head.append(s); });
-const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON('data/jam.json?v=20'),window.JamCore||addJS('jam.js?v=67'),window.PubReadings||addJS('pubreadings.js?v=2')]);
+const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON('data/jam.json?v=20'),window.JamCore||addJS('jam.js?v=70'),window.PubReadings||addJS('pubreadings.js?v=2')]);
   PUB=PubReadings.make({JamCore,jam,mutun:{},ayah:(s,x)=>{ const i=idx[s+':'+x]; return i==null?null:D.ayat[i]; },suraName:s=>D.names[s-1]}); if(D) qirFill(); })().catch(e=>{ PUBQ=null; return farshGet(); }));
 
 async function boot(){
@@ -221,10 +221,11 @@ async function wordsFill(){ const a=D.ayat[cur], my=cur;
 function qirFill(){ const el=$('qirT'); if(!el||!D) return; const a=D.ayat[cur], key=a.s+':'+a.a;
   if(QIR){
     const ALL=QIR.ayat[key]||[], T=ALL.filter(e=>e.s!=='k'), K=ALL.filter(e=>e.s==='k');
-    const item=e=>'<div class="qr"><span class="w">'+esc(e.w||'')+'</span>'+(e.t&&FK[e.t]?'<span class="k">'+FK[e.t]+'</span>':'')
+    const near=k=>{ const x=D.ayat[cur+k]; return x&&x.s===a.s?x:null; }, byt=e=>{ const b=e.v.find(x=>x&&!Rasm.poor(x))||e.v[0]; return Rasm.shahid(b,esc,e.w||''); };
+    const item=e=>'<div class="qr"><span class="w">'+esc(Rasm.word(e.w||'',near))+'</span>'+(e.t&&FK[e.t]?'<span class="k">'+FK[e.t]+'</span>':'')
       +(e.rd||[]).map(r=>'<div>'+esc(readersText(r.r||[]))+': '+esc(r.h||'')+'</div>').join('')
       +(e.b?'<div>والباقون: '+esc(e.b)+'</div>':'')
-      +(e.v&&e.v[0]?'<div class="bayt">'+esc(e.v[0])+'</div>':'')+'</div>';
+      +(e.v&&e.v[0]?'<div class="bayt">'+byt(e)+'</div>':'')+'</div>';
     const N=4;
     let h=T.length?T.slice(0,N).map(item).join('')+(T.length>N?'<details><summary class="more">بقية مواضع الخلاف ('+AR(T.length-N)+')</summary>'+T.slice(N).map(item).join('')+'</details>':'')
       :'<div class="small">لا يذكر كتاب «الشامل» خلافًا في هذه الآية بين القراء العشرة.</div>';
@@ -404,7 +405,7 @@ addEventListener('pagehide',noteNow); document.addEventListener('visibilitychang
 document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(Sura.view!=='a') return; if(e.key==='ArrowLeft') show(cur+1); if(e.key==='ArrowRight') show(cur-1); });
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 </script>
-<script src="sura.js?v=3"></script>
+<script src="sura.js?v=4"></script>
 <script>boot();</script>
 </body>
 </html>
