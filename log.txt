@@ -1,0 +1,6 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+bazzi done 8098 3634
+khallad-n done 8985 4844
+rawh-t done 9787 6054
+pages 3020 different 0
