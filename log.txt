@@ -1,0 +1,10 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+now   ready ms                   856
+now   worker of the store ms     3350
+now   hafs text and sounds       1bk6u671jg7dpz:5357837 79t7dl3ts4sz:7414
+now   word answers beside page   153 46 17ho9sr85o5hr:82855 worker true
+now   word card                  169 uf8f9etkj8rw:99492
+now   all meanings               20255 sh8bdz1kmcz8x:2687634 quiz jjb2do191c6hm:1093058
+now   word answers on page       17ho9sr85o5hr:82855
+now   riwayat                    {"hafs":"15641uc18r0196:4511760","shuba":"1hff6ynac3fhd:4502863","qalun":"xrxdckdbxxos:4887489","warsh":"12u9193ibqwjb:4729738","bazzi":"y4x0d011hylmq:4904634","qunbul":"fp0nde1nxs3ek:4904624","duri_abi_amr":"1e5x9alst5551:4519449","susi":"cpnw4o1cynuey:4779444","hisham":"1t4su4c6t1nns:4519783","ibn_dhakwan":"1k5k902dpfdtq:4503015","khalaf_an_hamza":"n7rdhg4eb5me:4614253","khallad":"va3dl21rqckl6:4502602","abu_al_harith":"ue53btx41q1b:4502760","duri_kisai":"ue53btx41q1b:4502760","ibn_wardan":"1bwo1jc1dktkp2:4967879","ibn_jammaz":"1bwo1jc1dktkp2:4967879","ruways":"fz75pg1n2qs48:4519589","rawh":"143rwxuxt7dvw:4502746","khalaf_al_ashir":"i8gp0y1aosav0:4502687"}
