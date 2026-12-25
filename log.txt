@@ -1,0 +1,13 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+LOST 32 -1 108 108 pointercancel,touchend
+LOST 50 -1 111 111 pointercancel,touchend
+LOST 68 -1 114 114 pointercancel,touchend
+LOST 86 -1 117 117 pointercancel,touchend
+LOST 104 -1 120 120 pointercancel,touchend
+LOST 122 -1 123 123 pointercancel,touchend
+LOST 140 -1 126 126 pointercancel,touchend
+LOST 158 -1 129 129 pointercancel,touchend
+LOST 176 -1 132 132 pointercancel,touchend
+LOST 194 -1 135 135 pointercancel,touchend
+base hafs swipes 200 lost 10 turned but no touchend heard by the probe 0
