@@ -1,0 +1,47 @@
+  ok   one: whole on the screen, no scroll {"box":[601,915],"over":0,"side":0,"rows":1,"small":0,"out":0}
+  ok   one: no «delete all»
+  ok   one: gone, sheet still open, page not moved
+  ok   one-gone: whole on the screen, no scroll {"box":[634,915],"over":0,"side":0,"rows":0,"small":0,"out":0}
+  ok   one: line "مُسحت علامة البروج ٢١.تراجع"
+  ok   one: back
+  ok   one: the way back is there after the program was closed
+  ok   one: back after closing
+  ok   the row still opens the ayah
+  ok   three: whole on the screen, no scroll {"box":[196,915],"over":0,"side":0,"rows":3,"small":0,"out":0}
+  ok   three: two quick touches take one only ["18:10","85:21"]
+  ok   three: line tells of the note "مُسحت علامة البقرة ٢٥٥ وملاحظتها.تراجع"
+  ok   second went
+  ok   three: both back, one by one, note and colour too
+  ok   no line left
+  ok   what he wrote since stays with what returns {"t":1798181098259,"star":true,"note":"آية الكرسي، أراجعها بعد كل صلاة\nجديدة","c":1}
+  ok   a lone star does not keep its line at the next opening
+  ok   forty: whole on the screen, no scroll {"box":[42,915],"over":0,"side":0,"rows":10,"small":0,"out":0}
+  ok   forty-p2: whole on the screen, no scroll {"box":[42,915],"over":0,"side":0,"rows":10,"small":0,"out":0}
+  ok   forty-p3: whole on the screen, no scroll {"box":[42,915],"over":0,"side":0,"rows":10,"small":0,"out":0}
+  ok   forty-p4: whole on the screen, no scroll {"box":[42,915],"over":0,"side":0,"rows":10,"small":0,"out":0}
+  ok   forty: every one on some screen [40,4]
+  ok   forty: it stays on the same screen after a deletion ["٢١ إلى ٣٠ من ٤٠","٢١ إلى ٢٩ من ٣٩"]
+  ok   forty-del: whole on the screen, no scroll {"box":[30,915],"over":0,"side":0,"rows":9,"small":0,"out":0}
+  ok   and after the undo
+  ok   last screen emptied: the one before it shows [10,"٢١ إلى ٢٩ من ٣٠"]
+  ok   ask: whole on the screen, no scroll {"box":[587,915],"over":0,"side":0,"rows":0,"small":0,"out":0}
+  ok   the question gives the numbers and the notes "هل أمسح العلامات والملاحظات كلها؟أمسح ٣٢ علامة و١٢ ملاحظة من كتابتك.ويمكنك التراجع خلال سبعة أيام.نعم، امسحهالا"
+  ok   nothing gone yet
+  ok   no: nothing goes
+  ok   yes: all go
+  ok   all-gone: whole on the screen, no scroll {"box":[634,915],"over":0,"side":0,"rows":0,"small":0,"out":0}
+   لا علامات ولا ملاحظات. لتضع واحدة اضغط مطوَّلًا على رقم الآية في المصحف، ولتمسحها اضغط سلة الحذف بجانبها هنا.مُسحت ٣٢ علامة و١٢ ملاحظة.تراجع
+  ok   all back after closing
+  ok   green: whole on the screen, no scroll {"box":[285,915],"over":0,"side":0,"rows":8,"small":0,"out":0}
+  ok   colour: the button says so
+  ok   green-ask: whole on the screen, no scroll {"box":[587,915],"over":0,"side":0,"rows":0,"small":0,"out":0}
+   هل أمسح العلامات الخضراء وحدها؟أمسح ٨ علامات، ويبقى ما عداها كما هو.ويمكنك التراجع خلال سبعة أيام.نعم، امسحهالا
+  ok   colour: only it went [32,8]
+  ok   green-gone: whole on the screen, no scroll {"box":[30,915],"over":0,"side":0,"rows":9,"small":0,"out":0}
+  ok   colour: back
+  ok   no line after seven days
+  ok   empty: whole on the screen, no scroll {"box":[692,915],"over":0,"side":0,"rows":0,"small":0,"out":0}
+  ok   no room: nothing goes, and he is told
+  ok   search still turns its pages "١ إلى ١٣ من ١٨٥٣"
+errors: none
+FAILED: 0
