@@ -109,11 +109,11 @@ class Clips:
         i = r.randrange(len(s.ix)); k = s.ix[i][0]; riw = s.ix[i][3]
         if r.random() > CFG.get('splice', .35): return s.wave(i, r, mx), riw
         # pieces of other ayat of the same reader joined at quiet points: the ear must go by the sound, not by what the verse should say
-        out = []; n = 0; tgt = r.uniform(.4, 1) * mx
+        out = []; n = 0; tgt = r.uniform(.4, 1) * mx; short = r.random() < CFG.get('short', 0)   # pieces of a letter or two: nothing in them can be guessed
         while n < tgt:
-            z = s.wave(r.choice(s.by[k]), r); m = int(r.uniform(.5, 2.6) * SR); 
+            z = s.wave(r.choice(s.by[k]), r); m = int((r.uniform(.2, .9) if short else r.uniform(.5, 2.6)) * SR); 
             if len(z) < SR // 2: continue
-            a = r.randrange(max(1, len(z) - m)); z = z[a:a + m]; e = np.convolve(z ** 2, np.ones(400) / 400, 'same'); w = min(len(z) // 3, 3200); b = int(np.argmin(e[:w])); c = len(z) - w + int(np.argmin(e[-w:])); z = z[b:c].copy(); f = min(80, len(z) // 4); z[:f] *= np.linspace(0, 1, f); z[-f:] *= np.linspace(1, 0, f); out.append(z); n += len(z)
+            a = r.randrange(max(1, len(z) - m)); z = z[a:a + m]; e = np.convolve(z ** 2, np.ones(400) / 400, 'same'); w = max(1, min(len(z) // 3, 1200 if short else 3200)); b = int(np.argmin(e[:w])); c = len(z) - w + int(np.argmin(e[-w:])); z = z[b:c].copy(); f = min(80, len(z) // 4); z[:f] *= np.linspace(0, 1, f); z[-f:] *= np.linspace(1, 0, f); out.append(z); n += len(z)
         return np.concatenate(out)[:mx], riw
 def batch(cl, ns, r, bs):
     mx = int(r.choice([5, 7, 9, 11]) * SR); X = []; R = []
@@ -167,7 +167,7 @@ def main():
     for p in T.parameters(): p.requires_grad = False
     cl = Clips(C + '/tr'); ns = Noise(); RL = Real(T); r = random.Random(SEED); torch.manual_seed(SEED); np.random.seed(SEED % 2**31)
     P = [p for p in S.parameters() if p.requires_grad]; opt = torch.optim.AdamW(P, lr=CFG['lr'], weight_decay=.01, betas=(.9, .98)); hours = CFG['hours']; bs = CFG.get('bs', 16); ema = {k: v.clone() for k, v in S.state_dict().items()}; n = 0; acc = {}; t1 = time.time(); last = 0
-    vr = random.Random(999); V = [batch(cl, ns, vr, 8) for _ in range(6)]
+    vr = random.Random(999); V = [batch(cl, ns, vr, 8) for _ in range(CFG.get('vn', 6))]
     def val():
         S.eval(); a = {}
         with torch.no_grad():

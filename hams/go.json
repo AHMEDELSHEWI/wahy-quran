@@ -1,76 +1,54 @@
 {
-"z": "21",
-"out": "lab-hams-e1",
+"z": 12,
+"out": "lab-hams-r2b",
 "jobs": [
 {
-"tag": "per",
+"tag": "tr",
 "i": 0,
-"n": 2,
-"pre": "bash hams/new.sh lab-hams-r1 keep",
-"cmd": "node hams/per.js"
+"n": 6,
+"p": 1,
+"pre": "export SEED=0; bash hams/pre-train.sh tr2.json lab-hams-r1",
+"cmd": "SEED=0 FROM='engine-lab/cache/from/*.pt' TCFG=hams/tr2.json python3 hams/train.py; rm -f out/hams-fp32.onnx"
 },
 {
-"tag": "per",
+"tag": "tr",
 "i": 1,
-"n": 2,
-"pre": "bash hams/new.sh lab-hams-r1 ",
-"cmd": "node hams/per.js"
+"n": 6,
+"p": 1,
+"pre": "export SEED=1; bash hams/pre-train.sh tr2.json lab-hams-r1",
+"cmd": "SEED=1 FROM='engine-lab/cache/from/*.pt' TCFG=hams/tr2.json python3 hams/train.py; rm -f out/hams-fp32.onnx"
 },
 {
-"tag": "live",
-"i": 0,
-"n": 2,
-"pre": "bash hams/new.sh lab-hams-r1 ",
-"cmd": "CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"
-},
-{
-"tag": "live",
-"i": 1,
-"n": 2,
-"pre": "bash hams/new.sh lab-hams-r1 ",
-"cmd": "CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"
-},
-{
-"tag": "norm",
-"i": 0,
-"n": 3,
-"pre": "bash hams/new.sh lab-hams-r1 ",
-"cmd": "CFG=hams/norm.json node -r ./hams/cond.js engine-lab/live.js"
-},
-{
-"tag": "norm",
-"i": 1,
-"n": 3,
-"pre": "bash hams/new.sh lab-hams-r1 ",
-"cmd": "CFG=hams/norm.json node -r ./hams/cond.js engine-lab/live.js"
-},
-{
-"tag": "norm",
+"tag": "tr",
 "i": 2,
-"n": 3,
-"pre": "bash hams/new.sh lab-hams-r1 ",
-"cmd": "CFG=hams/norm.json node -r ./hams/cond.js engine-lab/live.js"
+"n": 6,
+"p": 1,
+"pre": "export SEED=2; bash hams/pre-train.sh tr2.json lab-hams-r1",
+"cmd": "SEED=2 FROM='engine-lab/cache/from/*.pt' TCFG=hams/tr2.json python3 hams/train.py; rm -f out/hams-fp32.onnx"
 },
 {
-"tag": "whis",
-"i": 0,
-"n": 3,
-"pre": "bash hams/new.sh lab-hams-r1 ",
-"cmd": "CFGF=whis.json node -r ./hams/cond.js haraka/live.js"
+"tag": "tr",
+"i": 3,
+"n": 6,
+"p": 1,
+"pre": "export SEED=3; bash hams/pre-train.sh tr2.json lab-hams-r1",
+"cmd": "SEED=3 FROM='engine-lab/cache/from/*.pt' TCFG=hams/tr2.json python3 hams/train.py; rm -f out/hams-fp32.onnx"
 },
 {
-"tag": "whis",
-"i": 1,
-"n": 3,
-"pre": "bash hams/new.sh lab-hams-r1 ",
-"cmd": "CFGF=whis.json node -r ./hams/cond.js haraka/live.js"
+"tag": "tr",
+"i": 4,
+"n": 6,
+"p": 1,
+"pre": "export SEED=4; bash hams/pre-train.sh tr2.json lab-hams-r1",
+"cmd": "SEED=4 FROM='engine-lab/cache/from/*.pt' TCFG=hams/tr2.json python3 hams/train.py; rm -f out/hams-fp32.onnx"
 },
 {
-"tag": "whis",
-"i": 2,
-"n": 3,
-"pre": "bash hams/new.sh lab-hams-r1 ",
-"cmd": "CFGF=whis.json node -r ./hams/cond.js haraka/live.js"
+"tag": "tr",
+"i": 5,
+"n": 6,
+"p": 1,
+"pre": "export SEED=5; bash hams/pre-train.sh tr2.json lab-hams-r1",
+"cmd": "SEED=5 FROM='engine-lab/cache/from/*.pt' TCFG=hams/tr2.json python3 hams/train.py; rm -f out/hams-fp32.onnx"
 }
 ]
 }
