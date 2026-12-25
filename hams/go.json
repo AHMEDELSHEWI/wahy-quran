@@ -1,6 +1,6 @@
 {
-"z": "51",
-"out": "lab-hams-e5",
+"z": 52,
+"out": "lab-hams-e6",
 "jobs": [
 {
 "tag": "live",
@@ -43,20 +43,6 @@
 "n": 3,
 "pre": "bash hams/new.sh lab-hams-r3 ",
 "cmd": "ROUTE=1 CFG=hams/norm.json node -r ./hams/cond.js engine-lab/live.js"
-},
-{
-"tag": "agree",
-"i": 0,
-"n": 2,
-"pre": "bash hams/new.sh lab-hams-r3",
-"cmd": "node hams/agree.js"
-},
-{
-"tag": "agree",
-"i": 1,
-"n": 2,
-"pre": "bash hams/new.sh lab-hams-r3",
-"cmd": "node hams/agree.js"
 }
 ]
 }
