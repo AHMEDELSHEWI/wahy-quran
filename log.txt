@@ -1,0 +1,6 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+early { seen: {}, gap: 100, dcl: 10469, early: 10997, page: 10997 }
+on it now page null
+the program ready [ 18619, 52 ]
+now warm, middle of 5: early 1212 page 1304 dcl 1111 program over it 1401 {"E":[1204,1121,1304,1212,1320],"P":[1302,1304,1395,1212,1400],"D":[1105,1199,1111,1295,1108],"G":[1399,1401,1496,1507,1400]}
