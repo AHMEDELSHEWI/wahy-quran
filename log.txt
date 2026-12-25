@@ -1,0 +1,13 @@
+24word3-1-0-t0 6490 ms
+24word3-1-0-t1 1674 ms
+24word3-1-0-t3 1651 ms
+24word3-1-0-t5 1651 ms
+61log0 917 ms
+61log 5081 ms
+62log-one 947 ms
+64idx 1270 ms
+70warsh-err 6728 ms
+71sual 9107 ms
+72share-t 7330 ms
+70warsh-errq 1530 ms
+no errors
