@@ -1,0 +1,6 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+hafs-r done 3864 2424
+hisham-t done 4805 3634
+ibn_wardan done 7571 4844
+pages 2416 different 0
