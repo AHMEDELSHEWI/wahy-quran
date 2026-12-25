@@ -1,0 +1,15 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+little  old version whole                  shell-v986
+little  opened with                        shell-v986
+little  new version whole after ms         -1
+little  versions kept                      shell-v987
+little  then, no line at all               [{"seen":{},"gap":216.60000000000002,"dcl":134,"early":297,"page":374,"all":577,"gone":650},true,"clear",77,6]
+little  his own things                     ["{\"2:255\":{\"c\":1,\"t\":\"x\"}}","{\"a\":1}",300000,200000,"77"]
+little  turn                               29
+little  old text file gone                 [true,true,169]
+little  large files read                   [1734513,623146,763389,647804,14848852,true]
+little  store before MB                    {"rec-v1":[1,0.3,"# 0.30"],"static-v1":[169,15.2,"wasm 3.86, hafs-p.json 3.78, wqf.json 0.57, pages 0.32, boxes-taj.json 0.27, talks.json 0.24, jam.js 0.22, icon-#.png 0.21"],"pages-v1":[1,0.1,"x&ext=jpg&reduce=# 0.10"],"media-v1":[3,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.11, css# 0.02"],"shell-v987":[5,1.2,"index.html 0.53,  0.53, amiri-quran.woff# 0.05, mawsua.html 0.04, jadid.json 0.00"],"idb":"model-int8 23.2, u:mine 0.2","est":[40.2,{"caches":16982016,"indexedDB":23186927,"serviceWorkerRegistrations":21042}]}
+little  store after MB                     {"rec-v1":[1,0.3,"# 0.30"],"static-v1":[169,15.2,"wasm 3.86, hafs-p.json 3.78, wqf.json 0.57, pages 0.32, boxes-taj.json 0.27, talks.json 0.24, jam.js 0.22, icon-#.png 0.21"],"pages-v1":[1,0.1,"x&ext=jpg&reduce=# 0.10"],"media-v1":[3,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.11, css# 0.02"],"shell-v987":[5,1.2,"index.html 0.53,  0.53, amiri-quran.woff# 0.05, mawsua.html 0.04, jadid.json 0.00"],"idb":"model-int8 23.2, u:mine 0.2","est":[40.2,{"caches":16982016,"indexedDB":23186927,"serviceWorkerRegistrations":21042}]}
+little  large files read, pressed          [1734513,623146,763389,647804,14848852,true]
+little  faults                             []
