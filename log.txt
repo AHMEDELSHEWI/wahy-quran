@@ -1,0 +1,7 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+fatal: path 'musahhih/rasm.js' exists on disk, but not in '99d7bb86cce8170bc42e7a50e49cc668f45fa850'
+base of 20 s: FunctionCall 130ms×6355, TimerFire 107ms×3487, UpdateLayoutTree 88ms×334, Layout 87ms×333, HandlePostMessage 83ms×130, PrePaint 35ms×1202, Paint 31ms×666, Layerize 19ms×1202, FireAnimationFrame 18ms×2404, V8.GC_MC_INCREMENTAL 11ms×164, V8.GC_HEAP_EPILOGUE_SAFEPOINT 9ms×14, V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING 6ms×164 | sum 639
+   elements styled each time 1
+now of 20 s: UpdateLayoutTree 285ms×333, FunctionCall 92ms×4950, TimerFire 85ms×2417, Layout 85ms×333, HandlePostMessage 76ms×131, PrePaint 33ms×1201, Paint 29ms×666, Layerize 18ms×1201, FireAnimationFrame 17ms×2402, V8.GC_MC_INCREMENTAL 7ms×108, Major concurrent marking rescheduled 6ms×105, V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING 2ms×108 | sum 739
+   elements styled each time 195
