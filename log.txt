@@ -1,0 +1,18 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+now qalun first {
+  seen: {},
+  gap: 116.70000000000073,
+  dcl: 4834,
+  early: 6846,
+  page: 13423,
+  all: 13483
+} early r [ null, '0.579', 'qalun-qs!', 'qalun-qs!' ]
+turn 1 at 13719 took 5872
+turn 2 at 19909 took 29
+turn 3 at 20330 took 30
+turn 4 at 20630 took 2746
+turn 5 at 23658 took 1196
+[["pic",51,0.492,false,14015,"ready",0],["pic",52,0.492,false,14015,"ready",0],["pic",51,0.521,false,19682,"drawn",21],["pic",53,0.492,false,14015,"drawn",5779],["pic",52,0.521,false,19808,"drawn",79],["pic",50,0.521,false,19910,"drawn",9],["pic",53,0.521,false,19986,"drawn",19],["pic",53,0.521,false,20328,"ready",0],["pic",51,0.521,false,20331,"ready",0],["pic",54,0.521,false,20347,"drawn",3237],["pic",54,0.521,false,20627,"drawn",2957],["pic",54,0.521,false,20866,"drawn",2718],["pic",55,0.521,false,20927,"drawn",4128],["pic",55,0.521,false,23883,"drawn",1172]]
+[["050.bin?v=3",1026,3652,74],["b050.bin?v=1",1027,1283,1],["names.bin?v=32",1027,3652,151],["riw1405.js?v=28",1027,3653,9],["head.svg?v=32",4688,612,35],["qalun-qs.json?v=3",4689,1229,56],["duri_abi_amr.woff2?v=1",4689,1921,97],["b051.bin?v=1",6828,494,2],["051.bin?v=3",6828,561,77],["signs.svg?v=32",7394,251,9],["b052.bin?v=1",7673,169,3],["052.bin?v=3",7673,557,76],["b053.bin?v=1",14015,4568,3],["053.bin?v=3",14015,5246,81],["names.bin?v=32",14927,5002,151],["head.svg?v=32",20005,376,35],["b054.bin?v=1",20348,2807,3],["054.bin?v=3",20348,3211,83],["open.svg?v=32",20383,3502,78],["b055.bin?v=1",20927,2958,1],["055.bin?v=3",20927,4108,78]]
+[]
