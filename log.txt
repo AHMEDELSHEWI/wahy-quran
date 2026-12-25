@@ -1,0 +1,46 @@
+nat-384 A pct with one red ١٠٠٪ tab هذه التلاوة ١
+nat-384 A page 49 stat [{"n":128,"bad":1,"red":1,"yel":0,"pct":99.2},{"n":136,"bad":0,"red":0,"yel":0,"pct":100}]
+nat-384 B saved {"5":[{"t":1798203633245,"pct":71.4,"n":140,"red":40,"yel":0},{"t":1798212633249,"pct":100,"n":34,"red":0,"yel":0}],"6":[{"t":1798212633245,"pct":99.6,"n":240,"red":1,"yel":0}]}
+nat-384 B pages ✓ ١٠٠٪ البقرة ٦ ✓ ١٠٠٪ البقرة ٥ ✓ متقنة ! تحتاج مراجعة ✕ تحتاج تثبيتًا
+nat-384 C open before 4
+nat-384 C ask هل نبدأ من الصفر؟ أمسح ٤ أخطاء، ونِسَب صفحتين. يبقى كل ما عداها كما هو: تسجيلاتك ووِردك وحفظك وكتبك وإعداداتك. ويمكنك التراجع خلال سبعة أيام. نعم، ابدأ من الصفر لا
+nat-384 C after بدأتَ من الصفر مُسح ٤ أخطاء. وكل خطأ جديد يُحفظ هنا، ويخفّ لونه كلما قرأتَه صحيحًا حتى يزول. تراجع zback true
+nat-384 C with one new mistake: zback anywhere false backup kept 4
+nat-384 C zback in list false
+nat-384 C second zero: backup holds 1 screen بدأتَ من الصفر مُسح خطأ واحد. وكل خطأ جديد يُحفظ هنا، ويخفّ لونه كلما قرأتَه صحيحًا حتى يزول. تراجع
+nat-384 C back gives 1 (first zero had 3)
+nat-384 D ayat in result 48 buttons shown 36 pager 0 last shown ٣٦
+nat-384 E others {"rows":14,"seen":9,"scroll":840,"h":570,"pager":0}
+nat-384 E zero ask هل نبدأ من الصفر؟ أمسح ١٤ خطأً (شعبة ١، قالون ١، ورش ١، البزي ١، وغيرها). يبقى كل ما عداها كما هو: تسجيلاتك ووِردك وحفظك وكتبك وإعداداتك. ويمكنك التراجع خلال سبعة أيام. نعم، ابدأ من الصفر لا
+nat-384 F proof open true
+nat-384 F after Back: window open false proof true
+nat-384 G 1
+nat-384 G detection off, three red: ٩٤٪ null
+nat-384 H wird before [["ختمة في ٣٠ يومًا",29,1]] mastery ggogggg
+nat-384 H after أصبتُ: mistakes 0 wird [["ختمة في ٣٠ يومًا",29,1]] mastery ggogggg
+nat-384 H card ختمة في ٣٠ يومًا ٤٪، الصحة ٩٧٪ بقيت ٢٠ صفحة: من صفحة ٢ إلى ٢١، برواية حفص. اعرض الأخطاء
+nat-384 H «اعرض الأخطاء» opens لا أخطاء، بارك الله فيك سورة الفاتحة، ١ إلى ٧ ١ ٢ ٣ ٤ ٥ ٦ ٧ قراءتك الشيخ
+nat-384 I card ختمة في ٣٠ يومًا ١٩٪، الصحة ٩٩٪ بقيت ١٧ صفحة: من صفحة ٥ إلى ٢١، برواية حفص. اعرض الأخطاء title أنجزتَ ١٩٪ من وِرد اليوم (٤ من ٢١ صفحة)، وصحة التلاوة ٩٩٪ (خطآن)
+nat-360 A pct with one red ١٠٠٪ tab هذه التلاوة ١
+nat-360 A page 49 stat [{"n":128,"bad":1,"red":1,"yel":0,"pct":99.2},{"n":136,"bad":0,"red":0,"yel":0,"pct":100}]
+nat-360 B saved {"5":[{"t":1798203648090,"pct":71.4,"n":140,"red":40,"yel":0},{"t":1798212648091,"pct":100,"n":34,"red":0,"yel":0}],"6":[{"t":1798212648090,"pct":99.6,"n":240,"red":1,"yel":0}]}
+nat-360 B pages ✓ ١٠٠٪ البقرة ٦ ✓ ١٠٠٪ البقرة ٥ ✓ متقنة ! تحتاج مراجعة ✕ تحتاج تثبيتًا
+nat-360 C open before 4
+nat-360 C ask هل نبدأ من الصفر؟ أمسح ٤ أخطاء، ونِسَب صفحتين. يبقى كل ما عداها كما هو: تسجيلاتك ووِردك وحفظك وكتبك وإعداداتك. ويمكنك التراجع خلال سبعة أيام. نعم، ابدأ من الصفر لا
+nat-360 C after بدأتَ من الصفر مُسح ٤ أخطاء. وكل خطأ جديد يُحفظ هنا، ويخفّ لونه كلما قرأتَه صحيحًا حتى يزول. تراجع zback true
+nat-360 C with one new mistake: zback anywhere false backup kept 4
+nat-360 C zback in list false
+nat-360 C second zero: backup holds 1 screen بدأتَ من الصفر مُسح خطأ واحد. وكل خطأ جديد يُحفظ هنا، ويخفّ لونه كلما قرأتَه صحيحًا حتى يزول. تراجع
+nat-360 C back gives 1 (first zero had 3)
+nat-360 D ayat in result 48 buttons shown 18 pager 0 last shown ١٨
+nat-360 E others {"rows":14,"seen":7,"scroll":840,"h":437,"pager":0}
+nat-360 E zero ask هل نبدأ من الصفر؟ أمسح ١٤ خطأً (شعبة ١، قالون ١، ورش ١، البزي ١، وغيرها). يبقى كل ما عداها كما هو: تسجيلاتك ووِردك وحفظك وكتبك وإعداداتك. ويمكنك التراجع خلال سبعة أيام. نعم، ابدأ من الصفر لا
+nat-360 F proof open true
+nat-360 F after Back: window open false proof true
+nat-360 G 1
+nat-360 G detection off, three red: ٩٤٪ null
+nat-360 H wird before [["ختمة في ٣٠ يومًا",29,1]] mastery ggogggg
+nat-360 H after أصبتُ: mistakes 0 wird [["ختمة في ٣٠ يومًا",29,1]] mastery ggogggg
+nat-360 H card ختمة في ٣٠ يومًا ٤٪، الصحة ٩٧٪ بقيت ٢٠ صفحة: من صفحة ٢ إلى ٢١، برواية حفص. اعرض الأخطاء
+nat-360 H «اعرض الأخطاء» opens لا أخطاء، بارك الله فيك سورة الفاتحة، ١ إلى ٧ ١ ٢ ٣ ٤ ٥ ٦ ٧ قراءتك الشيخ
+nat-360 I card ختمة في ٣٠ يومًا ١٩٪، الصحة ٩٩٪ بقيت ١٧ صفحة: من صفحة ٥ إلى ٢١، برواية حفص. اعرض الأخطاء title أنجزتَ ١٩٪ من وِرد اليوم (٤ من ٢١ صفحة)، وصحة التلاوة ٩٩٪ (خطآن)
