@@ -1,0 +1,28 @@
+hlong old state {"page":46,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hlong old REDS {"sounds":0}
+hlong old {"said":58,"shown":58,"unread":[],"early":["2:273:13 3.3"],"missed":[],"d50":0.35,"d90":1.27,"d99":9.9,"gone":0}
+hlong old SOUND []
+hlong old RED [first,gone] {}
+hlong old SLIP {"k":"2:273","w":11,"t0":73.37,"t1":74.61} ayah said until 121.4288125 sound after the word []
+hlong old pages [] end {"page":46,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hlong new state {"page":46,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hlong new REDS {"sounds":0}
+hlong new {"said":58,"shown":58,"unread":[],"early":["2:273:13 3.4"],"missed":[],"d50":0.38,"d90":1.32,"d99":9.95,"gone":0}
+hlong new SOUND []
+hlong new RED [first,gone] {}
+hlong new SLIP {"k":"2:273","w":11,"t0":73.37,"t1":74.61} ayah said until 121.4288125 sound after the word []
+hlong new pages [] end {"page":46,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hafter old state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hafter old REDS {"sounds":0,"18:104":["ُمْ يَحْ letter يَ>اا","ْ يَحْس letter ح>تُ","يَحْسَبُ letter سَ>رَ","حْسَبُون haraka بُ>ببِ","سَبُونَ tajweed ۥۥ>ۦۦ","َبُونَ أ letter نَ>وَ"]}
+hafter old {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.44,"d90":2.37,"d99":4.88,"gone":0}
+hafter old SOUND []
+hafter old RED [first,gone] {"18:104 7 letter":[25.45,null],"18:104 7 haraka":[25.45,null],"18:104 7 tajweed":[25.45,null]}
+hafter old SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":16.1488125} ayah said until 21.5288125 sound after the word []
+hafter old pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hafter new state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hafter new REDS {"sounds":0,"18:104":["ُمْ يَحْ letter يَ>اا","ْ يَحْس letter ح>تُ","يَحْسَبُ letter سَ>رَ","حْسَبُون haraka بُ>ببِ","سَبُونَ tajweed ۥۥ>ۦۦ","َبُونَ أ letter نَ>وَ"]}
+hafter new {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.47,"d90":2.37,"d99":4.92,"gone":0}
+hafter new SOUND []
+hafter new RED [first,gone] {"18:104 7 letter":[25.56,null],"18:104 7 haraka":[25.56,null],"18:104 7 tajweed":[25.56,null]}
+hafter new SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":16.1488125} ayah said until 21.5288125 sound after the word []
+hafter new pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
