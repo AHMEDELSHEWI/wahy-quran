@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+plain   old version whole                  shell-v985
+plain   opened with                        shell-v985
+plain   new version whole after ms         3913
+plain   versions kept                      shell-v986
+plain   then, no line at all               [{"seen":{},"gap":66.7,"dcl":63,"early":236,"page":327,"all":370,"gone":446},true,"clear",77,6]
+plain   his own things                     ["{\"2:255\":{\"c\":1,\"t\":\"x\"}}","{\"a\":1}",300000,200000,"77"]
+plain   turn                               29
+plain   old text file gone                 [true,true,164]
+plain   large files read                   [1734513,623146,763389,647804,14848852,true]
+plain   faults                             []
