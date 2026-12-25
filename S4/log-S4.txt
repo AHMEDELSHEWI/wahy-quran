@@ -1,0 +1,16 @@
+sfull old state {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+sfull old REDS {"sounds":6236}
+sfull old {"said":53,"shown":53,"unread":[],"early":[],"missed":[],"d50":0.52,"d90":4.32,"d99":8.92,"gone":0}
+sfull old pages [] end {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+sfull new state {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+sfull new REDS {"sounds":6236}
+sfull new {"said":53,"shown":53,"unread":[],"early":[],"missed":[],"d50":0.51,"d90":4.38,"d99":8.97,"gone":0}
+sfull new pages [] end {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+smid old state {"page":141,"view":"imgriw","hidden":true,"wm":false,"live":false,"riw":"shuba"}
+smid old REDS {"sounds":6236}
+smid old {"said":19,"shown":19,"unread":[],"early":[],"missed":[],"d50":0.58,"d90":3.26,"d99":4.6,"gone":0}
+smid old pages [] end {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+smid new state {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
+smid new REDS {"sounds":6236}
+smid new {"said":19,"shown":19,"unread":[],"early":[],"missed":[],"d50":0.61,"d90":3.39,"d99":4.73,"gone":0}
+smid new pages [] end {"page":141,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"shuba"}
