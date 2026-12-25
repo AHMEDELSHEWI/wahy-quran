@@ -1,0 +1,12 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+plain   old version whole                  shell-v986
+plain   opened with                        shell-v986
+plain   new version whole after ms         3311
+plain   versions kept                      shell-v987
+plain   then, no line at all               [{"seen":{},"gap":266.59999999999997,"dcl":88,"early":293,"page":648,"all":646,"gone":741},true,"clear",77,6]
+plain   his own things                     ["{\"2:255\":{\"c\":1,\"t\":\"x\"}}","{\"a\":1}",300000,200000,"77"]
+plain   turn                               28
+plain   old text file gone                 ["/data/mushafs.json?v=7",true,175]
+plain   large files read                   [1734513,623146,763389,647804,14848852,true]
+plain   faults                             []
