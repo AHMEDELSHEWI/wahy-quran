@@ -1,0 +1,18 @@
+07:36:03 live: shell-v979 {"app":37, "news":[ "يتحدَّث البرنامج وحده، ويخبرك هنا بالجديد." ]}  jadid.js 8214 tag true
+07:36:10 Performing Streamed Install
+Success 35
+ERROR: null root node returned by UiTestAutomationBridge.
+cat: /sdcard/u.xml: No such file or directory
+ERROR: null root node returned by UiTestAutomationBridge.
+07:36:30 pressed ثبِّت الآن
+07:36:38 com.android.settings/.spa.SpaActivity
+07:36:42 allowed Allow from this source
+07:36:53 com.google.android.packageinstaller/com.android.packageinstaller.v2.ui.InstallLaunch
+07:36:59 Android asked: Update
+07:37:03 version 37
+07:37:24 crashes none
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Created VkInstance:0x56260040e800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x56260040e800 for application:'' engine:''.
+INFO         | Created VkInstance:0x562618c28800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x562618c28800 for application:'' engine:''.
