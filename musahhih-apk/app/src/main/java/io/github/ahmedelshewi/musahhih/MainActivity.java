@@ -250,7 +250,7 @@ public class MainActivity extends Activity {
 
     Lib lib;
     class Lib {
-        @JavascriptInterface public String version() { return "12"; }
+        @JavascriptInterface public String version() { return "13"; }
 
         /** auto-scroll hides the phone's status bar while it runs (his ask Dec 22: nothing on the screen but the pages and its control bar) */
         @JavascriptInterface public void immersive(final boolean on) { runOnUiThread(() -> hideStatusBar(on)); }
@@ -340,6 +340,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String installNow() {
             File f = updateFile();
             if (!f.exists() || f.length() < 10000) return "nofile";
+            Quiet.cancel(MainActivity.this); Quiet.pressed(MainActivity.this);
             if (!getPackageManager().canRequestPackageInstalls()) {
                 upState = "perm";
                 runOnUiThread(() -> { try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } catch (Exception e) { openOutside(Uri.parse("package:" + getPackageName())); } });
@@ -349,6 +350,15 @@ public class MainActivity extends Activity {
             new Thread(() -> install(f)).start();
             return "install";
         }
+        /** can this phone put a new version in without asking? yes | perm (once he lets this app install updates) | no (Android before 12, or it asked all the same last time) */
+        @JavascriptInterface public String quietState() {
+            if (Build.VERSION.SDK_INT < 31 || Quiet.refused(MainActivity.this)) return "no";
+            return getPackageManager().canRequestPackageInstalls() ? "yes" : "perm";
+        }
+        /** the build number of the downloaded file that waits to be installed, 0 = none (the file outlives the app's process) */
+        @JavascriptInterface public String waiting() { return String.valueOf(Quiet.waiting(MainActivity.this)); }
+        /** the page says it as he leaves the program with nothing going on: the waiting version goes in by itself some minutes later (Quiet) */
+        @JavascriptInterface public void leaving() { idleAt = android.os.SystemClock.elapsedRealtime(); runOnUiThread(() -> { if (!visible) planQuiet(); }); }
 
         /** a copy of the reader's place (page, riwaya, khatmat) kept by the app itself, so it survives if the WebView storage is lost */
         // «أرسل تسجيل آخر جلسة»: the page hands over one file in pieces (a WebView can neither share nor download it), and Android's own share sheet opens
@@ -498,7 +508,29 @@ public class MainActivity extends Activity {
     static final String UP_DONE = "io.github.ahmedelshewi.musahhih.UPDATE_DONE";
     BroadcastReceiver upReceiver;
 
-    File updateFile() { return new File(getCacheDir(), "musahhih-update.apk"); }
+    File updateFile() { return Quiet.file(this); }
+
+    /** is the program on the screen? (also read by Quiet when no window is left: then it is false) */
+    static volatile boolean visible = false;
+    volatile long idleAt = -1; boolean leftByHand = false;
+
+    @Override
+    protected void onStart() { super.onStart(); visible = true; leftByHand = false; idleAt = -1; Quiet.cancel(this); }
+
+    @Override
+    protected void onStop() {
+        super.onStop(); visible = false;
+        // the screen only went dark: he comes back to this very page, so nothing is installed then
+        android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+        leftByHand = pm == null || pm.isInteractive();
+        planQuiet();
+    }
+
+    /** onStop and the page's word (leaving) come in either order; both are needed */
+    void planQuiet() {
+        if (visible || !leftByHand || idleAt < 0 || pendingFiles != null || pendingMic != null || "dl".equals(upState) || "perm".equals(upState)) return;
+        Quiet.plan(this);
+    }
 
     void download(String url) {
         File part = new File(getCacheDir(), "musahhih-update.part"), done = updateFile();
@@ -527,28 +559,17 @@ public class MainActivity extends Activity {
     /** the downloaded file must be an APK of this same app with a higher build number (the release asset is about 32 KB) */
     void checkApk(File f) throws IOException {
         try (FileInputStream in = new FileInputStream(f)) { byte[] b = new byte[4]; if (in.read(b) != 4 || b[0] != 'P' || b[1] != 'K' || b[2] != 3 || b[3] != 4) throw new IOException("notapk"); }
-        android.content.pm.PackageInfo n = getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
-        if (n == null || !getPackageName().equals(n.packageName)) throw new IOException("notapk");
-        long mine; try { android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0); mine = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : (long) pi.versionCode; } catch (Exception e) { mine = 0; }
-        long theirs = Build.VERSION.SDK_INT >= 28 ? n.getLongVersionCode() : (long) n.versionCode;
-        if (theirs <= mine) throw new IOException("older");
+        long theirs = Quiet.numberOf(this, f);
+        if (theirs <= 0) throw new IOException("notapk");
+        if (theirs <= Quiet.mine(this)) throw new IOException("older");
     }
 
     void install(File f) {
         try {
-            PackageInstaller pi = getPackageManager().getPackageInstaller();
-            PackageInstaller.SessionParams sp = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
-            sp.setAppPackageName(getPackageName());
-            int id = pi.createSession(sp);
-            try (PackageInstaller.Session ss = pi.openSession(id)) {
-                try (InputStream in = new FileInputStream(f); OutputStream out = ss.openWrite("musahhih.apk", 0, f.length())) {
-                    byte[] b = new byte[65536]; int n; while ((n = in.read(b)) > 0) out.write(b, 0, n); ss.fsync(out);
-                }
-                runOnUiThread(this::listenInstall);
-                Intent cb = new Intent(UP_DONE).setPackage(getPackageName());
-                int fl = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
-                ss.commit(PendingIntent.getBroadcast(this, 7, cb, fl).getIntentSender());
-            }
+            runOnUiThread(this::listenInstall);
+            Intent cb = new Intent(UP_DONE).setPackage(getPackageName());
+            int fl = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
+            Quiet.commit(this, f, PendingIntent.getBroadcast(this, 7, cb, fl));
         } catch (Exception e) { upErr = String.valueOf(e.getMessage()); upState = "fail"; }
     }
 
@@ -559,6 +580,7 @@ public class MainActivity extends Activity {
             @Override public void onReceive(Context ctx, Intent it) {
                 int st = it.getIntExtra(PackageInstaller.EXTRA_STATUS, -999);
                 if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                    Quiet.asked(MainActivity.this);
                     Intent confirm = it.getParcelableExtra(Intent.EXTRA_INTENT);
                     if (confirm != null) { confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); try { startActivity(confirm); } catch (Exception e) { upErr = "confirm"; upState = "fail"; } }
                 } else if (st == PackageInstaller.STATUS_SUCCESS) { upState = "idle"; updateFile().delete(); }

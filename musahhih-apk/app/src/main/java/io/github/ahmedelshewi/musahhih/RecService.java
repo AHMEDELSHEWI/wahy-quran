@@ -205,7 +205,7 @@ public class RecService extends Service {
         load(this);
         try {
             Notification n = note();
-            if (Build.VERSION.SDK_INT >= 29) startForeground(NID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC); else startForeground(NID, n);
+            if (Build.VERSION.SDK_INT >= 34) startForeground(NID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE); else if (Build.VERSION.SDK_INT >= 29) startForeground(NID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC); else startForeground(NID, n);
         } catch (Exception e) { stopSelf(); return START_NOT_STICKY; }
         if (i != null && "pause".equals(i.getAction())) { pause(this, true); }
         if (boss == null) {
