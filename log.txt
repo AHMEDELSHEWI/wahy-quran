@@ -1,0 +1,14 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+now 45 MB opens ms                       1235
+now 45 MB turns                          [27,28,27,27]
+now 45 MB program whole on the phone     shell-v987
+now 45 MB told                           ["✓ المحرك جاهز",""]
+now 45 MB engine ready                   true
+now 45 MB store                          {"rec-v1":[0,0,""],"static-v1":[168,15.6,"wasm 3.86, hafs-p.json 3.78, wqf.json 0.57, pages 0.56, open.svg 0.30, boxes-taj.json 0.27, talks.json 0.24, jam.js 0.22"],"shell-v987":[5,1.2,"index.html 0.53,  0.53, amiri-quran.woff# 0.05, mawsua.html 0.04, jadid.json 0.00"],"idb":"model-int8 23.2","est":[40.1,{"caches":16896768,"indexedDB":23176787,"serviceWorkerRegistrations":21040}]}
+now 45 MB engine brought MB so far       ["huggingface.co 0.0","us.aws.cdn.hf.co 23.2"]
+now 45 MB still turns                    44
+now 45 MB without a line, opens ms       633
+now 45 MB second time with a line        [[219,19.8],"model-int8 23.2"]
+now 45 MB engine brought MB in all       ["huggingface.co 0.0","us.aws.cdn.hf.co 23.2"]
+now 45 MB faults                         []
