@@ -7,7 +7,7 @@
 window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWorker&&navigator.serviceWorker.controller), DAY=864e5, HOUR=36e5, EVERY=6*HOUR, BYE='يُثبَّت التحديث الآن. إن أُغلق البرنامج فافتحه من جديد.';
   const get=k=>{ try{ return JSON.parse(localStorage.getItem('mus.jd.'+k)); }catch(e){ return null; } }, set=(k,v)=>{ try{ localStorage.setItem('mus.jd.'+k,JSON.stringify(v)); }catch(e){} };
   const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), mine=()=>{ try{ return +L.appVersion()||0; }catch(e){ return 0; } }, quiet=()=>{ try{ return !!L.quietState&&L.quietState()==='yes'; }catch(e){ return false; } };
-  let U=null, W=null, J={}, lines=[], shown='', offerN=0, busy=false, tried=0, tm=0, last='';
+  let U=null, W=null, J={}, lines=[], shown='', offerN=0, busy=false, tried=0, tm=0, last='', tw=0, twice=false;
   function box(){ if(W) return W; const st=document.createElement('style'), S='env(safe-area-inset-bottom,0px)';
     st.textContent='#jdW{position:fixed;left:0;right:0;bottom:0;height:calc(44px + '+S+');padding:0 10px '+S+';z-index:26;box-sizing:border-box;background:#fff;color:#17402b;display:none;align-items:center;gap:8px;font-size:16.5px;line-height:1.3;font-weight:600}'
       +'body.ui2.imm.calm:not(.live):not(.lsn):not(.asOn):not(.jamon)>#jdW:not([hidden]){display:flex}body:has(#phW:not([hidden]),#mutbox:not([hidden]),#micSay:not([hidden]),#fthB:not([hidden]))>#jdW{display:none!important}'
@@ -26,16 +26,18 @@ window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWo
   document.addEventListener('pointerdown',()=>{ if(shown==='line'&&vis()) setTimeout(gone,60); },true);
   // ---- a newer app
   function offer(){ put('app','تحديث جديد للتطبيق',[['y','ثبِّت الآن',go],['n','لاحقًا',()=>{ set('later',Date.now()); offerN=0; hide(); }]]); }
-  function go(){ if(busy) return; busy=true; clearTimeout(tm); shown='run';
+  function go(){ if(busy) return; busy=true; twice=false; clearTimeout(tm); shown='run';
     if(quiet()){ put('run',BYE); setTimeout(()=>U.start(offerN),1200); } else { put('run','يُنزَّل التحديث…'); U.start(offerN); } }
   // what the updater of index.html says while it works: short words for the strip (the settings panel shows its own, longer ones)
   function say(k,x){ if(!busy) return; last=k; if(k!=='perm'&&k!=='dl') set('perm',0);
     if(k==='dl') put('run','يُنزَّل التحديث: '+AR(x)+'٪');
     else if(k==='perm'){ set('perm',Date.now()); put('run','فعِّل «السماح من هذا المصدر»، ثم ارجع إلى البرنامج.'); }
-    else if(k==='install') put('run',quiet()?BYE:'اضغط «تحديث» في نافذة أندرويد.');
+    else if(k==='install'){ put('run',quiet()?BYE:'اضغط «تحديث» في نافذة أندرويد.'); clearTimeout(tw); tw=setTimeout(still,5000); }
     else if(k==='hand'){ busy=false; put('hand','افتح الملف بعد تنزيله، واضغط «تحديث».',[['n','حسنًا',()=>{ set('later',Date.now()); offerN=0; hide(); }]]); }
     else if(k==='back'){ busy=false; offer(); }
     else { busy=false; put('hand','لم يكتمل التحديث.',[['y','أعد المحاولة',go],['n','لاحقًا',()=>{ set('later',Date.now()); offerN=0; hide(); }]]); } }
+  // Android's answer can be lost in the apps before build 36, and then its question never shows: asked once more by itself, then the button is there again
+  function still(){ if(!busy||last!=='install'||document.visibilityState!=='visible'||!document.hasFocus()) return; if(!twice){ twice=true; U.start(offerN); } else { twice=busy=false; offer(); } }
   async function look(){ if(!L||!U||busy) return; const me=mine()||1;   /* the first apps don't know their number */ tried=Date.now();
     let n=Math.max(+J.app||0,+get('best')||0); if(Date.now()-(+get('asked')||0)>EVERY||n<=me&&Date.now()-(+get('asked')||0)>HOUR){ try{ const b=await U.latest(); set('asked',Date.now()); if(b){ set('best',b.n); n=Math.max(n,b.n); } }catch(e){} }
     if(n<=me) return;

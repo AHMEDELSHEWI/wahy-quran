@@ -585,7 +585,7 @@ public class MainActivity extends Activity {
 
     void install(File f) {
         try {
-            runOnUiThread(this::listenInstall);
+            listenInstall();   // before the file is handed over: put on the screen's thread it could come after Android's answer, which was then lost and no question showed (seen Dec 25 on Android 14 and 17)
             Intent cb = new Intent(UP_DONE).setPackage(getPackageName());
             int fl = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
             Quiet.commit(this, f, PendingIntent.getBroadcast(this, 7, cb, fl));
@@ -593,7 +593,7 @@ public class MainActivity extends Activity {
     }
 
     /** Android answers the install here: its confirm screen is shown, then success (the app restarts) or the reason it failed */
-    void listenInstall() {
+    synchronized void listenInstall() {
         if (upReceiver != null) return;
         upReceiver = new BroadcastReceiver() {
             @Override public void onReceive(Context ctx, Intent it) {
