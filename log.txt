@@ -1,0 +1,10 @@
+ready 157
+kept 4437 [ 'rec-v1', 'static-v1', 'shell-v975' ]
+scripts pageturn.js?v=5,mushafs.js?v=42,tafscan.js?v=118
+names first [1074,1879]
+names again [26,1879]
+names after a new start [19,1879]
+muyassar first [1108,1581]
+muyassar again [26,1581]
+muyassar after a new start [19,1581]
+errors none
