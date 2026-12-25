@@ -1,0 +1,49 @@
+07:16:24 API 37 17 webview 145.0.7632.218
+07:16:28 install 35 Performing Streamed Install
+Success
+07:16:35   ok   app 35 opens 
+07:16:44   ok   no app message while there is none 
+07:16:55   ok   old app: message "تحديث جديد للتطبيقثبِّت الآنلاحقًا"
+07:17:03 finger on ثبِّت الآن
+07:17:03 pressed by script false
+07:17:10 after press فعِّل «السماح من هذا المصدر»، ثم ارجع إلى البرنامج. com.android.settings/.spa.SpaActivity
+07:17:15 after the permission com.google.android.packageinstaller/com.android.packageinstaller.v2.ui.InstallLaunch pid 4508
+07:17:20 Android asks: com.google.android.packageinstaller/com.android.packageinstaller.v2.ui.InstallLaunch Update
+07:17:22   ok   35 -> 36 put in 36
+Warning: Activity not started, its current task has been brought to the front
+07:17:32 line ثُبِّتت النسخة ٣٦ من التطبيق.
+07:17:32   ok   data and page kept 36 ["150","yes",150]
+07:17:32 quietState yes
+07:17:33   ok   brought silently 
+07:17:35   ok   message 
+07:17:36 says يُثبَّت التحديث الآن. إن أُغلق البرنامج فافتحه من جديد.
+07:17:38   ok   36 -> 37 with no question [1632,37]
+07:17:43 opens by itself? io.github.ahmedelshewi.musahhih/.MainActivity pid 5399
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+07:17:43 line ثُبِّتت النسخة ٣٧ من التطبيق.
+07:17:44   ok   data and page kept 37 ["150","yes",150]
+07:17:47   ok   message 
+07:17:48   ok   put off 
+07:17:52   ok   dark screen: nothing planned 
+07:18:00   ok   a window open in the program: nothing planned 
+Warning: Activity not started, its current task has been brought to the front
+07:18:06   FAIL left: planned 
+Warning: Activity not started, its current task has been brought to the front
+07:18:10   ok   back: not planned any more 
+07:18:10   ok   not asked again at opening 
+07:21:28   ok   37 -> 38 by itself [197805,38]
+Warning: Activity not started, its current task has been brought to the front
+07:21:35 line ثُبِّتت النسخة ٣٨ من التطبيق.
+07:21:35   ok   data and page kept 38 ["150","yes",150]
+07:21:53   ok   another key refused [38,"يُثبَّت التحديث الآن. إن أُغلق البرنامج فافتحه من جديد."]
+07:22:13   ok   an older file under a newer number refused [38,"39","تحديث جديد للتطبيقثبِّت الآنلاحقًا"]
+07:22:20   ok   data and page kept offline ["150","yes",150]
+07:22:21 bar offline تحديث جديد للتطبيقثبِّت الآنلاحقًا
+07:22:21 page errors EXC TypeError: Failed to update a ServiceWorker for scope ('http://localhost:8123/wahy-quran/musahhih/') with script ('http://localhost:8123/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script.
+07:22:21 crashes none
+07:22:21 FAILED: 1
+INFO         | Destroyed VkInstance:0x55fda833b000 for application:'' engine:''.
+INFO         | Created VkInstance:0x55fdc49e6000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55fdc49e6000 for application:'' engine:''.
+INFO         | Created VkInstance:0x55fdc5ba4800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55fdc5ba4800 for application:'' engine:''.
