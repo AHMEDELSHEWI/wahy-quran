@@ -165,7 +165,7 @@ window.Tadabbur = (() => {
   const wfoot = () => '<div class="src">كلمات وجدان العلي منقولة من موقع «كلم الطيب»، ومقاطعه من «الطريق إلى الله» وأرشيف الإنترنت بلا إعلانات، وما لا يوجد إلا في يوتيوب يُفتح في تطبيقه. وتحتاج المقاطع إلى الإنترنت. ولا يُذكر عند الآية إلا ما ذكرها هو فيه أو كانت عنوان المقطع.</div>';
   const verAr = v => { const m = String(v).match(/^(\d{4})-(\d\d?)-(\d\d?)/); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) : AR(esc(v)); };
   function foot() { return IDX ? '<div class="src">المصدر: «الموسوعة القرآنية» من مركز أصول، بياناتها ' + (VERSION ? 'بتاريخ ' + verAr(VERSION) + '، ' : '') + 'وفيها ' + AR(TOTAL) + ' وقفة وفائدة لكتّابٍ وكتبٍ مذكورة عند كل وقفة. وتعمل هنا بلا إنترنت بعد أول تنزيل.'
-    + '<br>ولتطبيق «تدارس القرآن» وقفاتٌ أخرى يكتبها قرّاؤه ولا يتيح نسخها، فيمكنك فتحه من هنا: <a target="_blank" rel="noopener" href="' + tadarusLink() + '">تطبيق تدارس القرآن</a>.</div>' : ''; }
+    + '<br>ولتطبيق «تدارس القرآن» وقفاتٌ أخرى يكتبها قرّاؤه ولا يتيح نسخها، فيمكنك فتحه من هنا: <a target="_blank" rel="noopener" style="color:#17603a" href="' + tadarusLink() + '">تطبيق تدارس القرآن</a>.</div>' : ''; }
   function setMine(a, v) { try { if (window.Adawat && Adawat.setNote) Adawat.setNote(a, v); else { const M = LS.get('mus.marks', {}), k = a.s + ':' + a.a; M[k] = Object.assign(M[k] || { t: Date.now() }, { note: v.trim(), t: Date.now() }); LS.set('mus.marks', M); } } catch (er) {} }
   function keepMine() { const t = document.getElementById('tdbMine'), a = t && C().idx()[t.dataset.ak]; if (a && t.value.trim() !== ((LS.get('mus.marks', {})[t.dataset.ak] || {}).note || '').trim()) setMine(a, t.value); }
   function mine(a) { const M = LS.get('mus.marks', {}), o = M[a.s + ':' + a.a] || {};
@@ -205,7 +205,7 @@ window.Tadabbur = (() => {
     if (!IDX) { b.innerHTML = '<div class="small" id="tdbLd">جارٍ تنزيل الوقفات أول مرة (نحو ١٠ ميغابايت)، ثم تبقى على جهازك وتعمل بلا إنترنت…</div>'; show(d);
       try { await load(t => { const x = document.getElementById('tdbLd'); if (x) x.textContent = t; }); } catch (e) { bad = e || 1; } if (CUR || !d.open || !document.getElementById('tdbLd')) return; }
     const p = c.page(), A = c.ayahsOfPage(p).filter(a => a.s > 0);
-    let h = (bad ? failBox(bad) : '<div class="row"><input type="search" id="tdbQ" placeholder="ابحث في الوقفات كلها (مثل: الصبر، الدعاء، الأم)"><button class="sec" type="button" data-t="find">ابحث</button></div><div id="tdbR"></div>') + '<div id="tdbL"><div class="row two2">' + (WJ.size ? '<button class="sec" type="button" data-t="wij">تدبرات وجدان العلي ومقاطعه (' + AYN(WJ.size) + ')</button>' : '')
+    let h = (bad ? failBox(bad) : '<div class="row"><input type="search" id="tdbQ" placeholder="ابحث في الوقفات، مثل: الصبر" aria-label="ابحث في الوقفات كلها"><button class="sec" type="button" data-t="find">ابحث</button></div><div id="tdbR"></div>') + '<div id="tdbL"><div class="row two2">' + (WJ.size ? '<button class="sec" type="button" data-t="wij">تدبرات وجدان العلي ومقاطعه (' + AYN(WJ.size) + ')</button>' : '')
       + (window.Munim ? '<button class="sec" type="button" data-t="mun">دروس د. أحمد عبد المنعم</button>' : '') + '</div>'
       + part('tdbA', 'آيات الصفحة ' + AR(p) + (A.length > 8 ? '، وعدد وقفات كل آية' : ''), 1);
     /* كل قائمة في شاشة واحدة: الآيات الكثيرة في عمودين، وما زاد فبزر «التالية» */
