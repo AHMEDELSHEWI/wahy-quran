@@ -1,0 +1,8 @@
+old kept after 1738 shell-v973
+new kept after 6 shell-v974
+  ok   page kept 
+  ok   his mark kept, with its delete sign 
+  ok   and it goes 
+  ok   the page stands between the bars [2,0,702.96875,709]
+errors: none
+FAILED: 0
