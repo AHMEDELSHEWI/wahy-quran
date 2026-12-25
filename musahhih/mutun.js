@@ -44,7 +44,7 @@ const newMem=()=>({box:0,due:Date.now()+DAY,at:Date.now()});
 
 // ---------- النصوص ----------
 const MT={};
-async function load(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=5'); if(!r.ok) throw new Error('http '+r.status);
+async function load(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=6'); if(!r.ok) throw new Error('http '+r.status);
   const j=await r.json(); let n=0; j.flat=[]; j.chapters.forEach((c,ci)=>{ c.t=String(c.t).replace(/\s*\([٠-٩0-9]+\)\s*/g,' ').replace(/\s+:\s+/,'، ').replace(/^\s*[ًٌٍَُِّْ]+/,'').trim(); c.from=n+1; c.b.forEach(b=>{ n++; j.flat.push(j.img?{n,ci,s:'',a:'',im:b}:{n,ci,s:b[0],a:b[1]}); }); c.to=n; }); return MT[k]=j; }
 let EN=null; const loadEn=()=>EN?Promise.resolve(EN):fetch('data/mutun-en.json?v=1').then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>EN=j);
 const hasEn=k=>k==='tuhfa'||k==='jazariyya'||k==='khaqaniyya';

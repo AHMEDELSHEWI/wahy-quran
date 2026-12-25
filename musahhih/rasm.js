@@ -90,7 +90,7 @@
   const clus = w => { const C = []; for (const c of w) { if (C.length && !LET.test(c)) C[C.length - 1] += c; else C.push(c); } return C; };
   // hit(كلمة): أتُلوَّن الكلمة كلها (الكلمة التي فُتحت لوحتها)؟
   function verseHTML(V, esc, hit) { return V.map(([w, r, nl]) => { let n = -1; const h = clus(w).map(c => { if (LET.test(c[0]) && c[0] !== '\u0640') n++; return r >= 0 && n === r ? '<b class="rz">' + esc(c) + '</b>' : esc(c); }).join(''); return (nl === 1 ? '<br>' : nl === 2 ? '<br>' : ' ') + (hit && hit(w) ? '<mark>' + h + '</mark>' : h); }).join('').trim(); }
-  let MT = null, MI = null; const matns = () => MT || (MT = Promise.all(['durrah', 'shatibiyya', 'tayyiba'].map(k => fetch('data/mutun/' + k + '.json?v=5').then(r => { if (!r.ok) throw new Error(k); return r.json(); }))).then(M => MI = index(M)).catch(e => { MT = null; throw e; }));
+  let MT = null, MI = null; const matns = () => MT || (MT = Promise.all(['durrah', 'shatibiyya', 'tayyiba'].map(k => fetch('data/mutun/' + k + '.json?v=6').then(r => { if (!r.ok) throw new Error(k); return r.json(); }))).then(M => MI = index(M)).catch(e => { MT = null; throw e; }));
   // نص الشاهد للعرض (HTML): من المتن إن كان بلا تشكيل، وإلا كما هو. وإذا لم يكن المتن حاضرًا بعدُ كُتب كما هو ثم بُدِّل في موضعه حين يحضر.
   // word: الكلمة التي يشهد لها البيت، تُلوَّن فيه
   const plain = (s, esc, word) => String(s).split(/\s*(?:\.\.\.|…)\s*/).filter(Boolean).map(x => word && G.WordRules ? G.WordRules.mark(x, word, esc) : esc(x)).join('<br>');

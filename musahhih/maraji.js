@@ -43,7 +43,7 @@ async function inside(b,q){ const k=b[0]+'|'+b[1]+'|'+q; if(MEM.has(k)) return M
   const L=await Promise.all(D.map(d=>get(d).catch(()=>get(d,1)))); L.forEach((j,i)=>{ for(const m of (j&&j.matches)||[]){ const p=m.par&&m.par[0]; if(!p) continue; out.push({v:i,p:p.page,t:m.text||'',W:p.page_width,H:p.page_height,x:(p.boxes||[]).filter(o=>o.r>o.l).map(o=>[o.l,o.t,o.r,o.b,o.page==null?p.page:o.page])}); } });
   MEM.set(k,out); if(MEM.size>160) MEM.delete(MEM.keys().next().value); return out; }
 // ---------- the poems ----------
-const MX={}; const matn=k=>MX[k]||(MX[k]=fetch('data/mutun/'+k+'.json?v=5').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({n:L.length+1,b,c:c.t,z:' '+nz(b[0]+' '+b[1])+' '}))); return L; }).catch(e=>{ delete MX[k]; throw e; }));
+const MX={}; const matn=k=>MX[k]||(MX[k]=fetch('data/mutun/'+k+'.json?v=6').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({n:L.length+1,b,c:c.t,z:' '+nz(b[0]+' '+b[1])+' '}))); return L; }).catch(e=>{ delete MX[k]; throw e; }));
 async function inMatn(k,v){ const L=await matn(k), z=nz(v), W=z.split(' ').filter(w=>w.length>1); if(!z) return []; const w1=W.length===1?W[0].replace(/^ال(?=.{3})/,''):''; return L.filter(x=>w1?(w1.length<4?new RegExp(' (?:و|ف|ب|ل|ك)?(?:ال|لل)?'+w1+' ').test(x.z):x.z.includes(w1)):x.z.includes(z)); }
 // ---------- a page of the book, with the words marked on it ----------
 let WN=null, cur=null;
