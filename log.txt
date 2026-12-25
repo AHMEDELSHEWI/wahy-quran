@@ -1,0 +1,59 @@
+== shuba open 109
+ok   touch reaches its word shuba {"n":133,"b1":0}
+ok   panel shows the riwaya word {"b2":0}
+
+== qalun open 6
+ok   touch reaches its word qalun {"n":133,"b1":0}
+ok   panel shows the riwaya word {"b2":0}
+
+1:1:0 → «بِسْمِ» — سورة الفاتحة، البسملة (وهي الآية ١ بعدّ حفص)
+1:2:0 → «ٱلْحَمْدُ» — سورة الفاتحة، الآية ١ (وبعدّ حفص ٢)
+2:255:0 → «ٱللَّهُ» — سورة البقرة، الآية ٢٥٣ (وبعدّ حفص ٢٥٥)
+2:255:20 → «ذَا» — سورة البقرة، الآية ٢٥٤ (وبعدّ حفص ٢٥٥)
+106:4:0 → «ٱلَّذِىٓ» — سورة قريش، الآية ٤
+106:4:4 → «وَءَامَنَهُم» — سورة قريش، الآية ٥ (وبعدّ حفص ٤)
+2:1:0 → «الٓمٓ» — سورة البقرة، الآية ١
+MARKS العلامات والملاحظات | إغلاق | آيتان، مرتبة بترتيب المصحف. | ★ سورة البقرة، الآية ٢٥٤ (وبعدّ حفص ٢٥٥)، صفحة ٤٢ | ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُ لَا تَأۡخُذُهُۥ سِنَةٞ وَلَا نَوۡمٞ لَّهُۥ مَا فِي … | ★ سورة الكهف، الآية ٥٩ (وبعدّ حفص ٦٠)، صفحة ٣٠٠ | وَإِذۡ قَالَ مُوسَىٰ لِفَتَىٰهُ لَآ أَبۡرَحُ حَتَّىٰٓ أَبۡلُغَ مَجۡمَعَ ٱلۡبَحۡرَيۡنِ أَوۡ أَمۡضِيَ حُقُبٗا | صدِّر العلامات وال
+SEARCH البحث في المصحف | إغلاق | اللفظ | الجذر | المعنى | اسأل | المراجع | يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.
+ERR Error: TypeError: Cannot read properties of null (reading 'click')
+    at eval (eval at window.__x (:872:15), <anonymous>:1:45)
+    at window.__x (<anonymous>:872:15)
+    at <anonymous>:1:27
+    at <anonymous>:1:90 in __x("(document.querySelector('#adwSrch [data-k]').click())")
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fahs/b/cdp.js:17:187)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/b/taps.js:14:220
+r2b-360 3 started, then pressed again 30 ms later to stop {"live":true,"starting":false,"fab":"fab on","heard":4.7,"lst":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","say":""}
+r2b-360 3b listening, then a double tap 350 ms apart to stop: sessions opened again 0 {"live":false,"starting":false,"fab":"fab","heard":0,"lst":"توقّف التسميع.","say":""}
+r2b-360 10 the microphone opened but its sound could not be taken {"live":true,"starting":false,"fab":"fab","heard":0,"lst":"توقّف التسميع.","say":""} mic track left open live
+r2b-360 10b pressed again {"live":false,"starting":false,"fab":"fab","heard":0,"lst":"توقّف التسميع.","say":""}
+r2b-360 9 streak before null
+r2b-360 9 after 66 s of silence: streak null {"20812":{"t":70,"a":0,"l":0,"p":[]}}
+r2b-360 9 says ٠ أيام متتالية
+r2b-360 LOGS EXC Error: no worklet
+    at Engine.capture (eval at window.__x (:872:15), <anonymous>:1:70)
+    at startLive0 (<anonymous>:2158:31)
+    at async startLive (<anonymous>:2130:91) @:0:69
+(page) page {"none":1}
+ok   wird {"id":"hmD","box":[494,785],"over":[],"cut":[],"out":[],"small":0}
+ok   wird الحصاد {"id":"hmD","box":[229,785],"over":[],"cut":[],"out":[],"small":0}
+ok   wird الأوسمة {"id":"hmD","box":[137,785],"over":[],"cut":[],"out":[],"small":0}
+ok   wird طلابي وأسرتي {"id":"hmD","box":[422,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log السابقة {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log الصفحات {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log الجلسات {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+TILES 30 تسميع بلا لمس | وضع التسميع | التسميع المباشر | عند الخطأ | صحِّح تسجيلًا | خطة الحفظ والمراجعة | اختبار الحفظ | أخطاء الصفحة | ضوابط المتشابهات | العلامات والملاحظات | الاستماع والتكرار | الإذاعات والقرّاء | دروس الصفحة | جمع القراءات | متون التجويد والقراءات | معاني الكلمات | وقفات وتدبر | الموسوعة الموجزة | موضوعات السور | البحث بالجذر | ملفات كتبي | المكتبة الوقفية | تلاوات دون إنترنت | نزِّل كل شيء | العمل دون إنترنت | تلوين المتشابهات | تحديث البرنامج | محرّك السماع | اختبر هاتفك | أرسل آخر جلسة
+ok   t18 موضوعات السور {"id":"mwD","box":[53,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t19 البحث بالجذر {"id":"adwSrch","box":[394,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t20 ملفات كتبي {"id":"mbZ","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t21 المكتبة الوقفية {"id":"wqD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t22 تلاوات دون إنترنت {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":25}
+ok   t23 نزِّل كل شيء {"id":"kuD","box":[583,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t24 العمل دون إنترنت {"id":"toolsD","box":[453,785],"over":[],"cut":[],"out":[],"small":0}
+(page) t25 تلوين المتشابهات {"none":1}
+ok   t26 تحديث البرنامج {"id":"toolsD","box":[542,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t27 محرّك السماع {"id":"toolsD","box":[537,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t28 اختبر هاتفك {"id":"phD","box":[599,785],"over":[],"cut":[],"out":[],"small":0}
+(page) t29 أرسل آخر جلسة {"none":1}
+errors: none
+FAILED: 0 of 21
