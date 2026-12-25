@@ -1,0 +1,122 @@
+diff --git a/musahhih/adawat.js b/musahhih/adawat.js
+index 3b9ac16..5c653ee 100644
+--- a/musahhih/adawat.js
++++ b/musahhih/adawat.js
+@@ -108,7 +108,7 @@ const noYa=w=>soft(nw(w)).replace(/ي$/,''); let NS3=null; function indexYa(){ r
+ // الكلمة نفسها بألفاتها، لا ما يوافقها بعد حذف الألف: «قال» غير «قُلْ»، و«كتاب» غير «كُتِبَ»
+ const hmz=w=>(w.match(/[أإ]/g)||[]).join(''), KW=new Map(), keys=w=>{ let k=KW.get(w); if(!k){ const t=(isT(w)?rasm(w):w).replace(/ىٰ/g,'ى'); KW.set(w,k=[t.replace(/وٰ/g,'ا'),t.replace(/\u0670/g,'')].map(s=>[fold(s),fold(s.replace(/\u064B[\u06D6-\u06ED]*ا(?=[\u06D6-\u06ED]*$)/,''))])); k.push(hmz(w)); } return k; };
+ function search(q){ q=q.trim(); const one=!/\s/.test(q), HZ=/[ءأإآؤئ]/, N=(t,f)=>t.trim().split(/\s+/).map(w=>f(w)).join('');
+-  const run=(t,strict)=>{ const S=find(N(t,norm),index(),one); if(HZ.test(t)&&(S.n||strict)) return S; const T=find(soft(N(t,norm)),indexSoft(),one); return T.n>S.n?T:S; };
++  const run=(t,strict)=>{ const S=find(N(t,norm),index(),one); if(HZ.test(t)&&(S.n||strict)) return S; const T=find(soft(N(t,norm)),indexSoft(),one); return T.n>S.n||T.full>S.full?T:S; };
+   const join=(S,T,ok)=>{ if(!S.n) return T; const M=new Map(S.list.map(x=>[x.a,x])); let ch=0; for(const x of T.list) if(ok(x)){ const m=M.get(x.a); if(!m||(x.rk||0)>(m.rk||0)){ M.set(x.a,x); ch=1; } const o=M.get(x.a); for(const y of [m,x]) if(y&&y!==o) y.ws.forEach(w=>o.ws.add(w)); } if(!ch) return S;
+     const L=[...M.values()].sort((x,y)=>(y.rk||0)-(x.rk||0)||x.a.s-y.a.s||x.a.a-y.a.a); return {n:L.length,full:L.filter(x=>x.rk===2).length,list:L}; };
+   q=q.replace(/(^|\s)([وفبلك]{0,2})شئ(?=\s|$)/g,'$1$2شيء').replace(/ىء/g,'يء'); let S=run(q);
+@@ -347,7 +347,7 @@ function mutLabel(){ const b=document.getElementById('adwMu'); if(b){ const t=b.
+ function toggleMut(){ MUT.on=!MUT.on; LS.set('mus.mutOn',MUT.on); mutLabel(); if(MUT.on){ loadDaw(); toast('الكلمات البنفسجية تشترك مع آيات أخرى في لفظها. اضغط مطوَّلًا على الكلمة، ثم «افتح الآية كلها»، لترى مواضعها وضابطها.'); } ensureX(); C().redraw(); }
+ (function bootX(){ let n=0; const t=setInterval(()=>{ const c=window.MushafCtx; if(c&&c.setX&&c.ayat&&c.ayat()&&c.ayat().length){ clearInterval(t); mutLabel(); if(MUT.on){ loadDaw(); ensureX(); c.redraw(); } } else if(++n>240) clearInterval(t); },500); })();
+ function stopListen(){ if(LP){ LP.stop=true; clearTimeout(LP.gapT); cancelAnimationFrame(LP.raf); try{ LP.au.pause(); }catch(e){} LP=null; } if(LW){ LW=null; try{ C().redraw(); }catch(e){} } const el=document.getElementById('lsbar'); if(el) el.hidden=true; wake(false); }
+-function startListen(list,o){ stopListen(); if(window.hush) hush('listen'); if(!list.length) return; const c=C(); const au=new Audio(); au.preload='auto';
++function startListen(list,o){ stopListen(); try{ if(C().isLive()) C().stopLive(); }catch(e){} if(window.hush) hush('listen'); if(!list.length) return; const c=C(); const au=new Audio(); au.preload='auto';
+   const r=REC.find(x=>x[0]===o.rec)||REC[0], isE=r[0].startsWith('e:'), parts=r[0].split(':');
+   LP={au,stop:false,paused:false,gapT:0}; const me=LP; wake(true); ensureX();
+   const rid=isE?parts[1]:'mq:'+parts[1];
+@@ -362,8 +362,8 @@ function startListen(list,o){ stopListen(); if(window.hush) hush('listen'); if(!
+   const label=a=>name(a.s)+' '+AR(a.a)+(o.rep>1?' — '+AR(k+1)+' من '+AR(o.rep):'')+(o.all>1?' (الدورة '+AR(pass+1)+')':'');
+   const mark=a=>{ follow(a); c.select(a,true); lsBar(label(a)); };
+   async function src(a){ if(isE) return {url:'https://everyayah.com/data/'+parts[1]+'/'+p3(a.s)+p3(a.a)+'.mp3'};
+-    const T=await timing(parts[1],a.s); const t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===a.a); if(!t) throw new Error('t');
+-    const s0=(t.start_time!=null?t.start_time:t.startTime)/1000, e0=(t.end_time!=null?t.end_time:t.endTime)/1000;
++    const T=await timing(parts[1],a.s), [n0,n1]=await window.AyahShare.inRiw(r[2],a.s,a.a), t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===n0), tz=(Array.isArray(T)?T:[]).find(x=>+x.ayah===n1)||t; if(!t) throw new Error('t');
++    const s0=(t.start_time!=null?t.start_time:t.startTime)/1000, e0=(tz.end_time!=null?tz.end_time:tz.endTime)/1000;
+     const u='https://cdn.mp3quran.net/audio/'+parts[2]+'/'+p3(a.s)+'.mp3'; return {url:window.Rec?await Rec.real(u):u,t0:Math.max(0,s0-0.1),t1:e0+0.15}; }   // the copy saved on the device, when there is one (recit.js)
+   function playOne(a,done){ if(me.stop) return; src(a).then(S=>{ if(me.stop) return; mark(a);
+       const begin=()=>{ au.playbackRate=o.sp; au.play().catch(()=>{ lsBar('اضغط ▶ للمتابعة'); lsPP(0); }); };
+diff --git a/musahhih/fawaid.js b/musahhih/fawaid.js
+index bf8fe45..f805564 100644
+--- a/musahhih/fawaid.js
++++ b/musahhih/fawaid.js
+@@ -305,18 +305,19 @@ const NEVER=/ياسر\s*الدوسري|ديبان/;   // قاعدته: لا تُ
+ const FIXED=[{name:'إذاعة القرآن الكريم من القاهرة',short:'القاهرة',url:'https://stream.radiojar.com/8s5u5tpdtwzuv',sub:'البث المباشر للإذاعة المصرية'},
+   {name:'إذاعة القرآن الكريم من السعودية',short:'السعودية',url:'https://stream.radiojar.com/0tpy1h0kxtzuv',sub:'البث المباشر، كما في قائمة mp3quran.net'}];
+ let AU=null, NOW=null;
++function toggle(){ if(!AU||!NOW) return; if(!AU.paused&&!AU.error){ AU.pause(); return; } if(AU.error||NOW.k&&NOW.k.live){ AU.src=NOW.real; } AU.play().catch(()=>{}); }
+ function player(){ if(AU) return AU; style(); AU=new Audio(); AU.preload='none';
+   const bar=document.createElement('div'); bar.className='fwbar'; bar.id='fwBar'; bar.hidden=true;
+   bar.innerHTML='<span class="ic0"></span><span class="t"><b id="fwT"></b><small><i class="eq" aria-hidden="true"><u></u><u></u><u></u></i><span id="fwS" role="status"></span></small></span><button id="fwPP" class="pp" aria-label="إيقاف مؤقت">'+RZ('pause','',22)+'</button><button id="fwX" aria-label="إيقاف">'+RZ('stop','',20)+'</button>'; document.body.appendChild(bar);
+   const say=(t,on)=>{ bar.querySelector('#fwS').textContent=t; bar.classList.toggle('run',!!on); };
+   const pp=bar.querySelector('#fwPP');
+-  pp.onclick=()=>{ if(AU.paused) AU.play().catch(()=>{}); else AU.pause(); };
++  pp.onclick=()=>toggle();
+   bar.querySelector('#fwX').onclick=()=>{ AU.pause(); AU.removeAttribute('src'); AU.load(); NOW=null; bar.hidden=true; mark(); place(); };
+   AU.addEventListener('play',()=>{ pp.innerHTML=RZ('pause','',22); pp.setAttribute('aria-label','إيقاف مؤقت'); say('جارٍ التحميل…'); mark(); }); AU.addEventListener('pause',()=>{ pp.innerHTML=RZ('play','',22); pp.setAttribute('aria-label','متابعة'); if(NOW) say('متوقف مؤقتًا'); mark(); });
+   AU.addEventListener('waiting',()=>{ if(NOW) say('جارٍ التحميل…'); });
+   AU.addEventListener('playing',()=>{ if(NOW) say(NOW.k&&NOW.k.live?'مباشر الآن':'يعمل الآن',1); });
+   AU.addEventListener('error',()=>{ if(NOW&&NOW.real!==NOW.url){ NOW.real=NOW.url; AU.src=NOW.url; AU.play().catch(()=>{}); return; }   // a saved copy that cannot be read: from the source
+-    if(NOW) say('تعذّر التشغيل الآن'); });
++    if(NOW){ say('تعذّر التشغيل. اضغط ▶ لإعادة المحاولة'); pp.innerHTML=RZ('play','',22); pp.setAttribute('aria-label','إعادة المحاولة'); mark(); } });
+   AU.addEventListener('ended',()=>{ if(NOW&&NOW.next) NOW.next(); });
+   return AU; }
+ // شريط التشغيل داخل الورقة المفتوحة، وإلا اختفى وراءها، ثم يعود إلى الصفحة
+@@ -325,11 +326,11 @@ function place(){ const bar=document.getElementById('fwBar'), d=document.getElem
+   if(d){ let z=d.querySelector(':scope>.fwIdle'); if(!z){ z=document.createElement('div'); z.className='fwIdle'; z.innerHTML=RZ('play','listen',20)+'<span>اضغط اسمًا لتسمعه، ويظهر هنا ما يعمل.</span>'; } d.append(z); z.hidden=!bar.hidden; } }   // مكانه محفوظ أسفل الورقة ولو لم يعمل شيء، فلا تتحرك القائمة حين يبدأ الصوت
+ const fit=(d,k)=>{ if(d){ d.classList.toggle('fit',!!k); d.classList.toggle('su',k==='su'); d.classList.toggle('aud',k==='aud'); } };   // aud: الإذاعات والقرّاء، قائمة تملأ ما بقي من الشاشة ولا تُمرَّر
+ const RZ=(n,k,z)=>window.Rmz?Rmz.svg(n,k,z):'', RC1=(n,k,z)=>window.Rmz?Rmz.chip(n,k,z):'', RL=(t,k)=>window.Rmz?Rmz.lab(esc(t),k):esc(t);
+-function play(url,title,next,real,k){ const a=player(); try{ window.Adawat&&Adawat.stopListen&&Adawat.stopListen(); }catch(e){}
++function play(url,title,next,real,k){ const a=player(); try{ if(C().isLive()) C().stopLive(); }catch(e){} try{ window.Adawat&&Adawat.stopListen&&Adawat.stopListen(); }catch(e){}
+   k=k||{ic:'reciters',kind:'listen'}; NOW={url,title,next,real:real||url,k}; a.src=NOW.real; a.play().catch(()=>{}); const bar=document.getElementById('fwBar'); place(); bar.hidden=false; place(); bar.querySelector('#fwT').textContent=title; bar.querySelector('#fwS').textContent='جارٍ التحميل…'; bar.classList.remove('run'); bar.querySelector('.ic0').innerHTML=RC1(k.ic,k.kind,36);
+   try{ if('mediaSession' in navigator){ navigator.mediaSession.metadata=new MediaMetadata({title,artist:'مُصحّح التلاوة'}); } }catch(e){} mark(); }
+ function mark(){ document.querySelectorAll('.fw .rad[data-u]').forEach(r=>{ const on=NOW&&NOW.url===r.dataset.u; r.classList.toggle('on',!!on); });
+-  document.querySelectorAll('.fw [data-ru]').forEach(r=>{ const on=!!(NOW&&NOW.url===r.dataset.ru), go=on&&AU&&!AU.paused; r.classList.toggle('on',on); r.setAttribute('aria-pressed',String(on)); const g=r.querySelector('.rqg'); if(g&&g.dataset.n!==(go?'pause':'play')){ g.dataset.n=go?'pause':'play'; g.innerHTML=RZ(g.dataset.n,'',16); } }); }
++  document.querySelectorAll('.fw [data-ru]').forEach(r=>{ const on=!!(NOW&&NOW.url===r.dataset.ru), go=on&&AU&&!AU.paused&&!AU.error; r.classList.toggle('on',on); r.setAttribute('aria-pressed',String(on)); const g=r.querySelector('.rqg'); if(g&&g.dataset.n!==(go?'pause':'play')){ g.dataset.n=go?'pause':'play'; g.innerHTML=RZ(g.dataset.n,'',16); } }); }
+ let RADIOS=null, RECS=null;
+ // إذاعات ليست قرآنًا (حديث وسيرة وفتاوى وأذكار) تُترك، لأن البرنامج للقرآن وحده
+ const NOTQ=/(الفلبينية|باللغة|الفتاوى|السيرة|صحيح مسلم|صحيح البخاري|قصص الأنبياء|رياض الصالحين|الشمائل|الاختيارات الفقهية|فضل شهر|حياة الصحابة|أذكار|تكبيرات)/;
+@@ -377,7 +378,7 @@ function sheikhs(L,G,pill){ const E=[...G].map(([n,x])=>'<div class="as"><b>'+es
+ const groupN=X=>{ const G=new Map(); for(const x of X) (G.get(x.n)||G.set(x.n,[]).get(x.n)).push(x); return new Map([...G].sort((a,b)=>rankN(a[0])-rankN(b[0]))); };
+ const KI={mur:['murattal','listen'],muj:['mujawwad','listen'],mlm:['teacher','listen'],riw:['riwaya','qiraat']};
+ let reT=0; addEventListener('resize',()=>{ clearTimeout(reT); reT=setTimeout(()=>{ const d=document.getElementById('fwAudio'), L=d&&d.open&&d.classList.contains('aud')&&d.querySelector('.alist'); if(L&&L._re) L._re(); },250); });
+-const pressPlay=e=>{ const r=e.target.closest('[data-ru]'); if(!r) return false; if(NOW&&NOW.url===r.dataset.ru){ AU.paused?AU.play().catch(()=>{}):AU.pause(); return true; } const k=KN[r.dataset.rk]||KN.mur; play(r.dataset.ru,r.dataset.rn,null,null,r.dataset.rk==='off'?{ic:'tower',kind:'listen',live:1}:{ic:r.dataset.rk==='top'?'reciters':k[0],kind:k[1],live:1}); return true; };
++const pressPlay=e=>{ const r=e.target.closest('[data-ru]'); if(!r) return false; if(NOW&&NOW.url===r.dataset.ru){ toggle(); return true; } const k=KN[r.dataset.rk]||KN.mur; play(r.dataset.ru,r.dataset.rn,null,null,r.dataset.rk==='off'?{ic:'tower',kind:'listen',live:1}:{ic:r.dataset.rk==='top'?'reciters':k[0],kind:k[1],live:1}); return true; };
+ async function radios(tb){ tb.innerHTML='<div class="aof">'+FIXED.map(r=>'<button type="button" class="ao" data-ru="'+esc(r.url)+'" data-rn="'+esc(r.name)+'" data-rk="off">'+RC1('tower',null,40)+'<span class="n">'+esc(r.short)+'<small>القرآن الكريم</small></span><i class="rqg" data-n="play">'+RZ('play','',16)+'</i></button>').join('')+'</div>'
+     +'<label class="rqs">'+RZ('search','app',20)+'<input type="search" id="fwRq" placeholder="ابحث باسم القارئ أو الإذاعة" aria-label="ابحث باسم القارئ أو الإذاعة"></label><div class="akw"></div><div class="alist" id="fwRl"><div class="small">جارٍ التحميل…</div></div>';
+   const L=tb.querySelector('#fwRl'), q=tb.querySelector('#fwRq'), W=tb.querySelector('.akw'); let kn=LS.get('mus.fwKn','top');
+diff --git a/musahhih/index.html b/musahhih/index.html
+index f11bcc5..eb6fc2f 100644
+--- a/musahhih/index.html
++++ b/musahhih/index.html
+@@ -730,8 +730,8 @@ const Cmp=(()=>{ const USER=new Map(), CACHE=new Map(); let lastEnd=0, player=nu
+   const AYT=new Map(), aytUrl=(rec,s)=>rec.startsWith('tb:')?'https://storage.cms.itqan.dev/media/uploads/assets/'+rec.slice(3)+'/recitations/'+p3(s)+'.mp3':'https://cdn.mp3quran.net/audio/'+recOf(rec)[4]+'/'+p3(s)+'.mp3';
+   async function aytAyah(a,rec){ if(!AYT.has(rec)){ const r=await fetch('data/ayt/'+rec.replace(/[:r]/g,'')+'.json?v=2'); if(!r.ok) throw new Error('مواضع الآيات غير متاحة'); AYT.set(rec,await r.json()); } const t=(AYT.get(rec)[a.s]||[])[a.a-1]; if(!t) throw new Error('الآية غير متاحة في هذا التسجيل');
+     const st=t[0]/1000, en=t[1]/1000, url=aytUrl(rec,a.s), m=await mp3Map(url), c0=Math.max(0,st-0.3), u=await rng(url,byteAt(m,c0),byteAt(m,en+0.3)), x=await decode16(u.buffer.slice(0)), s0=Math.round((st-c0)*16000); if(window.Rec) Rec.real(url); return {url,x:x.slice(s0,s0+Math.round((en-st)*16000)),off:st,end:en}; }
+-  async function mqAyah(a,id){ const folder=MQ[id]; const T=await mqTiming(a.s,id); const t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===a.a); if(!t) throw new Error('توقيت الآية غير متاح');
+-    const st=(t.start_time!=null?t.start_time:t.startTime)/1000, en=(t.end_time!=null?t.end_time:t.endTime)/1000, url='https://cdn.mp3quran.net/audio/'+folder+'/'+p3(a.s)+'.mp3';
++  async function mqAyah(a,id){ const folder=MQ[id]; const T=await mqTiming(a.s,id), [n0,n1]=await AyahShare.inRiw(recRiwOf('mq:'+id),a.s,a.a), at=n=>(Array.isArray(T)?T:[]).find(x=>+x.ayah===n), t=at(n0), tz=at(n1)||t; if(!t) throw new Error('توقيت الآية غير متاح');
++    const st=(t.start_time!=null?t.start_time:t.startTime)/1000, en=(tz.end_time!=null?tz.end_time:tz.endTime)/1000, url='https://cdn.mp3quran.net/audio/'+folder+'/'+p3(a.s)+'.mp3';
+     const m=await mp3Map(url), c0=Math.max(0,st-1.0), b0=byteAt(m,c0), b1=byteAt(m,en+0.7); const u=await rng(url,b0,b1);
+     const x=await decode16(u.buffer.slice(0));
+     // the site's ayah times can be a little off: move each cut to the nearest pause in the voice
+diff --git a/musahhih/morph.js b/musahhih/morph.js
+index 17b9482..4898296 100644
+--- a/musahhih/morph.js
++++ b/musahhih/morph.js
+@@ -114,6 +114,7 @@ function ixR(db,i){ db.ix=db.ix||[]; if(db.ix[i]) return db.ix[i]; const f=LV[i]
+   for(const [,A] of db.W) for(const wd of A){ if(!wd) continue; const r=wd.root?rk(wd.root):''; for(const t of new Set([f(wd.form),f(wd.lem)])){ if(!t) continue; let e=M.get(t); if(!e) M.set(t,e=new Map()); e.set(r,(e.get(r)||0)+1); if(!r&&!e.pos) e.pos=wd.pos; } } return M; }
+ // جذور كلمة كُتبت: {r:[الجذور]} أو {lv,t,pos} لما لا جذر له، أو null
+ function rootsFor(db,qs){ if(!sk(qs)) return null; if(db.roots.has(rk(qs))) return {r:[rk(qs)]};
++  const nl=sk(qs).replace(/^[وف]?[بك]?ال(?=..)|^[وف]?لل(?=..)/,''); if(nl!==sk(qs)&&!ixR(db,0).get(LV[0](qs))){ const r=rootsFor(db,nl); if(r) return r; }
+   for(let i=0;i<LV.length;i++){ const t=LV[i](qs), e=t&&ixR(db,i).get(t); if(!e) continue; const bare=e.get('')||0, L=[...e].filter(x=>x[0]).sort((x,y)=>y[1]-x[1]);
+     return bare>L.reduce((s,x)=>s+x[1],0)?{lv:i,t,pos:POS[e.pos]||''}:{r:L.map(x=>x[0])}; }      // أكثرها بلا جذر: اسم علم أو حرف أو ضمير
+   return null; }
+diff --git a/musahhih/ui2.js b/musahhih/ui2.js
+index 318b336..09bd9e6 100644
+--- a/musahhih/ui2.js
++++ b/musahhih/ui2.js
+@@ -240,7 +240,7 @@ window.UI2.slider=o=>{ const w=document.createElement('div'); w.className='pslid
+ const SD=$('setD'), TD=$('toolsD');
+ function sopA(){ const D=$('setD'); if(D) D.querySelectorAll(':scope>.panel>h2').forEach(h=>{ h.setAttribute('role','button'); h.tabIndex=0; h.setAttribute('aria-expanded',h.parentElement.classList.contains('sop')); }); }   // told to a screen reader: each part's heading is a button, open or closed
+ if(SD&&TD){ SD.addEventListener('toggle',()=>{ TD.classList.toggle('setOn',SD.open&&!TD.classList.contains('tnew'));
+-    if(SD.open){ const mb=$('modelBox'); if(mb&&mb.style.borderColor) open1(mb); TD.scrollTop=0; } });
++    if(SD.open){ const mb=$('modelBox'); if(mb&&mb.style.borderColor&&!TD.classList.contains('tnew')) open1(mb); TD.scrollTop=0; } });
+   TD.addEventListener('close',()=>{ SD.open=false; });
+   function open1(p){ SD.querySelectorAll(':scope>.panel.sop').forEach(x=>{ if(x!==p) x.classList.remove('sop'); }); if(p) p.classList.toggle('sop'); sopA(); }
+   sopA(); SD.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#setD>.panel>h2')){ e.preventDefault(); open1(e.target.parentElement); } });
