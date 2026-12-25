@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+cut     old version whole                  shell-v985
+cut     opened with                        shell-v985
+cut     line lost midway, versions whole   shell-v985
+cut     opens without the line             [true,"old",6]
+cut     new version whole after ms         3273
+cut     versions kept                      shell-v986
+cut     then, no line at all               [{"seen":{},"gap":83.40000000000003,"dcl":110,"early":317,"all":485,"page":506,"gone":591},true,"clear",77,6]
+cut     his own things                     ["{\"2:255\":{\"c\":1,\"t\":\"x\"}}","{\"a\":1}",300000,200000,"77"]
+cut     turn                               28
+cut     old text file gone                 [true,true,164]
+cut     large files read                   [1734513,623146,763389,647804,14848852,true]
+cut     faults                             []
