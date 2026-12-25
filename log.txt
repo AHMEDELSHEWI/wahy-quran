@@ -1,0 +1,50 @@
+RESULT tabari {"open":[-1,0],"sharp":[-1,0],"turnQuick":-1,"turn":"-1 max -1","fast":"-1 max -1","jump":[-1,0],"again":[-1,0],"anew":[-1,0]}
+RESULT panel {"open":[1804,995],"sharp":[699,1988],"jump":[883,979],"again":[3,1957],"anew":[176,979]}
+EXC TypeError: Cannot read properties of undefined (reading 'last')
+    at Object.max (http://127.0.0.1:8099/musahhih/tafscan.js?v=115:282:97)
+    at has (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:187:42)
+    at Object.go (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:193:37)
+    at Object.open (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:221:90)
+    at Object.zoom (http://127.0.0.1:8099/musa
+EXC TypeError: Cannot read properties of undefined (reading 'last')
+    at Object.max (http://127.0.0.1:8099/musahhih/tafscan.js?v=115:282:97)
+    at has (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:187:42)
+    at go (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:193:37)
+    at Object.turn (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:202:26)
+    at HTMLDialogElement.<anonymous> (http://127.0.0.
+EXC TypeError: Cannot read properties of undefined (reading 'last')
+    at Object.max (http://127.0.0.1:8099/musahhih/tafscan.js?v=115:282:97)
+    at has (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:187:42)
+    at go (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:193:37)
+    at Object.turn (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:202:26)
+    at HTMLDialogElement.<anonymous> (http://127.0.0.
+EXC TypeError: Cannot read properties of undefined (reading 'last')
+    at Object.max (http://127.0.0.1:8099/musahhih/tafscan.js?v=115:282:97)
+    at has (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:187:42)
+    at go (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:193:37)
+    at Object.turn (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:202:26)
+    at HTMLDialogElement.<anonymous> (http://127.0.0.
+EXC TypeError: Cannot read properties of undefined (reading 'last')
+    at Object.max (http://127.0.0.1:8099/musahhih/tafscan.js?v=115:282:97)
+    at has (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:187:42)
+    at go (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:193:37)
+    at Object.turn (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:202:26)
+    at HTMLDialogElement.<anonymous> (http://127.0.0.
+EXC TypeError: Cannot read properties of undefined (reading 'last')
+    at Object.max (http://127.0.0.1:8099/musahhih/tafscan.js?v=115:282:97)
+    at has (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:187:42)
+    at go (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:193:37)
+    at Object.turn (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:202:26)
+    at HTMLDialogElement.<anonymous> (http://127.0.0.
+EXC TypeError: Cannot read properties of undefined (reading 'last')
+    at Object.max (http://127.0.0.1:8099/musahhih/tafscan.js?v=115:282:97)
+    at has (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:187:42)
+    at go (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:193:37)
+    at Object.turn (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:202:26)
+    at HTMLDialogElement.<anonymous> (http://127.0.0.
+EXC TypeError: Cannot read properties of undefined (reading 'last')
+    at Object.max (http://127.0.0.1:8099/musahhih/tafscan.js?v=115:282:97)
+    at has (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:187:42)
+    at go (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:193:37)
+    at Object.turn (http://127.0.0.1:8099/musahhih/pageturn.js?v=4:202:26)
+    at HTMLDialogElement.<anonymous> (http://127.0.0.
