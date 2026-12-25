@@ -1,0 +1,24 @@
+maryam old state {"page":305,"view":"imgriw","hidden":true,"wm":true,"bad":[2],"live":false,"riw":"warsh"}
+maryam old REDS {"sounds":6236}
+maryam old {"said":11,"shown":11,"unread":[],"early":[],"missed":[],"d50":1.23,"d90":3.39,"d99":3.79,"gone":0}
+maryam old SOUND []
+maryam old RED [first,gone] {}
+maryam old pages [] end {"page":305,"view":"imgriw","hidden":true,"wm":true,"bad":[2],"live":false,"riw":"warsh"}
+maryam new state {"page":305,"view":"imgriw","hidden":true,"wm":true,"bad":[2],"live":false,"riw":"warsh"}
+maryam new REDS {"sounds":6236}
+maryam new {"said":11,"shown":11,"unread":[],"early":[],"missed":[],"d50":1.84,"d90":3.53,"d99":4.31,"gone":0}
+maryam new SOUND []
+maryam new RED [first,gone] {}
+maryam new pages [] end {"page":305,"view":"imgriw","hidden":true,"wm":true,"bad":[2],"live":false,"riw":"warsh"}
+vskip old state {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+vskip old REDS {"sounds":0,"67:2":["ُمْ أَيّ delete ءَ>","ْ أَيُّكُ delete ييُ>","ْ أَحْس delete ح>","أَحْسَنُ delete سَ>","حْسَنُ ع delete نُ>","َنُ عَمَ delete عَ>","ُ عَمَلً delete مَ>"]}
+vskip old {"said":33,"shown":36,"unread":["67:2:5","67:2:6","67:2:7"],"early":[],"missed":[],"d50":0.38,"d90":3.94,"d99":7.29,"gone":0}
+vskip old SOUND [[39.84,["67:2 5 delete","67:2 5 delete","67:2 6 delete","67:2 6 delete","67:2 6 delete","67:2 7 delete","67:2 7 delete"]]]
+vskip old RED [first,gone] {"67:2 5 delete":[39.86,null],"67:2 6 delete":[39.86,null],"67:2 7 delete":[39.86,null]}
+vskip old pages [] end {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+vskip new state {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+vskip new REDS {"sounds":0,"67:2":["ُمْ أَيّ delete ءَ>","ْ أَيُّكُ delete ييُ>","ْ أَحْس delete ح>","أَحْسَنُ delete سَ>","حْسَنُ ع delete نُ>","َنُ عَمَ delete عَ>","ُ عَمَلً delete مَ>"]}
+vskip new {"said":33,"shown":36,"unread":["67:2:5","67:2:6","67:2:7"],"early":[],"missed":[],"d50":0.44,"d90":4.25,"d99":7.95,"gone":0}
+vskip new SOUND [[40.35,["67:2 5 delete","67:2 5 delete","67:2 6 delete","67:2 6 delete","67:2 6 delete","67:2 7 delete","67:2 7 delete"]]]
+vskip new RED [first,gone] {"67:2 5 delete":[40.36,null],"67:2 6 delete":[40.36,null],"67:2 7 delete":[40.36,null]}
+vskip new pages [] end {"page":562,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
