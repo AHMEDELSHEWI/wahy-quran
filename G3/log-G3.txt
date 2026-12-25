@@ -1,0 +1,17 @@
+fcl new state {"page":366,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+fcl new RESULT "natD: هذه التلاوة السابقة الصفحات الجلسات سورة الفرقان، ٦٨ إلى ٧٤ ١٠٠٪ لا أخطاء، بارك الله فيك سورة الفرقان، ٦٨ إلى ٧٤ ٦٨ ٦٩ ٧٠ ٧١ ٧٢ ٧٣ ٧٤ قراءتك الشيخ"
+fcl new SAY []
+fcl new REDS {"sounds":0}
+fcl new {"said":87,"shown":87,"unread":[],"early":[],"missed":[],"d50":0.2,"d90":0.61,"d99":31.57,"gone":0}
+fcl new FATH []
+fcl new SOUND []
+fcl new RED [first,gone] {}
+fcl new pages [] end {"page":366,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+qalunb new state {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"qalun"}
+qalunb new RESULT "natD: هذه التلاوة السابقة الصفحات الجلسات سورة البقرة، ٦ إلى ١٢ ١٠٠٪ ؟ ١ لم أتبيّن ؟ لا خطأ مؤكَّدًا ولم أتبيّن موضعًا واحدًا. راجِعها مع الشيخ ٦ ٧ ٨ ٩ ١٠ ١١ ١٢ قراءتك الشيخ"
+qalunb new SAY []
+qalunb new REDS {"sounds":6236}
+qalunb new {"said":74,"shown":74,"unread":[],"early":[],"missed":[],"d50":0.32,"d90":0.98,"d99":2.41,"gone":0}
+qalunb new SOUND []
+qalunb new RED [first,gone] {}
+qalunb new pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"qalun"}
