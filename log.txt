@@ -1,0 +1,7 @@
+INV ar-tafsir-al-mukhtasar |  26.5 MB | pages 607 last leaf 603 | same 0.95 0.11 0.14 OK | draw ms 135 | aspect 1 | scan w 3744
+INV ar-tafsir-as-saadi | failed krusalafysiar_gmail_20150224 Error: Error: picture
+    at i.onerror (<anonymous>:4:125) in (async()=>{ const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/'; const pj=window.__p
+INV sharh-ibnnazim |  6.6 MB | pages 344 last leaf 343 | same 0.95 0.15 0.03 OK | draw ms 143 | aspect 1 | scan w 3776
+INV sharh-dani |  0.9 MB | pages 89 last leaf 83 | same 0.9 0.27 0.18 OK | draw ms 301 | aspect 0.999 | scan w 2552
+INV sharh-aqrab |  14.7 MB | pages 95 last leaf 94 | same 0.92 0.13 0.15 OK | draw ms 121 | aspect 1.001 | scan w 2484
+INV sharh-zabidi |  9.1 MB | pages 456 last leaf 454 | same 0.94 0.08 0.25 OK | draw ms 161 | aspect 1 | scan w 3724
