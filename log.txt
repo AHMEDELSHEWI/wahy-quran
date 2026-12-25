@@ -1,0 +1,33 @@
+start 33.4 back 2.5
+start+10s 34.0 back 2.8
+## zoom
+zoom 34.3 back 2.8
+## reader
+reader open 34.6 back 2.8
+reader closed 34.6 back 2.8
+## asbab
+asbab 34.8 back 2.8
+## sadi
+sadi 53.0 back 2.8
+## lib
+lib 53.1 back 2.9
+## baghawi
+baghawi 56.4 back 2.9
+errors 
+9a174f7d448862191eb533115b0b8e1caa419f4a
+start 33.5 back 2.5
+start+10s 34.0 back 2.8
+## zoom
+zoom 34.3 back 2.8
+## reader
+reader open 34.6 back 2.8
+reader closed 34.6 back 2.8
+## asbab
+asbab 34.6 back 2.8
+## sadi
+sadi 54.4 back 2.8
+## lib
+lib 54.5 back 2.8
+## baghawi
+baghawi 57.1 back 2.8
+errors 
