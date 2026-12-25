@@ -1,0 +1,10 @@
+old kept after 1753 shell-v963
+new kept after 2 shell-v966
+  ok   page kept 
+  ok   new code runs 
+  ok   the font of the mushaf words is there without internet 
+  ok   words written for that font "فِي قُلُوبِهِم مَّرَضٞ فَزَادَهُمُ ٱللَّهُ مَرَضٗا وَلَهُمۡ عَذَابٌ أَلِيمُۢ بِمَا كَانُواْ يَكۡذِبُونَ ﴿١٠﴾"
+  ok   copying gives the open text back 
+ms for 286 ayat at once: 68
+errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8098/musahhih/') with script ('http://127.0.0.1:8098/musahhih/sw.js'): An unknown error occurred when fetching the script.
+FAILED: 0
