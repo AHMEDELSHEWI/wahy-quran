@@ -1,0 +1,15 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+little  old version whole                  shell-v985
+little  opened with                        shell-v985
+little  new version whole after ms         3789
+little  versions kept                      shell-v986
+little  then, no line at all               [{"seen":{},"gap":133.29999999999998,"dcl":104,"early":332,"page":527,"all":503,"gone":569},true,"clear",77,6]
+little  his own things                     ["{\"2:255\":{\"c\":1,\"t\":\"x\"}}","{\"a\":1}",300000,200000,"77"]
+little  turn                               28
+little  old text file gone                 [true,true,164]
+little  large files read                   [1734513,623146,763389,647804,14848852,true]
+little  store before MB                    {"rec-v1":[1,0.3,"# 0.30"],"static-v1":[164,33.6,"wasm 14.87, hafs-p.json 3.78, wqf.json 2.55, talks.json 0.94, boxes-taj.json 0.76, jamk.json 0.73, jam.json 0.64, munim.json 0.44"],"pages-v1":[1,0.1,"x&ext=jpg&reduce=# 0.10"],"media-v1":[3,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.11, css# 0.02"],"shell-v986":[5,1.2,"index.html 0.53,  0.53, amiri-quran.woff# 0.05, mawsua.html 0.04, jadid.json 0.00"],"idb":"model-int8 23.2, u:mine 0.2","est":[58.6,{"caches":35413760,"indexedDB":23186927,"serviceWorkerRegistrations":21040}]}
+little  store after MB                     {"rec-v1":[1,0.3,"# 0.30"],"static-v1":[165,15.2,"wasm 3.86, hafs-p.json 3.78, wqf.json 0.57, pages 0.32, boxes-taj.json 0.27, talks.json 0.24, jam.js 0.22, icon-#.png 0.21"],"pages-v1":[1,0.1,"x&ext=jpg&reduce=# 0.10"],"media-v1":[3,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.11, css# 0.02"],"shell-v986":[5,1.2,"index.html 0.53,  0.53, amiri-quran.woff# 0.05, mawsua.html 0.04, jadid.json 0.00"],"idb":"model-int8 23.2, u:mine 0.2","est":[40.2,{"caches":16960768,"indexedDB":23186927,"serviceWorkerRegistrations":21040}]}
+little  large files read, pressed          [1734513,623146,763389,647804,14848852,true]
+little  faults                             []
