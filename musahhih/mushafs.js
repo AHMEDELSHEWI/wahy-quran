@@ -44,7 +44,7 @@
   const W=document.createElement('div'); W.id='mrD'; W.setAttribute('role','dialog'); W.setAttribute('aria-label','قارئ المصحف'); W.dir='rtl';
   W.innerHTML='<div class="mv" id="mrV"><div class="ms" id="mrS"></div></div><div class="mbx"><div class="mi" id="mrI"></div>'
    +'<div class="mh"><button class="b" id="mrX">✕ إغلاق</button><b id="mrT"></b><button class="b hb" id="mrH" hidden>إخفاء النص</button><button class="b" id="mrF" title="الملف كاملًا بمقدمته وملاحقه">الملف كاملًا</button></div>'
-   +'<div class="mb"><button class="b" id="mrP">‹ السابقة</button><button class="b pn" id="mrN" aria-label="انتقل إلى صفحة أو سورة أو جزء"></button><button class="b" id="mrZ" aria-label="تكبير">🔍</button><button class="b" id="mrG">التالية ›</button></div></div>';
+   +'<div class="mb"><button class="b" id="mrP">‹ السابقة</button><button class="b pn" id="mrN" aria-label="انتقل إلى صفحة أو سورة أو جزء"></button><button class="b" id="mrZ" aria-label="تكبير">'+Rmz.svg('find',null,22)+'</button><button class="b" id="mrG">التالية ›</button></div></div>';
   document.body.appendChild(W);
   const J=document.createElement('dialog'); J.id='mrJ'; J.setAttribute('aria-label','انتقل إلى صفحة'); J.dir='rtl';
   J.innerHTML='<b style="font-size:17px;color:#0F6B4A">انتقل إلى</b><label for="mrJp">رقم الصفحة (١–٦٠٤)</label><input id="mrJp" type="number" min="1" max="604" inputmode="numeric">'
@@ -59,7 +59,7 @@
   const zload=()=>{ Z=1; ZX=0.5; try{ const o=JSON.parse(localStorage.getItem(ZK())||'null'); if(o&&o.z>1){ Z=Math.min(5,o.z); ZX=+o.x||0; } }catch(e){} };
   const zsave=()=>{ try{ if(Z>1) localStorage.setItem(ZK(),JSON.stringify({z:+Z.toFixed(2),x:+ZX.toFixed(3)})); else localStorage.removeItem(ZK()); }catch(e){} };
   function zfit(el){ const V=$('mrV'); if(!el) return; V.classList.toggle('zoom',Z>1); if(Z>1){ el.style.width=(Z*100)+'%'; el.style.maxHeight='none'; } else { el.style.width=''; el.style.maxHeight=((V.clientHeight||innerHeight)-(parseFloat(getComputedStyle(V).paddingBottom)||0)-(parseFloat(getComputedStyle(V).paddingTop)||0))+'px'; } zbtn(); }
-  function zbtn(){ const b=$('mrZ'); if(b){ b.textContent=Z>1?'↺':'🔍'; b.setAttribute('aria-label',Z>1?'الحجم الأصلي':'تكبير'); } }
+  function zbtn(){ const b=$('mrZ'); if(b){ if(Z>1) b.textContent='↺'; else b.innerHTML=Rmz.svg('find',null,22); b.setAttribute('aria-label',Z>1?'الحجم الأصلي':'تكبير'); } }
   function zpos(top){ const V=$('mrV'); if(Z<=1) return; V.scrollLeft=ZX*Math.max(0,V.scrollWidth-V.clientWidth); if(top) V.scrollTop=0; }
   function zkeep(){ const V=$('mrV'), m=V.scrollWidth-V.clientWidth; if(Z>1&&m>0) ZX=V.scrollLeft/m; }
   // a zoomed picture from the archive: its larger copy, as sharp as the scan itself
