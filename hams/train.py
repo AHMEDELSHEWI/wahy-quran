@@ -161,6 +161,8 @@ def main():
     PT = sorted(glob.glob(os.environ.get('FROM', C + '/none/*.pt')))   # the round before: the pupils that learnt side by side are averaged
     if PT: Z = [torch.load(f) for f in PT]; S.load_state_dict({k: sum(z[k].float() for z in Z) / len(Z) for k in Z[0]}); print('goes on from', len(Z))
     SEED = CFG.get('seed', 1) + 100 * int(os.environ.get('SEED', 0))
+    AL = float(os.environ.get('ALPHA', 1)); W0 = T.state_dict()   # part of the way back to the published engine: keeps more of what it knew of the ordinary voice
+    if AL < 1: S.load_state_dict({k: v if k.startswith('wh.') else AL * v + (1 - AL) * W0[k] for k, v in S.state_dict().items()}); print('alpha', AL)
     if os.environ.get('MODE') == 'export': S.eval(); torch.save({k: v.half() for k, v in S.state_dict().items()}, OUT + '/hams.pt'); return export(S)
     for p in T.parameters(): p.requires_grad = False
     cl = Clips(C + '/tr'); ns = Noise(); RL = Real(T); r = random.Random(SEED); torch.manual_seed(SEED); np.random.seed(SEED % 2**31)
