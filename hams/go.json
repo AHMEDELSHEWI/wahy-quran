@@ -1,20 +1,62 @@
 {
-"z": 30,
-"out": "lab-hams-a1",
+"z": "40",
+"out": "lab-hams-e2",
 "jobs": [
 {
-"tag": "agree",
+"tag": "live",
 "i": 0,
 "n": 2,
-"pre": "bash hams/new.sh lab-hams-r1",
-"cmd": "node hams/agree.js"
+"pre": "bash hams/new.sh lab-hams-r1 ",
+"cmd": "ROUTE=1 CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"
 },
 {
-"tag": "agree",
+"tag": "live",
 "i": 1,
 "n": 2,
-"pre": "bash hams/new.sh lab-hams-r1",
-"cmd": "node hams/agree.js"
+"pre": "bash hams/new.sh lab-hams-r1 ",
+"cmd": "ROUTE=1 CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "norm",
+"i": 0,
+"n": 3,
+"pre": "bash hams/new.sh lab-hams-r1 ",
+"cmd": "ROUTE=1 CFG=hams/norm.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "norm",
+"i": 1,
+"n": 3,
+"pre": "bash hams/new.sh lab-hams-r1 ",
+"cmd": "ROUTE=1 CFG=hams/norm.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "norm",
+"i": 2,
+"n": 3,
+"pre": "bash hams/new.sh lab-hams-r1 ",
+"cmd": "ROUTE=1 CFG=hams/norm.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "pause",
+"i": 0,
+"n": 2,
+"pre": "bash hams/new.sh lab-hams-r1 ",
+"cmd": "ROUTE=1 CFG=hams/pause.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "pause",
+"i": 1,
+"n": 2,
+"pre": "bash hams/new.sh lab-hams-r1 ",
+"cmd": "ROUTE=1 CFG=hams/pause.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "pold",
+"i": 0,
+"n": 1,
+"pre": "node hams/fetch.js",
+"cmd": "CFG=hams/pause.json node -r ./hams/cond.js engine-lab/live.js"
 }
 ]
 }
