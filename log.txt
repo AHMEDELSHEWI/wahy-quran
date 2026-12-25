@@ -1,0 +1,8 @@
+old 962 new 963
+  ok   old kept "shell-v962"
+  ok   slow line (60 kB a second): whole after 57046
+  ok   not turned under his eyes 
+  ok   the next opening is the new one 
+  ok   line "الجديد: يتحدَّث البرنامج وحده، ويخبرك هنا بالجديد."
+page errors: none
+FAILED: 0
