@@ -1,6 +1,7 @@
 // lab-haraka-2: how soon a slip is told, and what is told wrongly. node an3.js DIR
 'use strict'; const fs=require('fs'),L=require('../engine-lab/lib'),{D,idx}=L; const DIR=process.argv[2]; const S=[],C=[],err={};
 for(const f of fs.readdirSync(DIR).filter(f=>/^live-.*jsonl$/.test(f))) for(const l of fs.readFileSync(DIR+'/'+f,'utf8').split('\n')){ if(l[0]!=='{') continue; let r; try{ r=JSON.parse(l); }catch(e){ continue; } if(r.slip) S.push(r); else if(r.clean) C.push(r); else { const k=String(r.err||r.note).slice(0,30); err[k]=(err[k]||0)+1; } }
+{ const G=new Set(JSON.parse(fs.readFileSync(__dirname+'/good.json'))); for(let i=S.length-1;i>=0;i--){ const [b,o,k]=S[i].slip; if(!G.has(o+' '+k)) S.splice(i,1); } }
 console.log('slips',S.length,'clean',C.length,JSON.stringify(err).slice(0,400)); const q=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,Math.floor(p*a.length))].toFixed(2):'-', pc=(a,b)=>b?(100*a/b).toFixed(1)+'%':'-';
 const conds=[...new Set(S.map(r=>r.c))]; const miss=[];
 for(const c of conds) for(const [nm,flt] of [['all',()=>1],['short ayah (≤8)',r=>r.W<=8],['9–20',r=>r.W>8&&r.W<=20],['long (>20)',r=>r.W>20],['last word',r=>r.slip[5]===r.W-1],['not last word',r=>r.slip[5]<r.W-1]]){ const z=S.filter(r=>r.c===c&&flt(r)); if(!z.length) continue; let ear=0,end=0,any=0; const de=[],dn=[],df=[];
