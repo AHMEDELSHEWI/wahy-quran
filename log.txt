@@ -1,0 +1,17 @@
+07:27:27 API 34 14 webview 113.0.5672.136
+07:27:27 install 35 Performing Streamed Install
+Success
+07:27:37   ok   app 35 opens 
+07:27:43   ok   no app message while there is none 
+07:27:44 36 Performing Streamed Install
+Success
+07:27:52 ERR Error: closed
+    at Object.until (/home/runner/work/wahy-quran/wahy-quran/jlab/cdp.js:9:136)
+    at async /home/runner/work/wahy-quran/wahy-quran/jlab/quiet.js:19:180
+07:27:52 crashes 
+07:27:52 FAILED: 1
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 30557 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
