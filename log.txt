@@ -1,0 +1,39 @@
+engine there 1437
+
+hafs|sil|ask
+  ok   riwaya "hafs"
+  ok   he is asked "لم أسمع تلاوة واضحة في هذا التسجيل."
+
+hafs|rev:ea:Husary_128kbps:67:1-3|ask|pick=67.1
+  ok   riwaya "hafs"
+  ok   he is asked "لم أعرف موضع هذه التلاوة. اختر أول آية فيها."
+  took 102.1 s for 69.7 s speed 0.08568694425916189 {
+  sec: 69.67466666666667,
+  ms: 72961.29999999999,
+  found: 0,
+  whole: false
+} at first track 6062 page 595
+  red 0 {}
+  FAIL the result is open 
+  ok   nothing left behind 
+  his own sound null session kept [ 70, 1138977, 'audio/x-m4a' ]
+
+hafs|ea:Husary_128kbps:108:1-3|108:1-3|ext=ogg
+  ok   riwaya "hafs"
+  took 14.0 s for 22.6 s speed 0.07941604826103078 { sec: 22.5698125, ms: 11087.299999999988, found: 0, whole: true } at first track 6204 page 602
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 23, 120277, 'audio/ogg' ]
+
+hafs|ea:Husary_128kbps:108:1-3|108:1-3|ext=mp4
+  ok   riwaya "hafs"
+  took 14.0 s for 22.6 s speed 0.07976041132362977 { sec: 22.592, ms: 11137.5, found: 0, whole: false } at first track 6204 page 602
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 23, 120277, 'audio/ogg' ]
+
+FAILED: 1
