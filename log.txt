@@ -1,0 +1,26 @@
+old kept after 1908 shell-v973
+new kept after 1230 shell-v974
+  good the new version runs 
+  good the places of the books are kept with it 
+  good still on his page 
+  good his book, first opening [1168,1881]
+  good the page after it [2,1881]
+  good enlarged: sharper after ms [1,1881]
+  good back to its size 
+  good its file kept on the device after ms 3702
+  good another tafsir [1067,1581]
+errors: none
+  good the program opens with no connection 
+online? true TypeError: Failed to fetch
+  good no connection: a page seen before [63,1881]
+  good no connection: turn [2,1881]
+  good no connection: a page never seen, from the kept file [130,1152]
+mark on the picture null
+mark on the drawn page ["CANVAS",-1,"tszm top: 36.2702%; height: 10.881%;"]
+  good no connection: the other tafsir [34,1581]
+  good no connection, begun anew: the drawn page is kept [36,1152]
+its mark ["IMG",-1,"tszm top: 36.2702%; height: 10.881%;"]
+  good enlarged: drawn again sharper 2534
+errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8097/musahhih/') with script ('http://127.0.0.1:8097/musahhih/sw.js'): An unknown error occurred when fetching the script.
+EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8097/musahhih/') with script ('http://127.0.0.1:8097/musahhih/sw.js'): An unknown error occurred when fetching the script.
+FAILED: 0
