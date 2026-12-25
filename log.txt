@@ -1,0 +1,82 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+now x6 page 1787 dcl 1853 busy 739 longest 240
+events 20485 navs 2684 114799522 {"data":{"documentLoaderURL":"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&nomodel=1","isLoadingMainFrame":true,"isOutermostMainFrame":tr | 2684 114804904 {"data":{"documentLoaderURL":"","isLoadingMainFrame":true,"isOutermostMainFrame":true,"navigationId":"58228B1AA3ACB9A8EA78840FFA1C7A31"},"fr | 2684 115662406 {"data":{"documentLoaderURL":"","isLoadingMainFrame":true,"isOutermostMainFrame":true,"navigationId":"5E49AA2B854D13681768714842130E54"},"fr | 2684 115967584 {"data":{"documentLoaderURL":"","isLoadingMainFrame":true,"isOutermostMainFrame":true,"navigationId":"A8310D2E7F16CA271A0A753955C2730A"},"fr | 2684 116230433 {"data":{"documentLoaderURL":"","isLoadingMainFrame":false,"isOutermostMainFrame":false,"navigationId":"D6DE911928D60F56D91E594419445FA1"}," | 2684 116235251 {"data":{"documentLoaderURL":"about:blank","isLoadingMainFrame":false,"isOutermostMainFrame":false,"navigationId":"7FF38958C7591721E182B4270 | 2684 116291321 {"data":{"documentLoaderURL":"","isLoadingMainFrame":true,"isOutermostMainFrame":true,"navigationId":"E6130FC8F0F6F106A959E64AF3C95152"},"fr | 2684 116877912 {"data":{"documentLoaderURL":"","isLoadingMainFrame":true,"isOutermostMainFrame":true,"navigationId":"CA7CEF24A5B87BBBC5E75654BC8BB3A3"},"fr | 2684 117008259 {"data":{"documentLoaderURL":"","isLoadingMainFrame":true,"isOutermostMainFrame":true,"navigationId":"80301C10301475EEF4C47654BD7CFCE1"},"fr
+-- own time until the page
+   175 v8.run
+    99 ParseHTML
+    96 Layout
+    91 DecodedDataDocumentParser::AppendBytes
+    77 UpdateLayoutTree
+    69 V8.ParseFunction
+    66 V8.PreParse
+    66 V8.ParseProgram
+    37 V8.CompileIgnition
+    28 HTMLDocumentParser::MaybeFetchQueuedPreloads
+    27 FunctionCall
+    18 V8.CompileCode
+    16 Paint
+    14 v8.callFunction
+    11 DocumentLoader::BodyLoadingFinished
+    11 V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE
+-- own time after it
+    48 DecodedDataDocumentParser::AppendBytes
+    41 FunctionCall
+    27 v8.callFunction
+    22 UpdateLayoutTree
+    22 V8.ParseFunction
+    20 Layout
+    10 V8.GC_SCAVENGER_SCAVENGE_PARALLEL
+     9 V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING
+     8 V8.CompileIgnition
+     7 Paint
+     5 PrePaint
+     5 V8.CompileCode
+     4 TimerFire
+     4 FireAnimationFrame
+-- longest pieces
+  1248 +  240 ParseHTML :
+  1269 +  218 EvaluateScript ?bars=1&nooff=1&nomodel=1:527
+  1269 +   58 v8.compile ?bars=1&nooff=1&nomodel=1:527
+    58 +   49 DecodedDataDocumentParser::AppendBytes :
+   138 +   49 ParseHTML :
+   761 +   35 ParseHTML :
+  1051 +   32 ParseHTML :
+   867 +   29 DecodedDataDocumentParser::AppendBytes :
+   981 +   28 ParseHTML :
+   638 +   27 ParseHTML :
+   447 +   25 Layout :
+  2081 +   25 DecodedDataDocumentParser::AppendBytes :
+   345 +   24 ParseHTML :
+  1171 +   23 DecodedDataDocumentParser::AppendBytes :
+  2212 +   23 DecodedDataDocumentParser::AppendBytes :
+   409 +   23 ParseHTML :
+   374 +   22 Layout :
+   644 +   21 EvaluateScript riwaya.js?v=35:1
+   775 +   21 EvaluateScript mushafs.js?v=42:1
+  1062 +   20 EvaluateScript himma.js?v=29:1
+  1756 +   20 ParseHTML :
+  1341 +   20 Layout :
+   350 +   19 EvaluateScript ?bars=1&nooff=1&nomodel=1:437
+   990 +   19 EvaluateScript gharib.js?v=9:1
+  1495 +   18 DecodedDataDocumentParser::AppendBytes :
+   249 +   17 ParseHTML :
+  1227 +   17 ParseHTML :
+   417 +   15 EvaluateScript rasm.js?v=3:1
+  1760 +   15 EvaluateScript ui2.js?v=63:1
+   484 +   15 ParseHTML :
+   932 +   15 ParseHTML :
+  1207 +   14 ParseHTML :
+   957 +   13 ParseHTML :
+  1103 +   13 ParseHTML :
+   187 +   13 UpdateLayoutTree :
+  1232 +   12 EvaluateScript ort.wasm.min.js?v=1311:1
+   487 +   12 EvaluateScript rmz.js?v=2:1
+   254 +   12 EvaluateScript ?bars=1&nooff=1&nomodel=1:434
+   147 +   12 EvaluateScript ?bars=1&nooff=1&nomodel=1:8
+  1032 +   12 ParseHTML :
+  2134 +   11 MajorGC :
+   685 +   11 ParseHTML :
+  1823 +   10 FireAnimationFrame :
+  1823 +   10 FunctionCall ui2.js?v=63:163
+  1802 +    9 FunctionCall ?bars=1&nooff=1&nomodel=1:1557
