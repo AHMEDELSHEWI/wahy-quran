@@ -1,0 +1,12 @@
+normal engine ready after 2276 ms
+normal mic1.pcm while reciting: judged 18:106 | says تابِع: سورة الكهف، الآية ١٠٧.
+normal ended after 236 ms
+normal mic1.pcm marks [["18:106"],["18:107"],["18:108"]]
+normal asked for the data 0 times
+normal state {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":3}
+normal mic2.pcm while reciting: judged 1:2 1:3 1:4 | says تابِع: سورة الفاتحة، الآية ٥.
+normal ended after 403 ms
+normal mic2.pcm marks [["1:2"],["1:3"],["1:4"],["1:5"]]
+normal al-Fatiha after al-Kahf {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":4} سورة الفاتحة، ٢ إلى ٥ ١٠٠٪ top of the page 0
+normal aside before 6
+normal heard again in 16125 ms: زال ٥ أخطاء، وتأكّد لا شيء. | أخطائي aside after 110:3
