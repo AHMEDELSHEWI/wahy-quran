@@ -1,0 +1,199 @@
+# Daghia hifz student: Tarteel's Quran-tuned Whisper-base ENCODER (no decoder) + multi-level CTC heads that write the
+# Quran phonetic script (madd length = repeated symbol, ghunnah, qalqalah...) and the 10 sifat, like the Muaalem teacher.
+# ~20M parameters (≈ 21 MB in 8-bit). Unlike Whisper, it takes the real length of the audio (no 30 s padding) and
+# outputs every frame at once (no word-by-word decoder): a 4 s phrase is one small pass.
+import torch, torch.nn as nn, torch.nn.functional as F
+
+# the teacher's alphabet (obadx/muaalem-model-v3_2 vocab.json), index 0 = CTC blank
+PHONEMES = ['ء', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك',
+            'ل', 'م', 'ن', 'ه', 'و', 'ي', 'ا', 'ۦ', 'ۥ', 'َ', 'ُ', 'ِ', '۪', 'ـ', 'ٲ', 'ڇ', 'ں', '۾', 'ۜ', 'ؙ']
+SIFAT = {
+    'hams_or_jahr': ['hams', 'jahr'],
+    'shidda_or_rakhawa': ['shadeed', 'between', 'rikhw'],
+    'tafkheem_or_taqeeq': ['mofakham', 'moraqaq', 'low_mofakham'],
+    'itbaq': ['monfateh', 'motbaq'],
+    'safeer': ['safeer', 'no_safeer'],
+    'qalqla': ['moqalqal', 'not_moqalqal'],
+    'tikraar': ['mokarar', 'not_mokarar'],
+    'tafashie': ['motafashie', 'not_motafashie'],
+    'istitala': ['mostateel', 'not_mostateel'],
+    'ghonna': ['maghnoon', 'not_maghnoon'],
+}
+LEVELS = ['phonemes'] + list(SIFAT)
+RIWAYAT = ['hafs', 'warsh']  # the reading the page's button selects: an input of the model (v2)
+VOCAB = {'phonemes': PHONEMES, **SIFAT}
+
+
+class HifzStudent(nn.Module):
+    def __init__(self, whisper_encoder):
+        super().__init__()
+        self.enc = whisper_encoder  # transformers WhisperEncoder (conv1, conv2, embed_positions, layers, layer_norm)
+        d = self.enc.config.d_model
+        self.heads = nn.ModuleDict({lv: nn.Linear(d, len(VOCAB[lv]) + 1) for lv in LEVELS})
+        # Hafs / Warsh: one learned vector added to every frame, so the model knows which reading to expect (Warsh's
+        # 6-count madds, taqlil, naql...). Zero at the start: a v1 checkpoint loads and behaves exactly as before.
+        self.riwaya = nn.Embedding(len(RIWAYAT), d)
+        nn.init.zeros_(self.riwaya.weight)
+
+    def encode(self, mel, frames=None, riwaya=None):
+        """mel: [B, 80, T] log-mel (Whisper's), any T ≤ 3000 (even); frames: [B] real lengths (mel frames) or None;
+        riwaya: [B] index in RIWAYAT (None = Hafs)"""
+        e = self.enc
+        x = F.gelu(e.conv1(mel))
+        x = F.gelu(e.conv2(x)).transpose(1, 2)  # [B, T/2, d], 50 frames per second
+        t = x.shape[1]
+        x = x + e.embed_positions.weight[:t].to(x.dtype)
+        if riwaya is not None:
+            x = x + self.riwaya(riwaya).to(x.dtype)[:, None, :]
+        mask = None
+        if frames is not None:
+            valid = torch.arange(t, device=x.device)[None, :] < ((frames + 1) // 2)[:, None]
+            mask = torch.zeros(valid.shape, dtype=x.dtype, device=x.device).masked_fill(~valid, torch.finfo(x.dtype).min)
+            mask = mask[:, None, None, :]
+        for layer in e.layers:
+            o = layer(x, attention_mask=mask, layer_head_mask=None)
+            x = o[0] if isinstance(o, tuple) else o
+        return e.layer_norm(x)
+
+    def forward(self, mel, frames=None, riwaya=None):
+        h = self.encode(mel, frames, riwaya)
+        return {lv: head(h) for lv, head in self.heads.items()}  # logits [B, T/2, V+1]
+
+
+def greedy(logits, vocab):
+    """CTC best path → list of labels (blank = 0, repeats collapsed)"""
+    ids = logits.argmax(-1).tolist()
+    out, prev = [], 0
+    for i in ids:
+        if i != prev and i != 0: out.append(vocab[i - 1])
+        prev = i
+    return out
+{'base': 'tarteel-ai/whisper-base-ar-quran', 'format': 'pt', 'epoch': '6'}
+enc.conv1.bias F32 [512]
+enc.conv1.weight F32 [512, 80, 3]
+enc.conv2.bias F32 [512]
+enc.conv2.weight F32 [512, 512, 3]
+enc.embed_positions.weight F32 [1500, 512]
+enc.layer_norm.bias F32 [512]
+enc.layer_norm.weight F32 [512]
+enc.layers.0.fc1.bias F32 [2048]
+enc.layers.0.fc1.weight F32 [2048, 512]
+enc.layers.0.fc2.bias F32 [512]
+enc.layers.0.fc2.weight F32 [512, 2048]
+enc.layers.0.final_layer_norm.bias F32 [512]
+enc.layers.0.final_layer_norm.weight F32 [512]
+enc.layers.0.self_attn.k_proj.weight F32 [512, 512]
+enc.layers.0.self_attn.out_proj.bias F32 [512]
+enc.layers.0.self_attn.out_proj.weight F32 [512, 512]
+enc.layers.0.self_attn.q_proj.bias F32 [512]
+enc.layers.0.self_attn.q_proj.weight F32 [512, 512]
+enc.layers.0.self_attn.v_proj.bias F32 [512]
+enc.layers.0.self_attn.v_proj.weight F32 [512, 512]
+enc.layers.0.self_attn_layer_norm.bias F32 [512]
+enc.layers.0.self_attn_layer_norm.weight F32 [512]
+enc.layers.1.fc1.bias F32 [2048]
+enc.layers.1.fc1.weight F32 [2048, 512]
+enc.layers.1.fc2.bias F32 [512]
+enc.layers.1.fc2.weight F32 [512, 2048]
+enc.layers.1.final_layer_norm.bias F32 [512]
+enc.layers.1.final_layer_norm.weight F32 [512]
+enc.layers.1.self_attn.k_proj.weight F32 [512, 512]
+enc.layers.1.self_attn.out_proj.bias F32 [512]
+enc.layers.1.self_attn.out_proj.weight F32 [512, 512]
+enc.layers.1.self_attn.q_proj.bias F32 [512]
+enc.layers.1.self_attn.q_proj.weight F32 [512, 512]
+enc.layers.1.self_attn.v_proj.bias F32 [512]
+enc.layers.1.self_attn.v_proj.weight F32 [512, 512]
+enc.layers.1.self_attn_layer_norm.bias F32 [512]
+enc.layers.1.self_attn_layer_norm.weight F32 [512]
+enc.layers.2.fc1.bias F32 [2048]
+enc.layers.2.fc1.weight F32 [2048, 512]
+enc.layers.2.fc2.bias F32 [512]
+enc.layers.2.fc2.weight F32 [512, 2048]
+enc.layers.2.final_layer_norm.bias F32 [512]
+enc.layers.2.final_layer_norm.weight F32 [512]
+enc.layers.2.self_attn.k_proj.weight F32 [512, 512]
+enc.layers.2.self_attn.out_proj.bias F32 [512]
+enc.layers.2.self_attn.out_proj.weight F32 [512, 512]
+enc.layers.2.self_attn.q_proj.bias F32 [512]
+enc.layers.2.self_attn.q_proj.weight F32 [512, 512]
+enc.layers.2.self_attn.v_proj.bias F32 [512]
+enc.layers.2.self_attn.v_proj.weight F32 [512, 512]
+enc.layers.2.self_attn_layer_norm.bias F32 [512]
+enc.layers.2.self_attn_layer_norm.weight F32 [512]
+enc.layers.3.fc1.bias F32 [2048]
+enc.layers.3.fc1.weight F32 [2048, 512]
+enc.layers.3.fc2.bias F32 [512]
+enc.layers.3.fc2.weight F32 [512, 2048]
+enc.layers.3.final_layer_norm.bias F32 [512]
+enc.layers.3.final_layer_norm.weight F32 [512]
+enc.layers.3.self_attn.k_proj.weight F32 [512, 512]
+enc.layers.3.self_attn.out_proj.bias F32 [512]
+enc.layers.3.self_attn.out_proj.weight F32 [512, 512]
+enc.layers.3.self_attn.q_proj.bias F32 [512]
+enc.layers.3.self_attn.q_proj.weight F32 [512, 512]
+enc.layers.3.self_attn.v_proj.bias F32 [512]
+enc.layers.3.self_attn.v_proj.weight F32 [512, 512]
+enc.layers.3.self_attn_layer_norm.bias F32 [512]
+enc.layers.3.self_attn_layer_norm.weight F32 [512]
+enc.layers.4.fc1.bias F32 [2048]
+enc.layers.4.fc1.weight F32 [2048, 512]
+enc.layers.4.fc2.bias F32 [512]
+enc.layers.4.fc2.weight F32 [512, 2048]
+enc.layers.4.final_layer_norm.bias F32 [512]
+enc.layers.4.final_layer_norm.weight F32 [512]
+enc.layers.4.self_attn.k_proj.weight F32 [512, 512]
+enc.layers.4.self_attn.out_proj.bias F32 [512]
+enc.layers.4.self_attn.out_proj.weight F32 [512, 512]
+enc.layers.4.self_attn.q_proj.bias F32 [512]
+enc.layers.4.self_attn.q_proj.weight F32 [512, 512]
+enc.layers.4.self_attn.v_proj.bias F32 [512]
+enc.layers.4.self_attn.v_proj.weight F32 [512, 512]
+enc.layers.4.self_attn_layer_norm.bias F32 [512]
+enc.layers.4.self_attn_layer_norm.weight F32 [512]
+enc.layers.5.fc1.bias F32 [2048]
+enc.layers.5.fc1.weight F32 [2048, 512]
+enc.layers.5.fc2.bias F32 [512]
+enc.layers.5.fc2.weight F32 [512, 2048]
+enc.layers.5.final_layer_norm.bias F32 [512]
+enc.layers.5.final_layer_norm.weight F32 [512]
+enc.layers.5.self_attn.k_proj.weight F32 [512, 512]
+enc.layers.5.self_attn.out_proj.bias F32 [512]
+enc.layers.5.self_attn.out_proj.weight F32 [512, 512]
+enc.layers.5.self_attn.q_proj.bias F32 [512]
+enc.layers.5.self_attn.q_proj.weight F32 [512, 512]
+enc.layers.5.self_attn.v_proj.bias F32 [512]
+enc.layers.5.self_attn.v_proj.weight F32 [512, 512]
+enc.layers.5.self_attn_layer_norm.bias F32 [512]
+enc.layers.5.self_attn_layer_norm.weight F32 [512]
+heads.ghonna.bias F32 [3]
+heads.ghonna.weight F32 [3, 512]
+heads.hams_or_jahr.bias F32 [3]
+heads.hams_or_jahr.weight F32 [3, 512]
+heads.istitala.bias F32 [3]
+heads.istitala.weight F32 [3, 512]
+heads.itbaq.bias F32 [3]
+heads.itbaq.weight F32 [3, 512]
+heads.phonemes.bias F32 [43]
+heads.phonemes.weight F32 [43, 512]
+heads.qalqla.bias F32 [3]
+heads.qalqla.weight F32 [3, 512]
+heads.safeer.bias F32 [3]
+heads.safeer.weight F32 [3, 512]
+heads.shidda_or_rakhawa.bias F32 [4]
+heads.shidda_or_rakhawa.weight F32 [4, 512]
+heads.tafashie.bias F32 [3]
+heads.tafashie.weight F32 [3, 512]
+heads.tafkheem_or_taqeeq.bias F32 [4]
+heads.tafkheem_or_taqeeq.weight F32 [4, 512]
+heads.tikraar.bias F32 [3]
+heads.tikraar.weight F32 [3, 512]
+riwaya.weight F32 [2, 512]
+Python 3.14.4
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          11           0           3          13
+Swap:              2           0           2
+/dev/mapper/cow-root  145G   56G   89G  39% /
+Saved ./t/torch-2.16.0+cpu-cp314-cp314-manylinux_2_28_x86_64.whl
+Successfully downloaded torch
