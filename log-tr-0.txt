@@ -1,0 +1,20 @@
+heads ['enc.conv1.bias', 'enc.conv1.weight', 'enc.conv2.bias', 'enc.conv2.weight', 'enc.embed_positions.weight', 'enc.layer_norm.bias', 'enc.layer_norm.weight', 'heads.ghonna.bias', 'heads.ghonna.weight', 'heads.hams_or_jahr.bias', 'heads.hams_or_jahr.weight', 'heads.istitala.bias', 'heads.istitala.weight', 'heads.itbaq.bias', 'heads.itbaq.weight', 'heads.phonemes.bias', 'heads.phonemes.weight', 'heads.qalqla.bias', 'heads.qalqla.weight', 'heads.safeer.bias', 'heads.safeer.weight', 'heads.shidda_or_rakhawa.bias', 'heads.shidda_or_rakhawa.weight', 'heads.tafashie.bias', 'heads.tafashie.weight', 'heads.tafkheem_or_taqeeq.bias', 'heads.tafkheem_or_taqeeq.weight', 'heads.tikraar.bias', 'heads.tikraar.weight', 'riwaya.weight']
+same as the published file, largest difference 3.4332275390625e-05
+clips 7111 hours 28.28140173611111
+real whispers 800
+before {'whis': (49.4, 49.4, 'said whisper', 0.0), 'clean': (100.0, 100.0, 'said whisper', 0.0), 'low': (81.6, 81.6, 'said whisper', 0.0)}
+val {'whis': (49.6, 49.4, 'said whisper', 94.7), 'clean': (100.0, 100.0, 'said whisper', 34.4), 'low': (81.8, 81.6, 'said whisper', 59.8)}
+5 h 0.02 lr 7.5e-06 {'real': 3.329, 'low': 0.547, 'whis': 1.942, 'clean': 0.001} s/step 8.71
+20 h 0.04 lr 3.0e-05 {'real': 2.436, 'whis': 1.187, 'low': 0.64, 'clean': 0.088} s/step 5.88
+100 h 0.15 lr 1.5e-04 {'real': 1.855, 'low': 0.36, 'whis': 0.562, 'clean': 0.106} s/step 5.03
+200 h 0.28 lr 1.5e-04 {'real': 1.547, 'whis': 0.43, 'low': 0.388, 'clean': 0.146} s/step 4.93
+300 h 0.42 lr 1.4e-04 {'real': 1.356, 'low': 0.345, 'whis': 0.407, 'clean': 0.162} s/step 4.89
+val {'whis': (81.0, 49.4, 'said whisper', 96.1), 'clean': (89.9, 100.0, 'said whisper', 0.0), 'low': (87.3, 81.6, 'said whisper', 0.3)}
+400 h 0.55 lr 1.4e-04 {'real': 1.274, 'whis': 0.393, 'low': 0.342, 'clean': 0.158} s/step 4.88
+500 h 0.68 lr 1.3e-04 {'real': 1.081, 'whis': 0.349, 'clean': 0.146, 'low': 0.319} s/step 4.86
+600 h 0.82 lr 1.3e-04 {'real': 0.991, 'clean': 0.143, 'low': 0.324, 'whis': 0.365} s/step 4.85
+val {'whis': (83.0, 49.4, 'said whisper', 93.5), 'clean': (91.8, 100.0, 'said whisper', 0.0), 'low': (87.8, 81.6, 'said whisper', 0.0)}
+700 h 0.95 lr 1.2e-04 {'real': 0.852, 'whis': 0.337, 'clean': 0.139, 'low': 0.302} s/step 4.85
+end 743 {'whis': (86.6, 49.4, 'said whisper', 100.0), 'clean': (93.2, 100.0, 'said whisper', 0.0), 'low': (88.7, 81.6, 'said whisper', 0.1)}
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+82517005 25886936
