@@ -6,7 +6,12 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    strategy: { fail-fast: false, matrix: { j: ${{ fromJSON('[{"n":"b1","r":"/tmp/old","f":"^[0-3]"},{"n":"b2","r":"/tmp/old","f":"^[4-9]"}]') }} } }
+    strategy:
+      fail-fast: false
+      matrix:
+        j:
+          - { n: b1, r: /tmp/old, f: "^[0-3]" }
+          - { n: b2, r: /tmp/old, f: "^[4-9]" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
