@@ -1,0 +1,13 @@
+engine there 2123
+engine file 23173931
+second engine kept after 15141
+  ok   the second engine is kept beside the first 
+  ok   not saved twice 
+found him after s 4.226
+said [ 'أسمع همسك وأصحّحه، إلا ما لا يفرّق بينه غير الجهر، كالدال والتاء.' ] state [ true, true ] engine speed 0.058669061366211486
+  ok   it knows he whispers 
+  ok   it says so once 
+red [ '67:1: ', '67:2: ', '67:3: ', '67:4: ' ]
+yellow [ '67:1: ', '67:2: ', '67:3: letter ل>ذ', '67:4: ' ]
+errors: none
+FAILED: 0
