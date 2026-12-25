@@ -1,0 +1,4 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+the program ready [ 18975, 50 ]
+base warm, middle of 5: early undefined page 1488 dcl 817 program over it undefined {"E":[null,null,null,null,null],"P":[1401,1423,1493,1488,1589],"D":[799,900,817,817,994],"G":[null,null,null,null,null]}
