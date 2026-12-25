@@ -1,0 +1,26 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+first [
+  {
+    seen: {},
+    gap: 33.30000000000018,
+    dcl: 470,
+    early: 868,
+    page: 2010,
+    all: 2009,
+    gone: 2393
+  },
+  50
+]
+whole after 6835 [ [ 'rec-v1', 'static-v1', 'shell-v986' ], '' ]
+44
+
+no line 548 {
+  seen: {},
+  gap: 83.30000000000001,
+  dcl: 139,
+  early: 313,
+  page: 412,
+  all: 465,
+  gone: 552
+}
