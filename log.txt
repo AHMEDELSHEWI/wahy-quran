@@ -1,0 +1,18 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+now hafs first {
+  seen: {},
+  gap: 99.89999999999964,
+  dcl: 2064,
+  early: 4612,
+  all: 12635,
+  page: 12637
+} early r [ null, '0.579', 'hafs', 'hafs' ]
+turn 1 at 12910 took 4236
+turn 2 at 17696 took 29
+turn 3 at 18082 took 212
+turn 4 at 18598 took 2629
+turn 5 at 21521 took 529
+[["pic",51,0.492,false,13365,"ready",0],["pic",52,0.492,false,13365,"ready",0],["pic",51,0.521,false,17502,"drawn",16],["pic",52,0.521,false,17598,"drawn",24],["pic",50,0.521,false,17623,"drawn",9],["pic",53,0.492,false,13365,"drawn",5140],["pic",53,0.521,false,17637,"drawn",873],["pic",53,0.521,false,18078,"drawn",431],["pic",53,0.521,false,18317,"drawn",193],["pic",54,0.521,false,18378,"drawn",3053],["pic",54,0.521,false,18833,"drawn",2597],["pic",55,0.521,false,18894,"drawn",3358],["pic",55,0.521,false,21750,"drawn",501]]
+[["050.bin?v=3",956,1900,74],["names.bin?v=32",956,3143,151],["head.svg?v=32",1918,2361,35],["051.bin?v=3",4599,1968,77],["signs.svg?v=32",6571,203,9],["052.bin?v=3",6789,542,76],["riw1405.js?v=28",7348,1490,9],["053.bin?v=3",13365,5120,81],["names.bin?v=32",14143,5074,151],["054.bin?v=3",18378,3035,83],["055.bin?v=3",18894,3341,78]]
+[]
