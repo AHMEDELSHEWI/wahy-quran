@@ -86,17 +86,17 @@
   // the words that differ from Hafs in red or in black, as the reader chose (his ask, Dec 24: «لك الاختيار أن تكون بالأحمر أو تكون بالأسود», for every
   // riwaya, so it belongs to no one of them). R.red(p), given by the program, says whether page p shows them red now: never while reciting, over a
   // hidden page or beside the marks of a recitation, where red means a mistake
-  const RED='#c0231a', CK='mus.diffCol'; const colour=v=>{ try{ if(v){ localStorage.setItem(CK,v); return v; } return localStorage.getItem(CK)==='black'?'black':'red'; }catch(e){ return v||'red'; } };
+  const RED='#c0231a', BLUE='#0b57b0', CK='mus.diffCol'; const colour=v=>{ try{ if(v){ localStorage.setItem(CK,v); return v; } return localStorage.getItem(CK)==='black'?'black':'red'; }catch(e){ return v||'red'; } };
   // a picture of a page (an svg in an <img>) sees none of the page's fonts, so the font goes inside it, and only where a word needs it
   const OPEN={}, b64=u=>{ let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s); };
   // at the foot, beside the page's number and never under it: which mushaf this is at the right; at the left that no sheikh has reviewed it, and what the red is
   const foot=(c,red,way)=>(W,y,any)=>{ const wn=way&&c.name?c.name(way):'', T=(x,a,t)=>'<text x="'+x+'" y="'+(y+10).toFixed(1)+'" direction="rtl" text-anchor="'+a+'" xml:lang="ar" font-family="system-ui,\'Noto Naskh Arabic\',sans-serif" font-size="28" fill="#555">'+t+'</text>';
-    return T(W-34,'start',wn?((typeof c.sh==='function'?c.sh(way):c.sh)||c.nm)+'، '+wn:'رواية '+c.nm)+T(34,'end','لم يراجعه شيخ بعد'+(red&&any?'، <tspan fill="'+RED+'">والأحمر ما خالف '+(c.dif||'حفصًا')+'</tspan>':'')); };
+    return T(W-34,'start',wn?((typeof c.sh==='function'?c.sh(way):c.sh)||c.nm)+'، '+wn:'رواية '+c.nm)+T(34,'end','لم يراجعه شيخ بعد'+(red&&any?'، <tspan fill="'+red+'">'+(red===BLUE?'والأزرق':'والأحمر')+' ما خالف '+(c.dif||'حفصًا')+'</tspan>':'')); };
   function open(key){ const [rw,way]=key.split('-'), c=LIST[rw]; if(!c) return Promise.reject(new Error('riw1405')); const e=OPEN[key]; if(e) return e.q; const o=OPEN[key]={}, get=async u=>{ const r=await fetch(u); if(!r.ok) throw new Error('http '+r.status); return r; };
     o.q=Promise.all([get(typeof c.data==='function'?c.data(way||c.way()):c.data).then(r=>r.json()),get(c.font).then(r=>r.arrayBuffer())]).then(async([D,B])=>{ const F=await new FontFace(c.family,B.slice(0)).load(); document.fonts.add(F); o.D=D;
-      const css='@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}', mk=r=>G0.Vec1405.make(words(D,{foot:foot(c,r,way||(c.way?c.way():'')),mark:r?RED:'',css})); 
+      const css='@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}', mk=r=>G0.Vec1405.make(words(D,{foot:foot(c,r,way||(c.way?c.way():'')),mark:r||'',css})); 
       if(c.ways&&'serviceWorker' in navigator) setTimeout(()=>c.ways.forEach(w=>fetch(c.data(w)).catch(()=>{})),4000);   // the other ways of this rawi, so that each opens without internet too
-      return o.v=[mk(false),mk(true)]; }).catch(x=>{ delete OPEN[key]; throw x; });
+      return o.v=[mk(''),mk(RED),mk(BLUE)]; }).catch(x=>{ delete OPEN[key]; throw x; });
     return o.q; }
   const has=k=>!!(LIST[k]&&!(LIST[k].not&&LIST[k].not())&&(!LIST[k].soon||/[?&]riwtest/.test(G0.location?G0.location.search:''))&&G0.Vec1405&&G0.Vec1405.ok);
   // the mushafs of a rawi, one for each wajh that changes the page: its name, the awjuh it is written in, and whether it is the one his choice opens
@@ -105,10 +105,13 @@
   if(typeof document==='undefined'||!G0.Vec1405) return;
   // the words of an ayah for the share picture, the names and the bands stay those of Vec1405 itself
   const V=G0.Vec1405, O=Object.assign({},V), k=()=>{ const c=R.cur(); return !has(c)?'':LIST[c].way?c+'-'+LIST[c].way():c; };
-  for(const f of ['load','layout','page','pic']) V[f]=(...a)=>{ const c=k(); return c?open(c).then(v=>v[+!!R.red(a[0])][f](...a)):O[f](...a); };
-  V.ready=(...a)=>{ const c=k(); if(!c) return O.ready(...a); const v=OPEN[c]&&OPEN[c].v; return v?v[+!!R.red(a[0])].ready(...a):null; };
+  for(const f of ['load','layout','page','pic']) V[f]=(...a)=>{ const c=k(); return c?open(c).then(v=>v[+R.red(a[0])||0][f](...a)):O[f](...a); };
+  V.ready=(...a)=>{ const c=k(); if(!c) return O.ready(...a); const v=OPEN[c]&&OPEN[c].v; return v?v[+R.red(a[0])||0].ready(...a):null; };
   V.trim=(...a)=>{ O.trim(...a); for(const c in OPEN) if(OPEN[c].v) OPEN[c].v.forEach(v=>v.trim(...a)); };
-  V.rk=p=>{ const c=k(); return (c||'hafs')+(c&&p&&R.red(p)?'!':''); };
+  V.rk=p=>{ const c=k(), r=c&&p?R.red(p):0; return (c||'hafs')+(r===2?'~!':r?'!':''); };
+  // the rawi chosen now: his words and his font brought, and the form in which he has a word (natija.js writes the ayah as he reads it): {t text, fam its font, red differs from Hafs}, {gone}, {html} where signs are laid over it, or null
+  R.openCur=()=>{ const c=k(); return c?open(c):Promise.resolve(null); };
+  R.form=(s,a,w)=>{ const c=k(), e=c&&OPEN[c]&&OPEN[c].D&&OPEN[c].D.words[s+':'+a+':'+w]; if(!e) return null; if(e.gone) return {gone:1}; const red=e.red!==0; return !e.t?null:e.o?{html:R.word(s,a,w)||null,t:e.t,fam:LIST[c.split('-')[0]].family,red}:{t:e.t,fam:LIST[c.split('-')[0]].family,red}; };
   // the number that ayah a of surah s (Hafs's count) has in the rawi's count: the one that ends with it, or the one it runs into; 0 where the rawi counts as Hafs
   R.num=(s,a)=>{ const c=k(), D=c&&OPEN[c]&&OPEN[c].D; if(!D||!D.N) return 0; const e=D.num||(D.num={}); if(!e[s]){ const l=e[s]=[]; for(const x in D.N) if(D.N[x]===0){ const q=x.split(':'); if(+q[0]===s) l.push([+q[1],-1]); } for(const x in D.E){ const q=x.split(':'); if(+q[0]===s) l.push([+q[1],1]); } }
     let n=a; for(const [b,d] of e[s]) if(d>0?b<=a:b<a) n+=d; return Math.max(1,n); };
