@@ -1,0 +1,10 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+idle { page: 133, all: 390 }
+base cpu 25 idle { page: 120, all: 305 }
+engine opened in 120312 ms { page: 91, all: 267 }
+engine at rest { page: 91, all: 267 }
+base cpu 25 run 1 {"at":1798213052045,"err":"لم يكتمل تنزيل المحرك. تأكَّد من الاتصال بالإنترنت."}
+base cpu 25 run 2 {"at":1798213052514,"err":"لم يكتمل تنزيل المحرك. تأكَّد من الاتصال بالإنترنت."}
+highest while reciting 97 after { page: 97, all: 273 }
+
