@@ -1,0 +1,18 @@
+engine there 2363
+engine file 23173931
+  ok   the old one has it not 
+old kept 2
+new kept 1238 shell-v979 shell-v980
+  ok   page kept 
+  ok   the new part is there 
+the old engine works meanwhile 23173931
+second engine kept after 15175
+  ok   the second engine is kept beside the first 
+  ok   not saved twice 
+found him after s 4.907
+said [] state [ false, false ] engine speed 0.08172464563824226
+  ok   an ordinary voice is not called a whisper 
+red [ '67:1: ', '67:2: ', '67:3: ', '67:4: ' ]
+yellow [ '67:1: ', '67:2: ', '67:3: ', '67:4: ' ]
+errors: none
+FAILED: 0
