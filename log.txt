@@ -1,0 +1,4 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+base warm, middle of 6 on one machine: page seen 4087 program over it 4087 ready for a touch 4103 [[4101,4101,4201],[4393,4393,4588],[3917,3917,4001],[3606,3606,3712],[4000,4000,4103],[4087,4087,4101]]
+now warm, middle of 6 on one machine: page seen 1608 program over it 3298 ready for a touch 3300 [[1693,2013,3192],[1511,3499,3616],[1597,3014,3101],[1613,3298,3300],[1608,2000,3104],[1595,3490,3495]]
