@@ -1,0 +1,17 @@
+(page) bars {"none":1}
+ok   mushaf {"id":"musD","box":[190,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library {"id":"qirD","box":[26,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g0 {"id":"qirD","box":[422,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g1 {"id":"qirD","box":[318,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g2 {"id":"qirD","box":[315,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g3 {"id":"qirD","box":[227,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g4 {"id":"qirD","box":[421,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g5 {"id":"qirD","box":[55,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g6 {"id":"qirD","box":[364,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g7 {"id":"qirD","box":[415,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g8 {"id":"qirD","box":[465,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g9 {"id":"qirD","box":[485,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g10 {"id":"qirD","box":[189,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g11 {"id":"qirD","box":[341,785],"over":[],"cut":[],"out":[],"small":0}
+errors: none
+FAILED: 0 of 15
