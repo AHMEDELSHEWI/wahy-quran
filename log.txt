@@ -1,0 +1,6 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+susi-t done 3858 3634
+khallad-s done 4743 4844
+rawh-q done 7167 6054
+pages 3020 different 0
