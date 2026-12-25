@@ -1,0 +1,31 @@
+warsh reciter now mq:120 :: 2:3 plays row 2 should be 2-2 | 2:6 plays row 5 should be 5-5 | 2:255 plays row 254 should be 253-254 | 5:3 plays row 4 should be 4-4 | 18:110 plays row 105 should be 105-105 | 2:286 plays row 285 should be 285-285
+qalun reciter now mq:270 :: 2:3 plays row 2 should be 2-2 | 2:6 plays row 5 should be 5-5 | 2:255 plays row 254 should be 253-254 | 5:3 plays row 4 should be 4-4 | 18:110 plays row 105 should be 105-105 | 2:286 plays row 285 should be 285-285
+duri_abi_amr reciter now mq:269 :: 2:3 plays row 2 should be 2-2 | 2:6 plays row 5 should be 5-5 | 2:255 plays row 253 should be 253-253 | 5:3 plays row 4 should be 4-4 | 18:110 plays row 105 should be 105-105 | 2:286 plays row 285 should be 285-285
+susi reciter now mq:65 :: 2:3 plays row 2 should be 2-2 | 2:6 plays row 5 should be 5-5 | 2:255 plays row 253 should be 253-253 | 5:3 plays row 4 should be 4-4 | 18:110 plays row 105 should be 105-105 | 2:286 plays row 285 should be 285-285
+ready 1
+engine 2:3 itself: X.judgeTiming is not a function ; the next ayah: X.judgeTiming is not a function
+engine 2:7 itself: X.judgeTiming is not a function ; the next ayah: X.judgeTiming is not a function
+listen 2:286 البقرة ٢٨٦
+✕ ["https://cdn.mp3quran.net/audio/mahmoud-husary/r3/002.mp3 rs4 t12357.9"]
+listen 18:110 الكهف ١١٠
+✕ ["https://cdn.mp3quran.net/audio/mahmoud-husary/r3/018.mp3 rs4 t3003.9"]
+listen 2:3 البقرة ٣
+✕ ["https://cdn.mp3quran.net/audio/mahmoud-husary/r3/002.mp3 rs4 t33.0"]
+root الليل: تبحث عن: آية فيها كلمة جذرها (ليل). أي موضع ٨١ أول الآية ١٠ الشروط الصيغ السور ٤٩ كلمة ثانية ٩٢ كلمة في ٨١ آية
+root الصبر: تبحث عن: آية فيها كلمة جذرها (صبر). أي موضع ٩٣ أول الآية ١٦ آخر الآية ١٩ الشروط الصيغ السور ٤٥ كلمة ثانية ١٠٣ 
+root السلطان: تبحث عن: آية فيها كلمة جذرها (سلط). أي موضع ٣٩ آخر الآية ٢ الشروط الصيغ السور ٢٧ كلمة ثانية ٣٩ كلمة في ٣٩ آية 
+root الابن: تبحث عن: آية فيها كلمة جذرها (بني). أي موضع ١٥٠ أول الآية ١٤ آخر الآية ١٢ الشروط الصيغ السور ٥٣ كلمة ثانية ١٨٣
+root فيها الصبر والصلاة: تبحث عن: آية فيها كلمة (فيها)، وبعدها مباشرة كلمة جذرها (صبر)، وبعدها مباشرة كلمة جذرها (صلو). متتالية ٠ دون ا
+root علم: تبحث عن: آية فيها كلمة جذرها (علم). أي موضع ٧٢٨ أول الآية ٣٦ آخر الآية ٣٠٩ الشروط الصيغ السور ٨٥ كلمة ثانية ٨٥
+root يعلمون: تبحث عن: آية فيها كلمة جذرها (علم). أي موضع ٧٢٨ أول الآية ٣٦ آخر الآية ٣٠٩ الشروط الصيغ السور ٨٥ كلمة ثانية ٨٥
+اقرا يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.
+dead إذاعة القرآن الكريم من القاهرة / تعذّر التشغيل. اضغط ▶ لإعادة المحاولة / إعادة المحاولة
+again إذاعة القرآن الكريم من القاهرة / مباشر الآن / إيقاف مؤقت ["https://stream.radiojar.com/8s5u5tpdtwzuv rs3 t2.8"]
+mic then radio: live=false ["https://stream.radiojar.com/8s5u5tpdtwzuv rs3 t2.7"]
+noengine وضع التسميع: 283 رجوع وضع التسميع تلقائي يختار البرنامج ما يناسب هاتفك، واختار الآن: الكامل، يصحّح وأنت تقر
+noengine عند الخطأ: 165 رجوع عند الخطأ كشف الأخطاء أثناء التسميع كشف أخطاء التشكيل (الحركات) صوت خفيف عند الخطأ ال
+noengine تحديث: 211 رجوع تحديث البرنامج يتحدَّث البرنامج وحده، ويخبرك بالجديد عند فتحه. وهذا الزر يبحث عن التح
+noengine محرّك: 494 رجوع محرّك السماع هذه الصفحة لا تستطيع تنزيل المحرك وحدها. نزّل الملف من الرابط أدناه، ثم 
+noengine العمل دون: 358 رجوع العمل دون إنترنت يحفظ البرنامج نفسه على جهازك عند أول فتح له، والصفحات التي فتحتها من
+noengine التسميع المباشر: 280 رجوع التسميع المباشر اضغط زر الميكروفون ليبدأ التسميع من أول الصفحة. ولتبدأ من آية غيرها، 
+errors 
