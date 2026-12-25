@@ -1,0 +1,18 @@
+16:14:23 Performing Streamed Install
+Success
+16:14:39   ok   the page is up 
+16:14:48 at http://localhost:8123/wahy-quran/musahhih/
+16:14:58   ok   confirm yes: box ["أأحذف هذا الملف؟","إلغاء","حسنًا"]
+16:15:00   ok   confirm yes: answer "yes"
+16:15:05   ok   confirm no: box ["أأحذف هذا الملف؟","إلغاء","حسنًا"]
+16:15:07   ok   confirm no: answer "no"
+16:15:13   ok   alert: box ["تم الحفظ.","حسنًا"]
+16:15:15   ok   alert: answer "done"
+16:15:19   ok   Back answers no "no"
+16:15:19 wirdExact no ask asked
+16:15:24 topResumedActivity=ActivityRecord{265095199 u0 com.android.settings/.spa.SpaActivity t9}
+16:15:30 after allowing yes
+16:15:31 info {"st":"idle","wifi":true,"free":4854153216,"keep":314572800,"got":0,"why":"","q":[],"cur":[],"gone":[],"have":{}} {"on":false,"slow":false,"gone":0,"sec":[],"cur":[],"st":"idle","wifi":true,"free":4854079488,"keep":1073741824,"got":0,"why":""}
+Warning: Activity not started, its current task has been brought to the front
+16:15:45   ok   back to his place, not to the wird ["http://localhost:8123/wahy-quran/musahhih/?p=99","http://localhost:8123/wahy-quran/musahhih/?p=99"]
+16:15:45 
