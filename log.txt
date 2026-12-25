@@ -1,0 +1,104 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+base idx memory before { page: 271, all: 452 } after { page: 302, all: 487 }
+all 516 ms
+-- by file
+   387 (program)
+    29 himma.js
+    27 showModal
+    22 idxAgain
+    13 ui2.js
+    13 idxTab
+     8 vec1405.js
+     4 
+     2 get ayat
+     2 click
+     2 requestAnimationFrame
+     2 fihris
+     1 getElementById
+     1 rasm.js
+     1 AR
+     1 pushState
+     1 f
+     1 $.onclick
+     1 surahPage
+     0 querySelector
+     0 nextNode
+     0 closest
+-- self
+   387 (program) :0:-1
+    27 showModal :0:-1
+    25 surahRange himma.js:59:19
+    22 idxAgain :2383:17
+    13 idxTab :2384:15
+    12 fitInfo ui2.js:158:14
+     4 get d vec1405.js:27:59
+     3 q vec1405.js:23:57
+     2 get ayat :2851:1206
+     2 click :0:-1
+     2 requestAnimationFrame :0:-1
+     2 strip himma.js:63:16
+     2  :2380:17
+     2 range himma.js:60:16
+     2 fihris :2374:15
+     1 contour vec1405.js:22:18
+     1 getElementById :0:-1
+     1 text rasm.js:33:15
+     1 AR :509:11
+     1 pushState :0:-1
+     1 f :1:736
+     1 $.onclick :2409:62
+     1 pfOf ui2.js:171:11
+     1  :509:90
+     1  :1:325
+     1 surahPage :2367:18
+     1  :1:636
+     0 label ui2.js:49:16
+-- with what it calls
+   516 (root) :0
+   387 (program) :0
+    60 idxAgain :2383
+    60  :2374
+    58 idxTab :2384
+    52  :1
+    50 click :0
+    49 $.onclick :2409
+    45 fihris :2374
+    35  :2380
+    29 range himma.js:60
+    27 HTMLDialogElement.showModal ui2.js:255
+    27 surahRange himma.js:59
+    27 showModal :0
+    12 sliderUp ui2.js:163
+    12 fitInfo ui2.js:158
+     9  :2375
+     8 get d vec1405.js:27
+     4 contour vec1405.js:22
+     3 q vec1405.js:23
+     3 f :1
+     2 get ayat :2851
+     2 requestAnimationFrame :0
+     2 strip himma.js:63
+     1 AR :509
+     1 tree rasm.js:35
+     1  rasm.js:37
+     1 MutationObserver.observe.childList rasm.js:37
+     1 getElementById :0
+     1 text rasm.js:33
+     1 pushState :0
+     1 settle ui2.js:261
+     1 add ui2.js:265
+     1 watchD ui2.js:271
+     1 pfOf ui2.js:171
+     1 pfAll ui2.js:172
+     1  ui2.js:176
+     1  :509
+     1 surahPage :2367
+     0 label ui2.js:49
+     0  ui2.js:78
+     0  :0
+     0 querySelector :0
+     0 idxCur :2410
+     0 nextNode :0
+heap after 33.948676 canvases  imgs 1200x2303
+
