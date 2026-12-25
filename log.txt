@@ -1,0 +1,4 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+now shuba 3 s no line 879 [{"seen":{},"gap":266.59999999999997,"dcl":116,"early":341,"page":489,"all":745,"gone":790},52,"shuba!",""]
+turns without a line [ 29, 27, 27, 27, 25 ]
