@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+full    old version whole                  shell-v981
+full    opened with                        shell-v981
+full    new version whole after ms         -1
+full    versions kept                      shell-v981
+full    then, no line at all               [{"seen":{},"gap":83.30000000000001,"dcl":273},true,"clear",77,6]
+full    his own things                     ["{\"2:255\":{\"c\":1,\"t\":\"x\"}}","{\"a\":1}",300000,200000,"77"]
+full    turn                               -1
+full    old text file gone                 [true,false,157]
+full    large files read                   [1734513,623146,763389,647804,14848852,true]
+full    faults                             []
