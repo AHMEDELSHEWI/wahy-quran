@@ -1,0 +1,12 @@
+const fs=require('fs'),vm=require('vm'),D='/tmp/r2old/musahhih/';
+const H=JSON.parse(fs.readFileSync(D+'data/hafs.json'));
+const el=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':k==='style'?{}:el(),apply:()=>el(),set:()=>true});
+const w={console,Rmz:{svg:()=>'',chip:()=>''},addEventListener(){},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},localStorage:{getItem:()=>null,setItem(){}},navigator:{},location:{search:'',href:''},URLSearchParams};
+w.window=w; w.document=new Proxy({},{get:(t,k)=>k==='addEventListener'?()=>{}:k==='querySelectorAll'?()=>[]:k==='getElementById'||k==='querySelector'?()=>null:el()});
+const idx={}; H.ayat.forEach(a=>idx[a.s+':'+a.a]=a);
+w.MushafCtx={ayat:()=>H.ayat,D:()=>H,idx:()=>idx,pageOf:()=>1};
+vm.createContext(w); vm.runInContext(fs.readFileSync(D+'adawat.js','utf8'),w); vm.runInContext(fs.readFileSync(D+'sual.js','utf8'),w);
+const _=w.Adawat._, syn=k=>_.SYN.filter(g=>g.includes(k)).flat();
+exports.w=w; exports._=_; exports.H=H;
+exports.core=w.SualCore({ayat:H.ayat,names:H.names,norm:w.Adawat.norm,rasm:_.rasm,stem:_.stem,syn});
+const T='/home/claude/spa5k/tafsir_api/tafsir/'; const load=slug=>{ const m={}; for(let s=1;s<=114;s++){ try{ const j=JSON.parse(fs.readFileSync(T+slug+'/'+s+'.json')); for(const x of Array.isArray(j)?j:j.ayahs) m[(x.surah||s)+':'+x.ayah]=x.text; }catch(e){} } return m; }; exports.load=load;
