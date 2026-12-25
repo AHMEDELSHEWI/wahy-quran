@@ -1,0 +1,18 @@
+30err 6926 ms
+31tad 4532 ms
+32bub 4982 ms
+33bub2 4898 ms
+34jam 2080 ms
+35jam-ev 2447 ms
+36jam-home 1451 ms
+37jamz 2550 ms
+38jamk waited in vain: document.querySelectorAll('#jamD .it').length>0
+38jamk 11123 ms
+40mutun-sh 2078 ms
+41mutun-durrah 2066 ms
+42mutun-tayyiba 2069 ms
+43gharib 3400 ms
+44morph waited in vain: document.querySelector('#mrfD[open]')
+44morph 34249 ms
+45plan 2081 ms
+no errors
