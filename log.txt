@@ -1,0 +1,85 @@
+from http://127.0.0.1:8099/musahhih/ pageturn.js?v=5
+program ready 93 ms
+ar-tafsir-muyassar,ar-tafsir-al-mukhtasar,ar-tafsir-ibn-kathir,ar-tafsir-al-baghawi,ar-tafsir-al-tabari,ar-tafseer-al-qurtubi,ar-tafsir-al-jalalayn,ar-tafsir-al-wasit,adwa-al-bayan,tafsir-ibn-al-jawzi,tafsir-ibn-uthaymeen,tafsir-ibn-al-qayyim,ar-tafsir-as-saadi,sharh-taqrib,sharh-ibnnazim,sharh-ghanim
+=== mawsua
+  page area 53,685,384
+  ok   finger to the right: next page  [صفحة ١٤١ -> صفحة ١٤٢ after 434 ms]
+  ok   finger to the left: back  [صفحة ١٤١ after 199 ms]
+  ok   quick short flick  [صفحة ١٤٢]
+  ok   quick short flick back  [صفحة ١٤١]
+  ok   swipe 18 px, 50 ms  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe 20 px, 400 ms  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe 30 px, 120 ms  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe 45 px, 1200 ms  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe 120 px, 60 ms  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe 330 px, 250 ms  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe 330 px, 1800 ms  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe slanting 60/42 px  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe one jump of 40 px  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe at once 2 moves  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe begins 10 px down, then sideways  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe taken by the browser in the middle  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe rests 0.4 s, then sideways  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe right after a push upwards  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   swipe screen slightly enlarged (1.1)  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   a tap that shakes 3 px turns nothing  [صفحة ١٤١]
+  ok   out and back again: nothing  [صفحة ١٤١]
+  ok   finger up: no turn  [صفحة ١٤١]
+  scrolled 0 -> 0
+  ok   top arrows stand  [[[352,26,52,44,"الصفحة السابقة"],[82,26,52,44,"الصفحة التالية"]]]
+  ok   top arrows turn  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   bottom arrows stand  [[[352,762,52,44,"الصفحة السابقة"],[32,762,52,44,"الصفحة التالية"]]]
+  ok   bottom arrows turn  [صفحة ١٤١ > صفحة ١٤٢ > صفحة ١٤١]
+  ok   three quick turns and back  [صفحة ١٤١ > صفحة ١٤٤ > صفحة ١٤١]
+  ok   two fingers: no turn  [صفحة ١٤١]
+  ok   sideways finger on the enlarged screen: no turn (scale 5.00)  [صفحة ١٤١]
+  ok   a tap enlarges  [true,226,461]
+  ok   moving inside the enlarged page: no turn  [صفحة ١٤١]
+  moved to true,116,461
+  ok   enlarged, at its left edge: next page, still enlarged  [صفحة ١٤٢ true,461,461]
+  ok   enlarged, at its right edge: back  [صفحة ١٤١]
+  ok   a second tap brings it back
+  ok   Back closes the page, the encyclopedia stays
+opens ptv brzv big 71 236
+=== bridges
+  page area 54,684,384
+  ok   finger to the right: next page  [صفحة ٤ من ١٧١ -> صفحة ٥ من ١٧١ after 176 ms]
+  ok   finger to the left: back  [صفحة ٤ من ١٧١ after 173 ms]
+  ok   quick short flick  [صفحة ٥ من ١٧١]
+  ok   quick short flick back  [صفحة ٤ من ١٧١]
+  ok   swipe 18 px, 50 ms  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe 20 px, 400 ms  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe 30 px, 120 ms  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe 45 px, 1200 ms  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe 120 px, 60 ms  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe 330 px, 250 ms  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe 330 px, 1800 ms  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe slanting 60/42 px  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe one jump of 40 px  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe at once 2 moves  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe begins 10 px down, then sideways  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe taken by the browser in the middle  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe rests 0.4 s, then sideways  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe right after a push upwards  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   swipe screen slightly enlarged (1.1)  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   a tap that shakes 3 px turns nothing  [صفحة ٤ من ١٧١]
+  ok   out and back again: nothing  [صفحة ٤ من ١٧١]
+  ok   finger up: no turn  [صفحة ٤ من ١٧١]
+  scrolled 0 -> 0
+  ok   top arrows stand  [[[352,26,52,44,"الصفحة السابقة"],[82,26,52,44,"الصفحة التالية"]]]
+  ok   top arrows turn  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   bottom arrows stand  [[[352,762,52,44,"الصفحة السابقة"],[32,762,52,44,"الصفحة التالية"]]]
+  ok   bottom arrows turn  [صفحة ٤ من ١٧١ > صفحة ٥ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   three quick turns and back  [صفحة ٤ من ١٧١ > صفحة ٧ من ١٧١ > صفحة ٤ من ١٧١]
+  ok   two fingers: no turn  [صفحة ٤ من ١٧١]
+  ok   sideways finger on the enlarged screen: no turn (scale 5.00)  [صفحة ٤ من ١٧١]
+  ok   a tap enlarges  [true,226,461]
+  ok   moving inside the enlarged page: no turn  [صفحة ٤ من ١٧١]
+  moved to true,116,461
+  ok   enlarged, at its left edge: next page, still enlarged  [صفحة ٥ من ١٧١ true,0,461]
+  ok   enlarged, at its right edge: back  [صفحة ٤ من ١٧١]
+  ok   a second tap brings it back
+  ok   first page: stays, its arrow is dim  [صفحة ١ من ١٧١ none]
+  ok   last page: stays, its arrow is dim  [صفحة ١٧١ من ١٧١ none]
+errors on the page: none
+FAILED: 0
