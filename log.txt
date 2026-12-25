@@ -1,0 +1,47 @@
+from http://127.0.0.1:8099/musahhih/ pageturn.js?v=5
+program ready 1034 ms
+gh-491=السراج في بيان غريب القرآن | gh-1424=كلمات القرآن تفسير وبيان | gh-208=تذكرة الأريب في تفسير الغريب | gh-327=التبيان في تفسير غريب القرآن
+first page after 710 ms
+=== taf-word
+  page area 55,683,384
+  ok   finger to the right: next page  [صفحة ١٠١ -> صفحة ١٠٢ after 211 ms]
+  ok   finger to the left: back  [صفحة ١٠١ after 171 ms]
+  ok   quick short flick  [صفحة ١٠٢]
+  ok   quick short flick back  [صفحة ١٠١]
+  ok   swipe 18 px, 50 ms  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe 20 px, 400 ms  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe 30 px, 120 ms  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe 45 px, 1200 ms  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe 120 px, 60 ms  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe 330 px, 250 ms  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe 330 px, 1800 ms  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe slanting 60/42 px  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe one jump of 40 px  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe at once 2 moves  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe begins 10 px down, then sideways  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe taken by the browser in the middle  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe rests 0.4 s, then sideways  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe right after a push upwards  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   swipe screen slightly enlarged (1.1)  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   a tap that shakes 3 px turns nothing  [صفحة ١٠١]
+  ok   out and back again: nothing  [صفحة ١٠١]
+  ok   finger up: no turn  [صفحة ١٠١]
+  scrolled 0 -> 0
+  ok   top arrows stand  [[[352,27,52,44,"الصفحة السابقة"],[82,27,52,44,"الصفحة التالية"]]]
+  ok   top arrows turn  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   bottom arrows stand  [[[352,762,52,44,"الصفحة السابقة"],[32,762,52,44,"الصفحة التالية"]]]
+  ok   bottom arrows turn  [صفحة ١٠١ > صفحة ١٠٢ > صفحة ١٠١]
+  ok   three quick turns and back  [صفحة ١٠١ > صفحة ١٠٤ > صفحة ١٠١]
+  ok   two fingers: no turn  [صفحة ١٠١]
+  ok   sideways finger on the enlarged screen: no turn (scale 5.00)  [صفحة ١٠١]
+  ok   a tap enlarges  [true,226,461]
+  ok   moving inside the enlarged page: no turn  [صفحة ١٠١]
+  moved to true,116,461
+  ok   enlarged, at its left edge: next page, still enlarged  [صفحة ١٠٢ true,461,461]
+  ok   enlarged, at its right edge: back  [صفحة ١٠١]
+  ok   a second tap brings it back
+  ok   first page: stays, its arrow is dim  [صفحة ١ none]
+  ok   last page: stays, its arrow is dim  [صفحة ٤٨٠ none]
+  ok   closed
+errors on the page: none
+FAILED: 0
