@@ -1,0 +1,20 @@
+18:33:19 before load 25.75 6.00 1.98 115/2232 3168 | 458  0.0 zygote64 ; 1359  0.0 wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/etc/wif ; 1180  0.0 webview_zygote ; 311  0.0 vold --blkid_context=u:r:blkid:s0 --blkid_untrusted ; 104  0.0 ueventd ; 586  0.0 traced_probes
+18:34:59 start load 12.20 8.84 3.55 1/2376 4627 | 458  0.0 zygote64 ; 1359  0.0 wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/etc/wif ; 1180  0.0 webview_zygote ; 311  0.0 vold --blkid_context=u:r:blkid:s0 --blkid_untrusted ; 104  0.0 ueventd ; 586  0.0 traced_probes
+18:34:59 Performing Streamed Install
+Success 39
+18:35:11 0 io.github.ahmedelshewi.musahhih/.MainActivity 5103
+18:35:11 0 load 12.95 9.21 3.76 8/2502 4902 | 458  0.0 zygote64 ; 1359  0.0 wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/etc/wif ; 1180  0.0 webview_zygote ; 311  0.0 vold --blkid_context=u:r:blkid:s0 --blkid_untrusted ; 104  0.0 ueventd ; 586  0.0 traced_probes
+18:35:17 1 io.github.ahmedelshewi.musahhih/.MainActivity 2417
+18:35:29 2 io.github.ahmedelshewi.musahhih/.MainActivity 7567
+18:35:35 3 io.github.ahmedelshewi.musahhih/.MainActivity 1796
+18:35:35 3 load 10.21 8.84 3.76 1/2492 4967 | 458  0.0 zygote64 ; 1359  0.0 wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/etc/wif ; 1180  0.0 webview_zygote ; 311  0.0 vold --blkid_context=u:r:blkid:s0 --blkid_untrusted ; 104  0.0 ueventd ; 586  0.0 traced_probes
+18:35:43 4 io.github.ahmedelshewi.musahhih/.MainActivity 3786
+18:35:49 5 io.github.ahmedelshewi.musahhih/.MainActivity 1740
+18:35:56 6 io.github.ahmedelshewi.musahhih/.MainActivity 3376
+18:35:56 6 load 7.68 8.35 3.73 1/2493 5036 | 458  0.0 zygote64 ; 1359  0.0 wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/etc/wif ; 1180  0.0 webview_zygote ; 311  0.0 vold --blkid_context=u:r:blkid:s0 --blkid_untrusted ; 104  0.0 ueventd ; 586  0.0 traced_probes
+18:36:02 7 io.github.ahmedelshewi.musahhih/.MainActivity 1745
+18:36:10 8 io.github.ahmedelshewi.musahhih/.MainActivity 3777
+18:36:10 anr 
+cat: /data/anr/anr_*: No such file or directory
+18:36:10 
+18:36:10 crashes none
