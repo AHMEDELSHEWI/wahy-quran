@@ -1,0 +1,32 @@
+riw-384 riw shuba imgvec
+riw-384 open shuba 2
+riw-384 now hafs; lastErrs kept 0 red marks on the Hafs page [] open in hafs 0
+riw-384 goErr opens {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":0} null | null
+riw-384 after «أصبتُ» in Hafs: flags  shuba list still 2
+riw-384 qalun view imgvec 2:6 on the page is 5 2:255 254
+riw-384 place in the test / marks آية واحدة، مرتبة بترتيب المصحف. سورة البقرة، الآية ٢٥٤ (وبعدّ حفص ٢٥٥)، صفحة ٤٢ ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ لَّهُۥ مَا فِى … x صدِّر العلامات والملاحظات
+riw-384 test cue السؤال ١ من ٣ — اقرأ آية واحدة من: سورة البقرة، الآية ١٥٤ السؤال التالي أول كلمة إنهاء the ayah wanted 2:155 which the page numbers 154
+riw-384 test ended unread: result null
+riw-384 third question السؤال ٣ من ٣ — اقرأ آية واحدة من: سورة الملك، الآية ٢٩ أنهِ وأظهر النتيجة أول كلمة إنهاء
+riw-384 two right, ended at the third درجتك: ١٠٠ من ١٠٠ الملك ٩ ✓ الملك ٢١ ✓
+riw-384 plan سورة البقرة من الآية ١ إلى ٤، صفحة ٢ page numbers of its first and last 1 / 4
+riw-384 session name البقرة ٤ إلى ٦ ٢٥ ديسمبر ٤:١٦ م، ١ د، قالون page numbers 4 to 6
+riw-384 result says سورة البقرة، الآية ٥
+riw-384 plan nearly whole حفظت ٦٠٩٨ آية من ٦٢٣٦ (٩٧٪)، وأنهيت ١٢٢٢ حصة من ١٢٥٢. الختام المتوقّع: السبت، ٢٣ يناير ٢٠٢٧، ١٥ شعبان ١٤٤٨ هـ | list says {"id":"h1798215374016","name":"y","pct":97,"end":false}
+riw-384 student zix2dmx
+riw-384 the student sees the sessions of the owner تُحفظ هنا آخر ٢٠ تلاوة لك بصوتك، على جهازك وحده.
+riw-384 and his tests 
+r2a-384 G ["{\"det\":0,\"har\":1,\"snd\":1,\"kind\":\"nqr\",\"vib\":1}",{"n":23,"bad":0,"red":0,"yel":0,"pct":100},{"n":0,"bad":0,"red":0,"yel":0,"pct":null}]
+r2a-384 G detection off, three red heard: null | كشف الأخطاء متوقف سمعتُ سورة البقرة، ٦ إلى ٧، ولم أحكم على قراءتك. وتشغّل الكشف من «الإعدادات».
+r2a-384 G vowels off: 1 لا أخطاء، بارك الله فيك سورة البقرة، الآية ٨ ولم أحكم على الحركات، فكشف أخطاء التشكيل متوقف.
+r2a-384 I card ختمة في ٣٠ يومًا ١٩٪، الصحة ٩٩٪ بقيت ١٧ صفحة: من صفحة ٥ إلى ٢١، برواية حفص. اعرض الأخطاء | title أنجزتَ ١٩٪ من وِرد اليوم (٤ من ٢١ صفحة)، وصحة التلاوة ٩٩٪ (خطأ واحد)
+r2a-384 B page 6 after its first ayah only ✕ ٦٢٪ البقرة ٦ ✓ ١٠٠٪ البقرة ٥ ✓ متقنة ! تحتاج مراجعة ✕ تحتاج تثبيتًا {"5":[{"t":1798215388659,"pct":100,"n":125,"red":0,"yel":0,"s":1798215388648.2878}],"6":[{"t":1798128988648,"pct":62.5,"n":130,"red":49,"yel":0},{"t":1798215388659,"pct":100,"n":28,"red":0,"yel":0,"s":1798215388648.2878}]}
+r2a-384 B hidden {"8":[{"t":1798215389004,"pct":100,"n":1,"of":9,"red":0,"yel":0,"hint":0,"s":1798215388648.2878}]}
+r2a-384 B hidden shows … بعضها البقرة ٨ ✓ متقنة ! تحتاج مراجعة ✕ تحتاج تثبيتًا … لم تكتمل
+r2a-384 plan with five portions left حفظت ٦٢١٣ آية من ٦٢٣٦ (٩٩٪)، وأنهيت ١٢٤٧ حصة من ١٢٥٢. الختام المتوقّع: الثلاثاء، ٢٩ ديسمبر ٢٠٢٦، ٢٠ رجب ١٤٤٨ هـ | wird sheet says 99
+r2a-384 talqin lists: first ٥ to ١٥ (آخر الصفحة) of 284 the page numbers them 5 to 15
+r2a-384 J older list on both sides: back ok 2 kept false
+r2a-384 question 2:164
+r2a-384 question 2:201
+r2a-384 question 2:134
+r2a-384 the title of the result of a test سورة البقرة
