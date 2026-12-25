@@ -1,0 +1,36 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+idle { page: 123, all: 380 }
+base cpu 50 idle { page: 119, all: 304 }
+engine opened in 4210 ms { page: 252, all: 433 }
+engine at rest { page: 255, all: 436 }
+base cpu 50 run 1 {"at":1798212729878,"rtf":0.2148892857142855,"live":{"late":1.4576999999999973,"slow":4.588337500000005,"look":6.415399999999994,"words":20,"judged":20,"right":20},"open":4.120199999999997,"mem":108789760,"riw":"hafs","rate":0.19435276450939173}
+base cpu 50 run 2 {"at":1798212793266,"rtf":0.18861428571428612,"live":{"late":1.8091374999999985,"slow":5.068637499999998,"look":6.024200000000012,"words":20,"judged":20,"right":20},"open":4.120199999999997,"mem":108789760,"riw":"hafs","rate":0.1943906967792065}
+highest while reciting 347 after { page: 319, all: 510 }
+main thread busy 19893 of 123485
+  9039 (program) :0
+  6388 fam rasm.js:30
+   553 (garbage collector) :0
+   486 say phone.js:167
+   457  engine.js:37
+   423 requestAnimationFrame :0
+   375 logMel engine.js:51
+   293 Locator engine.js:627
+   180 querySelector :0
+   154 put engine.js:39
+   149 now phone.js:38
+   121 ui rasm.js:32
+   104 decode16 :755
+    98 push engine.js:566
+    87 step engine.js:818
+    76 forcedAlign engine.js:268
+    75 chunk engine.js:98
+    65 ctcGreedy engine.js:81
+    62 run phone.js:166
+    59 sim engine.js:1033
+    57 getComputedStyle :0
+    57  phone.js:39
+    55  phone.js:172
+    52  :1
+    47 text rasm.js:33
+
