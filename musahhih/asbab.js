@@ -6,7 +6,7 @@
    takes the editor's notes from the rule printed over them, and opens the whole page at a touch. */
 (function(){
   let IDX=null, SV=null, NOW=null;
-  const load=()=>IDX||(IDX=fetch('data/asbab-idx.json?v=5').then(r=>r.json()).then(j=>NOW=j).catch(e=>{ IDX=null; throw e; }));
+  const load=()=>IDX||(IDX=fetch('data/asbab-idx.json?v=6').then(r=>r.json()).then(j=>NOW=j).catch(e=>{ IDX=null; throw e; }));
   const meta=()=>SV||(SV=fetch('https://archive.org/metadata/asbab_nozol').then(r=>r.json()).then(m=>({dir:m.dir,br:[m.server,m.d1,m.d2].filter(Boolean).map(s=>s.split('.')[0])})).catch(()=>({dir:'/19/items/asbab_nozol',br:['ia800803']})));
   const GEO=new Map();
   const lost=()=>{ throw new Error('no line'); };   // (not kept: asked for again the next time)

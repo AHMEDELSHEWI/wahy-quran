@@ -51,7 +51,7 @@ const Hasad=(()=>{
 
   // ---------- the counts ----------
   let AD=null, ADp=null; const ADK={warsh:'warsh',qalun:'warsh',duri_abi_amr:'duri_abi_amr',susi:'duri_abi_amr',bazzi:'bazzi',qunbul:'bazzi'}, NOAD=/^(hisham|ibn_dhakwan|ibn_wardan|ibn_jammaz|ruways|rawh)$/;
-  const adad=()=>AD?Promise.resolve(AD):ADp||(ADp=fetch('data/adad.json?v=1').then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>AD=j).catch(()=>{ ADp=null; return null; }));
+  const adad=()=>AD?Promise.resolve(AD):ADp||(ADp=fetch('data/adad.json?v=2').then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>AD=j).catch(()=>{ ADp=null; return null; }));
   let SC='all';
   const scopes=()=>{ const L=[]; try{ for(const [,ks] of C.Riw.IM) for(const k of ks) if(H.b[k]) L.push(k); }catch(e){ L.push(...Object.keys(H.b)); } return L; };
   // bits of every ayah in the scope; «كل الروايات» also holds what was recited before this page began to count

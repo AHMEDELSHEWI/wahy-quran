@@ -167,7 +167,7 @@ const MODES=[['lafz','اللفظ','اكتب كلمة أو جزءًا من آية
 function slimRow(a,W,ws,at,cont){ let l=at!=null?at:Math.min(...ws), r=l; while(ws.has(r+1)&&r-l<5) r++; let n=0; for(let i=l;i<=r;i++) n+=bare(W[i]);
   for(let go=1;go;){ go=0; if(r+1<W.length&&n+bare(W[r+1])<=24){ n+=bare(W[++r]); go=1; } if(l>0&&n+bare(W[l-1])<=24){ n+=bare(W[--l]); go=1; } }
   return '<div role="button" class="res slim" data-k="'+a.s+':'+a.a+'"><div class="q">'+(l?'… ':'')+W.slice(l,r+1).map((w,i)=>ws.has(l+i)?'<mark>'+esc(w)+'</mark>':esc(w)).join(' ')+(r<W.length-1||cont?' …':'')+'</div><div class="p">'+esc(name(a.s))+' '+AR(num(a))+'<br>'+hnum(a)+'صفحة '+AR(C().pageOf(a))+'</div></div>'; }
-function openSearch(o){ if(!window.Bahth){ const x=document.createElement('script'); x.src='bahth.js?v=2'; x.onload=()=>openSearch(o); document.head.appendChild(x); return; } const d=dialog('adwSrch','البحث في المصحف'), b=d.querySelector('.bd');
+function openSearch(o){ if(!window.Bahth){ const x=document.createElement('script'); x.src='bahth.js?v=3'; x.onload=()=>openSearch(o); document.head.appendChild(x); return; } const d=dialog('adwSrch','البحث في المصحف'), b=d.querySelector('.bd');
   if(!b.dataset.ok){ b.dataset.ok=1;
     b.innerHTML='<input type="search" id="adwQ" placeholder="اكتب كلمة أو جزءًا من آية، أو اسم سورة ورقم آية" aria-label="ابحث في المصحف" autocomplete="off"><div class="chips" id="adwK" style="margin-top:8px"></div><div class="small" id="adwN" style="margin:8px 2px">يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.</div><div id="adwR"></div>';
     let t=0, md='lafz', sq=0; const q=b.querySelector('#adwQ'), K=b.querySelector('#adwK');

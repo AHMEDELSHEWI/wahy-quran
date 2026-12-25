@@ -103,7 +103,7 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
 
 <script src="hafs.js?v=1"></script><script src="rasm.js?v=3"></script><script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script>
 <script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=9"></script>
-<script src="pageturn.js?v=6"></script><script src="tafscan.js?v=119"></script><script src="ihalat.js?v=8"></script>
+<script src="pageturn.js?v=7"></script><script src="tafscan.js?v=120"></script><script src="ihalat.js?v=8"></script>
 <script src="bridges.js?v=10"></script><script src="tafsir.js?v=12"></script>
 <script src="cutter.js?v=86"></script>
 <script src="tarifi.js?v=6"></script>
@@ -153,12 +153,12 @@ function idbQir(){
   return QIRP;
 }
 const getJSON=u=>fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
-const farshGet=()=>getJSON('data/farsh.json?v=8').then(j=>{ FARSH=j; if(D) qirFill(); }).catch(()=>{ FARSH=0; if(D) qirFill(); });   // 0: لم يصل الملف
+const farshGet=()=>getJSON('data/farsh.json?v=9').then(j=>{ FARSH=j; if(D) qirFill(); }).catch(()=>{ FARSH=0; if(D) qirFill(); });   // 0: لم يصل الملف
 
 // who reads how, in words, with what holds only in waqf or only in wasl: the program's own data (data/jam.json, from which the word panel in the
 // mushaf speaks too). data/farsh.json, which only names who differs from Hafs, is asked for when that data does not come
 let PUB=null, PUBQ=null; const addJS=u=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>{ s.remove(); no(new Error(u)); }; document.head.append(s); });
-const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON('data/jam.json?v=22'),window.JamCore||addJS('jam.js?v=73'),window.PubReadings||addJS('pubreadings.js?v=2')]);
+const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON('data/jam.json?v=23'),window.JamCore||addJS('jam.js?v=74'),window.PubReadings||addJS('pubreadings.js?v=2')]);
   PUB=PubReadings.make({JamCore,jam,mutun:{},ayah:(s,x)=>{ const i=idx[s+':'+x]; return i==null?null:D.ayat[i]; },suraName:s=>D.names[s-1]}); if(D) qirFill(); })().catch(e=>{ PUBQ=null; return farshGet(); }));
 
 async function boot(){
