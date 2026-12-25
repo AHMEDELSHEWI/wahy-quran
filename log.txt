@@ -1,0 +1,4 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+now qalun 3 s no line 747 [{"seen":{},"gap":233.40000000000003,"dcl":97,"early":242,"page":609,"all":607,"gone":720},52,"qalun-qs!",""]
+turns without a line [ 16, 28, 26, 26, 25 ]
