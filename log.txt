@@ -1,0 +1,4 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+base qalun 15 s no line 920 [{"seen":{},"gap":400,"dcl":101,"all":308,"page":915},52,"qalun-qs!",""]
+turns without a line [ 26, 19, -1, 23, 25 ]
