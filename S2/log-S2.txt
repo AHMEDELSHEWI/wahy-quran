@@ -1,0 +1,8 @@
+warshb old state {"page":3,"view":"imgriw","hidden":true,"wm":false,"live":false,"riw":"warsh"}
+warshb old REDS {"sounds":6236}
+warshb old {"said":74,"shown":74,"unread":[],"early":["2:6:4 -4.7"],"missed":[],"d50":0.55,"d90":2.88,"d99":3.82,"gone":0}
+warshb old pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"warsh"}
+warshb new state {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"warsh"}
+warshb new REDS {"sounds":6236}
+warshb new {"said":74,"shown":74,"unread":[],"early":["2:6:4 -4.6"],"missed":[],"d50":0.55,"d90":3.32,"d99":4.54,"gone":0}
+warshb new pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"warsh"}
