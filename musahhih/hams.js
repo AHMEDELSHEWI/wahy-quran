@@ -12,16 +12,20 @@
     return { n, wh: n ? s / n : 0, k, like: k ? m / k : 1 }; }
   // how far the sound stands above what is behind it, in dB: the loud moments against the quiet ones (d: 80 bands x T moments, as the engines are given it, 0.4 s of nothing at both ends)
   function above(d, T) { const e = []; for (let t = 42; t < T - 42; t += 2) { let s = 0; for (let m = 4; m < 60; m += 2) s += d[m * T + t]; e.push(s / 28); } e.sort((x, y) => x - y); return e.length < 20 ? 60 : 40 * (e[Math.floor(e.length * 0.92)] - e[Math.floor(e.length * 0.08)]); }
+  // how much what is behind him changes from moment to moment, its loudness aside: people talking 3.3 to 6, a fan or the echo of a hall 1 to 2.8 (in the quietest third of the sound; null when it is too short to say)
+  function stir(d, T) { const G = [], E = []; for (let t = 42; t + 50 <= T; t += 8) { const v = new Float64Array(14); let e = 0; for (let b = 0; b < 14; b++) { let s = 0; for (let m = 4 + b * 4; m < 8 + b * 4; m++) for (let k = 0; k < 8; k++) s += d[m * T + t + k]; v[b] = 40 * s / 32; e += v[b] / 14; } G.push(v); E.push(e); }
+    if (G.length < 24) return null; const c = E.slice().sort((x, y) => x - y)[Math.floor(0.3 * (G.length - 1))]; let s = 0, n = 0; for (const e of E) if (e <= c) n++;
+    for (let b = 0; b < 14; b++) { let m = 0, q = 0; for (let i = 0; i < G.length; i++) if (E[i] <= c) { const x = G[i][b] - E[i]; m += x; q += x * x; } s += Math.sqrt(Math.max(0, q / n - (m / n) ** 2)) / 14; } return s; }
   // which engine is asked next, and whose answer is followed (runs beside the engines: infer-worker.js)
   // He leaves the first engine for a whisper, or where the two part and the sound does not stand clear of what is behind it; a learner's slips also part them a
-  // little (the second is quicker to hear the verse as it should be), so in a clear place much more is asked
-  const LOW = 0.88, CLEAR = 0.76, BACK = 0.05;
-  function router() { let L = [], N = 0, n = 0; const st = { ear: false, wh: false, like: 1, p: 0, ab: 60 };
-    return { st, fresh() { L = []; N = n = 0; Object.assign(st, { ear: false, wh: false, like: 1, p: 0, ab: 60 }); }, need: () => N < 80 || n++ % 5 === 0 ? 'both' : st.ear ? 'ear' : 'voice',
-      pick(a, b, d, T) { if (a && b) { const p = pair(a, b); if (p.k > 3) { L.push([p.k, p.like * p.k, p.n, p.wh * p.n, above(d, T) * p.k]); let k = 0, l = 0, m = 0, w = 0, q = 0, i = L.length - 1; for (; i >= 0 && k < 300; i--) { k += L[i][0]; l += L[i][1]; m += L[i][2]; w += L[i][3]; q += L[i][4]; } L = L.slice(i + 1); N = k;
-            st.like = l / k; st.ab = q / k; st.p = m ? w / m : 0; st.wh = st.p > (st.wh ? 0.4 : 0.6); const lim = (st.ab > 24 ? CLEAR : LOW) - (k < 120 ? 0.05 : 0) + (st.ear ? BACK : 0); st.ear = st.wh || st.like < lim; } }
+  // little (the second is quicker to hear the verse as it should be), so in a clear place much more is asked, and where only a fan or the echo of a hall is behind him
+  const LOW = 0.88, CLEAR = 0.76, BACK = 0.05, STEADY = 3.1;
+  function router() { let L = [], N = 0, n = 0; const st = { ear: false, wh: false, like: 1, p: 0, ab: 60, stir: 9 };
+    return { st, fresh() { L = []; N = n = 0; Object.assign(st, { ear: false, wh: false, like: 1, p: 0, ab: 60, stir: 9 }); }, need: () => N < 80 || n++ % 5 === 0 ? 'both' : st.ear ? 'ear' : 'voice',
+      pick(a, b, d, T) { if (a && b) { const p = pair(a, b); if (p.k > 3) { L.push([p.k, p.like * p.k, p.n, p.wh * p.n, above(d, T) * p.k, stir(d, T)]); let k = 0, l = 0, m = 0, w = 0, q = 0, f = 0, g = 0, i = L.length - 1; for (; i >= 0 && k < 300; i--) { k += L[i][0]; l += L[i][1]; m += L[i][2]; w += L[i][3]; q += L[i][4]; if (L[i][5] !== null) { f += L[i][5] * L[i][0]; g += L[i][0]; } } L = L.slice(i + 1); N = k;
+            st.like = l / k; st.ab = q / k; st.stir = g ? f / g : 9; st.p = m ? w / m : 0; st.wh = st.p > (st.wh ? 0.4 : 0.6); const lim = (st.ab > 24 || st.stir < STEADY ? CLEAR : LOW) - (k < 120 ? 0.05 : 0) + (st.ear ? BACK : 0); st.ear = st.wh || st.like < lim; } }
         return st.ear ? b || a : a || b; } }; }
-  if (typeof document === 'undefined') { W.Hams = { pair, router, above }; return; }
+  if (typeof document === 'undefined') { W.Hams = { pair, router, above, stir }; return; }
 
   const PAIRS = ['دت', 'ذث', 'زس', 'زص', 'غخ', 'عح', 'ضط', 'جش', 'ظث'], SAME = new Set(PAIRS.flatMap(p => [p, p[1] + p[0]]));
   let on = false, ear = false, told = false, t0 = 0, found = false, near = false;
