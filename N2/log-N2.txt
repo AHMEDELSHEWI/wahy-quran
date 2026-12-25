@@ -1,0 +1,17 @@
+hagain new state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hagain new RESULT "natD: هذه التلاوة ١ السابقة ١ الصفحات الجلسات سورة الكهف، الآية ١٠٤ ٩٧٪ ٱلَّذِينَ ضَلَّ سَعْيُهُمْ فِى ٱلْحَيَوٰةِ ٱلدُّنْيَا وَهُمْ يَحْسَبُونَ أَنَّهُمْ يُحْسِنُونَ صُنْعًا ﴿١٠٤﴾ الملوّن موضع الخطأ حركة مكان حركة قراءتك يَحْسِبُونَ كسرة الصواب يَحْسَبُونَ فتحة أول مرة، ويزول بعد تلاوة صحيحة المصحف آيتي آية الشيخ الشيخ الحصري: توسط المنفصل المنشاوي: توسط المنفصل أيمن سويد: توسط المنفصل أحمد عيسى المعصراوي: توسط المنفصل صابر عبد الحكم: توسط المنفصل عبد الرشيد صوفي: توسط المنفصل الحصري (المعلم): توسط المنفصل الحصري (مجود): توسط المنفصل المنشاوي (مجود): توسط المنفصل صابر عبد الحكم: قصر المنفصل الشرح أصبتُ ‹ السابق ١ من ١ التالي ›"
+hagain new SAY ["18:104 المطلوب فتحة، وقرأتَ كسرة. وقرأها بالكسر نافع وابن كثير وأبو عمرو والكسائي ويعقوب وخلف العاشر."]
+hagain new REDS {"sounds":0,"18:104":["يَحْسَبُ haraka سَ>سِ"]}
+hagain new {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.32,"d90":0.5,"d99":2.46,"gone":0}
+hagain new SOUND [[15.74,["18:104 7 haraka early"]]]
+hagain new RED [first,gone] {"18:104 7 haraka":[15.8,null]}
+hagain new SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":15.4488125} ayah said until 34.5788125 sound after the word [0.29]
+hagain new pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hclean new state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hclean new RESULT "natD: هذه التلاوة السابقة الصفحات الجلسات سورة الكهف، ١٠٣ إلى ١٠٦ ١٠٠٪ لا أخطاء، بارك الله فيك سورة الكهف، ١٠٣ إلى ١٠٦ ١٠٣ ١٠٤ ١٠٥ ١٠٦ قراءتك الشيخ"
+hclean new SAY []
+hclean new REDS {"sounds":0}
+hclean new {"said":39,"shown":39,"unread":[],"early":[],"missed":[],"d50":0.32,"d90":0.51,"d99":2.45,"gone":0}
+hclean new SOUND []
+hclean new RED [first,gone] {}
+hclean new pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
