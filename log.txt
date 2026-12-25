@@ -1,0 +1,49 @@
+from http://127.0.0.1:8099/musahhih/ pageturn.js?v=5
+program ready 863 ms
+library book, first page after 776 ms
+its number of pages after 778 ms
+=== library
+  page area 170,562,384
+  ok   finger to the right: next page  [صفحة ٥ من ٤٣٧ -> صفحة ٦ من ٤٣٧ after 193 ms]
+  ok   finger to the left: back  [صفحة ٥ من ٤٣٧ after 175 ms]
+  ok   quick short flick  [صفحة ٦ من ٤٣٧]
+  ok   quick short flick back  [صفحة ٥ من ٤٣٧]
+  ok   swipe 18 px, 50 ms  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe 20 px, 400 ms  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe 30 px, 120 ms  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe 45 px, 1200 ms  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe 120 px, 60 ms  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe 330 px, 250 ms  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe 330 px, 1800 ms  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe slanting 60/42 px  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe one jump of 40 px  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe at once 2 moves  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe begins 10 px down, then sideways  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe taken by the browser in the middle  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe rests 0.4 s, then sideways  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe right after a push upwards  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   swipe screen slightly enlarged (1.1)  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   a tap that shakes 3 px turns nothing  [صفحة ٥ من ٤٣٧]
+  ok   out and back again: nothing  [صفحة ٥ من ٤٣٧]
+  ok   finger up: no turn  [صفحة ٥ من ٤٣٧]
+  scrolled 0 -> 0
+  ok   top arrows stand  [[[354,116,52,46,"الصفحة السابقة"],[30,116,52,46,"الصفحة التالية"]]]
+  ok   top arrows turn  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   bottom arrows stand  [[[354,759,52,46,"الصفحة السابقة"],[30,759,52,46,"الصفحة التالية"]]]
+  ok   bottom arrows turn  [صفحة ٥ من ٤٣٧ > صفحة ٦ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   three quick turns and back  [صفحة ٥ من ٤٣٧ > صفحة ٨ من ٤٣٧ > صفحة ٥ من ٤٣٧]
+  ok   two fingers: no turn  [صفحة ٥ من ٤٣٧]
+  ok   sideways finger on the enlarged screen: no turn (scale 5.00)  [صفحة ٥ من ٤٣٧]
+  ok   a tap enlarges  [true,226,461]
+  ok   moving inside the enlarged page: no turn  [صفحة ٥ من ٤٣٧]
+  moved to true,116,461
+  ok   enlarged, at its left edge: next page, still enlarged  [صفحة ٦ من ٤٣٧ true,461,461]
+  ok   enlarged, at its right edge: back  [صفحة ٥ من ٤٣٧]
+  ok   a second tap brings it back
+  ok   the phone Back closes it
+  ok   it opens again at the page he left  [صفحة ٥ من ٤٣٧]
+waqfeya: صفحة ١ من ٢٨٠
+ > صفحة ٢ من ٢٨٠
+  ok   no such pages: the archive viewer stands in
+errors on the page: none
+FAILED: 0
