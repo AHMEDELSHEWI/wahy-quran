@@ -163,7 +163,8 @@ window.Tadabbur = (() => {
   let CUR = null; // {a, cat, shown}
   const tadarusLink = () => /android/i.test(navigator.userAgent) ? 'https://play.google.com/store/apps/details?id=com.tadarose_quran' : 'https://apps.apple.com/app/id1409992825';
   const wfoot = () => '<div class="src">كلمات وجدان العلي منقولة من موقع «كلم الطيب»، ومقاطعه من «الطريق إلى الله» وأرشيف الإنترنت بلا إعلانات، وما لا يوجد إلا في يوتيوب يُفتح في تطبيقه. وتحتاج المقاطع إلى الإنترنت. ولا يُذكر عند الآية إلا ما ذكرها هو فيه أو كانت عنوان المقطع.</div>';
-  function foot() { return IDX ? '<div class="src">المصدر: «الموسوعة القرآنية» من مركز أصول، نسخة بياناتها ' + esc(VERSION || '') + '، وفيها ' + AR(TOTAL) + ' وقفة وفائدة لكتّابٍ وكتبٍ مذكورة عند كل وقفة. وتعمل هنا بلا إنترنت بعد أول تنزيل.'
+  const verAr = v => { const m = String(v).match(/^(\d{4})-(\d\d?)-(\d\d?)/); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) : AR(esc(v)); };
+  function foot() { return IDX ? '<div class="src">المصدر: «الموسوعة القرآنية» من مركز أصول، بياناتها ' + (VERSION ? 'بتاريخ ' + verAr(VERSION) + '، ' : '') + 'وفيها ' + AR(TOTAL) + ' وقفة وفائدة لكتّابٍ وكتبٍ مذكورة عند كل وقفة. وتعمل هنا بلا إنترنت بعد أول تنزيل.'
     + '<br>ولتطبيق «تدارس القرآن» وقفاتٌ أخرى يكتبها قرّاؤه ولا يتيح نسخها، فيمكنك فتحه من هنا: <a target="_blank" rel="noopener" href="' + tadarusLink() + '">تطبيق تدارس القرآن</a>.</div>' : ''; }
   function setMine(a, v) { try { if (window.Adawat && Adawat.setNote) Adawat.setNote(a, v); else { const M = LS.get('mus.marks', {}), k = a.s + ':' + a.a; M[k] = Object.assign(M[k] || { t: Date.now() }, { note: v.trim(), t: Date.now() }); LS.set('mus.marks', M); } } catch (er) {} }
   function keepMine() { const t = document.getElementById('tdbMine'), a = t && C().idx()[t.dataset.ak]; if (a && t.value.trim() !== ((LS.get('mus.marks', {})[t.dataset.ak] || {}).note || '').trim()) setMine(a, t.value); }
@@ -195,7 +196,7 @@ window.Tadabbur = (() => {
     const K = [...WJ].map(([k, L]) => { const [s, a] = k.split(':').map(Number); return { k, s, a, v: L.some(x => x.v) }; }).sort((p, q) => p.s - q.s || p.a - q.a), V = K.filter(x => x.v);
     const ay = (x, nm) => '<button type="button" data-wk="' + x.k + '"' + (x.v ? ' class="vid">▶ ' : '>') + (nm ? esc(name(x.s)) + ' ' : '') + AR(x.a) + '</button>';
     let h;
-    if (sel) h = '<div class="row"><button class="sec" type="button" data-t="wij">‹ كل السور</button><b style="color:#1f5f35">' + (sel === 'v' ? 'الآيات التي لها مقطع مرئي' : 'سورة ' + esc(name(+sel)) + '، اختر الآية') + '</b></div><div class="wsur">' + (sel === 'v' ? V.map(x => ay(x, 1)) : K.filter(x => x.s === +sel).map(x => ay(x))).join('') + '</div>';
+    if (sel) h = '<div class="row"><button class="rjb" type="button" data-t="wij">رجوع</button><b style="color:#1f5f35">' + (sel === 'v' ? 'الآيات التي لها مقطع مرئي' : 'سورة ' + esc(name(+sel)) + '، اختر الآية') + '</b></div><div class="wsur">' + (sel === 'v' ? V.map(x => ay(x, 1)) : K.filter(x => x.s === +sel).map(x => ay(x))).join('') + '</div>';
     else h = '<div class="row"><button class="play" type="button" style="font:inherit" data-ws="v">▶ المقاطع المرئية (' + AR(V.length) + ')</button><span class="small">أو اختر السورة (' + AYN(K.length) + ')</span></div><div class="wgrid">'
       + [...new Set(K.map(x => x.s))].map(s => '<button type="button" data-ws="' + s + '">' + esc(name(s)) + '</button>').join('') + '</div>';
     b.innerHTML = h + (sel ? wfoot() : ''); show(d); }
@@ -224,7 +225,7 @@ window.Tadabbur = (() => {
     const out = [], seen = new Set(); let cnt = 0;
     for (const k of KEYS) for (const x of all(k)) { const n = x._n || (x._n = norm(x.t)); if (!W.every(w => n.includes(w))) continue; const h = n.slice(0, 120); if (seen.has(h)) continue; seen.add(h); cnt++; out.push([k, x]); }
     const I = C().idx(); if (!out.length) { r.innerHTML = '<div class="small" style="margin:6px 0">لم أجد وقفة فيها: ' + esc(q) + '</div>'; relay(); return; }
-    rest.hidden = true; r.innerHTML = '<div class="row"><button class="sec" type="button" data-t="unf" style="padding:5px 12px">→ رجوع</button><span class="small" style="flex:1">' + NUM(cnt) + ' فيها «' + esc(q) + '»، بترتيب المصحف</span></div>'; try { document.activeElement.blur(); } catch (e) {}
+    rest.hidden = true; r.innerHTML = '<div class="row"><button class="rjb" type="button" data-t="unf">رجوع</button><span class="small" style="flex:1">' + NUM(cnt) + ' فيها «' + esc(q) + '»، بترتيب المصحف</span></div>'; try { document.activeElement.blur(); } catch (e) {}
     d.querySelector('.bd').refit = Adawat.pager(d, r, out, ([k, x]) => { const a = I[k]; return '<div role="button" class="pl" data-k="' + k + '"><span>' + esc(x.t.length > 140 ? x.t.slice(0, 140).replace(/\s+\S*$/, '') + '…' : x.t) + '</span><span class="small">' + (a ? esc(name(a.s) + ' ' + AR(a.a)) : k) + '</span></div>'; }); }
   async function shareCard(x, a) { const cv = await AyahShare.note(x.t, a, byLine(x)); cv.toBlob(bl => { if (bl) window.GiveFile(bl, 'waqfa-' + a.s + '-' + a.a + '.png', place(a.s, a.a)); }, 'image/png'); }
   function findNote(k, id) { return all(k).find(x => x.id === id); }

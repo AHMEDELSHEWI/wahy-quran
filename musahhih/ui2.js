@@ -6,6 +6,12 @@
 (()=>{ const $=id=>document.getElementById(id); if(!$('views')||!$('pinfo')) return;
   const B=document.body; B.classList.add('ui2');
   const BOOK=Rmz.svg('mushaf',null,22);
+  // the program's own quiet line and its own small question, in place of the system's boxes (those carry the site's address and the phone's language)
+  window.Say=t=>Adawat.toast(t);
+  // Ask('question', {yes, no, red, num}) -> true or false; with num, what was typed or ''
+  window.Ask=(t,o={})=>new Promise(r=>{ const q=document.createElement('dialog'); q.className='askD'; q.innerHTML='<p id="askP"></p>'+(o.num?'<input type="text" inputmode="numeric" maxlength="5" aria-labelledby="askP">':'')+'<div><button type="button" class="y'+(o.red?' red':'')+'"></button><button type="button" class="n"></button></div>';
+    q.setAttribute('aria-labelledby','askP'); const [p,y,n]=['p','.y','.n'].map(s=>q.querySelector(s)), i=q.querySelector('input'); p.textContent=t; y.textContent=o.yes||'نعم'; n.textContent=o.no||'لا'; let v=i?'':false;
+    y.onclick=()=>{ v=i?i.value.trim():true; q.close(); }; n.onclick=()=>q.close(); if(i) i.onkeydown=e=>{ if(e.key==='Enter') y.click(); }; q.addEventListener('close',()=>{ q.remove(); r(v); }); B.append(q); q.showModal(); if(!i) n.focus({preventScroll:true}); });
   // the bar
   const bar=document.createElement('div'); bar.className='mbar'; bar.id='mbar';
   const mb=document.createElement('button'); mb.className='mbm'; mb.id='mbM'; mb.setAttribute('aria-haspopup','dialog'); mb.setAttribute('aria-label','المصحف والرواية');
@@ -54,10 +60,10 @@
     mb.innerHTML=BOOK+'<span></span>'; { const full=(r?r+'، ':'')+vs; mb.lastChild.textContent=full.length>11&&r?r:full.replace('،',''); mb.setAttribute('aria-label','المصحف والرواية: '+full); } }
   function sheet(){ const s=$('musS'), on=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw', tw=!!(window.TayTab&&TayTab.on());
     { let n=$('musN'); if(!n){ n=document.createElement('div'); n.id='musN'; n.style.cssText='padding:2px 10px;font-size:13px;line-height:1.5;color:#5a7363'; s.after(n);
-        n.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; Riw1405.colour(b.dataset.c); sheet(); try{ MushafCtx.recolour(); }catch(x){} }; }
+        n.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if(b.className==='musM'){ e.stopPropagation(); Say(n.querySelector('.musA').textContent.trim()); return; } Riw1405.colour(b.dataset.c); sheet(); try{ MushafCtx.recolour(); }catch(x){} }; }
       const k=window.Vec1405&&Vec1405.rk?Vec1405.rk():'hafs', vv=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset; n.hidden=k==='hafs'||!vv||vv.v!=='imgvec';
       if(!n.hidden){ const c=Riw1405.colour(), B=(v,t)=>'<button data-c="'+v+'" aria-pressed="'+(c===v)+'" style="flex:1;min-height:34px;font-size:14px;font-weight:700;border-radius:999px;padding:2px 8px;'+(c===v?'background:#e3f1e8;border:1px solid #2e9e4a;color:#17603a':'background:#fff;border:1px solid #cfe3d6;color:#3a5a45')+'">'+t+'</button>';
-        n.innerHTML='<div style="display:flex;align-items:center;gap:6px" role="group" aria-label="لون الكلمات المخالفة لحفص"><b style="flex:none">ما خالف '+((Riw1405.LIST[k.split('-')[0]]||{}).dif||'حفصًا')+'</b>'+B('red','بالأحمر')+B('black','بالأسود')+'</div><div style="font-size:12.5px">'+(L=>L&&L.about?L.about+' ':'')(Riw1405.LIST[k.split('-')[0]])+'وأثناء التسميع أسود. لم يراجعه شيخ مُجاز بعد.</div>'; } }
+        n.innerHTML='<div style="display:flex;align-items:center;gap:6px" role="group" aria-label="لون الكلمات المخالفة لحفص"><b style="flex:none">ما خالف '+((Riw1405.LIST[k.split('-')[0]]||{}).dif||'حفصًا')+'</b>'+B('red','بالأحمر')+B('black','بالأسود')+'</div><div style="font-size:12.5px">'+(L=>L&&L.about?'<span class="musA">'+L.about+' </span>':'')(Riw1405.LIST[k.split('-')[0]])+'وأثناء التسميع أسود. لم يراجعه شيخ مُجاز بعد.'+((Riw1405.LIST[k.split('-')[0]]||{}).about?' <button type="button" class="musM">عن الرسم</button>':'')+'</div>'; } }
     const shown=tw?'taysir':on?RS():'';   /* the four mushafs, one of them lit; while a Taysir file is not on the phone yet, a line over the page says so (index.html tayBar) */
     s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mv===shown)));
     $('musF').hidden=!($('riwPick')&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw');
@@ -73,7 +79,7 @@
   $('views').addEventListener('click',()=>{ if(window.TayTab) TayTab.set(false); });
   mb.onclick=()=>{ try{ window.TayTab&&TayTab.open(); }catch(e){} sheet(); try{ window.RiwList&&RiwList(); }catch(e){} d.showModal(); };
   $('musClose').onclick=()=>d.close();
-  d.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-awj="0"]')) sheet(); if(e.target===d){ d.close(); return; } const b=e.target.closest('button'); if(!b||b.id==='musClose'||b.dataset.wk||b.dataset.riw||b.dataset.awj) return;   // a wajh chip keeps the sheet open
+  d.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-awj="0"]')) sheet(); const b=e.target.closest('button'); if(!b||b.id==='musClose'||b.dataset.wk||b.dataset.riw||b.dataset.awj) return;   // a wajh chip keeps the sheet open
     // the page or the next sheet is what he wants to see after a choice
     setTimeout(()=>{ if(d.open) d.close(); label(); },0); });
   new MutationObserver(label).observe($('views'),{subtree:true,attributes:true,attributeFilter:['aria-pressed','hidden']});
@@ -89,11 +95,11 @@ const SVG=d=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none"
 // [name, kind, [[what the button or panel says, icon, short name], …]]; blocks in one [] share a row, five icons to a row
 const ROWS=[
   [['التسميع والتصحيح','recite',[[/تسميع بلا لمس/,'hands','تسميع بلا لمس'],[/^\s*وضع التسميع/,'mode','وضع التسميع'],[/^\s*التسميع المباشر/,'live','التسميع المباشر'],[/^\s*عند الخطأ/,'onerr','عند الخطأ'],[/صح[ِّ]*ح تسجيل/,'fixrec','صحِّح تسجيلًا']]]],
-  [['الحفظ والمراجعة','hifz',[[/خطة الحفظ/,'plan','خطة الحفظ'],[/اختبار الحفظ/,'test','اختبار الحفظ'],[/أخطاء الصفحة/,'pageerr','أخطاء الصفحة'],[/ضوابط المتشابهات/,'twins','ضوابط المتشابهات'],[/العلامات والملاحظات/,'marks','العلامات والملاحظات']]]],
+  [['الحفظ والمراجعة','hifz',[[/خطة الحفظ/,'plan','خطة الحفظ والمراجعة'],[/اختبار الحفظ/,'test','اختبار الحفظ'],[/أخطاء الصفحة/,'pageerr','أخطاء الصفحة'],[/ضوابط المتشابهات/,'twins','ضوابط المتشابهات'],[/العلامات والملاحظات/,'marks','العلامات والملاحظات']]]],
   [['الاستماع والدروس','listen',[[/الاستماع والتكرار/,'repeat','الاستماع والتكرار'],[/الإذاعات/,'radio','الإذاعات والقرّاء'],[/دروس الصفحة/,'lesson','دروس الصفحة']]],
-   ['القراءات والتجويد','qiraat',[[/جمع القراءات/,'jam','جمع القراءات'],[/متون التجويد/,'mutun','متون التجويد']]]],
+   ['القراءات والتجويد','qiraat',[[/جمع القراءات/,'jam','جمع القراءات'],[/متون التجويد/,'mutun','متون التجويد والقراءات']]]],
   [['الفهم والتدبر','fahm',[[/معاني الكلمات/,'meaning','معاني الكلمات'],[/وقفات وتدبر/,'ponder','وقفات وتدبر'],[/الموسوعة/,'encyc','الموسوعة الموجزة'],[/موضوعات السور/,'topics','موضوعات السور'],[/بالجذر/,'root','البحث بالجذر']]]],
-  [['الكتب والعمل دون إنترنت','books',[[/ملفات كتبي/,'myfiles','ملفات كتبي'],[/المكتبة الوقفية/,'library','المكتبة الوقفية'],[/تلاوات القرّاء دون/,'recoff','تلاوات دون إنترنت'],[/نزِّل كل شيء/,'dlall','تنزيل كل شيء'],[/العمل بدون إنترنت/,'offline','العمل دون إنترنت']]]],
+  [['الكتب والعمل دون إنترنت','books',[[/ملفات كتبي/,'myfiles','ملفات كتبي'],[/المكتبة الوقفية/,'library','المكتبة الوقفية'],[/تلاوات القرّاء دون/,'recoff','تلاوات دون إنترنت'],[/نزِّل كل شيء/,'dlall','نزِّل كل شيء'],[/العمل دون إنترنت/,'offline','العمل دون إنترنت']]]],
   [['العرض والبرنامج','app',[[/تلوين المتشابهات/,'paint','تلوين المتشابهات'],[/تحديث البرنامج/,'update','تحديث البرنامج'],[/محر[ّ]*ك السماع/,'engine','محرّك السماع'],[/اختبر هاتفك/,'phone','اختبر هاتفك'],[/أرسل تسجيل/,'send','أرسل آخر جلسة']]]]];
 const TD0=$('toolsD'), SD0=$('setD');
 const txt=e=>(e.matches('.panel')?(e.querySelector(':scope>h2')||e).textContent:e.textContent).replace(/\s+/g,' ').trim();
@@ -106,7 +112,7 @@ function sortOut(){ const all=items(), used=new Set(), out=ROWS.map(r=>r.map(()=
   return out; }
 function tidyText(){ for(const id of ['allDl','updMore']){ const b=$(id); if(!b) continue; for(const n of b.childNodes) if(n.nodeType===3) n.textContent=n.textContent.replace(/^[\s📥⟳]+/,''); }
   const S=$('adwS'); if(S) S.hidden=true; const U=$('updMore'); if(U&&$('updBox')) U.hidden=true; }
-let tHome=null, tHdr=null;
+let tHome=null, tHdr=null, FS=0;   // FS: when an icon of the settings was pressed: the window that opens by it goes back to them
 function frame(){ if(tHome) return; tHome=document.createElement('div'); tHome.id='tHome'; tHdr=document.createElement('div'); tHdr.id='tHdr';
   tHdr.innerHTML='<button type="button" class="tback">'+SVG('<path d="M9 6l6 6-6 6"/>')+'<span>رجوع</span></button><span class="tHi"></span><b></b>';
   TD0.prepend(tHome,tHdr); tHdr.querySelector('.tback').onclick=()=>home();
@@ -119,7 +125,7 @@ function frame(){ if(tHome) return; tHome=document.createElement('div'); tHome.i
     +'body.ui2 #toolsD.tone #setD>.panel.sop{border:0;margin:0}body.ui2 #toolsD.tone #setD>.panel.sop>h2{display:none}body.ui2 #toolsD.tone #setD>.panel.sop>:not(h2){font-size:15.5px}'
     +'@media(max-height:760px){body.ui2 #toolsD #tHome .tgt{min-height:70px;gap:2px;font-size:12.5px;line-height:1.25}#tHome .rmzT{zoom:.86}#tHome .tRow{padding:3px 0 4px}#tHome h3{font-size:13.5px;padding-bottom:1px}}'
     +'@media(max-height:660px){body.ui2 #toolsD #tHome .tgt{min-height:62px}#tHome .rmzT{zoom:.78}body.ui2 #toolsD.thome #tHome{padding:3px 6px 4px}#tHome .tRow{padding:1px 0 2px}}'; document.head.append(st);
-  tHome.addEventListener('click',e=>{ const b=e.target.closest('[data-t]'); if(!b) return; const el=LIST[+b.dataset.t]; if(!el) return; if(el.matches('.panel')) one(el); else el.click(); }); }
+  tHome.addEventListener('click',e=>{ const b=e.target.closest('[data-t]'); if(!b) return; const el=LIST[+b.dataset.t]; if(!el) return; if(el.matches('.panel')) one(el); else { FS=Date.now(); el.click(); } }); }
 function home(){ frame(); tidyText(); const out=sortOut(), R=window.Rmz;
   tHome.innerHTML='<b class="tttl">الإعدادات</b>'+ROWS.map((r,i)=>'<div class="tRow">'+r.map(([n,kind,L],k)=>out[i][k].length?'<div class="tBl" role="group" aria-label="'+n+'" style="--n:'+L.length+'"><h3 style="color:'+R.K[kind][0]+'">'+n+'</h3>'
     +out[i][k].map(([t,ic,nm])=>{ const el=LIST[t], pr=el.getAttribute('aria-pressed'); return '<button type="button" class="tgt" data-t="'+t+'"'+(pr?' aria-pressed="'+pr+'"':'')+'>'+R.chip(ic,kind,40)+'<span>'+nm+'</span></button>'; }).join('')+'</div>':'').join('')+'</div>').join('');
@@ -226,6 +232,11 @@ let RM=''; function refit(){ const r=window.UI2.room(), k=r.top+' '+r.bottom+' '
   +'@media(max-height:780px){#fwPlan input:not([type=checkbox]):not([type=radio]),#fwPlan select{min-height:36px!important;height:36px;padding-top:2px!important;padding-bottom:2px!important}#fwPlan .top{padding-top:5px;padding-bottom:5px}#fwPlan .bd{zoom:.92}}@media(max-height:660px){#fwPlan .bd{zoom:.86}}@media(max-height:780px){body.ui2 #toolsD.thome #tHome{gap:5px;padding:8px 12px 6px}body.ui2 #toolsD .tgo{min-height:50px;padding:5px 12px}body.ui2 #toolsD .tgo small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12.5px;line-height:1.35}body.ui2 #toolsD .tgo b{font-size:15.5px;line-height:1.4}'
   +'#qirD .top{padding:5px 12px 0!important}#qirD .top button{min-height:34px;padding:2px 12px}body.ui2 #qirD .qirL{max-height:calc(100dvh - 54px);padding:2px 10px 8px}body.ui2 #qirD .qirL h3{margin:3px 0 2px;font-size:14.5px}body.ui2 #qirD .qirL .qgr{gap:4px}body.ui2 #qirD .qirL .qgr>.qd>summary{min-height:36px;padding:3px 8px;font-size:13px;line-height:1.25}body.ui2 #qirD .qirL>.qi{padding:4px 12px;margin:4px 0;font-size:14px}body.ui2 #qirD .qirL .qgr>.qd .qi{padding-top:4px;padding-bottom:4px;font-size:14px;line-height:1.35}body.ui2 #qirD .qirL .qgr>.qd .qgi.two .qi{padding:1px 6px;font-size:12.5px;line-height:1.2;min-height:30px}'
   +'body.ui2 #idx .top{padding:5px 12px}body.ui2 #idx .tabs button{min-height:34px}body.ui2 #idx .body{padding:4px 10px 6px}body.ui2 #idx .ixgr{gap:3px}body.ui2 #idx .c6 .ixg{padding:2px}}'
+  +'dialog.askD{width:min(340px,88vw);box-sizing:border-box;margin:auto;padding:20px 16px 14px;border:1px solid #cfe3d6;border-radius:18px;background:#fff;color:#1d2b24;text-align:center}dialog.askD::backdrop{background:rgba(0,0,0,.35)}.askD p{margin:0 0 14px;font-size:17.5px;line-height:1.7}.askD input{display:block;width:120px;box-sizing:border-box;margin:0 auto 14px;min-height:46px;padding:4px 10px;border:1px solid #b9c9bd;border-radius:12px;font:inherit;font-size:20px;text-align:center}.askD div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.askD button{min-height:46px;padding:4px 8px;border:1px solid #b9c9bd;border-radius:12px;background:#fff;color:#1d3b28;font:inherit;font-size:16.5px;font-weight:700}.askD .y{background:#0f6b4f;border-color:#0f6b4f;color:#fff}.askD .y.red{background:#b3261e;border-color:#b3261e}'
+  // «إغلاق» has one size and one look in every window
+  +'dialog.idx .top>button:not([data-f=home]):not(.mv):not(.hmb):not(.rj),dialog.idx .top>div:not(.tabs):not(.ws)>button,#musD #musClose,body.ui2 #toolsD .tclose,.fw.fit .top button{min-height:36px;padding:2px 14px;border-radius:10px;font-size:15px;font-weight:400}'
+  // the sheet of the mushaf whole on a short phone with every riwaya: the long word about the script is one touch away, and the rows draw closer
+  +'#musN .musM{display:none;min-height:0;padding:0 4px;border:0;background:none;color:#17603a;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media(max-height:780px){#musN .musA{display:none}#musN .musM{display:inline}}@media(max-height:700px){#musD .views.seg button{min-height:38px;padding:1px 2px;line-height:1.2}#musD .mrs button{min-height:34px;padding-block:1px}#musN button[data-c]{min-height:30px!important}#musD .riwList .rgrid,#musD .riwList .rgc{gap:2px 3px}#musD .riwList .rgc .rw{min-height:29px;padding:0 6px;line-height:1.1}#musD .riwList .rgc .rw b{line-height:1.2}#musD .riwList .rgl{padding:0 7px;line-height:1.1}#musD .riwList .rgl small,#musD .riwList .rgc .rw small{line-height:1.05}#musD .riwList{padding-bottom:4px}#musD .riwList .rrec{margin:0 0 4px;padding:0}#musD .riwList .rrec .rrc{padding:1px 12px;line-height:1.4}#musD .riwList .awl{min-height:32px;padding-block:1px}}'
   +'body.ui2.scrl.calm #pslide{bottom:0;height:calc(44px + '+S+');padding-bottom:'+S+';background:#fff;box-sizing:border-box}'; document.head.append(st); }
 // the same slider for another reader (the library's mushafs.js): UI2.slider({max, value, label:n=>'سورة …، صفحة …', go:n=>{…}})
 // gives {el, set(value,max), remove()} (o.parent: where to put it, e.g. the reader's own dialog, which covers the body); page 1 is on the right, as in the main page; while it is dragged no touch shows or hides the bars
@@ -240,7 +251,7 @@ window.UI2.slider=o=>{ const w=document.createElement('div'); w.className='pslid
 const SD=$('setD'), TD=$('toolsD');
 function sopA(){ const D=$('setD'); if(D) D.querySelectorAll(':scope>.panel>h2').forEach(h=>{ h.setAttribute('role','button'); h.tabIndex=0; h.setAttribute('aria-expanded',h.parentElement.classList.contains('sop')); }); }   // told to a screen reader: each part's heading is a button, open or closed
 if(SD&&TD){ SD.addEventListener('toggle',()=>{ TD.classList.toggle('setOn',SD.open&&!TD.classList.contains('tnew'));
-    if(SD.open){ const mb=$('modelBox'); if(mb&&mb.style.borderColor) open1(mb); TD.scrollTop=0; } });
+    if(SD.open){ const mb=$('modelBox'); if(mb&&mb.style.borderColor&&!TD.classList.contains('tnew')) open1(mb); TD.scrollTop=0; } });
   TD.addEventListener('close',()=>{ SD.open=false; });
   function open1(p){ SD.querySelectorAll(':scope>.panel.sop').forEach(x=>{ if(x!==p) x.classList.remove('sop'); }); if(p) p.classList.toggle('sop'); sopA(); }
   sopA(); SD.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#setD>.panel>h2')){ e.preventDefault(); open1(e.target.parentElement); } });
@@ -252,7 +263,8 @@ if(typeof HTMLDetailsElement!=='undefined'&&!('name' in HTMLDetailsElement.proto
 let topT=0; document.addEventListener('pointerdown',e=>{ topT=(e.target.closest&&e.target.closest('.mbar,dialog.tdrop'))?Date.now():0; },true);
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' ') topT=(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.mbar,dialog.tdrop'))?Date.now():0; },true);
 const SM=HTMLDialogElement.prototype.showModal;
-HTMLDialogElement.prototype.showModal=function(){ this.classList.toggle('tdrop',Date.now()-topT<2500); const was=this.open, r=SM.apply(this,arguments); if(!was) watchD(this); return r; };
+HTMLDialogElement.prototype.showModal=function(){ this.classList.toggle('tdrop',Date.now()-topT<2500); const was=this.open, r=SM.apply(this,arguments); if(!was){ this._set=FS&&Date.now()-FS<9000&&this!==TD0&&!this.matches('.askD'); if(this._set) FS=0; watchD(this); } return r; };
+document.addEventListener('pointerdown',()=>{ FS=0; },true);
 // the phone's Back closes what is open on top, one window at a time, and never leaves the program while something is open (Dec 23:
 // in the app, Back ended the program from almost every window). One history entry stands for each open window; ours are {win:n}
 const ST=[]; let moving=0, tmr=0, tries=0;
@@ -268,8 +280,17 @@ addEventListener('pageshow',e=>{ if(e.persisted){ clearTimeout(moving); moving=0
 try{ history.scrollRestoration='manual'; }catch(e){}
 // the step before this one inside the same window, by its own button or its open fold: الإعدادات، وِردي، المتون، الخطة، القراءات …
 const inner=d=>{ const q=[...d.querySelectorAll('.qirL .qgr.one>.qd[open]')].pop(); return q?{click(){ q.open=false; }}:[...d.querySelectorAll('button')].find(x=>/^(رجوع|→ |‹ كل )/.test(x.textContent.trim())&&!x.closest('[hidden]')&&x.getClientRects().length)||d.querySelector('#hmBody.one>.hmSec[open]>summary,.fw .one>.hpS[open]>summary'); };
-function watchD(d){ const shut=()=>{ const k=inner(d); if(k){ k.click(); if(d.open){ Win.add(d,shut); return; } } if(d.dispatchEvent(new Event('cancel',{cancelable:true}))) d.close(); else Win.add(d,shut); };   // a window with steps inside it (المكتبة الوقفية) goes one step back first
-  if(!d._bk){ d._bk=1; d.addEventListener('close',()=>Win.gone(d)); } Win.add(d,shut); }
+// words written in a form of the window and not saved yet
+const typed=d=>{ const t=d._w; return !!t&&t.isConnected&&t.getClientRects().length>0&&(t.type==='checkbox'||String(t.value).trim()!==''); };
+function watchD(d){ const shut=()=>{ const k=inner(d); if(k){ k.click(); if(d.open){ Win.add(d,shut); return; } } if(d.dispatchEvent(new Event('cancel',{cancelable:true}))){ const s=d._set&&d.open; d.close(); if(s&&!TD0.open){ Win.gone(d); TD0.showModal(); home(); } } else Win.add(d,shut); };   // a window with steps inside it (المكتبة الوقفية) goes one step back first
+  if(!d._bk){ d._bk=1; d.addEventListener('close',()=>Win.gone(d));
+    // Escape, and Back where the browser itself turns it into a close request, go the same way as Back above
+    d.addEventListener('cancel',e=>{ if(e.target!==d||!e.isTrusted||e.defaultPrevented) return; e.preventDefault(); e.stopImmediatePropagation(); shut(); });
+    // a touch above a window closes it, every window alike, unless words written in it are not saved yet; the touch must begin and end outside, so a finger that slides out of a list closes nothing
+    let out=false; const off=e=>{ if(e.target!==d) return false; const r=d.getBoundingClientRect(); return e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right; };
+    d.addEventListener('pointerdown',e=>{ out=off(e); }); d.addEventListener('click',e=>{ if(out&&d.open&&off(e)&&!typed(d)) d.close(); out=false; });
+    d.addEventListener('input',e=>{ if(e.target.matches('textarea,input[type=text]:not(#pgN),label.f input,.hpf input,.hpf select,.hmForm input,.hmForm select,.hsA input')) d._w=e.target; }); }
+  Win.add(d,shut); }
 const BOX=[['dmD','dmX',e=>e.classList.contains('on')],['lbD','lbX',e=>e.classList.contains('on')],['mrD','mrX',e=>e.classList.contains('on')],['gbub','',e=>!e.hidden],['mpick','',e=>!e.hidden],
   // what runs over the page: Back stops it before it leaves the program (1: under any window that is open, so the window closes first and the sound goes on)
   ['tsbar','[data-ts=end]',e=>!e.hidden,1],['lsbar','#lsX',e=>!e.hidden,1],['fwBar','#fwX',e=>!e.hidden,1],['fab','fab',e=>e.classList.contains('on')&&($('tsbar')||{hidden:true}).hidden,1]];
