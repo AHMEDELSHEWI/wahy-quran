@@ -1,0 +1,28 @@
+shell-v985
+engine there 2552
+
+hafs|ea:Husary_128kbps:78:1-10:0:1.1|78:1-10|shot
+  ok   riwaya "hafs"
+  ok   the panel needs no scrolling 
+  took 39.0 s for 72.5 s speed 0.0721057749980392 { sec: 72.512, ms: 30043.59999999999, found: 0, whole: false } at first track 5672 page 582
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 73, 1186923, 'audio/x-m4a' ]
+
+warsh|tb:17:67:1-4|67:1-4|
+  ok   riwaya "warsh"
+  took 49.3 s for 75.4 s speed 0.07829458172789994 {
+  sec: 75.43466666666666,
+  ms: 40285.20000000001,
+  found: 0,
+  whole: false
+} at first track 5241 page 562
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 75, 1192109, 'audio/x-m4a' ]
+
+FAILED: 0
