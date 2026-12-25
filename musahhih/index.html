@@ -807,7 +807,7 @@ const ELog=(()=>{ // his mistakes (his ask Dec 25: «بسطها جدا جدا»,
   // last twelve recitations found in the word: [recitation, 1 wrong | 0 right]; reading an ayah again within one recitation changes that recitation's own mark and adds none.
   // A recitation with the mistake darkens it by one degree (four at most), one in which the word was read right lightens it by one; at none it leaves the list and the page
   const KEY='mus.log', FIX=Date.UTC(2026,11,24,4,46), ORD=['delete','letter','haraka','insert','shadda','riwaya','madd','ghunnah','sakt','tajweed','tahrir'], rank=k=>{ const i=ORD.indexOf(k); return i<0?99:i; };
-  let RAW=null, O=null, BY=null; const wid=id=>/:\d+:\d+:\d+$|^\d+:\d+:\d+$/.test(id)?id:id.replace(/:[^:]*$/,'');
+  let RAW=null, O=null, BY=null; const wid=id=>/(^|\|)\d+:\d+:\d+$/.test(id)?id:id.replace(/:[^:]*$/,'');
   const fold=o=>{ let l=o.b||0; for(const x of o.h) l=x[1]?Math.min(4,l+1):Math.max(0,l-1); return o.lv=l; };
   function push(o,sid,x){ const h=o.h, z=h[h.length-1]; if(z&&z[0]===sid) z[1]=x; else h.push([sid,x]); while(h.length>12){ const f=h.shift(); o.b=f[1]?Math.min(4,(o.b||0)+1):Math.max(0,(o.b||0)-1); } return fold(o); }
   function load(){ let s=null; try{ s=localStorage.getItem(KEY); }catch(e){} if(O&&s===RAW) return O; let o={}; try{ o=JSON.parse(s)||{}; }catch(e){} O=o; RAW=s; BY=null; if(Object.values(o).some(x=>x&&!x.h)) move(s); return O; }
@@ -2732,7 +2732,7 @@ async function stopLive0(){
   try{ if(L.proc) L.proc.disconnect(); L.stream.getTracks().forEach(t=>t.stop()); L.ac.close(); }catch(e){}
   $('mic').textContent='…'; $('lst').textContent='أُكمل تصحيح آخر ما قرأته…';
   // a phone that was behind catches up with the whole of what he read, and says how far it has gone; he may stop it and take what is done
-  const T0=performance.now(), left=()=>L.fd.back*1.9+L.looks; let all=left(); const tell=()=>{ all=Math.max(all,left()); if(performance.now()-T0>1200) Phone.progress(all-left(),all,()=>{ L.enough=true; }); }, tick=setInterval(tell,500);
+  const T0=performance.now(), left=()=>L.fd.back*1.9+L.looks; let all=left(); const tell=()=>{ all=Math.max(all,left()); if(performance.now()-T0>1200) { Phone.progress(all-left(),all,()=>{ L.enough=true; }); const W=document.querySelector('#phW .pht'); if(W&&!dataIn()) W.textContent='أنتظر الاتصال لأصحّح ما قرأته…'; } }, tick=setInterval(tell,500);
   try{ while(L.busy&&!L.enough) await new Promise(r=>setTimeout(r,60)); L.busy=true;
     for(let n=0;(L.fd.left>0)&&!L.enough;){ const e0=L.tr.stream.end, b0=L.fd.left; const r=await L.tr.step(false); L.fd.seen(r,e0); handleStep(r); if(L.fd.left<b0) n=0; else if(++n>6) break; }
     if(L.tr.mode==='track'&&!L.enough){ const r=await L.tr.step(true); L.fd.seen(null,L.tr.stream.end); handleStep(r);
