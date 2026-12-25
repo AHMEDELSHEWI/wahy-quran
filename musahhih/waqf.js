@@ -13,14 +13,15 @@ const kept0=()=>{ try{ return JSON.parse(localStorage.getItem(KEEP))||{}; }catch
 const kept=()=>Object.entries(kept0()).map(([id,v])=>({id,n:v[2],g:SRC}));
 const put=(LD,item,f)=>{ const L=LD[item]||(LD[item]=[]); if(!L.some(x=>x[0]===f[0])) L.push(f); };
 const feed=LD=>{ if(LD) for(const [id,v] of Object.entries(kept0())) put(LD,id.split('/')[0],v.slice(0,2).concat(key(id,v[1]))); return LD; };
-const key=(id,z)=>{ let h=5381; for(const c of id) h=(h*33^c.charCodeAt(0))>>>0; return 'w'+z+'-'+h.toString(36); };   // two books of one size never share a saved file
+const key=(id,z)=>{ let h=5381; for(const c of id) h=(h*33^c.charCodeAt(0))>>>0; const w='w'+z+'-'+h.toString(36); if(LIB&&/^(fpquran-gami-uolom|00463-pdf-14)\//.test(id)) try{ const f='f'+z, o=JSON.parse(LIB.status(JSON.stringify([w,f]))), ok=k=>o[k]&&o[k].s==='done'; if(ok(f)&&!ok(w)) return f; }catch(e){} return w; };   // the two books the library holds too are one file on the phone   // two books of one size never share a saved file
 let D=null; const data=async()=>{ if(!D){ D=await (await fetch('data/waqf.json?v=7')).json(); D.b.forEach((b,i)=>{ b.i=i; b.q=' '+nz([b[2],b[3],b[4],b[5]].join(' ')); }); } return D; };
 
 // the item's own PDFs, from the archive's list
 const FC={}; async function files(b){ if(FC[b.i]) return FC[b.i]; const it=b[1];
   const saved=Object.entries(kept0()).filter(([id,v])=>id.split('/')[0]===it&&v[3]===b[2]);
   let L; try{ const j=await (await fetch('https://archive.org/metadata/'+encodeURIComponent(it)+'/files')).json(); L=(j.result||[]).filter(f=>/\.pdf$/i.test(f.name)&&f.source==='original'&&!f.name.includes('/')).map(f=>({b:f.name.replace(/\.pdf$/i,''),n:f.name,z:+f.size||0})); }
-  catch(e){ if(!saved.length) throw e; return saved.map(([id,v])=>({b:id.slice(it.length+1),n:v[0],z:v[1],t:v[4]||''})); }   // offline: the volumes already saved
+  catch(e){ let K=[]; try{ if(LIB&&LIB.allItem) K=JSON.parse(LIB.allItem(it)).map(([n,z])=>({b:n.replace(/\.pdf$/i,''),n,z:+z||0})); }catch(x){}   // brought by «نزِّل كل شيء»: the app keeps its list of volumes
+    if(K.length) L=K; else if(!saved.length) throw e; else return saved.map(([id,v])=>({b:id.slice(it.length+1),n:v[0],z:v[1],t:v[4]||''})); }   // offline: the volumes already saved
   const X=b[8]||[0,[]], lab=new Map(X[1].map((x,i)=>[x[0].toLowerCase(),[i,x[1]]]));
   if(X[0]) L=L.filter(f=>lab.has(f.b.toLowerCase()));
   const num=s=>{ const m=/^0*(\d{1,2})(?=[^0-9]|$)/.exec(s)||/(?:^|[^0-9])0*(\d{1,2})$/.exec(s)||/[A-Za-z_-]0*(\d{1,2})p?$/.exec(s); return m?+m[1]:-1; };

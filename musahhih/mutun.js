@@ -23,7 +23,7 @@ const CSS=`
 .fw .sh canvas{display:block;height:auto;max-width:100%}.fw .sh.hid canvas{visibility:hidden}.fw .sh.im{line-height:0;padding:0}.fw .sh.im.a canvas{margin-inline-start:auto}
 .fw .sh .w.x{color:transparent;background:linear-gradient(#dfebe4,#dfebe4) center/100% 56% no-repeat;cursor:pointer;user-select:none}
 .fw .mG{display:flex;align-items:center;gap:8px;font-size:16px}.fw .mG .sp{flex:1}.fw .mG button{font:inherit;font-size:20px;line-height:1;width:40px;height:36px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}.fw .mG b{min-width:62px;text-align:center}
-.fw .mC{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}.fw .mC .sh{font-size:23px}
+.fw .mC{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}.fw .mC .sh{font-size:25px}
 .fw .mS{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0 0}.fw .mS.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.fw .mS button{font:inherit;font-size:14.5px;min-height:38px;padding:2px;border-radius:10px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35;white-space:nowrap}.fw .mS button[aria-pressed=true]{background:#e3f1e8;border-color:var(--green);font-weight:700}
 .fw .mB{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px;margin:8px 0}.fw .mB button{font:inherit;font-size:16px;min-height:46px;padding:4px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}.fw .mB button.pri{min-width:0;background:var(--green);border-color:var(--green);color:#fff;font-weight:700}.fw .mB button:disabled{opacity:.35}
 @media(max-height:700px){.fw .mL{gap:4px}.fw .mL button{padding:4px 12px;line-height:1.4}.fw .mL b{font-size:16.5px}}
@@ -44,7 +44,7 @@ const newMem=()=>({box:0,due:Date.now()+DAY,at:Date.now()});
 
 // ---------- النصوص ----------
 const MT={};
-async function load(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=4'); if(!r.ok) throw new Error('http '+r.status);
+async function load(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=6'); if(!r.ok) throw new Error('http '+r.status);
   const j=await r.json(); let n=0; j.flat=[]; j.chapters.forEach((c,ci)=>{ c.t=String(c.t).replace(/\s*\([٠-٩0-9]+\)\s*/g,' ').replace(/\s+:\s+/,'، ').replace(/^\s*[ًٌٍَُِّْ]+/,'').trim(); c.from=n+1; c.b.forEach(b=>{ n++; j.flat.push(j.img?{n,ci,s:'',a:'',im:b}:{n,ci,s:b[0],a:b[1]}); }); c.to=n; }); return MT[k]=j; }
 let EN=null; const loadEn=()=>EN?Promise.resolve(EN):fetch('data/mutun-en.json?v=1').then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>EN=j);
 const hasEn=k=>k==='tuhfa'||k==='jazariyya'||k==='khaqaniyya';
@@ -53,11 +53,11 @@ const hasSharh=(k,n)=>!!(window.TafScan&&TafScan.hasSharh&&TafScan.hasSharh(k)&&
 // أبيات تُرسم من صورة الصفحة: الصورة تُحمَّل مرة، ثم يُنقل منها كل شطر إلى لوحة صغيرة
 const PG=new Map();
 const pgUrl=(g,l)=>'https://archive.org/download/'+g.src+'/'+[g.stem+'_jp2.zip',g.stem+'_jp2',g.stem+'_'+String(l).padStart(4,'0')+'.jp2'].map(encodeURIComponent).join('/')+'&ext=jpg&reduce=0';
-function pg(g,l){ const u=pgUrl(g,l); if(!PG.has(u)){ PG.set(u,new Promise((r,x)=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>{ PG.delete(u); x(new Error('img')); }; i.src=u; })); while(PG.size>3) PG.delete(PG.keys().next().value); } return PG.get(u); }
+function pg(g,l){ const u=pgUrl(g,l); if(!PG.has(u)){ PG.set(u,new Promise((r,x)=>{ const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>r(i); i.onerror=()=>{ PG.delete(u); x(new Error('img')); }; i.src=u; })); while(PG.size>3) PG.delete(PG.keys().next().value); } return PG.get(u); }
 const cv=(f,g,a)=>{ const [l,y,h,m,r]=f.im, x=a?g.x:m, w=a?m-g.x:r-m; return '<canvas data-p="'+[l,x,y,w,h]+'" width="'+w+'" height="'+h+'" style="width:'+(w/7.44).toFixed(1)+'%" role="img" aria-label="'+(a?'الشطر الثاني':'الشطر الأول')+' من البيت '+AR(f.n)+'"></canvas>'; };
 function paint(el,j){ if(!j.img) return; const L={}; el.querySelectorAll('canvas[data-p]').forEach(c=>{ const p=c.dataset.p.split(',').map(Number); c.removeAttribute('data-p'); (L[p[0]]=L[p[0]]||[]).push([c,p]); });
   Object.keys(L).forEach(l=>pg(j.img,+l).then(i=>L[l].forEach(([c,p])=>c.getContext('2d').drawImage(i,p[1],p[2],p[3],p[4],0,0,p[3],p[4])),()=>{ const c=L[l][0][0], h=c.closest('.bt,.mC'); if(h&&!h.querySelector('.mV')) h.insertAdjacentHTML('afterbegin','<div class="mV">تحتاج صورة هذه الصفحة إلى الإنترنت أول مرة.</div>'); }));
-  if(!j.got&&!(navigator.connection&&navigator.connection.saveData)){ j.got=1; let l=j.img.from; const go=()=>{ if(l>j.img.to) return; const i=new Image(); i.onload=i.onerror=()=>setTimeout(go,400); i.src=pgUrl(j.img,l++); }; setTimeout(go,4000); } }   // (then every page is kept on the device, one after the other)
+  if(!j.got&&!(navigator.connection&&navigator.connection.saveData)){ j.got=1; let l=j.img.from; const go=()=>{ if(l>j.img.to) return; const i=new Image(); i.crossOrigin='anonymous'; i.onload=i.onerror=()=>setTimeout(go,400); i.src=pgUrl(j.img,l++); }; setTimeout(go,4000); } }   // (then every page is kept on the device, one after the other)
 // شطر: نصًّا أو صورة، ظاهرًا أو مخفيًّا، أو بعض كلماته مخفية (w = أول كلمة تُخفى)
 const half=(f,j,a,hid,w)=>{ if(!f.im&&a&&!f.a) return ''; const c=f.im?cv(f,j.img,a):w!=null&&!hid?(a?f.a:f.s).split(/\s+/).map((x,i)=>(i+w+(a?1:0))%3===0?'<span class="w x">'+esc(x)+'</span>':esc(x)).join(' '):esc(a?f.a:f.s); return '<div class="sh'+(a?' a':'')+(f.im?' im':'')+(hid?' hid':'')+'">'+c+'</div>'; };
 

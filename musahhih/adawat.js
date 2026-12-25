@@ -20,7 +20,7 @@ const CSS=`
 .adw .pri{font:inherit;font-size:18px;font-weight:700;padding:12px 18px;border-radius:12px;border:0;background:var(--green);color:#fff;min-width:140px}
 .adw .sec{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}
 .adw .res{border-bottom:1px solid var(--line);padding:10px 2px;cursor:pointer}
-.adw .res .q{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:21px;line-height:1.9;color:var(--ink)}
+.adw .res .q{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:25px;line-height:1.9;color:var(--ink)}
 .adw .res .p{font-size:14px;color:var(--soft)}
 .adw .res.slim{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 2px;min-height:40px}.adw .res.slim .q{font-size:19px;line-height:1.75}.adw .res.slim .p{flex:none;font-size:13px;line-height:1.35;text-align:end}
 .adw .srP{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;font-size:15px;color:var(--soft)}
@@ -35,15 +35,21 @@ const CSS=`
 .abar button{font:inherit;font-size:15px;padding:7px 12px;border-radius:20px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35}
 .mkcs{display:flex;justify-content:center;gap:6px;margin:0 0 6px}.mkcs button{padding:0;width:44px;height:40px;border-radius:12px;border:1px solid transparent;background:none;display:flex;align-items:center;justify-content:center}.mkcs button[aria-pressed=true]{border-color:#8a8f8c}.mkcs i{width:24px;height:24px;border-radius:50%}
 .mkf{display:flex;gap:4px;margin:4px 0}.mkf button{font:inherit;font-size:15px;min-width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;padding:0 10px}.mkf button[aria-pressed=true]{border:2px solid var(--green)}.mkf i{width:22px;height:22px;border-radius:50%}
+.adw #adwK{flex-wrap:nowrap;gap:5px}.adw #adwK button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:12px;line-height:1.35}.adw #adwK .rmz{background:#fff;border-radius:7px;padding:1px}
 .abar button.on{background:#fff6dc;border-color:var(--gold);color:#6b4d10}
 .atoast{position:fixed;left:12px;right:12px;bottom:88px;z-index:60;background:#fff;border:1px solid #d9cdea;border-radius:12px;padding:12px 14px;font-size:16px;box-shadow:0 6px 24px rgba(0,0,0,.12);color:#2b1f3d}.atoast[hidden]{display:none!important}
+.adw .mkD{flex:none;width:46px;min-height:44px;padding:0;border:0;background:none;color:#b3261e;display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer}.adw .mkD:active{background:#fdf0ef}
+.adw .mkR{display:flex;align-items:center;justify-content:space-between;gap:8px}.adw .res.mk{padding:2px 2px 8px}.adw .res.slim.mk{padding:0 2px;min-height:46px}.adw .res.slim.mk .q{flex:1 1 0;min-width:0}
+.adw .mkU{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f3f9f5;border-radius:12px;padding:2px 12px;margin-top:10px;font-size:15px}.adw .mkU button{font:inherit;font-weight:700;color:#17603a;text-decoration:underline;border:0;background:none;min-height:44px;padding:0 8px;flex:none}
+.adw .mkQ{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:17px;line-height:1.6;color:#33463b;padding:14px 4px 6px}.adw .mkQ b{font-size:21px;color:#17603a}.adw .mkQ button{font:inherit;font-size:17px;font-weight:700;min-height:48px;width:100%;max-width:320px;border-radius:13px;border:1px solid #cfe3d5;background:#fff;color:#17603a}
+.adw .sec.del{color:#b3261e;border-color:#eebcbc}.adw .mkQ button.yes{background:#b3261e;border-color:#b3261e;color:#fff}
 .anote{background:#fffbea;border:1px solid #ecd89a;border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:16px;white-space:pre-wrap}
 .lsbar{position:fixed;inset-inline:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:40;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:8px 10px;display:flex;align-items:center;gap:8px}
 .lsbar .t{flex:1;font-size:15px;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.lsbar button{font:inherit;font-size:16px;min-width:44px;min-height:40px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}
+.lsbar button{display:grid;place-items:center;font:inherit;font-size:16px;min-width:44px;min-height:40px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}
 .lsbar[hidden],.tsbar[hidden],.adw [hidden]{display:none!important}
 .tsbar{position:fixed;inset-inline:8px;top:calc(8px + env(safe-area-inset-top));z-index:40;background:#fff;border:2px solid var(--gold);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:10px 12px}
-.tsbar .q{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:22px;color:var(--green)}
+.tsbar .q{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:24px;color:var(--green)}
 .tsbar .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .tsbar button{font:inherit;font-size:16px;padding:8px 14px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}
 .tsbar button.pri{background:var(--green);color:#fff;border:0;font-weight:700}
@@ -124,15 +130,15 @@ function find(nq,X,one){ if(nq.length<2) return {n:0,full:0,list:[]}; const out=
   out.sort((x,y)=>(y.rk||0)-(x.rk||0));   // الكلمة كاملة أولًا، ثم ما كانت جزءًا من كلمة
   return {n:out.length,full:out.filter(x=>x.rk===2).length,list:out}; }
 // one screen at a time, as many whole rows as fit (his rule: no list longer than the screen); gives back what lays the rows again when the screen changes
-function pager(d,R,L,row,keep,turned){ const box=document.createElement('div'), nav=document.createElement('div'); box.className='pgx'; nav.className='srP'; if(keep==null) keep=62+Math.max(0,d.querySelector('.bd').getBoundingClientRect().bottom-R.getBoundingClientRect().bottom);   // what stands under the list stays on the screen
+function pager(d,R,L,row,keep,turned,from){ const box=document.createElement('div'), nav=document.createElement('div'); box.className='pgx'; nav.className='srP'; if(keep==null) keep=62+Math.max(0,d.querySelector('.bd').getBoundingClientRect().bottom-R.getBoundingClientRect().bottom);   // what stands under the list stays on the screen
   R.append(box,nav);
-  const st=[0]; let p=0, end=0;
+  const st=from?from.filter((x,i)=>!i||x<L.length):[0]; let p=st.length-1, end=0;
   const room=()=>{ const vv=window.visualViewport, H=Math.min(innerHeight,vv?vv.height:innerHeight), m=parseFloat(getComputedStyle(d).maxHeight); return Math.min(H-8,m>0?m:H)-(box.getBoundingClientRect().top-d.getBoundingClientRect().top+d.scrollTop)-keep; };
   const draw=()=>{ box.innerHTML=''; nav.innerHTML=''; const max=room(); let i=st[p]; for(;i<L.length;i++){ box.insertAdjacentHTML('beforeend',row(L[i])); if(i>st[p]&&box.offsetHeight>max){ box.lastElementChild.remove(); break; } } end=i;
     const say=()=>{ if(p||end<L.length) nav.innerHTML='<button type="button" class="sec" data-sp="-1"'+(p?'':' disabled')+'>السابقة</button><span>'+AR(st[p]+1)+(end>st[p]+1?' إلى '+AR(end):'')+' من '+AR(L.length)+'</span><button type="button" class="sec" data-sp="1"'+(end<L.length?'':' disabled')+'>التالية</button>'; };
     say(); while(d.open&&d.scrollHeight>d.clientHeight+1&&end>st[p]+1){ box.lastElementChild.remove(); end--; say(); } };
   nav.onclick=e=>{ const x=e.target.closest('[data-sp]'); if(!x) return; e.stopPropagation(); if(x.dataset.sp==='1'){ if(end>=L.length) return; st[p+1]=end; p++; } else if(p) p--; if(turned) turned(); draw(); };
-  draw(); return ()=>{ if(!d.open||!box.isConnected) return; const f=st[p]; st.length=0; st.push(0); p=0; if(f){ st.push(f); p=1; } draw(); }; }
+  draw(); R.at=()=>st.slice(0,p+1); return ()=>{ if(!d.open||!box.isConnected) return; const f=st[p]; st.length=0; st.push(0); p=0; if(f){ st.push(f); p=1; } draw(); }; }
 let refT=0; addEventListener('resize',()=>{ clearTimeout(refT); refT=setTimeout(()=>document.querySelectorAll('dialog.adw[open] .bd,#dwD[open] .dwbody').forEach(b=>b.refit&&b.refit()),200); });
 // البحث بالمعنى: في كلام «التفسير الميسر» لا في لفظ الآية؛ تُعرض الآية ومكانها وحدهما، ويُحفظ النص على الجهاز بعد أول مرة
 let MN=null, MNP=null; const MNU='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/ar-tafsir-muyassar/';
@@ -152,15 +158,15 @@ function searchMean(q){ const RW=mfold(q).split(' ').filter(w=>w.length>1&&!MST.
   const w=df.map((n,i)=>Math.log(1+A.length/(n||1))*(Q[i].length<3?.6:1)), L=H.map(x=>({a:x.a,n:x.n,sc:x.h.reduce((s,v,i)=>s+v*w[i],0)})).sort((x,y)=>y.n-x.n||y.sc-x.sc), all=L.filter(x=>x.n===Q.length);   // الكلمة النادرة أدلّ من الشائعة
   if(Q.length===1) return all; const top=Math.max(...w); return all.concat(L.filter(x=>x.n<Q.length&&x.sc>=top*0.6).sort((x,y)=>y.sc-x.sc).slice(0,Math.max(0,40-all.length))); }
 const MOK=m=>(m!=='maraji'||window.Maraji)&&(m!=='sual'||window.Sual);
-const MODES=[['lafz','اللفظ','اكتب كلمة أو جزءًا من آية، أو اسم سورة ورقم آية'],['jidhr','الجذر','اكتب جذرًا أو كلمة، مثل: ع ل م، أو يعلمون'],['mana','المعنى','اكتب معنى تبحث عنه، مثل: بر الوالدين'],['sual','اسأل','اسأل بكلامك، مثل: فيمن نزلت عبس وتولى؟'],['maraji','المراجع','اكتب كلمة لأبحث عنها في الكتب المرجعية']];
+const MODES=[['lafz','اللفظ','اكتب كلمة أو جزءًا من آية، أو اسم سورة ورقم آية','find'],['jidhr','الجذر','اكتب جذرًا أو كلمة، مثل: ع ل م، أو يعلمون','root'],['mana','المعنى','اكتب معنى تبحث عنه، مثل: بر الوالدين','meaning'],['sual','اسأل','اسأل بكلامك، مثل: فيمن نزلت عبس وتولى؟','ask'],['maraji','المراجع','اكتب كلمة لأبحث عنها في الكتب المرجعية','library']];
 function slimRow(a,W,ws,at,cont){ let l=at!=null?at:Math.min(...ws), r=l; while(ws.has(r+1)&&r-l<5) r++; let n=0; for(let i=l;i<=r;i++) n+=bare(W[i]);
   for(let go=1;go;){ go=0; if(r+1<W.length&&n+bare(W[r+1])<=24){ n+=bare(W[++r]); go=1; } if(l>0&&n+bare(W[l-1])<=24){ n+=bare(W[--l]); go=1; } }
   return '<div role="button" class="res slim" data-k="'+a.s+':'+a.a+'"><div class="q">'+(l?'… ':'')+W.slice(l,r+1).map((w,i)=>ws.has(l+i)?'<mark>'+esc(w)+'</mark>':esc(w)).join(' ')+(r<W.length-1||cont?' …':'')+'</div><div class="p">'+esc(name(a.s))+' '+AR(a.a)+'<br>صفحة '+AR(C().pageOf(a))+'</div></div>'; }
-function openSearch(o){ if(!window.Bahth){ const x=document.createElement('script'); x.src='bahth.js?v=1'; x.onload=()=>openSearch(o); document.head.appendChild(x); return; } const d=dialog('adwSrch','البحث في المصحف'), b=d.querySelector('.bd');
+function openSearch(o){ if(!window.Bahth){ const x=document.createElement('script'); x.src='bahth.js?v=2'; x.onload=()=>openSearch(o); document.head.appendChild(x); return; } const d=dialog('adwSrch','البحث في المصحف'), b=d.querySelector('.bd');
   if(!b.dataset.ok){ b.dataset.ok=1;
     b.innerHTML='<input type="search" id="adwQ" placeholder="اكتب كلمة أو جزءًا من آية، أو اسم سورة ورقم آية" aria-label="ابحث في المصحف" autocomplete="off"><div class="chips" id="adwK" style="margin-top:8px"></div><div class="small" id="adwN" style="margin:8px 2px">يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.</div><div id="adwR"></div>';
     let t=0, md='lafz', sq=0; const q=b.querySelector('#adwQ'), K=b.querySelector('#adwK');
-    b.mode=m=>{ md=MODES.some(x=>x[0]===m&&MOK(m))?m:'lafz'; K.innerHTML=MODES.filter(x=>MOK(x[0])).map(x=>'<button type="button" data-k-mode="'+x[0]+'" aria-pressed="'+(x[0]===md)+'">'+x[1]+'</button>').join(''); q.placeholder=MODES.find(x=>x[0]===md)[2]; };
+    b.mode=m=>{ md=MODES.some(x=>x[0]===m&&MOK(m))?m:'lafz'; K.innerHTML=MODES.filter(x=>MOK(x[0])).map(x=>'<button type="button" data-k-mode="'+x[0]+'" aria-pressed="'+(x[0]===md)+'">'+Rmz.svg(x[3],null,20)+x[1]+'</button>').join(''); q.placeholder=MODES.find(x=>x[0]===md)[2]; };
     K.onclick=e=>{ const x=e.target.closest('[data-k-mode]'); if(!x) return; b.mode(x.dataset.kMode); run(); };
     q.oninput=()=>{ clearTimeout(t); t=setTimeout(run,md==='sual'&&q.value.trim()?700:180); };
     q.onkeydown=e=>{ if(e.key==='Enter'){ clearTimeout(t); if(md==='sual') window.Sual.keep(q.value); run(); } };
@@ -213,7 +219,8 @@ document.addEventListener('visibilitychange',()=>{ const ed=document.hidden&&doc
 function bar(a){ style(); const k=a.s+':'+a.a;
   const ed=document.querySelector('.anoteE'); if(ed&&ed.dataset.ak!==k) keepNote(ed); else if(ed){ const v=ed.querySelector('textarea').value; setTimeout(()=>{ if(document.querySelector('.anoteE')) return; const n=document.querySelector('.abar[data-ak="'+k+'"] [data-act="note"]'); if(n){ n.click(); const t=document.querySelector('.anoteE textarea'); if(t) t.value=v; } },0); }   // the panel is drawn again while he writes
   const o=marks()[k]||{};
-  return '<div class="abar" data-ak="'+k+'"><button type="button" data-act="mark"'+(o.star?' class="on"':'')+'>'+(o.star?starH(o)+'معلَّمة':'☆ علِّم الآية')+'</button><button type="button" data-act="note"'+(o.note?' class="on"':'')+'>'+(o.note?'✎ ملاحظتك':'✎ أضف ملاحظة')+'</button><button type="button" data-act="listen">▶ استمع من هنا</button><button type="button" data-act="share">مشاركة الآية</button>'+(window.Sual?'<button type="button" data-act="ask">اسأل عن الآية</button>':'')+'<button type="button" data-act="tad">وقفات وتدبر'+(window.Tadabbur&&Tadabbur.count(a.s,a.a)!=null?' ('+AR(Tadabbur.count(a.s,a.a))+')':'')+'</button>'+(window.Hifz&&Hifz.create?'<button type="button" data-act="plan">خطة حفظ</button>':'')+'</div>'
+  const n=window.Tadabbur?Tadabbur.count(a.s,a.a):null, B=(act,ic,t,full,on,x)=>'<button type="button" data-act="'+act+'" aria-label="'+full+'"'+(on?' class="on"':'')+'>'+ic+'<span>'+t+'</span>'+(x||'')+'</button>', I=x=>Rmz.svg(x,null,24);
+  return '<div class="abar" data-ak="'+k+'">'+B('mark',o.star?I('star').replace(/#F6B838/g,mkc(o)[0]):Rmz.svg('star','').replace(/ fill="#F6B838"/g,''),'علامة',o.star?'الآية معلَّمة، اضغط لإزالة العلامة':'علِّم الآية',o.star)+B('note',I('note'),'ملاحظة',o.note?'ملاحظتك على الآية':'أضف ملاحظة',o.note)+B('listen',I('sound'),'استمع','استمع من هنا')+B('share',I('sharing'),'شارك','مشاركة الآية')+(window.Sual?B('ask',I('ask'),'اسأل','اسأل عن الآية'):'')+B('tad',I('ponder'),'تدبّر','وقفات وتدبر'+(n!=null?' ('+AR(n)+')':''),0,n?'<em>'+AR(n)+'</em>':'')+(window.Hifz&&Hifz.create?B('plan',I('plan'),'خطة','خطة حفظ السورة'):'')+'</div>'
     +(o.note?'<div class="anote">'+esc(o.note)+'</div>':'')
     +(o.star?'<div class="mkcs" data-ak="'+k+'" role="group" aria-label="لون العلامة">'+MKC.map((m,i)=>'<button type="button" data-c="'+i+'" aria-label="'+m[1]+'" aria-pressed="'+((o.c||0)===i)+'"><i style="background:'+m[0]+'"></i></button>').join('')+'</div>':''); }
 document.addEventListener('click',e=>{ const b=e.target.closest('.mkcs [data-c]'); if(!b) return; const m=b.closest('.mkcs'), a=C().idx()[m.dataset.ak], bx=document.querySelector('.abar[data-ak="'+m.dataset.ak+'"]'); if(!a||!bx) return; setColour(a,+b.dataset.c); refreshBar(bx,a); });
@@ -229,23 +236,46 @@ document.addEventListener('click',e=>{ const btn=e.target.closest('.abar [data-a
   else if(act==='share') AyahShare.open(a);
   else if(act==='tad'&&window.Tadabbur) Tadabbur.open(a); });
 function refreshBar(box,a){ let nx; while((nx=box.nextElementSibling)&&(nx.classList.contains('anote')||nx.classList.contains('mkcs'))) nx.remove(); box.outerHTML=bar(a); }
-function openMarks(F){ if(typeof F!=='number') F=-1; const d=dialog('adwMarks','العلامات والملاحظات'), b=d.querySelector('.bd'), M=marks(), I=C().idx();
+// what he deletes from the list («لو عاوز امسح العلامات», Dec 25): it goes at his press alone, and is kept seven days so that he can take it back, the newest first; a note is his own writing
+const KB='mus.mkz', mkBin=()=>LS.get(KB,[]).filter(z=>z&&z.v&&Date.now()-z.t<7*864e5);
+function mkDrop(K){ const M=marks(), v={}; for(const k of K) if(M[k]) v[k]=M[k]; if(!Object.keys(v).length) return false; const B=mkBin(); B.push({t:Date.now(),v}); LS.set(KB,B);
+  if(JSON.stringify(LS.get(KB,[]))!==JSON.stringify(B)){ toast('لا مساحة في الجهاز لحفظ ما يُمسح، فلم أمسح شيئًا.'); return false; }   // nothing goes unless it can be brought back
+  for(const k in v) delete M[k]; LS.set(MK,M); return true; }
+// what he marked or wrote on the same ayah since stays with it
+function mkBack(){ const B=mkBin(), z=B.pop(); if(!z) return; const M=marks(); for(const k in z.v){ const o=z.v[k], n=M[k]; if(!n) M[k]=o; else { if(o.star&&!n.star){ n.star=true; if(o.c) n.c=o.c; } if(o.note&&o.note!==n.note) n.note=n.note?o.note+'\n'+n.note:o.note; } }
+  LS.set(MK,M); if(B.length) LS.set(KB,B); else localStorage.removeItem(KB); }
+const mkN=(n,w)=>n===1?w[0]:n===2?w[1]:AR(n)+' '+(n%100>=3&&n%100<=10?w[2]:w[3]);
+function mkSay(O,nom){ const s=O.filter(o=>o.star).length, n=O.filter(o=>o.note).length, e=nom?'ان':'ين'; return [s&&mkN(s,['علامة واحدة','علامت'+e,'علامات','علامة']),n&&mkN(n,['ملاحظة واحدة','ملاحظت'+e,'ملاحظات','ملاحظة'])].filter(Boolean).join(' و'); }
+function mkGone(z){ const K=Object.keys(z.v), O=Object.values(z.v), a=K.length===1&&C().idx()[K[0]]; return 'مُسحت '+(a?(O[0].star?'علامة ':'ملاحظة ')+name(a.s)+' '+AR(a.a)+(O[0].star&&O[0].note?' وملاحظتها':''):mkSay(O,true))+'.'; }
+const mkDel=Rmz.svg('trash','',24);   // the one sign of deleting here
+let mkT=0, mkAt=0;   // when the list was opened, and when something last went from it
+function openMarks(F,from){ if(typeof F!=='number') F=-1; if(F>=0&&!Object.values(marks()).some(o=>o.star&&(o.c||0)===F)) F=-1; const d=dialog('adwMarks','العلامات والملاحظات'), b=d.querySelector('.bd'), M=marks(), I=C().idx();
+  if(!d.open) mkT=Date.now();
   const L=Object.entries(M).map(([k,o])=>({k,o,a:I[k]})).filter(x=>x.a&&(F<0||x.o.star&&(x.o.c||0)===F)).sort((x,y)=>(C().ayat().indexOf(x.a))-(C().ayat().indexOf(y.a)));
   let h='';
   // the page now open is not worth a row: the last page he recited to the program is
   const lp=[...Object.entries(LS.get('mus.pscore',{})),...Object.entries(LS.get('mus.tas',{}))].map(([p,x])=>[+p,((x&&x[x.length-1])||{}).t||0]).sort((x,y)=>y[1]-x[1])[0]; if(lp&&lp[0]!==C().page()) h+='<div role="button" class="res slim" data-pg="'+lp[0]+'"><div style="font-size:16px">آخر صفحة تلوتها على المصحِّح</div><div class="p">صفحة '+AR(lp[0])+'</div></div>';
   const used=[...new Set(Object.values(M).filter(o=>o.star).map(o=>o.c||0))].sort(); if(used.length>1) h+='<div class="mkf" role="group" aria-label="لون العلامات"><button type="button" data-mf="-1" aria-pressed="'+(F<0)+'">الكل</button>'+used.map(c=>'<button type="button" data-mf="'+c+'" aria-label="'+MKC[c][1]+'" aria-pressed="'+(F===c)+'"><i style="background:'+MKC[c][0]+'"></i></button>').join('')+'</div>';
-  if(!L.length) h+='<div class="ok" style="margin-top:10px">لا علامات بعد. اضغط مطوَّلًا على رقم أي آية في المصحف، ثم «علِّم الآية» أو «أضف ملاحظة».</div>';
+  if(!L.length) h+='<div class="ok" style="margin-top:10px">لا علامات ولا ملاحظات. اضغط مطوَّلًا على رقم الآية في المصحف، ثم «علامة» أو «ملاحظة». ولتمسحها اضغط سلة الحذف بجانبها هنا.</div>';
   else { h+='<div class="small" style="margin:8px 2px">'+(L.length===1?'آية واحدة':L.length===2?'آيتان':AR(L.length)+(L.length%100>=3&&L.length%100<=10?' آيات':' آية'))+'، مرتبة بترتيب المصحف.</div><div id="adwML"></div>'; }
+  const del=x=>'<button type="button" class="mkD" data-del="'+x.k+'" aria-label="امسح '+(x.o.star?'علامة ':'ملاحظة ')+esc(place(x.a))+'">'+mkDel+'</button>';
   const row=x=>{ if(L.length>3){ const W=x.a.u.split(' '); let i=0, n=0; while(i<W.length&&(n+=bare(W[i]))<=24) i++; i=i||1;   // many marks: one line each, with the first words of the ayah, and his note under it
-      return '<div role="button" class="res slim" style="flex-wrap:wrap;row-gap:0" data-k="'+x.k+'"><div class="q">'+esc(W.slice(0,i).join(' '))+(i<W.length?' …':'')+'</div><div class="p">'+starH(x.o)+esc(name(x.a.s))+' '+AR(x.a.a)+'<br>صفحة '+AR(C().pageOf(x.a))+'</div>'+(x.o.note?'<div class="anote" style="flex:1 1 100%;margin:0 0 4px;padding:2px 8px;line-height:1.5">'+esc(x.o.note)+'</div>':'')+'</div>'; }
-    return '<div role="button" class="res" data-k="'+x.k+'"><div class="p">'+starH(x.o)+esc(place(x.a))+'، صفحة '+AR(C().pageOf(x.a))+'</div><div class="q">'+esc(cutA(x.a.u,120))+'</div>'+(x.o.note?'<div class="anote" style="margin:6px 0 0">'+esc(x.o.note)+'</div>':'')+'</div>'; };
-  if(L.length) h+='<div class="row"><button class="sec" id="adwExp">صدِّر العلامات والملاحظات</button></div>';
+      return '<div role="button" class="res slim mk" style="flex-wrap:wrap;row-gap:0" data-k="'+x.k+'"><div class="q">'+esc(W.slice(0,i).join(' '))+(i<W.length?' …':'')+'</div><div class="p">'+starH(x.o)+esc(name(x.a.s))+' '+AR(x.a.a)+'<br>صفحة '+AR(C().pageOf(x.a))+'</div>'+del(x)+(x.o.note?'<div class="anote" style="flex:1 1 100%;margin:0 0 4px;padding:2px 8px;line-height:1.5">'+esc(x.o.note)+'</div>':'')+'</div>'; }
+    return '<div role="button" class="res mk" data-k="'+x.k+'"><div class="mkR"><div class="p">'+starH(x.o)+esc(place(x.a))+'، صفحة '+AR(C().pageOf(x.a))+'</div>'+del(x)+'</div><div class="q">'+esc(cutA(x.a.u,120))+'</div>'+(x.o.note?'<div class="anote" style="margin:6px 0 0">'+esc(x.o.note)+'</div>':'')+'</div>'; };
+  const z=mkBin().pop(); if(z&&(z.t>=mkT||!L.length||Object.keys(z.v).length>1||Object.values(z.v).some(o=>o.note))) h+='<div class="mkU" role="status"><span>'+esc(mkGone(z))+'</span><button type="button" id="mkU">تراجع</button></div>';
+  if(L.length) h+='<div class="row" style="justify-content:space-between"><button class="sec" id="adwExp">صدِّر العلامات والملاحظات</button>'+(L.length>1?'<button class="sec del" id="mkAll">'+(F<0?'امسح الكل':'امسح هذا اللون')+'</button>':'')+'</div>';
+  const at=()=>{ const R=b.querySelector('#adwML'); return R&&R.at?R.at():null; };
+  // asked once, with what goes; under a colour only that colour goes, and the question says so
+  const ask=()=>{ const O=L.map(x=>x.o), nt=O.some(o=>o.note), st=O.some(o=>o.star), was=at(), cl=['الذهبية','الخضراء','الزرقاء','الحمراء','البنفسجية'][F]; b.refit=null;
+    b.innerHTML='<div class="mkQ"><b>'+(F<0?'هل أمسح '+(st&&nt?'العلامات والملاحظات':st?'العلامات':'الملاحظات')+' كلها؟':'هل أمسح العلامات '+cl+' وحدها؟')+'</b><span>أمسح '+mkSay(O)+(nt?' من كتابتك':'')+(F<0?'':'، ويبقى ما عداها كما هو')+'.</span><span style="font-size:15.5px;color:#5a6b61">ويمكنك التراجع خلال سبعة أيام.</span><button type="button" class="yes" id="mkY">نعم، امسحها</button><button type="button" id="mkNo">لا</button></div>'; d.scrollTop=0;
+    b.onclick=e=>{ if(e.target.id==='mkNo') openMarks(F,was); else if(e.target.id==='mkY'){ mkDrop(L.map(x=>x.k)); mkAt=Date.now(); openMarks(F); } }; };
   b.innerHTML=h;
-  b.onclick=e=>{ const r=e.target.closest('[data-k]'), p=e.target.closest('[data-pg]'), mf=e.target.closest('[data-mf]'); if(mf){ openMarks(+mf.dataset.mf); return; }
+  b.onclick=e=>{ const x=e.target.closest('[data-del]'); if(Date.now()-mkAt<450) return;   // a second touch of the same finger does not take the row that rose in its place
+    if(x){ if(mkDrop([x.dataset.del])){ mkAt=Date.now(); openMarks(F,at()); } return; } if(e.target.id==='mkU'){ mkBack(); mkAt=Date.now(); openMarks(F,at()); return; } if(e.target.id==='mkAll'){ ask(); return; }
+    const r=e.target.closest('[data-k]'), p=e.target.closest('[data-pg]'), mf=e.target.closest('[data-mf]'); if(mf){ openMarks(+mf.dataset.mf); return; }
     if(r){ d.close(); goAyah(I[r.dataset.k]); } else if(p){ d.close(); C().go(+p.dataset.pg); }
     else if(e.target.id==='adwExp'){ const txt=L.map(x=>place(x.a)+(x.o.star?' ★':'')+'\n'+x.a.u+(x.o.note?'\nملاحظتي: '+x.o.note:'')).join('\n\n'); window.GiveFile(new Blob([txt],{type:'text/plain'}),'alamati.txt','علاماتي وملاحظاتي'); } };
-  show(d); d.scrollTop=0; b.refit=L.length?pager(d,b.querySelector('#adwML'),L,row):null; }
+  show(d); d.scrollTop=0; b.refit=L.length?pager(d,b.querySelector('#adwML'),L,row,null,null,from):null; }
 
 // ---------- ٣) الاستماع والتكرار (للحفظ والمراجعة) ----------
 // حفص: ملفات آية آية من everyayah.com. الروايات الأخرى: السورة كاملة من mp3quran.net مع توقيت كل آية من الموقع نفسه.
@@ -272,14 +302,14 @@ function openListen(from){ const c=C(); const a0=from||c.sel()||c.ayahsOfPage(c.
     +'<div class="row"><label class="f">تكرار المقطع كله<select id="lsAll">'+[1,2,3,5,10].map(n=>'<option value="'+n+'"'+(n===(st.all||1)?' selected':'')+'>'+(TIMES(n))+'</option>').join('')+'</select></label>'
     +'<label class="f">السرعة<select id="lsSp">'+[0.75,0.9,1,1.15,1.25,1.5].map(n=>'<option value="'+n+'"'+(n===(st.sp||1)?' selected':'')+'>'+AR(String(n).replace('.','٫'))+'×</option>').join('')+'</select></label></div>'
     +'<div class="row"><label class="f">بعد كل آية<select id="lsGap"><option value="0">لا مهلة</option><option value="1"'+(st.gap===1?' selected':'')+'>مهلة بقدر الآية لأردّدها</option></select></label></div>'
-    +'<div class="row"><button class="pri" id="lsGo">▶ ابدأ الاستماع</button></div><div class="small">تُعلَّم الآية التي يقرؤها الشيخ بالأخضر، والكلمة التي ينطقها الآن بالأزرق، بلون حبرها نفسه، وتُقلب الصفحات وحدها.</div>';
+    +'<div class="row"><button class="pri" id="lsGo"><span style="display:inline-flex;align-items:center;gap:6px">'+Rmz.svg('play','',20)+'ابدأ الاستماع</span></button></div><div class="small">تُعلَّم الآية التي يقرؤها الشيخ بالأخضر، والكلمة التي ينطقها الآن بالأزرق، بلون حبرها نفسه، وتُقلب الصفحات وحدها.</div>';
   const warm=()=>{ const q=b.querySelector('#lsRec').value.split(':'); if(window.Rec&&Rec.WEB&&q[0]==='m') Rec.real('https://cdn.mp3quran.net/audio/'+q[2]+'/'+p3(a0.s)+'.mp3'); }; warm(); b.querySelector('#lsRec').addEventListener('change',warm);   // a browser needs the saved copy ready before the press
   b.querySelector('#lsGo').onclick=()=>{ const o={rec:b.querySelector('#lsRec').value,rep:+b.querySelector('#lsRep').value,all:+b.querySelector('#lsAll').value,sp:+b.querySelector('#lsSp').value,gap:+b.querySelector('#lsGap').value};
     LS.set('mus.listen',o); const to=+b.querySelector('#lsTo').value; d.close(); startListen(sAy.filter(x=>x.a>=a0.a&&x.a<=to),o); };
   show(d); }
-function lsPP(on){ const b=document.getElementById('lsPP'); if(b){ b.textContent=on?'❚❚':'▶'; b.setAttribute('aria-label',on?'إيقاف مؤقت':'متابعة'); } }
+function lsPP(on){ const b=document.getElementById('lsPP'); if(b){ b.innerHTML=Rmz.svg(on?'pause':'play','',22); b.setAttribute('aria-label',on?'إيقاف مؤقت':'متابعة'); } }
 function lsBar(txt){ style(); let el=document.getElementById('lsbar');
-  if(!el){ el=document.createElement('div'); el.id='lsbar'; el.className='lsbar'; el.innerHTML='<button id="lsPP" aria-label="إيقاف مؤقت">❚❚</button><span class="t"></span><button id="lsX" aria-label="إيقاف الاستماع">✕</button>'; document.body.appendChild(el);
+  if(!el){ el=document.createElement('div'); el.id='lsbar'; el.className='lsbar'; el.innerHTML='<button id="lsPP" aria-label="إيقاف مؤقت">'+Rmz.svg('pause','',22)+'</button><span class="t"></span><button id="lsX" aria-label="إيقاف الاستماع">✕</button>'; document.body.appendChild(el);
     el.querySelector('#lsX').onclick=stopListen; el.querySelector('#lsPP').onclick=()=>{ if(!LP) return; if(LP.paused||(LP.au.paused&&!LP.next)){ LP.paused=false; lsPP(1); if(LP.next){ const f=LP.next; LP.next=null; f(); } else LP.au.play().catch(()=>{}); } else { LP.paused=true; LP.au.pause(); clearTimeout(LP.gapT); lsPP(0); } }; }
   el.hidden=false; el.querySelector('.t').textContent=txt; }
 let wl=null, wlWant=false; async function wake(on){ wlWant=on; try{ if(on&&!wl&&navigator.wakeLock){ const w=await navigator.wakeLock.request('screen'); if(!wlWant||wl){ w.release(); return; } wl=w; if(w.addEventListener) w.addEventListener('release',()=>{ if(wl===w) wl=null; }); } else if(!on&&wl){ const w=wl; wl=null; await w.release(); } }catch(e){} }

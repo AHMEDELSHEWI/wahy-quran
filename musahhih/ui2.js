@@ -5,7 +5,7 @@
    not copied, so every button keeps its own handler. The page itself fills the width under the bar; pinch to enlarge it more. */
 (()=>{ const $=id=>document.getElementById(id); if(!$('views')||!$('pinfo')) return;
   const B=document.body; B.classList.add('ui2');
-  const BOOK='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0z"/><path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg>';
+  const BOOK=Rmz.svg('mushaf',null,22);
   // the bar
   const bar=document.createElement('div'); bar.className='mbar'; bar.id='mbar';
   const mb=document.createElement('button'); mb.className='mbm'; mb.id='mbM'; mb.setAttribute('aria-haspopup','dialog'); mb.setAttribute('aria-label','المصحف والرواية');
@@ -81,48 +81,56 @@
   document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-rs]')) setTimeout(label,0); });
   label(); if($('page')) new MutationObserver(label).observe($('page'),{childList:true});
 
-// «الإعدادات» (his ask Dec 22: «خلي زرار المزيد ده الإعدادات مرة واحدة وفيها كل خانة في المزيد وفي الإعدادات وأعد ترتيبهم بشكل سهل منظم جميل»):
-// one sheet; its first screen is a few groups, each opening on one screen with its tools and its setting lines together.
-// Buttons and setting panels stay where they are in the page (every handler and tool that adds a button later keeps working);
-// a group only shows its own and hides the rest. Anything no group claims goes to «البرنامج», so nothing is ever lost.
+// «الإعدادات» (his asks Dec 22: «خلي زرار المزيد ده الإعدادات مرة واحدة وفيها كل خانة»; Dec 25: «أعد تنظيم الإعدادات. وأيقونات ملونة»):
+// one screen with everything on it, each thing a coloured icon (rmz.js) with its short name, in rows by what he wants to do, the most used first.
+// A touch opens it at once: there is no group to open first. The buttons and setting panels themselves stay where they are in the page, so every
+// handler, and every tool that adds a button later, keeps working; the icons press them. Anything no row names stands in the last row, so nothing is ever lost.
 const SVG=d=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
-const GROUPS=[
-  ['الحفظ والمراجعة','<path d="M6 3h12v18l-6-4-6 4z"/>',[/خطة الحفظ/,/اختبار الحفظ/,/أخطاء الصفحة/,/ضوابط المتشابهات/,/تلوين المتشابهات/,/العلامات والملاحظات/]],
-  ['التسميع والتصحيح','<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',[/تسميع بلا لمس/,/^\s*وضع التسميع/,/^\s*التسميع المباشر/,/صحِّح تسجيلًا|صحح تسجيلا/,/^\s*عند الخطأ/,/محرّك السماع|محرك السماع/,/اختبر هاتفك/]],
-  ['الاستماع والدروس','<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',[/الاستماع والتكرار/,/الإذاعات/,/دروس الصفحة/]],
-  ['القراءات والتجويد','<path d="M2 5c3-1 6-1 10 1 4-2 7-2 10-1v14c-3-1-6-1-10 1-4-2-7-2-10-1z"/><path d="M12 6v14"/>',[/جمع القراءات/,/متون التجويد/]],
-  ['الفهم والتدبر','<path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/>',[/الموسوعة/,/وقفات وتدبر/,/معاني الكلمات/,/بالجذر/,/موضوعات السور/]],
-  ['الكتب والعمل دون إنترنت','<path d="M4 4h5v16H4zM10 4h4v16h-4z"/><path d="M15 5l4-1 3 15-4 1z"/>',[/ملفات كتبي/,/المكتبة الوقفية/,/تلاوات القرّاء دون/,/تحميل كل الكتب/,/العمل بدون إنترنت/,/نسختك من طبعة/]],
-  ['البرنامج','<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',[/تحديث البرنامج/,/أرسل تسجيل/]]];
+// [name, kind, [[what the button or panel says, icon, short name], …]]; blocks in one [] share a row, five icons to a row
+const ROWS=[
+  [['التسميع والتصحيح','recite',[[/تسميع بلا لمس/,'hands','تسميع بلا لمس'],[/^\s*وضع التسميع/,'mode','وضع التسميع'],[/^\s*التسميع المباشر/,'live','التسميع المباشر'],[/^\s*عند الخطأ/,'onerr','عند الخطأ'],[/صح[ِّ]*ح تسجيل/,'fixrec','صحِّح تسجيلًا']]]],
+  [['الحفظ والمراجعة','hifz',[[/خطة الحفظ/,'plan','خطة الحفظ'],[/اختبار الحفظ/,'test','اختبار الحفظ'],[/أخطاء الصفحة/,'pageerr','أخطاء الصفحة'],[/ضوابط المتشابهات/,'twins','ضوابط المتشابهات'],[/العلامات والملاحظات/,'marks','العلامات والملاحظات']]]],
+  [['الاستماع والدروس','listen',[[/الاستماع والتكرار/,'repeat','الاستماع والتكرار'],[/الإذاعات/,'radio','الإذاعات والقرّاء'],[/دروس الصفحة/,'lesson','دروس الصفحة']]],
+   ['القراءات والتجويد','qiraat',[[/جمع القراءات/,'jam','جمع القراءات'],[/متون التجويد/,'mutun','متون التجويد']]]],
+  [['الفهم والتدبر','fahm',[[/معاني الكلمات/,'meaning','معاني الكلمات'],[/وقفات وتدبر/,'ponder','وقفات وتدبر'],[/الموسوعة/,'encyc','الموسوعة الموجزة'],[/موضوعات السور/,'topics','موضوعات السور'],[/بالجذر/,'root','البحث بالجذر']]]],
+  [['الكتب والعمل دون إنترنت','books',[[/ملفات كتبي/,'myfiles','ملفات كتبي'],[/المكتبة الوقفية/,'library','المكتبة الوقفية'],[/تلاوات القرّاء دون/,'recoff','تلاوات دون إنترنت'],[/نزِّل كل شيء/,'dlall','تنزيل كل شيء'],[/العمل بدون إنترنت/,'offline','العمل دون إنترنت']]]],
+  [['العرض والبرنامج','app',[[/تلوين المتشابهات/,'paint','تلوين المتشابهات'],[/تحديث البرنامج/,'update','تحديث البرنامج'],[/محر[ّ]*ك السماع/,'engine','محرّك السماع'],[/اختبر هاتفك/,'phone','اختبر هاتفك'],[/أرسل تسجيل/,'send','أرسل آخر جلسة']]]]];
 const TD0=$('toolsD'), SD0=$('setD');
 const txt=e=>(e.matches('.panel')?(e.querySelector(':scope>h2')||e).textContent:e.textContent).replace(/\s+/g,' ').trim();
 function items(){ const g=document.querySelector('#toolsD .tgrid'); const bs=g?[...g.querySelectorAll(':scope>button')].filter(b=>!b.hidden):[];
   const ps=SD0?[...SD0.querySelectorAll(':scope>.panel')].filter(p=>!p.hidden||p.classList.contains('tout')).filter(p=>p.style.display!=='none'):[]; return [...bs,...ps]; }
-function sortOut(){ const all=items(), used=new Set(), out=GROUPS.map(()=>[]);
-  GROUPS.forEach(([,,res],i)=>{ for(const re of res) for(const e of all) if(!used.has(e)&&re.test(txt(e))){ used.add(e); out[i].push(e); break; } });
-  for(const e of all) if(!used.has(e)) out[out.length-1].push(e);   // nothing lost: whatever no group names stands under «البرنامج»
+let LIST=[];   // what the icons stand for, in the order they are drawn
+function sortOut(){ const all=items(), used=new Set(), out=ROWS.map(r=>r.map(()=>[])); LIST=[];
+  ROWS.forEach((r,i)=>r.forEach(([,kind,L],k)=>{ for(const [re,ic,n] of L) for(const e of all) if(!used.has(e)&&re.test(txt(e))){ used.add(e); out[i][k].push([LIST.push(e)-1,ic,n,kind]); break; } }));
+  const z=out[out.length-1]; for(const e of all) if(!used.has(e)) z[z.length-1].push([LIST.push(e)-1,'more',txt(e),'app']);   // nothing lost: whatever no row names stands in the last one
   return out; }
 function tidyText(){ for(const id of ['allDl','updMore']){ const b=$(id); if(!b) continue; for(const n of b.childNodes) if(n.nodeType===3) n.textContent=n.textContent.replace(/^[\s📥⟳]+/,''); }
   const S=$('adwS'); if(S) S.hidden=true; const U=$('updMore'); if(U&&$('updBox')) U.hidden=true; }
-let tHome=null, tHdr=null, cur=-1;
+let tHome=null, tHdr=null;
 function frame(){ if(tHome) return; tHome=document.createElement('div'); tHome.id='tHome'; tHdr=document.createElement('div'); tHdr.id='tHdr';
-  tHdr.innerHTML='<button type="button" class="tback">'+SVG('<path d="M9 6l6 6-6 6"/>')+'<span>رجوع</span></button><b></b>';
+  tHdr.innerHTML='<button type="button" class="tback">'+SVG('<path d="M9 6l6 6-6 6"/>')+'<span>رجوع</span></button><span class="tHi"></span><b></b>';
   TD0.prepend(tHome,tHdr); tHdr.querySelector('.tback').onclick=()=>home();
-  tHome.addEventListener('click',e=>{ const b=e.target.closest('[data-g]'); if(b) show(+b.dataset.g); }); }
-function home(){ frame(); tidyText(); const out=sortOut(); cur=-1;
-  tHome.innerHTML='<b class="tttl">الإعدادات</b>'+GROUPS.map(([n,ic],i)=>out[i].length?'<button type="button" class="tgo" data-g="'+i+'">'+SVG(ic)+'<span><b>'+n+'</b><small>'+out[i].map(txt).join('، ')+'</small></span></button>':'').join('');
-  TD0.classList.add('tnew','thome'); TD0.classList.remove('tgv','tgs'); if(SD0){ SD0.open=false; SD0.querySelectorAll(':scope>.panel.sop').forEach(x=>x.classList.remove('sop')); sopA(); } TD0.scrollTop=0; }
-function show(i){ frame(); const out=sortOut(), mine=new Set(out[i]||[]); cur=i; tHdr.querySelector('b').textContent=GROUPS[i][0];
-  for(const e of items()) e.classList.toggle('tout',!mine.has(e));
-  // in the group's own order: most used first
-  const g=document.querySelector('#toolsD .tgrid'), bs=out[i].filter(e=>e.tagName==='BUTTON'), ps=out[i].filter(e=>e.matches('.panel'));
-  if(g&&bs.length) g.prepend(...bs);
-  if(ps.length){ const a0=ps.slice().sort((x,y)=>x.compareDocumentPosition(y)&4?-1:1)[0], mk=document.createComment(''); a0.parentNode.insertBefore(mk,a0); for(const q of ps) mk.parentNode.insertBefore(q,mk); mk.remove(); }
-  const hasP=[...mine].some(e=>e.matches('.panel')); TD0.classList.remove('thome'); TD0.classList.add('tnew','tgv'); TD0.classList.toggle('tgs',hasP);
-  if(SD0){ SD0.open=hasP; SD0.querySelectorAll(':scope>.panel.sop').forEach(x=>x.classList.remove('sop')); sopA(); }
-  TD0.scrollTop=0; const f=tHdr.querySelector('.tback'); if(f) f.focus({preventScroll:true}); }
+  const st=document.createElement('style'); st.textContent='body.ui2 #toolsD{max-width:560px}body.ui2 #toolsD.thome #tHome{gap:0;padding:6px 8px 6px}body.ui2 #toolsD .tttl{padding:2px 6px 0;min-height:32px;line-height:32px}'
+    +'#tHome .tRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:4px;border-top:1px solid #e7eeea;padding:4px 0 5px}#tHome .tRow:first-of-type{border-top:0}'
+    +'#tHome .tBl{display:grid;grid-column:span var(--n);grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:4px;row-gap:4px;align-content:start}#tHome .tBl+.tBl{border-inline-start:1px solid #e7eeea}'
+    +'#tHome h3{grid-column:1/-1;margin:0;padding:0 6px 3px;font-size:14px;line-height:1.5;font-weight:700;white-space:nowrap}'
+    +'body.ui2 #toolsD #tHome .tgt{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-width:0;min-height:78px;margin:0;padding:2px 0 0;border:0;border-radius:12px;background:none;color:#1d2b24;font:inherit;font-size:13px;font-weight:600;line-height:1.3;text-align:center;cursor:pointer}'
+    +'#tHome .tgt span:last-child{overflow-wrap:break-word;max-width:100%}#tHome .tgt:active{background:#eef4f0}#tHome .tgt[aria-pressed=true] .rmzT{box-shadow:0 0 0 2px #45566a}'
+    +'body.ui2 #toolsD.tone #setD>.panel.sop{border:0;margin:0}body.ui2 #toolsD.tone #setD>.panel.sop>h2{display:none}body.ui2 #toolsD.tone #setD>.panel.sop>:not(h2){font-size:15.5px}'
+    +'@media(max-height:760px){body.ui2 #toolsD #tHome .tgt{min-height:70px;gap:2px;font-size:12.5px;line-height:1.25}#tHome .rmzT{zoom:.86}#tHome .tRow{padding:3px 0 4px}#tHome h3{font-size:13.5px;padding-bottom:1px}}'
+    +'@media(max-height:660px){body.ui2 #toolsD #tHome .tgt{min-height:62px}#tHome .rmzT{zoom:.78}body.ui2 #toolsD.thome #tHome{padding:3px 6px 4px}#tHome .tRow{padding:1px 0 2px}}'; document.head.append(st);
+  tHome.addEventListener('click',e=>{ const b=e.target.closest('[data-t]'); if(!b) return; const el=LIST[+b.dataset.t]; if(!el) return; if(el.matches('.panel')) one(el); else el.click(); }); }
+function home(){ frame(); tidyText(); const out=sortOut(), R=window.Rmz;
+  tHome.innerHTML='<b class="tttl">الإعدادات</b>'+ROWS.map((r,i)=>'<div class="tRow">'+r.map(([n,kind,L],k)=>out[i][k].length?'<div class="tBl" role="group" aria-label="'+n+'" style="--n:'+L.length+'"><h3 style="color:'+R.K[kind][0]+'">'+n+'</h3>'
+    +out[i][k].map(([t,ic,nm])=>{ const el=LIST[t], pr=el.getAttribute('aria-pressed'); return '<button type="button" class="tgt" data-t="'+t+'"'+(pr?' aria-pressed="'+pr+'"':'')+'>'+R.chip(ic,kind,40)+'<span>'+nm+'</span></button>'; }).join('')+'</div>':'').join('')+'</div>').join('');
+  TD0.classList.add('tnew','thome'); TD0.classList.remove('tgv','tgs','tone'); if(SD0){ SD0.open=false; SD0.querySelectorAll(':scope>.panel.sop').forEach(x=>x.classList.remove('sop')); sopA(); } TD0.scrollTop=0; }
+// one setting alone, with its icon and name at the top and a way back to the icons
+function one(p){ frame(); if(!LIST.includes(p)) sortOut(); let nm=txt(p), ic='tune', kind='app'; for(const r of ROWS) for(const [,k,L] of r) for(const [re,i,n] of L) if(re.test(txt(p))){ nm=n; ic=i; kind=k; }
+  for(const e of items()) e.classList.toggle('tout',e!==p); tHdr.querySelector('b').textContent=nm; tHdr.querySelector('.tHi').innerHTML=Rmz.chip(ic,kind,34);
+  TD0.classList.remove('thome'); TD0.classList.add('tnew','tgv','tgs','tone'); SD0.open=true; SD0.querySelectorAll(':scope>.panel.sop').forEach(x=>{ if(x!==p) x.classList.remove('sop'); }); p.classList.add('sop'); sopA();
+  TD0.scrollTop=0; tHdr.querySelector('.tback').focus({preventScroll:true}); }
 // for walk.html and tests: every tool and setting line shown at once
-function all(){ frame(); tidyText(); for(const e of items()) e.classList.remove('tout'); TD0.classList.remove('thome'); TD0.classList.add('tnew','tgv','tgs'); if(SD0) SD0.open=true; }
+function all(){ frame(); tidyText(); for(const e of items()) e.classList.remove('tout'); TD0.classList.remove('thome','tone'); TD0.classList.add('tnew','tgv','tgs'); if(SD0) SD0.open=true; }
 function groupTools(){ home(); }
 // pinched larger: sideways fingers move the enlarged page; back at normal size they turn the page again
 if(window.visualViewport){ const zm=()=>B.classList.toggle('zoomed',visualViewport.scale>1.05); visualViewport.addEventListener('resize',zm); zm(); }
@@ -139,7 +147,9 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t.closest||t.closes
   setTimeout(()=>{ if(quiet()) return; B.classList.toggle('calm'); },0); });
 // for the other readers (the library's mushafs.js and the book window): put class calm-hide on their own bars, and call
 // UI2.toggle() on a touch that lands on no word; UI2.show()/UI2.hide() set it directly
-window.UI2={tools:i=>{ if(i==null) all(); else show(i); },toolsHome:()=>home(),toggle:()=>{ if(!quiet()) B.classList.toggle('calm'); },show:()=>B.classList.remove('calm'),hide:()=>B.classList.add('calm'),calm:()=>B.classList.contains('calm')};
+window.UI2={tools:()=>all(),toolsHome:()=>home(),
+  // opens «الإعدادات» on one of its panels: UI2.setting('updBox')
+  setting:id=>{ const p=$(id); if(!p||!TD0) return; if(!TD0.open) TD0.showModal(); home(); one(p); },toggle:()=>{ if(!quiet()) B.classList.toggle('calm'); },show:()=>B.classList.remove('calm'),hide:()=>B.classList.add('calm'),calm:()=>B.classList.contains('calm')};
 { const h=$('hideBtn'); if(h){ const k=()=>B.classList.toggle('hidt',h.getAttribute('aria-pressed')==='true'); new MutationObserver(k).observe(h,{attributes:true,attributeFilter:['aria-pressed']}); k(); } }
 const fab=$('fab'); if(fab){ const lv=()=>{ const on=fab.classList.contains('on'); if(on&&!B.classList.contains('live')) B.classList.add('calm'); B.classList.toggle('live',on); };   /* a recitation begins: the bars leave, the page takes the screen again */ new MutationObserver(lv).observe(fab,{attributes:true,attributeFilter:['class']}); lv(); }
 addEventListener('resize',()=>{ try{ fitPage(); }catch(e){} });

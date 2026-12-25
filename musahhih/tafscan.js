@@ -167,7 +167,16 @@
   const PIC=new Map();
   const one1=(u,cors)=>new Promise((ok,no)=>{ const im=new Image(); if(cors) im.crossOrigin='anonymous'; im.onload=()=>im.naturalWidth>1?ok(im):no(new Error('empty')); im.onerror=()=>no(new Error('img')); im.src=u; });
   // the page's address that answered, at half size (big=0) or full size (big=1)
-  function pic(slug,l,big){ const k=slug+'|'+l+'|'+big; if(!PIC.has(k)) PIC.set(k,(async()=>{ const S=SCANS[slug]; let er; const uPG=n=>'https://archive.org/download/'+S.item+'/page/n'+l+'_w'+n+'.jpg', w=big?2000:1000;
+  // where this book stands (PageTurn.pix): written beside it above, or looked up by the name of its file; a leaf here is the number of its picture, and in the books marked pg its place in the archive's own order
+  const PX=()=>window.PageTurn&&PageTurn.pix, QM=new WeakMap();
+  function qOf(S){ if(QM.has(S)) return QM.get(S); const P=PX(), flat=q=>P.byNumber(q); let p;
+    if(!P||!S.item) p=Promise.resolve(null); else if(S.pg) p=P.info(S.item); else { const id=S.item+'/'+(S.sub?S.sub+'/':'')+S.stem; p=P.placed(id).then(q=>q?flat(q):S.br.length&&S.dir&&!S.sub?{i:S.item,h:S.br.map(b=>b+'.us.archive.org'),d:S.dir,z:S.stem+'_jp2.zip',s:S.stem+'_jp2/'+S.stem+'_',x:'.jp2',g:[]}:P.info(id).then(flat)); }
+    p=p.catch(()=>{ QM.delete(S); return null; }); QM.set(S,p); return p; }
+  // (the pictures used last stay in memory; the older ones come again from the device)
+  function pic(slug,l,big,pri){ const k=slug+'|'+l+'|'+big; if(PIC.size>70){ const [k0,p0]=PIC.entries().next().value; PIC.delete(k0); p0.then(x=>{ if(/^blob:/.test(x.u)) setTimeout(()=>URL.revokeObjectURL(x.u),120000); },()=>{}); }
+    if(PIC.has(k)){ const p=PIC.get(k); PIC.delete(k); PIC.set(k,p); } else PIC.set(k,(async()=>{ const S=SCANS[slug]; let er;
+      const q=await qOf(S); if(q) try{ const u=URL.createObjectURL(await PX().get(q,l,big?0:1,pri==null?(big?1:0):pri)), im=await one1(u,1); if(!q.w) q.w=im.naturalWidth*(big?1:2); if(S.rot&&S.rot[l]&&!(S.rot[l]!==2&&im.naturalWidth<im.naturalHeight)) return {u:await turned(im,S.rot[l]),c:1,half:!big}; return {u,c:1,half:!big}; }catch(e){ er=e; }
+      const uPG=n=>'https://archive.org/download/'+S.item+'/page/n'+l+'_w'+n+'.jpg', w=big?2000:1000;
       for(const [u,c] of S.pg?[[uPG(w),0],[uPG(w)+'?r=1',0],[uPG(big?1800:900),0]]:[[uDL(S,l,big?0:1),1],[uII(S,l),1],...S.br.map((b,i)=>[uBR(S,l,i),0])]){ try{ const im=await one1(u,c), half=/&reduce=1$/.test(u); if(S.rot&&S.rot[l]&&(S.pg||c||!/&rotate=[1-9]/.test(u))&&!(S.rot[l]!==2&&im.naturalWidth<im.naturalHeight)) return {u:await turned(im,S.rot[l]),c:1,half}; return {u,c,half}; }catch(e){ er=e; } } throw er; })().catch(e=>{ PIC.delete(k); throw e; }));
     return PIC.get(k); }
   function put(img,p){ if(p.c) img.crossOrigin='anonymous'; else img.removeAttribute('crossorigin'); img.dataset.half=p.half?1:0; img.src=p.u; }
@@ -240,8 +249,8 @@
       +'.tsp{position:relative;box-sizing:content-box;overflow:hidden;background:#fff;direction:ltr;cursor:zoom-in;margin:0 auto}.tsp img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0;border-radius:0;min-height:0}.tsp.cutp img{position:absolute}'
       +'.tsp.wait:not(.cutp){min-height:120px}.tsp.wait img{visibility:hidden}.tsp.wait::after{content:"جارٍ تحميل صفحة الكتاب…";position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#5d6b64;direction:rtl}.tsp.fail{aspect-ratio:auto!important;cursor:default}'
       +'.tsp.cutp:not(.note)+.tsp.note{border-top:1px solid #8a8a8a;margin-top:6px!important}.tspn{font-size:13px;color:#5d6b64;text-align:center;margin:2px 0 10px}.tsn{font-size:15px;color:#5d6b64;line-height:1.8;padding:8px 0;direction:rtl}'
-      +'[data-tsk="sharh-ghanim"] img{filter:url(#cyink)}'   // (its verses are printed in pale blue: made deep enough to read; the uploader's pale emblem turns white)
-      +'[data-tsk^="gh-1424"] img{filter:url(#ghpaper)}'
+      +'[data-tsk="sharh-ghanim"] :is(img,canvas){filter:url(#cyink)}'   // (its verses are printed in pale blue: made deep enough to read; the uploader's pale emblem turns white)
+      +'[data-tsk^="gh-1424"] :is(img,canvas){filter:url(#ghpaper)}'
       +'button.ghb{font:inherit;font-size:13px;line-height:1.5;color:#1d6b3a;background:none;border:0;border-radius:0;min-height:0;padding:7px 0 9px;margin:-3px 0;cursor:pointer;text-align:start}.ghb bdi{font-family:system-ui,sans-serif;font-size:.95em}.tszm{position:absolute;right:0;width:5px;background:#c9a646;border-radius:3px;pointer-events:none}'
       +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}';
     document.head.appendChild(c); }
@@ -264,14 +273,20 @@
 
   // the whole page, with the pages before and after it: a finger to the right or the left turns it (pageturn.js)
   let W=null, WS='', MK=[], MT=0, ZA=null; const zS=()=>SCANS[WS];
-  function mark(b,im,l){ const M=MK.filter(p=>p[0]===l); if(!M.length) return -1; const H=im.naturalHeight*(im.dataset.half==='1'?2:1); if(H<9) return -1; const y0=Math.min(...M.map(p=>p[2]))/H, y1=Math.max(...M.map(p=>p[4]))/H;
+  function mark(b,im,l){ const M=MK.filter(p=>p[0]===l); if(!M.length) return -1; const H=im._r<0?(im.naturalHeight||im.height)*(b._w||NaN)/(im.naturalWidth||im.width):im.naturalHeight*(im._r>0?1<<im._r:im.dataset.half==='1'?2:1); if(!(H>8)) return -1; const y0=Math.min(...M.map(p=>p[2]))/H, y1=Math.max(...M.map(p=>p[4]))/H;
     b.querySelectorAll('.tszm').forEach(x=>x.remove()); const m=document.createElement('i'); m.className='tszm'; m.style.top=100*y0+'%'; m.style.height=100*(y1-y0)+'%'; b.append(m); return y0; }
-  async function leafEl(l){ const slug=WS, b=document.createElement('div'), im=new Image(); b.className='ptp'; im.alt=zS().name+'، '+where(zS(),l); let p; try{ p=await pic(slug,l,0); }catch(e){ p=await pic(slug,l,1); b._full=1; } im.decoding='async'; put(im,p); await im.decode().catch(()=>{}); b.append(im); mark(b,im,l); return b; }
-  function win(){ if(W) return W; css(); W=PageTurn.win('tsZ',{cls:'tszv',min:()=>0,max:()=>zS().last+zS().off,near:2,title:()=>zS().name.split(' (')[0],label:l=>where(zS(),l),el:leafEl,
-      shown:(l,b)=>{ const slug=WS, im=b.querySelector('img'), V=W.V;
+  async function leafOld(l){ const slug=WS, b=document.createElement('div'), im=new Image(); b.className='ptp'; im.alt=zS().name+'، '+where(zS(),l); let p; try{ p=await pic(slug,l,0); }catch(e){ p=await pic(slug,l,1); b._full=1; } im.decoding='async'; put(im,p); await im.decode().catch(()=>{}); b.append(im); mark(b,im,l); return b; }
+  // (a page laid wrongly on the scanner is turned first: it goes the older way)
+  function leafEl(l,now){ const S=zS(); if(!PX()||S.rot&&S.rot[l]) return leafOld(l); const Q=qOf(S), p=PX().later(Q,l,{now,need:()=>PX().need(W&&W.V),alt:S.name+'، '+where(S,l),put:async(b,im)=>{ if(im._r<0){ const q=await Q; b._w=S.W||q&&q.w; } if(MK.length&&zS()===S) mark(b,im,l); }});
+    const r=p.catch(e=>{ if(e.message==='left') throw e; return leafOld(l); }); r.hurry=p.hurry; return r; }
+  function win(){ if(W) return W; css(); W=PageTurn.win('tsZ',{cls:'tszv',min:()=>0,max:()=>zS().last+zS().off,near:4,title:()=>zS().name.split(' (')[0],label:l=>where(zS(),l),el:leafEl,file:()=>qOf(zS()),left0:(k,f)=>{ const q=qOf(zS()); q.then(q=>q&&PX().leave(q,k,f)); },
+      shown:(l,b)=>{ const im=b.querySelector('img,canvas'), V=W.V;
         // (the ayah's lines are marked by a thin line at the page's edge, and the page is brought to them)
-        const y=MK.length?mark(b,im,l):-1; if(y>=0&&MT!==l){ MT=l; V.scrollTop=Math.max(0,y*im.clientHeight-40); }
-        if(!b._full){ b._full=1; pic(slug,l,1).then(async p=>{ const n=new Image(); put(n,p); n.alt=im.alt; await n.decode().catch(()=>{}); if(!n.naturalWidth||WS!==slug) return; im.replaceWith(n); mark(b,n,l); }).catch(()=>{ b._full=0; }); } }}); return W; }
+        const y=MK.length&&im?mark(b,im,l):-1; if(y>=0&&MT!==l){ MT=l; V.scrollTop=Math.max(0,y*im.clientHeight-40); }
+        if(!b._pix&&!b._full&&V.classList.contains('big')){ b._full=1; const slug=WS; pic(slug,l,1).then(async p=>{ const n=new Image(); put(n,p); n.alt=im.alt; await n.decode().catch(()=>{}); if(!n.naturalWidth||WS!==slug) return; im.replaceWith(n); mark(b,n,l); }).catch(()=>{ b._full=0; }); } },
+      zoomed:big=>{ if(big&&W.R.el&&!W.R.el._pix) W.R.go(W.R.n,0); }}); return W; }
+  // a page some button leads to, made ready before he presses it (l = its leaf)
+  const warm=(slug,l,pri)=>{ const S=SCANS[slug]; if(S&&PX()&&!(S.rot&&S.rot[l])) return qOf(S).then(q=>q&&PX().warm(q,l,0,pri)); };
   const zset=(slug,mk)=>{ WS=slug; MK=mk||[]; MT=0; win().V.dataset.tsk=slug; };
   function zoom(slug,l,mk){ ZA=null; zset(slug,mk); return W.open(l); }
 
@@ -308,7 +323,7 @@
   // screen; m may name two poems, and the bayt is looked for in both; n="201" gives the bayt's running number instead (n="26-28": several bayts together). What it holds (a typed text) shows only when the page has no place for it or no line.
   const nmz=s=>String(s||'').replace(/[\u064b-\u065f\u0670\u0640\u06d6-\u06ed\u200c-\u200f]/g,'').replace(/[أإآاٱ]/g,'ا').replace(/ى|ئ/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/[^ء-ي]/g,'');
   const tri3=s=>{ const o=new Set(); for(let i=0;i<s.length-2;i++) o.add(s.slice(i,i+3)); return o; };
-  const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=4').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),w:nmz(b[0]+b[1]),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
+  const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=6').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),w:nmz(b[0]+b[1]),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
   // (several bayts together are parted by «/»: the first one counts; a few words of a bayt are enough when no other bayt comes near)
   async function baytNo(k,q){ const L=await matn(k), one=x=>{ const w=nmz(x), T=tri3(w); if(w.length<5) return null; const E=L.map((y,i)=>y.w.includes(w)?i+1:0).filter(Boolean); if(E.length===1) return [E[0],1]; if(T.size<5) return null;
       let b=0,bs=0,b2=0; L.forEach((y,i)=>{ let n=0; for(const g of T) if(y.t.has(g)) n++; n/=T.size; if(n>bs){ b2=bs; bs=n; b=i+1; } else if(n>b2) b2=n; }); return bs>=0.6||(bs>=0.42&&bs>=b2*1.6)?[b,bs]:null; };
@@ -328,5 +343,5 @@
   function page(el,slug,leaf){ css(); el.innerHTML='<div class="tsh">'+esc(where(SCANS[slug],leaf))+'</div>'+html(slug,{slug,leaf,page:1}); el.querySelector('.tsbox')._re=()=>page(el,slug,leaf); watch(el); }
   // a place found by another file (irab.js): {slug, pieces, label}
   function shown(el,slug,r){ css(); el.innerHTML=html(slug,r); el.querySelector('.tsbox')._re=()=>shown(el,slug,r); watch(el); }
-  window.TafScan={page,show:shown,ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,at:zoomAt,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
+  window.TafScan={warm,page,show:shown,ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,at:zoomAt,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
 })();
