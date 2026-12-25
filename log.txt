@@ -1,0 +1,52 @@
+تسميع بلا لمس | back: fthM -> page | esc: fthM -> page | out: fthM -> page
+وضع التسميع | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> page | out: toolsD(panel) -> page
+التسميع المباشر | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> page | out: toolsD(panel) -> page
+عند الخطأ | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> page | out: toolsD(panel) -> page
+صحِّح تسجيلًا | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> page | out: toolsD(panel) -> page
+خطة الحفظ | back: fwPlan -> page | esc: fwPlan -> page | out: fwPlan -> fwPlan
+اختبار الحفظ | back: adwTest -> page | esc: adwTest -> page | out: adwTest -> adwTest
+أخطاء الصفحة | no window
+ضوابط المتشابهات | back: dwD -> page | esc: dwD -> page | out: full (8)
+العلامات والملاحظات | back: adwMarks -> page | esc: adwMarks -> page | out: adwMarks -> adwMarks
+الاستماع والتكرار | back: adwListen -> page | esc: adwListen -> page | out: adwListen -> adwListen
+الإذاعات والقرّاء | back: fwAudio -> page | esc: fwAudio -> page | out: full (8)
+دروس الصفحة | back: durD -> page | esc: durD -> page | out: durD -> durD
+جمع القراءات | back: jamD -> toolsD | esc: jamD -> page | out: full (0)
+متون التجويد | back: fwMutun -> page | esc: fwMutun -> page | out: fwMutun -> fwMutun
+معاني الكلمات | back: fwGh -> page | esc: fwGh -> page | out: fwGh -> fwGh
+وقفات وتدبر | back: tdbD -> page | esc: tdbD -> page | out: tdbD -> tdbD
+موضوعات السور | back: mwD -> page | esc: mwD -> page | out: mwD -> mwD
+البحث بالجذر | back: adwSrch -> page | esc: adwSrch -> page | out: adwSrch -> adwSrch
+ملفات كتبي | back: mbZ -> page | esc: mbZ -> page | out: full (0)
+المكتبة الوقفية | back: wqD -> page | esc: wqD -> page | out: full (0)
+تلاوات دون إنترنت | back: fwAudio -> page | esc: fwAudio -> page | out: full (8)
+تنزيل كل شيء | back: kuD -> page | esc: kuD -> page | out: kuD -> kuD
+العمل دون إنترنت | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> page | out: toolsD(panel) -> page
+تحديث البرنامج | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> page | out: toolsD(panel) -> page
+محرّك السماع | back: toolsD(panel) -> toolsD | esc: toolsD(panel) -> page | out: toolsD(panel) -> page
+اختبر هاتفك | back: phD -> page | esc: phD -> page | out: phD -> phD
+أرسل آخر جلسة | no window
+#hmBtn | back: hmD -> page | esc: hmD -> page | out: hmD -> hmD
+#logBtn | back: natD -> page | esc: natD -> page | out: full
+#mbM | back: musD -> page | esc: musD -> page | out: musD -> page
+#adwS2 | back: adwSrch -> page | esc: adwSrch -> page | out: adwSrch -> adwSrch
+#moreBtn | back: toolsD -> page | esc: toolsD -> page | out: toolsD -> page
+SW fbDet:true -> fbDet:false -> reopened fbDet:false
+SW fbHar:true -> fbHar:false -> reopened fbHar:false
+SW fbSnd:true -> fbSnd:false -> reopened fbSnd:false
+SW fbKind:nqr -> fbKind:jrs -> reopened fbKind:jrs
+SW fbVib:true -> fbVib:false -> reopened fbVib:false
+SW riwSel:hafs -> riwSel:khalaf_an_hamza -> reopened riwSel:khalaf_an_hamza
+SW phmode=auto:true -> phmode=auto:false -> reopened phmode=auto:false
+SW phmode=live:false -> phmode=live:false -> reopened phmode=live:false
+SW phmode=after:false -> phmode=after:true -> reopened phmode=after:true
+SW phmode=light:false -> phmode=light:false -> reopened phmode=light:false
+SW qfile: -> qfile: -> reopened qfile:
+SW model: -> model: -> reopened model:
+SW nsBox:false -> nsBox:true -> reopened nsBox:true
+SW audio: -> audio: -> reopened audio:
+SW =Husary_128kbps:Husary_128kbps -> =Minshawy_Murattal_128kbps:Minshawy_Murattal_128kbps -> reopened =mq:64:mq:64   LOST
+SW =on:false -> =on:true -> reopened =on:true
+SW =on:false -> =on:true -> reopened =on:true
+tint tile تلوين المتشابهاتtrue
+errors DIALOG لا يوجد تسجيل محفوظ بعد. سمِّع أولًا ثم أوقف التسميع.
