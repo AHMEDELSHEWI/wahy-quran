@@ -31,7 +31,7 @@ self.onmessage = async e => {
     return;
   }
   if (m.t === 'fresh') { if (R) R.fresh(); return; }
-  if (m.t === 'ear') { try { if (!S) return; importScripts('hams.js?v=2'); const h = await ort.InferenceSession.create(new Uint8Array(m.buf), { executionProviders: ['wasm'] }); m.buf = null; H = h; await second(new Float32Array(80 * 200), 200, 0); R = Hams.router(); postMessage({ t: 'ear', ok: true, mem: mem() }); } catch (err) { H = null; postMessage({ t: 'ear', ok: false, msg: String((err && err.message) || err) }); } return; }
+  if (m.t === 'ear') { try { if (!S) return; importScripts('hams.js?v=3'); const h = await ort.InferenceSession.create(new Uint8Array(m.buf), { executionProviders: ['wasm'] }); m.buf = null; H = h; await second(new Float32Array(80 * 200), 200, 0); R = Hams.router(); postMessage({ t: 'ear', ok: true, mem: mem() }); } catch (err) { H = null; postMessage({ t: 'ear', ok: false, msg: String((err && err.message) || err) }); } return; }
   if (m.t === 'run') {
     try { const t0 = performance.now(), o = await answer(m); if (m.slow) while (performance.now() - t0 < m.slow * m.T * 10) await new Promise(r => setTimeout(r, 5));   /* ?slow=: a phone that slow */ const ms = performance.now() - t0; const d = new Float32Array(o.data); if (o.dispose) o.dispose(); postMessage({ t: 'out', id: m.id, data: d, dims: Array.from(o.dims), ms, mem: mem(), st: m.way === 'live' && R ? { ear: R.st.ear, wh: R.st.wh, like: R.st.like, p: R.st.p } : null }, [d.buffer]); }
     catch (err) { postMessage({ t: 'err', id: m.id, msg: String((err && err.message) || err) }); }
