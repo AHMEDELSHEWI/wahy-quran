@@ -1,0 +1,4 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+base warsh 15 s no line -1 [{"seen":{},"gap":266.70000000000005,"dcl":58,"all":216},52,"warsh-t0!","تعذَّر تحميل صورة هذه الصفحة، فعُرض نصها. أعد المحاولة\nسورة آل عمران\nالجزء ٣\nٱلّ"]
+turns without a line []
