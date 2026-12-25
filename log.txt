@@ -1,0 +1,6 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+base of 20 s: UpdateLayoutTree 237ms×334, FunctionCall 95ms×6276, TimerFire 90ms×3446, HandlePostMessage 75ms×94, Layout 68ms×333, V8.GC_MC_INCREMENTAL 45ms×766, Paint 26ms×666, PrePaint 25ms×1201, Layerize 14ms×1199, FireAnimationFrame 14ms×2402, V8.GC_HEAP_EPILOGUE_SAFEPOINT 7ms×13, V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING 5ms×709 | sum 720
+   elements styled each time 190
+now of 20 s: TimerFire 76ms×2380, FunctionCall 76ms×5211, HandlePostMessage 76ms×96, UpdateLayoutTree 58ms×334, Layout 56ms×334, Paint 21ms×668, PrePaint 21ms×1201, V8.GC_MC_INCREMENTAL 17ms×340, FireAnimationFrame 15ms×2402, Layerize 13ms×1192, V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING 6ms×314, V8.GC_HEAP_EPILOGUE_SAFEPOINT 6ms×13 | sum 457
+   elements styled each time 1
