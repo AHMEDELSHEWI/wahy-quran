@@ -1,0 +1,28 @@
+hfix2 old state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hfix2 old REDS {"sounds":0,"18:104":["يَحْسَبُ haraka سَ>سِ"]}
+hfix2 old {"said":30,"shown":30,"unread":[],"early":["18:104:8 -0.7","18:104:9 -0.9","18:104:10 -1.1"],"missed":[],"d50":0.44,"d90":0.82,"d99":2.93,"gone":0}
+hfix2 old SOUND [[23.82,["18:104 7 haraka","18:104 8 delete","18:104 8 tajweed","18:104 9 haraka","18:104 9 haraka","18:104 9 letter","18:104 10 letter","18:104 10 tajweed","18:104 10 delete","18:104 10 delete"]],[24.6,["18:104 7 haraka"]]]
+hfix2 old RED [first,gone] {"18:104 7 haraka":[23.87,null],"18:104 8 delete":[23.87,24.67],"18:104 8 tajweed":[23.87,24.67],"18:104 9 haraka":[23.87,24.67],"18:104 9 letter":[23.87,24.67],"18:104 10 letter":[23.87,24.67],"18:104 10 tajweed":[23.87,24.67],"18:104 10 delete":[23.87,24.67]}
+hfix2 old SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":15.4488125} ayah said until 23.4688125 sound after the word [8.37,9.15]
+hfix2 old pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hfix2 new state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hfix2 new REDS {"sounds":0,"18:104":["يَحْسَبُ haraka سَ>سِ"]}
+hfix2 new {"said":30,"shown":30,"unread":[],"early":["18:104:8 -0.6","18:104:9 -0.6","18:104:10 -0.5"],"missed":[],"d50":0.48,"d90":1.01,"d99":2.87,"gone":0}
+hfix2 new SOUND [[16.02,["18:104 7 haraka early"]],[18.69,["18:104 7 haraka early","18:104 9 haraka early"]],[20.17,["18:104 7 haraka early","18:104 9 haraka early","18:104 9 haraka early"]],[24.92,["18:104 7 haraka early","18:104 8 delete","18:104 8 tajweed","18:104 9 haraka early","18:104 9 haraka early","18:104 9 letter","18:104 10 letter","18:104 10 tajweed","18:104 10 delete","18:104 10 delete"]]]
+hfix2 new RED [first,gone] {"18:104 7 haraka":[16.05,null],"18:104 9 haraka":[18.75,25.75],"18:104 8 delete":[24.96,25.75],"18:104 8 tajweed":[24.96,25.75],"18:104 9 letter":[24.96,25.75],"18:104 10 letter":[24.96,25.75],"18:104 10 tajweed":[24.96,25.75],"18:104 10 delete":[24.96,25.75]}
+hfix2 new SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":15.4488125} ayah said until 23.4688125 sound after the word [0.57,3.24,4.72,9.47]
+hfix2 new pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hagain old state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hagain old REDS {"sounds":0}
+hagain old {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.46,"d90":0.84,"d99":2.82,"gone":0}
+hagain old SOUND [[24.54,["18:104 7 haraka"]]]
+hagain old RED [first,gone] {"18:104 7 haraka":[24.55,35.25]}
+hagain old SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":15.4488125} ayah said until 34.5788125 sound after the word [9.09]
+hagain old pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hagain new state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hagain new REDS {"sounds":0}
+hagain new {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.5,"d90":0.99,"d99":2.81,"gone":0}
+hagain new SOUND [[16.16,["18:104 7 haraka early"]]]
+hagain new RED [first,gone] {"18:104 7 haraka":[16.25,35.15]}
+hagain new SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":15.4488125} ayah said until 34.5788125 sound after the word [0.71]
+hagain new pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
