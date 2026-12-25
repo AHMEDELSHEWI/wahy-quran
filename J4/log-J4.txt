@@ -1,0 +1,14 @@
+hshuba old state {"page":304,"view":"imgriw","hidden":true,"wm":false,"live":false,"riw":"shuba"}
+hshuba old REDS {"sounds":6236,"18:104":["ُمْ يَ insert >لَ","ْ يَحْس letter ح>تُ","يَحْسَبُ letter سَ>رَ","حْسَبُون haraka بُ>ببِ","سَبُونَ tajweed ۥۥ>ۦۦ","َبُونَ أ letter نَ>وَ"]}
+hshuba old {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.52,"d90":3.28,"d99":4.54,"gone":0}
+hshuba old SOUND [[21.86,["18:104 7 insert","18:104 7 letter","18:104 7 letter","18:104 7 haraka","18:104 7 tajweed","18:104 7 letter"]]]
+hshuba old RED [first,gone] {"18:104 7 insert":[21.95,null],"18:104 7 letter":[21.95,null],"18:104 7 haraka":[21.95,null],"18:104 7 tajweed":[21.95,null]}
+hshuba old SLIP {"k":"18:104","w":7,"t0":11.9,"t1":13.72} ayah said until 17.51 sound after the word [8.14]
+hshuba old pages [] end {"page":304,"view":"imgriw","hidden":true,"wm":false,"live":false,"riw":"shuba"}
+hshuba new state {"page":304,"view":"imgriw","hidden":true,"wm":false,"live":false,"riw":"shuba"}
+hshuba new REDS {"sounds":6236,"18:104":["ُمْ يَ insert >لَ","ْ يَحْس letter ح>تُ","يَحْسَبُ letter سَ>رَ","حْسَبُون haraka بُ>ببِ","سَبُونَ tajweed ۥۥ>ۦۦ","َبُونَ أ letter نَ>وَ"]}
+hshuba new {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.54,"d90":3.42,"d99":4.33,"gone":0}
+hshuba new SOUND [[21.62,["18:104 7 insert","18:104 7 letter","18:104 7 letter","18:104 7 haraka","18:104 7 tajweed","18:104 7 letter"]]]
+hshuba new RED [first,gone] {"18:104 7 insert":[21.69,null],"18:104 7 letter":[21.69,null],"18:104 7 haraka":[21.69,null],"18:104 7 tajweed":[21.69,null]}
+hshuba new SLIP {"k":"18:104","w":7,"t0":11.9,"t1":13.72} ayah said until 17.51 sound after the word [7.9]
+hshuba new pages [] end {"page":304,"view":"imgriw","hidden":true,"wm":false,"live":false,"riw":"shuba"}
