@@ -440,6 +440,9 @@ const NOFULL='لا ختمة كاملة بعدُ لهشام وخلاد وأبي �
 // ما بقي في انتظار التنزيل لقارئ محذوف يُلغى، وما حُفظ يبقى حتى يحذفه بنفسه
 function dropBanned(){ const RC=window.Rec; if(!RC||RC.OLD) return; for(const q of RC.info().q.slice()) if(NEVER.test(q.n||'')) RC.cancel(q.m); }
 if(window.Rec) setTimeout(()=>Rec.ready().then(()=>{ Rec.read(); dropBanned(); }).catch(()=>{}),4000);
+// ختمة لكل رواية لها ختمة، بالقارئ الذي اختاره في «دون إنترنت» أو بالمختار: لشاشة «نزِّل كل شيء» (kull.js)
+async function khatmat(){ const RC=window.Rec; if(!RC) return []; await RC.ready(); RC.read(); dropBanned(); try{ await recs(); }catch(e){} const X=new Map(), sel=LS.get('mus.recSel',{}); for(const r of RECS||[]) for(const m of r.moshaf||[]) X.set(+m.id,recX(r,m));
+  const out=[], had=new Set(); for(const r of OFR){ const g=m=>{ const x=X.get(+m)||recH(m)||baseX(m); return x&&x.c>=114&&!NEVER.test(x.n)?x:null; }, x=sel[r[0]]&&g(sel[r[0]])||g(r[2]); if(x&&!had.has(x.m)){ had.add(x.m); out.push({k:r[0],x,z:RC.total(x.m)}); } } return out; }
 async function offline(tb){ let gone=false; const RC=window.Rec; tb.innerHTML='<div class="small">جارٍ التحميل…</div>'; await RC.ready(); RC.read(); dropBanned(); let net=true; try{ await recs(); }catch(e){ net=false; setTimeout(()=>{ if(tb.isConnected&&tb.closest('dialog').open&&!RECS&&!gone) recs().then(()=>{ if(tb.isConnected&&!gone) offline(tb); }).catch(()=>{}); },4000); }
   const X=new Map(); for(const r of RECS||[]) for(const m of r.moshaf||[]) X.set(+m.id,recX(r,m)); const of=m=>{ const x=X.get(m)||recH(m)||baseX(m); return x&&NEVER.test(x.n)?null:x; };
   const sel=LS.get('mus.recSel',{}), chk=new Set(LS.get('mus.recChk',null)||OFR.filter(r=>!r[3]).map(r=>r[0])); if(!LS.get('mus.recBan',0)){ LS.set('mus.recBan',1); chk.delete('قنبل عن ابن كثير'); if(LS.get('mus.recChk',null)) LS.set('mus.recChk',[...chk]); } if(!LS.get('mus.recQun',0)){ LS.set('mus.recQun',1); chk.add('قنبل عن ابن كثير'); if(LS.get('mus.recChk',null)) LS.set('mus.recChk',[...chk]); } let pick=null, last='', tl='';
@@ -608,5 +611,5 @@ if(!hideLevels()){ document.addEventListener('DOMContentLoaded',hideLevels); set
   const t=setInterval(()=>{ if(!window.MushafCtx||!MushafCtx.ayat||!MushafCtx.ayat()||!MushafCtx.ayat().length) return; clearInterval(t);
     if(w==='mutun') openMutun(x,+y||0); else if(w==='plan') openPlan(); else if(w==='audio') openAudio(x); else if(w==='gharib') openGharib(+x||0); else if(w==='morph'&&window.Morph) Morph.open(x||''); },300); })();
 
-window.Fawaid={openMutun,openPlan,openAudio,openGharib,play,_:{esc,strip,cnt,LS,dialog,show,toast,failed}};
+window.Fawaid={khatmat,NOFULL,openMutun,openPlan,openAudio,openGharib,play,_:{esc,strip,cnt,LS,dialog,show,toast,failed}};
 })();
