@@ -1,0 +1,11 @@
+4
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+now 12 MB opens ms                       1255
+now 12 MB turns                          [28,28,28,26]
+now 12 MB program whole on the phone     no
+now 12 MB told                           ["✓ المحرك جاهز",""]
+now 12 MB engine ready                   true
+now 12 MB store                          {"rec-v1":[0,0,""],"static-v1":[99,11.9,"pages 3.09, wqf.json 2.55, talks.json 0.94, munim.json 0.44, uthaymin-idx.json 0.37, qalun-ql.json 0.36, farsh.json 0.33, qalun-tl.json 0.31"],"sw-log":[1,0,"shell-v# 0.00"],"idb":"","est":[11.9,{"caches":11938304,"indexedDB":2115}]}
+now 12 MB still turns                    27
+now 12 MB without a line, opens ms       -1
+now 12 MB faults                         []
