@@ -1,0 +1,3 @@
+RESULT names {"open":[1266,1881],"sharp":[0,1881],"turnQuick":356,"turn":"2 max 3","fast":"12 max 927","jump":[929,1879],"again":[32,1879],"anew":[19,1879]}
+RESULT tarifi {"open":[1132,1985],"sharp":[0,1985],"turnQuick":731,"turn":"2 max 5","fast":"162 max 1011","jump":[996,1985],"again":[49,1985],"anew":[37,1985]}
+
