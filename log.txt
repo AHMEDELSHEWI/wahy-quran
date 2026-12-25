@@ -1,0 +1,3 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+now hafs swipes 200 lost 0 turned but no touchend heard by the probe 0
