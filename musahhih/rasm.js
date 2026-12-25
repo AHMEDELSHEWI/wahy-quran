@@ -28,8 +28,10 @@
   // ---------- ما يُعرض بخط المصحف يُكتب بترميزه ----------
   const BACK = new Map(); let D = null;
   const isQ = el => { const f = D.defaultView.getComputedStyle(el).fontFamily; return f.startsWith('"' + FAM) || f.startsWith(FAM); };
-  function text(n) { const v = n.data; if (!v || !NEED.test(v)) return; const p = n.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.tagName) || !isQ(p)) return;
-    const x = uth(v); if (x === v) return; const A = v.split(/\s+/), B = x.split(/\s+/); if (A.length === B.length) A.forEach((w, i) => { if (w !== B[i] && !BACK.has(B[i])) BACK.set(B[i], w); }); n.data = x; }
+  // الكلمة وسط كلام البرنامج بخطه العام: ميم التنوين هناك اصطلاح ترميز، فلا تُرسم تحته
+  const ui = s => s.replace(/([\u064B-\u064D]\u0651?)[\u06E2\u06ED]/g, '$1');
+  function text(n) { const v = n.data; if (!v || !NEED.test(v)) return; const p = n.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.tagName)) return;
+    const x = isQ(p) ? uth(v) : ui(v); if (x === v) return; const A = v.split(/\s+/), B = x.split(/\s+/); if (A.length === B.length) A.forEach((w, i) => { if (w !== B[i] && !BACK.has(B[i])) BACK.set(B[i], w); }); n.data = x; }
   function tree(r) { if (r.nodeType === 3) return text(r); if (r.nodeType !== 1 || !NEED.test(r.textContent)) return; const L = [], W = D.createTreeWalker(r, 4); for (let n = W.nextNode(); n; n = W.nextNode()) if (NEED.test(n.data)) L.push(n); L.forEach(text); }
   function watch(doc) { D = doc; const go = () => { tree(D.body);
       new MutationObserver(L => { for (const m of L) if (m.type === 'characterData') text(m.target); else m.addedNodes.forEach(n => { if (n.isConnected) tree(n); }); }).observe(D.body, { childList: true, subtree: true, characterData: true }); };
@@ -99,6 +101,6 @@
 
     // near(آية، كلمة): word وقد عُرفت الآية من آيات المصحف المحمَّلة في الصفحة
   const nearOf = (a, w) => { const C = G.MushafCtx, L = C && C.ayat && C.ayat(), i = L && C.idx()[a.s + ':' + a.a]; return word(w, k => { if (!k) return a; const x = L && L[i + k]; return x && x.s === a.s ? x : null; }); };
-  const R = { FAM, uth, back, word, near: nearOf, find, clean, poor, index, verse, verseHTML, matns, shahid, key, clash, watch };
+  const R = { FAM, uth, ui, back, word, near: nearOf, find, clean, poor, index, verse, verseHTML, matns, shahid, key, clash, watch };
   G.Rasm = R; if (typeof module === 'object' && module.exports) module.exports = R; else if (G.document) watch(G.document);
 })(typeof window !== 'undefined' ? window : globalThis);

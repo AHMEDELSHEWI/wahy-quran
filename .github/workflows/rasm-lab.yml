@@ -14,12 +14,14 @@ jobs:
           - { n: a2, r: ., c: 'shots.js . a2 "^2[2-9]"' }
           - { n: a3, r: ., c: 'shots.js . a3 "^[34]"' }
           - { n: a4, r: ., c: 'shots.js . a4 "^[5-9]"' }
+          - { n: a5, r: ., c: 'shots.js . a5 "^(0|20|24|30|32|34|35|40|60|63)"', w: 330, h: 640 }
           - { n: up, r: ., c: 'upgrade.js' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: |
+      - env: { W: "${{ matrix.j.w || 384 }}", H: "${{ matrix.j.h || 785 }}" }
+        run: |
           (sudo apt-get update -qq; sudo apt-get install -y -qq fonts-noto-core) >/dev/null 2>&1 || true
           mkdir -p out /tmp/old; git fetch -q --depth 1 origin ea0cbe0bba67b0da91a8fd3819b6f89f4d61dadf && git archive FETCH_HEAD musahhih | tar x -C /tmp/old
           timeout 1300 node rasm-lab/${{ matrix.j.c }} > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; tail -c 3000 out/log.txt

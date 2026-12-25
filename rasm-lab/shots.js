@@ -2,7 +2,7 @@
 const {serve,chrome,sleep}=require('./cdp.js'),fs=require('fs'),path=require('path');
 const [,,root,name,flt]=process.argv; const RE=flt?new RegExp(flt):/./;
 const AUD=fs.readFileSync(__dirname+'/audit.js','utf8'), S=require('./screens.js');
-(async()=>{ fs.mkdirSync('out',{recursive:true}); await serve(root,8097); const C=await chrome({w:384,h:785,dpr:2}), B='http://127.0.0.1:8097/musahhih/';
+(async()=>{ fs.mkdirSync('out',{recursive:true}); await serve(root,8097); const C=await chrome({w:+(process.env.W||384),h:+(process.env.H||785),dpr:2}), B='http://127.0.0.1:8097/musahhih/';
  const RES={}; let first=1; const T0=Date.now();
  await C.go(B+'index.html?page=50'); await C.until("window.MushafCtx&&MushafCtx.ayat&&MushafCtx.ayat().length>6000",90000); await sleep(1500);
  const setP=on=>C.js('(async()=>{ const v='+JSON.stringify(on?JSON.stringify(require('./priv-demo.js')):null)+'; const db=await new Promise((a,b)=>{ const r=indexedDB.open("musahhih",1); r.onupgradeneeded=()=>r.result.createObjectStore("f"); r.onsuccess=()=>a(r.result); r.onerror=b; }); await new Promise(a=>{ const t=db.transaction("f","readwrite"), o=t.objectStore("f"); v?o.put(v,"qiraat"):o.delete("qiraat"); t.oncomplete=a; }); db.close(); return 1; })()');
