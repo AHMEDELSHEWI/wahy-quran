@@ -1,0 +1,6 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+early { seen: {}, gap: 116.70000000000005, dcl: 2166, early: 4997 }
+on it now page 52
+the program ready [ 18264, 52 ]
+now warm, middle of 5: early 1191 page 1407 dcl 399 program over it 1726 all scripts 1510 {"E":[1315,1124,1126,1399,1191],"P":[1587,1403,1501,1400,1407],"D":[399,400,309,399,491],"G":[1698,1700,1726,1899,1790],"LT":[1493,1510,1498,1592,1514]} 
