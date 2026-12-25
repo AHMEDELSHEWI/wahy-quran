@@ -1,0 +1,14 @@
+r2a-384 G ["{\"det\":0,\"har\":1,\"snd\":1,\"kind\":\"nqr\",\"vib\":1}",{"n":23,"bad":0,"red":0,"yel":0,"pct":100},{"n":0,"bad":0,"red":0,"yel":0,"pct":null}]
+r2a-384 G detection off, three red heard: ١٠٠٪ | لا أخطاء، بارك الله فيك سورة البقرة، ٦ إلى ٧
+r2a-384 G vowels off: 1 لا أخطاء، بارك الله فيك سورة البقرة، الآية ٨
+r2a-384 I card ختمة في ٣٠ يومًا ١٩٪، الصحة ١٠٠٪ بقيت ١٧ صفحة: من صفحة ٥ إلى ٢١، برواية حفص. اعرض الأخطاء | title أنجزتَ ١٩٪ من وِرد اليوم (٤ من ٢١ صفحة)، وصحة التلاوة ١٠٠٪ (خطأ واحد)
+r2a-384 B page 6 after its first ayah only ✓ ١٠٠٪ البقرة ٥ ✓ ١٠٠٪ البقرة ٦ ✓ متقنة ! تحتاج مراجعة ✕ تحتاج تثبيتًا {"5":[{"t":1798213020905,"pct":100,"n":125,"red":0,"yel":0}],"6":[{"t":1798126620897,"pct":62.5,"n":130,"red":49,"yel":0},{"t":1798213020905,"pct":100,"n":28,"red":0,"yel":0}]}
+r2a-384 B hidden {"8":[{"t":1798213021282,"pct":100,"n":1,"of":9,"red":0,"yel":0,"hint":0}]}
+r2a-384 B hidden shows ✓ ١٠٠٪ البقرة ٨ ✓ متقنة ! تحتاج مراجعة ✕ تحتاج تثبيتًا
+r2a-384 plan with five portions left حفظت ٦٢١٣ آية من ٦٢٣٦ (١٠٠٪)، وأنهيت ١٢٤٧ حصة من ١٢٥٢. الختام المتوقّع: الثلاثاء، ٢٩ ديسمبر ٢٠٢٦، ٢٠ رجب ١٤٤٨ هـ | wird sheet says 99
+r2a-384 talqin lists: first ٦ to ١٦ (آخر الصفحة) of 286 the page numbers them 5 to 15
+r2a-384 J older list on both sides: back ok 2 kept false
+r2a-384 question 2:135
+r2a-384 question 2:228
+r2a-384 question 2:128
+r2a-384 the title of the result of a test سورة البقرة، ١٣٥ إلى ١٢٨
