@@ -1,0 +1,29 @@
+ok   sheet hafs {"over":0,"b":634,"H":640}
+ok   sheet warsh {"over":0,"b":634,"H":640}
+ok   sheet ibn_dhakwan {"over":0,"b":634,"H":640}
+ok   sheet khallad {"over":0,"b":634,"H":640}
+ok   the word about the script
+ok   sheet susi {"over":0,"b":634,"H":640}
+ok   sheet hisham {"over":0,"b":634,"H":640}
+ok   send with nothing: a quiet line "لا يوجد تسجيل محفوظ بعد. سمِّع أولًا ثم أوقف التسميع."
+ok   ask n false
+ok   ask back false
+ok   ask out false
+ok   ask y true
+ok   ask number
+ok   the form keeps its words "fwPlan"
+plan delete asks: fwPlan>askD
+ok   page box in Arabic figures 200
+ok   Back closes the fold first "qirD"
+ok   munim Back goes to the surahs "mnD"
+ok   waqf Back is one step
+ok   Back from «ملفات كتبي» to the settings "toolsD"
+ok   reciter page: Back is one step
+ok   the name of the riwaya chooses it 12
+ok   choice of a reader: Back is one step
+ok   stage: Back is one step "fwGh"
+rows warsh 2:1=1-1 | warsh 2:2=1-1 | warsh 2:3=2-2 | warsh 2:286=285-285 | warsh 18:110=105-105 | qalun 5:3=4-4 | susi 2:198=196-196 | hafs 2:286=286-286 | shuba 5:3=3-3
+Abdul Basit 2:3 8kbps/002002.mp3 13.3s | 2:255 be6-b21bdc9f6504 72.9s | 2:286 8kbps/002285.mp3 64.4s | 5:3 8kbps/005004.mp3 95.5s | 18:110 8kbps/018105.mp3 43.4s
+listened: البقرة ١ > البقرة ٢ > البقرة ٣
+errors none
+FAILED 0
