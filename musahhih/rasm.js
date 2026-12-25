@@ -100,7 +100,7 @@
     return '<span data-shd="' + esc(s) + '" data-w="' + esc(word || '') + '">' + plain(s, esc, word) + '</span>'; }
 
     // near(آية، كلمة): word وقد عُرفت الآية من آيات المصحف المحمَّلة في الصفحة
-  const nearOf = (a, w) => { const C = G.MushafCtx, L = C && C.ayat && C.ayat(), i = L && C.idx()[a.s + ':' + a.a]; return word(w, k => { if (!k) return a; const x = L && L[i + k]; return x && x.s === a.s ? x : null; }); };
+  const nearOf = (a, w) => { const C = G.MushafCtx, L = C && C.ayat && C.ayat(), i = L ? L.indexOf(C.idx()[a.s + ':' + a.a] || a) : -1; return word(w, k => { if (!k) return a; const x = i < 0 ? null : L[i + k]; return x && x.s === a.s ? x : null; }); };
   const R = { FAM, uth, ui, back, word, near: nearOf, find, clean, poor, index, verse, verseHTML, matns, shahid, key, clash, watch };
   G.Rasm = R; if (typeof module === 'object' && module.exports) module.exports = R; else if (G.document) watch(G.document);
 })(typeof window !== 'undefined' ? window : globalThis);
