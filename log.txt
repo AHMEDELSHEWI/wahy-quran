@@ -1,0 +1,7 @@
+all books 12 different files 12
+INV ar-tafsir-muyassar |  23.6 MB | pages 609 last leaf 603 | same 0.96 0.1 0.13 OK | draw ms 108 | aspect 1.001 | scan w 1584
+INV ar-tafsir-al-jalalayn |  270.2 MB | pages 608 last leaf 604 | same 0.88 0.02 0.13 OK | draw ms 1023 | aspect 0.999 | scan w 2284
+INV sharh-taqrib |  8.3 MB | pages 475 last leaf 474 | same 0.92 0.15 0.06 OK | draw ms 76 | aspect 1.001 | scan w 1892
+INV sharh-ghanim |  16.2 MB | pages 718 last leaf 680 | same 0.92 0.31 0.29 OK | draw ms 447 | aspect 0.999 | scan w 2480
+INV matn-salsabil |  0.2 MB | pages 18 last leaf 17 | same 0.95 0.3 0.33 OK | draw ms 40 | aspect 0.999 | scan w 2480
+INV sharh-khatib |  2.9 MB | pages 192 last leaf 191 | same 0.92 0.23 0.05 OK | draw ms 83 | aspect 1 | scan w 1956
