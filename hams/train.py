@@ -24,21 +24,21 @@ class Enc(nn.Module):
     def __init__(s, V=43, d=512, h=8, n=6):
         super().__init__(); s.c1 = nn.Conv1d(80, d, 3, padding=1); s.c2 = nn.Conv1d(d, d, 3, stride=2, padding=1); s.pos = nn.Parameter(torch.zeros(1500, d), requires_grad=False); s.L = nn.ModuleList([Layer(d, h) for _ in range(n)]); s.ln = nn.LayerNorm(d); s.riw = nn.Embedding(2, d); s.head = nn.Linear(d, V); s.wh = nn.Linear(d, 1); nn.init.zeros_(s.wh.weight); nn.init.zeros_(s.wh.bias)
     def forward(s, mel, riw, lens=None):
-        x = F.gelu(s.c1(mel)); x = F.gelu(s.c2(x)).transpose(1, 2); T = x.shape[1]; x = x + s.pos[:T]; m = None
+        x = F.gelu(s.c1(mel)); x = F.gelu(s.c2(x)).transpose(1, 2); T = x.shape[1]; x = x + s.pos[:T] + s.riw(riw)[:, None]; m = None
         if lens is not None: m = (torch.arange(T)[None] < lens[:, None])[:, None, None, :]
         for l in s.L: x = l(x, m)
-        x = s.ln(x); s.w = s.wh(x)[..., 0]; return F.log_softmax(s.head(x + s.riw(riw)[:, None]), -1)   # s.w: is the reader whispering here?
+        x = s.ln(x); s.w = s.wh(x)[..., 0]; return F.log_softmax(s.head(x), -1)   # s.w: is the reader whispering here?
 def take(m, sd):
     keys = list(sd); find = lambda *e: next(k for k in keys if any(k.endswith(x) for x in e))
     g = lambda *e: sd[find(*e)]; N = {}
-    for a, b in (('c1', 'conv1'), ('c2', 'conv2')): N[a + '.weight'] = g('encoder.' + b + '.weight', b + '.weight'); N[a + '.bias'] = g('encoder.' + b + '.bias', b + '.bias')
+    for a, b in (('c1', 'conv1'), ('c2', 'conv2')): N[a + '.weight'] = g('enc.' + b + '.weight', b + '.weight'); N[a + '.bias'] = g('enc.' + b + '.bias', b + '.bias')
     pk = [k for k in keys if 'embed_positions' in k]; N['pos'] = sd[pk[0]] if pk else None
     for i in range(6):
         for a, b in (('q', 'self_attn.q_proj'), ('k', 'self_attn.k_proj'), ('v', 'self_attn.v_proj'), ('o', 'self_attn.out_proj'), ('n1', 'self_attn_layer_norm'), ('f1', 'fc1'), ('f2', 'fc2'), ('n2', 'final_layer_norm')):
             for w in ('weight', 'bias'):
                 if a == 'k' and w == 'bias': continue
                 N[f'L.{i}.{a}.{w}'] = g(f'layers.{i}.{b}.{w}')
-    for w in ('weight', 'bias'): N['ln.' + w] = g('encoder.layer_norm.' + w, '.layer_norm.' + w); 
+    for w in ('weight', 'bias'): N['ln.' + w] = g('enc.layer_norm.' + w, '.layer_norm.' + w); 
     print('heads', [k for k in keys if 'layers' not in k]); hk = [k for k in keys if 'phon' in k.lower() and k.endswith('weight')][0]; N['head.weight'] = sd[hk]; N['head.bias'] = sd[hk.replace('weight', 'bias')]
     rk = [k for k in keys if 'riw' in k.lower()][0]; N['riw.weight'] = sd[rk]
     for w in ('weight', 'bias'): N['wh.' + w] = getattr(m.wh, w).data
