@@ -1,0 +1,41 @@
+total 183832
+drwxr-xr-x 2 runner runner     4096 Dec 25 06:38 .
+drwxr-xr-x 3 runner runner     4096 Dec 25 06:38 ..
+-rw-r--r-- 1 runner runner 82523204 Dec 25 06:38 model-fp32.onnx
+-rw-r--r-- 1 runner runner 23173931 Dec 25 06:38 model-int8.onnx
+-rw-r--r-- 1 runner runner 82532292 Dec 25 06:38 model.safetensors
+fetch failed
+fetch failed
+fetch failed
+[mp3float @ 0x5567c1c9b5c0] invalid new backstep -1
+[mp3float @ 0x55d10c2a8800] invalid new backstep -1
+Minshawy_Murattal_128kbps 12
+Husary_128kbps 12
+Ayman_Sowaid_64kbps 2
+Husary_Muallim_128kbps 12
+Abdul_Basit_Murattal_192kbps 10
+Hudhaify_128kbps 5
+Mohammad_al_Tablaway_128kbps 12
+MaherAlMuaiqly128kbps 12
+Abdurrahmaan_As_Sudais_192kbps 9
+Saood_ash_Shuraym_128kbps 12
+Abdullah_Basfar_192kbps 11
+Muhammad_Ayyoub_128kbps 6
+Ali_Jaber_64kbps 12
+Nasser_Alqatami_128kbps 10
+Abu_Bakr_Ash_Shaatree_128kbps 10
+Hani_Rifai_192kbps 7
+khalefa_al_tunaiji_64kbps 12
+aziz_alili_128kbps 11
+Fares_Abbad_64kbps 8
+Muhsin_Al_Qasim_192kbps 12
+muhammad_abdulkareem_r2 24
+mahmoud_husary_r5 24
+abdulrasheed_sufi_r2 24
+ali_hudhaifi_r3 24
+muftah_saltani_r5 24
+mahmoud_husary_r3 24
+mahmoud_husary_r4 24
+yasser_mazrouei_r1 24
+hours 1.4
+talkers 0

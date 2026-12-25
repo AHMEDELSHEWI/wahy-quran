@@ -1,0 +1,25 @@
+[0;93m2026-12-25 06:39:14.006728007 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+heads ['enc.conv1.bias', 'enc.conv1.weight', 'enc.conv2.bias', 'enc.conv2.weight', 'enc.embed_positions.weight', 'enc.layer_norm.bias', 'enc.layer_norm.weight', 'heads.ghonna.bias', 'heads.ghonna.weight', 'heads.hams_or_jahr.bias', 'heads.hams_or_jahr.weight', 'heads.istitala.bias', 'heads.istitala.weight', 'heads.itbaq.bias', 'heads.itbaq.weight', 'heads.phonemes.bias', 'heads.phonemes.weight', 'heads.qalqla.bias', 'heads.qalqla.weight', 'heads.safeer.bias', 'heads.safeer.weight', 'heads.shidda_or_rakhawa.bias', 'heads.shidda_or_rakhawa.weight', 'heads.tafashie.bias', 'heads.tafashie.weight', 'heads.tafkheem_or_taqeeq.bias', 'heads.tafkheem_or_taqeeq.weight', 'heads.tikraar.bias', 'heads.tikraar.weight', 'riwaya.weight']
+same as the published file, largest difference 4.38690185546875e-05
+clips 389 hours 1.4495802604166668
+Traceback (most recent call last):
+  File "/home/runner/work/wahy-quran/wahy-quran/hams/train.py", line 177, in <module>
+    main()
+  File "/home/runner/work/wahy-quran/wahy-quran/hams/train.py", line 144, in main
+    vr = random.Random(999); V = [batch(cl, ns, vr, 8) for _ in range(6)]
+                                  ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/wahy-quran/wahy-quran/hams/train.py", line 130, in batch
+    z = ns.get(r.choices(['bab', 'talk', 'rec', 'hum'], [.3, .2, .15, .35])[0], n[i], r, cl); db = r.uniform(-1, 22) if k == 'low' else r.uniform(2, 26); y = y + z * l / (loud(z) + 1e-9) * 10 ** (-db / 20)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/wahy-quran/wahy-quran/hams/train.py", line 82, in get
+    elif kind == 'bab': y = sum(s.one(n, r) * r.uniform(.5, 1.2) for _ in range(r.randint(3, 8)))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/wahy-quran/wahy-quran/hams/train.py", line 82, in <genexpr>
+    elif kind == 'bab': y = sum(s.one(n, r) * r.uniform(.5, 1.2) for _ in range(r.randint(3, 8)))
+                                ^^^^^^^^^^^
+  File "/home/runner/work/wahy-quran/wahy-quran/hams/train.py", line 78, in one
+    while i < n: z = r.choice(s.talk); a = 0 if i else r.randrange(max(1, len(z) - 8000)); z = z[a:a + n - i]; o[i:i + len(z)] = z / (np.sqrt((z ** 2).mean()) + 1e-6); i += len(z)
+                     ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/random.py", line 347, in choice
+    raise IndexError('Cannot choose from an empty sequence')
+IndexError: Cannot choose from an empty sequence
