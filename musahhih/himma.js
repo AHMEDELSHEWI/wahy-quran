@@ -40,6 +40,8 @@ const Himma=(()=>{
   function play(k){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
     k=k||FB.kind; if(k==='nqr') tone(880,0.08,'sine',0.15); else if(k==='jrs'){ tone(660,0.9,'sine',0.12); tone(1320,0.6,'sine',0.05); }
     else if(k==='qtr') tone(1200,0.18,'sine',0.14,0,500); else if(k==='khs') tone(320,0.09,'triangle',0.22); else { tone(520,0.14,'sine',0.13); tone(390,0.2,'sine',0.13,0.13); } }catch(e){} }
+  // opened by the tap that starts the listening, so that the first sound does not wait for it (and a browser does not refuse it)
+  function warm(){ if(FB.snd) try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} }
   let lastFb=0;
   function mistake(){ const now=Date.now(); if(now-lastFb<700) return; lastFb=now; if(FB.snd) play(); if(FB.vib&&navigator.vibrate) try{ navigator.vibrate(120); }catch(e){} }
   // what the reader chose to be told about
@@ -455,5 +457,5 @@ const Himma=(()=>{
     // test hook: ?wsim=67:1-67:12,2 counts those ayat as recited now, the first 2 with one red mistake each
     try{ const ws=new URL(location.href).searchParams.get('wsim'), m=ws&&/^(\d+):(\d+)-(\d+):(\d+)(?:,(\d+))?$/.exec(ws); if(m) setTimeout(()=>{ const f=C.ayat.findIndex(a=>a.s==+m[1]&&a.a==+m[2]), t=C.ayat.findIndex(a=>a.s==+m[3]&&a.a==+m[4]); let red=+(m[5]||0); if(f>=0) for(let i=f;i<=t;i++) ayah(C.ayat[i],red-->0?[{sev:'red'}]:[]); },3000); }catch(e){}
     document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ bar(); sync(); } }); }
-  return {ayah,on,off,mistake,filter,open,init,strip,range,chip,COL,onPage,goWird,ntfChanged,meta:metaP,todayOf:id=>todayOf(G.find(g=>g.id===id))};
+  return {ayah,on,off,mistake,warm,filter,open,init,strip,range,chip,COL,onPage,goWird,ntfChanged,meta:metaP,todayOf:id=>todayOf(G.find(g=>g.id===id))};
 })();
