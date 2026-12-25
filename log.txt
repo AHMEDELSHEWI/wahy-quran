@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+ok warsh {"badal":"tawassut"} 221>582 ورش (الأزرق)، توسط البدل مع التقليل red 21 warsh-t1!
+ok qalun {} 170>525 قالون، قصر المنفصل وسكون الميم red 0 qalun-qs!
+ok hafs {"munfasil":"qasr_misbah"} 170>403 حفص، قصر المنفصل من المصباح red 0 hafs-m!
+ok duri_abi_amr {"munfasil":"qasr"} 176>489 الدوري عن أبي عمرو، قصر المنفصل red 7 duri_abi_amr-q!
+ok qunbul {} 209>537 رواية قنبل عن ابن كثير red 0 qunbul!
+ok khalaf_an_hamza {} 188>498 خلف عن حمزة، السكت على المفصول red 5 khalaf_an_hamza-s!
+ok abu_al_harith {} 260>576 رواية أبو الحارث عن الكسائي red 5 abu_al_harith!
+ok ruways {} 272>588 رويس عن يعقوب، قصر المنفصل red 0 ruways-q!
+ok khalaf_al_ashir {} 224>544 رواية خلف العاشر red 5 khalaf_al_ashir!
+now openings 126 not the same 0 []
