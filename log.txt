@@ -1,0 +1,166 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+base page at 318 dcl 148
+all 384 ms
+-- by file
+   224 (program)
+    38 
+    33 (garbage collector)
+    19 vec1405.js
+    14 decode
+     7 rasm.js
+     5 ui2.js
+     4 Blob
+     3 gharib.js
+     3 requestAnimationFrame
+     3 himma.js
+     3 appendChild
+     2 append
+     2 vecRatio
+     2 fetch
+     2 read
+     2 tafscan.js
+     2 riwaya.js
+     1 rmz.js
+     1 createObjectURL
+     1 mushafs.js
+     1 myfiles.js
+     1 jam.js
+     1 phone.js
+     1 open
+     1 json
+     1 pageturn.js
+     1 get Notification
+     0 querySelectorAll
+     0 getContext
+-- self
+   224 (program) :0:-1
+    33 (garbage collector) :0:-1
+    33  :2883:1
+    14 decode :0:-1
+     6 fam rasm.js:30:14
+     4 Blob :0:-1
+     3 requestAnimationFrame :0:-1
+     3 v vec1405.js:18:27
+     3 parse vec1405.js:16:16
+     3 appendChild :0:-1
+     2 q vec1405.js:23:57
+     2 contour vec1405.js:22:18
+     2 safeT ui2.js:184:41
+     2 totals himma.js:53:17
+     2 append :0:-1
+     2 get d vec1405.js:27:59
+     2 vecRatio :1535:17
+     2 fetch :0:-1
+     2 read :0:-1
+     2 apply riwaya.js:225:16
+     1  :10:25
+     1  tafscan.js:293:35
+     1 fitInfo ui2.js:158:14
+     1  :0:-1
+     1  vec1405.js:26:74
+     1  :1975:9
+     1  gharib.js:72:93
+     1 createObjectURL :0:-1
+     1 webTick himma.js:221:18
+     1  gharib.js:7:17
+     1 z vec1405.js:18:119
+     1 shape vec1405.js:26:16
+     1 tree rasm.js:35:15
+     1  :1547:59
+     1 svg rmz.js:86:12
+     1 put rmz.js:98:10
+     1 label ui2.js:49:16
+     1  vec1405.js:39:132
+     1  mushafs.js:8:9
+     1 open :0:-1
+     1 json :0:-1
+     1 ring vec1405.js:29:15
+     1  vec1405.js:108:96
+     1  ui2.js:6:1
+     1  :2315:19
+-- with what it calls
+   384 (root) :0
+   224 (program) :0
+    55  :2883
+    33 (garbage collector) :0
+    14 decode :0
+    11  :0
+     9 page vec1405.js:91
+     9 parse vec1405.js:16
+     7 tree rasm.js:35
+     6 text rasm.js:33
+     6 fam rasm.js:30
+     6 get d vec1405.js:27
+     6  vec1405.js:113
+     5  :1975
+     5 contour vec1405.js:22
+     4 Blob :0
+     4  rasm.js:37
+     4 MutationObserver.observe.childList rasm.js:37
+     4 z vec1405.js:18
+     3 f :1
+     3  gharib.js:0
+     3 requestAnimationFrame :0
+     3 appendChild :0
+     3 go rasm.js:36
+     3 watch rasm.js:36
+     3  rasm.js:7
+     3  rasm.js:0
+     3  gharib.js:7
+     3 v vec1405.js:18
+     3 sliderUp ui2.js:163
+     2 q vec1405.js:23
+     2 init himma.js:456
+     2 window.UI2.room ui2.js:188
+     2 newBadges himma.js:284
+     2 safeT ui2.js:184
+     2 totals himma.js:53
+     2  rmz.js:12
+     2  rmz.js:0
+     2 append :0
+     2 shape vec1405.js:26
+     2 vecRatio :1535
+     2 fetch :0
+     2 read :0
+     2  gharib.js:72
+     2 refit ui2.js:191
+engine.js?v=43 61 82 115
+riwaya.js?v=34 61 89 67
+hidemap.js?v=34 61 89 72
+sual.js?v=15 61 91 114
+adawat.js?v=34 62 91 77
+gharib-fix.js?v=15 62 104 152
+tafscan.js?v=118 62 97 61
+himma.js?v=29 62 105 67
+fawaid.js?v=33 62 105 121
+jam.js?v=73 62 105 217
+RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN2DHV20Lg.w 76 132 94
+farsh.json?v=8 97 118 335
+farsh1.json?v=2 97 120 36
+riwtrim.json?v=1 103 122 33
+mushafs.json?v=7 103 122 3
+mushafs.json?v=7 105 122 3
+meta.json?v=1 119 122 1
+001.bin?v=3 127 128 17
+extra.json?v=1 134 137 1
+layout1405.json?v=1 134 137 193
+hafs.json?v=3 134 166 6830
+library.json?v=9 157 160 18
+names.bin?v=32 159 165 155
+head.svg?v=32 159 165 86
+open.svg?v=32 159 165 301
+surahkeys.json?v=1 221 222 5
+stops.json?v=1 228 229 36
+banners.json?v=1 292 293 5
+markers.json?v=1 292 300 203
+002.bin?v=3 328 336 21
+003.bin?v=3 359 360 78
+suwaid.json?v=2 593 594 5
+talks.json?v=8 593 595 943
+saber.json?v=1 593 595 7
+dawabit.json?v=3 593 595 189
+jadid.json 993 994 0
+tarifi-idx.json?v=1 1310 1311 19
+asbab-idx.json?v=5 2610 2611 11
+
