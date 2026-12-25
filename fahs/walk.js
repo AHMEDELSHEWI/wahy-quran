@@ -1,0 +1,3 @@
+// walk.html (the whole program walked through at a phone's size): node walk.js "w=384&h=785"
+const {serve,chrome}=require('./cdp.js'), fs=require('fs'); (async()=>{ fs.mkdirSync('out',{recursive:true}); await serve('.',8099); const C=await chrome({w:1000,h:900,dpr:1}); await C.cmd('Network.enable'); await C.cmd('Network.setBlockedURLs',{urls:['*sw.js*']});
+ await C.go('http://127.0.0.1:8099/walk.html?'+(process.argv[2]||'')); await C.until('document.title==="walk END"',300000); console.log(await C.js('document.getElementById("o").textContent')); console.log('FAILED: see above'); process.exit(0); })().catch(e=>{ console.log('ERR '+e.stack); process.exit(0); });
