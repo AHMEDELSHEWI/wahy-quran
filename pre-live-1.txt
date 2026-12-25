@@ -1,0 +1,23 @@
+total 161160
+drwxr-xr-x 2 runner runner     4096 Dec 25 08:09 .
+drwxr-xr-x 3 runner runner     4096 Dec 25 08:08 ..
+-rw-r--r-- 1 runner runner 41250984 Dec 25 08:08 lab-hams-r1-p0.pt
+-rw-r--r-- 1 runner runner 41250984 Dec 25 08:09 lab-hams-r1-p1.pt
+-rw-r--r-- 1 runner runner 41250984 Dec 25 08:09 lab-hams-r1-p2.pt
+-rw-r--r-- 1 runner runner 41250984 Dec 25 08:09 lab-hams-r1-p3.pt
+[0;93m2026-12-25 08:09:50.501184599 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+heads ['enc.conv1.bias', 'enc.conv1.weight', 'enc.conv2.bias', 'enc.conv2.weight', 'enc.embed_positions.weight', 'enc.layer_norm.bias', 'enc.layer_norm.weight', 'heads.ghonna.bias', 'heads.ghonna.weight', 'heads.hams_or_jahr.bias', 'heads.hams_or_jahr.weight', 'heads.istitala.bias', 'heads.istitala.weight', 'heads.itbaq.bias', 'heads.itbaq.weight', 'heads.phonemes.bias', 'heads.phonemes.weight', 'heads.qalqla.bias', 'heads.qalqla.weight', 'heads.safeer.bias', 'heads.safeer.weight', 'heads.shidda_or_rakhawa.bias', 'heads.shidda_or_rakhawa.weight', 'heads.tafashie.bias', 'heads.tafashie.weight', 'heads.tafkheem_or_taqeeq.bias', 'heads.tafkheem_or_taqeeq.weight', 'heads.tikraar.bias', 'heads.tikraar.weight', 'riwaya.weight']
+same as the published file, largest difference 4.57763671875e-05
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+goes on from 4
+82517005 25886936
+total 146164
+drwxr-xr-x 2 runner runner     4096 Dec 25 08:09 .
+drwxr-xr-x 4 runner runner     4096 Dec 25 08:09 ..
+-rw-r--r-- 1 runner runner 82517005 Dec 25 08:09 hams-fp32.onnx
+-rw-r--r-- 1 runner runner 25886936 Dec 25 08:09 hams-int8.onnx
+-rw-r--r-- 1 runner runner 41250984 Dec 25 08:09 hams.pt
+NEW ENGINE IN PLACE
+-rw-r--r-- 1 runner runner 243532527 Dec 25 08:09 fl-test.tgz
+talkers 80
+rec 225.489125
