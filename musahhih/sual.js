@@ -189,7 +189,8 @@ root.SualCore=function(env){
        word of the mushaf alone while the question is of another kind (متى، من، كم، كيف، هل) or holds words that the mushaf does not know. It says «لم أجد» then, with the nearest ayat */
     if(R.badA&&!R.at.length||R.badA&&R.s){ R.kind='ask'; R.at=[]; return R; }
     if(R.w&&!R.quote&&!ay&&!R.ctx&&!R.bag&&/^(?:word|qiraat|tajwid|bayt|waqf|muta)$/.test(kind)&&!subject(q)){ const ask=/^ (?:و|ف)?(?:متي|امتي|كم|كام|من|مين|كيف|ازاي|هل|لماذا) /.test(S), own=K.find(x=>x[0]===kind), un=R.words.filter(w=>w!==R.w&&!LET.test(fold(w))&&!/سكت|نطق|دغم|اوجه|لحفص|تانيه?$/.test(fold(w))&&!wordAt(w).some(o=>o[2]<4)), nx=T[T.indexOf(R.w)+1];
-      R.left=un; if(ask&&(!own||!own[1].test(S))||/^ (?:و|ف)?(?:متي|امتي) /.test(S)&&kind!=='muta'||un.length&&(kind!=='word'||!(own&&own[1].test(S))&&un.includes(nx))||kind==='qiraat'&&R.wantB&&!R.rd.length&&R.at.length>9) { R.lost=1; kind='topic'; R.at=[]; R.w=''; R.rule=null; } }
+      const nm=(R.rd.length||/نطق/.test(S))&&R.w===T[T.length-1];   // «كيف ينطق حفص مجراها»: قارئ مسمّى وكلمة من المصحف
+    R.left=un; if(ask&&!nm&&(!own||!own[1].test(S))||/^ (?:و|ف)?(?:متي|امتي) /.test(S)&&kind!=='muta'||un.length&&!nm&&(kind!=='word'||!(own&&own[1].test(S))&&un.includes(nx))||kind==='qiraat'&&R.wantB&&!R.rd.length&&LET.test(F[T.indexOf(R.w)-1]||'')) { R.lost=1; kind='topic'; R.at=[]; R.w=''; R.rule=null; } }
     if(kind==='waqf'&&R.w&&R.rd.some(x=>x[0]!=='hafs')) kind='qiraat';   // كيف يقف حمزة على «شيء»: قراءته عند الوقف، لا علامات الوقف
     R.kind=kind; return R; }
 

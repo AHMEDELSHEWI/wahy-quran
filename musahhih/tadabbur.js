@@ -1,6 +1,6 @@
 // مُصحِّح التلاوة — «وقفات وتدبر» لكل آية، على نحو أقسام تطبيق «تدارس القرآن»: وقفات تدبرية، وبلاغة ولطائف، وأحكام، وموضوعات.
 // المصدر: بيانات «الموسوعة القرآنية» (Quranpedia، quranpedia.net، مركز أصول) في ملفها الرسمي notes.json.gz، وهي تبيح استعمالها
-// داخل التطبيقات (ونذكرها مع ذلك، ونربط كل وقفة بصفحتها هناك). يُنزَّل الملف أول مرة على الجهاز ويُحفظ فيه، فيعمل بعد ذلك بلا إنترنت.
+// داخل التطبيقات (ونذكرها مع ذلك، ونربط كل وقفة بصفحتها هناك). يُنزَّل الملف أول مرة على الجهاز ويُحفظ فيه، فيعمل بعد ذلك دون إنترنت.
 // لا يُخزَّن شيء من نصوصها في هذا المستودع. وكل وقفة تُعرض باسم كاتبها أو كتابها كما في المصدر.
 // وقسم «وجدان العلي» مصدره data/wijdan.json: مقتطفات من كلماته المنشورة في «كلم الطيب» ومقاطع دروسه في «الطريق إلى الله» وأرشيف
 // الإنترنت (مشغّل بلا إعلانات)، ولا تُربط كلمة أو مقطع بآية إلا إذا ذكرها هو بنصها أو كانت عنوان المقطع. والمقاطع تُشغَّل من مواقعها ولا تُنسخ هنا.
@@ -164,7 +164,7 @@ window.Tadabbur = (() => {
   const tadarusLink = () => /android/i.test(navigator.userAgent) ? 'https://play.google.com/store/apps/details?id=com.tadarose_quran' : 'https://apps.apple.com/app/id1409992825';
   const wfoot = () => '<div class="src">كلمات وجدان العلي منقولة من موقع «كلم الطيب»، ومقاطعه من «الطريق إلى الله» وأرشيف الإنترنت بلا إعلانات، وما لا يوجد إلا في يوتيوب يُفتح في تطبيقه. وتحتاج المقاطع إلى الإنترنت. ولا يُذكر عند الآية إلا ما ذكرها هو فيه أو كانت عنوان المقطع.</div>';
   const verAr = v => { const m = String(v).match(/^(\d{4})-(\d\d?)-(\d\d?)/); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) : AR(esc(v)); };
-  function foot() { return IDX ? '<div class="src">المصدر: «الموسوعة القرآنية» من مركز أصول، بياناتها ' + (VERSION ? 'بتاريخ ' + verAr(VERSION) + '، ' : '') + 'وفيها ' + AR(TOTAL) + ' وقفة وفائدة لكتّابٍ وكتبٍ مذكورة عند كل وقفة. وتعمل هنا بلا إنترنت بعد أول تنزيل.'
+  function foot() { return IDX ? '<div class="src">المصدر: «الموسوعة القرآنية» من مركز أصول، بياناتها ' + (VERSION ? 'بتاريخ ' + verAr(VERSION) + '، ' : '') + 'وفيها ' + AR(TOTAL) + ' وقفة وفائدة لكتّابٍ وكتبٍ مذكورة عند كل وقفة. وتعمل هنا دون إنترنت بعد أول تنزيل.'
     + '<br>ولتطبيق «تدارس القرآن» وقفاتٌ أخرى يكتبها قرّاؤه ولا يتيح نسخها، فيمكنك فتحه من هنا: <a target="_blank" rel="noopener" style="color:#17603a" href="' + tadarusLink() + '">تطبيق تدارس القرآن</a>.</div>' : ''; }
   function setMine(a, v) { try { if (window.Adawat && Adawat.setNote) Adawat.setNote(a, v); else { const M = LS.get('mus.marks', {}), k = a.s + ':' + a.a; M[k] = Object.assign(M[k] || { t: Date.now() }, { note: v.trim(), t: Date.now() }); LS.set('mus.marks', M); } } catch (er) {} }
   function keepMine() { const t = document.getElementById('tdbMine'), a = t && C().idx()[t.dataset.ak]; if (a && t.value.trim() !== ((LS.get('mus.marks', {})[t.dataset.ak] || {}).note || '').trim()) setMine(a, t.value); }
@@ -185,7 +185,7 @@ window.Tadabbur = (() => {
   async function open(a, cat) { if (!a) return; keepMine(); const d = dialog(), b = d.querySelector('.bd'); CUR = { a, cat: cat == null ? null : cat, shown: 15 }; d.querySelector('.top b').textContent = 'وقفات وتدبر'; const me = CUR; await wload(); if (CUR !== me) return;
     /* كلمات وجدان العلي على الجهاز، فتظهر فورًا وتُنزَّل بقية الوقفات وراءها، ولا يُعاد الرسم فوق مقطع يعمل أو تدبّر يُكتب */
     if (!IDX && WJ.has(a.s + ':' + a.a)) { render(); show(d); const again = () => { if (CUR !== me || !d.open || d.querySelector('video') || document.activeElement && document.activeElement.id === 'tdbMine') return; const y = b.scrollTop; render(); b.scrollTop = y; }; load().then(again, e => { me.fail = e || 1; again(); }); return; }
-    if (!IDX) { b.innerHTML = '<div class="small" id="tdbLd">جارٍ تنزيل الوقفات أول مرة (نحو ١٠ ميغابايت)، ثم تبقى على جهازك وتعمل بلا إنترنت…</div>'; show(d);
+    if (!IDX) { b.innerHTML = '<div class="small" id="tdbLd">جارٍ تنزيل الوقفات أول مرة (نحو ١٠ ميغابايت)، ثم تبقى على جهازك وتعمل دون إنترنت…</div>'; show(d);
       try { await load(t => { const x = document.getElementById('tdbLd'); if (x) x.textContent = t; }); } catch (e) { if (CUR === me) b.innerHTML = failBox(e) + mine(a); return; }
       if (CUR !== me || !d.open) return; }   /* أُغلقت النافذة في أثناء التنزيل: لا تُفتح من نفسها */
     render(); show(d); }
@@ -202,7 +202,7 @@ window.Tadabbur = (() => {
     b.innerHTML = h + (sel ? wfoot() : ''); show(d); }
   const part = (id, t, on) => '<details class="durS" name="tdbP" id="' + id + '"' + (on ? ' open' : '') + '><summary>' + t + '</summary><div></div></details>';
   async function openPage() { keepMine(); let bad = null; const d = dialog(), b = d.querySelector('.bd'), c = C(); d.querySelector('.top b').textContent = 'وقفات وتدبر'; CUR = null; await wload();
-    if (!IDX) { b.innerHTML = '<div class="small" id="tdbLd">جارٍ تنزيل الوقفات أول مرة (نحو ١٠ ميغابايت)، ثم تبقى على جهازك وتعمل بلا إنترنت…</div>'; show(d);
+    if (!IDX) { b.innerHTML = '<div class="small" id="tdbLd">جارٍ تنزيل الوقفات أول مرة (نحو ١٠ ميغابايت)، ثم تبقى على جهازك وتعمل دون إنترنت…</div>'; show(d);
       try { await load(t => { const x = document.getElementById('tdbLd'); if (x) x.textContent = t; }); } catch (e) { bad = e || 1; } if (CUR || !d.open || !document.getElementById('tdbLd')) return; }
     const p = c.page(), A = c.ayahsOfPage(p).filter(a => a.s > 0);
     let h = (bad ? failBox(bad) : '<div class="row"><input type="search" id="tdbQ" placeholder="ابحث في الوقفات، مثل: الصبر" aria-label="ابحث في الوقفات كلها"><button class="sec" type="button" data-t="find">ابحث</button></div><div id="tdbR"></div>') + '<div id="tdbL"><div class="row two2">' + (WJ.size ? '<button class="sec" type="button" data-t="wij">تدبرات وجدان العلي ومقاطعه (' + AYN(WJ.size) + ')</button>' : '')

@@ -95,7 +95,7 @@ const CSS=`
 .fw .aqf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}.fw .arw{display:flex;align-items:center;gap:7px;min-height:42px;padding:2px 9px;border:1.5px solid #d9caf6;border-radius:12px;background:#fff;color:#5a34a0;font:inherit;font-size:14.5px;font-weight:700;line-height:1.25;text-align:start}.fw .arw span{flex:1;min-width:0}
 .fw .arg{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:5px;height:100%}.fw .arg button{display:flex;align-items:center;gap:6px;min-height:0;padding:2px 10px;border:1px solid #e3daf5;border-radius:12px;background:#fff;font:inherit;font-size:14px;font-weight:700;line-height:1.2;color:#3d2a66;text-align:start}.fw .arg span{flex:1;min-width:0}.fw .arg small{color:#6a3fb5;background:#f1ebfc;border-radius:8px;padding:0 7px;font-size:12.5px}.fw .arg button[aria-pressed=true]{background:#f1ebfc;border-color:#6a3fb5}
 .fw .rcm button{display:flex;align-items:center;justify-content:center;gap:5px}
-@media(max-height:700px){.fw .as{padding-block:3px}.fw .as>b{font-size:15px}.fw .ap{min-height:36px}.fw .ash{gap:5px}.fw .ao{min-height:52px}.fw.aud .bd>.tb{gap:5px}}
+@media(max-height:700px){.fw.fit .srg.sz .rad b{font-size:11px;line-height:1}.fw.fit .srg.sz .rad small{font-size:9px;line-height:.9}.fw .as{padding-block:3px}.fw .as>b{font-size:15px}.fw .ap{min-height:36px}.fw .ash{gap:5px}.fw .ao{min-height:52px}.fw.aud .bd>.tb{gap:5px}}
 .fwIdle{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;height:54px;box-sizing:border-box;border-top:1px solid #dfe8e3;color:#5a6b7a;font-size:14px}.fwIdle[hidden]{display:none}.fw:not(.fit) .fwIdle,.fw.su .fwIdle{display:none}@media(max-height:760px){.fw.fit:not(.aud) .fwIdle{display:none}}@media(max-height:700px){.fw.fit .ofr{flex-basis:31px!important}.fw.fit:not(.aud) .bd>.small{font-size:12px!important}}@media(max-height:700px){.fw.fit.su>.fwbar{height:42px;padding:1px 10px}.fw.fit.su>.fwbar button{min-height:36px;width:36px;min-width:36px}.fw.fit.su #fwQl>.srg{min-height:calc(var(--rw,19)*21px);grid-auto-rows:minmax(19px,1fr)}.fw.fit.su .rgo,.fw.fit.su .rcm{margin:1px 0}.fw.fit.su .top{padding-block:0}}
 .fwbar{position:fixed;inset-inline:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:41;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:8px 10px;display:flex;align-items:center;gap:8px}
 .fwbar .t{flex:1;min-width:0;font-size:15px;line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.fwbar .t>b{display:block;overflow:hidden;text-overflow:ellipsis;font-size:15px;color:#1d2b24}.fwbar .t>small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#1b62b0;font-weight:700}
@@ -433,7 +433,7 @@ async function reciters(tb,go){ tb.innerHTML='<div class="small">جارٍ تحم
     const tags=x=>(x.part?RL(x.part,'app'):'')+(x.sv?RL('✓ '+x.sv,'hifz'):''), pill=x=>'<button type="button" class="ap" data-i="'+x.i+'"><i class="rqg2" style="'+kc(x.k)+'">'+RZ(KI[x.k][0],null,20)+'</i>'+esc(x.l)+tags(x)+'</button>';
     const card=x=>'<button type="button" class="rqc" data-i="'+x.i+'"><i class="rqg2" style="'+kc(x.k)+'">'+RZ(x.top?'star':KI[x.k][0],null,20)+'</i><span class="n">'+esc(x.n)+(many&&!s?'':RL(x.l,'listen'))+tags(x)+'</span></button>';
     if(many&&kn==='top') return sheikhs(L,groupN(rows.filter(x=>x.top)),pill);
-    const X=(many?rows.filter(x=>x.k===kn):rows.slice()).sort((a,b)=>many?byName(a,b):rankN(a.n)-rankN(b.n)||byName(a,b)); cards(L,X,card,{key:st.riw+kn+s,rh:many?50:60,mix:!many&&!s}); };
+    const X=(many?rows.filter(x=>x.k===kn):rows.slice()).sort((a,b)=>many?byName(a,b):rankN(a.n)-rankN(b.n)||byName(a,b)); cards(L,X,card,{key:st.riw+kn+s,rh:many?50:X.some(x=>x.part&&x.n.split(' ').length>2)?78:60,mix:!many&&!s}); };
   L._re=list;
   const page=x=>{ F.hidden=W.hidden=true; surahPage(L,x,()=>list()); };
   tb.onclick=e=>{ const g=n=>e.target.closest('['+n+']'); let b; if((b=g('data-pg'))) return L._pg(+b.dataset.pg); if((b=g('data-kn'))){ kn=b.dataset.kn; q.value=''; L._p=0; return list(); } if(e.target.closest('.arw')){ pick=!pick; return list(); }
@@ -571,7 +571,7 @@ async function openGharib(s){ leavePage(); const d=dialog('fwGh','معاني ا�
   if(!window.Gharib){ b.innerHTML='<div class="small">لم يُحمَّل كتاب الغريب.</div>'; return; }
   let here=[]; try{ here=c.ayahsOfPage(c.page()).filter(x=>x.s>0); }catch(e){}
   if(!s) s=here.length?here[0].s:1;
-  if(!Gharib.ready()) b.innerHTML='<div class="small">جارٍ تحميل معاني الكلمات… (أول مرة فقط، ثم تعمل بلا إنترنت)</div>';
+  if(!Gharib.ready()) b.innerHTML='<div class="small">جارٍ تحميل معاني الكلمات… (أول مرة فقط، ثم تعمل دون إنترنت)</div>';
   // خط المصحف قبل الكلمات، فلا تظهر كلمة ناقصة الحروف ولو لحظة
   if(document.fonts&&document.fonts.load) await Promise.race([Promise.all(['KFGQPC Local','Amiri Quran Local'].map(f=>document.fonts.load('20px "'+f+'"','طِبَاقًۭا ٱلْبَصَرَ').catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]);
   let W; try{ W=await surahWords(s); }catch(e){ failed(b,'تعذّر تحميل المعاني الآن.',()=>openGharib(s)); return; }

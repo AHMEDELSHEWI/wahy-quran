@@ -203,7 +203,7 @@ function at(a,w){ show0(); later(()=>{ let i=nowItems('red').findIndex(x=>x.a===
 return {init, open, log, at, draw, asRead, right,
   put(a,errs,cardN,upto){ const k=a.s+':'+a.a, sid=X.sid(), i=X.ayat.indexOf(a), now=Date.now();
     // a recitation begins a result of its own; it goes on with the one before only when he stopped for a moment and read on from where he was, in the same riwaya (his words Dec 25: al-Fatiha, read clean, was shown with the mistakes of al-Kahf)
-    if(sid!==CUR.sid){ if(!(CUR.sid&&CUR.riw===Riw.cur()&&now-CUR.t<3e5&&i>=CUR.lo-1&&i<=CUR.hi+2)){ C.clear(); HINT=0; CUR={lo:i,hi:i}; } CUR.sid=sid; CUR.riw=Riw.cur(); } try{ if(!Himma.det()) CUR.nd=1; else if(!Himma.har()) CUR.nh=1; }catch(e){} CUR.t=now; CUR.lo=Math.min(CUR.lo,i); CUR.hi=Math.max(CUR.hi,i);
+    if(sid!==CUR.sid){ if(!(CUR.sid&&!CUR.nd===!!Himma.det()&&CUR.riw===Riw.cur()&&now-CUR.t<3e5&&i>=CUR.lo-1&&i<=CUR.hi+2)){ C.clear(); HINT=0; CUR={lo:i,hi:i}; } CUR.sid=sid; CUR.riw=Riw.cur(); } try{ if(!Himma.det()) CUR.nd=1; else if(!Himma.har()) CUR.nh=1; }catch(e){} CUR.t=now; CUR.lo=Math.min(CUR.lo,i); CUR.hi=Math.max(CUR.hi,i);
     const old=C.get(k); C.set(k,{k,a,errs,card:cardN,upto,n:old?old.n:++busy}); const d=$('natD'); if(d&&d.open&&MODE==='now') draw(); },
   has:sid=>CUR.sid===sid&&C.size>0, hint:n=>{ HINT+=n; }, clear(){ C.clear(); CUR={}; HINT=0; const d=$('natD'); if(d&&d.open&&MODE==='now') d.close(); }, size:()=>C.size, state:()=>({MODE,VIEW,F,POS,PG,n:MODE==='now'||MODE==='old'?items().length:0,cards:C.size}), set,
   // test hook (?errdemo=2:14): made-up mistakes in two ayat, with al-Minshawi's sound standing for the reader's; nothing of it is kept

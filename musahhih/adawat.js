@@ -99,7 +99,7 @@ const fold=s=>s.replace(/\u0670/g,'ا').replace(/[\u0610-\u061A\u064B-\u065F\u06
 const SURAS=()=>C().D().names.map((n,i)=>({i:i+1,n:fold(n)}));
 const dig=q=>q.replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x660)).trim();
 // names of surahs in daily use, beside those of the mushaf
-const ALSO={'تبارك':67,'براه':9,'الدهر':76,'المومن':40,'حم السجده':41,'بني اسرايل':17,'ن':68,'نون':68,'القتال':47,'عم':78,'عم يتسالون':78};
+const ALSO={'تبارك':67,'براه':9,'الدهر':76,'المومن':40,'حم السجده':41,'بني اسراييل':17,'ن':68,'نون':68,'القتال':47,'عم':78,'عم يتسالون':78};
 function parseRef(q){ q=dig(q).replace(/(\d)\s*(?:-|–|—|إلى|الى)\s*\d{1,3}$/,(m,d,i,s)=>/^\s*\d+$/.test(s.slice(0,i+1))?m:d);   // a range opens at its first ayah
   let m=q.match(/^(\d{1,3})\s*[:：\/\-،, ]\s*(\d{1,3})$/); if(m) return {s:+m[1],a:+m[2]};
   m=q.match(/^(?:سوره|سورة)?\s*(.+?)(?:[\s،,:]*(?:ال)?[اآ]ي[ةه])?[\s،,:]*(\d{1,3})?$/); if(!m) return null; const nq=fold(m[1]); if(!nq) return null;
@@ -364,7 +364,7 @@ function startListen(list,o){ stopListen(); try{ if(C().isLive()) C().stopLive()
     const cw=LW&&LW.a===T.a?LW.w:-1; if(w!==cw){ LW=w>=0?{a:T.a,w}:null; c.redraw(); } };
   me.raf=requestAnimationFrame(tick);
   // his recording is numbered by the rawi's own count: two of these ayat may be one ayah in it, which is heard once
-  const RW=new Map(), ownCount=async()=>{ if(isE) return; const L=[]; let s=0, z=0; for(const a of list){ let [x,y]=await c.cmp().rows(r[2],a.s,a.a); if(a.s!==s){ s=a.s; z=0; } if(y<=z) continue; if(x<=z) x=z+1; RW.set(a,[x,y]); z=y; L.push(a); } list=L; };
+  const RW=new Map(), ownCount=async()=>{ if(isE) return; const L=[]; let s=0, z=0; for(const a of list){ if(a.s===1&&a.a===1&&list.length>1&&(await c.cmp().rows(r[2],1,2))[0]===1) continue; let [x,y]=await c.cmp().rows(r[2],a.s,a.a); if(a.s!==s){ s=a.s; z=0; } if(y<=z) continue; if(x<=z) x=z+1; RW.set(a,[x,y]); z=y; L.push(a); } list=L; };
   const follow=a=>{ me.cur=a; me.tw=null; if(LW){ LW=null; } wordTimes(a,rid).then(W=>{ if(!me.stop&&me.cur===a&&W) me.tw={a,W}; });
     const nx=list[list.indexOf(a)+1]; if(nx) setTimeout(()=>{ if(!me.stop) wordTimes(nx,rid); },1500); };
   let pass=0, i=0, k=0;
