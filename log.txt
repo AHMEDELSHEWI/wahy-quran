@@ -1,0 +1,25 @@
+07:18:29 35: Performing Streamed Install
+Success versionCode=35 minSdk=26 targetSdk=34
+07:19:18 signed file over it: Performing Streamed Install
+Success versionCode=37 minSdk=26 targetSdk=35
+07:19:18 lastUpdateTime=2026-12-25 07:19:17
+      android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+      android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION
+      android.permission.REQUEST_INSTALL_PACKAGES
+      android.permission.FOREGROUND_SERVICE_SPECIAL_USE: granted=true
+      android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION: granted=true
+      firstInstallTime=2026-12-25 07:18:26
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+07:19:47 pid 4851
+adb: failed to install v35.apk: Failure [INSTALL_FAILED_VERSION_DOWNGRADE: Downgrade detected: Update version code 35 is older than current 37]
+
+07:19:47 35 over it: ERR Performing Streamed Install
+adb: failed to install v35.apk: Failure [INSTALL_FAILED_VERSION_DOWNGRADE: Downgrade detected: Update version code 35 is older than current 37]
+
+
+07:19:47 crashes none
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Created VkInstance:0x560bcfa80000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x560bcfa80000 for application:'' engine:''.
+INFO         | Created VkInstance:0x560bd1be6800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x560bd1be6800 for application:'' engine:''.
