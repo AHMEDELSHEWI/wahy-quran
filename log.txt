@@ -1,0 +1,16 @@
+slow .4s {"page":50,"view":"imgvec","riw":"hisham","rk":"hisham-t!","shown":false,"txt":"","wt":"","msg":"","bg":"rgb(255, 255, 255)"}
+slow 1.3s {"page":50,"view":"imgvec","riw":"hisham","rk":"hisham-t!","shown":false,"txt":"","wt":"يُحضَّر مصحف هشام…","msg":"","bg":"rgb(255, 255, 255)"}
+slow done {"page":50,"view":"imgvec","riw":"hisham","rk":"hisham-t!","shown":true,"txt":"","wt":"","msg":"","bg":"rgb(255, 255, 255)"}
+dead warsh {"page":50,"view":"imgvec","riw":"warsh","rk":null,"shown":false,"txt":"imgvec:50:warsh-t0","wt":"","msg":"تعذَّر تحميل مصحف ورش، فهذا نص رواية حفص. أعد المحاولة","bg":"rgb(255, 255, 255)"}
+over [14,2,"46 99 99 99 99 95 99 99 99 99 99 99 98 88"]
+B5 back to hafs {"page":50,"view":"imgvec","riw":"hafs","rk":"hafs","shown":true,"txt":"","wt":"","msg":"","bg":"rgb(255, 255, 255)"}
+B5 hisham (here already) {"page":50,"view":"imgvec","riw":"hisham","rk":"hisham-t!","shown":true,"txt":"","wt":"","msg":"","bg":"rgb(255, 255, 255)"}
+dead again {"page":50,"view":"imgvec","riw":"warsh","rk":null,"shown":false,"txt":"imgvec:50:warsh-t0","wt":"","msg":"تعذَّر تحميل مصحف ورش، فهذا نص رواية حفص. أعد المحاولة","bg":"rgb(255, 255, 255)"}
+B5 other wajh, line back {"page":50,"view":"imgvec","riw":"warsh","rk":"warsh-aq!","shown":true,"txt":"","wt":"","msg":"","bg":"rgb(255, 255, 255)"}
+hang 2s {"page":50,"view":"imgvec","riw":"susi","rk":"susi-q!","shown":false,"txt":"","wt":"يُحضَّر مصحف السوسي…","msg":"","bg":"rgb(255, 255, 255)"}
+text after ms 15038
+hang end {"page":50,"view":"imgvec","riw":"susi","rk":null,"shown":false,"txt":"imgvec:50:susi-q","wt":"","msg":"تعذَّر تحميل مصحف السوسي، فهذا نص رواية حفص. أعد المحاولة","bg":"rgb(255, 255, 255)"}
+over [14,2,"46 99 99 99 99 95 99 99 99 99 99 99 98 88"]
+p1 {"page":1,"view":"imgvec","riw":"susi","rk":"susi-q!","shown":false,"txt":"","wt":"يُحضَّر مصحف السوسي…","msg":"","bg":"rgb(255, 255, 255)"}
+LOGS none
+FAILED 0
