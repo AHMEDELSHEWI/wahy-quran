@@ -1,4 +1,1 @@
-{"z":1,"out":"lab-hams-1","jobs":[
-{"tag":"real","p":1,"cmd":"node hams/real.js"},
-{"tag":"per","i":0,"n":3,"pre":"node hams/fetch.js","cmd":"node hams/per.js"},{"tag":"per","i":1,"n":3,"pre":"node hams/fetch.js","cmd":"node hams/per.js"},{"tag":"per","i":2,"n":3,"pre":"node hams/fetch.js","cmd":"node hams/per.js"},
-{"tag":"live","i":0,"n":3,"pre":"node hams/fetch.js","cmd":"CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"},{"tag":"live","i":1,"n":3,"pre":"node hams/fetch.js","cmd":"CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"},{"tag":"live","i":2,"n":3,"pre":"node hams/fetch.js","cmd":"CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"}]}
+{"z":2,"out":"lab-hams-peek","jobs":[{"tag":"peek","p":1,"cmd":"bash hams/peek.sh"}]}
