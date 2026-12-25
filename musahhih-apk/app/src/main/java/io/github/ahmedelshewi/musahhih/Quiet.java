@@ -74,8 +74,8 @@ public class Quiet extends BroadcastReceiver {
 
     @Override public void onReceive(Context c, Intent it) {
         if (GO.equals(it.getAction())) {
-            // he is back, recitations are being downloaded, or there is nothing new any more
-            if (MainActivity.visible || RecService.me != null || refused(c) || waiting(c) == 0 || !c.getPackageManager().canRequestPackageInstalls()) return;
+            // he is back, files are coming in at this moment, or there is nothing new any more
+            if (MainActivity.visible || (RecService.me != null && "run".equals(RecService.st)) || refused(c) || waiting(c) == 0 || !c.getPackageManager().canRequestPackageInstalls()) return;
             final PendingResult r = goAsync(); final Context a = c.getApplicationContext();
             new Thread(() -> {
                 try { commit(a, file(a), PendingIntent.getBroadcast(a, 9, new Intent(a, Quiet.class).setAction(DONE), PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0))); }

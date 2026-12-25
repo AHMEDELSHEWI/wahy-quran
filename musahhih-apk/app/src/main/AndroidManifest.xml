@@ -54,7 +54,7 @@
         <!-- «أرسل تسجيل آخر جلسة»: only the app picked in the share sheet may read the shared file -->
         <provider android:name=".ShareFile" android:authorities="io.github.ahmedelshewi.musahhih.share" android:exported="false" android:grantUriPermissions="true" />
         <service android:name=".RecService" android:exported="false" android:foregroundServiceType="dataSync|specialUse">
-            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Whole recitations of the Quran that the user asked for, downloaded for listening without internet, often for many hours" />
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Recitations and books of the Quran that the user asked for, downloaded for use without internet, often for many hours" />
         </service>
         <receiver android:name=".Quiet" android:exported="false" />
         <receiver android:name=".WirdAlarm" android:exported="false">
