@@ -1,0 +1,14 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+cut     old version whole                  shell-v987
+cut     opened with                        shell-v987
+cut     line lost midway, versions whole   shell-v988
+cut     opens without the line             [true,"new",6]
+cut     new version whole after ms         1
+cut     versions kept                      shell-v988
+cut     then, no line at all               [{"seen":{},"gap":50,"dcl":65,"early":195,"page":335,"all":323,"gone":392},true,"clear",77,6]
+cut     his own things                     ["{\"2:255\":{\"c\":1,\"t\":\"x\"}}","{\"a\":1}",300000,200000,"77"]
+cut     turn                               29
+cut     old text file gone                 ["/data/mushafs.json?v=7",true,164]
+cut     large files read                   [1734513,623146,763389,647804,14848852,true]
+cut     faults                             []
