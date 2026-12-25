@@ -145,6 +145,9 @@ class Books {
     /** all of it is here (or its source no longer has it): the list stays, to be shown as finished */
     static void finish() { synchronized (L) { if (!on) return; on = false; save(); } }
     static boolean wanted(E e) { synchronized (L) { return on && list.contains(e); } }
+    /** the page asked for the whole list again while this file was coming: what is here of it stays, and the new list goes on from it */
+    static boolean kept(E e) { synchronized (L) { if (on) for (E x : list) if (e.k.equals(x.k)) return true; return false; } }
+    static final Set<String> open = new HashSet<>();      // the files being written now: a file of the old list is let go before the new one takes it up
 
     static boolean left(E e) { return e.r == null && !(e.k != null && (saved.contains(e.k) || gone.contains(e.k))) && !(e.k == null && gone.contains("i:" + e.i)); }
     static boolean pending() { synchronized (L) { if (!on) return false; for (E e : list) if (left(e)) return true; return false; } }
@@ -156,7 +159,7 @@ class Books {
             for (E e : list) {
                 if (e.r != null) { if (pass == 1) return null; continue; }
                 if (e.busy || !left(e) || e.wait > now || (e.u == null && (ar >= ARCHIVE || hostWait > now))) continue;
-                if (e.k != null) { boolean twin = false; for (E x : list) if (x != e && x.busy && e.k.equals(x.k)) twin = true; if (twin) continue; }
+                if (e.k != null) { boolean twin = false; for (E x : list) if (x != e && x.busy && e.k.equals(x.k)) twin = true; if (twin || open.contains(e.k)) continue; }
                 e.busy = true; e.b = part(e); e.t = e.k == null ? 0 : e.z; return e;
             }
         }
@@ -183,6 +186,10 @@ class Books {
         if (e.k == null) return open(e, a);
         File f = new File(lib, e.k + ".pdf"), p = new File(lib, e.k + ".dl");
         if (f.exists()) return "ok";
+        synchronized (L) { if (!open.add(e.k)) return "off"; }
+        try { return bring(e, a, f, p); } finally { synchronized (L) { open.remove(e.k); } }
+    }
+    static String bring(E e, Ask a, File f, File p) {
         String url = e.u;
         if (url == null) {
             String[] why = {"net"}; JSONArray m = files(e.i, why); if (m == null) return why[0];
@@ -217,16 +224,17 @@ class Books {
                 while ((n = in.read(b)) > 0) {
                     try { out.write(b, 0, n); } catch (IOException x) { return "full"; }
                     e.b += n; a.got(n);
-                    if (++k % 8 == 0) { if (!wanted(e)) { p.delete(); return "off"; } if (a.off()) return "off"; if (k % 128 == 0 && a.free() >= 0 && a.free() < KEEP) return "full"; }
+                    if (++k % 8 == 0) { if (!wanted(e)) { if (!kept(e)) p.delete(); return "off"; } if (a.off()) return "off"; if (k % 128 == 0 && a.free() >= 0 && a.free() < KEEP) return "full"; }
                 }
                 out.getFD().sync();
             }
             if (total > 0 && p.length() != total) return "net";
             if (!isPdf(p)) { p.delete(); return "bad"; }
-            if (!wanted(e)) { p.delete(); return "off"; }
+            if (!wanted(e) && !kept(e)) { p.delete(); return "off"; }
             if (!p.renameTo(f)) return "full";
+            clock = false;
             return "ok";
-        } catch (Exception x) { long fr = a.free(); return fr >= 0 && fr < 20L * 1024 * 1024 ? "full" : "net"; }
+        } catch (Exception x) { clock = badClock(x); long fr = a.free(); return fr >= 0 && fr < 20L * 1024 * 1024 ? "full" : "net"; }
         finally { if (h != null) h.disconnect(); }
     }
 
@@ -273,9 +281,12 @@ class Books {
             synchronized (meta) { if (meta.size() > 40) meta.clear(); meta.put(item, m); }
             return m;
         } catch (org.json.JSONException x) { why[0] = "bad"; return null; }
-        catch (Exception x) { return null; }
+        catch (Exception x) { clock = badClock(x); return null; }
         finally { if (h != null) h.disconnect(); }
     }
+    /** the phone's date is so wrong that no site's certificate is valid on it: said as it is, not as a line that was cut */
+    static volatile boolean clock = false;
+    static boolean badClock(Throwable x) { for (int i = 0; x != null && i < 12; i++, x = x.getCause()) if (x instanceof java.security.cert.CertificateNotYetValidException || x instanceof java.security.cert.CertificateExpiredException) return true; return false; }
     /** the source says «not now»: nothing is asked of it for a while, longer each time */
     static String slow(HttpURLConnection h, E e) {
         long s = 0; try { s = Long.parseLong(h.getHeaderField("Retry-After").trim()); } catch (Exception ignored) { }
