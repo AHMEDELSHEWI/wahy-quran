@@ -1,0 +1,24 @@
+ok   sheet hafs {"over":0,"b":632,"H":640}
+FAIL sheet warsh {"over":43,"b":675,"H":640}
+FAIL sheet ibn_dhakwan {"over":43,"b":675,"H":640}
+FAIL sheet khallad {"over":43,"b":675,"H":640}
+ok   the word about the script
+FAIL sheet susi {"over":43,"b":675,"H":640}
+FAIL sheet hisham {"over":43,"b":675,"H":640}
+ok   send with nothing: a quiet line "لا يوجد تسجيل محفوظ بعد. سمِّع أولًا ثم أوقف التسميع."
+ok   ask n false
+ok   ask back false
+ok   ask out false
+ok   ask y true
+ok   ask number
+ok   the form keeps its words "fwPlan"
+plan delete asks: fwPlan>askD
+ok   page box in Arabic figures 200
+ok   Back closes the fold first "qirD"
+ok   munim Back goes to the surahs "mnD"
+ok   waqf Back is one step
+ok   Back from «ملفات كتبي» to the settings "toolsD"
+rows warsh 2:1=1-1 | warsh 2:2=1-1 | warsh 2:3=2-2 | warsh 2:286=285-285 | warsh 18:110=105-105 | qalun 5:3=4-4 | susi 2:198=196-196 | hafs 2:286=286-286 | shuba 5:3=3-3
+listened: البقرة ١ > البقرة ٣ > البقرة ٤
+errors none
+FAILED 5
