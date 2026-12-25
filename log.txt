@@ -1,0 +1,32 @@
+1 cairo :: إذاعة القرآن الكريم من القاهرة / مباشر الآن / btn إيقاف مؤقت / إذاعة القرآن الكريم من القاهرة :: ["https://stream.radiojar.com/8s5u5tpdtwzuv rs3 t3.7"]
+1b saudi :: إذاعة القرآن الكريم من السعودية / مباشر الآن / btn إيقاف مؤقت / إذاعة القرآن الكريم من السعودية :: ["https://stream.radiojar.com/0tpy1h0kxtzuv rs3 t4.1"]
+1c closed :: bar hidden :: []
+2 dead :: إذاعة القرآن الكريم من القاهرة / تعذّر التشغيل الآن / btn إيقاف مؤقت / إذاعة القرآن الكريم من القاهرة :: ["https://stream.radiojar.com/8s5u5tpdtwzuv rs0 t0.0 ERR"]
+2b pressed pause/play once :: إذاعة القرآن الكريم من القاهرة / متوقف مؤقتًا / btn متابعة / إذاعة القرآن الكريم من القاهرة :: []
+2c pressed twice :: إذاعة القرآن الكريم من القاهرة / متوقف مؤقتًا / btn متابعة / إذاعة القرآن الكريم من القاهرة :: []
+2d net is back, station touched :: إذاعة القرآن الكريم من القاهرة / متوقف مؤقتًا / btn متابعة / إذاعة القرآن الكريم من القاهرة :: []
+2e touched again :: إذاعة القرآن الكريم من القاهرة / متوقف مؤقتًا / btn متابعة / إذاعة القرآن الكريم من القاهرة :: []
+2f after stop and touch :: إذاعة القرآن الكريم من القاهرة / مباشر الآن / btn إيقاف مؤقت / إذاعة القرآن الكريم من القاهرة :: ["https://stream.radiojar.com/8s5u5tpdtwzuv rs3 t3.4"]
+3 window closed, radio goes on :: إذاعة القرآن الكريم من القاهرة / مباشر الآن / btn إيقاف مؤقت / إذاعة القرآن الكريم من القاهرة :: ["https://stream.radiojar.com/8s5u5tpdtwzuv rs3 t3.7"]
+3b listening to the sheikh :: bar hidden :: ["https://everyayah.com/data/Husary_128kbps/006158.mp3 rs4 t4.1"]
+lsbar الأنعام ١٥٨✕false
+4 radio while listening :: إذاعة القرآن الكريم من القاهرة / مباشر الآن / btn إيقاف مؤقت / إذاعة القرآن الكريم من القاهرة :: ["https://stream.radiojar.com/8s5u5tpdtwzuv rs4 t2.8"]
+lesson ▶ من جرائم بني إسرائيل في سورة البقرة
+5 radio then a lesson :: إذاعة القرآن الكريم من القاهرة / مباشر الآن / btn إيقاف مؤقت / إذاعة القرآن الكريم من القاهرة :: ["https://stream.radiojar.com/8s5u5tpdtwzuv rs3 t13.9"]
+5b lesson closed :: إذاعة القرآن الكريم من القاهرة / مباشر الآن / btn إيقاف مؤقت / إذاعة القرآن الكريم من القاهرة :: ["https://stream.radiojar.com/8s5u5tpdtwzuv rs3 t14.5"]
+5c lesson then radio over it :: إذاعة القرآن الكريم من القاهرة / مباشر الآن / btn إيقاف مؤقت / إذاعة القرآن الكريم من القاهرة :: ["https://stream.radiojar.com/8s5u5tpdtwzuv rs3 t2.4"]
+6 al-kawthar :: سورة الكوثر، محمود خليل الحصري / يعمل الآن / btn إيقاف مؤقت / سورة الكوثر، محمود خليل الحصري :: ["https://cdn.mp3quran.net/audio/mahmoud-husary/r1/108.mp3 rs4 t0.0"]
+6b after its end :: سورة الكافرون، محمود خليل الحصري / يعمل الآن / btn إيقاف مؤقت / سورة الكافرون، محمود خليل الحصري :: ["https://cdn.mp3quran.net/audio/mahmoud-husary/r1/109.mp3 rs4 t4.2"]
+6c after the last surah :: سورة الناس، محمود خليل الحصري / متوقف مؤقتًا / btn متابعة / سورة الناس، محمود خليل الحصري :: []
+6d pressed play after the end :: سورة الناس، محمود خليل الحصري / يعمل الآن / btn إيقاف مؤقت / سورة الناس، محمود خليل الحصري :: ["https://cdn.mp3quran.net/audio/mahmoud-husary/r1/114.mp3 rs4 t1.4"]
+7 warsh: من سورة البقرة، الآية ٦ القارئ الحصري (رواية ورش) إلى الآية ٦ ٧ ٨ ٩ ١٠ ١١ ١٢ ١٣ ١٤ ١٥ ١٦ (آخر الصفحة) ١٧ ١٨ ١٩ ٢٠ ٢١ ٢٢ ٢٣ ٢٤ ٢٥ ٢٦ ٢٧ ٢٨ ٢٩ ٣٠ ٣١ ٣٢ ٣٣ ٣٤ ٣٥ ٣٦ ٣٧ ٣٨ ٣٩ ٤٠ ٤١ ٤٢ ٤٣ ٤٤ ٤٥ ٤٦ ٤٧ ٤٨ ٤٩ ٥٠ ٥١ ٥٢ ٥٣ ٥٤ ٥٥ ٥٦ ٥٧ ٥٨ ٥٩ ٦٠ ٦١ ٦٢ ٦٣ ٦٤ ٦٥ ٦٦ ٦٧ ٦٨ ٦٩
+   120 | 2: rows 285 last 285 first 1@7010 hafs 286 | 3: rows 200 last 200 first 1@6409 hafs 200 | 5: rows 122 last 122 first 1@7620 hafs 120 | 8: rows 76 last 76 first 1@10000 hafs 75 | 9: rows 130 last 130 first 1@0 hafs 129 | 18: rows 105 last 105 first 1@8920 hafs 110 | 20: rows 134 last 134 first 1@9460 hafs 135
+7 qalun: من سورة البقرة، الآية ٦ القارئ الحصري (رواية قالون) إلى الآية ٦ ٧ ٨ ٩ ١٠ ١١ ١٢ ١٣ ١٤ ١٥ ١٦ (آخر الصفحة) ١٧ ١٨ ١٩ ٢٠ ٢١ ٢٢ ٢٣ ٢٤ ٢٥ ٢٦ ٢٧ ٢٨ ٢٩ ٣٠ ٣١ ٣٢ ٣٣ ٣٤ ٣٥ ٣٦ ٣٧ ٣٨ ٣٩ ٤٠ ٤١ ٤٢ ٤٣ ٤٤ ٤٥ ٤٦ ٤٧ ٤٨ ٤٩ ٥٠ ٥١ ٥٢ ٥٣ ٥٤ ٥٥ ٥٦ ٥٧ ٥٨ ٥٩ ٦٠ ٦١ ٦٢ ٦٣ ٦٤ ٦٥ ٦٦ ٦٧ ٦٨ 
+   270 | 2: rows 285 last 285 first 1@10380 hafs 286 | 3: rows 200 last 200 first 1@8650 hafs 200 | 5: rows 122 last 122 first 1@7290 hafs 120 | 8: rows 76 last 76 first 1@9090 hafs 75 | 9: rows 130 last 130 first 1@0 hafs 129 | 18: rows 105 last 105 first 1@6569 hafs 110 | 20: rows 134 last 134 first 1@235540 hafs 135
+7 duri_abi_amr: من سورة البقرة، الآية ٦ القارئ الحصري (رواية الدوري) إلى الآية ٦ ٧ ٨ ٩ ١٠ ١١ ١٢ ١٣ ١٤ ١٥ ١٦ (آخر الصفحة) ١٧ ١٨ ١٩ ٢٠ ٢١ ٢٢ ٢٣ ٢٤ ٢٥ ٢٦ ٢٧ ٢٨ ٢٩ ٣٠ ٣١ ٣٢ ٣٣ ٣٤ ٣٥ ٣٦ ٣٧ ٣٨ ٣٩ ٤٠ ٤١ ٤٢ ٤٣ ٤٤ ٤٥ ٤٦ ٤٧ ٤٨ ٤٩ ٥٠ ٥١ ٥٢ ٥٣ ٥٤ ٥٥ ٥٦ ٥٧ ٥٨ ٥٩ ٦٠ ٦١ ٦٢ ٦٣ ٦٤ ٦٥ ٦٦ ٦٧ ٦٨
+   269 | 2: rows 285 last 285 first 1@7657 hafs 286 | 3: rows 200 last 200 first 1@7420 hafs 200 | 5: rows 122 last 122 first 1@8990 hafs 120 | 8: rows 76 last 76 first 1@10080 hafs 75 | 9: rows 130 last 130 first 1@0 hafs 129 | 18: rows 105 last 105 first 1@9280 hafs 110 | 20: rows 134 last 134 first 1@9860 hafs 135
+7 shuba: من سورة البقرة، الآية ٦ القارئ الحذيفي (رواية شعبة) إلى الآية ٦ ٧ ٨ ٩ ١٠ ١١ ١٢ ١٣ ١٤ ١٥ ١٦ (آخر الصفحة) ١٧ ١٨ ١٩ ٢٠ ٢١ ٢٢ ٢٣ ٢٤ ٢٥ ٢٦ ٢٧ ٢٨ ٢٩ ٣٠ ٣١ ٣٢ ٣٣ ٣٤ ٣٥ ٣٦ ٣٧ ٣٨ ٣٩ ٤٠ ٤١ ٤٢ ٤٣ ٤٤ ٤٥ ٤٦ ٤٧ ٤٨ ٤٩ ٥٠ ٥١ ٥٢ ٥٣ ٥٤ ٥٥ ٥٦ ٥٧ ٥٨ ٥٩ ٦٠ ٦١ ٦٢ ٦٣ ٦٤ ٦٥ ٦٦ ٦٧ ٦٨ 
+   305 | 2: rows 286 last 286 first 1@6473 hafs 286 | 3: rows 200 last 200 first 1@6569 hafs 200 | 5: rows 120 last 120 first 1@6440 hafs 120 | 8: rows 75 last 75 first 1@7020 hafs 75 | 9: rows 129 last 129 first 1@0 hafs 129 | 18: rows 110 last 110 first 1@6953 hafs 110 | 20: rows 135 last 135 first 1@6170 hafs 135
+7 susi: من سورة البقرة، الآية ٦ القارئ عبد الرشيد صوفي (رواية السوسي) إلى الآية ٦ ٧ ٨ ٩ ١٠ ١١ ١٢ ١٣ ١٤ ١٥ ١٦ (آخر الصفحة) ١٧ ١٨ ١٩ ٢٠ ٢١ ٢٢ ٢٣ ٢٤ ٢٥ ٢٦ ٢٧ ٢٨ ٢٩ ٣٠ ٣١ ٣٢ ٣٣ ٣٤ ٣٥ ٣٦ ٣٧ ٣٨ ٣٩ ٤٠ ٤١ ٤٢ ٤٣ ٤٤ ٤٥ ٤٦ ٤٧ ٤٨ ٤٩ ٥٠ ٥١ ٥٢ ٥٣ ٥٤ ٥٥ ٥٦ ٥٧ ٥٨ ٥٩ ٦٠ ٦١ ٦٢ ٦٣ ٦٤ ٦٥
+   65 | 2: rows 285 last 285 first 1@3881 hafs 286 | 3: rows 200 last 200 first 1@3529 hafs 200 | 5: rows 122 last 122 first 1@3680 hafs 120 | 8: rows 76 last 76 first 1@3433 hafs 75 | 9: rows 130 last 130 first 1@0 hafs 129 | 18: rows 105 last 105 first 1@3520 hafs 110 | 20: rows 134 last 134 first 1@4470 hafs 135
+errors 
