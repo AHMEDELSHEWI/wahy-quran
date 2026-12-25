@@ -22,12 +22,12 @@ class Layer(nn.Module):
         a = F.scaled_dot_product_attention(sp(s.q(y)), sp(s.k(y)), sp(s.v(y)), attn_mask=m); x = x + s.o(a.transpose(1, 2).reshape(B, T, D)); y = s.n2(x); return x + s.f2(F.gelu(s.f1(y)))
 class Enc(nn.Module):
     def __init__(s, V=43, d=512, h=8, n=6):
-        super().__init__(); s.c1 = nn.Conv1d(80, d, 3, padding=1); s.c2 = nn.Conv1d(d, d, 3, stride=2, padding=1); s.pos = nn.Parameter(torch.zeros(1500, d), requires_grad=False); s.L = nn.ModuleList([Layer(d, h) for _ in range(n)]); s.ln = nn.LayerNorm(d); s.riw = nn.Embedding(2, d); s.head = nn.Linear(d, V)
+        super().__init__(); s.c1 = nn.Conv1d(80, d, 3, padding=1); s.c2 = nn.Conv1d(d, d, 3, stride=2, padding=1); s.pos = nn.Parameter(torch.zeros(1500, d), requires_grad=False); s.L = nn.ModuleList([Layer(d, h) for _ in range(n)]); s.ln = nn.LayerNorm(d); s.riw = nn.Embedding(2, d); s.head = nn.Linear(d, V); s.wh = nn.Linear(d, 1); nn.init.zeros_(s.wh.weight); nn.init.zeros_(s.wh.bias)
     def forward(s, mel, riw, lens=None):
         x = F.gelu(s.c1(mel)); x = F.gelu(s.c2(x)).transpose(1, 2); T = x.shape[1]; x = x + s.pos[:T]; m = None
         if lens is not None: m = (torch.arange(T)[None] < lens[:, None])[:, None, None, :]
         for l in s.L: x = l(x, m)
-        return F.log_softmax(s.head(s.ln(x) + s.riw(riw)[:, None]), -1)
+        x = s.ln(x); s.w = s.wh(x)[..., 0]; return F.log_softmax(s.head(x + s.riw(riw)[:, None]), -1)   # s.w: is the reader whispering here?
 def take(m, sd):
     keys = list(sd); find = lambda *e: next(k for k in keys if any(k.endswith(x) for x in e))
     g = lambda *e: sd[find(*e)]; N = {}
@@ -41,6 +41,7 @@ def take(m, sd):
     for w in ('weight', 'bias'): N['ln.' + w] = g('encoder.layer_norm.' + w, '.layer_norm.' + w); 
     print('heads', [k for k in keys if 'layers' not in k]); hk = [k for k in keys if 'phon' in k.lower() and k.endswith('weight')][0]; N['head.weight'] = sd[hk]; N['head.bias'] = sd[hk.replace('weight', 'bias')]
     rk = [k for k in keys if 'riw' in k.lower()][0]; N['riw.weight'] = sd[rk]
+    for w in ('weight', 'bias'): N['wh.' + w] = getattr(m.wh, w).data
     m.load_state_dict(N); return m
 
 # ---- features, the same as engine.js
@@ -145,10 +146,10 @@ def main():
         S.eval(); a = {}
         with torch.no_grad():
             for A, Y, R, ln, kd in V:
-                pt = T(logmel(A), R, ln); ps = S(logmel(Y), R, ln); pb = T(logmel(Y), R, ln)
+                pt = T(logmel(A), R, ln); ps = S(logmel(Y), R, ln); sw = S.w; pb = T(logmel(Y), R, ln)
                 for i, k in enumerate(kd):
-                    m = pt[i, :ln[i]].argmax(-1); nb = m > 0; q = a.setdefault(k, [0, 0, 0]); q[0] += int(nb.sum()); q[1] += int((ps[i, :ln[i]].argmax(-1) == m)[nb].sum()); q[2] += int((pb[i, :ln[i]].argmax(-1) == m)[nb].sum())
-        S.train(); return {k: (round(100 * v[1] / v[0], 1), round(100 * v[2] / v[0], 1)) for k, v in a.items()}
+                    m = pt[i, :ln[i]].argmax(-1); nb = m > 0; q = a.setdefault(k, [0, 0, 0, 0]); q[3] += int((sw[i, :ln[i]] > 0)[nb].sum()); q[0] += int(nb.sum()); q[1] += int((ps[i, :ln[i]].argmax(-1) == m)[nb].sum()); q[2] += int((pb[i, :ln[i]].argmax(-1) == m)[nb].sum())
+        S.train(); return {k: (round(100 * v[1] / v[0], 1), round(100 * v[2] / v[0], 1), 'said whisper', round(100 * v[3] / v[0], 1)) for k, v in a.items()}
     print('before', val(), flush=True); S.train()
     while True:
         el = (time.time() - t1) / 3600 / hours
@@ -157,7 +158,7 @@ def main():
         for g in opt.param_groups: g['lr'] = lr
         A, Y, R, ln, kd = batch(cl, ns, r, bs)
         with torch.no_grad(): pt = T(logmel(A), R, ln)
-        ps = S(logmel(Y), R, ln); M = (torch.arange(ps.shape[1])[None] < ln[:, None]).float(); nb = 1 - pt[..., 0].exp(); w = M * (0.25 + nb); kl = (pt.exp() * (pt - ps)).sum(-1); loss = (kl * w).sum() / w.sum(); opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(P, 1.0); opt.step(); n += 1
+        ps = S(logmel(Y), R, ln); M = (torch.arange(ps.shape[1])[None] < ln[:, None]).float(); nb = 1 - pt[..., 0].exp(); w = M * (0.25 + nb); kl = (pt.exp() * (pt - ps)).sum(-1); loss = (kl * w).sum() / w.sum(); hot = M * (nb > .5); wt = torch.tensor([float(k == 'whis') for k in kd])[:, None].expand_as(M); bce = (F.binary_cross_entropy_with_logits(S.w, wt, reduction='none') * hot).sum() / (hot.sum() + 1e-6); loss = loss + .05 * bce; opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(P, 1.0); opt.step(); n += 1
         dc = min(.998, (n + 1) / (n + 20))
         with torch.no_grad():
             for k, v in S.state_dict().items(): ema[k].lerp_(v, 1 - dc)
@@ -169,8 +170,8 @@ def main():
 def export(S):
     class X(nn.Module):
         def __init__(s): super().__init__(); s.m = S
-        def forward(s, mel, riwaya): return s.m(mel, riwaya)
-    f = OUT + '/hams-fp32.onnx'; torch.onnx.export(X(), (torch.randn(1, 80, 300), torch.zeros(1, dtype=torch.long)), f, input_names=['mel', 'riwaya'], output_names=['logprobs'], dynamic_axes={'mel': {0: 'b', 2: 't'}, 'riwaya': {0: 'b'}, 'logprobs': {0: 'b', 1: 'u'}}, opset_version=17, dynamo=False)
+        def forward(s, mel, riwaya): o = s.m(mel, riwaya); return o, s.m.w
+    f = OUT + '/hams-fp32.onnx'; torch.onnx.export(X(), (torch.randn(1, 80, 300), torch.zeros(1, dtype=torch.long)), f, input_names=['mel', 'riwaya'], output_names=['logprobs', 'whisper'], dynamic_axes={'mel': {0: 'b', 2: 't'}, 'riwaya': {0: 'b'}, 'logprobs': {0: 'b', 1: 'u'}, 'whisper': {0: 'b', 1: 'u'}}, opset_version=17, dynamo=False)
     from onnxruntime.quantization import quantize_dynamic, QuantType
     quantize_dynamic(f, OUT + '/hams-int8.onnx', weight_type=QuantType.QInt8, op_types_to_quantize=['MatMul', 'Gemm']); print(os.path.getsize(f), os.path.getsize(OUT + '/hams-int8.onnx'))
 main()

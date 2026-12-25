@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
       - run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1; mkdir -p out engine-lab/cache; export OUT=$PWD/out
           node -e "require('./engine-lab/lib').dl('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx','model-int8.onnx').then(()=>process.exit(0))"
