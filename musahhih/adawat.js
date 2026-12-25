@@ -364,7 +364,7 @@ function startListen(list,o){ stopListen(); try{ if(C().isLive()) C().stopLive()
     const cw=LW&&LW.a===T.a?LW.w:-1; if(w!==cw){ LW=w>=0?{a:T.a,w}:null; c.redraw(); } };
   me.raf=requestAnimationFrame(tick);
   // his recording is numbered by the rawi's own count: two of these ayat may be one ayah in it, which is heard once
-  const RW=new Map(), ownCount=async()=>{ if(isE) return; const L=[]; let s=0, z=0; for(const a of list){ let [x,y]=await c.cmp().rows(r[2],a.s,a.a); if(a.s!==s){ s=a.s; z=0; } if(y<=z) continue; if(x<=z) x=z+1; RW.set(a,[x,y]); z=y; L.push(a); } list=L; };
+  const RW=new Map(), ownCount=async()=>{ if(isE) return; const L=[]; let s=0, z=0; for(const a of list){ if(a.s===1&&a.a===1&&list.length>1&&(await c.cmp().rows(r[2],1,2))[0]===1) continue; let [x,y]=await c.cmp().rows(r[2],a.s,a.a); if(a.s!==s){ s=a.s; z=0; } if(y<=z) continue; if(x<=z) x=z+1; RW.set(a,[x,y]); z=y; L.push(a); } list=L; };
   const follow=a=>{ me.cur=a; me.tw=null; if(LW){ LW=null; } wordTimes(a,rid).then(W=>{ if(!me.stop&&me.cur===a&&W) me.tw={a,W}; });
     const nx=list[list.indexOf(a)+1]; if(nx) setTimeout(()=>{ if(!me.stop) wordTimes(nx,rid); },1500); };
   let pass=0, i=0, k=0;

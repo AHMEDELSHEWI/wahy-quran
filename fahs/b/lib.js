@@ -1,0 +1,13 @@
+const {chrome,sleep}=require('./cdp.js'),serve=require('./srv.js'),fs=require('fs'); fs.mkdirSync('out',{recursive:true});
+module.exports=async(o={})=>{ const PORT=o.port||8102; await serve(process.cwd(),PORT,o.srv||{}); const C=await chrome({port:PORT+900,w:o.w||384,h:o.h||785,dpr:o.dpr||2}); const U='http://127.0.0.1:'+PORT+'/musahhih/';
+ const J=(e,ms)=>C.js('__x('+JSON.stringify('('+e+')')+')',ms); const wait=async(e,ms=30000)=>{ const t=Date.now(); while(Date.now()-t<ms){ try{ if(await J(e)) return Date.now()-t+1; }catch(x){} await sleep(80); } return 0; };
+ fs.writeFileSync('musahhih/blank.html','<p>x</p>');
+ const open=async(S={},q='?nooff=1')=>{ await C.go(U+'blank.html'); await C.js(`(()=>{ localStorage.clear(); const S=${JSON.stringify({'mus.tapTold':'1',...S})}; for(const k in S) localStorage.setItem(k,S[k]); return 1; })()`); await C.go(U+q); return wait('ayat&&ayat.length>6000&&$("pimg")&&$("pimg").naturalWidth>0&&!$("pimg").style.opacity',60000); };
+ const ready=()=>wait('$("pimg")&&$("pimg").complete&&$("pimg").naturalWidth>0&&!$("pimg").style.opacity&&$("pimg").dataset.rk===Vec1405.rk(page)&&+$("pimg").dataset.p===page&&$("pimg").__v&&!TURN.g&&!TURN.w',20000);
+ let n=0; const shot=async nm=>C.shot(String(++n).padStart(2,'0')+'-'+nm);
+ const tap=async(x,y,ms=50)=>{ await C.cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]}); await sleep(ms); await C.cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}); };
+ const swipe=async(x,y,dx,ms=120)=>{ await C.cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]}); const k=6; for(let i=1;i<=k;i++){ await C.cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*i/k,y}]}); await sleep(ms/k); } await C.cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}); };
+ let bad=0; const ok=(c,t,x)=>{ if(!c) bad++; console.log((c?'ok   ':'FAIL ')+t+(x===undefined?'':' '+JSON.stringify(x))); };
+ const end=()=>{ console.log('LOGS '+(C.logs.slice(0,12).join('\n')||'none')); console.log('FAILED '+bad); process.exit(0); };
+ return {C,J,wait,open,ready,shot,tap,swipe,ok,end,sleep,U}; };
+module.exports.run=f=>f().catch(e=>{ console.log('ERR '+e.stack); process.exit(0); });

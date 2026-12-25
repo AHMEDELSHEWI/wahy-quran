@@ -538,6 +538,8 @@
       e.weight = Math.round(m * 10) / 10; e.check = Math.round(100 / (1 + Math.exp(Math.max(-9, Math.min(9, m))))) / 100;
       if (m < b[1]) { if (PIT && e.op !== 'insert' && m >= b[1] - 1.5) { let p = false; try { p = PIT(ay, e); } catch (x) {} if (p) out.push({ ...e, sev: 'yellow', pit: 1 }); } continue; }
       let red = m >= b[0] && !e.addSh && !e.brief && (!e.pair || m >= b[0] + 7);   // two neighbouring changes that only weigh enough together: with an echo or a fan the model makes such pairs up, so check, not wrong (listen lab, Dec 23)
+      // the thaa that ends its word («ٱلْغَيْظِ ۖ» 67:8) is written by the model as a daad with most of the approved sheikhs who stop on it (Dec 25: 13 of 20 recordings): check, not wrong
+      if (red && e.kind === 'letter' && /^ظ/.test(e.exp || '') && /^ض/.test(e.got || '') && /^[^\u0621-\u064A]*( |$)/.test(ay.u.slice(e.uth[0] + 1))) red = false;
       // a strong, whistled saad (al-Sufi's) is heard by the model as sheen; a learner rarely says sheen for saad or seen, so: check, not wrong
       if ((e.kind === 'tajweed' || e.kind === 'letter') && /[صس]/.test(e.exp || '') && /ش/.test(e.got || '') && !/ش/.test(e.exp || '')) red = false;
       if (e.kind === 'madd' && pace > 0 && idx.length) {
@@ -555,8 +557,10 @@
     // lengths the letters alone cannot show: a madd or a ghunnah held too short for this reader's pace
     if (pace > 0) {
       const start = []; { let s0 = 0; for (const g of groups) { start.push(s0); s0 += g.length; } }
+      // four sounds in a row beside it that were given next to no time (a fiftieth of a second for a letter): the text slipped over the sound there, and no length can be read from it
+      const thin = j => j >= 0 && j < groups.length && dur(j) <= 1.5 * groups[j].length, slipped = k => thin(k - 1) && thin(k - 2) && thin(k - 3) && thin(k - 4) || thin(k + 1) && thin(k + 2) && thin(k + 3) && thin(k + 4);
       for (const t of timedLengths(ay, tm)) {
-        if (t.last) continue;                                   // the last sound before a stop may be held as the reader likes
+        if (t.last || slipped(t.k)) continue;                                   // the last sound before a stop may be held as the reader likes
         const a = start[t.k], b = start[t.k] + groups[t.k].length, uth = [map[a], map[b - 1] + 1];
         if (out.some(e => e.uth && e.uth[0] < uth[1] && e.uth[1] > uth[0])) continue;
         const lo = Math.min(...t.allowed);
