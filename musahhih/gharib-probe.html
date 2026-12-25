@@ -4,7 +4,7 @@
 <script>/* A test page, not part of the program. ?m=stat counts; ?m=quiz&from=1&to=5 lists what the quiz shows; ?m=all&b=<book id>&from=&to= lists a book's entries */
 const ND2=x=>String(x||'').replace(/[\u0610-\u061A\u064B-\u065F\u0670]/g,'');
 const Q=new URLSearchParams(location.search), o=document.getElementById('o'), P=(k,d)=>Q.get(k)||d;
-(async()=>{ const m=await Gharib.load(), H=await (await fetch('data/hafs.json?v=2')).json(), ay=H.ayat; const from=+P('from',1), to=+P('to',114), mode=P('m','stat');
+(async()=>{ const m=(await Gharib.load()).all(), H=await (await fetch('data/hafs.json?v=2')).json(), ay=H.ayat; const from=+P('from',1), to=+P('to',114), mode=P('m','stat');
   const sk=t=>Gharib.norm(t).replace(/[اويءى\s]/g,'');
   const words=s=>{ const out=[], seen=new Set(), drop=[]; ay.filter(x=>x.s===s).forEach(x=>{ const A=sk(x.u), L0=m.get(s+':'+x.a)||[]; const ok=e=>{ const w=Gharib.norm(e.t).split(/\s+/).filter(Boolean); return w.length&&w.every(t=>A.includes(sk(t).replace(/^(وال|فال|بال|كال|ال|و|ف)/,'')||'#')); };
     const L=L0.filter(ok); L0.filter(e=>!ok(e)).forEach(e=>drop.push({a:x.a,e})); if(!L.length) return; const b0=L[0].b;

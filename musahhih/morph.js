@@ -93,11 +93,13 @@ const spaced=r=>r.split('').join(' ');
 const N={mara:['مرة واحدة','مرتين','مرات','مرة'],sura:['سورة واحدة','سورتين','سور','سورة'],sigha:['صيغة واحدة','صيغتين','صيغ','صيغة']};
 const cnt=(n,k)=>{ const w=N[k]; return n===1?w[0]:n===2?w[1]:(n%100>=3&&n%100<=10?AR(n)+' '+w[2]:AR(n)+' '+w[3]); };
 
+// ما في البطاقة: تُقرأ المدونة لها بجانب الصفحة لا فيها (far.js)، فلا تقف الشاشة على الهاتف الضعيف
+async function card0(k,wi,word){ const db=await load(), A=db.W.get(k), i=wordAt(A,wi,word); if(i<0) return null; const wd=A[i];
+  return {parts:describe(wd),root:wd.root,lem:wd.lem,rc:wd.root?(db.roots.get(rk(wd.root))||[]).length:0,lc:wd.lem?db.lems.get(wd.lem)||0:0}; }
 // بطاقة في نافذة الكلمة
 async function mount(el,a,wi,word){ if(!el) return; el.innerHTML='<div class="small">جارٍ تحميل التحليل الصرفي…</div>';
-  let db; try{ db=await load(); }catch(e){ el.innerHTML=''; return; } if(!el.isConnected) return;
-  const A=db.W.get(a.s+':'+a.a), i=wordAt(A,wi,word); if(i<0){ el.innerHTML=''; return; } const wd=A[i];
-  const parts=describe(wd), rc=wd.root?(db.roots.get(rk(wd.root))||[]).length:0, lc=wd.lem?db.lems.get(wd.lem)||0:0;
+  let wd=null; try{ const q=[a.s+':'+a.a,wi,word]; wd=await (DB||!window.Far?card0(...q):Far.ask('morph',q).catch(()=>card0(...q))); }catch(e){ el.innerHTML=''; return; } if(!el.isConnected) return;
+  if(!wd){ el.innerHTML=''; return; } const {parts,rc,lc}=wd;
   el.innerHTML='<div class="mrph" style="border:1px solid #cfe3d6;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fbfdfb">'
     +'<div style="font-weight:700;color:var(--green);margin-bottom:4px">التحليل الصرفي</div>'
     +'<div style="line-height:1.9">'+parts.map(esc).join('<br>')+'</div>'
@@ -118,5 +120,5 @@ function rootsFor(db,qs){ if(!sk(qs)) return null; if(db.roots.has(rk(qs))) retu
     return bare>L.reduce((s,x)=>s+x[1],0)?{lv:i,t,pos:POS[e.pos]||''}:{r:L.map(x=>x[0])}; }      // أكثرها بلا جذر: اسم علم أو حرف أو ضمير
   return null; }
 
-return {load,mount,open,rootsFor,LV,describe,ar,parse,rk,sk};
+return {load,mount,card0,open,rootsFor,LV,describe,ar,parse,rk,sk};
 })();

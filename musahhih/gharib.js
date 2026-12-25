@@ -102,9 +102,12 @@ window.Gharib = (() => {
   }
   function load() {
     if (IDX) return Promise.resolve(IDX); if (LOADING) return LOADING;
-    LOADING = raw().then(t => { const j = JSON.parse(t), BI = new Map(); VERSION = (j.license && j.license.version) || ''; const m = new Map();
-      for (const e of j.data || []) { const k = e.surah + ':' + e.ayah; let L = m.get(k) || []; for (const b of e.meanings || []) BI.set(b.book_info.id, b.book_info); for (const r of FIX.add || []) if (r[1] === k && BI.has(r[0])) L.push({ b: r[0], name: BI.get(r[0]).name, author: BI.get(r[0]).author, t: r[2], m: r[3] }); for (const b of e.meanings || []) for (const w of b.words || []) L.push(clean({ b: b.book_info.id, name: b.book_info.name, author: b.book_info.author, t: w.text, m: w.meaning }, k));
-        L = L.filter(x => x.m && x.h !== 2); L.sort((x, y) => ORDER.indexOf(x.b) - ORDER.indexOf(y.b)); m.set(k, L); }
+    // the entries of an ayah are set right when that ayah is first asked for (all of them at once held a weak phone for seconds)
+    LOADING = raw().then(t => { const j = JSON.parse(t), BI = new Map(), R = new Map(); VERSION = (j.license && j.license.version) || ''; const m = new Map(), get0 = m.get.bind(m);
+      for (const e of j.data || []) { const k = e.surah + ':' + e.ayah; if (!R.has(k)) R.set(k, []); R.get(k).push(e); for (const b of e.meanings || []) if (!BI.has(b.book_info.id)) BI.set(b.book_info.id, b.book_info); }
+      const make = k => { const E = R.get(k); R.delete(k); for (const e of E) { let L = get0(k) || []; for (const r of FIX.add || []) if (r[1] === k && BI.has(r[0])) L.push({ b: r[0], name: BI.get(r[0]).name, author: BI.get(r[0]).author, t: r[2], m: r[3] }); for (const b of e.meanings || []) for (const w of b.words || []) L.push(clean({ b: b.book_info.id, name: b.book_info.name, author: b.book_info.author, t: w.text, m: w.meaning }, k));
+        L = L.filter(x => x.m && x.h !== 2); L.sort((x, y) => ORDER.indexOf(x.b) - ORDER.indexOf(y.b)); m.set(k, L); } };
+      m.get = k => { if (R.has(k)) make(k); return get0(k); }; m.all = () => { for (const k of [...R.keys()]) make(k); return m; };
       IDX = m; return m; }).catch(e => { LOADING = null; throw e; });
     return LOADING;
   }
@@ -142,7 +145,8 @@ window.Gharib = (() => {
     return L.filter(hit);
   }
   // u = the ayah in the mushaf (when known): each entry is then titled with the mushaf's own words
-  async function forWord(s, a, word, u) { const m = await load(); let L = m.get(s + ':' + a) || []; if (u) L = L.map(e => { const t = inAyah(u, e.t); return t ? Object.assign({}, e, { t, x: 1 }) : e; });
+  const forWord = (...a) => IDX || !window.Far ? word0(...a) : Far.ask('word', a).catch(() => word0(...a));   // read beside the page (far.js); here only where that cannot be
+  async function word0(s, a, word, u) { const m = await load(); let L = m.get(s + ':' + a) || []; if (u) L = L.map(e => { const t = inAyah(u, e.t); return t ? Object.assign({}, e, { t, x: 1 }) : e; });
     const n = norm(word); return { hits: L.filter(e => e.x ? e.t.split(' ').some(x => norm(x) === n) : find([e], word).length), all: L }; }
   // the entries to learn and to be asked about in an ayah: the two books of set-out meanings, each entry found in the ayah itself
   function toAsk(k, u) { const L = ((IDX && IDX.get(k)) || []).filter(e => !e.h && (FIX.books.includes(e.b) || FIX.also.some(r => r[0] === e.b && r[1] === k && norm(e.t) === norm(r[2])))).map(e => Object.assign({}, e, { t0: e.t, t: inAyah(u, e.t) })).filter(e => e.t);
@@ -164,5 +168,5 @@ window.Gharib = (() => {
     for (const P of pools) { const C = P.filter(x => x !== w && x.m && !(x.s === w.s && x.a === w.a) && !clash(w, x)).map(x => [Math.abs(x.m.length - len) + Math.random() * 14, x]).sort((p, q) => p[0] - q[0]);
       for (const [, x] of C) { if (out.length === 3) return out; if (!out.some(o => clash(o, x))) out.push(x); } if (out.length === 3) return out; }
     return out; }
-  return { load, forWord, norm, locate, inAyah, toAsk, wrong, clash, sk, log: LOG, version: () => VERSION, ready: () => !!IDX };
+  return { load, forWord, word0, norm, locate, inAyah, toAsk, wrong, clash, sk, log: LOG, version: () => VERSION, ready: () => !!IDX };
 })();

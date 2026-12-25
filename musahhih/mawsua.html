@@ -92,9 +92,9 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
   <input type="search" id="q" placeholder="كلمة من الآية، أو رقم السورة والآية مثل ٢:٢٥٥">
   <div class="small" style="margin:6px 0">يكفي أن تكتب الكلمة بغير تشكيل.</div><div id="qr"></div></div></dialog>
 
-<script src="rasm.js?v=2"></script><script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script>
-<script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=8"></script>
-<script src="pageturn.js?v=5"></script><script src="tafscan.js?v=118"></script><script src="ihalat.js?v=8"></script>
+<script src="hafs.js?v=1"></script><script src="rasm.js?v=3"></script><script src="mutashabih.js?v=5"></script><script src="surahkeys.js?v=3"></script>
+<script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=9"></script>
+<script src="pageturn.js?v=6"></script><script src="tafscan.js?v=119"></script><script src="ihalat.js?v=8"></script>
 <script src="bridges.js?v=10"></script><script src="tafsir.js?v=12"></script>
 <script src="cutter.js?v=86"></script>
 <script src="tarifi.js?v=6"></script>
@@ -153,7 +153,7 @@ const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON(
   PUB=PubReadings.make({JamCore,jam,mutun:{},ayah:(s,x)=>{ const i=idx[s+':'+x]; return i==null?null:D.ayat[i]; },suraName:s=>D.names[s-1]}); if(D) qirFill(); })().catch(e=>{ PUBQ=null; return farshGet(); }));
 
 async function boot(){
-  try{ [D,META]=await Promise.all([getJSON('data/hafs.json?v=3'),getJSON('data/meta.json?v=1')]); }
+  try{ [D,META]=await Promise.all([Hafs.load(),getJSON('data/meta.json?v=1')]); }
   catch(e){ $('main').innerHTML='<div class="load">تعذّر فتح نص المصحف. تحقّق من الاتصال ثم أعد فتح الصفحة.</div>'; return; }
   D.ayat.forEach((a,i)=>idx[a.s+':'+a.a]=i); TafScan.use(D);
   Mutashabih.build(D.ayat); { const FX={'ابراهيم':'إبراهيم','الانسان':'الإنسان','الإنفطار':'الانفطار','الإنشقاق':'الانشقاق'}; D.names=D.names.map(n=>FX[n]||n); } if(window.SurahKeys){ SurahKeys.setNames(D.names); SurahKeys.load().then(()=>mutFill()); }

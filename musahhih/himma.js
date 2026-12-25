@@ -56,7 +56,7 @@ const Himma=(()=>{
 
   // ---------- ranges: surah, juz, hizb ----------
   let META=null, metaR; const metaP=new Promise(r=>metaR=r), metaGet=n=>fetch('data/meta.json?v=1').then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ META=j; metaR(j); }).catch(()=>{ if(n) setTimeout(()=>metaGet(n-1),4000); }); metaGet(5); addEventListener('online',()=>{ if(!META) metaGet(2); });
-  const surahRange=s=>{ let a=-1,b=-1; for(let i=0;i<N;i++){ if(C.ayat[i].s===s){ if(a<0) a=i; b=i; } else if(a>=0) break; } return [a,b]; };
+  const SRG=new Map(), surahRange=s=>{ let r=SRG.get(s); if(!r){ r=surahRange0(s); if(r[1]>=0) SRG.set(s,r); } return r.slice(); }, surahRange0=s=>{ let a=-1,b=-1; for(let i=0;i<N;i++){ if(C.ayat[i].s===s){ if(a<0) a=i; b=i; } else if(a>=0) break; } return [a,b]; };
   function range(kind,from,to){ if(kind==='surah'){ const A=surahRange(from), B=surahRange(to||from); return [A[0],B[1]]; }
     if(kind==='all') return [0,N-1];
     const st=META&&(kind==='juz'?META.juz:META.hizb); if(!st) return [0,-1]; const n=st.length; return [st[from-1]-1,(to<n?st[to]-1:N)-1]; }

@@ -3,7 +3,7 @@
 <script>/* A test page, not part of the program: the corrected word meanings as the questions use them. ?js=gharib-new.js tries a file before it goes live */
 const Q=new URLSearchParams(location.search), P=(k,d)=>Q.get(k)||d; document.write('<script src="'+P('fx','gharib-fix.js').replace(/[^\w.-]/g,'')+'?r='+P('r','0')+'"><\/script><script src="'+P('js','gharib.js').replace(/[^\w.-]/g,'')+'?r='+P('r','0')+'"><\/script>');</script>
 <script>
-(async()=>{ const o=document.getElementById('o'), T=[], m=await Gharib.load(), H=await (await fetch('data/hafs.json?v=2')).json(), ay=H.ayat, mode=P('m','stat'), from=+P('from',1), to=+P('to',114), G=Gharib, BK={491:'س',1424:'م',208:'ج',327:'ه'};
+(async()=>{ const o=document.getElementById('o'), T=[], m=(await Gharib.load()).all(), H=await (await fetch('data/hafs.json?v=2')).json(), ay=H.ayat, mode=P('m','stat'), from=+P('from',1), to=+P('to',114), G=Gharib, BK={491:'س',1424:'م',208:'ج',327:'ه'};
   const ask=s=>{ const seen=new Set(), out=[]; ay.filter(x=>x.s===s).forEach(x=>G.toAsk(s+':'+x.a,x.u).forEach(e=>{ const k=G.norm(e.t); if(seen.has(k)) return; seen.add(k); out.push({s,a:x.a,t:e.t,t0:e.t0,m:e.m,b:e.b}); })); return out; };
   if(mode==='stat'){ const A=[]; for(let s=1;s<=114;s++) A.push(ask(s)); const all=A.flat(), c={}; all.forEach(w=>c[w.b]=(c[w.b]||0)+1); T.push('asked '+all.length+' '+JSON.stringify(c)); T.push('few '+A.map((x,i)=>[i+1,x.length]).filter(x=>x[1]<8).map(x=>x.join(':')).join(' '));
     T.push('longest '+all.map(w=>w.m.length).sort((x,y)=>y-x).slice(0,12).join(' ')+' over200 '+all.filter(w=>w.m.length>200).map(w=>w.s+':'+w.a).join(' '));

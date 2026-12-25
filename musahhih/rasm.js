@@ -27,7 +27,9 @@
 
   // ---------- ما يُعرض بخط المصحف يُكتب بترميزه ----------
   const BACK = new Map(); let D = null;
-  const fam = el => D.defaultView.getComputedStyle(el).fontFamily.replace(/^["']/, ''), OWN = /^(kf|kfgqpc|riw|r5|qcf|uthm)/i;   // OWN: خطوط المجمع الأخرى، ونصها بترميزها من أصله
+  // a status line that is written again and again keeps its font: asking the browser for it each time made it work out the page's styles anew (6 of every 123 s of a recitation on a slow phone)
+  const FAMS = new WeakMap(), fam = el => { const t = performance.now(), h = FAMS.get(el); if (h && t - h.t < 3000 && h.c === el.className && h.p === el.parentElement && h.s === el.getAttribute('style')) return h.f;
+    const f = D.defaultView.getComputedStyle(el).fontFamily.replace(/^["']/, ''); FAMS.set(el, { t, f, c: el.className, p: el.parentElement, s: el.getAttribute('style') }); return f; }, OWN = /^(kf|kfgqpc|riw|r5|qcf|uthm)/i;   // OWN: خطوط المجمع الأخرى، ونصها بترميزها من أصله
   // الكلمة وسط كلام البرنامج بخطه العام: ميم التنوين هناك اصطلاح ترميز، فلا تُرسم تحته
   const ui = s => s.replace(/([\u064B-\u064D]\u0651?)[\u06E2\u06ED]/g, '$1');
   function text(n) { const v = n.data; if (!v || !NEED.test(v)) return; const p = n.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.tagName)) return;

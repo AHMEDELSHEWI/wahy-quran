@@ -224,6 +224,7 @@ window.RiwX = (() => {
   // put this reader's sounds into the ayat (u, the mushaf text, stays as it is)
   function apply(key, ayat) {
     curKey = P[key] ? key : 'hafs'; if (asb()) faGet();
+    if (!orig && curKey === 'hafs') { Engine.setMadd(maddOf(curKey)); return 0; }   // the text is Hafs's as it came: nothing to lay in, and the long lists of the ayat stay packed (hafs.js)
     if (!orig) { orig = new Map(); for (const a of ayat) if (a.p) orig.set(a, { p: a.p, m: a.m, r: a.r }); }
     let n = 0;
     for (const a of ayat) { const o = orig.get(a); if (!o) continue; Object.assign(a, o); delete a.spots; delete a.fs;

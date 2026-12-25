@@ -10,14 +10,16 @@ window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWo
   let U=null, W=null, J={}, lines=[], shown='', offerN=0, busy=false, tried=0, tm=0, last='', tw=0, twice=false;
   function box(){ if(W) return W; const st=document.createElement('style'), S='env(safe-area-inset-bottom,0px)';
     st.textContent='#jdW{position:fixed;left:0;right:0;bottom:0;height:calc(44px + '+S+');padding:0 10px '+S+';z-index:26;box-sizing:border-box;background:#fff;color:#17402b;display:none;align-items:center;gap:8px;font-size:16.5px;line-height:1.3;font-weight:600}'
-      +'body.ui2.imm.calm:not(.live):not(.lsn):not(.asOn):not(.jamon)>#jdW:not([hidden]){display:flex}body:has(#phW:not([hidden]),#mutbox:not([hidden]),#micSay:not([hidden]),#fthB:not([hidden]))>#jdW{display:none!important}'
+      +'body.ui2.imm.calm:not(.live):not(.lsn):not(.asOn):not(.jamon)>#jdW:not([hidden]){display:flex}#jdW[data-cov]{display:none!important}'
       +'#jdW>span{flex:1;min-width:0;white-space:normal;display:block}#jdW.ln>span{text-align:center;font-size:15.5px}#jdW button{flex:none;height:38px;min-height:0;margin:0;padding:0 14px;border-radius:19px;font-size:16px;font-weight:700;white-space:nowrap;font-family:inherit}#jdW .y{border:0;background:#1f5f35;color:#fff}#jdW .n{border:0;background:none;color:#44564b;padding:0 8px}'
       +'@media(max-width:350px){#jdW{font-size:15px;gap:4px}#jdW button{font-size:15px;padding:0 10px}}'; document.head.append(st);
     W=document.createElement('div'); W.id='jdW'; W.hidden=true; W.setAttribute('role','status'); document.body.append(W); return W; }
+  // another line stands in the same place: the strip waits. Looked at only while the strip is up: the rule «body:has(…)» that did this made the browser work out the whole page's styles anew at every word written anywhere, all through a recitation
+  let cv=0; const cover=()=>{ const on=['phW','mutbox','micSay','fthB'].some(i=>{ const e=document.getElementById(i); return e&&!e.hidden; }); if(on) W.dataset.cov='1'; else delete W.dataset.cov; };
   const vis=()=>!!W&&!W.hidden&&W.getClientRects().length>0;
-  function hide(){ shown=''; clearTimeout(tm); if(W){ W.hidden=true; W.className=''; W.textContent=''; } }
+  function hide(){ clearInterval(cv); shown=''; clearTimeout(tm); if(W){ W.hidden=true; W.className=''; W.textContent=''; } }
   function put(kind,text,btns){ box(); shown=kind; W.className=kind==='line'?'ln':''; W.textContent=''; const s=document.createElement('span'); s.textContent=text; W.append(s);
-    for(const [cls,t,f] of btns||[]){ const b=document.createElement('button'); b.className=cls; b.textContent=t; b.onclick=e=>{ e.stopPropagation(); f(); }; W.append(b); } W.hidden=false; }
+    for(const [cls,t,f] of btns||[]){ const b=document.createElement('button'); b.className=cls; b.textContent=t; b.onclick=e=>{ e.stopPropagation(); f(); }; W.append(b); } cover(); clearInterval(cv); cv=setInterval(cover,250); W.hidden=false; }
   // ---- one line of what is new: it leaves at a touch anywhere, or after a quarter of a minute on the screen
   function next(){ if(shown||busy) return; const l=lines[0];
     if(l){ put('line',l.t); const t0=Date.now(); let on=0; const beat=()=>{ if(shown!=='line') return; if(vis()&&document.visibilityState==='visible'){ on+=500; if(on===1500&&l.seen) l.seen(); } if(on>=15000) return gone(); tm=setTimeout(beat,500); }; tm=setTimeout(beat,500); return; }

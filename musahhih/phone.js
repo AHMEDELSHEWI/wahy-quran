@@ -114,6 +114,8 @@ let TOLDF=false; function full(eng){ if(TOLDF) return; TOLDF=true; note(eng?'ل�
 function askRoom(){ if(!tight()||LSg('mus.saveAll')) return; clearTimeout(stripT); strip('<span class="pht">المساحة الباقية في هاتفك قليلة. أأحفظ المصحف كله للعمل دون إنترنت؟ يحتاج نحو ٥٠ ميغابايت.</span><div class="phbtn"><button class="go phmain" data-r="1">احفظه كله</button><button class="go" data-r="0">ما أفتحه فقط</button></div>');
   W.onclick=e=>{ const b=e.target.closest('[data-r]'); if(!b) return; LSs('mus.saveAll',b.dataset.r); strip(''); W.onclick=null; }; }
 setTimeout(()=>{ if(!(window.MusEng&&MusEng.info().live)) askRoom(); },12000);
+// a phone short of memory or of room keeps the program's large files pressed (sw.js): less room, and a moment more when one is opened
+setTimeout(()=>{ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(c&&(little()||ROOM!=null&&ROOM<600)) c.postMessage({t:'pack'}); },20000);
 // two engines: only a phone with room and speed to spare
 const strong=()=>Q.get('ear2')?Q.get('ear2')==='1':(navigator.hardwareConcurrency||0)>=6&&(navigator.deviceMemory||0)>=8&&RATE>0&&RATE<0.3;
 // he reads faster than the phone follows: said once

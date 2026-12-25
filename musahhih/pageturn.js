@@ -123,9 +123,10 @@ const pix=(()=>{ const STORE='pages-v1', LSK='mus.ia', NF=new Set(); let K={}; t
   // the first glimpse of the page he is on: the archive's image service answers sooner with a lighter picture of the same size (about a third of the bytes); the full one takes its place
   const NG=new Map(); function first(q,l,r){ if((NG.get(q.i)||0)>1) return Promise.reject(0); const ac=new AbortController(), T=setTimeout(()=>ac.abort(),12000); return fetch(iiif(q,l,r),{mode:'cors',credentials:'omit',signal:ac.signal}).then(x=>{ if(!x.ok) throw new Error('http '+x.status); NG.delete(q.i); return x.blob(); }).catch(e=>{ NG.set(q.i,(NG.get(q.i)||0)+1); throw e; }).finally(()=>clearTimeout(T)); }
   const VIEW=/&ext=jpg&reduce=[1-4]$|&drawn=\d+$|\/iiif\/2\/.*\/full\/pct:/;
+  const slim=()=>!!(window.Phone&&Phone.tight&&Phone.tight());
   async function room(c,n){ const L=(await c.keys()).filter(x=>VIEW.test(x.url)); for(const x of L.slice(0,n)) await c.delete(x); return L.length; }
   async function save(k,b){ const c=await store(); if(!c) return; const put=()=>c.put(k,new Response(b,{headers:{'content-type':b.type||'image/jpeg','content-length':String(b.size)}})); try{ await put(); }catch(e){ try{ if(await room(c,60)) await put(); }catch(e2){} }
-    if(++puts%80===0){ const L=(await c.keys()).filter(x=>VIEW.test(x.url)); for(const x of L.slice(0,Math.max(0,L.length-2000))) await c.delete(x); } }   // (the oldest go first)
+    if(++puts%(slim()?20:80)===0){ const L=(await c.keys()).filter(x=>VIEW.test(x.url)); for(const x of L.slice(0,Math.max(0,L.length-(slim()?250:2000)))) await c.delete(x); } }   // (the oldest go first; on a phone short of room far fewer are kept)
   // ---- the book's own PDF on this device ----
   const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/'+(Promise.withResolvers&&URL.parse?'':'legacy/')+'build/'; let ENG=null;
   // (one reader of PDF files for the whole program, opened once: each window had its own, begun anew. It is handed to every file by name, so that closing one file never closes the others)
@@ -146,7 +147,7 @@ const pix=(()=>{ const STORE='pages-v1', LSK='mus.ia', NF=new Set(); let K={}; t
   const DQ=[]; let drawing=0; const step=async()=>{ if(drawing) return; drawing=1; while(DQ.length){ DQ.sort((a,b)=>a.pri-b.pri); const t=DQ.shift(); try{ t.ok(await t.f()); }catch(e){ t.no(e); } } drawing=0; };
   const drawAt=(d,n,w,pri)=>{ let t; const p=new Promise((ok,no)=>{ t={pri,ok,no,f:async()=>{ const g=await d.getPage(n), v0=g.getViewport({scale:1}), sc=Math.min(w/v0.width,Math.sqrt(16e6/(v0.width*v0.height))), vp=g.getViewport({scale:sc}), c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height); await g.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; g.cleanup(); return c; }}; DQ.push(t); step(); }); p.first=()=>{ t.pri=0; }; return p; };
   // ---- the whole file, kept in the background while he reads: then every page of the book opens from the device, also without a connection ----
-  const SV=new Set(); async function save1(q,title){ if(!q.f||!q.f[1]||!q.n||q.bad||SV.has(q)||!navigator.onLine||dear()) return; SV.add(q); const z=q.f[1];
+  const SV=new Set(); async function save1(q,title){ if(!q.f||!q.f[1]||!q.n||q.bad||SV.has(q)||!navigator.onLine||dear()||slim()) return; SV.add(q); const z=q.f[1];
     if(LIB){ if(libKey(q)) return; try{ if(z<3e8&&+LIB.free()>z+1.5e9) LIB.start('f'+z,q.i+'/'+q.f[0],title); }catch(e){} return; }
     if(z>6e7||(net.effectiveType&&net.effectiveType!=='4g')) return; const c=await store(); if(!c||await c.match(corsU(q)).catch(()=>1)) return; try{ const e=await navigator.storage.estimate(); if(e.quota-e.usage<z*5) return; }catch(e){}
     try{ const r=await fetch(corsU(q),{mode:'cors',credentials:'omit',priority:'low'}); if(!r.ok) throw 0; const b=await r.blob(); if(b.size===z){ await c.put(corsU(q),new Response(b,{headers:{'content-type':'application/pdf'}})); if(q._no) q._no=0; await own(q); } }catch(e){ SV.delete(q); } }

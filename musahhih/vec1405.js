@@ -30,8 +30,9 @@
     if(inn==null) return g.R={ring:'',num:g.d,disc:''}; const q=g.B[inn], cx=(q[0]+q[2])/2, cy=(q[1]+q[3])/2, r=(q[2]-q[0])/2, rs=[], ns=[]; g.B.forEach((b,i)=>{ const X=(b[0]+b[2])/2-cx, Y=(b[1]+b[3])/2-cy; (big.indexOf(i)<0&&Math.hypot(X,Y)<r*0.8?ns:rs).push(contour(g.C[i])); });
     let nb=null; g.B.forEach((b,i)=>{ if(big.indexOf(i)<0&&Math.hypot((b[0]+b[2])/2-cx,(b[1]+b[3])/2-cy)<r*0.8) nb=nb?[Math.min(nb[0],b[0]),Math.min(nb[1],b[1]),Math.max(nb[2],b[2]),Math.max(nb[3],b[3])]:b.slice(); });
     return g.R={ring:rs.join(''),num:ns.join(''),disc:contour(g.C[inn]),c:[cx,cy,r],nb}; }
+  const LOW=typeof navigator!=='undefined'&&navigator.deviceMemory<=2;   // a phone of little memory keeps the pages beside him, not twenty
   const M=new Map(); let NM=null; const ART={};
-  const keepOne=(k,f)=>{ let e=M.get(k); if(!e){ e={p:f()}; e.p.then(v=>{ e.v=v; },()=>M.delete(k)); M.set(k,e); if(M.size>22) for(const q of M.keys()){ if(q!==k){ M.delete(q); break; } } } return e; };
+  const keepOne=(k,f)=>{ let e=M.get(k); if(!e){ e={p:f()}; e.p.then(v=>{ e.v=v; },()=>M.delete(k)); M.set(k,e); if(M.size>(LOW?8:22)) for(const q of M.keys()){ if(q!==k){ M.delete(q); break; } } } return e; };
   const load=p=>keepOne(p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse).then(o=>as1405(p,o)).then(o=>VecRiw?VecRiw(p,o,load0):o)).p, load0=p=>keepOne('h'+p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse).then(o=>as1405(p,o))).p;
   // the one place the page fonts part from the print of 1405 (found by laying all 604 pages over it): the sign of sajda in Sad 24 opens the line after «وأناب»
   const as1405=(p,o)=>{ if(p===454){ const a=o.L[10], b=o.L[11]; if(a[a.length-1][1]==='j') b.unshift(a.pop()); } return o; };
@@ -112,7 +113,7 @@
   const U=new Map(), key=(p,r,b)=>p+':'+(r?r.toFixed(3):'0')+(b?':b':'');
   function pic(p,ratio,bare){ const k=key(p,ratio,bare); let e=U.get(k); if(!e){ e={p}; e.q=page(p,ratio,bare).then(async o=>{ const u=URL.createObjectURL(new Blob([o.svg],{type:'image/svg+xml'})), im=new Image(); im.src=u; try{ await im.decode(); }catch(x){} delete o.svg; return e.v={url:u,im,W:o.W,H:Math.round(o.H),rows:o.rows,items:spots(o),o}; }); e.q.catch(()=>U.delete(k)); U.set(k,e); } return e.q; }
   const ready=(p,ratio,bare)=>{ const e=U.get(key(p,ratio,bare)); return e&&e.v||null; };
-  function trim(p,shown){ for(const [k,e] of U) if(e.v&&Math.abs(e.p-p)>3&&e.v.url!==shown){ URL.revokeObjectURL(e.v.url); U.delete(k); } }
+  function trim(p,shown){ for(const [k,e] of U) if(e.v&&Math.abs(e.p-p)>(LOW?2:3)&&e.v.url!==shown){ URL.revokeObjectURL(e.v.url); U.delete(k); } }
   async function words(s,a,p){ const {L,G}=await load(p), o=[]; for(const l of L) if(Array.isArray(l[0])) for(const g of l) if(g[2]===s&&g[3]===a){ const q=G[g[0]]; o.push({kind:g[1],w:g[4],adv:q.adv,b:q.b,d:q.d,ring:g[1]==='n'?ring(q):null}); } return o; }
   // the volume's own front leaves, before page 1 (his ask, Dec 21: every mushaf with its cover): 0 the binding, 1 the title page, 2 the leaf before
   // al-Fatiha; pictures of the printed volume on the Internet Archive (item mushaf_madinah_tercetak), never copied here
