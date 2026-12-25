@@ -690,6 +690,7 @@
   // heard after it, so a word that is still being spoken is never marked wrong.
   // the surahs that open with separate letters
   const OPENS = new Set([2, 3, 7, 10, 11, 12, 13, 14, 15, 19, 20, 26, 27, 28, 29, 30, 31, 32, 36, 38, 40, 41, 42, 43, 44, 45, 46, 50, 68]);
+  const NEARL = ['صس', 'سش', 'سثز', 'زذ', 'ذدظ', 'ذث', 'ضظ', 'ضد', 'طت', 'طد', 'تد', 'تث', 'قك', 'قغ', 'غخ', 'خح', 'حه', 'حع', 'عء', 'هء', 'يتن', 'وف'];
   class Tracker {
     constructor(o) {
       this.ayat = o.ayat; this.vocab = o.vocab; this.run = o.run; this.loc = o.locator || null; this.prior = o.prior ?? null;
@@ -771,8 +772,8 @@
       far.push(dist(G, j => Math.abs(j - b) <= 4)); if (this.ai > 0 && this.ayat[this.ai - 1].s === this.ayat[this.ai].s) far.push(dist(this.info(this.ai - 1).G, () => false));
       return [own, Math.min(...far)];
     }
-    // the kinds that can be told at once
-    plain(e) { return e.kind === 'haraka' && !e.sila || (e.kind === 'letter' && e.op === 'replace' && !e.addSh); }
+    // the kinds that can be told at once. Of the letters, only those a tongue does put one for the other: the rest were nearly all the model's own slips in a cut piece of sound (lab, Dec 25: 9 false of 9)
+    plain(e) { return e.kind === 'haraka' && !e.sila || (e.kind === 'letter' && e.op === 'replace' && !e.addSh && NEARL.some(x => x.includes((e.exp || '')[0]) && x.includes((e.got || '')[0]))); }
     letters(ai) { const a = this.ayat[ai]; return !!a && OPENS.has(a.s) && (a.a === 1 || a.s === 42 && a.a === 2) && this.info(ai).word.filter(w => w === 0).length >= 5; }
     // the place was left before it was sure: what was kept there was not said there
     unsaid() { const L = [...this.held, ...this.wait]; if (L.length) this.left = L; for (const [ai, w] of L) { const h = this.saidW.get(this.key(ai)); if (h) h.delete(w); } if (this.held.length) this.saidT = Math.min(this.saidT, this.sure); if (this.wait.length) this.saidT = Math.min(this.saidT, this.sureW); this.held = []; this.wait = []; this.same = this.doubt = 0; }
@@ -1096,5 +1097,5 @@
       for (const e of v) if (e.sev === 'red' && e.uth && !w.some(x => x.uth && (x.sev === 'red' || (long && e.kind === 'madd')) && x.uth[0] <= e.uth[1] + 1 && x.uth[1] >= e.uth[0] - 1)) { e.sev = 'yellow'; e.once = 1; } }
     return v;
   }
-  root.Engine = { VERSION: 41, sure, stretch, hearAgain, passes, pickPasses, onePass, look, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 42, sure, stretch, hearAgain, passes, pickPasses, onePass, look, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
