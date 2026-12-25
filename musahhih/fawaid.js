@@ -137,8 +137,8 @@ function failed(b,t,again,back){ b.innerHTML='<div class="small">'+t+' تأكد 
 // =====================================================================
 // ٢) خطة الحفظ والمراجعة
 // =====================================================================
-const hst=()=>LS.get('mus.hifz',{plans:[],cur:null});
-const hsave=s=>LS.set('mus.hifz',s);
+const hst=()=>{ const s=LS.get('mus.hifz',null); return s&&Array.isArray(s.plans)?s:{plans:[],cur:null}; };
+const hsave=s=>{ const t=JSON.stringify(s); try{ window.Keep?Keep.put('mus.hifz',t):localStorage.setItem('mus.hifz',t); }catch(e){} };
 const PCS=new Map();
 function pieces(P){ const pk=[P.from,P.to,P.dir,P.unit,P.amt].join(); if(PCS.has(pk)) return PCS.get(pk); const x=pieces0(P); if(x.length){ if(PCS.size>12) PCS.clear(); PCS.set(pk,x); } return x; }
 function pieces0(P){ const c=C(), A=c.ayat(); const ss=[]; for(let s=P.from;s<=P.to;s++) ss.push(s); if(P.dir==='b') ss.reverse();
@@ -159,7 +159,8 @@ function pieces0(P){ const c=C(), A=c.ayat(); const ss=[]; for(let s=P.from;s<=P
     else if(P.amt%1){ let cur=[],n=0; byP.forEach(o=>{ const H=cut(o.g,2); H.forEach(h=>{ cur=cur.concat(h); n+=1/H.length; if(n>=P.amt-0.01){ segs.push(cur); cur=[]; n=0; } }); }); if(cur.length) segs.push(cur); }
     else { let cur=[],n=0; byP.forEach(o=>{ cur=cur.concat(o.g); n++; if(n>=P.amt){ segs.push(cur); cur=[]; n=0; } }); if(cur.length) segs.push(cur); } }
   return segs.map(g=>({s:g[0].s,a1:g[0].a,s2:g[g.length-1].s,a2:g[g.length-1].a,pg:c.pageOf(g[0]),n:g.length,A:g})); }
-const segTxt=g=>(g.s2&&g.s2!==g.s?'من سورة '+sname(g.s)+' الآية '+AR(g.a1)+' إلى سورة '+sname(g.s2)+' الآية '+AR(g.a2):'سورة '+sname(g.s)+' '+(g.a1===g.a2?'الآية '+AR(g.a1):'من الآية '+AR(g.a1)+' إلى '+AR(g.a2)))+'، صفحة '+AR(g.pg);
+// the numbers are those of the mushaf on the screen (index.html, AYN)
+const segTxt=g=>{ const c=C(), I=c.idx&&c.idx()||{}, nn=(s,a,w)=>{ const x=I[s+':'+a]; return x&&c.num?c.num(x,w):a; }, n1=nn(g.s,g.a1,0), n2=nn(g.s2||g.s,g.a2); return (g.s2&&g.s2!==g.s?'من سورة '+sname(g.s)+' الآية '+AR(n1)+' إلى سورة '+sname(g.s2)+' الآية '+AR(n2):'سورة '+sname(g.s)+' '+(n1===n2?'الآية '+AR(n1):'من الآية '+AR(n1)+' إلى '+AR(n2)))+'، صفحة '+AR(g.pg); };
 function isStudy(P,ds){ return P.days.includes(parseD(ds).getDay())&&!(P.skip||[]).includes(ds); }
 function schedule(P,segs){ // تاريخ كل حصة باقية: تبدأ من اليوم (أو من تاريخ البدء)، في أيام الحفظ وحدها، وما فات يُعاد توزيعه تلقائيًا
   const D0=new Set(P.done.map(x=>x.i)), out=[]; let d=parseD(P.start>today()?P.start:today());
@@ -223,7 +224,7 @@ function openPlan(){ const d=dialog('fwPlan','خطة الحفظ والمراجع
   let P=s.plans.find(x=>x.id===s.cur)||s.plans[0];
   if(!P){ planForm(b,null,newPlan); return; }
   const segs=pieces(P), sch=schedule(P,segs), c=C(); const D0=new Set(P.done.map(x=>x.i)), kn=P.done.length; let k=0; while(D0.has(k)) k++;
-  const ayDone=P.done.reduce((t,x)=>t+((segs[x.i]||{}).n||0),0), ayAll=segs.reduce((t,g)=>t+g.n,0), pct=ayAll?Math.round(100*ayDone/ayAll):0;
+  const ayDone=P.done.reduce((t,x)=>t+((segs[x.i]||{}).n||0),0), ayAll=segs.reduce((t,g)=>t+g.n,0), pct=ayAll?Math.floor(100*ayDone/ayAll):0;
   const tdy=today(), doneToday=P.done.filter(x=>x.d===tdy), study=isStudy(P,tdy), started=P.start<=tdy;
   let h='<div class="row" style="margin:0 0 4px"><b style="font-size:19px;color:var(--green);flex:1">'+esc(P.name)+'</b>'+(s.plans.length>1?'<select id="hpSel" style="max-width:48%">'+s.plans.map(x=>'<option value="'+x.id+'"'+(x.id===P.id?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>':'')+'</div>'
     +'<div class="bar"><i style="width:'+pct+'%"></i></div><div class="small">'+(kn?'حفظت '+cnt(ayDone,'aya',1)+' من '+AR(ayAll)+' ('+AR(pct)+'٪)، وأنهيت '+cnt(kn,'hissa',1)+' من '+AR(segs.length)+'.':'في الخطة '+cnt(segs.length,'hissa')+'، فيها '+cnt(ayAll,'aya')+'.')+((P.skip||[]).length?' وأجّلت '+cnt(P.skip.length,'hissa',1)+'.':'')
