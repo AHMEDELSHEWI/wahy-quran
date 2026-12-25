@@ -1,0 +1,17 @@
+engine there 1941
+
+hafs|ea:Husary_128kbps:36:1-83|36:1-83|step=2,wait=2400
+  ok   riwaya "hafs"
+  took 462.6 s for 1421.3 s speed 0.0747446114317713 {
+  sec: 1421.3333333333333,
+  ms: 454331.80000000005,
+  found: 0,
+  whole: false
+} at first track 3705 page 440
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 1421, 23460551, 'audio/x-m4a' ]
+
+FAILED: 0
