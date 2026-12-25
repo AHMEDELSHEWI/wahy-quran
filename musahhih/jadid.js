@@ -29,7 +29,7 @@ window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWo
   function go(){ if(busy) return; busy=true; clearTimeout(tm); shown='run';
     if(quiet()){ put('run',BYE); setTimeout(()=>U.start(offerN),1200); } else { put('run','يُنزَّل التحديث…'); U.start(offerN); } }
   // what the updater of index.html says while it works: short words for the strip (the settings panel shows its own, longer ones)
-  function say(k,x){ if(!busy) return; last=k;
+  function say(k,x){ if(!busy) return; last=k; if(k!=='perm'&&k!=='dl') set('perm',0);
     if(k==='dl') put('run','يُنزَّل التحديث: '+AR(x)+'٪');
     else if(k==='perm'){ set('perm',Date.now()); put('run','فعِّل «السماح من هذا المصدر»، ثم ارجع إلى البرنامج.'); }
     else if(k==='install') put('run',quiet()?BYE:'اضغط «تحديث» في نافذة أندرويد.');
