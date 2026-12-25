@@ -1,0 +1,4 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+LOST 4 1 104 104 pointercancel,touchend
+now hafs swipes 200 lost 1 turned but no touchend heard by the probe 0
