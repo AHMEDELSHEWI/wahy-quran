@@ -1,0 +1,18 @@
+360x640 hafs sheet over {"over":0,"tilesBottom":[632,632,632],"H":640,"dBottom":640}
+360x640 warsh sheet over {"over":73,"tilesBottom":[705,705,705],"H":640,"dBottom":640}
+360x640 ibn_dhakwan sheet over {"over":73,"tilesBottom":[705,705,705],"H":640,"dBottom":640}
+360x640 khallad sheet over {"over":110,"tilesBottom":[742,742,742],"H":640,"dBottom":640}
+LOGS none
+FAILED 0
+384x785 hafs sheet over {"over":0,"tilesBottom":[777,777,777],"H":785,"dBottom":785}
+384x785 warsh sheet over {"over":0,"tilesBottom":[777,777,777],"H":785,"dBottom":785}
+384x785 ibn_dhakwan sheet over {"over":0,"tilesBottom":[777,777,777],"H":785,"dBottom":785}
+384x785 khallad sheet over {"over":0,"tilesBottom":[777,777,777],"H":785,"dBottom":785}
+LOGS none
+FAILED 0
+360x740 hafs sheet over {"over":0,"tilesBottom":[732,732,732],"H":740,"dBottom":740}
+360x740 warsh sheet over {"over":0,"tilesBottom":[732,732,732],"H":740,"dBottom":740}
+360x740 ibn_dhakwan sheet over {"over":0,"tilesBottom":[732,732,732],"H":740,"dBottom":740}
+360x740 khallad sheet over {"over":10,"tilesBottom":[742,742,742],"H":740,"dBottom":740}
+LOGS none
+FAILED 0
