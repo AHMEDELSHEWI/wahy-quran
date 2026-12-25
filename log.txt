@@ -1,0 +1,4 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+now of 20 s: UpdateLayoutTree 260ms×334, FunctionCall 84ms×5308, HandlePostMessage 75ms×137, TimerFire 71ms×2429, Layout 71ms×334, Paint 27ms×668, PrePaint 25ms×1204, Layerize 15ms×1204, FireAnimationFrame 11ms×2408, V8.GC_SCAVENGER_SCAVENGE_PARALLEL 2ms×4, HitTest 0ms×20, V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE 0ms×3 | sum 644
+   elements styled each time 195
