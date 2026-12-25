@@ -1,0 +1,14 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+LOST 26 -1 104 104 pointercancel,touchend
+LOST 32 -1 109 109 pointercancel,touchend
+LOST 50 -1 112 112 pointercancel,touchend
+LOST 68 -1 115 115 pointercancel,touchend
+LOST 86 -1 118 118 pointercancel,touchend
+LOST 104 -1 121 121 pointercancel,touchend
+LOST 122 -1 124 124 pointercancel,touchend
+LOST 140 -1 127 127 pointercancel,touchend
+LOST 158 -1 130 130 pointercancel,touchend
+LOST 176 -1 133 133 pointercancel,touchend
+LOST 194 -1 136 136 pointercancel,touchend
+base hafs swipes 200 lost 11 turned but no touchend heard by the probe 0
