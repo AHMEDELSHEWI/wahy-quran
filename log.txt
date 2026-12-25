@@ -1,0 +1,13 @@
+18:22:45 Performing Streamed Install
+Success 37
+18:23:38 
+18:24:10 مُصحِّح التلاوة|صفحة ٤ من مصحف المدينة|1, الانتقال إلى صفحة|التمرير التلقائي|وِردي وحصادي|أخطائي للمراجعة|المصحف والرواية: حفص، ١٤٠٥|ابدأ التسميع|إخفاء النص|البحث في المصحف|الإعدادات
+18:24:12 Performing Streamed Install
+Success 39
+18:24:43 
+18:25:07 
+adb: failed to install v37.apk: Failure [INSTALL_FAILED_VERSION_DOWNGRADE: Downgrade detected: Update version code 37 is older than current 39]
+
+18:25:12 version 39 downgrade ERR Performing Streamed Install
+adb: failed to install v37.apk: Failure [INSTALL_FAILED_VERSION_DOWNGRADE: Downgrade detected: Update version code 37 is older t
+18:25:12 crashes none
