@@ -1,0 +1,42 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+[
+  'complete',
+  { seen: {}, gap: 33.400000000000006, dcl: 516 },
+  'undefined',
+  'undefined',
+  'object',
+  null,
+  'جارٍ تحميل نص المصحف…',
+  84
+]
+LOST net::ERR_SSL_PROTOCOL_ERROR  recit.js?v=2
+LOST net::ERR_SSL_PROTOCOL_ERROR  hafs.js?v=1
+LOST net::ERR_SSL_PROTOCOL_ERROR  far.js?v=1
+LOST net::ERR_SSL_PROTOCOL_ERROR  phone.js?v=8
+LOST net::ERR_SSL_PROTOCOL_ERROR  jadid.js?v=1
+LOST net::ERR_SSL_PROTOCOL_ERROR  sual.js?v=15
+LOST net::ERR_SSL_PROTOCOL_ERROR  adawat.js?v=34
+LOST net::ERR_SSL_PROTOCOL_ERROR  mawdu.js?v=10
+LOST net::ERR_SSL_PROTOCOL_ERROR  nutq.js?v=10
+LOST net::ERR_SSL_PROTOCOL_ERROR  tadabbur.js?v=17
+LOST net::ERR_SSL_PROTOCOL_ERROR  munim.js?v=7
+LOST net::ERR_SSL_PROTOCOL_ERROR  asbab.js?v=9
+LOST net::ERR_SSL_PROTOCOL_ERROR  tarifi.js?v=6
+LOST net::ERR_SSL_PROTOCOL_ERROR  wqf.js?v=11
+LOST net::ERR_SSL_PROTOCOL_ERROR  dawabit.js?v=9
+LOST net::ERR_SSL_PROTOCOL_ERROR  gharib.js?v=9
+LOST net::ERR_SSL_PROTOCOL_ERROR  wordrules.js?v=5
+LOST net::ERR_SSL_PROTOCOL_ERROR  shafii.js?v=11
+LOST net::ERR_SSL_PROTOCOL_ERROR  cutter.js?v=86
+LOST net::ERR_SSL_PROTOCOL_ERROR  tafscan.js?v=119
+LOST net::ERR_SSL_PROTOCOL_ERROR  irab.js?v=10
+LOST net::ERR_SSL_PROTOCOL_ERROR  ihalat.js?v=8
+LOST net::ERR_SSL_PROTOCOL_ERROR  bridges.js?v=10
+LOST net::ERR_SSL_PROTOCOL_ERROR  myfiles.js?v=4
+LOST net::ERR_SSL_PROTOCOL_ERROR  huffaz.js?v=6
+LOST net::ERR_SSL_PROTOCOL_ERROR  tafsir.js?v=12
+LOST net::ERR_SSL_PROTOCOL_ERROR  ada.js?v=7
+LOST net::ERR_SSL_PROTOCOL_ERROR  durus.js?v=23
+LOST net::ERR_SSL_PROTOCOL_ERROR  hasad.js?v=2
+LOST net::ERR_SSL_PROTOCOL_ERROR  himma.js?v=29
