@@ -1,0 +1,52 @@
+size 384x785 page 150 حفص ١٤٠٥
+✗ more [toolsD 1044/776]
+    SCROLL whole sheet 1044>776
+✗ more › تحميل كل الكتب والمصاحف مرة واحدة
+    COVERED #asSl .asSl التمرير التلقائي by #lbL .ls 
+    COVERED #hmBtn .bb وِردي وحصادي by #lbL .ls 
+    COVERED #logBtn .bb أخطائي للمراجعة by #lbL .ls 
+    COVERED #mbM .mbm المصحف والرواية: حفص، ١٤٠٥ by #lbL .ls 
+    COVERED #fab .fab ابدأ التسميع by #lbL .ls 
+    COVERED #hideBtn .bb إخفاء النص by #lbL .ls 
+    COVERED #adwS2 .hsrch البحث في المصحف by #lbL .ls 
+    COVERED #moreBtn .bb الإعدادات by #lbL .ls 
+✓ more › الاستماع والتكرار [adwListen 632/632]
+✓ more › وقفات وتدبر [tdbD 759/759]
+✓ more › اختبار الحفظ [adwTest 515/515]
+✓ more › العلامات والملاحظات [adwMarks 187/187]
+✗ more › أخطاء الصفحة
+    COVERED #asSl .asSl التمرير التلقائي by #lbL .ls 
+    COVERED #hmBtn .bb وِردي وحصادي by #lbL .ls 
+    COVERED #logBtn .bb أخطائي للمراجعة by #lbL .ls 
+    COVERED #mbM .mbm المصحف والرواية: حفص، ١٤٠٥ by #lbL .ls 
+    COVERED #fab .fab ابدأ التسميع by #lbL .ls 
+    COVERED #hideBtn .bb إخفاء النص by #lbL .ls 
+    COVERED #adwS2 .hsrch البحث في المصحف by #lbL .ls 
+    COVERED #moreBtn .bb الإعدادات by #lbL .ls 
+✗ more › ضوابط المتشابهات [dwD 2039/776]
+    SCROLL whole sheet 2039>776
+✓ more › دروس الصفحة [durD 421/421]
+✓ more › متون التجويد والقراءات [fwMutun 589/589]
+✓ more › خطة الحفظ والمراجعة [fwPlan 747/747]
+✓ more › الإذاعات ومكتبة القرّاء [fwAudio 776/776]
+✓ more › تلاوات القرّاء دون إنترنت [fwAudio 776/776]
+✓ more › معاني الكلمات: تعلّم واختبر [fwGh 450/450]
+✓ more › البحث بالجذر والتحليل الصرفي [adwSrch 398/398]
+✓ more › تسميع بلا لمس [fthM 518/518]
+✗ more › جمع القراءات [jamD 2072/785]
+    SCROLL whole sheet 2072>785
+    CUT-Y .dt المتحقق: طول (إِلَّآ وٱلۡمَلَٰٓئِكَةُ و 77>51
+✓ more › المكتبة الوقفية [wqD 785/785]
+✓ more › اختبر هاتفك [phD 193/193]
+✓ more › ملفات كتبي [mbZ 785/785]
+✗ settings [toolsD 1044/776]
+    SCROLL whole sheet 1044>776
+✓ settings › تحديث البرنامج [toolsD 279/279]
+✓ settings › عند الخطأ [toolsD 368/368]
+✓ settings › العمل بدون إنترنت [toolsD 455/455]
+✓ settings › وضع التسميع [toolsD 458/458]
+✓ settings › محرّك السماع [toolsD 330/330]
+✓ settings › التسميع المباشر [toolsD 369/369]
+✓ settings › صحِّح تسجيلًا [toolsD 413/413]
+END
+FAILED: see above
