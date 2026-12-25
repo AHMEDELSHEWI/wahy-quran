@@ -1,0 +1,7 @@
+old 977 new 978
+  ok   old kept "shell-v977"
+  ok   line cut in the middle: the old one opens whole "shell-v977"
+  ok   then it goes on 
+  ok   new version offline 
+page errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://localhost:8123/wahy-quran/musahhih/') with script ('http://localhost:8123/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. | EXC TypeError: Failed to update a ServiceWorker for scope ('http://localhost:8123/wahy-quran/musahhih/') with script ('http://localhost:8123/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script.
+FAILED: 0
