@@ -1,0 +1,32 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+now   FIRST page on the screen ms        {"seen":{},"gap":83.39999999999964,"dcl":2026,"early":4941,"page":12426,"all":12425}
+now     brought until then               {"program":0.97,"pages":0.24,"data":1.18,"other":0.04,"engine runtime":0.02,"hosts":{"127.0.0.1":1.73,"rr5---sn-q4fl6nss.gvt1.com":0.46,"fonts.googleapis.com":0.02,"fonts.gstatic.com":0.12}}
+now     main thread busy ms              185 longest 84
+now     turns right after, ms            [4281,30,295,2750]
+now     saved for no connection after ms 142672
+now     brought until then               {"program":2.08,"pages":0.57,"data":5.49,"other":0.39,"engine runtime":3.88,"fonts":0.41,"hosts":{"127.0.0.1":12.86,"rr5---sn-q4fl6nss.gvt1.com":0.46,"fonts.googleapis.com":0.02,"fonts.gstatic.com":0.12,"iiif.archive.org":0.61,"us.aws.cdn.hf.co":14.13}}
+now   memory after                       {"page":141,"all":346}
+now   heap MB                            [41,42]
+
+now   AGAIN page on the screen ms        {"seen":{},"gap":383.4,"dcl":297,"early":912,"page":1109,"all":1211,"gone":1418}
+now     main thread busy ms              1075 longest 306
+
+now   AGAIN2 page on the screen ms       {"seen":{},"gap":316.6,"dcl":299,"early":901,"page":1096,"all":1197,"gone":1330}
+now     main thread busy ms              1101 longest 303
+now     ten turns ms                     [30,31,30,30,31,30,30,94,23,27]
+now     longest stall in each            [17,17,17,17,17,17,17,83,83,17]
+now     memory                           {"page":311,"all":510}
+now     screens [ms, longest stall]      {"index":[113,100],"mushaf sheet":[27,17],"settings":[25,67],"wird":[40,67],"mistakes":[17,17],"search":[31,17],"word panel":[164,150],"qiraat":[201,100],"jam":[23,67],"meaning bubble":[272,17]}
+now     memory after the screens         {"page":505,"all":734}
+now   heap MB                            [57,109]
+now   store                              {"rec-v1":[0,0,""],"static-v1":[603,50.9,"pages 35.82, wasm 3.86, hafs-p.json 3.78, wqf.json 0.57, boxes-taj.json 0.27, talks.json 0.24, jam.js 0.22, icon-#.png 0.21"],"shell-v987":[6,2.2,"quranic-corpus-morphology-#.#. 1.09, index.html 0.53,  0.53, amiri-quran.woff# 0.05, mawsua.html 0.04, jadid.json 0.00"],"media-v1":[4,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.12, css# 0.02"],"pages-v1":[5,1.7,"ar_tafseer_meesr_b_#.jp#&ext=j 1.14, default.jpg 0.59"],"mus-tfdb-v1":[6,0.1,"# 0.10"],"gharib-v1":[1,0.7,"meanings.json.gz 0.75"],"qac-v1":[1,1.1,"quranic-corpus-morphology-#.#. 1.09"],"idb":"model-int8 23.2","est":[83.6,{"caches":60402944,"indexedDB":23177172,"serviceWorkerRegistrations":21042}]}
+
+now   NOLINE page on the screen ms       {"seen":{},"gap":316.70000000000005,"dcl":292,"early":890,"page":1089,"all":1121,"gone":1356}
+now     main thread busy ms              716 longest 303
+LOST net::ERR_FAILED  482.bin?v=3
+LOST net::ERR_FAILED  483.bin?v=3
+LOST net::ERR_FAILED  484.bin?v=3
+LOST net::ERR_FAILED  485.bin?v=3
+LOST net::ERR_FAILED  486.bin?v=3
+LOST net::ERR_FAILED  487.bin?v=3
