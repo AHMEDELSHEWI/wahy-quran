@@ -1,0 +1,23 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+idle { page: 143, all: 400 }
+base cpu 100 idle { page: 121, all: 307 }
+engine opened in 120665 ms { page: 90, all: 265 }
+engine at rest { page: 90, all: 265 }
+base cpu 100 run 1 {"at":1798212992857,"err":"لم يكتمل تنزيل المحرك. تأكَّد من الاتصال بالإنترنت."}
+base cpu 100 run 2 {"at":1798212993594,"err":"لم يكتمل تنزيل المحرك. تأكَّد من الاتصال بالإنترنت."}
+highest while reciting 100 after { page: 101, all: 278 }
+main thread busy 282 of 1480
+   238 (program) :0
+    20 (garbage collector) :0
+     5 fam rasm.js:30
+     4  :0
+     4 showModal :0
+     2  :2932
+     2 requestAnimationFrame :0
+     1 pushState :0
+     1 fetchModel :2920
+     1 setTimeout :0
+     1 fetch :0
+     1 draw phone.js:159
+
