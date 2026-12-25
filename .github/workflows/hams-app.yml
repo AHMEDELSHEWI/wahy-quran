@@ -1,0 +1,19 @@
+name: hams-app
+on: { push: { branches: [ lab-hams-app ] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy: { fail-fast: false, matrix: { j: [{"n": "l3", "c": "U=https://ahmedelshewi.github.io/wahy-quran/musahhih; for i in 1 2 3 4 5 6 7 8; do s=$(curl -s $U/sw.js?x=$RANDOM | grep -o 'shell-v[0-9]*' | head -1); echo $s; [ $s = shell-v982 ] && break; sleep 15; done; curl -s $U/hams.js?v=3 | cmp - musahhih/hams.js && echo hams same; curl -s $U/infer-worker.js?v=7 | cmp - musahhih/infer-worker.js && echo worker same; LIVE=$U/ node hams/app/sim.js whisper"}] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          mkdir -p out; timeout 900 bash -c "$C" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "hams-app results" && git push -qf "$TO" HEAD:refs/heads/lab-hams-app-${{ matrix.j.n }}
