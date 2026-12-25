@@ -1,0 +1,36 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+idle { page: 95, all: 354 }
+now cpu 50 idle { page: 119, all: 304 }
+engine opened in 4094 ms { page: 250, all: 431 }
+engine at rest { page: 251, all: 432 }
+now cpu 50 run 1 {"at":1798216590856,"rtf":0.2104964285714273,"live":{"late":1.5105000000000004,"slow":4.112700000000012,"look":5.975599999999977,"words":20,"judged":20,"right":20},"open":4.052600000000006,"mem":108789760,"riw":"hafs","rate":0.1878978468550396}
+now cpu 50 run 2 {"at":1798216653424,"rtf":0.19726785714285816,"live":{"late":1.637799999999988,"slow":4.234600000000006,"look":5.967,"words":20,"judged":20,"right":20},"open":4.052600000000006,"mem":108789760,"riw":"hafs","rate":0.18983541726406988}
+highest while reciting 356 after { page: 297, all: 488 }
+main thread busy 12795 of 122090
+  9012 (program) :0
+   575 (garbage collector) :0
+   522  engine.js:37
+   336 put engine.js:39
+   220 say phone.js:169
+   218 requestAnimationFrame :0
+   189 forcedAlign engine.js:268
+   164 push engine.js:566
+   132 querySelector :0
+   128 logMel engine.js:51
+   125 now phone.js:38
+   118 timing engine.js:352
+   117  phone.js:39
+   114 frameLog engine.js:197
+   107 decode16 :245
+    88 chunk engine.js:98
+    80 step engine.js:818
+    75 code engine.js:628
+    65 ui rasm.js:34
+    59 find engine.js:639
+    57 pickPasses engine.js:1049
+    56  :1
+    24  phone.js:174
+    20 Locator engine.js:627
+    19 window engine.js:583
+
