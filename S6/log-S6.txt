@@ -1,0 +1,16 @@
+after old state {"page":141,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+after old REDS {"sounds":0}
+after old {"said":34,"shown":34,"unread":[],"early":[],"missed":[],"d50":0.33,"d90":0.76,"d99":2.83,"gone":0}
+after old pages [] end {"page":141,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+after new state {"page":141,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+after new REDS {"sounds":0}
+after new {"said":34,"shown":34,"unread":[],"early":[],"missed":[],"d50":0.45,"d90":0.75,"d99":3.08,"gone":0}
+after new pages [] end {"page":141,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+turn old state {"page":6,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+turn old REDS {"sounds":0}
+turn old {"said":52,"shown":52,"unread":[],"early":[],"missed":[],"d50":0.49,"d90":1.44,"d99":3.4,"gone":30}
+turn old pages [[64.95,"PAGE 7"]] end {"page":7,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+turn new state {"page":6,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+turn new REDS {"sounds":0}
+turn new {"said":52,"shown":52,"unread":[],"early":[],"missed":[],"d50":0.46,"d90":1.49,"d99":3.55,"gone":30}
+turn new pages [[64.83,"PAGE 7"]] end {"page":7,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
