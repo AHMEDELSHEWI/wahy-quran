@@ -1,0 +1,10 @@
+384x792 ERR ReferenceError: ayat is not defined
+    at <anonymous>:1:153
+    at <anonymous>:2:476
+    at <anonymous>:2:481 in (()=>{ const L={}, now=Date.now(); let n=0; for(const r of ['shuba','hafs']) for(let i=0;i<(r==='shuba'?308:92);i++){ co
+384x792 
+360x640 ERR ReferenceError: ayat is not defined
+    at <anonymous>:1:153
+    at <anonymous>:2:476
+    at <anonymous>:2:481 in (()=>{ const L={}, now=Date.now(); let n=0; for(const r of ['shuba','hafs']) for(let i=0;i<(r==='shuba'?308:92);i++){ co
+360x640 
