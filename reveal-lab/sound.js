@@ -9,8 +9,8 @@ async function times(E, ay, x, run) { const o = await E.inferLong(x, run), tm = 
 // steps: 's:a' the whole ayah | 's:a@i-j' its words i..j (from 1) | '~2' two seconds of silence
 async function build(E, set, steps, run) { const parts = [], said = []; let n = 0; const add = x => { parts.push(x); n += x.length; }; const C = new Map(); add(new Float32Array(0.4 * SR));
   for (const st of steps) { if (st[0] === '~') { add(new Float32Array(Math.round(+st.slice(1) * SR))); continue; }
-    const m = /^(\d+):(\d+)(?:@(\d+)-(\d+))?$/.exec(st), k = m[1] + ':' + m[2], ay = idx[k]; if (!C.has(k)) { const it = (await L.setItems(E, set + ':' + m[1] + '.' + m[2] + '-' + m[2], 0, () => true))[0], x = await it.load(); C.set(k, { x, T: await times(E, ay, x, run) }); }
-    const { x, T } = C.get(k), nW = T.length, i = m[3] ? +m[3] - 1 : 0, j = m[4] ? Math.min(nW, +m[4]) - 1 : nW - 1; const a = i ? (T[i] || T.slice(i).find(Boolean))[0] : 0, b = j < nW - 1 ? (T[j] || [0, 0])[1] : x.length;
+    const m = /^(\d+):(\d+)(?:@(\d+)-(\d+))?(?:%(.+))?$/.exec(st), from = m[5] || set, k = m[1] + ':' + m[2], ay = idx[k]; const ck = from + ' ' + k; if (!C.has(ck)) { const it = (await L.setItems(E, from + ':' + m[1] + '.' + m[2] + '-' + m[2], 0, () => true))[0], x = await it.load(); C.set(ck, { x, T: await times(E, ay, x, run) }); }
+    const { x, T } = C.get(ck), nW = T.length, i = m[3] ? +m[3] - 1 : 0, j = m[4] ? Math.min(nW, +m[4]) - 1 : nW - 1; const a = i ? (T[i] || T.slice(i).find(Boolean))[0] : 0, b = j < nW - 1 ? (T[j] || [0, 0])[1] : x.length;
     for (let w = i; w <= j; w++) if (T[w]) said.push({ k, w, t0: (n + T[w][0] - a) / SR, t1: (n + Math.min(T[w][1], b) - a) / SR }); else said.push({ k, w, t0: null, t1: null });
     const y = x.slice(a, b), f = 160; if (i) for (let q = 0; q < f; q++) y[q] *= q / f; if (j < nW - 1) for (let q = 0; q < f; q++) y[y.length - 1 - q] *= q / f; add(y); if (j === nW - 1) add(new Float32Array(0.35 * SR)); }
   add(new Float32Array(1.5 * SR)); const all = new Float32Array(n); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; } return { x: all, said, sec: n / SR }; }
