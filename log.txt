@@ -1,0 +1,82 @@
+warsh reciter now mq:120 :: 2:3 plays row 2 should be 2-2 | 2:6 plays row 5 should be 5-5 | 2:255 plays row 254 should be 253-254 | 5:3 plays row 4 should be 4-4 | 18:110 plays row 105 should be 105-105 | 2:286 plays row 285 should be 285-285
+qalun reciter now mq:270 :: 2:3 plays row 2 should be 2-2 | 2:6 plays row 5 should be 5-5 | 2:255 plays row 254 should be 253-254 | 5:3 plays row 4 should be 4-4 | 18:110 plays row 105 should be 105-105 | 2:286 plays row 285 should be 285-285
+duri_abi_amr reciter now mq:269 :: 2:3 plays row 2 should be 2-2 | 2:6 plays row 5 should be 5-5 | 2:255 plays row 253 should be 253-253 | 5:3 plays row 4 should be 4-4 | 18:110 plays row 105 should be 105-105 | 2:286 plays row 285 should be 285-285
+susi reciter now mq:65 :: 2:3 plays row 2 should be 2-2 | 2:6 plays row 5 should be 5-5 | 2:255 plays row 253 should be 253-253 | 5:3 plays row 4 should be 4-4 | 18:110 plays row 105 should be 105-105 | 2:286 plays row 285 should be 285-285
+ready 0
+engine 2:3 itself: X.judgeTiming is not a function ; the next ayah: X.judgeTiming is not a function
+engine 2:7 itself: X.judgeTiming is not a function ; the next ayah: X.judgeTiming is not a function
+listen 2:286 البقرة ٢٨٦
+✕ ["https://cdn.mp3quran.net/audio/mahmoud-husary/r3/002.mp3 rs4 t12358.0"]
+listen 18:110 الكهف ١١٠
+✕ ["https://cdn.mp3quran.net/audio/mahmoud-husary/r3/018.mp3 rs4 t3004.0"]
+listen 2:3 البقرة ٣
+✕ ["https://cdn.mp3quran.net/audio/mahmoud-husary/r3/002.mp3 rs4 t32.9"]
+root الليل: تبحث عن: آية فيها كلمة جذرها (ليل). أي موضع ٨١ أول الآية ١٠ الشروط الصيغ السور ٤٩ كلمة ثانية ٩٢ كلمة في ٨١ آية
+root الصبر: تبحث عن: آية فيها كلمة جذرها (صبر). أي موضع ٩٣ أول الآية ١٦ آخر الآية ١٩ الشروط الصيغ السور ٤٥ كلمة ثانية ١٠٣ 
+root السلطان: تبحث عن: آية فيها كلمة جذرها (سلط). أي موضع ٣٩ آخر الآية ٢ الشروط الصيغ السور ٢٧ كلمة ثانية ٣٩ كلمة في ٣٩ آية 
+root الابن: تبحث عن: آية فيها كلمة جذرها (بني). أي موضع ١٥٠ أول الآية ١٤ آخر الآية ١٢ الشروط الصيغ السور ٥٣ كلمة ثانية ١٨٣
+root فيها الصبر والصلاة: تبحث عن: آية فيها كلمة (فيها)، وبعدها مباشرة كلمة جذرها (صبر)، وبعدها مباشرة كلمة جذرها (صلو). متتالية ٠ دون ا
+root علم: تبحث عن: آية فيها كلمة جذرها (علم). أي موضع ٧٢٨ أول الآية ٣٦ آخر الآية ٣٠٩ الشروط الصيغ السور ٨٥ كلمة ثانية ٨٥
+root يعلمون: تبحث عن: آية فيها كلمة جذرها (علم). أي موضع ٧٢٨ أول الآية ٣٦ آخر الآية ٣٠٩ الشروط الصيغ السور ٨٥ كلمة ثانية ٨٥
+اقرا يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.
+dead إذاعة القرآن الكريم من القاهرة / تعذّر التشغيل. اضغط ▶ لإعادة المحاولة / إعادة المحاولة
+again إذاعة القرآن الكريم من القاهرة / مباشر الآن / إيقاف مؤقت ["https://stream.radiojar.com/8s5u5tpdtwzuv rs3 t3.2"]
+mic then radio: live=false ["https://stream.radiojar.com/8s5u5tpdtwzuv rs3 t3.0"]
+noengine وضع التسميع: 283 رجوع وضع التسميع تلقائي يختار البرنامج ما يناسب هاتفك، واختار الآن: الكامل، يصحّح وأنت تقر
+noengine عند الخطأ: 165 رجوع عند الخطأ كشف الأخطاء أثناء التسميع كشف أخطاء التشكيل (الحركات) صوت خفيف عند الخطأ ال
+noengine تحديث: 211 رجوع تحديث البرنامج يتحدَّث البرنامج وحده، ويخبرك بالجديد عند فتحه. وهذا الزر يبحث عن التح
+noengine محرّك: 437 رجوع محرّك السماع هذه الصفحة لا تستطيع تنزيل المحرك وحدها. نزّل الملف من الرابط أدناه، ثم 
+noengine العمل دون: 347 رجوع العمل دون إنترنت يحفظ البرنامج نفسه على جهازك عند أول فتح له، والصفحات التي فتحتها من
+noengine التسميع المباشر: 280 رجوع التسميع المباشر اضغط زر الميكروفون ليبدأ التسميع من أول الصفحة. ولتبدأ من آية غيرها، 
+errors 
+=== warsh/warsh_Abdul_Basit_128kbps
+surah 1 kufi 7 warsh 7 files 6:66166 7:160624 8:0
+surah 2 kufi 286 warsh 285 files 284:678058 285:1031233 286:0 287:0
+surah 5 kufi 120 warsh 122 files 119:767919 120:327390 121:572314 122:290610 123:0
+surah 7 kufi 206 warsh 206 files 205:528010 206:357065 207:0
+surah 9 kufi 129 warsh 130 files 128:530101 129:367514 130:314851 131:0
+surah 18 kufi 110 warsh 105 files 104:301059 105:695194 106:0 107:0 108:0 109:0 110:0 111:0
+surah 20 kufi 135 warsh 134 files 133:556432 134:261352 135:0 136:0
+surah 40 kufi 85 warsh 84 files 83:299386 84:383815 85:0 86:0
+surah 75 kufi 40 warsh 39 files 38:109216 39:157698 40:0 41:0
+surah 78 kufi 40 warsh 40 files 39:233350 40:512964 41:0
+surah 96 kufi 19 warsh 20 files 18:49865 19:53209 20:84138 21:0
+surah 101 kufi 11 warsh 10 files 9:89153 10:42760 11:0 12:0
+surah 106 kufi 4 warsh 5 files 3:102946 4:122172 5:107962 6:0
+surah 2 lengths against Warsh count r=0.920 ; against Kufi count r=0.323 ; 60 ayat
+surah 18 lengths against Warsh count r=0.943 ; against Kufi count r=0.709 ; 60 ayat
+surah 20 lengths against Warsh count r=0.956 ; against Kufi count r=0.349 ; 60 ayat
+=== warsh/warsh_ibrahim_aldosary_128kbps
+surah 1 kufi 7 warsh 7 files 6:106578 7:285047 8:0
+surah 2 kufi 286 warsh 285 files 284:841707 285:782704 286:1177376 287:0
+surah 5 kufi 120 warsh 122 files 119:623176 120:329350 121:0 122:0 123:0
+surah 7 kufi 206 warsh 206 files 205:400403 206:311378 207:0
+surah 9 kufi 129 warsh 130 files 128:537494 129:316394 130:0 131:0
+surah 18 kufi 110 warsh 105 files 104:225697 105:346905 106:277523 107:243669 108:127894 109:318066 110:796211 111:0
+surah 20 kufi 135 warsh 134 files 133:333530 134:719306 135:291734 136:0
+surah 40 kufi 85 warsh 84 files 83:512417 84:513252 85:461008 86:0
+surah 75 kufi 40 warsh 39 files 38:121625 39:125386 40:182229 41:0
+surah 78 kufi 40 warsh 40 files 39:125056 40:190592 41:0
+surah 96 kufi 19 warsh 20 files 18:61439 19:97801 20:0 21:0
+surah 101 kufi 11 warsh 10 files 9:74395 10:104906 11:52243 12:0
+surah 106 kufi 4 warsh 5 files 3:112430 4:280031 5:0 6:0
+surah 2 lengths against Warsh count r=0.229 ; against Kufi count r=0.913 ; 60 ayat
+surah 18 lengths against Warsh count r=0.765 ; against Kufi count r=0.944 ; 60 ayat
+surah 20 lengths against Warsh count r=0.369 ; against Kufi count r=0.956 ; 60 ayat
+=== Husary_128kbps
+surah 1 kufi 7 warsh 7 files 6:89906 7:243296 8:0
+surah 2 kufi 286 warsh 285 files 284:828523 285:866557 286:1421189 287:0
+surah 5 kufi 120 warsh 122 files 119:744012 120:324799 121:0 122:0 123:0
+surah 7 kufi 206 warsh 206 files 205:414241 206:321873 207:0
+surah 9 kufi 129 warsh 130 files 128:428034 129:414660 130:0 131:0
+surah 18 kufi 110 warsh 105 files 104:209442 105:321873 106:230758 107:200247 108:142150 109:285929 110:612772 111:0
+surah 20 kufi 135 warsh 134 files 133:366595 134:673377 135:348204 136:0
+surah 40 kufi 85 warsh 84 files 83:351130 84:295960 85:351966 86:0
+surah 75 kufi 40 warsh 39 files 38:160541 39:147584 40:199829 41:0
+surah 78 kufi 40 warsh 40 files 39:318947 40:496162 41:0
+surah 96 kufi 19 warsh 20 files 18:89488 19:137135 20:0 21:0
+surah 101 kufi 11 warsh 10 files 9:91160 10:115819 11:87398 12:0
+surah 106 kufi 4 warsh 5 files 3:144241 4:238281 5:0 6:0
+surah 2 lengths against Warsh count r=0.278 ; against Kufi count r=0.953 ; 60 ayat
+surah 18 lengths against Warsh count r=0.763 ; against Kufi count r=0.961 ; 60 ayat
+surah 20 lengths against Warsh count r=0.422 ; against Kufi count r=0.982 ; 60 ayat
