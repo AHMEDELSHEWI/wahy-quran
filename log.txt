@@ -1,0 +1,30 @@
+== bazzi open 392
+ok   touch reaches its word bazzi {"n":133,"b1":0}
+ok   panel shows the riwaya word {"b2":0}
+
+== khalaf_an_hamza open 185
+ok   touch reaches its word khalaf_an_hamza {"n":133,"b1":0}
+ok   panel shows the riwaya word {"b2":0}
+
+== ibn_wardan open 302
+ok   touch reaches its word ibn_wardan {"n":133,"b1":0}
+ok   panel shows the riwaya word {"b2":0}
+
+== susi open 284
+ok   touch reaches its word susi {"n":133,"b1":0}
+ok   panel shows the riwaya word {"b2":0}
+
+== hisham open 194
+ok   touch reaches its word hisham {"n":133,"b1":0}
+ok   panel shows the riwaya word {"b2":0}
+
+== shuba open 16
+ok   touch reaches its word shuba {"n":133,"b1":0}
+ok   panel shows the riwaya word {"b2":0}
+
+== ruways open 174
+ok   touch reaches its word ruways {"n":133,"b1":0}
+ok   panel shows the riwaya word {"b2":0}
+
+LOGS none
+FAILED 0
