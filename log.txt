@@ -1,0 +1,27 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+base  FIRST page on the screen ms        {"seen":{},"gap":116.69999999999891,"dcl":8479,"page":18485}
+base    brought until then               {"program":0.95,"engine runtime":0.02,"data":2.18,"other":0.04,"pages":0.16,"hosts":{"127.0.0.1":2.96,"rr3---sn-2onx5c-5x.gvt1.com":0.46,"fonts.googleapis.com":0.02}}
+base    main thread busy ms              674 longest 130
+base    turns right after, ms            [4511,28,3312,61]
+base    saved for no connection after ms 150911
+base    brought until then               {"program":2.03,"engine runtime":3.88,"data":6.58,"other":0.39,"pages":0.82,"fonts":0.41,"hosts":{"127.0.0.1":14.06,"rr3---sn-2onx5c-5x.gvt1.com":0.46,"fonts.googleapis.com":0.02,"iiif.archive.org":0.61,"us.aws.cdn.hf.co":14.79}}
+base  memory after                       {"page":124,"all":330}
+base  heap MB                            [54,55]
+
+base  AGAIN page on the screen ms        {"seen":{},"gap":416.6,"dcl":1407,"page":2112}
+base    main thread busy ms              1748 longest 399
+
+base  AGAIN2 page on the screen ms       {"seen":{},"gap":499.99999999999994,"dcl":1293,"page":1997}
+base    main thread busy ms              1894 longest 405
+base    ten turns ms                     [29,28,28,29,28,28,29,94,7,90]
+base    longest stall in each            [17,17,17,17,17,17,17,83,84,83]
+base    memory                           {"page":325,"all":515}
+base    screens [ms, longest stall]      {"index":[110,83],"mushaf sheet":[29,17],"settings":[31,17],"wird":[103,83],"mistakes":[26,17],"search":[23,17],"word panel":[372,283],"qiraat":[1818,1517],"jam":[32,83],"meaning bubble":[289,17]}
+base    memory after the screens         {"page":460,"all":649}
+base  heap MB                            [151,207]
+base  store                              {"rec-v1":[0,0,""],"static-v1":[619,74.4,"pages 37.47, wasm 14.87, hafs.json 6.83, wqf.json 2.55, talks.json 0.94, boxes-taj.json 0.76, jamk.json 0.73, jam.json 0.64"],"shell-v981":[6,2.2,"quranic-corpus-morphology-#.#. 1.09, index.html 0.52,  0.52, amiri-quran.woff# 0.05, mawsua.html 0.04, jadid.json 0.00"],"media-v1":[4,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.12, css# 0.02"],"pages-v1":[5,1.7,"ar_tafseer_meesr_b_#.jp#&ext=j 1.14, default.jpg 0.59"],"gharib-v1":[1,0.7,"meanings.json.gz 0.75"],"qac-v1":[1,1.1,"quranic-corpus-morphology-#.#. 1.09"],"mus-tfdb-v1":[6,0.1,"# 0.10"],"idb":"model-int8 23.2","est":[108.9,{"caches":85684736,"indexedDB":23177172,"serviceWorkerRegistrations":18109}]}
+
+base  NOLINE page on the screen ms       {"seen":{},"gap":300,"dcl":1197,"page":1988}
+base    main thread busy ms              1821 longest 293
+EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?bars=1:0:0
