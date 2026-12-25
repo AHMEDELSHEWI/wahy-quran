@@ -25,7 +25,7 @@ jobs:
           node -e "require('./engine-lab/lib').dl('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx','model-int8.onnx').then(()=>process.exit(0))"
           J=$(jq -c ".jobs[${{ matrix.j }}]" hams/go.json); CMD=$(jq -r .cmd <<<"$J"); I=$(jq -r '.i // 0' <<<"$J"); N=$(jq -r '.n // 1' <<<"$J"); P=$(jq -r '.p // 4' <<<"$J"); TAG=$(jq -r '.tag // "x"' <<<"$J")
           PRE=$(jq -r '.pre // empty' <<<"$J"); if [ -n "$PRE" ]; then bash -c "$PRE" > out/pre-$TAG-$I.txt 2>&1 || tail -5 out/pre-$TAG-$I.txt; fi
-          for ((k=0;k<P;k++)); do export SH=$(( I * P + k )) OF=$(( N * P )); TAG=$TAG timeout 20400 bash -c "$CMD $SH $OF" > out/log-$TAG-$SH.txt 2>&1 & done; wait; tail -n 3 out/log-*.txt; find out -size 0 -delete; ls -la out
+          for ((k=0;k<P;k++)); do export SH=$(( I * P + k )) OF=$(( N * P )); TAG=$TAG timeout 20400 bash -c "$CMD $SH $OF" > out/log-$TAG-$SH.txt 2>&1 & done; wait; tail -n ${LINES_:-60} out/log-*.txt out/pre-*.txt | cut -c1-900; find out -size 0 -delete; ls -la out
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "out-${{ matrix.j }}", path: out }

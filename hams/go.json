@@ -1,1 +1,2 @@
-{"z":2,"out":"lab-hams-peek","jobs":[{"tag":"peek","p":1,"cmd":"bash hams/peek.sh"}]}
+{"z":3,"out":"lab-hams-3","jobs":[{"tag":"real","p":1,"cmd":"node hams/real.js"},
+{"tag":"dry","p":1,"pre":"pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q numpy onnx onnxruntime; cd engine-lab/cache; for f in model.safetensors onnx/model-fp32.onnx; do curl -sSL --retry 4 -o $(basename $f) https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/$f; done; ls -la; cd ../..; TCFG=hams/dry.json node hams/get.js","cmd":"TCFG=hams/dry.json python3 hams/train.py"}]}
