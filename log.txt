@@ -1,0 +1,26 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+first [
+  {
+    seen: {},
+    gap: 216.69999999999993,
+    dcl: 293,
+    early: 400,
+    all: 759,
+    page: 760,
+    gone: 1116
+  },
+  50
+]
+whole after 2810 [ [ 'rec-v1', 'static-v1', 'shell-v988' ], '' ]
+45
+
+no line 654 {
+  seen: {},
+  gap: 183.3,
+  dcl: 95,
+  early: 229,
+  page: 317,
+  all: 501,
+  gone: 573
+}
