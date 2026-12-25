@@ -288,7 +288,7 @@ const REC=[
   ['m:120:mahmoud-husary/r3','الحصري (رواية ورش)','warsh'],['m:270:mahmoud-husary/r5','الحصري (رواية قالون)','qalun'],['m:269:mahmoud-husary/r4','الحصري (رواية الدوري)','duri_abi_amr'],
   ['m:305:ali-hudhaifi/r3','الحذيفي (رواية شعبة)','shuba'],['m:65:abdulrasheed-sufi/r2','عبد الرشيد صوفي (رواية السوسي)','susi']];
 const p3=n=>String(n).padStart(3,'0');
-const num=a=>{ const c=C(); return c.num?c.num(a):a.a; };   // the ayah's number as the mushaf on the page has it
+const numL=a=>{ const c=C(); return c.num?c.num(a):a.a; };   // the ayah's number as the mushaf on the page has it
 const TIMES=n=>n===1?'مرة واحدة':n===2?'مرتان':n%100>=3&&n%100<=10?AR(n)+' مرات':AR(n)+' مرة';
 const TIM=new Map();
 async function timing(id,s){ const k=id+':'+s; if(TIM.has(k)) return TIM.get(k); const u='https://mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+id; let j; if(window.Rec) j=await Rec.json(u); else { const r=await fetch(u); if(!r.ok) throw new Error('t'); j=await r.json(); } TIM.set(k,j); return j; }
@@ -301,7 +301,7 @@ function openListen(from){ const c=C(); const a0=from||c.sel()||c.ayahsOfPage(c.
   b.innerHTML='<div class="small">من '+esc(place(a0))+'</div>'
     +(recs.length?'':'<div class="small" style="color:var(--amber)">لا يوجد عندي قارئ برواية '+esc(c.riwName())+' له توقيت للآيات، فاخترت لك قراء رواية حفص.</div>')
     +'<div class="row"><label class="f">القارئ<select id="lsRec">'+list.map(r=>'<option value="'+r[0]+'"'+(r[0]===recSel?' selected':'')+'>'+esc(r[1])+'</option>').join('')+'</select></label></div>'
-    +'<div class="row"><label class="f">إلى الآية<select id="lsTo">'+sAy.filter(x=>x.a>=a0.a).map(x=>'<option value="'+x.a+'"'+(x===pgEnd?' selected':'')+'>'+AR(num(x))+(x===pgEnd?' (آخر الصفحة)':'')+'</option>').join('')+'</select></label>'
+    +'<div class="row"><label class="f">إلى الآية<select id="lsTo">'+sAy.filter(x=>x.a>=a0.a).map(x=>'<option value="'+x.a+'"'+(x===pgEnd?' selected':'')+'>'+AR(numL(x))+(x===pgEnd?' (آخر الصفحة)':'')+'</option>').join('')+'</select></label>'
     +'<label class="f">تكرار كل آية<select id="lsRep">'+[1,2,3,5,7,10,20].map(n=>'<option value="'+n+'"'+(n===(st.rep||1)?' selected':'')+'>'+(TIMES(n))+'</option>').join('')+'</select></label></div>'
     +'<div class="row"><label class="f">تكرار المقطع كله<select id="lsAll">'+[1,2,3,5,10].map(n=>'<option value="'+n+'"'+(n===(st.all||1)?' selected':'')+'>'+(TIMES(n))+'</option>').join('')+'</select></label>'
     +'<label class="f">السرعة<select id="lsSp">'+[0.75,0.9,1,1.15,1.25,1.5].map(n=>'<option value="'+n+'"'+(n===(st.sp||1)?' selected':'')+'>'+AR(String(n).replace('.','٫'))+'×</option>').join('')+'</select></label></div>'
@@ -366,8 +366,8 @@ function startListen(list,o){ stopListen(); try{ if(C().isLive()) C().stopLive()
   const follow=a=>{ me.cur=a; me.tw=null; if(LW){ LW=null; } wordTimes(a,rid).then(W=>{ if(!me.stop&&me.cur===a&&W) me.tw={a,W}; });
     const nx=list[list.indexOf(a)+1]; if(nx) setTimeout(()=>{ if(!me.stop) wordTimes(nx,rid); },1500); };
   let pass=0, i=0, k=0;
-  const label=a=>name(a.s)+' '+AR(num(a))+(o.rep>1?' — '+AR(k+1)+' من '+AR(o.rep):'')+(o.all>1?' (الدورة '+AR(pass+1)+')':'');
-  const mark=a=>{ follow(a); c.select(a,true); lsBar(label(a)); try{ navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+name(a.s)+'، الآية '+AR(num(a)),artist:r[1]}); }catch(e){} };
+  const label=a=>name(a.s)+' '+AR(a.a)+(o.rep>1?' — '+AR(k+1)+' من '+AR(o.rep):'')+(o.all>1?' (الدورة '+AR(pass+1)+')':'');
+  const mark=a=>{ follow(a); c.select(a,true); lsBar(label(a)); try{ navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+name(a.s)+'، الآية '+AR(numL(a)),artist:r[1]}); }catch(e){} };
   async function src(a){ if(isE) return {url:'https://everyayah.com/data/'+parts[1]+'/'+p3(a.s)+p3(a.a)+'.mp3'};
     const T=await timing(parts[1],a.s), [n0,n1]=RW.get(a)||[a.a,a.a], t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===n0), tz=(Array.isArray(T)?T:[]).find(x=>+x.ayah===n1)||t; if(!t) throw new Error('t');
     const s0=(t.start_time!=null?t.start_time:t.startTime)/1000, e0=(tz.end_time!=null?tz.end_time:tz.endTime)/1000;
