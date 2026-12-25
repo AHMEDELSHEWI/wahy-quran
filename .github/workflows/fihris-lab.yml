@@ -1,0 +1,17 @@
+name: fihris-lab
+on: { push: { branches: [ lab-fihris ] } }
+permissions: { contents: write }
+concurrency: { group: fihris-lab, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          mkdir -p out; timeout 150 node fihris-lab/live.js > out/live.txt 2>&1; echo "exit $?" >> out/live.txt; cat out/live.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "fihris-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-fihris-out
