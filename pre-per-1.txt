@@ -1,0 +1,7 @@
+422 {"error":"Scan size limit exceeded: attempted to read 300092336 bytes, limit is 300000000 bytes\n\nMake sure that\n\n1. the Parquet files contain a page index to enable random access without loading e
+422 {"error":"Scan size limit exceeded: attempted to read 300092336 bytes, limit is 300000000 bytes\n\nMake sure that\n\n1. the Parquet files contain a page index to enable random access without loading e
+422 {"error":"Scan size limit exceeded: attempted to read 300092336 bytes, limit is 300000000 bytes\n\nMake sure that\n\n1. the Parquet files contain a page index to enable random access without loading e
+422 {"error":"Scan size limit exceeded: attempted to read 300092336 bytes, limit is 300000000 bytes\n\nMake sure that\n\n1. the Parquet files contain a page index to enable random access without loading e
+{"row_idx":0,"row":{"id":1606,"num_samples":202560,"path":"/root/.cache/huggingface/datasets/downloads/extracted/534e08afcc54c319c6543fcf418dc1e43667be324f46ebdb9a4392c4424c2dd7/10013199422658976283.wav","audio":[{"src":"https://datasets-server.huggingface.co/cached-assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/ar_eg/validation/0/audio/audio.wav?Expires=1798183383&Signature=kIUJWLisUVplwqGfQZvrpqX9Lbnzl8XGLegRRtFWVGGRPIEJzGhvSye8jFvcXSKPwpeoQKY-1jqJiVCF9cjLjNk9wfoBNPTbj7-tFNg9lkKhNisporKW6uMAfLET33Ufr43KPYD-vZ3VcHJl-Oi7yrP-H6Ykn9QbMXguW8US0yl0Kgjvo38uSWJZRonRlDB0bXCbHaMKu
+talkers 60
+rec 225.489125

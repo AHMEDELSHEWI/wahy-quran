@@ -1,0 +1,10 @@
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/lib.js:11
+async function dl(url, file, opt) { const f = path.join(CACHE, file); if (fs.existsSync(f)) return f; let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(url, opt); if (!r.ok) throw new Error(r.status + ' ' + url.slice(0, 120)); const b = Buffer.from(await r.arrayBuffer()); fs.writeFileSync(f + '.t' + process.pid, b); fs.renameSync(f + '.t' + process.pid, f); return f; } catch (e) { err = e; await sleep(1500 * (i + 1)); } } throw err; }
+                                                                                                                                                                                                     ^
+
+Error: 403 https://zenodo.org/records/17084973/files/whisper.zip?download=1
+    at Object.dl (/home/runner/work/wahy-quran/wahy-quran/engine-lab/lib.js:11:198)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /home/runner/work/wahy-quran/wahy-quran/hams/real.js:3:26
+
+Node.js v22.24.0
