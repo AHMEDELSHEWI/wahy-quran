@@ -1,0 +1,21 @@
+name: rmz-lab
+on: { push: { branches: [ lab-rmz ] } }
+permissions: { contents: write }
+concurrency: { group: rmz-lab, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy: { fail-fast: false, matrix: { j: [ { n: s384, c: "node rmz-lab/shots.js 384x785 set,tiles:0:1,fath" }, { n: s360, c: "node rmz-lab/shots.js 360x640 set,tiles:0:1" }, { n: sheet, c: "node rmz-lab/sheet.js" }, { n: up, c: "node rmz-lab/upgrade.js" } ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          mkdir -p out /tmp/old; git fetch -q --depth 1 origin 950d4c0d9d6b6cc99ae97cc7d9776e0bbf9eeb4c && git archive FETCH_HEAD musahhih | tar x -C /tmp/old
+          timeout 540 bash -c "$C" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "rmz-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-rmz-${{ matrix.j.n }}
