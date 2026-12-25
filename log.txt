@@ -1,0 +1,3 @@
+RESULT jam {"open":[3622,1040],"sharp":[3194,2079],"turnQuick":8,"turn":"1 max 1","fast":"2 max 12","jump":[1932,1040],"again":[17,1040],"anew":[755,1040]}
+RESULT reader {"open":[2095,926],"sharp":[-1,926],"turnQuick":2,"turn":"2 max 2","fast":"547 max 562","jump":[934,926],"again":[33,926],"anew":[577,926]}
+
