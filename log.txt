@@ -1,0 +1,78 @@
+
+#### alfirdwsiy2018_gmail_301_201809 ia902803.us.archive.org ia802803.us.archive.org zip أسماء سور القرآن وفضائلها - منيرة الدوسري  كتاب   اقرا  اونلاين  301_jp2.zip 335520932
+ كتاب   اقرا  اونلاين  301.pdf 10919390 original ;    اقرا  اونلاين  301_text.pdf 38850632 derivative
+direct r1 d1         200 ttfb=0.943365 all=1.404399 size=595101 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r1 d1 again   200 ttfb=0.834702 all=1.097061 size=595101 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r2 d1         200 ttfb=0.753864 all=0.884733 size=202662 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r3 d2         200 ttfb=0.873217 all=0.938312 size=59181 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r0 d2         200 ttfb=0.937342 all=1.262908 size=1161636 type=image/jpeg acao=https://ahmedelshewi.github.io
+download r1          200 ttfb=1.053970 all=1.313897 size=457344 type=image/jpeg acao=*,https://ahmedelshewi.github.io
+page/n               200 ttfb=1.017072 all=1.275996 size=402120 type=image/jpeg acao=none
+iiif                 200 ttfb=0.671118 all=0.867166 size=157341 type=image/jpeg acao=*
+iiif again           200 ttfb=0.757174 all=0.954572 size=157341 type=image/jpeg acao=*
+six at once 1508 ms
+
+#### asbab_nozol ia600803.us.archive.org ia800803.us.archive.org zip asnz_jp2.zip 251515262
+asnz.pdf 7779833 original ; asnz_text.pdf 28030605 derivative
+direct r1 d1         200 ttfb=0.853959 all=1.113048 size=509315 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r1 d1 again   200 ttfb=0.772721 all=1.033824 size=509315 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r2 d1         200 ttfb=0.771479 all=0.966175 size=231490 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r3 d2         200 ttfb=0.771967 all=0.837517 size=83145 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r0 d2         200 ttfb=0.967780 all=1.361222 size=1124714 type=image/jpeg acao=https://ahmedelshewi.github.io
+download r1          200 ttfb=1.252188 all=1.513961 size=536065 type=image/jpeg acao=*,https://ahmedelshewi.github.io
+page/n               200 ttfb=0.980437 all=1.176895 size=364873 type=image/jpeg acao=none
+iiif                 200 ttfb=0.581444 all=0.912197 size=201728 type=image/jpeg acao=*
+iiif again           200 ttfb=0.555117 all=0.754388 size=201728 type=image/jpeg acao=*
+six at once 1203 ms
+
+#### bbbbbbbbbbbbbbbbbbbbbbbbb0191016_1334 ia600908.us.archive.org ia800908.us.archive.org zip رواية ورش عن نافع من طريق الأزرق  اقرا  اونلاين القران مكتوب  مصحف مراجعة الشيخ توفيق ضمرة ضمره _jp2.zip 698647019
+جعة الشيخ توفيق ضمرة ضمره .pdf 118705900 original
+direct r1 d1         200 ttfb=0.959320 all=3.495615 size=687663 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r1 d1 again   200 ttfb=0.873832 all=2.753674 size=687663 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r2 d1         200 ttfb=0.856965 all=1.248147 size=264294 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r3 d2         200 ttfb=0.898082 all=0.963337 size=86550 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r0 d2         200 ttfb=1.191132 all=5.427087 size=2155319 type=image/jpeg acao=https://ahmedelshewi.github.io
+download r1          200 ttfb=1.046726 all=2.911473 size=683512 type=image/jpeg acao=*,https://ahmedelshewi.github.io
+page/n               200 ttfb=1.007512 all=2.122815 size=498814 type=image/jpeg acao=none
+iiif                 200 ttfb=0.660299 all=0.989021 size=402304 type=image/jpeg acao=*
+iiif again           200 ttfb=0.604992 all=0.934568 size=402304 type=image/jpeg acao=*
+six at once 4044 ms
+
+#### quran-tafsir-qurtubi-pdf ia903105.us.archive.org ia803105.us.archive.org zip tafsir-qurtubi-00-front_jp2.zip 473849
+tafsir-qurtubi-00-front.pdf 636546 original ; tafsir-qurtubi-01-intro.pdf 610969 original ; tafsir-qurtubi-01.pdf 12411706 original ; tafsir-qurtubi-02.pdf 12146991 original ; tafsir-qurtubi-03.pdf 11669761 original ; tafsir-qurtubi-04.pdf 11937885 original
+direct r1 d1         503 ttfb=0.596798 all=0.596896 size=2258 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r1 d1 again   503 ttfb=0.504631 all=0.504730 size=2256 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r2 d1         503 ttfb=0.456785 all=0.456894 size=2257 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r3 d2         503 ttfb=0.546154 all=0.546257 size=2220 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r0 d2         503 ttfb=0.443997 all=0.444107 size=2221 type=image/jpeg acao=https://ahmedelshewi.github.io
+download r1          503 ttfb=1.501456 all=1.501697 size=2257 type=image/jpeg acao=*,https://ahmedelshewi.github.io
+page/n               200 ttfb=1.393851 all=1.654993 size=595993 type=image/jpeg acao=none
+iiif                 500 ttfb=0.435754 all=0.435913 size=41 type=text/plain;charset=utf-8 acao=*
+iiif again           500 ttfb=0.367134 all=0.367234 size=41 type=text/plain;charset=utf-8 acao=*
+six at once 611 ms
+
+#### elshandawily14829 ia601600.us.archive.org ia801600.us.archive.org zip جامع البيان عن تأويل آي القرآن تفسير الطبري المحقق عبد الله بن عبد المحسن التركي الجزء 1 _jp2.zip 245741167
+عبد المحسن التركي الجزء 1 .pdf 12120815 original ; لمحسن التركي الجزء 1 _text.pdf 25439313 derivative ; بد المحسن التركي الجزء 10 .pdf 11901545 original ; محسن التركي الجزء 10 _text.pdf 24589027 derivative ; بد المحسن التركي الجزء 11 .pdf 12947318 original ; محسن التركي الجزء 11 _text.pdf 25617442 derivative
+direct r1 d1         200 ttfb=0.809497 all=1.033349 size=205133 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r1 d1 again   200 ttfb=0.758199 all=0.936667 size=205133 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r2 d1         200 ttfb=0.760515 all=0.890132 size=70246 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r3 d2         200 ttfb=0.826316 all=0.826451 size=25110 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r0 d2         200 ttfb=0.774011 all=1.033690 size=494714 type=image/jpeg acao=https://ahmedelshewi.github.io
+download r1          200 ttfb=1.021917 all=1.153795 size=177852 type=image/jpeg acao=*,https://ahmedelshewi.github.io
+page/n               200 ttfb=1.191737 all=1.774982 size=380144 type=image/jpeg acao=none
+iiif                 200 ttfb=0.655332 all=0.930209 size=188295 type=image/jpeg acao=*
+iiif again           200 ttfb=0.716532 all=0.981147 size=188295 type=image/jpeg acao=*
+six at once 1527 ms
+
+#### musshaf_kuweit ia600103.us.archive.org ia800103.us.archive.org zip مصحف_دولة_الكويت_للقراءات_العشر_ملون_jp2.zip 112239591
+الكويت_للقراءات_العشر_ملون.pdf 399401194 original ; ت_للقراءات_العشر_ملون_text.pdf 20371193 derivative
+direct r1 d1         200 ttfb=0.816191 all=0.946670 size=99071 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r1 d1 again   200 ttfb=0.931089 all=1.062284 size=99071 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r2 d1         200 ttfb=0.868997 all=0.869152 size=30150 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r3 d2         200 ttfb=1.035259 all=1.035389 size=6386 type=image/jpeg acao=https://ahmedelshewi.github.io
+direct r0 d2         200 ttfb=0.803795 all=1.157731 size=366315 type=image/jpeg acao=https://ahmedelshewi.github.io
+download r1          200 ttfb=1.056820 all=1.187466 size=108046 type=image/jpeg acao=*,https://ahmedelshewi.github.io
+page/n               200 ttfb=1.161267 all=1.356199 size=190070 type=image/jpeg acao=none
+iiif                 403 ttfb=0.625374 all=0.625482 size=75 type=text/plain;charset=utf-8 acao=*
+iiif again           403 ttfb=0.427947 all=0.428062 size=75 type=text/plain;charset=utf-8 acao=*
+six at once 1075 ms
