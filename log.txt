@@ -1,0 +1,12 @@
+## memory after many books
+22 MB, canvases 0 MB
+0 22 MB, canvases 0 MB
+1 22 MB, canvases 0 MB
+2 23 MB, canvases 0 MB
+errors 
+## memory after many books
+22 MB, canvases 0 MB
+0 22 MB, canvases 0 MB
+1 22 MB, canvases 0 MB
+2 22 MB, canvases 0 MB
+errors 
