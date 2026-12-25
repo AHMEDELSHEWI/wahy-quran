@@ -1,0 +1,39 @@
+#### 384
+## page that fails
+150 {"on":true,"title":"دار الصحابة: القراءات العشر الصغرى","pn":"صفحة ١٥٠ من ٦٠٤","el":"IMG","px":null,"alt":"صفحة ١٥٠","msg":""}
+300 no line {"on":true,"title":"دار الصحابة: القراءات العشر الصغرى","pn":"صفحة ٣٠٠ من ٦٠٤","el":null,"px":null,"alt":null,"msg":"تعذَّر تحميل هذه الصفحة من أرشيف الإنترنت.أعد المحاولة"} pictures left 0 button أعد المحاولة
+again {"on":true,"title":"دار الصحابة: القراءات العشر الصغرى","pn":"صفحة ٣٠٠ من ٦٠٤","el":"IMG","px":null,"alt":"صفحة ٣٠٠","msg":""}
+## a file in the book window
+{"v":true,"n":2,"bg":"rgb(255, 255, 255)","pg":"صفحة ١ من ١٢","note":"نسختك من جهازك، بجودة ملفها الأصلية، محفوظة في هذا المتصفح وحده ولا تُرسَل إلى أي مكان. للتكبير اضغط «+»، ولتنتقل إلى صف"}
+errors 
+#### 360
+## page that fails
+150 {"on":true,"title":"دار الصحابة: القراءات العشر الصغرى","pn":"صفحة ١٥٠ من ٦٠٤","el":"IMG","px":null,"alt":"صفحة ١٥٠","msg":""}
+300 no line {"on":true,"title":"دار الصحابة: القراءات العشر الصغرى","pn":"صفحة ٣٠٠ من ٦٠٤","el":null,"px":null,"alt":null,"msg":"تعذَّر تحميل هذه الصفحة من أرشيف الإنترنت.أعد المحاولة"} pictures left 0 button أعد المحاولة
+again {"on":true,"title":"دار الصحابة: القراءات العشر الصغرى","pn":"صفحة ٣٠٠ من ٦٠٤","el":"IMG","px":null,"alt":"صفحة ٣٠٠","msg":""}
+## a file in the book window
+{"v":true,"n":2,"bg":"rgb(255, 255, 255)","pg":"صفحة ١ من ١٢","note":"نسختك من جهازك، بجودة ملفها الأصلية، محفوظة في هذا المتصفح وحده ولا تُرسَل إلى أي مكان. للتكبير اضغط «+»، ولتنتقل إلى صف"}
+errors 
+errors 
+## four tafsir volumes from the phone opened over the reader, no connection
+2 {"f":"المجلد ٢، صفحة ٣١"}
+3 {"f":"المجلد ٣، صفحة ٣١"}
+4 {"f":"المجلد ٤، صفحة ٣١"}
+5 {"f":"المجلد ٥، صفحة ٣١"}
+151 {"on":true,"title":"مصحف الكويت","pn":"صفحة ١٥١ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+300 {"on":true,"title":"مصحف الكويت","pn":"صفحة ٣٠٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+## app: a book of the library read a little, then no connection
+{"v":true,"a":false,"n":"لا يوجد اتصال الآن، فلا يُفتح من الكتاب إلا الصفحات المحفوظة على جهازك."}
+## asbab after a cut
+no line: تعذَّر تحميل صفحة الكتاب الآن.أعد المحاولة canvases 0
+line back: ريج المحقق في الحاشية. اضغط عليها لتفتح الصفحة كاملة.صفحة ٤٤ canvases 0 asked 2
+an ayah not asked for before: يج المحقق في الحاشية. اضغط عليها لتفتح الصفحة كاملة.صفحة ٢٦٠ canvases 0
+## a kept picture that is damaged, in the book window
+damaged 2 image service fail  1000
+damaged 2 image service ok  500
+## memory after many books
+133 MB, canvases 0 MB
+0 133 MB, canvases 0 MB
+1 133 MB, canvases 0 MB
+2 133 MB, canvases 0 MB
+errors 
