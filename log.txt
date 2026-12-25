@@ -1,0 +1,8 @@
+live2-384 pressed again while it opens {"live":false,"starting":false,"fab":"fab","heard":0,"ac":null,"lst":"","say":""} mic left open ended
+live2-384 and pressed once more it starts {"live":true,"starting":false,"fab":"fab on","heard":7.3,"ac":"running","lst":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","say":""}
+live2-384 held 4.5 s {"live":true,"starting":false,"fab":"fab on","heard":7.3,"ac":"suspended","lst":"خطأ أثناء الاستماع: توقّف الميكروفون، وأنتظر عودته.","say":"خطأ أثناء الاستماع: توقّف الميكروفون، وأنتظر عودته."}
+live2-384 held 13 s {"live":false,"starting":false,"fab":"fab","heard":0,"ac":null,"lst":"خطأ أثناء الاستماع: انقطع الميكروفون. اضغط الزر لتكمل.","say":"خطأ أثناء الاستماع: انقطع الميكروفون. اضغط الزر لتكمل."}
+live2-384 muted 4.5 s {"live":true,"starting":false,"fab":"fab on","heard":11.3,"ac":"running","lst":"خطأ أثناء الاستماع: توقّف الميكروفون، وأنتظر عودته.","say":"خطأ أثناء الاستماع: توقّف الميكروفون، وأنتظر عودته."}
+live2-384 back {"live":true,"starting":false,"fab":"fab on","heard":12.9,"ac":"running","lst":"اقرأ من أي موضع، فقد عاد الميكروفون.","say":"اقرأ من أي موضع، فقد عاد الميكروفون."}
+live2-384 later {"live":true,"starting":false,"fab":"fab on","heard":16.9,"ac":"running","lst":"اقرأ من أي موضع، فقد عاد الميكروفون.","say":""}
+live2-384 recording kept [["shuba",["18:104:0","18:105:1"]],["hafs",[]],["hafs",[]]] window open false marks 0
