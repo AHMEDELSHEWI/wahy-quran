@@ -1,0 +1,29 @@
+ANR at opening
+12-25 06:21:31.311   666  3734 E ActivityManager: ANR in com.google.android.gms.persistent
+12-25 06:21:31.311   666  3734 E ActivityManager: PID: 1455
+12-25 06:21:31.311   666  3734 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+12-25 06:21:31.311   666  3734 E ActivityManager: ErrorId: 57e5cccd-972f-4ac9-90f2-bc072f8ca907
+12-25 06:21:31.311   666  3734 E ActivityManager: Frozen: false
+12-25 06:21:31.311   666  3734 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+12-25 06:21:31.311   666  3734 E ActivityManager: ----- Output from /proc/pressure/memory -----
+
+
+BIG ["ok",[{"g":0,"k":"f399401194","i":"musshaf_kuweit","n":"مصحف_دولة_الكويت_للقراءات_العشر_ملون.pdf","z":399401194},{"g":0,"k":"f139333160","i":"20210506_20210506_1355","n":"مصحف دار الصحابة في القراءات العشر المتواترة من طريق الشاطبية والدرة (ملون).pdf","z":139333160},{"g":1,"k":"f373848284","i":"Quran22s","n":"Quran22.pdf","z":373848284},{"g":1,"k":"f289699228","i":"Quran17_201609","n":"Quran17.pdf","z":289699228}]]
+PASS two at a time at most 2
+f139333160.dl 5109797, f399401194.dl 3995684
+PASS goes on after the app is closed f139333160.dl 7534629, f399401194.dl 7731236 > f139333160.dl 13695013, f399401194.dl 13514788
+kill 
+PASS list kept after the process was killed f139333160.dl 13834277, f399401194.dl 13678628 > f139333160.dl 37228576, f399401194.dl 34256642
+restart f139333160.dl 37490720, f399401194.dl 34322178 > f139333160.dl 50038811, f399401194.dl 50165216 > f139333160.dl 67602459, f399401194.dl 73676256
+  * ServiceRecord{91c81b0 u0 io.github.ahmedelshewi.musahhih/.RecService c:io.github.ahmedelshewi.musahhih}
+
+PASS goes on by itself after the phone restarts 
+after restart run 0:0/2 1:0/2
+PASS stops with 1 GiB left full 940605440
+PASS goes on when there is room run
+f139333160.pdf 139333160, f289699228.pdf 289699228, f373848284.pdf 373848284, f399401194.pdf 399401194
+PASS the large files whole 0:2/2 1:2/2
+PASS sizes as at the source 
+ALL run 0:2/27 1:3/74 3:0/30 4:0/753 rec 1/1482 cur 3
+PASS everything: runs 
+PASS cancelled, what was saved stays idle
