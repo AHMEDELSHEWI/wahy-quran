@@ -181,7 +181,7 @@ setInterval(()=>{ if(!document.hidden) pfAll(); },400); pfAll();
 // touch does the page draw in whole between them, and it returns as it was when they go. Nothing lies over a line in either state.
 // bottom() = the strip (vecRatio, fill.js); room() = {top, bottom} now (fitPage). A new bar that stays at the top or the bottom: add its id below.
 const SAFE=document.createElement('div'); SAFE.style.cssText='position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-bottom,0px);border-top:env(safe-area-inset-top,0px) solid transparent'; B.append(SAFE);
-const safeB=()=>SAFE.clientHeight, safeT=()=>SAFE.offsetHeight-SAFE.clientHeight, STRIP=44, TOPS=['tsbar'], BOTS=['fthB','lsbar','fwBar','phW','mutbox'];
+const safeB=()=>SAFE.clientHeight, safeT=()=>SAFE.offsetHeight-SAFE.clientHeight, STRIP=44, TOPS=['tsbar'], BOTS=['fthB','lsbar','fwBar','phW','tsjW','mutbox'];
 function seen(el){ if(!el||el.hidden||el.closest('dialog')) return null; const r=el.getBoundingClientRect(); if(r.height<4||r.width<4) return null; const cs=getComputedStyle(el); return cs.visibility==='visible'&&cs.display!=='none'?r:null; }
 window.UI2.top=safeT;
 window.UI2.bottom=()=>{ const ps=$('pslide'); if(!ps||!ps.classList.contains('pfix')||B.classList.contains('asOn')||B.classList.contains('pext-on')) return 0; return STRIP+safeB(); };
