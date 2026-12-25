@@ -1,6 +1,6 @@
 // recitations to teach from: random ayat of many readers and riwayat, kept in the runner only. The readers kept for measuring are not here.
 'use strict'; const L = require('./cond'), { fs, D } = L, C = L.CACHE; const F0 = globalThis.fetch; globalThis.fetch = (u, o) => F0(u, { signal: AbortSignal.timeout(60000), ...o });
-const cfg = JSON.parse(fs.readFileSync(process.env.TCFG || 'hams/train.json')).data, r = require('./dsp').rng(cfg.seed || 5), E = L.prep(L.engine(L.M + '/engine.js'));
+const cfg = JSON.parse(fs.readFileSync(process.env.TCFG || 'hams/train.json')).data, r = require('./dsp').rng((cfg.seed || 5) + 100 * (+process.env.SEED || 0)), E = L.prep(L.engine(L.M + '/engine.js'));
 async function pool(items, n, f) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; try { await f(items[k], k); } catch (e) { if (Math.random() < .05) console.log(e.message.slice(0, 100)); } } })); }
 (async () => { fs.mkdirSync(C + '/tr', { recursive: true }); fs.mkdirSync(C + '/talktr', { recursive: true }); const jobs = []; let secs = 0;
   for (const f of cfg.ea) for (let i = 0; i < cfg.n; i++) { const a = D.ayat[Math.floor(r() * D.ayat.length)]; jobs.push(['ea', f, a, 0]); }

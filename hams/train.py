@@ -137,9 +137,12 @@ def main():
     s = ort.InferenceSession(C + '/model-fp32.onnx'); z = np.random.randn(1, 80, 300).astype(np.float32); names = [i.name for i in s.get_inputs()]; o = s.run(None, {names[0]: z, names[1]: np.zeros(1, np.int64)} if 'mel' in names[0] else {names[1]: z, names[0]: np.zeros(1, np.int64)})[0]
     with torch.no_grad(): d = float((T(torch.from_numpy(z), torch.zeros(1, dtype=torch.long)) - torch.from_numpy(o)).abs().max()); print('same as the published file, largest difference', d, flush=True); assert d < 1e-2
     S = Enc(); S.load_state_dict(T.state_dict()); 
-    if CFG.get('from'): S.load_state_dict(torch.load(CFG['from']))
+    PT = sorted(glob.glob(os.environ.get('FROM', C + '/none/*.pt')))   # the round before: the pupils that learnt side by side are averaged
+    if PT: Z = [torch.load(f) for f in PT]; S.load_state_dict({k: sum(z[k].float() for z in Z) / len(Z) for k in Z[0]}); print('goes on from', len(Z))
+    SEED = CFG.get('seed', 1) + 100 * int(os.environ.get('SEED', 0))
+    if os.environ.get('MODE') == 'export': S.eval(); torch.save({k: v.half() for k, v in S.state_dict().items()}, OUT + '/hams.pt'); return export(S)
     for p in T.parameters(): p.requires_grad = False
-    cl = Clips(C + '/tr'); ns = Noise(); r = random.Random(CFG.get('seed', 1)); torch.manual_seed(CFG.get('seed', 1)); np.random.seed(CFG.get('seed', 1))
+    cl = Clips(C + '/tr'); ns = Noise(); r = random.Random(SEED); torch.manual_seed(SEED); np.random.seed(SEED % 2**31)
     P = [p for p in S.parameters() if p.requires_grad]; opt = torch.optim.AdamW(P, lr=CFG['lr'], weight_decay=.01, betas=(.9, .98)); hours = CFG['hours']; bs = CFG.get('bs', 16); ema = {k: v.clone() for k, v in S.state_dict().items()}; n = 0; acc = {}; t1 = time.time(); last = 0
     vr = random.Random(999); V = [batch(cl, ns, vr, 8) for _ in range(6)]
     def val():
@@ -154,7 +157,7 @@ def main():
     while True:
         el = (time.time() - t1) / 3600 / hours
         if el >= 1: break
-        lr = CFG['lr'] * min(1, (n + 1) / 100) * (0.5 + 0.5 * math.cos(math.pi * el)); 
+        pa, pb = CFG.get('part', [0, 1]); lr = CFG['lr'] * (min(1, (n + 1) / 100) if pa == 0 else 1) * (0.05 + 0.95 * (0.5 + 0.5 * math.cos(math.pi * (pa + (pb - pa) * el)))); 
         for g in opt.param_groups: g['lr'] = lr
         A, Y, R, ln, kd = batch(cl, ns, r, bs)
         with torch.no_grad(): pt = T(logmel(A), R, ln)
@@ -165,8 +168,8 @@ def main():
             per = (kl * w).sum(1) / w.sum(1)
         for i, k in enumerate(kd): q = acc.setdefault(k, [0, 0]); q[0] += float(per[i]); q[1] += 1
         if n in (5, 20) or n % 100 == 0: print(n, 'h %.2f' % ((time.time() - T0) / 3600), 'lr %.1e' % lr, {k: round(v[0] / v[1], 3) for k, v in acc.items()}, 's/step %.2f' % ((time.time() - t1) / n), flush=True); acc = {}
-        if time.time() - last > 1500: last = time.time(); print('val', val(), flush=True); torch.save(ema, OUT + '/hams.pt')
-    S.load_state_dict(ema); print('end', n, val(), flush=True); S.eval(); torch.save(ema, OUT + '/hams.pt'); export(S)
+        if time.time() - last > 1500: last = time.time(); print('val', val(), flush=True); torch.save({k: v.half() for k, v in ema.items()}, OUT + '/hams.pt')
+    S.load_state_dict(ema); print('end', n, val(), flush=True); S.eval();  torch.save({k: v.half() for k, v in ema.items()}, OUT + '/hams.pt'); export(S)
 def export(S):
     class X(nn.Module):
         def __init__(s): super().__init__(); s.m = S

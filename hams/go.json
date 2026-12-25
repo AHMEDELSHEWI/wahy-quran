@@ -1,12 +1,1 @@
-{
-"z": 6,
-"out": "lab-hams-6",
-"jobs": [
-{
-"tag": "dry",
-"p": 1,
-"pre": "pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q numpy onnx onnxruntime; mkdir -p engine-lab/cache; cd engine-lab/cache; for f in model.safetensors onnx/model-fp32.onnx; do curl -sSL --retry 4 -o $(basename $f) https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/$f; done; cd ../..; TCFG=hams/dry.json node hams/get.js",
-"cmd": "TCFG=hams/dry.json python3 hams/train.py"
-}
-]
-}
+{"z":7,"out":"lab-hams-7","jobs":[{"tag":"now","p":4,"pre":"bash hams/realget.sh","cmd":"node hams/real.js"}]}
