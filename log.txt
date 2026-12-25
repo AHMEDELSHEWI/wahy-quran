@@ -1,0 +1,9 @@
+live-384 1 started {"live":true,"starting":false,"fab":"fab on","heard":5,"ac":"running","lst":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","say":""}
+live-384 2 two quick presses to stop {"live":true,"starting":false,"fab":"fab on","heard":2.9,"ac":"running","lst":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","say":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي."} toast لم أسمع آية كاملة، فلا نتيجة لهذه التلاوة.
+live-384 4 the sound context held: {"live":true,"starting":false,"fab":"fab on","heard":4.5,"ac":"suspended","lst":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","say":""} five seconds after he is back {"live":true,"starting":false,"fab":"fab on","heard":4.5,"ac":"suspended","lst":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","say":""}
+live-384 4b resumed by the test {"live":true,"starting":false,"fab":"fab on","heard":6,"ac":"running","lst":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","say":""}
+live-384 5 microphone muted by the system {"live":true,"starting":false,"fab":"fab on","heard":7.6,"ac":"running","lst":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","say":""}
+live-384 6 riwaya changed in the middle {"live":false,"starting":false,"fab":"fab","heard":0,"ac":null,"lst":"توقّف التسميع.","say":""} riw hafs window open true سورة الكهف، الآية ١٠٥ | قراءتك yـَٔايَٰتِ حرف «y» ساكنًا الصواب بِـَٔايَٰتِ حرف «x» ساكنًا | saved in shuba {"shuba":1}
+live-384 7 page turned and the settings opened {"live":true,"starting":false,"fab":"fab on","heard":7.9,"ac":"running","lst":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","say":""} page 100
+live-384 8 microphone taken {"live":false,"starting":false,"fab":"fab","heard":0,"ac":null,"lst":"خطأ أثناء الاستماع: انقطع الميكروفون. اضغط الزر لتكمل.","say":"خطأ أثناء الاستماع: انقطع الميكروفون. اضغط الزر لتكمل."}
+live-384 9 streak before ١ after 66 s of silence ١ {"20812":{"t":98,"a":2,"l":112,"p":[304]}}
