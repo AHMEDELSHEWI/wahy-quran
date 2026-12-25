@@ -1,0 +1,12 @@
+engine there 1535
+
+hafs|tb:32:2||ext=mp3,enough=12
+  ok   riwaya "hafs"
+  memory MB 215 ayat after s 36.4
+  took 36.6 s for 7823.8 s speed 0.03851198362083172 { sec: 7823.777959183673, ms: 30906.5, found: 0, whole: false } at first track 7 page 2
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept 0
+
+FAILED: 0
