@@ -1,0 +1,10 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+idle { page: 208, all: 466 }
+base cpu 100 idle { page: 214, all: 402 }
+engine opened in 1496 ms { page: 347, all: 532 }
+engine at rest { page: 349, all: 534 }
+base cpu 100 run 1 {"at":1798218392706,"rtf":0.07470357142856976,"live":{"late":0.7464375000000025,"slow":2.807599999999977,"look":6.829699999999954,"words":20,"judged":20,"right":18},"open":1.4620999999999766,"mem":130482176,"riw":"qalun","rate":0.07360848131470425}
+base cpu 100 run 2 {"at":1798218443798,"rtf":0.073074999999995,"live":{"late":0.6975999999999773,"slow":2.3709999999999996,"look":6.644900000000023,"words":20,"judged":20,"right":18},"open":1.4620999999999766,"mem":130482176,"riw":"qalun","rate":0.07230488103174845}
+highest while reciting 440 after { page: 352, all: 547 }
+
