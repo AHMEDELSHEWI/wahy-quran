@@ -1,0 +1,13 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+now of 20 s: FunctionCall 24ms×1038, HandlePostMessage 24ms×14, TimerFire 20ms×473, UpdateLayoutTree 14ms×68, Layout 12ms×68, Paint 5ms×136, PrePaint 4ms×242, FireAnimationFrame 4ms×484, Layerize 3ms×242, HitTest 0ms×4 | sum 111
+   elements styled each time 1
+68 LayoutInvalidationTracking | Added to layout ;  ; #text ;  ;  ;  ;  ;  ; ""
+67 LayoutInvalidationTracking | Removed from layout ;  ; #text ;  ;  ;  ;  ;  ; ""
+67 StyleRecalcInvalidationTracking | Affected by :has() ;  ; HTML ;  ;  ;  ;  ;  ; ""
+67 StyleRecalcInvalidationTracking | Node was inserted into tree ;  ; #text ;  ;  ;  ;  ;  ; ""
+6 StyleRecalcInvalidationTracking | Inline CSS style declaration was mutated ;  ; I ;  ;  ;  ;  ;  ; ""
+6 ScheduleStyleInvalidationTracking |  ;  ; I ;  ;  ; style ;  ;  ; ""
+6 StyleInvalidatorInvalidationTracking | Invalidation set invalidates self ;  ; I ;  ;  ;  ;  ;  ; [{"id":"0x19cc003a7ec0"}]
+6 StyleRecalcInvalidationTracking | Related style rule ;  ; I ;  ;  ;  ;  ;  ; ""
+6 LayoutInvalidationTracking | Style changed ;  ; I ;  ;  ;  ;  ;  ; ""
