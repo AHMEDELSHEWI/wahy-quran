@@ -1,0 +1,24 @@
+old 360x640 calm {"body":"ui2 imm calm vecv","rule":1,"vis":"visible block op1","box":[600,630],"bg":"rgba(0, 0, 0, 0)"}
+old scrolled {"body":"ui2 imm calm vecv","rule":1,"vis":"visible block op1","box":[600,630],"bg":"rgba(0, 0, 0, 0)"}
+old bars {"body":"ui2 imm vecv","rule":1,"vis":"visible block op1","box":[557,591],"bg":"rgba(0, 0, 0, 0)"}
+old 360x560 calm {"body":"ui2 imm calm vecv","rule":1,"vis":"visible block op1","box":[520,550],"bg":"rgba(0, 0, 0, 0)"}
+old scrolled {"body":"ui2 imm calm vecv","rule":1,"vis":"visible block op1","box":[520,550],"bg":"rgba(0, 0, 0, 0)"}
+old bars {"body":"ui2 imm vecv","rule":1,"vis":"visible block op1","box":[477,511],"bg":"rgba(0, 0, 0, 0)"}
+old 412x640 calm {"body":"ui2 imm calm vecv","rule":1,"vis":"visible block op1","box":[600,630],"bg":"rgba(0, 0, 0, 0)"}
+old scrolled {"body":"ui2 imm calm vecv","rule":1,"vis":"visible block op1","box":[600,630],"bg":"rgba(0, 0, 0, 0)"}
+old bars {"body":"ui2 imm vecv","rule":1,"vis":"visible block op1","box":[557,591],"bg":"rgba(0, 0, 0, 0)"}
+old 640x360 calm {"body":"ui2 imm calm vecv scrl","rule":1,"vis":"visible block op1","box":[316,360],"bg":"rgb(255, 255, 255)"}
+old scrolled {"body":"ui2 imm calm vecv scrl","rule":1,"vis":"visible block op1","box":[316,360],"bg":"rgb(255, 255, 255)"}
+old bars {"body":"ui2 imm vecv scrl","rule":1,"vis":"visible block op1","box":[319,353],"bg":"rgba(0, 0, 0, 0)"}
+new 360x640 calm {"body":"ui2 imm calm vecv","rule":0,"vis":"visible block op1","box":[600,630],"bg":"rgba(0, 0, 0, 0)"}
+new scrolled {"body":"ui2 imm calm vecv","rule":0,"vis":"visible block op1","box":[600,630],"bg":"rgba(0, 0, 0, 0)"}
+new bars {"body":"ui2 imm vecv","rule":0,"vis":"visible block op1","box":[557,591],"bg":"rgba(0, 0, 0, 0)"}
+new 360x560 calm {"body":"ui2 imm calm vecv","rule":0,"vis":"visible block op1","box":[520,550],"bg":"rgba(0, 0, 0, 0)"}
+new scrolled {"body":"ui2 imm calm vecv","rule":0,"vis":"visible block op1","box":[520,550],"bg":"rgba(0, 0, 0, 0)"}
+new bars {"body":"ui2 imm vecv","rule":0,"vis":"visible block op1","box":[477,511],"bg":"rgba(0, 0, 0, 0)"}
+new 412x640 calm {"body":"ui2 imm calm vecv","rule":0,"vis":"visible block op1","box":[600,630],"bg":"rgba(0, 0, 0, 0)"}
+new scrolled {"body":"ui2 imm calm vecv","rule":0,"vis":"visible block op1","box":[600,630],"bg":"rgba(0, 0, 0, 0)"}
+new bars {"body":"ui2 imm vecv","rule":0,"vis":"visible block op1","box":[557,591],"bg":"rgba(0, 0, 0, 0)"}
+new 640x360 calm {"body":"ui2 imm calm vecv scrl","rule":0,"vis":"visible block op1","box":[320,350],"bg":"rgba(0, 0, 0, 0)"}
+new scrolled {"body":"ui2 imm calm vecv scrl","rule":0,"vis":"visible block op1","box":[320,350],"bg":"rgba(0, 0, 0, 0)"}
+new bars {"body":"ui2 imm vecv scrl","rule":0,"vis":"visible block op1","box":[319,353],"bg":"rgba(0, 0, 0, 0)"}
