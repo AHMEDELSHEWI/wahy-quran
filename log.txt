@@ -1,0 +1,89 @@
+  ok   settings to jam (group ) "jamD"
+  ok   header jam {"id":"jamD","r":[300,374,11,40],"x":[10,58,8,46],"over":0}
+  ok   back at the first depth returns to the settings "toolsD"
+  ok   the settings icons again 
+  ok   close returns to the settings 
+  ok   the phone's Back returns to the settings "toolsD"
+  ok   then to the page 
+  ok   btn wider ["2,6,0,6,,0,,0","2,6,0,7,1,0,,0"]
+  ok   btn item opened 
+  ok   btn kubra "2,6,0,7,1,-1,w,0"
+  ok   btn sections 
+  ok   btn 1 sections closed "2,6,0,7,1,-1,w,0"
+  ok   btn 2 sughra again, item still open "2,6,0,7,1,0,w,0"
+  ok   btn 3 item closed 
+  ok   btn 4 tables closed ["2,6,0,7,1,0,,0",["2,6,0,6,,0,,0","2,6,0,7,1,0,,0","2,6,0,7,1,0,r,0"]]
+  ok   btn 5 first passage ["2,6,0,6,,0,,0","2,6,0,6,,0,,0"]
+  ok   btn still in jam 
+  ok   btn 6 settings "toolsD"
+  ok   sys wider ["2,6,0,6,,0,,0","2,6,0,7,1,0,,0"]
+  ok   sys item opened 
+  ok   sys kubra "2,6,0,7,1,-1,w,0"
+  ok   sys sections 
+  ok   sys 1 sections closed "2,6,0,7,1,-1,w,0"
+  ok   sys 2 sughra again, item still open "2,6,0,7,1,0,w,0"
+  ok   sys 3 item closed 
+  ok   sys 4 tables closed ["2,6,0,7,1,0,,0",["2,6,0,6,,0,,0","2,6,0,7,1,0,,0","2,6,0,7,1,0,r,0"]]
+  ok   sys 5 first passage ["2,6,0,6,,0,,0","2,6,0,6,,0,,0"]
+  ok   sys still in jam 
+  ok   sys 6 settings "toolsD"
+  ok   btn section bk "jamD+jamBk"
+  ok   header bk {"id":"jamBk","r":[296,374,7,42],"x":[10,66,7,42],"over":0}
+  ok   btn bk back to the sections ["jamD","2,6,0,6,,0,,1"]
+  ok   bk close goes out to the settings "toolsD"
+  ok   btn section wy "jamD+jamW"
+  ok   header wy {"id":"jamW","r":[289,372,7,40],"x":[12,72,7,40],"over":0}
+  ok   btn wy back to the sections ["jamD","2,6,0,6,,0,,1"]
+  ok   wy close goes out to the settings "toolsD"
+  ok   btn section tz "jamD+jamZ"
+  ok   header tz {"id":"jamZ","r":[281,370,8,42],"x":[14,80,8,42],"over":0}
+  ok   btn tz back to the sections ["jamD","2,6,0,6,,0,,1"]
+  ok   tz close goes out to the settings "toolsD"
+  ok   btn section mt "jamD+fwMutun"
+  ok   btn mt back to the sections ["jamD","2,6,0,6,,0,,1"]
+  ok   sys section bk "jamD+jamBk"
+  ok   header bk {"id":"jamBk","r":[296,374,7,42],"x":[10,66,7,42],"over":0}
+  ok   sys bk back to the sections ["jamD","2,6,0,6,,0,,1"]
+  ok   sys section wy "jamD+jamW"
+  ok   header wy {"id":"jamW","r":[289,372,7,40],"x":[12,72,7,40],"over":0}
+  ok   sys wy back to the sections ["jamD","2,6,0,6,,0,,1"]
+  ok   sys section tz "jamD+jamZ"
+  ok   header tz {"id":"jamZ","r":[281,370,8,42],"x":[14,80,8,42],"over":0}
+  ok   sys tz back to the sections ["jamD","2,6,0,6,,0,,1"]
+  ok   sys section mt "jamD+fwMutun"
+  ok   sys mt back to the sections ["jamD","2,6,0,6,,0,,1"]
+  ok   section -1 back to the sections ["2,6,0,6,,-1,,0","2,6,0,6,,0,,1"]
+  ok   section k back to the sections ["2,6,0,6,,0,k,0","2,6,0,6,,0,,1"]
+  ok   section ls back to the sections ["2,6,0,6,,0,,0","2,6,0,6,,0,,0"]
+  ok   section sv back to the sections ["2,6,0,6,,0,sv,0","2,6,0,6,,0,,1"]
+  ok   book list closed first 
+  ok   ways over the book 
+  ok   back to the book 
+  ok   question to its jam ["jamD","2,13,0,13,,0,,0"]
+  ok   back to the same question ["jamD+jamZ","سورة البقرة، الآية ١٣"]
+  ok   then the sections ["jamD","2,6,0,6,,0,,1"]
+  ok   btn mushaf "|B"
+  ok   header mushaf {"id":"jamB","r":[298,372,735,40],"x":[12,68,737,36],"over":0}
+  ok   header mushaf ayah {"id":"jamB","r":[298,372,432,40],"x":[12,68,434,36],"over":0}
+  ok   btn ayah closed, mushaf stays "|B"
+  ok   btn back to jam as it was ["jamD","2,6,0,6,,0,,0","2,6,0,6,,0,,0"]
+  ok   btn close goes out to the settings "toolsD"
+  ok   sys mushaf "|B"
+  ok   header mushaf {"id":"jamB","r":[298,372,735,40],"x":[12,68,737,36],"over":0}
+  ok   header mushaf ayah {"id":"jamB","r":[298,372,432,40],"x":[12,68,434,36],"over":0}
+  ok   sys ayah closed, mushaf stays "|B"
+  ok   sys back to jam as it was ["jamD","2,6,0,6,,0,,0","2,6,0,6,,0,,0"]
+  ok   sys close goes out to the settings "toolsD"
+  ok   page with a way back "|R"
+  ok   header return bar {"id":"jamRt","r":[245,374,744,38],"x":[10,70,744,38],"over":0}
+  ok   back to the sections ["jamD","2,6,0,6,,0,,1"]
+  ok   the phone's Back too "jamD"
+  ok   riwaya sheet "musD+jamD"
+  ok   nothing chosen: the sections "jamD"
+  ok   a mushaf chosen: the page with a way back "|R"
+  ok   and back "jamD"
+  ok   from the word panel "jamD"
+  ok   back to the word panel "wd"
+  ok   and to the page 
+no errors
+BAD 0
