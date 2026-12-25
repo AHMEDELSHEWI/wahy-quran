@@ -32,12 +32,17 @@ window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWo
   function say(k,x){ if(!busy) return; last=k; if(k!=='perm'&&k!=='dl') set('perm',0);
     if(k==='dl') put('run','يُنزَّل التحديث: '+AR(x)+'٪');
     else if(k==='perm'){ set('perm',Date.now()); put('run','فعِّل «السماح من هذا المصدر»، ثم ارجع إلى البرنامج.'); }
-    else if(k==='install'){ put('run',quiet()?BYE:'اضغط «تحديث» في نافذة أندرويد.'); clearTimeout(tw); tw=setTimeout(still,5000); }
+    else if(k==='install'){ put('run',quiet()?BYE:'اضغط «تحديث» في نافذة أندرويد.'); clearTimeout(tw); asking(); }
     else if(k==='hand'){ busy=false; put('hand','افتح الملف بعد تنزيله، واضغط «تحديث».',[['n','حسنًا',()=>{ set('later',Date.now()); offerN=0; hide(); }]]); }
     else if(k==='back'){ busy=false; offer(); }
     else { busy=false; put('hand','لم يكتمل التحديث.',[['y','أعد المحاولة',go],['n','لاحقًا',()=>{ set('later',Date.now()); offerN=0; hide(); }]]); } }
-  // Android's answer can be lost in the apps before build 36, and then its question never shows: asked once more by itself, then the button is there again
-  function still(){ if(!busy||last!=='install'||document.visibilityState!=='visible'||!document.hasFocus()) return; if(!twice){ twice=true; U.start(offerN); } else { twice=busy=false; offer(); } }
+  // Android's answer can be lost in the apps before build 36 (seen on Android 13, 14 and 17, mostly right after its permission), and then its question
+  // never shows. The page had the focus and lost it = the question is on the screen. It still has it after five seconds = asked once more by itself.
+  // It never had it (nothing touched yet) = nobody can tell, so the button simply stands there again
+  function asking(){ let had=false, n=0; const q=quiet(), end=q?120:20;   /* without a question the phone may need its time to put it in */
+    const beat=()=>{ if(!busy||last!=='install') return; const f=document.hasFocus()&&document.visibilityState==='visible'; had=had||f;
+      if(++n<end){ tw=setTimeout(beat,250); return; } if(document.visibilityState!=='visible'||had&&!f) return;
+      if(f&&!twice&&!q){ twice=true; U.start(offerN); } else { twice=busy=false; offer(); } }; beat(); }
   async function look(){ if(!L||!U||busy) return; const me=mine()||1;   /* the first apps don't know their number */ tried=Date.now();
     let n=Math.max(+J.app||0,+get('best')||0); if(Date.now()-(+get('asked')||0)>EVERY||n<=me&&Date.now()-(+get('asked')||0)>HOUR){ try{ const b=await U.latest(); set('asked',Date.now()); if(b){ set('best',b.n); n=Math.max(n,b.n); } }catch(e){} }
     if(n<=me) return;
@@ -53,6 +58,5 @@ window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWo
     next(); look(); }
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ if(U&&Date.now()-tried>HOUR) look();
       if(busy&&last==='install') setTimeout(()=>{ if(busy&&last==='install'&&document.visibilityState==='visible'){ busy=false; offer(); } },4000); }   /* he left Android's question without an answer: the button is there again */
-   
     else if(L&&L.leaving&&!(window.MusBusy&&window.MusBusy())) try{ L.leaving(); }catch(e){} });
   return {boot,say,look}; })();
