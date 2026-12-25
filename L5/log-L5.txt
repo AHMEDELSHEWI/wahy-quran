@@ -1,0 +1,5 @@
+old ready 1937 shell-v972
+old: said there? true
+new installed after -1 shell-v973
+page 120 scripts engine.js?v=43,natija.js?v=4,adawat.js?v=32 said true
+
