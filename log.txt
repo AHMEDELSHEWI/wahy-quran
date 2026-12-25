@@ -1,0 +1,15 @@
+07:35:55 live: shell-v979 {"app":37, "news":[ "يتحدَّث البرنامج وحده، ويخبرك هنا بالجديد." ]}  jadid.js 8214 tag true
+07:36:00 Performing Streamed Install
+Success 35
+07:36:17 pressed ثبِّت الآن
+07:36:25 com.android.settings/.spa.SpaActivity
+07:36:28 allowed Allow from this source
+07:36:34 com.google.android.packageinstaller/com.android.packageinstaller.v2.ui.InstallLaunch
+07:36:40 Android asked: Update
+07:36:42 version 37
+07:37:00 crashes none
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Created VkInstance:0x558e644f6000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x558e644f6000 for application:'' engine:''.
+INFO         | Created VkInstance:0x558e7c1f6000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x558e7c1f6000 for application:'' engine:''.
