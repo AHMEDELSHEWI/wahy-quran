@@ -1,0 +1,72 @@
+store-384 one saved 1
+store-384 filled 30
+store-384 recite with a full store {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":4,"cards":3} open now 1 toast وسام جديد: أول آيةسمّعتَ أول آية. بارك الله فيك.
+store-384 أخطائي shows السابقة ١ | ‹ السابق ١ من ١ التالي ›
+store-384 mark an ayah: kept? false toast 
+store-384 wird progress: ayat of today [{"t":0,"a":2,"l":80,"p":[2,3]}]
+store-384 after opening again: open 1 (3 were found since)
+store-384 tab two recited ten ayat and began a wird {"today":[10],"ayat":10,"harvest":10,"mistakes":1,"wirds":1}
+store-384 then tab one recited one ayah and began another {"today":[1],"ayat":1,"harvest":1,"mistakes":2,"wirds":1}
+store-384 broken mus.hm [] boot 2  saved=1 day= WARNING TypeError: Cannot read properties of undefined (reading '20812')
+    at active (http://127.0.0.1:8101/musahhih/himma.js?v=29:51:32)
+    at streak (http://127.0.0.1:8101/musahhih/himma.js?v=29:52:46)
+    at chip (http://127.0.0.1:8101/musahhih/himma.js?v=29:288:85)
+    at Object.init (http://127.0.0. | WARNING TypeError: Cannot read properties of undefined (reading '20812')
+    at day (http://127.0.0.1:8101/musahhih/himma.js?v=29:20:19)
+    at Object.ayah (http://127.0.0.1:8101/musahhih/himma.js?v=29:26:25)
+    at show (http://127.0.0.1:8101/musahhih/?page=1&nooff=1:2465:48)
+    at window.recite (eval at 
+store-384 broken mus.hm {} boot 1  saved=1 day= WARNING TypeError: Cannot read properties of undefined (reading '20812')
+    at active (http://127.0.0.1:8101/musahhih/himma.js?v=29:51:32)
+    at streak (http://127.0.0.1:8101/musahhih/himma.js?v=29:52:46)
+    at chip (http://127.0.0.1:8101/musahhih/himma.js?v=29:288:85)
+    at Object.init (http://127.0.0. | WARNING TypeError: Cannot read properties of undefined (reading '20812')
+    at day (http://127.0.0.1:8101/musahhih/himma.js?v=29:20:19)
+    at Object.ayah (http://127.0.0.1:8101/musahhih/himma.js?v=29:26:25)
+    at show (http://127.0.0.1:8101/musahhih/?page=1&nooff=1:2465:48)
+    at window.recite (eval at 
+store-384 broken mus.goals {} boot 0 ERR TypeError: Cannot read properties of undefined (reading 'u')
+    at eval (eval at window.__x (http://127.0.0.1:8101/musahhih/?page=1&nooff=1:851:15), <anonymous EXC TypeError: G.some is not a function
+    at http://127.0.0.1:8101/musahhih/himma.js?v=29:69:93
+    at http://127.0.0.1:8101/musahhih/himma.js?v=29:462:3 @himma.js?v=29:68:92 | EXC ReferenceError: Himma is not defined
+    at http://127.0.0.1:8101/musahhih/fath.js?v=4:164:1
+    at http://127.0.0.1:8101/musahhih/fath.js?v=4:169:3 @fath.js?v=4:163:0
+store-384 broken mus.hifz [] boot 7 wird: Cannot read properties of undefined (reading 'map') ; plan: Cannot read properties of undefined (reading 'some') saved=1 day=1 EXC TypeError: Cannot read properties of undefined (reading 'forEach')
+    at Object.byHand (http://127.0.0.1:8101/musahhih/fawaid.js?v=33:292:44)
+    at share (http://127.0.0.1:8101/musahhih/hasad.js?v=2:81:44)
+    at Object.html (http://127.0.0.1:8101/musahhih/hasad.js?v=2:106:45)
+    at activity (htt @fawaid.js?v=33:291:43
+store-384 broken mus.hifz {} boot 2 wird: Cannot read properties of undefined (reading 'map') ; plan: Cannot read properties of undefined (reading 'some') saved=1 day=1 EXC TypeError: Cannot read properties of undefined (reading 'forEach')
+    at Object.byHand (http://127.0.0.1:8101/musahhih/fawaid.js?v=33:292:44)
+    at share (http://127.0.0.1:8101/musahhih/hasad.js?v=2:81:44)
+    at Object.html (http://127.0.0.1:8101/musahhih/hasad.js?v=2:106:45)
+    at activity (htt @fawaid.js?v=33:291:43
+store-384 broken text done
+store-384 LOGS WARNING TypeError: Cannot read properties of undefined (reading '20812')
+    at active (http://127.0.0.1:8101/musahhih/himma.js?v=29:51:32)
+    at streak (http://127.0.0.1:8101/musahhih/himma.js?v=29:52:46)
+    at chip (http://127.0.0.1:8101/musahhih/himma.js?v=29:288:85)
+    at Object.init (http://127.0.0.
+WARNING TypeError: Cannot read properties of undefined (reading '20812')
+    at day (http://127.0.0.1:8101/musahhih/himma.js?v=29:20:19)
+    at Object.ayah (http://127.0.0.1:8101/musahhih/himma.js?v=29:26:25)
+    at show (http://127.0.0.1:8101/musahhih/?page=1&nooff=1:2465:48)
+    at window.recite (eval at 
+EXC TypeError: Cannot read properties of undefined (reading '20812')
+    at active (http://127.0.0.1:8101/musahhih/himma.js?v=29:51:32)
+    at streak (http://127.0.0.1:8101/musahhih/himma.js?v=29:52:46)
+    at activity (http://127.0.0.1:8101/musahhih/himma.js?v=29:382:44)
+    at render (http://127.0.0.1 @himma.js?v=29:50:31
+EXC TypeError: G.some is not a function
+    at http://127.0.0.1:8101/musahhih/himma.js?v=29:69:93
+    at http://127.0.0.1:8101/musahhih/himma.js?v=29:462:3 @himma.js?v=29:68:92
+EXC ReferenceError: Himma is not defined
+    at http://127.0.0.1:8101/musahhih/fath.js?v=4:164:1
+    at http://127.0.0.1:8101/musahhih/fath.js?v=4:169:3 @fath.js?v=4:163:0
+EXC ReferenceError: Himma is not defined
+    at http://127.0.0.1:8101/musahhih/?page=1&nooff=1:1769:14 @?page=1&nooff=1:1768:13
+EXC TypeError: Cannot read properties of undefined (reading 'forEach')
+    at Object.byHand (http://127.0.0.1:8101/musahhih/fawaid.js?v=33:292:44)
+    at share (http://127.0.0.1:8101/musahhih/hasad.js?v=2:81:44)
+    at Object.html (http://127.0.0.1:8101/musahhih/hasad.js?v=2:106:45)
+    at activity (htt @fawaid.js?v=33:291:43
