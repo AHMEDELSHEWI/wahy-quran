@@ -1,0 +1,7 @@
+old 977 new 978
+  ok   old kept "shell-v977"
+  ok   slow line: the later version takes its place while he reads 10725
+  ok   and the page is not turned under him 
+  ok   the next opening is the new one ["shell-v979","الجديد: خبر ثانٍ"]
+page errors: none
+FAILED: 0
