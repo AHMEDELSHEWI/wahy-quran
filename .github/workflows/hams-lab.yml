@@ -1,0 +1,41 @@
+name: hams-lab
+on: { push: { branches: [ lab-hams ], paths: [ 'hams/go.json' ] } }
+permissions: { contents: write }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { j: "${{ steps.x.outputs.j }}", out: "${{ steps.x.outputs.out }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: hams }
+      - id: x
+        run: |
+          echo "j=$(jq -c '[range(.jobs|length)]' hams/go.json)" >> $GITHUB_OUTPUT; echo "out=$(jq -r .out hams/go.json)" >> $GITHUB_OUTPUT
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: { fail-fast: false, matrix: { j: "${{ fromJSON(needs.list.outputs.j) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1; mkdir -p out engine-lab/cache; export OUT=$PWD/out
+          node -e "require('./engine-lab/lib').dl('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx','model-int8.onnx').then(()=>process.exit(0))"
+          J=$(jq -c ".jobs[${{ matrix.j }}]" hams/go.json); CMD=$(jq -r .cmd <<<"$J"); I=$(jq -r '.i // 0' <<<"$J"); N=$(jq -r '.n // 1' <<<"$J"); P=$(jq -r '.p // 4' <<<"$J"); TAG=$(jq -r '.tag // "x"' <<<"$J")
+          PRE=$(jq -r '.pre // empty' <<<"$J"); if [ -n "$PRE" ]; then bash -c "$PRE" > out/pre-$TAG-$I.txt 2>&1 || tail -5 out/pre-$TAG-$I.txt; fi
+          for ((k=0;k<P;k++)); do export SH=$(( I * P + k )) OF=$(( N * P )); TAG=$TAG timeout 20400 bash -c "$CMD $SH $OF" > out/log-$TAG-$SH.txt 2>&1 & done; wait; tail -n 3 out/log-*.txt; find out -size 0 -delete; ls -la out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "out-${{ matrix.j }}", path: out }
+  collect:
+    needs: [ list, run ]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: |
+          du -sh out; mkdir r && cd r && git init -q && cp -r ../out/. . && git add -A && git -c user.name=lab -c user.email=noreply@anthropic.com commit -qm "results of ${{ github.sha }}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/${{ needs.list.outputs.out }}
