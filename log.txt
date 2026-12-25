@@ -1,0 +1,20 @@
+18:33:12 before load 18.00 4.26 1.41 40/2315 3350 | 533  0.0 zygote64 ; 1409  0.0 wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/etc/wif ; 657  0.0 wificond ; 1223  0.0 webview_zygote ; 253  0.0 vold --blkid_context=u:r:blkid:s0 --blkid_untrusted ; 104  0.0 ueventd
+18:33:12 start load 18.00 4.26 1.41 36/2330 3369 | 533  0.0 zygote64 ; 1409  0.0 wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/etc/wif ; 657  0.0 wificond ; 1223  0.0 webview_zygote ; 253  0.0 vold --blkid_context=u:r:blkid:s0 --blkid_untrusted ; 104  0.0 ueventd
+18:33:15 Performing Streamed Install
+Success 39
+18:33:31 0 io.github.ahmedelshewi.musahhih/.MainActivity 7442
+18:33:31 0 load 25.83 6.99 2.37 64/2829 4262 | 533  3.7 zygote64 ; 1409  0.0 wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/etc/wif ; 657  0.0 wificond ; 1223  0.0 webview_zygote ; 253  0.0 vold --blkid_context=u:r:blkid:s0 --blkid_untrusted ; 104  0.0 ueventd
+18:33:40 1 io.github.ahmedelshewi.musahhih/.MainActivity 4243
+18:33:53 2 io.github.ahmedelshewi.musahhih/.MainActivity 9187
+18:34:03 3 io.github.ahmedelshewi.musahhih/.MainActivity 6204
+18:34:03 3 load 29.27 9.75 3.45 18/2982 4836 | 533  0.0 zygote64 ; 1409  0.0 wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/etc/wif ; 657  0.0 wificond ; 1223  0.0 webview_zygote ; 253  0.0 vold --blkid_context=u:r:blkid:s0 --blkid_untrusted ; 104  0.0 ueventd
+18:34:12 4 io.github.ahmedelshewi.musahhih/.MainActivity 4484
+18:34:18 5 io.github.ahmedelshewi.musahhih/.MainActivity 1943
+18:34:25 6 io.github.ahmedelshewi.musahhih/.MainActivity 3165
+18:34:25 6 load 23.22 9.95 3.68 1/2884 5002 | 533  0.0 zygote64 ; 1409  0.0 wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/etc/wif ; 657  0.0 wificond ; 1223  0.0 webview_zygote ; 253  0.0 vold --blkid_context=u:r:blkid:s0 --blkid_untrusted ; 104  0.0 ueventd
+18:34:31 7 io.github.ahmedelshewi.musahhih/.MainActivity 1793
+18:34:38 8 io.github.ahmedelshewi.musahhih/.MainActivity 3224
+18:34:38 anr 
+cat: /data/anr/anr_*: No such file or directory
+18:34:38 
+18:34:38 crashes none
