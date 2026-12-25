@@ -1,0 +1,9 @@
+const {execFileSync}=require('child_process'), fs=require('fs'), PK='io.github.ahmedelshewi.musahhih', sleep=ms=>new Promise(r=>setTimeout(r,ms)); fs.mkdirSync('out',{recursive:true});
+const adb=(...a)=>{ try{ return execFileSync('adb',a,{timeout:90000,maxBuffer:5e7}).toString().trim(); }catch(e){ return 'ERR '+String(e.stdout||'')+String(e.stderr||e.message).slice(0,400); } }, sh=c=>adb('shell',c), log=(...a)=>console.log(new Date().toISOString().slice(11,19),...a);
+const shot=n=>fs.writeFileSync('out/'+n+'.png',execFileSync('adb',['exec-out','screencap','-p'],{maxBuffer:5e7})), ver=()=>+(/versionCode=(\d+)/.exec(sh('dumpsys package '+PK))||[])[1], start=()=>sh('am start -W -n '+PK+'/.MainActivity');
+const texts=()=>{ sh('uiautomator dump /sdcard/u.xml'); return [...sh('cat /sdcard/u.xml').matchAll(/ text="([^"]+)"/g)].map(m=>m[1]).join('|').slice(0,500); };
+(async()=>{ const top=()=>(/(?:topResumedActivity|mResumedActivity)[^\n]*?([\w.]+\/[\w.$]+)/.exec(sh('dumpsys activity activities'))||[])[1]||'?'; sh('settings put global hide_error_dialogs 1'); adb('root'); await sleep(4000);
+ const load=n=>log(n,'load',sh('cat /proc/loadavg'),'|',sh('top -b -n 1 -m 6 -o PID,%CPU,ARGS').split('\n').slice(-6).map(x=>x.trim().slice(0,60)).join(' ; '));
+ load('before'); if(process.env.Q==='1') await sleep(100000); load('start'); log(adb('install','signed.apk').slice(0,80),ver()); sh('pm grant '+PK+' android.permission.POST_NOTIFICATIONS'); start();
+ for(let k=0;k<9;k++){ await sleep(4000); const t0=Date.now(); sh(k%2?'input tap 540 1000':'input swipe 250 1100 850 1100 180'); await sleep(1500); shot('k'+k); log(k,top().slice(0,60),Date.now()-t0); if(k%3===0) load(k); }
+ log('anr',sh('ls /data/anr')); const a=sh('cat /data/anr/anr_* | grep -A45 "\"main\"" | head -70'); fs.writeFileSync('out/anr.txt',a); log(a.slice(0,3500)); log('crashes',sh('logcat -d -b crash | grep -A12 musahhih | tail -30')||'none'); process.exit(0); })();

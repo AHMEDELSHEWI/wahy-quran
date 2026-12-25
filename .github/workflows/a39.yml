@@ -1,0 +1,23 @@
+name: a39
+on: { push: { branches: [ lab-a39 ] } }
+permissions: { contents: write }
+env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+jobs:
+  emu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { a: [ "37", "37-q", "36" ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out; echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          A0='${{ matrix.a }}'; export Q=0; [ "$A0" != "${A0%-q}" ] && export Q=1; A0=${A0%-q}; L=$(sdkmanager --list 2>/dev/null | grep -oE "system-images;android-${A0}(\.[0-9]+)?;(google_apis|google_apis_ps16k|google_apis_playstore);x86_64" | sort -u); I=$(echo "$L" | grep ';google_apis;' | head -1); [ -n "$I" ] || I=$(echo "$L" | head -1); echo "$I" | tee out/image.txt
+          sdkmanager --install "$I" emulator platform-tools > sdk.log 2>&1 || tail -5 sdk.log
+          echo no | avdmanager create avd -n t -k "$I" -d pixel_6 --force || true
+          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 -gpu guest > emu.log 2>&1 &
+          timeout 300 adb wait-for-device; for i in $(seq 120); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 15
+          timeout 900 node t.js > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        run: cd out && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm r && git push -qf "$TO" HEAD:refs/heads/lab-a39-${{ matrix.a }}
