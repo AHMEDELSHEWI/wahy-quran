@@ -1,0 +1,30 @@
+open {"page":50,"view":"imgtaj","txt":"","key":"imgtaj:50:","shown":true,"words":0,"says":""}
+taj page with no line {"page":120,"view":"imgtaj","txt":"imgtaj:120:","key":"imgtaj:120:","shown":false,"words":126,"says":"تعذَّر تحميل صورة هذه الصفحة، فعُرض نصها. أعد المحاولة سورة المائدة الجزء ٦ وَحَسِبُوٓا۟ أَلَّا تَكُونَ فِتْنَ"}
+next {"page":121,"view":"imgtaj","txt":"imgtaj:121:","key":"imgtaj:121:","shown":false,"words":110,"says":"تعذَّر تحميل صورة هذه الصفحة، فعُرض نصها. أعد المحاولة سورة المائدة الجزء ٧ قُلْ يَـٰٓأَهْلَ ٱلْكِتَـٰبِ لَا ت"}
+LOGS none
+FAILED 0
+n2-384 off then on, one red now:  ٩٥٪ | هذه التلاوة ١ السابقة ١ الصفحات الجلسات سورة البقرة، الآية ٧ ٩٥٪ خَتَمَ ٱللَّهُ عَلَىٰ قُلُوبِهِمۡ وَعَلَىٰ سَمۡعِهِمۡ وَعَلَىٰٓ أَبۡصَٰرِهِمۡ غِشَٰوَةࣱ وَلَهُمۡ عَذَابٌ عَظِيمࣱ ﴿٧﴾ الملوّن موضع الخطأ
+n2-384 off then on, clean now:  لا أخطاء، بارك الله فيك سورة البقرة، ٧ إلى ٨
+n2-384 same riwaya: marks kept 1
+n2-384 toast جملة للتجربة
+n2-384 old copy only: kept null left null
+n2-384 single old-form copy: kept true
+n2-384 page 10 in two halves [{"p":10,"t":1798221870784,"pct":100,"L":[],"part":0.5223880597014925}]
+n2-384 words of a page counted alike on all pages: bad [0,[]]
+n2-384 rows Warsh 1:1,1:2,1:7,2:1,2:2,2:255 [[1,1],[1,1],[6,7],[1,1],[1,1],[253,254]]
+n3-384 changed in the middle: riw hafs natD open false toast حُفظت أخطاء تلاوتك برواية شعبة، وتجدها في «أخطائي». hidden false
+n3-384 to: options ١,١,٢,٣,٤,٥,٧ (آخر الصفحة)
+n3-384 bar الفاتحة ١ sel 1:2
+n3-384 bar الفاتحة ١ sel 1:2
+n3-384 bar الفاتحة ١ sel 1:2
+n3-384 bar الفاتحة ١ sel 1:2
+n3-384 bar الفاتحة ١ sel 1:2
+n3-384 bar الفاتحة ٢ sel 1:3
+n3-384 bar الفاتحة ٢ sel 1:3
+n3-384 bar الفاتحة ٢ sel 1:3
+n3-384 bar الفاتحة ٢ sel 1:3
+n3-384 bar الفاتحة ٢ sel 1:3
+n3-384 bar الفاتحة ٣ sel 1:4
+n3-384 bar الفاتحة ٣ sel 1:4
+n3-384 bar الفاتحة ٣ sel 1:4
+n3-384 bar الفاتحة ٣ sel 1:4
