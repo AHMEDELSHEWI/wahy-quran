@@ -1,0 +1,26 @@
+06:53:31 API 37 17
+06:53:35 Performing Streamed Install
+Success
+06:53:48 Performing Streamed Install
+Success
+06:53:59   ok   the link opens the closed app on the screen «نزِّل كل شيء» 
+06:54:01   ok   data and page kept 36 ["150","yes",150]
+06:54:01   ok   nothing starts by itself 
+Warning: Activity not started, its current task has been brought to the front
+06:54:05   ok   the link with the app open 
+06:54:08 state run saved 15125649 at once 3
+06:54:08   ok   the button starts it over Wi-Fi "run"
+06:54:11   ok   message 
+06:54:14   ok   updated while it downloads [2341,37]
+06:54:20 service after the update true top io.github.ahmedelshewi.musahhih/.MainActivity
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+06:54:22   ok   data and page kept 37 ["150","yes",150]
+06:54:31   ok   the download goes on ["run",15125649,182318157]
+06:54:31 page errors none
+06:54:32 crashes none
+06:54:32 FAILED: 0
+INFO         | Destroyed VkInstance:0x5570d6306000 for application:'' engine:''.
+INFO         | Created VkInstance:0x5570e5d97000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5570e5d97000 for application:'' engine:''.
+INFO         | Created VkInstance:0x5570c4c73000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x5570c4c73000 for application:'' engine:''.
