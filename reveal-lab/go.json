@@ -1,1 +1,1 @@
-{"old":"2e1d8012956d14d6e119579ae04dbe854f7fc158","jobs":[{"n":"Z1","c":"node reveal-lab/zero.js"}]}
+{"old": "c38d0dcf764098859fd77363bbe1e3246215c55f", "jobs": [{"n": "Z2", "c": "rm -rf /tmp/z && cp -r . /tmp/z && cp z/musahhih/* /tmp/z/musahhih/ && ROOT=/tmp/z node reveal-lab/zero.js"}, {"n": "U384shuba", "c": "node reveal-lab/natui.js 384 792 shuba"}, {"n": "U412hafs", "c": "node reveal-lab/natui.js 412 915 hafs"}, {"n": "U360warsh", "c": "node reveal-lab/natui.js 360 640 warsh"}, {"n": "U384qalun", "c": "node reveal-lab/natui.js 384 785 qalun"}]}
