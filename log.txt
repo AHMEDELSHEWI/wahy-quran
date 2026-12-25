@@ -1,0 +1,11 @@
+r2b-360 3 started, then pressed again 30 ms later to stop {"live":true,"starting":false,"fab":"fab on","heard":4.7,"lst":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","say":""}
+r2b-360 3b listening, then a double tap 350 ms apart to stop: sessions opened again 1 {"live":true,"starting":false,"fab":"fab on","heard":4.6,"lst":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","say":""}
+r2b-360 10 the microphone opened but its sound could not be taken {"live":true,"starting":false,"fab":"fab","heard":0,"lst":"توقّف التسميع.","say":""} mic track left open live
+r2b-360 10b pressed again {"live":false,"starting":false,"fab":"fab","heard":0,"lst":"توقّف التسميع.","say":""}
+r2b-360 9 streak before null
+r2b-360 9 after 66 s of silence: streak  {"20812":{"t":72,"a":0,"l":0,"p":[]}}
+r2b-360 9 says ١ يوم
+r2b-360 LOGS EXC Error: no worklet
+    at Engine.capture (eval at window.__x (http://127.0.0.1:8101/musahhih/?page=304&nooff=1:851:15), <anonymous>:1:70)
+    at startLive0 (http://127.0.0.1:8101/musahhih/?page=304&nooff=1:2663:31)
+    at async startLive (http://127.0.0.1:8101/musahhih/?page=304&nooff=1:2642:76) @:0:69
