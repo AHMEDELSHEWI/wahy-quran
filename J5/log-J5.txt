@@ -1,0 +1,12 @@
+arafq old state {"page":151,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"qalun"}
+arafq old REDS {"sounds":6236}
+arafq old {"said":28,"shown":28,"unread":[],"early":[],"missed":[],"d50":0.34,"d90":0.9,"d99":2.97,"gone":0}
+arafq old SOUND []
+arafq old RED [first,gone] {}
+arafq old pages [] end {"page":151,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"qalun"}
+arafq new state {"page":151,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"qalun"}
+arafq new REDS {"sounds":6236}
+arafq new {"said":28,"shown":28,"unread":[],"early":[],"missed":[],"d50":0.32,"d90":1,"d99":3.06,"gone":0}
+arafq new SOUND []
+arafq new RED [first,gone] {}
+arafq new pages [] end {"page":151,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"qalun"}
