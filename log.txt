@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+LOST 9 1 101 101 pointercancel,touchend
+LOST 14 -1 105 105 pointercancel,touchend
+LOST 32 -1 108 108 pointercancel,touchend
+LOST 50 -1 111 111 pointercancel,touchend
+LOST 68 -1 114 114 pointercancel,touchend
+LOST 104 -1 119 119 pointercancel,touchend
+LOST 122 -1 122 122 pointercancel,touchend
+LOST 140 -1 125 125 pointercancel,touchend
+LOST 158 -1 128 128 pointercancel,touchend
+LOST 176 -1 131 131 pointercancel,touchend
+LOST 194 -1 134 134 pointercancel,touchend
+base hafs swipes 200 lost 11 turned but no touchend heard by the probe 0
