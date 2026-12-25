@@ -1,0 +1,30 @@
+fatal: couldn't find remote ref ea0cbe0
+node:child_process:991
+    throw err;
+    ^
+
+Error: Command failed: git fetch -q --depth 1 origin ea0cbe0 && mkdir -p /tmp/old && git archive ea0cbe0 musahhih | tar x -C /tmp/old
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execSync (node:child_process:988:15)
+    at Object.<anonymous> (/home/runner/work/wahy-quran/wahy-quran/reveal-lab/upgrade.js:3:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19) {
+  status: 128,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 3217,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v22.24.0
+old ready 1992 shell-v934
+old: said there? true
+new installed after -1 shell-v964
+page 120 scripts engine.js?v=40,natija.js?v=3,adawat.js?v=31 said true
+
