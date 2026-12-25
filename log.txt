@@ -1,0 +1,4 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+base warm, middle of 6 on one machine: page seen 1890 program over it 1890 ready for a touch 2000 [[1836,1836,1896],[1891,1891,2007],[1890,1890,2000],[1890,1890,2003],[1824,1824,1892],[1889,1889,1993]]
+now warm, middle of 6 on one machine: page seen 1122 program over it 1795 ready for a touch 1830 [[1017,1304,1698],[1191,1813,1830],[1122,1814,1842],[1103,1790,1793],[1399,1793,1794],[1111,1795,1892]]
