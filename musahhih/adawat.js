@@ -108,7 +108,7 @@ const noYa=w=>soft(nw(w)).replace(/ي$/,''); let NS3=null; function indexYa(){ r
 // الكلمة نفسها بألفاتها، لا ما يوافقها بعد حذف الألف: «قال» غير «قُلْ»، و«كتاب» غير «كُتِبَ»
 const hmz=w=>(w.match(/[أإ]/g)||[]).join(''), KW=new Map(), keys=w=>{ let k=KW.get(w); if(!k){ const t=(isT(w)?rasm(w):w).replace(/ىٰ/g,'ى'); KW.set(w,k=[t.replace(/وٰ/g,'ا'),t.replace(/\u0670/g,'')].map(s=>[fold(s),fold(s.replace(/\u064B[\u06D6-\u06ED]*ا(?=[\u06D6-\u06ED]*$)/,''))])); k.push(hmz(w)); } return k; };
 function search(q){ q=q.trim(); const one=!/\s/.test(q), HZ=/[ءأإآؤئ]/, N=(t,f)=>t.trim().split(/\s+/).map(w=>f(w)).join('');
-  const run=(t,strict)=>{ const S=find(N(t,norm),index(),one); if(HZ.test(t)&&(S.n||strict)) return S; const T=find(soft(N(t,norm)),indexSoft(),one); return T.n>S.n?T:S; };
+  const run=(t,strict)=>{ const S=find(N(t,norm),index(),one); if(HZ.test(t)&&(S.n||strict)) return S; const T=find(soft(N(t,norm)),indexSoft(),one); return T.n>S.n||T.full>S.full?T:S; };
   const join=(S,T,ok)=>{ if(!S.n) return T; const M=new Map(S.list.map(x=>[x.a,x])); let ch=0; for(const x of T.list) if(ok(x)){ const m=M.get(x.a); if(!m||(x.rk||0)>(m.rk||0)){ M.set(x.a,x); ch=1; } const o=M.get(x.a); for(const y of [m,x]) if(y&&y!==o) y.ws.forEach(w=>o.ws.add(w)); } if(!ch) return S;
     const L=[...M.values()].sort((x,y)=>(y.rk||0)-(x.rk||0)||x.a.s-y.a.s||x.a.a-y.a.a); return {n:L.length,full:L.filter(x=>x.rk===2).length,list:L}; };
   q=q.replace(/(^|\s)([وفبلك]{0,2})شئ(?=\s|$)/g,'$1$2شيء').replace(/ىء/g,'يء'); let S=run(q);
@@ -347,7 +347,7 @@ function mutLabel(){ const b=document.getElementById('adwMu'); if(b){ const t=b.
 function toggleMut(){ MUT.on=!MUT.on; LS.set('mus.mutOn',MUT.on); mutLabel(); if(MUT.on){ loadDaw(); toast('الكلمات البنفسجية تشترك مع آيات أخرى في لفظها. اضغط مطوَّلًا على الكلمة، ثم «افتح الآية كلها»، لترى مواضعها وضابطها.'); } ensureX(); C().redraw(); }
 (function bootX(){ let n=0; const t=setInterval(()=>{ const c=window.MushafCtx; if(c&&c.setX&&c.ayat&&c.ayat()&&c.ayat().length){ clearInterval(t); mutLabel(); if(MUT.on){ loadDaw(); ensureX(); c.redraw(); } } else if(++n>240) clearInterval(t); },500); })();
 function stopListen(){ if(LP){ LP.stop=true; clearTimeout(LP.gapT); cancelAnimationFrame(LP.raf); try{ LP.au.pause(); }catch(e){} LP=null; } if(LW){ LW=null; try{ C().redraw(); }catch(e){} } const el=document.getElementById('lsbar'); if(el) el.hidden=true; wake(false); }
-function startListen(list,o){ stopListen(); if(window.hush) hush('listen'); if(!list.length) return; const c=C(); const au=new Audio(); au.preload='auto';
+function startListen(list,o){ stopListen(); try{ if(C().isLive()) C().stopLive(); }catch(e){} if(window.hush) hush('listen'); if(!list.length) return; const c=C(); const au=new Audio(); au.preload='auto';
   const r=REC.find(x=>x[0]===o.rec)||REC[0], isE=r[0].startsWith('e:'), parts=r[0].split(':');
   LP={au,stop:false,paused:false,gapT:0}; const me=LP; wake(true); ensureX();
   const rid=isE?parts[1]:'mq:'+parts[1];
@@ -362,8 +362,8 @@ function startListen(list,o){ stopListen(); if(window.hush) hush('listen'); if(!
   const label=a=>name(a.s)+' '+AR(a.a)+(o.rep>1?' — '+AR(k+1)+' من '+AR(o.rep):'')+(o.all>1?' (الدورة '+AR(pass+1)+')':'');
   const mark=a=>{ follow(a); c.select(a,true); lsBar(label(a)); };
   async function src(a){ if(isE) return {url:'https://everyayah.com/data/'+parts[1]+'/'+p3(a.s)+p3(a.a)+'.mp3'};
-    const T=await timing(parts[1],a.s); const t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===a.a); if(!t) throw new Error('t');
-    const s0=(t.start_time!=null?t.start_time:t.startTime)/1000, e0=(t.end_time!=null?t.end_time:t.endTime)/1000;
+    const T=await timing(parts[1],a.s), [n0,n1]=await window.AyahShare.inRiw(r[2],a.s,a.a), t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===n0), tz=(Array.isArray(T)?T:[]).find(x=>+x.ayah===n1)||t; if(!t) throw new Error('t');
+    const s0=(t.start_time!=null?t.start_time:t.startTime)/1000, e0=(tz.end_time!=null?tz.end_time:tz.endTime)/1000;
     const u='https://cdn.mp3quran.net/audio/'+parts[2]+'/'+p3(a.s)+'.mp3'; return {url:window.Rec?await Rec.real(u):u,t0:Math.max(0,s0-0.1),t1:e0+0.15}; }   // the copy saved on the device, when there is one (recit.js)
   function playOne(a,done){ if(me.stop) return; src(a).then(S=>{ if(me.stop) return; mark(a);
       const begin=()=>{ au.playbackRate=o.sp; au.play().catch(()=>{ lsBar('اضغط ▶ للمتابعة'); lsPP(0); }); };

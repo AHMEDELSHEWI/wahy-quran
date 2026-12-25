@@ -240,7 +240,7 @@ window.UI2.slider=o=>{ const w=document.createElement('div'); w.className='pslid
 const SD=$('setD'), TD=$('toolsD');
 function sopA(){ const D=$('setD'); if(D) D.querySelectorAll(':scope>.panel>h2').forEach(h=>{ h.setAttribute('role','button'); h.tabIndex=0; h.setAttribute('aria-expanded',h.parentElement.classList.contains('sop')); }); }   // told to a screen reader: each part's heading is a button, open or closed
 if(SD&&TD){ SD.addEventListener('toggle',()=>{ TD.classList.toggle('setOn',SD.open&&!TD.classList.contains('tnew'));
-    if(SD.open){ const mb=$('modelBox'); if(mb&&mb.style.borderColor) open1(mb); TD.scrollTop=0; } });
+    if(SD.open){ const mb=$('modelBox'); if(mb&&mb.style.borderColor&&!TD.classList.contains('tnew')) open1(mb); TD.scrollTop=0; } });
   TD.addEventListener('close',()=>{ SD.open=false; });
   function open1(p){ SD.querySelectorAll(':scope>.panel.sop').forEach(x=>{ if(x!==p) x.classList.remove('sop'); }); if(p) p.classList.toggle('sop'); sopA(); }
   sopA(); SD.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#setD>.panel>h2')){ e.preventDefault(); open1(e.target.parentElement); } });
