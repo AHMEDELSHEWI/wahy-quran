@@ -4,12 +4,18 @@ permissions: { contents: write }
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
+    strategy: { fail-fast: false, matrix: { include: [ { k: new, b: lab-out }, { k: old, b: lab-app } ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: cd lab && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core >/dev/null && mkdir -p out && node gen.mjs && (timeout 500 node t6.mjs; echo '#### a'; timeout 300 node t1.mjs a; timeout 200 node t2.mjs a; echo '### e'; timeout 200 node t1.mjs e; timeout 200 node t5.mjs) > out/log.txt 2>&1; true
+      - run: |
+          set +e
+          cd lab; npm init -y >/dev/null; npm i --no-audit --no-fund playwright-core >/dev/null; mkdir -p out
+          if [ ${{ matrix.k }} = new ]; then timeout 240 node t6.mjs > out/log.txt 2>&1
+          else node gen.mjs; (timeout 200 node t1.mjs a; timeout 100 node t2.mjs a; echo '### e'; timeout 120 node t1.mjs e; timeout 100 node t5.mjs) > out/log.txt 2>&1; fi
+          true
       - run: |
           rm -rf lab/f lab/node_modules; git config user.name lab; git config user.email noreply@anthropic.com
-          git checkout --orphan lab-out; git reset -q; git add -f lab/out; git commit -qm "out ${{ github.sha }}"; git push -qf origin lab-out
+          git checkout --orphan ${{ matrix.b }}; git reset -q; git add -f lab/out; git commit -qm "out ${{ github.sha }}"; git push -qf origin ${{ matrix.b }}
