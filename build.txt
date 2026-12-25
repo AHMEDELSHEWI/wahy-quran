@@ -1,0 +1,36 @@
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseResources
+> Task :app:processReleaseJavaRes NO-SOURCE
+
+> Task :app:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:mergeReleaseJavaResource
+> Task :app:collectReleaseDependencies
+> Task :app:mergeDexRelease
+> Task :app:sdkReleaseDependencyData
+> Task :app:compileReleaseArtProfile
+> Task :app:optimizeReleaseResources
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798215114729.json
+
+BUILD SUCCESSFUL in 20s
+42 actionable tasks: 42 executed
+total 224
+-rw-r--r-- 1 runner runner 222412 Dec 25 16:12 app-release-unsigned.apk
+-rw-r--r-- 1 runner runner    428 Dec 25 16:12 output-metadata.json
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+image system-images;android-34;google_apis;x86_64
