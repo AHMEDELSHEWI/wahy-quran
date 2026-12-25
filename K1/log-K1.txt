@@ -1,0 +1,28 @@
+hk old state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hk old REDS {"sounds":0,"18:104":["يَحْسَبُ haraka سَ>سِ"]}
+hk old {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.45,"d90":1.03,"d99":2.76,"gone":0}
+hk old SOUND [[23.94,["18:104 7 haraka"]]]
+hk old RED [first,gone] {"18:104 7 haraka":[23.94,null]}
+hk old SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":15.4488125} ayah said until 20.8288125 sound after the word [8.49]
+hk old pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hk new state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hk new REDS {"sounds":0,"18:104":["يَحْسَبُ haraka سَ>سِ"]}
+hk new {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.41,"d90":0.95,"d99":2.87,"gone":0}
+hk new SOUND [[16.02,["18:104 7 haraka early"]]]
+hk new RED [first,gone] {"18:104 7 haraka":[16.06,null]}
+hk new SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":15.4488125} ayah said until 20.8288125 sound after the word [0.57]
+hk new pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hfix old state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hfix old REDS {"sounds":0}
+hfix old {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.41,"d90":0.84,"d99":2.92,"gone":0}
+hfix old SOUND []
+hfix old RED [first,gone] {}
+hfix old SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":15.4488125} ayah said until 22.7888125 sound after the word []
+hfix old pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hfix new state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hfix new REDS {"sounds":0,"18:104":["يَحْسَبُ haraka سَ>سِ"]}
+hfix new {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.46,"d90":0.8,"d99":2.98,"gone":0}
+hfix new SOUND [[15.94,["18:104 7 haraka early"]]]
+hfix new RED [first,gone] {"18:104 7 haraka":[15.97,null]}
+hfix new SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":15.4488125} ayah said until 22.7888125 sound after the word [0.49]
+hfix new pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
