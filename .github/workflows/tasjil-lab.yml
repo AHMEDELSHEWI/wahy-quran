@@ -1,0 +1,19 @@
+name: tasjil-lab
+on: { push: { branches: [ lab-tasjil ] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    strategy: { fail-fast: false, matrix: { j: [{"n": "a", "c": "for i in $(seq 90); do curl -s 'https://ahmedelshewi.github.io/wahy-quran/musahhih/'sw.js | grep -q shell-v985 && break; sleep 8; done; curl -s 'https://ahmedelshewi.github.io/wahy-quran/musahhih/'sw.js | grep -o 'shell-v[0-9]*' | head -1; sleep 20; LIVE=https://ahmedelshewi.github.io/wahy-quran/musahhih/ node tasjil-lab/run.js 'hafs|ea:Husary_128kbps:78:1-10:0:1.1|78:1-10|shot' 'warsh|tb:17:67:1-4|67:1-4|'"}] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg); mkdir -p out; timeout 3300 bash -c "$C" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "tasjil-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-tasjil-${{ matrix.j.n }}
