@@ -1,0 +1,31 @@
+warsh reciter now mq:120 :: 2:3 plays row 3 should be 2-2 | 2:6 plays row 6 should be 5-5 | 2:255 plays row 255 should be 253-254 | 5:3 plays row 3 should be 4-4 | 18:110 توقيت الآية غير متاح | 2:286 توقيت الآية غير متاح
+qalun reciter now mq:270 :: 2:3 plays row 3 should be 2-2 | 2:6 plays row 6 should be 5-5 | 2:255 plays row 255 should be 253-254 | 5:3 plays row 3 should be 4-4 | 18:110 توقيت الآية غير متاح | 2:286 توقيت الآية غير متاح
+duri_abi_amr reciter now mq:269 :: 2:3 plays row 3 should be 2-2 | 2:6 plays row 6 should be 5-5 | 2:255 plays row 255 should be 253-253 | 5:3 plays row 3 should be 4-4 | 18:110 توقيت الآية غير متاح | 2:286 توقيت الآية غير متاح
+susi reciter now mq:65 :: 2:3 plays row 3 should be 2-2 | 2:6 plays row 6 should be 5-5 | 2:255 plays row 255 should be 253-253 | 5:3 plays row 3 should be 4-4 | 18:110 توقيت الآية غير متاح | 2:286 توقيت الآية غير متاح
+ready 1
+engine 2:3 itself: X.judgeTiming is not a function ; the next ayah: X.judgeTiming is not a function
+engine 2:7 itself: X.judgeTiming is not a function ; the next ayah: X.judgeTiming is not a function
+listen 2:286 تعذّر تحميل صوت سورة البقرة، الآية ٢٨٦. تأكد من الاتصال بالإنترنت، ثم اضغط ▶.
+✕ []
+listen 18:110 تعذّر تحميل صوت سورة الكهف، الآية ١١٠. تأكد من الاتصال بالإنترنت، ثم اضغط ▶.
+✕ []
+listen 2:3 البقرة ٣
+✕ ["https://cdn.mp3quran.net/audio/mahmoud-husary/r3/002.mp3 rs4 t49.2"]
+root الليل: تبحث عن: آية فيها كلمة جذرها (لألأ). الشروط الصيغ السور ٦ كلمة ثانية ٦ كلمات في ٦ آيات من ٦ سور. ابحث في النتا
+root الصبر: لم أجد في القرآن «الصبر» جذرًا ولا كلمة. جرّب كلمة أخرى.
+root السلطان: لم أجد في القرآن «السلطان» جذرًا ولا كلمة. جرّب كلمة أخرى.
+root الابن: تبحث عن: آية فيها كلمة جذرها (لبن). الشروط الصيغ السور ٢ كلمة ثانية كلمتان في آيتين من سورتين. ابحث في النتائج
+root فيها الصبر والصلاة: لم أجد في القرآن «الصبر» جذرًا ولا كلمة. جرّب كلمة أخرى.
+root علم: تبحث عن: آية فيها كلمة جذرها (علم). أي موضع ٧٢٨ أول الآية ٣٦ آخر الآية ٣٠٩ الشروط الصيغ السور ٨٥ كلمة ثانية ٨٥
+root يعلمون: تبحث عن: آية فيها كلمة جذرها (علم). أي موضع ٧٢٨ أول الآية ٣٦ آخر الآية ٣٠٩ الشروط الصيغ السور ٨٥ كلمة ثانية ٨٥
+اقرا يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.
+dead إذاعة القرآن الكريم من القاهرة / تعذّر التشغيل الآن / إيقاف مؤقت
+again إذاعة القرآن الكريم من القاهرة / متوقف مؤقتًا / متابعة []
+mic then radio: live=true ["https://stream.radiojar.com/8s5u5tpdtwzuv rs3 t2.4"]
+noengine وضع التسميع: 22 رجوع وضع التسميع إغلاق
+noengine عند الخطأ: 20 رجوع عند الخطأ إغلاق
+noengine تحديث: 25 رجوع تحديث البرنامج إغلاق
+noengine محرّك: 36 رجوع محرّك السماع محرّك السماع إغلاق
+noengine العمل دون: 27 رجوع العمل دون إنترنت إغلاق
+noengine التسميع المباشر: 26 رجوع التسميع المباشر إغلاق
+errors 
