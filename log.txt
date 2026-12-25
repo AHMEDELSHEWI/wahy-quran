@@ -1,0 +1,70 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+base qir memory before { page: 268, all: 451 } after { page: 273, all: 457 }
+all 213 ms
+-- by file
+   172 (program)
+    20 pushState
+     9 showModal
+     4 requestAnimationFrame
+     2 rasm.js
+     2 click
+     2 qirList
+     1 ui2.js
+     1 $.onclick
+     1 setProperty
+     0 row
+     0 f
+     0 
+     0 getElementById
+     0 himma.js
+-- self
+   172 (program) :0:-1
+    20 pushState :0:-1
+     9 showModal :0:-1
+     4 requestAnimationFrame :0:-1
+     2 click :0:-1
+     2 qirList :2789:16
+     1 fam rasm.js:30:14
+     1 tree rasm.js:35:15
+     1 fitInfo ui2.js:158:14
+     1 $.onclick :2787:70
+     1 setProperty :0:-1
+     0 row :2795:14
+     0 f :1:641
+     0 pfOf ui2.js:171:11
+     0  :1:221
+     0 getElementById :0:-1
+     0  himma.js:85:65
+     0  rasm.js:37:127
+-- with what it calls
+   213 (root) :0
+   172 (program) :0
+    33  :1
+    33 click :0
+    31 $.onclick :2787
+    29 HTMLDialogElement.showModal ui2.js:255
+    20 pushState :0
+    20 settle ui2.js:261
+    20 add ui2.js:265
+    20 watchD ui2.js:271
+     9 showModal :0
+     4 f :1
+     4 requestAnimationFrame :0
+     2  rasm.js:37
+     2 MutationObserver.observe.childList rasm.js:37
+     2 qirList :2789
+     2 tree rasm.js:35
+     1 fam rasm.js:30
+     1 text rasm.js:33
+     1 pfOf ui2.js:171
+     1 pfAll ui2.js:172
+     1  ui2.js:176
+     1 fitInfo ui2.js:158
+     1 sliderUp ui2.js:163
+     1 setProperty :0
+     0 row :2795
+     0 getElementById :0
+     0  himma.js:85
+heap after 33.468092 canvases  imgs 1200x2303
+
