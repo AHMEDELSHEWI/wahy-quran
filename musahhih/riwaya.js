@@ -49,17 +49,17 @@ window.RiwX = (() => {
   const B22 = ['ومدهم وسط وما انفصل اقصرن ... ألا حز وبعد الهمز واللين أصلا', 'الدرة المضية ٢٢', BK + '7749/4'];
   const BD12 = ['وَصِلْ ضَمَّ مِيْمِ الْجَمْعِ أَصْلٌ', 'الدرة المضية ١٣', BK + '7749/3'];
   const AWJUH = {
-    hafs: [['munfasil', 'المد المنفصل وطريقه', B168, [['tawassut', T4, { m4: [4], m5: [4, 5, 6] }, { c: 'tawassut', pick: HM }], ['fuwayq', 'فويق التوسط (٥ حركات)', { m4: [5], m5: [5, 6] }, { c: 'tawassut', ev: HM }],
+    hafs: [['munfasil', 'المد المنفصل', B168, [['tawassut', T4, { m4: [4], m5: [4, 5, 6] }, { c: 'tawassut', pick: HM }], ['fuwayq', 'فويق التوسط (٥ حركات)', { m4: [5], m5: [5, 6] }, { c: 'tawassut', ev: HM }],
       ['qasr_misbah', 'القصر من المصباح (حركتان)', { m4: [2], m5: [4, 6] }, { c: 'qasr', tq: TY, pkg: 'misbah', ev: HM1 }], ['qasr_rawda', 'القصر من روضة المعدَّل (حركتان)', { m4: [2], m5: [4, 6] }, { c: 'qasr', tq: TY, pkg: 'rawda', ev: HM2 }]]]],
     shuba: [['munfasil', 'المد المنفصل والمتصل', B168, [['tawassut', T4, { m4: [4], m5: [4, 5, 6] }, { c: 'tawassut', pick: WF }], ['fuwayq', 'فويق التوسط (٥ حركات)', { m4: [5], m5: [5, 6] }, { c: 'tawassut' }]]]],
     qalun: [['munfasil', 'المد المنفصل', B169, [['qasr', Q2, { m4: [2], m5: [3, 4] }, { c: 'qasr', pick: ['والقصر هو الراجح والمقدم في الأداء', 'كيف تقرأ برواية قالون ٥١', BK + '38033/48'] }], ['tawassut', T4, { m4: [4], m5: [4] }, { c: 'tawassut' }]]],
             ['silah', 'ميم الجمع قبل متحرك', B111, [['sukun', 'الإسكان', { silah: 'never' }], ['silah', 'الصلة', { silah: 'always' }]]]],
     duri_abi_amr: [['munfasil', 'المد المنفصل', B169, [['qasr', Q2, { m4: [2], m5: [3, 4] }, { c: 'qasr' }], ['tawassut', T4, { m4: [4], m5: [4] }, { c: 'tawassut' }]]]],
-    susi: [['munfasil', 'المد المنفصل وطريقه', B169, Y4]], ruways: [['munfasil', 'المد المنفصل وطريقه', B22, Y4]], rawh: [['munfasil', 'المد المنفصل وطريقه', B22, Y4]],
-    hisham: [['munfasil', 'المد المنفصل وطريقه', BD18, [['tawassut', T4, { m4: [4], m5: [4] }, { c: 'tawassut' }], ['qasr', Q2, { m4: [2], m5: [3, 4, 6] }, { c: 'qasr', tq: TY, ev: FDH }]]]],
-    ibn_dhakwan: [['munfasil', 'المد المنفصل والمتصل وطريقهما', BD18, [['tawassut', T4, { m4: [4], m5: [4] }, { c: 'tawassut' }], ['tul', 'الطول (٦ حركات)', { m4: [6], m5: [6] }, { c: 'tul', tq: TY, ev: FDN }]]]],
+    susi: [['munfasil', 'المد المنفصل', B169, Y4]], ruways: [['munfasil', 'المد المنفصل', B22, Y4]], rawh: [['munfasil', 'المد المنفصل', B22, Y4]],
+    hisham: [['munfasil', 'المد المنفصل', BD18, [['tawassut', T4, { m4: [4], m5: [4] }, { c: 'tawassut' }], ['qasr', Q2, { m4: [2], m5: [3, 4, 6] }, { c: 'qasr', tq: TY, ev: FDH }]]]],
+    ibn_dhakwan: [['munfasil', 'المد المنفصل والمتصل', BD18, [['tawassut', T4, { m4: [4], m5: [4] }, { c: 'tawassut' }], ['tul', 'الطول (٦ حركات)', { m4: [6], m5: [6] }, { c: 'tul', tq: TY, ev: FDN }]]]],
     khalaf_an_hamza: [['sakt', 'السكت على الساكن المفصول، نحو «من ءامن»', B227, [['sakt', 'السكت', {}], ['tark', 'ترك السكت', {}]]]],
-    khallad: [['sakt', 'السكت على «أل» و«شيء»', B227, [['tark', 'ترك السكت', {}], ['sakt', 'السكت', {}]]]],
+    khallad: [['sakt', 'السكت على «أل» و«شيء»', B227, [['sakt', 'السكت', {}], ['tark', 'ترك السكت', {}]]]],
     // Warsh has two ways, and they are two sets of rulings: al-Azraq (al-Shatibiyya) and al-Asbahani (al-Tayyiba only). one = exactly one is always in force
     warsh: [['tariq', 'الطريق', ['فإن لورش من طريق الأزرق مذهبا اختص به', 'النشر ١/٣٣٨', BK + '22642/346'], [['azraq', 'الأزرق', {}, {}], ['asbahani', 'الأصبهاني', { asb: 1, m4: [2, 4], m5: [4], ibdal: 'asb', badal: 0, leenH: 0, raLam: 0, imala: 0 }, { tq: TY, ev: NAS }]], { one: 1 }],
             ['munfasil', 'المد المنفصل', NAS, [['qasr', Q2, { m4: [2], m5: [3, 4, 6] }, { c: 'qasr', pick: ['وإن كان القصر أشهر عنه', 'النشر ١/٣٣٤', BK + '22642/342'] }], ['tawassut', T4, { m4: [4], m5: [4, 6] }, { c: 'tawassut' }]], { when: 'asbahani' }],
