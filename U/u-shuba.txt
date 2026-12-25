@@ -11,7 +11,7 @@ shuba-384x792 levels [[56,2,"letter",3,3],[56,13,"madd",3,3],[57,3,"haraka",1,2]
 shuba-384x792 result {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":6,"cards":7} fits
 shuba-384x792 rawi words - next at the end off false
 shuba-384x792 now list fits
-shuba-384x792 fine 22 -> 22 fits
+shuba-384x792 fine 22 -> 21 fits
 shuba-384x792 undone 22
 shuba-384x792 page marks [[56,"2=3,13=3"],[57,"3=1,4=3"],[58,"0=3"],[59,"3=2"],[60,"0=2"]] rk shuba~! red words 2
 shuba-384x792 touch on 18:56 2 -> {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":6,"cards":7} سورة الكهف، الآية ٥٦

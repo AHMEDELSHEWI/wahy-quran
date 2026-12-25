@@ -11,7 +11,7 @@ qalun-384x785 levels [[56,2,"letter",3,3],[56,13,"madd",3,3],[57,3,"haraka",1,2]
 qalun-384x785 result {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":6,"cards":7} fits
 qalun-384x785 rawi words - next at the end off false
 qalun-384x785 now list fits
-qalun-384x785 fine 22 -> 22 fits
+qalun-384x785 fine 22 -> 21 fits
 qalun-384x785 undone 22
 qalun-384x785 page marks [[56,"2=3,13=3"],[57,"3=1,4=3"],[58,"0=3"],[59,"3=2"],[60,"0=2"]] rk qalun-qs~! red words 2
 qalun-384x785 touch on 18:56 2 -> {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":6,"cards":7} سورة الكهف، الآية ٥٥

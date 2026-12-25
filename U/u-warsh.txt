@@ -1,5 +1,5 @@
 warsh-360x640 after the upgrade: open 15 aside 273 others {"hafs":90} badge ١٥ old list kept 400
-warsh-360x640 log {"MODE":"old","VIEW":"card","F":"","POS":0,"PG":0,"n":15,"cards":0} CUT fine قراءتي صحيحة 65>59
+warsh-360x640 log {"MODE":"old","VIEW":"card","F":"","POS":0,"PG":0,"n":15,"cards":0} fits
 warsh-360x640 list fits
 warsh-360x640 doubt {"MODE":"old","VIEW":"list","F":"?","POS":0,"PG":0,"n":273,"cards":0} fits
 warsh-360x640 doubt card fits
@@ -8,13 +8,10 @@ warsh-360x640 others fits
 warsh-360x640 pages fits
 warsh-360x640 sess fits
 warsh-360x640 levels [[56,2,"letter",3,3],[56,13,"madd",3,3],[58,0,"shadda",3,3],[59,3,"ghunnah",2,2],[60,0,"insert",2,2]]
-warsh-360x640 result {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":5,"cards":7} CUT fine قراءتي صحيحة 65>59
-warsh-360x640 card 2 CUT fine قراءتي صحيحة 65>59
-warsh-360x640 card 3 CUT fine قراءتي صحيحة 65>59
-warsh-360x640 card 4 CUT fine قراءتي صحيحة 65>59
+warsh-360x640 result {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":5,"cards":7} fits
 warsh-360x640 rawi words ٱلۡقُرۭيٰٓ لِمُهۡلَكِهِم next at the end off false
 warsh-360x640 now list fits
-warsh-360x640 fine 20 -> 20 CUT fine قراءتي صحيحة 65>59
+warsh-360x640 fine 20 -> 19 fits
 warsh-360x640 undone 20
 warsh-360x640 page marks [[56,"2=3,13=3"],[58,"0=3"],[59,"3=2"],[60,"0=2"]] rk warsh-t0~! red words 2
 warsh-360x640 touch on 18:56 2 -> {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":5,"cards":7} سورة الكهف، الآية ٥٥
