@@ -1,0 +1,10 @@
+old 977 new 979
+  ok   old kept "shell-v977"
+  ok   quick line: the first opening turns into the new version by itself 3835
+  ok   only one version kept 
+  ok   page kept 
+  ok   line of what is new "الجديد: يتحدَّث البرنامج وحده، ويخبرك هنا بالجديد."
+  ok   gone at a touch 
+  ok   shown once 
+page errors: none
+FAILED: 0
