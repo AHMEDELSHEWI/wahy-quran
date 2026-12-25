@@ -1,0 +1,15 @@
+old 977 new 979
+  ok   old kept "shell-v977"
+  ok   line: under the page, whole [743,748,true,792]
+  ok   then the app message "تحديث جديد للتطبيقثبِّت الآنلاحقًا"
+  ok   message: under the page, whole [743,748,true,792]
+  ok   leaves its place to the buttons 
+  ok   and comes back 
+  ok   hidden while he recites 
+  ok   hidden while he recites 
+says يُثبَّت التحديث الآن. إن أُغلق البرنامج فافتحه من جديد.
+  ok   button installs 
+  ok   put off: not at the next opening 
+  ok   again after three days 
+page errors: none
+FAILED: 0
