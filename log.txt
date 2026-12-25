@@ -1,0 +1,12 @@
+4
+model name	: Intel(R) Xeon(R) 6973P-C
+ok warsh {} 143>453 ورش (الأزرق)، تقليل ذوات الياء red 21 warsh-t0!
+ok warsh {"tariq":"asbahani","munfasil":"qasr"} 649>1016 ورش (الأصبهاني)، قصر المنفصل red 19 warsh-aq!
+ok qalun {"munfasil":"tawassut","silah":"sukun"} 1039>1414 قالون، توسط المنفصل وسكون الميم red 0 qalun-ts!
+ok hafs {"munfasil":"tawassut"} 148>340  red 0 hafs
+ok susi {"munfasil":"tawassut"} 183>529 السوسي عن أبي عمرو، توسط المنفصل red 11 susi-t!
+ok hisham {"munfasil":"qasr"} 222>488 هشام عن ابن عامر، قصر المنفصل red 0 hisham-q!
+ok khallad {} 217>509 خلاد عن حمزة، ترك السكت red 5 khallad-n!
+ok ibn_wardan {} 224>588 رواية ابن وردان عن أبي جعفر red 5 ibn_wardan!
+ok rawh {} 215>540 روح عن يعقوب، قصر المنفصل red 0 rawh-q!
+now openings 126 not the same 0 []
