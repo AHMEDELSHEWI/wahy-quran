@@ -1,0 +1,34 @@
+h1 الموسوعة القرآنية الموجزة 129/129 384 over 0 line النص والعدّ برواية حفص
+## index
+{"u":"mawsua.html?s=6&a=158","i":true,"s":false,"len":4,"st":{"dlg":"dIdx"},"w":"سورة الأنعام،الآية ١٥٨،الجزء ٨،الحزب ١٥،صفحة ١٥٠"}
+rows 114 cur سورة الأنعام، مكية، عدد آياتها ١٦٥، صفحة ١٢٨ cut 0 box {"x":22,"y":23.546875,"width":340,"height":737.890625,"top":23.546875,"right":362,"bottom":761.4375,"left":22}
+## Back closes the index
+{"u":"mawsua.html?s=6&a=158","i":false,"s":false,"len":4,"st":null,"w":"سورة الأنعام،الآية ١٥٨،الجزء ٨،الحزب ١٥،صفحة ١٥٠"}
+## choose a surah, then Back leaves
+{"u":"mawsua.html?s=12&a=1","i":false,"s":false,"len":4,"st":null,"w":"سورة يوسف،الآية ١،الجزء ١٢،الحزب ٢٤،صفحة ٢٣٥"}
+## close by the button; search opened, Back
+button {"u":"mawsua.html?s=12&a=1","i":false,"s":false,"len":4,"st":null,"w":"سورة يوسف،الآية ١،الجزء ١٢،الحزب ٢٤،صفحة ٢٣٥"}
+search back {"u":"mawsua.html?s=12&a=1","i":false,"s":false,"len":4,"st":null,"w":"سورة يوسف،الآية ١،الجزء ١٢،الحزب ٢٤،صفحة ٢٣٥"}
+result {"u":"mawsua.html?s=2&a=255","i":false,"s":false,"len":4,"st":null,"w":"سورة البقرة،الآية ٢٥٥،الجزء ٣،الحزب ٥،صفحة ٤٢"}
+## a book window over it, Back
+true {"u":"mawsua.html?s=2&a=255","i":false,"s":false,"len":4,"st":{"pt":"tsZ"},"w":"سورة البقرة،الآية ٢٥٥،الجزء ٣،الحزب ٥،صفحة ٤٢"}
+false {"u":"mawsua.html?s=2&a=255","i":false,"s":false,"len":4,"st":null,"w":"سورة البقرة،الآية ٢٥٥،الجزء ٣،الحزب ٥،صفحة ٤٢"}
+left http://127.0.0.1:8221/musahhih/?page=150&nooff=1
+errors 
+h1 الموسوعة القرآنية الموجزة 105/105 360 over 0 line النص والعدّ برواية حفص
+## index
+{"u":"mawsua.html?s=6&a=158","i":true,"s":false,"len":4,"st":{"dlg":"dIdx"},"w":"سورة الأنعام،الآية ١٥٨،الجزء ٨،الحزب ١٥،صفحة ١٥٠"}
+rows 114 cur سورة الأنعام، مكية، عدد آياتها ١٦٥، صفحة ١٢٨ cut 0 box {"x":22,"y":19.203125,"width":316,"height":601.59375,"top":19.203125,"right":338,"bottom":620.796875,"left":22}
+## Back closes the index
+{"u":"mawsua.html?s=6&a=158","i":false,"s":false,"len":4,"st":null,"w":"سورة الأنعام،الآية ١٥٨،الجزء ٨،الحزب ١٥،صفحة ١٥٠"}
+## choose a surah, then Back leaves
+{"u":"mawsua.html?s=12&a=1","i":false,"s":false,"len":4,"st":null,"w":"سورة يوسف،الآية ١،الجزء ١٢،الحزب ٢٤،صفحة ٢٣٥"}
+## close by the button; search opened, Back
+button {"u":"mawsua.html?s=12&a=1","i":false,"s":false,"len":4,"st":null,"w":"سورة يوسف،الآية ١،الجزء ١٢،الحزب ٢٤،صفحة ٢٣٥"}
+search back {"u":"mawsua.html?s=12&a=1","i":false,"s":false,"len":4,"st":null,"w":"سورة يوسف،الآية ١،الجزء ١٢،الحزب ٢٤،صفحة ٢٣٥"}
+result {"u":"mawsua.html?s=2&a=255","i":false,"s":false,"len":4,"st":null,"w":"سورة البقرة،الآية ٢٥٥،الجزء ٣،الحزب ٥،صفحة ٤٢"}
+## a book window over it, Back
+true {"u":"mawsua.html?s=2&a=255","i":false,"s":false,"len":4,"st":{"pt":"tsZ"},"w":"سورة البقرة،الآية ٢٥٥،الجزء ٣،الحزب ٥،صفحة ٤٢"}
+false {"u":"mawsua.html?s=2&a=255","i":false,"s":false,"len":4,"st":null,"w":"سورة البقرة،الآية ٢٥٥،الجزء ٣،الحزب ٥،صفحة ٤٢"}
+left http://127.0.0.1:8221/musahhih/?page=150&nooff=1
+errors 
