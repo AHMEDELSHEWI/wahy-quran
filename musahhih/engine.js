@@ -112,9 +112,9 @@
     }
     ops.reverse();
     // a run of sounds left out can lie in several places when its end sounds like the end of what stands before it («ٱللَّهِ بِإِذْنِهِۦ»): it is laid so that it
-    // begins at the head of a word (heads), else half of it fell on the word before, which was read rightly
+    // begins at the head of a word (heads), else half of it fell on the word before, which was read rightly. A run that lies wholly in the word before stays there: a tanween not said at a stop («شَىْءٍ ۚ إِنَّهُۥ»)
     if (heads) for (let x = 0; x < ops.length; x++) { if (ops[x][0] !== 'delete') continue; let y = x; while (y + 1 < ops.length && ops[y + 1][0] === 'delete') y++;
-      const n1 = y - x + 1, i0 = ops[x][1], j0 = ops[x][2]; let s = 0, ok = 0; if (n1 > 1 && !heads.has(i0)) while (s < 12 && y + s + 1 < ops.length && ops[y + s + 1][0] === 'equal' && a[i0 + s] === a[i0 + n1 + s]) { s++; if (heads.has(i0 + s)) { ok = s; break; } }
+      const n1 = y - x + 1, i0 = ops[x][1], j0 = ops[x][2]; let s = 0, ok = 0; if (n1 > 1 && !heads.has(i0)) while (s < Math.min(12, n1 - 1) && y + s + 1 < ops.length && ops[y + s + 1][0] === 'equal' && a[i0 + s] === a[i0 + n1 + s]) { s++; if (heads.has(i0 + s)) { ok = s; break; } }
       if (ok) { const L = []; for (let q = 0; q < ok; q++) L.push(['equal', i0 + q, j0 + q]); for (let q = 0; q < n1; q++) L.push(['delete', i0 + ok + q, j0 + ok]); ops.splice(x, n1 + ok, ...L); }
       x = y + ok; }
     return ops;
