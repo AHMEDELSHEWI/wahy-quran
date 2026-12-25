@@ -1,0 +1,59 @@
+## book of one shown in another
+A {"on":true,"title":"مصحف الكويت","pn":"صفحة ١٥٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+B 150 {"on":true,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ١٥٠ من ٦٠٤","el":"CANVAS","px":"153,153,255","msg":""}
+B 151 (blue=tibyan 153,153,255) {"on":true,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ١٥١ من ٦٠٤","el":"CANVAS","px":"153,153,255","msg":""}
+B 152 {"on":true,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ١٥٢ من ٦٠٤","el":"CANVAS","px":"153,153,255","msg":""}
+after close {"on":false,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ١٥٢ من ٦٠٤","el":null,"px":null,"alt":null,"msg":""}
+## three other files opened over the reader
+page 300 offline, file saved {"on":true,"title":"مصحف الكويت","pn":"صفحة ٣٠٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+## number out of range
+dialog open: true {"on":true,"title":"مصحف الكويت","pn":"صفحة ٣٠٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+## maraji: whole file button
+مصحف الكويتصفحة ١٥٠
+{"on":true,"title":"مصحف دولة الكويت للقراءات العشر","pn":"صفحة ١٥٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+after «الملف كاملًا»: reader false book window true dialogs 1
+## first opening on a line that does not answer
+2 s {"on":true,"title":"دار الصحابة: القراءات العشر الصغرى","pn":"صفحة ١٥٠ من ٦٠٤","el":null,"px":null,"alt":null,"msg":"جارٍ فتح الصفحة…"}
+8 s {"on":true,"title":"دار الصحابة: القراءات العشر الصغرى","pn":"صفحة ١٥٠ من ٦٠٤","el":null,"px":null,"alt":null,"msg":"جارٍ فتح الصفحة…"}
+20 s {"on":true,"title":"دار الصحابة: القراءات العشر الصغرى","pn":"صفحة ١٥٠ من ٦٠٤","el":null,"px":null,"alt":null,"msg":"جارٍ فتح الصفحة…"}
+## phone Back over a reader that opened another
+word panel over the reader true
+{"on":true,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ٤٢ من ٦٠٤","el":"CANVAS","px":"153,153,255","msg":""}
+Back 1 {"on":false,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ٤٢ من ٦٠٤","el":null,"px":null,"alt":null,"msg":""} wd true list value musshaf_kuweit
+Back 2 {"on":false,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ٤٢ من ٦٠٤","el":null,"px":null,"alt":null,"msg":""} wd false
+errors 
+## a book kept whole on the device, then no connection
+{"on":true,"v":"","a":"IMG صفحة الكتاب ١ ","pg":"صفحة ١ من ٣١","n":"تجربة، بصور أرشيف الإنترنت المصغَّرة. لتقرأه بجودة ملفه الأصلية: اضغط «نسختي من الجهاز» واختر ملف الكتاب من هاتفك مرة واحدة، أو استعمل تطبيق أندرويد الذي ينزّل الملف الأصلي نفسه."}
+page 2 {"on":true,"v":"","a":"IMG صفحة الكتاب ٢ ","pg":"صفحة ٢ من ٣١","n":"تجربة، بصور أرشيف الإنترنت المصغَّرة. لتقرأه بجودة ملفه الأصلية: اضغط «نسختي من الجهاز» واختر ملف الكتاب من هاتفك مرة واحدة، أو استعمل تطبيق أندرويد الذي ينزّل الملف الأصلي نفسه."}
+kept:
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0000.jp2&ext=jpg&reduce=2
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0000.jp2&ext=jpg&reduce=1
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0001.jp2&ext=jpg&reduce=2
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0002.jp2&ext=jpg&reduce=2
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0003.jp2&ext=jpg&reduce=2
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0004.jp2&ext=jpg&reduce=2
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0001.jp2&ext=jpg&reduce=1
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0002.jp2&ext=jpg&reduce=1
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0003.jp2&ext=jpg&reduce=1
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0004.jp2&ext=jpg&reduce=1
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0005.jp2&ext=jpg&reduce=2
+/tatemah/tatemah_jp2.zip/tatemah_jp2/tatemah_0005.jp2&ext=jpg&reduce=1
+https://archive.org/cors/tatemah/tatemah.pdf
+offline {"on":true,"v":"","a":"IMG صفحة الكتاب ٢ ","pg":"صفحة ٢ من ٣١","n":"لا يوجد اتصال الآن، فلا يُفتح من الكتاب إلا الصفحات المحفوظة على جهازك."}
+the same page through PageTurn.pix offline: IMG 500
+## a kept picture that is damaged
+damaged 1
+iiif away {"t":"","i":true,"f":"المجلد ٢، صفحة ٤١"} asked https://ia600809.us.archive.org/view_archive.php?archive=/6/
+again {"t":"","i":true,"f":"المجلد ٢، صفحة ٤١"}
+iiif back, 20 s {"t":"","i":true,"f":"المجلد ٢، صفحة ٤١"} 1000
+## last page of Ibn Uthaymin
+تفسير القرآن الكريم للشيخ ابن عثيمين: الآية ٦٠سورة الرومتفسير القرآن الكريم للشيخ ابن عثيمين، محمد بن صالح العثيمين. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة.
+window {"open":true,"title":"تفسير القرآن الكريم للشيخ ابن عثيمين","foot":"سورة الروم","body":"<div class=\"ptp\"><img decoding=\"async\" src=\"blob:http://127.0.0.1:8202/9b78d5f4-3ac2-4a5b-91b7-37b7ddf45b00\" alt=\"تفسير القرآن الكريم للشيخ ابن عثيمين، سورة الروم\" aria-label=\"تفسير القرآن الكريم للشي","dis":"false,true,false,true"}
+## turned on its side, no connection
+upright {"t":"","i":1000,"f":"المجلد ٣، صفحة ٦١"}
+on its side, offline {"t":"","i":1000,"f":"المجلد ٣، صفحة ٦١"}
+## asbab after a cut
+no line: تعذَّر تحميل صفحة الكتاب الآن.أعد المحاولة
+line back: من «أسباب النزول» للواحدي، تحقيق عصام الحميدان، صفحة الكتاب المصوَّرة نفسها مع تخريج المحقق في الحاشية. اضغط عليها لتفتح الصفحة كاملة.صفحة ٢٣ asked 2
+another ayah: من «أسباب النزول» للواحدي، تحقيق عصام الحميدان، صفحة الكتاب المصوَّرة نفسها مع تخريج المحقق في الحاشية. اضغط عليها لتفتح الصفحة كاملة.صفحة ٤٤
+errors 
