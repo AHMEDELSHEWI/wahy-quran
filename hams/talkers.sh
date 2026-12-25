@@ -1,0 +1,3 @@
+# people talking: FLEURS, Egyptian Arabic (Google, CC BY 4.0). $1 = test (for measuring) or train (for teaching), $2 = folder, $3 = how many
+mkdir -p $2; cd engine-lab/cache; for p in $1 dev; do curl -sSL --retry 4 -f -o fl-$p.tgz https://huggingface.co/datasets/google/fleurs/resolve/main/data/ar_eg/audio/$p.tar.gz && break; done; ls -la fl-*; mkdir -p fl-$1; tar xzf fl-$p.tgz -C fl-$1; rm -f fl-$p.tgz
+cd ../..; i=0; for f in $(find engine-lab/cache/fl-$1 -name '*.wav' | sort | head -$3); do ffmpeg -v error -y -i $f -ac 1 -ar 16000 -f f32le $2/t$(printf %04d $i).f32 < /dev/null; i=$((i+1)); done; rm -rf engine-lab/cache/fl-$1; echo "talkers $(ls $2 | wc -l)"
