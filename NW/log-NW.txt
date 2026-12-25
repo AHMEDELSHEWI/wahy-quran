@@ -1,0 +1,6 @@
+slow engine ready after 843 ms
+slow mic1.pcm while reciting: judged none | says أجهّز بيانات روايتك… تابِع القراءة، وسأصحّح ما قرأته كله حين تكتمل.
+slow stopped, the line still slow : live true judged none
+slow ended after 17383 ms
+slow mic1.pcm marks [["18:106"],["18:107"],["18:108"]]
+slow asked for the data 19 times
