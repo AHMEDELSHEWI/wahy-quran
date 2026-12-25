@@ -1,0 +1,22 @@
+engine there 1047
+
+warsh|tb:17:18:0-4|18:1-4|shot
+  ok   riwaya "warsh"
+  ok   the panel needs no scrolling 
+  took 33.1 s for 64.9 s speed 0.060699896487295776 { sec: 64.93866666666666, ms: 25008.1, found: 0, whole: false } at first track 2140 page 293
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 65, 1017842, 'audio/x-m4a' ]
+
+warsh|tb:17:36:20-27|36:20-27
+  ok   riwaya "warsh"
+  took 63.1 s for 118.5 s speed 0.059946827760210174 { sec: 118.464, ms: 56004.09999999999, found: 0, whole: false } at first track 3724 page 441
+  ok   ayat {"miss":[],"more":[]}
+  red 1 {"36:23":["madd دُونِهِۦٓ ۦۦۦۦ>0.5"]}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 118, 1830708, 'audio/x-m4a' ]
+
+FAILED: 0
