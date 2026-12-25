@@ -1,48 +1,76 @@
 {
-"z": 56,
-"out": "lab-hams-e9",
+"z": 57,
+"out": "lab-hams-f1",
 "jobs": [
 {
-"tag": "live",
+"tag": "live0",
+"i": 0,
+"n": 2,
+"pre": "bash hams/new.sh lab-hams-r3 ",
+"cmd": "ROUTE=1 CFG=hams/live10.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "live0",
+"i": 1,
+"n": 2,
+"pre": "bash hams/new.sh lab-hams-r3 ",
+"cmd": "ROUTE=1 CFG=hams/live10.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "whis0",
 "i": 0,
 "n": 3,
 "pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFG=hams/live7.json node -r ./hams/cond.js engine-lab/live.js"
+"cmd": "ROUTE=1 CFGF=whis10.json node -r ./hams/cond.js haraka/live.js"
 },
 {
-"tag": "live",
+"tag": "whis0",
 "i": 1,
 "n": 3,
 "pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFG=hams/live7.json node -r ./hams/cond.js engine-lab/live.js"
+"cmd": "ROUTE=1 CFGF=whis10.json node -r ./hams/cond.js haraka/live.js"
 },
 {
-"tag": "live",
+"tag": "whis0",
 "i": 2,
 "n": 3,
 "pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFG=hams/live7.json node -r ./hams/cond.js engine-lab/live.js"
+"cmd": "ROUTE=1 CFGF=whis10.json node -r ./hams/cond.js haraka/live.js"
 },
 {
-"tag": "norm",
+"tag": "live1",
+"i": 0,
+"n": 2,
+"pre": "bash hams/new.sh lab-hams-r3 ",
+"cmd": "HOOK=1 ROUTE=1 CFG=hams/live10.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "live1",
+"i": 1,
+"n": 2,
+"pre": "bash hams/new.sh lab-hams-r3 ",
+"cmd": "HOOK=1 ROUTE=1 CFG=hams/live10.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "whis1",
 "i": 0,
 "n": 3,
 "pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFG=hams/norm7.json node -r ./hams/cond.js engine-lab/live.js"
+"cmd": "HOOK=1 ROUTE=1 CFGF=whis10.json node -r ./hams/cond.js haraka/live.js"
 },
 {
-"tag": "norm",
+"tag": "whis1",
 "i": 1,
 "n": 3,
 "pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFG=hams/norm7.json node -r ./hams/cond.js engine-lab/live.js"
+"cmd": "HOOK=1 ROUTE=1 CFGF=whis10.json node -r ./hams/cond.js haraka/live.js"
 },
 {
-"tag": "norm",
+"tag": "whis1",
 "i": 2,
 "n": 3,
 "pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFG=hams/norm7.json node -r ./hams/cond.js engine-lab/live.js"
+"cmd": "HOOK=1 ROUTE=1 CFGF=whis10.json node -r ./hams/cond.js haraka/live.js"
 }
 ]
 }
