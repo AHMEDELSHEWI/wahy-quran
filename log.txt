@@ -1,0 +1,18 @@
+updated 1148
+after the update ["data/riw1405/qalun-qs.json?v=2","data/riw1405/qalun-ts.json?v=2","data/riw1405/qalun-ql.json?v=2","data/riw1405/qalun-tl.json?v=2"]
+qalun offline {"page":600,"view":"imgvec","riw":"qalun","rk":"qalun-qs!","shown":true,"txt":""}
+it is the old copy: true
+hafs offline {"page":600,"view":"imgvec","riw":"hafs","rk":"hafs","shown":true,"txt":""}
+warsh offline {"page":600,"view":"imgvec","riw":"warsh","rk":null,"shown":false,"txt":"imgvec:600"}
+line sizes 14.8/scaleX(0.84) 13.7/scaleX(0.84) 10.9/scaleX(0.84) 15.7/scaleX(0.84) 15.8/scaleX(0.84) 20.9/scaleX(0.8561) 20.9/scaleX(0.9312) 20.9/scaleX(0.948) 13.7/scaleX(0.84) 12.9/scaleX(0.84) 20.9/scaleX(0.9186) 15.6/scaleX(0.84) 14.8/scaleX(0.84)
+back to Hafs offline {"page":600,"view":"imgvec","riw":"hafs","rk":null,"shown":false,"txt":"imgvec:600"}
+says: لا يوجد اتصال، وصورة هذه الصفحة لم تُحفظ على جهازك بعد، فعُرض نصها. أعد المحاولة
+سورة العاديات
+الجزء ٣٠
+وَحُصِّلَ
+مَا
+فِ
+after a turn {"page":601,"view":"imgvec","riw":"hafs","rk":"hafs","shown":true,"txt":""}
+warsh offline once opened {"page":601,"view":"imgvec","riw":"warsh","rk":"warsh-t0!","shown":true,"txt":""}
+LOGS EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8111/musahhih/') with script ('http://127.0.0.1:8111/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+FAILED 0
