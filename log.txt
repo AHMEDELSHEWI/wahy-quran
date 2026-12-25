@@ -1,0 +1,65 @@
+200 9875905 https://archive.org/download/asbab_nozol/asnz_djvu.xml
+xml 9407852 <?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE DjVuXML>
+<DjVuXML>
+ <BODY>
+  <OBJECT data="file://localhost/var/tmp/autoclean/derive/asbab_nozol/asnz.djvu" type="image/x.djvu" usemap="asnz_0000.djvu" width="3639" height="5465">
+   <PARAM name="PAGE" value="asnz_0000.djvu"/>
+   <PARAM name="DPI" value="600"/>
+   <HIDDENTEXT>
+    <PAGECOLUMN>
+     <REGION>
+      <PARAGRAPH>
+       <LINE>
+        <WORD coords="2097,1463,2619,1105" x-confidence="66">سے</WORD>
+       </LINE>
+      </PARAGRAPH>
+     </REGION>
+    </PAGECOLUMN>
+    <PAGECOLUMN>
+     <REGION>
+      <PARAGRAPH>
+       <LINE>
+        <WORD coords="2167,1701,2239,1625" x-confidence="89">%</WORD>
+       </LINE>
+      </PARAGRAPH>
+     </REGION>
+    </PAGECOLUMN>
+    <PAGECOLUMN>
+     <REGION>
+      <PARAGRAPH>
+       <LINE>
+        <WORD coords="1625,2273,1965,2093" x-confidence="47">تاليف</WORD>
+       </LINE>
+       <LINE>
+        <WORD coords="2341,2607,2735,2381" x-confidence="8">ادلی</WORD>
+        <WORD coords="2262,2605,2397,2379" x-confidence="2">علي</WORD>
+        <WORD coords="2010,2589,2195,2369" x-confidence="39">راح</WORD>
+        <WORD coords="1797,2567,1961,2381" x-confidence="39">مدا</WORD>
+        <WORD coords="1525,2631,1760,2363" x-confidence="44">لواد</WORD>
+        <WORD coords="1273,2631,1492,2363" x-confidence="40">وال</WORD>
+        <WORD coords="859,2571,1397,2387" x-confidence="0">اوري</WORD>
+       </LINE>
+      </PARAGRAPH>
+     </REGION>
+    </PAGECOLUMN>
+    <PAGECOLUMN>
+     <REGION>
+     
+pages 488
+200 7779833 https://archive.org/download/asbab_nozol/asnz.pdf
+pdf 7779833
+n 488
+0 509
+60 9520
+120 18778
+180 27736
+240 36497
+300 45361
+360 53953
+420 62958
+480 71491
+done 488 [ 0, 234, 1406, 436.59206, 655.7120600000001 ]
+## ar-tafsir-ibn-kathir:9:162
+## ar-tafsir-ibn-kathir:9:163
+## ar-tafsir-ibn-kathir:9:161
