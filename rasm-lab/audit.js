@@ -1,0 +1,15 @@
+(()=>{ // every place where Arabic letters of two different elements touch with nothing between them; and what draws the Quran words
+ const AR=/[\u0621-\u064A\u0671\u06CC\u0640]/, MK=/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08F3]/, NOJ=/[\u0621-\u0625\u0627\u0629\u062F-\u0632\u0648\u0649\u0671\u0624]/;
+ const out={touch:{},small:{},fam:{},lone:[]}; const W=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT); let prev=null,brk=true; const inl=e=>getComputedStyle(e).display; const nm=e=>e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).join('.'):'')+(e.parentElement?'<'+e.parentElement.tagName.toLowerCase()+'.'+String(e.parentElement.className||'').split(' ')[0]:'');
+ const SK=/^(SCRIPT|STYLE|TEXTAREA|OPTION|SELECT|NOSCRIPT|TEMPLATE)$/; const T=[]; for(let n=W.nextNode();n;n=W.nextNode()){ if(n.nodeType===3&&n.data&&!SK.test(n.parentElement.tagName)) T.push(n); }
+ const path=e=>{ const L=[]; for(;e;e=e.parentElement) L.push(e); return L; };
+ for(let i=0;i<T.length;i++){ const n=T[i], p=n.parentElement;
+  if(MK.test(n.data)){ const s=getComputedStyle(p), q=(n.data.match(/[\u064B-\u0652]/g)||[]).length; if(q>1){ const f=s.fontFamily.split(',')[0].replace(/"/g,''), k=f+' '+parseFloat(s.fontSize)+' lh'+Math.round(parseFloat(s.lineHeight)/parseFloat(s.fontSize)*100)/100; const o=out.fam[k]||(out.fam[k]={n:0,ex:[]}); o.n++; if(o.ex.length<3&&!o.ex.some(x=>x[0]===nm(p))) o.ex.push([nm(p),n.data.trim().slice(0,40)]); } if(MK.test(n.data[0])&&(!T[i-1]||!AR.test(T[i-1].data.slice(-1))&&!MK.test(T[i-1].data.slice(-1)))) out.lone.push([nm(p),n.data.slice(0,20)]); }
+  if(/\u06DD(?![\u0660-\u0669])/.test(n.data)) out.lone.push(['6DD',nm(p),n.data.slice(0,30)]);
+  if(!i) continue; const m=T[i-1], a=m.data.replace(new RegExp(MK.source+'+$'),'').slice(-1), b=n.data[0]; if(!AR.test(a)||!AR.test(b)||m.parentElement===p&&m.nextSibling===n) continue;
+  // is there a block, an atomic inline or a break between them?
+  const A=path(m.parentElement), Bp=path(p), com=A.find(x=>Bp.includes(x)); const chain=[...A.slice(0,A.indexOf(com)),...Bp.slice(0,Bp.indexOf(com))]; if(chain.some(e=>inl(e)!=='inline')) continue; if(getComputedStyle(com).display.includes('flex')||getComputedStyle(com).display.includes('grid')) continue;
+  const r=document.createRange(); r.setStartAfter(m); r.setEndBefore(n); const fr=r.cloneContents(); if(fr.querySelector&&fr.querySelector('br,img,svg,button,input,canvas')) continue;
+  const s1=getComputedStyle(m.parentElement), s2=getComputedStyle(p), same=s1.fontFamily===s2.fontFamily&&s1.fontSize===s2.fontSize&&s1.fontWeight===s2.fontWeight&&s1.fontStyle===s2.fontStyle&&s1.letterSpacing===s2.letterSpacing&&s1.wordSpacing===s2.wordSpacing, gap=[s1.marginInlineEnd,s1.paddingInlineEnd,s2.marginInlineStart,s2.paddingInlineStart,s2.borderInlineStartWidth].some(x=>parseFloat(x)>0);
+  const k=nm(m.parentElement)+' | '+nm(p)+(same?'':' FONTDIFF')+(gap?' GAP':''); const o=out.touch[k]||(out.touch[k]={n:0,ex:[]}); o.n++; if(o.ex.length<3) o.ex.push(m.data.slice(-12)+'|'+n.data.slice(0,12)); }
+ return out; })()

@@ -1,0 +1,22 @@
+name: rasm-lab
+on: { push: { branches: [ lab-rasm ] } }
+permissions: { contents: write }
+concurrency: { group: rasm-lab, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { j: ${{ fromJSON('[{"n":"b1","r":"/tmp/old","f":"^[0-3]"},{"n":"b2","r":"/tmp/old","f":"^[4-9]"}]') }} } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { R: "${{ matrix.j.r }}", N: "${{ matrix.j.n }}", F: "${{ matrix.j.f }}" }
+        run: |
+          (sudo apt-get update -qq; sudo apt-get install -y -qq fonts-noto-core) >/dev/null 2>&1 || true
+          mkdir -p out /tmp/old; git fetch -q --depth 1 origin ea0cbe0bba67b0da91a8fd3819b6f89f4d61dadf && git archive FETCH_HEAD musahhih | tar x -C /tmp/old
+          timeout 1300 node rasm-lab/shots.js "$R" "$N" "$F" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; tail -c 3000 out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "rasm-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-rasm-${{ matrix.j.n }}

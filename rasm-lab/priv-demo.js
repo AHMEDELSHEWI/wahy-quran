@@ -1,0 +1,4 @@
+// made-up stand-in for the private readings file: same shape, no text of any book; the verse is the public matn of the Durrah without its marks
+module.exports={source:'نص تجريبي',v:5,yt:{},tq:{},tb:{},ayat:{'3:1':[{w:'الٓمٓ ۝ ٱللَّهُ',t:'other',rd:[{r:['abu_jafar'],h:'نص تجريبي أول: ألفْ، لامْ، ميمْ',x:0}],b:'نص تجريبي ثانٍ',v:['حروف التهجي افصل بسكت كحا ألف (أ)لا'],u:0,p:50}],
+'2:9':[{w:'ءَامَنُوا',t:'madd',rd:[{r:['warsh'],h:'نص تجريبي',x:0}],b:null,v:[],u:0,p:3},{w:'وَمَا يَخْدَعُونَ',t:'other',rd:[{r:['nafi','ibn_kathir','abu_amr'],h:'يُخادِعون: نص تجريبي',x:0}],b:'يَخْدَعون نص تجريبي',v:['وما يخدعون الفتح من قبل ساكن وبعد ذكا والغير كالحرف أولا','يخدعون (ا)علم (حـ)ـجى'],u:0,p:3}],
+'3:2':[{w:'الْحَيُّ الْقَيُّومُ',t:'other',rd:[{r:['hasan'],h:'نص تجريبي',x:0}],b:'',u:0,p:50,s:'k',k:'shadh_box'}]}};
