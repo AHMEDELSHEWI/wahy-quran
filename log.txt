@@ -1,0 +1,12 @@
+files [{"k":"f9018575","z":9018575,"n":"Hidayet_Murtab.pdf"},{"k":"f90518049","z":90518049,"n":"رواية قالون لأصحاب الصلة وبالهامش ابن كثير وأبوجعفر  اقرا  اونلاين القران مكتوب  مصحف مراجعة الشيخ توفيق ضمرة ضمره .pdf"}]
+RESULT saved-arc {"open":[409,1152],"sharp":[2,1152],"turnQuick":4,"turn":"1 max 2","fast":"8 max 8","jump":[596,1152],"again":[50,384],"anew":[63,384]}
+RESULT saved-reader {"open":[199,1152],"sharp":[0,1152],"turnQuick":2,"turn":"2 max 2","fast":"7 max 12","jump":[117,1152],"again":[43,1152],"anew":[214,1152]}
+EXC TypeError: Cannot read properties of undefined (reading 'length')
+    at http://127.0.0.1:8099/musahhih/recit.js?v=2:86:25
+    at http://127.0.0.1:8099/musahhih/recit.js?v=2:88:154
+EXC TypeError: Cannot read properties of undefined (reading 'length')
+    at http://127.0.0.1:8099/musahhih/recit.js?v=2:86:25
+    at http://127.0.0.1:8099/musahhih/recit.js?v=2:88:154
+EXC TypeError: Cannot read properties of undefined (reading 'length')
+    at http://127.0.0.1:8099/musahhih/recit.js?v=2:86:25
+    at http://127.0.0.1:8099/musahhih/recit.js?v=2:88:154
