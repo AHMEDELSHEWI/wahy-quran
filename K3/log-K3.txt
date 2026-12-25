@@ -1,0 +1,28 @@
+hleave old state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hleave old REDS {"sounds":0,"18:104":["يَحْسَبُ haraka سَ>سِ","َ صُنْع delete ن>","صُنْعًا delete عَ>","ُنْعًا delete اا>"]}
+hleave old {"said":15,"shown":16,"unread":["18:104:10"],"early":[],"missed":[],"d50":0.39,"d90":2.22,"d99":2.66,"gone":0}
+hleave old SOUND [[23.01,["18:104 7 haraka","18:104 10 delete","18:104 10 delete","18:104 10 delete"]]]
+hleave old RED [first,gone] {"18:104 7 haraka":[23.05,null],"18:104 10 delete":[23.05,null]}
+hleave old SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":15.4488125} ayah said until 18.3288125 sound after the word [7.56]
+hleave old pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hleave new state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hleave new REDS {"sounds":0,"18:104":["يَحْسَبُ haraka سَ>سِ","َ صُنْع delete ن>","صُنْعًا delete عَ>","ُنْعًا delete اا>"]}
+hleave new {"said":15,"shown":16,"unread":["18:104:10"],"early":[],"missed":[],"d50":0.36,"d90":2.16,"d99":2.6,"gone":0}
+hleave new SOUND [[15.87,["18:104 7 haraka early"]],[23.14,["18:104 7 haraka early","18:104 10 delete","18:104 10 delete","18:104 10 delete"]]]
+hleave new RED [first,gone] {"18:104 7 haraka":[15.88,null],"18:104 10 delete":[23.18,null]}
+hleave new SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":15.4488125} ayah said until 18.3288125 sound after the word [0.42,7.69]
+hleave new pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hshort old state {"page":601,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hshort old REDS {"sounds":0,"104:3":["يَحْسَبُ haraka سَ>سِ"]}
+hshort old {"said":20,"shown":20,"unread":[],"early":[],"missed":[],"d50":0.12,"d90":1.93,"d99":3.59,"gone":0}
+hshort old SOUND [[25.43,["104:3 0 haraka"]]]
+hshort old RED [first,gone] {"104:3 0 haraka":[25.48,null]}
+hshort old SLIP {"k":"104:3","w":0,"t0":16.007,"t1":16.747} ayah said until 23.063375 sound after the word [8.68]
+hshort old pages [] end {"page":601,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hshort new state {"page":601,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hshort new REDS {"sounds":0,"104:3":["يَحْسَبُ haraka سَ>سِ"]}
+hshort new {"said":20,"shown":20,"unread":[],"early":[],"missed":[],"d50":0.17,"d90":1.93,"d99":3.59,"gone":0}
+hshort new SOUND [[25.25,["104:3 0 haraka"]]]
+hshort new RED [first,gone] {"104:3 0 haraka":[25.28,null]}
+hshort new SLIP {"k":"104:3","w":0,"t0":16.007,"t1":16.747} ayah said until 23.063375 sound after the word [8.5]
+hshort new pages [] end {"page":601,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
