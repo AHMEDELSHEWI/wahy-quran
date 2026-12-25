@@ -1,0 +1,20 @@
+[0;93m2026-12-25 10:12:14.934310774 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+heads ['enc.conv1.bias', 'enc.conv1.weight', 'enc.conv2.bias', 'enc.conv2.weight', 'enc.embed_positions.weight', 'enc.layer_norm.bias', 'enc.layer_norm.weight', 'heads.ghonna.bias', 'heads.ghonna.weight', 'heads.hams_or_jahr.bias', 'heads.hams_or_jahr.weight', 'heads.istitala.bias', 'heads.istitala.weight', 'heads.itbaq.bias', 'heads.itbaq.weight', 'heads.phonemes.bias', 'heads.phonemes.weight', 'heads.qalqla.bias', 'heads.qalqla.weight', 'heads.safeer.bias', 'heads.safeer.weight', 'heads.shidda_or_rakhawa.bias', 'heads.shidda_or_rakhawa.weight', 'heads.tafashie.bias', 'heads.tafashie.weight', 'heads.tafkheem_or_taqeeq.bias', 'heads.tafkheem_or_taqeeq.weight', 'heads.tikraar.bias', 'heads.tikraar.weight', 'riwaya.weight']
+same as the published file, largest difference 3.24249267578125e-05
+goes on from 5
+clips 6863 hours 27.936453732638892
+real whispers 800
+before {'whis': (87.4, 44.4, 'said whisper', 99.9), 'clean': (92.3, 100.0, 'said whisper', 0.0), 'low': (87.9, 77.1, 'said whisper', 0.0)}
+val {'whis': (86.8, 44.4, 'said whisper', 99.8), 'clean': (91.9, 100.0, 'said whisper', 0.0), 'low': (87.1, 77.1, 'said whisper', 0.0)}
+5 h 0.03 lr 4.2e-05 {'real': 0.316, 'whis': 0.286, 'clean': 0.138, 'low': 0.204} s/step 12.54
+20 h 0.06 lr 4.0e-05 {'real': 0.362, 'low': 0.27, 'whis': 0.341, 'clean': 0.11} s/step 8.34
+100 h 0.22 lr 3.2e-05 {'real': 0.349, 'clean': 0.115, 'low': 0.324, 'whis': 0.336} s/step 7.35
+200 h 0.42 lr 2.4e-05 {'real': 0.302, 'low': 0.329, 'whis': 0.342, 'clean': 0.113} s/step 7.28
+val {'whis': (86.8, 44.4, 'said whisper', 100.0), 'clean': (91.1, 100.0, 'said whisper', 0.0), 'low': (87.4, 77.1, 'said whisper', 0.0)}
+300 h 0.63 lr 1.7e-05 {'real': 0.286, 'clean': 0.11, 'whis': 0.327, 'low': 0.32} s/step 7.36
+400 h 0.83 lr 1.1e-05 {'real': 0.266, 'low': 0.299, 'whis': 0.321, 'clean': 0.102} s/step 7.37
+val {'whis': (86.3, 44.4, 'said whisper', 99.9), 'clean': (92.2, 100.0, 'said whisper', 0.0), 'low': (87.2, 77.1, 'said whisper', 0.0)}
+500 h 1.04 lr 8.3e-06 {'real': 0.277, 'low': 0.292, 'clean': 0.105, 'whis': 0.324} s/step 7.38
+end 592 {'whis': (86.5, 44.4, 'said whisper', 100.0), 'clean': (91.6, 100.0, 'said whisper', 0.0), 'low': (87.7, 77.1, 'said whisper', 0.0)}
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+82517005 25886936
