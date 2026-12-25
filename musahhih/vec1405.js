@@ -8,10 +8,13 @@
    Vec1405.words(s, a, p)     the shapes of one ayah in order, for a picture of it
    Vec1405.make(f)            another drawer, whose pages pass through f(p, page, load) first: a riwaya's page (riw1405.js) */
 (function(){
-  const BASE=(()=>{ try{ return new URL('data/m5/',document.currentScript.src).href; }catch(e){ return 'data/m5/'; } })(), VER='3', AVER='2';
+  const BASE=(()=>{ try{ return new URL('data/m5/',document.currentScript.src).href; }catch(e){ return 'data/m5/'; } })(), VER='3', AVER='2', BVER='1';
+  const LOW=typeof navigator!=='undefined'&&navigator.deviceMemory<=2;   // a phone of little memory keeps the pages beside him, not twenty
+  const kept=()=>{ const M=new Map(); return (k,f)=>{ let e=M.get(k); if(!e){ e={p:f()}; e.p.then(v=>{ e.v=v; },()=>M.delete(k)); M.set(k,e); if(M.size>(LOW?8:22)) for(const q of M.keys()){ if(q!==k){ M.delete(q); break; } } } return e; }; };
+  const RAW=kept(), LENT=kept(), ART={}; let NM=null;   // the outlines of a page, the names and the bands are the same in every drawer: read once for all of them
   function make(VecRiw){
-  const url=n=>BASE+n+'?v='+(/^\d/.test(n)?VER:VER+AVER);
-  async function bytes(n){ const r=await fetch(url(n)); if(!r.ok) throw new Error('http '+r.status); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
+  const url=n=>BASE+n+'?v='+(/^\d/.test(n)?VER:/^b\d/.test(n)?BVER:VER+AVER);
+  async function bytes(n){ const r=await fetch(url(n),{priority:'high'}); if(!r.ok) throw new Error('http '+r.status); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
   // lines (json) then five streams: advances, counts, on-curve bits, x steps, y steps
   function parse(u){ const dv=new DataView(u.buffer,u.byteOffset); let o=dv.getUint32(0,true)+4; const L=JSON.parse(new TextDecoder().decode(u.subarray(4,o))), S=[];
     for(let i=0;i<5;i++){ const n=dv.getUint32(o,true); S.push(u.subarray(o+4,o+4+n)); o+=4+n; }
@@ -30,10 +33,11 @@
     if(inn==null) return g.R={ring:'',num:g.d,disc:''}; const q=g.B[inn], cx=(q[0]+q[2])/2, cy=(q[1]+q[3])/2, r=(q[2]-q[0])/2, rs=[], ns=[]; g.B.forEach((b,i)=>{ const X=(b[0]+b[2])/2-cx, Y=(b[1]+b[3])/2-cy; (big.indexOf(i)<0&&Math.hypot(X,Y)<r*0.8?ns:rs).push(contour(g.C[i])); });
     let nb=null; g.B.forEach((b,i)=>{ if(big.indexOf(i)<0&&Math.hypot((b[0]+b[2])/2-cx,(b[1]+b[3])/2-cy)<r*0.8) nb=nb?[Math.min(nb[0],b[0]),Math.min(nb[1],b[1]),Math.max(nb[2],b[2]),Math.max(nb[3],b[3])]:b.slice(); });
     return g.R={ring:rs.join(''),num:ns.join(''),disc:contour(g.C[inn]),c:[cx,cy,r],nb}; }
-  const LOW=typeof navigator!=='undefined'&&navigator.deviceMemory<=2;   // a phone of little memory keeps the pages beside him, not twenty
-  const M=new Map(); let NM=null; const ART={};
-  const keepOne=(k,f)=>{ let e=M.get(k); if(!e){ e={p:f()}; e.p.then(v=>{ e.v=v; },()=>M.delete(k)); M.set(k,e); if(M.size>(LOW?8:22)) for(const q of M.keys()){ if(q!==k){ M.delete(q); break; } } } return e; };
-  const load=p=>keepOne(p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse).then(o=>as1405(p,o)).then(o=>VecRiw?VecRiw(p,o,load0):o)).p, load0=p=>keepOne('h'+p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse).then(o=>as1405(p,o))).p;
+  const own=kept(), load0=p=>RAW(p,()=>bytes(String(p).padStart(3,'0')+'.bin').then(parse).then(o=>as1405(p,o))).p, load=VecRiw?p=>own(p,()=>{ const b=lent(p); return load0(p).then(o=>VecRiw(p,o,(q,i)=>lend(b,q,i))); }).p:load0;
+  // the words that a riwaya's page takes from other pages, all in one small file beside the page (bNNN.bin, made by borrow.js: the same outlines, bit for bit). Where it is not to be had at once,
+  // or a word is not in it, the word comes from its own page as before
+  const lent=p=>{ const b=LENT(p,()=>bytes('b'+String(p).padStart(3,'0')+'.bin').then(parse).then(o=>new Map(o.L.map((k,i)=>[k[0]+':'+k[1],o.G[i]])))).p; b.catch(()=>{}); return b; };
+  const lend=(b,q,i)=>new Promise((ok,no)=>{ let n=0; const home=()=>{ if(n++) return; load0(q).then(o=>ok(o.G[i]),no); }, t=setTimeout(home,1500); b.then(m=>{ const g=m.get(q+':'+i); if(g){ n++; clearTimeout(t); ok(g); } else home(); },home); });
   // the one place the page fonts part from the print of 1405 (found by laying all 604 pages over it): the sign of sajda in Sad 24 opens the line after «وأناب»
   const as1405=(p,o)=>{ if(p===454){ const a=o.L[10], b=o.L[11]; if(a[a.length-1][1]==='j') b.unshift(a.pop()); } return o; };
   const names=()=>NM||(NM=bytes('names.bin').then(parse).then(r=>r.G).catch(e=>{ NM=null; throw e; }));

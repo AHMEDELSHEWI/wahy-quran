@@ -8,12 +8,14 @@
    Riw1405.words(D, opt)  the function for Vec1405.make;   Riw1405.open(key)  the drawer of a riwaya, once its words and its font are here
    In the program Vec1405 stays one object: its pages are the riwaya's when Riw1405.cur() names one that is here, and Hafs's otherwise */
 (function(G0){
+  if(G0.Riw1405) return;   // it was here already: the page before the program asked for it (index.html, ERLY)
   const K0=1148/57800, FS=74, SW=0.9, GL=492, GR=-60;
   const FD={family:'KFGQPC DOORI 1405',font:'fonts/riw/duri_abi_amr.woff2?v=1'};
   // two pages, munfasil short or of four, as he chose it; before he chooses, the Complex's own (own)
   // each wajh that changes the page is a mushaf of its own, and the page says which one it is (his words, Dec 24: «كل وجه من الروايات له مصحفه»): name()
-  const WJ=k=>{ try{ return G0.RiwX.wajhOf(k)||{}; }catch(e){ return {}; } }, MF={q:'قصر المنفصل',t:'توسط المنفصل'};
-  const two=(nm,k,own,red)=>({...FD,nm,red,books:[[MF.q,{munfasil:'qasr'}],[MF.t,{munfasil:'tawassut'}]],def:{munfasil:own==='q'?'qasr':'tawassut'},name:w=>MF[w],about:'الترقيم بعدّ هذه الرواية: ٦٢١٧ آية.',data:v=>'data/riw1405/'+k+'-'+v+'.json?v=6',ways:['q','t'],way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf(k)||{}; }catch(e){} return w.munfasil==='tawassut'?'t':w.munfasil==='qasr'?'q':own; }});
+  // his chosen awjuh: from riwaya.js, and before it is here from the same place it reads them
+  const WJ=k=>{ try{ return (G0.RiwX?G0.RiwX.wajhOf(k):JSON.parse(G0.localStorage.getItem('mus.wajh')||'{}')[k])||{}; }catch(e){ return {}; } }, MF={q:'قصر المنفصل',t:'توسط المنفصل'};
+  const two=(nm,k,own,red)=>({...FD,nm,red,books:[[MF.q,{munfasil:'qasr'}],[MF.t,{munfasil:'tawassut'}]],def:{munfasil:own==='q'?'qasr':'tawassut'},name:w=>MF[w],about:'الترقيم بعدّ هذه الرواية: ٦٢١٧ آية.',data:v=>'data/riw1405/'+k+'-'+v+'.json?v=6',ways:['q','t'],way:()=>{ const w=WJ(k); return w.munfasil==='tawassut'?'t':w.munfasil==='qasr'?'q':own; }});
   const one=(nm,k,red)=>({...FD,nm,red:red||'الأحمر: ما خالف حفصًا سوى المد والصلة',data:'data/riw1405/'+k+'.json?v=7'});
   const KU='الترقيم على العدّ الكوفي كمصحف حفص.', KI=KU+' والكلمة التي له فيها وجهان مرسومة على ما في مصحفه المطبوع.';
   const KW=KI+' وما يُمال عند الوقف وحده مكتوب بالأسود.';
@@ -25,14 +27,14 @@
        numbered in his count (6214); inside, a word keeps its Hafs address, so that a tap, the hiding and the recitation find it */
     qalun:{nm:'قالون',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/qalun-'+v+'.json?v=3',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['qs','ts','ql','tl'],def:{munfasil:'qasr',silah:'sukun'},books:[['قصر المنفصل وسكون الميم',{munfasil:'qasr',silah:'sukun'}],['قصر المنفصل وصلة الميم',{munfasil:'qasr',silah:'silah'}],['توسط المنفصل وسكون الميم',{munfasil:'tawassut',silah:'sukun'}],['توسط المنفصل وصلة الميم',{munfasil:'tawassut',silah:'silah'}]],
       name:w=>MF[w[0]]+(w[1]==='l'?' وصلة الميم':' وسكون الميم'),about:'الترقيم بعدّ قالون: ٦٢١٤ آية. والأحمر لا يشمل المد والصلة.',
-      way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf('qalun')||{}; }catch(e){} return (w.munfasil==='tawassut'?'t':'q')+(w.silah==='silah'?'l':'s'); }},
+      way:()=>{ const w=WJ('qalun'); return (w.munfasil==='tawassut'?'t':'q')+(w.silah==='silah'?'l':'s'); }},
     /* Warsh by way of al-Azraq (his word, Dec 24: go on through all the rawis, each wajh a mushaf of its own). t/f: the words of ya with two wajhs, with taqlil or with
        fath; 0/1: the madda drawn on the badal or not. Badal of 2 goes with fath, of 4 with taqlil, of 6 with either (al-Budur al-Zahira 1/45); before he chooses, the
        page is the Complex's own print of Warsh (t0). His ayat are 6214 too */
     warsh:{nm:'ورش عن نافع',sh:w=>w[0]==='a'?'ورش (الأصبهاني)':'ورش (الأزرق)',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/warsh-'+v+'.json?v=5',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['t0','t1','f0','f1','aq','at'],def:{tariq:'azraq',yaa:'taqlil',munfasil:'qasr'},books:[['قصر البدل وفتح ذوات الياء',{tariq:'azraq',badal:'qasr'}],['توسط البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tawassut'}],['طول البدل وفتح ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'fath'}],['طول البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'taqlil'}],['الأصبهاني: قصر المنفصل',{tariq:'asbahani',munfasil:'qasr'}],['الأصبهاني: توسط المنفصل',{tariq:'asbahani',munfasil:'tawassut'}]],
       about:'الترقيم بعدّ ورش: ٦٢١٤ آية. والأحمر لا يشمل المد والصلة.',
       name:w=>{ const b=WJ('warsh').badal; return w[0]==='a'?MF[w[1]]:w==='f0'?'قصر البدل مع الفتح':w==='f1'?'طول البدل مع الفتح':w==='t1'?(b==='tul'?'طول البدل مع التقليل':'توسط البدل مع التقليل'):'تقليل ذوات الياء'; },
-      way:()=>{ let w={}; try{ w=G0.RiwX.wajhOf('warsh')||{}; }catch(e){} return w.tariq==='asbahani'?(w.munfasil==='tawassut'?'at':'aq'):!w.badal?'t0':w.badal==='qasr'?'f0':w.badal==='tul'&&w.yaa==='fath'?'f1':'t1'; }},
+      way:()=>{ const w=WJ('warsh'); return w.tariq==='asbahani'?(w.munfasil==='tawassut'?'at':'aq'):!w.badal?'t0':w.badal==='qasr'?'f0':w.badal==='tul'&&w.yaa==='fath'?'f1':'t1'; }},
     /* Hafs with the munfasil shortened, by the Tayyiba: al-Misbah and Rawdat al-Mu'addal, each with the words it asks for (awjuh.js: Hidayat al-Qari 1/292-294); every
        other wajh of his is the 1405 page itself */
     hafs:{nm:'حفص عن عاصم',sh:'حفص',not:()=>!/^qasr/.test(WJ('hafs').munfasil||''),dif:'الشاطبية',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/hafs-'+v+'.json?v=1',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['m','r'],def:{munfasil:'tawassut'},
@@ -59,19 +61,19 @@
     // a: attributes from the page view for a word drawn over the page (its colour, its opacity)
     const at=(a,n,d)=>{ const m=a&&new RegExp('(?:^| )'+n+'="([^"]*)"').exec(a); return m?m[1]:d; };
     const path=(d,x,y,kx,k,c,a)=>'<path '+(a||(c?'fill="'+c+'" ':''))+'transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+kx.toFixed(6)+' '+k.toFixed(6)+')" d="'+d+'"/>';
-    return async (p,o,load0)=>{ const G=o.G.slice(), L=[]; let font=false, any=false;
+    return async (p,o,lend)=>{ const G=o.G.slice(), L=[]; let font=false, any=false;
       const put=g=>{ G.push(g); return G.length-1; };
       for(const l of o.L){ if(!Array.isArray(l[0])||!l.some(g=>{ const a=g[2]+':'+g[3], w=a+':'+g[4]; return g[1]==='w'?D.words[w]||X[w]||E[w]:g[1]==='n'&&N[a]!=null; })){ L.push(l); continue; }
         const old=l.reduce((s,g)=>s+G[g[0]].adv,0), row=[]; let drop=null;   // row: {g, q (shape), adv, draw(x,y,k,sx)}
         for(const g of l){ if(g[1]==='s'&&drop===g[2]+':'+g[3]+':'+g[4]){ drop=null; continue; } const key=g[2]+':'+g[3]+':'+g[4], e=g[1]==='w'?D.words[key]:null, was=G[g[0]], w=g[1]==='w', col=e&&e.red===0?'#000':RC; if(e&&e.red!==0) any=true;
-          if(g[1]==='n'){ const n=N[g[2]+':'+g[3]]; if(n===0) continue; const q=n==null?was:Array.isArray(n)?(await load0(n[0])).G[n[1]]:o.G[n]; row.push({g,q,adv:q.adv}); continue; }
+          if(g[1]==='n'){ const n=N[g[2]+':'+g[3]]; if(n===0) continue; const q=n==null?was:Array.isArray(n)?await lend(n[0],n[1]):o.G[n]; row.push({g,q,adv:q.adv}); continue; }
           if(!e) row.push({g,q:was,adv:was.adv});
           else if(e.gone);
-          else if(e.g){ const q=(await load0(e.g[0])).G[e.g[1]]; row.push({g,q,adv:q.adv,c:col,ch:1}); }
+          else if(e.g){ const q=await lend(e.g[0],e.g[1]); row.push({g,q,adv:q.adv,c:col,ch:1}); }
           else { const em=FS/K0, x0=e.x[0]*em, x1=e.x[1]*em, q={C:[],B:[],d:'',b:[GL,e.y[0]*em,GL+x1-x0,e.y[1]*em]}; font=true; row.push({g,q,adv:x1-x0+GL+GR,ch:1,txt:e.k||e.t,o:e.o,x0,sx:1,c:col}); }
           if(e&&e.drop||w&&X[key]===1) drop=key;
-          const sg=e&&e.sign||w&&Array.isArray(X[key])&&X[key]; if(sg){ const q=(await load0(sg[0])).G[sg[1]]; row.push({g:[0,'s',...g.slice(2)],q,adv:q.adv,c:e&&e.sign?col:'#000'}); }
-          if(w&&E[key]){ const q=(await load0(E[key][0])).G[E[key][1]]; row.push({g:[0,'n',g[2],g[3],'+'],q,adv:q.adv}); } }
+          const sg=e&&e.sign||w&&Array.isArray(X[key])&&X[key]; if(sg){ const q=await lend(sg[0],sg[1]); row.push({g:[0,'s',...g.slice(2)],q,adv:q.adv,c:e&&e.sign?col:'#000'}); }
+          if(w&&E[key]){ const q=await lend(E[key][0],E[key][1]); row.push({g:[0,'n',g[2],g[3],'+'],q,adv:q.adv}); } }
         const ws=row.filter(r=>r.g[1]!=='s'), n=Math.max(1,ws.length-1), sum=()=>row.reduce((s,r)=>s+r.adv,0); let all=1, per=(old-sum())/n; const lim=-0.6/K0;
         if(per<lim){ const F=row.filter(r=>r.txt), tw=F.reduce((s,r)=>s+r.adv,0), f=tw?Math.max(0.93,1-(lim-per)*n/tw):1; for(const r of F){ r.adv*=f; r.sx=f; } per=(old-sum())/n;   // too long: the font's word a little narrower,
           if(per<lim){ all=(old-lim*n)/sum(); per=lim; } }                                                                                                                       // then the whole line, evenly
@@ -92,10 +94,11 @@
   // at the foot, beside the page's number and never under it: which mushaf this is at the right; at the left that no sheikh has reviewed it, and what the red is
   const foot=(c,red,way)=>(W,y,any)=>{ const wn=way&&c.name?c.name(way):'', T=(x,a,t)=>'<text x="'+x+'" y="'+(y+10).toFixed(1)+'" direction="rtl" text-anchor="'+a+'" xml:lang="ar" font-family="system-ui,\'Noto Naskh Arabic\',sans-serif" font-size="28" fill="#555">'+t+'</text>';
     return T(W-34,'start',wn?((typeof c.sh==='function'?c.sh(way):c.sh)||c.nm)+'، '+wn:'رواية '+c.nm)+T(34,'end','لم يراجعه شيخ بعد'+(red&&any?'، <tspan fill="'+red+'">'+(red===BLUE?'والأزرق':'والأحمر')+' ما خالف '+(c.dif||'حفصًا')+'</tspan>':'')); };
+  function keep(L,f){ const S='serviceWorker' in navigator&&navigator.serviceWorker; if(!S||!('caches' in G0)) return; const go=()=>setTimeout(async()=>{ for(const u of L.concat(f)) try{ if(!(await caches.match(new URL(u,location.href).href))) await (await fetch(u)).arrayBuffer(); }catch(e){} },4000); if(S.controller) go(); else S.addEventListener('controllerchange',go,{once:true}); }
   function open(key){ const [rw,way]=key.split('-'), c=LIST[rw]; if(!c) return Promise.reject(new Error('riw1405')); const e=OPEN[key]; if(e) return e.q; const o=OPEN[key]={}, get=async u=>{ const r=await fetch(u); if(!r.ok) throw new Error('http '+r.status); return r; };
     o.q=Promise.all([get(typeof c.data==='function'?c.data(way||c.way()):c.data).then(r=>r.json()),get(c.font).then(r=>r.arrayBuffer())]).then(async([D,B])=>{ const F=await new FontFace(c.family,B.slice(0)).load(); document.fonts.add(F); o.D=D;
       const css='@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}', mk=r=>G0.Vec1405.make(words(D,{foot:foot(c,r,way||(c.way?c.way():'')),mark:r||'',css})); 
-      if(c.ways&&'serviceWorker' in navigator) setTimeout(()=>c.ways.forEach(w=>fetch(c.data(w)).catch(()=>{})),4000);   // the other ways of this rawi, so that each opens without internet too
+      keep(c.ways?c.ways.map(w=>c.data(w)):[c.data],c.font);   // the other ways of this rawi too, so that each opens without internet
       return o.v=[mk(''),mk(RED),mk(BLUE)]; }).catch(x=>{ delete OPEN[key]; throw x; });
     return o.q; }
   const has=k=>!!(LIST[k]&&!(LIST[k].not&&LIST[k].not())&&(!LIST[k].soon||/[?&]riwtest/.test(G0.location?G0.location.search:''))&&G0.Vec1405&&G0.Vec1405.ok);
