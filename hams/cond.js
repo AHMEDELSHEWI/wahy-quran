@@ -6,7 +6,7 @@ const level = x => { const r = [], F = 320; for (let i = 0; i + F <= x.length; i
 function around(kind, n, seed) { const r = D.rng(seed + 77), y = new Float32Array(n), K = kind === 'bab' ? 6 : 1; for (let k = 0; k < K; k++) { if (kind === 'rec') { const z = rd(L.CACHE + '/talk/rec.f32'), o = Math.floor(r() * z.length); for (let i = 0; i < n; i++) y[i] += z[(o + i) % z.length]; continue; } let i = 0; while (i < n) { const z = talk(Math.floor(r() * 997)), g = 1 / level(z), o = i ? 0 : Math.floor(r() * z.length * 0.6); for (let j = o; j < z.length && i < n; j++, i++) y[i] += z[j] * g; } } return y; }
 const PROC = {}; L.PROC = PROC;
 L.condition = (x, cond, seed) => { if (!cond || cond === 'clean') return x; let y = x, m, L0 = null; for (const c of cond.split('+')) {
-    if (m = /^whis(\w*)$/.exec(c)) y = D.whisper(y, seed + 5, { '': {}, L: { drop: 8, low: 12, warp: 1.06 }, H: { drop: 20, low: 24, warp: 1.18 } }[m[1]]);
+    if (m = /^whis(\w*)$/.exec(c)) y = D.whisper(y, seed + 5, { '': {}, R: { drop: 1, low: 23, warp: 1.08, smooth: 250, tilt: 1.2, top: 3 }, S: { drop: 7, low: 23, warp: 1.12, smooth: 300, tilt: 1.2, top: 3 }, L: { drop: 8, low: 12, warp: 1.06 }, H: { drop: 20, low: 24, warp: 1.18 } }[m[1]]);
     else if (m = /^(talk|bab|rec)(-?\d+)$/.exec(c)) { const l = level(y), z = around(m[1], y.length, seed), g = l / level(z) / Math.pow(10, m[2] / 20); y = y.slice(0); for (let i = 0; i < y.length; i++) y[i] += g * z[i]; }
     else if (m = /^self(\d+)$/.exec(c)) { const g = D.gauss(D.rng(seed + 9)), a = Math.pow(10, -m[1] / 20); y = y.slice(0); for (let i = 0; i < y.length; i++) y[i] += a * g(); }
     else if (m = /^at(\d+)$/.exec(c)) { const g = Math.pow(10, -m[1] / 20) / level(y); y = y.map(v => v * g); }

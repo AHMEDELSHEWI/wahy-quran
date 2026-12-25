@@ -66,7 +66,7 @@ def whisper(x, r):
     for b in range(B):
         hw = max(1, round(r.uniform(150, 320) / 31.25)); tri = 1 - torch.arange(-hw, hw + 1).abs() / (hw + 1); y = F.conv1d(F.pad(env[b].T[:, None], (hw, hw), mode='reflect'), (tri / tri.sum())[None, None])[:, 0].T
         wp = r.uniform(1.0, 1.25); z = torch.where(fz < 2500, torch.full_like(fz, 1 / wp), 1 / wp + (1 - 1 / wp) * ((fz - 2500) / 2500).clamp(max=1)); pos = (torch.arange(257) * z).clamp(max=255.999); a = pos.long(); fw = (pos - a)[:, None]; out[b] = y[a] * (1 - fw) + y[a + 1] * fw
-        G.append(-r.uniform(6, 26) / (1 + (fz / r.uniform(400, 1000)) ** 2) + (r.uniform(0, 5) * torch.log2(fz.clamp(min=1) / 1500)).clamp(0, 8) - r.uniform(4, 22))
+        G.append(-r.uniform(14, 28) / (1 + (fz / r.uniform(450, 900)) ** 2) + (r.uniform(0, 3) * torch.log2(fz.clamp(min=1) / 1500)).clamp(0, 6) - r.choice([r.uniform(-2, 5), r.uniform(-2, 5), r.uniform(4, 14)]))
     Z = st(torch.randn_like(x)); e0 = (env ** 2).sum(1, keepdim=True); e1 = ((out ** 2) * (Z.real ** 2 + Z.imag ** 2)).sum(1, keepdim=True); Y = Z * out * torch.sqrt(e0 / (e1 + 1e-12)) * (10 ** (torch.stack(G) / 20))[:, :, None]
     R = S * (1 - v)[:, None] + Y * torch.sqrt(v)[:, None]; return torch.istft(R, N, H, 400, window=W2, center=True, length=L)
 def loud(x):
@@ -131,6 +131,27 @@ def batch(cl, ns, r, bs):
         Y[i, :n[i]] = y * 10 ** (-r.uniform(0, 30) / 20)
     pad = lambda z: F.pad(z, (lead, lead)); ln = torch.tensor([(m + 2 * lead) // 320 for m in n]); return pad(A), pad(Y), torch.tensor(R), ln, kinds
 
+class Real:   # real whispers: the pupil must hear in them the sounds the teacher hears in the same sentence said aloud (order only, no times)
+    def __init__(s, T):
+        import wave
+        rd = lambda f: np.frombuffer(wave.open(f).readframes(10**9), np.int16).astype(np.float32) / 32768
+        s.x = []; s.t = []; d = C + '/real/train-'
+        N = {''.join(c for c in os.path.basename(f) if c.isdigit()): f for f in glob.glob(d + 'normal/*.wav')}
+        for f in sorted(glob.glob(d + 'whisper/*.wav')):
+            k = ''.join(c for c in os.path.basename(f) if c.isdigit())
+            if k not in N: continue
+            a = torch.from_numpy(rd(N[k]))[None]; L = int(.4 * SR); a = F.pad(a, (L, L)); a = a / (a.abs().max() + 1e-6) * .5
+            with torch.no_grad(): p = T(logmel(a), torch.zeros(1, dtype=torch.long))[0].argmax(-1)
+            t = [int(v) for v in torch.unique_consecutive(p) if v > 0]
+            if len(t) > 3: s.x.append(rd(f)[:SR * 9]); s.t.append(t)
+        print('real whispers', len(s.x), flush=True)
+    def get(s, r, n, ns, cl):
+        I = [r.randrange(len(s.x)) for _ in range(n)]; L = int(.4 * SR); m = max(len(s.x[i]) for i in I); m = (m + 319) // 320 * 320; Y = torch.zeros(n, m); ln = []
+        for j, i in enumerate(I):
+            x = torch.from_numpy(s.x[i].copy()); x = x / (loud(x) + 1e-6) * 10 ** (-r.uniform(20, 50) / 20); x = colour(x, r)
+            if r.random() < .5: z = ns.get(r.choice(['bab', 'hum']), len(x), r, cl); x = x + z * loud(x) / (loud(z) + 1e-9) * 10 ** (-r.uniform(5, 25) / 20)
+            Y[j, :len(x)] = x; ln.append((len(x) + 2 * L) // 320)
+        return F.pad(Y, (L, L)), torch.tensor(ln), [s.t[i] for i in I]
 def main():
     sd = load_st(C + '/model.safetensors'); T = take(Enc(), sd).eval()
     import onnxruntime as ort
@@ -142,7 +163,7 @@ def main():
     SEED = CFG.get('seed', 1) + 100 * int(os.environ.get('SEED', 0))
     if os.environ.get('MODE') == 'export': S.eval(); torch.save({k: v.half() for k, v in S.state_dict().items()}, OUT + '/hams.pt'); return export(S)
     for p in T.parameters(): p.requires_grad = False
-    cl = Clips(C + '/tr'); ns = Noise(); r = random.Random(SEED); torch.manual_seed(SEED); np.random.seed(SEED % 2**31)
+    cl = Clips(C + '/tr'); ns = Noise(); RL = Real(T); r = random.Random(SEED); torch.manual_seed(SEED); np.random.seed(SEED % 2**31)
     P = [p for p in S.parameters() if p.requires_grad]; opt = torch.optim.AdamW(P, lr=CFG['lr'], weight_decay=.01, betas=(.9, .98)); hours = CFG['hours']; bs = CFG.get('bs', 16); ema = {k: v.clone() for k, v in S.state_dict().items()}; n = 0; acc = {}; t1 = time.time(); last = 0
     vr = random.Random(999); V = [batch(cl, ns, vr, 8) for _ in range(6)]
     def val():
@@ -161,7 +182,9 @@ def main():
         for g in opt.param_groups: g['lr'] = lr
         A, Y, R, ln, kd = batch(cl, ns, r, bs)
         with torch.no_grad(): pt = T(logmel(A), R, ln)
-        ps = S(logmel(Y), R, ln); M = (torch.arange(ps.shape[1])[None] < ln[:, None]).float(); nb = 1 - pt[..., 0].exp(); w = M * (0.25 + nb); kl = (pt.exp() * (pt - ps)).sum(-1); loss = (kl * w).sum() / w.sum(); hot = M * (nb > .5); wt = torch.tensor([float(k == 'whis') for k in kd])[:, None].expand_as(M); bce = (F.binary_cross_entropy_with_logits(S.w, wt, reduction='none') * hot).sum() / (hot.sum() + 1e-6); loss = loss + .05 * bce; opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(P, 1.0); opt.step(); n += 1
+        ps = S(logmel(Y), R, ln); M = (torch.arange(ps.shape[1])[None] < ln[:, None]).float(); nb = 1 - pt[..., 0].exp(); w = M * (0.25 + nb); kl = (pt.exp() * (pt - ps)).sum(-1); loss = (kl * w).sum() / w.sum(); hot = M * (nb > .5); wt = torch.tensor([float(k == 'whis') for k in kd])[:, None].expand_as(M); bce = (F.binary_cross_entropy_with_logits(S.w, wt, reduction='none') * hot).sum() / (hot.sum() + 1e-6); loss = loss + .05 * bce
+        yr, lr2, tr = RL.get(r, CFG.get('real', 4), ns, cl); pr = S(logmel(yr), torch.zeros(len(tr), dtype=torch.long), lr2); ct = F.ctc_loss(pr.transpose(0, 1), torch.tensor(sum(tr, [])), lr2.clamp(max=pr.shape[1]), torch.tensor([len(t) for t in tr]), zero_infinity=True); wr = (torch.arange(pr.shape[1])[None] < lr2[:, None]).float() * (1 - pr[..., 0].exp().detach() > .5).float(); loss = loss + CFG.get('realw', .1) * ct + .02 * (F.softplus(-S.w) * wr).sum() / (wr.sum() + 1e-6); q = acc.setdefault('real', [0, 0]); q[0] += float(ct); q[1] += 1
+        opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(P, 1.0); opt.step(); n += 1
         dc = min(.998, (n + 1) / (n + 20))
         with torch.no_grad():
             for k, v in S.state_dict().items(): ema[k].lerp_(v, 1 - dc)

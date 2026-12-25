@@ -1,4 +1,1 @@
-{"sets":[["ea:Husary_64kbps",40,["clean","at45","whisL","whis","whisH","whis+n20","whis+n10","at45+bab10","at45+bab5","at45+bab0"]],
-["ea:Minshawy_Murattal_128kbps",40,["clean","whis","whis+bab10","whis+bab5","whis+talk10","at45+talk10","at45+talk5","at45+rec10","at45+n5"]],
-["ea:Ghamadi_40kbps",32,["clean","whis","at45+bab5"]],
-["qdat",159,["clean","whis","whis+n15","at45+bab5"]]]}
+{"sets": [["ea:Ghamadi_40kbps", 24, ["clean", "whisR", "whisS", "whisR+n20", "whisR+n10", "whisR+bab10", "whisR+bab5", "whisR+talk10", "whisR+rec10", "at45+bab10", "at45+bab5", "at45+bab0", "at45+talk10", "at45+talk5", "at45+rec10", "at45+rec5", "rev250+fan12"]], ["ea:Muhammad_Jibreel_64kbps", 24, ["clean", "whisR", "whisS", "whisR+n20", "whisR+n10", "whisR+bab10", "whisR+bab5", "whisR+talk10", "whisR+rec10", "at45+bab10", "at45+bab5", "at45+bab0", "at45+talk10", "at45+talk5", "at45+rec10", "at45+rec5", "rev250+fan12"]], ["ea:Husary_64kbps", 24, ["clean", "whisR", "whisR+bab10", "at45+bab5", "at45+talk5"]], ["ea:Minshawy_Murattal_128kbps", 24, ["clean", "whisR", "whisR+bab10", "at45+bab5", "at45+talk5"]], ["qdat", 159, ["clean", "whisR", "whisR+n15", "at45+bab5"]]]}

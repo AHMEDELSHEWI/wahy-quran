@@ -20,8 +20,8 @@ function voicing(x) { const nf = Math.floor(x.length / H), v = new Float32Array(
   const mx = Math.max(...e); for (let t = 0; t < nf; t++) if (e[t] < mx * 0.003) v[t] = 0;
   return { v, e, nf }; }
 // o: drop = dB taken from voiced sounds against unvoiced ones; tilt: low part lost; warp: F1 and F2 a little higher
-function whisper(x, seed, o) { o = Object.assign({ drop: 14, low: 18, warp: 1.12, smooth: 400 }, o || {}); const { v } = voicing(x), g = gauss(rng(seed + 1)), L = x.length, y = new Float32Array(L), w = new Float32Array(L) , re = new Float64Array(N), im = new Float64Array(N), lg = new Float64Array(N), li = new Float64Array(N), nz = new Float32Array(L + W); for (let i = 0; i < nz.length; i++) nz[i] = g();
-  const G = new Float64Array(B); for (let k = 0; k < B; k++) { const f = k * SR / N; G[k] = -o.low / (1 + Math.pow(f / 700, 2)) + Math.min(6, Math.max(0, 3 * Math.log2(Math.max(f, 1) / 1500))) - o.drop; }
+function whisper(x, seed, o) { o = Object.assign({ drop: 14, low: 18, warp: 1.12, smooth: 400, tilt: 3, top: 6 }, o || {}); const { v } = voicing(x), g = gauss(rng(seed + 1)), L = x.length, y = new Float32Array(L), w = new Float32Array(L) , re = new Float64Array(N), im = new Float64Array(N), lg = new Float64Array(N), li = new Float64Array(N), nz = new Float32Array(L + W); for (let i = 0; i < nz.length; i++) nz[i] = g();
+  const G = new Float64Array(B); for (let k = 0; k < B; k++) { const f = k * SR / N; G[k] = -o.low / (1 + Math.pow(f / 700, 2)) + Math.min(o.top, Math.max(0, o.tilt * Math.log2(Math.max(f, 1) / 1500))) - o.drop; }
   const src = new Float64Array(B); for (let k = 0; k < B; k++) { const f = k * SR / N, z = f < 2500 ? 1 / o.warp : 1 / o.warp + (1 - 1 / o.warp) * Math.min(1, (f - 2500) / 2500); src[k] = k * z; }
   const env = new Float64Array(B), en2 = new Float64Array(B), hw = Math.max(1, Math.round(o.smooth / 2 / (SR / N)));
   for (let t = 0; t * H < L; t++) { const o0 = t * H - (W >> 1), vv = v[Math.min(v.length - 1, t)] || 0; const mix = (sgn, buf, gain) => { };
