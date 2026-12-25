@@ -1,1 +1,1 @@
-{"z":4,"shards":7,"out":"lab-haraka-3","cmd":"env CFGF=clean.json node haraka/live.js"}
+{"z":5,"shards":6,"out":"lab-haraka-4","cmd":"node haraka/alif.js"}

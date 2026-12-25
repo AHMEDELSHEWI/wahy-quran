@@ -23,7 +23,7 @@ const CSS=`
 .fw .sh canvas{display:block;height:auto;max-width:100%}.fw .sh.hid canvas{visibility:hidden}.fw .sh.im{line-height:0;padding:0}.fw .sh.im.a canvas{margin-inline-start:auto}
 .fw .sh .w.x{color:transparent;background:linear-gradient(#dfebe4,#dfebe4) center/100% 56% no-repeat;cursor:pointer;user-select:none}
 .fw .mG{display:flex;align-items:center;gap:8px;font-size:16px}.fw .mG .sp{flex:1}.fw .mG button{font:inherit;font-size:20px;line-height:1;width:40px;height:36px;border-radius:10px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}.fw .mG b{min-width:62px;text-align:center}
-.fw .mC{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}.fw .mC .sh{font-size:23px}
+.fw .mC{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}.fw .mC .sh{font-size:25px}
 .fw .mS{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0 0}.fw .mS.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.fw .mS button{font:inherit;font-size:14.5px;min-height:38px;padding:2px;border-radius:10px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35;white-space:nowrap}.fw .mS button[aria-pressed=true]{background:#e3f1e8;border-color:var(--green);font-weight:700}
 .fw .mB{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px;margin:8px 0}.fw .mB button{font:inherit;font-size:16px;min-height:46px;padding:4px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d3b28}.fw .mB button.pri{min-width:0;background:var(--green);border-color:var(--green);color:#fff;font-weight:700}.fw .mB button:disabled{opacity:.35}
 @media(max-height:700px){.fw .mL{gap:4px}.fw .mL button{padding:4px 12px;line-height:1.4}.fw .mL b{font-size:16.5px}}
@@ -44,7 +44,7 @@ const newMem=()=>({box:0,due:Date.now()+DAY,at:Date.now()});
 
 // ---------- النصوص ----------
 const MT={};
-async function load(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=4'); if(!r.ok) throw new Error('http '+r.status);
+async function load(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=5'); if(!r.ok) throw new Error('http '+r.status);
   const j=await r.json(); let n=0; j.flat=[]; j.chapters.forEach((c,ci)=>{ c.t=String(c.t).replace(/\s*\([٠-٩0-9]+\)\s*/g,' ').replace(/\s+:\s+/,'، ').replace(/^\s*[ًٌٍَُِّْ]+/,'').trim(); c.from=n+1; c.b.forEach(b=>{ n++; j.flat.push(j.img?{n,ci,s:'',a:'',im:b}:{n,ci,s:b[0],a:b[1]}); }); c.to=n; }); return MT[k]=j; }
 let EN=null; const loadEn=()=>EN?Promise.resolve(EN):fetch('data/mutun-en.json?v=1').then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>EN=j);
 const hasEn=k=>k==='tuhfa'||k==='jazariyya'||k==='khaqaniyya';

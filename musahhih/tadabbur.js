@@ -59,7 +59,7 @@ window.Tadabbur = (() => {
 
   // ---------- العرض ----------
   const CSS = `
-.tdb .ay{font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:23px;line-height:2;color:var(--ink);background:#f7fbf8;border:1px solid #dbeadf;border-radius:12px;padding:8px 12px;margin:4px 0 10px}
+.tdb .ay{-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:26px;line-height:2;color:var(--ink);background:#f7fbf8;border:1px solid #dbeadf;border-radius:12px;padding:8px 12px;margin:4px 0 10px}
 .tdb .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .tdb .chips button{font:inherit;font-size:15px;padding:6px 12px;border-radius:20px;border:1px solid #cfe3d6;background:#f4faf6;color:#1f5f35}
 .tdb .chips button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}

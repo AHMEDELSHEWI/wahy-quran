@@ -41,8 +41,8 @@ window.AyahShare = (() => {
           sg = false; }
         T.push({ k: 'n', n: a }); }
       await Promise.all([...P].map(p => font('qcf' + p.padStart(3, '0'), 'fonts/qcf/' + p.padStart(3, '0') + '.woff2'))); T.bold = 0; T.qcf = 1; return T; }
-    catch (e) { const T = []; await lim(document.fonts.load('40px "Amiri Quran Local"'), 5000).catch(() => 0);   // بلا إنترنت: خط البرنامج المحفوظ
-      for (let a = from; a <= to; a++) { const x = C().idx()[s + ':' + a]; for (const w of x.u.split(' ')) T.push({ t: w, f: 'Amiri Quran Local', k: 'w' }); T.push({ k: 'n', n: a }); } T.bold = 0; return T; } }
+    catch (e) { const T = []; await lim(document.fonts.load('40px "KFGQPC Local"'), 5000).catch(() => 0);   // بلا إنترنت: خط البرنامج المحفوظ
+      for (let a = from; a <= to; a++) { const x = C().idx()[s + ':' + a]; for (const w of x.u.split(' ')) T.push({ t: Rasm.uth(w), f: 'KFGQPC Local', k: 'w' }); T.push({ k: 'n', n: a }); } T.bold = 0; return T; } }
   // ---------- السطور ----------
   const probe = document.createElement('canvas').getContext('2d');
   // وحدات لا تنفصل: الكلمة وعلامتها، والكلمة الأخيرة ورقم آيتها
@@ -141,7 +141,7 @@ window.AyahShare = (() => {
 #shrD .rw .xs{flex:0 0 46px;padding:0}
 #shrD .pv{flex:1 1 auto;min-height:0;margin:10px 12px 0;background:#eef1ee;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;padding:8px}
 #shrD .pv canvas{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 1px 8px rgba(0,0,0,.14)}
-#shrD .pv .tx{background:#fff;border-radius:10px;padding:12px;width:100%;max-height:100%;overflow:hidden;white-space:pre-wrap;font-family:"Amiri Quran Local",serif;text-align:center;line-height:1.9}
+#shrD .pv .tx{background:#fff;border-radius:10px;padding:12px;width:100%;max-height:100%;overflow:hidden;white-space:pre-wrap;-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;text-align:center;line-height:1.95}
 #shrD .nt{flex:none;padding:6px 14px 0;font-size:14px;line-height:1.5;color:#6b4d10}
 #shrD .pgs{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px 0;font-size:15px;color:var(--soft);flex:none}
 #shrD .fin{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));flex:none}
@@ -167,7 +167,7 @@ window.AyahShare = (() => {
       + '<div class="nt"' + (S.note ? '' : ' hidden') + '>' + esc(S.note) + '</div><div class="pv" aria-live="polite"></div><div class="pgs" hidden></div>'
       + '<div class="fin"><button type="button" class="go" data-x="go">مشاركة</button>' + (img ? '' : '<button type="button" data-x="copy">نسخ</button>') + '</div>'; }
   async function paint() { const id = ++job, pv = D.querySelector('.pv'); if (!pv) return; const go = D.querySelector('[data-x=go]'); go.disabled = true;
-    try { if (S.kind === 'text') { const t = await text(S); if (id !== job) return; OUT = [t]; pv.innerHTML = '<div class="tx"></div>'; const x = pv.firstChild; x.textContent = t; D.querySelector('.pgs').hidden = true; for (let z = 26; z >= 9; z--) { x.style.fontSize = z + 'px'; if (x.scrollHeight <= x.clientHeight + 1) break; } }
+    try { if (S.kind === 'text') { const t = await text(S); if (id !== job) return; OUT = [t]; pv.innerHTML = '<div class="tx"></div>'; const x = pv.firstChild; if (OWN.includes(S.riw)) x.style.fontFamily = '"Amiri Quran Local",serif'; x.textContent = t; D.querySelector('.pgs').hidden = true; for (let z = 26; z >= 9; z--) { x.style.fontSize = z + 'px'; if (x.scrollHeight <= x.clientHeight + 1) break; } }
       else { if (!pv.firstChild) pv.innerHTML = '<span style="color:var(--soft)">أُعدّ الصورة…</span>'; const o = Object.assign({}, S), far = await long(o); if (id !== job) return; const r = far ? null : await prep(o); if (id !== job) return;
         if (far || r.n > MOST) { drop(); D.querySelector('.pgs').hidden = true; pv.innerHTML = '<span style="padding:20px;text-align:center;line-height:1.8">النطاق طويل، فاختر آيات أقل، أو شاركه نصًّا.</span>'; go.textContent = 'مشاركة'; return; }
         const i = Math.min(PG, r.n - 1), c = await r.one(i); if (id !== job) return free(c); drop(); R = r; PG = i; CUR = c; page(); }
