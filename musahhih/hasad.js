@@ -7,14 +7,14 @@
 // Students (one phone, no account): each has his own copy of the personal keys (HasadWho in index.html's head swaps them before any script reads them).
 const Hasad=(()=>{
   const K='mus.hs', N=6236, DAY=864e5; let C=null;
-  const ld=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(e){ return d; } }, sv=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+  const ld=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(e){ return d; } }, sv=(k,v)=>{ const t=JSON.stringify(v); try{ window.Keep?Keep.put(k,t):localStorage.setItem(k,t); }catch(e){} };
   const AR=n=>String(n).replace('.','٫').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const today=()=>{ const t=Date.now(); return Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/DAY); };
   const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], wd=n=>WD[new Date(n*DAY).getUTCDay()];
   const CN=(n,one,two,few,many)=>{ const m=n%100; return n===1?one:n===2?two:AR(n)+' '+(m>=3&&m<=10?few:m>10?many:many.replace(/ًا$/,'')); };
   const aya=n=>CN(n,'آية واحدة','آيتان','آيات','آية'), day_=n=>CN(n,'يوم واحد','يومان','أيام','يومًا');
   const fresh=()=>({v:1,b:{},d:{},t:{n:0,r:{}}});
-  let H=ld(K,null); if(!H||H.v!==1||!H.b||!H.d||!H.t) H=fresh();
+  let H; const rd=()=>{ H=ld(K,null); if(!H||H.v!==1||!H.b||!H.d||!H.t) H=fresh(); }; rd(); addEventListener('storage',e=>{ if(e.key===K) rd(); });   // the program open twice: what the other one saved is read again
   const bits=(k,i)=>{ const s=H.b[k]; return s?parseInt(s[i],16)||0:0; };
   const put=(k,i,v)=>{ let s=H.b[k]; if(!s||s.length!==N) s=H.b[k]='0'.repeat(N); H.b[k]=s.slice(0,i)+v.toString(16)+s.slice(i+1); };
   const cur=()=>{ try{ return C.Riw.cur()||'hafs'; }catch(e){ return 'hafs'; } };
@@ -120,7 +120,7 @@ const Hasad=(()=>{
     if(w.list.length<12) h+='<div class="hmRow hsA"><input id="hsNm" maxlength="24" autocomplete="off" placeholder="اسم الطالب"><button class="main" data-hsadd="1">أضف طالبًا</button></div>';
     return h+'<p class="small">لكل طالب خطته وحصاده وأخطاؤه، منفصلة عن ملفك. اضغط «يسمّع الآن» وأعطه الهاتف، ثم عُد إلى ملفك بعد أن يفرغ. ولا يخرج من هاتفك اسم ولا تلاوة.</p>'; }
   function sClick(x,again){ const w=W(); if(!w) return; if(x.dataset.hsadd){ const el=document.getElementById('hsNm'), n=(el&&el.value||'').trim().replace(/\s+/g,' '); if(!n){ el&&el.focus(); return; } w.add(n); again(); }
-    else if(x.dataset.hsx){ const s=who().list.find(z=>z.id===x.dataset.hsx); if(s&&confirm('أأزيل «'+s.n+'» وكل ما سُجّل له من خطط وحصاد؟ لا يمكن استرجاعه.')){ w.del(s.id); again(); } }
+    else if(x.dataset.hsx){ const s=who().list.find(z=>z.id===x.dataset.hsx); if(s&&confirm('أأزيل «'+s.n+'» وكل ما سُجّل له من خطط وحصاد وتلاوات؟ لا يمكن استرجاعه.')){ w.del(s.id); if(window.Adawat) Adawat.sess.forget(s.id); again(); } }
     else if(x.dataset.hsu){ const r=w.go(x.dataset.hsu); if(r) alert(r); } }
   // the student's name stands in place of «وِردي» in the lower bar, and the program goes back to its owner by itself after two hours without use
   function mark(){ const s=student(); document.body.classList.toggle('hsOn',!!s); return s?E(s.n):''; }

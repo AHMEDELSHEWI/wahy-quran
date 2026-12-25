@@ -10,6 +10,8 @@ The exchange is made here, before any script reads a key: his own keys are packe
 window.HasadWho=(function(){var P=['mus.page','mus.riw','mus.riwLast','mus.wajh','mus.goals','mus.hmCur','mus.hmSer','mus.log','mus.marks','mus.hifz','mus.hm','mus.hml','mus.hs','mus.tas','mus.pscore','mus.flag','mus.peek','mus.log0','mus.zero','mus.mkz'],L=window.localStorage,A=7200000;
 /* the poems (mutun.js) were shared before Dec 24: they are each reciter's own from the first start in which the owner is the one who recites */
 try{if(L.getItem('mus.mutP'))P.push('mus.mutun','mus.mtn');else if((JSON.parse(L.getItem('mus.who')||'null')||{cur:'me'}).cur==='me'){L.setItem('mus.mutP','1');P.push('mus.mutun','mus.mtn');}}catch(e){}
+/* so are the results of the tests, from Dec 25 */
+try{if(L.getItem('mus.testP'))P.push('mus.testH','mus.test');else if((JSON.parse(L.getItem('mus.who')||'null')||{cur:'me'}).cur==='me'){L.setItem('mus.testP','1');P.push('mus.testH','mus.test');}}catch(e){}
 function get(){try{var w=JSON.parse(L.getItem('mus.who'));if(w&&w.cur&&w.list)return w;}catch(e){}return {cur:'me',list:[]};}function set(w){L.setItem('mus.who',JSON.stringify(w));}
 function stale(){var w=get();return w.cur!=='me'&&Date.now()-(w.at||0)>A;}
 try{var w=get();if(!w.go&&stale())w.go='me';if(w.go){var t=w.go,raw=L.getItem('mus.p.'+t);if(w.step!==2&&raw==null){w.cur=t==='me'?'me':w.cur;delete w.go;set(w);}else{try{if(w.step!==2){var o={};JSON.parse(raw);P.forEach(function(k){var v=L.getItem(k);if(v!=null)o[k]=v;});L.setItem('mus.p.'+w.cur,JSON.stringify(o));L.setItem('mus.p.0',raw);L.removeItem('mus.p.0');w.step=2;set(w);}
@@ -21,6 +23,16 @@ del:function(i){var w=get();if(i===w.cur||i==='me')return;w.list=w.list.filter(f
 go:function(i){var w=get();if(i===w.cur)return '';w.go=i;delete w.step;delete w.err;try{set(w);}catch(e){return 'لا تتسع ذاكرة الجهاز لهذا الآن.';}location.replace(location.pathname);return '';}};})();</script>
 <script>/* the program was closed while the print was open for the jam' only: the mushaf he was reading comes back before anything is drawn */(function(){try{var L=localStorage,v=L.getItem('mus.jamPrev');if(!v)return;L.removeItem('mus.jamPrev');var r=L.getItem('mus.riwLast');if(v==='imgriw'||v==='imgvec'){if(!r||r==='hafs')return;L.setItem('mus.riw',r);}L.setItem('mus.view4',v);}catch(e){}})();
 /* the 1405 scan was replaced by the drawn mushaf (his ask Dec 24: «اعتمد مصحف ١٤٠٥ بخط حاد… والغي المصحف طبعة ١٤٠٥»): whoever had it open finds the new one at the same page */(function(){try{var L=localStorage,o={print:1,img1405:1,imggreen:1,text:1};if(o[L.getItem('mus.view4')])L.setItem('mus.view4','imgvec');}catch(e){}})();</script>
+<script>/* the one saver of what he has here. When the store is full, only what he needs no more goes: his finished mistakes (done), then the old list kept aside (mus.log0). If there is still no room he is told once, and nothing is lost in silence. Gives back the text that was kept, or null */
+window.Keep=(function(){var L=window.localStorage,at=0,K={slim:null};
+function slim(t){try{var o=JSON.parse(t),n=0;for(var k in o)if(o[k]&&o[k].done){delete o[k];n=1;}return n?JSON.stringify(o):null;}catch(e){return null;}}
+function tell(t){if(Date.now()-at<6e5)return;at=Date.now();setTimeout(function(){var el=document.createElement('div'),n=0,iv;el.setAttribute('role','alert');el.id='keepSay';el.style.cssText='position:fixed;left:12px;right:12px;bottom:88px;z-index:70;background:#fff;border:1px solid #eebcbc;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.6;color:#8c1d18;box-shadow:0 6px 24px rgba(0,0,0,.12)';el.textContent=t||'امتلأت المساحة، فلم يُحفظ آخر ما جدّ. أفرغ بعض مساحة الجهاز قبل أن تغلق البرنامج.';
+var put=function(){var h=[].slice.call(document.querySelectorAll('dialog[open]')).pop()||document.body;if(el.parentNode!==h)h.appendChild(el);if(++n>30){clearInterval(iv);el.remove();}};el.onclick=function(){n=99;put();};put();iv=setInterval(put,400);},0);}
+K.put=function(k,v,q){var s;try{L.setItem(k,v);return v;}catch(e){}
+if(k==='mus.log'){s=slim(v);if(s!=null){v=s;try{L.setItem(k,v);return v;}catch(e){}}}
+else try{if(K.slim)K.slim();else if((s=slim(L.getItem('mus.log')||''))!=null)L.setItem('mus.log',s);L.setItem(k,v);return v;}catch(e){}
+if(L.getItem('mus.log0')!=null){L.removeItem('mus.log0');try{L.setItem(k,v);return v;}catch(e){}}
+if(!q)tell();return null;};K.tell=tell;return K;})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مُصحِّح التلاوة</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
@@ -583,9 +595,11 @@ function harN(n,g){ n=+n; if(!(n>0)) return 'أقل من نصف حركة'; if(n=
 function say(g){ // human description of a phonetic group
   if(!g) return '—';
   const c=[...g], base=c[0], n=c.filter(x=>x===base).length, last=c[c.length-1];
+  const im=/۪$/.test(g), sk=/ۜ$/.test(g);
   let s = PH[base] && base!=='ء' ? PH[base] : 'حرف «'+base+'»';
   if('اۦۥ'.includes(base)) return s+' بمقدار '+(n===2?'حركتين':harN(n));
-  if('ں۾'.includes(base)) return s;
+  if('ں۾ـٲ'.includes(base)) return s;   // an alif with imala or an eased hamza is neither doubled nor sakin
+  if(im) return s+(n>1?' مشدّدًا':'')+' بالإمالة'; if(sk) return s+' مع السكت';
   if(n>1) s+=' مشدّدًا';
   s += HAR[last] ? ' بال'+HAR[last] : (last==='ڇ'?' مع القلقلة':' ساكنًا');
   return s;
@@ -593,13 +607,15 @@ function say(g){ // human description of a phonetic group
 function ruleName(t){ return D.rules[t] ? D.rules[t][0] : ''; }
 function describe(e){ const o=describe0(e); if(e.riw) o.d+=' وفي رواية '+Riw.name()+' يُراعى هنا: '+e.riw+'.'; if(e.wajh) o.d+=' '+e.wajh; return o; }
 /* who of the ten reads it as he did */ const whose=e=>{ let q=''; try{ q=e.k&&idx[e.k]?RiwX.readersOf(idx[e.k],e):''; }catch(x){} return q?' '+q+'.':''; };
+const noSakt=e=>/ۜ/.test(e.exp||'')&&!/ۜ/.test(e.got||'')&&!/^(sakt|insert)$/.test(e.kind), expH=e=>e.expH==='سكون'&&/۪$/.test(e.exp||'')?'الإمالة':e.expH, gotH=e=>e.gotH==='سكون'&&/۪$/.test(e.got||'')?'إمالة':e.gotH;
 function describe0(e){
-  const rn = (e.rules||[]).map(r=>ruleName(r[0])).filter(Boolean);
+  const im=/[ـ۪]/.test(e.exp||''), rn = (e.rules||[]).map(r=>ruleName(r[0])).filter(Boolean).map(n=>im&&n==='تسهيل'?'الإمالة':n);
+  if(noSakt(e)) return {t:'السكت', d:'المطلوب سكتة لطيفة بلا تنفّس على «'+e.exp[0]+'»، ولم أسمعها.'};
   switch(e.kind){
     case 'madd': { const H5=RiwX.key()==='hafs'&&e.rules&&e.rules[0]&&e.rules[0][0]===5; const L=H5?'٤ حركات أو ٥ (و٦ عند الوقف)':e.expLen.map(AR).join(' أو '); const LL=e.expLen.length===1&&!H5?harN(e.expLen[0]):H5?L:L+' حركات'; return {t:'المدّ', d:'المطلوب '+LL+'، و'+(e.timed!=null?'مددتَ '+(e.timed>0?'نحو ':'')+harN(e.timed,1)+'، مقيسةً بسرعة قراءتك أنت':'المسموع '+harN(e.predLen))+'.', r:rn[0]}; }
     case 'ghunnah': return {t:'الغنّة', d:'المطلوب غنّة بمقدار حركتين، و'+(e.byTime?'غننتَ '+(e.timed>0?'نحو ':'')+harN(e.timed,1)+'، مقيسةً بسرعة قراءتك أنت':'المسموع '+harN(e.predLen))+'.', r:rn[0]};
     case 'shadda': return {t:'الشدّة', d:'الشدّة ناقصة: المطلوب '+say(e.exp)+'، والمسموع '+say(e.got)+'.', r:rn[0]};
-    case 'haraka': if(e.sila) return {t:'صلة ميم الجمع', d:'المطلوب ضم الميم ووصلها بواو، وقرأتَها ساكنة.'}; return {t:'التشكيل', d:'المطلوب '+e.expH+'، وقرأتَ '+e.gotH+'.'+whose(e)};
+    case 'haraka': if(e.sila) return {t:'صلة ميم الجمع', d:'المطلوب ضم الميم ووصلها بواو، وقرأتَها ساكنة.'}; return {t:'التشكيل', d:'المطلوب '+expH(e)+'، وقرأتَ '+gotH(e)+'.'+whose(e)};
     case 'delete': return {t:'حذف', d:'لم يُسمع '+say(e.exp)+'.'+whose(e), r:rn[0]};
     case 'insert': return {t:'زيادة', d:'زدتَ '+say(e.got)+' ليس في الآية.'+whose(e)};
     case 'tahrir': { const T=e.th||{}; if(T.tariq) return {t:'طريق الرواية', d:T.qasr?'قصرتَ المد المنفصل هنا. قصره جائز في رواية '+Riw.name()+' من طريق الطيبة، ولا يُقصر من طريق '+T.base+'، فإن كنت تقرأ منه فمُدّ ٤ حركات، وإن كنت تقصر فالزم القصر في تلاوتك كلها.':'مددتَ المنفصل هنا. مده جائز في رواية '+Riw.name()+' من طريق الطيبة، ولا يُمد من طريق '+T.base+'، فإن كنت تقرأ منه فاقصره حركتين، وإن كنت تمده فالزم المد في تلاوتك كلها.'}; if(T.join) return {t:'تحرير الطرق', d:'قرأتَ '+T.cat+' بوجه '+T.now+'، وقد '+(T.chosen?'اخترتَ':'قرأتَ')+' '+T.ocat+' بوجه '+T.was+(T.where?' في «'+T.where+'»':'')+'، والمحرّرون لا يجمعون بين هذين الوجهين في القراءة الواحدة.'};
@@ -612,7 +628,7 @@ function describe0(e){
 }
 function evidence(e){
   if(e.wajhBayt){ const w=e.wajhBayt; return '<div class="bayt"><b>الدليل:</b> '+esc(w[0])+'<br><a href="'+w[2]+'">'+esc(w[1])+' · المكتبة الشاملة</a>'+baytPage(w)+'</div>'; }
-  const r=(e.rules||[]).find(x=>RULE_V[x[0]]); if(!r||e.kind==='haraka'||e.kind==='letter'||e.kind==='insert') return '';   // a plain mistake in a letter or a vowel needs no tajweed bayt
+  const r=(e.rules||[]).find(x=>RULE_V[x[0]]); if(!r||e.kind==='haraka'||e.kind==='letter'||e.kind==='insert'||noSakt(e)) return '';   // a plain mistake in a letter or a vowel needs no tajweed bayt
   const v=V[vKey(r[0])];
   return '<div class="bayt"><b>الدليل:</b> '+esc(v[0])+'<br><a href="'+v[2]+'">'+esc(v[1])+' · المكتبة الشاملة</a>'+baytPage(v)+'</div>';
 }
@@ -843,8 +859,10 @@ const ELog=(()=>{ // his mistakes (his ask Dec 25: «بسطها جدا جدا»,
   let RAW=null, O=null, BY=null; const wid=id=>/(^|\|)\d+:\d+:\d+$/.test(id)?id:id.replace(/:[^:]*$/,'');
   const fold=o=>{ let l=o.b||0; for(const x of o.h) l=x[1]?Math.min(4,l+1):Math.max(0,l-1); return o.lv=l; };
   function push(o,sid,x){ const h=o.h, z=h[h.length-1]; if(z&&z[0]===sid) z[1]=x; else h.push([sid,x]); while(h.length>12){ const f=h.shift(); o.b=f[1]?Math.min(4,(o.b||0)+1):Math.max(0,(o.b||0)-1); } return fold(o); }
-  function load(){ let s=null; try{ s=localStorage.getItem(KEY); }catch(e){} if(O&&s===RAW) return O; let o={}; try{ o=JSON.parse(s)||{}; }catch(e){} O=o; RAW=s; BY=null; if(Object.values(o).some(x=>x&&!x.h)) move(s); return O; }
-  function save(){ BY=null; try{ RAW=JSON.stringify(O); localStorage.setItem(KEY,RAW); }catch(e){} }
+  function load(){ let s=null; try{ s=localStorage.getItem(KEY); }catch(e){} if(O&&s===RAW) return O; let o={}; try{ o=JSON.parse(s)||{}; }catch(e){} O=o; RAW=s; BY=null; if(Object.values(o).some(x=>x&&!x.h)) move(s); return O||load(); }
+  // a list that could not be kept stays in hand (RAW is the text that is really there), and is tried again at the next save
+  function save(){ BY=null; const t=JSON.stringify(O), k=Keep.put(KEY,t); if(k!=null){ RAW=k; if(k!==t) O=null; } }
+  Keep.slim=()=>{ const L=load(); let n=0; for(const id in L) if(L[id]&&L[id].done){ delete L[id]; n=1; } if(n){ BY=null; const t=JSON.stringify(L); localStorage.setItem(KEY,t); RAW=t; } };
   // the entries of before (one for each kind, counted at every judgement): one for each word, and what the program most likely misheard is put aside, never deleted.
   // Put aside: heard before the correction of Dec 24 (v897), four words or more in one ayah, or one word marked with several kinds. The list as it was stays in mus.log0
   function move(s){ try{ if(localStorage.getItem('mus.log0')==null) localStorage.setItem('mus.log0',s); }catch(e){} const N={}, A={};
@@ -897,13 +915,16 @@ let SESS=0;   // the recitation under way or just ended: each press of the micro
 // «ابدأ من الصفر» (his words Dec 25: «لو عاوز أمسح كل أخطائي لنبدأ من الصفر»): his mistakes in every riwaya, the pages' percentages, the words he was reminded of and the
 // marks of the last recitation go at his own press, and only then. What went is kept on the phone for seven days, so that he can take it back
 const Zero=(()=>{ const KEYS=['mus.log','mus.pscore','mus.tas','mus.peek','mus.log0'], KZ='mus.zero', WEEK=7*864e5, get=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, obj=x=>{ try{ return JSON.parse(x)||{}; }catch(e){ return {}; } };
+  // each time keeps its own copy for its own seven days; the newest is the one that comes back first (before, a second time wiped the first copy)
+  const all=()=>{ let z=null; try{ z=JSON.parse(get(KZ)); }catch(e){} return (Array.isArray(z)?z:[z]).filter(x=>x&&x.v&&x.t&&Date.now()-x.t<=WEEK); }, putZ=L=>L.length?localStorage.setItem(KZ,JSON.stringify(L)):localStorage.removeItem(KZ);
   function count(){ const L=Object.values(obj(get('mus.log'))).filter(o=>o&&!o.done&&o.s), R={}; for(const o of L) R[o.r||'hafs']=(R[o.r||'hafs']||0)+1; return {n:L.length,R,p:new Set(Object.keys(obj(get('mus.pscore'))).concat(Object.keys(obj(get('mus.tas'))))).size}; }
-  const kept=()=>{ const z=obj(get(KZ)); if(!z.t) return null; if(Date.now()-z.t>WEEK){ localStorage.removeItem(KZ); return null; } return z; };
-  async function go(){ if(live) await stopLive(); const c=count(), z={t:Date.now(),n:c.n,v:{}}, was=kept(); for(const k of KEYS){ const v=get(k); if(v!=null) z.v[k]=v; } if(was&&!c.n&&!c.p) return;
-    for(const k of KEYS) localStorage.removeItem(k); try{ localStorage.setItem(KZ,JSON.stringify(z)); }catch(e){ for(const k in z.v) localStorage.setItem(k,z.v[k]); throw e; }
+  const kept=()=>{ const L=all(); if(!L.length&&get(KZ)!=null) localStorage.removeItem(KZ); return L[L.length-1]||null; };
+  async function go(){ if(live) await stopLive(); const c=count(), z={t:Date.now(),n:c.n,v:{}}, was=kept(); for(const k of KEYS){ const v=get(k); if(v!=null) z.v[k]=v; } if(was&&!c.n&&!c.p){ clearMarks(true); return; }
+    const L=all().concat(z); for(const k of KEYS) localStorage.removeItem(k); try{ putZ(L); }catch(e){ for(const k in z.v) localStorage.setItem(k,z.v[k]); Keep.tell('لا مساحة في الجهاز لحفظ ما يُمسح، فلم أمسح شيئًا.'); throw e; }
     clearMarks(true); ELog.badge(); }
   // taken back: what went returns, and what he recited since stays with it
-  function back(){ const z=kept(); if(!z) return; for(const k in z.v){ const o=obj(z.v[k]), n=obj(get(k)); let v; if(Array.isArray(o)) v=o.concat(Array.isArray(n)?n:[]); else if(k==='mus.log') v=Object.assign(o,n); else { v=o; for(const p in n) v[p]=(o[p]||[]).concat(n[p]); } localStorage.setItem(k,JSON.stringify(v)); } localStorage.removeItem(KZ); ELog.badge(); render(); }
+  function back(){ const L=all(), z=L.pop(); if(!z) return; const was={}, N={}, r0=get(KZ); for(const k in z.v){ const o=obj(z.v[k]), n=obj(get(k)); let v; if(Array.isArray(o)) v=o.concat(Array.isArray(n)?n:[]); else if(k==='mus.log'||k==='mus.log0') v=Object.assign(o,n); else { v=o; for(const p in n) v[p]=(o[p]||[]).concat(n[p]); } was[k]=get(k); N[k]=JSON.stringify(v); }
+    try{ putZ(L); for(const k in N) localStorage.setItem(k,N[k]); }catch(e){ for(const k in was) was[k]==null?localStorage.removeItem(k):localStorage.setItem(k,was[k]); localStorage.setItem(KZ,r0); Keep.tell('لا مساحة في الجهاز لإعادة ما مُسح، وهو باقٍ كما هو.'); } ELog.badge(); render(); }
   const what=()=>{ const c=count(), nm=k=>esc((Riw.SN[k]||k).split(' عن ')[0]), r=Object.entries(c.R).sort((x,y)=>y[1]-x[1]); return (c.n?CW(c.n,'','خطأ واحدًا','خطأين','أخطاء','خطأً')+(r.length>1?' ('+r.slice(0,4).map(([k,n])=>nm(k)+' '+AR(n)).join('، ')+(r.length>4?'، وغيرها':'')+')':''):'علامات آخر تلاوة')+(c.p?'، ونِسَب '+CW(c.p,'','صفحة واحدة','صفحتين','صفحات','صفحة'):''); };
   return {count,kept,go,back,what}; })();
 $('logBtn').onclick=()=>Nat.log();
@@ -914,7 +935,7 @@ $('durBtn').onclick=openDurus; $('durClose').onclick=()=>{ $('durBody').innerHTM
 // ---------- memorising mode (text hidden): look-alike warnings before the trap, hints, a score per page ----------
 const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null, trapAi=-1, shown=null, hideT=0;
   const on=()=>hidden&&!!live;
-  const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>{ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} };
+  const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>Keep.put(KEY,JSON.stringify(o)), LAST={};
   function box(html){ const b=$('mutbox'); if(!b) return; clearTimeout(hideT); if(!html){ b.hidden=true; b.innerHTML=''; shown=null; return; } b.innerHTML=html; b.hidden=false; }
   function trapsOf(a){ const ai=ayat.indexOf(a); if(ai===trapAi) return traps; if(!mutReady){ Mutashabih.build(ayat); mutReady=true; }
     const n=a.u.split(' ').length; trapAi=ai; traps=Mutashabih.find(ai,-1,8).filter(r=>r.here[1]<n&&r.len>=3&&r.there[1]<ayat[r.other].u.split(' ').length); return traps; }
@@ -932,7 +953,7 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
       if(st<2&&wd>r.here[1]){ const L=mutPair(ai,r).here.list.slice(-1)[0]; if(L.i===ai&&wd<=L.w) continue; if(L.i>ai){ if(!pend.some(p=>p.id===id)) pend.push({id,ai,r,a,L}); continue; }
         warned.set(id,2); shown={ai,r,a,full:true}; box(compare(a,r)); break; }
       if(st<1&&wd>=Math.max(r.here[0],r.here[1]-2)&&wd<=r.here[1]){ warned.set(id,1); const o=ayat[r.other];
-        shown={ai,r,a}; box('<b>انتبه: الموضع الذي تقرؤه الآن يشبه موضعًا في '+esc(placeName(o))+'.</b><div class="mpl">بعد أن تقرأ الكلمات الثلاث التالية أعرض لك الموضعين هنا، وما قبل المتشابه وما بعده بالأحمر.</div><div style="margin-top:6px"><button class="go" data-tasx="1">اعرض الموضعين الآن</button></div>');
+        shown={ai,r,a}; box('<b>انتبه: الموضع الذي تقرؤه الآن يشبه موضعًا في '+esc(placeHere(o))+'.</b><div class="mpl">بعد أن تقرأ الكلمات الثلاث التالية أعرض لك الموضعين هنا، وما قبل المتشابه وما بعده بالأحمر.</div><div style="margin-top:6px"><button class="go" data-tasx="1">اعرض الموضعين الآن</button></div>');
         if(cur) cur.warn++; break; } } }
   function hint(){ if(!live||!sel) return; const a=sel, k=a.s+':'+a.a, wd=wordsDone(a,doneUpto[k]||0), w=mutWords(a)[wd]; if(!w) return;
     { const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; } if(window.Adawat) Adawat.peek(a,wd,w); box('<div>الكلمة التالية: <b class="mq">'+esc(w)+'</b></div>'); hideT=setTimeout(()=>box(''),4000); }
@@ -940,21 +961,30 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
   function helped(a,wd){ if(!live||!a||!hidden) return; const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; if(window.Adawat) Adawat.peek(a,wd,mutWords(a)[wd]||''); }
   function ayah(a,errs){ if(!on()||!a||a.s===0) return; watch(a,a.u.length); const p=pageOf(a); if(cur&&cur.p!==p) finish(); if(!cur){ cur={p,ay:new Set(),red:0,yel:0,hint:PH[p]||0,warn:0,t:Date.now()}; delete PH[p]; }
     const k=a.s+':'+a.a; if(cur.ay.has(k)) return; cur.ay.add(k); for(const e of errs){ if(e.sev==='red') cur.red++; else cur.yel++; } }
+  // one measure everywhere, the share of the words read without a mistake: counted on what was shown, not on what the judge said before the rawi's own readings were set right
+  function stat(ay){ let n=0, bad=0, red=0, yel=0; for(const k of ay){ const a=idx[k]; if(!a||a.s===0) continue; const E=lastErrs[k]||[], R=E.filter(e=>e.sev==='red'); n+=a.u.split(' ').length; red+=R.length; yel+=E.length-R.length; bad+=new Set(R.map(e=>e.uth?wordOfChar(a,e.uth[0]):-1)).size; } return {n,red,yel,pct:pct10(n,bad)}; }
+  // «أصبتُ»: the page's percentage of this recitation is counted again
+  function redo(p){ const H=load(), L=H[p]||[], z=L[L.length-1]; if(!z||z.s!==SESS||!LAST[p]) return; const st=stat(LAST[p]); if(!st.n) return; Object.assign(z,{pct:st.pct,red:st.red,yel:st.yel}); save(H); }
   function finish(){ if(!live) for(const p in PH) delete PH[p]; box(''); const c=cur; cur=null; warned.clear(); pend=[]; if(!c||!c.ay.size) return;
-    // one measure everywhere, the share of the words read without a mistake: counted on what was shown, not on what the judge said before the rawi's own readings were set right
-    let n=0, bad=0, red=0, yel=0; for(const k of c.ay){ const a=idx[k]; if(!a||a.s===0) continue; const E=lastErrs[k]||[], R=E.filter(e=>e.sev==='red'); n+=a.u.split(' ').length; red+=R.length; yel+=E.length-R.length; bad+=new Set(R.map(e=>e.uth?wordOfChar(a,e.uth[0]):-1)).size; }
-    const all=ayahsOfPage(c.p).filter(a=>a.s>0).length, H=load(), L=H[c.p]||[]; if(n){ L.push({t:Date.now(),pct:Math.round((1-bad/n)*1000)/10,n:c.ay.size,of:all,red,yel,hint:c.hint}); H[c.p]=L.slice(-8); save(H); } if(c.hint) Nat.hint(c.hint); }
+    LAST[c.p]=c.ay; const st=stat(c.ay); if(st.n&&Himma.det()){ const all=ayahsOfPage(c.p).filter(a=>a.s>0).length, H=load(); H[c.p]=PScore.join(H[c.p]||[],{t:Date.now(),pct:st.pct,n:c.ay.size,of:all,red:st.red,yel:st.yel,hint:c.hint,s:SESS},8,x=>PScore.most(x.n,x.of)); save(H); } if(c.hint) Nat.hint(c.hint); }
   document.addEventListener('click',e=>{ const x=e.target.closest&&e.target.closest('[data-tasx]'); if(!x) return;
     if(x.dataset.tasx==='1'&&shown){ if(cur) cur.hint++; warned.set(shown.ai+':'+shown.r.other+':'+shown.r.here[1],2); box(compare(shown.a,shown.r)); }
     else box(''); });
-  return {watch,hint,helped,ayah,finish,load};
+  return {watch,hint,helped,ayah,finish,load,redo};
 })();
 // ---------- riwaya: which transmission the reciter follows; uses the private readings file on this phone ----------
 // «مصحف المدينة ١٤٠٥ هجرية» and «مصحف التجويد» are in Hafs 'an 'Asim, so they are always read with Hafs; any other riwaya is read on
 // its own mushaf (his ask Dec 21). The last other riwaya is kept, and comes back with «مصحف الرواية». On opening, a page left
 // on one of the Hafs prints with another riwaya is put back in order the same way.
 // the riwayat whose own sharp 1405 page is here (riw1405.js; his ask Dec 24: «منه نسخة لكل قراءة ورواية»): they stay in «مصحف المدينة ١٤٠٥ هجرية»
-/* the ayah's number as the page on the screen has it: a rawi's own count (Qalun: 6214), Hafs's everywhere else */ const AYN=a=>{ try{ return view==='imgvec'&&window.Riw1405&&Riw1405.num&&Riw1405.num(a.s,a.a)||a.a; }catch(e){ return a.a; } };
+/* the ayah's number as the mushaf on the screen has it, for every screen: a rawi's own count (Qalun: 6214), Hafs's for the others. Word w: of an ayah that he counts as two, the part it is in.
+   The counts are data/adad.json (m: from which ayah of a surah how much is added at its beginning and at its end; w: the words at which he ends an ayah inside one of Hafs's); they are those of the sharp
+   pages and of Sheikh Damra's prints. Those of Ibn Amir and Ya'qub are counted otherwise in his prints and their numbers are not here, nor is it known how the reader's own Taysir file counts: there the number is said to be Hafs's */
+const ADCK={warsh:'warsh',qalun:'warsh',duri_abi_amr:'duri_abi_amr',susi:'duri_abi_amr',bazzi:'bazzi',qunbul:'bazzi'}; let ADC=null, ADCp=null;
+const adGet=()=>ADC?Promise.resolve(ADC):ADCp||(ADCp=fetch('data/adad.json?v=1').then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>ADC=j).catch(()=>{ ADCp=null; return null; }));
+function numIn(rk,s,a,w){ const K=ADCK[rk]; if(!K) return a; if(!ADC){ adGet(); return rk===Riw.cur()&&view==='imgvec'&&window.Riw1405&&Riw1405.num&&Riw1405.num(s,a)||a; } let r=null; for(const x of ADC[K].m[s]||[]) if(x[0]<=a) r=x; if(!r) return a; if(!(r[2]>r[1])||w==null||w<0) return a+r[2]; const W=(ADC[K].w||{})[s+':'+a]; return W?a+r[1]+W.filter(q=>q<w).length:a+r[2]; }
+const TAYP=()=>{ try{ return view==='imgriw'&&TAYM(); }catch(e){ return false; } }, OWNC=()=>TXTPG||TAYP()?'':ADCK[Riw.cur()]||'', HAFSN=()=>{ if(view!=='imgriw'||TXTPG) return false; const k=Riw.cur(); return TAYP()?!!ADCK[k]||/^(hisham|ibn_dhakwan|ibn_wardan|ibn_jammaz|ruways|rawh)$/.test(k):/^(hisham|ibn_dhakwan|ruways|rawh)$/.test(k); };
+const AYN=(a,w)=>{ try{ return OWNC()?numIn(Riw.cur(),a.s,a.a,w):a.a; }catch(e){ return a.a; } };
 const VECR=k=>!!(window.Riw1405&&Riw1405.has(k)); if(window.Riw1405) Riw1405.cur=()=>Riw.cur();
 try{ const v4=localStorage.getItem('mus.view4'), r0=localStorage.getItem('mus.riw'); if(r0&&r0!=='hafs'&&!(v4==='imgvec'&&VECR(r0))){ if(v4&&v4!=='imgriw'){ localStorage.setItem('mus.riwLast',r0); localStorage.setItem('mus.riw','hafs'); } else if(!v4) localStorage.setItem('mus.view4','imgriw'); } }catch(e){}
 const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shuba','شعبة عن عاصم',['shuba','asim']],['qalun','قالون عن نافع',['qalun','nafi']],['warsh','ورش عن نافع',['warsh','nafi']],
@@ -1050,7 +1080,7 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
     if(window.TayTab&&TayTab.on()) h=TayTab.hint(); else h+=rc.length?'<div class="rrec"><span>الأخيرة</span>'+rc.map(k=>'<button class="rrc" data-riw="'+k+'">'+esc(k==='khalaf_al_ashir'?'خلف العاشر':SN[k])+'</button>').join('')+'</div>':'';
     h+='<div class="rgrid">'+IM.map(([nm,ks])=>'<div class="rgr"><div class="rgl">'+esc(nm)+'<small>'+esc(imLabel(nm,ks[0]).replace(/^الإمام [^:(]*:? ?/,''))+'</small></div><div class="rgc">'+ks.map(chip).join('')+'</div></div>').join('')+'</div>';
     return h; }   // the awjuh stand first, above the table, and fill the sheet when a rawi is chosen (his ask Dec 24)
-  function setRiw(k){ if(!SN[k]) return; if(live&&k!==cur){ stopLive().then(()=>setRiw(k)); return; } cur=k; try{ const r=[k].concat(recent().filter(x=>x!==k)).slice(0,4); localStorage.setItem('mus.riwRecent',JSON.stringify(r)); }catch(e){} try{ if(ayat&&ayat.length) RiwX.apply(k,ayat); }catch(e){ console.warn(e); } /* the live locator indexes the chosen rawi's sounds: rebuild it */ try{ LOC=null; }catch(e){} const x=$('riwSel'); if(x) x.value=cur; try{ localStorage.setItem('mus.riw',cur); }catch(e){} showRmz(); msg(); try{ riwChanged(); }catch(e){} try{ ELog.badge(); }catch(e){} const D=$('musD'); if(D&&D.open) drawL(); }
+  function setRiw(k){ if(!SN[k]) return; if(live&&k!==cur){ stopLive().then(()=>setRiw(k)); return; } const ch=k!==cur; cur=k; if(ADCK[k]) adGet(); try{ const r=[k].concat(recent().filter(x=>x!==k)).slice(0,4); localStorage.setItem('mus.riwRecent',JSON.stringify(r)); }catch(e){} try{ if(ayat&&ayat.length) RiwX.apply(k,ayat); }catch(e){ console.warn(e); } /* the live locator indexes the chosen rawi's sounds: rebuild it */ try{ LOC=null; }catch(e){} const x=$('riwSel'); if(x) x.value=cur; try{ localStorage.setItem('mus.riw',cur); }catch(e){} showRmz(); msg(); if(ch) try{ clearMarks(true,true); }catch(e){} /* the marks and the result of another riwaya never stand on this one's page; its mistakes are kept under their own riwaya */ try{ riwChanged(); }catch(e){} try{ ELog.badge(); }catch(e){} const D=$('musD'); if(D&&D.open) drawL(); }
   const drawL=()=>{ const L=$('riwList'); if(L) L.innerHTML=list(); };
   window.RiwDraw=drawL; window.RiwList=()=>{ AWO=false; WEV=false; drawL(); };
   document.addEventListener('toggle',e=>{ if(e.target.matches&&e.target.matches('.wjev')) WEV=e.target.open; },true);
@@ -1063,7 +1093,7 @@ const Riw=(()=>{ const L=[['hafs','حفص عن عاصم',['hafs','asim']],['shub
   function msg(){ const el=$('riwState'); if(!el) return; el.textContent=cur==='hafs'?'التصحيح على رواية حفص عن عاصم.':!QIR?'اخترت رواية '+name()+'. اختر ملف القراءات (في الأعلى ضمن «محرّك السماع») لأعرف مواضع الخلاف.':'رواية '+name()+': مواضع الخلاف مع حفص لا تُعلَّم خطأً، وقراءتها تحت كل آية. وراجع شيخك فيها.'; }
   return {sel,adjust,note,msg,name,spans,showRmz,cur:()=>cur,IM,SN,set:setRiw,wajh:(k,id,v)=>{ RiwX.setWajh(k,id,v,ayat); try{ LOC=null; }catch(x){} showRmz(); try{ if(view==='imgvec'&&(VECR(cur)||cur==='hafs')) render(); }catch(x){} }};
 })();
-Riw.showRmz();
+Riw.showRmz(); if(ADCK[Riw.cur()]) adGet();
 // ---------- tap a word: its mistake, its look-alike ayat, a memorising tip ----------
 let mutReady=false;
 function mutWords(a){ const d=disp(a); return (Array.isArray(d)?d.join(''):d).split(' '); }
@@ -1074,10 +1104,10 @@ function mutLine(sd,own,tw,key){ return '<div class="mq">'+Mutashabih.line(sd,ow
 // the letter that ties each wording to its surah's name (his ask, Dec 22: surahkeys.js); null where no letter tells the two places apart
 function mutKey(X){ return window.SurahKeys&&SurahKeys.pair(X.here,X.there)||{}; }
 function mutPair(ai,r){ return Mutashabih.around(ai,r.here[0],r.here[1],r.other,r.there[0],r.there[1],3); }
-function placeName(a){ return 'سورة '+D.names[a.s-1]+'، الآية '+AR(a.a); }
 /* the same by the count of the page on the screen, with Hafs's number beside it where the two differ (the books go by Hafs's) */
-function placeHere(a){ const n=AYN(a); return 'سورة '+D.names[a.s-1]+'، الآية '+AR(n)+(n!==a.a?' (وبعدّ حفص '+AR(a.a)+')':''); }
-function placeKey(a,key){ return 'سورة '+(key?SurahKeys.nameHTML(a.s,key):esc(D.names[a.s-1]))+'، الآية '+AR(a.a); }
+const ayaHere=(a,w)=>{ if(a.s===1&&a.a===1&&OWNC()&&OWNC()!=='bazzi') return 'البسملة (وهي الآية ١ بعدّ حفص)'; const n=AYN(a,w); return 'الآية '+AR(n)+(n!==a.a?' (وبعدّ حفص '+AR(a.a)+')':HAFSN()?' بعدّ حفص':''); };
+function placeHere(a,w){ return 'سورة '+D.names[a.s-1]+'، '+ayaHere(a,w); }
+function placeKey(a,key){ return 'سورة '+(key?SurahKeys.nameHTML(a.s,key):esc(D.names[a.s-1]))+'، '+ayaHere(a); }
 let WD=null;
 function wnavNb(a,d){ let i=ayat.indexOf(a)+d; while(i>=0&&i<ayat.length&&!(ayat[i].s>0)) i+=d; return (i>=0&&i<ayat.length)?ayat[i]:null; }
 function wnavHTML(a,wi){ const n=mutWords(a).length, P=wnavNb(a,-1), N=wnavNb(a,1); let pw=null,nw=null;
@@ -1094,7 +1124,7 @@ $('wd').addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest
 function openWord(k,wi){
   WD=[k,wi];
   const a=idx[k]; if(!a||a.s===0) return; const ai=ayat.indexOf(a); if(!mutReady){ Mutashabih.build(ayat); mutReady=true; }
-  const words=a.u.split(' '); $('wdT').textContent=(wi>=0?'«'+mutWords(a)[wi]+'» — ':'')+placeHere(a); { const rw=rword(a,wi); if(rw) $('wdT').innerHTML='«'+rw+'»، وفي رواية حفص «'+esc(mutWords(a)[wi])+'» — '+esc(placeHere(a)); } if(wi>=0&&window.Nutq) $('wdT').insertAdjacentHTML('afterbegin',Nutq.button(k,wi));
+  const words=a.u.split(' '); $('wdT').textContent=(wi>=0?'«'+mutWords(a)[wi]+'» — ':'')+placeHere(a,wi); { const rw=rword(a,wi); if(rw) $('wdT').innerHTML='«'+rw+'»، وفي رواية حفص «'+esc(mutWords(a)[wi])+'» — '+esc(placeHere(a,wi)); } if(wi>=0&&window.Nutq) $('wdT').insertAdjacentHTML('afterbegin',Nutq.button(k,wi));
   let h=''; const SEC={mean:'',qir:'',mut:'',taf:'',dur:''}; let mutN=0;   // his ask (Dec 21): one heading per kind, in order, nothing twice
   const errs=(lastErrs[k]||[]).filter(e=>wi<0||(wordOfChar(a,e.uth[0])<=wi&&wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1))>=wi));
   if(errs.length){ h+='<h3>الخطأ في تلاوتك هنا</h3>'; for(const e of errs){ const x=describe(e); h+='<div class="err'+(e.sev==='red'?'':' yellow')+'"><div><span class="t">'+x.t+'</span>'+(x.r?'<span class="tag">'+esc(x.r)+'</span>':'')+'</div><div>'+esc(x.d)+'</div>'+evidence(e)+'</div>'; } }
@@ -2354,7 +2384,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
   };
   window.Riw=Riw;   /* durus.js reads the riwaya from here: without it the sheikhs' corrections for Qalun, Warsh… never showed (found Dec 22) */
   window.MushafCtx={ page:()=>page, D:()=>D, ayahsOfPage:p=>ayahsOfPage(p), hizbOf:p=>hizbOf(p) }; window.MushafCtx.lay=p=>LAY&&LAY.pages[p-1]; window.MushafCtx.idxNow=()=>idx; window.MushafCtx.mark=(lines)=>wmMark(lines,[Riw.cur()]); window.MushafCtx.riwKey=()=>Riw.cur(); window.MushafCtx.recolour=()=>render(); window.MushafCtx.riwBack=()=>{ const l=localStorage.getItem('mus.riwLast'); if(VECR(l)&&Riw.cur()==='hafs') Riw.set(l); };
-  Object.assign(window.MushafCtx,{ ayat:()=>ayat, idx:()=>idx, go:p=>go(p), pageOf:a=>pageOf(a), juzOf:p=>juzOf(p), sel:()=>sel, getX:()=>XM, hit:ev=>hitItem(ev), view:()=>view, riw:()=>Riw.cur(), riwName:()=>Riw.name(), hidden:()=>hidden, toggleHide:()=>$('hideBtn').click(), lastErrs:()=>lastErrs, unsee:k=>{ delete SEEN[k]; delete doneUpto[k]; if(live&&live.tr&&live.tr.saidW) live.tr.saidW.delete(k); }, isLive:()=>!!live, ready:()=>ENGON(), startLive:()=>startLive(), stopLive:()=>stopLive(), looks:()=>settled(), help:(a,w)=>Tas.helped(a,w), cmp:()=>Cmp, setX:f=>{ XM=f||null; try{ drawOverlay(); }catch(e){} }, redraw:()=>{ try{ drawOverlay(); }catch(e){} },
+  Object.assign(window.MushafCtx,{ ayat:()=>ayat, idx:()=>idx, go:p=>go(p), pageOf:a=>pageOf(a), juzOf:p=>juzOf(p), num:(a,w)=>AYN(a,w), place:(a,w)=>placeHere(a,w), sel:()=>sel, getX:()=>XM, hit:ev=>hitItem(ev), view:()=>view, riw:()=>Riw.cur(), riwName:()=>Riw.name(), hidden:()=>hidden, toggleHide:()=>$('hideBtn').click(), lastErrs:()=>lastErrs, unsee:k=>{ delete SEEN[k]; delete doneUpto[k]; if(live&&live.tr&&live.tr.saidW) live.tr.saidW.delete(k); }, isLive:()=>!!live, ready:()=>ENGON(), startLive:()=>startLive(), stopLive:()=>stopLive(), looks:()=>settled(), help:(a,w)=>Tas.helped(a,w), cmp:()=>Cmp, setX:f=>{ XM=f||null; try{ drawOverlay(); }catch(e){} }, redraw:()=>{ try{ drawOverlay(); }catch(e){} },
     mutFind:a=>{ if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } const ai=ayat.indexOf(a); return ai<0?[]:Mutashabih.find(ai,-1,60); },
     select:(a,quiet)=>{ if(!a) return; sel=a; const pg=pageOf(a); if(pg!==page) go(pg); else render(); } });   // tools in adawat.js   // what the library reader needs from the main mushaf
   fill($('damra'),MUSHAFS);
@@ -2399,7 +2429,6 @@ $('next').onclick=$('next2').onclick=()=>go(page+1); $('prev').onclick=$('prev2'
 // index: surahs, juz, page number
 function surahPage(s){ const g=ayat.indexOf(idx[s+':1'])+1; let p=1; while(p<604&&D.pages[p+1]<=g) p++; return p; }
 // how many ayat a surah has in the mushaf being read: data/adad.json holds the counts of the rawis whose pages are numbered otherwise than Hafs's
-let ADC=null, ADCp=0; const ADCK={warsh:'warsh',qalun:'warsh',duri_abi_amr:'duri_abi_amr',susi:'duri_abi_amr',bazzi:'bazzi',qunbul:'bazzi'};
 // The surahs as in the index printed at the end of the Madinah mushaf of 1405 («فهرس بأسماء السور وبيان المكي والمدني منها»), drawn sharp (his words
 // Dec 25: «خليه خط ثلث أو نسخ وحتى عدد الآيات والصفحة ومدنية أو مكية», «نفس الشكل ده بس بخط حاد»), one to a line, with the count of ayat added.
 // Names and digits are the outlines of the Complex's own title font (Vec1405.names); FMD = the 28 surahs that index calls Madani.
@@ -2419,7 +2448,7 @@ function idxTab(t){
   let h='';
   const first=a=>{ const w=(a.u||'').split(' '); return w.slice(0,4).join(' '); };
   const rk=Riw.cur(), ayaOf=(s,n)=>{ const k=ADCK[rk]; if(k){ if(!ADC) return 0; const L=ADC[k].m[s]; if(L&&L.length) n+=L[L.length-1][2]; } return n; };
-  if(t==='s'&&ADCK[rk]&&!ADC&&!ADCp){ ADCp=1; fetch('data/adad.json?v=1').then(r=>r.json()).then(j=>{ ADC=j; idxAgain(); }).catch(()=>{ ADCp=0; }); }
+  if(t==='s'&&ADCK[rk]&&!ADC) adGet().then(j=>{ if(j) idxAgain(); });
   const row=(p,cur,num,name,sub,big,a0,a1)=>'<button class="ixr'+(cur?' cur':'')+'" data-p="'+p+'"><span class="ixn">'+num+'</span><span class="ixt"><b>'+name+'</b><small>'+sub+'</small></span>'+(big?'<span class="ixc">'+big+'</span>':'')+(a1>=a0?Himma.strip(a0,a1):'')+'</button>';
   $('idxBody').classList.toggle('fhb',t==='s'); if(t==='s') h=fihris(ayahsOfPage(page)[0].s,ayaOf);
   else if(t==='j'||t==='h'){ const n=t==='j'?30:60, cj=juzOf(page); let rows='';
@@ -2447,36 +2476,44 @@ $('idxClose').onclick=()=>$('idx').close();
 // ---------- "my reading was right": the reader overrules a mark; kept on this phone ----------
 const SHOWN={}; let CARDN=0;
 // ---------- page score and live mistake counter (like a score per page): only red counts as wrong ----------
+// a share is never rounded up: ١٠٠٪ is said only where nothing was wrong
+const pct10=(n,bad)=>n?Math.max(0,Math.floor((1-bad/n)*1000+1e-6)/10):null;
 function pageStat(p){ let n=0, bad=0, red=0, yel=0;
   for(const a of ayahsOfPage(p)){ if(a.s===0) continue; const k=a.s+':'+a.a; if(!(k in lastErrs)) continue; const errs=lastErrs[k]||[], W=a.u.split(' ').length;
     const dn=doneUpto[k]; n+= dn ? Math.min(W,wordOfChar(a,dn)+1) : W;
     const bw=new Set(); for(const e of errs){ if(e.sev==='red'){ red++; bw.add(e.uth?wordOfChar(a,e.uth[0]):'x'+bw.size); } else yel++; } bad+=bw.size; }
-  return {n,bad,red,yel,pct:n?Math.max(0,Math.round((1-bad/n)*1000)/10):null}; }
+  return {n,bad,red,yel,pct:pct10(n,bad)}; }
 let HUDLAST='';
 function hud(){ const el=$('hud'); if(!el||!D) return; const st=pageStat(page); if(!st.n){ el.hidden=true; HUDLAST=''; return; }
   el.hidden=false; el.className='hud'+(st.pct<90?' low':st.pct<97?' mid':'');
   const sig=page+':'+st.red+':'+st.yel; if(HUDLAST&&HUDLAST.split(':')[0]==page&&sig!==HUDLAST&&st.red>+HUDLAST.split(':')[1]) { el.classList.add('bump'); try{ if(live&&navigator.vibrate) navigator.vibrate(60); }catch(e){} }
   HUDLAST=sig;
   const cnt=(n,one,two,few,many)=>CW(n,'',one,two,few,many);
-  el.innerHTML='<b>'+AR(Math.round(st.pct))+'٪</b><span class="hl">'+(st.red?'<span class="hr">'+cnt(st.red,'خطأ واحد','خطآن','أخطاء','خطأً')+'</span>':'<span class="hg">لا أخطاء</span>')+(st.yel&&!LIVE_ON()?'<span class="hy">'+cnt(st.yel,'موضع للمراجعة','موضعان للمراجعة','مواضع للمراجعة','موضعًا للمراجعة')+'</span>':'')+'</span>'; }
-const PScore=(()=>{ const KEY='mus.pscore'; const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>{ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} };
+  el.innerHTML='<b>'+AR(Math.floor(st.pct))+'٪</b><span class="hl">'+(st.red?'<span class="hr">'+cnt(st.red,'خطأ واحد','خطآن','أخطاء','خطأً')+'</span>':'<span class="hg">لا أخطاء</span>')+(st.yel&&!LIVE_ON()?'<span class="hy">'+cnt(st.yel,'موضع للمراجعة','موضعان للمراجعة','مواضع للمراجعة','موضعًا للمراجعة')+'</span>':'')+'</span>'; }
+const PScore=(()=>{ const KEY='mus.pscore'; const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>Keep.put(KEY,JSON.stringify(o));
+  // a page's percentage is of the page (nearly) whole. What was heard of a part of it takes the place of no whole one, and only the last such part is kept
+  const words=p=>ayahsOfPage(+p).reduce((n,a)=>n+(a.s>0?a.u.split(' ').length:0),0), most=(n,of)=>!of||n/of>=.9, join=(L,x,max,whole)=>{ const W=L.filter(whole); return whole(x)?W.concat(x).slice(-max):W.slice(1-max).concat(x); };
   let cur=null; // page being recited live
   function track(p){ if(!live){ cur=null; return; } const q=cur; cur=p; if(q!==null&&q!==p) looksDone().then(()=>finish(q)); }
-  function finish(p){ if(p==null){ p=cur; cur=null; } if(p==null||DEMO||hidden) return; const st=pageStat(p); if(st.n<5) return;
-    const H=load(), L=H[p]||[], best=L.reduce((m,x)=>Math.max(m,x.pct),-1); L.push({t:Date.now(),pct:st.pct,n:st.n,red:st.red,yel:st.yel}); H[p]=L.slice(-10); save(H); }
-  // every page he recited, by its last recitation, seen or from memory: {p, t, pct, L: the last ones}. The old grades out of ten are read again as a share of words
-  function all(){ const M={}, add=(p,x)=>{ (M[p]||(M[p]=[])).push(x); }, H=load(), T=Tas.load(); for(const p in H) for(const x of H[p]) add(p,{t:x.t,pct:x.pct}); for(const p in T) for(const x of T[p]){ let q=x.pct; if(q==null){ const W=ayahsOfPage(+p).reduce((n,a)=>n+(a.s>0?a.u.split(' ').length:0),0)*(x.of?Math.min(1,x.n/x.of):1); q=W?Math.max(0,Math.round((1-Math.min(W,x.red||0)/W)*1000)/10):0; } add(p,{t:x.t,pct:q}); }
-    return Object.keys(M).map(p=>{ const L=M[p].sort((x,y)=>x.t-y.t), z=L[L.length-1]; return {p:+p,t:z.t,pct:z.pct,L}; }); }
-  return {track,finish,all};
+  function finish(p){ if(p==null){ p=cur; cur=null; } if(p==null||DEMO||hidden||!Himma.det()) return; const st=pageStat(p); if(st.n<5) return;
+    const H=load(), W=words(p); H[p]=join(H[p]||[],{t:Date.now(),pct:st.pct,n:st.n,red:st.red,yel:st.yel,s:SESS},10,x=>most(x.n,W)); save(H); }
+  // «أصبتُ»: the page's percentage of this recitation is counted again
+  function redo(p){ const H=load(), L=H[p]||[], z=L[L.length-1]; if(!z||z.s!==SESS) return; const st=pageStat(p); if(st.n!==z.n) return; Object.assign(z,{pct:st.pct,red:st.red,yel:st.yel}); save(H); }
+  // every page he recited, by its last whole recitation, seen or from memory: {p, t, pct, L: the last ones}; part: the share of it that was heard, where it was never recited whole. The old grades out of ten are read again as a share of words
+  function all(){ const M={}, add=(p,x)=>{ (M[p]||(M[p]=[])).push(x); }, H=load(), T=Tas.load(); for(const p in H) for(const x of H[p]) add(p,{t:x.t,pct:x.pct,part:Math.min(1,x.n/(words(p)||1))}); for(const p in T) for(const x of T[p]){ let q=x.pct; if(q==null){ const W=ayahsOfPage(+p).reduce((n,a)=>n+(a.s>0?a.u.split(' ').length:0),0)*(x.of?Math.min(1,x.n/x.of):1); q=W?Math.max(0,Math.round((1-Math.min(W,x.red||0)/W)*1000)/10):0; } add(p,{t:x.t,pct:q,part:x.of?Math.min(1,x.n/x.of):1}); }
+    return Object.keys(M).map(p=>{ const A=M[p].sort((x,y)=>x.t-y.t), L=A.filter(x=>!(x.part<.9)), z=L[L.length-1]||A[A.length-1]; return {p:+p,t:z.t,pct:z.pct,L,part:L.length?0:z.part}; }); }
+  return {track,finish,all,join,most,redo};
 })();
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#hud')){ const g=$('goErr'); if(g) g.click(); } });
-const Flags=(()=>{ const KEY='mus.flag'; const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>{ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} };
+const Flags=(()=>{ const KEY='mus.flag'; const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>Keep.put(KEY,JSON.stringify(o));
   const id=(a,e)=>logPre(a)+wordOfChar(a,e.uth?e.uth[0]:0)+':'+e.kind;
   function apply(a,errs){ if(!a||a.s===0) return errs; const F=load(); for(const e of errs){ if(e.uth&&F[id(a,e)]){ e.sev='yellow'; e.flagged=1; } } return errs; }
   // «قراءتي صحيحة»: every mark on that word is lifted, and heard again in the same place it is only «للمراجعة»; gives back the way to undo it
   function right(a,w,E){ const F=load(), k=a.s+':'+a.a, lid=logPre(a)+w, was={}, l=ELog.get(lid), L0=lastErrs[k], gen=lastErrs, mine=e=>e.uth&&wordOfChar(a,e.uth[0])===w; for(const kind of new Set(E.map(e=>e.kind))){ const q=lid+':'+kind, e=E.find(x=>x.kind===kind); was[q]=F[q]; const o=F[q]?Object.assign({},F[q]):{s:a.s,a:a.a,w,kind,n:0}; o.n++; o.t=Date.now(); o.d=e.bare?'':describe(e).d; o.word=mutWords(a)[w]||''; F[q]=o; }
-    save(F); ELog.rm(lid); if(L0) lastErrs[k]=L0.filter(e=>!mine(e)); render();
-    return ()=>{ const G=load(); for(const q in was) if(was[q]) G[q]=was[q]; else delete G[q]; save(G); if(l) ELog.put(lid,l); if(gen===lastErrs&&L0) lastErrs[k]=(lastErrs[k]||[]).filter(e=>!mine(e)).concat(L0.filter(mine)).sort((x,y)=>(x.uth?x.uth[0]:0)-(y.uth?y.uth[0]:0)); render(); }; }
+    save(F); ELog.rm(lid); if(L0) lastErrs[k]=L0.filter(e=>!mine(e));
+    // what it had taken from the wird, from the colour of the ayah and from the page's percentage comes back with it
+    const red=l=>l.filter(e=>e.sev==='red'&&!e.kept).length, df=L0?red(lastErrs[k])-red(L0):l&&!l.q&&l.h.length&&l.h[l.h.length-1][1]?-E.length:0, again=d=>{ try{ Himma.redo(a,d,gen===lastErrs&&lastErrs[k]||null,l&&l.last); const p=pageOf(a); if(gen===lastErrs){ PScore.redo(p); Tas.redo(p); } }catch(e){ console.warn(e); } }; again(df); render();
+    return ()=>{ const G=load(); for(const q in was) if(was[q]) G[q]=was[q]; else delete G[q]; save(G); if(l) ELog.put(lid,l); if(gen===lastErrs&&L0) lastErrs[k]=(lastErrs[k]||[]).filter(e=>!mine(e)).concat(L0.filter(mine)).sort((x,y)=>(x.uth?x.uth[0]:0)-(y.uth?y.uth[0]:0)); again(-df); render(); }; }
   const count=()=>Object.keys(load()).length;
   return {apply,right,count};
 })();
@@ -2597,8 +2634,8 @@ const SessRec=(()=>{ let mr=null, parts=[], t0=0, keys=new Set();
   // a picked recording (tasjil.js) in the microphone's stead
   function file(b,secs){ FS=0; if(b.size>3e7||!/^audio\//.test(b.type||'')) return; parts=[b]; keys=new Set(); t0=Date.now(); FS=secs; mtype=b.type; }
   function stop(){ if(!mr){ stopped=FS?Promise.resolve():null; return; } const m=mr; mr=null; mtype=m.mimeType; stopped=new Promise(r=>{ m.onstop=r; try{ m.stop(); }catch(e){ r(); } setTimeout(r,1500); }); }
-  async function finish(){ if(!stopped) return; await stopped; stopped=null; if(!parts.length) return; const m={mimeType:mtype}; const blob=new Blob(parts,{type:m.mimeType||'audio/webm'});
-    const rep={at:new Date(t0-new Date(t0).getTimezoneOffset()*6e4).toISOString().slice(0,19),secs:Math.round(FS||(Date.now()-t0)/1000),riwaya:Riw.cur(),wajh:(window.RiwX&&RiwX.wajhOf?RiwX.wajhOf(Riw.cur()):null),engine:Engine.VERSION||'',lag:LASTLAG,ua:navigator.userAgent,ns:NS(),ayat:[...keys].map(k=>{ const a=idx[k]; return {ayah:k,text:a?a.u:'',errs:(lastErrs[k]||[]).map(e=>({sev:e.sev,kind:e.kind,word:a&&e.uth?a.u.slice(e.uth[0],e.uth[1]):'',exp:e.exp,got:e.got,check:e.check,weight:e.weight,flagged:e.flagged}))}; })};
+  async function finish(){ if(!stopped) return; const rk=Riw.cur(), wj=window.RiwX&&RiwX.wajhOf?RiwX.wajhOf(rk):null, ER=lastErrs, KS=[...keys]; /* taken now: he may change the riwaya while the sound is being closed */ await stopped; stopped=null; if(!parts.length) return; const m={mimeType:mtype}; const blob=new Blob(parts,{type:m.mimeType||'audio/webm'});
+    const who=window.HasadWho?HasadWho.get().cur:'me', rep={...(who==='me'?{}:{who}),at:new Date(t0-new Date(t0).getTimezoneOffset()*6e4).toISOString().slice(0,19),secs:Math.round(FS||(Date.now()-t0)/1000),riwaya:rk,wajh:wj,engine:Engine.VERSION||'',lag:LASTLAG,ua:navigator.userAgent,ns:NS(),ayat:KS.map(k=>{ const a=idx[k]; return {ayah:k,text:a?a.u:'',errs:(ER[k]||[]).map(e=>({sev:e.sev,kind:e.kind,word:a&&e.uth?a.u.slice(e.uth[0],e.uth[1]):'',exp:e.exp,got:e.got,check:e.check,weight:e.weight,flagged:e.flagged}))}; })};
     await idbPut('lastSess',{blob,rep}); if(window.Adawat) Adawat.keepSess(blob,rep); const b=$('sendRec'); if(b) b.hidden=false; }
   // one file holds the sound and the marks (and which marks the reader said were wrong): easy to send, and nothing gets lost on the way
   const b64=bl=>new Promise((r,j)=>{ const f=new FileReader(); f.onload=()=>r(String(f.result).split(',')[1]||''); f.onerror=j; f.readAsDataURL(bl); });
@@ -2611,7 +2648,7 @@ const SessRec=(()=>{ let mr=null, parts=[], t0=0, keys=new Set();
     const f=new File([txt],name,{type:'text/plain'});
     if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:ttl}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
     const a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),1500); }
-  async function send(){ const v=await idbGet('lastSess'); if(!v){ alert('لا يوجد تسجيل محفوظ بعد. سمِّع أولًا ثم أوقف التسميع.'); return; } await sendOne(v); }
+  async function send(){ const v=await idbGet('lastSess'); if(!v||(v.rep.who||'me')!==(window.HasadWho?HasadWho.get().cur:'me')){ alert('لا يوجد تسجيل محفوظ بعد. سمِّع أولًا ثم أوقف التسميع.'); return; } await sendOne(v); }
   document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-sendsess]')){ e.stopPropagation(); if(live){ alert('أوقف التسميع أولًا، ثم أرسل التسجيل.'); return; } send(); } });
   return {start,file,stop,finish,seen,hold,send,sendOne};
 })();
@@ -2632,18 +2669,22 @@ const NS=()=>{ try{ return localStorage.getItem('mus.ns')==='1'; }catch(e){ retu
   const SAY=/^(أجهّز|تعذّر إحضار|المحرك غير|لم يُفتح|لا يوجد ميكروفون|اقرأ من أي|انتقلتَ|أبحث عن الموضع|خطأ أثناء|أُكمل|توقّف)/, BAD=/^(المحرك غير|لم يُفتح|لا يوجد|خطأ)/;
   new MutationObserver(()=>{ const x=$('lst').textContent; clearTimeout(t); if(!SAY.test(x)){ el.hidden=true; return; } el.textContent=x; el.style.color=BAD.test(x)?'#b3261e':'#1f5f35'; if(el.hidden) el.hidden=false; if(!/^(أجهّز|أُكمل)/.test(x)) t=setTimeout(()=>{ el.hidden=true; },BAD.test(x)?8000:/^توقّف/.test(x)?1500:3500); }).observe($('lst'),{childList:true,characterData:true,subtree:true}); }
 window.hush=by=>{ if(by!=='cmp') try{ Cmp.hush(); }catch(e){} if(by==='mic'&&window.HUSH) HUSH(); try{ if(by!=='listen'&&window.Adawat) Adawat.stopListen(); }catch(e){} const f=$('fwBar'), x=$('fwX'); if(f&&x&&!f.hidden) x.click(); document.querySelectorAll('[data-sp].on').forEach(b=>b.click()); };
-let STARTING=false;
-async function startLive(){ if(live||STARTING) return; STARTING=true; try{ await startLive0(); }finally{ STARTING=false; } }
+let STARTING=false, STARTNO=false, MICT=0;
+async function startLive(){ if(live||STARTING) return; STARTING=true; STARTNO=false; try{ await startLive0(); }finally{ STARTING=false; } }
+// the microphone's button: pressed again while the listening opens, it takes the wish back; a second touch of the same finger is no press
+function micPress(){ const t=performance.now(); if(t-MICT<400) return; MICT=t; if(live) return stopLive(); if(STARTING){ STARTNO=true; $('lst').textContent=''; return; } return startLive(); }
+const startOff=()=>{ if(STARTNO) $('lst').textContent=''; return STARTNO; };
 async function startLive0(){ hush('mic'); if(Himma.warm) Himma.warm(); const PH=window.Phone;
   if(PH.mode()==='light'||!(session||worker)&&!(await PH.fetchOk(idbHas))){ if(PH.mode()==='light') await PH.before(); return; }
   if(!(session||worker)&&!(await PH.fellOk())) return;
   if(!session){ $('lst').textContent='أجهّز محرّك السماع…'; await modelStart(); }
   if(!session){ $('lst').textContent=''; if(await PH.failed(NETFAIL)) return startLive0(); return; }
-  if(!(await PH.before())){ $('lst').textContent=''; return; }
+  if(startOff()) return; if(!(await PH.before())){ $('lst').textContent=''; return; } if(startOff()) return;
   if(!LOC){ $('lst').textContent='أجهّز البحث في المصحف كله…'; await new Promise(r=>setTimeout(r,30)); TAY=ayat.concat(EXTRA); LOC=new Engine.Locator(TAY); }
   let stream;
   try{ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:NS(),autoGainControl:false,channelCount:1}}); }
   catch(e){ $('lst').textContent=(e&&e.name==='NotFoundError')?'لا يوجد ميكروفون متصل بهذا الجهاز.':'لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.'; return; }
+  if(startOff()){ stream.getTracks().forEach(t=>t.stop()); return; }
   const Ctx=window.AudioContext||window.webkitAudioContext; let ac;
   try{ ac=new Ctx({sampleRate:16000}); }catch(e){ ac=new Ctx(); }
   const src=ac.createMediaStreamSource(stream), rs=new Engine.Resampler(ac.sampleRate); let proc=null;
@@ -2652,11 +2693,14 @@ async function startLive0(){ hush('mic'); if(Himma.warm) Himma.warm(); const PH=
   const tr=new Engine.Tracker({ayat:TAY,vocab:D.vocab,run:runModel,locator:LOC,prior,isti:NI,basm:NB});
   live={sid:SESS,stream,ac,proc,tr,fd:PH.feeder(tr,PH.mode()==='after'),quiet:PH.mode()==='after',told:{},done:{},looks:0,busy:false,timer:0,stopping:false,lags:[]}; HOLD=null; if(live.quiet) tr.quick=null; if(PH.strong()) ear2();
   // a call or another program took the microphone: the session ends and says so, instead of listening to nothing
-  { const L=live; for(const k of stream.getAudioTracks()) k.onended=()=>{ if(live===L&&!L.stopping) stopLive().then(()=>{ $('lst').textContent='خطأ أثناء الاستماع: انقطع الميكروفون. اضغط الزر لتكمل.'; }); }; }
+  // held for a while (a call, the screen locked): the sound is opened again when he is back; ten seconds before his eyes with no sound at all, and the session ends in the same words
+  { const L=live, TR=stream.getAudioTracks(), over=()=>live!==L||L.stopping, cut=()=>{ if(!over()) stopLive().then(()=>{ $('lst').textContent='خطأ أثناء الاستماع: انقطع الميكروفون. اضغط الزر لتكمل.'; }); }, deaf=()=>ac.state!=='running'||TR.some(k=>k.muted)&&performance.now()-L.snd>3000, wake=()=>{ if(!over()&&!document.hidden&&ac.state!=='running') try{ ac.resume().catch(()=>{}); }catch(e){} }; let n=0; L.snd=performance.now();
+    for(const k of TR) k.onended=cut; ac.onstatechange=wake; document.addEventListener('visibilitychange',wake); wake();
+    const tm=setInterval(()=>{ if(over()){ clearInterval(tm); document.removeEventListener('visibilitychange',wake); return; } if(document.hidden) return; if(!deaf()){ if(n>2) $('lst').textContent='اقرأ من أي موضع، فقد عاد الميكروفون.'; n=0; return; } wake(); if(++n===3) $('lst').textContent='خطأ أثناء الاستماع: توقّف الميكروفون، وأنتظر عودته.'; if(n>=10) cut(); },1000); }
   clearMarks(false); if(window.Hams) Hams.begin(); if(worker) worker.postMessage({t:'fresh'});
   proc=live.proc=await Engine.capture(ac,src,x=>{
     const y=rs.push(x);
-    let pk=0; for(const v of y) pk=Math.max(pk,Math.abs(v)); $('lvl').style.width=Math.min(100,pk*250)+'%';
+    let pk=0; for(const v of y) pk=Math.max(pk,Math.abs(v)); if(pk>0&&live) live.snd=performance.now(); $('lvl').style.width=Math.min(100,pk*250)+'%';
     if(live&&live.tr===tr){ const z=window.Fath?Fath.hear(y):y; if(z) live.fd.push(z); }   // null: the reciter is speaking (fath.js)
   });
   if(!live||live.stopping){ proc.disconnect(); return; }   // stopped while the microphone was opening
@@ -2681,10 +2725,10 @@ function handleStep0(r){
   for(const e of r.events){
     const a=e.ai!=null?TAY[e.ai]:null, k=a?a.s+':'+a.a:'';
     if(e.t==='maybe') LST.textContent='أظن أني وجدت موضعك… استمر في القراءة.';
-    else if(e.t==='located'){ if(a.s>0){ liveTurn(a,false); sel=a; LST.textContent='وجدتك: سورة '+D.names[a.s-1]+'، الآية '+AR(AYN(a))+'. تابِع القراءة وأنا أتابعك كلمة كلمة.'; } else { PRE[k]={state:'l'}; drawPre(); LST.textContent='أسمع '+preName(a)+'…'; } }
+    else if(e.t==='located'){ if(live&&live.away){ const w=live.away; live.away=null; if(e.ai!==w.ai) untell(w.k); else if(live.told[w.k]) redTold(ayat[w.ai],w.k); } if(a.s>0){ liveTurn(a,false); sel=a; LST.textContent='وجدتك: سورة '+D.names[a.s-1]+'، الآية '+AR(AYN(a))+'. تابِع القراءة وأنا أتابعك كلمة كلمة.'; } else { PRE[k]={state:'l'}; drawPre(); LST.textContent='أسمع '+preName(a)+'…'; } }
     else if(e.t==='search') LST.textContent='أبحث عن الموضع الذي تقرؤه…';
     else if(e.t==='nobasmala'){ delete PRE['0:2']; drawPre(); }
-    else if(e.t==='lost') LST.textContent='انتقلتَ إلى موضع آخر… أبحث عنه الآن.';
+    else if(e.t==='lost'){ LST.textContent='انتقلتَ إلى موضع آخر… أبحث عنه الآن.'; const g=tr&&tr.gone, G=g&&g.ai>=0&&g.ai<ayat.length&&!g.ayG0&&tr.info(g.ai); live.away=G&&g.c<G.G.length&&G.word[g.c]<=4?{ai:g.ai,k:ayat[g.ai].s+':'+ayat[g.ai].a}:null; }
     else if(e.t==='part'){ if(a.s>0) look2(a,e); }
     /* nothing is marked while the ayah is read: the one judgement is made on its whole sound when it ends, and only that one is shown, so what turns red stays red (his words Dec 24: «كل شوية تطلع حاجة بالأحمر ... وبعدها تتغير لونها للأسود») */
     else if(e.t==='ayah'){ delete doneUpto[k]; if(a&&a.s>0&&LIVEPG&&pageOf(a)===LIVEPG) liveTurn(a,true);
@@ -2722,11 +2766,16 @@ function look2(a,e){ const L=live, n=e.audio?e.audio.length/16000:0; if(L) L.loo
 // candidate (Tracker.early) is heard twice more, and what is wrong three times sounds and turns red at once. It is never taken back: the ayah's own
 // judgement, made when it ends, adds to it (keepTold), even when he went back and said the word rightly.
 let TELLQ=Promise.resolve(), TELLN=0;
+// The one thing taken back (away): he had left for another place, and the first words of it were laid on the ayah that comes next in order: what was told in those first words
+// was said of an ayah he had not begun (lab, Dec 25: 1.5 in a hundred goings back or on). It goes when he is found elsewhere; if he is found in that same ayah it stays
+function untell(k){ const L=live; if(!L||!L.told[k]) return; delete L.told[k]; (L.off||(L.off={}))[k]=(L.off[k]||0)+1; const w=L.was&&L.was[k]; if(!w||L.done[k]) return; delete L.was[k]; if(w.e) lastErrs[k]=w.e; else delete lastErrs[k]; if(w.up) delete doneUpto[k]; if(window.Fath&&Fath.unsay) Fath.unsay(k); render(); }
+function redTold(a,k,w){ if((live.done||(live.done={}))[k]) return; const S=live.was||(live.was={}); if(!S[k]) S[k]={e:lastErrs[k],up:!doneUpto[k]}; if(!doneUpto[k]){ if(w==null) w=Math.max(...live.told[k].map(e=>wordOfChar(a,e.uth[0]))); let n=0,c=0; while(c<a.u.length&&n<=w){ if(a.u[c]===' ') n++; c++; } doneUpto[k]=Math.max(1,c-1); } lastErrs[k]=keepTold(k,(lastErrs[k]||[]).slice()); render(); }
 const oneRed=(a,e)=>{ const x=Himma.filter(Flags.apply(a,Riw.adjust(a,RiwX.adjust(a,[{...e}],false)))); return x.find(z=>z.sev==='red'&&z.uth&&z.kind===e.kind); };
 function tellSoon(a,q){ const L=live, k=a.s+':'+a.a; if(!L||!(a.s>0)||!dataIn()||inCut(a,q.w)) return; const j=a.judgedFrom; a.judgedFrom=0; let ok=null; try{ ok=oneRed(a,q.e); }finally{ a.judgedFrom=j; } if(!ok) return;
   if(++TELLN>3&&!L.file){ TELLN--; return; }   // the phone is behind: the ayah's end will tell
-  TELLQ=TELLQ.then(()=>Engine.sure(a,q,L.looks>0.1?(d,T)=>runModel(d,T,'state'):runLook,D.vocab)).then(yes=>{ if(!yes||live!==L) return; const T=L.told||(L.told={}), e={...q.e,k,early:1}; (T[k]||(T[k]=[])).push(e); L.tellAt=performance.now(); if(L.stopping||L.file) return;
-    if(!(L.done||(L.done={}))[k]){ if(!doneUpto[k]){ let n=0,c=0; while(c<a.u.length&&n<=q.w){ if(a.u[c]===' ') n++; c++; } doneUpto[k]=Math.max(1,c-1); } lastErrs[k]=keepTold(k,(lastErrs[k]||[]).slice()); render(); } Himma.mistake(); if(window.Fath) Fath.wrong(a,[e],true); }).catch(x=>console.warn(x)).then(()=>{ TELLN--; }); }
+  const off=L.off&&L.off[k]||0;
+  TELLQ=TELLQ.then(()=>Engine.sure(a,q,L.looks>0.1?(d,T)=>runModel(d,T,'state'):runLook,D.vocab)).then(yes=>{ if(!yes||live!==L||(L.off&&L.off[k]||0)!==off) return; const T=L.told||(L.told={}), e={...q.e,k,early:1}; (T[k]||(T[k]=[])).push(e); L.tellAt=performance.now(); if(L.stopping||L.file||L.away&&L.away.k===k) return;   // he has left that ayah's first words: it waits until it is known where he is
+    redTold(a,k,q.w); Himma.mistake(); if(window.Fath) Fath.wrong(a,[e],true); }).catch(x=>console.warn(x)).then(()=>{ TELLN--; }); }
 // what was told while he read stays in the ayah's judgement; true when the judgement holds a mistake that has not sounded yet
 function keepTold(k,errs){ const T=live&&live.told&&live.told[k]; if(!T) return errs; const at=(x,e)=>x.uth&&x.uth[0]<e.uth[1]&&x.uth[1]>e.uth[0]; for(const e of T){ const i=errs.findIndex(x=>at(x,e)&&x.kind===e.kind); if(i>=0){ errs[i].sev='red'; errs[i].early=1; delete errs[i].once; } else errs.push({...e,sev:'red'}); } errs.sort((x,y)=>(x.uth?x.uth[0]:0)-(y.uth?y.uth[0]:0)); return errs; }
 // what was heard so far has all been judged (a test asks this before it counts the mistakes)
@@ -2749,7 +2798,7 @@ async function secondLook(a,e){ const k=a.s+':'+a.a, part=e.t==='part'; let errs
   // he went back and read only the end of this ayah again: what was found before that place stays
   if(live){ const R=live.raw||(live.raw={}), p=R[k]; if(p&&from>p.from){ add=true; const E2=p.errs.filter(x=>x.uth&&x.uth[1]<=from).concat(errs); E2.tm=errs.tm; E2.quality=errs.quality; errs=E2; a.judgedFrom=p.from; } R[k]={errs:errs.slice(),from:a.judgedFrom||0}; }
   if(live&&live.tr) live.tr.errs[k]=errs.slice(); if(!(live&&live.file>600)||errs.some(x=>x.sev==='red')) Cmp.keep(a,v?v.audio:e.audio,v?v.times:null,add);
-  if(!part) Tas.ayah(a,errs); { const sl=errs.slice(); sl.tm=errs.tm; sl.quality=errs.quality; quietly(()=>show(a,sl,null,true,part?doneUpto[k]:undefined)); } a.judgedFrom=0; if(!(live&&live.quiet)&&(lastErrs[k]||[]).some(x=>x.sev==='red'&&!x.early&&!x.kept)) Himma.mistake(); if(live&&live.told) delete live.told[k]; if(live&&live.done&&!part) delete live.done[k]; if(window.Fath&&live&&!live.stopping) Fath.wrong(a,(lastErrs[k]||[]).filter(x=>!x.kept&&!x.early)); }
+  if(!part) Tas.ayah(a,errs); { const sl=errs.slice(); sl.tm=errs.tm; sl.quality=errs.quality; quietly(()=>show(a,sl,null,true,part?doneUpto[k]:undefined)); } a.judgedFrom=0; if(!(live&&live.quiet)&&(lastErrs[k]||[]).some(x=>x.sev==='red'&&!x.early&&!x.kept)) Himma.mistake(); if(live&&live.told){ delete live.told[k]; if(live.was) delete live.was[k]; } if(live&&live.done&&!part) delete live.done[k]; if(window.Fath&&live&&!live.stopping) Fath.wrong(a,(lastErrs[k]||[]).filter(x=>!x.kept&&!x.early)); }
 async function loop(){
   if(!live||live.busy) return; if(window.Fath&&Fath.holds()){ live.timer=setTimeout(loop,120); return; } live.busy=true; let r=null; const L=live;
   try{ const e0=L.tr.stream.end; r=await L.tr.step(false); L.fd.seen(r,e0); handleStep(r); if(window.Fath) Fath.step(r); Phone.behind(L); }
@@ -2770,14 +2819,14 @@ async function stopLive0(){
       const a=TAY[L.tr.ai]; if(a&&!stub&&!r.events.some(e=>e.t==='part')){ const k=a.s+':'+a.a; if(L.tr.c>0&&doneUpto[k]) quietly(()=>show(a,(L.tr.errs[k]||[]).map(unsure),null,true,doneUpto[k])); } } }catch(e){ console.warn(e); }
   { let ok=false; LOOKQ.then(()=>{ ok=true; }); await 0; while(!ok&&!L.enough) await new Promise(r=>setTimeout(r,60)); }
   // a slip told in an ayah that was left before its end has had no judgement of its own: it goes into the result as it was told
-  await TELLQ; for(const k in L.told||{}){ const a=idx[k], p=L.raw&&L.raw[k]; if(a&&L.told[k].length) quietly(()=>show(a,keepTold(k,p?p.errs.slice():[]),null,true,p?undefined:doneUpto[k]||undefined)); }
+  await TELLQ; if(L.away) untell(L.away.k); for(const k in L.told||{}){ const a=idx[k], p=L.raw&&L.raw[k]; if(a&&L.told[k].length) quietly(()=>show(a,keepTold(k,p?p.errs.slice():[]),null,true,p?undefined:doneUpto[k]||undefined)); }
   clearInterval(tick); Phone.clear(); L.quiet=false; drawPre(); engFree();
   live=null; SCR.off(); Himma.off(); SessRec.finish(); if(!hidden) PScore.finish(); Tas.finish(); if(Nat.has(L.sid)){ Nat.open(); if(L.enough) Phone.part(); } else if(window.Adawat&&Adawat.toast) Adawat.toast('لم أسمع آية كاملة، فلا نتيجة لهذه التلاوة.'); $('hintBtn').hidden=true; $('mic').textContent='ابدأ التسميع'; $('mic').classList.remove('on'); $('fab').innerHTML=ICO.mic; $('fab').classList.remove('on'); $('vmic').innerHTML=ICO.mic+' ابدأ التسميع'; $('vmic').classList.remove('on'); $('lvl').style.width='0'; $('lst').textContent='توقّف التسميع.'; render();
 }
-function clearMarks(all){ lastErrs={}; doneUpto={}; SEEN={}; if(all!==false){ Nat.clear(); Cmp.clear(); } render(); }
+function clearMarks(all,still){ lastErrs={}; doneUpto={}; SEEN={}; if(all!==false){ Nat.clear(); Cmp.clear(); } if(!still) render(); }
 $('reset').onclick=async()=>{ if(live) await stopLive(); clearMarks(true); PRE={}; for(const k in BSTATE) delete BSTATE[k]; drawPre(); $('lst').textContent='مُسحت العلامات. ابدأ من جديد متى شئت.'; };
-$('mic').onclick=()=>live?stopLive():startLive();
-$('fab').onclick=()=>live?stopLive():startLive();
+$('mic').onclick=micPress;
+$('fab').onclick=micPress;
 if(window.Dawabit){ Dawabit.init({names:()=>D&&D.names,sura:()=>{ const A=ayahsOfPage(page).find(x=>x.s>0); return A?A.s:0; },line:(su,aa,ph,key)=>{ const x=idx[su+':'+aa]; if(!x) return ''; if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } const i=ayat.indexOf(x), sd=Mutashabih.phrase(i,ph,3); return sd?Mutashabih.line(sd,i,mutFmt(i,null,key)):''; },keys:P=>{ if(!window.SurahKeys||!D) return []; if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } return SurahKeys.places(P.map(([su,aa,ph])=>{ const i=ayat.indexOf(idx[su+':'+aa]), sd=i<0?null:Mutashabih.phrase(i,ph,3); return sd&&{i,sd}; })); },pageOf:(su,aa)=>{ const x=idx[su+':'+aa]; return x?pageOf(x):0; },go:p=>go(p)}); $('dwBtn').onclick=()=>Dawabit.open(); $('dwClose').onclick=()=>$('dwD').close(); }
 $('moreBtn').onclick=()=>$('toolsD').showModal(); $('qirBtn').onclick=()=>{ qirList(); $('qirD').showModal(); $('qirL').scrollTop=0; };
 // every mushaf and book of the two lists as one tap each, on one screen to scroll (his recording Dec 21: two closed lists were two steps too many)
@@ -2796,7 +2845,7 @@ $('qirL').addEventListener('toggle',e=>{ const t=e.target, G=t.parentNode, L=$('
   G.classList.toggle('one',!!G.querySelector(':scope>.qd[open]')); L.classList.toggle('one',!!L.querySelector('.qsec>.qgr.one')); L.querySelectorAll('.qsec').forEach(x=>x.classList.toggle('on',!!x.querySelector(':scope>.qgr.one'))); L.scrollTop=0; },true);
 $('qirL').addEventListener('click',e=>{ const b=e.target.closest('.qi'); if(!b) return; const sl=$(b.dataset.s); sl.value=b.dataset.v; sl.dispatchEvent(new Event('change',{bubbles:true})); $('qirD').close(); }); $('qirClose').onclick=()=>$('qirD').close(); $('qirD').addEventListener('change',e=>{ if(e.target.closest('.tlib')) $('qirD').close(); },true); $('mawBtn').onclick=()=>{ const a=ayahsOfPage(page)[0]; const u='mawsua.html'+(a?'?s='+a.s+'&a='+a.a:''); if(window.Win&&Win.leave) Win.leave(u); else location.href=u; }; $('hmBtn').onclick=()=>Himma.open();  $('sendRec').onclick=()=>SessRec.send(); $('hmClose').onclick=()=>$('hmD').close(); $('toolsClose').onclick=()=>$('toolsD').close();
 $('toolsD').addEventListener('change',e=>{ if(e.target.closest('.tlib')) $('toolsD').close(); },true); $('toolsD').addEventListener('click',e=>{ if(e.target===$('toolsD')||e.target.closest('.tgrid button')) $('toolsD').close(); },true);
-$('vmic').onclick=()=>live?stopLive():startLive();
+$('vmic').onclick=micPress;
 $('goErr').onclick=()=>{ if(Nat.size()) Nat.open(); else if(ELog.open().length) Nat.log(); else if(window.Adawat&&Adawat.toast) Adawat.toast('لا نتائج بعد. سمِّع الصفحة أولًا.'); };
 // ---------- auto-scroll: the pages run upward at a speed the reader chooses, one page after another ----------
 const AS=(()=>{ let on=false, run=false, v=20, raf=0, last=0, acc=0, lock=null;
@@ -2881,7 +2930,7 @@ $('hideBtn').onclick=()=>{ hidden=!hidden; if(live) $('hintBtn').hidden=!hidden;
     const r=await fetch(Hafs.FILE); const total=+r.headers.get('content-length')||0; const rd=r.body.getReader(); const parts=[]; let got=0;
     for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; const ld=$('load'); if(ld) ld.textContent='جارٍ تحميل نص المصحف… '+AR(Math.round(got/1048576*10)/10)+' ميغابايت'+(total&&total>got?' من '+AR(Math.round(total/1048576*10)/10):''); }
     const all=new Uint8Array(got); let o=0; for(const p of parts){ all.set(p,o); o+=p.length; }
-    D=Hafs.read(JSON.parse(new TextDecoder().decode(all))); parts.length=0; ayat=D.ayat; { const FX={'ابراهيم':'إبراهيم','الانسان':'الإنسان','الإنفطار':'الانفطار','الإنشقاق':'الانشقاق'}; D.names=D.names.map(n=>FX[n]||n); } if(window.SurahKeys){ SurahKeys.setNames(D.names); SurahKeys.load(); } D.rules['41']=['مد البدل','Badal Madd','count','MaddRule','BadalMaddRule']; D.rules['42']=['مد اللين المهموز','Leen Madd before Hamza','count','MaddRule','LeenHamzMaddRule']; Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals); /* before the rawi's sounds are laid in: without it they failed, and he was judged by Hafs's */ try{ RiwX.apply(Riw.cur(),ayat); }catch(e){ console.warn(e); } for(const a of ayat) idx[a.s+':'+a.a]=a; ELog.badge(); Nat.init({D,idx,esc,AR,disp,mutWords,wordOfChar,wordsDone,wordPlain,describe,evidence,harN,say,redN,yelN,Cmp,Riw,preName,EMSG,ELog,Flags,Zero,Again,LVC,CW,AYN,PScore,pageOf,PASTSET,select:a=>{ sel=a; const p=pageOf(a); if(p!==page) go(p); else render(); },go:p=>go(p),render:()=>render(),sid:()=>live?live.sid:SESS,show,stopLive,runModel,ready:()=>ENGON(),get ayat(){ return ayat; },get lastErrs(){ return lastErrs; },get live(){ return live; },set DEMO(v){ DEMO=v; }}); try{ Himma.init({get ayat(){ return ayat; },get D(){ return D; },pageOf,go,Cmp,Riw,select:a=>{ sel=a; }}); }catch(e){ console.warn(e); } $('riwSlot').innerHTML=Riw.sel(); Riw.msg();
+    D=Hafs.read(JSON.parse(new TextDecoder().decode(all))); parts.length=0; ayat=D.ayat; { const FX={'ابراهيم':'إبراهيم','الانسان':'الإنسان','الإنفطار':'الانفطار','الإنشقاق':'الانشقاق'}; D.names=D.names.map(n=>FX[n]||n); } if(window.SurahKeys){ SurahKeys.setNames(D.names); SurahKeys.load(); } D.rules['41']=['مد البدل','Badal Madd','count','MaddRule','BadalMaddRule']; D.rules['42']=['مد اللين المهموز','Leen Madd before Hamza','count','MaddRule','LeenHamzMaddRule']; Engine.setAlphabet(D.chunk_re,D.harakat,D.residuals); /* before the rawi's sounds are laid in: without it they failed, and he was judged by Hafs's */ try{ RiwX.apply(Riw.cur(),ayat); }catch(e){ console.warn(e); } for(const a of ayat) idx[a.s+':'+a.a]=a; ELog.badge(); Nat.init({D,idx,esc,AR,disp,mutWords,wordOfChar,wordsDone,wordPlain,describe,evidence,harN,say,redN,yelN,Cmp,Riw,preName,EMSG,ELog,Flags,Zero,Again,LVC,CW,AYN,numIn,adGet,noSakt,expH,gotH,PScore,pageOf,PASTSET,select:a=>{ sel=a; const p=pageOf(a); if(p!==page) go(p); else render(); },go:p=>go(p),render:()=>render(),sid:()=>live?live.sid:SESS,show,stopLive,runModel,ready:()=>ENGON(),get ayat(){ return ayat; },get lastErrs(){ return lastErrs; },get live(){ return live; },set DEMO(v){ DEMO=v; }}); try{ Himma.init({marks:a=>ELog.marks(a),get ayat(){ return ayat; },get D(){ return D; },pageOf,go,Cmp,Riw,select:a=>{ sel=a; }}); }catch(e){ console.warn(e); } $('riwSlot').innerHTML=Riw.sel(); Riw.msg();
     if(Engine.setPit) Engine.setPit((ay,e)=>!!(ay.s>0&&window.Durus&&Durus.pit&&Durus.pit(ay,wordPlain(ay,e.uth[0]),e.kind))); getStops();
     try{ const er=await EXP; if(er.ok){ EXTRA=await er.json(); for(const x of EXTRA) idx[x.s+':'+x.a]=x; } }catch(e){}
     try{ const lr=await LAYP; if(lr.ok) LAY=await lr.json(); }catch(e){}

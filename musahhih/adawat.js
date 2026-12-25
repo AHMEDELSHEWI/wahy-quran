@@ -5,9 +5,11 @@
 const C=()=>window.MushafCtx;
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS={get(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }};
+const LS={get(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }, set(k,v,q){ const t=JSON.stringify(v); try{ window.Keep?Keep.put(k,t,q):localStorage.setItem(k,t); }catch(e){} }};
 const name=s=>C().D().names[s-1]||'';
-const place=a=>'سورة '+name(a.s)+'، الآية '+AR(a.a);
+const place=a=>C().place?C().place(a):'سورة '+name(a.s)+'، الآية '+AR(a.a);
+// the ayah's number as the mushaf on the screen has it (index.html, AYN); in a short line Hafs's stands under it where the two differ
+const num=(a,w)=>C().num?C().num(a,w):a.a, hnum=a=>num(a)!==a.a?'بعدّ حفص '+AR(a.a)+'<br>':'';
 
 // ---------- واجهة مشتركة: نافذة سفلية بعنوان وزر إغلاق ----------
 const CSS=`
@@ -161,7 +163,7 @@ const MOK=m=>(m!=='maraji'||window.Maraji)&&(m!=='sual'||window.Sual);
 const MODES=[['lafz','اللفظ','اكتب كلمة أو جزءًا من آية، أو اسم سورة ورقم آية','find'],['jidhr','الجذر','اكتب جذرًا أو كلمة، مثل: ع ل م، أو يعلمون','root'],['mana','المعنى','اكتب معنى تبحث عنه، مثل: بر الوالدين','meaning'],['sual','اسأل','اسأل بكلامك، مثل: فيمن نزلت عبس وتولى؟','ask'],['maraji','المراجع','اكتب كلمة لأبحث عنها في الكتب المرجعية','library']];
 function slimRow(a,W,ws,at,cont){ let l=at!=null?at:Math.min(...ws), r=l; while(ws.has(r+1)&&r-l<5) r++; let n=0; for(let i=l;i<=r;i++) n+=bare(W[i]);
   for(let go=1;go;){ go=0; if(r+1<W.length&&n+bare(W[r+1])<=24){ n+=bare(W[++r]); go=1; } if(l>0&&n+bare(W[l-1])<=24){ n+=bare(W[--l]); go=1; } }
-  return '<div role="button" class="res slim" data-k="'+a.s+':'+a.a+'"><div class="q">'+(l?'… ':'')+W.slice(l,r+1).map((w,i)=>ws.has(l+i)?'<mark>'+esc(w)+'</mark>':esc(w)).join(' ')+(r<W.length-1||cont?' …':'')+'</div><div class="p">'+esc(name(a.s))+' '+AR(a.a)+'<br>صفحة '+AR(C().pageOf(a))+'</div></div>'; }
+  return '<div role="button" class="res slim" data-k="'+a.s+':'+a.a+'"><div class="q">'+(l?'… ':'')+W.slice(l,r+1).map((w,i)=>ws.has(l+i)?'<mark>'+esc(w)+'</mark>':esc(w)).join(' ')+(r<W.length-1||cont?' …':'')+'</div><div class="p">'+esc(name(a.s))+' '+AR(num(a))+'<br>'+hnum(a)+'صفحة '+AR(C().pageOf(a))+'</div></div>'; }
 function openSearch(o){ if(!window.Bahth){ const x=document.createElement('script'); x.src='bahth.js?v=2'; x.onload=()=>openSearch(o); document.head.appendChild(x); return; } const d=dialog('adwSrch','البحث في المصحف'), b=d.querySelector('.bd');
   if(!b.dataset.ok){ b.dataset.ok=1;
     b.innerHTML='<input type="search" id="adwQ" placeholder="اكتب كلمة أو جزءًا من آية، أو اسم سورة ورقم آية" aria-label="ابحث في المصحف" autocomplete="off"><div class="chips" id="adwK" style="margin-top:8px"></div><div class="small" id="adwN" style="margin:8px 2px">يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.</div><div id="adwR"></div>';
@@ -179,13 +181,13 @@ function openSearch(o){ if(!window.Bahth){ const x=document.createElement('scrip
       if(!MN){ R.innerHTML='<div class="small">جارٍ تجهيز البحث بالمعنى، أول مرة فقط: <span id="adwM">٠</span> من ١١٤ سورة</div>'; meanLoad(n=>{ const e=document.getElementById('adwM'); if(e) e.textContent=AR(n); }).then(()=>{ if(live()) run(); },()=>{ if(live()){ R.innerHTML='<div class="small">تعذّر التجهيز الآن. تأكد من الاتصال بالإنترنت.</div><button type="button" class="sec" style="margin-top:8px">أعد المحاولة</button>'; R.querySelector('button').onclick=e=>{ e.stopPropagation(); run(); }; } }); return; }
       const L=Bahth.keep(searchMean(v)); R.innerHTML=Bahth.scope(); if(!L||!L.length){ N.textContent=L?'لا توجد آية بهذا المعنى في كلام «التفسير الميسر». جرّب كلمة أخرى تؤدي المعنى.':'اكتب كلمة أوضح للمعنى الذي تريده.'; return; }
       N.textContent='أقرب الآيات إلى هذا المعنى في كلام «التفسير الميسر»، والأقرب أولًا.';
-      b.refit=pager(d,R,L,x=>'<div role="button" class="res slim" data-k="'+x.a.s+':'+x.a.a+'"><div class="q">'+esc(cutA(x.a.u,64))+'</div><div class="p">'+esc(name(x.a.s))+' '+AR(x.a.a)+'<br>صفحة '+AR(C().pageOf(x.a))+'</div></div>',62,()=>q.blur()); }
+      b.refit=pager(d,R,L,x=>'<div role="button" class="res slim" data-k="'+x.a.s+':'+x.a.a+'"><div class="q">'+esc(cutA(x.a.u,64))+'</div><div class="p">'+esc(name(x.a.s))+' '+AR(num(x.a))+'<br>'+hnum(x.a)+'صفحة '+AR(C().pageOf(x.a))+'</div></div>',62,()=>q.blur()); }
     const set=x=>{ q.value=x; q.blur(); run(); };
     function run(){ const v=q.value.trim(), R=b.querySelector('#adwR'), N=b.querySelector('#adwN'); sq++; if(md!=='lafz') return other(v,R,N);
       if(!v){ N.textContent='يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.'; R.innerHTML=Bahth.scope()+recentHTML(); return; }
       const pl=parsePlace(v), ref=pl||parseRef(v); let h=''; if(!ref&&window.Sual&&window.Sual.isQ(v)) h='<div role="button" class="res" data-toask="1"><div class="p">هذا سؤال؟ اضغط لترى جوابه من الكتب</div></div>';
       if(pl) h+=pl.say?'<p class="small">'+pl.say+'</p>':'<div role="button" class="res" data-pg="'+pl.p+'"><div class="p">انتقل إلى '+pl.t+(pl.a?'، صفحة '+AR(pl.p):'')+'</div>'+(pl.a?'<div class="q">'+esc(cutA(pl.a.u,140))+'</div>':'')+'</div>'; else
-      if(ref){ const a=C().idx()[ref.s+':'+ref.a]; if(a) h+='<div role="button" class="res" data-k="'+a.s+':'+a.a+'"><div class="p">انتقل إلى '+esc(place(a))+'، صفحة '+AR(C().pageOf(a))+'</div><div class="q">'+esc(cutA(a.u,140))+'</div></div>'; else { const nm=C().D().names[ref.s-1], n=nm&&C().ayat().filter(x=>x.s===ref.s).length; h+='<p class="small">'+(nm?'عدد آيات سورة '+esc(nm)+' '+AR(n)+'.':'عدد سور القرآن ١١٤.')+'</p>'; } }
+      if(ref){ const a=C().idx()[ref.s+':'+ref.a]; if(a) h+='<div role="button" class="res" data-k="'+a.s+':'+a.a+'"><div class="p">انتقل إلى '+esc(place(a))+'، صفحة '+AR(C().pageOf(a))+'</div><div class="q">'+esc(cutA(a.u,140))+'</div></div>'; else { const nm=C().D().names[ref.s-1], n=nm&&C().ayat().filter(x=>x.s===ref.s).length; h+='<p class="small">'+(nm?'عدد آيات سورة '+esc(nm)+' '+AR(n)+(nm&&n&&num(C().ayat().filter(x=>x.s===ref.s).pop())!==n?' بعدّ حفص':'')+'.':'عدد سور القرآن ١١٤.')+'</p>'; } }
       const S=Bahth.lafz(v,search,R,run,set); if(!h&&!ref&&!S.n&&window.Sual&&window.Sual.isQ(v,1)) h='<div role="button" class="res" data-toask="1"><div class="p">هذا سؤال؟ اضغط لترى جوابه من الكتب</div></div>';
       const cnt=n=>n===1?'آية واحدة':n===2?'آيتين':AR(n)+(n%100>=3&&n%100<=10?' آيات':' آية'); N.textContent=S.n?(S.full&&S.full<S.n?'اللفظ كلمةً كاملة في '+cnt(S.full)+(S.near?'، وما يقاربه في ':'، وجزءًا من كلمة في ')+cnt(S.n-S.full)+'.':'وُجد في '+cnt(S.n)+'.'):(ref?'':norm(v).length<2||soft(norm(v)).length<2?'اكتب حرفًا آخر على الأقل ليبدأ البحث.':'لا توجد آية بهذا اللفظ. جرّب كلمة أقصر أو كلمة أخرى من الآية.'); if(S.note) N.textContent=S.note;
       // many results: one line each, the words around the match and the place beside them
@@ -238,7 +240,7 @@ document.addEventListener('click',e=>{ const btn=e.target.closest('.abar [data-a
 function refreshBar(box,a){ let nx; while((nx=box.nextElementSibling)&&(nx.classList.contains('anote')||nx.classList.contains('mkcs'))) nx.remove(); box.outerHTML=bar(a); }
 // what he deletes from the list («لو عاوز امسح العلامات», Dec 25): it goes at his press alone, and is kept seven days so that he can take it back, the newest first; a note is his own writing
 const KB='mus.mkz', mkBin=()=>LS.get(KB,[]).filter(z=>z&&z.v&&Date.now()-z.t<7*864e5);
-function mkDrop(K){ const M=marks(), v={}; for(const k of K) if(M[k]) v[k]=M[k]; if(!Object.keys(v).length) return false; const B=mkBin(); B.push({t:Date.now(),v}); LS.set(KB,B);
+function mkDrop(K){ const M=marks(), v={}; for(const k of K) if(M[k]) v[k]=M[k]; if(!Object.keys(v).length) return false; const B=mkBin(); B.push({t:Date.now(),v}); LS.set(KB,B,1);
   if(JSON.stringify(LS.get(KB,[]))!==JSON.stringify(B)){ toast('لا مساحة في الجهاز لحفظ ما يُمسح، فلم أمسح شيئًا.'); return false; }   // nothing goes unless it can be brought back
   for(const k in v) delete M[k]; LS.set(MK,M); return true; }
 // what he marked or wrote on the same ayah since stays with it
@@ -246,7 +248,7 @@ function mkBack(){ const B=mkBin(), z=B.pop(); if(!z) return; const M=marks(); f
   LS.set(MK,M); if(B.length) LS.set(KB,B); else localStorage.removeItem(KB); }
 const mkN=(n,w)=>n===1?w[0]:n===2?w[1]:AR(n)+' '+(n%100>=3&&n%100<=10?w[2]:w[3]);
 function mkSay(O,nom){ const s=O.filter(o=>o.star).length, n=O.filter(o=>o.note).length, e=nom?'ان':'ين'; return [s&&mkN(s,['علامة واحدة','علامت'+e,'علامات','علامة']),n&&mkN(n,['ملاحظة واحدة','ملاحظت'+e,'ملاحظات','ملاحظة'])].filter(Boolean).join(' و'); }
-function mkGone(z){ const K=Object.keys(z.v), O=Object.values(z.v), a=K.length===1&&C().idx()[K[0]]; return 'مُسحت '+(a?(O[0].star?'علامة ':'ملاحظة ')+name(a.s)+' '+AR(a.a)+(O[0].star&&O[0].note?' وملاحظتها':''):mkSay(O,true))+'.'; }
+function mkGone(z){ const K=Object.keys(z.v), O=Object.values(z.v), a=K.length===1&&C().idx()[K[0]]; return 'مُسحت '+(a?(O[0].star?'علامة ':'ملاحظة ')+name(a.s)+' '+AR(num(a))+(O[0].star&&O[0].note?' وملاحظتها':''):mkSay(O,true))+'.'; }
 const mkDel=Rmz.svg('trash','',24);   // the one sign of deleting here
 let mkT=0, mkAt=0;   // when the list was opened, and when something last went from it
 function openMarks(F,from){ if(typeof F!=='number') F=-1; if(F>=0&&!Object.values(marks()).some(o=>o.star&&(o.c||0)===F)) F=-1; const d=dialog('adwMarks','العلامات والملاحظات'), b=d.querySelector('.bd'), M=marks(), I=C().idx();
@@ -260,7 +262,7 @@ function openMarks(F,from){ if(typeof F!=='number') F=-1; if(F>=0&&!Object.value
   else { h+='<div class="small" style="margin:8px 2px">'+(L.length===1?'آية واحدة':L.length===2?'آيتان':AR(L.length)+(L.length%100>=3&&L.length%100<=10?' آيات':' آية'))+'، مرتبة بترتيب المصحف.</div><div id="adwML"></div>'; }
   const del=x=>'<button type="button" class="mkD" data-del="'+x.k+'" aria-label="امسح '+(x.o.star?'علامة ':'ملاحظة ')+esc(place(x.a))+'">'+mkDel+'</button>';
   const row=x=>{ if(L.length>3){ const W=x.a.u.split(' '); let i=0, n=0; while(i<W.length&&(n+=bare(W[i]))<=24) i++; i=i||1;   // many marks: one line each, with the first words of the ayah, and his note under it
-      return '<div role="button" class="res slim mk" style="flex-wrap:wrap;row-gap:0" data-k="'+x.k+'"><div class="q">'+esc(W.slice(0,i).join(' '))+(i<W.length?' …':'')+'</div><div class="p">'+starH(x.o)+esc(name(x.a.s))+' '+AR(x.a.a)+'<br>صفحة '+AR(C().pageOf(x.a))+'</div>'+del(x)+(x.o.note?'<div class="anote" style="flex:1 1 100%;margin:0 0 4px;padding:2px 8px;line-height:1.5">'+esc(x.o.note)+'</div>':'')+'</div>'; }
+      return '<div role="button" class="res slim mk" style="flex-wrap:wrap;row-gap:0" data-k="'+x.k+'"><div class="q">'+esc(W.slice(0,i).join(' '))+(i<W.length?' …':'')+'</div><div class="p">'+starH(x.o)+esc(name(x.a.s))+' '+AR(num(x.a))+'<br>'+hnum(x.a)+'صفحة '+AR(C().pageOf(x.a))+'</div>'+del(x)+(x.o.note?'<div class="anote" style="flex:1 1 100%;margin:0 0 4px;padding:2px 8px;line-height:1.5">'+esc(x.o.note)+'</div>':'')+'</div>'; }
     return '<div role="button" class="res mk" data-k="'+x.k+'"><div class="mkR"><div class="p">'+starH(x.o)+esc(place(x.a))+'، صفحة '+AR(C().pageOf(x.a))+'</div>'+del(x)+'</div><div class="q">'+esc(cutA(x.a.u,120))+'</div>'+(x.o.note?'<div class="anote" style="margin:6px 0 0">'+esc(x.o.note)+'</div>':'')+'</div>'; };
   const z=mkBin().pop(); if(z&&(z.t>=mkT||!L.length||Object.keys(z.v).length>1||Object.values(z.v).some(o=>o.note))) h+='<div class="mkU" role="status"><span>'+esc(mkGone(z))+'</span><button type="button" id="mkU">تراجع</button></div>';
   if(L.length) h+='<div class="row" style="justify-content:space-between"><button class="sec" id="adwExp">صدِّر العلامات والملاحظات</button>'+(L.length>1?'<button class="sec del" id="mkAll">'+(F<0?'امسح الكل':'امسح هذا اللون')+'</button>':'')+'</div>';
@@ -359,7 +361,7 @@ function startListen(list,o){ stopListen(); if(window.hush) hush('listen'); if(!
   const follow=a=>{ me.cur=a; me.tw=null; if(LW){ LW=null; } wordTimes(a,rid).then(W=>{ if(!me.stop&&me.cur===a&&W) me.tw={a,W}; });
     const nx=list[list.indexOf(a)+1]; if(nx) setTimeout(()=>{ if(!me.stop) wordTimes(nx,rid); },1500); };
   let pass=0, i=0, k=0;
-  const label=a=>name(a.s)+' '+AR(a.a)+(o.rep>1?' — '+AR(k+1)+' من '+AR(o.rep):'')+(o.all>1?' (الدورة '+AR(pass+1)+')':'');
+  const label=a=>name(a.s)+' '+AR(num(a))+(o.rep>1?' — '+AR(k+1)+' من '+AR(o.rep):'')+(o.all>1?' (الدورة '+AR(pass+1)+')':'');
   const mark=a=>{ follow(a); c.select(a,true); lsBar(label(a)); };
   async function src(a){ if(isE) return {url:'https://everyayah.com/data/'+parts[1]+'/'+p3(a.s)+p3(a.a)+'.mp3'};
     const T=await timing(parts[1],a.s); const t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===a.a); if(!t) throw new Error('t');
@@ -414,27 +416,28 @@ function tsBar(html){ style(); let el=document.getElementById('tsbar'); if(!el){
     el.onclick=e=>{ const x=e.target.closest('[data-ts]'); if(!x||!TS) return; if(x.dataset.ts==='next') nextQ(); else if(x.dataset.ts==='peek') peekQ(); else if(x.dataset.ts==='end') endTest(); }; }
   el.hidden=false; el.innerHTML=html; }
 function startTest(Q,o){ const c=C(); TS={Q,o,i:-1,res:[],t:Date.now(),peek:0,hid:!c.hidden()}; if(TS.hid) c.toggleHide(); nextQ(); }
-function scoreQ(){ const c=C(); if(!TS||TS.i<0) return; const ai=TS.Q[TS.i], E=c.lastErrs(); let red=0, yel=0, said=0;
+function scoreQ(end){ const c=C(); if(!TS||TS.i<0) return; const ai=TS.Q[TS.i], E=c.lastErrs(); let red=0, yel=0, said=0;
   for(let j=0;j<TS.o.l;j++){ const a=c.ayat()[ai+j]; const e=E[a.s+':'+a.a]; if(e){ said++; for(const x of e){ if(x.sev==='red') red++; else yel++; } } }
+  if(end&&!said&&!TS.peek) return;   // he ended the test at a question he had not begun: it is not one of those he is marked on
   TS.res.push({ai,red,yel,said,peek:TS.peek}); TS.peek=0; }
 async function nextQ(){ const c=C(); if(!TS||TS.wait) return; if(TS.i>=0&&c.looks){ TS.wait=1; await c.looks(); if(!TS) return; TS.wait=0; } scoreQ(); TS.i++; if(TS.i>=TS.Q.length) return endTest();
   const a=c.ayat()[TS.Q[TS.i]], E=c.lastErrs(); for(let j=0;j<TS.o.l;j++){ const x=c.ayat()[TS.Q[TS.i]+j]; delete E[x.s+':'+x.a]; if(c.unsee) c.unsee(x.s+':'+x.a); }
   c.select(a,true); const vo=TS.o.voice&&window.Fath; if(vo){ const T0=TS, i=TS.i; Fath.ask(TS.Q[i],TS.o.l,()=>{ if(TS===T0&&TS.i===i) nextQ(); },()=>{ if(TS===T0&&TS.i===i) TS.peek++; }); } else if(!c.isLive()&&c.ready()) c.startLive();
-  const W=a.u.split(' '), cue=a.a===1?'أول سورة '+name(a.s):esc(place(a));
+  const W=a.u.split(' '), cue=a.a===1?'أول سورة '+name(a.s):esc('سورة '+name(a.s)+'، الآية '+AR(num(a,0)));
   tsBar('<div class="small">السؤال '+AR(TS.i+1)+' من '+AR(TS.Q.length)+' — اقرأ '+(TS.o.l===1?'آية واحدة':TS.o.l===2?'آيتين':AR(TS.o.l)+' آيات')+' من:</div><div class="q">'+cue+'</div>'
     +(c.ready()?'':'<div class="small" style="color:var(--amber)">محرك السماع غير جاهز، فلن تُحسب الأخطاء. اختر ملف المحرك من «الإعدادات».</div>')
     +'<div class="row"><button class="pri" data-ts="next">'+(TS.i+1<TS.Q.length?'السؤال التالي':'أنهِ وأظهر النتيجة')+'</button><button data-ts="peek">أول كلمة</button><button data-ts="end">إنهاء</button></div>'); TS.W=W; }
 function peekQ(){ if(!TS||TS.W&&TS.peek>=Math.min(3,TS.W.length)) return; TS.peek++; const el=document.getElementById('tsbar'); const q=el&&el.querySelector('.q'); if(q&&TS.W) q.innerHTML+=' <span style="color:var(--gold)">«'+esc(TS.W.slice(0,Math.min(TS.peek,3)).join(' '))+'»</span>'; }
-async function endTest(){ const c=C(); if(!TS||TS.wait) return; TS.wait=1; const el=document.getElementById('tsbar'); if(el) el.hidden=true; if(c.isLive()) await c.stopLive(); if(TS.res.length<=TS.i&&TS.i>=0&&TS.i<TS.Q.length) scoreQ(); const T=TS; TS=null; if(T.hid&&c.hidden()) c.toggleHide();   // النص يعود كما كان قبل الاختبار
-  if(!T.res.length) return;
+async function endTest(){ const c=C(); if(!TS||TS.wait) return; TS.wait=1; const el=document.getElementById('tsbar'); if(el) el.hidden=true; if(c.isLive()) await c.stopLive(); if(TS.res.length<=TS.i&&TS.i>=0&&TS.i<TS.Q.length) scoreQ(1); const T=TS; TS=null; if(T.hid&&c.hidden()) c.toggleHide();   // النص يعود كما كان قبل الاختبار
+  if(!T.res.length){ toast('انتهى الاختبار قبل أن أسمع شيئًا، فلا درجة له.'); return; }
   const some=T.res.some(r=>r.said), per=T.res.map(r=>Math.max(0,10*r.said/T.o.l-2*r.red-0.5*r.yel-1*r.peek)), sc=Math.round(per.reduce((x,y)=>x+y,0)/T.res.length*10);
   const rg=T.o.by==='s'?(T.o.s0===T.o.s1?'سورة '+name(T.o.s0):'من '+name(T.o.s0)+' إلى '+name(T.o.s1)):(T.o.j0===T.o.j1?'الجزء '+AR(T.o.j0):T.o.j1===T.o.j0+1?'الجزآن '+AR(T.o.j0)+' و'+AR(T.o.j1):'الأجزاء '+AR(T.o.j0)+' إلى '+AR(T.o.j1));
   if(some){ const H=LS.get('mus.testH',[]); H.push({t:Date.now(),r:rg,n:T.res.length,sc}); LS.set('mus.testH',H.slice(-50)); }
   const d=dialog('adwTestR','نتيجة اختبار الحفظ'), b=d.querySelector('.bd');
   const cn=(n,o,t,p,s)=>n===1?o:n===2?t:AR(n)+' '+(n<=10?p:s), L=T.o.l;
-  b.innerHTML=(some?'<div class="ok" style="font-size:20px">درجتك: '+AR(sc)+' من ١٠٠</div><div class="small" style="margin:8px 2px">'+esc(rg)+'. لكل سؤال عشر درجات: الخطأ الأحمر يُنقص درجتين، والتنبيه الأصفر نصف درجة، والاستعانة بأول كلمة درجة، وما لم يُقرأ من الآيات يُنقص نصيبه. وبجوار كل موضع عدد أخطائه بالأحمر وتنبيهاته بالأصفر.</div>':'<div style="font-size:18px;margin:6px 2px 10px">لم يُسمع شيء، فلا درجة لهذا الاختبار.</div>')
+  b.innerHTML=(some?'<div class="ok" style="font-size:20px">درجتك: '+AR(sc)+' من ١٠٠</div><div class="small" style="margin:8px 2px">'+esc(rg)+'. '+(T.res.length<T.Q.length?'أجبتَ عن '+(T.res.length===1?'سؤال واحد':T.res.length===2?'سؤالين':AR(T.res.length)+(T.res.length<=10?' أسئلة':' سؤالًا'))+' من '+AR(T.Q.length)+'، والدرجة عليها وحدها. ':'')+'لكل سؤال عشر درجات: الخطأ الأحمر يُنقص درجتين، والتنبيه الأصفر نصف درجة، والاستعانة بأول كلمة درجة، وما لم يُقرأ من الآيات يُنقص نصيبه. وبجوار كل موضع عدد أخطائه بالأحمر وتنبيهاته بالأصفر.</div>':'<div style="font-size:18px;margin:6px 2px 10px">لم يُسمع شيء، فلا درجة لهذا الاختبار.</div>')
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+T.res.map(r=>{ const a=c.ayat()[r.ai], w=[r.red?cn(r.red,'خطأ واحد','خطآن','أخطاء','خطأً'):'',r.yel?cn(r.yel,'تنبيه واحد','تنبيهان','تنبيهات','تنبيهًا'):''].filter(Boolean).join('، ')||'بلا خطأ';
-      return '<button type="button" class="sec" style="padding:4px 8px;min-height:40px;display:flex;justify-content:space-between;align-items:center;gap:4px;text-align:start;line-height:1.3" data-k="'+a.s+':'+a.a+'" aria-label="'+esc(place(a))+(some?'، '+(r.said?w:'لم تُقرأ'):'')+'"><span>'+esc(name(a.s))+' '+AR(a.a)+'</span>'+(some?'<small>'+(r.said?(r.said<L?AR(r.said)+' من '+AR(L)+' ':'')+(r.red?'<b style="color:#c0392b">'+AR(r.red)+'</b> ':'')+(r.yel?'<b style="color:#a8780c">'+AR(r.yel)+'</b>':'')+(r.red||r.yel?'':'✓'):'لم تُقرأ')+'</small>':'')+'</button>'; }).join('')+'</div>'
+      return '<button type="button" class="sec" style="padding:4px 8px;min-height:40px;display:flex;justify-content:space-between;align-items:center;gap:4px;text-align:start;line-height:1.3" data-k="'+a.s+':'+a.a+'" aria-label="'+esc(place(a))+(some?'، '+(r.said?w:'لم تُقرأ'):'')+'"><span>'+esc(name(a.s))+' '+AR(num(a,0))+'</span>'+(some?'<small>'+(r.said?(r.said<L?AR(r.said)+' من '+AR(L)+' ':'')+(r.red?'<b style="color:#c0392b">'+AR(r.red)+'</b> ':'')+(r.yel?'<b style="color:#a8780c">'+AR(r.yel)+'</b>':'')+(r.red||r.yel?'':'✓'):'لم تُقرأ')+'</small>':'')+'</button>'; }).join('')+'</div>'
     +(T.res.some(r=>r.red)?'<div class="small" style="margin-top:8px">الأخطاء الحمراء حُفظت أيضًا في «أخطائي» لتعود إليك في المراجعة.</div>':'');
   b.onclick=e=>{ const x=e.target.closest('[data-k]'); if(!x) return; d.close(); goAyah(c.idx()[x.dataset.k]); };
   show(d); }
@@ -449,11 +452,15 @@ function peeks(){ const I=C().idx(), by=new Map(); for(const x of LS.get('mus.pe
 // ---------- ٧) سجل جلسات التسميع: تسجيل كل جلسة وما فيها من أخطاء (آخر ٢٠ جلسة، على الجهاز فقط) ----------
 function sdb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('musahhih-sess',1); r.onupgradeneeded=()=>r.result.createObjectStore('s'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
 async function sAll(){ const db=await sdb(); return new Promise(res=>{ const out=[]; const c=db.transaction('s').objectStore('s').openCursor(); c.onsuccess=()=>{ const x=c.result; if(x){ out.push({k:x.key,v:x.value}); x.continue(); } else res(out); }; c.onerror=()=>res(out); }); }
+// each reciter has his own twenty (hasad.js: «طلابي»); a recording with no name on it is the owner's
+const whoNow=()=>window.HasadWho?HasadWho.get().cur:'me', whose=x=>x.v&&x.v.rep&&x.v.rep.who||'me';
 async function keepSess(blob,rep){ try{ if(!blob||!blob.size) return; const db=await sdb(), k=Date.now(); await new Promise(r=>{ const t=db.transaction('s','readwrite'); t.objectStore('s').put({blob,rep},k); t.oncomplete=r; t.onerror=r; t.onabort=()=>{ try{ toast('لم تتسع ذاكرة الجهاز لتسجيل هذه الجلسة. احذف جلسات قديمة من «أخطائي».'); }catch(e){} r(); }; });
-    const L=await sAll(); if(L.length>20){ const t=db.transaction('s','readwrite'); for(const x of L.slice(0,L.length-20)) t.objectStore('s').delete(x.k); } }catch(e){} }
+    const L=(await sAll()).filter(x=>whose(x)===((rep&&rep.who)||'me')); if(L.length>20){ const t=db.transaction('s','readwrite'); for(const x of L.slice(0,L.length-20)) t.objectStore('s').delete(x.k); } }catch(e){} }
 // the list of the recitations, their sound and what is done with them: drawn by natija.js
-const sess={ list:async()=>{ try{ return (await sAll()).reverse(); }catch(e){ return []; } },
+const sess={ list:async()=>{ try{ const w=whoNow(); return (await sAll()).filter(x=>whose(x)===w).reverse(); }catch(e){ return []; } },
   del:async k=>{ const db=await sdb(); await new Promise(r=>{ const t=db.transaction('s','readwrite'); t.objectStore('s').delete(k); t.oncomplete=r; t.onerror=r; }); },
+  // a student taken off the list: his recordings go with him
+  forget:async w=>{ try{ for(const x of await sAll()) if(w!=='me'&&whose(x)===w) await sess.del(x.k); }catch(e){} },
   put:async(k,v)=>{ const db=await sdb(); await new Promise(r=>{ const t=db.transaction('s','readwrite'); t.objectStore('s').put(v,k); t.oncomplete=r; t.onerror=t.onabort=r; }); }, share:v=>SessRec.sendOne(v) };
 
 window.Adawat={style,toast,pager,bare,setNote,toggleMut,keepSess,sess,peeks,clearPeeks:()=>LS.set('mus.peek',[]),openSearch,openMarks,openListen,openTest,bar,peek,stopListen,norm,search,parseRef,isMarked,_:{fold,mfold,stem,SYN,rasm,meanLoad,searchMean}};

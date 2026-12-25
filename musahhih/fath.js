@@ -72,6 +72,8 @@ function after(){ const e=L.tr.ayE; if(e==null) return false; let n=0; for(const
 // a mistake (red: heard three times), and he asked to be told the right word: said at his first pause. A slip told while he reads (soon) is answered as soon as he is
 // silent for less than half a second, and the sheikh's word is fetched the moment the slip is known (his words Dec 25: «بيتأخر جدا في التصحيح لو أخطأت»)
 function wrong(a,E,soon){ if(!L||!S.fix||MODE==='salah'||!a) return; const e=(E||[]).find(x=>x.sev==='red'&&x.uth&&/^(letter|haraka|insert|delete|shadda|farsh|word)$/.test(x.kind)); if(!e) return; const w=a.u.slice(0,e.uth[0]).split(' ').length-1; WR={a,w,t:now(),soon}; if(hasRec()){ const n=a.u.split(' ').length; WR.x=piece(C().ayat().indexOf(a),Math.max(0,w-1),Math.min(n-1,w)).then(x=>{ load(x); return x; }); WR.x.catch(()=>{}); } }
+// what was told of an ayah he had not begun is taken back (index.html, untell): its right word is not said
+function unsay(k){ if(WR&&WR.a.s+':'+WR.a.a===k) WR=null; }
 async function right(o){ const r=run; if(!o.x) return; try{ const x=await o.x; if(r!==run||talking||hold) return; if(now()-lastV<(o.soon?200:700)){ if(!WR&&now()-o.t<25000) WR=o; return; } log('right',{k:o.a.s+':'+o.a.a,w:o.w,after:Math.round(now()-o.t)}); { const tr=L.tr; if(tr.mode==='track') (L.cuts||(L.cuts=[])).push({ai:tr.ai,w:tr.info(tr.ai).word[tr.c]||0}); } await say([x]); }catch(e){} }
 
 // ---------- the reciter's voice ----------
@@ -150,7 +152,8 @@ function open(){ const d=dlg(); let sel='', late=false; try{ sel=hasRec()?C().cm
     +(late?'<div class="no">هاتفك يصحّح بعد القراءة، فقد تتأخر المساعدة.</div>':'')+'</div>'; if(!d.open) d.showModal(); }
 const AYA=n=>n===1?'آية':n===2?'آيتان':AR(n)+' آيات';
 function openTalqin(){ const d=dlg(), c=C(), P=c.ayahsOfPage(c.page()).filter(x=>x.s>0), s0=c.sel(), a0=s0&&s0.s>0&&P.includes(s0)?s0:P[0], SU=c.ayat().filter(x=>x.s===a0.s), pe=P.filter(x=>x.s===a0.s).pop();
-  const op=(v,to)=>SU.map(x=>'<option value="'+x.a+'"'+(x===v?' selected':'')+'>'+AR(x.a)+(to&&x===pe?' (آخر الصفحة)':to&&x===SU[SU.length-1]?' (آخر السورة)':'')+'</option>').join('');
+  /* numbered as his mushaf numbers them: what it joins into one ayah is one line of the list */ const num=(x,w)=>c.num?c.num(x,w):x.a, F=SU.filter((x,i)=>!i||num(x,0)!==num(SU[i-1])), Z=SU.filter((x,i)=>i===SU.length-1||num(SU[i+1],0)!==num(x)); const at=(L,v,to)=>{ const j=SU.indexOf(v); return to?L.find(x=>SU.indexOf(x)>=j):L.slice().reverse().find(x=>SU.indexOf(x)<=j); };
+  const op=(v0,to)=>(to?Z:F).map((x,i,L)=>{ const v=at(L,v0,to); return '<option value="'+x.a+'"'+(x===v?' selected':'')+'>'+AR(to?num(x):num(x,0))+(to&&x===at(Z,pe,1)?' (آخر الصفحة)':to&&x===SU[SU.length-1]?' (آخر السورة)':'')+'</option>'; }).join('');
   d.innerHTML=head('التلقين',true)+'<div class="bd" data-s="'+a0.s+'"><div class="r" style="border:0">سورة '+esc(c.D().names[a0.s-1])+'<div class="s2"><label>من الآية<select data-t="a">'+op(a0)+'</select></label><label>إلى الآية<select data-t="b">'+op(pe,1)+'</select></label></div></div>'
     +'<div class="r">يقرأ القارئ في كل مرة'+chips('step',[1,2,3,5].map(n=>[n,AYA(n)]),S.step)+'</div><div class="r">وتعيدها'+chips('times',[[1,'مرة'],[2,'مرتين'],[3,'٣ مرات'],[5,'٥ مرات']],S.times)+'</div>'
     +'<label class="r"><input type="checkbox" data-c="hide"'+(S.hide?' checked':'')+'><span>أخفِ النص حين أعيد</span></label><button class="go1" data-f="tgo">ابدأ التلقين</button></div>'; }
@@ -165,5 +168,5 @@ if(typeof Himma!=='undefined'&&Himma.mistake){ const m0=Himma.mistake; Himma.mis
 // in the settings, first of «التسميع والتصحيح»; a long press on the microphone opens it too
 { const g=document.querySelector('#toolsD .tgrid'); if(g){ const b=document.createElement('button'); b.type='button'; b.id='fthO'; b.textContent='تسميع بلا لمس'; b.onclick=()=>setTimeout(open,0); g.append(b); }
   const f=$('fab'); if(f){ let t=0, big=0; f.addEventListener('pointerdown',()=>{ big=0; clearTimeout(t); t=setTimeout(()=>{ if(!C().isLive()){ big=1; open(); } },650); }); for(const k of ['pointerup','pointerleave','pointercancel']) f.addEventListener(k,()=>clearTimeout(t)); f.addEventListener('click',e=>{ if(big){ big=0; e.preventDefault(); e.stopImmediatePropagation(); } },true); f.addEventListener('contextmenu',e=>e.preventDefault()); } }
-return {hear,holds,step,wrong,begin,end,helped,open,start,talqin,ask,mode:()=>MODE,set:o=>{ Object.assign(S,o); save(); },state:()=>({wait:WAIT&&{from:WAIT.from,ai:WAIT.ai},MODE,talking,tries,bowed,place:L&&place()&&{ai:place().ai,w:place().w}}),upto};
+return {hear,holds,step,wrong,unsay,begin,end,helped,open,start,talqin,ask,mode:()=>MODE,set:o=>{ Object.assign(S,o); save(); },state:()=>({wait:WAIT&&{from:WAIT.from,ai:WAIT.ai},MODE,talking,tries,bowed,place:L&&place()&&{ai:place().ai,w:place().w}}),upto};
 })();

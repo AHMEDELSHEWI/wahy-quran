@@ -5,14 +5,13 @@ const Himma=(()=>{
   const N=6236, COL={g:'#3fae68',y:'#e9c03a',o:'#ef8f3c',r:'#dc4a44',n:'#e3e9e5'};
   const ARn=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const ld=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(e){ return d; } }, sv=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+  const ld=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(e){ return d; } }, sv=(k,v)=>{ const t=JSON.stringify(v); try{ window.Keep?Keep.put(k,t):localStorage.setItem(k,t); }catch(e){} };
   const dayNo=t=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/DAY);   // local day number
   const today=()=>dayNo(Date.now());
   const night=()=>dayNo(Date.now()-4*36e5);   // «كل ليلة»: a night is one night until four in the morning, so midnight does not cut it in two
   const dkey=n=>{ const d=new Date(n*DAY); return d.toISOString().slice(0,10); };
-  let S=ld(KS,{d:{},m:'',best:0,bad:[]});            // d: day -> {t sec, a C.ayat, l letters, p pages[]}; m: mastery string (one letter per ayah)
-  if(!S.m||S.m.length!==N) S.m='0'.repeat(N);
-  let L=ld(KL,null); if(!Array.isArray(L)||L.length!==N) L=new Array(N).fill(0);   // last day each ayah was recited
+  let S, L;            // S.d: day -> {t sec, a C.ayat, l letters, p pages[]}; S.m: mastery string (one letter per ayah); L: last day each ayah was recited
+  const rdS=()=>{ S=ld(KS,{d:{},m:'',best:0,bad:[]}); if(Array.isArray(S)) S={}; if(!S.d) S.d={}; if(!S.m||S.m.length!==N) S.m='0'.repeat(N); }, rdL=()=>{ L=ld(KL,null); if(!Array.isArray(L)||L.length!==N) L=new Array(N).fill(0); }; rdS(); rdL();
   let FB=Object.assign({snd:1,kind:'nqr',vib:1,det:1,har:1},ld(KF,{}));
   const save=()=>{ sv(KS,S); sv(KL,L); };
   const gid=a=>{ const i=C.ayat.indexOf(a); return i; };
@@ -26,6 +25,9 @@ const Himma=(()=>{
     const t=today(), D0=day(t); if(L[i]!==t){ D0.a++; D0.l+=letters(a.u); } L[i]=t;
     const pg=C.pageOf(a); if(!D0.p.includes(pg)) D0.p.push(pg);
     save(); newBadges(); chip(); wirdAyah(i,a,red); if(window.Hasad) Hasad.ayah(i,a,errs); }catch(e){ console.warn(e); } }
+  // «أصبتُ» and its undo: df red marks fewer or more on this ayah. The wirds of today that counted it, and its colour, follow
+  function redo(a,df,errs,at){ const i=gid(a), t=today(); if(i<0||!df||L[i]!==t||!errs&&!(at&&dayNo(at)===t)) return; const red=errs?errs.filter(e=>e.sev==='red').length:C.marks?C.marks(a).length:0, yel=errs?errs.length-red:0;
+    S.m=S.m.slice(0,i)+(red>=2?'r':red===1?'o':yel?'y':'g')+S.m.slice(i+1); save(); let ch=0; G.forEach(g=>{ const d=g.dz; if(!d||d.k!==pkey(g)||!sameRiw(g)||!d.ai.includes(i)) return; d.e=Math.max(0,Math.min(d.w,d.e+df)); ch=1; }); if(ch){ saveG(); bar(); } }
   // ---------- time spent reciting ----------
   let t0=0, flushT=0;
   function on(){ if(window.Hasad) Hasad.on(); t0=Date.now(); clearInterval(flushT); flushT=setInterval(flush,30000); }
@@ -48,7 +50,7 @@ const Himma=(()=>{
   function filter(errs){ if(!FB.det) return []; return FB.har?errs:errs.filter(e=>e.kind!=='haraka'); }
 
   // ---------- streaks and stats ----------
-  const active=n=>{ const d=S.d[n]; return !!(d&&(d.a>0||d.t>=60)); };
+  const active=n=>{ const d=S.d[n]; return !!(d&&d.a>0); };   // a day of recitation has an ayah in it: the button left on in silence is none
   function streak(){ let n=today(), c=0; if(!active(n)) n--; while(active(n)){ c++; n--; } if(c>(S.best||0)){ S.best=c; save(); } return c; }
   function totals(){ let t=0,a=0,l=0,days=0; for(const k in S.d){ const d=S.d[k]; t+=d.t; a+=d.a; l+=d.l; if(active(+k)) days++; } let seen=0; for(const v of L) if(v) seen++;
     const m={g:0,y:0,o:0,r:0}; for(const ch of S.m) if(m[ch]!=null) m[ch]++; return {t,a,l,days,seen,m}; }
@@ -66,7 +68,7 @@ const Himma=(()=>{
     return '<i class="hmStrip" style="background:linear-gradient(to left,'+seg.join(',')+')"></i>'; }
 
   // ---------- goals (أوراد) ----------
-  let G=ld(KG,[]); const saveG=()=>{ sv(KG,G); if(typeof sync==='function') sync(); }; if(G.some(g=>!g.id)){ G.forEach(g=>{ if(!g.id) g.id=Math.random().toString(36).slice(2,9); }); sv(KG,G); }
+  let G=ld(KG,[]); if(!Array.isArray(G)) G=[]; const saveG=()=>{ sv(KG,G); if(typeof sync==='function') sync(); }; if(G.some(g=>!g.id)){ G.forEach(g=>{ if(!g.id) g.id=Math.random().toString(36).slice(2,9); }); sv(KG,G); }
   // ---------- a wird or khatma in a chosen qira'a, riwaya and tariq; each keeps its own last page ----------
   const KC='mus.hmCur'; let CUR=(()=>{ try{ return localStorage.getItem(KC)||''; }catch(e){ return ''; } })();
   const setCur=id=>{ CUR=id||''; try{ if(CUR) localStorage.setItem(KC,CUR); else localStorage.removeItem(KC); }catch(e){} bar(); };
@@ -144,7 +146,7 @@ const Himma=(()=>{
     const miss=[]; for(let p=lo;p<=hi;p++) if(!V.includes(p)) miss.push(p); const done=Math.max(0,d.t-miss.length);   // only today's own pages: one recited after them never stands for one that is missing among them
     let nx=lo; while(nx<r[1]&&V.includes(nx)) nx++;
     const sil=d.sp.filter(p=>p>=lo&&p<=hi&&!V.includes(p)).length;
-    return {t:d.t,done,pct:Math.floor(100*done/d.t),lo,hi,nx,miss,sil,acc:d.w?Math.max(0,Math.round(100*(1-d.e/d.w))):-1,err:d.e,w:d.w}; }
+    return {t:d.t,done,pct:Math.floor(100*done/d.t),lo,hi,nx,miss,sil,acc:d.w?Math.max(0,Math.floor(100*(d.w-d.e)/d.w+1e-9)):-1,err:d.e,w:d.w}; }
   function wirdAyah(i,a,red){ const wc=a.u.split(' ').length; let ch=0; { const g=curG(), r=g&&pgRange(g), p=pgI(i); if(r&&sameRiw(g)&&p>=r[0]&&p<=r[1]) setPos(g,p,r); }
     G.forEach(g=>{ if(!dueToday(g)||!sameRiw(g)) return; const [x,y]=range(g.kind,g.from,g.to); if(i<x||i>y) return; const d=dz(g); if(!d) return;
       if(!d.ai.includes(i)) d.ai.push(i); d.w+=wc; d.e+=red; ch=1;
@@ -160,6 +162,7 @@ const Himma=(()=>{
   const WN=(n,one,two,few,many)=>{ const m=n%100; return n===1?one:n===2?two:ARn(n)+' '+(m>=3&&m<=10?few:m>10?many:many.replace(/ًا$/,'')); };
   const pgN=n=>n===1?'صفحة واحدة':n===2?'صفحتان':n%100>=3&&n%100<=10?ARn(n)+' صفحات':ARn(n)+' صفحة';
   const pgOf=n=>n===1?'صفحة':n===2?'صفحتين':n%100>=3&&n%100<=10?ARn(n)+' صفحات':ARn(n)+' صفحة';
+  const silN=n=>n===1?'ولا تُحسب حتى تُسمِّعها':n===2?'ولا تُحسبان حتى تُسمِّعهما':'ولا تُحسب حتى تُسمِّعها';
   const errN=n=>!n?'بلا أخطاء':n===1?'خطأ واحد':n===2?'خطآن':n%100>=3&&n%100<=10?ARn(n)+' أخطاء':ARn(n)+(n%100>10?' خطأً':' خطأ');
   const fromTo=(a,b)=>a>=b?'صفحة '+ARn(a):'من صفحة '+ARn(a)+' إلى '+ARn(b);
   // what is left of today, by its own pages: one run of pages, or two or three named one by one, or the first of many
@@ -176,7 +179,7 @@ const Himma=(()=>{
   function five(T){ const n=T.t/5; return '<span class="hm5">'+['الفجر','الظهر','العصر','المغرب','العشاء'].map((x,i)=>'<i'+(T.done>=n*(i+1)-1e-6?' class="on"':'')+'>'+x+'</i>').join('')+'</span>'; }
   function todayCard(){ const L=G.filter(g=>dueToday(g)).map(g=>[g,todayOf(g)]).filter(x=>x[1]); const Z=window.Hifz?Hifz.due():[]; if(!L.length&&!Z.length) return ''; let h='<h3>وِرد اليوم</h3>';
     L.forEach(([g,T])=>{ h+='<div class="hmGoal"><button class="hmGo hmTdGo" data-hmtd="'+g.id+'" title="'+E(doneLine(T))+'"><b><span>'+E(wName(g))+'</span><em>'+ARn(T.pct)+'٪'+(T.acc>=0?'، الصحة '+ARn(T.acc)+'٪':'')+'</em></b><span class="hmQ">'+E(leftShort(g,T))+'</span>'+(g.per===5?five(T):'<span class="hmBar"><i style="width:'+T.pct+'%"></i></span>')
-      +(T.sil?'<span class="small hmSil">قرأتَ دون تسميع '+pgOf(T.sil)+'، ولا تُحسب حتى تُسمَّع.</span>':'')+'</button>'
+      +(T.sil?'<span class="small hmSil">قرأتَ دون تسميع '+pgOf(T.sil)+'، '+silN(T.sil)+'.</span>':'')+'</button>'
       +(T.err?'<button class="hmErr" data-hmerr="1">اعرض الأخطاء</button>':'')+'</div>'; });
     Z.forEach(z=>{ h+='<div class="hmGoal"><button class="hmGo hmTdGo" data-hmhz="'+E(z.id)+'"><b><span>'+E(z.name)+'</span><em>'+(z.done?'تمّت ✓':'')+'</em></b><span class="hmQ">'+E(z.txt)+'</span></button></div>'; });
     if(!L.length) return h+'<p class="small">تُحسب حصة الحفظ وحدها إذا سمّعتَها والنص مخفي.</p>';
@@ -213,7 +216,7 @@ const Himma=(()=>{
     return h+'</div>'; }
   // the same words as the Android notification
   function msgs(slot,test){ const out=[]; G.forEach(g=>{ if(NT.off[g.id]) return; const T=todayOf(g); if(!T||T.done>=T.t) return;
-      out.push({id:g.id,title:wName(g),body:(slot==='pm'?'لم يكتمل وِرد اليوم بعد. ':'')+leftLine(g,T)+(T.done?' '+doneLine(T)+'.':'')+(T.sil?' وقرأتَ '+pgOf(T.sil)+' دون تسميع، ولا تُحسب حتى تُسمِّعها.':'')}); });
+      out.push({id:g.id,title:wName(g),body:(slot==='pm'?'لم يكتمل وِرد اليوم بعد. ':'')+leftLine(g,T)+(T.done?' '+doneLine(T)+'.':'')+(T.sil?' وقرأتَ '+pgOf(T.sil)+' دون تسميع، '+silN(T.sil)+'.':'')}); });
     if(test&&!out.length) out.push({id:'t',title:'وِردي',body:'لا وِرد باقٍ عليك اليوم. بارك الله فيك.'}); return out; }
   async function webShow(slot,test){ let sent=0; if(!('Notification' in window)||Notification.permission!=='granted') return 0; const M=msgs(slot,test);
     let reg=null; try{ reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration(); }catch(e){}
@@ -409,7 +412,7 @@ const Himma=(()=>{
     const d=document.getElementById('hmD'); if(d&&d.open) d.close(); setCur(g.id); const A=C.ayat[a];
     if(hasPos(g)){ C.go(g.pos); say('تابع '+(g.ser?serName(g):g.name)+' من صفحة '+ARn(g.pos)+'.'); return; }
     if(g.ser){ C.go(1); say(serName(g)+'، '+tqName(g.riw)+'. تبدأ من سورة الفاتحة.'); return; }
-    C.select(A); C.go(C.pageOf(A)); say(g.rec?'ابدأ التسميع من هنا. وفي نتيجة التسميع تسمع تلاوتك بجوار تلاوة '+(SHEIKH[g.rec]||'الشيخ')+'.':'وِردك يبدأ من هنا: سورة '+C.D.names[A.s-1]+'، الآية '+ARn(A.a)+'.'); }
+    C.select(A); C.go(C.pageOf(A)); say(g.rec?'ابدأ التسميع من هنا. وفي نتيجة التسميع تسمع تلاوتك بجوار تلاوة '+(SHEIKH[g.rec]||'الشيخ')+'.':'وِردك يبدأ من هنا: سورة '+C.D.names[A.s-1]+'، الآية '+ARn(window.MushafCtx&&MushafCtx.num?MushafCtx.num(A):A.a)+'.'); }
 
   document.addEventListener('click',ev=>{ const y=ev.target.closest&&ev.target.closest('[data-hmcur]'); if(!y) return; const k=y.dataset.hmcur, g=(k==='next'||k==='fin')&&SER&&SER.at?serGoal(SER.at):curG();
     if(k==='end'){ setCur(''); if($('hmD')&&$('hmD').open) render(); } else if(k==='back'&&g) startGoal(g); else if(k==='open') open('w');
@@ -457,6 +460,8 @@ const Himma=(()=>{
     try{ const u=new URL(location.href), w=u.searchParams.get('wird'); if(w&&/^[a-z0-9]{1,16}$/.test(w)){ u.searchParams.delete('wird'); history.replaceState(null,'',u.pathname+u.search+u.hash); setTimeout(()=>goWird(w),1500); } }catch(e){}
     // test hook: ?wsim=67:1-67:12,2 counts those ayat as recited now, the first 2 with one red mistake each
     try{ const ws=new URL(location.href).searchParams.get('wsim'), m=ws&&/^(\d+):(\d+)-(\d+):(\d+)(?:,(\d+))?$/.exec(ws); if(m) setTimeout(()=>{ const f=C.ayat.findIndex(a=>a.s==+m[1]&&a.a==+m[2]), t=C.ayat.findIndex(a=>a.s==+m[3]&&a.a==+m[4]); let red=+(m[5]||0); if(f>=0) for(let i=f;i<=t;i++) ayah(C.ayat[i],red-->0?[{sev:'red'}]:[]); },3000); }catch(e){}
-    document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ bar(); sync(); } }); }
-  return {ayah,on,off,mistake,warm,filter,open,init,strip,range,chip,COL,onPage,goWird,ntfChanged,meta:metaP,todayOf:id=>todayOf(G.find(g=>g.id===id))};
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ bar(); sync(); } });
+    // the program open twice: what the other one saved is read again, so that neither wipes the other's days and wirds
+    addEventListener('storage',e=>{ const k=e.key; if(k===KS) rdS(); else if(k===KL) rdL(); else if(k===KG){ G=ld(KG,[]); if(!Array.isArray(G)) G=[]; } else return; chip(); bar(); }); }
+  return {ayah,redo,det:()=>!!FB.det,har:()=>!!FB.har,on,off,mistake,warm,filter,open,init,strip,range,chip,COL,onPage,goWird,ntfChanged,meta:metaP,todayOf:id=>todayOf(G.find(g=>g.id===id))};
 })();
