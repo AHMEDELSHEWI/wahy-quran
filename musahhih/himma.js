@@ -285,7 +285,7 @@ const Himma=(()=>{
     if(!fresh.length) return; S.bad=[...got]; save(); const t=document.getElementById('hmToast'); if(!t) return; t.innerHTML='<b>وسام جديد: '+E(fresh[0][0])+'</b><br>'+E(fresh[0][1])+'. بارك الله فيك.'; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,5000); }
 
   // ---------- the little streak chip on the bar ----------
-  function chip(){ const b=document.getElementById('hmBtn'); if(!b) return; const s=streak(), st=window.Hasad?Hasad.mark():''; b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.2-1.4-5-1.8-8-1.4v8.6c3-.4 5.8 0 8 1.4 2.2-1.4 5-1.8 8-1.4V5.6c-3-.4-5.8 0-8 1.4z"/><path d="M12 7v8.6"/><path d="M6 21l6-5.4 6 5.4"/></svg> '+'<span>'+(st||'وِردي')+'</span>'+(s?'<em class="bd g" title="أيام متتالية">'+ARn(s)+'</em>':''); }
+  function chip(){ const b=document.getElementById('hmBtn'); if(!b) return; const s=streak(), st=window.Hasad?Hasad.mark():''; b.innerHTML=Rmz.svg('rehal')+'<span>'+(st||'وِردي')+'</span>'+(s?'<em class="bd g" title="أيام متتالية">'+ARn(s)+'</em>':''); }
 
   // ---------- the panel ----------
   let tab='w';
@@ -295,8 +295,9 @@ const Himma=(()=>{
     b.innerHTML=tab==='w'?wird():tab==='n'?activity():tab==='b'?badges():family(); b.classList.remove('one','hmF'); if(tab!=='b') fold(b); }
   // his rule (Dec 21): nothing to scroll. Each heading with what stands under it is one line that opens in place; an opened part stands alone
   // («رجوع» brings the others back). On the first tab today's wird is open from the start with the others listed under it.
+  const SIC={'وِرد اليوم':'dawn','أورادي':'rehal','وِرد جديد':'plan','خطط جاهزة':'plan','ختمات القراءات':'khatma','ترتيب ختمات القراءات':'khatma','تنبيهات الوِرد':'bell','إتقانك':'target','إحصاءات':'gauge','المداومة':'steady','أداء الأسبوع':'harvest','السور':'index','نصيبك من المصحف':'mushaf','طلابي':'people','شارك حصادك الأسبوعي':'sharing'};
   let SEC={}; function fold(b){ let cur=null, n=0; for(const k of [...b.children]){ const h=k.tagName==='H3'?k:k.classList.contains('hmSer')?k.querySelector('h3'):null;
-      if(h){ const nm=h.textContent.trim(); cur=document.createElement('details'); cur.className='hmSec'; cur.dataset.k=nm; const s=document.createElement('summary'); s.textContent=nm; cur.append(s); b.insertBefore(cur,k); h.remove(); if(k!==h) cur.append(k); n++; }
+      if(h){ const nm=h.textContent.trim(); cur=document.createElement('details'); cur.className='hmSec'; cur.dataset.k=nm; const s=document.createElement('summary'); s.innerHTML=Rmz.svg(SIC[nm]||'star',null,22)+'<span>'+E(nm)+'</span>'; cur.append(s); b.insertBefore(cur,k); h.remove(); if(k!==h) cur.append(k); n++; }
       else if(cur) cur.append(k); }
     const L=[...b.querySelectorAll(':scope>.hmSec')], day=L[0]&&/^(وِرد اليوم|نصيبك من المصحف|طلابي)$/.test(L[0].dataset.k)?L[0]:null, want=SEC[tab]&&L.find(x=>x.dataset.k===SEC[tab]);
     const set=x=>{ L.forEach(y=>{ y.open=x?y===x:y===day; }); b.classList.toggle('one',!!x&&x!==day); SEC[tab]=x?x.dataset.k:''; };
@@ -393,7 +394,7 @@ const Himma=(()=>{
     h+='<div class="hmHadith">«من قرأ حرفًا من كتاب الله فله به حسنة، والحسنة بعشر أمثالها»<small>سنن الترمذي (٢٩١٠)، وقال: حسن صحيح غريب من هذا الوجه</small></div>';
     h+='<h3>إتقانك</h3><div class="hmLeg"><span><i style="background:'+COL.g+'"></i>متقن '+ARn(T.m.g)+'</span><span><i style="background:'+COL.y+'"></i>للمراجعة '+ARn(T.m.y)+'</span><span><i style="background:'+COL.o+'"></i>خطأ واحد '+ARn(T.m.o)+'</span><span><i style="background:'+COL.r+'"></i>أكثر من خطأ '+ARn(T.m.r)+'</span></div><div class="small">ألوان كل سورة وجزء وحزب تراها في الفهرس.</div><div class="hmRow"><button class="main" data-hmerr="1">اعرض أخطائي</button></div>';
     return h; }
-  function badges(){ const got=new Set(S.bad||[]); return '<p class="small">تُمنح الأوسمة على أعمال حقيقية في التسميع.</p><div class="hmBadges">'+BAD.map(([id,nm,why])=>'<div class="'+(got.has(id)?'on':'')+'"><i>'+(got.has(id)?'★':'☆')+'</i><b>'+E(nm)+'</b><small>'+E(why)+'</small></div>').join('')+'</div>'; }
+  function badges(){ const got=new Set(S.bad||[]); return '<p class="small">تُمنح الأوسمة على أعمال حقيقية في التسميع.</p><div class="hmBadges">'+BAD.map(([id,nm,why])=>'<div class="'+(got.has(id)?'on':'')+'"><i>'+Rmz.svg('medal',null,30)+'</i><b>'+E(nm)+'</b><small>'+E(why)+'</small></div>').join('')+'</div>'; }
   function family(){ const T=totals(), s=streak(); let wk=0, wa=0; for(let k=0;k<7;k++){ const d=S.d[today()-k]; if(d){ wk+=d.t; wa+=d.a; } }
     const long=n=>{ const h=Math.floor(n/3600), m=Math.floor(n%3600/60); return [h?WN(h,'ساعة واحدة','ساعتين','ساعات','ساعة'):'',m?WN(m,'دقيقة واحدة','دقيقتين','دقائق','دقيقة'):''].filter(Boolean).join(' و'); };
     const msg='حصاد أسبوعي مع القرآن: '+(wa?'سمّعتُ '+WN(wa,'آية واحدة','آيتين','آيات','آية')+(wk>=60?' في '+long(wk):''):'لم أسمِّع هذا الأسبوع بعد')+(s?'، ومداومتي '+WN(s,'يوم واحد','يومان','أيام','يومًا'):'')+'. «خيركم من تعلّم القرآن وعلّمه». شاركوني وِردكم.';
