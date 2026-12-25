@@ -1,0 +1,8 @@
+shubab old state {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"shuba"}
+shubab old REDS {"sounds":6236}
+shubab old {"said":74,"shown":74,"unread":[],"early":[],"missed":[],"d50":0.44,"d90":0.73,"d99":3.02,"gone":0}
+shubab old pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"shuba"}
+shubab new state {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"shuba"}
+shubab new REDS {"sounds":6236}
+shubab new {"said":74,"shown":74,"unread":[],"early":[],"missed":[],"d50":0.42,"d90":0.71,"d99":2.96,"gone":0}
+shubab new pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"shuba"}
