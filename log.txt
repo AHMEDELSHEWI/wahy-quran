@@ -1,0 +1,9 @@
+FAIL index {"id":"idx","box":[8,640],"over":["idxBody +8976"],"cut":[],"out":[],"small":0}
+ok   index j {"id":"idx","box":[213,640],"over":[],"cut":[],"out":[],"small":0}
+ok   index h {"id":"idx","box":[65,640],"over":[],"cut":[],"out":[],"small":0}
+ok   index p {"id":"idx","box":[341,640],"over":[],"cut":[],"out":[],"small":0}
+FAIL jam top {"id":"jamD","box":[0,640],"over":["jamD +1544"],"cut":[],"out":[],"small":80}
+FAIL jam tools {"id":"jamD","box":[0,640],"over":["jamD +1544"],"cut":[],"out":[],"small":80}
+ok   jam sections {"id":"jamD","box":[0,640],"over":[],"cut":[],"out":[],"small":0}
+errors: none
+FAILED: 3 of 7
