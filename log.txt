@@ -1,0 +1,45 @@
+07:16:16 API 34 14 webview 113.0.5672.136
+07:16:16 install 35 Performing Streamed Install
+Success
+07:16:23   ok   app 35 opens 
+07:16:26   ok   no app message while there is none 
+07:16:35   ok   old app: message "تحديث جديد للتطبيقثبِّت الآنلاحقًا"
+07:16:48 finger on ثبِّت الآن
+07:16:54 after press closed com.android.settings/.spa.SpaActivity
+07:16:59 after the permission com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity pid 5055
+07:17:04 Android asks: com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity Update
+07:17:06   ok   35 -> 36 put in 36
+07:17:20 line ثُبِّتت النسخة ٣٦ من التطبيق.
+07:17:20   ok   data and page kept 36 ["150","yes",150]
+07:17:20 quietState yes
+07:17:20   ok   brought silently 
+07:17:23   ok   message 
+07:17:24 says يُثبَّت التحديث الآن. إن أُغلق البرنامج فافتحه من جديد.
+07:17:26   ok   36 -> 37 with no question [138,37]
+07:17:32 opens by itself? com.google.android.apps.nexuslauncher/.NexusLauncherActivity pid 6437
+07:17:38 line ثُبِّتت النسخة ٣٧ من التطبيق.
+07:17:38   ok   data and page kept 37 ["150","yes",150]
+07:17:43   ok   message 
+07:17:44   ok   put off 
+07:17:49   ok   dark screen: nothing planned 
+07:17:58   ok   a window open in the program: nothing planned 
+Warning: Activity not started, its current task has been brought to the front
+07:18:05   FAIL left: planned 
+Warning: Activity not started, its current task has been brought to the front
+07:18:08   ok   back: not planned any more 
+07:18:08   ok   not asked again at opening 
+07:23:25   ok   37 -> 38 by itself [316295,38]
+07:23:30 line ثُبِّتت النسخة ٣٨ من التطبيق.
+07:23:30   ok   data and page kept 38 ["150","yes",150]
+07:23:48   ok   another key refused [38,"يُثبَّت التحديث الآن. إن أُغلق البرنامج فافتحه من جديد."]
+07:24:09   ok   an older file under a newer number refused [38,"39","تحديث جديد للتطبيقثبِّت الآنلاحقًا"]
+07:24:15   ok   data and page kept offline ["150","yes",150]
+07:24:16 bar offline تحديث جديد للتطبيقثبِّت الآنلاحقًا
+07:24:16 page errors EXC TypeError: Failed to update a ServiceWorker for scope ('http://localhost:8123/wahy-quran/musahhih/') with script ('http://localhost:8123/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script.
+07:24:16 crashes none
+07:24:16 FAILED: 1
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 30375 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
