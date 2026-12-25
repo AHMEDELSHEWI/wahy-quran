@@ -1,0 +1,16 @@
+qalunb new state {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"qalun"}
+qalunb new RESULT "natD: هذه التلاوة السابقة الصفحات الجلسات سورة البقرة، ٦ إلى ١٢ ١٠٠٪ ؟ ١ لم أتبيّن ؟ لا خطأ مؤكَّدًا ولم أتبيّن موضعًا واحدًا. راجِعها مع الشيخ ٦ ٧ ٨ ٩ ١٠ ١١ ١٢ قراءتك الشيخ"
+qalunb new SAY []
+qalunb new REDS {"sounds":6236}
+qalunb new {"said":74,"shown":74,"unread":[],"early":[],"missed":[],"d50":0.33,"d90":1.05,"d99":2.37,"gone":0}
+qalunb new SOUND []
+qalunb new RED [first,gone] {}
+qalunb new pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"qalun"}
+shubab new state {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"shuba"}
+shubab new RESULT "natD: هذه التلاوة السابقة الصفحات الجلسات سورة البقرة، ٦ إلى ١٢ ١٠٠٪ لا أخطاء، بارك الله فيك سورة البقرة، ٦ إلى ١٢ ٦ ٧ ٨ ٩ ١٠ ١١ ١٢ قراءتك الشيخ"
+shubab new SAY []
+shubab new REDS {"sounds":6236}
+shubab new {"said":74,"shown":74,"unread":[],"early":[],"missed":[],"d50":0.32,"d90":0.47,"d99":2.52,"gone":0}
+shubab new SOUND []
+shubab new RED [first,gone] {}
+shubab new pages [] end {"page":3,"view":"imgriw","hidden":true,"wm":true,"bad":[1],"live":false,"riw":"shuba"}
