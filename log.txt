@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+ok shuba {} 206>530 رواية شعبة red 0 shuba!
+ok warsh {"badal":"tul","yaa":"fath"} 261>656 ورش (الأزرق)، طول البدل مع الفتح red 19 warsh-f1!
+ok qalun {"munfasil":"qasr","silah":"silah"} 246>742 قالون، قصر المنفصل وصلة الميم red 0 qalun-ql!
+ok hafs {"munfasil":"qasr_rawda"} 244>440 حفص، قصر المنفصل من روضة المعدَّل red 0 hafs-r!
+ok susi {} 1107>1779 السوسي عن أبي عمرو، قصر المنفصل red 11 susi-q!
+ok hisham {} 265>762 هشام عن ابن عامر، توسط المنفصل red 0 hisham-t!
+ok khalaf_an_hamza {"sakt":"tark"} 351>745 خلف عن حمزة، ترك السكت على المفصول red 5 khalaf_an_hamza-n!
+ok duri_kisai {} 292>757 رواية الدوري عن الكسائي red 5 duri_kisai!
+ok ruways {"munfasil":"tawassut"} 269>667 رويس عن يعقوب، توسط المنفصل red 0 ruways-t!
+now openings 126 not the same 0 []
