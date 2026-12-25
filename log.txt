@@ -1,0 +1,41 @@
+engine there 1493
+
+hafs|ea:Husary_128kbps:2:255-255|2:255|shot
+  ok   riwaya "hafs"
+  ok   the panel needs no scrolling 
+  took 19.5 s for 60.8 s speed 0.04192909850589385 {
+  sec: 60.75733333333333,
+  ms: 14315.800000000003,
+  found: 0,
+  whole: false
+} at first track 261 page 42
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 61, 1022210, 'audio/x-m4a' ]
+
+hafs|ea:Minshawy_Murattal_128kbps:36:33-40|36:33-40
+  ok   riwaya "hafs"
+  took 26.2 s for 99.8 s speed 0.04106223193627076 {
+  sec: 99.81866666666666,
+  ms: 21266.90000000001,
+  found: 0,
+  whole: false
+} at first track 3737 page 442
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 100, 1626347, 'audio/x-m4a' ]
+
+hafs|ea:Husary_128kbps:78:1-10:0:1.1|78:1-10
+  ok   riwaya "hafs"
+  took 23.6 s for 72.5 s speed 0.045430740271642574 { sec: 72.512, ms: 18523.399999999994, found: 0, whole: false } at first track 5672 page 582
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 73, 1186923, 'audio/x-m4a' ]
+
+FAILED: 0
