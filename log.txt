@@ -1,0 +1,14 @@
+engine there 1844
+
+hafs|ea:Minshawy_Murattal_128kbps:36:1-20|36:1-20|mid=6,shot
+  ok   riwaya "hafs"
+  ok   the panel needs no scrolling 
+  ok   the result so far opens 
+  took 96.5 s for 218.0 s speed 0.07370671202546489 { sec: 217.96266666666665, ms: 87602.9, found: 0, whole: false } at first track 3706 page 440
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 218, 3540618, 'audio/x-m4a' ]
+
+FAILED: 0
