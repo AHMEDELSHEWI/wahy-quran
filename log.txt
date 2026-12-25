@@ -1,0 +1,4 @@
+RESULT arc {"open":[2662,1755],"turnQuick":4,"turn":"1 max 2","fast":"13 max 957","jump":[14,1755],"again":[9,1755],"anew":[646,1755]}
+RESULT reader {"open":[2172,926],"turnQuick":2,"turn":"2 max 2419","fast":"228 max 412","jump":[833,926],"again":[11,926],"anew":[629,926]}
+RESULT jam {"open":[938,1040],"turnQuick":1,"turn":"1 max 16","fast":"1 max 13","jump":[689,1040],"again":[11,2079],"anew":[42,2079]}
+
