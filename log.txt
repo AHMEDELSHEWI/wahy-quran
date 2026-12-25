@@ -1,0 +1,20 @@
+size 384x785 page 150 حفص ١٤٠٥
+✓ bars
+✓ mus sheet [musD 594/594]
+✓ search
+✗ step search stopped: InvalidStateError: Failed to set the 'value' property on 'HTMLInputElement': This input element accepts a filename, which may only be programmatically set to the empty string.     at async http://127.0.0.1:8099/walk.html?w=384&h=785&page=150&steps=bars,mus,search,dock:68:102
+✓ dock hmBtn [hmD 293/293]
+✓   hmBtn › الأوراد [hmD 293/293]
+✓   hmBtn › الحصاد [hmD 557/557]
+✓   hmBtn › الأوسمة [hmD 649/649]
+✓   hmBtn › طلابي وأسرتي [hmD 364/364]
+✓   hmBtn › خطط جاهزة [hmD 305/305]
+✓   hmBtn › ختمات القراءات [hmD 305/305]
+✓   hmBtn › تنبيهات الوِرد [hmD 305/305]
+✓ dock logBtn [natD 785/785]
+✓   logBtn › هذه التلاوة [natD 785/785]
+✓   logBtn › السابقة [natD 785/785]
+✓   logBtn › الصفحات [natD 785/785]
+✓   logBtn › الجلسات [natD 785/785]
+END
+FAILED: see above
