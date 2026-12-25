@@ -1,27 +1,76 @@
 {
-"z": 41,
-"out": "lab-hams-a2",
+"z": "43",
+"out": "lab-hams-e3",
 "jobs": [
 {
-"tag": "agree",
+"tag": "per",
+"i": 0,
+"n": 2,
+"pre": "bash hams/new.sh lab-hams-r2b keep",
+"cmd": "node hams/per.js"
+},
+{
+"tag": "per",
+"i": 1,
+"n": 2,
+"pre": "bash hams/new.sh lab-hams-r2b ",
+"cmd": "node hams/per.js"
+},
+{
+"tag": "live",
+"i": 0,
+"n": 2,
+"pre": "bash hams/new.sh lab-hams-r2b ",
+"cmd": "ROUTE=1 CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "live",
+"i": 1,
+"n": 2,
+"pre": "bash hams/new.sh lab-hams-r2b ",
+"cmd": "ROUTE=1 CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "norm",
 "i": 0,
 "n": 3,
-"pre": "bash hams/new.sh lab-hams-r1",
-"cmd": "node hams/agree.js"
+"pre": "bash hams/new.sh lab-hams-r2b ",
+"cmd": "ROUTE=1 CFG=hams/norm.json node -r ./hams/cond.js engine-lab/live.js"
 },
 {
-"tag": "agree",
+"tag": "norm",
 "i": 1,
 "n": 3,
-"pre": "bash hams/new.sh lab-hams-r1",
-"cmd": "node hams/agree.js"
+"pre": "bash hams/new.sh lab-hams-r2b ",
+"cmd": "ROUTE=1 CFG=hams/norm.json node -r ./hams/cond.js engine-lab/live.js"
 },
 {
-"tag": "agree",
+"tag": "norm",
 "i": 2,
 "n": 3,
-"pre": "bash hams/new.sh lab-hams-r1",
-"cmd": "node hams/agree.js"
+"pre": "bash hams/new.sh lab-hams-r2b ",
+"cmd": "ROUTE=1 CFG=hams/norm.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "whis",
+"i": 0,
+"n": 3,
+"pre": "bash hams/new.sh lab-hams-r2b ",
+"cmd": "ROUTE=1 CFGF=whis.json node -r ./hams/cond.js haraka/live.js"
+},
+{
+"tag": "whis",
+"i": 1,
+"n": 3,
+"pre": "bash hams/new.sh lab-hams-r2b ",
+"cmd": "ROUTE=1 CFGF=whis.json node -r ./hams/cond.js haraka/live.js"
+},
+{
+"tag": "whis",
+"i": 2,
+"n": 3,
+"pre": "bash hams/new.sh lab-hams-r2b ",
+"cmd": "ROUTE=1 CFGF=whis.json node -r ./hams/cond.js haraka/live.js"
 }
 ]
 }

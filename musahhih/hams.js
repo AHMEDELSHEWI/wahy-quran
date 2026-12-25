@@ -13,11 +13,13 @@
   // how far the sound stands above what is behind it, in dB: the loud moments against the quiet ones (d: 80 bands x T moments, as the engines are given it, 0.4 s of nothing at both ends)
   function above(d, T) { const e = []; for (let t = 42; t < T - 42; t += 2) { let s = 0; for (let m = 4; m < 60; m += 2) s += d[m * T + t]; e.push(s / 28); } e.sort((x, y) => x - y); return e.length < 20 ? 60 : 40 * (e[Math.floor(e.length * 0.92)] - e[Math.floor(e.length * 0.08)]); }
   // which engine is asked next, and whose answer is followed (runs beside the engines: infer-worker.js)
-  const LOW = 0.84, BACK = 0.92;
-  function router() { let L = [], N = 0, n = 0; const st = { ear: false, wh: false, like: 1, p: 0 };
-    return { st, fresh() { L = []; N = n = 0; Object.assign(st, { ear: false, wh: false, like: 1, p: 0 }); }, need: () => N < 60 || n++ % 5 === 0 ? 'both' : st.ear ? 'ear' : 'voice',
-      pick(a, b) { if (a && b) { const p = pair(a, b); if (p.k > 3) { L.push([p.k, p.like * p.k, p.n, p.wh * p.n]); let k = 0, l = 0, m = 0, w = 0, i = L.length - 1; for (; i >= 0 && k < 300; i--) { k += L[i][0]; l += L[i][1]; m += L[i][2]; w += L[i][3]; } L = L.slice(i + 1); N = k;
-            st.like = l / k; st.p = m ? w / m : 0; st.wh = st.p > (st.wh ? 0.4 : 0.6); st.ear = st.wh || st.like < (st.ear ? BACK : LOW); } }
+  // He leaves the first engine for a whisper, or where the two part and the sound does not stand clear of what is behind it; a learner's slips also part them a
+  // little (the second is quicker to hear the verse as it should be), so in a clear place much more is asked
+  const LOW = 0.8, CLEAR = 0.68, BACK = 0.09;
+  function router() { let L = [], N = 0, n = 0; const st = { ear: false, wh: false, like: 1, p: 0, ab: 60 };
+    return { st, fresh() { L = []; N = n = 0; Object.assign(st, { ear: false, wh: false, like: 1, p: 0, ab: 60 }); }, need: () => N < 80 || n++ % 5 === 0 ? 'both' : st.ear ? 'ear' : 'voice',
+      pick(a, b, d, T) { if (a && b) { const p = pair(a, b); if (p.k > 3) { L.push([p.k, p.like * p.k, p.n, p.wh * p.n, above(d, T) * p.k]); let k = 0, l = 0, m = 0, w = 0, q = 0, i = L.length - 1; for (; i >= 0 && k < 300; i--) { k += L[i][0]; l += L[i][1]; m += L[i][2]; w += L[i][3]; q += L[i][4]; } L = L.slice(i + 1); N = k;
+            st.like = l / k; st.ab = q / k; st.p = m ? w / m : 0; st.wh = st.p > (st.wh ? 0.4 : 0.6); const lim = (st.ab > 26 ? CLEAR : LOW) - (k < 120 ? 0.08 : 0) + (st.ear ? BACK : 0); st.ear = st.wh || st.like < lim; } }
         return st.ear ? b || a : a || b; } }; }
   if (typeof document === 'undefined') { W.Hams = { pair, router, above }; return; }
 
