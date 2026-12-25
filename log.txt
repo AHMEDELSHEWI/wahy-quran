@@ -1,0 +1,49 @@
+200 56239174 https://archive.org/download/krusalafysiar_gmail_20150224/%D
+xml 53702904 <?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE DjVuXML>
+<DjVuXML>
+ <BODY>
+  <OBJECT data="file://localhost/var/tmp/autoclean/derive/krusalafysiar_gmail_20150224/%D8%AA%D9%8A%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B7%D8%A8%D8%B9%D8%A9%20%D9%85%D8%A4%D8%B3%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B1%D8%B3%D8%A7%D9%84%D8%A9.djvu" type="image/x.djvu" usemap="تيسير الكريم الرحمن طبعة مؤسسة الرسالة_0000.djvu" width="2742" height="3880">
+   <PARAM name="PAGE" value="تيسير الكريم الرحمن طبعة مؤسسة الرسالة_0000.djvu"/>
+   <PARAM name="DPI" value="300"/>
+   <HIDDENTEXT>
+    <PAGECOLUMN>
+     <REGION>
+      <PARAGRAPH>
+       <LINE>
+        <WORD coords="900,1854,916,1842" x-confidence="8">ك</WORD>
+       </LINE>
+      </PARAGRAPH>
+     </REGION>
+    </PAGECOLUMN>
+    <PAGECOLUMN>
+     <REGION>
+      <PARAGRAPH>
+       <LINE>
+        <WORD coords="1538,2753,1541,2751" x-confidence="0">)</WORD>
+        <WORD coords="1317,2846,1479,2750" x-confidence="42">رار</WORD>
+        <WORD coords="1245,2849,1291,2750" x-confidence="42">رم</WORD>
+        <WORD coords="1142,2856,1216,2754" x-confidence="6">2</WORD>
+        <WORD coords="1038,2837,1107,2746" x-confidence="8">2</WORD>
+        <WORD coords="1037,2874,1141,2746" x-confidence="26">معا</WORD>
+        <WORD coords="809,2874,994,2746" x-confidence="39">الور</WORD>
+       </LINE>
+      </PARAGRAPH>
+     </REGION>
+    </PAGECOLUMN>
+    <PAGECOLUMN>
+     <REGION>
+      <PARAGRAPH>
+       <LI
+pages 976
+text 114
+200 36531403 https://archive.org/download/krusalafysiar_gmail_20150224/%D
+pdf 36531403
+n 976
+0 154
+60 3491
+120 7458
+180 11672
+240 15797
+300 19808
+done 330 [ 0, 167, 949, 493.5, 698.25 ]
