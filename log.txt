@@ -1,0 +1,22 @@
+## four tafsir volumes from the phone opened over the reader, no connection
+2 {"f":"المجلد ٢، صفحة ٣١"}
+3 {"f":"المجلد ٣، صفحة ٣١"}
+4 {"f":"المجلد ٤، صفحة ٣١"}
+5 {"f":"المجلد ٥، صفحة ٣١"}
+151 {"on":true,"title":"مصحف الكويت","pn":"صفحة ١٥١ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+300 {"on":true,"title":"مصحف الكويت","pn":"صفحة ٣٠٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+## app: a book of the library read a little, then no connection
+{"v":true,"a":false,"n":"لا يوجد اتصال الآن، فلا يُفتح من الكتاب إلا الصفحات المحفوظة على جهازك."}
+## asbab after a cut
+no line: تعذَّر تحميل صفحة الكتاب الآن.أعد المحاولة canvases 0
+line back: ريج المحقق في الحاشية. اضغط عليها لتفتح الصفحة كاملة.صفحة ٤٤ canvases 0 asked 2
+an ayah not asked for before: يج المحقق في الحاشية. اضغط عليها لتفتح الصفحة كاملة.صفحة ٢٦٠ canvases 0
+## a kept picture that is damaged, in the book window
+damaged 2 image service fail  1000
+damaged 2 image service ok  500
+## memory after many books
+35 MB, canvases 0 MB
+0 35 MB, canvases 0 MB
+1 35 MB, canvases 0 MB
+2 35 MB, canvases 0 MB
+errors 
