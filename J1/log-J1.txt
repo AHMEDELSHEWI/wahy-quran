@@ -1,0 +1,28 @@
+hk old state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hk old REDS {"sounds":0,"18:104":["ُمْ يَحْ letter يَ>اا","ْ يَحْس letter ح>تُ","يَحْسَبُ letter سَ>رَ","حْسَبُون haraka بُ>ببِ","سَبُونَ tajweed ۥۥ>ۦۦ","َبُونَ أ letter نَ>وَ"]}
+hk old {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.31,"d90":2.07,"d99":4.9,"gone":0}
+hk old SOUND [[23.62,["18:104 7 letter","18:104 7 letter","18:104 7 letter","18:104 7 haraka","18:104 7 tajweed","18:104 7 letter"]]]
+hk old RED [first,gone] {"18:104 7 letter":[23.7,null],"18:104 7 haraka":[23.7,null],"18:104 7 tajweed":[23.7,null]}
+hk old SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":16.1488125} ayah said until 21.5288125 sound after the word [7.47]
+hk old pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hk new state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hk new REDS {"sounds":0,"18:104":["ُمْ يَحْ letter يَ>اا","ْ يَحْس letter ح>تُ","يَحْسَبُ letter سَ>رَ","حْسَبُون haraka بُ>ببِ","سَبُونَ tajweed ۥۥ>ۦۦ","َبُونَ أ letter نَ>وَ"]}
+hk new {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.33,"d90":2.08,"d99":5.38,"gone":0}
+hk new SOUND [[20.38,["18:104 7 letter early"]],[21.32,["18:104 7 letter early","18:104 7 letter early"]],[24.55,["18:104 7 letter","18:104 7 letter early","18:104 7 letter early","18:104 7 haraka","18:104 7 tajweed","18:104 7 letter"]]]
+hk new RED [first,gone] {"18:104 7 letter":[20.46,null],"18:104 7 haraka":[24.56,null],"18:104 7 tajweed":[24.56,null]}
+hk new SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":16.1488125} ayah said until 21.5288125 sound after the word [4.23,5.17,8.4]
+hk new pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hfix old state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hfix old REDS {"sounds":0,"18:104":["ُمْ يَ insert >لَ","ُمْ يَ insert >اا","ُمْ يَ insert >تُ","ُمْ يَ insert >رَ","ُمْ يَ insert >ببِ","ُمْ يَ insert >ۦۦ","ُمْ يَ insert >وَ"]}
+hfix old {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.31,"d90":2.05,"d99":2.49,"gone":0}
+hfix old SOUND [[25.86,["18:104 7 insert","18:104 7 insert","18:104 7 insert","18:104 7 insert","18:104 7 insert","18:104 7 insert","18:104 7 insert"]]]
+hfix old RED [first,gone] {"18:104 7 insert":[25.88,null]}
+hfix old SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":16.1488125} ayah said until 23.4888125 sound after the word [9.71]
+hfix old pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hfix new state {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hfix new REDS {"sounds":0,"18:104":["ُمْ يَ insert >لَ","ُمْ يَ insert >اا","ُمْ يَ insert >تُ","ُمْ يَ insert >رَ","ُمْ يَ insert >ببِ","ُمْ يَ insert >ۦۦ","ُمْ يَ insert >وَ"]}
+hfix new {"said":30,"shown":30,"unread":[],"early":[],"missed":[],"d50":0.35,"d90":2.05,"d99":2.49,"gone":0}
+hfix new SOUND [[25.7,["18:104 7 insert","18:104 7 insert","18:104 7 insert","18:104 7 insert","18:104 7 insert","18:104 7 insert","18:104 7 insert"]]]
+hfix new RED [first,gone] {"18:104 7 insert":[25.78,null]}
+hfix new SLIP {"k":"18:104","w":7,"t0":14.3288125,"t1":16.1488125} ayah said until 23.4888125 sound after the word [9.55]
+hfix new pages [] end {"page":304,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
