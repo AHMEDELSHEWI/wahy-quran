@@ -1,0 +1,6 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+qunbul done 5593 3634
+abu_al_harith done 6527 4844
+khalaf_al_ashir done 7387 6054
+pages 3020 different 0
