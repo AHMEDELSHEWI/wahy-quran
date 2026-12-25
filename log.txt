@@ -1,0 +1,18 @@
+riw-360 riw shuba imgvec
+riw-360 open shuba 2
+riw-360 now hafs; lastErrs kept 3 red marks on the Hafs page [[105,["3"]],[106,["1"]]] open in hafs 0
+riw-360 goErr opens {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":2,"cards":3} سورة الكهف، الآية ١٠٥ | قراءتك yـَٔايَٰتِ حرف «y» ساكنًا الصواب بِـَٔايَٰتِ حرف «x» ساكنًا
+riw-360 after «أصبتُ» in Hafs: flags 18:105:3:letter shuba list still 2
+riw-360 qalun view imgvec 2:6 on the page is 5 2:255 254
+riw-360 place in the test / marks آية واحدة، مرتبة بترتيب المصحف. سورة البقرة، الآية ٢٥٥، صفحة ٤٢ ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ لَّهُۥ مَا فِى … x صدِّر العلامات والملاحظات
+riw-360 test cue السؤال ١ من ٣ — اقرأ آية واحدة من: سورة البقرة، الآية ٢٦٥ السؤال التالي أول كلمة إنهاء the ayah wanted 2:265 which the page numbers 264
+riw-360 test ended unread: result لم يُسمع شيء، فلا درجة لهذا الاختبار. البقرة ٢٦٥
+riw-360 third question السؤال ٣ من ٣ — اقرأ آية واحدة من: سورة الملك، الآية ١٨ أنهِ وأظهر النتيجة أول كلمة إنهاء
+riw-360 two right, ended at the third درجتك: ٦٧ من ١٠٠ الملك ١٤ ✓ الملك ٥ ✓ الملك ١٨ لم تُقرأ
+riw-360 plan سورة البقرة من الآية ١ إلى ٥، صفحة ٢ page numbers of its first and last 1 / 4
+riw-360 session name البقرة ٥ إلى ٧ ٢٥ ديسمبر ٣:٣٧ م، ١ د، قالون page numbers 4 to 6
+riw-360 result says سورة البقرة، الآية ٥
+riw-360 plan nearly whole حفظت ٦٠٩٨ آية من ٦٢٣٦ (٩٨٪)، وأنهيت ١٢٢٢ حصة من ١٢٥٢. الختام المتوقّع: السبت، ٢٣ يناير ٢٠٢٧، ١٥ شعبان ١٤٤٨ هـ | list says {"id":"h1798213029426","name":"y","pct":97,"end":false}
+riw-360 student ok5zezx
+riw-360 the student sees the sessions of the owner البقرة ٥ إلى ٧ ٢٥ ديسمبر ٣:٣٧ م، ١ د، قالون
+riw-360 and his tests نتائجك السابقة ٢٥ ديسمبر: سورة الملك ٣ أسئلة، ٤٠٪
