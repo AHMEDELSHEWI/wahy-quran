@@ -1,0 +1,36 @@
+fetch failed
+fetch failed
+fetch failed
+[mp3float @ 0x563736e52800] invalid new backstep -1
+[mp3float @ 0x557a313fc5c0] invalid new backstep -1
+Minshawy_Murattal_128kbps 12
+Husary_128kbps 12
+Ayman_Sowaid_64kbps 4
+Husary_Muallim_128kbps 12
+Abdul_Basit_Murattal_192kbps 8
+Hudhaify_128kbps 9
+Mohammad_al_Tablaway_128kbps 8
+MaherAlMuaiqly128kbps 4
+Abdurrahmaan_As_Sudais_192kbps 11
+Saood_ash_Shuraym_128kbps 8
+Abdullah_Basfar_192kbps 9
+Muhammad_Ayyoub_128kbps 7
+Ali_Jaber_64kbps 8
+Nasser_Alqatami_128kbps 8
+Abu_Bakr_Ash_Shaatree_128kbps 9
+Hani_Rifai_192kbps 8
+khalefa_al_tunaiji_64kbps 8
+aziz_alili_128kbps 9
+Fares_Abbad_64kbps 5
+Muhsin_Al_Qasim_192kbps 12
+muhammad_abdulkareem_r2 24
+abdulrasheed_sufi_r2 24
+ali_hudhaifi_r3 24
+mahmoud_husary_r5 24
+mahmoud_husary_r4 24
+mahmoud_husary_r3 24
+yasser_mazrouei_r1 24
+muftah_saltani_r5 24
+hours 1.4
+-rw-r--r-- 1 runner runner 1113698891 Dec 25 06:41 fl-train.tgz
+talkers 900

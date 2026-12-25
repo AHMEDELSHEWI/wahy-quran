@@ -1,0 +1,11 @@
+[0;93m2026-12-25 06:42:29.679488647 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+heads ['enc.conv1.bias', 'enc.conv1.weight', 'enc.conv2.bias', 'enc.conv2.weight', 'enc.embed_positions.weight', 'enc.layer_norm.bias', 'enc.layer_norm.weight', 'heads.ghonna.bias', 'heads.ghonna.weight', 'heads.hams_or_jahr.bias', 'heads.hams_or_jahr.weight', 'heads.istitala.bias', 'heads.istitala.weight', 'heads.itbaq.bias', 'heads.itbaq.weight', 'heads.phonemes.bias', 'heads.phonemes.weight', 'heads.qalqla.bias', 'heads.qalqla.weight', 'heads.safeer.bias', 'heads.safeer.weight', 'heads.shidda_or_rakhawa.bias', 'heads.shidda_or_rakhawa.weight', 'heads.tafashie.bias', 'heads.tafashie.weight', 'heads.tafkheem_or_taqeeq.bias', 'heads.tafkheem_or_taqeeq.weight', 'heads.tikraar.bias', 'heads.tikraar.weight', 'riwaya.weight']
+same as the published file, largest difference 2.86102294921875e-05
+clips 363 hours 1.380339982638889
+before {'clean': (100.0, 100.0, 'said whisper', 0.0), 'whis': (39.5, 39.5, 'said whisper', 0.0), 'low': (68.6, 68.6, 'said whisper', 0.0)}
+val {'clean': (100.0, 100.0, 'said whisper', 96.0), 'whis': (39.7, 39.5, 'said whisper', 99.7), 'low': (69.1, 68.6, 'said whisper', 99.1)}
+5 h 0.01 lr 9.7e-06 {'whis': 2.047, 'clean': 0.003, 'low': 1.038} s/step 9.89
+20 h 0.04 lr 3.3e-05 {'low': 0.672, 'whis': 1.117, 'clean': 0.105} s/step 6.35
+end 79 {'clean': (94.4, 100.0, 'said whisper', 93.1), 'whis': (69.8, 39.5, 'said whisper', 100.0), 'low': (78.8, 68.6, 'said whisper', 99.6)}
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+82517005 25886936
