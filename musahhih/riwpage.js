@@ -50,7 +50,8 @@ function full(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n==
 function cover(){ const c=cur(); if(!c) return []; const o=c.m.off|0, out=[]; for(let n=0;n<Math.min(o,2);n++) out.push(pg(c,n,W())); return out; }
 // the original PDF on this device: his own copy (IndexedDB) or the Android app's saved file
 const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/'+(Promise.withResolvers&&URL.parse?'':'legacy/')+'build/'; let PJS=null, DOC=null, DOCID='', dying=null;
-async function pdfjs(){ if(PJS) return PJS; const m=await import(PJ+'pdf.min.mjs'); try{ const code=await (await fetch(PJ+'pdf.worker.min.mjs')).text(); m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}); }catch(e){ m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; } return PJS=m; }
+const pdfjs=()=>window.PageTurn.pix.pdfjs();   // (one reader of PDF files for the whole program: pageturn.js)
+
 function savedKey(id){ const L=window.MusahhihLib; if(!L||!LD) return ''; const all=LD[id]||[]; const f=all.length===1?all[0]:null; if(!f) return ''; const k='f'+f[1]; try{ const s=JSON.parse(L.status(JSON.stringify([k]))); return s[k]&&s[k].s==='done'?k:''; }catch(e){ return ''; } }
 async function hasPdf(){ const c=cur(); if(!c) return ''; if(window.OwnLib&&await window.OwnLib.get('u:'+c.id)) return 'own'; return savedKey(c.id)?'apk':''; }
 async function doc(c){ if(DOC&&DOCID===c.id) return DOC; if(DOC){ try{ dying=DOC.destroy().catch(()=>{}); }catch(e){} DOC=null; } await dying;

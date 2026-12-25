@@ -24,7 +24,7 @@ const on=()=>!!L&&S.sec>0&&(!!MODE||S.all);
 // a phone lets sound start only after a touch: opened in the touch that starts the session, used where the player itself is refused
 let AC=null; const unlock=()=>{ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} };
 
-function begin(l){ L=l; run++; fed=l.tr.stream.end; VO=[]; talking=deaf=hold=0; lastV=lastH=now(); empty=false; bowed=false; tries=0; at=key=''; AUDIO=WR=WAIT=RCH=null; clearInterval(tm); tm=setInterval(tick,200); }
+function begin(l){ L=l; run++; fed=l.tr.stream.end; VO=[]; talking=deaf=hold=0; lastV=lastH=now(); empty=false; bowed=false; tries=0; at=key=''; AUDIO=WR=WAIT=RCH=null; clearInterval(tm); tm=setInterval(tick,100); }
 function end(){ run++; hush(); clearInterval(tm); L=null; hold=0; talking=0; if(WAIT){ const w=WAIT; WAIT=null; w.res(false); } if(MODE){ const m=MODE; MODE=''; if(m==='salah') dark(false); if(m==='talqin'){ bar(''); uncover(); } } box(''); }
 
 // ---------- what the microphone gives ----------
@@ -57,7 +57,7 @@ function ready(p,big){ const w1=upto(p,big), k=p.ai+'/'+p.w+'/'+w1; if(key!==k){
 // a quick phone gets the reciter's next ayah ready while he reads this one; a slow one waits for his silence
 let WM=0, WK=''; function warm(){ const tr=L.tr, r=window.Phone?Phone.rate():1; if(WM||now()-lastV>350||!on()||!hasRec()||!(r>0&&r<0.3)||L.fd.back>1||tr.mode!=='track') return; const ai=tr.c?tr.ai+1:tr.ai, a=C().ayat()[ai]; if(!a||!(a.s>0)||WK===a.s+':'+a.a||tr.ai>=C().ayat().length) return; WK=a.s+':'+a.a; WM=1; const t0=now(); piece(ai,0,0).catch(()=>{}).then(()=>{ WM=0; log('warm',{k:WK,ms:Math.round(now()-t0),r}); }); }
 function tick(){ if(!L||L.stopping||talking||hold) return; const t=now(); if(t<deaf) return; warm();
-  const q=Math.max(t-lastV,empty&&L.fd.back<1?t-lastH:0); if(q<900) return;   // a room that is never quiet: then what counts is that the engine hears no letter
+  const q=Math.max(t-lastV,empty&&L.fd.back<1?t-lastH:0); if(WR&&WR.soon&&q>=400&&S.fix&&MODE!=='salah'){ const w=WR; WR=null; right(w); return; } if(q<900) return;   // a room that is never quiet: then what counts is that the engine hears no letter
   if(WR&&S.fix&&MODE!=='salah'){ const w=WR; WR=null; if(t-w.t<25000){ right(w); return; } }
   if(WAIT&&(MODE==='test'||MODE==='talqin')&&L.fd.back<=2&&q>=(S.sec?S.sec*1600:12000)&&(!S.sec||tries>=2)){ log('stuck'); const w=WAIT; WAIT=null; if(MODE==='talqin'){ if(STUCK){ WAIT=w; lastV=now()+6e5; return; } STUCK=AGAIN=true; w.res(false); } else w.res(true); return; }   // no answer after two prompts: the next question; in the talqin the reciter says it once more, then waits
   if(!on()) return; if(L.fd.back>2) return; const p=place(); if(!p) return; const sal=MODE==='salah', top=sal&&!p.c;
@@ -69,9 +69,10 @@ function tick(){ if(!L||L.stopping||talking||hold) return; const t=now(); if(t<d
   if(A.x) say([A.x]).then(k=>{ if(!k&&L&&!sal) show(p,w1); }); else if(!sal){ show(p,w1); lastV=now(); } else lastV=now(); }
 // something was said after the ayah's end that is not the next ayah: he bowed, or spoke to someone
 function after(){ const e=L.tr.ayE; if(e==null) return false; let n=0; for(const [f,v] of VO) if(v&&f>e+0.45*SR) n+=v; return n>0.6*SR; }
-// a mistake (red: heard three times), and he asked to be told the right word: said at his first pause
-function wrong(a,E){ if(!L||!S.fix||MODE==='salah'||!a) return; const e=(E||[]).find(x=>x.sev==='red'&&x.uth&&/^(letter|haraka|insert|delete|shadda|farsh|word)$/.test(x.kind)); if(!e) return; const w=a.u.slice(0,e.uth[0]).split(' ').length-1; WR={a,w,t:now()}; }
-async function right(o){ const n=o.a.u.split(' ').length, r=run; if(!hasRec()) return; try{ const x=await piece(C().ayat().indexOf(o.a),Math.max(0,o.w-1),Math.min(n-1,o.w)); if(r!==run||now()-lastV<700||talking||hold) return; log('right',{k:o.a.s+':'+o.a.a,w:o.w}); await say([x]); }catch(e){} }
+// a mistake (red: heard three times), and he asked to be told the right word: said at his first pause. A slip told while he reads (soon) is answered as soon as he is
+// silent for less than half a second, and the sheikh's word is fetched the moment the slip is known (his words Dec 25: «بيتأخر جدا في التصحيح لو أخطأت»)
+function wrong(a,E,soon){ if(!L||!S.fix||MODE==='salah'||!a) return; const e=(E||[]).find(x=>x.sev==='red'&&x.uth&&/^(letter|haraka|insert|delete|shadda|farsh|word)$/.test(x.kind)); if(!e) return; const w=a.u.slice(0,e.uth[0]).split(' ').length-1; WR={a,w,t:now(),soon}; if(hasRec()){ const n=a.u.split(' ').length; WR.x=piece(C().ayat().indexOf(a),Math.max(0,w-1),Math.min(n-1,w)).then(x=>{ load(x); return x; }); WR.x.catch(()=>{}); } }
+async function right(o){ const r=run; if(!o.x) return; try{ const x=await o.x; if(r!==run||talking||hold) return; if(now()-lastV<(o.soon?200:700)){ if(!WR&&now()-o.t<25000) WR=o; return; } log('right',{k:o.a.s+':'+o.a.a,w:o.w,after:Math.round(now()-o.t)}); { const tr=L.tr; if(tr.mode==='track') (L.cuts||(L.cuts=[])).push({ai:tr.ai,w:tr.info(tr.ai).word[tr.c]||0}); } await say([x]); }catch(e){} }
 
 // ---------- the reciter's voice ----------
 let EL=null, SRC=null; const PRE_=new Map();
@@ -121,14 +122,14 @@ async function ask(ai,l,done,help){ HLP=help||null; const A=C().ayat(), a=A[ai],
 
 // ---------- 3. في الصلاة ----------
 function dark(on){ let d=$('fthD'); const app=window.MusahhihLib; if(!on){ if(!d) return; d.remove(); if(window.Win) Win.gone(d); try{ app&&app.immersive?app.immersive(false):document.fullscreenElement&&document.exitFullscreen().catch(()=>{}); }catch(e){} return; }
-  if(d) return; css(); d=document.createElement('div'); d.id='fthD'; d.innerHTML='<p>كبِّر واقرأ. ستُظلم الشاشة، ولا صوت إلا الفتح عليك.<br>اضغط مطوَّلًا للخروج.</p>'; document.body.append(d); setTimeout(()=>d.classList.add('off'),6000);
+  if(d) return; css(); d=document.createElement('div'); d.id='fthD'; d.innerHTML='<p>كبِّر واقرأ. ستُظلم الشاشة، ولا تسمع شيئًا إلا إذا نسيت، فيذكِّرك الشيخ.<br>اضغط مطوَّلًا للخروج.</p>'; document.body.append(d); setTimeout(()=>d.classList.add('off'),6000);
   let t=0; const quit=()=>{ clearTimeout(t); if(L) C().stopLive(); else dark(false); }, up=()=>clearTimeout(t); d.addEventListener('pointerdown',()=>{ clearTimeout(t); t=setTimeout(quit,900); }); for(const k of ['pointerup','pointercancel','pointerleave']) d.addEventListener(k,up); for(const k of ['click','touchmove','contextmenu']) d.addEventListener(k,e=>{ e.preventDefault(); e.stopPropagation(); },{passive:false});
   if(window.Win) Win.add(d,quit); try{ if(app){ app.immersive&&app.immersive(true); } else { const q=document.documentElement.requestFullscreen; q&&q.call(document.documentElement,{navigationUI:'hide'}).catch(()=>{}); } }catch(e){} }
 
 // ---------- the sheet: one screen ----------
 function css(){ if($('fthCss')) return; const s=document.createElement('style'); s.id='fthCss'; s.textContent=`
 #fthM{padding:0}#fthM .top{display:flex;justify-content:space-between;align-items:center;gap:8px}#fthM .top b{font-size:20px;color:var(--green)}#fthM .bd{padding:8px 14px 14px;color:#1d3b28}
-#fthM .g4{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fthM .g4 button{min-height:84px;border:1px solid #cfe3d6;border-radius:14px;background:#f4faf6;color:#1f5f35;padding:8px 10px;text-align:center;line-height:1.5}#fthM .g4 button[disabled]{opacity:.45}#fthM .g4 b{display:block;font-size:18px}#fthM .g4 small{display:block;font-size:14px;color:#44564b;font-weight:400}
+#fthM .g4{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fthM .g4 button{min-height:84px;border:1px solid #cfe3d6;border-radius:14px;background:#f4faf6;color:#1f5f35;padding:8px 10px;text-align:center;line-height:1.5}#fthM .g4 button[disabled]{opacity:.45}#fthM .g4 button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;background:#fff;padding:12px 8px 10px}#fthM .g4 b{display:block;font-size:19px}#fthM .fo{margin-top:10px;border:1px solid #d5dde6;border-radius:13px;padding:0 12px}#fthM .fo summary{display:flex;align-items:center;gap:8px;min-height:44px;font-size:17px;font-weight:700;color:#45566A;list-style:none;cursor:pointer}#fthM .fo summary::-webkit-details-marker{display:none}#fthM .fo summary span{flex:1}#fthM .fo summary::after{content:"";width:8px;height:8px;border:solid #5a7363;border-width:0 2px 2px 0;transform:rotate(45deg)}#fthM .fo[open] summary::after{transform:rotate(-135deg)}@media(max-height:720px){#fthM .bd:has(.fo[open]) .g4 small,#fthM .bd:has(.fo[open]) .g4 .rmzT{display:none}#fthM .bd:has(.fo[open]) .g4 button{min-height:44px;padding:6px}#fthM .r{padding:6px 0}}#fthM .g4 small{display:block;font-size:15px;color:#33443a;font-weight:400}
 #fthM .r{padding:9px 0;border-top:1px solid #e3ebe5;font-size:16px;line-height:1.5}#fthM .g4+.r{margin-top:12px}#fthM .ch{display:flex;gap:6px;margin-top:5px}#fthM .ch button{flex:1;min-width:0;min-height:42px;padding:2px 4px;border:1px solid #cfe3d6;border-radius:11px;background:#fff;color:#1f5f35;font-size:16px;font-weight:700}#fthM .ch button[aria-pressed=true]{background:#1f5f35;color:#fff}
 #fthM label.r{display:flex;gap:10px;align-items:center}#fthM label.r input{width:20px;height:20px;accent-color:#1f5f35;flex:none}#fthM select{font:inherit;min-height:42px;border:1px solid #cfe3d6;border-radius:11px;background:#fff;color:#1f5f35;padding:2px 8px;max-width:100%;flex:1;min-width:0}#fthM .s2{display:flex;gap:10px}#fthM .s2 label{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:15px}#fthM .go1{width:100%;min-height:50px;border:0;border-radius:14px;background:#1f5f35;color:#fff;font-size:19px;font-weight:700;margin-top:8px}#fthM .no{font-size:15px;line-height:1.7;color:#7a5a12;padding:8px 0 0}
 #fthS{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bbh,96px) + 10px);z-index:62;width:max-content;max-width:min(92vw,520px);box-sizing:border-box;background:#fff;color:#1d3b28;border:1px solid #cfe3d6;border-radius:14px;padding:4px 18px 8px;-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;font-size:27px;line-height:1.9;text-align:center;box-shadow:0 3px 14px rgba(0,0,0,.12)}
@@ -138,13 +139,15 @@ const chips=(k,L0,v)=>'<div class="ch" data-k="'+k+'">'+L0.map(([x,t])=>'<button
 function dlg(){ css(); let d=$('fthM'); if(d) return d; d=document.createElement('dialog'); d.className='idx wd'; d.id='fthM'; d.setAttribute('aria-label','تسميع بلا لمس'); document.body.append(d); d.addEventListener('click',tap); d.addEventListener('change',chg); return d; }
 const head=(t,b)=>'<div class="top">'+(b?'<button data-f="home">رجوع</button>':'')+'<b>'+t+'</b><button data-f="x">إغلاق</button></div>';
 function open(){ const d=dlg(); let sel='', late=false; try{ sel=hasRec()?C().cmp().options():''; }catch(e){} try{ late=window.Phone&&Phone.mode()!=='live'; }catch(e){}
-  d.innerHTML=head('تسميع بلا لمس')+'<div class="bd"><div class="g4"><button data-f="free"><b>سمِّع</b><small>تقرأ، فإذا سكتَّ فتح عليك القارئ</small></button><button data-f="talqin"'+(sel?'':' disabled')+'><b>التلقين</b><small>يقرأ القارئ، ثم تعيد بعده</small></button><button data-f="salah"'+(sel?'':' disabled')+'><b>في الصلاة</b><small>شاشة مظلمة، ولا صوت إلا الفتح</small></button><button data-f="test"><b>الاختبار</b><small>يبدأ القارئ الموضع، ثم تُكمل</small></button></div>'
-    +'<div class="r">يفتح عليك بعد سكوت'+chips('sec',[[3,'٣ ثوانٍ'],[5,'٥ ثوانٍ'],[8,'٨ ثوانٍ'],[12,'١٢ ثانية'],[0,'لا يفتح']],S.sec)+'</div>'
-    +(sel?'<label class="r">القارئ <select data-rec>'+sel+'</select></label>':'')
-    +'<label class="r"><input type="checkbox" data-c="all"'+(S.all?' checked':'')+'><span>افتح عليَّ في كل تسميع، لا من هنا وحده</span></label>'
-    +'<label class="r"><input type="checkbox" data-c="fix"'+(S.fix?' checked':'')+'><span>إذا أخطأتُ فأسمعني الكلمة صحيحة عند أول وقفة</span></label>'
+  /* four things at the first look, an icon and a few plain words each; the rest behind one line (his words Dec 25: «مش فاهم دي خالص») */
+  const tile=(f,ic,t,w,off)=>'<button data-f="'+f+'"'+(off?' disabled':'')+'>'+Rmz.chip(ic,null,50)+'<b>'+t+'</b><small>'+w+'</small></button>', SECS=[[3,'٣ ثوانٍ'],[5,'٥ ثوانٍ'],[8,'٨ ثوانٍ'],[12,'١٢ ثانية'],[0,'لا يساعد']];
+  d.innerHTML=head('تسميع بلا لمس')+'<div class="bd">'+(window.Sharh?Sharh.btn('fath'):'')+'<div class="g4">'+tile('free','mic','سمِّع','اقرأ، وإن نسيت أكمل لك الشيخ')+tile('talqin','repeat','التلقين','يقرأ الشيخ، وتعيد بعده',!sel)+tile('salah','salah','في الصلاة','شاشة مظلمة، ولا صوت إلا إذا نسيت',!sel)+tile('test','test','الاختبار','يبدأ الشيخ، وتكمل أنت')+'</div>'
+    +'<details class="fo"><summary>'+Rmz.svg('tune',null,24)+'<span>الخيارات</span></summary><div class="r">يساعدك الشيخ إذا سكتَّ'+chips('sec',SECS,S.sec)+'</div>'
+    +(sel?'<label class="r">الشيخ <select data-rec>'+sel+'</select></label>':'')
+    +'<label class="r"><input type="checkbox" data-c="all"'+(S.all?' checked':'')+'>'+Rmz.svg('reciters',null,24)+'<span>ساعدني إذا نسيت، في كل تسميع</span></label>'
+    +'<label class="r"><input type="checkbox" data-c="fix"'+(S.fix?' checked':'')+'>'+Rmz.svg('onerr',null,24)+'<span>أسمعني الصواب إذا أخطأت</span></label></details>'
     +(sel?'':'<div class="no">لا توجد ختمة معتمدة برواية '+esc(C().riwName())+' حتى الآن، فإذا سكتَّ كُتب لك ما بعد وقوفك. والتلقين والصلاة ينتظران ختمة بها.</div>')
-    +(late?'<div class="no">هاتفك يصحّح بعد القراءة، فقد يتأخر الفتح عليك.</div>':'')+'</div>'; if(!d.open) d.showModal(); }
+    +(late?'<div class="no">هاتفك يصحّح بعد القراءة، فقد تتأخر المساعدة.</div>':'')+'</div>'; if(!d.open) d.showModal(); }
 const AYA=n=>n===1?'آية':n===2?'آيتان':AR(n)+' آيات';
 function openTalqin(){ const d=dlg(), c=C(), P=c.ayahsOfPage(c.page()).filter(x=>x.s>0), s0=c.sel(), a0=s0&&s0.s>0&&P.includes(s0)?s0:P[0], SU=c.ayat().filter(x=>x.s===a0.s), pe=P.filter(x=>x.s===a0.s).pop();
   const op=(v,to)=>SU.map(x=>'<option value="'+x.a+'"'+(x===v?' selected':'')+'>'+AR(x.a)+(to&&x===pe?' (آخر الصفحة)':to&&x===SU[SU.length-1]?' (آخر السورة)':'')+'</option>').join('');

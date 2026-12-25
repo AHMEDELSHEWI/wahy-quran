@@ -321,6 +321,12 @@
     return S > 1 ? add(p[S - 1], p[S - 2]) : p[0];
   }
   // how much better the sound fits what was heard than what should have been said (log-likelihood ratio over the group and its two neighbours)
+  // where the groups lie by what was heard, not by the expected sounds laid on the whole: a long sound that is not in the text («النشاءة») pushes the expected ones out of their place
+  function heardAt(ay, groups, lp, T, V, vocab) { const d = ctcGreedy(lp, T, V, vocab), P = chunk(d.text), al = alignPrefix(groups.map(g => g[0]), P.map(g => g[0]), true, 0, true), cs = [0]; for (const x of P) cs.push(cs[cs.length - 1] + x.length);
+    const ok = k => k < al.k && al.pairs[k] >= 0 && P[al.pairs[k]] === groups[k]; return { last: k => ok(k) ? d.times[cs[al.pairs[k] + 1] - 1] : -1, on: k => ok(k) ? d.times[cs[al.pairs[k]]] : -1 }; }
+  function weighAt(L, H, tm, lp, V, T, vocab) { const G = tm.groups, n = G.length, lo = L[0].g, hi = L[L.length - 1].g; let a = Math.max(0, lo - 1), b = Math.min(n - 1, hi + 1); while (a > 0 && H.last(a) < 0) a--; while (b < n - 1 && H.on(b) < 0) b++; const fa = H.last(a), fb = H.on(b); if (fa < 0 || fb < 0 || fb - fa < 3 || lo - a > 4 || b - hi > 4 || a >= lo || b <= hi) return null;
+    const ref = G.slice(a + 1, b), alt = ref.slice(); for (const x of L.slice().sort((p, q) => q.g - p.g || (p.op === 'insert' ? 1 : -1))) { const i = x.g - a - 1; if (x.op === 'insert') alt.splice(i, 0, x.hg || ''); else if (x.op === 'delete') alt.splice(i, 1); else alt[i] = x.hg || ''; }
+    const id = x => [...x.join('')].map(c => vocab.indexOf(c) + 1), A = id(ref), B = id(alt); if (A.some(x => x < 1) || B.some(x => x < 1) || !B.length || !A.length) return null; return ctcScore(lp, V, fa + 1, fb, B) - ctcScore(lp, V, fa + 1, fb, A); }
   function weigh(e, tm, lp, V, T, vocab) {
     if (e.g == null || !tm) return null; const G = tm.groups, n = G.length, ins = e.op === 'insert';
     const a = Math.max(0, e.g - 2), b = Math.min(n, e.g + (ins ? 2 : 3));
@@ -474,6 +480,7 @@
   // whose recitation was written down by hand (qdat_bench) and on five reference reciters: see engine-lab/ on the lab-work branch.
   const BAR = { let: [10, 7], haraka: [10, 7], del: [11, 7], ins: [8, 5], taj: [10, 6], shadda: [10, 7], ghunnah: [7, 4], madd: [10, 6] };
   function setBars(b) { for (const k in b) BAR[k] = b[k]; }
+  const LONGV = /^(ا+|ۥ+|ۦ+)$/;   // a letter of madd
   const barOf = e => e.op === 'insert' ? 'ins' : e.op === 'delete' ? 'del' : BAR[e.kind] ? e.kind : e.kind === 'tajweed' ? 'taj' : 'let';
   // the reader went back and said some words again: the extra run of sounds is the ayah's own text, not something added to it
   function dropRepeats(ay, errs, groups) {
@@ -491,16 +498,18 @@
     if (!tm) return errs;
     const { A, groups, gStart, dur, pace } = tm, map = ay.m;
     const out = [];
-    errs = dropRepeats(ay, joinForms(ay, dropStopForms(ay, errs, tm, cut)), groups);
+    const errs0 = errs; errs = dropRepeats(ay, joinForms(ay, dropStopForms(ay, errs, tm, cut)), groups);
     // how clearly the model hears this reader overall: a poorly heard ayah gets "check" rather than "wrong"
     let q = 1; if (ADAPT) { const v = Array.from(A.conf).filter(x => x > 0).sort((a, b) => a - b); q = v.length ? v[v.length >> 1] : 1; }
     const poor = ADAPT && q < 0.55;
+    let HA = null;
     for (let ei = 0; ei < errs.length; ei++) { const e = errs[ei];
       if (e.kind === 'insert' && (e.uth[0] <= 0 || e.uth[0] >= ay.u.length - 1)) continue; // isti'adha, basmala or the next ayah
       const idx = []; for (let i = 0; i < map.length; i++) if (map[i] >= e.uth[0] && map[i] < e.uth[1]) idx.push(i);
       if (e.long) { const k = groups.findIndex((g, j) => gStart[j] <= idx[0] && idx[0] < gStart[j + 1]); if (k < 0 || k === groups.length - 1 || !(pace > 0) || (tm.pause && tm.pause.has(k))) continue; const est = dur(k) / pace; if (est < 5.5) continue; out.push({ ...e, sev: 'yellow', timed: Math.round((2 + (est - 2) / 2.37) * 2) / 2 }); continue; }
       const b = BAR[barOf(e)]; let m = weigh(e, tm, lp, V, T, vocab);
       if (m != null && m < b[1]) for (const f of [errs[ei - 1], errs[ei + 1]]) { if (!f || f.g == null || e.g == null || Math.abs(f.g - e.g) > 1 || (f.op === e.op && f.g === e.g)) continue; const m2 = weigh2(e, f, tm, lp, V, T, vocab); if (m2 != null && m2 >= b[0] + 2 && m2 > m) { m = m2; e.pair = 1; break; } }
+      if (m != null && m < b[1] && LONGV.test(e.op === 'insert' ? e.hg || '' : e.op === 'delete' ? e.exp || '' : '') && errs0.filter(x => x.g != null && Math.abs(x.g - e.g) <= 3).length <= 2) { const L = [e]; for (const f of [errs[ei - 1], errs[ei + 1]]) if (f && f.g != null && e.g != null && Math.abs(f.g - e.g) <= 1 && f.op !== e.op) L.push(f); L.sort((x, y) => x.g - y.g); const m2 = weighAt(L, HA || (HA = heardAt(ay, groups, lp, T, V, vocab)), tm, lp, V, T, vocab); if (m2 != null && m2 > m) { m = m2; if (L.length > 1) e.pair = 1; } }
       if (m == null) { out.push({ ...e, sev: 'yellow' }); continue; }
       // a letter cannot lose its vowel before a doubled or a resting letter: no tongue says it, so the model only failed to write the vowel
       if (e.kind === 'haraka' && e.g != null && (e.got || '').length === 1 && (e.exp || '').length === 2 && e.exp[0] === e.got) { const nx = groups[e.g + 1] || ''; if (nx && !e.sila && (nx.length === 1 || nx[1] === nx[0])) continue; }
@@ -517,6 +526,8 @@
       }
       out.push({ ...e, sev: red ? 'red' : 'yellow' });
     }
+    // «يضعّف» for «يضاعف», «معجّزين» for «معاجزين»: the alif left out and the next letter doubled, both heard well: each bears the other out
+    for (const e of out) if (e.op === 'delete' && e.sev === 'yellow' && LONGV.test(e.exp || '')) { const f = out.find(x => x.addSh && x.g != null && x.g === e.g + 1 && x.weight >= 8); if (f) { e.sev = f.sev = 'red'; } }
     if (poor) for (const e of out) if (e.sev !== 'yellow' && !(e.kind === 'delete' && (e.exp || '').length >= 3)) e.sev = 'yellow';
     out.quality = q; out.tm = tm;
     // lengths the letters alone cannot show: a madd or a ghunnah held too short for this reader's pace
@@ -773,7 +784,7 @@
       return [own, Math.min(...far)];
     }
     // the kinds that can be told at once. Of the letters, only those a tongue does put one for the other: the rest were nearly all the model's own slips in a cut piece of sound (lab, Dec 25: 9 false of 9)
-    plain(e) { return e.kind === 'haraka' && !e.sila || (e.kind === 'letter' && e.op === 'replace' && !e.addSh && NEARL.some(x => x.includes((e.exp || '')[0]) && x.includes((e.got || '')[0]))); }
+    plain(e) { return e.kind === 'haraka' && !e.sila || (e.kind === 'delete' && /^(اا|ۥۥ|ۦۦ)$/.test(e.exp || '')) || (e.kind === 'insert' && /^(ا+|ۥ+|ۦ+)$/.test(e.got || '')) || (e.kind === 'letter' && e.op === 'replace' && !e.addSh && NEARL.some(x => x.includes((e.exp || '')[0]) && x.includes((e.got || '')[0]))); }
     letters(ai) { const a = this.ayat[ai]; return !!a && OPENS.has(a.s) && (a.a === 1 || a.s === 42 && a.a === 2) && this.info(ai).word.filter(w => w === 0).length >= 5; }
     // the place was left before it was sure: what was kept there was not said there
     unsaid() { const L = [...this.held, ...this.wait]; if (L.length) this.left = L; for (const [ai, w] of L) { const h = this.saidW.get(this.key(ai)); if (h) h.delete(w); } if (this.held.length) this.saidT = Math.min(this.saidT, this.sure); if (this.wait.length) this.saidT = Math.min(this.saidT, this.sureW); this.held = []; this.wait = []; this.same = this.doubt = 0; }
@@ -1097,5 +1108,5 @@
       for (const e of v) if (e.sev === 'red' && e.uth && !w.some(x => x.uth && (x.sev === 'red' || (long && e.kind === 'madd')) && x.uth[0] <= e.uth[1] + 1 && x.uth[1] >= e.uth[0] - 1)) { e.sev = 'yellow'; e.once = 1; } }
     return v;
   }
-  root.Engine = { VERSION: 42, sure, stretch, hearAgain, passes, pickPasses, onePass, look, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 43, sure, stretch, hearAgain, passes, pickPasses, onePass, look, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
