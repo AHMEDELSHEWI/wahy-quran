@@ -1,0 +1,41 @@
+name: haraka-lab
+on: { push: { branches: [ lab-haraka ], paths: [ 'haraka/go.json' ] } }
+permissions: { contents: write }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { j: "${{ steps.x.outputs.j }}", out: "${{ steps.x.outputs.out }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: haraka }
+      - id: x
+        run: |
+          echo "j=$(jq -c '[range(.shards)]' haraka/go.json)" >> $GITHUB_OUTPUT; echo "out=$(jq -r .out haraka/go.json)" >> $GITHUB_OUTPUT
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy: { fail-fast: false, matrix: { j: "${{ fromJSON(needs.list.outputs.j) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1; mkdir -p out /tmp/old; export OUT=$PWD/out
+          OLD=$(jq -r '.old // empty' haraka/go.json); if [ -n "$OLD" ]; then git fetch -q --depth 1 origin $OLD && git archive $OLD musahhih | tar x -C /tmp/old; fi
+          node -e "require('./engine-lab/lib').dl('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx','model-int8.onnx').then(()=>process.exit(0))"
+          N=$(jq -r .shards haraka/go.json); CMD=$(jq -r .cmd haraka/go.json)
+          for i in 0 1 2 3; do timeout 3900 $CMD $(( ${{ matrix.j }} * 4 + i )) $(( N * 4 )) > out/log-$(( ${{ matrix.j }} * 4 + i )).txt 2>&1 & done; wait; tail -n 3 out/log-*.txt; find out -size 0 -delete; ls -la out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "out-${{ matrix.j }}", path: out }
+  collect:
+    needs: [ list, run ]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: |
+          du -sh out; mkdir r && cd r && git init -q && cp -r ../out/. . && git add -A && git -c user.name=lab -c user.email=noreply@anthropic.com commit -qm "results of ${{ github.sha }}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/${{ needs.list.outputs.out }}
