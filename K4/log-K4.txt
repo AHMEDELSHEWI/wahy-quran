@@ -1,0 +1,14 @@
+hlong old state {"page":46,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hlong old REDS {"sounds":0}
+hlong old {"said":58,"shown":58,"unread":[],"early":["2:273:13 2.4"],"missed":[],"d50":0.42,"d90":0.84,"d99":3.44,"gone":0}
+hlong old SOUND []
+hlong old RED [first,gone] {}
+hlong old SLIP {"k":"2:273","w":11,"t0":73.37,"t1":74.43} ayah said until 121.2488125 sound after the word []
+hlong old pages [] end {"page":46,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hlong new state {"page":46,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+hlong new REDS {"sounds":0,"2:273":["يَحْسَبُ haraka سَ>سِ"]}
+hlong new {"said":58,"shown":58,"unread":[],"early":["2:273:13 2.3"],"missed":[],"d50":0.42,"d90":1.02,"d99":3.71,"gone":0}
+hlong new SOUND [[75.19,["2:273 11 haraka early"]]]
+hlong new RED [first,gone] {"2:273 11 haraka":[75.25,null]}
+hlong new SLIP {"k":"2:273","w":11,"t0":73.37,"t1":74.43} ayah said until 121.2488125 sound after the word [0.76]
+hlong new pages [] end {"page":46,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
