@@ -9,9 +9,12 @@
     <!-- «مكتبة القرّاء» without internet: the recitations asked for go on coming when the app is closed (RecService) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Android 15 cuts a dataSync service after six hours a day for an app of targetSdk 35, and does not let it start with the phone; a whole khatma takes longer -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <!-- «تحديث البرنامج»: installs the newer musahhih.apk over this one; Android always asks before it installs -->
+    <!-- «تحديث البرنامج»: installs the newer musahhih.apk over this one; from Android 12 on without a question (Quiet) -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!-- «وِردي» reminders: shown by the app itself at the chosen times, also after the phone restarts -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -40,10 +43,20 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- the one link «نزِّل كل شيء»: the page kull/ of the site opens the app at that screen (nothing starts by itself) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="musahhih" android:host="kull" />
+            </intent-filter>
         </activity>
         <!-- «أرسل تسجيل آخر جلسة»: only the app picked in the share sheet may read the shared file -->
         <provider android:name=".ShareFile" android:authorities="io.github.ahmedelshewi.musahhih.share" android:exported="false" android:grantUriPermissions="true" />
-        <service android:name=".RecService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <service android:name=".RecService" android:exported="false" android:foregroundServiceType="dataSync|specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Recitations and books of the Quran that the user asked for, downloaded for use without internet, often for many hours" />
+        </service>
+        <receiver android:name=".Quiet" android:exported="false" />
         <receiver android:name=".WirdAlarm" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

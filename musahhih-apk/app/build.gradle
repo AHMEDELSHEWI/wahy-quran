@@ -1,11 +1,11 @@
 plugins { id 'com.android.application' }
 android {
     namespace 'io.github.ahmedelshewi.musahhih'
-    compileSdk 34
+    compileSdk 35
     defaultConfig {
         applicationId 'io.github.ahmedelshewi.musahhih'
         minSdk 26
-        targetSdk 34
+        targetSdk 35   // Android 17 lets an app update itself without asking only when it targets 35 or more
         versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
         versionName "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
     }

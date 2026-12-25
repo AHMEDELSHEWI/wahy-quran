@@ -201,11 +201,14 @@ public class MainActivity extends Activity {
         };
         web.setWebChromeClient(chrome);
 
-        String w = wirdOf(getIntent());
-        if (saved == null || w != null || web.restoreState(saved) == null) web.loadUrl(w != null && !w.isEmpty() ? HOME + "?wird=" + w : HOME);
+        String w = wirdOf(getIntent()); boolean all = saved == null && kullOf(getIntent());
+        if (saved == null || w != null || web.restoreState(saved) == null) web.loadUrl(all ? HOME + "?kull=1" : w != null && !w.isEmpty() ? HOME + "?wird=" + w : HOME);
         WirdAlarm.schedule(this);
         RecService.kick(getApplicationContext());   // recitations asked for earlier and not finished
     }
+
+    /** the link «نزِّل كل شيء» (musahhih://kull, from the page kull/ of the site): it only opens the screen; the download starts by his own press there */
+    static boolean kullOf(Intent it) { Uri u = it == null ? null : it.getData(); return u != null && "musahhih".equals(u.getScheme()) && "kull".equals(u.getHost()); }
 
     /** the wird a reminder was tapped for ("" = just open), or null when the app was not opened from a reminder */
     static String wirdOf(Intent it) {
@@ -218,6 +221,7 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent it) {
         super.onNewIntent(it);
         setIntent(it);
+        if (kullOf(it) && web != null) { web.evaluateJavascript("(function(){try{if(window.Kull){Kull.open();return 1;}}catch(e){}location.href='" + HOME + "?kull=1';})()", null); return; }
         String w = wirdOf(it);
         if (w != null && !w.isEmpty() && web != null)
             web.evaluateJavascript("(function(){try{if(typeof Himma!=='undefined'&&Himma.goWird){Himma.goWird('" + w + "');return 1;}}catch(e){}location.href='" + HOME + "?wird=" + w + "';})()", null);
@@ -250,7 +254,7 @@ public class MainActivity extends Activity {
 
     Lib lib;
     class Lib {
-        @JavascriptInterface public String version() { return "12"; }
+        @JavascriptInterface public String version() { return "13"; }
 
         /** auto-scroll hides the phone's status bar while it runs (his ask Dec 22: nothing on the screen but the pages and its control bar) */
         @JavascriptInterface public void immersive(final boolean on) { runOnUiThread(() -> hideStatusBar(on)); }
@@ -262,17 +266,31 @@ public class MainActivity extends Activity {
         /** {m, u: the source's folder, n: reciter, r: riwaya, k: kind, c: surahs it has, s:[wanted]} → ok | done | full | fail | bad */
         @JavascriptInterface public String recAdd(String json) {
             if (json == null || json.length() > 4000) return "bad";
+            askNtf(); return RecService.add(getApplicationContext(), json);
+        }
+        private void askNtf() {
             SharedPreferences sp = getSharedPreferences("ask", MODE_PRIVATE);   // Android shows the progress only with this permission; asked once
             if (Build.VERSION.SDK_INT >= 33 && !sp.getBoolean("asked", false) && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                 sp.edit().putBoolean("asked", true).apply();
                 runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NTF));
             }
-            return RecService.add(getApplicationContext(), json);
         }
         @JavascriptInterface public void recCancel(int m, int s) { RecService.cancel(getApplicationContext(), m, s); }
         @JavascriptInterface public void recRemove(int m, int s) { if (m > 0) RecService.remove(getApplicationContext(), m, s); }
         @JavascriptInterface public void recPause(boolean on) { RecService.pause(getApplicationContext(), on); }
         @JavascriptInterface public void recWifi(boolean on) { RecService.wifi(getApplicationContext(), on); }
+
+        // ---------- «نزِّل كل شيء» (Books.java): every book, mushaf and recitation, in one list, over Wi-Fi ----------
+        /** the wanted list in its order (see Books) → ok | bad | full | fail */
+        @JavascriptInterface public String allSet(String json) { if (json == null || json.length() > 4000000) return "bad"; askNtf(); return RecService.allSet(getApplicationContext(), json); }
+        /** {on, st, wifi, free, keep, got, slow, gone, sec:[{g,z,b,n,c}], rec:{g,z,b,n,c}, cur:[…]} */
+        @JavascriptInterface public String allInfo() { return RecService.allInfo(getApplicationContext()); }
+        /** nothing more is brought; what is saved stays */
+        @JavascriptInterface public void allStop() { RecService.allStop(getApplicationContext()); }
+        /** the volumes of a Waqfeya item as they were when it was brought, [[name, size]…], for opening it without internet */
+        @JavascriptInterface public String allItem(String item) { RecService.load(getApplicationContext()); return Books.item(item); }
+        /** {n, b} of the Waqfeya volumes on the phone; with true they are deleted */
+        @JavascriptInterface public String allWaqf(boolean delete) { RecService.load(getApplicationContext()); return Books.waqf(delete); }
 
         // ---------- «وِردي» reminders ----------
         /** the page's wirds and the chosen times; kept here so the reminders come even when the app is closed */
@@ -340,6 +358,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String installNow() {
             File f = updateFile();
             if (!f.exists() || f.length() < 10000) return "nofile";
+            Quiet.cancel(MainActivity.this); Quiet.pressed(MainActivity.this);
             if (!getPackageManager().canRequestPackageInstalls()) {
                 upState = "perm";
                 runOnUiThread(() -> { try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } catch (Exception e) { openOutside(Uri.parse("package:" + getPackageName())); } });
@@ -349,6 +368,15 @@ public class MainActivity extends Activity {
             new Thread(() -> install(f)).start();
             return "install";
         }
+        /** can this phone put a new version in without asking? yes | perm (once he lets this app install updates) | no (Android before 12, or it asked all the same last time) */
+        @JavascriptInterface public String quietState() {
+            if (Build.VERSION.SDK_INT < 31 || Quiet.refused(MainActivity.this)) return "no";
+            return getPackageManager().canRequestPackageInstalls() ? "yes" : "perm";
+        }
+        /** the build number of the downloaded file that waits to be installed, 0 = none (the file outlives the app's process) */
+        @JavascriptInterface public String waiting() { return String.valueOf(Quiet.waiting(MainActivity.this)); }
+        /** the page says it as he leaves the program with nothing going on: the waiting version goes in by itself some minutes later (Quiet) */
+        @JavascriptInterface public void leaving() { idleAt = android.os.SystemClock.elapsedRealtime(); runOnUiThread(() -> { if (!visible) planQuiet(); }); }
 
         /** a copy of the reader's place (page, riwaya, khatmat) kept by the app itself, so it survives if the WebView storage is lost */
         // «أرسل تسجيل آخر جلسة»: the page hands over one file in pieces (a WebView can neither share nor download it), and Android's own share sheet opens
@@ -462,7 +490,7 @@ public class MainActivity extends Activity {
             r.setDescription("مكتبة مصحح التلاوة");
             r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE);
             r.setDestinationInExternalFilesDir(MainActivity.this, "lib", key + ".part");
-            r.setAllowedOverMetered(true);
+            r.setAllowedOverMetered(!(key.startsWith("tay_") && Books.on));   // the Taysir mushafs of «نزِّل كل شيء» wait for Wi-Fi like the rest of it
             r.setAllowedOverRoaming(false);
             long id = dm().enqueue(r);
             p.edit().putLong("dl_" + key, id).apply();
@@ -489,6 +517,7 @@ public class MainActivity extends Activity {
             if (id >= 0) { dm().remove(id); p.edit().remove("dl_" + key).apply(); }
             new File(libDir(), key + ".part").delete();
             new File(libDir(), key + ".pdf").delete();
+            RecService.load(getApplicationContext()); Books.drop(key);
             return "ok";
         }
     }
@@ -498,7 +527,29 @@ public class MainActivity extends Activity {
     static final String UP_DONE = "io.github.ahmedelshewi.musahhih.UPDATE_DONE";
     BroadcastReceiver upReceiver;
 
-    File updateFile() { return new File(getCacheDir(), "musahhih-update.apk"); }
+    File updateFile() { return Quiet.file(this); }
+
+    /** is the program on the screen? (also read by Quiet when no window is left: then it is false) */
+    static volatile boolean visible = false;
+    volatile long idleAt = -1; boolean leftByHand = false;
+
+    @Override
+    protected void onStart() { super.onStart(); visible = true; leftByHand = false; idleAt = -1; Quiet.cancel(this); }
+
+    @Override
+    protected void onStop() {
+        super.onStop(); visible = false;
+        // the screen only went dark: he comes back to this very page, so nothing is installed then
+        android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+        leftByHand = pm == null || pm.isInteractive();
+        planQuiet();
+    }
+
+    /** onStop and the page's word (leaving) come in either order; both are needed */
+    void planQuiet() {
+        if (visible || !leftByHand || idleAt < 0 || pendingFiles != null || pendingMic != null || "dl".equals(upState) || "perm".equals(upState)) return;
+        Quiet.plan(this);
+    }
 
     void download(String url) {
         File part = new File(getCacheDir(), "musahhih-update.part"), done = updateFile();
@@ -527,38 +578,28 @@ public class MainActivity extends Activity {
     /** the downloaded file must be an APK of this same app with a higher build number (the release asset is about 32 KB) */
     void checkApk(File f) throws IOException {
         try (FileInputStream in = new FileInputStream(f)) { byte[] b = new byte[4]; if (in.read(b) != 4 || b[0] != 'P' || b[1] != 'K' || b[2] != 3 || b[3] != 4) throw new IOException("notapk"); }
-        android.content.pm.PackageInfo n = getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
-        if (n == null || !getPackageName().equals(n.packageName)) throw new IOException("notapk");
-        long mine; try { android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0); mine = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : (long) pi.versionCode; } catch (Exception e) { mine = 0; }
-        long theirs = Build.VERSION.SDK_INT >= 28 ? n.getLongVersionCode() : (long) n.versionCode;
-        if (theirs <= mine) throw new IOException("older");
+        long theirs = Quiet.numberOf(this, f);
+        if (theirs <= 0) throw new IOException("notapk");
+        if (theirs <= Quiet.mine(this)) throw new IOException("older");
     }
 
     void install(File f) {
         try {
-            PackageInstaller pi = getPackageManager().getPackageInstaller();
-            PackageInstaller.SessionParams sp = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
-            sp.setAppPackageName(getPackageName());
-            int id = pi.createSession(sp);
-            try (PackageInstaller.Session ss = pi.openSession(id)) {
-                try (InputStream in = new FileInputStream(f); OutputStream out = ss.openWrite("musahhih.apk", 0, f.length())) {
-                    byte[] b = new byte[65536]; int n; while ((n = in.read(b)) > 0) out.write(b, 0, n); ss.fsync(out);
-                }
-                runOnUiThread(this::listenInstall);
-                Intent cb = new Intent(UP_DONE).setPackage(getPackageName());
-                int fl = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
-                ss.commit(PendingIntent.getBroadcast(this, 7, cb, fl).getIntentSender());
-            }
+            listenInstall();   // before the file is handed over: put on the screen's thread it could come after Android's answer, which was then lost and no question showed (seen Dec 25 on Android 14 and 17)
+            Intent cb = new Intent(UP_DONE).setPackage(getPackageName());
+            int fl = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
+            Quiet.commit(this, f, PendingIntent.getBroadcast(this, 7, cb, fl));
         } catch (Exception e) { upErr = String.valueOf(e.getMessage()); upState = "fail"; }
     }
 
     /** Android answers the install here: its confirm screen is shown, then success (the app restarts) or the reason it failed */
-    void listenInstall() {
+    synchronized void listenInstall() {
         if (upReceiver != null) return;
         upReceiver = new BroadcastReceiver() {
             @Override public void onReceive(Context ctx, Intent it) {
                 int st = it.getIntExtra(PackageInstaller.EXTRA_STATUS, -999);
                 if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                    Quiet.asked(MainActivity.this);
                     Intent confirm = it.getParcelableExtra(Intent.EXTRA_INTENT);
                     if (confirm != null) { confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); try { startActivity(confirm); } catch (Exception e) { upErr = "confirm"; upState = "fail"; } }
                 } else if (st == PackageInstaller.STATUS_SUCCESS) { upState = "idle"; updateFile().delete(); }
