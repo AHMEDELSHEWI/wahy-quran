@@ -1,0 +1,33 @@
+slow 300 {"page":50,"view":"imgvec","riw":"warsh","p":"50","rk":"warsh-t0!","shown":false,"txt":"","turning":false}
+slow 2500 {"page":50,"view":"imgvec","riw":"warsh","p":"50","rk":"warsh-t0!","shown":false,"txt":"","turning":false}
+slow 5000 {"page":50,"view":"imgvec","riw":"warsh","p":"50","rk":"warsh-t0!","shown":false,"txt":"","turning":false}
+turn while loading {"page":51,"view":"imgvec","riw":"warsh","p":"51","rk":"warsh-t0!","shown":false,"txt":"","turning":false}
+ready after 3186
+{"page":51,"view":"imgvec","riw":"warsh","p":"51","rk":"warsh-t0!","shown":true,"txt":"","turning":false}
+ok   two choices fast: the last {"page":51,"view":"imgvec","riw":"qunbul","p":"51","rk":"qunbul!","shown":true,"txt":"","turning":false}
+ok   then back to Hafs {"page":51,"view":"imgvec","riw":"hafs","p":"51","rk":"hafs","shown":true,"txt":"","turning":false}
+ok   the wajh chosen last {"page":51,"view":"imgvec","riw":"hisham","p":"51","rk":"hisham-t!","shown":true,"txt":"","turning":false}
+ok   14 quick turns warsh {"page":114,"view":"imgvec","riw":"warsh","p":"114","rk":"warsh-t0!","shown":true,"txt":"","turning":false}
+ok   quick swipes warsh {"page":123,"view":"imgvec","riw":"warsh","p":"123","rk":"warsh-t0!","shown":true,"txt":"","turning":false}
+ok   the picture is that page 123
+ok   14 quick turns hisham {"page":114,"view":"imgvec","riw":"hisham","p":"114","rk":"hisham-t!","shown":true,"txt":"","turning":false}
+ok   quick swipes hisham {"page":123,"view":"imgvec","riw":"hisham","p":"123","rk":"hisham-t!","shown":true,"txt":"","turning":false}
+ok   the picture is that page 123
+ok   page kept after Riw.set('qalun') {"page":293,"view":"imgvec","riw":"qalun","p":"293","rk":"qalun-qs!","shown":true,"txt":"","turning":false}
+ok   page kept after Riw.wajh('qalun','silah','silah') {"page":293,"view":"imgvec","riw":"qalun","p":"293","rk":"qalun-ql!","shown":true,"txt":"","turning":false}
+ok   page kept after Riw.set('duri_abi_amr') {"page":293,"view":"imgvec","riw":"duri_abi_amr","p":"293","rk":"duri_abi_amr-t!","shown":true,"txt":"","turning":false}
+ok   page kept after document.querySelector('#views [data-v=imgtaj]').click() {"page":293,"view":"imgtaj","riw":"hafs","shown":true,"txt":"","turning":false}
+ok   page kept after document.querySelector('#views [data-v=imgvec]').click() {"page":293,"view":"imgvec","riw":"hafs","p":"293","rk":"hafs","shown":true,"txt":"","turning":false}
+ok   page kept after Riw.set('warsh') {"page":293,"view":"imgvec","riw":"warsh","p":"293","rk":"warsh-t0!","shown":true,"txt":"","turning":false}
+drawn over 3:1:0w 3:1:0s 3:2:0w 3:2:1w 3:2:2w 3:2:3w 3:2:4w 3:2:5w 3:2:6w 3:3:0w 3:3:1w 3:3:2w
+ok   next page hidden from the start warsh
+drawn over 3:1:0w 3:1:0s 3:2:0w 3:2:1w 3:2:2w 3:2:3w 3:2:4w 3:2:5w 3:2:6w 3:3:0w 3:3:1w 3:3:2w
+ok   next page hidden from the start qalun
+drawn over 3:1:0w 3:2:0w 3:2:1w 3:2:2w 3:2:3w 3:2:4w 3:2:5w 3:2:6w 3:3:0w 3:3:1w 3:3:2w
+ok   next page hidden from the start hafs
+IDX warsh {"cur":"مَكِّيَّة","seen":true,"first":[]}
+IDX bazzi {"cur":"مَكِّيَّة","seen":true,"first":[]}
+IDX hisham {"cur":"مَكِّيَّة","seen":true,"first":[]}
+IDX hafs {"cur":"مَكِّيَّة","seen":true,"first":[]}
+LOGS none
+FAILED 0
