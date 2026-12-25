@@ -1,0 +1,4 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+now warsh 15 s no line 983 [{"seen":{},"gap":333.4,"dcl":181,"early":341,"page":471,"all":811,"gone":903},52,"warsh-t0!",""]
+turns without a line [ 11, 28, 26, 26, 27 ]
