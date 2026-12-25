@@ -1,0 +1,108 @@
+1 1 18 200/image/jpeg/10417 
+2 2 1262 503/image/jpeg/2515 
+3 3 1204 200/image/jpeg/13018 
+4 4 1102 200/image/jpeg/10611 
+5 5 1064 200/image/jpeg/7836 
+6 6 269 200/image/jpeg/3439 
+7 18 147 200/image/jpeg/10086 
+8 24 430 200/image/jpeg/12026 
+9 25 344 200/image/jpeg/10561 
+10 26 307 200/image/jpeg/9607 
+11 27 536 200/image/jpeg/6520 
+12 28 401 200/image/jpeg/10323 503/image/jpeg/2510
+13 29 420 200/image/jpeg/13503 
+14 30 331 200/image/jpeg/9103 
+15 31 207 200/image/jpeg/8513 
+16 32 125 200/image/jpeg/7156 
+17 33 538 200/image/jpeg/13439 
+18 34 313 200/image/jpeg/11461 
+19 35 319 200/image/jpeg/12532 
+20 36 315 200/image/jpeg/3850 
+21 37 375 200/image/jpeg/9329 
+22 38 252 200/image/jpeg/9570 
+23 39 514 503/image/jpeg/2473 
+24 40 552 200/image/jpeg/8929 503/image/jpeg/2505
+25 41 336 200/image/jpeg/12047 
+26 42 357 200/image/jpeg/6778 
+27 43 167 200/image/jpeg/8724 
+28 49 64 503/image/jpeg/2522 
+29 50 43 200/image/jpeg/12882 
+30 51 57 200/image/jpeg/13295 
+31 52 32 200/image/jpeg/12492 
+32 53 55 200/image/jpeg/6360 
+33 54 39 200/image/jpeg/5736 
+34 55 26 200/image/jpeg/2948 
+35 56 30 200/image/jpeg/4968 
+36 57 76 200/image/jpeg/5331 503/image/jpeg/2502
+37 78 14 200/image/jpeg/15281 
+38 79 20 200/image/jpeg/15965 
+39 80 10 200/image/jpeg/15039 
+40 81 19 200/image/jpeg/9609 
+41 82 5 200/image/jpeg/14200 
+42 83 16 200/image/jpeg/18581 
+43 84 15 200/image/jpeg/11248 
+44 85 22 200/image/jpeg/18113 
+45 86 10 200/image/jpeg/14336 
+46 87 15 200/image/jpeg/15423 
+47 88 15 200/image/jpeg/15217 
+48 89 24 200/image/jpeg/7941 503/image/jpeg/2460
+49 90 10 200/image/jpeg/8528 
+50 91 6 200/image/jpeg/15421 
+51 92 8 200/image/jpeg/11781 
+52 93 7 200/image/jpeg/16159 
+53 94 11 200/image/jpeg/14846 
+54 95 3 200/image/jpeg/16120 
+55 96 13 200/image/jpeg/12303 
+56 97 8 200/image/jpeg/9250 
+57 98 8 200/image/jpeg/15386 
+58 99 7 200/image/jpeg/16167 
+59 100 5 200/image/jpeg/12329 
+60 101 5 200/image/jpeg/8502 503/image/jpeg/2509
+61 102 6 200/image/jpeg/15053 
+62 103 7 200/image/jpeg/17373 
+63 104 5 200/image/jpeg/12026 
+64 105 2 200/image/jpeg/18068 
+65 106 5 200/image/jpeg/9131 
+66 107 5 200/image/jpeg/8492 
+67 108 4 200/image/jpeg/16546 
+68 109 4 200/image/jpeg/15825 
+69 110 5 200/image/jpeg/9626 
+70 111 5 200/image/jpeg/8501 
+71 112 3 200/image/jpeg/15973 
+72 113 3 200/image/jpeg/17100 503/image/jpeg/2497
+73 114 2 200/image/jpeg/15845 
+## book of one shown in another
+A {"on":true,"title":"مصحف الكويت","pn":"صفحة ١٥٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+B 150 {"on":true,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ١٥٠ من ٦٠٤","el":"CANVAS","px":"153,153,255","msg":""}
+B 151 (blue=tibyan 153,153,255) {"on":true,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ١٥١ من ٦٠٤","el":"CANVAS","px":"153,153,255","msg":""}
+B 152 {"on":true,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ١٥٢ من ٦٠٤","el":"CANVAS","px":"153,153,255","msg":""}
+after close {"on":false,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ١٥٢ من ٦٠٤","el":null,"px":null,"alt":null,"msg":""}
+## three other files opened over the reader
+page 300 offline, file saved {"on":true,"title":"مصحف الكويت","pn":"صفحة ٣٠٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+## number out of range
+dialog open: true {"on":true,"title":"مصحف الكويت","pn":"صفحة ٣٠٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+## maraji: whole file button
+مصحف الكويتصفحة ١٥٠
+{"on":true,"title":"مصحف دولة الكويت للقراءات العشر","pn":"صفحة ١٥٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+after «الملف كاملًا»: reader false book window true dialogs 1
+## first opening on a line that does not answer
+2 s {"on":true,"title":"دار الصحابة: القراءات العشر الصغرى","pn":"صفحة ١٥٠ من ٦٠٤","el":null,"px":null,"alt":null,"msg":"جارٍ فتح الصفحة…"}
+8 s {"on":true,"title":"دار الصحابة: القراءات العشر الصغرى","pn":"صفحة ١٥٠ من ٦٠٤","el":null,"px":null,"alt":null,"msg":"جارٍ فتح الصفحة…"}
+20 s {"on":true,"title":"دار الصحابة: القراءات العشر الصغرى","pn":"صفحة ١٥٠ من ٦٠٤","el":null,"px":null,"alt":null,"msg":"جارٍ فتح الصفحة…"}
+## phone Back over a reader that opened another
+word panel over the reader true
+{"on":true,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ٤٢ من ٦٠٤","el":"CANVAS","px":"153,153,255","msg":""}
+Back 1 {"on":false,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ٤٢ من ٦٠٤","el":null,"px":null,"alt":null,"msg":""} wd true list value musshaf_kuweit
+Back 2 {"on":false,"title":"مصحف التبيان في متشابهات القرآن","pn":"صفحة ٤٢ من ٦٠٤","el":null,"px":null,"alt":null,"msg":""} wd false
+errors 
+## reader
+ vol 2 {"f":"المجلد ٢، صفحة ٣١","e":"CANVAS"}
+ vol 3 {"f":"المجلد ٣، صفحة ٣١","e":"CANVAS"}
+ vol 4 {"f":"المجلد ٤، صفحة ٣١","e":"CANVAS"}
+ vol 5 {"f":"المجلد ٥، صفحة ٣١","e":"CANVAS"}
+file requests 5
+300 {"on":true,"title":"مصحف الكويت","pn":"صفحة ٣٠٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+300 {"on":true,"title":"مصحف الكويت","pn":"صفحة ٣٠٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+300 {"on":true,"title":"مصحف الكويت","pn":"صفحة ٣٠٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+300 {"on":true,"title":"مصحف الكويت","pn":"صفحة ٣٠٠ من ٦٠٤","el":"CANVAS","px":"255,153,153","msg":""}
+errors 
