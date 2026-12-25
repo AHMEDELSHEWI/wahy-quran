@@ -10,6 +10,8 @@
     for (let t = 0; t < T; t++) { let a = 0, b = 0; for (let v = 1; v < V; v++) { if (o.lp[t * V + v] > o.lp[t * V + a]) a = v; if (h.lp[t * V + v] > h.lp[t * V + b]) b = v; } A[t] = a; B[t] = b; }
     for (let t = 0; t < T; t++) { if (B[t] && h.wh) { n++; s += 1 / (1 + Math.exp(-h.wh[t])); } if (!B[t] && !A[t]) continue; k++; let hit = false; for (let d = -3; d <= 3 && !hit; d++) hit = (B[t] ? A[t + d] : B[t + d]) === (B[t] || A[t]); if (hit) m++; }
     return { n, wh: n ? s / n : 0, k, like: k ? m / k : 1 }; }
+  // how far the sound stands above what is behind it, in dB: the loud moments against the quiet ones (d: 80 bands x T moments, as the engines are given it, 0.4 s of nothing at both ends)
+  function above(d, T) { const e = []; for (let t = 42; t < T - 42; t += 2) { let s = 0; for (let m = 4; m < 60; m += 2) s += d[m * T + t]; e.push(s / 28); } e.sort((x, y) => x - y); return e.length < 20 ? 60 : 40 * (e[Math.floor(e.length * 0.92)] - e[Math.floor(e.length * 0.08)]); }
   // which engine is asked next, and whose answer is followed (runs beside the engines: infer-worker.js)
   const LOW = 0.84, BACK = 0.92;
   function router() { let L = [], N = 0, n = 0; const st = { ear: false, wh: false, like: 1, p: 0 };
@@ -17,7 +19,7 @@
       pick(a, b) { if (a && b) { const p = pair(a, b); if (p.k > 3) { L.push([p.k, p.like * p.k, p.n, p.wh * p.n]); let k = 0, l = 0, m = 0, w = 0, i = L.length - 1; for (; i >= 0 && k < 300; i--) { k += L[i][0]; l += L[i][1]; m += L[i][2]; w += L[i][3]; } L = L.slice(i + 1); N = k;
             st.like = l / k; st.p = m ? w / m : 0; st.wh = st.p > (st.wh ? 0.4 : 0.6); st.ear = st.wh || st.like < (st.ear ? BACK : LOW); } }
         return st.ear ? b || a : a || b; } }; }
-  if (typeof document === 'undefined') { W.Hams = { pair, router }; return; }
+  if (typeof document === 'undefined') { W.Hams = { pair, router, above }; return; }
 
   const PAIRS = ['دت', 'ذث', 'زس', 'زص', 'غخ', 'عح', 'ضط', 'جش', 'ظث'], SAME = new Set(PAIRS.flatMap(p => [p, p[1] + p[0]]));
   let on = false, ear = false, told = false, t0 = 0, found = false, near = false;
