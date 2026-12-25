@@ -1,0 +1,44 @@
+(page) page {"none":1}
+ok   wird {"id":"hmD","box":[494,785],"over":[],"cut":[],"out":[],"small":0}
+ok   wird الحصاد {"id":"hmD","box":[229,785],"over":[],"cut":[],"out":[],"small":0}
+ok   wird الأوسمة {"id":"hmD","box":[137,785],"over":[],"cut":[],"out":[],"small":0}
+ok   wird طلابي وأسرتي {"id":"hmD","box":[422,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log السابقة {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log الصفحات {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log الجلسات {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   mushaf {"id":"musD","box":[95,785],"over":[],"cut":[],"out":[],"small":0}
+ok   search {"id":"adwSrch","box":[517,785],"over":[],"cut":[],"out":[],"small":0}
+ok   settings {"id":"toolsD","box":[32,785],"over":[],"cut":[],"out":[],"small":0}
+ok   radio {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+ok   radio mur {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+ok   radio mur p2 {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+ok   radio mur p3 {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+ok   radio mur p4 {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+mur pages 5
+ok   radio muj {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+ok   radio riw {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+ok   radio taf {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+ok   radio mix {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+ok   radio playing {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+ok   radio cairo {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+NOW إذاعة القرآن الكريم من القاهرة
+مباشر الآن
+ok   radio paused {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+ok   radio search {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+(page) bar on the page {"none":1}
+ok   library {"id":"qirD","box":[20,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g0 {"id":"qirD","box":[422,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g1 {"id":"qirD","box":[318,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g2 {"id":"qirD","box":[317,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g3 {"id":"qirD","box":[229,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g4 {"id":"qirD","box":[423,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g5 {"id":"qirD","box":[57,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g6 {"id":"qirD","box":[366,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g7 {"id":"qirD","box":[417,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g8 {"id":"qirD","box":[467,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g9 {"id":"qirD","box":[487,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g10 {"id":"qirD","box":[190,785],"over":[],"cut":[],"out":[],"small":0}
+ok   library g11 {"id":"qirD","box":[343,785],"over":[],"cut":[],"out":[],"small":0}
+errors: none
+FAILED: 0 of 39
