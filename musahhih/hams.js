@@ -15,11 +15,11 @@
   // which engine is asked next, and whose answer is followed (runs beside the engines: infer-worker.js)
   // He leaves the first engine for a whisper, or where the two part and the sound does not stand clear of what is behind it; a learner's slips also part them a
   // little (the second is quicker to hear the verse as it should be), so in a clear place much more is asked
-  const LOW = 0.8, CLEAR = 0.68, BACK = 0.09;
+  const LOW = 0.93, CLEAR = 0.78, BACK = 0.04;
   function router() { let L = [], N = 0, n = 0; const st = { ear: false, wh: false, like: 1, p: 0, ab: 60 };
     return { st, fresh() { L = []; N = n = 0; Object.assign(st, { ear: false, wh: false, like: 1, p: 0, ab: 60 }); }, need: () => N < 80 || n++ % 5 === 0 ? 'both' : st.ear ? 'ear' : 'voice',
       pick(a, b, d, T) { if (a && b) { const p = pair(a, b); if (p.k > 3) { L.push([p.k, p.like * p.k, p.n, p.wh * p.n, above(d, T) * p.k]); let k = 0, l = 0, m = 0, w = 0, q = 0, i = L.length - 1; for (; i >= 0 && k < 300; i--) { k += L[i][0]; l += L[i][1]; m += L[i][2]; w += L[i][3]; q += L[i][4]; } L = L.slice(i + 1); N = k;
-            st.like = l / k; st.ab = q / k; st.p = m ? w / m : 0; st.wh = st.p > (st.wh ? 0.4 : 0.6); const lim = (st.ab > 26 ? CLEAR : LOW) - (k < 120 ? 0.08 : 0) + (st.ear ? BACK : 0); st.ear = st.wh || st.like < lim; } }
+            st.like = l / k; st.ab = q / k; st.p = m ? w / m : 0; st.wh = st.p > (st.wh ? 0.4 : 0.6); const lim = (st.ab > 24 ? CLEAR : LOW) - (k < 120 ? 0.05 : 0) + (st.ear ? BACK : 0); st.ear = st.wh || st.like < lim; } }
         return st.ear ? b || a : a || b; } }; }
   if (typeof document === 'undefined') { W.Hams = { pair, router, above }; return; }
 

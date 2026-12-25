@@ -1,32 +1,25 @@
 {
-"z": "50",
-"out": "lab-hams-e4",
+"z": "51",
+"out": "lab-hams-e5",
 "jobs": [
 {
-"tag": "per",
-"i": 0,
-"n": 2,
-"pre": "bash hams/new.sh lab-hams-r3 keep",
-"cmd": "node hams/per.js"
-},
-{
-"tag": "per",
-"i": 1,
-"n": 2,
-"pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "node hams/per.js"
-},
-{
 "tag": "live",
 "i": 0,
-"n": 2,
+"n": 3,
 "pre": "bash hams/new.sh lab-hams-r3 ",
 "cmd": "ROUTE=1 CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"
 },
 {
 "tag": "live",
 "i": 1,
-"n": 2,
+"n": 3,
+"pre": "bash hams/new.sh lab-hams-r3 ",
+"cmd": "ROUTE=1 CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"
+},
+{
+"tag": "live",
+"i": 2,
+"n": 3,
 "pre": "bash hams/new.sh lab-hams-r3 ",
 "cmd": "ROUTE=1 CFG=hams/live0.json node -r ./hams/cond.js engine-lab/live.js"
 },
@@ -52,53 +45,18 @@
 "cmd": "ROUTE=1 CFG=hams/norm.json node -r ./hams/cond.js engine-lab/live.js"
 },
 {
-"tag": "whis",
-"i": 0,
-"n": 5,
-"pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFGF=whis.json node -r ./hams/cond.js haraka/live.js"
-},
-{
-"tag": "whis",
-"i": 1,
-"n": 5,
-"pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFGF=whis.json node -r ./hams/cond.js haraka/live.js"
-},
-{
-"tag": "whis",
-"i": 2,
-"n": 5,
-"pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFGF=whis.json node -r ./hams/cond.js haraka/live.js"
-},
-{
-"tag": "whis",
-"i": 3,
-"n": 5,
-"pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFGF=whis.json node -r ./hams/cond.js haraka/live.js"
-},
-{
-"tag": "whis",
-"i": 4,
-"n": 5,
-"pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFGF=whis.json node -r ./hams/cond.js haraka/live.js"
-},
-{
-"tag": "pause",
+"tag": "agree",
 "i": 0,
 "n": 2,
-"pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFG=hams/pause.json node -r ./hams/cond.js engine-lab/live.js"
+"pre": "bash hams/new.sh lab-hams-r3",
+"cmd": "node hams/agree.js"
 },
 {
-"tag": "pause",
+"tag": "agree",
 "i": 1,
 "n": 2,
-"pre": "bash hams/new.sh lab-hams-r3 ",
-"cmd": "ROUTE=1 CFG=hams/pause.json node -r ./hams/cond.js engine-lab/live.js"
+"pre": "bash hams/new.sh lab-hams-r3",
+"cmd": "node hams/agree.js"
 }
 ]
 }
