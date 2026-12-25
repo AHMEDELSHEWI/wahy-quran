@@ -1,0 +1,41 @@
+-rw-r--r-- 1 runner runner 372665559 Dec 25 06:41 /home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/whisper.zip
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/whisper.zip: Zip archive data, at least v1.0 to extract, compression method=store
+3876 files
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn971.wav
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn834.wav
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn921.wav
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn863.wav
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn953.wav
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn965.wav
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn870.wav
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn891.wav
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn949.wav
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn890.wav
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn871.wav
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn944.wav
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_16000
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/whisper_22050
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/whisper_16000
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/train_data
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/train_data/normal_22050
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/train_data/normal_16000
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/train_data/whisper_22050
+/home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/train_data/whisper_16000
+
+{
+ "/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050 .wav": 169,
+ "/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_16000 .wav": 169,
+ "/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/whisper_22050 .wav": 169,
+ "/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/whisper_16000 .wav": 169,
+ "/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/train_data/normal_22050 .wav": 800,
+ "/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/train_data/normal_16000 .wav": 800,
+ "/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/train_data/whisper_22050 .wav": 800,
+ "/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/train_data/whisper_16000 .wav": 800
+}
+22050,1,2.638866 /home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn971.wav
+22050,1,5.444671 /home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn834.wav
+22050,1,5.505397 /home/runner/work/wahy-quran/wahy-quran/engine-lab/cache/real/ISIPLAB01-耳语音平行语料库-训练集测试集（不同采样率）/val_data/normal_22050/fn921.wav
