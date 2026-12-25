@@ -141,7 +141,7 @@ window.AyahShare = (() => {
 #shrD .rw .xs{flex:0 0 46px;padding:0}
 #shrD .pv{flex:1 1 auto;min-height:0;margin:10px 12px 0;background:#eef1ee;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;padding:8px}
 #shrD .pv canvas{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 1px 8px rgba(0,0,0,.14)}
-#shrD .pv .tx{background:#fff;border-radius:10px;padding:12px;width:100%;max-height:100%;overflow:hidden;white-space:pre-wrap;font-family:"KFGQPC Local","Amiri Quran Local",serif;text-align:center;line-height:1.95}
+#shrD .pv .tx{background:#fff;border-radius:10px;padding:12px;width:100%;max-height:100%;overflow:hidden;white-space:pre-wrap;-webkit-text-stroke:.012em;font-family:"KFGQPC Local","Amiri Quran Local",serif;text-align:center;line-height:1.95}
 #shrD .nt{flex:none;padding:6px 14px 0;font-size:14px;line-height:1.5;color:#6b4d10}
 #shrD .pgs{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px 0;font-size:15px;color:var(--soft);flex:none}
 #shrD .fin{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));flex:none}
