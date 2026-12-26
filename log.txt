@@ -1,0 +1,16 @@
+items 3 model 1
+items 3 model 1
+{"id":"plain 2.45-52","v":"old","kind":"plain","mk":{},"sec":210,"ev":[[5.1,"located","2:45",0]],"red":[],"nw":94,"end":"track 2:53/0","home":""}
+{"id":"plain 37.100-125","v":"old","kind":"plain","mk":{},"sec":355,"ev":[[5.7,"located","37:100",1]],"red":[],"nw":135,"end":"track 37:126/0","home":""}
+{"id":"plain 2.45-52","v":"new","kind":"plain","mk":{},"sec":210,"ev":[[5.1,"located","2:45",0]],"red":[],"nw":94,"end":"track 2:53/0","home":""}
+{"id":"plain warsh 7.57-64","v":"old","kind":"plain","mk":{},"sec":201,"ev":[[3.6,"located","7:57",0]],"red":[],"nw":123,"end":"track 7:65/0","home":""}
+{"id":"plain 37.100-125","v":"new","kind":"plain","mk":{},"sec":355,"ev":[[5.7,"located","37:100",1]],"red":[],"nw":135,"end":"track 37:126/0","home":""}
+{"id":"plain warsh 7.57-64","v":"new","kind":"plain","mk":{},"sec":201,"ev":[[3.6,"located","7:57",0]],"red":[],"nw":123,"end":"track 7:65/0","home":""}
+{"id":"plain shuba 2.47-51","v":"old","kind":"plain","mk":{},"sec":142,"ev":[[6.4,"located","2:47",0]],"red":[],"nw":70,"end":"track 2:52/0","home":""}
+{"id":"again 1 7.65","v":"old","kind":"again","mk":{},"sec":89,"ev":[[4,"located","7:64",0],[53.3,"located","7:65",0]],"red":[],"nw":58,"end":"track 7:67/0","home":""}
+{"id":"plain shuba 2.47-51","v":"new","kind":"plain","mk":{},"sec":142,"ev":[[6.4,"located","2:47",0]],"red":[],"nw":70,"end":"track 2:52/0","home":""}
+{"id":"again 1 7.65","v":"new","kind":"again","mk":{},"sec":89,"ev":[[4,"located","7:64",0],[53.3,"located","7:65",0]],"red":[],"nw":58,"end":"track 7:67/0","home":""}
+DONE 469
+{"id":"move 2 36","v":"old","kind":"move","mk":{"slip":50.4},"sec":85,"ev":[[4.5,"located","7:59",0],[53.2,"lost","",null],[54.6,"located","0:2",0],[56.6,"search","",null],[64.7,"located","36:1",0]],"red":[],"nw":29,"end":"track 36:5/0","home":""}
+{"id":"move 2 36","v":"new","kind":"move","mk":{"slip":50.4},"sec":85,"ev":[[4.5,"located","7:59",0],[53.2,"lost","",null],[54.6,"located","0:2",0],[56.6,"search","",null],[64.7,"located","36:1",0]],"red":[],"nw":29,"end":"track 36:5/0","home":""}
+DONE 538
