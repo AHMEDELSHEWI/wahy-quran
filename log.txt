@@ -1,0 +1,83 @@
+
+===== hafs after
+  ok   prompted 
+errs {"67:1":[],"67:2":["y delete «أَحْسَنُ» ح>","y delete «عَمَلًۭا» عَ>","y delete «عَمَلًۭا» مَ>"],"67:3":[]}
+  ok   words the sheikh said and he passed over: not red []
+  ok   67:2 not memorised, 67:3 is [1,3]
+{"t":9635,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":19202,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":30225,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5100,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":30226,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":34306,"e":"said","ok":true}
+{"t":35242,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":40460,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 63 s
+
+===== hafs over
+  ok   prompted 
+errs {"67:1":[],"67:2":["y delete «لِيَبْلُوَكُمْ» م>","y tajweed «أَيُّكُمْ» م>مَ","y delete «وَهُوَ» وووَ>"],"67:3":[]}
+  ok   what was read under the sheikh: not red []
+{"t":6828,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":16384,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":27304,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5000,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":27304,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":27826,"e":"ME says","k":"67:2","a":5,"b":null}
+{"t":31384,"e":"said","ok":true}
+{"t":35444,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 58 s
+
+===== hafs wrong
+  ok   prompted 
+  ok   prompted again 
+  FAIL at the same word {"t":42930,"e":"prompt","ai":5243,"w":5,"w1":9,"q":5000,"ok":true,"x":{"t0":8.74,"t1":16.76}}
+errs {"67:1":[],"67:2":[],"67:3":[]}
+reds []
+{"t":8350,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":17917,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":28830,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5000,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":28830,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":32910,"e":"said","ok":true}
+{"t":33633,"e":"ME says","k":"67:3","a":3,"b":4}
+{"t":42930,"e":"prompt","ai":5243,"w":5,"w1":9,"q":5000,"ok":true,"x":{"t0":8.74,"t1":16.76}}
+{"t":42930,"e":"sound","x":"67:3","t0":8.74,"t1":16.76}
+{"t":51010,"e":"said","ok":true}
+{"t":51632,"e":"ME says","k":"67:2","a":5,"b":null}
+{"t":59151,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 82 s
+
+===== hafs salah
+  ok   prompted 
+  ok   prompted in 67:3 
+  ok   at word 6 {"t":97953,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3020,"ok":true,"x":{"t0":11.46,"t1":16.76}}
+prompts after the end of 67:3 3
+errs {"1:1":[],"1:2":[],"1:3":[],"1:4":[],"1:5":[],"1:6":[],"1:7":["R madd «ٱلضَّآلِّينَ» اااااا>ااا","R delete «ٱلضَّآلِّينَ» للِ>","R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","R delete «ٱلضَّآلِّينَ» ن>"],"67:1":[],"67:2":["y delete «أَحْسَنُ» ح>","y delete «عَمَلًۭا» عَ>","y delete «عَمَلًۭا» مَ>"],"67:3":["y letter «تَرَىٰ» رَ>غَ"]}
+  FAIL no false red ["1:7 R madd «ٱلضَّآلِّينَ» اااااا>ااا","1:7 R delete «ٱلضَّآلِّينَ» للِ>","1:7 R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","1:7 R delete «ٱلضَّآلِّينَ» ن>"]
+  ok   the light is back 
+{"t":11777,"e":"ME says","k":"1:1","a":null,"b":null}
+{"t":17085,"e":"ME says","k":"1:2","a":null,"b":null}
+{"t":22965,"e":"ME says","k":"1:3","a":null,"b":null}
+{"t":27612,"e":"ME says","k":"1:4","a":null,"b":null}
+{"t":32084,"e":"ME says","k":"1:5","a":null,"b":null}
+{"t":38604,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":43964,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":58827,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":68634,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":77453,"e":"prompt","ai":5242,"w":5,"w1":7,"q":3000,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":77454,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":81534,"e":"said","ok":true}
+{"t":82041,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":87175,"e":"ME says","k":"67:3","a":0,"b":5}
+{"t":97953,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3020,"ok":true,"x":{"t0":11.46,"t1":16.76}}
+{"t":97953,"e":"sound","x":"67:3","t0":11.46,"t1":16.76}
+{"t":103313,"e":"said","ok":true}
+{"t":103716,"e":"ME says","k":"67:3","a":6,"b":null}
+{"t":119953,"e":"prompt","ai":5244,"w":0,"w1":2,"q":5300,"ok":true,"x":{"t0":0.38,"t1":4.02}}
+{"t":119953,"e":"sound","x":"67:4","t0":0.38,"t1":4.02}
+{"t":121953,"e":"said","ok":null}
+  ok   never two sounds at once []
+took 123 s
+
+FAILED: 2
