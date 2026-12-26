@@ -1,0 +1,18 @@
+engine 4436
+riwaya warsh mq:120 page 158
+sounds in 29
+  ok   listening 
+STUCK [["7:64"],300,["7:65",0,12],["7:73",13]] {"mode":"track","ai":"7:73","home":"","page":158,"sel":"7:73","bar":"","lst":"وجدتك: سورة الأعراف، الآية ٧٢. تابِع القراءة وأنا أتابعك كلم"} true 
+ERR Error: stuck
+    at run (/home/runner/work/wahy-quran/wahy-quran/fahs/stray-lab/screen.js:6:556)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/stray-lab/screen.js:14:282
+{"mode":"track","ai":"7:73","home":"","page":158,"sel":"7:73","bar":"","lst":"وجدتك: سورة الأعراف، الآية ٧٢. تابِع القراءة وأنا أتابعك كلم"}
+{"t":30662,"e":"warm","k":"7:64","ms":4367,"r":0.04124131347611218}
+{"t":34163,"e":"warm","k":"7:65","ms":2920,"r":0.04617108784977299}
+{"t":50344,"e":"warm","k":"7:66","ms":2949,"r":0.04051728199937499}
+{"t":67995,"e":"stray","ai":1018,"w":11,"w1":14,"ok":true}
+{"t":67996,"e":"sound","x":"7:65","t0":2096.15,"t1":2104.04}
+{"t":75935,"e":"said","ok":true}
+{"t":91566,"e":"warm","k":"7:74","ms":10872,"r":0.03886931489014541}
+errors: 
+FAILED: 1
