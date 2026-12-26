@@ -37,7 +37,8 @@ const TAKBIR=/ل+َ?ا+هُءَكبَ/;
 function step(r){ if(!L||!r) return; const t=now(), tr=L.tr;
   if(r.heard!=null){ if(r.heard){ lastH=t; empty=false; } else empty=true; }
   const k=tr.mode==='track'?tr.ai+'/'+tr.c:''; if((k&&k!==at)||(r.said&&r.said.length)){ if(at&&k&&k.split('/')[1]!=='0'){ bowed=false; } at=k||at; tries=0; if(r.said&&r.said.length) lastV=Math.max(lastV,t-900); }
-  if(r.heard&&TAKBIR.test(r.heard)&&!(tr.ai>=0&&/أَكْبَرُ/.test((tr.ayat[tr.ai]||{}).u||''))){ if(!bowed) log('takbir'); bowed=true; }
+  if(r.heard&&TAKBIR.test(r.heard)&&!(tr.ai>=0&&/أَكْبَرُ/.test((tr.ayat[tr.ai]||{}).u||''))){ if(!bowed) log('takbir'); bowed=true; if(MODE==='salah') tr.ent=tr.home=null; }   // he bowed: the passage is over, and al-Fatiha after it is no slip into another place
+  if(MODE==='salah'&&tr.home&&tr.home.out&&tr.home.out.ai<=6&&tr.home.ai>6) tr.home.go=true;
   if((r.events||[]).some(e=>e.t==='lost')) GQ=t-VT>1500?VT:-1;
   if(r.ai!=null&&r.reach!=null) RCH={ai:r.ai,to:r.reach};
   if(WAIT&&tr.mode==='track'&&inW(tr.ai)&&tr.c<tr.info(tr.ai).G.length&&!(r.events||[]).some(e=>e.t==='lost'||e.t==='located')) WAIT.at={ai:tr.ai,c:tr.c};
@@ -83,7 +84,7 @@ function after(){ const e=L.tr.ayE; if(e==null) return false; let n=0; for(const
 // silent for less than half a second, and the sheikh's word is fetched the moment the slip is known (his words Dec 25: «بيتأخر جدا في التصحيح لو أخطأت»)
 function wrong(a,E,soon){ if(!L||!S.fix||MODE==='salah'||!a) return; const e=(E||[]).find(x=>x.sev==='red'&&x.uth&&/^(letter|haraka|insert|delete|shadda|farsh|word)$/.test(x.kind)); if(!e) return; const w=a.u.slice(0,e.uth[0]).split(' ').length-1; WR={a,w,t:now(),soon}; if(hasRec()){ const n=a.u.split(' ').length; WR.x=piece(C().ayat().indexOf(a),Math.max(0,w-1),Math.min(n-1,w)).then(x=>{ load(x); return x; }); WR.x.catch(()=>{}); } }
 // he went into a look-alike of another place (index.html, strayed): at his first pause the sheikh says the words of his own passage, from where he left it, and never goes on with him there
-function stray(){ if(!L||!(on()||S.fix)) return; if(WR) WR=null; ST=now(); tries=0; key=''; const p=place(); if(p) ready(p,false); }
+function stray(){ if(!L||!(on()||S.fix)) return; { const H=L.tr.home; if(MODE==='salah'&&(bowed||!H||H.go||(H.out&&H.out.ai<=6&&H.ai>6))) return; } if(WR) WR=null; ST=now(); tries=0; key=''; const p=place(); if(p) ready(p,false); }
 // what was told of an ayah he had not begun is taken back (index.html, untell): its right word is not said
 function unsay(k){ if(WR&&WR.a.s+':'+WR.a.a===k) WR=null; }
 async function right(o){ const r=run; if(!o.x) return; try{ const x=await o.x; if(r!==run||talking||hold) return; if(now()-lastV<(o.soon?200:700)){ if(!WR&&now()-o.t<25000) WR=o; return; } log('right',{k:o.a.s+':'+o.a.a,w:o.w,after:Math.round(now()-o.t)}); { const tr=L.tr; if(tr.mode==='track') (L.cuts||(L.cuts=[])).push({ai:tr.ai,w:tr.info(tr.ai).word[tr.c]||0}); } await say([x]); }catch(e){} }

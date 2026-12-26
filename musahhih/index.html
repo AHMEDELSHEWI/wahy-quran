@@ -2746,7 +2746,7 @@ function handleStep0(r){
   for(const e of r.events){
     const a=e.ai!=null?TAY[e.ai]:null, k=a?a.s+':'+a.a:'';
     if(e.t==='maybe') LST.textContent='أظن أني وجدت موضعك… استمر في القراءة.';
-    else if(e.t==='stray') strayed(a,k,e); else if(e.t==='strayAt') strayAt(e);
+    else if(e.t==='stray'){ const H=tr&&tr.home; if(H&&e.to<=6&&e.ai>6&&window.Fath&&Fath.mode()==='salah') H.go=true; else strayed(a,k,e); }   // in prayer al-Fatiha is a new rak'a, never a slip else if(e.t==='strayAt') strayAt(e);
     else if(e.t==='located'){ if(live&&live.stray) strayEnd(e); if(live&&live.away){ const w=live.away; live.away=null; if(e.ai!==w.ai) untell(w.k); else if(live.told[w.k]) redTold(ayat[w.ai],w.k); } if(a.s>0){ liveTurn(a,false); sel=a; LST.textContent='وجدتك: سورة '+D.names[a.s-1]+'، الآية '+AR(AYN(a))+'. تابِع القراءة وأنا أتابعك كلمة كلمة.'; } else { PRE[k]={state:'l'}; drawPre(); LST.textContent='أسمع '+preName(a)+'…'; } }
     else if(e.t==='search') LST.textContent='أبحث عن الموضع الذي تقرؤه…';
     else if(e.t==='nobasmala'){ delete PRE['0:2']; drawPre(); }
