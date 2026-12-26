@@ -1,0 +1,42 @@
+
+===== qalun salah
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":4}} {"ready":true,"worker":true,"live":true,"heard":58.88,"back":2.176,"at":"track 5242","net":false,"open":0.7712999999999957,"mem":97714176,"riw":"qalun"} 0.06421844695005552
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":4}} {"ready":true,"worker":true,"live":true,"heard":60.8,"back":3.84,"at":"track 5242","net":false,"open":0.7712999999999957,"mem":128253952,"riw":"qalun"} 0.06751379493317845
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":5}} {"ready":true,"worker":true,"live":true,"heard":62.848,"back":3.072,"at":"track 5242","net":false,"open":0.7712999999999957,"mem":128253952,"riw":"qalun"} 0.07047387603855744
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":5}} {"ready":true,"worker":true,"live":true,"heard":64.896,"back":2.986,"at":"track 5242","net":false,"open":0.7712999999999957,"mem":128253952,"riw":"qalun"} 0.06734345514866766
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":null} {"ready":true,"worker":true,"live":true,"heard":66.816,"back":2.816,"at":"search 5242","net":false,"open":0.7712999999999957,"mem":128253952,"riw":"qalun"} 0.06904327956742023
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":null} {"ready":true,"worker":true,"live":true,"heard":68.864,"back":0.64,"at":"search 5242","net":false,"open":0.7712999999999957,"mem":128253952,"riw":"qalun"} 0.06906381921298306
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":null} {"ready":true,"worker":true,"live":true,"heard":70.912,"back":1.408,"at":"search 5242","net":false,"open":0.7712999999999957,"mem":128253952,"riw":"qalun"} 0.0681313782228946
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":null} {"ready":true,"worker":true,"live":true,"heard":72.832,"back":1.152,"at":"search 5242","net":false,"open":0.7712999999999957,"mem":128253952,"riw":"qalun"} 0.0684669454495596
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":null} {"ready":true,"worker":true,"live":true,"heard":74.88,"back":1.28,"at":"search 5242","net":false,"open":0.7712999999999957,"mem":128253952,"riw":"qalun"} 0.06964747671286886
+  FAIL prompted 
+  ok   prompted in 67:3 
+  ok   at word 6 {"t":146340,"e":"prompt","ai":5243,"w":6,"w1":15,"q":4442,"ok":true,"x":{"t0":55.599999999999994,"t1":69.5}}
+errs {"1:1":[],"1:2":[],"1:3":[],"1:4":[],"1:5":[],"1:6":[],"1:7":[],"67:1":[],"67:2":["y delete «أَيُّكُمْ» ءَ>","y delete «أَيُّكُمْ» ييُ>","y delete «أَحْسَنُ» ح>","R delete «عَمَلًۭا» عَ>","R delete «عَمَلًۭا» مَ>","y riwaya «وَهُوَ» >"],"67:3":["R letter «تَفَـٰوُتٍۢ» وُ>بُ"]}
+  FAIL no false red ["67:2 R delete «عَمَلًۭا» عَ>","67:2 R delete «عَمَلًۭا» مَ>","67:3 R letter «تَفَـٰوُتٍۢ» وُ>بُ"]
+  ok   the light is back 
+{"t":15029,"e":"ME says","k":"1:1","a":null,"b":null}
+{"t":19088,"e":"ME says","k":"1:2","a":null,"b":null}
+{"t":24089,"e":"ME says","k":"1:3","a":null,"b":null}
+{"t":27813,"e":"ME says","k":"1:4","a":null,"b":null}
+{"t":31528,"e":"ME says","k":"1:5","a":null,"b":null}
+{"t":37161,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":41771,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":57389,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":65520,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":115213,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":119618,"e":"ME says","k":"67:3","a":0,"b":5}
+{"t":136437,"e":"prompt","ai":5243,"w":6,"w1":9,"q":7908,"ok":true,"x":{"t0":55.599999999999994,"t1":60.599999999999994}}
+{"t":136438,"e":"sound","x":"67:3","t0":55.599999999999994,"t1":60.599999999999994}
+{"t":141538,"e":"said","ok":true}
+{"t":146340,"e":"prompt","ai":5243,"w":6,"w1":15,"q":4442,"ok":true,"x":{"t0":55.599999999999994,"t1":69.5}}
+{"t":146340,"e":"sound","x":"67:3","t0":55.599999999999994,"t1":69.5}
+{"t":160320,"e":"said","ok":true}
+{"t":160738,"e":"ME says","k":"67:3","a":6,"b":null}
+{"t":176737,"e":"prompt","ai":5244,"w":0,"w1":2,"q":4875,"ok":true,"x":{"t0":73.75,"t1":77.37}}
+{"t":176737,"e":"sound","x":"67:4","t0":73.75,"t1":77.37}
+{"t":179117,"e":"said","ok":null}
+  ok   never two sounds at once []
+took 181 s
+
+FAILED: 2
