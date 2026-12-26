@@ -923,7 +923,7 @@
         const over = PG.length - 1 - e2;
         const inLast = I.word[k2 - 1] === lw, before = lw === 0 ? got(0) >= 0.5 : I.word[this.cc] === lw || got(lw - 1) >= 0.7, some = inLast && got(lw) >= 0.5 && before, missed = !inLast && I.word[k2 - 1] === lw - 1 && I.word[k2] === lw && before && over >= Math.max(2, rem / 2);
         // no new letter for a while is a stop, but not while his voice goes on: he is holding the madd of the last word («ٱلضَّآلِّينَ»), whose other letters are still to come
-        const rest = endOut - gT1(PG.length - 1), held = rest < 300 && S.level(inp.end - 0.5 * SR, inp.end) > 0.4 * S.level(Math.max(from, inp.end - 6 * SR), inp.end);
+        const rest = endOut - gT1(PG.length - 1), held = rest < 300 && (() => { const h = 0.5 * SR; let m = 0; for (let e = inp.end; e > Math.max(from, inp.end - 6 * SR); e -= h) m = Math.max(m, S.level(e - h, e)); return S.level(inp.end - h, inp.end) > 0.4 * m; })();
         const still = (silent && rest >= this.margin) || (rest >= 70 && !held); let to = -1;
         if (((inLast && before) || missed) && (still || final) && over <= rem + 2) to = Math.min(PG.length - 1, e2 + rem);
         else if (((inLast && before) || missed) && over >= 5 && this.ayat[this.ai + 1] && this.ayat[this.ai + 1].s === I.ay.s) {   // the next ayah has begun
