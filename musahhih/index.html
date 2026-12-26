@@ -2859,6 +2859,7 @@ async function stopLive0(){
   const T0=performance.now(), left=()=>L.fd.back*1.9+L.looks; let all=left(); const tell=()=>{ all=Math.max(all,left()); if(performance.now()-T0>1200) { Phone.progress(all-left(),all,()=>{ L.enough=true; }); const W=document.querySelector('#phW .pht'); if(W&&!dataIn()) W.textContent='أنتظر الاتصال لأصحّح ما قرأته…'; } }, tick=setInterval(tell,500);
   try{ while(L.busy&&!L.enough) await new Promise(r=>setTimeout(r,60)); L.busy=true;
     for(let n=0;(L.fd.left>0)&&!L.enough;){ const e0=L.tr.stream.end, b0=L.fd.left; const r=await L.tr.step(false); L.fd.seen(r,e0); handleStep(r); if(L.fd.left<b0) n=0; else if(++n>6) break; }
+    if(!L.enough&&L.tr.finish&&L.tr.finish()) for(let n=0,z0='';n<60&&!L.enough;n++){ handleStep(await L.tr.step(false)); const z=L.tr.mode+L.tr.ai+'/'+L.tr.c+'/'+L.tr.f0; if(z===z0) break; z0=z; }   // he stopped in another place of his own surah: what he read there is judged too
     if(L.tr.mode==='track'&&!L.enough){ const r=await L.tr.step(true), stub=L.file&&L.tr.ai>=0&&L.tr.c>0&&L.tr.info(L.tr.ai).word[L.tr.c]===0; if(stub) r.events=r.events.filter(e=>e.t!=='part'||e.ai!==L.tr.ai); L.fd.seen(null,L.tr.stream.end); handleStep(r);
       const a=TAY[L.tr.ai]; if(a&&!stub&&!r.events.some(e=>e.t==='part')){ const k=a.s+':'+a.a; if(L.tr.c>0&&doneUpto[k]) quietly(()=>show(a,(L.tr.errs[k]||[]).map(unsure),null,true,doneUpto[k])); } } }catch(e){ console.warn(e); }
   { let ok=false; LOOKQ.then(()=>{ ok=true; }); await 0; while(!ok&&!L.enough) await new Promise(r=>setTimeout(r,60)); }
