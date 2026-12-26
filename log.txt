@@ -1,0 +1,48 @@
+
+===== qalun after
+  ok   prompted 
+errs {"67:1":[],"67:2":["y riwaya «وَهُوَ» >"],"67:3":["R letter «تَفَـٰوُتٍۢ» وُ>بُ"]}
+  FAIL words the sheikh said and he passed over: not red ["67:3 R letter «تَفَـٰوُتٍۢ» وُ>بُ"]
+  FAIL 67:2 not memorised, 67:3 is [1,9]
+{"t":12018,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":19967,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":32124,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5000,"ok":true,"x":{"t0":31.3,"t1":35.24}}
+{"t":32125,"e":"sound","x":"67:2","t0":31.3,"t1":35.24}
+{"t":36145,"e":"said","ok":true}
+{"t":37068,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":41592,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 71 s
+
+FAILED: 2
+
+===== hafs fatiha
+then 112:1 after 0.4 s {"1:5":[],"1:6":[],"1:7":["R madd «ٱلضَّآلِّينَ» اااااا>ااا","R delete «ٱلضَّآلِّينَ» للِ>","R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","R delete «ٱلضَّآلِّينَ» ن>"]}
+   [["1:5","heard to",7.68,"ayah closed at",6.85,"rms .5s",0.0018,"3s",0.0829,"وَءِييَااكَنَستَعِۦۦن"],["1:6","heard to",13.18,"ayah closed at",12.18,"rms .5s",0.0011,"3s",0.069,"صصِرَااطَلمُستَقِۦۦم"],["1:7","heard to",24.19,"ayah closed at",22.63,"rms .5s",0.1314,"3s",0.113,"وَلَضضَا"]]
+  FAIL no false red then 112:1 after 0.4 s ["1:7 R madd «ٱلضَّآلِّينَ» اااااا>ااا","1:7 R delete «ٱلضَّآلِّينَ» للِ>","1:7 R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","1:7 R delete «ٱلضَّآلِّينَ» ن>"]
+then 67:1 after 1.2 s {"1:6":[],"1:7":["R haraka «ٱلضَّآلِّينَ» ضضَ>ضضُ","R madd «ٱلضَّآلِّينَ» اااااا>ا","R delete «ٱلضَّآلِّينَ» للِ>","R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","R delete «ٱلضَّآلِّينَ» ن>"],"67:1":[]}
+   [["1:6","heard to",6.4,"ayah closed at",5.53,"rms .5s",0.0019,"3s",0.0833,"صصِرَااطَلمُستَقِۦۦم"],["1:7","heard to",18.3,"ayah closed at",16.73,"rms .5s",0.1314,"3s",0.113,"وَلَضَا"],["67:1","heard to",33.28,"ayah closed at",31.43,"rms .5s",0.0002,"3s",0.0179,"لِشَيءِںںںقَدِۦۦر"]]
+  FAIL no false red then 67:1 after 1.2 s ["1:7 R haraka «ٱلضَّآلِّينَ» ضضَ>ضضُ","1:7 R madd «ٱلضَّآلِّينَ» اااااا>ا","1:7 R delete «ٱلضَّآلِّينَ» للِ>","1:7 R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","1:7 R delete «ٱلضَّآلِّينَ» ن>"]
+then silence {"1:5":[],"1:6":[],"1:7":["R madd «ٱلضَّآلِّينَ» اااااا>ااا","R delete «ٱلضَّآلِّينَ» للِ>","R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","R delete «ٱلضَّآلِّينَ» ن>"]}
+   [["1:5","heard to",7.68,"ayah closed at",6.85,"rms .5s",0.0018,"3s",0.0829,"وَءِييَااكَنَستَعِۦۦن"],["1:6","heard to",13.18,"ayah closed at",12.18,"rms .5s",0.0011,"3s",0.069,"صصِرَااطَلمُستَقِۦۦم"],["1:7","heard to",24.19,"ayah closed at",22.63,"rms .5s",0.1314,"3s",0.113,"وَلَضضَا"]]
+  FAIL no false red then silence ["1:7 R madd «ٱلضَّآلِّينَ» اااااا>ااا","1:7 R delete «ٱلضَّآلِّينَ» للِ>","1:7 R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","1:7 R delete «ٱلضَّآلِّينَ» ن>"]
+al-Haqqa {"69:1":[],"69:2":[]}
+   [["69:1","heard to",8.7,"ayah closed at",5.27,"rms .5s",0.1579,"3s",0.1135,"ءَلحَااااقرَهمَلحَ"],["69:2","heard to",11.39,"ayah closed at",10.32,"rms .5s",0.0002,"3s",0.1019,"مَلحَااااقطَه"]]
+  ok   no false red al-Haqqa []
+{"t":11367,"e":"ME says","k":"1:5","a":null,"b":null}
+{"t":18020,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":23540,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":37619,"e":"ME says","k":"112:1","a":null,"b":null}
+{"t":41339,"e":"ME says","k":"112:2","a":null,"b":null}
+{"t":50816,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":57008,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":71888,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":88940,"e":"ME says","k":"1:5","a":null,"b":null}
+{"t":95615,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":101115,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":121622,"e":"ME says","k":"69:1","a":null,"b":null}
+{"t":126639,"e":"ME says","k":"69:2","a":null,"b":null}
+  ok   never two sounds at once []
+took 137 s
+
+FAILED: 3
