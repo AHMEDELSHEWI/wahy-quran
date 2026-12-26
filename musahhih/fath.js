@@ -17,27 +17,28 @@ const S=Object.assign({sec:5,all:false,fix:false,step:3,times:3,hide:true},(()=>
 // ---------- the state of one session ----------
 let ST=0; let MODE='', L=null, tm=0, run=0;             // run: a number that changes when whatever is going on is stopped
 let talking=0, deaf=0, hold=0;                // the reciter speaks; the microphone is not heard until; the loop rests
-let lastV=0, floor=0.002, lastH=0, empty=false, fed=0, VO=[], bowed=false, RCH=null, tries=0, at='', key='', AUDIO=null, WR=null, WAIT=null;
+let lastV=0, floor=0.002, lastH=0, empty=false, fed=0, VO=[], bowed=false, RCH=null, tries=0, at='', key='', AUDIO=null, WR=null, WAIT=null, VT=0, GQ=-1;   // VT: when he was last heard; GQ: the same, when the place was lost while he was silent
 const HELP=new Map();                         // ayat the reciter said to him just before he read them
 const helped=k=>{ const t=HELP.get(k); return !!t&&Date.now()-t<9e5; };
 const on=()=>!!L&&S.sec>0&&(!!MODE||S.all);
 // a phone lets sound start only after a touch: opened in the touch that starts the session, used where the player itself is refused
 let AC=null; const unlock=()=>{ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} };
 
-function begin(l){ L=l; run++; ST=0; fed=l.tr.stream.end; VO=[]; talking=deaf=hold=0; lastV=lastH=now(); empty=false; bowed=false; tries=0; at=key=''; AUDIO=WR=WAIT=RCH=null; clearInterval(tm); tm=setInterval(tick,100); }
+function begin(l){ L=l; run++; ST=0; fed=l.tr.stream.end; VO=[]; talking=deaf=hold=0; lastV=lastH=now(); empty=false; bowed=false; tries=0; at=key=''; AUDIO=WR=WAIT=RCH=null; VT=lastV; GQ=-1; clearInterval(tm); tm=setInterval(tick,100); }
 function end(){ run++; hush(); clearInterval(tm); L=null; hold=0; talking=0; if(WAIT){ const w=WAIT; WAIT=null; w.res(false); } if(MODE){ const m=MODE; MODE=''; if(m==='salah') dark(false); if(m==='talqin'){ bar(''); uncover(); } } box(''); }
 
 // ---------- what the microphone gives ----------
 // quiet is measured against the room itself: a fan is not a voice, and a whisper in a quiet room is one
 function hear(y){ if(!L) return y; const t=now(); if(talking||t<deaf) return null; if(!on()&&!S.fix&&!WAIT) return y;
   let q=0; for(let i=0;i<y.length;i+=2) q+=y[i]*y[i]; const r=Math.sqrt(q/(y.length/2||1)); floor=r<floor?floor*0.7+r*0.3:Math.min(0.03,floor*1.004+1e-7);
-  const v=r>Math.max(0.0016,floor*3.2); fed+=y.length; if(v) lastV=t; VO.push([fed,v?y.length:0]); if(VO.length>400) VO.splice(0,100); return y; }
+  const v=r>Math.max(0.0016,floor*3.2); fed+=y.length; if(v) lastV=VT=t; VO.push([fed,v?y.length:0]); if(VO.length>400) VO.splice(0,100); return y; }
 // the takbir as the engine writes it. In the Quran the name stands before «أكبر» with a kasra or inside an ayah that is being followed
 const TAKBIR=/ل+َ?ا+هُءَكبَ/;
 function step(r){ if(!L||!r) return; const t=now(), tr=L.tr;
   if(r.heard!=null){ if(r.heard){ lastH=t; empty=false; } else empty=true; }
   const k=tr.mode==='track'?tr.ai+'/'+tr.c:''; if((k&&k!==at)||(r.said&&r.said.length)){ if(at&&k&&k.split('/')[1]!=='0'){ bowed=false; } at=k||at; tries=0; if(r.said&&r.said.length) lastV=Math.max(lastV,t-900); }
   if(r.heard&&TAKBIR.test(r.heard)&&!(tr.ai>=0&&/أَكْبَرُ/.test((tr.ayat[tr.ai]||{}).u||''))){ if(!bowed) log('takbir'); bowed=true; }
+  if((r.events||[]).some(e=>e.t==='lost')) GQ=t-VT>1500?VT:-1;
   if(r.ai!=null&&r.reach!=null) RCH={ai:r.ai,to:r.reach};
   if(WAIT&&tr.mode==='track'&&inW(tr.ai)&&tr.c<tr.info(tr.ai).G.length&&!(r.events||[]).some(e=>e.t==='lost'||e.t==='located')) WAIT.at={ai:tr.ai,c:tr.c};
   { const H=tr.home; if(!H||!H.out) ST=0; else if(H.asked&&H.out.kin&&(H.fresh||0)>=24){ H.fresh=0; stray(); } }   // he went on there after he was called: he is called again at his next pause
@@ -50,7 +51,7 @@ async function back(p){ if(!p.stray||!WAIT||!L) return; const n=tries; if(await 
 // the words that the reciter said to him: passing over them, or reading them under his voice, is no mistake (index.html, cutOf)
 const given=(ai,w0,w1)=>{ if(L) (L.given||(L.given=[])).push({ai,w0,w1}); };
 function place(){ const tr=L.tr, N=C().ayat().length; if(WAIT&&WAIT.from<0) return null; if(WAIT&&(MODE==='test'||MODE==='talqin')&&!(tr.mode==='track'&&inW(tr.ai))&&!(tr.home&&tr.home.out&&inW(tr.home.ai))){ const ai=WAIT.at?WAIT.at.ai:WAIT.from, I=tr.info(ai), c=WAIT.at?WAIT.at.c:0; return {ai,a:tr.ayat[ai],w:I.word[c],c,n:I.ay.u.split(' ').length,stray:true}; }
-  let ai, c; if(tr.home&&tr.home.out){ ai=tr.home.ai; c=tr.home.g; } else if(tr.mode==='track'){ ai=tr.ai; c=tr.c; } else if(tr.gone&&MODE!=='salah'){ ai=tr.gone.ai; c=tr.gone.c; } else return null;
+  let ai, c; if(tr.home&&tr.home.out){ ai=tr.home.ai; c=tr.home.g; } else if(tr.mode==='track'){ ai=tr.ai; c=tr.c; } else if(tr.gone&&(MODE!=='salah'||(tr.gone.c>0&&GQ===VT))){ ai=tr.gone.ai; c=tr.gone.c; } else return null;   // in prayer only when the place was lost in his silence inside an ayah and he has said nothing since: he forgot, he did not bow
   if(!(ai>=0&&ai<N)) return null; const I=tr.info(ai); if(RCH&&RCH.ai===ai&&tr.mode==='track'){ let k=c; while(k<I.G.length&&I.uE[k]<=RCH.to) k++; c=k; }   // heard to its end though not judged yet
   if(c>=I.G.length) return null; const a=tr.ayat[ai]; if(!c&&a.a===1&&!(WAIT&&WAIT.from===ai)) return null;   // a surah ended: nothing is asked of him
   const w=I.word[c], home=tr.home&&tr.home.out&&w>0; return {ai,a,w:home?w-1:w,at:w,c,n:a.u.split(' ').length}; }   // called back from another place, he hears the word before too, and knows where he is
