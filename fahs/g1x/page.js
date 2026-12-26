@@ -1,0 +1,13 @@
+// runs in the page: a reader made of a sheikh's sound, whose loudspeaker is heard by his own microphone
+window.SIM=(()=>{ const SR=16000, wait=ms=>new Promise(r=>setTimeout(r,ms)); const A=()=>MushafCtx.ayat(), ix=k=>{ const [s,a]=k.split(':').map(Number); return A().findIndex(x=>x.s===s&&x.a===a); };
+  let who='Minshawy_Murattal_128kbps', noise=0; const T=new Map(), Q=[]; let cur=null, pos=0, echo=[], leak=0;
+  async function snd(k){ if(T.has(k)) return T.get(k); const a=A()[ix(k)], v=await MushafCtx.cmp().sheikh0(a,who); const o=await Engine.inferLong(v.x,MusEng.run), t=Engine.wordTimes(a,0,Engine.timing(a,o.lp,o.T,o.V,MusEng.D().vocab)); let pk=0; for(const q of v.x) pk=Math.max(pk,Math.abs(q)); const r={x:v.x.map(q=>q*0.5/pk),t}; T.set(k,r); return r; }
+  // words w0..w1 of an ayah (whole without them)
+  async function cut(k,w0,w1){ const s=await snd(k), n=s.t.length; if(w0==null) return s.x; const a=w0>0&&s.t[w0]?s.t[w0][0]-0.03:0, b=w1!=null&&w1<n-1&&s.t[w1+1]?s.t[w1+1][0]-0.02:s.x.length/SR; return s.x.slice(Math.max(0,Math.round(a*SR)),Math.round(b*SR)); }
+  const say=x=>new Promise(r=>Q.push({x,r})), idle=()=>!cur&&!Q.length;
+  function install(){ const c=MushafCtx.cmp(), p0=c.piece; c.piece=async(...z)=>{ const v=await p0(...z); BUF.push(v); return v; }; const push=FathLog.push.bind(FathLog); FathLog.push=e=>{ if(e.e==='sound'){ const v=BUF.slice().reverse().find(b=>b.t0===e.t0&&b.k===e.x); if(v){ const until=()=>FathLog.some(z=>z.e==='said'&&z.t>e.t); echo.push({x:v.x,p:-Math.round(0.15*SR),until}); } } return push(e); };
+    Engine.Resampler=class{ push(x){ return x; } }; navigator.mediaDevices.getUserMedia=async()=>{ const a=new AudioContext(), o=a.createMediaStreamDestination(); return o.stream; };
+    Engine.capture=async(ac,src,cb)=>{ const t0=performance.now(); let k=0; const t=setInterval(()=>{ const to=Math.floor((performance.now()-t0)/1000*SR); while(k+2048<=to){ const y=new Float32Array(2048); for(let i=0;i<2048;i++){ if(!cur&&Q.length){ cur=Q.shift(); pos=0; } if(cur){ y[i]=cur.x[pos++]||0; if(pos>=cur.x.length){ const r=cur.r; cur=null; r(); } } y[i]+=(Math.random()-0.5)*2*(noise||0.0004); }
+          for(const e of echo){ for(let i=0;i<2048;i++){ const p=e.p++; if(p>=0&&p<e.x.length) y[i]+=e.x[p]*0.6; } } echo=echo.filter(e=>e.p<e.x.length); k+=2048; cb(y); } },40); return {kind:'sim',disconnect(){ clearInterval(t); }}; }; }
+  const BUF=[]; const ev=(e,n=1)=>FathLog.filter(x=>x.e===e).length>=n; async function until(f,ms=30000){ const t=performance.now(); while(!f()){ if(performance.now()-t>ms) return false; await wait(50); } return true; }
+  return {snd,cut,say,idle,install,ev,until,wait,ix,set:o=>{ if(o.who){ who=o.who; T.clear(); } if(o.noise!=null) noise=o.noise; }}; })();
