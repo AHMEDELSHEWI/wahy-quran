@@ -1,0 +1,23 @@
+(page) page {"none":1}
+ok   wird {"id":"hmD","box":[349,640],"over":[],"cut":[],"out":[],"small":0}
+ok   wird الحصاد {"id":"hmD","box":[114,640],"over":[],"cut":[],"out":[],"small":0}
+ok   wird الأوسمة {"id":"hmD","box":[23,640],"over":[],"cut":[],"out":[],"small":0}
+ok   wird طلابي وأسرتي {"id":"hmD","box":[277,640],"over":[],"cut":[],"out":[],"small":0}
+ok   log {"id":"natD","box":[0,640],"over":[],"cut":[],"out":[],"small":0}
+ok   log السابقة {"id":"natD","box":[0,640],"over":[],"cut":[],"out":[],"small":0}
+ok   log الصفحات {"id":"natD","box":[0,640],"over":[],"cut":[],"out":[],"small":0}
+ok   log الجلسات {"id":"natD","box":[0,640],"over":[],"cut":[],"out":[],"small":0}
+ok   mushaf {"id":"musD","box":[56,640],"over":[],"cut":[],"out":[],"small":14}
+ok   search {"id":"adwSrch","box":[372,640],"over":[],"cut":[],"out":[],"small":0}
+ok   settings {"id":"toolsD","box":[25,640],"over":[],"cut":[],"out":[],"small":0}
+ok   marks {"id":"adwMarks","box":[391,640],"over":[],"cut":[],"out":[],"small":0}
+ok   listen {"id":"adwListen","box":[15,640],"over":[],"cut":[],"out":[],"small":0}
+ok   test {"id":"adwTest","box":[133,640],"over":[],"cut":[],"out":[],"small":0}
+ok   fath {"id":"fthM","box":[139,640],"over":[],"cut":[],"out":[],"small":0}
+ok   fath speaking {"id":"fthM","box":[139,640],"over":[],"cut":[],"out":[],"small":0}
+said 7 on false
+stopped: on false
+ok   fath options {"id":"fthM","box":[105,640],"over":[],"cut":[],"out":[],"small":0}
+FAIL word {"id":"wd","box":[8,640],"over":["wd +1276"],"cut":[],"out":[],"small":0}
+errors: none
+FAILED: 1 of 19
