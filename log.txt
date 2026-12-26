@@ -1,0 +1,14 @@
+engine 820
+riwaya hafs Husary_128kbps
+ERR Error: TypeError: Failed to fetch
+    at one (<anonymous>:273:185)
+    at Object.sheikh0 (<anonymous>:274:17)
+    at Object.snd (<anonymous>:4:100)
+    at <anonymous>:1:150
+    at <anonymous>:1:560
+    at <anonymous>:1:564 in (async()=>{ for(const k of ["1:1","1:2","1:3","1:4","1:5","1:6","1:7","59:22","59:23","112:1","112:2","112:3","112:4","2
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fahs/cdp.js:12:165)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/sim.js:21:938
+
+errors: 
+FAILED: 1
