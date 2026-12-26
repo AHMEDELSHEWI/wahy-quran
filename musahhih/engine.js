@@ -823,7 +823,7 @@
       // The passage he is reciting (his words Dec 26: he slipped from al-A'raf into a look-alike of al-Mu'minun and the sheikh went on with him there).
       // ent: where this passage began and how much of it was read; home: where he left it, while he is away; open: the page he has before him;
       // patience: how many whole ayat elsewhere, after a slip, make a new passage. Before the microphone: none, he is called back. In a recording: three.
-      this.open = this.prior; this.ent = null; this.read = 0; this.home = null; this.patience = o.patience ?? Infinity;
+      this.open = this.prior; this.openTo = o.openTo ?? null; this.ent = null; this.read = 0; this.home = null; this.patience = o.patience ?? Infinity;
       this.far = 8; if (o.start != null) this.trackFrom(o.start, 0, 0);
     }
     push(x) { this.stream.push(x); }
@@ -881,6 +881,7 @@
       let lp = -1; for (let i = n - 1; i >= 0; i--) if (al.pairs[i] >= 0) { lp = al.pairs[i]; break; }
       const part = subAyah(I.ay, cc, k, I.G), pc = cs[al.predStart], pe = cs[lp + 1], text = [...dec.text].slice(pc, pe).join(''), fa = Math.max(0, gT0(al.predStart) - 5), fb = Math.min(r.T, gT1(lp) + 12);
       let E = explain(part, text, dec.probs.slice(pc, pe)); if (!E.length) return out; E = verify(part, E, r.lp.subarray(fa * r.V, fb * r.V), fb - fa, r.V, this.vocab, null);
+      if (cc === 0 && this.seq && !(this.saidW.get(key) || new Set()).size) return out;   // the ayah he began may be another one: none of its words was shown yet
       let told = this.told.get(key); if (!told) this.told.set(key, told = new Set());
       const H = cs.slice(al.predStart, lp + 1).map((c, i) => [...dec.text].slice(c, cs[al.predStart + i + 1]).join('')), from = q => { for (let i = q; i < n; i++) if (al.pairs[i] >= 0) return al.pairs[i] - al.predStart; return 0; };
       for (const e of E) { if (e.sev !== 'red' || e.g == null || after[e.g] < Q.after || !(hit(e.g + 1) || hit(e.g + 2)) || !(e.g < 1 || hit(e.g - 1) || e.g > 1 && hit(e.g - 2)) || !this.plain(e)) continue; const g = cc + e.g; if (told.has(g) || g < (this.ayG0 || 0) + (this.ayG0 ? 2 : 0) || (this.at0 && g < this.at0 + 2) || (this.moved && e.g < 3) || (cc > 0 && e.g === 0)) continue;
@@ -908,7 +909,7 @@
     // set by the program itself (the test, the talqin, a picked recording): the place is certain, and it is the passage
     trackFrom(ai, g, from) { this.follow(ai, g, from); this.home = null; this.gone = null; this.ent = { ai, g, sure: true }; this.read = 0; }
     // he opened another page by hand: what he reads there is a new passage, not a slip
-    opened(a0, a1) { this.open = a0; const H = this.home, f = H && H.out; if (f && f.ai >= a0 - 1 && f.ai <= a1 + 1) H.go = true; this.hand = [a0, a1]; }
+    opened(a0, a1) { this.open = a0; this.openTo = a1; const H = this.home, f = H && H.out; if (f && f.ai >= a0 - 1 && f.ai <= a1 + 1) H.go = true; this.hand = [a0, a1]; }
     // he bowed (fath.js, in prayer): the passage is over where he stands, and what comes next is looked for afresh. The basmala of the next rak'a is not the end of 59:22
     bow() { this.bowed = true; this.ent = this.home = null; }
     follow(ai, g, from) { this.unsaid(); this.far = 8; this.mode = "track"; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.ayS = from; this.ayG0 = g; this.bad = 0; this.ayE = null; this.w0 = this.info(ai).word[g] || 0; this.cE = null; this.hop = null; this.seq = false; this.at0 = g; if (ai !== this.isti && ai !== this.basm) this.prior = ai; }
@@ -1067,7 +1068,7 @@
         if (f.ai === this.basm && this.prior != null && this.prior <= 6) f.ai = 0;                       // al-Fatiha's first ayah
         this.basmFor = null; this.expectStart = false; const p0 = this.prior;
         this.follow(f.ai, f.g, f.from != null ? f.from : Math.max(this.stream.base, absOf(gT0(f.predStart)) - 0.15 * SR));
-        if (!f.home) { this.ent = f.ai === this.isti || f.ai === this.basm ? null : { ai: f.ai, g: f.g, sure: p0 != null && this.open != null && Math.abs(f.ai - this.open) <= 15 }; this.read = 0; }
+        if (!f.home) { this.ent = f.ai === this.isti || f.ai === this.basm ? null : { ai: f.ai, g: f.g, sure: p0 != null && this.open != null && (Math.abs(f.ai - this.open) <= 15 || f.ai >= this.open && f.ai <= (this.openTo ?? -1)) }; this.read = 0; }
         const from0 = f.from != null ? f.from : absOf(gT0(f.predStart));
         // the same ayah, further on: its sound is still kept from its beginning, so the second judgement covers all of it
         const pre = f.ai === this.isti || f.ai === this.basm, w = this.gone || !pre && this.kept || null; this.gone = null; this.kept = pre && w && w.c > w.ayG0 && w.ayS != null && S.end - w.ayS < 90 * SR ? w : null; if (w) this.ayE = this.saidT; let hd = null;   // a sound that was a word before is not a word here too
@@ -1094,7 +1095,7 @@
         skipB = this.ai === this.basm && this.basmFor != null && this.c === 0 && PG.length >= 8 && al.k <= 2, used = PG.length - al.predStart - (al.tail || 0);
       const quality = used ? al.matches / Math.max(used, al.k - (this.c - this.cc)) : 1;
       // a surah ended, and what follows is not the basmala: the next surah's own beginning, or (after al-Fatiha above all) the beginning of another, looked for from its first sound
-      if (this.ai === this.basm && this.basmFor >= 0 && !final && PG.length >= 6 && al.matches < 0.5 * Math.min(PG.length, total)) { let R = []; for (let q = this.basmFor; this.ayat[q] && this.ayat[q].s === this.ayat[this.basmFor].s && R.length < PG.length + 6; q++) R = R.concat(this.info(q).G.slice(0, PG.length + 6 - R.length).map(g => g[0]));
+      if (this.ai === this.basm && this.basmFor != null && this.basmFor >= 0 && !final && PG.length >= 6 && al.matches < 0.5 * Math.min(PG.length, total)) { let R = []; for (let q = this.basmFor; this.ayat[q] && this.ayat[q].s === this.ayat[this.basmFor].s && R.length < PG.length + 6; q++) R = R.concat(this.info(q).G.slice(0, PG.length + 6 - R.length).map(g => g[0]));
         const a = alignPrefix(R, pred, true), fits = a.matches >= 5 && a.matches >= 0.7 * Math.max(a.k, PG.length - a.predStart) && a.matches >= al.matches + 2;
         if (fits || PG.length >= 8) { out.events.push({ t: 'nobasmala' }); if (fits) { this.ai = this.basmFor; this.c = this.cc = 0; } else { this.mode = 'search'; this.expectStart = this.ayat[this.basmFor].s === 2; this.cand = null; out.mode = 'search'; } this.basmFor = null; if (this.ayS != null) this.f0 = Math.max(S.base, this.ayS); return out; } }
       if (skipB) { out.events.push({ t: 'nobasmala' }); if (this.basmFor >= 0) { this.ai = this.basmFor; this.c = this.cc = 0; } else { this.mode = 'search'; this.expectStart = false; this.cand = null; this.f0 += 0.4 * SR; out.mode = 'search'; } this.basmFor = null; return out; }

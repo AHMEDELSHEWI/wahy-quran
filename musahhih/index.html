@@ -2551,8 +2551,8 @@ function keepRed(a,raw){ if(!live||!(a.s>0)) return; const S=live.reds||(live.re
 // while the sheikh answered him the microphone was deaf: what he read on meanwhile was not heard, so nothing in the words just there is called a mistake
 const inCut=(a,w)=>{ const Q=live&&live.cuts; if(!Q||!(a.s>0)) return false; const ai=ayat.indexOf(a); return Q.some(c=>{ if(c.ai===ai) return w>=c.w&&w<=c.w+5; const n=c.ai===ai-1&&ayat[c.ai]?ayat[c.ai].u.split(' ').length:1e9; return w<=c.w+5-n; }); };
 // words that the sheikh said to him (fath.js, given): when he passed over them, or read them while the sheikh was speaking, a letter not heard there is taken out, and the word he came in at is not red. When he did read them they are judged like any other
-function givenOf(a,raw){ const Q=live&&live.given, ai=Q?ayat.indexOf(a):-1; if(!Q||!(a.s>0)||!live.tr) return; const W=live.tr.info(ai).word, at=e=>e.uth?wordOfChar(a,e.uth[0]):-1, D=(x,y)=>raw.filter(e=>e.kind==='delete'&&at(e)>=x&&at(e)<=y), all=(x,y)=>W.filter(w=>w>=x&&w<=y).length;
-  for(const g of Q) if(g.ai===ai&&D(g.w0,g.w1).length>=0.3*all(g.w0,g.w1)){ let w=g.w1; while(w<g.w1+6&&all(w+1,w+1)&&D(w+1,w+1).length*2>=all(w+1,w+1)) w++; for(const e of D(g.w0,w)) raw.splice(raw.indexOf(e),1); for(const e of raw) if(e.sev==='red'&&!e.early&&at(e)>=g.w0&&at(e)<=w+1) e.sev='yellow'; } }
+function givenOf(a,raw){ const Q=live&&live.given, ai=Q?ayat.indexOf(a):-1; if(!Q||!(a.s>0)||!live.tr) return; const W=live.tr.info(ai).word, at=e=>e.uth?wordOfChar(a,e.uth[0]):-1, D=(x,y)=>raw.filter(e=>e.kind==='delete'&&at(e)>=x&&at(e)<=y), all=(x,y)=>W.filter(w=>w>=x&&w<=y).length, no=(x,y)=>D(x,y).reduce((s,e)=>s+(e.words?all(at(e),Math.min(y,at(e)+e.words-1)):1),0);   // words left out whole are one mistake, and count for all their letters
+  for(const g of Q) if(g.ai===ai&&no(g.w0,g.w1)>=0.3*all(g.w0,g.w1)){ let w=g.w1; while(w<g.w1+6&&all(w+1,w+1)&&no(w+1,w+1)*2>=all(w+1,w+1)) w++; for(const e of D(g.w0,w)) raw.splice(raw.indexOf(e),1); for(const e of raw) if(e.sev==='red'&&!e.early&&at(e)>=g.w0&&at(e)<=w+1) e.sev='yellow'; } }
 function cutOf(a,raw){ givenOf(a,raw); if(live&&live.cuts) for(const e of raw) if(e.uth&&e.sev==='red'&&!e.early&&inCut(a,wordOfChar(a,e.uth[0]))) e.sev='yellow'; }
 function show(a, errs, heard, append, upto){
   let out=[]; if(errs.some(e=>e.kind==='stray')){ out=Flags.apply(a,errs.filter(e=>e.kind==='stray')); const f=errs.filter(e=>e.kind!=='stray'); f.tm=errs.tm; f.quality=errs.quality; errs=f; }   // leaving his passage is no matter of how the rawi reads the word
@@ -2710,7 +2710,7 @@ async function startLive0(){ hush('mic'); if(Himma.warm) Himma.warm(); const PH=
   const src=ac.createMediaStreamSource(stream), rs=new Engine.Resampler(ac.sampleRate); let proc=null;
   const prior=ayat.indexOf(sel&&pageOf(sel)===page?sel:ayahsOfPage(page)[0]); LIVEPG=0;   // the page he is on, not an ayah picked earlier on another page
   SESS=Date.now(); const NI=EXTRA.length===2?ayat.length:-1, NB=EXTRA.length===2?ayat.length+1:-1; PRE={}; drawPre();
-  const tr=new Engine.Tracker({ayat:TAY,vocab:D.vocab,run:runModel,locator:LOC,prior,isti:NI,basm:NB});
+  const tr=new Engine.Tracker({ayat:TAY,vocab:D.vocab,run:runModel,locator:LOC,prior,openTo:ayat.indexOf(ayahsOfPage(page).filter(z=>z.s>0).pop()),isti:NI,basm:NB});
   live={sid:SESS,stream,ac,proc,tr,fd:PH.feeder(tr,PH.mode()==='after'),quiet:PH.mode()==='after',told:{},done:{},looks:0,busy:false,timer:0,stopping:false,lags:[]}; HOLD=null; if(live.quiet) tr.quick=null; if(PH.strong()) ear2();
   // a call or another program took the microphone: the session ends and says so, instead of listening to nothing
   // held for a while (a call, the screen locked): the sound is opened again when he is back; ten seconds before his eyes with no sound at all, and the session ends in the same words
