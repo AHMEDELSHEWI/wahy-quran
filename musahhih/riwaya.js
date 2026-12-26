@@ -329,7 +329,7 @@ window.RiwX = (() => {
   function whole(ay, errs) { const R = new Map(); for (const e of errs) if (e.gone && e.run && !e.words) { if (!R.has(e.run)) R.set(e.run, []); R.get(e.run).push(e); } if (!R.size) return errs;
     const W = words(ay.u), out = errs.filter(e => !(e.gone && e.run && !e.words && R.get(e.run).length >= 3)); let one = false;
     for (const L of R.values()) { if (L.length < 3) continue; one = true; L.sort((x, y) => x.uth[0] - y.uth[0]); const w0 = wordIdx(ay.u, L[0].uth[0]), w1 = wordIdx(ay.u, L[L.length - 1].uth[0]), n = L.filter(e => e.sev === 'red').length;
-      out.push({ ...L.find(e => e.sev === 'red') || L[0], uth: [W[w0][0], W[w1][1]], kind: 'delete', exp: L[0].exp, got: '', rules: [], words: w1 - w0 + 1, sev: n >= L.length / 3 || L.some(e => e.early) ? 'red' : 'yellow' }); }
+      out.push({ ...L.find(e => e.sev === 'red') || L[0], uth: [W[w0][0], W[w1][1]], kind: 'delete', exp: L[0].exp, got: '', rules: [], words: w1 - w0 + 1, sev: n >= L.length / 3 || n + L.filter(e => e.nil).length >= Math.max(4, L.length / 2) || L.some(e => e.early) ? 'red' : 'yellow' }); }
     if (!one) return errs; out.sort((x, y) => (x.uth ? x.uth[0] : 0) - (y.uth ? y.uth[0] : 0)); out.tm = errs.tm; out.quality = errs.quality; return out; }
   function adjust(ay, errs, full) { if (!ay) return errs; const K = errs.filter(e => e.words); if (!K.length) return full ? whole(ay, adjust1(ay, errs, full)) : adjust1(ay, errs, full);
     const x = errs.filter(e => !e.words); x.tm = errs.tm; x.quality = errs.quality; const o = whole(ay, adjust1(ay, x, full)), tm = o.tm, q = o.quality, r = o.concat(K).sort((a, b) => (a.uth ? a.uth[0] : 0) - (b.uth ? b.uth[0] : 0)); r.tm = tm; r.quality = q; return r; }
