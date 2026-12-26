@@ -119,6 +119,26 @@
       x = y + ok; }
     return ops;
   }
+  // words left out: the letters alone may lay what is left of the text over the words in many ways («قَرَأْتَ» left standing with the letters of «ٱلْقُرْءَانَ»), and words read rightly turn red.
+  // Where whole words taken out leave the text as it was heard, vowels and all, it is laid so
+  function relay(ops, ref, pred, heads) {
+    const V = x => { const c = x.slice(-1); return HARAKAT.includes(c) ? c : ''; }, diff = (r, p) => r[0] !== p[0] ? 1 : V(r) !== V(p) ? 0.5 : 0, bad = o => o[0] !== 'equal' || diff(ref[o[1]], pred[o[2]]) > 0, n = ref.length;
+    let x = 0; while (x < ops.length && ops[x][0] === 'insert') x++;   // what was heard before the ayah began
+    for (; x < ops.length; x++) { if (!bad(ops[x])) continue; let y = x, d = 0, z = 0; for (let q = x; q < ops.length && q - y <= 6; q++) if (bad(ops[q])) { y = q; z++; if (ops[q][0] === 'delete') d++; } if (d < 2 && !(ops[x][1] < 3 && z > 2)) { x = y; continue; }
+      let a = x, b = y + 1; for (let c = 0; a > 0; a--) { if (ops[a][0] !== 'insert' && heads.has(ops[a][1]) && ++c > 1 || ops[a - 1][0] === 'insert') break; } const lead = ops.slice(0, a).every(o => o[0] === 'insert' && o[1] === 0) && ops[a][1] === 0 ? Math.max(a, 5) : 0; if (lead) a = 0;   // the end of the ayah before, still in the sound, costs nothing while (b < ops.length && (ops[b][0] === 'insert' || !heads.has(ops[b][1]))) b++;
+      const i0 = lead ? 0 : ops[a][1], j0 = lead ? 0 : ops[a][2], i1 = b < ops.length ? ops[b][1] : n, j1 = b < ops.length ? ops[b][2] : pred.length; if (i1 - i0 > 90 || j1 - j0 > 90) { x = y; continue; }
+      const W = []; for (let i = i0; i < i1; i++) if (heads.has(i)) W.push(i); W.push(i1);
+      let cost = 0; { const del = new Set(); let run = false; for (let q = a; q < b; q++) if (ops[q][0] === 'delete') del.add(ops[q][1]); else if (ops[q][0] === 'insert') cost += lead && ops[q][1] === 0 ? 0.05 : 1; else cost += diff(ref[ops[q][1]], pred[ops[q][2]]); for (let i = i0; i < W[0]; i++) if (del.has(i)) cost++; for (let q = 0; q + 1 < W.length; q++) { let c = 0; for (let i = W[q]; i < W[q + 1]; i++) if (del.has(i)) c++; if (c === W[q + 1] - W[q]) { if (!run) cost++; run = true; } else { cost += c; run = false; } } }
+      let best = null; const P = pred.slice(j0, j1), m = P.length;
+      for (let f = 0; f < W.length - 1; f++) for (let t = f + 1; t < W.length; t++) { const k = W[t] - W[f], L = i1 - i0 - k; if (k < 2 || Math.max(L - m, m - lead - L) + 1 >= cost) continue; const R = []; for (let i = i0; i < i1; i++) if (i < W[f] || i >= W[t]) R.push(i);
+        const D = [Float32Array.from({ length: m + 1 }, (z, j) => lead ? Math.max(0, j - lead) + 0.05 * Math.min(j, lead) : j)]; for (let i = 1; i <= L; i++) { const c = new Float32Array(m + 1), u = D[i - 1]; c[0] = i; for (let j = 1; j <= m; j++) c[j] = Math.min(u[j - 1] + diff(ref[R[i - 1]], P[j - 1]), u[j] + 1, c[j - 1] + 1); D.push(c); }
+        if (D[L][m] + 1 + 0.01 * k < cost) { cost = D[L][m] + 1 + 0.01 * k; best = { D, R, h: W[f], k }; } }
+      if (!best) { x = y; continue; }
+      const L = []; { const { D, R, h, k } = best; let i = R.length, j = m, put = false; const gone = () => { if (!put) { put = true; for (let q = k - 1; q >= 0; q--) L.push(['delete', h + q, j0 + j]); } }, end = h + k;
+        if (end === i1) gone(); while (i > 0 || j > 0) { if (!put && (i === 0 || R[i - 1] < h)) gone(); const c = D[i][j], eq = (x, y) => Math.abs(x - y) < 1e-4; if (i > 0 && j > 0 && eq(c, D[i - 1][j - 1] + diff(ref[R[i - 1]], P[j - 1]))) { L.push([ref[R[i - 1]][0] === P[j - 1][0] ? 'equal' : 'replace', R[i - 1], j0 + j - 1]); i--; j--; } else if (i > 0 && eq(c, D[i - 1][j] + 1)) { L.push(['delete', R[i - 1], j0 + j]); i--; } else { L.push(['insert', i ? R[i - 1] + 1 : i0, j0 + j - 1]); j--; } } gone(); }
+      L.reverse(); ops.splice(a, b - a, ...L); x = a + L.length - 1; }
+    return ops;
+  }
   // rule kinds: madd | leen | ghunnah | full (idgham kamel / tashdeed) | match | desc
   const KIND = { 1: 'madd', 2: 'madd', 3: 'madd', 4: 'madd', 5: 'madd', 6: 'leen', 7: 'madd', 41: 'madd', 42: 'leen', 13: 'match', 14: 'ghunnah', 15: 'ghunnah', 16: 'ghunnah', 17: 'match', 18: 'ghunnah', 19: 'ghunnah', 20: 'ghunnah', 21: 'ghunnah', 22: 'full', 25: 'full', 28: 'match', 29: 'match' };
   // allowed madd counts for Hafs from al-Shatibiyya (golden first)
@@ -148,7 +168,7 @@
     const gConf = []; let pi = 0;
     for (const g of pred) { let mn = 1; for (let k = 0; k < [...g].length; k++) { const p = predProbs ? predProbs[pi + k] : 1; if (p < mn) mn = p; } pi += [...g].length; gConf.push(mn); }
     const heads = new Set(); { let s = 0; ref.forEach((g, i) => { if (!i || (ay.u || '').slice(map[s - 1], map[s]).indexOf(' ') >= 0) heads.add(i); s += g.length; }); }
-    const al = opcodes(ref.map(g => g[0]), pred.map(g => g[0]), heads);
+    const al = relay(opcodes(ref.map(g => g[0]), pred.map(g => g[0]), heads), ref, pred, heads);
     let rs = 0, re = 0;
     const startOf = []; { let s = 0; for (const g of ref) { startOf.push(s); s += g.length; } startOf.push(s); }
     // every error remembers its group (g), and what was heard there (hg): the second check weighs the two readings against each other
@@ -421,14 +441,24 @@
   const isBase = c => /[\u0621-\u063A\u0641-\u064A\u0671]/.test(c);
   function lastLetters(u, a, b, n) { let i = b; for (let c = 0; i > a && c < n; ) { i--; if (isBase(u[i])) c++; } return i; }
   function firstLetters(u, a, b, n) { let i = a; for (let c = 0; i < b && c < n; i++) if (isBase(u[i])) c++; while (i < b && !isBase(u[i])) i++; return i; }
+  // the words left out whole, as stretches: [first, last word]. When the time between what stands before and after holds them, he may have said them and the sound was lost: such a stretch is left out of the answer
+  function goneRuns(ay, errs, tm) {
+    const G = tm.groups, n = G.length, del = new Set(); for (const e of errs) if (e.op === 'delete' && e.g != null) del.add(e.g); if (del.size < 2) return null;
+    const W = []; { let w = 0, c = 0; for (let i = 0; i < n; i++) { const x = ay.m[tm.gStart[i]]; for (; c < x; c++) if (ay.u[c] === ' ') w++; W.push(w); } }
+    const R = []; for (let i = 0; i < n;) { let j = i, d = 0; while (j < n && W[j] === W[i]) { if (del.has(j)) d++; j++; } if (d === j - i || (j - i >= 4 && d === j - i - 1)) { const L = R[R.length - 1]; if (L && L.g1 === i) { L.g1 = j; L.b = W[i]; } else R.push({ a: W[i], b: W[i], g0: i, g1: j }); } i = j; }
+    if (!R.length) return null; const live = []; for (let i = 0; i < n; i++) if (!del.has(i) && tm.onset(i) >= 0) live.push(i); if (live.length < 4) return null;
+    const mean = (tm.onset(live[live.length - 1]) + tm.dur(live[live.length - 1]) - tm.onset(live[0])) / live.length;
+    return { W, L: R.filter(r => { let p = -1, q = -1; for (const i of live) { if (i < r.g0) p = i; else if (i >= r.g1 && q < 0) q = i; } if (p < 0 || q < 0) return true; const gap = tm.onset(q) - tm.onset(p) - Math.min(tm.dur(p), 3 * mean); return gap < 60 || gap < 0.6 * mean * (r.g1 - r.g0); }) };
+  }
   function stopZones(ay, tm, cut) {
-    const Z = [], u = ay.u, map = ay.m, seen = new Set();
+    const Z = [], u = ay.u, map = ay.m, seen = new Set(), gone = tm && tm.gone;
     const zone = (p, soft) => {
       const ws = u.lastIndexOf(' ', p) + 1; let we = u.indexOf(' ', p); if (we < 0) we = u.length; if (seen.has(we)) return; seen.add(we);
-      const ns = we + 1; let ne = u.indexOf(' ', ns); if (ne < 0) ne = u.length;
+      let ns = we + 1; if (gone) { const w = u.slice(0, we).split(' ').length - 1, r = gone.L.find(x => x.a === w + 1); if (r) { let c = 0; ns = 0; while (c <= r.b && ns < u.length) if (u[ns++] === ' ') c++; } } let ne = u.indexOf(' ', ns); if (ne < 0) ne = u.length;
       Z.push({ end: [lastLetters(u, ws, we, 2), we + 1], start: [ns, firstLetters(u, ns, ne, 2)], soft, wasl: u[ns] === 'ٱ', fath: /[ًࣰ]/.test(u.slice(ws, we)) });
     };
     if (tm && tm.pause) for (const k of tm.pause) zone(map[tm.gStart[k]], false); if (cut != null) zone(cut, false);
+    if (gone) for (const r of gone.L) if (r.g1 === tm.groups.length && r.g0 > 0) zone(map[tm.gStart[r.g0 - 1]], false);   // he left out the end of the ayah: the word before it is the one he stopped on
     // where the mushaf has a stop sign, stopping is right even when the breath was too short to be seen in the sound:
     // there only the plain forms of a stop are let pass (sukun on the last letter, tanween said as alif or dropped)
     const marks = STOPS[ay.s + ':' + ay.a] || []; if (marks.length) { let w = 0, st = 0;
@@ -439,7 +469,7 @@
     const Z = stopZones(ay, tm, cut); if (!Z.length) return errs;
     const hit = (e, r) => e.kind === 'insert' ? (e.uth[0] >= r[0] && e.uth[0] <= r[1]) : (e.uth[0] < r[1] && e.uth[1] > r[0]);
     return errs.filter(e => {
-      if (!e.uth) return true;
+      if (!e.uth || e.gone) return true;
       for (const z of Z) {
         if (hit(e, z.end)) {
           if (/^[يو]$/.test(e.exp || '') && /^([يو])\1+$/.test(e.got || '') && e.got[0] === e.exp) return false;   // leen held at the stop: 2, 4 or 6
@@ -467,9 +497,9 @@
     let fe = u.indexOf(' '); if (fe < 0) fe = u.length; const wasl = u[0] === 'ٱ', start = [0, firstLetters(u, 0, fe, wasl ? 3 : 1)];
     const hit = (e, r) => e.kind === 'insert' ? (e.uth[0] >= r[0] && e.uth[0] <= r[1]) : (e.uth[0] < r[1] && e.uth[1] > r[0]);
     return errs.filter(e => {
-      if (!e.uth) return true;
+      if (!e.uth || e.gone) return true;
       if (hit(e, end)) {
-        if (e.kind === 'haraka') { const w = writtenVowel(u, e.uth[0]); if (w && e.gotH === w) return false; return true; }
+        if (e.kind === 'haraka') { const w = writtenVowel(u, e.uth[0]); if (w && e.gotH === w) return false; if ((e.exp || '').length === 1 && /^(.)\1[َُِ]$/.test(e.got || '') && e.got[0] === e.exp) return false; return true; }   // «مَالِيَهْ هَلَكَ» joined with idgham
         if (e.kind === 'insert') return false;                                   // the vowel, tanween noon or silah said in joining
         if (/[ًࣰ]ۢ?[اى]$/.test(u) && ((e.kind === 'madd' && !e.byTime && e.predLen > 2) || (e.kind === 'shadda' && e.predLen > (e.expLen || [2])[0]))) return false;
         if (e.kind === 'letter' || e.kind === 'tajweed') { const x = (e.exp || '') + (e.got || ''); if (/[نںتهاىۥۦ]/.test(x)) return false;
@@ -514,6 +544,10 @@
     if (!tm) return errs;
     const { A, groups, gStart, dur, pace } = tm, map = ay.m;
     const out = [];
+    // words left out whole: they are one slip however many they are (run), and what joins the words on their two sides was never said as it is written
+    { const g = tm.gone = goneRuns(ay, errs, tm); if (g) { const u = ay.u, at = []; { let a = 0; for (const w of u.split(' ')) { at.push([a, a + w.length]); a += w.length + 1; } } g.L.forEach((r, i) => { for (const e of errs) if (e.g >= r.g0 && e.g < r.g1 && e.op === 'delete') { e.gone = 1; e.run = i + 1; } });
+        const J = []; for (const r of g.L) { if (r.g1 >= tm.groups.length || !r.g0) continue; const p = at[r.a - 1], q = at[r.b + 1]; if (p) J.push([lastLetters(u, p[0], p[1], 1), p[1] + 1]); if (q) J.push([q[0], firstLetters(u, q[0], q[1], 1)]); }
+        if (J.length) errs = errs.filter(e => !e.uth || e.gone || e.kind === 'madd' || !J.some(([a, b]) => e.kind === 'insert' ? e.uth[0] >= a && e.uth[0] <= b : e.uth[0] < b && e.uth[1] > a)); } }
     const errs0 = errs; errs = dropRepeats(ay, joinForms(ay, dropStopForms(ay, errs, tm, cut)), groups);
     // a breath of about 0.4 s where no stop is marked: a form of stopping heard there may be right, so check, not wrong
     if (tm.brief.size) { const keep = new Set(dropStopForms(ay, errs, { ...tm, pause: tm.brief }, null)); for (const e of errs) if (!keep.has(e) && (e.kind === 'haraka' ? e.gotH === 'سكون' : e.kind === 'insert' ? /^(ءَ|ه)$/.test(e.got) || /^ا+$/.test(e.got) && /[ًࣰ][^ ة]*[اى][^ ]*$|ا۠?$/.test(ay.u.slice(ay.u.lastIndexOf(' ', e.uth[0] - 1) + 1).split(' ')[0]) : e.kind === 'ghunnah' || e.kind === 'shadda' ? e.predLen < e.expLen[0] && ay.u[e.uth[0] - 1] === ' ' : e.kind === 'tajweed' && /^[نم]$/.test(e.got) ? /^[نں۾]/.test(e.exp) : /^([نں۾]+|ت[َُِ]?)$/.test(e.exp || '') && /[ةًࣰٌࣱٍࣲ]/.test(ay.u.slice(Math.max(0, e.uth[0] - 1), e.uth[1])))) e.brief = 1; }
@@ -560,7 +594,7 @@
       // four sounds in a row beside it that were given next to no time (a fiftieth of a second for a letter): the text slipped over the sound there, and no length can be read from it
       const thin = j => j >= 0 && j < groups.length && dur(j) <= 1.5 * groups[j].length, slipped = k => thin(k - 1) && thin(k - 2) && thin(k - 3) && thin(k - 4) || thin(k + 1) && thin(k + 2) && thin(k + 3) && thin(k + 4);
       for (const t of timedLengths(ay, tm)) {
-        if (t.last || slipped(t.k)) continue;                                   // the last sound before a stop may be held as the reader likes
+        if (t.last || slipped(t.k) || tm.gone && tm.gone.L.some(r => t.k >= r.g0 - 2 && t.k <= r.g1 + 1)) continue;                                   // the last sound before a stop may be held as the reader likes
         const a = start[t.k], b = start[t.k] + groups[t.k].length, uth = [map[a], map[b - 1] + 1];
         if (out.some(e => e.uth && e.uth[0] < uth[1] && e.uth[1] > uth[0])) continue;
         const lo = Math.min(...t.allowed);
@@ -814,8 +848,17 @@
     letters(ai) { const a = this.ayat[ai]; return !!a && OPENS.has(a.s) && (a.a === 1 || a.s === 42 && a.a === 2) && this.info(ai).word.filter(w => w === 0).length >= 5; }
     // the place was left before it was sure: what was kept there was not said there
     unsaid() { const L = [...this.held, ...this.wait]; if (L.length) this.left = L; for (const [ai, w] of L) { const h = this.saidW.get(this.key(ai)); if (h) h.delete(w); } if (this.held.length) this.saidT = Math.min(this.saidT, this.sure); if (this.wait.length) this.saidT = Math.min(this.saidT, this.sureW); this.held = []; this.wait = []; this.same = this.doubt = 0; }
-    lost() { this.unsaid(); this.far = 8; const S = this.stream; this.mode = 'search'; this.gone = { ai: this.ai, ayS: this.ayS, ayG0: this.ayG0 || 0, c: this.c }; this.f0 = Math.max(S.base, S.end - 6 * SR); }
-    trackFrom(ai, g, from) { this.unsaid(); this.far = 8; this.mode = "track"; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.ayS = from; this.ayG0 = g; this.bad = 0; this.ayE = null; this.w0 = this.info(ai).word[g] || 0; if (ai !== this.isti && ai !== this.basm) this.prior = ai; }
+    lost() { this.unsaid(); this.far = 8; const S = this.stream; this.mode = 'search'; this.gone = { ai: this.ai, ayS: this.ayS, ayG0: this.ayG0 || 0, c: this.c, cE: this.cE, saw: this.saw === this.ai, seq: this.seq }; this.f0 = Math.max(S.base, S.end - 6 * SR); }
+    trackFrom(ai, g, from) { this.unsaid(); this.far = 8; this.mode = "track"; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.ayS = from; this.ayG0 = g; this.bad = 0; this.ayE = null; this.w0 = this.info(ai).word[g] || 0; this.cE = null; this.hop = null; this.seq = false; if (ai !== this.isti && ai !== this.basm) this.prior = ai; }
+    // He left ayah w before its end and was found at f, whose sound begins at the sample at: what he did read of it is judged (before this it had no judgement at all). When he went on to
+    // the ayat after it, all of it is judged, and the words he left out at its end are among his slips; else only as far as he had read
+    leave(w, f, at, out) {
+      const S = this.stream, a = this.ayat[w.ai]; this.hopL = null; if (!a || !(a.s > 0) || w.ai === this.isti || w.ai === this.basm) return; const I = this.info(w.ai), J = this.info(f.ai), n = I.G.length, ahead = this.ayat[f.ai].s === a.s && f.ai > w.ai && f.ai - w.ai <= 6, head = (J.word[f.g] || 0) <= 1, read = w.c - w.ayG0;
+      let judged = false;
+      if (w.saw && w.cE != null && w.ayS != null && w.ayS >= S.base && at >= w.cE - 0.6 * SR && (read >= 14 || read >= 0.5 * n && read >= 4)) { judged = true;
+        const a0 = Math.max(S.base, w.ayS - 0.3 * SR), a1 = Math.min(S.end, w.cE + 0.3 * SR, Math.max(w.cE, at)), audio = new Float32Array(Math.max(0, a1 - a0)); for (let i = 0; i < audio.length; i++) audio[i] = S.sample(a0 + i); const kk = this.key(w.ai);
+        if (ahead && head) { out.events.push({ t: 'ayah', ai: w.ai, errs: this.errs[kk] || [], audio, g0: w.ayG0, left: 1 }); this.told.delete(kk); this.fin[kk] = 1; } else out.events.push({ t: 'part', ai: w.ai, audio, g0: w.ayG0, read: { g1: w.c, mid: false } }); }
+      if (ahead && head && (judged || w.seq)) { const L = []; for (let i = judged || read >= 6 ? w.ai + 1 : w.ai; i < f.ai; i++) if (!this.fin[this.key(i)] && !(w.ai > 0 && this.ayat[i].p === this.ayat[w.ai - 1].p)) L.push(i);   /* one worded as the ayah just read may be the one he read */ if (L.length && L.length <= 5) this.hopL = L; } }
     // the reader went back a few words (or to the end of the ayah before) and reads them again: where did he start again?
     back(al, pred, I) {
       const cand = [], lim = Math.min(I.G.length, this.c + pred.length + 60);
@@ -828,6 +871,13 @@
         if (!best || a.score >= best.score) best = { ai, g, score: a.score, p0: a.pairs[0] }; }
       return best && best.score >= al.score + 4 && (best.ai !== this.ai || best.g < this.c - 1) ? best : null;
     }
+    // he passed over an ayah or a few and reads one after them: its head is heard, and far better than this ayah. Short ayat above all: before, the next one was laid on the one he passed over, and judged so
+    fore(al, pred) {
+      if (this.ai < 0 || this.ai === this.isti || this.ai === this.basm) return null; let best = null, prev = 0; const s0 = this.ayat[this.ai].s, n = pred.length + 6, ok = j => this.ayat[j] && this.ayat[j].s === s0;
+      const fit = j => { let R = []; for (let q = j; ok(q) && R.length < n; q++) R = R.concat(this.info(q).G.slice(0, n - R.length).map(g => g[0])); const a = alignPrefix(R, pred, true), used = pred.length - a.predStart; return a.k < 1 || a.pairs[0] < 0 || pred[a.pairs[0]] !== R[0] || a.matches < 7 || a.matches < 0.88 * Math.max(used, a.k) ? null : a; };
+      for (let j = this.ai + 1; j <= this.ai + 6 && ok(j); j++) { const a = fit(j); if (a && a.matches >= al.matches + 3 && (!best || a.matches > best.m)) best = { ai: j, m: a.matches, p0: a.pairs[0] }; }
+      if (best) for (let j = this.ai - 1; j >= this.ai - 12 && ok(j); j--) { const a = fit(j); if (a) prev = Math.max(prev, a.matches); }   // «قَالَتْ يَـٰٓأَيُّهَا ٱلْمَلَؤُا۟» again, or «قَالَ يَـٰٓأَيُّهَا ٱلْمَلَؤُا۟» after it? more words will tell
+      return best && best.m >= prev + 3 ? best : null; }
     // how many words two ayat open with alike (one letter of difference is a difference)
     alike(a, b) { const A = this.info(a), B = this.info(b); let i = 0; while (i < A.G.length && i < B.G.length && A.G[i][0] === B.G[i][0]) i++; return i >= B.G.length ? B.word[B.G.length - 1] + 1 : B.word[i]; }
     unwait() { this.wait = []; this.same = 0; }
@@ -871,14 +921,15 @@
         this.trackFrom(f.ai, f.g, Math.max(this.stream.base, absOf(gT0(f.predStart)) - 0.15 * SR));
         // the same ayah, further on: its sound is still kept from its beginning, so the second judgement covers all of it
         const w = this.gone; this.gone = null; if (w) this.ayE = this.saidT; let hd = null;   // a sound that was a word before is not a word here too
-        if (w && w.ai === f.ai && f.g <= w.c + 20 && w.ayS >= S.base) { this.ayS = w.ayS; this.ayG0 = w.ayG0; }
+        if (w && w.ai === f.ai && w.ayS >= S.base) { this.ayS = w.ayS; this.ayG0 = w.ayG0; }   // words passed over on the way are left out, and are judged so
+        else if (w) this.leave(w, f, absOf(gT0(f.predStart)), out); const hop = w && w.ai !== f.ai && this.hopL ? { to: f.ai, g: f.g, L: this.hopL } : null; this.hop = hop;
         this.sure = this.saidT; this.doubt = f.start || f.ai === p0 ? 0 : f.rival ? 16 : this.gone || p0 == null || Math.abs(f.ai - p0) > 15 ? 14 : 0;   // how much must be heard here before its words are shown
         // the basmala he read before «ٱلْحَمْدُ لِلَّهِ» was the first ayah of al-Fatiha, not one between two surahs (the khatma: after al-Nas he goes back to the Opening): it is counted and shown as such
         { const B = this.basA; this.basA = null; if (B && f.ai === 1 && this.info(1).word[f.g] <= 1 && this.basm >= 0) { const I = this.info(0), n = I.word[I.G.length - 1] + 1, k0 = this.key(0), h = new Set(); this.saidW.set(k0, h); this.fin[k0] = 1; this.errs[k0] = B.errs;
             out.said = []; for (let x = 0; x < n; x++) { h.add(x); out.said.push([0, x, 1]); } out.events.push({ t: 'ayah', ai: 0, errs: B.errs, audio: B.audio, g0: 0 }); } }
         out.events.push({ t: 'located', ai: f.ai, g: f.g, ambiguous: f.ambiguous }); out.mode = 'track';
         if (f.ai !== this.isti && f.ai !== this.basm) hd = await this.opening(f.ai, f.g, absOf(gT0(f.predStart)));
-        if (hd) { const d = this.doubt, y = this.ayE, su = this.sure; this.trackFrom(hd.ai, 0, hd.from); this.doubt = d; this.ayE = y; this.sure = su; this.left = null; return out; }
+        if (hd) { const d = this.doubt, y = this.ayE, su = this.sure; this.trackFrom(hd.ai, 0, hd.from); this.doubt = d; this.ayE = y; this.sure = su; this.left = null; this.hop = hop && hd.ai > hop.L[hop.L.length - 1] ? { ...hop, to: hd.ai, g: 0 } : null; return out; }
         if (f.g > 0 && f.ai !== this.isti && f.ai !== this.basm) { const b = await this.saidBefore(f.ai, f.g, absOf(gT0(f.predStart))); if (b.length) out.said = (out.said || []).concat(b); }
         // the words heard were the other ayah's that opens alike («خلق الإنسان من صلصال», taken at first for «خلق الإنسان»)
         if (this.left && w && f.g > 0) { const I = this.info(f.ai), key = this.key(f.ai), h = this.saidW.get(key) || new Set(), n = this.left.every(x => x[0] === this.left[0][0]) ? this.alike(this.left[0][0], f.ai) : 0; this.saidW.set(key, h);
@@ -897,6 +948,9 @@
       if (said.length) out.said = said; const again = !final && al.k > 3 && k <= this.c && fit >= 0.6;   // again: still reading words that were judged before
       if (!final && !again && PG.length >= 7 && (k <= this.c + 1 || (used >= 8 && fit < 0.6))) { const bk = this.back(al, pred, I);
         if (bk) { const f = Math.max(S.base, absOf(gT0(bk.p0)) - 0.12 * SR); this.bad = this.stall = 0; if (bk.ai === this.ai) { this.cc = bk.g; this.f0 = f; } else { this.trackFrom(bk.ai, bk.g, f); out.events.push({ t: 'located', ai: bk.ai, g: bk.g, again: 1 }); } out.again = 1; return out; } }
+      if (!final && !again && PG.length >= 7 && (k <= this.c + 1 || (used >= 7 && fit < 0.8))) { const fw = this.fore(al, pred);
+        if (fw) { const at = absOf(gT0(fw.p0)); this.lost(); out.events.push({ t: 'lost' }); const w = this.gone; this.gone = null; this.trackFrom(fw.ai, 0, Math.max(S.base, at - 0.12 * SR)); this.ayE = Math.max(this.saidT, w.cE ?? -Infinity); if (!(this.ayE > 0) || this.ayE > at) this.ayE = at - 0.02 * SR; this.sure = this.saidT; this.left = null;
+          this.leave(w, { ai: fw.ai, g: 0 }, at, out); if (this.hopL) this.hop = { to: fw.ai, g: 0, L: this.hopL }; out.events.push({ t: 'located', ai: fw.ai, g: 0 }); out.again = 1; return out; } }
       if (!final && k <= this.c && (PG.length ? endOut - gT1(PG.length - 1) >= 125 : this.cc === this.c && inp.end - this.f0 > 2.5 * SR)) { this.bad = this.stall = 0; this.f0 = inp.end - 1.2 * SR; this.cc = this.c; this.moved = true; return out; }
       if (again) { out.again = 1; this.bad = this.stall = 0; let w = -1; for (let i = al.k - 1; i > 0; i--) { const pi = al.pairs[i]; if (pi >= 0 && gT1(pi) <= endOut - this.margin && pred[pi] === ref[i] && I.word[this.cc + i] !== I.word[this.cc + i - 1]) { w = i; break; } }
         if (w > 0) { this.f0 = Math.max(S.base, absOf(gT0(al.pairs[w])) - 0.12 * SR); this.cc += w; } else if (inp.end - this.f0 > 5 * SR && inp.end < S.end - HOP) { this.f0 = inp.end - 1.5 * SR; this.cc = this.c; }   // a long rest: wait for the next word, not for the old one
@@ -908,7 +962,7 @@
       // end frame of each matched reference group (deleted groups inherit the previous one)
       const endF = []; let last = -1;
       for (let i = 0; i < al.k; i++) { const p = al.pairs[i]; if (p >= 0) last = gT1(p); endF.push(last); }
-      const headF = this.moved && al.matches >= 4 ? al.pairs.findIndex(x => x >= 0) : 0; for (let i = 0; i < headF; i++) endF[i] = gT0(al.pairs[headF]);
+      const headF = al.matches >= (this.moved ? 4 : 7) ? al.pairs.findIndex(x => x >= 0) : 0; for (let i = 0; i < headF; i++) endF[i] = gT0(al.pairs[headF]);
       let lastPred = -1; for (let i = al.k - 1; i >= 0; i--) if (al.pairs[i] >= 0) { lastPred = al.pairs[i]; break; }
       let trailing = PG.length - 1 - lastPred;                       // heard groups after the last matched one
       const silent = inp.end >= S.end - HOP && S.rms(0.7) < 0.012;
@@ -928,6 +982,9 @@
         else if (some && over >= rem + 6) to = Math.min(PG.length - 1, e2 + rem);
         if (to >= al2.predStart && k2 >= this.c) { said = this.said(al2, ref, pred, I, gT0, gT1, endOut, absOf, true); if (said.length) out.said = (out.said || []).concat(said); ayahDone = true; al.predStart = al2.predStart; k = total; lastPred = to; trailing = PG.length - 1 - lastPred; }
       }
+      // the last word left out and the next ayah begun: its first sounds are not the last word said wrong, they belong to that ayah (else its head was eaten, and red in its turn)
+      if (ayahDone && lastPred >= 0 && this.ayat[this.ai + 1] && this.ayat[this.ai + 1].s === I.ay.s) { const A = al2 && al2.k > 0 && al.predStart === al2.predStart ? al2 : al, lw = I.word[total - 1]; let own = 0, len = 0, e = -1; for (let i = 0; i < total - this.cc; i++) { const p = i < A.k ? A.pairs[i] : -1, h = p >= 0 && pred[p] === ref[i]; if (I.word[this.cc + i] === lw) { len++; if (h) own++; } else if (h) e = p; }
+        const n = lastPred - e; if (e >= 0 && n >= 2 && own < 0.5 * len) { const tail = pred.slice(e + 1), a = alignPrefix(this.info(this.ai + 1).G.slice(0, tail.length + 4).map(g => g[0]), tail, false); if (a.pairs[0] >= 0 && a.matches > own && a.matches >= Math.max(2, 0.6 * tail.length)) { lastPred = e; trailing = PG.length - 1 - e; } } }
       if (!final && this.quick && this.ai !== this.isti && this.ai !== this.basm) { const q = this.early(al, ref, pred, I, r, cs, dec, gT0, gT1, endOut, absOf, inp, k); if (q.length) out.quick = q; }
       let ge = this.c;
       if (final || ayahDone) ge = k;
@@ -954,11 +1011,14 @@
         if (this.moved) { if (headF > 0) { const u0 = I.uS[Math.min(total - 1, this.cc + headF)]; errs = errs.filter(e => !e.uth || e.uth[0] >= u0); } this.moved = false; }
         const kk = this.key(this.ai); if (this.fin[kk]) { delete this.fin[kk]; this.errs[kk] = []; } (this.errs[kk] = this.errs[kk] || []).push(...errs);
         out.events.push({ t: 'commit', ai: this.ai, from: this.c, to: ge, errs });
+        { const e = endF[ge - 1 - this.cc]; if (e >= 0) this.cE = absOf(e + 1); }
         this.c = ge;
         let w0 = ge - 1; while (w0 > 0 && I.word[w0 - 1] === I.word[ge - 1]) w0--;   // context = the word just judged
         const cIdx = w0 - this.cc, p0 = cIdx >= 0 && cIdx < al.k ? al.pairs[cIdx] : -1;
         if (p0 >= 0 && ge < total) { this.cc = w0; this.f0 = Math.max(S.base, absOf(gT0(p0)) - 0.12 * SR); }
       }
+      // ayat passed over: told once enough of the ayah he went on to was heard, so that the place is sure
+      if (this.hop && this.hop.to === this.ai && this.c >= Math.min(total, this.hop.g + 16)) { out.events.push({ t: 'skip', ai: this.hop.L[0], L: this.hop.L, to: this.ai }); this.hop = null; }
       // what may be shown on a hidden page: words whose own sound was heard and ended a quarter second ago (judging waits longer, MARGIN)
       let sh = Math.max(this.c, shG);
       while (sh > this.c && sh < total && I.word[sh - 1] === I.word[sh]) sh--;
@@ -983,7 +1043,7 @@
           nx = this.ai + 1; const na = this.ayat[nx];
           if (na.a === 1 && na.s !== 1 && na.s !== 9 && this.basm >= 0) { this.basmFor = nx; nx = this.basm; }
         }
-        if (nx >= 0) { this.unwait(); this.same = this.alike(this.ai, nx); this.ai = nx; this.c = this.cc = 0; this.f0 = from; this.ayS = from; this.ayG0 = 0; this.ayE = endAbs; this.w0 = 0; if (nx !== this.basm) this.prior = nx; }
+        if (nx >= 0) { this.unwait(); this.same = this.alike(this.ai, nx); this.ai = nx; this.c = this.cc = 0; this.f0 = from; this.ayS = from; this.ayG0 = 0; this.cE = null; this.hop = null; this.seq = true; this.ayE = endAbs; this.w0 = 0; if (nx !== this.basm) this.prior = nx; }
         else { this.mode = 'search'; this.f0 = Math.min(S.end, endAbs + 0.05 * SR); this.cand = null; out.events.push({ t: 'search' }); }
         S.drop(this.f0 - SR);
       } else if (final && this.c > 0 && this.saw === this.ai && (this.ayS ?? S.base) >= S.base) {   // he stopped inside the ayah: its sound so far, for the same second judgement. With no word of it said, what was heard is only the end of the ayah before

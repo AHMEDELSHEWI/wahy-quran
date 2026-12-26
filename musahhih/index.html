@@ -2528,7 +2528,8 @@ function CW(n,zero,one,two,few,many){ const m=n%100; return !n?zero:n===1?one:n=
 const redN=n=>CW(n,'لا أخطاء','خطأ واحد','خطآن','أخطاء','خطأً'), yelN=n=>CW(n,'لا مواضع للمراجعة','موضع واحد للمراجعة','موضعان للمراجعة','مواضع للمراجعة','موضعًا للمراجعة');
 function cntLine(errs){ const r=errs.filter(e=>e.sev==='red').length, y=errs.length-r; return redN(r)+'، و'+yelN(y)+'.'; }
 // an ayah in which mistakes crowd is one the program most likely lost its place in (his picture Dec 25: al-An'am 109, six on three words): the whole of it is only «للمراجعة»
-function crowd(a,errs,upto){ const by=new Map(); for(const e of errs) if(e.sev==='red'&&e.uth){ const w=wordOfChar(a,e.uth[0]); by.set(w,(by.get(w)||0)+1); } const R=by.size, W=a.u.split(' ').length, n=Math.max(1,(upto==null?W:wordsDone(a,upto))-(a.judgedFrom?wordOfChar(a,a.judgedFrom):0)), dbl=[...by.values()].filter(x=>x>1).length;
+// words left out one after the other are one slip, however many they are (run)
+function crowd(a,errs,upto){ const by=new Map(); for(const e of errs) if(e.sev==='red'&&e.uth){ if(e.run){ by.set('r'+e.run,1); continue; } const w=wordOfChar(a,e.uth[0]); by.set(w,(by.get(w)||0)+1); } const R=by.size, W=a.u.split(' ').length, n=Math.max(1,(upto==null?W:wordsDone(a,upto))-(a.judgedFrom?wordOfChar(a,a.judgedFrom):0)), dbl=[...by.values()].filter(x=>x>1).length;
   if(!(R>=3&&(R/n>=.5||dbl>=2)||R>=4&&R/n>=.3||R>=6&&R/n>=.18)) return errs; for(const e of errs) if(e.sev==='red'&&!e.early){ e.sev='yellow'; e.crowd=1; } return errs; }   // what was told while he read (early) was red already, and red is never taken back
 // red once shown is never taken back in the same recitation, not even when he reads the ayah again rightly: found Dec 25, a slip he read once («يحسِب»)
 // was wiped off the page and out of the result by his second, right reading. It is counted once (kept): the later reading adds nothing to it

@@ -325,7 +325,15 @@ window.RiwX = (() => {
       if (pl === 'sad') { if (!/^س/.test(e.exp || '') || !/^ص/.test(e.got || '') || pk === 'rawda') return e; return pk === 'misbah' ? null : { ...e, sev: 'yellow', riw: 'قراءتها بالصاد لحفص من طريق المصباح، وهو مع قصر المنفصل، أما من طريق الشاطبية فبالسين وحدها' }; }
       const near = /مَنْ|بَلْ|رَاق|رَانَ/.test(wd) && ['delete', 'shadda', 'tajweed', 'letter', 'haraka', 'insert'].includes(e.kind) && !/^ق/.test(e.exp || ''); if (!near || pk === 'misbah') return e;
       return pk === 'rawda' ? null : { ...e, sev: 'yellow', riw: 'ترك السكت هنا لحفص من طريق روضة المعدَّل، وهو مع قصر المنفصل، أما من طريق الشاطبية فالسكت واجب' }; }).filter(Boolean)); }
-  function adjust(ay, errs, full) {
+  // words left out one after the other are told once: one mistake over all of them (words: how many), not one for every letter. Of a short word (وَ) its letters are told as they are
+  function whole(ay, errs) { const R = new Map(); for (const e of errs) if (e.gone && e.run && !e.words) { if (!R.has(e.run)) R.set(e.run, []); R.get(e.run).push(e); } if (!R.size) return errs;
+    const W = words(ay.u), out = errs.filter(e => !(e.gone && e.run && !e.words && R.get(e.run).length >= 3)); let one = false;
+    for (const L of R.values()) { if (L.length < 3) continue; one = true; L.sort((x, y) => x.uth[0] - y.uth[0]); const w0 = wordIdx(ay.u, L[0].uth[0]), w1 = wordIdx(ay.u, L[L.length - 1].uth[0]), n = L.filter(e => e.sev === 'red').length;
+      out.push({ ...L.find(e => e.sev === 'red') || L[0], uth: [W[w0][0], W[w1][1]], kind: 'delete', exp: L[0].exp, got: '', rules: [], words: w1 - w0 + 1, sev: n >= 2 && n >= L.length / 3 ? 'red' : 'yellow' }); }
+    if (!one) return errs; out.sort((x, y) => (x.uth ? x.uth[0] : 0) - (y.uth ? y.uth[0] : 0)); out.tm = errs.tm; out.quality = errs.quality; return out; }
+  function adjust(ay, errs, full) { if (!ay) return errs; const K = errs.filter(e => e.words); if (!K.length) return full ? whole(ay, adjust1(ay, errs, full)) : adjust1(ay, errs, full);
+    const x = errs.filter(e => !e.words); x.tm = errs.tm; x.quality = errs.quality; const o = whole(ay, adjust1(ay, x, full)), tm = o.tm, q = o.quality, r = o.concat(K).sort((a, b) => (a.uth ? a.uth[0] : 0) - (b.uth ? b.uth[0] : 0)); r.tm = tm; r.quality = q; return r; }
+  function adjust1(ay, errs, full) {
     if (!ay) return errs;
     { const own = e => { if (!e.uth) return false; const W0 = wordAt(words(ay.u), e.uth[0]), w = W0 ? ay.u.slice(W0[0], W0[1]) : '';
         if (/^ءَ(آ|آ)ل/.test(w) && /^ا+$/.test(e.exp || '') && (e.got === 'ٲ' || (e.byTime && e.kind === 'madd' && e.predLen <= 2))) return !/misbah|rawda/.test(pkgOf());
@@ -348,7 +356,7 @@ window.RiwX = (() => {
     for (const e of errs) {
       if (!e.uth) { out.push(e); continue; }
       if (e.byTime && e.kind === 'madd') { const nm = ay.m.find(v => v >= e.uth[1]); if (nm != null && errs.some(x => x !== e && x.uth && !x.byTime && x.uth[0] <= nm + 3 && x.uth[1] >= nm)) continue; }
-      if (e.kind === 'delete' && GONE.has(wordIdx(ay.u, e.uth[0]))) { out.push(e); continue; }
+      if (e.kind === 'delete' && (GONE.has(wordIdx(ay.u, e.uth[0])) || e.gone && errs.filter(x => x.run === e.run).length >= 3)) { out.push(e); continue; }
       { const wf = waqfForm(ay, e, ST, errs.tm); if (wf === 2) continue; if (wf) { out.push({ ...e, sev: 'yellow', riw: FK_NAME.waqf_hamza }); continue; } }
       if ((e.rules || []).some(x => x[0] === 43)) { out.push({ ...e, sev: 'yellow', rules: [], riw: 'إخفاء النون والتنوين عند الغين والخاء (الدرة ٤٢)' }); continue; }
       { const h0 = S.find(s => s.mode === 'opt' && e.uth[0] < s.b && e.uth[1] > s.a); if (h0 && optOk(h0, e)) { if (full && h0.why === 'silah') own.add(h0); continue; } }
