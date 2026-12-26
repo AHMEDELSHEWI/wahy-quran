@@ -3,10 +3,10 @@
 // تشغيل من يوتيوب فقط (embed/link)، لا نسخ لأي فيديو. الأزرار تستعمل نفس مشغّل ada.js (data-ada).
 window.Durus=(()=>{
   // (ytLink below is the one place that opens a YouTube episode: outside the program, in the YouTube app)
-  let SW=null, SB=null, TK=null, loading=null;
+  let SW=null, SB=null, TK=null, SH=null, loading=null;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-  let tkp=null; const talks=()=>TK?Promise.resolve():tkp||(tkp=fetch('data/talks.json?v=8').then(r=>r.json()).then(j=>{ TK=j; }).catch(()=>{ tkp=null; }));   // asked for again when it did not come
+  let tkp=null; const talks=()=>TK?Promise.resolve():tkp||(tkp=Promise.all([fetch('data/talks.json?v=9').then(r=>r.json()).then(j=>{ TK=j; }),fetch('data/shuruh.json?v=1').then(r=>r.json()).then(j=>{ SH=j; })]).catch(()=>{ tkp=null; }));   // asked for again when it did not come
   function load(){ const t=talks(); if(loading) return loading.then(()=>t);
     loading=Promise.all([fetch('data/suwaid.json?v=2').then(r=>r.json()),fetch('data/saber.json?v=1').then(r=>r.json())]).then(([a,b])=>{ SW=a.eps; SB=b.eps; }).catch(e=>{ loading=null; throw e; });
     return loading.then(()=>t); }
@@ -31,8 +31,9 @@ window.Durus=(()=>{
   const KN={madd:'المد',ghunnah:'الغنة',haraka:'الحركة',makhraj:'مخرج الحرف',sifa:'صفة الحرف',tafkhim_tarqiq:'التفخيم والترقيق',qalqala:'القلقلة',noon_meem:'النون والميم',idgham:'الإدغام',waqf_ibtida:'الوقف والابتداء',hamz:'الهمز',letter_dropped:'حرف سقط',letter_added:'حرف زائد',word_error:'خطأ في الكلمة',rhythm:'الأداء',other:'تنبيه'};
   const RK=()=>{ try{ return (window.Riw&&Riw.cur&&Riw.cur())||'hafs'; }catch(e){ return 'hafs'; } };
   const rowsAt=k=>(TK&&TK.items&&TK.items[k]||[]).concat((RK()!=='hafs'&&TK&&TK.riw&&TK.riw[RK()]&&TK.riw[RK()][k]||[]).concat(TK&&TK.riw&&TK.riw.multi&&TK.riw.multi[k]||[]).map(r=>{ r.riw=1; return r; }));
+  const SHN={7:'د. عبد الله الجار الله',8:'الشيخ توفيق ضمرة'};
   function WHO(r){ const w=TK&&TK.who&&TK.who[r[0]];
-    return r[2]===1?'الشيخ صابر عبد الحكم'+(r[9]?'، الحلقة '+AR(r[9]):''):r[2]===2?'د. أيمن سويد':r[2]===3?(w||'مشايخ برنامج «طرق القراءة الصحيحة»'):r[2]===4?'أ. د. أحمد عيسى المعصراوي':r[2]===6?'الشيخ عدنان العرضي في شرح الشاطبية':(w||'برنامج «تصحيح التلاوة» على قناة المجد'); }
+    return r[2]===1?'الشيخ صابر عبد الحكم'+(r[9]?'، الحلقة '+AR(r[9]):''):r[2]===2?'د. أيمن سويد':r[2]===3?(w||'مشايخ برنامج «طرق القراءة الصحيحة»'):r[2]===4?'أ. د. أحمد عيسى المعصراوي':r[2]===6?'الشيخ عدنان العرضي في شرح الشاطبية':SHN[r[2]]||(w||'برنامج «تصحيح التلاوة» على قناة المجد'); }
   // his rule: nothing with ads inside the program. He has YouTube Premium in the YouTube app, so the sheikh's voice opens there
   // (a plain link: the APK hands any outside address to Android, the browser to the app), never in a player inside our page.
   // From a few seconds before the correction, so the caller's mistake is heard first.
@@ -46,7 +47,7 @@ window.Durus=(()=>{
   function talkHTML(L,word,box){ if(!L.length) return ''; const w=norm(word);
     const one=r=>{ const mine=w&&r[3]&&(norm(r[3]).includes(w)||w.includes(norm(r[3])));
       return '<div style="margin:6px 0;padding:6px 8px;border-radius:8px;background:'+(mine?'#fff8e1':'#f7faf8')+'"><div>'+(r[3]?'<b>«'+esc(r[3])+'»</b> · ':'')+esc(KN[r[4]]||'تنبيه')+' · <span class="small">'+esc(WHO(r))+(RK()!=='hafs'&&!r.riw&&!['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4])?'، على رواية حفص':'')+'</span></div>'
-        +(r[5]&&r[6]?'<div><span class="small">أخطأ المتصل:</span> '+esc(r[6])+'</div>':'')+'<div><span class="small">'+(r[5]?'التصحيح:':'التنبيه:')+'</span> '+esc(r[7])+'</div>'
+        +(r[5]&&r[6]?'<div><span class="small">أخطأ '+(r[2]===7?'الطالب':'المتصل')+':</span> '+esc(r[6])+'</div>':'')+'<div><span class="small">'+(r[5]?'التصحيح:':'التنبيه:')+'</span> '+esc(r[7])+'</div>'
         +ytLink(r[0],startOf(r))+'</div>'; };
     let h=L.slice(0,4).map(one).join(''); if(L.length>4) h+='<details><summary>بقية التصحيحات في هذه الآية ('+AR(L.length-4)+')</summary>'+L.slice(4).map(one).join('')+'</details>';
     return h+'<div id="'+box+'"></div>'; }
@@ -66,6 +67,7 @@ window.Durus=(()=>{
     h+=part(0,'lesson','درس د. أيمن سويد لهذه الصفحة',(sw.length?'<div class="adal">'+sw.map(e=>swBtn(e,'durp')).join('')+'</div>':'<div class="small">لا توجد حلقة لهذه الصفحة في القائمة (الصفحات ٤٦٤–٤٧٦ و٥٠٩ غير موجودة فيها).</div>')+'<div id="durp"></div>');
     h+=part(1,'radio','الشيخ صابر عبد الحكم يصحّح للمتصلين'+(sb.length?' ('+AR(sb.length)+')':''),(sb.length?'<div class="adal">'+sb.map(e=>sbBtn(e,'durs')).join('')+'</div>':'<div class="small">حلقات الشيخ صابر المنشورة: من سورة محمد إلى آخر المصحف، والحج والفاتحة. ولا حلقة لهذه الصفحة بعد.</div>')+'<div id="durs"></div>');
     if(PT.length) h+=part(2,'teacher','تصحيحات الشيوخ في هذه الصفحة ('+AR(PT.length)+')',(G=>G.map(([k,a,L],i)=>'<details name="durG" style="margin:4px 0;border:1px solid var(--line);border-radius:9px"'+(G.length===1?' open':'')+'><summary style="padding:5px 10px">'+esc(NAMES()[a.s-1]||'سورة '+AR(a.s))+' '+AR(window.MushafCtx&&MushafCtx.num?MushafCtx.num(a):a.a)+' ('+AR(L.length)+')</summary>'+talkHTML(L,'','durk'+i)+'</details>').join(''))([...PT.reduce((m,[a,r])=>{ const k=a.s+':'+a.a; if(!m.has(k)) m.set(k,[k,a,[]]); m.get(k)[2].push(r); return m; },new Map()).values()]));   // each ayah of the page under its own line
+    if(SH) h+='<details class="durS" name="durS"><summary>'+IC('teacher')+' شرح الأحكام: ضمرة والجار الله</summary><div class="shb">'+shGrid()+'</div></details>';
     const it=swIntro(); if(it.length) h+='<details class="durS" name="durS"><summary>'+IC('lesson')+' مقدمات دورة الشيخ أيمن سويد</summary><div class="adal">'+it.map((e,i)=>'<button class="play" data-ada="'+esc(e[0])+'" data-t="0" data-box="duri">▶ '+['مقدمة الدورة','كيف وصلنا القرآن','فوائد ونصائح'][i]+'</button>').join('')+'</div><div id="duri"></div></details>';
     return h; }
   // مقطع قصير من جلسة تصحيح حقيقية: خطأ المتصل ثم تصحيح الشيخ فقط (بداية ونهاية من نص الحلقة)
@@ -93,16 +95,41 @@ window.Durus=(()=>{
     if(!['letter','tajweed','madd','ghunnah'].includes(kind)||w.length<4||!raw) return null;   /* a note is borrowed from another ayah only for the same word with the same vowels */ const vw=s=>String(s).replace(/[^\u064B-\u0652\u0670]/g,''), IX=window.MushafCtx&&MushafCtx.idxNow&&MushafCtx.idxNow(); L=(NOTEIX[w]||[]).filter(x=>ok(x[1])&&norm(x[1][3])===w&&(((IX&&IX[x[0]])||{}).u||'').split(' ').some(z=>norm(z)===w&&vw(z)===vw(raw))); if(!L.length) return null; L.sort((x,y)=>score(y[1])-score(x[1])); return {r:L[0][1],k:L[0][0]}; }
   // a place where a caller was corrected for this same kind of mistake (this ayah only)
   function pit(a,word,kind){ if(!TK||!TK.items) return false; const w=norm(word); if(!w) return false; const ks=EK[kind]||EK.letter;
-    return rowsAt(a.s+':'+a.a).some(r=>r[5]&&r[8]>=1&&ks.includes(r[4])&&norm(r[3]).split(' ').includes(w)&&(RK()==='hafs'||r.riw||['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4]))); }
+    return rowsAt(a.s+':'+a.a).some(r=>r[5]&&r[2]<7&&r[8]>=1&&ks.includes(r[4])&&norm(r[3]).split(' ').includes(w)&&(RK()==='hafs'||r.riw||['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4]))); }
   function noteHTML(a,word,kind,names){ const c=noteFor(a,word,kind,word); if(!c) return ''; const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
     return '<div class="small" style="margin-top:6px;padding:6px 8px;border-radius:8px;background:#fff8e1;color:#4e342e"><b>تصحيح الشيخ</b> ('+esc(WHO(r))+(c.here?'':'، في «'+esc(r[3])+'» من '+esc(n)+' '+AR(ay))+'): '
       +(r[6]?'الخطأ: '+esc(String(r[6]).replace(/[.،؛ ]+$/,''))+'. الصواب: ':'')+esc(r[7])+'<div>'+ytLink(r[0],startOf(r))+'</div></div>'; }
   let NOTEIX=null;
-  function clipHTML(a,word,kind,box,names){ const c=clipFor(a,word,kind); if(!c||!c.r[12]) return noteHTML(a,word,kind,names); const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
+  // ---------- شرح الحكم نفسه: الشيخ توفيق ضمرة ود. عبد الله الجار الله (his ask Dec 26) ----------
+  // data/shuruh.json: t = [key, name, group, [[video, second, 7|8, our words]…], [whole lessons]]; l = the letters; p = «right>said»
+  const RT={1:'tabii',2:'lazim',3:'iwad',4:'munfasil',5:'muttasil',6:'leen',7:'arid',13:'izhar',14:'idgham',15:'iqlab',16:'ikhfa',17:'meem',18:'idghamM',19:'ikhfaM',20:'ghunnah',21:'ghunnah',22:'kamil',23:'kamil',25:'shadda',28:'hamz',29:'qalqala',30:'wasl',32:'wasl',33:'wasl',34:'wasl',35:'wasl',41:'badal'}, VW={'فتحة':'fatha','ضمة':'damma','كسرة':'kasra','سكون':'sukun'};
+  const ALLR=new Set(['ghunnah','ikhfa','iqlab','ikhfaM','lazim','qalqala','shadda','fatha','damma','kasra','sukun','tawlid','haraka','iwad']);   // what they say of these holds for every riwaya; the rest was said for Hafs
+  const top1=k=>SH&&SH.t.find(x=>x[0]===k);
+  function clipsOf(e){ if(!SH||!e||e.bare||e.talk||e.words||e.ayah||/^(stray|riwaya|tahrir)$/.test(e.kind)) return null; const hf=RK()==='hafs', x=e.exp||'', g=e.got||'', id=((e.rules||[]).find(r=>RT[r[0]])||[])[0]; let k='';
+    if(/ۜ/.test(x)||e.kind==='sakt') k=e.saktNone?'':'sakt'; else if(e.kind==='madd'||e.kind==='ghunnah') k=RT[id]||(e.kind==='madd'?'tabii':'ghunnah'); else if(e.kind==='shadda') k='shadda';
+    else if(e.kind==='haraka') k=e.sila?'':VW[e.expH]||'haraka'; else if(e.kind==='insert') k=/^[اۥۦ]+$/.test(g)||/[َُِ]$/.test(g)?'tawlid':''; else if(e.kind==='delete'&&/^[اۥۦ]+$/.test(x)) k='tabii';
+    else if(e.kind==='tajweed'&&id) k=RT[id];
+    if(k) return hf||ALLR.has(k)?(top1(k)||[])[3]:null;
+    const L=c=>({'ں':'ن','۾':'م','ۥ':'و','ۦ':'ي','أ':'ء','إ':'ء','ؤ':'ء','ئ':'ء'}[c]||c), a=L(x[0]||''), b=L(g[0]||''); if(!a||a===b&&e.kind==='letter'||!hf&&/[ءرل]/.test(a)) return null; return SH.p[a+'>'+b]||SH.l[a]||null; }
+  const shLinks=(L,say)=>L.map((c,i)=>(i||say?'<div class="small" style="margin-top:4px">'+esc(c[3])+'.</div>':'')+ytLink(c[0],Math.max(0,c[1]-2),SHN[c[2]])).join('');
+  function ruleHTML(e,noted){ const L=clipsOf(e); if(!L||!L.length) return ''; if(noted) return ytLink(L[0][0],Math.max(0,L[0][1]-2),'شرح الحكم: '+SHN[L[0][2]]);   // a sheikh's own correction of the word stands above: the rule is one line
+    return '<div class="small" style="margin-top:6px;padding:6px 8px;border-radius:8px;background:#fff8e1;color:#4e342e"><b>شرح الشيخ</b>'+shLinks(L,1)+'</div>'; }
+  // under a rule of the word's panel, by the rule's name there
+  const RN={'الإظهار المطلق':'mutlaq','الراء: التفخيم والترقيق':'ra','لام لفظ الجلالة':'jalalah','المد الطبيعي':'tabii','المد اللازم':'lazim','مد العوض':'iwad','المد المنفصل':'munfasil','المد المتصل':'muttasil','مد اللين':'leen','المد العارض للسكون':'arid','الإظهار الحلقي':'izhar','إدغام بغنة':'idgham','إقلاب':'iqlab','إخفاء حقيقي':'ikhfa','الإظهار الشفوي':'meem','إدغام الميم الساكنة':'idghamM','إخفاء شفوي':'ikhfaM','نون مشددة':'ghunnah','ميم مشددة':'ghunnah','إدغام كامل':'kamil','إدغام ناقص':'kamil','قلقلة':'qalqala','الإظهار مع السكت':'sakt','مد البدل':'badal'};
+  const nameHTML=n=>{ const k=RN[n], t=k&&(RK()==='hafs'||ALLR.has(k))&&top1(k); return t&&t[3].length?'<div>'+t[3].map(c=>ytLink(c[0],Math.max(0,c[1]-2),SHN[c[2]])).join(' ')+'</div>':''; };
+  // the window «دروس الصفحة»: five chapters and the letters on one screen; a touch opens a chapter's rules, then the rule, in the same place
+  const chip=(k,t)=>'<button type="button" class="shc" data-shr="'+k+'">'+esc(t)+'</button>';
+  const GR={noon:'النون والميم والإدغام',madd:'المدود',letter:'المخارج والصفات',ada:'إتقان الأداء',waqf:'الوقف والابتداء'}, back=(k,t)=>'<button type="button" class="shc on" data-shr="'+k+'">‹ '+t+'</button>';
+  const shGrid=()=>'<div class="shg">'+Object.keys(GR).map(g=>chip('g'+g,GR[g])).join('')+'</div><div class="shg shl">'+Object.keys(SH.l).map(c=>chip('l'+c,c)).join('')+'</div>';
+  const shGroup=g=>back('','رجوع')+'<div class="shg" style="margin-top:8px">'+SH.t.filter(x=>x[2]===g).map(x=>chip(x[0],x[1])).join('')+'</div>';
+  function shOne(k){ const t=k[0]==='l'&&k.length===2?[k,'حرف '+(k[1]==='ء'?'الهمزة':k[1]),'',SH.l[k[1]],[]]:top1(k), n=t[4].length; return back(t[2]&&'g'+t[2],'رجوع')+'<b style="font-size:19px;color:#1f5f35;margin-inline-start:10px">'+esc(t[1])+'</b>'+shLinks(t[3],1)
+    +(n?'<div class="small" style="margin-top:8px">'+(n===1?'الدرس كاملًا:':'الدروس كاملة:')+'</div>'+t[4].map(v=>'<a class="play" style="text-decoration:none;display:inline-block;margin-top:4px" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(v[0])+'">▶ '+esc(v[2])+'</a>').join(' '):''); }
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-shr]'), h=b&&b.closest('.shb'); if(!h||!SH) return; const k=b.dataset.shr, g=k[0]==='g'&&GR[k.slice(1)]; h.innerHTML=!k?shGrid():g?shGroup(k.slice(1)):shOne(k); });
+  function clipHTML(a,word,kind,box,names,e){ const c=clipFor(a,word,kind); if(!c||!c.r[12]){ const n=noteHTML(a,word,kind,names); return n+ruleHTML(e,n); } const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);
     const who=r[2]===1?'الشيخ صابر عبد الحكم':'د. أيمن سويد';
     const what=c.how==='word'?'متصلٌ أخطأ في «'+esc(r[3])+'» ('+esc(n)+' '+AR(ay)+')':'خطأ من النوع نفسه ('+esc(KN[r[4]]||'تنبيه')+') في «'+esc(r[3])+'»، '+esc(n)+' '+AR(ay);
     return '<div style="margin-top:6px"><button class="play" data-ada="'+esc(r[0])+'" data-t="'+r[10]+'" data-e="'+r[11]+'" data-box="'+box+'">▶ اسمع تصحيح الشيخ<span class="small"> · '+(d=>d===1?'ثانية واحدة':d===2?'ثانيتان':AR(d)+(d>=3&&d<=10?' ثوانٍ':' ثانية'))(r[11]-r[10])+'</span></button>'
       +'<div class="small">'+what+'، ويصحّحه '+who+'.'+(r[6]?' الخطأ: '+esc(r[6]):'')+'</div><div id="'+box+'"></div></div>'; }
   function pageTalks(list){ const out=[]; for(const a of list) for(const r of talkRows(a,'')) out.push([a,r]); return out; }
-  return {load,ready,swPage,sbAyah,wordHTML,pageHTML,talkRows,pageTalks,clipFor,clipHTML,noteFor,noteHTML,pit,yt:ytLink};
+  return {load,ready,swPage,sbAyah,wordHTML,pageHTML,talkRows,pageTalks,clipFor,clipHTML,noteFor,noteHTML,ruleHTML,nameHTML,clipsOf,pit,yt:ytLink};
 })();

@@ -561,6 +561,8 @@
     { const g = tm.gone = goneRuns(ay, errs, tm); if (g) { const u = ay.u, at = []; { let a = 0; for (const w of u.split(' ')) { at.push([a, a + w.length]); a += w.length + 1; } } g.L.forEach((r, i) => { for (const e of errs) if (e.g >= r.g0 && e.g < r.g1 && e.op === 'delete') { e.gone = 1; e.run = i + 1; } });
         const J = []; for (const r of g.L) { if (r.g1 >= tm.groups.length) continue; const p = r.g0 ? at[r.a - 1] : null, q = at[r.b + 1]; if (p) J.push([lastLetters(u, p[0], p[1], 1), p[1] + 1]); if (q) J.push([q[0], firstLetters(u, q[0], q[1], 1)]); }
         if (J.length) errs = errs.filter(e => !e.uth || e.gone || e.kind === 'madd' || !J.some(([a, b]) => e.kind === 'insert' ? e.uth[0] >= a && e.uth[0] <= b : e.uth[0] < b && e.uth[1] > a)); } }
+    // «الٓمٓ ٱللَّهُ» joined: its meem takes a fatha for all, and its madd is 6 or 2 (al-Nashr 1/351)
+    const alm = ay.s === 3 && ay.a === 1 && errs.some(e => e.exp === 'م' && e.got === 'مَ'); if (alm) errs = errs.filter(e => !(e.exp === 'م' && e.got === 'مَ'));
     const errs0 = errs; errs = dropRepeats(ay, joinForms(ay, dropStopForms(ay, errs, tm, cut)), groups);
     // a breath of about 0.4 s where no stop is marked: a form of stopping heard there may be right, so check, not wrong
     if (tm.brief.size) { const keep = new Set(dropStopForms(ay, errs, { ...tm, pause: tm.brief }, null)); for (const e of errs) if (!keep.has(e) && (e.kind === 'haraka' ? e.gotH === 'سكون' : e.kind === 'insert' ? /^(ءَ|ه)$/.test(e.got) || /^ا+$/.test(e.got) && /[ًࣰ][^ ة]*[اى][^ ]*$|ا۠?$/.test(ay.u.slice(ay.u.lastIndexOf(' ', e.uth[0] - 1) + 1).split(' ')[0]) : e.kind === 'ghunnah' || e.kind === 'shadda' ? e.predLen < e.expLen[0] && ay.u[e.uth[0] - 1] === ' ' : e.kind === 'tajweed' && /^[نم]$/.test(e.got) ? /^[نں۾]/.test(e.exp) : /^([نں۾]+|ت[َُِ]?)$/.test(e.exp || '') && /[ةًࣰٌࣱٍࣲ]/.test(ay.u.slice(Math.max(0, e.uth[0] - 1), e.uth[1])))) e.brief = 1; }
@@ -635,7 +637,7 @@
     }
     // the opening letters (الم، الر، حم…): the model often hears their long madd short; say "check", never "wrong"
     if (MUQ.has(ay.s) && (ay.a === 1 || (ay.s === 42 && ay.a === 2))) { const w1 = ay.u.indexOf(' ') < 0 ? ay.u.length : ay.u.indexOf(' ');
-      for (let i = out.length - 1; i >= 0; i--) { const e = out[i]; if (e.uth && e.uth[0] < w1 && (e.kind === 'madd' || (e.kind === 'delete' && /^[اۥۦ\u0653\u0670]+$/.test(e.exp || '')))) { if (e.byTime) e.sev = 'yellow'; else out.splice(i, 1); } else if (e.uth && e.uth[0] < w1 && e.kind === 'delete') e.sev = 'yellow'; } }
+      for (let i = out.length - 1; i >= 0; i--) { const e = out[i]; if (e.uth && e.uth[0] < w1 && (e.kind === 'madd' || (e.kind === 'delete' && /^[اۥۦ\u0653\u0670]+$/.test(e.exp || '')))) { if (e.byTime && !(alm && /^ۦ/.test(e.exp || ''))) e.sev = 'yellow'; else out.splice(i, 1); } else if (e.uth && e.uth[0] < w1 && e.kind === 'delete') e.sev = 'yellow'; } }
     return out;
   }
   // the count a teacher such as al-Husary, al-Minshawi or Ayman Suwaid gives this sound, whatever his tempo
@@ -1415,5 +1417,5 @@
       for (const e of v) if (e.sev === 'red' && e.uth && !w.some(x => x.uth && (x.sev === 'red' || (long && e.kind === 'madd')) && x.uth[0] <= e.uth[1] + 1 && x.uth[1] >= e.uth[0] - 1)) { e.sev = 'yellow'; e.once = 1; } }
     return v;
   }
-  root.Engine = { VERSION: 48, sure, stretch, hearAgain, passes, pickPasses, onePass, look, leftAt, wentBack, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 49, sure, stretch, hearAgain, passes, pickPasses, onePass, look, leftAt, wentBack, keepSeams, wordTimes, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

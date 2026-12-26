@@ -25,6 +25,7 @@
       let vk=RULE_V[id]; if(+id===22&&prvN&&lr) vk='idghamNoG';   // nun or tanween merged into lam or ra: al-Tuhfa's idgham without ghunnah
       if(+id===13&&/ن[\u0652\u06E1]?[وي]/.test(w)){   // دنيا، صنوان، قنوان، بنيان: nun before waw or ya in one word is izhar mutlaq (al-Tuhfa 11), not halqi
         out.push({name:'الإظهار المطلق',verse:['إِلَّا إِذَا كَانَا بِكِلْمَةٍ فَلاَ ... تُدْغِمْ كَدُنْيَا ثُمَّ صِنْوَانٍ تَلاَ','تحفة الأطفال',null],bab:BAB.noon}); continue; }
+      if(+id===13&&(a.s===68&&a.a===1||a.s===36&&a.a===1||a.s===75&&a.a===27)&&wi<(a.s===75?3:1)){ out.push({name:a.s===75?'الإظهار مع السكت':'الإظهار',verse:a.s!==75&&V.yasNun||null,bab:BAB.noon}); continue; }   // Hafs's own izhar, not the halqi
       if(!vk&&!RB[id]) continue; add(nm, vk, RB[id]); }
     if(/ر/.test(bare)) add('الراء: التفخيم والترقيق',null,'ra');
     if(/^ء?ا?[وف]?[بت]?(?:الله|اللهم|لله)$/.test(bare.replace(/[ٱأإآ]/g,'ا'))) add('لام لفظ الجلالة',null,'lam');

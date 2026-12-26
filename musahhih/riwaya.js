@@ -362,7 +362,7 @@ window.RiwX = (() => {
     if (!ay) return errs;
     { const own = e => { if (!e.uth) return false; const W0 = wordAt(words(ay.u), e.uth[0]), w = W0 ? ay.u.slice(W0[0], W0[1]) : '';
         if (/^ءَ(آ|آ)ل/.test(w) && /^ا+$/.test(e.exp || '') && (e.got === 'ٲ' || (e.byTime && e.kind === 'madd' && e.predLen <= 2))) return !/misbah|rawda/.test(pkgOf());
-        if (ay.s === 12 && ay.a === 11 && /نّا$/.test(w) && !/^ibn_(wardan|jammaz)$/.test(curKey) && (e.got === 'نُ' || /^نن+َ$/.test(e.exp || ''))) return true;   // «تأمنّا» with the damma of its first noon stolen (773)
+        if (ay.s === 12 && ay.a === 11 && /ن\u064E?\u0651\u064E?ا$/.test(w) && !/^ibn_(wardan|jammaz)$/.test(curKey) && (e.got === 'نُ' || /^نن+َ$/.test(e.exp || ''))) return true;   // «تأمنّا» with the damma of its first noon stolen (773)
         if (curKey !== 'hafs') return false;
         if (ay.s === 11 && ay.a === 41 && (/^.+۪$/.test(e.exp || '') && /ِ$/.test(e.got || '') && e.got[0] === e.exp[0] || /^ـ/.test(e.exp || '') && /^(ۦ+|ي+ِ?)$/.test(e.got || ''))) return true;   // the imala of «مَجْر۪ىٰهَا» as the model writes any imala
         return (ay.s === 30 && ay.a === 54 && e.kind === 'haraka' && e.exp === 'ضَ' && e.got === 'ضُ' && !/misbah|rawda/.test(pkgOf())) || (ay.s === 52 && ay.a === 37 && e.exp === 'صَ' && e.got === 'سَ'); };
