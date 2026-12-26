@@ -384,6 +384,7 @@
       let said = 0, nasal = false; if (!marked) { let pv = -1, same = 0, lc = ''; for (let t = a; t < b; t++) { let bi = 0, bv = -Infinity; for (let v = 0; v < V; v++) if (lp[t * V + v] > bv) { bv = lp[t * V + v]; bi = v; } if (bi && bi !== pv) { const c = vocab[bi - 1]; if (/[اۥۦ]/.test(c)) said++; if (/[ں۾]/.test(c)) nasal = true; same = c === lc ? same + 1 : 1; lc = c; if (same >= 3 && !/[اۥۦ]/.test(c)) nasal = true; } pv = bi; } }
       let run = 0, best = 0; for (let t = a; t < b; t++) { if (lp[t * V] > LB) { if (++run > best) best = run; } else run = 0; }
       if (best >= (marked ? 15 : held ? (said <= 2 ? Math.max(24, Math.round(3 * rough)) : 1e9) : Math.min(45, nasal ? Math.max(30, Math.round(5 * rough)) : Math.max(20, Math.round(3 * rough))))) pause.add(k);                            // 15 frames = 0.3 s
+      else if (!held && k && !/[اۥۦںں۾]$/.test(groups[k - 1]) && lp[A.first[gStart[k]] * V + ids[gStart[k]]] < -4 && (() => { let r = 0, m = 0; for (let t = lastF(k - 1); t < a; t++) { if (lp[t * V] > LB) { if (++r > m) m = r; } else r = 0; } return m >= (marked ? 15 : 45); })()) pause.add(k);   // «هُو | ٱلْحَىُّ»: the last letter changed by the stop, so it was laid after the silence
       else if (!marked && !held) { if (k && /^[نں۾]/.test(groups[k])) for (let t = a - 1; t > lastF(k - 1) && lp[t * V] > LB; t--) best++;   // the noon of a tanween not said: the silence begins where the sound before it ended
         if (best >= Math.max(15, 1.8 * rough)) brief.add(k); }   // a breath too short to be sure of: see verify
     }
@@ -404,6 +405,9 @@
   // the shortest a right ghunnah was held (frames of 20 ms) against the reader's pace: a slow reader does not stretch it as much as his
   // vowels. Set on 159 learners written down by hand and on nine reciters (listen lab, Dec 23): of 123 short noon/meem ghunnahs 19 were seen before, 43 now.
   const ghMin = (g, p) => /^۾/.test(g) ? 2.5 * p : /^ں/.test(g) ? (p > 8 ? 24 + 1.2 * (p - 8) : 3 * p) : (p > 8 ? 28.8 + (p - 8) : 3.6 * p);
+  // nor does he stretch his long maddat as much: al-Husary at 14 frames to the count holds the six of Warsh for 8.4 of his counts, Saber at 9 for 12.
+  // The counts of a reader slower than 8 frames are weighed by this before they meet the limits
+  const slowly = p => p > 8 ? p / (8 + 0.4 * (p - 8)) : 1;
   const TIMED_MADD = [2, 3, 4, 5, 41, 42], TIMED_GH = [14, 15, 16, 18, 19, 20, 21];
   function timedLengths(ay, tm, natural) {
     const out = []; if (!tm || !(tm.pace > 0)) return out;
@@ -542,8 +546,9 @@
       if (/^۾/.test(x) && /^مم/.test(g)) return true;                                            // lips closed on the hidden meem, with its ghunnah: many teachers read it so
       if (e.op === 'replace' && LONGV.test(g) && /^[ويغ]/.test(x)) return true;                  // «يَقُولُ» after a vowel, written as one long vowel (25)
       if (/^ب/.test(x) && /^ض/.test(g)) return true;                                              // «يَرْبُوا۟» 30:39: with 10 sheikhs of 20
+      if (x === 'ع' && g === 'عَ' && /َ$/.test(groups[gOf(idx[0]) - 1] || '')) return est1(gOf(idx[0])) >= 1.4;   // «ٱلْأَعْلَىٰ», «ٱتَّبَعْتَنِى»: a resting ع that lasted, written as if it had the fatha before it
       if (e.op === 'delete' && /^(اا|ۥۥ|ۦۦ)$/.test(x)) { const k = gOf(idx[0]); return k > 0 && !/^ء/.test(groups[k - 1]) && est1(k - 1) + est1(k) >= 2.3; }   // the letter and its madd lasted well over a short vowel: it was held (27 of 38, and 4 %)
-      if (e.kind === 'madd' && e.op !== 'delete' && x.length >= 4 && g.length < x.length) return est1(gOf(idx[0])) >= CAL.m4.yellow;   // long by its time
+      if (e.kind === 'madd' && e.op !== 'delete' && x.length >= 4 && g.length < x.length) return est1(gOf(idx[0])) * slowly(pace) >= CAL.m4.yellow;   // long by its time
       return false; };
     for (let ei = 0; ei < errs.length; ei++) { const e = errs[ei];
       if (e.kind === 'insert' && (e.uth[0] <= 0 || e.uth[0] >= ay.u.length - 1)) continue; // isti'adha, basmala or the next ayah
@@ -588,9 +593,9 @@
         // limits measured on correct and shortened recitations of al-Husary and al-Minshawi (bench.html, Dec 2026):
         // raw lengths run long, so each kind has its own scale to harakat and its own cut-off
         const C = t.kind === 'ghunnah' ? CAL.gh : lo >= 6 ? CAL.m6 : CAL.m4;
-        if (!(t.kind === 'ghunnah' || lo >= 4)) continue;
-        if (t.kind === 'ghunnah' ? dur(t.k) < ghMin(groups[t.k], pace) : t.est < C.yellow) { const h = Math.round(t.est * (t.kind === 'ghunnah' ? 0.38 : C.scale) * 2) / 2;
-          out.push({ uth, kind: t.kind, exp: groups[t.k], got: '', rules: [t.rule], expLen: t.allowed, predLen: Math.min(h, lo - 0.5), timed: Math.min(h, lo - 0.5), byTime: 1, sev: t.est < C.red ? 'red' : 'yellow', conf: 1 }); }
+        if (!(t.kind === 'ghunnah' || lo >= 4)) continue; const est = t.kind === 'ghunnah' ? t.est : t.est * slowly(pace);
+        if (t.kind === 'ghunnah' ? dur(t.k) < ghMin(groups[t.k], pace) : est < C.yellow) { const h = Math.round(est * (t.kind === 'ghunnah' ? 0.38 : C.scale) * 2) / 2;
+          out.push({ uth, kind: t.kind, exp: groups[t.k], got: '', rules: [t.rule], expLen: t.allowed, predLen: Math.min(h, lo - 0.5), timed: Math.min(h, lo - 0.5), byTime: 1, sev: est < C.red ? 'red' : 'yellow', conf: 1 }); }
       }
     }
     // the opening letters (الم، الر، حم…): the model often hears their long madd short; say "check", never "wrong"
