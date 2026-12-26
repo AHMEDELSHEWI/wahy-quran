@@ -1,0 +1,43 @@
+
+===== warsh fatiha
+tb:17 fatiha {"1:6":[],"1:7":[],"112:1":[]}
+   [["1:6",7.94,7.13,0.0002,0.0629],["1:7",28.03,27.14,0.0002,0.0269],["112:1",33.28,32.3,0.0002,0.0931]]
+  ok   no false red tb:17 fatiha []
+{"t":21013,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":28548,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":49429,"e":"ME says","k":"112:1","a":null,"b":null}
+  ok   never two sounds at once []
+took 59 s
+
+===== warsh salah
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":4}} {"ready":true,"worker":true,"live":true,"heard":83.84,"back":3.968,"at":"track 5242","net":false,"open":0.5553999999999942,"mem":183500800,"riw":"warsh"} 0.08626910743831495
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":4}} {"ready":true,"worker":true,"live":true,"heard":84.864,"back":5.888,"at":"track 5242","net":false,"open":0.5553999999999942,"mem":183500800,"riw":"warsh"} 0.08626910743831495
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":5}} {"ready":true,"worker":true,"live":true,"heard":87.808,"back":2.518,"at":"track 5242","net":false,"open":0.5553999999999942,"mem":183500800,"riw":"warsh"} 0.09270577152092505
+  ok   prompted 
+  ok   prompted in 67:3 
+  ok   at word 6 {"t":135229,"e":"prompt","ai":5243,"w":6,"w1":9,"q":4850,"ok":true,"x":{"t0":60.74,"t1":65.36}}
+errs {"1:1":[],"1:2":[],"1:3":[],"1:4":[],"1:5":[],"1:6":[],"1:7":[],"67:1":[],"67:2":[],"67:3":["R letter «تَفَـٰوُتٍۢ» وُ>بُ"]}
+  FAIL no false red ["67:3 R letter «تَفَـٰوُتٍۢ» وُ>بُ"]
+  ok   the light is back 
+{"t":18311,"e":"ME says","k":"1:1","a":null,"b":null}
+{"t":24816,"e":"ME says","k":"1:2","a":null,"b":null}
+{"t":31855,"e":"ME says","k":"1:3","a":null,"b":null}
+{"t":38135,"e":"ME says","k":"1:4","a":null,"b":null}
+{"t":43495,"e":"ME says","k":"1:5","a":null,"b":null}
+{"t":50935,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":57580,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":78435,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":91445,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":105929,"e":"prompt","ai":5242,"w":5,"w1":7,"q":3003,"ok":true,"x":{"t0":35.760000000000005,"t1":41.76}}
+{"t":105930,"e":"sound","x":"67:2","t0":35.760000000000005,"t1":41.76}
+{"t":112010,"e":"said","ok":true}
+{"t":112511,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":119586,"e":"ME says","k":"67:3","a":0,"b":5}
+{"t":135229,"e":"prompt","ai":5243,"w":6,"w1":9,"q":4850,"ok":true,"x":{"t0":60.74,"t1":65.36}}
+{"t":135229,"e":"sound","x":"67:3","t0":60.74,"t1":65.36}
+{"t":139909,"e":"said","ok":true}
+{"t":140336,"e":"ME says","k":"67:3","a":6,"b":null}
+  ok   never two sounds at once []
+took 164 s
+
+FAILED: 1
