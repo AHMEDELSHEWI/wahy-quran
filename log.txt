@@ -1,0 +1,39 @@
+
+===== warsh salah
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":5}} {"ready":true,"worker":true,"live":true,"heard":83.84,"back":0.384,"at":"track 5242","net":false,"open":0.6416000000000349,"mem":135790592,"riw":"warsh"} 0.06378108950081196
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":5}} {"ready":true,"worker":true,"live":true,"heard":85.888,"back":0.64,"at":"track 5242","net":false,"open":0.6416000000000349,"mem":135790592,"riw":"warsh"} 0.060410993669237946
+  ok   prompted 
+  ok   prompted in 67:3 
+  ok   at word 6 {"t":131254,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3044,"ok":true,"x":{"t0":60.74,"t1":65.36}}
+errs {"1:1":[],"1:2":[],"1:3":[],"1:4":[],"1:5":[],"1:6":[],"1:7":[],"67:1":[],"67:2":["y madd «لِيَبْلُوَكُمْ» ۥۥۥۥۥۥ>ۥۥۥۥ"],"67:3":["R letter «تَفَـٰوُتٍۢ» وُ>بُ"]}
+  FAIL no false red ["67:3 R letter «تَفَـٰوُتٍۢ» وُ>بُ"]
+  ok   the light is back 
+{"t":19563,"e":"ME says","k":"1:1","a":null,"b":null}
+{"t":26042,"e":"ME says","k":"1:2","a":null,"b":null}
+{"t":33082,"e":"ME says","k":"1:3","a":null,"b":null}
+{"t":39362,"e":"ME says","k":"1:4","a":null,"b":null}
+{"t":44725,"e":"ME says","k":"1:5","a":null,"b":null}
+{"t":52162,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":58806,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":79662,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":92672,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":105154,"e":"prompt","ai":5242,"w":5,"w1":7,"q":3006,"ok":true,"x":{"t0":35.760000000000005,"t1":41.76}}
+{"t":105155,"e":"sound","x":"67:2","t0":35.760000000000005,"t1":41.76}
+{"t":111255,"e":"said","ok":true}
+{"t":111762,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":118933,"e":"ME says","k":"67:3","a":0,"b":5}
+{"t":131254,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3044,"ok":true,"x":{"t0":60.74,"t1":65.36}}
+{"t":131255,"e":"sound","x":"67:3","t0":60.74,"t1":65.36}
+{"t":135935,"e":"said","ok":true}
+{"t":136357,"e":"ME says","k":"67:3","a":6,"b":null}
+{"t":155054,"e":"prompt","ai":5244,"w":0,"w1":2,"q":4324,"ok":true,"x":{"t0":77.74,"t1":81.22}}
+{"t":155055,"e":"sound","x":"67:4","t0":77.74,"t1":81.22}
+{"t":158274,"e":"said","ok":null}
+  ok   never two sounds at once []
+took 160 s
+
+===== warsh whole
+turn 112:1 112:2 
+turn 112:3 112:4 
+turn 112:1 112:2 112:3 112:4 whole, he goes on after the opening
+exit 124
