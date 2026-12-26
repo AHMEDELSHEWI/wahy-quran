@@ -936,6 +936,8 @@
       for (const [ai, g] of cand) { const ref = ai === this.ai ? cur.slice(g) : prev.slice(g).concat(cur), a = alignPrefix(ref, pred, true), used = pred.length - a.predStart;
         if (a.k < 5 || used < 7 || a.matches < 0.7 * Math.max(used, a.k) || a.pairs[0] < 0 || pred[a.pairs[0]] !== ref[0]) continue;
         if (!best || a.score >= best.score) best = { ai, g, score: a.score, p0: a.pairs[0] }; }
+      // the basmala he begins with (another rak'a, another surah) is not the end of the ayah before («هُوَ ٱلرَّحۡمَٰنُ ٱلرَّحِيمُ», 59:22)
+      if (best && this.basm >= 0) { const b = alignPrefix(this.info(this.basm).G.slice(0, pred.length + 6).map(g => g[0]), pred, true); if (b.k >= 7 && b.score >= best.score + 2) return null; }
       return best && best.score >= al.score + 4 && (best.ai !== this.ai || best.g < this.c - 1) ? best : null;
     }
     // how many sounds from here on are an ayah's before it too («يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟»): so far it may be that one he went back to
@@ -1018,7 +1020,7 @@
       return true;
     }
     // has he recited this ayah in this session, or does it stand between where his passage began (or a few ayat before it) and where he is?
-    mine(ai, H) { const h = this.saidW.get(this.key(ai)); return this.was.has(ai) || !!h && h.size >= 3 || ai <= H.ai && ai >= this.loc.ai[H.ent] - 5; }
+    mine(ai, H) { const h = this.saidW.get(this.key(ai)); return this.was.has(ai) || !!h && h.size >= 3 || ai <= H.ai && ai >= this.loc.ai[H.ent] - 8; }
     settled(H, end) { const O = H.out; return !!O && O.same && (end ? H.n >= 20 : H.asked ? (H.fresh || 0) >= 24 : O.kin ? O.whole >= 2 && H.n >= 40 : H.n >= 24); }
     // he stops while he is in another place of his own surah, and has read enough there: it is followed, and judged like the rest
     finish() { const H = this.home; if (this.mode !== 'search' || !H || !H.out || H.go || !this.settled(H, true)) return false; H.go = true; return true; }
