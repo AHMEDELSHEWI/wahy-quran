@@ -1,0 +1,17 @@
+items 4 model 2
+{"id":"plain 3.33-40","v":"new","kind":"plain","mk":{},"sec":278,"ev":[[7.9,"located","3:33",2],[112.2,"located","3:36",71],[227.7,"lost","",null],[230,"located","3:39",32]],"red":["3:36 ٱلرَّجِيمِ delete ررَ>","3:37 ر haraka ر>ررُ"],"nw":170,"end":"track 3:41/0","home":""}
+{"id":"plain warsh 23.23-28","v":"new","kind":"plain","mk":{},"sec":191,"ev":[[4,"located","23:23",0],[45.5,"lost","",null],[46.8,"located","23:24",38]],"red":[],"nw":104,"end":"track 23:29/0","home":""}
+TIME move 0 18
+TIME move 2 18
+DONE 554
+items 4 model 1
+{"id":"plain 11.48-56","v":"new","kind":"plain","mk":{},"sec":262,"ev":[[3.6,"located","11:48",0]],"red":[],"nw":140,"end":"track 11:57/0","home":""}
+{"id":"plain warsh 2.47-51","v":"new","kind":"plain","mk":{},"sec":140,"ev":[[7.9,"located","2:47",0]],"red":[],"nw":70,"end":"track 2:52/0","home":""}
+TIME move 0 114
+TIME move 2 114
+DONE 513
+items 3 model 2
+{"id":"plain 20.9-24","v":"new","kind":"plain","mk":{},"sec":171,"ev":[[4.5,"located","20:9",2]],"red":[],"nw":123,"end":"track 20:25/2","home":""}
+{"id":"plain qalun 7.57-64","v":"new","kind":"plain","mk":{},"sec":165,"ev":[[3.6,"located","7:57",0]],"red":[],"nw":123,"end":"track 7:65/0","home":""}
+{"id":"again 1 7.59","v":"new","kind":"again","mk":{},"sec":100,"ev":[[4,"located","7:58",0],[48.5,"lost","",null],[49.9,"located","7:58",0]],"red":[],"nw":83,"end":"track 7:61/0","home":""}
+DONE 551
