@@ -1,0 +1,14 @@
+items 4 model 1
+{"id":"plain 55.10-34","v":"new","kind":"plain","mk":{},"sec":348,"ev":[[4.5,"located","55:10",0]],"red":[],"nw":124,"end":"track 55:35/0","home":""}
+items 4 model 1
+{"id":"plain 54.9-24","v":"new","kind":"plain","mk":{},"sec":146,"ev":[[4,"located","54:9",0]],"red":[],"nw":101,"end":"track 54:25/0","home":""}
+{"id":"plain 4.115-119","v":"new","kind":"plain","mk":{},"sec":127,"ev":[[6.4,"located","4:115",0]],"red":["4:115 قِ letter قِ>تِ"],"nw":80,"end":"track 4:120/0","home":""}
+{"id":"move 0 67","v":"new","kind":"move","mk":{"slip":55.3},"sec":127,"ev":[[5.7,"located","7:59",0],[59.9,"lost","",null],[61.3,"located","67:1",0]],"red":[],"nw":67,"end":"track 67:4/0","home":""}
+{"id":"move 2 67","v":"new","kind":"move","mk":{"slip":57.9},"sec":118,"ev":[[4.5,"located","7:59",0],[61.7,"lost","",null],[63,"located","67:1",0]],"red":[],"nw":67,"end":"track 67:4/0","home":""}
+DONE 587
+items 4 model 2
+{"id":"plain 77.1-28","v":"new","kind":"plain","mk":{},"sec":232,"ev":[[4.5,"located","77:1",0]],"red":[],"nw":87,"end":"track 77:29/0","home":""}
+{"id":"plain warsh 7.57-64","v":"new","kind":"plain","mk":{},"sec":201,"ev":[[3.6,"located","7:57",0]],"red":["7:59 ۥ tajweed ۥۥۥۥ>م"],"nw":123,"end":"track 7:65/0","home":""}
+TIME move 0 36
+TIME move 2 36
+DONE 556
