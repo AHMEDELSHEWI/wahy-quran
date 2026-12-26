@@ -1,0 +1,3 @@
+const fs=require('fs'); const D=process.argv.slice(2), R=[]; for(const d of D) for(const l of fs.readFileSync('/home/claude/slo/'+d+'/log.txt','utf8').split('\n')){ if(l[0]==='{') R.push(JSON.parse(l)); else if(/TIME|ERR|DONE|exit/.test(l)) console.log(d,l.slice(0,160)); }
+const by={}; for(const r of R){ if(r.err){ console.log('ERR',r.id,r.err); continue; } const k=r.kind+' '+r.v, b=by[k]=by[k]||{n:0,words:0,red:0,stray:0,elsewhere:0}; b.n++; b.words+=r.nw; b.red+=r.red.length; if(r.ev.some(e=>e[1]==='stray')) b.stray++; const own=r.id; if(process.env.V||(r.v==='new')) console.log(r.v,r.kind,r.id,'mk',JSON.stringify(r.mk),'end',r.end,r.home,'|',r.ev.filter(e=>e[1]!=='lost').map(e=>e.join(' ')).join(' ; ').slice(0,330),'| red',r.red.length); }
+console.table(by);

@@ -1,0 +1,25 @@
+name: stray-lab
+on: { push: { branches: [ lab-stray ] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy: { fail-fast: false, matrix: { j: [ { n: yh1, c: "node stray-lab/screen.js half qalun old" }, { n: yh2, c: "node stray-lab/screen.js half qalun new" }, { n: yp1, c: "node stray-lab/screen.js plain qalun old" }, { n: yp2, c: "node stray-lab/screen.js plain qalun new" } ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache@v4
+        with: { path: engine-lab/cache, key: "stray-${{ matrix.j.n }}-${{ github.sha }}", restore-keys: "stray-${{ matrix.j.n }}-" }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          case "$C" in *stray-lab/screen.js*) ;; *) command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1 ;; esac
+          mkdir -p out /tmp/old; git fetch -q --depth 1 origin 841632b6427aef1b0a4ea211bc4c96940e59a812 && git archive 841632b6427aef1b0a4ea211bc4c96940e59a812 musahhih | tar x -C /tmp/old; mkdir -p /tmp/old/assets; ln -s $PWD/assets/mushaf_pages /tmp/old/assets/mushaf_pages
+          timeout 1230 bash -c "$C" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; tail -c 3000 out/log.txt
+          # page pictures leave this machine only sealed
+          cd out && L=$(ls *.jpg *.png *.img 2>/dev/null || true); if [ -n "$L" ]; then tar czf /tmp/p.tgz $L && openssl smime -encrypt -binary -aes-256-cbc -outform DER -in /tmp/p.tgz -out pics.enc ../stray-lab/lab.crt; rm -f $L; fi
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "stray-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-stray-${{ matrix.j.n }}
