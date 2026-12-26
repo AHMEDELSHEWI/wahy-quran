@@ -1,0 +1,80 @@
+size 384x785 page null حفص ١٤٠٥
+✓ bars
+✓ mus sheet [musD 594/594]
+✗ index [idx 776/776]
+    scrolls inside .fhL مَكِّيَّةمَدَنِيَّة 5358>558
+    COVERED .fhR سورة آل عمران، مدنية، عدد آياتها ٢٠٠، صف by الأحزاب
+    COVERED .fhR سورة النساء، مدنية، عدد آياتها ١٧٦، صفحة by .top الفهرسإغلاق السورالأجزاءالأحزابرقم الصفح
+    COVERED .fhR سورة المائدة، مدنية، عدد آياتها ١٢٠، صفح by .fhT فِهۡرِسٌ بِأَسۡمَاءِ السُّوَرِ وَبَيَانِ
+    COVERED .fhR سورة الأنعام، مكية، عدد آياتها ١٦٥، صفحة by .fhR السُّورَةرَقۡمُهَاآيَاتُهَاالصَّفۡحَة
+✓ index j [idx 440/440]
+✓ index h [idx 652/652]
+✓ index p [idx 306/306]
+✓ search [adwSrch 267/267]
+✓ search results [adwSrch 740/740]
+✓ search next [adwSrch 740/740]
+    ٨ إلى ١٤ من ٥٦
+✓ search next [adwSrch 740/740]
+    ١٥ إلى ٢١ من ٥٦
+    back ٨ إلى ١٤ من ٥٦
+✓ dock hmBtn [hmD 290/290]
+✓   hmBtn › الأوراد [hmD 290/290]
+✓   hmBtn › الحصاد [hmD 555/555]
+✓   hmBtn › الأوسمة [hmD 647/647]
+✓   hmBtn › طلابي وأسرتي [hmD 362/362]
+✓   hmBtn › خطط جاهزة [hmD 308/308]
+✓   hmBtn › ختمات القراءات [hmD 308/308]
+✓   hmBtn › تنبيهات الوِرد [hmD 308/308]
+✓ dock logBtn [natD 785/785]
+✓   logBtn › هذه التلاوة [natD 785/785]
+✓   logBtn › السابقة [natD 785/785]
+✓   logBtn › الصفحات [natD 785/785]
+✓   logBtn › الجلسات [natD 785/785]
+✗ more [toolsD 1037/776]
+    SCROLL whole sheet 1037>776
+✓ more › نزِّل كل شيء: الكتب والمصاحف والتلاوات [kuD 201/201]
+✓ more › الاستماع والتكرار [adwListen 624/624]
+✓ more › وقفات وتدبر [tdbD 492/492]
+✓ more › اختبار الحفظ [adwTest 507/507]
+✓ more › العلامات والملاحظات [adwMarks 214/214]
+✓ more › أخطاء الصفحة
+✗ more › ضوابط المتشابهات [dwD 1054/776]
+    SCROLL whole sheet 1054>776
+✓ more › دروس الصفحة [durD 359/359]
+✓ more › متون التجويد والقراءات [fwMutun 581/581]
+✓ more › خطة الحفظ والمراجعة [fwPlan 739/739]
+✓ more › الإذاعات ومكتبة القرّاء [fwAudio 776/776]
+✓ more › تلاوات القرّاء دون إنترنت [fwAudio 776/776]
+✓ more › معاني الكلمات: تعلّم واختبر [fwGh 596/596]
+✓ more › البحث بالجذر والتحليل الصرفي [adwSrch 390/390]
+✓ more › تسميع بلا لمس [fthM 446/446]
+✗ more › جمع القراءات [jamD 2046/785]
+    SCROLL whole sheet 2046>785
+    SMALL يَٰبُنَيِّ 29x25
+    SMALL عَلَىٰ 21x25
+✓ more › المكتبة الوقفية [wqD 785/785]
+✓ more › اختبر هاتفك [phD 185/185]
+✓ more › ملفات كتبي [mbZ 785/785]
+✗ settings [toolsD 1037/776]
+    SCROLL whole sheet 1037>776
+✓ settings › تحديث البرنامج [toolsD 301/301]
+✓ settings › عند الخطأ [toolsD 361/361]
+✓ settings › العمل دون إنترنت [toolsD 391/391]
+✓ settings › وضع التسميع [toolsD 451/451]
+✓ settings › محرّك السماع [toolsD 308/308]
+✓ settings › التسميع المباشر [toolsD 362/362]
+✓ settings › صحِّح تسجيلًا [toolsD 404/404]
+END
+FAILED: see above
+(page) page {"none":1}
+ok   log {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log السابقة {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log الصفحات {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log الجلسات {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   mushaf {"id":"musD","box":[190,785],"over":[],"cut":[],"out":[],"small":0}
+ok   settings {"id":"toolsD","box":[32,785],"over":[],"cut":[],"out":[],"small":0}
+ok   marks {"id":"adwMarks","box":[570,785],"over":[],"cut":[],"out":[],"small":0}
+ok   listen {"id":"adwListen","box":[160,785],"over":[],"cut":[],"out":[],"small":0}
+ok   test {"id":"adwTest","box":[278,785],"over":[],"cut":[],"out":[],"small":0}
+errors: none
+FAILED: 0 of 10
