@@ -1214,7 +1214,8 @@
           nx = this.ai + 1; const na = this.ayat[nx];
           if (na.a === 1 && na.s !== 1 && na.s !== 9 && this.basm >= 0) { this.basmFor = nx; nx = this.basm; }
         }
-        if (nx >= 0) { this.unwait(); this.same = this.alike(this.ai, nx); for (let j = this.ai - 1; j >= nx - 11 && this.ayat[j] && this.ayat[j].s === this.ayat[nx].s; j--) if (this.was.has(j)) this.same = Math.max(this.same, this.alike(j, nx)); this.ai = nx; this.c = this.cc = 0; this.f0 = from; this.ayS = from; this.ayG0 = 0; this.cE = null; this.hop = null; this.seq = true; this.at0 = 0; this.ayE = endAbs; this.w0 = 0; if (nx !== this.basm) this.prior = nx; }
+        if (nx >= 0) { this.unwait(); this.same = this.alike(this.ai, nx); for (let j = this.ai - 1; j >= nx - 11 && this.ayat[j] && this.ayat[j].s === this.ayat[nx].s; j--) if (this.was.has(j) && this.ayat[j].p !== this.ayat[nx].p) this.same = Math.max(this.same, this.alike(j, nx));   // (a refrain is the same words wherever he reads it)
+          this.ai = nx; this.c = this.cc = 0; this.f0 = from; this.ayS = from; this.ayG0 = 0; this.cE = null; this.hop = null; this.seq = true; this.at0 = 0; this.ayE = endAbs; this.w0 = 0; if (nx !== this.basm) this.prior = nx; }
         else { this.mode = 'search'; this.f0 = Math.min(S.end, endAbs + 0.05 * SR); this.cand = null; out.events.push({ t: 'search' }); }
         S.drop(this.kept ? Math.min(this.f0, this.kept.ayS) - SR : this.f0 - SR);
       } else if (final && this.c > 0 && this.saw === this.ai && (this.ayS ?? S.base) >= S.base) {   // he stopped inside the ayah: its sound so far, for the same second judgement. With no word of it said, what was heard is only the end of the ayah before
