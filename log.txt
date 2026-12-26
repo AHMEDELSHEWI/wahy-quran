@@ -1,0 +1,8 @@
+araf old state {"page":151,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"qalun"}
+araf old REDS {"sounds":6236}
+araf old {"said":28,"shown":28,"unread":[],"early":[],"missed":[],"d50":0.49,"d90":1.92,"d99":3.79,"gone":0}
+araf old pages [] end {"page":151,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"qalun"}
+araf new state {"page":151,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"qalun"}
+araf new REDS {"sounds":6236}
+araf new {"said":28,"shown":28,"unread":[],"early":[],"missed":[],"d50":0.5,"d90":2.01,"d99":3.9,"gone":0}
+araf new pages [] end {"page":151,"view":"imgriw","hidden":true,"wm":true,"bad":[],"live":false,"riw":"qalun"}
