@@ -1017,8 +1017,8 @@
       if (q.length > 40) this.f0 = T0(q.length - 20);
       return true;
     }
-    // has he recited this ayah in this session, or does it stand between where his passage began (or a page before it) and where he is?
-    mine(ai, H) { const h = this.saidW.get(this.key(ai)); return this.was.has(ai) || !!h && h.size >= 3 || ai <= H.ai && ai >= this.loc.ai[H.ent] - 8; }
+    // has he recited this ayah in this session, or does it stand between where his passage began (or a few ayat before it) and where he is?
+    mine(ai, H) { const h = this.saidW.get(this.key(ai)); return this.was.has(ai) || !!h && h.size >= 3 || ai <= H.ai && ai >= this.loc.ai[H.ent] - 5; }
     settled(H, end) { const O = H.out; return !!O && O.same && (end ? H.n >= 20 : H.asked ? (H.fresh || 0) >= 24 : O.kin ? O.whole >= 2 && H.n >= 40 : H.n >= 24); }
     // he stops while he is in another place of his own surah, and has read enough there: it is followed, and judged like the rest
     finish() { const H = this.home; if (this.mode !== 'search' || !H || !H.out || H.go || !this.settled(H, true)) return false; H.go = true; return true; }
@@ -1229,7 +1229,7 @@
   // g0 > 0: the reader was found in the middle of the ayah, so only the groups from g0 on are judged.
   function brokenOff(dec) {
     const C = [...dec.text], G = chunk(dec.text), st = []; let k = 0; for (const g of G) { st.push(k); k += g.length; } st.push(k); const cut = new Set();
-    for (let i = 0; i + 1 < G.length; i++) if (dec.times[st[i + 1]] - dec.times[st[i + 1] - 1] >= 25) for (let r = Math.min(3, i + 1, G.length - 1 - i); r > 0; r--) { let j = 0; while (j < r && G[i - r + 1 + j][0] === G[i + 1 + j][0]) j++; if (j === r) { for (let x = st[i - r + 1]; x < st[i + 1]; x++) cut.add(x); break; } }
+    for (let i = 0; i + 1 < G.length; i++) if (!/^([اۥۦ])\1\1/.test(G[i]) && dec.times[st[i + 1]] - dec.times[st[i + 1] - 1] >= 25) for (let r = Math.min(3, i + 1, G.length - 1 - i); r > 0; r--) { let j = 0; while (j < r && G[i - r + 1 + j][0] === G[i + 1 + j][0]) j++; if (j === r) { for (let x = st[i - r + 1]; x < st[i + 1]; x++) cut.add(x); break; } }
     return cut.size ? { text: C.filter((c, i) => !cut.has(i)).join(''), probs: dec.probs.filter((p, i) => !cut.has(i)) } : null;
   }
   function recheck(ay, g0, lp, T, V, vocab, cut) {
@@ -1238,7 +1238,7 @@
     const lo = part.m.length ? part.m[0] : 0, hi = part.m.length ? part.m[part.m.length - 1] + 1 : ay.u.length;
     let v = verify(part, explain(part, dec.text, dec.probs), lp, T, V, vocab, cut);
     // he began a word, broke off to remember it, and said it whole: what he broke off is no letter added
-    if (v.some(e => e.sev === 'red')) { const d = brokenOff(dec); if (d) { const w = verify(part, explain(part, d.text, d.probs), lp, T, V, vocab, cut), n = x => x.filter(e => e.sev === 'red').length; if (n(w) < n(v)) v = w; } }
+    if (v.some(e => e.sev === 'red' && e.kind !== 'delete')) { const d = brokenOff(dec); if (d) { const w = verify(part, explain(part, d.text, d.probs), lp, T, V, vocab, cut), n = x => x.filter(e => e.sev === 'red').length; if (n(w) < n(v)) v = w; } }
     const f = v.filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
     if (g0 > 0 && lo > 0 && ay.u[lo - 1] !== ' ') { let we = ay.u.indexOf(' ', lo); if (we < 0) we = ay.u.length; for (let i = f.length - 1; i >= 0; i--) if (f[i].uth && f[i].uth[0] < we) f.splice(i, 1); }   // he was found in the middle of a word: that word is not judged
     const G0 = g0 > 0 && (lo === 0 || ay.u[lo - 1] === ' '); if (G0) { let we = ay.u.indexOf(' ', lo); if (we < 0) we = ay.u.length; const e1 = firstLetters(ay.u, lo, we, 1); for (let i = f.length - 1; i >= 0; i--) { const e = f[i]; if (e.uth && e.uth[0] < e1 && (e.kind === 'ghunnah' || (e.kind === 'shadda' && e.predLen < (e.expLen || [2])[0]))) f.splice(i, 1); } }
