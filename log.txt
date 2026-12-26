@@ -1,0 +1,108 @@
+
+===== qalun salah
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":4}} {"ready":true,"worker":true,"live":true,"heard":59.008,"back":2.048,"at":"track 5242","net":false,"open":0.702,"mem":128253952,"riw":"qalun"} 0.0479427461591238
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":5}} {"ready":true,"worker":true,"live":true,"heard":60.928,"back":0.768,"at":"track 5242","net":false,"open":0.702,"mem":128253952,"riw":"qalun"} 0.04401975817619632
+  ok   prompted 
+  ok   prompted in 67:3 
+  ok   at word 6 {"t":93374,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3080,"ok":true,"x":{"t0":55.599999999999994,"t1":60.599999999999994}}
+errs {"1:1":[],"1:2":[],"1:3":[],"1:4":[],"1:5":[],"1:6":[],"1:7":[],"67:1":[],"67:2":[],"67:3":["R letter «تَفَـٰوُتٍۢ» وُ>بُ"]}
+  FAIL no false red ["67:3 R letter «تَفَـٰوُتٍۢ» وُ>بُ"]
+  ok   the light is back 
+{"t":12873,"e":"ME says","k":"1:1","a":null,"b":null}
+{"t":16925,"e":"ME says","k":"1:2","a":null,"b":null}
+{"t":21925,"e":"ME says","k":"1:3","a":null,"b":null}
+{"t":25645,"e":"ME says","k":"1:4","a":null,"b":null}
+{"t":29365,"e":"ME says","k":"1:5","a":null,"b":null}
+{"t":34965,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":39605,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":55295,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":63475,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":73674,"e":"prompt","ai":5242,"w":5,"w1":7,"q":3070,"ok":true,"x":{"t0":31.3,"t1":35.24}}
+{"t":73674,"e":"sound","x":"67:2","t0":31.3,"t1":35.24}
+{"t":77694,"e":"said","ok":true}
+{"t":78204,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":82655,"e":"ME says","k":"67:3","a":0,"b":5}
+{"t":93374,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3080,"ok":true,"x":{"t0":55.599999999999994,"t1":60.599999999999994}}
+{"t":93374,"e":"sound","x":"67:3","t0":55.599999999999994,"t1":60.599999999999994}
+{"t":98434,"e":"said","ok":true}
+{"t":98836,"e":"ME says","k":"67:3","a":6,"b":null}
+{"t":114174,"e":"prompt","ai":5244,"w":0,"w1":2,"q":4280,"ok":true,"x":{"t0":73.75,"t1":77.37}}
+{"t":114174,"e":"sound","x":"67:4","t0":73.75,"t1":77.37}
+{"t":117154,"e":"said","ok":null}
+  ok   never two sounds at once []
+took 119 s
+
+===== qalun talqin
+  ok   turn 1 
+state {
+  wait: { from: 5241, ai: 5241 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5241, w: 0 }
+} أعِد ما سمعت
+after the wrong ayah {
+  wait: { from: 5241, ai: 5241 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5241, w: 0 }
+}
+  ok   still asked for 67:1 
+  ok   and prompted in 67:1 {"t":43653,"e":"prompt","ai":5241,"w":0,"w1":1,"q":5054,"ok":true,"x":{"t0":9.3,"t1":12.3}}
+  ok   on to 67:2 
+  ok   prompted after the half 
+  ok   at 67:2 word 5 {"t":88953,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5091,"ok":true,"x":{"t0":31.3,"t1":35.24}}
+{
+  wait: { from: 5242, ai: 5242 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5242, w: 0 }
+}
+  ok   on to 67:3 
+silence for 40 s {
+  wait: { from: 5243, ai: 5243 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 2,
+  bowed: false,
+  place: { ai: 5243, w: 0 }
+}
+errs {"67:3":["R letter «تَفَـٰوُتٍۢ» وُ>بُ"],"67:1":[],"67:2":[]}
+reds [ '67:3 R letter «تَفَـٰوُتٍۢ» وُ>بُ' ]
+  ok   text shown again 
+  ok   nothing memorised 
+  ok   bar gone 
+{"t":6808,"e":"sound","x":"67:1","t0":8.9,"t1":21.33}
+{"t":19338,"e":"said","ok":true}
+{"t":19936,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":43653,"e":"prompt","ai":5241,"w":0,"w1":1,"q":5054,"ok":true,"x":{"t0":9.3,"t1":12.3}}
+{"t":43654,"e":"sound","x":"67:1","t0":9.3,"t1":12.3}
+{"t":46734,"e":"said","ok":true}
+{"t":47340,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":56215,"e":"sound","x":"67:2","t0":22.78,"t1":42.41}
+{"t":75930,"e":"said","ok":true}
+{"t":76621,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":88953,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5091,"ok":true,"x":{"t0":31.3,"t1":35.24}}
+{"t":88954,"e":"sound","x":"67:2","t0":31.3,"t1":35.24}
+{"t":88995,"e":"ME press again while he speaks"}
+{"t":89091,"e":"said","ok":null}
+{"t":89114,"e":"sound","x":"67:2","t0":22.78,"t1":42.41}
+{"t":108834,"e":"said","ok":true}
+{"t":109628,"e":"ME says","k":"67:2","a":null,"b":null}
+{"t":125648,"e":"sound","x":"67:3","t0":44.12,"t1":72.34}
+{"t":153928,"e":"said","ok":true}
+{"t":158953,"e":"prompt","ai":5243,"w":0,"w1":3,"q":5003,"ok":true,"x":{"t0":44.54,"t1":51.379999999999995}}
+{"t":158953,"e":"sound","x":"67:3","t0":44.54,"t1":51.379999999999995}
+{"t":165893,"e":"said","ok":true}
+{"t":171353,"e":"prompt","ai":5243,"w":0,"w1":9,"q":5100,"ok":true,"x":{"t0":44.54,"t1":60.599999999999994}}
+{"t":171353,"e":"sound","x":"67:3","t0":44.54,"t1":60.599999999999994}
+{"t":187513,"e":"said","ok":true}
+  ok   never two sounds at once []
+took 196 s
+
+FAILED: 1
