@@ -909,6 +909,8 @@
     trackFrom(ai, g, from) { this.follow(ai, g, from); this.home = null; this.gone = null; this.ent = { ai, g, sure: true }; this.read = 0; }
     // he opened another page by hand: what he reads there is a new passage, not a slip
     opened(a0, a1) { this.open = a0; const H = this.home, f = H && H.out; if (f && f.ai >= a0 - 1 && f.ai <= a1 + 1) H.go = true; this.hand = [a0, a1]; }
+    // he bowed (fath.js, in prayer): the passage is over where he stands, and what comes next is looked for afresh. The basmala of the next rak'a is not the end of 59:22
+    bow() { this.bowed = true; this.ent = this.home = null; }
     follow(ai, g, from) { this.unsaid(); this.far = 8; this.mode = "track"; this.ai = ai; this.c = this.cc = g; this.f0 = from; this.ayS = from; this.ayG0 = g; this.bad = 0; this.ayE = null; this.w0 = this.info(ai).word[g] || 0; this.cE = null; this.hop = null; this.seq = false; this.at0 = g; if (ai !== this.isti && ai !== this.basm) this.prior = ai; }
     // He left ayah w before its end and was found at f, whose sound begins at the sample at: what he did read of it is judged (before this it had no judgement at all). When he went on to
     // the ayat after it, all of it is judged, and the words he left out at its end are among his slips; else only as far as he had read
@@ -1035,6 +1037,9 @@
     // one inference step; final = the reciter stopped, judge everything that was heard
     async step(final) {
       const S = this.stream, out = { mode: this.mode, events: [] };
+      if (this.bowed) { this.bowed = false; if (this.mode === 'track' && this.ai !== this.isti && this.ai !== this.basm) { const I = this.info(this.ai), b = this.ayS ?? S.base;
+        if (this.c > 0 && this.c < I.G.length && this.saw === this.ai && b >= S.base) { const a0 = Math.max(S.base, b - 0.3 * SR), a1 = Math.min(S.end, (this.cE ?? S.end) + 0.3 * SR), audio = new Float32Array(Math.max(0, Math.round(a1 - a0))); for (let i = 0; i < audio.length; i++) audio[i] = S.sample(Math.round(a0) + i); out.events.push({ t: 'part', ai: this.ai, audio, g0: this.ayG0 || 0, read: { g1: this.c, mid: I.word[this.c - 1] === I.word[this.c] } }); }
+        this.unsaid(); this.mode = out.mode = 'search'; this.f0 = S.end; this.cand = this.gone = this.hop = this.ent = this.home = null; this.expectStart = false; return out; } }
       const from = this.mode === 'search' ? Math.max(this.f0, S.end - this.far * SR) : this.f0;
       if (S.end - from < 0.6 * SR) return out;
       const letters = this.mode !== 'search' && this.c === 0 && this.letters(this.ai);   // «الٓمٓصٓ» alone may last twelve seconds and more: one word, heard whole
