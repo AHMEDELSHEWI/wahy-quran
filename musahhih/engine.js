@@ -405,6 +405,7 @@
       let said = 0, nasal = false; if (!marked) { let pv = -1, same = 0, lc = ''; for (let t = a; t < b; t++) { let bi = 0, bv = -Infinity; for (let v = 0; v < V; v++) if (lp[t * V + v] > bv) { bv = lp[t * V + v]; bi = v; } if (bi && bi !== pv) { const c = vocab[bi - 1]; if (/[اۥۦ]/.test(c)) said++; if (/[ں۾]/.test(c)) nasal = true; same = c === lc ? same + 1 : 1; lc = c; if (same >= 3 && !/[اۥۦ]/.test(c)) nasal = true; } pv = bi; } }
       let run = 0, best = 0; for (let t = a; t < b; t++) { if (lp[t * V] > LB) { if (++run > best) best = run; } else run = 0; }
       if (best >= (marked ? 15 : held ? (said <= 2 ? Math.max(24, Math.round(3 * rough)) : 1e9) : Math.min(45, nasal ? Math.max(30, Math.round(5 * rough)) : Math.max(20, Math.round(3 * rough))))) pause.add(k);                            // 15 frames = 0.3 s
+      else if (!held && k && !/[اۥۦںں۾]$/.test(groups[k - 1]) && lp[A.first[gStart[k]] * V + ids[gStart[k]]] < -4 && (() => { let r = 0, m = 0; for (let t = lastF(k - 1); t < a; t++) { if (lp[t * V] > LB) { if (++r > m) m = r; } else r = 0; } return m >= (marked ? 15 : 45); })()) pause.add(k);   // «هُو | ٱلْحَىُّ»: the last letter changed by the stop, so it was laid after the silence
       else if (!marked && !held) { if (k && /^[نں۾]/.test(groups[k])) for (let t = a - 1; t > lastF(k - 1) && lp[t * V] > LB; t--) best++;   // the noon of a tanween not said: the silence begins where the sound before it ended
         if (best >= Math.max(15, 1.8 * rough)) brief.add(k); }   // a breath too short to be sure of: see verify
     }
@@ -425,6 +426,9 @@
   // the shortest a right ghunnah was held (frames of 20 ms) against the reader's pace: a slow reader does not stretch it as much as his
   // vowels. Set on 159 learners written down by hand and on nine reciters (listen lab, Dec 23): of 123 short noon/meem ghunnahs 19 were seen before, 43 now.
   const ghMin = (g, p) => /^۾/.test(g) ? 2.5 * p : /^ں/.test(g) ? (p > 8 ? 24 + 1.2 * (p - 8) : 3 * p) : (p > 8 ? 28.8 + (p - 8) : 3.6 * p);
+  // nor does he stretch his long maddat as much: al-Husary at 14 frames to the count holds the six of Warsh for 8.4 of his counts, Saber at 9 for 12.
+  // The counts of a reader slower than 8 frames are weighed by this before they meet the limits
+  const slowly = p => p > 8 ? p / (8 + 0.4 * (p - 8)) : 1;
   const TIMED_MADD = [2, 3, 4, 5, 41, 42], TIMED_GH = [14, 15, 16, 18, 19, 20, 21];
   function timedLengths(ay, tm, natural) {
     const out = []; if (!tm || !(tm.pace > 0)) return out;
@@ -456,7 +460,7 @@
     const zone = (p, soft) => {
       const ws = u.lastIndexOf(' ', p) + 1; let we = u.indexOf(' ', p); if (we < 0) we = u.length; if (seen.has(we)) return; seen.add(we);
       let ns = we + 1; if (gone) { const w = u.slice(0, we).split(' ').length - 1, r = gone.L.find(x => x.a === w + 1); if (r) { let c = 0; ns = 0; while (c <= r.b && ns < u.length) if (u[ns++] === ' ') c++; } } let ne = u.indexOf(' ', ns); if (ne < 0) ne = u.length;
-      Z.push({ end: [lastLetters(u, ws, we, 2), we + 1], start: [ns, firstLetters(u, ns, ne, 2)], soft, wasl: u[ns] === 'ٱ', fath: /[ًࣰ]/.test(u.slice(ws, we)) });
+      Z.push({ end: [lastLetters(u, ws, we, 2), we + 1], fin: (() => { const t = u.slice(ws, we).search(/[\u064B-\u064D\u08F0-\u08F2]/); let i = t < 0 ? we : ws + t; for (;;) { i = lastLetters(u, ws, i, 1); if (i <= ws || !/[اىٱ]/.test(u[i])) return i; } })(), start: [ns, firstLetters(u, ns, ne, 2)], soft, wasl: u[ns] === 'ٱ', fath: /[ًࣰ]/.test(u.slice(ws, we)), one: firstLetters(u, ns, ne, 1) });
     };
     if (tm && tm.pause) for (const k of tm.pause) zone(map[tm.gStart[k]], false); if (cut != null) zone(cut, false);
     if (gone) for (const r of gone.L) if (r.g1 === tm.groups.length && r.g0 > 0) zone(map[tm.gStart[r.g0 - 1]], false);   // he left out the end of the ayah: the word before it is the one he stopped on
@@ -471,7 +475,10 @@
     const hit = (e, r) => e.kind === 'insert' ? (e.uth[0] >= r[0] && e.uth[0] <= r[1]) : (e.uth[0] < r[1] && e.uth[1] > r[0]);
     return errs.filter(e => {
       if (!e.uth || e.gone) return true;
+      // a stop changes what follows the last letter, and a beginning what precedes the first: a madd added or left out inside the word («جِمَـٰلَاتٌ» 77:33, «زَاكِيَةً» 18:74) is a slip there as anywhere
+      const mad = (e.kind === 'insert' && LONGV.test(e.got || '') && !(e.got[0] !== 'ا' && /[ويئؤ]/.test(ay.u.slice(Math.max(0, e.uth[0] - 3), e.uth[0] + 1)))) || (e.kind === 'delete' && LONGV.test(e.exp || ''));
       for (const z of Z) {
+        if (mad && (e.kind === 'insert' ? e.uth[0] <= z.fin && e.uth[0] >= z.end[0] || e.uth[0] > z.start[0] && e.uth[0] <= z.start[1] : e.uth[1] <= z.fin && e.uth[0] >= z.end[0])) return true;
         if (hit(e, z.end)) {
           if (/^[يو]$/.test(e.exp || '') && /^([يو])\1+$/.test(e.got || '') && e.got[0] === e.exp) return false;   // leen held at the stop: 2, 4 or 6
           if (/^و[َُِ]$/.test(e.exp || '') && /^ۥ+$/.test(e.got || '') || /^ي[َُِ]$/.test(e.exp || '') && /^ۦ+$/.test(e.got || '')) return false;   // هُوَ، هِيَ at the stop
@@ -483,6 +490,7 @@
           if (e.kind === 'letter' || e.kind === 'tajweed') { const x = (e.exp || '') + (e.got || ''); if (/[نںتهاى]/.test(x)) return false; continue; }  // tanween, ta marbuta
           return false;                                                       // madd held at the stop, dropped tanween noon, idgham into the next word
         }
+        if ((e.kind === 'shadda' || e.kind === 'ghunnah') && e.uth[0] >= z.one) continue;   // only the first letter can owe its shadda to the word before («مِن رَّبِّهِمْ»); that of «ٱلَّذِى» or «إِنَّ» is its own
         if (hit(e, z.start) && (z.soft ? (z.wasl && ['insert', 'haraka'].includes(e.kind)) || e.kind === 'ghunnah' || (e.kind === 'shadda' && e.predLen < (e.expLen || [2])[0]) : ['insert', 'ghunnah', 'shadda', 'tajweed', 'haraka'].includes(e.kind))) return false;  // starting afresh: hamzat al-wasl, no idgham from before
       }
       return true;
@@ -509,7 +517,7 @@
       }
       if (hit(e, start)) {
         if (e.addSh || (e.kind === 'delete' && e.uth[0] === 0 && /^[يرملون]/.test(e.exp || ''))) return false;
-        if (['insert', 'ghunnah', 'shadda', 'tajweed'].includes(e.kind)) return false;   // the previous ayah's last sound, or its idgham, running in
+        if (['insert', 'ghunnah', 'shadda', 'tajweed'].includes(e.kind) && !(/^(ghunnah|shadda)$/.test(e.kind) && e.uth[0] >= firstLetters(u, 0, fe, 1))) return false;   // the previous ayah's last sound, or its idgham, running in; the shadda of a second letter is the word's own
         if (e.kind === 'haraka' && e.gotH === 'سكون' && e.uth[0] < firstLetters(u, 0, fe, 1)) return false;   // no word starts with sukun: the vowel was only cut off with the sound before it
         if (wasl && ['haraka', 'letter', 'delete'].includes(e.kind) && /ء/.test((e.exp || '') + (e.got || '')) ) return false;   // hamzat al-wasl not said
         if (wasl && e.kind === 'haraka' && /[ءٱ]/.test(u.slice(e.uth[0], e.uth[1] + 1))) return false;
@@ -522,7 +530,11 @@
   const BAR = { let: [10, 7], haraka: [10, 7], del: [11, 7], ins: [8, 5], taj: [10, 6], shadda: [10, 7], ghunnah: [7, 4], madd: [10, 6] };
   function setBars(b) { for (const k in b) BAR[k] = b[k]; }
   const LONGV = /^(ا+|ۥ+|ۦ+)$/;   // a letter of madd
-  const barOf = e => e.op === 'insert' ? 'ins' : e.op === 'delete' ? 'del' : BAR[e.kind] ? e.kind : e.kind === 'tajweed' ? 'taj' : 'let';
+  // a shadda left out and nothing else («كَفَلَهَا» for «كَفَّلَهَا») weighs less than any other slip, since one letter stands for two; and it is hardly ever heard where it is not:
+  // 5,500 shaddas of four khatmat of approved sheikhs, none marked (Dec 26), so its bar is lower
+  const shOut = e => e.op !== 'insert' && e.op !== 'delete' && (e.exp || '').length > 1 && e.exp[0] === e.exp[1] && e.got === e.exp.slice(1) && !LONGV.test(e.exp);
+  BAR.shout = [8, 7];
+  const barOf = e => shOut(e) ? 'shout' : e.op === 'insert' ? 'ins' : e.op === 'delete' ? 'del' : BAR[e.kind] ? e.kind : e.kind === 'tajweed' ? 'taj' : 'let';
   // the reader went back and said some words again: the extra run of sounds is the ayah's own text, not something added to it
   function dropRepeats(ay, errs, groups) {
     const out = [], first = groups.map(g => g[0]).join(''), WG = []; { let s = 0; groups.forEach((g, i) => { if (!i || ay.u.slice(ay.m[s - 1], ay.m[s]).indexOf(' ') >= 0) WG.push(i); s += g.length; }); WG.push(groups.length); }
@@ -555,11 +567,24 @@
     // what the rules of a rawi need to know of a stop inside the ayah (riwaya.js): he was heard to stop on this word; its ta' marbuta was heard as a ha', or not at all (ha); a hamza of it was not heard as one (hz)
     { const wend = i => { const e = ay.u.indexOf(' ', i); return e < 0 ? ay.u.length : e; }, st = new Set([...tm.pause].map(k => wend(map[gStart[k]]))), ha = new Set(), hz = tm.hz = new Set(); if (cut != null) { st.add(wend(cut)); tm.cut = cut; }
       for (const e of errs0) if (e.uth && ay.u[e.uth[0]] === 'ة' && /^ت/.test(e.exp || '') && !/^ت/.test(e.got || '')) ha.add(wend(e.uth[0])); else if (e.uth && /^ء/.test(e.exp || '') && !/^ء/.test(e.got || '')) hz.add(wend(e.uth[0]));
+      if (ay.s === 18 && ay.a === 1) tm.nun = errs0.some(e => e.uth && e.uth[0] >= ay.u.length - 4 && /[نں]/.test(e.got || ''));   // «عِوَجًا قَيِّمًا» joined with its tanween: neither a stop nor Hafs's sakt
       for (const e of errs) if (e.uth) { const w = wend(Math.max(e.uth[0], e.uth[1] - 1)); if (st.has(w)) e.stop = 1; if (ha.has(w)) e.ha = 1; if (hz.has(w)) e.hz = 1; } }
     // how clearly the model hears this reader overall: a poorly heard ayah gets "check" rather than "wrong"
     let q = 1; if (ADAPT) { const G = tm.gone ? tm.gone.L.map(r => [gStart[r.g0], r.g1 < groups.length ? gStart[r.g1] : Infinity]) : [], v = Array.from(A.conf).filter((x, i) => x > 0 && !G.some(([a, b]) => i >= a && i < b)).sort((a, b) => a - b); q = v.length ? v[v.length >> 1] : 1; }
     const poor = ADAPT && q < 0.55;
     let HA = null;
+    // what the letters say and the time does not bear out, or what the model is known to write for a right sound: check, not wrong. Set on 87,000 words of approved sheikhs against
+    // slips planted in the same sound (g5, Dec 26; the figures are the false reds let go, and of the planted slips of that kind the part that is now shown for checking only)
+    const gOf = i => groups.findIndex((g, j) => gStart[j] <= i && i < gStart[j + 1]), est1 = k => k < 0 || !(pace > 0) ? 0 : dur(k) / pace;
+    const red4 = (e, idx) => { const x = e.exp || '', g = e.got || ''; if (e.op === 'insert') { const n = errs.find(f => f !== e && f.g === e.g && f.op === 'replace'); return /^و/.test(g) && !!n && /^يي?ِ$/.test(n.exp) && /^ۦ/.test(n.got); }   // «سُيِّرَتْ» written «سُوِير…»
+      if (/^[قطبجد]+ڇ$/.test(x) && g === x.slice(0, -1) + 'َ') return est1(gOf(idx[0])) >= 1.25;   // the echo of a qalqalah is longer than a short vowel: 39 of 51, and 36 % of the planted
+      if (/^۾/.test(x) && /^مم/.test(g)) return true;                                            // lips closed on the hidden meem, with its ghunnah: many teachers read it so
+      if (e.op === 'replace' && LONGV.test(g) && /^[ويغ]/.test(x)) return true;                  // «يَقُولُ» after a vowel, written as one long vowel (25)
+      if (/^ب/.test(x) && /^ض/.test(g)) return true;                                              // «يَرْبُوا۟» 30:39: with 10 sheikhs of 20
+      if (x === 'ع' && g === 'عَ' && /َ$/.test(groups[gOf(idx[0]) - 1] || '')) return est1(gOf(idx[0])) >= 1.4;   // «ٱلْأَعْلَىٰ», «ٱتَّبَعْتَنِى»: a resting ع that lasted, written as if it had the fatha before it
+      if (e.op === 'delete' && /^(اا|ۥۥ|ۦۦ)$/.test(x)) { const k = gOf(idx[0]); return k > 0 && !/^ء/.test(groups[k - 1]) && est1(k - 1) + est1(k) >= 2.3; }   // the letter and its madd lasted well over a short vowel: it was held (27 of 38, and 4 %)
+      if (e.kind === 'madd' && e.op !== 'delete' && x.length >= 4 && g.length < x.length) return est1(gOf(idx[0])) * slowly(pace) >= CAL.m4.yellow;   // long by its time
+      return false; };
     for (let ei = 0; ei < errs.length; ei++) { const e = errs[ei];
       if (e.kind === 'insert' && (e.uth[0] <= 0 || e.uth[0] >= ay.u.length - 1)) continue; // isti'adha, basmala or the next ayah
       const idx = []; for (let i = 0; i < map.length; i++) if (map[i] >= e.uth[0] && map[i] < e.uth[1]) idx.push(i);
@@ -575,6 +600,7 @@
       let red = m >= b[0] && !e.addSh && !e.brief && (!e.pair || m >= b[0] + 7);   // two neighbouring changes that only weigh enough together: with an echo or a fan the model makes such pairs up, so check, not wrong (listen lab, Dec 23)
       // the thaa that ends its word («ٱلْغَيْظِ ۖ» 67:8) is written by the model as a daad with most of the approved sheikhs who stop on it (Dec 25: 13 of 20 recordings): check, not wrong
       if (red && e.kind === 'letter' && /^ظ/.test(e.exp || '') && /^ض/.test(e.got || '') && /^[^\u0621-\u064A]*( |$)/.test(ay.u.slice(e.uth[0] + 1))) red = false;
+      if (red && red4(e, idx)) red = false;
       // a strong, whistled saad (al-Sufi's) is heard by the model as sheen; a learner rarely says sheen for saad or seen, so: check, not wrong
       if ((e.kind === 'tajweed' || e.kind === 'letter') && /[صس]/.test(e.exp || '') && /ش/.test(e.got || '') && !/ش/.test(e.exp || '')) red = false;
       if (e.kind === 'madd' && pace > 0 && idx.length) {
@@ -602,9 +628,9 @@
         // limits measured on correct and shortened recitations of al-Husary and al-Minshawi (bench.html, Dec 2026):
         // raw lengths run long, so each kind has its own scale to harakat and its own cut-off
         const C = t.kind === 'ghunnah' ? CAL.gh : lo >= 6 ? CAL.m6 : CAL.m4;
-        if (!(t.kind === 'ghunnah' || lo >= 4)) continue;
-        if (t.kind === 'ghunnah' ? dur(t.k) < ghMin(groups[t.k], pace) : t.est < C.yellow) { const h = Math.round(t.est * (t.kind === 'ghunnah' ? 0.38 : C.scale) * 2) / 2;
-          out.push({ uth, kind: t.kind, exp: groups[t.k], got: '', rules: [t.rule], expLen: t.allowed, predLen: Math.min(h, lo - 0.5), timed: Math.min(h, lo - 0.5), byTime: 1, sev: t.est < C.red ? 'red' : 'yellow', conf: 1 }); }
+        if (!(t.kind === 'ghunnah' || lo >= 4)) continue; const est = t.kind === 'ghunnah' ? t.est : t.est * slowly(pace);
+        if (t.kind === 'ghunnah' ? dur(t.k) < ghMin(groups[t.k], pace) : est < C.yellow) { const h = Math.round(est * (t.kind === 'ghunnah' ? 0.38 : C.scale) * 2) / 2;
+          out.push({ uth, kind: t.kind, exp: groups[t.k], got: '', rules: [t.rule], expLen: t.allowed, predLen: Math.min(h, lo - 0.5), timed: Math.min(h, lo - 0.5), byTime: 1, sev: est < C.red ? 'red' : 'yellow', conf: 1 }); }
       }
     }
     // the opening letters (الم، الر، حم…): the model often hears their long madd short; say "check", never "wrong"
