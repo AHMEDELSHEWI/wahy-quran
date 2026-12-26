@@ -1,0 +1,5 @@
+engine 3699
+riwaya qalun mq:270 page 158
+sounds in 20
+  ok   listening 
+REDS {"7:59":["insert ","tajweed ٰ"]}
