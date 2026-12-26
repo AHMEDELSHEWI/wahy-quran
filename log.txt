@@ -1,0 +1,16 @@
+items 3 model 1
+items 3 model 1
+{"id":"plain 6.99-104","v":"old","kind":"plain","mk":{},"sec":164,"ev":[[7.1,"located","6:99",0],[42.7,"lost","",null],[44.2,"located","6:99",91]],"red":[],"nw":117,"end":"track 6:105/0","home":""}
+{"id":"plain 6.99-104","v":"new","kind":"plain","mk":{},"sec":164,"ev":[[7.1,"located","6:99",0],[42.7,"lost","",null],[44.2,"located","6:99",91]],"red":[],"nw":117,"end":"track 6:105/0","home":""}
+{"id":"plain 55.10-34","v":"old","kind":"plain","mk":{},"sec":348,"ev":[[4.5,"located","55:10",0]],"red":[],"nw":124,"end":"track 55:35/0","home":""}
+{"id":"again 0 7.65","v":"old","kind":"again","mk":{},"sec":125,"ev":[[5.1,"located","7:64",0],[72.3,"located","7:65",0]],"red":[],"nw":58,"end":"track 7:67/0","home":""}
+{"id":"again 0 7.65","v":"new","kind":"again","mk":{},"sec":125,"ev":[[5.1,"located","7:64",0],[72.3,"located","7:65",0]],"red":[],"nw":58,"end":"track 7:67/0","home":""}
+{"id":"move 2 114","v":"old","kind":"move","mk":{"slip":22.7},"sec":56,"ev":[[4,"located","112:1",0],[37.6,"lost","",null],[40.4,"located","78:1",4]],"red":[],"nw":26,"end":"track 78:5/0","home":""}
+{"id":"plain 55.10-34","v":"new","kind":"plain","mk":{},"sec":348,"ev":[[4.5,"located","55:10",0]],"red":[],"nw":124,"end":"track 55:35/0","home":""}
+{"id":"move 2 114","v":"new","kind":"move","mk":{"slip":22.7},"sec":56,"ev":[[4,"located","112:1",0],[37.6,"lost","",null],[40.4,"located","78:1",4]],"red":[],"nw":26,"end":"track 78:5/0","home":""}
+DONE 335
+{"id":"plain warsh 2.47-51","v":"old","kind":"plain","mk":{},"sec":140,"ev":[[7.9,"located","2:47",0]],"red":[],"nw":70,"end":"track 2:52/0","home":""}
+{"id":"plain warsh 2.47-51","v":"new","kind":"plain","mk":{},"sec":140,"ev":[[7.9,"located","2:47",0]],"red":[],"nw":70,"end":"track 2:52/0","home":""}
+{"id":"move 1 36","v":"old","kind":"move","mk":{"slip":31.5},"sec":56,"ev":[[3.1,"located","7:59",0],[33.6,"lost","",null],[35,"located","0:2",0],[35.9,"search","",null],[42.2,"located","36:1",0]],"red":[],"nw":29,"end":"track 36:5/0","home":""}
+{"id":"move 1 36","v":"new","kind":"move","mk":{"slip":31.5},"sec":56,"ev":[[3.1,"located","7:59",0],[33.6,"lost","",null],[35,"located","0:2",0],[35.9,"search","",null],[42.2,"located","36:1",0]],"red":[],"nw":29,"end":"track 36:5/0","home":""}
+DONE 525
