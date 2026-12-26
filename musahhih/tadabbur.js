@@ -104,7 +104,8 @@ window.Tadabbur = (() => {
   const NUM = n => n === 1 ? 'وقفة واحدة' : n === 2 ? 'وقفتان' : AR(n) + (n % 100 >= 3 && n % 100 <= 10 ? ' وقفات' : ' وقفة'), AYN = n => AR(n) + (n % 100 >= 3 && n % 100 <= 10 ? ' آيات' : ' آية');
   const failBox = e => '<div class="anote">' + (e && e.message === 'old' ? 'يحتاج هذا القسم إلى تحديث ' + (window.MusahhihLib ? 'Android System WebView من المتجر' : 'المتصفح') + '.' : 'تعذّر تنزيل الوقفات الآن. تأكد من الاتصال بالإنترنت.<br><button type="button" class="sec" style="margin-top:8px" data-t="again">أعد المحاولة</button>') + '</div>';
   const name = s => (C() && C().D().names[s - 1]) || '';
-  const place = (s, a) => 'سورة ' + name(s) + '، الآية ' + AR(a);
+  // the ayah's number is the open mushaf's own, with Hafs's beside it where they differ (index.html, AYN); two of Hafs's ayat may be one ayah in it
+  const num = a => C().num ? C().num(a) : a.a, place = (s, a) => C().place ? C().place({ s, a }) : 'سورة ' + name(s) + '، الآية ' + AR(a);
   const FAV = 'mus.tadFav';
   const favs = () => LS.get(FAV, []);
   const isFav = id => favs().some(f => f.id === id);
@@ -175,7 +176,7 @@ window.Tadabbur = (() => {
     const cats = ORDER.filter(c => L.some(x => x.c === c)).concat([...new Set(L.map(x => x.c))].filter(c => !ORDER.includes(c)));
     if (CUR.cat == null || !cats.includes(CUR.cat)) CUR.cat = cats[0];
     const sel = L.filter(x => x.c === CUR.cat), N = Math.min(sel.length, CUR.shown);
-    let h = '<div class="small">' + esc(place(a.s, a.a)) + '</div><div class="ay">' + esc(a.u) + ' ﴿' + AR(a.a) + '﴾</div>';
+    let h = '<div class="small">' + esc(place(a.s, a.a)) + '</div><div class="ay">' + esc(a.u) + (C().bism && C().bism(a) ? '' : ' ﴿' + AR(num(a)) + '﴾') + '</div>';
     if (!L.length) h += !IDX ? '' : '<div class="anote">لا وقفات لهذه الآية في المصدر بعد. ويمكنك أن تكتب تدبّرك أنت أدناه.</div>';
     else h += '<div class="chips">' + cats.map(c => '<button type="button" data-cat="' + c + '" aria-pressed="' + (c === CUR.cat) + '">' + esc(CAT[c] || 'أخرى') + ' (' + AR(L.filter(x => x.c === c).length) + ')</button>').join('') + '</div>'
       + cardsOf(sel.slice(0, N), a.s + ':' + a.a) + (N < sel.length ? '<div class="row"><button class="sec" type="button" data-t="more">اعرض المزيد (' + AR(sel.length - N) + ')</button></div>' : '');
@@ -194,7 +195,7 @@ window.Tadabbur = (() => {
   /* السور كلها في شاشة واحدة بلا تمرير، ثم آيات السورة المختارة أو المقاطع المرئية مكانها */
   function openWijdan(sel) { keepMine(); const d = dialog(), b = d.querySelector('.bd'); CUR = null; d.querySelector('.top b').textContent = 'تدبرات وجدان العلي';
     const K = [...WJ].map(([k, L]) => { const [s, a] = k.split(':').map(Number); return { k, s, a, v: L.some(x => x.v) }; }).sort((p, q) => p.s - q.s || p.a - q.a), V = K.filter(x => x.v);
-    const ay = (x, nm) => '<button type="button" data-wk="' + x.k + '"' + (x.v ? ' class="vid">▶ ' : '>') + (nm ? esc(name(x.s)) + ' ' : '') + AR(x.a) + '</button>';
+    const ay = (x, nm) => '<button type="button" data-wk="' + x.k + '"' + (x.v ? ' class="vid">▶ ' : '>') + (nm ? esc(name(x.s)) + ' ' : '') + (C().bism && C().bism(x) ? 'البسملة' : AR(num(x))) + '</button>';
     let h;
     if (sel) h = '<div class="row"><button class="rjb" type="button" data-t="wij">رجوع</button><b style="color:#1f5f35">' + (sel === 'v' ? 'الآيات التي لها مقطع مرئي' : 'سورة ' + esc(name(+sel)) + '، اختر الآية') + '</b></div><div class="wsur">' + (sel === 'v' ? V.map(x => ay(x, 1)) : K.filter(x => x.s === +sel).map(x => ay(x))).join('') + '</div>';
     else h = '<div class="row"><button class="play" type="button" style="font:inherit" data-ws="v">▶ المقاطع المرئية (' + AR(V.length) + ')</button><span class="small">أو اختر السورة (' + AYN(K.length) + ')</span></div><div class="wgrid">'
@@ -211,8 +212,8 @@ window.Tadabbur = (() => {
     /* كل قائمة في شاشة واحدة: الآيات الكثيرة في عمودين، وما زاد فبزر «التالية» */
     const two = A.length > 8, sn = !two || new Set(A.map(a => a.s)).size > 1;
     const rowA = a => { const n = all(a.s + ':' + a.a).length, W = a.u.split(' '); let i = 0, l = 0; while (i < W.length && (l += Adawat.bare(W[i])) <= (two ? sn ? 9 : 14 : 24)) i++; i = i || 1;
-      return '<div role="button" class="pl" data-k="' + a.s + ':' + a.a + '"><span><b>' + (sn ? esc(name(a.s)) + ' ' : '') + AR(a.a) + '</b> <span class="small">' + esc(W.slice(0, i).join(' ')) + (i < W.length ? '…' : '') + '</span></span><span class="small">' + (two ? n || IDX ? AR(n) : '' : n ? NUM(n) : IDX ? 'لا وقفات' : '') + '</span></div>'; };
-    const rowF = f => '<div role="button" class="pl" data-k="' + f.k + '" data-fid="' + f.id + '"><span>' + esc(f.t) + '</span><span class="small">' + esc((C().idx()[f.k] ? name(C().idx()[f.k].s) + ' ' + AR(C().idx()[f.k].a) : f.k)) + '</span></div>';
+      return '<div role="button" class="pl" data-k="' + a.s + ':' + a.a + '"><span><b>' + (sn ? esc(name(a.s)) + ' ' : '') + (C().bism && C().bism(a) ? '' : AR(num(a))) + '</b> <span class="small">' + esc(W.slice(0, i).join(' ')) + (i < W.length ? '…' : '') + '</span></span><span class="small">' + (two ? n || IDX ? AR(n) : '' : n ? NUM(n) : IDX ? 'لا وقفات' : '') + '</span></div>'; };
+    const rowF = f => '<div role="button" class="pl" data-k="' + f.k + '" data-fid="' + f.id + '"><span>' + esc(f.t) + '</span><span class="small">' + esc((C().idx()[f.k] ? name(C().idx()[f.k].s) + ' ' + AR(num(C().idx()[f.k])) : f.k)) + '</span></div>';
     const F = favs().reverse(); if (F.length) h += part('tdbF', 'وقفاتك المحفوظة (' + AR(F.length) + ')');
     b.innerHTML = h + (two ? '' : foot()) + '</div>'; show(d);
     const lay = (id, L, row, cls) => { const x = b.querySelector('#' + id); if (!x) return; const R = x.querySelector('div'); R.className = cls || ''; x.ontoggle = () => { R.innerHTML = ''; if (!x.open) return; for (const o of b.querySelectorAll('details')) if (o !== x) o.open = false; b.refit = x._rf = Adawat.pager(d, R, L, row); }; if (x.open) x.ontoggle(); };
@@ -226,7 +227,7 @@ window.Tadabbur = (() => {
     for (const k of KEYS) for (const x of all(k)) { const n = x._n || (x._n = norm(x.t)); if (!W.every(w => n.includes(w))) continue; const h = n.slice(0, 120); if (seen.has(h)) continue; seen.add(h); cnt++; out.push([k, x]); }
     const I = C().idx(); if (!out.length) { r.innerHTML = '<div class="small" style="margin:6px 0">لم أجد وقفة فيها: ' + esc(q) + '</div>'; relay(); return; }
     rest.hidden = true; r.innerHTML = '<div class="row"><button class="rjb" type="button" data-t="unf">رجوع</button><span class="small" style="flex:1">' + NUM(cnt) + ' فيها «' + esc(q) + '»، بترتيب المصحف</span></div>'; try { document.activeElement.blur(); } catch (e) {}
-    d.querySelector('.bd').refit = Adawat.pager(d, r, out, ([k, x]) => { const a = I[k]; return '<div role="button" class="pl" data-k="' + k + '"><span>' + esc(x.t.length > 140 ? x.t.slice(0, 140).replace(/\s+\S*$/, '') + '…' : x.t) + '</span><span class="small">' + (a ? esc(name(a.s) + ' ' + AR(a.a)) : k) + '</span></div>'; }); }
+    d.querySelector('.bd').refit = Adawat.pager(d, r, out, ([k, x]) => { const a = I[k]; return '<div role="button" class="pl" data-k="' + k + '"><span>' + esc(x.t.length > 140 ? x.t.slice(0, 140).replace(/\s+\S*$/, '') + '…' : x.t) + '</span><span class="small">' + (a ? esc(name(a.s) + ' ' + AR(num(a))) : k) + '</span></div>'; }); }
   async function shareCard(x, a) { const cv = await AyahShare.note(x.t, a, byLine(x)); cv.toBlob(bl => { if (bl) window.GiveFile(bl, 'waqfa-' + a.s + '-' + a.a + '.png', place(a.s, a.a)); }, 'image/png'); }
   function findNote(k, id) { return all(k).find(x => x.id === id); }
   function onClick(e) { const b = e.target.closest('[data-cat],[data-t],[data-wk],[data-ws],.pl'); if (!b) return;

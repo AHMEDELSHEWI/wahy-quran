@@ -255,7 +255,7 @@
     document.head.appendChild(c); }
   const where=(S,l)=>S.nopg?'سورة '+((D&&D.names&&D.names[S.s-1])||'').replace(/^الإ(?=ن[شف])/,'الا'):(S.v&&!S.solo?'المجلد '+AR(S.pv?S.pv[S.v-1]:S.v)+'، ':'')+'صفحة '+AR(S.pn&&S.pn[l]||l-S.off);
   const FIRST=3;   // a long passage shows its first pages, the rest on a tap
-  function html(slug,r){ const S=SCANS[slug], src='<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة.</div>';
+  function html(slug,r,s){ const S=SCANS[slug], src='<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة.</div>';
     if(!r.pieces) return '<div class="tsbox" data-tsk="'+slug+'">'+(r.page?'':'<div class="tsh">'+esc(S.name.split(' (')[0])+'، '+where(S,r.leaf)+'</div>')
       +'<div class="tsp wait" data-ts="zoom" data-l="'+r.leaf+'"><img alt="'+esc(S.name)+'، '+where(S,r.leaf)+'" data-l="'+r.leaf+'"></div>'+(r.more?'<div class="tspn">'+where(S,r.leaf)+'، وتتمة التفسير في الصفحة التي بعدها</div><div class="tsp wait" data-ts="zoom" data-l="'+(r.leaf+1)+'"><img alt="'+esc(S.name)+'، '+where(S,r.leaf+1)+'" data-l="'+(r.leaf+1)+'"></div>':'')
       +(r.page?'':'<div class="tsn">موضع الآية في هذه الصفحة أو ما يليها.</div>')+src+'</div>';
@@ -266,8 +266,8 @@
       const x0=Math.min(...g.map(p=>p[1])), x1=Math.max(...g.map(p=>p[3])), y=Math.max(...T.map(p=>p[4])); g.length=0; g.push(...T,[T[0][0],x0,y,x1,y+120,1,N]); }
     const BW=Math.max(...G.flat().map(p=>p[3]-p[1])), wd=w=>w<BW*0.97?'width:'+(100*w/BW).toFixed(2)+'%;margin:0 0 0 auto;':'';   // (every piece keeps the page's own letter size)
     const pg=(g,gi)=>g.map(([l,x0,y0,x1,y1,nt,wn],j)=>'<div class="tsp cutp wait'+(nt?' note':'')+(wn?' wn':'')+'" data-ts="zoom" data-l="'+l+'" style="'+wd(x1-x0)+'aspect-ratio:'+(x1-x0)+'/'+(y1-y0)+'"><img alt="'+esc(S.name)+'، '+where(S,l)+'" data-l="'+l+'" data-r="'+[x0,y0,x1,y1].join(',')+'"'+(r.exact?' data-sn="1"':'')+(wn?' data-wn="'+esc(JSON.stringify(wn))+'"':'')+(S.wnotes&&!r.whole&&!S.nofst&&!gi&&!j&&G.length>1?' data-fst="1"':'')+(!nt&&S.notes&&!r.whole&&gi<G.length-1&&!(g[j+1]&&!g[j+1][5])?' data-more="1"':'')+'></div>').join('')+'<div class="tspn">'+where(S,g[0][0])+'</div>';
-    const F1=r.first||FIRST, n=G.length>F1+1?F1:G.length, lbl=r.label?r.label:r.from===r.to?'الآية '+AR(r.from):'من الآية '+AR(r.from)+' إلى الآية '+AR(r.to), m=G.length-n;
-    return '<div class="tsbox" data-tsk="'+slug+'">'+(r.bare?'':'<div class="tsh">'+(r.label?esc(r.label):esc(S.name.split(' (')[0])+': '+lbl)+'</div>')+G.slice(0,n).map(pg).join('')
+    const F1=r.first||FIRST, n=G.length>F1+1?F1:G.length, lbl=r.label?r.label:r.from===r.to?'الآية '+AR(r.from):'من الآية '+AR(r.from)+' إلى الآية '+AR(r.to), X=s&&window.MushafCtx, hn=X&&X.hn&&!r.label?X.hn(s,r.from)||X.hn(s,r.to):'' /* the book counts as Hafs does */, m=G.length-n;
+    return '<div class="tsbox" data-tsk="'+slug+'">'+(r.bare?'':'<div class="tsh">'+(r.label?esc(r.label):esc(S.name.split(' (')[0])+': '+lbl+hn)+'</div>')+G.slice(0,n).map(pg).join('')
       +(m?'<button type="button" class="tsb w" data-ts="rest">بقية الكلام ('+(m===1?'صفحة واحدة':m===2?'صفحتان':AR(m)+' '+(m<11?'صفحات':'صفحة'))+')</button><template>'+G.slice(n).map((g,i)=>pg(g,n+i)).join('')+'</template>':'')+(r.bare?'':r.label?'<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'.</div>':src)+'</div>'; }
 
   // the whole page, with the pages before and after it: a finger to the right or the left turns it (pageturn.js)
@@ -307,7 +307,7 @@
     if(r&&r.none){ el.innerHTML='<div class="tsn">'+esc(r.none)+'</div>'; return null; }
     if(!r){ el.innerHTML='<div class="tsn">'+(S.gh?'لم نجد موضع هذه الآية في صفحات الكتاب.':S.pick?'لم نجد لهذه الآية موضعًا مستقلًا في هذا الكتاب، فهو يجمع ما تكلم عليه من الآيات. اختر تفسيرًا آخر.':'لا يوجد في هذا الكتاب كلام عن هذه الآية. اختر تفسيرًا آخر.')+'</div>'; return null; }
     if(opt&&opt.first&&r.pieces){ const T=r.pieces.filter(p=>!p[5]&&p[0]===r.pieces[0][0]), few=T.length&&T.reduce((n,p)=>n+p[4]-p[2],0)<(T[0][3]-T[0][1])*0.6; r=Object.assign({},r,{first:opt.first+(few?1:0)}); }   // (a place that opens on a page's last lines brings the next page with it)
-    el.innerHTML=html(r.slug,r); const box=el.querySelector('.tsbox'); box._re=()=>fill(el,slug,s,a,ok,opt); watch(el); if(window.Ihalat) Ihalat.dress(el,slug,s,a,r,opt); return r; }
+    el.innerHTML=html(r.slug,r,s); const box=el.querySelector('.tsbox'); box._re=()=>fill(el,slug,s,a,ok,opt); watch(el); if(window.Ihalat) Ihalat.dress(el,slug,s,a,r,opt); return r; }
 
   // the name of a book of meanings: a tap on it opens the book's own page, whole, at the ayah (his ask Dec 22: one tap, no step in between); closing it, or the phone's back key, returns to the same word
   const ghName=(b,name,s,a)=>SCANS['gh-'+b]?(css(),'')+'<button type="button" class="ghb" data-ghb="'+b+'" data-gha="'+s+':'+a+'">'+esc(name)+'، صفحة الكتاب <bdi>pdf</bdi></button>':esc(name);
