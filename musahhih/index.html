@@ -394,7 +394,7 @@ body.ui2 .pslide.pfix{position:fixed;left:0;right:0;bottom:calc(env(safe-area-in
 body.ui2 .pslide.pfix input{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;background:transparent;direction:rtl;touch-action:none;cursor:pointer}
 body.ui2 .pslide.pfix input::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to left,#2f7d4f 0,#2f7d4f var(--pf,0%),#d3e0d7 var(--pf,0%),#d3e0d7 100%)}body.ui2 .pslide.pfix input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-6.5px;border-radius:50%;background:#2f7d4f;border:2px solid #fff;box-shadow:0 0 0 1px #2f7d4f}
 body.ui2 .pslide.pfix input::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(to left,#2f7d4f 0,#2f7d4f var(--pf,0%),#d3e0d7 var(--pf,0%),#d3e0d7 100%)}body.ui2 .pslide.pfix input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#2f7d4f;border:2px solid #fff;box-shadow:0 0 0 1px #2f7d4f}
-body.ui2 #musD #musP:empty{display:none}body.ui2.imm.calm #fwHl{visibility:hidden}body.ui2.live .pslide.pfix{visibility:hidden}body.ui2 .pslide.pfix:not(.pup){bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}body.ui2 .pslide.pfix.pup{bottom:var(--bbh,0px);height:30px;padding-top:4px;padding-bottom:4px;background:#fff;box-shadow:0 -1px 0 #e3efe7}body.ui2 .mbar .pinfo span:first-of-type{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}body.ui2.imm.filled,html:has(body.ui2.imm.filled){overflow:hidden}body.ui2 .pslide.pfix .pbub{margin-right:16px;bottom:38px;background:#1f5f35;color:#fff;border:0;border-radius:10px;padding:7px 12px;font-size:16px;line-height:1.3;box-shadow:0 3px 12px rgba(0,0,0,.3);z-index:2}
+@media(max-height:500px) and (min-width:600px){body.ui2.imm.calm.live .dock .dtop{background:#fff}}body.ui2 #musD #musP:empty{display:none}body.ui2.imm.calm #fwHl{visibility:hidden}body.ui2.live .pslide.pfix{visibility:hidden}body.ui2 .pslide.pfix:not(.pup){bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}body.ui2 .pslide.pfix.pup{bottom:var(--bbh,0px);height:30px;padding-top:4px;padding-bottom:4px;background:#fff;box-shadow:0 -1px 0 #e3efe7}body.ui2 .mbar .pinfo span:first-of-type{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}body.ui2.imm.filled,html:has(body.ui2.imm.filled){overflow:hidden}body.ui2 .pslide.pfix .pbub{margin-right:16px;bottom:38px;background:#1f5f35;color:#fff;border:0;border-radius:10px;padding:7px 12px;font-size:16px;line-height:1.3;box-shadow:0 3px 12px rgba(0,0,0,.3);z-index:2}
 
 /* no text caret anywhere but in the boxes made for typing (his screenshot Dec 22: a thin line blinking at the slider's end) */
 body.ui2{caret-color:transparent}body.ui2 input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]),body.ui2 textarea,body.ui2 [contenteditable]{caret-color:auto}
@@ -2731,6 +2731,9 @@ function liveTurn(a,done){ if(QUIET) return; const p=pageOf(a); if(p===page){ LI
   const on=sel&&sel.s>0&&pageOf(sel)===page, seq=on&&p===page+1&&ayat.indexOf(a)===ayat.indexOf(sel)+1;
   if(done&&p===page-1&&ayat.indexOf(a)>=ayat.indexOf(ayahsOfPage(page)[0])-3){ LIVEPG=0; return; }   // he turned the page himself a little before its end: it is not turned back for the last two or three ayat
   if(seq||done){ LIVEPG=0; go(p); } else LIVEPG=p; }
+// a page larger than the screen (the phone on its side): the line he is reading is kept before his eyes. A page that fits the screen never moves
+function inSight(a,upto){ if(QUIET||document.documentElement.scrollHeight<=innerHeight+60||pageOf(a)!==page||Date.now()-LASTTOUCH<4000||document.querySelector('dialog[open]')) return; const im=$('pimg'); if(!im||!im.naturalHeight||TURN.g) return;
+  const k=a.s+':'+a.a, w=wordsDone(a,upto||0), L=(pageItems(view,page)||[]).filter(o=>o.k===k&&o.y0!=null&&o.w>=0), it=L.find(o=>o.w>=w)||L[L.length-1]; if(!it) return; const r=im.getBoundingClientRect(), f=r.height/im.naturalHeight, y0=r.top+it.y0*f, y1=r.top+it.y1*f; if(y0<0||y1>innerHeight-50) scrollBy(0,y0-innerHeight*.2); }
 let QUIET=false;   // the correction comes after the reading: nothing on the page moves or is marked while he reads
 const quietly=f=>{ QUIET=!!(live&&live.quiet); try{ return f(); }finally{ QUIET=false; } };
 function handleStep(r){ return quietly(()=>{ handleStep0(r); if(r&&!QUIET&&window.Hams) Hams.step(r,live,x=>{ if(window.Phone) Phone.note(x,7000); }); }); }
@@ -2762,7 +2765,7 @@ function handleStep0(r){
     if(r.events.some(e=>e.t==='located'&&e.g>0)) HOLD=k;
     if(HOLD===k&&r.events.some(e=>e.t==='commit'&&TAY[e.ai]===a&&e.to>e.from)) HOLD=null;
     if(r.upto!=null&&r.ai===tr.ai&&HOLD!==k) doneUpto[k]=Math.max(doneUpto[k]||0,r.shown||r.upto||0);
-    Tas.watch(a,doneUpto[k]);
+    Tas.watch(a,doneUpto[k]); inSight(a,doneUpto[k]);
   }
   if(r.lag!=null&&live){ live.lags.push(r.lag+0.5); if(live.lags.length>8) live.lags.shift();
     const avg=live.lags.reduce((x,y)=>x+y,0)/live.lags.length; LASTLAG=+avg.toFixed(2);
