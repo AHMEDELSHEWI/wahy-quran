@@ -619,6 +619,7 @@
       for (let t = 0; t < T; t++) { const c = cols[t]; for (let m = 0; m < NMEL; m++) d[m * T + t] = (Math.max(c[m], mx - 8) + 4) / 4; }
       return { data: d, T, t0, lead: LEAD, end: to };
     }
+    level(a, b) { a = Math.max(this.base, Math.floor(a)) - this.base; b = Math.min(this.end, Math.floor(b)) - this.base; let s = 0; for (let i = a; i < b; i++) s += this.pcm[i] * this.pcm[i]; return b > a ? Math.sqrt(s / (b - a)) : 0; }
     rms(sec) { const n = Math.min(this.len, Math.round(sec * SR)); let s = 0; for (let i = this.len - n; i < this.len; i++) s += this.pcm[i] * this.pcm[i]; return n > 0 ? Math.sqrt(s / n) : 0; }
   }
   // alignment of a reference prefix to what was heard. Scores: match +1, mismatch -1, gap -1.
@@ -921,7 +922,9 @@
         let e2 = -1; for (let i = al2.k - 1; i >= 0; i--) if (al2.pairs[i] >= 0) { e2 = al2.pairs[i]; break; }
         const over = PG.length - 1 - e2;
         const inLast = I.word[k2 - 1] === lw, before = lw === 0 ? got(0) >= 0.5 : I.word[this.cc] === lw || got(lw - 1) >= 0.7, some = inLast && got(lw) >= 0.5 && before, missed = !inLast && I.word[k2 - 1] === lw - 1 && I.word[k2] === lw && before && over >= Math.max(2, rem / 2);
-        const still = (silent && gT1(PG.length - 1) <= endOut - this.margin) || endOut - gT1(PG.length - 1) >= 70; let to = -1;
+        // no new letter for a while is a stop, but not while his voice goes on: he is holding the madd of the last word («ٱلضَّآلِّينَ»), whose other letters are still to come
+        const rest = endOut - gT1(PG.length - 1), held = rest < 300 && S.level(inp.end - 0.5 * SR, inp.end) > 0.4 * S.level(Math.max(from, inp.end - 6 * SR), inp.end);
+        const still = (silent && rest >= this.margin) || (rest >= 70 && !held); let to = -1;
         if (((inLast && before) || missed) && (still || final) && over <= rem + 2) to = Math.min(PG.length - 1, e2 + rem);
         else if (((inLast && before) || missed) && over >= 5 && this.ayat[this.ai + 1] && this.ayat[this.ai + 1].s === I.ay.s) {   // the next ayah has begun
           const a = alignPrefix(this.info(this.ai + 1).G.slice(0, over + 4).map(g => g[0]), pred.slice(e2 + 1), true); if (a.matches >= 5 && a.matches >= 0.7 * Math.max(a.k, over - a.predStart)) to = e2 + a.predStart; }

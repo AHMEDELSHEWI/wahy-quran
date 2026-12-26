@@ -958,7 +958,8 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
       if(st<1&&wd>=Math.max(r.here[0],r.here[1]-2)&&wd<=r.here[1]){ warned.set(id,1); const o=ayat[r.other];
         shown={ai,r,a}; box('<b>انتبه: الموضع الذي تقرؤه الآن يشبه موضعًا في '+esc(placeHere(o))+'.</b><div class="mpl">بعد أن تقرأ الكلمات الثلاث التالية أعرض لك الموضعين هنا، وما قبل المتشابه وما بعده بالأحمر.</div><div style="margin-top:6px"><button class="go" data-tasx="1">اعرض الموضعين الآن</button></div>');
         if(cur) cur.warn++; break; } } }
-  function hint(){ if(!live||!sel) return; const a=sel, k=a.s+':'+a.a, wd=wordsDone(a,doneUpto[k]||0), w=mutWords(a)[wd]; if(!w) return;
+  // before his place is known: the first ayah of the page he has open. A word heard to its end is behind him though it is not judged yet
+  function hint(){ if(!live) return; const a=sel&&sel.s>0&&(pageOf(sel)===page||live.tr.mode==='track')?sel:ayahsOfPage(page).find(x=>x.s>0); if(!a) return; const k=a.s+':'+a.a, P=window.Fath&&Fath.state().place, wd=Math.max(wordsDone(a,doneUpto[k]||0),P&&ayat[P.ai]===a?P.w:0), w=mutWords(a)[wd]; if(!w) return;
     { const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; } if(window.Adawat) Adawat.peek(a,wd,w); box('<div>الكلمة التالية: <b class="mq">'+esc(w)+'</b></div>'); hideT=setTimeout(()=>box(''),4000); }
   // the reciter prompted him (fath.js): a reminder like «ذكّرني», and the word is not written
   function helped(a,wd){ if(!live||!a||!hidden) return; const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; if(window.Adawat) Adawat.peek(a,wd,mutWords(a)[wd]||''); }
@@ -2537,7 +2538,10 @@ function keepRed(a,raw){ if(!live||!(a.s>0)) return; const S=live.reds||(live.re
   raw.sort((x,y)=>(x.uth?x.uth[0]:0)-(y.uth?y.uth[0]:0)); const L=S[k]||(S[k]=[]); for(const e of raw) if(e.sev==='red'&&e.uth&&!e.kept&&!L.some(x=>at(x,e))) L.push(e); }
 // while the sheikh answered him the microphone was deaf: what he read on meanwhile was not heard, so nothing in the words just there is called a mistake
 const inCut=(a,w)=>{ const Q=live&&live.cuts; if(!Q||!(a.s>0)) return false; const ai=ayat.indexOf(a); return Q.some(c=>{ if(c.ai===ai) return w>=c.w&&w<=c.w+5; const n=c.ai===ai-1&&ayat[c.ai]?ayat[c.ai].u.split(' ').length:1e9; return w<=c.w+5-n; }); };
-function cutOf(a,raw){ if(live&&live.cuts) for(const e of raw) if(e.uth&&e.sev==='red'&&!e.early&&inCut(a,wordOfChar(a,e.uth[0]))) e.sev='yellow'; }
+// words that the sheikh said to him (fath.js, given): when he passed over them, or read them while the sheikh was speaking, a letter not heard there is taken out, and the word he came in at is not red. When he did read them they are judged like any other
+function givenOf(a,raw){ const Q=live&&live.given, ai=Q?ayat.indexOf(a):-1; if(!Q||!(a.s>0)||!live.tr) return; const W=live.tr.info(ai).word, at=e=>e.uth?wordOfChar(a,e.uth[0]):-1, D=(x,y)=>raw.filter(e=>e.kind==='delete'&&at(e)>=x&&at(e)<=y), all=(x,y)=>W.filter(w=>w>=x&&w<=y).length;
+  for(const g of Q) if(g.ai===ai&&D(g.w0,g.w1).length>=0.3*all(g.w0,g.w1)){ let w=g.w1; while(w<g.w1+6&&all(w+1,w+1)&&D(w+1,w+1).length*2>=all(w+1,w+1)) w++; for(const e of D(g.w0,w)) raw.splice(raw.indexOf(e),1); for(const e of raw) if(e.sev==='red'&&!e.early&&at(e)>=g.w0&&at(e)<=w+1) e.sev='yellow'; } }
+function cutOf(a,raw){ givenOf(a,raw); if(live&&live.cuts) for(const e of raw) if(e.uth&&e.sev==='red'&&!e.early&&inCut(a,wordOfChar(a,e.uth[0]))) e.sev='yellow'; }
 function show(a, errs, heard, append, upto){
   const raw=crowd(a,Flags.apply(a,Riw.adjust(a,RiwX.adjust(a,errs,true))),upto); cutOf(a,raw); keepRed(a,raw); for(const e of raw) e.k=a.s+':'+a.a; errs=Himma.filter(raw); const k=a.s+':'+a.a; lastErrs[k]=errs; if(live) SessRec.seen(k); const card=++CARDN; SHOWN[card]={k,errs};
   if(a.s>0&&!DEMO) ELog.record(a,errs,upto,raw);   // before the page is drawn: a mistake takes the colour of how often it came
