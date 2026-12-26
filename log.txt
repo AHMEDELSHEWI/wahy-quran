@@ -1,0 +1,60 @@
+
+===== hafs salah
+  ok   prompted 
+  ok   prompted in 67:3 
+  ok   at word 6 {"t":101224,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3060,"ok":true,"x":{"t0":11.46,"t1":16.76}}
+errs {"1:1":[],"1:2":[],"1:3":[],"1:4":[],"1:5":[],"1:6":[],"1:7":["R madd «ٱلضَّآلِّينَ» اااااا>ااا","R delete «ٱلضَّآلِّينَ» للِ>","R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","R delete «ٱلضَّآلِّينَ» ن>"],"67:1":[],"67:2":["y delete «أَيُّكُمْ» ءَ>","y delete «أَيُّكُمْ» ييُ>","y delete «أَيُّكُمْ» كُ>","y delete «أَيُّكُمْ» م>","y delete «أَحْسَنُ» ح>","y delete «عَمَلًۭا» عَ>","y delete «عَمَلًۭا» مَ>"],"67:3":[]}
+  FAIL no false red ["1:7 R madd «ٱلضَّآلِّينَ» اااااا>ااا","1:7 R delete «ٱلضَّآلِّينَ» للِ>","1:7 R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","1:7 R delete «ٱلضَّآلِّينَ» ن>"]
+  ok   the light is back 
+{"t":14841,"e":"ME says","k":"1:1","a":null,"b":null}
+{"t":20159,"e":"ME says","k":"1:2","a":null,"b":null}
+{"t":26042,"e":"ME says","k":"1:3","a":null,"b":null}
+{"t":30676,"e":"ME says","k":"1:4","a":null,"b":null}
+{"t":35156,"e":"ME says","k":"1:5","a":null,"b":null}
+{"t":41676,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":47042,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":61896,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":71706,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":80724,"e":"prompt","ai":5242,"w":5,"w1":7,"q":3097,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":80725,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":84785,"e":"said","ok":true}
+{"t":85316,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":90367,"e":"ME says","k":"67:3","a":0,"b":5}
+{"t":101224,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3060,"ok":true,"x":{"t0":11.46,"t1":16.76}}
+{"t":101225,"e":"sound","x":"67:3","t0":11.46,"t1":16.76}
+{"t":106585,"e":"said","ok":true}
+{"t":106987,"e":"ME says","k":"67:3","a":6,"b":null}
+{"t":121024,"e":"prompt","ai":5244,"w":0,"w1":2,"q":3020,"ok":true,"x":{"t0":0.38,"t1":4.02}}
+{"t":121025,"e":"sound","x":"67:4","t0":0.38,"t1":4.02}
+{"t":124725,"e":"said","ok":true}
+  ok   never two sounds at once []
+took 127 s
+
+FAILED: 1
+
+===== warsh kin
+  ok   turn 
+  ok   called back 
+  ok   to his own ayah {"t":48853,"e":"stray","ai":969,"w":3,"w1":6,"ok":true}
+bar انتقلتَ إلى موضع متشابه: سورة الحجر
+موضعك: سورة الأعراف، الآية ١٥
+أكمل من سورة الحجر
+  FAIL on to 7:17 
+  ok   the line is gone 
+errs {"7:16":["R stray «لَأَقْعُدَنَّ» >"]}
+reds [ '7:16 R stray «لَأَقْعُدَنَّ» >' ]
+{"t":12716,"e":"sound","x":"7:16","t0":325.66,"t1":341.87}
+{"t":29036,"e":"said","ok":true}
+{"t":29653,"e":"ME says","k":"7:16","a":0,"b":2}
+{"t":35555,"e":"ME says","k":"15:39","a":4,"b":null}
+{"t":48598,"e":"ME says","k":"15:40","a":null,"b":null}
+{"t":48853,"e":"stray","ai":969,"w":3,"w1":6,"ok":true}
+{"t":48854,"e":"sound","x":"7:16","t0":332.56,"t1":341.87}
+{"t":58214,"e":"said","ok":true}
+{"t":58850,"e":"ME says","k":"7:16","a":null,"b":null}
+{"t":72920,"e":"sound","x":"7:17","t0":342.54,"t1":383.98}
+{"t":112067,"e":"said","ok":null}
+  ok   never two sounds at once []
+took 114 s
+
+FAILED: 1
