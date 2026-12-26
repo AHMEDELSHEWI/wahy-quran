@@ -1,0 +1,15 @@
+// uses the free page tactiq.io/tools/youtube-transcript as a person does: writes the link, presses the button, presses Download
+const {spawn}=require('child_process'),fs=require('fs');const zz=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const dl=process.cwd()+'/out/dl';fs.mkdirSync(dl,{recursive:true});
+const c=spawn('google-chrome',['--headless=new','--no-sandbox','--remote-debugging-port=9333','--window-size=1300,1000','--user-data-dir=/tmp/cp','about:blank'],{stdio:'ignore'});let l;for(let i=0;i<40;i++){try{l=await(await fetch('http://127.0.0.1:9333/json')).json();if(l.length)break}catch(e){}await zz(300)}
+const ws=new WebSocket(l.find(x=>x.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const P={};const reqs=[];ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.id&&P[d.id]){P[d.id](d.result||d.error);delete P[d.id]}if(d.method==='Network.responseReceived'&&/xhr|fetch/i.test(d.params.type))reqs.push(d.params.response.status+' '+d.params.response.url.slice(0,140))};
+const S=(method,params={})=>new Promise(r=>{P[++id]=r;ws.send(JSON.stringify({id,method,params}))});const E=async x=>((await S('Runtime.evaluate',{expression:x,awaitPromise:true,returnByValue:true})).result||{}).value;
+const shot=async n=>{const r=await S('Page.captureScreenshot',{format:'jpeg',quality:60});if(r.data)fs.writeFileSync('out/'+n+'.jpg',Buffer.from(r.data,'base64'))};
+await S('Network.enable');await S('Page.enable');await S('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:dl});
+for(const v of JSON.parse(fs.readFileSync(__dirname+'/ids.json'))){reqs.length=0;await S('Page.navigate',{url:'https://tactiq.io/tools/youtube-transcript'});await zz(6000);await shot(v+'-a');
+ console.log(v,await E(`(()=>{const i=[...document.querySelectorAll('input')].map(x=>x.type+'|'+x.name+'|'+x.placeholder);const b=[...document.querySelectorAll('button,input[type=submit],a')].filter(x=>/transcript|copy|download/i.test(x.innerText||x.value||'')).map(x=>x.tagName+':'+(x.innerText||x.value).trim().slice(0,40));return JSON.stringify([i,b])})()`));
+ await E(`(()=>{const i=[...document.querySelectorAll('input')].find(x=>/youtube/i.test(x.placeholder+x.name+x.id));if(i){i.focus();i.scrollIntoView({block:'center'})}})()`);await S('Input.insertText',{text:'https://www.youtube.com/watch?v='+v});await zz(500);
+ console.log(await E(`(()=>{const b=[...document.querySelectorAll('button,input[type=submit],a')].find(x=>/get video transcript|get transcript/i.test(x.innerText||x.value||''));if(b){b.click();return 'pressed'}return 'no button'})()`));await zz(9000);await shot(v+'-b');
+ console.log(await E('location.href'),await E(`document.body.innerText.length+' '+document.body.innerText.slice(0,1500)`));console.log(reqs.join('\n'));
+ console.log(await E(`(()=>{const b=[...document.querySelectorAll('button,a')].find(x=>/^download/i.test((x.innerText||'').trim()));if(b){b.click();return 'dl pressed'}return 'no dl'})()`));await zz(4000);console.log(fs.readdirSync(dl))}
+c.kill()})().catch(e=>console.log(e.stack)).finally(()=>process.exit(0));
