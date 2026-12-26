@@ -1,0 +1,16 @@
+items 3 model 1
+items 3 model 1
+{"id":"plain 20.9-24","v":"old","kind":"plain","mk":{},"sec":171,"ev":[[4.5,"located","20:9",2]],"red":[],"nw":123,"end":"track 20:25/2","home":""}
+{"id":"plain 15.28-42","v":"old","kind":"plain","mk":{},"sec":196,"ev":[[5.7,"located","15:28",0]],"red":[],"nw":106,"end":"track 15:43/0","home":""}
+{"id":"plain 20.9-24","v":"new","kind":"plain","mk":{},"sec":171,"ev":[[4.5,"located","20:9",2]],"red":[],"nw":123,"end":"track 20:25/2","home":""}
+{"id":"plain 15.28-42","v":"new","kind":"plain","mk":{},"sec":196,"ev":[[5.7,"located","15:28",0]],"red":[],"nw":106,"end":"track 15:43/0","home":""}
+{"id":"plain shuba 23.23-28","v":"old","kind":"plain","mk":{},"sec":152,"ev":[[3.6,"located","23:23",0],[36,"lost","",null],[37.2,"located","23:24",38]],"red":[],"nw":104,"end":"track 23:29/0","home":""}
+{"id":"plain 4.115-119","v":"old","kind":"plain","mk":{},"sec":127,"ev":[[6.4,"located","4:115",0]],"red":["4:115 قِ letter قِ>تِ"],"nw":80,"end":"track 4:120/0","home":""}
+{"id":"plain shuba 23.23-28","v":"new","kind":"plain","mk":{},"sec":152,"ev":[[3.6,"located","23:23",0],[36,"lost","",null],[37.2,"located","23:24",38]],"red":[],"nw":104,"end":"track 23:29/0","home":""}
+{"id":"plain 4.115-119","v":"new","kind":"plain","mk":{},"sec":127,"ev":[[6.4,"located","4:115",0]],"red":["4:115 قِ letter قِ>تِ"],"nw":80,"end":"track 4:120/0","home":""}
+{"id":"again 1 7.59","v":"old","kind":"again","mk":{},"sec":100,"ev":[[4,"located","7:58",0],[48.5,"lost","",null],[49.9,"located","7:58",0]],"red":[],"nw":83,"end":"track 7:61/0","home":""}
+{"id":"move 2 67","v":"old","kind":"move","mk":{"slip":57.9},"sec":118,"ev":[[4.5,"located","7:59",0],[62.3,"lost","",null],[63.8,"located","67:1",0]],"red":[],"nw":67,"end":"track 67:4/0","home":""}
+{"id":"again 1 7.59","v":"new","kind":"again","mk":{},"sec":100,"ev":[[4,"located","7:58",0],[48.5,"lost","",null],[49.9,"located","7:58",0]],"red":[],"nw":83,"end":"track 7:61/0","home":""}
+DONE 579
+{"id":"move 2 67","v":"new","kind":"move","mk":{"slip":57.9},"sec":118,"ev":[[4.5,"located","7:59",0],[62.3,"lost","",null],[63.8,"located","67:1",0]],"red":[],"nw":67,"end":"track 67:4/0","home":""}
+DONE 589
