@@ -284,7 +284,7 @@ const Himma=(()=>{
   function allG(s){ const [a,b]=surahRange(s); return a>=0&&S.m.slice(a,b+1).split('').every(c=>c==='g'); }
   let toastT=0;
   const say=t=>{ const el=document.getElementById('hmToast'); if(!el) return; el.textContent=t; el.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>el.hidden=true,6000); };
-  function newBadges(){ const got=new Set(S.bad||[]); const fresh=[]; for(const [id,nm,why,f] of BAD){ if(got.has(id)) continue; let ok=false; try{ ok=f(); }catch(e){} if(ok){ got.add(id); fresh.push([nm,why]); } }
+  let bdT=0; function newBadges(){ if(t0||document.querySelector('dialog[open]')){ clearTimeout(bdT); bdT=setTimeout(newBadges,1500); return; }   /* never over the page while he recites (it covered the word he had asked to be reminded of), nor under the result, where he would not see it */ const got=new Set(S.bad||[]); const fresh=[]; for(const [id,nm,why,f] of BAD){ if(got.has(id)) continue; let ok=false; try{ ok=f(); }catch(e){} if(ok){ got.add(id); fresh.push([nm,why]); } }
     if(!fresh.length) return; S.bad=[...got]; save(); const t=document.getElementById('hmToast'); if(!t) return; t.innerHTML='<b>وسام جديد: '+E(fresh[0][0])+'</b><br>'+E(fresh[0][1])+'. بارك الله فيك.'; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,5000); }
 
   // ---------- the little streak chip on the bar ----------
