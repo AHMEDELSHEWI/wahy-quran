@@ -1,0 +1,8 @@
+turn new state {"page":6,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+turn new REDS {"sounds":0,"2:38":["ِّى هُدً letter هُ>غُ"]}
+turn new {"said":52,"shown":52,"unread":[],"early":[],"missed":[],"d50":0.42,"d90":1.77,"d99":4.22,"gone":30}
+turn new pages [[64.97,"PAGE 7"]] end {"page":7,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+turn old state {"page":6,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
+turn old REDS {"sounds":0}
+turn old {"said":52,"shown":52,"unread":[],"early":[],"missed":[],"d50":0.44,"d90":1.58,"d99":3.64,"gone":30}
+turn old pages [[64.89,"PAGE 7"]] end {"page":7,"view":"imgvec","hidden":true,"wm":false,"live":false,"riw":"hafs"}
