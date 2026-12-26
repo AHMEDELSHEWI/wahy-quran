@@ -1,0 +1,97 @@
+
+===== warsh test
+  ok   question 1 
+  السؤال ١ من ٥ — اقرأ آية واحدة من: 67:1 {"wait":{"from":5241,"ai":5241},"MODE":"test","talking":0,"tries":0,"bowed":false,"place":{"ai":5241,"w":3}}
+answered from another place {
+  wait: { from: 5241, ai: 5241 },
+  MODE: 'test',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5241, w: 3 }
+} track 5244
+  ok   prompted in the question, not where he strayed {"t":51990,"e":"prompt","ai":5241,"w":3,"w1":5,"q":5200,"ok":true,"x":{"t0":14.509,"t1":18.549}}
+  ok   question 2 
+  السؤال ٢ من ٥ — اقرأ آية واحدة من: 67:7 {"wait":{"from":5247,"ai":5247},"MODE":"test","talking":0,"tries":0,"bowed":false,"place":{"ai":5247,"w":3}}
+q2 read from its first word
+  ok   question 3 
+  السؤال ٣ من ٥ — اقرأ آية واحدة من: 67:12 {"wait":{"from":5252,"ai":5252},"MODE":"test","talking":0,"tries":0,"bowed":false,"place":{"ai":5252,"w":3}}
+q3 stops midway
+  ok   question 4 
+  السؤال ٤ من ٥ — اقرأ آية واحدة من: 67:18 {"wait":{"from":5258,"ai":5258},"MODE":"test","talking":0,"tries":0,"bowed":false,"place":{"ai":5258,"w":3}}
+q4 he does not know
+  ok   question 5 
+  السؤال ٥ من ٥ — اقرأ آية واحدة من: 67:23 {"wait":{"from":5263,"ai":5263},"MODE":"test","talking":0,"tries":0,"bowed":false,"place":{"ai":5263,"w":3}}
+  ok   the result 
+نتيجة اختبار الحفظ
+إغلاق
+درجتك: ٥٤ من ١٠٠
+سورة الملك. لكل سؤال عشر درجات: الخطأ الأحمر يُنقص درجتين، والتنبيه الأصفر نصف درجة، والاستعانة بأول كلمة درجة، وما لم يُقرأ من الآيات يُنقص نصيبه. وبجوار كل موضع عدد أخطائه بالأحمر وتنبيهاته بالأصفر.
+الملك ١
+✓
+الملك ٧
+١
+الملك ١٣
+لم تكتمل
+الملك ١٩
+لم تكتمل
+الملك ٢٤
+✓
+الأخطاء الحمراء حُفظت أيضًا في «أخطائي» لتعود إليك في المراجعة.
+errs {"67:3":["y letter «تَفَـٰوُتٍۢ» وُ>بُ"],"67:1":[],"67:7":["R ghunnah «وَهِىَ» وووَ>"],"67:23":[]}
+hist [{"t":1798272907292,"r":"سورة الملك","n":5,"sc":54}]
+{"t":18543,"e":"sound","x":"67:1","t0":10.828999999999999,"t1":14.608999999999998}
+{"t":22433,"e":"said","ok":true}
+{"t":23103,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":51990,"e":"prompt","ai":5241,"w":3,"w1":5,"q":5200,"ok":true,"x":{"t0":14.509,"t1":18.549}}
+{"t":51990,"e":"sound","x":"67:1","t0":14.509,"t1":18.549}
+{"t":56090,"e":"said","ok":true}
+{"t":56617,"e":"ME says","k":"67:1","a":3,"b":null}
+{"t":70555,"e":"sound","x":"67:7","t0":136.16,"t1":141.42}
+{"t":75865,"e":"said","ok":true}
+{"t":76527,"e":"ME says","k":"67:7","a":0,"b":null}
+{"t":96268,"e":"sound","x":"67:12","t0":240.98,"t1":245.56}
+{"t":100898,"e":"said","ok":true}
+{"t":101562,"e":"ME says","k":"67:12","a":3,"b":5}
+{"t":110790,"e":"prompt","ai":5252,"w":6,"w1":8,"q":5009,"ok":true,"x":{"t0":249.22,"t1":257.05}}
+{"t":110790,"e":"sound","x":"67:12","t0":249.22,"t1":257.05}
+{"t":110811,"e":"ME next pressed while the sheikh speaks"}
+{"t":111484,"e":"said","ok":null}
+{"t":113722,"e":"sound","x":"67:18","t0":348.945,"t1":353.005}
+{"t":117866,"e":"said","ok":true}
+{"t":122890,"e":"prompt","ai":5258,"w":3,"w1":5,"q":5023,"ok":true,"x":{"t0":352.905,"t1":356.985}}
+{"t":122890,"e":"sound","x":"67:18","t0":352.905,"t1":356.985}
+{"t":127070,"e":"said","ok":true}
+{"t":133290,"e":"prompt","ai":5258,"w":3,"w1":7,"q":5859,"ok":true,"x":{"t0":352.905,"t1":363.174}}
+{"t":133290,"e":"sound","x":"67:18","t0":352.905,"t1":363.174}
+{"t":143650,"e":"said","ok":true}
+{"t":152090,"e":"stuck"}
+{"t":156046,"e":"sound","x":"67:23","t0":474.54,"t1":479.02}
+{"t":160576,"e":"said","ok":true}
+{"t":161366,"e":"ME says","k":"67:23","a":3,"b":null}
+  ok   never two sounds at once []
+took 178 s
+
+===== warsh cutoff
+  ok   it goes on: the microphone is back or the sheikh speaks {"wait":{"from":6221,"ai":6221},"MODE":"talqin","talking":1,"tries":1,"bowed":false,"place":{"ai":6221,"w":0}}
+errs {}
+{"t":4478,"e":"sound","x":"112:1","t0":8.65,"t1":12.96}
+{"t":5752,"e":"ME player stopped"}
+{"t":9698,"e":"said","ok":true}
+{"t":14728,"e":"prompt","ai":6221,"w":0,"w1":3,"q":5019,"ok":true,"x":{"t0":9.05,"t1":12.96}}
+{"t":14729,"e":"sound","x":"112:1","t0":9.05,"t1":12.96}
+{"t":14949,"e":"said","ok":null}
+  ok   never two sounds at once []
+took 16 s
+
+===== warsh fatiha
+tb:17 fatiha {"1:6":[],"1:7":["R madd «ٱلضَّآلِّينَ» اااااا>اا","R delete «ٱلضَّآلِّينَ» للِ>","R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","R delete «ٱلضَّآلِّينَ» ن>"]}
+   [["1:6",8.32,7.25,0.0002,0.0591],["1:7",24.32,19.58,0.0418,0.0684]]
+  FAIL no false red tb:17 fatiha ["1:7 R madd «ٱلضَّآلِّينَ» اااااا>اا","1:7 R delete «ٱلضَّآلِّينَ» للِ>","1:7 R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","1:7 R delete «ٱلضَّآلِّينَ» ن>"]
+{"t":12668,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":20233,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":41116,"e":"ME says","k":"112:1","a":null,"b":null}
+  ok   never two sounds at once []
+took 51 s
+
+FAILED: 1
