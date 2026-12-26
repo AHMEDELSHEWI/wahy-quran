@@ -1,0 +1,37 @@
+Z39P_fJsYiM [["text|yt|Enter YouTube URL.. https://www.youtube.com/watch?v=Mcm3CDNMnd0","submit||"],["INPUT:Get Video Transcript","A:AI Transcript Generator","A:Google Meet Transcript","A:Zoom Transcript","A:Microsoft Teams Transcript","A:French Transcription"]]
+pressed
+https://tactiq.io/tools/run/youtube_transcript?yt=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DZ39P_fJsYiM 423 YouTube Transcript Generator
+Focus on the Meeting, let AI handle the notes
+
+Get live, in-meeting transcriptions and insightful AI summaries — ensuring you always take the right actions and get more out of your meetings.
+
+Get started for FREE
+
+Get the transcript:
+
+Copy
+Download
+
+Upload the transcript to Tactiq to get a summary of this video
+
+Learn more
+
+© 2026 Tactiq. All rights reserved. Made with ♥ in Sydney, Australia
+200 https://tactiq.io/cdn-cgi/challenge-platform/h/g/jsd/oneshot/17ee31ac63b7/0.27486792568250973:1798279841:L4HP1-5LCi3nim6W9m7fWlp6-PLxDLkiBnD
+200 https://tactiq.io/?_rsc=4uQED8v3FybyHWbc
+200 https://tactiq.io/?_rsc=3j2m9Q1iWK41R3lv
+200 https://tactiq.io/?_rsc=_LnYSg5KiOBZJcF5
+200 https://tactiq.io/?_rsc=BGb8dJvt2noogyEu
+200 https://bzrcdn.openai.com/pixel-config/v1/AUgBqWUhguB8pPHBp1rmhH.json
+204 https://px.ads.linkedin.com/wa/?medium=fetch&fmt=g
+200 https://alb.reddit.com/rp?id=t2_4q2ub57im&event=PageVisit
+200 https://api-js.mixpanel.com/track/?ip=1&_=1798280954148
+202 https://bzr.openai.com/v1/sdk/events?pid=AUgBqWUhguB8pPHBp1rmhH&st=oaiq-web&sv=0.1.106&t=1798280955211&ec=3
+200 https://www.google.com/rmkt/collect/16690042164/?random=1798280960149&cv=11&fst=1798280960149&fmt=8&bg=ffffff&guid=ON&async=1&en=form_start&
+200 https://www.google.com/rmkt/collect/16690042164/?random=1798280960164&cv=11&fst=1798280960164&fmt=8&bg=ffffff&guid=ON&async=1&en=form_submit
+200 https://api-js.mixpanel.com/track/?ip=1&_=1798280960463
+200 https://www.google.com/recaptcha/api2/clr?k=6LcJ7josAAAAAH8ccGD_yaPzZ8a7mAgj_hnZi_dC
+403 https://content-firebaseappcheck.googleapis.com/v1/projects/tactiq-apps-prod/apps/1:871223296242:web:0b37039b20dd709302d06b:exchangeRecaptch
+200 https://api-js.mixpanel.com/track/?verbose=1&ip=1&_=1798280965427
+dl pressed
+[]
