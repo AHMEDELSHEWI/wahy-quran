@@ -1,0 +1,12 @@
+engine 873
+riwaya hafs Husary_128kbps page 158
+sounds in 30
+  FAIL listening 
+STUCK [["7:58"],300,["7:59",0,13],["23:23",14]] {"mode":null,"ai":null,"home":"","page":343,"sel":"","bar":"","lst":""} false 
+ERR Error: stuck
+    at run (/home/runner/work/wahy-quran/wahy-quran/stray-lab/screen.js:6:556)
+    at async /home/runner/work/wahy-quran/wahy-quran/stray-lab/screen.js:14:32
+{"mode":null,"ai":null,"home":"","page":343,"sel":"","bar":"","lst":""}
+
+errors: 
+FAILED: 2
