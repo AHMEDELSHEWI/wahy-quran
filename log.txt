@@ -1,0 +1,60 @@
+
+===== hafs wrong
+  ok   prompted 
+  ok   called back 
+  ok   at the same word {"t":45861,"e":"hop","ai":5242,"w":4,"w1":7,"from":5243,"ok":true}
+place track 5244
+errs {"67:1":[],"67:2":[],"67:3":[]}
+reds []
+{"t":12756,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":22342,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":33961,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5042,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":33962,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":38042,"e":"said","ok":true}
+{"t":38758,"e":"ME says","k":"67:3","a":3,"b":4}
+{"t":45861,"e":"hop","ai":5242,"w":4,"w1":7,"from":5243,"ok":true}
+{"t":45861,"e":"sound","x":"67:2","t0":6.68,"t1":13}
+{"t":52261,"e":"said","ok":true}
+{"t":52866,"e":"ME says","k":"67:2","a":5,"b":null}
+{"t":60382,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 84 s
+
+===== hafs skip
+  ok   prompted 
+  ok   called back to 67:4 
+  ok   at 67:4 {"t":68245,"e":"hop","ai":5244,"w":0,"w1":2,"from":5245,"ok":true}
+  ok   called once 1
+errs {"67:2":[],"67:3":[],"67:4":[],"67:5":[],"67:6":[]}
+reds []
+{"t":12652,"e":"ME says","k":"67:2","a":null,"b":null}
+{"t":26107,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":49945,"e":"prompt","ai":5244,"w":0,"w1":2,"q":5038,"ok":true,"x":{"t0":0.38,"t1":4.02}}
+{"t":49946,"e":"sound","x":"67:4","t0":0.38,"t1":4.02}
+{"t":53686,"e":"said","ok":true}
+{"t":54288,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":68245,"e":"hop","ai":5244,"w":0,"w1":2,"from":5245,"ok":true}
+{"t":68246,"e":"sound","x":"67:4","t0":0.38,"t1":4.02}
+{"t":71945,"e":"said","ok":true}
+{"t":74030,"e":"ME says","k":"67:4","a":null,"b":null}
+{"t":86147,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":105707,"e":"ME says","k":"67:6","a":0,"b":5}
+  ok   never two sounds at once []
+took 118 s
+
+===== hafs after
+  ok   prompted 
+errs {"67:1":[],"67:2":["y insert «أَيُّكُمْ» >ا"],"67:3":[]}
+  ok   words the sheikh said and he passed over: not red []
+  FAIL 67:2 not memorised, 67:3 is [3,3]
+{"t":8009,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":17582,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":29203,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5051,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":29204,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":33283,"e":"said","ok":true}
+{"t":34210,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":39362,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 63 s
+
+FAILED: 1
