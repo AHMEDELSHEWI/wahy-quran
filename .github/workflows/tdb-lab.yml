@@ -1,0 +1,19 @@
+name: tdb-lab
+on:
+  push:
+    branches: [ lab-tdb ]
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, max-parallel: 6, matrix: { s: [ tf3 ] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tdb-lab }
+      - run: |
+          mkdir -p out; set -o pipefail; bash tdb-lab/job.sh "${{ matrix.s }}" 2>&1 | tee out/log.txt || echo "exit $?" >> out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && openssl rand -hex 32 > /tmp/k && openssl pkeyutl -encrypt -pubin -inkey tdb-lab/pub.pem -in /tmp/k -out /tmp/o/k.bin && tar cz -C out . | openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/k -out /tmp/o/o.bin && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email lab@users.noreply.github.com && git add -A && git commit -qm "tdb-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-tdb-${{ matrix.s }}
