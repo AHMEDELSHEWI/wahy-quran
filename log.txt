@@ -1,0 +1,31 @@
+
+===== qalun salah
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":4}} {"ready":true,"worker":true,"live":true,"heard":59.136,"back":2.256,"at":"track 5242","net":false,"open":1.11320000000007,"mem":97714176,"riw":"qalun"} 0.08292011078801562
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":5}} {"ready":true,"worker":true,"live":true,"heard":61.056,"back":3.072,"at":"track 5242","net":false,"open":1.11320000000007,"mem":97714176,"riw":"qalun"} 0.0829426969024527
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":5}} {"ready":true,"worker":true,"live":true,"heard":63.104,"back":2.816,"at":"track 5242","net":false,"open":1.11320000000007,"mem":97714176,"riw":"qalun"} 0.0834409742095252
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":null} {"ready":true,"worker":true,"live":true,"heard":65.024,"back":0.64,"at":"search 5242","net":false,"open":1.11320000000007,"mem":97714176,"riw":"qalun"} 0.07938253818773885
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":null} {"ready":true,"worker":true,"live":true,"heard":67.072,"back":1.024,"at":"search 5242","net":false,"open":1.11320000000007,"mem":97714176,"riw":"qalun"} 0.07884212238325645
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":null} {"ready":true,"worker":true,"live":true,"heard":69.12,"back":1.664,"at":"search 5242","net":false,"open":1.11320000000007,"mem":97714176,"riw":"qalun"} 0.07964190479747285
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":null} {"ready":true,"worker":true,"live":true,"heard":71.04,"back":1.92,"at":"search 5242","net":false,"open":1.11320000000007,"mem":97714176,"riw":"qalun"} 0.08054817998107687
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":null} {"ready":true,"worker":true,"live":true,"heard":73.088,"back":1.92,"at":"search 5242","net":false,"open":1.11320000000007,"mem":97714176,"riw":"qalun"} 0.08270142366220842
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":null} {"ready":true,"worker":true,"live":true,"heard":75.136,"back":2.688,"at":"search 5242","net":false,"open":1.11320000000007,"mem":97714176,"riw":"qalun"} 0.0839633217401354
+  FAIL prompted 
+  FAIL prompted in 67:3 
+  ERR TypeError: Cannot read properties of undefined (reading 'ai')
+    at Object.salah (/home/runner/work/wahy-quran/wahy-quran/fahs/err.js:22:908)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/err.js:58:181
+{"t":16731,"e":"ME says","k":"1:1","a":null,"b":null}
+{"t":20695,"e":"ME says","k":"1:2","a":null,"b":null}
+{"t":25694,"e":"ME says","k":"1:3","a":null,"b":null}
+{"t":29661,"e":"ME says","k":"1:4","a":null,"b":null}
+{"t":33377,"e":"ME says","k":"1:5","a":null,"b":null}
+{"t":39051,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":43614,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":59247,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":67435,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":117195,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":121625,"e":"ME says","k":"67:3","a":0,"b":5}
+  ok   never two sounds at once []
+took 149 s
+
+FAILED: 3
