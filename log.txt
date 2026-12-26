@@ -1,0 +1,59 @@
+
+===== hafs fatiha
+Minshawy_Murattal_128kbps fatiha {"1:6":[],"1:7":[],"112:1":[]}
+   [["1:6",6.27,5.41,0.0019,0.0833],["1:7",20.99,20.17,0.0023,0.0872],["112:1",28.8,24.89,0.0002,0.0002]]
+  ok   no false red Minshawy_Murattal_128kbps fatiha []
+Husary_128kbps fatiha {"1:6":[],"1:7":[]}
+   [["1:6",6.66,5.71,0.0021,0.0484],["1:7",23.81,21.59,0.0002,0.0219]]
+  ok   no false red Husary_128kbps fatiha []
+Ayman_Sowaid_64kbps fatiha {"1:6":[],"1:7":[]}
+   [["1:6",7.55,6.51,0.0121,0.0746],["1:7",26.24,24.06,0.0147,0.0524]]
+  ok   no false red Ayman_Sowaid_64kbps fatiha []
+{"t":17539,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":23739,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":38579,"e":"ME says","k":"112:1","a":null,"b":null}
+{"t":57972,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":64449,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":80574,"e":"ME says","k":"112:1","a":null,"b":null}
+{"t":103336,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":110699,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":129900,"e":"ME says","k":"112:1","a":null,"b":null}
+  ok   never two sounds at once []
+took 140 s
+
+===== hafs hint
+hint before anything الكلمة التالية: تَبَٰرَكَ
+hint 67:2 after word 4 الكلمة التالية: أَيُّكُمۡ
+  FAIL أيكم "الكلمة التالية: أَيُّكُمۡ"
+hint again, same place الكلمة التالية: أَيُّكُمۡ
+hint at the end of 67:2 الكلمة التالية: ٱلَّذِي
+hint at the end of 67:3 الكلمة التالية: ثُمَّ
+errs {"67:1":[],"67:2":[],"67:3":["y letter «تَرَىٰ» رَ>غَ"]}
+  FAIL 67:1 memorised, 67:2 not [1,1,1]
+peek [{"k":"67:1","w":0,"word":"تَبَـٰرَكَ","t":1798267110796},{"k":"67:2","w":5,"word":"أَيُّكُمْ","t":1798267128796},{"k":"67:2","w":5,"word":"أَيُّكُمْ","t":1798267130353},{"k":"67:3","w":0,"word":"ٱلَّذِى","t":1798267140419},{"k":"67:4","w":0,"word":"ثُمَّ","t":1798267162418}]
+reds []
+{"t":8271,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":17837,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":27825,"e":"ME says","k":"67:2","a":5,"b":null}
+{"t":37889,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 62 s
+
+FAILED: 2
+
+===== hafs fatiha
+Minshawy_Murattal_128kbps fatiha {"1:6":[],"1:7":["y letter «ٱلْمَغْضُوبِ» غ>ر"],"112:1":[]}
+   [["1:6",10.62,8.53,0.1453,0.111],["1:7",21.12,20.32,0.0347,0.0938],["112:1",29.31,25.03,0.0345,0.0347]]
+  ok   no false red Minshawy_Murattal_128kbps fatiha []
+Minshawy_Murattal_128kbps mulk {"67:1":[],"67:2":["y delete «ٱلْغَفُورُ» ۥۥۥۥ>","y delete «ٱلْغَفُورُ» ر>"]}
+   [["67:1",16.51,10.07,0.105,0.0889],["67:2",31.74,25.04,0.0343,0.0347]]
+  ok   no false red Minshawy_Murattal_128kbps mulk []
+{"t":17191,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":23493,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":38373,"e":"ME says","k":"112:1","a":null,"b":null}
+{"t":49472,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":61449,"e":"ME says","k":"67:2","a":null,"b":null}
+  ok   never two sounds at once []
+took 87 s
+
+FAILED: 0
