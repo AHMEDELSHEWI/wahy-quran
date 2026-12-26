@@ -1141,7 +1141,9 @@
         const over = PG.length - 1 - e2;
         const inLast = I.word[k2 - 1] === lw, before = lw === 0 ? got(0) >= 0.5 : I.word[this.cc] === lw || got(lw - 1) >= 0.7, some = inLast && got(lw) >= 0.5 && before, missed = !inLast && I.word[k2 - 1] === lw - 1 && I.word[k2] === lw && before && over >= Math.max(2, rem / 2);
         // no new letter for a while is a stop, but not while his voice goes on: he is holding the madd of the last word («ٱلضَّآلِّينَ»), whose other letters are still to come
-        const rest = endOut - gT1(PG.length - 1), held = rest < 300 && (() => { const h = 0.5 * SR; let m = 0; for (let e = inp.end; e > Math.max(from, inp.end - 6 * SR); e -= h) m = Math.max(m, S.level(e - h, e)); return S.level(inp.end - h, inp.end) > 0.4 * m; })();
+        // (in the middle of that madd his voice fades and is still a voice: 0.39 of its strength in the six counts of «ٱلضَّآلِّينَ», Saber, Warsh)
+        const mid = inLast && rem > 0 && e2 === PG.length - 1 && /[اۥۦ]/.test(I.G[k2 - 1][0]);
+        const rest = endOut - gT1(PG.length - 1), held = rest < 300 && (() => { const h = 0.5 * SR; let m = 0; for (let e = inp.end; e > Math.max(from, inp.end - 6 * SR); e -= h) m = Math.max(m, S.level(e - h, e)); return S.level(inp.end - h, inp.end) > (mid ? 0.2 : 0.4) * m; })();
         const still = (silent && rest >= this.margin) || (rest >= 70 && !held); let to = -1;
         // he rests before the last word to remember it: a breath or a sound broken off is not that word. Until most of it was tried the ayah stays open, however long he
         // rests: no word is shown before he reads it, and a rest is no slip (g2, Dec 26: «حسير» of 67:4 shown and red while he was silent)
