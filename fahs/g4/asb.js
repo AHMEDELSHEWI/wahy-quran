@@ -1,0 +1,7 @@
+// the pages of al-Wahidi's book where the ayat without a heading of their own should stand: the scan's text and a small picture of each, one after another
+const fs=require('fs'), sleep=ms=>new Promise(r=>setTimeout(r,ms)); const R=process.argv[2].split(',').flatMap(x=>{ const [a,b]=x.split('-').map(Number); return Array.from({length:(b||a)-a+1},(_,i)=>a+i); });
+(async()=>{ fs.mkdirSync('out/asb',{recursive:true}); const m=await (await fetch('https://archive.org/metadata/asbab_nozol')).json(), H=m.server.split('.')[0]; console.log(H,m.dir,R.length); const O={};
+ for(const l of R){ for(let t=0;t<3;t++){ try{ const x=await (await fetch('https://'+H+'.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='+m.dir+'/asnz_djvu.xml&page='+l)).text(); O[l]=JSON.parse(x.slice(x.indexOf('(')+1,x.lastIndexOf(')'))); break; }catch(e){ await sleep(1500); } }
+  for(let t=0;t<3;t++){ try{ const r=await fetch('https://iiif.archive.org/image/iiif/2/'+encodeURIComponent('asbab_nozol/asnz_jp2.zip/asnz_jp2/asnz_'+String(l).padStart(4,'0')+'.jp2')+'/full/1000,/0/default.jpg'); if(!r.ok) throw new Error(r.status); fs.writeFileSync('out/asb/'+l+'.jpg',Buffer.from(await r.arrayBuffer())); break; }catch(e){ console.log(l,e.message); await sleep(2500); } }
+  await sleep(250); }
+ fs.writeFileSync('out/asb/ocr.json',JSON.stringify(O)); console.log('text',Object.keys(O).length); process.exit(0); })();
