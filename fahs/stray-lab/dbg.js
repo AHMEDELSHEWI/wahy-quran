@@ -1,0 +1,1 @@
+globalThis.DBG=1; const {play,name}=require('./stray-lib');(async()=>{for(const l of process.argv.slice(2)){console.log(l);const r=await play(l.split(' '));console.log(' ',r.ev.map(e=>e.T+' '+e.t+' '+e.k+(e.w!=null?' w'+e.w+' '+name(e.to):'')).join(' | '))}process.exit(0)})()
