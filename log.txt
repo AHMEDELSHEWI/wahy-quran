@@ -1,0 +1,59 @@
+
+===== hafs fatiha
+Minshawy_Murattal_128kbps fatiha {"1:6":[],"1:7":["R haraka «ٱلضَّآلِّينَ» ضضَ>ضضُ","R madd «ٱلضَّآلِّينَ» اااااا>اا","R delete «ٱلضَّآلِّينَ» للِ>","R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","R delete «ٱلضَّآلِّينَ» ن>"]}
+   [["1:6",6.4,5.53,0.002,0.0833],["1:7",18.3,16.73,0.1314,0.113]]
+  FAIL no false red Minshawy_Murattal_128kbps fatiha ["1:7 R haraka «ٱلضَّآلِّينَ» ضضَ>ضضُ","1:7 R madd «ٱلضَّآلِّينَ» اااااا>اا","1:7 R delete «ٱلضَّآلِّينَ» للِ>","1:7 R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","1:7 R delete «ٱلضَّآلِّينَ» ن>"]
+Husary_128kbps fatiha {"1:6":[],"1:7":[]}
+   [["1:6",6.78,5.71,0.0015,0.0482],["1:7",23.3,21.6,0.0002,0.0271]]
+  ok   no false red Husary_128kbps fatiha []
+Ayman_Sowaid_64kbps fatiha {"1:6":[],"1:7":["R madd «ٱلضَّآلِّينَ» اااااا>اا","R delete «ٱلضَّآلِّينَ» للِ>","R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","R delete «ٱلضَّآلِّينَ» ن>"],"112:1":[]}
+   [["1:6",7.42,6.51,0.0137,0.0746],["1:7",21.5,19.3,0.1826,0.1677],["112:1",34.43,30.81,0.0002,0.0007]]
+  FAIL no false red Ayman_Sowaid_64kbps fatiha ["1:7 R madd «ٱلضَّآلِّينَ» اااااا>اا","1:7 R delete «ٱلضَّآلِّينَ» للِ>","1:7 R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","1:7 R delete «ٱلضَّآلِّينَ» ن>"]
+{"t":14526,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":20803,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":35683,"e":"ME says","k":"112:1","a":null,"b":null}
+{"t":53299,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":59777,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":75895,"e":"ME says","k":"112:1","a":null,"b":null}
+{"t":96583,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":103945,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":123145,"e":"ME says","k":"112:1","a":null,"b":null}
+  ok   never two sounds at once []
+took 133 s
+
+===== hafs hint
+hint before anything 
+hint 67:2 after word 4 الكلمة التالية: لِيَبۡلُوَكُمۡ
+  FAIL أيكم "الكلمة التالية: لِيَبۡلُوَكُمۡ"
+hint again, same place الكلمة التالية: لِيَبۡلُوَكُمۡ
+hint at the end of 67:2 الكلمة التالية: ٱلَّذِي
+hint at the end of 67:3 الكلمة التالية: ثُمَّ
+errs {"67:1":[],"67:2":[],"67:3":["y letter «تَرَىٰ» رَ>غَ"]}
+  ok   67:1 memorised, 67:2 not [3,1,1]
+peek [{"k":"67:2","w":4,"word":"لِيَبْلُوَكُمْ","t":1798267139917},{"k":"67:2","w":4,"word":"لِيَبْلُوَكُمْ","t":1798267141475},{"k":"67:3","w":0,"word":"ٱلَّذِى","t":1798267151535},{"k":"67:4","w":0,"word":"ثُمَّ","t":1798267173537}]
+reds []
+{"t":7279,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":16842,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":26818,"e":"ME says","k":"67:2","a":5,"b":null}
+{"t":36879,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 60 s
+
+FAILED: 3
+
+===== hafs fatiha
+Minshawy_Murattal_128kbps fatiha {"1:6":[],"1:7":["R haraka «ٱلضَّآلِّينَ» ضضَ>ضضُ","R madd «ٱلضَّآلِّينَ» اااااا>اا","R delete «ٱلضَّآلِّينَ» للِ>","R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","R delete «ٱلضَّآلِّينَ» ن>"]}
+   [["1:6",6.4,5.55,0.0346,0.0902],["1:7",18.3,16.8,0.1359,0.1182]]
+  FAIL no false red Minshawy_Murattal_128kbps fatiha ["1:7 R haraka «ٱلضَّآلِّينَ» ضضَ>ضضُ","1:7 R madd «ٱلضَّآلِّينَ» اااااا>اا","1:7 R delete «ٱلضَّآلِّينَ» للِ>","1:7 R delete «ٱلضَّآلِّينَ» ۦۦۦۦ>","1:7 R delete «ٱلضَّآلِّينَ» ن>"]
+Minshawy_Murattal_128kbps mulk {"67:1":["y letter «ٱلْمُلْكُ» كُ>ف"],"67:2":[]}
+   [["67:1",11.14,10.31,0.0347,0.044],["67:2",27.39,25.92,0.0347,0.0408]]
+  ok   no false red Minshawy_Murattal_128kbps mulk []
+{"t":14337,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":20615,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":35500,"e":"ME says","k":"112:1","a":null,"b":null}
+{"t":46187,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":58166,"e":"ME says","k":"67:2","a":null,"b":null}
+  ok   never two sounds at once []
+took 79 s
+
+FAILED: 1
