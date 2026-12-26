@@ -1,0 +1,16 @@
+items 3 model 1
+items 3 model 1
+{"id":"plain 77.1-28","v":"old","kind":"plain","mk":{},"sec":232,"ev":[[4.5,"located","77:1",0]],"red":[],"nw":87,"end":"track 77:29/0","home":""}
+{"id":"plain 7.57-64","v":"old","kind":"plain","mk":{},"sec":247,"ev":[[5.1,"located","7:57",0]],"red":[],"nw":123,"end":"track 7:65/0","home":""}
+{"id":"plain 77.1-28","v":"new","kind":"plain","mk":{},"sec":232,"ev":[[4.5,"located","77:1",0]],"red":[],"nw":87,"end":"track 77:29/0","home":""}
+{"id":"plain 7.57-64","v":"new","kind":"plain","mk":{},"sec":247,"ev":[[5.1,"located","7:57",0]],"red":[],"nw":123,"end":"track 7:65/0","home":""}
+{"id":"plain qalun 23.23-28","v":"old","kind":"plain","mk":{},"sec":134,"ev":[[3.6,"located","23:23",0]],"red":[],"nw":104,"end":"track 23:29/0","home":""}
+{"id":"plain qalun 23.23-28","v":"new","kind":"plain","mk":{},"sec":134,"ev":[[3.6,"located","23:23",0]],"red":[],"nw":104,"end":"track 23:29/0","home":""}
+{"id":"move 1 114","v":"old","kind":"move","mk":{"slip":17.9},"sec":46,"ev":[[3.6,"located","112:1",0],[31.9,"lost","",null],[33.8,"located","78:1",5]],"red":[],"nw":26,"end":"track 78:5/0","home":""}
+{"id":"move 1 114","v":"new","kind":"move","mk":{"slip":17.9},"sec":46,"ev":[[3.6,"located","112:1",0],[31.9,"lost","",null],[33.8,"located","78:1",5]],"red":[],"nw":26,"end":"track 78:5/0","home":""}
+DONE 401
+{"id":"plain 27.7-16","v":"old","kind":"plain","mk":{},"sec":312,"ev":[[5.1,"located","27:7",0]],"red":[],"nw":137,"end":"track 27:17/0","home":""}
+{"id":"plain 27.7-16","v":"new","kind":"plain","mk":{},"sec":312,"ev":[[5.1,"located","27:7",0]],"red":[],"nw":137,"end":"track 27:17/0","home":""}
+{"id":"move 0 36","v":"old","kind":"move","mk":{"slip":44.4},"sec":77,"ev":[[5.7,"located","7:59",0],[47.1,"lost","",null],[48.6,"located","0:2",0],[50,"search","",null],[57.4,"located","36:1",0]],"red":[],"nw":29,"end":"track 36:5/0","home":""}
+{"id":"move 0 36","v":"new","kind":"move","mk":{"slip":44.4},"sec":77,"ev":[[5.7,"located","7:59",0],[47.1,"lost","",null],[48.6,"located","0:2",0],[50,"search","",null],[57.4,"located","36:1",0]],"red":[],"nw":29,"end":"track 36:5/0","home":""}
+DONE 612
