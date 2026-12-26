@@ -1,0 +1,35 @@
+
+===== qalun salah
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":3}} {"ready":true,"worker":true,"live":true,"heard":58.88,"back":3.712,"at":"track 5242","net":false,"open":0.728,"mem":128253952,"riw":"qalun"} 0.04571741915792569
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":5}} {"ready":true,"worker":true,"live":true,"heard":60.8,"back":0.512,"at":"track 5242","net":false,"open":0.728,"mem":128253952,"riw":"qalun"} 0.0416587389551014
+  ok   prompted 
+  ok   prompted in 67:3 
+  ok   at word 6 {"t":96280,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3081,"ok":true,"x":{"t0":55.599999999999994,"t1":60.599999999999994}}
+errs {"1:1":[],"1:2":[],"1:3":[],"1:4":[],"1:5":[],"1:6":[],"1:7":[],"67:1":[],"67:2":["y riwaya «وَهُوَ» >"],"67:3":["R letter «تَفَـٰوُتٍۢ» وُ>بُ"]}
+  FAIL no false red ["67:3 R letter «تَفَـٰوُتٍۢ» وُ>بُ"]
+  ok   the light is back 
+{"t":15396,"e":"ME says","k":"1:1","a":null,"b":null}
+{"t":19431,"e":"ME says","k":"1:2","a":null,"b":null}
+{"t":24431,"e":"ME says","k":"1:3","a":null,"b":null}
+{"t":28151,"e":"ME says","k":"1:4","a":null,"b":null}
+{"t":31871,"e":"ME says","k":"1:5","a":null,"b":null}
+{"t":37473,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":42111,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":57755,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":65866,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":76580,"e":"prompt","ai":5242,"w":5,"w1":7,"q":3615,"ok":true,"x":{"t0":31.3,"t1":35.24}}
+{"t":76580,"e":"sound","x":"67:2","t0":31.3,"t1":35.24}
+{"t":80580,"e":"said","ok":true}
+{"t":81106,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":85522,"e":"ME says","k":"67:3","a":0,"b":5}
+{"t":96280,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3081,"ok":true,"x":{"t0":55.599999999999994,"t1":60.599999999999994}}
+{"t":96280,"e":"sound","x":"67:3","t0":55.599999999999994,"t1":60.599999999999994}
+{"t":101340,"e":"said","ok":true}
+{"t":101742,"e":"ME says","k":"67:3","a":6,"b":null}
+{"t":117079,"e":"prompt","ai":5244,"w":0,"w1":2,"q":4280,"ok":true,"x":{"t0":73.75,"t1":77.37}}
+{"t":117080,"e":"sound","x":"67:4","t0":73.75,"t1":77.37}
+{"t":120060,"e":"said","ok":null}
+  ok   never two sounds at once []
+took 121 s
+
+FAILED: 1
