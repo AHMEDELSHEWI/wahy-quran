@@ -1,0 +1,77 @@
+
+===== hafs salah
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":4}} {"ready":true,"worker":true,"live":true,"heard":64,"back":0.256,"at":"track 5242","net":false,"open":0.5705999999999986,"mem":132644864,"riw":"hafs"} 0.04115383264901953
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":5}} {"ready":true,"worker":true,"live":true,"heard":65.92,"back":0.256,"at":"track 5242","net":false,"open":0.5705999999999986,"mem":132644864,"riw":"hafs"} 0.039787526821992346
+  ok   prompted 
+  ok   prompted in 67:3 
+  ok   at word 6 {"t":98937,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3056,"ok":true,"x":{"t0":11.46,"t1":16.76}}
+errs {"1:1":[],"1:2":[],"1:3":[],"1:4":[],"1:5":[],"1:6":[],"1:7":[],"67:1":[],"67:2":[],"67:3":[]}
+  ok   no false red []
+  ok   the light is back 
+{"t":12569,"e":"ME says","k":"1:1","a":null,"b":null}
+{"t":17869,"e":"ME says","k":"1:2","a":null,"b":null}
+{"t":23755,"e":"ME says","k":"1:3","a":null,"b":null}
+{"t":28389,"e":"ME says","k":"1:4","a":null,"b":null}
+{"t":32869,"e":"ME says","k":"1:5","a":null,"b":null}
+{"t":39388,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":44749,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":59609,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":69419,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":78337,"e":"prompt","ai":5242,"w":5,"w1":7,"q":3099,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":78338,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":82418,"e":"said","ok":true}
+{"t":82920,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":88083,"e":"ME says","k":"67:3","a":0,"b":5}
+{"t":98937,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3056,"ok":true,"x":{"t0":11.46,"t1":16.76}}
+{"t":98937,"e":"sound","x":"67:3","t0":11.46,"t1":16.76}
+{"t":104297,"e":"said","ok":true}
+{"t":104724,"e":"ME says","k":"67:3","a":6,"b":null}
+{"t":118737,"e":"prompt","ai":5244,"w":0,"w1":2,"q":3020,"ok":true,"x":{"t0":0.38,"t1":4.02}}
+{"t":118737,"e":"sound","x":"67:4","t0":0.38,"t1":4.02}
+{"t":122437,"e":"said","ok":true}
+  ok   never two sounds at once []
+took 124 s
+
+===== hafs whole
+turn 112:1 112:2 
+turn 112:3 112:4 
+turn 112:1 112:2 112:3 112:4 whole, he goes on after the opening
+  ok   done by itself 
+errs {"112:1":[],"112:2":[],"112:3":[],"112:4":[]}
+  ok   no false red []
+{"t":3476,"e":"sound","x":"112:1","t0":0,"t1":null}
+{"t":9429,"e":"sound","x":"112:2","t0":0,"t1":null}
+{"t":14579,"e":"said","ok":true}
+{"t":15104,"e":"ME says","k":"112:1","a":null,"b":null}
+{"t":18397,"e":"ME says","k":"112:2","a":null,"b":null}
+{"t":21696,"e":"sound","x":"112:3","t0":0,"t1":null}
+{"t":27773,"e":"sound","x":"112:4","t0":0,"t1":null}
+{"t":35988,"e":"said","ok":true}
+{"t":36590,"e":"ME says","k":"112:3","a":null,"b":null}
+{"t":40030,"e":"ME says","k":"112:4","a":null,"b":null}
+{"t":45405,"e":"sound","x":"112:1","t0":0.72,"t1":3.82}
+{"t":48595,"e":"said","ok":true}
+{"t":49192,"e":"ME says","k":"112:1","a":3,"b":null}
+{"t":50397,"e":"ME says","k":"112:2","a":null,"b":null}
+{"t":53072,"e":"ME says","k":"112:3","a":null,"b":null}
+{"t":56550,"e":"ME says","k":"112:4","a":null,"b":null}
+{"t":61919,"e":"done"}
+  ok   never two sounds at once []
+took 65 s
+
+===== hafs after
+  ok   prompted 
+errs {"67:1":[],"67:2":["y insert «أَيُّكُمْ» >ا"],"67:3":[]}
+  ok   words the sheikh said and he passed over: not red []
+  ok   67:2 not memorised, 67:3 is [1,3]
+{"t":6026,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":15582,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":26506,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5000,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":26507,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":30587,"e":"said","ok":true}
+{"t":31498,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":36720,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 60 s
+
+FAILED: 0
