@@ -525,6 +525,17 @@
     let q = 1; if (ADAPT) { const v = Array.from(A.conf).filter(x => x > 0).sort((a, b) => a - b); q = v.length ? v[v.length >> 1] : 1; }
     const poor = ADAPT && q < 0.55;
     let HA = null;
+    // what the letters say and the time does not bear out, or what the model is known to write for a right sound: check, not wrong. Set on 87,000 words of approved sheikhs against
+    // slips planted in the same sound (g5, Dec 26; the figures are the false reds let go, and of the planted slips of that kind the part that is now shown for checking only)
+    const gOf = i => groups.findIndex((g, j) => gStart[j] <= i && i < gStart[j + 1]), est1 = k => k < 0 || !(pace > 0) ? 0 : dur(k) / pace;
+    const red4 = (e, idx) => { const x = e.exp || '', g = e.got || ''; if (e.op === 'insert') { const n = errs.find(f => f !== e && f.g === e.g && f.op === 'replace'); return /^و/.test(g) && !!n && /^يي?ِ$/.test(n.exp) && /^ۦ/.test(n.got); }   // «سُيِّرَتْ» written «سُوِير…»
+      if (/^[قطبجد]+ڇ$/.test(x) && g === x.slice(0, -1) + 'َ') return est1(gOf(idx[0])) >= 1.25;   // the echo of a qalqalah is longer than a short vowel: 39 of 51, and 36 % of the planted
+      if (/^۾/.test(x) && /^مم/.test(g)) return true;                                            // lips closed on the hidden meem, with its ghunnah: many teachers read it so
+      if (e.op === 'replace' && LONGV.test(g) && /^[ويغ]/.test(x)) return true;                  // «يَقُولُ» after a vowel, written as one long vowel (25)
+      if (/^ب/.test(x) && /^ض/.test(g)) return true;                                              // «يَرْبُوا۟» 30:39: with 10 sheikhs of 20
+      if (e.op === 'delete' && /^(اا|ۥۥ|ۦۦ)$/.test(x)) { const k = gOf(idx[0]); return k > 0 && !/^ء/.test(groups[k - 1]) && est1(k - 1) + est1(k) >= 2.3; }   // the letter and its madd lasted well over a short vowel: it was held (27 of 38, and 4 %)
+      if (e.kind === 'madd' && e.op !== 'delete' && x.length >= 4 && g.length < x.length) return est1(gOf(idx[0])) >= CAL.m4.yellow;   // long by its time
+      return false; };
     for (let ei = 0; ei < errs.length; ei++) { const e = errs[ei];
       if (e.kind === 'insert' && (e.uth[0] <= 0 || e.uth[0] >= ay.u.length - 1)) continue; // isti'adha, basmala or the next ayah
       const idx = []; for (let i = 0; i < map.length; i++) if (map[i] >= e.uth[0] && map[i] < e.uth[1]) idx.push(i);
@@ -540,6 +551,7 @@
       let red = m >= b[0] && !e.addSh && !e.brief && (!e.pair || m >= b[0] + 7);   // two neighbouring changes that only weigh enough together: with an echo or a fan the model makes such pairs up, so check, not wrong (listen lab, Dec 23)
       // the thaa that ends its word («ٱلْغَيْظِ ۖ» 67:8) is written by the model as a daad with most of the approved sheikhs who stop on it (Dec 25: 13 of 20 recordings): check, not wrong
       if (red && e.kind === 'letter' && /^ظ/.test(e.exp || '') && /^ض/.test(e.got || '') && /^[^\u0621-\u064A]*( |$)/.test(ay.u.slice(e.uth[0] + 1))) red = false;
+      if (red && red4(e, idx)) red = false;
       // a strong, whistled saad (al-Sufi's) is heard by the model as sheen; a learner rarely says sheen for saad or seen, so: check, not wrong
       if ((e.kind === 'tajweed' || e.kind === 'letter') && /[صس]/.test(e.exp || '') && /ش/.test(e.got || '') && !/ش/.test(e.exp || '')) red = false;
       if (e.kind === 'madd' && pace > 0 && idx.length) {
