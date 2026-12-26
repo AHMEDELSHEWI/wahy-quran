@@ -426,7 +426,7 @@ function tsBar(html){ style(); let el=document.getElementById('tsbar'); if(!el){
   el.hidden=false; el.innerHTML=html; }
 function startTest(Q,o){ const c=C(); TS={Q,o,i:-1,res:[],t:Date.now(),peek:0,hid:!c.hidden()}; if(TS.hid) c.toggleHide(); nextQ(); }
 function scoreQ(end){ const c=C(); if(!TS||TS.i<0) return; const ai=TS.Q[TS.i], E=c.lastErrs(); let red=0, yel=0, said=0;
-  for(let j=0;j<TS.o.l;j++){ const a=c.ayat()[ai+j]; const e=E[a.s+':'+a.a]; if(e){ said++; for(const x of e){ if(x.sev==='red') red++; else yel++; } } }
+  for(let j=0;j<TS.o.l;j++){ const a=c.ayat()[ai+j]; const e=E[a.s+':'+a.a]; if(e&&!e.some(x=>x.ayah)){ said++; for(const x of e){ if(x.sev==='red') red++; else yel++; } } }
   if(end&&!said&&!TS.peek) return;   // he ended the test at a question he had not begun: it is not one of those he is marked on
   TS.res.push({ai,red,yel,said,peek:TS.peek}); TS.peek=0; }
 async function nextQ(){ const c=C(); if(!TS||TS.wait) return; if(TS.i>=0&&c.looks){ TS.wait=1; await c.looks(); if(!TS) return; TS.wait=0; } scoreQ(); TS.i++; if(TS.i>=TS.Q.length) return endTest();

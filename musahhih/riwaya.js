@@ -354,8 +354,10 @@ window.RiwX = (() => {
     for (const L of R.values()) { if (L.length < 3) continue; one = true; L.sort((x, y) => x.uth[0] - y.uth[0]); const w0 = wordIdx(ay.u, L[0].uth[0]), w1 = wordIdx(ay.u, L[L.length - 1].uth[0]), n = L.filter(e => e.sev === 'red').length;
       out.push({ ...L.find(e => e.sev === 'red') || L[0], uth: [W[w0][0], W[w1][1]], kind: 'delete', exp: L[0].exp, got: '', rules: [], words: w1 - w0 + 1, sev: n >= L.length / 3 || n + L.filter(e => e.nil).length >= Math.max(4, L.length / 2) || L.some(e => e.early) ? 'red' : 'yellow' }); }
     if (!one) return errs; out.sort((x, y) => (x.uth ? x.uth[0] : 0) - (y.uth ? y.uth[0] : 0)); out.tm = errs.tm; out.quality = errs.quality; return out; }
-  function adjust(ay, errs, full) { if (!ay) return errs; const K = errs.filter(e => e.words); if (!K.length) return full ? whole(ay, adjust1(ay, errs, full)) : adjust1(ay, errs, full);
-    const x = errs.filter(e => !e.words); x.tm = errs.tm; x.quality = errs.quality; const o = whole(ay, adjust1(ay, x, full)), tm = o.tm, q = o.quality, r = o.concat(K).sort((a, b) => (a.uth ? a.uth[0] : 0) - (b.uth ? b.uth[0] : 0)); r.tm = tm; r.quality = q; return r; }
+  // nothing is said of how he read a word that he left out (its madd, its sakt, «as Hafs reads it»)
+  function unsaid(r) { const K = r.filter(e => e.words); if (!K.length) return r; const o = r.filter(e => e.words || !e.uth || e.sev === 'red' || !K.some(k => e.uth[0] >= k.uth[0] && e.uth[1] <= k.uth[1])); o.tm = r.tm; o.quality = r.quality; return o; }
+  function adjust(ay, errs, full) { if (!ay) return errs; if (errs.some(e => e.ayah)) { ay.riwOk = []; return errs; } const K = errs.filter(e => e.words); if (!K.length) return full ? unsaid(whole(ay, adjust1(ay, errs, full))) : adjust1(ay, errs, full);
+    const x = errs.filter(e => !e.words); x.tm = errs.tm; x.quality = errs.quality; const o = whole(ay, adjust1(ay, x, full)), tm = o.tm, q = o.quality, r = o.concat(K).sort((a, b) => (a.uth ? a.uth[0] : 0) - (b.uth ? b.uth[0] : 0)); r.tm = tm; r.quality = q; return unsaid(r); }
   function adjust1(ay, errs, full) {
     if (!ay) return errs;
     { const own = e => { if (!e.uth) return false; const W0 = wordAt(words(ay.u), e.uth[0]), w = W0 ? ay.u.slice(W0[0], W0[1]) : '';
@@ -475,7 +477,7 @@ window.RiwX = (() => {
     if (TS.key !== curKey || Date.now() - TS.t > 30 * 60000) tahrirReset(); TS.key = curKey; TS.t = Date.now();
     const k0 = ay.s + ':' + ay.a, start = []; { let s0 = 0; for (const g of tm.groups) { start.push(s0); s0 += g.length; } }
     const rec = { i: TS.seen.has(k0) ? TS.seen.get(k0).i : TS.seen.size, nat: [], ref: {}, obs: [] };
-    for (const t of Engine.timedLengths(ay, tm, true)) { if (t.last || t.kind !== 'madd') continue; const id = t.rule[0];
+    for (const t of Engine.timedLengths(ay, tm, true)) { if (t.last || t.kind !== 'madd' || tm.gone && tm.gone.L.some(r => t.k >= r.g0 - 1 && t.k <= r.g1)) continue; /* a madd of words he left out has no length */ const id = t.rule[0];
       if (id === 1) { rec.nat.push(t.est); continue; }
       for (const [cat, c] of Object.entries(C)) {
         if (c.rule && c.rule.includes(id)) { const a = start[t.k], b = a + tm.groups[t.k].length, uth = [tm.m[a], tm.m[b - 1] + 1];

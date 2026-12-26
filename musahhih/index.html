@@ -975,11 +975,11 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
   function ayah(a,errs){ if(!on()||!a||a.s===0) return; watch(a,a.u.length); const p=pageOf(a); if(cur&&cur.p!==p) finish(); if(!cur){ cur={p,ay:new Set(),red:0,yel:0,hint:PH[p]||0,warn:0,t:Date.now()}; delete PH[p]; }
     const k=a.s+':'+a.a; if(cur.ay.has(k)) return; cur.ay.add(k); for(const e of errs){ if(e.sev==='red') cur.red++; else cur.yel++; } }
   // one measure everywhere, the share of the words read without a mistake: counted on what was shown, not on what the judge said before the rawi's own readings were set right
-  function stat(ay){ let n=0, bad=0, red=0, yel=0; for(const k of ay){ const a=idx[k]; if(!a||a.s===0) continue; const c=!(k in lastErrs)&&Nat.card(k), E=c?c.errs:lastErrs[k]||[], R=E.filter(e=>e.sev==='red'); n+=a.u.split(' ').length; red+=R.length; yel+=E.length-R.length; bad+=new Set(R.map(e=>e.uth?wordOfChar(a,e.uth[0]):-1)).size; } return {n,red,yel,pct:pct10(n,bad)}; }
+  function stat(ay){ let n=0, bad=0, red=0, yel=0; for(const k of ay){ const a=idx[k]; if(!a||a.s===0) continue; const c=!(k in lastErrs)&&Nat.card(k), E=c?c.errs:lastErrs[k]||[], R=E.filter(e=>e.sev==='red'); n+=a.u.split(' ').length; red+=R.length; yel+=E.length-R.length; bad+=badW(a,R); } return {n,red,yel,pct:pct10(n,bad)}; }
   // «أصبتُ»: the page's percentage of this recitation is counted again
   function redo(p){ const H=load(), L=H[p]||[], z=L[L.length-1]; if(!z||z.s!==SESS||!LAST[p]) return; const st=stat(LAST[p]); if(!st.n) return; Object.assign(z,{pct:st.pct,red:st.red,yel:st.yel}); save(H); }
   function finish(){ if(!live) for(const p in PH) delete PH[p]; box(''); const c=cur; cur=null; warned.clear(); pend=[]; if(!c||!c.ay.size) return;
-    for(const a of ayahsOfPage(c.p)){ const k=a.s+':'+a.a, x=!(k in lastErrs)&&Nat.card(k); if(x&&x.hid&&x.upto==null) c.ay.add(k); }   /* he stopped in the middle of the page and went on: what he said of it from memory before he stopped is of the same recitation */
+    for(const a of ayahsOfPage(c.p)){ const k=a.s+':'+a.a, x=!(k in lastErrs)&&Nat.card(k); if(x&&x.hid&&x.upto==null||(lastErrs[k]||[]).some(e=>e.ayah)) c.ay.add(k); }   /* an ayah he passed over is of the page too, and he stopped in the middle of the page and went on: what he said of it from memory before he stopped is of the same recitation */
     LAST[c.p]=c.ay; const st=stat(c.ay); if(st.n&&Himma.det()){ const all=ayahsOfPage(c.p).filter(a=>a.s>0).length, H=load(); H[c.p]=PScore.join(H[c.p]||[],{t:Date.now(),pct:st.pct,n:c.ay.size,of:all,red:st.red,yel:st.yel,hint:c.hint,s:SESS},8,x=>PScore.most(x.n,x.of)); save(H); } if(c.hint) Nat.hint(c.hint); }
   document.addEventListener('click',e=>{ const x=e.target.closest&&e.target.closest('[data-tasx]'); if(!x) return;
     if(x.dataset.tasx==='1'&&shown){ if(cur) cur.hint++; warned.set(shown.ai+':'+shown.r.other+':'+shown.r.here[1],2); box(compare(shown.a,shown.r)); }
@@ -2493,11 +2493,13 @@ const SHOWN={}; let CARDN=0;
 // a share is never rounded up: ١٠٠٪ is said only where nothing was wrong
 const pct10=(n,bad)=>n?Math.max(0,Math.floor((1-bad/n)*1000+1e-6)/10):null;
 // all: with what he recited of it a moment before, when he stopped and went on (Nat joins the two in one result)
-function pageStat(p,all){ let n=0, bad=0, red=0, yel=0;
+// the words that a percentage takes off: every word of a stretch left out, though it is one mistake
+const badW=(a,E)=>{ const S=new Set(); for(const e of E) if(e.sev==='red'){ const w=e.uth?wordOfChar(a,e.uth[0]):-1; for(let i=0;i<(e.words||1);i++) S.add(w+i); } return S.size; };
+function pageStat(p,all){ let n=0, bad=0, red=0, yel=0, lost=0;
   for(const a of ayahsOfPage(p)){ if(a.s===0) continue; const k=a.s+':'+a.a, c=all&&!(k in lastErrs)&&Nat.card(k); if(!(k in lastErrs)&&!c) continue; const errs=c?c.errs:lastErrs[k]||[], W=a.u.split(' ').length;
     const dn=c?c.upto:doneUpto[k]; n+= dn ? Math.min(W,wordOfChar(a,dn)+1) : W;
-    const bw=new Set(); for(const e of errs){ if(e.sev==='red'){ red++; bw.add(e.uth?wordOfChar(a,e.uth[0]):'x'+bw.size); } else yel++; } bad+=bw.size; }
-  return {n,bad,red,yel,pct:pct10(n,bad)}; }
+    const bw=new Set(); for(const e of errs){ if(e.sev==='red'){ red++; bw.add(e.uth?wordOfChar(a,e.uth[0]):'x'+bw.size); } else yel++; } bad+=bw.size; lost+=badW(a,errs); }
+  return {n,bad,red,yel,pct:pct10(n,lost)}; }
 let HUDLAST='';
 function hud(){ const el=$('hud'); if(!el||!D) return; const st=pageStat(page); if(!st.n){ el.hidden=true; HUDLAST=''; return; }
   el.hidden=false; el.className='hud'+(st.pct<90?' low':st.pct<97?' mid':'');
