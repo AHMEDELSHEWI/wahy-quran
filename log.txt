@@ -1,0 +1,27 @@
+## warsh
+{
+ "N": {
+  "panel": 53,
+  "panel places": 352,
+  "listen": 53,
+  "search": 52,
+  "ponder": 4,
+  "topics": 6,
+  "pages": 14
+ },
+ "bad": []
+}
+## bazzi
+{
+ "N": {
+  "panel": 53,
+  "panel places": 306,
+  "listen": 53,
+  "search": 52,
+  "ponder": 2,
+  "topics": 6,
+  "pages": 14
+ },
+ "bad": []
+}
+errors 
