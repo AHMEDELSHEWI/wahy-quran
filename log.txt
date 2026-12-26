@@ -1,0 +1,19 @@
+items 11 model 1
+{"id":"fork hafs Husary 7:65>7:73","v":"old","kind":"fork","mk":{"slip":50.9},"sec":144,"ev":[[5.1,"located","7:64",0],[59.4,"lost","",null],[61.2,"located","7:73",53]],"red":[],"nw":73,"end":"track 7:75/0","home":""}
+{"id":"fork hafs Husary 7:65>7:73","v":"new","kind":"fork","mk":{"slip":50.9},"sec":144,"ev":[[5.1,"located","7:64",0],[59.4,"lost","",null],[61.2,"stray","7:65",51,"w15","7:73","kin"],[97.8,"strayAt","7:65",null,"7:73"]],"red":["7:65p ۥ tajweed ۥۥۥۥ>قَ","7:65p أَ letter ءَ>دڇ","7:65p فَ letter فَ>جَ"],"nw":29,"end":"search 7:65/51","home":"7:65/51"}
+{"id":"fork hafs Ayman_ 7:59>23:23","v":"old","kind":"fork","mk":{"slip":56.6},"sec":120,"ev":[[4.5,"located","7:58",0],[59.9,"lost","",null],[61.4,"located","7:65",44],[74.4,"lost","",null],[78.7,"located","23:24",21]],"red":["23:24 قَ delete قَ>","23:24 و delete و>","23:24 مِ delete مِ>"],"nw":58,"end":"track 23:25/0","home":""}
+{"id":"fork hafs Ayman_ 7:59>23:23","v":"new","kind":"fork","mk":{"slip":56.6},"sec":120,"ev":[[4.5,"located","7:58",0],[59.9,"lost","",null],[61.4,"stray","7:59",47,"w14","7:65","kin"],[62.8,"strayAt","7:59",null,"7:65"],[70.1,"strayAt","7:59",null,"11:27"],[71.2,"strayAt","7:59",null,"21:52"],[73.3,"strayAt","7:59",null,"23:24"],[86.1,"strayAt","7:59",null,"5:1"],[86.8,"strayAt","7:59",null,"23:24"]],"red":[],"nw":37,"end":"search 7:59/52","home":"7:59/47"}
+{"id":"fork warsh 17 7:14>15:36","v":"old","kind":"fork","mk":{"slip":15.2},"sec":43,"ev":[[2.8,"located","7:13",0],[38.6,"lost","",null]],"red":["7:14  insert >رَ","7:14  insert >ببِ","7:14  insert >فَ","7:15  insert >فَ"],"nw":22,"end":"search 7:16/0","home":""}
+{"id":"fork warsh 17 7:14>15:36","v":"new","kind":"fork","mk":{"slip":15.2},"sec":43,"ev":[[2.8,"located","7:13",0],[38.6,"lost","",null],[40,"stray","7:16",0,"w1","15:38","kin"]],"red":["7:14  insert >رَ","7:14  insert >ببِ","7:14  insert >فَ","7:15  insert >فَ"],"nw":22,"end":"search 7:16/0","home":"7:16/0"}
+{"id":"fork shuba 33 7:14>15:36","v":"old","kind":"fork","mk":{"slip":17.6},"sec":42,"ev":[[3.6,"located","7:13",0],[39.2,"lost","",null]],"red":["7:14  insert >رَ","7:14  insert >ببِ","7:14  insert >فَ","7:15  insert >فَ"],"nw":22,"end":"search 7:16/0","home":""}
+{"id":"fork shuba 33 7:14>15:36","v":"new","kind":"fork","mk":{"slip":17.6},"sec":42,"ev":[[3.6,"located","7:13",0],[39.2,"lost","",null],[40.6,"stray","7:16",0,"w1","15:38","kin"]],"red":["7:14  insert >رَ","7:14  insert >ببِ","7:14  insert >فَ","7:15  insert >فَ"],"nw":22,"end":"search 7:16/0","home":"7:16/0"}
+{"id":"fork rnd 78:24>44:56","v":"old","kind":"fork","mk":{"slip":13.3},"sec":40,"ev":[[5.1,"located","78:23",0],[17.7,"lost","",null],[19,"located","44:56",8]],"red":["44:56  insert >اا","44:56  insert >بِ"],"nw":20,"end":"track 44:58/0","home":""}
+{"id":"fork rnd 78:24>44:56","v":"new","kind":"fork","mk":{"slip":13.3},"sec":40,"ev":[[5.1,"located","78:23",0],[17.7,"lost","",null],[19,"stray","78:24",15,"w5","44:56","kin"],[27.8,"strayAt","78:24",null,"44:56"]],"red":["78:24p دً letter دَ>مَ"],"nw":9,"end":"search 78:24/15","home":"78:24/15"}
+{"id":"fork rnd 22:46>12:109","v":"old","kind":"fork","mk":{"slip":37.6},"sec":111,"ev":[[6.4,"located","22:45",0],[41.6,"lost","",null],[52.5,"located","12:109",53]],"red":[],"nw":62,"end":"track 12:111/0","home":""}
+{"id":"fork rnd 22:46>12:109","v":"new","kind":"fork","mk":{"slip":37.6},"sec":111,"ev":[[6.4,"located","22:45",0],[41.6,"lost","",null],[43,"stray","22:46",14,"w5","12:109","kin"],[67.3,"strayAt","22:46",null,"12:109"]],"red":[],"nw":37,"end":"search 22:46/14","home":"22:46/14"}
+TIME fork rnd 6:31>10:45
+TIME plain 77.1-28
+TIME plain 38.67-85
+TIME plain shuba 2.47-51
+TIME move 1 36
+DONE 873
