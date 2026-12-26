@@ -1,0 +1,14 @@
+items 4 model 2
+{"id":"plain 15.28-42","v":"new","kind":"plain","mk":{},"sec":196,"ev":[[5.7,"located","15:28",0]],"red":[],"nw":106,"end":"track 15:43/0","home":""}
+{"id":"plain 10.71-76","v":"new","kind":"plain","mk":{},"sec":221,"ev":[[6.4,"located","10:71",0]],"red":[],"nw":112,"end":"track 10:77/0","home":""}
+TIME plain shuba 23.23-28
+TIME move 1 18
+DONE 516
+items 4 model 2
+{"id":"plain 2.45-52","v":"new","kind":"plain","mk":{},"sec":210,"ev":[[5.1,"located","2:45",0]],"red":[],"nw":94,"end":"track 2:53/0","home":""}
+items 4 model 2
+{"id":"plain 26.105-125","v":"new","kind":"plain","mk":{},"sec":144,"ev":[[3.6,"located","26:105",0]],"red":[],"nw":118,"end":"track 26:126/0","home":""}
+{"id":"plain 28.29-34","v":"new","kind":"plain","mk":{},"sec":145,"ev":[[3.6,"located","28:29",0]],"red":[],"nw":113,"end":"track 28:35/0","home":""}
+{"id":"again 0 7.59","v":"new","kind":"again","mk":{},"sec":153,"ev":[[5.1,"located","7:58",0],[72.5,"lost","",null],[74,"located","7:58",0]],"red":[],"nw":83,"end":"track 7:61/0","home":""}
+TIME again 2 7.59
+DONE 533
