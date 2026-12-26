@@ -1,0 +1,8 @@
+old kept after 1757 shell-v993
+ok   old has none 
+ok   new kept after 37 "shell-v994"
+ok   page kept 
+strip: الجديد: صار في «التدبر» معنى كل قراءة من القراءات العشر، بأسماء قرائها ورموزهم.
+ok   without internet 245 "معاني القراءات في هذه الكلمة\nمَٰلِكِ\nعاصم (ن)، الكسائي (ر)، يعقوب (ظ)، خلف العاشر\nأي: الذي يملك يوم الجزاء وما فيه، ولا يملك أحد يومئذ لأحد شيئًا.\nمَلِكِ\nنافع (أ)، ابن كثير (د)، أبو عمرو (ح)، ابن عامر (ك)، حمزة (ف)، أبو جعفر (ث)\nأي: صاحب المُلك والسلطان في يوم الجزاء، كما قال: «لمن الملك اليوم»، فينفرد به وحده.\n«حجة القراءات» لابن زنجلة ص ٧٨، ٧٩؛ «معاني القراءات» للأزهري ج ١ ص ١٠٩\nرموز القراء ومصادر المعاني"
+errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8098/musahhih/') with script ('http://127.0.0.1:8098/musahhih/sw.js'): An unknown error occurred when fetching the script.
+FAILED: 0
