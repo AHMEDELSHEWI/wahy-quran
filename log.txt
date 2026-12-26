@@ -1,0 +1,19 @@
+items 11 model 1
+{"id":"back hafs Minsha 7:13>15:34","v":"old","kind":"back","mk":{"slip":19.3,"back":33.7},"sec":56,"ev":[[4,"located","7:12",0],[26.5,"lost","",null],[38.4,"located","7:13",0]],"red":[],"nw":35,"end":"track 7:15/0","home":""}
+{"id":"back hafs Minsha 7:13>15:34","v":"new","kind":"back","mk":{"slip":19.3,"back":33.7},"sec":56,"ev":[[4,"located","7:12",0],[26.5,"lost","",null],[27.8,"stray","7:13",14,"w5","38:77","kin"],[28.7,"strayAt","7:13",null,"38:78"],[36,"located","7:13",0,"home"]],"red":["7:13p ه letter ه>خ","7:13p بِ letter بِ>رُ","7:13p طْ tajweed طڇ>جڇ","7:13p مَ letter مَ>ءِ"],"nw":48,"end":"track 7:15/0","home":""}
+{"id":"back hafs Ayman_ 7:16>15:39","v":"old","kind":"back","mk":{"slip":10.8,"back":39.5},"sec":85,"ev":[[5.7,"located","7:15",0],[20.8,"lost","",null],[22.2,"located","15:39",12],[44.1,"lost","",null],[45.5,"located","7:16",0],[61.5,"lost","",null],[62.9,"located","7:17",1]],"red":[],"nw":40,"end":"track 7:18/0","home":""}
+{"id":"back hafs Ayman_ 7:16>15:39","v":"new","kind":"back","mk":{"slip":10.8,"back":39.5},"sec":85,"ev":[[5.7,"located","7:15",0],[20.8,"lost","",null],[22.2,"stray","7:16",20,"w5","15:39","kin"],[30.8,"strayAt","7:16",null,"15:39"],[40.3,"strayAt","7:16",null,"15:40"],[42.6,"located","7:16",0,"home"],[61.5,"lost","",null],[62.9,"located","7:17",1]],"red":["7:16p  insert >رَ","7:16p فَ letter فَ>ببِ","7:16p أَ haraka ءَ>ءُ","7:16p قْ tajweed قڇ>زَ","7:16p عُ letter عُ>ييِ"],"nw":33,"end":"track 7:18/0","home":""}
+{"id":"back qalun 19 7:14>15:36","v":"old","kind":"back","mk":{"slip":15.7,"back":33.4},"sec":48,"ev":[[2.8,"located","7:13",0],[38.6,"lost","",null],[40,"located","7:14",0]],"red":["7:14  insert >رَ","7:14  insert >ببِ","7:14  insert >فَ","7:15  insert >فَ"],"nw":31,"end":"track 7:16/0","home":""}
+{"id":"back qalun 19 7:14>15:36","v":"new","kind":"back","mk":{"slip":15.7,"back":33.4},"sec":48,"ev":[[2.8,"located","7:13",0],[38.6,"lost","",null],[40,"located","7:14",0]],"red":["7:14  insert >رَ","7:14  insert >ببِ","7:14  insert >فَ","7:15  insert >فَ"],"nw":31,"end":"track 7:16/0","home":""}
+{"id":"back rnd 2:22>31:10","v":"old","kind":"back","mk":{"slip":45.7,"back":88},"sec":170,"ev":[[7.1,"located","2:21",0],[50.5,"lost","",null],[52,"located","31:10",77],[96.7,"lost","",null],[104,"located","2:22",38]],"red":[],"nw":95,"end":"track 2:24/0","home":""}
+{"id":"back rnd 2:22>31:10","v":"new","kind":"back","mk":{"slip":45.7,"back":88},"sec":170,"ev":[[7.1,"located","2:21",0],[50.5,"lost","",null],[52,"stray","2:22",42,"w12","31:10","kin"],[60.9,"strayAt","2:22",null,"31:10"],[102.7,"located","2:22",46,"home"]],"red":[],"nw":77,"end":"track 2:24/0","home":""}
+{"id":"back rnd 53:23>7:71","v":"old","kind":"back","mk":{"slip":26.6,"back":63.7},"sec":88,"ev":[[3.6,"located","53:22",0],[32,"lost","",null],[39.9,"located","7:71",81],[73,"lost","",null],[74.9,"located","53:23",53]],"red":[],"nw":71,"end":"track 53:25/0","home":""}
+{"id":"back rnd 53:23>7:71","v":"new","kind":"back","mk":{"slip":26.6,"back":63.7},"sec":88,"ev":[[3.6,"located","53:22",0],[32,"lost","",null],[33.4,"stray","53:23",53,"w15","7:71","kin"],[37.1,"strayAt","53:23",null,"7:71"],[64.8,"strayAt","53:23",null,"9:111"],[68.8,"located","53:23",45,"home"]],"red":["53:23p إِ letter ءِ>فَ"],"nw":58,"end":"track 53:25/0","home":""}
+{"id":"back rnd 32:5>70:4","v":"old","kind":"back","mk":{"slip":64.7,"back":77.6},"sec":101,"ev":[[4,"located","32:4",0],[78.3,"lost","",null],[81.2,"located","32:5",36]],"red":[],"nw":47,"end":"track 32:7/0","home":""}
+{"id":"back rnd 32:5>70:4","v":"new","kind":"back","mk":{"slip":64.7,"back":77.6},"sec":101,"ev":[[4,"located","32:4",0],[78.3,"lost","",null],[81.2,"located","32:5",36]],"red":[],"nw":47,"end":"track 32:7/0","home":""}
+TIME plain 15.28-42
+TIME plain 19.41-56
+TIME plain qalun 7.57-64
+TIME move 0 18
+TIME move 2 67
+DONE 961
