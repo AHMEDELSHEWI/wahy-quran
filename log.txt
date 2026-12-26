@@ -1,0 +1,113 @@
+
+===== hafs talqin
+  ok   turn 1 
+state {
+  wait: { from: 5241, ai: 5241 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5241, w: 0 }
+} أعِد ما سمعت
+after the wrong ayah {
+  wait: { from: 5241, ai: 5241 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5241, w: 0 }
+}
+  ok   still asked for 67:1 
+  ok   and prompted in 67:1 {"t":49552,"e":"prompt","ai":5241,"w":0,"w1":1,"q":5043,"ok":true,"x":{"t0":0.54,"t1":3.52}}
+  ok   on to 67:2 
+  ok   prompted after the half 
+  ok   at 67:2 word 5 {"t":97048,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5020,"ok":true,"x":{"t0":9.02,"t1":13}}
+{
+  wait: { from: 5242, ai: 5242 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5242, w: 0 }
+}
+  ok   on to 67:3 
+silence for 40 s {
+  wait: { from: 5243, ai: 5243 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 2,
+  bowed: false,
+  place: { ai: 5243, w: 0 }
+}
+errs {"67:3":[],"67:1":[],"67:2":[]}
+reds []
+  ok   text shown again 
+  ok   nothing memorised 
+  ok   bar gone 
+{"t":10193,"e":"sound","x":"67:1","t0":0,"t1":null}
+{"t":25364,"e":"said","ok":true}
+{"t":25991,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":49552,"e":"prompt","ai":5241,"w":0,"w1":1,"q":5043,"ok":true,"x":{"t0":0.54,"t1":3.52}}
+{"t":49553,"e":"sound","x":"67:1","t0":0.54,"t1":3.52}
+{"t":52593,"e":"said","ok":true}
+{"t":53207,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":63341,"e":"sound","x":"67:2","t0":0,"t1":null}
+{"t":85657,"e":"said","ok":true}
+{"t":86204,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":97048,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5020,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":97049,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":97081,"e":"ME press again while he speaks"}
+{"t":97089,"e":"said","ok":null}
+{"t":97141,"e":"sound","x":"67:2","t0":0,"t1":null}
+{"t":119480,"e":"said","ok":true}
+{"t":120094,"e":"ME says","k":"67:2","a":null,"b":null}
+{"t":134053,"e":"sound","x":"67:3","t0":0,"t1":null}
+{"t":166423,"e":"said","ok":true}
+{"t":171449,"e":"prompt","ai":5243,"w":0,"w1":3,"q":5022,"ok":true,"x":{"t0":0.26,"t1":7.46}}
+{"t":171449,"e":"sound","x":"67:3","t0":0.26,"t1":7.46}
+{"t":178749,"e":"said","ok":true}
+{"t":184149,"e":"prompt","ai":5243,"w":0,"w1":9,"q":5040,"ok":true,"x":{"t0":0.26,"t1":16.76}}
+{"t":184149,"e":"sound","x":"67:3","t0":0.26,"t1":16.76}
+{"t":200749,"e":"said","ok":true}
+  ok   never two sounds at once []
+took 208 s
+
+===== hafs cutoff
+  ok   it goes on: the microphone is back or the sheikh speaks {"wait":{"from":6221,"ai":6221},"MODE":"talqin","talking":0,"tries":0,"bowed":false,"place":{"ai":6221,"w":0}}
+errs {}
+{"t":4706,"e":"sound","x":"112:1","t0":0,"t1":null}
+{"t":6481,"e":"ME player stopped"}
+{"t":11445,"e":"said","ok":true}
+  ok   never two sounds at once []
+took 17 s
+
+===== hafs offline
+bar تعذَّر إحضار صوت القارئ. تأكَّد من الاتصال، ثم اضغط «أعد القارئ».
+أعد القارئ
+التالي
+إنهاء
+  ok   he is told that the sound could not be had {"t":"تعذَّر إحضار صوت القارئ. تأكَّد من الاتصال، ثم اضغط «أعد القارئ».\nأعد القارئ\nالتالي\nإنهاء","h":false}
+  ok   «أعد القارئ» brings him 
+errs {}
+{"t":2829,"e":"fail","m":"cut line"}
+{"t":2829,"e":"said","ok":false}
+{"t":6773,"e":"sound","x":"112:1","t0":0,"t1":null}
+{"t":6795,"e":"said","ok":null}
+  ok   never two sounds at once []
+took 8 s
+
+===== hafs midstop
+  ok   silent at once 
+  ok   hears again {"67:3":["y letter «تَرَىٰ» رَ>غَ"]}
+  ok   no prompt in an ordinary session 
+  ok   Back ended it 
+{"t":7917,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":17505,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":28929,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5072,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":28929,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":29569,"e":"said","ok":null}
+{"t":33152,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 63 s
+
+FAILED: 0
