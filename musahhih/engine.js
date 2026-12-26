@@ -761,6 +761,8 @@
       }
       return { ai: this.ai[best.pos], g: this.gi[best.pos], predStart: best.predStart, norm: best.norm, ambiguous: false };
     }
+    // does another place fit what was heard as well as the head of this ayah?
+    rival(q, k) { const p = this.first[k], m = this.fit(q, p, Math.min(this.sym.length, p + Math.ceil(q.length * 1.6) + 12), 16); return q.length < 8 || !m || this.raw(q).some(r => Math.abs(r.pos - p) > 12 && r.score > m.score - 2); }
     // every place the heard symbols may be from, each with how well it fits
     raw(q) {
       const votes = new Map();
@@ -1061,6 +1063,7 @@
       if (this.mode === 'search') {
         if (!this.loc) return out;
         const q = this.loc.symbols(PG); let f = this.loc.find(q, this.prior, { startsOnly: this.expectStart });
+        if (this.expectStart === 2 && f && f.start && this.loc.rival(q, f.ai)) f = null;   // no basmala was heard: he may as well be in the middle of a surah, and nothing is shown until the sounds tell
         if (this.home && !this.expectStart) { const z = this.away(f, q, i => absOf(gT0(i)), i => absOf(gT1(i)), out); if (z === true) return out; if (z) f = z; }
         // letters held six counts each («الٓمٓصٓ») fill eight seconds by themselves: with few sounds heard, more of the time before is listened to,
         // else the opening of the surah had left the window before its place was known, and stayed hidden (his report Dec 24)
@@ -1104,7 +1107,7 @@
       // a surah ended, and what follows is not the basmala: the next surah's own beginning, or (after al-Fatiha above all) the beginning of another, looked for from its first sound
       if (this.ai === this.basm && this.basmFor != null && this.basmFor >= 0 && !final && PG.length >= 6 && al.matches < 0.5 * Math.min(PG.length, total)) { let R = []; for (let q = this.basmFor; this.ayat[q] && this.ayat[q].s === this.ayat[this.basmFor].s && R.length < PG.length + 6; q++) R = R.concat(this.info(q).G.slice(0, PG.length + 6 - R.length).map(g => g[0]));
         const a = alignPrefix(R, pred, true), fits = a.matches >= 5 && a.matches >= 0.7 * Math.max(a.k, PG.length - a.predStart) && a.matches >= al.matches + 2;
-        if (fits || PG.length >= 8) { out.events.push({ t: 'nobasmala' }); if (fits) { this.ai = this.basmFor; this.c = this.cc = 0; } else { this.mode = 'search'; this.expectStart = this.ayat[this.basmFor].s === 2; this.cand = null; out.mode = 'search'; } this.basmFor = null; if (this.ayS != null) this.f0 = Math.max(S.base, this.ayS); return out; } }
+        if (fits || PG.length >= 8) { out.events.push({ t: 'nobasmala' }); if (fits) { this.ai = this.basmFor; this.c = this.cc = 0; } else { this.mode = 'search'; this.expectStart = this.ayat[this.basmFor].s === 2 ? 2 : false; this.cand = null; out.mode = 'search'; } this.basmFor = null; if (this.ayS != null) this.f0 = Math.max(S.base, this.ayS); return out; } }
       if (skipB) { out.events.push({ t: 'nobasmala' }); if (this.basmFor >= 0) { this.ai = this.basmFor; this.c = this.cc = 0; } else { this.mode = 'search'; this.expectStart = false; this.cand = null; this.f0 += 0.4 * SR; out.mode = 'search'; } this.basmFor = null; return out; }
       const fit = al.matches / Math.max(1, used, al.k); let said = used < 7 || fit >= 0.5 ? this.said(al, ref, pred, I, gT0, gT1, endOut, absOf, final) : [];
       if (said.length) out.said = said; const again = !final && al.k > 3 && k <= this.c && fit >= 0.6;   // again: still reading words that were judged before
