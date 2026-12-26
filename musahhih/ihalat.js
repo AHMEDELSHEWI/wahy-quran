@@ -8,7 +8,7 @@
   const BOOKS={'adwa-al-bayan':'data/ihalat-adwa.json?v=3','tafsir-ibn-al-jawzi':'data/ihalat-zad.json?v=5','ar-tafseer-al-qurtubi':'data/ihalat-qurtubi.json?v=2'}, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), IDX={}, NM=[];
   const index=u=>IDX[u]||(IDX[u]=fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete IDX[u]; throw e; }));
   const names=async()=>{ if(!NM.length){ const d=await TafScan.data(); NM.push(...d.names); } return NM; };
-  const name=(s,a)=>NM[s-1]+' '+AR(a);
+  const name=(s,a)=>NM[s-1]+' '+AR(a)+(window.MushafCtx&&MushafCtx.hn?MushafCtx.hn(s,a):'');
   function css(){ if(document.getElementById('ihCss')) return; const c=document.createElement('style'); c.id='ihCss';
     c.textContent='.ihr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:rtl;margin:0 0 12px}.ihr>span{font-size:15px;color:#5d6b64}.ihr button,.ihx{font:inherit;font-size:16px;line-height:1.4;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:0}'
       +'.ihr button[aria-expanded=true]{background:#1d6b3a;border-color:#1d6b3a;color:#fff}.ihb{border-inline-start:3px solid #1d6b3a;padding-inline-start:10px;margin:0 0 16px;direction:rtl;scroll-margin-top:12px}'

@@ -191,7 +191,7 @@ function planForm(b,P0,onSave){ b.classList.remove('one'); const c=C(), names=c.
   b.innerHTML='<div class="hpf"><div class="small">اختر نموذجًا أو اكتب خطتك، وإذا فاتتك حصة رُتّب الجدول من جديد.</div>'
     +'<div class="chips tp"'+(P0.pre?' hidden':'')+'>'+TPL.map((t,i)=>'<button type="button" data-t="'+i+'">'+esc(t.name)+'</button>').join('')+'</div>'
     +'<label class="f">اسم الخطة<input type="search" id="hfN" value="'+esc(P0.name)+'" placeholder="مثلًا: حفظ جزء عمّ"></label>'
-    +'<label class="f">تاريخ البدء<input type="date" id="hfS" value="'+esc(P0.start||today())+'"></label>'
+    +'<label class="f">تاريخ البدء'+ArDate('hfS',P0.start||today())+'</label>'
     +'<label class="f">من سورة<select id="hfF">'+so(P0.from)+'</select></label><label class="f">إلى سورة<select id="hfT">'+so(P0.to)+'</select></label>'
     +'<label class="f w2">الاتجاه<select id="hfD"><option value="f"'+(P0.dir==='f'?' selected':'')+'>من أول النطاق إلى آخره</option><option value="b"'+(P0.dir==='b'?' selected':'')+'>من آخر سورة إلى أولها (كحفظ جزء عمّ من الناس)</option></select></label>'
     +'<label class="f">مقدار كل حصة بـ<select id="hfU"><option value="a"'+(P0.unit==='a'?' selected':'')+'>الآيات</option><option value="p"'+(P0.unit==='p'?' selected':'')+'>الصفحات</option></select></label><label class="f">المقدار<select id="hfA"></select></label>'
@@ -562,10 +562,10 @@ function ayahAround(u,t){ const W=String(u).split(/\s+/), r=Gharib.locate(u,t); 
 let onPage=null; function leavePage(){ if(!onPage) return; const {bar,x,was}=onPage; onPage=null; bar.remove(); if(window.Win) Win.gone(bar); const c=C(); if(c.getX&&c.getX()===x) c.setX(was); }
 function inMushaf(d,w,label){ const c=C(), a=c.ayat().find(x=>x.s===w.s&&x.a===w.a); if(!a) return; leavePage(); const r=Gharib.locate(a.u,w.t)||[-1,-1], was=c.getX?c.getX():null, x=(y,i)=>y===a&&i>=r[0]&&i<=r[1]?'lw':was?was(y,i):'';
   d.close(); c.select(a); c.setX(x);
-  const bar=document.createElement('div'); bar.className='fwbar'; bar.id='fwGhB'; bar.innerHTML='<span class="t">'+(c.hidden()?'النص مخفيّ، أظهره لترى الكلمة':esc(w.t)+'، الآية '+AR(w.a))+'</span><button type="button" style="padding:0 12px;background:var(--green);color:#fff;border-color:var(--green)">'+label+'</button><button type="button" aria-label="إغلاق">✕</button>'; document.body.appendChild(bar);
+  const bar=document.createElement('div'); bar.className='fwbar'; bar.id='fwGhB'; bar.innerHTML='<span class="t">'+(c.hidden()?'النص مخفيّ، أظهره لترى الكلمة':esc(w.t)+'، الآية '+AR(C().num(w)))+'</span><button type="button" style="padding:0 12px;background:var(--green);color:#fff;border-color:var(--green)">'+label+'</button><button type="button" aria-label="إغلاق">✕</button>'; document.body.appendChild(bar);
   const back=()=>{ leavePage(); show(d); }, B=bar.querySelectorAll('button'); B[0].onclick=back; B[1].onclick=leavePage; onPage={bar,x,was}; if(window.Win) Win.add(bar,back); }
 const bookBtn=(w,t)=>{ if(!window.TafScan||!TafScan.has('gh-'+w.b)) return ''; TafScan.ghName(w.b,'',w.s,w.a); return '<button type="button" class="'+(t?'sec':'gl')+'" data-ghb="'+w.b+'" data-gha="'+w.s+':'+w.a+'">'+(t||'الكتاب')+'</button>'; };
-const rowsOf=L=>L.map((w,i)=>'<div class="gwr"><b>'+esc(w.t)+'</b><div dir="rtl">'+esc(w.m)+'</div><div><button type="button" class="gl" data-pl="'+i+'" aria-label="الآية '+AR(w.a)+' في المصحف">الآية '+AR(w.a)+'</button>'+bookBtn(w)+'</div></div>').join('');
+const rowsOf=L=>L.map((w,i)=>'<div class="gwr"><b>'+esc(w.t)+'</b><div dir="rtl">'+esc(w.m)+'</div><div><button type="button" class="gl" data-pl="'+i+'" aria-label="الآية '+AR(C().num(w))+' في المصحف">الآية '+AR(C().num(w))+'</button>'+bookBtn(w)+'</div></div>').join('');
 
 async function openGharib(s){ leavePage(); const d=dialog('fwGh','معاني الكلمات'), b=d.querySelector('.bd'); show(d); const c=C(); b.onclick=null; delete b.dataset.lock;
   if(!window.Gharib){ b.innerHTML='<div class="small">لم يُحمَّل كتاب الغريب.</div>'; return; }
@@ -607,7 +607,7 @@ async function openGharib(s){ leavePage(); const d=dialog('fwGh','معاني ا�
     function one(){ if(qi>=Q.length) return end(); const w=Q[qi], re=qi>=N0; const near=[w.s===s?pool:[]].concat(NEAR[w.s]); const opts=shuffle([w.m].concat(Gharib.wrong(w,near).map(x=>x.m)));   // لا يصح من الخيارات إلا واحد (gharib.js: wrong)
       const ay=c.ayat().find(x=>x.s===w.s&&x.a===w.a);
       b.innerHTML='<div class="row ghT">'+back+'<div class="gp"><div class="bar"><i style="width:'+(qi/Q.length*100).toFixed(1)+'%"></i></div>'+(re?'إعادة ما أخطأت فيه':'السؤال '+AR(qi+1)+' من '+AR(N0)+(qi?'، أصبت في '+AR(score):''))+'</div></div><div class="card"><div class="small">ما معنى</div><div class="q" style="font-size:26px">'+esc(w.t)+'</div>'
-        +(ay?'<div class="gay">'+ayahAround(ay.u,w.t)+'</div>':'')+'<div class="small" dir="rtl">سورة '+esc(sname(w.s))+'، الآية '+AR(w.a)+'</div></div>'
+        +(ay?'<div class="gay">'+ayahAround(ay.u,w.t)+'</div>':'')+'<div class="small" dir="rtl">سورة '+esc(sname(w.s))+'، الآية '+AR(C().num(w))+'</div></div>'
         +opts.map((o,i)=>'<button class="opt" dir="rtl" data-o="'+i+'">'+esc(o)+'</button>').join('');
       on('#ghBk',home); d.scrollTop=0;
       b.onclick=e=>{ const t=e.target.closest('.opt'); if(!t||b.dataset.lock) return; b.dataset.lock=1; const good=opts[+t.dataset.o]===w.m, id=wk(w), z=gst(), L=new Set(z.ok[w.s]||[]);

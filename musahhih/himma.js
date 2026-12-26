@@ -357,7 +357,7 @@ const Himma=(()=>{
       +'<div class="hmRow" id="fRange"><label>من<select id="fFrom">'+list(g.kind)+'</select></label><label>إلى<select id="fTo">'+list(g.kind)+'</select></label></div>'
       +qForm(g.riw==null?(RW()?RW().cur():'hafs'):g.riw,g.wajh||{})
       +'<label>التكرار<select id="fEvery">'+Object.entries(EVERY).map(([k,v])=>opt(k,g.every,v)).join('')+'</select></label>'
-      +'<label id="fDueL">أُتمّه قبل<input type="date" id="fDue" min="'+dkey(today())+'" value="'+dkey(g.due||today()+30)+'"></label>'
+      +'<label id="fDueL">أُتمّه قبل'+ArDate('fDue',dkey(g.due||today()+30),dkey(today()))+'</label>'
       +'<div class="hmPlan" id="fPlan"></div><div class="hmRow"><button class="main" data-hm="save">احفظ الوِرد</button><button data-hm="back">رجوع</button></div></div>';
     return h; }
   function qForm(k,w){ const r=RW(); if(!r) return ''; const im=(r.IM.find(x=>x[1].includes(k))||r.IM[4])[0];
