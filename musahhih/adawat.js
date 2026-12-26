@@ -359,7 +359,7 @@ function startListen(list,o){ stopListen(); try{ if(C().isLive()) C().stopLive()
   LP={au,stop:false,paused:false,gapT:0}; const me=LP; wake(true); ensureX();
   const rid=isE?parts[1]:'mq:'+parts[1];
   // الكلمة الجارية: أزمنة الكلمات من المحرك، والموضع من وقت التشغيل نفسه، فتتبع السرعة المختارة
-  const tick=()=>{ if(me.stop) return; me.raf=requestAnimationFrame(tick); const T=me.tw; if(!T||T.a!==me.cur||au.paused) return; const t=au.currentTime; let w=-1;
+  const tick=()=>{ if(me.stop) return; me.raf=requestAnimationFrame(tick); if(me.over) me.over(); const T=me.tw; if(!T||T.a!==me.cur||au.paused) return; const t=au.currentTime; let w=-1;
     for(let j=0;j<T.W.length;j++){ const x=T.W[j]; if(x&&t>=x[0]-0.06) w=j; }
     const cw=LW&&LW.a===T.a?LW.w:-1; if(w!==cw){ LW=w>=0?{a:T.a,w}:null; c.redraw(); } };
   me.raf=requestAnimationFrame(tick);
@@ -376,8 +376,8 @@ function startListen(list,o){ stopListen(); try{ if(C().isLive()) C().stopLive()
     const u='https://cdn.mp3quran.net/audio/'+parts[2]+'/'+p3(a.s)+'.mp3'; return {url:window.Rec?await Rec.real(u):u,t0:Math.max(0,s0-0.1),t1:e0+0.15}; }   // the copy saved on the device, when there is one (recit.js)
   function playOne(a,done){ if(me.stop) return; src(a).then(S=>{ if(me.stop) return; mark(a);
       const begin=()=>{ au.playbackRate=o.sp; au.play().catch(()=>{ lsBar('اضغط ▶ للمتابعة'); lsPP(0); }); };
-      let t0=0; const fin=()=>{ au.onended=null; au.ontimeupdate=null; const dur=Math.max(1,((S.t1||au.duration||3)-(S.t0||0))/o.sp); if(o.gap){ me.next=done; me.gapT=setTimeout(()=>{ if(!me.stop&&!me.paused&&me.next){ me.next=null; done(); } },dur*1000+400); } else done(); };
-      if(S.t1!=null){ au.ontimeupdate=()=>{ if(au.currentTime>=S.t1){ au.pause(); fin(); } }; }
+      let t0=0; const fin=()=>{ au.onended=null; au.ontimeupdate=null; me.over=null; const dur=Math.max(1,((S.t1||au.duration||3)-(S.t0||0))/o.sp); if(o.gap){ me.next=done; me.gapT=setTimeout(()=>{ if(!me.stop&&!me.paused&&me.next){ me.next=null; done(); } },dur*1000+400); } else done(); };
+      if(S.t1!=null){ const over=()=>{ if(!au.paused&&au.currentTime>=S.t1){ au.pause(); fin(); } }; au.ontimeupdate=me.over=over; }   // at every frame too: the browser's own signal comes up to four times a second, and the head of the next ayah was heard
       au.onended=fin;
       if(au.src!==S.url||au.error){ au.src=S.url; au.onloadedmetadata=()=>{ au.onloadedmetadata=null; if(S.t0!=null) au.currentTime=S.t0; begin(); }; au.load(); }
       else { if(S.t0!=null) au.currentTime=S.t0; else au.currentTime=0; begin(); } })
@@ -444,7 +444,7 @@ async function endTest(){ const c=C(); if(!TS||TS.wait) return; TS.wait=1; const
   const cn=(n,o,t,p,s)=>n===1?o:n===2?t:AR(n)+' '+(n<=10?p:s), L=T.o.l;
   b.innerHTML=(some?'<div class="ok" style="font-size:20px">درجتك: '+AR(sc)+' من ١٠٠</div><div class="small" style="margin:8px 2px">'+esc(rg)+'. '+(T.res.length<T.Q.length?'أجبتَ عن '+(T.res.length===1?'سؤال واحد':T.res.length===2?'سؤالين':AR(T.res.length)+(T.res.length<=10?' أسئلة':' سؤالًا'))+' من '+AR(T.Q.length)+'، والدرجة عليها وحدها. ':'')+'لكل سؤال عشر درجات: الخطأ الأحمر يُنقص درجتين، والتنبيه الأصفر نصف درجة، والاستعانة بأول كلمة درجة، وما لم يُقرأ من الآيات يُنقص نصيبه. وبجوار كل موضع عدد أخطائه بالأحمر وتنبيهاته بالأصفر.</div>':'<div style="font-size:18px;margin:6px 2px 10px">لم يُسمع شيء، فلا درجة لهذا الاختبار.</div>')
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+T.res.map(r=>{ const a=c.ayat()[r.ai], w=[r.red?cn(r.red,'خطأ واحد','خطآن','أخطاء','خطأً'):'',r.yel?cn(r.yel,'تنبيه واحد','تنبيهان','تنبيهات','تنبيهًا'):''].filter(Boolean).join('، ')||'بلا خطأ';
-      return '<button type="button" class="sec" style="padding:4px 8px;min-height:40px;display:flex;justify-content:space-between;align-items:center;gap:4px;text-align:start;line-height:1.3" data-k="'+a.s+':'+a.a+'" aria-label="'+esc(place(a))+(some?'، '+(r.said?w:'لم تُقرأ'):'')+'"><span>'+esc(name(a.s))+' '+AR(num(a,0))+'</span>'+(some?'<small>'+(r.said?(r.said<L?AR(r.said)+' من '+AR(L)+' ':'')+(r.red?'<b style="color:#c0392b">'+AR(r.red)+'</b> ':'')+(r.yel?'<b style="color:#a8780c">'+AR(r.yel)+'</b>':'')+(r.red||r.yel?'':'✓'):'لم تُقرأ')+'</small>':'')+'</button>'; }).join('')+'</div>'
+      return '<button type="button" class="sec" style="padding:4px 8px;min-height:40px;display:flex;justify-content:space-between;align-items:center;gap:4px;text-align:start;line-height:1.3" data-k="'+a.s+':'+a.a+'" aria-label="'+esc(place(a))+(some?'، '+(r.said?w:'لم تكتمل'):'')+'"><span>'+esc(name(a.s))+' '+AR(num(a,0))+'</span>'+(some?'<small>'+(r.said?(r.said<L?AR(r.said)+' من '+AR(L)+' ':'')+(r.red?'<b style="color:#c0392b">'+AR(r.red)+'</b> ':'')+(r.yel?'<b style="color:#a8780c">'+AR(r.yel)+'</b>':'')+(r.red||r.yel?'':'✓'):'لم تكتمل')+'</small>':'')+'</button>'; }).join('')+'</div>'
     +(T.res.some(r=>r.red)?'<div class="small" style="margin-top:8px">الأخطاء الحمراء حُفظت أيضًا في «أخطائي» لتعود إليك في المراجعة.</div>':'');
   b.onclick=e=>{ const x=e.target.closest('[data-k]'); if(!x) return; d.close(); goAyah(c.idx()[x.dataset.k]); };
   show(d); }

@@ -2539,7 +2539,10 @@ function keepRed(a,raw){ if(!live||!(a.s>0)) return; const S=live.reds||(live.re
   raw.sort((x,y)=>(x.uth?x.uth[0]:0)-(y.uth?y.uth[0]:0)); const L=S[k]||(S[k]=[]); for(const e of raw) if(e.sev==='red'&&e.uth&&!e.kept&&!L.some(x=>at(x,e))) L.push(e); }
 // while the sheikh answered him the microphone was deaf: what he read on meanwhile was not heard, so nothing in the words just there is called a mistake
 const inCut=(a,w)=>{ const Q=live&&live.cuts; if(!Q||!(a.s>0)) return false; const ai=ayat.indexOf(a); return Q.some(c=>{ if(c.ai===ai) return w>=c.w&&w<=c.w+5; const n=c.ai===ai-1&&ayat[c.ai]?ayat[c.ai].u.split(' ').length:1e9; return w<=c.w+5-n; }); };
-function cutOf(a,raw){ if(live&&live.cuts) for(const e of raw) if(e.uth&&e.sev==='red'&&!e.early&&inCut(a,wordOfChar(a,e.uth[0]))) e.sev='yellow'; }
+// words that the sheikh said to him (fath.js, given): when he passed over them, or read them while the sheikh was speaking, a letter not heard there is taken out, and the word he came in at is not red. When he did read them they are judged like any other
+function givenOf(a,raw){ const Q=live&&live.given, ai=Q?ayat.indexOf(a):-1; if(!Q||!(a.s>0)||!live.tr) return; const W=live.tr.info(ai).word, at=e=>e.uth?wordOfChar(a,e.uth[0]):-1, D=(x,y)=>raw.filter(e=>e.kind==='delete'&&at(e)>=x&&at(e)<=y), all=(x,y)=>W.filter(w=>w>=x&&w<=y).length;
+  for(const g of Q) if(g.ai===ai&&D(g.w0,g.w1).length>=0.3*all(g.w0,g.w1)){ let w=g.w1; while(w<g.w1+6&&all(w+1,w+1)&&D(w+1,w+1).length*2>=all(w+1,w+1)) w++; for(const e of D(g.w0,w)) raw.splice(raw.indexOf(e),1); for(const e of raw) if(e.sev==='red'&&!e.early&&at(e)>=g.w0&&at(e)<=w+1) e.sev='yellow'; } }
+function cutOf(a,raw){ givenOf(a,raw); if(live&&live.cuts) for(const e of raw) if(e.uth&&e.sev==='red'&&!e.early&&inCut(a,wordOfChar(a,e.uth[0]))) e.sev='yellow'; }
 function show(a, errs, heard, append, upto){
   let out=[]; if(errs.some(e=>e.kind==='stray')){ out=Flags.apply(a,errs.filter(e=>e.kind==='stray')); const f=errs.filter(e=>e.kind!=='stray'); f.tm=errs.tm; f.quality=errs.quality; errs=f; }   // leaving his passage is no matter of how the rawi reads the word
   const raw=crowd(a,Flags.apply(a,Riw.adjust(a,RiwX.adjust(a,errs,true))),upto); cutOf(a,raw); if(out.length) raw.push(...out); keepRed(a,raw); for(const e of raw) e.k=a.s+':'+a.a; errs=Himma.filter(raw); const k=a.s+':'+a.a; lastErrs[k]=errs; if(live) SessRec.seen(k); const card=++CARDN; SHOWN[card]={k,errs};
@@ -2744,7 +2747,8 @@ function handleStep0(r){
   for(const e of r.events){
     const a=e.ai!=null?TAY[e.ai]:null, k=a?a.s+':'+a.a:'';
     if(e.t==='maybe') LST.textContent='أظن أني وجدت موضعك… استمر في القراءة.';
-    else if(e.t==='stray') strayed(a,k,e); else if(e.t==='strayAt') strayAt(e);
+    else if(e.t==='stray'){ const H=tr&&tr.home; if(H&&e.to<=6&&e.ai>6&&window.Fath&&Fath.mode()==='salah') H.go=true; else strayed(a,k,e); }   // in prayer al-Fatiha is a new rak'a, never a slip
+    else if(e.t==='strayAt') strayAt(e);
     else if(e.t==='located'){ if(live&&live.stray) strayEnd(e); if(live&&live.away){ const w=live.away; live.away=null; if(e.ai!==w.ai){ if(!r.events.some(x=>x.ai===w.ai&&(x.t==='ayah'||x.t==='part'))) untell(w.k); } else if(live.told[w.k]) redTold(ayat[w.ai],w.k); } if(a.s>0){ liveTurn(a,false); sel=a; LST.textContent='وجدتك: سورة '+D.names[a.s-1]+'، الآية '+AR(AYN(a))+'. تابِع القراءة وأنا أتابعك كلمة كلمة.'; } else { PRE[k]={state:'l'}; drawPre(); LST.textContent='أسمع '+preName(a)+'…'; } }
     else if(e.t==='search') LST.textContent='أبحث عن الموضع الذي تقرؤه…';
     else if(e.t==='nobasmala'){ delete PRE['0:2']; drawPre(); }

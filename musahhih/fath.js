@@ -17,33 +17,42 @@ const S=Object.assign({sec:5,all:false,fix:false,step:3,times:3,hide:true},(()=>
 // ---------- the state of one session ----------
 let ST=0; let MODE='', L=null, tm=0, run=0;             // run: a number that changes when whatever is going on is stopped
 let talking=0, deaf=0, hold=0;                // the reciter speaks; the microphone is not heard until; the loop rests
-let lastV=0, floor=0.002, lastH=0, empty=false, fed=0, VO=[], bowed=false, RCH=null, tries=0, at='', key='', AUDIO=null, WR=null, WAIT=null;
+let lastV=0, floor=0.002, lastH=0, empty=false, fed=0, VO=[], bowed=false, RCH=null, tries=0, at='', key='', AUDIO=null, WR=null, WAIT=null, VT=0, GQ=-1;   // VT: when he was last heard; GQ: the same, when the place was lost while he was silent
 const HELP=new Map();                         // ayat the reciter said to him just before he read them
 const helped=k=>{ const t=HELP.get(k); return !!t&&Date.now()-t<9e5; };
 const on=()=>!!L&&S.sec>0&&(!!MODE||S.all);
 // a phone lets sound start only after a touch: opened in the touch that starts the session, used where the player itself is refused
 let AC=null; const unlock=()=>{ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} };
 
-function begin(l){ L=l; run++; ST=0; fed=l.tr.stream.end; VO=[]; talking=deaf=hold=0; lastV=lastH=now(); empty=false; bowed=false; tries=0; at=key=''; AUDIO=WR=WAIT=RCH=null; clearInterval(tm); tm=setInterval(tick,100); }
+function begin(l){ L=l; run++; ST=0; fed=l.tr.stream.end; VO=[]; talking=deaf=hold=0; lastV=lastH=now(); empty=false; bowed=false; tries=0; at=key=''; AUDIO=WR=WAIT=RCH=null; VT=lastV; GQ=-1; clearInterval(tm); tm=setInterval(tick,100); }
 function end(){ run++; hush(); clearInterval(tm); L=null; hold=0; talking=0; if(WAIT){ const w=WAIT; WAIT=null; w.res(false); } if(MODE){ const m=MODE; MODE=''; if(m==='salah') dark(false); if(m==='talqin'){ bar(''); uncover(); } } box(''); }
 
 // ---------- what the microphone gives ----------
 // quiet is measured against the room itself: a fan is not a voice, and a whisper in a quiet room is one
-function hear(y){ if(!L) return y; const t=now(); if(talking||t<deaf) return null; if(!on()&&!S.fix) return y;
+function hear(y){ if(!L) return y; const t=now(); if(talking||t<deaf) return null; if(!on()&&!S.fix&&!WAIT) return y;
   let q=0; for(let i=0;i<y.length;i+=2) q+=y[i]*y[i]; const r=Math.sqrt(q/(y.length/2||1)); floor=r<floor?floor*0.7+r*0.3:Math.min(0.03,floor*1.004+1e-7);
-  const v=r>Math.max(0.0016,floor*3.2); fed+=y.length; if(v) lastV=t; VO.push([fed,v?y.length:0]); if(VO.length>400) VO.splice(0,100); return y; }
+  const v=r>Math.max(0.0016,floor*3.2); fed+=y.length; if(v) lastV=VT=t; VO.push([fed,v?y.length:0]); if(VO.length>400) VO.splice(0,100); return y; }
 // the takbir as the engine writes it. In the Quran the name stands before «أكبر» with a kasra or inside an ayah that is being followed
 const TAKBIR=/ل+َ?ا+هُءَكبَ/;
 function step(r){ if(!L||!r) return; const t=now(), tr=L.tr;
   if(r.heard!=null){ if(r.heard){ lastH=t; empty=false; } else empty=true; }
   const k=tr.mode==='track'?tr.ai+'/'+tr.c:''; if((k&&k!==at)||(r.said&&r.said.length)){ if(at&&k&&k.split('/')[1]!=='0'){ bowed=false; } at=k||at; tries=0; if(r.said&&r.said.length) lastV=Math.max(lastV,t-900); }
-  if(r.heard&&TAKBIR.test(r.heard)&&!(tr.ai>=0&&/أَكْبَرُ/.test((tr.ayat[tr.ai]||{}).u||''))){ if(!bowed) log('takbir'); bowed=true; }
+  if(r.heard&&TAKBIR.test(r.heard)&&!(tr.ai>=0&&/أَكْبَرُ/.test((tr.ayat[tr.ai]||{}).u||''))){ if(!bowed) log('takbir'); bowed=true; if(MODE==='salah') tr.ent=tr.home=null; }   // he bowed: the passage is over, and al-Fatiha after it is no slip into another place
+  if(MODE==='salah'&&tr.home&&tr.home.out&&tr.home.out.ai<=6&&tr.home.ai>6) tr.home.go=true;
+  if((r.events||[]).some(e=>e.t==='lost')) GQ=t-VT>1500?VT:-1;
   if(r.ai!=null&&r.reach!=null) RCH={ai:r.ai,to:r.reach};
+  if(WAIT&&tr.mode==='track'&&inW(tr.ai)&&tr.c<tr.info(tr.ai).G.length&&!(r.events||[]).some(e=>e.t==='lost'||e.t==='located')) WAIT.at={ai:tr.ai,c:tr.c};
   { const H=tr.home; if(!H||!H.out) ST=0; else if(H.asked&&H.out.kin&&(H.fresh||0)>=24){ H.fresh=0; stray(); } }   // he went on there after he was called: he is called again at his next pause
   if(WAIT) for(const e of r.events||[]) if(e.t==='ayah'&&e.ai===WAIT.ai){ const w=WAIT; WAIT=null; w.res(true); break; } }
 const holds=()=>hold>0||!!talking;
 // the next word at the place where he stopped, or null when there is nothing to prompt
-function place(){ const tr=L.tr, N=C().ayat().length; let ai, c; if(tr.home&&tr.home.out){ ai=tr.home.ai; c=tr.home.g; } else if(tr.mode==='track'){ ai=tr.ai; c=tr.c; } else if(tr.gone&&MODE!=='salah'){ ai=tr.gone.ai; c=tr.gone.c; } else return null;
+// In the talqin and the test he was asked for one passage: when he went to another place, or was lost, he is called back to the word that he had reached in it
+const inW=ai=>ai>=WAIT.from&&ai<=WAIT.ai;
+async function back(p){ if(!p.stray||!WAIT||!L) return; const n=tries; if(await from(p.ai,p.w,p.ai-1)) tries=n; }
+// the words that the reciter said to him: passing over them, or reading them under his voice, is no mistake (index.html, cutOf)
+const given=(ai,w0,w1)=>{ if(L) (L.given||(L.given=[])).push({ai,w0,w1}); };
+function place(){ const tr=L.tr, N=C().ayat().length; if(WAIT&&WAIT.from<0) return null; if(WAIT&&(MODE==='test'||MODE==='talqin')&&!(tr.mode==='track'&&inW(tr.ai))&&!(tr.home&&tr.home.out&&inW(tr.home.ai))){ const ai=WAIT.at?WAIT.at.ai:WAIT.from, I=tr.info(ai), c=WAIT.at?WAIT.at.c:0; return {ai,a:tr.ayat[ai],w:I.word[c],c,n:I.ay.u.split(' ').length,stray:true}; }
+  let ai, c; if(tr.home&&tr.home.out){ ai=tr.home.ai; c=tr.home.g; } else if(tr.mode==='track'){ ai=tr.ai; c=tr.c; } else if(tr.gone&&(MODE!=='salah'||(tr.gone.c>0&&GQ===VT))){ ai=tr.gone.ai; c=tr.gone.c; } else return null;   // in prayer only when the place was lost in his silence inside an ayah and he has said nothing since: he forgot, he did not bow
   if(!(ai>=0&&ai<N)) return null; const I=tr.info(ai); if(RCH&&RCH.ai===ai&&tr.mode==='track'){ let k=c; while(k<I.G.length&&I.uE[k]<=RCH.to) k++; c=k; }   // heard to its end though not judged yet
   if(c>=I.G.length) return null; const a=tr.ayat[ai]; if(!c&&a.a===1&&!(WAIT&&WAIT.from===ai)) return null;   // a surah ended: nothing is asked of him
   const w=I.word[c], home=tr.home&&tr.home.out&&w>0; return {ai,a,w:home?w-1:w,at:w,c,n:a.u.split(' ').length}; }   // called back from another place, he hears the word before too, and knows where he is
@@ -58,7 +67,7 @@ function ready(p,big){ const w1=upto(p,big), k=p.ai+'/'+p.w+'/'+w1; if(key!==k){
 // a quick phone gets the reciter's next ayah ready while he reads this one; a slow one waits for his silence
 let WM=0, WK=''; function warm(){ const tr=L.tr, r=window.Phone?Phone.rate():1; if(WM||now()-lastV>350||!on()||!hasRec()||!(r>0&&r<0.3)||L.fd.back>1||tr.mode!=='track') return; const ai=tr.c?tr.ai+1:tr.ai, a=C().ayat()[ai]; if(!a||!(a.s>0)||WK===a.s+':'+a.a||tr.ai>=C().ayat().length) return; WK=a.s+':'+a.a; WM=1; const t0=now(); piece(ai,0,0).catch(()=>{}).then(()=>{ WM=0; log('warm',{k:WK,ms:Math.round(now()-t0),r}); }); }
 function tick(){ if(!L||L.stopping||talking||hold) return; const t=now(); if(t<deaf) return; warm();
-  const q=Math.max(t-lastV,empty&&L.fd.back<1?t-lastH:0); if(WR&&WR.soon&&q>=400&&S.fix&&MODE!=='salah'){ const w=WR; WR=null; right(w); return; } if(ST&&q>=(MODE==='salah'?900:450)&&L.fd.back<=2){ const p=place(); if(!p) ST=0; else { const A=ready(p,false); if(!A.x&&!A.bad) return; ST=0; tries=1; const H=L.tr.home; H.asked=true; H.fresh=0; lastV=now(); log('stray',{ai:p.ai,w:p.w,w1:A.w1,ok:!!A.x}); try{ C().help&&C().help(p.a,p.w); }catch(e){} (L.cuts||(L.cuts=[])).push({ai:p.ai,w:p.w}); if(A.x) say([A.x]).then(k=>{ if(!k&&L&&MODE!=='salah') show(p,A.w1); }); else if(MODE!=='salah') show(p,A.w1); return; } }
+  const q=Math.max(t-lastV,empty&&L.fd.back<1?t-lastH:0); if(WR&&WR.soon&&q>=400&&S.fix&&MODE!=='salah'){ const w=WR; WR=null; right(w); return; } if(ST&&q>=(MODE==='salah'?900:450)&&L.fd.back<=2){ const p=place(); if(!p) ST=0; else { const A=ready(p,false); if(!A.x&&!A.bad) return; ST=0; tries=1; const H=L.tr.home; H.asked=true; H.fresh=0; lastV=now(); log('stray',{ai:p.ai,w:p.w,w1:A.w1,ok:!!A.x}); try{ C().help&&C().help(p.a,p.w); }catch(e){} (L.cuts||(L.cuts=[])).push({ai:p.ai,w:p.w}); if(A.x) say([A.x]).then(k=>{ if(k===false&&L&&MODE!=='salah') show(p,A.w1); }); else if(MODE!=='salah') show(p,A.w1); return; } }
   if(q<900) return;   // a room that is never quiet: then what counts is that the engine hears no letter
   if(WR&&S.fix&&MODE!=='salah'){ const w=WR; WR=null; if(t-w.t<25000){ right(w); return; } }
   if(WAIT&&(MODE==='test'||MODE==='talqin')&&L.fd.back<=2&&q>=(S.sec?S.sec*1600:12000)&&(!S.sec||tries>=2)){ log('stuck'); const w=WAIT; WAIT=null; if(MODE==='talqin'){ if(STUCK){ WAIT=w; lastV=now()+6e5; return; } STUCK=AGAIN=true; w.res(false); } else w.res(true); return; }   // no answer after two prompts: the next question; in the talqin the reciter says it once more, then waits
@@ -66,16 +75,16 @@ function tick(){ if(!L||L.stopping||talking||hold) return; const t=now(); if(t<d
   if(tries>=(top?1:2)) return;
   if(sal&&(bowed||(top&&after()))) return;
   const A=ready(p,tries>0); if(q<S.sec*1000||(!A.x&&!A.bad)||t-A.t<700) return;   // the place itself has stood still
-  tries++; if(L.tr.home) L.tr.home.asked=true; const w1=A.w1; if(MODE==='test'&&HLP) HLP(); if(!sal||p.c) try{ C().help&&C().help(p.a,p.w); }catch(e){}
+  tries++; if(L.tr.home) L.tr.home.asked=true; const w1=A.w1; given(p.ai,p.w,w1); if(MODE==='test'&&HLP) HLP(); if(!sal||p.c) try{ C().help&&C().help(p.a,p.w); }catch(e){}
   log('prompt',{ai:p.ai,w:p.w,w1,q:Math.round(q),ok:!!A.x,x:A.x?{t0:A.x.t0,t1:A.x.t1}:null});
-  if(A.x) say([A.x]).then(k=>{ if(!k&&L&&!sal) show(p,w1); }); else if(!sal){ show(p,w1); lastV=now(); } else lastV=now(); }
+  if(A.x) say([A.x]).then(k=>{ if(k===false&&L&&!sal) show(p,w1); if(k!==null) back(p); }); else { if(!sal) show(p,w1); lastV=now(); back(p); } }
 // something was said after the ayah's end that is not the next ayah: he bowed, or spoke to someone
 function after(){ const e=L.tr.ayE; if(e==null) return false; let n=0; for(const [f,v] of VO) if(v&&f>e+0.45*SR) n+=v; return n>0.6*SR; }
 // a mistake (red: heard three times), and he asked to be told the right word: said at his first pause. A slip told while he reads (soon) is answered as soon as he is
 // silent for less than half a second, and the sheikh's word is fetched the moment the slip is known (his words Dec 25: «بيتأخر جدا في التصحيح لو أخطأت»)
 function wrong(a,E,soon){ if(!L||!S.fix||MODE==='salah'||!a) return; const e=(E||[]).find(x=>x.sev==='red'&&x.uth&&/^(letter|haraka|insert|delete|shadda|farsh|word)$/.test(x.kind)); if(!e) return; const w=a.u.slice(0,e.uth[0]).split(' ').length-1; WR={a,w,t:now(),soon}; if(hasRec()){ const n=a.u.split(' ').length; WR.x=piece(C().ayat().indexOf(a),Math.max(0,w-1),Math.min(n-1,w)).then(x=>{ load(x); return x; }); WR.x.catch(()=>{}); } }
 // he went into a look-alike of another place (index.html, strayed): at his first pause the sheikh says the words of his own passage, from where he left it, and never goes on with him there
-function stray(){ if(!L||!(on()||S.fix)) return; if(WR) WR=null; ST=now(); tries=0; key=''; const p=place(); if(p) ready(p,false); }
+function stray(){ if(!L||!(on()||S.fix)) return; { const H=L.tr.home; if(MODE==='salah'&&(bowed||!H||H.go||(H.out&&H.out.ai<=6&&H.ai>6))) return; } if(WR) WR=null; ST=now(); tries=0; key=''; const p=place(); if(p) ready(p,false); }
 // what was told of an ayah he had not begun is taken back (index.html, untell): its right word is not said
 function unsay(k){ if(WR&&WR.a.s+':'+WR.a.a===k) WR=null; }
 async function right(o){ const r=run; if(!o.x) return; try{ const x=await o.x; if(r!==run||talking||hold) return; if(now()-lastV<(o.soon?200:700)){ if(!WR&&now()-o.t<25000) WR=o; return; } log('right',{k:o.a.s+':'+o.a.a,w:o.w,after:Math.round(now()-o.t)}); { const tr=L.tr; if(tr.mode==='track') (L.cuts||(L.cuts=[])).push({ai:tr.ai,w:tr.info(tr.ai).word[tr.c]||0}); } await say([x]); }catch(e){} }
@@ -87,33 +96,35 @@ const urlOf=x=>x.at?x.at:window.Rec?Rec.now(x.url):x.url;
 function load(x){ if(PRE_.has(x)) return PRE_.get(x); const p=new Audio(); p.preload='auto'; p.src=urlOf(x); if(x.t0>0.02){ const f=()=>{ try{ p.currentTime=x.t0; }catch(e){} }; p.readyState>0?f():p.addEventListener('loadedmetadata',f,{once:true}); } p.load(); PRE_.set(x,p); if(PRE_.size>6){ const k=PRE_.keys().next().value; PRE_.delete(k); } return p; }
 function hush(){ if(EL){ try{ EL.pause(); }catch(e){} EL=null; } if(SRC){ try{ SRC.stop(); }catch(e){} SRC=null; } PRE_.clear(); }
 // his full-quality file; where the phone refuses the player, or the file does not open, the copy already heard by the engine
-function one(x,r){ return new Promise(res=>{ let done=0, iv=0, guard=0; const fin=k=>{ if(done) return; done=1; clearInterval(iv); clearTimeout(guard); if(EL===p){ try{ p.pause(); }catch(e){} EL=null; } p.onended=p.onerror=null; res(k); };
+function one(x,off){ return new Promise(res=>{ let done=0, iv=0, guard=0, ct=-1, mv=now(), on=0; const fin=k=>{ if(done) return; done=1; clearInterval(iv); clearTimeout(guard); p.onended=p.onerror=null; try{ p.pause(); }catch(e){} if(EL===p) EL=null; res(k); };
     const p=load(x), copy=()=>{ if(done) return; clearInterval(iv); clearTimeout(guard); p.onended=p.onerror=null; try{ p.pause(); }catch(e){} if(!AC||AC.state!=='running'||!x.x){ done=1; res(false); return; } const b=AC.createBuffer(1,x.x.length,SR); b.copyToChannel(x.x,0); const s=AC.createBufferSource(); s.buffer=b; s.connect(AC.destination); done=1; SRC=s; s.onended=()=>{ if(SRC===s) SRC=null; res(true); }; s.start(); log('copy'); };
-    EL=p; p.volume=1; p.onended=()=>fin(true); p.onerror=copy; const go=()=>{ if(done||r!==run) return fin(false); watch(); p.play().then(()=>{ log('sound',{x:x.k,t0:x.t0,t1:x.t1}); },copy); };
+    EL=p; p.volume=1; p.onended=()=>fin(true); p.onerror=copy; const go=()=>{ if(done||off()) return fin(false); watch(); p.play().then(()=>{ on=1; mv=now(); log('sound',{x:x.k,t0:x.t0,t1:x.t1}); },copy); };
     const watch=()=>guard=setTimeout(()=>{ if(p.currentTime<=x.t0+0.02) copy(); },2500);
-    iv=setInterval(()=>{ if(r!==run) return fin(false); if(x.t1==null) return; const l=x.t1-p.currentTime; if(l<0.09) p.volume=Math.max(0,l/0.09); if(l<=0) fin(true); },20);
+    iv=setInterval(()=>{ if(off()) return fin(false); if(on){ const t=now(); if(p.currentTime!==ct){ ct=p.currentTime; mv=t; } else if(t-mv>3000){ log('stopped'); return copy(); } else if(p.paused&&t-mv>800&&on<2&&!p.ended){ on=2; p.play().catch(()=>{}); } }   // the phone stopped him in the middle (another sound, a cut line): once more, then the copy, so that the microphone never stays shut
+      if(x.t1==null) return; const l=x.t1-p.currentTime; if(l<0.09) p.volume=Math.max(0,l/0.09); if(l<=0) fin(true); },20);
     if(p.readyState>=2&&!p.seeking) go(); else { let n=0; const w=setInterval(()=>{ if(done){ clearInterval(w); return; } if(p.readyState>=2&&!p.seeking){ clearInterval(w); go(); } else if(++n>50){ clearInterval(w); x.x&&AC&&AC.state==='running'?copy():go(); } },50); } }); }
-async function say(X,each){ const r=run; talking++; let ok=true; try{ if(window.SessRec&&SessRec.hold) SessRec.hold(true); for(let i=0;i<X.length;i++){ if(r!==run){ ok=false; break; } let x=X[i]; if(typeof x==='function') x=await x(); if(r!==run){ ok=false; break; } if(each) each(i); ok=await one(x,r); if(!ok) break; } }
-  catch(e){ log('fail',{m:String(e&&e.message||e)}); ok=false; } finally{ if(r===run){ let lt=0; try{ lt=Math.min(400,1000*(AC&&AC.outputLatency||0)); }catch(e){} deaf=now()+330+lt; talking=0; lastV=lastH=deaf; empty=false; setTimeout(()=>{ if(window.SessRec&&SessRec.hold) SessRec.hold(false); },340+lt); } } log('said',{ok}); return ok; }
+let SN=0, LATE=0, TONE=null; async function say(X,each){ const r=run, n=++SN, off=()=>r!==run||n!==SN; if(SRC){ try{ SRC.stop(); }catch(e){} SRC=null; } talking=1; let ok=true; try{ if(window.SessRec&&SessRec.hold) SessRec.hold(true); for(let i=0;i<X.length;i++){ if(off()) break; let x=X[i]; if(typeof x==='function') x=await x(); if(off()) break; if(each) each(i); ok=await one(x,off); if(!ok) break; } }
+  catch(e){ log('fail',{m:String(e&&e.message||e)}); ok=false; } finally{ if(!off()){ let lt=0; try{ lt=Math.min(400,1000*(AC&&AC.outputLatency||0)); }catch(e){} deaf=now()+330+lt; talking=0; lastV=lastH=deaf; empty=false; if(LATE){ if(TONE&&now()-LATE<3000) TONE(); LATE=0; } setTimeout(()=>{ if(window.SessRec&&SessRec.hold) SessRec.hold(false); },340+lt); } } if(off()) ok=null; log('said',{ok}); return ok; }   // null: another word of his took its place, or the session ended
 
 // where there is no approved recitation, or no sound: the words are written for a moment
 let boxT=0; function box(h){ let b=$('fthS'); if(!b){ if(!h) return; css(); b=document.createElement('div'); b.id='fthS'; b.setAttribute('role','status'); document.body.append(b); } clearTimeout(boxT); b.innerHTML=h; b.hidden=!h; if(h) boxT=setTimeout(()=>box(''),5000); }
 function show(p,w1){ box(esc(p.a.u.split(' ').slice(p.w,w1+1).join(' '))); log('shown'); }
 
 // ---------- the follower is set at a place that the program itself chose ----------
-async function from(ai,w,last){ hold++; const r=run; try{ while(L&&L.busy) await wait(30); if(!L||r!==run) return false; const tr=L.tr, A=C().ayat(); for(let i=ai;i<=last;i++) C().unsee(A[i].s+':'+A[i].a); const I=tr.info(ai); let g=w?I.word.indexOf(w):0; if(g<0) g=0; tr.trackFrom(ai,g,tr.stream.end); tr.gone=null; at=ai+'/'+g; tries=0; bowed=false; RCH=null; lastV=lastH=now(); empty=false; return true; } finally{ hold--; } }
+async function from(ai,w,last){ hold++; const r=run; try{ while(L&&L.busy) await wait(30); if(!L||r!==run) return false; const tr=L.tr, A=C().ayat(); for(let i=ai;i<=last;i++) C().unsee(A[i].s+':'+A[i].a); if(L.given) L.given=L.given.filter(q=>q.ai<ai||q.ai>last); const I=tr.info(ai); let g=w?I.word.indexOf(w):0; if(g<0) g=0; tr.trackFrom(ai,g,tr.stream.end); tr.gone=null; if(L.stray){ L.stray=null; if($('strayB')) $('strayB').hidden=true; } at=ai+'/'+g; tries=0; WR=null; bowed=false; RCH=null; lastV=lastH=now(); empty=false; return true; } finally{ hold--; } }
 // true when the last ayah was finished, false when he passed on by hand or stopped
-function heard(ai,frm){ return new Promise(res=>{ if(WAIT) WAIT.res(false); WAIT={ai,from:frm,res}; }); }
+function heard(ai,frm){ return new Promise(res=>{ if(WAIT) WAIT.res(false); WAIT={ai,from:frm,res,at:L&&L.tr.mode==='track'?{ai:L.tr.ai,c:L.tr.c}:null}; }); }
 async function live(mode){ unlock(); if(L) MODE=mode; else { MODE=mode; if(mode==='salah') dark(true); await C().startLive(); for(let i=0;i<20&&!L;i++) await wait(50); } if(!L){ MODE=''; dark(false); return false; } if(mode==='salah') dark(true); else if(mode!=='free'&&$('lst')) $('lst').textContent='';   // «اقرأ من أي موضع» is not for him here
   return true; }
 
 // ---------- 2. التلقين ----------
 let HID=false; const cover=h=>{ if(!S.hide||C().hidden()===h) return; C().toggleHide(); HID=h; }, uncover=()=>{ if(HID&&C().hidden()) C().toggleHide(); HID=false; };
 async function talqin(i0,i1){ const A=C().ayat(); if(!(await live('talqin'))) return; const r=run, ok=()=>r===run&&MODE==='talqin', n=S.step; let g0=i0, k=0;
-  const whole=async(a,b)=>{ if(!ok()) return; bar('اقرأ المقطع كله',true); cover(true); if(!(await say([()=>piece(a,0,Math.min(2,A[a].u.split(' ').length-1))]))&&!ok()) return; if(!(await from(a,0,b))) return; STUCK=true; await heard(b,a); };
+  const whole=async(a,b)=>{ if(!ok()) return; bar('اقرأ المقطع كله',true); cover(true); const w1=Math.min(2,A[a].u.split(' ').length-1); if(!(await say([()=>piece(a,0,w1)]))&&!ok()) return; if(!(await from(a,0,b))) return; given(a,0,w1); STUCK=true; await heard(b,a); };
   for(let s=i0;s<=i1&&ok();s+=n){ const e=Math.min(i1,s+n-1);
     for(let t=1;t<=S.times&&ok();t++){ STUCK=false; const speak=async()=>{ bar('استمع إلى القارئ'); cover(false); for(let i=s;i<=e;i++) HELP.set(A[i].s+':'+A[i].a,Date.now()); const L0=[]; for(let i=s;i<=e;i++) L0.push(()=>{ if(i<e) piece(A.indexOf(A[i+1])).then(load,()=>{}); return piece(i); }); return say(L0,j=>C().select(A[s+j],true)); };
-      if(!(await speak())){ if(!ok()) return; bar('تعذَّر إحضار صوت القارئ. تأكَّد من الاتصال، ثم اضغط «أعد القارئ».'); }
+      let go=true; while(!(await speak())){ if(!ok()) return; bar('تعذَّر إحضار صوت القارئ. تأكَّد من الاتصال، ثم اضغط «أعد القارئ».',true); AGAIN=false; const h=setTimeout(()=>{ if(WAIT&&WAIT.from<0){ AGAIN=true; const w=WAIT; WAIT=null; w.res(false); } },10000); await heard(-1,-1); clearTimeout(h); if(!ok()) return; if(!AGAIN){ go=false; break; } }   // he is tried again by himself every ten seconds; «التالي» passes on
+      if(!go) continue;
       for(;;){ if(!ok()) return; C().select(A[s],true); cover(true); if(S.times>1) bar('أعِد: المرة '+AR(t)+' من '+AR(S.times),true); else bar('أعِد ما سمعت',true); if(!(await from(s,0,e))) return; AGAIN=false; const d=await heard(e,s); if(!ok()) return; if(!d&&AGAIN){ await speak(); continue; } break; } }
     k++; if(ok()&&(k%3===0||e===i1)&&e-g0+1>n){ await whole(g0,e); g0=e+1; } }
   if(ok()){ log('done'); C().stopLive(); } }
@@ -123,7 +134,7 @@ function bar(t,btn){ let b=$('fthB'); if(!b){ if(!t) return; css(); b=document.c
 
 // ---------- 4. الاختبار: the reciter opens the place, he goes on; done() when the last ayah of the question is over ----------
 async function ask(ai,l,done,help){ HLP=help||null; const A=C().ayat(), a=A[ai], n=a.u.split(' ').length; if(!(await live('test'))) return false; const r=run; let w=n>=5?3:Math.floor(n/2);
-  const ok=n===1&&ai>0&&A[ai-1].s===a.s?await say([()=>piece(ai-1)]):await say([()=>piece(ai,0,Math.max(0,w-1))]); if(n===1) w=0; if(r!==run) return false; if(!ok){ show({a,w:0},Math.max(0,w-1)); w=0; } if(!(await from(ai,w,ai+l-1))) return false;
+  const ok=n===1&&ai>0&&A[ai-1].s===a.s?await say([()=>piece(ai-1)]):await say([()=>piece(ai,0,Math.max(0,w-1))]); if(n===1) w=0; if(r!==run||ok===null) return false; if(!ok){ show({a,w:0},Math.max(0,w-1)); w=0; } if(!(await from(ai,w,ai+l-1))) return false;
   const d=await heard(ai+l-1,ai); if(d&&r===run) done(); return true; }
 
 // ---------- 3. في الصلاة ----------
@@ -168,7 +179,7 @@ async function tap(e){ const d=$('fthM'); if(e.target===d){ d.close(); return; }
   else if(f==='tgo'){ const s=+d.querySelector('[data-s]').dataset.s, A=C().ayat(), i=x=>A.findIndex(y=>y.s===s&&y.a===+d.querySelector('[data-t='+x+']').value); const p=[i('a'),i('b')]; d.close(); talqin(...p); } }
 const start=m=>live(m);
 // no tone and no tremor in prayer
-if(typeof Himma!=='undefined'&&Himma.mistake){ const m0=Himma.mistake; Himma.mistake=()=>{ if(MODE!=='salah') m0(); }; }
+if(typeof Himma!=='undefined'&&Himma.mistake){ const m0=Himma.mistake; Himma.mistake=()=>{ if(MODE==='salah') return; if(talking) LATE=now(); else m0(); }; TONE=m0; }   // nor over the reciter's voice: it waits for him to end
 // in the settings, first of «التسميع والتصحيح»; a long press on the microphone opens it too
 { const g=document.querySelector('#toolsD .tgrid'); if(g){ const b=document.createElement('button'); b.type='button'; b.id='fthO'; b.textContent='تسميع بلا لمس'; b.onclick=()=>setTimeout(open,0); g.append(b); }
   const f=$('fab'); if(f){ let t=0, big=0; f.addEventListener('pointerdown',()=>{ big=0; clearTimeout(t); t=setTimeout(()=>{ if(!C().isLive()){ big=1; open(); } },650); }); for(const k of ['pointerup','pointerleave','pointercancel']) f.addEventListener(k,()=>clearTimeout(t)); f.addEventListener('click',e=>{ if(big){ big=0; e.preventDefault(); e.stopImmediatePropagation(); } },true); f.addEventListener('contextmenu',e=>e.preventDefault()); } }

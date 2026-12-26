@@ -680,6 +680,7 @@
       for (let t = 0; t < T; t++) { const c = cols[t]; for (let m = 0; m < NMEL; m++) d[m * T + t] = (Math.max(c[m], mx - 8) + 4) / 4; }
       return { data: d, T, t0, lead: LEAD, end: to };
     }
+    level(a, b) { a = Math.max(this.base, Math.floor(a)) - this.base; b = Math.min(this.end, Math.floor(b)) - this.base; let s = 0; for (let i = a; i < b; i++) s += this.pcm[i] * this.pcm[i]; return b > a ? Math.sqrt(s / (b - a)) : 0; }
     rms(sec) { const n = Math.min(this.len, Math.round(sec * SR)); let s = 0; for (let i = this.len - n; i < this.len; i++) s += this.pcm[i] * this.pcm[i]; return n > 0 ? Math.sqrt(s / n) : 0; }
   }
   // alignment of a reference prefix to what was heard. Scores: match +1, mismatch -1, gap -1.
@@ -1104,7 +1105,9 @@
         let e2 = -1; for (let i = al2.k - 1; i >= 0; i--) if (al2.pairs[i] >= 0) { e2 = al2.pairs[i]; break; }
         const over = PG.length - 1 - e2;
         const inLast = I.word[k2 - 1] === lw, before = lw === 0 ? got(0) >= 0.5 : I.word[this.cc] === lw || got(lw - 1) >= 0.7, some = inLast && got(lw) >= 0.5 && before, missed = !inLast && I.word[k2 - 1] === lw - 1 && I.word[k2] === lw && before && over >= Math.max(2, rem / 2);
-        const still = (silent && gT1(PG.length - 1) <= endOut - this.margin) || endOut - gT1(PG.length - 1) >= 70; let to = -1;
+        // no new letter for a while is a stop, but not while his voice goes on: he is holding the madd of the last word («ٱلضَّآلِّينَ»), whose other letters are still to come
+        const rest = endOut - gT1(PG.length - 1), held = rest < 300 && (() => { const h = 0.5 * SR; let m = 0; for (let e = inp.end; e > Math.max(from, inp.end - 6 * SR); e -= h) m = Math.max(m, S.level(e - h, e)); return S.level(inp.end - h, inp.end) > 0.4 * m; })();
+        const still = (silent && rest >= this.margin) || (rest >= 70 && !held); let to = -1;
         // he stopped before the last word and went back: what is heard after the stop is words of this ayah said again, not its last word said wrong
         const again2 = !final && over >= 3 && got(lw) < 0.5 && I.G.slice(0, k2).map(g => g[0]).join('').includes(pred.slice(e2 + 1, e2 + 7).join(''));
         if (again2) to = -1; else if (((inLast && before) || missed) && (still || final) && over <= rem + 2) to = Math.min(PG.length - 1, e2 + rem);
