@@ -1,0 +1,16 @@
+items 3 model 1
+items 3 model 1
+{"id":"plain 11.48-56","v":"old","kind":"plain","mk":{},"sec":262,"ev":[[3.6,"located","11:48",0]],"red":[],"nw":140,"end":"track 11:57/0","home":""}
+{"id":"plain 23.20-28","v":"old","kind":"plain","mk":{},"sec":291,"ev":[[6.4,"located","23:20",0],[144.2,"lost","",null],[146.1,"located","23:24",55]],"red":["23:27 ح haraka ح>حِ","23:27 يِ letter يِ>ۦۦ"],"nw":132,"end":"track 23:29/0","home":""}
+{"id":"plain 11.48-56","v":"new","kind":"plain","mk":{},"sec":262,"ev":[[3.6,"located","11:48",0]],"red":[],"nw":140,"end":"track 11:57/0","home":""}
+{"id":"plain 23.20-28","v":"new","kind":"plain","mk":{},"sec":291,"ev":[[6.4,"located","23:20",0],[144.2,"lost","",null],[146.1,"located","23:24",55]],"red":["23:27 ح haraka ح>حِ","23:27 يِ letter يِ>ۦۦ"],"nw":132,"end":"track 23:29/0","home":""}
+{"id":"plain shuba 7.57-64","v":"old","kind":"plain","mk":{},"sec":180,"ev":[[4,"located","7:57",0]],"red":[],"nw":123,"end":"track 7:65/0","home":""}
+{"id":"plain 38.67-85","v":"old","kind":"plain","mk":{},"sec":228,"ev":[[3.1,"located","38:67",0]],"red":[],"nw":120,"end":"track 38:86/0","home":""}
+{"id":"plain shuba 7.57-64","v":"new","kind":"plain","mk":{},"sec":180,"ev":[[4,"located","7:57",0]],"red":[],"nw":123,"end":"track 7:65/0","home":""}
+{"id":"again 2 7.65","v":"old","kind":"again","mk":{},"sec":137,"ev":[[5.7,"located","7:64",0],[69.5,"located","7:65",0]],"red":[],"nw":58,"end":"track 7:67/0","home":""}
+{"id":"plain 38.67-85","v":"new","kind":"plain","mk":{},"sec":228,"ev":[[3.1,"located","38:67",0]],"red":[],"nw":120,"end":"track 38:86/0","home":""}
+{"id":"move 0 114","v":"old","kind":"move","mk":{"slip":28.3},"sec":64,"ev":[[5.1,"located","112:1",0],[45.6,"lost","",null],[47.5,"located","78:2",0]],"red":[],"nw":24,"end":"track 78:5/0","home":""}
+{"id":"move 0 114","v":"new","kind":"move","mk":{"slip":28.3},"sec":64,"ev":[[5.1,"located","112:1",0],[45.6,"lost","",null],[47.5,"located","78:2",0]],"red":[],"nw":24,"end":"track 78:5/0","home":""}
+DONE 1022
+{"id":"again 2 7.65","v":"new","kind":"again","mk":{},"sec":137,"ev":[[5.7,"located","7:64",0],[69.5,"located","7:65",0]],"red":[],"nw":58,"end":"track 7:67/0","home":""}
+DONE 1024
