@@ -936,10 +936,10 @@ function openDurus(){ const body=$('durBody'); $('durT').textContent='دروس �
   Durus.load().then(()=>{ body.innerHTML=Durus.pageHTML(page,ayahsOfPage(page)); }).catch(()=>{ body.innerHTML='<div class="small">أحتاج إلى اتصال بالإنترنت لجلب قائمة الدروس.</div>'; }); }
 $('durBtn').onclick=openDurus; $('durClose').onclick=()=>{ $('durBody').innerHTML=''; $('durD').close(); };
 // ---------- memorising mode (text hidden): look-alike warnings before the trap, hints, a score per page ----------
-const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null, trapAi=-1, shown=null, hideT=0;
+const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null, trapAi=-1, shown=null, hideT=0, boxT=0;
   const on=()=>hidden&&!!live;
   const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>Keep.put(KEY,JSON.stringify(o)), LAST={};
-  function box(html){ const b=$('mutbox'); if(!b) return; clearTimeout(hideT); if(!html){ b.hidden=true; b.innerHTML=''; shown=null; return; } b.innerHTML=html; b.hidden=false; }
+  function box(html){ const b=$('mutbox'); if(!b) return; clearTimeout(hideT); if(!html){ b.hidden=true; b.innerHTML=''; shown=null; return; } b.innerHTML=html; b.hidden=false; if(shown){ boxT=Date.now(); const off=()=>{ if(b.classList.contains('open')) hideT=setTimeout(off,3000); else box(''); }; hideT=setTimeout(off,15000); } }
   function trapsOf(a){ const ai=ayat.indexOf(a); if(ai===trapAi) return traps; if(!mutReady){ Mutashabih.build(ayat); mutReady=true; }
     const n=a.u.split(' ').length; trapAi=ai; traps=Mutashabih.find(ai,-1,8).filter(r=>r.here[1]<n&&r.len>=3&&r.there[1]<ayat[r.other].u.split(' ').length); return traps; }
   // a look-alike place: under the page (never on it), first a warning without the answer; once the reader has said
@@ -949,7 +949,8 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
   let pend=[];   // places whose three words run on into the next ayah: shown once those are said
   function compare(a,r){ const o=ayat[r.other], ai=ayat.indexOf(a), X=mutPair(ai,r), Y=mutKey(X);
     return '<b>تثبيت المتشابه</b>'+mutLine(X.here,ai,null,Y.here)+'<div class="mpl">هنا: '+placeKey(a,Y.here)+'</div>'+mutLine(X.there,r.other,null,Y.there)+'<div class="mpl">وهناك: '+placeKey(o,Y.there)+'</div>'+(Y.here||Y.there?SurahKeys.note(Y):''); }
-  function watch(a,upto){ if(!on()||!a||a.s===0) return; const wd=wordsDone(a,upto||0), ai=ayat.indexOf(a);
+  // one line at a time: eight look-alikes of one phrase used to pass in a second and a half, and none could be read. What is on the strip stays four seconds, or as long as he has it open; a warning whose moment has passed meanwhile is not given
+  function watch(a,upto){ if(!on()||!a||a.s===0) return; { const b=$('mutbox'); if(b&&!b.hidden&&(Date.now()-boxT<4000||b.classList.contains('open'))) return; } const wd=wordsDone(a,upto||0), ai=ayat.indexOf(a);
     if(pend.length){ pend=pend.filter(p=>ai>=p.ai&&ai<=p.L.i+1&&(warned.get(p.id)||0)<2); const p=pend.find(p=>ai>p.L.i||(ai===p.L.i&&wd>p.L.w));
       if(p){ pend=pend.filter(x=>x!==p); warned.set(p.id,2); shown={ai:p.ai,r:p.r,a:p.a,full:true}; box(compare(p.a,p.r)); return; } }
     for(const r of trapsOf(a)){ const id=ai+':'+r.other+':'+r.here[1], st=warned.get(id)||0;
@@ -958,22 +959,31 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
       if(st<1&&wd>=Math.max(r.here[0],r.here[1]-2)&&wd<=r.here[1]){ warned.set(id,1); const o=ayat[r.other];
         shown={ai,r,a}; box('<b>انتبه: الموضع الذي تقرؤه الآن يشبه موضعًا في '+esc(placeHere(o))+'.</b><div class="mpl">بعد أن تقرأ الكلمات الثلاث التالية أعرض لك الموضعين هنا، وما قبل المتشابه وما بعده بالأحمر.</div><div style="margin-top:6px"><button class="go" data-tasx="1">اعرض الموضعين الآن</button></div>');
         if(cur) cur.warn++; break; } } }
-  function hint(){ if(!live||!sel) return; const a=sel, k=a.s+':'+a.a, wd=wordsDone(a,doneUpto[k]||0), w=mutWords(a)[wd]; if(!w) return;
-    { const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; } if(window.Adawat) Adawat.peek(a,wd,w); box('<div>الكلمة التالية: <b class="mq">'+esc(w)+'</b></div>'); hideT=setTimeout(()=>box(''),4000); }
+  // the word after the last one he said. The follower's own mark waits a word behind him (what he says last is judged later), so what it has heard to its end is counted too: with the mark alone he was
+  // reminded of the word he had just said, and it was written down as forgotten. Before he begins it is the first word of the place he is on; when his place was lost, the word where he left it
+  function nextWord(){ const tr=live.tr, R=live.rch; let ai=-1, c=0; if(tr.mode==='track'){ ai=tr.ai; c=tr.c; if(ai>=ayat.length){ ai=tr.basmFor>=0?tr.basmFor:-1; c=0; } } else if(tr.gone){ ai=tr.gone.ai; c=tr.gone.c; }
+    if(!(ai>=0&&ai<ayat.length)){ const a=sel&&sel.s>0&&pageOf(sel)===page?sel:ayahsOfPage(page).find(x=>x.s>0); return a?{a,wd:0,first:1}:null; }
+    const I=tr.info(ai), n=I.G.length, a=ayat[ai], S=SEEN[a.s+':'+a.a]; if(R&&R.ai===ai) while(c<n&&I.uE[c]<=R.to) c++; let wd=c<n?I.word[c]:I.word[n-1]+1; if(c>0&&c<n&&I.word[c-1]===wd&&S&&S.has(wd)) wd++;   // the end of a word that he stopped on (its last vowel dropped)
+    if(wd>I.word[n-1]) return ayat[ai+1]?{a:ayat[ai+1],wd:0}:null; return {a,wd}; }
+  // what he said just before the press is heard first (a moment, 1.2 s at most)
+  function hint(){ const L=live; if(!L||L.ask) return; L.ask={to:L.tr.stream.end,t:setTimeout(hintNow,1200)}; if(!(L.tr.stream.end>0)) hintNow(); }
+  function hintNow(){ const L=live, q=L&&L.ask; if(!q) return; clearTimeout(q.t); L.ask=null; if(L.stopping) return; const x=nextWord(), a=x&&x.a, wd=x&&x.wd, w=x&&mutWords(a)[wd]; if(!w) return;
+    { const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; } if(window.Adawat) Adawat.peek(a,wd,w); shown=null; $('micSay').hidden=true; box('<div>'+(x.first?'أول الآية '+AR(AYN(a,0)):'الكلمة التالية')+': <b class="mq">'+esc(w)+'</b></div>'); boxT=Date.now(); hideT=setTimeout(()=>box(''),4000); }
   // the reciter prompted him (fath.js): a reminder like «ذكّرني», and the word is not written
   function helped(a,wd){ if(!live||!a||!hidden) return; const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; if(window.Adawat) Adawat.peek(a,wd,mutWords(a)[wd]||''); }
   function ayah(a,errs){ if(!on()||!a||a.s===0) return; watch(a,a.u.length); const p=pageOf(a); if(cur&&cur.p!==p) finish(); if(!cur){ cur={p,ay:new Set(),red:0,yel:0,hint:PH[p]||0,warn:0,t:Date.now()}; delete PH[p]; }
     const k=a.s+':'+a.a; if(cur.ay.has(k)) return; cur.ay.add(k); for(const e of errs){ if(e.sev==='red') cur.red++; else cur.yel++; } }
   // one measure everywhere, the share of the words read without a mistake: counted on what was shown, not on what the judge said before the rawi's own readings were set right
-  function stat(ay){ let n=0, bad=0, red=0, yel=0; for(const k of ay){ const a=idx[k]; if(!a||a.s===0) continue; const E=lastErrs[k]||[], R=E.filter(e=>e.sev==='red'); n+=a.u.split(' ').length; red+=R.length; yel+=E.length-R.length; bad+=new Set(R.map(e=>e.uth?wordOfChar(a,e.uth[0]):-1)).size; } return {n,red,yel,pct:pct10(n,bad)}; }
+  function stat(ay){ let n=0, bad=0, red=0, yel=0; for(const k of ay){ const a=idx[k]; if(!a||a.s===0) continue; const c=!(k in lastErrs)&&Nat.card(k), E=c?c.errs:lastErrs[k]||[], R=E.filter(e=>e.sev==='red'); n+=a.u.split(' ').length; red+=R.length; yel+=E.length-R.length; bad+=new Set(R.map(e=>e.uth?wordOfChar(a,e.uth[0]):-1)).size; } return {n,red,yel,pct:pct10(n,bad)}; }
   // «أصبتُ»: the page's percentage of this recitation is counted again
   function redo(p){ const H=load(), L=H[p]||[], z=L[L.length-1]; if(!z||z.s!==SESS||!LAST[p]) return; const st=stat(LAST[p]); if(!st.n) return; Object.assign(z,{pct:st.pct,red:st.red,yel:st.yel}); save(H); }
   function finish(){ if(!live) for(const p in PH) delete PH[p]; box(''); const c=cur; cur=null; warned.clear(); pend=[]; if(!c||!c.ay.size) return;
+    for(const a of ayahsOfPage(c.p)){ const k=a.s+':'+a.a, x=!(k in lastErrs)&&Nat.card(k); if(x&&x.hid&&x.upto==null) c.ay.add(k); }   /* he stopped in the middle of the page and went on: what he said of it from memory before he stopped is of the same recitation */
     LAST[c.p]=c.ay; const st=stat(c.ay); if(st.n&&Himma.det()){ const all=ayahsOfPage(c.p).filter(a=>a.s>0).length, H=load(); H[c.p]=PScore.join(H[c.p]||[],{t:Date.now(),pct:st.pct,n:c.ay.size,of:all,red:st.red,yel:st.yel,hint:c.hint,s:SESS},8,x=>PScore.most(x.n,x.of)); save(H); } if(c.hint) Nat.hint(c.hint); }
   document.addEventListener('click',e=>{ const x=e.target.closest&&e.target.closest('[data-tasx]'); if(!x) return;
     if(x.dataset.tasx==='1'&&shown){ if(cur) cur.hint++; warned.set(shown.ai+':'+shown.r.other+':'+shown.r.here[1],2); box(compare(shown.a,shown.r)); }
     else box(''); });
-  return {watch,hint,helped,ayah,finish,load,redo};
+  return {watch,hint,hintNow,helped,ayah,finish,load,redo};
 })();
 // ---------- riwaya: which transmission the reciter follows; uses the private readings file on this phone ----------
 // «مصحف المدينة ١٤٠٥ هجرية» and «مصحف التجويد» are in Hafs 'an 'Asim, so they are always read with Hafs; any other riwaya is read on
@@ -2481,27 +2491,28 @@ const SHOWN={}; let CARDN=0;
 // ---------- page score and live mistake counter (like a score per page): only red counts as wrong ----------
 // a share is never rounded up: ١٠٠٪ is said only where nothing was wrong
 const pct10=(n,bad)=>n?Math.max(0,Math.floor((1-bad/n)*1000+1e-6)/10):null;
-function pageStat(p){ let n=0, bad=0, red=0, yel=0;
-  for(const a of ayahsOfPage(p)){ if(a.s===0) continue; const k=a.s+':'+a.a; if(!(k in lastErrs)) continue; const errs=lastErrs[k]||[], W=a.u.split(' ').length;
-    const dn=doneUpto[k]; n+= dn ? Math.min(W,wordOfChar(a,dn)+1) : W;
+// all: with what he recited of it a moment before, when he stopped and went on (Nat joins the two in one result)
+function pageStat(p,all){ let n=0, bad=0, red=0, yel=0;
+  for(const a of ayahsOfPage(p)){ if(a.s===0) continue; const k=a.s+':'+a.a, c=all&&!(k in lastErrs)&&Nat.card(k); if(!(k in lastErrs)&&!c) continue; const errs=c?c.errs:lastErrs[k]||[], W=a.u.split(' ').length;
+    const dn=c?c.upto:doneUpto[k]; n+= dn ? Math.min(W,wordOfChar(a,dn)+1) : W;
     const bw=new Set(); for(const e of errs){ if(e.sev==='red'){ red++; bw.add(e.uth?wordOfChar(a,e.uth[0]):'x'+bw.size); } else yel++; } bad+=bw.size; }
   return {n,bad,red,yel,pct:pct10(n,bad)}; }
 let HUDLAST='';
 function hud(){ const el=$('hud'); if(!el||!D) return; const st=pageStat(page); if(!st.n){ el.hidden=true; HUDLAST=''; return; }
   el.hidden=false; el.className='hud'+(st.pct<90?' low':st.pct<97?' mid':'');
-  const sig=page+':'+st.red+':'+st.yel; if(HUDLAST&&HUDLAST.split(':')[0]==page&&sig!==HUDLAST&&st.red>+HUDLAST.split(':')[1]) { el.classList.add('bump'); try{ if(live&&navigator.vibrate) navigator.vibrate(60); }catch(e){} }
+  const sig=page+':'+st.bad+':'+st.yel; if(HUDLAST&&HUDLAST.split(':')[0]==page&&sig!==HUDLAST&&st.bad>+HUDLAST.split(':')[1]) { el.classList.add('bump'); try{ if(live&&navigator.vibrate) navigator.vibrate(60); }catch(e){} }
   HUDLAST=sig;
   const cnt=(n,one,two,few,many)=>CW(n,'',one,two,few,many);
-  el.innerHTML='<b>'+AR(Math.floor(st.pct))+'٪</b><span class="hl">'+(st.red?'<span class="hr">'+cnt(st.red,'خطأ واحد','خطآن','أخطاء','خطأً')+'</span>':'<span class="hg">لا أخطاء</span>')+(st.yel&&!LIVE_ON()?'<span class="hy">'+cnt(st.yel,'موضع للمراجعة','موضعان للمراجعة','مواضع للمراجعة','موضعًا للمراجعة')+'</span>':'')+'</span>'; }
+  el.innerHTML='<b>'+AR(Math.floor(st.pct))+'٪</b><span class="hl">'+(st.bad?'<span class="hr">'+cnt(st.bad,'خطأ واحد','خطآن','أخطاء','خطأً')+'</span>':'<span class="hg">لا أخطاء</span>')+(st.yel&&!LIVE_ON()?'<span class="hy">'+cnt(st.yel,'موضع للمراجعة','موضعان للمراجعة','مواضع للمراجعة','موضعًا للمراجعة')+'</span>':'')+'</span>'; }
 const PScore=(()=>{ const KEY='mus.pscore'; const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>Keep.put(KEY,JSON.stringify(o));
   // a page's percentage is of the page (nearly) whole. What was heard of a part of it takes the place of no whole one, and only the last such part is kept
   const words=p=>ayahsOfPage(+p).reduce((n,a)=>n+(a.s>0?a.u.split(' ').length:0),0), most=(n,of)=>!of||n/of>=.9, join=(L,x,max,whole)=>{ const W=L.filter(whole); return whole(x)?W.concat(x).slice(-max):W.slice(1-max).concat(x); };
   let cur=null; // page being recited live
   function track(p){ if(!live){ cur=null; return; } const q=cur; cur=p; if(q!==null&&q!==p) looksDone().then(()=>finish(q)); }
-  function finish(p){ if(p==null){ p=cur; cur=null; } if(p==null||DEMO||hidden||!Himma.det()) return; const st=pageStat(p); if(st.n<5) return;
-    const H=load(), W=words(p); H[p]=join(H[p]||[],{t:Date.now(),pct:st.pct,n:st.n,red:st.red,yel:st.yel,s:SESS},10,x=>most(x.n,W)); save(H); }
+  function finish(p){ if(p==null){ p=cur; cur=null; } if(p==null||DEMO||hidden||!Himma.det()) return; const st=pageStat(p,true); if(st.n<5) return;
+    const H=load(), W=words(p); H[p]=join((H[p]||[]).filter(x=>x.s!==SESS),{t:Date.now(),pct:st.pct,n:st.n,red:st.red,yel:st.yel,s:SESS},10,x=>most(x.n,W)); save(H); }
   // «أصبتُ»: the page's percentage of this recitation is counted again
-  function redo(p){ const H=load(), L=H[p]||[], z=L[L.length-1]; if(!z||z.s!==SESS) return; const st=pageStat(p); if(st.n!==z.n) return; Object.assign(z,{pct:st.pct,red:st.red,yel:st.yel}); save(H); }
+  function redo(p){ const H=load(), L=H[p]||[], z=L[L.length-1]; if(!z||z.s!==SESS) return; const st=pageStat(p,true); if(st.n!==z.n) return; Object.assign(z,{pct:st.pct,red:st.red,yel:st.yel}); save(H); }
   // every page he recited, by its last whole recitation, seen or from memory: {p, t, pct, L: the last ones}; part: the share of it that was heard, where it was never recited whole. The old grades out of ten are read again as a share of words
   function all(){ const M={}, add=(p,x)=>{ (M[p]||(M[p]=[])).push(x); }, H=load(), T=Tas.load(); for(const p in H) for(const x of H[p]) add(p,{t:x.t,pct:x.pct,part:Math.min(1,x.n/(words(p)||1))}); for(const p in T) for(const x of T[p]){ let q=x.pct; if(q==null){ const W=ayahsOfPage(+p).reduce((n,a)=>n+(a.s>0?a.u.split(' ').length:0),0)*(x.of?Math.min(1,x.n/x.of):1); q=W?Math.max(0,Math.round((1-Math.min(W,x.red||0)/W)*1000)/10):0; } add(p,{t:x.t,pct:q,part:x.of?Math.min(1,x.n/x.of):1}); }
     return Object.keys(M).map(p=>{ const A=M[p].sort((x,y)=>x.t-y.t), L=A.filter(x=>!(x.part<.9)), z=L[L.length-1]||A[A.length-1]; return {p:+p,t:z.t,pct:z.pct,L,part:L.length?0:z.part}; }); }
@@ -2670,7 +2681,7 @@ const NS=()=>{ try{ return localStorage.getItem('mus.ns')==='1'; }catch(e){ retu
 // what the listener has to say, seen for a moment above the bottom bar: the line it used to be written in is off the screen now
 { const el=document.createElement('div'); el.id='micSay'; el.setAttribute('role','status'); el.hidden=true; el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bbh,96px) + 10px);z-index:61;max-width:min(92vw,520px);background:#fff;color:#1f5f35;border:1px solid #cfe3d6;border-radius:14px;padding:8px 14px;font-size:16px;font-weight:700;line-height:1.5;text-align:center;box-shadow:0 3px 14px rgba(0,0,0,.12);pointer-events:none'; document.body.appendChild(el); let t=0;
   const SAY=/^(أجهّز|تعذّر إحضار|المحرك غير|لم يُفتح|لا يوجد ميكروفون|اقرأ من أي|انتقلتَ|أبحث عن الموضع|خطأ أثناء|أُكمل|توقّف)/, BAD=/^(المحرك غير|لم يُفتح|لا يوجد|خطأ)/;
-  new MutationObserver(()=>{ const x=$('lst').textContent; clearTimeout(t); if(!SAY.test(x)){ el.hidden=true; return; } el.textContent=x; el.style.color=BAD.test(x)?'#b3261e':'#1f5f35'; if(el.hidden) el.hidden=false; if(!/^(أجهّز|أُكمل)/.test(x)) t=setTimeout(()=>{ el.hidden=true; },BAD.test(x)?8000:/^توقّف/.test(x)?1500:3500); }).observe($('lst'),{childList:true,characterData:true,subtree:true}); }
+  new MutationObserver(()=>{ const x=$('lst').textContent; clearTimeout(t); if(!SAY.test(x)){ el.hidden=true; return; } el.textContent=x; el.style.color=BAD.test(x)?'#b3261e':'#1f5f35'; if(el.hidden) el.hidden=false; if(!/^(أجهّز|أُكمل)/.test(x)){ let n=BAD.test(x)?8:0; const off=()=>{ if(n>0){ if(!document.querySelector('dialog[open]')) n--; t=setTimeout(off,1000); } else el.hidden=true; }; t=setTimeout(off,n?1000:/^توقّف/.test(x)?1500:3500); }   /* what went wrong waits behind the result, and is there when he closes it */ }).observe($('lst'),{childList:true,characterData:true,subtree:true}); }
 window.hush=by=>{ if(by!=='cmp') try{ Cmp.hush(); }catch(e){} if(by==='mic'&&window.HUSH) HUSH(); try{ if(by!=='listen'&&window.Adawat) Adawat.stopListen(); }catch(e){} const f=$('fwBar'), x=$('fwX'); if(f&&x&&!f.hidden) x.click(); document.querySelectorAll('[data-sp].on').forEach(b=>b.click()); };
 let STARTING=false, STARTNO=false, MICT=0;
 async function startLive(){ if(live||STARTING) return; STARTING=true; STARTNO=false; try{ await startLive0(); }finally{ STARTING=false; } }
@@ -2718,12 +2729,13 @@ let LIVEPG=0;
 const SCR=(()=>{ let l=null, on=false; const get=async()=>{ try{ if(on&&navigator.wakeLock&&(!l||l.released)&&document.visibilityState==='visible') { const w=await navigator.wakeLock.request('screen'); if(!on||(l&&!l.released)){ try{ w.release(); }catch(e){} } else l=w; } }catch(e){} }; document.addEventListener('visibilitychange',get); return {on(){ on=true; get(); },off(){ on=false; try{ l&&l.release(); }catch(e){} l=null; }}; })();
 function liveTurn(a,done){ if(QUIET) return; const p=pageOf(a); if(p===page){ LIVEPG=0; return; }
   const on=sel&&sel.s>0&&pageOf(sel)===page, seq=on&&p===page+1&&ayat.indexOf(a)===ayat.indexOf(sel)+1;
+  if(done&&p===page-1&&ayat.indexOf(a)>=ayat.indexOf(ayahsOfPage(page)[0])-3){ LIVEPG=0; return; }   // he turned the page himself a little before its end: it is not turned back for the last two or three ayat
   if(seq||done){ LIVEPG=0; go(p); } else LIVEPG=p; }
 let QUIET=false;   // the correction comes after the reading: nothing on the page moves or is marked while he reads
 const quietly=f=>{ QUIET=!!(live&&live.quiet); try{ return f(); }finally{ QUIET=false; } };
 function handleStep(r){ return quietly(()=>{ handleStep0(r); if(r&&!QUIET&&window.Hams) Hams.step(r,live,x=>{ if(window.Phone) Phone.note(x,7000); }); }); }
 function handleStep0(r){
-  if(!r) return; const LST=QUIET?{}:$('lst'); const tr=live?live.tr:null; if(r.said) for(const [ai,w] of r.said) if(TAY[ai]) sawWord(TAY[ai].s+':'+TAY[ai].a,w);
+  if(!r) return; const LST=QUIET||live&&live.stopping?{}:$('lst'); const tr=live?live.tr:null; if(r.said) for(const [ai,w] of r.said) if(TAY[ai]) sawWord(TAY[ai].s+':'+TAY[ai].a,w);
   if(r.quick&&(!QUIET||live.file)&&tr) for(const q of r.quick) tellSoon(TAY[q.ai],q);
   for(const e of r.events){
     const a=e.ai!=null?TAY[e.ai]:null, k=a?a.s+':'+a.a:'';
@@ -2755,6 +2767,7 @@ function handleStep0(r){
   if(r.lag!=null&&live){ live.lags.push(r.lag+0.5); if(live.lags.length>8) live.lags.shift();
     const avg=live.lags.reduce((x,y)=>x+y,0)/live.lags.length; LASTLAG=+avg.toFixed(2);
     $('lat').textContent='الكلمة تُصحَّح بعد حوالي '+AR(avg.toFixed(1)).replace('.','٫')+' ثانية من نطقها. الكلمة التي تقرؤها الآن لا تُحكم حتى تكملها.'+(r.slow?' جهازك أبطأ من قراءتك، فسيتأخر التصحيح قليلًا ولن يضيع. تمهّل أو أغلق التطبيقات الأخرى.':''); }
+  if(live&&r.ai!=null&&r.reach!=null) live.rch={ai:r.ai,to:r.reach}; if(live&&live.ask&&!(r.audioEnd*16000<live.ask.to-3200)) Tas.hintNow();
   render();
 }
 // when an ayah is finished, it is judged again on its whole sound at once: the reader's pace is taken from the whole ayah,
