@@ -1,0 +1,50 @@
+engine 813
+riwaya hafs Husary_128kbps
+  ok   prompted after he stopped mid-ayah 5.041
+  ok   at the word he stopped before (67:2, word 5), in sound {"t":31676,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5020,"ok":true,"x":{"t0":9.02,"t1":13}}
+  ok   the loudspeaker was not taken for him {"wait":null,"MODE":"free","talking":0,"tries":1,"bowed":false,"place":{"ai":5242,"w":5}}
+  ok   the right word after the mistake 
+[["67:1",[]],["67:2",["yellow letter 54,56"]],["67:3",["red letter 15,17","red tajweed 17,19","red letter 19,21"]]]
+  ok   harvest: 67:1 memorised, 67:2 (prompted) not [3,1,9]
+ERRS [["67:1",[]],["67:2",["y letter ءَ>فَ"]],["67:3",["r letter سَ>خَ","r tajweed بڇ>لَ","r letter عَ>قَ"]],["67:4",[]]]
+{"t":16023,"e":"warm","k":"67:1","ms":1400,"r":0.05852532137359834}
+{"t":18629,"e":"warm","k":"67:2","ms":2153,"r":0.06000531609435208}
+{"t":26813,"e":"warm","k":"67:3","ms":3538,"r":0.057276705806701154}
+{"t":31676,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5020,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":31677,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":35757,"e":"said","ok":true}
+{"t":49032,"e":"warm","k":"67:4","ms":1656,"r":0.05872564187431527}
+{"t":73075,"e":"right","k":"67:3","w":2,"after":3291}
+{"t":73076,"e":"sound","x":"67:3","t0":1.96,"t1":4.3}
+{"t":74868,"e":"warm","k":"67:5","ms":4492,"r":0.061826039530384805}
+{"t":75476,"e":"said","ok":true}
+errors: none
+FAILED: 0
+engine 2061
+riwaya warsh mq:120
+  ok   prompted after he stopped mid-ayah 5.081
+  ok   at the word he stopped before (67:2, word 5), in sound {"t":40985,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5077,"ok":true,"x":{"t0":35.760000000000005,"t1":41.76}}
+  ok   the loudspeaker was not taken for him {"wait":null,"MODE":"free","talking":0,"tries":1,"bowed":false,"place":{"ai":5242,"w":5}}
+  ok   prompted with the next ayah 
+  ok   67:4 from its first word {"t":90634,"e":"prompt","ai":5244,"w":0,"w1":2,"q":5049,"ok":true,"x":{"t0":77.74,"t1":81.22}}
+  ok   a second, longer prompt 
+  ok   longer {"t":99585,"e":"prompt","ai":5244,"w":0,"w1":9,"q":5051,"ok":true,"x":{"t0":77.74,"t1":94.75999999999999}}
+  ok   then silence, no third 
+  FAIL no false red ["67:3 letter وُ"]
+  ok   harvest: 67:1 memorised, 67:2 (prompted) not [3,1,9]
+ERRS [["67:1",[]],["67:2",[]],["67:3",["r letter وُ>بُ","y ghunnah ںںں>"]]]
+{"t":20172,"e":"warm","k":"67:1","ms":2733,"r":0.0590860811674989}
+{"t":24861,"e":"warm","k":"67:2","ms":4176,"r":0.06069842653370306}
+{"t":35319,"e":"warm","k":"67:3","ms":4910,"r":0.06044184465576839}
+{"t":40985,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5077,"ok":true,"x":{"t0":35.760000000000005,"t1":41.76}}
+{"t":40986,"e":"sound","x":"67:2","t0":35.760000000000005,"t1":41.76}
+{"t":47046,"e":"said","ok":true}
+{"t":68067,"e":"warm","k":"67:4","ms":2982,"r":0.06152517043417924}
+{"t":90634,"e":"prompt","ai":5244,"w":0,"w1":2,"q":5049,"ok":true,"x":{"t0":77.74,"t1":81.22}}
+{"t":90661,"e":"sound","x":"67:4","t0":77.74,"t1":81.22}
+{"t":94174,"e":"said","ok":true}
+{"t":99585,"e":"prompt","ai":5244,"w":0,"w1":9,"q":5051,"ok":true,"x":{"t0":77.74,"t1":94.75999999999999}}
+{"t":99585,"e":"sound","x":"67:4","t0":77.74,"t1":94.75999999999999}
+{"t":112626,"e":"said","ok":null}
+errors: none
+FAILED: 1
