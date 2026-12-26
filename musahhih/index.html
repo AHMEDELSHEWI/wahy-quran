@@ -959,8 +959,7 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
       if(st<1&&wd>=Math.max(r.here[0],r.here[1]-2)&&wd<=r.here[1]){ warned.set(id,1); const o=ayat[r.other];
         shown={ai,r,a}; box('<b>انتبه: الموضع الذي تقرؤه الآن يشبه موضعًا في '+esc(placeHere(o))+'.</b><div class="mpl">بعد أن تقرأ الكلمات الثلاث التالية أعرض لك الموضعين هنا، وما قبل المتشابه وما بعده بالأحمر.</div><div style="margin-top:6px"><button class="go" data-tasx="1">اعرض الموضعين الآن</button></div>');
         if(cur) cur.warn++; break; } } }
-  // before his place is known: the first ayah of the page he has open. A word heard to its end is behind him though it is not judged yet
-  function hint(){ if(!live) return; const a=sel&&sel.s>0&&(pageOf(sel)===page||live.tr.mode==='track')?sel:ayahsOfPage(page).find(x=>x.s>0); if(!a) return; const k=a.s+':'+a.a, P=window.Fath&&Fath.state().place, wd=Math.max(wordsDone(a,doneUpto[k]||0),P&&ayat[P.ai]===a?P.w:0), w=mutWords(a)[wd]; if(!w) return;
+  function hint(){ if(!live||!sel) return; const a=sel, k=a.s+':'+a.a, wd=wordsDone(a,doneUpto[k]||0), w=mutWords(a)[wd]; if(!w) return;
     { const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; } if(window.Adawat) Adawat.peek(a,wd,w); box('<div>الكلمة التالية: <b class="mq">'+esc(w)+'</b></div>'); hideT=setTimeout(()=>box(''),4000); }
   // the reciter prompted him (fath.js): a reminder like «ذكّرني», and the word is not written
   function helped(a,wd){ if(!live||!a||!hidden) return; const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; if(window.Adawat) Adawat.peek(a,wd,mutWords(a)[wd]||''); }
