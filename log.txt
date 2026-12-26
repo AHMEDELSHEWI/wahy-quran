@@ -1,0 +1,5 @@
+engine 1865
+riwaya qalun mq:270 page 158
+sounds in 28
+  ok   listening 
+REDS {"7:59":["tajweed ٰ"]}
