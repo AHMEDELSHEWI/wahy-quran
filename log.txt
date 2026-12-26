@@ -1,0 +1,2 @@
+ERR TypeError: Cannot read properties of undefined (reading 'page')
+    at /home/runner/work/wahy-quran/wahy-quran/fahs/g1x/gone.js:11:37
