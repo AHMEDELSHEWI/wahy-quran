@@ -16,7 +16,7 @@ function at(s,a){ const L=DB&&DB.s[s-1]; if(!L||!a) return null; let i=0; while(
 function part(s,i){ const L=DB.s[s-1], x=L[i], n=C().D().counts?C().D().counts[s-1]:0; return {s,i,a:x[0],b:i+1<L.length?L[i+1][0]-1:(n||last(s)),v:x[1],t:x[2]||'',n:L.length}; }
 const LAST={}; function last(s){ if(LAST[s]) return LAST[s]; let m=0; for(const y of C().ayat()) if(y.s===s&&y.a>m) m=y.a; return LAST[s]=m; }
 const title=q=>q.t||(q.n===1?'السورة كلها مقطع واحد':'مقطع بلا عنوان في الكتاب');
-const range=q=>q.a===q.b?'الآية '+AR(q.a):'الآيات '+AR(q.a)+' إلى '+AR(q.b);
+const range=(q,s)=>{ const a=C().num({s,a:q.a},0), b=C().num({s,a:q.b}); return a===b?'الآية '+AR(a):'الآيات '+AR(a)+' إلى '+AR(b); };
 
 // ---------- the page ----------
 // items: the words' boxes on the picture (W by H); show: neither reciting nor hidden
@@ -53,7 +53,7 @@ async function open(s,a){ const c=C(); if(!s){ const z=c.sel(), L=c.ayahsOfPage(
   function draw(at0){ d.querySelector('b').textContent='موضوعات سورة '+names[S-1]; const L=DB.s[S-1], cur=A?at(S,A).i:-1, V=[...new Set(L.map(x=>x[1]))];
     b.innerHTML='<button type="button" class="mwsw" aria-pressed="'+on()+'"><span>تلوين الصفحة بحسب الموضوع</span><b>'+(on()?'يعمل':'متوقف')+'</b></button><div class="mwL"></div><div class="srP"></div><div class="small mwS" style="margin-top:6px">'+SRC()+'، '+(V.length>1?'المجلدان '+V.map(AR).join(' و'):'المجلد '+AR(V[0]))+'.</div>';
     const box=b.querySelector('.mwL'), nav=b.querySelector('.srP'), src=b.querySelector('.mwS');
-    const row=i=>{ const q=part(S,i); return '<div role="button" tabindex="0" class="mwl" data-i="'+i+'"'+(i===cur?' aria-current="true"':'')+'><i style="background:'+TINT[i%2]+'"></i><b>'+esc(title(q))+'</b><span>'+range(q)+'</span></div>'; };
+    const row=i=>{ const q=part(S,i); return '<div role="button" tabindex="0" class="mwl" data-i="'+i+'"'+(i===cur?' aria-current="true"':'')+'><i style="background:'+TINT[i%2]+'"></i><b>'+esc(title(q))+'</b><span>'+range(q,S)+'</span></div>'; };
     nav.innerHTML='<button type="button" class="sec">السابقة</button><span>.</span><button type="button" class="sec">التالية</button>';
     const m=parseFloat(getComputedStyle(d).maxHeight), H=Math.min(innerHeight-8,m>0?m:innerHeight), room=H-(box.getBoundingClientRect().top-d.getBoundingClientRect().top)-nav.offsetHeight-src.offsetHeight-26;
     const ends=[0]; let i=0; while(i<L.length){ box.innerHTML=''; let j=i; for(;j<L.length;j++){ box.insertAdjacentHTML('beforeend',row(j)); if(j>i&&box.offsetHeight>room){ box.lastElementChild.remove(); break; } } ends.push(j); i=j; }
@@ -68,7 +68,7 @@ async function open(s,a){ const c=C(); if(!s){ const z=c.sel(), L=c.ayahsOfPage(
 function toggle(v){ const n=v==null?!on():!!v; FORCE=false; try{ localStorage.setItem(KEY,n?'1':'0'); }catch(e){} const f=()=>{ try{ C().redraw(); }catch(e){} }; f(); if(n&&!DB) load().then(f).catch(()=>{}); }
 
 // ---------- the word panel: the ayah's topic, above its tafsir ----------
-function fill(el,s,a){ style(); load().then(()=>{ if(!el.isConnected) return; const q=at(s,a); if(!q) return; el.className='mwp'; el.innerHTML='<b>'+(q.t?'الموضوع: '+esc(q.t):esc(title(q)))+'</b><span class="small">'+range(q)+'</span><button type="button" class="go">موضوعات السورة</button>'; el.querySelector('button').onclick=()=>open(s,a); }).catch(()=>{}); }
+function fill(el,s,a){ style(); load().then(()=>{ if(!el.isConnected) return; const q=at(s,a); if(!q) return; el.className='mwp'; el.innerHTML='<b>'+(q.t?'الموضوع: '+esc(q.t):esc(title(q)))+'</b><span class="small">'+range(q,s)+'</span><button type="button" class="go">موضوعات السورة</button>'; el.querySelector('button').onclick=()=>open(s,a); }).catch(()=>{}); }
 
 // ---------- its place in the settings ----------
 function button(){ const g=document.querySelector('#toolsD .tgrid'); if(!g) return false; if(document.getElementById('mwBtn')) return true; const b=document.createElement('button'); b.id='mwBtn'; b.type='button';

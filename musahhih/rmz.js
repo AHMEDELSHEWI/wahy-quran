@@ -28,6 +28,7 @@ const I={ recite:{
   plan:CAL+'|s M8.4 15.2l2.6 2.5 4.6-4.7', steady:CAL+'|g@8,13.8,1.5|g@12,13.8,1.5|g@16,13.8,1.5|g@8,17.4,1.5|d@12,17.4,1.1|d@16,17.4,1.1',
   test:'f#4.8,4,14.4,17.2,2.6|g#8.8,2.4,6.4,3.8,1.6|l M8.2 11.2l1.4 1.4 2.3-2.5M14.2 11.6h2.2M8.2 16.2l1.4 1.4 2.3-2.5M14.2 16.6h2.2',
   pageerr:'f '+PAGE+'|l M14 2.8v5h5|g@12,14.4,4.3|l M10.4 12.8l3.2 3.2M13.6 12.8l-3.2 3.2',
+  myerr:'f#5,3.2,15,17.6,2.2|s M3.2 7.4h3.6M3.2 12h3.6M3.2 16.6h3.6|g@13.4,12,4.2|l M11.8 10.4l3.2 3.2M15 10.4l-3.2 3.2',
   marks:'f M4 2.8h10.4v17.6L9.2 16 4 20.4z|g M20.4 6.2l1.8 1.4-6.6 8.6-2.8 1.4.6-3z',
   twins:'f#2.8,2.8,12.4,14.4,2.2|g#8.8,6.8,12.4,14.4,2.2|l M12 11.6h6M12 16.4h6',
   star:'g M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4-4.7-4.6 6.5-.9z',
@@ -103,8 +104,8 @@ const titles=o=>{ const e=document.createElement('style'); let a=[], c=''; for(c
 const put=(id,n)=>{ const b=document.getElementById(id), v=b&&b.querySelector('svg'); if(v) v.outerHTML=svg(n,null,24); };
 window.Rmz={K,svg,chip,lab,titles,put,style,has:n=>n in D,kind:n=>KOF[n],names:k=>Object.keys(k==null?D:I[k])}; style();
 if(document.querySelector('.dock .bbar')){ // the corrector's own screens; every other window asks for its icon where it is drawn
-  if(window.ICO) Object.assign(ICO,{review:svg('pageerr'),eye:svg('eye'),eyeoff:svg('eyeoff')});
-  put('hmBtn','rehal'); put('logBtn','pageerr'); put('hideBtn','eyeoff'); put('moreBtn','gear'); put('adwS2','find'); put('qirBtn','pages'); put('asTop','autoscroll');
+  if(window.ICO) Object.assign(ICO,{review:svg('myerr'),eye:svg('eye'),eyeoff:svg('eyeoff')});
+  put('hmBtn','rehal'); put('logBtn','myerr'); put('hideBtn','eyeoff'); put('moreBtn','gear'); put('adwS2','find'); put('qirBtn','pages'); put('asTop','autoscroll');
   for(const [t,n] of [['w','rehal'],['n','harvest'],['b','medal'],['f','people']]){ const b=document.querySelector('#hmD .tabs [data-t='+t+']'); if(b) b.insertAdjacentHTML('afterbegin',svg(n,null,20)); }
   for(const [t,n] of [['s','index'],['j','juz'],['h','hizb'],['p','page']]){ const b=document.querySelector('#idx .tabs [data-t='+t+']'); if(b) b.insertAdjacentHTML('afterbegin',svg(n,null,20)); }
   titles({'#idx>.top b':'index','#hmD>.top b':'rehal','#dwD>.top b':'twins','#durD>.top b':'lesson','#riwD>.top b':'riwaya','#qirD>.top>b':'pages','#wqT':'library','#mbZ>.ptT>b':'myfiles','#adwListen>.top>b':'repeat','#adwMarks>.top>b':'marks','#adwSrch>.top>b':'find','#adwTest>.top>b':'test','#adwTestR>.top>b':'test','#fwAudio>.top>b':'radio','#fwGh>.top>b':'meaning','#fwPlan>.top>b':'plan','#fwMutun>.top>b':'mutun','#mwD>.top>b':'topics','#mnD>.top>b':'lesson','#tdbD>.top>b':'ponder','#kuD>.top>b':'dlall','#fthM>.top>b':'hands','#phM>.top>b':'mode','#phD>.top>b':'phone'}); } })();

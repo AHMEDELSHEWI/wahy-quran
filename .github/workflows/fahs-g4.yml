@@ -1,0 +1,21 @@
+name: fahs-g4
+on: { push: { branches: [ lab-fahs-g4 ] } }
+permissions: { contents: write }
+concurrency: { group: fahs-g4, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy: { fail-fast: false, matrix: { j: [ { n: a, c: "node fahs/as.js 2:146 2:214 2:267 3:23 3:110 3:111 3:113 4:60 4:176 9:62 9:103 9:106 10:15 16:76" }, { n: b, c: "node fahs/as.js 18:28 24:28 25:27 38:7 49:3 49:11 53:33 54:48 56:28 58:2 58:8 59:3 59:9 60:7 61:4 70:39 74:14" }, { n: c, c: "node fahs/eyes.js 384x785 warsh 'library|sheet|dates|mistakes|ponder'" }, { n: d, c: "node fahs/eyes.js 360x640 qunbul 'dates|ponder|listen|search|word|lists'" } ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          mkdir -p out /tmp/old; git fetch -q --depth 1 origin 841632b6427aef1b0a4ea211bc4c96940e59a812 && git archive FETCH_HEAD musahhih | tar x -C /tmp/old
+          timeout 660 bash -c "$C" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "fahs results" && git push -qf "$TO" HEAD:refs/heads/lab-fahs-g4-${{ matrix.j.n }}

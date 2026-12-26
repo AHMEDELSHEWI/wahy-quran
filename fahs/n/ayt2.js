@@ -1,0 +1,2 @@
+const {R,J,d}=require('./base.js'); const L={}; for(const a of d.ayat) if(a.s>0) (L[a.s]=L[a.s]||[])[a.a-1]=a.p.length;
+for(const q of process.argv.slice(2)){ const [f,s,a]=q.split(','); const T=J('data/ayt/'+f+'.json')[s]; console.log(q); for(let i=Math.max(0,a-3);i<Math.min(T.length,+a+3);i++) console.log('  ',i+1,T[i]&&T[i].join('-'),T[i]?((T[i][1]-T[i][0])/1000).toFixed(1)+'s':'null','len',L[s][i],T[i]?((T[i][1]-T[i][0])/L[s][i]).toFixed(0):'' ,T[i+1]&&T[i]?'gap '+(T[i+1][0]-T[i][1]):''); }

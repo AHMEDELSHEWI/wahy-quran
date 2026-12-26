@@ -80,7 +80,7 @@
     catch(e){ if(my!==seq) return; box.setAttribute('dir','rtl'); box.innerHTML='<div class="small">لم أستطع فتح التفسير الآن. يحتاج التفسير إلى اتصال بالإنترنت، فحاول مرة أخرى بعد قليل.</div>'; return; }
     if(my!==seq) return;
     if(!r){ box.setAttribute('dir','rtl'); box.innerHTML='<div class="small">لا يوجد في '+esc(t[1])+' كلام عن هذه الآية. اختر تفسيرًا آخر.</div>'; return; }
-    const note=r.from!==a?'<div class="small" dir="rtl">هذا الكتاب شرح هذه الآية مع الآية '+String(r.from).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+' قبلها، وهذا كلامه هناك.</div>':'';
+    const note=r.from!==a?'<div class="small" dir="rtl">هذا الكتاب شرح هذه الآية مع الآية '+String(r.from).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+(window.MushafCtx&&MushafCtx.hn?MushafCtx.hn(s,r.from):'')+' قبلها، وهذا كلامه هناك.</div>':'';
     const paras=r.t.split(/\n+/).map(p=>'<p>'+esc(p)+'</p>').join('');
     const long=r.t.length>1400;
     box.innerHTML='<div class="tfh"><b>'+esc(t[1])+'</b></div>'+note

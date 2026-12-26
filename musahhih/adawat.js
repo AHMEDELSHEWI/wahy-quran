@@ -100,6 +100,8 @@ const SURAS=()=>C().D().names.map((n,i)=>({i:i+1,n:fold(n)}));
 const dig=q=>q.replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x660)).trim();
 // names of surahs in daily use, beside those of the mushaf
 const ALSO={'تبارك':67,'براه':9,'الدهر':76,'المومن':40,'حم السجده':41,'بني اسراييل':17,'ن':68,'نون':68,'القتال':47,'عم':78,'عم يتسالون':78};
+// the ayah that the mushaf on the page numbers n: the number typed may be read off it (the one that Hafs numbers n is shown under it)
+function byNum(s,n){ const c=C(); return c.num?c.ayat().find(a=>a.s===s&&!(c.bism&&c.bism(a))&&c.num(a,0)<=n&&n<=c.num(a)):null; }
 function parseRef(q){ q=dig(q).replace(/(\d)\s*(?:-|–|—|إلى|الى)\s*\d{1,3}$/,(m,d,i,s)=>/^\s*\d+$/.test(s.slice(0,i+1))?m:d);   // a range opens at its first ayah
   let m=q.match(/^(\d{1,3})\s*[:：\/\-،, ]\s*(\d{1,3})$/); if(m) return {s:+m[1],a:+m[2]};
   m=q.match(/^(?:سوره|سورة)?\s*(.+?)(?:[\s،,:]*(?:ال)?[اآ]ي[ةه])?[\s،,:]*(\d{1,3})?$/); if(!m) return null; const nq=fold(m[1]); if(!nq) return null;
@@ -190,7 +192,7 @@ function openSearch(o){ if(!window.Bahth){ const x=document.createElement('scrip
       if(!v){ N.textContent='يبحث في نص المصحف كله بلا تشكيل، ويطابق الرسم العثماني والرسم المعتاد معًا.'; R.innerHTML=Bahth.scope()+recentHTML(); return; }
       const pl=parsePlace(v), ref=pl||parseRef(v); let h=''; if(!ref&&window.Sual&&window.Sual.isQ(v)) h='<div role="button" class="res" data-toask="1"><div class="p">هذا سؤال؟ اضغط لترى جوابه من الكتب</div></div>';
       if(pl) h+=pl.say?'<p class="small">'+pl.say+'</p>':'<div role="button" class="res" data-pg="'+pl.p+'"><div class="p">انتقل إلى '+pl.t+(pl.a?'، صفحة '+AR(pl.p):'')+'</div>'+(pl.a?'<div class="q">'+esc(cutA(pl.a.u,140))+'</div>':'')+'</div>'; else
-      if(ref){ const a=C().idx()[ref.s+':'+ref.a]; if(a) h+='<div role="button" class="res" data-k="'+a.s+':'+a.a+'"><div class="p">انتقل إلى '+esc(place(a))+'، صفحة '+AR(C().pageOf(a))+'</div><div class="q">'+esc(cutA(a.u,140))+'</div></div>'; else { const nm=C().D().names[ref.s-1], n=nm&&C().ayat().filter(x=>x.s===ref.s).length; h+='<p class="small">'+(nm?'عدد آيات سورة '+esc(nm)+' '+AR(n)+(nm&&n&&num(C().ayat().filter(x=>x.s===ref.s).pop())!==n?' بعدّ حفص':'')+'.':'عدد سور القرآن ١١٤.')+'</p>'; } }
+      if(ref){ const a=C().idx()[ref.s+':'+ref.a], o=byNum(ref.s,ref.a), go=a=>'<div role="button" class="res" data-k="'+a.s+':'+a.a+'"><div class="p">انتقل إلى '+esc(place(a))+'، صفحة '+AR(C().pageOf(a))+'</div><div class="q">'+esc(cutA(a.u,140))+'</div></div>'; if(a||o) h+=(o&&o!==a?go(o):'')+(a?go(a):''); else { const nm=C().D().names[ref.s-1], n=nm&&C().ayat().filter(x=>x.s===ref.s).length; h+='<p class="small">'+(nm?'عدد آيات سورة '+esc(nm)+' '+AR(n)+(nm&&n&&num(C().ayat().filter(x=>x.s===ref.s).pop())!==n?' بعدّ حفص':'')+'.':'عدد سور القرآن ١١٤.')+'</p>'; } }
       const S=Bahth.lafz(v,search,R,run,set); if(!h&&!ref&&!S.n&&window.Sual&&window.Sual.isQ(v,1)) h='<div role="button" class="res" data-toask="1"><div class="p">هذا سؤال؟ اضغط لترى جوابه من الكتب</div></div>';
       const cnt=n=>n===1?'آية واحدة':n===2?'آيتين':AR(n)+(n%100>=3&&n%100<=10?' آيات':' آية'); N.textContent=S.n?(S.full&&S.full<S.n?'اللفظ كلمةً كاملة في '+cnt(S.full)+(S.near?'، وما يقاربه في ':'، وجزءًا من كلمة في ')+cnt(S.n-S.full)+'.':'وُجد في '+cnt(S.n)+'.'):(ref?'':norm(v).length<2||soft(norm(v)).length<2?'اكتب حرفًا آخر على الأقل ليبدأ البحث.':'لا توجد آية بهذا اللفظ. جرّب كلمة أقصر أو كلمة أخرى من الآية.'); if(S.note) N.textContent=S.note;
       // many results: one line each, the words around the match and the place beside them
@@ -303,7 +305,7 @@ function openListen(from){ const c=C(); const a0=from||c.sel()||c.ayahsOfPage(c.
   b.innerHTML='<div class="small">من '+esc(place(a0))+'</div>'
     +(recs.length?'':'<div class="small" style="color:var(--amber)">لا يوجد عندي قارئ برواية '+esc(c.riwName())+' له توقيت للآيات، فاخترت لك قراء رواية حفص.</div>')
     +'<div class="row"><label class="f">القارئ<select id="lsRec">'+list.map(r=>'<option value="'+r[0]+'"'+(r[0]===recSel?' selected':'')+'>'+esc(r[1])+'</option>').join('')+'</select></label></div>'
-    +'<div class="row"><label class="f">إلى الآية<select id="lsTo">'+sAy.filter(x=>x.a>=a0.a).map(x=>'<option value="'+x.a+'"'+(x===pgEnd?' selected':'')+'>'+AR(numL(x))+(x===pgEnd?' (آخر الصفحة)':'')+'</option>').join('')+'</select></label>'
+    +'<div class="row"><label class="f">إلى الآية<select id="lsTo">'+sAy.filter((x,i)=>x.a>=a0.a&&(!sAy[i+1]||(c.num?c.num(sAy[i+1],0):0)!==numL(x))).map((x,i,L)=>{ const e=x===L.find(z=>z.a>=pgEnd.a); return '<option value="'+x.a+'"'+(e?' selected':'')+'>'+AR(numL(x))+(e?' (آخر الصفحة)':'')+'</option>'; }).join('')+'</select></label>'
     +'<label class="f">تكرار كل آية<select id="lsRep">'+[1,2,3,5,7,10,20].map(n=>'<option value="'+n+'"'+(n===(st.rep||1)?' selected':'')+'>'+(TIMES(n))+'</option>').join('')+'</select></label></div>'
     +'<div class="row"><label class="f">تكرار المقطع كله<select id="lsAll">'+[1,2,3,5,10].map(n=>'<option value="'+n+'"'+(n===(st.all||1)?' selected':'')+'>'+(TIMES(n))+'</option>').join('')+'</select></label>'
     +'<label class="f">السرعة<select id="lsSp">'+[0.75,0.9,1,1.15,1.25,1.5].map(n=>'<option value="'+n+'"'+(n===(st.sp||1)?' selected':'')+'>'+AR(String(n).replace('.','٫'))+'×</option>').join('')+'</select></label></div>'

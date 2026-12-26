@@ -14,7 +14,7 @@
   const name = s => { const N = typeof opt.names === 'function' ? opt.names() : opt.names; return 'سورة ' + ((N && N[s - 1]) || AR(s)); };
   function placeBtn(s, a, here, key) {
     const pg = opt.pageOf ? opt.pageOf(s, a) : 0;
-    return '<button class="dwp' + (here ? ' on' : '') + '" data-dwgo="' + pg + '">' + (key ? 'سورة ' + root.SurahKeys.nameHTML(s, key) : esc(name(s))) + ' ' + AR(a) + '</button>';
+    return '<button class="dwp' + (here ? ' on' : '') + '" data-dwgo="' + pg + '">' + (key ? 'سورة ' + root.SurahKeys.nameHTML(s, key) : esc(name(s))) + ' ' + AR(opt.num ? opt.num(s, a) : a) + '</button>';
   }
   function card(t, hereKey) {
     const src = J.src, n0 = t.b[0][0], n1 = t.b[t.b.length - 1][0];
