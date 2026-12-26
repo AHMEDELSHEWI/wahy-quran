@@ -182,7 +182,7 @@ window.Tadabbur = (() => {
       + cardsOf(sel.slice(0, N), a.s + ':' + a.a) + (N < sel.length ? '<div class="row"><button class="sec" type="button" data-t="more">اعرض المزيد (' + AR(sel.length - N) + ')</button></div>' : '');
     if (!IDX) h += CUR.fail ? failBox(CUR.fail).replace('تنزيل الوقفات', 'تنزيل بقية الوقفات') : '<div class="small" id="tdbLd">جارٍ تنزيل بقية الوقفات أول مرة (نحو ١٠ ميغابايت)، ثم تبقى على جهازك…</div>';
     h += mine(a) + '<div class="row"><button class="sec" type="button" data-t="prev">الآية السابقة</button><button class="sec" type="button" data-t="next">الآية التالية</button></div>' + (CUR.cat === WC ? wfoot() : foot());
-    b.innerHTML = h; pages(b); }
+    b.innerHTML = h; pages(b); if (window.Maani) { const m = document.createElement('div'); b.querySelector('.ay').after(m); Maani.fill(m, a, -1, true); } }
   async function open(a, cat) { if (!a) return; keepMine(); const d = dialog(), b = d.querySelector('.bd'); CUR = { a, cat: cat == null ? null : cat, shown: 15 }; d.querySelector('.top b').textContent = 'وقفات وتدبر'; const me = CUR; await wload(); if (CUR !== me) return;
     /* كلمات وجدان العلي على الجهاز، فتظهر فورًا وتُنزَّل بقية الوقفات وراءها، ولا يُعاد الرسم فوق مقطع يعمل أو تدبّر يُكتب */
     if (!IDX && WJ.has(a.s + ':' + a.a)) { render(); show(d); const again = () => { if (CUR !== me || !d.open || d.querySelector('video') || document.activeElement && document.activeElement.id === 'tdbMine') return; const y = b.scrollTop; render(); b.scrollTop = y; }; load().then(again, e => { me.fail = e || 1; again(); }); return; }

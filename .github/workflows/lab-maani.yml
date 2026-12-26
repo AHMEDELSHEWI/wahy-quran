@@ -1,0 +1,21 @@
+name: lab-maani
+on: { push: { branches: [ lab-maani ] } }
+permissions: { contents: write }
+concurrency: { group: lab-maani, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { j: [ { n: a, c: "node ml/look.js 384x792 qalun" }, { n: s, c: "node ml/look.js 360x640 hafs" }, { n: u, c: "node ml/upg.js" },  ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          mkdir -p out /tmp/old; git fetch -q --depth 1 origin 77dcec776cefec56790c706109484eec8bb6f2b6 && git archive FETCH_HEAD musahhih | tar x -C /tmp/old
+          timeout 600 bash -c "$C" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "lab-maani results" && git push -qf "$TO" HEAD:refs/heads/lab-maani-${{ matrix.j.n }}
