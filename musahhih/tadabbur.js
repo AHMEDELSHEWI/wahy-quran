@@ -182,7 +182,7 @@ window.Tadabbur = (() => {
       + cardsOf(sel.slice(0, N), a.s + ':' + a.a) + (N < sel.length ? '<div class="row"><button class="sec" type="button" data-t="more">اعرض المزيد (' + AR(sel.length - N) + ')</button></div>' : '');
     if (!IDX) h += CUR.fail ? failBox(CUR.fail).replace('تنزيل الوقفات', 'تنزيل بقية الوقفات') : '<div class="small" id="tdbLd">جارٍ تنزيل بقية الوقفات أول مرة (نحو ١٠ ميغابايت)، ثم تبقى على جهازك…</div>';
     h += mine(a) + '<div class="row"><button class="sec" type="button" data-t="prev">الآية السابقة</button><button class="sec" type="button" data-t="next">الآية التالية</button></div>' + (CUR.cat === WC ? wfoot() : foot());
-    b.innerHTML = h; pages(b); if (window.Maani) { const m = document.createElement('div'); b.querySelector('.ay').after(m); Maani.fill(m, a, -1, true); } }
+    b.innerHTML = h; pages(b); if (window.Maani) { const m = document.createElement('div'); b.querySelector('.ay').after(m); Maani.fill(m, a, -1, true); } if (window.Lughawi) { const m = document.createElement('div'); (b.querySelector('.chips') || b.querySelector('.anote') || b.querySelector('.ay').nextSibling).before(m); Lughawi.fill(m, a, -1, true); } }
   async function open(a, cat) { if (!a) return; keepMine(); const d = dialog(), b = d.querySelector('.bd'); CUR = { a, cat: cat == null ? null : cat, shown: 15 }; d.querySelector('.top b').textContent = 'وقفات وتدبر'; const me = CUR; await wload(); if (CUR !== me) return;
     /* كلمات وجدان العلي على الجهاز، فتظهر فورًا وتُنزَّل بقية الوقفات وراءها، ولا يُعاد الرسم فوق مقطع يعمل أو تدبّر يُكتب */
     if (!IDX && WJ.has(a.s + ':' + a.a)) { render(); show(d); const again = () => { if (CUR !== me || !d.open || d.querySelector('video') || document.activeElement && document.activeElement.id === 'tdbMine') return; const y = b.scrollTop; render(); b.scrollTop = y; }; load().then(again, e => { me.fail = e || 1; again(); }); return; }
@@ -207,7 +207,7 @@ window.Tadabbur = (() => {
       try { await load(t => { const x = document.getElementById('tdbLd'); if (x) x.textContent = t; }); } catch (e) { bad = e || 1; } if (CUR || !d.open || !document.getElementById('tdbLd')) return; }
     const p = c.page(), A = c.ayahsOfPage(p).filter(a => a.s > 0);
     let h = (bad ? failBox(bad) : '<div class="row"><input type="search" id="tdbQ" placeholder="ابحث في الوقفات، مثل: الصبر" aria-label="ابحث في الوقفات كلها"><button class="sec" type="button" data-t="find">ابحث</button></div><div id="tdbR"></div>') + '<div id="tdbL"><div class="row two2">' + (WJ.size ? '<button class="sec" type="button" data-t="wij">تدبرات وجدان العلي ومقاطعه (' + AYN(WJ.size) + ')</button>' : '')
-      + (window.Munim ? '<button class="sec" type="button" data-t="mun">دروس د. أحمد عبد المنعم</button>' : '') + '</div>'
+      + (window.Munim ? '<button class="sec" type="button" data-t="mun">دروس د. أحمد عبد المنعم</button>' : '') + (window.Lughawi ? '</div><div class="row two2"><button class="sec" type="button" data-t="lgS">التدبر اللغوي للسامرائي</button><button class="sec" type="button" data-t="lgF">تدبر م. فاضل سليمان</button>' : '') + '</div>'
       + part('tdbA', 'آيات الصفحة ' + AR(p) + (A.length > 8 ? '، وعدد وقفات كل آية' : ''), 1);
     /* كل قائمة في شاشة واحدة: الآيات الكثيرة في عمودين، وما زاد فبزر «التالية» */
     const two = A.length > 8, sn = !two || new Set(A.map(a => a.s)).size > 1;
@@ -239,7 +239,7 @@ window.Tadabbur = (() => {
     if (t === 'more') { CUR.shown += 30; render(); return; }
     if (t === 'prev' || t === 'next') { step(t === 'next' ? 1 : -1); return; }
     if (t === 'unf') { document.getElementById('tdbR').innerHTML = ''; document.getElementById('tdbL').hidden = false; relay(); return; }
-    if (t === 'wij') { openWijdan(); return; } if (t === 'mun') { Munim.list(); return; }
+    if (t === 'wij') { openWijdan(); return; } if (t === 'mun') { Munim.list(); return; } if (t === 'lgS' || t === 'lgF') { Lughawi.list(t[2]); return; }
     if (t === 'tpg') { const c = b.closest('.card'), o = c.querySelector('.tpgb'); if (o) { o.remove(); b.textContent = 'تفسيره للآية مصوّرًا'; return; }
       const d = document.createElement('div'), [s, y] = c.dataset.k.split(':').map(Number); d.className = 'tpgb'; c.appendChild(d); b.textContent = 'أخفِ الصورة';
       TafScan.fill(d, b.dataset.b, s, y).then(r => { if (!r && d.isConnected && !d.textContent.trim()) d.innerHTML = '<div class="small">لا موضع مستقلًّا لهذه الآية في صفحات الكتاب.</div>'; }); return; }
