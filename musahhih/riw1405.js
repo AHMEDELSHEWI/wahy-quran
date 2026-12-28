@@ -1,5 +1,6 @@
 /* The sharp 1405 mushaf in a riwaya (his ask, Dec 24 2026: «منه نسخة لكل قراءة ورواية», beginning with Shu'ba; his yes the same day to have it in the
-   program with the statement that no sheikh has reviewed it yet: that statement is on every page and in the choice sheet; it goes only after a review).
+   program with the statement that no sheikh had reviewed it. Dec 26 2026, his ask: every one of the 36 was compared word by word with al-Ma'sarawi's two
+   books, al-Kamil al-Mufassal and al-Shamil, and that is what the page says now; it never says that a sheikh reviewed it. The differences: hamish.js).
    vec1405.js draws the Hafs page; here the words that the rawi reads or writes otherwise are put in their places (data/riw1405/<riwaya>.json):
    - a word that stands somewhere else in the same mushaf in exactly this form is taken from there, its shape untouched;
    - any other is written in the Complex's own font of that riwaya (fonts/riw, file untouched) at the page's size and weight.
@@ -15,13 +16,13 @@
   // each wajh that changes the page is a mushaf of its own, and the page says which one it is (his words, Dec 24: «كل وجه من الروايات له مصحفه»): name()
   // his chosen awjuh: from riwaya.js, and before it is here from the same place it reads them
   const WJ=k=>{ try{ return (G0.RiwX?G0.RiwX.wajhOf(k):JSON.parse(G0.localStorage.getItem('mus.wajh')||'{}')[k])||{}; }catch(e){ return {}; } }, MF={q:'قصر المنفصل',t:'توسط المنفصل'};
-  const two=(nm,k,own,red)=>({...FD,nm,red,books:[[MF.q,{munfasil:'qasr'}],[MF.t,{munfasil:'tawassut'}]],def:{munfasil:own==='q'?'qasr':'tawassut'},name:w=>MF[w],about:'الترقيم بعدّ هذه الرواية: ٦٢١٧ آية.',data:v=>'data/riw1405/'+k+'-'+v+'.json?v=7',ways:['q','t'],way:()=>{ const w=WJ(k); return w.munfasil==='tawassut'?'t':w.munfasil==='qasr'?'q':own; }});
-  const one=(nm,k,red)=>({...FD,nm,red:red||'الأحمر: ما خالف حفصًا سوى المد والصلة',data:'data/riw1405/'+k+'.json?v=8'});
+  const two=(nm,k,own,red)=>({...FD,nm,red,books:[[MF.q,{munfasil:'qasr'}],[MF.t,{munfasil:'tawassut'}]],def:{munfasil:own==='q'?'qasr':'tawassut'},name:w=>MF[w],about:'الترقيم بعدّ هذه الرواية: ٦٢١٧ آية.',data:v=>'data/riw1405/'+k+'-'+v+'.json?v=8',ways:['q','t'],way:()=>{ const w=WJ(k); return w.munfasil==='tawassut'?'t':w.munfasil==='qasr'?'q':own; }});
+  const one=(nm,k,red)=>({...FD,nm,red:red||'الأحمر: ما خالف حفصًا سوى المد والصلة',data:'data/riw1405/'+k+'.json?v=9'});
   const KU='الترقيم على العدّ الكوفي كمصحف حفص.', KI=KU+' والكلمة التي له فيها وجهان مرسومة على ما في مصحفه المطبوع.';
   const KW=KI+' وما يُمال عند الوقف وحده مكتوب بالأسود.';
   // Hamza: the sakt drawn or not is a mushaf of its own; WJ's key sakt = sakt | tark
-  const HZ=(nm,k,own,T,v)=>({...FD,nm,red:'الأحمر: ما خالف حفصًا سوى المد والسكت وترك الغنة',books:[[T[0],{sakt:v[0]}],[T[1],{sakt:v[1]}]],def:{sakt:own==='s'?'sakt':'tark'},name:w=>w==='s'?T[0]:T[1],about:KU+' والسين الصغيرة علامة السكت، والنقطة بعد الصاد علامة إشمامها زايًا، وما يُمال عند الوقف وحده مكتوب بالأسود.'+(k==='khallad'?' والكلمة التي له فيها وجهان مرسومة على الوجه المقدَّم.':''),data:w=>'data/riw1405/'+k+'-'+w+'.json?v=6',ways:['s','n'],way:()=>(WJ(k).sakt||(own==='s'?'sakt':'tark'))==='sakt'?'s':'n'});
-  const LIST={shuba:{nm:'شعبة',family:'KFGQPC SHOUBA Uthmanic Script',data:'data/riw1405/shuba.json?v=4',font:'fonts/riw/shuba.woff2?v=1'},
+  const HZ=(nm,k,own,T,v)=>({...FD,nm,red:'الأحمر: ما خالف حفصًا سوى المد والسكت وترك الغنة',books:[[T[0],{sakt:v[0]}],[T[1],{sakt:v[1]}]],def:{sakt:own==='s'?'sakt':'tark'},name:w=>w==='s'?T[0]:T[1],about:KU+' والسين الصغيرة علامة السكت، والنقطة بعد الصاد علامة إشمامها زايًا، وما يُمال عند الوقف وحده مكتوب بالأسود.'+(k==='khallad'?' والكلمة التي له فيها وجهان مرسومة على الوجه المقدَّم.':''),data:w=>'data/riw1405/'+k+'-'+w+'.json?v=7',ways:['s','n'],way:()=>(WJ(k).sakt||(own==='s'?'sakt':'tark'))==='sakt'?'s':'n'});
+  const LIST={shuba:{nm:'شعبة',family:'KFGQPC SHOUBA Uthmanic Script',data:'data/riw1405/shuba.json?v=5',font:'fonts/riw/shuba.woff2?v=1'},
     /* Qalun (his ask, Dec 24: «ابدأ بقالون»). The page is the Complex's own print of him: munfasil short, mim al-jam' with sukun; the reader who chose tawassut or
        silah in his awjuh sees that way instead. Written in the marks of the 1405 page, so in the font of the Complex's al-Duri text, which has them all. The ayat are
        numbered in his count (6214); inside, a word keeps its Hafs address, so that a tap, the hiding and the recitation find it */
@@ -31,7 +32,7 @@
     /* Warsh by way of al-Azraq (his word, Dec 24: go on through all the rawis, each wajh a mushaf of its own). t/f: the words of ya with two wajhs, with taqlil or with
        fath; 0/1: the madda drawn on the badal or not. Badal of 2 goes with fath, of 4 with taqlil, of 6 with either (al-Budur al-Zahira 1/45); before he chooses, the
        page is the Complex's own print of Warsh (t0). His ayat are 6214 too */
-    warsh:{nm:'ورش عن نافع',sh:w=>w[0]==='a'?'ورش (الأصبهاني)':'ورش (الأزرق)',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/warsh-'+v+'.json?v=5',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['t0','t1','f0','f1','aq','at'],def:{tariq:'azraq',yaa:'taqlil',munfasil:'qasr'},books:[['قصر البدل وفتح ذوات الياء',{tariq:'azraq',badal:'qasr'}],['توسط البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tawassut'}],['طول البدل وفتح ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'fath'}],['طول البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'taqlil'}],['الأصبهاني: قصر المنفصل',{tariq:'asbahani',munfasil:'qasr'}],['الأصبهاني: توسط المنفصل',{tariq:'asbahani',munfasil:'tawassut'}]],
+    warsh:{nm:'ورش عن نافع',sh:w=>w[0]==='a'?'ورش (الأصبهاني)':'ورش (الأزرق)',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/warsh-'+v+'.json?v=6',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['t0','t1','f0','f1','aq','at'],def:{tariq:'azraq',yaa:'taqlil',munfasil:'qasr'},books:[['قصر البدل وفتح ذوات الياء',{tariq:'azraq',badal:'qasr'}],['توسط البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tawassut'}],['طول البدل وفتح ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'fath'}],['طول البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'taqlil'}],['الأصبهاني: قصر المنفصل',{tariq:'asbahani',munfasil:'qasr'}],['الأصبهاني: توسط المنفصل',{tariq:'asbahani',munfasil:'tawassut'}]],
       about:'الترقيم بعدّ ورش: ٦٢١٤ آية. والأحمر لا يشمل المد والصلة.',
       name:w=>{ const b=WJ('warsh').badal; return w[0]==='a'?MF[w[1]]:w==='f0'?'قصر البدل مع الفتح':w==='f1'?'طول البدل مع الفتح':w==='t1'?(b==='tul'?'طول البدل مع التقليل':'توسط البدل مع التقليل'):'تقليل ذوات الياء'; },
       way:()=>{ const w=WJ('warsh'); return w.tariq==='asbahani'?(w.munfasil==='tawassut'?'at':'aq'):!w.badal?'t0':w.badal==='qasr'?'f0':w.badal==='tul'&&w.yaa==='fath'?'f1':'t1'; }},
@@ -43,12 +44,12 @@
     // the Complex's own texts of al-Duri, al-Susi, al-Bazzi and Qunbul, which are written in the marks of the 1405 page already
     duri_abi_amr:two('الدوري عن أبي عمرو','duri_abi_amr','t','الأحمر: ما خالف حفصًا سوى المد'),
     susi:two('السوسي عن أبي عمرو','susi','q','الأحمر: ما خالف حفصًا سوى المد'),
-    bazzi:{...one('البزي عن ابن كثير','bazzi'),data:'data/riw1405/bazzi.json?v=9'}, qunbul:one('قنبل عن ابن كثير','qunbul'),
+    bazzi:{...one('البزي عن ابن كثير','bazzi'),data:'data/riw1405/bazzi.json?v=10'}, qunbul:one('قنبل عن ابن كثير','qunbul'),
     // the rawis who have no text of the Complex: their readings word by word (quran-corrector/jam), in the forms its other texts have; numbered as Hafs, as their prints are
     hisham:{...two('هشام عن ابن عامر','hisham','t','الأحمر: ما خالف حفصًا سوى المد'),about:KI}, ibn_dhakwan:{...one('ابن ذكوان عن ابن عامر','ibn_dhakwan'),about:KI},
     khalaf_an_hamza:HZ('خلف عن حمزة','khalaf_an_hamza','s',['السكت على المفصول','ترك السكت على المفصول'],['sakt','tark']), khallad:HZ('خلاد عن حمزة','khallad','n',['السكت على «أل» و«شيء»','ترك السكت'],['sakt','tark']),
     abu_al_harith:{...one('أبو الحارث عن الكسائي','abu_al_harith','الأحمر: ما خالف حفصًا سوى المد'),about:KW}, duri_kisai:{...one('الدوري عن الكسائي','duri_kisai','الأحمر: ما خالف حفصًا سوى المد'),about:KW},
-    ibn_wardan:{...one('ابن وردان عن أبي جعفر','ibn_wardan','الأحمر: ما خالف حفصًا سوى المد والصلة والإخفاء'),about:KI,data:'data/riw1405/ibn_wardan.json?v=8'}, ibn_jammaz:{...one('ابن جماز عن أبي جعفر','ibn_jammaz','الأحمر: ما خالف حفصًا سوى المد والصلة والإخفاء'),about:KI},
+    ibn_wardan:{...one('ابن وردان عن أبي جعفر','ibn_wardan','الأحمر: ما خالف حفصًا سوى المد والصلة والإخفاء'),about:KI,data:'data/riw1405/ibn_wardan.json?v=9'}, ibn_jammaz:{...one('ابن جماز عن أبي جعفر','ibn_jammaz','الأحمر: ما خالف حفصًا سوى المد والصلة والإخفاء'),about:KI},
     ruways:{...two('رويس عن يعقوب','ruways','q','الأحمر: ما خالف حفصًا سوى المد'),about:KI}, rawh:{...two('روح عن يعقوب','rawh','q','الأحمر: ما خالف حفصًا سوى المد'),about:KI},
     khalaf_al_ashir:{...one('خلف العاشر','khalaf_al_ashir','الأحمر: ما خالف حفصًا سوى المد'),about:KW}};
   // the short form of the data (qalun): F the forms, W the words of an ayah as pairs [word, form*2+red], X a stop sign that goes (1) or comes, N the number of an
@@ -91,9 +92,9 @@
   const RED='#c0231a', BLUE='#0b57b0', CK='mus.diffCol'; const colour=v=>{ try{ if(v){ localStorage.setItem(CK,v); return v; } return localStorage.getItem(CK)==='black'?'black':'red'; }catch(e){ return v||'red'; } };
   // a picture of a page (an svg in an <img>) sees none of the page's fonts, so the font goes inside it, and only where a word needs it
   const OPEN={}, b64=u=>{ let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s); };
-  // at the foot, beside the page's number and never under it: which mushaf this is at the right; at the left that no sheikh has reviewed it, and what the red is
+  // at the foot, beside the page's number and never under it: which mushaf this is at the right; at the left the books it was compared with, and what the red is
   const foot=(c,red,way)=>(W,y,any)=>{ const wn=way&&c.name?c.name(way):'', T=(x,a,t)=>'<text x="'+x+'" y="'+(y+10).toFixed(1)+'" direction="rtl" text-anchor="'+a+'" xml:lang="ar" font-family="system-ui,\'Noto Naskh Arabic\',sans-serif" font-size="28" fill="#555">'+t+'</text>';
-    return T(W-34,'start',wn?((typeof c.sh==='function'?c.sh(way):c.sh)||c.nm)+'، '+wn:'رواية '+c.nm)+T(34,'end','لم يراجعه شيخ بعد'+(red&&any?'، <tspan fill="'+red+'">'+(red===BLUE?'والأزرق':'والأحمر')+' ما خالف '+(c.dif||'حفصًا')+'</tspan>':'')); };
+    return T(W-34,'start',wn?((typeof c.sh==='function'?c.sh(way):c.sh)||c.nm)+'، '+wn:'رواية '+c.nm)+T(34,'end',(/^a/.test(way||'')||/^حفص/.test(c.nm)?'قورن بالكامل':'قورن بالكتابين')+(red&&any?'، <tspan fill="'+red+'">'+(red===BLUE?'والأزرق':'والأحمر')+' ما خالف '+(c.dif||'حفصًا')+'</tspan>':'')); };
   function keep(A,B){ const S='serviceWorker' in navigator&&navigator.serviceWorker; if(!S||!('caches' in G0)) return; const go=()=>[[A,300],[B,4000]].forEach(([L,ms])=>setTimeout(async()=>{ for(const u of L) try{ if(!(await caches.match(new URL(u,location.href).href))) await (await fetch(u)).arrayBuffer(); }catch(e){} },ms)); if(S.controller) go(); else S.addEventListener('controllerchange',go,{once:true}); }
   function open(key){ const [rw,way]=key.split('-'), c=LIST[rw]; if(!c) return Promise.reject(new Error('riw1405')); const e=OPEN[key]; if(e) return e.q; const o=OPEN[key]={}, get=async u=>{ const a=new AbortController(); let t=0; const arm=()=>{ clearTimeout(t); t=setTimeout(()=>a.abort(),15000); }; arm();   // the line may be slow, not dead: fifteen seconds without a byte end it
       try{ const r=await fetch(u,{signal:a.signal}); if(!r.ok) throw new Error('http '+r.status); if(!r.body||!r.body.getReader) return r; const d=r.body.getReader(), L=[]; for(;;){ arm(); const x=await d.read(); if(x.done) break; L.push(x.value); } return new Response(new Blob(L)); } finally{ clearTimeout(t); } };
