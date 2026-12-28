@@ -1,0 +1,42 @@
+ready 743
+shu-3-x2 57s 4559
+sud-3-x2 70s 5470
+shu-48-x2-n10 52s 3953
+hus-50-x2 137s 10690
+shu-106-x2.5 40s 3072
+shu-187-x1 100s 7849
+shu-187-x1.5-rev 67s 5103
+hus-255-x3 61s 5031
+shu-282-x3 32s 2488
+shu-312-x1.5 59s 4671
+min-312-drop 96s 7715
+hus-367-x4 73s 6103
+hus-440-x1 203s 16254
+shu-502-x2 52s 4062
+sud-502-x2 66s 5140
+shu-532-x2-n10 66s 5057
+hus-560-x2 143s 11312
+shu-582-x2.5 46s 3614
+shu-596-x1 81s 6335
+shu-596-x1.5-rev 54s 4208
+hus-604-x3 37s 3286
+warsh-187-x2 101s 8070
+qalun-3-x2.5 75s 6114
+bazzi-3-x1 159s 12419
+bazzi-596-x2 68s 5923
+qunbul-440-x2.5 59s 4570
+duri_abi_amr-440-x1 150s 11773
+shuba-187-x2 85s 6846
+ibn_dhakwan-3-x2.5 64s 5220
+duri_kisai-3-x1 145s 11352
+duri_kisai-596-x2 55s 4253
+rawh-440-x2.5 59s 4594
+ERR fle-0 Error: 422 {"error":"Scan size limit exceeded: attempted to read 300092336 bytes, limit is 300000000 bytes\n\nMake sure that\n\n1. the Parquet files contain a page index to enable random access without loading e
+    at rows (/home/runner/work/wahy-quran/wahy-quran/til-lab/run.js:8:280)
+    at proces
+ERR ret-not_related_quran-0 TimeoutError: The operation was aborted due to timeout
+    at node:internal/deps/undici/undici:15503:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async hfRows (/home/runner/work/wahy-quran/wahy-quran/engine-lab/lib.js:36:328)
+    at async Object.setIte
+DONE 406989
