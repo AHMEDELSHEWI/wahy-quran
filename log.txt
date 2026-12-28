@@ -1,0 +1,43 @@
+ready 789
+hus-3-x4 61s 7056
+hus-48-x1 261s 27240
+shu-50-x2 54s 5521
+sud-50-x2 67s 6804
+shu-106-x2-n10 50s 4980
+hus-187-x2 121s 12638
+shu-255-x2.5 36s 3717
+shu-282-x1 97s 9966
+shu-282-x1.5-rev 65s 6632
+hus-312-x3 65s 7201
+shu-367-x3 40s 4085
+shu-440-x1.5 66s 7106
+min-440-drop 88s 9674
+hus-502-x4 63s 6896
+hus-532-x1 347s 38102
+shu-560-x2 59s 5985
+sud-560-x2 68s 6994
+shu-582-x2-n10 58s 5820
+hus-596-x2 97s 10973
+shu-604-x2.5 20s 2126
+warsh-3-x1 261s 27407
+warsh-596-x2 85s 10011
+qalun-440-x2.5 68s 7411
+bazzi-440-x1 145s 15452
+qunbul-187-x2 74s 8115
+duri_abi_amr-3-x2.5 68s 7415
+shuba-3-x1 192s 20382
+shuba-596-x2 71s 8521
+ibn_dhakwan-440-x2.5 61s 6749
+duri_kisai-440-x1 129s 13630
+rawh-187-x2 54s 5726
+ERR cla-2 Error: ENOENT: no such file or directory, open '/home/runner/work/wahy-quran/wahy-quran/musahhih/undefined'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at globalThis.fetch (/home/runner/work/wahy-quran/wahy-quran/til-lab/run.js:2:234)
+    at Object.dl (/ho
+ERR ret-in_correct-0 TimeoutError: The operation was aborted due to timeout
+    at node:internal/deps/undici/undici:15503:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async hfRows (/home/runner/work/wahy-quran/wahy-quran/engine-lab/lib.js:36:328)
+    at async Object.setIte
+DONE 514581
