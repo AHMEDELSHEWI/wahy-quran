@@ -1,0 +1,48 @@
+ready 1303
+shu-3-x2.5 46s 4848
+shu-48-x1 105s 10544
+shu-48-x1.5-rev 70s 7014
+hus-50-x3 92s 9847
+shu-106-x3 33s 3495
+shu-187-x1.5 67s 6905
+min-187-drop 85s 9017
+hus-255-x4 46s 4981
+hus-282-x1 239s 25375
+shu-312-x2 45s 4542
+sud-312-x2 55s 5556
+shu-367-x2-n10 60s 6019
+hus-440-x2 101s 10776
+shu-502-x2.5 42s 4309
+shu-532-x1 133s 13575
+shu-532-x1.5-rev 88s 8895
+hus-560-x3 95s 10115
+shu-582-x3 39s 3966
+shu-596-x1.5 54s 5527
+min-596-drop 91s 10374
+hus-604-x4 28s 2987
+warsh-187-x2.5 81s 8561
+qalun-187-x1 175s 18249
+bazzi-3-x2 79s 8513
+bazzi-596-x2.5 54s 5720
+qunbul-596-x1 135s 14382
+duri_abi_amr-440-x2 75s 8159
+shuba-187-x2.5 68s 7430
+ibn_dhakwan-187-x1 137s 14155
+duri_kisai-3-x2 72s 7450
+duri_kisai-596-x2.5 44s 4443
+[mp3float @ 0x561cc778a280] Header missing
+[aist#0:0/mp3 @ 0x561cc77b2800] [dec:mp3float @ 0x561cc7789440] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55f2a366b280] Header missing
+[aist#0:0/mp3 @ 0x55f2a3693800] [dec:mp3float @ 0x55f2a366a440] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55a7cd667200] Header missing
+[aist#0:0/mp3 @ 0x55a7cd68f780] [dec:mp3float @ 0x55a7cd6663c0] Error submitting packet to decoder: Invalid data found when processing input
+rawh-596-x1 108s 11777
+ERR fle-1 Error: 422 {"error":"Scan size limit exceeded: attempted to read 300092336 bytes, limit is 300000000 bytes\n\nMake sure that\n\n1. the Parquet files contain a page index to enable random access without loading e
+    at rows (/home/runner/work/wahy-quran/wahy-quran/til-lab/run.js:8:280)
+    at proces
+ERR ret-not_related_quran-1 TimeoutError: The operation was aborted due to timeout
+    at node:internal/deps/undici/undici:15503:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async hfRows (/home/runner/work/wahy-quran/wahy-quran/engine-lab/lib.js:36:328)
+    at async Object.setIte
+DONE 499882
