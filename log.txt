@@ -1,0 +1,20 @@
+ok   18-susimq susi-q p378 {"t":"الهامش أَرَى وبالإمالة وقفًا الكتابان ص ٣٧٨ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC Local\", \"Amiri Quran Local\", ser"}
+ok   19-susimt susi-t p378 {"t":"الهامش أَرَى وبالإمالة وقفًا الكتابان ص ٣٧٨ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC Local\", \"Amiri Quran Local\", ser"}
+ok   20-hishammq hisham-q p385 {"t":"الهامش أَئِمَّةٗ وبالتحقيق مع الإدخال الكتابان ص ٣٨٥ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC Local\", \"Amiri Quran Local\", ser"}
+ok   21-hishammt hisham-t p385 {"t":"الهامش أَئِمَّةٗ وبالتحقيق مع الإدخال الكتابان ص ٣٨٥ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC Local\", \"Amiri Quran Local\", ser"}
+ok   22-ruwaysmq ruways-q p354 {"t":"الهامش يُغۡنِهُمُ ويُقرأ يُغۡنِهِمِ الشامل ص ٣٥٤، ومعه ٢ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC DOORI 1405\""}
+ok   23-ruwaysmt ruways-t p354 {"t":"الهامش يُغۡنِهُمُ ويُقرأ يُغۡنِهِمِ الشامل ص ٣٥٤، ومعه ٢ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC DOORI 1405\""}
+ok   24-rawhmq rawh-q p451 {"t":"الهامش ءَالِ يَاسِينَ ويُقرأ إِلۡ يَاسِينَ الكامل ص ٤٥١ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC DOORI 1405\""}
+ok   25-rawhmt rawh-t p451 {"t":"الهامش ءَالِ يَاسِينَ ويُقرأ إِلۡ يَاسِينَ الكامل ص ٤٥١ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC DOORI 1405\""}
+ok   26-ibn_dhakwan ibn_dhakwan p406 {"t":"الهامش تَخۡرُجُونَ ويُقرأ تُخۡرَجُونَ الكتابان ص ٤٠٦ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC DOORI 1405\""}
+ok   27-khalaf_an_hamzass khalaf_an_hamza-s p345 {"t":"الهامش قَرۭارٖ وبالإمالة الكامل ص ٣٤٥ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC DOORI 1405\""}
+ok   28-khalaf_an_hamzasn khalaf_an_hamza-n p345 {"t":"الهامش قَرۭارٖ وبالإمالة الكامل ص ٣٤٥ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC DOORI 1405\""}
+ok   29-khalladss khallad-s p346 {"t":"الهامش ٱلصِّرَٰطِ وبإشمام الصاد زايًا الكامل ص ٣٤٦ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC Local\", \"Amiri Quran Local\", ser"}
+ok   30-khalladsn khallad-n p346 {"t":"الهامش ٱلصِّرَٰطِ وبإشمام الصاد زايًا الكامل ص ٣٤٦ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC Local\", \"Amiri Quran Local\", ser"}
+ok   31-abu_al_harith abu_al_harith p382 {"t":"الهامش ءَآللَّهُ وبتسهيل الثانية الكتابان ص ٣٨٢ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC Local\", \"Amiri Quran Local\", ser"}
+ok   32-duri_kisai duri_kisai p296 {"t":"الهامش تُمَارِ وبالإمالة الكامل ص ٢٩٦ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC Local\", \"Amiri Quran Local\", ser"}
+ok   33-ibn_wardan ibn_wardan p313 {"t":"الهامش ٱشۡدُدۡ ويُقرأ أَشۡدُدۡ الكامل ص ٣١٣، ومعه ١ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC Local\", \"Amiri Quran Local\", ser"}
+ok   34-ibn_jammaz ibn_jammaz p242 {"t":"الهامش أَنِّيَ وبإسكان الياء الكامل ص ٢٤٢ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC DOORI 1405\""}
+ok   35-khalaf_al_ashir khalaf_al_ashir p357 {"t":"الهامش تَحۡسِبَنَّ وبفتح السين الشامل ص ٣٥٧ ‹","h":44,"top":741,"page":735,"cut":false,"fam":"\"KFGQPC DOORI 1405\""}
+errors: none
+FAILED: 0
