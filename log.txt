@@ -1,0 +1,5 @@
+ok   s-w warsh-t1 p385 {"t":"الهامش أَى۪مَّةٗ وبإبدال الثانية ياءً الكتابان ص ٣٨٥ ‹","h":44,"top":596,"page":594,"cut":false,"fam":"\"KFGQPC DOORI 1405\""}
+ok   s-khd khallad-s p346 {"t":"الهامش ٱلصِّرَٰطِ وبإشمام الصاد زايًا الكامل ص ٣٤٦ ‹","h":44,"top":596,"page":594,"cut":false,"fam":"\"KFGQPC Local\", \"Amiri Quran Local\", ser"}
+ok   s-r ruways-q p529 {"t":"الهامش فَفَتَّحۡنَا ويُقرأ فَفَتَحۡنَا الكامل ص ٥٢٩ ‹","h":44,"top":596,"page":594,"cut":false,"fam":"\"KFGQPC DOORI 1405\""}
+errors: none
+FAILED: 0
