@@ -358,6 +358,9 @@ window.RiwX = (() => {
   function unsaid(r) { const K = r.filter(e => e.words); if (!K.length) return r; const o = r.filter(e => e.words || !e.uth || e.sev === 'red' || !K.some(k => e.uth[0] >= k.uth[0] && e.uth[1] <= k.uth[1])); o.tm = r.tm; o.quality = r.quality; return o; }
   function adjust(ay, errs, full) { if (!ay) return errs; if (errs.some(e => e.ayah)) { ay.riwOk = []; return errs; } const K = errs.filter(e => e.words); if (!K.length) return full ? unsaid(whole(ay, adjust1(ay, errs, full))) : adjust1(ay, errs, full);
     const x = errs.filter(e => !e.words); x.tm = errs.tm; x.quality = errs.quality; const o = whole(ay, adjust1(ay, x, full)), tm = o.tm, q = o.quality, r = o.concat(K).sort((a, b) => (a.uth ? a.uth[0] : 0) - (b.uth ? b.uth[0] : 0)); r.tm = tm; r.quality = q; return unsaid(r); }
+  // Warsh (al-Azraq) has no wajh that keeps a hamza he turns into a madd («يُومِنُونَ») or carries to the letter before it («قَدَ ٱفْلَحَ»): one plainly heard there is Hafs's reading,
+  // a mistake and not a place to check (his words of Dec 30: «في اخطاء كتيره ... وانت ما ردتش عليا فيها»). Al-Husary and Saber, 9,038 words: never told falsely
+  const hafsHamza = (e, errs) => curKey === 'warsh' && !asb() && /^ء/.test(e.got || '') && !/ء/.test(e.exp || '') && !e.brief && !(errs.quality < 0.55) && (e.sev === 'red' || e.weight >= 8.5) ? 'red' : 'yellow';
   function adjust1(ay, errs, full) {
     if (!ay) return errs;
     { const own = e => { if (!e.uth) return false; const W0 = wordAt(words(ay.u), e.uth[0]), w = W0 ? ay.u.slice(W0[0], W0[1]) : '';
@@ -371,7 +374,7 @@ window.RiwX = (() => {
     const ST = stopsOf(ay, errs);
     if (full && F1 && F1.say && !pr.asb) { const W = words(ay.u), from = ay.judgedFrom || 0, b = FR ? FR.readers.indexOf(curKey) : -1;
       for (const [w, m, fin] of F1.say[ay.s + ':' + ay.a] || []) { if (b < 0 || !((m >> b) & 1) || !W[w] || W[w][0] < from || FS.has(w) || fin && ST.has(w)) continue; const [u0, u1] = W[w];
-        if (!errs.some(e => e.uth && (e.kind === 'insert' ? e.uth[0] >= u0 - 1 && e.uth[0] <= u1 : e.uth[0] < u1 && e.uth[1] > u0))) out.push({ uth: [u0, u1], kind: 'riwaya', exp: '', got: '', sev: 'yellow', conf: 1, hafsLeak: 1, rx: 1 }); } }
+        if (!errs.some(e => e.uth && (e.kind === 'insert' ? e.uth[0] >= u0 - 1 && e.uth[0] <= u1 : e.uth[0] < u1 && e.uth[1] > u0))) out.push({ uth: [u0, u1], kind: 'riwaya', exp: '', got: '', sev: curKey === 'warsh' && !(errs.quality < 0.55) && !errs.some(e => e.brief) ? 'red' : 'yellow', conf: 1, hafsLeak: 1, rx: 1 }); } }
     // a word of which nothing was heard was left out: no rule of any rawi makes that right, though its row may let a letter of it go (idgham, naql…)
     const GONE = new Set(); { const n = {}, d = {}; if (errs.some(e => e.kind === 'delete')) { for (const g of waqfGroups(ay)) n[g.w] = (n[g.w] || 0) + 1; for (const e of errs) if (e.kind === 'delete' && e.uth) { const w = wordIdx(ay.u, e.uth[0]); d[w] = (d[w] || 0) + 1; } for (const w in d) if (d[w] >= 3 && d[w] >= 0.75 * n[w]) GONE.add(+w); } }
     if ((curKey === 'khalaf_an_hamza' || curKey === 'khallad') && errs.tm) { const Z = saktSpots(ay, F, errs.tm, ST); errs.tm.sk = Z;
@@ -420,14 +423,14 @@ window.RiwX = (() => {
       // often not heard, or heard as another letter, by the listening model (Sheikh Sufi's Khalaf, Dec 17): there, check only
       if (f && f.kind === 'sakt' && errs.tm && errs.tm.sk) { if (!(/ء/.test(e.exp || '') || /[ءأإؤئ]/.test(ay.u.slice(e.uth[0], e.uth[1])))) f = null; }
       // he kept the resting hamza which this rawi turns into a madd: Hafs's reading, not his
-      if (f && f.kind === 'hamz_mufrad' && /^ء/.test(e.got || '') && S.some(s => s.why === 'ibdal' && e.uth[0] < s.b && e.uth[1] > s.a)) { out.push({ ...e, sev: 'yellow', riw: WHY.ibdal }); continue; }
+      if (f && f.kind === 'hamz_mufrad' && /^ء/.test(e.got || '') && S.some(s => s.why === 'ibdal' && e.uth[0] < s.b && e.uth[1] > s.a)) { out.push({ ...e, sev: hafsHamza(e, errs), riw: WHY.ibdal }); continue; }
       if (f) { const wd = ay.u.split(' ').slice(f.w0, f.w1 + 1).join(' ');
         if (f.kind === 'other' || f.kind === 'ya_idafa' || f.kind === 'ya_zaida' || f.kind === 'waqf_rasm' || C.some(x => /^(other|ya_idafa|ya_zaida)$/.test(x.kind)) || ownWay([f.kind, ...C.map(x => x.kind), ...(/hamza|khallad/.test(curKey) && w1 === words(ay.u).length - 1 ? ['naql'] : [])], e, errs, w1 === words(ay.u).length - 1 || stopWord(ay, w1))) { if (!ay.riwOk.includes(wd)) ay.riwOk.push(wd); continue; }   // this rawi's own reading of the word: not an error
-        out.push({ ...e, sev: 'yellow', riw: FK_NAME[f.kind] || 'خلاف القراء' }); continue; }
+        out.push({ ...e, sev: f.kind === 'naql' || f.kind === 'hamz_mufrad' ? hafsHamza(e, errs) : 'yellow', riw: FK_NAME[f.kind] || 'خلاف القراء' }); continue; }
       const hit = S.find(s => e.uth[0] < s.b && e.uth[1] > s.a);
       if (hit) {
         if (hit.mode === 'opt' && optOk(hit, e)) continue;   // both readings are right
-        if (hit.mode === 'soft' || (hit.why === 'silah' && e.kind === 'madd')) { out.push({ ...e, sev: 'yellow', riw: WHY[hit.why] }); continue; }
+        if (hit.mode === 'soft' || (hit.why === 'silah' && e.kind === 'madd')) { out.push({ ...e, sev: hit.why === 'ibdal' || hit.why === 'naql' ? hafsHamza(e, errs) : 'yellow', riw: WHY[hit.why] }); continue; }
         out.push({ ...e, riw: WHY[hit.why] }); continue;
       }
       const seg = ay.u.slice(e.uth[0], e.uth[1] + 2), wEnd = ay.u.indexOf(' ') < 0 ? ay.u.length : ay.u.indexOf(' ');

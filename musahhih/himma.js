@@ -37,15 +37,23 @@ const Himma=(()=>{
   // ---------- feedback on a mistake: a soft sound and a short vibration ----------
   let AC=null;
   const SND={nqr:'نقرة خفيفة',jrs:'جرس هادئ',qtr:'قطرة',khs:'خشب',ngm:'نغمتان'};
-  function tone(f,dur,type,vol,at,slide){ const t=AC.currentTime+(at||0), o=AC.createOscillator(), g=AC.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t); if(slide) o.frequency.exponentialRampToValueAtTime(slide,t+dur);
-    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.18,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.02); }
-  function play(k){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
-    k=k||FB.kind; if(k==='nqr') tone(880,0.08,'sine',0.15); else if(k==='jrs'){ tone(660,0.9,'sine',0.12); tone(1320,0.6,'sine',0.05); }
-    else if(k==='qtr') tone(1200,0.18,'sine',0.14,0,500); else if(k==='khs') tone(320,0.09,'triangle',0.22); else { tone(520,0.14,'sine',0.13); tone(390,0.2,'sine',0.13,0.13); } }catch(e){} }
+  // Heard over his own voice from a phone's small speaker (his words of Dec 28: «أكثرها مش شغال عند الخطأ»): the plain low tones of before (390 and 520 Hz at an eighth of full strength) were
+  // all but lost there. Each tone now has its second and third harmonics, which such a speaker does give, and more than twice the strength; it stays short and soft at its start and end
+  function tone(f,dur,type,vol,at,slide){ const t=AC.currentTime+(at||0), v=vol||0.18; for(const [k,p] of [[1,1],[2,.55],[3,.25]]){ const o=AC.createOscillator(), g=AC.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f*k,t); if(slide) o.frequency.exponentialRampToValueAtTime(slide*k,t+dur);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(v*p*2.2,t+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.02); } }
+  function play(k){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=='running') AC.resume();
+    k=k||FB.kind; if(k==='nqr') tone(880,0.11,'sine',0.17); else if(k==='jrs') tone(660,0.9,'sine',0.13);
+    else if(k==='qtr') tone(1200,0.2,'sine',0.16,0,500); else if(k==='khs') tone(420,0.11,'triangle',0.2); else { tone(620,0.16,'sine',0.17); tone(465,0.24,'sine',0.17,0.15); } }catch(e){} }
   // opened by the tap that starts the listening, so that the first sound does not wait for it (and a browser does not refuse it)
-  function warm(){ if(FB.snd) try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} }
+  function warm(){ if(FB.snd&&FB.det){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=='running') AC.resume(); }catch(e){} quietPhone(); } }
+  // The phone's silent mode does not stop the tone, which goes out as the reciters' sound does; the media sound turned down does. He is told once each time the program is opened
+  let toldQuiet=0; const loud=()=>{ try{ return window.MusahhihLib&&typeof MusahhihLib.loud==='function'?+MusahhihLib.loud():-1; }catch(e){ return -1; } };
+  function quietPhone(){ const l=loud(); if(toldQuiet||l<0||l>=15) return; toldQuiet=1; if(window.Say) Say(l?'صوت الوسائط في هاتفك منخفض جدًّا، فقد لا تسمع صوت الخطأ. ارفعه بزرّ الصوت.':'صوت الوسائط في هاتفك مغلق، فلن تسمع صوت الخطأ. ارفعه بزرّ الصوت.'); }
+  // Chrome lets no page shake a phone that is on silent, and shakes none for an app without the permission; the app does it itself since v40 (MainActivity.buzz)
+  const ownBuzz=()=>!!(window.MusahhihLib&&typeof MusahhihLib.buzz==='function');
+  function shake(){ try{ if(ownBuzz()){ MusahhihLib.buzz(); return; } if(navigator.vibrate) navigator.vibrate([110,80,110]); }catch(e){} }
   let lastFb=0;
-  function mistake(){ const now=Date.now(); if(now-lastFb<700) return; lastFb=now; if(FB.snd) play(); if(FB.vib&&navigator.vibrate) try{ navigator.vibrate(120); }catch(e){} }
+  function mistake(){ if(!FB.det) return; const now=Date.now(); if(now-lastFb<700) return; lastFb=now; if(FB.snd) play(); if(FB.vib) shake(); }
   // what the reader chose to be told about
   function filter(errs){ if(!FB.det) return []; return FB.har?errs:errs.filter(e=>e.kind!=='haraka'); }
 
@@ -452,9 +460,14 @@ const Himma=(()=>{
       +'<label><input type="checkbox" id="fbHar"'+(FB.har?' checked':'')+'> كشف أخطاء التشكيل (الحركات)</label>'
       +'<label><input type="checkbox" id="fbSnd"'+(FB.snd?' checked':'')+'> صوت خفيف عند الخطأ</label>'
       +'<div class="hmRow"><label for="fbKind">الصوت</label><select id="fbKind">'+Object.entries(SND).map(([k,v])=>'<option value="'+k+'"'+(k===FB.kind?' selected':'')+'>'+v+'</option>').join('')+'</select><button id="fbTry">اسمعه</button></div>'
-      +'<label><input type="checkbox" id="fbVib"'+(FB.vib?' checked':'')+'> اهتزاز الهاتف عند الخطأ</label>';
-    const s=()=>{ FB={det:+$('fbDet').checked,har:+$('fbHar').checked,snd:+$('fbSnd').checked,kind:$('fbKind').value,vib:+$('fbVib').checked}; sv(KF,FB); };
-    ['fbDet','fbHar','fbSnd','fbKind','fbVib'].forEach(id=>$(id).onchange=s); $('fbTry').onclick=()=>play($('fbKind').value); }
+      +'<label><input type="checkbox" id="fbVib"'+(FB.vib?' checked':'')+'> اهتزاز الهاتف عند الخطأ</label><div class="small" id="fbNote"></div>'; note();
+    const s=()=>{ FB={det:+$('fbDet').checked,har:+$('fbHar').checked,snd:+$('fbSnd').checked,kind:$('fbKind').value,vib:+$('fbVib').checked}; sv(KF,FB); note(); };
+    ['fbDet','fbHar','fbSnd','fbKind','fbVib'].forEach(id=>$(id).onchange=s); $('fbTry').onclick=()=>{ play($('fbKind').value); note(); };
+    $('fbVib').onchange=()=>{ s(); if(FB.vib) shake(); }; $('fbSnd').onchange=()=>{ s(); if(FB.snd) play(); }; $('fbKind').onchange=()=>{ s(); play(); }; }
+  // what keeps a chosen option from being heard or felt on this phone, in a line under the options; nothing when all is well
+  function note(){ const n=document.getElementById('fbNote'); if(!n) return; const l=loud(), t=[]; if(!FB.det) t.push('كشف الأخطاء مغلق، فلا صوت ولا اهتزاز.');
+    else { if(FB.snd&&l>=0&&l<15) t.push(l?'صوت الوسائط في هاتفك منخفض جدًّا، فارفعه بزرّ الصوت.':'صوت الوسائط في هاتفك مغلق، فارفعه بزرّ الصوت.');
+      if(FB.vib&&!ownBuzz()) t.push(window.MusahhihLib?'الاهتزاز يحتاج إلى تحديث التطبيق.':'في المتصفّح لا يهتزّ الهاتف وهو على الوضع الصامت.'); } n.textContent=t.join(' '); n.hidden=!t.length; }
 
   function init(ctx){ if(ctx) C=ctx; if(window.Hasad){ Hasad.init(C); const st=Hasad.student(); if(st) setTimeout(()=>say('البرنامج الآن مع «'+st.n+'». وللعودة إلى ملفك اضغط اسمه في الشريط السفلي، ثم «طلابي وأسرتي».'),1200); } chip(); settings(); newBadges(); bar(); sync(); setInterval(webTick,60000); setTimeout(webTick,4000);
     try{ const u=new URL(location.href), w=u.searchParams.get('wird'); if(w&&/^[a-z0-9]{1,16}$/.test(w)){ u.searchParams.delete('wird'); history.replaceState(null,'',u.pathname+u.search+u.hash); setTimeout(()=>goWird(w),1500); } }catch(e){}

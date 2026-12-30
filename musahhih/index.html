@@ -2509,7 +2509,7 @@ function pageStat(p,all){ let n=0, bad=0, red=0, yel=0, lost=0;
 let HUDLAST='';
 function hud(){ const el=$('hud'); if(!el||!D) return; const st=pageStat(page); if(!st.n){ el.hidden=true; HUDLAST=''; return; }
   el.hidden=false; el.className='hud'+(st.pct<90?' low':st.pct<97?' mid':'');
-  const sig=page+':'+st.bad+':'+st.yel; if(HUDLAST&&HUDLAST.split(':')[0]==page&&sig!==HUDLAST&&st.bad>+HUDLAST.split(':')[1]) { el.classList.add('bump'); try{ if(live&&navigator.vibrate) navigator.vibrate(60); }catch(e){} }
+  const sig=page+':'+st.bad+':'+st.yel; if(HUDLAST&&HUDLAST.split(':')[0]==page&&sig!==HUDLAST&&st.bad>+HUDLAST.split(':')[1]) { el.classList.add('bump'); }
   HUDLAST=sig;
   const cnt=(n,one,two,few,many)=>CW(n,'',one,two,few,many);
   el.innerHTML='<b>'+AR(Math.floor(st.pct))+'٪</b><span class="hl">'+(st.bad?'<span class="hr">'+cnt(st.bad,'خطأ واحد','خطآن','أخطاء','خطأً')+'</span>':'<span class="hg">لا أخطاء</span>')+(st.yel&&!LIVE_ON()?'<span class="hy">'+cnt(st.yel,'موضع للمراجعة','موضعان للمراجعة','مواضع للمراجعة','موضعًا للمراجعة')+'</span>':'')+'</span>'; }
@@ -2530,13 +2530,13 @@ const PScore=(()=>{ const KEY='mus.pscore'; const load=()=>{ try{ return JSON.pa
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#hud')){ const g=$('goErr'); if(g) g.click(); } });
 const Flags=(()=>{ const KEY='mus.flag'; const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>Keep.put(KEY,JSON.stringify(o));
   const id=(a,e)=>logPre(a)+wordOfChar(a,e.uth?e.uth[0]:0)+':'+e.kind;
-  function apply(a,errs){ if(!a||a.s===0) return errs; const F=load(); for(const e of errs){ if(e.uth&&F[id(a,e)]){ e.sev='yellow'; e.flagged=1; } } return errs; }
+  function apply(a,errs){ if(!a||a.s===0) return errs; const F=load(); for(let i=errs.length-1;i>=0;i--){ const e=errs[i], f=e.uth&&F[id(a,e)]; if(!f) continue; if(f.y&&e.sev!=='red') errs.splice(i,1); else if(!f.y){ e.sev='yellow'; e.flagged=1; } } return errs; }   // f.y: he said it of a place that was only in doubt: the same doubt is not raised again, and a sure mistake there is still told
   // «قراءتي صحيحة»: every mark on that word is lifted, and heard again in the same place it is only «للمراجعة»; gives back the way to undo it
-  function right(a,w,E){ const F=load(), k=a.s+':'+a.a, lid=logPre(a)+w, was={}, l=ELog.get(lid), L0=lastErrs[k], gen=lastErrs, mine=e=>e.uth&&wordOfChar(a,e.uth[0])===w; for(const kind of new Set(E.map(e=>e.kind))){ const q=lid+':'+kind, e=E.find(x=>x.kind===kind); was[q]=F[q]; const o=F[q]?Object.assign({},F[q]):{s:a.s,a:a.a,w,kind,n:0}; o.n++; o.t=Date.now(); o.d=e.bare?'':describe(e).d; o.word=mutWords(a)[w]||''; F[q]=o; }
-    save(F); ELog.rm(lid); if(L0) lastErrs[k]=L0.filter(e=>!mine(e));
+  function right(a,w,E,dbt){ const F=load(), k=a.s+':'+a.a, lid=logPre(a)+w, was={}, l=ELog.get(lid), L0=lastErrs[k], gen=lastErrs, mine=e=>e.uth&&wordOfChar(a,e.uth[0])===w&&(!dbt||e.sev!=='red'); for(const kind of new Set(E.map(e=>e.kind))){ const q=lid+':'+kind, e=E.find(x=>x.kind===kind); was[q]=F[q]; const o=F[q]?Object.assign({},F[q]):{s:a.s,a:a.a,w,kind,n:0,...(dbt?{y:1}:{})}; if(!dbt) delete o.y; o.n++; o.t=Date.now(); o.d=e.bare?'':describe(e).d; o.word=mutWords(a)[w]||''; F[q]=o; }
+    save(F); if(!dbt) ELog.rm(lid); if(L0) lastErrs[k]=L0.filter(e=>!mine(e));
     // what it had taken from the wird, from the colour of the ayah and from the page's percentage comes back with it
-    const red=l=>l.filter(e=>e.sev==='red'&&!e.kept).length, df=L0?red(lastErrs[k])-red(L0):l&&!l.q&&l.h.length&&l.h[l.h.length-1][1]?-E.length:0, again=d=>{ try{ Himma.redo(a,d,gen===lastErrs&&lastErrs[k]||null,l&&l.last); const p=pageOf(a); if(gen===lastErrs){ PScore.redo(p); Tas.redo(p); } }catch(e){ console.warn(e); } }; again(df); render();
-    return ()=>{ const G=load(); for(const q in was) if(was[q]) G[q]=was[q]; else delete G[q]; save(G); if(l) ELog.put(lid,l); if(gen===lastErrs&&L0) lastErrs[k]=(lastErrs[k]||[]).filter(e=>!mine(e)).concat(L0.filter(mine)).sort((x,y)=>(x.uth?x.uth[0]:0)-(y.uth?y.uth[0]:0)); again(-df); render(); }; }
+    const red=l=>l.filter(e=>e.sev==='red'&&!e.kept).length, df=L0?red(lastErrs[k])-red(L0):!dbt&&l&&!l.q&&l.h.length&&l.h[l.h.length-1][1]?-E.length:0, again=d=>{ try{ Himma.redo(a,d,gen===lastErrs&&lastErrs[k]||null,l&&l.last); const p=pageOf(a); if(gen===lastErrs){ PScore.redo(p); Tas.redo(p); } }catch(e){ console.warn(e); } }; again(df); render();
+    return ()=>{ const G=load(); for(const q in was) if(was[q]) G[q]=was[q]; else delete G[q]; save(G); if(l&&!dbt) ELog.put(lid,l); if(gen===lastErrs&&L0) lastErrs[k]=(lastErrs[k]||[]).filter(e=>!mine(e)).concat(L0.filter(mine)).sort((x,y)=>(x.uth?x.uth[0]:0)-(y.uth?y.uth[0]:0)); again(-df); render(); }; }
   const count=()=>Object.keys(load()).length;
   return {apply,right,count};
 })();
@@ -2550,7 +2550,15 @@ function cntLine(errs){ const r=errs.filter(e=>e.sev==='red').length, y=errs.len
 // an ayah in which mistakes crowd is one the program most likely lost its place in (his picture Dec 25: al-An'am 109, six on three words): the whole of it is only «للمراجعة»
 // words left out one after the other are one slip, however many they are (run)
 function crowd(a,errs,upto){ let G=0, gw=0; const by=new Map(); for(const e of errs) if(e.sev==='red'&&e.uth){ if(e.run){ if(!by.has('r'+e.run)){ G++; gw+=e.words||1; } by.set('r'+e.run,1); continue; } const w=wordOfChar(a,e.uth[0]); by.set(w,(by.get(w)||0)+1); } const R=by.size, W=a.u.split(' ').length, n=Math.max(1,(upto==null?W:wordsDone(a,upto))-(a.judgedFrom?wordOfChar(a,a.judgedFrom):0)), dbl=[...by.values()].filter(x=>x>1).length;
-  if(!(G>1&&gw/n>=.4||R>=3&&(R/n>=.5||dbl>=2)||R>=4&&R/n>=.3||R>=6&&R/n>=.18)) return errs; for(const e of errs) if(e.sev==='red'&&!e.early){ e.sev='yellow'; e.crowd=1; } return errs; }   // what was told while he read (early) was red already, and red is never taken back
+  if(!(G>1&&gw/n>=.4||R>=3&&(R/n>=.5||dbl>=2)||R>=4&&R/n>=.3||R>=6&&R/n>=.18)||manySlips(a,errs,by,R,n,G,gw)) return errs; for(const e of errs) if(e.sev==='red'&&!e.early){ e.sev='yellow'; e.crowd=1; } return errs; }   // what was told while he read (early) was red already, and red is never taken back
+// Many true slips in one ayah are not a lost place (his words of Dec 30, Warsh, al-A'raf 188: «في اخطاء كتيره جدا انا غلطت فيها … وانت ما ردتش عليا فيها»): the rule above had made all of them «للمراجعة» and silent.
+// A lost place shows in words side by side with several marks each, in sounds lost or lengths that do not fit; true slips stand apart, one to a word, with the rest of the ayah rightly heard. What is
+// still jumbled of it (neighbouring words, and round words left out) is let down to «للمراجعة» as before. Weighed (g5/crowd.js, Dec 30) on 95,365 words of approved sheikhs: false red 286 before and after;
+// on their sound with a piece lost, repeated or put from elsewhere: no more red than before; a slip in every third word: told 86 % and not 55
+function manySlips(a,errs,by,R,n,G,gw){ if(errs.quality!=null&&errs.quality<.8||G>1&&gw/n>=.4||R/n>=.6) return false; const red=errs.filter(e=>e.sev==='red'&&e.uth), wd=e=>wordOfChar(a,e.uth[0]), plain=red.filter(e=>!e.byTime&&!e.run), one=new Set(plain.map(wd)), lost=plain.filter(e=>/^(delete|shadda|ghunnah|madd)$/.test(e.kind)||e.kind==='haraka'&&e.gotH==='سكون').length;
+  if(red.length-plain.length>=2||plain.length>one.size*1.34||lost>=3&&lost>=plain.length*.34) return false; const W=[...by.keys()].filter(x=>typeof x==='number').sort((x,y)=>x-y), bad=new Set(); let L=[];
+  const end=()=>{ const s=L.reduce((x,w)=>x+by.get(w),0), d=L.filter(w=>by.get(w)>1).length; if(L.length>=3&&d>=2||L.length>=2&&d>=2&&s>=5||L.length>=5) L.forEach(w=>bad.add(w)); L=[]; }; for(const w of W){ if(L.length&&w>L[L.length-1]+1) end(); L.push(w); } end();
+  for(const e of red) if(e.run) for(let w=wd(e)-2;w<=wordOfChar(a,Math.max(e.uth[0],e.uth[1]-1))+2;w++) bad.add(w); if(bad.size&&W.filter(w=>!bad.has(w)).length<4) return false; for(const e of red) if(!e.early&&(e.byTime||bad.has(wd(e)))){ e.sev='yellow'; e.crowd=1; } return true; }
 // red once shown is never taken back in the same recitation, not even when he reads the ayah again rightly: found Dec 25, a slip he read once («يحسِب»)
 // was wiped off the page and out of the result by his second, right reading. It is counted once (kept): the later reading adds nothing to it
 function keepRed(a,raw){ if(!live||!(a.s>0)) return; const S=live.reds||(live.reds={}), k=a.s+':'+a.a, at=(x,e)=>x.uth&&x.uth[0]<Math.max(e.uth[1],e.uth[0]+1)&&Math.max(x.uth[1],x.uth[0]+1)>e.uth[0];
@@ -2804,7 +2812,7 @@ function handleStep0(r){
   render();
 }
 // ayat he passed over in his surah (Tracker: skip): told once, each as one mistake, and gone when he goes back and reads them
-function passed(A){ const L=live; if(!L||!A.length) return; const n=A.map(a=>AR(AYN(a))); if(!QUIET) setTimeout(()=>{ if(live===L&&!L.stopping) $('lst').textContent=A.length===1?'تركتَ الآية '+n[0]+'.':A.length===2?'تركتَ الآيتين '+n[0]+' و'+n[1]+'.':'تركتَ الآيات من '+n[0]+' إلى '+n[n.length-1]+'.'; },0);   // after this step has written its own line («تابِع…»), which would wipe it
+function passed(A){ const L=live; if(!L||!A.length||!Himma.det()) return; const n=A.map(a=>AR(AYN(a))); if(!QUIET) setTimeout(()=>{ if(live===L&&!L.stopping) $('lst').textContent=A.length===1?'تركتَ الآية '+n[0]+'.':A.length===2?'تركتَ الآيتين '+n[0]+' و'+n[1]+'.':'تركتَ الآيات من '+n[0]+' إلى '+n[n.length-1]+'.'; },0);   // after this step has written its own line («تابِع…»), which would wipe it
   LOOKQ=LOOKQ.then(()=>dataWait(L)).then(()=>{ if(L.enough) return; for(const a of A){ const k=a.s+':'+a.a; if(L.raw&&L.raw[k]) continue; const T=a.u.split(' ').length; quietly(()=>show(a,[{uth:[0,a.u.length],kind:'delete',exp:(Engine.chunk(a.p)[0]||''),got:'',sev:'red',rules:[],conf:1,gone:1,run:1,words:T,ayah:1}],null,true,a.u.length)); } if(!L.quiet) Himma.mistake(); }).catch(x=>console.warn(x)); }
 // when an ayah is finished, it is judged again on its whole sound at once: the reader's pace is taken from the whole ayah,
 // and every word is heard with both its neighbours. This second judgement is the one shown and kept (bench-live.html measures both).
