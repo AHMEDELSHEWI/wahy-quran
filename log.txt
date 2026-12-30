@@ -1,0 +1,64 @@
+23:51:31 android 14 versionName=113.0.5672.136 MemTotal:        2534120 kB
+23:51:32 Performing Streamed Install
+Success
+23:52:01 opened 10883 Chrome/113 app 39 mem 2 412x842@2.625 sw static-v1
+23:52:01 === download
+23:52:07 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":4,"gap":9633,"calls":2,"c":[[46,240,"null"],[46,243,"null"]]}
+23:52:28 saved after 20952
+23:52:44 shown 16466
+23:52:44 --- download 42.7 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":2950,"calls":3,"c":[[46,240,"null"],[46,243,"null"],[46,15748,"ok"]]} mem github.ahmedelshewi.musahhih 114, 0 440 logs 
+23:52:47 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-30 23:52 tay_TayseerAsem.pdf
+23:52:47 === pageinfo
+23:52:58 [685,[[7,649,619,704,3840,[[85,811,68]]],[50,746,619,704,4053,[[85,811,68],[85,150,51],[85,151,45],[85,150,52]]],[300,200,619,704,3948,[[85,811,68]]],[608,338,619,704,4228,[[85,811,68],[85,152,46]]]]]
+23:52:59 --- pageinfo 11.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":233,"calls":3,"c":[[46,240,"null"],[46,243,"null"],[46,15748,"ok"]]} mem github.ahmedelshewi.musahhih 108, 0 436 logs 
+23:53:00 === turns-slow
+23:53:02 turn 1367
+23:53:05 turn 1591
+23:53:07 turn 1074
+23:53:10 turn 1468
+23:53:13 turn 1912
+23:53:15 turn 1417
+23:53:16 --- turns-slow 15.7 s {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":11,"gap":800,"calls":9,"c":[[47,1278,"ok"],[48,1058,"ok"],[49,1051,"ok"],[50,1430,"ok"],[51,1671,"ok"],[52,1375,"ok"]]} mem github.ahmedelshewi.musahhih 130, 0 494 logs 
+23:53:18 === turns-fast
+23:53:22 now {"p":60,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":21,"gap":583,"calls":19,"c":[[57],[58],[59],[60],[61],[60]]} github.ahmedelshewi.musahhih 123, 0 481
+23:53:26 settled 3991
+23:53:26 --- turns-fast 8.0 s {"p":60,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":21,"gap":1450,"calls":19,"c":[[57,6402,"ok"],[58,6339,"ok"],[59,6470,"ok"],[60],[61],[60,5822,"ok"]]} mem github.ahmedelshewi.musahhih 125, 0 541 logs 
+23:53:27 === sheet
+23:53:33 awk 3
+23:53:33 shown 33
+23:53:36 awk 3
+23:53:37 shown 11
+23:53:40 awk 3
+23:53:40 shown 7
+23:53:41 --- sheet 13.8 s {"p":60,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":24,"gap":933,"calls":22,"c":[[60,6681,"ok"],[61,6521,"ok"],[60,5822,"ok"],[60,909,"ok"],[60,633,"ok"],[60,583,"ok"]]} mem github.ahmedelshewi.musahhih 115, 0 333 logs 
+23:53:42 === riwaya-change
+23:53:48 shown 1053
+23:53:48 --- riwaya-change 6.1 s {"p":60,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":33,"gap":967,"calls":28,"c":[[60,5075,"ok"],[60,5039,"ok"],[60,2710,"ok"],[60,2664,"ok"],[60,1224,"ok"],[60,1139,"ok"]]} mem github.ahmedelshewi.musahhih 126, 0 311 logs 
+23:53:49 === reopen
+23:54:05 page 7595 since start 14253 {"p":60,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":1,"gap":733,"calls":1,"c":[[60,7507,"ok"]]}
+23:54:19 page 6936 since start 12661 {"p":60,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":467,"calls":0,"c":[]}
+23:54:32 page 7296 since start 12065 {"p":60,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":1,"gap":633,"calls":1,"c":[[60,7221,"ok"]]}
+23:54:32 --- reopen 43.2 s {"p":60,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":1,"gap":17,"calls":1,"c":[[60,7221,"ok"]]} mem github.ahmedelshewi.musahhih 202, 0 392 logs 
+23:54:33 === damaged
+23:54:33 -rw-rw---- 1 u0_a192 ext_data_rw 20971520 2026-12-30 23:54 /sdcard/Android/data/io.github.ahmedelshewi.musahhih/files/lib/tay_TayseerAsem.pdf
+23:54:42 {"p":60,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":1,"gap":200,"calls":1,"c":[[60]]} github.ahmedelshewi.musahhih 188, 0 378
+23:54:47 {"p":60,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":4,"gap":50,"calls":4,"c":[[60,1808,"ERR Invalid PDF structure."],[60,1771,"ERR Invalid PDF structure."],[60,1709,"ERR Invalid PDF structure."],[60]]} github.ahmedelshewi.musahhih 190, 0 409
+23:54:51 {"p":60,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":7,"gap":50,"calls":7,"c":[[60,1771,"ERR Invalid PDF structure."],[60,1709,"ERR Invalid PDF structure."],[60,1842,"ERR Invalid PDF structure."],[60,1711,"ERR Invalid PDF structure."],[60,1617,"ERR Invalid PDF structure."],[60]]} github.ahmedelshewi.musahhih 183, 0 461
+23:54:56 {"p":60,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":9,"gap":50,"calls":9,"c":[[60,1842,"ERR Invalid PDF structure."],[60,1711,"ERR Invalid PDF structure."],[60,1617,"ERR Invalid PDF structure."],[60,1869,"ERR Invalid PDF structure."],[60,1724,"ERR Invalid PDF structure."],[60]]} github.ahmedelshewi.musahhih 182, 0 572
+23:54:56 --- damaged 23.4 s {"p":60,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":10,"gap":67,"calls":10,"c":[[60,1711,"ERR Invalid PDF structure."],[60,1617,"ERR Invalid PDF structure."],[60,1869,"ERR Invalid PDF structure."],[60,1724,"ERR Invalid PDF structure."],[60,1633,"ERR Invalid PDF structure."],[60]]} mem github.ahmedelshewi.musahhih 183, 0 561 logs 
+23:54:57 === mended
+23:54:58 -rw-rw---- 1 u0_a192 ext_data_rw 84675793 2026-12-30 23:54 /sdcard/Android/data/io.github.ahmedelshewi.musahhih/files/lib/tay_TayseerAsem.pdf
+23:55:09 shown 7009
+23:55:10 --- mended 12.7 s {"p":60,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":1,"gap":500,"calls":1,"c":[[60,6897,"ok"]]} mem github.ahmedelshewi.musahhih 204, 0 486 logs 
+23:55:10 === noreader
+23:55:21 {"p":60,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":967,"calls":3,"c":[[60,6897,"ok"],[60,1230,"ok"],[60,1168,"ok"]]}
+23:55:21 --- noreader 10.4 s {"p":60,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":17,"calls":3,"c":[[60,6897,"ok"],[60,1230,"ok"],[60,1168,"ok"]]} mem github.ahmedelshewi.musahhih 223, 0 526 logs 
+23:55:22 crash 
+23:55:22 lmk 12-30 23:55:16.960  7257  7257 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://archive.org/download/201910xxxxxxxxxxxxxxxxxxxxxx016_1332/page/n64_w1200.jpg" resulted in a network error response: the promise was rejected.", source:  (0)
+12-30 23:55:16.960  7257  7257 I chromium: [INFO:CONSOLE(91)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (91)
+12-30 23:55:17.550  7257  7257 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://archive.org/download/201910xxxxxxxxxxxxxxxxxxxxxx016_1332/page/n60_w1200.jpg" resulted in a network error response: the promise was rejected.", source:  (0)
+12-30 23:55:17.550  7257  7257 I chromium: [INFO:CONSOLE(91)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (91)
+12-30 23:55:18.843  7257  7257 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://archive.org/download/201910xxxxxxxxxxxxxxxxxxxxxx016_1332/page/n65_w1200.jpg" resulted in a network error response: the promise was rejected.", source:  (0)
+12-30 23:55:18.843  7257  7257 I chromium: [INFO:CONSOLE(91)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (91)
+12-30 23:55:20.119  7257  7257 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://archive.org/download/201910xxxxxxxxxxxxxxxxxxxxxx016_1332/page/n59_w1200.jpg" resulted in a network error response: t
