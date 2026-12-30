@@ -1,0 +1,67 @@
+
+===== warsh after
+  ok   prompted 
+errs {"67:1":[],"67:2":[],"67:3":["R letter «تَفَـٰوُتٍۢ» وُ>بُ"]}
+  FAIL words the sheikh said and he passed over: not red ["67:3 R letter «تَفَـٰوُتٍۢ» وُ>بُ"]
+  FAIL 67:2 not memorised, 67:3 is [1,9]
+{"t":15469,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":28170,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":42109,"e":"prompt","ai":5242,"w":5,"w1":7,"q":3087,"ok":true,"x":{"t0":35.760000000000005,"t1":41.76}}
+{"t":42110,"e":"sound","x":"67:2","t0":35.760000000000005,"t1":41.76}
+{"t":48210,"e":"said","ok":true}
+{"t":49132,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":56310,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 88 s
+
+===== warsh wrong
+  ok   prompted 
+  ok   called back 
+  ok   at the same word {"t":51277,"e":"prompt","ai":5242,"w":5,"w1":10,"q":3021,"ok":true,"x":{"t0":35.760000000000005,"t1":49.790000000000006}}
+place track 5244
+errs {"67:1":[],"67:2":["y madd «لِيَبْلُوَكُمْ» ۥۥۥۥ>ۥۥ","y insert «لِيَبْلُوَكُمْ» >"],"67:3":["R letter «تَفَـٰوُتٍۢ» وُ>بُ"]}
+reds [ '67:3 R letter «تَفَـٰوُتٍۢ» وُ>بُ' ]
+{"t":12273,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":25057,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":37777,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2313,"ok":true,"x":{"t0":35.760000000000005,"t1":41.76}}
+{"t":37778,"e":"sound","x":"67:2","t0":35.760000000000005,"t1":41.76}
+{"t":43878,"e":"said","ok":true}
+{"t":44609,"e":"ME says","k":"67:3","a":3,"b":4}
+{"t":51277,"e":"prompt","ai":5242,"w":5,"w1":10,"q":3021,"ok":true,"x":{"t0":35.760000000000005,"t1":49.790000000000006}}
+{"t":51277,"e":"sound","x":"67:2","t0":35.760000000000005,"t1":49.790000000000006}
+{"t":65397,"e":"said","ok":true}
+{"t":65999,"e":"ME says","k":"67:2","a":5,"b":null}
+{"t":78738,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 110 s
+
+===== warsh kin
+  ok   turn 
+  ok   called back 
+  ok   to his own ayah {"t":56860,"e":"stray","ai":969,"w":4,"w1":6,"ok":true}
+bar انتقلتَ إلى موضع متشابه
+موضعك: سورة الأعراف، الآية ١٥
+  FAIL on to 7:17 
+  ok   the line is gone 
+errs {"7:16":["R haraka «لَأَقْعُدَنَّ» ءَ>ءُ","R tajweed «لَأَقْعُدَنَّ» قڇ>زَ","R letter «لَأَقْعُدَنَّ» عُ>ييِ","R stray «صِرَٰطَكَ» >"],"7:15":[]}
+reds [
+  '7:16 R haraka «لَأَقْعُدَنَّ» ءَ>ءُ',
+  '7:16 R tajweed «لَأَقْعُدَنَّ» قڇ>زَ',
+  '7:16 R letter «لَأَقْعُدَنَّ» عُ>ييِ',
+  '7:16 R stray «صِرَٰطَكَ» >'
+]
+{"t":13591,"e":"sound","x":"7:16","t0":325.66,"t1":341.87}
+{"t":29900,"e":"said","ok":true}
+{"t":30474,"e":"ME says","k":"7:16","a":0,"b":2}
+{"t":36494,"e":"ME says","k":"15:39","a":4,"b":null}
+{"t":49538,"e":"ME says","k":"15:40","a":null,"b":null}
+{"t":56860,"e":"stray","ai":969,"w":4,"w1":6,"ok":true}
+{"t":56861,"e":"sound","x":"7:16","t0":335.1,"t1":341.87}
+{"t":63741,"e":"said","ok":true}
+{"t":64363,"e":"ME says","k":"7:16","a":null,"b":null}
+{"t":78391,"e":"sound","x":"7:17","t0":342.54,"t1":383.98}
+{"t":117481,"e":"said","ok":null}
+  ok   never two sounds at once []
+took 119 s
+
+FAILED: 3
