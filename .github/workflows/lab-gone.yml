@@ -1,0 +1,16 @@
+name: lab gone
+on: { push: { branches: [ lab-gone ] } }
+permissions: { contents: write }
+jobs:
+  gone:
+    strategy: { fail-fast: false, matrix: { s: [ 0, 1, 2 ] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd lab && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core && mkdir -p out && (timeout 2400 node gone.mjs ${{ matrix.s }} 3 > out/log.txt 2>&1 || true); tail -5 out/log.txt
+      - run: |
+          rm -rf lab/node_modules; git config user.name lab; git config user.email noreply@anthropic.com
+          git checkout -q --orphan lab-gone-${{ matrix.s }}; git reset -q; git add -f lab/out; git commit -qm "out ${{ github.sha }}"; git push -qf origin lab-gone-${{ matrix.s }}
