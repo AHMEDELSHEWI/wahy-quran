@@ -1,0 +1,25 @@
+FAIL bar {"panel":87,"bad":["hmBtn covered","logBtn covered","mbM covered","hideBtn covered","adwS2 covered","moreBtn covered"],"b":[["hmBtn",51,48,22,12.5],["logBtn",51,48,22,12.5],["mbM",66,48,22,12.5],["fab",46,46,25,0],["hideBtn",51,48,22,12.5],["adwS2",51,48,22,12.5],["moreBtn",51,48,22,12.5]]}
+page at rest [ 2, 6, 380, 721 ] with the bar [ 11, 2, 362, 686 ]
+ok   opens #hmBtn 
+ok   opens #logBtn 
+ok   opens #mbM 
+ok   opens #adwS2 
+ok   opens #moreBtn 
+ok   in the settings bin {"box":true,"state":"هذا الملف ليس ملف قراءات يعرفه البرنامج.","ask":"","toast":"الكلمات البنفسجية تشترك مع آيات أخرى في لفظها. اضغط مطوَّلًا على الكلمة، ثم «افتح الآية كلها»، لترى مواضعها وضابطها."}
+ok   in the settings cut {"box":true,"state":"هذا الملف ليس ملف قراءات يعرفه البرنامج.","ask":"","toast":""}
+ok   in the settings plain {"box":false,"state":"ملف القراءات محمَّل ✓ (١ آية فيها خلاف). اضغط أي كلمة في المصحف.","ask":"","toast":""}
+ok   in the settings bom {"box":false,"state":"ملف القراءات محمَّل ✓ (١ آية فيها خلاف). اضغط أي كلمة في المصحف.","ask":"","toast":""}
+ok   in the settings u16 {"box":false,"state":"ملف القراءات محمَّل ✓ (١ آية فيها خلاف). اضغط أي كلمة في المصحف.","ask":"","toast":""}
+ok   in the settings gz {"box":true,"state":"هذا الملف ليس ملف قراءات يعرفه البرنامج.","ask":"","toast":""}
+ok   in the settings zip {"box":true,"state":"هذا الملف ليس ملف قراءات يعرفه البرنامج.","ask":"","toast":""}
+ok   in the settings pdf {"box":true,"state":"هذا الملف ليس ملف قراءات يعرفه البرنامج.","ask":"","toast":""}
+ok   on the page bin {"box":true,"state":"هذا الملف ليس ملف قراءات يعرفه البرنامج.","ask":"","toast":""}
+ok   on the page cut {"box":true,"state":"هذا الملف ليس ملف قراءات يعرفه البرنامج.","ask":"","toast":""}
+ok   on the page plain {"box":false,"state":"ملف القراءات محمَّل ✓ (١ آية فيها خلاف). اضغط أي كلمة في المصحف.","ask":"","toast":""}
+ok   on the page bom {"box":false,"state":"ملف القراءات محمَّل ✓ (١ آية فيها خلاف). اضغط أي كلمة في المصحف.","ask":"","toast":""}
+ok   on the page u16 {"box":false,"state":"ملف القراءات محمَّل ✓ (١ آية فيها خلاف). اضغط أي كلمة في المصحف.","ask":"","toast":""}
+ok   on the page gz {"box":true,"state":"هذا الملف ليس ملف قراءات يعرفه البرنامج.","ask":"","toast":""}
+ok   on the page zip {"box":true,"state":"هذا الملف ليس ملف قراءات يعرفه البرنامج.","ask":"","toast":""}
+ok   on the page pdf {"box":true,"state":"هذا الملف ليس ملف قراءات يعرفه البرنامج.","ask":"","toast":""}
+errors: none
+FAILED: 1
