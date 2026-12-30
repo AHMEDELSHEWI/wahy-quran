@@ -1,0 +1,8 @@
+name: tay-probe
+on: { push: { branches: [ lab-tay-probe ] } }
+jobs:
+  p:
+    runs-on: ${{ matrix.o }}
+    timeout-minutes: 2
+    strategy: { fail-fast: false, matrix: { o: [ubuntu-latest, ubuntu-24.04, ubuntu-22.04, ubuntu-24.04-arm, macos-15, windows-latest] } }
+    steps: [ { run: "echo ok" } ]
