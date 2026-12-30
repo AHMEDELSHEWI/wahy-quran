@@ -94,4 +94,4 @@ function add(){ const g=document.querySelector('#toolsD .tgrid'); if(!g||documen
 if(!add()) document.addEventListener('DOMContentLoaded',add); setTimeout(add,1500);
 // developer hook: ?waqf= opens the library, ?waqf=word searches it, &wqg=N opens a subject, &wqb=N a book by its place in the data
 (()=>{ const P=new URLSearchParams(location.search); if(!P.has('waqf')) return; const t=setInterval(async()=>{ if(!window.LibOpen||!document.getElementById('dmD')) return; clearInterval(t); await open(P.get('waqf')); if(P.get('wqg')){ st.g=+P.get('wqg'); st.p=+(P.get('wqp')||0); starts=[0]; const p=st.p; for(let k=0;k<=p;k++){ st.p=k; draw(); } } if(P.get('wqb')){ st.b=D.b[+P.get('wqb')]; draw(); } },300); })();
-return {open,kept,feed,data,files}; })();
+return {open,kept,feed,data,files,key}; })();
