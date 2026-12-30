@@ -1,0 +1,16 @@
+ready 1186
+yas-300 104s 27433
+olw-18 480s 127934
+ERR moh-36 TypeError: fetch failed
+    at node:internal/deps/undici/undici:15503:13
+    at async meta (/home/runner/work/wahy-quran/wahy-quran/til-lab/run3.js:9:75)
+    at async arc (/home/runner/work/wahy-quran/wahy-quran/til-lab/run3.js:11:33)
+    at async /home/runner/work/wahy-quran/wahy-quran/til-lab/run3
+moh-78 73s 19386
+shu3-77 40s 10197
+shu2-235 57s 14855
+sud2.5-404 39s 10298
+shu2.5-591 42s 11345
+talk-1-1 300s 82973
+fle-0 293s 79566
+DONE 482747
