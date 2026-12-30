@@ -1,0 +1,52 @@
+23:53:16 android 16 versionName=134.0.6998.135 MemTotal:        4008632 kB
+23:53:20 Performing Streamed Install
+Success
+23:53:53 opened 14965 Chrome/134 app 39 mem 4 411x841@2.625 sw static-v1
+23:54:20 page 46
+23:54:20 === download
+23:54:25 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":3517,"calls":2,"c":[[46,241,"null"],[46,306,"null"]]}
+23:55:06 saved after 40497
+23:55:18 shown 12097
+23:55:18 --- download 57.9 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":650,"calls":3,"c":[[46,241,"null"],[46,306,"null"],[46,11674,"ok"]]} mem github.ahmedelshewi.musahhih 222, 0 736 logs 
+23:55:20 total 82696
+-rwxrws--- 1 u0_a226 ext_data_rw 84675793 2026-12-30 23:55 tay_TayseerAsem.pdf
+23:55:20 === turns-slow
+23:55:22 turn 1030
+23:55:24 turn 943
+23:55:26 turn 989
+23:55:29 turn 1694
+23:55:31 turn 1032
+23:55:33 turn 1208
+23:55:34 --- turns-slow 14.0 s {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":10,"gap":450,"calls":9,"c":[[47,1004,"ok"],[48,922,"ok"],[49,862,"ok"],[50,992,"ok"],[51,920,"ok"],[52,1168,"ok"]]} mem github.ahmedelshewi.musahhih 241, 0 744 logs 
+23:55:35 === turns-fast
+23:55:42 now {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":24,"gap":383,"calls":23,"c":[[61,562,"ERR left"],[60,520,"ERR left"],[59,582,"ERR left"],[58,501,"ERR left"],[57,385,"ERR left"],[56]]} github.ahmedelshewi.musahhih 226, 0 825
+23:55:43 settled 1063
+23:55:43 --- turns-fast 7.5 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":24,"gap":233,"calls":23,"c":[[61,562,"ERR left"],[60,520,"ERR left"],[59,582,"ERR left"],[58,501,"ERR left"],[57,385,"ERR left"],[56,1049,"ok"]]} mem github.ahmedelshewi.musahhih 238, 0 764 logs 
+23:55:45 === sheet
+23:55:48 awk 3
+23:55:49 shown 17
+23:55:52 awk 3
+23:55:52 shown 45
+23:55:55 awk 3
+23:55:55 shown 23
+23:55:56 --- sheet 11.3 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":27,"gap":217,"calls":26,"c":[[58,501,"ERR left"],[57,385,"ERR left"],[56,1049,"ok"],[56,15,"ok"],[56,8,"ok"],[56,15,"ok"]]} mem github.ahmedelshewi.musahhih 236, 0 756 logs 
+23:55:57 === riwaya-change
+23:56:02 shown 1048
+23:56:02 --- riwaya-change 4.7 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":36,"gap":700,"calls":32,"c":[[56,165,"ok"],[56,163,"ok"],[56,54,"ok"],[56,52,"ok"],[56,866,"ok"],[56,877,"ok"]]} mem github.ahmedelshewi.musahhih 238, 0 807 logs 
+23:56:04 === reopen
+23:56:31 page 12913 since start 26105 {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":717,"calls":0,"c":[]}
+23:56:52 page 11290 since start 19357 {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":417,"calls":0,"c":[]}
+23:58:02 page -1 since start 68406 {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: أُغلق البرنامج مرتين وهو يفتحه، ولعل ذاكرة الهاتف لم تكفِ. أغلق التطبيقات الأخرى، ثم ","renders":1,"gap":233,"calls":0,"c":[]}
+23:58:02 --- reopen 117.8 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: أُغلق البرنامج مرتين وهو يفتحه، ولعل ذاكرة الهاتف لم تكفِ. أغلق التطبيقات الأخرى، ثم ","renders":1,"gap":0,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 238, 0 602 logs WARNING taysir TayseerAsem fell
+23:58:03 crash 
+23:58:03 lmk 12-30 23:56:08.860  5619  5765 E chromium: [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-30 23:56:11.085   740  2067 I ActivityManager: Process com.google.android.googlequicksearchbox:search (pid 5518) has died: cch CEM 
+12-30 23:56:15.141  5619  5619 I chromium: [INFO:CONSOLE(2460)] "start TypeError: Failed to fetch
+12-30 23:56:15.141  5619  5619 I chromium:     at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:529:181)", source:  (2460)
+12-30 23:56:33.973  5910  5931 E chromium: [ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-30 23:56:34.713  5910  5947 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-30 23:56:34.714  5910  5947 E chromium: [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-30 23:56:34.714  5910  5947 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-30 23:56:34.714  5910  5947 E chromium: [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-30 23:56:38.477  5910  5910 I chromium: [INFO:CONSOLE(2460)] "start TypeError: Failed to fetch
+12-30 23:56:38.477  5910  5910 I chromium:     at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:529:181)", source:  (2
