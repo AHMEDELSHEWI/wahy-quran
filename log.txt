@@ -1,0 +1,9 @@
+old kept after 1640 shell-v1000
+ok   old has none 
+ok   new kept after 101 "shell-v1001"
+ok   page kept 
+strip: الجديد: صار أسفل كل صفحة هامش بأوجه كلماتها، بعد مقارنة كل المصاحف بكتابي «الكامل» و«الشامل».
+ok   without internet 1 "الهامش\nضَعۡفٖ ويُقرأ ضُعۡفٖ\nالكتابان ص ٤١٠، ومعه ٢ ‹"
+errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8098/musahhih/') with script ('http://127.0.0.1:8098/musahhih/sw.js'): An unknown error occurred when fetching the script.
+EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8098/musahhih/') with script ('http://127.0.0.1:8098/musahhih/sw.js'): An unknown error occurred when fetching the script.
+FAILED: 0
