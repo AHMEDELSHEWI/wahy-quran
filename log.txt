@@ -1,0 +1,18 @@
+ok   the list of sheikhs 
+ok   sheikhs {"box":[8,792],"over":[],"cut":[],"out":[]}
+ok   the pill under his name "محمد صديق المنشاوي\nمرتّل، ١٣٨٧ هـ\nمرتّل\nمجوّد\nمعلّم\nحفلات وتلاوات"
+ok   haflat {"box":[8,792],"over":[],"cut":[],"out":[]}
+ok   radio {"box":[8,792],"over":[],"cut":[],"out":[]}
+ok   shuba {"box":[8,792],"over":[],"cut":[],"out":[]}
+ok   cards {"box":[8,792],"over":[],"cut":[],"out":[]}
+ok   cards-2 {"box":[8,792],"over":[],"cut":[],"out":[]}
+bar المؤمنون ٨٤ إلى ١١٨، والرحمن ١ إلى ١٧، والفجر والبلد والعلق، محمد صديق المنشاوي
+تعذّر التشغيل. اضغط ▶ لإعادة المحاولة
+ok   playing shown 
+FAIL playing {"box":[8,792],"over":[],"cut":["المؤمنون ٨٤ إلى ١١٨، والرحمن ١"],"out":[]}
+ok   back to the surahs 
+ok   back to the sheikhs 
+FAIL back {"box":[8,792],"over":[],"cut":["المؤمنون ٨٤ إلى ١١٨، والرحمن ١"],"out":[]}
+errors: none
+FAILED: 2
+exit 0
