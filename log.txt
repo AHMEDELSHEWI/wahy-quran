@@ -1,0 +1,64 @@
+23:51:56 android 16 versionName=134.0.6998.135 MemTotal:        4008624 kB
+23:51:59 Performing Streamed Install
+Success
+23:52:43 opened 23812 Chrome/134 app 39 mem 4 411x841@2.625 sw static-v1
+23:52:44 === download
+23:53:02 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":4,"gap":12767,"calls":2,"c":[[46,451,"null"],[46,453,"null"]]}
+23:53:45 saved after 43307
+23:54:09 shown 24032
+23:54:09 --- download 85.4 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":5083,"calls":3,"c":[[46,451,"null"],[46,453,"null"],[46,23925,"ok"]]} mem github.ahmedelshewi.musahhih 261, 0 842 logs 
+23:54:12 total 82696
+-rwxrws--- 1 u0_a226 ext_data_rw 84675793 2026-12-30 23:53 tay_TayseerAsem.pdf
+23:54:12 === pageinfo
+23:54:23 [685,[[7,308,619,704,3840,[[85,811,68]]],[50,289,619,704,4053,[[85,811,68],[85,150,51],[85,151,45],[85,150,52]]],[300,135,619,704,3948,[[85,811,68]]],[608,179,619,704,4228,[[85,811,68],[85,152,46]]]]]
+23:54:23 --- pageinfo 10.6 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":233,"calls":3,"c":[[46,451,"null"],[46,453,"null"],[46,23925,"ok"]]} mem github.ahmedelshewi.musahhih 243, 0 940 logs 
+23:54:24 === turns-slow
+23:54:25 turn 829
+23:54:28 turn 855
+23:54:30 turn 1312
+23:54:33 turn 1384
+23:54:36 turn 1650
+23:54:38 turn 1494
+23:54:39 --- turns-slow 15.0 s {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":11,"gap":350,"calls":9,"c":[[47,798,"ok"],[48,754,"ok"],[49,746,"ok"],[50,796,"ok"],[51,1055,"ok"],[52,934,"ok"]]} mem github.ahmedelshewi.musahhih 264, 0 983 logs 
+23:54:40 === turns-fast
+23:54:46 now {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":25,"gap":400,"calls":23,"c":[[61],[60],[59],[58],[57],[56]]} github.ahmedelshewi.musahhih 247, 0 1105
+23:54:47 settled 641
+23:54:47 --- turns-fast 6.6 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":25,"gap":217,"calls":23,"c":[[61,2786,"ok"],[60,2500,"ok"],[59,2103,"ok"],[58,1783,"ok"],[57,1409,"ok"],[56,1137,"ok"]]} mem github.ahmedelshewi.musahhih 253, 0 969 logs 
+23:54:48 === sheet
+23:54:52 awk 3
+23:54:53 shown 8
+23:54:55 awk 3
+23:54:56 shown 6
+23:54:58 awk 3
+23:54:59 shown 10
+23:55:00 --- sheet 11.4 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":28,"gap":350,"calls":26,"c":[[58,1783,"ok"],[57,1409,"ok"],[56,1137,"ok"],[56,288,"ok"],[56,120,"ok"],[56,136,"ok"]]} mem github.ahmedelshewi.musahhih 264, 0 1001 logs 
+23:55:01 === riwaya-change
+23:55:04 shown 302
+23:55:04 --- riwaya-change 3.5 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":37,"gap":633,"calls":32,"c":[[56,1237,"ok"],[56,1274,"ok"],[56,370,"ok"],[56,1061,"ok"],[56],[56,327,"ok"]]} mem github.ahmedelshewi.musahhih 255, 0 1022 logs 
+23:55:05 === reopen
+23:55:32 page 13823 since start 25421 {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":783,"calls":0,"c":[]}
+23:55:48 page 8289 since start 14903 {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":1,"gap":500,"calls":1,"c":[[56,8234,"ok"]]}
+23:56:05 page 8753 since start 15655 {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":467,"calls":0,"c":[]}
+23:56:05 --- reopen 60.0 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":17,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 260, 0 678 logs 
+23:56:06 === damaged
+23:56:06 -rw-rw---- 1 u0_a226 ext_data_rw 20971520 2026-12-30 23:56 /sdcard/Android/data/io.github.ahmedelshewi.musahhih/files/lib/tay_TayseerAsem.pdf
+23:56:17 {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":1,"gap":133,"calls":1,"c":[[56]]} github.ahmedelshewi.musahhih 240, 0 477
+23:56:21 {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":3,"gap":100,"calls":3,"c":[[56,2055,"ERR Invalid PDF structure."],[56,2283,"ERR Invalid PDF structure."],[56]]} github.ahmedelshewi.musahhih 238, 0 803
+23:56:26 {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":6,"gap":100,"calls":6,"c":[[56,2055,"ERR Invalid PDF structure."],[56,2283,"ERR Invalid PDF structure."],[56,2101,"ERR Invalid PDF structure."],[56,2099,"ERR Invalid PDF structure."],[56,2083,"ERR Invalid PDF structure."],[56]]} github.ahmedelshewi.musahhih 240, 0 793
+23:56:31 {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":8,"gap":17,"calls":8,"c":[[56,2101,"ERR Invalid PDF structure."],[56,2099,"ERR Invalid PDF structure."],[56,2083,"ERR Invalid PDF structure."],[56,1787,"ERR Invalid PDF structure."],[56,1949,"ERR Invalid PDF structure."],[56]]} github.ahmedelshewi.musahhih 241, 0 850
+23:56:31 --- damaged 25.3 s {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":8,"gap":17,"calls":8,"c":[[56,2101,"ERR Invalid PDF structure."],[56,2099,"ERR Invalid PDF structure."],[56,2083,"ERR Invalid PDF structure."],[56,1787,"ERR Invalid PDF structure."],[56,1949,"ERR Invalid PDF structure."],[56]]} mem github.ahmedelshewi.musahhih 239, 0 876 logs 
+23:56:32 === mended
+23:56:32 -rw-rw---- 1 u0_a226 ext_data_rw 84675793 2026-12-30 23:56 /sdcard/Android/data/io.github.ahmedelshewi.musahhih/files/lib/tay_TayseerAsem.pdf
+23:56:47 shown 8084
+23:56:47 --- mended 15.0 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":1,"gap":583,"calls":1,"c":[[56,8014,"ok"]]} mem github.ahmedelshewi.musahhih 257, 0 739 logs 
+23:56:48 === noreader
+23:56:58 {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":717,"calls":3,"c":[[56,8014,"ok"],[56,1036,"ok"],[56,985,"ok"]]}
+23:56:58 --- noreader 10.1 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":0,"calls":3,"c":[[56,8014,"ok"],[56,1036,"ok"],[56,985,"ok"]]} mem github.ahmedelshewi.musahhih 272, 0 825 logs 
+23:56:59 crash 
+23:56:59 lmk 12-30 23:56:31.232  6115  6115 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 36, 121"", source: blob:https://ahmedelshewi.github.io/3b9f43e3-ee40-4c8c-a250-05483020ac63 (21)
+12-30 23:56:31.232  6115  6115 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 153, 127"", source: blob:https://ahmedelshewi.github.io/3b9f43e3-ee40-4c8c-a250-05483020ac63 (21)
+12-30 23:56:31.232  6115  6115 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 1, 50"", source: blob:https://ahmedelshewi.github.io/3b9f43e3-ee40-4c8c-a250-05483020ac63 (21)
+12-30 23:56:31.232  6115  6115 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 150, 145"", source: blob:https://ahmedelshewi.github.io/3b9f43e3-ee40-4c8c-a250-05483020ac63 (21)
+12-30 23:56:31.232  6115  6115 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 246, 95"", source: blob:https://ahmedelshewi.github.io/3b9f43e3-ee40-4c8c-a250-05483020ac63 (21)
+12-30 23:56:31.232  6115  6115 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 190, 43"", source: blob:https://ahmedelshewi.github.io/3b9f43e3-ee40-4c8c-a250-05483020ac63 (21)
+12-30 23:56:31.232  6115  6115 I chromium:
