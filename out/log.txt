@@ -1,0 +1,23 @@
+MQ | 10924 | محمد صديق المنشاوي | حفص عن عاصم - تسجيل عام 1387 هـ - 1967م | https://cdn.mp3quran.net/audio/muhammad-minshawi/r4/ | 114
+MQ | 114 | محمد صديق المنشاوي | حفص عن عاصم - المصحف المعلم | https://cdn.mp3quran.net/audio/muhammad-minshawi/r3/ | 114
+MQ | 113 | محمد صديق المنشاوي | حفص عن عاصم - المصحف المجود | https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/ | 114
+MQ | 112 | محمد صديق المنشاوي | حفص عن عاصم - مرتل | https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/ | 114
+Q title:(المنشاوي) = 10551
+Q title:(المنشاوى) = 1212
+Q title:(minshawi OR menshawy OR minshawy OR menshawi OR minchaoui OR menchaoui) = 503
+Q المنشاوي AND (جمهور OR نقية OR استوديو) = 5621
+Q المنشاوي AND (الدوري OR ورش OR شعبة) = 9892
+Q المنشاوي AND date:[2026-01-01 TO 2026-12-31] = 40
+Q title:(المنشاوي) AND publicdate:[2026-01-01 TO 2026-12-31] = 127
+IA Encyclopedia-of-Alminshawi 1105
+IA HafalatMinsh 309
+IA AlMinshawy-2020 505
+IA Tasjilat-Mojawada_Kharijia_Mahmood_Minshawi_uP_bY_mUSLEm 11
+IA 20260908_20260908_1045 1
+IA 143-mamdouh_qrtoba-audio-scholar-175-misc 25
+IA Tasjilat-Mojawada_Kharijia_Mohamed-siddiq-al-minshawi_uP_bY_mUSLEm 73
+IA hflat-soria 22
+IA hflat-aqsa 27
+IA Hafalatmenshawylebia 24
+IA 49-8_20260621 1
+LIST {"haf":635,"izh":856,"shu":1,"ref":12,"neg":40}
