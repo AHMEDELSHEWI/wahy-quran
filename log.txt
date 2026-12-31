@@ -1,0 +1,24 @@
+  23:1 riwaya | naql | red | أَفْلَحَ
+  23:1 riwaya | ibdal | red | ٱلْمُؤْمِنُونَ
+{ MODE: 'now', VIEW: 'card', F: '', POS: 0, PG: 0, n: 2, cards: 3 }
+card 1 {"ttl":"همزة مكان النقل","me":"أَفۡلَحَ","sh":"اَفۡلَحَ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري","الشرح","أصبتُ"],"cut":[],"qcut":[-129,-128],"over":0,"scroll":0,"k":"23:1","w":0,"n":2}
+  ok   whole, nothing long 
+   own {"n":1,"sec":1.99,"t0":0,"t1":null,"heard":"قَدڇءَفلَح","peak":0.8,"rate":16000,"word":"قَدْ أَفْلَحَ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":1.37,"t0":0,"t1":null,"heard":"قَدَفلَحَ","peak":1,"rate":44100,"word":"قَدْ أَفْلَحَ"}
+  ok   sheikhAt is the word alone 
+  ok   his word plays 
+  ok   and ends by itself 
+  ok   the sheikh plays 
+  ok   and ends by itself 
+  ok   hands-free word {"sec":1.37,"url":"blob:"}
+proof: حقّقتَ الهمزة هنا كما يقرأ حفص، وفي رواية ورش عن نافع تُنقل حركتها إلى الساكن قبلها وتُحذف.
+card 2 {"ttl":"همزة مكان الإبدال","me":"ٱلۡمُؤۡمِنُونَ","sh":"ٱلۡمُومِنُونَ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري","الشرح","أصبتُ"],"cut":[],"qcut":[-84,-86],"over":0,"scroll":0,"k":"23:1","w":2,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":3.26,"t0":0,"t1":null,"heard":"لمُءمِنُۥۥۥۥن","peak":0.79,"rate":16000,"word":"ٱلْمُؤْمِنُونَ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":3.01,"t0":0,"t1":null,"heard":"ءَلمُۥۥمِنُۥۥۥۥن","peak":0.68,"rate":44100,"word":"ٱلْمُؤْمِنُونَ"}
+  ok   sheikhAt is the word alone 
+read as Hafs, cards 0
+errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8099/musahhih/') with script ('Unknown'): Not found
+FAILED 0
