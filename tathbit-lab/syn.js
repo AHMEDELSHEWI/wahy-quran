@@ -1,0 +1,1 @@
+const fs=require('fs'),vm=require('vm');const h=fs.readFileSync('/home/claude/wahy-quran/musahhih/index.html','utf8');let n=0;for(const m of h.matchAll(/<script(?![^>]*src=)([^>]*)>([\s\S]*?)<\/script>/g)){if(/json|template/.test(m[1]))continue;try{new vm.Script(m[2]);n++;}catch(e){console.log('BAD',e.message,m[2].slice(0,80));}}console.log('scripts ok',n);
