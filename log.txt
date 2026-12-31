@@ -1,0 +1,10 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+idle { page: 211, all: 466 }
+now cpu 50 idle { page: 212, all: 397 }
+engine opened in 3103 ms { page: 374, all: 555 }
+engine at rest { page: 377, all: 558 }
+now cpu 50 run 1 {"at":1798734312587,"rtf":0.12873928571428564,"live":{"late":0.9231375000000099,"slow":3.2145,"look":10.908200000000011,"words":20,"judged":20,"right":18},"open":2.967899999999994,"mem":130678784,"riw":"qalun","rate":0.11469514922417175}
+now cpu 50 run 2 {"at":1798734371404,"rtf":0.10699285714285879,"live":{"late":0.9001374999999783,"slow":3.1097999999999884,"look":11.396700000000012,"words":20,"judged":20,"right":18},"open":2.967899999999994,"mem":130678784,"riw":"qalun","rate":0.11414253741012277}
+highest while reciting 491 after { page: 347, all: 540 }
+
