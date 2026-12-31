@@ -23,7 +23,10 @@ const Hasad=(()=>{
   let live=false, offAt=0, offHid=false;
   const CX=()=>window.MushafCtx, hidNow=()=>{ try{ return CX().hidden()&&(localStorage.getItem('mus.hideLvl')||'full')==='full'; }catch(e){ return false; } };
   function on(){ live=true; }
-  function off(){ if(live){ live=false; offAt=Date.now(); offHid=hidNow(); } }
+  function off(){ if(live){ live=false; offAt=Date.now(); offHid=hidNow(); offAny=hidAny(); } }
+  // «تسميع» for the wirds (himma.js): the text hidden in any way but the faint one, and not said to him by the reciter just before
+  let offAny=false; const hidAny=()=>{ try{ return CX().hidden()&&localStorage.getItem('mus.hideLvl')!=='faint'; }catch(e){ return false; } };
+  const mem=a=>(live||Date.now()-offAt>6e5?hidAny():offAny)&&!(window.Fath&&Fath.helped(a.s+':'+a.a));
   // judged after he stopped («بعد الانتهاء»): as the page was when he stopped
   const fromMem=a=>{ if(!(live||Date.now()-offAt>6e5?hidNow():offHid)) return false; const k=a.s+':'+a.a; if(window.Fath&&Fath.helped(k)) return false;   // the reciter had just said it to him (التلقين)
     return !ld('mus.peek',[]).some(p=>p.k===k&&Date.now()-p.t<9e5); };
@@ -38,6 +41,8 @@ const Hasad=(()=>{
     if(old&&old[0]&&!mem) return;   // said from memory today already: reading it again from the page takes nothing away
     const was=bits(k,i), had=(was&2)&&!(old&&old[0]===1), slip=red.some(e=>JALI.test(e.kind)); let m=0; if(mem) m=had?2:slip?(old&&old[0]===1?1:3):1;
     R[i]=[m,red.length,a.u.split(' ').length]; let v=was|1; if(m===1) v|=2; if(m===2) v|=4; if(mem) v=red.length?v|8:v&~8; put(k,i,v); sv(K,H); if(mem) plan(k); }
+  // read from the page and heard by the light listening (tilawa.js): متلوّ, with no word judged
+  function read(i){ const n=today(), k=cur(); roll(n); const R=H.t.r[k]||(H.t.r[k]={}); if(R[i]) return; R[i]=[0,0,0]; put(k,i,bits(k,i)|1); clearTimeout(rdT); rdT=setTimeout(()=>sv(K,H),1500); } let rdT=0;
   // «قراءتي صحيحة، والبرنامج مخطئ» and its undo: only the ayah whose marks that press changed is counted again
   const reds=()=>{ const o={}; try{ const L=CX().lastErrs()||{}; for(const q in L) o[q]=(L[q]||[]).filter(e=>e.sev==='red'); }catch(e){} return o; };
   function redo(B){ if(!C||!CX()) return; const A=reds(), k=cur(), R=H.t.r[k]; if(!R||H.t.n!==today()) return; let ch=0;
@@ -129,6 +134,6 @@ const Hasad=(()=>{
   setInterval(()=>{ if(student()&&live) W().touch(); },6e4);
 
   function init(c){ C=c; const s=student(), w=W(); if(s) w.touch(); const x=who(); if(x.err&&w.clear){ w.clear(); setTimeout(()=>Say('لا تتسع ذاكرة الجهاز للانتقال إلى الطالب الآن، وملفك كما هو. احذف بعض ما حفظتَه من الكتب أو التلاوات ثم أعد المحاولة.'),900); } }
-  return {init,ayah,on,off,html,click,students,sClick,mark,student,memToday,today:week,reset(){ SP=0; WS=6; if(SC!=='all'&&!H.b[SC]) SC='all'; },_:()=>H};
+  return {init,ayah,mem,read,on,off,html,click,students,sClick,mark,student,memToday,today:week,reset(){ SP=0; WS=6; if(SC!=='all'&&!H.b[SC]) SC='all'; },_:()=>H};
 })();
 window.Hasad=Hasad;

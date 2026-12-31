@@ -15,7 +15,7 @@ window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWo
       +'@media(max-width:350px){#jdW{font-size:15px;gap:4px}#jdW button{font-size:15px;padding:0 10px}}'; document.head.append(st);
     W=document.createElement('div'); W.id='jdW'; W.hidden=true; W.setAttribute('role','status'); document.body.append(W); return W; }
   // another line stands in the same place: the strip waits. Looked at only while the strip is up: the rule «body:has(…)» that did this made the browser work out the whole page's styles anew at every word written anywhere, all through a recitation
-  let cv=0; const cover=()=>{ const on=['phW','mutbox','micSay','fthB'].some(i=>{ const e=document.getElementById(i); return e&&!e.hidden; }); if(on) W.dataset.cov='1'; else delete W.dataset.cov; };
+  let cv=0; const cover=()=>{ const on=['phW','mutbox','micSay','fthB','tilB'].some(i=>{ const e=document.getElementById(i); return e&&!e.hidden; }); if(on) W.dataset.cov='1'; else delete W.dataset.cov; };
   const vis=()=>!!W&&!W.hidden&&W.getClientRects().length>0;
   function hide(){ clearInterval(cv); shown=''; clearTimeout(tm); if(W){ W.hidden=true; W.className=''; W.textContent=''; } }
   function put(kind,text,btns){ box(); shown=kind; W.className=kind==='line'?'ln':''; W.textContent=''; const s=document.createElement('span'); s.textContent=text; W.append(s);
