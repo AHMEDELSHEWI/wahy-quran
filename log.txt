@@ -1,0 +1,4 @@
+4
+model name	: Intel(R) Xeon(R) 6973P-C
+base warm, middle of 6 on one machine: page seen 1099 program over it 1693 ready for a touch 1713 [[1284,1598,1713],[1012,1631,1640],[1103,1721,1736],[1099,1693,1795],[1033,1700,1702],[999,1632,1647]]
+now warm, middle of 6 on one machine: page seen 1097 program over it 1894 ready for a touch 1897 [[1097,1894,2116],[895,1810,1831],[1099,1894,1897],[996,1721,1733],[1189,1809,1895],[1087,1896,1990]]
