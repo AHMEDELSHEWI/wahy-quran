@@ -5,7 +5,7 @@
    Never translated here: the Quran, a hadith, a bayt, a tafsir. The meanings of the Quran come from QuranEnc.com as published, asked for by the device itself. */
 (function(){
 'use strict';
-const V=1, D=document, W=window, ls=localStorage; let CODE='ar'; try{ CODE=ls.getItem('mus.lang')||'ar'; }catch(e){}
+const V=2, D=document, W=window, ls=localStorage; let CODE='ar'; try{ CODE=ls.getItem('mus.lang')||'ar'; }catch(e){}
 const FOREIGN=CODE!=='ar', AR=/[\u0621-\u064A\u0671-\u06D3]/, DG=/[٠-٩٫٬٪]/;
 const file=c=>fetch('data/lang/'+c+'.json?v='+V).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
 let M={dir:'ltr'}, LTR=true, ready=false;
@@ -93,7 +93,7 @@ function readBack(){ const N=Node.prototype, tc=Object.getOwnPropertyDescriptor(
   const orig=e=>{ if(e.nodeType===3) return e.__ar!==undefined&&e.data===e.__tr?e.__ar:e.data; if(e.nodeType!==1&&e.nodeType!==11) return g.call(e); const c=e.firstChild; if(!c) return ''; if(c===e.lastChild&&c.nodeType===3) return orig(c); let s='', n; const w=D.createTreeWalker(e,4); while(n=w.nextNode()) s+=orig(n); return s; };
   Object.defineProperty(N,'textContent',{configurable:true,enumerable:true,set:tc.set,get(){ return orig(this); }});
   Object.defineProperty(HTMLElement.prototype,'innerText',{configurable:true,enumerable:true,set:it.set,get(){ return this.querySelector&&this.querySelector('br,p,div,li')?it.get.call(this):orig(this); }}); }
-function watch(){ const O={childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:ATT}; new MutationObserver(R=>{ for(const r of R){ if(r.type==='characterData') text(r.target); else if(r.type==='attributes'){ const e=r.target, a=r.attributeName; if(!(e.__at&&e.getAttribute(a)&&!AR.test(e.getAttribute(a))&&!DG.test(e.getAttribute(a)))) attrs(e); } else for(const n of r.addedNodes) if(n.isConnected) walk(n); } if(touched.size||fresh.size) later(); }).observe(D.documentElement,O); }
+function watch(){ const O={childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:[...ATT,'open','hidden']}; new MutationObserver(R=>{ for(const r of R){ if(r.type==='characterData') text(r.target); else if(r.type==='attributes'){ if(r.attributeName==='open'||r.attributeName==='hidden') continue; const e=r.target, a=r.attributeName; if(!(e.__at&&e.getAttribute(a)&&!AR.test(e.getAttribute(a))&&!DG.test(e.getAttribute(a)))) attrs(e); } else for(const n of r.addedNodes) if(n.isConnected) walk(n); } if(touched.size||fresh.size) later(); spot(); }).observe(D.documentElement,O); }
 
 /* ---------- the meanings of the Quran, as published on QuranEnc.com ---------- */
 const API='https://quranenc.com/api/v1/', BOX='quranenc-v1'; const suras=new Map(); let INFO=null;
@@ -116,10 +116,9 @@ function pageOpen(){ const A=onPage(), d=win('lxP',L('معاني الصفحة'))
   Promise.all([...new Set(A.map(a=>a.s))].map(s=>sura(s).then(m=>[s,m]))).then(r=>{ const S=new Map(r); for(const a of A){ if(a.s!==last){ last=a.s; y.append(el('h3','',(M.dir==='ltr'?'':'')+L(DNAME(a.s)))); } const m=S.get(a.s)[a.a]||['','']; const b=el('div','lxm'); b.append(el('div','t',digits(String(a.a))+'. '+m[0])); if(m[1]) b.append(el('div','f',m[1])); y.append(b); } source(y); }).catch(()=>{ y.append(el('p','',L('تظهر معاني الآيات بعد الاتصال بالإنترنت أول مرة.'))); }); }
 const DNAME=s=>{ try{ return D_NAMES()[s-1]; }catch(e){ return String(s); } }; const D_NAMES=()=>W.MushafCtx.D().names;
 /* where he asks about a word: its ayah's meaning first, in his language */
-function hook(){ const o=W.openWord, g=W.gharibBubble; if(typeof o!=='function'||typeof g!=='function') return false;
-  W.openWord=function(k,wi){ const r=o.apply(this,arguments); try{ const [s,a]=String(k).split(':').map(Number), b=D.getElementById('wdBody'); if(b&&s>0){ const put=()=>{ if(!b.querySelector(':scope>.lxm')) b.prepend(ayahBox(s,a,true)); }; b.querySelectorAll('.lxm').forEach(x=>x.remove()); put(); if(b.__lx) b.__lx.disconnect(); (b.__lx=new MutationObserver(put)).observe(b,{childList:true}); } }catch(e){} return r; };
-  W.gharibBubble=function(a){ const r=g.apply(this,arguments); try{ const b=D.getElementById('gbub'), y=D.getElementById('gbody'); if(b&&y&&a&&a.s>0){ const x=ayahBox(a.s,a.a,false), room=()=>{ for(let f=parseFloat(b.style.fontSize)||20;f>=13;f--){ b.style.fontSize=f+'px'; x.querySelector('.t').style.fontSize=Math.min(17,f)+'px'; if(b.scrollHeight<=innerHeight*.86) break; } const q=b.getBoundingClientRect(); if(q.bottom>innerHeight-8) b.style.top=Math.max(8,innerHeight-q.height-8)+'px'; }; x.addEventListener('lxm',()=>{ room(); setTimeout(room,400); }); y.before(x); } }catch(e){} return r; };
-  return true; }
+function spot(){ const w=D.getElementById('wd'), y=D.getElementById('wdBody'), g=D.getElementById('gbub'), at=(k,f)=>{ const [s,a]=String(k||'').split(':').map(Number); if(s>0&&a>0) f(s,a); };
+  if(w&&w.open&&y&&y.firstChild&&!y.querySelector(':scope>.lxm')) at(W.WDNOW,(s,a)=>y.prepend(ayahBox(s,a,true)));
+  const m=g&&!g.hidden&&D.getElementById('gbody'); if(m&&!g.querySelector(':scope>.lxm')) at(g.dataset.k,(s,a)=>{ const x=ayahBox(s,a,false), room=()=>{ for(let f=parseFloat(g.style.fontSize)||20;f>=13;f--){ g.style.fontSize=f+'px'; x.querySelector('.t').style.fontSize=Math.min(17,f)+'px'; if(g.scrollHeight<=innerHeight*.86) break; } const q=g.getBoundingClientRect(); if(q.bottom>innerHeight-8) g.style.top=Math.max(8,innerHeight-q.height-8)+'px'; }; x.addEventListener('lxm',()=>{ room(); setTimeout(room,400); }); m.before(x); }); }
 /* the rest of the Quran's meanings is brought quietly, a surah at a time, so that they open without a connection too */
 async function keep(){ const c=navigator.connection; if(c&&c.saveData) return; try{ await info(); for(let s=1;s<=114;s++){ if(!navigator.onLine) return; const u=API+'translation/sura/'+M.q+'/'+s; if(!(await (await caches.open(BOX)).match(u))){ await sura(s); suras.delete(s); await new Promise(r=>setTimeout(r,700)); } } }catch(e){} }
 
@@ -134,6 +133,6 @@ W.Lang={code:CODE,sheet,choose,page:pageOpen,t:s=>T(nrm(s)),miss:()=>[...miss],g
 if(!FOREIGN){ if(W.LANGASK) sheet(); return; }
 Promise.all([file(CODE),CODE==='en'?null:file('en').catch(()=>null)]).then(([j,e])=>{ M=Object.assign({dir:'ltr'},j.meta); LTR=M.dir!=='rtl'; addLang(j); if(e) addLang(e); D.documentElement.classList.add('lx','lx-'+M.dir); css(); readBack(); watch(); walk(D.documentElement); later(); ready=true;
   setTimeout(()=>dispatchEvent(new Event('resize')),60); for(const ms of [900,2500,6000]) setTimeout(again,ms);
-  let nh=0; const T0=setInterval(()=>{ if(hook()||++nh>200) clearInterval(T0); },300); setTimeout(keep,20000); if(W.LANGASK) sheet();
+  setTimeout(keep,20000); if(W.LANGASK) sheet();
 }).catch(()=>{ ready=true; });
 })();
