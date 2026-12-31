@@ -1,0 +1,4 @@
+ok   no sheikh {"id":"fthM","box":[157,640],"over":[],"cut":[],"out":[],"small":0}
+ok   rec no sheikh {"id":"toolsD","box":[74,640],"over":[],"cut":[],"out":[],"small":0}
+errors: none
+FAILED: 0 of 2
