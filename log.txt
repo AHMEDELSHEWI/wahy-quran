@@ -1,0 +1,29 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+08:10 ===== taj4 384x785 ready 527
+08:16 at rest 2.00 73.00 380.00 589.14
+08:17 ok   taj4 touch 1 (buttons) 48 frames 
+08:17 buttons up true
+08:18 ok   taj4 pixels above the panel the same 
+08:18 taj4 lowest ink of the page to the screen’s end 123.5 panel 49
+08:18 ok   taj4 nothing of the page under the panel 123.5
+08:18 buttons pRange 326x22, asSl 34x23, وِردي 53x32, أخطائي 53x32, حفص 69x32, fab 32x32, إخفاء 53x32, بحث 53x32, الإعدادات 53x32
+08:18 ok   taj4 touch 2 (away) 47 frames 
+08:22 ok   taj4 quick touches 192 frames 
+08:23 ok   taj4 open the mushaf sheet 73 frames 
+08:24 ok   taj4 close the mushaf sheet 42 frames 
+08:26 ok   taj4 open settings 73 frames 
+08:26 ok   taj4 close settings 42 frames 
+08:28 ok   taj4 open search 72 frames 
+08:29 ok   taj4 close search 42 frames 
+08:31 ok   taj4 hide the text 90 frames 
+08:31 ok   taj4 buttons away, hidden 42 frames 
+08:32 ok   taj4 touch, hidden 47 frames 
+08:34 ok   taj4 text back 90 frames 
+08:35 ok   taj4 recitation begins 42 frames 
+08:36 ok   taj4 buttons while reciting 42 frames 
+08:37 ok   taj4 away while reciting 42 frames 
+08:38 ok   taj4 recitation ends 42 frames 
+08:38 ok   taj4 at the end as at the start [["2.00 73.00 380.00 589.14",15]]
+08:38 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2106:195)\n    at async enginePull (<anonymous>:2111:13)\n    at async autoModel0 (<anonymous>:2562:204)\n    at async autoModel (<anonymous>:2557:34)"]
+08:38 ALL OK
