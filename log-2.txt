@@ -1,0 +1,7 @@
+Ayman_Sowaid_64kbps
+old  n 292 whole and alone 1.0 first letter lost 0.3 last lost 2.4 before heard 69.5 after heard 92.1 sec 2.45
+a    n 292 whole and alone 32.2 first letter lost 16.4 last lost 4.5 before heard 35.6 after heard 45.2 sec 1.78
+b    n 292 whole and alone 34.6 first letter lost 14.0 last lost 7.5 before heard 37.3 after heard 37.7 sec 1.78
+c    n 292 whole and alone 27.7 first letter lost 20.5 last lost 4.5 before heard 34.2 after heard 50.3 sec 1.78
+d    n 292 whole and alone 38.0 first letter lost 12.0 last lost 5.8 before heard 35.3 after heard 34.9 sec 1.78
+e    n 292 whole and alone 40.8 first letter lost 9.9 last lost 4.8 before heard 31.8 after heard 35.6 sec 1.79

@@ -1,0 +1,7 @@
+Husary_64kbps
+old  n 292 whole and alone 0.3 first letter lost 1.4 last lost 2.7 before heard 72.6 after heard 91.4 sec 2.41
+a    n 292 whole and alone 43.5 first letter lost 15.4 last lost 7.2 before heard 29.1 after heard 32.2 sec 1.62
+b    n 292 whole and alone 43.8 first letter lost 12.0 last lost 9.6 before heard 29.8 after heard 27.7 sec 1.62
+c    n 292 whole and alone 42.5 first letter lost 17.8 last lost 6.5 before heard 28.1 after heard 36.0 sec 1.62
+d    n 292 whole and alone 46.9 first letter lost 9.9 last lost 8.6 before heard 28.8 after heard 23.3 sec 1.62
+e    n 292 whole and alone 47.9 first letter lost 11.6 last lost 7.2 before heard 24.3 after heard 30.1 sec 1.62

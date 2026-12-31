@@ -1,0 +1,7 @@
+warsh/warsh_ibrahim_aldosary_128kbps
+old  n 291 whole and alone 1.0 first letter lost 2.1 last lost 3.4 before heard 72.9 after heard 91.1 sec 2.26
+a    n 291 whole and alone 41.2 first letter lost 15.8 last lost 8.9 before heard 30.2 after heard 31.3 sec 1.61
+b    n 291 whole and alone 34.0 first letter lost 13.1 last lost 12.7 before heard 43.6 after heard 27.5 sec 1.62
+c    n 291 whole and alone 32.6 first letter lost 22.3 last lost 9.3 before heard 33.7 after heard 39.9 sec 1.61
+d    n 291 whole and alone 43.6 first letter lost 11.3 last lost 10.3 before heard 34.0 after heard 23.7 sec 1.61
+e    n 291 whole and alone 47.4 first letter lost 10.7 last lost 8.6 before heard 29.6 after heard 25.4 sec 1.61

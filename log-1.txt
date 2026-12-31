@@ -1,0 +1,7 @@
+Minshawy_Murattal_128kbps
+old  n 292 whole and alone 0.7 first letter lost 2.4 last lost 4.1 before heard 68.2 after heard 91.8 sec 1.90
+a    n 292 whole and alone 36.6 first letter lost 27.7 last lost 9.9 before heard 36.3 after heard 29.8 sec 1.25
+b    n 292 whole and alone 31.8 first letter lost 23.3 last lost 16.8 before heard 43.2 after heard 24.7 sec 1.26
+c    n 292 whole and alone 36.0 first letter lost 31.5 last lost 8.2 before heard 36.3 after heard 33.6 sec 1.25
+d    n 292 whole and alone 37.7 first letter lost 24.7 last lost 12.3 before heard 40.8 after heard 21.9 sec 1.25
+e    n 292 whole and alone 42.5 first letter lost 24.3 last lost 9.9 before heard 35.3 after heard 21.2 sec 1.25
