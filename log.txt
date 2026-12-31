@@ -1,0 +1,13 @@
+12:33 open 50 page 335
+12:33 {"page":156,"RIWF":0,"src":"tay:TayseerAsem:156","tay":"1","arch":false,"cap":"مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","wait":""}
+12:33 ok   page of the saved file 
+12:37 learnt after 3974
+12:37 ok   outline read from the saved file ["1:cover","2:series","3:basm","4:title","619:intro","620:isnad","636:signs","637:signs","638:signs","639:signs","640:signs","641:signs","642:signs","643:awjuh","644:awjuh","646:waqf"]
+12:37 short tail used [true,685]
+12:40 ok   fourth leaf back is a leaf of signs طريقة العلامات والألوان، مصحف التيسير: قراءة عاصم (شعبة وحفص)
+12:40 next leaf in 107
+12:42 bad file said after 1418
+12:43 ok   a damaged file: the sheet, never Damra مصحف التيسير | رواية ورش عن نافع، من طريق الأزرق، من الشاطبية، بتوسط البدل واللين وتقليل ذوات الياء. | تعذَّر فتح مصحف التيسير (ورش عن نافع من طريق الأزرق) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. | للفحص، صوِّر هذا السطر: | v39 · web 159 · ram 16 · file 92000000 · read 206 150000 PDF · Invalid PDF structure. | أعد المحاولة | نزِّل الملف من جديد | اعرض مصحف الشيخ ضمرة
+12:43 ok   sheet clear of the slider 
+12:43 errors ["WARNING taysir TayseerWarsh Invalid PDF structure.","WARNING taysir TayseerWarsh Invalid PDF structure.","WARNING taysir TayseerWarsh Invalid PDF structure."]
+12:43 ALL OK
