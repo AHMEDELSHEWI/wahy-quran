@@ -1,0 +1,87 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+58:35 ===== v150 384x785 ready 1495
+58:41 at rest 2.00 3.00 380.00 729.28
+58:42 ok   v150 touch 1 (buttons) 49 frames 
+58:42 buttons up true
+58:42 ok   v150 pixels above the panel the same 
+58:42 v150 lowest ink of the page to the screen’s end 57.5 panel 49
+58:42 ok   v150 nothing of the page under the panel 57.5
+58:42 buttons pRange 326x22, asSl 34x23, وِردي 53x32, أخطائي 53x32, حفص ١٤٠٥ 69x32, fab 32x32, إخفاء 53x32, بحث 53x32, الإعدادات 53x32
+58:43 ok   v150 touch 2 (away) 47 frames 
+58:46 ok   v150 quick touches 192 frames 
+58:48 ok   v150 open the mushaf sheet 73 frames 
+58:49 ok   v150 close the mushaf sheet 43 frames 
+58:50 ok   v150 open settings 73 frames 
+58:51 ok   v150 close settings 42 frames 
+58:53 ok   v150 open search 73 frames 
+58:53 ok   v150 close search 42 frames 
+58:55 ok   v150 hide the text 90 frames 
+58:56 ok   v150 buttons away, hidden 43 frames 
+58:57 ok   v150 touch, hidden 47 frames 
+58:59 ok   v150 text back 90 frames 
+59:00 ok   v150 recitation begins 42 frames 
+59:01 ok   v150 buttons while reciting 42 frames 
+59:01 ok   v150 away while reciting 43 frames 
+59:02 ok   v150 look-alike 42 frames 
+59:02 ok   v150 look-alike inside the strip [["mutbox",42,true]]
+59:03 ok   v150 look-alike with buttons 42 frames 
+59:04 ok   v150 look-alike leaves 42 frames 
+59:04 ok   v150 listener message 42 frames 
+59:04 FAIL v150 listener message inside the strip [["micSay",45,true]]
+59:05 ok   v150 listener message with buttons 42 frames 
+59:06 ok   v150 listener message leaves 42 frames 
+59:07 ok   v150 recitation ends 42 frames 
+59:07 ok   v150 phone note 43 frames 
+59:07 ok   v150 phone note inside the strip [["phW",44,true]]
+59:08 ok   v150 phone note with buttons 42 frames 
+59:09 ok   v150 phone note leaves 42 frames 
+59:10 ok   v150 phone progress 42 frames 
+59:10 ok   v150 phone progress inside the strip [["phW",42,true]]
+59:10 ok   v150 phone progress with buttons 42 frames 
+59:11 ok   v150 phone progress leaves 42 frames 
+59:12 ok   v150 phone no correction 42 frames 
+59:12 ok   v150 phone no correction inside the strip [["phW",42,true]]
+59:13 ok   v150 phone no correction with buttons 42 frames 
+59:13 ok   v150 phone no correction leaves 42 frames 
+59:14 ok   v150 listening 43 frames 
+59:14 ok   v150 listening inside the strip [["lsbar",44,true]]
+59:15 ok   v150 listening with buttons 42 frames 
+59:16 ok   v150 listening leaves 42 frames 
+59:16 ok   v150 a message comes over the buttons 42 frames 
+59:16 ok   v150 the buttons gave it the place 
+59:17 ok   v150 the phone’s bar hides (+56) 55 frames 
+59:18 ok   v150 touch then 47 frames 
+59:19 ok   v150 it comes back 54 frames 
+59:21 ok   v150 keyboard up 54 frames 
+59:22 ok   v150 keyboard away, search closed 55 frames 
+59:22 scroll 0
+59:25 ok   v150 turned on its side and back 42 frames 
+59:25 ok   v150 at the end as at the start [["2.00 3.00 380.00 729.28",15]]
+59:26 ===== v1 384x785 ready 444
+59:52 at rest none
+59:53 ok   v1 touch 1 (buttons) 49 frames 
+59:53 buttons up false
+59:53 FAIL v1 pixels above the panel the same 319871 differ, first at y 0
+59:53 v1 lowest ink of the page to the screen’s end 149.5 panel 49
+59:53 ok   v1 nothing of the page under the panel 149.5
+59:53 buttons pRange 326x22, asSl 34x23, وِردي 53x32, أخطائي 53x32, حفص ١٤٠٥ 69x32, fab 32x32, إخفاء 53x32, بحث 53x32, الإعدادات 53x32
+59:54 ok   v1 touch 2 (away) 47 frames 
+59:57 ok   v1 quick touches 192 frames 
+59:59 ok   v1 open the mushaf sheet 73 frames 
+00:00 ok   v1 close the mushaf sheet 42 frames 
+00:01 ok   v1 open settings 73 frames 
+00:02 ok   v1 close settings 42 frames 
+00:04 ok   v1 open search 73 frames 
+00:04 ok   v1 close search 42 frames 
+00:06 ok   v1 hide the text 91 frames 
+00:07 ok   v1 buttons away, hidden 43 frames 
+00:08 ok   v1 touch, hidden 50 frames 
+00:10 ok   v1 text back 91 frames 
+00:11 ok   v1 recitation begins 42 frames 
+00:12 ok   v1 buttons while reciting 42 frames 
+00:12 ok   v1 away while reciting 42 frames 
+00:13 ok   v1 recitation ends 42 frames 
+00:13 ok   v1 at the end as at the start [["none",15]]
+00:13 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2099:195)\n    at async enginePull (<anonymous>:2104:13)\n    at async autoModel0 (<anonymous>:2555:204)\n    at async autoModel (<anonymous>:2550:34)","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1&nooff=1&page=1:0:0"]
+00:13 2 FAILED
