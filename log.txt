@@ -1,0 +1,33 @@
+00:26:54 android 16 versionName=134.0.6998.135 MemTotal:        4008624 kB
+00:26:57 Performing Streamed Install
+Success
+00:27:15 older page, loaded again
+00:27:34 opened 6069 Chrome/134 app 39 mem 4 411x841@2.625 sw static-v1,shell-v1003
+00:27:47 page 46
+00:27:47 === download
+00:27:50 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":2150,"calls":2,"c":[[46,157,"null"],[46,163,"null"]]}
+00:28:14 saved after 23874
+00:28:22 shown 8094
+00:28:23 --- download 35.8 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":367,"calls":3,"c":[[46,157,"null"],[46,163,"null"],[46,7807,"ok"]]} mem github.ahmedelshewi.musahhih 241, 0 748 logs 
+00:28:24 total 82696
+-rwxrws--- 1 u0_a226 ext_data_rw 84675793 2026-12-31 00:28 tay_TayseerAsem.pdf
+00:28:24 === hang
+00:28:36 تأخَّر وصول الصفحة، وما زال البرنامج يُحضرها.
+أعد المحاولة
+اعرض مصحف الشيخ ضمرة
+00:29:46 after 80 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: طال فتحه أكثر مما ينبغي. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاعرض مصحف الشي","renders":9,"gap":367,"calls":6,"c":[[46,157,"null"],[46,163,"null"],[46,7807,"ok"],[46,35047,"ERR late"],[46,35035,"ERR late"],[46,35003,"ERR late"]]}
+00:29:58 other mushaf 1 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"","renders":11,"gap":17,"calls":7,"c":[[46,163,"null"],[46,7807,"ok"],[46,35047,"ERR late"],[46,35035,"ERR late"],[46,35003,"ERR late"],[46]]}
+00:29:58 --- hang 93.2 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"","renders":11,"gap":17,"calls":7,"c":[[46,163,"null"],[46,7807,"ok"],[46,35047,"ERR late"],[46,35035,"ERR late"],[46,35003,"ERR late"],[46]]} mem github.ahmedelshewi.musahhih 240, 0 679 logs WARNING taysir TayseerAsem late | WARNING taysir TayseerAsem late
+00:29:58 crash 
+00:29:59 lmk 12-31 00:28:09.557   235   235 I lowmemorykiller: lmkd data connection established
+12-31 00:28:09.579   235   235 I lowmemorykiller: Wakeup counter is reset from 79 to 0
+12-31 00:28:09.579   235   235 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 00:28:09.579   235   235 I lowmemorykiller: Properties reinitilized
+12-31 00:28:09.580  4984  4984 I lowmemorykiller: lmkd updated properties successfully
+12-31 00:28:09.580   235   235 I lowmemorykiller: lmkd data connection dropped
+12-31 00:28:09.580   235   235 I lowmemorykiller: closing lmkd data connection
+12-31 00:28:09.747     0     0 I init    : Service 'exec 21 (/system/bin/lmkd --reinit)' (pid 4984) exited with status 0 oneshot service took 0.084000 seconds in background
+12-31 00:28:09.753     0     0 I init    : Sending SIGKILL to service 'exec 21 (/system/bin/lmkd --reinit)' (pid 4984) process group...
+12-31 00:28:25.451   738  2464 I ActivityManager: Process com.google.android.googlequicksearchbox:googleapp (pid 2778) has died: cch CEM 
+12-31 00:28:30.737   738  1421 I ActivityManager: Process com.google.android.googlequicksearchbox:search (pid 2182) has died: cch CEM 
+12-31 00:29:10.143   738  2465 I ActivityManager: Process com.google.android.googlequicksearchbox:search (pid 5239) has died: cch CEM
