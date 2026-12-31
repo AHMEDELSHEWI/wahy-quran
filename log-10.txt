@@ -1,0 +1,10 @@
+saber-duri:20 1626 0.124
+sufi-hafs:53 368 0.014
+aldosary-warsh:79 306 0.026
+saber-hafs:79 291 0.009
+saber-qalun:75 256 0.014
+saber-warsh:80 286 0.011
+husary-duri:87 170 0.026
+husary-hafs:96 156 0.009
+husary-qalun:91 126 0.028
+saber-duri:93 68 0.009

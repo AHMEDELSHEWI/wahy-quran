@@ -1,0 +1,10 @@
+minshawi-hafs:20 1665 0.033
+saber-warsh:53 672 0.071
+abdulkareem-asbahani:79 218 0.021
+saber-duri:79 263 0.028
+saber-hafs:75 266 0.008
+saber-qalun:80 232 0.021
+basit-warsh:87 111 0.012
+husary-duri:96 193 0.028
+husary-hafs:91 126 0.002
+minshawi-hafs:93 68 0.012
