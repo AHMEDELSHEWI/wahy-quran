@@ -1,0 +1,10 @@
+basit-warsh:53 517 0.040
+husary-qalun:53 689 0.062
+masarawi-hafs:53 475 0.018
+saber-hafs:53 563 0.056
+abdulkareem-asbahani:79 218 0.021
+saber-qalun:79 285 0.014
+basit-hafs:80 221 0.012
+abdulkareem-asbahani:92 94 0.018
+saber-warsh:87 130 0.018
+sufi-khalaf:91 83 0.105

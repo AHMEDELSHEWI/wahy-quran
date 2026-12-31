@@ -1,0 +1,9 @@
+basit-hafs:53 523 0.007
+husary-hafs:53 686 0.007
+masarawi-hafs:53 475 0.018
+saber-duri:53 490 0.045
+yassin-warsh:70 313 0.035
+sufi-hafs:79 224 0.008
+husary-hafs:80 283 0.011
+suwaid-hafs:92 152 0.006
+masarawi-hafs:91 77 0.014

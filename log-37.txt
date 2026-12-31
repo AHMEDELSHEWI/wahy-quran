@@ -1,0 +1,9 @@
+aldosary-warsh:53 618 0.046
+husary-hafs:53 686 0.007
+husary-warsh:53 725 0.047
+minshawi-hafs:53 436 0.016
+suwaid-hafs:70 432 0.011
+saber-warsh:79 347 0.019
+husary-duri:80 344 0.026
+sufi-susi:92 92 0.032
+husary-warsh:91 128 0.008
