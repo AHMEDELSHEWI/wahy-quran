@@ -1,0 +1,10 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+idle { page: 225, all: 484 }
+base cpu 50 idle { page: 201, all: 385 }
+engine opened in 3993 ms { page: 331, all: 513 }
+engine at rest { page: 333, all: 515 }
+base cpu 50 run 1 {"at":1798734305252,"rtf":0.1970321428571429,"live":{"late":1.3520000000000074,"slow":4.2840375,"look":18.1959,"words":20,"judged":20,"right":18},"open":3.952399999999994,"mem":130678784,"riw":"qalun","rate":0.19139137153857197}
+base cpu 50 run 2 {"at":1798734377265,"rtf":0.17565357142857102,"live":{"late":1.8320999999999765,"slow":4.860937500000002,"look":18.082199999999983,"words":20,"judged":20,"right":18},"open":3.952399999999994,"mem":130678784,"riw":"qalun","rate":0.1911201124920851}
+highest while reciting 451 after { page: 345, all: 536 }
+
