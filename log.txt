@@ -1,0 +1,47 @@
+00:00:33 android 14 versionName=113.0.5672.136 MemTotal:        4016104 kB
+00:00:35 Performing Streamed Install
+Success
+00:00:58 opened 6965 Chrome/113 app 39 mem 4 412x842@2.625 sw static-v1,shell-v1001
+00:01:10 page 46
+00:01:10 === download
+00:01:13 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":2383,"calls":2,"c":[[46,555,"null"],[46,557,"null"]]}
+00:05:53 saved after -1
+00:06:53 shown -1
+00:06:53 --- download 343.0 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":3,"gap":417,"calls":2,"c":[[46,555,"null"],[46,557,"null"]]} mem github.ahmedelshewi.musahhih 218, 0 491 logs 
+00:06:54 total 0
+00:06:54 === turns-slow
+00:07:24 turn -1
+00:07:55 turn -1
+00:08:26 turn -1
+00:08:57 turn -1
+00:09:29 turn -1
+00:10:00 turn -1
+00:10:00 --- turns-slow 186.4 s {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":3208,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":9,"gap":333,"calls":2,"c":[[46,555,"null"],[46,557,"null"]]} mem github.ahmedelshewi.musahhih 220, 0 640 logs 
+00:10:01 === turns-fast
+00:10:05 now {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1598,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":23,"gap":300,"calls":2,"c":[[46,555,"null"],[46,557,"null"]]} github.ahmedelshewi.musahhih 241, 0 641
+00:11:06 settled -1
+00:11:06 --- turns-fast 64.6 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":23,"gap":433,"calls":2,"c":[[46,555,"null"],[46,557,"null"]]} mem github.ahmedelshewi.musahhih 219, 0 681 logs 
+00:11:06 === sheet
+00:11:09 awk 3
+00:11:50 shown -1
+00:11:53 awk 3
+00:12:33 shown -1
+00:12:36 awk 3
+00:13:16 shown -1
+00:13:17 --- sheet 130.7 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":26,"gap":250,"calls":2,"c":[[46,555,"null"],[46,557,"null"]]} mem github.ahmedelshewi.musahhih 218, 0 676 logs 
+00:13:18 === riwaya-change
+00:14:21 shown -1
+00:14:21 --- riwaya-change 63.1 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":35,"gap":567,"calls":2,"c":[[46,555,"null"],[46,557,"null"]]} mem github.ahmedelshewi.musahhih 220, 0 626 logs 
+00:14:22 crash 
+00:14:22 lmk 12-31 00:05:27.986  6762  6762 I lowmemorykiller: lmkd updated properties successfully
+12-31 00:05:27.986   152   152 I lowmemorykiller: lmkd data connection dropped
+12-31 00:05:27.986   152   152 I lowmemorykiller: closing lmkd data connection
+12-31 00:05:28.257     0     0 I init    : Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6762) exited with status 0 oneshot service took 0.081000 seconds in background
+12-31 00:05:28.260     0     0 I init    : Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6762) process group...
+12-31 00:06:35.708   550  1743 I ActivityManager: Process com.android.emergency (pid 6416) has died: cch+55 CEM 
+12-31 00:06:35.768   550  1867 I ActivityManager: Process com.android.traceur (pid 6332) has died: cch+55 CEM 
+12-31 00:06:35.777   550  2087 I ActivityManager: Process com.google.android.permissioncontroller (pid 905) has died: cch+15 CEM 
+12-31 00:06:35.781   550  2088 I ActivityManager: Process com.google.android.gms.ui (pid 6433) has died: cch+55 CEM 
+12-31 00:06:35.783   550  1867 I ActivityManager: Process com.google.android.healthconnect.controller (pid 6403) has died: cch+55 CEM 
+12-31 00:06:35.787   550  2519 I ActivityManager: Process com.google.android.cellbroadcastreceiver (pid 6356) has died: cch+55 CEM 
+12-31 00:08:46.874   550  2503 I ActivityManager: Process com.google.android.apps.wellbeing (pid 1675) has died: prev LAST
