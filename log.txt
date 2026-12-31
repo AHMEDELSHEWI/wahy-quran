@@ -1,0 +1,28 @@
+engine 1248
+  ok   listening 
+  ok   a touch on the strip opens the panel 
+  ok   a touch closes it 
+{"t":3.5,"now":"-|","top":0,"page":9,"pg":[2,594,326]}
+{"e":"offer","k":"2:58","o":"7:161","last":"2:58/15","done":16,"sel":"2:58","early":false}
+{"t":44.3,"now":"البقرة ٥٨ وَقُولُواْ حِطَّةࣱ نَّغۡفِرۡ الأعراف ١٦١ نَّغۡفِرۡ لَكُمۡ خَطِيٓـَٰٔتِكُمۡ|","top":597,"page":9,"pg":[2,594,326]}
+{"t":52.3,"now":"-|","top":0,"page":9,"pg":[2,594,326]}
+{"e":"offer","k":"2:59","o":"7:162","last":"2:59/10","done":11,"sel":"2:59","early":false}
+{"t":63,"now":"البقرة ٥٩ لَهُمۡ فَأَنزَلۡنَا عَلَى ٱلَّذِينَ الأعراف ١٦٢ لَهُمۡ فَأَرۡسَلۡنَا عَلَيۡهِمۡ رِجۡزࣰا|","top":597,"page":9,"pg":[2,594,326]}
+{"t":71,"now":"-|","top":0,"page":9,"pg":[2,594,326]}
+{"e":"offer","k":"2:60","o":"7:160","last":"2:60/20","done":21,"sel":"2:60","early":false}
+{"t":102,"now":"البقرة ٦٠ كُلُواْ وَٱشۡرَبُواْ مِن الأعراف ١٦٠ وَظَلَّلۡنَا عَلَيۡهِمُ ٱلۡغَمَٰمَ|","top":597,"page":9,"pg":[2,594,326]}
+{"t":110,"now":"-|","top":0,"page":9,"pg":[2,594,326]}
+{"e":"offer","k":"2:61","o":"3:112","last":"2:61/53","done":54,"sel":"2:61","early":false}
+{"t":180.5,"now":"البقرة ٦١ وَيَقۡتُلُونَ ٱلنَّبِيِّـۧنَ بِغَيۡرِ ٱلۡحَقِّ آل عمران ١١٢ وَيَقۡتُلُونَ ٱلۡأَنۢبِيَآءَ بِغَيۡرِ حَقࣲّ|","top":597,"page":9,"pg":[2,594,326]}
+{"t":187.8,"now":"-|PANEL","top":0,"page":10,"pg":[2,594,326]}
+{"t":188.5,"now":"-|","top":0,"page":10,"pg":[2,594,326]}
+  ok   places offered 4
+  ok   never before he said the words []
+  ok   never higher than the strip 
+  ok   the buttons stay free 
+  ok   the page neither moves nor shrinks ["2,594,326"]
+  ok   no line without its difference 
+  ok   it showed 
+  ok   gone when he stops 
+errors none
+FAILED: 0
