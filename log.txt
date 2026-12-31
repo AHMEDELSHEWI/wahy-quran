@@ -1,0 +1,65 @@
+03:15:17 android 15 versionName=124.0.6367.219 MemTotal:        4013928 kB
+03:15:20 Performing Streamed Install
+Success
+03:15:40 opened 8892 Chrome/124 app 27 mem 4 412x842@2.625 sw 
+03:15:53 page 46
+03:15:53 === download
+03:15:57 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":1600,"tay":"","load":"","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":4,"gap":2567,"calls":2,"c":[[46,136,"null"],[46,93,"null"]]}
+03:16:24 saved after 26570
+03:16:30 shown 6132
+03:16:30 --- download 36.8 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":400,"calls":3,"c":[[46,136,"null"],[46,93,"null"],[46,4900,"ok"]]} mem 0 101, github.ahmedelshewi.musahhih 230, 0 739 logs 
+03:16:32 total 82696
+-rwxrws--- 1 u0_a209 ext_data_rw 84675793 2026-12-31 03:16 tay_TayseerAsem.pdf
+03:16:32 === more
+03:16:52 warsh saved 13744 shown 6601
+03:17:09 qalun saved 10775 shown 5525
+03:17:09 total 257316
+-rwxrws--- 1 u0_a209 ext_data_rw 84675793 2026-12-31 03:16 tay_TayseerAsem.pdf
+-rwxrws--- 1 u0_a209 ext_data_rw 86290129 2026-12-31 03:17 tay_TayseerKaloon.pdf
+-rwxrws--- 1 u0_a209 ext_data_rw 92511141 2026-12-31 03:16 tay_TayseerWarsh.pdf
+03:17:10 --- more 37.8 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":13,"gap":617,"calls":9,"c":[[46,20,"null"],[46,18,"null"],[46,5119,"ok"],[46,17,"null"],[46,18,"null"],[46,4256,"ok"]]} mem 0 83, github.ahmedelshewi.musahhih 214, 0 950 logs 
+03:17:10 === up
+03:17:12 Performing Streamed Install
+Success
+03:17:17 41
+03:17:24 up warsh 6564 {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":2,"gap":583,"calls":2,"c":[[46,6502,"ok"],[46,6500,"ok"]]}
+03:17:24    {"st":{"s":"done","b":92511141,"t":92511141},"app":"41","on":true,"small":"محفوظ","r":[200,"0, 92511141",null,6144,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/92511141",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/92511141",1024,"/CIDT"],"cdn":["pdf.min.mjs","pdf.worker.min.mjs"],"q":[160,4864]}
+03:17:25 up qalun 1167 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":484,"calls":4,"c":[[46,6502,"ok"],[46,6500,"ok"],[46,1121,"ok"],[46,1114,"ok"]]}
+03:17:25    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":true,"small":"محفوظ","r":[200,"0, 86290129",null,6144,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/86290129",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/86290129",1024,"\u0019¼*4"],"cdn":["pdf.min.mjs","pdf.worker.min.mjs"],"q":[160,4864]}
+03:17:31 up shuba 5275 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":567,"calls":6,"c":[[46,6502,"ok"],[46,6500,"ok"],[46,1121,"ok"],[46,1114,"ok"],[46,5227,"ok"],[46,5225,"ok"]]}
+03:17:31    {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":true,"small":"محفوظ","r":[200,"0, 84675793",null,4096,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/84675793",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/84675793",1024,"^\u001e>cV"],"cdn":["pdf.min.mjs","pdf.worker.min.mjs"],"q":[160,4864]}
+03:17:31 --- up 20.7 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":17,"calls":6,"c":[[46,6502,"ok"],[46,6500,"ok"],[46,1121,"ok"],[46,1114,"ok"],[46,5227,"ok"],[46,5225,"ok"]]} mem 0 82, github.ahmedelshewi.musahhih 223, 0 873 logs 
+03:17:32 === air
+03:17:39 air-same warsh 178 {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":8,"gap":117,"calls":8,"c":[[46,1121,"ok"],[46,1114,"ok"],[46,5227,"ok"],[46,5225,"ok"],[46,9,"ok"],[46,8,"ok"]]}
+03:17:39    {"st":{"s":"done","b":92511141,"t":92511141},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 92511141",null,8192,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/92511141",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/92511141",1024,"/CIDT"],"cdn":["pdf.min.mjs","pdf.worker.min.mjs"],"q":[160,4864]}
+03:17:39 air-same qalun 171 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":10,"gap":117,"calls":10,"c":[[46,5227,"ok"],[46,5225,"ok"],[46,9,"ok"],[46,8,"ok"],[46,8,"ok"],[46,7,"ok"]]}
+03:17:40    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 86290129",null,10240,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/86290129",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/86290129",1024,"\u0019¼*4"],"cdn":["pdf.min.mjs","pdf.worker.min.mjs"],"q":[160,4864]}
+03:17:40 air-same shuba 117 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":12,"gap":100,"calls":12,"c":[[46,9,"ok"],[46,8,"ok"],[46,8,"ok"],[46,7,"ok"],[46,15,"ok"],[46,13,"ok"]]}
+03:17:40    {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 84675793",null,102400,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/84675793",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/84675793",1024,"^\u001e>cV"],"cdn":["pdf.min.mjs","pdf.worker.min.mjs"],"q":[160,4864]}
+03:17:50 open 5277 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":450,"calls":0,"c":[]}
+03:17:55 air-new warsh 4399 {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":2,"gap":733,"calls":2,"c":[[46,4320,"ok"],[46,4317,"ok"]]}
+03:17:55    {"st":{"s":"done","b":92511141,"t":92511141},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 92511141",null,10240,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/92511141",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/92511141",1024,"/CIDT"],"cdn":["pdf.min.mjs","pdf.worker.min.mjs"],"q":[167,4864]}
+03:18:00 air-new qalun 4850 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":550,"calls":4,"c":[[46,4320,"ok"],[46,4317,"ok"],[46,4770,"ok"],[46,4768,"ok"]]}
+03:18:00    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 86290129",null,4096,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/86290129",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/86290129",1024,"\u0019¼*4"],"cdn":["pdf.min.mjs","pdf.worker.min.mjs"],"q":[167,4864]}
+03:18:01 air-new shuba 12 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":200,"calls":6,"c":[[46,4320,"ok"],[46,4317,"ok"],[46,4770,"ok"],[46,4768,"ok"],[46,20,"ok"],[46,19,"ok"]]}
+03:18:01    {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 84675793",null,2048,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/84675793",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/84675793",1024,"^\u001e>cV"],"cdn":["pdf.min.mjs","pdf.worker.min.mjs"],"q":[167,4864]}
+03:18:01 --- air 29.3 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":67,"calls":6,"c":[[46,4320,"ok"],[46,4317,"ok"],[46,4770,"ok"],[46,4768,"ok"],[46,20,"ok"],[46,19,"ok"]]} mem github.ahmedelshewi.musahhih 222, 0 920 logs EXC TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+03:18:02 === nocdn
+03:18:02 true
+03:18:13 nocdn warsh 5512 {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":3,"gap":500,"calls":3,"c":[[46,578,"ERR left"],[46,5456,"ok"],[46,5454,"ok"]]}
+03:18:13    {"st":{"s":"done","b":92511141,"t":92511141},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 92511141",null,684032,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/92511141",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/92511141",1024,"/CIDT"],"cdn":["pdf.worker.min.mjs","pdf.min.mjs"],"q":[118,4864]}
+03:18:18 nocdn qalun 4619 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":517,"calls":5,"c":[[46,578,"ERR left"],[46,5456,"ok"],[46,5454,"ok"],[46,4546,"ok"],[46,4545,"ok"]]}
+03:18:18    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 86290129",null,10240,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/86290129",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/86290129",1024,"\u0019¼*4"],"cdn":["pdf.worker.min.mjs","pdf.min.mjs"],"q":[118,4864]}
+03:18:20 nocdn shuba 1380 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":7,"gap":467,"calls":7,"c":[[46,5456,"ok"],[46,5454,"ok"],[46,4546,"ok"],[46,4545,"ok"],[46,1322,"ok"],[46,1317,"ok"]]}
+03:18:20    {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 84675793",null,6144,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/84675793",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/84675793",1024,"^\u001e>cV"],"cdn":["pdf.worker.min.mjs","pdf.min.mjs"],"q":[118,4864]}
+03:18:20 --- nocdn 18.3 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":7,"gap":17,"calls":7,"c":[[46,5456,"ok"],[46,5454,"ok"],[46,4546,"ok"],[46,4545,"ok"],[46,1322,"ok"],[46,1317,"ok"]]} mem github.ahmedelshewi.musahhih 225, 0 895 logs EXC TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+03:18:21 crash 
+03:18:21 lmk 12-31 03:17:44.244  4977  5004 E chromium: [ERROR:validation_errors.cc(117)] Invalid message: VALIDATION_ERROR_DESERIALIZATION_FAILED
+12-31 03:17:44.244  4977  5004 E chromium: [ERROR:interface_endpoint_client.cc(707)] Message 5 rejected by interface autofill.mojom.AutofillAgent
+12-31 03:17:44.244  4977  5004 E chromium: [ERROR:validation_errors.cc(117)] Invalid message: VALIDATION_ERROR_DESERIALIZATION_FAILED
+12-31 03:17:44.244  4977  5004 E chromium: [ERROR:interface_endpoint_client.cc(707)] Message 5 rejected by interface autofill.mojom.AutofillAgent
+12-31 03:17:44.414  4977  5004 E chromium: [ERROR:validation_errors.cc(117)] Invalid message: VALIDATION_ERROR_DESERIALIZATION_FAILED
+12-31 03:17:44.414  4977  5004 E chromium: [ERROR:interface_endpoint_client.cc(707)] Message 5 rejected by interface autofill.mojom.AutofillAgent
+12-31 03:17:44.877  4952  4952 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (0)
+12-31 03:18:07.100  5105  5136 E chromium: [ERROR:validation_errors.cc(117)] Invalid message: VALIDATION_ERROR_DESERIALIZATION_FAILED
+12-31 03:18:07.100  5105  5136 E chromium: [ERROR:interface_endpoint_client.cc(707)] Message 5 rejected by interface autofill.mojom.Autofill
