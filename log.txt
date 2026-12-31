@@ -1,0 +1,10 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+idle { page: 243, all: 501 }
+now cpu 200 idle { page: 211, all: 398 }
+engine opened in 983 ms { page: 379, all: 564 }
+engine at rest { page: 376, all: 559 }
+now cpu 200 run 1 {"at":1798734305394,"rtf":0.07017142857142841,"live":{"late":0.6580000000000075,"slow":2.547900000000001,"look":6.883100000000006,"words":20,"judged":20,"right":18},"open":0.8943000000000029,"mem":130547712,"riw":"qalun","rate":0.0725209510042636}
+now cpu 200 run 2 {"at":1798734356691,"rtf":0.06924642857142889,"live":{"late":0.7151374999999902,"slow":2.8209000000000017,"look":6.666700000000012,"words":20,"judged":20,"right":18},"open":0.8943000000000029,"mem":130547712,"riw":"qalun","rate":0.07168636926942047}
+highest while reciting 432 after { page: 387, all: 580 }
+
