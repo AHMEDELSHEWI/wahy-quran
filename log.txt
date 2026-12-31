@@ -1,0 +1,31 @@
+ok   the list of sheikhs 
+ok   sheikhs {"box":[8,915],"over":[],"cut":[],"out":[]}
+ok   the pill under his name "محمد صديق المنشاوي\nمرتّل، ١٣٨٧ هـ\nمرتّل\nمجوّد\nمعلّم\nحفلات وتلاوات"
+ok   haflat {"box":[8,915],"over":[],"cut":[],"out":[]}
+ok   radio {"box":[8,915],"over":[],"cut":[],"out":[]}
+ok   shuba {"box":[8,915],"over":[],"cut":[],"out":[]}
+ok   cards {"box":[8,915],"over":[],"cut":[],"out":[]}
+bar الحشر ١٨ إلى ٢٤، والطارق، والفجر، والبلد، محمد صديق المنشاوي
+جارٍ التحميل…
+ok   playing shown 
+ok   playing {"box":[8,915],"over":[],"cut":[],"out":[]}
+ok   download {"box":[8,915],"over":[],"cut":[],"out":[]}
+ok   delete-none {"box":[8,915],"over":[],"cut":[],"out":[]}
+smallest القمر ٥٤ إلى ٥٥، والرحمن ١ إلى ٩
+ok   the small one is listed 
+ok   downloading {"box":[8,915],"over":[],"cut":[],"out":[]}
+ok   saved from its source 1471
+ok   saved {"box":[8,915],"over":[],"cut":[],"out":[]}
+ok   heard without the source ["blob:http://127.0.0.1:8099/3a1",1.214867,472.719878,null]
+ok   heard without the source, moved 
+ok   heard {"box":[8,915],"over":[],"cut":[],"out":[]}
+ok   still saved after opening again 
+ok   heard after opening again ["blob:http://127.0.0.1:8099/3e6",1.216403,472.719878,null]
+ok   heard after opening again, moved 
+ok   deleted 
+ok   back to the surahs 
+ok   back to the sheikhs 
+ok   back {"box":[8,915],"over":[],"cut":[],"out":[]}
+errors: none
+FAILED: 0
+exit 0
