@@ -1,0 +1,4 @@
+sufi-khalaf:70 318 0.045
+sufi-hafs:80 184 0.022
+husary-hafs:96 156 0.009
+sufi-susi:91 76 0.020

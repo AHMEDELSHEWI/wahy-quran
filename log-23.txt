@@ -1,0 +1,4 @@
+sufi-susi:70 278 0.055
+sufi-khalaf:80 217 0.074
+saber-duri:96 105 0.028
+husary-duri:93 111 0.009

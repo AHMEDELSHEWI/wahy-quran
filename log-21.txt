@@ -1,0 +1,4 @@
+sufi-hafs:70 279 0.030
+saltani-durikisai:80 176 0.053
+husary-duri:96 193 0.028
+sufi-khalaf:91 83 0.105

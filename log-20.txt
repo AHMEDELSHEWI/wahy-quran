@@ -1,0 +1,4 @@
+saltani-durikisai:70 245 0.085
+saltani-dhakwan:80 212 0.036
+sufi-susi:87 91 0.023
+saltani-durikisai:93 63 0.091
