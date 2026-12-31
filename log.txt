@@ -1,0 +1,22 @@
+ready 1121
+yas-50 116s 59371
+[mp3float @ 0x55655e796b80] Header missing
+[aist#0:0/mp3 @ 0x55655e79ac80] [dec:mp3float @ 0x55655e79ab40] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55655e796b80] Header missing
+[aist#0:0/mp3 @ 0x55655e79ac80] [dec:mp3float @ 0x55655e79ab40] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x55655e796b80] Header missing
+[aist#0:0/mp3 @ 0x55655e79ac80] [dec:mp3float @ 0x55655e79ab40] Error submitting packet to decoder: Invalid data found when processing input
+yas-404 102s 51364
+olw-50 218s 110588
+moh-50 63s 32538
+shu2.5-5 43s 21956
+ERR shn2-77 Error: cond noise10
+    at Object.condition (/home/runner/work/wahy-quran/wahy-quran/engine-lab/lib.js:33:16)
+    at /home/runner/work/wahy-quran/wahy-quran/til-lab/run3.js:19:134
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+shu3-235 38s 19274
+shu2-562 57s 28713
+sud2.5-591 51s 26077
+talk-2-0 300s 164304
+fle-1 271s 143701
+DONE 814537
