@@ -1,0 +1,27 @@
+06:18:13 android 16 real files TayseerHesham
+06:18:17 amed Install
+Success
+06:18:43 opened 10003 Chrome/134 app 41 411x841 
+06:18:43 go function
+06:19:04 version static-v1,shell-v1021
+06:19:04 ===== hisham TayseerHesham
+06:19:25 file fail notpdf 0/0 18 s
+06:19:25 FAIL TayseerHesham not brought: fail notpdf 0/0 
+06:19:26 مصحف التيسير | رواية هشام عن ابن عامر، من طريق الشاطبية، بتوسط المنفصل. | لم يكتمل تنزيل مصحف التيسير (هشام عن ابن عامر): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. | أعد المحاولة | اختر الملف من جهازي | اعرض مصحف الشيخ ضمرة
+06:19:26 1 FAILED
+== crash
+12-31 06:18:52.071   233   233 W lowmemorykiller: Failed to open /proc/3314/oom_score_adj; errno=2: process 3314 might have been killed
+12-31 06:19:02.584   233   233 I lowmemorykiller: lmkd data connection established
+12-31 06:19:02.600   233   233 I lowmemorykiller: Wakeup counter is reset from 0 to 0
+12-31 06:19:02.600   233   233 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 06:19:02.600   233   233 I lowmemorykiller: Properties reinitilized
+12-31 06:19:02.600  4658  4658 I lowmemorykiller: lmkd updated properties successfully
+12-31 06:19:02.600   233   233 I lowmemorykiller: lmkd data connection dropped
+12-31 06:19:02.600   233   233 I lowmemorykiller: closing lmkd data connection
+12-31 06:19:18.080   233   233 I lowmemorykiller: lmkd data connection established
+12-31 06:19:18.115   233   233 I lowmemorykiller: Wakeup counter is reset from 0 to 0
+12-31 06:19:18.115   233   233 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 06:19:18.115   233   233 I lowmemorykiller: Properties reinitilized
+12-31 06:19:18.115  4897  4897 I lowmemorykiller: lmkd updated properties successfully
+12-31 06:19:18.115   233   233 I lowmemorykiller: lmkd data connection dropped
+12-31 06:19:18.115   233   233 I lowmemorykiller: closing lmkd data connection
