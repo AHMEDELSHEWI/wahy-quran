@@ -1,0 +1,16 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+whole                          3269
+never opened                   ["لم تُحفظ رواية ورش على جهازك بعد. افتحها مرة واحدة مع الإنترنت لتبقى. أعد المحاولة",0]
+kept                           ["shuba.json?v=5","gtxt.json?v=1","qalun-qs.json?v=3","qalun-ts.json?v=3","duri_abi_amr.woff2?v=1","qalun-ql.json?v=3","shuba.woff2?v=1","qalun-tl.json?v=3","riw1405.js?v=32","warsh-t0.json?v=6","warsh-t1.json?v=6","warsh-f0.json?v=6","warsh-f1.json?v=6","warsh-aq.json?v=6","warsh-at.json?v=6"]
+page 235                       ["تعذَّر تحميل صورة هذه الصفحة، فعُرض نصها. أعد المحاولة",113,"١١٨ ١١٩ ١٢٠ ١٢١ ١ ٢ ٣ ٤"]
+  words                        وَلَوۡ شَآءَ رَبُّكَ لَجَعَلَ ٱلنَّاسَ أُمَّةࣰ وَٰحِدَةࣰ وَلَا يَزَالُونَ مُخۡتَلِفِينَ إِلَّا مَن رَّحِمَ رَبُّكَ وَلِذَٰلِكَ خَلَقَهُمۡ وَتَمَّتۡ كَلِمَةُ رَبِّكَ لَأَمۡلَأَنَّ جَهَنَّمَ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ أَجۡمَعِينَ وَكُلࣰّا نَّقُصُّ عَلَيۡكَ مِنَ اَنۢبَآءِ ٱلرُّسُلِ مَا نُثَبِّتُ بِهِۦ فُؤَادَكَ وَجَآءَكَ فِي هَٰذِهِ ٱلۡحَقُّ وَمَوۡعِظَةࣱ
+  cut off                      0
+hidden                         ["page text hide",0]
+shown again                    112 page text
+all saved after                -1
+ERR Error: timeout Runtime.evaluate
+    at Timeout._onTimeout (/home/runner/work/wahy-quran/wahy-quran/slow-lab/lib.js:18:179)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+exit 1
