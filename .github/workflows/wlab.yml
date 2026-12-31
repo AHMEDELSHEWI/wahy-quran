@@ -1,0 +1,28 @@
+name: wajh-lab
+on: { push: { branches: [ lab-wajh ] } }
+permissions: { contents: write }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { j: "${{ steps.x.outputs.j }}", out: "${{ steps.x.outputs.out }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: wlab }
+      - id: x
+        run: |
+          echo "j=$(jq -c '[range(.n)]' wlab/go.json)" >> $GITHUB_OUTPUT; echo "out=$(jq -r .out wlab/go.json)" >> $GITHUB_OUTPUT
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, matrix: { j: "${{ fromJSON(needs.list.outputs.j) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1; mkdir -p out; export OUT=$PWD/out P=$(jq -r '.p // 4' wlab/go.json) N=$(jq -r .n wlab/go.json); CMD=$(jq -r .cmd wlab/go.json)
+          if [ "$(jq -r '.model // 1' wlab/go.json)" = 1 ]; then node -e "require('./engine-lab/lib').dl('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx','model-int8.onnx').then(()=>process.exit(0))"; fi
+          for ((k=0;k<P;k++)); do SH=$(( ${{ matrix.j }} * P + k )); timeout 17000 bash -c "$CMD $SH $(( N * P ))" > out/log-$SH.txt 2>&1 & done; wait; tail -n 30 out/log-*.txt | cut -c1-600; find out -size 0 -delete; ls -la out
+          mkdir r && cd r && git init -q && cp -r ../out/. . && echo ${{ github.sha }} > sha.txt && git add -A && git -c user.name=lab -c user.email=noreply@anthropic.com commit -qm "part ${{ matrix.j }} of ${{ github.sha }}"
+          for k in 1 2 3 4 5; do git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/${{ needs.list.outputs.out }}-${{ matrix.j }} && break; sleep 9; done

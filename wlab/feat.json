@@ -1,0 +1,6 @@
+{"surahs":[20,53,70,75,79,80,87,91,92,93,96],"ri":[1],"jobs":[
+{"id":"husary-hafs","riw":"hafs","src":"mq=mahmoud-husary/r1"},{"id":"husary-warsh","riw":"warsh","src":"mq=mahmoud-husary/r3"},{"id":"husary-qalun","riw":"qalun","src":"mq=mahmoud-husary/r5"},{"id":"husary-duri","riw":"duri_abi_amr","src":"mq=mahmoud-husary/r4"},
+{"id":"saber-hafs","riw":"hafs","src":"tb=31"},{"id":"saber-warsh","riw":"warsh","src":"tb=17"},{"id":"saber-duri","riw":"duri_abi_amr","src":"tb=28"},{"id":"saber-qalun","riw":"qalun","src":"tb=19"},
+{"id":"sufi-hafs","riw":"hafs","src":"mq=abdulrasheed-sufi/r3"},{"id":"sufi-susi","riw":"susi","src":"mq=abdulrasheed-sufi/r2"},{"id":"sufi-khalaf","riw":"khalaf_an_hamza","src":"mq=abdulrasheed-sufi/r1"},
+{"id":"basit-warsh","riw":"warsh","src":"ea=warsh/warsh_Abdul_Basit_128kbps"},{"id":"basit-hafs","riw":"hafs","src":"ea=Abdul_Basit_Murattal_64kbps"},{"id":"aldosary-warsh","riw":"warsh","src":"ea=warsh/warsh_ibrahim_aldosary_128kbps"},{"id":"yassin-warsh","riw":"warsh","src":"ea=warsh/warsh_yassin_al_jazaery_64kbps"},
+{"id":"minshawi-hafs","riw":"hafs","src":"ea=Minshawy_Murattal_128kbps"},{"id":"suwaid-hafs","riw":"hafs","src":"ea=Ayman_Sowaid_64kbps"},{"id":"masarawi-hafs","riw":"hafs","src":"mq=ahmad-masarawi/r1"},{"id":"abdulkareem-asbahani","riw":"warsh","src":"mq=muhammad-abdulkareem/r2"}]}
