@@ -1,0 +1,10 @@
+00:34:53 android 14 versionName=113.0.5672.136 MemTotal:        4016092 kB
+00:34:54 Performing Streamed Install
+Success
+00:35:08 opened 6784 Chrome/113 app 39 mem 4 412x842@2.625 sw 
+00:39:16 wrap timeout Runtime.evaluate
+00:41:16 FAIL Error: timeout Runtime.evaluate
+    at Timeout._onTimeout (/home/runner/work/wahy-quran/wahy-quran/tay-lab/cdp.js:15:176)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+exit 1
