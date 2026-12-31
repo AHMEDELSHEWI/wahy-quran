@@ -1,0 +1,29 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+08:22 ===== kha 384x790 ready 954
+08:28 at rest 2.00 4.00 380.00 733.70
+08:29 ok   kha touch 1 (buttons) 50 frames 
+08:29 buttons up true
+08:30 ok   kha pixels above the panel the same 
+08:30 kha lowest ink of the page to the screen’s end 56.1 panel 49
+08:30 ok   kha nothing of the page under the panel 56.133333333333326
+08:30 buttons pRange 326x22, asSl 34x23, وِردي 53x32, أخطائي 53x32, حفص ١٤٠٥ 69x32, fab 32x32, إخفاء 53x32, بحث 53x32, الإعدادات 53x32
+08:31 ok   kha touch 2 (away) 47 frames 
+08:34 ok   kha quick touches 192 frames 
+08:36 ok   kha open the mushaf sheet 74 frames 
+08:36 ok   kha close the mushaf sheet 42 frames 
+08:38 ok   kha open settings 73 frames 
+08:39 ok   kha close settings 42 frames 
+08:40 ok   kha open search 73 frames 
+08:41 ok   kha close search 43 frames 
+08:43 ok   kha hide the text 90 frames 
+08:44 ok   kha buttons away, hidden 43 frames 
+08:45 ok   kha touch, hidden 47 frames 
+08:46 ok   kha text back 90 frames 
+08:47 ok   kha recitation begins 42 frames 
+08:49 ok   kha buttons while reciting 42 frames 
+08:50 ok   kha away while reciting 42 frames 
+08:50 ok   kha recitation ends 42 frames 
+08:50 ok   kha at the end as at the start [["2.00 4.00 380.00 733.70",15]]
+08:50 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2106:195)\n    at async enginePull (<anonymous>:2111:13)\n    at async autoModel0 (<anonymous>:2562:204)\n    at async autoModel (<anonymous>:2557:34)"]
+08:50 ALL OK
