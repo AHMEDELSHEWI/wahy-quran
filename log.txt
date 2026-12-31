@@ -1,0 +1,4 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+base warm, middle of 6 on one machine: page seen 239 program over it 417 ready for a touch 435 [[307,316,435],[230,311,421],[239,327,434],[237,417,435],[234,444,469],[296,438,464]]
+now warm, middle of 6 on one machine: page seen 247 program over it 540 ready for a touch 575 [[191,507,515],[331,440,449],[253,541,552],[245,540,575],[247,537,590],[152,550,607]]
