@@ -1,0 +1,9 @@
+saltani-dhakwan:12 2077 0.046
+sufi-susi:36 788 0.060
+saber-warsh:78 368 0.034
+basit-warsh:81 182 0.007
+saber-susi:81 150 0.047
+saber-qalun:90 117 0.014
+sufi-susi:92 92 0.032
+husary-duri:93 111 0.009
+saltani-dhakwan:93 64 0.040

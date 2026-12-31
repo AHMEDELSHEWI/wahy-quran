@@ -1,0 +1,9 @@
+sufi-susi:12 1803 0.063
+basit-warsh:55 718 0.029
+saber-susi:74 344 0.093
+masarawi-hafs:78 250 0.050
+saber-qalun:79 285 0.014
+sufi-susi:81 132 0.050
+sufi-khalaf:90 109 0.035
+saber-qalun:87 108 0.002
+masarawi-hafs:93 57 0.012

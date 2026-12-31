@@ -1,0 +1,9 @@
+saltani-durikisai:12 2062 0.068
+suwaid-hafs:36 1364 0.050
+saber-warsh:78 368 0.034
+basit-warsh:81 182 0.007
+saber-susi:81 150 0.047
+saber-qalun:90 117 0.014
+suwaid-hafs:92 152 0.006
+husary-hafs:93 94 0.009
+saltani-durikisai:93 63 0.091

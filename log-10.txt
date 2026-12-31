@@ -1,0 +1,9 @@
+sufi-khalaf:12 2104 0.061
+aldosary-warsh:55 830 0.038
+saber-susi:74 344 0.093
+husary-warsh:78 423 0.035
+saber-hafs:79 291 0.009
+sufi-khalaf:81 159 0.029
+sufi-hafs:90 92 0.017
+saber-hafs:87 123 0.007
+husary-warsh:93 94 0.034
