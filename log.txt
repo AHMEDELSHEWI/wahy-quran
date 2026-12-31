@@ -1,0 +1,19 @@
+ok   the list of sheikhs 
+ok   sheikhs {"box":[8,640],"over":[],"cut":[],"out":[]}
+ok   the pill under his name "محمد صديق المنشاوي\nمرتّل، ١٣٨٧ هـ\nمرتّل\nمجوّد\nمعلّم\nحفلات وتلاوات"
+ok   haflat {"box":[8,640],"over":[],"cut":[],"out":[]}
+ok   radio {"box":[8,640],"over":[],"cut":[],"out":[]}
+ok   shuba {"box":[8,640],"over":[],"cut":[],"out":[]}
+ok   cards {"box":[8,640],"over":[],"cut":[],"out":[]}
+bar الحشر ١٨ إلى ٢٤، والطارق، والفجر، والبلد، محمد صديق المنشاوي
+يعمل الآن
+ok   playing shown 
+FAIL playing {"box":[8,640],"over":[],"cut":[],"out":["<span class=\"ic0\"><span class=\"rmzT\" style=\"width:36px;height:36px;border-radius{\"x\":313,\"y\":597.90625,\"width\":36,\"height\":43.1875,\"top\":597.90625,\"right\":349,\"bottom\":641.09375,\"left\":313}"]}
+FAIL download {"box":[8,640],"over":[],"cut":[],"out":["<span class=\"ic0\"><span class=\"rmzT\" style=\"width:36px;height:36px;border-radius{\"x\":313,\"y\":597.90625,\"width\":36,\"height\":43.1875,\"top\":597.90625,\"right\":349,\"bottom\":641.09375,\"left\":313}"]}
+FAIL delete-none {"box":[8,640],"over":[],"cut":[],"out":["<span class=\"ic0\"><span class=\"rmzT\" style=\"width:36px;height:36px;border-radius{\"x\":313,\"y\":597.90625,\"width\":36,\"height\":43.1875,\"top\":597.90625,\"right\":349,\"bottom\":641.09375,\"left\":313}"]}
+ok   back to the surahs 
+ok   back to the sheikhs 
+ok   back {"box":[8,640],"over":[],"cut":[],"out":[]}
+errors: none
+FAILED: 3
+exit 0
