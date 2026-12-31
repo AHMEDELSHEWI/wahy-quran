@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+snapshot 1036826
+Chromium 106.0.5249.0 
+opens ms                     1222
+late scripts ms              994
+page                         ["page pg-img",true,1,false,"function"]
+faults                       []
+engine                       {"ready":true,"worker":true,"live":false,"heard":0,"back":0,"at":"","net":false,"open":1.5507000000000044,"mem":67895296,"riw":"hafs"}
+saved whole                  [2559,"shell-v1038"]
+with a line                  [null,{"late":0.6382375000000025,"slow":2.7570999999999914,"look":2.014800000000003,"words":20,"judged":20,"right":20}]
+offline opens ms             722
+offline corrects             [null,{"late":0.6466999999999974,"slow":2.690399999999994,"look":2.0087999999999884,"words":20,"judged":20,"right":20}]
+faults                       ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?page=562:0:0"]
