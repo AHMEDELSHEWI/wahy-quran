@@ -1,0 +1,29 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+02:33 ===== v1 384x785 ready 1766
+02:39 at rest 2.00 6.00 380.00 729.28
+02:40 FAIL v1 touch 1 (buttons) 47 frames 2.00 6.00 380.00 729.27 x2 | 3.08 4.54 377.84 725.14 x1 | 3.85 3.49 376.30 722.17 x1 | 4.32 2.86 375.37 720.39 x1 (10)
+02:40 buttons up true
+02:40 FAIL v1 pixels above the panel the same 351222 differ, first at y 2
+02:40 v1 lowest ink of the page to the screen’s end 50.5 panel 63
+02:40 FAIL v1 nothing of the page under the panel 50.5
+02:40 buttons pRange 326x26, asSl 34x26, وِردي 53x33, أخطائي 53x33, حفص ١٤٠٥ 69x33, fab 32x32, إخفاء 53x33, بحث 53x33, الإعدادات 53x33
+02:41 FAIL v1 touch 2 (away) 47 frames 4.95 2.00 374.11 717.97 x7 | 3.87 3.47 376.27 722.12 x1 | 3.10 4.51 377.81 725.08 x1 | 2.63 5.14 378.74 726.86 x1 (9)
+02:44 FAIL v1 quick touches 192 frames 2.00 6.00 380.00 729.27 x2 | 3.08 4.53 377.84 725.13 x1 | 3.86 3.49 376.30 722.17 x2 | 4.32 2.86 375.37 720.39 x2 (26)
+02:46 FAIL v1 open the mushaf sheet 73 frames 4.95 2.00 374.11 717.97 x73 (1)
+02:46 FAIL v1 close the mushaf sheet 42 frames 4.95 2.00 374.11 717.97 x42 (1)
+02:48 FAIL v1 open settings 72 frames 4.95 2.00 374.11 717.97 x72 (1)
+02:49 FAIL v1 close settings 42 frames 4.95 2.00 374.11 717.97 x42 (1)
+02:51 FAIL v1 open search 72 frames 4.95 2.00 374.11 717.97 x72 (1)
+02:51 FAIL v1 close search 43 frames 4.95 2.00 374.11 717.97 x43 (1)
+02:53 FAIL v1 hide the text 90 frames 4.95 2.00 374.11 717.97 x90 (1)
+02:54 FAIL v1 buttons away, hidden 43 frames 4.95 2.00 374.11 717.97 x2 | 3.87 3.46 376.26 722.11 x1 | 3.10 4.52 377.81 725.09 x1 | 2.63 5.14 378.74 726.86 x1 (9)
+02:55 FAIL v1 touch, hidden 47 frames 2.00 6.00 380.00 729.27 x1 | 3.08 4.54 377.85 725.15 x1 | 3.86 3.49 376.30 722.17 x1 | 4.32 2.86 375.37 720.39 x1 (10)
+02:56 FAIL v1 text back 90 frames 4.95 2.00 374.11 717.97 x90 (1)
+02:57 ok   v1 recitation begins 42 frames 
+02:59 FAIL v1 buttons while reciting 42 frames 3.08 4.54 377.85 725.15 x1 | 3.86 3.49 376.30 722.17 x1 | 4.32 2.86 375.37 720.39 x1 | 4.60 2.48 374.82 719.34 x1 (9)
+02:59 FAIL v1 away while reciting 43 frames 4.95 2.00 374.11 717.97 x2 | 3.87 3.47 376.27 722.12 x1 | 3.09 4.52 377.82 725.09 x1 | 2.63 5.14 378.74 726.85 x1 (9)
+03:00 ok   v1 recitation ends 42 frames 
+03:00 ok   v1 at the end as at the start [["2.00 6.00 380.00 729.28",15]]
+03:00 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2098:195)\n    at async enginePull (<anonymous>:2103:13)\n    at async autoModel0 (<anonymous>:2554:204)\n    at async autoModel (<anonymous>:2549:34)"]
+03:00 17 FAILED
