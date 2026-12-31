@@ -1,7 +1,7 @@
 /* مُصحِّح التلاوة — the page first (his asks on a call, Dec 21 2026: «حاسس إني طالع نازل طالع نازل»، «صفحة المصحف هي اللي في الأول فوق
    وتقريبًا ثابتة»، «تكبر الصفحة… الخط صغير»، «لازم الهوامش تكون ظاهرة»).
    All its buttons are in two small rows at the bottom, shown by a touch: where you are (tap: the index) and the slider, then وِردي, أخطائي,
-   «المصحف والرواية» (one sheet with the views, the riwaya, Damra's or the Taysir mushaf, the index, the ten-qiraat mushafs), the microphone, hiding, search, settings. The old rows are moved,
+   «المصحف والرواية» (one sheet with the views, the riwaya and its wajhs, the index, the ten-qiraat mushafs), the microphone, hiding, search, settings. The old rows are moved,
    not copied, so every button keeps its own handler. The page itself fills the width under the bar; pinch to enlarge it more. */
 (()=>{ const $=id=>document.getElementById(id); if(!$('views')||!$('pinfo')) return;
   const B=document.body; B.classList.add('ui2');
@@ -30,9 +30,9 @@
   // one sheet for the mushaf and the riwaya (his ask Dec 22 «ادمج الصفحتين في صفحة واحدة»): the view, Damra or Taysir, the whole riwaya
   // table with its awjuh, and the index / qiraat / auto-scroll, all on one phone screen (his rule: every list whole, no scrolling)
   d.innerHTML='<div class="mtop"><div id="musV"></div><button id="musClose">إغلاق</button></div>'
-    +'<div id="musS" class="mrs" role="group" aria-label="مصحف الرواية"><button type="button" data-mv="damra">مصحف الشيخ ضمرة</button><button type="button" data-mv="taysir">مصاحف التيسير</button></div>'
+    +'<div id="musE"></div><div id="musS" class="mrs" role="group" aria-label="طبعات لبيان القراءات"><button type="button" data-mv="damra">طبعة الشيخ توفيق ضمرة</button><button type="button" data-mv="taysir">طبعة التيسير</button></div>'
     +'<div id="musR"></div><div id="musF" class="mrs" hidden><button id="musFile">اختر ملفه (PDF) من جهازك</button><a id="musGet" class="go" target="_blank" rel="noopener" hidden>نزِّله من الأرشيف</a></div><div id="musP"></div><div class="mtiles" id="musT"></div>';
-  B.append(d);
+  B.append(d); { const st=document.createElement('style'); st.textContent='body.ui2 #musD:not(.eds) #musE,body.ui2 #musD:not(.eds) #musS,body.ui2 #musD:not(.eds) #musF,body.ui2 #musD:not(.eds) #musTS,body.ui2 #musD.awj #musE,body.ui2 #musD.eds #musV,body.ui2 #musD.eds #musN,body.ui2 #musD.eds .mtiles{display:none!important}body.ui2 #musD.eds .mtop{position:absolute;inset-inline-end:0;top:0;z-index:1}#musE{padding:9px 12px 4px}#musE b{display:block;padding-inline-end:78px;line-height:1.25;font-size:17px;color:#17603a}#musE p{margin:2px 0 4px;font-size:14px;line-height:1.6;color:#1d2b24}#musEx{display:block;width:100%;min-height:40px;margin:0 0 4px;border:1px solid #1d6b3a;border-radius:12px;background:#1d6b3a;color:#fff;font:inherit;font-size:15px;font-weight:700}body.ui2 #musD .riwList .rw[disabled]{opacity:.4}body.ui2 #musD.eds .riwList .rw small:not(:has(span)){display:none}@media(max-height:800px){body.ui2 #musD.eds .rgl small{display:none}body.ui2 #musD.eds .rgrid{gap:2px}#musE.in p{display:none}#musE.in b{display:block;margin:0 0 6px}#musE p{font-size:13.5px;line-height:1.5}#musD.eds .tayh{line-height:1.35;padding:0 4px 3px}}@media(max-height:700px){body.ui2 #musD.eds #musS button{min-height:32px}#musEx{min-height:36px}#musD.eds .tayl{padding:4px 10px;margin-bottom:5px}#musD.eds .tayl .tayn b{font-size:14px}#musD.eds .tayl .tayn span{font-size:13px;line-height:1.35}#musE{padding-top:7px}}.edn{padding:0 12px 6px;font-size:14px;line-height:1.6;color:#1d2b24}.edg{display:block;width:calc(100% - 16px);margin:2px 8px 8px;min-height:42px;border:1px solid #1d6b3a;border-radius:12px;background:#1d6b3a;color:#fff;font:inherit;font-size:15px;font-weight:700}'; document.head.append(st); }
   $('musV').append($('views')); $('musR').append($('riwTop')); if($('riwList')) $('musR').append($('riwList'));
   // only the mushaf under the bar (his words Dec 22 «عاوز بس المصحف تقريبا هو اللي يظهر في الشاشة»): the page slider moves into this sheet,
   // and the riwaya mushaf's PDF picker becomes one line here (its button stays where it was, hidden, and is pressed from here)
@@ -56,14 +56,13 @@
   if(row&&$('page')){ $('page').insertAdjacentElement('afterend',row); const h=$('hmCurBar'); if(h) row.insertAdjacentElement('afterend',h); }
   // the label of the bar's button: the riwaya and which mushaf, so the choice is seen without opening anything
   const RS=()=>{ try{ return localStorage.getItem('mus.riwSrc')==='taysir'?'taysir':'damra'; }catch(e){ return 'damra'; } };
-  const hasTay=()=>{ try{ return !!(window.RiwPage&&RiwPage.cur()&&RiwPage.tay()); }catch(e){ return false; } };
   function label(){ const v=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset||{};
     const f=$('riwTop')&&$('riwTop').firstElementChild, rt=((f||$('riwTop')||{}).textContent||'').replace(/\s+/g,' ');
     const r=rt.replace(/^.*?الرواية:\s*/,'').split(/\s+عن\s|\s*من طريق/)[0].trim();
     const tayOn=RS()==='taysir';   // Taysir chosen: since Dec 31 its own page or a sheet about it stands there, never Sheikh Damra's
-    const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(tayOn?'التيسير':'ضمرة'):'١٤٠٥';
+    const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(tayOn?'طبعة التيسير':'طبعة الشيخ توفيق ضمرة'):'١٤٠٥';
     mb.innerHTML=BOOK+'<span></span>'; { const full=(r?r+'، ':'')+vs; mb.lastChild.textContent=full.length>11&&r?r:full.replace('،',''); mb.setAttribute('aria-label','المصحف والرواية: '+full); } }
-  function sheet(){ const s=$('musS'), on=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw', tw=!!(window.TayTab&&TayTab.on());
+  function sheet(){ const s=$('musS'), on=inEd();
     { let n=$('musN'); if(!n){ n=document.createElement('div'); n.id='musN'; n.style.cssText='padding:2px 10px;font-size:13px;line-height:1.5;color:#5a7363'; s.after(n);
         n.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if(b.className==='musH'){ e.stopPropagation(); d.close(); window.Hamish&&Hamish.open(); return; } if(b.className==='musM'){ e.stopPropagation(); if(b.dataset.h){ sheet(); return; } b.parentNode.textContent=n.querySelector('.musA').textContent.trim()+' '; n.lastChild.insertAdjacentHTML('beforeend','<button type="button" class="musM" data-h="1">إخفاء</button>'); return; }   /* in its own place: a message over the sheet hid four of the rawis */ Riw1405.colour(b.dataset.c); sheet(); try{ MushafCtx.recolour(); }catch(x){} }; }
       const k=window.Vec1405&&Vec1405.rk?Vec1405.rk():'hafs', vv=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset; n.hidden=!vv||vv.v!=='imgvec';
@@ -71,27 +70,33 @@
       if(!n.hidden&&k==='hafs'){ n.innerHTML='<div style="font-size:12.5px">'+HMS(k)+'</div>'; } else
       if(!n.hidden){ const c=Riw1405.colour(), B=(v,t)=>'<button data-c="'+v+'" aria-pressed="'+(c===v)+'" style="flex:1;min-height:34px;font-size:14px;font-weight:700;border-radius:999px;padding:2px 8px;'+(c===v?'background:#e3f1e8;border:1px solid #2e9e4a;color:#17603a':'background:#fff;border:1px solid #cfe3d6;color:#3a5a45')+'">'+t+'</button>';
         n.innerHTML='<div style="display:flex;align-items:center;gap:6px" role="group" aria-label="لون الكلمات المخالفة لحفص"><b style="flex:none">ما خالف '+((Riw1405.LIST[k.split('-')[0]]||{}).dif||'حفصًا')+'</b>'+B('red','بالأحمر')+B('black','بالأسود')+'</div><div style="font-size:12.5px">'+(L=>L&&L.about?'<span class="musA">'+L.about+' </span>':'')(Riw1405.LIST[k.split('-')[0]])+'وأثناء التسميع أسود'+((q=>{ try{ return /~!$/.test(Vec1405.rk(MushafCtx.page())); }catch(e){ return false; } })()?'، وفي هذه الصفحة بالأزرق لأن فيها خطأ لك':'')+'. '+HMS(k)+((Riw1405.LIST[k.split('-')[0]]||{}).about?' <button type="button" class="musM">عن الرسم</button>':'')+'</div>'; } }
-    const shown=tw?'taysir':on?RS():'';   /* the four mushafs, one of them lit; while a Taysir file is not on the phone yet, a line over the page says so (index.html tayBar) */
+    const shown=window.Eds?Eds.want:'';
     s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mv===shown)));
-    $('musF').hidden=!($('riwPick')&&(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw');
+    $('musF').hidden=!($('riwPick')&&on);
     { const lk=document.querySelector('div.riwn a[href*="archive.org/details/"]'), g=$('musGet'); if(g){ g.hidden=!lk; if(lk) g.href=lk.href; } }   // whoever has no such file is shown where it is
     /* his ask (Dec 22): only the mushaf on the screen; the Taysir file's page match (‹ قبلها، بعدها ›, the publisher's app) lives here, not under the page */
     let ts=$('musTS'); if(!ts){ ts=document.createElement('div'); ts.id='musTS'; ts.className='mrs'; $('musF').after(ts); }
     const pq=document.querySelector('div.riwn [data-ts]'), pn=pq&&pq.closest('.riwn'), bs=pn?[...pn.querySelectorAll('button[data-ts],button[onclick*="openTaysir"]')]:[]; ts.hidden=!bs.length;
     ts.innerHTML=bs.length?'<span class="small">إن لم تطابق صفحةُ الملف صفحةَ المصحف:</span> '+bs.map(b=>b.outerHTML).join(' '):''; }
   d.addEventListener('click',()=>setTimeout(()=>{ if(d.open) sheet(); },0));   // another riwaya or view picked in the open sheet: its rows follow at once
-  // «التيسير» turns the table to its files (size, download, saved) and stays open for the rawi; «ضمرة» opens his page at once, or waits for a rawi while the mushaf is Hafs's
-  $('musS').addEventListener('click',e=>{ const b=e.target.closest('[data-mv]'); if(!b||!window.TayTab) return; e.stopPropagation(); if(b.dataset.mv==='taysir'){ TayTab.set(true); RiwList(); sheet(); return; }
-    TayTab.set(false); try{ localStorage.setItem('mus.riwSrc','damra'); }catch(x){} const v=document.querySelector('#views [data-v=imgriw]'); if(v&&!v.hidden&&window.RiwPage&&(RiwPage.cur()||RiwPage.has(localStorage.getItem('mus.riwLast')||''))){ d.close(); const im=$('pimg'); if(im) im.dataset.src=''; v.click(); label(); return; } RiwList(); sheet(); });
-  $('views').addEventListener('click',()=>{ if(window.TayTab) TayTab.set(false); });
-  mb.onclick=()=>{ try{ window.TayTab&&TayTab.open(); }catch(e){} sheet(); try{ window.RiwList&&RiwList(); }catch(e){} d.showModal(); };
+  // one mushaf in this sheet, the Madinah one, in every riwaya and wajh. The two printed editions have the same sheet to themselves, opened from «القراءات والكتب» (or by the
+  // sheet's own button while one of them is on the screen): what they are, in words, the way back to the mushaf, the edition, then the riwaya table (his words Dec 31 2026:
+  // «في بعض الناس بيفكر … مصحف تاني مختلف غير مصحف القرآن»). Eds.want = the edition chosen here, only while this window is open
+  const inEd=()=>!!(window.MushafCtx&&MushafCtx.view&&MushafCtx.view()==='imgriw');
+  function mode(w){ if(window.Eds) Eds.want=w; d.classList.toggle('eds',!!w); d.setAttribute('aria-label',w?'طبعات لبيان القراءات':'المصحف والرواية'); if(window.TayTab) TayTab.set(w==='taysir');
+    $('musE').className=w&&inEd()?'in':''; $('musE').innerHTML=w?'<b>طبعات لبيان القراءات</b><p>'+EDNOTE+'</p>'+(inEd()?'<button type="button" id="musEx">اعرض مصحف المدينة</button>':''):''; }
+  const show=w=>{ mode(w); sheet(); try{ window.RiwList&&RiwList(); }catch(e){} if(!d.open) d.showModal(); };
+  window.EdsOpen=()=>{ const t=setTimeout(()=>Say('جارٍ الفتح…'),900); return Eds.load().then(()=>{ clearTimeout(t); show(RS()); },()=>{ clearTimeout(t); Say('تعذَّر الفتح الآن. يلزم الاتصال بالإنترنت أول مرة.'); }); };
+  $('musS').addEventListener('click',e=>{ const b=e.target.closest('[data-mv]'); if(!b||!window.TayTab) return; e.stopPropagation(); show(b.dataset.mv); });
+  $('musE').addEventListener('click',e=>{ if(!e.target.closest('#musEx')) return; e.stopPropagation(); d.close(); setView('imgvec'); label(); });
+  d.addEventListener('close',()=>{ if(window.Eds) Eds.want=''; if(window.TayTab) TayTab.set(false); });
+  mb.onclick=()=>show(inEd()?RS():'');
   $('musClose').onclick=()=>d.close();
-  d.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-awj="0"]')) sheet(); const b=e.target.closest('button'); if(!b||b.id==='musClose'||b.dataset.wk||b.dataset.riw||b.dataset.awj) return;   // a wajh chip keeps the sheet open
+  d.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-awj="0"]')) sheet(); const b=e.target.closest('button'); if(!b||b.id==='musClose'||b.dataset.mv||b.dataset.wk||b.dataset.riw||b.dataset.awj) return;   // a wajh chip keeps the sheet open
     // the page or the next sheet is what he wants to see after a choice
     setTimeout(()=>{ if(d.open) d.close(); label(); },0); });
   new MutationObserver(label).observe($('views'),{subtree:true,attributes:true,attributeFilter:['aria-pressed','hidden']});
   new MutationObserver(label).observe($('riwTop'),{subtree:true,childList:true,characterData:true});
-  document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-rs]')) setTimeout(label,0); });
   label(); if($('page')) new MutationObserver(label).observe($('page'),{childList:true});
 
 // «الإعدادات» (his asks Dec 22: «خلي زرار المزيد ده الإعدادات مرة واحدة وفيها كل خانة»; Dec 25: «أعد تنظيم الإعدادات. وأيقونات ملونة»):

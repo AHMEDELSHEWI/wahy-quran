@@ -7,14 +7,16 @@ window.Kull=(()=>{ 'use strict';
 const B=window.MusahhihLib||null, APP=!!(B&&typeof B.allSet==='function'), $=i=>document.getElementById(i);
 const AR=n=>String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]), GB=b=>{ const g=b/1e9; return g>=1?AR(g>=100?Math.round(g):g.toFixed(1)).replace('.','٫')+' غيغابايت':AR(Math.max(b>0?1:0,Math.round(b/1e6)))+' ميغابايت'; };
 const K='mus.kull', get=()=>{ try{ return JSON.parse(localStorage.getItem(K))||{}; }catch(e){ return {}; } }, put=v=>{ try{ localStorage.setItem(K,JSON.stringify(v)); }catch(e){} };
-const NAMES=['مصاحف الروايات والقراءات','كتب القراءات والمتشابهات','التلاوات كاملة بالروايات','كتب المشايخ','المكتبة الوقفية'];   // هذا ترتيب التنزيل أيضًا
+const NAMES=['مصاحف الروايات والقراءات','كتب القراءات والمتشابهات','التلاوات كاملة بالروايات','كتب المشايخ','المكتبة الوقفية','طبعات لبيان القراءات'], ED=5;   // هذا ترتيب التنزيل أيضًا
+// the two printed editions are brought only when he ticks them: whoever chose his sections before they had one of their own has them unticked
+function offOf(g){ const o=new Set(g.off||[]); if(!g.e) o.add(ED); return o; }
 const SHEIKHS=/الطريفي|الطيار|بيومي/, V=1;
 const TT=new Map();   // the title of every file or item, for the ones that did not come
-let P=null, off=new Set(get().off||[]), T=0, last='', sure=0, err='';
+let P=null, off=offOf(get()), T=0, last='', sure=0, err='';
 
 // كل قسم: {z حجمه، b المحفوظ منه، L ما يُطلب من التطبيق بترتيبه}
 async function plan(){ const S=NAMES.map(()=>({z:0,n:0,L:[]})), seen=new Set(), its=new Set(), [lib,W,M,KH]=await Promise.all([LibPlan(),Waqf.data(),fetch('data/kull.json?v='+V).then(r=>r.json()),Fawaid.khatmat()]);
-  for(const [mus,g,list] of lib) for(const {id,n,files} of list){ const s=S[mus?0:SHEIKHS.test(g)?3:1];
+  for(const [mus,g,list] of lib) for(const {id,n,files} of list){ const s=S[LibEd(g)?ED:mus?0:SHEIKHS.test(g)?3:1];
     if(id.startsWith('web:')){ const b=window.Ulama&&Ulama.book(id); if(b) TT.set(b.k,n); if(b&&!seen.has(b.k)){ seen.add(b.k); const z=(b.z||0)*1048576; s.L.push({k:b.k,u:b.u,z}); s.z+=z; s.n++; } continue; }
     if(/:/.test(id)) continue; const it=id.split('/')[0]; its.add(it); if(!TT.has(it)) TT.set(it,n); for(const f of files) if(!TT.has(f.key)) TT.set(f.key,n);
     if(!files.length){ if(!seen.has('i:'+it)&&!id.includes('/')){ seen.add('i:'+it); const z=(M.w[it]||0)*1e6; s.L.push({i:it,p:'f',z}); s.z+=z; s.n++; } continue; }   // كتاب لم تُقَس ملفاته: يسأل التطبيق المصدر عنها حين يأتي دوره
@@ -31,10 +33,10 @@ const tay=()=>{ const o={n:0,c:0,b:0,z:0,run:0}; if(!window.LibTay||!LibTay.on()
 
 function start(){ const on=P.map((s,g)=>g).filter(g=>!off.has(g)), L=[], KH=on.includes(2)?P[2].k:[]; for(const g of on){ if(g===2) L.push({g,z:P[2].z,r:KH.map(x=>x.x.m)}); else for(const e of P[g].L) L.push(Object.assign({g},e)); }
   const r=B.allSet(JSON.stringify(L)); if(r!=='ok'){ err=r==='full'?'لا تكفي المساحة الباقية في الهاتف.':'تعذَّر بدء التنزيل. أعد المحاولة.'; draw(); return; }
-  err=''; put({off:[...off],on:1}); for(const x of KH) Rec.add(x.x,x.x.s); if(on.includes(0)) extra(); draw(); }
+  err=''; put({off:[...off],on:1,e:1}); for(const x of KH) Rec.add(x.x,x.x.s); extra(); draw(); }
 // ما يأتي بغير الخدمة: مصاحف التيسير (يزور التطبيق موقع ناشرها كما كان)، ومصحف التجويد بصفحاته
-function extra(){ try{ if(LibTay.on()&&navigator.onLine){ const s=LibTay.stat(); if(LibTay.keys().some(k=>!s[k]||!/done|run/.test(s[k].s))) LibTay.start(); } }catch(e){} const c=navigator.connection; if(!(c&&c.type==='cellular')) try{ $('offTaj').click(); }catch(e){} }
-function stop(){ const R=info().rec; B.allStop(); if(R) for(const m of R.r) Rec.cancel(m); try{ const s=LibTay.stat(); for(const k of LibTay.keys()) if(s[k]&&s[k].s==='run') B.remove(k); }catch(e){} put({off:[...off]}); P.forEach(s=>s.b=0); have(); }
+function extra(){ try{ if(!off.has(ED)&&LibTay.on()&&navigator.onLine){ const s=LibTay.stat(); if(LibTay.keys().some(k=>!s[k]||!/done|run/.test(s[k].s))) LibTay.start(); } }catch(e){} if(off.has(0)) return; const c=navigator.connection; if(!(c&&c.type==='cellular')) try{ $('offTaj').click(); }catch(e){} }
+function stop(){ const R=info().rec; B.allStop(); if(R) for(const m of R.r) Rec.cancel(m); try{ const s=LibTay.stat(); for(const k of LibTay.keys()) if(s[k]&&s[k].s==='run') B.remove(k); }catch(e){} put({off:[...off],e:1}); P.forEach(s=>s.b=0); have(); }
 
 const SAY=I=>I.st==='net'&&I.why==='date'?'تاريخ الهاتف غير صحيح، فاضبطه ليُستأنف التنزيل.':I.st==='net'?'انقطع الاتصال، ويُستأنف التنزيل وحده حين يعود.':I.st==='wifi'?'ينتظر شبكة واي فاي، ويُستأنف وحده.':I.st==='full'?'امتلأت المساحة. احذف ما لا تحتاج إليه، ثم اضغط «متابعة».':I.st==='paused'?'التنزيل متوقف مؤقتًا.':I.st==='stop'?'توقّف التنزيل. اضغط «متابعة».':I.slow&&!(I.cur||[]).length?'يطلب المصدر التمهُّل، ويُستأنف التنزيل وحده بعد قليل.':(I.cur||[]).length?'الآن: '+NAMES[I.cur[0].g!=null?I.cur[0].g:2]+(I.cur[0].g==null&&I.cur[0].n?'، '+I.cur[0].n:'')+'.':'جارٍ التنزيل…';
 const css='#kuD .kr{display:flex;align-items:center;gap:10px;min-height:54px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}#kuD .kr input{width:22px;height:22px;flex:none;accent-color:#0F6B4A}#kuD .kr .n{flex:1;font-weight:700;color:#1d3b28}#kuD .kr .n small{display:block;font-weight:400;font-size:14px;color:#51685a}#kuD .kr .z{font-size:15px;color:#1f5f35;white-space:nowrap}'
@@ -48,7 +50,7 @@ function lost(){ const o=[], K=[]; P.forEach((s,g)=>{ if(g===2||off.has(g)) retu
   let st={}; try{ st=JSON.parse(B.status(JSON.stringify(K.map(x=>x[0])))); }catch(x){ return []; } const had=new Set(); for(const [k,e] of K) if(!had.has(k)&&!(st[k]&&st[k].s==='done')){ had.add(k); o.push(e); } return o; }
 const ttl=e=>TT.get(e.k)||(e.i&&e.n?TT.get(e.i+'/'+e.n.replace(/\.pdf$/i,'').toLowerCase()):'')||TT.get(e.i)||e.n||'';
 const TRY=3, DAY=72e6;
-async function again(){ const g=get(), I=info(); if(!APP||!g.on||I.on||!I.gone||(g.r||0)>=TRY||Date.now()-(g.rt||0)<DAY||!navigator.onLine) return false; if(g.off) off=new Set(g.off); try{ if(!P) P=await plan(); }catch(e){ return false; }
+async function again(){ const g=get(), I=info(); if(!APP||!g.on||I.on||!I.gone||(g.r||0)>=TRY||Date.now()-(g.rt||0)<DAY||!navigator.onLine) return false; if(g.off) off=offOf(g); try{ if(!P) P=await plan(); }catch(e){ return false; }
   const L=lost(); if(!L.length||L.length!==I.gone) return false; put({...g,r:(g.r||0)+1,rt:Date.now()}); return B.allSet(JSON.stringify(L))==='ok'; }
 const NF=n=>n===1?'ملف واحد':n===2?'ملفين':AR(n)+(n%100>=3&&n%100<=10?' ملفات':' ملفًا');
 function GONE(I){ if(!I.gone) return ''; const n=I.gone, more=(get().r||0)<TRY, it=n===1?'محاولته':n===2?'محاولتهما':'محاولتها'; let nm=''; if(!I.on&&n<=6){ const L=lost(); if(L.length===n) nm=': '+L.map(e=>'«'+esc(ttl(e))+'»').join('، '); }
@@ -60,13 +62,13 @@ function draw(){ const d=$('kuD'); if(!d) return; let h=''; const set=x=>{ if(x!
   if(!B){ set('<div class="ks">الحفظ على الجهاز كاملًا يعمل في تطبيق أندرويد وحده، لأن المتصفح لا يسمح بحفظ ملفات الكتب من مصادرها.</div><div class="kb"><button type="button" class="p" data-a="app">افتح التطبيق</button></div>'); return; }
   if(!P){ set('<div class="ks">'+(err||'جارٍ حساب الأحجام…')+'</div>'+(err?'<div class="kb">'+btn('re','أعد المحاولة','p')+'</div>':'')); return; }
   const I=APP?info():{free:+B.free(),keep:1073741824,sec:[]}, t=tay(), on=I.on&&I.st!=='idle';
-  if(on){ const sec=(I.sec||[]).concat(I.rec?[I.rec]:[]).sort((a,b)=>a.g-b.g); if(sec[0]&&sec[0].g===0){ sec[0]=Object.assign({},sec[0]); sec[0].z+=t.z; sec[0].b+=t.b; } const z=sec.reduce((s,x)=>s+x.z,0), b=Math.min(z,sec.reduce((s,x)=>s+x.b,0)), pc=z?100*b/z:0, held=/paused|full|stop/.test(I.st);
+  if(on){ const sec=(I.sec||[]).concat(I.rec?[I.rec]:[]).sort((a,b)=>a.g-b.g); if(!off.has(ED)&&t.z){ const i=sec.findIndex(x=>x.g===ED); if(i<0) sec.push({g:ED,z:t.z,b:t.b,n:0,c:0}); else sec[i]=Object.assign({},sec[i],{z:sec[i].z+t.z,b:sec[i].b+t.b}); } const z=sec.reduce((s,x)=>s+x.z,0), b=Math.min(z,sec.reduce((s,x)=>s+x.b,0)), pc=z?100*b/z:0, held=/paused|full|stop/.test(I.st);
     h='<div class="kt">'+AR(pc>=100?'99':pc<10?pc.toFixed(1):Math.floor(pc)).replace('.','٫')+'٪، '+GB(b)+' من '+GB(z)+'</div><div class="kp"><i style="width:'+pc.toFixed(2)+'%"></i></div><div class="ks">'+SAY(I)+'</div>'
      +sec.map(x=>'<div class="kr"><span class="n">'+NAMES[x.g]+'</span><span class="z">'+(x.b>=x.z&&x.z&&x.c>=x.n?'✓ محفوظة':GB(Math.min(x.b,x.z))+' من '+GB(x.z))+'</span></div>').join('')
      +'<div class="ks kn">يستمر التنزيل بعد إغلاق البرنامج، وبشبكة واي فاي وحدها. الفارغ في الهاتف: '+GB(Math.max(0,I.free))+'.'+'</div>'+GONE(I)
      +'<div class="kb">'+(held?btn('go','متابعة','p'):btn('pz','إيقاف مؤقت'))+btn('off',sure?'نعم، ألغِ الباقي':'إلغاء',sure?'r':'')+'</div>'; set(h); return; }
-  const left=P.map(s=>Math.max(0,s.z-(s.b||0))), need=left.reduce((s,x,g)=>s+(off.has(g)?0:x),0), room=I.free-(I.keep||0), all=P.every((s,g)=>left[g]<5e6), miss=APP?GONE(I):'';
-  h=P.map((s,g)=>'<label class="kr"><input type="checkbox" data-g="'+g+'"'+(off.has(g)?'':' checked')+'><span class="n">'+NAMES[g]+'<small>'+(g===0?AR(s.n)+' مصحفًا'+(t.n?'، ومصاحف التيسير (لا يُعرف حجمها قبل تنزيلها)':''):g===2?cnt(s.n,2)+' كاملة':cnt(s.n,g))+'</small></span><span class="z">'+(left[g]<5e6&&s.b?'✓ محفوظة':GB(s.b?left[g]:s.z))+'</span></label>').join('')
+  const left=P.map(s=>Math.max(0,s.z-(s.b||0))), need=left.reduce((s,x,g)=>s+(off.has(g)?0:x),0), room=I.free-(I.keep||0), all=off.size<P.length&&P.every((s,g)=>off.has(g)||left[g]<5e6), miss=APP?GONE(I):'';
+  h=P.map((s,g)=>'<label class="kr"><input type="checkbox" data-g="'+g+'"'+(off.has(g)?'':' checked')+'><span class="n">'+NAMES[g]+'<small>'+(g===0?AR(s.n)+' مصحفًا':g===ED?'للمقارنة وأهل الاختصاص':g===2?cnt(s.n,2)+' كاملة':cnt(s.n,g))+'</small></span><span class="z">'+(left[g]<5e6&&s.b?'✓ محفوظة':GB(s.b?left[g]:s.z))+'</span></label>').join('')
    +'<div class="ks"><b>المطلوب '+GB(need)+'</b>، والفارغ في الهاتف '+(I.free>=0?GB(I.free):'غير معروف')+'.</div>'
    +(I.free>=0&&need>room?'<div class="kw">لا تتسع المساحة للكل. يبدأ التنزيل بهذا الترتيب، ويقف حين لا يبقى في الهاتف إلا غيغابايت واحد. ولك أن تلغي تحديد ما لا تريد.</div>':'')
    +(off.has(2)?'':'<div class="kn">'+Fawaid.NOFULL+'</div>')+(err?'<div class="kw">'+err+'</div>':'')
@@ -86,5 +88,5 @@ let rw=['',0]; function row(){ if(!APP) return ''; if(Date.now()-rw[1]>15000){ l
 function wipe(){ if(APP) try{ B.allWaqf(true); }catch(e){} rw=['',0]; }
 document.addEventListener('click',async e=>{ const b=e.target.closest&&e.target.closest('[data-kdel]'); if(b&&await Ask('هل تريد حذف كل كتب المكتبة الوقفية المحفوظة من جهازك؟',{yes:'نعم، احذفها',red:1})) { wipe(); b.closest('.it').remove(); } });
 if(/[?&]kull=1/.test(location.search)){ const t=setInterval(()=>{ if(!window.LibPlan||!window.Fawaid||!window.Waqf||!$('dmD')) return; clearInterval(t); open(); },250); }
-else if(APP&&get().on) setTimeout(()=>{ const I=info(); if(!I.on&&I.gone&&window.LibPlan&&window.Fawaid&&window.Waqf) again(); if(I.on&&I.st!=='idle'&&I.st!=='paused'&&!off.has(0)) extra(); },25000);
+else if(APP&&get().on) setTimeout(()=>{ const I=info(); if(!I.on&&I.gone&&window.LibPlan&&window.Fawaid&&window.Waqf) again(); if(I.on&&I.st!=='idle'&&I.st!=='paused') extra(); },25000);
 return {APP,open,row,wipe,plan,_:{info,P:()=>P,again,lost}}; })();

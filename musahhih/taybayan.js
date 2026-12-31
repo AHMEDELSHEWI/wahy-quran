@@ -42,10 +42,10 @@ function about(k){ const t=window.RiwPage&&RiwPage.tay(k), f=t&&T[t.key]; if(!f|
   const chosen=[], other=[]; for(const id of rows){ const v=ch[id], n=v&&wname(k,id,v); if(!n||!f.ok[id]) continue; (f.ok[id].includes(v)?chosen:other).push(n); }
   // where the file's own wajh is said in one word for several (Hafs, Shu'ba: the length of the munfasil is the reader's), the one he chose is said
   const w=f.w==='مد المنفصل'?(chosen[0]||'مد المنفصل'):f.w; const line=(inM?'قراءة '+N[k][1]:rw(k))+'، '+f.q+(w?'، ب'+w:'');
-  let no=''; if(inM) no='المتن رواية '+N[f.t][0]+'. أما رواية '+N[k][0]+' فلا يوجد لها مصحف مستقل، وهي في هامش هذا المصحف.';
-  if(other.length) no+=(no?' ':'')+'لا يوجد مصحف من التيسير ب'+other.join(' و')+'.';
+  let no=''; if(inM) no='المتن رواية '+N[f.t][0]+'. أما رواية '+N[k][0]+' فلا توجد لها طبعة مستقلة، وهي في هامش هذه الطبعة.';
+  if(other.length) no+=(no?' ':'')+'لا توجد طبعة من التيسير ب'+other.join(' و')+'.';
   // the same in one line, for a screen where the whole line would make the page smaller
-  const short=(inM?N[k][1]:N[k][0]||N[k][1])+'، '+f.q.replace(/^من طريق /,'')+(w?'، '+w:'')+(!inM&&f.m?'، وفي هامشه '+N[f.m][0]:''), sno=other.length?'لا مصحف له ب'+other.join(' و'):inM?N[k][0]+' في هامش هذا المصحف':'';
+  const short=(inM?N[k][1]:N[k][0]||N[k][1])+'، '+f.q.replace(/^من طريق /,'')+(w?'، '+w:'')+(!inM&&f.m?'، وفي هامشه '+N[f.m][0]:''), sno=other.length?'لا طبعة له ب'+other.join(' و'):inM?N[k][0]+' في هامش هذه الطبعة':'';
   return {key:t.key,line,no,short,sno,margin:inM,none:other.length>0,also:!inM&&f.m?'وفي هامشه رواية '+N[f.m][0]+'.':''}; }
 
 // ---- the leaves before al-Fatiha ----
@@ -76,13 +76,14 @@ async function learn(k,doc){ try{ if(!doc||!wants(k)) return false; TRIED.add(k)
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 /* the line under the page: s = {taysir, k, p (≤ 0 a front leaf), wait (the file is not here: nothing is shown under it), damra: the name of Sheikh Damra's volume, back: the page he came from} */
 const two=(f,q)=>'<span class="f">'+f+'</span><span class="s">'+q+'</span>';
-function cap(s){ if(s.damra) return two('<b>مصحف الشيخ ضمرة</b>، '+esc(s.damra),'<b>ضمرة</b>: '+esc(s.damra)); const a=about(s.k); if(!a) return '';
-  if(s.p<1){ const x=at(a.key,s.p), t=RiwPage.tay(s.k); return '<b>'+esc(x?SEC[x[1]]:'مقدمة المصحف')+'</b>، مصحف التيسير: '+esc(t.title)+(s.back?' <button type="button" data-tb="1">ارجع إلى صفحة '+AR(s.back)+'</button>':''); }
-  return two('<b>مصحف التيسير</b>، '+esc(a.line)+'.'+(a.no?'<i>'+esc(a.no)+'</i>':a.also?' '+esc(a.also):''),(a.sno?'<i>'+esc(a.sno)+'</i> · ':'')+'<b>التيسير</b>: '+esc(a.short)); }
+const GO=' <button type="button" data-em="1">اعرض مصحف المدينة</button>';   // his way back to the mushaf, always under the page of an edition
+function cap(s){ if(s.damra) return two('<b>طبعة الشيخ توفيق ضمرة</b>، '+esc(s.damra)+GO,GO+' <b>طبعة الشيخ توفيق ضمرة</b>'); const a=about(s.k); if(!a) return '';
+  if(s.p<1){ const x=at(a.key,s.p), t=RiwPage.tay(s.k); return '<b>'+esc(x?SEC[x[1]]:'مقدمة المصحف')+'</b>، طبعة التيسير: '+esc(t.title)+(s.back?' <button type="button" data-tb="1">ارجع إلى صفحة '+AR(s.back)+'</button>':'')+GO; }
+  return two('<b>طبعة التيسير</b>، '+esc(a.line)+'.'+(a.no?'<i>'+esc(a.no)+'</i>':a.also?' '+esc(a.also):'')+GO,GO+' '+(a.sno?'<i>'+esc(a.sno)+'</i> · ':'')+'<b>طبعة التيسير</b>: '+esc(a.short)); }
 const introAt=k=>{ const L=front(k), i=L.findIndex(x=>x[1]==='intro'); return L.length-(i<0?0:i); };   // how many leaves back from al-Fatiha the introduction stands
 const css=document.createElement('style'); css.textContent=`
 .imgwrap{position:relative}.tcap{position:absolute;left:0;right:0;top:100%;padding:3px 10px 0;direction:rtl;text-align:center;font-size:12.5px;line-height:1.5;color:#46584d;pointer-events:none;box-sizing:border-box}
-.tcap b{color:#17603a;font-weight:700}.tcap i{display:block;font-style:normal;color:#a3261b}.tcap button{pointer-events:auto;margin:2px 4px 0;padding:3px 12px;min-height:32px;border:1px solid #2e9e4a;border-radius:16px;background:#fff;color:#17603a;font:inherit;font-weight:700}
+.tcap b{color:#17603a;font-weight:700}.tcap i{display:block;font-style:normal;color:#a3261b}.tcap button{pointer-events:auto;margin:2px 4px 0;padding:3px 12px;min-height:32px;border:1px solid #2e9e4a;border-radius:16px;background:#fff;color:#17603a;font:inherit;font-weight:700}.tcap button[data-em]{min-height:28px;padding:1px 12px;margin:0 4px;white-space:nowrap}
 .tcap .s{display:none}.tcap.slim{padding-top:1px;font-size:11.5px}.tcap.slim .f{display:none}.tcap.slim .s{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tcap.slim .s i{display:inline}
 .tayi{font-size:14px;line-height:1.5;color:#1d2b24}.tayi i{display:block;font-style:normal;color:#a3261b}
 .tayw{height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px;box-sizing:border-box;direction:rtl;text-align:center}.tayw h3{margin:0;font-size:20px;line-height:1.6;color:#17603a}.tayw .tayi{font-size:15.5px;line-height:1.7}
