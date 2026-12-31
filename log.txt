@@ -1,0 +1,48 @@
+ok   warsh page {"id":"dock","box":[0,722,384,785],"over":[],"cut":[],"wrong":[]}
+ok   warsh mushaf {"id":"musD","box":[0,183,384,785],"over":[],"cut":[],"wrong":[]}
+ok   warsh awjuh {"id":"musD","box":[0,249,384,785],"over":[],"cut":[],"wrong":[]}
+ok   warsh awjuh open {"id":"musD","box":[0,8,384,785],"over":["musD +114"],"cut":[],"wrong":[]}
+ok   warsh word {"id":"wd","box":[0,8,384,785],"over":["wd +830"],"cut":[],"wrong":[]}
+ok   warsh word tab0 {"id":"wd","box":[0,8,384,785],"over":["wd +830"],"cut":[],"wrong":[]}
+FAIL warsh word tab1 {"id":"wd","box":[0,8,384,785],"over":["wd +257","side tsp cutp +29"],"cut":[],"wrong":[]}
+ok   warsh word tab2 {"id":"wd","box":[0,8,384,785],"over":["wd +1469"],"cut":[],"wrong":[]}
+ok   warsh word tab3 {"id":"wd","box":[0,24,384,785],"over":[],"cut":[],"wrong":[]}
+ok   warsh word tab4 {"id":"wd","box":[0,8,384,785],"over":["wd +1692"],"cut":[],"wrong":[]}
+ok   warsh word tab5 {"id":"wd","box":[0,8,384,785],"over":["wd +1081"],"cut":[],"wrong":[]}
+ok   warsh word tab6 {"id":"wd","box":[0,8,384,785],"over":["wd +917"],"cut":[],"wrong":[]}
+FAIL warsh word tab7 {"id":"wd","box":[0,8,384,785],"over":["wd +82","side tsp cutp wait note w +4"],"cut":[],"wrong":[]}
+ok   warsh word tab8 {"id":"wd","box":[0,8,384,785],"over":["wd +1677"],"cut":[],"wrong":[]}
+ok   qalun page {"id":"dock","box":[0,722,384,785],"over":[],"cut":[],"wrong":[]}
+ok   qalun mushaf {"id":"musD","box":[0,183,384,785],"over":[],"cut":[],"wrong":[]}
+ok   qalun awjuh {"id":"musD","box":[0,424,384,785],"over":[],"cut":[],"wrong":[]}
+ok   qalun awjuh open {"id":"musD","box":[0,250,384,785],"over":[],"cut":[],"wrong":[]}
+ok   qalun word {"id":"wd","box":[0,8,384,785],"over":["wd +830"],"cut":[],"wrong":[]}
+ok   qalun word tab0 {"id":"wd","box":[0,8,384,785],"over":["wd +830"],"cut":[],"wrong":[]}
+FAIL qalun word tab1 {"id":"wd","box":[0,8,384,785],"over":["wd +257","side tsp cutp +29"],"cut":[],"wrong":[]}
+ok   qalun word tab2 {"id":"wd","box":[0,8,384,785],"over":["wd +1469"],"cut":[],"wrong":[]}
+ok   qalun word tab3 {"id":"wd","box":[0,24,384,785],"over":[],"cut":[],"wrong":[]}
+ok   qalun word tab4 {"id":"wd","box":[0,8,384,785],"over":["wd +1692"],"cut":[],"wrong":[]}
+ok   qalun word tab5 {"id":"wd","box":[0,8,384,785],"over":["wd +1081"],"cut":[],"wrong":[]}
+ok   qalun word tab6 {"id":"wd","box":[0,8,384,785],"over":["wd +917"],"cut":[],"wrong":[]}
+FAIL qalun word tab7 {"id":"wd","box":[0,8,384,785],"over":["wd +51","side tsp cutp +30"],"cut":[],"wrong":[]}
+ok   qalun word tab8 {"id":"wd","box":[0,8,384,785],"over":["wd +1677"],"cut":[],"wrong":[]}
+ok   khalaf_an_hamza page {"id":"dock","box":[0,722,384,785],"over":[],"cut":[],"wrong":[]}
+ok   khalaf_an_hamza mushaf {"id":"musD","box":[0,183,384,785],"over":[],"cut":[],"wrong":[]}
+ok   khalaf_an_hamza awjuh {"id":"musD","box":[0,478,384,785],"over":[],"cut":[],"wrong":[]}
+ok   khalaf_an_hamza awjuh open {"id":"musD","box":[0,217,384,785],"over":[],"cut":[],"wrong":[]}
+ok   khalaf_an_hamza word {"id":"wd","box":[0,8,384,785],"over":["wd +799"],"cut":[],"wrong":[]}
+ok   khalaf_an_hamza word tab0 {"id":"wd","box":[0,8,384,785],"over":["wd +799"],"cut":[],"wrong":[]}
+FAIL khalaf_an_hamza word tab1 {"id":"wd","box":[0,8,384,785],"over":["wd +226","side tsp cutp +29"],"cut":[],"wrong":[]}
+ok   khalaf_an_hamza word tab2 {"id":"wd","box":[0,8,384,785],"over":["wd +1437"],"cut":[],"wrong":[]}
+ok   khalaf_an_hamza word tab3 {"id":"wd","box":[0,55,384,785],"over":[],"cut":[],"wrong":[]}
+ok   khalaf_an_hamza word tab4 {"id":"wd","box":[0,8,384,785],"over":["wd +1584"],"cut":[],"wrong":[]}
+ok   khalaf_an_hamza word tab5 {"id":"wd","box":[0,8,384,785],"over":["wd +1050"],"cut":[],"wrong":[]}
+ok   khalaf_an_hamza word tab6 {"id":"wd","box":[0,8,384,785],"over":["wd +886"],"cut":[],"wrong":[]}
+FAIL khalaf_an_hamza word tab7 {"id":"wd","box":[0,8,384,785],"over":["wd +20","side tsp cutp +30"],"cut":[],"wrong":[]}
+ok   khalaf_an_hamza word tab8 {"id":"wd","box":[0,8,384,785],"over":["wd +1475"],"cut":[],"wrong":[]}
+ok   warsh errors {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   qiraat {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+misses 0
+asked quranenc 0
+errors: none
+FAILED: 6 of 44
