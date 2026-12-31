@@ -1,0 +1,26 @@
+cors range 
+  502 https://archive.org/cors/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf acao=null exp=null ah=null ar=null cl=null cr=null
+cors options 
+  204 https://archive.org/cors/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf acao=* exp=null ah=Accept-Encoding,Accept-Language,Authorization,Baggage,Cache-Control,Content-Length,Content-Range,DNT,Pragma,Range,Sentry-Trace,X-Requested-With ar=null cl=null cr=null
+download range 
+  302 https://archive.org/download/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf acao=null exp=null ah=null ar=bytes cl=null cr=null
+  206 https://ia601009.us.archive.org/32/items/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf acao=null exp=null ah=null ar=null cl=1024 cr=bytes 0-1023/12987879
+download options 
+  302 https://archive.org/download/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf acao=null exp=null ah=null ar=bytes cl=null cr=null
+  405 https://ia601009.us.archive.org/32/items/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf acao=null exp=null ah=null ar=null cl=null cr=null
+known book cors 
+  200 https://archive.org/cors/quran-tafsir-baghawi-pdf/tafsir-baghawi-02.pdf acao=https://ahmedelshewi.github.io exp=null ah=Accept-Encoding,Accept-Language,Authorization,Baggage,Cache-Control,Content-Length,Content-Range,DNT,Pragma,Range,Sentry-Trace,X-Requested-With ar=null cl=7755921 cr=null
+dn710100.ca.archive.org/0 
+  206 https://dn710100.ca.archive.org/0/items/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf acao=null exp=null ah=null ar=null cl=1024 cr=bytes 0-1023/12987879
+ia601009.us.archive.org/32 
+  206 https://ia601009.us.archive.org/32/items/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf acao=null exp=null ah=null ar=null cl=1024 cr=bytes 0-1023/12987879
+ia801009.us.archive.org/32 
+  206 https://ia801009.us.archive.org/32/items/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf acao=null exp=null ah=null ar=null cl=1024 cr=bytes 0-1023/12987879
+https://archive.org/cors/quran-tafsir-baghawi-pdf/tafsir-baghawi-02.pdf 0 200 7755921 https://archive.org/cors/quran-tafsir-baghawi-pdf/tafsir-baghawi-02.pdf
+https://archive.org/cors/quran-tafsir-baghawi-pdf/tafsir-baghawi-02.pdf 1 206 1024 https://archive.org/cors/quran-tafsir-baghawi-pdf/tafsir-baghawi-02.pdf
+https://archive.org/cors/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf 0 ERR Failed to fetch
+https://archive.org/cors/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf 1 ERR Failed to fetch
+https://dn710100.ca.archive.org/0/items/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf 0 ERR Failed to fetch
+https://dn710100.ca.archive.org/0/items/menhagmuslim-book-22697-0e852aad05eb/vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf 1 ERR Failed to fetch
+https://archive.org/metadata/menhagmuslim-book-22697-0e852aad05eb 0 200 8032 https://archive.org/metadata/menhagmuslim-book-22697-0e852aad05eb
+https://archive.org/metadata/menhagmuslim-book-22697-0e852aad05eb 1 200 8032 https://archive.org/metadata/menhagmuslim-book-22697-0e852aad05eb
