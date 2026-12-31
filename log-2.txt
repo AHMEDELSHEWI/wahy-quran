@@ -1,0 +1,7 @@
+husary-duri:12 3049 0.057
+saltani-durikisai:36 880 0.043
+saber-duri:78 277 0.014
+sufi-hafs:79 224 0.008
+husary-warsh:90 173 0.022
+saber-hafs:92 122 0.003
+husary-warsh:91 128 0.008
