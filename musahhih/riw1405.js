@@ -120,6 +120,20 @@
   // the number that ayah a of surah s (Hafs's count) has in the rawi's count: the one that ends with it, or the one it runs into; 0 where the rawi counts as Hafs
   R.num=(s,a)=>{ const c=k(), D=c&&OPEN[c]&&OPEN[c].D; if(!D||!D.N) return 0; const e=D.num||(D.num={}); if(!e[s]){ const l=e[s]=[]; for(const x in D.N) if(D.N[x]===0){ const q=x.split(':'); if(+q[0]===s) l.push([+q[1],-1]); } for(const x in D.E){ const q=x.split(':'); if(+q[0]===s) l.push([+q[1],1]); } }
     let n=a; for(const [b,d] of e[s]) if(d>0?b<=a:b<a) n+=d; return Math.max(1,n); };
+  /* A page whose picture is not on the phone, without a line, is written as text, and in the rawi's own words, the same that its picture has: never in Hafs's (Dec 31 2026).
+     R.text() brings what that needs, his words and the text of the borrowed ones (data/riw1405/gtxt.json, made by mushaf1405-riwaya/text/mk.js); R.texted() says that it is here.
+     R.say(s,a,w) is the word there: null as Hafs has it, {gone}, or {t, fam, html (signs laid over it), red}, and R.end(s,a,w) the number of the ayah that ends after it, 0 for none */
+  R.files=()=>[...new Set(Object.values(LIST).flatMap(c=>[c.font,...(c.ways?c.ways.map(w=>c.data(w)):[c.data])]))];   // what each riwaya has of its own
+  let GT=null; R.text=async()=>{ const c=k(); if(!c) return; await open(c); if(!GT){ const r=await fetch('data/riw1405/gtxt.json?v=1'); if(!r.ok) throw new Error('http '+r.status); GT=await r.json(); } };
+  const dat=()=>{ const c=k(), e=c&&OPEN[c]; return e&&e.D&&e.v?e.D:null; }; R.texted=()=>!!(GT&&dat());
+  const laid=(e,fam)=>{ const W=e.x[1]-e.x[0], T=(t,x,y,s)=>'<text x="'+(x/s).toFixed(3)+'em" y="'+(y/s).toFixed(3)+'em" direction="rtl" text-anchor="start" font-size="'+s+'em">'+t+'</text>';
+    return '<svg aria-hidden="true" style="font-family:\''+fam+'\';width:'+W.toFixed(2)+'em;height:1em;overflow:visible;vertical-align:baseline;fill:currentColor">'+T(e.k||e.t,W,1,1)+e.o.map(([t,dx,dy,s])=>T(t,W+dx,1+dy,s)).join('')+'</svg>'; };
+  const SAKT='578,33';   // the small sin over «مَنۡۜ رَاقٖ», which Khalaf's page puts on every word he stops at
+  R.say=(s,a,w)=>{ const D=dat(), key=s+':'+a+':'+w, e=D&&D.words[key], X=D&&D.X&&D.X[key]; const sk=Array.isArray(X)&&String(X)===SAKT?'\u06DC':''; if(!e) return sk?{add:sk,red:false}:null; if(e.gone) return {gone:1}; const fam=e.g?'KFGQPC Local':LIST[k().split('-')[0]].family, t=e.t||e.g&&(GT[e.g[0]]||{})[e.g[1]]; if(!t) return {none:1};
+    return {t:t+sk,fam,html:e.o?laid(e,fam):'',red:e.red!==0}; };
+  R.end=(s,a,w,last)=>{ const D=dat(), E=D&&D.E||{}, N=D&&D.N||{}; if(!D||!D.N||!Object.keys(N).length) return last?a:0; const key=s+':'+a; if(!E[key+':'+w]&&!(last&&N[key]!==0)) return 0;
+    let L=D.ends||(D.ends={}); if(!L[s]){ L[s]=[]; for(const x in E){ const q=x.split(':'); if(+q[0]===s) L[s].push([+q[1],+q[2],1]); } for(const x in N) if(N[x]===0){ const q=x.split(':'); if(+q[0]===s) L[s].push([+q[1],1e4,-1]); } }
+    let n=a; const here=E[key+':'+w]?w:1e4; if(here<1e4) n--; for(const [b,v,d] of L[s]) if(b<a||b===a&&v<=here&&d>0) n+=d; return here<1e4?n:n; };
   // a word that the rawi has otherwise than Hafs, written in his own font (the word sheets, whose books follow Hafs): '' where the two agree
   R.word=(s,a,w)=>{ const c=k(), e=c&&OPEN[c]&&OPEN[c].D&&OPEN[c].D.words[s+':'+a+':'+w]; if(e&&e.o&&e.red!==0){ const f="font-family:'"+LIST[c.split('-')[0]].family+"'", W=e.x[1]-e.x[0], T=(t,x,y,s)=>'<text x="'+(x/s).toFixed(3)+'em" y="'+(y/s).toFixed(3)+'em" direction="rtl" text-anchor="start" font-size="'+s+'em">'+t+'</text>';
       return '<svg aria-hidden="true" style="'+f+';width:'+W.toFixed(2)+'em;height:1em;overflow:visible;vertical-align:baseline;fill:currentColor">'+T(e.k,W,1,1)+e.o.map(([t,dx,dy,s])=>T(t,W+dx,1+dy,s)).join('')+'</svg>'; }
