@@ -1,0 +1,6 @@
+process.env.CORE=process.env.CORE||'/home/claude/tl/core2.js'; const S=require('./score.js');
+(async()=>{ await S.ready(); const L=S.load().filter(x=>x.page&&x.w.length); const other=[],part={}; let k=7; const rnd=()=>(k=(k*48271)%2147483647)/2147483647;
+ for(const x of L){ S.riw(x.riw||'hafs'); for(let t=0;t<4;t++){ const p=t===0?Math.min(603,x.page+3):1+Math.floor(rnd()*604); if(Math.abs(p-x.page)<=1) continue; const F=S.mk(); for(const [,,q] of x.w) F.hear([...q],p); for(const z of [p-1,p,p+1]) if(z>0&&z<605&&z!==x.page) other.push([S.cover(F,z).c,x.id,z]); }
+  if(/hus|shu|min/i.test(x.id)&&S){ const c0=(()=>{ const F=S.mk(); for(const [,,q] of x.w) F.hear([...q],x.page); return S.cover(F,x.page).c; })(); if(c0<0.95) continue; for(const f of [.5,.7,.8,.9]){ const F=S.mk(), T=x.w[x.w.length-1][1]*f; for(const [a,b,q] of x.w) if(b<=T+4) F.hear([...q],x.page); (part[f]=part[f]||[]).push(S.cover(F,x.page).c); } } }
+ other.sort((a,b)=>b[0]-a[0]); console.log('other pages',other.length,'top',other.slice(0,12).map(x=>x[0].toFixed(2)+' '+x[1]+'→'+x[2]).join(' | ')); for(const c of [.05,.1,.2,.3]) console.log('>='+c,other.filter(x=>x[0]>=c).length);
+ for(const f in part){ const v=part[f].sort((a,b)=>a-b); console.log('read',f,'n',v.length,'min',v[0].toFixed(2),'med',v[v.length>>1].toFixed(2),'max',v[v.length-1].toFixed(2)); } })();

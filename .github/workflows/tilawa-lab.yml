@@ -1,0 +1,24 @@
+name: tilawa-lab
+on: { push: { branches: [ lab-tilawa ] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 26
+    strategy: { fail-fast: false, matrix: { j: [ { n: scr, c: "WH=384x785 node til-lab/scr.js" }, { n: last, c: "PORT=9341 NAME=ses WHO=Saood_ash-Shuraym_128kbps TEMPO=2 node til-lab/ses.js; node til-lab/upg.js" } ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache@v4
+        with: { path: engine-lab/cache, key: "tilawa-${{ matrix.j.n }}-${{ github.sha }}", restore-keys: "tilawa-${{ matrix.j.n }}-" }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1
+          mkdir -p out /tmp/old; git fetch -q --depth 1 origin c9c4c011d15568c94620a22b8b1bfbef1c77aea0 && git archive c9c4c011d15568c94620a22b8b1bfbef1c77aea0 musahhih | tar x -C /tmp/old; mkdir -p /tmp/old/assets; ln -s $PWD/assets/mushaf_pages /tmp/old/assets/mushaf_pages
+          timeout 1380 bash -c "$C" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; tail -c 3000 out/log.txt
+          cd out && P=$(ls *.jpg *.png *.img 2>/dev/null || true); if [ -n "$P" ]; then tar czf /tmp/p.tgz $P && openssl smime -encrypt -binary -aes-256-cbc -outform DER -in /tmp/p.tgz -out pics.enc ../til-lab/lab.crt; rm -f $P; fi
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "tilawa-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-tilawa-${{ matrix.j.n }}
