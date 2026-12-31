@@ -1,0 +1,4 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+45:32 damra cpu 50% base page seen ms 3188 ready for a touch ms 3244 scripts done ms 1190 heap MB 56.7 process MB 208 scripts 77 KB 2575 [[3188,3288],[3606,3707],[3008,3207],[3091,3199],[2991,3192],[3193,3244]]
+45:32 damra cpu 50% now page seen ms 1217 ready for a touch ms 3596 scripts done ms 3293 heap MB 62.7 process MB 204 scripts 71 KB 2396 [[1195,3291],[1295,3999],[1217,3393],[1220,3401],[1210,4193],[1212,3596]]
