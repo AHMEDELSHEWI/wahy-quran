@@ -1,0 +1,117 @@
+
+===== hafs talqin
+  ok   turn 1 
+state {
+  wait: { from: 5241, ai: 5241 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5241, w: 0 }
+} أعِد ما سمعت
+after the wrong ayah {
+  wait: { from: 5241, ai: 5241 },
+  MODE: 'talqin',
+  talking: 1,
+  tries: 1,
+  bowed: false,
+  place: { ai: 5241, w: 0 }
+}
+  ok   still asked for 67:1 
+  ok   and prompted in 67:1 {"t":47336,"e":"prompt","ai":5241,"w":0,"w1":1,"q":3040,"ok":true,"x":{"t0":0.54,"t1":3.52}}
+  ok   on to 67:2 
+  ok   prompted after the half 
+  ok   at 67:2 word 5 {"t":92035,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2016,"ok":true,"x":{"t0":9.02,"t1":13}}
+{
+  wait: { from: 5242, ai: 5242 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5242, w: 0 }
+}
+  ok   on to 67:3 
+silence for 40 s {
+  wait: null,
+  MODE: 'talqin',
+  talking: 1,
+  tries: 2,
+  bowed: false,
+  place: { ai: 5243, w: 0 }
+}
+errs {"67:3":[],"67:1":[],"67:2":[]}
+reds []
+  ok   text shown again 
+  ok   nothing memorised 
+  ok   bar gone 
+{"t":9951,"e":"sound","x":"67:1","t0":0,"t1":null}
+{"t":25115,"e":"said","ok":true}
+{"t":25752,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":47336,"e":"prompt","ai":5241,"w":0,"w1":1,"q":3040,"ok":true,"x":{"t0":0.54,"t1":3.52}}
+{"t":47336,"e":"sound","x":"67:1","t0":0.54,"t1":3.52}
+{"t":50376,"e":"said","ok":true}
+{"t":51012,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":61332,"e":"sound","x":"67:2","t0":0,"t1":null}
+{"t":83649,"e":"said","ok":true}
+{"t":84207,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":92035,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2016,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":92036,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":92062,"e":"ME press again while he speaks"}
+{"t":92076,"e":"said","ok":null}
+{"t":92119,"e":"sound","x":"67:2","t0":0,"t1":null}
+{"t":114462,"e":"said","ok":true}
+{"t":115088,"e":"ME says","k":"67:2","a":null,"b":null}
+{"t":128610,"e":"sound","x":"67:3","t0":0,"t1":null}
+{"t":160979,"e":"said","ok":true}
+{"t":164035,"e":"prompt","ai":5243,"w":0,"w1":3,"q":3054,"ok":true,"x":{"t0":0.26,"t1":7.46}}
+{"t":164036,"e":"sound","x":"67:3","t0":0.26,"t1":7.46}
+{"t":171316,"e":"said","ok":true}
+{"t":174735,"e":"prompt","ai":5243,"w":0,"w1":9,"q":3060,"ok":true,"x":{"t0":0.26,"t1":16.76}}
+{"t":174736,"e":"sound","x":"67:3","t0":0.26,"t1":16.76}
+{"t":191336,"e":"said","ok":true}
+{"t":196535,"e":"stuck"}
+{"t":196595,"e":"sound","x":"67:3","t0":0,"t1":null}
+{"t":201098,"e":"said","ok":null}
+  ok   never two sounds at once []
+took 203 s
+
+FAILED: 0
+
+===== hafs skip
+  ok   prompted 
+  ok   called back to 67:4 
+  ok   at 67:4 {"t":67201,"e":"hop","ai":5244,"w":0,"w1":2,"from":5245,"ok":true}
+  ok   called once 1
+errs {"67:2":[],"67:3":[],"67:4":[],"67:5":[],"67:6":[]}
+reds []
+{"t":13607,"e":"ME says","k":"67:2","a":null,"b":null}
+{"t":27056,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":48901,"e":"prompt","ai":5244,"w":0,"w1":2,"q":3046,"ok":true,"x":{"t0":0.38,"t1":4.02}}
+{"t":48902,"e":"sound","x":"67:4","t0":0.38,"t1":4.02}
+{"t":52641,"e":"said","ok":true}
+{"t":53277,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":67201,"e":"hop","ai":5244,"w":0,"w1":2,"from":5245,"ok":true}
+{"t":67201,"e":"sound","x":"67:4","t0":0.38,"t1":4.02}
+{"t":70901,"e":"said","ok":true}
+{"t":72939,"e":"ME says","k":"67:4","a":null,"b":null}
+{"t":85016,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":104681,"e":"ME says","k":"67:6","a":0,"b":5}
+  ok   never two sounds at once []
+took 117 s
+
+===== hafs after
+  ok   prompted 
+errs {"67:1":[],"67:2":[],"67:3":["y letter «تَرَىٰ» رَ>غَ"]}
+  ok   words the sheikh said and he passed over: not red []
+  FAIL 67:2 not memorised, 67:3 is [3,3]
+{"t":7121,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":16684,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":24603,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2000,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":24603,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":28683,"e":"said","ok":true}
+{"t":29618,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":34744,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 58 s
+
+FAILED: 1
