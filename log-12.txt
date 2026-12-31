@@ -1,0 +1,3 @@
+sufi-khalaf:53 439 0.100
+saltani-dhakwan:92 105 0.014
+saber-hafs:91 94 0.000

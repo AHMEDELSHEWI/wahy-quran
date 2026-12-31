@@ -1,0 +1,3 @@
+sufi-susi:53 400 0.044
+saltani-durikisai:92 95 0.119
+saber-susi:91 91 0.012
