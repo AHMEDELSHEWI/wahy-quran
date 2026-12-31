@@ -1,0 +1,91 @@
+03:22:25 android 16 versionName=134.0.6998.135 MemTotal:        4008624 kB
+03:22:28 Performing Streamed Install
+Success
+03:22:51 opened 6054 Chrome/134 app 41 mem 4 411x841@2.625 sw static-v1,shell-v1011
+03:23:06 page 46
+03:23:06 === download
+03:23:10 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":2367,"calls":2,"c":[[46,183,"null"],[46,173,"null"]]}
+03:23:35 saved after 25589
+03:24:01 shown 25973
+03:24:01 --- download 55.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":667,"calls":3,"c":[[46,183,"null"],[46,173,"null"],[46,25747,"ok"]]} mem github.ahmedelshewi.musahhih 220, 0 713 logs 
+03:24:03 total 82696
+-rwxrws--- 1 u0_a226 ext_data_rw 84675793 2026-12-31 03:23 tay_TayseerAsem.pdf
+03:24:03 === more
+03:24:25 warsh saved 8649 shown 12816
+03:24:46 qalun saved 8893 shown 10880
+03:24:46 total 257316
+-rwxrws--- 1 u0_a226 ext_data_rw 84675793 2026-12-31 03:23 tay_TayseerAsem.pdf
+-rwxrws--- 1 u0_a226 ext_data_rw 86290129 2026-12-31 03:24 tay_TayseerKaloon.pdf
+-rwxrws--- 1 u0_a226 ext_data_rw 92511141 2026-12-31 03:24 tay_TayseerWarsh.pdf
+03:24:46 --- more 42.6 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":12,"gap":717,"calls":9,"c":[[46,63,"null"],[46,61,"null"],[46,12223,"ok"],[46,65,"null"],[46,72,"null"],[46,10509,"ok"]]} mem github.ahmedelshewi.musahhih 222, 0 975 logs 
+03:24:47 === air
+03:24:54 air-same warsh 127 {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":14,"gap":283,"calls":11,"c":[[46,12223,"ok"],[46,65,"null"],[46,72,"null"],[46,10509,"ok"],[46,14,"ok"],[46,12,"ok"]]}
+03:24:54    {"st":{"s":"done","b":92511141,"t":92511141},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 92511141",null,16384,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/92511141",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/92511141",1024,"/CIDT"],"cdn":[],"q":[144,4864]}
+03:24:55 air-same qalun 151 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":16,"gap":200,"calls":13,"c":[[46,72,"null"],[46,10509,"ok"],[46,14,"ok"],[46,12,"ok"],[46,11,"ok"],[46,9,"ok"]]}
+03:24:55    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 86290129",null,2048,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/86290129",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/86290129",1024,"\u0019¼*4"],"cdn":[],"q":[144,4864]}
+03:24:55 air-same shuba 133 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":18,"gap":133,"calls":15,"c":[[46,14,"ok"],[46,12,"ok"],[46,11,"ok"],[46,9,"ok"],[46,14,"ok"],[46,12,"ok"]]}
+03:24:55    {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 84675793",null,4096,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/84675793",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/84675793",1024,"^\u001e>cV"],"cdn":[],"q":[144,4864]}
+03:25:13 open 10445 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":433,"calls":0,"c":[]}
+03:25:25 air-new warsh 10888 {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":2,"gap":500,"calls":2,"c":[[46,10847,"ok"],[46,10844,"ok"]]}
+03:25:25    {"st":{"s":"done","b":92511141,"t":92511141},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 92511141",null,8192,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/92511141",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/92511141",1024,"/CIDT"],"cdn":[],"q":[144,4864]}
+03:25:25 air-new qalun 173 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":233,"calls":4,"c":[[46,10847,"ok"],[46,10844,"ok"],[46,19,"ok"],[46,17,"ok"]]}
+03:25:25    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 86290129",null,6144,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/86290129",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/86290129",1024,"\u0019¼*4"],"cdn":[],"q":[144,4864]}
+03:25:36 air-new shuba 10078 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":483,"calls":6,"c":[[46,10847,"ok"],[46,10844,"ok"],[46,19,"ok"],[46,17,"ok"],[46,10017,"ok"],[46,10015,"ok"]]}
+03:25:36    {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 84675793",null,2048,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/84675793",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/84675793",1024,"^\u001e>cV"],"cdn":[],"q":[144,4864]}
+03:25:36 --- air 49.1 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":17,"calls":6,"c":[[46,10847,"ok"],[46,10844,"ok"],[46,19,"ok"],[46,17,"ok"],[46,10017,"ok"],[46,10015,"ok"]]} mem github.ahmedelshewi.musahhih 262, 0 848 logs EXC TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+03:25:37 === slow
+03:26:06 slow x1 warsh ms 10776 MB read 93 requests 178 github.ahmedelshewi.musahhih 266, 0 799 [[46,10710,"ok"],[46,10706,"ok"]]
+03:26:17 slow x1 qalun ms 10650 MB read 87 requests 166 github.ahmedelshewi.musahhih 265, 0 854 [[46,10710,"ok"],[46,10706,"ok"],[46,10599,"ok"],[46,10596,"ok"]]
+03:26:47 slow x6 warsh ms 10475 MB read 93 requests 178 github.ahmedelshewi.musahhih 263, 0 788 [[46,10456,"ok"],[46,10428,"ok"]]
+03:26:49 slow x6 qalun ms 165 MB read 0 requests 0 github.ahmedelshewi.musahhih 266, 0 790 [[46,10456,"ok"],[46,10428,"ok"],[46,100,"ok"],[46,93,"ok"]]
+03:26:49 --- slow 72.3 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":17,"calls":4,"c":[[46,10456,"ok"],[46,10428,"ok"],[46,100,"ok"],[46,93,"ok"]]} mem github.ahmedelshewi.musahhih 266, 0 790 logs EXC TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+03:26:49 === nocdn
+03:26:49 true
+03:27:07 nocdn warsh 10656 {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":2,"gap":417,"calls":2,"c":[[46,10594,"ok"],[46,10591,"ok"]]}
+03:27:07    {"st":{"s":"done","b":92511141,"t":92511141},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 92511141",null,4096,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/92511141",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/92511141",1024,"/CIDT"],"cdn":[],"q":[144,4864]}
+03:27:17 nocdn qalun 9967 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":417,"calls":4,"c":[[46,10594,"ok"],[46,10591,"ok"],[46,9901,"ok"],[46,9897,"ok"]]}
+03:27:17    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 86290129",null,6144,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/86290129",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/86290129",1024,"\u0019¼*4"],"cdn":[],"q":[144,4864]}
+03:27:27 nocdn shuba 9849 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":400,"calls":6,"c":[[46,10594,"ok"],[46,10591,"ok"],[46,9901,"ok"],[46,9897,"ok"],[46,9790,"ok"],[46,9787,"ok"]]}
+03:27:28    {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 84675793",null,10240,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/84675793",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/84675793",1024,"^\u001e>cV"],"cdn":[],"q":[144,4864]}
+03:27:28 --- nocdn 38.2 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":17,"calls":6,"c":[[46,10594,"ok"],[46,10591,"ok"],[46,9901,"ok"],[46,9897,"ok"],[46,9790,"ok"],[46,9787,"ok"]]} mem github.ahmedelshewi.musahhih 267, 0 850 logs EXC TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+03:27:28 === online
+03:27:58 online warsh 12204 {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":2,"gap":400,"calls":2,"c":[[46,12155,"ok"],[46,12153,"ok"]]}
+03:27:58    {"st":{"s":"done","b":92511141,"t":92511141},"app":"41","on":true,"small":"محفوظ","r":[200,"0, 92511141",null,12288,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/92511141",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/92511141",1024,"/CIDT"],"cdn":[],"q":[144,4864]}
+03:28:09 online qalun 10125 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":533,"calls":4,"c":[[46,12155,"ok"],[46,12153,"ok"],[46,10056,"ok"],[46,10052,"ok"]]}
+03:28:09    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":true,"small":"محفوظ","r":[200,"0, 86290129",null,6144,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/86290129",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/86290129",1024,"\u0019¼*4"],"cdn":[],"q":[144,4864]}
+03:28:10 online shuba 1133 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":617,"calls":6,"c":[[46,12155,"ok"],[46,12153,"ok"],[46,10056,"ok"],[46,10052,"ok"],[46,1074,"ok"],[46,1072,"ok"]]}
+03:28:11    {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":true,"small":"محفوظ","r":[200,"0, 84675793",null,2048,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/84675793",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/84675793",1024,"^\u001e>cV"],"cdn":[],"q":[144,4864]}
+03:28:11 --- online 42.1 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":17,"calls":6,"c":[[46,12155,"ok"],[46,12153,"ok"],[46,10056,"ok"],[46,10052,"ok"],[46,1074,"ok"],[46,1072,"ok"]]} mem github.ahmedelshewi.musahhih 277, 0 901 logs ERROR start TypeError: Failed to fetch
+    at <anonymous>:2474:19
+    at <anonymous>:2506:3
+    at next (https://ahmedelshewi.github.io/wahy-quran/musahhih/:527:158)
+    at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:528:181)
+03:28:11 === noread
+03:28:11 total 257316
+---------- 1 root root 84675793 2026-12-31 03:23 tay_TayseerAsem.pdf
+---------- 1 root root 86290129 2026-12-31 03:24 tay_TayseerKaloon.pdf
+---------- 1 root root 92511141 2026-12-31 03:24 tay_TayseerWarsh.pdf
+03:29:08 noread warsh -1 {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":3113,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (ورش عن نافع من طريق الأزرق) من ملفه المحفوظ في هاتفك: الملف في هاتفك ولم يستطع البرنامج قراءته. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص،","renders":6,"gap":433,"calls":4,"c":[[46,158,"ERR read: 404"],[46,221,"ERR read: 404"],[46,216,"ERR read: 404"],[46,430,"ERR read: 404"]]}
+03:29:09    {"st":{"s":"done","b":92511141,"t":92511141},"app":"41","on":true,"small":"محفوظ","r":[404,"5254",null,9379,"<!DOC"],"r0-":[404,"9379",null,9379,"<!DOC"],"r40":[404,"9379",null,9379,"<!DOC"],"cdn":[],"q":[144,4864]}
+03:29:54 noread qalun -1 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":3128,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قالون عن نافع) من ملفه المحفوظ في هاتفك: الملف في هاتفك ولم يستطع البرنامج قراءته. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِّر هذا ال","renders":10,"gap":333,"calls":7,"c":[[46,221,"ERR read: 404"],[46,216,"ERR read: 404"],[46,430,"ERR read: 404"],[46,102,"ERR read: 404"],[46,98,"ERR read: 404"],[46,154,"ERR read: 404"]]}
+03:29:55    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":true,"small":"محفوظ","r":[404,"5254",null,9379,"<!DOC"],"r0-":[404,"9379",null,9379,"<!DOC"],"r40":[404,"9379",null,9379,"<!DOC"],"cdn":[],"q":[144,4864]}
+03:30:40 noread shuba -1 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف في هاتفك ولم يستطع البرنامج قراءته. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِ","renders":12,"gap":150,"calls":7,"c":[[46,221,"ERR read: 404"],[46,216,"ERR read: 404"],[46,430,"ERR read: 404"],[46,102,"ERR read: 404"],[46,98,"ERR read: 404"],[46,154,"ERR read: 404"]]}
+03:30:41    {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":true,"small":"محفوظ","r":[404,"5254",null,9379,"<!DOC"],"r0-":[404,"9379",null,9379,"<!DOC"],"r40":[404,"9379",null,9379,"<!DOC"],"cdn":[],"q":[144,4864]}
+03:30:41 renew false
+03:30:44 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف في هاتفك ولم يستطع البرنامج قراءته. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِ","renders":12,"gap":17,"calls":7,"c":[[46,221,"ERR read: 404"],[46,216,"ERR read: 404"],[46,430,"ERR read: 404"],[46,102,"ERR read: 404"],[46,98,"ERR read: 404"],[46,154,"ERR read: 404"]]} {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":true,"small":"محفوظ","r":[404,"5254",null,9379,"<!DOC"],"r0-":[404,"9379",null,9379,"<!DOC"],"r40":[404,"9379",null,9379,"<!DOC"],"cdn":[],"q":[144,4864]}
+03:30:48 renew offline null
+03:30:52 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف في هاتفك ولم يستطع البرنامج قراءته. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِ","renders":12,"gap":50,"calls":7,"c":[[46,221,"ERR read: 404"],[46,216,"ERR read: 404"],[46,430,"ERR read: 404"],[46,102,"ERR read: 404"],[46,98,"ERR read: 404"],[46,154,"ERR read: 404"]]} {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":false,"small":"محفوظ","r":"TypeError: Failed to fetch","r0-":"TypeError: Failed to fetch","r40":"TypeError: Failed to fetch","cdn":[],"q":[144,4864]}
+03:30:52 --- noread 160.8 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف في هاتفك ولم يستطع البرنامج قراءته. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِ","renders":12,"gap":17,"calls":7,"c":[[46,221,"ERR read: 404"],[46,216,"ERR read: 404"],[46,430,"ERR read: 404"],[46,102,"ERR read: 404"],[46,98,"ERR read: 404"],[46,154,"ERR read: 404"]]} mem github.ahmedelshewi.musahhih 249, 0 582 logs WARNING taysir TayseerAsem read: 404 | WARNING taysir TayseerAsem read: 404 | WARNING taysir TayseerWarsh read: 404 | WARNING taysir TayseerWarsh read: 404 | WARNING taysir TayseerKaloon read: 404 | WARNING taysir TayseerKaloon read: 404
+03:30:53 crash 
+03:30:54 lmk 12-31 03:27:31.799   235   235 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 03:27:31.799   235   235 I lowmemorykiller: Properties reinitilized
+12-31 03:27:31.799  6444  6444 I lowmemorykiller: lmkd updated properties successfully
+12-31 03:27:31.799   235   235 I lowmemorykiller: lmkd data connection dropped
+12-31 03:27:31.799   235   235 I lowmemorykiller: closing lmkd data connection
+12-31 03:27:31.962     0     0 I init    : Service 'exec 22 (/system/bin/lmkd --reinit)' (pid 6444) exited with status 0 oneshot service took 0.069000 seconds in background
+12-31 03:27:31.966     0     0 I init    : Sending SIGKILL to service 'exec 22 (/system/bin/lmkd --reinit)' (pid 6444) process group...
+12-31 03:27:38.699  6481  6499 E chromium: [ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 03:27:42.970  6481  6481 I chromium: [INFO:CONSOLE(2500)] "start TypeError: Failed to fetch
+12-31 03:27:42.970  6481  6481 I chromium:     at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:528:181)", source:  (2500)
+12-31 03:28:12.813  6625  6646 E chromium: [1231/032812.786774:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 03:30:45.334   744   831 I ActivityManager: Process com.google.android.bluetooth (pid 6206) has died: cch CEM
