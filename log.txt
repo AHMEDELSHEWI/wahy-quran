@@ -1,0 +1,5 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+base  cpu 50 page seen 1587 program over it 1587 scripts done 0
+now   cpu 50 page seen 517 program over it undefined scripts done 1112
+B     cpu 50 page seen 588 program over it undefined scripts done 1118
