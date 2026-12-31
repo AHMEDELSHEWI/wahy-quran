@@ -1,0 +1,84 @@
+03:45:45 android 14 versionName=113.0.5672.136 MemTotal:        2534120 kB
+03:45:47 Performing Streamed Install
+Success
+03:46:18 opened 6256 Chrome/113 app 41 mem 2 412x842@2.625 sw static-v1
+03:46:29 page 46
+03:46:29 === download
+03:46:33 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":2800,"calls":2,"c":[[46,465,"null"],[46,463,"null"]]}
+03:46:58 saved after 24654
+03:47:15 shown 17637
+03:47:16 --- download 46.6 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":783,"calls":3,"c":[[46,465,"null"],[46,463,"null"],[46,17673,"ok"]]} mem github.ahmedelshewi.musahhih 134, 0 591 logs 
+03:47:18 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 03:46 tay_TayseerAsem.pdf
+03:47:18 === damaged
+03:47:19 -rw-rw---- 1 u0_a192 ext_data_rw 20971520 2026-12-31 03:47 /sdcard/Android/data/io.github.ahmedelshewi.musahhih/files/lib/tay_TayseerAsem.pdf
+03:47:29 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":83,"calls":0,"c":[]} github.ahmedelshewi.musahhih 187, 0 307
+03:47:35 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":100,"calls":0,"c":[]} github.ahmedelshewi.musahhih 188, 0 357
+03:47:40 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":50,"calls":0,"c":[]} github.ahmedelshewi.musahhih 189, 0 355
+03:47:45 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":17,"calls":0,"c":[]} github.ahmedelshewi.musahhih 189, 0 355
+03:47:46 --- damaged 27.9 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":17,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 189, 0 354 logs 
+03:47:47 === answers
+03:47:47 {"bar":"","btn":[],"page":true}
+03:48:23 asked again, still damaged -1
+03:48:23 {"bar":"","btn":[],"page":true}
+03:48:27 {"bar":"","btn":[],"page":true}
+03:48:27 brought anew 5 shown 2
+03:48:27 --- answers 39.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":17,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 183, 0 337 logs 
+03:48:28 === more
+03:48:57 warsh saved 16326 shown 11517
+03:49:21 qalun saved 12795 shown 10199
+03:49:21 total 195104
+-rwxrws--- 1 u0_a192 ext_data_rw 20971520 2026-12-31 03:47 tay_TayseerAsem.pdf
+-rwxrws--- 1 u0_a192 ext_data_rw 86290129 2026-12-31 03:49 tay_TayseerKaloon.pdf
+-rwxrws--- 1 u0_a192 ext_data_rw 92511141 2026-12-31 03:48 tay_TayseerWarsh.pdf
+03:49:21 --- more 52.6 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":8,"gap":850,"calls":6,"c":[[46,49,"null"],[46,54,"null"],[46,11237,"ok"],[46,79,"null"],[46,77,"null"],[46,9277,"ok"]]} mem github.ahmedelshewi.musahhih 173, 0 584 logs 
+03:49:22 === slow
+03:49:31 slow x1 warsh ms 313 MB read 4 requests 0 github.ahmedelshewi.musahhih 191, 0 286 [[46,86,"ok"],[46,83,"ok"]]
+03:49:38 slow x1 qalun ms 264 MB read 2 requests 2 github.ahmedelshewi.musahhih 183, 0 423 [[46,86,"ok"],[46,83,"ok"],[46,34,"ok"],[46,40,"ok"]]
+03:49:55 slow x6 warsh ms 720 MB read 4 requests 3 github.ahmedelshewi.musahhih 197, 0 298 [[46,629,"ok"],[46,614,"ok"]]
+03:50:03 slow x6 qalun ms 227 MB read 2 requests 3 github.ahmedelshewi.musahhih 187, 0 406 [[46,629,"ok"],[46,614,"ok"],[46,92,"ok"],[46,82,"ok"]]
+03:50:10 --- slow 47.0 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":167,"calls":4,"c":[[46,629,"ok"],[46,614,"ok"],[46,92,"ok"],[46,82,"ok"]]} mem github.ahmedelshewi.musahhih 188, 0 481 logs ERROR start TypeError: Failed to fetch
+    at <anonymous>:2481:19
+    at <anonymous>:2513:3
+    at next (https://ahmedelshewi.github.io/wahy-quran/musahhih/:528:158)
+    at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:529:181)
+03:50:10 === pause
+03:50:38 after 20 s 1931 
+03:50:40 after 20 s 1096 
+03:50:43 after 20 s 2350 
+03:50:44 after 20 s 1089 
+03:52:31 after 90 s 10956 
+03:52:33 after 90 s 1240 
+03:52:35 after 90 s 754 
+03:52:37 after 90 s 1030 
+03:52:37 --- pause 146.6 s {"p":54,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":12,"gap":150,"calls":12,"c":[[49,1653,"ok"],[50,1052,"ok"],[51,10816,"ok"],[52,788,"ok"],[53,740,"ok"],[54,144,"ok"]]} mem github.ahmedelshewi.musahhih 219, 0 412 logs 
+03:52:39 === many
+03:53:00 warsh github.ahmedelshewi.musahhih 225, 0 579 
+03:53:10 qalun github.ahmedelshewi.musahhih 239, 0 708 
+03:55:11 no page shuba 0 {"p":62,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِّر هذا السطر:\nv41 · we","renders":29,"gap":617,"calls":28,"c":[[61,1095,"ok"],[62,2403,"ok"],[62,4729,"ERR Invalid PDF structure."],[62,4727,"ERR Invalid PDF structure."],[62,3867,"ERR Invalid PDF structure."],[62,3856,"ERR Invalid PDF structure."]]}
+03:56:11 no page shuba 1 {"p":62,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِّر هذا السطر:\nv41 · we","renders":29,"gap":17,"calls":28,"c":[[61,1095,"ok"],[62,2403,"ok"],[62,4729,"ERR Invalid PDF structure."],[62,4727,"ERR Invalid PDF structure."],[62,3867,"ERR Invalid PDF structure."],[62,3856,"ERR Invalid PDF structure."]]}
+03:57:11 no page shuba 2 {"p":62,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِّر هذا السطر:\nv41 · we","renders":29,"gap":17,"calls":28,"c":[[61,1095,"ok"],[62,2403,"ok"],[62,4729,"ERR Invalid PDF structure."],[62,4727,"ERR Invalid PDF structure."],[62,3867,"ERR Invalid PDF structure."],[62,3856,"ERR Invalid PDF structure."]]}
+03:58:12 no page shuba 3 {"p":62,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِّر هذا السطر:\nv41 · we","renders":29,"gap":17,"calls":28,"c":[[61,1095,"ok"],[62,2403,"ok"],[62,4729,"ERR Invalid PDF structure."],[62,4727,"ERR Invalid PDF structure."],[62,3867,"ERR Invalid PDF structure."],[62,3856,"ERR Invalid PDF structure."]]}
+03:59:12 no page shuba 4 {"p":62,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِّر هذا السطر:\nv41 · we","renders":29,"gap":17,"calls":28,"c":[[61,1095,"ok"],[62,2403,"ok"],[62,4729,"ERR Invalid PDF structure."],[62,4727,"ERR Invalid PDF structure."],[62,3867,"ERR Invalid PDF structure."],[62,3856,"ERR Invalid PDF structure."]]}
+03:59:12 shuba github.ahmedelshewi.musahhih 219, 0 329 تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.
+للفحص، صوِّر هذا السطر:
+v41 · we
+03:59:27 warsh github.ahmedelshewi.musahhih 227, 0 507 
+03:59:35 qalun github.ahmedelshewi.musahhih 223, 0 525 
+04:01:36 no page shuba 0 {"p":62,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِّر هذا السطر:\nv41 · we","renders":35,"gap":550,"calls":32,"c":[[62,3867,"ERR Invalid PDF structure."],[62,3856,"ERR Invalid PDF structure."],[62,11832,"ok"],[62,11829,"ok"],[62,393,"ok"],[62,388,"ok"]]}
+04:02:37 no page shuba 1 {"p":62,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِّر هذا السطر:\nv41 · we","renders":35,"gap":200,"calls":32,"c":[[62,3867,"ERR Invalid PDF structure."],[62,3856,"ERR Invalid PDF structure."],[62,11832,"ok"],[62,11829,"ok"],[62,393,"ok"],[62,388,"ok"]]}
+04:03:37 no page shuba 2 {"p":62,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِّر هذا السطر:\nv41 · we","renders":35,"gap":233,"calls":32,"c":[[62,3867,"ERR Invalid PDF structure."],[62,3856,"ERR Invalid PDF structure."],[62,11832,"ok"],[62,11829,"ok"],[62,393,"ok"],[62,388,"ok"]]}
+04:04:37 no page shuba 3 {"p":62,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِّر هذا السطر:\nv41 · we","renders":35,"gap":250,"calls":32,"c":[[62,3867,"ERR Invalid PDF structure."],[62,3856,"ERR Invalid PDF structure."],[62,11832,"ok"],[62,11829,"ok"],[62,393,"ok"],[62,388,"ok"]]}
+04:05:38 no page shuba 4 {"p":62,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِّر هذا السطر:\nv41 · we","renders":35,"gap":250,"calls":32,"c":[[62,3867,"ERR Invalid PDF structure."],[62,3856,"ERR Invalid PDF structure."],[62,11832,"ok"],[62,11829,"ok"],[62,393,"ok"],[62,388,"ok"]]}
+04:05:38 shuba github.ahmedelshewi.musahhih 209, 0 508 تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.
+للفحص، صوِّر هذا السطر:
+v41 · we
+04:05:38 --- many 779.1 s {"p":62,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nللفحص، صوِّر هذا السطر:\nv41 · we","renders":35,"gap":0,"calls":32,"c":[[62,3867,"ERR Invalid PDF structure."],[62,3856,"ERR Invalid PDF structure."],[62,11832,"ok"],[62,11829,"ok"],[62,393,"ok"],[62,388,"ok"]]} mem github.ahmedelshewi.musahhih 209, 0 508 logs WARNING taysir TayseerAsem Invalid PDF structure. | WARNING taysir TayseerAsem Invalid PDF structure. | WARNING taysir TayseerAsem Invalid PDF structure.
+04:05:38 crash 
+04:05:39 lmk 12-31 03:53:25.226  7120  7120 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 153, 127"", source: blob:https://ahmedelshewi.github.io/f3c9a5e6-83e7-48c7-8f44-1a5135bb7905 (21)
+12-31 03:53:25.226  7120  7120 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 1, 50"", source: blob:https://ahmedelshewi.github.io/f3c9a5e6-83e7-48c7-8f44-1a5135bb7905 (21)
+12-31 03:53:25.227  7120  7120 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 150, 145"", source: blob:https://ahmedelshewi.github.io/f3c9a5e6-83e7-48c7-8f44-1a5135bb7905 (21)
+12-31 03:53:25.227  7120  7120 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 246, 95"", source: blob:https://ahmedelshewi.github.io/f3c9a5e6-83e7-48c7-8f44-1a5135bb7905 (21)
+12-31 03:53:25.227  7120  7120 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 190, 43"", source: blob:https://ahmedelshewi.github.io/f3c9a5e6-83e7-48c7-8f44-1a5135bb7905 (21)
+12-31 03:53:25.227  7120  7120 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 47, 194"", source: blob:https://ahmedelshewi.github.io/f3c9a5e6-83e7-48c7-8f44-1a5135bb7905 (21)
+12-31 03:53:25.228  7120  7120 I chromium:
