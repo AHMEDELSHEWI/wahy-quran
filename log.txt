@@ -1,0 +1,11 @@
+ok   recite starts listening 
+ok   prayer darkens and listens 
+ok   and leaves when nothing listens 
+ok   talqin keeps its choice 
+ok   talqin starts 
+ok   a long press on the microphone 
+ok   the test, by the reciter too 
+ok   the modes where a slow phone is asked 
+ok   my mistakes, with this recitation 
+errors: none
+FAILED: 0 of 0
