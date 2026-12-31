@@ -1,0 +1,26 @@
+ok   set0 تسميع بلا لمس {"id":"fthM","box":[0,126,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set0 folds {"id":"fthM","box":[0,31,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set1 وضع التسميع {"id":"toolsD","box":[0,72,360,640],"over":[],"cut":[],"wrong":[]}
+FAIL set2 التسميع المباشر {"id":"toolsD","box":[0,165,360,640],"over":[],"cut":["رجوع"],"wrong":[]}
+ok   set3 عند الخطأ {"id":"toolsD","box":[0,199,360,640],"over":[],"cut":[],"wrong":[]}
+FAIL set4 صحِّح تسجيلًا {"id":"toolsD","box":[0,224,360,640],"over":[],"cut":["رجوع"],"wrong":[]}
+ok   set5 خطة الحفظ والمراجعة {"id":"fwPlan","box":[0,8,360,640],"over":["fwPlan +159"],"cut":[],"wrong":[]}
+ok   set5 folds {"id":"fwPlan","box":[0,8,360,640],"over":["fwPlan +103"],"cut":[],"wrong":[]}
+ok   set6 اختبار الحفظ {"id":"adwTest","box":[0,8,360,640],"over":["adwTest +7"],"cut":[],"wrong":[]}
+ok   set7 أخطاء الصفحة {"id":"dock","box":[0,577,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set8 ضوابط المتشابهات {"id":"dwD","box":[0,8,360,640],"over":["dwD +1614"],"cut":[],"wrong":[]}
+ok   set9 العلامات والملاحظات {"id":"adwMarks","box":[0,285,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set10 الاستماع والتكرار {"id":"adwListen","box":[0,8,360,640],"over":["adwListen +154"],"cut":[],"wrong":[]}
+ok   set11 الإذاعات والقرّاء {"id":"fwAudio","box":[0,8,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set11 tab1 {"id":"fwAudio","box":[0,8,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set11 tab2 {"id":"fwAudio","box":[0,8,360,640],"over":["bd +97"],"cut":[],"wrong":[]}
+ok   set12 دروس الصفحة {"id":"durD","box":[0,15,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set12 folds {"id":"durD","box":[0,8,360,640],"over":["durD +94"],"cut":[],"wrong":[]}
+FAIL set13 جمع القراءات {"id":"jamD","box":[0,0,360,640],"over":["jamD +2018","side pl +17"],"cut":["+ إِنَّ"],"wrong":[]}
+FAIL set13 folds {"id":"jamD","box":[0,0,360,640],"over":["jamD +2170","side pl +17"],"cut":["+ إِنَّ"],"wrong":[]}
+ok   set14 متون التجويد والقراءات {"id":"fwMutun","box":[0,35,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set15 معاني الكلمات {"id":"fwGh","box":[0,106,360,640],"over":[],"cut":[],"wrong":[]}
+misses 21
+asked quranenc 44
+errors: none
+FAILED: 4 of 22
