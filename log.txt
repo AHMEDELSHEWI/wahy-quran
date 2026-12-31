@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+now 30 MB opens ms                       2208
+now 30 MB turns                          [29,29,29,29]
+now 30 MB program whole on the phone     shell-v1043
+now 30 MB told                           ["✓ المحرك جاهز",""]
+now 30 MB engine ready                   true
+now 30 MB store                          {"rec-v1":[0,0,""],"shell-v1043":[4,0.3,"index.html 0.20, amiri-quran.woff# 0.05, mawsua.html 0.02, jadid.json 0.00"],"static-v1":[207,14,"wasm 3.85, pages 1.30, hafs-p.json 0.76, wqf.json 0.57, pdf.worker.min.mjs 0.40, samarrai.json 0.33, talks.json 0.27, boxes-taj.json 0.27"],"pages-v1":[0,0,""],"idb":"model-int8 0.0, model-int8#0 4.2, model-int8#1 4.2, model-int8#2 4.2, model-int8#3 2.9, model-int8#z 0.0","est":[29.9,{"caches":14435328,"indexedDB":15474822,"serviceWorkerRegistrations":23625}]}
+now 30 MB engine brought MB so far       []
+now 30 MB still turns                    45
+now 30 MB without a line, opens ms       584
+now 30 MB second time with a line        [[207,14],"model-int8 0.0, model-int8#0 4.2, model-int8#1 4.2, model-int8#2 4.2, model-int8#3 2.9, model-int8#z 0.0"]
+now 30 MB engine brought MB in all       []
+now 30 MB faults                         []
