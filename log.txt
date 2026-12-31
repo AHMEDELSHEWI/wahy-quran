@@ -1,0 +1,202 @@
+CASE {"id":4,"set":"Minsha","k":"36:12","kind":"plain","w":null,"t0":null,"told":null,"end":1,"fin":"","bad":[]}
+CASE {"id":12,"set":"Minsha","k":"67:19","kind":"other","w":4,"t0":13.6,"told":null,"end":18.9,"fin":"w4 haraka,w4 letter,w4 letter","bad":[]}
+    0.6..0.9 SEEN cc 9 n 5 L0 [] red 3:w4i >فُ 3:w4e فَ>فُ 4:w4e و>وَ after 
+    1.2 SEEN cc 9 n 5 L0 [] red 3:w4i >فُ 3:w4e فَ>فُ after 
+    1.5..2.7 SEEN cc 9 n 5 L0 [] red 3:w4i >فُ 3:w4e فَ>فُ 4:w4e و>وَ after 
+    3.1 SEEN cc 9 n 6 L0 [] red 3:w4i >فُ 4:w4e و>وَ 5:w4i >ن after 
+    3.6 UNSURE used 8 m 7 n 11 holes 0 cc 9
+    4.2..4.8 UNSURE used 8 m 6 n 10 holes 0 cc 12
+    5.4 UNSURE used 10 m 8 n 12 holes 0 cc 12
+    9.5 SEEN cc 28 n 8 L0 [] red 7:w8e ننننَ>ننن 7:w8e ننننَ>ننن after 
+    10.5 CAND 67:19 w4 delete فَ> red true
+    10.5 MISS 0.93 null تَططَيرِفُفُوَنضَاااففَااتِوووَيَقڇبِضمَاايُمسِكُهُنننن
+    10.5 SURE false
+    10.5 AS w4 1
+    10.5 SEEN cc 28 n 10 L0 [] red 9:w9e للَ>ل after 
+    14.1 SEEN cc 38 n 7 L0 [] red 6:w11e ننننَ>ننن after 
+CASE {"id":20,"set":"Minsha","k":"23:14","kind":"one","w":6,"t0":18.1,"told":1.5,"end":25,"fin":"w6 delete1","bad":[]}
+CASE {"id":28,"set":"Minsha","k":"23:24","kind":"head","w":0,"t0":19.4,"told":3.2,"end":38.3,"fin":"w0 delete1","bad":[]}
+CASE {"id":36,"set":"Minsha","k":"25:45","kind":"three","w":7,"t0":20.7,"told":7.9,"end":9,"fin":"w7 delete3","bad":[]}
+CASE {"id":44,"set":"Minsha","k":"36:47","kind":"plain","w":null,"t0":null,"told":null,"end":1,"fin":"","bad":[]}
+CASE {"id":52,"set":"Minsha","k":"19:73","kind":"other","w":6,"t0":21.4,"told":null,"end":12.8,"fin":"","bad":[]}
+    1.2 SEEN cc 29 n 10 L0 [] red 9:w8e للَ>ل 9:w8e للَ>ل after 
+    4.4 SEEN cc 37 n 12 L0 [] red 11:w10e ييُ>ي 11:w10e ييُ>ي after 
+    5.7 SEEN cc 47 n 7 L0 [] red 6:w11e قَ>ق after 
+    9.9 SEEN cc 59 n 8 L0 [] red 0:w13e ممممَ>مَ after 
+    10.3 SEEN cc 59 n 9 L0 [] red 0:w13e ممممَ>مَ after 
+    10.7 SEEN cc 59 n 11 L0 [] red 0:w13e ممممَ>مَ after 
+    11.0 SEEN cc 63 n 7 L0 [] red 0:w14e وووَ>وَ after 
+    11.4..12.4 SEEN cc 63 n 9 L0 [] red 0:w14e وووَ>وَ after 
+CASE {"id":60,"set":"Minsha","k":"44:37","kind":"one","w":4,"t0":13.3,"told":null,"end":10.7,"fin":"w4 delete,w4 delete","bad":[]}
+    -0.2 SEEN cc 7 n 6 L0 [] red 5:w4e تُ>ت after 
+    0.8 SEEN cc 9 n 8 L0 [] red 4:w4d ببَ> 5:w4d عِ> 6:w5e وووَ>وو after 
+    1.1 UNSURE used 5 m 4 n 6 holes 0 cc 12
+    1.4 SEEN cc 12 n 7 L0 [] red 1:w4d ببَ> 2:w4d عِ> after 
+    1.6 SEEN cc 12 n 8 L0 [] red 1:w4d ببَ> 2:w4d عِ> after 
+    1.9 SEEN cc 12 n 9 L0 [] red 1:w4d ببَ> 2:w4d عِ> after 
+    2.2 SEEN cc 15 n 6 L0 [] red 0:w5e وووَ>وَ after 
+    2.5 SEEN cc 15 n 9 L0 [] red 0:w5e وووَ>وَ after 
+    2.8 SEEN cc 15 n 11 L0 [] red 0:w5e وووَ>وَ after 
+    4.5 CAND 44:37 w4 delete تُ> red true
+    4.5 MISS 0.93 null قَومُتُوووَللَذِۦۦنَمِںںںقَبڇلِهِم
+    4.5 SURE false
+    4.5 AS w4 1
+    6.3 SEEN cc 22 n 15 L0 [] red 13:w9d ءِ> 14:w9e ننننَ>ن after 
+    6.8 SEEN cc 22 n 15 L0 [] red 14:w9e ننننَ>ننن after 
+ERR 68 TypeError: Cannot read properties of undefined (reading '0')
+    at /tmp/sl/engine-trc.js:916:199
+    at Array.map (<anonymous>)
+    at Tracker.early (/tmp/sl/engine-trc.js:916:157)
+    at Tracker.step (/tmp/sl/engine-trc.js:1211:100)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /tmp/sl/skip.js:15:28
+CASE {"id":76,"set":"Minsha","k":"67:9","kind":"three","w":5,"t0":25.7,"told":8.7,"end":9.8,"fin":"w5 delete3","bad":[]}
+DONE 482
+CASE {"id":5,"set":"Husary","k":"36:23","kind":"one","w":5,"t0":22.1,"told":1.9,"end":14.7,"fin":"w5 delete1","bad":[]}
+CASE {"id":13,"set":"Husary","k":"67:19","kind":"head","w":0,"t0":16.3,"told":8.6,"end":30.4,"fin":"w0 delete2","bad":[[33,"67:19",8,"insert",">ۦۦ"]]}
+CASE {"id":21,"set":"Husary","k":"23:14","kind":"three","w":14,"t0":42,"told":6.7,"end":9.7,"fin":"w14 delete3","bad":[]}
+CASE {"id":29,"set":"Husary","k":"23:24","kind":"plain","w":null,"t0":null,"told":null,"end":1,"fin":"","bad":[[17.7,"23:23",10,"insert",">اا"]]}
+CASE {"id":37,"set":"Husary","k":"25:45","kind":"other","w":5,"t0":32.1,"told":null,"end":20.2,"fin":"w5 haraka,w5 insert,w5 insert,w5 tajweed,w6 shadda","bad":[]}
+    -0.3..0.0 SEEN cc 8 n 7 L0 [] red 6:w5e مَ>م after 
+    0.4..1.5 SEEN cc 11 n 4 L0 [] red 3:w5e مَ>مُ after 
+    1.9 SEEN cc 11 n 6 L0 [] red 3:w5e مَ>مُ 5:w6e ظظِ>ظِ after 
+    3.1 UNSURE used 6 m 4 n 6 holes 0 cc 14
+    3.5 SEEN cc 16 n 4 L0 [] red 0:w6e ظظِ>ظِ after 
+    4.0 SEEN cc 16 n 6 L0 [] red 0:w6e ظظِ>ظِ after 
+    8.6 SEEN cc 21 n 12 L0 [] red 11:w10e كِ>ك after 
+    9.8 CAND 25:45 w5 delete مَ> red true
+    9.8 MISS 0.93 null فَكَيفَمُفُوَنظِللَوَلَوشَااااءَلَجَعَلَهُۥۥسَااكِنَاا
+    9.8 SURE false
+    9.8 AS w5 2
+    10.8 SEEN cc 24 n 13 L0 [] red 12:w11e ممممَ>م after 
+    13.7 SEEN cc 35 n 7 L0 [] red 6:w13e ششَ>ش 6:w13e ششَ>ش after 
+    15.7 SEEN cc 41 n 5 L0 [] red 0:w13r ششَ>كَ after 
+    16.1..16.4 SEEN cc 41 n 6 L0 [] red 0:w13e ششَ>شَ after 
+    16.7 SEEN cc 41 n 7 L0 [] red 0:w13e ششَ>شَ after 
+    17.1 SEEN cc 41 n 8 L0 [] red 0:w13e ششَ>شَ after 
+    18.7..19.6 SEEN cc 44 n 9 L0 [] red 5:w15r لِ>نِ after 
+ERR 45 TypeError: Cannot read properties of undefined (reading '0')
+    at /tmp/sl/engine-trc.js:916:199
+    at Array.map (<anonymous>)
+    at Tracker.early (/tmp/sl/engine-trc.js:916:157)
+    at Tracker.step (/tmp/sl/engine-trc.js:1211:100)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /tmp/sl/skip.js:15:28
+CASE {"id":53,"set":"Husary","k":"19:73","kind":"head","w":0,"t0":14.2,"told":5,"end":24.1,"fin":"w0 delete1","bad":[]}
+CASE {"id":61,"set":"Husary","k":"44:37","kind":"three","w":4,"t0":20.9,"told":9.2,"end":13.5,"fin":"w4 delete3","bad":[]}
+ERR 69 TypeError: Cannot read properties of undefined (reading '0')
+    at /tmp/sl/engine-trc.js:916:199
+    at Array.map (<anonymous>)
+    at Tracker.early (/tmp/sl/engine-trc.js:916:157)
+    at Tracker.step (/tmp/sl/engine-trc.js:1211:100)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /tmp/sl/skip.js:15:28
+CASE {"id":77,"set":"Husary","k":"67:9","kind":"other","w":7,"t0":42.7,"told":null,"end":16.1,"fin":"w7 insert,w7 tajweed,w8 letter","bad":[]}
+    -0.0 SEEN cc 19 n 12 L0 [] red 11:w7e مَ>مُ after 
+    0.6 SEEN cc 25 n 6 L0 [] red 5:w7e مَ>مُ after 
+    1.2 SEEN cc 25 n 10 L0 [] red 5:w7e مَ>مُ 6:w7r اا>دَ 7:w8r نَ>لَ after 
+    2.0..2.4 UNSURE used 6 m 4 n 7 holes 0 cc 30
+    2.7 UNSURE used 7 m 5 n 8 holes 0 cc 30
+    3.1 UNSURE used 8 m 6 n 9 holes 0 cc 30
+    3.5 SEEN cc 35 n 5 L0 [] red 0:w9e للَ>لَ after 
+    6.4 CAND 67:9 w8 delete نَ> red true
+    6.4 MISS 0.93 null ءَهُدَلَززَلَللَااهُمِںںںشَيءِنءِن
+    6.4 SURE false
+    6.4 AS w8 1
+    6.7..7.3 UNSURE used 3 m 3 n 3 holes 0 cc 44
+    8.6 SEEN cc 44 n 8 L0 [] red 7:w14e للَ>ل 7:w14e للَ>ل after 
+DONE 599
+CASE {"id":6,"set":"Minsha","k":"36:23","kind":"three","w":6,"t0":18.3,"told":2.5,"end":8.5,"fin":"w6 delete3","bad":[]}
+CASE {"id":14,"set":"Minsha","k":"67:19","kind":"plain","w":null,"t0":null,"told":null,"end":1,"fin":"","bad":[]}
+CASE {"id":22,"set":"Minsha","k":"23:14","kind":"other","w":9,"t0":22.2,"told":4.3,"end":21.7,"fin":"w9 delete1","bad":[]}
+CASE {"id":30,"set":"Minsha","k":"25:3","kind":"one","w":4,"t0":30,"told":1.6,"end":28.1,"fin":"w4 shadda,w4 haraka,w4 delete,w5 letter","bad":[]}
+CASE {"id":38,"set":"Minsha","k":"25:45","kind":"head","w":0,"t0":15.8,"told":2.8,"end":14,"fin":"w0 delete2","bad":[]}
+ERR 46 TypeError: Cannot read properties of undefined (reading '0')
+    at /tmp/sl/engine-trc.js:916:199
+    at Array.map (<anonymous>)
+    at Tracker.early (/tmp/sl/engine-trc.js:916:157)
+    at Tracker.step (/tmp/sl/engine-trc.js:1211:100)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /tmp/sl/skip.js:15:28
+CASE {"id":54,"set":"Minsha","k":"19:73","kind":"plain","w":null,"t0":null,"told":null,"end":1,"fin":"","bad":[]}
+CASE {"id":62,"set":"Minsha","k":"44:37","kind":"other","w":4,"t0":13.3,"told":null,"end":12,"fin":"w4 insert,w4 tajweed,w4 letter","bad":[]}
+    -0.2 SEEN cc 7 n 6 L0 [] red 5:w4e تُ>ت after 
+    0.8 SEEN cc 9 n 7 L0 [] red 4:w4d ببَ> 5:w4r عِ>فِ 6:w5e وووَ>وَ after 
+    1.1..1.6 UNSURE used 4 m 3 n 5 holes 0 cc 12
+    2.2 UNSURE used 7 m 4 n 7 holes 0 cc 12
+    2.5 UNSURE used 8 m 5 n 8 holes 0 cc 12
+    2.9 UNSURE used 9 m 6 n 9 holes 0 cc 12
+    3.3 SEEN cc 15 n 8 L0 [] red 0:w5e وووَ>وَ after 
+    3.7 SEEN cc 15 n 10 L0 [] red 0:w5e وووَ>وَ after 
+    5.6 CAND 44:37 w4 delete تُ> red true
+    5.6 MISS 0.93 null قَومُتُفِوَنوُوووَللَذِۦۦنَمِںںںقَبڇلِهِمءَ
+    5.6 SURE false
+    5.6 AS w4 1
+    7.6 SEEN cc 27 n 10 L0 [] red 9:w9e ننننَ>ن after 
+ERR 70 TypeError: Cannot read properties of undefined (reading '0')
+    at build (/tmp/sl/reveal-lab/sound.js:13:167)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /tmp/sl/skip.js:11:186
+CASE {"id":78,"set":"Minsha","k":"67:9","kind":"head","w":0,"t0":18.9,"told":null,"end":18.3,"fin":"w0 delete1","bad":[]}
+    1.3 UNSURE used 10 m 6 n 11 holes 0 cc 0
+    1.8 UNSURE used 9 m 6 n 11 holes 0 cc 0
+    2.3 UNSURE used 11 m 7 n 12 holes 0 cc 0
+    6.1 CAND 67:9 w0 delete قَ> red true
+    6.1 MISS 0.93 {"at":163,"n":4,"a":0,"b":0} 
+    6.1 VOICE at 152 n 4 44434444443344444342111111110010100000000000000000000000000000000000000000000000000000000000000000000000000000003999999999989999999999999999965444348999
+    6.1 SURE false
+    6.1 AS w0 2
+    6.5 SEEN cc 14 n 11 L0 [] red 3:w4d رُ> after 
+    11.0 UNSURE used 3 m 3 n 3 holes 0 cc 38
+    12.7..13.0 UNSURE used 3 m 3 n 3 holes 0 cc 44
+DONE 451
+CASE {"id":7,"set":"Husary","k":"36:23","kind":"other","w":6,"t0":23.9,"told":5.8,"end":13.4,"fin":"w6 delete1,w6 insert","bad":[]}
+CASE {"id":15,"set":"Husary","k":"67:22","kind":"one","w":5,"t0":33.6,"told":6.7,"end":14.8,"fin":"w5 delete1","bad":[]}
+CASE {"id":23,"set":"Husary","k":"23:14","kind":"head","w":0,"t0":16.6,"told":null,"end":42.4,"fin":"w0 delete,w0 delete","bad":[]}
+    0.5 UNSURE used 4 m 3 n 5 holes 0 cc 0
+    0.8..1.1 UNSURE used 5 m 4 n 6 holes 0 cc 0
+    1.5 UNSURE used 5 m 4 n 7 holes 0 cc 0
+    1.9 SEEN cc 2 n 5 L0 [] red 0:w1r خَ>قَ after 
+    2.4 SEEN cc 2 n 7 L0 [] red 0:w1r خَ>قَ 6:w2e فَ>ف after 
+    2.7 SEEN cc 2 n 8 L0 [] red 0:w1r خَ>قَ after 
+    3.1 SEEN cc 2 n 9 L0 [] red 0:w1r خَ>قَ after 
+    3.5 SEEN cc 2 n 10 L0 [] red 0:w1r خَ>قَ after 
+    4.0 SEEN cc 6 n 8 L0 [] red 0:w2e ننننُ>نُ 0:w2e ننننُ>نُ 7:w3e تَ>ت after 
+    4.5 SEEN cc 6 n 8 L0 [] red 0:w2e ننننُ>نُ 0:w2e ننننُ>نُ after 
+    4.9 CAND 23:14 w0 delete ثُ> red true
+    4.9 MISS 0.93 {"at":321,"n":2,"a":0,"b":0} 
+    4.9 VOICE at 299 n 2 444445554455455555311112222111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    4.9 SURE false
+    4.9 AS w0 1
+    4.9 SEEN cc 6 n 9 L0 [] red 0:w2e ننننُ>نُ 0:w2e ننننُ>نُ after 
+    5.3 SEEN cc 6 n 10 L0 [] red 0:w2e ننننُ>نُ 0:w2e ننننُ>نُ after 
+    5.7 SEEN cc 6 n 11 L0 [] red 0:w2e ننننُ>نُ 0:w2e ننننُ>نُ after 
+    14.5 SEEN cc 30 n 12 L0 [] red 11:w9e ظَ>ظ after 
+    22.4 SEEN cc 50 n 11 L0 [] red 10:w13e ممممَ>م after 
+CASE {"id":31,"set":"Husary","k":"25:3","kind":"three","w":8,"t0":46.3,"told":7.8,"end":31.6,"fin":"w8 delete1","bad":[]}
+CASE {"id":39,"set":"Husary","k":"25:45","kind":"plain","w":null,"t0":null,"told":null,"end":1,"fin":"","bad":[]}
+ERR 47 TypeError: Cannot read properties of undefined (reading '0')
+    at /tmp/sl/engine-trc.js:916:199
+    at Array.map (<anonymous>)
+    at Tracker.early (/tmp/sl/engine-trc.js:916:157)
+    at Tracker.step (/tmp/sl/engine-trc.js:1211:100)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /tmp/sl/skip.js:15:28
+CASE {"id":55,"set":"Husary","k":"20:97","kind":"one","w":12,"t0":39.3,"told":7.2,"end":29.7,"fin":"w12 delete1","bad":[]}
+CASE {"id":63,"set":"Husary","k":"44:37","kind":"head","w":0,"t0":15.7,"told":null,"end":22.3,"fin":"w0 delete1","bad":[]}
+    1.1 UNSURE used 6 m 4 n 7 holes 0 cc 0
+    2.1 SEEN cc 0 n 10 L0 [{"a":0,"b":0,"g0":0,"g1":3}] red 0:w0dG ءَ> 1:w0dG هُ> 2:w0dG م> after 6
+    5.2 SEEN cc 9 n 7 L0 [] red 6:w5e وووَ>وو 6:w5e وووَ>وو after 
+    5.6 SEEN cc 12 n 5 L0 [] red 4:w5e للَ>ل 4:w5e للَ>ل after 
+    8.5 SEEN cc 15 n 8 L0 [] red 0:w5e وووَ>وَ after 
+    9.1 CAND 44:37 w0 delete ءَ> red true
+    9.1 MISS 0.93 null ءِۦۦنقَيرُنءَمقَومُتُببَعِوووَللَذِۦۦنَمِںںںق
+    9.1 SURE false
+    9.1 AS w0 3
+    9.1 SEEN cc 15 n 10 L0 [] red 0:w5e وووَ>وَ after 
+ERR 71 TypeError: Cannot read properties of undefined (reading '0')
+    at build (/tmp/sl/reveal-lab/sound.js:13:167)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /tmp/sl/skip.js:11:186
+CASE {"id":79,"set":"Husary","k":"67:9","kind":"plain","w":null,"t0":null,"told":null,"end":1,"fin":"","bad":[]}
+DONE 581
