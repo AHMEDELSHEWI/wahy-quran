@@ -1,0 +1,180 @@
+MIN_r1_036 ok 93181
+NEG_d505b318 ok 131011
+NEG_TABL10912_067 ok 61236
+09f6a1ca ok 86780
+9d2d94fe ok 68942
+5fac176d ok 76050
+08736fe8 ok 65265
+2c84b625 ok 72320
+6d35716a ok 63132
+c99df6bc ok 66400
+49421f09 ok 67075
+d3bd8730 ok 62719
+eafb91fb ok 66790
+1b5c0c7f ok 58202
+0e461b4f ok 53427
+a29ef721 ok 66464
+3b9a90d6 ok 65520
+5b91d05c ok 73102
+25da69bd ok 62278
+921ef7b6 ok 317095
+d74e686d ok 77193
+b6903d6e ok 54173
+70bd9f79 ok 85846
+6b38f498 ok 99368
+fecd9f6c ok 99076
+018acdb4 ok 113712
+7b473b08 ok 116684
+f34514bb ok 105082
+c0779cfc ok 315748
+f3875599 ok 94243
+a5cd903a ok 83590
+cf4b763b ok 108312
+18c7db12 ok 95808
+[mp3float @ 0x5653053d4e80] Header missing
+[aist#0:0/mp3 @ 0x5653053ee100] [dec:mp3float @ 0x5653053d4840] Error submitting packet to decoder: Invalid data found when processing input
+[aist#0:0/mp3 @ 0x5653053ee100] [dec:mp3float @ 0x5653053d4840] Decode error rate 1 exceeds maximum 0.666667
+[aist#0:0/mp3 @ 0x5653053ee100] [dec:mp3float @ 0x5653053d4840] Task finished with error code: -1145393733 (Error number -1145393733 occurred)
+[aist#0:0/mp3 @ 0x5653053ee100] [dec:mp3float @ 0x5653053d4840] Terminating thread with return code -1145393733 (Error number -1145393733 occurred)
+9795c365 ERR Error: Command failed: ffmpeg -v error -ss 1883.576125 -i /tmp/h1_0 -t 60 -ac 1 -ar 16000 -f f32le -
+[mp3float @ 0x5653053d4e80] Header missing
+[aist#0:0/mp3 @ 0x5653053ee100] [dec:mp3float @ 0x5653053d4840] Error submitting packet to decoder: Invalid data found when processing input
+[aist#0:0/mp3 @ 0x5653053ee100] [dec:mp3float @ 0x5653053d4840] Decode error rate 1 exceeds maximum 0.666667
+[aist#0:0/mp3 @ 0x5653053ee100] [dec:mp3float @ 0x5653053d4840] Task finished with error code: -1145393733 (Error number -1145393733 occurred)
+[aist#0:0/mp3 @ 0x5653053ee100] [dec:mp3float @ 0x5653053d4840] Terminating thread with return code -1145393733 (Error number -1145393733 occurred)
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at Object.execFileSync (node:child_process:952:15)
+    at pcm (/home/runner/work/wahy-quran/wahy-quran/lab/lib.js:12:251)
+    at /home/runner/work/wahy-quran/wahy-quran/lab/hear.js:19:36
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+88c7c47c ok 98467
+0b0d99e1 ok 97839
+MIN_r2_067 ok 94238
+NEG_MUST125_067 ok 56142
+d2f05b55 ok 88658
+623afa3d ok 92714
+4ef35347 ok 79417
+15dcadd8 ok 81502
+bb5cab32 ok 70634
+aa3b96f5 ok 79158
+ed40ab58 ok 75176
+c0c9cc87 ok 82368
+703d1938 ok 73345
+8ece53ef ok 52981
+5e66d87e ok 53973
+779f118b ok 578129
+f9a9f8eb ok 72596
+5036f6a9 ok 82511
+50992f89 ok 393363
+95fbc278 ok 85262
+fb84976f ok 92567
+69e0ebef ok 69869
+240c3904 ok 74622
+13c90b76 ok 49733
+752a5d41 ok 49673
+d09b026c ok 50446
+22c3f9ae ok 53848
+dcacbecd ok 59603
+9b71b44e ok 70158
+da55b1f0 ok 56861
+2f9eb205 ok 61246
+ea6637ad ok 60082
+d14757b3 ok 67448
+728ba4bf ok 54080
+97e12705 ok 384854
+bfea6437 ok 53301
+3b586f63 ok 57633
+ba8a645d ok 73715
+NEG_30676e33 ok 92565
+NEG_HUSR269_067 ok 60544
+9cbfd275 ok 96952
+63e25a5e ok 90720
+4a2900ad ok 459535
+ad351969 ok 74658
+b73f5f3b ok 300039
+77a802b9 ok 94226
+b51ea4c8 ok 71511
+8a013787 ok 181045
+44962bd1 ok 69274
+1f649781 ok 94945
+cf77f08f ok 67191
+2cc074f2 ok 71626
+0b0d1f33 ok 66787
+b64e5126 ok 61971
+08c2b150 ok 69631
+ff52424c ok 78812
+724701ca ok 91886
+d90d3fd1 ok 80928
+90dea5aa ok 54721
+233c1227 ok 219871
+0c54f6ce ok 53080
+65964ad0 ok 68533
+b9e87b5b ok 73479
+abd8b00f ok 277934
+79f1a96e ok 123018
+05a3deb4 ok 62219
+931119b9 ok 74702
+ad98710a ok 78832
+e80955e8 ok 63910
+258862b9 ok 58929
+d6d00560 ok 68303
+5f6ba10d ok 74559
+351d9f52 ok 72605
+26f55dcc ok 32592
+NEG_fb60da59 ok 89157
+NEG_BASIT53_067 ok 53412
+5310cf9d ok 104670
+9bb572f1 ok 91221
+f9bb618d ok 72189
+[mp3float @ 0x5610b6c9ae80] Header missing
+[aist#0:0/mp3 @ 0x5610b6cb4100] [dec:mp3float @ 0x5610b6c9a840] Error submitting packet to decoder: Invalid data found when processing input
+[aist#0:0/mp3 @ 0x5610b6cb4100] [dec:mp3float @ 0x5610b6c9a840] Decode error rate 1 exceeds maximum 0.666667
+[aist#0:0/mp3 @ 0x5610b6cb4100] [dec:mp3float @ 0x5610b6c9a840] Task finished with error code: -1145393733 (Error number -1145393733 occurred)
+[aist#0:0/mp3 @ 0x5610b6cb4100] [dec:mp3float @ 0x5610b6c9a840] Terminating thread with return code -1145393733 (Error number -1145393733 occurred)
+7c8b64af ERR Error: Command failed: ffmpeg -v error -ss 1883.576125 -i /tmp/h1_3 -t 60 -ac 1 -ar 16000 -f f32le -
+[mp3float @ 0x5610b6c9ae80] Header missing
+[aist#0:0/mp3 @ 0x5610b6cb4100] [dec:mp3float @ 0x5610b6c9a840] Error submitting packet to decoder: Invalid data found when processing input
+[aist#0:0/mp3 @ 0x5610b6cb4100] [dec:mp3float @ 0x5610b6c9a840] Decode error rate 1 exceeds maximum 0.666667
+[aist#0:0/mp3 @ 0x5610b6cb4100] [dec:mp3float @ 0x5610b6c9a840] Task finished with error code: -1145393733 (Error number -1145393733 occurred)
+[aist#0:0/mp3 @ 0x5610b6cb4100] [dec:mp3float @ 0x5610b6c9a840] Terminating thread with return code -1145393733 (Error number -1145393733 occurred)
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at Object.execFileSync (node:child_process:952:15)
+    at pcm (/home/runner/work/wahy-quran/wahy-quran/lab/lib.js:12:251)
+    at /home/runner/work/wahy-quran/wahy-quran/lab/hear.js:19:36
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+e0e45599 ok 72632
+92ca292f ok 80367
+3644bd94 ok 80515
+4bf6dea2 ok 352473
+88d75dce ok 51364
+f0f0f3fe ok 62793
+84b3be84 ok 68278
+99680741 ok 74464
+fd58c980 ok 61078
+60524bc6 ok 48177
+72dc3221 ok 56596
+ac9eb6e9 ok 35729
+ab2cfea2 ok 70364
+72b01a22 ok 77615
+438763c7 ok 83025
+5e2985fd ok 64998
+972c5d54 ok 63262
+3a85e9d9 ok 79095
+9de66552 ok 63851
+981ddb5d ok 79018
+6fabcdc7 ok 75973
+a5e83846 ok 76030
+27de2a75 ok 82982
+63a654d6 ok 80609
+dd0cadf1 ok 66247
+d3389e58 ok 313224
+92504296 ok 70370
+bf072327 ok 416745
+ef295758 ok 79120
+ad20b6b9 ok 94962
