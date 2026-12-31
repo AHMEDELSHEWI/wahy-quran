@@ -1,0 +1,43 @@
+00:27:07 android 16 versionName=134.0.6998.135 MemTotal:        4008636 kB
+00:27:10 Performing Streamed Install
+Success
+00:27:42 older page, loaded again
+00:28:08 opened 15205 Chrome/134 app 39 mem 4 411x841@2.625 sw static-v1,shell-v1003
+00:28:26 page 46
+00:28:26 === download
+00:28:29 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":1867,"calls":2,"c":[[46,327,"null"],[46,328,"null"]]}
+00:28:47 saved after 18519
+00:28:59 shown 11194
+00:28:59 --- download 33.0 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":400,"calls":3,"c":[[46,327,"null"],[46,328,"null"],[46,8980,"ok"]]} mem github.ahmedelshewi.musahhih 289, 0 868 logs 
+00:29:00 total 82696
+-rwxrws--- 1 u0_a226 ext_data_rw 84675793 2026-12-31 00:28 tay_TayseerAsem.pdf
+00:29:00 === turns-slow
+00:29:01 turn 932
+00:29:04 turn 1428
+00:29:06 turn 811
+00:29:08 turn 1188
+00:29:10 turn 863
+00:29:12 turn 999
+00:29:13 --- turns-slow 12.9 s {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":10,"gap":400,"calls":9,"c":[[47,831,"ok"],[48,835,"ok"],[49,749,"ok"],[50,628,"ok"],[51,741,"ok"],[52,979,"ok"]]} mem github.ahmedelshewi.musahhih 277, 0 874 logs 
+00:29:14 === reopen
+00:29:33 page 8660 since start 17262 {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":917,"calls":0,"c":[]} undefined
+00:29:49 page 8541 since start 14992 {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":550,"calls":0,"c":[]} undefined
+00:30:06 page 9151 since start 15062 {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":867,"calls":0,"c":[]} undefined
+00:30:23 page 9814 since start 16000 {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":617,"calls":0,"c":[]} undefined
+00:30:41 page 7927 since start 15996 {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":550,"calls":0,"c":[]} undefined
+00:30:58 page 8775 since start 14661 {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":617,"calls":0,"c":[]} undefined
+00:30:58 --- reopen 103.9 s {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":17,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 268, 0 848 logs 
+00:30:59 === midclose
+00:32:02 mark TayseerAsem:1:1798677112411 page 9228
+00:32:02 --- midclose 63.1 s {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":667,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 269, 0 718 logs 
+00:32:03 crash 
+00:32:03 lmk 12-31 00:31:28.489  6376  6402 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-31 00:31:28.493  6376  6402 E chromium: [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-31 00:31:37.373  6491  6507 E chromium: [1231/003137.369645:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 00:31:37.492  6491  6521 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-31 00:31:37.492  6491  6521 E chromium: [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-31 00:31:37.497  6491  6514 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-31 00:31:37.497  6491  6514 E chromium: [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-31 00:31:46.986  6608  6626 E chromium: [1231/003146.986133:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 00:31:47.519  6608  6651 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-31 00:31:47.521  6608  6651 E chromium: [ERROR:simple_
