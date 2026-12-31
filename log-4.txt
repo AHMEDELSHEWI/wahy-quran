@@ -1,0 +1,4 @@
+husary-warsh:11 4006 0.067
+basit-warsh:87 111 0.012
+aldosary-warsh:91 94 0.004
+yassin-warsh:93 63 0.015

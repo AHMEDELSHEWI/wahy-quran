@@ -1,0 +1,3 @@
+saber-warsh:11 3213 0.068
+husary-qalun:87 152 0.011
+husary-duri:91 150 0.008

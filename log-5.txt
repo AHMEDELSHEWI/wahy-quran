@@ -1,0 +1,3 @@
+minshawi-hafs:11 2904 0.071
+husary-duri:87 170 0.025
+basit-hafs:91 85 0.002
