@@ -1,0 +1,18 @@
+ready 438
+ok   35:6 132 ["تدبر فداء الدين يحيى\nفاتخذوه عدوًّا (٦:١٧)\n▶ شاهده في تيليجرام\nأو في يوتيوب\nاختير موضع المقطع من عنوانه.",["https://t.me/fedaadeen/126","https://www.youtube.com/watch?v=94X23EFymEw"],true]
+ok   14:27 5 ["تدبر فداء الدين يحيى\nيثبّت الله الذين آمنوا بالقول الثابت: أثر الكلمة (١:٤٧)\n▶ شاهده هنا\nأو في يوتيوب\nاختير موضع المقطع من عنوانه.",["https://www.youtube.com/watch?v=5W8g9mcwyGM"],true]
+ok   2:156 7 ["تدبر فداء الدين يحيى\nإنا لله وإنا إليه راجعون، ماذا تعني؟ (٥:٤٢)\n▶ شاهده في تيليجرام\nاختير موضع المقطع من عنوانه.",["https://t.me/fedaadeen/60"],true]
+ok   20:17 3 ["تدبر فداء الدين يحيى\nوما تلك بيمينك يا موسى (٢:٥٣)\n▶ شاهده في يوتيوب\nاختير موضع المقطع من عنوانه.",["https://www.youtube.com/watch?v=1CKGvoerMUg"],true]
+ok   play here 
+ok   frame 
+ok   none at 2:2 
+ok   list one screen [767,784,10]
+ok   next [767,784,10]
+ok   one clip [767,784,0]
+ok   others [767,784,10]
+ok   went 23
+ok   page window [697,697]
+ok   button 
+ok   opened 
+errors: none
+FAILED: 0
