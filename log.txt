@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+79cca1a2fc7ef81e325a3071a5f26cfec69203ef2c63177549065cdc1022c373  /tmp/m/int8.onnx
+c3ffc4be330c67cce32271ffd0f8b175594d9c9b16f949968c2ba2bb807b5158  musahhih/data/ear/ear-1.onnx
+total 47916
+-rw-r--r-- 1 runner runner 25886936 Dec 31 15:41 ear-1.onnx
+-rw-r--r-- 1 runner runner 23173931 Dec 31 15:41 int8.onnx
+/usr/bin/7z
+-rw-r--r-- 1 runner runner 15469175 Dec 31 15:41 int8.7.gz
+-rw-r--r-- 1 runner runner 16259411 Dec 31 15:41 int8.9.gz
+79cca1a2fc7ef81e325a3071a5f26cfec69203ef2c63177549065cdc1022c373  -
+-rw-r--r-- 1 runner runner 16298582 Dec 31 15:41 ear-1.7.gz
+-rw-r--r-- 1 runner runner 17193259 Dec 31 15:41 ear-1.9.gz
+c3ffc4be330c67cce32271ffd0f8b175594d9c9b16f949968c2ba2bb807b5158  -
