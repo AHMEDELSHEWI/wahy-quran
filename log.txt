@@ -1,0 +1,11 @@
+
+=== hafs 1 s
+  ok   no word from the sheikh on five breaths 0
+  stopped inside 67:3 after word 4: {"stop":43849,"prompt":1324,"sound":1325,"q":1323,"ai":"67:3","w":3}
+  ok   at the word after {"stop":43849,"prompt":1324,"sound":1325,"q":1323,"ai":"67:3","w":3}
+  stopped at the end of 67:3: {"stop":60889,"prompt":2584,"sound":2584,"q":2090,"ai":"67:4","w":0}
+  ok   67:4 is said {"stop":60889,"prompt":2584,"sound":2584,"q":2090,"ai":"67:4","w":0}
+breaths [[0,0.92,1288],[1,1.16,2000],[1,1.16,2000],[0,0.52,1288]] rate 0.07439588208846892 kept {"all":false,"fix":false,"step":1,"times":1,"hide":true,"two":1,"sec":1,"bi":[0.6,0.8,0.7,0.6],"be":[0.8,0.9,0.7,0.8]}
+TRACE 15067 ME starts gap=0 | 20173 ME stops k=67:1 b=4 | 20774 got ai=5241 w=5 ms=1 | 21076 ME starts gap=903 | 21089 breath k=0 w=1288 g=0.92 | 24529 ME stops k=67:1 | 25633 ME starts gap=1104 | 25689 breath k=1 w=2000 g=1.16 | 29409 ME stops k=67:2 b=3 | 30312 ME starts gap=903 | 38489 ME stops k=67:2 | 39592 ME starts gap=1103 | 39649 breath k=1 w=2000 g=1.16 | 43849 ME stops k=67:3 b=3 | 44473 got ai=5243 w=3 ms=0 | 45173 prompt ai=5243 w=3 q=1323 | 45174 sound  | 49894 said  | 50406 ME starts gap=6557 | 56273 got ai=5243 w=11 ms=1 | 56289 breath k=0 w=1288 g=0.52 | 60889 ME stops k=67:3 | 61373 got ai=5243 w=17 ms=0 | 62317 got ai=5244 w=0 ms=0 | 63473 prompt ai=5244 w=0 q=2090 | 63473 sound 
+  ok   no word on long breaths he is known for [["breath",0,1.44,null,2016],["breath",1,1.51,null,2114]]
+FAILED: 0
