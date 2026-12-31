@@ -1,0 +1,15 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+base ram2 line MB after 4 s          40.7
+base ram2 program saved whole ms     6
+base ram2 line MB in all             85.8
+base ram2 by host                    redirector.gvt1.com 0.0, www.gstatic.com 0.0, www.google.com 0.0, accounts.google.com 0.0, rr4---sn-qjp5q5-5c.gvt1.com 0.5, 127.0.0.1 61.3, fonts.gstatic.com 0.1, fonts.googleapis.com 0.0, iiif.archive.org 0.6, content-autofill.googleapis.com 0.0, huggingface.co 0.0, us.aws.cdn.hf.co 23.2
+base ram2 store                      {"rec-v1":[0,0,""],"static-v1":[765,63.7,"pages 48.63, wasm 3.86, hafs-p.json 3.78, wqf.json 0.57, open.svg 0.30, boxes-taj.json 0.27, talks.json 0.24, jam.js 0.22"],"shell-v988":[5,1.2,"index.html 0.53,  0.53, amiri-quran.woff# 0.05, mawsua.html 0.04, jadid.json 0.00"],"idb":"model-int8 23.2","est":[88.6,{"caches":65434880,"indexedDB":23176708,"serviceWorkerRegistrations":21042}]}
+base ram2 folder MB                  {"/Default/Service Worker/CacheStorage":65.4,"/Default/Service Worker":65.5,"/Default/Cache/Cache_Data":23.9,"/Default/Cache":23.9,"/Default/IndexedDB/https_127.0.0.1_8443.indexeddb.blob":22.6,"/Default/IndexedDB":22.7,"/Default":114.7,"/":115.3}
+base ram2 second opening: page ms    1489
+base ram2 ready to touch ms          1898
+base ram2 memory at rest             {"page":120,"all":303}
+base ram2 memory, engine open        {"page":273,"all":455}
+base ram2 reciting                   {"at":1798731331937,"rtf":0.20031071428571418,"live":{"late":1.3316374999999923,"slow":3.817599999999991,"look":5.7686000000000055,"words":20,"judged":20,"right":20},"open":4.070199999999997,"mem":108789760,"riw":"hafs","rate":0.17926210614043955}
+base ram2 highest while reciting     {"page":363,"all":546}
+base ram2 faults                     []
