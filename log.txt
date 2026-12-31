@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+plain   old version whole                  shell-v1043
+plain   opened with                        shell-v1043
+plain   new version whole after ms         3324
+plain   versions kept                      shell-v1044
+plain   then, no line at all               [{"seen":{},"gap":116.70000000000005,"dcl":193,"early":376,"all":584,"page":641,"gone":668},true,"clear",77,6]
+plain   his own things                     ["{\"2:255\":{\"c\":1,\"t\":\"x\"}}","{\"a\":1}",300000,200000,"77"]
+plain   turn                               28
+plain   old text file gone                 ["/data/mushafs.json?v=7,/data/hamish/hafs.json?v=1",true,195]
+plain   large files read                   [1734513,718212,763389,653588,14848852,true]
+plain   faults                             []
