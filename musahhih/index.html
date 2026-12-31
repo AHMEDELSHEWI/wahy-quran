@@ -541,7 +541,7 @@ var T=setInterval(function(){var E=W.ERLY;if(E&&!(E.t&&(mine||E.q))&&Date.now()-
 <script src="awjuh.js?v=2"></script><script src="riwaya.js?v=43"></script><script src="hams.js?v=3"></script><script src="natija.js?v=13"></script><script src="mqcut.js?v=4"></script>
 <script src="riw1405.js?v=31"></script><script src="wordmap.js?v=52"></script><script src="inkmap.js?v=3"></script><script src="hidemap.js?v=34"></script><script src="riwpage.js?v=28"></script><script src="taybayan.js?v=3"></script>
 <script src="tayfast.js?v=1"></script><script src="pageturn.js?v=13"></script><script src="mushafs.js?v=44"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=4"></script>
-<script src="mutashabih.js?v=6"></script><script src="surahkeys.js?v=3"></script><script src="tathbit.js?v=1"></script><script src="ornament.js?v=2"></script><script src="share.js?v=7"></script><script src="recit.js?v=2"></script><script src="hafs.js?v=1"></script><script src="far.js?v=1"></script><script src="phone.js?v=9"></script><script src="jadid.js?v=3"></script><script src="sual.js?v=17"></script><script src="adawat.js?v=36"></script><script src="mawdu.js?v=11"></script><script src="nutq.js?v=10"></script><script src="tadabbur.js?v=24"></script><script src="munim.js?v=9"></script><script src="lughawi.js?v=9"></script><script src="asbab.js?v=11"></script><script src="tarifi.js?v=6"></script><script src="wqf.js?v=11"></script><script src="dawabit.js?v=10"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=9"></script>
+<script src="mutashabih.js?v=6"></script><script src="surahkeys.js?v=4"></script><script src="tathbit.js?v=2"></script><script src="ornament.js?v=2"></script><script src="share.js?v=7"></script><script src="recit.js?v=2"></script><script src="hafs.js?v=1"></script><script src="far.js?v=1"></script><script src="phone.js?v=9"></script><script src="jadid.js?v=3"></script><script src="sual.js?v=17"></script><script src="adawat.js?v=36"></script><script src="mawdu.js?v=11"></script><script src="nutq.js?v=10"></script><script src="tadabbur.js?v=24"></script><script src="munim.js?v=9"></script><script src="lughawi.js?v=9"></script><script src="asbab.js?v=11"></script><script src="tarifi.js?v=6"></script><script src="wqf.js?v=11"></script><script src="dawabit.js?v=10"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=9"></script>
 <script src="wordrules.js?v=6"></script><script src="shafii.js?v=11"></script><script src="cutter.js?v=86"></script>
 <script src="tafscan.js?v=122"></script><script src="irab.js?v=10"></script><script src="ihalat.js?v=9"></script><script src="bridges.js?v=11"></script><script src="myfiles.js?v=8"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=14"></script>
 <script src="ada.js?v=7"></script><script src="durus.js?v=30"></script><script src="hasad.js?v=5"></script><script src="himma.js?v=36"></script><script src="morph.js?v=11"></script><script src="bahth.js?v=3"></script><script src="tfdb.js?v=2"></script><script src="markaz.js?v=6"></script><script src="fawaid.js?v=37"></script><script src="fath.js?v=10"></script><script src="mutun.js?v=7"></script><script src="jam.js?v=76"></script><script src="pubreadings.js?v=2"></script><script src="maani.js?v=1"></script><script src="hamish.js?v=1"></script><script src="waqf.js?v=15"></script><script src="kull.js?v=3"></script>
@@ -950,31 +950,19 @@ function openDurus(){ const body=$('durBody'); $('durT').textContent='دروس �
   Durus.load().then(()=>{ body.innerHTML=Durus.pageHTML(page,ayahsOfPage(page)); }).catch(()=>{ body.innerHTML='<div class="small">أحتاج إلى اتصال بالإنترنت لجلب قائمة الدروس.</div>'; }); }
 $('durBtn').onclick=openDurus; $('durClose').onclick=()=>{ $('durBody').innerHTML=''; $('durD').close(); };
 // ---------- memorising mode (text hidden): look-alike warnings before the trap, hints, a score per page ----------
-const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null, trapAi=-1, shown=null, hideT=0, boxT=0;
+const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null, trapAi=-1, hideT=0;
   const on=()=>hidden&&!!live;
   const load=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }, save=o=>Keep.put(KEY,JSON.stringify(o)), LAST={};
-  function box(html){ const b=$('mutbox'); if(!b) return; clearTimeout(hideT); if(!html){ b.hidden=true; b.innerHTML=''; shown=null; return; } b.innerHTML=html; b.hidden=false; if(shown){ boxT=Date.now(); const off=()=>{ if(b.classList.contains('open')) hideT=setTimeout(off,3000); else box(''); }; hideT=setTimeout(off,15000); } }
-  function trapsOf(a){ const ai=ayat.indexOf(a); if(ai===trapAi) return traps; if(!mutReady){ Mutashabih.build(ayat); mutReady=true; }
-    if(window.Tathbit){ const t=Tathbit.traps(a,idx,ayat); if(t){ if(Tathbit.ready()){ trapAi=ai; traps=t; } return t; } }   // tathbit.js: at most two places an ayah, the nearest ones and those the books speak of
-    const n=a.u.split(' ').length; trapAi=ai; traps=Mutashabih.find(ai,-1,8).filter(r=>r.here[1]<n&&r.len>=3&&r.there[1]<ayat[r.other].u.split(' ').length); return traps; }
-  // a look-alike place: under the page (never on it), first a warning without the answer; once the reader has said
-  // the three words after the shared ones (never before, so nothing still hidden is given away), both places are shown with three words
-  // before and three after in red, to fix the difference in memory
+  function box(html){ const b=$('mutbox'); if(!b) return; clearTimeout(hideT); b.innerHTML=html||''; b.hidden=!html; }
+  // the look-alike of the ayah (tathbit.js: one at most, and only a close one), shown in the strip under the page, with the text hidden or shown; never before he has said the three words after the shared
+  // ones, so nothing still hidden is given away. No line says beforehand that a look-alike comes: it told him the surah and not the difference (his words Dec 31: «مش بس تكتب لي تثبيت المتشابهات وخلاص»)
   const PH={};   // hints asked for before the first ayah of a page is finished
   let pend=[];   // places whose three words run on into the next ayah: shown once those are said
-  function compare(a,r){ const o=ayat[r.other], ai=ayat.indexOf(a), X=mutPair(ai,r), Y=mutKey(X);
-    return '<b>تثبيت المتشابه</b>'+mutLine(X.here,ai,null,Y.here)+'<div class="mpl">هنا: '+placeKey(a,Y.here)+'</div>'+mutLine(X.there,r.other,null,Y.there)+'<div class="mpl">وهناك: '+placeKey(o,Y.there)+'</div>'+(Y.here||Y.there?SurahKeys.note(Y):''); }
-  // one line at a time: eight look-alikes of one phrase used to pass in a second and a half, and none could be read. What is on the strip stays four seconds, or as long as he has it open; a warning whose moment has passed meanwhile is not given
-  function watch(a,upto){ if(!on()||!a||a.s===0) return; const b=$('mutbox'), held=b&&!b.hidden&&(Date.now()-boxT<4000||b.classList.contains('open')), TB=window.Tathbit&&Tathbit.ready(); if(window.Tathbit) Tathbit.at(a,upto||0); if(held&&!TB) return;
-    const wd=wordsDone(a,upto||0), ai=ayat.indexOf(a), full=(a,r,ai)=>{ if(TB){ if(shown&&shown.r===r) box(''); Tathbit.offer(a,r); } else { shown={ai,r,a,full:true}; box(compare(a,r)); } };
-    if(pend.length){ pend=pend.filter(p=>ai>=p.ai&&ai<=p.L.i+1&&(warned.get(p.id)||0)<2); const p=pend.find(p=>ai>p.L.i||(ai===p.L.i&&wd>p.L.w));
-      if(p){ pend=pend.filter(x=>x!==p); warned.set(p.id,2); full(p.a,p.r,p.ai); if(!TB) return; } }
-    for(const r of trapsOf(a)){ const id=ai+':'+r.other+':'+r.here[1], st=warned.get(id)||0;
-      if(st<2&&wd>=r.here[1]){ const L=(r.X||mutPair(ai,r)).here.list.slice(-1)[0]; if(L.i===ai&&wd<=L.w) continue; if(L.i>ai){ if(!pend.some(p=>p.id===id)) pend.push({id,ai,r,a,L}); continue; }
-        warned.set(id,2); full(a,r,ai); if(!TB) break; continue; }
-      if(!held&&st<1&&wd>=Math.max(r.here[0],r.here[1]-2)&&wd<=r.here[1]){ warned.set(id,1); const o=ayat[r.other];
-        shown={ai,r,a}; box('<b>انتبه: يشبه ما في '+esc(placeHere(o))+'</b><div class="mpl">بعد أن تقرأ الكلمات الثلاث التالية يظهر لك الفرق بالأحمر.</div><div style="margin-top:6px"><button class="go" data-tasx="1">اعرض الفرق الآن</button></div>');
-        if(cur) cur.warn++; break; } } }
+  function trapsOf(a){ const ai=ayat.indexOf(a), T=window.Tathbit; if(ai===trapAi) return traps; if(!T) return []; if(!mutReady){ Mutashabih.build(ayat); mutReady=true; } const t=T.traps(a,idx,ayat); if(T.ready()){ trapAi=ai; traps=t; } return t; }
+  function watch(a,upto){ if(!live||live.file||!a||a.s===0) return; const wd=wordsDone(a,upto||0), ai=ayat.indexOf(a);
+    if(pend.length){ pend=pend.filter(p=>ai>=p.ai&&ai<=p.L.i+1&&!warned.has(p.id)); const p=pend.find(p=>ai>p.L.i||(ai===p.L.i&&wd>p.L.w)); if(p){ pend=pend.filter(x=>x!==p); warned.set(p.id,2); Tathbit.offer(p.a,p.r); } }
+    for(const r of trapsOf(a)){ const id=ai+':'+r.other+':'+r.here[1]; if(warned.has(id)||wd<r.here[1]) continue; const L=r.X.here.list.slice(-1)[0]; if(L.i===ai&&wd<=L.w) continue;
+      if(L.i>ai){ if(!pend.some(p=>p.id===id)) pend.push({id,ai,r,a,L}); continue; } warned.set(id,2); Tathbit.offer(a,r); } }
   // the word after the last one he said. The follower's own mark waits a word behind him (what he says last is judged later), so what it has heard to its end is counted too: with the mark alone he was
   // reminded of the word he had just said, and it was written down as forgotten. Before he begins it is the first word of the place he is on; when his place was lost, the word where he left it
   function nextWord(){ const tr=live.tr, R=live.rch; let ai=-1, c=0; if(tr.mode==='track'){ ai=tr.ai; c=tr.c; if(ai>=ayat.length){ ai=tr.basmFor>=0?tr.basmFor:-1; c=0; } } else if(tr.gone){ ai=tr.gone.ai; c=tr.gone.c; }
@@ -984,24 +972,19 @@ const Tas=(()=>{ const KEY='mus.tas'; let cur=null, warned=new Map(), traps=null
   // what he said just before the press is heard first (a moment, 1.2 s at most)
   function hint(){ const L=live; if(!L||L.ask) return; L.ask={to:L.tr.stream.end,t:setTimeout(hintNow,1200)}; if(!(L.tr.stream.end>0)) hintNow(); }
   function hintNow(){ const L=live, q=L&&L.ask; if(!q) return; clearTimeout(q.t); L.ask=null; if(L.stopping) return; const x=nextWord(), a=x&&x.a, wd=x&&x.wd, w=x&&mutWords(a)[wd]; if(!w) return;
-    { const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; } if(window.Adawat) Adawat.peek(a,wd,w); shown=null; $('micSay').hidden=true; box('<div>'+(x.first?'أول الآية '+AR(AYN(a,0)):'الكلمة التالية')+': <b class="mq">'+esc(w)+'</b></div>'); boxT=Date.now(); hideT=setTimeout(()=>box(''),4000); }
+    { const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; } if(window.Adawat) Adawat.peek(a,wd,w); $('micSay').hidden=true; box('<div>'+(x.first?'أول الآية '+AR(AYN(a,0)):'الكلمة التالية')+': <b class="mq">'+esc(w)+'</b></div>'); hideT=setTimeout(()=>box(''),4000); }
   // the reciter prompted him (fath.js): a reminder like «ذكّرني», and the word is not written
   function helped(a,wd){ if(!live||!a||!hidden) return; const p=pageOf(a); if(cur&&cur.p===p) cur.hint++; else PH[p]=(PH[p]||0)+1; if(window.Adawat) Adawat.peek(a,wd,mutWords(a)[wd]||''); }
-  function ayah(a,errs){ if(!on()||!a||a.s===0) return; watch(a,a.u.length); const p=pageOf(a); if(cur&&cur.p!==p) finish(); if(!cur){ cur={p,ay:new Set(),red:0,yel:0,hint:PH[p]||0,warn:0,t:Date.now()}; delete PH[p]; }
+  function ayah(a,errs){ if(!a||a.s===0) return; watch(a,a.u.length); if(!on()) return; const p=pageOf(a); if(cur&&cur.p!==p) finish(); if(!cur){ cur={p,ay:new Set(),red:0,yel:0,hint:PH[p]||0,t:Date.now()}; delete PH[p]; }
     const k=a.s+':'+a.a; if(cur.ay.has(k)) return; cur.ay.add(k); for(const e of errs){ if(e.sev==='red') cur.red++; else cur.yel++; } }
   // one measure everywhere, the share of the words read without a mistake: counted on what was shown, not on what the judge said before the rawi's own readings were set right
   function stat(ay){ let n=0, bad=0, red=0, yel=0; for(const k of ay){ const a=idx[k]; if(!a||a.s===0) continue; const c=!(k in lastErrs)&&Nat.card(k), E=c?c.errs:lastErrs[k]||[], R=E.filter(e=>e.sev==='red'); n+=a.u.split(' ').length; red+=R.length; yel+=E.length-R.length; bad+=badW(a,R); } return {n,red,yel,pct:pct10(n,bad)}; }
   // «أصبتُ»: the page's percentage of this recitation is counted again
   function redo(p){ const H=load(), L=H[p]||[], z=L[L.length-1]; if(!z||z.s!==SESS||!LAST[p]) return; const st=stat(LAST[p]); if(!st.n) return; Object.assign(z,{pct:st.pct,red:st.red,yel:st.yel}); save(H); }
-  function finish(){ if(!live) for(const p in PH) delete PH[p]; box(''); if(window.Tathbit&&!on()) Tathbit.stop(); /* a place that waits for the top of the next page outlives the turn */ const c=cur; cur=null; warned.clear(); pend=[]; if(!c||!c.ay.size) return;
+  function finish(){ if(!live) for(const p in PH) delete PH[p]; box(''); if(window.Tathbit&&!live) Tathbit.stop(); /* what stands in the strip outlives the turn of the page */ const c=cur; cur=null; warned.clear(); pend=[]; if(!c||!c.ay.size) return;
     for(const a of ayahsOfPage(c.p)){ const k=a.s+':'+a.a, x=!(k in lastErrs)&&Nat.card(k); if(x&&x.hid&&x.upto==null||(lastErrs[k]||[]).some(e=>e.ayah)) c.ay.add(k); }   /* an ayah he passed over is of the page too, and he stopped in the middle of the page and went on: what he said of it from memory before he stopped is of the same recitation */
     LAST[c.p]=c.ay; const st=stat(c.ay); if(st.n&&Himma.det()){ const all=ayahsOfPage(c.p).filter(a=>a.s>0).length, H=load(); H[c.p]=PScore.join(H[c.p]||[],{t:Date.now(),pct:st.pct,n:c.ay.size,of:all,red:st.red,yel:st.yel,hint:c.hint,s:SESS},8,x=>PScore.most(x.n,x.of)); save(H); } if(c.hint) Nat.hint(c.hint); }
-  document.addEventListener('click',e=>{ const x=e.target.closest&&e.target.closest('[data-tasx]'); if(!x) return;
-    if(x.dataset.tasx==='1'&&shown){ if(cur) cur.hint++; warned.set(shown.ai+':'+shown.r.other+':'+shown.r.here[1],2); if(window.Tathbit&&Tathbit.ready()){ const q=shown; box(''); Tathbit.show(q.a,q.r); } else box(compare(shown.a,shown.r)); }
-    else { box(''); if(x.dataset.tasx==='3') Tathbit.tap(); } });
-  // the line that names the place while the panel waits for room; it stays until the panel opens
-  function say(html){ const b=$('mutbox'); if(!b) return; if(html){ if(!b.hidden&&Date.now()-boxT<4000&&!b.querySelector('[data-tasx="3"]')) return false; shown=null; box(html); boxT=Date.now()-2500; } else if(b.querySelector('[data-tasx="3"]')) box(''); return true; }
-  if(window.Tathbit) Tathbit.init({ayat:()=>ayat,esc:x=>esc(x),AR:n=>AR(n),AYN:(...z)=>AYN(...z),names:()=>D.names,fmt:(...z)=>mutFmt(...z),say,hidden:on,place:wordSpot});
+  if(window.Tathbit) Tathbit.init({ayat:()=>ayat,esc:x=>esc(x),AR:n=>AR(n),AYN:(...z)=>AYN(...z),names:()=>D.names,words:a=>mutWords(a),mark:a=>mutFmt().mark(a.a,a),form:(s,a,w)=>Riw.cur()!=='hafs'&&window.Riw1405&&Riw1405.form?Riw1405.form(s,a,w):null,hafs:()=>Riw.cur()==='hafs',on:()=>!!live});
   return {watch,hint,hintNow,helped,ayah,finish,load,redo,hush:()=>{ box(''); if(window.Tathbit) Tathbit.stop(); }};
 })();
 // ---------- riwaya: which transmission the reciter follows; uses the private readings file on this phone ----------
@@ -2817,8 +2800,6 @@ function liveTurn(a,done){ if(QUIET) return; const p=pageOf(a); if(p===page){ LI
   if(seq||done){ LIVEPG=0; AUTOGO=true; try{ go(p); }finally{ AUTOGO=false; } } else LIVEPG=p; }
 let AUTOGO=false;   // the page turned by itself; any other turn while he recites is his own hand, and what he reads on that page is a new passage (Tracker.opened)
 // a page larger than the screen (the phone on its side): the line he is reading is kept before his eyes. A page that fits the screen never moves
-// where the word he comes to next stands on the screen; null where the page has no known place for it
-function wordSpot(a,upto){ const im=$('pimg'); if(!a||!im||pageOf(a)!==page||TURN.g) return null; const H=im.__v?im.__v.o.H:im.naturalHeight; if(!H) return null; const k=a.s+':'+a.a, w=wordsDone(a,upto||0), L=(pageItems(view,page)||[]).filter(o=>o.k===k&&o.y0!=null&&o.w>=0), it=L.find(o=>o.w>=w)||L[L.length-1]; if(!it) return null; const r=im.getBoundingClientRect(), f=r.height/H; return {y0:r.top+it.y0*f,y1:r.top+it.y1*f}; }
 function inSight(a,upto){ if(QUIET||document.documentElement.scrollHeight<=innerHeight+60||pageOf(a)!==page||Date.now()-LASTTOUCH<4000||document.querySelector('dialog[open]')) return; const im=$('pimg'); if(!im||!im.naturalHeight||TURN.g) return;
   const k=a.s+':'+a.a, w=wordsDone(a,upto||0), L=(pageItems(view,page)||[]).filter(o=>o.k===k&&o.y0!=null&&o.w>=0), it=L.find(o=>o.w>=w)||L[L.length-1]; if(!it) return; const r=im.getBoundingClientRect(), f=r.height/im.naturalHeight, y0=r.top+it.y0*f, y1=r.top+it.y1*f; if(y0<0||y1>innerHeight-50) scrollBy(0,y0-innerHeight*.2); }
 let QUIET=false;   // the correction comes after the reading: nothing on the page moves or is marked while he reads
@@ -3109,7 +3090,7 @@ async function autoModel0(){
 window.TSJX={ get D(){ return D; }, get live(){ return live; }, get LOC(){ return LOC; }, get TAY(){ return TAY; }, get ayat(){ return ayat; }, get idx(){ return idx; }, get sel(){ return sel; }, get page(){ return page; }, get lastErrs(){ return lastErrs; }, get session(){ return session; }, get worker(){ return worker; }, get SESS(){ return SESS; }, get STARTING(){ return STARTING; }, get HOLD(){ return HOLD; }, get LIVEPG(){ return LIVEPG; }, get PRE(){ return PRE; }, get CARDN(){ return CARDN; }, get SHOWN(){ return SHOWN; }, get TELLQ(){ return TELLQ; }, get LOOKQ(){ return LOOKQ; }, get EXTRA(){ return EXTRA; }, get NETFAIL(){ return NETFAIL; }, set LOC(v){ LOC=v; }, set TAY(v){ TAY=v; }, set live(v){ live=v; }, set SESS(v){ SESS=v; }, set sel(v){ sel=v; }, set STARTING(v){ STARTING=v; }, set HOLD(v){ HOLD=v; }, set LIVEPG(v){ LIVEPG=v; }, set PRE(v){ PRE=v; }, set CARDN(v){ CARDN=v; }, Riw, SessRec, SCR, AR, AYN, CW, esc, EMSG, dataIn, getStops, modelStart, stopLive, pageOf, ayahsOfPage, go, idbHas, idbGet, idbPut, runModel, ear2, engFree, drawPre, clearMarks, handleStep };   // tasjil.js, a picked recording
 }
 </script><script src="tasjil.js?v=3"></script><script src="tilawa.js?v=1"></script>
-<script src="taytab.js?v=4"></script><script src="maraji.js?v=6"></script><script src="ui2.js?v=73"></script>
+<script src="taytab.js?v=4"></script><script src="maraji.js?v=6"></script><script src="ui2.js?v=74"></script>
 <script>if(/[?&]fill=1/.test(location.search)) document.write('<script src="fill.js?v=20"><\/script>');</script>
 </template>
 </body>

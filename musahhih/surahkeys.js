@@ -161,5 +161,5 @@
   const LEGEND = 'الحرف الأزرق مشترك بين اسم السورة ولفظها، علامةً للحفظ لا تفسيرًا.';
   if (typeof document !== 'undefined') document.addEventListener('click', e => { const z = e.target.closest && e.target.closest('[data-skb]'); if (!z || !J) return; e.stopPropagation(); e.preventDefault();
     const [b, p] = z.dataset.skb.split(':').map(Number), B = J.b[b], K = root.TafScan && root.TafScan.BOOKS; if (!K) return; const id = 'sk-' + b; if (!K[id]) K[id] = B.s; root.TafScan.zoom(id, p + B.s.off); }, true);
-  root.SurahKeys = { clusters, letters, setNames, group, tells, swaps, choose, word, inName, load, use, pair, places, marks, probe, mark, nameHTML, wordHTML, note, LEGEND, ready: () => !!J };
+  root.SurahKeys = { clusters, letters, setNames, group, tells, swaps, choose, word, inName, load, use, pair, places, marks, probe, mark, nameHTML, wordHTML, note, LEGEND, CALL, cite: b => esc(J.b[b[0]].t) + '، ص ' + AR(b[1]), ready: () => !!J };
 })(typeof window !== 'undefined' ? window : globalThis);
