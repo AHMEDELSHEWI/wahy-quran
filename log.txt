@@ -1,0 +1,43 @@
+03:22:07 android 14 versionName=113.0.5672.136 MemTotal:        3050212 kB
+03:22:09 Performing Streamed Install
+Success
+03:22:24 opened 4625 Chrome/113 app 41 mem 2 412x842@2.625 sw 
+03:22:35 page 46
+03:22:35 === download
+03:22:38 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":1117,"calls":2,"c":[[46,208,"null"],[46,207,"null"]]}
+03:22:58 saved after 20050
+03:23:14 shown 15560
+03:23:14 --- download 38.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":1017,"calls":3,"c":[[46,208,"null"],[46,207,"null"],[46,14329,"ok"]]} mem github.ahmedelshewi.musahhih 227, 0 683 logs 
+03:23:15 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 03:22 tay_TayseerAsem.pdf
+03:23:15 === more
+03:23:41 warsh saved 12692 shown 11658
+03:24:00 qalun saved 10292 shown 8363
+03:24:01 total 257316
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 03:22 tay_TayseerAsem.pdf
+-rwxrws--- 1 u0_a192 ext_data_rw 86290129 2026-12-31 03:23 tay_TayseerKaloon.pdf
+-rwxrws--- 1 u0_a192 ext_data_rw 92511141 2026-12-31 03:23 tay_TayseerWarsh.pdf
+03:24:01 --- more 45.3 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":12,"gap":1217,"calls":9,"c":[[46,58,"null"],[46,54,"null"],[46,10687,"ok"],[46,123,"null"],[46,120,"null"],[46,7950,"ok"]]} mem github.ahmedelshewi.musahhih 214, 0 900 logs 
+03:24:01 === slow
+03:24:30 slow x1 warsh ms 8339 MB read 93 requests 178 github.ahmedelshewi.musahhih 211, 0 497 [[46,8271,"ok"],[46,8269,"ok"]]
+03:24:30 slow x1 qalun ms 134 MB read 0 requests 0 github.ahmedelshewi.musahhih 215, 0 524 [[46,8271,"ok"],[46,8269,"ok"],[46,26,"ok"],[46,27,"ok"]]
+03:24:46 slow x6 warsh ms 201 MB read 0 requests 0 github.ahmedelshewi.musahhih 212, 0 424 [[46,144,"ok"],[46,128,"ok"]]
+03:24:56 slow x6 qalun ms 7708 MB read 87 requests 166 github.ahmedelshewi.musahhih 210, 0 508 [[46,144,"ok"],[46,128,"ok"],[46,7700,"ok"],[46,7677,"ok"]]
+03:24:56 --- slow 54.3 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":17,"calls":4,"c":[[46,144,"ok"],[46,128,"ok"],[46,7700,"ok"],[46,7677,"ok"]]} mem github.ahmedelshewi.musahhih 210, 0 508 logs ERROR start TypeError: Failed to fetch
+    at <anonymous>:2474:19
+    at <anonymous>:2506:3
+    at next (https://ahmedelshewi.github.io/wahy-quran/musahhih/:527:158)
+    at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:528:181)
+03:24:56 crash 
+03:24:57 lmk 12-31 03:23:14.390   153   153 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 03:23:14.390   153   153 I lowmemorykiller: Properties reinitilized
+12-31 03:23:14.390  6138  6138 I lowmemorykiller: lmkd updated properties successfully
+12-31 03:23:14.391   153   153 I lowmemorykiller: lmkd data connection dropped
+12-31 03:23:14.391   153   153 I lowmemorykiller: closing lmkd data connection
+12-31 03:23:14.576     0     0 I init    : Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 6138) exited with status 0 oneshot service took 0.061000 seconds in background
+12-31 03:23:14.581     0     0 I init    : Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 6138) process group...
+12-31 03:24:05.505  6376  6421 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-31 03:24:05.505  6376  6421 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-31 03:24:10.819  6376  6376 I chromium: [INFO:CONSOLE(2500)] "start TypeError: network error", source:  (2500)
+12-31 03:24:35.101  6607  6607 I chromium: [INFO:CONSOLE(2500)] "start TypeError: Failed to fetch
+12-31 03:24:35.101  6607  6607 I chromium:     at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:528:181)", source:  (2500)
