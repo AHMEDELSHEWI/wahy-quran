@@ -1,0 +1,18 @@
+04:06:27 android 14 versionName=113.0.5672.136 MemTotal:        2534120 kB
+04:06:29 Performing Streamed Install
+Success
+04:06:53 opened 8579 Chrome/113 app 41 mem 2 412x842@2.625 sw static-v1
+04:07:03 page 46
+04:07:03 === download
+04:07:06 {"p":46,"v":"imgriw","r":"warsh","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (ورش عن نافع من طريق الأزرق) يُنزَّل الآن من موقع ناشره (٨٨ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة","renders":3,"gap":1767,"calls":2,"c":[[46,360,"null"],[46,359,"null"]]}
+04:07:32 saved after 25206
+04:07:44 shown 11913
+04:07:44 --- download 40.5 s {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":1650,"calls":3,"c":[[46,360,"null"],[46,359,"null"],[46,10950,"ok"]]} mem github.ahmedelshewi.musahhih 133, 0 354 logs 
+04:07:46 total 90348
+-rwxrws--- 1 u0_a192 ext_data_rw 92511141 2026-12-31 04:07 tay_TayseerWarsh.pdf
+04:07:46 === damaged
+04:07:48 -rw-rw---- 1 u0_a192 ext_data_rw 20971520 2026-12-31 04:07 /sdcard/Android/data/io.github.ahmedelshewi.musahhih/files/lib/tay_TayseerWarsh.pdf
+04:11:56 older page, loaded again
+04:17:59 older page, loaded again
+04:24:02 older page, loaded again
+exit 124
