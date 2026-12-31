@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>awj-probe</title><style>body{margin:0;background:#ddd;font:12px monospace}iframe{border:0;background:#fff;display:block}pre{white-space:pre-wrap;direction:ltr;margin:4px}</style>
+<!-- صفحة تجربة: تفتح ورقة أوجه كل راوٍ بمقاس الهاتف، وتلمس كل اختيار فيها، وتكتب: هل تظهر كلها بلا تمرير، وهل يتبعها المصحف والتصحيح. awj-probe.html?w=384&h=785&u=riw-next.html -->
+<pre id="o"></pre><script>
+const Q=new URLSearchParams(location.search), W=+Q.get('w')||384, H=+Q.get('h')||785, o=document.getElementById('o'), log=t=>o.textContent+=t+'\n', S=ms=>new Promise(r=>setTimeout(r,ms));
+const f=document.createElement('iframe'); f.width=W; f.height=H; f.src=(/^[\w-]+\.html$/.test(Q.get('u')||'')?Q.get('u'):'riw-next.html')+'?page=152'; document.body.append(f);
+(async()=>{ const L=localStorage, keep={}; for(const k of ['mus.riw','mus.riwLast','mus.wajh','mus.riwRecent','mus.view4']) keep[k]=L.getItem(k);
+  try{ const w=f.contentWindow; for(let i=0;i<80&&!(w.document.querySelector&&w.document.querySelector('#musD')&&w.eval&&(()=>{ try{ return w.eval('typeof Riw==="object"&&ayat.length>100'); }catch(e){ return false; } })());i++) await S(500);
+  await S(2500); const d=w.document, q=s=>d.querySelector(s), D=q('#musD'); let bad=0, n=0, tall=0;
+  const foot=()=>w.eval('(()=>{ const k=Riw.cur(), c=Riw1405.LIST[k]; return Riw1405.has(k)&&c&&c.way?c.way():"-"; })()'), drawn=()=>w.eval('Vec1405.rk?Vec1405.rk(page):""');
+  q('#mbM').click(); await S(400);
+  for(const k of w.eval('Riw.IM.flatMap(x=>x[1])')){ const back=d.querySelector('[data-awj="0"]'); if(back){ back.click(); await S(60); } w.eval('RiwX.AWJUH["'+k+'"]||[]').forEach(r=>w.eval('RiwX').setWajh(k,r[0],'')); d.querySelector('[data-riw="'+k+'"]').click(); await S(350);
+    if(Q.get('only')&&Q.get('only')!==k) continue; const seen=new Set(), line=[]; const see=()=>{ n++; const b=D.getBoundingClientRect(), over=D.scrollHeight-D.clientHeight; tall=Math.max(tall,b.height); const wide=[...D.querySelectorAll('.wj')].some(e=>e.scrollWidth>e.clientWidth+1)||[...D.querySelectorAll('.wj,.wjt,.wjf,.wjn,.awk')].some(e=>e.getBoundingClientRect().right>W+1||e.getBoundingClientRect().left<-1); if(over>1||b.top<0||wide){ bad++; line.push('!! over '+over+' top '+b.top+' wide '+wide); }
+      const ids=[...D.querySelectorAll('.wj[aria-pressed=true]')], rows=D.querySelectorAll('.wjc').length; if(ids.length!==rows){ bad++; line.push('!! rows '+rows+' lit '+ids.length); } return ids.map(e=>e.dataset.wi+'='+(e.dataset.wv||'all')).join(',')+' > '+foot()+'/'+drawn()+' h'+Math.round(b.height)+(q('.wjn')?' N':''); };
+    line.push(see()); const walk=async depth=>{ const rows=[...D.querySelectorAll('.wjc')]; if(depth>=rows.length) return; const vs=[...rows[depth].children].map(b=>[b.dataset.wi,b.dataset.wv]); for(const [i,v] of vs){ const b=[...D.querySelectorAll('.wj')].find(x=>x.dataset.wi===i&&x.dataset.wv===v); if(!b) continue; b.click(); await S(90); const s=see(); if(!seen.has(s)){ seen.add(s); line.push(s); } await walk(depth+1); } };
+    await walk(0); log(k+'\n   '+line.join('\n   ')); }
+  // closing: the last choice stays, whichever way the sheet is closed
+  const how={ 'tamm':()=>q('.awk').click(), 'outside':()=>D.dispatchEvent(new w.MouseEvent('click',{bubbles:true})), 'back':()=>w.history.back(), 'escape':()=>{ const e=new w.Event('cancel',{cancelable:true}); if(D.dispatchEvent(e)) D.close(); } };
+  if(D.open) D.close(); await S(300); w.eval("Riw.set('khalaf_an_hamza')"); await S(300);
+  for(const h in how) for(const v of ['sakt','tark','']){ q('#mbM').click(); await S(350); q('[data-awj="1"]').click(); await S(100); D.querySelector('.wj[data-wv="'+v+'"]').click(); await S(150); how[h](); await S(500); const wj=w.eval("RiwX.wajhOf('khalaf_an_hamza').sakt||''"), way=foot(), want=v==='tark'?'n':'s', ok=!D.open&&wj===v&&way===want; if(!ok) bad++; log('close by '+h+', '+(v||'all')+': closed '+!D.open+', correction '+(wj||'all')+', page '+way+'/'+drawn()+(ok?'':' !!')); }
+  log('sheets seen '+n+', tallest '+Math.round(tall)+' of '+H+', wrong '+bad); }catch(e){ log('ERR '+(e&&e.stack||e)); }
+  for(const k in keep) keep[k]==null?L.removeItem(k):L.setItem(k,keep[k]); log('done awj'); })();
+</script>

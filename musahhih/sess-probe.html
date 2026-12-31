@@ -1,0 +1,9 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>probe</title></head><body style="background:#fff;font:16px system-ui">
+<p>صفحة فحص: تضع تسجيلًا تجريبيًا قصيرًا إن لم يكن على هذا الجهاز تسجيل محفوظ.</p><pre id="o"></pre>
+<script>
+const open_=()=>new Promise((r,j)=>{const q=indexedDB.open('musahhih',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
+(async()=>{const db=await open_(),get=k=>new Promise(r=>{const q=db.transaction('f').objectStore('f').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});
+ if(await get('lastSess')){document.getElementById('o').textContent='exists';return}
+ const u=new Uint8Array(400000);for(let i=0;i<u.length;i++)u[i]=i*7;const v={blob:new Blob([u],{type:'audio/webm'}),rep:{at:new Date().toISOString(),secs:5,riwaya:'hafs',probe:1,ayat:[{ayah:'1:2',text:'',errs:[]}]}};
+ await new Promise((r,j)=>{const t=db.transaction('f','readwrite');t.objectStore('f').put(v,'lastSess');t.oncomplete=r;t.onerror=j});document.getElementById('o').textContent='saved'})();
+</script></body></html>

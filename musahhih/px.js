@@ -1,0 +1,9 @@
+// A test tool, not part of the program: shows a text as black/white/colour points, so that a saved picture of the page carries it whole
+// (one point holds three bits; the first 32 bits are the text's length in bytes, the next 32 a sum to check it by).
+window.PX=t=>{ const b=new TextEncoder().encode(t), W=480, bits=(b.length+8)*8, H=Math.ceil(bits/3/W), c=document.createElement('canvas'); c.width=W; c.height=H;
+  let sum=0; for(const x of b) sum=(sum*31+x)>>>0; const all=new Uint8Array(b.length+8); new DataView(all.buffer).setUint32(0,b.length); new DataView(all.buffer).setUint32(4,sum); all.set(b,8);
+  const g=c.getContext('2d'), im=g.createImageData(W,H), d=im.data; for(let i=0;i<W*H;i++){ for(let k=0;k<3;k++){ const n=i*3+k; d[i*4+k]=n<bits&&(all[n>>3]>>(7-(n&7)))&1?255:0; } d[i*4+3]=255; } g.putImageData(im,0,0);
+  c.style.cssText='position:fixed;left:0;top:0;width:'+W+'px;height:'+H+'px;image-rendering:pixelated;z-index:99999;margin:0'; c.id='pxc'; document.body.append(c); document.title='PX '+b.length+' '+H; };
+// the same for a long text: packed first, twelve bits to a point (1100 by 840 points hold about 1.3 million bytes)
+window.PX4=async t=>{ const W=1100,H=840,z=new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); let sum=0; for(const x of z) sum=(sum*31+x)>>>0; const all=new Uint8Array(z.length+8), dv=new DataView(all.buffer); dv.setUint32(0,z.length); dv.setUint32(4,sum); all.set(z,8);
+  const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'), im=g.createImageData(W,H), d=im.data; for(let i=0;i<W*H;i++){ for(let k=0;k<3;k++){ const n=i*3+k, b=all[n>>1]||0; d[i*4+k]=((n&1)?b&15:b>>4)*17; } d[i*4+3]=255; } g.putImageData(im,0,0); c.style.cssText='position:fixed;left:0;top:0;width:'+W+'px;height:'+H+'px;image-rendering:pixelated;z-index:99999;margin:0'; document.body.append(c); document.title='PX4 '+z.length; };

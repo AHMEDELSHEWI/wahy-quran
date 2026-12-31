@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>matn rows</title><style>body{margin:6px;background:#fff;font:13px system-ui}pre{direction:ltr;white-space:pre-wrap;margin:0}canvas{border:1px solid #ccc;margin:2px;vertical-align:top}</style></head><body><pre id="o"></pre><div id="b"></div>
+<script>
+// A test page, not part of the program: the printed lines of a poem's scanned pages, by their ink.
+// ?id=item&stem=name&leaf=2,3 : for each line its top and bottom, and its runs of ink across (parted by more than &gap=60 dots); &w=300 draws the page with them
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), E=encodeURIComponent, id=P.get('id'), st=P.get('stem'), GAP=+(P.get('gap')||60);
+(async()=>{ for(const l of P.get('leaf').split(',')) try{ const k=String(l).padStart(4,'0'), i=new Image(); i.crossOrigin='anonymous';
+  await new Promise((r,x)=>{ i.onload=r; i.onerror=x; i.src='https://archive.org/download/'+id+'/'+[st+'_jp2.zip',st+'_jp2',st+'_'+k+'.jp2'].map(E).join('/')+'&ext=jpg&reduce=0'; });
+  const W=i.naturalWidth, H=i.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(i,0,0); const D=g.getImageData(0,0,W,H).data, ink=(x,y)=>D[(y*W+x)*4+1]<140;
+  const R=[]; let a=-1; for(let y=0;y<=H;y++){ let n=0; if(y<H) for(let x=0;x<W;x+=2) if(ink(x,y)) n++; if(n>1){ if(a<0) a=y; } else if(a>=0){ if(y-a>4) R.push([a,y]); a=-1; } }
+  const L=[]; for(const [y0,y1] of R){ const X=[]; let s=-1,e=-1; for(let x=0;x<W;x++){ let k=0; for(let y=y0;y<y1;y++) if(ink(x,y)){ k=1; break; } if(k){ if(s<0) s=x; else if(x-e>GAP){ X.push([s,e]); s=x; } e=x; } } if(s>=0) X.push([s,e]); L.push([y0,y1,X]); }
+  o.textContent+=l+' '+W+'x'+H+' '+L.map(r=>r[0]+'-'+r[1]+':'+r[2].map(x=>x.join('-')).join(',')).join(' | ')+'\n';
+  if(P.get('w')){ g.lineWidth=4; for(const [y0,y1,X] of L) for(const [s,e] of X){ g.strokeStyle='#d00'; g.strokeRect(s,y0,e-s,y1-y0); } c.style.width=P.get('w')+'px'; document.getElementById('b').append(c); }
+ }catch(e){ o.textContent+=l+' ERR '+e+'\n'; } o.textContent+='DONE'; })();
+</script></body></html>

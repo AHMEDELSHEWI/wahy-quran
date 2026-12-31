@@ -1,0 +1,9 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><title>leaf strips</title><style>body{margin:4px;background:#fff;font:12px system-ui}canvas{width:100%;display:block;border-bottom:1px solid #99c}</style></head><body>
+<script>
+// A test page, not part of the program: parts of a scan's leaves, one under the other, to look at with the eye.
+// ?id=item&stem=name&sub=folder&l=leaf:y0:y1,leaf:y0:y1 (full-size heights) &x=300:3440 &r=2
+const P=new URLSearchParams(location.search), E=encodeURIComponent, id=P.get('id'), st=P.get('stem'), sub=P.get('sub')||'', r=+(P.get('r')||2), Q=1<<r, [X0,X1]=(P.get('x')||'260:3480').split(':').map(Number); let n=0;
+for(const t of P.get('l').split(',')){ const [l,a,b]=t.split(':').map(Number), d=document.createElement('div'), c=document.createElement('canvas'); d.textContent=t; document.body.append(d,c); c.width=(X1-X0)/Q; c.height=(b-a)/Q; n++;
+  const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>{ c.getContext('2d').drawImage(i,X0/Q,a/Q,(X1-X0)/Q,(b-a)/Q,0,0,c.width,c.height); if(!--n){ document.title='ready'; const e=document.createElement('p'); e.textContent='DONE'; document.body.append(e); } }; i.onerror=()=>{ d.textContent+=' no picture'; n--; };
+  i.src='https://archive.org/download/'+id+'/'+[...(sub?sub.split('/'):[]),st+'_jp2.zip',st+'_jp2',st+'_'+String(l).padStart(4,'0')+'.jp2'].map(E).join('/')+'&ext=jpg&reduce='+r; }
+</script></body></html>

@@ -1,0 +1,11 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><title>strips</title></head><body style="background:#fff;margin:2px"><div id="b" style="display:flex;flex-wrap:wrap;gap:1px 8px"></div>
+<script>
+// A test page, not part of the program: strips cut from a scanned book's pages, one under the other, to read them at a glance.
+// ?id=item&z=leaf:top-bottom,leaf:top-bottom&x=left-right&s=width on the screen (the archive's own reading names give the file)
+const P=new URLSearchParams(location.search), E=encodeURIComponent, id=P.get('id'), b=document.getElementById('b'), [XA,XB]=(P.get('x')||'0-9999').split('-').map(Number), S=+(P.get('s')||500);
+(async()=>{ const m=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()), st=P.get('stem')||(m.files||[]).filter(f=>/\.pdf$/i.test(f.name)&&f.source==='original')[0].name.replace(/\.pdf$/i,'');
+  const Z=P.get('z').split(',').map(t=>{ const [l,r]=t.split(':'), [a,z]=r.split('-').map(Number); return {l:+l,a,z}; }), B={};
+  for(const z of Z){ const d=document.createElement('div'); d.style.cssText='font:9px monospace;width:'+S+'px;position:relative;border-top:1px solid #ccc'; d.innerHTML='<span style="position:absolute;left:0;top:0;background:#ff9">'+z.l+':'+z.a+'</span>'; b.append(d); (B[z.l]=B[z.l]||[]).push([z,d]); }
+  const Q=Object.keys(B); let n=0; await Promise.all([...Array(10)].map(async()=>{ while(Q.length){ const l=Q.shift(); for(let t=0;t<4;t++){ const i=new Image(); i.src='https://archive.org/download/'+id+'/'+[st+'_jp2.zip',st+'_jp2',st+'_'+l.padStart(4,'0')+'.jp2'].map(E).join('/')+'&ext=jpg&reduce=1'+(t?'&t='+t:''); try{ await i.decode(); }catch(e){ continue; }
+        for(const [z,d] of B[l]){ const c=document.createElement('canvas'), W=Math.min(XB/2,i.naturalWidth)-XA/2; c.width=W; c.height=(z.z-z.a)/2; c.getContext('2d').drawImage(i,-XA/2,-z.a/2); c.style.cssText='width:'+S+'px;display:block'; d.append(c); } break; } document.title=(++n)+''; } })); document.title='DONE'; const e=document.createElement('i'); e.textContent='DONE'; b.append(e); })();
+</script></body></html>

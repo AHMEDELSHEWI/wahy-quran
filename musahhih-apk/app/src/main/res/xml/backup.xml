@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a new phone brings back the khatma, the wird, the mistakes and the last page; never the books or the pages saved (too large for Android's backup) -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="state.xml" />
+        <include domain="sharedpref" path="wird.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="state.xml" />
+        <include domain="sharedpref" path="wird.xml" />
+    </device-transfer>
+</data-extraction-rules>

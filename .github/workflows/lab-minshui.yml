@@ -1,0 +1,44 @@
+name: lab minshui
+on: { push: { branches: [ lab-minshui ] } }
+permissions: { contents: write }
+concurrency: { group: lab-minshui, cancel-in-progress: true }
+env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy: { fail-fast: false, matrix: { j: [ "b 412x915 sv", "c 360x640", "u up" ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          cp lab/ui/*.js .; mkdir -p out /tmp/old; set -- ${{ matrix.j }}; J=$1; shift; echo J=$J >> $GITHUB_ENV
+          if [ "$J" = u ]; then git fetch -q --depth 1 origin main && git archive FETCH_HEAD musahhih | tar x -C /tmp/old; timeout 540 node upgrade.js > out/log.txt 2>&1; else node mock.js musahhih/data/minshawi.json; timeout 540 node ui.js $@ > out/log.txt 2>&1; fi; echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        run: cd out && echo -n ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm out && git push -qf "$TO" HEAD:refs/heads/lab-minshui-$J
+  emu:
+    if: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: |
+          M=musahhih-apk/app/src/main/java/io/github/ahmedelshewi/musahhih/MainActivity.java
+          sed -i 's|https://ahmedelshewi.github.io/wahy-quran/musahhih/|http://localhost:8123/wahy-quran/musahhih/|; s|OWN_HOST = "ahmedelshewi.github.io"|OWN_HOST = "localhost"|; s|super.onCreate(saved);|super.onCreate(saved); WebView.setWebContentsDebuggingEnabled(true);|' $M
+          sed -i 's|<domain includeSubdomains="true">alwa7y.com</domain>|<domain includeSubdomains="true">alwa7y.com</domain><domain includeSubdomains="true">localhost</domain>|' musahhih-apk/app/src/main/res/xml/network_security_config.xml
+          mkdir -p out; cd musahhih-apk && echo "sdk.dir=$ANDROID_HOME" > local.properties && gradle --no-daemon -q assembleDebug 2>&1 | tail -30 > ../out/build.txt; ls -l app/build/outputs/apk/debug
+      - run: |
+          cp lab/ui/*.js .; node mock.js musahhih/data/minshawi.json; echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME; yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          I="system-images;android-34;google_apis;x86_64"; sdkmanager --install "$I" emulator platform-tools > sdk.log 2>&1 || tail -5 sdk.log; echo no | avdmanager create avd -n t -k "$I" -d pixel_6 --force || true
+          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 -gpu guest > emu.log 2>&1 &
+          timeout 300 adb wait-for-device; for i in $(seq 120); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 20; timeout 900 node emu.js > out/log.txt 2>&1; cat out/log.txt
+      - if: always()
+        run: cd out && echo -n ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm out && git push -qf "$TO" HEAD:refs/heads/lab-minshui-e

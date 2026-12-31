@@ -1,0 +1,9 @@
+<resources>
+    <!-- the page stands between the phone's own bars as before, not under them -->
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">#0F6B4A</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

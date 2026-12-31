@@ -1,0 +1,16 @@
+<!doctype html><html lang="ar"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>wqf test</title>
+<style>body{margin:0;font:12px monospace;background:#fff}#f{border:0;border-right:2px solid #c00;float:left;background:#fff}#o{white-space:pre-wrap;direction:ltr;margin:4px}</style>
+<iframe id="f"></iframe><pre id="o"></pre>
+<script>
+/* opens the word panel at «الوقف والابتداء» for the words asked (?q=2:255:6,107:4:1) at a phone's size, says how tall the panel is against its screen, and stays on the last one; &b=1 opens the first book page button (0-based n: &b=n+1); &riw=warsh */
+const Q=new URLSearchParams(location.search), f=document.getElementById('f'), o=document.getElementById('o'), log=t=>o.textContent+=t+'\n', wait=ms=>new Promise(r=>setTimeout(r,ms));
+f.width=+(Q.get('w')||384); f.height=+(Q.get('h')||785);
+(async()=>{ try{ const riw=Q.get('riw'), old=localStorage.getItem('mus.riw'), V4=localStorage.getItem('mus.view4'); if(riw){ localStorage.setItem('mus.riw',riw); localStorage.setItem('mus.view4','imgriw'); }
+  let w,d; for(const q of (Q.get('q')||'2:255:6').split(',')){
+    f.src='about:blank'; await wait(50); f.src='musahhih/index.html?page='+(Q.get('page')||50)+'&noprep=1&nooff=1'+'&word='+q; d=null; for(let i=0;i<160;i++){ await wait(250); w=f.contentWindow; d=f.contentDocument; const b=d&&d.querySelector('#wdBody [data-wt='+(Q.get('tab')||'wqf')+']'); if(b){ if(d.querySelector('.wqH')) break; if(b.getAttribute('aria-selected')!=='true') b.click(); } }
+    await wait(1400);
+    const D=d.getElementById('wd'), P=d.querySelector('.wqP'), sc=[D,...D.querySelectorAll('*')].filter(x=>x.scrollHeight>x.clientHeight+3&&/auto|scroll/.test(w.getComputedStyle(x).overflowY)); log(q+' '+(P?P.querySelector('.wqH').textContent:'none')+' pane '+(P?Math.round(P.getBoundingClientRect().height)+' bottom '+Math.round(P.getBoundingClientRect().bottom):'')+' of '+w.innerHeight+(sc.length?' scrolls '+sc.map(x=>(x.id||x.className)+' '+x.scrollHeight+'/'+x.clientHeight).join(','):'')); }
+  if(Q.get('b')){ const B=d.querySelectorAll('.wqP [data-wqz]'); B[+Q.get('b')-1].click(); await wait(6000); const Z=d.getElementById('tsZ'); log('page '+(Z&&Z.open?Z.querySelector('span').textContent:'not open')); }
+  if(riw){ V4==null?localStorage.removeItem('mus.view4'):localStorage.setItem('mus.view4',V4); old==null?localStorage.removeItem('mus.riw'):localStorage.setItem('mus.riw',old); }
+  log('DONE'); }catch(e){ log('ERR '+(e&&e.stack||e)); } })();
+</script>
