@@ -1,0 +1,13 @@
+ok   war rest {"page":[2,111,380,498],"out":"0/0","by":{},"scroll":0}
+     war bars {"panel":72,"row1":28,"info":"","slider":[8,376],"lv":"","two":0,"bad":[]}
+     war hid-bars {"panel":72,"row1":28,"info":"","slider":[8,376],"lv":"","two":0,"bad":[]}
+ok   war hid-rest {"page":[2,110,380,500],"out":"0/0","by":{},"scroll":0}
+FAIL the page is not where it was [ 2, 111, 380, 498 ] [ 2, 110, 380, 500 ]
+strip [["fab",8,750,48,790],["hud",283,752,376,788],["hintBtn",56,752,118,788],["fwHl",0,0,0,0]]
+     war live-bars {"panel":72,"row1":28,"info":"","slider":0,"lv":"","two":0,"bad":[]}
+FAIL moved while reciting [ 2, 111, 380, 498 ] [ 2, 110, 380, 500 ]
+     war listen-bars {"panel":72,"row1":28,"info":"","slider":[8,376],"lv":"","two":0,"bad":[]}
+flow ["182px",182,{"top":145,"bottom":44,"pan":72},"455.03px",144.78125]
+war seconds 20.318
+errors: none
+FAILED: 2
