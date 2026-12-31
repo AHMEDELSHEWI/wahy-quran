@@ -3,13 +3,11 @@
    Use: put Sharh.btn('fath') in the screen; T.fath = [[selector of what is being explained, or '', the sentence], …]. What is explained is ringed while it is said.
    No word of the Quran is ever given to this voice. */
 (()=>{ 'use strict'; const Y=window.speechSynthesis, T={
-  fath:[['','هذه الشاشة تساعدك على التسميع وحدك، دون أن تلمس الهاتف. وفيها أربعة اختيارات.'],
+  fath:[['','هذه الشاشة تساعدك على التسميع وحدك، دون أن تلمس الهاتف. وفيها ثلاثة اختيارات.'],
     ['[data-f=free]','الأول: سَمِّعْ. اقرأ من حفظك، فإن نسيت وسكتَّ، قرأ لك الشيخ الكلمات التالية، ثم تكمل أنت.'],
     ['[data-f=talqin]','الثاني: التلقين. يقرأ الشيخ آية، ثم يسكت لتعيدها بعده. وهو للحفظ الجديد.'],
     ['[data-f=salah]','الثالث: في الصلاة. تُظلم الشاشة، ولا تسمع أي صوت، إلا إذا نسيت فيذكِّرك الشيخ.'],
-    ['[data-f=test]','الرابع: الاختبار. يبدأ الشيخ من موضع في المصحف، ثم تكمل أنت من حفظك.'],
-    ['.fo','وفي الخيارات: تحدِّد كم ثانية ينتظر الشيخ قبل أن يساعدك، وتختار الشيخ الذي تسمعه.'],
-    ['','وفيها علامتان. الأولى: أن يساعدك الشيخ إذا نسيت، في كل تسميع في البرنامج. والثانية: أن تسمع الكلمة الصحيحة إذا أخطأت.']] };
+    ['.fo','وفي إعدادات التسميع: تحدِّد كم ثانية ينتظر الشيخ قبل أن يساعدك، وتختار الشيخ الذي تسمعه، وما يحدث إذا أخطأت.']] };
 let V=null, CUR=null, run=0; const all=()=>document.querySelectorAll('[data-sharh]');
 function find(){ if(!Y) return; const L=(Y.getVoices()||[]).filter(v=>/^ar\b/i.test(String(v.lang).replace('_','-'))); V=L.find(v=>v.localService&&/SA|XA|001|EG/i.test(v.lang))||L.find(v=>v.localService)||L[0]||null; paint(); }
 function paint(){ all().forEach(b=>{ b.hidden=!V; const on=CUR===b.dataset.sharh; b.setAttribute('aria-pressed',String(on)); b.innerHTML=(on?Rmz.svg('stop','',20):Rmz.svg('sound',null,24))+'<span>'+(on?'أوقف الشرح':'اسمع الشرح')+'</span>'; }); }

@@ -153,13 +153,13 @@ let MR=null, MY=null, MYU=''; async function light(why){ let go=0; const c=windo
     else if(l==='modes'){ strip(''); W.onclick=null; openModes(); } else { strip(''); W.onclick=null; if(f0.au) f0.au.pause(); } }; if(go) W.querySelector('[data-l=rec]').click(); }
 const f0={};
 
-// ---------- the choice, always at hand: الإعدادات ← التسميع والتصحيح ← وضع التسميع ----------
+// ---------- the choice, always at hand: الإعدادات ← إعدادات التسميع ← للهاتف البطيء والمكان الصاخب ----------
 function body(nm){ const w=LSg('mus.mode')||'auto';
   const cost={live:RATE>LIVE_MAX?'يتأخر في هاتفك كثيرًا عن قراءتك':RATE>0.22?'يظهر الخطأ بعد تمام الآية بقليل':'يظهر الخطأ عند تمام الآية',after:RATE>LIVE_MAX?'الدقة كاملة، والانتظار نحو '+mins(waitFor(RATE))+' لكل دقيقة':'الدقة كاملة، ويظهر الخطأ حين تقف',light:'لا يخبرك بالخطأ. للهاتف الذي لا يشغّل المحرك'};
   const row=(k,t,x)=>'<label class="phm"><input type="radio" name="'+nm+'" value="'+k+'"'+(w===k?' checked':'')+'><span><b>'+t+'</b><small>'+x+'</small></span></label>';
   return row('auto','تلقائي','يختار البرنامج ما يناسب هاتفك، واختار الآن: '+NAMES[auto(RATE)][0])+['live','after','light'].map(k=>row(k,NAMES[k][0],cost[k])).join('')+(RATE?'<div class="phn">'+(RATE<1?'هاتفك أسرع من الصوت '+cnt(Math.max(1,Math.round(1/RATE)),'مرة واحدة','مرتين','مرات','مرة'):'هاتفك أبطأ من سرعة القراءة')+'.</div>':''); }
 let PANEL=null; function draw(){ if(PANEL&&PANEL.isConnected) PANEL.innerHTML=body('phmode'); const d=$('phMB'); if(d) d.innerHTML=body('phmode2'); }
-function panel(){ const sd=$('setD'); if(!sd||PANEL) return; dlg();   /* the rows' own look: without it the choices ran together in one line */ const p=document.createElement('div'); p.className='panel'; p.id='phModeP'; p.innerHTML='<h2>وضع التسميع</h2><div id="phModeB"></div>'; const m=$('modelBox'); m?m.parentNode.insertBefore(p,m):sd.appendChild(p); PANEL=p.lastChild; draw(); }
+function panel(){ if(PANEL||!$('phModeB')) return; dlg();   /* the rows' own look: without it the choices ran together in one line */ PANEL=$('phModeB'); draw(); }
 document.addEventListener('change',e=>{ if(e.target&&/^phmode/.test(e.target.name)){ const v=e.target.value; LSs('mus.told.'+v,null); setMode(v); } });
 function openModes(){ dlg(); let d=$('phM'); if(!d){ d=document.createElement('dialog'); d.className='idx wd'; d.id='phM'; d.setAttribute('aria-label','وضع التسميع'); d.innerHTML='<div class="top" style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:var(--green)">وضع التسميع</b><button id="phMX">إغلاق</button></div><div id="phMB" style="padding:6px 14px 14px"></div>'; document.body.appendChild(d); $('phMX').onclick=()=>d.close(); } draw(); d.showModal(); }
 

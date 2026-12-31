@@ -541,9 +541,9 @@ const Himma=(()=>{
   function settings(){ const el=document.getElementById('fbSet'); if(!el) return;
     el.innerHTML='<label><input type="checkbox" id="fbDet"'+(FB.det?' checked':'')+'> كشف الأخطاء أثناء التسميع</label>'
       +'<label><input type="checkbox" id="fbHar"'+(FB.har?' checked':'')+'> كشف أخطاء التشكيل (الحركات)</label>'
-      +'<label><input type="checkbox" id="fbSnd"'+(FB.snd?' checked':'')+'> صوت خفيف عند الخطأ</label>'
-      +'<div class="hmRow"><label for="fbKind">الصوت</label><select id="fbKind">'+Object.entries(SND).map(([k,v])=>'<option value="'+k+'"'+(k===FB.kind?' selected':'')+'>'+v+'</option>').join('')+'</select><button id="fbTry">اسمعه</button></div>'
-      +'<label><input type="checkbox" id="fbVib"'+(FB.vib?' checked':'')+'> اهتزاز الهاتف عند الخطأ</label><div class="small" id="fbNote"></div>'; note();
+      +'<div class="fbS"><label><input type="checkbox" id="fbSnd"'+(FB.snd?' checked':'')+'> صوت خفيف عند الخطأ</label>'
+      +'<span class="fbK"><select id="fbKind" aria-label="الصوت">'+Object.entries(SND).map(([k,v])=>'<option value="'+k+'"'+(k===FB.kind?' selected':'')+'>'+v+'</option>').join('')+'</select><button type="button" id="fbTry" aria-label="اسمعه">'+Rmz.svg('sound',null,22)+'</button></span></div>'
+      +'<label><input type="checkbox" id="fbVib"'+(FB.vib?' checked':'')+'> اهتزاز الهاتف عند الخطأ</label><div id="fthFix"></div><div class="small" id="fbNote"></div>'; note();
     const s=()=>{ FB={det:+$('fbDet').checked,har:+$('fbHar').checked,snd:+$('fbSnd').checked,kind:$('fbKind').value,vib:+$('fbVib').checked}; sv(KF,FB); note(); };
     ['fbDet','fbHar','fbSnd','fbKind','fbVib'].forEach(id=>$(id).onchange=s); $('fbTry').onclick=()=>{ play($('fbKind').value); note(); };
     $('fbVib').onchange=()=>{ s(); if(FB.vib) shake(); }; $('fbSnd').onchange=()=>{ s(); if(FB.snd) play(); }; $('fbKind').onchange=()=>{ s(); play(); }; }
