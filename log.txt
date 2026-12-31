@@ -1,0 +1,99 @@
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+Syntax Warning: Length in linearization table is invalid
+elbaqraal3emran | التسهيل لتأويل التنزيل/ElBaqraAl3emran.pdf | 1052 | Microsoft® Word 2010 | 3081 | 1 | ['526 225 46 rgb image 200', '526 225 46 gray image 200', '527 225 46 rgb image 200'] | 40739867
+elbaqraal3emran | التسهيل لتأويل التنزيل/آل عمران.pdf | 471 | Adobe Acrobat 7.0 Image Conver | 3 | 3 | ['235 1935 2813 gray jbig2 300', '236 1933 2812 gray jbig2 300', '237 1938 2815 gray jbig2 300'] | 84250685
+elbaqraal3emran | التسهيل لتأويل التنزيل/ابراهيم.pdf | 191 | Microsoft® Word 2010 | 4422 | 1 | ['95 2 2 index image 2', '95 799 191 gray image 600', '95 108 65 rgb image 199'] | 70305726
+elbaqraal3emran | التسهيل لتأويل التنزيل/الاعراف.pdf | 502 | Microsoft® Word 2010 | 4246 | 1 | ['251 225 46 rgb image 200', '251 225 46 gray image 200', '252 225 46 rgb image 200'] | 41015507
+elbaqraal3emran | التسهيل لتأويل التنزيل/الانبياء.pdf | 222 | Microsoft® Word 2010 | 3972 | 1 | ['111 2 2 index image 3', '111 173 95 gray image 299', '111 2 2 index image 4'] | 71478124
+elbaqraal3emran | التسهيل لتأويل التنزيل/الانعام.pdf | 417 | Microsoft® Word 2010 | 4545 | 1 | ['208 225 46 rgb image 200', '208 225 46 gray image 200', '208 2 2 index image 4'] | 23986086
+elbaqraal3emran | التسهيل لتأويل التنزيل/التسهيل لتأويل التنزيل - النساء.pdf | 897 | Adobe Acrobat 7.0 Image Conver | 3 | 19 | ['448 1951 2783 gray jbig2 300', '449 1951 2783 gray jbig2 300', '450 1953 2780 gray jbig2 300'] | 46724600
+elbaqraal3emran | التسهيل لتأويل التنزيل/التسهيل لتأويل التنزيل -الفاتحة والبرة.pdf | 1866 | Adobe Acrobat 7.0 Image Conver | 3 | 31 | ['933 1962 2830 gray jbig2 300', '934 1963 2826 gray jbig2 300', '935 1957 2830 gray jbig2 300'] | 48058631
+elbaqraal3emran | التسهيل لتأويل التنزيل/التوبة.pdf | 356 | Microsoft® Word 2010 | 4259 | 1 | ['178 2 2 index image 2', '178 308 95 gray image 299', '178 2 2 index image 3'] | 76812327
+elbaqraal3emran | التسهيل لتأويل التنزيل/الحج.pdf | 170 | Microsoft® Word 2010 | 3442 | 1 | ['85 2 2 index image 2', '85 308 95 gray image 299', '85 2 2 index image 4'] | 65645943
+elbaqraal3emran | التسهيل لتأويل التنزيل/الحجر.pdf | 162 | Microsoft® Word 2010 | 377 | 1 | ['81 2 2 index image 2', '81 799 191 gray image 600', '81 108 65 rgb image 199'] | 43512939
+elbaqraal3emran | التسهيل لتأويل التنزيل/الحجرات.pdf | 240 | Adobe Acrobat 7.0 Image Conver | 3 | 9 | ['120 1935 2736 gray jbig2 300', '121 1935 2740 gray jbig2 300', '122 1935 2738 gray jbig2 300'] | 89607857
+elbaqraal3emran | التسهيل لتأويل التنزيل/الرعد.pdf | 201 | Microsoft® Word 2010 | 4666 | 1 | ['100 2 2 index image 1', '100 1031 179 gray image 600', '100 108 65 rgb image 200'] | 37407036
+elbaqraal3emran | التسهيل لتأويل التنزيل/الروم.pdf | 130 | Microsoft® Word 2010 | 3767 | 1 | ['65 2 2 index image 2', '65 308 95 gray image 299', '65 2 2 index image 4'] | 89910644
+elbaqraal3emran | التسهيل لتأويل التنزيل/السجدة.pdf | 80 | Microsoft® Word 2010 | 4099 | 1 | ['40 2 2 index image 1', '40 441 76 gray image 299', '40 51 31 rgb image 94'] | 90484903
+elbaqraal3emran | التسهيل لتأويل التنزيل/العنكبوت.pdf | 157 | Microsoft® Word 2010 | 3896 | 1 | ['78 2 2 index image 1', '78 552 95 gray image 300', '78 51 31 rgb image 94'] | 29286784
+elbaqraal3emran | التسهيل لتأويل التنزيل/القصص.pdf | 229 | Adobe Acrobat 7.0 Image Conver | 3 | 4 | ['114 1946 2795 gray jbig2 300', '115 1945 2803 gray jbig2 300', '116 1947 2796 gray jbig2 300'] | 71223365
+elbaqraal3emran | التسهيل لتأويل التنزيل/الكهف.pdf | 340 | Adobe Acrobat 7.0 Image Conver | 3 | 5 | ['170 1977 2794 gray jbig2 300', '171 1975 2800 gray jbig2 300', '172 1976 2791 gray jbig2 300'] | 64586351
+elbaqraal3emran | التسهيل لتأويل التنزيل/المؤمنون.pdf | 178 | Microsoft® Word 2010 | 4088 | 1 | ['89 2 2 index image 3', '89 173 95 gray image 299', '89 2 2 index image 4'] | 76410082
+elbaqraal3emran | التسهيل لتأويل التنزيل/المائدة.pdf | 616 | Adobe Acrobat 7.0 Image Conver | 3 | 5 | ['308 1944 2809 gray jbig2 300', '309 1941 2817 gray jbig2 300', '310 1942 2809 gray jbig2 300'] | 90263282
+elbaqraal3emran | التسهيل لتأويل التنزيل/النحل.pdf | 355 | Microsoft® Word 2010 | 4581 | 1 | ['177 2 2 index image 2', '177 799 191 gray image 600', '177 108 65 rgb image 199'] | 38115545
+elbaqraal3emran | التسهيل لتأويل التنزيل/النمل.pdf | 213 | Microsoft® Word 2010 | 3721 | 1 | ['106 2 2 index image 1', '106 552 95 gray image 300', '106 51 31 rgb image 94'] | 56747655
+elbaqraal3emran | التسهيل لتأويل التنزيل/النور.pdf | 328 | Adobe Acrobat 7.0 Image Conver | 3 | 4 | ['164 1946 2789 gray jbig2 300', '165 1944 2796 gray jbig2 300', '166 1945 2790 gray jbig2 300'] | 32126420
+elbaqraal3emran | التسهيل لتأويل التنزيل/تفسير الربانيين لعموم المؤمنين جزء عم.pdf | 352 | Adobe Acrobat 7.0 Image Conver | 3 | 5 | ['176 1932 2751 gray jbig2 300', '177 1932 2756 gray jbig2 300', '178 1933 2749 gray jbig2 300'] | 31686034
+elbaqraal3emran | التسهيل لتأويل التنزيل/جزء الاحقاف.pdf | 500 | LuraDocument PDF v2.35 | 3 | 1 | ['250 827 1170 rgb jpx 100', '250 827 1170 rgb jpx 100', '250 2480 3508 gray jbig2 300'] | 89236888
+elbaqraal3emran | التسهيل لتأويل التنزيل/جزء التبارك.pdf | 423 | Adobe Acrobat 7.05 Image Conve | 3 | 5 | ['211 1907 2805 gray jbig2 300', '212 1910 2797 gray jbig2 300', '213 1909 2805 gray jbig2 300'] | 43485894
+elbaqraal3emran | التسهيل لتأويل التنزيل/جزء الذاريات.pdf | 130 | LuraDocument PDF v2.35 | 3 | 1 | ['65 715 1068 rgb jpx 100', '65 715 1068 rgb jpx 100', '65 2143 3204 gray jbig2 300'] | 91583696
+elbaqraal3emran | التسهيل لتأويل التنزيل/جزء الزمر.pdf | 511 | Microsoft® Word 2010 | 3870 | 1 | ['255 2 2 index image 2', '255 308 95 gray image 299', '255 2 2 index image 4'] | 17437123
+elbaqraal3emran | التسهيل لتأويل التنزيل/جزء الشورى.pdf | 477 | Microsoft® Word 2010 | 2113 | 1 | ['238 78 23 rgb jpeg 95', '238 78 23 rgb jpeg 95', '239 2 2 index image 2'] | 30239541
+elbaqraal3emran | التسهيل لتأويل التنزيل/جزء الفرقان.pdf | 668 | Microsoft® Word 2010 | 3654 | 1 | ['335 2 2 index image 2', '335 308 95 gray image 299', '335 2 2 index image 3'] | 57245985
+elbaqraal3emran | التسهيل لتأويل التنزيل/جزء عم.pdf | 839 | Adobe Acrobat 7.0 Image Conver | 3 | 8 | ['419 1966 2806 gray jbig2 300', '420 1968 2799 gray jbig2 300', '421 1967 2803 gray jbig2 300'] | 39512131
+elbaqraal3emran | التسهيل لتأويل التنزيل/جزء قد سمع الله.pdf | 384 | Adobe Acrobat 7.05 Image Conve | 3 | 4 | ['192 1973 2818 gray jbig2 300', '193 1970 2824 gray jbig2 300', '194 1972 2818 gray jbig2 300'] | 25539847
+elbaqraal3emran | التسهيل لتأويل التنزيل/جزء يس.pdf | 566 | Microsoft® Word 2010 | 4632 | 1 | ['283 2 2 index image 2', '283 308 95 gray image 299', '283 2 2 index image 3'] | 82172904
+elbaqraal3emran | التسهيل لتأويل التنزيل/سبأ.pdf | 174 | Microsoft® Word 2010 | 3967 | 1 | ['87 2 2 index image 2', '87 308 95 gray image 299', '87 2 2 index image 6'] | 10069169
+elbaqraal3emran | التسهيل لتأويل التنزيل/سورة فاطر.pdf | 135 | Microsoft® Word 2010 | 3956 | 1 | ['67 2 2 index image 2', '67 308 95 gray image 299', '67 2 2 index image 4'] | 26630457
+elbaqraal3emran | التسهيل لتأويل التنزيل/سورة لقمان.pdf | 111 | Microsoft® Word 2010 | 3861 | 1 | ['55 2 2 index image 2', '55 308 95 gray image 299', '55 2 2 index image 4'] | 86640176
+elbaqraal3emran | التسهيل لتأويل التنزيل/سورتي النحل والإسراء.pdf | 823 | Microsoft® Word 2010 | 3940 | 1 | ['411 2 2 index image 1', '411 474 95 gray image 300', '411 52 31 rgb image 96'] | 53335253
+elbaqraal3emran | التسهيل لتأويل التنزيل/سورتي يونس وهود.pdf | 688 | Microsoft® Word 2010 | 1572 | 1 | ['344 2 2 index image 1', '344 1104 191 gray image 600', '344 108 65 rgb image 200'] | 88832509
+elbaqraal3emran | التسهيل لتأويل التنزيل/طه.pdf | 968 | Microsoft® Word 2010 | 4033 | 1 | ['484 2 2 index image 3', '484 209 95 gray image 299', '484 2 2 index image 4'] | 18846804
+20200115_20200115_1551 | مختصر صحيح تفسير ابن كثير.pdf | 1328 | Acrobat Distiller 7.0 (Windows | 3 | 7 | ['664 1692 2721 - jbig2 281', '665 1692 2721 - jbig2 281', '666 1681 2712 - jbig2 280'] | 32908114
+20251217_20251217_1136 | مختصر صحيح تفسير ابن كثير-بالفهرس.pdf | 1328 | Acrobat Distiller 7.0 (Windows | 6156 | 116 | ['664 1880 2983 gray jbig2 300', '665 1880 2983 gray jbig2 300', '666 1880 2983 gray jbig2 300'] | 81703230
+menhagmuslim-book-18566-0e852aad05eb | vol-0001-id-32072-52d5ea87f0c6dabfb427.pdf | 1328 | Acrobat Distiller 7.0 (Windows | 3 | 7 | ['664 1692 2721 - jbig2 281', '665 1692 2721 - jbig2 281', '666 1681 2712 - jbig2 280'] | 38491300
+a1325n | a1325n.pdf | 325 | PDF Printer / www.bullzip.com  | 3 | 5 | ['162 1670 2703 - jbig2 279', '163 1687 2721 - jbig2 281', '164 1675 2712 - jbig2 280'] | 57281713
