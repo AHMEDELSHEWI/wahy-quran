@@ -1,0 +1,4 @@
+{ MODE: 'now', VIEW: 'card', F: '', POS: 0, PG: 0, n: 0, cards: 3 }
+read as Hafs, cards 0
+errors: none
+FAILED 0
