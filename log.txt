@@ -1,0 +1,10 @@
+4
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+idle { page: 207, all: 462 }
+now cpu 50 idle { page: 211, all: 395 }
+engine opened in 4503 ms { page: 375, all: 557 }
+engine at rest { page: 376, all: 558 }
+now cpu 50 run 1 {"at":1798734321706,"rtf":0.207153571428571,"live":{"late":1.5254374999999953,"slow":4.428100000000006,"look":19.47429999999999,"words":20,"judged":20,"right":18},"open":4.285299999999989,"mem":130678784,"riw":"qalun","rate":0.207173119017786}
+now cpu 50 run 2 {"at":1798734396300,"rtf":0.18121785714285735,"live":{"late":1.8898374999999952,"slow":4.520899999999994,"look":19.061600000000006,"words":20,"judged":20,"right":18},"open":4.285299999999989,"mem":130678784,"riw":"qalun","rate":0.20399875457272648}
+highest while reciting 467 after { page: 324, all: 516 }
+
