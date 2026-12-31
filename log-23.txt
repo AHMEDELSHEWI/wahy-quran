@@ -1,0 +1,6 @@
+aldosary-warsh:74 483 0.069
+saltani-durikisai:78 222 0.037
+husary-warsh:81 213 0.017
+sufi-susi:90 95 0.032
+husary-duri:87 170 0.025
+husary-warsh:93 94 0.034
