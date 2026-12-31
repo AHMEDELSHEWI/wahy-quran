@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+now 20 MB opens ms                       1354
+now 20 MB turns                          [28,30,29,129]
+now 20 MB program whole on the phone     shell-v1040
+now 20 MB told                           ["✓ المحرك جاهز",""]
+now 20 MB engine ready                   true
+now 20 MB store                          {"rec-v1":[0,0,""],"shell-v1040":[4,0.3,"index.html 0.20, amiri-quran.woff# 0.05, mawsua.html 0.02, jadid.json 0.00"],"static-v1":[274,19.5,"pages 6.78, wasm 3.85, hafs-p.json 0.76, wqf.json 0.57, pdf.worker.min.mjs 0.40, samarrai.json 0.33, talks.json 0.27, boxes-taj.json 0.27"],"pages-v1":[0,0,""],"idb":"","est":[20,{"caches":19945472,"indexedDB":8207,"serviceWorkerRegistrations":23577}]}
+now 20 MB engine brought MB so far       []
+now 20 MB still turns                    46
+now 20 MB without a line, opens ms       557
+now 20 MB second time with a line        [[197,13.3],""]
+now 20 MB engine brought MB in all       []
+now 20 MB faults                         []
