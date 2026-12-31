@@ -1,0 +1,7 @@
+minshawi-hafs:20 1665 0.033
+basit-hafs:70 358 0.036
+basit-warsh:79 293 0.015
+husary-warsh:75 329 0.017
+basit-warsh:92 125 0.010
+sufi-susi:87 91 0.023
+masarawi-hafs:93 57 0.012

@@ -1,0 +1,7 @@
+saber-duri:20 1626 0.119
+basit-warsh:70 343 0.009
+husary-duri:79 435 0.032
+masarawi-hafs:75 209 0.027
+husary-duri:92 191 0.023
+suwaid-hafs:87 140 0.011
+minshawi-hafs:93 68 0.012
