@@ -1,0 +1,53 @@
+23:58:13 android 14 versionName=113.0.5672.136 MemTotal:        2534120 kB
+23:58:15 Performing Streamed Install
+Success
+23:58:45 opened 15277 Chrome/113 app 39 mem 2 412x842@2.625 sw static-v1
+23:59:01 page 46
+23:59:01 === download
+23:59:05 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":4,"gap":1600,"calls":2,"c":[[46,399,"null"],[46,406,"null"]]}
+23:59:27 saved after 22033
+23:59:40 shown 12258
+23:59:40 --- download 38.8 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":867,"calls":3,"c":[[46,399,"null"],[46,406,"null"],[46,11290,"ok"]]} mem github.ahmedelshewi.musahhih 155, 0 525 logs 
+23:59:42 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-30 23:59 tay_TayseerAsem.pdf
+23:59:42 === turns-slow
+23:59:44 turn 1982
+23:59:47 turn 1770
+23:59:50 turn 2358
+23:59:54 turn 2040
+23:59:57 turn 2242
+23:59:59 turn 1389
+00:00:00 --- turns-slow 18.5 s {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":11,"gap":967,"calls":9,"c":[[47,1311,"ok"],[48,1210,"ok"],[49,2282,"ok"],[50,1972,"ok"],[51,1470,"ok"],[52,1323,"ok"]]} mem github.ahmedelshewi.musahhih 159, 0 516 logs 
+00:00:01 === turns-fast
+00:00:06 now {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":25,"gap":1600,"calls":23,"c":[[61],[60],[59],[58],[57],[56]]} github.ahmedelshewi.musahhih 155, 0 526
+00:00:06 settled 682
+00:00:07 --- turns-fast 5.0 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":25,"gap":400,"calls":23,"c":[[61,209,"ERR left"],[60,199,"ERR left"],[59,187,"ERR left"],[58,176,"ERR left"],[57,161,"ERR left"],[56,821,"ok"]]} mem github.ahmedelshewi.musahhih 161, 0 522 logs 
+00:00:08 === sheet
+00:00:12 awk 3
+00:00:13 shown 43
+00:00:16 awk 3
+00:00:16 shown 44
+00:00:19 awk 3
+00:00:19 shown 12
+00:00:20 --- sheet 11.8 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":28,"gap":317,"calls":26,"c":[[58,176,"ERR left"],[57,161,"ERR left"],[56,821,"ok"],[56,27,"ok"],[56,11,"ok"],[56,37,"ok"]]} mem github.ahmedelshewi.musahhih 158, 0 497 logs 
+00:00:21 === riwaya-change
+00:00:24 shown 5
+00:00:25 --- riwaya-change 3.4 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":37,"gap":650,"calls":32,"c":[[56,892,"ok"],[56,918,"ok"],[56,44,"ok"],[56,40,"ok"],[56,65,"ok"],[56,57,"ok"]]} mem github.ahmedelshewi.musahhih 163, 0 468 logs 
+00:00:26 === reopen
+00:00:50 page 14663 since start 23403 {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":383,"calls":0,"c":[]}
+00:01:08 page 9144 since start 15865 {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":367,"calls":0,"c":[]}
+00:02:15 page -1 since start 66100 {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: أُغلق البرنامج مرتين وهو يفتحه، ولعل ذاكرة الهاتف لم تكفِ. أغلق التطبيقات الأخرى، ثم ","renders":1,"gap":117,"calls":0,"c":[]}
+00:02:15 --- reopen 109.5 s {"p":56,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: أُغلق البرنامج مرتين وهو يفتحه، ولعل ذاكرة الهاتف لم تكفِ. أغلق التطبيقات الأخرى، ثم ","renders":1,"gap":17,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 183, 0 333 logs WARNING taysir TayseerAsem fell
+00:02:16 crash 
+00:02:16 lmk 12-30 23:59:37.265   152   152 I lowmemorykiller: lmkd data connection established
+12-30 23:59:37.306   152   152 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-30 23:59:37.306   152   152 I lowmemorykiller: Properties reinitilized
+12-30 23:59:37.307  6386  6386 I lowmemorykiller: lmkd updated properties successfully
+12-30 23:59:37.307   152   152 I lowmemorykiller: lmkd data connection dropped
+12-30 23:59:37.307   152   152 I lowmemorykiller: closing lmkd data connection
+12-30 23:59:37.504     0     0 I init    : Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 6386) exited with status 0 oneshot service took 0.104000 seconds in background
+12-30 23:59:37.508     0     0 I init    : Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 6386) process group...
+12-31 00:00:29.175  6806  6870 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-31 00:00:29.177  6806  6873 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-31 00:00:56.144  6986  6986 I chromium: [INFO:CONSOLE(2460)] "start TypeError: Failed to fetch
+12-31 00:00:56.144  6986  6986 I chromium:     at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:529:181)", source:  (2460)
