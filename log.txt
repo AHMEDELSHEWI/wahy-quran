@@ -1,0 +1,29 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+06:01 ===== qal 384x790 ready 2550
+06:06 at rest 2.00 4.00 380.00 733.70
+06:08 ok   qal touch 1 (buttons) 51 frames 
+06:08 buttons up true
+06:08 FAIL qal pixels above the panel the same 1080 differ, first at y 740.9777777777778
+06:12 qal lowest ink of the page to the screen’s end 790 panel 49
+06:12 ok   qal nothing of the page under the panel 790
+06:12 buttons pRange 326x22, asSl 34x23, وِردي 53x32, أخطائي 53x32, قالون ١٤٠٥ 69x32, fab 32x32, إخفاء 53x32, بحث 53x32, الإعدادات 53x32
+06:13 ok   qal touch 2 (away) 47 frames 
+06:16 ok   qal quick touches 192 frames 
+06:17 ok   qal open the mushaf sheet 73 frames 
+06:18 ok   qal close the mushaf sheet 42 frames 
+06:20 ok   qal open settings 73 frames 
+06:20 ok   qal close settings 42 frames 
+06:22 ok   qal open search 73 frames 
+06:23 ok   qal close search 42 frames 
+06:25 ok   qal hide the text 91 frames 
+06:26 ok   qal buttons away, hidden 42 frames 
+06:26 ok   qal touch, hidden 47 frames 
+06:28 ok   qal text back 90 frames 
+06:29 ok   qal recitation begins 42 frames 
+06:30 ok   qal buttons while reciting 42 frames 
+06:31 ok   qal away while reciting 43 frames 
+06:32 ok   qal recitation ends 42 frames 
+06:32 ok   qal at the end as at the start [["2.00 4.00 380.00 733.70",15]]
+06:32 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2099:195)\n    at async enginePull (<anonymous>:2104:13)\n    at async autoModel0 (<anonymous>:2555:204)\n    at async autoModel (<anonymous>:2550:34)"]
+06:32 1 FAILED
