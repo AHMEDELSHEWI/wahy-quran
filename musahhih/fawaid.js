@@ -186,7 +186,7 @@ const TPL=[
   {name:'المفصّل من الآخر (من سورة ق إلى الناس)',from:50,to:114,dir:'b',unit:'p',amt:0.5,days:[0,1,2,3,4,6],near:5,far:3},
   {name:'سورة البقرة، نصف صفحة كل يوم',from:2,to:2,dir:'f',unit:'p',amt:0.5,days:[0,1,2,3,4,5,6],near:5,far:2},
   {name:'القرآن كله، صفحة كل يوم',from:1,to:114,dir:'f',unit:'p',amt:1,days:[0,1,2,3,4,6],near:5,far:5}];
-function planForm(b,P0,onSave){ b.classList.remove('one'); const c=C(), names=c.D().names; P0=P0||{name:'',from:78,to:114,dir:'b',unit:'a',amt:5,days:[0,1,2,3,4,6],near:5,far:2,start:today(),pre:null};
+function planForm(b,P0,onSave,ed){ b.classList.remove('one'); const c=C(), names=c.D().names; P0=P0||{name:'',from:78,to:114,dir:'b',unit:'a',amt:5,days:[0,1,2,3,4,6],near:5,far:2,start:today(),pre:null};
   const so=v=>names.map((n,i)=>'<option value="'+(i+1)+'"'+(i+1===v?' selected':'')+'>'+AR(i+1)+'. '+esc(n)+'</option>').join('');
   const AM={a:[1,2,3,4,5,7,10,15,20],p:[0.25,0.5,1,1.5,2,3]}; const amtLbl=(u,v)=>u==='a'?cnt(v,'aya'):({0.25:'ربع صفحة',0.5:'نصف صفحة',1:'صفحة',1.5:'صفحة ونصف',2:'صفحتان',3:'ثلاث صفحات'})[v];
   b.innerHTML='<div class="hpf"><div class="small">اختر نموذجًا أو اكتب خطتك، وإذا فاتتك حصة رُتّب الجدول من جديد.</div>'
@@ -200,7 +200,7 @@ function planForm(b,P0,onSave){ b.classList.remove('one'); const c=C(), names=c.
     +'<label class="f">المراجعة القريبة: آخر<select id="hfNr">'+[0,3,5,7,10].map(v=>'<option value="'+v+'"'+(v===P0.near?' selected':'')+'>'+(v?cnt(v,'hissa'):'بلا مراجعة قريبة')+'</option>').join('')+'</select></label>'
     +'<label class="f">المراجعة البعيدة كل يوم<select id="hfFr">'+[0,1,2,3,5,10,20].map(v=>'<option value="'+v+'"'+(v===P0.far?' selected':'')+'>'+(v?cnt(v,'page'):'بلا مراجعة بعيدة')+'</option>').join('')+'</select></label>'
     +'<details'+(P0.pre?' open':'')+'><summary class="small">عندي محفوظ قديم أريد مراجعته مع الخطة</summary><div class="row"><label class="f">من سورة<select id="hfPF"><option value="0">لا شيء</option>'+so(P0.pre?P0.pre.from:0)+'</select></label><label class="f">إلى سورة<select id="hfPT">'+so(P0.pre?P0.pre.to:114)+'</select></label></div></details>'
-    +'<div class="card" id="hfSum"></div><div class="row"><button class="pri" id="hfOk">احفظ الخطة</button>'+(hst().plans.length?'<button class="sec" id="hfX">رجوع</button>':'')+'</div></div>';
+    +'<div class="card" id="hfSum"></div><div class="row"><button class="pri" id="hfOk">احفظ الخطة</button>'+(hst().plans.length?'<button class="sec" id="hfX">رجوع</button>':'')+(ed?'<button class="sec" id="hfOff" style="color:#a3261c">ألغِ الخطة</button>':'')+'</div></div>';
   const $=id=>b.querySelector('#'+id);
   function fillA(v){ const u=$('hfU').value; $('hfA').innerHTML=AM[u].map(x=>'<option value="'+x+'"'+(x===v?' selected':'')+'>'+amtLbl(u,x)+'</option>').join(''); if(!AM[u].includes(v)) $('hfA').value=u==='a'?5:0.5; }
   fillA(P0.amt);
@@ -214,12 +214,18 @@ function planForm(b,P0,onSave){ b.classList.remove('one'); const c=C(), names=c.
   b.onchange=e=>{ if(e.target.id==='hfU') fillA(); sum(); };
   b.onclick=e=>{ const t=e.target.closest('button'); if(!t) return;
     if(t.dataset.d!=null){ t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true'); sum(); return; }
-    if(t.dataset.t!=null){ const T=TPL[+t.dataset.t]; planForm(b,Object.assign({},T,{start:today(),pre:null}),onSave); return; }
+    if(t.dataset.t!=null){ const T=TPL[+t.dataset.t]; planForm(b,Object.assign({},T,{start:today(),pre:null},ed?{id:P0.id}:null),onSave,ed); return; }
     if(t.id==='hfX'){ openPlan(); return; }
+    if(t.id==='hfOff'){ askOffPlan(P0); return; }
     if(t.id==='hfOk'){ const P=read(); if(!P.days.length) return; if(!P.name) P.name='حفظ من سورة '+sname(P.from)+(P.to!==P.from?' إلى سورة '+sname(P.to):''); onSave(P); } };
   sum(); }
 const rkey=()=>{ try{ return window.Riw&&Riw.cur()||'hafs'; }catch(e){ return 'hafs'; } };
 function addPlan(np){ const s=hst(); np.id='h'+Date.now(); np.done=[]; np.skip=[]; np.rv={pos:0}; np.riw=rkey(); s.plans.push(np); s.cur=np.id; hsave(s); return np.id; }
+// a plan cancelled is kept whole with its log (s.gone, thirty at most) and comes back as it was; its missed days are shared out again
+function offPlan(id){ const s=hst(), P=s.plans.find(x=>x.id===id); if(!P) return; s.plans=s.plans.filter(x=>x!==P); if(s.cur===id) s.cur=s.plans[0]&&s.plans[0].id||null; s.gone=[Object.assign({},P,{off:today()})].concat(s.gone||[]).slice(0,30); hsave(s); }
+function backPlan(id){ const s=hst(), P=(s.gone||[]).find(x=>x.id===id); if(!P) return; s.gone=s.gone.filter(x=>x!==P); delete P.off; s.plans.push(P); s.cur=id; hsave(s); }
+function askOffPlan(P){ P=hst().plans.find(x=>x.id===P.id); if(!P) return; Ask('أتلغي خطة «'+P.name+'»؟ يبقى سجلّها محفوظًا، وتعيدها متى شئت.',{yes:'نعم، ألغِها',red:1}).then(ok=>{ if(!ok) return; offPlan(P.id); const d=document.getElementById('fwPlan'); if(d&&d.open) d.close(); Himma.hzOff(P,1); }); }
+const editPlan=(b,P)=>planForm(b,P,np=>{ const s=hst(), Q=s.plans.find(x=>x.id===P.id); if(!Q) return openPlan(); remap(Q,np); s.cur=Q.id; hsave(s); openPlan(); },1);
 const newPlan=np=>{ addPlan(np); openPlan(); };
 function openPlan(){ const d=dialog('fwPlan','خطة الحفظ والمراجعة'), b=d.querySelector('.bd'); show(d); const s=hst();
   let P=s.plans.find(x=>x.id===s.cur)||s.plans[0];
@@ -247,7 +253,7 @@ function openPlan(){ const d=dialog('fwPlan','خطة الحفظ والمراجع
   // السجل
   if(P.done.length) h+=part('l','سجل الحصص ('+AR(P.done.length)+')','<div class="hpl"><b>الحصة</b><b>التاريخ</b><b>التقييم</b><b>الأخطاء</b></div><div id="hpL"></div><div class="row"><button class="sec" data-a="undo">تراجع عن آخر إنجاز</button></div>');
   const rowL=x=>{ const g=segs[x.i]; return '<div class="hpl"><span>'+(g?esc(segTxt(g)):'')+(x.n?'<small>'+esc(x.n)+'</small>':'')+'</span><span>'+esc(dayAr(x.d))+'</span><span>'+esc(['','ضعيف','مقبول','جيد','جيد جدًا','ممتاز'][x.r]||'')+'</span><span>'+AR(x.e||0)+'</span></div>'; };
-  h+='<div class="row hpB"><button class="sec" data-a="new">خطة جديدة</button><button class="sec" data-a="edit">عدّل الخطة</button><button class="sec" data-a="del" style="color:#b23b3b">احذف الخطة</button></div>';
+  h+='<div class="row hpB"><button class="sec" data-a="new">خطة جديدة</button><button class="sec" data-a="edit">عدّل الخطة</button><button class="sec" data-a="del" style="color:#b23b3b">ألغِ الخطة</button></div>';
   b.innerHTML=h;
   // قسم غير حصة اليوم يملأ الشاشة وحده، وبإغلاقه تعود حصة اليوم
   b.classList.remove('one'); b.querySelectorAll('.hpS').forEach((x,i,L)=>{ x.ontoggle=()=>{ if(x.open) L.forEach(o=>{ if(o!==x) o.open=false; }); const q=b.querySelector('.hpS[open]'), d0=b.querySelector('.hpS[data-p=d]'); b.classList.toggle('one',!!q&&q!==d0); if(!q&&d0&&d0!==x) d0.open=true; if(x.open&&x.dataset.p==='l'){ const R=b.querySelector('#hpL'); R.innerHTML=''; b.refit=Adawat.pager(d,R,P.done.slice().reverse(),rowL); } }; if(x.open) x.ontoggle(); });
@@ -263,9 +269,9 @@ function openPlan(){ const d=dialog('fwPlan','خطة الحفظ والمراجع
     else if(a==='unskip'){ P.skip=P.skip.filter(x=>x!==today()); save(); openPlan(); }
     else if(a==='undo'){ P.done.pop(); save(); openPlan(); }
     else if(a==='rvdone'){ const f=farSlice(P,segs); P.rv={pos:((P.rv||{}).pos||0)+(f?f.pages.length:0),d:today()}; save(); openPlan(); }
-    else if(a==='del') Ask('أتحذف خطة «'+P.name+'» وسجلها؟',{yes:'نعم، احذفها',red:1}).then(ok=>{ if(!ok) return; const s=hst(); s.plans=s.plans.filter(x=>x.id!==P.id); s.cur=s.plans[0]&&s.plans[0].id; hsave(s); openPlan(); });
+    else if(a==='del') askOffPlan(P);
     else if(a==='new') planForm(b,null,newPlan);
-    else if(a==='edit') planForm(b,P,np=>{ remap(P,np); save(); openPlan(); });
+    else if(a==='edit') editPlan(b,P);
     else if(a==='done') doneForm(); };
   function doneForm(){ let errN=0; try{ const L=c.lastErrs(); const g=segs[k], o=(s,a)=>s*1000+ +a; for(const q in L||{}){ const [s,a]=q.split(':').map(Number); if(o(s,a)>=o(g.s,g.a1)&&o(s,a)<=o(g.s2||g.s,g.a2)) errN+=(L[q]||[]).filter(e=>e.sev==='red').length; } }catch(e){}
     const g=segs[k]; b.innerHTML='<div class="card"><h4>'+esc(segTxt(g))+'</h4><div class="small">كيف كان حفظك؟</div><div class="chips stars" id="hdR">'+['ضعيف','مقبول','جيد','جيد جدًا','ممتاز'].map((x,i)=>'<button type="button" data-r="'+(i+1)+'" aria-pressed="'+(i===3)+'">'+x+'</button>').join('')+'</div>'
@@ -285,6 +291,8 @@ const nextOf=P=>{ const D=new Set(P.done.map(x=>x.i)); let k=0; while(D.has(k)) 
 window.Hifz={ add:T=>addPlan(Object.assign({},T,{days:T.days.slice(),start:today(),pre:null})),
   drop(id){ const s=hst(); s.plans=s.plans.filter(x=>x.id!==id); if(s.cur===id) s.cur=s.plans[0]&&s.plans[0].id||null; hsave(s); },
   open(id){ const s=hst(); if(s.plans.some(x=>x.id===id)){ s.cur=id; hsave(s); } openPlan(); },
+  edit(id){ const P=hst().plans.find(x=>x.id===id); if(!P) return; const d=dialog('fwPlan','خطة الحفظ والمراجعة'); show(d); editPlan(d.querySelector('.bd'),P); },
+  off:offPlan, back:backPlan, gone:()=>(hst().gone||[]).map(P=>({id:P.id,name:P.name,off:P.off})),
   create(o){ const d=dialog('fwPlan','خطة الحفظ والمراجعة'); show(d); planForm(d.querySelector('.bd'),o?Object.assign({name:'',from:78,to:114,dir:'f',unit:'a',amt:5,days:[0,1,2,3,4,6],near:5,far:2,start:today(),pre:null},o):null,newPlan); },   // o: a plan begun from an ayah's own bar (adawat.js)
   lengthOf(T){ const n=pieces(T).length, w=T.days.length; return w===7?'في '+cnt(n,'yawm',2):cnt(n,'hissa')+'، '+cnt(w,'yawm')+' في الأسبوع'; },
   list:()=>hst().plans.map(P=>{ const n=pieces(P), a=n.reduce((t,g)=>t+g.n,0), d=P.done.reduce((t,x)=>t+((n[x.i]||{}).n||0),0); return {id:P.id,name:P.name,pct:a?Math.floor(100*d/a):0,end:nextOf(P)>=n.length}; }),
