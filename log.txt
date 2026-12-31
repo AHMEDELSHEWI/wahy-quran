@@ -1,0 +1,17 @@
+  23:1 riwaya | ibdal | red | ٱلْمُؤْمِنُونَ
+{ MODE: 'now', VIEW: 'card', F: '', POS: 0, PG: 0, n: 1, cards: 3 }
+card 1 {"ttl":"قُرئت كحفص","me":"ٱلۡمُؤۡمِنُونَ","sh":"ٱلۡمُومِنُونَ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ عبد ال","الشرح","أصبتُ"],"cut":[],"qcut":[-98,-100],"over":0,"scroll":0,"k":"23:1","w":2,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":1.61,"t0":0,"t1":null,"heard":"َمُءمِنُۥۥن","peak":0.8,"rate":16000,"word":"ٱلْمُؤْمِنُونَ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":2.4,"t0":0,"t1":null,"heard":"ءَمُُۥمِنُۥۥن","peak":0.56,"rate":44100,"word":"ٱلْمُؤْمِنُونَ"}
+  ok   sheikhAt is the word alone 
+  ok   his word plays 
+  ok   and ends by itself 
+  ok   the sheikh plays 
+  ok   and ends by itself 
+  ok   hands-free word {"sec":2.4,"url":"blob:"}
+proof: حقّقتَ الهمزة الساكنة هنا كما يقرأ حفص، وفي رواية السوسي عن أبي عمرو تُبدل حرف مد.
+read as Hafs, cards 1
+errors: none
+FAILED 0
