@@ -1,0 +1,11 @@
+abdulkareem-asbahani:20 1489 0.046
+husary-duri:53 740 0.037
+saber-duri:70 290 0.044
+suwaid-hafs:79 345 0.010
+husary-qalun:80 286 0.031
+husary-warsh:92 164 0.023
+aldosary-warsh:87 113 0.018
+basit-hafs:96 102 0.007
+basit-warsh:91 88 0.002
+husary-duri:93 111 0.009
+sufi-susi:93 55 0.015
