@@ -1,0 +1,9 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+first open                     1099
+whole                          3957
+have                           shell-v1044
+no line, open 0                516
+no line, open 1                517
+no line, open 2                524
+no line, open 3                515
