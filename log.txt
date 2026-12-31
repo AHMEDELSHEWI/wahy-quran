@@ -1,0 +1,20 @@
+ok   set16 وقفات وتدبر {"id":"tdbD","box":[0,8,360,640],"over":["tdbD +295"],"cut":[],"wrong":[]}
+FAIL set17 الموسوعة الموجزة {"id":"","box":[0,0,360,7515],"over":["side tsp cutp +815","side tsp cutp +114","note +165"],"cut":[],"wrong":[]}
+FAIL set18 موضوعات السور {"id":"mwD","box":[0,8,360,640],"over":["mwD +390"],"cut":["ما حرمه القرآن وما حرمته التوراة من المأ","أصول المحرمات والفضائل في الإسلام"],"wrong":[]}
+ok   set19 البحث بالجذر {"id":"adwSrch","box":[0,173,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set20 ملفات كتبي {"id":"mbZ","box":[0,0,360,640],"over":["mbB +67"],"cut":[],"wrong":[]}
+ok   set21 المكتبة الوقفية {"id":"wqD","box":[0,0,360,640],"over":[],"cut":[],"wrong":[]}
+FAIL set22 تلاوات دون إنترنت {"id":"fwAudio","box":[0,8,360,640],"over":["bd +170"],"cut":["بشبكة واي فاي وحدها"],"wrong":[]}
+ok   set22 tab1 {"id":"fwAudio","box":[0,8,360,640],"over":[],"cut":[],"wrong":[]}
+FAIL set22 tab2 {"id":"fwAudio","box":[0,8,360,640],"over":["bd +170"],"cut":["بشبكة واي فاي وحدها"],"wrong":[]}
+ok   set23 نزِّل كل شيء {"id":"kuD","box":[0,361,360,640],"over":[],"cut":[],"wrong":[]}
+FAIL set24 العمل دون إنترنت {"id":"toolsD","box":[0,46,360,640],"over":[],"cut":["العمل دون إنترنت"],"wrong":[]}
+ok   set25 تلوين المتشابهات {"id":"dock","box":[0,577,360,640],"over":[],"cut":[],"wrong":[]}
+FAIL set26 تحديث البرنامج {"id":"toolsD","box":[0,245,360,640],"over":[],"cut":["رجوع"],"wrong":[]}
+FAIL set27 محرّك السماع {"id":"toolsD","box":[0,181,360,640],"over":[],"cut":["رجوع"],"wrong":[]}
+ok   set28 اختبر هاتفك {"id":"phD","box":[0,370,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set29 أرسل آخر جلسة {"id":"dock","box":[0,577,360,640],"over":[],"cut":[],"wrong":[]}
+misses 37
+asked quranenc 23
+errors: none
+FAILED: 7 of 16
