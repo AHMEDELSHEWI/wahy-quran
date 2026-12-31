@@ -1,0 +1,38 @@
+00:26:54 android 14 versionName=113.0.5672.136 MemTotal:        4016092 kB
+00:26:56 Performing Streamed Install
+Success
+00:27:24 older page, loaded again
+00:27:36 opened 14521 Chrome/113 app 39 mem 4 412x842@2.625 sw static-v1,shell-v1003
+00:27:45 older page, loaded again
+00:27:54 page 46
+00:27:54 === download
+00:27:58 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":1617,"calls":2,"c":[[46,526,"null"],[46,516,"null"]]}
+00:28:28 saved after 30972
+00:28:41 shown 12377
+00:28:41 --- download 46.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":2050,"calls":3,"c":[[46,526,"null"],[46,516,"null"],[46,11113,"ok"]]} mem github.ahmedelshewi.musahhih 240, 0 807 logs 
+00:28:43 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 00:28 tay_TayseerAsem.pdf
+00:28:43 === reopen
+00:29:06 page 12251 since start 21966 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":1250,"calls":0,"c":[]} undefined
+00:29:27 page 11289 since start 19976 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":567,"calls":0,"c":[]} undefined
+00:29:48 page 11108 since start 18965 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":883,"calls":0,"c":[]} undefined
+00:30:07 page 10323 since start 17915 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":700,"calls":0,"c":[]} undefined
+00:30:27 page 10843 since start 17343 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":783,"calls":0,"c":[]} undefined
+00:30:49 page 11329 since start 19231 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":700,"calls":0,"c":[]} undefined
+00:30:49 --- reopen 126.2 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":17,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 238, 0 774 logs 
+00:30:50 === midclose
+00:31:55 mark TayseerAsem:1:1798677104658 page 10922
+00:31:56 --- midclose 65.8 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":717,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 236, 0 716 logs 
+00:31:56 crash 
+00:31:57 lmk 12-31 00:31:11.097     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-31 00:31:11.102     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-31 00:31:11.107     0     0 I init    : starting service 'exec 24 (/system/bin/lmkd --reinit)'...
+12-31 00:31:11.130     0     0 I init    : ... started service 'exec 24 (/system/bin/lmkd --reinit)' has pid 7752
+12-31 00:31:10.953   153   153 I lowmemorykiller: lmkd data connection established
+12-31 00:31:11.009   153   153 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 00:31:11.009   153   153 I lowmemorykiller: Properties reinitilized
+12-31 00:31:11.009  7752  7752 I lowmemorykiller: lmkd updated properties successfully
+12-31 00:31:11.009   153   153 I lowmemorykiller: lmkd data connection dropped
+12-31 00:31:11.009   153   153 I lowmemorykiller: closing lmkd data connection
+12-31 00:31:11.206     0     0 I init    : Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 7752) exited with status 0 oneshot service took 0.096000 seconds in background
+12-31 00:31:11.215     0     0 I init    : Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 7752) process group...
