@@ -1,0 +1,36 @@
+tsheel_taweel_bakraa | ttbaqarah0.pdf | 1 | Adobe Acrobat 7.0 Image Conver | 1 | 6 | ['1 1192 1434 rgb jpeg 150'] | 54316056
+tsheel_taweel_bakraa | ttbaqarah1.pdf | 631 | Adobe Acrobat 7.0 Image Conver | 3 | 9 | ['315 1964 2824 gray jbig2 300', '316 1966 2822 gray jbig2 300', '317 1961 2825 gray jbig2 300'] | 50864003
+tsheel_taweel_bakraa | ttbaqarah2.pdf | 622 | Adobe Acrobat 7.0 Image Conver | 3 | 7 | ['311 1959 2829 gray jbig2 300', '312 1960 2826 gray jbig2 300', '313 1962 2829 gray jbig2 300'] | 51742081
+2609051310FP | 2609051310.pdf | 657 | Microsoft® Word 2010 | 4309 | 5 | ['328 108 65 rgb image 200', '328 108 65 gray image 200', '328 164 48 rgb image 200'] | 19254283
+2609042146FP | 2609042146.pdf | 320 | Adobe Acrobat 10.0 Image Conve | 3 | 4 | ['160 3292 5052 gray jbig2 600', '161 3292 5052 gray jbig2 600', '162 3292 5052 gray jbig2 600'] | 91807397
+2609051353FP | 2609051353.pdf | 540 | Microsoft® Word 2010 | 2814 | 6 | ['270 108 65 rgb image 200', '270 108 65 gray image 200', '270 108 65 rgb image 200'] | 82255591
+2609051400FP | 2609051400.pdf | 768 | Microsoft® Word 2010 | 4448 | 5 | ['384 108 65 rgb image 200', '384 108 65 gray image 200', '384 108 65 rgb image 200'] | 16896540
+FPttAl-kahf | ttAl-kahf.pdf | 340 | Adobe Acrobat 7.0 Image Conver | 3 | 5 | ['170 1977 2794 gray jbig2 300', '171 1975 2800 gray jbig2 300', '172 1976 2791 gray jbig2 300'] | 80566306
+2609051202FP | 2609051202.pdf | 304 | Adobe Acrobat 10.0 Image Conve | 3 | 4 | ['152 1682 2500 gray jbig2 300', '153 1682 2500 gray jbig2 300', '154 1682 2500 gray jbig2 300'] | 77469606
+2609051444FP | 2609051444.pdf | 923 | Microsoft® Word 2010 | 4494 | 7 | ['461 108 65 rgb image 199', '461 108 65 gray image 199', '462 108 65 rgb image 200'] | 27292902
+FPttAl-noor | ttAl-noor.pdf | 328 | Adobe Acrobat 7.0 Image Conver | 3 | 4 | ['164 1946 2789 gray jbig2 300', '165 1944 2796 gray jbig2 300', '166 1945 2790 gray jbig2 300'] | 73339124
+2609051636FP | 2609051636.pdf | 668 | Microsoft® Word 2024 | 4092 | 6 | ['334 108 65 rgb image 200', '334 108 65 gray image 200', '335 108 65 rgb image 199'] | 45668658
+FPttAl-qasas | ttAl-qasas.pdf | 229 | Adobe Acrobat 7.0 Image Conver | 3 | 4 | ['114 1946 2795 gray jbig2 300', '115 1945 2803 gray jbig2 300', '116 1947 2796 gray jbig2 300'] | 36138078
+2609050106FP | 2609050106.pdf | 468 | Microsoft® Word 2010 | 3667 | 6 | ['234 108 65 rgb image 200', '234 108 65 gray image 200', '234 164 48 rgb image 200'] | 23395756
+ttAl-imran | ttAl-imran.pdf | 471 | Adobe Acrobat 7.0 Image Conver | 3 | 3 | ['235 1935 2813 gray jbig2 300', '236 1933 2812 gray jbig2 300', '237 1938 2815 gray jbig2 300'] | 81189365
+2609050013FP | 2609050013.pdf | 634 | Microsoft® Word 2010 | 1958 | 5 | ['317 108 65 rgb image 199', '317 108 65 gray image 199', '318 108 65 rgb image 200'] | 63708282
+2609041245FP | 2609041245.pdf | 551 | Microsoft® Word 2010 | 5310 | 5 | ['275 108 65 rgb image 199', '275 108 65 gray image 199', '276 108 65 rgb image 200'] | 27530919
+2609042238FP | 2609042238.pdf | 493 | Microsoft® Word 2010 | 4149 | 5 | ['246 108 65 rgb image 200', '246 108 65 gray image 200', '247 108 65 rgb image 199'] | 33930109
+FPttnisa | ttnisa0.pdf | 1 | Adobe Acrobat 7.0 Image Conver | 1 | 5 | ['1 1128 1434 rgb jpeg 150'] | 88905463
+FPttnisa | ttnisa1.pdf | 448 | Adobe Acrobat 7.0 Image Conver | 3 | 8 | ['224 1951 2779 gray jbig2 300', '225 1941 2777 gray jbig2 300', '226 1951 2778 gray jbig2 300'] | 82781333
+FPttnisa | ttnisa2.pdf | 448 | Adobe Acrobat 7.0 Image Conver | 3 | 7 | ['224 1967 2784 gray jbig2 300', '225 1959 2778 gray jbig2 300', '226 1967 2784 gray jbig2 300'] | 78838370
+2609042057FP | 2609042057.pdf | 467 | Microsoft® Word 2010 | 4187 | 7 | ['233 108 65 rgb image 199', '233 108 65 gray image 199', '233 164 48 rgb image 200'] | 85452253
+2609042023FP | 2609042023.pdf | 510 | iLovePDF | 3 | 9 | ['255 1216 1736 rgb jpeg 150', '255 2432 3472 rgb jpeg 300', '255 2432 3472 - jbig2 300'] | 56625603
+ttAl-Hujurat | ttAl-Hujurat.pdf | 240 | Adobe Acrobat 7.0 Image Conver | 3 | 9 | ['120 1935 2736 gray jbig2 300', '121 1935 2740 gray jbig2 300', '122 1935 2738 gray jbig2 300'] | 37721962
+FPttAl-maida | ttAl-maida.pdf | 616 | Adobe Acrobat 7.0 Image Conver | 3 | 5 | ['308 1944 2809 gray jbig2 300', '309 1941 2817 gray jbig2 300', '310 1942 2809 gray jbig2 300'] | 60105546
+2609042121FP | 2609042121.pdf | 591 | Adobe Acrobat 10.0 Image Conve | 3 | 12 | ['295 1734 2576 gray jbig2 300', '296 1734 2576 gray jbig2 300', '297 1734 2576 gray jbig2 300'] | 18171439
+FPttAl-qdsamii | ttAl-qdsamii.pdf | 384 | Adobe Acrobat 7.05 Image Conve | 3 | 4 | ['192 1973 2818 gray jbig2 300', '193 1970 2824 gray jbig2 300', '194 1972 2818 gray jbig2 300'] | 30259364
+2609051152FP | 2609051152.pdf | 496 | Adobe Acrobat 10.0 Image Conve | 3 | 4 | ['248 1736 2582 gray jbig2 300', '249 1736 2582 gray jbig2 300', '250 1736 2582 gray jbig2 300'] | 44264887
+FPttAl-Tabark | ttAl-Tabark.pdf | 423 | Adobe Acrobat 7.05 Image Conve | 3 | 5 | ['211 1907 2805 gray jbig2 300', '212 1910 2797 gray jbig2 300', '213 1909 2805 gray jbig2 300'] | 90799436
+2609051216FP | 2609051216.pdf | 464 | Microsoft® Word 2010 | 4205 | 3 | ['232 225 46 rgb image 200', '232 225 46 gray image 200', '233 225 46 rgb image 200'] | 54443385
+FPttAl-Amma | ttAl-Amma.pdf | 839 | Adobe Acrobat 7.0 Image Conver | 3 | 8 | ['419 1966 2806 gray jbig2 300', '420 1968 2799 gray jbig2 300', '421 1967 2803 gray jbig2 300'] | 73184339
+2609051247FP | 2609051247.pdf | 945 | Microsoft® Word 2010 | 2280 | 5 | ['472 108 65 rgb image 200', '472 108 65 gray image 200', '473 108 65 rgb image 199'] | 67941739
+ttbaqarah_vol3 | ttbaqarah3.pdf | 612 | Adobe Acrobat 7.0 Image Conver | 3 | 11 | ['306 1973 2827 gray jbig2 300', '307 1980 2829 gray jbig2 300', '308 1982 2827 gray jbig2 300'] | 30202734
+ttnisa2 | ttnisa0.pdf | 1 | Adobe Acrobat 7.0 Image Conver | 1 | 5 | ['1 1128 1434 rgb jpeg 150'] | 35284084
+ttnisa2 | ttnisa1.pdf | 448 | Adobe Acrobat 7.0 Image Conver | 3 | 8 | ['224 1951 2779 gray jbig2 300', '225 1941 2777 gray jbig2 300', '226 1951 2778 gray jbig2 300'] | 84847193
+ttnisa2 | ttnisa2.pdf | 448 | Adobe Acrobat 7.0 Image Conver | 3 | 7 | ['224 1967 2784 gray jbig2 300', '225 1959 2778 gray jbig2 300', '226 1967 2784 gray jbig2 300'] | 88476176
