@@ -1,0 +1,20 @@
+  ok   ar his choice of two seconds stands {"t":["١","١٫٥","٢","٥","٨","١٢","لا يساعد"],"on":["٢"],"cut":[],"scroll":0,"bot":0,"note":""}
+  ok   ar nothing cut, no scroll [[],0,0]
+  ok   ar one second chosen and kept "وإن طال نفَسك انتظرك حتى تتمّه."
+  ok   ar still whole [0,0]
+errors: none
+FAILED 0
+  ok   ar his choice of two seconds stands {"t":["١","١٫٥","٢","٥","٨","١٢","لا يساعد"],"on":["٢"],"cut":[],"scroll":0,"bot":0,"note":""}
+  ok   ar nothing cut, no scroll [[],0,0]
+  ok   ar one second chosen and kept "وإن طال نفَسك انتظرك حتى تتمّه."
+  ok   ar still whole [0,0]
+  ok   en his choice of two seconds stands {"t":["١","١٫٥","٢","٥","٨","١٢","لا يساعد"],"on":["٢"],"cut":[],"scroll":0,"bot":0,"note":""}
+  ok   en nothing cut, no scroll [[],0,0]
+  ok   en one second chosen and kept "وإن طال نفَسك انتظرك حتى تتمّه."
+  ok   en still whole [0,0]
+  ok   fr his choice of two seconds stands {"t":["١","١٫٥","٢","٥","٨","١٢","لا يساعد"],"on":["٢"],"cut":[],"scroll":0,"bot":0,"note":""}
+  ok   fr nothing cut, no scroll [[],0,0]
+  ok   fr one second chosen and kept "وإن طال نفَسك انتظرك حتى تتمّه."
+  ok   fr still whole [0,0]
+errors: none
+FAILED 0
