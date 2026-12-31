@@ -1,0 +1,5 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+base  cpu 50 page seen 2182 program over it 2182 scripts done 0
+now   cpu 50 page seen 804 program over it undefined scripts done 1710
+B     cpu 50 page seen 790 program over it undefined scripts done 1620
