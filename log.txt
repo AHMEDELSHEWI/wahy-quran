@@ -1,0 +1,20 @@
+ok   set16 وقفات وتدبر {"id":"tdbD","box":[0,8,384,785],"over":["tdbD +287"],"cut":[],"wrong":[]}
+FAIL set17 الموسوعة الموجزة {"id":"","box":[0,0,384,7375],"over":["note +59"],"cut":[],"wrong":[]}
+ok   set18 موضوعات السور {"id":"mwD","box":[0,8,384,785],"over":["mwD +9"],"cut":[],"wrong":[]}
+ok   set19 البحث بالجذر {"id":"adwSrch","box":[0,344,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set20 ملفات كتبي {"id":"mbZ","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set21 المكتبة الوقفية {"id":"wqD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set22 تلاوات دون إنترنت {"id":"fwAudio","box":[0,8,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set22 tab1 {"id":"fwAudio","box":[0,8,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set22 tab2 {"id":"fwAudio","box":[0,8,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set23 نزِّل كل شيء {"id":"kuD","box":[0,528,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set24 العمل دون إنترنت {"id":"toolsD","box":[0,308,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set25 تلوين المتشابهات {"id":"dock","box":[0,722,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set26 تحديث البرنامج {"id":"toolsD","box":[0,485,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set27 محرّك السماع {"id":"toolsD","box":[0,450,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set28 اختبر هاتفك {"id":"phD","box":[0,547,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set29 أرسل آخر جلسة {"id":"dock","box":[0,722,384,785],"over":[],"cut":[],"wrong":[]}
+misses 42
+asked quranenc 22
+errors: none
+FAILED: 1 of 16
