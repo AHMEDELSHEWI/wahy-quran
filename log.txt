@@ -1,0 +1,29 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+05:57 ===== v604 412x915 ready 1556
+06:03 at rest 2.00 4.00 408.00 858.83
+06:04 ok   v604 touch 1 (buttons) 51 frames 
+06:04 buttons up true
+06:04 ok   v604 pixels above the panel the same 
+06:04 v604 lowest ink of the page to the screen’s end 57.5 panel 49
+06:04 ok   v604 nothing of the page under the panel 57.5
+06:04 buttons pRange 354x22, asSl 34x23, وِردي 57x32, أخطائي 57x32, حفص ١٤٠٥ 75x32, fab 32x32, إخفاء 57x32, بحث 57x32, الإعدادات 57x32
+06:05 ok   v604 touch 2 (away) 47 frames 
+06:08 ok   v604 quick touches 192 frames 
+06:10 ok   v604 open the mushaf sheet 74 frames 
+06:11 ok   v604 close the mushaf sheet 42 frames 
+06:12 ok   v604 open settings 74 frames 
+06:13 ok   v604 close settings 42 frames 
+06:15 ok   v604 open search 73 frames 
+06:16 ok   v604 close search 43 frames 
+06:18 ok   v604 hide the text 91 frames 
+06:18 ok   v604 buttons away, hidden 42 frames 
+06:19 ok   v604 touch, hidden 48 frames 
+06:21 ok   v604 text back 90 frames 
+06:22 ok   v604 recitation begins 43 frames 
+06:23 ok   v604 buttons while reciting 43 frames 
+06:24 ok   v604 away while reciting 43 frames 
+06:25 ok   v604 recitation ends 42 frames 
+06:25 ok   v604 at the end as at the start [["2.00 4.00 408.00 858.83",15]]
+06:25 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2099:195)\n    at async enginePull (<anonymous>:2104:13)\n    at async autoModel0 (<anonymous>:2555:204)\n    at async autoModel (<anonymous>:2550:34)"]
+06:25 ALL OK
