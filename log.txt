@@ -1,0 +1,18 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+03:56 ===== qal 384x790 ready -1
+04:02 at rest 18.47 46.75 347.08 630.23
+04:03 ok   qal touch 1 (buttons) 49 frames 
+04:03 buttons up true
+04:04 FAIL qal pixels above the panel the same 1035563 differ, first at y 0
+04:06 qal lowest ink of the page to the screen’s end 790 panel 73
+04:06 ok   qal nothing of the page under the panel 790
+04:06 buttons pRange 356x28, وِردي 75x54, أخطائي 75x54, fab 64x64, إخفاء 75x54, الإعدادات 75x54
+04:07 ok   qal touch 2 (away) 47 frames 
+04:10 ok   qal quick touches 192 frames 
+CRASH Error: ReferenceError: UI2 is not defined
+    at <anonymous>:1:19
+    at <anonymous>:1:40 in UI2.hide()
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fixed-lab/lib.js:21:187)
+    at async /home/runner/work/wahy-quran/wahy-quran/fixed-lab/fixed.js:21:150
+exit 1
