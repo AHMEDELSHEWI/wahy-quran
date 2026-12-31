@@ -1,0 +1,36 @@
+00:35:02 android 16 versionName=134.0.6998.135 MemTotal:        4008624 kB
+00:35:06 Performing Streamed Install
+Success
+00:35:35 opened 12104 Chrome/134 app 39 mem 4 411x841@2.625 sw static-v1
+00:35:47 page 46
+00:35:47 === download
+00:35:51 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":4,"gap":2567,"calls":2,"c":[[46,445,"null"],[46,425,"null"]]}
+00:40:31 saved after -1
+00:41:31 shown -1
+00:41:31 --- download 344.0 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":4,"gap":350,"calls":2,"c":[[46,445,"null"],[46,425,"null"]]} mem github.ahmedelshewi.musahhih 251, 0 577 logs 
+00:41:32 total 0
+00:41:32 === upgrade
+00:41:32 before [{"static-v1":174,"shell-v1003":5,"rec-times":0,"pages-v1":7},["riwpage.js?v=24","pageturn.js?v=8","jadid.js?v=2"],"shell-v1004"]
+00:42:32 published shell-v1005 0
+00:43:44 page -1 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","gap":0,"calls":0,"c":[]}
+00:44:09 [{"static-v1":179,"rec-times":0,"pages-v1":7,"media-v1":5,"shell-v1005":5},["riwpage.js?v=25","pageturn.js?v=9","jadid.js?v=2"],"shell-v1006"] {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","gap":0,"calls":0,"c":[]}
+00:45:22 page -1 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","gap":0,"calls":0,"c":[]}
+00:45:47 [{"static-v1":179,"rec-times":0,"pages-v1":7,"media-v1":5,"shell-v1006":5},["riwpage.js?v=25","pageturn.js?v=9","jadid.js?v=2"],"shell-v1006"] {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","gap":0,"calls":0,"c":[]}
+00:47:00 page -1 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":1,"gap":200,"calls":0,"c":[]}
+00:47:25 [{"static-v1":179,"rec-times":0,"pages-v1":7,"media-v1":5,"shell-v1006":6},["riwpage.js?v=25","pageturn.js?v=9","jadid.js?v=2"],"shell-v1006"] {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":1,"gap":50,"calls":0,"c":[]}
+00:48:37 page -1 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","gap":0,"calls":0,"c":[]}
+00:49:02 [{"static-v1":180,"rec-times":0,"pages-v1":7,"media-v1":5,"shell-v1007":5},["riwpage.js?v=25","pageturn.js?v=9","jadid.js?v=2"],"shell-v1007"] {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","gap":0,"calls":0,"c":[]}
+00:49:03 --- upgrade 450.9 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","gap":0,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 262, 0 593 logs 
+00:49:04 crash 
+00:49:04 lmk 12-31 00:40:22.868  5466  5466 I lowmemorykiller: lmkd updated properties successfully
+12-31 00:40:22.868   237   237 I lowmemorykiller: lmkd data connection dropped
+12-31 00:40:22.868   237   237 I lowmemorykiller: closing lmkd data connection
+12-31 00:40:23.111     0     0 I init    : Service 'exec 22 (/system/bin/lmkd --reinit)' (pid 5466) exited with status 0 oneshot service took 0.059000 seconds in background
+12-31 00:40:23.116     0     0 I init    : Sending SIGKILL to service 'exec 22 (/system/bin/lmkd --reinit)' (pid 5466) process group...
+12-31 00:42:40.233  5571  5593 E chromium: [1231/004239.809051:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 00:44:17.346  5733  5755 E chromium: [1231/004417.346842:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 00:44:18.125  5733  5762 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-31 00:44:18.127  5733  5762 E chromium: [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-31 00:44:18.127  5733  5771 E chromium: [ERROR:simple_version_upgrade.cc(156)] Failed to write a new fake index.
+12-31 00:45:55.571  5915  5936 E chromium: [1231/004555.571260:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 00:47:33.018  6094  6113 E chromium: [1231/004733.018138:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
