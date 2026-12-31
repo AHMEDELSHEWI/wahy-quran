@@ -1,0 +1,52 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+19:58 ready 1356
+19:59 ok   nothing loaded before opening 
+20:00 settings [true,751,751,["ضوابط المتشابهات","قصص القرآن","تلوين المتشابهات"]]
+20:00 ok   icon in the settings 
+20:00 open 153
+20:01 ok   home whole [895,895,"17px","50px",0]
+20:01 current ["هود","صالح"]
+20:01 ok   adam scenes [454,454,"17px","50px",0]
+20:01 ok   adam surahs [437,437,"17px","50px",0]
+20:02 ok   nuh scenes [454,454,"17px","50px",0]
+20:02 ok   nuh surahs [553,553,"17px","50px",0]
+20:02 ok   hud scenes [321,321,"17px","50px",0]
+20:03 ok   hud surahs [495,495,"17px","50px",0]
+20:03 ok   salih scenes [454,454,"17px","50px",0]
+20:03 ok   salih surahs [553,553,"17px","50px",0]
+20:04 ok   ibrahim scenes [611,611,"17px","50px",0]
+20:04 ok   ibrahim surahs [727,727,"17px","50px",0]
+20:05 ok   lut scenes [396,396,"17px","50px",0]
+20:05 ok   lut surahs [553,553,"17px","50px",0]
+20:06 ok   shuayb scenes [338,338,"17px","50px",0]
+20:06 ok   shuayb surahs [379,379,"17px","50px",0]
+20:06 ok   musaf scenes [778,778,"17px","50px",0]
+20:06 ok   musaf surahs [785,785,"17px","50px",0]
+20:08 ok   musab scenes [628,628,"17px","50px",0]
+20:08 ok   musab surahs [464,464,"17px","50px",0]
+20:10 ok   yunus scenes [321,321,"17px","50px",0]
+20:10 ok   yunus surahs [321,321,"17px","50px",0]
+20:10 ok   dawud scenes [437,437,"17px","50px",0]
+20:10 ok   dawud surahs [379,379,"17px","50px",0]
+20:10 ok   sulayman scenes [512,512,"17px","50px",0]
+20:11 ok   sulayman surahs [379,379,"17px","50px",0]
+20:11 ok   zakariyya scenes [321,321,"17px","50px",0]
+20:11 ok   zakariyya surahs [321,321,"17px","50px",0]
+20:11 ok   maryam scenes [379,379,"17px","50px",0]
+20:12 ok   maryam surahs [321,321,"17px","50px",0]
+20:12 ok   isa scenes [437,437,"17px","50px",0]
+20:12 ok   isa surahs [437,437,"17px","50px",0]
+20:13 ok   thana scenes [379,379,"17px","50px",0]
+20:13 ok   thana surahs [437,437,"17px","50px",0]
+20:15 ok   every scene drawn with text and numbers 0 green runs 493
+20:16 ok   Back: to the scenes 
+20:18 place [false,229,229,64]
+20:18 ok   the page of the place 
+20:19 ok   opens where he was 
+20:19 ok   closed 
+20:20 ok   line in the word panel قصة صالح: ناقة الله
+في ٦ سور
+20:21 ok   opens the scene 
+20:21 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2108:195)\n    at async enginePull (<anonymous>:2113:13)\n    at async autoModel0 (<anonymous>:2564:204)\n    at async autoModel (<anonymous>:2559:34)"]
+20:21 ALL OK
