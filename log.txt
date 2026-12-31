@@ -1,0 +1,14 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+snapshot 870763
+Chromium 91.0.4472.0 
+opens ms                     1009
+late scripts ms              804
+page                         ["page pg-img",true,1,false,"function"]
+faults                       []
+engine                       {"ready":false,"worker":false,"live":false,"heard":0,"back":0,"at":"","net":false,"open":0,"mem":0,"riw":"hafs"}
+saved whole                  [2562,"shell-v1038"]
+with a line                  ["لم يستطع المتصفح تشغيله",null]
+offline opens ms             -1
+offline corrects             ["لم يستطع المتصفح تشغيله",null]
+faults                       ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?page=562:0:0"]
