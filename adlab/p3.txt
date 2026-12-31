@@ -1,0 +1,64 @@
+tsheel_taweel_bakraa|ttbaqarah1|184|1
+tsheel_taweel_bakraa|ttbaqarah1|185|1
+tsheel_taweel_bakraa|ttbaqarah1|197|1
+tsheel_taweel_bakraa|ttbaqarah1|198|1
+ttbaqarah_vol3|ttbaqarah3|94|1
+ttbaqarah_vol3|ttbaqarah3|95|1
+ttbaqarah_vol3|ttbaqarah3|126|1
+ttbaqarah_vol3|ttbaqarah3|127|1
+ttAl-imran|ttAl-imran|74|1
+ttAl-imran|ttAl-imran|75|1
+ttAl-imran|ttAl-imran|76|1
+ttAl-imran|ttAl-imran|183|1
+FPttnisa|ttnisa1|27|1
+FPttnisa|ttnisa1|28|1
+FPttnisa|ttnisa1|29|1
+FPttnisa|ttnisa1|80|1
+FPttAl-maida|ttAl-maida|89|1
+FPttAl-maida|ttAl-maida|90|1
+FPttAl-maida|ttAl-maida|91|1
+FPttAl-maida|ttAl-maida|124|1
+46-50-26|12 يوسف|19|2
+46-50-26|12 يوسف|20|2
+46-50-26|12 يوسف|21|2
+46-50-26|12 يوسف|52|2
+46-50-26|18 الكهف |13|2
+46-50-26|18 الكهف |15|2
+46-50-26|18 الكهف |16|2
+46-50-26|18 الكهف |108|2
+46-50-26|19 سورة مريم|8|2
+46-50-26|19 سورة مريم|9|2
+46-50-26|19 سورة مريم|10|2
+46-50-26|19 سورة مريم|11|2
+FPttAl-noor|ttAl-noor|10|2
+FPttAl-noor|ttAl-noor|11|2
+FPttAl-noor|ttAl-noor|123|2
+FPttAl-noor|ttAl-noor|124|2
+FPttAl-qasas|ttAl-qasas|34|2
+FPttAl-qasas|ttAl-qasas|35|2
+FPttAl-qasas|ttAl-qasas|36|2
+FPttAl-qasas|ttAl-qasas|60|2
+2609042023FP|2609042023|35|1
+2609042023FP|2609042023|36|1
+2609042023FP|2609042023|37|1
+2609042023FP|2609042023|85|1
+46-50-26|51-57 جزء الذاريات (جزء 27) كاملا مفهرسا|6|2
+46-50-26|51-57 جزء الذاريات (جزء 27) كاملا مفهرسا|7|2
+46-50-26|51-57 جزء الذاريات (جزء 27) كاملا مفهرسا|8|2
+46-50-26|51-57 جزء الذاريات (جزء 27) كاملا مفهرسا|59|2
+46-50-26|58-66 جزء قد سمع الله (جزء 28)|8|2
+46-50-26|58-66 جزء قد سمع الله (جزء 28)|9|2
+46-50-26|58-66 جزء قد سمع الله (جزء 28)|10|2
+46-50-26|58-66 جزء قد سمع الله (جزء 28)|61|2
+FPttAl-Tabark|ttAl-Tabark|14|1
+FPttAl-Tabark|ttAl-Tabark|15|1
+FPttAl-Tabark|ttAl-Tabark|16|1
+FPttAl-Tabark|ttAl-Tabark|17|1
+2609051216FP|2609051216|8|1
+2609051216FP|2609051216|9|1
+2609051216FP|2609051216|10|1
+2609051216FP|2609051216|11|1
+46-50-26|6 الانعام|6|1
+46-50-26|6 الانعام|7|1
+46-50-26|6 الانعام|8|1
+46-50-26|6 الانعام|9|1
