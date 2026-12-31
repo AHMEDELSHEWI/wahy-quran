@@ -1,0 +1,13 @@
+old kept after 1994 shell-v1026
+from shell-v1026
+ok   new kept after 48 "shell-v1027"
+ok   page kept 
+ok   strip fits ["الجديد: أُضيفت ثلاثة كتب للشيخ مصطفى العدوي في التفسير مصوّرةً، تُفتح عند الآية نفسها.",40,384]
+strip: 
+ok   online tafsir-al-adawi [127,"التسهيل لتأويل التنزيل للشيخ مصطفى العدوي: الآية ٢٥٥\nمجلد البقرة (٣)، صفحة ٤٥٣\nمجلد البقرة (٣)، صفحة ٤٥٤\nمجلد البقرة (٣)"]
+ok   online adawi-ibn-kathir [65,"مختصر صحيح تفسير ابن كثير للشيخ مصطفى العدوي: الآية ٢٥٥\nالمجلد الأول، صفحة ١٠٨\nالمجلد الأول، صفحة ١٠٩\nمختصر صحيح تفسير ا"]
+net cut
+ok   without internet tafsir-al-adawi [128,"التسهيل لتأويل التنزيل للشيخ مصطفى العدوي: الآية ٢٥٥\nمجلد البقرة (٣)، صفحة ٤٥٣\nمجلد البقرة (٣)، صفحة ٤٥٤\nمجلد البقرة (٣)"]
+ok   without internet adawi-ibn-kathir [4,"مختصر صحيح تفسير ابن كثير للشيخ مصطفى العدوي: الآية ٢٥٥\nالمجلد الأول، صفحة ١٠٨\nالمجلد الأول، صفحة ١٠٩\nمختصر صحيح تفسير ا"]
+errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8098/musahhih/') with script ('http://127.0.0.1:8098/musahhih/sw.js'): An unknown error occurred when fetching the script.
+FAILED: 0
