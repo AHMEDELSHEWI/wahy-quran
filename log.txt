@@ -1,0 +1,29 @@
+sound 125 s Saood_ash-Shuraym_128kbps 2 
+ERR Error: TypeError: C.pageOf is not a function
+    at pgRange (http://127.0.0.1:8099/musahhih/himma.js?v=32:89:94)
+    at dueToday (http://127.0.0.1:8099/musahhih/himma.js?v=32:137:70)
+    at http://127.0.0.1:8099/musahhih/himma.js?v=32:204:55
+    at Array.filter (<anonymous>)
+    at todayCard (http://127.0.0.1:8099/musahhih/himma.js?v=32:204:45)
+    at wird (http://127.0.0.1:8099/musahhih/himma.js?v=32:337:17)
+    at render (http://127.0.0.1:8099/musahhih/himma.js?v=32:326:27)
+    at Object.open (http://127.0.0.1:8099/musahhih/himma.js?v=32:323:85)
+    at <anonymous>:1:33
+    at <anonymous>:1:42 in Himma.open()
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/reveal-lab/cdp.js:17:187)
+    at async /home/runner/work/wahy-quran/wahy-quran/til-lab/ses.js:10:2
+old kept after 1809 shell-v1006
+  ok   the old one has no Tilawa ""
+new kept after -1 shell-v1006
+  ok   khatma kept [120,119]
+  ok   review kept 22
+  ok   days kept ""
+  ok   the khatma of tilawa stands at Qalun ""
+  ok   page and riwaya ""
+«أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قلّ» | متفق عليه، من حديث عائشة رضي الله عنها | وِرد اليوم | الختمة رقم ١ من ٣: برواية قالون عن نافع | ٠٪ | بقيت ٢٤ صفحة: من صفحة ١٢٠ إلى ١٤٣. | قرأتَ دون تسميع صفحة، ولا تُحسب حتى تُسمِّعها. | مراجعتي | ٠٪ | بقيت ٤ صفحات: من صفحة ٢٣ إلى ٢٦، برواية حفص. | تُحسب الصفحة إذا سمَّعتها كلها برواية الوِرد. | خطط جاهزة | ختمات القراءات | أورادي | تنبيهات الوِرد
+ERR Error: TypeError: Cannot read properties of null (reading 'src')
+    at <anonymous>:1:90
+    at <anonymous>:1:111 in caches.match(document.querySelector('script[src^="tilawa.js"]').src).then(r=>!!r)
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/reveal-lab/cdp.js:17:187)
+    at async /home/runner/work/wahy-quran/wahy-quran/til-lab/upg.js:10:226
+exit 1
