@@ -1,0 +1,11 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+text                               پروگرام اور تلاوت کی تصحیح تمام بنیادی چیزیں، انٹرنیٹ کے بغیر چلتی ہیں ۲۸ ایم بی مصحف کے صفحات جو صفحے محفوظ نہیں وہ انٹرنیٹ کے بغیر متن میں دکھتے ہیں ۰ کتابوں اور مصاحف کی تصویریں، اور قرّاء کی آوازیں ۰ کل: ۲۸ ایم بی
+wide                               []
+box                                [89,632,640]
+ERR Error: TypeError: Cannot read properties of null (reading 'click')
+    at <anonymous>:1:67
+    at <anonymous>:1:81 in (document.querySelector('[data-ms=all]').click(),1)
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/slow-lab/lib.js:20:187)
+    at async /home/runner/work/wahy-quran/wahy-quran/slow-lab/last.js:14:5
+exit 1
