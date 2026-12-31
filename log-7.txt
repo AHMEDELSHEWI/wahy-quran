@@ -1,0 +1,10 @@
+husary-warsh:20 2572 0.047
+saber-hafs:53 563 0.056
+suwaid-hafs:70 432 0.011
+husary-hafs:75 303 0.007
+husary-duri:80 344 0.028
+basit-warsh:92 125 0.010
+saber-qalun:92 119 0.003
+saber-warsh:87 130 0.018
+sufi-khalaf:96 109 0.083
+yassin-warsh:91 77 0.014

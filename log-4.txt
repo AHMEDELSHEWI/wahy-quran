@@ -1,0 +1,10 @@
+husary-duri:20 2269 0.044
+masarawi-hafs:53 475 0.018
+sufi-hafs:70 279 0.030
+basit-hafs:75 259 0.011
+aldosary-warsh:80 259 0.011
+abdulkareem-asbahani:92 94 0.018
+minshawi-hafs:92 129 0.010
+saber-duri:87 116 0.026
+saber-qalun:96 109 0.031
+sufi-khalaf:91 83 0.105
