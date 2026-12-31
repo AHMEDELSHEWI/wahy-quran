@@ -1,0 +1,20 @@
+engine 1037
+  ok   listening 
+strip empty at the end
+{"t":3.3,"now":"-|","top":0,"page":164,"pg":[6,735,380]}
+{"e":"offer","k":"7:111","o":"26:36","last":"7:111/5","done":7,"sel":"7:111","early":false}
+{"t":21.1,"now":"الأعراف ١١١ وَأَخَاهُ وَأَرۡسِلۡ فِي ٱلۡمَدَآئِنِ الشعراء ٣٦ وَأَخَاهُ وَٱبۡعَثۡ فِي ٱلۡمَدَآئِنِ|","top":742,"page":164,"pg":[6,735,380]}
+{"t":29.1,"now":"-|","top":0,"page":164,"pg":[6,735,380]}
+{"e":"offer","k":"7:112","o":"26:37","last":"7:113/0","done":1,"sel":"7:113","early":false}
+{"t":30.8,"now":"الأعراف ١١٢ بِكُلِّ سَٰحِرٍ عَلِيمࣲ وَجَآءَ الشعراء ٣٧ بِكُلِّ سَحَّارٍ عَلِيمࣲ فَجُمِعَ|","top":742,"page":164,"pg":[6,735,380]}
+{"t":38.8,"now":"-|","top":0,"page":164,"pg":[6,735,380]}
+  ok   places offered 2
+  ok   never before he said the words []
+  ok   never higher than the strip 
+  ok   the buttons stay free 
+  ok   the page neither moves nor shrinks ["6,735,380"]
+  ok   no line without its difference 
+  ok   it showed 
+  ok   gone when he stops 
+errors none
+FAILED: 0
