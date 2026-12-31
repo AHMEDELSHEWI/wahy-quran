@@ -1,0 +1,14 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+now 26 MB opens ms                       1077
+now 26 MB turns                          [28,30,29,30]
+now 26 MB program whole on the phone     no
+now 26 MB told                           ["✓ المحرك جاهز",""]
+now 26 MB engine ready                   true
+now 26 MB store                          {"rec-v1":[0,0,""],"static-v1":[127,10.4,"pages 9.80, open.svg 0.30, names.bin 0.16, head.svg 0.09, signs.svg 0.03"],"sw-log":[1,0,"shell-v# 0.00"],"idb":"model-int8 0.0, model-int8#0 4.2, model-int8#1 4.2, model-int8#2 4.2, model-int8#3 2.9, model-int8#z 0.0","est":[25.9,{"caches":10473984,"indexedDB":15474901}]}
+now 26 MB engine brought MB so far       []
+now 26 MB still turns                    30
+now 26 MB without a line, opens ms       -1
+now 26 MB second time with a line        [[4,0.6],"model-int8 0.0, model-int8#0 4.2, model-int8#1 4.2, model-int8#2 4.2, model-int8#3 2.9, model-int8#z 0.0"]
+now 26 MB engine brought MB in all       []
+now 26 MB faults                         ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('Unknown'): Not found @?bars=1:0:0"]
