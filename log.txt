@@ -1,0 +1,10 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+38:50 base pages of the edition fetched while in it 612 in the 2.5 s of leaving 0 in the next 15 s on the Madinah page 0 memory MB, heap MB: before [269,26.3] after leaving [416,65.2]
+38:53 base next riwaya opens in imgvec قالون ١٤٠٥ | المصحف والرواية: قالون، ١٤٠٥
+39:37 now pages of the edition fetched while in it 612 in the 2.5 s of leaving 0 in the next 15 s on the Madinah page 0 memory MB, heap MB: before [274,25.9] after leaving [420,64.8]
+39:39 now next riwaya opens in imgvec قالون ١٤٠٥ | المصحف والرواية: قالون، ١٤٠٥
+40:21 base pages of the edition fetched while in it 612 in the 2.5 s of leaving 0 in the next 15 s on the Madinah page 0 memory MB, heap MB: before [269,26.3] after leaving [421,65.2]
+40:23 base next riwaya opens in imgvec قالون ١٤٠٥ | المصحف والرواية: قالون، ١٤٠٥
+41:07 now pages of the edition fetched while in it 612 in the 2.5 s of leaving 0 in the next 15 s on the Madinah page 0 memory MB, heap MB: before [265,25.9] after leaving [424,64.9]
+41:10 now next riwaya opens in imgvec قالون ١٤٠٥ | المصحف والرواية: قالون، ١٤٠٥
