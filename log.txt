@@ -1,0 +1,38 @@
+ok   page {"id":"dock","box":[0,722,384,785],"over":[],"cut":[],"wrong":[]}
+ok   wird {"id":"hmD","box":[0,471,384,785],"over":[],"cut":[],"wrong":[]}
+FAIL wird tab1 {"id":"hmD","box":[0,231,384,785],"over":[],"cut":["الجمعة","السبت","الأحد","الاثنين","الثلاثاء","الأربعاء"],"wrong":[]}
+ok   wird tab2 {"id":"hmD","box":[0,15,384,785],"over":[],"cut":[],"wrong":[]}
+ok   wird tab3 {"id":"hmD","box":[0,386,384,785],"over":[],"cut":[],"wrong":[]}
+ok   log {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   log tab1 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   log tab2 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   log tab3 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   mushaf {"id":"musD","box":[0,129,384,785],"over":[],"cut":[],"wrong":[]}
+ok   search {"id":"adwSrch","box":[0,517,384,785],"over":[],"cut":[],"wrong":[]}
+ok   settings {"id":"toolsD","box":[0,42,384,785],"over":[],"cut":[],"wrong":[]}
+ok   languages {"id":"lxD","box":[0,267,384,785],"over":[],"cut":[],"wrong":[]}
+ok   meanings of the page {"id":"lxP","box":[0,8,384,785],"over":["lxP +491"],"cut":[],"wrong":[]}
+ok   hold word {"id":"gbub","box":[12,243,372,777],"over":[],"cut":[],"wrong":[]}
+ok   hold word tab1 {"id":"gbub","box":[12,324,372,774],"over":[],"cut":[],"wrong":[]}
+ok   hold word tab2 {"id":"gbub","box":[12,102,372,777],"over":[],"cut":[],"wrong":[]}
+ok   word panel {"id":"wd","box":[0,8,384,785],"over":["wd +772"],"cut":[],"wrong":[]}
+ok   the meaning follows to the next word
+ok   and to the next ayah
+FAIL word panel tab0 {"id":"wd","box":[0,8,384,785],"over":["wd +1015","side SMALL +14"],"cut":["out تَذَكَّرُونَسورة الأنعام، الآي","out سورة الأنعام، الآية ١٥٢"],"wrong":[]}
+FAIL word panel tab1 {"id":"wd","box":[0,8,384,785],"over":["wd +536","side SMALL +14","side tsp cutp +34"],"cut":["out تَذَكَّرُونَسورة الأنعام، الآي","out سورة الأنعام، الآية ١٥٢"],"wrong":[]}
+FAIL word panel tab2 {"id":"wd","box":[0,8,384,785],"over":["wd +1363","side SMALL +14"],"cut":["out تَذَكَّرُونَسورة الأنعام، الآي","out سورة الأنعام، الآية ١٥٢"],"wrong":[]}
+FAIL word panel tab3 {"id":"wd","box":[0,8,384,785],"over":["wd +279","side SMALL +14"],"cut":["out تَذَكَّرُونَسورة الأنعام، الآي","out سورة الأنعام، الآية ١٥٢"],"wrong":[]}
+FAIL word panel tab4 {"id":"wd","box":[0,8,384,785],"over":["wd +1376","side SMALL +14"],"cut":["out تَذَكَّرُونَسورة الأنعام، الآي","out سورة الأنعام، الآية ١٥٢"],"wrong":[]}
+FAIL word panel tab5 {"id":"wd","box":[0,8,384,785],"over":["wd +1426","side SMALL +14"],"cut":["out تَذَكَّرُونَسورة الأنعام، الآي","out سورة الأنعام، الآية ١٥٢"],"wrong":[]}
+FAIL word panel tab6 {"id":"wd","box":[0,8,384,785],"over":["wd +2506","side SMALL +14"],"cut":["out تَذَكَّرُونَسورة الأنعام، الآي","out سورة الأنعام، الآية ١٥٢"],"wrong":[]}
+FAIL word panel tab7 {"id":"wd","box":[0,8,384,785],"over":["wd +376","side SMALL +14"],"cut":["out تَذَكَّرُونَسورة الأنعام، الآي","out سورة الأنعام، الآية ١٥٢"],"wrong":[]}
+ok   errors 2:255 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   errors open 2:255 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   errors 4:11 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   errors open 4:11 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   errors 112:1 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   errors open 112:1 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+misses 97
+asked quranenc 29
+errors: none
+FAILED: 9 of 32
