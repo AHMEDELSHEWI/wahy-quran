@@ -1,0 +1,35 @@
+name: bayan-lab
+on: { push: { branches: [ lab-bayan ] } }
+permissions: { contents: write }
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: a-front, s: "384 785 front" }
+          - { n: a-riw, s: "384 785 riw" }
+          - { n: a-state, s: "384 785 state" }
+          - { n: a-lib, s: "384 785 lib" }
+          - { n: a-up, s: "384 785 up" }
+          - { n: a-fit, s: "384 785 fit" }
+          - { n: b-fit, s: "412 915 fit" }
+          - { n: c-fit, s: "360 640 fit" }
+          - { n: b-front, s: "412 915 front" }
+          - { n: b-riw, s: "412 915 riw" }
+          - { n: b-state, s: "412 915 state" }
+          - { n: c-front, s: "360 640 front" }
+          - { n: c-riw, s: "360 640 riw" }
+          - { n: c-state, s: "360 640 state" }
+          - { n: c-lib, s: "360 640 lib" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "musahhih\nbayan-lab" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash bayan-lab/prep.sh ${{ matrix.n }} ${{ matrix.s }}
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: cd out && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "bayan-lab" && git push -qf "$TO" HEAD:refs/heads/lab-bayan-${{ matrix.n }}
