@@ -1,0 +1,12 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+up                             1453
+whole                          3470
+up in qalun                    754
+  2 s                          جارٍ تنزيل مصحف المدينة ١٤٠٥ هجرية: ١٧٦ من ٦٠٤ صفحات… | 
+says after 6                   تم! مصحف المدينة ١٤٠٥ هجرية كله محفوظ على جهازك، ويُفتح دون إنترنت. | 
+kept of the riwayat            36
+MB                             80.56842
+susi, never opened, no line    620
+its page                       ["page pg-img","susi-q!"]
+faults                         []
