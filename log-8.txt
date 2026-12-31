@@ -1,0 +1,3 @@
+yassin-warsh:11 2483 0.059
+husary-warsh:87 155 0.025
+husary-hafs:91 126 0.002

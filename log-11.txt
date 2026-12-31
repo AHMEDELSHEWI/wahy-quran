@@ -1,0 +1,6 @@
+basit-hafs:20 1943 0.024
+saber-qalun:53 504 0.014
+sufi-susi:79 238 0.052
+saber-warsh:80 286 0.011
+saber-hafs:96 109 0.022
+saber-warsh:93 89 0.034

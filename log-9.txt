@@ -1,0 +1,6 @@
+abdulkareem-asbahani:20 1489 0.044
+saber-hafs:53 563 0.056
+sufi-hafs:79 224 0.008
+saber-hafs:80 243 0.008
+minshawi-hafs:96 113 0.018
+saber-hafs:93 75 0.009

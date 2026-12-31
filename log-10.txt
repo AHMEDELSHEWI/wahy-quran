@@ -1,0 +1,6 @@
+aldosary-warsh:20 2233 0.054
+saber-qalun:53 504 0.014
+sufi-khalaf:79 266 0.092
+saber-qalun:80 232 0.018
+saber-duri:96 105 0.028
+saber-qalun:93 71 0.009
