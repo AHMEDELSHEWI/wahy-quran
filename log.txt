@@ -1,0 +1,26 @@
+01:19:12 Performing Streamed Install
+Success 39
+01:20:23 
+01:20:24 Performing Streamed Install
+Success 41
+01:20:24 vibrate android.permission.VIBRATE
+      android.permission.VIBRATE: granted=true
+01:20:53 
+01:20:58 |||||مُصحِّح التلاوة|||||||صفحة ٣ من مصحف المدينة||||||3, الانتقال إلى صفحة|التمرير التلقائي||وِردي وحصادي|أخطائي للمراجعة|المصحف والرواية: حفص، ١٤٠٥|ابدأ التسميع|إخفاء النص|البحث في المصحف|الإعدادات|||
+01:21:00 tap الإعدادات 83 2284
+01:21:05 tap عند الخطأ 332 664
+01:21:11 |||||مُصحِّح التلاوة|الإعدادات||رجوع|عند الخطأ|||كشف الأخطاء أثناء التسميع|كشف أخطاء التشكيل (الحركات)|صوت خفيف عند الخطأ|الصوت|الصوت|اسمعه|اهتزاز الهاتف عند الخطأ|إغلاق||
+Can't find service: vibrator
+01:21:11 before createTime: 12-31 01:20:12.881, startTime: 12-31 01:20:12.883, endTime: 12-31 01:20:12.916, durationMs: 35, status: finished, effect: Mono{mEffect=Composed{segments=[Prebaked{effect=HEAVY_CLICK, strength=MEDIUM, fallback=true}], repeat=-1}}, originalEffect: null, scale: 0.00, callerInfo: CallerInfo{ attrs=VibrationAttributes: Usage=TOUCH Audio Usage= USAGE_UNKNOWN Flags=0, uid=10192, displayId=0, opPkg=io.github.ahmedelshewi.musahhih, reason=null}
+    createTime: 12-31 01:20:18.669, startTime: 12-31 01:20:18.669, endTime: 12-31 01:20:18.699, durationMs: 30, status: finished, effect: Mono{mEffect=Composed{segments=[Prebaked{effect=HEAVY_CLICK, strength=MEDIUM, fallback=true}], repeat=-1}}, originalEffect: null, scale: 0.00, callerInfo: CallerInfo{ attrs=VibrationAttributes: Usage=TOUCH Audio Usage= USAGE_UNKNOWN Flags=0, uid=10192, displayId=0, opPkg=io.github.ahmedelshewi.musahhih, reason=null} || 
+01:21:13 tap اهتزاز الهاتف عند الخطأ 980 2252
+01:21:18 tap اهتزاز الهاتف عند الخطأ 980 2252
+Can't find service: vibrator
+01:21:21 after createTime: 12-31 01:20:12.881, startTime: 12-31 01:20:12.883, endTime: 12-31 01:20:12.916, durationMs: 35, status: finished, effect: Mono{mEffect=Composed{segments=[Prebaked{effect=HEAVY_CLICK, strength=MEDIUM, fallback=true}], repeat=-1}}, originalEffect: null, scale: 0.00, callerInfo: CallerInfo{ attrs=VibrationAttributes: Usage=TOUCH Audio Usage= USAGE_UNKNOWN Flags=0, uid=10192, displayId=0, opPkg=io.github.ahmedelshewi.musahhih, reason=null}
+    createTime: 12-31 01:20:18.669, startTime: 12-31 01:20:18.669, endTime: 12-31 01:20:18.699, durationMs: 30, status: finished, effect: Mono{mEffect=Composed{segments=[Prebaked{effect=HEAVY_CLICK, strength=MEDIUM, fallback=true}], repeat=-1}}, originalEffect: null, scale: 0.00, callerInfo: CallerInfo{ attrs=VibrationAttributes: Usage=TOUCH Audio Usage= USAGE_UNKNOWN Flags=0, uid=10192, displayId=0, opPkg=io.github.ahmedelshewi.musahhih, reason=null}
+    createTime: 12-31 01:21:18.092, startTime: 12-31 01:21:18.092, endTime: 12-31 01:21:18.392, durationMs: 300, status: finished, effect: Mono{mEffect=Composed{segments=[Step{amplitude=0.0, frequencyHz=0.0, duration=0}, Step{amplitude=1.0, frequencyHz=0.0, duration=110}, Step{amplitude=0.0, frequencyHz=0.0, duration=80}, Step{amplitude=1.0, frequencyHz=0.0, duration=110}], repeat=-1}}, originalEffect: null, scale: 0.00, callerInfo: CallerInfo{ attrs=VibrationAttributes: Usage=MEDIA Audio Usage= USAGE_UNKNOWN Flags=0, uid=10192, displayId=0, opPkg=io.github.ahmedelshewi.musahhih, reason=null} || 
+01:21:21 ringer Ringer mode: 
+- ringer mode affected streams = 0x1a6 (STREAM_SYSTEM,STREAM_RING,STREAM_NOTIFICATION,STREAM_SYSTEM_ENFORCED,STREAM_DTMF)
+- ringer mode muted streams = 0x0
+01:21:21 version 41
+01:21:21 crashes none
