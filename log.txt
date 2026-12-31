@@ -1,0 +1,15 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+now ram8 line MB after 4 s          28.8
+now ram8 program saved whole ms     2
+now ram8 line MB in all             93.9
+now ram8 by host                    redirector.gvt1.com 0.0, www.gstatic.com 0.0, www.google.com 0.0, accounts.google.com 0.0, rr4---sn-nx57ynz7.gvt1.com 0.5, 127.0.0.1 92.7, fonts.gstatic.com 0.1, fonts.googleapis.com 0.0, iiif.archive.org 0.6, content-autofill.googleapis.com 0.0
+now ram8 store                      {"rec-v1":[0,0,""],"static-v1":[793,87.8,"pages 48.63, wasm 14.87, hafs-p.json 3.78, wqf.json 2.55, pdf.worker.min.mjs 1.38, samarrai.json 1.16, talks.json 1.08, boxes-taj.json 0.76"],"shell-v1038":[5,1.3,"index.html 0.59,  0.59, mawsua.html 0.05, amiri-quran.woff# 0.05, jadid.json 0.01"],"idb":"model-ear1 0.0, model-ear1#0 4.2, model-ear1#1 4.2, model-ear1#2 4.2, model-ear1#3 3.7, model-ear1#z 0.0, model-int8 0.0, model-int8#0 4.2, model-int8#1 4.2, model-int8#2 4.2, model-int8#3 2.9, model-int8#z 0.0","est":[121.5,{"caches":89703168,"indexedDB":31777085,"serviceWorkerRegistrations":22530}]}
+now ram8 folder MB                  {"/Default/Code Cache/wasm":6.7,"/Default/Code Cache":7,"/Default/Cache/Cache_Data":13.1,"/Default/Cache":13.1,"/Default/Service Worker/CacheStorage":89.1,"/Default/Service Worker":89.3,"/Default/IndexedDB/https_127.0.0.1_8443.indexeddb.blob":31,"/Default/IndexedDB":31.1,"/Default":142.7,"/":143.3}
+now ram8 second opening: page ms    710
+now ram8 ready to touch ms          749
+now ram8 memory at rest             {"page":343,"all":526}
+now ram8 memory, engine open        {"page":343,"all":526}
+now ram8 reciting                   {"at":1798732006376,"rtf":0.07219285714285797,"live":{"late":0.7345000000000006,"slow":2.397600000000006,"look":2.4017000000000115,"words":20,"judged":20,"right":20},"open":1.8083999999999942,"mem":141950976,"riw":"hafs","rate":0.06867687107144449}
+now ram8 highest while reciting     {"page":354,"all":549}
+now ram8 faults                     []
