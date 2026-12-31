@@ -1,0 +1,29 @@
+4
+model name	: Intel(R) Xeon(R) 6973P-C
+08:12 ===== v595 360x640 ready 685
+08:18 at rest 17.00 2.00 326.02 591.98
+08:19 ok   v595 touch 1 (buttons) 47 frames 
+08:19 buttons up true
+08:19 ok   v595 pixels above the panel the same 
+08:19 v595 lowest ink of the page to the screen’s end 49 panel 49
+08:19 ok   v595 nothing of the page under the panel 49
+08:19 buttons pRange 302x22, asSl 34x23, وِردي 49x32, أخطائي 49x32, حفص ١٤٠٥ 64x32, fab 32x32, إخفاء 49x32, بحث 49x32, الإعدادات 49x32
+08:20 ok   v595 touch 2 (away) 47 frames 
+08:23 ok   v595 quick touches 192 frames 
+08:25 ok   v595 open the mushaf sheet 73 frames 
+08:26 ok   v595 close the mushaf sheet 43 frames 
+08:27 ok   v595 open settings 73 frames 
+08:28 ok   v595 close settings 42 frames 
+08:30 ok   v595 open search 73 frames 
+08:30 ok   v595 close search 42 frames 
+08:32 ok   v595 hide the text 91 frames 
+08:33 ok   v595 buttons away, hidden 42 frames 
+08:34 ok   v595 touch, hidden 47 frames 
+08:35 ok   v595 text back 90 frames 
+08:36 ok   v595 recitation begins 42 frames 
+08:38 ok   v595 buttons while reciting 42 frames 
+08:38 ok   v595 away while reciting 43 frames 
+08:39 ok   v595 recitation ends 42 frames 
+08:39 ok   v595 at the end as at the start [["17.00 2.00 326.02 591.98",15]]
+08:39 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2106:195)\n    at async enginePull (<anonymous>:2111:13)\n    at async autoModel0 (<anonymous>:2562:204)\n    at async autoModel (<anonymous>:2557:34)"]
+08:39 ALL OK
