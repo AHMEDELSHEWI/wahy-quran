@@ -1,0 +1,92 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+58:51 ===== taj 384x785 ready 598
+58:57 at rest 2.00 73.00 380.00 589.14
+58:58 ok   taj touch 1 (buttons) 49 frames 
+58:58 buttons up true
+58:59 ok   taj pixels above the panel the same 
+58:59 taj lowest ink of the page to the screen’s end 123.5 panel 49
+58:59 ok   taj nothing of the page under the panel 123.5
+58:59 buttons pRange 326x22, asSl 34x23, وِردي 53x32, أخطائي 53x32, حفص 69x32, fab 32x32, إخفاء 53x32, بحث 53x32, الإعدادات 53x32
+58:59 ok   taj touch 2 (away) 47 frames 
+59:03 ok   taj quick touches 192 frames 
+59:04 ok   taj open the mushaf sheet 73 frames 
+59:05 ok   taj close the mushaf sheet 42 frames 
+59:07 ok   taj open settings 72 frames 
+59:07 ok   taj close settings 42 frames 
+59:09 ok   taj open search 73 frames 
+59:10 ok   taj close search 42 frames 
+59:12 ok   taj hide the text 91 frames 
+59:12 ok   taj buttons away, hidden 42 frames 
+59:13 ok   taj touch, hidden 47 frames 
+59:15 ok   taj text back 90 frames 
+59:16 ok   taj recitation begins 42 frames 
+59:17 ok   taj buttons while reciting 42 frames 
+59:18 ok   taj away while reciting 42 frames 
+59:19 ok   taj look-alike 42 frames 
+59:19 ok   taj look-alike inside the strip [["mutbox",42,true]]
+59:20 ok   taj look-alike with buttons 42 frames 
+59:20 ok   taj look-alike leaves 42 frames 
+59:21 ok   taj listener message 42 frames 
+59:21 FAIL taj listener message inside the strip [["micSay",45,true]]
+59:22 ok   taj listener message with buttons 42 frames 
+59:23 ok   taj listener message leaves 42 frames 
+59:23 ok   taj recitation ends 43 frames 
+59:24 ok   taj phone note 42 frames 
+59:24 ok   taj phone note inside the strip [["phW",44,true]]
+59:25 ok   taj phone note with buttons 42 frames 
+59:26 ok   taj phone note leaves 42 frames 
+59:26 ok   taj phone progress 42 frames 
+59:26 ok   taj phone progress inside the strip [["phW",42,true]]
+59:27 ok   taj phone progress with buttons 42 frames 
+59:28 ok   taj phone progress leaves 42 frames 
+59:29 ok   taj phone no correction 42 frames 
+59:29 ok   taj phone no correction inside the strip [["phW",42,true]]
+59:30 ok   taj phone no correction with buttons 42 frames 
+59:30 ok   taj phone no correction leaves 42 frames 
+59:31 ok   taj listening 43 frames 
+59:31 ok   taj listening inside the strip [["lsbar",44,true]]
+59:32 ok   taj listening with buttons 43 frames 
+59:33 ok   taj listening leaves 42 frames 
+59:34 ok   taj a message comes over the buttons 42 frames 
+59:34 ok   taj the buttons gave it the place 
+59:35 ok   taj the phone’s bar hides (+56) 55 frames 
+59:36 ok   taj touch then 47 frames 
+59:37 ok   taj it comes back 54 frames 
+59:38 ok   taj keyboard up 54 frames 
+59:39 ok   taj keyboard away, search closed 55 frames 
+59:39 scroll 0
+59:43 ok   taj turned on its side and back 42 frames 
+59:43 ok   taj at the end as at the start [["2.00 73.00 380.00 589.14",15]]
+59:43 ===== lib 384x785 ready 250
+59:53 at rest 0.00 63.13 384.00 540.75
+59:54 ok   lib buttons away 42 frames 
+59:55 ok   lib buttons back 43 frames 
+59:56 ok   lib away again 42 frames 
+59:57 ===== dam 384x785 ready 558
+00:08 at rest 2.00 78.00 380.00 530.92
+00:09 ok   dam touch 1 (buttons) 47 frames 
+00:09 buttons up true
+00:10 ok   dam pixels above the panel the same 
+00:10 dam lowest ink of the page to the screen’s end 126.5 panel 49
+00:10 ok   dam nothing of the page under the panel 126.5
+00:10 buttons pRange 326x22, asSl 34x23, وِردي 53x32, أخطائي 53x32, ورش 69x32, fab 32x32, إخفاء 53x32, بحث 53x32, الإعدادات 53x32
+00:11 ok   dam touch 2 (away) 47 frames 
+00:14 ok   dam quick touches 192 frames 
+00:15 ok   dam open the mushaf sheet 73 frames 
+00:16 ok   dam close the mushaf sheet 42 frames 
+00:18 ok   dam open settings 73 frames 
+00:19 ok   dam close settings 42 frames 
+00:20 ok   dam open search 73 frames 
+00:21 ok   dam close search 42 frames 
+00:23 ok   dam hide the text 91 frames 
+00:24 ok   dam buttons away, hidden 42 frames 
+00:25 ok   dam touch, hidden 48 frames 
+00:26 ok   dam text back 90 frames 
+00:27 ok   dam recitation begins 42 frames 
+00:28 ok   dam buttons while reciting 42 frames 
+00:29 ok   dam away while reciting 43 frames 
+00:30 ok   dam recitation ends 42 frames 
+00:30 ok   dam at the end as at the start [["2.00 78.00 380.00 530.92",15]]
+00:30 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2099:195)\n    at async enginePull (<anonymous>:2104:13)\n    at async autoModel0 (<anonymous>:2555:204)\n    at async autoModel (<anonymous>:2550:34)","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1&nooff=1&page=150:0:0","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1&nooff=1&page=150:0:0"]
+00:30 1 FAILED
