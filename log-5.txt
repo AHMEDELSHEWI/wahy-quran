@@ -1,0 +1,7 @@
+saber-qalun:12 2357 0.064
+sufi-khalaf:36 891 0.057
+saber-qalun:78 303 0.033
+suwaid-hafs:79 345 0.010
+saber-duri:90 115 0.025
+saber-warsh:92 140 0.015
+saber-duri:91 87 0.008

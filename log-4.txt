@@ -1,0 +1,7 @@
+saber-duri:12 2106 0.082
+sufi-hafs:36 837 0.039
+saber-qalun:78 303 0.033
+sufi-susi:79 238 0.052
+minshawi-hafs:90 132 0.011
+saber-susi:92 115 0.029
+minshawi-hafs:91 98 0.016

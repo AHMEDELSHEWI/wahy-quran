@@ -1,0 +1,9 @@
+saber-susi:12 2143 0.093
+sufi-khalaf:36 891 0.057
+saber-susi:78 252 0.015
+aldosary-warsh:81 188 0.010
+saber-qalun:81 166 0.027
+saber-duri:90 115 0.025
+sufi-hafs:92 93 0.002
+aldosary-warsh:93 72 0.037
+saber-susi:93 65 0.009
