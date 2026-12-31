@@ -1,0 +1,4 @@
+4
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+51:59 warsh cpu 50% base page seen ms 1821 ready for a touch ms 5008 scripts done ms 4300 heap MB 62.5 process MB 204 scripts 78 KB 2597 [[1820,4311],[1812,4788],[1814,4502],[1795,5192],[1890,5094],[1701,4388],[1916,5008],[1886,5289],[2003,4290],[1821,5798]]
+51:59 warsh cpu 50% now page seen ms 1813 ready for a touch ms 5007 scripts done ms 4600 heap MB 62.1 process MB 204 scripts 71 KB 2396 [[1823,5105],[1813,5002],[1825,5105],[1732,6001],[1798,4196],[1706,5007],[1828,4408],[1817,5093],[1790,4239],[1798,4297]]
