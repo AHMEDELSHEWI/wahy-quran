@@ -5,7 +5,7 @@
    Never translated here: the Quran, a hadith, a bayt, a tafsir. The meanings of the Quran come from QuranEnc.com as published, asked for by the device itself. */
 (function(){
 'use strict';
-const V=3, D=document, W=window, ls=localStorage; let CODE='ar'; try{ CODE=ls.getItem('mus.lang')||'ar'; }catch(e){}
+const V=4, D=document, W=window, ls=localStorage; let CODE='ar'; try{ CODE=ls.getItem('mus.lang')||'ar'; }catch(e){}
 const FOREIGN=CODE!=='ar', AR=/[\u0621-\u064A\u0671-\u06D3]/, DG=/[٠-٩٫٬٪]/;
 const file=c=>fetch('data/lang/'+c+'.json?v='+V).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
 let M={dir:'ltr'}, LTR=true, ready=false;
@@ -117,7 +117,7 @@ function win(id,title){ let d=D.getElementById(id); if(d) d.remove(); d=el('dial
 /* the ayat of the page that is open, each with its meaning */
 function onPage(){ try{ const C=W.MushafCtx, p=C.page(); return C.ayat().filter(a=>a.s>0&&pageOf(a)===p); }catch(e){ return []; } }
 function pageOpen(){ const A=onPage(), d=win('lxP',L('معاني الصفحة')); d.showModal(); if(!A.length) return; let last=0; const y=d.body;
-  Promise.all([...new Set(A.map(a=>a.s))].map(s=>sura(s).then(m=>[s,m]))).then(r=>{ const S=new Map(r); for(const a of A){ if(a.s!==last){ last=a.s; y.append(el('h3','',(M.dir==='ltr'?'':'')+L(DNAME(a.s)))); } const m=S.get(a.s)[a.a]||['','']; const b=el('div','lxm'); b.append(el('div','t',digits(String(a.a))+'. '+m[0])); if(m[1]) b.append(el('div','f',m[1])); y.append(b); } source(y); }).catch(()=>{ y.append(el('p','',L('تظهر معاني الآيات بعد الاتصال بالإنترنت أول مرة.'))); }); }
+  Promise.all([...new Set(A.map(a=>a.s))].map(s=>sura(s).then(m=>[s,m]))).then(r=>{ const S=new Map(r); for(const a of A){ if(a.s!==last){ last=a.s; y.append(el('h3','',(M.dir==='ltr'?'':'')+L(DNAME(a.s)))); } const m=S.get(a.s)[a.a]||['','']; const b=el('div','lxm'); b.append(el('div','t',(new RegExp('^\\s*'+a.a+'\\s*\\.').test(m[0])?'':digits(String(a.a))+'. ')+m[0])); if(m[1]) b.append(el('div','f',m[1])); y.append(b); } source(y); }).catch(()=>{ y.append(el('p','',L('تظهر معاني الآيات بعد الاتصال بالإنترنت أول مرة.'))); }); }
 const DNAME=s=>{ try{ return D_NAMES()[s-1]; }catch(e){ return String(s); } }; const D_NAMES=()=>W.MushafCtx.D().names;
 /* where he asks about a word: its ayah's meaning first, in his language */
 function spot(){ const w=D.getElementById('wd'), y=D.getElementById('wdBody'), g=D.getElementById('gbub'), at=(k,f)=>{ const [s,a]=String(k||'').split(':').map(Number); if(s>0&&a>0) f(s,a); };
