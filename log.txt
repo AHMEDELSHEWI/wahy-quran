@@ -1,0 +1,13 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+old engine there                   -1
+new version                        3701
+kept at first                      raw 23173931
+pressed after ms                   41204
+kept                               gz 15806982
+sha                                79cca1a2fc7ef81e 23173931
+engine asked for again MB          [0]
+no line, opens                     358
+engine opens without a line        790
+state                              ✓ مكتبة التشغيل (من ملفات الصفحة)✓ المتصفح يسمح بتشغيل المحرك✓ ملف المحرك (محفوظ في جهازك) ٢٢٫١ ميغابايت✓ السماع يعمل في الخلفية، فلا تتوقف الشاشة ولا الميكروفون (ثانيتان من الصوت في ٠٫١ ثانية)
+faults                             []
