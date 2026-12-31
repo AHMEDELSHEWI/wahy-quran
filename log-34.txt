@@ -1,0 +1,6 @@
+suwaid-hafs:20 2443 0.059
+sufi-hafs:70 279 0.030
+saber-hafs:79 291 0.009
+abdulkareem-asbahani:80 188 0.023
+suwaid-hafs:80 283 0.031
+sufi-khalaf:96 109 0.083

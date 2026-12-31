@@ -1,0 +1,6 @@
+yassin-warsh:20 1695 0.036
+sufi-khalaf:70 318 0.045
+saber-hafs:79 291 0.009
+aldosary-warsh:80 259 0.011
+yassin-warsh:80 207 0.025
+sufi-susi:96 82 0.028
