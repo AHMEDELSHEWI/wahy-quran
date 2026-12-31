@@ -1,0 +1,40 @@
+05:07:15 android 14 versionName=113.0.5672.136 MemTotal:        3050212 kB
+05:07:17 Performing Streamed Install
+Success
+05:07:48 opened 16730 Chrome/113 app 41 mem 2 412x842@2.625 sw static-v1
+05:08:13 page 46
+05:08:13 === download
+05:08:21 {"p":46,"v":"imgriw","r":"qalun","seen":false,"w":null,"tay":"","load":"","miss":"","bar":"مصحف التيسير (قالون عن نافع) يُنزَّل الآن من موقع ناشره (٨٢ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله.\nاقرأ في مصحف المدينة بهذه الرواية\nإلغاء التنزيل","renders":3,"gap":6000,"calls":2,"c":[[46,252,"null"],[46,240,"null"]]}
+05:08:22 saved after -1
+05:10:22 shown -1
+05:10:42 --- download 128.3 s NO ANSWER timeout Runtime.evaluate mem github.ahmedelshewi.musahhih 211, 0 428 logs CLOSED
+05:10:43 total 168544
+-rwxrws--- 1 u0_a192 ext_data_rw 86290129 2026-12-31 05:09 tay_TayseerKaloon-1.part
+-rwxrws--- 1 u0_a192 ext_data_rw 86290129 2026-12-31 05:09 tay_TayseerKaloon.pdf
+05:10:43 === turns-slow
+05:12:43 turn -1
+05:14:44 turn -1
+05:16:46 turn -1
+05:18:47 turn -1
+05:20:48 turn -1
+05:22:49 turn -1
+05:23:10 --- turns-slow 727.0 s NO ANSWER timeout Runtime.evaluate mem github.ahmedelshewi.musahhih 220, 0 369 logs 
+05:23:11 === black
+05:25:11 FAIL black timeout Runtime.evaluate
+05:25:31 --- black 120.1 s NO ANSWER timeout Runtime.evaluate mem github.ahmedelshewi.musahhih 220, 0 371 logs 
+05:25:32 === trim
+05:27:32 FAIL trim timeout Runtime.evaluate
+05:27:52 --- trim 120.1 s NO ANSWER timeout Runtime.evaluate mem github.ahmedelshewi.musahhih 218, 0 371 logs 
+05:27:53 crash 
+05:27:53 lmk 12-31 05:12:49.775     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-31 05:12:49.777     0     0 I init    : starting service 'exec 24 (/system/bin/lmkd --reinit)'...
+12-31 05:12:49.795     0     0 I init    : ... started service 'exec 24 (/system/bin/lmkd --reinit)' has pid 6843
+12-31 05:12:49.605   153   153 I lowmemorykiller: lmkd data connection established
+12-31 05:12:49.650   153   153 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 05:12:49.650   153   153 I lowmemorykiller: Properties reinitilized
+12-31 05:12:49.650  6843  6843 I lowmemorykiller: lmkd updated properties successfully
+12-31 05:12:49.650   153   153 I lowmemorykiller: lmkd data connection dropped
+12-31 05:12:49.650   153   153 I lowmemorykiller: closing lmkd data connection
+12-31 05:12:49.848     0     0 I init    : Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6843) exited with status 0 oneshot service took 0.068000 seconds in background
+12-31 05:12:49.850     0     0 I init    : Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6843) process group...
+12-31 05:27:49.550   548   565 I ActivityManager: Process com.google.android.dialer (pid 2967) has died: cch+5 CEM
