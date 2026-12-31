@@ -1,0 +1,162 @@
+MIN_r2_012 ok 167551
+NEG_MUST288_036 ok 82579
+f03a239e ok 100749
+f8940a96 ok 78127
+228c9c42 ok 112458
+012e36c5 ok 111826
+e25c01ef ok 92689
+9fd281ad ok 113566
+3b15f68a ok 110184
+ba17a977 ok 120566
+a765b9c1 ok 128744
+cf2504c4 ok 121018
+b9f5b722 ok 118461
+be45294d ok 124761
+492fdb51 ok 102320
+7b17962d ok 109782
+4442c0d8 ok 115220
+918dda3e ok 120541
+b51f16af ok 129461
+82c20a53 ok 122842
+5b9b5855 ok 95152
+f8ef0399 ok 97553
+7cb695da ok 99017
+9029cb5c ok 111480
+ef77e542 ok 100205
+9c10d505 ok 95121
+a623c521 ok 94520
+f10dc3b8 ok 86634
+e80ba57f ok 86624
+1efe3d3a ok 115316
+2cec63e7 ok 113230
+57eb328a ok 106578
+6940209f ok 110302
+007656fb ok 111429
+9539102e ok 116427
+1cee60c6 ok 149236
+MIN_r4_050 ok 117515
+NEG_HUSR270_036 ok 95630
+b866e567 ok 121931
+87d1dac2 ok 101361
+df191e3a ok 117530
+6db6dfa3 ok 124024
+fc475213 ok 94260
+f49c9269 ok 76021
+99223c80 ok 112332
+b48a4655 ok 118215
+a6d4ab94 ok 142550
+6ed967d6 ok 112672
+f3ef217e ok 110006
+db9c5e4a ok 115425
+f6fc69a7 ok 114179
+7c43e347 ok 122013
+142465e0 ok 111840
+7841ce0c ok 120566
+ad512aca ok 110363
+52e2fdc2 ok 118716
+0089cbc7 ok 96666
+0dcb7039 ok 91399
+6317c065 ok 118298
+0f30a952 ok 107286
+9b5fac76 ok 133692
+0691e3cd ok 105643
+70cfc003 ok 82956
+af752512 ok 92063
+466711bc ok 97751
+d317055d ok 111033
+9395de50 ok 109143
+20be3eb5 ok 116898
+8e200ef1 ok 127774
+fb43b207 ok 126097
+d83b5a65 ok 143545
+ef1439a9 ok 111108
+NEG_375b0d04 ok 115939
+NEG_BANA121_036 ok 91223
+654cf1cf ok 125614
+cb3a4ceb ok 249230
+0edca09c ok 104740
+1f0b96cb ok 242862
+31ead079 ok 118210
+3cdbe1b9 ok 107065
+cb1af020 ok 129283
+8b38ed2e ok 108680
+65f93836 ok 120437
+c1cc1b65 ok 131639
+19aec243 ok 120055
+df29eb48 ok 107481
+23213ebc ok 106154
+5f47d491 ok 105047
+6e2f45f8 ok 113712
+db119973 ok 116164
+914d3381 ok 244299
+479044f2 ok 112454
+732d96b5 ok 101833
+78aef654 ok 115841
+413ff823 ok 383907
+25a82d0e ok 126618
+28453ece ok 103306
+63cc16bd ok 112165
+827db8a9 ok 129811
+410f94b5 ok 109290
+752328dc ok 100126
+e2a6f33d ok 81224
+2490c96a ok 64311
+3ce8daf1 ok 60878
+[mp3float @ 0x56526fbce4c0] Header missing
+[aist#0:0/mp3 @ 0x56526fbd00c0] [dec:mp3float @ 0x56526fbcdec0] Error submitting packet to decoder: Invalid data found when processing input
+[aist#0:0/mp3 @ 0x56526fbd00c0] [dec:mp3float @ 0x56526fbcdec0] Decode error rate 1 exceeds maximum 0.666667
+[aist#0:0/mp3 @ 0x56526fbd00c0] [dec:mp3float @ 0x56526fbcdec0] Task finished with error code: -1145393733 (Error number -1145393733 occurred)
+[aist#0:0/mp3 @ 0x56526fbd00c0] [dec:mp3float @ 0x56526fbcdec0] Terminating thread with return code -1145393733 (Error number -1145393733 occurred)
+151c1a1b ERR Error: Command failed: ffmpeg -v error -ss 3489.724378 -i /tmp/h4_2 -t 60 -ac 1 -ar 16000 -f f32le -
+[mp3float @ 0x56526fbce4c0] Header missing
+[aist#0:0/mp3 @ 0x56526fbd00c0] [dec:mp3float @ 0x56526fbcdec0] Error submitting packet to decoder: Invalid data found when processing input
+[aist#0:0/mp3 @ 0x56526fbd00c0] [dec:mp3float @ 0x56526fbcdec0] Decode error rate 1 exceeds maximum 0.666667
+[aist#0:0/mp3 @ 0x56526fbd00c0] [dec:mp3float @ 0x56526fbcdec0] Task finished with error code: -1145393733 (Error number -1145393733 occurred)
+[aist#0:0/mp3 @ 0x56526fbd00c0] [dec:mp3float @ 0x56526fbcdec0] Terminating thread with return code -1145393733 (Error number -1145393733 occurred)
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at Object.execFileSync (node:child_process:952:15)
+    at pcm (/home/runner/work/wahy-quran/wahy-quran/lab/lib.js:12:251)
+    at /home/runner/work/wahy-quran/wahy-quran/lab/hear.js:19:36
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+5d982f83 ok 69531
+4bfd136e ok 65980
+878c1526 ok 80726
+NEG_56fe6563 ok 114371
+NEG_BASIT51_036 ok 97753
+09845f2e ok 129906
+d845f3a7 ok 100477
+078cf12b ok 106928
+553470d0 ok 114719
+6b917998 ok 101380
+2c328f0b ok 98360
+b3a19672 ok 108563
+f6d07a6e ok 117408
+19f38334 ok 125675
+d02a8081 ok 133816
+69622492 ok 119321
+278d505c ok 104197
+f143281d ok 106299
+dc4a5073 ok 51134
+c67f50c7 ok 111818
+80c037da ok 106291
+25a3aa49 ok 108685
+20e35867 ok 108717
+06b78db1 ok 117123
+65cc464a ok 101095
+93e50cc4 ok 107023
+0cdba596 ok 106456
+0b3d2842 ok 110015
+cf0b731c ok 117925
+611ea891 ok 160526
+cadb9906 ok 77973
+68099f0c ok 106962
+33b7ead3 ok 118435
+8c631d87 ok 106564
+d443bc5b ok 115445
+1b0e00e4 ok 136289
+0adb121e ok 130259
+2ba1e3b5 ok 115925
+bf4097e7 ok 108613
