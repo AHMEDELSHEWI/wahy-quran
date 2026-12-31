@@ -1,0 +1,9 @@
+FAIL settings {"id":"toolsD","box":[0,15,384,785],"over":[],"cut":["الإعدادات","Language"],"wrong":[]}
+ok   rec {"id":"toolsD","box":[0,120,384,785],"over":[],"cut":[],"wrong":[]}
+ok   rec fold {"id":"toolsD","box":[0,112,384,785],"over":[],"cut":[],"wrong":[]}
+ok   sheikh {"id":"fthM","box":[0,294,384,785],"over":[],"cut":[],"wrong":[]}
+ok   rec marks {"id":"toolsD","box":[0,78,384,785],"over":[],"cut":[],"wrong":[]}
+misses 0
+asked quranenc 0
+errors: none
+FAILED: 1 of 5
