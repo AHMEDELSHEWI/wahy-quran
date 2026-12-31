@@ -1,0 +1,4 @@
+saltani-durikisai:79 211 0.095
+saltani-durikisai:75 187 0.066
+husary-hafs:87 162 0.012
+saltani-dhakwan:96 99 0.037

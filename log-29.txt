@@ -1,0 +1,4 @@
+sufi-khalaf:79 266 0.092
+sufi-hafs:75 212 0.005
+saber-duri:87 116 0.025
+saltani-durikisai:96 94 0.077

@@ -1,0 +1,4 @@
+sufi-susi:79 238 0.052
+sufi-khalaf:75 234 0.062
+saber-hafs:87 123 0.007
+sufi-hafs:96 79 0.015
