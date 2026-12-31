@@ -70,10 +70,11 @@ const ready=()=>RD||(RD=(lib().read||lib().get)(LIST).then(x=>{ const had=L||[],
 const save=()=>LOST?Promise.reject(new Error('list')):lib().put(LIST,L.filter(f=>!NOW.has(f.k))), keep=()=>save().then(()=>{ BADS=0; },()=>{ BADS=1; });
 // a file kept before its name was read rightly (f.v): its place by the name, and a book given by one common word, are worked out again, once
 const WAS={huffaz:/حفاظ|مشاهره/,Quran21s:/مفصل/,Quran22s:/تبيان/};
-function anew(f){ if(f.v) return 0; f.v=1; if(f.by!=='you'&&f.by!=='known'&&WAS[f.book]&&WAS[f.book].test(plain(f.name))&&byName(f.name)!==f.book) f.book=''; if(/^(?:count|guess)$/.test(f.by)){ f.off=null; f.by=''; f.juz=0; if(byLeaves(f)) setJuz(f); } return 1; }
+function anew(f){ if(f.v>=2) return 0; const v=f.v; f.v=2; if(f.by==='whole'&&/^own:.*1$/.test(f.book)&&byName(f.name)===f.book.slice(0,-1)+2){ f.book=byName(f.name); return 1; } if(v) return 0;   // («02 – …» was taken for the first volume)
+  if(f.by!=='you'&&f.by!=='known'&&WAS[f.book]&&WAS[f.book].test(plain(f.name))&&byName(f.name)!==f.book) f.book=''; if(/^(?:count|guess)$/.test(f.by)){ f.off=null; f.by=''; f.juz=0; if(byLeaves(f)) setJuz(f); } return 1; }
 // files that are on the device but stand in no list (it was lost, or could not be saved): taken up again when the sheet is opened
 const SKIP=new Set(); async function strays(){ if(LOST||W) return []; const K=new Set(L.map(f=>FK+f.k)); return (await lib().keys()).filter(k=>typeof k==='string'&&k.startsWith(FK)&&!K.has(k)&&!SKIP.has(k)); }
-async function mend(S){ const my=W={i:0,n:S.length,what:'أستعيد ملفاتك المحفوظة',stop(){ my.halt=1; draw(); }}; sheet(); for(const k of S){ if(my.halt) break; W.i++; draw(); try{ const b=await lib().get(k); if(!b||!b.slice){ SKIP.add(k); continue; } const f=await look(dec(b.name)||'ملف محفوظ',b); f.k=k.slice(FK.length); f.v=1; L.push(f); }catch(e){ if(!ENG) break; SKIP.add(k); } } kin(); await keep(); W=null; tell(); }
+async function mend(S){ const my=W={i:0,n:S.length,what:'أستعيد ملفاتك المحفوظة',stop(){ my.halt=1; draw(); }}; sheet(); for(const k of S){ if(my.halt) break; W.i++; draw(); try{ const b=await lib().get(k); if(!b||!b.slice){ SKIP.add(k); continue; } const f=await look(dec(b.name)||'ملف محفوظ',b); f.k=k.slice(FK.length); f.v=2; L.push(f); }catch(e){ if(!ENG) break; SKIP.add(k); } } kin(); await keep(); W=null; tell(); }
 // a copy of a public file whose scan lacks leaves has its pieces [from page, shift] in «known», as data/mushafs.json has them for the live copy; found by the exact size, so a file kept earlier is right too
 const seg=f=>{ const z=f.by==='known'&&BK.has(f.book)&&BK.get(f.book).known.find(z=>z[0]===f.size); return z&&z[2]||[]; };
 const at=(f,p)=>{ let o=f.off-1; for(const [a,b] of seg(f)) if(p>=a) o=b; return o==null?0:p+o+1; };   // the leaf of page p (0: the scan lacks it)
@@ -89,7 +90,7 @@ function byLeaves(f){ const {s,len}=span(f), pre=f.n-len; if(!s||pre<-1||pre>8) 
 // he has said where one file begins: the others of the same printing have as many leaves before their first page, so thirty files do not ask for thirty answers
 function follow(f){ const pre=f.off-1+span(f).s; let c=0; if(!span(f).s||pre<0||pre>8) return 0; for(const g of L) if(g!==f&&g.book===f.book&&g.key===f.key&&(g.by==='guess'||(g.off==null&&g.by!=='extra'&&g.by!=='whole'))){ const x=span(g), d=g.n-x.len; if(!x.s||d<pre-1||d>pre+8) continue; g.off=1-x.s+pre; g.by='like'; setJuz(g); c++; } return c; }
 const last=id=>of(id).reduce((m,f)=>f.off==null||end(f)>TOP?m:Math.max(m,end(f)),(BK.get(id)||{pages:604}).pages);
-async function store(f,b){ f.k=Date.now().toString(36)+Math.random().toString(36).slice(2,7); let ok=1; try{ await lib().put(FK+f.k,b); }catch(e){ ok=0; NOW.set(f.k,b); } f.v=1; L.push(f); if(ok) await keep(); return ok; }
+async function store(f,b){ f.k=Date.now().toString(36)+Math.random().toString(36).slice(2,7); let ok=1; try{ await lib().put(FK+f.k,b); }catch(e){ ok=0; NOW.set(f.k,b); } f.v=2; L.push(f); if(ok) await keep(); return ok; }
 async function drop(f){ L=L.filter(x=>x!==f); NOW.delete(f.k); const q=DOCS.get(f.k); if(q){ DOCS.delete(f.k); shut(q); } await lib().del(FK+f.k).catch(()=>{}); await keep(); }
 
 // ---------- recognising a file ----------
@@ -225,7 +226,7 @@ register({id:'Quran22s',name:'التبيان في متشابهات القرآن'
 if(/[?&]myfiles=1/.test(location.search)) addEventListener('load',()=>setTimeout(()=>openSheet(),600));   // a link straight to the sheet
 // Bayoumi's books, by the words that bayoumi.js gives for each: every word stands in the file's name; two volumes are told apart by their number
 if(window.Bayoumi){ const SH={'by-mawsua1':'موسوعة المتشابهات ١','by-mawsua2':'موسوعة المتشابهات ٢','by-fath':'الفتح الرباني','by-baqara':'متشابهات البقرة','by-wujuh':'الوجوه والنظائر','by-ijaz1':'الإعجاز اللغوي ١','by-ijaz2':'الإعجاز اللغوي ٢','by-1700':'١٧٠٠ آية','by-dalil':'دليل المشتاقين'};
-  for(const b of Bayoumi.books){ const w=[b.w,b.w2].filter(Boolean).map(x=>tidy(x).split(' ')), vol=[/ثاني|(?:^|\D)2(?:\D|$)/,/اول|(?:^|\D)1(?:\D|$)/], o=BK.get(b.id), ph=tidy(b.t.split('،')[0]).replace(/[^\u0621-\u064A]+/g,'');
+  for(const b of Bayoumi.books){ const w=[b.w,b.w2].filter(Boolean).map(x=>tidy(x).split(' ')), vol=[/ثاني|(?:^|\D)0*2(?:\D|$)/,/اول|(?:^|\D)0*1(?:\D|$)/], o=BK.get(b.id), ph=tidy(b.t.split('،')[0]).replace(/[^\u0621-\u064A]+/g,'');
     const x={mus:!!b.mus,known:(b.known||[]),name:b.t,short:b.s||SH[b.id.slice(4)]||b.t.slice(0,24)};
     if(o){ Object.assign(o,{known:x.known}); continue; }
     register(Object.assign(x,{id:b.id,say:b.part||b.g?[]:[ph],file:s=>w.some(a=>a.every(k=>s.includes(k.replace(/_/g,' '))))&&(!b.part||(b.part===2?vol[0].test(s):!vol[0].test(s))),open:()=>b.mus?openAt(b.id,b.t):window.LibOpen(b.id,b.t,b.g||Bayoumi.title)})); }
