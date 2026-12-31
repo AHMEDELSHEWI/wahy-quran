@@ -1,0 +1,11 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+text                               Das Programm und die Korrektur der Rezitation Alles Wesentliche; funktioniert ohne Internet 28 MB Seiten des Mushafs Nicht gespeicherte Seiten erscheinen ohne Internet als Text 0 Bilder von Büchern und Mushafs sowie Audio der Rezitatoren 0 Gesamt: 28 MB
+wide                               []
+box                                [66,658,640]
+ERR Error: TypeError: Cannot read properties of null (reading 'click')
+    at <anonymous>:1:67
+    at <anonymous>:1:81 in (document.querySelector('[data-ms=all]').click(),1)
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/slow-lab/lib.js:20:187)
+    at async /home/runner/work/wahy-quran/wahy-quran/slow-lab/last.js:14:5
+exit 1
