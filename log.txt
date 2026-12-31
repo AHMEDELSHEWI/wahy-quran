@@ -1,0 +1,18 @@
+4
+model name	: Intel(R) Xeon(R) 6973P-C
+08:41 ok   fr sheet whole [597,597]
+08:42 fr افتح طبعة بالرواية التي تختارها
+08:43 ok   fr editions whole [570,570]
+08:43 ok   fr all translated Fermer Éditions montrant les lectures Le Coran est un. Voici des éditions qui montrent les lectures dans le texte et dans la marge, pour comparer et pour les spécialistes. Pour lire et réciter, utilisez le mushaf de Médine. Édition du cheikh Tawfiq Damrah Édition At-Taysir Touchez une riwayah pour ouvrir son mushaf. Nafi’ Qalun Warsh Ibn Kathir Al-Bazzi Qunbul Abu Amr Ad-Duri As-Susi Ibn Amir Hish
+08:44 ok   fr taysir whole [623,623]
+08:47 fr طبعة الشيخ توفيق ضمرة، رواية ورش عن نافع من طريق الأزرق اعرض مصحف المدينة اعرض مصحف المدينة طبعة الشيخ توفيق ضمرة
+08:47 ok   fr line clear [[2,512,358,562],[2,15,358,512]]
+08:52 ok   ur sheet whole [608,608]
+08:53 ur افتح طبعة بالرواية التي تختارها
+08:54 ok   ur editions whole [510,510]
+08:54 ok   ur all translated بند کریں قراءات واضح کرنے والے نسخے قرآن ایک ہی ہے۔ یہ اسی کے نسخے ہیں جو متن اور حاشیے میں قراءات واضح کرتے ہیں، موازنے اور ماہرین کے لیے۔ پڑھنے اور سنانے کے لیے مصحفِ مدینہ ہے۔ شیخ توفیق ضمرہ کا نسخہ تیسیر کا نسخہ مصحف کھولنے کے لیے روایت دبائیں۔ نافع قالون ورش ابن کثیر بزی قنبل ابو عمرو دوری سوسی ابن عامر ہشام ابن ذکوان عاصم شعبہ حفص حمزہ خلف خلاد کسائی ابو الحارث دوری ابو جعفر ابن وردان ابن جم
+08:55 ok   ur taysir whole [536,536]
+08:58 ur طبعة الشيخ توفيق ضمرة، رواية ورش عن نافع من طريق الأزرق اعرض مصحف المدينة اعرض مصحف المدينة طبعة الشيخ توفيق ضمرة
+08:58 ok   ur line clear [[2,512,358,562],[2,15,358,512]]
+08:58 errors []
+08:58 ALL OK
