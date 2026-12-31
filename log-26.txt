@@ -1,0 +1,7 @@
+saber-qalun:20 1731 0.033
+husary-qalun:70 422 0.082
+husary-qalun:79 371 0.024
+saber-hafs:75 266 0.008
+husary-warsh:92 164 0.023
+aldosary-warsh:96 117 0.054
+suwaid-hafs:91 114 0.000

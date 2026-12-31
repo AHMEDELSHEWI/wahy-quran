@@ -1,0 +1,7 @@
+saber-hafs:20 1804 0.056
+husary-duri:70 447 0.046
+husary-hafs:79 401 0.007
+minshawi-hafs:75 244 0.017
+husary-hafs:92 166 0.002
+yassin-warsh:87 92 0.034
+saber-duri:93 68 0.009

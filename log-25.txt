@@ -1,0 +1,7 @@
+saber-hafs:20 1804 0.056
+husary-hafs:70 434 0.007
+husary-hafs:79 401 0.007
+saber-duri:75 241 0.023
+husary-qalun:92 162 0.021
+abdulkareem-asbahani:96 84 0.021
+sufi-susi:91 76 0.020

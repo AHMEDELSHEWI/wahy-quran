@@ -1,0 +1,7 @@
+saber-qalun:20 1731 0.033
+husary-warsh:70 474 0.009
+husary-qalun:79 371 0.024
+saber-qalun:75 256 0.014
+masarawi-hafs:92 99 0.013
+basit-hafs:96 102 0.007
+yassin-warsh:91 77 0.012
