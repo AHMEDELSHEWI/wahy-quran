@@ -1,0 +1,16 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+08:17 old shell-v1044 {"view":"imgvec","page":77,"riw":"hafs","src":"vec:77:0.521","tay":"","arch":false,"cap":null,"capR":null,"pic":[2,6,382,735],"wait":"","btn":"حفص ١٤٠٥ | المصحف والرواية: حفص، ١٤٠٥","v4":"imgvec"}
+08:19 new version whole after s 0 [false,false,"activated"]
+08:25 shell TypeError: Cannot read properties of null (reading '0')
+    at <anonymous>:1:82
+    at <anonymous>:1:88 in document.documentElement.outerHTML.match(/ui2.js.v=d+/)[0] {"view":"imgvec","page":77,"riw":"hafs","src":"vec:77:0.521","tay":"","arch":false,"cap":null,"capR":null,"pic":[2,3,382,732],"wait":"","btn":"حفص ١٤٠٥ | المصحف والرواية: حفص، ١٤٠٥","v4":"imgvec"}
+08:25 ok   the Madinah mushaf, same riwaya and page 
+08:25 ok   same wajh null hafs
+08:25 ok   nothing of the editions loaded 
+08:25 ok   his marks 
+08:26 offline ready 437
+08:27 ok   opens without a connection 
+08:28 ok   the editions open without a connection 
+08:28 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2105:195)\n    at async enginePull (<anonymous>:2110:13)\n    at async autoModel0 (<anonymous>:2561:204)\n    at async autoModel (<anonymous>:2556:34)","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1:0:0"]
+08:28 ALL OK
