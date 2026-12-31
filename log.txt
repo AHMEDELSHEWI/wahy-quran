@@ -1,0 +1,25 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+56:51 ok   ur sheet whole [557,557]
+56:52 ur افتح طبعة بالرواية التي تختارها
+56:53 ok   ur editions whole [527,527]
+56:53 ok   ur all translated بند کریں قراءات واضح کرنے والے نسخے قرآن ایک ہی ہے۔ یہ اسی کے نسخے ہیں جو متن اور حاشیے میں قراءات واضح کرتے ہیں، موازنے اور ماہرین کے لیے۔ پڑھنے اور سنانے کے لیے مصحفِ مدینہ ہے۔ شیخ توفیق ضمرہ کا نسخہ تیسیر کا نسخہ مصحف کھولنے کے لیے روایت دبائیں۔ نافع قالون ورش ابن کثیر بزی قنبل ابو عمرو دوری سوسی ابن عامر ہشام ابن ذکوان عاصم شعبہ حفص حمزہ خلف خلاد کسائی ابو الحارث دوری ابو جعفر ابن وردان ابن جم
+56:54 ok   ur taysir whole [553,553]
+56:57 ur طبعة الشيخ توفيق ضمرة، رواية ورش عن نافع من طريق الأزرق اعرض مصحف المدينة اعرض مصحف المدينة طبعة الشيخ توفيق ضمرة
+56:57 ok   ur line clear [[2,512,358,562],[2,15,358,512]]
+57:01 ok   de sheet whole [622,622]
+57:02 de افتح طبعة بالرواية التي تختارها
+57:03 ok   de editions whole [620,620]
+57:03 ok   de all translated Schließen Ausgaben mit den Lesarten Der Koran ist einer. Dies sind Ausgaben davon, die die Lesarten im Text und am Rand zeigen, zum Vergleich und für Fachleute. Zum Lesen und Rezitieren dient der Medina-Mushaf. Ausgabe von Scheich Taufiq Damra Taysir-Ausgabe Tippen Sie auf eine Riwaya, um ihren Mushaf zu öffnen. Nafi Qalun Warsch Ibn Kathir Al-Bazzi Qunbul Abu Amr ad-Duri As-Susi Ibn Amir Hischam 
+57:04 ok   de taysir whole [589,589]
+57:07 de طبعة الشيخ توفيق ضمرة، رواية ورش عن نافع من طريق الأزرق اعرض مصحف المدينة اعرض مصحف المدينة طبعة الشيخ توفيق ضمرة
+57:07 ok   de line clear [[2,512,358,562],[2,15,358,512]]
+57:10 ok   ml sheet whole [614,614]
+57:11 ml افتح طبعة بالرواية التي تختارها
+57:12 ok   ml editions whole [591,591]
+57:12 ok   ml all translated അടയ്ക്കൂ ഖിറാഅത്തുകൾ കാണിക്കുന്ന പതിപ്പുകൾ ഖുർആൻ ഒന്നേയുള്ളൂ. ഇവ അതിന്റെ പതിപ്പുകളാണ്; മൂലത്തിലും അരികിലും ഖിറാഅത്തുകൾ കാണിക്കുന്നു; താരതമ്യത്തിനും വിദഗ്ധർക്കും വേണ്ടി. ഓതാനും കേൾപ്പിക്കാനും മദീന മുസ്ഹഫ് ഉപയോഗിക്കുക. ശൈഖ് തൗഫീഖ് ളംറയുടെ പതിപ്പ് തയ്സീർ പതിപ്പ് മുസ്ഹഫ് തുറക്കാൻ രിവായത്തിൽ അമർത്തുക. നാഫിഅ് ഖാലൂൻ വർശ് ഇബ്നു കസീർ ബസ്സി ഖുൻബുൽ അബൂ അംറ് ദൂരി സൂസി ഇബ്നു ആമിർ ഹിശാം ഇബ്നു ദക്‌വാൻ ആസ്വിം ശുഅ
+57:13 ok   ml taysir whole [627,627]
+57:16 ml طبعة الشيخ توفيق ضمرة، رواية ورش عن نافع من طريق الأزرق اعرض مصحف المدينة اعرض مصحف المدينة طبعة الشيخ توفيق ضمرة
+57:16 ok   ml line clear [[2,512,358,562],[2,15,358,512]]
+57:16 errors []
+57:16 ALL OK
