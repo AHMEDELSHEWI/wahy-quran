@@ -1,0 +1,49 @@
+Syntax Error: Malformed JP2 file format: first box must be JPEG 2000 signature box<0a>
+Syntax Warning: Unable to read header
+Syntax Warning: Did no succeed opening JPX Stream as JP2, trying as J2K.
+Syntax Error: Malformed JP2 file format: first box must be JPEG 2000 signature box<0a>
+Syntax Warning: Unable to read header
+Syntax Warning: Did no succeed opening JPX Stream as JP2, trying as J2K.
+Syntax Error: Malformed JP2 file format: first box must be JPEG 2000 signature box<0a>
+Syntax Warning: Unable to read header
+Syntax Warning: Did no succeed opening JPX Stream as JP2, trying as J2K.
+Syntax Error: Malformed JP2 file format: first box must be JPEG 2000 signature box<0a>
+Syntax Warning: Unable to read header
+Syntax Warning: Did no succeed opening JPX Stream as JP2, trying as J2K.
+Syntax Error: Malformed JP2 file format: first box must be JPEG 2000 signature box<0a>
+Syntax Warning: Unable to read header
+Syntax Warning: Did no succeed opening JPX Stream as JP2, trying as J2K.
+Syntax Error: Malformed JP2 file format: first box must be JPEG 2000 signature box<0a>
+Syntax Warning: Unable to read header
+Syntax Warning: Did no succeed opening JPX Stream as JP2, trying as J2K.
+46-50-26 | 10و11 يونس وهود.pdf | 653 | Microsoft® Word 2010 | 2781 | 3 | ['326 108 65 rgb image 200', '326 108 65 gray image 200', '327 108 65 rgb image 199'] | 35424833
+46-50-26 | 12 يوسف.pdf | 321 | Adobe Acrobat 10.0 Image Conve | 3 | 5 | ['160 3292 5052 gray jbig2 600', '161 3292 5052 gray jbig2 600', '162 3292 5052 gray jbig2 600'] | 38607078
+46-50-26 | 13و14و15سور الرعد وإبراهيم والحجر.pdf | 536 | Microsoft® Word 2010 | 4213 | 4 | ['268 108 65 rgb image 200', '268 108 65 gray image 200', '268 108 65 rgb image 200'] | 81954890
+46-50-26 | 16و17 سورتي النحل والإسراء.pdf | 764 | Microsoft® Word 2010 | 4064 | 3 | ['382 108 65 rgb image 200', '382 108 65 gray image 200', '382 108 65 rgb image 200'] | 21938390
+46-50-26 | 18 الكهف .pdf | 341 | Adobe Acrobat 10.0 Image Conve | 3 | 8 | ['170 3355 5048 gray jbig2 600', '171 3355 5048 gray jbig2 600', '172 3355 5048 gray jbig2 600'] | 55908495
+46-50-26 | 19 سورة مريم.pdf | 305 | Adobe Acrobat 10.0 Image Conve | 3 | 10 | ['152 3363 5000 gray jbig2 600', '153 3363 5000 gray jbig2 600', '154 3363 5000 gray jbig2 600'] | 67290732
+46-50-26 | 1و2 الفاتحة والبقرة.pdf | 1866 | Adobe Acrobat 7.0 Image Conver | 3 | 185 | ['933 1962 2830 gray jbig2 300', '934 1963 2826 gray jbig2 300', '935 1957 2830 gray jbig2 300'] | 91439855
+46-50-26 | 20و21و22و23 سورة-طه-والأنبياء-والحج-والمؤمنون.pdf | 919 | Microsoft® Word 2010 | 4615 | 5 | ['459 108 65 rgb image 199', '459 108 65 gray image 199', '460 108 65 rgb image 200'] | 12616579
+46-50-26 | 24 النور .pdf | 329 | Adobe Acrobat 7.0 Image Conver | 3 | 71 | ['164 1946 2795 gray jbig2 300', '165 1946 2789 gray jbig2 300', '166 1944 2796 gray jbig2 300'] | 89555381
+46-50-26 | 25و26و27  جزء-الفرقان-فيه-الشعراء-والنمل.pdf | 664 | Microsoft® Word 2024 | 3681 | 5 | ['332 108 65 rgb image 200', '332 108 65 gray image 200', '333 108 65 rgb image 199'] | 88906315
+46-50-26 | 28 القصص .pdf | 230 | Adobe Acrobat 7.0 Image Conver | 3 | 18 | ['115 1946 2795 gray jbig2 300', '116 1945 2803 gray jbig2 300', '117 1947 2796 gray jbig2 300'] | 97573942
+46-50-26 | 29 العنكبوت.pdf | 157 | Microsoft® Word 2010 | 3896 | 2 | ['78 2 2 index image 1', '78 552 95 gray image 300', '78 51 31 rgb image 94'] | 59367274
+46-50-26 | 3 آل عمران.pdf | 471 | Adobe Acrobat 7.0 Image Conver | 3 | 5 | ['235 1935 2813 gray jbig2 300', '236 1933 2812 gray jbig2 300', '237 1938 2815 gray jbig2 300'] | 54567564
+46-50-26 | 30 سورة-الروم.pdf | 129 | Microsoft® Word 2010 | 3998 | 2 | ['64 108 65 rgb image 200', '64 108 65 gray image 200', '65 108 65 rgb image 199'] | 75216019
+46-50-26 | 31 سورة-لقمان.pdf | 106 | Microsoft® Word 2010 | 3938 | 2 | ['53 108 65 rgb image 199', '53 108 65 gray image 199', '54 108 65 rgb image 200'] | 74254487
+46-50-26 | 32 سورة-السجدة.pdf | 76 | Microsoft® Word 2010 | 4792 | 2 | ['38 108 65 rgb image 200', '38 108 65 gray image 200', '38 164 48 rgb image 200'] | 38422501
+46-50-26 | 33-35 جزء-الأحزاب.pdf | 630 | Microsoft® Word 2010 | 2224 | 5 | ['315 108 65 rgb image 199', '315 108 65 gray image 199', '315 988 1575 rgb image 200'] | 14171767
+46-50-26 | 36-38 جزء يس (جزء 23).pdf | 547 | Microsoft® Word 2010 | 4871 | 5 | ['273 108 65 rgb image 199', '273 108 65 gray image 199', '274 108 65 rgb image 200'] | 76004260
+46-50-26 | 39-41 جزء-الزمر.pdf | 489 | Microsoft® Word 2010 | 3786 | 5 | ['244 108 65 rgb image 200', '244 108 65 gray image 200', '245 108 65 rgb image 199'] | 83005625
+46-50-26 | 4 النساء.pdf | 897 | Adobe Acrobat 7.0 Image Conver | 3 | 100 | ['448 1951 2783 gray jbig2 300', '449 1951 2783 gray jbig2 300', '450 1953 2780 gray jbig2 300'] | 16341775
+46-50-26 | 42-45 جزء الشورى (جزء 25).pdf | 477 | Microsoft® Word 2010 | 2113 | 6 | ['238 78 23 rgb jpeg 95', '238 78 23 rgb jpeg 95', '239 2 2 index image 2'] | 49636941
+46-50-26 | 46-50 جزء-الاحقاف (جزء  26).pdf | 500 | LuraDocument PDF v2.35 | 3 | 8 | ['250 669 1053 rgb jpx 100', '250 669 1053 rgb jpx 100', '250 2006 3157 gray jbig2 300'] | 66300601
+46-50-26 | 5 المائدة .pdf | 617 | Adobe Acrobat 7.0 Image Conver | 3 | 107 | ['308 1941 2815 gray jbig2 300', '309 1944 2809 gray jbig2 300', '310 1941 2817 gray jbig2 300'] | 46034048
+46-50-26 | 51-57 جزء الذاريات (جزء 27) كاملا مفهرسا.pdf | 592 | Adobe Acrobat 10.0 Image Conve | 3 | 11 | ['296 3467 5152 gray jbig2 600', '297 3467 5152 gray jbig2 600', '298 3467 5152 gray jbig2 600'] | 42818439
+46-50-26 | 58-66 جزء قد سمع الله (جزء 28).pdf | 385 | Adobe Acrobat 10.0 Image Conve | 3 | 13 | ['192 3357 5315 gray jbig2 600', '193 3357 5315 gray jbig2 600', '194 3357 5315 gray jbig2 600'] | 74771147
+46-50-26 | 6 الانعام.pdf | 391 | Microsoft® Word 2010 | 4714 | 4 | ['195 225 46 rgb image 200', '195 225 46 gray image 200', '196 225 46 rgb image 200'] | 56597331
+46-50-26 | 67-77 جزء تبارك (جزء 29) .pdf | 424 | Adobe Acrobat 7.05 Image Conve | 3 | 1 | ['212 1907 2805 gray jbig2 300', '213 1910 2797 gray jbig2 300', '214 1909 2805 gray jbig2 300'] | 77423031
+46-50-26 | 7 الاعراف.pdf | 460 | Microsoft® Word 2010 | 4110 | 4 | ['230 225 46 rgb image 200', '230 225 46 gray image 200', '231 225 46 rgb image 200'] | 85716718
+46-50-26 | 78-114 جزء عم (جزء 30).pdf | 878 | Adobe Acrobat 10.0 Image Conve | 3 | 47 | ['439 3431 5085 gray jbig2 600', '440 3431 5085 gray jbig2 600', '441 3431 5085 gray jbig2 600'] | 76291707
+46-50-26 | 8و9 الأنفال-والتوبة.pdf | 941 | Microsoft® Word 2010 | 3989 | 3 | ['470 108 65 rgb image 200', '470 108 65 gray image 200', '470 164 48 rgb image 200'] | 32280469
+46-50-26 | الحجرات.pdf | 240 | Adobe Acrobat 7.0 Image Conver | 3 | 77 | ['120 1935 2736 gray jbig2 300', '121 1935 2740 gray jbig2 300', '122 1935 2738 gray jbig2 300'] | 28766800
