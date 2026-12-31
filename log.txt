@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+cut     old version whole                  shell-v1038
+cut     opened with                        shell-v1038
+cut     line lost midway, versions whole   shell-v1038
+cut     opens without the line             [true,"new",6]
+cut     new version whole after ms         3003
+cut     versions kept                      shell-v1039
+cut     then, no line at all               [{"seen":{},"gap":66.69999999999999,"dcl":103,"early":270,"page":372,"all":410,"gone":480},true,"clear",77,6]
+cut     his own things                     ["{\"2:255\":{\"c\":1,\"t\":\"x\"}}","{\"a\":1}",300000,200000,"77"]
+cut     turn                               28
+cut     old text file gone                 ["/data/mushafs.json?v=7,/data/hamish/hafs.json?v=1",true,193]
+cut     large files read                   [1734513,718212,763389,653588,14848852,true]
+cut     faults                             []
