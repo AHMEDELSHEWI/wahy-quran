@@ -1,0 +1,6 @@
+masarawi-hafs:20 1734 0.040
+yassin-warsh:53 496 0.052
+husary-duri:75 353 0.026
+saber-duri:80 220 0.049
+saber-qalun:87 108 0.002
+sufi-hafs:91 70 0.000

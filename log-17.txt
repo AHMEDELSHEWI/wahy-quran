@@ -1,0 +1,6 @@
+husary-qalun:20 2362 0.178
+suwaid-hafs:53 617 0.045
+basit-hafs:75 259 0.011
+masarawi-hafs:80 180 0.023
+saber-duri:87 116 0.025
+saber-qalun:91 87 0.000

@@ -1,0 +1,6 @@
+husary-warsh:20 2572 0.043
+suwaid-hafs:53 617 0.045
+basit-warsh:75 246 0.009
+minshawi-hafs:80 244 0.012
+saber-hafs:87 123 0.007
+saber-warsh:91 104 0.002
