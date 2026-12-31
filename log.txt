@@ -1,0 +1,84 @@
+05:56:56 android 16 STAND-IN FILES TayseerAsem TayseerKathir
+05:56:59 amed Install
+Success
+05:57:22 opened 13090 Chrome/134 app 41 411x841 static-v1,shell-v1019
+05:57:26 go function
+05:57:38 version static-v1,shell-v1019
+05:57:38 
+05:57:38 
+05:57:38 total 504
+-rw-rw-rw- 1 root ext_data_rw 243790 2026-12-31 05:56 tay_TayseerAsem.pdf
+-rw-rw-rw- 1 root ext_data_rw 262068 2026-12-31 05:56 tay_TayseerKathir.pdf
+05:57:38 ===== shuba TayseerAsem
+05:57:43 file saved 0 s
+05:57:44 first page shown 1732
+05:57:48 outline learnt 4068
+05:57:48 pages 685 quick true front 1:cover 2:series 3:basm 4:title 619:intro 620:isnad 636:signs 637:signs 638:signs 639:signs 640:signs 641:signs 642:signs 643:awjuh 644:awjuh 646:waqf learnt true
+05:57:51 ok   shuba page 1 [791,"black 0","cap مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","pic 2,80,409,648 line 2,648,409,689 slider 56,802,395,832"]
+05:57:55 ok   shuba page 2 [278,"black 0","cap مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","pic 2,80,409,648 line 2,648,409,689 slider 56,802,395,832"]
+05:57:58 ok   shuba page 50 [727,"black 0","cap مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","pic 2,80,409,648 line 2,648,409,689 slider 56,802,395,832"]
+05:58:01 ok   shuba page 156 [299,"black 0","cap مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","pic 2,80,409,648 line 2,648,409,689 slider 56,802,395,832"]
+05:58:02   width without the line [407.4285888671875,"0.7172274390150731"] undefined 407.4285888671875
+05:58:05 ok   shuba page 300 [735,"black 0","cap مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","pic 2,80,409,648 line 2,648,409,689 slider 56,802,395,832"]
+05:58:50 leaves back from al-Fatiha 
+  646:waqf 1511ms b0 ink9 «علامات الوقف»
+  644:awjuh 8ms b0 ink9 «الأوجه المقدَّمة»
+  643:awjuh 318ms b0 ink9 «الأوجه المقدَّمة»
+  642:signs 341ms b0 ink9 «طريقة العلامات والألوان»
+  641:signs 64ms b0 ink9 «طريقة العلامات والألوان»
+  640:signs 80ms b0 ink9 «طريقة العلامات والألوان»
+  639:signs 506ms b0 ink9 «طريقة العلامات والألوان»
+  638:signs 169ms b0 ink9 «طريقة العلامات والألوان»
+  637:signs 341ms b0 ink9 «طريقة العلامات والألوان»
+  636:signs 163ms b0 ink9 «طريقة العلامات والألوان»
+  620:isnad 320ms b0 ink9 «إسناد القراءة وطريقها»
+  619:intro 99ms b0 ink9 «المقدمة»
+  4:title 419ms b0 ink8 «صفحة العنوان»
+  3:basm 199ms b0 ink8 «البسملة»
+  2:series 383ms b0 ink8 «عن المصحف»
+  1:cover 179ms b0 ink8 «الغلاف»
+05:58:50 ok   ends at the cover الغلاف، مصحف التيسير: قراءة عاصم (شعبة وحفص)
+05:58:51 ok   nothing before the cover 
+05:59:03 ok   opened again on his page ["seen 484",7467,300,"مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص."]
+05:59:05 introduction button true
+05:59:07 ok   it opens the introduction, with the way back المقدمة، مصحف التيسير: قراءة عاصم (شعبة وحفص) ارجع إلى صفحة ٣٠٠
+05:59:09 ok   back on his page 
+05:59:09 js 
+05:59:09 ===== bazzi TayseerKathir
+05:59:09 file saved 0 s
+05:59:10 first page shown 536
+05:59:14 outline learnt 3996
+05:59:14 pages 732 quick true front 1:cover 2:series 3:basm 4:title 619:intro 620:isnad 638:signs 639:signs 640:signs 641:signs 642:signs 643:signs 644:signs 645:awjuh 646:awjuh 654:waqf learnt true
+05:59:15 ok   bazzi page 1 [211,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,80,409,648 line 2,648,409,689 slider 56,802,395,832"]
+05:59:18 ok   bazzi page 2 [396,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,80,409,648 line 2,648,409,689 slider 56,802,395,832"]
+05:59:20 ok   bazzi page 50 [348,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,80,409,648 line 2,648,409,689 slider 56,802,395,832"]
+05:59:22 ok   bazzi page 156 [497,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,80,409,648 line 2,648,409,689 slider 56,802,395,832"]
+05:59:23   width without the line [407.4285888671875,"0.7172274390150731"] undefined 407.4285888671875
+05:59:25 ok   bazzi page 300 [197,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,80,409,648 line 2,648,409,689 slider 56,802,395,832"]
+05:59:28 ok   qunbul page 156 [437,"black 0","cap مصحف التيسير، قراءة ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. / المتن رواية البزي. أما رواية قنبل فلا يوجد لها مصحف مستقل، وهي في هامش هذا المصحف.","pic 2,71,409,639 line 2,639,409,698 slider 56,802,395,832"]
+05:59:28   width without the line [407.4285888671875,"0.7172274390150731"] undefined 407.4285888671875
+06:00:09 leaves back from al-Fatiha 
+  654:waqf 387ms b0 ink9 «علامات الوقف»
+  646:awjuh 225ms b0 ink9 «الأوجه المقدَّمة»
+  645:awjuh 425ms b0 ink9 «الأوجه المقدَّمة»
+  644:signs 110ms b0 ink9 «طريقة العلامات والألوان»
+  643:signs 301ms b0 ink9 «طريقة العلامات والألوان»
+  642:signs 129ms b0 ink9 «طريقة العلامات والألوان»
+  641:signs 331ms b0 ink9 «طريقة العلامات والألوان»
+  640:signs 162ms b0 ink9 «طريقة العلامات والألوان»
+  639:signs 381ms b0 ink9 «طريقة العلامات والألوان»
+  638:signs 148ms b0 ink9 «طريقة العلامات والألوان»
+  620:isnad 334ms b0 ink9 «إسناد القراءة وطريقها»
+  619:intro 145ms b0 ink9 «المقدمة»
+  4:title 6ms b0 ink8 «صفحة العنوان»
+  3:basm 173ms b0 ink8 «البسملة»
+  2:series 226ms b0 ink8 «عن المصحف»
+  1:cover 102ms b0 ink8 «الغلاف»
+06:00:09 ok   ends at the cover الغلاف، مصحف التيسير: قراءة ابن كثير (البزي وقنبل)
+06:00:10 ok   nothing before the cover 
+06:00:22 ok   opened again on his page ["seen 469",7170,300,"مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل."]
+06:00:23 introduction button true
+06:00:25 ok   it opens the introduction, with the way back المقدمة، مصحف التيسير: قراءة ابن كثير (البزي وقنبل) ارجع إلى صفحة ٣٠٠
+06:00:26 ok   back on his page 
+06:00:26 js 
+06:00:26 ALL OK
