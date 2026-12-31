@@ -58,24 +58,33 @@ async function file(c){ const own=await ownOf(c.id), k=own?'':savedKey(c.id); re
 // ---- one page at a time ----
 // His report (Dec 30 2026: «مش شغال وبيهنج الجهاز ومش عاوز يفتح»): a page of a saved file that could not be drawn was asked for again at once, for ever, with
 // «جارٍ إحضار الصفحة…» on the screen, and every page passed over by a quick finger was drawn whole beside the others. Now only the page he is on is drawn: a newer one
-// stops the one before it ('left'), the same page asked for twice is drawn once, the last six stay ready, and a page that does not come in time is an error, said on the screen
+// stops the one before it ('left'), the same page asked for twice is drawn once, the last nine stay ready, and a page that does not come in time is an error, said on the screen
 const DRAWN=new Map(), left=()=>new Error('left'); let JOB=null, NEXT=null;
 function drop(j){ if(!j) return; j.stale=1; if(j.rt) try{ j.rt.cancel(); }catch(e){} if(j.kill) j.kill(left()); }
 function ask(at,src,k){ const w=wide(), key=at+'|'+k+'|'+w, u=DRAWN.get(key); if(u){ DRAWN.delete(key); DRAWN.set(key,u); return Promise.resolve(u); }
   for(const j of [NEXT,JOB]) if(j&&j.key===key&&!j.stale) return j.p;
   const j={key,at,src,k,w}; j.p=new Promise((ok,no)=>{ j.ok=ok; j.no=no; }); j.p.catch(()=>{}); if(NEXT) NEXT.no(left()); NEXT=j; if(JOB) drop(JOB); else run(); return j.p; }
-async function run(){ while(NEXT){ const j=JOB=NEXT; NEXT=null; try{ const u=await PageTurn.pix.inTime(Promise.race([draw(j),new Promise((_,no)=>{ j.kill=no; })]),35000); DRAWN.set(j.key,u); while(DRAWN.size>6){ const [q,o]=DRAWN.entries().next().value; DRAWN.delete(q); URL.revokeObjectURL(o); } j.ok(u); }
+async function run(){ while(NEXT){ const j=JOB=NEXT; NEXT=null; try{ const u=await PageTurn.pix.inTime(Promise.race([draw(j),new Promise((_,no)=>{ j.kill=no; })]),75000); DRAWN.set(j.key,u); while(DRAWN.size>9){ const [q,o]=DRAWN.entries().next().value; DRAWN.delete(q); URL.revokeObjectURL(o); } j.ok(u); }
     catch(e){ if(e&&e.message==='late'){ drop(j); PageTurn.pix.fresh(); } j.no(j.stale&&!(e&&e.message==='late')?left():e||new Error('draw')); } JOB=null; } }
+// (his report Dec 31: «بطيء جدا») while he reads, the page after this one and the one before are drawn too, one at a time, and only when nothing else is asked for: turning to them shows them at once
+let AT=0, WAY=1; function ahead(at,src,k){ clearTimeout(AT); AT=setTimeout(async()=>{ const few=window.Phone&&Phone.tight&&Phone.tight(), w=wide(), L=few?[k+WAY]:[k+WAY,k-WAY,k+2*WAY]; for(const q of L){ if(JOB||NEXT||document.hidden||LAST!==at+'|'+k) return; if(q<1||DRAWN.has(at+'|'+q+'|'+w)) continue; try{ await ask(at,src,q); }catch(e){ return; } } },500); }
+let LAST=''; const now=(at,src,k)=>{ const o=LAST.split('|'); if(o[0]===at&&+o[1]!==k) WAY=k>+o[1]?1:-1; LAST=at+'|'+k; clearTimeout(AT); const p=ask(at,src,k); p.then(u=>{ if(LAST!==at+'|'+k) return; ahead(at,src,k); hold(at+'|'+k+'|'+wide(),u); },()=>{}); return p; };
+// the page he stops on stays on the phone as a picture (the last thirty of them), so that at the next opening of the program it stands there before the file itself is opened
+const KB=k=>new URL('__drawn/'+encodeURIComponent(k)+'.jpg',document.baseURI).href, HELD=new Set(); let HT=0;
+async function held(k){ try{ const c=await caches.open('pages-v1'), r=await c.match(KB(k)); if(!r) return ''; const b=await r.blob(); if(b.size<5000||new Uint8Array(await b.slice(-2).arrayBuffer())[1]!==0xD9){ await c.delete(KB(k)); return ''; } HELD.add(k); return URL.createObjectURL(b); }catch(e){ return ''; } }
+function hold(k,u){ clearTimeout(HT); if(HELD.has(k)) return; HT=setTimeout(async()=>{ try{ if(DRAWN.get(k)!==u) return; const b=await (await fetch(u)).blob(), c=await caches.open('pages-v1'); await c.put(KB(k),new Response(b,{headers:{'content-type':'image/jpeg'}})); HELD.add(k); const L=(await c.keys()).filter(x=>x.url.includes('/__drawn/')); for(const x of L.slice(0,Math.max(0,L.length-30))) await c.delete(x); }catch(e){} },1500); }
 // begun anew at his press: whatever is under way is let go, and the reader of PDF files is opened again
-function anew(){ if(NEXT){ NEXT.no(left()); NEXT=null; } drop(JOB); DRAWN.forEach(u=>URL.revokeObjectURL(u)); DRAWN.clear(); PageTurn.pix.fresh(); }
+function anew(){ clearTimeout(AT); LAST=''; if(NEXT){ NEXT.no(left()); NEXT=null; } drop(JOB); DRAWN.forEach(u=>URL.revokeObjectURL(u)); DRAWN.clear(); PageTurn.pix.fresh(); }
 // the page drawn from the PDF: as wide as the screen can show sharply (up to 2400 px, 16 million pixels at most); a picture URL
-async function pdfPage(p){ const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null) return null; const f=await file(c); return f?ask(f[0],f[1],n+1):null; }
+async function pdfPage(p){ const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null) return null; const f=await file(c); return f?now(f[0],f[1],n+1):null; }
 const wide=()=>Math.round(Math.min(2400,Math.max(1200,Math.min(innerWidth,760)*Math.min(devicePixelRatio||1,3)*1.5)));
-async function draw(j){ const go=()=>{ if(j.stale) throw left(); }, d=await PageTurn.pix.doc(j.at,j.src); go(); if(j.k<1||j.k>d.numPages) throw new Error('page'); const pg=await d.getPage(j.k); go();
-  const v0=pg.getViewport({scale:1}), sc=Math.min(j.w/v0.width,Math.sqrt(16e6/(v0.width*v0.height))), vp=pg.getViewport({scale:sc}), cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height);
-  try{ const x=cv.getContext('2d',{alpha:false}); if(!x) throw new Error('memory'); j.rt=pg.render({canvasContext:x,viewport:vp}); await j.rt.promise; j.rt=null; go();
+function black(cv){ try{ const c=document.createElement('canvas'), w=c.width=48, h=c.height=56, x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(cv,0,0,w,h); const d=x.getImageData(0,0,w,h).data; let n=0; for(let i=0;i<d.length;i+=4) if(d[i]+d[i+1]+d[i+2]<6) n++; return n>w*h*.06; }catch(e){ return false; } }
+async function draw(j){ const go=()=>{ if(j.stale) throw left(); }, h=await held(j.key); if(h) return h; go(); const d=await PageTurn.pix.doc(j.at,j.src); if(d.fault) d.fault.catch(e=>{ PageTurn.pix.forget(j.at); if(j.kill) j.kill(e); }); go(); if(j.k<1||j.k>d.numPages) throw new Error('page'); const pg=await d.getPage(j.k); go();
+  const v0=pg.getViewport({scale:1}), sc=Math.min(j.w/v0.width,Math.sqrt(16e6/(v0.width*v0.height))), vp=pg.getViewport({scale:sc}); let cv=null;
+  // (drawn by the processor, not the screen's chip: the chip's memory gave out on a page this large and left it black, whole or in part, without any error, seen Dec 31 on the emulators. A black page is never shown: it is drawn once more the other way, then said)
+  try{ for(let n=0;;n++){ cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height); const x=cv.getContext('2d',{alpha:false,willReadFrequently:!n}); if(!x) throw new Error('memory'); j.rt=pg.render({canvasContext:x,viewport:vp}); await j.rt.promise; j.rt=null; go(); if(!black(cv)) break; cv.width=cv.height=0; if(n) throw new Error('black'); }
     const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.95)); if(!b||b.size<500) throw new Error('memory'); return URL.createObjectURL(b); }
-  finally{ j.rt=null; cv.width=cv.height=0; try{ pg.cleanup(); }catch(e){} } }
+  finally{ j.rt=null; if(cv) cv.width=cv.height=0; try{ pg.cleanup(); }catch(e){} } }
 // Masahif al-Taysir (his ask Dec 21: «لكل رواية مصحف التيسير pdf»): the publisher gives each riwaya as a free PDF; he downloads it
 // once and picks it, and its page is drawn from his own copy at the same Madinah page. Where its pages begin in the file is not known
 // from here, so he can move the match by a page once, and it is remembered for that file.
@@ -104,9 +113,10 @@ const toff=k=>{ try{ const v=localStorage.getItem('mus.toff.'+k); return v==null
 function tshift(d){ const t=tay(); if(!t) return; try{ localStorage.setItem('mus.toff.'+t.key,String(toff(t.key)+d)); }catch(e){} }
 async function hasTay(){ const t=tay(); return !!(t&&((window.TaySaved&&window.TaySaved(t.key))||(window.OwnLib&&await window.OwnLib.get('u:'+t.id)))); }
 // the page's picture; null when the file is not on this device; an error, with its reason, when it is here and its page cannot be shown
-async function taysirPage(p){ const t=tay(); if(!t) return null; const f=await tfile(t); if(!f) return null; if(!okd){ if(FELL.k===t.key&&FELL.n>=2) throw new Error('fell'); mark(t.key+':'+(FELL.k===t.key?FELL.n+1:1)+':'+Date.now()); }
-  try{ const u=await ask(f[0],f[1],p+toff(t.key)); okd=true; mark(''); return u; }catch(e){ if(!(e&&e.message==='left')) mark(''); throw e; } }
+async function taysirPage(p){ const t=tay(); if(!t) return null; const f=await tfile(t); if(!f) return null; if(!okd){ if(FELL.k===t.key&&FELL.n>=3) throw new Error('fell'); mark(t.key+':'+(FELL.k===t.key?FELL.n+1:1)+':'+Date.now()); }
+  try{ const u=await now(f[0],f[1],p+toff(t.key)); okd=true; mark(''); return u; }catch(e){ if(!(e&&e.message==='left')) mark(''); throw e; } }
 // he asks for it again: the mark is lifted; with a key: the file of that name is put away (it is brought again)
+const tayLook=async key=>window.TaySaved&&window.TaySaved(key)?PageTurn.pix.inTime(PageTurn.pix.look(libU('tay_'+key)),8000).catch(e=>({st:0,size:0,err:e.message})):null;   // what the phone answers for the file, for the line that he can photograph
 function tayAnew(key){ FELL={}; if(key) PageTurn.pix.forget('lib:tay_'+key); anew(); }
 // where the fifteen lines are: the rows of ink in the middle of the page (the margin notes stand at the sides), then the widest run
 // of inked columns inside them. Each line's words share its width by their letters, from the right.
@@ -134,5 +144,5 @@ function small(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n=
 // the whole volume so that the script stays one size from page to page; x = where it stands on each page; e = the few pages that need more room)
 function trim(p){ const c=cur(), t=c&&TR&&TR[c.id]; if(!t||!(p>=1&&p<=604)) return null; if(t.e[p]) return t.e[p]; const s=t.x.substr((p-1)*4,4), x=parseInt(s.slice(0,2),36)/1000, y=parseInt(s.slice(2),36)/1000; return [x,y,x+t.w,y+t.h]; }
 const shape=()=>{ const c=cur(), t=c&&TR&&TR[c.id]; return t&&t.a||0; };   // the usual width of the volume's pictures over their height
-window.RiwPage={ready,trim,shape,cur,lay,small,tay,tayAlt,hasTay,taysirPage,tayAnew,anew,tshift,has:r=>!!(r!=='hafs'&&IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
+window.RiwPage={ready,trim,shape,cur,lay,small,tay,tayAlt,hasTay,taysirPage,tayAnew,tayLook,anew,tshift,has:r=>!!(r!=='hafs'&&IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
 })();

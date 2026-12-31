@@ -9,11 +9,11 @@ const mb=b=>AR(Math.round(b/1048576)), OWN={}; let want=false, tick=0;
 const src=()=>{ try{ return localStorage.getItem('mus.riwSrc')==='taysir'; }catch(e){ return false; } }, put=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
 const shown=()=>!!(window.MushafCtx&&MushafCtx.view&&MushafCtx.view()==='imgriw'&&src());
 // the state of one file: saved on the phone, on its way (with how much of it is here), or not brought yet
-function st(key){ if(OWN[key]) return {s:'done'}; const x=window.TayStat?TayStat(key):null; if(x&&x.s==='done') return {s:'done'}; if(x&&x.s==='run') return {s:'run',b:+x.b||0,t:+x.t||MB[key]||0,paused:x.why==='paused'}; return {s:x&&x.s==='fail'?'fail':'none'}; }
+function st(key){ if(OWN[key]) return {s:'done'}; const x=window.TayStat?TayStat(key):null; if(x&&x.s==='done') return MB[key]&&x.b&&x.b<MB[key]*0.8?{s:'cut'}:{s:'done'}; if(x&&x.s==='run') return {s:'run',b:+x.b||0,t:+x.t||MB[key]||0,paused:x.why==='paused'}; return {s:x&&x.s==='fail'?'fail':'none'}; }
 const size=key=>MB[key]?mb(MB[key])+' ميغابايت':'';
 const pct=x=>x.t>0?Math.min(99,Math.floor(x.b*100/x.t)):0;
-function smallTxt(key){ const x=st(key); return x.s==='done'?'محفوظ':x.s==='run'?'يُنزَّل '+AR(pct(x))+'٪':size(key); }
-function lineTxt(t){ const x=st(t.key); return x.s==='done'?'محفوظ في هاتفك، ويُفتح دون إنترنت.':x.s==='run'?(x.paused?'متوقف حتى يعود الاتصال: ':'يُنزَّل الآن: ')+mb(x.b)+' من '+mb(x.t)+' ميغابايت':size(t.key)+(window.MusahhihLib?'. يُنزَّل عند «تم»، ثم يبقى في هاتفك دون إنترنت.':'. تنزيله من تطبيق أندرويد.'); }
+function smallTxt(key){ const x=st(key); return x.s==='done'?'محفوظ':x.s==='cut'?'ناقص':x.s==='run'?'يُنزَّل '+AR(pct(x))+'٪':size(key); }
+function lineTxt(t){ const x=st(t.key); return x.s==='done'?'محفوظ في هاتفك، ويُفتح دون إنترنت.':x.s==='cut'?'ملفه في هاتفك ناقص: افتحه ثم المس «نزِّل الملف من جديد».':x.s==='run'?(x.paused?'متوقف حتى يعود الاتصال: ':'يُنزَّل الآن: ')+mb(x.b)+' من '+mb(x.t)+' ميغابايت':size(t.key)+(window.MusahhihLib?'. يُنزَّل عند «تم»، ثم يبقى في هاتفك دون إنترنت.':'. تنزيله من تطبيق أندرويد.'); }
 const T=window.TayTab={MB,size,st,pct,mb,
   on:()=>want, set(v){ want=!!v; const d=$('musD'); if(d) d.classList.toggle('twant',want); if(want) T.own(); T.follow(); },
   open(){ T.set(shown()); },                      // the sheet opens on what the screen shows

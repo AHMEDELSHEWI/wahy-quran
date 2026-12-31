@@ -539,11 +539,11 @@ var T=setInterval(function(){var E=W.ERLY;if(E&&!(E.t&&(mine||E.q))&&Date.now()-
 
 <script src="rmz.js?v=5"></script><script src="sharh.js?v=1"></script>
 <script src="awjuh.js?v=2"></script><script src="riwaya.js?v=41"></script><script src="hams.js?v=3"></script><script src="natija.js?v=12"></script><script src="mqcut.js?v=4"></script>
-<script src="riw1405.js?v=31"></script><script src="wordmap.js?v=52"></script><script src="inkmap.js?v=3"></script><script src="hidemap.js?v=34"></script><script src="riwpage.js?v=25"></script>
-<script src="pageturn.js?v=9"></script><script src="mushafs.js?v=44"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=4"></script>
+<script src="riw1405.js?v=31"></script><script src="wordmap.js?v=52"></script><script src="inkmap.js?v=3"></script><script src="hidemap.js?v=34"></script><script src="riwpage.js?v=26"></script>
+<script src="tayfast.js?v=1"></script><script src="pageturn.js?v=10"></script><script src="mushafs.js?v=44"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=4"></script>
 <script src="mutashabih.js?v=6"></script><script src="surahkeys.js?v=3"></script><script src="tathbit.js?v=1"></script><script src="ornament.js?v=2"></script><script src="share.js?v=7"></script><script src="recit.js?v=2"></script><script src="hafs.js?v=1"></script><script src="far.js?v=1"></script><script src="phone.js?v=8"></script><script src="jadid.js?v=3"></script><script src="sual.js?v=17"></script><script src="adawat.js?v=36"></script><script src="mawdu.js?v=11"></script><script src="nutq.js?v=10"></script><script src="tadabbur.js?v=23"></script><script src="munim.js?v=9"></script><script src="lughawi.js?v=3"></script><script src="asbab.js?v=11"></script><script src="tarifi.js?v=6"></script><script src="wqf.js?v=11"></script><script src="dawabit.js?v=10"></script><script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=9"></script>
 <script src="wordrules.js?v=6"></script><script src="shafii.js?v=11"></script><script src="cutter.js?v=86"></script>
-<script src="tafscan.js?v=121"></script><script src="irab.js?v=10"></script><script src="ihalat.js?v=9"></script><script src="bridges.js?v=11"></script><script src="myfiles.js?v=6"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=13"></script>
+<script src="tafscan.js?v=121"></script><script src="irab.js?v=10"></script><script src="ihalat.js?v=9"></script><script src="bridges.js?v=11"></script><script src="myfiles.js?v=7"></script><script src="huffaz.js?v=6"></script><script src="tafsir.js?v=13"></script>
 <script src="ada.js?v=7"></script><script src="durus.js?v=30"></script><script src="hasad.js?v=5"></script><script src="himma.js?v=35"></script><script src="morph.js?v=11"></script><script src="bahth.js?v=3"></script><script src="tfdb.js?v=2"></script><script src="markaz.js?v=6"></script><script src="fawaid.js?v=37"></script><script src="fath.js?v=9"></script><script src="mutun.js?v=7"></script><script src="jam.js?v=76"></script><script src="pubreadings.js?v=2"></script><script src="maani.js?v=1"></script><script src="hamish.js?v=1"></script><script src="waqf.js?v=13"></script><script src="kull.js?v=3"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
@@ -1571,7 +1571,7 @@ function halfFirst(pv,pp,src){ const PS=IMGSET[pv]; if(!PS||!PS.half||hidden||AS
   const put=()=>{ const n2=$('pimg'); if(n2!==ni||(ni.complete&&ni.naturalWidth)) return; const cr=ni.parentNode; if(!cr||cr.querySelector('.plo:not([data-old])')) return;
     const h=new Image(); h.className='plo'; h.alt=''; h.decoding='async'; const old=cr.querySelector('.plo[data-old]');
     h.onload=()=>{ if($('pimg')!==ni||(ni.complete&&ni.naturalWidth)) return; const pl=cr.closest('.pic')&&cr.closest('.pic').querySelector('.pload'); if(pl) pl.remove(); const o=cr.querySelector('.plo[data-old]'); if(o) o.remove(); cr.classList.add('ld'); cr.insertBefore(h,ni); };   /* the small copy takes the place of the dimmed old page once it is there */
-    h.onerror=()=>{}; const hs=PS.half(pp); if(!hs) return; h.src=hs; if(!old){ cr.classList.add('ld'); cr.insertBefore(h,ni); } };
+    h.onerror=()=>{}; const hs=PS.half(pp); if(!hs) return; h.src=hs; };   /* it comes onto the page only when it is whole: standing there while it was still on its way it showed half a page (his picture, Dec 31) */
   if('caches' in window) caches.match(src).then(r=>{ if(!r) put(); }).catch(put); else put(); }
 // under the riwaya's page: which mushaf it is, and how to have it at the PDF's own sharpness
 function riwNote(){ const c=window.RiwPage&&RiwPage.cur(), box=$('ayabox'); if(!c||!box||view!=='imgriw') return; if(RSRC()!=='taysir'&&!(window.LIBASK=window.LIBASK||{})[c.id]){ LIBASK[c.id]=1; try{ window.LibSave&&window.LibSave(c.id,'مصحف الرواية'); }catch(e){} } const im=$('pimg'), sharp=im&&im.dataset.pdf;
@@ -1599,10 +1599,13 @@ function tayGo(t){ let how='web', why='';
 // the file is on this phone and its page could not be shown (his report Dec 30 2026: this went round without end, «جارٍ إحضار الصفحة…» on the screen and the phone
 // stuck): tried once more by itself with the reader begun anew, then Sheikh Damra's page stands in its place, with the reason over it and what he can do
 const TAYBAD={}; function tayBad(e){ const t=RiwPage.tay(), m=String(e&&(e.message||e.name)||e); if(!t||m==='left') return; console.warn('taysir',t.key,m); const n=TAYBAD[t.key]=(TAYBAD[t.key]||0)+1;
-  if(n<2&&!/^(page|fell)$/.test(m)){ RiwPage.tayAnew(); const ni=$('pimg'); setTimeout(()=>{ if($('pimg')===ni) tayRe(); },400); return; }
-  const why=m==='page'?'page':m==='fell'?'fell':m==='memory'||/alloc|memory/i.test(m)?'memory':m==='late'?'late':/dynamically imported|import|^http|fetch/i.test(m)?'reader':/pdf|xref|format|stream|object|end of/i.test(m)?'file':'other';
-  TAYNO[t.key]='bad'; TAYST[t.key]={s:'bad',why}; tayRe(); }
-const TAYBADW={page:'هذه الصفحة ليست في الملف',fell:'أُغلق البرنامج مرتين وهو يفتحه، ولعل ذاكرة الهاتف لم تكفِ. أغلق التطبيقات الأخرى، ثم أعد المحاولة',memory:'لم تكفِ ذاكرة الهاتف. أغلق التطبيقات الأخرى، ثم أعد المحاولة',late:'طال فتحه أكثر مما ينبغي',reader:'يلزم الاتصال بالإنترنت مرة واحدة ليُحضَر عارض الملفات',file:'الملف ناقص أو تالف',other:'لم تُقرأ الصفحة'};
+  if(n<(m==='late'?2:3)&&!/^(page|fell)$/.test(m)){ RiwPage.tayAnew(); const ni=$('pimg'); setTimeout(()=>{ if($('pimg')===ni) tayRe(); },n<2?300:1500); return; }
+  const why=m==='page'?'page':m==='fell'?'fell':m==='memory'||/alloc|memory/i.test(m)?'memory':m==='late'?'late':/^reader|dynamically imported/i.test(m)?'reader':/^read/.test(m)?'read':m==='head'||/invalid pdf|xref|end of|empty/i.test(m)?'file':'other';
+  TAYNO[t.key]='bad'; const st=TAYST[t.key]={s:'bad',why,m,pg:page}; tayRe();
+  RiwPage.tayLook(t.key).then(o=>{ st.chk=tayChk(t.key,m,o); if(TAYST[t.key]===st) tayBar(); }).catch(()=>{}); }
+// one short line under the reason, for a photograph: the app and its browser, the file as the phone gives it, and the reader's own words
+function tayChk(key,m,o){ let app=''; try{ app=MusahhihLib.appVersion(); }catch(e){} const x=window.TayStat?window.TayStat(key):null, w=/Chrome\/(\d+)/.exec(navigator.userAgent)||[]; return ['v'+app,'web '+(w[1]||'?'),'ram '+(navigator.deviceMemory||'?'),'file '+(x?(x.s==='done'?x.b:x.s):'?'),o?'read '+(o.err||o.st)+(o.size?' '+o.size:'')+(o.pdf?' PDF':' no PDF'):'no file',m.slice(0,70)].join(' · '); }
+const TAYBADW={page:'هذه الصفحة ليست في الملف',fell:'أُغلق البرنامج ثلاث مرات وهو يفتحه، ولعل ذاكرة الهاتف لم تكفِ. أغلق التطبيقات الأخرى، ثم أعد المحاولة',memory:'لم تكفِ ذاكرة الهاتف. أغلق التطبيقات الأخرى، ثم أعد المحاولة',late:'طال فتحه أكثر مما ينبغي',read:'الملف في هاتفك ولم يستطع البرنامج قراءته',stuck:'الملف تالف ولم يستطع البرنامج حذفه لينزِّله من جديد',reader:'يلزم الاتصال بالإنترنت مرة واحدة ليُحضَر عارض الملفات',file:'الملف ناقص أو تالف',other:'لم تُقرأ الصفحة'};
 // a page still on its way after some seconds: the line says so, and he may ask again or open another mushaf; it goes on being brought meanwhile
 function pageLate(ni){ setTimeout(()=>{ const pc=$('pimg')===ni&&!(ni.complete&&ni.naturalWidth)&&ni.closest('.pic'), pl=pc&&pc.querySelector('.pload'); if(!pl) return; const ty=TAYM(); pl.classList.add('late');
     pl.innerHTML='<span>تأخَّر وصول الصفحة، وما زال البرنامج يُحضرها.</span><button type="button" class="go" data-pl="again">أعد المحاولة</button><button type="button" class="go" data-pl="other">'+(ty&&Riw.cur()!=='hafs'?'اعرض مصحف الشيخ ضمرة':'اعرض مصحف المدينة')+'</button>'; },9000); }
@@ -1618,11 +1621,13 @@ function tayFollow(t){ clearInterval(TAYPOLL); TAYPOLL=setInterval(()=>{ const s
 const TAYWHY={offline:'لا اتصال بالإنترنت الآن',bad:'رفض التطبيق بدء التنزيل',nostart:'لم يبدأ التنزيل من موقع الناشر خلال دقيقة',notpdf:'موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف',stop:'انقطع التنزيل',r1006:'لا تتسع ذاكرة الجهاز للملف',r1001:'تعذَّر حفظ الملف في الجهاز',r1007:'لا تتسع ذاكرة الجهاز للملف'};
 function tayBar(){ let b=$('tayBar'); const t=view==='imgriw'&&RSRC()==='taysir'&&window.RiwPage&&RiwPage.tay(), st=t&&TAYNO[t.key]?(TAYST[t.key]||{s:TAYNO[t.key]}):null;
   if(!st||st.s==='wait'){ if(b) b.remove(); return; }
+  // its file has come since by another way («نزِّل كل شيء», or a download that ended by itself): the page is asked for from it, and nothing old is said
+  if(/^(fail|old|web)$/.test(st.s)&&window.TaySaved&&window.TaySaved(t.key)){ delete TAYNO[t.key]; delete TAYST[t.key]; delete TAYBAD[t.key]; if(b) b.remove(); setTimeout(tayRe,0); return; }
   if(!b){ b=document.createElement('div'); b.id='tayBar'; b.setAttribute('role','status'); document.body.appendChild(b);
     b.addEventListener('click',e=>{ const x=e.target.closest('button'); if(!x) return; const T=RiwPage.tay(); if(!T) return;
       if(x.dataset.ta==='stop'){ clearInterval(TAYPOLL); TayTab.cancel(T.key); }
       else if(x.dataset.ta==='again'){ delete TAYNO[T.key]; tayGo(T); }
-      else if(x.dataset.ta==='open'||x.dataset.ta==='renew'){ const rn=x.dataset.ta==='renew'; delete TAYBAD[T.key]; delete TAYNO[T.key]; delete TAYST[T.key]; RiwPage.tayAnew(T.key); if(rn){ try{ MusahhihLib.remove('tay_'+T.key); }catch(err){} tayGo(T); } else tayRe(); }
+      else if(x.dataset.ta==='open'||x.dataset.ta==='renew'){ const rn=x.dataset.ta==='renew'; delete TAYBAD[T.key]; delete TAYNO[T.key]; delete TAYST[T.key]; RiwPage.tayAnew(T.key); if(rn){ if(!navigator.onLine){ TAYNO[T.key]='bad'; TAYST[T.key]={s:'bad',why:'file'}; Say('لا اتصال بالإنترنت الآن. اتصل ثم المس «نزِّل الملف من جديد».'); tayRe(); return; } try{ MusahhihLib.remove('tay_'+T.key); }catch(err){} if(window.TaySaved&&TaySaved(T.key)){ TAYNO[T.key]='bad'; TAYST[T.key]={s:'bad',why:'stuck'}; tayRe(); return; } tayGo(T); } else tayRe(); }
       else if(x.dataset.ta==='pick'){ let f=$('tayFile'); if(!f){ f=document.createElement('input'); f.type='file'; f.id='tayFile'; f.accept='application/pdf,.pdf'; f.hidden=true; document.body.appendChild(f);
           f.onchange=async ev=>{ const y=ev.target.files&&ev.target.files[0]; ev.target.value=''; const T2=RiwPage.tay(); if(!y||!T2) return; if(!/pdf$/i.test(y.type||'')&&!/\.pdf$/i.test(y.name||'')){ Say('اختر ملفًا بصيغة PDF.'); return; }
             try{ await OwnLib.put('u:'+T2.id,y); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(err){ Say('لم يتسع المتصفح لحفظ الملف.'); return; }
@@ -1633,7 +1638,7 @@ function tayBar(){ let b=$('tayBar'); const t=view==='imgriw'&&RSRC()==='taysir'
   let h;
   if(st.s==='dl') h='<b>'+nm+'</b> يُنزَّل الآن من موقع ناشره'+(st.p>=0&&st.t>0?': '+TayTab.mb(st.b)+' من '+TayTab.mb(st.t)+' ميغابايت':window.TayTab&&TayTab.size(t.key)?' ('+TayTab.size(t.key)+')…':'…')+(st.paused?' (متوقف مؤقتًا حتى يعود الاتصال)':'')+'. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.<div class="tbar"><i style="width:'+Math.max(2,st.p)+'%"></i></div><div class="tacts"><button class="go" data-ta="stop">إلغاء التنزيل</button></div>';
   else if(st.s==='fail') h='لم يكتمل تنزيل <b>'+nm+'</b>: '+(TAYWHY[st.why]||(String(st.why).startsWith('r')?'انقطع التنزيل':'انقطع التنزيل'))+'.'+((+((window.MusahhihLib&&MusahhihLib.version&&MusahhihLib.version())||0))<7?' حدِّث التطبيق أولًا من «تحديث البرنامج» في الإعدادات، ثم اضغط «أعد المحاولة».':'')+' تُعرض الآن صفحة مصحف الشيخ ضمرة.<div class="tacts"><button class="go main" data-ta="again">أعد المحاولة</button>'+pick+dm+'</div>';
-  else if(st.s==='bad') h='تعذَّر فتح <b>'+nm+'</b> من ملفه المحفوظ في هاتفك: '+(TAYBADW[st.why]||TAYBADW.other)+'. '+(Riw.cur()==='hafs'?'':'تُعرض الآن صفحة مصحف الشيخ ضمرة.')+'<div class="tacts"><button class="go main" data-ta="open">أعد المحاولة</button>'+(st.why==='file'&&window.MusahhihLib&&MusahhihLib.remove?'<button class="go" data-ta="renew">نزِّل الملف من جديد</button>':'')+dm+'</div>';
+  else if(st.s==='bad') h='تعذَّر فتح <b>'+nm+'</b> من ملفه المحفوظ في هاتفك: '+(TAYBADW[st.why]||TAYBADW.other)+'. '+(Riw.cur()==='hafs'?'':'تُعرض الآن صفحة مصحف الشيخ ضمرة.')+(st.chk?'<div style="font-size:13px;margin-top:6px">للفحص، صوِّر هذا السطر:</div><div dir="ltr" style="font-size:12px;line-height:1.5;color:#6b5d38;text-align:left;word-break:break-word">'+esc(st.chk)+'</div>':'')+'<div class="tacts"><button class="go main" data-ta="open">أعد المحاولة</button>'+(st.why==='file'&&window.MusahhihLib&&MusahhihLib.remove?'<button class="go" data-ta="renew">نزِّل الملف من جديد</button>':'')+dm+'</div>';
   else if(st.s==='old') h='نسختك من التطبيق لا تنزِّل مصاحف التيسير؛ حدِّثه من «تحديث البرنامج» في الإعدادات، أو اختر ملف '+nm+' إن كان على جهازك. تُعرض الآن صفحة مصحف الشيخ ضمرة.<div class="tacts">'+pick+dm+'</div>';
   else h=nm+' يُنزَّل في تطبيق أندرويد. وفي المتصفح: نزِّله من موقع ناشره ثم اختره من جهازك. تُعرض الآن صفحة مصحف الشيخ ضمرة.<div class="tacts"><a class="go" target="_blank" rel="noopener" href="https://www.alwa7y.com/downloads/">افتح صفحة التنزيل في موقع ناشره</a>'+pick+dm+'</div>';
   b.innerHTML=h; }
@@ -1702,6 +1707,7 @@ function riwTrim(pc,p,ar){ const c=riwCut(p), cr=pc.querySelector('.crop'); pc.c
 function renderImage(list){
   if(IMGSET[view].vec){ if(FRONTNOW()) vecLeaf(); else vecRender(list); return; }
   try{ setTimeout(()=>{ window.__lastR={view,page}; },0); }catch(e){}
+  if(view==='imgriw'&&RSRC()==='taysir'&&window.RiwPage){ const t=RiwPage.tay(), st=t&&TAYNO[t.key]==='bad'&&TAYST[t.key]; if(st&&st.pg&&st.pg!==page&&/^(other|late|read|memory)$/.test(st.why)){ delete TAYNO[t.key]; delete TAYST[t.key]; TAYBAD[t.key]=1; RiwPage.tayAnew(t.key); tayBar(); } }   /* a failure may pass: the next page he turns to is asked of the file again, not of the other mushaf for ever */
   const src=IMGSET[view].src(page), im=$('pimg');
   if(!im || im.dataset.src!==src){
     let h='<div class="imgwrap'+(slide?' '+slide:'')+'" id="mp"><div class="pic">'+(IMGSET[view].riw&&!ASRUN()?'<div class="pload">جارٍ إحضار الصفحة…</div>':'')+'<div class="crop"><img id="pimg"'+(IMGSET[view].riw&&!ASRUN()?' style="opacity:0"':'')+' data-src="'+src+'" data-b="'+src+'" alt="'+(view==='imgriw'&&RIWF&&page===1&&window.RiwPage?esc(RiwPage.frontLabel(1-RIWF)):'صفحة '+AR(page)+' من مصحف المدينة')+'"'+(String(src).startsWith('tay:')?'':' src="'+src+'"')+'><div class="ov" id="pov"></div></div></div></div><div id="ayabox"></div>';
@@ -2089,7 +2095,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
   // In the Android app the files are downloaded once at their original quality and kept on the phone.
   // In a browser page this is not possible: the Internet Archive does not let web pages read its files.
   const LIB=window.MusahhihLib||null, APK='https://github.com/AHMEDELSHEWI/wahy-quran/releases/latest/download/musahhih.apk';
-  const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/'+(Promise.withResolvers&&URL.parse?'':'legacy/')+'build/';
+  const PJ=new URL('pdfjs/'+(Promise.withResolvers&&URL.parse?'':'legacy/'),document.baseURI).href;
   let LD=null; const libData=async()=>{ if(!LD){ try{ LD=await (await fetch('data/library.json?v=9')).json(); }catch(e){ LD=null; } if(LD) for(const k in LX) if(!(LD[k]&&LD[k].length)) LD[k]=LX[k]; if(window.Waqf) Waqf.feed(LD); } return LD; };
   // a book of the library that library.json lacks (exact name and size of its files): the archive's own list is asked once and kept, so it too is saved on the phone and counted
   let LX={}, LM=null; try{ LX=JSON.parse(localStorage.getItem('mus.libx'))||{}; }catch(e){}
@@ -2115,7 +2121,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
     return { get:k=>tx('readonly',st=>st.get(k)).catch(()=>null).then(x=>x||(/^[uo]:/.test(k)&&window.MyBooks?MyBooks.alias(k):x)), read:k=>tx('readonly',st=>st.get(k)) /* as get, but a failed read is an error, not «nothing there» */, put:(k,b)=>tx('readwrite',st=>st.put(b,k)), del:k=>tx('readwrite',st=>st.delete(k)), keys:()=>tx('readonly',st=>st.getAllKeys()).catch(()=>[]).then(a=>window.MyBooks?MyBooks.aliases().then(b=>a.concat(b)):a), doc }; })();
   // ---------- viewer of a saved file (pdf.js, Apache-2.0, loaded once and kept with the program) ----------
   const PIX=PageTurn.pix;   /* one reader of PDF files for the whole program, and the files opened last stay open (pageturn.js) */
-  const warm=()=>{ fetch(PJ+'pdf.min.mjs').catch(()=>{}); fetch(PJ+'pdf.worker.min.mjs').catch(()=>{}); };
+  const warm=()=>{ fetch(PJ+'pdf.min.mjs?v=1').catch(()=>{}); fetch(PJ+'pdf.worker.min.mjs?v=1').catch(()=>{}); };
   const ZS=[1,1.5,2,3,4,6]; let doc=null, dsrc=null, zi=0, io=null, task=0, ARC=null; const vis=new Set();
   async function draw(el){ const z=ZS[zi], n=+el.dataset.n; if(!doc||el.dataset.z==String(z)) return; el.dataset.z=z; const my=doc;
     try{ const pg=await (await PIX.doc(...dsrc)).getPage(n);   /* the file by its name, not the one held here: it may have been closed while other books were open */ const v0=pg.getViewport({scale:1}); const dpr=Math.min(window.devicePixelRatio||1,3);
@@ -2278,7 +2284,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
   const tayEntries=()=>allEntries().filter(e=>e.id.startsWith('taysir:'));
   const tayStart=e=>{ try{ return LIB.startUrl(TKEY(e.id),TURL(e.id),e.n)||''; }catch(err){ return 'bad'; } };
   /* his report Dec 22 «لما اضغط على مصحف التيسير مفيش اي مصحف»: the answer of the start is kept and shown, never dropped */
-  window.TayGet=(key,n)=>{ if(!TLIB()) return false; if(!navigator.onLine) return 'offline'; return tayStart({id:'taysir:'+key,n:'مصحف التيسير: '+n}); };
+  window.TayGet=(key,n)=>{ if(!TLIB()) return false; if(window.TaySaved(key)) return 'done'; if(!navigator.onLine) return 'offline'; return tayStart({id:'taysir:'+key,n:'مصحف التيسير: '+n}); };
   window.TayStat=key=>{ if(!TLIB()) return null; const k='tay_'+key; try{ return JSON.parse(LIB.status(JSON.stringify([k])))[k]||null; }catch(e){ return null; } };
   window.TaySaved=key=>{ if(!TLIB()) return ''; const k='tay_'+key; try{ const s=JSON.parse(LIB.status(JSON.stringify([k]))); return s[k]&&s[k].s==='done'?k:''; }catch(e){ return ''; } };
   // his ask (Dec 20, call): the kubra and the ten turuq of Nafi' are only inside the publisher's app «مصاحف التيسير», so the library opens it:
@@ -3084,7 +3090,7 @@ async function autoModel0(){
 window.TSJX={ get D(){ return D; }, get live(){ return live; }, get LOC(){ return LOC; }, get TAY(){ return TAY; }, get ayat(){ return ayat; }, get idx(){ return idx; }, get sel(){ return sel; }, get page(){ return page; }, get lastErrs(){ return lastErrs; }, get session(){ return session; }, get worker(){ return worker; }, get SESS(){ return SESS; }, get STARTING(){ return STARTING; }, get HOLD(){ return HOLD; }, get LIVEPG(){ return LIVEPG; }, get PRE(){ return PRE; }, get CARDN(){ return CARDN; }, get SHOWN(){ return SHOWN; }, get TELLQ(){ return TELLQ; }, get LOOKQ(){ return LOOKQ; }, get EXTRA(){ return EXTRA; }, get NETFAIL(){ return NETFAIL; }, set LOC(v){ LOC=v; }, set TAY(v){ TAY=v; }, set live(v){ live=v; }, set SESS(v){ SESS=v; }, set sel(v){ sel=v; }, set STARTING(v){ STARTING=v; }, set HOLD(v){ HOLD=v; }, set LIVEPG(v){ LIVEPG=v; }, set PRE(v){ PRE=v; }, set CARDN(v){ CARDN=v; }, Riw, SessRec, SCR, AR, AYN, CW, esc, EMSG, dataIn, getStops, modelStart, stopLive, pageOf, ayahsOfPage, go, idbHas, idbGet, idbPut, runModel, ear2, engFree, drawPre, clearMarks, handleStep };   // tasjil.js, a picked recording
 }
 </script><script src="tasjil.js?v=3"></script><script src="tilawa.js?v=1"></script>
-<script src="taytab.js?v=2"></script><script src="maraji.js?v=6"></script><script src="ui2.js?v=69"></script>
+<script src="taytab.js?v=3"></script><script src="maraji.js?v=6"></script><script src="ui2.js?v=69"></script>
 <script>if(/[?&]fill=1/.test(location.search)) document.write('<script src="fill.js?v=20"><\/script>');</script>
 </template>
 </body>
