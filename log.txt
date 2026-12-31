@@ -1,0 +1,17 @@
+engine 638
+  ok   listening 
+strip empty at the end
+{"t":3,"now":"-|","top":0,"page":562,"pg":[6,735,380]}
+{"e":"offer","k":"67:1","o":"64:1","last":"67:2/2","done":3,"sel":"67:2","early":false}
+{"t":25.3,"now":"الملك ١ قَدِيرٌ ٱلَّذِي خَلَقَ ٱلۡمَوۡتَ التغابن ١ قَدِيرٌ هُوَ ٱلَّذِي خَلَقَكُمۡ|","top":742,"page":562,"pg":[6,735,380]}
+{"t":33.3,"now":"-|","top":0,"page":562,"pg":[6,735,380]}
+  ok   places offered 1
+  ok   never before he said the words []
+  ok   never higher than the strip 
+  ok   the buttons stay free 
+  ok   the page neither moves nor shrinks ["6,735,380"]
+  ok   no line without its difference 
+  ok   it showed 
+  ok   gone when he stops 
+errors none
+FAILED: 0
