@@ -1,0 +1,44 @@
+00:26:51 android 11 versionName=83.0.4103.106 MemTotal:        3057296 kB
+00:26:53 Performing Streamed Install
+Success
+00:27:03 opened 674 Chrome/83 app 39 mem 2 412x843@2.625 sw 
+00:27:11 page 46
+00:27:11 === download
+00:27:14 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":684,"calls":2,"c":[[46,18,"null"],[46,15,"null"]]}
+00:31:54 saved after -1
+00:32:54 shown -1
+00:32:54 --- download 342.3 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":3,"gap":167,"calls":2,"c":[[46,18,"null"],[46,15,"null"]]} mem github.ahmedelshewi.musahhih 221, 0 282 logs ERROR start TypeError: Failed to fetch
+00:32:54 total 0
+00:32:54 === turns-slow
+00:33:25 turn -1
+00:33:56 turn -1
+00:34:28 turn -1
+00:34:59 turn -1
+00:35:30 turn -1
+00:36:02 turn -1
+00:36:02 --- turns-slow 188.3 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":3,"gap":50,"calls":2,"c":[[46,18,"null"],[46,15,"null"]]} mem github.ahmedelshewi.musahhih 221, 0 280 logs 
+00:36:03 === turns-fast
+00:36:11 now {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":3,"gap":17,"calls":2,"c":[[46,18,"null"],[46,15,"null"]]} github.ahmedelshewi.musahhih 222, 0 281
+00:37:11 settled -1
+00:37:11 --- turns-fast 68.2 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":3,"gap":17,"calls":2,"c":[[46,18,"null"],[46,15,"null"]]} mem github.ahmedelshewi.musahhih 222, 0 281 logs 
+00:37:11 === reopen
+00:38:17 page -1 since start 64193 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":0,"gap":150,"calls":0,"c":[]} undefined
+00:39:22 page -1 since start 64086 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":0,"gap":83,"calls":0,"c":[]} undefined
+00:40:28 page -1 since start 64140 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":0,"gap":83,"calls":0,"c":[]} undefined
+00:41:33 page -1 since start 64158 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":0,"gap":83,"calls":0,"c":[]} undefined
+00:42:41 page -1 since start 64791 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":0,"gap":167,"calls":0,"c":[]} undefined
+00:43:48 page -1 since start 65093 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":0,"gap":150,"calls":0,"c":[]} undefined
+00:43:48 --- reopen 397.0 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":0,"gap":17,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 216, 0 251 logs 
+00:43:49 crash 
+00:43:49 lmk 12-31 00:26:20.649     0     0 I init    : Parsing file /system/etc/init/lmkd.rc...
+12-31 00:26:23.017     0     0 I init    : starting service 'lmkd'...
+12-31 00:26:23.020     0     0 I init    : Created socket '/dev/socket/lmkd', mode 660, user 1000, group 1000
+12-31 00:26:27.135   507   507 I livelock: ro.llk.ignorelist.process.stack=llkd,lmkd.llkd,apexd,ueventd,keystore,init
+12-31 00:26:27.135   507   507 I livelock: ro.llk.ignorelist.process=[watchdog/3],[watchdog/2],[watchdog/1],[watchdogd/0],2,[watchdogd],watchdogd,llkd,lmkd,[khungtaskd],[kthreadd],507,init,1,0
+12-31 00:26:31.248   526   574 I ActivityManager: Connection with lmkd established
+12-31 00:26:31.248   183   183 I lowmemorykiller: lmkd data connection established
+12-31 00:26:33.388   526   840 I ActivityManager: Process WebViewLoader-x86 (pid 919) has died: psvc PER 
+12-31 00:26:33.405   526   840 I ActivityManager: Process WebViewLoader-x86_64 (pid 932) has died: psvc PER 
+12-31 00:26:57.644  4690  4690 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Crashpad: No such file or directory (2)
+12-31 00:27:09.318  5758  5758 I chromium: [INFO:CONSOLE(2460)] "start TypeError: Failed to fetch", source:  (2460)
+12-31 00:37:09.524   526  2051 I ActivityManager: Process com.google.android.googlequicksearchbox:search (pid 1959) has died: cch CACC
