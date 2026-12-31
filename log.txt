@@ -1,0 +1,17 @@
+ready 0
+riwaya qalun page 4
+  ok   silent for eight seconds: one line offers the listening ""
+  ok   not counted [2,[4]]
+  ok   three pages turned: still nothing 2
+  ok   whole: وِرد اليوم {"scroll":0,"bottom":1642,"h":785,"wide":0}
+  ok   whole: وِرد اليوم ٢ {"scroll":0,"bottom":1642,"h":785,"wide":0}
+  ok   whole: خطط جاهزة {"scroll":0,"bottom":767,"h":785,"wide":0}
+  ok   whole: form {"scroll":0,"bottom":767,"h":785,"wide":0}
+  ok   whole: ختمات القراءات {"scroll":0,"bottom":767,"h":785,"wide":0}
+  ok   whole: khatma ts {"scroll":0,"bottom":767,"h":785,"wide":0}
+  ok   whole: order {"scroll":0,"bottom":763,"h":785,"wide":0}
+  ok   whole: أورادي {"scroll":0,"bottom":767,"h":785,"wide":0}
+  ok   whole: تنبيهات الوِرد {"scroll":0,"bottom":767,"h":785,"wide":0}
+bar ختمة التلاوة رقم ١ من ٢٠: برواية قالون عن نافعاليوم ٠٪خروج
+errors: none
+FAILED 0
