@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- «اهتزاز الهاتف عند الخطأ»: without it neither the page nor the app can move the phone at all (his report Dec 28 2026) -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <!-- «مكتبة القرّاء» without internet: the recitations asked for go on coming when the app is closed (RecService) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
