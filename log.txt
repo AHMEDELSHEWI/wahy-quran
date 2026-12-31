@@ -1,0 +1,104 @@
+03:45:47 android 14 versionName=113.0.5672.136 MemTotal:        4016104 kB
+03:45:47 Performing Streamed Install
+Success
+03:46:09 opened 6850 Chrome/113 app 41 mem 4 412x842@2.625 sw static-v1,shell-v1013
+03:46:21 page 46
+03:46:21 === download
+03:46:24 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":1617,"calls":2,"c":[[46,202,"null"],[46,199,"null"]]}
+03:46:45 saved after 21046
+03:47:07 shown 22055
+03:47:07 --- download 46.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":917,"calls":3,"c":[[46,202,"null"],[46,199,"null"],[46,21861,"ok"]]} mem github.ahmedelshewi.musahhih 231, 0 730 logs 
+03:47:10 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 03:46 tay_TayseerAsem.pdf
+03:47:10 === more
+03:47:44 warsh saved 14271 shown 18407
+03:48:11 qalun saved 12481 shown 13805
+03:48:11 total 257316
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 03:46 tay_TayseerAsem.pdf
+-rwxrws--- 1 u0_a192 ext_data_rw 86290129 2026-12-31 03:47 tay_TayseerKaloon.pdf
+-rwxrws--- 1 u0_a192 ext_data_rw 92511141 2026-12-31 03:47 tay_TayseerWarsh.pdf
+03:48:11 --- more 61.3 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":12,"gap":1167,"calls":9,"c":[[46,987,"null"],[46,984,"null"],[46,18127,"ok"],[46,39,"null"],[46,39,"null"],[46,12650,"ok"]]} mem github.ahmedelshewi.musahhih 230, 0 905 logs 
+03:48:12 === fast
+TayseerAsem OLD 
+tail null null ms 0 req 0 MB 0
+open ms 1418 pages 685 req 750 MB 49.09
+W Warning: TT: undefined function: 32
+W Warning: TT: undefined function: 32
+page 1 0,0,619.44,703.92 ref 163502 ops 385 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 178 req 4 MB 0.39
+W Warning: TT: undefined function: 32
+page 46 0,0,619.44,703.92 ref 194837 ops 3829 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 107 req 6 MB 0.46
+page 156 0,0,619.44,703.92 ref 196739 ops 3960 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 67 req 1 MB 0.07
+page 157 0,0,619.44,703.92 ref 196750 ops 3971 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 49 req 1 MB 0.07
+page 604 0,0,619.44,703.92 ref 204826 ops 4372 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 62 req 2 MB 0.13
+W Warning: TT: undefined function: 32
+W Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+page 685 0,0,619.44,703.92 ref 209296 ops 3924 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 78 req 4 MB 0.26
+TayseerAsem NEW 
+ERR 
+TayseerWarsh OLD 
+tail null null ms 0 req 0 MB 0
+open ms 1396 pages 737 req 860 MB 56.34
+W Warning: TT: undefined function: 32
+W Warning: TT: undefined function: 32
+page 1 0,0,619.44,703.92 ref 397934 ops 423 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 192 req 5 MB 0.39
+page 46 0,0,619.5,704.25 ref 462919 ops 4056 [[19],[0,-0.75,620.25,705],[0,-0.75,620.25,704.25]] ms 109 req 6 MB 0.52
+page 156 0,0,619.5,704.25 ref 464964 ops 4116 [[19],[0,-0.75,620.25,705],[0,-0.75,620.25,704.25]] ms 81 req 3 MB 0.20
+page 157 0,0,619.5,704.25 ref 464987 ops 4098 [[19],[0,-0.75,620.25,705],[0,-0.75,620.25,704.25]] ms 56 req 1 MB 0.07
+page 604 0,0,619.5,704.25 ref 473243 ops 4972 [[19],[0,-0.75,620.25,705],[0,-0.75,620.25,704.25]] ms 81 req 3 MB 0.20
+W Warning: TT: undefined function: 32
+W Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+page 737 0,0,619.5,704.25 ref 479172 ops 3871 [[19],[0,-0.75,620.25,705],[0,-0.75,620.25,704.25]] ms 81 req 3 MB 0.33
+TayseerWarsh NEW 
+ERR 
+TayseerKaloon OLD 
+tail null null ms 0 req 0 MB 0
+open ms 1147 pages 723 req 757 MB 49.59
+page 1 0,0,540,720 ref 98072 ops 186 [[19],[0,0.00018311,540,720],[0,0.00018311,540,720.00018311] ms 84 req 2 MB 0.13
+page 46 0,0,619.5,704.25 ref 99000 ops 3891 {"0":246,"1":249,"2":252} ms 167 req 5 MB 0.33
+page 156 0,0,619.5,704.25 ref 101039 ops 3864 {"0":246,"1":249,"2":252} ms 77 req 1 MB 0.07
+page 157 0,0,619.5,704.25 ref 101057 ops 3927 {"0":246,"1":249,"2":252} ms 62 req 1 MB 0.07
+page 604 0,0,619.5,704.25 ref 109290 ops 4056 {"0":246,"1":249,"2":252} ms 67 req 1 MB 0.07
+W Warning: TT: undefined function: 32
+W Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+page 723 0,0,619.5,704.25 ref 116236 ops 3859 {"0":246,"1":249,"2":252} ms 73 req 3 MB 0.26
+TayseerKaloon NEW 
+ERR 
+03:48:20 --- fast 7.7 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":12,"gap":617,"calls":9,"c":[[46,987,"null"],[46,984,"null"],[46,18127,"ok"],[46,39,"null"],[46,39,"null"],[46,12650,"ok"]]} mem github.ahmedelshewi.musahhih 228, 0 872 logs 
+03:48:21 === cut
+03:48:21 [347672,"load","decoded","load","decoded"]
+03:48:21 --- cut 0.3 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":12,"gap":183,"calls":9,"c":[[46,987,"null"],[46,984,"null"],[46,18127,"ok"],[46,39,"null"],[46,39,"null"],[46,12650,"ok"]]} mem github.ahmedelshewi.musahhih 229, 0 873 logs 
+03:48:22 === ahead
+03:48:26 next 439
+03:48:30 next 366
+03:48:35 next 519
+03:48:39 next 426
+03:48:43 next 486
+03:48:47 next 381
+03:48:51 next 361
+03:48:55 next 353
+03:48:56 --- ahead 33.5 s {"p":54,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":20,"gap":783,"calls":17,"c":[[49,31,"ok"],[50,78,"ok"],[51,33,"ok"],[52,73,"ok"],[53,135,"ok"],[54,23,"ok"]]} mem github.ahmedelshewi.musahhih 246, 0 879 logs 
+03:48:57 === again
+03:49:10 page 198 since start 6169 []
+03:49:22 page 161 since start 6338 []
+03:49:22 --- again 25.4 s {"p":54,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":0,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 219, 0 310 logs 
+03:49:23 === p156
+03:49:44 open 12312 {"p":156,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":367,"calls":0,"c":[]}
+03:49:46 turn 0 1423 {"p":157,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":1,"gap":517,"calls":1,"c":[[157,1069,"ok"]]} github.ahmedelshewi.musahhih 244, 0 433
+03:49:57 turn 6 886 {"p":161,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":7,"gap":933,"calls":7,"c":[[158,444,"ok"],[159,1827,"ok"],[160,1222,"ok"],[161,985,"ok"],[162,805,"ok"],[161,45,"ok"]]} github.ahmedelshewi.musahhih 256, 0 515
+03:50:03 turn 12 277 {"p":161,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":13,"gap":367,"calls":13,"c":[[160,15,"ok"],[159,102,"ok"],[158,32,"ok"],[159,34,"ok"],[160,84,"ok"],[161,34,"ok"]]} github.ahmedelshewi.musahhih 256, 0 502
+03:50:10 turn 18 350 {"p":161,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":19,"gap":933,"calls":19,"c":[[162,78,"ok"],[163,119,"ok"],[164,357,"ok"],[163,124,"ok"],[162,40,"ok"],[161,59,"ok"]]} github.ahmedelshewi.musahhih 257, 0 503
+03:50:16 turn 24 1137 {"p":165,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":25,"gap":600,"calls":25,"c":[[160,51,"ok"],[161,37,"ok"],[162,45,"ok"],[163,45,"ok"],[164,42,"ok"],[165,79,"ok"]]} github.ahmedelshewi.musahhih 258, 0 453
+03:50:21 --- p156 58.4 s {"p":162,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":30,"gap":533,"calls":30,"c":[[165,79,"ok"],[166,18,"ok"],[165,574,"ok"],[164,30,"ok"],[163,12,"ok"],[162,52,"ok"]]} mem github.ahmedelshewi.musahhih 257, 0 435 logs 
+03:50:22 crash 
+03:50:22 lmk 12-31 03:46:49.438     0     0 I init    : ... started service 'exec 23 (/system/bin/lmkd --reinit)' has pid 5793
+12-31 03:46:49.249   154   154 I lowmemorykiller: lmkd data connection established
+12-31 03:46:49.284   154   154 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 03:46:49.284   154   154 I lowmemorykiller: Properties reinitilized
+12-31 03:46:49.284  5793  5793 I lowmemorykiller: lmkd updated properties successfully
+12-31 03:46:49.284   154   154 I lowmemorykiller: lmkd data connection dropped
+12-31 03:46:49.284   154   154 I lowmemorykiller: closing lmkd data connection
+12-31 03:46:49.498     0     0 I init    : Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 5793) exited with status 0 oneshot service took 0.067000 seconds in background
+12-31 03:46:49.501     0     0 I init    : Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 5793) process group...
+12-31 03:46:56.511   549  2563 I ActivityManager: Process com.google.android.gms (pid 1593) has died: fg  BFGS
+12-31 03:46:56.550   549  2563 I ActivityManager: Process com.google.android.gms.persistent (pid 1533) has died: fg  BFGS
+12-31 03:46:56.999   549  2431 I ActivityManager: Process com.google.android.gms.ui (pid 4644) has died: svc SVC
