@@ -1,0 +1,82 @@
+06:04:06 android 16 real files TayseerAsem TayseerKathir
+06:04:10 amed Install
+Success
+06:04:41 opened 15709 Chrome/134 app 41 411x841 static-v1
+06:04:41 go function
+06:04:59 version static-v1,shell-v1019
+06:04:59 ===== shuba TayseerAsem
+06:05:54 file saved 50 s
+06:06:00 first page shown 5390
+06:06:06 outline learnt 6664
+06:06:06 pages 685 quick true front 1:cover 2:series 3:basm 4:title 619:intro 620:isnad 636:signs 637:signs 638:signs 639:signs 640:signs 641:signs 642:signs 643:awjuh 644:awjuh 646:waqf learnt true
+06:06:10 ok   shuba page 1 [1574,"black 0","cap مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","pic 2,33,409,695 line 2,695,409,736 slider 56,802,395,832"]
+06:06:15 ok   shuba page 2 [359,"black 0","cap مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","pic 2,33,409,695 line 2,695,409,736 slider 56,802,395,832"]
+06:06:20 ok   shuba page 50 [762,"black 0","cap مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","pic 2,98,409,630 line 2,630,409,671 slider 56,802,395,832"]
+06:06:24 ok   shuba page 156 [345,"black 0","cap مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","pic 2,33,409,697 line 2,697,409,737 slider 56,802,395,832"]
+06:06:25   width without the line [407.4285888671875,"0.6140078648102881"] undefined 407.4285888671875
+06:06:28 ok   shuba page 300 [412,"black 0","cap مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","pic 2,98,409,630 line 2,630,409,671 slider 56,802,395,832"]
+06:07:31 leaves back from al-Fatiha 
+  646:waqf 1247ms b0 ink22 «علامات الوقف»
+  644:awjuh 269ms b0 ink11 «الأوجه المقدَّمة»
+  643:awjuh 326ms b0 ink21 «الأوجه المقدَّمة»
+  642:signs 303ms b0 ink14 «طريقة العلامات والألوان»
+  641:signs 338ms b0 ink23 «طريقة العلامات والألوان»
+  640:signs 143ms b0 ink23 «طريقة العلامات والألوان»
+  639:signs 73ms b0 ink21 «طريقة العلامات والألوان»
+  638:signs 498ms b0 ink24 «طريقة العلامات والألوان»
+  637:signs 319ms b0 ink22 «طريقة العلامات والألوان»
+  636:signs 120ms b0 ink22 «طريقة العلامات والألوان»
+  620:isnad 919ms b0 ink22 «إسناد القراءة وطريقها»
+  619:intro 306ms b0 ink23 «المقدمة»
+  4:title 1013ms b0 ink25 «صفحة العنوان»
+  3:basm 323ms b0 ink14 «البسملة»
+  2:series 269ms b0 ink29 «عن المصحف»
+  1:cover 180ms b0 ink100 «الغلاف»
+06:07:31 ok   ends at the cover الغلاف، مصحف التيسير: قراءة عاصم (شعبة وحفص)
+06:07:32 ok   nothing before the cover 
+06:07:47 ok   opened again on his page ["seen 415",10864,300,"مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص."]
+06:07:50 introduction button true
+06:07:53 ok   it opens the introduction, with the way back المقدمة، مصحف التيسير: قراءة عاصم (شعبة وحفص) ارجع إلى صفحة ٣٠٠
+06:07:56 ok   back on his page 
+06:07:56 js 
+06:07:56 ===== bazzi TayseerKathir
+06:08:15 file saved 18 s
+06:08:16 first page shown 1516
+06:09:16 outline learnt -1
+06:09:16 pages 732 quick true front 1:cover 2:series 3:basm 4:title 619:intro 620:isnad 637:signs 638:signs 639:signs 640:signs 641:signs 642:signs 643:signs 644:signs 645:awjuh 646:awjuh learnt false
+06:09:19 ok   bazzi page 1 [912,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,113,409,616 line 2,616,409,656 slider 56,802,395,832"]
+06:09:24 ok   bazzi page 2 [320,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,31,409,698 line 2,698,409,739 slider 56,802,395,832"]
+06:09:27 ok   bazzi page 50 [353,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,99,409,631 line 2,631,409,671 slider 56,802,395,832"]
+06:09:32 ok   bazzi page 156 [1058,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,114,409,615 line 2,615,409,655 slider 56,802,395,832"]
+06:09:33   width without the line [407.4285888671875,"0.8140023337222871"] undefined 407.4285888671875
+06:09:36 ok   bazzi page 300 [434,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,32,409,696 line 2,696,409,737 slider 56,802,395,832"]
+06:09:40 ok   qunbul page 156 [737,"black 0","cap مصحف التيسير، قراءة ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. / المتن رواية البزي. أما رواية قنبل فلا يوجد لها مصحف مستقل، وهي في هامش هذا المصحف.","pic 2,105,409,606 line 2,606,409,665 slider 56,802,395,832"]
+06:09:40   width without the line [407.4285888671875,"0.8140023337222871"] undefined 407.4285888671875
+06:10:43 leaves back from al-Fatiha 
+  646:awjuh 1811ms b0 ink18 «الأوجه المقدَّمة»
+  645:awjuh 416ms b0 ink21 «الأوجه المقدَّمة»
+  644:signs 204ms b0 ink15 «طريقة العلامات والألوان»
+  643:signs 602ms b0 ink23 «طريقة العلامات والألوان»
+  642:signs 201ms b0 ink22 «طريقة العلامات والألوان»
+  641:signs 132ms b0 ink21 «طريقة العلامات والألوان»
+  640:signs 309ms b0 ink22 «طريقة العلامات والألوان»
+  639:signs 37ms b0 ink22 «طريقة العلامات والألوان»
+  638:signs 444ms b0 ink22 «طريقة العلامات والألوان»
+  637:signs 301ms b0 ink21 «طريقة العلامات والألوان»
+  620:isnad 161ms b0 ink21 «إسناد القراءة وطريقها»
+  619:intro 196ms b0 ink22 «المقدمة»
+  4:title 774ms b0 ink25 «صفحة العنوان»
+  3:basm 308ms b0 ink14 «البسملة»
+  2:series 105ms b0 ink29 «عن المصحف»
+  1:cover 170ms b0 ink70 «الغلاف»
+06:10:43 ok   ends at the cover الغلاف، مصحف التيسير: قراءة ابن كثير (البزي وقنبل)
+06:10:43 ok   nothing before the cover 
+06:11:00 FAIL opened again on his page ["seen 347",12180,null,""]
+06:11:00 FAIL TayseerKathir Error: TypeError: Cannot read properties of null (reading 'click')
+    at <anonymous>:1:64
+    at <anonymous>:1:86
+    at <anonymous>:1:91
+    at /home/runner/work/wahy-quran/wahy-quran/bayan-real/real.js:10:184
+    at async /home/runner/work/wahy-quran/wahy-quran/bayan-real/real.js:28:3
+06:11:00 js 
+06:11:00 2 FAILED
