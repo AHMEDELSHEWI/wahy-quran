@@ -1,0 +1,4 @@
+saltani-dhakwan:79 242 0.019
+saltani-dhakwan:75 231 0.012
+husary-duri:87 170 0.025
+saber-susi:96 102 0.041
