@@ -1,0 +1,21 @@
+name: lab-adw
+on: { push: { branches: [ lab-adw ] } }
+permissions: { contents: write }
+concurrency: { group: lab-adw, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { j: [ { n: live, c: "node ml/live.js" },  ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          mkdir -p out /tmp/old; git fetch -q --depth 1 origin 3b39a06e43db3c225537f1d87d20c738e86a949c && git archive FETCH_HEAD musahhih | tar x -C /tmp/old
+          timeout 600 bash -c "$C" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "lab-adw results" && git push -qf "$TO" HEAD:refs/heads/lab-adw-${{ matrix.j.n }}
