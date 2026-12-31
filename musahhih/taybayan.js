@@ -18,9 +18,9 @@ const T={
   TayseerHafsKasr:{t:'hafs',q:'من طريق المصباح',w:'قصر المنفصل',ok:{munfasil:['qasr_misbah']},p:[617,650,658,0,0,0]},
   TayseerAsem:{t:'shuba',m:'hafs',q:'من طريق الشاطبية',w:'مد المنفصل',ok:{munfasil:['tawassut','fuwayq']},p:[616,632,638,639,640,642]},
   TayseerKaloon:{t:'qalun',q:'من طريق الشاطبية',w:'قصر المنفصل وصلة ميم الجمع',ok:{munfasil:['qasr'],silah:['silah']},p:[616,633,640,641,642,653]},
-  TayseerWarsh:{t:'warsh',q:'من طريق الأزرق، من الشاطبية',w:'توسط البدل واللين وتقليل ذوات الياء',ok:{badal:['tawassut'],yaa:['taqlil'],leen:['tawassut']},p:[616,634,641,642,644,0]},
+  TayseerWarsh:{t:'warsh',q:'من طريق الأزرق، من الشاطبية',w:'توسط البدل واللين وتقليل ذوات الياء',ok:{badal:['tawassut'],yaa:['taqlil'],leen:['tawassut']},p:[616,633,641,642,644,656]},
   TayseerWarshAsbhany:{t:'warsh',q:'من طريق الأصبهاني، من المصباح',w:'قصر المنفصل',ok:{munfasil:['qasr']},p:[616,633,640,0,0,652]},
-  TayseerKathir:{t:'bazzi',m:'qunbul',q:'من طريق الشاطبية',w:'قصر المنفصل وصلة ميم الجمع',ok:{},p:[616,633,640,641,642,0]},
+  TayseerKathir:{t:'bazzi',m:'qunbul',q:'من طريق الشاطبية',w:'قصر المنفصل وصلة ميم الجمع',ok:{},p:[617,633,640,641,642,654]},
   TayseerDoryBasry:{t:'duri_abi_amr',q:'من طريق الشاطبية',w:'توسط المنفصل',ok:{munfasil:['tawassut']},p:[617,634,641,642,643,0]},
   TayseerSosy:{t:'susi',q:'من طريق الشاطبية',w:'قصر المنفصل',ok:{munfasil:['qasr']},p:[616,634,641,642,643,0]},
   TayseerHesham:{t:'hisham',q:'من طريق الشاطبية',w:'توسط المنفصل',ok:{munfasil:['tawassut']},p:[616,637,644,645,646,0]},
@@ -65,7 +65,8 @@ const TRIED=new Set(), wants=k=>!!T[k]&&!TRIED.has(k)&&!(SV[k]&&SV[k].v===2);
 async function leafNo(doc,r){ if(typeof r==='number') return r+1; if(!r||r.num==null) return 0; if(doc.leaves) return doc.leaves.indexOf(r.num)+1; if(!doc._ap) doc._ap=(async()=>{ const m=new Map(); for(let n=609;n<=doc.numPages;n++){ const g=await doc.getPage(n); if(g.ref) m.set(g.ref.num,n); } return m; })(); return (await doc._ap).get(r.num)||0; }
 async function learn(k,doc){ try{ if(!doc||!wants(k)) return false; TRIED.add(k); const O=await doc.getOutline(); if(!O) return false; const P=[]; let base=0;
     const pg=async o=>{ try{ let d=o.dest; if(typeof d==='string') d=await doc.getDestination(d); return d?await leafNo(doc,d[0]):0; }catch(e){ return 0; } };
-    const ap=O.find(o=>/الملحق/.test(bare(o.title))), L=ap&&ap.items&&ap.items.length?ap.items:O; if(ap) base=await pg(ap);
+    const kids=o=>o.items||[], has=o=>kids(o).some(x=>/اصطلاحات الضبط/.test(bare(x.title))), ap=O.find(has), L=ap?kids(ap):O.concat(O.flatMap(kids));   // (the appendix by what it holds: its own name differs from file to file, «الملحق التعريفي للمصحف», «التعريف بالمصحف»; seen Dec 31 in four real files)
+    if(ap) base=await pg(ap);
     for(const o of L){ const n=await pg(o); if(n>604) P.push([n,(KIND.find(x=>x[1].test(bare(o.title)))||['x'])[0]]); }
     P.sort((a,b)=>a[0]-b[0]); const sg=P.find(x=>x[1]==='signs'); if(!sg) return false; const end=n=>{ const y=P.find(x=>x[0]>n); return y?y[0]-1:n; }, out=HEAD(), first=base||P[0][0], lim=(a,m)=>Math.min(end(a),a+m-1);
     const is=P.find(x=>x[1]==='isnad'); if(first&&(!is||first<is[0])) out.push([first,'intro']); if(is) out.push(...run(is[0],lim(is[0],14),'isnad')); out.push(...run(sg[0],lim(sg[0],16),'signs'));
