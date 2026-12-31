@@ -1,0 +1,40 @@
+00:35:14 android 16 versionName=134.0.6998.135 MemTotal:        4008624 kB
+00:35:18 Performing Streamed Install
+Success
+00:35:45 opened 8912 Chrome/134 app 39 mem 4 411x841@2.625 sw static-v1
+00:35:58 page 46
+00:35:58 === download
+00:36:02 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":1600,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":4,"gap":2317,"calls":2,"c":[[46,141,"null"],[46,136,"null"]]}
+00:40:42 saved after -1
+00:41:42 shown -1
+00:41:42 --- download 343.9 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":4,"gap":1167,"calls":2,"c":[[46,141,"null"],[46,136,"null"]]} mem github.ahmedelshewi.musahhih 231, 0 499 logs 
+00:41:43 total 0
+00:41:43 === spoil
+00:41:44 ERR cp: bad '/sdcard/Android/data/io.github.ahmedelshewi.musahhih/files/lib/tay_TayseerAsem.pdf': No such file or directory
+chmod: /sdcard/Android/data/io.github.ahmedelshewi.musahhih/files/lib/tay_Taysee
+00:41:55 --- spoil 11.7 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","gap":0,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 279, 0 509 logs 
+00:41:56 === upgrade
+00:41:58 before [{"static-v1":1383,"pages-v1":2,"rec-times":0,"media-v1":3,"shell-v1004":5},["riwpage.js?v=25","pageturn.js?v=9","jadid.js?v=2"],"shell-v1005"]
+00:41:58 published shell-v1005 0
+00:42:19 page  {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":0,"gap":150,"calls":0,"c":[]}
+00:42:44 [{"static-v1":1385,"pages-v1":2,"rec-times":0,"media-v1":5,"shell-v1004":6,"shell-v1005":5},["riwpage.js?v=25","pageturn.js?v=9","jadid.js?v=2"],"shell-v1005"] {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":0,"gap":33,"calls":0,"c":[]}
+00:43:06 page  {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":2,"gap":117,"calls":1,"c":[[46,44,"null"]]}
+00:43:32 [{"static-v1":1385,"pages-v1":2,"rec-times":0,"media-v1":5,"shell-v1005":5},["riwpage.js?v=25","pageturn.js?v=9","jadid.js?v=2"],"shell-v1005"] {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":2,"gap":17,"calls":1,"c":[[46,44,"null"]]}
+00:43:53 page  {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":2,"gap":117,"calls":1,"c":[[46,28,"null"]]}
+00:44:18 [{"static-v1":1388,"pages-v1":2,"rec-times":0,"media-v1":5,"shell-v1005":6,"shell-v1006":5},["riwpage.js?v=25","pageturn.js?v=9","jadid.js?v=2"],"shell-v1006"] {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":2,"gap":100,"calls":1,"c":[[46,28,"null"]]}
+00:44:39 page  {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":0,"gap":150,"calls":0,"c":[]}
+00:45:04 [{"static-v1":1385,"pages-v1":2,"rec-times":0,"media-v1":5,"shell-v1006":6},["riwpage.js?v=25","pageturn.js?v=9","jadid.js?v=2"],"shell-v1006"] {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":0,"gap":17,"calls":0,"c":[]}
+00:45:05 --- upgrade 188.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":0,"gap":17,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 247, 0 609 logs 
+00:45:06 crash 
+00:45:06 lmk 12-31 00:40:43.123   235   235 I lowmemorykiller: closing lmkd data connection
+12-31 00:40:43.367     0     0 I init    : Service 'exec 22 (/system/bin/lmkd --reinit)' (pid 5479) exited with status 0 oneshot service took 0.065000 seconds in background
+12-31 00:40:43.371     0     0 I init    : Sending SIGKILL to service 'exec 22 (/system/bin/lmkd --reinit)' (pid 5479) process group...
+12-31 00:41:44.563  5568  5589 E chromium: [1231/004144.443981:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 00:42:05.886  5730  5751 E chromium: [1231/004205.214889:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 00:42:06.086  5730  5779 E chromium: [ERROR:simple_backend_impl.cc(758)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js
+12-31 00:42:06.087  5730  5780 E chromium: [ERROR:disk_cache.cc(216)] Unable to create cache
+12-31 00:42:52.331  5879  5898 E chromium: [1231/004252.314268:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 00:42:52.631  5879  5905 E chromium: [ERROR:simple_version_upgrade.cc(156)] Failed to write a new fake index.
+12-31 00:42:52.631  5879  5910 E chromium: [ERROR:simple_version_upgrade.cc(156)] Failed to write a new fake index.
+12-31 00:43:40.074  6022  6044 E chromium: [ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 00:44:25.981  6164  6186 E chromium: [ERROR:variations
