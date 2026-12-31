@@ -1,0 +1,4 @@
+husary-hafs:11 3303 0.029
+basit-hafs:87 106 0.005
+abdulkareem-asbahani:91 75 0.002
+suwaid-hafs:93 76 0.012

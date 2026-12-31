@@ -1,0 +1,3 @@
+basit-warsh:11 3112 0.042
+aldosary-warsh:87 113 0.018
+yassin-warsh:96 99 0.082
