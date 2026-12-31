@@ -1,0 +1,34 @@
+engine 1494
+  ok   listening 
+  ok   a touch on the line opens the panel 
+  ok   a touch closes it 
+{"t":3.8,"now":"-|-","top":0,"line":null,"page":562}
+{"t":20.3,"now":"-|انتبه: يشبه ما في سورة التغابن، الآية ١","top":0,"line":171,"page":562}
+{"e":"offer","k":"67:1","o":"64:1","last":"67:2/2","done":3,"sel":"67:2","early":false}
+{"t":26.3,"now":"يشبهه سورة التغابن ١|-","top":589,"line":216,"page":562}
+{"e":"offer","k":"67:1","o":"5:120","last":"67:2/2","done":3,"sel":"67:2","early":false}
+{"t":29.8,"now":"يشبهه سورة التغابن ١|انتبه: يشبه ما في سورة هود، الآية ٧","top":589,"line":216,"page":562}
+{"e":"offer","k":"67:2","o":"11:7","last":"67:2/10","done":11,"sel":"67:2","early":false}
+{"t":34.8,"now":"يشبهه سورة المائدة ١٢٠|-","top":562,"line":216,"page":562}
+{"e":"OVER","line":572,"top":562}
+{"e":"OVER","line":572,"top":562}
+{"e":"OVER","line":572,"top":562}
+{"t":39.8,"now":"-|في هود ٧: وَلَئِن قُلۡتَ إِنَّكُم","top":0,"line":572,"page":562}
+{"t":45.8,"now":"-|انتبه: يشبه ما في سورة الأعراف، الآية ٧١","top":0,"line":572,"page":562}
+{"e":"offer","k":"67:9","o":"7:71","last":"67:9/12","done":13,"sel":"67:9","early":false}
+{"t":50.5,"now":"-|-","top":0,"line":572,"page":562}
+{"t":51.8,"now":"-|انتبه: يشبه ما في سورة يس، الآية ٤٧","top":0,"line":616,"page":562}
+{"e":"offer","k":"67:9","o":"36:47","last":"67:10/1","done":2,"sel":"67:10","early":false}
+{"t":59,"now":"-|في الأعراف ٧١: بِهَا مِن سُلۡطَٰنࣲ","top":0,"line":616,"page":562}
+{"t":72.5,"now":"يشبهه سورة الأعراف ٧١|-","top":519,"line":661,"page":562}
+{"e":"OVER","line":661,"top":519}
+{"e":"OVER","line":661,"top":519}
+{"t":73,"now":"-|-","top":0,"line":661,"page":562}
+{"t":73.3,"now":"-|في يس ٤٧: مُّبِينࣲ وَيَقُولُونَ مَتَىٰ","top":0,"line":661,"page":562}
+  ok   places offered 5
+  ok   never before he said the words []
+  FAIL never on the line he reads (looks, of 4 a second) 5
+  ok   it opened 
+  ok   gone when he stops 
+errors none
+FAILED: 1
