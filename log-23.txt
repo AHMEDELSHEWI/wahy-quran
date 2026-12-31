@@ -1,0 +1,2 @@
+basit-warsh:88 148 0.030
+saber-warsh:87 130 0.018

@@ -1,0 +1,2 @@
+aldosary-warsh:88 148 0.029
+husary-warsh:87 155 0.025
