@@ -1,0 +1,21 @@
+
+=== warsh 1 s
+  ok   no word from the sheikh on five breaths 0
+  stopped inside 67:3 after word 4: {"stop":54636,"prompt":1721,"sound":1721,"q":1720,"ai":"67:3","w":3}
+  ok   at the word after {"stop":54636,"prompt":1721,"sound":1721,"q":1720,"ai":"67:3","w":3}
+  stopped at the end of 67:3: {"stop":75636,"prompt":2120,"sound":2121,"q":2094,"ai":"67:4","w":0}
+  ok   67:4 is said {"stop":75636,"prompt":2120,"sound":2121,"q":2094,"ai":"67:4","w":0}
+breaths [[1,1.11,2000],[0,1.16,1624],[1,1.12,2000],[0,1.27,1778]] rate 0.03897471402285178 kept {"all":false,"fix":false,"step":1,"times":1,"hide":true,"two":1,"sec":1,"bi":[0.6,0.8,0.7,0.6],"be":[0.8,0.9,0.7,0.8]}
+TRACE 13067 ME starts gap=0 | 17402 ME stops k=67:1 b=4 | 18309 ME starts gap=906 | 26002 ME stops k=67:1 | 26985 got ai=5242 w=0 ms=1 | 27105 ME starts gap=1103 | 27116 breath k=1 w=2000 g=1.11 | 31236 ME stops k=67:2 b=3 | 32138 ME starts gap=903 | 42865 got ai=5242 w=8 ms=0 | 43636 breath k=0 w=1624 g=1.16 | 48402 ME stops k=67:2 | 49526 ME starts gap=1124 | 49526 breath k=1 w=2000 g=1.12 | 54636 ME stops k=67:3 b=3 | 55056 got ai=5243 w=3 ms=0 | 56357 prompt ai=5243 w=3 q=1720 | 56357 sound  | 60937 said  | 61440 ME starts gap=6804 | 68056 got ai=5243 w=11 ms=0 | 68877 breath k=0 w=1778 g=1.27 | 75636 ME stops k=67:3 | 76589 got ai=5244 w=0 ms=0 | 77756 prompt ai=5244 w=0 q=2094 | 77757 sound 
+  ok   no word on long breaths he is known for [["breath",0,1.4,null,1960],["breath",1,1.56,null,2184],["breath",0,1.16,null,1960]]
+
+=== warsh 1.5 s
+  ok   no word from the sheikh on five breaths 0
+  stopped inside 67:3 after word 4: {"stop":51314,"prompt":1721,"sound":1721,"q":1720,"ai":"67:3","w":3}
+  ok   at the word after {"stop":51314,"prompt":1721,"sound":1721,"q":1720,"ai":"67:3","w":3}
+  stopped at the end of 67:3: {"stop":72314,"prompt":2621,"sound":2621,"q":2595,"ai":"67:4","w":0}
+  ok   67:4 is said {"stop":72314,"prompt":2621,"sound":2621,"q":2595,"ai":"67:4","w":0}
+breaths [[0,0.93,1500],[1,1.13,2500],[0,1.16,1624],[1,1.12,2500],[0,1.28,1792]] rate 0.041052400012938764 kept {"all":false,"fix":false,"step":1,"times":1,"hide":true,"two":1,"sec":1.5,"bi":[0.6,0.8,0.7,0.6],"be":[0.8,0.9,0.7,0.8]}
+TRACE 9768 ME starts gap=0 | 14077 ME stops k=67:1 b=4 | 14735 got ai=5241 w=5 ms=0 | 14979 ME starts gap=903 | 15002 breath k=0 w=1500 g=0.93 | 22676 ME stops k=67:1 | 23541 got ai=5242 w=0 ms=0 | 23779 ME starts gap=1102 | 23802 breath k=1 w=2500 g=1.13 | 27914 ME stops k=67:2 b=3 | 28817 ME starts gap=903 | 39535 got ai=5242 w=8 ms=0 | 40314 breath k=0 w=1624 g=1.16 | 45076 ME stops k=67:2 | 46041 got ai=5243 w=0 ms=1 | 46179 ME starts gap=1103 | 46201 breath k=1 w=2500 g=1.12 | 51314 ME stops k=67:3 b=3 | 51735 got ai=5243 w=3 ms=0 | 53035 prompt ai=5243 w=3 q=1720 | 53035 sound  | 57615 said  | 58138 ME starts gap=6823 | 58335 got ai=5243 w=4 ms=0 | 64735 got ai=5243 w=11 ms=0 | 65554 breath k=0 w=1792 g=1.28 | 72314 ME stops k=67:3 | 73263 got ai=5244 w=0 ms=0 | 74935 prompt ai=5244 w=0 q=2595 | 74935 sound 
+  ok   no word on long breaths he is known for [["breath",0,1.4,null,1960],["breath",1,1.56,null,2500],["breath",0,1.16,null,1960]]
+FAILED: 0
