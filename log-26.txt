@@ -1,0 +1,3 @@
+minshawi-hafs:88 154 0.047
+husary-hafs:93 94 0.009
+minshawi-hafs:104 54 0.000
