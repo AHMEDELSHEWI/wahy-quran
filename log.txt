@@ -1,0 +1,94 @@
+04:06:31 android 16 versionName=134.0.6998.135 MemTotal:        4008624 kB
+04:06:33 Performing Streamed Install
+Success
+04:07:02 opened 9118 Chrome/134 app 41 mem 4 411x841@2.625 sw static-v1
+04:07:18 page 46
+04:07:18 === download
+04:07:23 {"p":46,"v":"imgriw","r":"qalun","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قالون عن نافع) يُنزَّل الآن من موقع ناشره (٨٢ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإلغاء التنز","renders":3,"gap":2817,"calls":2,"c":[[46,334,"null"],[46,308,"null"]]}
+04:07:55 saved after 32205
+04:07:59 shown 3523
+04:07:59 --- download 40.1 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":617,"calls":3,"c":[[46,334,"null"],[46,308,"null"],[46,2201,"ok"]]} mem github.ahmedelshewi.musahhih 253, 0 695 logs 
+04:08:01 total 84272
+-rwxrws--- 1 u0_a226 ext_data_rw 86290129 2026-12-31 04:07 tay_TayseerKaloon.pdf
+04:08:01 === turns-slow
+04:08:02 turn 651
+04:08:04 turn 584
+04:08:06 turn 632
+04:08:07 turn 808
+04:08:09 turn 599
+04:08:11 turn 1160
+04:08:12 --- turns-slow 11.1 s {"p":52,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":10,"gap":550,"calls":9,"c":[[47,26,"ok"],[48,17,"ok"],[49,21,"ok"],[50,510,"ok"],[51,525,"ok"],[52,607,"ok"]]} mem github.ahmedelshewi.musahhih 255, 0 633 logs 
+04:08:13 === turns-fast
+04:08:19 now {"p":56,"v":"imgriw","r":"qalun","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":24,"gap":300,"calls":23,"c":[[61,466,"ERR left"],[60,585,"ERR left"],[59,451,"ERR left"],[58,410,"ERR left"],[57,350,"ERR left"],[56]]} github.ahmedelshewi.musahhih 266, 0 768
+04:08:20 settled 888
+04:08:20 --- turns-fast 6.9 s {"p":56,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":24,"gap":217,"calls":23,"c":[[61,466,"ERR left"],[60,585,"ERR left"],[59,451,"ERR left"],[58,410,"ERR left"],[57,350,"ERR left"],[56,861,"ok"]]} mem github.ahmedelshewi.musahhih 270, 0 717 logs 
+04:08:21 === air
+04:09:14 air-same warsh -1 {"p":56,"v":"imgriw","r":"warsh","seen":false,"w":null,"tay":"","load":"","miss":"لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.\nأعد المحاولة","bar":"لم يكتمل تنزيل مصحف التيسير (ورش عن نافع من طريق الأزرق): لا اتصال بالإنترنت الآن. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف ا","renders":27,"gap":400,"calls":25,"c":[[59,451,"ERR left"],[58,410,"ERR left"],[57,350,"ERR left"],[56,861,"ok"],[56,22,"null"],[56,20,"null"]]}
+04:09:14    {"st":{"s":"none"},"app":"41","on":false,"small":"٨٨ ميغابايت","r":[404,"0",null,null,null],"r0-":[404,"0",null,null,null],"r40":"TypeError: Failed to fetch","cdn":[],"q":[98,4864]}
+04:09:15 air-same qalun 124 {"p":56,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":29,"gap":267,"calls":27,"c":[[57,350,"ERR left"],[56,861,"ok"],[56,22,"null"],[56,20,"null"],[56,10,"ok"],[56,9,"ok"]]}
+04:09:15    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 86290129",null,2048,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/86290129",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/86290129",1024,"\u0019¼*4"],"cdn":[],"q":[98,4864]}
+04:10:00 air-same shuba -1 {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.\nأعد المحاولة","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): لا اتصال بالإنترنت الآن. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ","renders":32,"gap":367,"calls":29,"c":[[56,22,"null"],[56,20,"null"],[56,10,"ok"],[56,9,"ok"],[56,16,"null"],[56,16,"null"]]}
+04:10:01    {"st":{"s":"none"},"app":"41","on":false,"small":"٨١ ميغابايت","r":[404,"0",null,null,null],"r0-":[404,"0",null,null,null],"r40":"TypeError: Failed to fetch","cdn":[],"q":[98,4864]}
+04:10:55 open -1 {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.\nأعد المحاولة","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): لا اتصال بالإنترنت الآن. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ","renders":0,"gap":167,"calls":0,"c":[]}
+04:11:40 air-new warsh -1 {"p":56,"v":"imgriw","r":"warsh","seen":false,"w":null,"tay":"","load":"","miss":"لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.\nأعد المحاولة","bar":"لم يكتمل تنزيل مصحف التيسير (ورش عن نافع من طريق الأزرق): لا اتصال بالإنترنت الآن. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف ا","renders":3,"gap":367,"calls":2,"c":[[56,13,"null"],[56,12,"null"]]}
+04:11:41    {"st":{"s":"none"},"app":"41","on":false,"small":"٨٨ ميغابايت","r":[404,"0",null,null,null],"r0-":[404,"0",null,null,null],"r40":"TypeError: Failed to fetch","cdn":[],"q":[98,4864]}
+04:11:41 air-new qalun 115 {"p":56,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":400,"calls":4,"c":[[56,13,"null"],[56,12,"null"],[56,18,"ok"],[56,14,"ok"]]}
+04:11:41    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 86290129",null,4096,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/86290129",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/86290129",1024,"\u0019¼*4"],"cdn":[],"q":[98,4864]}
+04:12:27 air-new shuba -1 {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.\nأعد المحاولة","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): لا اتصال بالإنترنت الآن. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ","renders":7,"gap":717,"calls":4,"c":[[56,13,"null"],[56,12,"null"],[56,18,"ok"],[56,14,"ok"]]}
+04:12:27    {"st":{"s":"none"},"app":"41","on":false,"small":"٨١ ميغابايت","r":[404,"0",null,null,null],"r0-":[404,"0",null,null,null],"r40":"TypeError: Failed to fetch","cdn":[],"q":[98,4864]}
+04:12:27 --- air 246.2 s {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.\nأعد المحاولة","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): لا اتصال بالإنترنت الآن. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ","renders":7,"gap":17,"calls":4,"c":[[56,13,"null"],[56,12,"null"],[56,18,"ok"],[56,14,"ok"]]} mem github.ahmedelshewi.musahhih 260, 0 512 logs EXC TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0 | EXC TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+04:12:28 === fast
+TayseerAsem OLD 
+ERR 
+TayseerAsem NEW 
+ERR 
+TayseerWarsh OLD 
+ERR 
+TayseerWarsh NEW 
+ERR 
+TayseerKaloon OLD 
+tail null null ms 0 req 0 MB 0
+open ms 1100 pages 723 req 757 MB 49.59
+page 1 0,0,540,720 ref 98072 ops 186 [[19],[0,0.00018311,540,720],[0,0.00018311,540,720.00018311] ms 76 req 2 MB 0.13
+page 46 0,0,619.5,704.25 ref 99000 ops 3891 {"0":246,"1":249,"2":252} ms 151 req 5 MB 0.33
+page 156 0,0,619.5,704.25 ref 101039 ops 3864 {"0":246,"1":249,"2":252} ms 68 req 1 MB 0.07
+page 157 0,0,619.5,704.25 ref 101057 ops 3927 {"0":246,"1":249,"2":252} ms 53 req 1 MB 0.07
+page 604 0,0,619.5,704.25 ref 109290 ops 4056 {"0":246,"1":249,"2":252} ms 48 req 1 MB 0.07
+W Warning: TT: undefined function: 32
+W Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+page 723 0,0,619.5,704.25 ref 116236 ops 3859 {"0":246,"1":249,"2":252} ms 74 req 3 MB 0.26
+TayseerKaloon NEW 
+tail 882802 723 ms 21 req 6 MB 2.458703
+open ms 109 pages 723 req 5 MB 0.31
+page 1 0,0,540,720 ref 98072 ops 186 [[19],[0,0.00018311,540,720],[0,0.00018311,540,720.00018311] ms 84 req 2 MB 0.20
+page 46 0,0,619.5,704.25 ref 99000 ops 3891 {"0":246,"1":249,"2":252} ms 178 req 7 MB 0.52
+page 156 0,0,619.5,704.25 ref 101039 ops 3864 {"0":246,"1":249,"2":252} ms 64 req 4 MB 0.26
+page 157 0,0,619.5,704.25 ref 101057 ops 3927 {"0":246,"1":249,"2":252} ms 43 req 3 MB 0.20
+page 604 0,0,619.5,704.25 ref 109290 ops 4056 {"0":246,"1":249,"2":252} ms 48 req 3 MB 0.20
+W Warning: TT: undefined function: 32
+W Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+page 723 0,0,619.5,704.25 ref 116236 ops 3859 {"0":246,"1":249,"2":252} ms 72 req 5 MB 0.46
+04:12:31 --- fast 3.0 s {"p":56,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.\nأعد المحاولة","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): لا اتصال بالإنترنت الآن. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ","renders":7,"gap":17,"calls":4,"c":[[56,13,"null"],[56,12,"null"],[56,18,"ok"],[56,14,"ok"]]} mem github.ahmedelshewi.musahhih 260, 0 512 logs 
+04:12:31 === ahead
+04:13:35 next -1
+04:14:39 next -1
+04:15:43 next -1
+04:16:47 next -1
+04:17:50 next -1
+04:18:54 next -1
+04:19:58 next -1
+04:21:02 next -1
+04:21:02 --- ahead 511.4 s {"p":64,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"لا يوجد اتصال، وهذه الصفحة لم تُحفظ على جهازك بعد.\nأعد المحاولة","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): لا اتصال بالإنترنت الآن. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ","renders":15,"gap":267,"calls":4,"c":[[56,13,"null"],[56,12,"null"],[56,18,"ok"],[56,14,"ok"]]} mem github.ahmedelshewi.musahhih 262, 0 515 logs 
+04:21:03 crash 
+04:21:03 lmk 12-31 04:11:47.321     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-31 04:11:47.323     0     0 I init    : starting service 'exec 22 (/system/bin/lmkd --reinit)'...
+12-31 04:11:47.341     0     0 I init    : ... started service 'exec 22 (/system/bin/lmkd --reinit)' has pid 5932
+12-31 04:11:47.198   237   237 I lowmemorykiller: lmkd data connection established
+12-31 04:11:47.232   237   237 I lowmemorykiller: Wakeup counter is reset from 0 to 0
+12-31 04:11:47.232   237   237 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 04:11:47.232   237   237 I lowmemorykiller: Properties reinitilized
+12-31 04:11:47.233  5932  5932 I lowmemorykiller: lmkd updated properties successfully
+12-31 04:11:47.233   237   237 I lowmemorykiller: lmkd data connection dropped
+12-31 04:11:47.233   237   237 I lowmemorykiller: closing lmkd data connection
+12-31 04:11:47.388     0     0 I init    : Service 'exec 22 (/system/bin/lmkd --reinit)' (pid 5932) exited with status 0 oneshot service took 0.062000 seconds in background
+12-31 04:11:47.391     0     0 I init    : Sending SIGKILL to service 'exec 22 (/system/bin/lmkd --reinit)' (pid 5932) process group...
