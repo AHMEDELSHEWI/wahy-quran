@@ -1,0 +1,9 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+03:57 ===== dam 360x640 ready -1
+CRASH Error: ReferenceError: EdsOpen is not defined
+    at <anonymous>:1:19
+    at <anonymous>:1:39 in EdsOpen()
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fixed-lab/lib.js:21:187)
+    at async /home/runner/work/wahy-quran/wahy-quran/fixed-lab/fixed.js:12:21
+exit 1
