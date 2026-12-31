@@ -1,0 +1,37 @@
+00:26:37 android 14 versionName=113.0.5672.136 MemTotal:        4016108 kB
+00:26:39 Performing Streamed Install
+Success
+00:26:56 older page, loaded again
+00:27:11 opened 6808 Chrome/113 app 39 mem 4 412x842@2.625 sw static-v1
+00:27:22 older page, loaded again
+00:27:26 page 46
+00:27:26 === download
+00:27:29 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":1600,"tay":"","load":"","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":1450,"calls":2,"c":[[46,182,"null"],[46,184,"null"]]}
+00:27:48 saved after 19295
+00:27:56 shown 7534
+00:27:56 --- download 29.9 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":933,"calls":3,"c":[[46,182,"null"],[46,184,"null"],[46,7116,"ok"]]} mem github.ahmedelshewi.musahhih 240, 0 833 logs 
+00:27:57 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 00:27 tay_TayseerAsem.pdf
+00:27:57 === noreader
+00:28:08 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: يلزم الاتصال بالإنترنت مرة واحدة ليُحضَر عارض الملفات. تُعرض الآن صفحة مصحف الشيخ ضمر","renders":10,"gap":867,"calls":6,"c":[[46,182,"null"],[46,184,"null"],[46,7116,"ok"],[46,135,"ERR Failed to fetch dynamically imported module"],[46,132,"ERR Failed to fetch dynamically imported module"],[46,13,"ERR Failed to fetch dynamically imported module"]]}
+00:28:08 --- noreader 10.3 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: يلزم الاتصال بالإنترنت مرة واحدة ليُحضَر عارض الملفات. تُعرض الآن صفحة مصحف الشيخ ضمر","renders":10,"gap":17,"calls":6,"c":[[46,182,"null"],[46,184,"null"],[46,7116,"ok"],[46,135,"ERR Failed to fetch dynamically imported module"],[46,132,"ERR Failed to fetch dynamically imported module"],[46,13,"ERR Failed to fetch dynamically imported module"]]} mem github.ahmedelshewi.musahhih 241, 0 740 logs WARNING taysir TayseerAsem Failed to fetch dynamically imported module | WARNING taysir TayseerAsem Failed to fetch dynamically imported module
+00:28:09 === hang
+00:28:21 تأخَّر وصول الصفحة، وما زال البرنامج يُحضرها.
+أعد المحاولة
+اعرض مصحف الشيخ ضمرة
+00:29:31 after 80 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: طال فتحه أكثر مما ينبغي. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاعرض مصحف الشي","renders":16,"gap":483,"calls":10,"c":[[46,132,"ERR Failed to fetch dynamically imported module"],[46,13,"ERR Failed to fetch dynamically imported module"],[46,35023,"ERR late"],[46,33960,"ERR late"],[46,33947,"ERR late"],[46,35004,"ERR late"]]}
+00:29:42 other mushaf 47 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"","renders":18,"gap":83,"calls":11,"c":[[46,13,"ERR Failed to fetch dynamically imported module"],[46,35023,"ERR late"],[46,33960,"ERR late"],[46,33947,"ERR late"],[46,35004,"ERR late"],[46]]}
+00:29:42 --- hang 93.3 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"","renders":18,"gap":17,"calls":11,"c":[[46,13,"ERR Failed to fetch dynamically imported module"],[46,35023,"ERR late"],[46,33960,"ERR late"],[46,33947,"ERR late"],[46,35004,"ERR late"],[46]]} mem github.ahmedelshewi.musahhih 239, 0 571 logs WARNING taysir TayseerAsem late | WARNING taysir TayseerAsem late
+00:29:43 crash 
+00:29:43 lmk 12-31 00:27:17.816     0     0 I init    : starting service 'exec 23 (/system/bin/lmkd --reinit)'...
+12-31 00:27:17.833     0     0 I init    : ... started service 'exec 23 (/system/bin/lmkd --reinit)' has pid 5349
+12-31 00:27:17.644   153   153 I lowmemorykiller: lmkd data connection established
+12-31 00:27:17.758   153   153 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 00:27:17.758   153   153 I lowmemorykiller: Properties reinitilized
+12-31 00:27:17.758  5349  5349 I lowmemorykiller: lmkd updated properties successfully
+12-31 00:27:17.758   153   153 I lowmemorykiller: lmkd data connection dropped
+12-31 00:27:17.758   153   153 I lowmemorykiller: closing lmkd data connection
+12-31 00:27:17.964     0     0 I init    : Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 5349) exited with status 0 oneshot service took 0.131000 seconds in background
+12-31 00:27:17.972     0     0 I init    : Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 5349) process group...
+12-31 00:27:28.900   547  2263 I ActivityManager: Process com.google.android.gms (pid 1587) has died: fg  BTOP
+12-31 00:27:28.928   547  1930 I ActivityManager: Process com.google.android.gms.persistent (pid 1508) has died: fg  BTOP
