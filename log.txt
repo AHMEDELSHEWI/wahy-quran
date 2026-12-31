@@ -1,0 +1,40 @@
+01:18:55 Performing Streamed Install
+Success 39
+
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermissionInternal(PermissionManagerService.java:1451)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:1410)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:2287)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:249)
+	at android.os.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:98)
+	at android.os.ShellCommand.exec(ShellCommand.java:44)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21646)
+	at android.os.Binder.shellCommand(Binder.java:929)
+	at android.os.Binder.onTransact(Binder.java:813)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4603)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4305)
+	at android.os.Binder.execTransactInternal(Binder.java:1159)
+	at android.os.Binder.execTransact(Binder.java:1123)
+01:19:53 
+01:19:54 Performing Streamed Install
+Success 41
+01:19:54 vibrate android.permission.VIBRATE
+      android.permission.VIBRATE: granted=true
+No shell command implementation.
+01:20:22 
+01:20:27 |||||||||Welcome to Chrome||||By using Chrome, you agree to the Google Terms of Service, and the Google Chrome and Chrome OS Additional Terms of Service.|Help make Chrome better by sending usage statistics and crash reports to Google.|Accept &amp; continue||
+01:20:29 no /^(الأدوات|الإعدادات|أدوات|المزيد)/
+01:20:31 no /^عند الخطأ/
+01:20:33 |||||||||Welcome to Chrome||||By using Chrome, you agree to the Google Terms of Service, and the Google Chrome and Chrome OS Additional Terms of Service.|Help make Chrome better by sending usage statistics and crash reports to Google.|Accept &amp; continue||
+Can't find service: vibrator_manager
+01:20:33 before  || 
+01:20:35 no /اهتزاز الهاتف/
+01:20:37 no /اهتزاز الهاتف/
+Can't find service: vibrator_manager
+01:20:37 after  || 
+01:20:37 ringer Ringer mode: 
+- ringer mode affected streams = 0x1a6 (STREAM_SYSTEM,STREAM_RING,STREAM_NOTIFICATION,STREAM_SYSTEM_ENFORCED,STREAM_DTMF)
+- ringer mode muted streams = 0x0
+01:20:37 version 41
+01:20:37 crashes none
