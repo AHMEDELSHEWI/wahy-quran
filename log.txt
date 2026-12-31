@@ -1,0 +1,3 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+47:21 now no edition opened, the same time later: memory MB, heap MB [270,25.9] [289,62.4]
