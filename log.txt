@@ -1,0 +1,9 @@
+old kept after 2846 shell-v1025
+from shell-v1025
+ok   new kept after 80 "shell-v1026"
+ok   page kept 
+ok   strip fits ["الجديد: أُضيف كتاب «صلاح الأمة في علو الهمة» مصوّرًا، وتُفتح صفحته من عند كل وقفة منه.",40,384]
+strip: 
+ok   without internet 130 ["التدبر اللغوي، د. فاضل السامرائي\nلماذا ﴿ٱلنَّجۡدَيۡنِ﴾ لا «السبيلين»؟\nالنجد هو الطريق العالي المرتفع، وفي سلوكه صعود ومش","تدبر م. فاضل سليمان\nلماذا سُمّي الطريقان نجدين؟\nالنجد طريق مرتفع على جبل، وفي التسمية إشارة إلى الصعوبة. فطريق الخير فيه","تدبر الشيخ سيد العفاني\nطريقان كلاهما مرتفع\nالنجد المكان العالي، والنجدان طريق الخير وطريق الشر، وكلاهما وعر. فالخير صعب "]
+errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8098/musahhih/') with script ('http://127.0.0.1:8098/musahhih/sw.js'): An unknown error occurred when fetching the script.
+FAILED: 0
