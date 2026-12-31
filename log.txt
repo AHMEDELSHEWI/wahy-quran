@@ -1,0 +1,65 @@
+06:17:57 android 16 STAND-IN FILES TayseerKathir
+06:18:01 amed Install
+Success
+06:18:27 opened 13820 Chrome/134 app 41 411x841 static-v1
+06:18:27 go function
+06:18:39 version static-v1
+06:18:39 
+06:18:39 total 260
+-rw-rw-rw- 1 root ext_data_rw 262046 2026-12-31 06:17 tay_TayseerKathir.pdf
+06:18:39 ===== bazzi TayseerKathir
+06:18:43 file saved 0 s
+06:18:44 first page shown 1214
+06:18:48 outline learnt 4264
+06:18:49 pages 732 quick true front 1:cover 2:series 3:basm 4:title 619:intro 620:isnad 621:isnad 637:signs 638:signs 639:signs 640:signs 641:signs 642:signs 643:signs 644:signs 645:awjuh 646:awjuh 658:waqf learnt true
+06:18:51 ok   bazzi page 1 [932,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,84,409,652 line 2,652,409,693 slider 56,802,395,832"]
+06:18:55 ok   bazzi page 2 [1005,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,84,409,652 line 2,652,409,693 slider 56,802,395,832"]
+06:18:58 ok   bazzi page 50 [1221,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,84,409,652 line 2,652,409,693 slider 56,802,395,832"]
+06:19:02 ok   bazzi page 156 [397,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,84,409,652 line 2,652,409,693 slider 56,802,395,832"]
+06:19:02   width without the line [407.4285888671875,"0.7172274390150731"] undefined 407.4285888671875
+06:19:05 ok   bazzi page 300 [250,"black 0","cap مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل.","pic 2,84,409,652 line 2,652,409,693 slider 56,802,395,832"]
+06:19:11 ok   qunbul page 156 [352,"black 0","cap مصحف التيسير، قراءة ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. / المتن رواية البزي. أما رواية قنبل فلا يوجد لها مصحف مستقل، وهي في هامش هذا المصحف.","pic 2,75,409,643 line 2,643,409,702 slider 56,802,395,832"]
+06:19:11   width without the line [407.4285888671875,"0.7172274390150731"] undefined 407.4285888671875
+06:20:02 leaves back from al-Fatiha 
+  658:waqf 1331ms b0 ink9 «علامات الوقف»
+  646:awjuh 407ms b0 ink9 «الأوجه المقدَّمة»
+  645:awjuh 190ms b0 ink9 «الأوجه المقدَّمة»
+  644:signs 184ms b0 ink9 «طريقة العلامات والألوان»
+  643:signs 382ms b0 ink9 «طريقة العلامات والألوان»
+  642:signs 220ms b0 ink9 «طريقة العلامات والألوان»
+  641:signs 241ms b0 ink9 «طريقة العلامات والألوان»
+  640:signs 164ms b0 ink9 «طريقة العلامات والألوان»
+  639:signs 452ms b0 ink9 «طريقة العلامات والألوان»
+  638:signs 227ms b0 ink9 «طريقة العلامات والألوان»
+  637:signs 566ms b0 ink9 «طريقة العلامات والألوان»
+  621:isnad 139ms b0 ink9 «إسناد القراءة وطريقها»
+  620:isnad 457ms b0 ink9 «إسناد القراءة وطريقها»
+  619:intro 177ms b0 ink9 «المقدمة»
+  4:title 431ms b0 ink8 «صفحة العنوان»
+  3:basm 188ms b0 ink8 «البسملة»
+  2:series 517ms b0 ink8 «عن المصحف»
+  1:cover 142ms b0 ink8 «الغلاف»
+06:20:02 ok   ends at the cover الغلاف، مصحف التيسير: قراءة ابن كثير (البزي وقنبل)
+06:20:03 ok   nothing before the cover 
+06:20:14 ok   opened again on his page ["seen 305",7104,300,"مصحف التيسير، رواية البزي عن ابن كثير، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع. وفي هامشه رواية قنبل."]
+06:20:16 introduction button true
+06:20:18 ok   it opens the introduction, with the way back المقدمة، مصحف التيسير: قراءة ابن كثير (البزي وقنبل) ارجع إلى صفحة ٣٠٠
+06:20:19 ok   back on his page 
+06:20:19 js 
+06:20:19 ALL OK
+== crash
+12-31 06:17:38.487   238   238 I lowmemorykiller: lmkd data connection established
+12-31 06:17:38.492   238   238 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection
+12-31 06:17:38.493   238   238 I lowmemorykiller: lmkd data connection dropped
+12-31 06:17:38.493   238   238 I lowmemorykiller: closing lmkd data connection
+12-31 06:18:28.345   744  2283 I ActivityManager: Killing 3300:io.github.ahmedelshewi.musahhih/u0a226 (adj 0): stop io.github.ahmedelshewi.musahhih due to from pid 4176
+12-31 06:18:28.525   744   859 I WindowManager: WINDOW DIED Window{d6d09bc u0 io.github.ahmedelshewi.musahhih/io.github.ahmedelshewi.musahhih.MainActivity}
+12-31 06:18:54.817   238   238 I lowmemorykiller: lmkd data connection established
+12-31 06:18:54.865   238   238 I lowmemorykiller: Wakeup counter is reset from 44 to 0
+12-31 06:18:54.865   238   238 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 06:18:54.865   238   238 I lowmemorykiller: Properties reinitilized
+12-31 06:18:54.865  4911  4911 I lowmemorykiller: lmkd updated properties successfully
+12-31 06:18:54.865   238   238 I lowmemorykiller: lmkd data connection dropped
+12-31 06:18:54.865   238   238 I lowmemorykiller: closing lmkd data connection
+12-31 06:20:05.252   744  2298 I ActivityManager: Killing 4253:io.github.ahmedelshewi.musahhih/u0a226 (adj 0): stop io.github.ahmedelshewi.musahhih due to from pid 5595
+12-31 06:20:05.285   744   859 I WindowManager: WINDOW DIED Window{acaef53 u0 io.github.ahmedelshewi.musahhih/io.github.ahmedelshewi.musahhih.MainActivity}
