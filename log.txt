@@ -1,0 +1,139 @@
+
+===== hafs hint
+hint before anything 
+hint 67:2 after word 4 
+  FAIL أيكم 
+hint again, same place الكلمة التالية: أَيُّكُمۡ
+hint at the end of 67:2 تثبيت المتشابه
+hint at the end of 67:3 تثبيت المتشابه
+errs {"67:1":[],"67:2":[],"67:3":["y letter «تَرَىٰ» رَ>غَ"]}
+  FAIL 67:1 memorised, 67:2 not [1,1,1]
+peek [{"k":"67:1","w":0,"word":"تَبَـٰرَكَ","t":1798675662297},{"k":"67:2","w":5,"word":"أَيُّكُمْ","t":1798675680365},{"k":"67:2","w":5,"word":"أَيُّكُمْ","t":1798675681814},{"k":"67:3","w":0,"word":"ٱلَّذِى","t":1798675691971}]
+reds []
+{"t":10334,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":19910,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":29903,"e":"ME says","k":"67:2","a":5,"b":null}
+{"t":39959,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 66 s
+
+===== hafs talqin
+  ok   turn 1 
+state {
+  wait: { from: 5241, ai: 5241 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5241, w: 0 }
+} أعِد ما سمعت
+after the wrong ayah {
+  wait: { from: 5241, ai: 5241 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5241, w: 0 }
+}
+  ok   still asked for 67:1 
+  ok   and prompted in 67:1 {"t":47722,"e":"prompt","ai":5241,"w":0,"w1":1,"q":5041,"ok":true,"x":{"t0":0.54,"t1":3.52}}
+  ok   on to 67:2 
+  ok   prompted after the half 
+  ok   at 67:2 word 5 {"t":95321,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5000,"ok":true,"x":{"t0":9.02,"t1":13}}
+{
+  wait: { from: 5242, ai: 5242 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5242, w: 0 }
+}
+  ok   on to 67:3 
+silence for 40 s {
+  wait: { from: 5243, ai: 5243 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 2,
+  bowed: false,
+  place: { ai: 5243, w: 0 }
+}
+errs {"67:3":["y letter «تَرَىٰ» رَ>غَ"],"67:1":[],"67:2":[]}
+reds []
+  ok   text shown again 
+  ok   nothing memorised 
+  ok   bar gone 
+{"t":8419,"e":"sound","x":"67:1","t0":0,"t1":null}
+{"t":23601,"e":"said","ok":true}
+{"t":24124,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":47722,"e":"prompt","ai":5241,"w":0,"w1":1,"q":5041,"ok":true,"x":{"t0":0.54,"t1":3.52}}
+{"t":47723,"e":"sound","x":"67:1","t0":0.54,"t1":3.52}
+{"t":50763,"e":"said","ok":true}
+{"t":51395,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":61694,"e":"sound","x":"67:2","t0":0,"t1":null}
+{"t":84010,"e":"said","ok":true}
+{"t":84523,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":95321,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5000,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":95321,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":95346,"e":"ME press again while he speaks"}
+{"t":95361,"e":"said","ok":null}
+{"t":95401,"e":"sound","x":"67:2","t0":0,"t1":null}
+{"t":117753,"e":"said","ok":true}
+{"t":118397,"e":"ME says","k":"67:2","a":null,"b":null}
+{"t":132184,"e":"sound","x":"67:3","t0":0,"t1":null}
+{"t":164554,"e":"said","ok":true}
+{"t":169621,"e":"prompt","ai":5243,"w":0,"w1":3,"q":5064,"ok":true,"x":{"t0":0.26,"t1":7.46}}
+{"t":169621,"e":"sound","x":"67:3","t0":0.26,"t1":7.46}
+{"t":176921,"e":"said","ok":true}
+{"t":182321,"e":"prompt","ai":5243,"w":0,"w1":9,"q":5040,"ok":true,"x":{"t0":0.26,"t1":16.76}}
+{"t":182321,"e":"sound","x":"67:3","t0":0.26,"t1":16.76}
+{"t":198921,"e":"said","ok":true}
+  ok   never two sounds at once []
+took 206 s
+
+FAILED: 2
+
+===== warsh kin
+  ok   turn 
+  ok   called back 
+  ok   to his own ayah {"t":58514,"e":"stray","ai":969,"w":4,"w1":6,"ok":true}
+bar انتقلتَ إلى موضع متشابه
+موضعك: سورة الأعراف، الآية ١٥
+  FAIL on to 7:17 
+  ok   the line is gone 
+errs {"7:16":["R haraka «لَأَقْعُدَنَّ» ءَ>ءُ","R tajweed «لَأَقْعُدَنَّ» قڇ>زَ","R letter «لَأَقْعُدَنَّ» عُ>ييِ","R stray «صِرَٰطَكَ» >"],"7:15":[]}
+reds [
+  '7:16 R haraka «لَأَقْعُدَنَّ» ءَ>ءُ',
+  '7:16 R tajweed «لَأَقْعُدَنَّ» قڇ>زَ',
+  '7:16 R letter «لَأَقْعُدَنَّ» عُ>ييِ',
+  '7:16 R stray «صِرَٰطَكَ» >'
+]
+{"t":15367,"e":"sound","x":"7:16","t0":325.66,"t1":341.87}
+{"t":31666,"e":"said","ok":true}
+{"t":32224,"e":"ME says","k":"7:16","a":0,"b":2}
+{"t":38136,"e":"ME says","k":"15:39","a":4,"b":null}
+{"t":51179,"e":"ME says","k":"15:40","a":null,"b":null}
+{"t":58514,"e":"stray","ai":969,"w":4,"w1":6,"ok":true}
+{"t":58515,"e":"sound","x":"7:16","t0":335.1,"t1":341.87}
+{"t":65375,"e":"said","ok":true}
+{"t":65980,"e":"ME says","k":"7:16","a":null,"b":null}
+{"t":79982,"e":"sound","x":"7:17","t0":342.54,"t1":383.98}
+{"t":119158,"e":"said","ok":null}
+  ok   never two sounds at once []
+took 121 s
+
+===== warsh after
+  ok   prompted 
+errs {"67:1":[],"67:2":[],"67:3":["y letter «تَفَـٰوُتٍۢ» وُ>بُ"]}
+  ok   words the sheikh said and he passed over: not red []
+  ok   67:2 not memorised, 67:3 is [1,3]
+{"t":10846,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":23546,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":38186,"e":"prompt","ai":5242,"w":5,"w1":7,"q":5056,"ok":true,"x":{"t0":35.760000000000005,"t1":41.76}}
+{"t":38186,"e":"sound","x":"67:2","t0":35.760000000000005,"t1":41.76}
+{"t":44286,"e":"said","ok":true}
+{"t":45193,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":52487,"e":"ME says","k":"67:3","a":null,"b":null}
+  ok   never two sounds at once []
+took 82 s
+
+FAILED: 1
