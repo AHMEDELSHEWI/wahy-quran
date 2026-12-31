@@ -1,0 +1,7 @@
+masarawi-hafs:74 343 0.064
+suwaid-hafs:78 374 0.040
+husary-duri:90 185 0.036
+sufi-khalaf:90 109 0.035
+aldosary-warsh:87 113 0.018
+aldosary-warsh:93 72 0.037
+sufi-khalaf:93 65 0.088

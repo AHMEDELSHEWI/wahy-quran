@@ -1,0 +1,6 @@
+basit-warsh:74 417 0.038
+sufi-hafs:78 230 0.048
+saber-warsh:81 210 0.012
+aldosary-warsh:92 130 0.018
+basit-warsh:87 111 0.012
+husary-hafs:93 94 0.009
