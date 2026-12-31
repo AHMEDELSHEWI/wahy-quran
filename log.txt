@@ -1,0 +1,11 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+opens                      1501
+engine kept                2414
+version                    [3217,["rec-v1","shell-v1041","static-v1"]]
+corrects with a line       {"at":1798734685990,"dev":{"cores":4,"ram":2,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","os":"","model":"","chrome":"159","app":false,"free":10737418240,"used":34982972},"rtf":0.06946428571428596,"live":{"late":0.6993000000000027,"slow":2.550200000000004,"look":2.127899999999994,"words":20,"judged":20,"right":20},"open":1.4850999999999985,"mem":108855296,"riw":"hafs","rate":0.06637283700243916}
+panel                      البرنامج وتصحيح التلاوة الأساسي كله، ويعمل دون إنترنت ٢٨ ميغابايت صفحات المصحف ما لم يُحفظ منها يظهر نصًّا دون إنترنت ٠ صور الكتب والمصاحف وأصوات القرّاء ٠ المجموع: ٢٨ ميغابايت
+by host                    ["rr3---sn-qjp5q5-54.gvt1.com 0.5","ahmedelshewi.github.io 34.3","fonts.gstatic.com 0.1","iiif.archive.org 0.6","everyayah.com 0.3"]
+no line, opens             468
+corrects                   {"at":1798734735871,"dev":{"cores":4,"ram":2,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","os":"","model":"","chrome":"159","app":false,"free":10737418240,"used":34983318},"rtf":0.08069642857142963,"live":{"late":0.6880375000000072,"slow":2.3521000000000054,"look":2.1522000000000117,"words":20,"judged":20,"right":20},"open":0.7406000000000058,"mem":108789760,"riw":"hafs","rate":0.06606363446587891}
+faults                     []
