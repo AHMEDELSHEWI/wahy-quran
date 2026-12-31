@@ -1,0 +1,14 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+now 26 MB opens ms                       1352
+now 26 MB turns                          [28,29,28,98]
+now 26 MB program whole on the phone     shell-v1038
+now 26 MB told                           ["✓ المحرك جاهز",""]
+now 26 MB engine ready                   true
+now 26 MB store                          {"rec-v1":[0,0,""],"shell-v1038":[4,0.3,"index.html 0.20, amiri-quran.woff# 0.05, mawsua.html 0.02, jadid.json 0.00"],"static-v1":[361,24.8,"pages 13.78, wasm 3.85, hafs-p.json 0.76, wqf.json 0.57, pdf.worker.min.mjs 0.40, samarrai.json 0.33, talks.json 0.27, boxes-taj.json 0.27"],"pages-v1":[3,0.6,"default.jpg 0.59"],"idb":"","est":[26,{"caches":25928192,"indexedDB":8207,"serviceWorkerRegistrations":23578}]}
+now 26 MB engine brought MB so far       []
+now 26 MB still turns                    45
+now 26 MB without a line, opens ms       552
+now 26 MB second time with a line        [[197,11.6],""]
+now 26 MB engine brought MB in all       []
+now 26 MB faults                         []
