@@ -1,0 +1,68 @@
+04:10:56 android 14 versionName=113.0.5672.136 MemTotal:        4016092 kB
+04:11:00 Performing Streamed Install
+Success
+04:11:26 opened 9134 Chrome/113 app 41 mem 4 412x842@2.625 sw static-v1,shell-v1013
+04:11:39 page 46
+04:11:39 === download
+04:11:43 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":1600,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":2467,"calls":2,"c":[[46,153,"null"],[46,155,"null"]]}
+04:12:01 saved after 17941
+04:12:08 shown 6472
+04:12:08 --- download 28.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":567,"calls":3,"c":[[46,153,"null"],[46,155,"null"],[46,6010,"ok"]]} mem github.ahmedelshewi.musahhih 226, 0 601 logs 
+04:12:11 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 04:12 tay_TayseerAsem.pdf
+04:12:11 === fast
+TayseerAsem OLD 
+tail null null ms 0 req 0 MB 0
+open ms 1843 pages 685 req 750 MB 49.09
+W Warning: TT: undefined function: 32
+W Warning: TT: undefined function: 32
+page 1 0,0,619.44,703.92 ref 163502 ops 385 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 467 req 4 MB 0.39
+W Warning: TT: undefined function: 32
+page 46 0,0,619.44,703.92 ref 194837 ops 3829 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 244 req 6 MB 0.46
+page 156 0,0,619.44,703.92 ref 196739 ops 3960 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 229 req 1 MB 0.07
+page 157 0,0,619.44,703.92 ref 196750 ops 3971 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 94 req 1 MB 0.07
+page 604 0,0,619.44,703.92 ref 204826 ops 4372 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 186 req 2 MB 0.13
+W Warning: TT: undefined function: 32
+W Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+page 685 0,0,619.44,703.92 ref 209296 ops 3924 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 226 req 4 MB 0.26
+TayseerAsem NEW 
+tail 1530747 685 ms 57 req 6 MB 4.320003
+open ms 319 pages 685 req 5 MB 0.27
+W Warning: TT: undefined function: 32
+W Warning: TT: undefined function: 32
+page 1 0,0,619.44,703.92 ref 163502 ops 385 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 534 req 4 MB 0.46
+W Warning: TT: undefined function: 32
+page 46 0,0,619.44,703.92 ref 194837 ops 3829 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 288 req 9 MB 0.66
+page 156 0,0,619.44,703.92 ref 196739 ops 3960 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 158 req 3 MB 0.20
+page 157 0,0,619.44,703.92 ref 196750 ops 3971 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 176 req 2 MB 0.13
+page 604 0,0,619.44,703.92 ref 204826 ops 4372 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 149 req 5 MB 0.33
+W Warning: TT: undefined function: 32
+W Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+page 685 0,0,619.44,703.92 ref 209296 ops 3924 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 222 req 4 MB 0.26
+04:12:18 --- fast 6.2 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":283,"calls":3,"c":[[46,153,"null"],[46,155,"null"],[46,6010,"ok"]]} mem github.ahmedelshewi.musahhih 230, 0 626 logs 
+04:12:21 === ahead
+04:12:26 next 702
+04:12:31 next 1266
+04:12:36 next 835
+04:12:41 next 727
+04:12:47 next 2517
+04:12:52 next 851
+04:12:56 next 417
+04:13:01 next 1354
+04:13:01 --- ahead 39.6 s {"p":54,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":12,"gap":1333,"calls":11,"c":[[49,100,"ok"],[50,28,"ok"],[51,2451,"ok"],[52,110,"ok"],[53,21,"ok"],[54,1121,"ok"]]} mem github.ahmedelshewi.musahhih 265, 0 631 logs 
+04:13:03 === black
+04:13:24 20:1622:1709ms:black 0%  46:1622:74ms:black 0%  47:1622:38ms:black 0%  48:1622:23ms:black 0%  49:1622:22ms:black 0%  50:1622:16ms:black 0%  77:1622:596ms:black 0%  100:1622:1352ms:black 0%  131:1622:1224ms:black 0%  156:1622:852ms:black 0%  157:1622:1497ms:black 0%  187:1622:739ms:black 0%  201:1622:624ms:black 0%  249:1622:1838ms:black 0%  293:1622:1025ms:black 0%  302:1622:1458ms:black 0%  350:1622:1313ms:black 0%  377:1622:1468ms:black 0%  418:1622:513ms:black 0%  453:1622:536ms:black 0%
+04:13:24 --- black 20.6 s {"p":54,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":14,"gap":1150,"calls":33,"c":[[293,1025,"ok"],[302,1458,"ok"],[350,1313,"ok"],[377,1468,"ok"],[418,513,"ok"],[453,536,"ok"]]} mem github.ahmedelshewi.musahhih 258, 0 751 logs 
+04:13:26 crash 
+04:13:26 lmk 12-31 04:12:29.382     0     0 I init    : ... started service 'exec 23 (/system/bin/lmkd --reinit)' has pid 5813
+12-31 04:12:29.187   154   154 I lowmemorykiller: lmkd data connection established
+12-31 04:12:29.410   154   154 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 04:12:29.410   154   154 I lowmemorykiller: Properties reinitilized
+12-31 04:12:29.412  5813  5813 I lowmemorykiller: lmkd updated properties successfully
+12-31 04:12:29.412   154   154 I lowmemorykiller: lmkd data connection dropped
+12-31 04:12:29.412   154   154 I lowmemorykiller: closing lmkd data connection
+12-31 04:12:29.620     0     0 I init    : Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 5813) exited with status 0 oneshot service took 0.283000 seconds in background
+12-31 04:12:29.625     0     0 I init    : Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 5813) process group...
+12-31 04:12:53.202   549  2372 I ActivityManager: Process com.google.android.gms.persistent (pid 1520) has died: fg  BFGS
+12-31 04:12:53.253   549  2580 I ActivityManager: Process com.google.android.gms (pid 1625) has died: fg  SVC 
+12-31 04:12:54.436   549  1831 I ActivityManager: Process com.google.android.gms.ui (pid 4659) has died: fg  SVC
