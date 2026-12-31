@@ -1,0 +1,27 @@
+04:10:58 android 14 versionName=113.0.5672.136 MemTotal:        4016092 kB
+04:10:59 Performing Streamed Install
+Success
+04:11:14 opened 6708 Chrome/113 app 41 mem 4 412x842@2.625 sw 
+04:11:23 page 46
+04:11:23 === download
+04:11:26 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":4,"gap":1600,"calls":2,"c":[[46,147,"null"],[46,139,"null"]]}
+04:16:06 saved after -1
+04:17:06 shown -1
+04:17:06 --- download 343.3 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":4,"gap":117,"calls":2,"c":[[46,147,"null"],[46,139,"null"]]} mem github.ahmedelshewi.musahhih 223, 0 414 logs 
+04:17:07 total 0
+04:17:07 === black
+04:18:18 20:The source image cannot be decoded.  46:The source image cannot be decoded.  47:The source image cannot be decoded.  48:The source image cannot be decoded.  49:The source image cannot be decoded.  50:The source image cannot be decoded.  77:The source image cannot be decoded.  100:The source image cannot be decoded.  131:The source image cannot be decoded.  156:The source image cannot be decoded.  157:The source image cannot be decoded.  187:The source image cannot be decoded.  201:The source image cannot be decoded.  249:The source image cannot be decoded.  293:The source image cannot be decoded.  302:The source image cannot be decoded.  350:The source image cannot be decoded.  377:The source image cannot be decoded.  418:The source image cannot be decoded.  453:The source image cannot be decoded.
+04:18:18 --- black 70.7 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":6,"gap":417,"calls":22,"c":[[293,3,"null"],[302,3,"null"],[350,3,"null"],[377,2,"null"],[418,2,"null"],[453,2,"null"]]} mem github.ahmedelshewi.musahhih 223, 0 373 logs 
+04:18:19 crash 
+04:18:19 lmk 12-31 04:15:24.360     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-31 04:15:24.363     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-31 04:15:24.365     0     0 I init    : starting service 'exec 25 (/system/bin/lmkd --reinit)'...
+12-31 04:15:24.386     0     0 I init    : ... started service 'exec 25 (/system/bin/lmkd --reinit)' has pid 6284
+12-31 04:15:24.122   153   153 I lowmemorykiller: lmkd data connection established
+12-31 04:15:24.172   153   153 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 04:15:24.172   153   153 I lowmemorykiller: Properties reinitilized
+12-31 04:15:24.172  6284  6284 I lowmemorykiller: lmkd updated properties successfully
+12-31 04:15:24.173   153   153 I lowmemorykiller: lmkd data connection dropped
+12-31 04:15:24.173   153   153 I lowmemorykiller: closing lmkd data connection
+12-31 04:15:24.442     0     0 I init    : Service 'exec 25 (/system/bin/lmkd --reinit)' (pid 6284) exited with status 0 oneshot service took 0.075000 seconds in background
+12-31 04:15:24.446     0     0 I init    : Sending signal 9 to service 'exec 25 (/system/bin/lmkd --reinit)' (pid 6284) process group...
