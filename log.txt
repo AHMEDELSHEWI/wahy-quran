@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+now 15 MB opens ms                       1257
+now 15 MB turns                          [34,30,29,116]
+now 15 MB program whole on the phone     no
+now 15 MB told                           ["✓ المحرك جاهز",""]
+now 15 MB engine ready                   true
+now 15 MB store                          {"rec-v1":[0,0,""],"static-v1":[86,12.8,"wqf.json 2.55, samarrai.json 1.16, talks.json 1.08, soliman.json 0.65, pages 0.56, affani.json 0.49, munim.json 0.44, uthaymin-idx.json 0.37"],"sw-log":[1,0,"shell-v# 0.00"],"idb":"","est":[12.8,{"caches":12841984,"indexedDB":6471}]}
+now 15 MB engine brought MB so far       []
+now 15 MB still turns                    29
+now 15 MB without a line, opens ms       -1
+now 15 MB second time with a line        [[82,12.3],""]
+now 15 MB engine brought MB in all       []
+now 15 MB faults                         ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('Unknown'): Not found @?bars=1:0:0"]
