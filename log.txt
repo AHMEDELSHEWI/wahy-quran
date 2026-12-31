@@ -1,0 +1,8 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+ear begins                         21647
+freed                              none
+25 s after                         [{},false,false,"e"]
+asked for again, comes             17061
+kept                               parts 4
+faults                             []
