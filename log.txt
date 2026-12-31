@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+up                             1400
+whole                          3437
+up in warsh                    623
+  2 s                          جارٍ تنزيل مصحف المدينة ١٤٠٥ هجرية: ١٢٤ من ٦٠٤ صفحات… | 
+says after 5                   تم! مصحف المدينة ١٤٠٥ هجرية كله محفوظ على جهازك، ويُفتح دون إنترنت. | 
+kept of the riwayat            11
+MB                             79.10151
+susi, never opened, no line    -1
+its page                       ["page text",null]
+faults                         []
