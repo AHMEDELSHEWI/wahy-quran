@@ -1,0 +1,5 @@
+ERR Error: ENOENT: no such file or directory, open 'musahhih/data/lang/ar.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at /home/runner/work/wahy-quran/wahy-quran/lab/net.js:7:117
+FAILED: 1
