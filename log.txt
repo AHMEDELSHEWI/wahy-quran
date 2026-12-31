@@ -1,0 +1,12 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+first open                     1137
+whole                          3361
+have                           shell-v1038
+opened                         521
+new                            2443
+have                           shell-v1039
+no line, open 0                538
+no line, open 1                540
+no line, open 2                537
+no line, open 3                543
