@@ -1,0 +1,21 @@
+name: lab-saghir
+on: { push: { branches: [ lab-saghir ] } }
+permissions: { contents: write }
+concurrency: { group: lab-saghir, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { j: [ { n: zns, c: "node asfal-lab/saghir.js new 360x640" }, { n: up, c: "node asfal-lab/upgrade.js" }, { n: na2, c: "node asfal-lab/run.js new 384x792 war" } ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          mkdir -p out /tmp/old; git fetch -q --depth 1 origin bb4077c0bc25b18d8155ffab1500ded08a99fbe3 && git archive FETCH_HEAD musahhih | tar x -C /tmp/old
+          timeout 600 bash -c "$C" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "asfal-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-saghir-${{ matrix.j.n }}
