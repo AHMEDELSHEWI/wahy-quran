@@ -1,0 +1,38 @@
+00:26:57 android 16 versionName=134.0.6998.135 MemTotal:        4008624 kB
+00:27:00 Performing Streamed Install
+Success
+00:27:30 opened 10358 Chrome/134 app 39 mem 4 411x841@2.625 sw static-v1
+00:27:46 page 46
+00:27:46 === download
+00:27:49 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":1433,"calls":2,"c":[[46,287,"null"],[46,276,"null"]]}
+00:28:23 saved after 33568
+00:28:31 shown 8825
+00:28:31 --- download 45.8 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":1867,"calls":3,"c":[[46,287,"null"],[46,276,"null"],[46,9461,"ok"]]} mem github.ahmedelshewi.musahhih 234, 0 796 logs 
+00:28:33 total 82696
+-rwxrws--- 1 u0_a226 ext_data_rw 84675793 2026-12-31 00:28 tay_TayseerAsem.pdf
+00:28:33 === damaged
+00:28:33 -rw-rw---- 1 u0_a226 ext_data_rw 20971520 2026-12-31 00:28 /sdcard/Android/data/io.github.ahmedelshewi.musahhih/files/lib/tay_TayseerAsem.pdf
+00:28:44 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":1,"gap":17,"calls":1,"c":[[46]]} github.ahmedelshewi.musahhih 248, 0 432
+00:28:48 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد","renders":2,"gap":167,"calls":1,"c":[[46,2049,"ERR Invalid PDF structure."]]} github.ahmedelshewi.musahhih 243, 0 705
+00:28:53 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد","renders":2,"gap":17,"calls":1,"c":[[46,2049,"ERR Invalid PDF structure."]]} github.ahmedelshewi.musahhih 244, 0 704
+00:28:58 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد","renders":2,"gap":17,"calls":1,"c":[[46,2049,"ERR Invalid PDF structure."]]} github.ahmedelshewi.musahhih 245, 0 707
+00:28:59 --- damaged 25.8 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد","renders":2,"gap":17,"calls":1,"c":[[46,2049,"ERR Invalid PDF structure."]]} mem github.ahmedelshewi.musahhih 245, 0 707 logs ERROR start TypeError: Failed to fetch
+    at <anonymous>:2434:19
+    at <anonymous>:2466:3
+    at next (https://ahmedelshewi.github.io/wahy-quran/musahhih/:528:158)
+    at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:529:181) | WARNING taysir TayseerAsem Invalid PDF structure. | WARNING taysir TayseerAsem Invalid PDF structure.
+00:28:59 === answers
+00:28:59 {"bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد\nاعرض مصحف الشيخ ضمرة","btn":["أعد المحاولة","نزِّل الملف من جديد","اعرض مصحف الشيخ ضمرة"],"page":true}
+00:29:05 asked again, still damaged 2
+00:29:05 {"bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد\nاعرض مصحف الشيخ ضمرة","btn":["أعد المحاولة","نزِّل الملف من جديد","اعرض مصحف الشيخ ضمرة"],"page":true}
+00:29:09 {"bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإلغاء التنزيل","btn":["إلغاء التنزيل"],"page":true}
+00:29:25 brought anew 7897 shown 8926
+00:29:26 --- answers 26.1 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":7,"gap":200,"calls":4,"c":[[46,2049,"ERR Invalid PDF structure."],[46,2585,"ERR Invalid PDF structure."],[46,2346,"ERR Invalid PDF structure."],[46,8726,"ok"]]} mem github.ahmedelshewi.musahhih 252, 0 713 logs WARNING taysir TayseerAsem Invalid PDF structure. | WARNING taysir TayseerAsem Invalid PDF structure.
+00:29:26 crash 
+00:29:27 lmk 12-31 00:29:05.159  5044  5044 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 36, 121"", source: blob:https://ahmedelshewi.github.io/2c8b4ba8-9c39-4c81-a3f9-cfef4d32d059 (21)
+12-31 00:29:05.159  5044  5044 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 153, 127"", source: blob:https://ahmedelshewi.github.io/2c8b4ba8-9c39-4c81-a3f9-cfef4d32d059 (21)
+12-31 00:29:05.160  5044  5044 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 1, 50"", source: blob:https://ahmedelshewi.github.io/2c8b4ba8-9c39-4c81-a3f9-cfef4d32d059 (21)
+12-31 00:29:05.160  5044  5044 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 150, 145"", source: blob:https://ahmedelshewi.github.io/2c8b4ba8-9c39-4c81-a3f9-cfef4d32d059 (21)
+12-31 00:29:05.160  5044  5044 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 246, 95"", source: blob:https://ahmedelshewi.github.io/2c8b4ba8-9c39-4c81-a3f9-cfef4d32d059 (21)
+12-31 00:29:05.160  5044  5044 I chromium: [INFO:CONSOLE(21)] "Warning: Invalid stream: "FormatError: Unknown compression method in flate stream: 190, 43"", source: blob:https://ahmedelshewi.github.io/2c8b4ba8-9c39-4c81-a3f9-cfef4d32d059 (21)
+12-31 00:29:05.160  5044  5044 I chromium:
