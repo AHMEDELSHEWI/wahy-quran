@@ -1,0 +1,23 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+opens ms                           2935
+cut: pieces kept                   [4194304,4194304,0,0]
+engine bytes sent before, in all   [12582912,19663479]
+engine sha                         79cca1a2fc7ef81e 23173931
+saved whole                        [7270,"shell-v1038"]
+hf MB                              []
+with a line                        ["hafs",{"late":0.5772000000000119,"slow":2.24313750000001,"look":1.4710999999999768,"words":20,"judged":20,"right":20}]
+qalun offline opens ms             2447
+qalun is open                      qalun
+qalun offline corrects             ["","",{"late":0.9158999999999651,"slow":2.7248999999999652,"look":10.212700000000012,"words":20,"judged":20,"right":18},130678784]
+qalun unsaved page offline         page text تعذَّر تحميل مصحف قالون، فهذا نص رواية حفص. أعد المحاولة words 132
+shuba offline opens ms             2192
+shuba is open                      shuba
+shuba offline corrects             ["","",{"late":0.9054375000000014,"slow":3.242200000000011,"look":3.203799999999988,"words":20,"judged":20,"right":20},108855296]
+shuba unsaved page offline         page text تعذَّر تحميل مصحف شعبة، فهذا نص رواية حفص. أعد المحاولة words 132
+panel                              البرنامج وتصحيح التلاوة الأساسي كله، ويعمل دون إنترنت ٢٧ ميغابايت صفحات المصحف ما لم يُحفظ منها يظهر نصًّا دون إنترنت ١٥ ميغابايت أفرغ صور الكتب والمصاحف وأصوات القرّاء ما فتحته من قبل ١ ميغابايت أفرغ المجموع ٤٣ ميغابايت. أبقِ الأساسي وحده
+panel after                        البرنامج وتصحيح التلاوة الأساسي كله، ويعمل دون إنترنت ٢٧ ميغابايت صفحات المصحف ما لم يُحفظ منها يظهر نصًّا دون إنترنت ٠ سماع الهمس والصوت الخافت ٠ نزّله صور الكتب والمصاحف وأصوات القرّاء ما فتحته من قبل ٠ المجموع ٢٧ ميغابايت.
+lean                               me
+store                              {"rec-v1":[0,0,""],"shell-v1038":[5,0.5,"index.html 0.20,  0.20, amiri-quran.woff# 0.05, mawsua.html 0.02, jadid.json 0.00"],"static-v1":[207,11.7,"wasm 3.85, hafs-p.json 0.76, pages 0.61, wqf.json 0.57, pdf.worker.min.mjs 0.40, samarrai.json 0.33, talks.json 0.27, boxes-taj.json 0.27"],"media-v1":[4,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.13, css# 0.02"],"pages-v1":[0,0,""],"idb":"model-ear1 0.0, model-ear1#3 3.7, model-int8 0.0, model-int8#0 4.2, model-int8#1 4.2, model-int8#2 4.2, model-int8#3 2.9, model-int8#z 0.0","est":[31.7,{"caches":12439552,"indexedDB":19193969,"serviceWorkerRegistrations":22530}]}
+after another opening, pages not brought back {"rec-v1":[0,0,""],"shell-v1038":[5,0.5,"index.html 0.20,  0.20, amiri-quran.woff# 0.05, mawsua.html 0.02, jadid.json 0.00"],"static-v1":[207,11.7,"wasm 3.85, hafs-p.json 0.76, pages 0.61, wqf.json 0.57, pdf.worker.min.mjs 0.40, samarrai.json 0.33, talks.json 0.27, boxes-taj.json 0.27"],"media-v1":[4,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.13, css# 0.02"],"pages-v1":[0,0,""],"idb":"model-int8 0.0, model-int8#0 4.2, model-int8#1 4.2, model-int8#2 4.2, model-int8#3 2.9, model-int8#z 0.0","est":[31.7,{"caches":12439552,"indexedDB":19191782,"serviceWorkerRegistrations":22530}]}
+faults                             []
