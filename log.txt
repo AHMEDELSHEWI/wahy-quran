@@ -1,0 +1,61 @@
+  93:4 riwaya | farsh | red | وَلَلْـَٔاخِرَةُ
+  93:4 insert |  | red | 
+  93:4 riwaya | ra | red | ر
+  93:4 riwaya | naql | red | ٱلْأُولَىٰ
+  93:5 riwaya | taq | red | ٰ
+  93:6 riwaya | taq | red | ٰ
+  93:7 riwaya | taq | red | ٰ
+  93:8 madd |  | red | ا
+{ MODE: 'now', VIEW: 'card', F: '', POS: 0, PG: 0, n: 7, cards: 8 }
+card 1 {"ttl":"قُرئت كحفص ومعه زائد","me":"وَلَلۡأٓخِرَةُ","sh":"وَلَلَاخِرَةُ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري","الشرح","أصبتُ"],"cut":[],"qcut":[-96,-96],"over":0,"scroll":0,"k":"93:4","w":0,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":2.65,"t0":0,"t1":null,"heard":"وَلَلءَااخِرَتُ","peak":0.5,"rate":16000,"word":"وَلَلْـَٔاخِرَةُ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":3.91,"t0":0,"t1":null,"heard":"وَلَلَااااخِرَته","peak":0.99,"rate":44100,"word":"وَلَلْـَٔاخِرَةُ"}
+  ok   sheikhAt is the word alone 
+  ok   his word plays 
+  ok   and ends by itself 
+  ok   the sheikh plays 
+  ok   and ends by itself 
+  ok   hands-free word {"sec":3.91,"url":"blob:"}
+proof: قرأتَ هذه الكلمة كما يقرؤها حفص، وفي رواية ورش عن نافع تُقرأ بغير ذلك.
+زدتَ حرف «ء» بالفتحة ليس في الآية. وفي رواية ورش عن نافع يُراعى هنا: النقل.
+card 2 {"ttl":"راء مفخّمة","me":"خَيۡرࣱ","sh":"خَيۡرࣱ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري","الشرح","أصبتُ"],"cut":[],"qcut":[-136,-136],"over":0,"scroll":0,"k":"93:4","w":1,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":1.05,"t0":0,"t1":null,"heard":"خَي","peak":0.8,"rate":16000,"word":"خَيْرٌۭ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":1.15,"t0":0,"t1":null,"heard":"خَيرُ","peak":0.98,"rate":44100,"word":"خَيْرٌۭ"}
+  ok   sheikhAt is the word alone 
+card 3 {"ttl":"همزة مكان النقل","me":"ٱلۡأُولَىٰ","sh":"ٱلُاولۭيٰ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري","الشرح","أصبتُ"],"cut":[],"qcut":[-114,-114],"over":0,"scroll":0,"k":"93:4","w":3,"n":2}
+  ok   whole, nothing long 
+   own {"n":1,"sec":2.24,"t0":0,"t1":null,"heard":"مِنَلءُۥۥلَاا","peak":0.8,"rate":16000,"word":"مِنَ ٱلْأُولَىٰ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":2.99,"t0":0,"t1":null,"heard":"مِنَدُۥۥۥۥلَاا","peak":0.93,"rate":44100,"word":"مِنَ ٱلْأُولَىٰ"}
+  ok   sheikhAt is the word alone 
+card 4 {"ttl":"فتح مكان التقليل","me":"فَتَرۡضَىٰٓ","sh":"فَتَرۡضۭيٰٓ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري","الشرح","أصبتُ"],"cut":[],"qcut":[-106,-106],"over":0,"scroll":0,"k":"93:5","w":3,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":1.72,"t0":0,"t1":null,"heard":"فَتَرضَاا","peak":0.8,"rate":16000,"word":"فَتَرْضَىٰٓ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":1.72,"t0":0,"t1":null,"heard":"فَتَرضَاا","peak":1,"rate":44100,"word":"فَتَرْضَىٰٓ"}
+  ok   sheikhAt is the word alone 
+card 5 {"ttl":"فتح مكان التقليل","me":"فَـَٔاوَىٰ","sh":"فَـَٔاوۭيٰ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري","الشرح","أصبتُ"],"cut":[],"qcut":[-111,-111],"over":0,"scroll":0,"k":"93:6","w":3,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":1.69,"t0":0,"t1":null,"heard":"فَءَااوَاا","peak":0.79,"rate":16000,"word":"فَـَٔاوَىٰ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":2.83,"t0":0,"t1":null,"heard":"فََااااوَاا","peak":0.98,"rate":44100,"word":"فَـَٔاوَىٰ"}
+  ok   sheikhAt is the word alone 
+card 6 {"ttl":"فتح مكان التقليل","me":"فَهَدَىٰ","sh":"فَهَدۭيٰ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري","الشرح","أصبتُ"],"cut":[],"qcut":[-112,-112],"over":0,"scroll":0,"k":"93:7","w":2,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":1.31,"t0":0,"t1":null,"heard":"فَهَدَاا","peak":0.8,"rate":16000,"word":"فَهَدَىٰ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":1.27,"t0":0,"t1":null,"heard":"فَهَدَاا","peak":1,"rate":44100,"word":"فَهَدَىٰ"}
+  ok   sheikhAt is the word alone 
+card 7 {"ttl":"مدّ قصير","me":"عَآئِلࣰا","sh":"عَآئِلࣰا","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري","الشرح","أصبتُ"],"cut":[],"qcut":[-125,-125],"over":0,"scroll":0,"k":"93:8","w":1,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":3.05,"t0":0,"t1":null,"heard":"ءَعَااااءِلَںںںف","peak":0.8,"rate":16000,"word":"عَآئِلًۭا"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":3.96,"t0":0,"t1":null,"heard":"وَلَااااءِلَںںںه","peak":0.99,"rate":44100,"word":"عَآئِلًۭا"}
+  ok   sheikhAt is the word alone 
+read as Hafs, cards 1
+errors: none
+FAILED 0
