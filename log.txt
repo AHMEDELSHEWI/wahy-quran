@@ -1,0 +1,15 @@
+items 8 model 1
+{"id":"plain 7.57-64","v":"new","kind":"plain","mk":{},"sec":247,"ev":[[5.1,"located","7:57",0]],"red":[],"nw":123,"end":"track 7:65/0","home":""}
+{"id":"plain 55.10-34","v":"new","kind":"plain","mk":{},"sec":348,"ev":[[4.5,"located","55:10",0]],"red":[],"nw":124,"end":"track 55:35/0","home":""}
+TIME plain 37.100-125
+TIME plain 38.67-85
+TIME plain qalun 23.23-28
+TIME again 0 7.65
+TIME again 1 7.65
+TIME again 2 7.65
+DONE 573
+items 8 model 2
+{"id":"plain 7.10-20","v":"new","kind":"plain","mk":{},"sec":192,"ev":[[5.1,"located","7:10",0]],"red":[],"nw":141,"end":"track 7:21/0","home":""}
+{"id":"plain 54.9-24","v":"new","kind":"plain","mk":{},"sec":146,"ev":[[4,"located","54:9",0]],"red":[],"nw":101,"end":"track 54:25/0","home":""}
+items 8 model 1
+{"id":"plain 23.20-28","v":"new","kind":"plain","mk":{},"sec":291,"ev":[[6.4,"located","23:20",0],[103.9,"lost","",null],[103.9,"located","23:24",0]],"red":["23:27 ح haraka ح>حِ"],"nw":132,"end":"track 23:29/0","home":""}
