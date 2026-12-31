@@ -1,0 +1,24 @@
+warsh/warsh_yassin_al_jazaery_64kbps     head  n 54 F1 10/50/90 562 649 763  F2 1580 1751 1877
+warsh/warsh_yassin_al_jazaery_64kbps     ra    n 9 F1 10/50/90 530 631 834  F2 1136 1775 1871
+warsh/warsh_yassin_al_jazaery_64kbps     fath  n 58 F1 10/50/90 561 697 760  F2 1150 1680 1745
+warsh/warsh_ibrahim_aldosary_128kbps     head  n 65 F1 10/50/90 616 662 714  F2 1374 1455 1522
+warsh/warsh_ibrahim_aldosary_128kbps     ra    n 10 F1 10/50/90 644 704 726  F2 1370 1423 1464
+warsh/warsh_ibrahim_aldosary_128kbps     fath  n 62 F1 10/50/90 614 651 715  F2 1301 1370 1431
+[in#0 @ 0x55fbd04ccc40] Error opening input: Invalid data found when processing input
+Error opening input file -.
+Error opening input files: Invalid data found when processing input
+[in#0 @ 0x55df48a9ec40] Error opening input: Invalid data found when processing input
+Error opening input file -.
+Error opening input files: Invalid data found when processing input
+warsh/warsh_Abdul_Basit_128kbps          head  n 65 F1 10/50/90 559 599 651  F2 1535 1773 1900
+warsh/warsh_Abdul_Basit_128kbps          ra    n 10 F1 10/50/90 566 598 639  F2 1616 1754 1917
+warsh/warsh_Abdul_Basit_128kbps          fath  n 60 F1 10/50/90 638 689 721  F2 1059 1682 1762
+Minshawy_Murattal_128kbps                head  n 57 F1 10/50/90 578 654 730  F2 1334 1415 1542
+Minshawy_Murattal_128kbps                ra    n 7 F1 10/50/90 581 667 923  F2 1018 1239 2556
+Minshawy_Murattal_128kbps                fath  n 55 F1 10/50/90 582 628 736  F2 1053 1383 1450
+Abdul_Basit_Murattal_64kbps              head  n 63 F1 10/50/90 618 704 789  F2 1222 1579 1648
+Abdul_Basit_Murattal_64kbps              ra    n 10 F1 10/50/90 622 671 992  F2 1101 1163 2013
+Abdul_Basit_Murattal_64kbps              fath  n 61 F1 10/50/90 620 661 782  F2 1076 1566 1614
+Husary_64kbps                            head  n 63 F1 10/50/90 572 616 692  F2 992 1436 1502
+Husary_64kbps                            ra    n 10 F1 10/50/90 577 653 782  F2 929 1011 1467
+Husary_64kbps                            fath  n 58 F1 10/50/90 580 625 772  F2 928 1419 1520
