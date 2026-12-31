@@ -1,0 +1,81 @@
+06:04:04 android 16 real files TayseerWarsh TayseerKaloon
+06:04:09 amed Install
+Success
+06:04:31 opened 11028 Chrome/134 app 41 411x841 static-v1
+06:04:32 go function
+06:04:45 version static-v1,shell-v1019
+06:04:45 ===== warsh TayseerWarsh
+06:05:30 file saved 40 s
+06:05:31 first page shown 431
+06:05:36 outline learnt 4984
+06:05:36 pages 737 quick true front 1:cover 2:series 3:basm 4:title 619:intro 620:isnad 637:signs 638:signs 639:signs 640:signs 641:signs 642:signs 643:signs 644:signs 645:signs 646:awjuh 647:awjuh 648:awjuh 660:waqf learnt true
+06:05:39 ok   warsh page 1 [1181,"black 0","cap مصحف التيسير، رواية ورش عن نافع، من طريق الأزرق، من الشاطبية، بتوسط البدل واللين وتقليل ذوات الياء.","pic 2,114,409,614 line 2,614,409,655 slider 56,802,395,832"]
+06:05:43 ok   warsh page 2 [473,"black 0","cap مصحف التيسير، رواية ورش عن نافع، من طريق الأزرق، من الشاطبية، بتوسط البدل واللين وتقليل ذوات الياء.","pic 2,97,409,632 line 2,632,409,672 slider 56,802,395,832"]
+06:05:46 ok   warsh page 50 [777,"black 0","cap مصحف التيسير، رواية ورش عن نافع، من طريق الأزرق، من الشاطبية، بتوسط البدل واللين وتقليل ذوات الياء.","pic 2,96,409,632 line 2,632,409,673 slider 56,802,395,832"]
+06:05:49 ok   warsh page 156 [327,"black 0","cap مصحف التيسير، رواية ورش عن نافع، من طريق الأزرق، من الشاطبية، بتوسط البدل واللين وتقليل ذوات الياء.","pic 2,114,409,616 line 2,616,409,656 slider 56,802,395,832"]
+06:05:49   width without the line [407.4285888671875,"0.8121930567315835"] undefined 407.4285888671875
+06:05:52 ok   warsh page 300 [245,"black 0","cap مصحف التيسير، رواية ورش عن نافع، من طريق الأزرق، من الشاطبية، بتوسط البدل واللين وتقليل ذوات الياء.","pic 2,114,409,615 line 2,615,409,655 slider 56,802,395,832"]
+06:06:55 leaves back from al-Fatiha 
+  660:waqf 1091ms b0 ink22 «علامات الوقف»
+  648:awjuh 348ms b0 ink16 «الأوجه المقدَّمة»
+  647:awjuh 351ms b0 ink18 «الأوجه المقدَّمة»
+  646:awjuh 205ms b0 ink20 «الأوجه المقدَّمة»
+  645:signs 329ms b0 ink16 «طريقة العلامات والألوان»
+  644:signs 191ms b0 ink23 «طريقة العلامات والألوان»
+  643:signs 556ms b0 ink23 «طريقة العلامات والألوان»
+  642:signs 273ms b0 ink22 «طريقة العلامات والألوان»
+  641:signs 528ms b0 ink23 «طريقة العلامات والألوان»
+  640:signs 66ms b0 ink22 «طريقة العلامات والألوان»
+  639:signs 355ms b0 ink23 «طريقة العلامات والألوان»
+  638:signs 123ms b0 ink21 «طريقة العلامات والألوان»
+  637:signs 619ms b0 ink23 «طريقة العلامات والألوان»
+  620:isnad 260ms b0 ink23 «إسناد القراءة وطريقها»
+  619:intro 470ms b0 ink22 «المقدمة»
+  4:title 247ms b0 ink26 «صفحة العنوان»
+  3:basm 17ms b0 ink14 «البسملة»
+  2:series 154ms b0 ink29 «عن المصحف»
+  1:cover 85ms b0 ink100 «الغلاف»
+06:06:55 ok   ends at the cover الغلاف، مصحف التيسير: ورش عن نافع من طريق الأزرق
+06:06:56 ok   nothing before the cover 
+06:07:08 ok   opened again on his page ["seen 129",7901,300,"مصحف التيسير، رواية ورش عن نافع، من طريق الأزرق، من الشاطبية، بتوسط البدل واللين وتقليل ذوات الياء."]
+06:07:10 introduction button true
+06:07:13 ok   it opens the introduction, with the way back المقدمة، مصحف التيسير: ورش عن نافع من طريق الأزرق ارجع إلى صفحة ٣٠٠
+06:07:15 ok   back on his page 
+06:07:15 js 
+06:07:15 ===== qalun TayseerKaloon
+06:07:30 file saved 15 s
+06:07:30 first page shown 27
+06:08:30 outline learnt -1
+06:08:31 pages 723 quick true front 1:cover 2:series 3:basm 4:title 619:intro 620:isnad 637:signs 638:signs 639:signs 640:signs 641:signs 642:signs 643:signs 644:signs 645:awjuh 646:awjuh 657:waqf learnt false
+06:08:33 ok   qalun page 1 [1223,"black 0","cap مصحف التيسير، رواية قالون عن نافع، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع.","pic 2,32,409,698 line 2,698,409,738 slider 56,802,395,832"]
+06:08:37 ok   qalun page 2 [393,"black 0","cap مصحف التيسير، رواية قالون عن نافع، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع.","pic 2,30,409,699 line 2,699,409,739 slider 56,802,395,832"]
+06:08:39 ok   qalun page 50 [745,"black 0","cap مصحف التيسير، رواية قالون عن نافع، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع.","pic 2,98,409,630 line 2,630,409,671 slider 56,802,395,832"]
+06:08:43 ok   qalun page 156 [927,"black 0","cap مصحف التيسير، رواية قالون عن نافع، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع.","pic 2,31,409,698 line 2,698,409,739 slider 56,802,395,832"]
+06:08:43   width without the line [407.4285888671875,"0.6105017502917154"] undefined 407.4285888671875
+06:08:46 ok   qalun page 300 [117,"black 0","cap مصحف التيسير، رواية قالون عن نافع، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع.","pic 2,32,409,696 line 2,696,409,737 slider 56,802,395,832"]
+06:09:37 leaves back from al-Fatiha 
+  657:waqf 818ms b0 ink14 «علامات الوقف»
+  646:awjuh 843ms b0 ink14 «الأوجه المقدَّمة»
+  645:awjuh 422ms b0 ink15 «الأوجه المقدَّمة»
+  644:signs 153ms b0 ink11 «طريقة العلامات والألوان»
+  643:signs 349ms b0 ink13 «طريقة العلامات والألوان»
+  642:signs 353ms b0 ink13 «طريقة العلامات والألوان»
+  641:signs 448ms b0 ink14 «طريقة العلامات والألوان»
+  640:signs 96ms b0 ink16 «طريقة العلامات والألوان»
+  639:signs 535ms b0 ink14 «طريقة العلامات والألوان»
+  638:signs 187ms b0 ink15 «طريقة العلامات والألوان»
+  637:signs 504ms b0 ink16 «طريقة العلامات والألوان»
+  620:isnad 256ms b0 ink14 «إسناد القراءة وطريقها»
+  619:intro 501ms b0 ink16 «المقدمة»
+  4:title 107ms b0 ink27 «صفحة العنوان»
+  3:basm 179ms b0 ink13 «البسملة»
+  2:series 109ms b0 ink25 «عن المصحف»
+  1:cover 148ms b0 ink79 «الغلاف»
+06:09:37 ok   ends at the cover الغلاف، مصحف التيسير: قالون عن نافع
+06:09:38 ok   nothing before the cover 
+06:09:52 ok   opened again on his page ["seen 3058",9502,300,"مصحف التيسير، رواية قالون عن نافع، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع."]
+06:09:55 introduction button true
+06:09:57 ok   it opens the introduction, with the way back المقدمة، مصحف التيسير: قالون عن نافع ارجع إلى صفحة ٣٠٠
+06:09:58 ok   back on his page 
+06:09:58 js 
+06:09:58 ALL OK
