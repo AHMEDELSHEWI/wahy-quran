@@ -1,0 +1,4 @@
+saber-duri:70 290 0.042
+husary-hafs:80 283 0.011
+saltani-dhakwan:87 96 0.019
+saber-duri:93 68 0.009

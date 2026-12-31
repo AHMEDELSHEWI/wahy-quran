@@ -1,0 +1,4 @@
+saber-hafs:70 367 0.008
+saber-duri:80 220 0.049
+saltani-durikisai:87 85 0.116
+saber-hafs:93 75 0.009

@@ -1,0 +1,4 @@
+saber-susi:70 308 0.032
+saber-hafs:80 243 0.008
+sufi-hafs:87 86 0.005
+saber-susi:93 65 0.009

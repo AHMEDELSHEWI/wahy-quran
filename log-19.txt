@@ -1,0 +1,4 @@
+saltani-dhakwan:70 332 0.018
+saber-susi:80 216 0.018
+sufi-khalaf:87 104 0.116
+saltani-dhakwan:93 64 0.040
