@@ -1,0 +1,16 @@
+06:03:29 android 14 real files TayseerHesham
+06:03:32 amed Install
+Success
+06:03:59 opened 16958 Chrome/113 app 41 412x842 static-v1
+06:04:00 go function
+06:04:14 version static-v1,shell-v1019
+06:04:14 ===== hisham TayseerHesham
+06:04:16 FAIL TayseerHesham Error: closed
+    at ws.onclose (/home/runner/work/wahy-quran/wahy-quran/bayan-real/cdp.js:7:73)
+    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:843:20)
+    at WebSocket.dispatchEvent (node:internal/event_target:776:26)
+    at fireEvent (node:internal/deps/undici/undici:12142:14)
+    at Socket.onSocketClose (node:internal/deps/undici/undici:12557:7)
+    at Socket.emit (node:ev
+06:04:16 js CLOSED
+06:04:16 1 FAILED
