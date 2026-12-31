@@ -1,0 +1,98 @@
+03:46:04 android 16 versionName=134.0.6998.135 MemTotal:        4008620 kB
+03:46:08 Performing Streamed Install
+Success
+03:46:49 opened 8489 Chrome/134 app 41 mem 4 411x841@2.625 sw static-v1
+03:47:05 page 46
+03:47:05 === download
+03:47:10 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":1800,"calls":2,"c":[[46,492,"null"],[46,487,"null"]]}
+03:47:36 saved after 26064
+03:47:53 shown 17546
+03:47:53 --- download 48.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":633,"calls":3,"c":[[46,492,"null"],[46,487,"null"],[46,16072,"ok"]]} mem github.ahmedelshewi.musahhih 226, 0 760 logs 
+03:47:55 total 82696
+-rwxrws--- 1 u0_a226 ext_data_rw 84675793 2026-12-31 03:47 tay_TayseerAsem.pdf
+03:47:55 === turns-fast
+03:47:57 now {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":167,"calls":3,"c":[[46,492,"null"],[46,487,"null"],[46,16072,"ok"]]} github.ahmedelshewi.musahhih 225, 0 730
+03:47:57 settled 10
+03:47:57 --- turns-fast 1.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":17,"calls":3,"c":[[46,492,"null"],[46,487,"null"],[46,16072,"ok"]]} mem github.ahmedelshewi.musahhih 224, 0 730 logs 
+03:47:58 === riwaya-change
+03:48:02 shown 60
+03:48:02 --- riwaya-change 4.0 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":13,"gap":817,"calls":9,"c":[[46,30,"ok"],[46,28,"ok"],[46,14,"ok"],[46,14,"ok"],[46,69,"ok"],[46,70,"ok"]]} mem github.ahmedelshewi.musahhih 230, 0 808 logs 
+03:48:03 === more
+03:48:32 warsh saved 14404 shown 13836
+03:48:54 qalun saved 8819 shown 12116
+03:48:54 total 373244
+-rwxrws--- 1 u0_a226 ext_data_rw 118705900 2026-12-31 03:48 f118705900.part
+-rwxrws--- 1 u0_a226 ext_data_rw  84675793 2026-12-31 03:47 tay_TayseerAsem.pdf
+-rwxrws--- 1 u0_a226 ext_data_rw  86290129 2026-12-31 03:48 tay_TayseerKaloon.pdf
+-rwxrws--- 1 u0_a226 ext_data_rw  92511141 2026-12-31 03:48 tay_TayseerWarsh.pdf
+03:48:54 --- more 50.7 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":21,"gap":767,"calls":15,"c":[[46,84,"null"],[46,90,"null"],[46,13057,"ok"],[46,18,"null"],[46,16,"null"],[46,11824,"ok"]]} mem github.ahmedelshewi.musahhih 225, 0 988 logs 
+03:48:54 === air
+03:49:03 air-same warsh 316 {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":23,"gap":567,"calls":17,"c":[[46,13057,"ok"],[46,18,"null"],[46,16,"null"],[46,11824,"ok"],[46,46,"ok"],[46,43,"ok"]]}
+03:49:03    {"st":{"s":"done","b":92511141,"t":92511141},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 92511141",null,2048,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/92511141",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/92511141",1024,"/CIDT"],"cdn":[],"q":[146,4864]}
+03:49:04 air-same qalun 118 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":25,"gap":433,"calls":19,"c":[[46,16,"null"],[46,11824,"ok"],[46,46,"ok"],[46,43,"ok"],[46,10,"ok"],[46,8,"ok"]]}
+03:49:04    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 86290129",null,20480,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/86290129",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/86290129",1024,"\u0019¼*4"],"cdn":[],"q":[146,4864]}
+03:49:04 air-same shuba 124 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":27,"gap":250,"calls":21,"c":[[46,46,"ok"],[46,43,"ok"],[46,10,"ok"],[46,8,"ok"],[46,13,"ok"],[46,11,"ok"]]}
+03:49:04    {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 84675793",null,2048,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/84675793",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/84675793",1024,"^\u001e>cV"],"cdn":[],"q":[146,4864]}
+03:49:13 open 208 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":83,"calls":0,"c":[]}
+03:49:14 air-new warsh 410 {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":2,"gap":483,"calls":2,"c":[[46,281,"ok"],[46,279,"ok"]]}
+03:49:15    {"st":{"s":"done","b":92511141,"t":92511141},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 92511141",null,69632,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/92511141",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/92511141",1024,"/CIDT"],"cdn":[],"q":[145,4864]}
+03:49:16 air-new qalun 285 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":483,"calls":4,"c":[[46,281,"ok"],[46,279,"ok"],[46,56,"ok"],[46,50,"ok"]]}
+03:49:16    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 86290129",null,71680,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/86290129",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/86290129",1024,"\u0019¼*4"],"cdn":[],"q":[145,4864]}
+03:49:17 air-new shuba 324 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":517,"calls":6,"c":[[46,281,"ok"],[46,279,"ok"],[46,56,"ok"],[46,50,"ok"],[46,69,"ok"],[46,74,"ok"]]}
+03:49:17    {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":false,"small":"محفوظ","r":[200,"0, 84675793",null,645120,"%PDF-"],"r0-":[206,"0, 1024","bytes 0-1023/84675793",1024,"%PDF-"],"r40":[206,"0, 1024","bytes 40000000-40001023/84675793",1024,"^\u001e>cV"],"cdn":[],"q":[145,4864]}
+03:49:18 --- air 23.0 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":33,"calls":6,"c":[[46,281,"ok"],[46,279,"ok"],[46,56,"ok"],[46,50,"ok"],[46,69,"ok"],[46,74,"ok"]]} mem github.ahmedelshewi.musahhih 242, 0 681 logs ERROR start TypeError: Failed to fetch
+    at <anonymous>:2481:19
+    at <anonymous>:2513:3
+    at next (https://ahmedelshewi.github.io/wahy-quran/musahhih/:528:158)
+    at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:529:181) | EXC TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+03:49:19 === slow
+03:49:28 slow x1 warsh ms 378 MB read 2 requests 0 github.ahmedelshewi.musahhih 252, 0 459 [[46,40,"ok"],[46,37,"ok"]]
+03:49:35 slow x1 qalun ms 176 MB read 1 requests 1 github.ahmedelshewi.musahhih 247, 0 651 [[46,40,"ok"],[46,37,"ok"],[46,28,"ok"],[46,26,"ok"]]
+03:49:55 slow x6 warsh ms 1623 MB read 4 requests 3 github.ahmedelshewi.musahhih 248, 0 450 [[46,1435,"ok"],[46,1393,"ok"]]
+03:50:03 slow x6 qalun ms 301 MB read 1 requests 2 github.ahmedelshewi.musahhih 245, 0 645 [[46,1435,"ok"],[46,1393,"ok"],[46,124,"ok"],[46,98,"ok"]]
+03:50:09 --- slow 50.6 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":67,"calls":4,"c":[[46,1435,"ok"],[46,1393,"ok"],[46,124,"ok"],[46,98,"ok"]]} mem github.ahmedelshewi.musahhih 240, 0 726 logs EXC TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+03:50:10 === ahead
+03:50:14 next 149
+03:50:17 next 3
+03:50:21 next 3
+03:50:25 next 4
+03:50:28 next 4
+03:50:32 next 3
+03:50:36 next 4
+03:50:39 next 4
+03:50:39 --- ahead 29.2 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":750,"calls":4,"c":[[46,1435,"ok"],[46,1393,"ok"],[46,124,"ok"],[46,98,"ok"]]} mem github.ahmedelshewi.musahhih 256, 0 700 logs 
+03:50:40 === again
+03:50:53 page 315 since start 6525 []
+03:51:06 page 18 since start 7518 []
+03:51:07 --- again 26.6 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":17,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 241, 0 425 logs ERROR start TypeError: Failed to fetch
+    at <anonymous>:2481:19
+    at <anonymous>:2513:3
+    at next (https://ahmedelshewi.github.io/wahy-quran/musahhih/:528:158)
+    at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:529:181)
+03:51:07 === noread
+03:51:07 total 373244
+---------- 1 root root 118705900 2026-12-31 03:48 f118705900.pdf
+---------- 1 root root  84675793 2026-12-31 03:47 tay_TayseerAsem.pdf
+---------- 1 root root  86290129 2026-12-31 03:48 tay_TayseerKaloon.pdf
+---------- 1 root root  92511141 2026-12-31 03:48 tay_TayseerWarsh.pdf
+03:51:21 noread warsh 237 {"p":46,"v":"imgriw","r":"warsh","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":2,"gap":367,"calls":2,"c":[[46,25,"ok"],[46,22,"ok"]]}
+03:51:21    {"st":{"s":"done","b":92511141,"t":92511141},"app":"41","on":false,"small":"محفوظ","r":"TypeError: Failed to fetch","r0-":"TypeError: Failed to fetch","r40":"TypeError: Failed to fetch","cdn":[],"q":[145,4864]}
+03:51:21 noread qalun 193 {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":200,"calls":4,"c":[[46,25,"ok"],[46,22,"ok"],[46,13,"ok"],[46,11,"ok"]]}
+03:51:22    {"st":{"s":"done","b":86290129,"t":86290129},"app":"41","on":false,"small":"محفوظ","r":"TypeError: Failed to fetch","r0-":"TypeError: Failed to fetch","r40":"TypeError: Failed to fetch","cdn":[],"q":[145,4864]}
+03:51:22 noread shuba 110 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":183,"calls":6,"c":[[46,25,"ok"],[46,22,"ok"],[46,13,"ok"],[46,11,"ok"],[46,19,"ok"],[46,17,"ok"]]}
+03:51:22    {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":false,"small":"محفوظ","r":"TypeError: Failed to fetch","r0-":"TypeError: Failed to fetch","r40":"TypeError: Failed to fetch","cdn":[],"q":[145,4864]}
+03:51:22 renew false
+03:51:25 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":50,"calls":6,"c":[[46,25,"ok"],[46,22,"ok"],[46,13,"ok"],[46,11,"ok"],[46,19,"ok"],[46,17,"ok"]]} {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":false,"small":"محفوظ","r":"TypeError: Failed to fetch","r0-":"TypeError: Failed to fetch","r40":"TypeError: Failed to fetch","cdn":[],"q":[145,4864]}
+03:51:29 renew offline null
+03:51:32 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":17,"calls":6,"c":[[46,25,"ok"],[46,22,"ok"],[46,13,"ok"],[46,11,"ok"],[46,19,"ok"],[46,17,"ok"]]} {"st":{"s":"done","b":84675793,"t":84675793},"app":"41","on":false,"small":"محفوظ","r":"TypeError: Failed to fetch","r0-":"TypeError: Failed to fetch","r40":"TypeError: Failed to fetch","cdn":[],"q":[145,4864]}
+03:51:33 --- noread 26.0 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":6,"gap":17,"calls":6,"c":[[46,25,"ok"],[46,22,"ok"],[46,13,"ok"],[46,11,"ok"],[46,19,"ok"],[46,17,"ok"]]} mem github.ahmedelshewi.musahhih 237, 0 577 logs EXC TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+03:51:34 crash 
+03:51:34 lmk 12-31 03:50:53.736  6050  6050 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script.", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/ (0)
+12-31 03:51:00.011  6193  6213 E chromium: [1231/035100.010960:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 03:51:01.742  6193  6193 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" resulted in a network error response: the promise was rejected.", source:  (0)
+12-31 03:51:01.745  6193  6193 I chromium: [INFO:CONSOLE(91)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (91)
+12-31 03:51:03.602  6193  6193 I chromium: [INFO:CONSOLE(2507)] "start TypeError: Failed to fetch
+12-31 03:51:03.602  6193  6193 I chromium:     at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:529:181)", source:  (2507)
+12-31 03:51:08.732  6324  6342 E chromium: [ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-31 03:51:08.811  6324  6348 E chromium: [ERROR:simple_version_upgrade.cc(156)] Failed to write a new fake index.
+12-31 03:51:09.152  6324  6349 E chromium: [ERROR:simple_version_upg
