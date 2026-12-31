@@ -82,7 +82,7 @@ function black(cv){ try{ const c=document.createElement('canvas'), w=c.width=48,
 async function draw(j){ const go=()=>{ if(j.stale) throw left(); }, h=await held(j.key); if(h) return h; go(); const d=await PageTurn.pix.doc(j.at,j.src); if(d.fault) d.fault.catch(e=>{ PageTurn.pix.forget(j.at); if(j.kill) j.kill(e); }); go(); if(j.k<1||j.k>d.numPages) throw new Error('page'); const pg=await d.getPage(j.k); go();
   const v0=pg.getViewport({scale:1}), sc=Math.min(j.w/v0.width,Math.sqrt(16e6/(v0.width*v0.height))), vp=pg.getViewport({scale:sc}); let cv=null;
   // (drawn by the processor, not the screen's chip: the chip's memory gave out on a page this large and left it black, whole or in part, without any error, seen Dec 31 on the emulators. A black page is never shown: it is drawn once more the other way, then said)
-  try{ for(let n=0;;n++){ cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height); const x=cv.getContext('2d',{alpha:false,willReadFrequently:!n}); if(!x) throw new Error('memory'); j.rt=pg.render({canvasContext:x,viewport:vp}); await j.rt.promise; j.rt=null; go(); if(!black(cv)) break; cv.width=cv.height=0; if(n) throw new Error('black'); }
+  try{ for(let n=0;;n++){ cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height); const x=cv.getContext('2d',{alpha:false,willReadFrequently:!n}); if(!x) throw new Error('memory'); j.rt=pg.render({canvasContext:x,viewport:vp}); await j.rt.promise; j.rt=null; go(); if(!black(cv)||(n&&j.k<5)) break;   /* (the cover may be dark in its own print) */ cv.width=cv.height=0; if(n) throw new Error('black'); }
     const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.95)); if(!b||b.size<500) throw new Error('memory'); return URL.createObjectURL(b); }
   finally{ j.rt=null; if(cv) cv.width=cv.height=0; try{ pg.cleanup(); }catch(e){} } }
 // Masahif al-Taysir (his ask Dec 21: «لكل رواية مصحف التيسير pdf»): the publisher gives each riwaya as a free PDF; he downloads it
@@ -113,8 +113,11 @@ const toff=k=>{ try{ const v=localStorage.getItem('mus.toff.'+k); return v==null
 function tshift(d){ const t=tay(); if(!t) return; try{ localStorage.setItem('mus.toff.'+t.key,String(toff(t.key)+d)); }catch(e){} }
 async function hasTay(){ const t=tay(); return !!(t&&((window.TaySaved&&window.TaySaved(t.key))||(window.OwnLib&&await window.OwnLib.get('u:'+t.id)))); }
 // the page's picture; null when the file is not on this device; an error, with its reason, when it is here and its page cannot be shown
+// where the introduction and the signs stand in this file: read from its own outline once, after the page is on the screen and while nothing else is asked for
+let LT=0; function learnTay(k,f,ms){ clearTimeout(LT); LT=setTimeout(()=>{ if(JOB||NEXT||document.hidden){ learnTay(k,f,1500); return; } PageTurn.pix.doc(f[0],f[1]).then(d=>TayBayan.learn(k,d)).then(r=>{ if(r&&window.TayLearned) TayLearned(k,r); }).catch(()=>{}); },ms); }
 async function taysirPage(p){ const t=tay(); if(!t) return null; const f=await tfile(t); if(!f) return null; if(!okd){ if(FELL.k===t.key&&FELL.n>=3) throw new Error('fell'); mark(t.key+':'+(FELL.k===t.key?FELL.n+1:1)+':'+Date.now()); }
-  try{ const u=await now(f[0],f[1],p+toff(t.key)); okd=true; mark(''); return u; }catch(e){ if(!(e&&e.message==='left')) mark(''); throw e; } }
+  const lf=p<1&&window.TayBayan?TayBayan.at(t.key,p):null; if(p<1&&!lf) throw new Error('page');
+  try{ const u=await now(f[0],f[1],lf?lf[0]:p+toff(t.key)); okd=true; mark(''); if(window.TayBayan&&TayBayan.wants(t.key)) learnTay(t.key,f,p<1?200:4000); return u; }catch(e){ if(!(e&&e.message==='left')) mark(''); throw e; } }
 // he asks for it again: the mark is lifted; with a key: the file of that name is put away (it is brought again)
 const tayLook=async key=>window.TaySaved&&window.TaySaved(key)?PageTurn.pix.inTime(PageTurn.pix.look(libU('tay_'+key)),8000).catch(e=>({st:0,size:0,err:e.message})):null;   // what the phone answers for the file, for the line that he can photograph
 function tayAnew(key){ FELL={}; if(key) PageTurn.pix.forget('lib:tay_'+key); anew(); }

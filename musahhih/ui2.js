@@ -60,7 +60,7 @@
   function label(){ const v=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset||{};
     const f=$('riwTop')&&$('riwTop').firstElementChild, rt=((f||$('riwTop')||{}).textContent||'').replace(/\s+/g,' ');
     const r=rt.replace(/^.*?الرواية:\s*/,'').split(/\s+عن\s|\s*من طريق/)[0].trim();
-    const tayOn=/^مصاحف التيسير/.test(((document.querySelector('.riwtop')||{}).textContent||'').trim());   // Taysir really on the screen, not only chosen
+    const tayOn=RS()==='taysir';   // Taysir chosen: since Dec 31 its own page or a sheet about it stands there, never Sheikh Damra's
     const vs=v.v==='imgtaj'?'التجويد':v.v==='imgriw'?(tayOn?'التيسير':'ضمرة'):'١٤٠٥';
     mb.innerHTML=BOOK+'<span></span>'; { const full=(r?r+'، ':'')+vs; mb.lastChild.textContent=full.length>11&&r?r:full.replace('،',''); mb.setAttribute('aria-label','المصحف والرواية: '+full); } }
   function sheet(){ const s=$('musS'), on=(document.querySelector('#views button[aria-pressed=true]')||{}).dataset?.v==='imgriw', tw=!!(window.TayTab&&TayTab.on());
