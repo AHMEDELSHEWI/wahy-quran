@@ -1,0 +1,10 @@
+aldosary-warsh:19 1631 0.034
+saltani-dhakwan:19 1083 0.031
+husary-warsh:55 989 0.036
+saber-warsh:74 494 0.089
+saltani-dhakwan:78 258 0.018
+husary-duri:81 231 0.044
+aldosary-warsh:82 144 0.005
+sufi-khalaf:90 109 0.035
+saber-susi:87 109 0.024
+minshawi-hafs:93 68 0.012

@@ -1,0 +1,10 @@
+basit-warsh:19 1503 0.030
+saltani-durikisai:19 1090 0.061
+aldosary-warsh:74 483 0.069
+husary-warsh:74 544 0.066
+saltani-dhakwan:74 361 0.020
+aldosary-warsh:79 306 0.026
+saber-warsh:81 210 0.012
+saber-susi:90 108 0.032
+aldosary-warsh:87 113 0.018
+saber-susi:91 91 0.012
