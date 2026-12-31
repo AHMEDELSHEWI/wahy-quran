@@ -27,7 +27,7 @@ const T=window.TayTab={MB,size,st,pct,mb,
   before(k){ if(want){ put('mus.riwSrc','taysir'); if(k!=='hafs') put('mus.riwVw','riw'); } else if(src()) put('mus.riwSrc','damra'); },
   after(){ if(want&&window.RiwPage&&RiwPage.tay()) T.show(); },
   show(){ if(MushafCtx.view()!=='imgriw') setView('imgriw'); else tayRe(); },
-  cancel(key){ try{ if(window.MusahhihLib&&MusahhihLib.remove) MusahhihLib.remove('tay_'+key); }catch(e){} T.off(key); },
+  cancel(key){ try{ if(window.MusahhihLib&&MusahhihLib.remove) MusahhihLib.remove('tay_'+key); }catch(e){} RiwPage.tayAnew(key); T.off(key); },
   async own(){ try{ const ks=[...new Set(Object.keys(MB))]; await Promise.all(ks.map(async k=>{ OWN[k]=!!(window.OwnLib&&await OwnLib.get('u:taysir:'+k)); })); T.paint(); }catch(e){} },
   paint(){ const d=$('musD'); if(!d) return false; let run=false; d.querySelectorAll('[data-tk]').forEach(e=>{ const x=st(e.dataset.tk), s=smallTxt(e.dataset.tk); if(x.s==='run') run=true; if(e.textContent!==s){ e.textContent=s; e.classList.toggle('tok',x.s==='done'); } });
     d.querySelectorAll('[data-tl]').forEach(e=>{ const t=RiwPage.tay(); if(!t||t.key!==e.dataset.tl) return; const x=st(t.key), s=lineTxt(t); if(x.s==='run') run=true; if(e.textContent!==s) e.textContent=s; const b=d.querySelector('[data-tx]'); if(b&&x.s!=='run') b.remove(); }); return run; },

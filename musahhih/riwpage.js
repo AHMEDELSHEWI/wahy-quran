@@ -49,22 +49,33 @@ function full(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n==
 // the volume's cover and its title page (which riwaya, and whose readings are in the margin), before al-Fatiha
 function cover(){ const c=cur(); if(!c) return []; const o=c.m.off|0, out=[]; for(let n=0;n<Math.min(o,2);n++) out.push(pg(c,n,W())); return out; }
 // the original PDF on this device: his own copy (IndexedDB) or the Android app's saved file
-const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/'+(Promise.withResolvers&&URL.parse?'':'legacy/')+'build/'; let PJS=null, DOC=null, DOCID='', dying=null;
-const pdfjs=()=>window.PageTurn.pix.pdfjs();   // (one reader of PDF files for the whole program: pageturn.js)
 
 function savedKey(id){ const L=window.MusahhihLib; if(!L||!LD) return ''; const all=LD[id]||[]; const f=all.length===1?all[0]:null; if(!f) return ''; const k='f'+f[1]; try{ const s=JSON.parse(L.status(JSON.stringify([k]))); return s[k]&&s[k].s==='done'?k:''; }catch(e){ return ''; } }
 async function hasPdf(){ const c=cur(); if(!c) return ''; if(window.OwnLib&&await window.OwnLib.get('u:'+c.id)) return 'own'; return savedKey(c.id)?'apk':''; }
-async function doc(c){ if(DOC&&DOCID===c.id) return DOC; if(DOC){ try{ dying=DOC.destroy().catch(()=>{}); }catch(e){} DOC=null; } await dying;
-  const pj=await pdfjs(), own=window.OwnLib?await window.OwnLib.get('u:'+c.id):null, k=own?'':savedKey(c.id); if(!own&&!k) return null;
-  DOC=own?await window.OwnLib.doc(pj,own):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; DOCID=c.id; return DOC; }
+const libU=k=>new URL('__lib/'+k+'.pdf',document.baseURI).href;
+const ownOf=async id=>window.OwnLib?await PageTurn.pix.inTime(window.OwnLib.get('u:'+id),8000).catch(()=>null):null;
+async function file(c){ const own=await ownOf(c.id), k=own?'':savedKey(c.id); return own?['own:'+c.id+':'+own.size,own]:k?['lib:'+k,libU(k)]:null; }
+// ---- one page at a time ----
+// His report (Dec 30 2026: «مش شغال وبيهنج الجهاز ومش عاوز يفتح»): a page of a saved file that could not be drawn was asked for again at once, for ever, with
+// «جارٍ إحضار الصفحة…» on the screen, and every page passed over by a quick finger was drawn whole beside the others. Now only the page he is on is drawn: a newer one
+// stops the one before it ('left'), the same page asked for twice is drawn once, the last six stay ready, and a page that does not come in time is an error, said on the screen
+const DRAWN=new Map(), left=()=>new Error('left'); let JOB=null, NEXT=null;
+function drop(j){ if(!j) return; j.stale=1; if(j.rt) try{ j.rt.cancel(); }catch(e){} if(j.kill) j.kill(left()); }
+function ask(at,src,k){ const w=wide(), key=at+'|'+k+'|'+w, u=DRAWN.get(key); if(u){ DRAWN.delete(key); DRAWN.set(key,u); return Promise.resolve(u); }
+  for(const j of [NEXT,JOB]) if(j&&j.key===key&&!j.stale) return j.p;
+  const j={key,at,src,k,w}; j.p=new Promise((ok,no)=>{ j.ok=ok; j.no=no; }); j.p.catch(()=>{}); if(NEXT) NEXT.no(left()); NEXT=j; if(JOB) drop(JOB); else run(); return j.p; }
+async function run(){ while(NEXT){ const j=JOB=NEXT; NEXT=null; try{ const u=await PageTurn.pix.inTime(Promise.race([draw(j),new Promise((_,no)=>{ j.kill=no; })]),35000); DRAWN.set(j.key,u); while(DRAWN.size>6){ const [q,o]=DRAWN.entries().next().value; DRAWN.delete(q); URL.revokeObjectURL(o); } j.ok(u); }
+    catch(e){ if(e&&e.message==='late'){ drop(j); PageTurn.pix.fresh(); } j.no(j.stale&&!(e&&e.message==='late')?left():e||new Error('draw')); } JOB=null; } }
+// begun anew at his press: whatever is under way is let go, and the reader of PDF files is opened again
+function anew(){ if(NEXT){ NEXT.no(left()); NEXT=null; } drop(JOB); DRAWN.forEach(u=>URL.revokeObjectURL(u)); DRAWN.clear(); PageTurn.pix.fresh(); }
 // the page drawn from the PDF: as wide as the screen can show sharply (up to 2400 px, 16 million pixels at most); a picture URL
-async function pdfPage(p){ const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null) return null; const d=await doc(c); if(!d||n+1>d.numPages) return null; return draw(d,n+1); }
-const UL=[], keepU=u=>{ UL.push(u); while(UL.length>6) URL.revokeObjectURL(UL.shift()); return u; };   // only the last pages drawn stay in memory
-async function draw(d,k){
-  const pg=await d.getPage(k), v0=pg.getViewport({scale:1}), want=Math.min(2400,Math.max(1200,Math.min(innerWidth,760)*Math.min(devicePixelRatio||1,3)*1.5));
-  const sc=Math.min(want/v0.width,Math.sqrt(16e6/(v0.width*v0.height))), vp=pg.getViewport({scale:sc}), cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height);
-  await pg.render({canvasContext:cv.getContext('2d',{alpha:false}),viewport:vp}).promise;
-  return await new Promise(r=>cv.toBlob(b=>{ cv.width=cv.height=0; r(b?keepU(URL.createObjectURL(b)):null); },'image/jpeg',0.95)); }
+async function pdfPage(p){ const c=cur(); if(!c) return null; const n=leaf(c,p); if(n==null) return null; const f=await file(c); return f?ask(f[0],f[1],n+1):null; }
+const wide=()=>Math.round(Math.min(2400,Math.max(1200,Math.min(innerWidth,760)*Math.min(devicePixelRatio||1,3)*1.5)));
+async function draw(j){ const go=()=>{ if(j.stale) throw left(); }, d=await PageTurn.pix.doc(j.at,j.src); go(); if(j.k<1||j.k>d.numPages) throw new Error('page'); const pg=await d.getPage(j.k); go();
+  const v0=pg.getViewport({scale:1}), sc=Math.min(j.w/v0.width,Math.sqrt(16e6/(v0.width*v0.height))), vp=pg.getViewport({scale:sc}), cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height);
+  try{ const x=cv.getContext('2d',{alpha:false}); if(!x) throw new Error('memory'); j.rt=pg.render({canvasContext:x,viewport:vp}); await j.rt.promise; j.rt=null; go();
+    const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.95)); if(!b||b.size<500) throw new Error('memory'); return URL.createObjectURL(b); }
+  finally{ j.rt=null; cv.width=cv.height=0; try{ pg.cleanup(); }catch(e){} } }
 // Masahif al-Taysir (his ask Dec 21: «لكل رواية مصحف التيسير pdf»): the publisher gives each riwaya as a free PDF; he downloads it
 // once and picks it, and its page is drawn from his own copy at the same Madinah page. Where its pages begin in the file is not known
 // from here, so he can move the match by a page once, and it is remembered for that file.
@@ -79,18 +90,24 @@ function tayOf(k){ if(k==='hafs') return /^qasr/.test(wj(k,'munfasil'))?['Taysee
   if(k==='warsh'&&wj(k,'tariq')==='asbahani') return ['TayseerWarshAsbhany','ورش عن نافع من طريق الأصبهاني']; if(k==='khalaf_an_hamza'&&tK()) return ['TayseerKhalafHamzaTayeba','خلف عن حمزة من طريق الطيبة']; return TAY[k]; }
 const tayAlt=k=>k==='khalaf_an_hamza'?[['shatibiyya','من الشاطبية',!tK()],['tayyiba','من الطيبة',tK()]]:null;
 function tay(r){ const t=tayOf(r||riw()); return t?{key:t[0],title:t[1],id:'taysir:'+t[0],url:'http://www.alwa7y.com/downloads/'+t[0]+'.pdf'}:null; }
-let TDOC=null, TDID='';
 // his own picked copy, or the one the Android app saved from the publisher's site (__lib/tay_KEY.pdf)
-async function tdoc(){ const t=tay(); if(!t) return null; if(TDOC&&TDID===t.id) return TDOC; const own=window.OwnLib?await window.OwnLib.get('u:'+t.id):null, k=own?'':(window.TaySaved?window.TaySaved(t.key):''); if(!own&&!k) return null;
-  if(TDOC){ try{ dying=TDOC.destroy().catch(()=>{}); }catch(e){} TDOC=null; } await dying; const pj=await pdfjs();
-  TDOC=own?await window.OwnLib.doc(pj,own):await pj.getDocument({url:new URL('__lib/'+k+'.pdf',document.baseURI).href,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; TDID=t.id; return TDOC; }
+async function tfile(t){ const own=await ownOf(t.id), k=own?'':(window.TaySaved?window.TaySaved(t.key):''); return own?['own:'+t.id+':'+own.size,own]:k?['lib:'+k,libU(k)]:null; }
+// a file whose opening closed the whole program (a phone short of memory) twice running, within half an hour, is not opened a third time by itself: a mark stays while the
+// first page of a sitting is on its way, and leaving the program lifts it. It is kept by the app itself (keep): the browser's own store writes some seconds late, and a page
+// that had opened well was then taken for one that closed the program (seen Dec 31 on the emulators)
+const FK='mus.tayOpen', LB=window.MusahhihLib; let FELL={}, okd=!(LB&&LB.keep&&LB.kept); try{ const m=okd?null:/^(\w+):(\d+):(\d+)$/.exec(LB.kept(FK)||''); if(m&&Math.abs(Date.now()-m[3])<18e5) FELL={k:m[1],n:+m[2]}; }catch(e){}
+let MK=''; const mark=v=>{ if(v===MK&&!v) return; MK=v; try{ LB.keep(FK,v); }catch(e){} }; if(!okd){ if(FELL.k) MK='?'; addEventListener('pagehide',()=>mark('')); document.addEventListener('visibilitychange',()=>{ if(document.hidden) mark(''); }); }
 // where Madinah page 1 stands in each publisher file: four pages come first in all of them (seen Dec 24 in the files themselves, in the
 // Android app: with 3 every one of them showed the page before, at pages 5, 77, 300 and 604); his own ‹ › move is kept on top of it
 const TFRONT={};
 const toff=k=>{ try{ const v=localStorage.getItem('mus.toff.'+k); return v==null?(TFRONT[k]!=null?TFRONT[k]:4):+v; }catch(e){ return 4; } };
 function tshift(d){ const t=tay(); if(!t) return; try{ localStorage.setItem('mus.toff.'+t.key,String(toff(t.key)+d)); }catch(e){} }
 async function hasTay(){ const t=tay(); return !!(t&&((window.TaySaved&&window.TaySaved(t.key))||(window.OwnLib&&await window.OwnLib.get('u:'+t.id)))); }
-async function taysirPage(p){ const t=tay(); if(!t) return null; const d=await tdoc(); if(!d) return null; const k=p+toff(t.key); if(k<1||k>d.numPages) return null; return draw(d,k); }
+// the page's picture; null when the file is not on this device; an error, with its reason, when it is here and its page cannot be shown
+async function taysirPage(p){ const t=tay(); if(!t) return null; const f=await tfile(t); if(!f) return null; if(!okd){ if(FELL.k===t.key&&FELL.n>=2) throw new Error('fell'); mark(t.key+':'+(FELL.k===t.key?FELL.n+1:1)+':'+Date.now()); }
+  try{ const u=await ask(f[0],f[1],p+toff(t.key)); okd=true; mark(''); return u; }catch(e){ if(!(e&&e.message==='left')) mark(''); throw e; } }
+// he asks for it again: the mark is lifted; with a key: the file of that name is put away (it is brought again)
+function tayAnew(key){ FELL={}; if(key) PageTurn.pix.forget('lib:tay_'+key); anew(); }
 // where the fifteen lines are: the rows of ink in the middle of the page (the margin notes stand at the sides), then the widest run
 // of inked columns inside them. Each line's words share its width by their letters, from the right.
 function frame(img){ try{ const w=240, h=Math.round(img.naturalHeight*w/img.naturalWidth), cv=document.createElement('canvas'); cv.width=w; cv.height=h; const x=cv.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,w,h);
@@ -117,5 +134,5 @@ function small(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n=
 // the whole volume so that the script stays one size from page to page; x = where it stands on each page; e = the few pages that need more room)
 function trim(p){ const c=cur(), t=c&&TR&&TR[c.id]; if(!t||!(p>=1&&p<=604)) return null; if(t.e[p]) return t.e[p]; const s=t.x.substr((p-1)*4,4), x=parseInt(s.slice(0,2),36)/1000, y=parseInt(s.slice(2),36)/1000; return [x,y,x+t.w,y+t.h]; }
 const shape=()=>{ const c=cur(), t=c&&TR&&TR[c.id]; return t&&t.a||0; };   // the usual width of the volume's pictures over their height
-window.RiwPage={ready,trim,shape,cur,lay,small,tay,tayAlt,hasTay,taysirPage,tshift,has:r=>!!(r!=='hafs'&&IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
+window.RiwPage={ready,trim,shape,cur,lay,small,tay,tayAlt,hasTay,taysirPage,tayAnew,anew,tshift,has:r=>!!(r!=='hafs'&&IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
 })();

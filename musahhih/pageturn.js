@@ -130,12 +130,15 @@ const pix=(()=>{ const STORE='pages-v1', LSK='mus.ia', NF=new Set(); let K={}; t
   // ---- the book's own PDF on this device ----
   const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/'+(Promise.withResolvers&&URL.parse?'':'legacy/')+'build/'; let ENG=null;
   // (one reader of PDF files for the whole program, opened once: each window had its own, begun anew. It is handed to every file by name, so that closing one file never closes the others)
-  const pdfjs=()=>ENG||(ENG=(async()=>{ const wk=fetch(PJ+'pdf.worker.min.mjs').then(r=>r.text()), m=await import(PJ+'pdf.min.mjs'); let worker=null; try{ worker=new m.PDFWorker({port:new Worker(URL.createObjectURL(new Blob([await wk],{type:'text/javascript'})),{type:'module'})}); await worker.promise; }catch(e){ worker=null; m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; }
+  // (an answer that does not come counts as a failure: a file that could not be opened left its page waiting for ever, his report Dec 30 2026. After a late answer the reader itself is begun anew: fresh())
+  const inTime=(p,ms)=>new Promise((ok,no)=>{ const t=setTimeout(()=>no(new Error('late')),ms); Promise.resolve(p).then(v=>{ clearTimeout(t); ok(v); },e=>{ clearTimeout(t); no(e); }); });
+  let PORT=null, GEN=0; const fresh=()=>{ GEN++; ENG=null; DOCS.clear(); if(PORT){ try{ PORT.terminate(); }catch(e){} PORT=null; } }, forget=at=>{ const o=DOCS.get(at); if(o){ DOCS.delete(at); o.then(d=>d.destroy()).catch(()=>{}); } };
+  const pdfjs=()=>ENG||(ENG=(async()=>{ const wk=fetch(PJ+'pdf.worker.min.mjs').then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.text(); }); wk.catch(()=>{}); const m=await import(PJ+'pdf.min.mjs'); let worker=null; try{ worker=new m.PDFWorker({port:PORT=new Worker(URL.createObjectURL(new Blob([await wk],{type:'text/javascript'})),{type:'module'})}); await worker.promise; }catch(e){ worker=null; m.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.mjs'; }
     return Object.create(m,{getDocument:{value:o=>m.getDocument(worker?Object.assign({worker},o):o)}}); })().catch(e=>{ ENG=null; throw e; }));
   const fromBlob=(pj,b)=>{ const T=new pj.PDFDataRangeTransport(b.size,null); T.requestDataRange=(a,z)=>{ b.slice(a,z).arrayBuffer().then(x=>T.onDataRange(a,new Uint8Array(x))).catch(()=>{}); }; return pj.getDocument({range:T,length:b.size,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise; };
   const fromURL=(pj,u)=>pj.getDocument({url:u,rangeChunkSize:1<<19,disableAutoFetch:true,disableStream:true,isEvalSupported:false}).promise;
   // the last three files stay open, so a book closed and opened again does not begin anew. at = a name for the file, src = its address or the file itself
-  const DOCS=new Map(); function doc(at,src){ let p=DOCS.get(at); if(p) DOCS.delete(at); else { p=pdfjs().then(pj=>typeof src==='string'?fromURL(pj,src):fromBlob(pj,src)); p.catch(()=>{ if(DOCS.get(at)===p) DOCS.delete(at); }); } DOCS.set(at,p); while(DOCS.size>3){ const [k,o]=DOCS.entries().next().value; DOCS.delete(k); o.then(d=>d.destroy()).catch(()=>{}); } return p; }
+  const DOCS=new Map(); function doc(at,src){ let p=DOCS.get(at); if(p) DOCS.delete(at); else { p=inTime(pdfjs().then(pj=>typeof src==='string'?fromURL(pj,src):fromBlob(pj,src)),30000); p.catch(e=>{ if(DOCS.get(at)!==p) return; DOCS.delete(at); if(e&&e.message==='late') fresh(); }); } DOCS.set(at,p); while(DOCS.size>3){ const [k,o]=DOCS.entries().next().value; DOCS.delete(k); o.then(d=>d.destroy()).catch(()=>{}); } return p; }
   const wkey=(id,z)=>{ let h=5381; for(const c of id) h=(h*33^c.charCodeAt(0))>>>0; return 'w'+z+'-'+h.toString(36); };   // (waqf.js names its saved files so)
   const corsU=q=>IA+'cors/'+q.i+'/'+q.f[0].split('/').map(EE).join('/'), libKey=q=>{ try{ const a='f'+q.f[1], b=wkey(q.i+'/'+q.f[0].replace(/\.pdf$/i,''),q.f[1]), s=JSON.parse(LIB.status(JSON.stringify([a,b]))); return [a,b].find(k=>s[k]&&s[k].s==='done')||''; }catch(e){ return ''; } };
   async function own(q){ if(!q.f||!q.f[1]||!q.n||q.bad) return null; if(q._no>Date.now()) return null; let at='', src=null;
@@ -144,7 +147,7 @@ const pix=(()=>{ const STORE='pages-v1', LSK='mus.ia', NF=new Set(); let K={}; t
     if(!at){ Object.defineProperty(q,'_no',{value:Date.now()+6000,configurable:true,writable:true}); return null; }
     try{ const d=await doc(at,src); if(d.numPages===q.n) return d; q.bad=1; }catch(e){ Object.defineProperty(q,'_no',{value:Date.now()+60000,configurable:true,writable:true}); } return null; }   // (its pages must be the pictures' pages, one for one)
   // one page drawn at a time, the one he is looking at first
-  const DQ=[]; let drawing=0; const step=async()=>{ if(drawing) return; drawing=1; while(DQ.length){ DQ.sort((a,b)=>a.pri-b.pri); const t=DQ.shift(); try{ t.ok(await t.f()); }catch(e){ t.no(e); } } drawing=0; };
+  const DQ=[]; let drawing=0; const step=async()=>{ if(drawing) return; drawing=1; while(DQ.length){ DQ.sort((a,b)=>a.pri-b.pri); const t=DQ.shift(); try{ t.ok(await inTime(t.f(),35000)); }catch(e){ t.no(e); if(e&&e.message==='late') fresh(); } } drawing=0; };
   const drawAt=(d,n,w,pri)=>{ let t; const p=new Promise((ok,no)=>{ t={pri,ok,no,f:async()=>{ const g=await d.getPage(n), v0=g.getViewport({scale:1}), sc=Math.min(w/v0.width,Math.sqrt(16e6/(v0.width*v0.height))), vp=g.getViewport({scale:sc}), c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height); await g.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise; g.cleanup(); return c; }}; DQ.push(t); step(); }); p.first=()=>{ t.pri=0; }; return p; };
   // ---- the whole file, kept in the background while he reads: then every page of the book opens from the device, also without a connection ----
   const SV=new Set(); async function save1(q,title){ if(!q.f||!q.f[1]||!q.n||q.bad||SV.has(q)||!navigator.onLine||dear()||slim()) return; SV.add(q); const z=q.f[1];
@@ -185,7 +188,7 @@ const pix=(()=>{ const STORE='pages-v1', LSK='mus.ia', NF=new Set(); let K={}; t
   const need=V=>Math.max(800,Math.min(1600,Math.round((V&&V.clientWidth||innerWidth)*Math.min(window.devicePixelRatio||1,3))));
   // a page that a button on the screen leads to: made ready before he presses it
   const warm=(q,l,w,pri)=>dear()&&pri!==0?Promise.resolve():own(q).then(d=>{ if(!d) return get(q,l,rFor(q,w||need()),pri==null?2:pri); }).catch(()=>{});
-  return {here,keep,some,info,placed,byNumber,later,meta,fileOf,key,get,el,sharp,drop,leave,own,save:save1,warm,need,lost,pdfjs,doc,toImg,shot,rFor,num,has:id=>!!K[id]}; })();
+  return {here,keep,some,info,placed,byNumber,later,meta,fileOf,key,get,el,sharp,drop,leave,own,save:save1,warm,need,lost,pdfjs,doc,toImg,shot,rFor,num,inTime,fresh,forget,gen:()=>GEN,has:id=>!!K[id]}; })();
 
 // ---------- one page at a time ----------
 // o.min(), o.max(); o.el(n) = the page's element, ready to be seen (or a promise of it); o.say(n,waiting); o.shown(n,el,first); o.near = how many pages are kept ready ahead (one behind); o.left = the book is read from the left
