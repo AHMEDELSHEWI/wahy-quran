@@ -1,0 +1,123 @@
+
+===== hafs talqin
+  ok   turn 1 
+state {
+  wait: { from: 5241, ai: 5241 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5241, w: 0 }
+} أعِد ما سمعت
+after the wrong ayah {
+  wait: { from: 5241, ai: 5241 },
+  MODE: 'talqin',
+  talking: 1,
+  tries: 1,
+  bowed: false,
+  place: { ai: 5241, w: 0 }
+}
+  ok   still asked for 67:1 
+  ok   and prompted in 67:1 {"t":48599,"e":"prompt","ai":5241,"w":0,"w1":1,"q":3040,"ok":true,"x":{"t0":0.54,"t1":3.52}}
+  ok   on to 67:2 
+  ok   prompted after the half 
+  ok   at 67:2 word 5 {"t":93199,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2037,"ok":true,"x":{"t0":9.02,"t1":13}}
+{
+  wait: { from: 5242, ai: 5242 },
+  MODE: 'talqin',
+  talking: 0,
+  tries: 0,
+  bowed: false,
+  place: { ai: 5242, w: 0 }
+}
+  ok   on to 67:3 
+silence for 40 s {
+  wait: null,
+  MODE: 'talqin',
+  talking: 1,
+  tries: 2,
+  bowed: false,
+  place: { ai: 5243, w: 0 }
+}
+errs {"67:3":[],"67:1":[],"67:2":[]}
+reds []
+  ok   text shown again 
+  ok   nothing memorised 
+  ok   bar gone 
+{"t":11399,"e":"sound","x":"67:1","t0":0,"t1":null}
+{"t":26578,"e":"said","ok":true}
+{"t":27101,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":28723,"e":"got","ai":5241,"w":0,"ms":1224}
+{"t":40722,"e":"breath","k":1,"g":0.64,"w":3000}
+{"t":48599,"e":"prompt","ai":5241,"w":0,"w1":1,"q":3040,"ok":true,"x":{"t0":0.54,"t1":3.52}}
+{"t":48599,"e":"sound","x":"67:1","t0":0.54,"t1":3.52}
+{"t":51639,"e":"said","ok":true}
+{"t":52251,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":52599,"e":"got","ai":5241,"w":0,"ms":1}
+{"t":62498,"e":"sound","x":"67:2","t0":0,"t1":null}
+{"t":84813,"e":"said","ok":true}
+{"t":85330,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":85799,"e":"got","ai":5242,"w":0,"ms":0}
+{"t":91599,"e":"got","ai":5242,"w":5,"ms":0}
+{"t":93199,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2037,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":93199,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":93206,"e":"ME press again while he speaks"}
+{"t":93219,"e":"said","ok":null}
+{"t":93259,"e":"sound","x":"67:2","t0":0,"t1":null}
+{"t":115603,"e":"said","ok":true}
+{"t":116225,"e":"ME says","k":"67:2","a":null,"b":null}
+{"t":116599,"e":"got","ai":5242,"w":0,"ms":0}
+{"t":130010,"e":"sound","x":"67:3","t0":0,"t1":null}
+{"t":162379,"e":"said","ok":true}
+{"t":163299,"e":"got","ai":5243,"w":0,"ms":0}
+{"t":165399,"e":"prompt","ai":5243,"w":0,"w1":3,"q":3017,"ok":true,"x":{"t0":0.26,"t1":7.46}}
+{"t":165399,"e":"sound","x":"67:3","t0":0.26,"t1":7.46}
+{"t":172699,"e":"said","ok":true}
+{"t":173999,"e":"got","ai":5243,"w":0,"ms":1}
+{"t":176099,"e":"prompt","ai":5243,"w":0,"w1":9,"q":3040,"ok":true,"x":{"t0":0.26,"t1":16.76}}
+{"t":176099,"e":"sound","x":"67:3","t0":0.26,"t1":16.76}
+{"t":192679,"e":"said","ok":true}
+{"t":197899,"e":"stuck"}
+{"t":197959,"e":"sound","x":"67:3","t0":0,"t1":null}
+{"t":202466,"e":"said","ok":null}
+  ok   never two sounds at once []
+took 204 s
+
+===== hafs skip
+  ok   prompted 
+  ok   called back to 67:4 
+  ok   at 67:4 {"t":64995,"e":"hop","ai":5244,"w":0,"w1":2,"from":5245,"ok":true}
+  ok   called once 1
+errs {"67:2":[],"67:3":[],"67:4":[],"67:5":[],"67:6":[]}
+reds []
+{"t":11412,"e":"ME says","k":"67:2","a":null,"b":null}
+{"t":24856,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":25118,"e":"got","ai":5243,"w":0,"ms":1}
+{"t":25616,"e":"breath","k":1,"g":1.44,"w":3000}
+{"t":32095,"e":"got","ai":5243,"w":6,"ms":0}
+{"t":32254,"e":"breath","k":0,"g":0.51,"w":2000}
+{"t":44403,"e":"got","ai":5244,"w":0,"ms":0}
+{"t":46695,"e":"prompt","ai":5244,"w":0,"w1":2,"q":3040,"ok":true,"x":{"t0":0.38,"t1":4.02}}
+{"t":46695,"e":"sound","x":"67:4","t0":0.38,"t1":4.02}
+{"t":50395,"e":"said","ok":true}
+{"t":51008,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":51695,"e":"got","ai":5244,"w":0,"ms":1}
+{"t":64895,"e":"got","ai":5244,"w":0,"ms":0}
+{"t":64995,"e":"hop","ai":5244,"w":0,"w1":2,"from":5245,"ok":true}
+{"t":64995,"e":"sound","x":"67:4","t0":0.38,"t1":4.02}
+{"t":68695,"e":"said","ok":true}
+{"t":69795,"e":"got","ai":5244,"w":0,"ms":1}
+{"t":70745,"e":"ME says","k":"67:4","a":null,"b":null}
+{"t":82818,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":82995,"e":"got","ai":5245,"w":0,"ms":0}
+{"t":83854,"e":"breath","k":1,"g":1.56,"w":3000}
+{"t":96595,"e":"got","ai":5245,"w":8,"ms":1}
+{"t":97294,"e":"breath","k":0,"g":1.28,"w":2000}
+{"t":102395,"e":"got","ai":5246,"w":0,"ms":0}
+{"t":102418,"e":"ME says","k":"67:6","a":0,"b":5}
+{"t":102895,"e":"breath","k":1,"g":1.12,"w":3000}
+{"t":111402,"e":"got","ai":5246,"w":6,"ms":0}
+  ok   never two sounds at once []
+took 115 s
+
+FAILED: 0
