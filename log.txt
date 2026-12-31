@@ -1,0 +1,6 @@
+live files the same: 48 of 48 different: none
+asb {"key":"warsh-aq","page":247,"word":"إِخۡوَتِي","strip":"الهامش يَشَآءُ اِ۪نَّهُۥ وبإبدال الثانية واوًا الكامل ص ٢٤٧ ‹","old":false}
+hisham {"key":"hisham-t","page":155,"word":null,"strip":null,"old":false}
+khallad {"key":"khallad-n","page":494,"word":null,"strip":null,"old":false}
+ruways {"key":"ruways-q","page":217,"word":null,"strip":"الهامش فَأَجۡمِعُوٓاْ وبوصل الهمزة وفتح الميم الشامل ص ٢١٧، ومعه ١ ‹","old":false}
+no errors
