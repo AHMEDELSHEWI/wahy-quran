@@ -1,0 +1,5 @@
+CRASH Error: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:262
+    at <anonymous>:1:267 in (()=>{ const o={"mus.riw":"shuba","mus.view4":"imgriw","mus.riwSrc":"taysir","mus.riwVw":"riw","mus.page":"156","mus.riw
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/bayan-lab/cdp.js:17:187)
+    at async /home/runner/work/wahy-quran/wahy-quran/bayan-lab/run.js:9:2
