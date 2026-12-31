@@ -67,6 +67,8 @@ async function fill(el, a, wi, fold) {
   const k = G.MushafCtx && G.MushafCtx.riwKey ? G.MushafCtx.riwKey() : 'hafs'; el.innerHTML = html(L, wi == null ? -1 : wi, (P.env.jam.R || []).indexOf(k), fold);
   if (fold) { const d = el.firstElementChild, key = a.s + ':' + a.a; d.open = OPEN === key; d.addEventListener('toggle', e => { if (e.target === d) OPEN = d.open ? key : ''; }); }
 }
-const X = { fill, of, card, nm, people };
+/* هل في الآية خلاف له معنى: عدد كلماته */
+const has = async a => { const P = await load(); return new Set(of(J, P, a.s, a.a).map(x => x.w)).size; };
+const X = { fill, has, of, card, nm, people };
 if (typeof module !== 'undefined' && module.exports) module.exports = X; else G.Maani = X;
 })(typeof window !== 'undefined' ? window : globalThis);

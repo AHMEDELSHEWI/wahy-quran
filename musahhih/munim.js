@@ -37,15 +37,9 @@
     const x = document.createElement('div'); x.className = 'mp'; const lab = k && (t || k !== 4) ? 'من ' + mmss(s) : 'من أوله';
     if (l[3] || l[4]) x.appendChild(btn('▶ اسمع الشيخ، ' + lab, () => play(x, l, s, !l[3]))); else if (l[5]) x.appendChild(ytLink(l, s, lab)); else x.appendChild(l[10] ? btn('▶ شاهد مقطع الشيخ' + (l[2] ? '، ومدته ' + mmss(l[2]) : ''), () => tgShow(x, l)) : tgLink(l));
     d.appendChild(x); return d; }
-  const COUNT = n => n === 1 ? 'موضع آخر' : n === 2 ? 'موضعان آخران' : n % 100 >= 3 && n % 100 <= 10 ? AR(n) + ' مواضع أخرى' : AR(n) + (n % 100 > 10 ? ' موضعًا آخر' : ' موضع آخر'), BP = 5;
-  // بقية المواضع: خمسة في الشاشة، الأوضح شرحًا أولًا، وعند اختيار أحدها يُفتح وحده في مكان القائمة
-  function rest(o, R, from, s0) { o.innerHTML = ''; for (const r of R.slice(from, from + BP)) { const l = J.L[r[0]], [, t, k] = r, s = Math.max(0, t - (k ? 4 : 0)), b = btn('', () => { o.innerHTML = ''; o.appendChild(row(r, s0)); o.appendChild(btn('‹ بقية المواضع', () => rest(o, R, from, s0), 'mv')); }, 'ml'); b.style.margin = '6px 0 0'; b.style.display = 'block';
-      b.innerHTML = '<div>' + esc(l[0]) + '</div><div class="small">' + esc([k === 2 || k === 3 ? 'يشرحها' : k === 0 ? 'من آيات الدرس' : KIND[k], l[9] ? 'مقطع قصير' : s ? 'من ' + mmss(s) : ''].filter(Boolean).join('، ')) + '</div>'; o.appendChild(b); }
-    if (R.length > BP) { const n = document.createElement('div'); n.className = 'mn'; if (from) n.appendChild(btn('السابقة', () => rest(o, R, from - BP, s0), 'mv')); const c = document.createElement('span'); c.className = 'small'; c.textContent = AR(from / BP + 1) + ' من ' + AR(Math.ceil(R.length / BP)); n.appendChild(c); if (from + BP < R.length) n.appendChild(btn('التالية', () => rest(o, R, from + BP, s0), 'mv')); o.appendChild(n); } }
-  async function box(s, a) { await load(); const R = J && J.A[s + ':' + a]; if (!R || !R.length) return null; style();
-    const d = document.createElement('div'); d.className = 'tfbox mnb'; d.innerHTML = '<b>د. أحمد عبد المنعم</b>'; const o = document.createElement('div'); o.appendChild(row(R[0], s)); d.appendChild(o);
-    if (R.length > 1) { const b = btn('وله في هذه الآية ' + COUNT(R.length - 1), () => { b.remove(); if (R.length > 3) rest(o, R, 0, s); else for (const r of R.slice(1)) o.appendChild(row(r, s)); }, 'mv'); d.appendChild(b); }
-    return d; }
+  // ما في الآية من دروسه، عنصرًا عنصرًا لصف الوقفات (tadabbur.js)، والأوضح شرحًا أعلى رتبة
+  const RANK = { 2: 250, 4: 270, 5: 210, 3: 110, 0: 100, 1: 40 };
+  async function items(s, a) { if (!await load()) throw new Error('munim'); style(); return (J.A[s + ':' + a] || []).map((r, i) => { const l = J.L[r[0]], at = Math.max(0, r[1] - (r[2] ? 4 : 0)); return { id: 'm' + r[0] + '-' + i, who: 'د. أحمد عبد المنعم', h: esc(l[0]), t: '', n: 0, src: r[2] === 1 ? 'أشار فيه إلى الآية' : '', v: (l[9] ? 'مقطع قصير' : l[3] ? 'درس صوتي' : 'درس مرئي') + (at ? '، من ' + mmss(at) : l[2] ? '، ' + mmss(l[2]) : ''), k: RANK[r[2]] || 60, open: () => { const d = document.createElement('div'); d.className = 'tfbox mnb'; d.appendChild(row(r, s)); return d; } }; }); }
   // كل دروسه: السور في شاشة واحدة، ثم دروس السورة المختارة أو محاضراته وخطبه؛ يُختار الدرس فيُفتح من أوله
   function dlg() { style(); try { window.Tadabbur && Tadabbur.style && Tadabbur.style(); } catch (e) {} let d = document.getElementById('mnD');
     if (!d) { d = document.createElement('dialog'); d.id = 'mnD'; d.className = 'idx wd adw tdb mnb'; d.setAttribute('aria-label', 'دروس د. أحمد عبد المنعم'); d.innerHTML = '<div class="top"><b>دروس د. أحمد عبد المنعم</b><button class="x">إغلاق</button></div><div class="bd"></div>';
@@ -66,5 +60,5 @@
         x.appendChild(btn('▶ ' + l[0] + (l[2] ? ' (' + mmss(l[2]) + ')' : ''), open, 'ml')); r.appendChild(x); b.appendChild(r); }
       if (Q.length > PER) { const n = document.createElement('div'); n.className = 'mn'; if (from) n.appendChild(btn('السابقة', () => list(sel, from - PER, q), 'mv')); const c = document.createElement('span'); c.className = 'small'; c.textContent = AR(from / PER + 1) + ' من ' + AR(Math.ceil(Q.length / PER)); n.appendChild(c); if (from + PER < Q.length) n.appendChild(btn('التالية', () => list(sel, from + PER, q), 'mv')); b.appendChild(n); } }
     try { if (!d.open) d.showModal(); } catch (e) { d.setAttribute('open', ''); } b.scrollTop = 0; }
-  window.Munim = { list, load, box, get data() { return J; } };
+  window.Munim = { list, load, items, get data() { return J; } };
 })();
