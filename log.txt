@@ -1,0 +1,4 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+50:49 hafs cpu 50% base page seen ms 1005 ready for a touch ms 1600 scripts done ms 1327 heap MB 25.9 process MB 124 scripts 77 KB 2575 [[1005,1544],[1000,1600],[1096,1696],[1009,1642],[994,1594],[911,1599],[1299,1648],[924,1597],[999,1599],[1310,1788]]
+50:49 hafs cpu 50% now page seen ms 1010 ready for a touch ms 1639 scripts done ms 1408 heap MB 25.5 process MB 115 scripts 70 KB 2374 [[1005,1696],[1033,1695],[1012,1639],[909,1599],[1013,1638],[991,1702],[1004,1593],[1011,1637],[1010,1600],[1001,1699]]
