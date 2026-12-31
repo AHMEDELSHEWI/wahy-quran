@@ -1,0 +1,14 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+snapshot 920005
+Chromium 95.0.4638.0 
+opens ms                     1101
+late scripts ms              664
+page                         ["page pg-img",true,1,false,"function"]
+faults                       []
+engine                       {"ready":true,"worker":true,"live":false,"heard":0,"back":0,"at":"","net":false,"open":2.061800000000003,"mem":67895296,"riw":"hafs"}
+saved whole                  [2628,"shell-v1041"]
+with a line                  [null,{"late":0.7210375000000049,"slow":2.860300000000003,"look":2.1797000000000115,"words":20,"judged":20,"right":20}]
+offline opens ms             754
+offline corrects             [null,{"late":0.7073374999999942,"slow":2.7329999999999997,"look":2.1328000000000173,"words":20,"judged":20,"right":20}]
+faults                       ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?page=562:0:0"]
