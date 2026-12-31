@@ -1,0 +1,50 @@
+00:02:07 android 16 versionName=134.0.6998.135 MemTotal:        4008632 kB
+00:02:14 Performing Streamed Install
+Success
+00:02:52 opened 11465 Chrome/134 app 39 mem 4 411x841@2.625 sw static-v1
+00:03:21 page 46
+00:03:21 === download
+00:03:28 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":4,"gap":2667,"calls":2,"c":[[46,357,"null"],[46,352,"null"]]}
+00:04:06 saved after 38838
+00:04:30 shown 23639
+00:04:30 --- download 68.8 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1618,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":800,"calls":3,"c":[[46,357,"null"],[46,352,"null"],[46,23025,"ok"]]} mem github.ahmedelshewi.musahhih 233, 0 763 logs 
+00:04:34 total 82696
+-rwxrws--- 1 u0_a226 ext_data_rw 84675793 2026-12-31 00:04 tay_TayseerAsem.pdf
+00:04:34 === damaged
+00:04:35 -rw-rw---- 1 u0_a226 ext_data_rw 20971520 2026-12-31 00:04 /sdcard/Android/data/io.github.ahmedelshewi.musahhih/files/lib/tay_TayseerAsem.pdf
+00:04:54 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":0,"gap":67,"calls":0,"c":[]} github.ahmedelshewi.musahhih 264, 0 440
+00:04:59 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"","renders":1,"gap":367,"calls":1,"c":[[46]]} github.ahmedelshewi.musahhih 264, 0 593
+00:05:03 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد","renders":2,"gap":117,"calls":1,"c":[[46,5229,"ERR Invalid PDF structure."]]} github.ahmedelshewi.musahhih 248, 0 614
+00:05:08 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد","renders":2,"gap":50,"calls":1,"c":[[46,5229,"ERR Invalid PDF structure."]]} github.ahmedelshewi.musahhih 262, 0 687
+00:05:09 --- damaged 34.8 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد","renders":2,"gap":17,"calls":1,"c":[[46,5229,"ERR Invalid PDF structure."]]} mem github.ahmedelshewi.musahhih 248, 0 678 logs ERROR start TypeError: Failed to fetch
+    at <anonymous>:2434:19
+    at <anonymous>:2466:3
+    at next (https://ahmedelshewi.github.io/wahy-quran/musahhih/:528:158)
+    at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:529:181) | WARNING taysir TayseerAsem Invalid PDF structure. | WARNING taysir TayseerAsem Invalid PDF structure.
+00:05:10 === answers
+00:05:10 {"bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد\nاعرض مصحف الشيخ ضمرة","btn":["أعد المحاولة","نزِّل الملف من جديد","اعرض مصحف الشيخ ضمرة"],"page":true}
+00:05:16 asked again, still damaged
+00:05:16 {"bar":"","btn":[],"page":false}
+00:05:20 {"bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد\nاعرض مصحف الشيخ ضمرة","btn":["أعد المحاولة","نزِّل الملف من جديد","اعرض مصحف الشيخ ضمرة"],"page":true}
+00:06:20 brought anew 44 shown -1
+00:06:20 --- answers 70.1 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد","renders":5,"gap":183,"calls":3,"c":[[46,5229,"ERR Invalid PDF structure."],[46,3895,"ERR Invalid PDF structure."],[46,4176,"ERR Invalid PDF structure."]]} mem github.ahmedelshewi.musahhih 249, 0 578 logs WARNING taysir TayseerAsem Invalid PDF structure. | WARNING taysir TayseerAsem Invalid PDF structure.
+00:06:21 === noreader
+00:06:31 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد","renders":9,"gap":850,"calls":3,"c":[[46,5229,"ERR Invalid PDF structure."],[46,3895,"ERR Invalid PDF structure."],[46,4176,"ERR Invalid PDF structure."]]}
+00:06:31 --- noreader 10.1 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1600,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد","renders":9,"gap":17,"calls":3,"c":[[46,5229,"ERR Invalid PDF structure."],[46,3895,"ERR Invalid PDF structure."],[46,4176,"ERR Invalid PDF structure."]]} mem github.ahmedelshewi.musahhih 254, 0 668 logs 
+00:06:33 === hang
+00:06:45 
+00:06:47 other mushaf 43 {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد","renders":12,"gap":950,"calls":3,"c":[[46,5229,"ERR Invalid PDF structure."],[46,3895,"ERR Invalid PDF structure."],[46,4176,"ERR Invalid PDF structure."]]}
+00:06:47 --- hang 13.1 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: الملف ناقص أو تالف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nنزِّل الملف من جديد","renders":12,"gap":0,"calls":3,"c":[[46,5229,"ERR Invalid PDF structure."],[46,3895,"ERR Invalid PDF structure."],[46,4176,"ERR Invalid PDF structure."]]} mem github.ahmedelshewi.musahhih 256, 0 638 logs 
+00:06:48 crash 
+00:06:48 lmk 12-31 00:05:57.314     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-31 00:05:57.317     0     0 I init    : starting service 'exec 22 (/system/bin/lmkd --reinit)'...
+12-31 00:05:57.330     0     0 I init    : ... started service 'exec 22 (/system/bin/lmkd --reinit)' has pid 5706
+12-31 00:05:57.213   235   235 I lowmemorykiller: lmkd data connection established
+12-31 00:05:57.240   235   235 I lowmemorykiller: Wakeup counter is reset from 28 to 0
+12-31 00:05:57.240   235   235 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 00:05:57.240   235   235 I lowmemorykiller: Properties reinitilized
+12-31 00:05:57.240  5706  5706 I lowmemorykiller: lmkd updated properties successfully
+12-31 00:05:57.240   235   235 I lowmemorykiller: lmkd data connection dropped
+12-31 00:05:57.240   235   235 I lowmemorykiller: closing lmkd data connection
+12-31 00:05:57.382     0     0 I init    : Service 'exec 22 (/system/bin/lmkd --reinit)' (pid 5706) exited with status 0 oneshot service took 0.059000 seconds in background
+12-31 00:05:57.386     0     0 I init    : Sending SIGKILL to service 'exec 22 (/system/bin/lmkd --reinit)' (pid 5706) process group...
