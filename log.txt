@@ -1,0 +1,20 @@
+ready 1290
+yas-5 89s 44617
+yas-340 108s 53051
+olw-36 430s 216014
+ERR ara-50 TypeError: fetch failed
+    at node:internal/deps/undici/undici:15503:13
+    at async meta (/home/runner/work/wahy-quran/wahy-quran/til-lab/run3.js:9:75)
+    at async arc (/home/runner/work/wahy-quran/wahy-quran/til-lab/run3.js:11:33)
+    at async /home/runner/work/wahy-quran/wahy-quran/til-lab/run3
+shu2-5 54s 26590
+sud2.5-77 58s 29008
+shu2.5-235 45s 22867
+ERR shn2-404 Error: cond noise10
+    at Object.condition (/home/runner/work/wahy-quran/wahy-quran/engine-lab/lib.js:33:16)
+    at /home/runner/work/wahy-quran/wahy-quran/til-lab/run3.js:19:134
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+shu3-591 35s 17024
+talk-1-2 300s 158634
+cla-0 90s 48006
+DONE 774219
