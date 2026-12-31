@@ -1,0 +1,7 @@
+sufi-khalaf:20 1641 0.060
+saber-hafs:70 367 0.008
+minshawi-hafs:79 306 0.013
+sufi-susi:75 208 0.033
+saber-qalun:92 119 0.003
+husary-qalun:96 140 0.020
+basit-warsh:93 70 0.027

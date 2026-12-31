@@ -1,0 +1,7 @@
+saber-warsh:20 2038 0.060
+masarawi-hafs:70 295 0.043
+husary-warsh:79 330 0.015
+saber-warsh:75 301 0.014
+minshawi-hafs:92 129 0.010
+basit-warsh:96 114 0.049
+abdulkareem-asbahani:93 61 0.018

@@ -1,0 +1,7 @@
+sufi-hafs:20 1439 0.026
+saber-duri:70 290 0.042
+masarawi-hafs:79 227 0.022
+sufi-khalaf:75 234 0.062
+saber-hafs:92 122 0.003
+husary-hafs:96 156 0.009
+basit-hafs:93 63 0.021

@@ -1,0 +1,7 @@
+sufi-hafs:20 1439 0.026
+minshawi-hafs:70 340 0.038
+masarawi-hafs:79 227 0.022
+sufi-hafs:75 212 0.005
+saber-duri:92 120 0.026
+husary-duri:96 193 0.028
+aldosary-warsh:93 72 0.040
