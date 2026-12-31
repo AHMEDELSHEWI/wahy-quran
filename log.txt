@@ -1,0 +1,20 @@
+ready 12
+ia601009.us.archive.org ia601009.us.archive.org ia801009.us.archive.org /32/items/menhagmuslim-book-22697-0e852aad05eb [["vol-0001-id-38177-8e4e061f48a5d5de04e0.pdf",1333984],["vol-0002-id-38178-b7d43b5d1c127ce47c6a.pdf",504719],["vol-0003-id-38179-aa4f460fdd9a68e8a72a.pdf",11102876],["vol-0004-id-38180-186c65621a106a82e16c.pdf",11918868],["vol-0005-id-38181-9c0abcf32b4d0269e002.pdf",11702722],["vol-0006-id-38182-e62c41ec173d13bb9612.pdf",11240933],["vol-0007-id-38183-0677a75c2cf60c7ce622.pdf",13203588],["vol-0008-id-38184-1c3a1cd6315f73113a0b.pdf",10604031],["vol-0009-id-38185-f5c7af3d004f1129d725.pdf",8306113],["vol-0010-id-38186-1846bcb8834b2b8f24e0.pdf",12987879],["vol-0011-id-38187-785b97525870c15b9243.pdf",11776240],["vol-0012-id-38188-532f63695860d74b4378.pdf",12136241],["vol-0013-id-38189-a3f87a1db4cd7ab55602.pdf",11038835],["vol-0014-id-38190-3bc792cb9f2f6cbfb6f2.pdf",12000277],["vol-0015-id-38191-47ab0f391dc4b296c79e.pdf",13519531],["vol-0016-id-38192-814d0cc5f73ae3cf0d22.pdf",9190492],["vol-0017-id-38193-ef7279a930d2a1cd6d1d.pdf",8326962]]
+0 {"st":404,"size":0,"pdf":false}
+1 {"st":404,"size":0,"pdf":false}
+2 {"st":404,"size":0,"pdf":false}
+3 {"st":404,"size":0,"pdf":false}
+4 {"st":404,"size":0,"pdf":false}
+5 {"st":404,"size":0,"pdf":false}
+6 {"st":404,"size":0,"pdf":false}
+7 {"st":404,"size":0,"pdf":false}
+cors bytes=0-1023 ERR Failed to fetch
+cors bytes=100000-165535 ERR Failed to fetch
+cors whole ERR Failed to fetch
+direct ia601009.us.archive.org ERR Failed to fetch
+direct ia601009.us.archive.org ERR Failed to fetch
+direct ia801009.us.archive.org ERR Failed to fetch
+ERR Error: TypeError: Failed to fetch
+    at <anonymous>:1:131 in (async()=>{ const D=document.getElementById('PR'); D.innerHTML=''; const pj=await PageTurn.pix.pdfjs(), b=await (await f
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/ml/cdp.js:12:165)
+    at async /home/runner/work/wahy-quran/wahy-quran/ml/probe.js:11:39
