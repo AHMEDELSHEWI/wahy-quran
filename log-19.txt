@@ -1,0 +1,2 @@
+basit-warsh:85 189 0.007
+suwaid-hafs:93 76 0.012
