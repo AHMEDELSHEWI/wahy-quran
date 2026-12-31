@@ -1,0 +1,33 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+first open                     1563
+whole                          3472
+have                           shell-v1038
+  at 2040                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",107]
+  at 4044                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",108]
+  at 6050                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",108]
+  at 8056                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",118]
+  at 10062                     ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",118]
+no line, open 0                -1
+logs                           ["LOST net::ERR_FAILED  css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap","LOST net::ERR_FAILED  050.bin?v=3","LOST net::ERR_FAILED  050.bin?v=3","LOST net::ERR_FAILED  050.bin?v=3","LOST net::ERR_FAILED  051.bin?v=3","LOST net::ERR_FAILED  049.bin?v=3","LOST net::ERR_FAILED  052.bin?v=3","LOST net::ERR_FAILED  050.bin?v=3","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?bars=1&nooff=1&page=50:0:0"]
+  at 2025                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",107]
+  at 4030                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",108]
+  at 6036                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",108]
+  at 8042                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",118]
+  at 10048                     ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",118]
+no line, open 1                -1
+logs                           ["LOST net::ERR_FAILED  css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap","LOST net::ERR_FAILED  050.bin?v=3","LOST net::ERR_FAILED  050.bin?v=3","LOST net::ERR_FAILED  050.bin?v=3","LOST net::ERR_FAILED  051.bin?v=3","LOST net::ERR_FAILED  049.bin?v=3","LOST net::ERR_FAILED  052.bin?v=3","LOST net::ERR_FAILED  050.bin?v=3","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?bars=1&nooff=1&page=50:0:0"]
+  at 2136                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",107]
+  at 4142                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",108]
+  at 6147                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",108]
+  at 8153                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",118]
+  at 10160                     ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",118]
+no line, open 2                -1
+logs                           ["LOST net::ERR_FAILED  css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap","LOST net::ERR_FAILED  050.bin?v=3","LOST net::ERR_FAILED  050.bin?v=3","LOST net::ERR_FAILED  050.bin?v=3","LOST net::ERR_FAILED  051.bin?v=3","LOST net::ERR_FAILED  049.bin?v=3","LOST net::ERR_FAILED  052.bin?v=3","LOST net::ERR_FAILED  050.bin?v=3","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?bars=1&nooff=1&page=50:0:0"]
+  at 2024                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",107]
+  at 4029                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",108]
+  at 6034                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",108]
+  at 8040                      ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",118]
+  at 10047                     ["complete",false,true,true,true,95,true,"https://127.0.0.1:8443/musahhih/?bars=1&nooff=1&page=50",118]
+no line, open 3                -1
+logs                           ["LOST net::ERR_FAILED  css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap","LOST net::ERR_FAILED  050.bin?v=3","LOST net::ERR_FAILED  050.bin?v=3","LOST net::ERR_FAILED  050.bin?v=3","LOST net::ERR_FAILED  051.bin?v=3","LOST net::ERR_FAILED  049.bin?v=3","LOST net::ERR_FAILED  052.bin?v=3","LOST net::ERR_FAILED  050.bin?v=3","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?bars=1&nooff=1&page=50:0:0"]
