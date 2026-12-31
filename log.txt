@@ -1,0 +1,42 @@
+ok   wird {"id":"hmD","box":[501,792],"over":[],"cut":[],"small":0}
+ok   wird الحصاد {"id":"hmD","box":[236,792],"over":[],"cut":[],"small":0}
+ok   wird الأوسمة {"id":"hmD","box":[144,792],"over":[],"cut":[],"small":0}
+ok   wird طلابي وأسرتي {"id":"hmD","box":[429,792],"over":[],"cut":[],"small":0}
+ok   log {"id":"natD","box":[0,792],"over":[],"cut":[],"small":0}
+ok   log السابقة {"id":"natD","box":[0,792],"over":[],"cut":[],"small":0}
+ok   log الصفحات {"id":"natD","box":[0,792],"over":[],"cut":[],"small":0}
+ok   log الجلسات {"id":"natD","box":[0,792],"over":[],"cut":[],"small":0}
+ok   mushaf {"id":"musD","box":[174,792],"over":[],"cut":[],"small":1}
+ok   search {"id":"adwSrch","box":[524,792],"over":[],"cut":[],"small":0}
+ok   settings {"id":"toolsD","box":[39,792],"over":[],"cut":[],"small":0}
+ok   mushaf awjuh {"id":"musD","box":[174,792],"over":[],"cut":[],"small":1}
+ok   qalun mushaf {"id":"musD","box":[190,792],"over":[],"cut":[],"small":0}
+ok   qalun taysir {"id":"musD","box":[244,792],"over":[],"cut":[],"small":0}
+ok   qalun awjuh {"id":"musD","box":[244,792],"over":[],"cut":[],"small":0}
+ok   qalun awjuh2 {"id":"musD","box":[190,792],"over":[],"cut":[],"small":0}
+ok   qiraat {"id":"qirD","box":[30,792],"over":[],"cut":[],"small":0}
+ok   qiraat g0 {"id":"qirD","box":[435,792],"over":[],"cut":[],"small":0}
+ok   qiraat g1 {"id":"qirD","box":[331,792],"over":[],"cut":[],"small":0}
+ok   qiraat g2 {"id":"qirD","box":[330,792],"over":[],"cut":[],"small":0}
+ok   qiraat g3 {"id":"qirD","box":[242,792],"over":[],"cut":[],"small":0}
+ok   qiraat g4 {"id":"qirD","box":[436,792],"over":[],"cut":[],"small":0}
+ok   qiraat g5 {"id":"qirD","box":[70,792],"over":[],"cut":[],"small":0}
+ok   qiraat g6 {"id":"qirD","box":[379,792],"over":[],"cut":[],"small":0}
+ok   qiraat g7 {"id":"qirD","box":[430,792],"over":[],"cut":[],"small":0}
+ok   qiraat g8 {"id":"qirD","box":[480,792],"over":[],"cut":[],"small":0}
+ok   qiraat g9 {"id":"qirD","box":[500,792],"over":[],"cut":[],"small":0}
+ok   qiraat g10 {"id":"qirD","box":[203,792],"over":[],"cut":[],"small":0}
+ok   qiraat g11 {"id":"qirD","box":[356,792],"over":[],"cut":[],"small":0}
+ok   qiraat g12 {"id":"qirD","box":[316,792],"over":[],"cut":[],"small":0}
+ok   qiraat g13 {"id":"qirD","box":[597,792],"over":[],"cut":[],"small":0}
+ok   qiraat g14 {"id":"qirD","box":[30,792],"over":[],"cut":[],"small":0}
+ok   qiraat g15 {"id":"qirD","box":[30,792],"over":[],"cut":[],"small":0}
+ok   qiraat g16 {"id":"qirD","box":[30,792],"over":[],"cut":[],"small":0}
+ok   qiraat g17 {"id":"qirD","box":[580,792],"over":[],"cut":[],"small":0}
+ok   qiraat g18 {"id":"qirD","box":[640,792],"over":[],"cut":[],"small":0}
+ok   qiraat g19 {"id":"qirD","box":[30,792],"over":[],"cut":[],"small":0}
+ok   qiraat g20 {"id":"qirD","box":[30,792],"over":[],"cut":[],"small":0}
+ok   qiraat g21 {"id":"qirD","box":[642,792],"over":[],"cut":[],"small":0}
+ok   qiraat g22 {"id":"qirD","box":[30,792],"over":[],"cut":[],"small":0}
+errors: none
+FAILED: 0 of 40
