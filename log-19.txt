@@ -1,0 +1,19 @@
+abdulkareem-asbahani:53 404 0.029
+aldosary-warsh:53 618 0.046
+basit-hafs:53 TypeError: fetch failed
+    at node:internal/deps/undici/undici:15503:13
+    at async sound (/home/runner/work/wahy-quran/wahy-quran/wlab/feat.js:9:203)
+    at async /home/runner/work/wahy-quran/wahy-quran/wlab/feat.js:25:94
+basit-warsh:53 517 0.040
+husary-duri:70 447 0.048
+minshawi-hafs:70 340 0.038
+sufi-susi:79 238 0.046
+suwaid-hafs:75 TypeError: fetch failed
+    at node:internal/deps/undici/undici:15503:13
+    at async sound (/home/runner/work/wahy-quran/wahy-quran/wlab/feat.js:9:203)
+    at async /home/runner/work/wahy-quran/wahy-quran/wlab/feat.js:25:94
+husary-hafs:92 166 0.002
+yassin-warsh:92 108 0.029
+abdulkareem-asbahani:96 84 0.021
+saber-hafs:96 109 0.022
+sufi-hafs:91 70 0.000

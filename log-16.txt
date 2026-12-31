@@ -1,0 +1,11 @@
+sufi-susi:20 1346 0.051
+aldosary-warsh:70 395 0.013
+husary-qalun:70 422 0.084
+husary-warsh:79 330 0.015
+masarawi-hafs:75 209 0.027
+minshawi-hafs:80 244 0.012
+sufi-khalaf:92 110 0.122
+sufi-susi:87 91 0.024
+yassin-warsh:96 99 0.082
+basit-hafs:93 63 0.021
+masarawi-hafs:93 57 0.012
