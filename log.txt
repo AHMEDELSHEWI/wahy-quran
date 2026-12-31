@@ -1,0 +1,44 @@
+warsh ذوات الياء في غير رؤوس الآي، والتفريق الدقيق بين ٤ حركات و٦ 3
+qalun هاء الكناية وما فيه الخلف من الفرش، وتسهيل «أرأيت» 2
+hisham تسهيل الهمزة الثانية أو تحقيقها، وإشمام «قيل» ونحوها 1
+khalaf_an_hamza إشمام الصاد في «صراط» ونحوها 1
+-qs! h355 N
+   munfasil=qasr,silah=sukun > qs/qalun-qs! h304
+   munfasil=qasr,silah=silah > ql/qalun-ql! h304
+   munfasil=tawassut,silah=all > ts/qalun-ts! h355 N
+   munfasil=tawassut,silah=sukun > ts/qalun-ts! h304
+   munfasil=tawassut,silah=silah > tl/qalun-tl! h304
+   munfasil=all,silah=all > qs/qalun-qs! h355 N
+   munfasil=all,silah=sukun > qs/qalun-qs! h355 N
+   munfasil=all,silah=silah > ql/qalun-ql! h331 N
+warsh
+   tariq=azraq,badal=all,leen=all > t0/warsh-t0! h495 N
+   tariq=azraq,badal=all,leen=all > t0/warsh-t0! h495 N
+   tariq=azraq,badal=qasr,leen=all > f0/warsh-f0! h490
+   tariq=azraq,badal=qasr,leen=tawassut > f0/warsh-f0! h490
+   tariq=azraq,badal=qasr,leen=tul > f0/warsh-f0! h490
+   tariq=azraq,badal=tawassut,leen=all > t1/warsh-t1! h490
+   tariq=azraq,badal=tawassut,leen=tawassut > t1/warsh-t1! h490
+   tariq=azraq,badal=tawassut,leen=tul > t1/warsh-t1! h490
+   tariq=azraq,badal=tul,yaa=taqlil,leen=all > t1/warsh-t1! h536
+   tariq=azraq,badal=tul,yaa=taqlil,leen=tawassut > t1/warsh-t1! h536
+   tariq=azraq,badal=tul,yaa=taqlil,leen=tul > t1/warsh-t1! h536
+   tariq=azraq,badal=tul,yaa=fath,leen=all > f1/warsh-f1! h536
+   tariq=azraq,badal=tul,yaa=fath,leen=tawassut > f1/warsh-f1! h536
+   tariq=azraq,badal=tul,yaa=fath,leen=tul > f1/warsh-f1! h536
+   tariq=azraq,badal=all,leen=tawassut > t0/warsh-t0! h495 N
+   tariq=azraq,badal=all,leen=tul > t0/warsh-t0! h495 N
+   tariq=asbahani,munfasil=all > aq/warsh-aq! h394 N
+   tariq=asbahani,munfasil=qasr > aq/warsh-aq! h363
+   tariq=asbahani,munfasil=tawassut > at/warsh-at! h363
+bazzi
+    > -/bazzi! h188
+qunbul
+    > -/qunbul! h188
+duri_abi_amr
+   munfasil=all > t/duri_abi_amr-t! h293 N
+   munfasil=qasr > q/duri_abi_amr-q! h262
+   munfasil=tawassut > t/duri_abi_amr-t! h262
+   munfasil=all > t/duri_abi_amr-t! h293 N
+
+errors: none
