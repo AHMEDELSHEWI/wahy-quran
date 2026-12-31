@@ -1,0 +1,13 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+up                             1842
+whole                          3810
+up in warsh                    1061
+  2 s                           | 
+  8 s                          جارٍ تنزيل مصحف المدينة ١٤٠٥ هجرية: ٦٠٤ من ٦٠٤ صفحات… | 
+says after 9                   تم! مصحف المدينة ١٤٠٥ هجرية كله محفوظ على جهازك، ويُفتح دون إنترنت. | 
+kept of the riwayat            36
+MB                             80.576356
+susi, never opened, no line    928
+its page                       ["page pg-img","susi-q!"]
+faults                         []
