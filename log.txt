@@ -1,0 +1,32 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+total 22632
+-rw-r--r-- 1 runner runner 23173931 Dec 31 15:38 int8.onnx
+79cca1a2fc7ef81e325a3071a5f26cfec69203ef2c63177549065cdc1022c373  /tmp/m/int8.onnx
+
+gzip9 15804735 gzip6 15806982 brotli9 15970475
+1.32.0
+
+lInteger', 37), (':DynamicQuantizeLinear', 27), (':Reshape', 26), (':Transpose', 25), (':Concat', 24), (':Gather', 14), (':MatMul', 14), (':Shape', 13), (':LayerNormalization', 13), (':Div', 8), (':Erf', 8), (':Softmax', 6), (':ConvInteger', 2), (':DequantizeLinear', 1), (':Slice', 1), (':LogSoftmax', 1)]
+[('', 17)]
+Counter({3: 19805696, 1: 3248320, 2: 1024, 7: 0})
+total 113524
+-rw-r--r-- 1 runner runner 23297472 Dec 31 15:39 basic.ort
+-rw-r--r-- 1 runner runner 23255584 Dec 31 15:39 ext.ort
+-rw-r--r-- 1 runner runner 23194663 Dec 31 15:39 full.onnx
+-rw-r--r-- 1 runner runner 23173931 Dec 31 15:38 int8.onnx
+-rw-r--r-- 1 runner runner 23319008 Dec 31 15:39 none.ort
+16371355
+16361789
+16351932
+
+int8+heads as now                    heap open 65 after runs 65 open ms 626 6.6 s sound ms 273 renderer MB 32 -> 149 max diff {"logprobs":0,"tj":0} hash ["6d878eea2756/1e63bad3c040","7658eded1d90/46074b405123","36682e80e90b/ca13e87e8fdf","8a8c4839a2ee/feb566f40d44"]
+no arena                             heap open 65 after runs 65 open ms 302 6.6 s sound ms 273 renderer MB 33 -> 150 max diff {"logprobs":0,"tj":0} hash ["6d878eea2756/1e63bad3c040","7658eded1d90/46074b405123","36682e80e90b/ca13e87e8fdf","8a8c4839a2ee/feb566f40d44"]
+no arena, no pattern                 heap open 65 after runs 65 open ms 311 6.6 s sound ms 268 renderer MB 33 -> 150 max diff {"logprobs":0,"tj":0} hash ["6d878eea2756/1e63bad3c040","7658eded1d90/46074b405123","36682e80e90b/ca13e87e8fdf","8a8c4839a2ee/feb566f40d44"]
+no prepack                           heap open 65 after runs 65 open ms 295 6.6 s sound ms 272 renderer MB 33 -> 147 max diff {"logprobs":0,"tj":0.0000152587890625} hash ["6d878eea2756/7e8884fe00c8","7658eded1d90/adc5fedfb26e","36682e80e90b/c8fb8f3fa97e","8a8c4839a2ee/2f433c934c31"]
+none.ort                             heap open 65 after runs 65 open ms 251 6.6 s sound ms 273 renderer MB 33 -> 148 max diff {"logprobs":0.6458873748779297,"tj":1.5504913330078125} hash ["27bcf68d94e0/79171f6a3673","f178255d7652/a8ee4812c849","a87a8495d897/938a4996884d","02e6b2efcb3c/67011cd59561"]
+none.ort direct                      heap open 38 after runs 38 open ms 241 6.6 s sound ms 280 renderer MB 33 -> 120 max diff {"logprobs":null,"tj":null} hash ["34e26883ba19/dd52711b1944","d979962d15ab/4c71a8f4b5b6","df1ad4089bcf/90f46300d4cb","941675dfe522/f764a74d1f44"]
+basic.ort direct                     heap open 38 after runs 38 open ms 230 6.6 s sound ms 276 renderer MB 33 -> 120 max diff {"logprobs":19192295.94341278,"tj":4745632153685.222} hash ["a9756f79a3aa/d5f48e6b81e9","1538db7266b5/5ec8c257e379","f5710e18496b/7a0aafd2b8ea","b7b01e28f8ae/806d8c498e38"]
+ext.ort direct                       heap open 37 after runs 37 open ms 208 6.6 s sound ms 278 renderer MB 33 -> 120 max diff {"logprobs":205668.90668964386,"tj":3896.5003967285156} hash ["fbb86c13b73e/7cdf87e7a31e","28dc336298e1/72a7e790b3a0","29081a506599/22fbe15aa9f1","7021992024e1/d45bccbf5051"]
+ext.ort direct no arena              heap open 37 after runs 37 open ms 207 6.6 s sound ms 275 renderer MB 33 -> 120 max diff {"logprobs":205668.90668964386,"tj":3896.5003967285156} hash ["fbb86c13b73e/7cdf87e7a31e","28dc336298e1/72a7e790b3a0","29081a506599/22fbe15aa9f1","7021992024e1/d45bccbf5051"]
+ext.ort direct no prepack no arena   heap open 37 after runs 37 open ms 197 6.6 s sound ms 268 renderer MB 33 -> 120 max diff {"logprobs":null,"tj":null} hash ["d4e1eaa57df7/7761131426bf","efbdf1b90a3b/6c8524f7f577","d9768dc0a328/a8dc5c514be4","941675dfe522/f764a74d1f44"]
