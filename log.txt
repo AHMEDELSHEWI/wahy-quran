@@ -1,0 +1,30 @@
+{
+ "places": 2179,
+ "steps": 2179,
+ "font": {
+  "14": 2,
+  "15": 5,
+  "16": 255,
+  "17": 332,
+  "18": 339,
+  "19": 518,
+  "20": 728
+ },
+ "cutW": [],
+ "noSh": 356,
+ "sign": 117,
+ "own": 1044,
+ "none": 1018,
+ "err": [],
+ "form": 0,
+ "dropped": 0,
+ "cutN": 0,
+ "errN": 0
+}
+3:83 [1]
+18:110 [1]
+ERR Error: SyntaxError: Unexpected token ';'
+    at window.__x (<anonymous>:896:20)
+    at <anonymous>:1:19 in document.getElementById('tth').hidden=true;1
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/tathbit-lab/cdp.js:12:207)
+    at async /home/runner/work/wahy-quran/wahy-quran/tathbit-lab/gallery.js:10:226
