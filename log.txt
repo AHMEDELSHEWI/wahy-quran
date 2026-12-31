@@ -1,0 +1,82 @@
+
+===== hafs salah
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":2}} {"ready":true,"worker":true,"live":true,"heard":64,"back":3.072,"at":"track 5242","net":false,"open":1.1149000000000016,"mem":140967936,"riw":"hafs"} 0.06448101311834734
+  waits {"wait":null,"MODE":"salah","talking":0,"tries":0,"bowed":false,"place":{"ai":5242,"w":5}} {"ready":true,"worker":true,"live":true,"heard":65.92,"back":0.384,"at":"track 5242","net":false,"open":1.1149000000000016,"mem":140967936,"riw":"hafs"} 0.060781410979430066
+  ok   prompted 
+  ok   prompted in 67:3 
+  ok   at word 6 {"t":103811,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3062,"ok":true,"x":{"t0":11.46,"t1":16.76}}
+errs {"1:1":[],"1:2":[],"1:3":[],"1:4":[],"1:5":[],"1:6":[],"1:7":[],"67:1":[],"67:2":[],"67:3":[]}
+  ok   no false red []
+  ok   the light is back 
+{"t":17429,"e":"ME says","k":"1:1","a":null,"b":null}
+{"t":22741,"e":"ME says","k":"1:2","a":null,"b":null}
+{"t":28620,"e":"ME says","k":"1:3","a":null,"b":null}
+{"t":29112,"e":"got","ai":2,"w":0,"ms":1}
+{"t":29436,"e":"breath","k":1,"g":1.29,"w":4000}
+{"t":33262,"e":"ME says","k":"1:4","a":null,"b":null}
+{"t":33611,"e":"got","ai":3,"w":0,"ms":0}
+{"t":34036,"e":"breath","k":0,"g":1.4,"w":3000}
+{"t":37741,"e":"ME says","k":"1:5","a":null,"b":null}
+{"t":38012,"e":"got","ai":4,"w":0,"ms":1}
+{"t":38669,"e":"breath","k":1,"g":1.56,"w":4000}
+{"t":44263,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":44711,"e":"got","ai":4,"w":3,"ms":0}
+{"t":45069,"e":"breath","k":1,"g":1.28,"w":4000}
+{"t":49621,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":50011,"e":"got","ai":6,"w":0,"ms":0}
+{"t":50549,"e":"breath","k":1,"g":1.51,"w":4000}
+{"t":64488,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":64911,"e":"breath","k":1,"g":2.08,"w":4000}
+{"t":69229,"e":"breath","k":0,"g":0.48,"w":3000}
+{"t":74291,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":74811,"e":"got","ai":5242,"w":0,"ms":0}
+{"t":74869,"e":"breath","k":1,"g":1,"w":4000}
+{"t":81011,"e":"got","ai":5242,"w":4,"ms":0}
+{"t":81111,"e":"got","ai":5242,"w":5,"ms":0}
+{"t":83211,"e":"prompt","ai":5242,"w":5,"w1":7,"q":3033,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":83212,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":87272,"e":"said","ok":true}
+{"t":87792,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":92951,"e":"ME says","k":"67:3","a":0,"b":5}
+{"t":101711,"e":"got","ai":5243,"w":6,"ms":0}
+{"t":103811,"e":"prompt","ai":5243,"w":6,"w1":9,"q":3062,"ok":true,"x":{"t0":11.46,"t1":16.76}}
+{"t":103811,"e":"sound","x":"67:3","t0":11.46,"t1":16.76}
+{"t":109171,"e":"said","ok":true}
+{"t":109577,"e":"ME says","k":"67:3","a":6,"b":null}
+{"t":115589,"e":"breath","k":0,"g":0.52,"w":3000}
+{"t":121511,"e":"got","ai":5244,"w":0,"ms":0}
+{"t":123711,"e":"prompt","ai":5244,"w":0,"w1":2,"q":3122,"ok":true,"x":{"t0":0.38,"t1":4.02}}
+{"t":123711,"e":"sound","x":"67:4","t0":0.38,"t1":4.02}
+{"t":127411,"e":"said","ok":true}
+  ok   never two sounds at once []
+took 129 s
+
+===== hafs whole
+turn 112:1 112:2 
+turn 112:3 112:4 
+turn 112:1 112:2 112:3 112:4 whole, he goes on after the opening
+  ok   done by itself 
+errs {"112:1":[],"112:2":[],"112:3":[],"112:4":[]}
+  ok   no false red []
+{"t":4139,"e":"sound","x":"112:1","t0":0,"t1":null}
+{"t":10113,"e":"sound","x":"112:2","t0":0,"t1":null}
+{"t":15259,"e":"said","ok":true}
+{"t":15906,"e":"ME says","k":"112:1","a":null,"b":null}
+{"t":19139,"e":"ME says","k":"112:2","a":null,"b":null}
+{"t":19414,"e":"breath","k":1,"g":0.52,"w":3000}
+{"t":22514,"e":"sound","x":"112:3","t0":0,"t1":null}
+{"t":28592,"e":"sound","x":"112:4","t0":0,"t1":null}
+{"t":36807,"e":"said","ok":true}
+{"t":37319,"e":"ME says","k":"112:3","a":null,"b":null}
+{"t":40652,"e":"ME says","k":"112:4","a":null,"b":null}
+{"t":46091,"e":"sound","x":"112:1","t0":0.72,"t1":3.82}
+{"t":49276,"e":"said","ok":true}
+{"t":49819,"e":"ME says","k":"112:1","a":3,"b":null}
+{"t":51014,"e":"ME says","k":"112:2","a":null,"b":null}
+{"t":53691,"e":"ME says","k":"112:3","a":null,"b":null}
+{"t":57139,"e":"ME says","k":"112:4","a":null,"b":null}
+{"t":62580,"e":"done"}
+  ok   never two sounds at once []
+took 65 s
+
+FAILED: 0
