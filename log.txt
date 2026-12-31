@@ -1,0 +1,11 @@
+Performing Streamed Install
+Success
+webview Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36 MusahhihApp/1
+ok   saved in the app 2005
+ok   heard with no line ["blob:http://localhost:8123/0d2",2.056254,314.469433,null]
+ok   moved with no line 
+ok   program opens with no line 5089
+ok   still saved 
+ok   heard after the app was closed, no line 
+errors none
+FAILED: 0
