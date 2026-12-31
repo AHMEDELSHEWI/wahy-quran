@@ -1,0 +1,9 @@
+saber-duri:19 1140 0.038
+aldosary-warsh:36 1337 0.037
+saber-duri:36 889 0.060
+suwaid-hafs:74 540 0.090
+saber-warsh:79 347 0.019
+suwaid-hafs:81 192 0.059
+suwaid-hafs:90 149 0.002
+saltani-durikisai:87 85 0.116
+saber-qalun:93 71 0.009

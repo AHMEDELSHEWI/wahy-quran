@@ -1,0 +1,10 @@
+husary-warsh:19 1795 0.023
+sufi-susi:19 985 0.042
+husary-hafs:74 444 0.031
+saber-qalun:74 399 0.066
+sufi-khalaf:74 347 0.087
+minshawi-hafs:79 306 0.013
+sufi-hafs:81 131 0.028
+saltani-durikisai:90 100 0.106
+minshawi-hafs:87 117 0.002
+sufi-susi:91 76 0.020
