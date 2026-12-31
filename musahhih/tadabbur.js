@@ -153,7 +153,7 @@ window.Tadabbur = (() => {
   // الكتب المطبوعة التي تؤخذ منها وقفات: تُعرض صفحة الكتاب نفسها عند الآية بحواشيها، والنص المكتوب تحتها لمن أراد نسخه أو حفظه
   const NB = [['fath', /فتح الرحمن/], ['kashf', /كشف المعاني/], ['asrar', /[أا]سرار التكرار/]];
   // ما نُقل من تفسير مصوّر في البرنامج: زرّ يفتح صورة صفحته المطبوعة عند الآية نفسها، والوقفة المكتوبة تبقى فوقها
-  const TB = [['ar-tafsir-as-saadi', /السعدي/], ['adwa-al-bayan', /أضواء البيان|الشنقيطي/], ['tafsir-ibn-uthaymeen', /ابن عثيمين/], ['ar-tafsir-ibn-kathir', /ابن كثير/], ['ar-tafseer-al-qurtubi', /القرطبي/], ['ar-tafsir-al-tabari', /الطبري/], ['ar-tafsir-al-baghawi', /البغوي/], ['tafsir-ibn-al-jawzi', /ابن الجوزي/], ['tafsir-ibn-al-qayyim', /ابن القيم/]];
+  const TB = [['ar-tafsir-as-saadi', /السعدي/], ['adwa-al-bayan', /أضواء البيان|الشنقيطي/], ['tafsir-ibn-uthaymeen', /ابن عثيمين/], ['ar-tafsir-ibn-kathir', /ابن كثير/], ['ar-tafseer-al-qurtubi', /القرطبي/], ['ar-tafsir-al-tabari', /الطبري/], ['ar-tafsir-al-baghawi', /البغوي/], ['tafsir-ibn-al-jawzi', /ابن الجوزي/], ['tafsir-ibn-al-qayyim', /ابن القيم/], ['tafsir-al-adawi', /مصطفى (?:بن )?العدوي/]];
   const tbook = x => { if (!window.TafScan) return ''; const w = (x.au || '') + ' ' + (x.bk || ''), b = TB.find(n => n[1].test(w)); return b && TafScan.has(b[0]) ? b[0] : ''; };
   const book = x => { if (!window.TafScan || x.c === WC) return ''; const w = (x.au || '') + ' ' + (x.bk || ''), b = NB.find(n => n[1].test(w)); return b && TafScan.has('nt-' + b[0]) ? b[0] : ''; };
   function cardsOf(L, k) { const done = new Set(); return L.map(x => { const b = book(x); if (!b) return card(x, k); if (done.has(b)) return ''; done.add(b);

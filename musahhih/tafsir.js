@@ -18,6 +18,9 @@
     ['adwa-al-bayan','أضواء البيان','ar',0],
     ['tafsir-ibn-uthaymeen','تفسير ابن عثيمين','ar',0],
     ['ar-tafsir-al-wasit','التفسير الوسيط','ar',0],
+    ['tafsir-al-adawi','تفسير العدوي','ar',0],
+    ['adawi-ibn-kathir','مختصر ابن كثير للعدوي','ar',0],
+    ['adawi-rabbaniyin','الربانيين للعدوي','ar',0],   // juz Amma only: its name shows there alone
     ['en-bridges','ترجمة فاضل سليمان للقراءات العشر','en',1],   // bridges.js: only from his own copy of the printed book
     ['en-tafisr-ibn-kathir','تفسير ابن كثير (مترجمًا إلى الإنجليزية)','en',1],
     ['en-tafsir-al-mukhtasar','المختصر في التفسير (مترجمًا إلى الإنجليزية)','en',1],
@@ -101,5 +104,5 @@
   },true);
 
   window.Tafsir={LIST,html,show,clean,find,
-    mount(s,a,D){ if(D&&window.TafScan) TafScan.use(D); const h=document.getElementById('tafsirH'); if(!h) return; h.dataset.s=s; h.dataset.a=a; show(s,a); }};
+    mount(s,a,D){ if(D&&window.TafScan) TafScan.use(D); const h=document.getElementById('tafsirH'); if(!h) return; h.dataset.s=s; h.dataset.a=a; document.querySelectorAll('[data-tf]').forEach(x=>{ if(window.TafScan&&!TafScan.on(x.dataset.tf,s)&&x.dataset.tf!==cur) x.hidden=true; }); show(s,a); }};
 })();

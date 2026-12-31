@@ -13,6 +13,7 @@
   const VOLS_IK=[[551,-1],[531,-1],[484,-1],[404,-1],[434,-1],[510,-1],[498,-1],[482,-1],[463,-1],[534,-1],[390,-1],[369,-1],[568,-1],[538,-1],[392,-1]];
   const VOLS_AD=[545,617,797,907,960,807,946].map(n=>[n,-1]);
   const VOLS_WS=[675,392,422,360,472,444,602,597,355,450,367,374,355,487,554].map(n=>[n,-1]);
+  const ALLS=Array.from({length:114},(_,i)=>i+1);
   const SCANS={
     'ar-tafsir-muyassar':{item:'ozkorallh_20181029_2134',br:['ia803101','ia903101'],dir:'/18/items/ozkorallh_20181029_2134',stem:'ar_tafseer_meesr_b',off:-1,last:604,name:'التفسير الميسر',ed:'نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة'},
     'ar-tafsir-al-mukhtasar':{item:'tafseer_201605',br:['ia800807','ia600807'],dir:'/7/items/tafseer_201605',stem:'tafseer',off:-1,last:604,name:'المختصر في التفسير',ed:'مركز تفسير للدراسات القرآنية، الطبعة الثانية، بهامش مصحف المدينة'},
@@ -59,6 +60,11 @@
     'tafsir-ibn-al-qayyim':{item:'BEDIUETTEFSR02IbnQajjimElDewzijje',br:['ia803209','ia903209'],dir:'/27/items/BEDIUETTEFSR02IbnQajjimElDewzijje',
       vols:[[452,1],[460,-1],[470,-1]],vstem:v=>"BEDĀI'U ET-TEFSĪR   0"+v+'   -   Ibn Qajjim el-Džewzijje',ik:'data/ibnqayyim-idx.json?v=4',al:1,pick:1,sparse:1,cut:1,vocab:'tafsir-ibn-al-qayyim',onecol:1,fgap:1,ctop:1,notes:1,wnotes:1,nofst:1,py:1,ttop:520,tend:1,span:66,head:235,
       name:'بدائع التفسير الجامع لما فسّره الإمام ابن قيّم الجوزية',ed:'جمع يسري السيد محمد، راجعه صالح أحمد الشامي، دار ابن الجوزي'},
+    // Sheikh Mustafa al-Adawi (his ask Dec 31 2026): his tafsir in question and answer on the whole Quran, 30 printed volumes, each a file of its own on the archive; his authentic abridgement of Ibn Kathir;
+    // and his tafsir of juz Amma for the common reader. Their passages were cut beforehand from the pages' own pictures (quran-corrector/adawi); lb = the page's name as it is printed
+    'tafsir-al-adawi':{item:'',br:[],dir:'',vj:'data/adawi-vols.json?v=1',vols:[],vstem:()=>'',ik:'data/adawi-idx.json?v=1',al:1,pick:1,sparse:1,cut:1,onecol:1,ctop:1,notes:1,wnotes:1,pys:ALLS,name:'التسهيل لتأويل التنزيل للشيخ مصطفى العدوي',ed:'مصطفى بن العدوي، التفسير في سؤال وجواب'},
+    'adawi-ibn-kathir':{item:'20251217_20251217_1136',br:["ia601505","ia801505"],dir:'/12/items/20251217_20251217_1136',vols:[[1328,0]],vstem:()=>'مختصر صحيح تفسير ابن كثير-بالفهرس',ik:'data/adawi-ik-idx.json?v=1',al:1,pick:1,sparse:1,cut:1,onecol:1,ctop:1,notes:1,wnotes:1,pys:ALLS,lb:l=>l>616?'المجلد الثاني، صفحة '+AR(l-616):'المجلد الأول، صفحة '+AR(l),name:'مختصر صحيح تفسير ابن كثير للشيخ مصطفى العدوي',ed:'اختصار مصطفى بن العدوي'},
+    'adawi-rabbaniyin':{item:'trAmma_201607',br:["ia600508","ia800508"],dir:'/1/items/trAmma_201607',vols:[[352,-1]],vstem:()=>'trAmma',solo:1,from:78,gapT:'هذا الكتاب في تفسير جزء عمّ وحده. اختر تفسيرًا آخر.',ik:'data/adawi-rb-idx.json?v=1',al:1,pick:1,sparse:1,cut:1,onecol:1,ctop:1,notes:1,wnotes:1,pys:ALLS,name:'تفسير الربانيين لعموم المؤمنين للشيخ مصطفى العدوي',ed:'مصطفى بن العدوي، جزء عمّ'},
     'ar-tafsir-as-saadi':{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=2',cut:1,vocab:'ar-tafsir-as-saadi',head:270,name:'تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعدي)',ed:'تحقيق عبد الرحمن بن معلا اللويحق، مؤسسة الرسالة'}
     ,
     // a commentary on a poem: its index (data/sharh-*.json) gives, per bayt, the passage that explains it, already cut
@@ -119,7 +125,7 @@
   // a book of several volumes: [first ayah of each passage, volume, leaf of the scan]
   function vol(slug,v){ const B=SCANS[slug], k=slug+'#'+v; if(!SCANS[k]) SCANS[k]=Object.assign({},B,{ik:null,v,stem:B.vstem(v),off:B.vols[v-1][1],last:B.vols[v-1][0]-1-B.vols[v-1][1],pn:B.pns&&B.pns[v]},B.vat?B.vat[v]:{}); return k; }
   // (a book whose every volume is an item of its own on the archive: [volume, item, servers, folder, file name, leaves, first page's shift])
-  async function vats(B){ if(!B.vj||B.vat) return; const J=await index(B.vj), at={}, vs=[]; for(const x of J){ at[x[0]]={item:x[1],br:x[2].split('+'),dir:x[3],stem:x[4],s:x[7]}; vs[x[0]-1]=[x[5],x[6]]; } B.vols=vs; B.vat=at; }
+  async function vats(B){ if(!B.vj||B.vat) return; const J=await index(B.vj), at={}, vs=[]; for(const x of J){ at[x[0]]={item:x[1],br:x[2].split('+'),dir:x[3],stem:x[4],s:x[7],vt:x[8],vn:x[9]}; vs[x[0]-1]=[x[5],x[6]]; } B.vols=vs; B.vat=at; }
   async function many(book,s,a,at){ const B=SCANS[book]; if(B.lastS&&s>B.lastS) return {none:B.lastT}; if(B.ends&&B.ends[s]&&a>B.ends[s]) return {none:B.endT(B.ends[s])}; await vats(B); const I=await index(B.ik), L=I[s-1]||[]; if(!L.length&&B.gapT){ const w=B.vat&&Object.keys(B.vat).find(v=>B.vat[v].s===s); return w?{slug:vol(book,+w),leaf:1,near:1}:{none:B.gapT}; } let k=-1; if(B.pick){ for(let i=0;i<L.length;i++) if(L[i][0]<=a&&a<=(L[i][4]||L[i][0])&&(k<0||L[i][0]>=L[k][0])) k=i; } else for(let i=0;i<L.length;i++){ if(L[i][0]<=a) k=i; else break; }
     // (a book that does not speak of every ayah: its own text tells whether it has words on this one, and which ayat share them)
     let ge=0;
@@ -253,7 +259,7 @@
       +'button.ghb{font:inherit;font-size:13px;line-height:1.5;color:#1d6b3a;background:none;border:0;border-radius:0;min-height:0;padding:7px 0 9px;margin:-3px 0;cursor:pointer;text-align:start}.ghb bdi{font-family:system-ui,sans-serif;font-size:.95em}.tszm{position:absolute;right:0;width:5px;background:#c9a646;border-radius:3px;pointer-events:none}'
       +'.tsb{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid #b9c9bd;background:#fff;color:#1d6b3a;margin:4px 0}.tsb.w{display:block;width:100%}';
     document.head.appendChild(c); }
-  const where=(S,l)=>S.nopg?'سورة '+((D&&D.names&&D.names[S.s-1])||'').replace(/^الإ(?=ن[شف])/,'الا'):(S.v&&!S.solo?'المجلد '+AR(S.pv?S.pv[S.v-1]:S.v)+'، ':'')+'صفحة '+AR(S.pn&&S.pn[l]||l-S.off);
+  const where=(S,l)=>S.lb?S.lb(l):S.vt?'مجلد '+S.vt+'، صفحة '+AR(S.vn?l+S.vn.filter(x=>x[0]<=l).pop()[1]:l-S.off):S.nopg?'سورة '+((D&&D.names&&D.names[S.s-1])||'').replace(/^الإ(?=ن[شف])/,'الا'):(S.v&&!S.solo?'المجلد '+AR(S.pv?S.pv[S.v-1]:S.v)+'، ':'')+'صفحة '+AR(S.pn&&S.pn[l]||l-S.off);
   const FIRST=3;   // a long passage shows its first pages, the rest on a tap
   function html(slug,r,s){ const S=SCANS[slug], src='<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة.</div>';
     if(!r.pieces) return '<div class="tsbox" data-tsk="'+slug+'">'+(r.page?'':'<div class="tsh">'+esc(S.name.split(' (')[0])+'، '+where(S,r.leaf)+'</div>')
@@ -342,5 +348,5 @@
   function page(el,slug,leaf){ css(); el.innerHTML='<div class="tsh">'+esc(where(SCANS[slug],leaf))+'</div>'+html(slug,{slug,leaf,page:1}); el.querySelector('.tsbox')._re=()=>page(el,slug,leaf); watch(el); }
   // a place found by another file (irab.js): {slug, pieces, label}
   function shown(el,slug,r){ css(); el.innerHTML=html(slug,r); el.querySelector('.tsbox')._re=()=>shown(el,slug,r); watch(el); }
-  window.TafScan={warm,page,show:shown,ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],use,data,find,fill,at:zoomAt,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
+  window.TafScan={warm,page,show:shown,ghName,sharh,hasSharh:k=>!!SHARH[k],BOOKS:SCANS,has:slug=>!!SCANS[slug],on:(slug,s)=>!SCANS[slug]||!SCANS[slug].from||s>=SCANS[slug].from,use,data,find,fill,at:zoomAt,zoom,log:LOG,_:{uDL,uII,uBR,vol,pic,vats}};
 })();
