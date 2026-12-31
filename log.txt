@@ -1,0 +1,178 @@
+03:29:47 android 14 versionName=113.0.5672.136 MemTotal:        4016092 kB
+03:29:49 Performing Streamed Install
+Success
+03:30:14 opened 15649 Chrome/113 app 41 mem 4 412x842@2.625 sw static-v1,shell-v1011
+03:30:25 page 46
+03:30:25 === download
+03:30:30 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":1600,"tay":"","load":"","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":1600,"calls":2,"c":[[46,207,"null"],[46,203,"null"]]}
+03:31:09 saved after 38957
+03:31:19 shown 10127
+03:31:19 --- download 53.7 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":1533,"calls":3,"c":[[46,207,"null"],[46,203,"null"],[46,9743,"ok"]]} mem github.ahmedelshewi.musahhih 224, 0 716 logs 
+03:31:22 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 03:31 tay_TayseerAsem.pdf
+03:31:22 === file
+03:31:23 /sdcard/Android/data/io.github.ahmedelshewi.musahhih/files/lib/tay_TayseerAsem.pdf: 1 file pulled, 0 skipped. 119.5 MB/s (84675793 bytes in 0.676s)
+size 84675793 head "%PDF-1.6.%.....\n3083 0 obj.\n<</Count 1.\n/Last 148415 0 R.\n/F" %PDF at 0 %%EOF count 1
+tail "726 00000 n.\n0080281930 00000 n.\n0080281987 00000 n.\n0080282264 00000 n.\n0080458368 00000 n.\n0080458547 00000 n.\n0080458583 00000 n.\n0080458798 00000 n.\n0080458973 00000 n.\n0080459269 00000 n.\n0080475531 00000 n.\n0080475666 00000 n.\n0080476118 00000 n.\n0080476313 00000 n.\n0080476342 00000 n.\n0080476600 00000 n.\n0080476768 00000 n.\n0080476804 00000 n.\n0080477008 00000 n.\n0080477041 00000 n.\n0080477335 00000 n.\n0080487372 00000 n.\n0080487510 00000 n.\n0000000000 00000 f.\n0080487834 00000 n.\n0080488632 00000 n.\ntrailer.\n<</Encrypt 209333 0 R.\n/ID [<B38171A85093474CB06F723205FE7805> <E808BF4C643617741019D14CFCD6D610>].\n/Root 4571 0 R.\n/Info 4569 0 R.\n/Size 209334.\n>>.\nstartxref.\n80488910.\n%%EOF.\n"
+startxref NaN ""
+range open ms 1776 requests 750 MB 49.1 [[0,65536],[84672512,84675793],[80478208,80543744],[80543744,80609280],[80609280,80674816],[80674816,80740352],[80740352,80805888],[80805888,80871424],[80871424,80936960],[80936960,81002496],[81002496,81068032],[81068032,81133568]] pages 685
+page 159 size 0,0,619.44,703.92 ops 4016 ms 387 total 757,49.6 warn Warning: Cannot load "@napi-rs/canvas" package: "Error: Cannot find module '@napi-rs/canvas'
+Require stack:
+- /home/runner/work/wahy-quran/wahy-quran/musahhih/pdfjs/legacy/pdf.min.mjs".
+Warning: Cannot polyfill `DOMMatrix`, rendering may be broken.
+Warning: Cannot polyfill `ImageData`, rendering may be broken.
+Warning: Cannot polyfill `Path2D`, rendering may be broken. | Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry).
+page 49 size 0,0,619.44,703.92 ops 3852 ms 96 total 758,49.7 warn Info: page=49 - getOperatorList: time=95ms, len=3852
+page 160 size 0,0,619.44,703.92 ops 3971 ms 92 total 758,49.7 warn Info: page=160 - getOperatorList: time=91ms, len=3971
+1 Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry).
+2 Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry).
+3 Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry).
+4 Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry).
+5 Info: page=5 - getOperatorList: time=56ms, len=3865
+6 Info: page=6 - getOperatorList: time=46ms, len=3902
+7 Info: page=7 - getOperatorList: time=63ms, len=3840
+8 Info: page=8 - getOperatorList: time=60ms, len=3843
+9 Info: page=9 - getOperatorList: time=53ms, len=3825
+10 Info: page=10 - getOperatorList: time=63ms, len=3837
+11 Info: page=11 - getOperatorList: time=108ms, len=3827
+12 Info: page=12 - getOperatorList: time=69ms, len=3885
+13 Info: page=13 - getOperatorList: time=63ms, len=3838
+14 Info: page=14 - getOperatorList: time=63ms, len=3880
+15 Info: page=15 - getOperatorList: time=73ms, len=3838
+16 Info: page=16 - getOperatorList: time=74ms, len=3885
+17 Info: page=17 - getOperatorList: time=70ms, len=3871
+18 Info: page=18 - getOperatorList: time=79ms, len=3884
+19 Info: page=19 - getOperatorList: time=81ms, len=3972
+20 Info: page=20 - getOperatorList: time=57ms, len=3838
+21 Info: page=21 - getOperatorList: time=67ms, len=3842
+22 Info: page=22 - getOperatorList: time=73ms, len=3827
+23 Info: page=23 - getOperatorList: time=77ms, len=3932
+24 Info: page=24 - getOperatorList: time=43ms, len=3846
+25 Info: page=25 - getOperatorList: time=49ms, len=3883
+26 Info: page=26 - getOperatorList: time=53ms, len=3869
+27 Info: page=27 - getOperatorList: time=40ms, len=3846
+28 Info: page=28 - getOperatorList: time=43ms, len=3840
+29 Info: page=29 - getOperatorList: time=49ms, len=3896
+30 Info: page=30 - getOperatorList: time=37ms, len=3832
+31 Info: page=31 - getOperatorList: time=67ms, len=3912
+32 Info: page=32 - getOperatorList: time=52ms, len=3932
+33 Info: page=33 - getOperatorList: time=62ms, len=3924
+34 Info: page=34 - getOperatorList: time=68ms, len=3840
+35 Info: page=35 - getOperatorList: time=54ms, len=3842
+36 Info: page=36 - getOperatorList: time=58ms, len=3926
+37 Info: page=37 - getOperatorList: time=62ms, len=3840
+38 Info: page=38 - getOperatorList: time=62ms, len=3857
+39 Info: page=39 - getOperatorList: time=68ms, len=3886
+40 Info: page=40 - getOperatorList: time=58ms, len=3828
+41 Info: page=41 - getOperatorList: time=66ms, len=3902
+42 Info: page=42 - getOperatorList: time=64ms, len=3908
+43 Info: page=43 - getOperatorList: time=61ms, len=3916
+44 Info: page=44 - getOperatorList: time=57ms, len=3840
+45 Info: page=45 - getOperatorList: time=86ms, len=3840
+46 Info: page=46 - getOperatorList: time=68ms, len=3829
+47 Info: page=47 - getOperatorList: time=65ms, len=3848
+48 Info: page=48 - getOperatorList: time=58ms, len=3870
+50 Info: page=50 - getOperatorList: time=95ms, len=4053
+51 Info: page=51 - getOperatorList: time=102ms, len=3874
+52 Info: page=52 - getOperatorList: time=58ms, len=3840
+53 Info: page=53 - getOperatorList: time=56ms, len=3861
+54 Info: page=54 - getOperatorList: time=91ms, len=3968
+55 Info: page=55 - getOperatorList: time=70ms, len=3917
+56 Info: page=56 - getOperatorList: time=81ms, len=3917
+57 Info: page=57 - getOperatorList: time=100ms, len=4003
+58 Info: page=58 - getOperatorList: time=82ms, len=4035
+59 Info: page=59 - getOperatorList: time=72ms, len=3921
+60 Info: page=60 - getOperatorList: time=67ms, len=3919
+61 Info: page=61 - getOperatorList: time=72ms, len=3919
+62 Info: page=62 - getOperatorList: time=60ms, len=3874
+63 Info: page=63 - getOperatorList: time=63ms, len=3945
+64 Info: page=64 - getOperatorList: time=66ms, len=3981
+65 Info: page=65 - getOperatorList: time=56ms, len=3876
+66 Info: page=66 - getOperatorList: time=75ms, len=3952
+67 Info: page=67 - getOperatorList: time=75ms, len=3894
+68 Info: page=68 - getOperatorList: time=75ms, len=3978
+69 Info: page=69 - getOperatorList: time=61ms, len=3899
+70 Info: page=70 - getOperatorList: time=68ms, len=3898
+71 Info: page=71 - getOperatorList: time=60ms, len=3952
+72 Info: page=72 - getOperatorList: time=67ms, len=3944
+73 Info: page=73 - getOperatorList: time=54ms, len=3899
+74 Info: page=74 - getOperatorList: time=74ms, len=3980
+75 Info: page=75 - getOperatorList: time=67ms, len=3942
+76 Info: page=76 - getOperatorList: time=58ms, len=3944
+77 Info: page=77 - getOperatorList: time=72ms, len=3942
+78 Info: page=78 - getOperatorList: time=48ms, len=3896
+79 Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry). | Info: TT: CALL empty stack (or invalid entry).
+80 Info: page=80 - getOperatorList: time=48ms, len=3943
+81 Info: page=81 - getOperatorList: time=67ms, len=3918
+82 Info: page=82 - getOperatorList: time=67ms, len=4009
+83 Info: page=83 - getOperatorList: time=48ms, len=3909
+84 Info: page=84 - getOperatorList: time=92ms, len=4003
+85 Info: page=85 - getOperatorList: time=84ms, len=3921
+86 Info: page=86 - getOperatorList: time=109ms, len=4014
+87 Info: page=87 - getOperatorList: time=66ms, len=3909
+88 Info: page=88 - getOperatorList: time=68ms, len=3911
+89 Info: page=89 - getOperatorList: time=61ms, len=3924
+90 Info: page=90 - getOperatorList: time=60ms, len=3915
+91 Info: page=91 - getOperatorList: time=69ms, len=4112
+92 Info: page=92 - getOperatorList: time=60ms, len=3914
+93 Info: page=93 - getOperatorList: time=72ms, len=3969
+94 Info: page=94 - getOperatorList: time=74ms, len=3922
+95 Info: page=95 - getOperatorList: time=68ms, len=3922
+96 Info: page=96 - getOperatorList: time=64ms, len=3922
+97 Info: page=97 - getOperatorList: time=55ms, len=3922
+98 Info: page=98 - getOperatorList: time=70ms, len=3922
+99 Info: page=99 - getOperatorList: time=60ms, len=3926
+100 Info: page=100 - getOperatorList: time=56ms, len=3922
+101 Info: page=101 - getOperatorList: time=83ms, len=4068
+102 Info: page=102 - getOperatorList: time=97ms, len=3968
+103 Info: page=103 - getOperatorList: time=65ms, len=3916
+104 Info: page=104 - getOperatorList: time=72ms, len=3921
+105 Info: page=105 - getOperatorList: time=72ms, len=3922
+106 Info: page=106 - getOperatorList: time=81ms, len=3964
+107 Info: page=107 - getOperatorList: time=68ms, len=3915
+108 Info: page=108 - getOperatorList: time=72ms, len=3922
+109 Info: page=109 - getOperatorList: time=73ms, len=3922
+110 Info: page=110 - getOperatorList: time=87ms, len=4066
+111 Info: page=111 - getOperatorList: time=53ms, len=3909
+112 Info: page=112 - getOperatorList: time=59ms, len=4010
+113 Info: page=113 - getOperatorList: time=71ms, len=3922
+114 Info: page=114 - getOperatorList: time=53ms, len=3924
+115 Info: page=115 - getOperatorList: time=61ms, len=3921
+116 Info: page=116 - getOperatorList: time=71ms, len=3958
+117 Info: page=117 - getOperatorList: time=56ms
+03:32:09 --- file 46.6 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":100,"calls":3,"c":[[46,207,"null"],[46,203,"null"],[46,9743,"ok"]]} mem github.ahmedelshewi.musahhih 225, 0 602 logs 
+03:32:10 === p156
+03:32:27 open 7498 {"p":156,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":667,"calls":0,"c":[]}
+03:32:33 turn 0 4807 {"p":157,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":1,"gap":1600,"calls":1,"c":[[157,4683,"ok"]]} github.ahmedelshewi.musahhih 234, 0 815
+03:32:47 turn 6 538 {"p":161,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":7,"gap":1467,"calls":7,"c":[[158,1946,"ok"],[159,1664,"ok"],[160,1862,"ok"],[161,2215,"ok"],[162,1634,"ok"],[161,36,"ok"]]} github.ahmedelshewi.musahhih 239, 0 700
+03:32:54 turn 12 434 {"p":161,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":13,"gap":383,"calls":13,"c":[[160,34,"ok"],[159,78,"ok"],[158,107,"ok"],[159,151,"ok"],[160,110,"ok"],[161,35,"ok"]]} github.ahmedelshewi.musahhih 241, 0 697
+03:33:04 turn 18 414 {"p":161,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":19,"gap":700,"calls":19,"c":[[162,106,"ok"],[163,1442,"ok"],[164,1864,"ok"],[163,77,"ok"],[162,27,"ok"],[161,18,"ok"]]} github.ahmedelshewi.musahhih 242, 0 572
+03:33:11 turn 24 1567 {"p":165,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":25,"gap":700,"calls":25,"c":[[160,22,"ok"],[161,23,"ok"],[162,72,"ok"],[163,23,"ok"],[164,36,"ok"],[165,1500,"ok"]]} github.ahmedelshewi.musahhih 245, 0 597
+03:33:18 --- p156 67.7 s {"p":162,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":30,"gap":883,"calls":30,"c":[[165,1500,"ok"],[166,1466,"ok"],[165,65,"ok"],[164,44,"ok"],[163,39,"ok"],[162,31,"ok"]]} mem github.ahmedelshewi.musahhih 241, 0 561 logs 
+03:33:19 === pause
+03:33:45 after 20 s 272 
+03:33:46 after 20 s 337 
+03:33:48 after 20 s 281 
+03:33:49 after 20 s 618 
+03:35:37 after 90 s 11106 
+03:35:39 after 90 s 1744 
+03:35:42 after 90 s 1719 
+03:35:45 after 90 s 2163 
+03:35:45 --- pause 146.0 s {"p":169,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","gap":0,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 252, 0 645 logs 
+03:35:47 === netflip
+03:36:02 flip 0 4757 {"p":169,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":600,"calls":0,"c":[]} 
+03:36:16 flip 1 4552 {"p":169,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":600,"calls":0,"c":[]} 
+03:37:36 flip 2 -1 {"p":169,"v":"imgriw","r":"shuba","seen":true,"w":3172,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: أُغلق البرنامج مرتين وهو يفتحه، ولعل ذاكرة الهاتف لم تكفِ. أغلق التطبيقات الأخرى، ثم ","renders":2,"gap":100,"calls":1,"c":[[169,224,"ERR fell"]]} WARNING taysir TayseerAsem fell | EXC TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+03:38:56 flip 3 -1 {"p":169,"v":"imgriw","r":"shuba","seen":true,"w":3172,"tay":"","load":"","miss":"","bar":"تعذَّر فتح مصحف التيسير (قراءة عاصم (شعبة وحفص)) من ملفه المحفوظ في هاتفك: أُغلق البرنامج مرتين وهو يفتحه، ولعل ذاكرة الهاتف لم تكفِ. أغلق التطبيقات الأخرى، ثم ","renders":2,"gap":283,"calls":1,"c":[[169,167,"ERR fell"]]} WARNING taysir TayseerAsem fell | EXC TypeError: Failed to update a ServiceWorker for scope ('https://ahmedelshewi.github.io/wahy-quran/musahhih/') with script ('https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0
+03:39:18 flip 4 12155 {"p":169,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","gap":0,"calls":0,"c":[]} WARNING taysir TayseerAsem fell
+03:39:32 flip 5 5083 {"p":169,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":550,"calls":0,"c":[]} 
+03:39:36 --- netflip 229.5 s {"p":169,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":33,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 230, 0 578 logs 
+03:39:37 crash 
+03:39:37 lmk 12-31 03:36:28.293  7483  7483 I chromium: [INFO:CONSOLE(91)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (91)
+12-31 03:36:28.293  7483  7483 I chromium: [INFO:CONSOLE(91)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (91)
+12-31 03:37:43.609  7695  7734 E chromium: [ERROR:ssl_client_socket_impl.cc(992)] handshake failed; returned -1, SSL error code 1, net_error -103
+12-31 03:37:43.675  7695  7695 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://archive.org/download/201910xxxxxxxxxxxxxxxxxxxxxx016_1332/page/n171_w1200.jpg" resulted in a network error response: the promise was rejected.", source:  (0)
+12-31 03:37:43.687  7695  7695 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://archive.org/download/201910xxxxxxxxxxxxxxxxxxxxxx016_1332/page/n171_w500.jpg" resulted in a network error response: the promise was rejected.", source:  (0)
+12-31 03:37:43.688  7695  7695 I chromium: [INFO:CONSOLE(91)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (91)
+12-31 03:37:43.688  7695  7695 I chromium: [INFO:CONSOLE(91)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://ahmedelshewi.github.io/wahy-quran/musahhih/sw.js (91)
+12-31 03:37:43.970  7695  7695 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to update a ServiceWo
