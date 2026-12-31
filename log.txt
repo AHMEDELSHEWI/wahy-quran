@@ -1,0 +1,26 @@
+ok   set0 تسميع بلا لمس {"id":"fthM","box":[0,120,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set0 folds {"id":"fthM","box":[0,76,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set1 وضع التسميع {"id":"toolsD","box":[0,134,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set2 التسميع المباشر {"id":"toolsD","box":[0,192,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set3 عند الخطأ {"id":"toolsD","box":[0,228,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set4 صحِّح تسجيلًا {"id":"toolsD","box":[0,265,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set5 خطة الحفظ والمراجعة {"id":"fwPlan","box":[0,8,360,640],"over":["fwPlan +89"],"cut":[],"wrong":[]}
+ok   set5 folds {"id":"fwPlan","box":[0,8,360,640],"over":["fwPlan +48"],"cut":[],"wrong":[]}
+ok   set6 اختبار الحفظ {"id":"adwTest","box":[0,31,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set7 أخطاء الصفحة {"id":"dock","box":[0,577,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set8 ضوابط المتشابهات {"id":"dwD","box":[0,8,360,640],"over":["dwD +1551"],"cut":[],"wrong":[]}
+ok   set9 العلامات والملاحظات {"id":"adwMarks","box":[0,323,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set10 الاستماع والتكرار {"id":"adwListen","box":[0,8,360,640],"over":["adwListen +96"],"cut":[],"wrong":[]}
+ok   set11 الإذاعات والقرّاء {"id":"fwAudio","box":[0,8,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set11 tab1 {"id":"fwAudio","box":[0,8,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set11 tab2 {"id":"fwAudio","box":[0,8,360,640],"over":["bd +92"],"cut":[],"wrong":[]}
+ok   set12 دروس الصفحة {"id":"durD","box":[0,15,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set12 folds {"id":"durD","box":[0,8,360,640],"over":["durD +65"],"cut":[],"wrong":[]}
+ok   set13 جمع القراءات {"id":"jamD","box":[0,0,360,640],"over":["jamD +1921"],"cut":[],"wrong":[]}
+ok   set13 folds {"id":"jamD","box":[0,0,360,640],"over":["jamD +2047"],"cut":[],"wrong":[]}
+ok   set14 متون التجويد والقراءات {"id":"fwMutun","box":[0,98,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set15 معاني الكلمات {"id":"fwGh","box":[0,130,360,640],"over":[],"cut":[],"wrong":[]}
+misses 22
+asked quranenc 43
+errors: none
+FAILED: 0 of 22
