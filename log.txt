@@ -1,0 +1,6 @@
+old kept after 2140 shell-v1006
+new kept after 14 shell-v1007
+  ok   page kept 
+  ok   the page stands between the bars [2,0,717.96875,723]
+errors: none
+FAILED: 0
