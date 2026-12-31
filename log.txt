@@ -1,0 +1,11 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+text                               البرنامج وتصحيح التلاوة الأساسي كله، ويعمل دون إنترنت ٢٨ ميغابايت صفحات المصحف ما لم يُحفظ منها يظهر نصًّا دون إنترنت ٠ صور الكتب والمصاحف وأصوات القرّاء ٠ المجموع: ٢٨ ميغابايت
+wide                               []
+box                                [240,632,640]
+ERR Error: TypeError: Cannot read properties of null (reading 'click')
+    at <anonymous>:1:67
+    at <anonymous>:1:81 in (document.querySelector('[data-ms=all]').click(),1)
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/slow-lab/lib.js:20:187)
+    at async /home/runner/work/wahy-quran/wahy-quran/slow-lab/last.js:14:5
+exit 1
