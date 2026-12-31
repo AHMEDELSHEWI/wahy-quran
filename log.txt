@@ -1,0 +1,29 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+05:50 ===== sus 384x790 ready 1889
+05:56 at rest 2.00 4.00 380.00 733.70
+05:57 ok   sus touch 1 (buttons) 47 frames 
+05:57 buttons up true
+05:57 FAIL sus pixels above the panel the same 1080 differ, first at y 740.9777777777778
+06:01 sus lowest ink of the page to the screen’s end 790 panel 49
+06:01 ok   sus nothing of the page under the panel 790
+06:01 buttons pRange 326x22, asSl 34x23, وِردي 53x32, أخطائي 53x32, السوسي 69x32, fab 32x32, إخفاء 53x32, بحث 53x32, الإعدادات 53x32
+06:02 ok   sus touch 2 (away) 47 frames 
+06:05 ok   sus quick touches 192 frames 
+06:06 ok   sus open the mushaf sheet 73 frames 
+06:07 ok   sus close the mushaf sheet 43 frames 
+06:09 ok   sus open settings 73 frames 
+06:10 ok   sus close settings 42 frames 
+06:11 ok   sus open search 73 frames 
+06:12 ok   sus close search 42 frames 
+06:14 ok   sus hide the text 91 frames 
+06:15 ok   sus buttons away, hidden 42 frames 
+06:16 ok   sus touch, hidden 47 frames 
+06:17 ok   sus text back 90 frames 
+06:18 ok   sus recitation begins 42 frames 
+06:19 ok   sus buttons while reciting 43 frames 
+06:20 ok   sus away while reciting 42 frames 
+06:21 ok   sus recitation ends 42 frames 
+06:21 ok   sus at the end as at the start [["2.00 4.00 380.00 733.70",15]]
+06:21 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2099:195)\n    at async enginePull (<anonymous>:2104:13)\n    at async autoModel0 (<anonymous>:2555:204)\n    at async autoModel (<anonymous>:2550:34)"]
+06:21 1 FAILED
