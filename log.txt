@@ -1,0 +1,79 @@
+04:06:06 android 14 versionName=113.0.5672.136 MemTotal:        4016092 kB
+04:06:08 Performing Streamed Install
+Success
+04:06:38 opened 13407 Chrome/113 app 41 mem 4 412x842@2.625 sw static-v1,shell-v1013
+04:06:53 page 46
+04:06:53 === download
+04:06:57 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":1417,"calls":2,"c":[[46,291,"null"],[46,289,"null"]]}
+04:07:37 saved after 40374
+04:07:43 shown 5809
+04:07:43 --- download 49.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":1633,"calls":3,"c":[[46,291,"null"],[46,289,"null"],[46,6776,"ok"]]} mem github.ahmedelshewi.musahhih 233, 0 760 logs 
+04:07:46 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 04:07 tay_TayseerAsem.pdf
+04:07:46 === turns-slow
+04:07:48 turn 1880
+04:07:54 turn 3662
+04:07:58 turn 3457
+04:08:04 turn 4347
+04:08:07 turn 2313
+04:08:11 turn 2210
+04:08:12 --- turns-slow 25.4 s {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":10,"gap":1767,"calls":9,"c":[[47,990,"ok"],[48,2631,"ok"],[49,2503,"ok"],[50,4223,"ok"],[51,2238,"ok"],[52,2159,"ok"]]} mem github.ahmedelshewi.musahhih 248, 0 598 logs 
+04:08:14 === reopen
+04:08:26 page 39 since start 10232 {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":33,"calls":0,"c":[]} undefined
+04:08:37 page 216 since start 10196 {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":17,"calls":0,"c":[]} undefined
+04:08:47 page 328 since start 7812 {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":167,"calls":0,"c":[]} undefined
+04:08:57 page 265 since start 9086 {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":150,"calls":0,"c":[]} undefined
+04:09:09 page 133 since start 8460 {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":133,"calls":0,"c":[]} undefined
+04:09:18 page 11 since start 7365 {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":83,"calls":0,"c":[]} undefined
+04:09:18 --- reopen 64.3 s {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":17,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 220, 0 290 logs ERROR start TypeError: Failed to fetch
+    at <anonymous>:2481:19
+    at <anonymous>:2513:3
+    at next (https://ahmedelshewi.github.io/wahy-quran/musahhih/:528:158)
+    at z.onload.z.onerror (https://ahmedelshewi.github.io/wahy-quran/musahhih/:529:181)
+04:09:20 === fast
+TayseerAsem OLD 
+tail null null ms 0 req 0 MB 0
+open ms 1225 pages 685 req 750 MB 49.09
+W Warning: TT: undefined function: 32
+W Warning: TT: undefined function: 32
+page 1 0,0,619.44,703.92 ref 163502 ops 385 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 236 req 4 MB 0.39
+W Warning: TT: undefined function: 32
+page 46 0,0,619.44,703.92 ref 194837 ops 3829 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 139 req 6 MB 0.46
+page 156 0,0,619.44,703.92 ref 196739 ops 3960 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 76 req 1 MB 0.07
+page 157 0,0,619.44,703.92 ref 196750 ops 3971 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 62 req 1 MB 0.07
+page 604 0,0,619.44,703.92 ref 204826 ops 4372 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 84 req 2 MB 0.13
+W Warning: TT: undefined function: 32
+W Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+page 685 0,0,619.44,703.92 ref 209296 ops 3924 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 98 req 4 MB 0.26
+TayseerAsem NEW 
+tail 1530747 685 ms 32 req 6 MB 4.320003
+open ms 161 pages 685 req 5 MB 0.27
+W Warning: TT: undefined function: 32
+W Warning: TT: undefined function: 32
+page 1 0,0,619.44,703.92 ref 163502 ops 385 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 250 req 4 MB 0.46
+W Warning: TT: undefined function: 32
+page 46 0,0,619.44,703.92 ref 194837 ops 3829 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 159 req 9 MB 0.66
+page 156 0,0,619.44,703.92 ref 196739 ops 3960 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 93 req 3 MB 0.20
+page 157 0,0,619.44,703.92 ref 196750 ops 3971 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 67 req 2 MB 0.13
+page 604 0,0,619.44,703.92 ref 204826 ops 4372 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 70 req 5 MB 0.33
+W Warning: TT: undefined function: 32
+W Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+page 685 0,0,619.44,703.92 ref 209296 ops 3924 [[19],[0,0.019958,619.55,703.9],[0,0.019958,619.55,703.91995 ms 100 req 4 MB 0.26
+TayseerWarsh OLD 
+ERR 
+TayseerWarsh NEW 
+ERR 
+TayseerKaloon OLD 
+ERR 
+TayseerKaloon NEW 
+ERR 
+04:09:24 --- fast 3.9 s {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":0,"gap":33,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 217, 0 290 logs 
+04:09:26 crash 
+04:09:26 lmk 12-31 04:08:18.944  6536  6577 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-31 04:08:49.487  7053  7083 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-31 04:08:49.488  7053  7083 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-31 04:09:01.548  7294  7344 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js/d7e4ffdb579904ba_0
+12-31 04:09:01.548  7294  7344 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js/589f38662c69624a_0
+12-31 04:09:01.548  7294  7344 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js/b6ba54ea36fc3095_0
+12-31 04:09:01.548  7294  7344 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js/836ce1ac45f009ca_0
+12-31 04:09:01.548  7294  7344 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HT
