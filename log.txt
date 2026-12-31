@@ -1,0 +1,52 @@
+  87:2 riwaya | imala | red | وَّىٰ
+  87:3 riwaya | farsh | red | قَدَّرَ
+  87:3 riwaya | imala | red | دَىٰ
+  87:4 riwaya | imala | red | عَىٰ
+  87:5 riwaya | imala | red | وَىٰ
+  87:6 riwaya | imala | red | سَىٰ
+{ MODE: 'now', VIEW: 'card', F: '', POS: 0, PG: 0, n: 6, cards: 6 }
+card 1 {"ttl":"فتح مكان الإمالة","me":"فَسَوَّىٰ","sh":"فَسَوّ۪يٰ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ مفتاح ","الشرح","أصبتُ"],"cut":[],"qcut":[-110,-110],"over":0,"scroll":0,"k":"87:2","w":2,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":1.56,"t0":0,"t1":null,"heard":"فَسَووَاا","peak":0.8,"rate":16000,"word":"فَسَوَّىٰ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":1.26,"t0":0,"t1":null,"heard":"فَسَووَۦۦح","peak":0.69,"rate":44100,"word":"فَسَوَّىٰ"}
+  ok   sheikhAt is the word alone 
+  ok   his word plays 
+  ok   and ends by itself 
+  ok   the sheikh plays 
+  ok   and ends by itself 
+  ok   hands-free word {"sec":1.26,"url":"blob:"}
+proof: قرأتَ الألف هنا بالفتح، وفي رواية الدوري عن الكسائي بالإمالة.
+card 2 {"ttl":"قُرئت كحفص","me":"قَدَّرَ","sh":"قَدَرَ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ مفتاح ","الشرح","أصبتُ"],"cut":[],"qcut":[-135,-135],"over":0,"scroll":0,"k":"87:3","w":1,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":1.11,"t0":0,"t1":null,"heard":"قَددَرَف","peak":0.79,"rate":16000,"word":"قَدَّرَ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":0.69,"t0":0,"t1":null,"heard":"طَلَرَ","peak":0.94,"rate":44100,"word":"قَدَّرَ"}
+  ok   sheikhAt is the word alone 
+card 3 {"ttl":"فتح مكان الإمالة","me":"فَهَدَىٰ","sh":"فَهَد۪يٰ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ مفتاح ","الشرح","أصبتُ"],"cut":[],"qcut":[-112,-112],"over":0,"scroll":0,"k":"87:3","w":2,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":1.29,"t0":0,"t1":null,"heard":"فَهَدَاا","peak":0.49,"rate":16000,"word":"فَهَدَىٰ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":1.15,"t0":0,"t1":null,"heard":"فَهَدِۦۦ","peak":0.78,"rate":44100,"word":"فَهَدَىٰ"}
+  ok   sheikhAt is the word alone 
+card 4 {"ttl":"فتح مكان الإمالة","me":"ٱلۡمَرۡعَىٰ","sh":"ٱلۡمَرۡع۪يٰ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ مفتاح ","الشرح","أصبتُ"],"cut":[],"qcut":[-105,-105],"over":0,"scroll":0,"k":"87:4","w":2,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":1.67,"t0":0,"t1":null,"heard":"قُلمَررََاا","peak":0.5,"rate":16000,"word":"ٱلْمَرْعَىٰ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":1.3,"t0":0,"t1":null,"heard":"لمَرعِۦۦم","peak":0.76,"rate":44100,"word":"ٱلْمَرْعَىٰ"}
+  ok   sheikhAt is the word alone 
+card 5 {"ttl":"فتح مكان الإمالة","me":"أَحۡوَىٰ","sh":"أَحۡو۪يٰ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ مفتاح ","الشرح","أصبتُ"],"cut":[],"qcut":[-114,-114],"over":0,"scroll":0,"k":"87:5","w":2,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":1.34,"t0":0,"t1":null,"heard":"ءَحوَاا","peak":0.8,"rate":16000,"word":"أَحْوَىٰ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":1.07,"t0":0,"t1":null,"heard":"فَحوِۦۦ","peak":0.65,"rate":44100,"word":"أَحْوَىٰ"}
+  ok   sheikhAt is the word alone 
+card 6 {"ttl":"فتح مكان الإمالة","me":"تَنسَىٰٓ","sh":"تَنس۪يٰٓ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ مفتاح ","الشرح","أصبتُ"],"cut":[],"qcut":[-118,-118],"over":0,"scroll":0,"k":"87:6","w":2,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":1.94,"t0":0,"t1":null,"heard":"تَںںںسَاا","peak":0.5,"rate":16000,"word":"تَنسَىٰٓ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":1.66,"t0":0,"t1":null,"heard":"تَںںسِۦۦ","peak":0.76,"rate":44100,"word":"تَنسَىٰٓ"}
+  ok   sheikhAt is the word alone 
+read as Hafs, cards 1
+errors: none
+FAILED 0
