@@ -1,0 +1,25 @@
+ok   home {"id":"toolsD","box":[28,640],"over":[],"cut":[],"out":[],"small":0}
+TILES 27 التسميع مع الشيخ | صحِّح تسجيلًا | إعدادات التسميع | خطة الحفظ والمراجعة | اختبار الحفظ | ضوابط المتشابهات | العلامات والملاحظات | الاستماع والتكرار
+ok   rec {"id":"toolsD","box":[143,640],"over":[],"cut":[],"out":[],"small":0}
+ok   rec fold {"id":"toolsD","box":[195,640],"over":[],"cut":[],"out":[],"small":0}
+ok   wait kept 
+ok   all kept 
+ok   fix kept 
+sheikh now المنشاوي: توسط المنفصل = "Minshawy_Murattal_128kbps"
+ok   sound, tremor, vowels kept 
+ok   mode kept 
+ok   noise 
+ok   Back goes to the icons 
+ok   rec changed {"id":"toolsD","box":[160,640],"over":[],"cut":[],"out":[],"small":0}
+ok   shown as kept 
+ok   sheikh {"id":"fthM","box":[242,640],"over":[],"cut":[],"out":[],"small":0}
+ok   rec from the sheet {"id":"toolsD","box":[160,640],"over":[],"cut":[],"out":[],"small":0}
+ok   talqin {"id":"fthM","box":[171,640],"over":[],"cut":[],"out":[],"small":0}
+ok   fixrec {"id":"toolsD","box":[294,640],"over":[],"cut":[],"out":[],"small":0}
+errs true
+ok   rec with marks {"id":"toolsD","box":[126,640],"over":[],"cut":[],"out":[],"small":0}
+ok   marks gone {"id":"toolsD","box":[160,640],"over":[],"cut":[],"out":[],"small":0}
+left 0 hidden true
+ok   log {"id":"natD","box":[0,640],"over":[],"cut":[],"out":[],"small":0}
+errors: none
+FAILED: 0 of 11
