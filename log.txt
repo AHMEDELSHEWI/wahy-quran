@@ -1,0 +1,10 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+idle { page: 207, all: 464 }
+base cpu 50 idle { page: 203, all: 387 }
+engine opened in 3388 ms { page: 333, all: 515 }
+engine at rest { page: 335, all: 517 }
+base cpu 50 run 1 {"at":1798734304330,"rtf":0.1725500000000029,"live":{"late":1.4368375000000242,"slow":4.3768375000000255,"look":15.827,"words":20,"judged":20,"right":18},"open":3.3537000000000114,"mem":130678784,"riw":"qalun","rate":0.17302825536912309}
+base cpu 50 run 2 {"at":1798734373617,"rtf":0.14868928571428738,"live":{"late":1.2390000000000008,"slow":3.8753999999999653,"look":15.113899999999965,"words":20,"judged":20,"right":18},"open":3.3537000000000114,"mem":130678784,"riw":"qalun","rate":0.1574676921213548}
+highest while reciting 448 after { page: 342, all: 534 }
+
