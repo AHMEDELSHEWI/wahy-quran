@@ -1,0 +1,2 @@
+cd /home/claude/wahy-quran; H=$(git -C /home/claude/labwt rev-parse HEAD); for i in $(seq 1 ${1:-50}); do git fetch -q origin +lab-out:refs/remotes/origin/lab-out 2>/dev/null; git log -1 --format=%s origin/lab-out 2>/dev/null | grep -q $H && break; sleep 10; done
+git log -1 --format=%s origin/lab-out 2>/dev/null; rm -rf /home/claude/out; mkdir /home/claude/out; git archive origin/lab-out 2>/dev/null | tar x -C /home/claude/out --strip-components=2; ls /home/claude/out

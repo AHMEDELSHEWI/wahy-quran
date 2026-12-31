@@ -4,14 +4,14 @@ permissions: { contents: write }
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
           set +e
-          cd lab; mkdir -p out; sudo pip install -q --break-system-packages pillow; sudo python3 -I -c "import PIL"; for i in 0 1 2 3 4 5 6 7; do (timeout 100 node s1.cjs $i 8 all; timeout 60 node s1.cjs $i 8 juz) > out/s$i.txt 2>&1 & done; wait; true
+          cd lab; npm init -y >/dev/null; npm i --no-audit --no-fund playwright-core >/dev/null; mkdir -p out; timeout 400 node t7.mjs > out/log.txt 2>&1; true
       - run: |
-          git config user.name lab; git config user.email noreply@anthropic.com
+          rm -rf lab/f lab/node_modules; git config user.name lab; git config user.email noreply@anthropic.com
           git checkout --orphan lab-out; git reset -q; git add -f lab/out; git commit -qm "out ${{ github.sha }}"; git push -qf origin lab-out

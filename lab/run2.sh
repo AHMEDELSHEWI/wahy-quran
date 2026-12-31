@@ -1,0 +1,1 @@
+cd lab; npm init -y >/dev/null; npm i --no-audit --no-fund playwright-core >/dev/null; mkdir -p out; node gen.mjs; (for k in a c; do echo "##### $k"; timeout 300 node t1.mjs $k; timeout 200 node t2.mjs $k; done; echo '##### e'; timeout 200 node t1.mjs e; timeout 200 node t5.mjs; echo '##### hand'; timeout 200 node t3.mjs; timeout 200 node t4.mjs) > out/log.txt 2>&1; true

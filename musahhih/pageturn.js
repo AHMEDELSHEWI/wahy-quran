@@ -160,6 +160,7 @@ const pix=(()=>{ const STORE='pages-v1', LSK='mus.ia', NF=new Set(); let K={}; t
   const corsU=q=>IA+'cors/'+q.i+'/'+q.f[0].split('/').map(EE).join('/'), libKey=q=>{ try{ const a='f'+q.f[1], b=wkey(q.i+'/'+q.f[0].replace(/\.pdf$/i,''),q.f[1]), s=JSON.parse(LIB.status(JSON.stringify([a,b]))); return [a,b].find(k=>s[k]&&s[k].s==='done')||''; }catch(e){ return ''; } };
   async function own(q){ if(!q.f||!q.f[1]||!q.n||q.bad) return null; if(q._no>Date.now()) return null; let at='', src=null;
     if(LIB){ const k=libKey(q); if(k){ at='lib:'+k; src=new URL('__lib/'+k+'.pdf',document.baseURI).href; } }
+    if(!at&&window.MyBooks&&MyBooks.bySize){ const b=await MyBooks.bySize(q.f[1]).catch(()=>null); if(b){ at='mine:'+q.f[1]; src=b; } }   // (the same file among his own, «ملفات كتبي»)
     if(!at){ const c=await store(), hit=c&&await c.match(corsU(q)).catch(()=>null); if(hit){ const b=await hit.blob(); if(b.size===q.f[1]){ at='web:'+q.i+'/'+q.f[0]; src=b; } } }
     if(!at){ Object.defineProperty(q,'_no',{value:Date.now()+6000,configurable:true,writable:true}); return null; }
     try{ const d=await doc(at,src); if(d.numPages===q.n) return d; q.bad=1; }catch(e){ Object.defineProperty(q,'_no',{value:Date.now()+60000,configurable:true,writable:true}); } return null; }   // (its pages must be the pictures' pages, one for one)

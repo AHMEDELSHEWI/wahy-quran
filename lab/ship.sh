@@ -1,0 +1,2 @@
+set -e; cd /home/claude/wahy-quran; git fetch -q; if ! git diff --quiet HEAD...origin/main; then echo "others pushed:"; git diff --stat HEAD...origin/main | tail -8; git stash -q 2>/dev/null||true; git rebase origin/main || exit 1; git stash pop -q||true; fi
+! grep -rln "^<<<<<<<\|^>>>>>>>" musahhih/*.js musahhih/index.html; for f in musahhih/*.js; do node --check $f; done; git push -q origin HEAD:main; git status -sb | head -3; git log --oneline -1

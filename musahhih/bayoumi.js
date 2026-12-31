@@ -45,6 +45,8 @@ const G2='كتب القراءات › من ملفاتك', L2=[
  ['sh-rumuz','رموز الشاطبية والدرة','رموز الشاطبية','رموز الشاطبيه']];
 for(const x of L2) books.push({id:'own:'+x[0],g:G2,t:x[1],s:x[2],w:x[3],w2:x[4],mus:x[5]});
 const M=new Map(books.map(b=>[b.id,b])), get=id=>M.get(id), OWN=id=>String(id).startsWith('own:');
+// a book of his that the program has no name for (myfiles.js): it is known here by its file's name, so that the ayah's page opens in it
+function add(x){ const o=M.get(x.id); if(o){ Object.assign(o,x); return; } books.push(x); M.set(x.id,x); }
 // the library: the four that open at once, then those that open from his own files
 function into(B){ B.push([T+' › تُفتح الآن (ملوَّنة، '+TQ+')',books.filter(b=>b.live).map(b=>[b.id,b.t])],[T+' › من ملفاتك',books.filter(b=>!b.live&&!b.g).map(b=>[b.id,b.t])],[G2,books.filter(b=>b.g).map(b=>[b.id,b.t])]); }
 // the shift of his own copy: the one he or the picker set, {off} (the shift) or {front} (how many PDF pages stand before page 1); else that of a file the public has too, by its exact size
@@ -53,6 +55,7 @@ async function shift(id,blob){ const L=window.OwnLib; if(!L) return null; const 
 let mine=[]; async function look(){ try{ const L=window.OwnLib, ks=L?await L.keys():[], out=[]; for(const b of books) if(!b.live&&b.mus&&ks.includes('u:'+b.id)&&await shift(b.id,await L.get('u:'+b.id))!=null) out.push(b); mine=out; }catch(e){} return mine; }
 const btn=b=>'<button class="go" type="button" data-tib="'+b.id+'">'+b.s+'</button>';
 // the row of buttons in the word panel: where = mut | qir | taf
-const AT={mut:['own:by-takrar','own:by-tarmiz','own:by-muallim'],qir:['quran-10ashr'],taf:['fpquran-gami-uolom','own:by-tafmawdu','own:by-mawduat','own:by-mawadi','own:by-kalimat']};
-function row(where){ return AT[where].map(get).filter(b=>b.live||mine.includes(b)).map(btn).join(''); }
-return {books,get,into,own:OWN,shift,look,row,title:T}; })();
+const AT={mut:['own:by-takrar','own:by-tarmiz','own:by-muallim'],qir:['quran-10ashr','own:sh-tashil'],taf:['fpquran-gami-uolom','own:by-tafmawdu','own:by-mawduat','own:by-mawadi','own:by-kalimat']};
+const ALLAT=new Set([].concat(...Object.values(AT)));
+function row(where){ return AT[where].map(get).filter(b=>b.live||mine.includes(b)).concat(where==='mut'?mine.filter(b=>!ALLAT.has(b.id)):[]).map(btn).join(''); }
+return {books,get,add,into,own:OWN,shift,look,row,title:T}; })();

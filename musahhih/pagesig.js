@@ -5,9 +5,7 @@
 (function(root){ 'use strict';
 const C=40, R=15, F=3, N=602;
 let T=null;   // per page: rows less their own mean, and each row's sum of squares
-function load(u8){ T=[]; let i=0; for(let p=0;p<N;p++){ const v=new Float32Array(R*C), q=new Float32Array(R); for(let r=0;r<R;r++){ let m=0; for(let c=0;c<C;c++,i++){ const x=i&1?u8[i>>1]&15:u8[i>>1]>>4; v[r*C+c]=x; m+=x; } m/=C; if(!m) continue; let s=0; for(let c=0;c<C;c++){ v[r*C+c]-=m; s+=v[r*C+c]**2; } q[r]=s; } const t={v,q,n:q.reduce((a,b)=>a+b,0)}; t.c=coarse(t); T.push(t); } }
-// the same in twenty parts, each spread over its neighbours: a rectangle a little beside the text is still known
-const C2=20; function coarse(t){ const v=new Float32Array(R*C2), q=new Float32Array(R); for(let r=0;r<R;r++){ if(!t.q[r]) continue; let s=0; for(let c=0;c<C2;c++){ const g=k=>k<0||k>=C2?0:t.v[r*C+2*k]+t.v[r*C+2*k+1], x=g(c-1)*.5+g(c)+g(c+1)*.5; v[r*C2+c]=x; s+=x*x; } q[r]=s; } return {v,q,n:q.reduce((a,b)=>a+b,0)}; }
+function load(u8){ T=[]; let i=0; for(let p=0;p<N;p++){ const v=new Float32Array(R*C), q=new Float32Array(R); for(let r=0;r<R;r++){ let m=0; for(let c=0;c<C;c++,i++){ const x=i&1?u8[i>>1]&15:u8[i>>1]>>4; v[r*C+c]=x; m+=x; } m/=C; if(!m) continue; let s=0; for(let c=0;c<C;c++){ v[r*C+c]-=m; s+=v[r*C+c]**2; } q[r]=s; } T.push({v,q,n:q.reduce((a,b)=>a+b,0)}); } }
 // the ink of the picture (darker than the paper round it, whatever its colour), summed so that any rectangle is read at once
 function ink(D){ const {data:d,width:W,height:H}=D, n=W*H, g=new Float32Array(n), A=new Float64Array((W+1)*(H+1)), S=new Float64Array((W+1)*(H+1)), W1=W+1;
   for(let i=0,j=0;j<n;i+=4,j++) g[j]=Math.min(d[i+1],0.3*d[i]+0.6*d[i+1]+0.1*d[i+2]);
@@ -19,7 +17,6 @@ function ink(D){ const {data:d,width:W,height:H}=D, n=W*H, g=new Float32Array(n)
 const at=(I,x,y)=>{ x=x<0?0:x>I.W?I.W:x; y=y<0?0:y>I.H?I.H:y; const a=x|0, b=y|0, u=x-a, v=y-b, S=I.S, i=b*I.W1+a, r=u?1:0, d=v?I.W1:0; return (S[i]*(1-u)+S[i+r]*u)*(1-v)+(S[i+d]*(1-u)+S[i+d+r]*u)*v; };
 const area=(I,x0,y0,x1,y1)=>at(I,x1,y1)-at(I,x0,y1)-at(I,x1,y0)+at(I,x0,y0);
 function grid(I,x0,y0,w,h,G){ const P=h/R, q=w/C; for(let r=0;r<R;r++){ const a=y0+(r+.30)*P, b=y0+(r+.80)*P; let m=0, pa=at(I,x0,a), pb=at(I,x0,b); for(let c=0;c<C;c++){ const x=x0+(c+1)*q, na=at(I,x,a), nb=at(I,x,b), v=nb-na-pb+pa; pa=na; pb=nb; G.v[r*C+c]=v; m+=v; } m/=C; let s=0; for(let c=0;c<C;c++){ const z=G.v[r*C+c]-=m; s+=z*z; } G.q[r]=s; } return G; }
-function like2(G,t){ let d=0, n=0; for(let r=0;r<R;r++){ if(!t.q[r]) continue; n+=G.q[r]; for(let i=r*C2,k=i+C2;i<k;i++) d+=G.v[i]*t.v[i]; } return n>0?d/Math.sqrt(n*t.n):0; }
 function like(G,t){ let d=0, n=0; for(let r=0;r<R;r++){ if(!t.q[r]) continue; n+=G.q[r]; let e=0; for(let i=r*C,k=i+C;i<k;i++) e+=G.v[i]*t.v[i]; d+=e; } return n>0?d/Math.sqrt(n*t.n):0; }
 const G0={v:new Float32Array(R*C),q:new Float32Array(R)};
 // places where fifteen even lines stand: ink in the lines' bodies, little between them. First coarsely over the whole paper, then the height and the spacing made exact
@@ -36,19 +33,21 @@ function find(D,o){ o=o||{}; const I=o.I||ink(D), {W,H}=I; let B=o.box?[]:spread
   return {p:a.k+F,s:a.s,g:a.s-(z?z.s:0),box:[a.b[0]/W,a.b[1]/H,(a.b[0]+a.b[2])/W,(a.b[1]+a.b[3])/H],two:z&&z.k+F}; }
 // a whole file from a few of its leaves [{i: leaf, D: picture}], all pictures of one size. The mushaf's text stands on the same place of every
 // right-hand (left-hand) leaf while the notes round it change, so the lines that stay when the leaves are laid over each other are its lines.
-//   file(leaves,{box:[even leaf's box, odd leaf's box] of another file of the printing, off: a shift to look at first})
-//     {off: leaf less page, box:[even, odd], n: leaves that agree, of: leaves read, s} or null
+//   file(leaves,{boxes:[places where other files of the printing have it], off: [shifts that something else speaks for], deep: how many leaves may be searched whole})
+//     {off: leaf less page, box:[even pages' place, odd pages' place], n: leaves that agree, of: leaves looked at, s: likeness}; off null when it is not known
 const OK=r=>r&&(r.s>.34&&r.g>.09||r.s>.29&&r.g>.14);
-function file(V,o){ o=o||{}; const A=V.map(v=>({i:v.i,I:ink(v.D),o:v.i%2})), HIT=[], box=o.box?o.box.slice():[null,null], t0=Date.now();
-  const votes=()=>{ const m=new Map(); for(const h of HIT) m.set(h.i-h.r.p,(m.get(h.i-h.r.p)||0)+h.r.g); return [...m].sort((a,b)=>b[1]-a[1]); }, sure=()=>{ const v=votes()[0]; return v&&HIT.filter(h=>h.i-h.r.p===v[0]).length>=2&&(HIT.length<4||v[1]>.6*HIT.reduce((a,h)=>a+h.r.g,0))?v[0]:null; };
+function file(V,o){ o=o||{}; const A=V.map(v=>({i:v.i,I:ink(v.D),o:v.i%2})), HIT=[], box=[null,null], t0=Date.now();
+  const votes=()=>{ const m=new Map(); for(const h of HIT){ const k=h.i-h.r.p, e=m.get(k)||[k,0,0]; e[1]+=h.r.g; e[2]++; m.set(k,e); } return [...m.values()].sort((a,b)=>b[1]-a[1]); };
+  const sure=()=>{ const v=votes(), a=v[0]; if(!a) return null; const all=v.reduce((x,e)=>x+e[1],0); return a[1]>.6*all&&(a[2]>=2||(o.off||[]).includes(a[0])||(A.length<3&&a[1]>.2))?a[0]:null; };
   const see=(a,q)=>{ const r=find(null,Object.assign({I:a.I},q)); if(OK(r)){ HIT.push({i:a.i,o:a.o,r}); box[a.o]=box[a.o]||r.box; return 1; } return 0; };
-  if(box[0]||box[1]) for(const a of A) if(box[a.o]) see(a,{box:box[a.o]});
-  if(sure()==null){ const BX=[0,1].map(o=>{ const g=A.filter(a=>a.o===o); if(!g.length) return []; const S=new Float64Array(g[0].I.S.length); let n=0; for(const a of g) if(a.I.S.length===S.length){ n++; for(let k=0;k<S.length;k++) S[k]+=a.I.S[k]; } for(let k=0;k<S.length;k++) S[k]/=n; return boxes({S,W:g[0].I.W,H:g[0].I.H,W1:g[0].I.W1},o_want); });
-    for(let k=0;k<A.length&&sure()==null;k++){ const a=A[(k*2+(k*2>=A.length?1-A.length%2+0:0))%A.length]; if(HIT.some(h=>h.i===a.i)) continue; see(a,box[a.o]?{box:box[a.o]}:{B:BX[a.o]}); } }
+  for(const a of A){ if(sure()!=null) break; const L=box[a.o]?[box[a.o]]:o.boxes||[]; for(const b of L) if(see(a,{box:b})) break; }
+  if(sure()==null){ const BX=[0,1].map(q=>{ const g=A.filter(a=>a.o===q); if(!g.length) return []; const S=new Float64Array(g[0].I.S.length); let n=0; for(const a of g) if(a.I.S.length===S.length){ n++; for(let k=0;k<S.length;k++) S[k]+=a.I.S[k]; } for(let k=0;k<S.length;k++) S[k]/=n; return boxes({S,W:g[0].I.W,H:g[0].I.H,W1:g[0].I.W1},6); });
+    let left=o.deep||6; for(const q of [0,1,0,1,0,1,0,1,0,1]){ if(sure()!=null||!left) break; const a=A.find(a=>a.o===q&&!a.seen&&!HIT.some(h=>h.i===a.i)); if(!a) continue; a.seen=1; if(box[q]){ if(see(a,{box:box[q]})) continue; } left--; see(a,{B:BX[q]}); } }
   const off=sure(); if(off==null) return {off:null,hits:HIT.map(h=>[h.i,h.r.p,+h.r.s.toFixed(2),+h.r.g.toFixed(2)]),ms:Date.now()-t0};
-  // the shift is known: the other leaves are looked at where it says, and each side's box is made exact
-  const ok=[[],[]]; let n=0,of=0,ss=0; for(const a of A){ const p=a.i-off; if(p<F||p>=F+N) continue; of++; let r=(HIT.find(h=>h.i===a.i&&h.i-h.r.p===off)||{}).r; if(!r){ const q=box[a.o]; r=find(null,q?{I:a.I,box:q,near:[p]}:{I:a.I,near:[p],B:boxes(a.I,8)}); if(!r||r.s<.22) continue; } n++; ss+=r.s; ok[a.o].push(r); }
-  const mid=L=>[0,1,2,3].map(k=>{ const v=L.map(r=>r.box[k]).sort((a,b)=>a-b); return v[v.length>>1]; }); return {off,box:ok.map((L,k)=>L.length?mid(L):o.box&&o.box[k]||null),n,of,s:ss/n,ms:Date.now()-t0}; }
-const o_want=6;
+  // the shift is known: the other leaves are looked at where it says, and each side's place is made exact
+  const ok=[[],[]]; let n=0,of=0,ss=0; for(const a of A){ const p=a.i-off; if(p<F||p>=F+N) continue; let r=(HIT.find(h=>h.i===a.i&&h.i-h.r.p===off)||{}).r; if(!r){ const q=ok[p%2].length?ok[p%2][0].box:box[a.o]; r=find(null,q?{I:a.I,box:q,near:[p]}:{I:a.I,near:[p],B:boxes(a.I,8)}); } of++; if(!r||r.s<.2) continue; n++; ss+=r.s; ok[p%2].push(r); }
+  const mid=L=>[0,1,2,3].map(k=>{ const v=L.map(r=>r.box[k]).sort((a,b)=>a-b); return +v[v.length>>1].toFixed(4); }); return {off,box:ok.map(L=>L.length?mid(L.filter(r=>r.s>=.3).length?L.filter(r=>r.s>=.3):L):null),n,of,s:+(ss/Math.max(1,n)).toFixed(3),ms:Date.now()-t0}; }
 const API={load,find,file,_:{even,ink,boxes,grid,like,climb,get T(){ return T; }}}; if(typeof module!=='undefined') module.exports=API; else root.PageSig=API;
+// away from the screen: a message {id, V, o} is answered by {id, r}
+if(typeof document==='undefined'&&typeof importScripts!=='undefined'){ const at=new URL('data/pagesig.bin?v=1',root.location.href.replace(/[^/]*$/,'')).href; let L=null; const get=()=>L||(L=fetch(at).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.arrayBuffer(); }).then(b=>load(new Uint8Array(b))).catch(e=>{ L=null; throw e; })); root.onmessage=async e=>{ const {id,V,o}=e.data; try{ await get(); root.postMessage({id,r:file(V,o)}); }catch(x){ root.postMessage({id,err:String(x&&x.message||x)}); } }; }
 })(typeof self!=='undefined'?self:this);

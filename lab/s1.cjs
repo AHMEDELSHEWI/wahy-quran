@@ -1,6 +1,0 @@
-const {raw,PS}=require('./t.cjs'), {execFileSync}=require('child_process'), fs=require('fs'); const [,,a,b]=process.argv;
-const M=JSON.parse(fs.readFileSync('../musahhih/data/mushafs.json')).items;
-const IT=[...['Quran22s','Quran21s','fpquran-gami-uolom','quran-10ashr','musshaf_kuweit','sa71mir_gmail_201603','140710_202aaaaaaaaaaaaaaaaaaaaaaaaaa','quran-al-hifz-al-muyassar','114543','20251001_20251001_0658','2022_20221104_202211','sa71mir_gmail_20160331_2034','20191016_20191016_1330','xxxxxxxxxxxxxxxxxxxx_1331','20260824_20260824_1513','quran_with_toc'].map(i=>[i,M[i].off,M[i].seg])];
-const Pg=+b>0&&process.argv[4]==='juz'?[263,266,269,272,275,278]:[23,66,109,152,195,238,281,324,367,410,453,496];
-(async()=>{ for(const [id,off,seg] of IT.filter((_,i)=>i%b==a)){ const V=[]; let bad=0; for(const p of Pg){ const o=off; try{ execFileSync('curl',['-sfL','--max-time','20','-o','/tmp/x'+a+'.jpg','https://archive.org/download/'+id+'/page/n'+(p+o)+'_w600.jpg']); V.push({i:p+o+1,D:raw('/tmp/x'+a+'.jpg',560)}); }catch(e){ bad++; } if(V.length>=8) break; }
-  if(V.length<2){ console.log(id,'net',bad); continue; } const h=Math.min(...V.map(v=>v.D.height)); V.forEach(v=>{ v.D={width:560,height:h,data:v.D.data}; }); const r=PS.file(V); console.log(r.off===off+1?'OK ':'?? ',id,'want',off+1,JSON.stringify(r,(k,v)=>typeof v==='number'?+v.toFixed(3):v)); } })();

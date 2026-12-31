@@ -1,1 +1,0 @@
-const {raw,PS}=require('./t.cjs'); const A=process.argv.slice(3), w=+process.argv[2]; const V=A.map(x=>{ const [f,i]=x.split('@'); return {i:+i,D:raw(f,w)}; }); const h=Math.min(...V.map(v=>v.D.height)); V.forEach(v=>{ v.D={width:v.D.width,height:h,data:v.D.data}; }); const r=PS.file(V); console.log(JSON.stringify(r,(k,v)=>typeof v==='number'?+v.toFixed(3):v));
