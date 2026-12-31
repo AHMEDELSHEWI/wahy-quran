@@ -268,7 +268,7 @@
   }
   function sliceAyah(ay, k) {
     const g = chunk(ay.p); let L = 0; for (let i = 0; i < k; i++) L += g[i].length;
-    return { s: ay.s, a: ay.a, u: ay.u, p: ay.p.slice(0, L), m: ay.m.slice(0, L), r: ay.r.slice(0, k), ...(ay.alts ? { alts: ay.alts.filter(x => x.b <= k) } : {}) };
+    return { s: ay.s, a: ay.a, u: ay.u, p: ay.p.slice(0, L), m: ay.m.slice(0, L), r: ay.r.slice(0, k), ...(ay.alts ? { alts: ay.alts.filter(x => x.b <= k) } : {}), ...(ay.tj ? { tj: { S: ay.tj.S.filter(x => x.i < k), pl: ay.tj.pl.filter(i => i < k) } } : {}) };
   }
   // live explanation: judge only what has been read, and hold back the last groups (still being spoken)
   function explainLive(ay, predText, probs, final, net) {
@@ -1297,19 +1297,27 @@
     const f = v.filter(e => !e.uth || (e.kind === 'insert' ? (e.uth[0] > lo && e.uth[0] < hi - 1) : (e.uth[1] > lo)));
     if (g0 > 0 && lo > 0 && ay.u[lo - 1] !== ' ') { let we = ay.u.indexOf(' ', lo); if (we < 0) we = ay.u.length; for (let i = f.length - 1; i >= 0; i--) if (f[i].uth && f[i].uth[0] < we) f.splice(i, 1); }   // he was found in the middle of a word: that word is not judged
     const G0 = g0 > 0 && (lo === 0 || ay.u[lo - 1] === ' '); if (G0) { let we = ay.u.indexOf(' ', lo); if (we < 0) we = ay.u.length; const e1 = firstLetters(ay.u, lo, we, 1); for (let i = f.length - 1; i >= 0; i--) { const e = f[i]; if (e.uth && e.uth[0] < e1 && (e.kind === 'ghunnah' || (e.kind === 'shadda' && e.predLen < (e.expLen || [2])[0]))) f.splice(i, 1); } }
-    f.quality = v.quality; f.tm = v.tm; if (ay.alts && ay.alts.length && f.tm) asOther(ay, f, altScores(ay, g0, f.tm, lp, T, V, vocab)); return f;
+    f.quality = v.quality; f.tm = v.tm; if (ay.alts && ay.alts.length && f.tm) asOther(ay, f, altScores(ay, g0, f.tm, lp, T, V, vocab)); if (ay.tj && f.tm && lp.tj) f.tm.tj = qualities(ay, g0 || 0, f.tm, lp.tj, lp.tk, T); return f;
   }
+  // How thin the ra, how thick the lam, how far the alif leans to the ya (riwaya.js, tj): the rule's mean over the sound itself. [{k, uth, s}], s above 0 = thin ra, thick lam, taqlil.
+  // An alif is held against the reader's own plain alifs of that ayah (`ref`: for each kind of alif their mean and how many)
+  const TJK = { taq: 0, ra: 1, lam: 2, taq0: 3, ima: 4 };
+  function qualities(ay, g0, tm, Z, K, T) { const mean = (i, h) => { const on = tm.onset(i); if (on < 0) return null; const du = tm.dur(i); if (du > 240) return null; const f0 = Math.max(0, on - 2), f1 = Math.min(T, on + Math.max(2, Math.min(du, 9)) + 1); if (f1 <= f0) return null; let q = 0; for (let f = f0; f < f1; f++) q += Z[f * K + h]; return q / (f1 - f0); }, S = [];
+    for (const x of ay.tj.S) { if (x.i < g0) continue; const s = mean(x.i - g0, TJK[x.k]); if (s != null) S.push({ k: x.k, uth: x.uth, h: x.h || 0, s: Math.round(s * 100) / 100 }); }
+    const ref = {}; for (const k of ['taq', 'taq0', 'ima']) if (S.some(x => x.k === k)) { let q = 0, n = 0; for (const i of ay.tj.pl) { if (i < g0) continue; const s = mean(i - g0, TJK[k]); if (s != null) { q += s; n++; } } ref[k] = [n ? q / n : 0, n]; } return { S, ref }; }
   // The places where a rawi's sound and another reading of the same word part (riwaya.js, alts): how much better the sound fits the other reading than his own, over the
   // place and two sounds on each side. The model was taught on Hafs's reading alone and its first guess leans to it, so the two are held against each other and nothing else
   function altScores(ay, g0, tm, lp, T, V, vocab) { const G = tm.groups, n = G.length, id = s => { const o = []; for (const c of s) { const i = vocab.indexOf(c); if (i < 0) return null; o.push(i + 1); } return o; }, R = [];
     for (const x of ay.alts) { const a = x.a - (g0 || 0), b = x.b - (g0 || 0); if (a < 0 || b > n || a >= n) continue; let i = Math.max(0, a - 2), j = Math.min(n, b + 2); while (i > 0 && tm.onset(i) < 0) i--; while (j < n && tm.onset(j) < 0) j++;
-      const fa = i ? Math.max(0, tm.onset(i) - 1) : 0, fb = j < n ? tm.onset(j) : T; if (fb - fa < 3 || fb - fa > 500) continue; const pre = G.slice(i, a).join(''), post = G.slice(b, j).join(''), p = id(pre + G.slice(a, b).join('') + post), q = id(pre + x.alt.replace(/ /g, '') + post); if (!p || !q || !p.length || !q.length) continue;
-      const m = ctcScore(lp, V, fa, fb, q) - ctcScore(lp, V, fa, fb, p); let gap = 0, held = 0; if (m > 0) { const F = forcedAlign(lp.subarray(fa * V, fb * V), fb - fa, V, q), u = pre.length - 1, z = pre.length + x.alt.replace(/ /g, '').length; for (let k = Math.max(0, u) + 1; k <= z && k < q.length; k++) if (F.first[k] >= 0 && F.last[k - 1] >= 0) { const d = F.first[k] - F.last[k - 1]; if ('اۥۦ'.includes(vocab[q[k - 1] - 1])) held = Math.max(held, d); else gap = Math.max(gap, d); } }   // gap: the longest wait between two sounds there, in fiftieths of a second: he stopped, and what follows a stop is said afresh
-      R.push({ w: x.w, w2: x.w2, why: x.why, a: x.a, alt: x.alt, m: Math.round(m * 10) / 10, gap, held: tm.pace > 0 ? Math.round(held / tm.pace * 10) / 10 : 0, fin: x.fin || b >= n, uth: x.uth, at: x.at }); } return R; }
+      const fa = i ? Math.max(0, tm.onset(i) - 1) : 0, fb = j < n ? tm.onset(j) : T; if (fb - fa < 3 || fb - fa > 500) continue; const pre = G.slice(i, a).join(''), post = G.slice(b, j).join(''), p = id(pre + G.slice(a, b).join('') + post), sc = z => ctcScore(lp, V, fa, fb, z); if (!p || !p.length) continue;
+      // x.own: the ways the engine writes his own sound, where `p` holds Hafs's (imala, the eased second hamza): then it is `p` that is the mistake
+      const bare = x.own ? G.slice(a, b).join('') : x.alt.replace(/ /g, ''), q = x.own ? p : id(pre + bare + post); if (!q || !q.length) continue; let m; if (x.own) { m = -1e9; for (const y of x.own) { const z = id(pre + y.replace(/ /g, '') + post); if (z && z.length) m = Math.max(m, sc(z)); } if (m < -1e8) continue; m = sc(p) - m; } else m = sc(q) - sc(p);
+      let gap = 0, held = 0; if (m > 0) { const F = forcedAlign(lp.subarray(fa * V, fb * V), fb - fa, V, q), u = pre.length - 1, z = pre.length + bare.length; for (let k = Math.max(0, u) + 1; k <= z && k < q.length; k++) if (F.first[k] >= 0 && F.last[k - 1] >= 0) { const d = F.first[k] - F.last[k - 1]; if ('اۥۦ'.includes(vocab[q[k - 1] - 1]) || q[k] === q[k - 1]) held = Math.max(held, d); else gap = Math.max(gap, d); } }   // gap: the longest wait between two sounds there, in fiftieths of a second: he stopped, and what follows a stop is said afresh
+      R.push({ w: x.w, w2: x.w2, why: x.why, a: x.a, alt: x.own ? bare : x.alt, own: x.own ? 1 : 0, min: x.min || 0, m: Math.round(m * 10) / 10, gap, held: tm.pace > 0 ? Math.round(held / tm.pace * 10) / 10 : 0, fin: x.fin || b >= n, uth: x.uth, at: x.at }); } return R; }
   // Twenty khatmat of approved sheikhs in sixteen riwayat (Dec 31), 2,696 such places read rightly: two came out above 6. The same places read as Hafs reads them: 94 to 100 in a hundred did.
   // After a stop the next word begins afresh, and a last sound is not said: there it proves nothing
-  const ALT_MIN = 6, ALT_GAP = 30;
-  function asOther(ay, f, L) { f.tm.alts = L; for (const x of L) if (x.m >= ALT_MIN && x.gap <= ALT_GAP && !x.fin) f.push({ uth: x.uth.slice(), kind: 'riwaya', exp: '', got: '', rules: [], sev: 'red', conf: 1, weight: x.m, hafsLeak: 1, alt: x.why, altOf: x.alt, at: x.at }); if (f.length > 1) f.sort((p, q) => (p.uth ? p.uth[0] : 0) - (q.uth ? q.uth[0] : 0)); }
+  const ALT_MIN = 6, ALT_GAP = 30, ALT_AT = { imala: 12.5, tashil: 10, idkhal: 7, ghunnaWY: 11, kabir: 6, haTan: 8, waqfHamz: 8 };   // his own sound is written there in several ways, so the bar is higher (Dec 31: 13 khatmat; read rightly 1 in 100 passes it, read as Hafs 90 to 99)
+  function asOther(ay, f, L) { f.tm.alts = L; for (const x of L) if (x.m >= (x.min || ALT_AT[x.why] || ALT_MIN) && x.gap <= ALT_GAP && (!x.fin || /^(imala|haTan|waqfHamz)$/.test(x.why))) f.push({ uth: x.uth.slice(), kind: 'riwaya', exp: '', got: '', rules: [], sev: 'red', conf: 1, weight: x.m, hafsLeak: 1, alt: x.why, altOf: x.alt, at: x.at }); if (f.length > 1) f.sort((p, q) => (p.uth ? p.uth[0] : 0) - (q.uth ? q.uth[0] : 0)); }
   // microphone sound at the device's own rate (44.1 or 48 kHz) to the model's 16 kHz, with a low-pass filter first:
   // taking every third sample without one folds the hiss of س ص ش ز ث ف (above 8 kHz) back into the hearing range.
   class Resampler {
@@ -1350,9 +1358,10 @@
     const Tall = Math.floor((audio.length + 0.8 * SR) / (2 * HOP)); let out = null, V = 0;
     for (let i = 0; i < parts.length; i++) {
       const [s0, s1] = parts[i], inp = prepareInput(audio.subarray(s0, s1)), r = await run(inp.data, inp.T), off = s0 / (2 * HOP);
-      if (!out) { V = r.V; out = new Float32Array(Tall * V); }
+      if (!out) { V = r.V; out = new Float32Array(Tall * V); if (r.lp.tj) { out.tk = r.lp.tk; out.tj = new Float32Array(Tall * out.tk); } }
+      const Q = r.lp.tj, k = out.tk; if (out.tj && !Q) out.tj = null;
       const lo = i === 0 ? 0 : Math.round((s0 + (LEN - STEP) / 2) / (2 * HOP)), hi = i === parts.length - 1 ? Tall : Math.round((parts[i + 1][0] + (LEN - STEP) / 2) / (2 * HOP));
-      for (let g = lo; g < hi; g++) { const t = g - off; if (t < 0 || t >= r.T) continue; out.set(r.lp.subarray(t * V, t * V + V), g * V); }
+      for (let g = lo; g < hi; g++) { const t = g - off; if (t < 0 || t >= r.T) continue; out.set(r.lp.subarray(t * V, t * V + V), g * V); if (out.tj) out.tj.set(Q.subarray(t * k, t * k + k), g * k); }
     }
     return { lp: out, T: Tall, V };
   }
@@ -1509,5 +1518,5 @@
       for (const e of v) if (e.sev === 'red' && e.uth && !w.some(x => x.uth && (x.sev === 'red' || (long && e.kind === 'madd')) && x.uth[0] <= e.uth[1] + 1 && x.uth[1] >= e.uth[0] - 1)) { e.sev = 'yellow'; e.once = 1; } }
     return v;
   }
-  root.Engine = { VERSION: 51, sure, confirms, missing, headSaid, firstWord, mergeTold, stretch, hearAgain, passes, pickPasses, onePass, look, leftAt, wentBack, keepSeams, wordTimes, wordCut, CUT, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 52, sure, confirms, missing, headSaid, firstWord, mergeTold, stretch, hearAgain, passes, pickPasses, onePass, look, leftAt, wentBack, keepSeams, wordTimes, wordCut, CUT, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);

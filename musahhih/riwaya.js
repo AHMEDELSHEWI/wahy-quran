@@ -124,9 +124,11 @@ window.RiwX = (() => {
   // which words each rawi reads differently from Hafs (data/farsh.json: [firstWord, lastWord, readerBitmask, kind])
   let FR = null; const frGet = n => fetch('data/farsh.json?v=9').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { FR = j; }).catch(e => n ? new Promise(s => setTimeout(s, 3000)).then(() => frGet(n - 1)) : undefined); let F1 = null; const f1Get = n => fetch('data/farsh1.json?v=4').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { F1 = j; }).catch(() => n ? new Promise(s => setTimeout(s, 3000)).then(() => f1Get(n - 1)) : undefined); // data/farsh2.json: every other word that he reads unlike Hafs and whose sound is known letter by letter, from his own printed words (data/riw1405): [word, sound group, groups taken out,
   // his sounds, readers' bits]. Before it (Dec 31) only a word that parts from Hafs by one vowel was judged by its own sound; in the rest any slip, and Hafs's reading itself, passed in silence
-  let F2 = null; const f2Get = n => fetch('data/farsh2.json?v=1').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { F2 = j; }).catch(() => n ? new Promise(s => setTimeout(s, 3000)).then(() => f2Get(n - 1)) : undefined);
-  const FRP = Promise.all([frGet(4), f1Get(2), f2Get(2)]);   // asked again if the line breaks: without it every reading of the rawi would count as a mistake
-  window.addEventListener('online', () => { if (!FR) frGet(2); if (!F1) f1Get(1); if (!F2) f2Get(1); });
+  let F2 = null; const f2Get = n => fetch('data/farsh2.json?v=2').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { F2 = j; }).catch(() => n ? new Promise(s => setTimeout(s, 3000)).then(() => f2Get(n - 1)) : undefined);
+  // data/incl.json: the letters whose alif each rawi leans to the ya, from his own printed text: [word, letter, which of that letter in the word, who leans it whole (imala), who half (taqlil)]
+  let IN = null; const inGet = n => fetch('data/incl.json?v=1').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(j => { IN = j; }).catch(() => n ? new Promise(s => setTimeout(s, 3000)).then(() => inGet(n - 1)) : undefined);
+  const FRP = Promise.all([frGet(4), f1Get(2), f2Get(2), inGet(2)]);   // asked again if the line breaks: without it every reading of the rawi would count as a mistake
+  window.addEventListener('online', () => { if (!FR) frGet(2); if (!F1) f1Get(1); if (!F2) f2Get(1); if (!IN) inGet(1); });
   // data/farsh1.json: the words this rawi reads unlike Hafs by one vowel only (one: the sound is known exactly, so the word is judged as any other), and,
   // for the rest, where in the word the difference lies (rng). Before it, any slip of a vowel in such a word was taken for the rawi's own reading (Dec 25)
   const f1Of = (kind, ay, key) => { if (!F1 || !FR || !ay || key === 'hafs' || (key === 'warsh' && eff('warsh').asb)) return []; const b = FR.readers.indexOf(key); return b < 0 ? [] : ((F1[kind] || {})[ay.s + ':' + ay.a] || []).filter(x => (x[kind === 'len' ? 2 : 3] >> b) & 1); };
@@ -195,7 +197,7 @@ window.RiwX = (() => {
         }
       }
       // 2b. Ibn Kathir joins the pronoun's ha' after a resting letter too («فِيهِۦ هُدًى», al-Shatibiyya 159): its waw or ya is part of his reading
-      if (HK.length && /^ه[ُِ]$/.test(g.t) && nx && /[ُِ][^\u0621-\u064A\u0671\u06E5\u06E6]* [^ٱ]/.test(u.slice(ui + 1, ui + 5)) && !/[\u0621-\u064A\u06E5\u06E6]/.test(u.slice(ui + 1, u.indexOf(' ', ui))) && out.length && !hasV(out[out.length - 1])) {
+      if (HK.length && /^ه[ُِ]$/.test(g.t) && nx && !/^[ۥۦ]+$/.test(nx.t) && /[ُِ][^\u0621-\u064A\u0671\u06E5\u06E6]* [^ٱ]/.test(u.slice(ui + 1, ui + 5)) && !/[\u0621-\u064A\u06E5\u06E6]/.test(u.slice(ui + 1, u.indexOf(' ', ui))) && out.length && !hasV(out[out.length - 1])) {
         const w = wordIdx(u, ui), wd = u.slice(W[w][0], ui); if (HK.some(f => f.w0 <= w && f.w1 >= w) && !/لَ?ـ?ٰ$|جْ$/.test(wd)) { const bh = startsH(nx), v = MADD_OF[g.t.slice(-1)];
           out.push(g, { t: v + v, r: [[bh ? 4 : 1, 2]], m: [ui, ui] }); AL.push({ w, why: 'haSila', G: out.slice(-2), alt: g.t }); spots.push({ a: ui, b: ui + 1, mode: 'enforce', why: 'haSila', w }); continue; } }
       // 3. sakin hamza turned into a madd letter
@@ -235,22 +237,66 @@ window.RiwX = (() => {
       for (let k = 0; k + 1 < W.length; k++) { const [a0, a1] = W[k], [b0, b1] = W[k + 1]; let i = a1 - 1; while (i > a0 && !B(u[i])) i--; let j = b0; while (j < b1 && !B(u[j])) j++;
         if (u[b0] === 'ٱ' || !B(u[i]) || !B(u[j])) continue; const Y = c => c === 'ى' ? 'ي' : c, x = Y(u[i]), y = Y(u[j]);
         if (x === y || KABIR.some(q => q[0] === x && q[1].includes(y))) spots.push({ a: Math.max(a0, i - 1), b: Math.min(b1, j + 2), mode: 'soft', why: x === 'م' && y === 'ب' ? 'ikhfaMB' : 'kabir' }); } }
+    for (let i = out.length - 2; i >= 0; i--) { const a = out[i], b = out[i + 1]; if (a.t.slice(-1) !== b.t[0] || a.t[0] !== b.t[0]) continue; if (/^[اۥۦ]+$/.test(a.t)) { if (b.t.length >= a.t.length) out.splice(i, 1); else out.splice(i + 1, 1); } else { a.t += b.t; a.m = a.m.concat(b.m); a.r = a.r.concat(b.r); out.splice(i + 1, 1); } }   // two like sounds met and are one
     const p = out.map(g => g.t).join(''), m = [].concat(...out.map(g => g.m)), r = out.map(g => g.r);
     if (E2.length && Engine.chunk(p).length !== r.length) return transform(ay, key, true);   // two like letters met and became one group: the ayah is judged as before
     const alts = []; for (const x of AL) { let a = x.G.length ? out.indexOf(x.G[0]) : x.nx ? out.indexOf(x.nx) : -1, b = x.G.length ? out.indexOf(x.G[x.G.length - 1]) + 1 : a; if (a < 0 || b < a || b - a !== x.G.length) continue; if (spots.some(q => (q.why === 'kabir' || q.why === 'ikhfaMB') && x.G.some(g => g.m[0] < q.b && g.m[g.m.length - 1] >= q.a))) continue;   // the letter may be merged into the next word: then neither of the two is what he says
       if (x.why === 'silah' && /رَءَيْت|ءَأَ/.test(u.slice(W[x.w][0], (W[x.w + 1] || W[x.w])[1]))) continue;   // the eased hamza beside it is written in many ways, and moves the sounds round it
       const c = b > a ? out.slice(a, b).flatMap(g => g.m) : [out[a - 1] ? out[a - 1].m[0] : 0, out[a] ? out[a].m[0] : 0]; alts.push({ w: x.w, why: x.why, a, b, alt: x.alt, uth: W[x.w].slice(), at: [Math.min(...c), Math.max(...c) + 1], ...(b >= out.length ? { fin: 1 } : {}) }); }
+    // imala: the engine writes the leaned alif as a kasra and a ya. The two are held against each other the other way round: what is written in `p` is the open alif, the mistake (inv)
+    for (const [w, c, o, big] of IN && FR && IN[ay.s + ':' + ay.a] || []) { if (!((big >> FR.readers.indexOf(key)) & 1) || !W[w] || ay.a === 1 && w === 0 && /[ٓ]/.test(u.slice(W[0][0], W[0][1])) && !/[َُِ]/.test(u.slice(W[0][0], W[0][1]))) continue; let q = W[w][0] - 1, n = o; do q = u.indexOf(c, q + 1); while (n-- > 0 && q >= 0); if (q < 0 || q >= W[w][1]) continue; const i = out.findIndex(g => g.t[0] === (c === 'ى' ? 'ي' : /[أإؤئآ]/.test(c) ? 'ء' : c) && g.m[0] >= q && g.m[0] <= q + 2 || g.m[0] === q && !/^[اۥۦ]/.test(g.t)), g = out[i], h = out[i + 1]; if (i < 0 || !h || !/َ$/.test(g.t) || !/^ا+$/.test(h.t)) continue;
+      const x0 = g.t.slice(0, -1), y1 = 'ۦ'.repeat(h.t.length); alts.push({ w, why: 'imala', a: i, b: i + 2, own: [x0 + 'ِ ' + y1, x0 + 'ِ ي', x0 + 'ِ ۦ ا', x0 + 'َ ۦ ا', x0 + 'َ ي', x0 + 'ِ يَ اا', x0 + ' يَ ا', x0 + 'َ ا ي'], ...(/كَـٰفِرِين/.test(u.slice(W[w][0], W[w][1])) && /^(duri_abi_amr|susi|ruways)$/.test(key) ? { min: 22 } : {}), uth: [g.m[0], h.m[h.m.length - 1] + 1], at: [g.m[0], h.m[h.m.length - 1] + 1] }); }
+    // al-Kisai leans the vowel before the ha' of the feminine where he stops on it: after the fifteen letters of «فجثت زينب لذود شمس», and after those of «أكهر» if a kasra or a ya comes before
+    if (/^(abu_al_harith|duri_kisai)$/.test(key) && /ة[\u064b-\u0652\u06e1\u06dd\u06e2\u06ed\u08f0-\u08f2]*$/.test(u.slice(W[W.length - 1][0], W[W.length - 1][1]))) { const n = out.length, g = out[n - 2], h = out[n - 1], z = out[n - 3], c = g && g.t[0]; if (h && /^ه/.test(h.t) && /َ$/.test(g.t) && (/[فجثتزينبلذودشمس]/.test(c) || /[ءكهر]/.test(c) && z && (/ِ$/.test(z.t) || /^(ي|ۦ+)$/.test(z.t) || /^[^َُِاۥۦ]ڇ?$/.test(z.t) && out[n - 4] && /ِ$/.test(out[n - 4].t)))) { const x0 = g.t.slice(0, -1);
+      alts.push({ w: W.length - 1, why: 'haTan', a: n - 2, b: n, own: [x0 + 'ِ ' + h.t, x0 + 'ِ ۦۦ ' + h.t, x0 + 'ِ ي ' + h.t, x0 + 'ِ ۦۦ', x0 + ' ' + h.t], uth: W[W.length - 1].slice(), at: [g.m[0], h.m[h.m.length - 1] + 1] }); } }
+    // «أَرَءَيْتَ» and its like: Warsh says the hamza after the ra as a long alif or eased; Hafs says it whole. (Qalun and Abu Ja'far ease it too, but the engine writes their ease as a hamza, 20 times in 40: not told)
+    if (key === 'warsh') for (let w = 0; w < W.length; w++) { const z = u.slice(W[w][0], W[w][1]).replace(/[^\u0621-\u064a]/g, ''); if (!/^[وف]?أ[ف]?ر[ءأ]يت/.test(z)) continue; const i = out.findIndex((g, k) => g.t === 'رَ' && g.m[0] >= W[w][0] && g.m[0] < W[w][1] && out[k + 1] && out[k + 1].t === 'ءَ'); if (i < 0) continue; const g = out[i], h = out[i + 1];
+      alts.push({ w, why: 'araayt', a: i, b: i + 2, own: ['اا', 'اااااا', 'ٲ', 'هَ', 'عَ', 'ه', 'ع', 'ا', 'يَ'].map(x => g.t + ' ' + x).concat(g.t), min: 11, uth: W[w].slice(), at: [g.m[0], h.m[h.m.length - 1] + 1] }); }
+    // Hisham puts an alif between two open hamzas, whole or eased the second (al-Shatibiyya 196)
+    if (key === 'hisham') for (const r of FR ? FR.ayat[ay.s + ':' + ay.a] || [] : []) { if (FR.kinds[r[3]] !== 'hamzatain' || !((r[2] >> FR.readers.indexOf(key)) & 1) || r[0] !== r[1] || !W[r[0]]) continue; const w = r[0], i = out.findIndex((g, k) => g.t === 'ءَ' && g.m[0] >= W[w][0] && out[k + 1] && out[k + 1].t === 'ءَ' && out[k + 1].m[0] < W[w][1]); if (i < 0) continue; const h = out[i + 1];
+      alts.push({ w, why: 'idkhal', a: i, b: i + 2, own: ['اا ءَ', 'اااا ءَ', 'اا ٲ', 'اا هَ', 'اا عَ', 'اا', 'اا اا', 'اااا', 'ٲ ءَ', 'هَ ءَ'].map(x => 'ءَ ' + x), uth: W[w].slice(), at: [out[i].m[0], h.m[h.m.length - 1] + 1] }); }
+    // two hamzas together, in a word or across two: the readers of ease say one of them eased, as a long vowel, as a waw or a ya, or drop it. Hafs says both whole, and that is the mistake
+    if (/^(warsh|qalun|bazzi|qunbul|duri_abi_amr|susi|ruways|ibn_wardan|ibn_jammaz)$/.test(key) && !asb()) for (const r of FR ? FR.ayat[ay.s + ':' + ay.a] || [] : []) { if (FR.kinds[r[3]] !== 'hamzatain' || !((r[2] >> FR.readers.indexOf(key)) & 1) || !W[r[0]] || !W[r[1]]) continue;
+      for (let i = 0; i + 1 < out.length; i++) { const g = out[i], h = out[i + 1]; if (g.m[0] < W[r[0]][0] || h.m[0] >= W[r[1]][1] || !/^ء[َُِ]$/.test(g.t) || !/^ء[َُِ]$/.test(h.t)) continue; const v1 = g.t[1], v2 = h.t[1], w = wordIdx(u, h.m[0]);
+        const E3 = { 'َ': ['ٲ', 'اا', 'اااااا', 'هَ', 'عَ', 'ه', 'ع', 'ا', 'وَ', 'يَ'], 'ِ': ['يِ', 'ي', 'هِ', 'عِ', 'ۦۦ', 'ييِ', 'وِ', 'ه', 'اا يِ', 'ٲ'], 'ُ': ['وُ', 'و', 'هُ', 'عُ', 'ۥۥ', 'ووُ', 'ه', 'اا وُ', 'ٲ'] }; alts.push({ w, why: 'tashil', a: i, b: i + 2, own: [...E3[v2].map(x => g.t + ' ' + x), ...E3[v1].map(x => x + ' ' + h.t), g.t, h.t], ...(/^(bazzi|qunbul)$/.test(key) ? { min: 16 } : {}), uth: wordIdx(u, g.m[0]) === w ? W[w].slice() : [W[wordIdx(u, g.m[0])][0], W[w][1]], at: [g.m[0], h.m[h.m.length - 1] + 1] }); break; } }
+    // Khalaf from Hamza merges the noon into a waw or a ya with no ghunnah: two of the letter, not three
+    if (pr.noGhWY) for (let i = 1; i < out.length; i++) { const t = out[i].t, x = /^([وي])\1\1([َُِ])$/.exec(t); if (x && out[i].r.some(q => q[0] === 14)) { const w = wordIdx(u, out[i].m[out[i].m.length - 1]); alts.push({ w, why: 'ghunnaWY', a: i, b: i + 1, own: [x[1] + x[1] + x[2]], uth: W[w].slice(), at: [out[i].m[0], out[i].m[out[i].m.length - 1] + 1] }); } }
+    // Hamza (and Hisham at the end of a word) eases the hamza of the word he stops on. Told only where he did stop (adjust1)
+    if (/^(khalaf_an_hamza|khallad|hisham)$/.test(key) && FR) for (const r of FR.ayat[ay.s + ':' + ay.a] || []) { if (FR.kinds[r[3]] !== 'waqf_hamza' && FR.kinds[r[3]] !== 'hamz_mufrad' || !((r[2] >> FR.readers.indexOf(key)) & 1) || !W[r[1]]) continue; const w = r[1];
+      let i = out.length - 1; while (i > 0 && !(out[i].t[0] === 'ء' && out[i].m[0] >= W[w][0] && out[i].m[0] < W[w][1])) i--; if (i < 1) continue; const g = out[i], h = out[i - 1], v = g.t[1] || '', n = u.slice(W[w][0], g.m[0]).replace(/[^\u0621-\u063A\u0641-\u064A\u0670\u0671]/g, ''); if (h.m[0] < W[w][0] || /^(ٱل|بٱل|لل|كٱل|وٱل|فٱل|ل|ب|و|ف|ك|س|وب|فب|وس|فس|ول|فل)?$/.test(n)) continue;   // a hamza at the head of the word, or after a letter or two joined to it, may be said whole
+      const L = h.t, lv = L[L.length - 1], M2 = { 'َ': 'اا', 'ُ': 'ۥۥ', 'ِ': 'ۦۦ' }; const own = [L]; if (/^[اۥۦ]+$/.test(L)) own.push(L + ' ه' + v, L + ' ي' + v, L + ' و' + v, L + ' ٲ', 'اا', 'اااااا'); else if (M2[lv]) own.push(L + ' ' + M2[lv], L + ' ي' + v, L + ' و' + v, L + ' ٲ', L + ' ه' + v, L.slice(0, -1) + (v || lv), L + ' ييَ', L + ' ' + (M2[lv][0])); else own.push(L[0] + v, L[0] + L[0] + v, L[0]);
+      alts.push({ w, why: 'waqfHamz', a: i - 1, b: i + 1, own, uth: W[w].slice(), at: [h.m[0], g.m[g.m.length - 1] + 1] }); }
+    // al-Susi's idgham kabir: the vowelled letter goes into the one after it
+    if (pr.kabir && FR) for (const r of FR.ayat[ay.s + ':' + ay.a] || []) { if (FR.kinds[r[3]] !== 'idgham_kabir' || !((r[2] >> FR.readers.indexOf(key)) & 1)) continue; const a0 = W[r[0]][0], b1 = W[r[1]][1], two = r[1] > r[0];
+      for (let i = 0; i + 1 < out.length; i++) { const g = out[i], h = out[i + 1]; if (g.m[0] < a0 || h.m[0] >= b1 || !/^[^اۥۦںم۾]ڇ?[َُِ]$|^م[َُِ]$/.test(g.t) || !/^.[َُِ]?$/.test(h.t) || /^[اۥۦںۜ]/.test(h.t)) continue; const wa = wordIdx(u, g.m[0]), wb = wordIdx(u, h.m[0]); if (two ? wa === wb || wa !== r[0] : !(g.t[0] === 'ق' && h.t[0] === 'ك')) continue;
+        const x = g.t[0], y = h.t[0], v = h.t.slice(1); if (x === 'م' && y === 'ب') continue; if (x !== y && !KABIR.some(q => q[0] === x && q[1].includes(y))) continue; alts.push({ w: wb, why: 'kabir', a: i, b: i + 2, own: [y + y + v, x === 'ل' || x === 'ر' || x === y ? y + y + v : x + y + y + v], uth: [W[wa][0], W[wb][1]], at: [g.m[0], h.m[h.m.length - 1] + 1] }); break; } }
     // a letter merged into the next word is one difference, not two («قَد جَّاءَ»)
     alts.sort((x, y) => x.a - y.a || x.b - y.b); for (let i = alts.length - 1; i > 0; i--) { const x = alts[i - 1], y = alts[i]; if (x.why === 'farsh' && y.why === 'farsh' && x.b === y.a && (x.a === x.b || x.w === y.w)) { x.b = y.b; x.alt = (x.alt + ' ' + y.alt).trim(); if (y.fin) x.fin = 1; x.at = [Math.min(x.at[0], y.at[0]), Math.max(x.at[1], y.at[1])]; if (y.w !== x.w) { x.w2 = y.w; x.uth = [W[x.w][0], W[y.w][1]]; } alts.splice(i, 1); } }
-    return { p, m, r, spots, fs, alts };
+    return { p, m, r, spots, fs, alts, tj: qualities(ay, key, out, W, alts) };
   }
+  // The places where a rawi and Hafs part in the quality of a letter alone, which the letters heard do not show: the thin ra, the thick lam and the alif of taqlil (al-Azraq
+  // from Warsh). Only what he reads one way: what has two wajhs is left out (al-Budur al-Zahira; al-Wafi on 'باب الراءات', 'باب اللامات', 'باب الفتح والإمالة').
+  // {k: ra | lam | taq, i: the sound's place among the ayah's sounds, uth}, and `pl`: his plain alifs, against which the others are held (Engine.qualities). For the two of Abu Amr
+  // the taqlil of data/incl.json (taq0), and for whoever leans the alif whole the places of `alts` (ima), a second witness beside the letters
+  const HEADS = new Set([20, 53, 70, 75, 79, 80, 87, 91, 92, 93, 96]), RA2 = /^[وفبلك]?[\u064e\u0650]?(?:ٱلْ)?(ذِكْر|سِتْر|حِجْر|إِمْر|وِزْر|صِهْر|حَيْرَان|إِرَم|ٱلْإِشْرَاق|عَشِيرَتُكُمْ)[\u064b-\u065f]*[ًاۭـ]*/;
+  function qualities(ay, key, G, W, alts) { if (key === 'warsh' ? asb() : !IN) return null; if (!FR || ay.s < 1) return null; const u = ay.u, inc = IN && IN[ay.s + ':' + ay.a] || [], rows = FR.ayat[ay.s + ':' + ay.a] || [], bit = 1 << FR.readers.indexOf('warsh'), S = [], pl = [], bare = x => x.replace(/[^\u0621-\u063A\u0641-\u064A\u0670\u0671]/g, ''), kd = (k, w) => rows.some(r => r[0] <= w && w <= r[1] && (r[2] & bit) && FR.kinds[r[3]] === k), any = w => rows.some(r => r[0] <= w && w <= r[1] && FR.kinds[r[3]] === 'imala_taqlil') || inc.some(r => r[0] === w);
+    if (key !== 'warsh') { for (const x of alts) if (x.why === 'imala') S.push({ k: 'ima', i: x.a + 1, uth: x.uth.slice() });
+      if (/^(duri_abi_amr|susi)$/.test(key)) for (const [w, c, o, , half] of inc) { if (!((half >> FR.readers.indexOf(key)) & 1) || !W[w]) continue; let q = W[w][0] - 1, n = o; do q = u.indexOf(c, q + 1); while (n-- > 0 && q >= 0); if (q < 0 || q >= W[w][1]) continue; const i = G.findIndex((g, j) => j && g.t[0] === 'ا' && /َ$/.test(G[j - 1].t) && g.m[0] > q && g.m[0] <= q + 4 && G[j - 1].m[0] <= q + 2); if (i > 0 && !S.some(x => x.i === i)) S.push({ k: 'taq0', i, uth: [G[i - 1].m[0], G[i].m[G[i].m.length - 1] + 1] }); }
+      if (!S.length) return null; for (let i = 0; i < G.length; i++) if (G[i].t[0] === 'ا' && G[i].m[0] != null && !any(wordIdx(u, G[i].m[0]))) pl.push(i); return { S, pl }; }
+    for (let i = 0; i < G.length; i++) { const g = G[i], t = g.t, c = t[0], at = g.m[0]; if (c !== 'ا' && c !== 'ر' && c !== 'ل' || at == null) continue; const w = wordIdx(u, at), z = u.slice(W[w][0], W[w][1]), pre = u.slice(W[w][0], at), post = u.slice(at + 1, W[w][1]);
+      if (c === 'ر' && /^ر+[َُ]$/.test(t)) { if (!kd('ra_tarqiq', w) || RA2.test(z) && /[ًا]$/.test(z.replace(/[ۭۢ]/g, '')) || /حَيْرَان|إِرَم|إِشْرَاق/.test(z)) continue; const a = G[i - 1] ? G[i - 1].t : '', b = G[i - 2] ? G[i - 2].t : '', same = G[i - 1] && G[i - 1].m[0] >= W[w][0];
+        if (same && (/ِ$/.test(a) || /^(ۦ+|ي)$/.test(a) || /^[^َُِاۥۦ]ڇ?$/.test(a) && !/^[صطقخ]/.test(a) && /ِ$/.test(b))) S.push({ k: 'ra', i, uth: [at, at + 1] }); }
+      else if (c === 'ل' && /^ل+َ$/.test(t)) { if (kd('lam_taghliz', w) && /^[^ى]*[\u0621-\u063A\u0641-\u0648\u064A\u0670]/.test(post) && !/ى/.test(post) && /[صطظ][\u064e\u0652\u0651]*[ۡ]?$/.test(pre)) S.push({ k: 'lam', i, uth: [at, at + 1] }); }
+      else if (c === 'ا') { if (!any(w)) { pl.push(i); continue; } if (!kd('imala_taqlil', w) || /رَء|رَأ|أَرَىٰكَهُمْ|جَبَّارِينَ|ٱلْجَارِ|^(طه|حم|يس|كهيعص|الر|المر)$/.test(z)) continue; const rest = bare(post).replace(/^[ى\u0670]+/, ''), raB = /ر[\u064e\u0651]*[ىـ]*$/.test(pre), raA = /^[\u0653]?ر[\u0650\u064D]\u06E2?(?:[هكن][\u0621-\u0652\u06E1]*)?$/.test(post), kaf = /كَ[ـ]?$/.test(pre) && /^فِرِين/.test(post), end = /^(|ة|ه|ها|هم|هما|ك|كم|نا|ي)$/.test(rest), h = w === W.length - 1 && HEADS.has(ay.s) && !rest && !(/[اآ]/.test(u[at]) && /ه\u064e$/.test(pre)) && ay.s + ':' + ay.a !== '79:37';
+        if (raB && end || raA || kaf || h) S.push({ k: 'taq', i, uth: [at, at + 1], h: h ? 1 : 0 }); } }
+    return S.length ? { S, pl } : null; }
   // put this reader's sounds into the ayat (u, the mushaf text, stays as it is)
   function apply(key, ayat) {
     curKey = P[key] ? key : 'hafs'; if (asb()) faGet();
     if (!orig && curKey === 'hafs') { Engine.setMadd(maddOf(curKey)); return 0; }   // the text is Hafs's as it came: nothing to lay in, and the long lists of the ayat stay packed (hafs.js)
     if (!orig) { orig = new Map(); for (const a of ayat) if (a.p) orig.set(a, { p: a.p, m: a.m, r: a.r }); }
     let n = 0;
-    for (const a of ayat) { const o = orig.get(a); if (!o) continue; Object.assign(a, o); delete a.spots; delete a.fs; delete a.alts;
+    for (const a of ayat) { const o = orig.get(a); if (!o) continue; Object.assign(a, o); delete a.spots; delete a.fs; delete a.alts; delete a.tj;
       if (curKey !== 'hafs') { const t = transform(a, curKey); if (t) { if (t.p !== a.p || t.spots.length || t.fs.length) n++; Object.assign(a, t); } } }
     Engine.setMadd(maddOf(curKey));
     return n;
@@ -388,6 +434,23 @@ window.RiwX = (() => {
     if (x[0] === g[0]) return !(/^imala/.test(k) && x[1] === 'َ' && g[1] === 'ِ') && !(x[0] === 'ر' && g[1] === 'ِ') && !(x[0] === 'ل' && g[1] === 'ُ' && /^(lam|raLam)/.test(k));
     return x[1] === g[1] && x[0] !== 'ر' && (curKey === 'warsh' || !/^imala/.test(k) || e.weight >= 19); }
   const KNOWN = new Set(['other', 'ya_zaida', 'ya_idafa', 'ha_kinaya_sila', 'hamz_mufrad', 'waqf_rasm', 'idgham_saghir']);
+  // Warsh's thin ra, thick lam and taqlil, from the rule laid on the hearing (Engine.qualities; data/heads.bin). A ra or a lam is told at its own place. One alif alone does not settle taqlil from
+  // fath, unless it is far off, or far below the alifs he leaned before it: the alifs of his latest ayat are weighed together (SUM: how low the sum of the last n may fall), each held against his own plain alifs. So he who reads the heads of «والضحى» with fath is told from the second or third of them. Scale: taqlil about 1, fath about -1
+  const QT = { ra: -5.5, lam: 0, ima: -28, cap: 1.8, n: 12, c: { taq: -1.276, taq0: -0.945, ima: -57.83 }, m0: { taq: 0.209, taq0: -0.05, ima: -52.29 }, k0: 4 }, SUMH = [0, -9, -2.22, -2.12, -1.93, -1.64, -1.35, -0.96, -0.56, -0.17, 0.22, 0.61, 1], SUMW = [0, -9, -2.3, -2.6, -2.8, -2.95, -3.1, -3.15, -3.2, -3.2, -3.2, -3.2, -3.2], SUM = [0, -9, -4.2, -4.6, -5.1, -5.6, -6.2, -6.7, -7.2, -7.5, -7.8, -8.2, -8.5], QH = new Map();
+  function thinThick(ay, errs, full) { const q = errs.tm && errs.tm.tj, R = []; if (!q || errs.quality < 0.55) return R; const red = (x, alt) => { if (!errs.some(e => e.uth && e.sev === 'red' && e.uth[0] < x.uth[1] && e.uth[1] > x.uth[0])) R.push({ uth: x.uth.slice(), kind: 'riwaya', alt, exp: '', got: '', rules: [], sev: 'red', conf: 1, weight: Math.round(Math.abs(x.s) * 10) / 10, hafsLeak: 1, rx: 1 }); };
+    for (const x of q.S) if ((x.k === 'ra' || x.k === 'lam') && x.s < QT[x.k]) red(x, x.k);
+    const own = k => { let rs = 0, rn = 0; for (const v of [{ ref: q.ref }, ...[...QH.entries()].filter(z => z[0] !== ay.s + ':' + ay.a).map(z => z[1]).sort((a, b) => b.i - a.i).slice(0, 30)]) { const r = v.ref[k]; if (r) { rs += r[0] * r[1]; rn += r[1]; } } return (rs + QT.k0 * QT.m0[k]) / (rn + QT.k0) - QT.c[k]; };   // before he has said many of them, the readers' own mean stands in
+   
+    // imala: the sound itself says it is open, and the letters heard do not fit his reading better
+    const im = q.S.filter(x => x.k === 'ima'), mi = im.length ? own('ima') : 0; for (const x of im) { const a = (errs.tm.alts || []).find(y => y.why === 'imala' && y.uth[0] === x.uth[0]); if (x.s - mi < QT.ima && a && a.m > 2 && !a.min) red({ ...x, s: x.s - mi }, 'imala'); }
+    // taqlil. In Warsh the heads of the eleven surahs are weighed among themselves (SUMH) and the other words of taqlil among themselves (SUMW): no head and no word of the approved readers fell
+    // under these bars, of 1,496 and of 202, with the rule learned without the reader. For Abu Amr the taqlil of Sheikh al-Husary lies near fath, so the bar is further (SUM)
+    const kt = curKey === 'warsh' ? 'taq' : 'taq0', T = q.S.filter(x => x.k === kt), k = ay.s + ':' + ay.a, was = QH.get(k), i = was ? was.i : QH.size; if (!T.length) { if (full && im.length) QH.set(k, { i, t: [[], []], ref: q.ref }); return R; }
+    const ref = own(kt), L = [...QH.entries()].filter(([z, v]) => z !== k && v.i < i).map(x => x[1]).sort((a, b) => b.i - a.i).slice(0, 60), cut = s => Math.max(-QT.cap, Math.min(QT.cap, s)), P2 = [[], []];
+    for (const h of [0, 1]) { const V = T.filter(x => (x.h ? 1 : 0) === h), t = P2[h] = V.map(x => x.s - ref), old = [].concat(...L.map(v => v.t[h].slice().reverse())).slice(0, QT.n), B = kt === 'taq0' ? SUM : h ? SUMH : SUMW, one = kt === 'taq0' ? -2.4 : h ? -1.9 : -1.4, fall = kt === 'taq0' ? 2.2 : 2, each = h ? 0.2 : 0;
+      V.forEach((x, j) => { const s = t[j], near = [s, ...t.slice(0, j).reverse(), ...old].slice(0, QT.n), base = near.slice(1, 9), up = base.length >= 4 ? base.reduce((a, b) => a + b, 0) / base.length : null, sum = near.reduce((a, b) => a + cut(b), 0);
+        if (s < one || near.length > 1 && sum < B[near.length] && s < each || up != null && s < up - fall && s < -0.3) red({ ...x, s }, 'taq'); }); }
+    if (full) QH.set(k, { i, t: P2, ref: q.ref }); return R; }
   function adjust1(ay, errs, full) {
     if (!ay) return errs;
     { const own = e => { if (!e.uth) return false; const W0 = wordAt(words(ay.u), e.uth[0]), w = W0 ? ay.u.slice(W0[0], W0[1]) : '';
@@ -403,7 +466,7 @@ window.RiwX = (() => {
         if (errs.some(x => x.alt && on(x))) return false;   // the same slip, told once as the reading it is
         return !(e.sev !== 'red' && !e.byTime && /^(insert|delete|haraka|letter|tajweed)$/.test(e.kind) && AT.some(x => x.m <= -6 && on(x))); }); k.tm = errs.tm; k.quality = errs.quality; errs = k; }
     if (full && F1 && F1.say && !pr.asb) { const W = words(ay.u), from = ay.judgedFrom || 0, b = FR ? FR.readers.indexOf(curKey) : -1;
-      for (const [w, m, fin] of F1.say[ay.s + ':' + ay.a] || []) { if (b < 0 || !((m >> b) & 1) || !W[w] || W[w][0] < from || FS.has(w) || fin && ST.has(w)) continue; const [u0, u1] = W[w];
+      for (const [w, m, fin] of F1.say[ay.s + ':' + ay.a] || []) { if (b < 0 || !((m >> b) & 1) || !W[w] || W[w][0] < from || FS.has(w) || (ay.alts || []).some(x => x.w === w && x.why === 'ibdal') || fin && ST.has(w)) continue; const [u0, u1] = W[w];
         if (!errs.some(e => e.uth && (e.kind === 'insert' ? e.uth[0] >= u0 - 1 && e.uth[0] <= u1 : e.uth[0] < u1 && e.uth[1] > u0))) out.push({ uth: [u0, u1], kind: 'riwaya', exp: '', got: '', sev: curKey === 'warsh' && !(errs.quality < 0.55) && !errs.some(e => e.brief) ? 'red' : 'yellow', conf: 1, hafsLeak: 1, rx: 1 }); } }
     // a word of which nothing was heard was left out: no rule of any rawi makes that right, though its row may let a letter of it go (idgham, naql…)
     const GONE = new Set(); { const n = {}, d = {}; if (errs.some(e => e.kind === 'delete')) { for (const g of waqfGroups(ay)) n[g.w] = (n[g.w] || 0) + 1; for (const e of errs) if (e.kind === 'delete' && e.uth) { const w = wordIdx(ay.u, e.uth[0]); d[w] = (d[w] || 0) + 1; } for (const w in d) if (d[w] >= 3 && d[w] >= 0.75 * n[w]) GONE.add(+w); } }
@@ -414,11 +477,12 @@ window.RiwX = (() => {
       for (const z of Z) { if (z.d >= SAKT_ON) continue; const none = z.d <= SAKT_OFF;
         const cw = wajhOf(curKey).sakt; if ((curKey === 'khallad' || z.maf) && (cw === 'tark' || none)) continue;   // both are read; one kept to the end is judged in tahrir
         if (left && told) continue; told = 1;
-        out.push({ uth: z.uth, kind: 'sakt', exp: '', got: '', sev: 'yellow', conf: 1, saktNone: none ? 1 : 0, ...(left ? { saktAll: 1 } : {}), timed: Math.round(z.d * 10) / 10, wajhBayt: B227 }); } }
+        out.push({ uth: z.uth, kind: 'sakt', exp: '', got: '', sev: !z.maf && curKey === 'khalaf_an_hamza' && z.d >= 0.6 && z.d <= 1.45 && !(errs.quality < 0.55) ? 'red' : 'yellow', conf: 1, saktNone: none ? 1 : 0, ...(left ? { saktAll: 1 } : {}), timed: Math.round(z.d * 10) / 10, wajhBayt: B227 }); } }
+    for (const e of thinThick(ay, errs, full)) out.push(e);
     const own = new Set();
     for (const e of errs) {
       if (!e.uth) { out.push(e); continue; }
-      if (e.alt) { const w = wordIdx(ay.u, e.uth[1] - 1); if (!((/[اۥۦ]$/.test(e.altOf) ? stopWord(ay, w) : ST.get(w) === 2) && e.at[1] >= WD[w][1] - 1)) out.push({ ...e, rx: 1 }); continue; }   // read as Hafs reads it. A ya held before a hamza («إِنِّىٓ أَخَافُ») looks like a stop to the clock: there only the stop signs of the mushaf count
+      if (e.alt) { const w = wordIdx(ay.u, e.uth[1] - 1); if (e.alt === 'waqfHamz' && w < WD.length - 1 && (ST.get(w) !== 2 || !stopWord(ay, w))) continue; if (/^(imala|waqfHamz|haTan)$/.test(e.alt) || !((/[اۥۦ]$/.test(e.altOf) ? stopWord(ay, w) : ST.get(w) === 2) && e.at[1] >= WD[w][1] - 1)) out.push({ ...e, rx: 1 }); continue; }   // read as Hafs reads it. A ya held before a hamza («إِنِّىٓ أَخَافُ») looks like a stop to the clock: there only the stop signs of the mushaf count
       if (e.byTime && e.kind === 'madd') { const nm = ay.m.find(v => v >= e.uth[1]); if (nm != null && errs.some(x => x !== e && x.uth && !x.byTime && x.uth[0] <= nm + 3 && x.uth[1] >= nm)) continue; }
       if (e.kind === 'delete' && (GONE.has(wordIdx(ay.u, e.uth[0])) || e.gone && errs.filter(x => x.run === e.run).length >= 3)) { out.push(e); continue; }
       { const wf = waqfForm(ay, e, ST, errs.tm); if (wf === 2) continue; if (wf) { out.push({ ...e, sev: 'yellow', riw: FK_NAME.waqf_hamza }); continue; } }
@@ -499,7 +563,7 @@ window.RiwX = (() => {
   const TJOIN = { warsh: [['badal', 'leen', (b, l) => !(l === 'tul' && b !== 'tul')]] };
   const TS = { key: null, seen: new Map(), t: 0 };   // 's:a' -> {i, nat:[], ref:{cat:[]}, obs:[{cat, est, uth, w}]}
   const SKH = new Map();   // the sakt on «أل» and «شيء» made (on) and left (off), ayah by ayah, in this recitation
-  function tahrirReset() { SKH.clear(); TS.key = null; TS.seen = new Map(); TS.t = 0; SIL = [0, 0]; }
+  function tahrirReset() { SKH.clear(); QH.clear(); TS.key = null; TS.seen = new Map(); TS.t = 0; SIL = [0, 0]; }
   // the awjuh heard in this session, for choosing the sheikh whose wajh is nearest to his
   let SIL = [0, 0]; function heardWajh() { const o = {}; try { if (TS.key === curKey) { const { lock } = tLocks(); for (const c of Object.keys(lock)) o[c] = lock[c].v; } } catch (e) {} if (curKey === 'qalun' && SIL[0] + SIL[1] > 1) o.silah = SIL[1] * 2 > SIL[0] ? 'silah' : 'sukun'; return o; }
   const med = v => { const x = v.slice().sort((a, b) => a - b); return x.length ? x[x.length >> 1] : NaN; };
