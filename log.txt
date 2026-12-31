@@ -1,0 +1,17 @@
+  36:10 riwaya | idkhal | red | ءَأَنذَرْتَهُمْ
+{ MODE: 'now', VIEW: 'card', F: '', POS: 0, PG: 0, n: 1, cards: 1 }
+card 1 {"ttl":"ترك الإدخال","me":"ءَأَنذَرۡتَهُمۡ","sh":"ءَٰا۬نذَرۡتَهُمۡ","b":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري","الشرح","أصبتُ"],"cut":[],"qcut":[-97,-96],"over":0,"scroll":0,"k":"36:10","w":2,"n":1}
+  ok   whole, nothing long 
+   own {"n":1,"sec":2.64,"t0":0,"t1":null,"heard":"فَءَںںںذَرتَهُم","peak":0.79,"rate":16000,"word":"ءَأَنذَرْتَهُمْ"}
+  ok   own is the word alone 
+   sheikhAt {"n":1,"sec":2.63,"t0":0,"t1":null,"heard":"كَءَںںںذَرتَهُم","peak":0.83,"rate":44100,"word":"ءَأَنذَرْتَهُمْ"}
+  ok   sheikhAt is the word alone 
+  ok   his word plays 
+  ok   and ends by itself 
+  ok   the sheikh plays 
+  ok   and ends by itself 
+  ok   hands-free word {"sec":2.63,"url":"blob:"}
+proof: حقّقتَ الهمزتين هنا بلا ألف بينهما كما يقرأ حفص، وفي رواية هشام عن ابن عامر يُفصل بينهما بألف.
+read as Hafs, cards 0
+errors: none
+FAILED 0
