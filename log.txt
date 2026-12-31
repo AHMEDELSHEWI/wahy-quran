@@ -1,0 +1,16 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+59:28 old shell-v1037 {"view":"imgriw","page":77,"riw":"hafs","src":"","tay":"","arch":false,"cap":null,"capR":null,"pic":[2,79,382,630],"wait":"مصحف التيسير\nرواية حفص عن عاصم، من طريق الشاطبية، بمد المنفصل.\nمصحف التيسير (حفص عن عاصم) يُنزَّل الآن من موقع ناشره (٧٧ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله.\nإلغاء التنزيل","btn":"حفص | المصحف والرواية: حفص، التيسير","v4":"imgriw"}
+59:29 new version whole after s 0 [false,false,"activated"]
+59:35 shell TypeError: Cannot read properties of null (reading '0')
+    at <anonymous>:1:82
+    at <anonymous>:1:88 in document.documentElement.outerHTML.match(/ui2.js.v=d+/)[0] {"view":"imgvec","page":77,"riw":"hafs","src":"vec:77:0.521","tay":"","arch":false,"cap":null,"capR":null,"pic":[2,6,382,735],"wait":"","btn":"حفص ١٤٠٥ | المصحف والرواية: حفص، ١٤٠٥","v4":"imgvec"}
+59:35 ok   the Madinah mushaf, same riwaya and page 
+59:35 ok   same wajh null hafs
+59:35 ok   nothing of the editions loaded 
+59:35 ok   his marks 
+59:35 offline ready 239
+59:36 ok   opens without a connection 
+59:37 ok   the editions open without a connection 
+59:37 errors ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1:0:0"]
+59:37 ALL OK
