@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+now 60 MB opens ms                       1561
+now 60 MB turns                          [29,29,29,30]
+now 60 MB program whole on the phone     shell-v1037
+now 60 MB told                           ["✓ المحرك جاهز",""]
+now 60 MB engine ready                   true
+now 60 MB store                          {"rec-v1":[0,0,""],"static-v1":[196,19.1,"wasm 3.86, hafs-p.json 3.78, pdf.worker.min.mjs 1.38, wqf.json 0.57, pages 0.56, pdf.min.mjs 0.35, samarrai.json 0.33, open.svg 0.30"],"shell-v1037":[5,1.3,"index.html 0.59,  0.59, mawsua.html 0.05, amiri-quran.woff# 0.05, jadid.json 0.01"],"idb":"model-int8 23.2","est":[43.7,{"caches":20520704,"indexedDB":23176787,"serviceWorkerRegistrations":21913}]}
+now 60 MB engine brought MB so far       ["huggingface.co 0.0","us.aws.cdn.hf.co 23.2"]
+now 60 MB still turns                    46
+now 60 MB without a line, opens ms       565
+now 60 MB second time with a line        [[386,34.4],"model-int8 23.2"]
+now 60 MB engine brought MB in all       ["huggingface.co 0.0","us.aws.cdn.hf.co 23.2"]
+now 60 MB faults                         []
