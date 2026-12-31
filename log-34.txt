@@ -1,0 +1,6 @@
+aldosary-warsh:78 320 0.006
+masarawi-hafs:78 250 0.050
+minshawi-hafs:75 244 0.017
+husary-duri:92 191 0.023
+husary-warsh:87 155 0.025
+minshawi-hafs:93 68 0.012
