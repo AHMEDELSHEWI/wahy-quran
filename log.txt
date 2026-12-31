@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+snapshot 1204234
+Chromium 119.0.6045.0 
+opens ms                     1357
+late scripts ms              859
+page                         ["page pg-img",true,1,false,"function"]
+faults                       []
+engine                       {"ready":true,"worker":true,"live":false,"heard":0,"back":0,"at":"","net":false,"open":1.9406000000000059,"mem":67895296,"riw":"hafs"}
+saved whole                  [2010,"shell-v1038"]
+with a line                  [null,{"late":0.7626000000000062,"slow":3.0108000000000024,"look":2.668600000000006,"words":20,"judged":20,"right":20}]
+offline opens ms             811
+offline corrects             [null,{"late":0.7667375000000192,"slow":3.137900000000009,"look":2.5446000000000057,"words":20,"judged":20,"right":20}]
+faults                       ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?page=562:0:0"]
