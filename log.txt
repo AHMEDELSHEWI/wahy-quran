@@ -1,0 +1,39 @@
+03:22:45 android 14 versionName=113.0.5672.136 MemTotal:        3050212 kB
+03:22:46 Performing Streamed Install
+Success
+03:23:06 opened 9673 Chrome/113 app 41 mem 2 412x842@2.625 sw 
+03:23:19 page 46
+03:23:19 === download
+03:23:22 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":1550,"calls":2,"c":[[46,400,"null"],[46,397,"null"]]}
+03:23:44 saved after 22092
+03:24:04 shown 19764
+03:24:04 --- download 44.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":1067,"calls":3,"c":[[46,400,"null"],[46,397,"null"],[46,18800,"ok"]]} mem github.ahmedelshewi.musahhih 185, 0 633 logs 
+03:24:05 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 03:23 tay_TayseerAsem.pdf
+03:24:05 === more
+03:24:30 warsh saved 15316 shown 8820
+03:24:50 qalun saved 11445 shown 6793
+03:24:50 total 257316
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 03:23 tay_TayseerAsem.pdf
+-rwxrws--- 1 u0_a192 ext_data_rw 86290129 2026-12-31 03:24 tay_TayseerKaloon.pdf
+-rwxrws--- 1 u0_a192 ext_data_rw 92511141 2026-12-31 03:24 tay_TayseerWarsh.pdf
+03:24:50 --- more 44.7 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":12,"gap":1333,"calls":9,"c":[[46,80,"null"],[46,127,"null"],[46,7378,"ok"],[46,95,"null"],[46,96,"null"],[46,6071,"ok"]]} mem github.ahmedelshewi.musahhih 145, 0 951 logs 
+03:24:52 === slow
+03:25:20 slow x1 warsh ms 12686 MB read 93 requests 1 github.ahmedelshewi.musahhih 202, 0 592 [[46,6002,"ok"],[46,12637,"ok"],[46,12634,"ok"]]
+03:25:21 slow x1 qalun ms 174 MB read 0 requests 0 github.ahmedelshewi.musahhih 206, 0 597 [[46,6002,"ok"],[46,12637,"ok"],[46,12634,"ok"],[46,56,"ok"],[46,55,"ok"]]
+03:25:37 slow x6 warsh ms 220 MB read 0 requests 0 github.ahmedelshewi.musahhih 208, 0 531 [[46,6339,"ok"],[46,192,"ok"],[46,193,"ok"]]
+03:25:46 slow x6 qalun ms 7267 MB read 87 requests 1 github.ahmedelshewi.musahhih 207, 0 517 [[46,6339,"ok"],[46,192,"ok"],[46,193,"ok"],[46,7193,"ok"],[46,7168,"ok"]]
+03:25:46 --- slow 54.3 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":17,"calls":5,"c":[[46,6339,"ok"],[46,192,"ok"],[46,193,"ok"],[46,7193,"ok"],[46,7168,"ok"]]} mem github.ahmedelshewi.musahhih 208, 0 518 logs 
+03:25:47 crash 
+03:25:47 lmk 12-31 03:23:49.845   156   156 I lowmemorykiller: Properties reinitilized
+12-31 03:23:49.845  5781  5781 I lowmemorykiller: lmkd updated properties successfully
+12-31 03:23:49.846   156   156 I lowmemorykiller: lmkd data connection dropped
+12-31 03:23:49.846   156   156 I lowmemorykiller: closing lmkd data connection
+12-31 03:23:50.048     0     0 I init    : Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 5781) exited with status 0 oneshot service took 0.087000 seconds in background
+12-31 03:23:50.051     0     0 I init    : Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 5781) process group...
+12-31 03:23:54.586   548  2247 I ActivityManager: Process com.google.android.gms.persistent (pid 1473) has died: fg  BFGS
+12-31 03:23:54.642   548   891 I ActivityManager: Process com.google.android.gms (pid 1543) has died: fg  BFGS
+12-31 03:23:56.226   548  2591 I ActivityManager: Process com.google.android.gms.ui (pid 4682) has died: fg  SVC 
+12-31 03:25:23.642  6697  6737 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-31 03:25:23.643  6697  6726 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-31 03:25:23.646  6697  6726 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
