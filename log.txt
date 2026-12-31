@@ -1,0 +1,18 @@
+ready 1431
+yas-187 88s 39504
+yas-562 98s 44014
+olw-76 162s 73120
+ara-67 186s 83938
+ERR shn2-5 Error: cond noise10
+    at Object.condition (/home/runner/work/wahy-quran/wahy-quran/engine-lab/lib.js:33:16)
+    at /home/runner/work/wahy-quran/wahy-quran/til-lab/run3.js:19:134
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+shu3-187 33s 15401
+shu2-404 48s 21940
+sud2.5-562 58s 26268
+talk-0-1 300s 138457
+Incorrect BOM value
+Error reading comment frame, skipped
+talk-3-0 300s 138345
+cla-2 94s 44526
+DONE 781496
