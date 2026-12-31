@@ -1,0 +1,26 @@
+ok   set0 تسميع بلا لمس {"id":"fthM","box":[0,193,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set0 folds {"id":"fthM","box":[0,137,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set1 وضع التسميع {"id":"toolsD","box":[0,227,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set2 التسميع المباشر {"id":"toolsD","box":[0,280,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set3 عند الخطأ {"id":"toolsD","box":[0,312,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set4 صحِّح تسجيلًا {"id":"toolsD","box":[0,265,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set5 خطة الحفظ والمراجعة {"id":"fwPlan","box":[0,24,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set5 folds {"id":"fwPlan","box":[0,49,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set6 اختبار الحفظ {"id":"adwTest","box":[0,89,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set7 أخطاء الصفحة {"id":"dock","box":[0,577,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set8 ضوابط المتشابهات {"id":"dwD","box":[0,8,360,640],"over":["dwD +1551"],"cut":[],"wrong":[]}
+ok   set9 العلامات والملاحظات {"id":"adwMarks","box":[0,391,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set10 الاستماع والتكرار {"id":"adwListen","box":[0,8,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set11 الإذاعات والقرّاء {"id":"fwAudio","box":[0,8,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set11 tab1 {"id":"fwAudio","box":[0,8,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set11 tab2 {"id":"fwAudio","box":[0,8,360,640],"over":["bd +13"],"cut":[],"wrong":[]}
+ok   set12 دروس الصفحة {"id":"durD","box":[0,169,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set12 folds {"id":"durD","box":[0,127,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set13 جمع القراءات {"id":"jamD","box":[0,0,360,640],"over":["jamD +1757"],"cut":[],"wrong":[]}
+ok   set13 folds {"id":"jamD","box":[0,0,360,640],"over":["jamD +1858"],"cut":[],"wrong":[]}
+ok   set14 متون التجويد والقراءات {"id":"fwMutun","box":[0,120,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set15 معاني الكلمات {"id":"fwGh","box":[0,173,360,640],"over":[],"cut":[],"wrong":[]}
+misses 21
+asked quranenc 43
+errors: none
+FAILED: 0 of 22
