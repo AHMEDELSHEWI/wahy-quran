@@ -1,0 +1,19 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+opens ms                           2834
+cut: pieces kept                   [4194304,4194304,0,0]
+engine bytes sent before, in all   [12582912,19663479]
+engine sha                         79cca1a2fc7ef81e 23173931
+saved whole                        [8106,"shell-v1041"]
+hf MB                              []
+with a line                        ["hafs",{"late":0.7892375000000023,"slow":3.1243999999999943,"look":2.549100000000006,"words":20,"judged":20,"right":20}]
+warsh offline opens ms             3802
+warsh is open                      warsh
+warsh offline corrects             ["","",{"late":2.046300000000018,"slow":6.211537500000006,"look":18.571299999999987,"words":20,"judged":20,"right":17},130678784]
+warsh unsaved page offline         page text تعذَّر تحميل مصحف ورش، فهذا نص رواية حفص. أعد المحاولة words 132
+panel                              البرنامج وتصحيح التلاوة الأساسي كله، ويعمل دون إنترنت ٢٩ ميغابايت صفحات المصحف ما لم يُحفظ منها يظهر نصًّا دون إنترنت ١٨ ميغابايت احذف صور الكتب والمصاحف وأصوات القرّاء ١ ميغابايت احذف المجموع: ٤٨ ميغابايت أبقِ الأساسي وحده
+panel after                        البرنامج وتصحيح التلاوة الأساسي كله، ويعمل دون إنترنت ٢٩ ميغابايت صفحات المصحف ما لم يُحفظ منها يظهر نصًّا دون إنترنت ٠ سماع الهمس والصوت الخافت ٠ نزّل صور الكتب والمصاحف وأصوات القرّاء ٠ المجموع: ٢٩ ميغابايت
+lean                               me
+store                              {"rec-v1":[0,0,""],"shell-v1041":[4,0.3,"index.html 0.20, amiri-quran.woff# 0.05, mawsua.html 0.02, jadid.json 0.00"],"static-v1":[212,14,"wasm 3.85, hafs-p.json 0.76, pages 0.62, wqf.json 0.57, pdf.worker.min.mjs 0.40, samarrai.json 0.33, talks.json 0.27, boxes-taj.json 0.27"],"media-v1":[4,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.13, css# 0.02"],"pages-v1":[0,0,""],"idb":"model-int8 0.0, model-int8#0 4.2, model-int8#1 4.2, model-int8#2 4.2, model-int8#3 2.9, model-int8#z 0.0","est":[30.1,{"caches":14556416,"indexedDB":15479662,"serviceWorkerRegistrations":23595}]}
+after another opening, pages not brought back {"rec-v1":[0,0,""],"shell-v1041":[4,0.3,"index.html 0.20, amiri-quran.woff# 0.05, mawsua.html 0.02, jadid.json 0.00"],"static-v1":[212,14,"wasm 3.85, hafs-p.json 0.76, pages 0.62, wqf.json 0.57, pdf.worker.min.mjs 0.40, samarrai.json 0.33, talks.json 0.27, boxes-taj.json 0.27"],"media-v1":[4,0.1,"RrQKbpV-#Dd#b#OAGA#M#PkyDuVBeN 0.13, css# 0.02"],"pages-v1":[0,0,""],"idb":"model-int8 0.0, model-int8#0 4.2, model-int8#1 4.2, model-int8#2 4.2, model-int8#3 2.9, model-int8#z 0.0","est":[30.1,{"caches":14556416,"indexedDB":15479681,"serviceWorkerRegistrations":23595}]}
+faults                             []
