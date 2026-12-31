@@ -1,0 +1,10 @@
+// opening without a line, what waits: node offd.js base|now|up [cpu]
+const L=require('./lib'),{sleep}=L; const K=process.argv[2]||'now', CPU=+(process.argv[3]||300);
+(async()=>{ const T=L.trees(), S={root:process.cwd(),mus:K==='now'?T.now:T.base,lm:new Date(Date.now()-864e5).toUTCString()}, N={rate:2e7,lat:5}; await L.serve(S); await L.line(N); const say=(k,v)=>console.log(k.padEnd(30),typeof v==='object'?JSON.stringify(v):v);
+  const shell=`(async()=>{ const R=[]; for(const k of await caches.keys()) if(k.startsWith('shell-')&&await (await caches.open(k)).match(new URL('index.html',location.href).href)) R.push(k); return R.join(); })()`, up='window.__M&&__M.page&&window.MushafCtx&&!!MushafCtx.D()&&window.MusEng';
+  const Q='?bars=1&nooff=1&page=50'; let C=await L.chrome({cpu:300,ram:4}); await C.go(L.PAGE+Q); say('first open',await C.until(up,60000)); say('whole',await C.until(shell,60000)); say('have',await C.js(shell)); const dir=C.dir;
+  if(K==='up'){ await C.close(); S.mus=T.now; S.lm=new Date().toUTCString(); C=await L.chrome({cpu:300,ram:4,dir}); await C.go(L.PAGE+Q); say('opened',await C.until(up,60000)); const o=await C.js(shell); say('new',await C.until(`(async()=>(await ${shell})!=='${o}')()`,60000)); await sleep(3000); say('have',await C.js(shell)); }
+  await sleep(5000); await C.close(); N.cut(); 
+  for(let i=0;i<4;i++){ C=await L.chrome({cpu:CPU,ram:4,dir}); const t0=Date.now(); await C.go(L.PAGE+Q); let ok=-1; for(let j=0;j<20;j++){ await sleep(500); const s=await C.js(`[document.readyState,!!(window.__M&&__M.page),!!window.MusEng,!!window.MushafCtx,!!(window.MushafCtx&&MushafCtx.D()),document.scripts.length,!!navigator.serviceWorker.controller,location.href.slice(0,60),performance.getEntriesByType('resource').length]`).catch(e=>e.message); if(s[4]&&s[2]){ ok=Date.now()-t0; break; } if(j%4===3) say('  at '+(Date.now()-t0),s); }
+    say('no line, open '+i,ok); if(ok<0){ await C.shot('offd-'+i); say('logs',C.logs.slice(0,12)); } await C.close(); }
+  process.exit(0); })().catch(e=>{ console.log('ERR',e); process.exit(1); });

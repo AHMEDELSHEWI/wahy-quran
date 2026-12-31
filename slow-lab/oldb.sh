@@ -1,0 +1,3 @@
+# an old Chromium by its base position, on a screen of its own: bash oldb.sh POS
+P=$1; F=""; for pre in ${P:0:-2} ${P:0:-3}; do F=$(curl -s "https://www.googleapis.com/storage/v1/b/chromium-browser-snapshots/o?delimiter=/&prefix=Linux_x64/$pre" | jq -r '.prefixes[]?' | cut -d/ -f2 | awk -v p=$P 'length($1)==length(p)&&$1>=p' | sort -n | head -1); [ -n "$F" ] && break; done; echo "snapshot $F"
+mkdir -p /tmp/cr && cd /tmp/cr && curl -s -o c.zip "https://commondatastorage.googleapis.com/chromium-browser-snapshots/Linux_x64/$F/chrome-linux.zip" && unzip -q c.zip; cd $GITHUB_WORKSPACE; export CHROME=/tmp/cr/chrome-linux/chrome; $CHROME --version; xvfb-run -a -s "-screen 0 1000x1000x24" node slow-lab/oldb.js

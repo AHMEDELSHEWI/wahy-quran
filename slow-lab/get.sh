@@ -1,0 +1,4 @@
+#!/bin/bash
+# prints the jobs that have come since the last look; stops after $1 seconds or when all are in
+cd /home/claude/wahy-quran; X=$(cat /tmp/lab${G}.sha); J=$(cat /tmp/lab${G}.jobs); E=$((SECONDS+${1:-50})); touch /tmp/seen.$X
+while :; do left=0; for j in $J; do grep -qw -- "$j" /tmp/seen.$X && continue; git fetch -qf --depth 1 origin lab-slow-$j:refs/lab/$j 2>/dev/null; if [ "$(git show refs/lab/$j:sha.txt 2>/dev/null)" = $X ]; then echo $j >> /tmp/seen.$X; rm -rf ~/lab/out/$j; mkdir -p ~/lab/out/$j; git archive refs/lab/$j | tar x -C ~/lab/out/$j; echo "##### $j"; cut -c1-${CUT:-900} ~/lab/out/$j/log.txt; else left=1; fi; done; [ $left = 0 ] && echo ALL && break; [ $SECONDS -ge $E ] && echo "still: $(for j in $J; do grep -qw -- "$j" /tmp/seen.$X || echo -n "$j "; done)" && break; sleep 5; done
