@@ -1,0 +1,62 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+58:36 ===== v150 384x785 ready 1404
+58:42 at rest 2.00 6.00 380.00 729.28
+58:43 FAIL v150 touch 1 (buttons) 51 frames 2.00 6.00 380.00 729.27 x1 | 3.08 4.54 377.85 725.15 x1 | 3.86 3.49 376.30 722.17 x1 | 4.32 2.86 375.37 720.39 x1 (10)
+58:43 buttons up true
+58:43 FAIL v150 pixels above the panel the same 261504 differ, first at y 2
+58:43 v150 lowest ink of the page to the screen’s end 54.5 panel 63
+58:43 FAIL v150 nothing of the page under the panel 54.5
+58:43 buttons pRange 326x26, asSl 34x26, وِردي 53x33, أخطائي 53x33, حفص ١٤٠٥ 69x33, fab 32x32, إخفاء 53x33, بحث 53x33, الإعدادات 53x33
+58:44 FAIL v150 touch 2 (away) 47 frames 4.95 2.00 374.11 717.97 x7 | 3.88 3.46 376.25 722.09 x1 | 3.10 4.52 377.82 725.09 x1 | 2.63 5.14 378.74 726.86 x1 (9)
+58:47 FAIL v150 quick touches 192 frames 3.08 4.54 377.85 725.14 x1 | 3.85 3.49 376.30 722.18 x1 | 4.32 2.86 375.37 720.39 x2 | 4.59 2.49 374.83 719.35 x1 (26)
+58:49 FAIL v150 open the mushaf sheet 73 frames 4.95 2.00 374.11 717.97 x73 (1)
+58:50 FAIL v150 close the mushaf sheet 42 frames 4.95 2.00 374.11 717.97 x42 (1)
+58:51 FAIL v150 open settings 73 frames 4.95 2.00 374.11 717.97 x73 (1)
+58:52 FAIL v150 close settings 43 frames 4.95 2.00 374.11 717.97 x43 (1)
+58:54 FAIL v150 open search 72 frames 4.95 2.00 374.11 717.97 x72 (1)
+58:55 FAIL v150 close search 43 frames 4.95 2.00 374.11 717.97 x43 (1)
+58:57 FAIL v150 hide the text 90 frames 4.95 2.00 374.11 717.97 x90 (1)
+58:57 FAIL v150 buttons away, hidden 42 frames 4.95 2.00 374.11 717.97 x1 | 3.87 3.46 376.27 722.11 x1 | 3.10 4.51 377.81 725.08 x1 | 2.63 5.14 378.74 726.86 x1 (9)
+58:58 FAIL v150 touch, hidden 47 frames 3.08 4.54 377.85 725.16 x1 | 3.86 3.49 376.30 722.17 x1 | 4.32 2.85 375.37 720.38 x1 | 4.59 2.49 374.83 719.34 x1 (9)
+59:00 FAIL v150 text back 90 frames 4.95 2.00 374.11 717.97 x90 (1)
+59:01 ok   v150 recitation begins 42 frames 
+59:02 FAIL v150 buttons while reciting 42 frames 3.08 4.54 377.85 725.15 x1 | 3.86 3.49 376.30 722.17 x1 | 4.32 2.86 375.37 720.39 x1 | 4.59 2.49 374.83 719.34 x1 (9)
+59:03 FAIL v150 away while reciting 42 frames 4.95 2.00 374.11 717.97 x1 | 3.87 3.47 376.27 722.12 x1 | 3.10 4.51 377.81 725.08 x1 | 2.63 5.14 378.74 726.86 x1 (9)
+59:03 ok   v150 look-alike 42 frames 
+59:03 ok   v150 look-alike inside the strip [["mutbox",42,true]]
+59:04 FAIL v150 look-alike with buttons 42 frames 7.56 4.54 368.88 707.93 x1 | 11.54 3.49 360.92 692.66 x1 | 13.94 2.86 356.13 683.46 x1 | 15.35 2.49 353.31 678.05 x1 (9)
+59:05 FAIL v150 look-alike leaves 42 frames 17.19 2.00 349.63 670.98 x1 | 11.65 3.46 360.71 692.25 x1 | 7.64 4.51 368.72 707.63 x1 | 5.25 5.14 373.50 716.81 x1 (9)
+59:05 ok   v150 listener message 42 frames 
+59:05 FAIL v150 listener message inside the strip [["micSay",45,true]]
+59:06 FAIL v150 listener message with buttons 42 frames 3.08 4.54 377.85 725.15 x1 | 3.86 3.49 376.30 722.17 x1 | 4.32 2.86 375.37 720.39 x1 | 4.60 2.48 374.82 719.34 x1 (9)
+59:07 FAIL v150 listener message leaves 42 frames 4.95 2.00 374.11 717.97 x1 | 3.87 3.46 376.26 722.11 x1 | 3.10 4.51 377.81 725.07 x1 | 2.63 5.14 378.74 726.86 x1 (9)
+59:08 ok   v150 recitation ends 42 frames 
+59:08 FAIL v150 phone note 42 frames 2.00 4.00 380.00 729.28 x41 (1)
+59:08 FAIL v150 phone note inside the strip [["phW",48,true]]
+59:09 FAIL v150 phone note with buttons 42 frames 2.00 4.00 380.00 729.28 x1 | 10.03 3.27 363.94 698.45 x1 | 15.79 2.74 352.42 676.35 x1 | 19.28 2.43 345.46 662.99 x1 (10)
+59:10 FAIL v150 phone note leaves 42 frames 23.97 2.00 336.08 644.98 x1 | 15.97 3.46 352.08 675.69 x1 | 10.17 4.51 363.67 697.94 x1 | 6.70 5.14 370.60 711.24 x1 (9)
+59:11 FAIL v150 phone progress 42 frames 5.75 4.54 372.51 714.91 x1 | 8.43 3.49 367.14 704.60 x1 | 10.06 2.85 363.89 698.37 x1 | 11.01 2.49 362.00 694.74 x1 (9)
+59:11 FAIL v150 phone progress inside the strip [["phW",91,true]]
+59:11 FAIL v150 phone progress with buttons 43 frames 12.25 2.00 359.52 689.97 x2 | 20.07 2.00 343.88 659.95 x1 | 25.67 2.00 332.68 638.47 x1 | 29.04 2.00 325.94 625.54 x1 (10)
+59:12 FAIL v150 phone progress leaves 42 frames 33.61 2.00 316.80 607.98 x1 | 22.02 3.47 339.97 652.46 x1 | 13.74 4.51 356.52 684.22 x1 | 8.76 5.14 366.48 703.33 x1 (9)
+59:13 FAIL v150 phone no correction 42 frames 8.80 4.54 366.40 703.18 x1 | 13.67 3.49 356.67 684.49 x1 | 16.60 2.86 350.80 673.24 x1 | 18.32 2.49 347.35 666.62 x1 (9)
+59:13 FAIL v150 phone no correction inside the strip [["phW",123,true]]
+59:14 FAIL v150 phone no correction with buttons 42 frames 20.58 2.00 342.84 657.97 x1 | 28.39 2.00 327.21 627.97 x1 | 34.02 2.00 315.96 606.38 x1 | 37.36 2.00 309.28 593.55 x1 (10)
+59:14 FAIL v150 phone no correction leaves 42 frames 41.94 2.00 300.13 575.98 x1 | 27.36 3.46 329.29 631.96 x1 | 16.83 4.52 350.35 672.37 x1 | 10.57 5.14 362.87 696.40 x1 (9)
+59:15 ok   v150 listening 43 frames 
+59:15 ok   v150 listening inside the strip [["lsbar",44,true]]
+59:16 FAIL v150 listening with buttons 42 frames 7.37 4.54 369.28 708.69 x1 | 11.23 3.48 361.55 693.86 x1 | 13.53 2.86 356.96 685.04 x1 | 14.89 2.49 354.23 679.82 x1 (9)
+59:17 FAIL v150 listening leaves 42 frames 16.67 2.00 350.67 672.98 x1 | 11.30 3.46 361.41 693.61 x1 | 7.45 4.51 369.10 708.36 x1 | 5.14 5.14 373.72 717.23 x1 (9)
+59:17 FAIL v150 a message comes over the buttons 42 frames 4.95 2.00 374.11 717.97 x42 (1)
+59:17 FAIL v150 the buttons gave it the place 
+59:18 FAIL v150 the phone’s bar hides (+56) 55 frames 2.00 24.00 380.00 729.28 x10 | 4.67 2.00 374.66 773.97 x45 (2)
+59:19 FAIL v150 touch then 47 frames 4.67 2.00 374.66 773.97 x7 | 3.70 3.46 376.60 777.99 x1 | 2.99 4.51 378.01 780.91 x1 | 2.57 5.14 378.86 782.65 x1 (10)
+59:20 FAIL v150 it comes back 54 frames 13.63 2.00 356.75 736.98 x10 (1)
+59:22 FAIL v150 keyboard up 54 frames 80.50 2.00 223.00 427.97 x54 (1)
+59:23 FAIL v150 keyboard away, search closed 55 frames 4.95 2.00 374.11 717.97 x55 (1)
+59:23 scroll 0
+59:26 ok   v150 turned on its side and back 42 frames 
+59:26 ok   v150 at the end as at the start [["2.00 6.00 380.00 729.28",15]]
+59:26 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2098:195)\n    at async enginePull (<anonymous>:2103:13)\n    at async autoModel0 (<anonymous>:2554:204)\n    at async autoModel (<anonymous>:2549:34)"]
+59:26 43 FAILED
