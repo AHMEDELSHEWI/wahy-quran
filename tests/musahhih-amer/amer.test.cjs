@@ -8,7 +8,7 @@ const has=x=>x.includes('data-amer=');
 function env(r='hafs', broken=false) {
   let selected=r;const calls=[];
   const ctx={document:{addEventListener(){}}, Riw:{cur:()=>selected}, fetch:async url=>{
-    calls.push(url); assert.match(url,/^data\/(saber|suwaid|talks|shuruh)\.json\?v=\d+$/);
+    calls.push(url); assert.match(url,/^data\/(saber|suwaid|talks|shuruh|amer)\.json\?v=\d+$/);
     if(broken&&url.includes('talks.'))throw Error('offline');
     return {json:async()=>JSON.parse(get(url.split('?')[0]))};}};
   ctx.window=ctx;vm.runInNewContext(src,ctx);const d=ctx.Durus;
@@ -50,10 +50,10 @@ test('exact vocalization, verse, letter and error class are all required',async(
 test('no autoplay, off-site request, user data or invented timestamp',async()=>{
   const {d,clip,calls}=env('hafs',true);await d.load();const h=clip('1:6','letter','ت');
   assert.ok(has(h));assert.ok(!/<(?:iframe|audio|video)|autoplay|<script/.test(h));assert.match(h,/rel="noopener/);
-  assert.equal(calls.length,4);assert.ok(d.ready());assert.ok(!d.pit(at('1:6'),words['1:6'],'letter'));
+  assert.equal(calls.length,5);assert.ok(d.ready());assert.ok(!d.pit(at('1:6'),words['1:6'],'letter'));
 });
 test('previous data providers still load, shell and lesson URLs agree',async()=>{
-  const {d,calls}=env();await d.load();await d.load();assert.equal(calls.length,4);
+  const {d,calls}=env();await d.load();await d.load();assert.equal(calls.length,5);
   assert.ok(d.swPage(1).length);assert.ok(d.sbAyah(1,6).length);assert.ok(d.talkRows(at('1:6'),'').length>=17);
   const sw=get('sw.js'), index=get('index.html');const v=+index.match(/durus\.js\?v=(\d+)/)[1];
   assert.ok(v>=29 && sw.includes("durus.js?v="+v+"'"));
@@ -64,8 +64,9 @@ test('a past correction of taa is not shown as an explanation of qaaf in 1:6',as
   const {d,clip}=env();await d.load(); const a=at('1:6'), w=words['1:6'];
   assert.ok(!clip('1:6','letter','قِ').includes('uCbDzQaOPMM'));
   assert.ok(!clip('1:6','letter','قِ').includes('jSGmatP0EX4'));
-  assert.ok(clip('1:6','letter','س').includes('jSGmatP0EX4'));
-  assert.ok(clip('1:6','letter','تَ').includes('uCbDzQaOPMM'));
+  // since Dec 29 his own correction of the seen and the taa (short series, 9:19) comes first; never for the qaaf
+  assert.ok(!/FyM59ynA4xs&(?:amp;)?t=5/.test(clip('1:6','letter','قِ')));
+  for(const x of ['س','تَ']) assert.match(clip('1:6','letter',x),/FyM59ynA4xs|jSGmatP0EX4|uCbDzQaOPMM/);
 });
 test('the spelling alias for kaaf explains an existing mistake without raising an alert in 1:4',async()=>{
   const {d,clip}=env();await d.load(); const a=at('1:4'), w=words['1:4'];

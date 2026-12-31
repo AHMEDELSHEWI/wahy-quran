@@ -3,10 +3,10 @@
 // تشغيل من يوتيوب فقط (embed/link)، لا نسخ لأي فيديو. الأزرار تستعمل نفس مشغّل ada.js (data-ada).
 window.Durus=(()=>{
   // (ytLink below is the one place that opens a YouTube episode: outside the program, in the YouTube app)
-  let SW=null, SB=null, TK=null, SH=null, loading=null;
+  let SW=null, SB=null, TK=null, SH=null, AM=null, loading=null;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-  let tkp=null; const talks=()=>TK?Promise.resolve():tkp||(tkp=Promise.all([fetch('data/talks.json?v=9').then(r=>r.json()).then(j=>{ TK=j; }),fetch('data/shuruh.json?v=1').then(r=>r.json()).then(j=>{ SH=j; })]).catch(()=>{ tkp=null; }));   // asked for again when it did not come
+  let tkp=null; const talks=()=>TK?Promise.resolve():tkp||(tkp=Promise.all([fetch('data/talks.json?v=10').then(r=>r.json()).then(j=>{ TK=j; }),fetch('data/shuruh.json?v=2').then(r=>r.json()).then(j=>{ SH=j; }),fetch('data/amer.json?v=1').then(r=>r.json()).then(j=>{ AM=j; }).catch(()=>{})]).catch(()=>{ tkp=null; }));   // asked for again when it did not come
   function load(){ const t=talks(); if(loading) return loading.then(()=>t);
     loading=Promise.all([fetch('data/suwaid.json?v=2').then(r=>r.json()),fetch('data/saber.json?v=1').then(r=>r.json())]).then(([a,b])=>{ SW=a.eps; SB=b.eps; }).catch(e=>{ loading=null; throw e; });
     return loading.then(()=>t); }
@@ -31,7 +31,7 @@ window.Durus=(()=>{
   const KN={madd:'المد',ghunnah:'الغنة',haraka:'الحركة',makhraj:'مخرج الحرف',sifa:'صفة الحرف',tafkhim_tarqiq:'التفخيم والترقيق',qalqala:'القلقلة',noon_meem:'النون والميم',idgham:'الإدغام',waqf_ibtida:'الوقف والابتداء',hamz:'الهمز',letter_dropped:'حرف سقط',letter_added:'حرف زائد',word_error:'خطأ في الكلمة',rhythm:'الأداء',other:'تنبيه'};
   const RK=()=>{ try{ return (window.Riw&&Riw.cur&&Riw.cur())||'hafs'; }catch(e){ return 'hafs'; } };
   const rowsAt=k=>(TK&&TK.items&&TK.items[k]||[]).concat((RK()!=='hafs'&&TK&&TK.riw&&TK.riw[RK()]&&TK.riw[RK()][k]||[]).concat(TK&&TK.riw&&TK.riw.multi&&TK.riw.multi[k]||[]).map(r=>{ r.riw=1; return r; }));
-  const SHN={7:'د. عبد الله الجار الله',8:'الشيخ توفيق ضمرة'};
+  const SHN={7:'د. عبد الله الجار الله',8:'الشيخ توفيق ضمرة',9:'الشيخ أحمد عامر'};
   function WHO(r){ const w=TK&&TK.who&&TK.who[r[0]];
     return r[2]===1?'الشيخ صابر عبد الحكم'+(r[9]?'، الحلقة '+AR(r[9]):''):r[2]===2?'د. أيمن سويد':r[2]===3?(w||'مشايخ برنامج «طرق القراءة الصحيحة»'):r[2]===4?'أ. د. أحمد عيسى المعصراوي':r[2]===6?'الشيخ عدنان العرضي في شرح الشاطبية':SHN[r[2]]||(w||'برنامج «تصحيح التلاوة» على قناة المجد'); }
   // his rule: nothing with ads inside the program. He has YouTube Premium in the YouTube app, so the sheikh's voice opens there
@@ -47,7 +47,7 @@ window.Durus=(()=>{
   function talkHTML(L,word,box){ if(!L.length) return ''; const w=norm(word);
     const one=r=>{ const mine=w&&r[3]&&(norm(r[3]).includes(w)||w.includes(norm(r[3])));
       return '<div style="margin:6px 0;padding:6px 8px;border-radius:8px;background:'+(mine?'#fff8e1':'#f7faf8')+'"><div>'+(r[3]?'<b>«'+esc(r[3])+'»</b> · ':'')+esc(KN[r[4]]||'تنبيه')+' · <span class="small">'+esc(WHO(r))+(RK()!=='hafs'&&!r.riw&&!['makhraj','sifa','qalqala','letter_dropped','letter_added'].includes(r[4])?'، على رواية حفص':'')+'</span></div>'
-        +(r[5]&&r[6]?'<div><span class="small">أخطأ '+(r[2]===7?'الطالب':'المتصل')+':</span> '+esc(r[6])+'</div>':'')+'<div><span class="small">'+(r[5]?'التصحيح:':'التنبيه:')+'</span> '+esc(r[7])+'</div>'
+        +(r[5]&&r[6]?'<div><span class="small">'+(r[2]===9?'خطأ شائع':r[2]===7?'أخطأ الطالب':'أخطأ المتصل')+':</span> '+esc(r[6])+'</div>':'')+'<div><span class="small">'+(r[5]?'التصحيح:':'التنبيه:')+'</span> '+esc(r[7])+'</div>'
         +ytLink(r[0],startOf(r))+'</div>'; };
     let h=L.slice(0,4).map(one).join(''); if(L.length>4) h+='<details><summary>بقية التصحيحات في هذه الآية ('+AR(L.length-4)+')</summary>'+L.slice(4).map(one).join('')+'</details>';
     return h+'<div id="'+box+'"></div>'; }
@@ -95,6 +95,7 @@ window.Durus=(()=>{
   // spelling alias above out of pit(), which affects marginal audio alerts.
   const addressedLetters={
     '1:6/uCbDzQaOPMM/4653':'ت', '1:6/jSGmatP0EX4/1040':'س',
+    '1:6/FyM59ynA4xs/559':'ست', '1:6/Gwe3-xpLgmM/1096':'ست', '1:4/Gwe3-xpLgmM/972':'ك', '1:4/FyM59ynA4xs/410':'ك', '1:4/FyM59ynA4xs/416':'ك',
     '1:4/mh2KDtqee44/1329':'ك', '1:4/svIIQSRlnzk/2672':'ك',
     '1:4/eXfD6LeU_eM/2142':'لك'
   };
@@ -238,19 +239,27 @@ window.Durus=(()=>{
   const covers=(v,a)=>a && v[1]===a.s && Number.isInteger(a.a) && a.a>=v[2] && a.a<=v[3];
   const amerTitle='الشيخ أحمد عامر';
   function amerLesson(v){
-    const label=v[4]+' · '+(v[1]===1?'الفاتحة':'البقرة')+' '+AR(v[2])+(v[2]===v[3]?'':'–'+AR(v[3]));
+    const label=v[4]+' · '+(NAMES()[v[1]-1]||(v[1]===1?'الفاتحة':'البقرة'))+' '+AR(v[2])+(v[2]===v[3]?'':'–'+AR(v[3]))+(v[5]?' · '+CWm(v[5]):'');
     const url=typeof v[0]==='number'?'https://way2allah.com/khotab-item-'+v[0]+'.htm':
       'https://www.youtube.com/watch?v='+encodeURIComponent(v[0]);
     return '<div data-amer="lesson"><a class="play" style="display:inline-block;margin:4px;text-decoration:none" target="_blank" rel="noopener noreferrer" href="'+url+'">'+esc(label)+' ↗</a></div>';
   }
+  // data/amer.json (talks/build_amer.py): his own channel's lessons for every ayah: surah -> [from, to, video, episode, 1 = the short series | 2 = «اقرأ كتابك», minutes]
+  const CWm=m=>m===1?'دقيقة':m===2?'دقيقتان':AR(m)+(m<=10?' دقائق':' دقيقة');
+  const amerRows=list=>{ if(!AM) return []; const out=[], seen=new Set();
+    for(const a of list) for(const x of AM[a.s]||[]) if(Number.isInteger(a.a) && a.a>=x[0] && a.a<=x[1] && !seen.has(x[2])){ seen.add(x[2]); out.push([x[2],a.s,x[0],x[1],(x[4]===1?'أحكام التلاوة ':'اقرأ كتابك ')+AR(x[3]),x[5]]); }
+    return out; };
+  // at a mistake: one line, his lesson on that very ayah (the short one first)
+  function amerAt(a){ const v=a && amerHafs() && amerRows([a])[0]; return v?'<div data-amer="at" style="margin-top:6px"><a class="play" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+encodeURIComponent(v[0])+'">▶ '+amerTitle+' يعلّم هذه الآية<span class="small"> · '+CWm(v[5])+' في يوتيوب</span></a></div>':''; }
   function amerPages(list,word){
     if(!amerHafs()) return '';
     const token=word && list.length===1 && amerFocus[list[0].s+':'+list[0].a];
     const skipFull=token && token.form===word && !token.at && !token.print;
-    const found=amerLessons.filter(v=>!(skipFull && typeof v[0]==='string') && list.some(a=>covers(v,a)));
+    const rows=amerRows(list), have=new Set(rows.map(v=>v[0]));
+    const found=(skipFull?[]:rows).concat(amerLessons.filter(v=>!have.has(v[0]) && !(skipFull && typeof v[0]==='string') && !(rows.length && typeof v[0]==='string') && list.some(a=>covers(v,a))));
     if(!found.length) return '';
     return '<details class="durS" name="durS" data-amer="page"><summary>'+IC('lesson')+' '+amerTitle+' · دروس الآيات</summary>'
-      +found.map(amerLesson).join('')+'<div class="small">كل رابط يفتح حلقة كاملة خارج التطبيق. نطاق الآيات من العنوان، وتوقيت التصحيح يظهر عند كلمات محددة فقط.</div></details>';
+      +found.map(amerLesson).join('')+'<div class="small">كل رابط يفتح الحلقة كاملة خارج التطبيق.</div></details>';
   }
   function amerWord(a,word,err){
     if(!amerHafs() || !a || !Number.isInteger(a.s) || !Number.isInteger(a.a) || !word) return '';
@@ -272,7 +281,7 @@ window.Durus=(()=>{
   }
   function clipHTML(a,word,kind,box,names,e){
     const tip=e && e.kind===kind ? amerWord(a,word,e) : '';
-    return tip + otherClipHTML(a,word,kind,box,names,e);
+    return tip + otherClipHTML(a,word,kind,box,names,e) + (e && !tip ? amerAt(a) : '');
   }
 
   function otherClipHTML(a,word,kind,box,names,e){ const c=clipFor(a,word,kind); if(!c||!c.r[12]){ const n=noteHTML(a,word,kind,names,e); return n+ruleHTML(e,n); } const r=c.r, [s,ay]=c.k.split(':').map(Number), n=((names||NAMES())[s-1])||('سورة '+s);

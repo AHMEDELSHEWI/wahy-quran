@@ -8,6 +8,7 @@ async function fixture(riw='hafs', withOther=false) {
   const ctx = {document:{addEventListener(){}}, Riw:{cur:()=>riw}, fetch:async path=>{
     files.push(path)
     if(path.includes('talks')) return {json:()=>({items:{}})}
+    if(path.includes('amer')) return {json:()=>({})}
     if(path.includes('shuruh')) return {json:()=>({t:[],l:{}})}
     const one=path.includes('suwaid')?['orig1',1,1,'']:['orig2',3,1,1,7]
     return {json:()=>({eps:withOther?[one]:[]})}
@@ -29,7 +30,7 @@ test('Fatiha lesson and verse-specific sources, without invented cue points',asy
     assert.ok(h.includes(ref(id)))
     if (video) assert.ok(h.includes('watch?v='+video))
     assert.doesNotMatch(h,/&t=|data-ada|<iframe|<audio|<video|تصحيح الشيخ|اسمع الشيخ/)
-    assert.ok(h.includes('حلقة') && h.includes('التصحيح'))
+    assert.ok(h.includes('حلقة') || h.includes('الحلقة'))
   }
   assert.ok(html(1,6).includes(ref(70771)))
 })
@@ -69,7 +70,7 @@ test('deduplicated page links, separate from existing teachers and corrections',
   assert.equal(d.noteFor(a,'المستقيم','letter'),null)
   assert.equal(d.pit(a,'المستقيم','letter'),false)
   assert.equal(d.talkRows(a,'المستقيم').length,0)
-  assert.equal(files.length,4)
+  assert.equal(files.length,5)
   assert.ok(files.every(p=>p.startsWith('data/')))
 })
 test('only explicit links, no automatic external requests or student data',async()=>{
