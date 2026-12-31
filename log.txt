@@ -1,0 +1,4 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+52:17 warsh cpu 50% base page seen ms 1809 ready for a touch ms 4993 scripts done ms 4493 heap MB 62.5 process MB 204 scripts 78 KB 2597 [[1727,4910],[1801,5196],[1799,5197],[1809,4908],[1814,5003],[1888,4435],[1895,5092],[1820,4301],[1800,4895],[1797,4993]]
+52:17 warsh cpu 50% now page seen ms 1803 ready for a touch ms 4902 scripts done ms 4594 heap MB 63 process MB 205 scripts 71 KB 2396 [[1698,4699],[1706,4708],[1816,4902],[1809,4746],[1724,4699],[1803,5494],[1796,6087],[1903,5600],[1794,5696],[1812,4190]]
