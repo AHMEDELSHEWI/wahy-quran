@@ -1,0 +1,59 @@
+03:29:44 android 14 versionName=113.0.5672.136 MemTotal:        2534120 kB
+03:29:48 Performing Streamed Install
+Success
+03:30:17 opened 16115 Chrome/113 app 41 mem 2 412x842@2.625 sw static-v1
+03:30:35 page 46
+03:30:35 === download
+03:30:40 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":4,"gap":2717,"calls":2,"c":[[46,257,"null"],[46,258,"null"]]}
+03:31:05 saved after 24386
+03:31:36 shown 31577
+03:31:37 --- download 61.5 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":5,"gap":1967,"calls":3,"c":[[46,257,"null"],[46,258,"null"],[46,30080,"ok"]]} mem github.ahmedelshewi.musahhih 123, 0 426 logs 
+03:31:38 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 03:31 tay_TayseerAsem.pdf
+03:31:38 === more
+03:32:13 warsh saved 21289 shown 11595
+03:32:45 qalun saved 18266 shown 10705
+03:32:45 total 257316
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 03:31 tay_TayseerAsem.pdf
+-rwxrws--- 1 u0_a192 ext_data_rw 86290129 2026-12-31 03:32 tay_TayseerKaloon.pdf
+-rwxrws--- 1 u0_a192 ext_data_rw 92511141 2026-12-31 03:32 tay_TayseerWarsh.pdf
+03:32:45 --- more 66.7 s {"p":46,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":13,"gap":2800,"calls":9,"c":[[46,362,"null"],[46,358,"null"],[46,11327,"ok"],[46,292,"null"],[46,309,"null"],[46,10546,"ok"]]} mem github.ahmedelshewi.musahhih 118, 0 472 logs 
+03:32:47 === p156
+03:33:06 open 9016 {"p":156,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":1,"gap":500,"calls":1,"c":[[156,8816,"ok"]]}
+03:33:09 turn 0 2547 {"p":157,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":2,"gap":700,"calls":2,"c":[[156,8816,"ok"],[157,1728,"ok"]]} github.ahmedelshewi.musahhih 206, 0 428
+03:33:25 turn 6 377 {"p":161,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":8,"gap":817,"calls":8,"c":[[158,1803,"ok"],[159,1350,"ok"],[160,1627,"ok"],[161,1671,"ok"],[162,1651,"ok"],[161,27,"ok"]]} github.ahmedelshewi.musahhih 210, 0 426
+03:33:33 turn 12 1159 {"p":161,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":14,"gap":583,"calls":14,"c":[[160,34,"ok"],[159,30,"ok"],[158,38,"ok"],[159,54,"ok"],[160,27,"ok"],[161,172,"ok"]]} github.ahmedelshewi.musahhih 213, 0 420
+03:33:38 turn 18 380 {"p":159,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":18,"gap":300,"calls":18,"c":[[160,27,"ok"],[161,172,"ok"],[162,62,"ok"],[161,45,"ok"],[160,22,"ok"],[159,52,"ok"]]} github.ahmedelshewi.musahhih 214, 0 453
+03:33:46 turn 24 1625 {"p":163,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":24,"gap":633,"calls":24,"c":[[158,123,"ok"],[159,88,"ok"],[160,22,"ok"],[161,89,"ok"],[162,35,"ok"],[163,1569,"ok"]]} github.ahmedelshewi.musahhih 217, 0 454
+03:33:54 --- p156 67.1 s {"p":160,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","renders":29,"gap":800,"calls":29,"c":[[163,1569,"ok"],[164,1853,"ok"],[163,37,"ok"],[162,52,"ok"],[161,36,"ok"],[160,55,"ok"]]} mem github.ahmedelshewi.musahhih 215, 0 426 logs 
+03:33:56 === pause
+03:34:23 after 20 s 388 
+03:34:25 after 20 s 412 
+03:34:27 after 20 s 637 
+03:34:28 after 20 s 1157 
+03:36:17 after 90 s 12422 
+03:36:20 after 90 s 2064 
+03:36:23 after 90 s 2330 
+03:36:26 after 90 s 2125 
+03:36:27 --- pause 150.6 s {"p":168,"v":"imgriw","r":"qalun","seen":true,"w":1621,"tay":"1","load":"","miss":"","bar":"","gap":0,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 211, 0 457 logs 
+03:36:28 === many
+03:36:53 warsh github.ahmedelshewi.musahhih 211, 0 671 
+03:37:09 qalun github.ahmedelshewi.musahhih 215, 0 555 
+03:37:31 shuba github.ahmedelshewi.musahhih 217, 0 678 
+03:37:47 warsh github.ahmedelshewi.musahhih 225, 0 663 
+03:38:06 qalun github.ahmedelshewi.musahhih 209, 0 734 
+03:38:19 shuba github.ahmedelshewi.musahhih 194, 0 892 
+03:38:19 --- many 110.8 s {"p":193,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","gap":0,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 194, 0 892 logs 
+03:38:20 crash 
+03:38:20 lmk 12-31 03:34:06.559     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-31 03:34:06.561     0     0 I init    : starting service 'exec 24 (/system/bin/lmkd --reinit)'...
+12-31 03:34:06.592     0     0 I init    : ... started service 'exec 24 (/system/bin/lmkd --reinit)' has pid 7026
+12-31 03:34:06.072   152   152 I lowmemorykiller: lmkd data connection established
+12-31 03:34:06.101   152   152 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 03:34:06.101   152   152 I lowmemorykiller: Properties reinitilized
+12-31 03:34:06.101  7026  7026 I lowmemorykiller: lmkd updated properties successfully
+12-31 03:34:06.101   152   152 I lowmemorykiller: lmkd data connection dropped
+12-31 03:34:06.101   152   152 I lowmemorykiller: closing lmkd data connection
+12-31 03:34:06.634     0     0 I init    : Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 7026) exited with status 0 oneshot service took 0.068000 seconds in background
+12-31 03:34:06.637     0     0 I init    : Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 7026) process group...
+12-31 03:38:13.068   544  2617 I ActivityManager: Process com.google.android.dialer (pid 3111) has died: cch+5 CEM
