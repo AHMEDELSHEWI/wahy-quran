@@ -1,0 +1,51 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+52:27 ready 1319
+52:28 ok   maps not loaded with the stories 
+52:28 ok   home [617,617]
+52:29 ok   map [628,628]
+52:29 labels a ["الشام × وسيناء"]
+52:29 ok   map s [628,628]
+52:29 labels s []
+52:29 ok   map h [628,628]
+52:29 labels h []
+52:30 labels badr ["الشام × وسيناء"]
+52:30 labels yathrib ["الشام × وسيناء"]
+52:31 labels taqwa ["الشام × وسيناء"]
+52:31 labels hijr ["الشام × وسيناء"]
+52:33 labels misr ["الشام × وسيناء"]
+52:33 labels babil ["الشام × وسيناء"]
+52:33 labels judi ["الشام × وسيناء"]
+52:33 labels saba ["الشام × وسيناء"]
+52:33 labels ukhdud ["الشام × وسيناء"]
+52:33 labels ahqaf ["الشام × وسيناء"]
+52:33 labels iram ["الشام × وسيناء"]
+52:34 labels rass ["الشام × وسيناء"]
+52:34 labels kahf ["الشام × وسيناء"]
+52:34 labels majma ["الشام × وسيناء"]
+52:34 labels sadd ["الشام × وسيناء"]
+52:34 labels naml ["الشام × وسيناء"]
+52:34 ok   every place: a card and its ayat 
+52:34 ok   bars 0 [607,607]
+52:34 ok   bars 1 [628,628]
+52:34 ok   bars 2 [630,630]
+52:34 ok   bars 3 [603,603]
+52:35 ok   bars 4 [608,608]
+52:36 line سورة طه: ١٧ مرة
+اقرأ الآيات
+52:36 greens in Taha 17
+52:44 ok   every name: its figures whole on the screen 98
+52:45 ok   compare with [616,616]
+52:45 ok   compare [632,631]
+52:45 ok   back from the comparison 
+52:45 ok   compare stories with [457,457]
+52:45 ok   compare stories [620,620]
+52:45 ok   links [623,623]
+52:53 ok   every name: its links, none over another 473
+52:53 Musa and Isa 5
+52:53 ok   from a pair to the other name 
+52:54 ok   Back one step 
+52:55 ok   the page 
+52:55 ok   back where he was 
+52:55 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2108:195)\n    at async enginePull (<anonymous>:2113:13)\n    at async autoModel0 (<anonymous>:2564:204)\n    at async autoModel (<anonymous>:2559:34)"]
+52:55 ALL OK
