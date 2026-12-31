@@ -1,0 +1,37 @@
+00:00:33 android 14 versionName=113.0.5672.136 MemTotal:        4016092 kB
+00:00:37 Performing Streamed Install
+Success
+00:01:06 opened 13200 Chrome/113 app 39 mem 4 412x842@2.625 sw static-v1
+00:01:28 page 46
+00:01:28 === download
+00:01:31 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":1333,"calls":2,"c":[[46,177,"null"],[46,177,"null"]]}
+00:02:22 saved after 51239
+00:02:36 shown 13685
+00:02:36 --- download 67.9 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":4,"gap":1233,"calls":3,"c":[[46,177,"null"],[46,177,"null"],[46,13606,"ok"]]} mem github.ahmedelshewi.musahhih 231, 0 809 logs 
+00:02:39 total 82696
+-rwxrws--- 1 u0_a192 ext_data_rw 84675793 2026-12-31 00:02 tay_TayseerAsem.pdf
+00:02:39 === volumes
+00:03:21 warsh saved 26606 shown 13717
+00:03:53 qalun saved 17684 shown 12422
+00:04:26 bazzi saved 17341 shown 14247
+00:05:01 hisham saved 18699 shown 15329
+00:05:03 shuba again 181 github.ahmedelshewi.musahhih 229, 0 1002
+00:05:04 warsh again 120 github.ahmedelshewi.musahhih 228, 0 1015
+00:05:05 qalun again 234 github.ahmedelshewi.musahhih 237, 0 1024
+00:05:06 bazzi again 134 github.ahmedelshewi.musahhih 237, 0 1018
+00:05:07 hisham again 123 github.ahmedelshewi.musahhih 237, 0 1020
+00:05:08 shuba again 327 github.ahmedelshewi.musahhih 237, 0 1037
+00:05:09 --- volumes 149.8 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":1622,"tay":"1","load":"","miss":"","bar":"","renders":32,"gap":1483,"calls":27,"c":[[46,32,"ok"],[46,39,"ok"],[46,32,"ok"],[46,33,"ok"],[46,32,"ok"],[46,32,"ok"]]} mem github.ahmedelshewi.musahhih 237, 0 1037 logs 
+00:05:10 crash 
+00:05:10 lmk 12-31 00:04:49.539     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-31 00:04:49.541     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-31 00:04:49.543     0     0 I init    : starting service 'exec 24 (/system/bin/lmkd --reinit)'...
+12-31 00:04:49.559     0     0 I init    : ... started service 'exec 24 (/system/bin/lmkd --reinit)' has pid 6675
+12-31 00:04:49.365   154   154 I lowmemorykiller: lmkd data connection established
+12-31 00:04:49.400   154   154 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 00:04:49.400   154   154 I lowmemorykiller: Properties reinitilized
+12-31 00:04:49.400  6675  6675 I lowmemorykiller: lmkd updated properties successfully
+12-31 00:04:49.400   154   154 I lowmemorykiller: lmkd data connection dropped
+12-31 00:04:49.400   154   154 I lowmemorykiller: closing lmkd data connection
+12-31 00:04:49.608     0     0 I init    : Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6675) exited with status 0 oneshot service took 0.062000 seconds in background
+12-31 00:04:49.611     0     0 I init    : Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6675) process group...
