@@ -1,0 +1,16 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+08:20 old shell-v1037 {"view":"imgriw","page":77,"riw":"warsh","src":"/n80_w1000.jpg","tay":"","arch":true,"cap":"مصحف الشيخ ضمرة، رواية ورش عن نافع من طريق الأزرق","capR":[2,616,382,638],"pic":[2,85,382,616],"wait":"","btn":"ورش ضمرة | المصحف والرواية: ورش، ضمرة","v4":"imgriw"}
+08:21 new version whole after s 0 [false,false,"activated"]
+08:28 shell TypeError: Cannot read properties of null (reading '0')
+    at <anonymous>:1:82
+    at <anonymous>:1:88 in document.documentElement.outerHTML.match(/ui2.js.v=d+/)[0] {"view":"imgvec","page":77,"riw":"warsh","src":"vec:77:0.521","tay":"","arch":false,"cap":null,"capR":null,"pic":[2,6,382,735],"wait":"","btn":"ورش ١٤٠٥ | المصحف والرواية: ورش، ١٤٠٥","v4":"imgvec"}
+08:28 ok   the Madinah mushaf, same riwaya and page 
+08:28 ok   same wajh {"warsh":{"badal":"tul"}} warsh-t1
+08:28 ok   nothing of the editions loaded 
+08:28 ok   his marks 
+08:29 offline ready 1075
+08:31 ok   opens without a connection 
+08:32 ok   the editions open without a connection 
+08:32 errors ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1:0:0"]
+08:32 ALL OK
