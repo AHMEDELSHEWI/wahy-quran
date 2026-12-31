@@ -1,0 +1,10 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+idle { page: 216, all: 473 }
+base cpu 200 idle { page: 204, all: 391 }
+engine opened in 1091 ms { page: 338, all: 522 }
+engine at rest { page: 336, all: 519 }
+base cpu 200 run 1 {"at":1798734306095,"rtf":0.08241428571428591,"live":{"late":0.8719000000000232,"slow":2.761700000000012,"look":7.7485,"words":20,"judged":20,"right":16},"open":1.0457000000000116,"mem":130678784,"riw":"qalun","rate":0.08368937646966078}
+base cpu 200 run 2 {"at":1798734358351,"rtf":0.08148928571428406,"live":{"late":0.8063999999999938,"slow":3.0041000000000055,"look":7.6815,"words":20,"judged":20,"right":16},"open":1.0457000000000116,"mem":130678784,"riw":"qalun","rate":0.08338723509674797}
+highest while reciting 427 after { page: 389, all: 581 }
+
