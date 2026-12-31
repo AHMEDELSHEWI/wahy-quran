@@ -1,0 +1,54 @@
+  ok   result opens 
+{
+  t: [
+    'كلمتي',
+    'كلمة الشيخ',
+    'المصحف',
+    'الشيخ الحصري: ',
+    'الشرح',
+    'أصبتُ'
+  ],
+  cut: [],
+  over: 0,
+  scroll: 0,
+  bot: 0,
+  ttl: 'حركة مكان حركة',
+  st: { MODE: 'now', VIEW: 'card', F: '', POS: 0, PG: 0, n: 5, cards: 2 }
+}
+  ok   six buttons, whole {"t":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري: ","الشرح","أصبتُ"],"cut":[],"over":0,"scroll":0,"bot":0,"ttl":"حركة مكان حركة","st":{"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":5,"cards":2}}
+  ok   his word plays 
+sheikh word said: 
+  ok   card 2 {"t":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري: ","الشرح","أصبتُ"],"cut":[],"over":0,"scroll":0,"bot":0,"ttl":"غنّة قصيرة","st":{"MODE":"now","VIEW":"card","F":"","POS":1,"PG":0,"n":5,"cards":2}}
+  ok   card 3 {"t":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري: ","الشرح","أصبتُ"],"cut":[],"over":0,"scroll":0,"bot":0,"ttl":"حرف مكان حرف","st":{"MODE":"now","VIEW":"card","F":"","POS":2,"PG":0,"n":5,"cards":2}}
+  ok   card 4 {"t":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري: ","الشرح","أصبتُ"],"cut":[],"over":0,"scroll":0,"bot":0,"ttl":"حرف ناقص","st":{"MODE":"now","VIEW":"card","F":"","POS":3,"PG":0,"n":5,"cards":2}}
+  ok   card 5 {"t":["كلمتي","كلمة الشيخ","المصحف","الشيخ الحصري: ","الشرح","أصبتُ"],"cut":[],"over":0,"scroll":0,"bot":0,"ttl":"مدّ قصير","st":{"MODE":"now","VIEW":"card","F":"","POS":4,"PG":0,"n":5,"cards":2}}
+doubt {
+  t: [
+    'كلمتي',
+    'كلمة الشيخ',
+    'المصحف',
+    'الشيخ الحصري: ',
+    'الشرح',
+    'أصبتُ'
+  ],
+  cut: [],
+  over: 0,
+  scroll: 0,
+  bot: 0,
+  ttl: 'لم أتبيّن: شدّة ناقصة',
+  st: { MODE: 'now', VIEW: 'card', F: '?', POS: 0, PG: 0, n: 1, cards: 2 }
+}
+  ok   «أصبتُ» on a doubt card 
+  ok   one less doubt {"s":{"MODE":"now","VIEW":"card","F":"?","POS":0,"PG":0,"n":0,"cards":2},"t":"هذه التلاوة ٥\nالسابقة\nالصفحات\nالجلسات\nإغلاق\nسورة الملك، ٣ إلى ٤\n٨٢٪\n١\nحرف\n١\nغنّة\n١\nناقص\n١\nحركة\n١\nمدّ\nأُزيلت العلامة من «ٱلرَّحْمَـٰنِ».\nتراجع\nلا شيء هنا."}
+  ok   undone 
+note 1 في المتصفّح لا يهتزّ الهاتف وهو على الوضع الصامت. 
+note 0 كشف الأخطاء مغلق، فلا صوت ولا اهتزاز. 
+chips يساعدك الشيخ إذا سكتَّ
+ثانيتان
+٥ ثوانٍ
+٨ ثوانٍ
+١٢ ثانية
+لا يساعد | stored {"sec":2,"all":false,"fix":false,"step":3,"times":3,"hide":true,"two":1}
+  ok   options whole on the screen 0
+errors: none
+FAILED 0
