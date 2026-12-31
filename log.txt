@@ -1,0 +1,12 @@
+12:41 open 87 page 444
+12:41 {"page":156,"RIWF":0,"src":"tay:TayseerAsem:156","tay":"1","arch":false,"cap":"مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","wait":""}
+12:41 old version saved 
+12:43 ok   old version on the screen 
+12:52 new version after s 3
+12:52 1 0
+12:53 ok   upgraded, on his page, with the line {"page":120,"RIWF":0,"src":"tay:TayseerAsem:120","tay":"1","arch":false,"cap":"مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","wait":""}
+12:53 pages-v1,static-v1,media-v1,shell-v1021
+12:54 offline open 18 110
+12:54 ok   opens without a connection {"page":120,"RIWF":0,"src":"tay:TayseerAsem:120","tay":"1","arch":false,"cap":"مصحف التيسير، رواية شعبة عن عاصم، من طريق الشاطبية، بمد المنفصل. وفي هامشه رواية حفص.","wait":""}
+12:54 errors ["EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8194/musahhih/') with script ('http://127.0.0.1:8194/musahhih/sw.js'): An unknown error occurred when fetching the script. @index.html:0:0"]
+12:54 ALL OK
