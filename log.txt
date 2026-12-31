@@ -1,0 +1,14 @@
+4
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+snapshot 1465706
+Chromium 138.0.7204.0 
+opens ms                     1279
+late scripts ms              824
+page                         ["page pg-img",true,1,false,"function"]
+faults                       []
+engine                       {"ready":true,"worker":true,"live":false,"heard":0,"back":0,"at":"","net":false,"open":2.118,"mem":67895296,"riw":"hafs"}
+saved whole                  [1512,"shell-v1038"]
+with a line                  [null,{"late":0.7875000000000005,"slow":2.7323374999999928,"look":2.7113000000000027,"words":20,"judged":20,"right":20}]
+offline opens ms             709
+offline corrects             [null,{"late":0.7951000000000059,"slow":2.509300000000003,"look":2.7312999999999885,"words":20,"judged":20,"right":20}]
+faults                       ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?page=562:0:0"]
