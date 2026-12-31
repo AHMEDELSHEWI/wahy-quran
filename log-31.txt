@@ -1,0 +1,6 @@
+sufi-hafs:74 328 0.093
+husary-hafs:75 303 0.007
+aldosary-warsh:81 188 0.010
+husary-warsh:90 173 0.022
+sufi-hafs:92 93 0.002
+sufi-susi:87 91 0.023

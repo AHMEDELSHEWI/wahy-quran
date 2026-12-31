@@ -1,0 +1,5 @@
+minshawi-hafs:74 388 0.071
+aldosary-warsh:75 283 0.014
+sufi-khalaf:75 234 0.057
+saber-susi:92 115 0.029
+saltani-durikisai:87 85 0.116
