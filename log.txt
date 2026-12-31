@@ -1,0 +1,4 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+45:25 taysir cpu 50% base page seen ms 3315 ready for a touch ms 3401 scripts done ms 1404 heap MB 53 process MB 211 scripts 77 KB 2575 [[3108,3198],[3303,3398],[3315,3397],[3300,3401],[3386,3487],[3394,3489]]
+45:25 taysir cpu 50% now page seen ms 1404 ready for a touch ms 3300 scripts done ms 2998 heap MB 56.7 process MB 195 scripts 71 KB 2396 [[1325,3009],[1503,3100],[1404,3504],[1402,3300],[1400,3146],[1496,3594]]
