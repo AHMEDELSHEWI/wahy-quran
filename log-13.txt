@@ -1,0 +1,6 @@
+husary-duri:20 2269 0.038
+sufi-hafs:53 368 0.014
+suwaid-hafs:79 345 0.010
+sufi-khalaf:80 217 0.074
+saber-warsh:96 128 0.039
+sufi-khalaf:93 65 0.088
