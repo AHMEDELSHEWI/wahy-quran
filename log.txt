@@ -1,0 +1,43 @@
+04:49:10 android 14 versionName=113.0.5672.136 MemTotal:        4016092 kB
+04:49:12 Performing Streamed Install
+Success
+04:49:32 opened 7126 Chrome/113 app 41 mem 4 412x842@2.625 sw 
+04:49:43 page 46
+04:49:43 === download
+04:50:06 NO ANSWER timeout Runtime.evaluate
+04:52:06 saved after -1
+04:54:06 shown -1
+04:54:26 --- download 263.1 s NO ANSWER timeout Runtime.evaluate mem  logs CLOSED
+04:54:27 total 0
+04:54:27 === upgrade
+04:56:27 before timeout Runtime.evaluate
+04:58:27 published shell-v1017 0
+04:59:37 page -1 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ ضمرة","renders":1,"gap":100,"calls":0,"c":[]}
+05:00:03 [{"static-v1":185,"shell-v1017":5,"rec-times":0},["riwpage.js?v=27","pageturn.js?v=10","jadid.js?v=3"],"shell-v1017"] {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ ضمرة","renders":1,"gap":17,"calls":0,"c":[]}
+05:01:14 page -1 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ ضمرة","renders":0,"gap":50,"calls":0,"c":[]}
+05:01:39 [{"static-v1":187,"shell-v1017":6,"rec-times":0,"media-v1":3},["riwpage.js?v=28","pageturn.js?v=11","jadid.js?v=3"],"shell-v1017"] {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ ضمرة","renders":0,"gap":17,"calls":0,"c":[]}
+05:02:49 page -1 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ ضمرة","renders":1,"gap":117,"calls":0,"c":[]}
+05:03:14 [{"static-v1":187,"shell-v1017":6,"rec-times":0,"media-v1":3},["riwpage.js?v=28","pageturn.js?v=11","jadid.js?v=3"],"shell-v1017"] {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ ضمرة","renders":1,"gap":33,"calls":0,"c":[]}
+05:04:25 page -1 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ ضمرة","renders":1,"gap":117,"calls":0,"c":[]}
+05:04:50 [{"static-v1":187,"shell-v1017":6,"rec-times":0,"media-v1":3},["riwpage.js?v=28","pageturn.js?v=11","jadid.js?v=3"],"shell-v1017"] {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ ضمرة","renders":1,"gap":17,"calls":0,"c":[]}
+05:04:51 --- upgrade 624.1 s {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ ضمرة","renders":1,"gap":17,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 211, 0 410 logs 
+05:04:51 === over
+05:06:03 FAIL over TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at q (<anonymous>:1:80)
+    at <anonymous>:1:206
+    at <anonymous>:1:339
+    at <anonymous>:1:344 in (()=>{ const q=s=>
+05:06:03 --- over 71.7 s {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":null,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف.\nأعد المحاولة\nاختر الملف من جهازي\nاعرض مصحف الشيخ ضمرة","renders":0,"gap":117,"calls":0,"c":[]} mem github.ahmedelshewi.musahhih 211, 0 382 logs 
+05:06:03 crash 
+05:06:03 lmk 12-31 04:54:01.148   154   154 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 04:54:01.148   154   154 I lowmemorykiller: Properties reinitilized
+12-31 04:54:01.148  6602  6602 I lowmemorykiller: lmkd updated properties successfully
+12-31 04:54:01.148   154   154 I lowmemorykiller: lmkd data connection dropped
+12-31 04:54:01.148   154   154 I lowmemorykiller: closing lmkd data connection
+12-31 04:54:01.336     0     0 I init    : Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6602) exited with status 0 oneshot service took 0.061000 seconds in background
+12-31 04:54:01.339     0     0 I init    : Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6602) process group...
+12-31 04:57:25.234   547  1506 I ActivityManager: Process com.google.android.apps.wellbeing (pid 1644) has died: prev LAST
+12-31 05:00:11.076  7011  7060 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-31 05:00:11.076  7011  7060 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-31 05:04:54.013  7488  7530 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-31 05:04:54.013  7488  7540 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
