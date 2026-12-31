@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+now 45 MB opens ms                       3957
+now 45 MB turns                          [28,29,26,29]
+now 45 MB program whole on the phone     no
+now 45 MB told                           ["✓ المحرك جاهز",""]
+now 45 MB engine ready                   true
+now 45 MB store                          {"rec-v1":[0,0,""],"static-v1":[245,29.4,"pages 5.24, hafs-p.json 3.78, wqf.json 2.55, pdf.worker.min.mjs 1.38, samarrai.json 1.16, talks.json 1.08, boxes-taj.json 0.76, jamk.json 0.74"],"sw-log":[1,0,"shell-v# 0.00"],"idb":"model-int8 0.0, model-int8#0 4.2, model-int8#1 4.2, model-int8#2 4.2, model-int8#3 2.9, model-int8#z 0.0","est":[45,{"caches":29507584,"indexedDB":15474822}]}
+now 45 MB engine brought MB so far       []
+now 45 MB still turns                    28
+now 45 MB without a line, opens ms       -1
+now 45 MB second time with a line        [[251,29.3],"model-int8 0.0, model-int8#0 4.2, model-int8#1 4.2, model-int8#2 4.2, model-int8#3 2.9, model-int8#z 0.0"]
+now 45 MB engine brought MB in all       []
+now 45 MB faults                         ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('Unknown'): Not found @?bars=1:0:0"]
