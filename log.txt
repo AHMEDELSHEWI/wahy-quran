@@ -1,0 +1,10 @@
+old kept after 2355 shell-v1028
+from shell-v1028
+ok   new kept after 120 "shell-v1030"
+ok   page kept 
+ok   strip fits ["الجديد: زادت وقفات الشيخ سيد العفاني من «صلاح الأمة» إلى ٨٧٨ وقفة.",40,384]
+strip: 
+ok   new data offline "lughawi.js?v=9 data/affani.json?v=7"
+ok   without internet 208 ["التدبر اللغوي، د. فاضل السامرائي\nلماذا ﴿ٱلنَّجۡدَيۡنِ﴾ لا «السبيلين»؟\nالنجد هو الطريق العالي المرتفع، وفي سلوكه صعود ومش","تدبر م. فاضل سليمان\nلماذا سُمّي الطريقان نجدين؟\nالنجد طريق مرتفع على جبل، وفي التسمية إشارة إلى الصعوبة. فطريق الخير فيه","تدبر الشيخ سيد العفاني\nطريقان كلاهما مرتفع\nالنجد المكان العالي، والنجدان طريق الخير وطريق الشر، وكلاهما وعر. فالخير صعب "]
+errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8098/musahhih/') with script ('http://127.0.0.1:8098/musahhih/sw.js'): An unknown error occurred when fetching the script.
+FAILED: 0
