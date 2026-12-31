@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+full    old version whole                  shell-v1040
+full    opened with                        shell-v1040
+full    new version whole after ms         -1
+full    versions kept                      shell-v1040
+full    then, no line at all               [{"seen":{},"gap":99.89999999999998,"dcl":156,"all":489},true,"clear",77,6]
+full    his own things                     ["{\"2:255\":{\"c\":1,\"t\":\"x\"}}","{\"a\":1}",300000,200000,"77"]
+full    turn                               -1
+full    old text file gone                 ["/data/mushafs.json?v=7,/data/hamish/hafs.json?v=1",true,194]
+full    large files read                   [1734513,718212,763389,653588,14848852,true]
+full    faults                             []
