@@ -1,0 +1,2 @@
+husary-warsh:90 173 0.022
+basit-warsh:87 111 0.012

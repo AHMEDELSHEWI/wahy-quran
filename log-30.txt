@@ -1,0 +1,2 @@
+basit-warsh:90 131 0.006
+aldosary-warsh:87 113 0.018
