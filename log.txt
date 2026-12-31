@@ -1,0 +1,19 @@
+ok   no sign cut by its box [["moreBtn",1.7,26.1]]
+ok   bar whole []
+{"panel":72,"pan":{"top":0,"bottom":72,"pan":72}}
+  ["hmBtn","وِردي",52,40,18,11,"badge over sign 4.0"]
+  ["logBtn","أخطائي",52,40,18,11,"badge over sign 4.0"]
+  ["mbM","رويس ١٤٠٥",68,40,18,11,""]
+  ["fab","",38,38,21,0,""]
+  ["hideBtn","إخفاء",52,40,18,11,""]
+  ["adwS2","بحث",52,40,18,11,""]
+  ["moreBtn","الإعدادات",52,40,18,11,""]
+ok   opens #hmBtn 
+ok   opens #logBtn 
+ok   opens #mbM 
+ok   opens #hideBtn 
+ok   opens #adwS2 
+ok   opens #moreBtn 
+ok   opens #fab 
+errors: none
+FAILED: 0
