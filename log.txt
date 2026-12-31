@@ -1,0 +1,5 @@
+4
+model name	: Intel(R) Xeon(R) 6973P-C
+base  cpu 200 page seen 430 program over it 430 scripts done 0
+now   cpu 200 page seen 145 program over it undefined scripts done 317
+B     cpu 200 page seen 147 program over it undefined scripts done 329
