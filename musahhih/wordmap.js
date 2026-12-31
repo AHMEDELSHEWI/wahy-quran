@@ -375,5 +375,5 @@ function sibOf(rk,pp,lines,idx){ if(HAFSV.indexOf(rk)<0||!window.RiwPage) return
   try{ const me=RiwPage.lay(pp,rk); if(!me) return null;
     let first=null; for(const s of ['ibn_wardan','shuba']){ const o=RiwPage.lay(pp,s); if(o&&o.arch&&o.arch[0]!==me.arch[0]){ const v={key:o.key,tag:s,arch:o.arch,urls:o.urls||[],lines,idx,mark:[]}; if(!first) first=v; else { first.alt=v; break; } } } return first; }
   catch(e){} return null; }
-window.WordMap={VER,archiveUrls,weserv,page,spec,toPx,notesPx,hit,analyze,run,sibOf};
+window.WordMap={VER,rest(){ if(WK) try{ WK.terminate(); }catch(e){} WK=null; const P=[...WAIT.values()]; WAIT.clear(); MEM.clear(); P.forEach(f=>f({err:'worker'})); }/* an edition has been left: its reader and the pages it held go */,archiveUrls,weserv,page,spec,toPx,notesPx,hit,analyze,run,sibOf};
 })();

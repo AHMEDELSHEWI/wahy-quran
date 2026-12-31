@@ -165,5 +165,5 @@ function small(p){ const c=cur(); if(!c) return ''; const n=leaf(c,p); return n=
 // the whole volume so that the script stays one size from page to page; x = where it stands on each page; e = the few pages that need more room)
 function trim(p){ const c=cur(), t=c&&TR&&TR[c.id]; if(!t||!(p>=1&&p<=604)) return null; if(t.e[p]) return t.e[p]; const s=t.x.substr((p-1)*4,4), x=parseInt(s.slice(0,2),36)/1000, y=parseInt(s.slice(2),36)/1000; return [x,y,x+t.w,y+t.h]; }
 const shape=()=>{ const c=cur(), t=c&&TR&&TR[c.id]; return t&&t.a||0; };   // the usual width of the volume's pictures over their height
-window.RiwPage={ready,trim,shape,cur,lay,small,tay,tayAlt,hasTay,taysirPage,tayAnew,tayLook,tayCut,anew,tshift,has:r=>!!(r!=='hafs'&&IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
+window.RiwPage={ready,trim,shape,cur,lay,small,tay,tayAlt,hasTay,taysirPage,tayAnew,tayLook,tayCut,leave:()=>{ clearTimeout(LT); clearTimeout(HT); anew(); },tshift,has:r=>!!(r!=='hafs'&&IT[r]&&M&&M[IT[r][0]]),src,alts,full,cover,front,frontLabel,hasPdf,pdfPage,boxes,leaf:p=>{ const c=cur(); return c?leaf(c,p):null; }};
 })();
