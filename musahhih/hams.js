@@ -65,11 +65,10 @@
   hook();
 
   // ---------- the second engine: brought once in the background, kept on the device, given to whichever worker listens ----------
-  const KEY = 'model-ear1', FILE = 'data/ear/ear-1.onnx'; let busy = false;
+  const KEY = 'model-ear1', FILE = 'data/ear/ear-1.onnx.gz', SIZE = 25886936; let busy = false;
   const buf = async () => { const b = await MusEng.kept.get(KEY); return b && b.byteLength > 2e7 ? b : null; };
   async function give(w) { try { if (!w || (W.Phone && Phone.little())) return; const b = await buf(); if (b) w.postMessage({ t: 'ear', buf: b }, [b]); else bring(w); } catch (e) {} }
-  async function bring(w) { if (busy || (W.Phone && (Phone.metered() || Phone.little() || Phone.tight()))) return; busy = true;
-    try { await new Promise(r => setTimeout(r, 15000)); while (MusEng.info().live) await new Promise(r => setTimeout(r, 15000)); const r = await fetch(FILE); if (!r.ok) return; const n = +r.headers.get('content-length') || 0, b = await r.arrayBuffer(); if (b.byteLength < 2e7 || (n && !r.headers.get('content-encoding') && b.byteLength !== n)) return;
-      if (!(await MusEng.kept.put(KEY, b))) return; while (MusEng.info().live) await new Promise(r => setTimeout(r, 5000)); try { w.postMessage({ t: 'ear', buf: b }, [b]); } catch (e) {} } catch (e) {} finally { busy = false; } }
-  W.Hams = { pair, router, above, stir, hook, nearby, begin, note, adjust, step, give, on: () => on, ear: () => ear, KEY };
+  async function bring(w) { if (busy || (W.Phone && (Phone.metered() || Phone.little() || Phone.tight())) || (W.Masaha && Masaha.lean('e'))) return; busy = true;
+    try { await new Promise(r => setTimeout(r, 15000)); while (MusEng.info().live) await new Promise(r => setTimeout(r, 15000)); const { b, kept } = await MusEng.kept.pull(KEY, FILE, SIZE); if (!kept) return; while (MusEng.info().live) await new Promise(r => setTimeout(r, 5000)); try { w.postMessage({ t: 'ear', buf: b }, [b]); } catch (e) {} } catch (e) {} finally { busy = false; } }
+  W.Hams = { pair, router, above, stir, hook, nearby, begin, note, adjust, step, give, again: () => W.TSJX && give(W.TSJX.worker), on: () => on, ear: () => ear, KEY };
 })();

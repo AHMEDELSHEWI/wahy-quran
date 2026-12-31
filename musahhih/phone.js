@@ -76,7 +76,8 @@ const auto=r=>r>(LSg('mus.auto')==='after'?lim()-0.06:lim())?'after':'live';   /
 const little=()=>(navigator.deviceMemory&&navigator.deviceMemory<=2)||Q.get('little')==='1'||wish()==='light';
 // little room in the store: the whole mushaf is not saved by itself; what he opens is saved, and the rest when he asks
 let ROOM=null; (async()=>{ try{ const e=await navigator.storage.estimate(); ROOM=(e.quota-e.usage)/1048576; }catch(e){} try{ const b=+(window.MusahhihLib&&MusahhihLib.free?MusahhihLib.free():-1); if(b>0) ROOM=b/1048576; }catch(e){} })();   // a browser does not say how full the phone is; the app does
-const tight=()=>ROOM!=null&&ROOM<300&&LSg('mus.saveAll')!=='1';
+const leanOf=c=>(LSg('mus.lean')||'').includes(c);   // what he freed himself is not brought back by itself (masaha.js)
+const tight=()=>leanOf('m')||ROOM!=null&&ROOM<300&&LSg('mus.saveAll')!=='1';
 // what one minute of reading asks him to wait once he stops: about 2.4 seconds of listening for each second read (session.js at 0.7 and 1.3: 38 and 136 s a minute), less what was done while he read
 const waitFor=r=>Math.max(5,Math.round((2.4*r-0.95)*60/5)*5);
 const mins=s=>s<50?cnt(s,'ثانية','ثانيتين','ثوانٍ','ثانية'):s<75?'دقيقة':s<100?'دقيقة ونصف':cnt(Math.round(s/60),'دقيقة','دقيقتين','دقائق','دقيقة');
@@ -94,7 +95,7 @@ async function before(){ const m=choose(); if(wish()==='auto') LSs('mus.auto',m=
 function setMode(m){ LSs('mus.mode',m==='auto'?null:m); draw(); }
 // the engine could not be had or could not run: why, what is left to him, and what he can do
 const old=()=>typeof WebAssembly!=='object'||!simd()||Q.get('nosimd')==='1';
-async function failed(net){ const why=net?'لم يكتمل تنزيل محرّك السماع. حجمه ٢٣ ميغابايت، ويُنزَّل مرة واحدة.':old()?'متصفح هاتفك أقدم من أن يشغّل محرّك السماع. حدِّث «كروم» و«عارض الويب في النظام» من متجر التطبيقات، ثم افتح البرنامج مرة أخرى.':'لم تكفِ ذاكرة الهاتف لتشغيل محرّك السماع. أغلق التطبيقات الأخرى ثم حاول مرة أخرى.';
+async function failed(net){ const why=net?'لم يكتمل تنزيل محرّك السماع. حجمه ١٦ ميغابايت، ويُنزَّل مرة واحدة.':old()?'متصفح هاتفك أقدم من أن يشغّل محرّك السماع. حدِّث «كروم» و«عارض الويب في النظام» من متجر التطبيقات، ثم افتح البرنامج مرة أخرى.':'لم تكفِ ذاكرة الهاتف لتشغيل محرّك السماع. أغلق التطبيقات الأخرى ثم حاول مرة أخرى.';
   const k=await sheet('لا يعمل التصحيح الآن',[['السبب',why],['يبقى لك','المصحف كله، وإخفاء النص، وتلاوات القرّاء، وتسجيل صوتك لتقارنه بالشيخ.'],['ما ينقص','لا يخبرك البرنامج بخطأ التلاوة، فاعرضها على شيخ.']],[['again','حاول مرة أخرى'],['light','سجِّل بلا تصحيح']]);
   if(k==='light') light(''); return k==='again'; }
 // a phone whose memory runs out closes the whole page while the engine is being opened (seen Dec 24, Android 12 with 2 GB): the page would open it again by
@@ -107,15 +108,15 @@ async function fellOk(){ if(!FELL) return true; const k=await sheet('أغلق ا
 const metered=()=>{ const c=navigator.connection; return Q.get('cell')==='1'||!!(c&&(c.saveData||c.type==='cellular')); };
 async function later(has){ if(old()||wish()==='light') return 'wait'; const h=await has('model-int8')||await has('model'); return h?(little()||FELL?'lazy':''):metered()?'wait':''; }
 async function fetchOk(has){ if(old()||!metered()||await has('model-int8')||await has('model')) return true;
-  const k=await sheet('يحتاج التصحيح إلى تنزيل محرّك السماع',[['الحجم','٢٣ ميغابايت، مرة واحدة. وأنت الآن على بيانات الجوال.'],['بعدها','يعمل التصحيح دون إنترنت.']],[['go','نزّله الآن'],['wait','لاحقًا على شبكة لاسلكية'],['light','سجِّل بلا تصحيح']]); if(k==='light') light(''); return k==='go'; }
+  const k=await sheet('يحتاج التصحيح إلى تنزيل محرّك السماع',[['الحجم','١٦ ميغابايت، مرة واحدة. وأنت الآن على بيانات الجوال.'],['بعدها','يعمل التصحيح دون إنترنت.']],[['go','نزّله الآن'],['wait','لاحقًا على شبكة لاسلكية'],['light','سجِّل بلا تصحيح']]); if(k==='light') light(''); return k==='go'; }
 // the phone's store is full or nearly so: what is saved and what is not is said, and he chooses
-let TOLDF=false; function full(eng){ if(TOLDF) return; TOLDF=true; note(eng?'لا تتسع ذاكرة الهاتف لحفظ محرّك السماع، فسيُنزَّل كل مرة. احذف ما لا تحتاجه ليُحفظ.':'امتلأت ذاكرة الهاتف، فلم تُحفظ بقية صفحات المصحف. ما لم يُحفظ يُفتح بالإنترنت.',9000); }
+let TOLDF=false; function full(eng){ if(TOLDF) return; TOLDF=true; note(eng==='prog'?'لا تتسع ذاكرة الهاتف لحفظ البرنامج، فلا يفتح دون إنترنت. أفرغ فيها نحو ٣٥ ميغابايت، ثم افتحه من جديد.':eng?'لا تتسع ذاكرة الهاتف لحفظ محرّك السماع، فسيُنزَّل كل مرة. احذف ما لا تحتاجه ليُحفظ.':'امتلأت ذاكرة الهاتف، فلم تُحفظ بقية صفحات المصحف. ما لم يُحفظ يُفتح بالإنترنت.',9000); }
 // known beforehand only in the app: the whole mushaf (about 50 MB) is not put on a nearly full phone without asking
-function askRoom(){ if(!tight()||LSg('mus.saveAll')) return; clearTimeout(stripT); strip('<span class="pht">المساحة الباقية في هاتفك قليلة. أأحفظ المصحف كله للعمل دون إنترنت؟ يحتاج نحو ٥٠ ميغابايت.</span><div class="phbtn"><button class="go phmain" data-r="1">احفظه كله</button><button class="go" data-r="0">ما أفتحه فقط</button></div>');
+function askRoom(){ if(!tight()||leanOf('m')||LSg('mus.saveAll')) return; clearTimeout(stripT); strip('<span class="pht">المساحة الباقية في هاتفك قليلة. أأحفظ المصحف كله للعمل دون إنترنت؟ يحتاج نحو ٥٠ ميغابايت.</span><div class="phbtn"><button class="go phmain" data-r="1">احفظه كله</button><button class="go" data-r="0">ما أفتحه فقط</button></div>');
   W.onclick=e=>{ const b=e.target.closest('[data-r]'); if(!b) return; LSs('mus.saveAll',b.dataset.r); strip(''); W.onclick=null; }; }
 setTimeout(()=>{ if(!(window.MusEng&&MusEng.info().live)) askRoom(); },12000);
 // a phone short of memory or of room keeps the program's large files pressed (sw.js): less room, and a moment more when one is opened
-setTimeout(()=>{ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(c&&(little()||ROOM!=null&&ROOM<600)) c.postMessage({t:'pack'}); },20000);
+setTimeout(()=>{ const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(c&&(little()||leanOf('m')||ROOM!=null&&ROOM<600)) c.postMessage({t:'pack'}); },20000);
 // two engines: only a phone with room and speed to spare
 const strong=()=>Q.get('ear2')?Q.get('ear2')==='1':(navigator.hardwareConcurrency||0)>=6&&(navigator.deviceMemory||0)>=8&&RATE>0&&RATE<0.3;
 // he reads faster than the phone follows: said once

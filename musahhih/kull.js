@@ -69,7 +69,7 @@ function draw(){ const d=$('kuD'); if(!d) return; let h=''; const set=x=>{ if(x!
      +'<div class="kb">'+(held?btn('go','متابعة','p'):btn('pz','إيقاف مؤقت'))+btn('off',sure?'نعم، ألغِ الباقي':'إلغاء',sure?'r':'')+'</div>'; set(h); return; }
   const left=P.map(s=>Math.max(0,s.z-(s.b||0))), need=left.reduce((s,x,g)=>s+(off.has(g)?0:x),0), room=I.free-(I.keep||0), all=off.size<P.length&&P.every((s,g)=>off.has(g)||left[g]<5e6), miss=APP?GONE(I):'';
   h=P.map((s,g)=>'<label class="kr"><input type="checkbox" data-g="'+g+'"'+(off.has(g)?'':' checked')+'><span class="n">'+NAMES[g]+'<small>'+(g===0?AR(s.n)+' مصحفًا':g===ED?'للمقارنة وأهل الاختصاص':g===2?cnt(s.n,2)+' كاملة':cnt(s.n,g))+'</small></span><span class="z">'+(left[g]<5e6&&s.b?'✓ محفوظة':GB(s.b?left[g]:s.z))+'</span></label>').join('')
-   +'<div class="ks"><b>المطلوب '+GB(need)+'</b>، والفارغ في الهاتف '+(I.free>=0?GB(I.free):'غير معروف')+'.</div>'
+   +'<div class="ks kn">هذا كله اختياري، والبرنامج يعمل كاملًا دونه.</div><div class="ks"><b>المطلوب '+GB(need)+'</b>، والفارغ في الهاتف '+(I.free>=0?GB(I.free):'غير معروف')+'.</div>'
    +(I.free>=0&&need>room?'<div class="kw">لا تتسع المساحة للكل. يبدأ التنزيل بهذا الترتيب، ويقف حين لا يبقى في الهاتف إلا غيغابايت واحد. ولك أن تلغي تحديد ما لا تريد.</div>':'')
    +(off.has(2)?'':'<div class="kn">'+Fawaid.NOFULL+'</div>')+(err?'<div class="kw">'+err+'</div>':'')
    +miss+(APP?'<div class="kb">'+(all&&!need&&!miss?'<button type="button" disabled>كل شيء محفوظ على هاتفك</button>':btn('start','ابدأ التنزيل بشبكة واي فاي','p'))+'</div><div class="kn" style="margin-top:8px">يستمر وحده بعد إغلاق البرنامج، ويُستأنف إذا انقطعت الشبكة أو أُعيد تشغيل الهاتف.</div>'
@@ -89,4 +89,4 @@ function wipe(){ if(APP) try{ B.allWaqf(true); }catch(e){} rw=['',0]; }
 document.addEventListener('click',async e=>{ const b=e.target.closest&&e.target.closest('[data-kdel]'); if(b&&await Ask('هل تريد حذف كل كتب المكتبة الوقفية المحفوظة من جهازك؟',{yes:'نعم، احذفها',red:1})) { wipe(); b.closest('.it').remove(); } });
 if(/[?&]kull=1/.test(location.search)){ const t=setInterval(()=>{ if(!window.LibPlan||!window.Fawaid||!window.Waqf||!$('dmD')) return; clearInterval(t); open(); },250); }
 else if(APP&&get().on) setTimeout(()=>{ const I=info(); if(!I.on&&I.gone&&window.LibPlan&&window.Fawaid&&window.Waqf) again(); if(I.on&&I.st!=='idle'&&I.st!=='paused') extra(); },25000);
-return {APP,open,row,wipe,plan,_:{info,P:()=>P,again,lost}}; })();
+return {APP,saved:async()=>{ if(!P) P=await plan(); have(); return {rec:P[2].b||0,books:P.reduce((t,s,g)=>t+(g===2?0:s.b||0),0)+tay().b}; },open,row,wipe,plan,_:{info,P:()=>P,again,lost}}; })();

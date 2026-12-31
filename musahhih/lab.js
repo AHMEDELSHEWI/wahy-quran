@@ -11,6 +11,7 @@ async function get(name,store,k){ try{ const db=await idb(name,store); return aw
 async function put(name,store,k,v){ try{ const db=await idb(name,store); await new Promise(r=>{ const t=db.transaction(store,'readwrite'); t.objectStore(store).put(v,k); t.oncomplete=()=>{ db.close(); r(); }; t.onerror=()=>r(); }); }catch(e){} }
 // ---- model workers
 async function workers(n,kind){ let m=kind==='fp32'?await get('musahhih','f','model-fp32'):(await get('musahhih','f','model-int8')||await get('musahhih','f','model'));
+  if(m&&!(m instanceof ArrayBuffer)) m=null;   // the program keeps it pressed since Dec 31
   if(!m){ st('تنزيل النموذج'); m=await (await fetch('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-'+(kind||'int8')+'.onnx')).arrayBuffer(); if(kind==='fp32') await put('mus-lab','a','fp32',m); }
   const ob=new URL('ort/',document.baseURI).href;
   for(let i=0;i<n;i++){ const w=new Worker('infer-worker.js?v=2'), pend=new Map(); let seq=0;
