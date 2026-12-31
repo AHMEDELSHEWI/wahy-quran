@@ -1,0 +1,45 @@
+04:11:12 android 16 versionName=134.0.6998.135 MemTotal:        4008620 kB
+04:11:14 Performing Streamed Install
+Success
+04:11:49 opened 6837 Chrome/134 app 41 mem 4 411x841@2.625 sw static-v1
+04:12:03 page 46
+04:12:03 === download
+04:12:07 {"p":46,"v":"imgriw","r":"shuba","seen":false,"w":0,"tay":"","load":"جارٍ إحضار الصفحة…","miss":"","bar":"مصحف التيسير (قراءة عاصم (شعبة وحفص)) يُنزَّل الآن من موقع ناشره (٨١ ميغابايت)…. تظهر صفحته هنا وحدها عند اكتماله، وإلى ذلك الحين تُعرض صفحة مصحف الشيخ ضمرة.\nإل","renders":3,"gap":2300,"calls":2,"c":[[46,449,"null"],[46,439,"null"]]}
+04:16:47 saved after -1
+04:17:47 shown -1
+04:17:47 --- download 343.7 s {"p":46,"v":"imgriw","r":"shuba","seen":true,"w":3200,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":3,"gap":333,"calls":2,"c":[[46,449,"null"],[46,439,"null"]]} mem github.ahmedelshewi.musahhih 247, 0 516 logs 
+04:17:48 total 0
+04:17:48 === turns-slow
+04:18:18 turn -1
+04:18:49 turn -1
+04:19:20 turn -1
+04:19:51 turn -1
+04:20:22 turn -1
+04:20:53 turn -1
+04:20:54 --- turns-slow 186.4 s {"p":52,"v":"imgriw","r":"shuba","seen":true,"w":3208,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":9,"gap":333,"calls":2,"c":[[46,449,"null"],[46,439,"null"]]} mem github.ahmedelshewi.musahhih 247, 0 710 logs 
+04:20:55 === ahead
+04:21:59 next -1
+04:23:02 next -1
+04:24:06 next -1
+04:25:10 next -1
+04:26:13 next -1
+04:27:17 next -1
+04:28:21 next -1
+04:29:24 next -1
+04:29:24 --- ahead 509.7 s {"p":60,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":17,"gap":333,"calls":2,"c":[[46,449,"null"],[46,439,"null"]]} mem github.ahmedelshewi.musahhih 248, 0 708 logs 
+04:29:25 === black
+04:30:26 20:The source image cannot be decoded.  46:The source image cannot be decoded.  47:The source image cannot be decoded.  48:The source image cannot be decoded.  49:The source image cannot be decoded.  50:The source image cannot be decoded.  77:The source image cannot be decoded.  100:The source image cannot be decoded.  131:The source image cannot be decoded.  156:The source image cannot be decoded.  157:The source image cannot be decoded.  187:The source image cannot be decoded.  201:The source image cannot be decoded.  249:The source image cannot be decoded.  293:The source image cannot be decoded.  302:The source image cannot be decoded.  350:The source image cannot be decoded.  377:The source image cannot be decoded.  418:The source image cannot be decoded.  453:The source image cannot be decoded.
+04:30:26 --- black 61.3 s {"p":60,"v":"imgriw","r":"shuba","seen":true,"w":3196,"tay":"","load":"","miss":"","bar":"لم يكتمل تنزيل مصحف التيسير (قراءة عاصم (شعبة وحفص)): موقع الناشر أرسل صفحة تحقُّق بدل ملف المصحف. تُعرض الآن صفحة مصحف الشيخ ضمرة.\nأعد المحاولة\nاختر الملف من ج","renders":19,"gap":250,"calls":22,"c":[[293,2,"null"],[302,2,"null"],[350,2,"null"],[377,2,"null"],[418,2,"null"],[453,2,"null"]]} mem github.ahmedelshewi.musahhih 249, 0 610 logs 
+04:30:27 crash 
+04:30:27 lmk 12-31 04:16:10.239     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-31 04:16:10.242     0     0 I init    : starting service 'exec 22 (/system/bin/lmkd --reinit)'...
+12-31 04:16:10.254     0     0 I init    : ... started service 'exec 22 (/system/bin/lmkd --reinit)' has pid 5527
+12-31 04:16:10.029   232   232 I lowmemorykiller: lmkd data connection established
+12-31 04:16:10.065   232   232 I lowmemorykiller: Wakeup counter is reset from 35 to 0
+12-31 04:16:10.065   232   232 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 04:16:10.065   232   232 I lowmemorykiller: Properties reinitilized
+12-31 04:16:10.065  5527  5527 I lowmemorykiller: lmkd updated properties successfully
+12-31 04:16:10.065   232   232 I lowmemorykiller: lmkd data connection dropped
+12-31 04:16:10.065   232   232 I lowmemorykiller: closing lmkd data connection
+12-31 04:16:10.305     0     0 I init    : Service 'exec 22 (/system/bin/lmkd --reinit)' (pid 5527) exited with status 0 oneshot service took 0.058000 seconds in background
+12-31 04:16:10.309     0     0 I init    : Sending SIGKILL to service 'exec 22 (/system/bin/lmkd --reinit)' (pid 5527) process group...
