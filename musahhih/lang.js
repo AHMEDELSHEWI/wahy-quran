@@ -5,7 +5,7 @@
    Never translated here: the Quran, a hadith, a bayt, a tafsir. The meanings of the Quran come from QuranEnc.com as published, asked for by the device itself. */
 (function(){
 'use strict';
-const V=2, D=document, W=window, ls=localStorage; let CODE='ar'; try{ CODE=ls.getItem('mus.lang')||'ar'; }catch(e){}
+const V=3, D=document, W=window, ls=localStorage; let CODE='ar'; try{ CODE=ls.getItem('mus.lang')||'ar'; }catch(e){}
 const FOREIGN=CODE!=='ar', AR=/[\u0621-\u064A\u0671-\u06D3]/, DG=/[٠-٩٫٬٪]/;
 const file=c=>fetch('data/lang/'+c+'.json?v='+V).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
 let M={dir:'ltr'}, LTR=true, ready=false;
@@ -14,11 +14,14 @@ const maps=[], tpls=[], miss=W.__miss=new Set(), memo=new Map();
 /* ---------- words ---------- */
 const nrm=s=>s.replace(/[\s\u00A0]+/g,' ').trim();
 const digits=s=>{ const z=M.zero||48; return s.replace(/[٠-٩]/g,c=>String.fromCharCode(c.charCodeAt(0)-1632+z)).replace(/٫/g,'.').replace(/٬/g,',').replace(/٪/g,'%'); };
-const punct=s=>LTR?s.replace(/،/g,',').replace(/؛/g,';').replace(/؟/g,'?'):s;
+const own=s=>M.zero&&s?s.replace(/(^|[^A-Za-z0-9.])([0-9]+)(?![A-Za-z])/g,(m,a,b)=>a+b.replace(/[0-9]/g,c=>String.fromCharCode(+c+M.zero))):s;
+const punct=s=>LTR?(P=>s.replace(/،\s*/g,m=>P[0]+(M.sp===0?'':m.slice(1))).replace(/؛\s*/g,m=>P[1]+(M.sp===0?'':m.slice(1))).replace(/؟/g,P[2]))(M.pu||[',',';','?']):s;
+const MONTH=/^\{\} (يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر|المحرم|محرم|صفر|ربيع الأول|ربيع الآخر|جمادى الأولى|جمادى الآخرة|رجب|شعبان|رمضان|شوال|ذو القعدة|ذو الحجة) \{\}/;
 const iso=s=>AR.test(s)&&LTR?'\u2068'+s+'\u2069':s;
 const letters=s=>(s.match(/[\u0621-\u064A]/g)||[]).length;
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-function addLang(j){ const ex=new Map(), T=[], ix=new Map(), fr=new Map();
+const NM=new Map();
+function addLang(j){ for(const k in j.s||{}) if(!NM.has(k)) NM.set(k,j.s[k]); const ex=new Map(), T=[], ix=new Map(), fr=new Map();
   for(const k in j.d){ if(!k.includes('{}')){ ex.set(k,j.d[k]); continue; } const lit=k.split('{}'); T.push({k,v:j.d[k],w:[...new Set(k.replace(/\{\}/g,' \u0000 ').split(' ').filter((x,i,a)=>AR.test(x)&&a[i-1]!=='\u0000\u0000'))],n:letters(k),lit}); }
   /* a word that touches a hole is no whole word in the text, so it cannot lead to its template */
   for(const t of T){ t.w=t.k.split(' ').filter(x=>AR.test(x)&&!x.includes('{}')); for(const w of new Set(t.w)) fr.set(w,(fr.get(w)||0)+1); }
@@ -26,16 +29,16 @@ function addLang(j){ const ex=new Map(), T=[], ix=new Map(), fr=new Map();
   maps.push(ex); tpls.push({ix,loose}); }
 function rx(t){ if(t.r) return t.r; const p=t.lit; let s='^'+esc(p[0].replace(/ $/,'')); t.q=[];
   for(let i=1;i<p.length;i++){ const L=/ $/.test(p[i-1]), R=/^ /.test(p[i]), next=esc(p[i].replace(/^ /,'').replace(/ $/,'')); t.q.push(/«$/.test(p[i-1])&&/^»/.test(p[i]));
-    const G=i===p.length-1&&!p[i]?'(.*)':'(.*?)';
+    const G=MONTH.test(t.k)?'([0-9٠-٩]+)':i===p.length-1&&!p[i]?'(.*)':'(.*?)';
     if(L&&R) s+='(?: '+G+')? '+next; else if(L) s+='(?: '+G+')?'+next; else if(R) s+=(i===1&&!p[0]?'(?:'+G+' )?':G+' ')+next; else s+=G+next; }
   return t.r=new RegExp(s+'$'); }
 function exact(s){ for(const m of maps){ const v=m.get(s); if(v!==undefined) return v; } return null; }
 function bare(s){ // the same words between other marks: «، الوجه:» finds «الوجه»
   const m=/^([^\u0621-\u06D3«(0-9٠-٩]*)([\s\S]*?)([^\u0621-\u06D3\u064B-\u0652»)0-9٠-٩٪]*)$/.exec(s); if(!m||(!m[1]&&!m[3])||!m[2]) return null; const v=exact(m[2]); return v===null?null:punct(m[1])+v+punct(m[3]); }
-function fill(t,g,d){ if(t.n<4&&!g.some(x=>x&&x.trim())) return null; let bad=0; const out=g.map((x,i)=>{ x=x===undefined?'':x.trim(); if(!x) return ''; if(!AR.test(x)) return digits(punct(x)); if(t.q[i]) return iso(x); const v=T(x,d+1); if(v!==null) return v; if(/^«[^«»]*»$/.test(x)) return iso(x); bad+=x.length; return iso(x); });
+function fill(t,g,d){ if(t.k==='{} من {}'&&!(g[0]&&g[0].trim())) return null; if(t.n<4&&!g.some(x=>x&&x.trim())) return null; let bad=0; const out=g.map((x,i)=>{ x=x===undefined?'':x.trim(); if(!x) return ''; if(!AR.test(x)) return digits(punct(x)); if(t.q[i]) return iso(x); const v=/سورة $/.test(t.lit[i])&&NM.get(x)||T(x,d+1); if(v!==null) return v; if(/^«[^«»]*»$/.test(x)) return iso(x); bad+=x.length; return iso(x); });
   if(bad&&(t.n<14||bad>70)) return null; if(t.n<6&&!t.q.some(x=>x)&&!g.some(x=>x&&/[0-9٠-٩]/.test(x))&&g.some(x=>x&&x.trim().split(' ').length>4)) return null;
-  let n=0; const s=t.v.replace(/\{(\d?)\}/g,(m,k,at)=>{ const v=out[k===''?n++:+k]; if(!v) return ''; return LTR&&M.sp!==0?(/[\p{L}\p{N}}]$/u.test(t.v.slice(0,at))&&/^[\p{L}\p{N}]/u.test(v)?' ':'')+v+(/^[\p{L}\p{N}]/u.test(t.v.slice(at+m.length))&&/[\p{L}\p{N}]$/u.test(v)?' ':''):v; });
-  return low((LTR?s.replace(/(\p{Ll})\((?=[\p{L}\p{N}\u2068])/gu,'$1 ('):s).replace(/ {2,}/g,' ').replace(/ ([,.;:])(?= |$)/g,'$1').replace(/[,;]([.;])/g,'$1').trim()); }
+  let n=0; const s=t.v.replace(/\{(\d?)\}/g,(m,k,at)=>{ const v=out[k===''?n++:+k]; if(!v) return ''; return LTR&&M.sp!==0?(/[\p{L}\p{M}\p{N}}]$/u.test(t.v.slice(0,at))&&/^[\p{L}\p{M}\p{N}]/u.test(v)?' ':'')+v+(/^[\p{L}\p{M}\p{N}]/u.test(t.v.slice(at+m.length))&&/[\p{L}\p{M}\p{N}]$/u.test(v)?' ':''):v; });
+  return low((LTR?s.replace(/(\p{Ll})\((?=[\p{L}\p{M}\p{N}\u2068])/gu,'$1 ('):s).replace(/ {2,}/g,' ').replace(/ ([,.;:])(?= |$)/g,'$1').replace(/[,;]([.;])/g,'$1').trim()); }
 const low=s=>CODE==='en'?s.replace(/([a-z,;] )(The|In|On|Of|With|From|A|An) (?=[a-z])/g,(m,a,b)=>a+b.toLowerCase()+' '):s;
 function template(s,d){ const words=s.split(' '); if(words.length>80) return null;
   for(const L of tpls){ const c=new Set(L.loose); for(const w of words){ const a=L.ix.get(w); if(a) a.forEach(t=>c.add(t)); }
@@ -51,8 +54,9 @@ function split(s,d,SEP,all){ // several known pieces in one line: «البقرة
   if(!ok||all&&no||(no&&(ok<no||s.split(' ').length>26))) return null; return out; }
 function one(s,d){ if(!AR.test(s)) return digits(punct(s)); let v=exact(s); if(v===null) v=bare(s); if(v===null&&d<6) v=template(s,d);
   if(v===null){ const m=/^([،؛:—·]\s*)([\s\S]+)$/.exec(s), x=m&&one(m[2],d+1); if(x) v=punct(m[1])+x; }
+  if(v===null&&d<5){ const m=/^([\s\S]*[^.،:؛…])([.،:؛…]+)$/.exec(s), x=m&&one(m[1],d+1); if(x) v=x+punct(m[2]); }
   if(v===null&&/^و[\u0621-\u064A]{3}/.test(s)){ const x=exact(s.slice(1)); if(x!==null) v=(M.and||'and')+' '+x; }
-  if(v===null){ const m=/^([0-9٠-٩٫.\/]+[.)]?) (.+)$/.exec(s)||/^(.+?) ([0-9٠-٩٫.\/:]+)$/.exec(s); if(m){ const k=AR.test(m[1])?1:2, x=one(m[k],d+1); if(x!==null) v=k===2?digits(m[1])+' '+x:x+' '+digits(m[2]); } }
+  if(v===null){ const m=/^([0-9٠-٩٫.\/]+[.)]?) (.+)$/.exec(s)||/^(.+?) ([0-9٠-٩٫.\/:]+)$/.exec(s); if(m){ const k=AR.test(m[1])?1:2, x=NM.get(m[k])||one(m[k],d+1); if(x!==null) v=k===2?digits(m[1])+' '+x:x+' '+digits(m[2]); } }
   return v; }
 function T(s,d){ d=d||0; if(!AR.test(s)) return digits(punct(s)); const c=memo.get(s); if(c!==undefined) return c; let v=s.length>900?null:one(s,d); if(v===null&&d<4&&s.length<=900) v=parts(s,d); if(d===0||v!==null){ if(memo.size>6000) memo.clear(); memo.set(s,v); } return v; }
 
@@ -64,11 +68,11 @@ const fonts=new Map(); const qFont=e=>{ let v=fonts.get(e); if(v===undefined){ v
 const touched=new Set(), BLOCK=/^(DIV|P|LI|TD|TH|H[1-6]|BUTTON|SUMMARY|LABEL|OPTION|SECTION|FIGCAPTION)$/;
 function text(n){ const s=n.data; if(n.__tr===s) return; if(!AR.test(s)&&!DG.test(s)){ n.__ar=undefined; return; } const p=n.parentElement; if(!p||p.tagName==='TEXTAREA'||p.closest(SKIP)) return;
   const k=nrm(s); if(!k) return; const v=k==='و'?(M.and||'and')+(LTR?' ':''):T(k); if(v===null){ n.__ar=undefined; if(!qFont(p)) miss.add(k); return; } if(v===k||qFont(p)) return;
-  let o=/^\s*/.exec(s)[0]+v+(/\s+$/.exec(s)||[''])[0]; const b=n.previousSibling||(!BLOCK.test(p.tagName)&&p.previousSibling), z=n.nextSibling, tail=x=>!x?'':x.nodeType===3?x.data:x.nodeType===1&&!BLOCK.test(x.tagName)?x.textContent:'';
-  if(LTR){ if(!b&&BLOCK.test(p.tagName)) o=o.replace(/^(\s*)([a-z\u00E0-\u024F\u0400-\u04FF])/,(m,a,c)=>a+c.toLocaleUpperCase(CODE)); if(/[\p{L}\p{N}»)]$/u.test(tail(b))&&/^[\p{L}\p{N}«(\u2068]/u.test(o)) o=' '+o; if(z&&/[\p{L}\p{N}]$/u.test(o)&&/^[\p{L}\p{N}«(]/u.test(tail(z))) o+=' '; }
+  let o=/^\s*/.exec(s)[0]+own(v)+(/\s+$/.exec(s)||[''])[0]; const b=n.previousSibling||(!BLOCK.test(p.tagName)&&p.previousSibling), z=n.nextSibling, tail=x=>!x?'':x.nodeType===3?x.data:x.nodeType===1&&!BLOCK.test(x.tagName)?x.textContent:'';
+  if(LTR){ if(!b&&BLOCK.test(p.tagName)) o=o.replace(/^(\s*)([a-z\u00E0-\u024F\u0400-\u04FF])/,(m,a,c)=>a+c.toLocaleUpperCase(CODE)); if(M.sp!==0&&/[\p{L}\p{M}\p{N}»)]$/u.test(tail(b))&&/^[\p{L}\p{M}\p{N}«(\u2068]/u.test(o)) o=' '+o; if(M.sp!==0&&z&&/[\p{L}\p{M}\p{N}]$/u.test(o)&&/^[\p{L}\p{M}\p{N}«(]/u.test(tail(z))) o+=' '; }
   n.__ar=s; n.__tr=o; n.data=o; touched.add(p); }
 const ATT=['title','aria-label','placeholder','alt','data-say'];
-function attrs(e){ for(const a of ATT){ const s=e.getAttribute(a); if(!s||!(AR.test(s)||DG.test(s))) continue; const k=nrm(s), v=T(k); if(v===null){ miss.add(k); continue; } if(v!==k){ (e.__at=e.__at||{})[a]=s; e.setAttribute(a,v); } } }
+function attrs(e){ for(const a of ATT){ const s=e.getAttribute(a); if(!s||e.__at&&e.__at[a]===s||!(AR.test(s)||DG.test(s))) continue; const k=nrm(s), v=T(k); if(v===null){ miss.add(k); continue; } if(v!==k){ (e.__at=e.__at||{})[a]=own(v); e.setAttribute(a,own(v)); } } }
 function walk(r){ if(r.nodeType===3){ text(r); return; } if(r.nodeType!==1&&r.nodeType!==9&&r.nodeType!==11) return; if(r.nodeType===1){ if(r.closest(SKIP)) return; attrs(r); }
   const w=D.createTreeWalker(r,5,{acceptNode:n=>n.nodeType===1&&n.matches('script,style,canvas,svg,#page,.lines,[data-nolang]')?2:1}), L=[]; let n; while(n=w.nextNode()) L.push(n); for(n of L) n.nodeType===3?text(n):attrs(n); if(r.nodeType===1&&LTR) fresh.add(r); }
 /* the direction: the page of the mushaf, its slider and the bars stay as they are; the windows of a language written from the left are laid from the left, and every
@@ -82,12 +86,12 @@ function lay(){ raf=0; fonts.clear(); if(LTR){ for(const r of fresh){ if(!r.isCo
 /* the settings stand whole on one screen, whatever the length of the words */
 function whole(){ const T=D.getElementById('toolsD'), h=D.getElementById('tHome'), m=D.getElementById('musD'); for(const [d,L] of [[T,T&&T.classList.contains('thome')&&h?[h]:null],[m,m&&m.querySelector('details[open]')?null:m?[...m.children]:null]]){ if(!d||!L||!d.open) continue; L.forEach(x=>x.style.zoom=''); for(let z=.97;d.scrollHeight>d.clientHeight+1&&z>.66;z-=.03) L.forEach(x=>x.style.zoom=z); } }
 /* a longer word in a button or a heading made for a short Arabic one: a little smaller, until it stands inside */
-function fit(e){ const b=e.closest('button,.tgt,h3,th,.chip,summary,label')||e; if(!b.clientWidth){ hid.add(e); return; } const over=()=>{ if(b.scrollWidth>b.clientWidth+1||e!==b&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline') return true; if(e===b) return false; const x=e.getBoundingClientRect(), y=b.getBoundingClientRect(); return x.width>0&&(x.left<y.left-.5||x.right>y.right+.5); }; b.style.removeProperty('font-size'); if(e!==b) e.style.removeProperty('font-size'); const F=parseFloat(getComputedStyle(e).fontSize); if(!over()) return;
-  const f0=parseFloat(getComputedStyle(b).fontSize); for(let k=.96;k>.64&&over();k-=.04){ b.style.setProperty('font-size',Math.max(9.5,f0*k)+'px','important'); if(e!==b) e.style.setProperty('font-size',Math.max(9.5,F*k)+'px','important'); } if(over()&&getComputedStyle(b).whiteSpace!=='normal') b.style.setProperty('white-space','normal','important'); }
+function fit(e){ const b=e.closest('button,.tgt,h3,th,.chip,summary,label')||e; if(!b.clientWidth){ hid.add(e); return; } const R=D.createRange(), round=b.tagName==='BUTTON'&&/%/.test(getComputedStyle(b).borderRadius)&&b.clientWidth<120; const over=()=>{ if(b.scrollWidth>b.clientWidth+1||e!==b&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline') return true; if(e===b&&b.tagName!=='BUTTON') return false; R.selectNodeContents(e); const x=R.getBoundingClientRect(), y=b.getBoundingClientRect(), pad=round?y.width*.07:2; return x.width>0&&(x.left<y.left+pad||x.right>y.right-pad||round&&(x.bottom>y.bottom-y.height*.1)); }; for(const x of [b,e]) for(const q of ['font-size','overflow-wrap']) x.style.removeProperty(q); const F=parseFloat(getComputedStyle(e).fontSize); if(!over()) return;
+  const f0=parseFloat(getComputedStyle(b).fontSize); for(let k=.96;k>.64&&over();k-=.04){ b.style.setProperty('font-size',Math.max(9.5,f0*k)+'px','important'); if(e!==b) e.style.setProperty('font-size',Math.max(9.5,F*k)+'px','important'); } if(over()&&!b.closest('.dock')&&/\p{L}{2,}\S*\s+\S*\p{L}{2,}/u.test(e.textContent)) for(const x of [b,e]) if(getComputedStyle(x).whiteSpace!=='normal') x.style.setProperty('white-space','normal','important'); if(over()&&b.tagName==='BUTTON'&&!round) b.style.setProperty('padding-inline','1px','important'); for(let z=9;z>=8&&over();z-=.5) for(const x of [b,e]) if(parseFloat(getComputedStyle(x).fontSize)>z) x.style.setProperty('font-size',z+'px','important'); if(over()) e.style.setProperty('overflow-wrap','anywhere','important'); }
 function later(){ if(!raf) raf=requestAnimationFrame(lay); }
-const css=()=>{ const s=D.createElement('style'); s.textContent='body,button,select,input{font-family:Roboto,"Segoe UI",system-ui,'+(M.font?M.font+',':'')+'"Noto Naskh Arabic",sans-serif}'
+const css=()=>{ const s=D.createElement('style'); s.textContent='body,button,select,input{font-family:Roboto,"Segoe UI",system-ui,'+(M.font?M.font+',':'')+'"Noto Naskh Arabic",sans-serif}'+(M.mfont?'.lxm .t{font-family:'+M.mfont+';line-height:2.1}':'')
   +(LTR?'dialog,.gbub,.lxw,#gbody{direction:ltr;text-align:start}:is(dialog,.gbub,.lxw) :is(.lxr,.mq){direction:rtl!important;unicode-bidi:isolate!important}:is(dialog,.gbub,.lxw) :is(div,p,li,td,th,h1,h2,h3,h4,summary,figcaption,button,label){unicode-bidi:plaintext}:is(dialog,.gbub) :is(p,li,td,th,div)[style*="text-align:right"]{text-align:start!important}':'')
-  +'#tdbL .tri{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}#tdbL .tri button{line-height:1.25!important}#toolsD .tgt{min-height:62px!important;font-size:12px!important;line-height:1.18!important;gap:3px!important}#tHome .tgt span:last-child{overflow-wrap:normal!important;hyphens:auto}.lxm{border:1px solid #cfe3d8;border-radius:12px;background:#f7fbf9;padding:10px 12px;margin:8px 0 10px;text-align:start;line-height:1.6}.lxm .t{font-size:17px;color:#16231d}.lxm .f{font-size:13.5px;color:#4d5a53;margin-top:6px;white-space:pre-line}.lxm .s{font-size:12.5px;color:#5d6b64;margin-top:6px}.lxm .s a{color:#0f6b4f}.lxm button{font-size:14px;min-height:36px;padding:2px 12px;margin-top:8px}'; D.head.append(s); };
+  +'[class*=oast],#micSay{unicode-bidi:plaintext}'+(LTR?'button.rjb::before,#wqBack::before,#fthM .top [data-f=home]::before,#mbZ .ptT [data-a=back]::before{transform:scaleX(-1)}':'')+'#tdbL .tri{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}#tdbL .tri button{line-height:1.25!important}#jdW,#jdW *,.adt,.adt *{unicode-bidi:plaintext}#toolsD .tgt{min-height:62px!important;font-size:12px!important;line-height:1.18!important;gap:3px!important}#tHome .tgt span:last-child{overflow-wrap:normal!important;hyphens:auto}.lxm{border:1px solid #cfe3d8;border-radius:12px;background:#f7fbf9;padding:10px 12px;margin:8px 0 10px;text-align:start;line-height:1.6}.lxm .t{font-size:17px;color:#16231d}.lxm .f{font-size:13.5px;color:#4d5a53;margin-top:6px;white-space:pre-line}.lxm .s{font-size:12.5px;color:#5d6b64;margin-top:6px}.lxm .s a{color:#0f6b4f}.lxm button{font-size:14px;min-height:36px;padding:2px 12px;margin-top:8px}'; D.head.append(s); };
 /* the program reads back a few of its own words from the screen: it is given the Arabic it wrote */
 function readBack(){ const N=Node.prototype, tc=Object.getOwnPropertyDescriptor(N,'textContent'), it=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'innerText'), g=tc.get;
   const orig=e=>{ if(e.nodeType===3) return e.__ar!==undefined&&e.data===e.__tr?e.__ar:e.data; if(e.nodeType!==1&&e.nodeType!==11) return g.call(e); const c=e.firstChild; if(!c) return ''; if(c===e.lastChild&&c.nodeType===3) return orig(c); let s='', n; const w=D.createTreeWalker(e,4); while(n=w.nextNode()) s+=orig(n); return s; };
@@ -104,7 +108,7 @@ const listed=o=>(o.translations||o.result||[]);
 async function info(){ if(INFO) return INFO; const j=await got(API+'translations/list/'+M.qlang+'/?localization='+M.qlang,7), x=listed(j).find(t=>t.key===M.q); if(!x) throw new Error('no '+M.q);
   try{ const k='mus.langq', w=M.q+' '+x.version, o=ls.getItem(k); if(o&&o!==w){ const c=await caches.open(BOX); for(const r of await c.keys()) if(r.url.includes('/translation/sura/')) await c.delete(r); } ls.setItem(k,w); }catch(e){} return INFO=x; }
 function sura(s){ if(!suras.has(s)) suras.set(s,got(API+'translation/sura/'+M.q+'/'+s).then(j=>{ const m=[]; for(const r of j.result||[]) m[+r.aya]=[r.translation||'',r.footnotes||'']; if(m.length<2) throw new Error('empty'); return m; }).catch(e=>{ suras.delete(s); throw e; })); return suras.get(s); }
-const el=(t,c,x)=>{ const e=D.createElement(t); if(c) e.className=c; if(x!==undefined) e.textContent=x; return e; }, L=s=>{ const v=T(s); return v===null?s:v; };
+const el=(t,c,x)=>{ const e=D.createElement(t); if(c) e.className=c; if(x!==undefined) e.textContent=x; return e; }, L=s=>{ const v=NM.get(s)||T(s); return v===null?s:own(v); };
 function source(b){ const s=el('div','s'); b.append(s); info().then(i=>{ const a=el('a','',i.title); a.href='https://quranenc.com/'+M.qlang+'/browse/'+M.q; a.target='_blank'; a.rel='noopener'; s.append(a,' · QuranEnc.com · '+L('الإصدار')+' '+i.version);
     let k='hafs'; try{ k=RiwX.key(); }catch(e){} if(k!=='hafs') s.append(el('div','',L('هذه المعاني على رواية حفص عن عاصم.'))); }).catch(()=>{ s.textContent='QuranEnc.com'; }); return s; }
 function ayahBox(s,a,more){ const b=el('div','lxm'); b.setAttribute('data-nolang',''); b.dir=M.dir; const t=el('div','t',L('جارٍ الفتح…')); b.append(t);
@@ -131,7 +135,7 @@ function choose(c){ try{ if(c==='ar') ls.removeItem('mus.lang'); else ls.setItem
 
 W.Lang={code:CODE,sheet,choose,page:pageOpen,t:s=>T(nrm(s)),miss:()=>[...miss],get ready(){ return ready; }};
 if(!FOREIGN){ if(W.LANGASK) sheet(); return; }
-Promise.all([file(CODE),CODE==='en'?null:file('en').catch(()=>null)]).then(([j,e])=>{ M=Object.assign({dir:'ltr'},j.meta); LTR=M.dir!=='rtl'; addLang(j); if(e) addLang(e); D.documentElement.classList.add('lx','lx-'+M.dir); css(); readBack(); watch(); walk(D.documentElement); later(); ready=true;
+Promise.all([file(CODE),CODE==='en'?null:file('en').catch(()=>null)]).then(([j,e])=>{ M=Object.assign({dir:'ltr'},j.meta); LTR=M.dir!=='rtl'; addLang(j); if(e) addLang(e); D.documentElement.classList.add('lx','lx-'+M.dir); D.documentElement.lang=CODE; css(); readBack(); watch(); walk(D.documentElement); later(); ready=true;
   setTimeout(()=>dispatchEvent(new Event('resize')),60); for(const ms of [900,2500,6000]) setTimeout(again,ms);
   setTimeout(keep,20000); if(W.LANGASK) sheet();
 }).catch(()=>{ ready=true; });
