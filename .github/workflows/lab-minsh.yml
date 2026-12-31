@@ -1,0 +1,30 @@
+name: lab minsh
+on: { push: { branches: [ lab-minsh ] } }
+permissions: { contents: write }
+concurrency: { group: lab-minsh, cancel-in-progress: true }
+jobs:
+  pre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          mkdir out; P='HafalatMinsh/04-%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D9%81%D9%84%D8%A7%D8%AA/26-%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%D8%A7%D8%A1/%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82/26-9-%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%D8%A7%D8%A1%20%D9%85%D9%86%2078%20%D8%A7%D9%84%D9%89%2089%20%D8%AC%D9%84%D8%B3%D8%A9%20%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9.mp3'
+          for k in download cors; do echo "== $k"; curl -sL -r 0-99 -o /dev/null -D - -H 'Origin: https://ahmedelshewi.github.io' "https://archive.org/$k/$P" | grep -iE '^HTTP|access-control|location|content-(type|range)' ; done | tee out/log.txt; echo -n ${{ github.sha }} > out/sha.txt
+          cd out; mkdir out; mv log.txt sha.txt out/; git init -q -b r .; git config user.name lab; git config user.email noreply@anthropic.com; git add -A; git commit -qm out; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/lab-minsh-pre
+  hear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, matrix: { s: [ 0, 1, 2, 3, 4, 5 ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: |
+          cd lab; mkdir -p out cache; curl -sL --retry 4 -o cache/model-int8.onnx https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx; curl -sL --retry 4 -o cache/spk.onnx https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM/resolve/main/voxceleb_resnet34_LM.onnx; ls -la cache
+          ( while sleep 360; do rm -rf /tmp/sn; mkdir -p /tmp/sn/out; cp out/h.jsonl /tmp/sn/out/; tail -qn 3 out/log?.txt > /tmp/sn/out/log.txt; echo -n ${{ github.sha }}-part > /tmp/sn/out/sha.txt; (cd /tmp/sn; git init -q -b r .; git config user.name lab; git config user.email noreply@anthropic.com; git add -A; git commit -qm part; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/lab-minsh-h${{ matrix.s }}); done ) > /dev/null 2>&1 & Q=$!
+          P=""; for p in 0 1 2 3; do node --max-old-space-size=3500 hear.js ${{ matrix.s }} 6 $p 4 > out/log$p.txt 2>&1 & P="$P $!"; done; wait $P; kill $Q; cat out/log?.txt > out/log.txt; rm out/log?.txt
+      - if: always()
+        run: |
+          cd lab; echo -n ${{ github.sha }} > out/sha.txt; mv out ../out; cd ..; git config user.name lab; git config user.email noreply@anthropic.com
+          git checkout -q --orphan lab-minsh-h${{ matrix.s }}; git rm -rqf --cached . ; git add -f out; git commit -qm out; git push -qf origin lab-minsh-h${{ matrix.s }}

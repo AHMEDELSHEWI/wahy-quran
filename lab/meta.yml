@@ -1,0 +1,15 @@
+name: lab minsh
+on: { push: { branches: [ lab-minsh ] } }
+permissions: { contents: write }
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd lab && mkdir -p out && node meta.mjs Encyclopedia-of-Alminshawi HafalatMinsh Mortal-Alminshawy-Suar MohammedAlminshawiMusshaf-Murattal-mp3-320 MENSHAWYQURANRadio Alminshawi-Quran-Nosoundeffects quran_202609 49-8_20260621 flac-alminshawi-morattal Al-Minchoui_mujawad_FLAC_up-by-muslem Muhammad_Siddiq_Al-Minshawy_a_rare_recording_up-by-muslem Mohamad_Sedeeq_Al_Menshawi-192_Kbps_uP_bY_mUSLEm Menchewi_Mlm_H-Q_uP_bY_mUSLEm Mohammed_Siddiq_Al_Minshawi_Moalem Al-Minshawi-Mojawwad minshawis > out/run.txt 2>&1 || true
+      - run: |
+          cd lab; echo -n ${{ github.sha }} > out/sha.txt; mv out ../out; cd ..; git config user.name lab; git config user.email noreply@anthropic.com
+          git checkout -q --orphan lab-minsh-meta; git rm -rqf --cached . ; git add -f out; git commit -qm out; git push -qf origin lab-minsh-meta

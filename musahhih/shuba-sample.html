@@ -1,0 +1,21 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>نموذج: مصحف المدينة ١٤٠٥ برواية شعبة</title>
+<!-- A test address for the user's judgement (Dec 24 2026), not linked from the program. ?p=303 the page, &mark=1 the changed words in red. -->
+<style>@font-face{font-family:"KFGQPC SHOUBA Uthmanic Script";src:url(fonts/riw/shuba.woff2?v=1) format("woff2")}
+body{margin:0;background:#fff;color:#111;font:17px/1.6 system-ui,"Noto Naskh Arabic",sans-serif}
+.n{background:#fff6dc;border-bottom:1px solid #e3cf95;padding:6px 12px;text-align:center}
+nav{position:sticky;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px;flex-wrap:wrap}
+button,input{font:inherit;min-height:44px;padding:0 14px;border:1px solid #bbb;border-radius:10px;background:#fff;color:#111}input{width:72px;text-align:center;padding:0}
+#v{max-width:760px;margin:auto}#v svg{display:block;width:100%;height:auto}</style></head><body>
+<div class="n">نموذج للتجربة برواية شعبة، لم يراجعه شيخ مُجاز بعد، فلا يُعتمد في التلاوة.</div>
+<div id="v" aria-live="polite">جارٍ التحميل…</div>
+<nav><button id="a">السابقة</button><input id="p" inputmode="numeric" aria-label="رقم الصفحة"><button id="b">التالية</button><button id="m" aria-pressed="false">لوّن ما يخالف حفصًا</button></nav>
+<script src="vec1405.js?v=9"></script><script src="riw1405.js?v=4"></script>
+<script>(async()=>{ const $=i=>document.getElementById(i), q=new URLSearchParams(location.search); let p=Math.min(604,Math.max(1,+q.get('p')||303)), mark=q.get('mark')==='1', turn=0;
+  try{ const [D]=await Promise.all([fetch('data/riw1405/shuba.json?v=3').then(r=>r.json()),document.fonts.load('40px "KFGQPC SHOUBA Uthmanic Script"','بِيُوت')]);
+    // each colour has a drawer of its own, since the drawer keeps the pages it made
+    const mk=c=>Vec1405.make(Riw1405.words(D,{mark:c})), V=[mk('#000'),mk('#b00020')];
+    const show=async()=>{ const t=++turn, o=await V[mark?1:0].page(p); if(t!==turn) return; $('v').innerHTML=o.svg; $('v').firstChild.setAttribute('role','img'); $('v').firstChild.setAttribute('aria-label','صفحة '+p); $('p').value=p; $('m').setAttribute('aria-pressed',mark); $('m').textContent=mark?'كل الكلمات بالأسود':'لوّن ما يخالف حفصًا'; history.replaceState(null,'','?p='+p+(mark?'&mark=1':'')); };
+    const go=n=>{ if(n>=1&&n<=604){ p=n; show(); scrollTo(0,0); } }; $('a').onclick=()=>go(p-1); $('b').onclick=()=>go(p+1); $('m').onclick=()=>{ mark=!mark; show(); };
+    $('p').onchange=()=>go(+$('p').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))||p); await show();
+  }catch(e){ $('v').textContent='تعذّر فتح النموذج: '+e.message; } })();</script></body></html>

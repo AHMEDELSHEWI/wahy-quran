@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>ik all</title><style>body{margin:4px;font:12px monospace}iframe{width:480px;height:150px;border:1px solid #99c;display:block}</style>
+<div id="s"></div><script src="px.js?v=1"></script>
+<script>
+// A test tool, not part of the program: ik-builder.html for several books side by side (?b=jl,zm,ad), the results together as points at the end.
+const B=new URLSearchParams(location.search).get('b').split(','), s=document.getElementById('s'), F={};
+for(const b of B){ const f=document.createElement('iframe'); f.src='ik-builder.html?book='+b; document.body.append(f); F[b]=f; }
+let end=0; const T=setInterval(()=>{ const R={}; let n=0; for(const b of B){ let o='',j=''; try{ const d=F[b].contentDocument; o=d.getElementById('o').textContent; j=d.getElementById('j').textContent; d.scrollingElement.scrollTop=1e6; }catch(e){} if(/\nDONE|\nERR/.test(o)) n++; R[b]={o,j}; }
+  s.textContent=B.map(b=>b+': '+(R[b].o.trim().split('\n').pop()||'').slice(0,90)).join('\n'); s.style.whiteSpace='pre'; if(n===B.length&&!end){ end=1; clearInterval(T); s.textContent+='\nALLDONE'; PX(JSON.stringify(R)); } },1500);
+</script>

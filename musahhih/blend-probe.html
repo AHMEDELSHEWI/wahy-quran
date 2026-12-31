@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>blend probe</title>
+<style>body{margin:0;background:#fff}.pic{position:relative}.pic img{width:100%;display:block}
+.ov{position:absolute;inset:0;pointer-events:none}.ov i{position:absolute;border-radius:4px}
+.ov .lr,.ov .ly{border-radius:0;mix-blend-mode:lighten}.ov .lr{background:#d0101e}.ov .ly{background:#e08a00}</style>
+<div class="pic"><img id="im"><div class="ov">
+<i class="lr" style="left:60%;top:30%;width:6%;height:5%"></i>
+<i class="ly" style="left:30%;top:40%;width:6%;height:5%"></i>
+<i class="lr" style="left:40%;top:55%;width:15%;height:5%"></i>
+</div></div>
+<script>
+const F='مصحف المدينة القديم', ITEM='20260824_20260824_1513', p=+(new URLSearchParams(location.search).get('p')||3);
+const n=String(p+1).padStart(4,'0');
+im.src='https://iiif.archive.org/image/iiif/2/'+encodeURIComponent(ITEM+'/'+F+'_jp2.zip/'+F+'_jp2/'+F+'_'+n+'.jp2')+'/full/1000,/0/default.jpg';
+</script>

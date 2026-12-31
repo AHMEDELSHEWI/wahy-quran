@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>notes stat</title><pre id=o dir=rtl style="font:13px/1.5 sans-serif;columns:3">…</pre><script>
+// A test page, not part of the program: who wrote the «وقفات» of the Quranpedia file, and how many of each. ?c=category
+(async()=>{ const P=new URLSearchParams(location.search), o=document.getElementById('o'); try{ const r=await fetch('https://quranpedia.net/dumps/notes.json.gz'); const b=await r.arrayBuffer(); let t; try{ t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }catch(e){ t=new TextDecoder().decode(b); }
+const j=JSON.parse(t), B={}, A={}, K={}; let n=0; for(const e of j.data||[]) for(const x of e.notes||[]){ const c=x.category&&x.category.id||0; if(P.get('c')&&+P.get('c')!==c) continue; n++; const bk=x.book&&(x.book.name||x.book.title)||'-'; B[bk]=(B[bk]||0)+1; if(bk==='-'){ const a=(x.author||'-').trim(); A[a]=(A[a]||0)+1; } K[c]=(K[c]||0)+1; }
+const top=(M,k)=>Object.entries(M).sort((a,b)=>b[1]-a[1]).slice(0,k).map(x=>x[1]+' '+x[0]).join('\n'); o.textContent='N '+n+'\nCAT '+JSON.stringify(K)+'\nBOOKS '+Object.keys(B).length+'\n'+top(B,45)+'\n\nAUTHORS '+Object.keys(A).length+'\n'+top(A,40)+'\nDONE'; }catch(e){ o.textContent='ERR '+e.message; } })();
+</script>
