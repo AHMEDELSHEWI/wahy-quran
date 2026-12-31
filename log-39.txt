@@ -1,0 +1,6 @@
+husary-warsh:78 423 0.035
+saber-warsh:78 368 0.034
+sufi-hafs:75 212 0.005
+saber-hafs:92 122 0.003
+saber-warsh:87 130 0.018
+sufi-hafs:93 50 0.012

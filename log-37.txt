@@ -1,0 +1,6 @@
+husary-duri:78 413 0.016
+saber-susi:78 252 0.015
+saber-warsh:75 301 0.009
+masarawi-hafs:92 99 0.013
+saber-hafs:87 123 0.007
+saber-warsh:93 89 0.031
