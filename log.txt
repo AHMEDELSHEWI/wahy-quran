@@ -1,0 +1,50 @@
+
+===== hafs after
+  ok   prompted 
+errs {"67:1":[],"67:2":[],"67:3":["y letter «تَرَىٰ» رَ>غَ"]}
+  ok   words the sheikh said and he passed over: not red []
+  ok   67:2 not memorised, 67:3 is [1,3]
+{"t":11240,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":20837,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":21481,"e":"breath","k":1,"g":0.77,"w":3000}
+{"t":28456,"e":"got","ai":5242,"w":5,"ms":1}
+{"t":29555,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2084,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":29556,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":33638,"e":"said","ok":true}
+{"t":34542,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":39657,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":59255,"e":"got","ai":5244,"w":0,"ms":0}
+  ok   never two sounds at once []
+took 65 s
+
+===== hafs wrong
+  ok   prompted 
+  ok   called back 
+  ok   at the same word {"t":38854,"e":"hop","ai":5242,"w":4,"w1":7,"from":5243,"ok":true}
+place track 5244
+errs {"67:1":[],"67:2":[],"67:3":[]}
+reds []
+{"t":10253,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":19843,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":20487,"e":"breath","k":1,"g":0.77,"w":3000}
+{"t":27154,"e":"got","ai":5242,"w":5,"ms":0}
+{"t":28254,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2063,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":28255,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":32334,"e":"said","ok":true}
+{"t":33058,"e":"ME says","k":"67:3","a":3,"b":4}
+{"t":36954,"e":"got","ai":5242,"w":5,"ms":1}
+{"t":38455,"e":"got","ai":5243,"w":3,"ms":1}
+{"t":38754,"e":"got","ai":5242,"w":4,"ms":0}
+{"t":38854,"e":"hop","ai":5242,"w":4,"w1":7,"from":5243,"ok":true}
+{"t":38854,"e":"sound","x":"67:2","t0":6.68,"t1":13}
+{"t":45254,"e":"said","ok":true}
+{"t":45893,"e":"ME says","k":"67:2","a":5,"b":null}
+{"t":53395,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":53854,"e":"got","ai":5243,"w":0,"ms":1}
+{"t":54154,"e":"breath","k":1,"g":1.4,"w":3000}
+{"t":60794,"e":"breath","k":0,"g":0.48,"w":2000}
+{"t":73154,"e":"got","ai":5244,"w":0,"ms":0}
+  ok   never two sounds at once []
+took 77 s
+
+FAILED: 0
