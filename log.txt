@@ -1,0 +1,77 @@
+
+===== hafs after
+  ok   prompted 
+errs {"67:1":[],"67:2":["y insert «أَيُّكُمْ» >ا"],"67:3":["y letter «تَرَىٰ» رَ>غَ"]}
+  ok   words the sheikh said and he passed over: not red []
+  ok   67:2 not memorised, 67:3 is [1,3]
+{"t":10194,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":19776,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":20395,"e":"got","ai":5242,"w":0,"ms":0}
+{"t":20417,"e":"breath","k":1,"g":0.76,"w":3000}
+{"t":26595,"e":"got","ai":5242,"w":5,"ms":0}
+{"t":27995,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2010,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":27995,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":32075,"e":"said","ok":true}
+{"t":33009,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":38196,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":57698,"e":"got","ai":5244,"w":0,"ms":0}
+  ok   never two sounds at once []
+took 61 s
+
+===== hafs wrong
+  ok   prompted 
+  ok   called back 
+  ok   at the same word {"t":36857,"e":"hop","ai":5242,"w":4,"w1":7,"from":5243,"ok":true}
+place track 5244
+errs {"67:1":[],"67:2":[],"67:3":[]}
+reds []
+{"t":9265,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":18833,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":19470,"e":"breath","k":1,"g":0.76,"w":3000}
+{"t":25757,"e":"got","ai":5242,"w":5,"ms":0}
+{"t":26957,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2017,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":26958,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":31037,"e":"said","ok":true}
+{"t":31760,"e":"ME says","k":"67:3","a":3,"b":4}
+{"t":35558,"e":"got","ai":5242,"w":5,"ms":1}
+{"t":36558,"e":"got","ai":5243,"w":3,"ms":1}
+{"t":36757,"e":"got","ai":5242,"w":4,"ms":0}
+{"t":36857,"e":"hop","ai":5242,"w":4,"w1":7,"from":5243,"ok":true}
+{"t":36857,"e":"sound","x":"67:2","t0":6.68,"t1":13}
+{"t":43257,"e":"said","ok":true}
+{"t":43861,"e":"ME says","k":"67:2","a":5,"b":null}
+{"t":47757,"e":"got","ai":5242,"w":8,"ms":1}
+{"t":47790,"e":"breath","k":0,"g":0.52,"w":2000}
+{"t":51394,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":51758,"e":"got","ai":5243,"w":0,"ms":1}
+{"t":52110,"e":"breath","k":1,"g":1.4,"w":3000}
+{"t":58757,"e":"got","ai":5243,"w":6,"ms":0}
+{"t":58790,"e":"breath","k":0,"g":0.52,"w":2000}
+{"t":70957,"e":"got","ai":5244,"w":0,"ms":0}
+  ok   never two sounds at once []
+took 75 s
+
+===== hafs over
+  ok   prompted 
+errs {"67:1":[],"67:2":[],"67:3":[]}
+  ok   what was read under the sheikh: not red []
+{"t":7428,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":17013,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":17653,"e":"got","ai":5242,"w":0,"ms":0}
+{"t":17659,"e":"breath","k":1,"g":0.77,"w":3000}
+{"t":23936,"e":"got","ai":5242,"w":5,"ms":0}
+{"t":25036,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2055,"ok":true,"x":{"t0":9.02,"t1":13}}
+{"t":25037,"e":"sound","x":"67:2","t0":9.02,"t1":13}
+{"t":25569,"e":"ME says","k":"67:2","a":5,"b":null}
+{"t":29097,"e":"said","ok":true}
+{"t":33154,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":33336,"e":"got","ai":5242,"w":10,"ms":0}
+{"t":33640,"e":"got","ai":5243,"w":0,"ms":1}
+{"t":33812,"e":"breath","k":1,"g":1.44,"w":3000}
+{"t":40436,"e":"got","ai":5243,"w":6,"ms":1}
+{"t":40452,"e":"breath","k":0,"g":0.52,"w":2000}
+{"t":52736,"e":"got","ai":5244,"w":0,"ms":0}
+  ok   never two sounds at once []
+took 56 s
+
+FAILED: 0
