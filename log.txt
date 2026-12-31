@@ -1,0 +1,20 @@
+old kept after 1623 shell-v1037
+plan h1798732278932
+new kept after 63 shell-v1038
+  ok   kept mus.fath 
+  ok   kept mus.fb 
+  ok   kept mus.mode 
+  ok   kept mus.ns 
+  ok   kept mus.test 
+  ok   kept mus.testH 
+  ok   kept mus.marks 
+  ok   kept mus.goals 
+  ok   kept mus.hifz 
+  ok   kept mus.page 
+  ok   27 icons, 7 in the first two rows 
+  ok   his choices show in the new screen 
+  ok   his plan opens 
+  ok   his marks 
+  ok   offline copy of the new files 
+errors: none
+FAILED 0
