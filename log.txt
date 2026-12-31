@@ -1,0 +1,17 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+08:40 old shell-v1037 {"view":"imgriw","page":77,"riw":"qalun","src":"tay:TayseerKaloon:77","tay":"1","arch":false,"cap":"مصحف التيسير، رواية قالون عن نافع، من طريق الشاطبية، بقصر المنفصل وصلة ميم الجمع.\nلا يوجد مصحف من التيسير بتوسط المنفصل.","capR":[2,597,382,656],"pic":[2,67,382,597],"wait":"","btn":"قالون | المصحف والرواية: قالون، التيسير","v4":"imgriw"}
+08:42 new version whole after s 0 [false,false,"activated"]
+08:48 shell TypeError: Cannot read properties of null (reading '0')
+    at <anonymous>:1:82
+    at <anonymous>:1:88 in document.documentElement.outerHTML.match(/ui2.js.v=d+/)[0] {"view":"imgvec","page":77,"riw":"qalun","src":"vec:77:0.521","tay":"","arch":false,"cap":null,"capR":null,"pic":[2,6,382,735],"wait":"","btn":"قالون ١٤٠٥ | المصحف والرواية: قالون، ١٤٠٥","v4":"imgvec"}
+08:48 ok   the Madinah mushaf, same riwaya and page 
+08:48 ok   same wajh {"qalun":{"munfasil":"tawassut","silah":"silah"}} qalun-tl
+08:48 ok   nothing of the editions loaded 
+08:48 ok   his own picked file still there 
+08:48 ok   his marks 
+08:48 offline ready 451
+08:50 ok   opens without a connection 
+08:51 ok   the editions open without a connection 
+08:51 errors ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1:0:0"]
+08:51 ALL OK
