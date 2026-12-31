@@ -1,0 +1,29 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+08:24 ===== v595 384x785 ready 1505
+08:29 at rest 2.00 3.00 380.00 729.28
+08:30 ok   v595 touch 1 (buttons) 49 frames 
+08:30 buttons up true
+08:31 ok   v595 pixels above the panel the same 
+08:31 v595 lowest ink of the page to the screen’s end 57 panel 49
+08:31 ok   v595 nothing of the page under the panel 57
+08:31 buttons pRange 326x22, asSl 34x23, وِردي 53x32, أخطائي 53x32, حفص ١٤٠٥ 69x32, fab 32x32, إخفاء 53x32, بحث 53x32, الإعدادات 53x32
+08:32 ok   v595 touch 2 (away) 47 frames 
+08:35 ok   v595 quick touches 192 frames 
+08:36 ok   v595 open the mushaf sheet 73 frames 
+08:37 ok   v595 close the mushaf sheet 42 frames 
+08:39 ok   v595 open settings 73 frames 
+08:40 ok   v595 close settings 42 frames 
+08:41 ok   v595 open search 73 frames 
+08:42 ok   v595 close search 42 frames 
+08:44 ok   v595 hide the text 91 frames 
+08:45 ok   v595 buttons away, hidden 42 frames 
+08:46 ok   v595 touch, hidden 47 frames 
+08:47 ok   v595 text back 90 frames 
+08:48 ok   v595 recitation begins 42 frames 
+08:49 ok   v595 buttons while reciting 42 frames 
+08:50 ok   v595 away while reciting 42 frames 
+08:51 ok   v595 recitation ends 42 frames 
+08:51 ok   v595 at the end as at the start [["2.00 3.00 380.00 729.28",15]]
+08:51 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2106:195)\n    at async enginePull (<anonymous>:2111:13)\n    at async autoModel0 (<anonymous>:2562:204)\n    at async autoModel (<anonymous>:2557:34)"]
+08:51 ALL OK
