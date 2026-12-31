@@ -1,0 +1,9 @@
+ok   qal rest {"page":[2,32,356,491],"out":"0/0","by":{},"scroll":0}
+     qal bars {"panel":63,"row1":26,"info":"","slider":[8,352],"lv":"","two":0,"bad":[]}
+     qal hid-bars {"panel":63,"row1":26,"info":"","slider":[8,352],"lv":"","two":0,"bad":[]}
+ok   qal hid-rest {"page":[2,32,356,491],"out":"0/0","by":{},"scroll":0}
+strip [["fab",8,598,48,638],["hud",259,600,352,636],["hintBtn",56,600,118,636],["fwHl",0,0,0,0]]
+     qal live-bars {"panel":63,"row1":26,"info":"","slider":0,"lv":"","two":0,"bad":[]}
+qal seconds 19.404
+errors: none
+FAILED: 0
