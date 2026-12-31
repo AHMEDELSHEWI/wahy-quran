@@ -1,0 +1,31 @@
+name: tay-lab
+on: { push: { branches: [ lab-tay ] } }
+permissions: { contents: write }
+concurrency: { group: "tay-${{ github.sha }}" }
+jobs:
+  emu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy: { fail-fast: false, matrix: { include: [ {n: e2, a: 34, m: 3072, s: 'emu.js live TayseerKaloon qalun black,turns-slow'} ] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "musahhih\ntay-lab" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          mkdir -p out; which convert >/dev/null || sudo apt-get install -y -q imagemagick >/dev/null 2>&1 || true
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          I=$(sdkmanager --list 2>/dev/null | grep -oE "system-images;android-${{ matrix.a }}(\.[0-9]+)?;(google_apis|google_apis_ps16k|default);x86_64" | sort -u | awk '/;google_apis;/{print 0,$0} /;google_apis_ps16k;/{print 1,$0} /;default;/{print 2,$0}' | sort -k1,1n | head -1 | cut -d' ' -f2); echo "image $I" | tee out/image.txt
+          sdkmanager --install "$I" emulator platform-tools > sdk.log 2>&1 || tail -5 sdk.log
+          echo no | avdmanager create avd -n t -k "$I" -d pixel_6 --force || true; sed -i '/disk.dataPartition.size/d' $ANDROID_AVD_HOME/t.avd/config.ini; echo 'disk.dataPartition.size=8000M' >> $ANDROID_AVD_HOME/t.avd/config.ini
+          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory ${{ matrix.m }} -cores 4 -gpu guest > emu.log 2>&1 &
+          timeout 300 adb wait-for-device; for i in $(seq 100); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 15; adb logcat -G 8M
+          timeout 1300 node tay-lab/${{ matrix.s }} > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "tay-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-tay-${{ matrix.n }}
+
