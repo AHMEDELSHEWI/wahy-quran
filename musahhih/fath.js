@@ -13,6 +13,9 @@ const $=id=>document.getElementById(id), SR=16000, wait=ms=>new Promise(r=>setTi
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LOG=/[?&]fathlog=1/.test(location.search)?(window.FathLog=[]):null, log=(e,x)=>{ if(LOG) LOG.push(Object.assign({t:Math.round(now()),e},x)); };
 const S=Object.assign({sec:5,all:false,fix:false,step:3,times:3,hide:true},(()=>{ try{ return JSON.parse(localStorage.getItem('mus.fath'))||{}; }catch(e){ return {}; } })()), save=()=>{ try{ localStorage.setItem('mus.fath',JSON.stringify(S)); }catch(e){} };
+if(!S.two){ if(S.sec===3||S.sec===5) S.sec=2; S.two=1; save(); }   // «٣ ثوانٍ» became «ثانيتان», chosen for him once (his hand on a picture, Dec 30 2026)
+// how long a silence is a forgetting: two seconds inside an ayah. Between two ayat he fills his chest, after a prompt he takes the words in, and in prayer he may be bowing: there it is never under three
+const still=p=>S.sec*1000>=3000?S.sec*1000:p&&(!p.c||tries>0)||MODE==='salah'?3000:S.sec*1000;
 
 // ---------- the state of one session ----------
 let ST=0, HOP=null, PL=null, OUT=false, HD=''; let MODE='', L=null, tm=0, run=0;             // run: a number that changes when whatever is going on is stopped
@@ -49,7 +52,7 @@ function step(r){ if(!L||!r) return; const t=now(), tr=L.tr;
 // pause the sheikh calls him back to the word where he left, once. If he goes on there all the same, he meant it, and he is followed there
 function leapt(r,tr){ const E=r.events||[], N=C().ayat().length; for(const e of E) if(e.t==='located'){ if(PL&&!OUT&&!e.again&&!e.home&&!WAIT&&e.ai<N&&PL.ai<N&&e.ai>PL.ai&&tr.ayat[e.ai].s===tr.ayat[PL.ai].s){ const I=tr.info(PL.ai), W=I.word, n=W[W.length-1]+1; let all=true; for(let i=PL.ai;i<e.ai;i++) if(!tr.was.has(i)) all=false; if(!all&&PL.c<W.length&&HD!==PL.ai+'/'+PL.c&&(e.ai>PL.ai+1||n-W[PL.c]>=2||n===1)) HOP={ai:PL.ai,c:PL.c,to:e.ai,g:e.g||0,min:tries>0?5:10}; } else if(!e.again) HOP=null; }
   if(HOP&&tr.mode==='track'&&tr.ai>HOP.to+2) HOP=null; OUT=!!(tr.home&&tr.home.out); if(OUT) HOP=null; if(tr.mode==='track'&&tr.ai<N&&!HOP) PL={ai:tr.ai,c:tr.c}; }
-function call(q){ const tr=L.tr, H=HOP; if(MODE==='salah'&&bowed){ HOP=null; return false; } if(q<(MODE==='salah'?1200:700)||L.fd.back>2) return false; if(tr.mode!=='track'||tr.ai<H.to||(tr.ai===H.to&&tr.c-H.g<H.min&&(!S.sec||q<S.sec*1000))) return false;
+function call(q){ const tr=L.tr, H=HOP; if(MODE==='salah'&&bowed){ HOP=null; return false; } if(q<(MODE==='salah'?1200:700)||L.fd.back>2) return false; if(tr.mode!=='track'||tr.ai<H.to||(tr.ai===H.to&&tr.c-H.g<H.min&&(!S.sec||q<still()))) return false;
   const I=tr.info(H.ai), w=I.word[H.c], a=tr.ayat[H.ai], p={ai:H.ai,a,w:w>0?w-1:0,at:w,c:H.c,n:a.u.split(' ').length}, A=ready(p,false); if(!A.x&&!A.bad) return true; HOP=null; HD=H.ai+'/'+H.c; lastV=now(); log('hop',{ai:p.ai,w:p.w,w1:A.w1,from:tr.ai,ok:!!A.x}); if(p.w<w) given(p.ai,p.w,p.w); given(p.ai,w,A.w1); try{ C().help&&C().help(p.a,p.w); }catch(e){}
   const then=()=>from(p.ai,p.w,p.ai-1,true).then(k=>{ if(k){ tries=1; PL={ai:H.ai,c:H.c}; } }); if(A.x) say([A.x]).then(k=>{ if(k===false&&L&&MODE!=='salah') show(p,A.w1); if(k!==null&&L) then(); }); else { if(MODE!=='salah') show(p,A.w1); then(); } return true; }
 const holds=()=>hold>0||!!talking;
@@ -79,11 +82,11 @@ function tick(){ if(!L||L.stopping||talking||hold) return; const t=now(); if(t<d
   if(HOP&&(on()||S.fix)&&call(q)) return;
   if(q<900) return;   // a room that is never quiet: then what counts is that the engine hears no letter
   if(WR&&S.fix&&MODE!=='salah'){ const w=WR; WR=null; if(t-w.t<25000){ right(w); return; } }
-  if(WAIT&&(MODE==='test'||MODE==='talqin')&&L.fd.back<=2&&q>=(S.sec?S.sec*1600:12000)&&(!S.sec||tries>=2)){ log('stuck'); const w=WAIT; WAIT=null; if(MODE==='talqin'){ if(STUCK){ WAIT=w; lastV=now()+6e5; return; } STUCK=AGAIN=true; w.res(false); } else w.res(true); return; }   // no answer after two prompts: the next question; in the talqin the reciter says it once more, then waits
+  if(WAIT&&(MODE==='test'||MODE==='talqin')&&L.fd.back<=2&&q>=(S.sec?Math.max(3,S.sec)*1600:12000)&&(!S.sec||tries>=2)){ log('stuck'); const w=WAIT; WAIT=null; if(MODE==='talqin'){ if(STUCK){ WAIT=w; lastV=now()+6e5; return; } STUCK=AGAIN=true; w.res(false); } else w.res(true); return; }   // no answer after two prompts: the next question; in the talqin the reciter says it once more, then waits
   if(!on()) return; if(L.fd.back>2) return; const p=place(); if(!p) return; const sal=MODE==='salah', top=sal&&!p.c;
   if(tries>=(top?1:2)) return;
   if(sal&&(bowed||(top&&after()))) return;
-  const A=ready(p,tries>0); if(q<S.sec*1000||(!A.x&&!A.bad)||t-A.t<700) return;   // the place itself has stood still
+  const A=ready(p,tries>0); if(q<still(p)||(!A.x&&!A.bad)||t-A.t<700) return;   // the place itself has stood still
   tries++; if(L.tr.home) L.tr.home.asked=true; const w1=A.w1; given(p.ai,p.w,w1); if(MODE==='test'&&HLP) HLP(); if(!sal||p.c) try{ C().help&&C().help(p.a,p.w); }catch(e){}
   log('prompt',{ai:p.ai,w:p.w,w1,q:Math.round(q),ok:!!A.x,x:A.x?{t0:A.x.t0,t1:A.x.t1}:null});
   if(A.x) say([A.x]).then(k=>{ if(k===false&&L&&!sal) show(p,w1); if(k!==null) back(p); }); else { if(!sal) show(p,w1); lastV=now(); back(p); } }
@@ -166,7 +169,7 @@ function dlg(){ css(); let d=$('fthM'); if(d) return d; d=document.createElement
 const head=(t,b)=>'<div class="top">'+(b?'<button data-f="home">رجوع</button>':'')+'<b>'+t+'</b><button data-f="x">إغلاق</button></div>';
 function open(){ const d=dlg(); let sel='', late=false; try{ sel=hasRec()?C().cmp().options():''; }catch(e){} try{ late=window.Phone&&Phone.mode()!=='live'; }catch(e){}
   /* four things at the first look, an icon and a few plain words each; the rest behind one line (his words Dec 25: «مش فاهم دي خالص») */
-  const tile=(f,ic,t,w,off)=>'<button data-f="'+f+'"'+(off?' disabled':'')+'>'+Rmz.chip(ic,null,50)+'<b>'+t+'</b><small>'+w+'</small></button>', SECS=[[3,'٣ ثوانٍ'],[5,'٥ ثوانٍ'],[8,'٨ ثوانٍ'],[12,'١٢ ثانية'],[0,'لا يساعد']];
+  const tile=(f,ic,t,w,off)=>'<button data-f="'+f+'"'+(off?' disabled':'')+'>'+Rmz.chip(ic,null,50)+'<b>'+t+'</b><small>'+w+'</small></button>', SECS=[[2,'ثانيتان'],[5,'٥ ثوانٍ'],[8,'٨ ثوانٍ'],[12,'١٢ ثانية'],[0,'لا يساعد']];
   d.innerHTML=head('تسميع بلا لمس')+'<div class="bd">'+(window.Sharh?Sharh.btn('fath'):'')+'<div class="g4">'+tile('free','mic','سمِّع','اقرأ، وإن نسيت أكمل لك الشيخ')+tile('talqin','repeat','التلقين','يقرأ الشيخ، وتعيد بعده',!sel)+tile('salah','salah','في الصلاة','شاشة مظلمة، ولا صوت إلا إذا نسيت',!sel)+tile('test','test','الاختبار','يبدأ الشيخ، وتكمل أنت')+'</div>'
     +'<details class="fo"><summary>'+Rmz.svg('tune',null,24)+'<span>الخيارات</span></summary><div class="r">يساعدك الشيخ إذا سكتَّ'+chips('sec',SECS,S.sec)+'</div>'
     +(sel?'<label class="r">الشيخ <select data-rec>'+sel+'</select></label>':'')

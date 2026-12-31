@@ -276,11 +276,34 @@ public class MainActivity extends Activity {
 
     Lib lib;
     class Lib {
-        @JavascriptInterface public String version() { return "13"; }
+        @JavascriptInterface public String version() { return "14"; }
 
         /** auto-scroll hides the phone's status bar while it runs (his ask Dec 22: nothing on the screen but the pages and its control bar) */
         @JavascriptInterface public void immersive(final boolean on) { runOnUiThread(() -> hideStatusBar(on)); }
         @JavascriptInterface public void swipeZone(final boolean on) { runOnUiThread(() -> bookEdges(on)); }
+
+        // ---------- «عند الخطأ» ----------
+        /** two short beats. The page's own navigator.vibrate does nothing while the phone is on silent (Chromium asks the ringer first), and that is when he needs it most.
+         *  → ok | no (no vibrator) | fail */
+        @JavascriptInterface public String buzz() {
+            try {
+                android.os.Vibrator v = Build.VERSION.SDK_INT >= 31 ? ((android.os.VibratorManager) getSystemService(Context.VIBRATOR_MANAGER_SERVICE)).getDefaultVibrator() : (android.os.Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+                if (v == null || !v.hasVibrator()) return "no";
+                android.os.VibrationEffect fx = android.os.VibrationEffect.createWaveform(new long[]{0, 110, 80, 110}, v.hasAmplitudeControl() ? new int[]{0, 255, 0, 255} : new int[]{0, -1, 0, -1}, -1);
+                // «media» is asked neither about the ringer nor about touch feedback; battery saving stops it, so there it is asked for as an alarm's
+                boolean save = ((android.os.PowerManager) getSystemService(Context.POWER_SERVICE)).isPowerSaveMode();
+                if (Build.VERSION.SDK_INT >= 33) v.vibrate(fx, android.os.VibrationAttributes.createForUsage(save ? android.os.VibrationAttributes.USAGE_ALARM : android.os.VibrationAttributes.USAGE_MEDIA));
+                else v.vibrate(fx, new android.media.AudioAttributes.Builder().setUsage(save ? android.media.AudioAttributes.USAGE_ALARM : android.media.AudioAttributes.USAGE_MEDIA).build());
+                return "ok";
+            } catch (Exception e) { return "fail"; }
+        }
+        /** how loud the program's sound is on this phone now, 0 to 100 (0 = he hears no tone at all); -1 = not known. The ringer's silent mode does not touch it */
+        @JavascriptInterface public int loud() {
+            try {
+                android.media.AudioManager m = (android.media.AudioManager) getSystemService(Context.AUDIO_SERVICE); int s = m.getMode() == android.media.AudioManager.MODE_IN_COMMUNICATION ? android.media.AudioManager.STREAM_VOICE_CALL : android.media.AudioManager.STREAM_MUSIC;
+                return m.isStreamMute(s) ? 0 : Math.round(100f * m.getStreamVolume(s) / Math.max(1, m.getStreamMaxVolume(s)));
+            } catch (Exception e) { return -1; }
+        }
 
         // ---------- «مكتبة القرّاء» without internet (RecService) ----------
         /** {st, wifi, free, keep, got, q:[…], cur:[…], gone:[…], have:{moshaf:{n,r,k,u,c,s:[surahs],b}}} */
