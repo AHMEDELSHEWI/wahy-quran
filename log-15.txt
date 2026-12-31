@@ -1,0 +1,11 @@
+sufi-khalaf:20 1641 0.065
+abdulkareem-asbahani:70 277 0.032
+husary-hafs:70 434 0.007
+husary-qalun:79 371 0.024
+husary-warsh:75 329 0.017
+masarawi-hafs:80 180 0.023
+sufi-hafs:92 93 0.002
+sufi-khalaf:87 104 0.117
+suwaid-hafs:96 132 0.018
+aldosary-warsh:93 72 0.040
+husary-warsh:93 94 0.037

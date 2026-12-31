@@ -1,0 +1,13 @@
+sufi-hafs:20 1439 0.026
+yassin-warsh:53 496 0.052
+husary-hafs:79 401 0.007
+sufi-khalaf:79 266 0.092
+sufi-susi:75 208 0.035
+suwaid-hafs:80 283 0.031
+masarawi-hafs:87 93 0.012
+minshawi-hafs:96 TypeError: fetch failed
+    at node:internal/deps/undici/undici:15503:13
+    at async sound (/home/runner/work/wahy-quran/wahy-quran/wlab/feat.js:9:203)
+    at async /home/runner/work/wahy-quran/wahy-quran/wlab/feat.js:25:94
+saber-duri:91 87 0.010
+sufi-hafs:93 50 0.012
