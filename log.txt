@@ -1,0 +1,8 @@
+04:41:53 android 14 versionName=113.0.5672.136 MemTotal:        4016104 kB
+04:41:54 Performing Streamed Install
+Success
+04:44:07 older page, loaded again
+04:50:10 older page, loaded again
+04:56:13 older page, loaded again
+05:02:16 older page, loaded again
+exit 124
