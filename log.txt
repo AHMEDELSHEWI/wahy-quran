@@ -1,0 +1,291 @@
+  ok   result opens 
+{
+  t: [
+    'كلمتي',
+    'كلمة الشيخ',
+    'آيتي',
+    'آية الشيخ',
+    'المصحف',
+    'الشيخ الحصري: ',
+    'الشرح',
+    'أصبتُ'
+  ],
+  cut: [],
+  over: 0,
+  scroll: 0,
+  bot: 0,
+  ttl: 'حركة مكان حركة',
+  st: { MODE: 'now', VIEW: 'card', F: '', POS: 0, PG: 0, n: 5, cards: 2 }
+}
+  ok   eight buttons, whole {"t":["كلمتي","كلمة الشيخ","آيتي","آية الشيخ","المصحف","الشيخ الحصري: ","الشرح","أصبتُ"],"cut":[],"over":0,"scroll":0,"bot":0,"ttl":"حركة مكان حركة","st":{"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":5,"cards":2}}
+  ok   his word plays 
+sheikh word said: 
+  ok   card 2 {"t":["كلمتي","كلمة الشيخ","آيتي","آية الشيخ","المصحف","الشيخ الحصري: ","الشرح","أصبتُ"],"cut":[],"over":0,"scroll":0,"bot":0,"ttl":"غنّة قصيرة","st":{"MODE":"now","VIEW":"card","F":"","POS":1,"PG":0,"n":5,"cards":2}}
+  ok   card 3 {"t":["كلمتي","كلمة الشيخ","آيتي","آية الشيخ","المصحف","الشيخ الحصري: ","الشرح","أصبتُ"],"cut":[],"over":0,"scroll":0,"bot":0,"ttl":"حرف مكان حرف","st":{"MODE":"now","VIEW":"card","F":"","POS":2,"PG":0,"n":5,"cards":2}}
+  ok   card 4 {"t":["كلمتي","كلمة الشيخ","آيتي","آية الشيخ","المصحف","الشيخ الحصري: ","الشرح","أصبتُ"],"cut":[],"over":0,"scroll":0,"bot":0,"ttl":"حرف ناقص","st":{"MODE":"now","VIEW":"card","F":"","POS":3,"PG":0,"n":5,"cards":2}}
+  ok   card 5 {"t":["كلمتي","كلمة الشيخ","آيتي","آية الشيخ","المصحف","الشيخ الحصري: ","الشرح","أصبتُ"],"cut":[],"over":0,"scroll":0,"bot":0,"ttl":"مدّ قصير","st":{"MODE":"now","VIEW":"card","F":"","POS":4,"PG":0,"n":5,"cards":2}}
+doubt {
+  t: [
+    'كلمتي',
+    'كلمة الشيخ',
+    'آيتي',
+    'آية الشيخ',
+    'المصحف',
+    'الشيخ الحصري: ',
+    'الشرح',
+    'أصبتُ'
+  ],
+  cut: [],
+  over: 0,
+  scroll: 0,
+  bot: 0,
+  ttl: 'لم أتبيّن: شدّة ناقصة',
+  st: { MODE: 'now', VIEW: 'card', F: '?', POS: 0, PG: 0, n: 1, cards: 2 }
+}
+  ok   «أصبتُ» on a doubt card 
+  ok   one less doubt {"s":{"MODE":"now","VIEW":"card","F":"?","POS":0,"PG":0,"n":0,"cards":2},"t":"هذه التلاوة ٥\nالسابقة\nالصفحات\nالجلسات\nإغلاق\nسورة الملك، ٣ إلى ٤\n٨٢٪\n١\nحرف\n١\nغنّة\n١\nناقص\n١\nحركة\n١\nمدّ\nأُزيلت العلامة من «ٱلرَّحْمَـٰنِ».\nتراجع\nلا شيء هنا."}
+  ok   undone 
+note 1 في المتصفّح لا يهتزّ الهاتف وهو على الوضع الصامت. 
+note 0 كشف الأخطاء مغلق، فلا صوت ولا اهتزاز. 
+chips يساعدك الشيخ إذا سكتَّ
+ثانيتان
+٥ ثوانٍ
+٨ ثوانٍ
+١٢ ثانية
+لا يساعد | stored {"sec":2,"all":false,"fix":false,"step":3,"times":3,"hide":true,"two":1}
+  ok   options whole on the screen 0
+errors: none
+FAILED 0
+
+===== hafs right  mistake at -0.0, sound ends at 89.0
+  3.0 EV maybe 67:1
+  3.0 STEP longest 306 ms, at c 0
+  3.4 EV located 67:1
+  3.7 EV commit 67:1
+  3.9 EV commit 67:1
+  4.7 EV commit 67:1
+  5.2 EV commit 67:1
+  6.2 EV commit 67:1
+  6.8 EV commit 67:1
+  7.4 EV commit 67:1
+  7.5 STEP longest 324 ms, at c 24
+  8.9 EV commit 67:1
+  10.2 EV commit 67:1
+  10.2 EV ayah 67:1
+  12.4 EV commit 67:2
+  12.7 EV commit 67:2
+  13.0 STEP longest 793 ms, at c 7
+  13.5 EV commit 67:2
+  15.1 EV commit 67:2
+  16.4 EV commit 67:2
+  17.6 EV commit 67:2
+  17.8 STEP longest 229 ms, at c 28
+  18.2 EV commit 67:2
+  20.3 EV commit 67:2
+  21.0 EV commit 67:2
+  22.0 EV commit 67:2
+  22.5 STEP longest 231 ms, at c 43
+  23.6 EV commit 67:2
+  23.6 EV ayah 67:2
+  25.8 EV commit 67:3
+  26.3 EV commit 67:3
+  26.9 EV commit 67:3
+  28.2 STEP longest 1227 ms, at c 10
+  29.1 EV commit 67:3
+  29.8 EV commit 67:3
+  30.5 EV commit 67:3
+  32.3 EV commit 67:3
+  32.6 EV commit 67:3
+  33.1 STEP longest 263 ms, at c 28
+  33.3 EV commit 67:3
+  34.6 EV commit 67:3
+  35.8 EV commit 67:3
+  37.4 EV commit 67:3
+  37.6 EV commit 67:3
+  37.8 STEP longest 231 ms, at c 44
+  38.6 EV commit 67:3
+  39.3 EV commit 67:3
+  39.6 EV commit 67:3
+  40.2 EV commit 67:3
+  41.3 EV commit 67:3
+  42.0 STEP longest 247 ms, at c 59
+  42.6 EV commit 67:3
+  42.6 EV ayah 67:3
+  44.3 MARKS y 67:3 w15 letter «تَرَىٰ»
+  45.0 EV commit 67:4
+  45.5 EV commit 67:4
+  46.2 EV commit 67:4
+  47.7 EV commit 67:4
+  47.9 QUICK g0 delete gone «ثُ>»
+  48.4 SURE no 67:4 g0 delete gone «ثُ>» 539 ms, sound 6.8
+  48.8 STEP longest 1798 ms, at c 14
+  49.6 EV commit 67:4
+  50.2 EV commit 67:4
+  51.1 EV commit 67:4
+  51.9 EV commit 67:4
+  53.4 EV commit 67:4
+  53.6 STEP longest 262 ms, at c 34
+  54.8 EV commit 67:4
+  54.8 EV ayah 67:4
+  57.2 EV commit 67:5
+  58.5 EV commit 67:5
+  59.5 STEP longest 1114 ms, at c 7
+  61.3 EV commit 67:5
+  62.1 EV commit 67:5
+  63.5 EV commit 67:5
+  65.3 EV commit 67:5
+  65.5 STEP longest 320 ms, at c 30
+  66.2 EV commit 67:5
+  69.3 EV commit 67:5
+  69.6 EV commit 67:5
+  71.4 EV commit 67:5
+  71.6 EV commit 67:5
+  71.7 STEP longest 377 ms, at c 51
+  72.4 EV commit 67:5
+  74.6 EV commit 67:5
+  74.6 EV ayah 67:5
+  76.8 EV commit 67:6
+  77.4 EV commit 67:6
+  78.3 STEP longest 1856 ms, at c 10
+  78.5 EV commit 67:6
+  79.4 EV commit 67:6
+  80.4 EV commit 67:6
+  81.9 EV commit 67:6
+  83.0 EV commit 67:6
+  83.2 STEP longest 274 ms, at c 27
+  84.6 EV commit 67:6
+  84.6 EV ayah 67:6
+  88.6 STEP longest 978 ms, at c 0
+SUM hafs right tone none vib none red none lag 0
+  sec 105
+
+===== hafs skipmid:snd  mistake at 18.5, sound ends at 46.6
+  3.0 (-15.5) EV maybe 67:2
+  3.0 (-15.5) STEP longest 306 ms, at c 0
+  3.3 (-15.2) EV located 67:2
+  3.6 (-14.9) EV commit 67:2
+  3.8 (-14.7) EV commit 67:2
+  5.1 (-13.4) EV commit 67:2
+  6.6 (-11.9) EV commit 67:2
+  7.6 (-10.9) EV commit 67:2
+  8.1 (-10.4) STEP longest 322 ms, at c 28
+  8.5 (-10.0) EV commit 67:2
+  10.2 (-8.3) EV commit 67:2
+  11.1 (-7.4) EV commit 67:2
+  12.1 (-6.4) EV commit 67:2
+  12.8 (-5.7) STEP longest 236 ms, at c 43
+  13.8 (-4.7) EV commit 67:2
+  13.8 (-4.7) EV ayah 67:2
+  15.8 (-2.7) EV commit 67:3
+  16.3 (-2.2) EV commit 67:3
+  16.9 (-1.6) EV commit 67:3
+  18.3 (-0.2) STEP longest 1095 ms, at c 10
+  19.2 (0.7) EV commit 67:3
+  19.9 (1.4) EV commit 67:3
+  20.4 (1.9) EV commit 67:3
+  21.4 (2.9) QUICK g18 replace «بَ>قَ»
+  21.4 (2.9) EV commit 67:3
+  21.9 (3.4) EV commit 67:3
+  22.2 (3.7) SURE yes 67:3 g18 replace other «بَ>قَ» 789 ms, sound 4.6
+  22.2 (3.7) VIB 110,80,110
+  22.2 (3.7) MARKS R 67:3 w4 letter «طِبَاقًۭا»
+  22.3 (3.8) EV commit 67:3
+  22.7 (4.2) EV commit 67:3
+  24.0 (5.5) EV commit 67:3
+  24.0 (5.5) STEP longest 464 ms, at c 36
+  25.2 (6.7) EV commit 67:3
+  26.9 (8.4) EV commit 67:3
+  27.8 (9.3) EV commit 67:3
+  28.6 (10.1) EV commit 67:3
+  28.9 (10.4) EV commit 67:3
+  28.9 (10.4) STEP longest 237 ms, at c 54
+  29.6 (11.1) EV commit 67:3
+  30.8 (12.3) EV commit 67:3
+  32.0 (13.5) EV commit 67:3
+  32.0 (13.5) EV ayah 67:3
+  37.2 (18.7) VIB 110,80,110
+  37.2 (18.7) MARKS R 67:3 w4 delete «طِبَاقًۭا» | R 67:3 w4 letter «طِبَاقًۭا»
+  37.5 (19.0) EV commit 67:4
+  37.8 (19.3) EV commit 67:4
+  38.2 (19.7) STEP longest 1952 ms, at c 14
+  38.9 (20.4) EV commit 67:4
+  39.8 (21.3) EV commit 67:4
+  40.6 (22.1) EV commit 67:4
+  41.5 (23.0) EV commit 67:4
+  42.9 (24.4) EV commit 67:4
+  42.9 (24.4) STEP longest 240 ms, at c 34
+  44.3 (25.8) EV commit 67:4
+  44.3 (25.8) EV ayah 67:4
+SUM hafs skipmid:snd tone none vib 3.7 red 3.7 lag 0
+  sec 57
+
+===== hafs skipmid  mistake at 18.5, sound ends at 46.6
+  3.1 (-15.4) EV maybe 67:2
+  3.1 (-15.4) STEP longest 311 ms, at c 0
+  3.4 (-15.1) EV located 67:2
+  3.7 (-14.8) EV commit 67:2
+  4.9 (-13.6) EV commit 67:2
+  6.6 (-11.9) EV commit 67:2
+  7.7 (-10.8) EV commit 67:2
+  8.2 (-10.3) STEP longest 332 ms, at c 28
+  8.4 (-10.1) EV commit 67:2
+  10.4 (-8.1) EV commit 67:2
+  11.0 (-7.5) EV commit 67:2
+  12.2 (-6.3) EV commit 67:2
+  12.9 (-5.6) STEP longest 226 ms, at c 43
+  13.8 (-4.7) EV commit 67:2
+  13.8 (-4.7) EV ayah 67:2
+  15.9 (-2.6) EV commit 67:3
+  16.3 (-2.2) EV commit 67:3
+  17.0 (-1.5) EV commit 67:3
+  18.5 (0.0) STEP longest 1098 ms, at c 10
+  19.2 (0.7) EV commit 67:3
+  19.9 (1.4) EV commit 67:3
+  20.4 (1.9) EV commit 67:3
+  21.0 (2.5) EV commit 67:3
+  21.6 (3.1) EV commit 67:3
+  22.1 (3.6) EV commit 67:3
+  22.7 (4.2) EV commit 67:3
+  22.8 (4.3) QUICK g17 delete gone «طِ>»
+  23.9 (5.4) SURE yes 67:3 g17 delete gone «طِ>» 1062 ms, sound 6.5
+  23.9 (5.4) TONE running
+  23.9 (5.4) TONE running
+  23.9 (5.4) TONE running
+  23.9 (5.4) TONE running
+  23.9 (5.4) TONE running
+  23.9 (5.4) TONE running
+  23.9 (5.4) VIB 110,80,110
+  23.9 (5.4) MARKS R 67:3 w4 delete «طِبَاقًۭا» words1
+  24.0 (5.5) STEP longest 617 ms, at c 31
+  24.2 (5.7) EV commit 67:3
+  25.1 (6.6) EV commit 67:3
+  26.9 (8.4) EV commit 67:3
+  27.9 (9.4) EV commit 67:3
+  28.7 (10.2) EV commit 67:3
+  29.1 (10.6) EV commit 67:3
+  29.1 (10.6) STEP longest 241 ms, at c 54
+  29.6 (11.1) EV commit 67:3
+  30.8 (12.3) EV commit 67:3
+  32.0 (13.5) EV commit 67:3
+  32.0 (13.5) EV ayah 67:3
+  37.2 (18.7) TONE running
+  37.2 (18.7) TONE running
+  37.2 (18.7) TONE running
+  37.2 (18.7) TONE running
+  37.2 (18.7) TONE running
+  37.2 (18.7) TONE running
+  37.2 (18.7) VIB 110,80,110
+  37.2 (18.7) MARKS R 67:3 w4 delete «طِبَاقًۭا» | R 67:3 w4 letter «طِبَاقًۭا»
+  37.5 (19.0) EV commit 67:4
+  37.8 (19.3) EV commit 67:4
+  38.4 (19.9) STEP longest 1952 ms, at c 14
+  38.9 (20.4) EV commit 67:4
+  39.8 (21.3) EV commit 67:4
+  40.5 (22.0) EV commit 67:4
+  41.5 (23.0) EV commit 67:4
+  42.9 (24.4) EV commit 67:4
+  43.1 (24.6) STEP longest 240 ms, at c 34
+  44.3 (25.8) EV commit 67:4
+  44.3 (25.8) EV ayah 67:4
+SUM hafs skipmid tone 5.4 vib 5.4 red 5.4 lag 0
+  sec 57
