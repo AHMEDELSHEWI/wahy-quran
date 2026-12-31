@@ -1,0 +1,10 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+52:05 old shell-v1046
+52:07 new whole after s 0 shell-v1047
+52:14 ok   same page and riwaya {"view":"imgvec","page":77,"riw":"warsh","src":"vec:77:0.521","tay":"","arch":false,"cap":null,"capR":null,"pic":[2,3,382,732],"wait":"","btn":"ورش ١٤٠٥ | المصحف والرواية: ورش، ١٤٠٥","v4":"imgvec"}
+52:15 offline ready 678
+52:17 ok   opens without a connection 
+52:18 ok   text of Warsh offline 
+52:18 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2108:195)\n    at async enginePull (<anonymous>:2113:13)\n    at async autoModel0 (<anonymous>:2564:204)\n    at async autoModel (<anonymous>:2559:34)","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1:0:0"]
+52:18 ALL OK
