@@ -1,0 +1,18 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+03:47 ===== war 412x915 ready -1
+03:53 at rest 18.00 47.75 376.00 723.17
+03:54 ok   war touch 1 (buttons) 49 frames 
+03:54 buttons up true
+03:55 FAIL war pixels above the panel the same 626692 differ, first at y 0
+03:55 war lowest ink of the page to the screen’s end 44.5 panel 73
+03:55 FAIL war nothing of the page under the panel 44.5
+03:55 buttons pRange 384x28, وِردي 82x54, أخطائي 82x54, fab 64x64, إخفاء 82x54, الإعدادات 82x54
+03:56 ok   war touch 2 (away) 47 frames 
+03:59 ok   war quick touches 192 frames 
+CRASH Error: ReferenceError: UI2 is not defined
+    at <anonymous>:1:19
+    at <anonymous>:1:40 in UI2.hide()
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fixed-lab/lib.js:21:187)
+    at async /home/runner/work/wahy-quran/wahy-quran/fixed-lab/fixed.js:21:150
+exit 1
