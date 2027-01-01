@@ -1,0 +1,46 @@
+old opens                      1485
+old whole                      3172
+have                           shell-v1038
+old engine                     508
+seeded keys                    80
+old shows                      [604,"imgtaj","hafs"]
+new whole after                11866
+page now of                    https://127.0.0.1:8443/musahhih/ui2.js?v=73
+offline at once, opens         1110
+  ok   page, riwaya [604,"imgtaj","hafs",""]
+LOST                           ["ls mus.riwVw"]
+CHANGED
+  ls mus.jd.news: x => "زاد في «وقفات وتدبر»: «حظر التجول»، وحازم شومان والصاوي وأحمد جلال والعربي."
+  ls mus.goals: [{"id":"g1","name":"ختمة الشهر","verb":"qr","ty":"tl","kind":"all","from":1,"to":1,"every":"once","start":2080 => [{"id":"g1","name":"ختمة الشهر","verb":"qr","ty":"tl","kind":"all","from":1,"to":1,"every":"once","start":2080
+NEW keys                       ["cache media-v1 https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap","cache media-v1 https://fonts.gstatic.com/s/notonaskharabic/v44/RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN2GHV0.woff2","cache media-v1 https://fonts.gstatic.com/s/notonaskharabic/v44/RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN2DHV20Lg.woff2","cache pages-v1 https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2.zip%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_0001.jp2/full/full/0/default.jpg","cache pages-v1 https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2.zip%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_0002.jp2/full/full/0/default.jpg","cache pages-v1 https://iiif.archive.org/image/iiif/2/mushaf_madinah_tercetak%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2.zip%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_jp2%2F02.%20%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%20-%201405_1985_0000.jp2/full/full/0/default.jpg"]
+log entries, done, doubt       [892,129,81]
+win wird                       none
+win log                        natD یہ تلاوت پچھلی ۶۹۴ صفحات نشستیں بند کریں سورہ البقرہ، آیت ۲۶ صفر سے شروع کریں ۱۱۶ کمی ۱۰۳ غنہ ۱۰۱ حرف ۹۹ تشدید ۹۷ حکم ؟ ۶۹ مشکوک ۶۰ یاد دہانی … مَاذَآ أَرَادَ ٱللَّهُ بِهَٰذَا مَثَلࣰا يُضِلُّ بِهِۦ كَثِيرࣰا وَيَهۡدِي بِهِۦ كَثِيرࣰا وَمَا يُضِلُّ بِهِۦٓ إِلَّا
+FAIL win marks                 TypeError: Cannot read properties of undefined (reading '1')
+    at https://127.0.0.1:8443/musahhih/adawat.js?v=36:265:310
+    at Array.map (<anonymous>)
+    at Object.openMarks (https://127.0.0.1:8443/musahhih/adawat.js?v=36:265:244)
+    at <anonymous>:1:35
+    at <anonymous>:1:52 in (Adawat.openMa
+FAIL win plan                  TypeError: P.done.map is not a function
+    at schedule (https://127.0.0.1:8443/musahhih/fawaid.js?v=37:167:27)
+    at openPlan (https://127.0.0.1:8443/musahhih/fawaid.js?v=37:233:29)
+    at Object.open (https://127.0.0.1:8443/musahhih/fawaid.js?v=37:293:82)
+    at <anonymous>:1:33
+    at <anonymous
+win rec                        toolsD واپس سنانے کی ترتیبات اگر بھول جائیں شیخ مدد کرنے سے پہلے کتنے سیکنڈ انتظار کریں؟ ۱ ۱.۵ ۲ ۵ ۸ ۱۲ مدد نہیں شیخ الحصری: منفصل میں توسط المنشاوی: منفصل میں توسط ایمن سوید: منفصل میں توسط احمد عیسیٰ المعصراوی: منفصل میں توسط صابر عبد الحکم: منفصل میں توسط عبد الرش
+win mushaf                     musD مصحفِ مدینہ ۱۴۰۵ ھ تجویدی مصحف بند کریں حفص کی وجوہ تمام وجوہ بدلیں حالیہ قالون نافع (أ) قالون (ب) ورش (ج) ابن کثیر (د) بزی (هـ) قنبل (ز) ابو عمرو (ح) دوری (ط) سوسی (ي) ابن عامر (ك) ہشام (ل) ابن ذکوان (م) عاصم (ن) شعبہ (ص) حفص (ع) حمزہ (ف) خلف (ض) خلاد (ق) کسا
+win listen                     adwListen سننا اور دہرانا بند کریں سورہ الاخلاص سے، آیت ۱ قاری الحصری (مرتل) الحصری (معلم، بچوں کی تکرار کے ساتھ) المنشاوی (مرتل) ایمن سوید عبد الرشید صوفی صابر عبد الحکم احمد عیسیٰ المعصراوی آیت تک ۱ ۲ ۳ ۴ (صفحے کا آخر) ہر آیت کی تکرار ایک بار دو بار ۳ بار ۵ بار ۷ بار 
+win test                       adwTest حفظ کا امتحان بند کریں پروگرام آپ کو آپ کے حفظ کیے ہوئے حصے میں سے بے ترتیب مقامات پر لاتا ہے، متن چھپا ہوتا ہے، اور آپ بتائی گئی جگہ سے بغیر کسی سیاق کے پڑھنا شروع کرتے ہیں، ہر غلطی گنی جاتی ہے۔ سورتوں سے پاروں سے پارے سے پارہ ۱ پارہ ۲ پارہ ۳ پارہ ۴ پارہ ۵ پا
+win audio                      fwAudio ریڈیو اور قراء بند کریں ریڈیو قراء آف لائن قاہرہ قرآن کریم سعودی عرب قرآن کریم ریڈیو کی فہرست نہیں لائی جا سکی۔ انٹرنیٹ دیکھ لیں۔ دوبارہ کوشش کریں ماخذ: mp3quran.net، اور انٹرنیٹ درکار ہے. سننے کے لیے کوئی نام دبائیں، جو چل رہا ہو وہ یہاں نظر آئے گا۔
+win off                        toolsD واپس آف لائن استعمال پروگرام اور تلاوت کی تصحیح تمام بنیادی چیزیں، انٹرنیٹ کے بغیر چلتی ہیں ۶۵ ایم بی مصحف کے صفحات جو صفحے محفوظ نہیں وہ انٹرنیٹ کے بغیر متن میں دکھتے ہیں ۵۱ ایم بی مٹائیں کتابوں اور مصاحف کی تصویریں، اور قرّاء کی آوازیں ۱ ایم بی مٹائیں آپ کی 
+win mutun                      fwMutun متونِ تجوید و قراءات بند کریں انہیں پڑھیں، ہر روز ان میں سے جتنا چاہیں حفظ کریں، اور حفظ کیا ہوا دہرائیں۔ شاطبیہ ۱۱۷۳ اشعار سات قراءات پر، از شاطبی الدرۃ المضیۃ ۲۴۱ اشعار تین قراءات پر، از ابن الجزری طیبۃ النشر ۱۰۱۵ اشعار دس قراءات پر، از ابن الجزری المقدمۃ ال
+win jam                        jamD واپس جمعِ قراءات حصے بند کریں − لفظ + ٱللَّهُ محفوظ کریں محفوظ۱ عشرہ صغریٰ عشرہ کبریٰ سبعہ سورہ الاخلاص آیت ۱ تا ۱ ﴿ قُلۡ هُوَ ٱللَّهُ أَحَدٌ ﴾ ▶ فایق البصری کی آواز میں جمع سنیں اصل روایتِ حفص ہے، صرف وہی ذکر ہوتا ہے جو اس سے مختلف ہو۔ طریقہ: قریب تر پر عطف ▾
+engine ready offline           1
+  FAIL no errors ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0","EXC TypeError: P.done.map is not a function\n    at nextOf (https://127.0.0.1:8443/musahhih/fawaid.js?v=37:290:42)\n    at https://127.0.0.1:8443/musahhih/fawaid.js?v=37:299:53\n    at Array.map (<anonymous>)\n    at Object.due (https://127.0.0.1:8443/musahhih/fawaid.js?v=37:299:23)\n   
+page errors                    ["rej Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred","Uncaught TypeError: P.done.map is not a function"]
+turn                           -1
+after a minute with a line, lost []
+engine kept as                 [["db musahhih model-ear1","parts4"],["db musahhih model-ear1#0","4194304"],["db musahhih model-ear1#1","4194304"],["db musahhih model-ear1#2","4194304"],["db musahhih model-ear1#3","3715670"],["db musahhih model-ear1#z","{\"url\":\"data/ear/ear-1.onnx.gz\",\"z\":16298582}"],["db musahhih model-int8","gz15806982"]]
+errors                         [[],[]]
+FAILED 3
