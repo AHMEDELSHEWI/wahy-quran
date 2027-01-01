@@ -1,0 +1,23 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+19:07 own {"page":[45,542],"share":84.7,"head":[0,45],"foot":[587,53],"over":"","no":"صفحة ٢٣ من ٩٥"}
+19:07 ok   nothing over the page 
+19:07 ok   page right under the title [0,45]
+19:07 ok   title whole 
+19:08 ok   list opens 
+19:08 list متن الشاطبية، تحقيق علي الغامدي / من ملفاتك / كتاب_تجربة فقط_د فلان الفلاني.pdf / اختر ملفًا آخر
+19:08 ok   inside the screen 
+19:09 ok   Back closes the list alone 
+19:10 ok   a touch on the page closes it 
+19:12 ok   an arrow turns صفحة ٢٣ من ٩٥ صفحة ٢٤ من ٩٥
+19:13 ok   a finger turns back 
+19:14 ok   another file is asked for 
+19:14 ok   the other file is shown 
+19:15 now من ملفاتك
+other.pdf
+19:17 a finger turns صفحة ٢ من ٣
+19:18 an arrow turns صفحة ٣ من ٣
+19:19 ok   Back closes the book 
+19:19 books known 120 ["musshaf_kuweit","مصحف دولة الكويت للقراءات العشر (ملوَّن)"]
+19:19 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2160:195)\n    at async enginePull (<anonymous>:2165:13)\n    at async autoModel0 (<anonymous>:2620:206)\n    at async autoModel (<anonymous>:2615:34)"]
+19:19 ALL OK
