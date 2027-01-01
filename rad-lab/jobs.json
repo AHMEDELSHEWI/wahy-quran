@@ -1,0 +1,19 @@
+[
+  {
+    "n": "off360",
+    "c": "node rad-lab/rd.js 360x640 off",
+    "z": "1798818654"
+  },
+  {
+    "n": "off384",
+    "c": "node rad-lab/rd.js 384x785 off"
+  },
+  {
+    "n": "app412",
+    "c": "node rad-lab/rd.js 412x892 app"
+  },
+  {
+    "n": "up1",
+    "c": "node rad-lab/up.js"
+  }
+]
