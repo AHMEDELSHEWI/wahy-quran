@@ -1,0 +1,29 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+45:28 ===== dam 384x777 ready 1207
+45:40 at rest 2.00 71.00 380.00 530.92
+45:41 ok   dam touch 1 (buttons) 47 frames 
+45:41 buttons up true
+45:42 ok   dam pixels above the panel the same 
+45:42 dam lowest ink of the page to the screen’s end 125.5 panel 55
+45:42 ok   dam nothing of the page under the panel 125.5
+45:42 buttons pRange 326x22, asSl 34x24, وِردي 51x41, أخطائي 51x41, ورش 64x41, fab 36x36, إخفاء 55x41, بحث 55x41, الإعدادات 55x41
+45:43 ok   dam touch 2 (away) 47 frames 
+45:46 ok   dam quick touches 192 frames 
+45:47 ok   dam open the mushaf sheet 73 frames 
+45:48 ok   dam close the mushaf sheet 42 frames 
+45:50 ok   dam open settings 73 frames 
+45:50 ok   dam close settings 42 frames 
+45:52 ok   dam open search 72 frames 
+45:53 ok   dam close search 42 frames 
+45:55 ok   dam hide the text 91 frames 
+45:56 ok   dam buttons away, hidden 42 frames 
+45:56 ok   dam touch, hidden 47 frames 
+45:58 ok   dam text back 90 frames 
+45:59 ok   dam recitation begins 42 frames 
+46:00 ok   dam buttons while reciting 42 frames 
+46:01 ok   dam away while reciting 42 frames 
+46:02 ok   dam recitation ends 42 frames 
+46:02 ok   dam at the end as at the start [["2.00 71.00 380.00 530.92",15]]
+46:02 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+46:02 ALL OK
