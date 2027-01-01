@@ -1,0 +1,7 @@
+S001 toolsD  ## TINY 9.0 ٤ ; TINY 9.0 ٨ ; SMALL 34x23 التمرير التلقائي
+S002 toolsD > أخطائي للمراجعة
+S003 toolsD > المصحف والرواية: ورش، ١٤  ## SMALL 76x19 هامش الصفحة ; SMALL 52x19 عن الرسم
+S004 toolsD > إخفاء النص
+! toolsD > [button] البحث في المصحف :: GONE
+! toolsD > [button] الإعدادات :: GONE
+pressed 8, states 4, left in the line 0

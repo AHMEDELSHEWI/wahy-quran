@@ -1,0 +1,8 @@
+toolsD > [button] التمرير التلقائي ::
+toolsD > [button] وِردي وحصادي ::
+toolsD > [button] أخطائي للمراجعة :: -> opened natD
+toolsD > [button] المصحف والرواية: ورش، ١٤٠٥ :: -> opened musD
+toolsD > [button] ابدأ التسميع :: «اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.»
+toolsD > [button] إخفاء النص :: -> opened toolsD
+toolsD > [button] البحث في المصحف :: GONE
+toolsD > [button] الإعدادات :: GONE
