@@ -1,0 +1,94 @@
+W9062 | 38.09 ميجا; | Audio file with ID3 version 2.3.0, contains:\012- MPEG ADTS, layer III, v2,  64 kbps, 22.05 kHz, JntStereo | سورة آل عمران - الطريق إلى الله
+W9110 | 43.28 ميجا; | Audio file with ID3 version 2.3.0 | سورة النساء - الطريق إلى الله
+W9111 | 31.82 ميجا; | Audio file with ID3 version 2.3.0 | سورة المائدة - الطريق إلى الله
+W9112 | 49.91 ميجا; | Audio file with ID3 version 2.3.0 | سورة الأنعام - الطريق إلى الله
+W9113 | 89.87 ميجا; | Audio file with ID3 version 2.3.0 | سورة الأعراف - الطريق إلى الله
+W9114 | 32.20 ميجا; | Audio file with ID3 version 2.3.0 | سورة الأنفال - الطريق إلى الله
+W9115 | 117.05 ميجا; | Audio file with ID3 version 2.3.0 | سورة يونس - الطريق إلى الله
+W9116 | 117.05 ميجا; | Audio file with ID3 version 2.3.0 | سورة هود - الطريق إلى الله
+W9117 | 45.76 ميجا; | Audio file with ID3 version 2.3.0 | سورة يوسف - الطريق إلى الله
+W9118 | 45.76 ميجا; | Audio file with ID3 version 2.3.0 | سورة الرعد - الطريق إلى الله
+W9119 | 25.69 ميجا; | Audio file with ID3 version 2.3.0 | سورة إبراهيم - الطريق إلى الله
+W9120 | 26.82 ميجا; | Audio file with ID3 version 2.3.0 | سورة الحجر - الطريق إلى الله
+W9121 | 75.42 ميجا; | Audio file with ID3 version 2.3.0 | سورة النحل - الطريق إلى الله
+W9122 | 22.04 ميجا; | Audio file with ID3 version 2.3.0 | سورة الإسراء - الطريق إلى الله
+W9123 | 21.69 ميجا; | empty | سورة الكهف  - الطريق إلى الله
+W9124 | 11.58 ميجا; | Audio file with ID3 version 2.3.0 | سورة مريم - الطريق إلى الله
+W9125 | 19.30 ميجا; | Audio file with ID3 version 2.3.0 | سورة طه - الطريق إلى الله
+W9126 | 19.38 ميجا; | Audio file with ID3 version 2.3.0 | سورة الأنبياء - الطريق إلى الله
+W9127 | 17.62 ميجا; | Audio file with ID3 version 2.3.0 | سورة الحج - الطريق إلى الله
+W9128 | 12.47 ميجا; | Audio file with ID3 version 2.3.0 | سورة المؤمنون - الطريق إلى الله
+W9129 | 67.54 ميجا; | Audio file with ID3 version 2.3.0 | سورة النور - الطريق إلى الله
+W9130 | 12.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الفرقان - الطريق إلى الله
+W9131 | 15.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الشعراء - الطريق إلى الله
+W9132 | 14.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة النمل - الطريق إلى الله
+W9133 | 16.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة القصص - الطريق إلى الله
+W9134 | 11.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة العنكبوت - الطريق إلى الله
+W9135 | 9.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الروم - الطريق إلى الله
+W9136 | 6.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة لقمان - الطريق إلى الله
+W9137 | 4.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة السجدة - الطريق إلى الله
+W9138 | 12.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الأحزاب - الطريق إلى الله
+W9139 | 10.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة التوبة الى الأية 37 - الطريق إلى الله
+W9140 | 48.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة التوبة من الأية 81 - الطريق إلى الله
+W9141 | 677.54 كيلو; | Audio file with ID3 version 2.3.0 | سورة الفاتحة - الطريق إلى الله
+W9142 | 162.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة البقرة - الطريق إلى الله
+W9143 | 75.65 ميجا; | Audio file with ID3 version 2.3.0 | سورة آل عمران - الطريق إلى الله
+W9144 | 42.94 ميجا; | Audio file with ID3 version 2.3.0 | سورة النساء - الطريق إلى الله
+W9145 | 30.96 ميجا; | Audio file with ID3 version 2.3.0 | سورة المائدة - الطريق إلى الله
+W9146 | 49.68 ميجا; | Audio file with ID3 version 2.3.0 | سورة الانعام - الطريق إلى الله
+W9147 | 89.57 ميجا; | Audio file with ID3 version 2.3.0 | سورة الأعراف - الطريق إلى الله
+W9148 | 31.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الأنفال - الطريق إلى الله
+W9149 | 9.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة التوبة أول 37 آية - الطريق إلى الله
+W9150 | 48.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة التوبة من الأية 81 - الطريق إلى الله
+W9151 | 116.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة يونس - الطريق إلى الله
+W9152 | 57.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة هود - الطريق إلى الله
+W9153 | 45.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة يوسف - الطريق إلى الله
+W9154 | 45.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الرعد - الطريق إلى الله
+W9155 | 25.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة إبراهيم - الطريق إلى الله
+W9156 | 19.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الحجر - الطريق إلى الله
+W9157 | 26.00 ميجا; | Audio file with ID3 version 2.3.0, contains:\012- MPEG ADTS, layer III, v2,  56 kbps, 22.05 kHz, JntStereo | سورة النحل - الطريق إلى الله
+W9158 | 21.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الاسراء - الطريق إلى الله
+W9159 | 21.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الكهف - الطريق إلى الله
+W9160 | 11.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة مريم - الطريق إلى الله
+W9161 | 19.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة طه - الطريق إلى الله
+W9162 | 19.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الأنبياء - الطريق إلى الله
+W9163 | 17.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الحج - الطريق إلى الله
+W9164 | 12.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة المؤمنون - الطريق إلى الله
+W9165 | 15.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة النور - الطريق إلى الله
+W9166 | 12.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الفرقان - الطريق إلى الله
+W9167 | 15.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الشعراء - الطريق إلى الله
+W9168 | 13.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة النمل - الطريق إلى الله
+W9169 | 15.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة القصص - الطريق إلى الله
+W9170 | 10.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة العنكبوت - الطريق إلى الله
+W9171 | 8.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الروم - الطريق إلى الله
+W9172 | 5.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة لقمان - الطريق إلى الله
+W9173 | 3.80 ميجا; | Audio file with ID3 version 2.3.0 | سورة السجدة - الطريق إلى الله
+W9174 | 11.60 ميجا; | empty | سورة الأحزاب - الطريق إلى الله
+W9175 | 9.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة سبأ - الطريق إلى الله
+W9176 | 11.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة فاطر - الطريق إلى الله
+W9177 | 8.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة يس - الطريق إلى الله
+W9178 | 9.90 ميجا; | Audio file with ID3 version 2.3.0 | سورة الصافات - الطريق إلى الله
+W9179 | 36.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة ص - الطريق إلى الله
+W9180 | 63.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الزمر - الطريق إلى الله
+W9181 | 72.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة غافر - الطريق إلى الله
+W9182 | 51.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة فصلت - الطريق إلى الله
+W9183 | 44.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الشورى - الطريق إلى الله
+W9184 | 3.30 ميجا; | Audio file with ID3 version 2.3.0 | سورة الزخرف - الطريق إلى الله
+W9185 | 19.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الدخان - الطريق إلى الله
+W9186 | 27.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الجاثية - الطريق إلى الله
+W9187 | 10.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الأحقاف - الطريق إلى الله
+W9188 | 8.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة محمد - الطريق إلى الله
+W9189 | 6.00 ميجا; | Audio file with ID3 version 2.3.0 | سورة الفتح - الطريق إلى الله
+W9190 | 5.20 ميجا; | Audio file with ID3 version 2.3.0 | سورة الحجرات - الطريق إلى الله
+W9191 | 4.20 ميجا; | Audio file with ID3 version 2.3.0 | سورة ق - الطريق إلى الله
+W9192 | 4.30 ميجا; | Audio file with ID3 version 2.3.0 | سورة الذاريات - الطريق إلى الله
+W9193 | 4.20 ميجا; | Audio file with ID3 version 2.3.0 | سورة الطور - الطريق إلى الله
+W9194 | 4.30 ميجا; | Audio file with ID3 version 2.3.0 | سورة النجم - الطريق إلى الله
+W9195 | 3.90 ميجا; | Audio file with ID3 version 2.3.0 | سورة القمر - الطريق إلى الله
+W9196 | 5.40 ميجا; | Audio file with ID3 version 2.3.0 | سورة الرحمن - الطريق إلى الله
+W9197 | 5.20 ميجا; | Audio file with ID3 version 2.3.0 | سورة الواقعة - الطريق إلى الله
+W9198 | 5.60 ميجا; | Audio file with ID3 version 2.3.0 | سورة الحديد - الطريق إلى الله
+W9199 | 29.00 ميجا; | Audio file with ID3 version 2.3.0 | جزء قد سمع - الطريق إلى الله
+W9200 | 31.00 ميجا; | Audio file with ID3 version 2.3.0 | جزء تبارك - الطريق إلى الله
+W9201 | 31.00 ميجا; | Audio file with ID3 version 2.3.0 | جزء عم - الطريق إلى الله
+W9202 | 15.00 ميجا; | Audio file with ID3 version 2.3.0, contains: MPEG ADTS, layer III, v1, 192 kbps, 48 kHz, JntStereo | دعاء ختم القرآن - الطريق إلى الله
