@@ -1,0 +1,20 @@
+ok   waqfeya opens 1978ms صفحة ١ من ٩٦
+ok   waqfeya swipe right = next صفحة ٢ من ٩٦
+ok   waqfeya swipe left = back
+ok   waqfeya next button
+ok   waqfeya no line: says so صفحة ١١ من ٩٦
+ok   waqfeya opens again when asked
+ok   Back closes the book
+ok   mushaf reader opens 1ms صفحة ٣٠٠ من ٦٠٤
+ok   mushaf reader swipe right = next
+FAIL mushaf reader swipe left = back ""
+ok   mushaf reader next button
+ok   mushaf reader no line: says so
+ok   mushaf reader opens again when asked
+ok   Back closes the reader
+ERR num TypeError: Cannot read properties of undefined (reading 'click')
+    at <anonymous>:1:306
+    at <anonymous>:1:327
+    at <anonymous>:1:331 in (()=>{ const i=[...document.querySelectorAll('input')].find(x=>x.getClientRects().length&&x.type!=='file'); i.value='999
+errors: none
+FAILED 2
