@@ -1,0 +1,33 @@
+live 1
+  FAIL live 93:1 {"ayat":[],"R":[]}
+   yellow []
+    no result
+37:24 0 Husary_128kbps {
+  his: 0.7,
+  sheikh: 0.18,
+  line: 'وقفتَ هنا، والشيخ وصل الكلمة بما بعدها.'
+}
+37:24 0 Minshawy_Murattal_128kbps { his: 0.7, sheikh: 0.57, line: '' }
+37:24 0 Ayman_Sowaid_64kbps { his: 0.7, sheikh: 0.96, line: '' }
+44:11 1 Husary_128kbps { his: 0.8, sheikh: 1.59, line: '' }
+44:11 1 Minshawy_Murattal_128kbps { his: 0.8, sheikh: 0.63, line: '' }
+44:11 1 Ayman_Sowaid_64kbps { his: 0.8, sheikh: 1.7, line: '' }
+35:21 2 Husary_128kbps { his: 0, sheikh: 0, line: '' }
+35:21 2 Minshawy_Murattal_128kbps { his: 0, sheikh: 0, line: '' }
+35:21 2 Ayman_Sowaid_64kbps { his: 0, sheikh: 0, line: '' }
+80:19 1 Husary_128kbps {
+  his: 1.22,
+  sheikh: 0.04,
+  line: 'وقفتَ هنا، والشيخ وصل الكلمة بما بعدها.'
+}
+80:19 1 Minshawy_Murattal_128kbps {
+  his: 1.22,
+  sheikh: 0.06,
+  line: 'وقفتَ هنا، والشيخ وصل الكلمة بما بعدها.'
+}
+80:19 1 Ayman_Sowaid_64kbps {
+  his: 1.22,
+  sheikh: 0.03,
+  line: 'وقفتَ هنا، والشيخ وصل الكلمة بما بعدها.'
+}
+FAILED: 1
