@@ -1,0 +1,3 @@
+// one leaf of a public printed book, to read with the eye: node fahs/pg.js item:leaf,...
+const fs=require('fs'); fs.mkdirSync('out',{recursive:true});
+(async()=>{ for(const q of process.argv[2].split(',')){ const [it,l]=q.split(':'); let ok=0; for(const u of ['https://archive.org/download/'+it+'/page/n'+l+'_w1400.jpg','https://archive.org/download/'+it+'/page/n'+l+'.jpg']){ for(let i=0;i<3&&!ok;i++){ try{ const r=await fetch(u,{signal:AbortSignal.timeout(60000)}); const b=Buffer.from(await r.arrayBuffer()); console.log(q,r.status,b.length,r.headers.get('content-type')); if(r.ok&&b.length>20000){ fs.writeFileSync('out/'+it.slice(0,8)+'-'+l+'.jpg',b); ok=1; } }catch(e){ console.log(q,String(e)); } } if(ok) break; } } })();
