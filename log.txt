@@ -1,0 +1,16 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+42:38 ok   at rest a finger finds the slider pRange
+42:39 hafs 302 at rest [[46,51,532],[15.5,51,19]] buttons [[46,51,532],[15.5,51,19]] margin line 0
+42:39 ok   one place, touched or not 
+42:39 hafs 302 {"dock":[0,55,590,0],"border":"0px","shadow":"none","line":51,"arrow":51,"reach":["pRange","pRange","pRange","pRange","pRange"],"arrowHit":"asSl","btns":["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"],"low":"mbM","bd":0,"pan":55}
+42:39 ok   no hairline above the slider 
+42:39 ok   line at the panel edge 4
+42:39 ok   panel height is its room [55,55]
+42:39 ok   arrow in line 0
+42:39 ok   finger finds the slider ["pRange","pRange","pRange","pRange","pRange"]
+42:39 ok   arrow pressed asSl
+42:39 ok   buttons pressed ["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"]
+42:40 ok   while reciting: 44 and one hairline [44,"1px"]
+42:40 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+42:40 ALL OK
