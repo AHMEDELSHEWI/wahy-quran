@@ -1,0 +1,10 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+38:04 old shell-v1055
+38:06 new whole after s 0 shell-v1056
+38:14 ok   same page and riwaya {"view":"imgvec","page":77,"riw":"warsh","src":"vec:77:0.521","tay":"","arch":false,"cap":null,"capR":null,"pic":[2,3,382,732],"wait":"","btn":"ورش ١٤٠٥ | المصحف والرواية: ورش، ١٤٠٥","v4":"imgvec"}
+38:15 offline ready 930
+38:16 ok   opens without a connection 
+38:17 ok   text of Warsh offline 
+38:17 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2105:195)\n    at async enginePull (<anonymous>:2110:13)\n    at async autoModel0 (<anonymous>:2562:204)\n    at async autoModel (<anonymous>:2557:34)","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1:0:0"]
+38:17 ALL OK
