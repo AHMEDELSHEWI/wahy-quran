@@ -1,0 +1,7 @@
+ERR Error: TypeError: Cannot read properties of undefined (reading 'br')
+    at u (<anonymous>:2:1586)
+    at <anonymous>:2:1912
+    at <anonymous>:2:1958
+    at <anonymous>:2:1962 in (()=>{ document.querySelectorAll('#GRD').forEach(e=>e.remove()); const g=document.createElement('div'); g.id='GRD'; g.st
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fahs/cdp.js:12:165)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/gap.js:7:34
