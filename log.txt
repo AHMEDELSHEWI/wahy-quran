@@ -1,0 +1,9 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+45:21 ===== lib 360x640 ready 1362
+45:31 at rest 0.00 16.02 360.00 506.95
+45:32 ok   lib buttons away 42 frames 
+45:33 ok   lib buttons back 42 frames 
+45:34 ok   lib away again 42 frames 
+45:34 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+45:34 ALL OK
