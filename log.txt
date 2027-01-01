@@ -1,0 +1,6 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+17:38 own {"page":[194,668],"share":73,"head":[0,63],"foot":[862,53],"over":"نسختك من جهازك («كتاب_تجربة فقط_د فلان الفلاني.pdf»)، بجودة ملفها الأصلية، محفوظة في هذا المتصفح وحده ولا تُرسَل إلى أي مكان. للتكبير اضغط «+»، ولتنتقل إلى صفحة اضغط رقمها. لاختيار ملف آخر اضغط «نسختي من الجهاز».","no":"صفحة ٢٣ من ٩٥"}
+17:38 books known 120 ["musshaf_kuweit","مصحف دولة الكويت للقراءات العشر (ملوَّن)"]
+17:38 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2154:195)\n    at async enginePull (<anonymous>:2159:13)\n    at async autoModel0 (<anonymous>:2614:206)\n    at async autoModel (<anonymous>:2609:34)"]
+17:38 ALL OK
