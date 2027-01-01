@@ -1,0 +1,58 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+45:39 ok   hafs nothing cut in the panel []
+45:39 hafs hafs ready 784 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 حفص ١٤٠٥ 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: حفص، ١٤٠٥","bad":[]} strip: 
+45:39 ok   hafs no words at the foot clean
+45:40 hafs sheet هامش الصفحة
+45:40 ok   hafs sheet without it 
+45:41 hafs margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … قواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+45:41 ok   hafs margin opens, without it 
+45:47 ok   ba nothing cut in the panel []
+45:47 ba bazzi ready 918 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 البزي ١٤٠٥ 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: البزي، ١٤٠٥","bad":[]} strip: 
+45:47 ok   ba no words at the foot clean
+45:48 ba sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة
+45:48 ok   ba sheet without it 
+45:50 ba margin هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف. … هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف.
+45:50 ok   ba margin opens, without it 
+45:55 ok   dh nothing cut in the panel []
+45:55 dh ibn_dhakwan ready 639 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 ابن ذكوان 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: ابن ذكوان، ١٤٠٥","bad":[]} strip: 
+45:55 ok   dh no words at the foot clean
+45:56 dh sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+45:56 ok   dh sheet without it 
+45:58 dh margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … قواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+45:58 ok   dh margin opens, without it 
+46:03 ok   kh nothing cut in the panel []
+46:03 kh khalaf_an_hamza ready 597 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 42 18 وِردي 12px | logBtn 42 18 أخطائي 12px | mbM 83 18 خلف عن حمزة 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: خلف عن حمزة، ١٤٠٥، السكت على المفصول","bad":[]} strip: 
+46:03 ok   kh no words at the foot clean
+46:04 kh sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+46:04 ok   kh sheet without it 
+46:06 kh margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بترك السكت. «الشامل» و«الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … لسكت قبل الهمز، وجه آخر: بترك السكت. «الشامل» و«الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+46:06 ok   kh margin opens, without it 
+46:11 ok   dk nothing cut in the panel []
+46:11 dk duri_kisai ready 566 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 42 18 وِردي 12px | logBtn 42 18 أخطائي 12px | mbM 83 18 الدوري عن الكسائي 11.5px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: الدوري عن الكسائي، ١٤٠٥","bad":[]} strip: 
+46:11 ok   dk no words at the foot clean
+46:12 dk sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+46:12 ok   dk sheet without it 
+46:14 dk margin هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف. … هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف.
+46:14 ok   dk margin opens, without it 
+46:20 ok   rs nothing cut in the panel []
+46:20 rs ruways ready 755 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 رويس ١٤٠٥ 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: رويس، ١٤٠٥، قصر المنفصل","bad":[]} strip: 
+46:20 ok   rs no words at the foot clean
+46:20 rs sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+46:20 ok   rs sheet without it 
+46:22 rs margin هامش الصفحة إغلاق ٱتَّخَذۡتُمُ٥١ وجه آخر: بالإدغام. «الكامل» ص ٨ وفي الصفحة من القواعد العامة الإدغام الكبير، وجه آخر: بالإدغام. «الكامل» ص ٨ وَيَسۡتَحۡيُونَ نِ … ه آخر: بالإدغام. «الكامل» ص ٨ وَيَسۡتَحۡيُونَ نِسَآءَكُمۡ، بَعۡدِ ذَٰلِكَ، نُّؤۡمِنَ لَكَ
+46:22 ok   rs margin opens, without it 
+46:28 ok   ka nothing cut in the panel []
+46:28 ka khalaf_al_ashir ready 655 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 خلف العاشر 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: خلف العاشر، ١٤٠٥","bad":[]} strip: 
+46:28 ok   ka no words at the foot clean
+46:29 ka sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+46:29 ok   ka sheet without it 
+46:30 ka margin هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف. … هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف.
+46:30 ok   ka margin opens, without it 
+46:36 ok   taj nothing cut in the panel []
+46:36 taj hafs ready 222 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 حفص 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: حفص، التجويد","bad":[]} strip: 
+46:36 ok   taj no words at the foot 
+46:36 taj sheet 
+46:36 ok   taj sheet without it 
+46:37 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2105:195)\n    at async enginePull (<anonymous>:2110:13)\n    at async autoModel0 (<anonymous>:2564:206)\n    at async autoModel (<anonymous>:2559:34)"]
+46:37 ALL OK
