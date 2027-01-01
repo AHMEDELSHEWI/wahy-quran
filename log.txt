@@ -1,0 +1,40 @@
+/tmp/f.pdf: 1 file pushed, 0 skipped. 98.4 MB/s (58484517 bytes in 0.567s)
+/tmp/f.pdf: 1 file pushed, 0 skipped. 282.4 MB/s (100875393 bytes in 0.341s)
+/tmp/f.pdf: 1 file pushed, 0 skipped. 261.4 MB/s (132916863 bytes in 0.485s)
+/tmp/f.pdf: 1 file pushed, 0 skipped. 76.4 MB/s (15679785 bytes in 0.196s)
+17s Performing Streamed Install
+Success
+43s press [ 887.9687647819519, 1549.2343368530273, 'اختر الملفات كلها' ] top 128
+62s chosen 4 of 4
+87s   ok   old app keeps four {"n":4,"now":0,"o":[["bridges","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":true}
+106s opening 1 false
+123s opening 2 true
+123s   ok   new page in the old app {"n":4,"now":0,"o":[["bridges","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":true}
+123s   ok   the app does not keep files yet 
+125s Performing Streamed Install
+Success
+136s   ok   new app 
+139s   ok   after the app update {"n":4,"now":0,"o":[["bridges","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":true}
+139s   ok   sound of a file the app keeps 
+185s moved in 46 s total 300768
+-rw------- 1 u0_a192 u0_a192  15679785 2027-01-01 22:48 mb_3af_3amydl1lhnvd2rf.bin
+-rw------- 1 u0_a192 u0_a192 132916863 2027-01-01 22:48 mb_3af_3amydl1lzzwnpkt.bin
+-rw------- 1 u0_a192 u0_a192 100875393 2027-01-01 22:48 mb_3af_3amydl1n8vgm41j.bin
+-rw------- 1 u0_a192 u0_a192  58484517 2027-01-01 22:48 mb_3af_3amydl1sohl5ezz.bin
+
+185s   ok   none left in the web store 
+185s   ok   all in the app {"n":4,"now":0,"o":[["bridges","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":true}
+186s 85 300
+187s emptied Cookies Cookies-journal PersistentOriginTrials Service Worker Session Storage Web Data Web Data-journal WebStorage blob_storage databases shared_proto_db 
+202s   ok   web storage lost: all still there, nothing asked {"n":4,"now":0,"o":[["bridges","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":true}
+216s asks {
+  sheet: 'مصحف وترجمة / ياسر بيومي (١٢) / القراءات (١٢) / اسم الملف: / مصحف الحفاظ / في ضبط وتوجيه فواصل الآي ومتشابه الألفاظ، لرمضان عيد مشاهرة، دار الحفاظ. / في ملف واحد أو ملفات متفرقة، وما كان عندك منه يكفي. / اختر ملفاته / أضف ملفات / ما اخترته من قبل',
+  br: 'miss',
+  brText: 'ترجمة فاضل سليمان للقراءات العشر / ⋮ / الصفحة تقديرية، فأرقام الآيات في هذا الملف لا تُقرأ. اضغطها لتكبيرها وتقليب ما حو'
+}
+277s   ok   after a restart of the phone {"n":4,"now":0,"o":[["bridges","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":true}
+299s   ok   with no connection {"n":4,"now":0,"o":[["bridges","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":true}
+299s   ok   opens with no connection 
+308s صفحة ١ من ٧٢٦ | 
+308s crashes none
+308s FAILED: 0
