@@ -1,0 +1,13 @@
+Q محمود عبد الملك 8905
+Q محمود عبدالملك 6851
+Q title:(محمود عبد الملك) 83
+Q creator:(محمود عبد الملك) 2
+Q title:(mahmoud abdelmalek) 0
+Q title:(mahmoud abdel malek) 1
+Q title:(mahmoud abdulmalik) 0
+Q title:(mahmoud abd almalk) 0
+Q title:(محمود عبدالملك) 4
+Q tlawat-dr_m-abd-almalk 1
+Q TheHolyQuran_SheikhMahmoudAbdulMalik 1
+Q مسجد التقوى AND المنصورة AND تهجد 0
+items 585
