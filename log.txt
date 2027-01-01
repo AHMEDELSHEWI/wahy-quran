@@ -1,0 +1,122 @@
+CUT ar-tafsir-al-wasit tried 584 whole 1 side 30 bad 32
+  2:286 v1 leaf 659 (last) VOLEND ends leaf 659 volume 674
+  3:200 v2 leaf 381 (last) VOLEND ends leaf 381 volume 391
+  4:176 v3 leaf 408 (last) VOLEND ends leaf 408 volume 421
+  5:120 v4 leaf 353 (last) VOLEND ends leaf 353 volume 359; TINY h 199
+  6:165 v5 leaf 230 (last) SHORT ends leaf 234 next begins 240
+  7:206 v5 leaf 463 (last) VOLEND ends leaf 463 volume 471
+  9:129 v6 leaf 432 (last) VOLEND ends leaf 432 volume 443; TINY h 196
+  10:109 v7 leaf 141 (last) SHORT ends leaf 142 next begins 155
+  11:123 v7 leaf 295 (last) SHORT ends leaf 295 next begins 312
+  12:111 v7 leaf 425 (last) SHORT ends leaf 425 next begins 436
+  13:18 v7 leaf 466 SIDE 3 [466,277,1753,311,1829]
+  13:43 v7 leaf 497 (last) SHORT ends leaf 498 next begins 508
+  14:52 v7 leaf 579 (last) VOLEND ends leaf 579 volume 601
+  18:110 v8 leaf 587 (last) VOLEND ends leaf 588 volume 596
+  22:78 v9 leaf 345 (last) VOLEND ends leaf 345 volume 354
+  27:93 v10 leaf 364 (last) SHORT ends leaf 364 next begins 372
+  28:86 v10 leaf 442 (last) VOLEND ends leaf 442 volume 449
+  29:26 v11 leaf 28 SIDE 5 [28,197,1684,533,1758]
+  29:69 v11 leaf 57 (last) SHORT ends leaf 57 next begins 64
+  35:45 v11 leaf 358 (last) VOLEND ends leaf 358 volume 366
+  41:54 v12 leaf 366 (last) VOLEND ends leaf 366 volume 373
+  67:30 v15 leaf 29 (last) SHORT ends leaf 29 next begins 35; TINY h 193
+  68:52 v15 leaf 61 (last) SHORT ends leaf 62 next begins 66
+  69:51 v15 leaf 86 (last) SHORT ends leaf 87 next begins 90
+  73:20 v15 leaf 164 (last) SHORT ends leaf 169 next begins 172
+  74:56 v15 leaf 191 (last) SHORT ends leaf 192 next begins 195
+  76:31 v15 leaf 229 (last) SHORT ends leaf 229 next begins 231
+  80:38 v15 leaf 292 TINY h 202
+  81:7 v15 leaf 297 SIDE 2 [298,96,1742,288,1812]
+  81:8 v15 leaf 298 SIDE 2 [298,246,1820,291,1814]
+  81:9 v15 leaf 298 SIDE 5 [298,246,1735,314,1810]
+  81:14 v15 leaf 299 SIDE 2 [299,173,1709,349,1719]
+  81:28 v15 leaf 305 SIDE 2 [305,178,1663,676,1741]
+  82:9 v15 leaf 311 SIDE 8 [311,208,1691,365,1783]
+  83:27 v15 leaf 326 SIDE 2 [326,336,1700,729,1773]
+  83:28 v15 leaf 326 SIDE 5 [326,219,1698,736,1781]
+  85:14 v15 leaf 346 TINY h 185
+  87:1 v15 leaf 360 SIDE 5 [361,172,1657,330,1753]
+  87:2 v15 leaf 361 SIDE 3 [361,170,1662,528,1753]
+  87:18 v15 leaf 367 (last) SHORT ends leaf 368 next begins 371
+  88:26 v15 leaf 378 (last) SHORT ends leaf 378 next begins 381
+  89:1 v15 leaf 381 WHOLE page
+  90:4 v15 leaf 400 SIDE 3 [401,207,1693,259,1778]
+  91:10 v15 leaf 412 SIDE 6 [412,234,1823,552,1838]
+  91:14 v15 leaf 415 SIDE 3 [415,174,1664,432,1738]
+  91:15 v15 leaf 415 (last) SIDE 2 [415,172,1658,199,1780]
+  92:19 v15 leaf 422 SIDE 3 [422,189,1679,609,1799]
+  93:3 v15 leaf 426 SIDE 2 [427,196,1744,314,1807]
+  93:4 v15 leaf 427 SIDE 7 [427,191,1682,314,1807]
+  93:8 v15 leaf 430 SIDE 9 [430,221,1767,612,1780]
+  93:9 v15 leaf 430 SIDE 7 [430,213,1758,525,1788]
+  93:10 v15 leaf 431 SIDE 3 [431,182,1667,523,1788]
+  94:4 v15 leaf 438 SIDE 5 [438,224,1740,398,1808]
+  100:3 v15 leaf 481 TINY h 110
+  101:10 v15 leaf 490 SIDE 3 [490,241,1723,743,1797]
+  102:7 v15 leaf 495 SIDE 3 [495,171,1642,496,1718]
+  102:8 v15 leaf 495 (last) SIDE 6 [495,154,1637,189,1773]
+  103:3 v15 leaf 500 (last) SIDE 4 [501,208,1805,304,1810]
+  106:4 v15 leaf 515 (last) SHORT ends leaf 515 next begins 517
+  108:1 v15 leaf 520 SIDE 11 [520,203,1687,561,1762]
+  113:1 v15 leaf 543 SIDE 7 [543,375,1556,447,1755]
+  113:2 v15 leaf 543 SIDE 2 [543,194,1682,447,1756]
+  114:6 v15 leaf 548 (last) TINY h 250
+CUT tafsir-ibn-al-jawzi tried 181 whole 6 side 3 bad 47
+  2:119 v1 leaf 485 WHOLE page
+  3:200 v3 leaf 373 (last) SIDE 2 [374,653,3166,781,3769]
+  4:16 v4 leaf 59 SHORT ends leaf 59 next begins 61
+  4:176 v4 leaf 367 (last) SIDE 6 [368,554,3462,616,3859]
+  6:14 v5 leaf 310 WHOLE page
+  9:129 v7 leaf 56 (last) WHOLE page
+  12:111 v8 leaf 56 (last) SHORT ends leaf 57 next begins 59
+  16:126 v8 leaf 390 (last) SHORT ends leaf 394 next begins 397
+  20:133 v9 leaf 329 (last) SHORT ends leaf 330 next begins 333
+  23:112 v10 leaf 58 (last) SHORT ends leaf 61 next begins 63
+  29:67 v10 leaf 422 (last) SHORT ends leaf 423 next begins 425
+  32:23 v11 leaf 44 (last) SHORT ends leaf 49 next begins 51
+  33:72 v11 leaf 137 (last) SHORT ends leaf 139 next begins 141
+  34:51 v11 leaf 185 (last) SHORT ends leaf 189 next begins 191
+  35:3 v11 leaf 192 WHOLE page
+  35:44 v11 leaf 223 (last) SHORT ends leaf 223 next begins 225
+  36:77 v11 leaf 276 (last) SHORT ends leaf 279 next begins 281
+  37:164 v11 leaf 344 (last) SIDE 5 [345,667,3238,750,3596]
+  41:53 v12 leaf 77 (last) SHORT ends leaf 78 next begins 81
+  43:84 v12 leaf 158 (last) SHORT ends leaf 161 next begins 163
+  44:43 v12 leaf 178 (last) WHOLE page
+  46:33 v12 leaf 227 (last) SHORT ends leaf 230 next begins 233
+  47:35 v12 leaf 256 (last) SHORT ends leaf 259 next begins 261
+  48:29 v12 leaf 290 (last) SHORT ends leaf 297 next begins 299
+  51:52 v12 leaf 381 (last) SHORT ends leaf 385 next begins 387
+  52:44 v12 leaf 406 (last) SHORT ends leaf 409 next begins 411
+  53:56 v12 leaf 441 (last) SHORT ends leaf 443 next begins 445
+  54:47 v12 leaf 466 (last) SHORT ends leaf 471 next begins 473
+  56:83 v13 leaf 43 (last) SHORT ends leaf 47 next begins 49
+  78:1 v14 leaf 5 (last) SHORT ends leaf 25 next begins 27
+  79:34 v14 leaf 46 (last) SHORT ends leaf 49 next begins 51
+  80:33 v14 leaf 65 (last) SHORT ends leaf 67 next begins 69
+  82:1 v14 leaf 85 (last) SHORT ends leaf 91 next begins 93
+  84:15 v14 leaf 118 (last) SHORT ends leaf 125 next begins 127
+  85:1 v14 leaf 127 (last) SHORT ends leaf 141 next begins 143
+  86:11 v14 leaf 150 (last) SHORT ends leaf 151 next begins 153
+  87:1 v14 leaf 153 SHORT ends leaf 153 next begins 158
+  87:14 v14 leaf 158 (last) WHOLE page
+  88:8 v14 leaf 169 (last) SHORT ends leaf 173 next begins 175
+  90:11 v14 leaf 211 (last) SHORT ends leaf 215 next begins 217
+  91:11 v14 leaf 223 (last) SHORT ends leaf 225 next begins 227
+  92:12 v14 leaf 234 (last) SHORT ends leaf 235 next begins 237
+  93:1 v14 leaf 237 (last) SHORT ends leaf 246 next begins 249
+  95:1 v14 leaf 257 (last) SHORT ends leaf 265 next begins 267
+  96:6 v14 leaf 269 (last) SHORT ends leaf 273 next begins 275
+  98:1 v14 leaf 287 (last) SHORT ends leaf 290 next begins 293
+  100:1 v14 leaf 299 (last) SHORT ends leaf 306 next begins 309
+  102:1 v14 leaf 313 (last) SHORT ends leaf 319 next begins 321
+  103:1 v14 leaf 321 (last) SHORT ends leaf 322 next begins 325
+  104:1 v14 leaf 325 (last) SHORT ends leaf 331 next begins 333
+  105:1 v14 leaf 333 (last) SHORT ends leaf 341 next begins 343
+  106:1 v14 leaf 343 (last) SHORT ends leaf 347 next begins 349
+  107:1 v14 leaf 349 (last) SHORT ends leaf 354 next begins 357
+  108:1 v14 leaf 357 (last) SHORT ends leaf 362 next begins 365
+  109:1 v14 leaf 365 (last) SHORT ends leaf 367 next begins 369
+  113:1 v14 leaf 383 (last) SHORT ends leaf 389 next begins 391
+errors: none
