@@ -1,0 +1,63 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+engine there 2385
+
+warsh|tb:17:67:1-5|67:1-5|ext=mp3,shot
+  ok   riwaya "warsh"
+  ok   the panel needs no scrolling 
+  took 32.9 s for 99.9 s speed 0.04325865394738136 {
+  sec: 99.8661224489796,
+  ms: 27201.29999999999,
+  found: 0,
+  whole: false
+} at first track 5241 page 562
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 100, 1198964, 'audio/mpeg' ]
+
+warsh|tb:17:36:1-6|36:1-6|ext=ogg
+  ok   riwaya "warsh"
+  took 18.0 s for 51.5 s speed 0.04282104654403921 { sec: 51.48, ms: 13834.199999999953, found: 0, whole: true } at first track 3705 page 440
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 51, 254256, 'audio/ogg' ]
+
+hafs|ea:Husary_64kbps:78:1-16|78:1-16|ext=m4a
+  ok   riwaya "hafs"
+  took 35.3 s for 120.9 s speed 0.04036368868274441 { sec: 120.87466666666666, ms: 30335.5, found: 0, whole: false } at first track 5672 page 582
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 121, 1971886, 'audio/x-m4a' ]
+
+hafs|sil|ask|shot
+  ok   riwaya "hafs"
+  ok   the panel needs no scrolling 
+  ok   he is asked "لم أسمع تلاوة واضحة في هذا التسجيل."
+
+qalun|tb:19:18:1-5|18:1-5|ext=wav
+  ok   riwaya "qalun"
+  took 20.1 s for 63.9 s speed 0.04093145904582535 { sec: 63.86, ms: 14986.699999999953, found: 0, whole: true } at first track 2140 page 293
+  ok   ayat {"miss":[],"more":[]}
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 64, 5632970, 'audio/wav' ]
+
+FAILED: 0
