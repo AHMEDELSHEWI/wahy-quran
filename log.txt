@@ -1,0 +1,60 @@
+ready 25
+  ok   whole: today {"scroll":0,"h":624,"wide":0,"cut":[]}
+  ok   every row of today has its button ""
+  ok   whole: today 2 {"scroll":0,"h":502,"wide":0,"cut":[]}
+  ok   whole: khatma form {"scroll":0,"h":428,"wide":0,"cut":[]}
+خطتك: ٤٨٤ صفحة في ٢١ يومًا: نحو ٢٣٫٥ صفحة كل يوم.
+  ok   place shown "١٢١"
+خطتك: ٤٨٤ صفحة في ٥٠ يومًا: نحو ١٠ صفحات كل يوم. والختمات التالية بالمقدار نفسه.
+  ok   ten pages a day gives the end "2027-02-19"
+  ok   whole: khatma form 10 {"scroll":0,"h":447,"wide":0,"cut":[]}
+  ok   khatma: end moved, place and today kept [49,120,110,10]
+  ok   kept for the next khatmat ""
+  ok   whole: wird form {"scroll":0,"h":535,"wide":0,"cut":[]}
+خطتك: ٥٦٠ صفحة في ٣٠ يومًا: نحو ١٨٫٧ صفحة كل يوم.
+  ok   place set forward [44,45,"مراجعة القرآن في شهر",{"k":20819,"p0":44,"t":19,"ai":[],"vp":[],"w":0,"e":0,"sp":[]}]
+  ok   its reminder off ""
+  ok   whole: mine {"scroll":0,"h":547,"wide":0,"cut":[]}
+  ok   an end that has passed: a new one offered ["2027-01-15","خطتك: ٣٠٠ صفحة في ١٥ يومًا: نحو ٢٠ صفحة كل يوم.","٣٠٥"]
+تلاوة الجزء ٢٠ إلى ٢٢ | خطتك: ٦٠ صفحة في ١٥ يومًا: نحو ٤ صفحات كل يوم. | ٣٨٢
+  ok   whole: range form {"scroll":0,"h":580,"wide":0,"cut":[]}
+تلاوة الجزء ٢٠ إلى ٢٢ warsh ٣٨٢
+  ok   whole: range form Warsh {"scroll":0,"h":597,"wide":0,"cut":[]}
+تسميع الجزء ٢٠ إلى ٢٢
+  ok   range, kind and riwaya ["تسميع الجزء ٢٠ إلى ٢٢",381,14,"warsh"]
+  ok   a nightly surah: no end, place or amount ""
+تلاوة سورة الكهف خطتك: نحو ١٢ صفحة كل جمعة.
+  ok   nightly to Friday "تلاوة سورة الكهف"
+  ok   no: nothing changes ""
+  ok   whole: cancelled {"scroll":0,"h":567,"wide":0,"cut":[]}
+  ok   khatma cancelled, all kept [120]
+  ok   out of today ""
+  ok   undo: as it was ""
+  ok   back in today ""
+  ok   whole: card {"scroll":0,"h":611,"wide":0,"cut":[]}
+  ok   whole: card cancelled {"scroll":0,"h":434,"wide":0,"cut":[]}
+  ok   back after five days: the end moved by five [54]
+  ok   wird cancelled ""
+  ok   whole: plan form {"scroll":0,"h":596,"wide":0,"cut":[]}
+  ok   plan cancelled, its undo shown ""
+  ok   whole: after plan {"scroll":0,"h":535,"wide":0,"cut":[]}
+  ok   whole: mine with the cancelled {"scroll":0,"h":470,"wide":0,"cut":[]}
+  ok   whole: the cancelled {"scroll":0,"h":290,"wide":0,"cut":[]}
+عهدي مع الله
+أُلغي في ١ يناير
+أعِده
+حفظ جزء عمّ من سورة الناس
+أُلغي في ١ يناير
+أعِده
+رجوع
+  ok   plan back ""
+  ok   wird back ""
+  ok   whole: new form {"scroll":0,"h":568,"wide":0,"cut":[]}
+  ok   new: no editing rows ""
+  ok   new saved ""
+  ok   recitation days kept ""
+  ok   whole: (new form Warsh) {"scroll":0,"h":568,"wide":0,"cut":[]}
+  ok   form by a finger ""
+  ok   Back leaves the form, not the sheet ""
+errors: none
+FAILED 0
