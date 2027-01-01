@@ -1,0 +1,16 @@
+4
+model name	: Intel(R) Xeon(R) 6973P-C
+48:43 duri_abi_amr 8 3000 ["duri_abi_amr-tتوسط المنفصل","duri_abi_amr-tتوسط المنفصل",null,"ui2 imm calm vecv",[]]
+48:49 duri_abi_amr 8 6000 ["duri_abi_amr-tتوسط المنفصل","duri_abi_amr-tتوسط المنفصل",null,"ui2 imm calm vecv",[]]
+48:58 duri_abi_amr 8 9000 ["duri_abi_amr-tتوسط المنفصل","duri_abi_amr-tتوسط المنفصل",null,"ui2 imm calm vecv",[]]
+49:02 warsh 8 3000 ["warsh-t1طول البدل مع التقليل","warsh-t1طول البدل مع التقليل",null,"ui2 imm calm vecv",[]]
+49:08 warsh 8 6000 ["warsh-t1طول البدل مع التقليل","warsh-t1طول البدل مع التقليل",null,"ui2 imm calm vecv",["jdW"]]
+49:17 warsh 8 9000 ["warsh-t1طول البدل مع التقليل","warsh-t1طول البدل مع التقليل",null,"ui2 imm calm vecv",["jdW"]]
+49:21 ibn_dhakwan 8 3000 ["ibn_dhakwan","ibn_dhakwan",null,"ui2 imm calm vecv",[]]
+49:27 ibn_dhakwan 8 6000 ["ibn_dhakwan","ibn_dhakwan",null,"ui2 imm calm vecv",["jdW"]]
+49:36 ibn_dhakwan 8 9000 ["ibn_dhakwan","ibn_dhakwan",null,"ui2 imm calm vecv",["jdW"]]
+49:39 ibn_dhakwan 22 3000 ["ibn_dhakwan","ibn_dhakwan",null,"ui2 imm calm vecv",[]]
+49:45 ibn_dhakwan 22 6000 ["ibn_dhakwan","ibn_dhakwan",null,"ui2 imm calm vecv",["jdW"]]
+49:54 ibn_dhakwan 22 9000 ["ibn_dhakwan","ibn_dhakwan",null,"ui2 imm calm vecv",["jdW"]]
+49:54 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2105:195)\n    at async enginePull (<anonymous>:2110:13)\n    at async autoModel0 (<anonymous>:2564:206)\n    at async autoModel (<anonymous>:2559:34)","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1&nooff=1&page=8:0:0","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1&nooff=1&page=8:0:0","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1&nooff=1&page=22:0:0"]
+49:54 ALL OK
