@@ -1,0 +1,213 @@
+test > [button] إغلاق :: -> closed to page
+test > [button] بالسور ::
+test > [button] بالأجزاء :: -> adwTest
+test > [select] ١ الفاتحة ٢ البقرة ٣ آل عمران ٤ النساء ٥ ::
+test > [select] ١ الفاتحة ٢ البقرة ٣ آل عمران ٤ النساء ٥ ::
+test > [select] ٣ ٥ ١٠ ١٥ ٢٠ ::
+test > [select] آية واحدة آيتان ٣ آيات ٥ آيات ::
+test > [button] ابدأ الاختبار :: -> closed to page
+test > [button] بصوت القارئ، بلا لمس :: -> closed to page
+log > [button] هذه التلاوة :: -> natD
+log > [button] السابقة ١٠ ::
+log > [button] الصفحات :: -> natD
+log > [button] الجلسات :: -> natD
+log > [button] إغلاق :: -> closed to page
+log > [button] ابدأ من الصفر :: -> natD
+log > [button] القائمة كلها :: -> natD
+log > [button] حرف ٨ ::
+log > [button] ناقص ١ :: -> natD
+log > [button] حركة ١ :: -> natD
+log > [button] الصواب بصوت الشيخ :: -> natD
+log > [button] كلمة الشيخ :: -> natD
+log > [button] المصحف :: -> closed to page
+log > [button] الشرح :: -> natD
+log > [button] أصبتُ :: -> natD
+log > [button] التالي › :: -> natD
+rec > [button] إغلاق :: -> closed to page
+rec > [button] الإذاعات :: -> fwAudio
+rec > [button] القرّاء ::
+rec > [button] دون إنترنت :: -> fwAudio
+rec > [button] حفص عن عاصم :: -> fwAudio
+rec > [input] ابحث باسم القارئ ::
+rec > [button] مشايخي ::
+rec > [button] المرتّل :: -> fwAudio
+rec > [button] المجوّد :: -> fwAudio
+rec > [button] المعلّم :: -> fwAudio
+rec > [button] الحصري، المنشاوي، سويد، صوفي، المعصراوي ::
+rec > [button] عبد الحكم :: -> fwAudio
+rec > [button of 11] مرتّل :: -> fwAudio
+rec > [button of 11] مجوّد :: -> fwAudio
+rec > [button of 11] مرتّل :: -> fwAudio
+test > بالأجزاء > [button] إغلاق :: -> closed to page
+test > بالأجزاء > [button] بالسور :: -> adwTest
+test > بالأجزاء > [button] بالأجزاء ::
+test > بالأجزاء > [select] الجزء ١ الجزء ٢ الجزء ٣ الجزء ٤ الجزء ٥  ::
+test > بالأجزاء > [select] الجزء ١ الجزء ٢ الجزء ٣ الجزء ٤ الجزء ٥  ::
+test > بالأجزاء > [select] ٣ ٥ ١٠ ١٥ ٢٠ ::
+test > بالأجزاء > [select] آية واحدة آيتان ٣ آيات ٥ آيات ::
+test > بالأجزاء > [button] ابدأ الاختبار :: -> closed to page
+test > بالأجزاء > [button] بصوت القارئ، بلا لمس :: -> closed to page
+log > هذه التلاوة > [button] هذه التلاوة ::
+log > هذه التلاوة > [button] السابقة ١٠ :: -> natD
+log > هذه التلاوة > [button] الصفحات :: -> natD
+log > هذه التلاوة > [button] الجلسات :: -> natD
+log > هذه التلاوة > [button] إغلاق :: -> closed to page
+log > هذه التلاوة > [button] أخطائي السابقة ١٠ :: -> natD
+log > الصفحات > [button] هذه التلاوة :: -> natD
+log > الصفحات > [button] السابقة ١٠ :: -> natD
+log > الصفحات > [button] الصفحات ::
+log > الصفحات > [button] الجلسات :: -> natD
+log > الصفحات > [button] إغلاق :: -> closed to page
+log > الجلسات > [button] هذه التلاوة :: -> natD
+log > الجلسات > [button] السابقة ١٠ :: -> natD
+log > الجلسات > [button] الصفحات :: -> natD
+log > الجلسات > [button] الجلسات ::
+log > الجلسات > [button] إغلاق :: -> closed to page
+log > الجلسات > [button] استمع ::
+log > الجلسات > [button] مشاركة :: [share تسجيل جلسة تسميع]
+log > الجلسات > [button] حذف :: -> natD
+log > ابدأ من الصفر > [button] هذه التلاوة :: -> natD
+log > ابدأ من الصفر > [button] السابقة ١٠ :: -> natD
+log > ابدأ من الصفر > [button] الصفحات :: -> natD
+log > ابدأ من الصفر > [button] الجلسات :: -> natD
+log > ابدأ من الصفر > [button] إغلاق :: -> closed to page
+log > ابدأ من الصفر > [button] نعم، ابدأ من الصفر :: -> natD
+log > ابدأ من الصفر > [button] لا :: -> natD
+log > القائمة كلها > [button] هذه التلاوة :: -> natD
+log > القائمة كلها > [button] السابقة ١٠ :: -> natD
+log > القائمة كلها > [button] الصفحات :: -> natD
+log > القائمة كلها > [button] الجلسات :: -> natD
+log > القائمة كلها > [button] إغلاق :: -> closed to page
+log > القائمة كلها > [button] ابدأ من الصفر :: -> natD
+log > القائمة كلها > [button] خطأ خطأ :: -> natD
+log > القائمة كلها > [button] حرف ٨ :: -> natD
+log > القائمة كلها > [button] ناقص ١ :: -> natD
+log > القائمة كلها > [button] حركة ١ :: -> natD
+log > القائمة كلها > [button of 10] حرف مكان حرف :: -> natD
+log > القائمة كلها > [button of 10] حرف ناقص :: -> natD
+log > القائمة كلها > [button of 10] حرف مكان حرف :: -> natD
+log > ناقص ١ > [button] هذه التلاوة :: -> natD
+log > ناقص ١ > [button] السابقة ١٠ :: -> natD
+log > ناقص ١ > [button] الصفحات :: -> natD
+log > ناقص ١ > [button] الجلسات :: -> natD
+log > ناقص ١ > [button] إغلاق :: -> closed to page
+log > ناقص ١ > [button] ابدأ من الصفر :: -> natD
+log > ناقص ١ > [button] القائمة كلها :: -> natD
+log > ناقص ١ > [button] حرف ٨ :: -> natD
+log > ناقص ١ > [button] ناقص ١ :: -> natD
+log > ناقص ١ > [button] حركة ١ :: -> natD
+log > ناقص ١ > [button] الصواب بصوت الشيخ :: -> natD
+log > ناقص ١ > [button] كلمة الشيخ :: -> natD
+log > ناقص ١ > [button] المصحف :: -> closed to page
+log > ناقص ١ > [button] الشرح :: -> natD
+log > ناقص ١ > [button] أصبتُ :: -> natD
+log > حركة ١ > [button] هذه التلاوة :: -> natD
+log > حركة ١ > [button] السابقة ٩ :: -> natD
+log > حركة ١ > [button] الصفحات :: -> natD
+log > حركة ١ > [button] الجلسات :: -> natD
+log > حركة ١ > [button] إغلاق :: -> closed to page
+log > حركة ١ > [button] ابدأ من الصفر :: -> natD
+log > حركة ١ > [button] القائمة كلها :: -> natD
+log > حركة ١ > [button] حرف ٨ :: -> natD
+log > حركة ١ > [button] حركة ١ :: -> natD
+log > حركة ١ > [button] كلمة الشيخ :: -> natD
+log > حركة ١ > [button] المصحف :: -> natD
+log > حركة ١ > [button] الشرح :: -> natD
+log > حركة ١ > [button] أصبتُ :: -> closed to page
+log > حركة ١ > [button] التالي › :: -> natD
+log > الصواب بصوت الشيخ > [button] هذه التلاوة :: -> natD
+log > الصواب بصوت الشيخ > [button] السابقة ١٠ :: -> natD
+log > الصواب بصوت الشيخ > [button] الصفحات :: -> natD
+log > الصواب بصوت الشيخ > [button] الجلسات :: -> natD
+log > الصواب بصوت الشيخ > [button] إغلاق :: -> closed to page
+log > الصواب بصوت الشيخ > [button] ابدأ من الصفر :: -> natD
+log > الصواب بصوت الشيخ > [button] القائمة كلها :: -> natD
+log > الصواب بصوت الشيخ > [button] حرف ٨ :: -> natD
+log > الصواب بصوت الشيخ > [button] ناقص ١ :: -> natD
+log > الصواب بصوت الشيخ > [button] حركة ١ :: -> natD
+log > الصواب بصوت الشيخ > [button] كلمة الشيخ :: -> natD
+log > الصواب بصوت الشيخ > [button] المصحف :: -> closed to page
+log > الصواب بصوت الشيخ > [button] الشرح :: -> natD
+log > الصواب بصوت الشيخ > [button] أصبتُ :: -> natD
+log > الصواب بصوت الشيخ > [button] التالي › :: -> natD
+log > الشرح > [button] هذه التلاوة :: -> natD
+log > الشرح > [button] السابقة ١٠ :: -> natD
+log > الشرح > [button] الصفحات :: -> natD
+log > الشرح > [button] الجلسات :: -> natD
+log > الشرح > [button] إغلاق :: -> closed to page
+log > الشرح > [button] ابدأ من الصفر :: -> natD
+log > الشرح > [button] القائمة كلها :: -> natD
+log > الشرح > [button] حرف ٨ :: -> natD
+log > الشرح > [button] ناقص ١ :: -> natD
+log > الشرح > [button] حركة ١ :: -> natD
+log > الشرح > [button] الصواب بصوت الشيخ :: -> natD
+log > الشرح > [button] كلمة الشيخ :: -> natD
+log > الشرح > [button] المصحف :: -> closed to page
+log > الشرح > [button] الشرح :: -> natD
+log > الشرح > [button] أصبتُ :: -> natD
+log > الشرح > [button] التالي › :: COVERED by DIV
+log > الشرح > [button] إغلاق :: -> natD
+log > أصبتُ > [button] هذه التلاوة :: -> natD
+log > أصبتُ > [button] السابقة ٩ :: -> natD
+log > أصبتُ > [button] الصفحات :: -> natD
+log > أصبتُ > [button] الجلسات :: -> natD
+log > أصبتُ > [button] إغلاق :: -> closed to page
+log > أصبتُ > [button] ابدأ من الصفر :: -> natD
+log > أصبتُ > [button] القائمة كلها :: -> natD
+log > أصبتُ > [button] حرف ٧ :: -> natD
+log > أصبتُ > [button] ناقص ١ :: -> natD
+log > أصبتُ > [button] حركة ١ :: -> natD
+log > أصبتُ > [button] تراجع :: -> natD
+log > أصبتُ > [button] الصواب بصوت الشيخ :: -> natD
+log > أصبتُ > [button] كلمة الشيخ :: -> natD
+log > أصبتُ > [button] المصحف :: -> closed to page
+log > أصبتُ > [button] الشرح :: -> natD
+log > أصبتُ > [button] أصبتُ :: -> natD
+log > أصبتُ > [button] التالي › :: -> natD
+log > التالي › > [button] هذه التلاوة :: -> natD
+log > التالي › > [button] السابقة ٩ :: -> natD
+log > التالي › > [button] الصفحات :: -> natD
+log > التالي › > [button] الجلسات :: -> natD
+log > التالي › > [button] إغلاق :: -> closed to page
+log > التالي › > [button] ابدأ من الصفر :: -> natD
+log > التالي › > [button] القائمة كلها :: -> natD
+log > التالي › > [button] حرف ٧ :: -> natD
+log > التالي › > [button] ناقص ١ :: -> natD
+log > التالي › > [button] حركة ١ :: -> natD
+log > التالي › > [button] الصواب بصوت الشيخ :: -> natD
+log > التالي › > [button] كلمة الشيخ :: -> natD
+log > التالي › > [button] المصحف :: -> closed to page
+log > التالي › > [button] الشرح :: -> natD
+log > التالي › > [button] أصبتُ :: -> natD
+log > التالي › > [button] ‹ السابق :: -> natD
+log > التالي › > [button] التالي › ::
+rec > الإذاعات > [button] إغلاق :: -> closed to page
+rec > الإذاعات > [button] الإذاعات ::
+rec > الإذاعات > [button] القرّاء :: -> fwAudio
+rec > الإذاعات > [button] دون إنترنت :: -> fwAudio
+rec > الإذاعات > [button] القاهرة القرآن الكريم :: -> fwAudio
+rec > الإذاعات > [button] السعودية القرآن الكريم :: -> fwAudio
+rec > الإذاعات > [input] ابحث باسم القارئ أو الإذاعة ::
+rec > الإذاعات > [button] مشايخي ::
+rec > الإذاعات > [button] المرتّل :: -> fwAudio
+rec > الإذاعات > [button] المجوّد :: -> fwAudio
+rec > الإذاعات > [button] الروايات :: -> fwAudio
+rec > الإذاعات > [button] التفسير :: -> fwAudio
+rec > الإذاعات > [button] منوّعات :: -> fwAudio
+rec > الإذاعات > [button] مرتّل :: -> fwAudio
+rec > الإذاعات > [button] مجوّد :: -> fwAudio
+rec > الإذاعات > [button] ورش :: -> fwAudio
+rec > الإذاعات > [button] مرتّل :: -> fwAudio
+rec > الإذاعات > [button] مجوّد :: -> fwAudio
+rec > الإذاعات > [button] خلف عن حمزة :: -> fwAudio
+rec > الإذاعات > [button] السوسي :: -> fwAudio
+rec > الإذاعات > [button] مرتّل :: -> fwAudio
+rec > دون إنترنت > [button] إغلاق :: -> closed to page
+rec > دون إنترنت > [button] الإذاعات :: -> fwAudio
+rec > دون إنترنت > [button] القرّاء :: -> fwAudio
+rec > دون إنترنت > [button] دون إنترنت :: -> fwAudio
+rec > دون إنترنت > [input] on :: -> fwAudio
+rec > دون إنترنت > [button] نزّل المحدَّد (٢٣٫٥ غيغابايت) :: «لا تكفي المساحة: المطلوب ٢٣٫٥ غيغابايت، والمتاح ١٠٫٢ غيغابايت. ألغِ تحديد بعض الروايات.» -> fwAudio
+rec > دون إنترنت > [input of 13] on :: -> fwAudio
+rec > دون إنترنت > [button of 13] ★ الحصري ▾ :: -> fwAudio
+rec > دون إنترنت > [button of 13] ٢٫٢ غيغابايت :: -> fwAudio
