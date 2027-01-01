@@ -32,9 +32,9 @@
 #mrD .mv canvas.hmc{position:absolute;max-width:none;max-height:none!important;margin:0;pointer-events:none}#mrY{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;background:#fff;border:1px solid #cfd8d2;border-radius:10px;padding:8px 14px;font-size:15px;z-index:4;white-space:nowrap}
 #mrD .mb .pn{flex:1;text-align:center;font-size:15px;font-weight:600}
 /* every button in one place at the bottom (his words Dec 24 2026 «خلي الاختيارات كلها قريبة من بعض»): the page line, the slider, then two small rows */
-#mrD .mbx{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#fff;border-top:1px solid #dfe9e2;border-radius:14px 14px 0 0;box-shadow:0 -2px 10px rgba(0,0,0,.06);padding:2px 6px calc(3px + env(safe-area-inset-bottom))}
+#mrD .mbx{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#fff;padding:2px 6px calc(3px + env(safe-area-inset-bottom))}
 #mrD .mbx .mi{border:0;padding:2px 4px;font-size:14px;line-height:22px;flex-wrap:nowrap;white-space:nowrap}#mrD .mbx .mi{display:none}#mrD .mbx .mh,#mrD .mbx .mb{border:0;background:none;padding:2px 0;gap:5px;flex-wrap:nowrap}
-#mrD .mbx .mh{padding-top:32px}#mrD .mbx .b{min-height:36px;height:36px;padding:0 9px;font-size:14px;white-space:nowrap}#mrD .mbx .mh b{text-align:center;font-size:14px}#mrD .mbx .hb{flex:none}
+#mrD .mbx .mh{padding-top:16px}#mrD .mbx .b{min-height:36px;height:36px;padding:0 9px;font-size:14px;white-space:nowrap}#mrD .mbx .mh b{text-align:center;font-size:14px}#mrD .mbx .hb{flex:none}
 #mrD:not(.bars) .mbx{visibility:hidden}
 #mrD .mv{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 44px)}
 #mrJ{border:1px solid #cfd8d2;border-radius:14px;padding:14px;max-width:420px;width:92vw;background:#fff;color:#1d2b24}#mrJ::backdrop{background:rgba(0,0,0,.25)}
@@ -80,7 +80,7 @@
   async function pimg(p,pri,w){ const k=url(p), n=leaf(p); let im=null; const q=await qBook(); if(q) try{ im=await PIX.shot(q,n,PIX.rFor(q,w||width()*0.95),pri); if(!q.w) q.w=im.naturalWidth*2; }catch(e){ if(e.message==='left') throw e; } if(!im) im=await plain(p,w); im.alt='صفحة '+ARN(p); im.dataset.u=k; return im; }
   // where the page is: the same line as the main mushaf
   // the slider stands over the bottom bar when it shows, and the page is drawn whole above the bar, never under it (his pictures Dec 24)
-  let SL=null; const slpos=()=>{ const on=W.classList.contains('bars'), bx=W.querySelector('.mbx'), V=$('mrV'), bh=bx?bx.offsetHeight:0; if(SL) SL.el.style.bottom=on&&bh?(innerHeight-W.querySelector('.mh').getBoundingClientRect().top-32)+'px':'';
+  let SL=null; const slpos=()=>{ const on=W.classList.contains('bars'), bx=W.querySelector('.mbx'), V=$('mrV'), bh=bx?bx.offsetHeight:0; if(SL) SL.el.style.bottom=on&&bh?(innerHeight-bx.getBoundingClientRect().top-19)+'px':'';
     if(!V||!bh) return; const b=(bh+2)+'px'; if(V.style.paddingBottom===b) return; V.style.paddingBottom=b; const o=V.querySelector('img,canvas:not(.hmc)'); if(o) zfit(o); try{ hplace(); }catch(e){} };   /* one size and one place, whether the buttons show or not (his words Dec 31): the page always ends above them */
   new MutationObserver(slpos).observe(W,{attributes:true,attributeFilter:['class']}); window.addEventListener('resize',slpos); if(window.ResizeObserver){ const o=new ResizeObserver(slpos); o.observe($('mrI')); o.observe(W.querySelector('.mbx')); }
   const slab=n=>{ let s=''; try{ const d=gD(), a=d&&X().ayahsOfPage(n)[0]; if(a) s='سورة '+d.names[a.s-1]+'، '; }catch(e){} return s+'صفحة '+ARN(n); };   /* the surah only where this book's page map is known (every book here is mapped to the Madinah pages) */
