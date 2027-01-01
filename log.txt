@@ -1,0 +1,13 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+54:50 hafs 8 {"dock":[0,40,800,0],"border":"1px","shadow":"none","line":19,"arrow":19,"reach":["pRange","pRange","pRange","pRange","pRange"],"arrowHit":"asSl","btns":["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"],"low":"","bd":0,"pan":52}
+54:50 FAIL no hairline above the slider 
+54:50 FAIL line at the panel edge 21
+54:50 FAIL panel height is its room [40,52]
+54:50 ok   arrow in line 0
+54:50 ok   finger finds the slider ["pRange","pRange","pRange","pRange","pRange"]
+54:50 ok   arrow pressed asSl
+54:50 ok   buttons pressed ["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"]
+54:51 ok   while reciting: 44 and one hairline [44,"1px"]
+54:51 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2116:195)\n    at async enginePull (<anonymous>:2121:13)\n    at async autoModel0 (<anonymous>:2575:206)\n    at async autoModel (<anonymous>:2570:34)"]
+54:51 3 FAILED
