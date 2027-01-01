@@ -1,0 +1,14 @@
+3s Performing Streamed Install
+Success 43
+35s Performing Streamed Install
+Success 45
+58s app io.github.ahmedelshewi.musahhih/.MainActivity crashes none
+58s chrome 113.0.5672.136
+80s null
+111s button [ 308, 2281, 'افتح التطبيق' ]
+111s pid before 5002
+112s pid 5002
+116s c3 io.github.ahmedelshewi.musahhih/.MainActivity 5002
+122s c4 io.github.ahmedelshewi.musahhih/.MainActivity 5002
+131s c5 io.github.ahmedelshewi.musahhih/.MainActivity 5002
+147s c6 io.github.ahmedelshewi.musahhih/.MainActivity 5002
