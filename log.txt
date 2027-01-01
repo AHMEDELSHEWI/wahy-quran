@@ -1,0 +1,53 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+50:00 ok   su nothing cut in the panel []
+50:00 su susi ready 1863 {"panel":55,"slider":51,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 السوسي 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: السوسي، ١٤٠٥، قصر المنفصل","bad":[]} strip: الهامش مُوسَى وبالتقليل وقفًا الكامل ص ٨، ومعه ١ ‹
+50:00 ok   su no words at the foot clean
+50:01 su sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+50:01 ok   su sheet without it 
+50:03 su margin هامش الصفحة إغلاق مُوسَى٥٢ وجه آخر: بالتقليل وقفًا. «الكامل» ص ٨ نَر۪ي٥٤ وجه آخر: بالفتح. «الشامل» ص ٨ وفي الصفحة من القواعد العامة الإدغام الكبير، وجه آخر: بال … َكَ الفتح والإمالة، وجه آخر: بالفتح. «الكامل» ص ٨ يَٰمُوسۭيٰ، نَر۪ي ٱللَّهَ، وَٱلسَّلۡوۭيٰ
+50:03 ok   su margin opens, without it 
+50:08 ok   ba nothing cut in the panel []
+50:08 ba bazzi ready 818 {"panel":55,"slider":51,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 البزي ١٤٠٥ 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: البزي، ١٤٠٥","bad":[]} strip: 
+50:08 ok   ba no words at the foot clean
+50:09 ba sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة
+50:09 ok   ba sheet without it 
+50:11 ba margin هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف. … هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف.
+50:11 ok   ba margin opens, without it 
+50:17 ok   qu nothing cut in the panel []
+50:17 qu qunbul ready 1001 {"panel":55,"slider":51,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 قنبل ١٤٠٥ 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: قنبل، ١٤٠٥","bad":[]} strip: 
+50:17 ok   qu no words at the foot clean
+50:18 qu sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة
+50:18 ok   qu sheet without it 
+50:19 qu margin هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف. … هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف.
+50:19 ok   qu margin opens, without it 
+50:25 ok   hi nothing cut in the panel []
+50:25 hi hisham ready 662 {"panel":55,"slider":51,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 هشام ١٤٠٥ 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: هشام، ١٤٠٥، توسط المنفصل","bad":[]} strip: 
+50:25 ok   hi no words at the foot clean
+50:26 hi sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+50:26 ok   hi sheet without it 
+50:27 hi margin هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف. … هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف.
+50:27 ok   hi margin opens, without it 
+50:33 ok   dh nothing cut in the panel []
+50:33 dh ibn_dhakwan ready 701 {"panel":55,"slider":51,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 ابن ذكوان 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: ابن ذكوان، ١٤٠٥","bad":[]} strip: 
+50:33 ok   dh no words at the foot clean
+50:34 dh sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+50:34 ok   dh sheet without it 
+50:36 dh margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … قواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+50:36 ok   dh margin opens, without it 
+50:41 ok   kh nothing cut in the panel []
+50:41 kh khalaf_an_hamza ready 573 {"panel":55,"slider":51,"mic":0,"btn":"hmBtn 42 18 وِردي 12px | logBtn 42 18 أخطائي 12px | mbM 83 18 خلف عن حمزة 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: خلف عن حمزة، ١٤٠٥، السكت على المفصول","bad":[]} strip: 
+50:41 ok   kh no words at the foot clean
+50:42 kh sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+50:42 ok   kh sheet without it 
+50:44 kh margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بترك السكت. «الشامل» و«الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … لسكت قبل الهمز، وجه آخر: بترك السكت. «الشامل» و«الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+50:44 ok   kh margin opens, without it 
+50:49 ok   kd nothing cut in the panel []
+50:49 kd khallad ready 787 {"panel":55,"slider":51,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 خلاد ١٤٠٥ 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: خلاد، ١٤٠٥، ترك السكت","bad":[]} strip: 
+50:49 ok   kd no words at the foot clean
+50:50 kd sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+50:50 ok   kd sheet without it 
+50:52 kd margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … قواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+50:52 ok   kd margin opens, without it 
+50:52 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2116:195)\n    at async enginePull (<anonymous>:2121:13)\n    at async autoModel0 (<anonymous>:2575:206)\n    at async autoModel (<anonymous>:2570:34)"]
+50:52 ALL OK
