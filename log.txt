@@ -1,0 +1,34 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+45:32 has 9001 shell-v9001
+45:32   sw 3 activated running
+45:32   sw 0 activated running
+45:32   sw 2 activated running
+45:32   sw 1 activated running
+45:41   sw 1 activated stopping
+45:41   sw 0 activated stopping
+45:41   sw 1 activated stopped
+45:41   sw 0 activated stopped
+45:41   sw 2 activated stopping
+45:41   sw 2 activated stopped
+46:06   sw 3 activated stopping
+46:06   sw 3 activated stopped
+46:37 published 9002
+46:38   sw 4 new stopped
+46:38   sw 4 new starting
+46:38   sw 4 new starting
+46:38   sw 4 new starting
+46:38   sw 4 installing starting
+46:38   sw 4 installing running
+46:39   sw 4 installed running
+46:39   sw 3 redundant stopped
+46:39   sw 4 activating running
+46:39   sw 4 activating running
+46:39   sw 4 activating running
+46:39   sw 4 activated running
+46:39   sw 4 activated running
+46:39   sw 4 activated running
+46:39   sw 4 activated running
+46:40 SHOWN after s 2.4 (whole after 1.9)
+46:40 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+46:40 ALL OK
