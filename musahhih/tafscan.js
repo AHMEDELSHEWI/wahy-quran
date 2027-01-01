@@ -20,11 +20,11 @@
     // a book in several volumes: data/ibnkathir-idx.json gives, per surah, [first ayah of each passage, volume, leaf of the scan]
     // (found by ik-builder.html from the archive's own OCR of the 15 volumes and the open text of Ibn Kathir)
     'ar-tafsir-ibn-kathir':{item:'tkather13_202512',br:['ia800401'],sub:'تفسير ابن كثير - ط أولاد الشيخ',dir:'/28/items/tkather13_202512/تفسير ابن كثير - ط أولاد الشيخ',
-      vols:VOLS_IK,vstem:v=>'tkather'+String(v).padStart(2,'0'),ik:'data/ibnkathir-idx.json?v=5',vend:{1:547,2:527,3:480,4:401,5:430,6:507,7:491,8:478,9:461,10:530,11:387,12:367,13:565,14:531}/* the last leaf of the text in a volume whose own last passage is not followed by another: after it stand the tables */,cut:1,vocab:'ar-tafsir-ibn-kathir',oh:1,lead:1,tall:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:215,
+      vols:VOLS_IK,vstem:v=>'tkather'+String(v).padStart(2,'0'),ik:'data/ibnkathir-idx.json?v=6',vend:{1:547,2:527,3:480,4:401,5:430,6:507,7:491,8:478,9:461,10:530,11:387,12:367,13:565,14:531}/* the last leaf of the text in a volume whose own last passage is not followed by another: after it stand the tables */,cut:1,vocab:'ar-tafsir-ibn-kathir',oh:1,lead:1,tall:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:215,
       name:'تفسير القرآن العظيم (تفسير ابن كثير)',ed:'طبعة أولاد الشيخ للتراث، محققة مع تخريج الأحاديث والآثار والحكم عليها'},
     // al-Baghawi, Dar Tayba edition: data/baghawi-idx.json made the same way by ik-builder.html?book=bg (85% of passages found)
     'ar-tafsir-al-baghawi':{item:'quran-tafsir-baghawi-pdf',br:['ia800809','ia600809'],dir:'/6/items/quran-tafsir-baghawi-pdf',
-      vols:VOLS_BG,vstem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0'),ik:'data/baghawi-idx.json?v=3',vend:{1:358,2:316,3:380,4:397,5:432,6:426,7:458,8:600},cut:1,vocab:'ar-tafsir-al-baghawi',oh:1,onecol:1,qfirst:1,lead:1,fgap:1,ctop:1,notes:1,span:20,head:275,
+      vols:VOLS_BG,vstem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0'),ik:'data/baghawi-idx.json?v=4',vend:{1:358,2:316,3:380,4:397,5:432,6:426,7:458,8:600},cut:1,vocab:'ar-tafsir-al-baghawi',oh:1,onecol:1,qfirst:1,lead:1,fgap:1,ctop:1,notes:1,span:20,head:275,
       name:'معالم التنزيل (تفسير البغوي)',ed:'تحقيق محمد عبد الله النمر وعثمان جمعة ضميرية وسليمان مسلم الحرش، دار طيبة'},
     // al-Tabari, Hajr edition ed. al-Turki (archive.org item elshandawily14829): data/tabari-idx.json by ik-builder.html?book=tb
     'ar-tafsir-al-tabari':{item:'elshandawily14829',br:['ia801600','ia601600'],dir:'/5/items/elshandawily14829',
@@ -32,7 +32,7 @@
       name:'جامع البيان عن تأويل آي القرآن (تفسير الطبري)',ed:'تحقيق عبد الله بن عبد المحسن التركي، دار هجر'},
     // al-Qurtubi, al-Risala edition ed. al-Turki (archive.org item quran-tafsir-qurtubi-pdf): data/qurtubi-idx.json by ik-builder.html?book=qt
     'ar-tafseer-al-qurtubi':{item:'quran-tafsir-qurtubi-pdf',br:['ia903105','ia803105'],dir:'/14/items/quran-tafsir-qurtubi-pdf',
-      vols:VOLS_QT,vstem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0'),ik:'data/qurtubi-idx.json?v=7',al:1,qup:1,oh:1,pns:{18:{2:5,3:6}},vend:{1:489,2:505,3:490,4:504,5:491,6:512,7:498,8:511,9:503,10:518,11:474,12:464,13:529,14:453,15:496,16:497,17:492,18:515,19:545,20:507,21:517,22:583},cut:1,vocab:'ar-tafseer-al-qurtubi',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
+      vols:VOLS_QT,vstem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0'),ik:'data/qurtubi-idx.json?v=8',al:1,qup:1,oh:1,pns:{18:{2:5,3:6}},vend:{1:489,2:505,3:490,4:504,5:491,6:512,7:498,8:511,9:503,10:518,11:474,12:464,13:529,14:453,15:496,16:497,17:492,18:515,19:545,20:507,21:517,22:583},cut:1,vocab:'ar-tafseer-al-qurtubi',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
       name:'الجامع لأحكام القرآن (تفسير القرطبي)',ed:'تحقيق عبد الله بن عبد المحسن التركي، مؤسسة الرسالة'},
     // al-Jalalayn ed. Qabawa beside the mushaf page (archive.org item quran-tafsir-jalalayn-pdf): one page for each page of the mushaf, but the tafsir of an
     // ayah may stand on the page before or after its own; data/jalalayn-idx.json gives, per surah, [from ayah, how many pages off] (from ik-builder.html?book=jl)
@@ -110,7 +110,7 @@
   const IDX={}; function index(u){ if(!IDX[u]) IDX[u]=fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete IDX[u]; throw e; }); return IDX[u]; }
   const keep=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }, kept=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
   // cuts kept by older versions are of no more use, and what could be saved is limited: they go
-  try{ for(const k of Object.keys(localStorage)) if(/^mus\.cut/.test(k)&&!/^mus\.cut(78|58)\./.test(k)) localStorage.removeItem(k); localStorage.removeItem('mus.cut77.ar-tafsir-ibn-kathir#9.18:60'); }catch(e){}
+  try{ for(const k of Object.keys(localStorage)) if(/^mus\.cut/.test(k)&&!/^mus\.cut(79|58)\./.test(k)) localStorage.removeItem(k); localStorage.removeItem('mus.cut77.ar-tafsir-ibn-kathir#9.18:60'); }catch(e){}
   const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
 
   // ---------- where the ayah's passage is, and its pieces ----------
@@ -146,7 +146,7 @@
     if(B.tab){ const [x0,x1,y0,y1,ex]=B.tab, nq=nn&&nn[1], P=[], el=nq?nq[2]:leaf, ey=nq?(nn[0]===s?nq[3]+ex:Math.min(nq[3],nq[3]-B.tab[5])):y1; for(let l=leaf;l<=Math.min(el,leaf+4);l++){ const a0=l===leaf?(B.tab[7]?L[k][3]:Math.max(y0,L[k][3]-16)):y0, b0=l===el?Math.min(y1,ey):y1; if(b0-a0>B.tab[6]) P.push([l,x0,a0,x1,b0]); } return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:P.length?P:[[leaf,x0,Math.max(y0,L[k][3]-16),x1,y1]]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
     // the index does not hold, the next passage is cut from where this one ends, a few times at most)
-    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?58:78)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
+    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?58:79)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
       if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1},at?{span:Math.min(S.span,10)}:{full:1}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,to:nx?0:S.tend?S.vols[v-1][0]-1:(S.vend||{})[v]||0,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
         if(!r||r.miss||!r.pieces) return {slug,leaf};
         if(S.htop&&y===200&&r.pieces[0][2]>S.htop) r.pieces[0][2]=S.htop;   // (the surah's name is drawn, not read as a line: from the head of the page)
