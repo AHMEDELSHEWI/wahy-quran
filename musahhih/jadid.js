@@ -7,7 +7,7 @@
 window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWorker&&navigator.serviceWorker.controller), DAY=864e5, HOUR=36e5, EVERY=6*HOUR, BYE='يُثبَّت التحديث الآن. إن أُغلق البرنامج فافتحه من جديد.';
   const get=k=>{ try{ return JSON.parse(localStorage.getItem('mus.jd.'+k)); }catch(e){ return null; } }, set=(k,v)=>{ try{ localStorage.setItem('mus.jd.'+k,JSON.stringify(v)); }catch(e){} };
   const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), mine=()=>{ try{ return +L.appVersion()||0; }catch(e){ return 0; } }, quiet=()=>{ try{ return !!L.quietState&&L.quietState()==='yes'; }catch(e){ return false; } };
-  let U=null, W=null, J={}, lines=[], shown='', offerN=0, busy=false, tried=0, tm=0, last='', tw=0, twice=false;
+  let NV=null, U=null, W=null, J={}, lines=[], shown='', offerN=0, busy=false, tried=0, tm=0, last='', tw=0, twice=false;
   function box(){ if(W) return W; const st=document.createElement('style'), S='env(safe-area-inset-bottom,0px)';
     st.textContent='#jdW{position:fixed;left:0;right:0;bottom:0;height:calc(44px + '+S+');padding:0 10px '+S+';z-index:26;box-sizing:border-box;background:#fff;color:#17402b;display:none;align-items:center;gap:8px;font-size:16.5px;line-height:1.3;font-weight:600}'
       +'body.ui2.imm.calm:not(.live):not(.lsn):not(.asOn):not(.jamon)>#jdW:not([hidden]){display:flex}#jdW[data-cov]{display:none!important}'
@@ -23,7 +23,10 @@ window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWo
   // ---- one line of what is new: it leaves at a touch anywhere, or after a quarter of a minute on the screen
   function next(){ if(shown||busy) return; const l=lines[0];
     if(l){ put('line',l.t); const t0=Date.now(); let on=0; const beat=()=>{ if(shown!=='line') return; if(vis()&&document.visibilityState==='visible'){ on+=500; if(on===1500&&l.seen) l.seen(); } if(on>=15000) return gone(); tm=setTimeout(beat,500); }; tm=setTimeout(beat,500); return; }
+    if(NV){ const f=NV; put('new','تحديث جديد للتطبيق',[['y','تحديث',()=>{ NV=null; hide(); f(); }]]); let on=0; const beat=()=>{ if(shown!=='new') return; if(vis()&&document.visibilityState==='visible') on+=500; if(on>=20000){ NV=null; hide(); setTimeout(next,700); return; } tm=setTimeout(beat,500); }; tm=setTimeout(beat,500); return; }
     if(offerN) offer(); }
+  // the page's own new version is whole and waits (index.html): it stands in the strip for twenty seconds on the screen, and shows itself anyway at the next return
+  function ready(f){ NV=f; next(); }
   function gone(){ const l=lines.shift(); if(l&&l.seen) l.seen(); hide(); setTimeout(next,700); }
   document.addEventListener('pointerdown',()=>{ if(shown==='line'&&vis()) setTimeout(gone,60); },true);
   // ---- a newer app
@@ -61,4 +64,4 @@ window.Jadid=(()=>{ const L=window.MusahhihLib||null, HAD=!!(navigator.serviceWo
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ if(U&&Date.now()-tried>HOUR) look();
       if(busy&&last==='install') setTimeout(()=>{ if(busy&&last==='install'&&document.visibilityState==='visible'){ busy=false; offer(); } },4000); }   /* he left Android's question without an answer: the button is there again */
     else if(L&&L.leaving&&!(window.MusBusy&&window.MusBusy())) try{ L.leaving(); }catch(e){} });
-  return {boot,say,look}; })();
+  return {boot,say,look,ready}; })();
