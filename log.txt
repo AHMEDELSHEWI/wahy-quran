@@ -1,0 +1,30 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+51:24 ready 843
+51:30 fits [0,640,[]]
+51:30 ok   12+ khatmat with a play sign 
+51:30 ok   no tick beside what is saved 
+51:33 {"hid":false,"t":"سورة الفاتحة، الحصري","s":"","c":"٠:٠٢ / ١:٣٠","sl":1,"sk":2,"h":50,"cls":"fwbar hs trk run tm","ct":2.5,"p":false,"src":"blob:https://127.0.0.1:8443/ee052d50-bbad-4f31-9615-84a7dbe260aa","tw":166}
+51:33 ok   Warsh plays by its name 
+51:33 ok   bar has place and steps 
+51:33 ok   row lit 
+51:33 fits [0,0,[]]
+51:34 ok   forward ten [2.5,13.5]
+51:35 ok   back ten [13.5,4.4]
+51:36 ok   pulled to 60 % ["٠:٥٤ / ١:٣٠","٠:٥٤ / ١:٣٠",54.8]
+51:36 ok   time shown while it is pulled ٠:٥٤ / ١:٣٠
+51:37 ok   by a finger to 30 % ٠:٢٧ / ١:٣٠
+51:38 ok   second press holds it 
+51:39 ok   third goes on 
+52:04 ok   every other saved khatma plays, «محفوظ أيضًا» too 13
+52:05 ok   back to Warsh where he left it [29.1,27.7]
+52:06 ok   stopped 
+52:07 ok   the small arrow changes the reciter 
+52:12 surah page {"hid":false,"t":"سورة البقرة، الحصري","s":"","c":"٠:٠٢ / ١:٣٠","sl":1,"sk":2,"h":50,"cls":"fwbar hs trk run tm","ct":2.1,"p":false,"src":"blob:https://127.0.0.1:8443/010ddb73-5c07-4e7a-95d9-5eb4b470ad1b","tw":166} [0,0,[]]
+52:12 ok   a surah plays from its page 
+52:16 ok   the next surah comes by itself سورة آل عمران، الحصري
+52:17 strip {"hid":false,"t":"سورة آل عمران، الحصري","s":"","c":"٠:٠٢ / ٠:٠٦","sl":1,"sk":2,"h":44,"cls":"fwbar hs trk run tm","ct":3,"p":false,"src":"blob:https://127.0.0.1:8443/df6dc4ce-0afb-42f2-ae84-1caad49e5d87","tw":172} [596,640,640]
+52:17 ok   44 px in the strip 
+52:19 ok   the name in the bar opens its surahs 
+52:19 errors []
+52:19 ALL OK
