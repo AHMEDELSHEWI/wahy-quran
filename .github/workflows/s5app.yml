@@ -1,0 +1,46 @@
+name: s5app
+on: { push: { branches: [ lab-s5app ] } }
+permissions: { contents: write }
+concurrency: { group: s5app, cancel-in-progress: true }
+env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "musahhih-apk\njlab" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: |
+          mkdir -p out; M=musahhih-apk/app/src/main/java/io/github/ahmedelshewi/musahhih/MainActivity.java
+          sed -i 's|https://ahmedelshewi.github.io/wahy-quran/musahhih/|http://localhost:8123/wahy-quran/musahhih/|; s|OWN_HOST = "ahmedelshewi.github.io"|OWN_HOST = "localhost"|; s|super.onCreate(saved);|super.onCreate(saved); WebView.setWebContentsDebuggingEnabled(true);|' $M
+          sed -i 's/if (web == null || isFinishing() || away || !sounds()) return;/android.util.Log.i("musahhih", "left, SoundService sounds=" + sounds() + " fin=" + isFinishing()); &/; s/public void sound(int k) {/& android.util.Log.i("musahhih", "SoundService page says " + k);/' $M; grep -c "SoundService page says" $M
+          sed -i 's|<domain includeSubdomains="true">alwa7y.com</domain>|<domain includeSubdomains="true">alwa7y.com</domain><domain includeSubdomains="true">localhost</domain>|' musahhih-apk/app/src/main/res/xml/network_security_config.xml; echo "sdk.dir=$ANDROID_HOME" > musahhih-apk/local.properties
+          sed -i 's/private void soundOn() {/private void soundOn() { if (!"1".equals("0")) return;/' $M; for n in 41 42; do [ $n = 42 ] && sed -i 's/ if (!"1".equals("0")) return;//' $M; (cd musahhih-apk && GITHUB_RUN_NUMBER=$n gradle --no-daemon -q assembleDebug 2>&1 | tail -40); cp musahhih-apk/app/build/outputs/apk/debug/app-debug.apk out/$n.apk; done; ls -l out
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: out, retention-days: 1 }
+  emu:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { a: [ "36", "37" ] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "musahhih\njlab" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: jlab/apk }
+      - run: |
+          mkdir -p jlab/out; echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME; yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          V="${{ matrix.a }}"; I=$(sdkmanager --list 2>/dev/null | grep -oE "system-images;android-${V}(\.[0-9]+)?;(google_apis|google_apis_ps16k|default|google_apis_playstore);x86_64" | sort -u | awk '/;google_apis;/{print 0,$0} /;google_apis_ps16k;/{print 1,$0} /;default;/{print 2,$0} /playstore;/{print 3,$0}' | sort -k1,1n | head -1 | cut -d' ' -f2); echo "image $I" | tee jlab/out/image.txt
+          sdkmanager --install "$I" emulator platform-tools > sdk.log 2>&1 || { tail -5 sdk.log; }
+          echo no | avdmanager create avd -n t -k "$I" -d pixel_6 --force || true
+          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 -gpu guest > emu.log 2>&1 &
+          timeout 300 adb wait-for-device; for i in $(seq 120); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 20; adb logcat -G 16M; adb root; sleep 4; adb wait-for-device
+          cd jlab; sleep 12; timeout 300 node live6.js $V 41 43 >> out/log.txt 2>&1; cat out/log.txt
+      - if: always()
+        run: cd jlab/out && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "s5app results" && git push -qf "$TO" HEAD:refs/heads/lab-s5app-${{ matrix.a }}
