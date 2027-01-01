@@ -1,0 +1,8 @@
+G027 0 ok 299779 8592
+F023 0 ok 195435 9047
+G021 1500 ok 252463 5629
+S040 1500 ok 395012 4541
+[mp3float @ 0x55ca756379c0] Header missing
+[aist#0:0/mp3 @ 0x55ca756713c0] [dec:mp3float @ 0x55ca7566ef80] Error submitting packet to decoder: Invalid data found when processing input
+NSHEIMY067 0 ok 61316 2641
+F095 0 ok 21843 399
