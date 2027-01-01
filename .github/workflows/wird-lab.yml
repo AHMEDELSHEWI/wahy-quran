@@ -1,0 +1,22 @@
+name: wird-lab
+on: { push: { branches: [ lab-wird ] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 26
+    strategy: { fail-fast: false, matrix: { j: [ { n: a, c: "WH=384x785 node wird-lab/rot2.js" }, { n: b, c: "WH=360x640 node wird-lab/rot2.js" }, { n: c, c: "WH=412x915 node wird-lab/rot2.js" }, { n: d, c: "WH=384x785 node wird-lab/lab2.js" }, { n: g, c: "LG=en WH=384x785 node wird-lab/rotl.js" }, { n: u, c: "node wird-lab/upg2.js" } ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1
+          mkdir -p out /tmp/old; git fetch -q --depth 1 origin b01bbccfc50325594c4c1787ce71fe8c6496309c && git archive b01bbccfc50325594c4c1787ce71fe8c6496309c musahhih | tar x -C /tmp/old; mkdir -p /tmp/old/assets; ln -s $PWD/assets/mushaf_pages /tmp/old/assets/mushaf_pages
+          timeout 1380 bash -c "$C" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; tail -c 3000 out/log.txt
+          cd out && P=$(ls *.jpg *.png *.img 2>/dev/null || true); if [ -n "$P" ]; then tar czf /tmp/p.tgz $P && openssl smime -encrypt -binary -aes-256-cbc -outform DER -in /tmp/p.tgz -out pics.enc ../wird-lab/lab.crt; rm -f $P; fi
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "wird-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-wird-${{ matrix.j.n }}
