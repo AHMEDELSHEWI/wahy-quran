@@ -1,0 +1,29 @@
+4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+45:19 ===== shu 384x777 ready 2264
+45:24 at rest 2.00 6.00 380.00 721.05
+45:26 ok   shu touch 1 (buttons) 48 frames 
+45:26 buttons up true
+45:26 ok   shu pixels above the panel the same 
+45:26 shu lowest ink of the page to the screen’s end 61.5 panel 55
+45:26 ok   shu nothing of the page under the panel 61.5
+45:26 buttons pRange 326x22, asSl 34x24, وِردي 51x41, أخطائي 51x41, شعبة ١٤٠٥ 64x41, fab 36x36, إخفاء 55x41, بحث 55x41, الإعدادات 55x41
+45:27 ok   shu touch 2 (away) 47 frames 
+45:30 ok   shu quick touches 192 frames 
+45:32 ok   shu open the mushaf sheet 73 frames 
+45:33 ok   shu close the mushaf sheet 43 frames 
+45:34 ok   shu open settings 73 frames 
+45:35 ok   shu close settings 42 frames 
+45:37 ok   shu open search 73 frames 
+45:37 ok   shu close search 42 frames 
+45:39 ok   shu hide the text 91 frames 
+45:40 ok   shu buttons away, hidden 42 frames 
+45:41 ok   shu touch, hidden 48 frames 
+45:43 ok   shu text back 90 frames 
+45:44 ok   shu recitation begins 42 frames 
+45:45 ok   shu buttons while reciting 42 frames 
+45:46 ok   shu away while reciting 43 frames 
+45:46 ok   shu recitation ends 42 frames 
+45:46 ok   shu at the end as at the start [["2.00 6.00 380.00 721.05",15]]
+45:46 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+45:46 ALL OK
