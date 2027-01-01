@@ -421,7 +421,7 @@
     // silence just before a group: frames where the model hears nothing, ending where the group starts (Hamza's sakt)
     const gap = k => { const b = onset(k); if (b < 0) return -1; let a = -1; for (let j = k - 1; j >= 0 && a < 0; j--) a = onset(j); if (a < 0) a = Math.max(0, b - 60);
       let n = 0; for (let t = b - 1; t > a && lp[t * V] > LB; t--) n++; return n; };
-    return { A, groups, gStart, onset, dur, durT, pace, ids, pause, brief, gap, m: ay.m, r: ay.r };
+    return { A, groups, gStart, onset, dur, durT, pace, ids, pause, brief, gap, rough, m: ay.m, r: ay.r };
   }
   // groups whose length is judged by time: long madds and two-count ghunnahs
   const CAL = { m4: { scale: 0.6, red: 3.6, yellow: 4.5 }, m6: { scale: 0.52, red: 6.5, yellow: 8 }, gh: { scale: 0.42, red: 1.9, yellow: 2.5 } };
@@ -457,12 +457,16 @@
     const mean = (tm.onset(live[live.length - 1]) + tm.dur(live[live.length - 1]) - tm.onset(live[0])) / live.length;
     return { W, L: R.filter(r => { let p = -1, q = -1; for (const i of live) { if (i < r.g0) p = i; else if (i >= r.g1 && q < 0) q = i; } if (p < 0 || q < 0) return true; const gap = tm.onset(q) - tm.onset(p) - Math.min(tm.dur(p), 3 * mean); return gap < 60 || gap < 0.6 * mean * (r.g1 - r.g0); }) };
   }
+  // the long vowel a word ends in, which is dropped before a hamzat al-wasl and comes back when he stops on it
+  const droppedMadd = w => { const x = w.replace(/[\u06D6-\u06DC\u06DE\u06E9]/g, ''); return /\u064F\u0648\u0652?(\u0627\u06DF?)?$/.test(x) ? 'ۥ' : /\u0650[\u0649\u064A]\u0652?$/.test(x) ? 'ۦ' : /\u064E[\u0627\u0649\u0670\u0640]*[\u0627\u0649\u0670]$/.test(x) ? 'ا' : ''; };
+  // «أَنَا۠», «ٱلظُّنُونَا۠»: an alif said only when stopping; «هُوَ», «قُضِىَ»: the resting waw or ya is then a long vowel
+  const stopMadd = w => { const x = w.replace(/[\u06D6-\u06DC\u06DE\u06E9]/g, ''); return /\u0627\u06E0$/.test(x) ? 'ا' : /\u064F\u0648\u064E$/.test(x) ? 'ۥ' : /\u0650[\u0649\u064A\u06E7]\u064E$/.test(x) ? 'ۦ' : ''; };
   function stopZones(ay, tm, cut) {
     const Z = [], u = ay.u, map = ay.m, seen = new Set(), gone = tm && tm.gone;
     const zone = (p, soft) => {
-      const ws = u.lastIndexOf(' ', p) + 1; let we = u.indexOf(' ', p); if (we < 0) we = u.length; if (seen.has(we)) return; seen.add(we);
+      const ws = u.lastIndexOf(' ', p) + 1; let we = u.indexOf(' ', p); if (we < 0) we = u.length; if (seen.has(we)) return; seen.add(we); const wq = /\u0627\u06DF[\u06D6-\u06DC\u06DE\u06E9]*$/.test(u.slice(ws, we)) ? u.lastIndexOf('\u0627', we) : we;   // the alif that is written and never said («ثَمُودَا۟», «قَالُوا۟») is no letter of the stop
       let ns = we + 1; if (gone) { const w = u.slice(0, we).split(' ').length - 1, r = gone.L.find(x => x.a === w + 1); if (r) { let c = 0; ns = 0; while (c <= r.b && ns < u.length) if (u[ns++] === ' ') c++; } } let ne = u.indexOf(' ', ns); if (ne < 0) ne = u.length;
-      Z.push({ end: [lastLetters(u, ws, we, 2), we + 1], fin: (() => { const t = u.slice(ws, we).search(/[\u064B-\u064D\u08F0-\u08F2]/); let i = t < 0 ? we : ws + t; for (;;) { i = lastLetters(u, ws, i, 1); if (i <= ws || !/[اىٱ]/.test(u[i])) return i; } })(), start: [ns, firstLetters(u, ns, ne, 2)], soft, wasl: u[ns] === 'ٱ', fath: /[ًࣰ]/.test(u.slice(ws, we)), one: firstLetters(u, ns, ne, 1) });
+      Z.push({ end: [lastLetters(u, ws, wq, 2), we + 1], fin: (() => { const t = u.slice(ws, we).search(/[\u064B-\u064D\u08F0-\u08F2]/); let i = t < 0 ? we : ws + t; for (;;) { i = lastLetters(u, ws, i, 1); if (i <= ws || !/[اىٱ]/.test(u[i])) return i; } })(), start: [ns, firstLetters(u, ns, ne, 2)], soft, wasl: u[ns] === 'ٱ', back: u[ns] === 'ٱ' && droppedMadd(u.slice(ws, we)) || stopMadd(u.slice(ws, we)), like: (i => isBase(u[i]) ? u[i] : '')(lastLetters(u, ws, wq, 1)), fath: /[ًࣰ]/.test(u.slice(ws, we)), one: firstLetters(u, ns, ne, 1) });
     };
     if (tm && tm.pause) for (const k of tm.pause) zone(map[tm.gStart[k]], false); if (cut != null) zone(cut, false);
     if (gone) for (const r of gone.L) if (r.g1 === tm.groups.length && r.g0 > 0) zone(map[tm.gStart[r.g0 - 1]], false);   // he left out the end of the ayah: the word before it is the one he stopped on
@@ -480,6 +484,9 @@
       // a stop changes what follows the last letter, and a beginning what precedes the first: a madd added or left out inside the word («جِمَـٰلَاتٌ» 77:33, «زَاكِيَةً» 18:74) is a slip there as anywhere
       const mad = (e.kind === 'insert' && LONGV.test(e.got || '') && !(e.got[0] !== 'ا' && /[ويئؤ]/.test(ay.u.slice(Math.max(0, e.uth[0] - 3), e.uth[0] + 1)))) || (e.kind === 'delete' && LONGV.test(e.exp || ''));
       for (const z of Z) {
+        if (e.kind === 'insert' && z.back && e.uth[0] >= z.end[0] && e.uth[0] <= z.end[1] && LONGV.test(e.got || '') && e.got[0] === z.back) return false;   // «قَالُوا۟ | ٱلْـَٔـٰنَ»: the madd that the joining had dropped is said again at the stop, as «نسوا الله» for all (al-Nashr 2/141)
+        if (z.wasl && /^ءء[َُِ]$/.test(e.got || '') && /^ء/.test(e.exp || '') && hit(e, z.end)) return false;   // «شَآءْ | ٱللَّهُ»: the resting hamza and the hamza of the wasl
+        if ((e.addSh || e.kind === 'shadda' && e.predLen > (e.expLen || [2])[0]) && hit(e, z.start) && e.uth[0] < z.one && (z.like === (e.exp || '')[0] || z.like === 'ة' && /^ه/.test(e.exp || ''))) return false;   // «قَالَ | لَمْ»: the resting lam and the lam after it are written together
         if (mad && (e.kind === 'insert' ? e.uth[0] <= z.fin && e.uth[0] >= z.end[0] || e.uth[0] > z.start[0] && e.uth[0] <= z.start[1] : e.uth[1] <= z.fin && e.uth[0] >= z.end[0])) return true;
         if (hit(e, z.end)) {
           if (/^[يو]$/.test(e.exp || '') && /^([يو])\1+$/.test(e.got || '') && e.got[0] === e.exp) return false;   // leen held at the stop: 2, 4 or 6
@@ -489,7 +496,7 @@
           if (e.op !== 'delete' && /^[ں۾نمويلر][ںنم۾ويلرَُِ]*$/.test(e.exp || '') && /^[نم]$/.test(e.got || '')) return false;   // noon or meem said plainly at the stop
           if (z.soft) { if (e.kind === 'insert' && z.fath && /^ا+$/.test(e.got || '')) return false;
             if ((e.kind === 'letter' || e.kind === 'tajweed' || e.kind === 'delete') && /^[نںتهاىً-ࣰْ-ࣲ]*[نںتهاى][ً-ࣰْ-ࣲ]*$/.test((e.exp || '') + (e.got || ''))) return false; continue; }
-          if (e.kind === 'letter' || e.kind === 'tajweed') { const x = (e.exp || '') + (e.got || ''); if (/[نںتهاى]/.test(x)) return false; continue; }  // tanween, ta marbuta
+          if (e.kind === 'letter' || e.kind === 'tajweed') { const x = (e.exp || '') + (e.got || ''); if (/[نںتهاى]/.test(x) || z.wasl && /^[وي]/.test(e.exp || '') && /^ء/.test(e.got || '')) return false; continue; }  // tanween, ta marbuta
           return false;                                                       // madd held at the stop, dropped tanween noon, idgham into the next word
         }
         if ((e.kind === 'shadda' || e.kind === 'ghunnah') && e.uth[0] >= z.one) continue;   // only the first letter can owe its shadda to the word before («مِن رَّبِّهِمْ»); that of «ٱلَّذِى» or «إِنَّ» is its own
@@ -573,6 +580,41 @@
       (best >= 8 ? tm.pause : tm.brief).add(j);
     }
   }
+  // He stopped on a word and went on after a breath (his words of Jan 1 2027: «عند الوقف على كلمة تختلف حركتها وتجويدها ... فلا تحسب خطأ»). What a stop changes is known: the last vowel rests, the tanween goes or is an alif,
+  // the ta' is a ha', the silah goes, the dropped madd comes back, the madd before the last letter is lengthened; and the next word is begun afresh, with its hamza, and with no idgham from before. Two such signs together
+  // are a stop, for nobody joins so; one alone is a stop where the silence after it is longer than any joined reading leaves: of 10,000 resting letters joined by 27 approved reciters, 20 were followed by more than twice the
+  // length of a count (the rest under 1.9), and every stop by more than four. Less than that, and one sign alone, is judged as before.
+  function stopSigns(ay, errs, tm, lp, V, rough) {
+    const { groups, gStart, A, onset } = tm, map = ay.m, u = ay.u, LB = Math.log(0.9), by = new Map();
+    for (const e of errs) if (e.g != null && e.uth) { if (!by.has(e.g)) by.set(e.g, []); by.get(e.g).push(e); } if (!by.size) return;
+    const near = (a, b) => { const L = []; for (let g = a; g <= b; g++) if (by.has(g)) L.push(...by.get(g)); return L; };
+    for (let k = 1; k < groups.length; k++) {
+      const p = map[gStart[k]]; let q = p; while (q > 0 && u[q - 1] !== ' ') q--; if (map[gStart[k - 1]] >= q || !q) continue;   // k: the first group of a word
+      q = u.indexOf(' ', map[gStart[k - 1]]) + 1;   // «قَوْمٌ أَن يَبْسُطُوٓا۟» in Warsh: nothing of «أَن» is a sound of its own
+      const j = k - 1; if (tm.pause.has(j) || tm.pause.has(j - 1) && map[gStart[j]] >= q - 1) continue; const L = near(j - 2, k + 1); if (!L.length) continue;
+      const ws = u.lastIndexOf(' ', q - 2) + 1, word = u.slice(ws, q - 1).replace(/[\u06D6-\u06DC\u06DE\u06E9]/g, ''), la = lastLetters(u, ws, q - 1, /[\u0627\u0649]\u06DF?$/.test(word) ? 2 : 1), next = u.slice(q, (u.indexOf(' ', q) + 1 || u.length + 1) - 1), wasl = next[0] === 'ٱ', back = wasl && droppedMadd(word) || stopMadd(word);
+      const end = e => e.op !== 'insert' && e.uth[0] >= la && e.uth[0] < q - 1 && e.g <= j, sg = new Set(); let last = '';
+      for (const e of L) { const x = e.exp || '', g = e.got || '';
+        if (end(e)) { const v = HARAKAT.includes(x.slice(-1));
+          if (v && g && g[0] === x[0] && !HARAKAT.includes(g.slice(-1)) || v && e.kind === 'haraka' && e.gotH === 'سكون') sg.add('vowel');
+          if (x === 'وَ' && /^ۥ+$/.test(g) || x === 'يَ' && /^ۦ+$/.test(g)) { sg.add('vowel'); sg.add('madd'); }
+          if (/^ت/.test(x) && /^ه$/.test(g)) { sg.add('ha'); sg.add('vowel'); } if (/^ء[َُِ]$/.test(x) && g === 'ه') sg.add('vowel'); if (wasl && /^[وي]َ$/.test(x) && /^ء[َُِ]$/.test(g)) { sg.add('vowel'); sg.add('hamza'); } if (wasl && /^ء/.test(x) && /^ءء[َُِ]$/.test(g)) { sg.add('vowel'); sg.add('hamza'); }
+          if (e.op === 'delete' && /^[ۥۦ]+$/.test(x) && /([\u06E5\u06E6]\u0653?|\u0645\u0652?)$/.test(word)) sg.add('silah');   // of the ha', and of the plural meem
+          if (/^[ںن۾]/.test(x) && /[\u064B-\u064D\u08F0-\u08F2]/.test(word) && (e.op === 'delete' || !/^[ںن۾م]/.test(g))) sg.add('noon');
+          if (/^(ں+|۾+)$/.test(x) && /^[نم]$/.test(g)) sg.add('clear');
+          if (e.kind === 'madd' && e.predLen <= 2 && (e.rules || []).some(r => r[0] === 4)) sg.add('short');   // the munfasil is a natural madd
+          if (e.op === 'delete' && v && x.length <= 3) last = /\u0629/.test(word.slice(-3)) ? 'ه' : x[0]; }
+        if (e.op === 'insert' && e.g >= j && e.g <= k) { if (back && LONGV.test(g) && g[0] === back) sg.add('madd'); if (/^ء[َُِ]$/.test(g) && e.g === k && (wasl || /^[\u0621-\u0626]/.test(next))) sg.add('hamza');   // begun afresh, its vowel no longer carried back (naql)
+         if (/^ا+$/.test(g) && /[\u064B\u08F0]/.test(word)) sg.add('madd'); if (g === 'ه' && /\u0629/.test(word.slice(-3))) { sg.add('ha'); sg.add('vowel'); } if (g === 'ه' && e.g <= k && /(\u0647\u064F\u0648|\u0647\u0650[\u0649\u064A]|\u0647[\u064F\u0650]\u0646\u0651|[\u0649\u064A]\u0651|(^|\u064E)(\u0644|\u0628|\u0641)\u0650[\u0649\u064A]?\u0645|^\u0639\u064E\u0645\u0651|^\u0645\u0650\u0645\u0651)\u064E$/.test(word.replace(/(\u064E)(\u0651)/g, '$2$1'))) sg.add('sakt'); }
+        if (e.g === k && e.op !== 'insert') { if (/^(ghunnah|shadda)$/.test(e.kind) && e.predLen < (e.expLen || [2])[0] && !wasl) sg.add('fresh'); if (wasl && /^ء/.test(g) && !/^ء/.test(x)) sg.add('hamza'); if (last && (e.addSh || e.kind === 'shadda' && e.predLen > (e.expLen || [2])[0]) && x[0] === last) sg.add('vowel'); }
+        if ((e.g === j - 1 || e.g === j - 2 && /[\u064B-\u064D\u08F0-\u08F2]/.test(word)) && (e.kind === 'madd' && (e.expLen || [])[0] === 2 && e.predLen > 2 || /^[وي]$/.test(x) && /^([وي])\1+$/.test(g) && g[0] === x[0])) sg.add('long'); }
+      if (!sg.size) continue;
+      let a = -1, i = j; for (; i >= 0 && a < 0; i--) if (!(by.get(i) || []).some(e => e.op === 'delete' || /^ء/.test(e.got || '') && !/^ء/.test(e.exp || ''))) { a = onset(i); if (a >= 0) break; } let b = onset(k); for (let t = gStart[k]; t < (gStart[k + 1] || A.last.length); t++) b = Math.max(b, A.last[t]); if (a < 0 || b <= a) continue;
+      let run = 0, best = 0; for (let t = a; t < b; t++) if (lp[t * V] > LB) { if (++run > best) best = run; } else run = 0;
+      const held = i >= 0 && LONGV.test(groups[i]), T = held ? Math.max(18, 2.5 * rough) : Math.max(14, 2 * rough);
+      if (best >= T || sg.size > 1 && best >= (held ? Math.max(12, 1.5 * rough) : 8)) tm.pause.add(j); else if (sg.size > 1) tm.brief.add(j);
+    }
+  }
   // keep an error only if the sound itself speaks for it
   function verify(ay, errs, lp, T, V, vocab, cut) {
     const tm = timing(ay, lp, T, V, vocab);
@@ -585,7 +627,7 @@
         if (J.length) errs = errs.filter(e => !e.uth || e.gone || e.kind === 'madd' || !J.some(([a, b]) => e.kind === 'insert' ? e.uth[0] >= a && e.uth[0] <= b : e.uth[0] < b && e.uth[1] > a)); } }
     // «الٓمٓ ٱللَّهُ» joined: its meem takes a fatha for all, and its madd is 6 or 2 (al-Nashr 1/351)
     const alm = ay.s === 3 && ay.a === 1 && errs.some(e => e.exp === 'م' && e.got === 'مَ'); if (alm) errs = errs.filter(e => !(e.exp === 'م' && e.got === 'مَ'));
-    sukunStops(ay, errs, tm, lp, V);
+    sukunStops(ay, errs, tm, lp, V); stopSigns(ay, errs, tm, lp, V, tm.rough);
     const errs0 = errs; errs = dropRepeats(ay, joinForms(ay, dropStopForms(ay, errs, tm, cut)), groups);
     // a breath of about 0.4 s where no stop is marked: a form of stopping heard there may be right, so check, not wrong
     if (tm.brief.size) { const keep = new Set(dropStopForms(ay, errs, { ...tm, pause: tm.brief }, null)); for (const e of errs) if (!keep.has(e) && (e.kind === 'haraka' ? e.gotH === 'سكون' : e.kind === 'insert' ? /^(ءَ|ه)$/.test(e.got) || /^ا+$/.test(e.got) && /[ًࣰ][^ ة]*[اى][^ ]*$|ا۠?$/.test(ay.u.slice(ay.u.lastIndexOf(' ', e.uth[0] - 1) + 1).split(' ')[0]) : e.kind === 'ghunnah' || e.kind === 'shadda' ? e.predLen < e.expLen[0] && ay.u[e.uth[0] - 1] === ' ' : e.kind === 'tajweed' && /^[نم]$/.test(e.got) ? /^[نں۾]/.test(e.exp) : /^([نں۾]+|ت[َُِ]?)$/.test(e.exp || '') && /[ةًࣰٌࣱٍࣲ]/.test(ay.u.slice(Math.max(0, e.uth[0] - 1), e.uth[1])))) e.brief = 1; }
@@ -1358,6 +1400,9 @@
         for (const y of ay.alts) if (y.own && y.why === 'imala' && y.a - (g0 || 0) >= i && y.b - (g0 || 0) <= j && y.a < x.b && y.b > x.a) for (const o of y.own) { const z = id(G.slice(i, y.a - (g0 || 0)).join('') + o.replace(/ /g, '') + G.slice(y.b - (g0 || 0), j).join('')); if (z && z.length) w = Math.max(w, sc(z)); }
         m = sc(q) - w; }
       let gap = 0, held = 0; if (m > 0) { const F = forcedAlign(lp.subarray(fa * V, fb * V), fb - fa, V, q), u = pre.length - 1, z = pre.length + bare.length; for (let k = Math.max(0, u) + 1; k <= z && k < q.length; k++) if (F.first[k] >= 0 && F.last[k - 1] >= 0) { const d = F.first[k] - F.last[k - 1]; if ('اۥۦ'.includes(vocab[q[k - 1] - 1]) || q[k] === q[k - 1]) held = Math.max(held, d); else gap = Math.max(gap, d); } }   // gap: the longest wait between two sounds there, in fiftieths of a second: he stopped, and what follows a stop is said afresh
+      // what hangs on the next word (the silah of the meem, the naql, the last vowel, a merged noon) goes with a stop: there the wait is held against what joined readers leave (stopSigns)
+      const edge = /^(silah|naql|haSila|ghunnaWY)$/.test(x.why) || x.why === 'farsh' && b > a && b < n && ay.u.slice(tm.m[tm.gStart[b - 1]], tm.m[tm.gStart[b]]).indexOf(' ') >= 0 && G.slice(a, b).join('').replace(/[َُِ]$/, '') === bare.replace(/[َُِ]$/, '');
+      if (edge && gap >= Math.max(14, 2 * tm.rough)) gap = Math.max(gap, 99);
       R.push({ w: x.w, w2: x.w2, why: x.why, a: x.a, alt: x.own ? bare : x.alt, own: x.own ? 1 : 0, min: x.min || 0, m: Math.round(m * 10) / 10, gap, held: tm.pace > 0 ? Math.round(held / tm.pace * 10) / 10 : 0, fin: x.fin || b >= n, uth: x.uth, at: x.at }); } return R; }
   // Twenty khatmat of approved sheikhs in sixteen riwayat (Dec 31), 2,696 such places read rightly: two came out above 6. The same places read as Hafs reads them: 94 to 100 in a hundred did.
   // After a stop the next word begins afresh, and a last sound is not said: there it proves nothing
@@ -1514,6 +1559,9 @@
     const low = (a, b, w) => { a = Math.max(lo, a); b = Math.min(hi - 1, b); let k = b, v = 1e9; for (let i = a; i <= b; i++) { const z = sm(i) * (1 + w * Math.abs(i - (b - CUT.mid))); if (z < v) { v = z; k = i; } } return k; };
     let a = P < 0 ? Math.max(0, s - 60) : low(Math.max(P + 8, s - CUT.back), s + CUT.fwd, CUT.w), b = N < 0 ? hi - 1 : low(Math.max(Math.round(T[w1][0] * 100) + 8, N - CUT.back), N + CUT.fwd, CUT.w); if (b <= a + 6) b = Math.min(nf - 1, a + 20);
     while (a < b - 10 && R[a] < thr) a++; while (b > a + 10 && R[b] < thr) b--; return [Math.max(0, a - (P < 0 || R[Math.max(0, a - 1)] < thr ? 5 : 0)) / 100, Math.min(nf, b + (R[Math.min(nf - 1, b + 1)] < thr ? 10 : 1)) / 100]; }
+  // the longest silence, in seconds, after word w and before the next word he is heard saying; 9 when nothing is heard after it: did he stop on it, or join it?
+  function restAfter(x, T, w, sr) { sr = sr || 16000; if (!T || !T[w]) return null; let n = w + 1; while (n < T.length && !T[n]) n++; if (n >= T.length) return 9; const F = Math.round(sr / 100), a = Math.max(0, Math.round(T[w][0] * 100)), b = Math.min(Math.floor(x.length / F), Math.round(T[n][0] * 100) + 10), R = [];
+    for (let i = a; i < b; i++) { let q = 0; for (let j = i * F; j < i * F + F; j++) q += x[j] * x[j]; R.push(Math.sqrt(q / F)); } if (R.length < 5) return 0; const thr = 0.1 * R.slice().sort((p, q) => q - p)[Math.floor(R.length / 10)]; let run = 0, best = 0; for (const r of R) { run = r < thr ? run + 1 : 0; if (run > best) best = run; } return best / 100; }
   const CUT = { back: 12, fwd: -4, mid: 4, w: 0 };   // four sheikhs, 1,167 words cut and heard again (Dec 31): a letter of the next word heard after 28 % of them, mostly the model's own guess at the edge; before, with 0.2 and 0.35 s left on each side, after 92 %
   // a red mistake is heard twice more: the same sound a little slower and lower, then a little faster and higher. The model's own slips change with
   // it, the reader's do not. Only what is judged wrong all three times stays red; the rest becomes "check", listed after the reading and never coloured.
@@ -1568,5 +1616,5 @@
       for (const e of v) if (e.sev === 'red' && e.uth && !w.some(x => x.uth && (x.sev === 'red' || (long && e.kind === 'madd')) && x.uth[0] <= e.uth[1] + 1 && x.uth[1] >= e.uth[0] - 1)) { e.sev = 'yellow'; e.once = 1; } }
     return v;
   }
-  root.Engine = { VERSION: 53, sure, confirms, missing, headSaid, firstWord, mergeTold, stretch, hearAgain, passes, pickPasses, onePass, look, leftAt, wentBack, keepSeams, wordTimes, wordCut, CUT, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
+  root.Engine = { VERSION: 54, sure, confirms, missing, headSaid, firstWord, mergeTold, stretch, hearAgain, passes, pickPasses, onePass, look, leftAt, wentBack, keepSeams, wordTimes, wordCut, restAfter, CUT, capture, secondHearing, setBars, BAR, weigh, ctcScore, inferLong, Resampler, recheck, setAdapt, setPit, joinForms, setMadd, allowedOf, timing, timedLengths, dropStopForms, stopZones, setStops, harakat, canon, Stream, Tracker, Locator, alignPrefix, subAyah, forcedAlign, verify, LiveMel, cutPoint, sliceAyah, explainLive, logMel, prepareInput, ctcGreedy, setAlphabet, chunk, opcodes, explain, KIND, ALLOWED };
 })(typeof window !== 'undefined' ? window : globalThis);
