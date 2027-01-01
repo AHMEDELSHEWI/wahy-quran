@@ -1,0 +1,18 @@
+ok   hafs marks 5 after reload 5 true | كل الأوجه=ok  ; التوسط (٤ حركات)=ok التوسط ; فويق التوسط (٥ حركات)=ok فويق التوسط ; القصر من المصباح (حركتان)=ok القصر من المصباح ; القصر من روضة المعدَّل (حركتان)=ok القصر من روضة المعدَّل
+ok   warsh marks 8 after reload 8 true | كل الأوجه=ok  ; الأزرق=ok الأزرق ; الأصبهاني=ok الأصبهاني ; القصر (حركتان)=ok الأصبهاني ; التوسط (٤ حركات)=ok الأصبهاني ; الطول (٦ حركات)=ok الأصبهاني ; التوسط (٤ حركات)=ok الأصبهاني ; الطول (٦ حركات)=ok الأصبهاني
+ok   duri_abi_amr marks 3 after reload 3 true | كل الأوجه=ok  ; القصر (حركتان)=ok القصر ; التوسط (٤ حركات)=ok التوسط
+ok   ibn_dhakwan marks 3 after reload 3 true | كل الأوجه=ok  ; التوسط (٤ حركات)=ok التوسط ; الطول (٦ حركات)=ok الطول
+ok   abu_al_harith marks 1 after reload 1 true | كل الأوجه=ok 
+ok   ibn_jammaz marks 1 after reload 1 true | كل الأوجه=ok 
+ok   khalaf_al_ashir marks 1 after reload 1 true | كل الأوجه=ok 
+FAILED 0
+WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
+WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
