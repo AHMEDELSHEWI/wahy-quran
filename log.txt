@@ -1,0 +1,7 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+17:33 no file يُفتح هذا الكتاب من ملفك. اضغط «نسختي من الجهاز» واختر ملف PDF مرة واحدة، فيبقى على جهازك وحده.
+17:33 books known 120 ["musshaf_kuweit","مصحف دولة الكويت للقراءات العشر (ملوَّن)"]
+17:35 archive qiraat-ashr/Qiraat_Ashr_1 {"page":[316,271],"share":42.3,"head":[0,185],"foot":[587,53],"over":"كتب القراءات، بصور أرشيف الإنترنت المصغَّرة. لتقرأه بجودة ملفه الأصلية: اضغط «نسختي من الجهاز» واختر ملف الكتاب من هاتفك مرة واحدة، أو استعمل تطبيق أندرويد الذي ينزّل الملف الأصلي نفسه.","no":"صفحة ١ من ٤٦٢"}
+17:36 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2154:195)\n    at async enginePull (<anonymous>:2159:13)\n    at async autoModel0 (<anonymous>:2614:206)\n    at async autoModel (<anonymous>:2609:34)"]
+17:36 ALL OK
