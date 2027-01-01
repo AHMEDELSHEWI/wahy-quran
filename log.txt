@@ -1,0 +1,14 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+17:30 books known 120 ["musshaf_kuweit","مصحف دولة الكويت للقراءات العشر (ملوَّن)"]
+17:37 app, being kept {"page":[45,817],"share":89.3,"head":[0,45],"foot":[862,53],"over":"","no":"صفحة ١ من ٤٦٢"}
+17:38 ok   a thin line alone 
+17:38 list البدور الزاهرة في القراءات العشر (الجزء الأول)، الجزء الأول، تحقيق جماعة من العلماء والباحثين / كتب القراءات، من أرشيف الإنترنت / حُفظ ٣٢٪ (٣ ميغابايت من ٩ ميغابايت) / اختر ملف الكتاب من جهازك / في أرشيف الإنترنت
+17:40 app, stopped {"page":[99,763],"share":83.4,"head":[0,45],"foot":[862,53],"over":"توقَّف التنزيل.","no":"صفحة ١ من ٤٦٢"}
+17:41 ok   it is said, with its button 
+17:42 app, done {"page":[45,817],"share":89.3,"head":[0,45],"foot":[862,53],"over":"","no":"صفحة ١ من ٤٦٢"}
+17:42 ok   nothing over it 
+17:43 list البدور الزاهرة في القراءات العشر (الجزء الأول)، الجزء الأول، تحقيق جماعة من العلماء والباحثين / كتب القراءات، من أرشيف الإنترنت / اكتمل الحفظ (٩ ميغابايت). / افتحه من جهازك / اختر ملف الكتاب من جهازك / في أرشيف الإنترنت
+17:43 ok   open from the device 
+17:43 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2160:195)\n    at async enginePull (<anonymous>:2165:13)\n    at async autoModel0 (<anonymous>:2620:206)\n    at async autoModel (<anonymous>:2615:34)"]
+17:43 ALL OK
