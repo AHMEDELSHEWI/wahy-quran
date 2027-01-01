@@ -330,7 +330,7 @@ function watchD(d){ const shut=()=>{ const k=inner(d); if(k){ k.click(); if(d.op
     d.addEventListener('pointerdown',e=>{ out=off(e); }); d.addEventListener('click',e=>{ if(out&&d.open&&off(e)&&!typed(d)) d.close(); out=false; });
     d.addEventListener('input',e=>{ if(e.target.matches('textarea,input[type=text]:not(#pgN),label.f input,.hpf input,.hpf select,.hmForm input,.hmForm select,.hsA input')) d._w=e.target; }); }
   Win.add(d,shut); }
-const BOX=[['dmD','dmX',e=>e.classList.contains('on')],['lbD','lbX',e=>e.classList.contains('on')],['mrD','mrX',e=>e.classList.contains('on')],['gbub','',e=>!e.hidden],['mpick','',e=>!e.hidden],
+const BOX=[['dmD','dmX',e=>e.classList.contains('on')],['dmM','',e=>!e.hidden],['lbD','lbX',e=>e.classList.contains('on')],['mrD','mrX',e=>e.classList.contains('on')],['gbub','',e=>!e.hidden],['mpick','',e=>!e.hidden],
   // what runs over the page: Back stops it before it leaves the program (1: under any window that is open, so the window closes first and the sound goes on)
   ['tsbar','[data-ts=end]',e=>!e.hidden,1],['lsbar','#lsX',e=>!e.hidden,1],['fwBar','#fwX',e=>!e.hidden,1],['fab','fab',e=>e.classList.contains('on')&&($('tsbar')||{hidden:true}).hidden,1]];
 const box=()=>{ for(const [id,x,on,low] of BOX){ const e=$(id); if(!e||e._bk) continue; e._bk=1; const shut=()=>{ const b=x&&($(x)||e.querySelector(x)); if(b) b.click(); else e.hidden=true; }, see=()=>on(e)?Win.add(e,shut,low):Win.gone(e); new MutationObserver(see).observe(e,{attributes:true,attributeFilter:['class','hidden']}); see(); } };

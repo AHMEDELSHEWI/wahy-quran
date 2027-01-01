@@ -42,7 +42,7 @@
   PageTurn.inline('.tarpg',(b,d)=>{ const v=+b.dataset.v; zoom(v,Math.max(1,Math.min(LAST[v]-1,+b.dataset.l+d))); });
   async function fill(el,s,a){ css(); try{ await load(); }catch(e){ el.textContent='تعذَّر تحميل فهرس الكتاب.'; return; }
     const H=at(s,a); el.className=''; el.innerHTML=''; if(!H.length){ el.textContent='لم يفرد المؤلف هذه الآية بكلام في هذا الكتاب.'; return; }
-    const t=document.createElement('div'); t.className='tarsrc'; t.textContent='من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، صفحات الطبعة نفسها (دار المنهاج بالرياض، الثانية ١٤٣٩هـ). اضغط الصفحة لتكبيرها.'; el.appendChild(t);
+    const t=document.createElement('div'); t.className='tarsrc'; t.textContent='من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، دار المنهاج بالرياض، الطبعة الثانية ١٤٣٩هـ.'; el.appendChild(t);
     H.forEach(e=>{ const N=e[4]-e[2]+1, k=N<=3?N:2; for(let i=0;i<k;i++) el.appendChild(page(e,e[2]+i));
       if(N>k){ const b=document.createElement('button'); b.type='button'; b.className='tarbtn'; const m=N-k; b.textContent='بقية الكلام على الآية ('+(m===1?'صفحة واحدة':m===2?'صفحتان':AR(m)+' '+(m%100>=3&&m%100<=10?'صفحات':'صفحة'))+')';
         b.addEventListener('click',()=>{ const f=document.createDocumentFragment(); for(let i=k;i<N;i++) f.appendChild(page(e,e[2]+i)); b.replaceWith(f); }); el.appendChild(b); } }); }

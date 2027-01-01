@@ -83,7 +83,7 @@ function adad(el,s,r){ const T=town(), mn=Math.min(...r.c), mx=Math.max(...r.c),
     +(r.d.length?'<h2 style="margin-top:8px">المواضع المختلف في عدّها ('+AR(r.d.length)+')</h2><div class="small">الكلمة الملوَّنة هي رأس الآية عند من عدّها، والرقم آيتها في عدّ الكوفيين.</div>'+r.d.slice(0,N).map(row).join('')+(r.d.length>N?'<details><summary class="more">بقية المواضع ('+AR(r.d.length-N)+')</summary>'+r.d.slice(N).map(row).join('')+'</details>':''):'<p>اتفق أهل العدد كلهم على عدد آيها ومواضع رؤوسها.</p>')
     +(mn===mx&&r.d.length?'<div class="small">فالعدد واحد عند الجميع، والخلاف في المواضع.</div>':'')+pgBtn('si-dani',r.ds,'البيان في عدّ آي القرآن للداني'); }
 const book=(el,k,p,t)=>{ el.innerHTML='<div class="small">'+t+'</div><div id="bkP"></div>'; TafScan.page($('bkP'),k,p+B[k].off); };
-function maqsad(el,s,r){ book(el,'si-mq'+r.mq[0],r.mq[1],'مقصود السورة عند البقاعي، تحت عنوان «مقصودها» في هذه الصفحة. اضغط على الصفحة لتكبيرها وتقليب ما بعدها.'); }
+function maqsad(el,s,r){ book(el,'si-mq'+r.mq[0],r.mq[1],'مقصود السورة عند البقاعي، تحت عنوان «مقصودها» في هذه الصفحة.'); }
 function fadail(el,s,r){ book(el,'si-fd'+r.fd[0],r.fd[1],'ما صحّ في فضلها مع تخريجه عند الطرهوني، يبدأ من هذه الصفحة. والسور التي لم يصح في فضلها حديث يخصها يذكرها مع أخواتها في باب واحد.'); }
 
 // ---------- إحصاء يحسبه البرنامج ----------

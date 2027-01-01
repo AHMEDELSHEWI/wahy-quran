@@ -261,7 +261,7 @@
     document.head.appendChild(c); }
   const where=(S,l)=>S.lb?S.lb(l):S.vt?'مجلد '+S.vt+'، صفحة '+AR(S.vn?l+S.vn.filter(x=>x[0]<=l).pop()[1]:l-S.off):S.nopg?'سورة '+((D&&D.names&&D.names[S.s-1])||'').replace(/^الإ(?=ن[شف])/,'الا'):(S.v&&!S.solo?'المجلد '+AR(S.pv?S.pv[S.v-1]:S.v)+'، ':'')+'صفحة '+AR(S.pn&&S.pn[l]||l-S.off);
   const FIRST=3;   // a long passage shows its first pages, the rest on a tap
-  function html(slug,r,s){ const S=SCANS[slug], src='<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة.</div>';
+  function html(slug,r,s){ const S=SCANS[slug], src='<div class="tsn">'+esc(S.name)+'، '+esc(S.ed)+'.</div>';
     if(!r.pieces) return '<div class="tsbox" data-tsk="'+slug+'">'+(r.page?'':'<div class="tsh">'+esc(S.name.split(' (')[0])+'، '+where(S,r.leaf)+'</div>')
       +'<div class="tsp wait" data-ts="zoom" data-l="'+r.leaf+'"><img alt="'+esc(S.name)+'، '+where(S,r.leaf)+'" data-l="'+r.leaf+'"></div>'+(r.more?'<div class="tspn">'+where(S,r.leaf)+'، وتتمة التفسير في الصفحة التي بعدها</div><div class="tsp wait" data-ts="zoom" data-l="'+(r.leaf+1)+'"><img alt="'+esc(S.name)+'، '+where(S,r.leaf+1)+'" data-l="'+(r.leaf+1)+'"></div>':'')
       +(r.page?'':'<div class="tsn">موضع الآية في هذه الصفحة أو ما يليها.</div>')+src+'</div>';

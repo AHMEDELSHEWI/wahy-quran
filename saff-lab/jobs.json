@@ -1,0 +1,27 @@
+[
+  {
+    "n": "n384-1",
+    "c": "node saff-lab/book.js now 384x785 1",
+    "z": "1798798710"
+  },
+  {
+    "n": "n360-1",
+    "c": "node saff-lab/book.js now 360x640 1"
+  },
+  {
+    "n": "n412-1",
+    "c": "node saff-lab/book.js now 412x915 1"
+  },
+  {
+    "n": "n360-en",
+    "c": "LG=en node saff-lab/book.js now 360x640 14"
+  },
+  {
+    "n": "n360-ur",
+    "c": "LG=ur node saff-lab/book.js now 360x640 14"
+  },
+  {
+    "n": "up",
+    "c": "node saff-lab/up.js"
+  }
+]
