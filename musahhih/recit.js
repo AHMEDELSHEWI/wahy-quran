@@ -37,13 +37,14 @@ const wdrop=(m,s)=>{ W.q=W.q.map(e=>e.m!==m&&m?e:{m:e.m,s:s?e.s.filter(x=>x!==s)
 async function wrun(){ if(W.run) return; W.run=1; let bad=0; const c=await caches.open(CN);
   while(W.q.length&&!W.paused){ const ln=wline(); if(ln){ W.st=ln; wtook(); fire(); await nap(15000); continue; } W.st='run';
     const e=W.q[0], s=e.s[0], m=e.m, M=W.meta[m], x={m,s,b:0,t:0,ac:new AbortController()}; W.cur=[x]; const drop=()=>{ W.q=W.q.map(q=>q.m===m?{m,s:q.s.filter(y=>y!==s)}:q).filter(q=>q.s.length); wsave(); };
-    try{ const r=await fetch(M.u+p3(s)+'.mp3',{signal:x.ac.signal,cache:'no-store'});
-      if(r.status===404||r.status===410){ W.gone.push(m+':'+s); drop(); continue; } if(r.status!==200) throw new Error('http');
+    try{ const t0=setTimeout(()=>x.ac.abort('slow'),60000), r=await fetch(M.u+p3(s)+'.mp3',{signal:x.ac.signal,cache:'no-store'}).finally(()=>clearTimeout(t0));
+      if(r.status===404||r.status===410){ W.gone.push(m+':'+s); drop(); continue; } if(r.status!==200||/text\/html/.test(r.headers.get('content-type')||'')) throw new Error('http');
       x.t=+r.headers.get('content-length')||0; await wfree(); if(W.free>=0&&W.free<x.t+5e8){ x.ac.abort(); W.st='full'; W.paused=true; wsave(); break; }
-      const body=r.body.pipeThrough(new TransformStream({transform(ch,k){ x.b+=ch.length; W.got+=ch.length; k.enqueue(ch); },flush(k){ if(x.t&&x.b!==x.t) k.error(new Error('short')); }}));
-      await c.put(key(m,s),new Response(body,{headers:{'content-type':'audio/mpeg','x-size':String(x.t)}}));
+      let near=Date.now(); const dog=setInterval(()=>{ if(Date.now()-near>45000) x.ac.abort('slow'); },5000);   // the line stood still: the surah is asked for again, it does not wait for ever
+      const body=r.body.pipeThrough(new TransformStream({transform(ch,k){ near=Date.now(); x.b+=ch.length; W.got+=ch.length; k.enqueue(ch); },flush(k){ if(x.t&&x.b!==x.t) k.error(new Error('short')); }}));
+      try{ await c.put(key(m,s),new Response(body,{headers:{'content-type':'audio/mpeg','x-size':String(x.t)}})); }finally{ clearInterval(dog); }
       (W.have[m]=W.have[m]||{})[s]=x.t; drop(); bad=0; }
-    catch(err){ if(/quota/i.test(String(err&&err.name)+err)){ W.st='full'; W.paused=true; wsave(); break; } if(!x.ac.signal.aborted&&!W.paused){ bad++; if(bad>3) W.st='net'; W.cur=[]; wtook(); fire(); await nap(Math.min(60000,2000*2**Math.min(5,bad))); } }
+    catch(err){ if(/quota/i.test(String(err&&err.name)+err)){ W.st='full'; W.paused=true; wsave(); break; } if((!x.ac.signal.aborted||x.ac.signal.reason==='slow')&&!W.paused){ bad++; if(bad>3) W.st='net'; W.cur=[]; wtook(); fire(); await nap(Math.min(60000,2000*2**Math.min(5,bad))); } }
     finally{ W.cur=[]; } await wfree(); wtook(); fire(); }
   W.run=0; if(!W.q.length) W.st='idle'; wtook(); if(W.st==='full') I.st='full'; fire(); }
 

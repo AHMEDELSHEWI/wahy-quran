@@ -14,8 +14,8 @@ const name=s=>C().D().names[s-1], end=p=>p[2]||p[1], has=(p,s,a)=>p[0]===s&&a>=p
 const surs=n=>n===1?'سورة واحدة':n===2?'سورتان':n<11?AR(n)+' سور':AR(n)+' سورة', count=L=>new Set(L.map(p=>p[0])).size;
 const story=q=>(DB.g[q[2]]===DB.g[0]&&!/^أنبياء/.test(q[1])?'قصة ':'')+q[1].replace('وبنو ','وبني ');
 // the numbers of the open riwaya: an ayah of Hafs may be two in it, or two be one
-const nums=(s,a,b)=>{ const c=C(), x=c.num({s,a},0), y=c.num({s,a:b}); return x===y?AR(x):AR(x)+' إلى '+AR(y); };
-const place=p=>'سورة '+name(p[0])+'، '+(C().num({s:p[0],a:p[1]},0)===C().num({s:p[0],a:end(p)})?'الآية ':'الآيات ')+nums(p[0],p[1],end(p));
+const nums=(s,a,b)=>{ const c=C(), x=c.num({s,a},0), y=c.num({s,a:b}); return x===y?AR(x):AR(x)+(y===x+1?'-':'\u00a0إلى\u00a0')+AR(y); };
+const place=p=>'سورة '+name(p[0])+'، '+(C().num({s:p[0],a:p[1]},0)===C().num({s:p[0],a:end(p)})?'الآية ':C().num({s:p[0],a:end(p)})===C().num({s:p[0],a:p[1]},0)+1?'الآيتان\u00a0':'الآيات\u00a0')+nums(p[0],p[1],end(p));
 
 const CSS=`#qsD .bd{padding:8px 12px 12px}#qsD .qsh{display:flex;align-items:center;gap:10px;margin:0 0 8px}#qsD .qsh b{flex:1;color:var(--green);font-size:20px;line-height:1.3}
 #qsD .qsg{display:grid;gap:var(--g,6px);grid-template-columns:repeat(var(--c,3),minmax(0,1fr))}#qsD h4{margin:var(--h,8px) 2px 4px;font-size:15px;line-height:1.3;color:var(--soft)}#qsD h4:first-child{margin-top:0}

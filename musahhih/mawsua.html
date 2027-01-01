@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-180.png?v=2">
 <style>
-@font-face{font-family:"Amiri Quran Local";src:url(fonts/amiri-quran.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Amiri Quran Local";src:url(fonts/amiri-quran.woff2) format("woff2");unicode-range:U+0-27,U+29-10FFFF;font-display:swap}
 /* the King Fahd Complex's own script, unaltered (fonts/README-KFGQPC.md), for every Quran word outside the mushaf page; rasm.js writes the words in its encoding */@font-face{font-family:"KFGQPC Local";src:url(fonts/riw/duri_abi_amr.woff2?v=1) format("woff2");unicode-range:U+20,U+610-61A,U+621-65F,U+670-6D3,U+6D5-6DC,U+6DE-6ED,U+200C-200F;font-display:swap}
 :root{color-scheme:only light;--bg:#fff;--ink:#16231d;--soft:#5d6b64;--green:#0f6b4f;--pale:#eef6f1;--gold:#85600f;--line:#d9e4dd;--blue:#2f5fb8}
 *{box-sizing:border-box}
@@ -98,15 +98,15 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
 
 <dialog id="dIdx" aria-label="فهرس السور"><div class="dh"><b>فهرس السور</b><button class="ib" data-close>إغلاق</button></div><div class="db" id="sg"></div></dialog>
 <dialog id="dSrch" aria-label="البحث في القرآن"><div class="dh"><b>البحث في القرآن</b><button class="ib" data-close>إغلاق</button></div><div class="db">
-  <input type="search" id="q" placeholder="كلمة من الآية، أو رقم السورة والآية مثل ٢:٢٥٥">
+  <input type="search" id="q" placeholder="كلمة من الآية، أو مثل ٢:٢٥٥">
   <div class="small" style="margin:6px 0">يكفي أن تكتب الكلمة بغير تشكيل.</div><div id="qr"></div></div></dialog>
 
 <script>/* the program in other languages: lang.js is asked for only when a language other than Arabic was chosen, or when «Language» in the settings is pressed (lang.js, data/lang) */(function(){var on=0;window.LangGo=function(ask){if(window.Lang){if(ask)Lang.sheet();return}if(ask)window.LANGASK=1;if(on)return;on=1;var s=document.createElement('script');s.src='lang.js?v='+12;s.onerror=function(){on=0;s.remove()};document.head.appendChild(s)};try{var q=/[?&]lang=([a-z]{2,3})\b/.exec(location.search);if(q){if(q[1]==='ar')localStorage.removeItem('mus.lang');else localStorage.setItem('mus.lang',q[1])}var L=localStorage.getItem('mus.lang');if(L&&L!=='ar')LangGo()}catch(e){}})()</script>
-<script src="hafs.js?v=1"></script><script src="rasm.js?v=3"></script><script src="mutashabih.js?v=6"></script><script src="surahkeys.js?v=3"></script>
-<script src="gharib-fix.js?v=15"></script><script src="gharib.js?v=9"></script>
-<script src="pageturn.js?v=14"></script><script src="tafscan.js?v=122"></script><script src="ihalat.js?v=9"></script>
+<script src="hafs.js?v=1"></script><script src="rasm.js?v=4"></script><script src="mutashabih.js?v=6"></script><script src="surahkeys.js?v=4"></script>
+<script src="gharib-fix.js?v=16"></script><script src="gharib.js?v=10"></script>
+<script src="pageturn.js?v=15"></script><script src="tafscan.js?v=123"></script><script src="ihalat.js?v=9"></script>
 <script src="bridges.js?v=11"></script><script src="tafsir.js?v=14"></script>
-<script src="cutter.js?v=86"></script>
+<script src="cutter.js?v=87"></script>
 <script src="tarifi.js?v=6"></script>
 <script>
 const DBG=location.search;
@@ -159,7 +159,7 @@ const farshGet=()=>getJSON('data/farsh.json?v=9').then(j=>{ FARSH=j; if(D) qirFi
 // who reads how, in words, with what holds only in waqf or only in wasl: the program's own data (data/jam.json, from which the word panel in the
 // mushaf speaks too). data/farsh.json, which only names who differs from Hafs, is asked for when that data does not come
 let PUB=null, PUBQ=null; const addJS=u=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=u; s.onload=ok; s.onerror=()=>{ s.remove(); no(new Error(u)); }; document.head.append(s); });
-const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON('data/jam.json?v=23'),window.JamCore||addJS('jam.js?v=77'),window.PubReadings||addJS('pubreadings.js?v=2')]);
+const pubGet=()=>PUBQ||(PUBQ=(async()=>{ const [jam]=await Promise.all([getJSON('data/jam.json?v=24'),window.JamCore||addJS('jam.js?v=78'),window.PubReadings||addJS('pubreadings.js?v=2')]);
   PUB=PubReadings.make({JamCore,jam,mutun:{},ayah:(s,x)=>{ const i=idx[s+':'+x]; return i==null?null:D.ayat[i]; },suraName:s=>D.names[s-1]}); if(D) qirFill(); })().catch(e=>{ PUBQ=null; return farshGet(); }));
 
 async function boot(){
@@ -431,7 +431,7 @@ addEventListener('pagehide',noteNow); document.addEventListener('visibilitychang
 document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(Sura.view!=='a') return; if(e.key==='ArrowLeft') show(cur+1); if(e.key==='ArrowRight') show(cur-1); });
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 </script>
-<script src="sura.js?v=5"></script>
+<script src="sura.js?v=6"></script>
 <script>boot();</script>
 </body>
 </html>

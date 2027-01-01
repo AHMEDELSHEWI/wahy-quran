@@ -20,19 +20,19 @@
     // a book in several volumes: data/ibnkathir-idx.json gives, per surah, [first ayah of each passage, volume, leaf of the scan]
     // (found by ik-builder.html from the archive's own OCR of the 15 volumes and the open text of Ibn Kathir)
     'ar-tafsir-ibn-kathir':{item:'tkather13_202512',br:['ia800401'],sub:'تفسير ابن كثير - ط أولاد الشيخ',dir:'/28/items/tkather13_202512/تفسير ابن كثير - ط أولاد الشيخ',
-      vols:VOLS_IK,vstem:v=>'tkather'+String(v).padStart(2,'0'),ik:'data/ibnkathir-idx.json?v=4',cut:1,vocab:'ar-tafsir-ibn-kathir',oh:1,lead:1,tall:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:215,
+      vols:VOLS_IK,vstem:v=>'tkather'+String(v).padStart(2,'0'),ik:'data/ibnkathir-idx.json?v=5',vend:{1:547,2:527,3:480,4:401,5:430,6:507,7:491,8:478,9:461,10:530,11:387,12:367,13:565,14:531}/* the last leaf of the text in a volume whose own last passage is not followed by another: after it stand the tables */,cut:1,vocab:'ar-tafsir-ibn-kathir',oh:1,lead:1,tall:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:215,
       name:'تفسير القرآن العظيم (تفسير ابن كثير)',ed:'طبعة أولاد الشيخ للتراث، محققة مع تخريج الأحاديث والآثار والحكم عليها'},
     // al-Baghawi, Dar Tayba edition: data/baghawi-idx.json made the same way by ik-builder.html?book=bg (85% of passages found)
     'ar-tafsir-al-baghawi':{item:'quran-tafsir-baghawi-pdf',br:['ia800809','ia600809'],dir:'/6/items/quran-tafsir-baghawi-pdf',
-      vols:VOLS_BG,vstem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0'),ik:'data/baghawi-idx.json?v=2',cut:1,vocab:'ar-tafsir-al-baghawi',oh:1,onecol:1,qfirst:1,lead:1,fgap:1,ctop:1,notes:1,span:20,head:275,
+      vols:VOLS_BG,vstem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0'),ik:'data/baghawi-idx.json?v=3',vend:{1:358,2:316,3:380,4:397,5:432,6:426,7:458,8:600},cut:1,vocab:'ar-tafsir-al-baghawi',oh:1,onecol:1,qfirst:1,lead:1,fgap:1,ctop:1,notes:1,span:20,head:275,
       name:'معالم التنزيل (تفسير البغوي)',ed:'تحقيق محمد عبد الله النمر وعثمان جمعة ضميرية وسليمان مسلم الحرش، دار طيبة'},
     // al-Tabari, Hajr edition ed. al-Turki (archive.org item elshandawily14829): data/tabari-idx.json by ik-builder.html?book=tb
     'ar-tafsir-al-tabari':{item:'elshandawily14829',br:['ia801600','ia601600'],dir:'/5/items/elshandawily14829',
-      vols:VOLS_TB,vstem:v=>'جامع البيان عن تأويل آي القرآن تفسير الطبري المحقق عبد الله بن عبد المحسن التركي الجزء '+v+' ',ik:'data/tabari-idx.json?v=5',cut:1,vocab:'ar-tafsir-al-tabari',oh:1,onecol:1,hq:1,fpitch:1,lead:1,fgap:1,ctop:1,notes:1,span:30,head:200,
+      vols:VOLS_TB,vstem:v=>'جامع البيان عن تأويل آي القرآن تفسير الطبري المحقق عبد الله بن عبد المحسن التركي الجزء '+v+' ',ik:'data/tabari-idx.json?v=6',cut:1,vocab:'ar-tafsir-al-tabari',oh:1,onecol:1,hq:1,fpitch:1,lead:1,fgap:1,ctop:1,notes:1,span:30,head:200,
       name:'جامع البيان عن تأويل آي القرآن (تفسير الطبري)',ed:'تحقيق عبد الله بن عبد المحسن التركي، دار هجر'},
     // al-Qurtubi, al-Risala edition ed. al-Turki (archive.org item quran-tafsir-qurtubi-pdf): data/qurtubi-idx.json by ik-builder.html?book=qt
     'ar-tafseer-al-qurtubi':{item:'quran-tafsir-qurtubi-pdf',br:['ia903105','ia803105'],dir:'/14/items/quran-tafsir-qurtubi-pdf',
-      vols:VOLS_QT,vstem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0'),ik:'data/qurtubi-idx.json?v=6',al:1,qup:1,oh:1,pns:{18:{2:5,3:6}},cut:1,vocab:'ar-tafseer-al-qurtubi',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
+      vols:VOLS_QT,vstem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0'),ik:'data/qurtubi-idx.json?v=7',al:1,qup:1,oh:1,pns:{18:{2:5,3:6}},vend:{1:489,2:505,3:490,4:504,5:491,6:512,7:498,8:511,9:503,10:518,11:474,12:464,13:529,14:453,15:496,16:497,17:492,18:515,19:545,20:507,21:517,22:583},cut:1,vocab:'ar-tafseer-al-qurtubi',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
       name:'الجامع لأحكام القرآن (تفسير القرطبي)',ed:'تحقيق عبد الله بن عبد المحسن التركي، مؤسسة الرسالة'},
     // al-Jalalayn ed. Qabawa beside the mushaf page (archive.org item quran-tafsir-jalalayn-pdf): one page for each page of the mushaf, but the tafsir of an
     // ayah may stand on the page before or after its own; data/jalalayn-idx.json gives, per surah, [from ayah, how many pages off] (from ik-builder.html?book=jl)
@@ -40,11 +40,11 @@
       name:'تفسير الجلالين',ed:'تحقيق فخر الدين قباوة، بعناية ماهر أديب حبوش، دار اللباب، بهامش المصحف'},
     // al-Wasit by Tantawi, Dar al-Ma'arif (archive.org item 01-34867): data/wasit-idx.json by ik-builder.html?book=ws (95% of passages found)
     'ar-tafsir-al-wasit':{item:'01-34867',br:['ia802809','ia902809'],dir:'/31/items/01-34867',
-      vols:VOLS_WS,vstem:v=>String(v).padStart(2,'0')+'_'+(34866+v),ik:'data/wasit-idx.json?v=2',al:1,cut:1,vocab:'ar-tafsir-al-wasit',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:235,
+      vols:VOLS_WS,vstem:v=>String(v).padStart(2,'0')+'_'+(34866+v),ik:'data/wasit-idx.json?v=3',al:1,blk:1,vend:{1:662,2:383,3:413,4:354,5:463,6:434,7:580,8:589,9:349,10:443,11:359,12:366,13:353,14:485,15:550},cut:1,vocab:'ar-tafsir-al-wasit',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:235,
       name:'التفسير الوسيط للقرآن الكريم',ed:'محمد سيد طنطاوي، دار المعارف'},
     // Adwa' al-Bayan, Dar Ata'at al-Ilm / Ibn Hazm (archive.org item adwaa_bayan): the author's own seven volumes, to the end of al-Mujadala; data/adwa-idx.json by ik-builder.html?book=ad
     'adwa-al-bayan':{item:'adwaa_bayan',br:['ia801404','ia601404'],dir:'/29/items/adwaa_bayan',
-      vols:VOLS_AD,vstem:v=>'adwaa_'+v,ik:'data/adwa-idx.json?v=6',al:1,cut:1,vocab:'adwa-al-bayan',oh:1,tp:2,sparse:1,lastS:58,lastT:'وقف المؤلف رحمه الله في تفسيره عند آخر سورة المجادلة، فلا صفحات لهذه السورة في الكتاب. اختر تفسيرًا آخر.',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
+      vols:VOLS_AD,vstem:v=>'adwaa_'+v,ik:'data/adwa-idx.json?v=7',al:1,vend:{1:512,2:579,3:749,4:870,5:911,6:760,7:885},cut:1,vocab:'adwa-al-bayan',oh:1,tp:2,sparse:1,lastS:58,lastT:'وقف المؤلف رحمه الله في تفسيره عند آخر سورة المجادلة، فلا صفحات لهذه السورة في الكتاب. اختر تفسيرًا آخر.',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
       name:'أضواء البيان في إيضاح القرآن بالقرآن',ed:'محمد الأمين الشنقيطي، بإشراف بكر بن عبد الله أبو زيد، دار عطاءات العلم ودار ابن حزم'},
     // Zad al-Masir by Ibn al-Jawzi, Qatar's Ministry of Awqaf and al-Dar al-Shamiyya 2021 (archive.org item 8_20240822_20240822_2324): data/zad-idx.json by ik-builder.html?book=zm; every surah opens at the head of a page
     'tafsir-ibn-al-jawzi':{item:'8_20240822_20240822_2324',br:['ia801901','ia601901'],dir:'/16/items/8_20240822_20240822_2324',
@@ -98,7 +98,7 @@
   NT('asrar',{item:'20240529_20240529_1045',br:['ia903200','ia803200'],dir:'/26/items/20240529_20240529_1045',st:'أسرار التكرار فى القرآن محمود بن حمزه الكرمانى',n:276,off:-1,last:258,name:'أسرار التكرار في القرآن',ed:'محمود بن حمزة الكرماني، تحقيق عبد القادر أحمد عطا، دار الفضيلة'});
   // al-Wahidi's «أسباب النزول» (asbab.js finds the pieces). Its scan is 3747 points wide: half of that is sharp enough here, and a quarter of the memory
   SCANS['asbab']={item:'asbab_nozol',br:['ia600803','ia800803'],dir:'/19/items/asbab_nozol',stem:'asnz',pg:1,head:400,half:1,low:1,off:-1,last:488,notes:1,wnotes:1,name:'أسباب النزول',ed:'الواحدي، تحقيق عصام الحميدان'};
-  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=3'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=3'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=3'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'},khaqaniyya:{b:'sharh-dani',ix:'data/sharh-khaqaniyya.json?v=1'},sakhawi:{b:'sharh-khatib',ix:'data/sharh-sakhawi.json?v=2',lb:'ضابط السخاوي من «هداية المرتاب»'}};
+  const SHARH={shatibiyya:{b:'sharh-taqrib',ix:'data/sharh-taqrib.json?v=3'},tayyiba:{b:'sharh-ibnnazim',ix:'data/sharh-tayyiba.json?v=4'},durrah:{b:'sharh-zabidi',ix:'data/sharh-durrah.json?v=4'},jazariyya:{b:'sharh-ghanim',ix:'data/sharh-jazariyya.json?v=2'},tuhfa:{b:'sharh-aqrab',ix:'data/sharh-tuhfa.json?v=1'},khaqaniyya:{b:'sharh-dani',ix:'data/sharh-khaqaniyya.json?v=2'},sakhawi:{b:'sharh-khatib',ix:'data/sharh-sakhawi.json?v=2',lb:'ضابط السخاوي من «هداية المرتاب»'}};
 
   // ---------- the text of the mushaf (its pages, the lengths of its surahs, its words) ----------
   let D=null, DP=null, IX=null, LEN=null, QW=null;
@@ -138,7 +138,7 @@
     // (an ayah before the first one the index holds: the first page of the surah's own volume)
     if(k<0) return B.vj&&L.length?{slug:vol(book,L[0][1]),leaf:Math.min(L[0][2],2),near:1}:null;
     let [f,v,leaf]=L[k]; if(at) leaf=at[0]; const slug=vol(book,v), S=SCANS[slug]; let t=ge||(k+1<L.length?L[k+1][0]-1:(B.ends&&B.ends[s])||suraLen(s));
-    let nx=null; const nn=k+1<L.length?[s,L[k+1]]:(I[s]&&I[s][0]?[s+1,I[s][0]]:null);
+    let nx=null; let z=s; while(z<114&&!(I[z]&&I[z][0])) z++; const nn=k+1<L.length?[s,L[k+1]]:(I[z]&&I[z][0]?[z+1,I[z][0]]:null);   // (the next passage of the book: in a book that is a selection some surahs have none)
     if(nn&&nn[1][1]===v){ const M=I[nn[0]-1], j=M.indexOf(nn[1]); nx={s:nn[0],f:nn[1][0],t:j+1<M.length?M[j+1][0]-1:suraLen(nn[0]),pg:nn[1][2],y:nn[1][3]}; }
     // (a book whose passages were cut beforehand from its pages' pictures, line by line, each with the notes its own numbers call)
     if(L[k][5]) return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:L[k][5].filter(p=>p[0]<=S.last+S.off),part:L[k][6]||0,whole:B.pys&&B.pys.includes(s)?1:0};
@@ -146,8 +146,8 @@
     if(B.tab){ const [x0,x1,y0,y1,ex]=B.tab, nq=nn&&nn[1], P=[], el=nq?nq[2]:leaf, ey=nq?(nn[0]===s?nq[3]+ex:Math.min(nq[3],nq[3]-B.tab[5])):y1; for(let l=leaf;l<=Math.min(el,leaf+4);l++){ const a0=l===leaf?(B.tab[7]?L[k][3]:Math.max(y0,L[k][3]-16)):y0, b0=l===el?Math.min(y1,ey):y1; if(b0-a0>B.tab[6]) P.push([l,x0,a0,x1,b0]); } return {slug,from:f,to:Math.min(t,suraLen(s)),pieces:P.length?P:[[leaf,x0,Math.max(y0,L[k][3]-16),x1,y1]]}; }
     // (a book cut from heading to heading gives the passage's own last ayah; when the ayah sought lies in a later passage that
     // the index does not hold, the next passage is cut from where this one ends, a few times at most)
-    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?58:77)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
-      if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1},at?{span:Math.min(S.span,10)}:{full:1}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,to:nx||!S.tend?0:S.vols[v-1][0]-1,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
+    for(let hop=0;hop<6;hop++){ const y=hop===0?(at?at[1]:L[k][3]):null, top=!at&&y!=null&&B.vj&&k===0&&f===1&&leaf<4?1:0, key='mus.cut'+(B.gh?58:78)+'.'+slug+(y!=null?'y'+y:'')+(top?'t':'')+(at?'l'+leaf:'')+'.'+s+':'+f; let c=kept(key);
+      if(!c){ let r=null; try{ r=await wait(Cutter.cut({S:Object.assign({},S,{off:0,last:S.vols[v-1][0]-1},at?{span:Math.min(S.span,10)}:{full:1}),AY:ayText,quran:quranW(),s,f,t,pg:leaf,y,top,nx,to:nx?0:S.tend?S.vols[v-1][0]-1:(S.vend||{})[v]||0,pf:k>0&&hop===0?L[k-1][0]:null}),25000); }catch(e){ LOG.push(String(e&&e.stack||e)); }
         if(!r||r.miss||!r.pieces) return {slug,leaf};
         if(S.htop&&y===200&&r.pieces[0][2]>S.htop) r.pieces[0][2]=S.htop;   // (the surah's name is drawn, not read as a line: from the head of the page)
         c={p:r.pieces,t:r.t||t,n:r.next||0}; if(!r.part) keep(key,c); }
@@ -308,7 +308,7 @@
   // (opt, from ihalat.js: a place another passage refers to; first = how many pages stand before «بقية الكلام», at = [leaf, height] where the place begins inside the passage, which is then cut from there on)
   async function fill(el,slug,s,a,ok,opt){ css(); ok=ok||(()=>el.isConnected); const S=SCANS[slug];
     el.innerHTML='<div class="tsn">جارٍ فتح '+esc(S.name.split(' (')[0])+'…</div>'; let r;
-    try{ await data(); r=await find(slug,s,a,opt&&opt.at); }catch(e){ LOG.push(String(e&&e.stack||e)); if(ok()) el.innerHTML='<div class="tsn">يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.</div>'; return null; }
+    try{ await data(); r=await find(slug,s,a,opt&&opt.at); }catch(e){ LOG.push(String(e&&e.stack||e)); if(ok()){ el.innerHTML='<div data-tsk="'+slug+'"><div class="tsn">يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة. <button type="button" class="tsb" data-ts="again">أعد المحاولة</button></div></div>'; el.firstChild._re=()=>fill(el,slug,s,a,ok,opt); } return null; }
     if(!ok()) return null;
     if(r&&r.none){ el.innerHTML='<div class="tsn">'+esc(r.none)+'</div>'; return null; }
     if(!r){ el.innerHTML='<div class="tsn">'+(S.gh?'لم نجد موضع هذه الآية في صفحات الكتاب.':S.pick?'لم نجد لهذه الآية موضعًا مستقلًا في هذا الكتاب، فهو يجمع ما تكلم عليه من الآيات. اختر تفسيرًا آخر.':'لا يوجد في هذا الكتاب كلام عن هذه الآية. اختر تفسيرًا آخر.')+'</div>'; return null; }
@@ -318,7 +318,7 @@
   // the name of a book of meanings: a tap on it opens the book's own page, whole, at the ayah (his ask Dec 22: one tap, no step in between); closing it, or the phone's back key, returns to the same word
   const ghName=(b,name,s,a)=>SCANS['gh-'+b]?(css(),'')+'<button type="button" class="ghb" data-ghb="'+b+'" data-gha="'+s+':'+a+'">'+esc(name)+'، صفحة الكتاب <bdi>pdf</bdi></button>':esc(name);
   async function zoomAt(slug,s,a){ zset(slug); const my=ZA=[]; W.text('جارٍ فتح صفحة الكتاب…'); const still=()=>ZA===my&&W.Z.open, say=x=>{ if(still()) W.text(esc(x)); }; let r=null;
-    try{ await data(); r=await find(slug,s,a); }catch(e){ LOG.push(String(e&&e.stack||e)); say('يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة. حاول بعد قليل.'); return; }
+    try{ await data(); r=await find(slug,s,a); }catch(e){ LOG.push(String(e&&e.stack||e)); if(still()){ W.text('يحتاج فهرس صفحات الكتاب إلى اتصال بالإنترنت أول مرة.<br><button type="button">أعد المحاولة</button>'); W.V.querySelector('button').onclick=()=>zoomAt(slug,s,a); } return; }
     if(!r||r.none){ say('لم نجد موضع هذه الآية في صفحات الكتاب.'); return; } if(!still()) return;
     const P=(r.pieces||[]).filter(p=>!p[5]); zoom(r.slug,P.length?P[0][0]:r.leaf,P); }
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ghb]'); if(!b) return; e.stopPropagation(); e.preventDefault(); const [s,a]=b.dataset.gha.split(':').map(Number); zoomAt('gh-'+b.dataset.ghb,s,a); },true);
@@ -328,7 +328,7 @@
   // screen; m may name two poems, and the bayt is looked for in both; n="201" gives the bayt's running number instead (n="26-28": several bayts together). What it holds (a typed text) shows only when the page has no place for it or no line.
   const nmz=s=>String(s||'').replace(/[\u064b-\u065f\u0670\u0640\u06d6-\u06ed\u200c-\u200f]/g,'').replace(/[أإآاٱ]/g,'ا').replace(/ى|ئ/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/[^ء-ي]/g,'');
   const tri3=s=>{ const o=new Set(); for(let i=0;i<s.length-2;i++) o.add(s.slice(i,i+3)); return o; };
-  const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=6').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),w:nmz(b[0]+b[1]),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
+  const MTN={}; function matn(k){ if(!MTN[k]) MTN[k]=index('data/mutun/'+k+'.json?v=7').then(j=>{ const L=[]; j.chapters.forEach(c=>c.b.forEach(b=>L.push({t:tri3(nmz(b[0]+b[1])),w:nmz(b[0]+b[1]),b}))); return L; }).catch(e=>{ delete MTN[k]; throw e; }); return MTN[k]; }
   // (several bayts together are parted by «/»: the first one counts; a few words of a bayt are enough when no other bayt comes near)
   async function baytNo(k,q){ const L=await matn(k), one=x=>{ const w=nmz(x), T=tri3(w); if(w.length<5) return null; const E=L.map((y,i)=>y.w.includes(w)?i+1:0).filter(Boolean); if(E.length===1) return [E[0],1]; if(T.size<5) return null;
       let b=0,bs=0,b2=0; L.forEach((y,i)=>{ let n=0; for(const g of T) if(y.t.has(g)) n++; n/=T.size; if(n>bs){ b2=bs; bs=n; b=i+1; } else if(n>b2) b2=n; }); return bs>=0.6||(bs>=0.42&&bs>=b2*1.6)?[b,bs]:null; };

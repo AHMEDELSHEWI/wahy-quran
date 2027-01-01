@@ -44,7 +44,7 @@ const newMem=()=>({box:0,due:Date.now()+DAY,at:Date.now()});
 
 // ---------- النصوص ----------
 const MT={};
-async function load(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=6'); if(!r.ok) throw new Error('http '+r.status);
+async function load(k){ if(MT[k]) return MT[k]; const r=await fetch('data/mutun/'+k+'.json?v=7'); if(!r.ok) throw new Error('http '+r.status);
   const j=await r.json(); let n=0; j.flat=[]; j.chapters.forEach((c,ci)=>{ c.t=String(c.t).replace(/\s*\([٠-٩0-9]+\)\s*/g,' ').replace(/\s+:\s+/,'، ').replace(/^\s*[ًٌٍَُِّْ]+/,'').trim(); c.from=n+1; c.b.forEach(b=>{ n++; j.flat.push(j.img?{n,ci,s:'',a:'',im:b}:{n,ci,s:b[0],a:b[1]}); }); c.to=n; }); return MT[k]=j; }
 let EN=null; const loadEn=()=>EN?Promise.resolve(EN):fetch('data/mutun-en.json?v=1').then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>EN=j);
 const hasEn=k=>k==='tuhfa'||k==='jazariyya'||k==='khaqaniyya';
@@ -90,7 +90,7 @@ async function reader(d,b,k,j,n){
   let ci=Math.min(s.cur[k]||0,j.chapters.length-1); if(n){ const f=j.flat[n-1]; if(f) ci=f.ci; }
   let mode=s.mode||'r', q='', rev=false, qn=80;
   const head=()=>'<div class="mT"><button data-a="back">→ المتون</button><button class="pri" data-a="hifz">حفظ اليوم: '+AR(doneToday(k))+' من '+AR(goalOf(k))+'</button></div>'
-    +'<div class="small">'+esc(j.author||'')+'، وعدد أبياتها '+AR(j.flat.length)+(k==='durrah'?' (وعدَّها الناظم ٢٤٠ بحساب الجُمَّل في البيت ٢٣٥)':'')+'. المصدر: '+esc(j.source||'المكتبة الشاملة')+'.</div>'
+    +'<div class="small">'+esc(j.author||'')+'، وعدد أبياتها '+AR(j.flat.length)+(k==='durrah'?' (وعدَّها الناظم ٢٤٠ بحساب الجُمَّل في البيت ٢٣٥)':'')+'. المصدر: '+AR(esc(j.source||'المكتبة الشاملة'))+'.</div>'
     +'<div class="row">'+(j.chapters.length>1?'<label class="f">الباب<select data-a="ch">'+j.chapters.map((c,i)=>'<option value="'+i+'"'+(i===ci?' selected':'')+'>'+esc(c.t)+' ('+AR(c.from)+'–'+AR(c.to)+')</option>').join('')+'</select></label>':'')
     +'<label class="f">ابحث في الأبيات<input type="search" data-a="q"'+(j.img?' inputmode="numeric" placeholder="رقم البيت"':' placeholder="كلمة من البيت أو رقمه"')+' value="'+esc(q)+'"></label></div>'
     +'<div class="chips" data-a="mode">'+[['r','قراءة'],['a','أخفِ الشطر الثاني'],['s','أخفِ الشطر الأول'],['b','أخفِ البيت كله']].map(x=>'<button type="button" data-m="'+x[0]+'" aria-pressed="'+(mode===x[0]&&!rev)+'">'+x[1]+'</button>').join('')

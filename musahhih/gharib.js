@@ -11,12 +11,13 @@ window.Gharib = (() => {
   let IDX = null, LOADING = null, VERSION = '';
   const LOG = { text: [], word: [], hold: [], hamza: new Map(), marks: new Map(), vowel: new Set(), own: new Map(), map: new Map() };   // which corrections were laid on (gharib-probe.html checks them)
   async function raw() {
-    let res = null;
-    try { const c = await caches.open(CACHE); res = await c.match(URL_); if (!res) { const r = await fetch(URL_); if (!r.ok) throw new Error('http ' + r.status); await c.put(URL_, r.clone()); res = r; } }
-    catch (e) { if (!res) { const r = await fetch(URL_); if (!r.ok) throw e; res = r; } }
+    let res = null, c = null; try { c = await caches.open(CACHE); res = await c.match(URL_); } catch (e) {}
+    if (!res) { res = await fetch(URL_); if (!res.ok) throw new Error('http ' + res.status); if (c) try { await c.put(URL_, res.clone()); } catch (e) {} }   // asked for once: where nothing answers he waited for it four times over
     const buf = await res.arrayBuffer();
-    try { return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
-    catch (e) { return new TextDecoder().decode(buf); }
+    let t; try { t = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
+    catch (e) { t = new TextDecoder().decode(buf); }
+    if (!/^\s*[\[{]/.test(t)) { try { await (await caches.open(CACHE)).delete(URL_); } catch (x) {} throw new Error('not the file'); }   // a network's sign-in page, or a file cut short, is not kept in its place for good
+    return t;
   }
   // letters only: no harakat, Quranic marks or tatweel; alef, ya and hamza forms folded
   const norm = s => String(s || '').normalize('NFC').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u08D3-\u08FF]/g, '')
@@ -145,9 +146,12 @@ window.Gharib = (() => {
     return L.filter(hit);
   }
   // u = the ayah in the mushaf (when known): each entry is then titled with the mushaf's own words
-  const forWord = (...a) => IDX || !window.Far ? word0(...a) : Far.ask('word', a).catch(() => word0(...a));   // read beside the page (far.js); here only where that cannot be
-  async function word0(s, a, word, u) { const m = await load(); let L = m.get(s + ':' + a) || []; if (u) L = L.map(e => { const t = inAyah(u, e.t); return t ? Object.assign({}, e, { t, x: 1 }) : e; });
-    const n = norm(word); return { hits: L.filter(e => e.x ? e.t.split(' ').some(x => norm(x) === n) : find([e], word).length), all: L }; }
+  const forWord = (...a) => IDX || !window.Far ? word0(...a) : Far.ask('word', a).catch(e => { if (e && e.net) throw e; return word0(...a); });   // read beside the page (far.js); here only where that cannot be
+  async function word0(s, a, word, u, wi) { const m = await load(); let L = m.get(s + ':' + a) || []; if (u) L = L.map(e => { const t = inAyah(u, e.t); return t ? Object.assign({}, e, { t, x: 1 }) : e; });
+    const alif = x => norm(x.replace(/\u0649\u0670/g, '\u0649').replace(/\u0670/g, '\u0627')), n = norm(word), U = u && wi >= 0 ? String(u).split(/\s+/).map(norm) : null;
+    // the same word twice in an ayah («أَن يَقْتُلَ … أَن يَصَّدَّقُوا۟»): a phrase explains the word that stands in it, not its like elsewhere; a single word explains its own letters («عَٰلِيَهَا» is not «عَلَيْهَا»)
+    const here = e => { const P = e.t.split(' ').map(norm); if (!U) return true; if (P.length < 2) return alif(e.t) === alif(word); for (let i = Math.max(0, wi - P.length + 1); i <= wi; i++) if (P.every((x, j) => x === U[i + j])) return true; return false; };
+    return { hits: L.filter(e => e.x ? e.t.split(' ').some(x => norm(x) === n) && here(e) : find([e], word).length), all: L }; }
   // the entries to learn and to be asked about in an ayah: the two books of set-out meanings, each entry found in the ayah itself
   function toAsk(k, u) { const L = ((IDX && IDX.get(k)) || []).filter(e => !e.h && (FIX.books.includes(e.b) || FIX.also.some(r => r[0] === e.b && r[1] === k && norm(e.t) === norm(r[2])))).map(e => Object.assign({}, e, { t0: e.t, t: inAyah(u, e.t) })).filter(e => e.t);
     const b0 = L.length ? L[0].b : 0, al = FIX.also.filter(r => r[1] === k).map(r => r[0]); return L.filter(e => e.b === b0 || al.includes(e.b)); }

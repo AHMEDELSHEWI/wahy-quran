@@ -14,7 +14,7 @@ async function workers(n,kind){ let m=kind==='fp32'?await get('musahhih','f','mo
   if(m&&!(m instanceof ArrayBuffer)) m=null;   // the program keeps it pressed since Dec 31
   if(!m){ st('تنزيل النموذج'); m=await (await fetch('https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-'+(kind||'int8')+'.onnx')).arrayBuffer(); if(kind==='fp32') await put('mus-lab','a','fp32',m); }
   const ob=new URL('ort/',document.baseURI).href;
-  for(let i=0;i<n;i++){ const w=new Worker('infer-worker.js?v=2'), pend=new Map(); let seq=0;
+  for(let i=0;i<n;i++){ const w=new Worker('infer-worker.js?v=9'), pend=new Map(); let seq=0;
     await new Promise((res,rej)=>{ w.onmessage=e=>e.data.t==='ok'?res():rej(new Error(e.data.msg)); w.postMessage({t:'load',buf:m.slice(0),ortUrl:ob+'ort.wasm.min.js?v=1311',paths:{mjs:ob+'ort-wasm-simd-threaded.mjs?v=1311',wasm:ob+'ort-wasm-simd-threaded.wasm?v=1311'}}); });
     w.onmessage=e=>{ const x=e.data,q=pend.get(x.id); if(!q) return; pend.delete(x.id); x.t==='out'?q[0](x):q[1](new Error(x.msg)); };
     WK.push(async(data,T)=>{ const id=++seq; const o=await new Promise((a,b)=>{ pend.set(id,[a,b]); w.postMessage({t:'run',id,data,T,riw:RIW},[data.buffer]); }); return {lp:o.data,T:o.dims[1],V:o.dims[2]}; }); } }

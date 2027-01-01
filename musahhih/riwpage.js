@@ -127,7 +127,7 @@ let MK=''; const mark=v=>{ if(v===MK&&!v) return; MK=v; try{ LB.keep(FK,v); }cat
 // where Madinah page 1 stands in each publisher file: four pages come first in all of them (seen Dec 24 in the files themselves, in the
 // Android app: with 3 every one of them showed the page before, at pages 5, 77, 300 and 604); his own ‹ › move is kept on top of it
 const TFRONT={};
-const toff=k=>{ try{ const v=localStorage.getItem('mus.toff.'+k); return v==null?(TFRONT[k]!=null?TFRONT[k]:4):+v; }catch(e){ return 4; } };
+const toff=k=>{ try{ const v=localStorage.getItem('mus.toff.'+k); return v==null||isNaN(+v)?(TFRONT[k]!=null?TFRONT[k]:4):+v; }catch(e){ return 4; } };
 function tshift(d){ const t=tay(); if(!t) return; try{ localStorage.setItem('mus.toff.'+t.key,String(toff(t.key)+d)); }catch(e){} }
 async function hasTay(){ const t=tay(); return !!(t&&((window.TaySaved&&window.TaySaved(t.key))||(window.OwnLib&&await window.OwnLib.get('u:'+t.id)))); }
 // the page's picture; null when the file is not on this device; an error, with its reason, when it is here and its page cannot be shown
