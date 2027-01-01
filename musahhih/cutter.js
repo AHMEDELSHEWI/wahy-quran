@@ -259,6 +259,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       for(let i=a.i+1;i<L.length;i++){ const l=L[i];
         if(py>=0&&!S.gh&&o.y>300&&l.leaf===o.pg+off&&l.y0<o.y+110) continue;   // (the heading itself, read in two boxes)
         if(o.nx&&o.nx.y!=null&&(l.leaf>o.nx.pg+off||l.leaf===o.nx.pg+off&&l.y0>=o.nx.y-45)){ end=i; break; }
+        if(o.f===1&&py>=0&&o.y<=300&&l.leaf===o.pg+off&&i-a.i<6&&isH(l)&&!(TN&&hqScore(L,i,TN)>=0.45)) continue;   // (a surah's name, the basmala, then its first passage's own heading: that heading does not end it, however poorly it was read)
         if(TN&&o.nx&&o.nx.y!=null&&o.nx.s===o.s&&o.nx.f===ng) continue;   // (the next passage's place is known: a line of this one's heading that reads like the next's does not end it)
         if(l.w[0]==='تفسير'&&l.w[1]==='سوره'&&!(S.oh&&py>=0&&l.leaf===o.pg+off)){ end=i; break; }
         if(isH(l)&&first<0&&l.leaf>=minLeaf) first=i;
