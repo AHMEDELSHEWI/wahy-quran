@@ -1,0 +1,18 @@
+(page) page {"none":1}
+(page) bars {"none":1}
+ok   wird {"id":"hmD","box":[494,785],"over":[],"cut":[],"out":[],"small":0}
+ok   wird الحصاد {"id":"hmD","box":[229,785],"over":[],"cut":[],"out":[],"small":0}
+ok   wird الأوسمة {"id":"hmD","box":[137,785],"over":[],"cut":[],"out":[],"small":0}
+ok   wird طلابي وأسرتي {"id":"hmD","box":[422,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log السابقة {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log الصفحات {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log الجلسات {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   mushaf {"id":"musD","box":[207,785],"over":[],"cut":[],"out":[],"small":1}
+ok   search {"id":"adwSrch","box":[517,785],"over":[],"cut":[],"out":[],"small":0}
+ok   settings {"id":"toolsD","box":[33,785],"over":[],"cut":[],"out":[],"small":0}
+ok   marks {"id":"adwMarks","box":[570,785],"over":[],"cut":[],"out":[],"small":0}
+ok   listen {"id":"adwListen","box":[160,785],"over":[],"cut":[],"out":[],"small":0}
+ok   test {"id":"adwTest","box":[278,785],"over":[],"cut":[],"out":[],"small":0}
+errors: none
+FAILED: 0 of 16
