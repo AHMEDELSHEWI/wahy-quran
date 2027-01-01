@@ -1,0 +1,12 @@
+ok   shuba marks 3 after reload 3 true | كل الأوجه=ok  ; التوسط (٤ حركات)=ok التوسط ; فويق التوسط (٥ حركات)=ok فويق التوسط
+ok   bazzi marks 1 after reload 1 true | كل الأوجه=ok 
+ok   susi marks 3 after reload 3 true | كل الأوجه=ok  ; القصر (حركتان)=ok القصر ; التوسط (٤ حركات)=ok التوسط
+ok   khalaf_an_hamza marks 3 after reload 3 true | كل الأوجه=ok  ; السكت=ok السكت ; ترك السكت=ok ترك السكت
+ok   duri_kisai marks 1 after reload 1 true | كل الأوجه=ok 
+ok   ruways marks 3 after reload 3 true | كل الأوجه=ok  ; القصر (حركتان)=ok القصر ; التوسط (٤ حركات)=ok التوسط
+FAILED 0
+WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
