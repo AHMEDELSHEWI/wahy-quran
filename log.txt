@@ -1,0 +1,38 @@
+/tmp/f.pdf: 1 file pushed, 0 skipped. 61.9 MB/s (58484517 bytes in 0.901s)
+/tmp/f.pdf: 1 file pushed, 0 skipped. 46.6 MB/s (100875393 bytes in 2.066s)
+/tmp/f.pdf: 1 file pushed, 0 skipped. 115.5 MB/s (132916863 bytes in 1.097s)
+/tmp/f.pdf: 1 file pushed, 0 skipped. 24.1 MB/s (15679785 bytes in 0.620s)
+29s webview 145.0.7632.218 total 300764
+-rw-rw---- 1 u0_a227 media_rw 132916863 2027-01-01 21:59 02 – موسوعة المتشابهات لتسهيل حفظ الآيات نسخة ملونة – الشيخ ياسر بيومي.pdf
+-rw-rw---- 1 u0_a227 media_rw  15679785 2027-01-01 21:59 Bridges_Translation_of_quran.pdf
+-rw-rw---- 1 u0_a227 media_rw  58484517 2027-01-01 21:59 المصحف المُفسر لأسرار التكرار في القرآن.pdf
+-rw-rw---- 1 u0_a227 media_rw 100875393 2027-01-01 21:59 كتاب_تفسير_الوجوه_والنظائر_في_القرآن_الكريم_للشيخ_ياسر_بيومي_ملون.pdf
+
+30s Performing Streamed Install
+Success
+56s press [ 885.9687724113464, 1549.2343368530273, 'اختر الملفات كلها' ] top 128
+72s chosen 4 of 4
+87s   ok   kept {"n":4,"now":0,"o":[["own:my-310s2a","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":false}
+87s storage [
+  {
+    quota: 7510243737,
+    usage: 389890421,
+    usageDetails: {
+      caches: 66087680,
+      indexedDB: 323777448,
+      serviceWorkerRegistrations: 25293
+    }
+  },
+  false
+]
+96s   ok   after a stop at once {"n":4,"now":0,"o":[["own:my-310s2a","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":false}
+97s 85 85
+99s asks {
+  sheet: 'أسرار التكرار / المصحف كاملًا، على صفحة آيتك / موسوعة المتشابهات ٢ / ٤٨١ صفحة / الوجوه والنظائر / ٧٢٦ صفحة / Bridges Translation of quran / ٧٠٠ صفحة / أضف ملفات / تصحيح أو حذف / كتب أخرى / ٤ ملفات، ٢٩٤ ميغابايت',
+  br: 'none',
+  brText: 'ترجمة فاضل سليمان للقراءات العشر / اختر ملف الكتاب من جهازك / حقوقه لناشره، فلا يُفتح إلا من ملفك (PDF).'
+}
+153s   ok   after a restart of the phone {"n":4,"now":0,"o":[["own:my-310s2a","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":false}
+158s 85
+159s crashes none
+159s FAILED: 0
