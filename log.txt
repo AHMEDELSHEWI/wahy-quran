@@ -1,0 +1,62 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+45:39 ===== war 360x640 ready 1847
+45:45 at rest 17.00 2.00 326.02 591.98
+45:46 ok   war touch 1 (buttons) 49 frames 
+45:46 buttons up true
+45:46 ok   war pixels above the panel the same 
+45:46 war lowest ink of the page to the screen’s end 55.5 panel 52
+45:46 ok   war nothing of the page under the panel 55.5
+45:46 buttons pRange 302x22, asSl 34x23, وِردي 48x35, أخطائي 48x35, ورش ١٤٠٥ 60x35, fab 34x34, إخفاء 52x35, بحث 52x35, الإعدادات 52x35
+45:47 ok   war touch 2 (away) 47 frames 
+45:50 ok   war quick touches 192 frames 
+45:52 ok   war open the mushaf sheet 73 frames 
+45:52 ok   war close the mushaf sheet 43 frames 
+45:54 ok   war open settings 74 frames 
+45:55 ok   war close settings 42 frames 
+45:57 ok   war open search 73 frames 
+45:57 ok   war close search 42 frames 
+45:59 ok   war hide the text 90 frames 
+46:00 ok   war buttons away, hidden 43 frames 
+46:01 ok   war touch, hidden 47 frames 
+46:02 ok   war text back 90 frames 
+46:03 ok   war recitation begins 42 frames 
+46:05 ok   war buttons while reciting 42 frames 
+46:05 ok   war away while reciting 43 frames 
+46:06 ok   war look-alike 42 frames 
+46:06 ok   war look-alike inside the strip [["mutbox",42,true]]
+46:07 ok   war look-alike with buttons 43 frames 
+46:08 ok   war look-alike leaves 42 frames 
+46:08 ok   war listener message 42 frames 
+46:08 ok   war listener message inside the strip [["micSay",42,true]]
+46:09 ok   war listener message with buttons 42 frames 
+46:10 ok   war listener message leaves 42 frames 
+46:11 ok   war recitation ends 42 frames 
+46:11 ok   war phone note 42 frames 
+46:11 ok   war phone note inside the strip [["phW",44,true]]
+46:12 ok   war phone note with buttons 43 frames 
+46:13 ok   war phone note leaves 42 frames 
+46:14 ok   war phone progress 42 frames 
+46:14 ok   war phone progress inside the strip [["phW",42,true]]
+46:14 ok   war phone progress with buttons 43 frames 
+46:15 ok   war phone progress leaves 42 frames 
+46:16 ok   war phone no correction 42 frames 
+46:16 ok   war phone no correction inside the strip [["phW",42,true]]
+46:17 ok   war phone no correction with buttons 43 frames 
+46:17 ok   war phone no correction leaves 42 frames 
+46:18 ok   war listening 43 frames 
+46:18 ok   war listening inside the strip [["lsbar",44,true]]
+46:19 ok   war listening with buttons 42 frames 
+46:20 ok   war listening leaves 43 frames 
+46:20 ok   war a message comes over the buttons 42 frames 
+46:20 ok   war the buttons gave it the place 
+46:21 ok   war the phone’s bar hides (+56) 55 frames 
+46:22 ok   war touch then 47 frames 
+46:23 ok   war it comes back 54 frames 
+46:25 ok   war keyboard up 54 frames 
+46:26 ok   war keyboard away, search closed 55 frames 
+46:26 scroll 0
+46:29 ok   war turned on its side and back 42 frames 
+46:29 ok   war at the end as at the start [["17.00 2.00 326.02 591.98",16]]
+46:29 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2105:195)\n    at async enginePull (<anonymous>:2110:13)\n    at async autoModel0 (<anonymous>:2564:206)\n    at async autoModel (<anonymous>:2559:34)"]
+46:29 ALL OK
