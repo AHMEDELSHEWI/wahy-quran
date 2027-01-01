@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>swdiag</title><pre id="o"></pre><script>
+const o=document.getElementById('o'),L=t=>{o.textContent+=t+'\n'};(async()=>{ const B='/wahy-quran/musahhih/';
+for(const r of await navigator.serviceWorker.getRegistrations()){ L(r.scope+' active '+(r.active&&r.active.state)+' waiting '+!!r.waiting+' installing '+!!r.installing); }
+L('caches '+(await caches.keys()).join(' '));
+const html=await (await fetch(B+'index.html',{cache:'reload'})).text(), sw=await (await fetch(B+'sw.js',{cache:'reload'})).text(); L('live '+(sw.match(/shell-v\d+/)||[])[0]);
+const refs=[...html.matchAll(/(?:src|href)="([^"\/:#][^"]*\?v=\d+)"/g)].map(m=>m[1]), CORE=eval(sw.match(/const CORE = (\[[\s\S]*?\]);/)[1]);
+const list=[...new Set(CORE.concat(refs))]; let bad=0; const t=performance.now(); await Promise.all(list.map(async u=>{ try{ const r=await fetch(new Request(B+u,{cache:'reload'})); if(r.status!==200){ bad++; L(r.status+' '+u); } else await r.arrayBuffer(); }catch(e){ bad++; L('ERR '+u+' '+e); } })); L(list.length+' files, bad '+bad+', '+Math.round(performance.now()-t)+' ms');
+try{ const e=await navigator.storage.estimate(); L('storage '+Math.round(e.usage/1e6)+' of '+Math.round(e.quota/1e6)+' MB'); }catch(e){}
+const r=await navigator.serviceWorker.getRegistration(B); if(r){ try{ await r.update(); }catch(e){ L('update ERR '+e); } const w=r.installing||r.waiting; L('update: '+(w?w.state:'none')); if(w) w.onstatechange=()=>L('state '+w.state+' '+Math.round(performance.now())); }
+})().catch(e=>L('FAIL '+e));</script>

@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>taf info</title><style>body{font:13px monospace;direction:rtl}</style><pre id="o" style="white-space:pre-wrap"></pre><script>
+// A test tool, not part of the program: what the open text of a tafsir holds. ?b=slug,slug&s=2 (how many ayat have a text) or &a=12:41,12:42 (its first and last words)
+(async()=>{ const P=new URLSearchParams(location.search), o=document.getElementById('o'), log=s=>o.textContent+=s+'\n', U='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/';
+  for(const b of P.get('b').split(',')){ if(P.get('s')) for(const s of P.get('s').split(',')){ const j=await fetch(U+b+'/'+s+'.json').then(r=>r.json()); let e=0,d=0,p=null,t=0; for(const x of j){ if(!x.text.trim()) e++; else if(x.text===p) d++; p=x.text; t+=x.text.length; } log(b+' '+s+': entries '+j.length+' empty '+e+' same as before '+d+' letters '+t+' ayat '+j.slice(0,30).map(x=>x.ayah).join(',')); }
+    if(P.get('a')) for(const q of P.get('a').split(',')){ const [s,a]=q.split(':').map(Number), j=await fetch(U+b+'/'+s+'.json').then(r=>r.json()), x=j.find(x=>x.ayah===a); log(b+' '+q+': '+(x?x.text.length+' | '+x.text.slice(0,300)+' …… '+x.text.slice(-200):'none')); } } log('END'); })();
+</script>

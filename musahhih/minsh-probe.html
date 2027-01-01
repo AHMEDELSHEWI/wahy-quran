@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>minsh probe</title>
+<style>body{font:13px monospace;margin:6px;background:#fff}pre{white-space:pre-wrap;word-break:break-all;margin:0;direction:ltr}</style><pre id="o"></pre>
+<script>
+// developer probe, not part of the program: al-Minshawi's recordings on archive.org.
+// ?q=query|query (&rows=) lists audio items; ?f=id,id prints each item's original sound files packed (gzip, base64); ?t=1 prints them open
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), log=t=>o.textContent+=t+'\n';
+const pack=async s=>{ const b=new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); let t=''; for(let i=0;i<b.length;i+=8192) t+=String.fromCharCode(...b.subarray(i,i+8192)); return btoa(t); };
+(async()=>{
+ const seen=new Set();
+ for(const q of (P.get('q')||'').split('|').filter(Boolean)){ log('## '+q); try{
+   const j=await (await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent('('+q+') AND mediatype:audio')+'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=item_size&fl[]=licenseurl&fl[]=downloads&sort[]=downloads+desc&rows='+(P.get('rows')||60)+'&output=json')).json();
+   log('n='+j.response.numFound); j.response.docs.forEach(d=>{ if(seen.has(d.identifier)) return; seen.add(d.identifier); log(d.identifier+' | '+String(d.title).slice(0,110)+' | '+String(d.creator||'').slice(0,40)+' | '+(d.item_size/1e6).toFixed(0)+'MB | '+(d.licenseurl||'').replace(/.*licenses/,'cc')+' | '+d.downloads); }); }catch(e){ log('ERR '+e); } }
+ for(const id of (P.get('f')||'').split(',').filter(Boolean)){ try{ const j=await (await fetch('https://archive.org/metadata/'+id)).json(), M=j.metadata||{};
+   log('## '+id+' | '+M.title+' | '+(M.creator||'')+' | up '+(M.publicdate||'').slice(0,10)+' | '+(M.licenseurl||'')+' | '+String(M.description||'').replace(/<[^>]+>/g,' ').slice(0,+P.get('d')||300));
+   const F=(j.files||[]).filter(f=>f.source==='original'&&/\.(mp3|flac|wav|m4a|ogg|wma)$/i.test(f.name)).map(f=>[f.name,+f.size,Math.round(+f.length||String(f.length||'').split(':').reduce((a,b)=>a*60+ +b,0)),f.format,f.title||'',(f.md5||'').slice(0,8)]);
+   log('files '+F.length+' '+(F.reduce((a,f)=>a+f[1],0)/1e9).toFixed(2)+'GB '+(F.reduce((a,f)=>a+f[2],0)/3600).toFixed(1)+'h'); if(P.get('n')) continue; if(P.get('t')) F.forEach(f=>log(f.join(' | '))); else log('B64['+await pack(JSON.stringify([id,F]))+']'); }catch(e){ log('## '+id+' ERR '+e); } }
+ log('END'); document.title='done'; })();
+</script>

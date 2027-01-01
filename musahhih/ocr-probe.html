@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>ocr probe</title><pre id="o"></pre>
+<script>
+// A test tool, not part of the program: can a page read the archive's OCR line boxes with fetch (CORS)?
+const o=document.getElementById('o'), log=s=>o.textContent+=s+'\n';
+const u='https://ia600107.us.archive.org/BookReader/BookReaderGetTextWrapper.php?path='+encodeURIComponent('/4/items/krusalafysiar_gmail_20150224/تيسير الكريم الرحمن طبعة مؤسسة الرسالة_djvu.xml').replace(/%2F/g,'/')+'&page=509';
+(async()=>{
+ for(const [n,url] of [['plain',u],['cb',u+'&callback=x']]){
+  try{ const t0=performance.now(); const r=await fetch(url); const t=await r.text(); log(n+' ok '+r.status+' len '+t.length+' ms '+Math.round(performance.now()-t0)+' head '+t.slice(0,80)); }
+  catch(e){ log(n+' FAIL '+e); } }
+ log('DONE');
+})();
+</script>

@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>cut builder</title>
+<style>body{font:13px monospace;margin:8px}#o{white-space:pre-wrap}</style>
+<div id="o"></div>
+<script src="cutter.js?v=85"></script>
+<script>
+// A test tool, not part of the program. It runs cutter.js (the code the encyclopedia uses to cut a passage out of
+// a scanned page) on every passage of a book, and reports how many it found and which look wrong.
+// Usage: cut-builder.html?book=saadi&thr=0.5
+const BOOKS={
+  saadi:{item:'krusalafysiar_gmail_20150224',br:['ia600107','ia800107'],dir:'/4/items/krusalafysiar_gmail_20150224',
+    stem:'تيسير الكريم الرحمن طبعة مؤسسة الرسالة',off:-1,last:937,idx:'data/saadi-pages.json?v=1',vocab:'ar-tafsir-as-saadi',head:270},
+  ik:{item:'tkather13_202512',br:['ia800401'],dir:'/28/items/tkather13_202512/تفسير ابن كثير - ط أولاد الشيخ',stem:'tkather09',off:0,last:9999,vocab:'ar-tafsir-ibn-kathir',lead:1,tall:1,fgap:1,ctop:1,notes:1,span:20,head:215},
+  bg:{item:'quran-tafsir-baghawi-pdf',br:['ia800809','ia600809'],dir:'/6/items/quran-tafsir-baghawi-pdf',stem:'tafsir-baghawi-01',off:0,last:9999,vocab:'ar-tafsir-al-baghawi',onecol:1,qfirst:1,lead:1,fgap:1,ctop:1,notes:1,span:20,head:+(new URLSearchParams(location.search).get('head')||200)},
+  tb:{item:'elshandawily14829',br:['ia801600','ia601600'],dir:'/5/items/elshandawily14829',stem:'جامع البيان عن تأويل آي القرآن تفسير الطبري المحقق عبد الله بن عبد المحسن التركي الجزء 1 ',off:0,last:9999,vocab:'ar-tafsir-al-tabari',onecol:1,hq:1,fpitch:1,lead:1,fgap:1,ctop:1,notes:1,span:20,head:+(new URLSearchParams(location.search).get('head')||200)}
+};
+const P=new URLSearchParams(location.search), B=BOOKS[P.get('book')||'saadi']; if(P.get('vol')) B.stem=P.get('book')==='tb'?B.stem.replace(/\d+ $/,P.get('vol')+' '):(P.get('book')==='bg'?'tafsir-baghawi-':'tkather')+P.get('vol').padStart(2,'0'); const _u=0, thr=+(P.get('thr')||0.5);
+const o=document.getElementById('o'), log=s=>{ o.textContent+=s+'\n'; };
+(async()=>{ try{
+  log('loading');
+  const [hafs,idx]=await Promise.all([fetch('data/hafs.json?v=2').then(r=>r.json()),B.idx?fetch(B.idx).then(r=>r.json()):[]]);
+  const AYM={}, LEN={}; for(const a of hafs.ayat){ AYM[a.s+':'+a.a]=a.u; LEN[a.s]=Math.max(LEN[a.s]||0,a.a); }
+  const AY=(s,a)=>AYM[s+':'+a]; const quran=new Set(); for(const u of Object.values(AYM)) for(const w of Cutter.norm(u).split(' ')) quran.add(w);
+  const G=[]; idx.forEach((L,si)=>L.forEach(([f,pg],k)=>G.push({s:si+1,f,t:k+1<L.length?L[k+1][0]-1:LEN[si+1],pg})));
+  log('groups '+G.length);
+  if(P.get('leaf')){ const lf=+P.get('leaf'), X=Cutter._; const V=await X.vocab(B,+(P.get('s')||1),quran);
+    const L=X.lines(B,await Cutter.raw(B,lf),lf,V,true); L.forEach((l,i)=>log(i+' c'+l.c+' '+l.x0+'-'+l.x1+'/'+l.y0+'-'+l.y1+(l.tall?' T':'')+(l.fn?' F':'')+' '+(l.why||'ok')+' '+(P.get('raw')&&l.why==='foot'?'| '+(l.r||[]).join(' '):l.w.slice(0,6).join(' ')))); log('DONE'); return; }
+  // a book in volumes (no idx here): ?dbg=s:f&t=..&pg=leaf&vol=..
+  if(P.get('dbg')&&P.get('pg')&&!G.length){ const [ds,df]=P.get('dbg').split(':').map(Number); G.push({s:ds,f:df,t:+P.get('t'),pg:+P.get('pg')}); if(P.get('nf')) G.push({s:ds,f:+P.get('nf'),t:+P.get('nt')||+P.get('nf'),pg:+P.get('npg')}); B.off=0; }
+  if(P.get('dbg')){ const [ds,df]=P.get('dbg').split(':').map(Number); const g=G.find(x=>x.s===ds&&x.f===df); const X=Cutter._;
+    const V=await X.vocab(B,g.s,quran); const C=X.talk(V,g.f), A=Cutter.anchor(AY,g.s,g.f,g.t); log('pg '+g.pg+' C '+C.join(' ')+' | A '+A.join(' '));
+    const L=[]; for(let lf=g.pg+B.off-1;lf<=g.pg+B.off+1;lf++){ for(const l of X.lines(B,await Cutter.raw(B,lf),lf,V)) L.push(l); }
+    const c=X.best(L,C,0,1e9,0,null,4), a=X.best(L,A,0,1e9,0); log('c '+JSON.stringify(c)+' a '+JSON.stringify(a));
+    const k=G.indexOf(g); for(const h of [G[k-1],g,G[k+1]].filter(Boolean)){ const r=await Cutter.cut({S:B,AY,quran,s:h.s,f:h.f,t:h.t,pg:h.pg,nx:G[G.indexOf(h)+1],thr}); log(h.s+':'+h.f+' pg '+h.pg+' -> '+JSON.stringify(r&&{how:r.how,sc:r.sc,at:r.at,p:r.pieces})); }
+    const lo=P.get('lo')?+P.get('lo'):Math.max(0,(c.i||0)-30); L.length=Math.min(L.length,P.get('hi')?+P.get('hi'):(c.i||0)+12); L.splice(0,lo); log('from '+lo);
+    L.forEach((l,i)=>log(i+' '+l.leaf+'/'+l.c+'/'+l.x0+'-'+l.x1+'/'+l.y0+'-'+l.y1+' '+l.w.join(' ')));
+    log('DONE'); return; }
+  const q=[]; for(let p=1;p<=B.last;p++) q.push(p+B.off); let done=0;
+  await Promise.all([...Array(12)].map(async()=>{ while(q.length){ const lf=q.shift(); try{ await Cutter.raw(B,lf); }catch(e){ log('fail '+lf); } if(++done%150===0) log('pages '+done); } }));
+  const HOW={}; const H=new Array(11).fill(0), miss=[], noend=[], back=[], long=[]; let ok=0, prev=-1;
+  for(let k=0;k<G.length;k++){ const g=G[k], nx=G[k+1]||null;
+    const r=await Cutter.cut({S:B,AY,quran,s:g.s,f:g.f,t:g.t,pg:g.pg,nx,thr});
+    const sc=r?r.sc:0; H[Math.min(10,Math.floor(sc*10))]++;
+    if(!r||r.miss){ miss.push(g.s+':'+g.f+'('+Math.round(sc*100)+')'); continue; }
+    ok++; HOW[r.how]=(HOW[r.how]||0)+1; if(nx&&!r.end) noend.push(g.s+':'+g.f);
+    const key=r.at[0]*1e6+(9-r.at[1])*1e5+r.at[2]; if(key<prev) back.push(g.s+':'+g.f); prev=key;
+    const span=new Set(r.pieces.map(p=>p[0])).size; if(span>3) long.push(g.s+':'+g.f+'('+span+')');
+    if(k%200===0) log('cut '+k); }
+  log('thr '+thr+' found '+ok+'/'+G.length+'  no end '+noend.length+'  out of order '+back.length+'  over 3 pages '+long.length);
+  log('score tenths '+H.join(' ')+'  how '+JSON.stringify(HOW));
+  log('missing: '+miss.join(' '));
+  log('out of order: '+back.join(' '));
+  log('no end: '+noend.slice(0,80).join(' '));
+  log('long: '+long.join(' '));
+  log('DONE');
+ }catch(e){ log('ERR '+e.stack); } })();
+</script>
