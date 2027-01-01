@@ -1,0 +1,6 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>تجربة العرض الضيق</title>
+<style>body{margin:0;background:#eee}iframe{display:block;border:0;background:#fff;margin:0 auto}</style>
+<!-- the program inside a phone-width frame (?w=360&p=44&q=view): for checking that no label is cut -->
+<iframe id="f"></iframe>
+<script>const q=new URLSearchParams(location.search), w=+q.get('w')||360; const f=document.getElementById('f'); f.style.width=w+'px'; f.style.height=(+q.get('h')||900)+'px'; f.src='./?page='+(q.get('p')||44)+'&nooff=1'+(q.get('x')?'&'+q.get('x'):'');</script>
+</html>

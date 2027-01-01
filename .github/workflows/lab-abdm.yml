@@ -1,0 +1,22 @@
+name: lab abdm
+on: { push: { branches: [ lab-abdmt ] } }
+permissions: { contents: write }
+concurrency: { group: lab-abdmt, cancel-in-progress: true }
+jobs:
+  hear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, matrix: { s: [ 0, 1, 2, 3, 4, 5, 6, 7 ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: |
+          cd lab; export TAIL=1; mkdir -p out cache; curl -sL --retry 4 -o cache/model-int8.onnx https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx; curl -sL --retry 4 -o cache/spk.onnx https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM/resolve/main/voxceleb_resnet34_LM.onnx; ls -la cache
+          ( while sleep 240; do rm -rf /tmp/sn; mkdir -p /tmp/sn/out; cp out/h.jsonl /tmp/sn/out/; tail -qn 3 out/log?.txt > /tmp/sn/out/log.txt; echo -n ${{ github.sha }}-part > /tmp/sn/out/sha.txt; (cd /tmp/sn; git init -q -b r .; git config user.name lab; git config user.email noreply@anthropic.com; git add -A; git commit -qm part; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/lab-abdm-t${{ matrix.s }}); done ) > /dev/null 2>&1 & Q=$!
+          P=""; for p in 0 1 2 3; do node --max-old-space-size=3500 hear.js ${{ matrix.s }} 8 $p 4 > out/log$p.txt 2>&1 & P="$P $!"; done; for x in $P; do wait $x || echo "process $x failed" >> out/fail.txt; done; kill $Q || true; cat out/log?.txt > out/log.txt; rm out/log?.txt
+      - if: always()
+        run: |
+          cd lab; echo -n ${{ github.sha }} > out/sha.txt; mv out ../out; cd ..; git config user.name lab; git config user.email noreply@anthropic.com
+          git checkout -q --orphan lab-abdm-t${{ matrix.s }}; git rm -rqf --cached . ; git add -f out; git commit -qm out; for i in 1 2 3 4 5; do git push -qf origin lab-abdm-t${{ matrix.s }} && break; sleep 10; done

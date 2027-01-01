@@ -1,0 +1,51 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><title>notes builder</title></head><body><pre id="o" style="white-space:pre-wrap;font-size:11px;direction:ltr"></pre><div id="b"></div>
+<script src="cutter.js?v=85"></script><script src="px.js?v=4"></script>
+<script>
+// A test page, not part of the program: where each note that the Quranpedia file takes from a printed book stands in that book's scan.
+// ?bk=words of the book's or writer's name&id=item&from=10&to=340 ; &smp=n shows n of the notes ; &v=leaves shows their lines ; &px=1 (nothing is written on the page then, only the points)
+const P=new URLSearchParams(location.search), o=document.getElementById('o'), E=encodeURIComponent, BF=[], log=x=>{ if(P.has('px')) BF.push(x); else o.textContent+=x+'\n'; };
+let st=P.get('stem'); const id=P.get('id'), sub=P.get('sub')||'', A=+P.get('from'), Z=+P.get('to'), Q=4;
+const nm=s=>Cutter.norm(s).replace(/ى/g,'ي').replace(/ /g,''), tri=s=>{ const t=new Set(); for(let i=0;i<s.length-2;i++) t.add(s.slice(i,i+3)); return t; };
+const url=l=>'https://archive.org/download/'+id+'/'+[...(sub?sub.split('/'):[]),st+'_jp2.zip',st+'_jp2',st+'_'+String(l).padStart(4,'0')+'.jp2'].map(E).join('/')+'&ext=jpg&reduce=2';
+const load=u=>new Promise((ok,no)=>{ const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>ok(i); i.onerror=()=>no(new Error('img')); i.src=u; });
+const CY=P.has('cy'), RD=P.get('cy')==='2';
+async function shape(l){ let im=null; for(let k=0;k<4&&!im;k++) try{ im=await load(url(l)+(k?'&t='+k:'')); }catch(e){ await new Promise(r=>setTimeout(r,1200*(k+1))); } if(!im) return null;
+  const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas'); c.width=w;c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0); const d=g.getImageData(0,0,w,h).data;
+  const m=new Uint8Array(w*h), X0=Math.round(w*.05), X1=Math.round(w*.95), row=new Int32Array(h); for(let y=6;y<h-6;y++) for(let x=X0;x<X1;x++){ const i=(y*w+x)*4; if(RD&&d[i]>150&&d[i]-d[i+1]>70&&d[i]-d[i+2]>60){ m[y*w+x]=2; row[y]++; } else if(d[i]+d[i+1]+d[i+2]<400){ m[y*w+x]=1; row[y]++; } else if(CY&&!RD&&d[i]<150&&d[i+1]>150&&d[i+2]>150){ m[y*w+x]=2; row[y]++; } }
+  const B=[]; for(let y=0;y<h;y++) if(row[y]>1){ let z=y; while(z<h&&row[z]>1) z++; const q=B[B.length-1]; if(q&&y-q[1]<=1) q[1]=z; else B.push([y,z]); y=z; }
+  const L=[]; let rule=0; for(const [y,z] of B){ if(z-y<2) continue; const on=new Uint8Array(w); for(let a=y;a<z;a++) for(let x=X0;x<X1;x++) if(m[a*w+x]) on[x]=1; let x0=X0,x1=X1-1; while(x0<X1&&!on[x0]) x0++; while(x1>x0&&!on[x1]) x1--;
+    let ink=0; for(let x=x0;x<=x1;x++) ink+=on[x]; let g0=0,gx=0,run=0; for(let x=x0;x<=x1;x++){ if(on[x]){ if(run>g0&&x>w*.36&&x-run<w*.64){ g0=run; gx=x-run; } run=0; } else run++; }
+    if(z-y<=5&&x1-x0>w*.1&&ink>(x1-x0)*.93){ if(y>h*.35) rule=y; L.push({y:y*Q,z:z*Q,x0:x0*Q,x1:x1*Q,rule:1}); continue; }
+    let cy=0; if(CY){ let n=0,q=0; for(let a=y;a<z;a++) for(let x=X0;x<X1;x++){ const v=m[a*w+x]; if(v) q++; if(v===2) n++; } cy=q?n/q:0; if(z<h*(RD?.13:.17)) continue; }
+    let li=0,ri=0; for(let x=x0;x<gx;x++) li+=on[x]; for(let x=gx+g0;x<=x1;x++) ri+=on[x];
+    L.push({y:y*Q,z:z*Q,x0:x0*Q,x1:x1*Q,gap:g0/w,gx:gx/w,bt:g0>=w*.028&&g0<=w*.3&&li>w*.16&&ri>w*.16&&z-y<h*.045,hf:x0>w*.46?1:x1<w*.56?2:0}); if(CY){ const q=L[L.length-1]; q.cy=cy; q.hf=0; q.bt=cy>.6&&q.x1-q.x0>w*Q*.2; } }
+  return {w:w*Q,h:h*Q,L,rule:rule*Q}; }
+// &cy=2: in red. &cy=1: a book that prints the poem in sky blue: a line of the poem is a line all in that colour, under the page's head
+const pool=async(n,F)=>{ const R=[]; let k=A; await Promise.all([...Array(n)].map(async()=>{ while(k<=Z){ const l=k++; R[l]=await F(l).catch(()=>null); document.title='leaf '+l; } })); return R; };
+
+(async()=>{ try{ const bk=P.get('bk').split('|'), buf=await (await fetch('https://quranpedia.net/dumps/notes.json.gz')).arrayBuffer(); let tx; try{ tx=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }catch(e){ tx=new TextDecoder().decode(buf); }
+  const M=new Map(); for(const e of JSON.parse(tx).data||[]) for(const x of e.notes||[]){ const w=(x.author||'')+' '+(x.book&&(x.book.name||x.book.title)||''); if(!bk.some(b=>w.includes(b))) continue; const t=String(x.ar_note||'').normalize('NFKC'), k=nm(t).slice(0,200); if(k.length<12) continue; let g=M.get(k); if(!g) M.set(k,g={t,k,at:[],c:x.category&&x.category.id}); const a=e.surah+':'+e.ayah; if(!g.at.includes(a)) g.at.push(a); }
+  const NT=[...M.values()]; log('notes '+NT.length+' at '+NT.reduce((s,x)=>s+x.at.length,0)); if(P.get('smp')){ const n=+P.get('smp'), st=Math.floor(NT.length/n)||1; for(let i=0;i<NT.length;i+=st) log(NT[i].at.join(' ')+' | '+NT[i].t.slice(0,+P.get('ln')||400).replace(/\s+/g,' ')); }
+  if(!id){ log('DONE'); return; }
+  const meta=await fetch('https://archive.org/metadata/'+id).then(r=>r.json()); if(!st){ const f=(meta.files||[]).filter(f=>/\.pdf$/i.test(f.name)&&f.source==='original')[0]; st=f.name.replace(/\.pdf$/i,''); log('STEM '+JSON.stringify(st)); } const S={item:id,stem:st,dir:meta.dir,br:[...new Set([meta.d1,meta.d2,meta.server])].filter(Boolean).map(s=>s.split('.')[0])};
+  log('SRC '+JSON.stringify([S.br,S.dir])+' '+(meta.files||[]).filter(f=>/_jp2\.zip$|\.pdf$/.test(f.name)).map(f=>f.name+' '+f.size).join(' | ')); if(P.has('oc')){ /* only the lines as the archive's OCR read them: leaf, top, foot, left, right, words */ const OC=await pool(12,l=>Cutter.raw(S,l)); for(let l=A;l<=Z;l++){ const D=OC[l]; if(!D){ log('#'+l+' none'); continue; } log('#'+l); for(const p of D){ const bx=p.slice(1).filter(b=>b[2]<1e9&&b[3]>=0); if(!bx.length) continue; const w=String(p[0]).split(/\s+/).filter(Boolean), W=bx.reduce((s,b)=>s+b[2]-b[0],0)||1; let q=0,n=0; bx.forEach((b,k)=>{ q+=b[2]-b[0]; const up=k===bx.length-1?w.length:Math.round(w.length*q/W); log([b[3],b[1],b[0],b[2],k?'':'P',w.slice(n,up).join(' ')].join(' ')); n=up; }); } } log('DONE'); if(P.has('px')) await PX4(BF.join('\n')); return; }
+  const [IM,OC]=await Promise.all([pool(8,shape),pool(10,l=>Cutter.raw(S,l))]); let noi=0,noo=0; const LN=[], HD=[];
+  for(let l=A;l<=Z;l++){ const I=IM[l], D=OC[l]; if(!I) noi++; if(!D) noo++; const K=[];
+    for(const p of D||[]){ const bx=p.slice(1).filter(b=>b[2]<1e9&&b[3]>=0); if(!bx.length) continue; const w=Cutter.norm(p[0]).split(' ').filter(Boolean), W=bx.reduce((s,b)=>s+b[2]-b[0],0)||1; let a=0,n=0; const h=p[0].trim().match(/^\D{0,3}([0-9٠-٩]{1,3})\s*[-–—ـ.]+/); bx.forEach((b,k)=>{ a+=b[2]-b[0]; const up=k===bx.length-1?w.length:Math.round(w.length*a/W); K.push({y0:b[3],y1:b[1],x1:b[2],w:w.slice(n,up),r:k?'':p[0].slice(0,40),h:k?0:h?h[1]:/^\D{0,6}مس[اأآ]ل[ةه]/.test(p[0])?'m':0}); n=up; }); }
+    const B=I?I.L.filter(x=>!x.rule):[], used=new Set(), ru=I&&I.rule||1e9;
+    for(const b of B){ const c=(b.y+b.z)/2; let t='',h=0,r=''; K.forEach((k,i)=>{ if(used.has(i)) return; const m=(k.y0+k.y1)/2; if(Math.abs(m-c)<(b.z-b.y)*.5+12){ t+=k.w.join(''); used.add(i); if(k.h) h=k.h; r+=k.r; } }); LN.push({l,y:b.y,z:b.z,x0:b.x0,x1:b.x1,t:nm(t),h,r,n:b.y>ru}); }
+    K.forEach((k,i)=>{ if(!used.has(i)) LN.push({l,y:k.y0,z:k.y1,x0:0,x1:k.x1,t:nm(k.w.join('')),h:k.h,r:k.r,o:1,n:k.y0>ru}); }); }
+  LN.sort((a,b)=>a.l-b.l||a.y-b.y); log('leaves without picture '+noi+', without OCR '+noo+', lines '+LN.length);
+  if(P.get('v')) for(const l of P.get('v')==='all'?Array.from({length:Z-A+1},(_,i)=>A+i):P.get('v').split(',').map(Number)) for(const x of LN.filter(x=>x.l===l)) log([x.l,x.y,x.z,x.x0,x.x1,x.h||'',x.o?'ocr':'',x.n?'N':'',x.t,x.r].join(' '));
+  // the book's own words as one string (its footnotes left out), then the place most of a note's letter triples point to
+  let S1=''; const at=[]; LN.forEach((x,i)=>{ if(x.n) return; at.push([S1.length,i]); S1+=x.t; }); const inv=new Map(); for(let i=0;i<S1.length-3;i++){ const g=S1.slice(i,i+4); let a=inv.get(g); if(!a) inv.set(g,a=[]); a.push(i); }
+  const line=p=>{ let a=0,b=at.length-1; while(a<b){ const m=(a+b+1)>>1; if(at[m][0]<=p) a=m; else b=m-1; } return at[a]; };
+  let out=''; NT.forEach((x,ix)=>{ const k=x.k.slice(0,160), V=new Map(); let tot=0; for(let i=0;i<k.length-3;i++){ const a=inv.get(k.slice(i,i+4)); if(!a||a.length>400) continue; tot++; for(const p of a){ const q=Math.round((p-i)/14); V.set(q,(V.get(q)||0)+1/Math.sqrt(a.length)); } }
+    const R=[...V].map(([q,v])=>[q,v+(V.get(q+1)||0)*.8+(V.get(q-1)||0)*.8]).sort((a,b)=>b[1]-a[1]); const T=[]; for(const [q,v] of R){ if(T.every(t=>Math.abs(t[0]-q)>12)) T.push([q,v]); if(T.length>1) break; } if(!T.length){ out+='\n'+ix+'|'+x.at.join(',')+'|-|'+k.slice(0,16); return; }
+    const [o,li]=line(Math.max(0,T[0][0]*14+7)), L=LN[li]; out+='\n'+ix+'|'+x.at.join(',')+'|'+L.l+':'+L.y+'|'+T[0][1].toFixed(1)+'/'+(T[1]?T[1][1].toFixed(1):0)+'|'+(T[0][0]*14-o)+'|'+k.length; });
+  log('AT'+out); log('HEADS '+LN.filter(x=>x.h&&!x.n).map(x=>x.l+':'+x.y+':'+x.x1+':'+x.h).join(' '));
+  let r='', lo=[]; for(let l=A;l<=Z;l++){ const I=IM[l]; if(!I) continue; if(I.rule) r+=(r?' ':'')+l+':'+I.rule; const B=I.L.filter(x=>!x.rule&&x.z-x.y>20); const long=B.filter(x=>x.x1-x.x0>I.w*.5); const md=(a)=>a.sort((p,q)=>p-q)[a.length>>1]||0; lo.push([l,md(long.map(x=>x.x0)),md(long.map(x=>x.x1)),B.length?B[0].y:0,B.length?B[B.length-1].z:0,I.w,I.h]); }
+  log('RULES '+r+'\nEDGES '+lo.map(x=>x.join(',')).join(' '));
+  if(P.has('rows')) log('ROWS '+LN.filter(x=>!x.o).map(x=>[x.l,x.y,x.z,x.x0,x.x1].join(',')).join(' '));
+ }catch(e){ log('ERR '+e.stack); } log('DONE'); if(P.has('px')){ await PX4(BF.join('\n')); } })();
+</script></body></html>

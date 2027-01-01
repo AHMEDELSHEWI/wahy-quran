@@ -1,0 +1,7 @@
+<!doctype html><html lang="ar"><meta charset="utf-8"><title>wqf leaves</title><style>body{margin:0;font:12px monospace;background:#fff}figure{display:inline-block;margin:2px;vertical-align:top}img{display:block;border:1px solid #ccc}</style><pre id="o"></pre><div id="g"></div>
+<script src="tafscan.js"></script><script src="wqf.js"></script>
+<script>/* developer page: the scanned leaves behind the waqf rulings, taken the way the program takes them. ?lv=1:163,182|0:227&w=700&big=0 */
+const Q=new URLSearchParams(location.search), o=document.getElementById('o'), g=document.getElementById('g');
+(async()=>{ const J=[]; for(const p of Q.get('lv').split('|')){ const [b,L]=p.split(':'), B=Wqf.BOOKS[+b]; TafScan.BOOKS[B.k]=TafScan.BOOKS[B.k]||B.s; for(const l of L.split(',')){ const f=document.createElement('figure'); f.innerHTML='<figcaption>'+b+':'+l+' p'+(+l-B.s.off)+'</figcaption><img width="'+(Q.get('w')||700)+'">'; g.append(f);
+  J.push(TafScan._.pic(B.k,+l,+(Q.get('big')||0)).then(r=>new Promise(k=>{ const i=f.querySelector('img'); i.onload=i.onerror=()=>{ o.textContent+=b+':'+l+' '+i.naturalWidth+' '; k(); }; i.src=r.u; })).catch(e=>{ o.textContent+=b+':'+l+' ERR '+e+' '; })); } } await Promise.all(J); o.textContent+='DONE'; })();
+</script>

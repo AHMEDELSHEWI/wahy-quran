@@ -1,0 +1,15 @@
+name: lab abdm
+on: { push: { branches: [ lab-abdm ] } }
+permissions: { contents: write }
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd lab && mkdir -p out && node meta.mjs > out/log.txt 2>&1 || true
+      - run: |
+          cd lab; echo -n ${{ github.sha }} > out/sha.txt; mv out ../out; cd ..; git config user.name lab; git config user.email noreply@anthropic.com
+          git checkout -q --orphan lab-abdm-meta; git rm -rqf --cached . ; git add -f out; git commit -qm out; git push -qf origin lab-abdm-meta

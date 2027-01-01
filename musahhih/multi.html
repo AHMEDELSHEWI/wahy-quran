@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>multi</title><style>body{margin:0;background:#fff}iframe{border:0;display:block;width:100%}.k{height:30px;border-bottom:2px solid #99c}#p{height:calc(100vh - 128px)}</style>
+<iframe id="k0" class="k" aria-hidden="true"></iframe><iframe id="k1" class="k" aria-hidden="true"></iframe><iframe id="k2" class="k" aria-hidden="true"></iframe><iframe id="k3" class="k" aria-hidden="true"></iframe><iframe id="p"></iframe>
+<script>
+// A test tool, not part of the program: up to four long runs stay on top (#run0=page … #run3=page starts one, encoded) while other test pages open
+// under them (#page), one after another. #show0 … #show3 shows one run alone (to take its points), #show shows all again.
+const g=i=>document.getElementById(i), T=[0,1,2,3,'p'], go=()=>{ const h=location.hash.slice(1); let m; if(m=h.match(/^run(\d)=(.*)$/)){ g('k'+m[1]).contentWindow.location.replace(decodeURIComponent(m[2])); return; }
+  if(m=h.match(/^show(\d?)$/)){ for(const i of T){ const f=g(i==='p'?'p':'k'+i), one=m[1]!==''; f.style.display=one&&String(i)!==m[1]?'none':''; f.style.height=one&&String(i)===m[1]?'100vh':''; if(i!=='p'){ if(one&&String(i)===m[1]) f.removeAttribute('aria-hidden'); else f.setAttribute('aria-hidden','true'); } } return; }
+  if(h) g('p').contentWindow.location.replace(decodeURIComponent(h)); };
+go(); addEventListener('hashchange',go);
+</script>

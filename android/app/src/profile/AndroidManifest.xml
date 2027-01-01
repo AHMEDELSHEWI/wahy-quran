@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Development builds only: the Flutter tool talks to the running app
+         over a local socket (debugging, hot reload, integration tests), and
+         Android requires this permission for any socket, even on localhost.
+         Release builds do not get it: the shipped app never needs a network,
+         and CI fails if the release APK ever requests it. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+</manifest>

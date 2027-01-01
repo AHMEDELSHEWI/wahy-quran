@@ -1,0 +1,20 @@
+name: lab abdmui
+on: { push: { branches: [ lab-abdmui ] } }
+permissions: { contents: write }
+concurrency: { group: lab-abdmui, cancel-in-progress: true }
+env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { j: JOBS } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          cp lab/ui/*.js .; mkdir -p out /tmp/old; set -- ${{ matrix.j }}; J=$1; F=$2; shift 2; echo J=$J >> $GITHUB_ENV
+          if [ "$F" = upgrade.js ]; then git fetch -q --depth 1 origin main && git archive FETCH_HEAD musahhih | tar x -C /tmp/old; fi
+          timeout 780 node $F "$@" > out/log.txt 2>&1; echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        run: cd out && echo -n ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm out && for i in 1 2 3 4 5 6; do git push -qf "$TO" HEAD:refs/heads/lab-abdmui-$J && break; sleep $((i*4)); done

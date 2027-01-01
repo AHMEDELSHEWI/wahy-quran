@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>sw check</title>
+<pre id="o" style="white-space:pre-wrap;font:12px monospace"></pre>
+<script>
+// diagnostic for the recitation corrector's service worker: what is installed, what is waiting, and whether every file of the
+// next version can be fetched (a single failure keeps the old version)
+const o=document.getElementById('o'), log=t=>{ o.textContent+=t+'\n'; };
+// ?probe: does the worker in place answer at all (a small picture opened under it, timed); ?reset: take the worker off, so that the
+// program opens from the site again. The saved pages, recitations and settings stay. (Dec 24: a worker that answered nothing kept the test browser from opening anything)
+const Q=new URLSearchParams(location.search), probe=()=>new Promise(r=>{ const t=performance.now(), f=document.createElement('iframe'); f.width=f.height=40; const end=x=>{ log('probe '+x+' '+Math.round(performance.now()-t)+' ms'); r(); }; f.onload=()=>end('answered'); setTimeout(()=>end('NO ANSWER'),20000); f.src='musahhih/icons/icon-32.png?p='+Date.now(); document.body.append(f); });
+(async()=>{
+  if(Q.has('reset')) for(const r of await navigator.serviceWorker.getRegistrations()) log('taken off '+r.scope+' '+await r.unregister());
+  if(Q.has('probe')){ await probe(); return; }
+  // ?watch: the program opened inside this page for 25 seconds, with every change of its worker written down
+  if(Q.has('watch')){ sessionStorage.removeItem('swReload'); const t=performance.now(), at=x=>log(Math.round(performance.now()-t)+' ms '+x); const st=async w=>{ for(const r of await navigator.serviceWorker.getRegistrations()) at(w+' active='+(r.active&&r.active.state)+' waiting='+(r.waiting&&r.waiting.state)+' installing='+(r.installing&&r.installing.state)+' | '+(await caches.keys()).filter(k=>/^sh|log/.test(k)).join(' ')); };
+    const seen=new WeakSet(), hook=()=>navigator.serviceWorker.getRegistrations().then(L=>{ for(const r of L) if(!seen.has(r)){ seen.add(r); const w0=r.active; if(w0) w0.addEventListener('statechange',()=>at('the first worker is now '+w0.state)); r.addEventListener('updatefound',()=>{ const w=r.installing; at('a new worker found '+(w&&w.scriptURL)); if(w) w.addEventListener('statechange',()=>{ at('new worker '+w.state); st('then'); }); }); } });
+    await hook(); await st('before'); const f=document.createElement('iframe'); f.width=400; f.height=600; let n=0; f.onload=()=>{ n++; at('program loaded, time '+n); const sw=f.contentWindow.navigator.serviceWorker; at('controlled by '+(sw.controller&&sw.controller.state)); sw.addEventListener('controllerchange',()=>at('controllerchange, now '+(sw.controller&&sw.controller.state))); hook(); }; f.src='musahhih/'; document.body.append(f);
+    await new Promise(r=>setTimeout(r,25000)); await st('after'); log('watched'); return; }
+  // ?tiny: is a file that has not changed taken for a new worker by this browser itself? (a worker of two lines, asked to update three times)
+  if(Q.has('tiny')){ for(const f of ['swtiny/sw.js','swtiny/ar.js','swtiny/b14.js','swtiny/b20.js','musahhih/sw.js']){ const own=f.startsWith('musahhih'), b=await (await fetch(f,{cache:'reload'})).arrayBuffer(); const r=await navigator.serviceWorker.register(f,{updateViaCache:'none'}); let n=0; r.addEventListener('updatefound',()=>n++); await new Promise(q=>setTimeout(q,2500)); const first=n; n=0; for(let i=0;i<3;i++){ await r.update(); await new Promise(q=>setTimeout(q,1500)); } log(f+' '+b.byteLength+' bytes: at first '+first+', then unchanged, three updates: '+n+' new workers'); if(!own) await r.unregister(); } log('done tiny '+navigator.userAgent); return; }
+  // ?nav: does merely opening a page under an unchanged worker install it again? Then it is this browser's own setting (the developer tools' «Update on reload»), not the program
+  if(Q.has('nav')){ const r=await navigator.serviceWorker.register('swtiny/sw.js',{updateViaCache:'none'}); let n=0; r.addEventListener('updatefound',()=>n++); await new Promise(q=>setTimeout(q,3000)); for(const u of ['swtiny/page.html','swtiny/page.html','swtiny/page.html?r']){ n=0; const f=document.createElement('iframe'); f.src=u; document.body.append(f); await new Promise(q=>setTimeout(q,4000)); log(u+': '+n+' new workers, controlled '+!!f.contentWindow.navigator.serviceWorker.controller); } await r.unregister(); log('done nav'); return; }
+  // ?reload: when this tab's program last reloaded itself, and which version each of twenty requests for sw.js is answered with
+  if(Q.has('reload')){ log('reloaded itself at '+new Date(+sessionStorage.getItem('swReload')||0).toISOString()+', now '+new Date().toISOString()); const n={}; for(let i=0;i<20;i++){ const r=await fetch('musahhih/sw.js',{cache:'reload'}), t=await r.text(), k=(t.match(/shell-v\d+/)||[''])[0]+' '+t.length+' '+r.headers.get('last-modified'); n[k]=(n[k]||0)+1; } log(JSON.stringify(n)); for(const r of await navigator.serviceWorker.getRegistrations()) for(const w of ['active','waiting','installing']) if(r[w]) log(w+' '+r[w].state+' '+r[w].scriptURL); log((await caches.keys()).join(' ')); return; }
+  try{ for(const r of await navigator.serviceWorker.getRegistrations()) log('reg '+r.scope+' active='+(r.active&&r.active.state)+' waiting='+(r.waiting&&r.waiting.state)+' installing='+(r.installing&&r.installing.state)); }catch(e){ log('reg err '+e); }
+  try{ log('caches '+(await caches.keys()).join(', ')); }catch(e){ log('caches err '+e); }
+  try{ const lg=await caches.open('sw-log'); for(const k of await lg.keys()) log('LOG '+(await (await lg.match(k)).text())); }catch(e){ log('log err '+e); }
+  try{ const est=await navigator.storage.estimate(); log('storage used '+Math.round(est.usage/1e6)+' MB of '+Math.round(est.quota/1e6)+' MB'); }catch(e){}
+  try{ const c=await caches.keys(); for(const k of c.filter(k=>k.startsWith('shell-'))){ const ca=await caches.open(k); const r=await ca.match(new URL('musahhih/index.html',location.href).href); if(r){ const t=await r.text(); const net=await (await fetch(new URL('musahhih/index.html',location.href),{cache:'reload'})).text(), R=h=>[...h.matchAll(/(?:src|href)="([^"\/:#][^"]*\?v=\d+)"/g)].map(m=>m[1]), nr=R(net), cr=R(t); log(k+' saved page against the site: only saved ['+cr.filter(x=>!nr.includes(x)).join(' ')+'] only on the site ['+nr.filter(x=>!cr.includes(x)).join(' ')+']'); log(k+' index has fill.js: '+/fill\.js/.test(t)+' ui2 '+(t.match(/ui2\.js\?v=\d+/)||[''])[0]); } } }catch(e){ log('shell err '+e); }
+  const base=new URL('musahhih/',location.href).href;
+  const sw=await (await fetch(base+'sw.js',{cache:'reload'})).text(); log('net sw '+(sw.match(/shell-v\d+/)||[''])[0]);
+  const html=await (await fetch(base+'index.html',{cache:'reload'})).text(); log('net index has fill.js: '+/fill\.js/.test(html));
+  const core=eval('['+sw.match(/const CORE = \[([\s\S]*?)\];/)[1]+']');
+  const refs=[...html.matchAll(/(?:src|href)="([^"\/:#][^"]*\?v=\d+)"/g)].map(m=>m[1]);
+  const all=[...new Set(core.concat(refs))].filter(u=>u!=='./'); let bad=0;
+  await Promise.all(all.map(async u=>{ try{ const r=await fetch(new URL(u,base).href,{cache:'reload'}); if(r.status!==200){ bad++; log('BAD '+r.status+' '+u); } }catch(e){ bad++; log('ERR '+u+' '+e); } }));
+  log('checked '+all.length+' bad '+bad);
+  // when each file was put on the site, and whether a saved versioned file is the same as the site's own
+  for(const u of ['sw.js','index.html','fawaid.js','mutun.js','data/mutun/tuhfa.json','fonts/amiri-quran.woff2']) try{ const r=await fetch(new URL(u+'?h='+Date.now(),base).href,{cache:'reload'}); log('last-modified '+r.headers.get('last-modified')+' '+u); }catch(e){}
+  try{ const st=await caches.open('static-v1'); let n=0; for(const u of refs){ const h=await st.match(new URL(u,base).href); if(!h) continue; n++; const x=await h.text(), y=await (await fetch(new URL(u,base).href,{cache:'reload'})).text(); if(x!==y) log('SAVED COPY DIFFERS '+u+' '+x.length+' '+y.length); } log('compared '+n+' saved files'); }catch(e){ log('cmp err '+e); }
+})();
+</script>
