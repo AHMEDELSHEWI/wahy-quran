@@ -1,0 +1,13 @@
+  ok   engine ready ""
+  ok   no such button at rest ""
+  ok   listening ""
+  ok   button whole in the bar [[56,600,70.4,36,"visible","block"],0]
+  ok   asks ""
+  ok   the word touched on the page [[50.62332276088945,154.18100000834676,"18:56:2"],["18:56:2"]]
+  ok   the bars did not come ""
+  ok   the listening goes on ""
+  ok   stopped ""
+  ok   button and panel gone ""
+  ok   kept ["18:56:2"]
+errors: none
+FAILED 0
