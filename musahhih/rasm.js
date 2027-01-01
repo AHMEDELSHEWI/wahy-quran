@@ -19,7 +19,7 @@
     // سكونٌ على ألف أو واو بعد ضم أو ياء بعد كسر هو في ترميز المجمع دائرة الحرف الذي لا يُنطق: يبقى
     s = s.replace(/(\u0627|\u064F\u0651?\u0648|\u0650\u0651?[\u064A\u0649])\u0652/g, '$1\u06DF');
     if (/[\u06E1\u0656\u0657\u065E]/.test(s)) s = s.replace(/\u0652/g, '\u06DF');   // نصٌّ سبق تحويله أو جاء من المجمع
-    for (const [a, b] of ONCE) s = s.replace(a, b);
+    const C = G.MushafCtx, hafs = !(C && C.riw && C.riw() !== 'hafs'); ONCE.forEach(([a, b], i) => { if (i < 3 || hafs) s = s.replace(a, b); });   // the saktat (the last two) are Hafs's alone
     s = s.replace(/\u064B\u06ED/g, '\u0657').replace(/\u064C\u06ED/g, '\u065E').replace(/\u064D\u06E2/g, '\u0656').replace(/\u064B\u06E2/g, '\u064E\u06E2').replace(/\u064C\u06E2/g, '\u064F\u06E2').replace(/\u064D\u06ED/g, '\u0650\u06ED')
       .replace(/\u0652/g, '\u06E1').replace(/\u06DF/g, '\u0652').replace(/\u0640(?=\u0670)/g, '')
       .replace(new RegExp('(\u0644[' + DUAL + ']*)\u0640(?:\u0654\u064E|\u064E\u0654)\u0627', 'g'), '$1\u0623\u0653')

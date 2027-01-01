@@ -110,7 +110,7 @@
   const IDX={}; function index(u){ if(!IDX[u]) IDX[u]=fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete IDX[u]; throw e; }); return IDX[u]; }
   const keep=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }, kept=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
   // cuts kept by older versions are of no more use, and what could be saved is limited: they go
-  try{ for(const k of Object.keys(localStorage)) if(/^mus\.cut/.test(k)&&!/^mus\.cut(77|58)\./.test(k)) localStorage.removeItem(k); localStorage.removeItem('mus.cut77.ar-tafsir-ibn-kathir#9.18:60'); }catch(e){}
+  try{ for(const k of Object.keys(localStorage)) if(/^mus\.cut/.test(k)&&!/^mus\.cut(78|58)\./.test(k)) localStorage.removeItem(k); localStorage.removeItem('mus.cut77.ar-tafsir-ibn-kathir#9.18:60'); }catch(e){}
   const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
 
   // ---------- where the ayah's passage is, and its pieces ----------
