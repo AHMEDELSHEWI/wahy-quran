@@ -96,7 +96,7 @@
   // (the file is asked for by name at every page, never held here: only the last three files stay open, and one that was closed meanwhile is opened again)
   const file=()=>pdfKey==='parts'?Promise.resolve({numPages:1e4,getPage:async q=>{ const h=MyBooks.find(cid(),q); return (await MyBooks.doc(h.f)).getPage(h.i); }}):ownB?PIX.doc('own:'+cid()+':'+ownB.size,ownB):PIX.doc('lib:'+pdfKey,new URL('__lib/'+pdfKey+'.pdf',document.baseURI).href);
   // the pages drawn ahead, and the pictures: let go when the book closes, and when another one takes its place in the open window
-  function flush(){ ++tok; IMC.clear(); PDC.forEach(pr=>pr.then(cc=>{ if(cc) cc.width=cc.height=0; })); PDC.clear(); }
+  function flush(){ ++tok; document.querySelectorAll('#mrV .mbm').forEach(e=>e.remove()); IMC.clear(); PDC.forEach(pr=>pr.then(cc=>{ if(cc) cc.width=cc.height=0; })); PDC.clear(); }
   async function drawPdf(p,my){ const bk=cid()+'|'+pdfKey+'|', pdf=await file(); if(my!==tok) return;
     if(leaf(p)==null) throw new Error('missing'); const n=leaf(p)+1; if(n<1||n>pdf.numPages) throw new Error('page'); const pp=await pdf.getPage(n); const v0=pp.getViewport({scale:1});
     const V=$('mrV'), dpr=Math.min(window.devicePixelRatio||1,3), zoom=Z>1?Z:1; let sc=Math.min(V.clientWidth*zoom*dpr/v0.width,(V.clientHeight||innerHeight)*zoom*dpr/v0.height); if(zoom>1) sc=V.clientWidth*zoom*dpr/v0.width; sc=Math.min(sc,Math.sqrt(16e6/(v0.width*v0.height)));
