@@ -98,7 +98,7 @@
     r.onsuccess=()=>{ const d=r.result; d.onclose=()=>{ dbp=null; }; d.onversionchange=()=>{ d.close(); dbp=null; }; res(d); }; }).catch(e=>{ dbp=null; throw e; }));
   const tx1=async(m,f)=>{ const D=await db(); return new Promise((res,rej)=>{ const t=D.transaction('f',m), q=f(t.objectStore('f')); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }); };
   const tx=async(m,f)=>{ try{ return await tx1(m,f); }catch(e){ if(e&&e.name==='QuotaExceededError') throw e; dbp=null; await new Promise(r=>setTimeout(r,300)); return tx1(m,f); } };
-  const read=k=>tx('readonly',o=>o.get(k)), get=k=>read(k).catch(()=>null), put=(k,v)=>window.OwnLib?OwnLib.put(k,v).catch(()=>tx('readwrite',o=>o.put(v,k))):tx('readwrite',o=>o.put(v,k)), del=k=>tx('readwrite',o=>o.delete(k));
+  const read=k=>window.OwnLib?OwnLib.read(k):tx('readonly',o=>o.get(k)), get=k=>read(k).catch(()=>null), put=(k,v)=>window.OwnLib?OwnLib.put(k,v).catch(()=>tx('readwrite',o=>o.put(v,k))):tx('readwrite',o=>o.put(v,k)), del=k=>window.OwnLib?OwnLib.del(k):tx('readwrite',o=>o.delete(k));
   const mem=(k,v)=>{ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} return null; }, HAD='mus.br.had';   // HAD: the file was kept here once
   // the book chosen with his others in «ملفات كتبي» is the same book: it is known there by its name, or by its own words
   const BYN=/bridges?\W.*(?:trans|qur)|ترجم.*فاضل|فاضل.*ترجم/i;
@@ -148,7 +148,7 @@
   const lost=()=>API.lost?'<div class="brr brw">لم يُحفظ الملف لضيق مساحة الجهاز، فهو معروض الآن فقط. أفرغ مساحة ثم اختره مرة أخرى.</div>':'';
   // seen only when this copy of the program holds no file of the book
   function empty(el){ const was=mem(HAD), app=!!window.MusahhihLib||(window.matchMedia&&matchMedia('(display-mode:standalone)').matches); mem(HAD,null);
-    el.innerHTML='<div class="brb"><div class="brh">'+NAME+'</div>'+(was?'<div class="brr brw">لم يعد ملف الكتاب محفوظًا في البرنامج. اختره مرة أخرى ليعود.</div>':'')+'<button type="button" class="bra on" data-br="pick">اختر ملف الكتاب من جهازك</button>'+pick
+    el.innerHTML='<div class="brb"><div class="brh">'+NAME+'</div>'+(was?'<div class="brr brw">لم يعد ملف الكتاب محفوظًا في البرنامج. اختره مرة أخرى ليعود.</div>':'')+(window.OwnLib&&OwnLib.appBtn||'')+'<button type="button" class="bra on" data-br="pick">اختر ملف الكتاب من جهازك</button>'+pick
       +'<div class="brn">تختاره مرة واحدة، ثم لا تظهر هذه الشاشة.'+(app?'':' وإن كنت اخترته في التطبيق فافتح البرنامج من أيقونته.')+'</div></div>'; }
   const retry=(el,t)=>{ el.innerHTML='<div class="brb">'+head+'<div class="brn">'+t+'</div><button type="button" class="bra on" data-br="again">أعد المحاولة</button>'+pick+'</div>'; };
   async function fill(el,s,a,ok){ css(); ok=ok||(()=>el.isConnected); el._br=[s,a,ok]; el.setAttribute('dir','rtl'); el.innerHTML='<div class="brn">جارٍ الفتح…</div>';

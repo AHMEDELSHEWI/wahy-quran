@@ -1,1 +1,4 @@
-<resources><string name="app_name">مُصحِّح التلاوة</string></resources>
+<resources>
+    <string name="app_name">مُصحِّح التلاوة</string>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://ahmedelshewi.github.io\"}}]</string>
+</resources>

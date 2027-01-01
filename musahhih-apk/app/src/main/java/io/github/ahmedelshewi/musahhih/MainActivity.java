@@ -219,6 +219,7 @@ public class MainActivity extends Activity {
         String w = saved == null ? wirdOf(getIntent()) : null; boolean all = saved == null && kullOf(getIntent());
         if (saved == null || w != null || web.restoreState(saved) == null) web.loadUrl(all ? HOME + "?kull=1" : w != null && !w.isEmpty() ? HOME + "?wird=" + w : HOME);
         WirdAlarm.schedule(this);
+        if (saved == null) Own.sweep(getApplicationContext());
         RecService.kick(getApplicationContext());   // recitations asked for earlier and not finished
     }
 
@@ -284,7 +285,23 @@ public class MainActivity extends Activity {
 
     Lib lib;
     class Lib {
-        @JavascriptInterface public String version() { return "14"; }
+        @JavascriptInterface public String version() { return "15"; }
+
+        // ---------- the files he picked himself (Own.java): kept by the app, so that each is picked once ----------
+        /** {key: [size, name]} */
+        @JavascriptInterface public String ownList() { return Own.list(getApplicationContext()); }
+        /** the file just chosen in the phone's picker, known by its name and size → started | nofile | full | bad */
+        @JavascriptInterface public String ownTake(String key, String name, String size) {
+            if (!Own.okKey(key) || name == null) return "bad";
+            long z; try { z = Long.parseLong(size); } catch (Exception e) { return "bad"; }
+            Uri u = picked.get(name + "|" + z); if (u == null) return "nofile";
+            return Own.take(getApplicationContext(), u, key, name, z);
+        }
+        @JavascriptInterface public String ownState(String key) { return Own.okKey(key) ? Own.state(getApplicationContext(), key) : "{}"; }
+        @JavascriptInterface public String ownBegin(String key, String size) { try { return Own.okKey(key) ? Own.begin(getApplicationContext(), key, Long.parseLong(size)) : "bad"; } catch (Exception e) { return "bad"; } }
+        @JavascriptInterface public String ownBytes(String key, String b64) { return Own.okKey(key) ? Own.bytes(key, b64) : "bad"; }
+        @JavascriptInterface public String ownEnd(String key, String name, String size) { try { return Own.okKey(key) ? Own.end(getApplicationContext(), key, name, Long.parseLong(size)) : "bad"; } catch (Exception e) { return "bad"; } }
+        @JavascriptInterface public void ownDel(String key) { if (Own.okKey(key)) Own.del(getApplicationContext(), key); }
 
         /** auto-scroll hides the phone's status bar while it runs (his ask Dec 22: nothing on the screen but the pages and its control bar) */
         @JavascriptInterface public void immersive(final boolean on) { runOnUiThread(() -> hideStatusBar(on)); }
@@ -762,14 +779,15 @@ public class MainActivity extends Activity {
         String path = u.getPath();
         if (path == null || !path.startsWith(LIB_PATH)) return null;
         String key = path.substring(LIB_PATH.length()).replace(".pdf", "");
+        boolean mine = key.startsWith("own/"); if (mine) key = key.substring(4);   // a file he picked himself: __lib/own/<key>
         java.util.regex.Matcher rec = java.util.regex.Pattern.compile("rec/([0-9]{1,8})/([0-9]{3})\\.mp3").matcher(key);   // a saved recitation: __lib/rec/<moshaf>/<surah>.mp3
-        boolean snd = rec.matches(); String mime = snd ? "audio/mpeg" : "application/pdf";
+        boolean snd = !mine && rec.matches(); String mime = snd || mine && key.startsWith("a_3a") ? "audio/mpeg" : "application/pdf";
         Map<String, String> h = new HashMap<>();
         h.put("Access-Control-Allow-Origin", "*");
         h.put("Cache-Control", "no-store");
         h.put("Accept-Ranges", "bytes");
-        File f = snd ? RecService.file(this, Integer.parseInt(rec.group(1)), Integer.parseInt(rec.group(2))) : new File(libDir(), key + ".pdf");
-        if (!(snd || okKey(key)) || !f.exists()) {
+        File f = snd ? RecService.file(this, Integer.parseInt(rec.group(1)), Integer.parseInt(rec.group(2))) : mine ? Own.file(this, Own.okKey(key) ? key : "-") : new File(libDir(), key + ".pdf");
+        if (!(snd || mine && Own.okKey(key) || okKey(key)) || !f.exists()) {
             return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h,
                     new java.io.ByteArrayInputStream(new byte[0]));
         }
@@ -909,8 +927,18 @@ public class MainActivity extends Activity {
                 out = new Uri[]{data.getData()};
             }
         }
+        remember(out);
         pendingFiles.onReceiveValue(out);
         pendingFiles = null;
+    }
+
+    /** the files last chosen, by name and size as the page sees them: the app copies each from its own source (Own.take) */
+    final Map<String, Uri> picked = new java.util.concurrent.ConcurrentHashMap<>();
+    void remember(Uri[] l) {
+        if (l == null) return; picked.clear();
+        for (Uri u : l) try (Cursor c = getContentResolver().query(u, new String[]{android.provider.OpenableColumns.DISPLAY_NAME, android.provider.OpenableColumns.SIZE}, null, null, null)) {
+            if (c != null && c.moveToFirst() && !c.isNull(0) && !c.isNull(1)) picked.put(c.getString(0) + "|" + c.getLong(1), u);
+        } catch (Exception ignored) { }
     }
 
     boolean immersiveOn = false;

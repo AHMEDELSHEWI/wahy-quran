@@ -37,6 +37,8 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:dataExtractionRules="@xml/backup"
         android:fullBackupContent="@xml/backup_old">
+        <!-- lets the program's page in a browser know that the app is on the phone (navigator.getInstalledRelatedApps) -->
+        <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -53,6 +55,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="musahhih" android:host="kull" />
+                <!-- a page of the program opened in a browser sends him to the app, where his own books are -->
+                <data android:scheme="musahhih" android:host="open" />
             </intent-filter>
         </activity>
         <!-- «أرسل تسجيل آخر جلسة»: only the app picked in the share sheet may read the shared file -->

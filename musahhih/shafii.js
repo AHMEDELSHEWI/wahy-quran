@@ -131,7 +131,7 @@
   const have=()=>!!meta();
   // the file is gone from the device: what was learned of it stays, for the same file picked again
   const gone=()=>{ const m=meta(); MP=null; if(m) try{ localStorage.setItem(LSK+'.was',JSON.stringify(m)); }catch(e){} save(null); }, was=f=>{ try{ const m=JSON.parse(localStorage.getItem(LSK+'.was')||'null'); return m&&m.v===V&&m.ok&&m.heard&&m.name===f.name&&m.size===f.size?m:null; }catch(e){ return null; } };
-  async function lenOf(b){ const a=new Audio(), u=URL.createObjectURL(b); try{ return await new Promise(res=>{ const to=setTimeout(()=>res(0),15000); a.preload='metadata'; a.onloadedmetadata=()=>{ clearTimeout(to); res(isFinite(a.duration)?a.duration:0); }; a.onerror=()=>{ clearTimeout(to); res(-1); }; a.src=u; }); }finally{ a.removeAttribute('src'); URL.revokeObjectURL(u); } }
+  async function lenOf(b){ const a=new Audio(), u=b.href||URL.createObjectURL(b); try{ return await new Promise(res=>{ const to=setTimeout(()=>res(0),15000); a.preload='metadata'; a.onloadedmetadata=()=>{ clearTimeout(to); res(isFinite(a.duration)?a.duration:0); }; a.onerror=()=>{ clearTimeout(to); res(-1); }; a.src=u; }); }finally{ a.removeAttribute('src'); URL.revokeObjectURL(u); } }
   const ear=()=>root.MatnEar&&root.MatnEar.ready()?root.MatnEar:null, wake=async()=>{ if(!ear()&&root.MatnEar&&root.MatnEar.wake) try{ await Promise.race([root.MatnEar.wake(),new Promise(r=>setTimeout(r,15000))]); }catch(e){} return ear(); };
   let Q=Promise.resolve(); const lock=f=>{ const p=Q.then(f,f); Q=p.catch(()=>{}); return p; };   // one stretch is heard at a time
   // a stretch of the file is heard and laid over the matn: first near bayt n, then over the whole of it when it is not there
@@ -178,7 +178,7 @@
   setInterval(()=>{ if(CUR) tick(); },60);
   const paint=()=>document.dispatchEvent(new CustomEvent('shafi'));
   function stop(){ const c=CUR; CUR=null; if(AU) AU.pause(); if(c&&c.step) c.step(0); paint(); }
-  const src=async(u,at)=>{ if(URLX) URL.revokeObjectURL(URLX); URLX=URL.createObjectURL(u); await new Promise((res,rej)=>{ const to=setTimeout(res,at?8000:4000), ok=()=>{ clearTimeout(to); AU.onloadedmetadata=AU.onerror=AU.onseeked=null; res(); }; AU.onerror=()=>{ clearTimeout(to); AU.onloadedmetadata=AU.onseeked=null; rej(AU.error||new Error('audio')); }; AU.onloadedmetadata=()=>{ if(at){ AU.onseeked=ok; AU.currentTime=at; } else ok(); }; AU.src=URLX; }); };
+  const src=async(u,at)=>{ if(URLX) URL.revokeObjectURL(URLX); URLX=u.href||URL.createObjectURL(u); await new Promise((res,rej)=>{ const to=setTimeout(res,at?8000:4000), ok=()=>{ clearTimeout(to); AU.onloadedmetadata=AU.onerror=AU.onseeked=null; res(); }; AU.onerror=()=>{ clearTimeout(to); AU.onloadedmetadata=AU.onseeked=null; rej(AU.error||new Error('audio')); }; AU.onloadedmetadata=()=>{ if(at){ AU.onseeked=ok; AU.currentTime=at; } else ok(); }; AU.src=URLX; }); };
   async function play(from,to,el,step,id){ stop(); const c=CUR={id:id||from+'-'+to,from,to,n:from,el,step,wait:1,on:0,end:1e9,base:0}; paint();
     try{ if(!AU){ AU=new Audio(); AU.preload='auto'; AU.addEventListener('timeupdate',tick); AU.addEventListener('ended',()=>stop()); }
       let b; try{ b=await blob(); }catch(e){ if(CUR===c){ stop(); note('تعذّرت قراءة الملف الآن، فأعد المحاولة.'); } return; }
