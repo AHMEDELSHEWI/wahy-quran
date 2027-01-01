@@ -1,0 +1,11 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+17:47 no file اختر ملف الكتاب من جهازك
+17:48 ok   its button asks for the file 
+17:48 books known 120 ["musshaf_kuweit","مصحف دولة الكويت للقراءات العشر (ملوَّن)"]
+17:50 archive qiraat-ashr/Qiraat_Ashr_1 {"page":[45,817],"share":89.3,"head":[0,45],"foot":[862,53],"over":"","no":"صفحة ١ من ٤٦٢"}
+17:50 ok   nothing over it 
+17:51 list البدور الزاهرة في القراءات العشر (الجزء الأول)، الجزء الأول، تحقيق جماعة من العلماء والباحثين / كتب القراءات، من أرشيف الإنترنت / اختر ملف الكتاب من جهازك / في أرشيف الإنترنت
+17:51 ok   its place on the net is there 
+17:52 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2160:195)\n    at async enginePull (<anonymous>:2165:13)\n    at async autoModel0 (<anonymous>:2620:206)\n    at async autoModel (<anonymous>:2615:34)"]
+17:52 ALL OK
