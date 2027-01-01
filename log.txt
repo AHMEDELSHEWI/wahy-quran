@@ -1,0 +1,5 @@
+ERR TypeError: Cannot read properties of null (reading 'find')
+    at chrome (/home/runner/work/wahy-quran/wahy-quran/cdp.js:7:28)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /home/runner/work/wahy-quran/wahy-quran/snd.js:3:44
+exit 0
