@@ -1,0 +1,29 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+45:42 ===== v187 384x777 ready 1148
+45:48 at rest 2.00 6.00 380.00 721.05
+45:49 ok   v187 touch 1 (buttons) 49 frames 
+45:49 buttons up true
+45:50 ok   v187 pixels above the panel the same 
+45:50 v187 lowest ink of the page to the screen’s end 61.5 panel 55
+45:50 ok   v187 nothing of the page under the panel 61.5
+45:50 buttons pRange 326x22, asSl 34x23, وِردي 51x37, أخطائي 51x37, حفص ١٤٠٥ 64x37, fab 36x36, إخفاء 55x37, بحث 55x37, الإعدادات 55x37
+45:50 ok   v187 touch 2 (away) 47 frames 
+45:54 ok   v187 quick touches 192 frames 
+45:55 ok   v187 open the mushaf sheet 73 frames 
+45:56 ok   v187 close the mushaf sheet 42 frames 
+45:57 ok   v187 open settings 72 frames 
+45:58 ok   v187 close settings 42 frames 
+46:00 ok   v187 open search 73 frames 
+46:01 ok   v187 close search 42 frames 
+46:03 ok   v187 hide the text 91 frames 
+46:03 ok   v187 buttons away, hidden 42 frames 
+46:04 ok   v187 touch, hidden 47 frames 
+46:06 ok   v187 text back 90 frames 
+46:07 ok   v187 recitation begins 42 frames 
+46:08 ok   v187 buttons while reciting 42 frames 
+46:09 ok   v187 away while reciting 42 frames 
+46:09 ok   v187 recitation ends 42 frames 
+46:10 ok   v187 at the end as at the start [["2.00 6.00 380.00 721.05",15]]
+46:10 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2105:195)\n    at async enginePull (<anonymous>:2110:13)\n    at async autoModel0 (<anonymous>:2564:206)\n    at async autoModel (<anonymous>:2559:34)"]
+46:10 ALL OK
