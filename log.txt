@@ -1,0 +1,11 @@
+ok   published "shell-v1075"
+ok   67:1 ["067%20%D8%AC%D8%B2%D8%A1%20%D8%AA%D8%A8%D8%A7%D8%B1%D9%83.mp3",8.8]
+ok   9:1 ["009A.mp3",16.2]
+ok   9:128 ["009B.mp3",20.6]
+ok   2:255 ["swra_albkra_.mp3",60.7]
+ok   114:1 ["078%20%D8%AC%D8%B2%D8%A1%20%D8%B9%D9%85.mp3",5.7]
+ok   12:4 ["012%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%8A%D9%88%D8%B3%D9%81%20-%20%D9%85%D8%AD%D9%85%D9%88%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%85%D9%84%D9%83%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%AD%D9%81%D8%B5%20%D8%B9%D9%86%20%D8%B9%D8%A7%D8%B5%D9%85.mp3",14.9]
+ok   the default is not he 
+errors: none
+FAILED: 0
+exit 0
