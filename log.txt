@@ -1,0 +1,17 @@
+old kept after 2899 shell-v1066
+new kept after 1380 shell-v1067
+  ok   khatma kept [120,119]
+  ok   review kept 22
+  ok   days kept ""
+  ok   the khatma of tilawa stands at Qalun ""
+  ok   page and riwaya ""
+  ok   the new buttons are there ""
+  ok   both wirds alive ""
+«أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قلّ» | متفق عليه، من حديث عائشة رضي الله عنها | وِرد اليوم | التلاوة | تُحسب الصفحة إذا قرأتَها بصوتك والنص ظاهر، ولو أسرعتَ أو أخطأت. | ختمة التلاوة رقم ١ من ٣: برواية قالون عن نافع | ٠٪ | بقيت ٢٤ صفحة: من صفحة ١٢٠ إلى ١٤٣. | أنهيتُ التلاوة | قرأتُ بعضه | ابدأ | التلاوة | تعديل | أو إلغاء | سورة الملك كل يوم | ٠٪ | برواية قالون عن نافع، بقيت ٣ صفحات. | أنهيتُ التلاوة | قرأتُ بعضه | ابدأ | التلاوة | تعديل | أو إلغاء | السابقة | ١ من ٢ | التالية | خطط جاهزة | ختمات القراءات | أورادي | تنبيهات الوِرد
+offline copy of the new file true
+errors: WARNING Error: http 200
+    at ask (<anonymous>:2152:195)
+    at async enginePull (<anonymous>:2157:13)
+    at async autoModel0 (<anonymous>:2612:206)
+    at async autoModel (<anonymous>:2607:34)
+FAILED 0
