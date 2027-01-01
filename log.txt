@@ -1,0 +1,16 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+37:19 ready 1901
+37:21 model 1
+37:22 ok   listening 
+37:34 ok   CONTROL: outside the test the sheikh does prompt prompt,sound,prompt,sound
+37:37 ok   one button only 
+37:37 ok   the test listens 
+37:54 ok   14 s of silence in the test: no reciter prompt,sound,prompt,sound
+37:59 ok   a mistake in the test: no reciter prompt,sound,prompt,sound
+38:09 ok   second question: no reciter 
+38:13 ok   the result 
+38:13 ok   the test is over 
+38:25 ok   after the test the sheikh helps again as chosen prompt,sound,prompt,sound,prompt,sound,prompt,sound
+38:25 errors []
+38:25 ALL OK
