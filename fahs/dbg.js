@@ -1,0 +1,3 @@
+// node dbg.js CUTTER REC.gz slug s:a  : why a cut ends where it ends
+const X=require('./replay.js'); const {R,w,AY,Q,fmt}=X; const [,,CT,F,SL,ONLY]=process.argv;
+(async()=>{ for(const k of ONLY.split(',')){ const c=R.cases[SL].find(c=>c.s+':'+c.a===k); const e=c.RQ[0], o=Object.assign({},e.q,{AY:(s,a)=>AY[s+':'+a]||'',quran:Q}); const r=await w.Cutter.cut(o); console.log(k,fmt(r),'eh',r.eh,'end',r.end,'ai',r.ai,'n',r.n); const V=await w.Cutter._.vocab(e.q.S,c.s,Q), t=V.txt&&V.txt[e.q.f]; console.log('  text',t?t.length:0,'same ayat',Object.keys(V.txt||{}).filter(a=>V.txt[a]===t).join(','),'| tail:',t?w.Cutter.norm(t.replace(/\[\[[\s\S]*?\]\]/g,' ').slice(-160)):''); } })();

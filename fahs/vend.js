@@ -1,0 +1,2 @@
+const X=require('./replay.js'); const {R,w}=X; const SL=process.argv[4];
+for(const c of R.cases[SL]){ const e=c.RQ[0]; if(!e||e.q.nx) continue; const S=e.q.S; console.log('== '+S.stem.slice(-14)+' '+c.s+':'+c.a+' pg'+e.q.pg+' last '+S.last); for(let l=e.q.pg;l<=S.last;l++){ const d=R.ocr[S.stem+'|'+l]; if(!d) continue; const L=w.Cutter._.lines(S,d,l,null,true).sort((a,b)=>a.y0-b.y0); console.log('  '+l+' '+L.length+' '+L.slice(0,2).map(x=>x.w.join(' ').slice(0,45)).join(' / ')); } }

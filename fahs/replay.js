@@ -1,0 +1,12 @@
+// runs cutter.js at home on the kept inputs: node --max-old-space-size=3000 replay.js CUTTER.js FILE.gz [slug] [s:a,..] ; prints each case: what it gives now
+const fs=require('fs'), zlib=require('zlib'), vm=require('vm'); const [,,CT,F,SLUG='',ONLY='',VERB='']=process.argv;
+const R=JSON.parse(zlib.gunzipSync(fs.readFileSync(F)));
+const w={console,Promise,setTimeout,URL}; w.window=w; w.caches={open:async()=>{ throw 0; }};
+w.fetch=async u=>{ let m=/tafsir_api@1\.2\.3\/tafsir\/(.+)\/(\d+)\.json/.exec(u); if(m){ const j=R.voc[m[1]+'/'+m[2]]; if(!j) throw new Error('nov '+u.slice(-40)); return {json:async()=>j}; }
+  m=/path=(.*)_djvu\.xml&page=(\d+)/.exec(u); const st=decodeURIComponent(m[1]).split('/').slice(5).join('/')||decodeURIComponent(m[1]).split('/').pop(); const p=decodeURIComponent(m[1]); let d=null; for(const k of KEYS.get(+m[2])||[]) if(p.endsWith('/'+k.split('|')[0])){ d=R.ocr[k]; break; } if(!d) return {ok:false}; return {ok:true,text:async()=>'('+JSON.stringify(d)+')'}; };
+const KEYS=new Map(); for(const k in R.ocr){ const l=+k.split('|')[1]; if(!KEYS.has(l)) KEYS.set(l,[]); KEYS.get(l).push(k); }
+vm.createContext(w); vm.runInContext(fs.readFileSync(CT,'utf8'),w);
+const AY={}; const Q=new Set(); for(const [s,a,t,u] of R.ay){ AY[s+':'+a]=t; for(const x of w.Cutter.norm(u).split(' ')) Q.add(x); }
+const fmt=r=>!r?'null':r.miss?'MISS '+(r.sc||0).toFixed(2):r.pieces.filter(p=>!p[5]).map(p=>p[0]+':'+p[2]+'-'+p[4]).join(' ')+' how '+r.how+' t'+r.t+' n'+r.next;
+module.exports={R,w,AY,Q,fmt};
+if(require.main===module) (async()=>{ for(const sl in R.cases){ if(SLUG&&sl!==SLUG) continue; for(const c of R.cases[sl]){ if(ONLY&&!ONLY.split(',').includes(c.s+':'+c.a)) continue; for(const e of c.RQ){ if(process.env.VEND&&!e.q.nx){ const v=/(\d+)(?=_\d+$|$)/.exec(e.q.S.stem); const m=JSON.parse(process.env.VEND); e.q.to=m[+(v||[])[1]]||0; } if(process.env.SX) Object.assign(e.q.S,JSON.parse(process.env.SX)); const o=Object.assign({},e.q,{AY:(s,a)=>AY[s+':'+a]||'',quran:Q}); let r; try{ r=await w.Cutter.cut(o); }catch(x){ r=null; if(VERB) console.log(x); } const A=fmt(e.r), B=fmt(r); console.log((A===B?'same ':'DIFF ')+sl.slice(-12)+' '+c.s+':'+c.a+' q '+e.q.s+':'+e.q.f+'-'+e.q.t+' pg'+e.q.pg+' y'+e.q.y+' nx '+(e.q.nx?e.q.nx.s+':'+e.q.nx.f+'@'+e.q.nx.pg+'/'+e.q.nx.y:'-')+' to'+e.q.to+(e.err?' ERR':'')+'\n     was '+A.slice(0,260)+(A===B?'':'\n     now '+B.slice(0,260))); } } } })();
