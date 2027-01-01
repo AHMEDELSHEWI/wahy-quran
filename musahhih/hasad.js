@@ -30,7 +30,7 @@ const Hasad=(()=>{
   // judged after he stopped («بعد الانتهاء»): as the page was when he stopped
   const fromMem=a=>{ if(!(live||Date.now()-offAt>6e5?hidNow():offHid)) return false; const k=a.s+':'+a.a; if(window.Fath&&Fath.helped(k)) return false;   // the reciter had just said it to him (التلقين)
     return !ld('mus.peek',[]).some(p=>p.k===k&&Date.now()-p.t<9e5); };
-  const JALI=/^(stray|letter|haraka|insert|delete|shadda|farsh|word)$/;
+  const JALI=/^(stray|letter|haraka|insert|delete|shadda|farsh|word|mine)$/;
 
   // ---------- an ayah finished ----------
   function roll(n){ const T=H.t; if(T.n===n) return; if(T.n) for(const k in T.r){ const s=sumDay(T.r[k]); (H.d[T.n]=H.d[T.n]||{})[k]=s; } H.t={n,r:{}};
@@ -46,7 +46,7 @@ const Hasad=(()=>{
   // «قراءتي صحيحة، والبرنامج مخطئ» and its undo: only the ayah whose marks that press changed is counted again
   const reds=()=>{ const o={}; try{ const L=CX().lastErrs()||{}; for(const q in L) o[q]=(L[q]||[]).filter(e=>e.sev==='red'); }catch(e){} return o; };
   function redo(B){ if(!C||!CX()) return; const A=reds(), k=cur(), R=H.t.r[k]; if(!R||H.t.n!==today()) return; let ch=0;
-    for(const q in A){ const df=A[q].length-(B[q]||A[q]).length; if(!df) continue; const a=CX().idx()[q], i=a?C.ayat.indexOf(a):-1, x=R[i]; if(!x) continue; ch=1; x[1]=Math.max(0,x[1]+df);
+    for(const q in A){ const df=A[q].length-(B[q]||A[q]).length; if(!df&&A[q].some(e=>JALI.test(e.kind))===(B[q]||A[q]).some(e=>JALI.test(e.kind))) continue; const a=CX().idx()[q], i=a?C.ayat.indexOf(a):-1, x=R[i]; if(!x) continue; ch=1; x[1]=Math.max(0,x[1]+df);
       const slip=x[1]>0&&A[q].some(e=>JALI.test(e.kind)); let v=bits(k,i); if(x[0]===3&&!slip){ x[0]=1; v|=2; } else if(x[0]===1&&slip){ x[0]=3; v&=~2; } if(x[0]) v=x[1]?v|8:v&~8; put(k,i,v); }
     if(ch){ sv(K,H); plan(k); } }
   document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-okerr],[data-okundo]')){ const B=reds(); setTimeout(()=>redo(B),50); } },true);
