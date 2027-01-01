@@ -1,0 +1,7 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+17:37 books known 120 ["musshaf_kuweit","مصحف دولة الكويت للقراءات العشر (ملوَّن)"]
+17:45 offline هذا الكتاب لم يُحفظ على جهازك بعد، ويحتاج إلى اتصال أول مرة. / اختر ملف الكتاب من جهازك
+17:48 offline, seen pages {"page":[45,687],"share":87.5,"head":[0,45],"foot":[732,53],"over":"","no":"صفحة ٢ من ٤٦٢"} لا اتصال الآن، فتُفتح الصفحات المحفوظة وحدها.
+17:49 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2160:195)\n    at async enginePull (<anonymous>:2165:13)\n    at async autoModel0 (<anonymous>:2620:206)\n    at async autoModel (<anonymous>:2615:34)"]
+17:49 ALL OK
