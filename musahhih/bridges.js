@@ -137,7 +137,7 @@
   const NAME='ترجمة فاضل سليمان للقراءات العشر', pick='<input type="file" accept="application/pdf,.pdf" data-br="file" hidden>';
   const lost=()=>API.lost?'<div class="brr brw">لم يُحفظ الملف لضيق مساحة الجهاز، فهو معروض الآن فقط. أفرغ مساحة ثم اختره مرة أخرى.</div>':'';
   function empty(el){ el.innerHTML='<div class="brb"><div class="brh">'+NAME+'</div><button type="button" class="bra on" data-br="pick">اختر ملف الكتاب من جهازك</button>'+pick
-      +'<div class="brn">هذا الكتاب ليس في البرنامج، لأن حقوقه لناشره. إن كان عندك (PDF) فاختره مرة واحدة، فتظهر صفحته هنا عند كل آية.</div></div>'; }
+      +'<div class="brn">حقوقه لناشره، فلا يُفتح إلا من ملفك (PDF).</div></div>'; }
   async function fill(el,s,a,ok){ css(); ok=ok||(()=>el.isConnected); el._br=[s,a,ok]; el.setAttribute('dir','rtl'); el.innerHTML='<div class="brn">جارٍ الفتح…</div>';
     if(!CUR&&!(await file())){ if(ok()) empty(el); return 'none'; }
     let C; try{ C=await load(n=>{ if(ok()) el.innerHTML='<div class="brn">يُقرأ الكتاب أول مرة ليُعرف موضع كل آية: '+AR(n)+'٪</div>'; }); }catch(e){ if(ok()) el.innerHTML='<div class="brb"><div class="brn">تعذّر فتح ملف الكتاب. اختره مرة أخرى.</div><button type="button" class="bra on" data-br="pick">اختر ملف الكتاب من جهازك</button>'+pick+'</div>'; API.err=String(e&&e.stack||e); return 'bad'; }
@@ -150,7 +150,7 @@
     const rk=riw(), mine=x=>x.note&&rk!=='hafs'?speaks(x.t,rk):0, M=R.pieces.filter(mine), T=R.pieces.filter(x=>!x.note), nm=riwName();
     const line=rk==='hafs'||!nm?'':M.length?'رواية '+esc(nm)+' هنا بمعنى آخر، وترجمتها في الحاشية المعلَّمة بخط ذهبي'+(M.every(x=>speaks(x.t,rk)===2)?' (في أحد الوجهين)':'')+'.':'';
     el.innerHTML='<div class="brb"><div class="brh">'+NAME+'</div>'+lost()+(line?'<div class="brr">'+line+'</div>':'')+[...new Set(T.map(x=>x.p))].map(sheet).join('')
-      +'<div class="brn">الآية عند الخط الذهبي. اضغط على الصفحة لتكبّرها. وهذه الآية وحواشيها مكبّرة من الصفحة نفسها:</div>'+R.pieces.map((x,i)=>'<div class="brc'+(x.note?' note':'')+(mine(x)?' mine':'')+'" data-br="full" data-p="'+x.p+'" style="aspect-ratio:'+(x.r[2]-x.r[0]).toFixed(1)+'/'+(x.r[3]-x.r[1]).toFixed(1)+'"><canvas data-i="'+i+'"></canvas></div>').join('')+'<button type="button" class="brx" data-br="pick">تغيير ملف الكتاب</button>'+pick+'</div>';
+      +'<div class="brn">الآية عند الخط الذهبي، وهي هنا مكبّرة بحواشيها:</div>'+R.pieces.map((x,i)=>'<div class="brc'+(x.note?' note':'')+(mine(x)?' mine':'')+'" data-br="full" data-p="'+x.p+'" style="aspect-ratio:'+(x.r[2]-x.r[0]).toFixed(1)+'/'+(x.r[3]-x.r[1]).toFixed(1)+'"><canvas data-i="'+i+'"></canvas></div>').join('')+'<button type="button" class="brx" data-br="pick">تغيير ملف الكتاب</button>'+pick+'</div>';
     el._pieces=R.pieces; await sheets(R.pieces); const w=el.clientWidth||Math.min(innerWidth-32,760); for(const cv of el.querySelectorAll('canvas[data-i]')){ if(!ok()) return ''; const x=R.pieces[+cv.dataset.i]; try{ const big=x.note?16:18; if(x.L&&x.L.length&&x.z*w/(x.r[2]-x.r[0])<big*0.78) await flow(cv,x,w,big); else await paint(cv,x.p,x.r,w); }catch(e){ API.err=String(e&&e.stack||e); } }
     return 'ok'; }
   function near(I,s,a){ let g=gix(s,a); while(g>0&&!I.at[g]) g--; return I.at[g]?I.at[g][0]:0; }

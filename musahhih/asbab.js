@@ -44,7 +44,7 @@
     if(!hit.length&&inT(J,s,a)){ const K=s*1000+a, k=e=>e[0]*1000+e[1]; let p=-1; E.forEach((e,i)=>{ if(k(e)<K) p=i; }); const n=E.find(e=>k(e)>K), b=p>=0&&E[p][0]===s?E[p]:null;
       if(b&&n&&n[3]-b[3]<=5&&(n[3]>b[3]||n[4]>b[4]+60))return put(el,E,[p],n,'<div class="small asbsrc">من «أسباب النزول» للواحدي، تحقيق عصام الحميدان. موضع الآية ضمن هذا الجزء من الكتاب، ويبدأ '+(b[1]?'بالآية التي قبلها':'بأول السورة')+'.</div>',()=>fill(el,s,a)); }
     if(!hit.length){ el.innerHTML='<div class="small">'+(inT(J,s,a)?'لهذه الآية موضع في كتاب الواحدي، ولم تُربط بها صفحته المصوَّرة بعد.':'ليس لهذه الآية موضع في كتاب الواحدي.')+'</div><div class="small" style="margin-top:6px">المصدر: '+J.src+'، الطبعة المصوَّرة.</div>'; return; }
-    return put(el,E,hit,null,'<div class="small asbsrc">من «أسباب النزول» للواحدي، تحقيق عصام الحميدان، صفحة الكتاب المصوَّرة نفسها مع تخريج المحقق في الحاشية. اضغط عليها لتفتح الصفحة كاملة.</div>',()=>fill(el,s,a)); }
+    return put(el,E,hit,null,'<div class="small asbsrc">من «أسباب النزول» للواحدي، تحقيق عصام الحميدان.</div>',()=>fill(el,s,a)); }
   /* J.T = the ayat al-Wahidi treats (numbers only); J.E = the headings found in the scan. The section shows only for an ayah of either; before the index has arrived it shows, and says so itself */
   const inT=(J,s,a)=>((J.T||{})[s]||[]).includes(a), hasNow=(s,a)=>!NOW||NOW.E.some(e=>e[0]===s&&e[1]<=a&&a<=e[2])||inT(NOW,s,a);
   setTimeout(()=>load().catch(()=>{}),2500);
