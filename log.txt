@@ -1,0 +1,35 @@
+old opens                      3859
+old whole                      4337
+have                           shell-v1047
+old engine                     1
+seeded keys                    80
+old shows                      [120,"imgvec","bazzi"]
+new whole after                4596
+page now of                    https://127.0.0.1:8443/musahhih/ui2.js?v=78
+offline at once, opens         1603
+  ok   page, riwaya [120,"imgvec","bazzi",""]
+LOST                           []
+CHANGED
+  ls mus.jd.news: x => "«ملفات كتبي» تعرف ملفاتك من صورها، وتفتح كل كتاب على صفحة آيتك ما أمكن."
+NEW keys                       ["cache media-v1 https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap","cache media-v1 https://fonts.gstatic.com/s/notonaskharabic/v44/RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN2GHV0.woff2","cache media-v1 https://fonts.gstatic.com/s/notonaskharabic/v44/RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN2DHV20Lg.woff2"]
+log entries, done, doubt       [894,129,81]
+win wird                       hmD Wird Fermer Wirds Bilan Badges Mes élèves et ma famille Wird du jour Récitation Une page compte quand vous la lisez à voix haute avec le texte visible, même vite ou avec des erreurs. ختمة الشهر 0% Reste : 26 page : de la page 121 à 146, selon la riwayah Hafs. 
+win log                        natD Actuelle Précédente 139 Pages Séances Fermer Sourate al-Baqara, verset 25 Repartir de zéro 25 Manquant 22 Shaddah 21 Règle 20 Ghunnah ؟ 14 Douteux 60 Rappel 612 Riwayat … مَثَلࣰا يُضِلُّ بِهِۦ كَثِيرࣰا وَيَهۡدِي بِهِۦ كَثِيرࣰا وَمَا يُضِلُّ بِهِۦٓ إِلَّا ٱلۡفَ
+win marks                      adwMarks Signets, notes Fermer La dernière page récitée devant le correcteur Page 35 Tout 59 versets, dans l’ordre du mushaf. يَٰٓأَيُّهَا ٱلنَّاسُ ٱعۡبُدُواْ رَبَّكُمُ … ★ al-Baqara 20 compte de Hafs : 21 page 4 وَإِذۡ قَالَ إِبۡرَٰهِـۧمُ رَبِّ ٱجۡعَلۡ … ★ al-Baqara 1
+win plan                       fwPlan Plan de hifz Fermer خطتي Vous avez mémorisé 20 versets sur 564 (3%), ⁨وأنهيت ٤ حصص من ١١٤⁩. Fin prévue : dimanche, 9 mai 2027, 3 dhul-hijjah 1448 H Prochaine part Début du plan : 20779. Sourate an-Nasr sur verset 1 à 3, page 603 Part numéro 5, 3 versets. Si vo
+win rec                        toolsD Retour Réglages de récitation Si vous oubliez Combien de secondes le cheikh attend-il avant de vous aider ? 1 1.5 2 5 8 12 Sans aide Le cheikh Saber Abdul-Hakam M’aider aussi quand je commence avec le bouton du micro Si vous vous trompez Détecter les erreurs p
+win mushaf                     musD Mushaf de Médine 1405 H Mushaf de tajwid Fermer Ce qui diffère de Hafs En rouge En noir Et en noir pendant la récitation. Comparé mot à mot aux deux livres «al-Kamil al-Mufassal» et «ash-Shamil» d’al-Ma’sarawi. Marge de la page Wujuh de Al-Bazzi Qasr (deux tem
+win listen                     adwListen Écoute et répétition Fermer De Sourate al-Ma’ida, verset 73 (compte de Hafs : 71) Je n’ai pas de récitateur dans la riwayah Al-Bazzi d’après Ibn Kathir avec minutage des versets ; j’ai donc choisi pour vous des récitateurs de la riwayah Hafs. Récitateur Al-Hus
+win test                       adwTest Test de hifz Fermer Le programme vous place à des endroits au hasard de ce que vous avez mémorisé, texte caché ; vous lisez depuis l’endroit demandé, sans rien avant, et chaque erreur est comptée. Par sourate Par juz Du juz Juz 1 Juz 2 Juz 3 Juz 4 Juz 5 Juz 6 
+win audio                      fwAudio Radios et récitateurs Fermer Radios Récitateurs Hors ligne Le Caire Le Saint Coran Arabie saoudite Le Saint Coran La liste des radios n’a pas pu être récupérée. Vérifiez votre connexion à Internet. Réessayer Source : mp3quran.net, et Internet est nécessaire. A
+win off                        toolsD Retour Hors ligne Le programme et la correction de la récitation Tout l’essentiel ; fonctionne sans internet 29 Mo Pages du mushaf Les pages non enregistrées s’affichent en texte sans internet 35 Mo Supprimer Images des livres et des mushafs, et voix des récit
+win mutun                      fwMutun Matns de tajwid Fermer Lisez-les, mémorisez-en chaque jour ce que vous choisissez, et révisez ce que vous avez mémorisé. Shatibiyyah 1173 vers Sur les sept lectures, d’ash-Shatibi Ad-Durrah al-Mudiyyah 241 vers Sur les trois lectures, d’Ibn al-Jazari Tayyibat 
+win jam                        jamD Retour Jam’ des lectures Sections Fermer − mot + لَقَدۡ Enregistrer Enregistrés 1 Les dix mineures Les dix majeures Les sept Sourate al-Ma’ida Verset 71 À 71 compte de Hafs ﴿ وَحَسِبُوٓاْ أَلَّا تَكُونَ فِتۡنَةٞ فَعَمُواْ وَصَمُّواْ ثُمَّ تَابَ ٱللَّهُ عَلَيۡه
+engine ready offline           1
+  FAIL no errors ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0"]
+page errors                    ["rej Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred"]
+turn                           27
+after a minute with a line, lost []
+engine kept as                 [["db musahhih model-ear1","parts4"],["db musahhih model-ear1#0","4194304"],["db musahhih model-ear1#1","4194304"],["db musahhih model-ear1#2","4194304"],["db musahhih model-ear1#3","3715670"],["db musahhih model-ear1#z","{\"url\":\"data/ear/ear-1.onnx.gz\",\"z\":16298582}"],["db musahhih model-int8","parts4"],["db musahhih model-int8#0","4194304"],["db musahhih model-int8#1","4194304"],["db musahhih model-int8#2","4194304"],["db musahhih model-int8#3","2886263"],["db musahhih model-int8#z","{\"url\":\"data/ear/tajweed-int8-1.onnx.gz\",\"z\":15469175}"]]
+errors                         [[],[]]
+FAILED 1
