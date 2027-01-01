@@ -1,0 +1,25 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+50:01 ok   hafs nothing cut in the panel []
+50:01 hafs hafs ready 1116 {"panel":52,"slider":48,"mic":0,"btn":"hmBtn 41 17 وِردي 11.5px | logBtn 41 17 أخطائي 11.5px | mbM 52 17 حفص ١٤٠٥ 11.5px | fab 34 20  | hideBtn 45 17 إخفاء 11.5px | adwS2 45 17 بحث 11.5px | moreBtn 45 17 الإعدادات 11.5px","aria":"المصحف والرواية: حفص، ١٤٠٥","bad":[]} strip: 
+50:01 ok   hafs no words at the foot clean
+50:02 hafs sheet هامش الصفحة
+50:02 ok   hafs sheet without it 
+50:03 hafs margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … قواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+50:03 ok   hafs margin opens, without it 
+50:09 ok   du nothing cut in the panel []
+50:09 du duri_abi_amr ready 524 {"panel":52,"slider":48,"mic":0,"btn":"hmBtn 34 17 وِردي 11.5px | logBtn 34 17 أخطائي 11.5px | mbM 68 17 الدوري عن أبي عمرو 9px | fab 34 20  | hideBtn 45 17 إخفاء 11.5px | adwS2 45 17 بحث 11.5px | moreBtn 45 17 الإعدادات 11.5px","aria":"المصحف والرواية: الدوري عن أبي عمرو، ١٤٠٥، توسط المنفصل","bad":[]} strip: 
+50:09 ok   du no words at the foot clean
+50:10 du sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+50:10 ok   du sheet without it 
+50:11 du margin هامش الصفحة إغلاق مُوسَى٥٢ وجه آخر: بالتقليل وقفًا. «الكامل» ص ٨ بَارِئۡكُمۡ٥٣بَارِئۡكُمۡ٥٣ وجه آخر: بالاختلاس. «الشامل» ص ٨ وفي الصفحة من القواعد العامة الإدغا … كَ، نُّؤۡمِنَ لَكَ الفتح والإمالة، وجه آخر: بالفتح. «الكامل» ص ٨ يَٰمُوسۭيٰ، وَٱلسَّلۡوۭيٰ
+50:11 ok   du margin opens, without it 
+50:17 ok   kh nothing cut in the panel []
+50:17 kh khalaf_an_hamza ready 578 {"panel":52,"slider":48,"mic":0,"btn":"hmBtn 34 17 وِردي 11.5px | logBtn 34 17 أخطائي 11.5px | mbM 68 17 خلف عن حمزة 11.5px | fab 34 20  | hideBtn 45 17 إخفاء 11.5px | adwS2 45 17 بحث 11.5px | moreBtn 45 17 الإعدادات 11.5px","aria":"المصحف والرواية: خلف عن حمزة، ١٤٠٥، السكت على المفصول","bad":[]} strip: 
+50:17 ok   kh no words at the foot clean
+50:17 kh sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+50:17 ok   kh sheet without it 
+50:19 kh margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بترك السكت. «الشامل» و«الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … لسكت قبل الهمز، وجه آخر: بترك السكت. «الشامل» و«الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+50:19 ok   kh margin opens, without it 
+50:19 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2116:195)\n    at async enginePull (<anonymous>:2121:13)\n    at async autoModel0 (<anonymous>:2575:206)\n    at async autoModel (<anonymous>:2570:34)"]
+50:19 ALL OK
