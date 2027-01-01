@@ -1,0 +1,10 @@
+{"v":"","f":"","fh":false}
+FAIL mushaf reader opens "" -1ms صفحة ٣٠٠ من ٦٠٤
+ok   mushaf reader swipe right = next
+FAIL mushaf reader swipe left = back ""
+ok   mushaf reader next button
+FAIL mushaf reader no line: says so "جارٍ فتح الصفحة…"
+FAIL mushaf reader opens again when asked ["no retry",-1]
+ok   Back closes the reader
+errors: none
+FAILED 4
