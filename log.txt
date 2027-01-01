@@ -1,0 +1,47 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+26:28 has 9001 shell-v9001
+26:29 published 9002
+26:29   sw 3 activated running
+26:29   sw 0 activated running
+26:29   sw 2 activated running
+26:29   sw 1 activated running
+26:29   sw 3 activated running
+26:29   sw 3 activated running
+26:29   sw 3 activated running
+26:29   sw 4 new stopped
+26:29   sw 4 new starting
+26:29   sw 4 new starting
+26:29   sw 4 new starting
+26:29   sw 4 installing starting
+26:29   sw 4 installing running
+26:29   sw 3 activated running
+26:33   sw 4 installed running
+26:33   sw 3 activated stopping
+26:33   sw 3 activated stopped
+26:33   sw 3 redundant stopped
+26:33   sw 4 activating running
+26:33   sw 4 activating running
+26:33   sw 4 activating running
+26:34   sw 4 activated running
+26:38   sw 0 activated stopping
+26:38   sw 2 activated stopping
+26:38   sw 1 activated stopping
+26:38   sw 0 activated stopped
+26:38   sw 2 activated stopped
+26:38   sw 1 activated stopped
+27:15   sw 4 activated stopping
+27:15   sw 4 activated stopped
+27:16 NOT SHOWN in 45 s; whole after 2.0 still 9001
+27:16 buttons are up, touched away
+27:16   sw 4 activated starting
+27:16   sw 4 activated starting
+27:16   sw 4 activated starting
+27:16   sw 4 activated running
+27:17 pressed the button of the strip
+27:17   sw 4 activated running
+27:17   sw 4 activated running
+27:17   sw 4 activated running
+27:17 SHOWN after s 0.5 (whole after 0.1)
+27:17 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+27:17 ALL OK
