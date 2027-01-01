@@ -1,0 +1,28 @@
+4
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+42:45 ok   at rest a finger finds the slider pRange
+42:46 tay 30 at rest [[46,51,326],[15.5,51,19]] buttons [[46,51,326],[15.5,51,19]] margin line 0
+42:46 ok   one place, touched or not 
+42:46 tay 30 {"dock":[0,55,384,0],"border":"0px","shadow":"none","line":51,"arrow":51,"reach":["pRange","pRange","pRange","pRange","pRange"],"arrowHit":"asSl","btns":["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"],"low":"logBtn","bd":0,"pan":55}
+42:46 ok   no hairline above the slider 
+42:46 ok   line at the panel edge 4
+42:46 ok   panel height is its room [55,55]
+42:46 ok   arrow in line 0
+42:46 ok   finger finds the slider ["pRange","pRange","pRange","pRange","pRange"]
+42:46 ok   arrow pressed asSl
+42:46 ok   buttons pressed ["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"]
+42:47 ok   while reciting: 44 and one hairline [44,"1px"]
+42:52 ok   at rest a finger finds the slider pRange
+42:53 dam 150 at rest [[46,51,326],[15.5,51,19]] buttons [[46,51,326],[15.5,51,19]] margin line 0
+42:53 ok   one place, touched or not 
+42:53 dam 150 {"dock":[0,55,384,0],"border":"0px","shadow":"none","line":51,"arrow":51,"reach":["pRange","pRange","pRange","pRange","pRange"],"arrowHit":"asSl","btns":["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"],"low":"logBtn","bd":0,"pan":55}
+42:53 ok   no hairline above the slider 
+42:53 ok   line at the panel edge 4
+42:53 ok   panel height is its room [55,55]
+42:53 ok   arrow in line 0
+42:53 ok   finger finds the slider ["pRange","pRange","pRange","pRange","pRange"]
+42:53 ok   arrow pressed asSl
+42:53 ok   buttons pressed ["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"]
+42:54 ok   while reciting: 44 and one hairline [44,"1px"]
+42:54 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+42:54 ALL OK
