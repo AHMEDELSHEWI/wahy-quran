@@ -1,0 +1,9 @@
+old kept after 3567 shell-v1074
+the page before [6,0,742.5625,737]
+new kept after 14 shell-v1075
+  ok   page kept 
+  ok   the page stands where it stood [6,0,742.5625,737]
+  ok   his recitation after the update, the default as it was [190400,"Husary_128kbps"]
+errors: none
+FAILED: 0
+exit 0
