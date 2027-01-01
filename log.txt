@@ -1,0 +1,52 @@
+warsh-360x640 ok   riwaya and view "warsh imgvec"
+warsh-360x640 ok   fits: clean result "fits"
+warsh-360x640 ok   fits: picker "fits"
+warsh-360x640 ok   opens at the ayah he chose "سورة الكهف، الآية ٥٥"
+warsh-360x640 ok   fits: a word touched "fits"
+warsh-360x640 ok   one mistake, his "[{\"id\":\"warsh|18:56:3\",\"s\":18,\"a\":56,\"w\":3,\"r\":\"warsh\",\"b\":0,\"h\":[[1798795200348.9678,1,1]],\"first\":1798795200348.9678,\"me\":1,\"lv\":1,\"kind\":\"mine\",\"d\":\"\",\"t\":\"\",\"word\":\"إِلَّا\",\"last\":1798795202194,\"eng\":53}]"
+warsh-360x640 ok   kind madd 
+warsh-360x640 ok   taken off: one left 
+warsh-360x640 ok   fits: card of his mark "fits"
+warsh-360x640 ok   two in the result "{\"MODE\":\"now\",\"VIEW\":\"card\",\"F\":\"\",\"POS\":0,\"PG\":0,\"n\":2,\"cards\":7}"
+warsh-360x640 ok   the percentage follows "٩٨٪"
+warsh-360x640 ok   fits: kind on the card "fits"
+warsh-360x640 ok   taken off on the card 
+warsh-360x640 ok   undone 
+warsh-360x640 ok   fits: list "fits"
+warsh-360x640 ok   judged again: both stay 
+warsh-360x640 ok   fits: card of the program "fits"
+warsh-360x640 ok   fits: picker from a card "fits"
+warsh-360x640 ok   a word counted already is not counted twice 
+warsh-360x640 ok   shows it 
+warsh-360x640 ok   fits: card in doubt "fits"
+warsh-360x640 ok   in doubt, settled by him 6
+warsh-360x640 ok   fits: after it "fits"
+warsh-360x640 ok   undone: in doubt again 
+warsh-360x640 ok   in «السابقة» too 
+warsh-360x640 ok   fits: old card "fits"
+warsh-360x640 ok   bubble "fits"
+warsh-360x640 ok   marked from the page ["18:54",3]
+warsh-360x640 ok   bubble still whole "fits"
+warsh-360x640 ok   coloured on the page 
+warsh-360x640 ok   a touch on it opens its card "{\"MODE\":\"old\",\"VIEW\":\"card\",\"F\":\"\",\"POS\":0,\"PG\":0,\"n\":6,\"cards\":0}"
+warsh-360x640 ok   kept after closing and opening 
+warsh-360x640 ok   no mark of this recitation left over 
+warsh-360x640 ok   from the panel 
+warsh-360x640 ok   and off 
+warsh-360x640 ok   fits: long ayah, first part "fits"
+warsh-360x640 ok   every word of it can be touched [4,128]
+warsh-360x640 hidden true
+warsh-360x640 ok   over hidden text 
+warsh-360x640 ok   from nothing: his marks too 
+warsh-360x640 ok   and back 
+warsh-360x640 FAILED 0
+warsh-360x640 WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
+WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
