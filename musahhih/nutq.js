@@ -10,9 +10,9 @@ const load=r=>T[r]||(T[r]=fetch('data/wt/'+r+'.json?v=1').then(x=>{ if(!x.ok) th
 let NO=null; const no=k=>{ if(!NO){ NO={}; let n=0; for(const x of C().ayat()) if(x.s>0&&x.a>0) NO[x.s+':'+x.a]=n++; } return NO[k]; };
 // a list holds, for every word, its length; -g-1 is a silence of g before the next one; 0: no place of its own (hundredths of a second)
 function place(L,w){ let t=0, i=0, n=0; while(i<L.length){ let x=L[i]; if(x===0){ if(n===w) return null; n++; i++; continue; } if(x<0){ t+=-x-1; i++; x=L[i]; } if(n===w) return [t/100,(t+x)/100]; t+=x; n++; i++; } return null; }
-async function find(k,w){ const c=C(), cmp=c.cmp(), cur=cmp.current(), hafs=c.riw()==='hafs'; if(hafs){ const r=/^Minshawy/.test(cur)?'minshawi':'husary', L=(await load(r))[no(k)], z=L&&place(L,w), [s,a]=k.split(':');
+async function find(k,w){ const c=C(), cmp=c.cmp(), cur=cmp.current(), hafs=c.riw()==='hafs'&&!(cur.startsWith('ia:')&&await cmp.placeOf(c.ayat().find(a=>a.s+':'+a.a===k),cur).catch(()=>null)); if(hafs){ const r=/^Minshawy/.test(cur)?'minshawi':'husary', L=(await load(r))[no(k)], z=L&&place(L,w), [s,a]=k.split(':');
     const u='https://everyayah.com/data/'+REC[r][0]+'/'+p3(s)+p3(a)+'.mp3'; return z?{who:REC[r][1],list:[[u,Math.max(0,z[0]-.06),z[1]+.05]]}:{who:REC[r][1],list:[[u,0,null]],all:1}; }
-  const who=(cmp.RECS.find(r=>r[0]===cur)||[,''])[1]; if(c.ready()) try{ const L=await cmp.sheikhAt(k,w); if(L&&L.length) return {who,list:L}; }catch(e){}
+  const who=(cmp.RECS.find(r=>r[0]===cur)||[,''])[1]; if(c.ready()||cur.startsWith('ia:')) try{ const L=await cmp.sheikhAt(k,w); if(L&&L.length) return {who,list:L}; }catch(e){}
   return {who,list:await cmp.sheikhAt(k,null),all:1}; }
 const PL='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>', ST='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4.5" height="14" rx="1"/><rect x="13.5" y="5" width="4.5" height="14" rx="1"/></svg>';
 let seq=0; const say=t=>{ try{ window.Adawat.toast(t); }catch(e){} };

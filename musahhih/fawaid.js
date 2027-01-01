@@ -364,7 +364,7 @@ function openAudio(tab){ const d=dialog('fwAudio','الإذاعات والقرّ
   b.querySelector('.tabs2').onclick=e=>{ const t=e.target.closest('[data-t]'); if(t){ LS.set('mus.fwTab',t.dataset.t); openAudio(t.dataset.t); } };
   const tb=b.querySelector('.tb'); place(); if(tab==='r') radios(tb); else if(tab==='o'&&window.Rec) offline(tb); else reciters(tb); mark(); }
 // المشايخ المعتمدون عنده أولًا: الحصري والمنشاوي وأيمن سويد وعبد الرشيد صوفي والمعصراوي وعبد الحكيم عبد اللطيف وعامر عثمان والقاضي ورزق خليل حبة
-const TOP=['الحصري','المنشاوي','سويد','صوفي','المعصراوي','عبدالحكيم عبداللطيف','عبد الحكيم عبد اللطيف','عامر عثمان','الفتاح القاضي','حبة','صابر عبدالحكم','صابر عبد الحكم'];
+const TOP=['الحصري','المنشاوي','سويد','صوفي','المعصراوي','محمود عبد الملك','عبدالحكيم عبداللطيف','عبد الحكيم عبد اللطيف','عامر عثمان','الفتاح القاضي','حبة','صابر عبدالحكم','صابر عبد الحكم'];
 const nsp=n=>strip(n).replace(/\s+/g,'');   // «عبدالباسط» و«عبد الباسط» سواء في البحث
 const rankN=n=>{ const i=TOP.findIndex(t=>n.includes(t)); return i<0?99:i; };
 const byName=(a,b)=>strip(a.n).replace(/^ال(?=..)/,'').localeCompare(strip(b.n).replace(/^ال(?=..)/,''),'ar');
@@ -438,7 +438,8 @@ async function reciters(tb,go){ tb.innerHTML='<div class="small">جارٍ تحم
     if(pick){ W.innerHTML=''; L.innerHTML='<div class="arg" style="max-height:'+Math.ceil(allR.length/2)*54+'px">'+allR.map((x,i)=>'<button type="button" data-rw="'+i+'" aria-pressed="'+(x===st.riw)+'"><span>'+esc(rwN(x))+'</span><small>'+AR(NR.get(x))+'</small></button>').join('')+'</div>'; return; }
     const seen={}; rows=[]; RECS.forEach(r=>(r.moshaf||[]).forEach(m=>{ if(riwOf(m)!==st.riw||(s&&!nsp(r.name).includes(nsp(s)))) return; const n=String(r.name).replace(/\s+/g,' ').trim(), kd=kindOf(m); let l=bare(kd); const id=n+l; seen[id]=(seen[id]||0)+1; if(seen[id]>1) l+='، تسجيل '+AR(seen[id]); const h=H[m.id];
       rows.push({n,r,m,i:rows.length,top:rankN(n)<99,k:/المجود/.test(kd)?'muj':/المعلم/.test(kd)?'mlm':'mur',l,part:m.surah_total<114?surN(m.surah_total||0):'',sv:h?(h.s.length>=(m.surah_total||114)?'محفوظ':surN(h.s.length)+' محفوظة'):''}); }));
-    if(/^حفص عن عاصم/.test(st.riw)&&(!s||nsp('محمد صديق المنشاوي').includes(nsp(s)))) rows.push({n:'محمد صديق المنشاوي',mns:1,i:rows.length,top:true,k:'haf',l:'حفلات وتلاوات',part:'',sv:''});
+    if(/^حفص عن عاصم/.test(st.riw)&&(!s||nsp('محمد صديق المنشاوي').includes(nsp(s)))) rows.push({n:'محمد صديق المنشاوي',mns:MSETS.min,i:rows.length,top:true,k:'haf',l:'حفلات وتلاوات',part:'',sv:''});
+    if(/^حفص عن عاصم/.test(st.riw)&&(!s||nsp('محمود عبد الملك').includes(nsp(s)))) rows.push({n:'محمود عبد الملك',mns:MSETS.abd,i:rows.length,top:true,k:'haf',l:'ختمة التهجد',part:'',sv:''});
     const G=['top','mur','muj','mlm'].filter(k=>k==='top'?rows.some(x=>x.top):rows.some(x=>x.k===k)), many=!s&&rows.length>16; if(!G.includes(kn)) kn=G[0]; W.innerHTML=many?kinds(G,kn):'';
     const tags=x=>(x.part?RL(x.part,'app'):'')+(x.sv?RL('✓ '+x.sv,'hifz'):''), pill=x=>'<button type="button" class="ap" data-i="'+x.i+'"><i class="rqg2" style="'+kc(x.k)+'">'+RZ(KI[x.k][0],null,20)+'</i>'+esc(x.l)+tags(x)+'</button>';
     const card=x=>'<button type="button" class="rqc" data-i="'+x.i+'"><i class="rqg2" style="'+kc(x.k)+'">'+RZ(x.top?'star':KI[x.k][0],null,20)+'</i><span class="n">'+esc(x.n)+(many&&!s?'':RL(x.l,'listen'))+tags(x)+'</span></button>';
@@ -447,7 +448,7 @@ async function reciters(tb,go){ tb.innerHTML='<div class="small">جارٍ تحم
   L._re=list;
   const page=x=>{ F.hidden=W.hidden=true; surahPage(L,x,()=>list()); };
   tb.onclick=e=>{ const g=n=>e.target.closest('['+n+']'); let b; if((b=g('data-pg'))) return L._pg(+b.dataset.pg); if((b=g('data-kn'))){ kn=b.dataset.kn; q.value=''; L._p=0; return list(); } if(e.target.closest('.arw')){ pick=!pick; return list(); }
-    if((b=g('data-rw'))){ st.riw=allR[+b.dataset.rw]; LS.set('mus.fwRec',{riw:st.riw}); pick=false; q.value=''; L._p=0; return list(); } if((b=g('data-i'))&&L.contains(b)){ const x=rows[+b.dataset.i]; if(x&&x.mns){ F.hidden=W.hidden=true; minshawi(L,()=>list()); } else if(x) page(recX(x.r,x.m)); } };
+    if((b=g('data-rw'))){ st.riw=allR[+b.dataset.rw]; LS.set('mus.fwRec',{riw:st.riw}); pick=false; q.value=''; L._p=0; return list(); } if((b=g('data-i'))&&L.contains(b)){ const x=rows[+b.dataset.i]; if(x&&x.mns){ F.hidden=W.hidden=true; minshawi(L,()=>list(),x.mns); } else if(x) page(recX(x.r,x.m)); } };
   q.oninput=()=>{ pick=false; L._p=0; list(); };
   if(go){ for(const r of RECS) for(const m of r.moshaf||[]) if(+m.id===+go){ F.hidden=true; return surahPage(L,recX(r,m),()=>openAudio('o')); } if(recH(go)){ F.hidden=true; return surahPage(L,recH(go),()=>openAudio('o')); } }
   list(); }
@@ -492,8 +493,10 @@ function surahPage(L,x,back){ const c=C(), RC=window.Rec; let cur=0, mode='p', S
 
 // ---------- حفلات الشيخ محمد صديق المنشاوي وتلاواته الإذاعية (طلبه ٢٨ ديسمبر ٢٠٢٦: «حط كل مصاحف الشيخ محمد صديق المنشاوي صوتيات ترتيل وتجويد وحفلات بدون جمهور») ----------
 // القائمة في data/minshawi.json: ما قيس فلم يُسمع فيه جمهور، وصوته صوت الشيخ، ومواضعه من القرآن مسموعة لا منقولة من العنوان. الملفات تبقى في مصدرها (archive.org)، ومنه إلى الجهاز مباشرة عند الحفظ.
-let MNS=null; const MNG=[['haf','sound','الحفلات'],['izh','radio','الإذاعية'],['shu','riwaya','شعبة']];
-const minsUrl=r=>'https://archive.org/download/'+MNS.i[r[5]]+'/'+r[6].split('/').map(encodeURIComponent).join('/'), minsN=s=>{ const m=Math.round(s/60); return m<1?'أقل من دقيقة':m===1?'دقيقة':m===2?'دقيقتان':m<11?AR(m)+' دقائق':AR(m)+' دقيقة'; };
+const MSETS={min:{f:'data/minshawi.json?v=1',n:'محمد صديق المنشاوي',s:'المنشاوي',g:[['haf','sound','الحفلات'],['izh','radio','الإذاعية'],['shu','riwaya','شعبة']]},
+  // الشيخ د. محمود عبد الملك (قائمته على يوتيوب، أرسلها في ١ يناير ٢٠٢٧): ختمة من صلاة التهجد بمسجد التقوى، من أرشيف الإنترنت. لا يُعرض منها إلا ما سُمع كاملًا
+  abd:{f:'data/abdmalik.json?v=1',n:'محمود عبد الملك',s:'محمود عبد الملك',g:[['khm','reciters','ختمة التهجد']]}};
+const minsN=s=>{ const m=Math.round(s/60); return m<1?'أقل من دقيقة':m===1?'دقيقة':m===2?'دقيقتان':m<11?AR(m)+' دقائق':AR(m)+' دقيقة'; };
 const recN=n=>n===1?'تلاوة واحدة':n===2?'تلاوتان':n%100>=3&&n%100<=10?AR(n)+' تلاوات':AR(n)+' تلاوة';
 // الحفظ على الجهاز: في ذاكرة المتصفح (mns-v1)، في التطبيق وفي المتصفح سواء (قناة كتب التطبيق ترفض كل ما ليس PDF)، تلاوةً بعد تلاوة ما دام البرنامج مفتوحًا، وما بقي يُستأنف عند فتحه.
 const MV=(()=>{ const CN='mns-v1', key=id=>new URL('__mns/'+id,document.baseURI).href, H=new Map(), URLS=new Map(); let q=LS.get('mus.mnsQ',[]), cur=null, run=0, st='', rd=null, wake=null; const save=()=>LS.set('mus.mnsQ',q);
@@ -508,14 +511,19 @@ const MV=(()=>{ const CN='mns-v1', key=id=>new URL('__mns/'+id,document.baseURI)
     drop(I){ q=q.filter(e=>!I.includes(e[0])); save(); if(cur&&I.includes(cur.id)) cur.ac.abort(); }, async del(I){ try{ const c=await caches.open(CN); for(const id of I){ await c.delete(key(id)); H.delete(id); if(URLS.has(id)){ URL.revokeObjectURL(URLS.get(id)); URLS.delete(id); } } }catch(e){} },
     async real(id){ if(!H.has(id)) return null; if(URLS.has(id)) return URLS.get(id); try{ const r=await (await caches.open(CN)).match(key(id)); if(!r) return null; if(URLS.size>3){ const o=URLS.keys().next().value; URL.revokeObjectURL(URLS.get(o)); URLS.delete(o); } const v=URL.createObjectURL(await r.blob()); URLS.set(id,v); return v; }catch(e){ return null; } }}; })();
 if(window.caches&&LS.get('mus.mnsQ',[]).length) setTimeout(()=>MV.ready(),15000);
-async function minshawi(L,back){ const D=L.closest('dialog'), BD=L.closest('.bd')||L.parentNode; let alive=true, g=0, su=0, mode='p', sure=0, T=0, PER=8, F0=0, ERR='';
+// ما حُفظ من ملفات archive.org يُسمع من الجهاز عند الآية والكلمة أيضًا (Cmp في index.html، وadawat.js): رقم الملف من عنوانه
+window.Kept=(()=>{ const id=u=>{ let h=2166136261; for(let i=0;i<u.length;i++) h=Math.imul(h^u.charCodeAt(i),16777619)>>>0; return 'k'+h.toString(36); }, U=new Map(); let last=null;
+  const on=async u=>{ if(!window.caches) return false; await MV.ready(); return MV.has(id(u)); };
+  return {id,on,now:u=>U.get(u)||u,async url(u){ try{ if(!await on(u)){ U.delete(u); return u; } const v=await MV.real(id(u)); if(v) U.set(u,v); return v||u; }catch(e){ return u; } },
+    async bytes(u,a,b){ try{ if(!await on(u)) return null; if(!last||last[0]!==u){ const r=await (await caches.open('mns-v1')).match(new URL('__mns/'+id(u),document.baseURI).href); if(!r) return null; last=[u,await r.blob()]; } return new Uint8Array(await last[1].slice(a,b+1).arrayBuffer()); }catch(e){ return null; } }}; })();
+async function minshawi(L,back,K){ K=K||MSETS.min; const urlOf=r=>'https://archive.org/download/'+K.j.i[r[5]]+'/'+r[6].split('/').map(encodeURIComponent).join('/'); const D=L.closest('dialog'), BD=L.closest('.bd')||L.parentNode; let alive=true, g=0, su=0, mode='p', sure=0, T=0, PER=8, F0=0, ERR='';
   const out=()=>{ alive=false; clearInterval(T); L.onclick=null; fit(D,''); back(); };
-  L.innerHTML='<div class="small">جارٍ التحميل…</div>'; if(!MNS){ try{ MNS=await (await fetch('data/minshawi.json?v=1')).json(); }catch(e){ if(L.isConnected) failed(L,'تعذّر جلب القائمة.',()=>minshawi(L,back),['رجوع',out]); return; } } await MV.ready();
-  if(!L.isConnected) return; const R=MNS.r, G=MNG.map((x,i)=>i).filter(i=>R.some(r=>r[1]===i));
+  L.innerHTML='<div class="small">جارٍ التحميل…</div>'; if(!K.j){ try{ K.j=await (await fetch(K.f)).json(); }catch(e){ if(L.isConnected) failed(L,'تعذّر جلب القائمة.',()=>minshawi(L,back,K),['رجوع',out]); return; } } await MV.ready();
+  if(!L.isConnected) return; const R=K.j.r, G=K.g.map((x,i)=>i).filter(i=>R.some(r=>r[1]===i));
   const at=()=>R.filter(r=>r[1]===g&&(!su||r[2].includes(su))), saved=r=>MV.has(r[0]), on=r=>MV.in(r[0]), z=x=>x.reduce((t,r)=>t+r[7],0);
-  const go=async(l,i)=>{ const r=l[i]; if(!r) return; const v=await MV.real(r[0]); play(minsUrl(r),r[3]+'، محمد صديق المنشاوي',i<l.length-1?()=>go(l,i+1):null,v||minsUrl(r),{ic:MNG[r[1]][1],kind:r[1]===2?'qiraat':'listen'}); if(alive&&L.isConnected) setTimeout(()=>draw(),250); };
+  const go=async(l,i)=>{ const r=l[i]; if(!r) return; const v=await MV.real(r[0]); play(urlOf(r),r[3]+'، '+K.n,i<l.length-1?()=>go(l,i+1):null,v||urlOf(r),{ic:K.g[r[1]][1],kind:r[1]===2?'qiraat':'listen'}); if(alive&&L.isConnected) setTimeout(()=>draw(),250); };
   const get=async l=>{ l=l.filter(r=>!saved(r)&&!on(r)); if(!l.length) return; ERR=''; const f=await MV.free(); if(f>=0&&z(l)+3e8>f){ toast('لا تكفي المساحة: المطلوب '+GB(z(l))+'، والمتاح '+GB(Math.max(0,f-3e8))+'.'); return; }
-    const c=navigator.connection; if(c&&c.type==='cellular'&&!await Ask('أنت على بيانات الهاتف، والتنزيل '+GB(z(l))+'. هل تريد المتابعة؟',{yes:'نعم، نزِّل'})) return; MV.add(l.map(r=>[r[0],minsUrl(r),r[7]])); draw(); tick(); };
+    const c=navigator.connection; if(c&&c.type==='cellular'&&!await Ask('أنت على بيانات الهاتف، والتنزيل '+GB(z(l))+'. هل تريد المتابعة؟',{yes:'نعم، نزِّل'})) return; MV.add(l.map(r=>[r[0],urlOf(r),r[7]])); draw(); tick(); };
   const tick=()=>{ clearInterval(T); T=setInterval(()=>{ if(!alive||!L.isConnected){ clearInterval(T); return; } if(document.hidden||!D.open) return; draw(1); if(!MV.busy()) clearInterval(T); },1000); };
   let last='';
   function draw(same){ if(!alive) return; if(!same) PER=8; for(;;){ paint(same); if(!su||PER<3||BD.scrollHeight<=BD.clientHeight+2) return; PER--; same=0; } }
@@ -525,10 +533,10 @@ async function minshawi(L,back){ const D=L.closest('dialog'), BD=L.closest('.bd'
     else if(!left.length) m='✓ '+(l.length===1?'التلاوة محفوظة':'التلاوات كلها محفوظة')+' على الجهاز ('+GB(z(l))+').'; else { m=S==='full'?'امتلأت المساحة، فتوقف التنزيل.':su?mode==='d'?'اضغط تلاوة لتنزيلها.':'اضغط تلاوة لتسمعها.':'اضغط سورة لترى تلاواتها.'; if(mode==='d') b='<button class="p" data-a="all">نزّل '+(sv.length?'الباقي':'الكل')+' ('+GB(z(left))+')</button>'; }
     const bar='<div class="rgo"><span class="m">'+m+'</span>'+b+'</div>';
     const cnt=new Map(); if(!su) l.forEach(r=>r[2].forEach(s=>cnt.set(s,(cnt.get(s)||0)+1))); const ss=[...cnt.keys()].sort((a,b)=>a-b);
-    const cl=r=>saved(r)?' sv':on(r)?' dl':'', card=(r,i)=>'<button type="button" class="rqc hfc'+cl(r)+'" data-h="'+i+'" data-ru="'+esc(minsUrl(r))+'"><i class="rqg" data-n="play" style="'+kc(g===2?'riw':'muj')+'">'+RZ(mode==='d'?'save':mode==='x'?'trash':'play','',16)+'</i><span class="n">'+esc(r[3])+'<small>'+esc([r[4],mode==='d'?GB(r[7]):minsN(r[8])].filter(Boolean).join('، '))+(saved(r)?'، ✓ محفوظة':'')+'</small></span></button>';
+    const cl=r=>saved(r)?' sv':on(r)?' dl':'', card=(r,i)=>'<button type="button" class="rqc hfc'+cl(r)+'" data-h="'+i+'" data-ru="'+esc(urlOf(r))+'"><i class="rqg" data-n="play" style="'+kc(g===2?'riw':'muj')+'">'+RZ(mode==='d'?'save':mode==='x'?'trash':'play','',16)+'</i><span class="n">'+esc(r[3])+'<small>'+esc([r[4],mode==='d'?GB(r[7]):minsN(r[8])].filter(Boolean).join('، '))+(saved(r)?'، ✓ محفوظة':'')+'</small></span></button>';
     const pn=Math.ceil(l.length/PER), P=Math.min(Math.floor(F0/PER),Math.max(0,pn-1));
-    const h='<div class="row" style="margin-top:0;align-items:center"><button class="rjb" data-a="bk">رجوع</button><div style="flex:1;line-height:1.3"><b style="color:var(--green)">'+(su?'سورة '+esc(sname(su)):'محمد صديق المنشاوي')+'</b><div class="small">'+(su?'المنشاوي، ':'')+MNG[g][2]+'، '+recN(l.length)+(su?'':'، المصدر: أرشيف الإنترنت')+'</div></div></div>'
-      +(su||G.length<2?'':'<div class="akn" role="group" aria-label="النوع" style="--n:'+G.length+'">'+G.map(i=>'<button type="button" data-hg="'+i+'" aria-pressed="'+(i===g)+'" style="--c:'+Rmz.K[i===2?'qiraat':'listen'][0]+';--b:'+Rmz.K[i===2?'qiraat':'listen'][2]+'">'+RZ(MNG[i][1],i===2?'qiraat':'listen',28)+'<span>'+MNG[i][2]+'</span></button>').join('')+'</div>')
+    const h='<div class="row" style="margin-top:0;align-items:center"><button class="rjb" data-a="bk">رجوع</button><div style="flex:1;line-height:1.3"><b style="color:var(--green)">'+(su?'سورة '+esc(sname(su)):K.n)+'</b><div class="small">'+(su?K.s+'، ':'')+K.g[g][2]+'، '+recN(l.length)+(su?'':'، المصدر: أرشيف الإنترنت')+'</div></div></div>'
+      +(su||G.length<2?'':'<div class="akn" role="group" aria-label="النوع" style="--n:'+G.length+'">'+G.map(i=>'<button type="button" data-hg="'+i+'" aria-pressed="'+(i===g)+'" style="--c:'+Rmz.K[i===2?'qiraat':'listen'][0]+';--b:'+Rmz.K[i===2?'qiraat':'listen'][2]+'">'+RZ(K.g[i][1],i===2?'qiraat':'listen',28)+'<span>'+K.g[i][2]+'</span></button>').join('')+'</div>')
       +'<div class="rcm" role="group" aria-label="ما يفعله الضغط على التلاوة">'+[['p','play','listen','استماع'],['d','save','books','تنزيل'],['x','trash','recite','حذف']].map(x=>'<button data-m="'+x[0]+'" aria-pressed="'+(mode===x[0])+'">'+RZ(x[1],x[2],18)+x[3]+'</button>').join('')+'</div>'+bar
       +(su?'<div class="hfl">'+l.slice(P*PER,(P+1)*PER).map((r,i)=>card(r,P*PER+i)).join('')+(pn>1?'<div class="apn hfn"><button type="button" data-hp="'+(P-1)*PER+'"'+(P?'':' disabled')+'>السابقة</button><span>'+AR(P+1)+' من '+AR(pn)+'</span><button type="button" data-hp="'+(P+1)*PER+'"'+(P+1<pn?'':' disabled')+'>التالية</button></div>':'')+'</div>'
         :'<div class="srg hfg" style="--rw:'+Math.ceil(ss.length/5)+'">'+ss.map(s=>{ const q=l.filter(r=>r[2].includes(s)); return '<div class="rad'+(q.every(saved)?' sv':q.some(on)?' dl':'')+'" data-hs="'+s+'" role="button"><b>'+esc(sname(s))+'</b><small>'+AR(cnt.get(s))+'</small></div>'; }).join('')+'</div>');
@@ -537,7 +545,7 @@ async function minshawi(L,back){ const D=L.closest('dialog'), BD=L.closest('.bd'
     if((b=q('data-a'))){ const k=b.dataset.a; if(k==='bk'){ if(su){ su=0; F0=0; } else return out(); } else if(k==='all') return get(at()); else if(k==='off') MV.drop(at().filter(on).map(r=>r[0])); else if(k==='del'){ if(!sure) sure=1; else { sure=0; await MV.del(at().filter(saved).map(r=>r[0])); mode='p'; } } return draw(); }
     if((b=q('data-m'))){ mode=b.dataset.m; sure=0; return draw(); } if((b=q('data-hg'))){ g=+b.dataset.hg; sure=0; return draw(); } if((b=q('data-hs'))){ su=+b.dataset.hs; F0=0; sure=0; return draw(); } if((b=q('data-hp'))){ F0=Math.max(0,+b.dataset.hp); return draw(); }
     if((b=q('data-h'))){ const l=at(), i=+b.dataset.h, r=l[i]; if(mode==='d'){ if(saved(r)) return toast('هذه التلاوة محفوظة على الجهاز.'); if(on(r)){ MV.drop([r[0]]); return draw(); } return get([r]); } if(mode==='x'){ if(saved(r)){ await MV.del([r[0]]); draw(); toast('حُذفت التلاوة من الجهاز.'); } return; }
-      if(NOW&&NOW.url===minsUrl(r)){ toggle(); return; } F0=i; go(l,i); } };
+      if(NOW&&NOW.url===urlOf(r)){ toggle(); return; } F0=i; go(l,i); } };
   g=G[0]; fit(D,'su'); draw(); if(MV.busy()) tick(); }
 
 // ---------- «دون إنترنت»: ختمة لكل رواية، وما المحفوظ، وحجمه ----------

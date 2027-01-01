@@ -292,7 +292,7 @@ function openMarks(F,from){ if(typeof F!=='number') F=-1; if(F>=0&&!Object.value
 // حفص: ملفات آية آية من everyayah.com. الروايات الأخرى: السورة كاملة من mp3quran.net مع توقيت كل آية من الموقع نفسه.
 const REC=[
   ['e:Husary_128kbps','الحصري (مرتل)','hafs'],['e:Husary_Muallim_128kbps','الحصري (المعلم، مع ترديد الأطفال)','hafs'],['e:Minshawy_Murattal_128kbps','المنشاوي (مرتل)','hafs'],['e:Ayman_Sowaid_64kbps','أيمن سويد','hafs'],
-  ['m:258:abdulrasheed-sufi/r3','عبد الرشيد صوفي','hafs'],['m:39:saber-abdulhakam/r1','صابر عبد الحكم','hafs'],['m:289:ahmad-masarawi/r1','أحمد عيسى المعصراوي','hafs'],
+  ['m:258:abdulrasheed-sufi/r3','عبد الرشيد صوفي','hafs'],['m:39:saber-abdulhakam/r1','صابر عبد الحكم','hafs'],['m:289:ahmad-masarawi/r1','أحمد عيسى المعصراوي','hafs'],['a:ia:abdm','محمود عبد الملك','hafs'],
   ['m:120:mahmoud-husary/r3','الحصري (رواية ورش)','warsh'],['m:270:mahmoud-husary/r5','الحصري (رواية قالون)','qalun'],['m:269:mahmoud-husary/r4','الحصري (رواية الدوري)','duri_abi_amr'],
   ['m:305:ali-hudhaifi/r3','الحذيفي (رواية شعبة)','shuba'],['m:65:abdulrasheed-sufi/r2','عبد الرشيد صوفي (رواية السوسي)','susi']];
 const p3=n=>String(n).padStart(3,'0');
@@ -315,7 +315,7 @@ function openListen(from){ const c=C(); const a0=from||c.sel()||c.ayahsOfPage(c.
     +'<label class="f">السرعة<select id="lsSp">'+[0.75,0.9,1,1.15,1.25,1.5].map(n=>'<option value="'+n+'"'+(n===(st.sp||1)?' selected':'')+'>'+AR(String(n).replace('.','٫'))+'×</option>').join('')+'</select></label></div>'
     +'<div class="row"><label class="f">بعد كل آية<select id="lsGap"><option value="0">لا مهلة</option><option value="1"'+(st.gap===1?' selected':'')+'>مهلة بقدر الآية لأردّدها</option></select></label></div>'
     +'<div class="row"><button class="pri" id="lsGo"><span style="display:inline-flex;align-items:center;gap:6px">'+Rmz.svg('play','',20)+'ابدأ الاستماع</span></button></div><div class="small">تُعلَّم الآية التي يقرؤها الشيخ بالأخضر، والكلمة التي ينطقها الآن بالأزرق، بلون حبرها نفسه، وتُقلب الصفحات وحدها.</div>';
-  const warm=()=>{ const q=b.querySelector('#lsRec').value.split(':'); if(window.Rec&&Rec.WEB&&q[0]==='m') Rec.real('https://cdn.mp3quran.net/audio/'+q[2]+'/'+p3(a0.s)+'.mp3'); }; warm(); b.querySelector('#lsRec').addEventListener('change',warm);   // a browser needs the saved copy ready before the press
+  const warm=()=>{ const q=b.querySelector('#lsRec').value.split(':'); if(q[0]==='a'){ c.cmp().placeOf(a0,q.slice(1).join(':')).then(z=>z&&window.Kept&&Kept.url(z.url)).catch(()=>{}); return; } if(window.Rec&&Rec.WEB&&q[0]==='m') Rec.real('https://cdn.mp3quran.net/audio/'+q[2]+'/'+p3(a0.s)+'.mp3'); }; warm(); b.querySelector('#lsRec').addEventListener('change',warm);   // a browser needs the saved copy ready before the press
   b.querySelector('#lsGo').onclick=()=>{ const o={rec:b.querySelector('#lsRec').value,rep:+b.querySelector('#lsRep').value,all:+b.querySelector('#lsAll').value,sp:+b.querySelector('#lsSp').value,gap:+b.querySelector('#lsGap').value};
     LS.set('mus.listen',o); const to=+b.querySelector('#lsTo').value; d.close(); startListen(sAy.filter(x=>x.a>=a0.a&&x.a<=to),o); };
   show(d); }
@@ -330,7 +330,8 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&wlWant) 
 let LW=null; // الكلمة التي ينطقها الشيخ الآن: {a,w}
 const WT=new Map(); // أزمنة كلمات الآية في تسجيل الشيخ، يقيسها المحرك نفسه
 function wordTimes(a,rid){ const k=rid+'/'+a.s+':'+a.a; if(WT.has(k)) return WT.get(k);
-  const p=(async()=>{ const c=C(), cm=c.cmp&&c.cmp(); if(!cm||!cm.sheikh0||!c.ready()) return null;
+  const p=(async()=>{ const c=C(), cm=c.cmp&&c.cmp(); if(!cm||!cm.sheikh0||!(c.ready()||rid.startsWith('ia:'))) return null;
+    if(rid.startsWith('ia:')){ const z=await cm.placeOf(a,rid); return z&&(await cm.heardWords(a,rid)).map(x=>[z.t0+x[0],z.t0+x[1],x[2]]); }
     const sh=await cm.sheikh0(a,rid), tm=await cm.judgeTiming(a,sh.x); if(!tm) return null;
     const off=sh.off||0; return cm.words(a,tm).map(x=>x.t0==null?null:[off+x.t0,off+x.t1]); })().catch(()=>null);
   WT.set(k,p); if(WT.size>60) WT.delete(WT.keys().next().value); return p; }
@@ -361,22 +362,22 @@ function toggleMut(){ MUT.on=!MUT.on; LS.set('mus.mutOn',MUT.on); mutLabel(); if
 (function bootX(){ let n=0; const t=setInterval(()=>{ const c=window.MushafCtx; if(c&&c.setX&&c.ayat&&c.ayat()&&c.ayat().length){ clearInterval(t); mutLabel(); if(MUT.on){ loadDaw(); ensureX(); c.redraw(); } } else if(++n>240) clearInterval(t); },500); })();
 function stopListen(){ if(LP){ try{ navigator.mediaSession.metadata=null; }catch(e){} LP.stop=true; clearTimeout(LP.gapT); cancelAnimationFrame(LP.raf); try{ LP.au.pause(); }catch(e){} LP=null; } if(LW){ LW=null; try{ C().redraw(); }catch(e){} } const el=document.getElementById('lsbar'); if(el) el.hidden=true; wake(false); }
 function startListen(list,o){ stopListen(); try{ if(C().isLive()) C().stopLive(); }catch(e){} if(window.hush) hush('listen'); if(!list.length) return; const c=C(); const au=new Audio(); au.preload='auto';
-  const r=REC.find(x=>x[0]===o.rec)||REC[0], isE=r[0].startsWith('e:'), parts=r[0].split(':');
+  const r=REC.find(x=>x[0]===o.rec)||REC[0], isE=r[0].startsWith('e:'), isA=r[0].startsWith('a:'), parts=r[0].split(':'), kept=u=>window.Kept?Kept.url(u):u;
   LP={au,stop:false,paused:false,gapT:0}; const me=LP; wake(true); ensureX();
-  const rid=isE?parts[1]:'mq:'+parts[1];
+  const rid=isE?parts[1]:isA?r[0].slice(2):'mq:'+parts[1];
   // الكلمة الجارية: أزمنة الكلمات من المحرك، والموضع من وقت التشغيل نفسه، فتتبع السرعة المختارة
   const tick=()=>{ if(me.stop) return; me.raf=requestAnimationFrame(tick); if(me.over) me.over(); const T=me.tw; if(!T||T.a!==me.cur||au.paused) return; const t=au.currentTime; let w=-1;
-    for(let j=0;j<T.W.length;j++){ const x=T.W[j]; if(x&&t>=x[0]-0.06) w=j; }
+    for(let j=0;j<T.W.length;j++){ const x=T.W[j]; if(x&&t>=x[0]-0.06) w=x[2]!=null?x[2]:j; }
     const cw=LW&&LW.a===T.a?LW.w:-1; if(w!==cw){ LW=w>=0?{a:T.a,w}:null; c.redraw(); } };
   me.raf=requestAnimationFrame(tick);
   // his recording is numbered by the rawi's own count: two of these ayat may be one ayah in it, which is heard once
-  const RW=new Map(), ownCount=async()=>{ if(isE) return; const L=[]; let s=0, z=0; for(const a of list){ if(a.s===1&&a.a===1&&list.length>1&&(await c.cmp().rows(r[2],1,2))[0]===1) continue; let [x,y]=await c.cmp().rows(r[2],a.s,a.a); if(a.s!==s){ s=a.s; z=0; } if(y<=z) continue; if(x<=z) x=z+1; RW.set(a,[x,y]); z=y; L.push(a); } list=L; };
+  const RW=new Map(), ownCount=async()=>{ if(isE) return; if(isA){ const M=[]; for(const a of list) if(await c.cmp().placeOf(a,rid)){ M.push(a); RW.set(a,[a.a,a.a]); } const n=list.length-M.length; if(me.stop) return; if(!M.length){ stopListen(); toast('هذا الموضع ليس كاملًا في تسجيل الشيخ '+r[1]+'. اختر قارئًا آخر.'); return; } if(n) toast('في هذا المقطع '+(n===1?'آية واحدة':n===2?'آيتان':AR(n)+(n<11?' آيات':' آية'))+' لم تُسمع كاملة في تسجيل الشيخ، فتُركت.'); list=M; return; } const L=[]; let s=0, z=0; for(const a of list){ if(a.s===1&&a.a===1&&list.length>1&&(await c.cmp().rows(r[2],1,2))[0]===1) continue; let [x,y]=await c.cmp().rows(r[2],a.s,a.a); if(a.s!==s){ s=a.s; z=0; } if(y<=z) continue; if(x<=z) x=z+1; RW.set(a,[x,y]); z=y; L.push(a); } list=L; };
   const follow=a=>{ me.cur=a; me.tw=null; if(LW){ LW=null; } wordTimes(a,rid).then(W=>{ if(!me.stop&&me.cur===a&&W) me.tw={a,W}; });
     const nx=list[list.indexOf(a)+1]; if(nx) setTimeout(()=>{ if(!me.stop) wordTimes(nx,rid); },1500); };
   let pass=0, i=0, k=0;
   const label=a=>name(a.s)+' '+AR(num(a))+(o.rep>1?' — '+AR(k+1)+' من '+AR(o.rep):'')+(o.all>1?' (الدورة '+AR(pass+1)+')':'');
   const mark=a=>{ follow(a); c.select(a,true); lsBar(label(a)); try{ navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+name(a.s)+'، الآية '+AR(numL(a)),artist:r[1]}); }catch(e){} };
-  async function src(a){ if(isE) return {url:'https://everyayah.com/data/'+parts[1]+'/'+p3(a.s)+p3(a.a)+'.mp3'};
+  async function src(a){ if(isE) return {url:'https://everyayah.com/data/'+parts[1]+'/'+p3(a.s)+p3(a.a)+'.mp3'}; if(isA){ const z=await c.cmp().placeOf(a,rid); return z?{url:await kept(z.url),t0:z.t0,t1:z.t1}:null; }
     const T=await timing(parts[1],a.s), [n0,n1]=RW.get(a)||[a.a,a.a], t=(Array.isArray(T)?T:[]).find(x=>+x.ayah===n0), tz=(Array.isArray(T)?T:[]).find(x=>+x.ayah===n1)||t; if(!t) throw new Error('t');
     const s0=(t.start_time!=null?t.start_time:t.startTime)/1000, e0=(tz.end_time!=null?tz.end_time:tz.endTime)/1000;
     const u='https://cdn.mp3quran.net/audio/'+parts[2]+'/'+p3(a.s)+'.mp3'; return {url:window.Rec?await Rec.real(u):u,t0:Math.max(0,s0-0.1),t1:e0+0.15}; }   // the copy saved on the device, when there is one (recit.js)
@@ -395,7 +396,8 @@ function startListen(list,o){ stopListen(); try{ if(C().isLive()) C().stopLive()
   // الهاتف لا يسمح بتشغيل الصوت إلا بلمسة: نفتح الصوت صامتًا في لحظة الضغط على «ابدأ»، ثم نبدأ
   const a0=list[0], first=isE?'https://everyayah.com/data/'+parts[1]+'/'+(a0.a===1&&a0.s!==1&&a0.s!==9?'001001':p3(a0.s)+p3(a0.a))+'.mp3':(u=>window.Rec?Rec.now(u):u)('https://cdn.mp3quran.net/audio/'+parts[2]+'/'+p3(a0.s)+'.mp3');
   au.onerror=()=>{ if(me.stop) return; lsBar('انقطع الصوت. اضغط ▶ لإعادة المحاولة.'); me.paused=true; me.next=step; lsPP(0); };
-  au.src=first; au.muted=true; let un; try{ un=au.play(); }catch(e){ un=null; }
+  let F1=first; if(isA){ F1=''; const z=c.cmp().placeNow(a0,rid); if(z) F1=window.Kept?Kept.now(z):z; }
+  if(F1) au.src=F1; au.muted=true; let un; try{ un=au.play(); }catch(e){ un=null; }
   Promise.resolve(un).then(()=>{ au.pause(); },()=>{}).finally(()=>{ au.muted=false; step(); }); }
 
 // ---------- ٤) اختبار الحفظ: مواضع عشوائية من محفوظك، تبدأ منها والنص مخفي ----------
