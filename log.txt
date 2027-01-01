@@ -1,0 +1,25 @@
+cache gone, line                   [1018,[120,"qalun",true,77]]
+  whole again                      -1
+  engine again                     1
+  ready                            1
+  errors                           []
+cache gone, no line                [-1,"ReferenceError: MushafCtx is not defined\n    at <anonymous>:1:28\n    at <anonymo"]
+  errors                           []
+worker gone, line                  [1017,[120,"qalun",true,77]]
+  whole again                      2
+  engine again                     2
+  ready                            1
+  errors                           []
+engine gone, no line               [799,[120,"qalun",true,77]]
+  errors                           ["EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0"]
+engine gone, line                  [815,[120,"qalun",true,77]]
+  whole again                      4
+  engine again                     2
+  ready                            0
+  errors                           []
+all but words gone, line           [988,[120,"qalun",true,77]]
+  whole again                      3
+  engine again                     4
+  ready                            1
+  errors                           []
+FAILED 0
