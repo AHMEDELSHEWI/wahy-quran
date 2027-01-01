@@ -1,0 +1,39 @@
+01-01 00:45:10.844  1432  1432 I lowmemorykiller: Using in-kernel low memory killer interface
+01-01 00:45:21.772  1432  1432 I lowmemorykiller: ActivityManager connected
+01-01 00:45:21.621  1693  1740 W zygote64: Long monitor contention with owner android.ui (1709) at void com.android.server.wm.AppWindowContainerController.startFreezingScreen(int)(AppWindowContainerController.java:699) waiters=1 in void com.android.server.wm.WindowAnimator.lambda$-com_android_server_wm_WindowAnimator_4018(long) for 202ms
+01-01 00:45:53.366  1693  1720 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/vmdl1397439794.tmp/base.apk pkg=io.github.ahmedelshewi.musahhih isa=x86_64 dexoptFlags=boot_complete,debuggable,public target-filter=quicken oatDir=/data/app/vmdl1397439794.tmp/oat sharedLibraries=null
+01-01 00:45:53.460  1693  1720 V BackupManagerService: restoreAtInstall pkg=io.github.ahmedelshewi.musahhih token=1 restoreSet=0
+01-01 00:45:53.478  1971  1971 D ImsResolver: maybeAddedImsService, packageName: io.github.ahmedelshewi.musahhih
+01-01 00:45:53.498  1802  4390 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.ahmedelshewi.musahhih flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-01 00:45:53.499  1802  4388 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.ahmedelshewi.musahhih flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-01 00:45:53.508  1693  2108 I ActivityManager: START u0 {flg=0x10000000 cmp=io.github.ahmedelshewi.musahhih/.MainActivity} from uid 0
+01-01 00:45:53.534  1693  2357 I ActivityManager: Start proc 4400:io.github.ahmedelshewi.musahhih/u0a77 for activity io.github.ahmedelshewi.musahhih/.MainActivity
+01-01 00:45:53.570  2142  4416 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.ahmedelshewi.musahhih flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+01-01 00:45:53.571  2142  4396 I FontLog : Package io.github.ahmedelshewi.musahhih has no metadata [CONTEXT service_id=132 ]
+01-01 00:45:53.696  4400  4400 I zygote64:   at void io.github.ahmedelshewi.musahhih.MainActivity.onCreate(android.os.Bundle) (MainActivity.java:79)
+01-01 00:45:53.696  4400  4400 I zygote64:   at void io.github.ahmedelshewi.musahhih.MainActivity.onCreate(android.os.Bundle) (MainActivity.java:79)
+01-01 00:45:53.696  4400  4400 I zygote64:   at void io.github.ahmedelshewi.musahhih.MainActivity.onCreate(android.os.Bundle) (MainActivity.java:79)
+01-01 00:45:53.696  4400  4400 I zygote64:   at void io.github.ahmedelshewi.musahhih.MainActivity.onCreate(android.os.Bundle) (MainActivity.java:79)
+01-01 00:45:53.696  4400  4400 I zygote64:   at void io.github.ahmedelshewi.musahhih.MainActivity.onCreate(android.os.Bundle) (MainActivity.java:79)
+01-01 00:45:53.697  4400  4400 I zygote64:   at void io.github.ahmedelshewi.musahhih.MainActivity.onCreate(android.os.Bundle) (MainActivity.java:79)
+01-01 00:45:53.801  2142  4416 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://wB8rHbfa2LVB8bVfcWhiK74NiO2IOTka9sjU2LQKdD3jGzSqAlA8WBKTzr91_YtbT97UMkrmjpHUG2f_bUXjuQ==@io.github.ahmedelshewi.musahhih/ was not found. Marking affiliation data as stale...
+01-01 00:45:53.839  4400  4433 E cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.ahmedelshewi.musahhih/app_webview/variations_seed_new": /data/user/0/io.github.ahmedelshewi.musahhih/app_webview/variations_seed_new (No such file or directory)
+01-01 00:45:53.840  4400  4433 E cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.ahmedelshewi.musahhih/app_webview/variations_seed": /data/user/0/io.github.ahmedelshewi.musahhih/app_webview/variations_seed (No such file or directory)
+01-01 00:45:53.901  1693  2350 I ActivityManager: Start proc 4458:com.android.chrome:sandboxed_process0/u0i0 for webview_service io.github.ahmedelshewi.musahhih/org.chromium.content.app.SandboxedProcessService0
+01-01 00:45:54.009  1693  2726 D VoldConnector: SND -> {39 volume mkdirs /storage/emulated/0/Android/data/io.github.ahmedelshewi.musahhih/files/lib/}
+01-01 00:45:54.885  1693  1715 I ActivityManager: Displayed io.github.ahmedelshewi.musahhih/.MainActivity: +1s357ms
+01-01 00:45:55.173  4400  4546 W cr_CrashFileManager: /data/user/0/io.github.ahmedelshewi.musahhih/cache/WebView/Crash Reports does not exist or is not a directory
+01-01 00:45:55.990  4400  4400 I chromium: [INFO:CONSOLE(177)] "Uncaught SyntaxError: Unexpected token ?", source: http://localhost:8123/wahy-quran/musahhih/engine.js?v=50 (177)
+01-01 00:45:57.147  4400  4400 I chromium: [INFO:CONSOLE(98)] "Uncaught SyntaxError: Unexpected token ?", source: http://localhost:8123/wahy-quran/musahhih/cutter.js?v=86 (98)
+01-01 00:45:57.147  4400  4400 I chromium: [INFO:CONSOLE(210)] "Uncaught SyntaxError: Unexpected token ?", source: http://localhost:8123/wahy-quran/musahhih/tafscan.js?v=122 (210)
+01-01 00:45:57.147  4400  4400 I chromium: [INFO:CONSOLE(72)] "Uncaught SyntaxError: Unexpected token .", source: http://localhost:8123/wahy-quran/musahhih/bridges.js?v=11 (72)
+01-01 00:45:57.147  4400  4400 I chromium: [INFO:CONSOLE(68)] "Uncaught SyntaxError: Unexpected token ?", source: http://localhost:8123/wahy-quran/musahhih/hasad.js?v=5 (68)
+01-01 00:45:57.147  4400  4400 I chromium: [INFO:CONSOLE(81)] "Uncaught SyntaxError: Unexpected token ?", source: http://localhost:8123/wahy-quran/musahhih/fath.js?v=11 (81)
+01-01 00:45:57.558  4400  4400 I chromium: [INFO:CONSOLE(6)] "Uncaught SyntaxError: Unexpected token .", source: http://localhost:8123/wahy-quran/musahhih/ort/ort.wasm.min.js?v=1311 (6)
+01-01 00:45:57.736  4400  4400 I chromium: [INFO:CONSOLE(1377)] "Uncaught SyntaxError: Unexpected token ?", source: http://localhost:8123/wahy-quran/musahhih/ (1377)
+01-01 00:45:57.736  4400  4400 I chromium: [INFO:CONSOLE(57)] "Uncaught TypeError: Cannot destructure property `Riw` of 'undefined' or 'null'.", source: http://localhost:8123/wahy-quran/musahhih/tasjil.js?v=3 (57)
+01-01 00:45:57.736  4400  4400 I chromium: [INFO:CONSOLE(61)] "Uncaught TypeError: Cannot read property 'AR' of undefined", source: http://localhost:8123/wahy-quran/musahhih/tilawa.js?v=1 (61)
+01-01 00:45:58.755  1693  4294 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.ahmedelshewi.musahhih flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+01-01 00:45:58.755  1693  1708 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.ahmedelshewi.musahhih flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+01-01 00:45:58.755  1693  1708 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.ahmedelshewi.musahhih flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+01-01 00:45:58.755  1693  1708 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.ahmedelshewi.musahhih flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
