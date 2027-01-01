@@ -1,0 +1,18 @@
+old kept after 3389 shell-v1067
+new kept after 179 shell-v1068
+  ok   page kept 
+  FAIL the page stands between the bars [6,0,742.5625,737]
+errors: none
+FAILED: 1
+card 3589
+[
+  [
+    [ 0.24, 0.62 ],
+    [ 0.62, 8.379999999999999 ],
+    [ 8.379999999999999, 9.62 ],
+    [ 9.62, 12.28 ]
+  ],
+  '2'
+]
+word 2 [ '', 0, 0 ]
+errors []
