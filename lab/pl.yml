@@ -1,0 +1,13 @@
+name: lab abdm
+on: { push: { branches: [ lab-abdm ] } }
+permissions: { contents: write }
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: |
+          cd lab; rm -rf out; mkdir out; python3 pl.py; echo -n ${{ github.sha }} > out/sha.txt; mv out ../out; cd ..; git config user.name lab; git config user.email noreply@anthropic.com
+          git checkout -q --orphan lab-abdm-p; git rm -rqf --cached . ; git add -f out; git commit -qm out; git push -qf origin lab-abdm-p

@@ -1,0 +1,59 @@
+am|ተወዳጆች
+as|প্ৰিয়
+az|Sevimlilər
+bg|Любими
+bn|প্রিয়
+bs|Omiljeni
+ca|Preferits
+de|Favoriten
+el|Αγαπημένα
+en|Favourites
+es|Favoritos
+fa|برگزیده‌ها
+fr|Favoris
+gu|મનપસંદ
+ha|Waɗanda aka fi so
+he|מועדפים
+hi|पसंदीदा
+hr|Omiljeni
+id|Favorit
+it|Preferiti
+ja|お気に入り
+ka|რჩეულები
+kk|Таңдаулылар
+km|ចំណូលចិត្ត
+kn|ಮೆಚ್ಚಿನವು
+ko|즐겨찾기
+ku|دڵخوازەکان
+ky|Тандалмалар
+lt|Mėgstamiausi
+mk|Омилени
+ml|പ്രിയപ്പെട്ടവ
+mr|आवडते
+ms|Kegemaran
+ne|मनपर्ने
+nl|Favorieten
+pa|ਮਨਪਸੰਦ
+prs|برگزیده‌ها
+ps|غوره شوي
+pt|Favoritos
+ro|Favorite
+ru|Избранное
+si|ප්‍රියතම
+so|Kuwa la jecel yahay
+sq|Të preferuarat
+sr|Омиљени
+sv|Favoriter
+sw|Vipendwa
+ta|பிடித்தவை
+te|ఇష్టమైనవి
+tg|Дӯстдоштаҳо
+th|รายการโปรด
+tl|Mga paborito
+tr|Favoriler
+ug|يىغقۇچ
+uk|Вибране
+ur|پسندیدہ
+uz|Севимлилар
+vi|Yêu thích
+zh|收藏
