@@ -1,0 +1,17 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+45:42 old shell-v1070 {"view":"imgvec","page":77,"riw":"qalun","src":"vec:77:0.521","tay":"","arch":false,"cap":null,"capR":null,"pic":[2,6,382,735],"wait":"","btn":"قالون ١٤٠٥ | المصحف والرواية: قالون، ١٤٠٥، توسط المنفصل وصلة الميم","v4":"imgvec"}
+45:44 new version whole after s 0 [false,false,"activated"]
+45:50 shell TypeError: Cannot read properties of null (reading '0')
+    at <anonymous>:1:82
+    at <anonymous>:1:88 in document.documentElement.outerHTML.match(/ui2.js.v=d+/)[0] {"view":"imgvec","page":77,"riw":"qalun","src":"vec:77:0.521","tay":"","arch":false,"cap":null,"capR":null,"pic":[2,6,382,735],"wait":"","btn":"قالون ١٤٠٥ | المصحف والرواية: قالون، ١٤٠٥، توسط المنفصل وصلة الميم","v4":"imgvec"}
+45:50 ok   the Madinah mushaf, same riwaya and page 
+45:50 ok   same wajh {"qalun":{"munfasil":"tawassut","silah":"silah"}} qalun-tl
+45:50 ok   nothing of the editions loaded 
+45:50 ok   his own picked file still there 
+45:50 ok   his marks 
+45:51 offline ready 652
+45:52 ok   opens without a connection 
+45:53 ok   the editions open without a connection 
+45:53 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1:0:0"]
+45:53 ALL OK
