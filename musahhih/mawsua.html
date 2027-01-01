@@ -105,7 +105,7 @@ input[type=search]{width:100%;font:inherit;font-size:18px;border:1px solid var(-
 <script src="hafs.js?v=1"></script><script src="rasm.js?v=4"></script><script src="mutashabih.js?v=6"></script><script src="surahkeys.js?v=4"></script>
 <script src="gharib-fix.js?v=16"></script><script src="gharib.js?v=10"></script>
 <script src="pageturn.js?v=15"></script><script src="tafscan.js?v=125"></script><script src="ihalat.js?v=9"></script>
-<script src="bridges.js?v=12"></script><script src="tafsir.js?v=14"></script>
+<script src="bridges.js?v=13"></script><script src="tafsir.js?v=15"></script>
 <script src="cutter.js?v=87"></script>
 <script src="tarifi.js?v=7"></script>
 <script>
@@ -341,7 +341,7 @@ function mutFill(){ if(!D||!$('mutT')) return; const a=D.ayat[cur];
 let tseq=0;
 // al-Tarifi's «التفسير والبيان لأحكام القرآن»: its own pages, only for an ayah it treats
 async function ahkFill(){ const a=D.ayat[cur], el=$('ahkT'); if(!window.Tarifi) return; try{ if(await Tarifi.has(a.s,a.a)&&el.isConnected){ $('sAhk').hidden=false; Tarifi.fill(el,a.s,a.a); } }catch(e){} }
-async function tafFill(){ const my=++tseq, a=D.ayat[cur], el=$('tafT'), name=TNAME(tcur);
+async function tafFill(asked){ const my=++tseq; if(tcur==='en-bridges'&&!asked&&!(await Bridges.has())){ if(my!==tseq) return; tcur='ar-tafsir-as-saadi'; document.querySelectorAll('.chip[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tcur)); } if(my!==tseq) return; const a=D.ayat[cur], el=$('tafT'), name=TNAME(tcur);
   el.innerHTML='<div class="small">جارٍ فتح '+esc(name)+'…</div>';
   if(tcur==='en-bridges'){ Bridges.fill(el,a.s,a.a,()=>my===tseq); return; }
   if(TafScan.has(tcur)){ TafScan.fill(el,tcur,a.s,a.a,()=>my===tseq); return; }
@@ -423,7 +423,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.go){ show(cur+(+t.dataset.go)); return; }
   if(t.dataset.sura){ closeDlg($('dIdx')); show(idx[t.dataset.sura+':1']); return; }
   if(t.dataset.open!=null){ const d=t.closest('dialog'); if(d) closeDlg(d); show(+t.dataset.open); return; }
-  if(t.dataset.t){ tcur=t.dataset.t; LS.set('maw.tafsir',tcur); document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.t===tcur)); tafFill(); return; }
+  if(t.dataset.t){ tcur=t.dataset.t; LS.set('maw.tafsir',tcur); document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.t===tcur)); tafFill(1); return; }
   if(t.hasAttribute('data-all')){ const x=t.parentNode.querySelector('.tt'); if(x) x.classList.remove('cut'); t.remove(); }
 });
 document.addEventListener('input',e=>{ if(e.target.id==='note'){ clearTimeout(nt); nt=setTimeout(noteNow,600); } });

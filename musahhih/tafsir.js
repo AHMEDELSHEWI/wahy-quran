@@ -71,9 +71,12 @@
   }
 
   let seq=0;
-  async function show(s,a){
+  async function show(s,a,asked){
     const box=document.getElementById('tfBox'); if(!box) return;
-    const my=++seq, t=NAME[cur];
+    const my=++seq;
+    // the last book is opened again at every ayah; one that has no file here is not, or its screen «choose the file» would stand at every word
+    if(cur==='en-bridges'&&!asked&&window.Bridges&&!(await Bridges.has())){ if(my!==seq) return; cur='ar-tafsir-muyassar'; document.querySelectorAll('[data-tf]').forEach(x=>{ x.classList.toggle('on',x.dataset.tf===cur); if(x.dataset.tf==='en-bridges'){ const g=x.closest('.tfmore'); if(g) g.open=false; } }); }
+    if(my!==seq) return; const t=NAME[cur];
     if(scan(cur)){ box.setAttribute('dir','rtl'); box.classList.add('tfscan'); TafScan.fill(box,cur,s,a,()=>my===seq&&box.isConnected); return; }
     if(cur==='en-bridges'&&window.Bridges){ box.classList.add('tfscan'); await Bridges.fill(box,s,a,()=>my===seq&&box.isConnected); return; }
     box.classList.remove('tfscan'); box.setAttribute('dir',t[2]==='en'?'ltr':'rtl');
@@ -96,7 +99,7 @@
     const b=e.target.closest&&e.target.closest('[data-tf]');
     if(b){ e.stopPropagation(); cur=b.dataset.tf; if(scan(cur)||cur==='en-bridges') try{ localStorage.setItem('mus.tafsir',cur); }catch(x){}
       document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('on',x.dataset.tf===cur));
-      const h=document.getElementById('tafsirH'); if(h&&h.dataset.s){ const p=show(+h.dataset.s,+h.dataset.a), g=b.closest('.tfmore'); if(g) p.then(()=>{ g.style.scrollMarginTop='72px'; g.scrollIntoView({block:'start'}); }); } return; }   // (the English group stands low: bring it and what it opens into view)
+      const h=document.getElementById('tafsirH'); if(h&&h.dataset.s){ const p=show(+h.dataset.s,+h.dataset.a,1), g=b.closest('.tfmore'); if(g) p.then(()=>{ g.style.scrollMarginTop='72px'; g.scrollIntoView({block:'start'}); }); } return; }   // (the English group stands low: bring it and what it opens into view)
     const m=e.target.closest&&e.target.closest('.tfall');
     if(m){ const x=m.parentNode.querySelector('.tftext'); if(x) x.classList.remove('cut'); m.remove(); }
     const j=e.target.closest&&e.target.closest('.tfjump');

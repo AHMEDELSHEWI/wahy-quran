@@ -92,9 +92,17 @@
   const riw=()=>{ try{ return localStorage.getItem('mus.riw')||'hafs'; }catch(e){ return 'hafs'; } }, riwName=()=>{ try{ if(window.Riw) return Riw.name(); }catch(e){} return ''; };
 
   // ---------- the file on this device ----------
-  let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open('mus-ownlib',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }));
-  const tx=async(m,f)=>{ const D=await db(); return new Promise((res,rej)=>{ const t=D.transaction('f',m), q=f(t.objectStore('f')); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }); };
-  const get=k=>tx('readonly',o=>o.get(k)).catch(()=>null), put=(k,v)=>tx('readwrite',o=>o.put(v,k)), del=k=>tx('readwrite',o=>o.delete(k));
+  // A phone may close the store while the program sleeps: it is opened again and asked once more. «The store did not answer» is never
+  // taken for «there is no file», or the book would be asked for again and again (his words, Jan 2 2027: «اعملها مره واحده وبس وخلاص»).
+  let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open('mus-ownlib',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onerror=()=>rej(r.error);
+    r.onsuccess=()=>{ const d=r.result; d.onclose=()=>{ dbp=null; }; d.onversionchange=()=>{ d.close(); dbp=null; }; res(d); }; }).catch(e=>{ dbp=null; throw e; }));
+  const tx1=async(m,f)=>{ const D=await db(); return new Promise((res,rej)=>{ const t=D.transaction('f',m), q=f(t.objectStore('f')); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }); };
+  const tx=async(m,f)=>{ try{ return await tx1(m,f); }catch(e){ if(e&&e.name==='QuotaExceededError') throw e; dbp=null; await new Promise(r=>setTimeout(r,300)); return tx1(m,f); } };
+  const read=k=>tx('readonly',o=>o.get(k)), get=k=>read(k).catch(()=>null), put=(k,v)=>window.OwnLib?OwnLib.put(k,v).catch(()=>tx('readwrite',o=>o.put(v,k))):tx('readwrite',o=>o.put(v,k)), del=k=>tx('readwrite',o=>o.delete(k));
+  const mem=(k,v)=>{ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} return null; }, HAD='mus.br.had';   // HAD: the file was kept here once
+  // the book chosen with his others in «ملفات كتبي» is the same book: it is known there by its name, or by its own words
+  const BYN=/bridges?\W.*(?:trans|qur)|ترجم.*فاضل|فاضل.*ترجم/i;
+  async function among(){ const L=await read('mb:list'); if(Array.isArray(L)) for(const f of L) if(f&&(f.book==='bridges'||BYN.test(String(f.name||'').replace(/_/g,' ')))){ const b=await read('mb:f:'+f.k); if(b) return b; } return null; }
   const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/'+(Promise.withResolvers&&URL.parse?'':'legacy/')+'build/'; let PJS=null, DOC=null, CUR=null, OPEN=null;
   const pdfjs=()=>window.PageTurn.pix.pdfjs();   // (one reader of PDF files for the whole program: pageturn.js)
 
@@ -103,17 +111,19 @@
   async function pageText(d,p){ const g=await d.getPage(p+1), v=g.getViewport({scale:1}), c=await g.getTextContent(); const out=[]; for(const t of c.items){ if(!t.str||!t.str.trim()) continue; const m=t.transform, z=Math.hypot(m[2],m[3])||t.height, q=v.convertToViewportPoint(m[4],m[5]); out.push([t.str,Math.round(q[0]*10)/10,Math.round(q[1]*10)/10,Math.round(t.width*10)/10,Math.round(z*10)/10]); } return out; }
   // the whole book is read once (a few hundred pages), then its map is kept beside the file
   async function load(say){ if(CUR) return CUR; if(OPEN) return OPEN; return OPEN=(async()=>{ const f=await file(); if(!f) return null; const d=await openDoc(f); let x=await get(IX);
-      if(!x||x.ver!==VER||x.size!==f.size){ const pages=[]; for(let p=0;p<d.numPages;p++){ pages.push(await pageText(d,p)); if(say&&p%6===0) say(Math.floor(p*100/d.numPages)); }
+      if(!x||x.ver!==VER||x.size!==f.size){ const pages=[]; for(let p=0;p<d.numPages;p++){ pages.push(await pageText(d,p).catch(()=>[])); if(say&&p%6===0) say(Math.floor(p*100/d.numPages)); }
         x={ver:VER,size:f.size,pages,I:build(pages)}; try{ await put(IX,x); }catch(e){} }
       return CUR={d,I:x.I,pages:x.pages,n:d.numPages,name:f.name||''}; })().finally(()=>{ OPEN=null; }); }
   // the file's bytes are read at once and kept in the program's own store (a file picked on a phone may not be readable later);
   // what was kept is read back before it is trusted. API.lost says that it is shown for this visit only.
-  let NOW=null; async function file(){ if(NOW) return NOW; const f=await get(KEY); return NOW=f instanceof ArrayBuffer?new Blob([f],{type:'application/pdf'}):f||null; }
+  let NOW=null; async function file(){ if(NOW) return NOW; let f=await read(KEY)||await among(); if(!f&&window.OwnLib) f=await OwnLib.get(KEY); if(f) mem(HAD,'1'); return NOW=f instanceof ArrayBuffer?new Blob([f],{type:'application/pdf'}):f||null; }
   async function take(f){ const head=new TextDecoder('latin1').decode(await f.slice(0,1024).arrayBuffer()); if(!head.includes('%PDF')) return -1;
     const buf=f.size<4e8?await f.arrayBuffer():null, b=buf?new Blob([buf],{type:'application/pdf'}):f; CUR=null; NOW=b; if(DOC){ try{ DOC.d.destroy(); }catch(e){} DOC=null; } API.err=''; let kept=0;
     try{ if(navigator.storage&&navigator.storage.persist) await Promise.race([navigator.storage.persist(),new Promise(r=>setTimeout(r,1500))]); }catch(e){}
-    try{ await del(IX); await del(KEY); }catch(e){} for(const v of [b,buf]){ if(!v||kept) continue; try{ await put(KEY,v); const q=await tx('readonly',o=>o.get(KEY)); kept=q&&(q.size||q.byteLength)===f.size?1:0; }catch(e){ API.err+=(e&&(e.name+' '+e.message))+' / '; } }
-    API.lost=!kept; return kept; }
+    try{ await del(IX); }catch(e){} for(const v of [b,buf]){ if(!v||kept) continue; try{ await put(KEY,v); const q=await read(KEY)||(window.OwnLib?await OwnLib.get(KEY):null); kept=q&&(q.size||q.byteLength)===f.size?1:0; }catch(e){ API.err+=(e&&(e.name+' '+e.message))+' / '; } }
+    API.lost=!kept; if(kept) mem(HAD,'1'); return kept; }
+  // what is open is let go, so that the next try begins from the file itself
+  function reset(){ CUR=NOW=null; if(DOC){ try{ DOC.d.destroy(); }catch(e){} DOC=null; } }
 
   // ---------- drawing ----------
   async function paint(cv,p,r,cssW){ const g=await CUR.d.getPage(p+1), dpr=Math.min(4,Math.max(2,window.devicePixelRatio||1)), v1=g.getViewport({scale:1}); r=r||[0,0,v1.width,v1.height]; let k=cssW*dpr/(r[2]-r[0]); k=Math.min(k,4000/(r[2]-r[0]),Math.sqrt(16e6/((r[2]-r[0])*(r[3]-r[1]))));
@@ -132,27 +142,33 @@
   function css(){ if(document.getElementById('brCss')) return; const c=document.createElement('style'); c.id='brCss';
     c.textContent='.brb{background:#fff;direction:rtl}.brh{font-size:16px;font-weight:600;color:#1d6b3a;margin:2px 0 6px;line-height:1.7}.brn{font-size:15px;color:#5d6b64;line-height:1.8;padding:6px 0;direction:rtl}.brr{font-size:16px;color:#1d3b28;line-height:1.8;padding:4px 0 8px;direction:rtl}'
       +'.brc{position:relative;direction:ltr;cursor:zoom-in;background:#fff}.brc canvas{display:block;width:100%;height:auto}.brc.note{border-top:1px solid #8a8a8a;margin-top:6px}.brc.note+.brc.note{border-top:0;margin-top:0}.brc.mine::before,.brm{content:"";position:absolute;right:0;top:0;bottom:0;width:5px;background:#c9a646;border-radius:3px}'
-      +'.bra{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.6;text-align:center;text-decoration:none;padding:11px 14px;margin:8px 0;border-radius:12px;border:1px solid #1d6b3a;background:#fff;color:#1d6b3a;cursor:pointer}.bra.on{background:#1d6b3a;color:#fff}.brp{margin:4px 0 8px;aspect-ratio:17/22}.brw{color:#9c2b1b}.brx{font:inherit;font-size:14px;color:#5d6b64;background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer}';
+      +'.bra{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.6;text-align:center;text-decoration:none;padding:11px 14px;margin:8px 0;border-radius:12px;border:1px solid #1d6b3a;background:#fff;color:#1d6b3a;cursor:pointer}.bra.on{background:#1d6b3a;color:#fff}.brp{margin:4px 0 8px;aspect-ratio:17/22}.brw{color:#9c2b1b}.brt{display:flex;align-items:center;justify-content:space-between;gap:8px}.brk{font:inherit;font-size:22px;line-height:1;color:#1d6b3a;background:none;border:0;min-width:44px;min-height:44px;cursor:pointer}.brv[hidden]{display:none}';
     document.head.appendChild(c); }
-  const NAME='ترجمة فاضل سليمان للقراءات العشر', pick='<input type="file" accept="application/pdf,.pdf" data-br="file" hidden>';
+  const NAME='ترجمة فاضل سليمان للقراءات العشر', head='<div class="brh brt"><span>'+NAME+'</span><button type="button" class="brk" data-br="more" aria-label="ملف الكتاب">⋮</button></div><div class="brv" hidden><button type="button" class="bra" data-br="pick">تغيير ملف الكتاب</button></div>', pick='<input type="file" accept="application/pdf,.pdf" data-br="file" hidden>';
   const lost=()=>API.lost?'<div class="brr brw">لم يُحفظ الملف لضيق مساحة الجهاز، فهو معروض الآن فقط. أفرغ مساحة ثم اختره مرة أخرى.</div>':'';
-  function empty(el){ el.innerHTML='<div class="brb"><div class="brh">'+NAME+'</div><button type="button" class="bra on" data-br="pick">اختر ملف الكتاب من جهازك</button>'+pick
-      +'<div class="brn">حقوقه لناشره، فلا يُفتح إلا من ملفك (PDF).</div></div>'; }
+  // seen only when this copy of the program holds no file of the book
+  function empty(el){ const was=mem(HAD), app=!!window.MusahhihLib||(window.matchMedia&&matchMedia('(display-mode:standalone)').matches); mem(HAD,null);
+    el.innerHTML='<div class="brb"><div class="brh">'+NAME+'</div>'+(was?'<div class="brr brw">لم يعد ملف الكتاب محفوظًا في البرنامج. اختره مرة أخرى ليعود.</div>':'')+'<button type="button" class="bra on" data-br="pick">اختر ملف الكتاب من جهازك</button>'+pick
+      +'<div class="brn">تختاره مرة واحدة، ثم لا تظهر هذه الشاشة.'+(app?'':' وإن كنت اخترته في التطبيق فافتح البرنامج من أيقونته.')+'</div></div>'; }
+  const retry=(el,t)=>{ el.innerHTML='<div class="brb">'+head+'<div class="brn">'+t+'</div><button type="button" class="bra on" data-br="again">أعد المحاولة</button>'+pick+'</div>'; };
   async function fill(el,s,a,ok){ css(); ok=ok||(()=>el.isConnected); el._br=[s,a,ok]; el.setAttribute('dir','rtl'); el.innerHTML='<div class="brn">جارٍ الفتح…</div>';
-    if(!CUR&&!(await file())){ if(ok()) empty(el); return 'none'; }
-    let C; try{ C=await load(n=>{ if(ok()) el.innerHTML='<div class="brn">يُقرأ الكتاب أول مرة ليُعرف موضع كل آية: '+AR(n)+'٪</div>'; }); }catch(e){ if(ok()) el.innerHTML='<div class="brb"><div class="brn">تعذّر فتح ملف الكتاب. اختره مرة أخرى.</div><button type="button" class="bra on" data-br="pick">اختر ملف الكتاب من جهازك</button>'+pick+'</div>'; API.err=String(e&&e.stack||e); return 'bad'; }
+    if(!CUR) try{ if(!(await file())){ if(ok()) empty(el); return 'none'; } }catch(e){ API.err=String(e&&e.stack||e); if(ok()) retry(el,'ملفك محفوظ، وتعذّر الوصول إليه الآن.'); return 'late'; }
+    const say=n=>{ if(ok()) el.innerHTML='<div class="brn">يُقرأ الكتاب أول مرة ليُعرف موضع كل آية: '+AR(n)+'٪</div>'; };
+    let C; try{ C=await load(say).catch(()=>{ reset(); return load(say); }); }catch(e){ API.err=String(e&&e.stack||e); reset(); if(ok()) retry(el,'تعذّر فتح ملف الكتاب الآن.'); return 'bad'; }
     if(!ok()) return ''; if(!C){ empty(el); return 'none'; }
-    const R=C.I.ok?region(C.I,C.pages,s,a):null, again='<button type="button" class="bra" data-br="pick">اختر ملفًا آخر</button>'+pick, sheet=p=>'<div class="brc brp" data-br="full" data-p="'+p+'"><canvas data-s="'+p+'"></canvas></div>';
+    const R=C.I.ok?region(C.I,C.pages,s,a):null, sheet=p=>'<div class="brc brp" data-br="full" data-p="'+p+'"><canvas data-s="'+p+'"></canvas></div>';
     // the printed page itself, with a gold line beside the ayah
     const sheets=async P=>{ const w=el.clientWidth||Math.min(innerWidth-32,760); for(const cv of el.querySelectorAll('canvas[data-s]')){ if(!ok()) return; const p=+cv.dataset.s, v=(await CUR.d.getPage(p+1)).getViewport({scale:1}); cv.parentNode.style.aspectRatio=v.width+'/'+v.height; try{ await paint(cv,p,null,w); }catch(e){ API.err=String(e&&e.stack||e); }
         for(const x of P) if(x.p===p&&!x.note){ const m=document.createElement('i'); m.className='brm'; m.style.cssText='bottom:auto;right:auto;left:'+Math.max(0,100*(x.r[0]-8)/v.width)+'%;width:3px;top:'+100*x.r[1]/v.height+'%;height:'+100*(x.r[3]-x.r[1])/v.height+'%'; cv.parentNode.append(m); } } };
-    if(!R||!R.pieces.some(x=>!x.note)){ el.innerHTML='<div class="brb"><div class="brh">'+NAME+'</div><div class="brn">'+(C.I.ok?'لم أجد موضع هذه الآية في ملفك.':'لم أستطع أن أقرأ أرقام الآيات في هذا الملف، فلعله صور بلا نص أو كتاب آخر.')+'</div>'+sheet(C.I.ok?near(C.I,s,a):0)+again+'</div>'; el._pieces=[]; await sheets([]); return 'miss'; }
+    if(!R||!R.pieces.some(x=>!x.note)){ el.innerHTML='<div class="brb">'+head+lost()+'<div class="brn">'+(C.I.ok?'أقرب صفحة إلى الآية:':'الصفحة تقديرية، فأرقام الآيات في هذا الملف لا تُقرأ. اضغطها لتكبيرها وتقليب ما حولها.')+'</div>'+sheet(C.I.ok?near(C.I,s,a):guess(C,s,a))+pick+'</div>'; el._pieces=[]; await sheets([]); return 'miss'; }
     const rk=riw(), mine=x=>x.note&&rk!=='hafs'?speaks(x.t,rk):0, M=R.pieces.filter(mine), T=R.pieces.filter(x=>!x.note), nm=riwName();
     const line=rk==='hafs'||!nm?'':M.length?'رواية '+esc(nm)+' هنا بمعنى آخر، وترجمتها في الحاشية المعلَّمة بخط ذهبي'+(M.every(x=>speaks(x.t,rk)===2)?' (في أحد الوجهين)':'')+'.':'';
-    el.innerHTML='<div class="brb"><div class="brh">'+NAME+'</div>'+lost()+(line?'<div class="brr">'+line+'</div>':'')+[...new Set(T.map(x=>x.p))].map(sheet).join('')
-      +'<div class="brn">الآية عند الخط الذهبي، وهي هنا مكبّرة بحواشيها:</div>'+R.pieces.map((x,i)=>'<div class="brc'+(x.note?' note':'')+(mine(x)?' mine':'')+'" data-br="full" data-p="'+x.p+'" style="aspect-ratio:'+(x.r[2]-x.r[0]).toFixed(1)+'/'+(x.r[3]-x.r[1]).toFixed(1)+'"><canvas data-i="'+i+'"></canvas></div>').join('')+'<button type="button" class="brx" data-br="pick">تغيير ملف الكتاب</button>'+pick+'</div>';
+    el.innerHTML='<div class="brb">'+head+lost()+(line?'<div class="brr">'+line+'</div>':'')+[...new Set(T.map(x=>x.p))].map(sheet).join('')
+      +'<div class="brn">الآية عند الخط الذهبي، وهي هنا مكبّرة بحواشيها:</div>'+R.pieces.map((x,i)=>'<div class="brc'+(x.note?' note':'')+(mine(x)?' mine':'')+'" data-br="full" data-p="'+x.p+'" style="aspect-ratio:'+(x.r[2]-x.r[0]).toFixed(1)+'/'+(x.r[3]-x.r[1]).toFixed(1)+'"><canvas data-i="'+i+'"></canvas></div>').join('')+pick+'</div>';
     el._pieces=R.pieces; await sheets(R.pieces); const w=el.clientWidth||Math.min(innerWidth-32,760); for(const cv of el.querySelectorAll('canvas[data-i]')){ if(!ok()) return ''; const x=R.pieces[+cv.dataset.i]; try{ const big=x.note?16:18; if(x.L&&x.L.length&&x.z*w/(x.r[2]-x.r[0])<big*0.78) await flow(cv,x,w,big); else await paint(cv,x.p,x.r,w); }catch(e){ API.err=String(e&&e.stack||e); } }
     return 'ok'; }
+  // where the ayah should stand in a file whose numbers can't be read: as far into the book as its page is into the mushaf
+  function guess(C,s,a){ let p=0; try{ p=MushafCtx.page()|0; }catch(e){} return Math.max(0,Math.min(C.n-1,Math.round(C.n*(p>0?p/604:gix(s,a)/N)))); }
   function near(I,s,a){ let g=gix(s,a); while(g>0&&!I.at[g]) g--; return I.at[g]?I.at[g][0]:0; }
 
   // the whole page, with the pages before and after it
@@ -165,11 +181,15 @@
     return W.open(Math.max(0,Math.min(CUR.n-1,p))); }
 
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-br]'); if(!b||b.closest('#brZ')) return; const k=b.dataset.br; if(k==='file') return; e.stopPropagation(); const el=box(b);
-    if(k==='pick'){ const f=el&&el.querySelector('input[data-br=file]'); if(f) f.click(); } else if(k==='full'&&CUR) full(+b.dataset.p,el&&el._pieces); },true);
+    if(k==='pick'){ const f=el&&el.querySelector('input[data-br=file]'); if(f) f.click(); } else if(k==='more'){ const v=el&&el.querySelector('.brv'); if(v) v.hidden=!v.hidden; } else if(k==='again'){ if(el){ reset(); fill(el,...el._br); } } else if(k==='full'&&CUR) full(+b.dataset.p,el&&el._pieces); },true);
   const box=n=>{ while(n&&!n._br) n=n.parentNode; return n; };
   document.addEventListener('change',async e=>{ const f=e.target; if(!f.dataset||f.dataset.br!=='file') return; e.stopPropagation(); const x=f.files&&f.files[0], el=box(f); f.value=''; if(!x||!el) return;
     const [s,a,ok]=el._br; el.innerHTML='<div class="brn">جارٍ حفظ الكتاب…</div>'; let k; try{ k=await take(x); }catch(err){ API.err=String(err); k=-2; }
     if(k<0){ empty(el); el.querySelector('.brn').insertAdjacentHTML('beforebegin','<div class="brr brw">'+(k===-1?'هذا الملف ليس بصيغة PDF، فاختر ملف الكتاب.':'تعذّرت قراءة الملف من الجهاز، فاختره مرة أخرى.')+'</div>'); return; } fill(el,s,a,ok); },true);
 
-  const API=window.Bridges={NAME,fill,take,load,full,has:async()=>!!(await file()),forget:async()=>{ CUR=NOW=null; await del(KEY); await del(IX); },_:{build,region,speaks,numbers,gix,N,flow,use:c=>CUR=c}};
+  const API=window.Bridges={NAME,fill,take,load,full,has:async()=>{ try{ return !!(await file()); }catch(e){ return true; } },forget:async()=>{ reset(); mem(HAD,null); await del(KEY); await del(IX); },_:{build,region,speaks,numbers,gix,N,flow,reset,use:c=>CUR=c}};
+  // «ملفات كتبي» knows the book among others picked at once, and keeps it as this one
+  const here=async()=>{ if(!(await load())) return; let k=null; try{ k=MushafCtx.ayahsOfPage(MushafCtx.page()).find(a=>a.s); }catch(e){} const R=k&&CUR.I.ok&&region(CUR.I,CUR.pages,k.s,k.a), P=R?R.pieces.filter(x=>!x.note):[]; full(P.length?P[0].p:k?CUR.I.ok?near(CUR.I,k.s,k.a):guess(CUR,k.s,k.a):0,R?R.pieces:[]); };
+  const tell=()=>{ if(window.MyBooks) MyBooks.register({id:'bridges',name:NAME,short:'ترجمة فاضل سليمان',mus:false,file:/bridges? .*(?:trans|qur)|ترجم.*فاضل|فاضل.*ترجم/,say:['bridgestranslation'],open:()=>here().catch(()=>{})}); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tell); else tell();
 })();
