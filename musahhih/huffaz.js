@@ -12,7 +12,7 @@ const NAME='مصحف الحفاظ', LAST=604, MB=()=>window.MyBooks, AR=n=>Strin
 const PUB=[{id:'1wK37Rhadi1AdqZ-aA7t7QxywMQAyJo18',a:1,b:21,pre:1,n:22},{id:'11x9fx76NE1pc9kOi5VyD-lgLSWulBWry',a:22,b:41,pre:0,n:20},{id:'1CO1YLYv0cuvs3zGUWZa3CLJAdvO-Ft3Z',a:42,b:61,pre:0,n:20}];
 // how that frame lays its pages out when it is FW wide (measured Dec 23): each PW x PH, one every STEP, M from the left
 const FW=832, M=16, PW=800, PH=1124, STEP=1140;
-let Z=null, V, S, C, NT, B, F, LN, SL=null, n=0, tok=0, big=false;
+let AYK='', Z=null, V, S, C, NT, B, F, LN, SL=null, n=0, tok=0, big=false;
 const FR=new Map(), CV=new Map();
 
 function css(){ if(document.getElementById('hzCss')) return; const s=document.createElement('style'); s.id='hzCss';
@@ -25,13 +25,18 @@ function build(){ if(Z) return; css(); const A=PT().arrow; Z=document.createElem
   Z.innerHTML='<div class="ptT">'+A(-1)+'<b></b>'+A(1)+'<button type="button" class="ptx" aria-label="إغلاق">✕</button></div><div class="hzl"></div><div class="ptv"><div class="hzs"><div class="hzw" hidden></div><div class="hzc"></div></div><div class="ptn" hidden></div></div><div class="ptF">'+A(-1)+'<span role="status"></span>'+A(1)+'</div>';
   document.body.append(Z); V=Z.querySelector('.ptv'); S=Z.querySelector('.hzs'); NT=Z.querySelector('.ptn'); B=Z.querySelector('.ptT b'); F=Z.querySelector('.ptF span'); LN=Z.querySelector('.hzl'); B.textContent=NAME;
   PT().swipe(V,{el:()=>S.hidden?NT:S,can:d=>has(n+d),go:(d,x)=>turn(d,x)});
-  Z.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('button'); if(!b){ if(e.target.closest('.hzc')) zoom(e); return; }
+  Z.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('button'); if(!b){ if(e.target.closest('.hzc')&&!touch(e)) zoom(e); return; }
     if(b.classList.contains('ptx')) Z.close(); else if(b.dataset.pt) turn(+b.dataset.pt,0); else if(b.dataset.hz==='pick') { if(mine()) MB().open('huffaz'); else MB().pick('huffaz'); } else if(b.dataset.hz==='pub') show(1); else if(b.dataset.hz==='re'){ FR.forEach((f,id)=>{ if(!f._ld){ f.remove(); FR.delete(id); } }); show(n); } });
   Z.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return; const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0; if(d&&!big){ e.preventDefault(); turn(d,0); } });
   MB().on(()=>{ if(Z.open){ wipe(); slide(); show(n); } });
-  Z.addEventListener('close',()=>{ ++tok; if(SL){ SL.remove(); SL=null; } FR.forEach(f=>f.remove()); FR.clear(); wipe(); });
+  Z.addEventListener('close',()=>{ ++tok; const g=document.getElementById('gbub'); if(g&&Z.contains(g)) document.body.append(g); if(SL){ SL.remove(); SL=null; } FR.forEach(f=>f.remove()); FR.clear(); wipe(); });
   if(window.ResizeObserver){ let w=0; new ResizeObserver(()=>{ if(Z.open&&V.clientWidth!==w){ w=V.clientWidth; size(); } }).observe(V); }
   addEventListener('resize',()=>{ if(Z.open){ wipe(); show(n); } }); addEventListener('online',()=>{ if(Z.open&&!NT.hidden) show(n); }); }
+// a touch on the mushaf's text in the publisher's page: the word under the finger, as in the program's own page
+let PL=null, PLP=0; const bx=()=>n>2?MB()._.HUF[n%2]:null;
+function touch(e){ const b=bx(), L=b&&X().lay&&X().lay(n); if(!L||!window.MushafPick||!S._f) return false; const r=S.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height; if(fx<b[0]-.01||fx>b[2]+.01||fy<b[1]||fy>b[3]) return false; const h=(b[3]-b[1])/L.length;
+  const ok=window.MushafPick(n,fy,e.clientX,e.clientY,false,{lines:L.map((_,i)=>[b[1]+i*h,b[1]+(i+1)*h]),frame:b,at:PL&&PLP===n?PL.hit(fx,fy):null},fx), g=document.getElementById('gbub'); if(ok&&g) Z.append(g); return ok; }
+function tie(){ const p=n, b=bx(); PL=null; S.querySelectorAll('.mbm').forEach(e=>e.remove()); if(!b||!MB().place) return; MB().place(p,b).then(x=>{ if(n===p){ PL=x; PLP=p; } }).catch(()=>{}); if(AYK) MB().mark(S,S.querySelector('.hzc'),p,b,AYK); }
 const mine=()=>MB().count('huffaz')>0, last=()=>mine()?MB().last('huffaz'):LAST, has=p=>p>=1&&p<=last();
 function turn(d,x){ if(!has(n+d)) return; const e=S.hidden?NT:S; PT().jump(V,e,d,x,()=>{ show(n+d); V.scrollTop=0; V.scrollLeft=V.scrollWidth; }); }
 function zoom(e){ const r=S.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height; big=!big; size(); const q=S.getBoundingClientRect(); if(big){ V.scrollLeft=fx*q.width-V.clientWidth/2; V.scrollTop=fy*q.height-V.clientHeight/2; } }
@@ -44,7 +49,7 @@ function show(p){ p=Math.max(1,Math.min(last(),p|0||1)); n=p; const my=++tok; tr
   F.textContent=surah(p)+'صفحة '+AR(p); if(SL) SL.set(p); PT().state(Z,{n:p,has}); if(own(p)) return fromFile(p,my); const q=PUB.find(q=>p>=q.a&&p<=q.b); return q?fromPub(q,p):none(p); }
 function stage(on){ S.hidden=!on; NT.hidden=on; }
 function none(p){ stage(false); LN.innerHTML=''; S._f=null;
-  NT.innerHTML=mine()?'هذه الصفحة ليست في ملفاتك.<br>'+pick('ملفات كتبي'):'نشر الناشر على موقعه الأجزاء الثلاثة الأولى وحدها. لتُفتح هذه الصفحة اختر ملفات المصحف من جهازك كلها مرة واحدة.<br>'+pick('اختر ملفات PDF')+'<br><button type="button" class="hzb" data-hz="pub">تصفّح الأجزاء الثلاثة</button>'; }
+  NT.innerHTML=mine()?'هذه الصفحة ليست في ملفاتك.':'نشر الناشر على موقعه الأجزاء الثلاثة الأولى وحدها. لتُفتح هذه الصفحة اختر ملفات المصحف من جهازك كلها مرة واحدة.<br>'+pick('اختر ملفات PDF')+'<br><button type="button" class="hzb" data-hz="pub">تصفّح الأجزاء الثلاثة</button>'; }
 
 // ---------- the publisher's own frame ----------
 function frame(q,i){ let f=FR.get(q.id); if(!f){ f=document.createElement('iframe'); f.title=NAME+'، من موقع الناشر'; f.referrerPolicy='no-referrer'; f.style.width=FW+'px'; f.addEventListener('load',()=>{ f._ld=1; soon(f,2600); }); f.src='https://drive.google.com/file/d/'+q.id+'/preview'; f.style.visibility='hidden'; FR.set(q.id,f); S.prepend(f); }
@@ -53,7 +58,7 @@ function frame(q,i){ let f=FR.get(q.id); if(!f){ f=document.createElement('ifram
 function soon(f,ms){ f._ok=0; clearTimeout(f._w); f._w=setTimeout(()=>{ f._ok=1; if(S._f!==f) return; if(f._late){ f._late=0; stage(true); size(); } wait(false); },ms); }
 function wait(on,t){ const w=S.querySelector('.hzw'); w.hidden=!on; if(on) w.textContent=t||'جارٍ فتح الصفحة…'; }
 function fromPub(q,p){ stage(true); wipeOn(); const i=p-q.a+q.pre; if(!navigator.onLine&&!(FR.get(q.id)||{})._ld){ stage(false); LN.innerHTML=''; NT.innerHTML='تحتاج هذه الصفحة إلى الإنترنت، أو إلى ملفاتك.<br>'+again(); S._f=null; return; }
-  const f=frame(q,i); FR.forEach(x=>x.style.visibility=x===f?'':'hidden'); S._f=f; S._i=i; size(); wait(!f._ok); LN.innerHTML='<span>من موقع الناشر، دار الحفاظ</span>'+pick('ملفات كتبي');
+  const f=frame(q,i); FR.forEach(x=>x.style.visibility=x===f?'':'hidden'); S._f=f; S._i=i; size(); wait(!f._ok); tie(); LN.innerHTML='<span>من موقع الناشر، دار الحفاظ</span>'+pick('ملفات كتبي');
   // nothing after 20 seconds: said, with a way on; if the frame comes after all, it is shown
   clearTimeout(f._t); f._late=0; if(!f._ld) f._t=setTimeout(()=>{ if(f._ld||S._f!==f||!Z.open) return; f._late=1; stage(false); NT.innerHTML='تعذّر فتح الصفحة من موقع الناشر.<br>'+again(); },20000);
   const nx=PUB[PUB.indexOf(q)+1]; if(nx&&p>=q.b-1) frame(nx,nx.pre); FR.forEach((x,id)=>{ if(id!==q.id&&!(nx&&id===nx.id)&&FR.size>2){ x.remove(); FR.delete(id); } }); }
@@ -69,7 +74,9 @@ async function fromFile(p,my){ stage(true); S._f=null; FR.forEach(f=>f.style.vis
   for(const d of [1,-1]) if(has(p+d)&&own(p+d)) draw(p+d); for(const [k,q] of [...CV]) if(Math.abs(k-p)>1){ CV.delete(k); q.then(x=>{ if(x&&x!==C) x.width=x.height=0; }).catch(()=>{}); } }
 
 function slide(){ if(SL){ SL.remove(); SL=null; } if(window.UI2&&UI2.slider) SL=UI2.slider({max:last(),value:n||1,parent:Z,label:k=>surah(k)+'صفحة '+AR(k),go:k=>show(k)}); }
-async function open(p){ build(); if(!p&&Z.open) p=n; if(!p) try{ p=X().page(); }catch(e){} if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } Z.classList.remove('tdrop'); Z.focus({preventScroll:true}); } big=false; stage(false); NT.textContent='';
+// his own files open in the reader of the library's mushafs (mushafs.js), where every word answers a touch and the ayah he came from is underlined; this window stays for the publisher's pages
+async function open(p,k,pub){ AYK=k||''; if(!pub){ let q=p||(Z&&Z.open?n:0); if(!q) try{ q=X().page(); }catch(e){} q=q||1; try{ await MB().ready(); }catch(e){} if(MB().placed('huffaz')&&window.MushafReader&&(own(q)||!PUB.some(x=>q>=x.a&&q<=x.b))){ const w=document.getElementById('wd'), was=w&&w.open; if(Z&&Z.open) Z.close(); if(was) w.close(); window.MushafReaderOnClose=()=>{ window.MushafReaderOnClose=null; if(was) try{ w.showModal(); }catch(e){} }; await window.MushafReader.ready(); if(await window.MushafReader.open('huffaz',NAME,()=>MB().open(),q,k)!==false) return true; window.MushafReaderOnClose=null; } }
+  build(); if(!p&&Z.open) p=n; if(!p) try{ p=X().page(); }catch(e){} if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } Z.classList.remove('tdrop'); Z.focus({preventScroll:true}); } big=false; stage(false); NT.textContent='';
   try{ await MB().ready(); }catch(e){} n=p||1; slide(); show(n); V.scrollTop=0; return true; }
 const API={NAME,open,show,_:{PUB,get n(){ return n; },get Z(){ return Z; }}};
 { const q=/[?&]huf=(\d+)/.exec(location.search); if(q){ const t=setInterval(()=>{ try{ if(!X().D()||!window.PageTurn||!window.OwnLib||!MB()) return; }catch(e){ return; } clearInterval(t); open(+q[1]); },300); } }   // a test address: ?huf=45

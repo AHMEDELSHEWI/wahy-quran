@@ -63,7 +63,7 @@ async function salah(v) { const d = dlg('A'), b = d.querySelector('.bd'), j = aw
   if (!j) { b.appendChild(el('div', 'small', 'تعذّر تحميل القائمة الآن. تأكد من الاتصال بالإنترنت.')); b.appendChild(btn('أعد المحاولة', () => salah(v))); return; }
   if (!v) rows(b, j.v.map((x, i) => [(i ? '<b>' + AR(i) + '</b>&ensp;' : '') + esc(x[1]), () => i ? salah(i) : sbook(0, 1)]), 1);
   else { const C = j.v[v][2]; rows(b, [['افتح المجلد من أوله', () => sbook(v, 1)]].concat(C.map(([n, p]) => [esc(n) + ' <span class="small">ص ' + AR(p) + '</span>', () => sbook(v, p)])), C.length > 11 ? 2 : 1); }
-  d.scrollTop = b.scrollTop = 0; }
+  d.scrollTop = b.scrollTop = 0; try { if (!d.open) d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
 
 /* مختصر واحد ومصدره */
 function card(w, i) { const c = J[w].c[i], d = el('div', 'lgc', '<div class="lgh">' + tx(c[0]) + '</div>' + (c[1] ? '<div class="lgt">' + tx(c[1]) + '</div>' : ''));
