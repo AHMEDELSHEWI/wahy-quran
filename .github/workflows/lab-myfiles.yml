@@ -11,7 +11,7 @@ jobs:
         with: { node-version: 22 }
       - run: |
           set +e
-          cd lab; npm init -y >/dev/null; npm i --no-audit --no-fund playwright-core >/dev/null; mkdir -p out; (cd .. && git fetch -q --depth 1 origin main && git worktree add -q old FETCH_HEAD); (timeout 400 node t8.mjs > out/log8.txt 2>&1); timeout 330 node t7.mjs > out/log.txt 2>&1; true
+          cd lab; npm init -y >/dev/null; npm i --no-audit --no-fund playwright-core >/dev/null; mkdir -p out; (cd .. && git fetch -q --depth 1 origin main && git worktree add -q old FETCH_HEAD); (timeout 400 node t8.mjs > out/log8.txt 2>&1); true
       - run: |
           git worktree remove --force old; rm -rf lab/f lab/node_modules; git config user.name lab; git config user.email noreply@anthropic.com
           git checkout --orphan lab-out; git reset -q; git add -f lab/out; git commit -qm "out ${{ github.sha }}"; git push -qf origin lab-out
