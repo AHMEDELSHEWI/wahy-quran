@@ -1,0 +1,11 @@
+######## again2 1s
+>> wrong twice fix 0 red {"67:4":"3 tajweed ررَ>ببَ, 3 letter تَ>هُ, 3 letter ي>مُ, 3 letter نِ>ۥۥ"} FB [29.7,47.4] truth [23.9,35.1] sheikh said []
+>> two words fix 0 red {"67:4":"3 letter كَ>قَ, 3 tajweed ررَ>ببَ, 3 letter تَ>هُ, 3 letter ي>مُ, 3 letter نِ>ۥۥ, 7 letter خَ>ببَ, 7 tajweed اا>هُ, 7 letter سِ>مُ, 7 letter ءَ>ۥۥُ"} FB [85.9,95.2] truth [81.2,85.4] sheikh said []
+>> wrong twice fix 1 red {"67:4":"3 letter كَ>رَ, 3 tajweed ررَ>ببَ, 3 letter تَ>هُ, 3 letter ي>مُ, 3 letter نِ>ۥۥ"} FB [132.2,143.6,153.3] truth [127.5,138.8] sheikh said ["149799 right 67:4 3","149799 sound  "]
+>> two words fix 1 red {"67:4":"3 letter كَ>رَ, 3 tajweed ررَ>ببَ, 3 letter تَ>هُ, 3 letter ي>مُ, 3 letter نِ>ۥۥ, 7 letter خَ>هُ, 7 tajweed اا>مُ, 7 letter سِ>ۥۥ, 7 letter ءَ>مُ"} FB [194.4,203.3] truth [190.2,194.5] sheikh said ["201551 right 67:4 3","201551 sound  ","215151 right 67:4 7","215151 sound  "]
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2106:195)
+    at async enginePull (<anonymous>:2111:13)
+    at async autoModel0 (<anonymous>:2565:206)
+    at async autoModel (<anonymous>:2560:34)
+END 229s
