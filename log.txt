@@ -1,0 +1,64 @@
+susi-412x915 ok   riwaya and view "susi imgvec"
+susi-412x915 ok   fits: clean result "fits"
+susi-412x915 ok   fits: picker "fits"
+susi-412x915 ok   opens at the ayah he chose "سورة الكهف، الآية ٥٥"
+susi-412x915 ok   fits: a word touched "fits"
+susi-412x915 ok   one mistake, his "[{\"id\":\"susi|18:56:3\",\"s\":18,\"a\":56,\"w\":3,\"r\":\"susi\",\"b\":0,\"h\":[[1798795223742.4656,1,1]],\"first\":1798795223742.4656,\"me\":1,\"lv\":1,\"kind\":\"mine\",\"d\":\"\",\"t\":\"\",\"word\":\"إِلَّا\",\"last\":1798795225514,\"eng\":53}]"
+susi-412x915 ok   kind madd 
+susi-412x915 ok   taken off: one left 
+susi-412x915 ok   fits: card of his mark "fits"
+susi-412x915 ok   two in the result "{\"MODE\":\"now\",\"VIEW\":\"card\",\"F\":\"\",\"POS\":0,\"PG\":0,\"n\":2,\"cards\":7}"
+susi-412x915 ok   the percentage follows "٩٨٪"
+susi-412x915 ok   fits: kind on the card "fits"
+susi-412x915 ok   taken off on the card 
+susi-412x915 ok   undone 
+susi-412x915 ok   fits: list "fits"
+susi-412x915 ok   judged again: both stay 
+susi-412x915 ok   fits: card of the program "fits"
+susi-412x915 ok   fits: picker from a card "fits"
+susi-412x915 ok   a word counted already is not counted twice 
+susi-412x915 ok   shows it 
+susi-412x915 ok   fits: card in doubt "fits"
+susi-412x915 ok   in doubt, settled by him 6
+susi-412x915 ok   fits: after it "fits"
+susi-412x915 ok   undone: in doubt again 
+susi-412x915 ok   in «السابقة» too 
+susi-412x915 ok   fits: old card "fits"
+susi-412x915 ok   bubble "fits"
+susi-412x915 ok   marked from the page ["18:54",3]
+susi-412x915 ok   bubble still whole "fits"
+susi-412x915 ok   coloured on the page 
+susi-412x915 ok   a touch on it opens its card "{\"MODE\":\"old\",\"VIEW\":\"card\",\"F\":\"\",\"POS\":0,\"PG\":0,\"n\":6,\"cards\":0}"
+susi-412x915 ok   kept after closing and opening 
+susi-412x915 ok   no mark of this recitation left over 
+susi-412x915 ok   from the panel 
+susi-412x915 ok   and off 
+susi-412x915 ok   fits: long ayah, first part "fits"
+susi-412x915 ok   every word of it can be touched [2,128]
+susi-412x915 hidden true
+susi-412x915 ok   over hidden text 
+susi-412x915 ok   from nothing: his marks too 
+susi-412x915 ok   and back 
+susi-412x915 FAILED 0
+susi-412x915 WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
+WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
+  ok   warsh edition shown ["imgriw",1564]
+  ok   warsh bubble has the place "[true,\"18:57\",true]"
+  ok   warsh kept under its riwaya ["warsh|18:57:17"]
+  ok   qalun edition shown ["imgriw",3144]
+  ok   qalun bubble has the place "[true,\"18:57\",true]"
+  ok   qalun kept under its riwaya ["qalun|18:57:17"]
+no such name hamza_khalaf hafs
+no such name khalaf hafs
+  ok   shuba edition shown ["imgriw",1581]
+  ok   shuba bubble has the place "[true,\"18:57\",true]"
+  ok   shuba kept under its riwaya ["shuba|18:57:17"]
+FAILED 0
