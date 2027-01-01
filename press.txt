@@ -1,0 +1,47 @@
+word > [button] اسمع الكلمة وحدها :: NOTHING
+word > [button] إغلاق :: -> closed to page
+word > [button] الآية السابقة ١٥٨ :: -> wd
+word > [button] الكلمة السابقة يَنظُرُونَ :: -> wd
+word > [button] الكلمة التالية أَن :: -> wd
+word > [button] الآية التالية ١٦٠ :: -> wd
+word > [button] الآية معلَّمة، اضغط لإزالة العلامة :: -> wd
+word > [button] أضف ملاحظة :: -> wd
+word > [button] استمع من هنا :: -> adwListen
+word > [button] مشاركة الآية :: -> opened shrD
+word > [button] اسأل عن الآية :: -> opened adwSrch
+word > [button] وقفات وتدبر :: -> opened tdbD
+word > [button] خطة حفظ السورة :: -> fwPlan
+word > [button] ذهبي :: -> wd
+word > [button] أخضر ::
+word > [button] أزرق ::
+word > [button] أحمر ::
+word > [button] بنفسجي ::
+word > [button] معنى الكلمة وأحكامها ::
+word > [button] الإعراب والصرف :: -> wd
+word > [button] القراءات والشاطبية ::
+word > [button] الوقف والابتداء :: -> wd
+word > [button] المتشابهات (٥) :: -> wd
+word > [button] التفسير :: -> wd
+word > [button] التدبر :: -> wd
+word > [button] الأداء والدروس :: -> wd
+word > [summary] كلمات هذه الآية التي شرحتها الكتب :: -> wd
+word > [a] ▶ اسمع «باب المد والقصر» بصوت أحمد الشاف :: [link https://www.youtube.com/watch?v=GR3fpYzxxZg&t=1913s]
+word > [button] عندك التسجيل كاملًا؟ اختره من جهازك :: [file chooser]
+word > [a] ▶ اسمع «باب الهمز المفرد» بصوت أحمد الشا :: [link https://www.youtube.com/watch?v=GR3fpYzxxZg&t=2472s]
+wird > [button] إغلاق :: -> closed to page
+wird > [button] الأوراد ::
+wird > [button] الحصاد :: -> hmD
+wird > [button] الأوسمة :: -> hmD
+wird > [button] طلابي وأسرتي :: -> hmD
+wird > [summary] وِرد اليوم :: -> hmD
+wird > [button] ختمة التلاوة رقم ٢ من ٢٠: برواية ورش عن  :: «ختمة التلاوة رقم ٢ من ٢٠: برواية ورش عن نافع: بقيت من وِردك اليوم ١٤ صفحة: من صفحة ١٢١ إلى ١٣٤ برواية ورش.» -> closed to page
+wird > [button] ابدأ التلاوة :: «تابع ختمة التلاوة رقم ٢ من ٢٠: برواية ورش عن نافع من صفحة ١٥٠.» -> closed to page
+wird > [button] تعديل أو إلغاء :: -> hmD
+wird > [button] سورة الملك كل ليلة ٠٪ بقيت ٣ صفحات: من ص :: «سورة الملك كل ليلة: بقيت من وِردك اليوم ٣ صفحات: من صفحة ٥٦٢ إلى ٥٦٤ برواية حفص.» -> closed to page
+wird > [button] ابدأ التلاوة :: «وِردك يبدأ من هنا: سورة الملك، الآية ١.» -> closed to page
+wird > [button] تعديل أو إلغاء :: -> hmD
+wird > [button] التالية :: -> hmD
+wird > [summary] خطط جاهزة :: -> hmD
+wird > [summary] ختمات القراءات :: -> hmD
+wird > [summary] أورادي :: -> hmD
+wird > [summary] تنبيهات الوِرد :: -> hmD

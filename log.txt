@@ -1,0 +1,33 @@
+S001 word  ## SCROLL wd +667
+S002 wird
+! word > [button] اسمع الكلمة وحدها :: NOTHING
+S003 word > الآية السابقة ١٥٨  ## SCROLL wd +394
+S004 word > الكلمة السابقة يَنظُرُون  ## SCROLL wd +1066
+S005 word > الكلمة التالية أَن  ## SCROLL wd +779
+S006 word > الآية التالية ١٦٠  ## SCROLL wd +793
+S007 word > الآية معلَّمة، اضغط لإزا  ## SCROLL wd +694
+S008 word > أضف ملاحظة  ## SCROLL wd +916
+S009 word > استمع من هنا
+S010 word > مشاركة الآية
+S011 word > اسأل عن الآية
+S012 word > وقفات وتدبر  ## CUT هَلۡ يَنظُرُونَ إِلَّآ أَن تَ <DIV
+S013 word > خطة حفظ السورة
+S014 word > ذهبي  ## SCROLL wd +744
+S015 word > الإعراب والصرف  ## SCROLL wd +385 ; LATIN المصدر: المدونة القرآنية العربية، corpus.quran.com
+S016 word > الوقف والابتداء  ## SCROLL wd +206
+S017 word > المتشابهات (٥)  ## SCROLL wd +1834
+S018 word > التفسير  ## SCROLL wd +1289
+S019 word > التدبر  ## SCROLL wd +1069
+S020 word > كلمات هذه الآية التي شرح  ## SCROLL wd +1052 ; LAP ««إِلَّآ» — سورة الأنع» «القراءات والشاطبية» <wl
+S021 wird > الحصاد
+S022 wird > الأوسمة
+S023 wird > طلابي وأسرتي
+S024 wird > وِرد اليوم
+S025 wird > تعديل أو إلغاء  ## NUM ٥ صفحة
+S026 wird > تعديل أو إلغاء
+S027 wird > التالية  ## SCROLL hmD +5
+S028 wird > خطط جاهزة
+S029 wird > ختمات القراءات
+S030 wird > أورادي
+S031 wird > تنبيهات الوِرد  ## SCROLL hmD +24 ; CUT ختمة التلاوة رقم ٢ من ٢٠: بروا <LABEL ; SMALL 69x23 تطبيق أندرويد
+pressed 47, states 31, left in the line 0
