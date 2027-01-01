@@ -1,0 +1,7 @@
+ok   360x740 p200 {"rest":{"d":16,"gap":1.5,"line":51,"hit":"pRange","below":42},"bars":{"d":16,"gap":1.5,"line":51,"hit":"pRange","below":42}}
+ok   360x740 p302 {"rest":{"d":16,"gap":1.5,"line":51,"hit":"pRange","below":42},"bars":{"d":16,"gap":1.5,"line":51,"hit":"pRange","below":42}}
+ok   360x740 p604 {"rest":{"d":16,"gap":1.5,"line":51,"hit":"pRange","below":42},"bars":{"d":16,"gap":1.5,"line":51,"hit":"pRange","below":42}}
+ok   one size on every page [16]
+errors: none
+FAILED: 0
+exit 0
