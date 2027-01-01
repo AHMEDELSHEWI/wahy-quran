@@ -1,0 +1,37 @@
+/tmp/f.pdf: 1 file pushed, 0 skipped. 27.4 MB/s (58484517 bytes in 2.039s)
+/tmp/f.pdf: 1 file pushed, 0 skipped. 26.6 MB/s (100875393 bytes in 3.616s)
+/tmp/f.pdf: 1 file pushed, 0 skipped. 63.5 MB/s (132916863 bytes in 1.997s)
+/tmp/f.pdf: 1 file pushed, 0 skipped. 43.5 MB/s (15679785 bytes in 0.344s)
+44s Performing Streamed Install
+Success
+70s   ok   the app keeps files 
+86s press [ 885.9687724113464, 1575.4843368530273, 'اختر الملفات كلها' ] top 128
+105s chosen 4 of 4
+125s   ok   kept {"n":4,"now":0,"o":[["bridges","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":true}
+125s 15 s total 300764
+-rw------- 1 u0_a234 u0_a234  15679785 2027-01-01 22:20 mb_3af_3amydk3rjscmvhe.bin
+-rw------- 1 u0_a234 u0_a234 132916863 2027-01-01 22:20 mb_3af_3amydk3ry9r1zco.bin
+-rw------- 1 u0_a234 u0_a234 100875393 2027-01-01 22:20 mb_3af_3amydk3sjnqiq02.bin
+-rw------- 1 u0_a234 u0_a234  58484517 2027-01-01 22:20 mb_3af_3amydk3v1zol2d9.bin
+
+125s   ok   nothing in the web store 
+149s   ok   after a stop at once {"n":4,"now":0,"o":[["bridges","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":true}
+149s 85 85
+159s asks {
+  sheet: 'مصحف وترجمة / ياسر بيومي (١٢) / القراءات (١٢) / اسم الملف: / مصحف الحفاظ / في ضبط وتوجيه فواصل الآي ومتشابه الألفاظ، لرمضان عيد مشاهرة، دار الحفاظ. / في ملف واحد أو ملفات متفرقة، وما كان عندك منه يكفي. / اختر ملفاته / أضف ملفات / ما اخترته من قبل',
+  br: 'miss',
+  brText: 'ترجمة فاضل سليمان للقراءات العشر / ⋮ / الصفحة تقديرية، فأرقام الآيات في هذا الملف لا تُقرأ. اضغطها لتكبيرها وتقليب ما حو'
+}
+230s   ok   after a restart of the phone {"n":4,"now":0,"o":[["bridges","Bridges_Tran",15679785,1,"%PDF-5"],["own:by-mawsua2","02 – موسوعة ",132916863,1,"%PDF-5"],["own:by-wujuh","كتاب_تفسير_ا",100875393,1,"%PDF-5"],["own:by-takrar","المصحف المُف",58484517,1,"%PDF-5"]],"br":true}
+Warning: Activity not started, its current task has been brought to the front
+234s Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=musahhih://open/... }
+Failed to write while dumping service activity: Broken pipe
+237s   ok   the link opens the app 
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+239s   ok   deleted from the phone too total 170956
+-rw------- 1 u0_a234 u0_a234  15679785 2027-01-01 22:20 mb_3af_3amydk3rjscmvhe.bin
+-rw------- 1 u0_a234 u0_a234 100875393 2027-01-01 22:20 mb_3af_3amydk3sjnqiq02.bin
+-rw------- 1 u0_a234 u0_a234  58484517 2027-01-01 22:20 mb_3af_3amydk3v1zol2d9.bin
+
+239s crashes none
+239s FAILED: 0
