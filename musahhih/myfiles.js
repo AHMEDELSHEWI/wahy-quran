@@ -59,9 +59,11 @@ const mus=id=>{ const b=BK.get(id); return b?b.mus:!OTH(id); }, gk=f=>f.n<=40?f.
 const OT='own:my-', OTH=id=>String(id).startsWith(OT);
 function other(f){ const raw=dec(f.name).replace(/(?:\.pdf)+$/i,'').replace(/^emailing\s+/i,'').replace(/^qura+n?\d+[_\s-]*/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim(); let t=raw.replace(/(?:ال)?(?:جزء|مجلد|ملف|قسم)(?:\s|$)/g,' '); for(const [w] of ORD) t=t.split(w).join(' '); t=t.replace(/[\d٠-٩]+/g,' ').replace(/[()\[\]\-–—.,،+]+/g,' ').replace(/\s+(?:ال|و|ج|من)(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
   if((t.match(/[\u0621-\u064Aa-z]/gi)||[]).length<4) t=raw||'كتاب بلا اسم'; let h=5381; for(const c of plain(t)) h=(h*33^c.charCodeAt(0))>>>0; f.book=OT+h.toString(36); f.bt=t.slice(0,70); }
+// what a site or a tool added to the file's name is no part of the book's (shown only; the book's id keeps the name as it is)
+const clean=t=>{ const c=String(t||'').replace(/(?:www\.?\s*)?noor[\s.-]*book(?:[\s.-]*com)?/gi,' ').replace(/\b(?:unlocked|compressed|merged|final|copy)\b/gi,' ').replace(/\s+/g,' ').replace(/^[\s\-–—.,،]+|[\s\-–—.,،]+$/g,''); return (c.match(/[\u0621-\u064Aa-z]/gi)||[]).length<4?String(t||''):c; };
 const cut=(t,n)=>t.length>n?t.slice(0,n+1).replace(/\s+\S*$/,'')+'…':t;
 // the books of that kind that his list holds are told to the program, so that the ayah's page opens in them too
-function known2(){ for(const f of L||[]) if(OTH(f.book)){ const b=BK.get(f.book), m=of(f.book).some(g=>g.off!=null); if(!b) register({id:f.book,name:f.bt||f.name,short:cut(f.bt||f.name,44),mus:m,other:1,open:()=>openAt(f.book,f.bt||f.name)}); else b.mus=m; if(window.Bayoumi&&Bayoumi.add) Bayoumi.add({id:f.book,s:cut(f.bt||f.name,26),t:f.bt||f.name,mus:m?1:0,g:'كتبي'}); } }
+function known2(){ for(const f of L||[]) if(OTH(f.book)){ const b=BK.get(f.book), m=of(f.book).some(g=>g.off!=null); if(!b) register({id:f.book,name:clean(f.bt||f.name),short:cut(clean(f.bt||f.name),44),mus:m,other:1,open:()=>openAt(f.book,clean(f.bt||f.name))}); else b.mus=m; if(window.Bayoumi&&Bayoumi.add) Bayoumi.add({id:f.book,s:cut(clean(f.bt||f.name),26),t:clean(f.bt||f.name),mus:m?1:0,g:'كتبي'}); } }
 
 // ---------- pdf.js: one worker for all the files ----------
 const PJ=new URL('pdfjs/'+(Promise.withResolvers&&URL.parse?'':'legacy/'),document.baseURI).href, PV='?v=1';   // (an older Android engine gets the build made for it)
@@ -81,7 +83,7 @@ function render(f,i,w){ const q=line.catch(()=>{}).then(async()=>{ const g=await
 // ---------- the list ----------
 let L=null, RD=null, LOST=0, BADS=0; const SUB=new Set(), tell=()=>SUB.forEach(f=>{ try{ f(); }catch(e){} });
 // LOST: the list could not be read, so nothing is written over it and it is read again at the next chance. BADS: it could not be saved
-const ready=()=>RD||(RD=(lib().read||lib().get)(LIST).then(x=>{ const had=L||[], x0=x||[]; LOST=0; L=x0.concat(had.filter(f=>!x0.some(g=>g.k===f.k))); const redo=L.filter(anew).length; known2(); if(stale().length) setTimeout(()=>calmly(),12000); const old='h:huffaz'; return lib().get(old).then(async o=>{ if(redo||had.length) await keep(); if(o&&o.files){ for(const f of o.files) try{ await store({name:f.name,size:f.size,n:f.n,book:'huffaz',off:f.off,by:'you',key:''},f.blob); }catch(e){} await lib().del(old); } }).catch(()=>{}); }).catch(()=>{ LOST=1; L=L||[]; RD=null; }));
+const ready=()=>RD||(RD=(lib().read||lib().get)(LIST).then(x=>{ const had=L||[], x0=x||[]; LOST=0; L=x0.concat(had.filter(f=>!x0.some(g=>g.k===f.k))); const redo=L.filter(anew).length; known2(); if(stale().length) setTimeout(()=>calmly(),12000); setTimeout(shelf,0); const old='h:huffaz'; return lib().get(old).then(async o=>{ if(redo||had.length) await keep(); if(o&&o.files){ for(const f of o.files) try{ await store({name:f.name,size:f.size,n:f.n,book:'huffaz',off:f.off,by:'you',key:''},f.blob); }catch(e){} await lib().del(old); } }).catch(()=>{}); }).catch(()=>{ LOST=1; L=L||[]; RD=null; }));
 const save=()=>LOST?Promise.reject(new Error('list')):lib().put(LIST,L.filter(f=>!NOW.has(f.k))), keep=()=>save().then(()=>{ BADS=0; },()=>{ BADS=1; });
 // a file kept by an older version (f.v): what its size and its count of leaves say is put right at once, and then it is opened and looked at again, once, by itself (relook)
 const VER=3, stale=()=>(L||[]).filter(f=>(f.v||0)<VER);
@@ -230,8 +232,7 @@ async function act(a,v){ if(!a) return; if(a==='x') return Z.close(); if(a==='st
   if(a==='wt'){ WT=v; return draw(); } if(a==='for') return pick(v); if(a==='need'){ PRV=TAB; TAB='!'; return draw(); }
   if(a==='again') return openSheet(FOR); if(a==='keep'){ await keep(); return draw(); } if(a==='every'){ PRV=TAB; TAB='*'; PGI=0; return draw(); } if(a==='pgi'){ PGI+=+v; return draw(); }
   if(a==='pgb'){ PGB+=+v; return draw(); } if(a==='opn'){ const f=L.find(x=>x.k===v); if(f){ LEAD.set(f.book,f.k); Z.close(); BK.get(f.book).open(); } return; } 
-  if(a==='go'){ if(!mus(v)&&v!==SAL&&of(v).length>1){ PRV=TAB; TAB='>'+v; PGI=0; return draw(); } Z.close(); const b=BK.get(v); if(atSura(v,hereKey())) return; { const p=hereP(), q=p>0&&of(v).some(f=>f.off!=null)&&!find(v,p)?near(v,p):0; if(q) return window.openTibyan(v,q); }   /* what he has is enough: a page he lacks opens the nearest one he has */
-    return b.open(); }
+  if(a==='go'){ if(!mus(v)&&v!==SAL&&of(v).length>1){ PRV=TAB; TAB='>'+v; PGI=0; return draw(); } Z.close(); return go(v); }
   if(a==='ed'){ const f=L.find(x=>x.k===v); if(f) editF(f); return; }
   if(!ED) return; const f=ED.f;
   if(a==='leaf'){ const i=ED.i+(+v); if(i>=1&&i<=f.n){ hold(); ED.i=i; ED.say=''; ED.none=0; draw(); } return; } if(a==='book'){ ED.book=v; ED.ask=0; ED.say=''; return draw(); }
@@ -257,6 +258,25 @@ if(window.Bayoumi){ const SH={'by-mawsua1':'موسوعة المتشابهات ١
     if(o){ Object.assign(o,{known:x.known}); continue; }
     register(Object.assign(x,{id:b.id,say:b.part||b.g?[]:[ph],file:s=>w.some(a=>a.every(k=>s.includes(k.replace(/_/g,' '))))&&(!b.part||(b.part===2?vol[0].test(s):!vol[0].test(s))),open:()=>b.mus?openAt(b.id,b.t):window.LibOpen(b.id,b.t,b.g||Bayoumi.title)})); }
   SUB.add(()=>Bayoumi.look()); }
+// a book of his opened from anywhere: at the surah's chapter or the ayah's page where it is tied to them, else as it is. What he has is enough: a page he lacks opens the nearest one he has
+function go(v){ const b=BK.get(v); if(!b) return; if(atSura(v,hereKey())) return; const p=hereP(), q=p>0&&of(v).some(f=>f.off!=null)&&!find(v,p)?near(v,p):0; if(q) return window.openTibyan(v,q); return b.open(); }
+// ---------- his books in the library itself (his words, Jan 1 2027: «ليه ماتبقاش موجودة اوتوماتيك من غير الصفحة دي») ----------
+// «القراءات والكتب» reads two lists, #damra and #kutub: every book he has stands there in the group of its own subject, before the others, and leaves with its file.
+// A book that the lists name already is moved to its place; one they do not know is added.
+const QM='مصاحف القراءات العشر والأربع عشرة', MT='الشاطبية وكتب القراءات › المتون والجمع', SHR='الشاطبية وكتب القراءات › الشروح والأصول', OB='كتب أخرى';
+function shelfOf(id){ const t=tidy(BK.get(id).name), by=id.startsWith('own:by-'); if(by) return ['kutub',window.Bayoumi.NOWG]; if(of(id).some(f=>f.off!=null)&&/قراءات|قراءه|روايه|ورش|قالون|شعبه|حمزه|كسائي/.test(t)) return ['damra',QM];
+  if(/متشابه|تكرار/.test(t)) return ['kutub','كتب المتشابهات']; if(/غريب|معاني كلمات|كلمات القران/.test(t)) return ['kutub','كتب غريب القرآن (معاني الكلمات)'];
+  if(!/شرح|شروح|تسهيل/.test(t)&&/(?:^| )(?:متن|متون|رموز|نظم|منظومه|ربح المريد|(?:ال)?جمع)(?: |$)/.test(t)) return ['kutub',MT];
+  return ['kutub',/شاطبي|قراءات|قراءه|حرز الاماني|(?:^| )(?:ال)?دره(?: |$)|طيبه|مزهر|شعله/.test(t)?SHR:OB]; }
+function shelf(){ const S={damra:document.getElementById('damra'),kutub:document.getElementById('kutub')}; if(!S.damra||!S.kutub||!L) return 0;
+  for(const s of [S.damra,S.kutub]){ for(const o of [...s.querySelectorAll('option[data-mb]')]){ if(o._hm){ delete o.dataset.mb; o.dataset.g=o._hm; o.textContent=o.dataset.t; o._hm=null; } else o.remove(); } }
+  for(const s of [S.damra,S.kutub]) for(const g of [...s.children]) if(g._ord){ g.append(...g._ord); g._ord=null; }
+  const group=(s,lb)=>{ let g=[...s.children].find(x=>x.tagName==='OPTGROUP'&&x.label===lb); if(!g){ g=document.createElement('optgroup'); g.label=lb; const a=lb===MT&&[...s.children].find(x=>x.label===SHR); if(a) a.after(g); else s.insertBefore(g,s.querySelector(':scope>option[value=__mgr]')); } return g; }, P=new Map(); let c=0;
+  for(const id of books()){ if(id==='huffaz'||!OWNB(id)) continue; const [w,lb]=shelfOf(id), g=group(S[w],lb); let o=[...S.kutub.options,...S.damra.options].find(x=>x.value===id); if(o){ o._hm=o.dataset.g; const h=o.parentNode; if(h!==g&&!h._ord) h._ord=[...h.children]; } else { o=document.createElement('option'); o.value=id; o.dataset.t=BK.get(id).name; }
+    o.dataset.mb='1'; o.dataset.g=lb; o.textContent=o.dataset.t; const at=P.get(g); if(at) at.after(o); else g.prepend(o); P.set(g,o); c++; }
+  for(const g of [...S.kutub.children]) if(g.tagName==='OPTGROUP'&&!g.children.length&&(g.label===MT||g.label===OB)) g.remove(); if(window.LibMark) LibMark(); return c; }
+const OWNB=id=>id.startsWith('own:');   // (a book that the library opens from its public copy has its place there already)
+SUB.add(shelf);
 // a mushaf opens at the ayah's page when the pages of one of his files are known (or he has none: the live copy); else his file opens as it is
 function openAt(id,t){ return !of(id).length||of(id).some(f=>f.off!=null)?window.openTibyan(id):window.LibOpen(id,t,window.Bayoumi?Bayoumi.title:''); }
 const LEAD=new Map(), lead=id=>{ const F=of(id); return F.find(f=>f.k===LEAD.get(id))||F.find(f=>f.off!=null)||F[0]; };   // LEAD: the file he chose of a book in several files
@@ -284,5 +304,5 @@ async function mark(host,el,p,b,k){ host.querySelectorAll('.mbm').forEach(e=>e.r
 // the nearest page of the book that he has
 const near=(id,p)=>{ for(let d=1;d<604;d++) for(const q of [p+d,p-d]) if(q>=1&&q<=604&&find(id,q)) return q; return 0; };
 const bySize=async n=>{ if(!L) await ready(); const f=L.find(f=>f.size===n&&sized(n)); return f?blob(f):null; };
-const API={register,sura,atSura,box:boxOf,place,mark,near,bySize,placed:id=>of(id).some(f=>f.off!=null),alias,aliases,ready,find,last,count:id=>of(id).length,files:id=>mus(id)?[]:of(id).sort((a,b)=>a.name.localeCompare(b.name,'ar',{numeric:true})).map(f=>({k:f.k,name:f.name,size:f.size,on:f===lead(id)})),choose:(id,k)=>{ LEAD.set(id,k); },doc,canvas:async(id,p,w)=>{ await ready(); const h=find(id,p); return h?render(h.f,h.i,w):null; },open:openSheet,pick,take,on:f=>{ SUB.add(f); },_:{HUF,known2,part,tidy,byName,look,get list(){ return L; },get Z(){ return Z; },draw:()=>draw(),store,drop,JZ,NOW}};
+const API={shelf,go,clean,register,sura,atSura,box:boxOf,place,mark,near,bySize,placed:id=>of(id).some(f=>f.off!=null),alias,aliases,ready,find,last,count:id=>of(id).length,files:id=>mus(id)?[]:of(id).sort((a,b)=>a.name.localeCompare(b.name,'ar',{numeric:true})).map(f=>({k:f.k,name:f.name,size:f.size,on:f===lead(id)})),choose:(id,k)=>{ LEAD.set(id,k); },doc,canvas:async(id,p,w)=>{ await ready(); const h=find(id,p); return h?render(h.f,h.i,w):null; },open:openSheet,pick,take,on:f=>{ SUB.add(f); },_:{HUF,known2,part,tidy,byName,look,get list(){ return L; },get Z(){ return Z; },draw:()=>draw(),store,drop,JZ,NOW}};
 return API; })();

@@ -555,10 +555,10 @@ window.QISAS=(()=>{ let p; const get=()=>p||(p=new Promise((ok,no)=>{ const s=do
   const g=document.querySelector('#toolsD .tgrid'), b=document.createElement('button'); b.type='button'; b.id='qsBtn'; b.textContent='قصص القرآن وخرائطه'; b.onclick=()=>{ if(window.MushafCtx&&MushafCtx.ayat&&MushafCtx.ayat()) get().then(q=>q.open(),()=>Say('تعذّر التحميل، فتأكد من الاتصال ثم أعد المحاولة.')); }; if(g) g.append(b);
   const m=/[?&]qisas=([^&]*)/.exec(location.search); if(m){ const t=setInterval(()=>{ if(!window.MushafCtx||!MushafCtx.ayat||!MushafCtx.ayat()||!MushafCtx.ayat().length||!window.Adawat) return; clearInterval(t); const [k,i]=m[1].split(':'); setTimeout(()=>get().then(q=>q.open(k,i?+i:null)),600); },200); }
   return get; })();</script>
-<script src="pageturn.js?v=15"></script><script src="mushafs.js?v=48"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=5"></script>
+<script src="pageturn.js?v=15"></script><script src="mushafs.js?v=48"></script><script src="ulama.js?v=5"></script><script src="bayoumi.js?v=6"></script>
 <script src="mutashabih.js?v=6"></script><script src="surahkeys.js?v=4"></script><script src="tathbit.js?v=3"></script><script src="ornament.js?v=2"></script><script src="share.js?v=7"></script><script src="recit.js?v=4"></script><script src="hafs.js?v=1"></script><script src="far.js?v=2"></script><script src="phone.js?v=11"></script><script src="jadid.js?v=4"></script><script src="sual.js?v=18"></script><script src="adawat.js?v=40"></script><script src="mawdu.js?v=12"></script><script src="nutq.js?v=12"></script><script src="tadabbur.js?v=32"></script><script src="munim.js?v=12"></script><script src="lughawi.js?v=19"></script><script src="asbab.js?v=13"></script><script src="tarifi.js?v=7"></script><script src="wqf.js?v=11"></script><script src="dawabit.js?v=10"></script><script src="gharib-fix.js?v=16"></script><script src="gharib.js?v=10"></script>
 <script src="wordrules.js?v=6"></script><script src="shafii.js?v=12"></script><script src="cutter.js?v=87"></script>
-<script src="tafscan.js?v=125"></script><script src="irab.js?v=11"></script><script src="ihalat.js?v=9"></script><script src="bridges.js?v=12"></script><script src="myfiles.js?v=10"></script><script src="huffaz.js?v=8"></script><script src="tafsir.js?v=14"></script>
+<script src="tafscan.js?v=125"></script><script src="irab.js?v=11"></script><script src="ihalat.js?v=9"></script><script src="bridges.js?v=12"></script><script src="myfiles.js?v=11"></script><script src="huffaz.js?v=8"></script><script src="tafsir.js?v=14"></script>
 <script src="ada.js?v=7"></script><script src="durus.js?v=30"></script><script src="hasad.js?v=6"></script><script src="himma.js?v=38"></script><script src="morph.js?v=12"></script><script src="bahth.js?v=3"></script><script src="tfdb.js?v=2"></script><script src="markaz.js?v=6"></script><script src="fawaid.js?v=42"></script><script src="fath.js?v=13"></script><script src="mutun.js?v=8"></script><script src="jam.js?v=78"></script><script src="pubreadings.js?v=2"></script><script src="maani.js?v=3"></script><script src="hamish.js?v=2"></script><script src="waqf.js?v=15"></script><script src="kull.js?v=5"></script>
 <script src="ort/ort.wasm.min.js?v=1311"></script>
 <script>if(!window.ort){window.ORT_CDN="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";document.write('<script src="'+ORT_CDN+'ort.wasm.min.js"><\/script>')}</script>
@@ -2124,7 +2124,7 @@ const BOOKS=[
  ['qiraat-ashr/Qiraat_Ashr_2','البدور الزاهرة (الجزء الثاني)'],
  ['qiraat-ashr/Qiraat_Ashr_3','البدور الزاهرة (الجزء الثالث)'],
  ['qiraat-ashr/Qiraat_Ashr_4','البدور الزاهرة (الجزء الرابع)']]],
- ['شروح الشاطبية وأصول القراءات',[
+ ['الشاطبية وكتب القراءات › الشروح والأصول',[
  ['noor-book.com_20240527','الوسيط في شرح الشاطبية كاملًا، لصبري سلامة (الإصدار الإلكتروني الثالث)'],
  ['20210725_20210725_1026','الملخص المفيد في أصول القراءات العشر من طريقي الشاطبية والدرة، لمحمد عماد محيسن (ملوَّن)'],
  ['mamdouhmostafa1212_gmail_201612','أصول القراءات العشر من الشاطبية']]],
@@ -2487,7 +2487,8 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
 
   // a ✓ before what is already on the phone
   function markSaved(){ if(!LIB||!LD) return; const sels=[$('damra'),$('kutub')]; const keys=[]; sels.forEach(sl=>sl&&[...sl.options].forEach(o=>{ if(o.dataset.t){ filesOf(o.value).forEach(f=>keys.push(f.key)); const B=o.value.startsWith('web:')&&Ulama.book(o.value); if(B) keys.push(B.k); } }));
-    const s=stat([...new Set(keys)]); sels.forEach(sl=>sl&&[...sl.options].forEach(o=>{ if(!o.dataset.t) return; const B=o.value.startsWith('web:')&&Ulama.book(o.value), fs=B?[{key:B.k}]:filesOf(o.value); o.textContent=(fs.length&&fs.every(f=>isDone(s,f.key))?'✓ ':'')+o.dataset.t; })); }
+    const s=stat([...new Set(keys)]); sels.forEach(sl=>sl&&[...sl.options].forEach(o=>{ if(!o.dataset.t) return; const B=o.value.startsWith('web:')&&Ulama.book(o.value), fs=B?[{key:B.k}]:filesOf(o.value); o.textContent=(o.dataset.mb||fs.length&&fs.every(f=>isDone(s,f.key))?'✓ ':'')+o.dataset.t; })); }
+  window.LibMark=markSaved;
 
   // the two Tibyan mushafs have one page for each page of the Madinah mushaf: they open at the ayah's own page
   const TIB={Quran22s:'مصحف التبيان في متشابهات القرآن',Quran21s:'مصحف التبيان المفصل لمتشابهات القرآن'}; if(window.Bayoumi){ for(const b of Bayoumi.books) if(b.live) TIB[b.id]=b.t; Bayoumi.look(); }
@@ -2500,6 +2501,7 @@ if(window.Ulama) Ulama.into(BOOKS); if(window.Bayoumi) Bayoumi.into(BOOKS);   //
       sel.appendChild(og); });
     const m=document.createElement('option'); m.value='__mgr'; m.textContent='📥 الحفظ على الجهاز…'; sel.appendChild(m);
     sel.onchange=()=>{ const id=sel.value; if(!id) return; const o=sel.selectedOptions[0]; cur=sel;
+      if(o.dataset.mb){ sel.value=''; MyBooks.go(id); return; }   /* a book of his own, standing in its place here (myfiles.js, shelf) */
       if(id==='__mgr'){ sel.value=''; openMgr(); return; }
       if(/^https:/.test(id)){ window.open(id,'_blank','noopener'); sel.value=''; return; }
       const t=o.dataset.t||o.textContent, g=o.dataset.g, MR=window.MushafReader;
@@ -3037,7 +3039,7 @@ if(window.Dawabit){ Dawabit.init({names:()=>D&&D.names,num:(s,a)=>AYN({s,a}),sur
 $('moreBtn').onclick=()=>$('toolsD').showModal(); $('qirBtn').onclick=()=>{ qirList(); $('qirD').showModal(); $('qirL').scrollTop=0; };
 // every mushaf and book of the two lists as one tap each, on one screen to scroll (his recording Dec 21: two closed lists were two steps too many)
 window.EDNOTE='القرآن واحد. هذه طبعات منه تُبيّن القراءات في المتن والهامش، للمقارنة وأهل الاختصاص. أما القراءة والتسميع ففي مصحف المدينة.';
-function qirList(){ const L=$('qirL'); if(!L) return; let h='', loose=null; L.classList.remove('one');
+function qirList(){ const L=$('qirL'); if(!L) return; if(window.MyBooks&&MyBooks.shelf) MyBooks.shelf(); let h='', loose=null; L.classList.remove('one');
   for(const [id,ttl] of [['damra','مصاحف القراءات'],['kutub','كتب المشايخ']]){ const sl=$(id); if(!sl) continue;
     /* his rule Dec 21 «اي اختيار او قائمة تظهر كل ما تحتها كامل من غير scroll»: two columns of groups; an open group stands alone, and its line leads back */
     const top=[];
