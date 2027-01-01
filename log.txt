@@ -1,0 +1,18 @@
+######## again2 1s
+>> wrong twice fix 0 red {"67:4":"3 delete كَ>, 3 shadda ررَ>رَ, 3 letter تَ>ببَ, 3 letter ي>هُ, 3 letter نِ>۾۾۾"} FB [27.8,47] truth [23.7,35.7] sheikh said []
+>> two words fix 0 red {"67:4":"3 delete كَ>, 3 letter تَ>ببَ, 7 letter خَ>ببَ, 7 tajweed اا>هُ, 7 letter سِ>۾۾۾, 7 letter ءَ>بُ"} FB [93] truth [82.3,87.5] sheikh said []
+>> wrong twice fix 1 red {"67:4":"3 shadda ررَ>رَ, 3 letter تَ>ببَ, 3 letter ي>هُ, 3 letter نِ>۾۾۾"} FB [134.9,153.2] truth [129.9,141.9] sheikh said ["141356 right 67:4 3","141410 sound  "]
+>> two words fix 1 red {"67:4":"3 delete كَ>, 3 shadda ررَ>رَ, 3 letter تَ>ببَ, 7 tajweed اا>ببَ, 7 letter سِ>هُ, 7 letter ءَ>۾۾۾ُ"} FB [198.9,206.9] truth [194,199.2] sheikh said ["206291 right 67:4 3","206291 sound  ","220497 right 67:4 7","220497 sound  "]
+######## once 235s
+>> fix 0 red {"67:4":"3 delete كَ>, 3 shadda ررَ>رَ, 3 letter تَ>ببَ, 3 letter ي>هُ, 3 letter نِ>۾۾۾"} FB [[27.7,"TONE running"],[27.7,"VIB 110,80,110"]] sheikh said []
+sessions row ١ الملك ٤ إلى ٦ ١ يناير ٣:٤٣ ص، ١ د ٢ الملك ٤ إلى ٦ ١ يناير ٣:٤٢ ص، ١ د ١ الملك ٤ إلى ٦ ١ يناير ٣:٤١ ص، ١ د ٢ الملك ٤ إلى ٦ ١ يناير ٣:٤٠ ص، ١ د ١ الملك ٤ إلى ٦ ١ يناير ٣:٣٩ ص، ١ د
+>> fix 1 red {"67:4":"3 delete كَ>, 3 delete ررَ>, 3 delete تَ>, 3 delete نِ>"} FB [[73.9,"TONE running"],[73.9,"VIB 110,80,110"]] sheikh said ["81222 right 67:4 3","81222 sound  "]
+sessions row ١ الملك ٤ إلى ٦ ١ يناير ٣:٤٤ ص، ١ د ١ الملك ٤ إلى ٦ ١ يناير ٣:٤٣ ص، ١ د ٢ الملك ٤ إلى ٦ ١ يناير ٣:٤٢ ص، ١ د ١ الملك ٤ إلى ٦ ١ يناير ٣:٤١ ص، ١ د ٢ الملك ٤ إلى ٦ ١ يناير ٣:٤٠ ص، ١ د ١ الملك ٤ إلى ٦ ١ يناير ٣:٣٩ ص، ١ د
+bar with the finding off ["-","-","-","-","-","-","-","-","-","-"]
+bar on again ١٠٠٪ لا أخطاء
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2106:195)
+    at async enginePull (<anonymous>:2111:13)
+    at async autoModel0 (<anonymous>:2565:206)
+    at async autoModel (<anonymous>:2560:34)
+END 417s
