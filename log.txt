@@ -1,0 +1,30 @@
+CUT gh-1424 tried 444 whole 0 side 0 bad 27
+  5:66 v1 leaf 66 TINY h 190
+  25:19 v1 leaf 209 TINY h 186
+  50:45 v1 leaf 308 (last) TINY h 175
+  51:60 v1 leaf 311 (last) TINY h 167
+  65:12 v1 leaf 343 (last) TINY h 180
+  68:51 v1 leaf 351 (last) TINY h 191
+  71:28 v1 leaf 358 (last) TINY h 161
+  74:56 v1 leaf 364 (last) TINY h 141
+  76:28 v1 leaf 368 (last) TINY h 147
+  80:15 v1 leaf 376 TINY h 124
+  80:41 v1 leaf 377 (last) TINY h 184
+  82:4 v1 leaf 379 TINY h 174
+  83:7 v1 leaf 380 TINY h 235
+  84:12 v1 leaf 382 TINY h 147
+  88:17 v1 leaf 387 TINY h 150
+  89:9 v1 leaf 388 TINY h 151
+  89:26 v1 leaf 389 (last) TINY h 171
+  90:18 v1 leaf 390 TINY h 124
+  91:11 v1 leaf 391 TINY h 158
+  92:11 v1 leaf 392 TINY h 252
+  96:17 v1 leaf 395 TINY h 169
+  99:7 v1 leaf 397 (last) TINY h 170
+  100:10 v1 leaf 398 (last) TINY h 174
+  102:2 v1 leaf 399 TINY h 175
+  105:5 v1 leaf 401 (last) TINY h 172
+  107:7 v1 leaf 402 (last) TINY h 175
+  114:6 v1 leaf 405 (last) TINY h 183
+CUT gh-491 tried 450 whole 0 side 0 bad 0
+errors: none
