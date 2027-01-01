@@ -1,0 +1,20 @@
+{"v":"جارٍ فتح الكتاب…","f":"","fh":true}
+hafs الجامع لأحكام القرآن: الآية ٢٥٥
+warsh الجامع لأحكام القرآن: الآية ٢٥٥ بعدّ حفص
+ok   tafsir opens 62ms المجلد ٤، صفحة ٢٦٣
+ok   tafsir swipe right = next المجلد ٤، صفحة ٢٦٤
+ok   tafsir swipe left = back
+ok   tafsir next button
+ok   tafsir no line: says so المجلد ٤، صفحة ٢٧٣
+ok   tafsir opens again when asked
+ok   Back closes the page alone
+ok   Back again closes the panel
+ok   tarifi opens 733ms المجلد ٢، صفحة ٦٦٨
+ok   tarifi swipe right = next المجلد ٢، صفحة ٦٦٩
+ok   tarifi swipe left = back
+ok   tarifi next button
+ok   tarifi no line: says so المجلد ٢، صفحة ٦٧٨
+ok   tarifi opens again when asked
+ok   Back closes it
+errors: none
+FAILED 0
