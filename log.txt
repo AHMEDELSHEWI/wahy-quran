@@ -1,0 +1,40 @@
+
+=== warsh 1 s
+  ok   no word from the sheikh on five breaths 0
+  stopped inside 67:3 after word 4: {"stop":53818,"prompt":2021,"sound":2022,"q":2020,"ai":"67:3","w":4}
+  ok   at the word after {"stop":53818,"prompt":2021,"sound":2022,"q":2020,"ai":"67:3","w":4}
+  stopped at the end of 67:3: {"stop":75219,"prompt":2120,"sound":2120,"q":2068,"ai":"67:4","w":0}
+  ok   67:4 is said {"stop":75219,"prompt":2120,"sound":2120,"q":2068,"ai":"67:4","w":0}
+breaths [[1,1.11,2000],[0,1.16,1624],[1,1.11,2000],[0,1.27,1778]] rate 0.0372409245742573 kept {"all":false,"fix":false,"step":1,"times":1,"hide":true,"two":1,"sec":1,"bi":[0.6,0.8,0.7,0.6],"be":[0.8,0.9,0.7,0.8]}
+TRACE 12272 ME starts gap=0 | 16585 ME stops k=67:1 b=4 | 17487 ME starts gap=902 | 25184 ME stops k=67:1 | 25855 got ai=5242 w=0 ms=1 | 26288 ME starts gap=1103 | 26299 breath k=1 w=2000 g=1.11 | 30418 ME stops k=67:2 b=3 | 31322 ME starts gap=904 | 42039 got ai=5242 w=8 ms=1 | 42818 breath k=0 w=1624 g=1.16 | 47584 ME stops k=67:2 | 48688 ME starts gap=1103 | 48698 breath k=1 w=2000 g=1.11 | 53818 ME stops k=67:3 b=3 | 54242 got ai=5243 w=3 ms=0 | 55539 got ai=5243 w=4 ms=0 | 55839 prompt ai=5243 w=4 q=2020 | 55840 sound  | 60600 said  | 61136 ME starts gap=7318 | 67639 got ai=5243 w=11 ms=0 | 68419 breath k=0 w=1778 g=1.27 | 75219 ME stops k=67:3 | 76239 got ai=5244 w=0 ms=0 | 77339 prompt ai=5244 w=0 q=2068 | 77339 sound 
+  ok   no word on long breaths he is known for [["breath",0,1.4,null,1960],["breath",1,1.56,null,2184],["breath",0,1.17,null,1960]]
+
+=== warsh 1.5 s
+  ok   no word from the sheikh on five breaths 0
+  stopped inside 67:3 after word 4: {"stop":51239,"prompt":1625,"sound":1625,"q":1625,"ai":"67:3","w":3}
+  ok   at the word after {"stop":51239,"prompt":1625,"sound":1625,"q":1625,"ai":"67:3","w":3}
+  stopped at the end of 67:3: {"stop":72119,"prompt":2645,"sound":2645,"q":2504,"ai":"67:4","w":0}
+  ok   67:4 is said {"stop":72119,"prompt":2645,"sound":2645,"q":2504,"ai":"67:4","w":0}
+breaths [[0,0.92,1500],[1,1.12,2500],[0,1.16,1624],[1,1.12,2500],[0,1.28,1792]] rate 0.0405406688901388 kept {"all":false,"fix":false,"step":1,"times":1,"hide":true,"two":1,"sec":1.5,"bi":[0.6,0.8,0.7,0.6],"be":[0.8,0.9,0.7,0.8]}
+TRACE 9695 ME starts gap=0 | 13999 ME stops k=67:1 b=4 | 14564 got ai=5241 w=5 ms=0 | 14901 ME starts gap=902 | 14919 breath k=0 w=1500 g=0.92 | 22599 ME stops k=67:1 | 23564 got ai=5242 w=0 ms=0 | 23702 ME starts gap=1103 | 23719 breath k=1 w=2500 g=1.12 | 27839 ME stops k=67:2 b=3 | 28750 ME starts gap=911 | 39464 got ai=5242 w=8 ms=1 | 40239 breath k=0 w=1624 g=1.16 | 44999 ME stops k=67:2 | 45988 got ai=5243 w=0 ms=0 | 46102 ME starts gap=1103 | 46119 breath k=1 w=2500 g=1.12 | 51239 ME stops k=67:3 b=3 | 51664 got ai=5243 w=3 ms=0 | 52864 prompt ai=5243 w=3 q=1625 | 52864 sound  | 57444 said  | 57956 ME starts gap=6717 | 64464 got ai=5243 w=11 ms=0 | 65319 breath k=0 w=1792 g=1.28 | 72119 ME stops k=67:3 | 73182 got ai=5244 w=0 ms=0 | 74764 prompt ai=5244 w=0 q=2504 | 74764 sound 
+  ok   no word on long breaths he is known for [["breath",0,1.4,null,1960],["breath",1,1.57,null,2500],["breath",0,1.16,null,1960]]
+
+=== warsh 2 s
+  ok   no word from the sheikh on five breaths 0
+  stopped inside 67:3 after word 4: {"stop":51222,"prompt":2421,"sound":2421,"q":2421,"ai":"67:3","w":4}
+  ok   at the word after {"stop":51222,"prompt":2421,"sound":2421,"q":2421,"ai":"67:3","w":4}
+  stopped at the end of 67:3: {"stop":73143,"prompt":4500,"sound":4500,"q":4352,"ai":"67:4","w":0}
+  ok   67:4 is said {"stop":73143,"prompt":4500,"sound":4500,"q":4352,"ai":"67:4","w":0}
+breaths [[0,0.92,2000],[1,1.12,3000],[0,1.15,2000],[1,1.12,3000],[0,1.27,2000]] rate 0.04426161397457076 kept {"all":false,"fix":false,"step":1,"times":1,"hide":true,"two":1,"sec":2,"bi":[0.6,0.8,0.7,0.6],"be":[0.8,0.9,0.7,0.8]}
+TRACE 9676 ME starts gap=0 | 13982 ME stops k=67:1 b=4 | 14884 ME starts gap=902 | 14902 breath k=0 w=2000 g=0.92 | 22582 ME stops k=67:1 | 23543 got ai=5242 w=0 ms=0 | 23684 ME starts gap=1103 | 23702 breath k=1 w=3000 g=1.12 | 27822 ME stops k=67:2 b=3 | 28725 ME starts gap=903 | 40043 got ai=5242 w=8 ms=0 | 40222 breath k=0 w=2000 g=1.15 | 44982 ME stops k=67:2 | 46106 ME starts gap=1125 | 46107 breath k=1 w=3000 g=1.12 | 51222 ME stops k=67:3 b=3 | 52143 got ai=5243 w=3 ms=0 | 52943 got ai=5243 w=4 ms=0 | 53643 prompt ai=5243 w=4 q=2421 | 53643 sound  | 58403 said  | 58935 ME starts gap=7713 | 66043 got ai=5243 w=11 ms=0 | 66342 breath k=0 w=2000 g=1.27 | 73143 ME stops k=67:3 | 74243 got ai=5244 w=0 ms=0 | 77643 prompt ai=5244 w=0 q=4352 | 77643 sound 
+FAILED: 0
+
+=== hafs 5 s
+  ok   no word from the sheikh on five breaths 0
+  stopped inside 67:3 after word 4: {"stop":38186,"prompt":5025,"sound":5026,"q":5025,"ai":"67:3","w":3}
+  ok   at the word after {"stop":38186,"prompt":5025,"sound":5026,"q":5025,"ai":"67:3","w":3}
+  stopped at the end of 67:3: {"stop":58944,"prompt":5467,"sound":5468,"q":5036,"ai":"67:4","w":0}
+  ok   67:4 is said {"stop":58944,"prompt":5467,"sound":5468,"q":5036,"ai":"67:4","w":0}
+breaths [[0,0.64,5000],[0,0.91,5000],[1,1.16,6000],[0,1,5000],[0,0.39,5000],[1,1.16,6000],[0,0.52,5000]] rate 0.043492410865087615 kept {"all":false,"fix":false,"step":1,"times":1,"hide":true,"two":1,"sec":5,"bi":[0.6,0.8,0.7,0.6],"be":[0.8,0.9,0.7,0.8]}
+TRACE 9437 ME starts gap=0 | 13864 breath k=0 w=5000 g=0.64 | 14511 ME stops k=67:1 b=4 | 15414 ME starts gap=903 | 15424 breath k=0 w=5000 g=0.91 | 18864 ME stops k=67:1 | 19967 ME starts gap=1103 | 20012 got ai=5242 w=0 ms=0 | 20024 breath k=1 w=6000 g=1.16 | 23744 ME stops k=67:2 b=3 | 24646 ME starts gap=902 | 24711 got ai=5242 w=4 ms=0 | 24744 breath k=0 w=5000 g=1 | 30024 breath k=0 w=5000 g=0.39 | 32824 ME stops k=67:2 | 33821 got ai=5243 w=0 ms=0 | 33927 ME starts gap=1104 | 33986 breath k=1 w=6000 g=1.16 | 38186 ME stops k=67:3 b=3 | 39111 got ai=5243 w=3 ms=0 | 43211 prompt ai=5243 w=3 q=5025 | 43212 sound  | 47912 said  | 48418 ME starts gap=10232 | 54344 breath k=0 w=5000 g=0.52 | 58944 ME stops k=67:3 | 59911 got ai=5243 w=17 ms=0 | 60311 got ai=5244 w=0 ms=0 | 64411 prompt ai=5244 w=0 q=5036 | 64412 sound 
+FAILED: 0
