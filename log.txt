@@ -1,0 +1,3 @@
+ok   jam book with no line says so
+errors: none
+FAILED 0
