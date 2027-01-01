@@ -1,0 +1,71 @@
+engine 1059
+chosen ia:abdm
+ok   2:217 76.4s head 0 tail 0 d 0.02 8435ms
+ok   3:178 21.8s head 0 tail 0 d 0.03 2942ms
+ok   5:48 83.3s head 0 tail 0 d 0.12 7641ms
+ok   7:11 31.3s head 0 tail 0 d 0.32 3531ms
+ok   8:50 19.5s head 0 tail 0 d 0.00 2172ms
+ok   11:31 61.7s head 0 tail 0 d 0.59 5842ms
+ok   14:3 25s head 0 tail 0 d 0.01 2800ms
+ok   16:102 15.6s head 0 tail 0 d 0.02 1660ms
+ok   18:109 22.7s head 0 tail 0 d 0.00 2484ms
+ok   21:14 8.7s head 0 tail 0 d 0.00 1424ms
+ok   23:69 8.3s head 0 tail 0 d 0.00 1709ms
+ok   26:56 6.4s head 0 tail 0 d 0.00 1831ms
+ok   27:75 15.5s head 0 tail 0 d 0.00 1789ms
+ok   31:11 19.9s head 0 tail 0 d 0.02 3155ms
+ok   36:21 10.1s head 0 tail 0 d 0.00 1092ms
+ok   38:5 14.6s head 1 tail 0 d 0.03 1406ms
+ok   41:5 29.9s head 0 tail 0 d 0.35 3096ms
+ok   44:56 13.8s head 0 tail 0 d 0.00 3028ms
+ok   51:44 10.3s head 0 tail 0 d 0.00 1112ms
+ok   55:64 6.8s head 0 tail 0 d 0.00 1233ms
+ok   64:12 14.5s head 0 tail 0 d 0.01 1650ms
+ok   72:13 18.5s head 0 tail 0 d 0.02 2214ms
+ok   78:39 14.1s head 0 tail 0 d 0.02 1853ms
+ok   87:11 4.2s head 0 tail 0 d 0.00 459ms
+ok   109:2 5.4s head 0 tail 0 d 0.00 537ms
+ayat 25 bad 0
+ok   word 2:217 0 يَسْـَٔلُونَكَ heard يَسءَلُۥنَكَ text يَسءَلُۥنَكَ 1.42s
+ok   word 16:102 5 رَّبِّكَ heard رَبِكَف text رَبِكَ 0.97s
+ok   word 36:21 3 يَسْـَٔلُكُمْ heard ءَيَسءَلُكُم text يَسءَلُكُم 1.33s
+ok   word 72:13 1 لَمَّا heard لَمَاس text لَمَا 1.32s
+ok   word 7:11 4 ثُمَّ heard ثُمَق text ثُمَ 1.28s
+ok   word 23:69 4 فَهُمْ heard فَظَم text فَهُم 0.67s
+ok   word 44:56 0 لَا heard لَا text لَا 0.69s
+ok   word 109:2 3 تَعْبُدُونَ heard تَعبُدُۥن text تَعبُدُۥن 2.17s
+ok   word 14:3 8 سَبِيلِ heard سَمِۦلِ text سَبِۦلِ 0.91s
+ok   word 31:11 3 فَأَرُونِى heard فَءَرُۥنِۦم text فَءَرُۥنِۦ 1.8s
+ok   word 64:12 6 فَإِنَّمَا heard فَءِنَمَا text فَءِنَمَا 1.98s
+ok   word 5:48 4 مُصَدِّقًۭا heard ءنصَدِقَ text مُصَدِقَ 1.14s
+ok   word 21:14 0 قَالُوا۟ heard قَالُ text قَالُۥ 1s
+ok   word 41:5 14 فَٱعْمَلْ heard فَعَمَل text فَعمَل 0.91s
+ok   word 87:11 0 وَيَتَجَنَّبُهَا heard وَيَتَجَنَبُهَ text وَيَتَجَنَبُهَ 2.33s
+ok   word 11:31 13 وَلَآ heard وَلَا text وَلَا 0.73s
+ok   word 27:75 0 وَمَا heard وَمَا text وَمَا 0.96s
+ok   word 55:64 0 مُدْهَآمَّتَانِ heard مُدڇهَامَتَان text مُدڇهَامَتَان 6.38s
+BAD  word 3:178 5 نُمْلِى heard ءَلملِۦ text نُملِۦ 0.73s
+ok   word 18:109 5 لِّكَلِمَـٰتِ heard ءَلِكَلِمَاتِ text لِكَلِمَاتِ 2.05s
+ok   word 38:5 4 إِنَّ heard ءِنَه text ءِنَ 1.15s
+ok   word 78:39 6 إِلَىٰ heard ءِلَا text ءِلَا 0.83s
+ok   word 8:50 6 ٱلْمَلَـٰٓئِكَةُ heard ءلمَلَاءِكَتُ text لمَلَاءِكَتُ 2.68s
+ok   word 26:56 1 لَجَمِيعٌ heard لَجَمِۦعُن text لَجَمِۦعُن 1.42s
+ok   word 51:44 0 فَعَتَوْا۟ heard فَعَتَو text فَعَتَو 0.87s
+ok   word 2:217 11 عَن heard ں text عَں 0.99s
+ok   word 16:102 0 قُلْ heard قُل text قُل 0.41s
+ok   word 36:21 2 لَّا heard لَا text لَا 0.68s
+ok   word 72:13 0 وَأَنَّا heard وَءَنَا text وَءَنَا 1.92s
+ok   word 7:11 1 خَلَقْنَـٰكُمْ heard خَلَقڇنَاكُم text خَلَقڇنَاكُم 1.62s
+ok   word 23:69 3 رَسُولَهُمْ heard رَسُۥلَهُمفَ text رَسُۥلَهُم 1.38s
+ok   word 44:56 5 ٱلْمَوْتَةَ heard ءُلمَوتَتَ text لمَوتَتَ 1.31s
+ok   word 109:2 0 لَآ heard لَا text لَا 0.7s
+ok   word 14:3 5 ٱلْـَٔاخِرَةِ heard ءَلءَاخِرَتِو text لءَاخِرَتِ 1.55s
+ok   word 31:11 2 ٱللَّهِ heard لَاهف text لَاهِ 1.24s
+BAD  word 64:12 10 ٱلْمُبِينُ heard ءَلَبِۦم text لمُبِۦن 1.8s
+ok   word 5:48 27 شِرْعَةًۭ heard شِرعَتَ text شِرعَتَ 1.05s
+ok   word 21:14 0 قَالُوا۟ heard قَالُ text قَالُۥ 1s
+ok   word 41:5 3 أَكِنَّةٍۢ heard يَكِنَتِ text ءَكِنَتِ 1.54s
+ok   word 87:11 1 ٱلْأَشْقَى heard ءَلءَشقَا text لءَشقَا 1.42s
+words 40 bad 2
+errors: none
+exit 0
