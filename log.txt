@@ -1,0 +1,11 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+17:59 no file اختر ملف الكتاب من جهازك
+18:00 ok   its button asks for the file 
+18:00 books known 120 ["musshaf_kuweit","مصحف دولة الكويت للقراءات العشر (ملوَّن)"]
+18:02 archive qiraat-ashr/Qiraat_Ashr_1 {"page":[45,542],"share":84.7,"head":[0,45],"foot":[587,53],"over":"","no":"صفحة ١ من ٤٦٢"}
+18:02 ok   nothing over it 
+18:03 list البدور الزاهرة في القراءات العشر (الجزء الأول)، الجزء الأول، تحقيق جماعة من العلماء والباحثين / كتب القراءات، من أرشيف الإنترنت / اختر ملف الكتاب من جهازك / في أرشيف الإنترنت
+18:03 ok   its place on the net is there 
+18:04 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2160:195)\n    at async enginePull (<anonymous>:2165:13)\n    at async autoModel0 (<anonymous>:2620:206)\n    at async autoModel (<anonymous>:2615:34)"]
+18:04 ALL OK
