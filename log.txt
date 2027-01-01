@@ -1,0 +1,17 @@
+ok   qalun marks 5 after reload 5 true | كل الأوجه=ok  ; القصر (حركتان)=ok القصر ; التوسط (٤ حركات)=ok التوسط ; الإسكان=ok التوسط، الإسكان ; الصلة=ok التوسط، الصلة
+ok   qunbul marks 1 after reload 1 true | كل الأوجه=ok 
+ok   hisham marks 3 after reload 3 true | كل الأوجه=ok  ; التوسط (٤ حركات)=ok التوسط ; القصر (حركتان)=ok القصر
+ok   khallad marks 3 after reload 3 true | كل الأوجه=ok  ; السكت=ok السكت ; ترك السكت=ok ترك السكت
+ok   ibn_wardan marks 1 after reload 1 true | كل الأوجه=ok 
+ok   rawh marks 3 after reload 3 true | كل الأوجه=ok  ; القصر (حركتان)=ok القصر ; التوسط (٤ حركات)=ok التوسط
+FAILED 0
+WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
+WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
