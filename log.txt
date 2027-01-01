@@ -1,0 +1,29 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+38:10 ok   hafs nothing cut in the panel []
+38:10 hafs hafs ready 1269 {"panel":49,"slider":40,"mic":-8,"btn":"hmBtn 53 15 وِردي 10px | logBtn 53 15 أخطائي 10px | mbM 69 15 حفص ١٤٠٥ 10px | fab 32 18  | hideBtn 53 15 إخفاء 10px | adwS2 53 15 بحث 10px | moreBtn 53 15 الإعدادات 10px","aria":"المصحف والرواية: حفص، ١٤٠٥","bad":[]} strip: 
+38:10 hafs foot clean
+38:11 hafs sheet قورن كلمة كلمة بكتابي «الكامل المفصل» و«الشامل» للمعصراوي. هامش الصفحة
+38:12 hafs margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا قورنت كلمات الصفحة بكتابي «الشامل»  … َإِذۡ ءَاتَيۡنَا قورنت كلمات الصفحة بكتابي «الشامل» و«الكامل المفصل» للمعصراوي، كلمة كلمة.
+38:16 ok   shu nothing cut in the panel []
+38:16 shu shuba ready 701 {"panel":49,"slider":40,"mic":-8,"btn":"hmBtn 53 15 وِردي 10px | logBtn 53 15 أخطائي 10px | mbM 69 15 شعبة ١٤٠٥ 10px | fab 32 18  | hideBtn 53 15 إخفاء 10px | adwS2 53 15 بحث 10px | moreBtn 53 15 الإعدادات 10px","aria":"المصحف والرواية: شعبة، ١٤٠٥","bad":[]} strip: 
+38:16 shu foot FOOT
+38:17 shu sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. قورن كلمة كلمة بكتابي «الكامل المفصل» و«الشامل» للمعصراوي. هامش الصفحة
+38:19 shu margin هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف في الكتابين. قورنت كلمات الصفحة بكتابي «الشامل» و«الكامل المفصل» للمعصراوي، كلمة كلمة. … لاف في الكتابين. قورنت كلمات الصفحة بكتابي «الشامل» و«الكامل المفصل» للمعصراوي، كلمة كلمة.
+38:23 ok   qa nothing cut in the panel []
+38:23 qa qalun ready 715 {"panel":49,"slider":40,"mic":-8,"btn":"hmBtn 53 15 وِردي 10px | logBtn 53 15 أخطائي 10px | mbM 69 15 قالون ١٤٠٥ 10px | fab 32 18  | hideBtn 53 15 إخفاء 10px | adwS2 53 15 بحث 10px | moreBtn 53 15 الإعدادات 10px","aria":"المصحف والرواية: قالون، ١٤٠٥","bad":[]} strip: 
+38:23 qa foot FOOT
+38:24 qa sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. قورن كلمة كلمة بكتابي «الكامل المفصل» و«الشامل» للمعصراوي. هامش الصفحة عن الرسم
+38:25 qa margin not open … not open
+38:29 ok   wa nothing cut in the panel []
+38:29 wa warsh ready 870 {"panel":49,"slider":40,"mic":-8,"btn":"hmBtn 53 15 وِردي 10px | logBtn 53 15 أخطائي 10px | mbM 69 15 ورش ١٤٠٥ 10px | fab 32 18  | hideBtn 53 15 إخفاء 10px | adwS2 53 15 بحث 10px | moreBtn 53 15 الإعدادات 10px","aria":"المصحف والرواية: ورش، ١٤٠٥","bad":[]} strip: 
+38:29 wa foot FOOT
+38:30 wa sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. قورن كلمة كلمة بكتابي «الكامل المفصل» و«الشامل» للمعصراوي. هامش الصفحة عن الرسم
+38:32 wa margin not open … not open
+38:36 ok   du nothing cut in the panel []
+38:36 du duri_abi_amr ready 633 {"panel":49,"slider":40,"mic":-8,"btn":"hmBtn 53 15 وِردي 10px | logBtn 53 15 أخطائي 10px | mbM 69 15 الدوري 10px | fab 32 18  | hideBtn 53 15 إخفاء 10px | adwS2 53 15 بحث 10px | moreBtn 53 15 الإعدادات 10px","aria":"المصحف والرواية: الدوري، ١٤٠٥","bad":[]} strip: 
+38:36 du foot FOOT
+38:37 du sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. قورن كلمة كلمة بكتابي «الكامل المفصل» و«الشامل» للمعصراوي. هامش الصفحة عن الرسم
+38:38 du margin not open … not open
+38:38 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2105:195)\n    at async enginePull (<anonymous>:2110:13)\n    at async autoModel0 (<anonymous>:2564:206)\n    at async autoModel (<anonymous>:2559:34)"]
+38:38 ALL OK
