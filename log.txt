@@ -1,0 +1,18 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+26:30 ready 1152
+26:34 fits [0,0,[]]
+26:39 {"hid":false,"t":"إذاعة القرآن الكريم من القاهرة","s":"مباشر الآن","c":"","sl":0,"sk":0,"h":54,"cls":"fwbar run","ct":4.2,"p":false,"src":"https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjA","tw":198}
+26:39 ok   Cairo from its own stream 
+26:39 ok   no place for a radio 
+26:45 ok   first refused: the second sounds {"hid":false,"t":"إذاعة القرآن الكريم من القاهرة","s":"مباشر الآن","c":"","sl":0,"sk":0,"h":54,"cls":"fwbar run","ct":2.2,"p":false,"src":"https://stream.radiojar.com/8s5u5tpdtwzuv","tw":198}
+27:05 ok   first silent, second refused: the third within 20 s {"hid":false,"t":"إذاعة القرآن الكريم من القاهرة","s":"مباشر الآن","c":"","sl":0,"sk":0,"h":54,"cls":"fwbar run","ct":3.5,"p":false,"src":"https://radio.xecod.com/station/quran-cairo","tw":198}
+27:12 ok   all refused: it says so {"hid":false,"t":"إذاعة القرآن الكريم من القاهرة","s":"تعذّر التشغيل. اضغط ▶ لإعادة المحاولة","c":"","sl":0,"sk":0,"h":54,"cls":"fwbar","ct":0,"p":true,"src":"https://radio.xecod.com/station/quran-cairo","tw":198}
+27:17 ok   pressed again after the line is back: it sounds {"hid":false,"t":"إذاعة القرآن الكريم من القاهرة","s":"مباشر الآن","c":"","sl":0,"sk":0,"h":54,"cls":"fwbar run","ct":4.3,"p":false,"src":"https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjA","tw":198}
+27:21 ok   Saudi {"hid":false,"t":"إذاعة القرآن الكريم من السعودية","s":"مباشر الآن","c":"","sl":0,"sk":0,"h":54,"cls":"fwbar run","ct":4.3,"p":false,"src":"https://live.kwikmotion.com/sbrksaquranradiolive/ksaquranradio/chunks.","tw":198}
+27:26 ok   Saudi second {"hid":false,"t":"إذاعة القرآن الكريم من السعودية","s":"مباشر الآن","c":"","sl":0,"sk":0,"h":54,"cls":"fwbar run","ct":1.8,"p":false,"src":"https://stream.radiojar.com/0tpy1h0kxtzuv","tw":198}
+27:31 ok   a reciter radio {"hid":false,"t":"أحمد العجمي","s":"مباشر الآن","c":"","sl":0,"sk":0,"h":54,"cls":"fwbar run","ct":1.3,"p":false,"src":"https://backup.qurango.net/radio/r2","tw":198}
+27:32 ok   held 
+27:36 ok   goes on live {"hid":false,"t":"أحمد العجمي","s":"مباشر الآن","c":"","sl":0,"sk":0,"h":54,"cls":"fwbar run","ct":0.8,"p":false,"src":"https://backup.qurango.net/radio/r2","tw":198}
+27:36 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+27:36 ALL OK
