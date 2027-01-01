@@ -1,0 +1,4 @@
+  ok   press 1 answered on the screen ["visible",true,"لم يُفتح الميكروفون. اسمح للبرنامج باستخ"]
+  ok   press 2 answered on the screen ["visible",true,"لم يُفتح الميكروفون. اسمح للبرنامج باستخ"]
+errors []
+FAILED 0
