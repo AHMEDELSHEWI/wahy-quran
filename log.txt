@@ -1,0 +1,15 @@
+store-384 one saved 1
+store-384 filled 32
+store-384 recite with a full store {"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":4,"cards":3} open now 4 toast وسام جديد: أول آيةسمّعتَ أول آية. بارك الله فيك.|امتلأت المساحة، فلم يُحفظ آخر ما جدّ. أفرغ بعض مساحة الجهاز قبل أن تغلق البرنامج.
+store-384 أخطائي shows السابقة ٤ | ‹ السابق ١ من ٤ التالي ›
+store-384 mark an ayah: kept? false toast 
+store-384 wird progress: ayat of today [{"t":0,"a":2,"l":80,"p":[2,3]}]
+store-384 after opening again: open 1 (3 were found since)
+store-384 tab two recited ten ayat and began a wird {"today":[10],"ayat":10,"harvest":10,"mistakes":1,"wirds":1}
+store-384 then tab one recited one ayah and began another {"today":[11],"ayat":11,"harvest":11,"mistakes":2,"wirds":2}
+store-384 broken text done
+store-384 LOGS WARNING Error: http 200
+    at ask (<anonymous>:2105:195)
+    at async enginePull (<anonymous>:2110:13)
+    at async autoModel0 (<anonymous>:2562:204)
+    at async autoModel (<anonymous>:2557:34)
