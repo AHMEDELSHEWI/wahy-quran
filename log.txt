@@ -1,0 +1,45 @@
+######## life 1s
+refused {"say":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","lst":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","live":false,"st":false,"fab":"fab","ph":"","dlg":""}
+refused 6 s later {"say":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","lst":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","live":false,"st":false,"fab":"fab","ph":"","dlg":""}
+refused 10 s later {"say":"","lst":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","live":false,"st":false,"fab":"fab","ph":"","dlg":""}
+refused pressed again {"say":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","lst":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","live":false,"st":false,"fab":"fab","ph":"","dlg":""}
+refused prayer {"say":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","lst":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","live":false,"st":false,"fab":"fab","ph":"","dlg":""} dark false
+none {"say":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","lst":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","live":false,"st":false,"fab":"fab","ph":"","dlg":""}
+none 6 s later {"say":"","lst":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","live":false,"st":false,"fab":"fab","ph":"","dlg":""}
+none 10 s later {"say":"","lst":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","live":false,"st":false,"fab":"fab","ph":"","dlg":""}
+none pressed again {"say":"لا يوجد ميكروفون متصل بهذا الجهاز.","lst":"لا يوجد ميكروفون متصل بهذا الجهاز.","live":false,"st":false,"fab":"fab","ph":"","dlg":""}
+none prayer {"say":"لا يوجد ميكروفون متصل بهذا الجهاز.","lst":"لا يوجد ميكروفون متصل بهذا الجهاز.","live":false,"st":false,"fab":"fab","ph":"","dlg":""} dark false
+taken by another {"say":"لا يوجد ميكروفون متصل بهذا الجهاز.","lst":"لا يوجد ميكروفون متصل بهذا الجهاز.","live":false,"st":false,"fab":"fab","ph":"","dlg":""}
+taken by another 6 s later {"say":"","lst":"لا يوجد ميكروفون متصل بهذا الجهاز.","live":false,"st":false,"fab":"fab","ph":"","dlg":""}
+taken by another 10 s later {"say":"","lst":"لا يوجد ميكروفون متصل بهذا الجهاز.","live":false,"st":false,"fab":"fab","ph":"","dlg":""}
+taken by another pressed again {"say":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","lst":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","live":false,"st":false,"fab":"fab","ph":"","dlg":""}
+taken by another prayer {"say":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","lst":"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.","live":false,"st":false,"fab":"fab","ph":"","dlg":""} dark false
+pressed at opening 0.4 PRESSED
+   0.9 {"say":"أجهّز محرّك السماع…","lst":"أجهّز محرّك السماع…","live":false,"st":true,"fab":"fab","dlg":""}
+   2.1 {"say":"أجهّز البحث في المصحف كله…","lst":"أجهّز البحث في المصحف كله…","live":false,"st":true,"fab":"fab","dlg":""}
+   2.2 {"say":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","lst":"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.","live":true,"st":false,"fab":"fab on","dlg":""}
+stopped with nothing said {"say":"","lst":"توقّف التسميع.","live":false,"st":false,"fab":"fab","ph":"","dlg":""} toast لم يتبيّن لي موضع قراءتك، فلا نتيجة. اقرأ مع الآية ما بعدها.
+pressed at opening 0.4 PRESSED
+   0.9 {"say":"","lst":"","live":false,"st":false,"fab":"fab","dlg":""}
+stopped with nothing said {"say":"","lst":"","live":false,"st":false,"fab":"fab","ph":"","dlg":""} toast 
+the engine fell {"say":"خطأ أثناء الاستماع: توقف محرك السماع","lst":"خطأ أثناء الاستماع: توقف محرك السماع","live":true,"st":false,"fab":"fab on","ph":"أُصحّح ما قرأته…\nاكتفِ بما صُحِّح","dlg":""}
+closed {"say":"خطأ أثناء الاستماع: توقف محرك السماع. اضغط الزر ليبدأ من جديد.","lst":"خطأ أثناء الاستماع: توقف محرك السماع. اضغط الزر ليبدأ من جديد.","live":false,"st":false,"fab":"fab","ph":"","dlg":"natD: هذه التلاوة السابقة الصفحات الجلسات إغلاق سورة الملك، الآية ٣ ١٠٠٪ ؟ ١ لم أتبيّن ؟ لا خطأ مؤكَّدًا ولم أتبيّن موضعًا واحدًا. راجِعه مع الشيخ ٣ قراءتك الشيخ"}
+pressed again: live after s 0.003
+result {"open":true,"txt":"هذه التلاوة السابقة الصفحات الجلسات إغلاق سورة الملك، ٣ إلى ٤ ١٠٠٪ ؟ ١ لم أتبيّن ؟ لا خطأ مؤكَّدًا ولم أتبيّن موضعًا واحدًا. راجِعه مع الشيخ ٣ ٤ قراءتك الشيخ","nat":{"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":0,"cards":2}}
+before the kill {"log":[],"ps":[],"tas":[],"peek":[],"days":{"20819":{"t":111,"a":2,"l":104,"p":[562]}}} {"67:9":"3 tajweed اااا>رَ"}
+after the kill {"say":"","lst":"","live":false,"st":false,"fab":"fab","ph":"","dlg":""} {"page":562,"hidden":true} {"log":[],"ps":[],"tas":[],"peek":[],"days":{"20819":{"t":111,"a":2,"l":104,"p":[562]}}} ["warsh 18s 99K 67:4","warsh 33s 156K 67:3","warsh 0s 0K "]
+log هذه التلاوة السابقة الصفحات الجلسات إغلاق أخطائي برواية ورش لا أخطاء محفوظة كل خطأ يُحفظ هنا، ويخفّ لونه كلما قرأتَه صحيحًا حتى يزول.
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2105:195)
+    at async enginePull (<anonymous>:2110:13)
+    at async autoModel0 (<anonymous>:2562:204)
+    at async autoModel (<anonymous>:2557:34)
+WARNING Error: توقف محرك السماع
+    at <anonymous>:2158:149
+    at Array.forEach (<anonymous>)
+    at w.onerror (<anonymous>:2158:132)
+    at eval (eval at window.__x (:902:15), <anonymous>:1:10)
+    at window.__x (<anonymous>:902:15)
+    at <anonymous>:1:27
+    at <anonymous>:1:77
+END 279s
