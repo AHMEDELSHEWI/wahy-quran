@@ -1,0 +1,32 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+21:38 has 9001 shell-v9001
+21:39 published 9002
+21:39   sw 3 activated running
+21:39   sw 0 activated running
+21:39   sw 2 activated running
+21:39   sw 1 activated running
+21:39   sw 3 activated running
+21:39   sw 3 activated running
+21:39   sw 3 activated running
+21:39   sw 4 new stopped
+21:39   sw 4 new starting
+21:39   sw 4 new starting
+21:39   sw 4 new starting
+21:39   sw 4 installing starting
+21:39   sw 4 installing running
+21:39   sw 3 activated running
+21:40   sw 4 installed running
+21:40   sw 3 activated stopping
+21:40   sw 3 activated stopped
+21:40   sw 3 redundant stopped
+21:40   sw 4 activating running
+21:40   sw 4 activating running
+21:40   sw 4 activating running
+21:42   sw 4 activated running
+21:42   sw 4 activated running
+21:42   sw 4 activated running
+21:42   sw 4 activated running
+21:42 SHOWN after s 3.7 (whole after 3.2)
+21:42 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+21:42 ALL OK
