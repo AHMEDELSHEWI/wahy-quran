@@ -1,0 +1,28 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+42:38 ok   at rest a finger finds the slider pRange
+42:38 hafs 142 at rest [[46,48,302],[15.5,48,19]] buttons [[46,48,302],[15.5,48,19]] margin line 0
+42:38 ok   one place, touched or not 
+42:38 hafs 142 {"dock":[0,52,360,0],"border":"0px","shadow":"none","line":48,"arrow":48,"reach":["pRange","pRange","pRange","pRange","pRange"],"arrowHit":"asSl","btns":["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"],"low":"logBtn","bd":0,"pan":52}
+42:38 ok   no hairline above the slider 
+42:38 ok   line at the panel edge 4
+42:38 ok   panel height is its room [52,52]
+42:38 ok   arrow in line 0
+42:38 ok   finger finds the slider ["pRange","pRange","pRange","pRange","pRange"]
+42:38 ok   arrow pressed asSl
+42:38 ok   buttons pressed ["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"]
+42:39 ok   while reciting: 44 and one hairline [44,"1px"]
+42:43 ok   at rest a finger finds the slider pRange
+42:44 du 300 at rest [[46,48,302],[15.5,48,19]] buttons [[46,48,302],[15.5,48,19]] margin line 0
+42:44 ok   one place, touched or not 
+42:44 du 300 {"dock":[0,52,360,0],"border":"0px","shadow":"none","line":48,"arrow":48,"reach":["pRange","pRange","pRange","pRange","pRange"],"arrowHit":"asSl","btns":["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"],"low":"logBtn","bd":0,"pan":52}
+42:44 ok   no hairline above the slider 
+42:44 ok   line at the panel edge 4
+42:44 ok   panel height is its room [52,52]
+42:44 ok   arrow in line 0
+42:44 ok   finger finds the slider ["pRange","pRange","pRange","pRange","pRange"]
+42:44 ok   arrow pressed asSl
+42:44 ok   buttons pressed ["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"]
+42:45 ok   while reciting: 44 and one hairline [44,"1px"]
+42:45 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+42:45 ALL OK
