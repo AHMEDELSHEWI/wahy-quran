@@ -1,0 +1,62 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+45:27 ===== v150 384x777 ready 999
+45:32 at rest 2.00 6.00 380.00 721.05
+45:34 ok   v150 touch 1 (buttons) 49 frames 
+45:34 buttons up true
+45:34 ok   v150 pixels above the panel the same 
+45:34 v150 lowest ink of the page to the screen’s end 62 panel 55
+45:34 ok   v150 nothing of the page under the panel 62
+45:34 buttons pRange 326x22, asSl 34x24, وِردي 51x41, أخطائي 51x41, حفص ١٤٠٥ 64x41, fab 36x36, إخفاء 55x41, بحث 55x41, الإعدادات 55x41
+45:35 ok   v150 touch 2 (away) 47 frames 
+45:38 ok   v150 quick touches 192 frames 
+45:40 ok   v150 open the mushaf sheet 73 frames 
+45:41 ok   v150 close the mushaf sheet 43 frames 
+45:42 ok   v150 open settings 73 frames 
+45:43 ok   v150 close settings 42 frames 
+45:45 ok   v150 open search 73 frames 
+45:45 ok   v150 close search 42 frames 
+45:47 ok   v150 hide the text 90 frames 
+45:48 ok   v150 buttons away, hidden 43 frames 
+45:49 ok   v150 touch, hidden 47 frames 
+45:50 ok   v150 text back 90 frames 
+45:51 ok   v150 recitation begins 42 frames 
+45:53 ok   v150 buttons while reciting 42 frames 
+45:53 ok   v150 away while reciting 43 frames 
+45:54 ok   v150 look-alike 42 frames 
+45:54 ok   v150 look-alike inside the strip [["mutbox",42,true]]
+45:55 ok   v150 look-alike with buttons 42 frames 
+45:56 ok   v150 look-alike leaves 42 frames 
+45:56 ok   v150 listener message 42 frames 
+45:56 ok   v150 listener message inside the strip [["micSay",42,true]]
+45:57 ok   v150 listener message with buttons 42 frames 
+45:58 ok   v150 listener message leaves 42 frames 
+45:59 ok   v150 recitation ends 42 frames 
+45:59 ok   v150 phone note 42 frames 
+45:59 ok   v150 phone note inside the strip [["phW",44,true]]
+46:00 ok   v150 phone note with buttons 43 frames 
+46:01 ok   v150 phone note leaves 42 frames 
+46:01 ok   v150 phone progress 42 frames 
+46:01 ok   v150 phone progress inside the strip [["phW",42,true]]
+46:02 ok   v150 phone progress with buttons 43 frames 
+46:03 ok   v150 phone progress leaves 42 frames 
+46:04 ok   v150 phone no correction 42 frames 
+46:04 ok   v150 phone no correction inside the strip [["phW",42,true]]
+46:05 ok   v150 phone no correction with buttons 43 frames 
+46:05 ok   v150 phone no correction leaves 42 frames 
+46:06 ok   v150 listening 43 frames 
+46:06 ok   v150 listening inside the strip [["lsbar",44,true]]
+46:07 ok   v150 listening with buttons 42 frames 
+46:07 ok   v150 listening leaves 42 frames 
+46:08 ok   v150 a message comes over the buttons 42 frames 
+46:08 ok   v150 the buttons gave it the place 
+46:09 ok   v150 the phone’s bar hides (+56) 55 frames 
+46:10 ok   v150 touch then 47 frames 
+46:11 ok   v150 it comes back 54 frames 
+46:13 ok   v150 keyboard up 54 frames 
+46:14 ok   v150 keyboard away, search closed 55 frames 
+46:14 scroll 0
+46:17 ok   v150 turned on its side and back 43 frames 
+46:17 ok   v150 at the end as at the start [["2.00 6.00 380.00 721.05",15]]
+46:17 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+46:17 ALL OK
