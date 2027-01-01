@@ -485,7 +485,7 @@ async function reciters(tb,go){ tb.innerHTML='<div class="small">جارٍ تحم
 
 // سورة من ختمة، ثم ما بعدها. at: الثانية التي تبدأ منها
 async function recPlay(x,n,at){ const RC=window.Rec, S=x.s, u=x.u+String(n).padStart(3,'0')+'.mp3', i=S.indexOf(n), me=++RP;
-  const real=RC?(RC.APP?RC.now(u):await RC.real(u)):u; if(me!==RP) return; play(u,'سورة '+sname(n)+'، '+x.n,i>=0&&i<S.length-1?()=>recPlay(x,S[i+1]):null,real,{ic:/المجود/.test(x.k)?'mujawwad':/المعلم/.test(x.k)?'teacher':'murattal',kind:'listen',x,s:n,at:at||0}); }
+  const real=RC?await RC.real(u,x.m,n):u; if(me!==RP) return; play(u,'سورة '+sname(n)+'، '+x.n,i>=0&&i<S.length-1?()=>recPlay(x,S[i+1]):null,real,{ic:/المجود/.test(x.k)?'mujawwad':/المعلم/.test(x.k)?'teacher':'murattal',kind:'listen',x,s:n,at:at||0}); }
 let RP=0;
 // اسم الختمة في «دون إنترنت»: تبدأ من حيث وقف فيها، أو من أولها، ويقف بضغطة ثانية. وبلا إنترنت يُقرأ المحفوظ وحده
 function recName(x){ if(NOW&&NOW.k&&NOW.k.x&&NOW.k.x.m===x.m){ toggle(); return; } const h=window.Rec&&Rec.info().have[x.m], off=navigator.onLine===false; if(off&&!(h&&h.s.length)){ toast('هذه الختمة غير محفوظة على الجهاز، وتحتاج إلى الإنترنت.'); return; }

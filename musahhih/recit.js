@@ -66,7 +66,8 @@ function wifi(on){ if(APP) B.recWifi(!!on); else if(WEB){ W.wifi=!!on; wsave(); 
 const URLS=new Map();
 function now(u){ const {m,s}=split(u); if(!m||!has(m,s)) return u; return APP?loc(m,s):URLS.get(m+':'+s)||u; }
 async function blob(m,s){ const r=await (await caches.open(CN)).match(key(m,s)); return r?r.blob():null; }
-async function real(u){ const {m,s}=split(u); if(!m||!has(m,s)) return u; if(APP) return loc(m,s); const k=m+':'+s; if(URLS.has(k)) return URLS.get(k);
+// m0,s0: رقم الختمة والسورة إن عُرفا، فما حُفظ يعمل ولو تغيّر عنوان مصدره أو ضاع
+async function real(u,m0,s0){ let {m,s}=split(u); if(m0&&has(m0,s0)){ m=m0; s=s0; } if(!m||!has(m,s)) return u; if(APP) return loc(m,s); const k=m+':'+s; if(URLS.has(k)) return URLS.get(k);
   try{ const b=await blob(m,s); if(!b) return u; if(URLS.size>5){ const o=URLS.keys().next().value; URL.revokeObjectURL(URLS.get(o)); URLS.delete(o); } const v=URL.createObjectURL(b); URLS.set(k,v); return v; }catch(e){ return u; } }
 async function bytes(u,a,b){ const {m,s}=split(u); if(!m||!has(m,s)) return null; try{ if(WEB){ const x=await blob(m,s); return x?new Uint8Array(await x.slice(a,b+1).arrayBuffer()):null; }
     const r=await fetch(loc(m,s),{headers:{Range:'bytes='+a+'-'+b}}); if(r.status!==206) return null; const x=new Uint8Array(await r.arrayBuffer()); return x.length&&x.length<=b-a+1?x:null; }catch(e){ return null; } }
