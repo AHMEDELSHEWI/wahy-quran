@@ -1,0 +1,129 @@
+CUT ar-tafsir-al-tabari tried 210 whole 59 side 0 bad 57
+  1:1 v1 leaf 110 SHORT ends leaf 110 next begins 133; TINY h 182
+  1:7 v1 leaf 165 (last) WHOLE page
+  2:123 v2 leaf 496 WHOLE page
+  2:126 v2 leaf 536 SHORT ends leaf 546 next begins 562
+  3:18 v5 leaf 275 WHOLE page
+  3:19 v5 leaf 279 WHOLE page
+  3:112 v5 leaf 683 SHORT ends leaf 684 next begins 687
+  3:127 v6 leaf 39 WHOLE page
+  3:200 v6 leaf 331 (last) SHORT ends leaf 336 next begins 338
+  4:74 v7 leaf 218 SHORT ends leaf 221 next begins 228
+  4:175 v8 leaf 4 (last) WHOLE page
+  6:99 v9 leaf 443 SHORT ends leaf 452 next begins 455
+  6:124 v9 leaf 538 SHORT ends leaf 538 next begins 540
+  6:165 v10 leaf 50 (last) WHOLE page
+  7:27 v10 leaf 131 WHOLE page
+  7:38 v10 leaf 175 SHORT ends leaf 176 next begins 179
+  7:74 v10 leaf 297 SHORT ends leaf 299 next begins 304
+  7:130 v10 leaf 373 WHOLE page
+  7:192 v10 leaf 632 WHOLE page
+  7:205 v10 leaf 666 (last) VOLEND ends leaf 672 volume 692
+  8:1 v11 leaf 4 SHORT ends leaf 23 next begins 26
+  9:1 v11 leaf 302 SHORT ends leaf 304 next begins 341
+  9:127 v12 leaf 89 (last) WHOLE page
+  10:32 v12 leaf 176 WHOLE page
+  10:109 v12 leaf 305 (last) WHOLE page
+  11:118 v12 leaf 631 (last) VOLEND ends leaf 642 volume 670
+  13:40 v13 leaf 572 (last) SHORT ends leaf 579 next begins 587
+  14:15 v13 leaf 613 SHORT ends leaf 616 next begins 620
+  14:49 v13 leaf 727 (last) WHOLE page
+  15:97 v14 leaf 153 (last) SHORT ends leaf 153 next begins 157
+  16:68 v14 leaf 285 SHORT ends leaf 286 next begins 290
+  17:4 v14 leaf 454 WHOLE page
+  17:101 v15 leaf 98 WHOLE page
+  18:31 v15 leaf 255 WHOLE page
+  18:109 v15 leaf 437 (last) SHORT ends leaf 438 next begins 442
+  19:88 v15 leaf 634 (last) WHOLE page
+  20:134 v16 leaf 218 (last) SHORT ends leaf 218 next begins 220
+  21:4 v16 leaf 223 WHOLE page
+  21:14 v16 leaf 235 WHOLE page
+  21:89 v16 leaf 386 WHOLE page
+  21:112 v16 leaf 442 (last) WHOLE page
+  22:78 v16 leaf 633 (last) WHOLE page
+  24:61 v17 leaf 364 (last) SHORT ends leaf 383 next begins 393
+  25:75 v17 leaf 533 (last) SHORT ends leaf 539 next begins 541
+  26:22 v17 leaf 558 WHOLE page
+  26:221 v17 leaf 670 (last) VOLEND ends leaf 673 volume 700
+  27:92 v18 leaf 145 (last) WHOLE page
+  28:87 v18 leaf 351 (last) SHORT ends leaf 352 next begins 354
+  29:68 v18 leaf 443 (last) SHORT ends leaf 443 next begins 445
+  30:58 v18 leaf 527 (last) SHORT ends leaf 527 next begins 530
+  31:34 v18 leaf 583 (last) WHOLE page
+  32:27 v18 leaf 639 (last) WHOLE page
+  35:42 v19 leaf 391 (last) SHORT ends leaf 394 next begins 397
+  37:161 v19 leaf 647 (last) VOLEND ends leaf 656 volume 674
+  38:84 v20 leaf 146 (last) SHORT ends leaf 149 next begins 153
+  41:46 v20 leaf 453 (last) WHOLE page
+  42:52 v20 leaf 540 (last) WHOLE page
+  43:81 v20 leaf 657 (last) WHOLE page
+  44:58 v21 leaf 69 (last) WHOLE page
+  45:31 v21 leaf 105 (last) SHORT ends leaf 107 next begins 110
+  47:38 v21 leaf 230 (last) SHORT ends leaf 233 next begins 235
+  48:28 v21 leaf 319 (last) SHORT ends leaf 332 next begins 334
+  49:18 v21 leaf 397 (last) SHORT ends leaf 397 next begins 399
+  50:41 v21 leaf 472 (last) SHORT ends leaf 475 next begins 478
+  51:58 v21 leaf 555 (last) WHOLE page
+  52:32 v21 leaf 593 (last) VOLEND ends leaf 597 volume 622
+  53:45 v22 leaf 80 (last) SHORT ends leaf 88 next begins 102
+  61:4 v22 leaf 606 WHOLE page
+  61:14 v22 leaf 618 (last) WHOLE page
+  63:8 v22 leaf 660 (last) WHOLE page
+  65:10 v23 leaf 73 (last) SHORT ends leaf 75 next begins 82
+  66:10 v23 leaf 110 (last) SHORT ends leaf 113 next begins 117
+  68:8 v23 leaf 155 SHORT ends leaf 162 next begins 170
+  69:47 v23 leaf 241 (last) WHOLE page
+  71:25 v23 leaf 304 (last) SHORT ends leaf 307 next begins 309
+  72:20 v23 leaf 347 (last) SHORT ends leaf 348 next begins 356
+  74:48 v23 leaf 451 (last) WHOLE page
+  75:37 v23 leaf 526 (last) SHORT ends leaf 526 next begins 528
+  76:6 v23 leaf 537 WHOLE page
+  76:28 v23 leaf 574 (last) SHORT ends leaf 577 next begins 579
+  77:16 v23 leaf 593 (last) WHOLE page
+  78:39 v24 leaf 45 (last) WHOLE page
+  79:37 v24 leaf 98 (last) WHOLE page
+  80:5 v24 leaf 106 SHORT ends leaf 109 next begins 114
+  80:18 v24 leaf 114 WHOLE page
+  80:24 v24 leaf 114 WHOLE page
+  80:31 v24 leaf 117 (last) WHOLE page
+  81:5 v24 leaf 128 WHOLE page
+  81:17 v24 leaf 151 WHOLE page
+  81:21 v24 leaf 164 (last) WHOLE page
+  83:1 v24 leaf 184 SHORT ends leaf 189 next begins 192
+  83:7 v24 leaf 192 SHORT ends leaf 195 next begins 197
+  85:6 v24 leaf 269 WHOLE page
+  85:9 v24 leaf 275 WHOLE page
+  85:11 v24 leaf 275 WHOLE page
+  86:11 v24 leaf 302 (last) WHOLE page
+  87:8 v24 leaf 316 WHOLE page
+  88:1 v24 leaf 325 SHORT ends leaf 332 next begins 337
+  88:17 v24 leaf 337 (last) WHOLE page
+  89:20 v24 leaf 381 (last) SHORT ends leaf 398 next begins 400
+  90:1 v24 leaf 400 (last) SHORT ends leaf 413 next begins 433
+  91:9 v24 leaf 442 (last) WHOLE page
+  92:1 v24 leaf 454 SHORT ends leaf 454 next begins 466
+  92:15 v24 leaf 466 WHOLE page
+  92:19 v24 leaf 477 (last) WHOLE page
+  93:1 v24 leaf 480 (last) SHORT ends leaf 480 next begins 491
+  95:1 v24 leaf 500 SHORT ends leaf 515 next begins 522
+  96:1 v24 leaf 526 SHORT ends leaf 526 next begins 532; TINY h 212
+  96:11 v24 leaf 533 (last) WHOLE page
+  98:5 v24 leaf 555 WHOLE page
+  100:10 v24 leaf 570 (last) WHOLE page
+  101:1 v24 leaf 591 (last) SHORT ends leaf 595 next begins 597
+  102:1 v24 leaf 597 (last) SHORT ends leaf 597 next begins 611
+  106:1 v24 leaf 645 (last) SHORT ends leaf 648 next begins 656
+  108:1 v24 leaf 678 (last) SHORT ends leaf 699 next begins 701
+  111:1 v24 leaf 713 (last) SHORT ends leaf 713 next begins 726
+CUT tafsir-ibn-al-qayyim tried 210 whole 5 side 1 bad 4
+  17:85 v2 leaf 151 SHORT ends leaf 151 next begins 153
+  30:47 v2 leaf 314 (last) WHOLE page
+  44:51 v2 leaf 442 (last) SHORT ends leaf 443 next begins 445
+  57:28 v3 leaf 133 (last) SHORT ends leaf 133 next begins 135
+  58:11 v3 leaf 142 (last) WHOLE page
+  67:20 v3 leaf 174 (last) WHOLE page
+  80:24 v3 leaf 254 (last) WHOLE page
+  90:11 v3 leaf 305 (last) SHORT ends leaf 306 next begins 308
+  94:5 v3 leaf 332 SIDE 3 [332,781,3349,2345,3487]
+  97:1 v3 leaf 344 (last) WHOLE page
+errors: none
