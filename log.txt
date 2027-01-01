@@ -1,0 +1,43 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+26:16 has 9001 shell-v9001
+26:16   sw 3 activated running
+26:16   sw 0 activated running
+26:16   sw 2 activated running
+26:16   sw 1 activated running
+26:25   sw 1 activated stopping
+26:25   sw 0 activated stopping
+26:25   sw 1 activated stopped
+26:25   sw 0 activated stopped
+26:25   sw 2 activated stopping
+26:25   sw 2 activated stopped
+26:50   sw 3 activated stopping
+26:50   sw 3 activated stopped
+26:51   sw 3 activated starting
+26:51   sw 3 activated starting
+26:51   sw 3 activated starting
+26:51   sw 3 activated running
+27:21   sw 3 activated stopping
+27:21   sw 3 activated stopped
+27:22 published 9002
+27:24   sw 3 activated starting
+27:24   sw 3 activated starting
+27:24   sw 3 activated starting
+27:24   sw 3 activated running
+27:25   sw 4 new stopped
+27:25   sw 4 new starting
+27:25   sw 4 new starting
+27:25   sw 4 new starting
+27:25   sw 4 installing starting
+27:25   sw 4 installing running
+27:54   sw 3 activated stopping
+27:54   sw 3 activated stopped
+27:59   sw 3 activated starting
+27:59   sw 3 activated starting
+27:59   sw 3 activated starting
+27:59   sw 3 activated running
+28:04 NOT SHOWN in 40 s; whole after -1 still 9001
+28:05 left and came back once more
+28:13 NOT SHOWN in 8 s; whole after -1 still 9001
+28:13 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2160:195)\n    at async enginePull (<anonymous>:2165:13)\n    at async autoModel0 (<anonymous>:2620:206)\n    at async autoModel (<anonymous>:2615:34)"]
+28:13 ALL OK
