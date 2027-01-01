@@ -20,11 +20,11 @@
     // a book in several volumes: data/ibnkathir-idx.json gives, per surah, [first ayah of each passage, volume, leaf of the scan]
     // (found by ik-builder.html from the archive's own OCR of the 15 volumes and the open text of Ibn Kathir)
     'ar-tafsir-ibn-kathir':{item:'tkather13_202512',br:['ia800401'],sub:'تفسير ابن كثير - ط أولاد الشيخ',dir:'/28/items/tkather13_202512/تفسير ابن كثير - ط أولاد الشيخ',
-      vols:VOLS_IK,vstem:v=>'tkather'+String(v).padStart(2,'0'),ik:'data/ibnkathir-idx.json?v=5',vend:{1:547,2:527,3:480,4:401,5:430,6:507,7:491,8:478,9:461,10:530,11:387,12:367,13:565,14:531}/* the last leaf of the text in a volume whose own last passage is not followed by another: after it stand the tables */,cut:1,vocab:'ar-tafsir-ibn-kathir',oh:1,lead:1,tall:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:215,
+      vols:VOLS_IK,vstem:v=>'tkather'+String(v).padStart(2,'0'),ik:'data/ibnkathir-idx.json?v=6',vend:{1:547,2:527,3:480,4:401,5:430,6:507,7:491,8:478,9:461,10:530,11:387,12:367,13:565,14:531}/* the last leaf of the text in a volume whose own last passage is not followed by another: after it stand the tables */,cut:1,vocab:'ar-tafsir-ibn-kathir',oh:1,lead:1,tall:1,fgap:1,ctop:1,notes:1,wnotes:1,span:20,head:215,
       name:'تفسير القرآن العظيم (تفسير ابن كثير)',ed:'طبعة أولاد الشيخ للتراث، محققة مع تخريج الأحاديث والآثار والحكم عليها'},
     // al-Baghawi, Dar Tayba edition: data/baghawi-idx.json made the same way by ik-builder.html?book=bg (85% of passages found)
     'ar-tafsir-al-baghawi':{item:'quran-tafsir-baghawi-pdf',br:['ia800809','ia600809'],dir:'/6/items/quran-tafsir-baghawi-pdf',
-      vols:VOLS_BG,vstem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0'),ik:'data/baghawi-idx.json?v=3',vend:{1:358,2:316,3:380,4:397,5:432,6:426,7:458,8:600},cut:1,vocab:'ar-tafsir-al-baghawi',oh:1,onecol:1,qfirst:1,lead:1,fgap:1,ctop:1,notes:1,span:20,head:275,
+      vols:VOLS_BG,vstem:v=>'tafsir-baghawi-'+String(v).padStart(2,'0'),ik:'data/baghawi-idx.json?v=4',vend:{1:358,2:316,3:380,4:397,5:432,6:426,7:458,8:600},cut:1,vocab:'ar-tafsir-al-baghawi',oh:1,onecol:1,qfirst:1,lead:1,fgap:1,ctop:1,notes:1,span:20,head:275,
       name:'معالم التنزيل (تفسير البغوي)',ed:'تحقيق محمد عبد الله النمر وعثمان جمعة ضميرية وسليمان مسلم الحرش، دار طيبة'},
     // al-Tabari, Hajr edition ed. al-Turki (archive.org item elshandawily14829): data/tabari-idx.json by ik-builder.html?book=tb
     'ar-tafsir-al-tabari':{item:'elshandawily14829',br:['ia801600','ia601600'],dir:'/5/items/elshandawily14829',
@@ -32,7 +32,7 @@
       name:'جامع البيان عن تأويل آي القرآن (تفسير الطبري)',ed:'تحقيق عبد الله بن عبد المحسن التركي، دار هجر'},
     // al-Qurtubi, al-Risala edition ed. al-Turki (archive.org item quran-tafsir-qurtubi-pdf): data/qurtubi-idx.json by ik-builder.html?book=qt
     'ar-tafseer-al-qurtubi':{item:'quran-tafsir-qurtubi-pdf',br:['ia903105','ia803105'],dir:'/14/items/quran-tafsir-qurtubi-pdf',
-      vols:VOLS_QT,vstem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0'),ik:'data/qurtubi-idx.json?v=7',al:1,qup:1,oh:1,pns:{18:{2:5,3:6}},vend:{1:489,2:505,3:490,4:504,5:491,6:512,7:498,8:511,9:503,10:518,11:474,12:464,13:529,14:453,15:496,16:497,17:492,18:515,19:545,20:507,21:517,22:583},cut:1,vocab:'ar-tafseer-al-qurtubi',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
+      vols:VOLS_QT,vstem:v=>'tafsir-qurtubi-'+String(v).padStart(2,'0'),ik:'data/qurtubi-idx.json?v=8',al:1,qup:1,oh:1,pns:{18:{2:5,3:6}},vend:{1:489,2:505,3:490,4:504,5:491,6:512,7:498,8:511,9:503,10:518,11:474,12:464,13:529,14:453,15:496,16:497,17:492,18:515,19:545,20:507,21:517,22:583},cut:1,vocab:'ar-tafseer-al-qurtubi',onecol:1,lead:1,fgap:1,ctop:1,notes:1,wnotes:1,span:30,head:235,
       name:'الجامع لأحكام القرآن (تفسير القرطبي)',ed:'تحقيق عبد الله بن عبد المحسن التركي، مؤسسة الرسالة'},
     // al-Jalalayn ed. Qabawa beside the mushaf page (archive.org item quran-tafsir-jalalayn-pdf): one page for each page of the mushaf, but the tafsir of an
     // ayah may stand on the page before or after its own; data/jalalayn-idx.json gives, per surah, [from ayah, how many pages off] (from ik-builder.html?book=jl)
