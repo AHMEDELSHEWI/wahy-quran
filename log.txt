@@ -1,0 +1,32 @@
+4
+model name	: Intel(R) Xeon(R) 6973P-C
+52:38 ok   shu nothing cut in the panel []
+52:38 shu shuba ready 1388 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 شعبة ١٤٠٥ 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: شعبة، ١٤٠٥","bad":[]} strip: 
+52:38 ok   shu no words at the foot clean
+52:39 shu sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة
+52:39 ok   shu sheet without it 
+52:41 shu margin هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف. … هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف.
+52:41 ok   shu margin opens, without it 
+52:47 ok   wa nothing cut in the panel []
+52:47 wa warsh ready 785 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 ورش ١٤٠٥ 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: ورش، ١٤٠٥، طول البدل مع التقليل","bad":[]} strip: 
+52:47 ok   wa no words at the foot clean
+52:48 wa sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+52:48 ok   wa sheet without it 
+52:49 wa margin هامش الصفحة إغلاق مُوسَى٥٢ وجه آخر: بالتقليل وقفًا. «الكامل» ص ٨ وفي الصفحة من القواعد العامة الفتح والإمالة، وجه آخر: بالفتح. «الشامل» و«الكامل» ص ٨ يَٰمُوسۭيٰ … د العامة الفتح والإمالة، وجه آخر: بالفتح. «الشامل» و«الكامل» ص ٨ يَٰمُوسۭيٰ، وَٱلسَّلۡوۭيٰ
+52:49 ok   wa margin opens, without it 
+52:55 ok   du nothing cut in the panel []
+52:55 du duri_abi_amr ready 609 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 42 18 وِردي 12px | logBtn 42 18 أخطائي 12px | mbM 83 18 الدوري عن أبي عمرو 11px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: الدوري عن أبي عمرو، ١٤٠٥، توسط المنفصل","bad":[]} strip: 
+52:55 ok   du no words at the foot clean
+52:56 du sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+52:56 ok   du sheet without it 
+52:58 du margin هامش الصفحة إغلاق مُوسَى٥٢ وجه آخر: بالتقليل وقفًا. «الكامل» ص ٨ بَارِئۡكُمۡ٥٣بَارِئۡكُمۡ٥٣ وجه آخر: بالاختلاس. «الشامل» ص ٨ وفي الصفحة من القواعد العامة الإدغا … كَ، نُّؤۡمِنَ لَكَ الفتح والإمالة، وجه آخر: بالفتح. «الكامل» ص ٨ يَٰمُوسۭيٰ، وَٱلسَّلۡوۭيٰ
+52:58 ok   du margin opens, without it 
+53:03 ok   hafs nothing cut in the panel []
+53:03 hafs hafs ready 405 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 51 18 وِردي 12px | logBtn 51 18 أخطائي 12px | mbM 64 18 حفص ١٤٠٥ 12px | fab 36 20  | hideBtn 55 18 إخفاء 12px | adwS2 55 18 بحث 12px | moreBtn 55 18 الإعدادات 12px","aria":"المصحف والرواية: حفص، ١٤٠٥","bad":[]} strip: 
+53:03 ok   hafs no words at the foot clean
+53:04 hafs sheet هامش الصفحة
+53:04 ok   hafs sheet without it 
+53:06 hafs margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … قواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+53:06 ok   hafs margin opens, without it 
+53:06 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2105:195)\n    at async enginePull (<anonymous>:2110:13)\n    at async autoModel0 (<anonymous>:2564:206)\n    at async autoModel (<anonymous>:2559:34)"]
+53:06 ALL OK
