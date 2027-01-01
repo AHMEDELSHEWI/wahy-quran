@@ -1,0 +1,11 @@
+01-01 01:15:35.799   523   523 I configuration_changed: 536894968
+01-01 01:15:35.802   523   523 I configuration_changed: 8
+01-01 01:15:36.905   523   523 I configuration_changed: 512
+01-01 01:15:39.379   523  1111 I configuration_changed: 3
+01-01 01:22:38.290   523   562 I configuration_changed: 536872064
+01-01 01:24:45.965   523   562 I configuration_changed: 536872064
+01-01 01:24:47.527   523  1618 I am_kill : [0,5744,io.github.ahmedelshewi.musahhih,700,kill background]
+01-01 01:24:55.016  6847  6847 I wm_on_stop_called: [71429047,io.github.ahmedelshewi.musahhih.MainActivity,handleRelaunchActivity]
+01-01 01:27:39.118   523  2401 I am_kill : [0,6847,io.github.ahmedelshewi.musahhih,700,kill background]
+01-01 01:32:44.370   523   568 I am_kill : [0,7403,io.github.ahmedelshewi.musahhih,0,stop io.github.ahmedelshewi.musahhih due to installPackageLI]
+01-01 01:32:49.538   523   677 I am_kill : [0,8157,io.github.ahmedelshewi.musahhih,0,stop io.github.ahmedelshewi.musahhih due to from pid 8297]

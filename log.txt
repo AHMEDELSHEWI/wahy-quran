@@ -1,0 +1,155 @@
+01:16:07 API 30 11 webview 83.0.4103.106 83.0.4103.106
+01:16:07 install Performing Streamed Install
+Success
+01:17:32 relaunches 01-01 01:15:35.799   523   523 I configuration_changed: 536894968
+01-01 01:15:35.802   523   523 I configuration_changed: 8
+01-01 01:15:36.905   523   523 I configuration_changed: 512
+01-01 01:15:39.379   523  1111 I configuration_changed: 3
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+01:19:32 engine -1
+01:19:34 [150,"hafs",[]]
+01:19:34 == mic refused then allowed
+01:19:39 asks io.github.ahmedelshewi.musahhih/.MainActivity
+01:19:52 tap null
+01:19:55 says [false,"",[],""]
+01:19:55   FAIL refusal told 
+01:20:57   FAIL mic refused then allowed timeout Input.dispatchTouchEvent
+01:20:57 == call while reciting
+01:20:57 call OK
+01:21:05 io.github.ahmedelshewi.musahhih/.MainActivity [false,"",[],""]
+01:21:11 after io.github.ahmedelshewi.musahhih/.MainActivity [false,"",[],""]
+01:21:11   FAIL still listening after the call 
+01:21:11 == screen off while reciting
+01:21:37 heard s 0 0 [false,"",[],""]
+01:21:37   FAIL listens again 
+01:22:38   FAIL screen off while reciting timeout Input.dispatchTouchEvent
+01:22:38 == rotation
+01:23:42   FAIL rotation timeout Input.dispatchTouchEvent
+01:23:42 == back from every depth
+01:24:43   FAIL back from every depth timeout Input.dispatchTouchEvent
+01:24:43 == killed and opened again
+01:24:49 pid after kill ERR
+Warning: Activity not started, its current task has been brought to the front
+01:24:54   ok   same page [217,"hafs",[]]
+01:24:55 == page process dies
+01:24:55 u0_i9001       6882    958 1498244 307604 do_epoll_wait       0 S com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01:24:55 adbd is already running as root
+
+01:25:03   ok   opens by itself after the page fell [217,"hafs",[]]
+01:25:03 == a surah saved
+01:25:04 top io.github.ahmedelshewi.musahhih/.MainActivity
+01:25:04 wifi only? {"st":"run","wifi":true,"free":5792751616,"keep":314572800,"got":2633177,"why":"","q":[{"m":112,"u":"https:\/\/server10.mp3quran.net\/minsh\/","n":"محمد صديق المنشاوي","r":"حفص عن عاصم","k":"mur","c":114,"s":[67]}],"cur":[{"m":112,"s":67,"b":2321472,"t":6673458}],"gone":[],"have":{"112":{"m":112,"u"
+01:25:05   ok   saved by the app 477
+01:25:05 == listening with the screen off
+01:26:26   FAIL the sound goes on in the dark [[3.975395,false,null],[66.454275,false],76]
+01:27:27 with another screen in front a minute [118.120664,false]
+Warning: Activity not started, its current task has been brought to the front
+01:27:28 == wird reminder
+
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermissionInternal(PermissionManagerService.java:1451)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:1410)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:2287)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:249)
+	at android.os.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:98)
+	at android.os.ShellCommand.exec(ShellCommand.java:44)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21646)
+	at android.os.Binder.shellCommand(Binder.java:929)
+	at android.os.Binder.onTransact(Binder.java:813)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4603)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4305)
+	at android.os.Binder.execTransactInternal(Binder.java:1159)
+	at android.os.Binder.execTransact(Binder.java:1123)
+01:27:28 at 01:30 1
+01:27:37 state on exact yes
+01:31:40   FAIL the reminder came with the program closed 
+01:31:45 tap وِرد التجربة
+01:31:49   ok   it opens the program io.github.ahmedelshewi.musahhih/.MainActivity
+01:31:52 opened at [217,"hafs",[]]
+01:31:54 Back from there -> com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+01:31:56 == share
+01:31:57 ok
+01:32:00   ok   the share sheet android/com.android.internal.app.ChooserActivity
+01:32:03   ok   back to the program io.github.ahmedelshewi.musahhih/.MainActivity
+01:32:03 == pick a file
+/tmp/kitab.pdf: 1 file pushed, 0 skipped. 60.9 MB/s (5009 bytes in 0.000s)
+01:32:10 io.github.ahmedelshewi.musahhih/.MainActivity []
+01:32:23 null
+01:32:30 null
+01:32:43   FAIL the file reached the page []
+01:32:43 == newer app over it
+01:32:44 Performing Streamed Install
+Success
+01:32:49   ok   place, choices and the saved surah stay [333,"hafs",[],"yes",true]
+01:32:49 == airplane mode
+01:32:55   ok   opens [[333,"hafs",[]],false]
+01:33:55   FAIL engine ready 
+01:34:16   FAIL listens [false,"",[],""]
+01:34:22 saved surah plays 2.510258
+01:34:22 == native copy of a large list
+01:34:22 keep 250k, 450k ["ok","ok",450000,"y"]
+01:34:22 page errors none
+01:34:22 crashes none
+01:34:22 FAILED: 12
+01:34:36 39 Performing Streamed Install
+Success 39
+
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermissionInternal(PermissionManagerService.java:1451)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:1410)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:2287)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:249)
+	at android.os.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:98)
+	at android.os.ShellCommand.exec(ShellCommand.java:44)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21646)
+	at android.os.Binder.shellCommand(Binder.java:929)
+	at android.os.Binder.onTransact(Binder.java:813)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4603)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4305)
+	at android.os.Binder.execTransactInternal(Binder.java:1159)
+	at android.os.Binder.execTransact(Binder.java:1123)
+01:34:42    front io.github.ahmedelshewi.musahhih/.MainActivity 9491
+01:34:52    front io.github.ahmedelshewi.musahhih/.MainActivity 9491
+01:35:07    front io.github.ahmedelshewi.musahhih/.MainActivity 9491
+01:35:22    front io.github.ahmedelshewi.musahhih/.MainActivity 9491
+01:35:24 
+01:35:32 41 Performing Streamed Install
+Success 41
+
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermissionInternal(PermissionManagerService.java:1451)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:1410)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:2287)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:249)
+	at android.os.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:98)
+	at android.os.ShellCommand.exec(ShellCommand.java:44)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21646)
+	at android.os.Binder.shellCommand(Binder.java:929)
+	at android.os.Binder.onTransact(Binder.java:813)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4603)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4305)
+	at android.os.Binder.execTransactInternal(Binder.java:1159)
+	at android.os.Binder.execTransact(Binder.java:1123)
+01:35:38    front io.github.ahmedelshewi.musahhih/.MainActivity 9908
+01:35:49    front io.github.ahmedelshewi.musahhih/.MainActivity 9908
+01:36:04    front io.github.ahmedelshewi.musahhih/.MainActivity 9908
+01:36:19    front io.github.ahmedelshewi.musahhih/.MainActivity 9908
+01:36:20 
+01:36:21 events 01-01 01:22:38.290   523   562 I configuration_changed: 536872064
+01-01 01:24:45.965   523   562 I configuration_changed: 536872064
+01-01 01:24:47.527   523  1618 I am_kill : [0,5744,io.github.ahmedelshewi.musahhih,700,kill background]
+01-01 01:24:55.016  6847  6847 I wm_on_stop_called: [71429047,io.github.ahmedelshewi.musahhih.MainActivity,handleRelaunchActivity]
+01-01 01:27:39.118   523  2401 I am_kill : [0,6847,io.github.ahmedelshewi.musahhih,700,kill background]
+01-01 01:31:52.006   523   852 I wm_finish_activity: [0,71429047,9,io.github.ahmedelshewi.musahhih/.MainActivity,app-request]
+01-01 01:32:44.370   523   568 I am_kill : [0,7403,io.github.ahmedelshewi.musahhih,0,stop io.github.ahmedelshewi.musahhih due to installPackageLI]
+01-01 01:32:44.371   523   568 I wm_finish_activity: [0,238536583,10,io.github.ahmedelshewi.musahhih/.MainActivity,proc died without state saved]
+01-01 01:32:49.538   523   677 I am_kill : [0,8157,io.github.ahmedelshewi.musahhih,0,stop io.github.ahmedelshewi.musahhih due to from pid 8297]
+01-01 01:32:49.541   523   677 I wm_finish_activity: [0,56388841,11,io.github.ahmedelshewi.musahhih/.MainActivity,proc died without state saved]
+01-01 01:34:22.441   523   568 I am_kill : [0,8369,io.github.ahmedelshewi.musahhih,0,stop io.github.ahmedelshewi.musahhih due to deletePackageX]
+01-01 01:34:22.442   523   568 I wm_finish_activity: [0,186340986,12,io.github.ahmedelshewi.musahhih/.MainActivity,proc died without state saved]
+01-01 01:35:31.880   523   568 I am_kill : [0,9491,io.github.ahmedelshewi.musahhih,0,stop io.github.ahmedelshewi.musahhih due to installPackageLI]
+01-01 01:35:31.881   523   568 I wm_finish_activity: [0,13173041,13,io.github.ahmedelshewi.musahhih/.MainActivity,proc died without state saved]
+01:36:21 crashes none
