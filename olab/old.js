@@ -1,0 +1,8 @@
+const L=require('./own.js'), {S,F,pdf,adb,sh,shot,log,ok,open,pick,state,draw,asks,all,boot,sleep,PK}=L, fs=require('fs');
+(async()=>{ await require('./srv.js')(S,8123); adb('reverse','tcp:8123','tcp:8123'); sh('settings put global window_animation_scale 0'); sh('settings put system screen_off_timeout 1800000'); sh('svc power stayon true');
+  for(const [n,p,z] of F){ fs.writeFileSync('/tmp/f.pdf',pdf(p,z)); adb('push','/tmp/f.pdf','/sdcard/Download/'+n); } sh('content call --uri content://media --method scan_volume --arg external_primary'); log('webview',(/versionName=(\S+)/.exec(sh('dumpsys package com.google.android.webview'))||[])[1],sh('ls -l /sdcard/Download'));
+  log(adb('install','apk/old.apk').trim()); sh('pm grant '+PK+' android.permission.POST_NOTIFICATIONS'); let C=await open(); await sleep(4000);
+  await pick(C,F.map(f=>f[0]),'MyBooks.open()'); await C.until(`MyBooks._.list&&MyBooks._.list.length>=4&&!document.querySelector('#mbZ .mbp')`,150000); let s=await state(C); shot('1'); ok('kept',all(s,4),s); log('storage',await C.js('(async()=>[await navigator.storage.estimate(),await navigator.storage.persisted()])()')); C.close();
+  sh('am force-stop '+PK); await sleep(1500); C=await open(); s=await state(C); ok('after a stop at once',all(s,4),s); log(await draw(C,'own:by-takrar',85),await draw(C,'own:by-mawsua2',85)); log('asks',await asks(C)); shot('2'); C.close();
+  await boot(); C=await open(); s=await state(C); ok('after a restart of the phone',all(s,4),s); log(await draw(C,'own:by-takrar',85)); C.close();
+  L.done(); process.exit(0); })().catch(e=>{ shot('err'); log('ERR',e.stack); L.done(); process.exit(0); });

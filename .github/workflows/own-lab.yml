@@ -1,0 +1,48 @@
+name: own-lab
+on: { push: { branches: [ lab-own ] } }
+permissions: { contents: write }
+env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "musahhih-apk\nolab" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: |
+          mkdir -p out o; git fetch -q --depth 1 origin 5cf7d0f7f16c06e9f4c70757a631608c788eab32 && git archive FETCH_HEAD musahhih-apk | tar x -C o
+          fix(){ M=$1/app/src/main/java/io/github/ahmedelshewi/musahhih/MainActivity.java
+            sed -i 's|https://ahmedelshewi.github.io/wahy-quran/musahhih/|http://localhost:8123/wahy-quran/musahhih/|; s|OWN_HOST = "ahmedelshewi.github.io"|OWN_HOST = "localhost"|; s|super.onCreate(saved);|super.onCreate(saved); WebView.setWebContentsDebuggingEnabled(true);|' $M
+            sed -i 's|<domain includeSubdomains="true">alwa7y.com</domain>|<domain includeSubdomains="true">alwa7y.com</domain><domain includeSubdomains="true">localhost</domain>|' $1/app/src/main/res/xml/network_security_config.xml; echo "sdk.dir=$ANDROID_HOME" > $1/local.properties; }
+          b(){ (cd $1 && GITHUB_RUN_NUMBER=$2 gradle --no-daemon -q assembleDebug 2>&1 | tail -40); cp $1/app/build/outputs/apk/debug/app-debug.apk out/$3.apk; }
+          fix o/musahhih-apk; fix musahhih-apk; b o/musahhih-apk 43 old; b musahhih-apk 44 new; ls -l out
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: out, retention-days: 1 }
+  emu:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { a: [ "liv-34", "liv-37", "new-34" ] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "musahhih\nolab" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: olab/apk }
+      - run: |
+          mkdir -p olab/out base; git fetch -q --depth 1 origin 5cf7d0f7f16c06e9f4c70757a631608c788eab32 && git archive FETCH_HEAD musahhih | tar x -C base
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH; export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true; J="${{ matrix.a }}"; V=${J#*-}
+          I=$(sdkmanager --list 2>/dev/null | grep -oE "system-images;android-${V}(\.[0-9]+)?;(google_apis|google_apis_ps16k|default|google_apis_playstore);x86_64" | sort -u | awk '/;google_apis;/{print 0,$0} /;google_apis_ps16k;/{print 1,$0} /;default;/{print 2,$0} /playstore;/{print 3,$0}' | sort -k1,1n | head -1 | cut -d' ' -f2); echo "image $I" | tee olab/out/image.txt
+          sdkmanager --install "$I" emulator platform-tools > sdk.log 2>&1 || tail -5 sdk.log
+          echo no | avdmanager create avd -n t -k "$I" -d pixel_6 --force || true; echo "disk.dataPartition.size=12G" >> $ANDROID_AVD_HOME/t.avd/config.ini
+          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 -gpu guest > emu.log 2>&1 &
+          timeout 300 adb wait-for-device; for i in $(seq 120); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 15; adb logcat -G 16M
+          cd olab; timeout 1000 node ${J%%-*}.js ${J%%-*} > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt; adb logcat -d | grep -iE "musahhih|chromium|lowmemory|lmkd" | tail -400 > out/logcat.txt
+      - if: always()
+        run: cd olab/out && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "own-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-own-${{ matrix.a }}
