@@ -57,6 +57,8 @@
       + '#tthb .sh,#tth .sh{color:#17703c}#tthb .df,#tthb .dv,#tth .df,#tth .dv{color:#c8102e}#tthb .dv,#tth .dv{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.32em;text-decoration-skip-ink:none}#tthb .e,#tth .e{font-family:system-ui,sans-serif;color:#666}'
       // «ذكّرني» draws in to a small round button beside it, and stays at hand
       + 'body.ui2.imm.calm.live.tthl .dock .dtop #hintBtn{width:36px;padding:0;font-size:0}body.ui2.imm.calm.live.tthl .dock .dtop #hintBtn::before{content:"؟";font-size:20px}'
+      // «أخطأتُ» the same where the text is shown; beside «ذكّرني» it waits under the line
+      + 'body.ui2.imm.calm.live.tthl .dock .dtop #errBtn:has(+#hintBtn[hidden]){width:36px;padding:0;justify-content:center}body.ui2.imm.calm.live.tthl .dock .dtop #errBtn:has(+#hintBtn[hidden]) .lg{display:none}'
       + '#tth{position:fixed;z-index:20;left:6px;right:6px;bottom:calc(' + S + ' + 44px);background:#fff;border-top:3px solid #c8102e;border-radius:14px;box-shadow:0 -2px 16px rgba(0,0,0,.18);padding:6px 8px 8px;cursor:pointer;color:#222;text-align:center}'
       + '#tth[hidden]{display:none}body.ui2.imm:not(.calm) #tth{bottom:calc(var(--bbh,44px) + 2px)}@media(min-width:700px){#tth{max-width:640px;margin:0 auto}}'
       + '#tth .r{display:grid;grid-template-columns:1fr 1fr}#tth .r>div{padding:0 5px;min-width:0}#tth .r>div+div{border-inline-start:1px solid #e3e3e3}'
