@@ -1,0 +1,20 @@
+  ok   listens ["اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.",[]]
+new version whole                  [1308,"shell-v1056","shell-v1057"]
+  ok   the recitation was not cut 
+  ok   and is still heard 6.656
+  ok   stays while he looks 
+NEWPAGE                            true
+  ok   renewed when he comes back ["v=80"]
+coming                             ["run",[{"m":112,"s":18,"b":6700966,"t":33646454}],[{"m":112,"u":"https://server10.mp3quran.net/minsh/","n":"محمد صديق المنشاوي","r":"حفص عن عاصم","k":"mur","c":114,"s":[18,112,113]}]]
+after the renewal                  ["run",[{"m":112,"u":"https://server10.mp3quran.net/minsh/","n":"محمد صديق المنشاوي","r":"حفص عن عاصم","k":"mur","c":114,"s":[18,112,113]}]]
+  ok   the three surahs arrive ["idle",[],[]]
+second opens                       364
+  ok   notes of both ["2:5","2:6","2:7"]
+place                              120
+  ok   plans of both ["أ","ب","ج"]
+new version with two open          1217
+first alive                        [90,true,true]
+second alive                       [120,false,true]
+wird in the old page               ["hmD وِردي\nإغلاق\nالأوراد\nالحصاد\nالأوسمة\nطلابي وأسرتي\nوِرد اليوم\nالتسميع\nتُحسب الصفحة "]
+errors                             [[],[]]
+FAILED 0
