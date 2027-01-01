@@ -1,0 +1,118 @@
+up 2
+asbab [[2,89],[2,286],[4,102],[4,110],[6,52],[29,60],[108,1],[114,6]]
+asbab sheet 1 4326 [" | صفحة ٢٨"," | صفحة ٩٤"," | صفحة ١٧٩"," | صفحة ١٨١"," | صفحة ٢١٦"," | صفحة ٣٤٢"," | صفحة ٤٦٦"," | صفحة ٤٧٣"]
+irab [[2,286],[3,39],[9,1],[10,15],[15,56],[23,101],[30,43],[108,1]]
+irab sheet 1 2503 ["الجدول في إعراب القرآن وصرفه وبيانه: الآية ٢٨٦ | المجلد ٢، صفحة ١٠١","الجدول في إعراب القرآن وصرفه وبيانه: الآية ٣٩ | المجلد ٢، صفحة ١٧٠","الجدول في إعراب القرآن وصرفه وبيانه: من الآية ١ إلى الآية ٢ | المجلد ٥، صفحة ٢٧٨","الجدول في إعراب القرآن وصرفه وبيانه: الآية ١٥ | المجلد ٦، صفحة ٩١","الجدول في إعراب القرآن وصرفه وبيانه: الآية ٥٦ | المجلد ٧، صفحة ٢٥٣","الجدول في إعراب القرآن وصرفه وبيانه: من الآية ١٠١ إلى الآية ١٠٥ | المجلد ٩، صفحة ٢١١","الجدول في إعراب القرآن وصرفه وبيانه: من الآية ٤٢ إلى الآية ٤٣ | المجلد ١١، صفحة ٥٢","الجدول في إعراب القرآن وصرفه وبيانه: من الآية ١ إلى الآية ٣ | المجلد ١٥، صفحة ٤١٣"]
+tarifi [[8,5],[9,1],[10,22],[12,77],[22,40],[23,22],[34,12],[49,9]]
+tarifi sheet 1 6598 [" | من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، صفحات الطبعة نفسها "," | من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، صفحات الطبعة نفسها "," | من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، صفحات الطبعة نفسها "," | من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، صفحات الطبعة نفسها "," | من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، صفحات الطبعة نفسها "," | من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، صفحات الطبعة نفسها "," | من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، صفحات الطبعة نفسها "," | من «التفسير والبيان لأحكام القرآن» للشيخ عبد العزيز الطريفي، صفحات الطبعة نفسها "]
+errors: none
+up 2
+SRC irab tried 40 ok 40 noocr 0 whole-page 0 LOW 0
+SRC nt-fath tried 40 ok 20 noocr 0 whole-page 0 LOW 20
+  low 2:122 1/11 nt-fath#1 leaf 46 122-122
+  low 2:150 0/14 nt-fath#1 leaf 54 150-150
+  low 2:174 2/14 nt-fath#1 leaf 59 174-174
+  low 4:11 5/14 nt-fath#1 leaf 115 11-11
+  low 4:57 2/14 nt-fath#1 leaf 125 57-57
+  low 5:29 5/11 nt-fath#1 leaf 147 29-29
+  low 7:43 1/14 nt-fath#1 leaf 200 43-43
+  low 10:50 2/9 nt-fath#1 leaf 255 50-50
+  low 11:44 4/14 nt-fath#1 leaf 273 44-44
+  low 12:109 6/14 nt-fath#1 leaf 292 109-109
+  low 17:62 6/14 nt-fath#1 leaf 339 62-62
+  low 18:31 5/14 nt-fath#1 leaf 347 31-31
+  low 21:30 3/13 nt-fath#1 leaf 382 30-30
+  low 24:30 3/12 nt-fath#1 leaf 402 30-30
+  low 35:27 3/14 nt-fath#1 leaf 476 27-27
+  low 46:19 3/8 nt-fath#1 leaf 529 19-19
+  low 54:9 4/9 nt-fath#1 leaf 549 9-9
+  low 56:65 1/5 nt-fath#1 leaf 557 65-65
+  low 61:6 3/14 nt-fath#1 leaf 570 6-6
+  low 71:4 5/13 nt-fath#1 leaf 590 4-4
+SRC nt-kashf tried 40 ok 26 noocr 0 whole-page 0 LOW 14
+  low 2:193 6/14 nt-kashf#1 leaf 112 193-193
+  low 3:136 2/13 nt-kashf#1 leaf 132 136-136
+  low 5:13 1/14 nt-kashf#1 leaf 145 13-13
+  low 6:141 1/14 nt-kashf#1 leaf 377 141-141
+  low 7:188 4/14 nt-kashf#1 leaf 150 188-188
+  low 18:16 5/14 nt-kashf#1 leaf 236 16-16
+  low 18:57 6/14 nt-kashf#1 leaf 239 57-57
+  low 19:32 2/6 nt-kashf#1 leaf 245 32-32
+  low 22:40 3/14 nt-kashf#1 leaf 261 40-40
+  low 23:21 5/13 nt-kashf#1 leaf 228 21-21
+  low 28:7 5/14 nt-kashf#1 leaf 330 7-7
+  low 40:40 4/14 nt-kashf#1 leaf 319 40-40
+  low 48:27 5/14 nt-kashf#1 leaf 340 27-27
+  low 65:1 3/14 nt-kashf#1 leaf 380 1-1
+SRC nt-asrar tried 40 ok 15 noocr 0 whole-page 0 LOW 25
+  low 2:264 1/14 nt-asrar#1 leaf 153 264-264
+  low 2:271 5/14 nt-asrar#1 leaf 86 271-271
+  low 4:43 3/14 nt-asrar#1 leaf 95 43-43
+  low 5:41 2/14 nt-asrar#1 leaf 100 41-41
+  low 6:141 3/14 nt-asrar#1 leaf 81 141-141
+  low 6:144 2/14 nt-asrar#1 leaf 105 144-144
+  low 7:94 2/11 nt-asrar#1 leaf 108 94-94
+  low 7:124 0/6 nt-asrar#1 leaf 128 124-124
+  low 9:73 1/11 nt-asrar#1 leaf 93 73-73
+  low 9:114 6/14 nt-asrar#1 leaf 145 114-114
+  low 10:83 6/14 nt-asrar#1 leaf 141 83-83
+  low 11:68 4/9 nt-asrar#1 leaf 146 68-68
+  low 11:88 6/14 nt-asrar#1 leaf 143 88-88
+  low 11:94 6/14 nt-asrar#1 leaf 122 94-94
+  low 13:17 0/14 nt-asrar#1 leaf 151 17-17
+  low 16:78 3/13 nt-asrar#1 leaf 103 78-78
+  low 18:75 3/7 nt-asrar#1 leaf 169 75-75
+  low 19:60 1/11 nt-asrar#1 leaf 172 60-60
+  low 21:52 4/9 nt-asrar#1 leaf 177 52-52
+  low 25:53 6/14 nt-asrar#1 leaf 118 53-53
+  low 26:36 1/6 nt-asrar#1 leaf 126 36-36
+  low 29:59 2/5 nt-asrar#1 leaf 199 59-59
+  low 39:24 2/12 nt-asrar#1 leaf 217 24-24
+  low 39:51 3/9 nt-asrar#1 leaf 158 51-51
+  low 56:10 0/2 nt-asrar#1 leaf 230 10-10
+errors: EXC TypeError: Cannot read properties of undefined (reading 'name')
+    at Object.fill (http://127.0.0.1:8099/musahhih/tafscan.js?v=122:310:53)
+    at window.FILL (<anonymous>:7:149)
+    at fitPage (<anonymous>:1354:438)
+    at http://127.0.0.1:8099/musahhih/ui2.js?v=78:181:38
+EXC TypeError: Cannot read properties of undefined (reading 'name')
+    at Object.fill (http://127.0.0.1:8099/musahhih/tafscan.js?v=122:310:53)
+    at window.FILL (<anonymous>:7:149)
+    at fitPage (<anonymous>:1354:438)
+    at refit (http://127.0.0.1:8099/musahhih/ui2.js?v=78:221:128)
+    at sliderUp (http://127.0.0.1:8099/musahhih/ui2.js?v=78:191:190)
+EXC TypeError: Cannot read properties of undefined (reading 'name')
+    at Object.fill (http://127.0.0.1:8099/musahhih/tafscan.js?v=122:310:53)
+    at window.FILL (<anonymous>:7:149)
+    at fitPage (<anonymous>:1354:438)
+    at <anonymous>:1362:92
+EXC TypeError: Cannot read properties of undefined (reading 'name')
+    at Object.fill (http://127.0.0.1:8099/musahhih/tafscan.js?v=122:310:53)
+    at window.FILL (<anonymous>:7:149)
+    at fitPage (<anonymous>:1354:438)
+    at vecPut (<anonymous>:1110:266)
+    at vecRender (<anonymous>:1116:176)
+    at renderImage (<anonymous>:1160:56)
+    at render (<anonymous>:1285:92)
+    at render (<anonymous>:25
+EXC TypeError: Cannot read properties of undefined (reading 'name')
+    at Object.fill (http://127.0.0.1:8099/musahhih/tafscan.js?v=122:310:53)
+    at window.FILL (<anonymous>:7:149)
+    at fitPage (<anonymous>:1354:438)
+    at put (<anonymous>:1111:715)
+EXC TypeError: Cannot read properties of undefined (reading 'name')
+    at Object.fill (http://127.0.0.1:8099/musahhih/tafscan.js?v=122:310:53)
+    at window.FILL (<anonymous>:7:149)
+    at fitPage (<anonymous>:1354:438)
+    at im.onload (<anonymous>:1110:170)
+EXC TypeError: Cannot read properties of undefined (reading 'name')
+    at Object.fill (http://127.0.0.1:8099/musahhih/tafscan.js?v=122:310:53)
+    at window.FILL (<anonymous>:7:149)
+    at fitPage (<anonymous>:1354:438)
+    at http://127.0.0.1:8099/musahhih/ui2.js?v=78:181:38
+EXC TypeError: Cannot read properties of undefined (reading 'name')
+    at Object.fill (http://127.0.0.1:8099/musahhih/tafscan.js?v=122:310:53)
+    at window.FILL (<anonymous>:7:149)
+    at fitPage (<anonymous>:1354:438)
+    at refit (http://127.0.0.1:8099/musahhih/ui2.js?v=78:221:128)
+    at sliderUp (http://127.0.0.1:8099/musahhih/ui2.js?v=78:191:190)
