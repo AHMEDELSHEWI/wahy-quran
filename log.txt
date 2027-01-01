@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+17:38 books known 120 ["musshaf_kuweit","مصحف دولة الكويت للقراءات العشر (ملوَّن)"]
+17:42 taysir نزِّله من موقع الناشر / اختر ملف الكتاب من جهازك
+17:46 huffaz {"page":[55,508],"line":null}
+17:46 ok   huffaz list 
+17:46 من موقع الناشر، دار الحفاظ / ملفات كتبي
+17:47 ok   closes 
+17:52 his files كتاب تجربة في الوقف / ٩٥ صفحة / أضف ملفات / تصحيح أو حذف / كتب أخرى / ملف واحد، ١ ميغابايت
+17:53 اختر الملف. / كتاب تجربة في الوقف / أضف ملفات
+17:53 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2160:195)\n    at async enginePull (<anonymous>:2165:13)\n    at async autoModel0 (<anonymous>:2620:206)\n    at async autoModel (<anonymous>:2615:34)"]
+17:53 ALL OK
