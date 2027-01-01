@@ -1,0 +1,67 @@
+
+===== warsh s3
+errs {"67:3":["y letter «تَفَـٰوُتٍۢ» وُ>بُ"],"67:4":[],"67:5":[],"67:6":[],"67:7":[],"67:8":["y letter «ٱلْغَيْظِ» ظِ>ض","y madd «خَزَنَتُهَآ» اااا>ااااااا"]}
+  ok   plain 67:3-8: no red []
+   all plain 67:3-8 {"67:3":["y letter «تَفَـٰوُتٍۢ» وُ>بُ"],"67:4":[],"67:5":[],"67:6":[],"67:7":[],"67:8":["y letter «ٱلْغَيْظِ» ظِ>ض","y madd «خَزَنَتُهَآ» اااا>ااااااا"]}
+errs {"78:13":[],"78:14":[],"78:15":[]}
+  ok   78:13-15: no red []
+   all 78:13-15 {"78:13":[],"78:14":[],"78:15":[]}
+errs {"67:5":[],"67:6":[]}
+  ok   a few words back: no red []
+   all a few words back {"67:5":[],"67:6":[]}
+errs {"67:4":[],"67:5":[],"67:6":[]}
+  ok   stops inside 67:6, back to 67:4: no red []
+   all stops inside 67:6, back to 67:4 {"67:4":[],"67:5":[],"67:6":[]}
+errs {"67:5":[],"67:6":[]}
+  ok   a wrong word mended at once after a stop: no red []
+   all a wrong word mended at once after a stop {"67:5":[],"67:6":[]}
+errs {"67:5":[],"67:6":["R delete «جَهَنَّمَ» جَ>","R letter «جَهَنَّمَ» هَ>غَ","R letter «جَهَنَّمَ» مَ>ض"],"67:7":[]}
+  ok   a wrong word not mended ["67:6 R delete «جَهَنَّمَ» جَ>","67:6 R letter «جَهَنَّمَ» هَ>غَ","67:6 R letter «جَهَنَّمَ» مَ>ض"]
+   all a wrong word not mended {"67:5":[],"67:6":["R delete «جَهَنَّمَ» جَ>","R letter «جَهَنَّمَ» هَ>غَ","R letter «جَهَنَّمَ» مَ>ض"],"67:7":[]}
+errs {"67:5":["R delete «ٱلدُّنْيَا» ددُ>"],"67:6":[]}
+  ok   a word left out ["67:5 R delete «ٱلدُّنْيَا» ددُ>"]
+   all a word left out {"67:5":["R delete «ٱلدُّنْيَا» ددُ>"],"67:6":[]}
+{"t":21628,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":46499,"e":"ME says","k":"67:4","a":null,"b":null}
+{"t":63231,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":88071,"e":"ME says","k":"67:6","a":null,"b":null}
+{"t":102510,"e":"ME says","k":"67:7","a":null,"b":null}
+{"t":116590,"e":"ME says","k":"67:8","a":null,"b":null}
+{"t":149495,"e":"ME says","k":"78:13","a":null,"b":null}
+{"t":156055,"e":"ME says","k":"78:14","a":null,"b":null}
+{"t":168210,"e":"ME says","k":"78:15","a":null,"b":null}
+{"t":181801,"e":"ME says","k":"67:5","a":0,"b":5}
+{"t":194532,"e":"ME says","k":"67:5","a":3,"b":null}
+{"t":212409,"e":"ME says","k":"67:6","a":null,"b":null}
+{"t":232664,"e":"ME says","k":"67:4","a":null,"b":null}
+{"t":249341,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":274181,"e":"ME says","k":"67:6","a":0,"b":3}
+{"t":280481,"e":"ME says","k":"67:4","a":null,"b":null}
+{"t":297221,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":322061,"e":"ME says","k":"67:6","a":null,"b":null}
+{"t":342313,"e":"ME says","k":"67:5","a":0,"b":3}
+{"t":350699,"e":"ME says","k":"67:8","a":2,"b":3}
+{"t":356189,"e":"ME says","k":"67:5","a":4,"b":null}
+{"t":372657,"e":"ME says","k":"67:6","a":null,"b":null}
+{"t":392946,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":417706,"e":"ME says","k":"67:6","a":0,"b":3}
+{"t":423335,"e":"ME says","k":"67:8","a":3,"b":3}
+{"t":427573,"e":"ME says","k":"67:6","a":5,"b":null}
+{"t":432884,"e":"ME says","k":"67:7","a":null,"b":null}
+{"t":452937,"e":"ME says","k":"67:5","a":0,"b":2}
+{"t":460033,"e":"ME says","k":"67:5","a":4,"b":null}
+{"t":476534,"e":"ME says","k":"67:6","a":null,"b":null}
+  ok   never two sounds at once []
+took 495 s
+
+===== warsh fatiha
+tb:17 fatiha {"1:6":[],"1:7":[],"112:1":[]}
+   [["1:6",8.32,7.27,0.0002,0.0591],["1:7",28.54,27.28,0.0002,0.0243],["112:1",33.28,32.42,0.0002,0.095]]
+  ok   no false red tb:17 fatiha []
+{"t":15660,"e":"ME says","k":"1:6","a":null,"b":null}
+{"t":23224,"e":"ME says","k":"1:7","a":null,"b":null}
+{"t":44108,"e":"ME says","k":"112:1","a":null,"b":null}
+  ok   never two sounds at once []
+took 53 s
+
+FAILED: 0
