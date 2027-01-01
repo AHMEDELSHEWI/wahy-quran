@@ -36,7 +36,7 @@ const on=()=>!!L&&S.sec>0&&(!!MODE||S.all);
 // a phone lets sound start only after a touch: opened in the touch that starts the session, used where the player itself is refused
 let AC=null; const unlock=()=>{ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} };
 
-function begin(l){ L=l; run++; ST=0; HOP=PL=null; OUT=false; HD=''; fed=l.tr.stream.end; VO=[]; talking=deaf=hold=0; lastV=lastH=now(); empty=false; bowed=false; tries=0; PV=0; SP=-1; at=key=''; AUDIO=WR=WAIT=RCH=null; VT=lastV; GQ=-1; clearInterval(tm); tm=setInterval(tick,100); }
+function begin(l){ L=l; run++; ST=0; HOP=PL=null; OUT=false; HD=''; fed=l.tr.stream.end; VO=[]; talking=deaf=hold=0; lastV=lastH=now(); empty=false; bowed=false; tries=0; PV=0; SP=-1; at=key=''; AUDIO=WR=WAIT=RCH=LW=null; VT=lastV; GQ=-1; clearInterval(tm); tm=setInterval(tick,100); }
 function end(){ run++; hush(); save(); clearInterval(tm); L=null; hold=0; talking=0; if(WAIT){ const w=WAIT; WAIT=null; w.res(false); } if(MODE){ const m=MODE; MODE=''; if(m==='salah') dark(false); if(m==='talqin'){ bar(''); uncover(); } } box(''); }
 
 // ---------- what the microphone gives ----------
@@ -105,11 +105,13 @@ function tick(){ if(!L||L.stopping||talking||hold) return; const t=now(); if(t<d
 function after(){ const e=L.tr.ayE; if(e==null) return false; let n=0; for(const [f,v] of VO) if(v&&f>e+0.45*SR) n+=v; return n>0.6*SR; }
 // a mistake (red: heard three times), and he asked to be told the right word: said at his first pause. A slip told while he reads (soon) is answered as soon as he is
 // silent for less than half a second, with the word alone and nothing of the ayah round it (Dec 31: «للكلمة فقط وليس كل الآية»), and the sheikh's word is fetched the moment the slip is known (his words Dec 25: «بيتأخر جدا في التصحيح لو أخطأت»)
-function wrong(a,E,soon){ if(!L||!S.fix||MODE==='salah'||!a) return; const e=(E||[]).find(x=>x.sev==='red'&&x.uth&&/^(letter|haraka|insert|delete|shadda|farsh|word|riwaya)$/.test(x.kind)); if(!e) return; let w=a.u.slice(0,e.uth[0]).split(' ').length-1, nv=0; if(e.alt==='naql'&&w>0&&/^[أإآءٱ]/.test(a.u.split(' ')[w]||'')){ w--; nv=2; } WR={a,w,t:now(),soon}; if(hasRec()){ const n=a.u.split(' ').length; WR.x=C().cmp().wordPiece(a,w,Math.min(n-w,nv||(e.words>1&&e.words<=4?e.words:e.kind==='riwaya'?a.u.slice(e.uth[0],e.uth[1]).trim().split(' ').length:1))).then(x=>{ load(x); return x; }); WR.x.catch(()=>{}); } }
+// LW: the words of this ayah already answered, or waiting to be: a word wrong in two letters is not said twice, and what waits for his breath is not dropped while the ayah is being judged
+let LW=null; function wrong(a,E,soon,same){ if(!L||!S.fix||MODE==='salah'||!a) return; const wd=x=>a.u.slice(0,x.uth[0]).split(' ').length-1, O=LW&&LW.a===a&&(!soon||same)?LW.W:null, e=(E||[]).find(x=>x.sev==='red'&&x.uth&&/^(letter|haraka|insert|delete|shadda|farsh|word|riwaya)$/.test(x.kind)&&!(O&&O.has(wd(x)))); if(!LW||LW.a!==a) LW={a,W:new Set()}; if(e) LW.W.add(wd(e)); if(!soon) LW=null; if(!e){ if(WR&&WR.a===a) WR.t=now(); return; }
+  let w=wd(e), nv=0; if(e.alt==='naql'&&w>0&&/^[أإآءٱ]/.test(a.u.split(' ')[w]||'')){ w--; nv=2; } WR={a,w,t:now(),soon}; if(hasRec()){ const n=a.u.split(' ').length; WR.x=C().cmp().wordPiece(a,w,Math.min(n-w,nv||(e.words>1&&e.words<=4?e.words:e.kind==='riwaya'?a.u.slice(e.uth[0],e.uth[1]).trim().split(' ').length:1))).then(x=>{ load(x); return x; }); WR.x.catch(()=>{}); } }
 // he went into a look-alike of another place (index.html, strayed): at his first pause the sheikh says the words of his own passage, from where he left it, and never goes on with him there
 function stray(){ if(!L||!(on()||S.fix)) return; { const H=L.tr.home; if(MODE==='salah'&&(bowed||!H||H.go||(H.out&&H.out.ai<=6&&H.ai>6))) return; } if(WR) WR=null; ST=now(); tries=0; key=''; const p=place(); if(p) ready(p,false); }
 // what was told of an ayah he had not begun is taken back (index.html, untell): its right word is not said
-function unsay(k){ if(WR&&WR.a.s+':'+WR.a.a===k) WR=null; }
+function unsay(k){ LW=null; if(WR&&WR.a.s+':'+WR.a.a===k) WR=null; }
 async function right(o){ const r=run; if(!o.x) return; try{ const x=await o.x; if(r!==run||talking||hold) return; if(now()-lastV<(o.soon?200:700)){ if(!WR&&now()-o.t<25000) WR=o; return; } log('right',{k:o.a.s+':'+o.a.a,w:o.w,after:Math.round(now()-o.t)}); { const tr=L.tr; if(tr.mode==='track') (L.cuts||(L.cuts=[])).push({ai:tr.ai,w:tr.info(tr.ai).word[tr.c]||0}); } await say([x]); }catch(e){} }
 
 // ---------- the reciter's voice ----------

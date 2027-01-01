@@ -97,10 +97,12 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
       const x0s=L.filter(l=>Math.abs(l.x1-right)<=60&&l.x1-l.x0>200).map(l=>l.x0).sort((a,b)=>a-b);
       cols.push([x0s[x0s.length>>1]??right-600,right]); }
     cols.sort((a,b)=>a[0]-b[0]);
+    // (a page that holds only the last few lines of a surah or of a volume has too few of them to gather into a column: its column is as wide as they are; a title page, all short lines, has none)
+    if(!cols.length){ const q=L.filter(l=>l.y1>=(S.head||0)); if(q.length&&q.length<12&&q.some(l=>l.w.length>=6&&l.x1-l.x0>700)) cols.push([Math.min(...q.map(l=>l.x0)),Math.max(...q.map(l=>l.x1))]); }
     // a book printed in one column whose OCR splits the lines in pieces with right edges apart: one column, the whole width
     if(S.onecol&&cols.length){ let a=Math.min(...cols.map(c=>c[0])), b=Math.max(...cols.map(c=>c[1]));
-      // (al-Tabari's OCR boxes are often only part of a line: the column's left edge is where the long lines start, not their middle)
-      if(S.hq||S.qup){ const x0s=L.filter(l=>l.x1-l.x0>200).map(l=>l.x0).sort((p,q)=>p-q); if(x0s.length) a=Math.min(a,x0s[Math.floor(x0s.length*0.1)]); }
+      // (the OCR's boxes are often only part of a line, and a page's short lines can outnumber its long ones, which would then be left out as too wide: the column's left edge is where the long lines start, not their middle)
+      if(S.hq||S.qup||S.cut){ const x0s=L.filter(l=>l.x1-l.x0>200).map(l=>l.x0).sort((p,q)=>p-q); if(x0s.length) a=Math.min(a,x0s[Math.floor(x0s.length*0.1)]); }
       cols.length=0; cols.push([a,b]); }
     const colOf=l=>{ let bi=-1, bo=0; for(let i=0;i<cols.length;i++){ const [a,b]=cols[i]; if(l.x0>=a-40&&l.x1<=b+40) return i;
         const ov=Math.min(b,l.x1)-Math.max(a,l.x0); if(ov>bo){ bo=ov; bi=i; } }
@@ -238,7 +240,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     await more(4); if(!L.length) return null;
     const txt=V.txt||{}; let t=o.f; while(txt[t+1]!=null&&txt[t+1]===txt[o.f]) t++;
     // (an index that holds the height of the passage's first line, or S.oh: a surah that opens at the head of its page: the cut starts there)
-    const py=o.y!=null?L.findIndex(l=>l.leaf===o.pg+off&&l.y0>=o.y-45):-1, a=py>=0?{i:py,sc:1,how:'hq',k:0}:start(S,L,V,o.AY,Object.assign({},o,{t}),off,o.thr||0.5,0); if(a.i<0) return {miss:true,sc:a.sc};
+    const py=o.y!=null?L.findIndex(l=>l.leaf===o.pg+off&&l.y0>=o.y-45):-1, zn=o.nx&&o.nx.y!=null&&o.nx.s===o.s?L.findIndex(l=>l.leaf>o.nx.pg+off||l.leaf===o.nx.pg+off&&l.y0>=o.nx.y-45):-1,   // (never at the next passage's own heading, when its place is known)
+      a=py>=0?{i:py,sc:1,how:'hq',k:0}:start(S,zn>0?L.slice(0,zn):L,V,o.AY,Object.assign({},o,{t}),off,o.thr||0.5,0); if(a.i<0) return {miss:true,sc:a.sc};
     const ng=txt[t+1]!=null?t+1:null; let ne=ng; if(ng) while(txt[ne+1]!=null&&txt[ne+1]===txt[ng]) ne++;
     const TN=ng?tri(anchor(o.AY,o.s,ng,ne)):null;
     // (al-Tabari often splits one passage's ayat under several headings of his own: a heading that holds this passage's ayat
@@ -254,7 +257,10 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     let end=-1;
     for(let round=0;round<8&&end<0;round++){ let first=-1;
       for(let i=a.i+1;i<L.length;i++){ const l=L[i];
+        if(py>=0&&!S.gh&&o.y>300&&l.leaf===o.pg+off&&l.y0<o.y+110) continue;   // (the heading itself, read in two boxes)
         if(o.nx&&o.nx.y!=null&&(l.leaf>o.nx.pg+off||l.leaf===o.nx.pg+off&&l.y0>=o.nx.y-45)){ end=i; break; }
+        if(o.f===1&&py>=0&&o.y<=300&&l.leaf===o.pg+off&&i-a.i<6&&isH(l)&&!(TN&&hqScore(L,i,TN)>=0.45)) continue;   // (a surah's name, the basmala, then its first passage's own heading: that heading does not end it, however poorly it was read)
+        if(TN&&o.nx&&o.nx.y!=null&&o.nx.s===o.s&&o.nx.f===ng) continue;   // (the next passage's place is known: a line of this one's heading that reads like the next's does not end it)
         if(l.w[0]==='تفسير'&&l.w[1]==='سوره'&&!(S.oh&&py>=0&&l.leaf===o.pg+off)){ end=i; break; }
         if(isH(l)&&first<0&&l.leaf>=minLeaf) first=i;
         if(!TN){ if(isH(l)){ end=i; break; } continue; }
@@ -306,6 +312,8 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     const fi=o.top?L.findIndex(l=>l.leaf===o.pg+off):-1;   // (a surah that opens its own volume: from the head of the page, with its heading and its ayat)
     const a=fi>=0?{i:fi,sc:1,how:'hq',k:0}:pin(o,0)||start(S,L,V,o.AY,o,off,thr,0);
     if(a.i<0) return {miss:true,sc:a.sc};
+    // (the surah's own heading, «تفسير سورة …», under which its first passage begins: a start found a few lines above it, at the end of the surah before, goes down to it, else the cut would end at once at that heading)
+    const hs=i=>L[i].w[0]==='تفسير'&&L[i].w[1]==='سوره'; if(o.f===1&&o.y==null) for(let i=a.i, n=0;i<L.length&&n<400;n+=L[i].w.join('').length,i++) if(hs(i)&&L[i].leaf>=o.pg+off){ a.i=i; break; }
     // (the OCR can read one printed line as two boxes that overlap: the cut starts at the upper one, so its first line is whole)
     while(a.i>0){ const p=L[a.i-1], l=L[a.i]; if(p.leaf===l.leaf&&p.c===l.c&&!p.tall&&p.y0<l.y0&&p.y1>l.y0+15) a.i--; else break; }
     // (S.qup: the height given can stand on the second or third line of the ayat quoted at a passage's head: the cut starts at the line above it that opens with «قوله تعالى»; when it stands on such a line itself, only at one that quotes the ayah's own first words)
@@ -327,15 +335,21 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
     if(S.para&&o.y!=null){ const up=i=>{ const v=L.filter(l=>l.leaf===L[i].leaf&&l.c===L[i].c).map(l=>l.x1).sort((x,y)=>x-y), R=v[Math.floor(v.length*0.8)]; for(let n=0;n<16&&i>0;n++){ const l=L[i], p=L[i-1]; if(l.x1<R-S.para||p.leaf!==l.leaf||p.c!==l.c) break; i--; } return i; };
       a.i=up(a.i); if(b&&!incl){ const e=up(end); if(e>a.i) end=e; } }
     // where the explanation's own last words stand: the passage ends on that line (the next passage's ayat start under it)
-    if(S.lead&&!(b&&b.how==='hq')){ const T=tri(tail(V,o.f)); if(T.size>=8){ let bi=-1, bs=0; const to=b?b.i:L.length;
-        for(let i=a.i+1;i<to;i++){ const W=(L[i-1]?L[i-1].w:[]).concat(L[i].w), X=tri(W); let n=0; for(const x of T) if(X.has(x)) n++;
+    // (not for a volume's last passage whose end is known, unless its text stops before that passage's last ayah)
+    if(S.lead&&!(b&&b.how==='hq')&&!(S.vend&&o.to&&V.txt&&V.txt[o.f]!=null&&V.txt[o.f]===V.txt[o.t])){ const T=tri(tail(V,o.f)); if(T.size>=8){ let bi=-1, bs=0, got=L[a.i].w.join('').length; const to=b?b.i:L.length,
+        // (words like its last ones can stand in the middle of a long explanation: less than half of its letters is never its end)
+        half=skip.length?0:0.5*norm(V.txt[o.f].replace(/\[\[[\s\S]*?\]\]/g,' ')).replace(/ /g,'').length;
+        for(let i=a.i+1;i<to;i++){ got+=L[i].w.join('').length; if(got<half) continue; const W=(L[i-1]?L[i-1].w:[]).concat(L[i].w), X=tri(W); let n=0; for(const x of T) if(X.has(x)) n++;
           const sc=n/T.size; if(sc>bs+0.02){ bs=sc; bi=i; } }
         if(bi>=0&&bs>=0.5){ end=bi; incl=true; byLead=true;
           // the paragraph's last, short line: its few words are often read badly, so it is taken by its place
           while(end+1<to&&L[end+1].leaf===L[end].leaf&&L[end+1].c===L[end].c&&!L[end+1].tall&&L[end+1].y0-L[end].y1<30
             &&(L[end+1].x1-L[end+1].x0<0.55*(L[end].x1-L[end].x0)||L[end+1].w.join('').length<14)) end++; } } }
     if(end<0&&o.to){ end=L.length-1; incl=true; }   // (the volume's last passage: to the end of its text)
-    if(end<0){ end=a.i; while(end+1<L.length&&L[end+1].leaf===L[a.i].leaf) end++; incl=true; }
+    // (where neither was found: to the end of the page on which the next passage begins, of the one before it when that is another surah's own first page, or of this one when nothing is known of the next)
+    if(end<0){ let z=o.nx?o.nx.pg+off:0; if(z&&o.nx.s!==o.s&&!L.some((l,i)=>l.leaf===z&&hs(i))) z--; z=Math.max(L[a.i].leaf,z); end=a.i; while(end+1<L.length&&L[end+1].leaf<=z) end++; incl=true; }
+    // (S.blk: a surah is followed by a blank page, then by its table of ayat and the introduction to the next surah: the surah's last passage ends before the blank page)
+    if(S.blk&&o.nx&&o.nx.s!==o.s) for(let lf=L[a.i].leaf+1;lf<L[end].leaf;lf++) if(PG[lf]&&PG[lf].filter(l=>l.w.length>1).length<3){ while(L[end].leaf>lf) end--; incl=true; break; }
     // a surah's heading ("تفسير سورة ...") belongs to the next surah, not to this passage
     for(let i=a.i+1;i<=end;i++){ const w=L[i].w; if(w[0]==='تفسير'&&w[1]==='سوره'&&!(S.oh&&o.y!=null&&L[i].leaf===o.pg+off)){ end=i; incl=false; break; } }
     const P=[];
@@ -361,7 +375,7 @@ const tri=W=>{ const t=new Set(); for(const w0 of W){ const w='#'+w0+'#'; for(le
         for(let lf=P[0].leaf+1;lf<z;lf++){ if(seen.has(lf)) continue; const r=R[leaves.indexOf(lf)], n=r&&r.status==='fulfilled'?(r.value||[]).map(x=>norm(x[0]||'')).join(' ').split(' ').filter(w=>w.length>1).length:99; if(n<5) continue;
           let k=out.findIndex(p=>p[0]>lf); if(k<0) k=out.length; out.splice(k,0,[lf,Math.max(0,med(A.map(l=>Math.min(...l.map(x=>x.x0))))-14),Math.max(0,T),med(A.map(l=>Math.max(...l.map(x=>x.x1))))+14,med(A.map(l=>Math.max(...l.map(x=>x.y1),...(l.feet||[]).map(x=>x.y1))))+14]); } } }
     // (and none loses its beginning or its end: a book of one column is shown at the column's whole width, as the pages around it have it, also where few words of a page were read)
-    if(o.y!=null&&(!S.gh||S.cw)&&S.onecol){ const X={}; for(const lf of leaves){ const PL=(PG[lf]||[]).concat((PG[lf]||{}).feet||[]).filter(l=>l.x1-l.x0>300); if(!PL.length) continue; const u=PL.map(l=>l.x0).sort((x,y)=>x-y), v=PL.map(l=>l.x1).sort((x,y)=>x-y); X[lf]=[u[Math.floor(u.length*0.1)],v[Math.ceil(v.length*0.95)-1]]; }
+    if((!S.gh||S.cw)&&S.onecol){ const X={}; for(const lf of leaves){ const PL=(PG[lf]||[]).concat((PG[lf]||{}).feet||[]).filter(l=>l.x1-l.x0>300); if(!PL.length) continue; const u=PL.map(l=>l.x0).sort((x,y)=>x-y), v=PL.map(l=>l.x1).sort((x,y)=>x-y); X[lf]=[u[Math.floor(u.length*0.1)],v[Math.ceil(v.length*0.95)-1]]; }
       const CW=S.cw||Math.max(0,...Object.values(X).map(x=>x[1]-x[0])); for(const p of out){ if(p[5]||p[3]-p[1]>CW*0.95) continue; const x=X[p[0]]||[p[1],p[3]]; let u=Math.min(p[1],x[0]-14), v=Math.max(p[3],x[1]+14);
         if(v-u<CW*0.95){ const K=Object.keys(X).filter(l=>(l-p[0])%2===0&&X[l][1]-X[l][0]>CW*0.95).map(l=>X[l]); if(K.length){ u=Math.min(u,Math.min(...K.map(x=>x[0]))-14); v=Math.max(v,Math.max(...K.map(x=>x[1]))+14); } else u=Math.min(u,v-CW-28); } p[1]=Math.max(0,u); p[3]=v; } }
     // (a table of words and meanings is shown at the page's whole width, so no column of it is cut)

@@ -7,16 +7,19 @@
 (function (G) {
   'use strict';
   const FAM = 'KFGQPC Local', HK = '\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08F2', DUAL = '\u064E-\u0651\u06E1';
-  const NEED = /[\u064B-\u064D\u0652\u06DF\u06E3\u06EB\u0649]|\u0640[\u064E-\u0651]*\u0654|[\u0624\u0626]\u0650|\u0640\u0670/;
+  const NEED = /[\u064B-\u064D\u0652\u06DF\u06E3\u06EB\u0649]|\u0640[\u064E-\u0651]*\u0654|[\u0624\u0626]\u0650|\u0640\u0670|\u0639\u0650\u0648\u064E\u062C\u064E\u0627/;
   const ONCE = [[/\u0631\u064E(?:\u0652\u0670\u0654|\u0670\u0654\u0652|\u0670\u0652\u0654)/g, '\u0631\u064E\u0670\u0621\u06E1'],   // فَٱدَّٰرَٰءۡتُمۡ (البقرة ٧٢): ترتيب العلامات في النص المصدر مختل
-    [/\u0635(?:\u064E\u06E3|\u06E3\u064E)/g, '\u0635\u064E\u06DC'], [/\u06EB/g, '\u06EC']];   // ٱلۡمُصَۜيۡطِرُونَ والإشمام في تَأۡمَ۬نَّا، كما يكتبهما المجمع لخطه
+    [/\u0635(?:\u064E\u06E3|\u06E3\u064E)/g, '\u0635\u064E\u06DC'], [/\u06EB/g, '\u06EC'],
+    // سكتات حفص: السين الصغيرة التي في المصحف على «عِوَجَاۜ» و«مَّرۡقَدِنَاۜ» و«مَالِيَهۡۜ» و«مَنۡۜ رَاقٖ» و«بَلۡۜ رَانَ»، وليست في نص البرنامج. ومن لا يسكت من الرواة لفظه غير هذا اللفظ
+    [/(\u0639\u0650\u0648\u064E\u062C\u064E\u0627|\u0645\u0651?\u064E\u0651?\u0631[\u0652\u06E1]\u0642\u064E\u062F\u0650\u0646\u064E\u0627)(?![\u0621-\u06ED])/g, '$1\u06DC'],
+    [/(\u0645\u064E\u0627\u0644\u0650\u064A\u064E\u0647[\u0652\u06E1](?!\u06DC)|\u0645\u064E\u0646[\u0652\u06E1](?= \u0631\u064E\u0627\u0642)|\u0628\u064E\u0644[\u0652\u06E1](?= \u0631\u064E\u0627\u0646\u064E))/g, '$1\u06DC']];   // ٱلۡمُصَۜيۡطِرُونَ والإشمام في تَأۡمَ۬نَّا، كما يكتبهما المجمع لخطه
   // ترميز النص المفتوح إلى ترميز المجمع. الدالة تُطبَّق مرتين فلا يتغير الناتج، لأن النص المعروض قد يُنقل من موضع إلى موضع
   function uth(s) {
     s = String(s); if (!NEED.test(s)) return s;
     // سكونٌ على ألف أو واو بعد ضم أو ياء بعد كسر هو في ترميز المجمع دائرة الحرف الذي لا يُنطق: يبقى
     s = s.replace(/(\u0627|\u064F\u0651?\u0648|\u0650\u0651?[\u064A\u0649])\u0652/g, '$1\u06DF');
     if (/[\u06E1\u0656\u0657\u065E]/.test(s)) s = s.replace(/\u0652/g, '\u06DF');   // نصٌّ سبق تحويله أو جاء من المجمع
-    for (const [a, b] of ONCE) s = s.replace(a, b);
+    const C = G.MushafCtx, hafs = !(C && C.riw && C.riw() !== 'hafs'); ONCE.forEach(([a, b], i) => { if (i < 3 || hafs) s = s.replace(a, b); });   // the saktat (the last two) are Hafs's alone
     s = s.replace(/\u064B\u06ED/g, '\u0657').replace(/\u064C\u06ED/g, '\u065E').replace(/\u064D\u06E2/g, '\u0656').replace(/\u064B\u06E2/g, '\u064E\u06E2').replace(/\u064C\u06E2/g, '\u064F\u06E2').replace(/\u064D\u06ED/g, '\u0650\u06ED')
       .replace(/\u0652/g, '\u06E1').replace(/\u06DF/g, '\u0652').replace(/\u0640(?=\u0670)/g, '')
       .replace(new RegExp('(\u0644[' + DUAL + ']*)\u0640(?:\u0654\u064E|\u064E\u0654)\u0627', 'g'), '$1\u0623\u0653')
@@ -92,7 +95,7 @@
   const clus = w => { const C = []; for (const c of w) { if (C.length && !LET.test(c)) C[C.length - 1] += c; else C.push(c); } return C; };
   // hit(كلمة): أتُلوَّن الكلمة كلها (الكلمة التي فُتحت لوحتها)؟
   function verseHTML(V, esc, hit) { return V.map(([w, r, nl]) => { let n = -1; const h = clus(w).map(c => { if (LET.test(c[0]) && c[0] !== '\u0640') n++; return r >= 0 && n === r ? '<b class="rz">' + esc(c) + '</b>' : esc(c); }).join(''); return (nl === 1 ? '<br>' : nl === 2 ? '<br>' : ' ') + (hit && hit(w) ? '<mark>' + h + '</mark>' : h); }).join('').trim(); }
-  let MT = null, MI = null; const matns = () => MT || (MT = Promise.all(['durrah', 'shatibiyya', 'tayyiba'].map(k => fetch('data/mutun/' + k + '.json?v=6').then(r => { if (!r.ok) throw new Error(k); return r.json(); }))).then(M => MI = index(M)).catch(e => { MT = null; throw e; }));
+  let MT = null, MI = null; const matns = () => MT || (MT = Promise.all(['durrah', 'shatibiyya', 'tayyiba'].map(k => fetch('data/mutun/' + k + '.json?v=7').then(r => { if (!r.ok) throw new Error(k); return r.json(); }))).then(M => MI = index(M)).catch(e => { MT = null; throw e; }));
   // نص الشاهد للعرض (HTML): من المتن إن كان بلا تشكيل، وإلا كما هو. وإذا لم يكن المتن حاضرًا بعدُ كُتب كما هو ثم بُدِّل في موضعه حين يحضر.
   // word: الكلمة التي يشهد لها البيت، تُلوَّن فيه
   const plain = (s, esc, word) => String(s).split(/\s*(?:\.\.\.|…)\s*/).filter(Boolean).map(x => word && G.WordRules ? G.WordRules.mark(x, word, esc) : esc(x)).join('<br>');

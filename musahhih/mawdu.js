@@ -13,10 +13,12 @@ const on=()=>{ if(FORCE) return true; try{ return localStorage.getItem(KEY)==='1
 function load(){ return P||(P=fetch(URL_).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>DB=j).catch(e=>{ P=null; throw e; })); }
 // the passage of ayah a in surah s: its number in the surah, first and last ayah, volume and heading
 function at(s,a){ const L=DB&&DB.s[s-1]; if(!L||!a) return null; let i=0; while(i+1<L.length&&L[i+1][0]<=a) i++; return part(s,i); }
-function part(s,i){ const L=DB.s[s-1], x=L[i], n=C().D().counts?C().D().counts[s-1]:0; return {s,i,a:x[0],b:i+1<L.length?L[i+1][0]-1:(n||last(s)),v:x[1],t:x[2]||'',n:L.length}; }
+function part(s,i){ const L=DB.s[s-1], x=L[i], n=C().D().counts?C().D().counts[s-1]:0; return {s,i,a:x[0],b:i+1<L.length?L[i+1][0]-1:(n||last(s)),v:x[1],t:YA(x[2]||''),n:L.length}; }
+// the book's print leaves the dots of a last ya out («نعم الله على بنى آدم»); on the screen it reads as another word
+const YA=t=>t.replace(/(^|\s)(بن|و?نف|غزوت|نعط|الأمان|الوح|النه|يوص|يدع|الإسلام|يجز|تلق|الداخل|تغن)ى(?=\s|؟|$)/g,'$1$2ي');
 const LAST={}; function last(s){ if(LAST[s]) return LAST[s]; let m=0; for(const y of C().ayat()) if(y.s===s&&y.a>m) m=y.a; return LAST[s]=m; }
 const title=q=>q.t||(q.n===1?'السورة كلها مقطع واحد':'مقطع بلا عنوان في الكتاب');
-const range=(q,s)=>{ const a=C().num({s,a:q.a},0), b=C().num({s,a:q.b}); return a===b?'الآية '+AR(a):'الآيات '+AR(a)+' إلى '+AR(b); };
+const range=(q,s)=>{ const a=C().num({s,a:q.a},0), b=C().num({s,a:q.b}); return a===b?'الآية '+AR(a):b===a+1?'الآيتان '+AR(a)+'-'+AR(b):'الآيات '+AR(a)+' إلى '+AR(b); };
 
 // ---------- the page ----------
 // items: the words' boxes on the picture (W by H); show: neither reciting nor hidden

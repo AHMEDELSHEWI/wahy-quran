@@ -214,7 +214,7 @@ const Himma=(()=>{
     const rows=L.map(([g,T])=>{ const ty=tyOf(g), fin=T.done>=T.t; return [ty,'<div class="hmGoal"><button class="hmGo hmTdGo" data-hmtd="'+g.id+'" title="'+E(doneLine(g,T))+'"><b><span>'+E(wName(g))+'</span><em>'+ARn(T.pct)+'٪'+(ty==='ts'&&T.acc>=0?'، الصحة '+ARn(T.acc)+'٪':'')+'</em></b><span class="hmQ">'+E(leftShort(g,T))+'</span>'+(g.per===5?five(T):'<span class="hmBar"><i style="width:'+T.pct+'%"></i></span>')
       +(T.sil&&!fin?'<span class="small hmSil">'+silN(g,T.sil)+'</span>':'')+'</button>'+'<span class="hmTdB2">'+(fin?'':'<button class="main" data-hmst="'+g.id+'">'+(ty==='tl'?'ابدأ<br>التلاوة':'ابدأ<br>التسميع')+'</button>')+(T.err&&ty==='ts'?'<button class="hmErr" data-hmerr="1">الأخطاء</button>':'')+'<button class="hmEd" data-hmed="'+g.id+'">تعديل<br>أو إلغاء</button></span></div>']; });
     Z.forEach(z=>{ rows.push(['ts','<div class="hmGoal"><button class="hmGo hmTdGo" data-hmhz="'+E(z.id)+'"><b><span>'+E(z.name)+'</span><em>'+(z.done?'تمّت ✓':'')+'</em></b><span class="hmQ">'+E(z.txt)+'</span></button><span class="hmTdB2"><button class="hmEd" data-hmhe="'+E(z.id)+'">تعديل<br>أو إلغاء</button></span></div>']); });
-    const per=Math.max(ADDED?1:2,Math.floor((innerHeight-(ADDED?500:440))/96)), np=Math.ceil(rows.length/per); TP=Math.max(0,Math.min(TP,np-1)); let was='';
+    const two=innerHeight>=700&&L.some(x=>tyOf(x[0])==='tl')&&(Z.length||L.some(x=>tyOf(x[0])==='ts'))?45:0 /* both headings may stand on one page */, per=Math.max(ADDED?1:2,Math.floor((innerHeight-two-(ADDED?500:440))/96)), np=Math.ceil(rows.length/per); TP=Math.max(0,Math.min(TP,np-1)); let was='';
     for(const [ty,x] of rows.slice(TP*per,TP*per+per)){ if(ty!==was){ was=ty; h+='<div class="hmTy"><b>'+Rmz.svg(TYI[ty][0],TYI[ty][1],20)+TYN[ty]+'</b>'+(innerHeight<700&&h.includes('hmGoal')?'':'<span>'+RULE[ty]+'</span>')+'</div>'; } h+=x; }
     return h+(np>1?'<div class="hmOrdN"><button data-hmtp="-1"'+(TP?'':' disabled')+'>السابقة</button><span class="small">'+ARn(TP+1)+' من '+ARn(np)+'</span><button data-hmtp="1"'+(TP<np-1?'':' disabled')+'>التالية</button></div>':''); }
 
@@ -235,17 +235,17 @@ const Himma=(()=>{
   function ntfHTML(){ const st=ntfState(), act=G.filter(g=>!g.arch&&!g.done);
     let h='<h3>تنبيهات الوِرد</h3><div class="fbSet hmNt">'
       +'<label><input type="checkbox" id="ntOn"'+(NT.on?' checked':'')+'> نبّهني إلى وِردي كل يوم</label>'
-      +'<div class="hmRow"><label for="ntAm">تنبيه الصباح</label><input type="time" id="ntAm" value="'+E(NT.am)+'"></div>'
+      +'<div class="hmRow"><label for="ntAm">تنبيه الصباح</label>'+ArTime('ntAm',E(NT.am))+'</div>'
       +'<label><input type="checkbox" id="ntEv"'+(NT.ev?' checked':'')+'> تنبيه آخر إن لم يكتمل وِرد اليوم</label>'
-      +'<div class="hmRow"><label for="ntPm">في الساعة</label><input type="time" id="ntPm" value="'+E(NT.pm)+'"></div>'
-      +'<div class="hmRow"><label for="ntQa">لا تنبيه من</label><input type="time" id="ntQa" value="'+E(NT.qa)+'"><label for="ntQb">إلى</label><input type="time" id="ntQb" value="'+E(NT.qb)+'"></div>';
-    if(act.length){ h+='<div class="small">الأوراد التي يصلك تنبيهها:</div>'; act.forEach(g=>{ h+='<label><input type="checkbox" data-ntw="'+g.id+'"'+(NT.off[g.id]?'':' checked')+'> '+E(wName(g))+'</label>'; }); }
+      +'<div class="hmRow"><label for="ntPm">في الساعة</label>'+ArTime('ntPm',E(NT.pm))+'</div>'
+      +'<div class="hmRow"><label for="ntQa">لا تنبيه من</label>'+ArTime('ntQa',E(NT.qa))+'<label for="ntQb">إلى</label>'+ArTime('ntQb',E(NT.qb))+'</div>';
+    if(act.length){ h+='<div class="small">الأوراد التي يصلك تنبيهها:</div>'; if(act.length>4&&innerHeight>=700) h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 10px">'; act.forEach(g=>{ h+='<label><input type="checkbox" style="flex:none" data-ntw="'+g.id+'"'+(NT.off[g.id]?'':' checked')+'> '+E(wName(g))+'</label>'; }); if(act.length>4&&innerHeight>=700) h+='</div>'; }
     h+='<div class="small" id="ntQ" style="color:#a3261c;font-weight:600">'+quietNote()+'</div><div class="small">لا يصلك تنبيه في يوم أتممتَ فيه وِردك، ولا في وقت الهدوء. وإذا ضغطتَ على التنبيه فُتح البرنامج على الصفحة التي تبدأ منها بروايتها.</div>';
     if(APK()) h+=st==='on'?'<div class="hmRow"><span class="small">التنبيهات مسموح بها في هاتفك.</span><button data-hm="ntest">جرّب التنبيه الآن</button></div>'
                          :'<div class="hmRow"><span class="small">لم تسمح للبرنامج بالتنبيهات بعد.</span><button class="main" data-hm="nask">اسمح بالتنبيهات</button></div>';
     else { h+='<div class="small">في المتصفح لا يصل التنبيه إلا والبرنامج مفتوح. ليصلك وهو مغلق ثبّت <a href="https://github.com/AHMEDELSHEWI/wahy-quran/releases/latest/download/musahhih.apk">تطبيق أندرويد</a>، أو أضف موعدًا إلى تقويم هاتفك.</div>';
       if(st==='ask') h+='<div class="hmRow"><button class="main" data-hm="nask">اسمح بالتنبيهات في المتصفح</button></div>'; else if(st==='on') h+='<div class="hmRow"><button data-hm="ntest">جرّب التنبيه الآن</button></div>'; else h+='<div class="small" style="color:#a3261c;font-weight:600">'+(st==='denied'?'التنبيهات ممنوعة لهذا الموقع في متصفحك. اسمح بها من إعداداته.':'هذا المتصفح لا يدعم التنبيهات.')+'</div>';
-      h+='<div class="hmRow"><label for="hmTime">موعد في التقويم</label><input type="time" id="hmTime" value="'+E((()=>{ try{ return localStorage.getItem('mus.remT'); }catch(e){ return ''; } })()||'20:00')+'"><button data-hm="ics">أضف التذكير إلى التقويم</button></div>'; }
+      h+='<div class="hmRow"><label for="hmTime">موعد في التقويم</label>'+ArTime('hmTime',E((()=>{ try{ return localStorage.getItem('mus.remT'); }catch(e){ return ''; } })()||'20:00'))+'<button data-hm="ics">أضف التذكير إلى التقويم</button></div>'; }
     return h+'</div>'; }
   // the same words as the Android notification
   function msgs(slot,test){ const out=[]; G.forEach(g=>{ if(NT.off[g.id]) return; const T=todayOf(g); if(!T||T.done>=T.t) return;
@@ -308,7 +308,7 @@ const Himma=(()=>{
     ['yasin','يس','سمّعتَ سورة يس كلها',()=>allSeen(36)],
     ['baqara','البقرة','سمّعتَ سورة البقرة كلها',()=>allSeen(2)],
     ['amma','جزء عمّ','سمّعتَ جزء عمّ كله',()=>{ const [a,b]=range('juz',30,30); return b>=a&&L.slice(a,b+1).every(Boolean); }],
-    ['page','صفحة متقنة','صفحة كاملة كل آياتها خضراء',()=>{ for(let p=1;p<=604;p++){ const a=C.D.pages[p]-1, b=(p<604?C.D.pages[p+1]:N+1)-2; let ok=true; for(let i=a;i<=b;i++) if(S.m[i]!=='g'){ ok=false; break; } if(ok) return true; } return false; }],
+    ['page','صفحة متقنة','صفحة كاملة كل آياتها متقنة',()=>{ for(let p=1;p<=604;p++){ const a=C.D.pages[p]-1, b=(p<604?C.D.pages[p+1]:N+1)-2; let ok=true; for(let i=a;i<=b;i++) if(S.m[i]!=='g'){ ok=false; break; } if(ok) return true; } return false; }],
     ['s3','ثلاثة أيام','ثلاثة أيام متتالية',()=>Math.max(streak(),S.best||0)>=3],
     ['s7','أسبوع','سبعة أيام متتالية',()=>Math.max(streak(),S.best||0)>=7],
     ['s30','شهر','ثلاثون يومًا متتالية',()=>Math.max(streak(),S.best||0)>=30],

@@ -91,7 +91,7 @@ function norm(s){ s=String(s); const tsh=isT(s); if(tsh) s=rasm(s);
   .replace(/ة/g,'ه')
   .replace(/ا/g,'').replace(/([وي])\1+/g,'$1').replace(/[^\u0621-\u064A0-9]/g,''); }
 // what is typed without its hamza (الارض، امنوا، ال عمران) is looked for without it on both sides
-const soft=s=>s.replace(/ء/g,'');
+const soft=s=>s.replace(/ء/g,'').replace(/([وي])\1+/g,'$1');
 let NX=null, NS2=null; const NW=new Map(), nw=w=>{ let v=NW.get(w); if(v==null) NW.set(w,v=norm(w)); return v; };
 function indexSoft(){ if(NS2) return NS2; NS2=index().map(r=>{ let s='', st=[]; for(const w of r.W){ st.push(s.length); s+=soft(nw(w)); } return {a:r.a,s,st,W:r.W}; }); return NS2; }
 function index(){ if(NX) return NX; const ay=C().ayat(); NX=ay.map(a=>{ const W=a.u.split(' '); let s='', st=[]; for(const w of W){ st.push(s.length); s+=nw(w); } return {a,s,st,W}; }); return NX; }
@@ -114,11 +114,11 @@ const noYa=w=>soft(nw(w)).replace(/ي$/,''); let NS3=null; function indexYa(){ r
 // الكلمة نفسها بألفاتها، لا ما يوافقها بعد حذف الألف: «قال» غير «قُلْ»، و«كتاب» غير «كُتِبَ»
 const hmz=w=>(w.match(/[أإ]/g)||[]).join(''), KW=new Map(), keys=w=>{ let k=KW.get(w); if(!k){ const t=(isT(w)?rasm(w):w).replace(/ىٰ/g,'ى'); KW.set(w,k=[t.replace(/وٰ/g,'ا'),t.replace(/\u0670/g,'')].map(s=>[fold(s),fold(s.replace(/\u064B[\u06D6-\u06ED]*ا(?=[\u06D6-\u06ED]*$)/,''))])); k.push(hmz(w)); } return k; };
 function search(q){ q=q.trim(); const one=!/\s/.test(q), HZ=/[ءأإآؤئ]/, N=(t,f)=>t.trim().split(/\s+/).map(w=>f(w)).join('');
-  const run=(t,strict)=>{ const S=find(N(t,norm),index(),one); if(HZ.test(t)&&(S.n||strict)) return S; const T=find(soft(N(t,norm)),indexSoft(),one); return T.n>S.n||T.full>S.full?T:S; };
+  const run=(t,strict)=>{ const S=find(N(t,norm),index(),one); if(HZ.test(t)&&(S.full||strict)) return S; const T=find(N(t,w=>soft(norm(w))),indexSoft(),one); if(HZ.test(t)&&S.n) return T.full?T:S; return T.n>S.n||T.full>S.full?T:S; };
   const join=(S,T,ok)=>{ if(!S.n) return T; const M=new Map(S.list.map(x=>[x.a,x])); let ch=0; for(const x of T.list) if(ok(x)){ const m=M.get(x.a); if(!m||(x.rk||0)>(m.rk||0)){ M.set(x.a,x); ch=1; } const o=M.get(x.a); for(const y of [m,x]) if(y&&y!==o) y.ws.forEach(w=>o.ws.add(w)); } if(!ch) return S;
     const L=[...M.values()].sort((x,y)=>(y.rk||0)-(x.rk||0)||x.a.s-y.a.s||x.a.a-y.a.a); return {n:L.length,full:L.filter(x=>x.rk===2).length,list:L}; };
-  if(!isT(q)) q=q.replace(/آء/g,'اء').replace(/((?:^|\s)[وفبلك]{0,2}(?:ال|ل)?(?:صل|زك|حي|نج|غد|من|مشك))و([ةه])(?=\s|$)/g,'$1ا$2').replace(/ربوا(?=\s|$)/g,'ربا');   // كما تُكتب في المصحف بلا علاماتها: الصلوة، الزكوة، الربوا
-  q=q.replace(/(^|\s)([وفبلك]{0,2})شئ(?=\s|$)/g,'$1$2شيء').replace(/ىء/g,'يء'); let S=run(q);
+  const q0=q; if(!isT(q)) q=q.replace(/آء/g,'اء').replace(/((?:^|\s)[وفبلك]{0,2}(?:ال|ل)?(?:صل|زك|حي|نج|غد|من|مشك))و([ةه])(?=\s|$)/g,'$1ا$2').replace(/((?:^|\s)[وفبلك]{0,2}(?:ال|ل)?)ربوا(?=\s|$)/g,'$1ربا');   // كما تُكتب في المصحف بلا علاماتها: الصلوة، الزكوة، الربوا
+  q=q.replace(/(^|\s)([وفبك]{0,2})اليل(?=\s|$)/g,'$1$2الليل').replace(/(^|\s)([وفبلك]{0,2})شئ(?=\s|$)/g,'$1$2شيء').replace(/ىء/g,'يء'); let S=run(q); if(/صلوه(\s|$)/.test(q0)) S=join(S,run(q0,1),x=>x.rk===2);   // «ثم الجحيم صلُّوه» غير «الصلوه»
   const y=q.replace(/ى(?=\s|$)/g,'ي'); if(y!==q) S=join(S,run(y,1),x=>x.rk===2);                            // «الذى، فى، يهدى»: ياء بلا نقط
   if(!S.full&&/[يى](?=\s|$)/.test(q)) S=join(S,find(N(q,noYa),indexYa(),one),x=>x.rk===2);                    // «عيسي، الضحي»، و«ذى القربى» معًا
   const t=q.replace(/ة(?=\s|$)/g,'ت'); if(t!==q) S=join(S,run(t,1),x=>x.en);                                  // رحمت، نعمت، امرأت، سنت … بالتاء المفتوحة في مواضع من المصحف

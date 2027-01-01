@@ -101,7 +101,7 @@
     o.q=Promise.all([get(typeof c.data==='function'?c.data(way||c.way()):c.data).then(r=>r.json()),get(c.font).then(r=>r.arrayBuffer())]).then(async([D,B])=>{ const F=await new FontFace(c.family,B.slice(0)).load(); document.fonts.add(F); o.D=D;
       const css='@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}', mk=r=>G0.Vec1405.make(words(D,{foot:foot(c,r,way||(c.way?c.way():'')),mark:r||'',css})); 
       keep([c.font,typeof c.data==='function'?c.data(way||c.way()):c.data],c.ways?c.ways.map(w=>c.data(w)):[]);   // the other ways of this rawi too, so that each opens without internet
-      return o.v=[mk(''),mk(RED),mk(BLUE)]; }).catch(x=>{ delete OPEN[key]; throw x; });
+      o.mk=()=>{ o.nm=naming(key); return [mk(''),mk(RED),mk(BLUE)]; }; return o.v=o.mk(); }).catch(x=>{ delete OPEN[key]; throw x; });
     return o.q; }
   const has=k=>!!(LIST[k]&&!(LIST[k].not&&LIST[k].not())&&(!LIST[k].soon||/[?&]riwtest/.test(G0.location?G0.location.search:''))&&G0.Vec1405&&G0.Vec1405.ok);
   // the mushafs of a rawi, one for each wajh that changes the page: its name, the awjuh it is written in, and whether it is the one his choice opens
@@ -109,11 +109,13 @@
   const R=G0.Riw1405={words,open,has,books,LIST,colour,RED,cur:()=>'',red:()=>false};
   if(typeof document==='undefined'||!G0.Vec1405) return;
   // the words of an ayah for the share picture, the names and the bands stay those of Vec1405 itself
-  const V=G0.Vec1405, O=Object.assign({},V), k=()=>{ const c=R.cur(); return !has(c)?'':LIST[c].way?c+'-'+LIST[c].way():c; };
+  const V=G0.Vec1405, O=Object.assign({},V), k=()=>{ const c=R.cur(); return !has(c)?'':LIST[c].way?same(c+'-'+LIST[c].way()):c; };
+  // two of Warsh's awjuh are one page (the badal of 4 or of 6, both with taqlil) and differ in the name at its foot: when he goes from the one to the other the pages are drawn with the new name
+  const naming=c=>{ const [r,w]=c.split('-'), L=LIST[r]; return w&&L&&L.name?L.name(w):''; }, same=c=>{ const e=OPEN[c]; if(e&&e.v&&e.nm!==naming(c)){ e.v=e.mk(); e.q=Promise.resolve(e.v); } return c; };
   for(const f of ['load','layout','page','pic']) V[f]=(...a)=>{ const c=k(); return c?open(c).then(v=>v[+R.red(a[0])||0][f](...a)):O[f](...a); };
   V.ready=(...a)=>{ const c=k(); if(!c) return O.ready(...a); const v=OPEN[c]&&OPEN[c].v; return v?v[+R.red(a[0])||0].ready(...a):null; };
   V.trim=(...a)=>{ O.trim(...a); for(const c in OPEN) if(OPEN[c].v) OPEN[c].v.forEach(v=>v.trim(...a)); };
-  V.rk=p=>{ const c=k(), r=c&&p?R.red(p):0; return (c||'hafs')+(r===2?'~!':r?'!':''); };
+  V.rk=p=>{ const c=k(), r=c&&p?R.red(p):0; return (c?c+naming(c):'hafs')+(r===2?'~!':r?'!':''); };
   // the rawi chosen now: his words and his font brought, and the form in which he has a word (natija.js writes the ayah as he reads it): {t text, fam its font, red differs from Hafs}, {gone}, {html} where signs are laid over it, or null
   R.openCur=()=>{ const c=k(); return c?open(c):Promise.resolve(null); };
   R.form=(s,a,w)=>{ const c=k(), e=c&&OPEN[c]&&OPEN[c].D&&OPEN[c].D.words[s+':'+a+':'+w]; if(!e) return null; if(e.gone) return {gone:1}; const red=e.red!==0; return !e.t?null:e.o?{html:R.word(s,a,w)||null,t:e.t,fam:LIST[c.split('-')[0]].family,red}:{t:e.t,fam:LIST[c.split('-')[0]].family,red}; };

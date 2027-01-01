@@ -126,7 +126,7 @@ function dialog(id,title){ style(); let d=document.getElementById(id);
     d.querySelector('.x').onclick=()=>d.close(); document.body.appendChild(d); }
   d.querySelector('.top b').textContent=title; return d; }
 function show(d){ try{ if(!d.open) d.showModal(); }catch(e){ d.setAttribute('open',''); } }
-function toast(t){ let el=document.getElementById('fwToast'); if(!el){ style(); el=document.createElement('div'); el.id='fwToast'; el.className='atoast'; document.body.appendChild(el); }
+function toast(t){ let el=document.getElementById('fwToast'); if(!el){ style(); el=document.createElement('div'); el.id='fwToast'; el.className='atoast'; document.body.appendChild(el); el.onclick=()=>{ el.hidden=true; }; }
   const h=[...document.querySelectorAll('dialog[open]')].pop()||document.body; if(el.parentNode!==h) h.appendChild(el);   // داخل الورقة المفتوحة وإلا اختفت وراءها
   el.textContent=t; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,3500); }
 
@@ -275,13 +275,13 @@ function openPlan(){ const d=dialog('fwPlan','خطة الحفظ والمراجع
     else if(a==='done') doneForm(); };
   function doneForm(){ let errN=0; try{ const L=c.lastErrs(); const g=segs[k], o=(s,a)=>s*1000+ +a; for(const q in L||{}){ const [s,a]=q.split(':').map(Number); if(o(s,a)>=o(g.s,g.a1)&&o(s,a)<=o(g.s2||g.s,g.a2)) errN+=(L[q]||[]).filter(e=>e.sev==='red').length; } }catch(e){}
     const g=segs[k]; b.innerHTML='<div class="card"><h4>'+esc(segTxt(g))+'</h4><div class="small">كيف كان حفظك؟</div><div class="chips stars" id="hdR">'+['ضعيف','مقبول','جيد','جيد جدًا','ممتاز'].map((x,i)=>'<button type="button" data-r="'+(i+1)+'" aria-pressed="'+(i===3)+'">'+x+'</button>').join('')+'</div>'
-      +'<div class="row"><label class="f">عدد الأخطاء<input type="number" id="hdE" min="0" value="'+errN+'"></label></div><div class="row"><label class="f">ملاحظة<input type="search" id="hdN" placeholder="مثلًا: أخطأت في متشابه الآية ٣"></label></div>'
+      +'<div class="row"><label class="f">عدد الأخطاء<input type="search" id="hdE" inputmode="numeric" maxlength="4" value="'+AR(errN)+'"></label></div><div class="row"><label class="f">ملاحظة<input type="search" id="hdN" placeholder="مثلًا: أخطأت في متشابه الآية ٣"></label></div>'
       +'<div class="row"><button class="pri" id="hdOk">سجّل الإنجاز</button><button class="sec" id="hdX">رجوع</button></div></div>';
     b.onclick=e=>{ const t=e.target.closest('button'); if(!t) return;
       if(t.dataset.r){ b.querySelectorAll('#hdR button').forEach(x=>x.setAttribute('aria-pressed',x===t)); return; }
       if(t.id==='hdX'){ openPlan(); return; }
       if(t.id==='hdOk'){ const r=+(b.querySelector('#hdR [aria-pressed=true]')||{dataset:{r:4}}).dataset.r;
-        P.done.push({i:k,d:today(),r,e:+b.querySelector('#hdE').value||0,n:b.querySelector('#hdN').value.trim()}); save(); toast('سجّلتُ الحصة، بارك الله في حفظك.'); openPlan(); } }; }
+        P.done.push({i:k,d:today(),r,e:+b.querySelector('#hdE').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))||0,n:b.querySelector('#hdN').value.trim()}); save(); toast('سجّلتُ الحصة، بارك الله في حفظك.'); openPlan(); } }; }
 }
 
 // The plan as the wird sheet and the harvest see it (himma.js, hasad.js). heard(): a portion recited whole from memory is recorded by itself,
@@ -312,7 +312,7 @@ window.Hifz={ add:T=>addPlan(Object.assign({},T,{days:T.days.slice(),start:today
 // والإيقاف رمزان، وما يعمل الآن في شريط ثابت أسفل الورقة، وكل صفحة من الأسماء كاملة بلا تمرير، وأزرارها أول اسم فيها بدل صف الحروف.
 // =====================================================================
 const NEVER=/ياسر\s*الدوسري|ديبان/;   // قاعدته: لا تُعتمد قراءة ياسر الدوسري أبدًا (إبراهيم الدوسري قارئ آخر)، ولا أحمد ديبان («مش عاوز احمد ديبان خالص»، ٢٣ ديسمبر ٢٠٢٦): لا في المكتبة ولا في الإذاعات ولا في التنزيل
-const nmFix=s=>String(s||'').replace(/(^|\s)عبد(?=ال)/g,'$1عبد ').replace(/\s+/g,' ').trim();   // «عبدالحكم» في قائمة المصدر، و«عبد الحكم» في البرنامج كله
+const nmFix=s=>String(s||'').replace(/(^|\s)عبد(?=ال)/g,'$1عبد ').replace(/(^|\s)(?:ابراهيم|أبراهيم)(?=\s|$)/g,'$1إبراهيم').replace(/(^|\s)اسماعيل(?=\s|$)/g,'$1إسماعيل').replace(/(^|\s)اسلام(?=\s|$)/g,'$1إسلام').replace(/\s+/g,' ').trim();   // «عبدالحكم» في قائمة المصدر، و«عبد الحكم» في البرنامج كله
 const FIXED=[{name:'إذاعة القرآن الكريم من القاهرة',short:'القاهرة',url:'https://stream.radiojar.com/8s5u5tpdtwzuv',sub:'البث المباشر للإذاعة المصرية'},
   {name:'إذاعة القرآن الكريم من السعودية',short:'السعودية',url:'https://stream.radiojar.com/0tpy1h0kxtzuv',sub:'البث المباشر، كما في قائمة mp3quran.net'}];
 let AU=null, NOW=null;
@@ -414,7 +414,7 @@ async function recs(){ if(!RECS){ const j=await api('reciters?language=ar','reci
 const TAHBEER=[[17,'ورش عن نافع - بتوسط البدل - مرتل'],[18,'ورش عن نافع - بجمع الأوجه - مرتل'],[19,'قالون عن نافع - بالتوسط مع صلة ميم الجمع - مرتل'],[20,'قالون عن نافع - بجمع الأوجه - مرتل'],[24,'البزي عن ابن كثير - مرتل'],[25,'قنبل عن ابن كثير - مرتل'],[26,'قراءة ابن كثير بجمع البزي وقنبل - مرتل'],[28,'الدوري عن أبي عمرو - بقصر المنفصل - مرتل'],[29,'الدوري عن أبي عمرو - بجمع الأوجه - مرتل'],[30,'السوسي عن أبي عمرو - مرتل'],[32,'حفص عن عاصم - بقصر المنفصل - مرتل'],[33,'شعبة عن عاصم - مرتل'],[34,'قراءة عاصم بجمع شعبة وحفص - مرتل']]
   .map(([i,name])=>({name:'صابر عبد الحكم',moshaf:[{id:900000+i,name,server:'https://storage.cms.itqan.dev/media/uploads/assets/'+i+'/recitations/',surah_total:114,surah_list:Array.from({length:114},(_,k)=>k+1).join(',')}]}));
 // ما تحتاج إليه recit.js من المصحف الواحد
-const recX=(r,m)=>{ const s=String(m.surah_list||'').split(',').map(Number).filter(Boolean); return {m:+m.id,u:String(m.server||'').replace(/\/?$/,'/'),n:nmFix(r.name),r:riwOf(m),k:kindOf(m),c:s.length,s}; };
+const recX=(r,m)=>{ const s=String(m.surah_list||'').split(',').map(Number).filter(Boolean); return {m:+m.id,u:String(m.server||'').replace(/\/?$/,'/'),n:nmFix(r.name),r:riwOf(m),k:AR(kindOf(m)),c:s.length,s}; };
 const recH=m=>{ const h=Rec.info().have[m]; return h?{m:+m,u:h.u,n:nmFix(h.n),r:h.r||'',k:h.k||'',c:h.c||h.s.length,s:h.c===114?Array.from({length:114},(_,i)=>i+1):h.s.slice()}:null; };   // من المحفوظ نفسه، حين لا إنترنت
 const GB=b=>{ const g=b/1e9, m=b/1e6, f=v=>AR(String(v).replace('.','٫')); return g>=1?f(+g.toFixed(1))+' غيغابايت':f(m<10?+m.toFixed(1):Math.round(m))+' ميغابايت'; };
 const surN=n=>n===1?'سورة واحدة':n===2?'سورتان':n%100>=3&&n%100<=10?AR(n)+' سور':AR(n)+' سورة';
@@ -564,7 +564,7 @@ async function offline(tb){ let gone=false; const RC=window.Rec; tb.innerHTML='<
   const leftOf=m=>{ const h=RC.info().have[m], t=RC.total(m); return h&&h.s.length>=114?0:Math.max(0,t-(h?h.b:0)); };
   function plan(){ const ms=new Set(); for(const r of OFR) if(chk.has(r[0])){ const m=midOf(r); if(of(m)&&leftOf(m)>0) ms.add(m); } const I=RC.info(); return [...ms].filter(m=>!I.q.some(q=>q.m===m&&(I.have[m]?I.have[m].s.length:0)+q.s.length>=114)); }
   function draw(){ const I=RC.info();
-    if(pick){ const O=optsOf(pick), v=midOf(pick); const h='<div class="row" style="margin-top:0;align-items:center"><button class="rjb" data-a="bk">رجوع</button><b style="color:var(--green)">'+pick[0]+'</b></div><div class="ofk">'+O.map(x=>{ const t=RC.total(x.m), hv=I.have[x.m]; return '<button data-p="'+x.m+'" aria-pressed="'+(x.m===v)+'">'+(rankN(x.n)<99?'★ ':'')+esc(x.n)+'<small>'+esc((x.r!==pick[0]&&!/^قراءة/.test(x.r)?x.r.replace(/^(ورش|قالون) عن نافع /,'')+'، ':'')+x.k)+'، '+(t?GB(t):'يُقاس عند اختياره')+(hv?'، ✓ '+surN(hv.s.length):'')+'</small></button>'; }).join('')+'</div><div class="small" style="margin-top:8px">★ من مشايخك المعتمدين.'+(/^حفص/.test(pick[0])?' وبقية قرّاء حفص في «القرّاء»، ولكلٍّ منهم زر التنزيل في صفحته.':'')+'</div>'; if(h!==last){ last=h; tb.innerHTML=h; } return; }
+    if(pick){ const O=optsOf(pick), v=midOf(pick); const h='<div class="row" style="margin-top:0;align-items:center"><button class="rjb" data-a="bk">رجوع</button><b style="color:var(--green)">'+pick[0]+'</b></div><div class="ofk">'+O.map(x=>{ const t=RC.total(x.m), hv=I.have[x.m]; return '<button data-p="'+x.m+'" aria-pressed="'+(x.m===v)+'">'+(rankN(x.n)<99?'★ ':'')+esc(x.n)+'<small>'+esc((x.r!==pick[0]&&!/^قراءة/.test(x.r)?x.r.replace(/^(ورش|قالون) عن نافع /,'')+'، ':'')+x.k)+'، '+(t?GB(t):'يُقاس عند اختياره')+(hv?'، ✓ '+surN(hv.s.length):'')+'</small></button>'; }).join('')+'</div><div class="small" style="margin-top:8px">'+(O.some(x=>rankN(x.n)<99)?'★ من مشايخك المعتمدين.':'')+(/^حفص/.test(pick[0])?' وبقية قرّاء حفص في «القرّاء»، ولكلٍّ منهم زر التنزيل في صفحته.':'')+'</div>'; if(h!==last){ last=h; tb.innerHTML=h; } return; }
     const P=plan(), need=P.reduce((t,m)=>t+leftOf(m),0), used=Object.values(I.have).reduce((t,h)=>t+h.b,0), rowM=new Set(OFR.map(midOf)), ban=Object.keys(I.have).map(Number).filter(m=>NEVER.test(I.have[m].n||'')&&I.have[m].s.length), more=Object.keys(I.have).map(Number).filter(m=>!rowM.has(m)&&!NEVER.test(I.have[m].n||'')), say=RC.OLD?'':recSay(I), run=I.q.length>0;
     const qTot=run?I.q.reduce((t,q)=>t+q.s.length,0):0, qHave=run?I.q.reduce((t,q)=>t+(I.have[q.m]?I.have[q.m].s.length:0),0):0;
     const h=(RC.OLD?oldApp:'<div class="small">المحفوظ '+(used?GB(used):'لا شيء بعد')+(I.free>=0?'، والمتاح في الجهاز '+GB(I.free):'')+'.'+(RC.WEB?' التنزيل في المتصفح يستمر ما دام البرنامج مفتوحًا، وفي التطبيق يستمر بعد إغلاقه.':'')+'</div>')

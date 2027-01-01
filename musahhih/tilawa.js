@@ -89,7 +89,7 @@
   // opens the microphone on the open page, the text shown
   async function start() { if (L || busy || X.live || X.STARTING) return false; busy = true; ONCE = true; offOffer(); let stream = null;
     try { document.querySelectorAll('dialog[open]').forEach(d => d.close()); W.hush('mic'); if (!shown()) $('hideBtn').click(); if (!(await engine())) return false; say('');
-      try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }); } catch (e) { say(e && e.name === 'NotFoundError' ? 'لا يوجد ميكروفون متصل بهذا الجهاز.' : 'لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم حاول مرة أخرى.'); return false; }
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }); } catch (e) { say(e && e.name === 'NotFoundError' ? 'لا يوجد ميكروفون متصل بهذا الجهاز.' : e && /^(NotReadable|Abort)Error$/.test(e.name) ? 'لم يُفتح الميكروفون، فقد يكون برنامج آخر يستعمله. أغلقه، ثم اضغط الزر مرة أخرى.' : 'لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم حاول مرة أخرى.'); return false; }
       const Ctx = W.AudioContext || W.webkitAudioContext; let ac; try { ac = new Ctx({ sampleRate: SR }); } catch (e) { ac = new Ctx(); }
       const first = [0]; for (let p = 1; p <= 604; p++) first[p] = X.D.pages[p] - 1; first[605] = X.ayat.length;
       const M = L = { stream, ac, S: new Engine.Stream(), q: [], n: 0, pos: 0, pg: [[0, X.page]], proc: null, stopping: false, seen: performance.now(), snd: performance.now(), riw: riw(), day: today(), turned: 0, got: new Set(), bad: 0,
