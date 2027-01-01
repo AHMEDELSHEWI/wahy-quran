@@ -1,0 +1,4 @@
+ar-tafsir-al-baghawi 83 leaves 674
+ar-tafsir-al-wasit 28 leaves 996
+adwa-al-bayan 28 leaves 1291
+size 9710315 errors none
