@@ -1,0 +1,30 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+51:48 ready 1054
+51:52 fits [0,0,[]]
+51:52 ok   12+ khatmat with a play sign 
+51:52 ok   no tick beside what is saved 
+51:55 {"hid":false,"t":"سورة الفاتحة، الحصري","s":"","c":"٠:٠٢ / ١:٣٠","sl":1,"sk":2,"h":64,"cls":"fwbar hs trk run tm","ct":2.7,"p":false,"src":"https://127.0.0.1:8443/musahhih/__lib/rec/120/001.mp3","tw":218}
+51:55 ok   Warsh plays by its name 
+51:55 ok   bar has place and steps 
+51:55 ok   row lit 
+51:55 fits [0,0,[]]
+51:56 ok   forward ten [2.7,13.7]
+51:57 ok   back ten [13.7,4.6]
+51:58 ok   pulled to 60 % ["٠:٥٤ / ١:٣٠","٠:٥٤ / ١:٣٠",54.8]
+51:58 ok   time shown while it is pulled ٠:٥٤ / ١:٣٠
+52:00 ok   by a finger to 30 % ٠:٢٧ / ١:٣٠
+52:00 ok   second press holds it 
+52:02 ok   third goes on 
+52:26 ok   every other saved khatma plays, «محفوظ أيضًا» too 13
+52:28 ok   back to Warsh where he left it [29.1,27.8]
+52:29 ok   stopped 
+52:30 ok   the small arrow changes the reciter 
+52:34 surah page {"hid":false,"t":"سورة البقرة، الحصري","s":"","c":"٠:٠٢ / ١:٣٠","sl":1,"sk":2,"h":64,"cls":"fwbar hs trk run tm","ct":2.1,"p":false,"src":"https://127.0.0.1:8443/musahhih/__lib/rec/118/002.mp3","tw":218} [0,0,[]]
+52:34 ok   a surah plays from its page 
+52:39 ok   the next surah comes by itself سورة آل عمران، الحصري
+52:40 strip {"hid":false,"t":"سورة آل عمران، الحصري","s":"","c":"٠:٠٢ / ٠:٠٦","sl":1,"sk":2,"h":44,"cls":"fwbar hs trk run tm","ct":3.1,"p":false,"src":"https://127.0.0.1:8443/musahhih/__lib/rec/118/003.mp3","tw":224} [848,892,892]
+52:40 ok   44 px in the strip 
+52:41 ok   the name in the bar opens its surahs 
+52:42 errors []
+52:42 ALL OK
