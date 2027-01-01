@@ -1,0 +1,14 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+52:29 ready 1261 3
+52:35 at rest 2.00 6.00 380.00 733.70
+52:37 ok   hide the text 102 frames []
+52:38 ok   press the microphone, until it listens 31 frames []
+52:38 ok   listening 
+52:38 ok   the buttons left 
+52:48 ok   ten seconds of it 600 frames []
+52:49 ok   buttons and away 100 frames []
+52:51 ok   stop 120 frames []
+52:53 ok   after 90 frames []
+52:53 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2116:195)\n    at async enginePull (<anonymous>:2121:13)\n    at async autoModel0 (<anonymous>:2575:206)\n    at async autoModel (<anonymous>:2570:34)"]
+52:53 ALL OK
