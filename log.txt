@@ -1,0 +1,18 @@
+######## once 1s
+>> fix 0 red {"67:4":"3 delete كَ>, 3 letter تَ>ببَ"} FB [[42.8,"TONE running"],[42.8,"VIB 110,80,110"]] sheikh said []
+sessions row ١ الملك ٤ إلى ٦ ١ يناير ١:٣٥ ص، ١ د، ورش
+>> fix 1 red {"67:4":"3 delete كَ>, 3 letter تَ>ببَ"} FB [[106.5,"TONE running"],[106.5,"VIB 110,80,110"]] sheikh said ["126334 right 67:4 3","126335 sound  "]
+sessions row ١ الملك ٤ إلى ٦ ١ يناير ١:٣٧ ص، ١ د، ورش ١ الملك ٤ إلى ٦ ١ يناير ١:٣٥ ص، ١ د، ورش
+bar with the finding off ["-","-","-","-","-","-","-","-","-","-"]
+bar on again ١٠٠٪ لا أخطاء
+######## again2 238s
+>> wrong twice fix 0 red {"67:4":"3 delete كَ>, 3 letter تَ>ببَ"} FB [59.2] truth [29.2,43.6] sheikh said []
+>> two words fix 0 red {"67:4":"3 delete كَ>, 3 letter تَ>ببَ, 7 letter خَ>ببَ, 7 insert >ببَ, 7 tajweed اا>هُ, 7 letter سِ>ممم, 7 letter ءَ>بُ"} FB [121.7,123.6] truth [104.5,110.7] sheikh said []
+>> wrong twice fix 1 red {"67:4":"3 delete كَ>, 3 letter تَ>ببَ"} FB [196.6] truth [166.7,181] sheikh said ["212476 right 67:4 3","212477 sound  "]
+>> two words fix 1 red {"67:4":"3 delete كَ>, 3 letter تَ>ببَ, 7 insert >ببَ, 7 tajweed اا>هُ, 7 letter سِ>ممم, 7 letter ءَ>بُ"} FB [271.5] truth [247.3,253.5] sheikh said ["280035 right 67:4 3","280036 sound  "]
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2105:195)
+    at async enginePull (<anonymous>:2110:13)
+    at async autoModel0 (<anonymous>:2562:204)
+    at async autoModel (<anonymous>:2557:34)
+END 533s
