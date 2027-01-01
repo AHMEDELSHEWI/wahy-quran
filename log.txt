@@ -1,0 +1,14 @@
+4
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+42:33 ready 1171 0
+42:39 at rest 2.00 6.00 380.00 733.70
+42:41 ok   hide the text 102 frames []
+42:42 ok   press the microphone, until it listens 30 frames []
+42:42 ok   listening 
+42:42 ok   the buttons left 
+42:52 ok   ten seconds of it 600 frames []
+42:53 ok   buttons and away 99 frames []
+42:55 ok   stop 121 frames []
+42:57 ok   after 90 frames []
+42:57 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+42:57 ALL OK
