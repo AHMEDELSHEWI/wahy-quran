@@ -1,0 +1,32 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+19:07 own {"page":[45,542],"share":84.7,"head":[0,45],"foot":[587,53],"over":"","no":"صفحة ٢٣ من ٩٥"}
+19:07 ok   nothing over the page 
+19:07 ok   page right under the title [0,45]
+19:07 ok   title whole 
+19:08 ok   list opens 
+19:08 list متن الشاطبية، تحقيق علي الغامدي / آپ کی فائلوں سے / كتاب_تجربة فقط_د فلان الفلاني.pdf / دوسری فائل چنیں
+19:08 ok   inside the screen 
+19:09 ok   Back closes the list alone 
+19:10 ok   a touch on the page closes it 
+19:11 ok   an arrow turns صفحة ٢٣ من ٩٥ صفحة ٢٤ من ٩٥
+19:13 ok   a finger turns back 
+19:14 ok   another file is asked for 
+19:14 ok   the other file is shown 
+19:14 now آپ کی فائلوں سے
+other.pdf
+19:16 a finger turns صفحة ٢ من ٣
+19:17 an arrow turns صفحة ٣ من ٣
+19:18 ok   Back closes the book 
+19:18 books known 120 ["musshaf_kuweit","مصحف دولة الكويت للقراءات العشر (ملوَّن)"]
+19:26 app, being kept {"page":[45,542],"share":84.7,"head":[0,45],"foot":[587,53],"over":"","no":"صفحة ١ من ٤٦٢"}
+19:26 ok   a thin line alone 
+19:26 list البدور الزاهرة في القراءات العشر (الجزء الأول)، الجزء الأول، تحقيق جماعة من العلماء والباحثين / كتب القراءات، انٹرنیٹ آرکائیو سے / ۳۲٪ محفوظ ہوا (۹ ایم بی میں سے ۳ ایم بی) / اپنی ڈیوائس سے کتاب کی فائل چنیں / انٹرنیٹ آرکائیو میں
+19:28 app, stopped {"page":[99,488],"share":76.3,"head":[0,45],"foot":[587,53],"over":"توقَّف التنزيل.","no":"صفحة ١ من ٤٦٢"}
+19:28 ok   it is said, with its button 
+19:30 app, done {"page":[45,542],"share":84.7,"head":[0,45],"foot":[587,53],"over":"","no":"صفحة ١ من ٤٦٢"}
+19:30 ok   nothing over it 
+19:30 list البدور الزاهرة في القراءات العشر (الجزء الأول)، الجزء الأول، تحقيق جماعة من العلماء والباحثين / كتب القراءات، انٹرنیٹ آرکائیو سے / محفوظ کرنا مکمل ہوا (۹ ایم بی)۔ / اپنی ڈیوائس سے کھولیں / اپنی ڈیوائس سے کتاب کی فائل چنیں / انٹرنیٹ آرکائیو میں
+19:30 ok   open from the device 
+19:31 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2160:195)\n    at async enginePull (<anonymous>:2165:13)\n    at async autoModel0 (<anonymous>:2620:206)\n    at async autoModel (<anonymous>:2615:34)"]
+19:31 ALL OK
