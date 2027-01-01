@@ -1,0 +1,20 @@
+  ok   engine ready ""
+  ok   no such button at rest ""
+  ok   live ""
+  ok   the strip: nothing over another, all within the screen [[8,743,40,40,"visible","grid"],[56,745,55.6,36,"visible","block"],[119.6,745,63,36,"visible","flex"],[289.2,745,86.8,36,"visible","flex"]]
+  ok   asks, with the last words, none from before his beginning ["[\"18:56:0\",\"18:56:1\",\"18:56:2\",\"18:56:3\",\"18:56:4\",\"18:56:5\"]",["وَمَا","نُرۡسِلُ","ٱلۡمُرۡسَلِينَ","إِلَّا","مُبَشِّرِينَ","وَمُنذِرِينَ"]]
+  ok   panel within the screen, above the strip [0,577,384,164,"visible","block"]
+  ok   one touch more and it is counted ["18:56:5"]
+  ok   still listening ""
+  ok   said so ""
+  ok   kind kept ""
+  ok   taken off []
+  ok   asks ""
+  ok   the word touched on the page [[41.19121483020637,193.46182084725737,"18:56:2"],["18:56:2"]]
+  ok   the bars did not come ""
+  ok   the listening goes on ""
+  ok   stopped ""
+  ok   button and panel gone ""
+  ok   kept ["18:56:2"]
+errors: none
+FAILED 0
