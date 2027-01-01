@@ -1,0 +1,45 @@
+hafs-384x785 ok   riwaya and view "hafs imgtaj"
+hafs-384x785 ok   fits: clean result "fits"
+hafs-384x785 ok   fits: picker "fits"
+hafs-384x785 ok   opens at the ayah he chose "سورة الكهف، الآية ٥٦"
+hafs-384x785 ok   fits: a word touched "fits"
+hafs-384x785 ok   one mistake, his "[{\"id\":\"18:56:3\",\"s\":18,\"a\":56,\"w\":3,\"r\":\"hafs\",\"b\":0,\"h\":[[1798794520649.3882,1,1]],\"first\":1798794520649.3882,\"me\":1,\"lv\":1,\"kind\":\"mine\",\"d\":\"\",\"t\":\"\",\"word\":\"إِلَّا\",\"last\":1798794522351,\"eng\":53}]"
+hafs-384x785 ok   kind madd 
+hafs-384x785 ok   taken off: one left 
+hafs-384x785 ok   fits: card of his mark "fits"
+hafs-384x785 ok   two in the result "{\"MODE\":\"now\",\"VIEW\":\"card\",\"F\":\"\",\"POS\":0,\"PG\":0,\"n\":2,\"cards\":7}"
+hafs-384x785 ok   the percentage follows "٩٨٪"
+hafs-384x785 ok   fits: kind on the card "fits"
+hafs-384x785 ok   taken off on the card 
+hafs-384x785 ok   undone 
+hafs-384x785 ok   fits: list "fits"
+hafs-384x785 ok   judged again: both stay 
+hafs-384x785 ok   fits: card of the program "fits"
+hafs-384x785 ok   fits: picker from a card "fits"
+hafs-384x785 ok   a word counted already is not counted twice 
+hafs-384x785 ok   shows it 
+hafs-384x785 ok   fits: card in doubt "fits"
+hafs-384x785 ok   in doubt, settled by him 6
+hafs-384x785 ok   fits: after it "fits"
+hafs-384x785 ok   undone: in doubt again 
+hafs-384x785 ok   in «السابقة» too 
+hafs-384x785 ok   fits: old card "fits"
+hafs-384x785 ok   bubble "fits"
+hafs-384x785 ok   marked from the page ["18:54",3]
+hafs-384x785 ok   bubble still whole "fits"
+hafs-384x785 ok   coloured on the page 
+hafs-384x785 ok   a touch on it opens its card "{\"MODE\":\"old\",\"VIEW\":\"card\",\"F\":\"\",\"POS\":0,\"PG\":0,\"n\":6,\"cards\":0}"
+hafs-384x785 ok   kept after closing and opening 
+hafs-384x785 ok   no mark of this recitation left over 
+hafs-384x785 ok   from the panel 
+hafs-384x785 ok   and off 
+hafs-384x785 ERR ReferenceError: recite is not defined
+    at eval (eval at window.__x (:930:15), <anonymous>:1:1)
+    at window.__x (<anonymous>:930:15)
+    at <anonymous>:1:27
+    at <anonymous>:1:74 in __x("(recite([['2:282',[]],['2:283',[]]]))")
+hafs-384x785 WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
