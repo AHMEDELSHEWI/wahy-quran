@@ -1,0 +1,114 @@
+
+===== warsh s3
+errs {"67:3":["y letter «تَفَـٰوُتٍۢ» وُ>بُ"],"67:4":[],"67:5":[],"67:6":[],"67:7":[],"67:8":[]}
+  ok   plain 67:3-8: no red []
+   all plain 67:3-8 {"67:3":["y letter «تَفَـٰوُتٍۢ» وُ>بُ"],"67:4":[],"67:5":[],"67:6":[],"67:7":[],"67:8":[]}
+errs {"78:13":[],"78:14":[],"78:15":[]}
+  ok   78:13-15: no red []
+   all 78:13-15 {"78:13":[],"78:14":[],"78:15":[]}
+errs {"67:5":[],"67:6":[]}
+  ok   a few words back: no red []
+   all a few words back {"67:5":[],"67:6":[]}
+errs {"67:4":[],"67:5":[],"67:6":[]}
+  ok   stops inside 67:6, back to 67:4: no red []
+   all stops inside 67:6, back to 67:4 {"67:4":[],"67:5":[],"67:6":[]}
+errs {"67:5":["y insert «ٱلدُّنْيَا» >"],"67:6":[]}
+  ok   a wrong word mended at once after a stop: no red []
+   all a wrong word mended at once after a stop {"67:5":["y insert «ٱلدُّنْيَا» >"],"67:6":[]}
+errs {"67:5":[],"67:6":["y insert «عَذَابُ» >ت","R letter «جَهَنَّمَ» جَ>ل","R letter «جَهَنَّمَ» هَ>غَ","R letter «جَهَنَّمَ» مَ>ض"],"67:7":[]}
+  ok   a wrong word not mended ["67:6 R letter «جَهَنَّمَ» جَ>ل","67:6 R letter «جَهَنَّمَ» هَ>غَ","67:6 R letter «جَهَنَّمَ» مَ>ض"]
+   all a wrong word not mended {"67:5":[],"67:6":["y insert «عَذَابُ» >ت","R letter «جَهَنَّمَ» جَ>ل","R letter «جَهَنَّمَ» هَ>غَ","R letter «جَهَنَّمَ» مَ>ض"],"67:7":[]}
+errs {"67:5":["R delete «ٱلدُّنْيَا» ددُ>"],"67:6":[]}
+  ok   a word left out ["67:5 R delete «ٱلدُّنْيَا» ددُ>"]
+   all a word left out {"67:5":["R delete «ٱلدُّنْيَا» ددُ>"],"67:6":[]}
+{"t":19306,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":44145,"e":"ME says","k":"67:4","a":null,"b":null}
+{"t":60905,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":85792,"e":"ME says","k":"67:6","a":null,"b":null}
+{"t":100185,"e":"ME says","k":"67:7","a":null,"b":null}
+{"t":114264,"e":"ME says","k":"67:8","a":null,"b":null}
+{"t":147050,"e":"ME says","k":"78:13","a":null,"b":null}
+{"t":153605,"e":"ME says","k":"78:14","a":null,"b":null}
+{"t":165766,"e":"ME says","k":"78:15","a":null,"b":null}
+{"t":179304,"e":"ME says","k":"67:5","a":0,"b":5}
+{"t":192040,"e":"ME says","k":"67:5","a":3,"b":null}
+{"t":209920,"e":"ME says","k":"67:6","a":null,"b":null}
+{"t":230190,"e":"ME says","k":"67:4","a":null,"b":null}
+{"t":246865,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":271706,"e":"ME says","k":"67:6","a":0,"b":3}
+{"t":278006,"e":"ME says","k":"67:4","a":null,"b":null}
+{"t":294753,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":319585,"e":"ME says","k":"67:6","a":null,"b":null}
+{"t":339834,"e":"ME says","k":"67:5","a":0,"b":3}
+{"t":348217,"e":"ME says","k":"67:8","a":2,"b":3}
+{"t":353708,"e":"ME says","k":"67:5","a":4,"b":null}
+{"t":370287,"e":"ME says","k":"67:6","a":null,"b":null}
+{"t":390492,"e":"ME says","k":"67:5","a":null,"b":null}
+{"t":415252,"e":"ME says","k":"67:6","a":0,"b":3}
+{"t":420883,"e":"ME says","k":"67:8","a":3,"b":3}
+{"t":425237,"e":"ME says","k":"67:6","a":5,"b":null}
+{"t":430730,"e":"ME says","k":"67:7","a":null,"b":null}
+{"t":450750,"e":"ME says","k":"67:5","a":0,"b":2}
+{"t":457848,"e":"ME says","k":"67:5","a":4,"b":null}
+{"t":474444,"e":"ME says","k":"67:6","a":null,"b":null}
+  ok   never two sounds at once []
+took 493 s
+
+===== warsh wrong
+  ok   prompted 
+  ok   called back 
+  ok   at the same word {"t":48922,"e":"prompt","ai":5242,"w":5,"w1":10,"q":3808,"ok":true,"x":{"t0":35.760000000000005,"t1":49.790000000000006}}
+place track 5244
+errs {"67:1":[],"67:2":[],"67:3":["R letter «تَفَـٰوُتٍۢ» وُ>بُ"]}
+reds [ '67:3 R letter «تَفَـٰوُتٍۢ» وُ>بُ' ]
+{"t":10438,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":23198,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":24022,"e":"got","ai":5242,"w":0,"ms":1}
+{"t":24114,"e":"breath","k":1,"g":1.16,"w":3000}
+{"t":33622,"e":"got","ai":5242,"w":5,"ms":0}
+{"t":34722,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2048,"ok":true,"x":{"t0":35.760000000000005,"t1":41.76}}
+{"t":34723,"e":"sound","x":"67:2","t0":35.760000000000005,"t1":41.76}
+{"t":40783,"e":"said","ok":true}
+{"t":41514,"e":"ME says","k":"67:3","a":3,"b":4}
+{"t":46022,"e":"got","ai":5242,"w":6,"ms":1}
+{"t":48222,"e":"got","ai":5242,"w":5,"ms":1}
+{"t":48922,"e":"prompt","ai":5242,"w":5,"w1":10,"q":3808,"ok":true,"x":{"t0":35.760000000000005,"t1":49.790000000000006}}
+{"t":48922,"e":"sound","x":"67:2","t0":35.760000000000005,"t1":49.790000000000006}
+{"t":63042,"e":"said","ok":true}
+{"t":63645,"e":"ME says","k":"67:2","a":5,"b":null}
+{"t":70522,"e":"got","ai":5242,"w":8,"ms":1}
+{"t":70714,"e":"breath","k":0,"g":1.16,"w":2000}
+{"t":76355,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":76520,"e":"got","ai":5243,"w":0,"ms":0}
+{"t":77233,"e":"breath","k":1,"g":1.8,"w":3000}
+{"t":92922,"e":"got","ai":5243,"w":11,"ms":1}
+{"t":93233,"e":"breath","k":0,"g":1.28,"w":2000}
+{"t":101232,"e":"got","ai":5244,"w":0,"ms":0}
+  ok   never two sounds at once []
+took 106 s
+
+===== warsh after
+  ok   prompted 
+errs {"67:1":[],"67:2":["y riwaya «لِيَبْلُوَكُمْ» >"],"67:3":["y letter «تَفَـٰوُتٍۢ» وُ>بُ"]}
+  ok   words the sheikh said and he passed over: not red []
+  ok   67:2 not memorised, 67:3 is [1,3]
+{"t":8965,"e":"ME says","k":"67:1","a":null,"b":null}
+{"t":21723,"e":"ME says","k":"67:2","a":0,"b":4}
+{"t":22447,"e":"got","ai":5242,"w":0,"ms":0}
+{"t":22647,"e":"breath","k":1,"g":1.17,"w":3000}
+{"t":32147,"e":"got","ai":5242,"w":5,"ms":0}
+{"t":33247,"e":"prompt","ai":5242,"w":5,"w1":7,"q":2046,"ok":true,"x":{"t0":35.760000000000005,"t1":41.76}}
+{"t":33248,"e":"sound","x":"67:2","t0":35.760000000000005,"t1":41.76}
+{"t":39308,"e":"said","ok":true}
+{"t":40240,"e":"ME says","k":"67:2","a":8,"b":null}
+{"t":41547,"e":"got","ai":5242,"w":5,"ms":1}
+{"t":47463,"e":"ME says","k":"67:3","a":null,"b":null}
+{"t":48047,"e":"got","ai":5243,"w":0,"ms":1}
+{"t":48247,"e":"breath","k":1,"g":1.8,"w":3000}
+{"t":63947,"e":"got","ai":5243,"w":11,"ms":0}
+{"t":64247,"e":"breath","k":0,"g":1.29,"w":2000}
+{"t":72070,"e":"got","ai":5244,"w":0,"ms":0}
+  ok   never two sounds at once []
+took 76 s
+
+FAILED: 0
