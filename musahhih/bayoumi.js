@@ -52,10 +52,10 @@ function into(B){ B.push([T+' › تُفتح الآن (ملوَّنة، '+TQ+')'
 // the shift of his own copy: the one he or the picker set, {off} (the shift) or {front} (how many PDF pages stand before page 1); else that of a file the public has too, by its exact size
 async function shift(id,blob){ const L=window.OwnLib; if(!L) return null; const o=await L.get('o:'+id); if(o&&Number.isFinite(o.off)) return o.off; if(o&&Number.isFinite(o.front)) return o.front-1; const k=blob&&((get(id)||{}).known||[]).find(x=>x[0]===blob.size); return k?k[1]:null; }
 // his own mushaf-like books that are on the device with a known shift: they too open at the ayah's page
-let mine=[]; async function look(){ try{ const L=window.OwnLib, ks=L?await L.keys():[], out=[]; for(const b of books) if(!b.live&&b.mus&&ks.includes('u:'+b.id)&&await shift(b.id,await L.get('u:'+b.id))!=null) out.push(b); mine=out; }catch(e){} return mine; }
+let mine=[]; async function look(){ try{ const L=window.OwnLib, ks=L?await L.keys():[], out=[]; for(const b of books) if(!b.live&&b.mus&&ks.includes('u:'+b.id)&&await shift(b.id,await L.get('u:'+b.id))!=null) out.push(b); for(const x of ['own:sh-shula','own:sh-suyuti','own:sh-zuhur']) if(window.MyBooks&&MyBooks.sura&&MyBooks.sura(x,2)) out.push(M.get(x)); mine=out; }catch(e){} return mine; }
 const btn=b=>'<button class="go" type="button" data-tib="'+b.id+'">'+b.s+'</button>';
 // the row of buttons in the word panel: where = mut | qir | taf
-const AT={mut:['own:by-takrar','own:by-tarmiz','own:by-muallim'],qir:['quran-10ashr','own:sh-tashil'],taf:['fpquran-gami-uolom','own:by-tafmawdu','own:by-mawduat','own:by-mawadi','own:by-kalimat']};
+const AT={mut:['own:by-takrar','own:by-tarmiz','own:by-muallim'],qir:['quran-10ashr','own:sh-tashil','own:sh-shula','own:sh-suyuti','own:sh-zuhur'],taf:['fpquran-gami-uolom','own:by-tafmawdu','own:by-mawduat','own:by-mawadi','own:by-kalimat']};
 const ALLAT=new Set([].concat(...Object.values(AT)));
 function row(where){ return AT[where].map(get).filter(b=>b.live||mine.includes(b)).concat(where==='mut'?mine.filter(b=>!ALLAT.has(b.id)):[]).map(btn).join(''); }
 return {books,get,add,into,own:OWN,shift,look,row,title:T}; })();

@@ -212,12 +212,12 @@ function draw(){ if(!Z) return; const B=$('.mbB'); $('[data-a=back]').hidden=!(E
   if(!all.length){ B.innerHTML=h+wanted(); return; }
   if(RW) h+='<p class="mbq">أراجع ملفاتك بنفسي وأربطها بصفحات المصحف: '+AR(Math.min(RW.n,RW.i+1))+' من '+AR(RW.n)+'. لا حاجة إلى إعادة اختيارها.</p><div class="mbp"><i style="width:'+(100*(RW.i+.5)/RW.n)+'%"></i></div>';
   const T=books(), one=24, n=Math.ceil(T.length/one); PGB=Math.max(0,Math.min(n-1,PGB));
-  h+='<p>اضغط كتابًا ليُفتح'+(T.some(b=>of(b).some(f=>f.off!=null))?'. وما رُبط منها بالمصحف يُفتح على صفحة آيتك.':'.')+'</p><div class="mbk bk'+(T.length>14?' lo':'')+'">'+T.slice(PGB*one,PGB*one+one).map(b=>btn('go',esc(nm(b))+'<small>'+what(b)+'</small>',b)).join('')+'</div>'+nav('pgb',PGB,n)
+  h+='<p>اضغط كتابًا ليُفتح'+(T.some(b=>of(b).some(f=>f.off!=null)||sura(b,2))?'. وما رُبط منها بالمصحف يُفتح على صفحة آيتك.':'.')+'</p><div class="mbk bk'+(T.length>14?' lo':'')+'">'+T.slice(PGB*one,PGB*one+one).map(b=>btn('go',esc(nm(b))+'<small>'+what(b)+'</small>',b)).join('')+'</div>'+nav('pgb',PGB,n)
     +'<div class="mbr">'+btn('add','أضف ملفات')+btn('every','تصحيح أو حذف')+(needs()?btn('need','كتب أخرى'):'')+'</div><p class="mbq">'+cnt(all.length)+'، '+gb(all.reduce((a,f)=>a+f.size,0))+'، على جهازك وحده.</p>'; B.innerHTML=h; }
 let PGB=0;
 // what he has of a book, in a few words, with nothing asked of him
 function what(b){ const F=of(b), P=F.filter(f=>f.off!=null); if(b===SAL){ const V=new Set(F.map(f=>f.vol).filter(v=>v>0)), c=V.size; return (c?c===1?'مجلد واحد':c===2?'مجلدان':AR(c)+(c<11?' مجلدات':' مجلدًا'):'')+(F.some(f=>f.vol===0)?(c?' مع التقديم':'التقديم'):''); }
-  if(!P.length) return F.length>1?cnt(F.length):AR(F[0].n)+(F[0].n===1?' صفحة':F[0].n===2?' صفحتان':F[0].n%100>2&&F[0].n%100<11?' صفحات':' صفحة'); const J=JZ.slice(0,30).map((_,i)=>juzOf(b,i+1)), k=J.filter(x=>x).length; return k===30?'المصحف كاملًا، على صفحة آيتك':(k===1?'جزء واحد':k===2?'جزآن':AR(k)+(k<11?' أجزاء':' جزءًا'))+'، على صفحة آيتك'; }
+  if(sura(b,2)) return 'على سورة آيتك'; if(!P.length) return F.length>1?cnt(F.length):AR(F[0].n)+(F[0].n===1?' صفحة':F[0].n===2?' صفحتان':F[0].n%100>2&&F[0].n%100<11?' صفحات':' صفحة'); const J=JZ.slice(0,30).map((_,i)=>juzOf(b,i+1)), k=J.filter(x=>x).length; return k===30?'المصحف كاملًا، على صفحة آيتك':(k===1?'جزء واحد':k===2?'جزآن':AR(k)+(k<11?' أجزاء':' جزءًا'))+'، على صفحة آيتك'; }
 // one file: a page of it, its book, and the number printed on that page
 function which(B){ B.innerHTML='<p>من أي كتاب؟</p><div class="mbk k3">'+[...BK.values()].map(b=>btn('book',esc(b.short||b.name),b.id,ED.book===b.id)).join('')+'</div>'; }
 function edit(B){ if(ED.ask) return which(B); const f=ED.f, q=f.off==null?0:pageOf(f,ED.i), v=ED.none===ED.i?'':ED.off!=null?ED.i-ED.off:q>=first(f)?q:''; ED.v=v>=1?v:0;
@@ -230,7 +230,7 @@ async function act(a,v){ if(!a) return; if(a==='x') return Z.close(); if(a==='st
   if(a==='wt'){ WT=v; return draw(); } if(a==='for') return pick(v); if(a==='need'){ PRV=TAB; TAB='!'; return draw(); }
   if(a==='again') return openSheet(FOR); if(a==='keep'){ await keep(); return draw(); } if(a==='every'){ PRV=TAB; TAB='*'; PGI=0; return draw(); } if(a==='pgi'){ PGI+=+v; return draw(); }
   if(a==='pgb'){ PGB+=+v; return draw(); } if(a==='opn'){ const f=L.find(x=>x.k===v); if(f){ LEAD.set(f.book,f.k); Z.close(); BK.get(f.book).open(); } return; } 
-  if(a==='go'){ if(!mus(v)&&v!==SAL&&of(v).length>1){ PRV=TAB; TAB='>'+v; PGI=0; return draw(); } Z.close(); const b=BK.get(v); return b.open(); }
+  if(a==='go'){ if(!mus(v)&&v!==SAL&&of(v).length>1){ PRV=TAB; TAB='>'+v; PGI=0; return draw(); } Z.close(); const b=BK.get(v); return atSura(v,hereKey())||b.open(); }
   if(a==='ed'){ const f=L.find(x=>x.k===v); if(f) editF(f); return; }
   if(!ED) return; const f=ED.f;
   if(a==='leaf'){ const i=ED.i+(+v); if(i>=1&&i<=f.n){ hold(); ED.i=i; ED.say=''; ED.none=0; draw(); } return; } if(a==='book'){ ED.book=v; ED.ask=0; ED.say=''; return draw(); }
@@ -262,6 +262,17 @@ const LEAD=new Map(), lead=id=>{ const F=of(id); return F.find(f=>f.k===LEAD.get
 async function alias(k){ if(!L) await ready(); const f=lead(k.slice(2)); if(!f) return null; return k[0]==='o'?(f.off==null?null:{off:f.off-1}):blob(f); }
 async function aliases(){ if(!L) await ready(); return [...new Set(L.map(f=>f.book).filter(b=>b&&b!=='huffaz'))].map(b=>'u:'+b); }
 // ---------- a leaf of his tied to the mushaf's page: every word and ayah where it stands ----------
+// three commentaries on the Shatibiyya in his files are scanned pictures with no text: the leaf where each surah's chapter starts, read from their own contents pages (Jan 1 2027), for the copy of exactly that size
+const SURA={
+ 'own:sh-shula':[9267740,'1:55 2:167 3:198 4:213 5:223 6:229 7:246 8:257 9:261 10:264 11:270 12:275 13:280 14:284 15:286 16:288 17:291 18:295 19:305 20:308 21:313 22:316 23:319 24:322 25:325 26:328 27:330 28:335 29:337 30:339 34:346 36:350 37:352 38:354 39:356 40:358 41:359 42:360 45:365 47:368 55:373 56:375 58:377 68:382 75:386 78:389 96:394'],
+ 'own:sh-suyuti':[9205590,'1:45 2:183 3:213 4:226 5:236 6:242 7:259 8:270 9:274 10:278 11:284 12:290 13:296 14:300 15:303 16:307 17:310 18:315 19:324 20:328 21:334 22:337 23:340 24:343 25:346 26:349 27:352 28:358 29:361 30:363 31:365 32:367 33:368 34:372 36:376 37:379 38:382 39:384 40:386 41:388 42:389 45:395 47:398 51:401 55:404 56:406 58:409 68:415 75:421 78:425 96:433'],
+ 'own:sh-zuhur':[5624511,'2:91 3:120 4:134 5:143 6:151 7:166 8:178 9:182 10:186 11:193 12:200 13:207 14:212 15:214 16:216 17:219 18:224 19:233 20:237 21:245 22:248 23:251 24:255 25:258 26:261 27:264 28:269 29:273 30:275 34:282 36:286 37:289 38:292 39:295 40:297 41:300 42:301 45:306 47:309 55:314 56:316 58:319 68:323 75:328 78:331 96:337']};
+// the leaf of his own copy at the chapter of surah s; 0 = the book is not one of these, or he has another copy
+function sura(id,s){ const x=SURA[id]; if(!x||!of(id).some(f=>f.size===x[0])) return 0; let r=0; for(const e of x[1].split(' ')){ const [a,b]=e.split(':'); if(+a<=s) r=+b; } return r; }
+// opens the book at the chapter of the ayah k «s:a»; 0 = it can not
+function atSura(id,k){ const n=sura(id,+String(k||'').split(':')[0]), b=window.Bayoumi&&Bayoumi.get(id); if(!n||!b) return 0; const w=document.getElementById('wd'), was=w&&w.open; if(was){ w.close(); window.LibOnClose=()=>{ try{ w.showModal(); }catch(e){} }; } window.LibOpen(id,b.t,b.g||Bayoumi.title,null,n); return 1; }
+// the first ayah of the mushaf's page he is on
+function hereKey(){ try{ const a=ayat.find(a=>a.s&&pageOf(a)===page); return a?a.s+':'+a.a:''; }catch(e){ return ''; } }
 const boxOf=(id,p)=>{ if(p<3||p>604) return null; const h=find(id,p); if(!h) return null; if(h.f.box&&h.f.box[p%2]) return h.f.box[p%2]; const g=of(id).find(g=>g.box&&g.box[p%2]&&g.key===h.f.key); return g?g.box[p%2]:id==='huffaz'?HUF[p%2]:null; };
 const PLC=new Map(); function place(p,b){ const k=p+':'+b; if(!PLC.has(k)){ if(PLC.size>6) PLC.delete(PLC.keys().next().value); const q=Vec1405.layout(p).then(o=>{ const w=b[2]-b[0], h=(b[3]-b[1])/15, X=x=>b[0]+(x-26)/1148*w, I=o.items; let last=null; const A=[]; for(const it of I){ if(it.t==='w'||it.t==='n') A.push(last={k:it.k,w:it.t==='w'?it.w:-1,r:it.row,x0:X(it.x),x1:X(it.x1)}); else if(it.t==='s'&&last&&last.r===it.row) last.x0=X(it.x); }
     return {hit(x,y){ const r=Math.floor((y-b[1])/h); let m=null,d=1e9; for(const a of A) if(a.r===r&&a.w>=0){ const e=x<a.x0?a.x0-x:x>a.x1?x-a.x1:0; if(e<d){ d=e; m=a; } } return m&&d<w*.05?{k:m.k,w:m.w,r}:null; },
@@ -272,5 +283,5 @@ async function mark(host,el,p,b,k){ host.querySelectorAll('.mbm').forEach(e=>e.r
 // the nearest page of the book that he has
 const near=(id,p)=>{ for(let d=1;d<604;d++) for(const q of [p+d,p-d]) if(q>=1&&q<=604&&find(id,q)) return q; return 0; };
 const bySize=async n=>{ if(!L) await ready(); const f=L.find(f=>f.size===n&&sized(n)); return f?blob(f):null; };
-const API={register,box:boxOf,place,mark,near,bySize,placed:id=>of(id).some(f=>f.off!=null),alias,aliases,ready,find,last,count:id=>of(id).length,files:id=>mus(id)?[]:of(id).sort((a,b)=>a.name.localeCompare(b.name,'ar',{numeric:true})).map(f=>({k:f.k,name:f.name,size:f.size,on:f===lead(id)})),choose:(id,k)=>{ LEAD.set(id,k); },doc,canvas:async(id,p,w)=>{ await ready(); const h=find(id,p); return h?render(h.f,h.i,w):null; },open:openSheet,pick,take,on:f=>{ SUB.add(f); },_:{HUF,known2,part,tidy,byName,look,get list(){ return L; },get Z(){ return Z; },draw:()=>draw(),store,drop,JZ,NOW}};
+const API={register,sura,atSura,box:boxOf,place,mark,near,bySize,placed:id=>of(id).some(f=>f.off!=null),alias,aliases,ready,find,last,count:id=>of(id).length,files:id=>mus(id)?[]:of(id).sort((a,b)=>a.name.localeCompare(b.name,'ar',{numeric:true})).map(f=>({k:f.k,name:f.name,size:f.size,on:f===lead(id)})),choose:(id,k)=>{ LEAD.set(id,k); },doc,canvas:async(id,p,w)=>{ await ready(); const h=find(id,p); return h?render(h.f,h.i,w):null; },open:openSheet,pick,take,on:f=>{ SUB.add(f); },_:{HUF,known2,part,tidy,byName,look,get list(){ return L; },get Z(){ return Z; },draw:()=>draw(),store,drop,JZ,NOW}};
 return API; })();
