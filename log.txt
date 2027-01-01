@@ -1,0 +1,6 @@
+(page) page {"none":1}
+(page) bars {"none":1}
+ok   settings {"id":"toolsD","box":[33,785],"over":[],"cut":[],"out":[],"small":0}
+FAIL word {"id":"wd","box":[8,785],"over":["wd +1159"],"cut":[],"out":[],"small":0}
+errors: none
+FAILED: 1 of 4
