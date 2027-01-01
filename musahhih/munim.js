@@ -39,7 +39,7 @@
     d.appendChild(x); return d; }
   // ما في الآية من دروسه، عنصرًا عنصرًا لصف الوقفات (tadabbur.js)، والأوضح شرحًا أعلى رتبة
   const RANK = { 2: 250, 4: 270, 5: 210, 3: 110, 0: 100, 1: 40 };
-  async function items(s, a) { if (!await load()) throw new Error('munim'); style(); return (J.A[s + ':' + a] || []).map((r, i) => { const l = J.L[r[0]], at = Math.max(0, r[1] - (r[2] ? 4 : 0)); return { id: 'm' + r[0] + '-' + i, who: 'د. أحمد عبد المنعم', h: esc(l[0]), t: '', n: 0, src: r[2] === 1 ? 'أشار فيه إلى الآية' : '', v: (l[9] ? 'مقطع قصير' : l[3] ? 'درس صوتي' : 'درس مرئي') + (at ? '، من ' + mmss(at) : l[2] ? '، ' + mmss(l[2]) : ''), k: RANK[r[2]] || 60, open: () => { const d = document.createElement('div'); d.className = 'tfbox mnb'; d.appendChild(row(r, s)); return d; } }; }); }
+  async function items(s, a) { if (!await load()) throw new Error('munim'); style(); return (J.A[s + ':' + a] || []).map((r, i) => { const l = J.L[r[0]]; return { id: 'm' + r[0] + '-' + i, who: 'د. أحمد عبد المنعم', h: esc(l[0]), t: '', n: 0, src: r[2] === 1 ? 'أشار فيه إلى الآية' : '', k: RANK[r[2]] || 60, acts: () => { const d = document.createElement('div'); d.className = 'mnb'; d.appendChild(row(r, s)); return [d]; } }; }); }
   // كل دروسه: السور في شاشة واحدة، ثم دروس السورة المختارة أو محاضراته وخطبه؛ يُختار الدرس فيُفتح من أوله
   function dlg() { style(); try { window.Tadabbur && Tadabbur.style && Tadabbur.style(); } catch (e) {} let d = document.getElementById('mnD');
     if (!d) { d = document.createElement('dialog'); d.id = 'mnD'; d.className = 'idx wd adw tdb mnb'; d.setAttribute('aria-label', 'دروس د. أحمد عبد المنعم'); d.innerHTML = '<div class="top"><b>دروس د. أحمد عبد المنعم</b><button class="x">إغلاق</button></div><div class="bd"></div>';
