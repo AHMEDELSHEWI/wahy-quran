@@ -1,0 +1,19 @@
+hafs الجامع لأحكام القرآن: الآية ٢٥٥
+warsh الجامع لأحكام القرآن: الآية ٢٥٥ بعدّ حفص
+ok   tafsir opens 63ms المجلد ٤، صفحة ٢٦٣
+ok   tafsir swipe right = next المجلد ٤، صفحة ٢٦٤
+ok   tafsir swipe left = back
+ok   tafsir next button
+ok   tafsir no line: says so المجلد ٤، صفحة ٢٧٣
+ok   tafsir opens again when asked
+ok   Back closes the page alone
+ok   Back again closes the panel
+FAIL ar-tafsir-muyassar cut line: an end, and a way to try again [1,"التفسير الميسر، نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة."]
+ok   ar-tafsir-ibn-kathir cut line: an end, and a way to try again
+ok   tafsir-al-adawi cut line: an end, and a way to try again
+ok   ar-tafsir-al-tabari cut line: an end, and a way to try again
+FAIL retry button "no retry button"
+FAIL comes back -1
+FAIL slow line: the page comes "المختصر في التفسير، مركز تفسير للدراسات القرآنية، الطبعة الثانية، بهامش مصحف المدينة. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة." -1ms
+errors: none
+FAILED 4
