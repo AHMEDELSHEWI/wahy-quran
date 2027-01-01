@@ -1,0 +1,29 @@
+base  page on screen ms            [1098,[1194,1098,1011,1094]]
+base  ready to touch ms            [2297,[2397,2200,2204,2297]]
+base  turn ms                      [30,[96,88,69,30,30,30,30,30]]
+base  engine ready after ms        [1,2]
+base  microphone to listening ms   -1
+base  asks                         ["يتأخر التصحيح قليلًا في هاتفك\nالسرعة\nيظهر الخطأ بعد نطق الكلمة بثانية إلى ثلاث ثوانٍ، لأن الهاتف أبطأ من الهواتف الحديثة"]
+base  windows                      30
+base  after round 1                {"heapMB":194.8,"nodes":14325,"listeners":520,"docs":31,"inDoc":3796,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=4:129:3":1,"60000 himma.js?v=32:459:276)":1,"400 ui2.js?v=66:187:1":1,"60 phone.js?v=8:39:14)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":114,"mem":{"page":510,"all":720}}
+base  after round 2                {"heapMB":202.2,"nodes":15436,"listeners":527,"docs":29,"inDoc":4550,"iv":4,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=4:129:3":1,"60000 himma.js?v=32:459:276)":1,"400 ui2.js?v=66:187:1":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":114,"mem":{"page":615,"all":823}}
+base  after round 3                {"heapMB":210.1,"nodes":14530,"listeners":524,"docs":29,"inDoc":4193,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=4:129:3":1,"60000 himma.js?v=32:459:276)":1,"400 ui2.js?v=66:187:1":1,"60 phone.js?v=8:39:14)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":114,"mem":{"page":643,"all":853}}
+base  after round 5                {"heapMB":226.1,"nodes":14665,"listeners":534,"docs":29,"inDoc":4389,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=4:129:3":1,"60000 himma.js?v=32:459:276)":1,"400 ui2.js?v=66:187:1":1,"60 phone.js?v=8:39:14)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":114,"mem":{"page":677,"all":890}}
+base  at the end, round 6          {"heapMB":228.7,"nodes":16039,"listeners":528,"docs":29,"inDoc":5116,"iv":4,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=4:129:3":1,"60000 himma.js?v=32:459:276)":1,"400 ui2.js?v=66:187:1":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":114,"mem":{"page":729,"all":946}}
+base  turn after all ms            [29,[29,29,27,29,29,29]]
+base  errors                       ["EXC TypeError: Cannot read properties of undefined (reading '0')\n    at pane (https://127.0.0.1:8443/musahhih/wqf.js?v=11:52:42)\n    at Object.fill (https://127.0.0.1:8443/musahhih/wqf.js?v=11:70:314) @wqf.js?v=11:51:41"]
+base  page errors                  ["rej Cannot read properties of undefined (reading '0')"]
+now   page on screen ms            [902,[995,902,897,505]]
+now   ready to touch ms            [1292,[1398,1196,1200,1292]]
+now   turn ms                      [30,[84,96,3,30,30,30,29,30]]
+now   engine ready after ms        [0,1]
+now   microphone to listening ms   -1
+now   asks                         ["يتأخر التصحيح قليلًا في هاتفك\nالسرعة\nيظهر الخطأ بعد نطق الكلمة بثانية إلى ثلاث ثوانٍ، لأن الهاتف أبطأ من الهواتف الحديثة"]
+now   windows                      28
+now   after round 1                {"heapMB":161.7,"nodes":14454,"listeners":549,"docs":30,"inDoc":4184,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=5:134:3":1,"60000 himma.js?v=36:555:276)":1,"400 ui2.js?v=78:202:1":1,"60 phone.js?v=10:39:14)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":117,"mem":{"page":475,"all":693}}
+now   after round 2                {"heapMB":169.4,"nodes":15725,"listeners":552,"docs":30,"inDoc":4745,"iv":4,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=5:134:3":1,"60000 himma.js?v=36:555:276)":1,"400 ui2.js?v=78:202:1":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":117,"mem":{"page":572,"all":789}}
+now   after round 3                {"heapMB":175.4,"nodes":14834,"listeners":550,"docs":30,"inDoc":4407,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=5:134:3":1,"60000 himma.js?v=36:555:276)":1,"400 ui2.js?v=78:202:1":1,"60 phone.js?v=10:39:14)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":117,"mem":{"page":595,"all":816}}
+now   at the end, round 3          {"heapMB":175.2,"nodes":14834,"listeners":550,"docs":30,"inDoc":4407,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=5:134:3":1,"60000 himma.js?v=36:555:276)":1,"400 ui2.js?v=78:202:1":1,"60 phone.js?v=10:39:14)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":117,"mem":{"page":589,"all":806}}
+now   turn after all ms            [29,[27,29,29,28,29,29]]
+now   errors                       ["EXC TypeError: Cannot read properties of undefined (reading '0')\n    at pane (https://127.0.0.1:8443/musahhih/wqf.js?v=11:52:42)\n    at Object.fill (https://127.0.0.1:8443/musahhih/wqf.js?v=11:70:314) @wqf.js?v=11:51:41"]
+now   page errors                  ["rej Cannot read properties of undefined (reading '0')"]
