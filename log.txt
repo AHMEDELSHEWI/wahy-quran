@@ -1,0 +1,17 @@
+ar-tafsir-al-baghawi 7:73 {"p":[]}
+ar-tafsir-al-baghawi 7:74 {"p":[]}
+ar-tafsir-al-baghawi 7:77 {"p":[]}
+ar-tafsir-al-baghawi 19:26 {"p":[]}
+ar-tafsir-al-baghawi 79:3 {"p":[]}
+ar-tafsir-al-wasit 108:3 {"p":[],"e":"TypeError: Cannot read properties of null (reading '108')"}
+ar-tafsir-al-tabari 14:4 {"p":[]}
+ar-tafsir-al-tabari 24:62 {"p":[],"e":"TypeError: Cannot read properties of null (reading '24')"}
+ar-tafsir-al-tabari 24:64 {"p":[],"e":"TypeError: Cannot read properties of null (reading '24')"}
+ar-tafsir-al-tabari 41:47 {"p":[],"e":"TypeError: Cannot read properties of null (reading '41')"}
+ar-tafsir-al-tabari 41:53 {"p":[],"e":"TypeError: Cannot read properties of null (reading '41')"}
+ar-tafsir-al-tabari 53:60 {"p":[],"e":"TypeError: Cannot read properties of null (reading '53')"}
+ar-tafsir-al-tabari 65:12 {"p":[],"e":"TypeError: Cannot read properties of null (reading '65')"}
+ar-tafsir-al-tabari 9:129 {"p":[],"e":"TypeError: Cannot read properties of null (reading '9')"}
+ar-tafsir-al-tabari 50:45 {"p":[],"e":"TypeError: Cannot read properties of null (reading '50')"}
+ar-tafsir-al-tabari 1:7 {"p":[],"e":"TypeError: Cannot read properties of null (reading '1')"}
+errors: none
