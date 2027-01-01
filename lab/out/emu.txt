@@ -1,0 +1,26 @@
+/tmp/r/120/: 115 files pushed, 0 skipped. 15.2 MB/s (3461651 bytes in 0.217s)
+/tmp/r/118/: 115 files pushed, 0 skipped. 13.0 MB/s (3461693 bytes in 0.254s)
+uid 10192 
+/data/media/0/Android/data/io.github.ahmedelshewi.musahhih/files/rec:
+118
+120
+
+/data/media/0/Android/data/io.github.ahmedelshewi.musahhih/files/rec/120:
+
+Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36 MusahhihApp/1 online false
+PASS app mode 
+redirect to plain http: refused, code 4
+saved file: ["http://localhost:8123/wahy-quran/musahhih/__lib/rec/120/001.mp3",200,360508,[73,68,51,4],206,360508,"bytes 0-360507/360508","element","plays 90.070204","blob","plays 90.070204","from the server","plays 90.070204"]
+files total 3864
+-rwxrwxrwx 1 u0_a192 ext_data_rw u:object_r:media_rw_data_file:s0  360508 2027-01-01 15:57 001.mp3
+-rwxrwxrwx 1 u0_a192 ext_data_rw u:object_r:media_rw_data_file:s0  360508 2027-01-01 15:57 002.mp3
+drwxrwxrwx 4 u0_a192 ext_data_rw u:object_r:media_rw_data_file:s0:c192,c256,c512,c768  4096 2027-01-01 15:57 /data/media/0/Android/data/io.github.ahmedelshewi.musahhih/files/rec/
+
+at 454.9765748977661 604.8281496763229
+PASS offline, the app: a name plays {"t":"سورة الفاتحة، الحصري","s":"","c":"٠:٠٤ / ١:٣٠","r":"47","h":64}
+PASS ten forward {"t":"سورة الفاتحة، الحصري","s":"","c":"٠:١٨ / ١:٣٠","r":"201","h":64}
+PASS pulled to 60 % {"t":"سورة الفاتحة، الحصري","s":"","c":"٠:٥٥ / ١:٣٠","r":"614","h":64}
+PASS a second khatma by its name {"t":"سورة الفاتحة، الحصري","s":"","c":"٠:٠٣ / ١:٣٠","r":"39","h":64}
+HLS in the app: time 7.934
+القاهرة true {"t":"إذاعة القرآن الكريم من القاهرة","s":"مباشر الآن","c":"٠:٠٥ / ١:٣٠","r":"60","h":54}
+السعودية true {"t":"إذاعة القرآن الكريم من القاهرة","s":"متوقف مؤقتًا","c":"٠:٠٥ / ١:٣٠","r":"60","h":54}
