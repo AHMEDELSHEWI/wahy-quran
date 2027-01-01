@@ -1,0 +1,72 @@
+ready 36
+  ok   four wirds ""
+  ok   whole: today, page 1 {"scroll":0,"h":604,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 2 {"scroll":0,"h":482,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 3 {"scroll":0,"h":502,"last":622,"wide":[],"cut":[]}
+pages of today 3
+وِرد اليوم | التلاوة | تُحسب الصفحة إذا قرأتَها بصوتك والنص ظاهر، ولو أسرعتَ أو أخطأت. | ختمة التلاوة رقم ٢ من ٢٠: برواية ورش عن نافع | ٠٪ | بقيت ٢٤ صفحة: من صفحة ١٢١ إلى ١٤٤. | أنهيتُ التلاوة | قرأتُ بعضه | ابدأ | التلاوة | تعديل | أو إلغاء | سورة الملك كل يوم | ٠٪ | برواية قالون عن نافع، بقيت ٣ صفحات. | أنهيتُ التلاوة | قرأتُ بعضه | ابدأ | التلاوة | تعديل | أو إلغاء | السابقة | ١ من ٣ | التالية | خطط جاهزة | ختمات القراءات | أورادي | تنبيهات الوِرد
+  ok   al-Mulk in Qalun {"p":562,"r":"qalun","v":"imgvec","cur":"ht4syn5","t":"سورة الملك كل يوم: بقيت من وِردك اليوم ٣ صفحات: من صفحة ٥٦٢ إلى ٥٦٤ برواية قالون عن نافع."}
+  ok   whole: today, page 1 {"scroll":0,"h":566,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 2 {"scroll":0,"h":544,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 3 {"scroll":0,"h":544,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 4 {"scroll":0,"h":564,"last":622,"wide":[],"cut":[]}
+  ok   the way back is there ""
+  ok   ticked: done by his word ""
+  ok   whole: after the tick {"scroll":0,"h":567,"last":622,"wide":[],"cut":[]}
+سُجِّل لك من «سورة الملك كل يوم»: ٣ صفحات.
+عدِّل المقدار
+تراجع
+  ok   undone at once ""
+  ok   whole: today, page 1 {"scroll":0,"h":544,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 2 {"scroll":0,"h":544,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 3 {"scroll":0,"h":564,"last":622,"wide":[],"cut":[]}
+  ok   the box is ticked ""
+  ok   whole: today, page 1 {"scroll":0,"h":564,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 2 {"scroll":0,"h":544,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 3 {"scroll":0,"h":564,"last":622,"wide":[],"cut":[]}
+سورة الملك كل يوم
+١٠٠٪
+أتممتَه بحمد الله، وغدًا برواية ورش عن نافع.
+  ok   back to the khatma {"p":121,"r":"warsh","v":"imgvec","cur":"o1","t":"سورة الملك كل يوم: بقيت من وِردك اليوم ٣ صفحات: من صفحة ٥٦٢ إلى ٥٦٤ برواية قالون عن نافع."}
+  ok   whole: the part form {"scroll":0,"h":287,"last":622,"wide":[],"cut":[]}
+يُسجَّل لك: صفحتان وبعض صفحة، من صفحة ٢٩٣ إلى ٢٩٥. | ١٦ ١٧ ١٨ ١٩ ٢٠ (آخر الصفحة)
+  ok   a part written ""
+  ok   whole: today, page 1 {"scroll":0,"h":564,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 2 {"scroll":0,"h":544,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 3 {"scroll":0,"h":564,"last":622,"wide":[],"cut":[]}
+  ok   whole: the part form again {"scroll":0,"h":287,"last":622,"wide":[],"cut":[]}
+  ok   taken off ""
+  ok   the khatma: as far as he says "يُسجَّل لك: ٨٠ صفحة، من صفحة ١٢١ إلى ٢٠٠."
+  ok   whole: the khatma part {"scroll":0,"h":287,"last":622,"wide":[],"cut":[]}
+  ok   khatma at 200 ""
+  ok   whole: khatma marked {"scroll":0,"h":568,"last":622,"wide":[],"cut":[]}
+  ok   khatma back at 120 ""
+  ok   whole: edit a turn {"scroll":0,"h":471,"last":622,"wide":[],"cut":[]}
+  ok   the turns listed ""
+  ok   the turn set by him {"at":"susi","dn":{"qalun":1}}
+  ok   whole: one riwaya always {"scroll":0,"h":526,"last":622,"wide":[],"cut":[]}
+  ok   one riwaya always {"id":"ht4syn5","name":"تلاوة سورة الملك","ty":"tl","verb":"qr","kind":"surah","from":67,"to":67,"every":"day","due":20848,"start":20819,"riw":"hafs","wajh":{},"dz":{"k":20819,"p0":561,"t":3,"ai":[],"vp":[],"w":0,"e":0,"sp":[]}}
+  ok   turns again, from the first {"dn":{},"at":"qalun"}
+  ok   whole: mine {"scroll":0,"h":527,"last":622,"wide":[],"cut":[]}
+  ok   whole: edit from mine {"scroll":0,"h":471,"last":622,"wide":[],"cut":[]}
+  ok   cancelled ""
+  ok   brought back ""
+  ok   whole: ready plans {"scroll":0,"h":632,"last":622,"wide":[],"cut":[]}
+  ok   whole: new form {"scroll":0,"h":568,"last":622,"wide":[],"cut":[]}
+  ok   whole: new form, turns {"scroll":0,"h":496,"last":622,"wide":[],"cut":[]}
+  ok   once becomes daily ""
+  ok   once again: one riwaya ""
+  ok   whole: new form, once {"scroll":0,"h":568,"last":622,"wide":[],"cut":[]}
+  ok   opened again after it: the khatma {"p":121,"r":"warsh","v":"imgvec","cur":"o1","t":""}
+  ok   opened again in the middle of it: still there {"p":293,"r":"qalun","v":"imgvec","cur":"3z8hx42","t":""}
+  ok   on another day: the khatma {"p":121,"r":"warsh","v":"imgvec","cur":"o1","t":""}
+  ok   whole: today, page 1 {"scroll":0,"h":604,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 2 {"scroll":0,"h":482,"last":622,"wide":[],"cut":[]}
+  ok   whole: today, page 3 {"scroll":0,"h":502,"last":622,"wide":[],"cut":[]}
+  ok   Warsh today "سورة الملك كل يوم\n٠٪\nبرواية ورش عن نافع، بقيت ٣ صفحات."
+tajweed { p: 50, r: 'hafs', v: 'imgtaj', cur: null, t: '' }
+  ok   Warsh from the tajweed mushaf {"p":562,"r":"warsh","v":"imgvec","cur":"ht4syn5","t":"سورة الملك كل يوم: بقيت من وِردك اليوم ٣ صفحات: من صفحة ٥٦٢ إلى ٥٦٤ برواية ورش عن نافع."}
+  ok   back to the tajweed mushaf {"p":50,"r":"hafs","v":"imgtaj","cur":null,"t":"سورة الملك كل يوم: بقيت من وِردك اليوم ٣ صفحات: من صفحة ٥٦٢ إلى ٥٦٤ برواية ورش عن نافع."}
+  ok   the plan asks how it was ""
+errors: none
+FAILED 0
