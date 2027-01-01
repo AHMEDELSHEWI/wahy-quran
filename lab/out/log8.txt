@@ -1,0 +1,22 @@
+sizes 9267740 9205590 5624511 3000000
+old rec-v1,shell-v1053,static-v1,pages-v1 http://localhost:8124/musahhih/myfiles.js?v=8 7s
+opening 1 http://localhost:8124/musahhih/myfiles.js?v=9
+15s
+[["شرح شعلة على الشاطبية.pdf","own:sh-shula","whole",3],["شرح الشاطبية للسيوطي.pdf","own:sh-suyuti","whole",3],["الزهور الندية.pdf","own:sh-zuhur","whole",3]] err undefined caches 
+3:7 own:sh-shula شرح شعلة on leaf 198 «صفحة ١٩٨ من ٤٢٠»
+ back to the word panel true
+33:4 own:sh-suyuti شرح السيوطي on leaf 368 «صفحة ٣٦٨ من ٤٥٥»
+ back to the word panel true
+114:1 own:sh-zuhur الزهور الندية on leaf 337 «صفحة ٣٣٧ من ٣٥٢»
+ back to the word panel true
+2:30 own:sh-shula شرح شعلة on leaf 167 «صفحة ١٦٧ من ٤٢٠»
+ back to the word panel true
+55:3 own:sh-zuhur الزهور الندية on leaf 314 «صفحة ٣١٤ من ٣٥٢»
+ back to the word panel true
+list اضغط كتابًا ليُفتح. وما رُبط منها بالمصحف يُفتح على صفحة آيتك. / شرح شعلة / على سورة آيتك / الزهور الندية / على سورة آيتك / شرح السيوطي / على سورة آيتك / أضف ملفات / تصحيح أو حذف / كتب أخرى / ٣ ملفات، ٢٣ ميغابايت، على جهازك وحده. page 1
+from the list on leaf 45 «صفحة ٤٥ من ٤٥٥»
+from the library, where he left it on leaf 45 «صفحة ٤٥ من ٤٥٥»
+another copy [["شرح شعلة على الشاطبية.pdf","own:sh-shula",9267740],["شرح الشاطبية للسيوطي.pdf","own:sh-suyuti",9205590],["الزهور الندية.pdf","own:sh-zuhur",5624511],["الأصول في شرح الشاطبية للسيوطي.pdf","own:sh-suyuti",3000000]] 213
+PAGEERR TypeError: Failed to update a ServiceWorker for scope ('http://localhost:8124/musahhih/') with script ('http://localhost:8124/musahhih/sw.js'): An unknown error occurred when fetching the script.
+offline opens 1
+on leaf 275 «صفحة ٢٧٥ من ٤٢٠» 53s
