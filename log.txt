@@ -1,0 +1,15 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+12:33 own {"page":[45,687],"share":87.5,"head":[0,45],"foot":[732,53],"over":"","no":"صفحة ٢٣ من ٩٥"}
+12:33 ok   nothing over the page 
+12:33 ok   page right under the title [0,45]
+12:33 ok   title whole 
+12:33 ok   list opens 
+12:33 list متن الشاطبية، تحقيق علي الغامدي / من ملفاتك، «كتاب_تجربة فقط_د فلان الفلاني.pdf» / اختر ملفًا آخر
+12:33 ok   inside the screen 
+12:34 ok   Back closes the list alone 
+12:35 FAIL a touch on the page closes it 
+CRASH Error: no #dmU
+    at tap (/home/runner/work/wahy-quran/wahy-quran/saff-lab/book.js:7:264)
+    at async /home/runner/work/wahy-quran/wahy-quran/saff-lab/book.js:16:132
+exit 1
