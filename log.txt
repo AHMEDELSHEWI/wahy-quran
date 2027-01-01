@@ -1,0 +1,19 @@
+(page) page {"none":1}
+(page) bars {"none":1}
+ok   wird {"id":"hmD","box":[494,785],"over":[],"cut":[],"out":[],"small":0}
+ok   wird الحصاد {"id":"hmD","box":[229,785],"over":[],"cut":[],"out":[],"small":0}
+ok   wird الأوسمة {"id":"hmD","box":[137,785],"over":[],"cut":[],"out":[],"small":0}
+ok   wird طلابي وأسرتي {"id":"hmD","box":[422,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log السابقة {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log الصفحات {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   log الجلسات {"id":"natD","box":[0,785],"over":[],"cut":[],"out":[],"small":0}
+ok   mushaf {"id":"musD","box":[154,785],"over":[],"cut":[],"out":[],"small":1}
+FAIL word {"id":"wd","box":[8,785],"over":["wd +1106"],"cut":[],"out":[],"small":0}
+FAIL jam {"id":"jamD","box":[0,785],"over":["jamD +1664"],"cut":[],"out":[],"small":79}
+ok   back from jam {"id":"toolsD","box":[33,785],"over":[],"cut":[],"out":[],"small":0}
+tap علامة
+FAIL word marked {"id":"wd","box":[8,785],"over":["wd +1156"],"cut":[],"out":[],"small":0}
+FAIL word note {"id":"wd","box":[8,785],"over":["wd +1328"],"cut":[],"out":[],"small":0}
+errors: none
+FAILED: 4 of 16
