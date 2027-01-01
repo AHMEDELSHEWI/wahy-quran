@@ -1,0 +1,11 @@
+'use strict'; const {chrome,sleep}=require('./nat/cdp.js'),serve=require('./nat/srv.js'),fs=require('fs');
+module.exports=async(name,w,h,port,args=[])=>{ fs.mkdirSync('out',{recursive:true}); await serve(process.cwd(),port); const C=await chrome({port:port+900,w,h,args}), T=name+'-'+w;
+ const log=(...a)=>console.log(T,...a.map(x=>typeof x==='string'?x:JSON.stringify(x))), J=(e,ms)=>C.js('__x('+JSON.stringify('('+e+')')+')',ms), U=(await 0,'http://127.0.0.1:'+port+'/musahhih/');
+ const until=async(e,ms=30000)=>{ const t=Date.now(); while(Date.now()-t<ms){ try{ if(await J(e)) return Date.now()-t+1; }catch(x){} await sleep(120); } return 0; };
+ const boot=async(q='page=1&nooff=1')=>{ await C.go(U+'?'+q); if(!await until('typeof ELog!=="undefined"&&ayat&&ayat.length>6000&&window.Nat&&window.Adawat&&window.Hifz&&document.getElementById("pimg")&&document.getElementById("pimg").naturalWidth>0',90000)) log('BOOT FAILED'); await sleep(1200); };
+ const click=s=>J(`(()=>{ const e=document.querySelector(${JSON.stringify(s)}); if(!e) return 'NO '+${JSON.stringify(s)}; e.click(); return 1; })()`);
+ const txt=s=>J(`(()=>{ const e=document.querySelector(${JSON.stringify(s)}); return e?e.innerText.replace(/\\s+/g,' ').trim():null; })()`), shot=n=>C.shot(T+'-'+n);
+ const HELP=`(()=>{ window.mkE=(k,ws,kind,sev)=>{ const a=idx[k]; return ws.map(w=>{ let p=0; for(let i=0;i<w;i++) p=a.u.indexOf(' ',p)+1; return {uth:[p,p+1],kind:kind||'letter',sev:sev||'red',exp:'x',got:'y',rules:[],conf:1}; }); }; window.recite=(L,t)=>{ SESS=(t||Date.now())+Math.random(); clearMarks(false); for(const [k,E] of L){ sawAll(idx[k]); show(idx[k],E||[],null,true); } return Nat.state(); }; window.span=(s,a,b)=>{ const o=[]; for(let i=a;i<=b;i++) o.push([s+':'+i,[]]); return o; }; return 1; })()`;
+ const back=async()=>{ await C.js('history.back()').catch(()=>{}); await sleep(500); };
+ const end=()=>{ const G=[...new Set(C.logs.filter(x=>!/404|Failed to load|ERR_|CORS/.test(x)))].slice(0,10); if(G.length) log('LOGS '+G.join('\n')); C.close(); process.exit(0); };
+ return {C,J,U,log,until,boot,click,txt,shot,HELP,back,sleep,end,run:async f=>{ try{ await f(); }catch(e){ log('ERR '+e.message); await shot('err'); } end(); }}; };
