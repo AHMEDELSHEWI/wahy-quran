@@ -1,0 +1,62 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+45:08 ===== taj 384x777 ready 778
+45:14 at rest 2.00 66.00 380.00 589.14
+45:16 ok   taj touch 1 (buttons) 48 frames 
+45:16 buttons up true
+45:17 ok   taj pixels above the panel the same 
+45:17 taj lowest ink of the page to the screen’s end 122.5 panel 55
+45:17 ok   taj nothing of the page under the panel 122.5
+45:17 buttons pRange 326x22, asSl 34x24, وِردي 51x41, أخطائي 51x41, حفص 64x41, fab 36x36, إخفاء 55x41, بحث 55x41, الإعدادات 55x41
+45:18 ok   taj touch 2 (away) 47 frames 
+45:21 ok   taj quick touches 192 frames 
+45:22 ok   taj open the mushaf sheet 73 frames 
+45:23 ok   taj close the mushaf sheet 43 frames 
+45:25 ok   taj open settings 73 frames 
+45:25 ok   taj close settings 42 frames 
+45:27 ok   taj open search 73 frames 
+45:28 ok   taj close search 42 frames 
+45:30 ok   taj hide the text 90 frames 
+45:31 ok   taj buttons away, hidden 42 frames 
+45:32 ok   taj touch, hidden 47 frames 
+45:33 ok   taj text back 90 frames 
+45:34 ok   taj recitation begins 42 frames 
+45:35 ok   taj buttons while reciting 42 frames 
+45:36 ok   taj away while reciting 42 frames 
+45:37 ok   taj look-alike 42 frames 
+45:37 ok   taj look-alike inside the strip [["mutbox",42,true]]
+45:38 ok   taj look-alike with buttons 43 frames 
+45:39 ok   taj look-alike leaves 42 frames 
+45:40 ok   taj listener message 42 frames 
+45:40 ok   taj listener message inside the strip [["micSay",42,true]]
+45:41 ok   taj listener message with buttons 42 frames 
+45:41 ok   taj listener message leaves 43 frames 
+45:42 ok   taj recitation ends 42 frames 
+45:43 ok   taj phone note 42 frames 
+45:43 ok   taj phone note inside the strip [["phW",44,true]]
+45:44 ok   taj phone note with buttons 42 frames 
+45:44 ok   taj phone note leaves 42 frames 
+45:45 ok   taj phone progress 42 frames 
+45:45 ok   taj phone progress inside the strip [["phW",42,true]]
+45:46 ok   taj phone progress with buttons 42 frames 
+45:47 ok   taj phone progress leaves 42 frames 
+45:48 ok   taj phone no correction 42 frames 
+45:48 ok   taj phone no correction inside the strip [["phW",42,true]]
+45:49 ok   taj phone no correction with buttons 42 frames 
+45:49 ok   taj phone no correction leaves 42 frames 
+45:50 ok   taj listening 43 frames 
+45:50 ok   taj listening inside the strip [["lsbar",44,true]]
+45:51 ok   taj listening with buttons 42 frames 
+45:52 ok   taj listening leaves 42 frames 
+45:53 ok   taj a message comes over the buttons 43 frames 
+45:53 ok   taj the buttons gave it the place 
+45:54 ok   taj the phone’s bar hides (+56) 54 frames 
+45:55 ok   taj touch then 47 frames 
+45:56 ok   taj it comes back 54 frames 
+45:57 ok   taj keyboard up 54 frames 
+45:58 ok   taj keyboard away, search closed 55 frames 
+45:58 scroll 0
+46:02 ok   taj turned on its side and back 42 frames 
+46:02 ok   taj at the end as at the start [["2.00 66.00 380.00 589.14",15]]
+46:02 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+46:02 ALL OK
