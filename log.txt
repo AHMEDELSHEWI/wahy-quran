@@ -1,0 +1,57 @@
+04:41:04 41 Performing Streamed Install
+Success 41
+
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermissionInternal(PermissionManagerService.java:1478)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:1436)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:380)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:2384)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:260)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:24627)
+	at android.os.Binder.shellCommand(Binder.java:950)
+	at android.os.Binder.onTransact(Binder.java:834)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4818)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:8506)
+	at android.os.Binder.execTransactInternal(Binder.java:1184)
+	at android.os.Binder.execTransact(Binder.java:1143)
+04:41:10    front io.github.ahmedelshewi.musahhih/.MainActivity 6152
+04:41:20    front io.github.ahmedelshewi.musahhih/.MainActivity 6152
+04:41:35    front io.github.ahmedelshewi.musahhih/.MainActivity 6152
+04:41:50    front io.github.ahmedelshewi.musahhih/.MainActivity 6152
+04:41:53 
+04:42:01 43 Performing Streamed Install
+Success 43
+
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermissionInternal(PermissionManagerService.java:1478)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:1436)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:380)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:2384)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:260)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:24627)
+	at android.os.Binder.shellCommand(Binder.java:950)
+	at android.os.Binder.onTransact(Binder.java:834)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4818)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:8506)
+	at android.os.Binder.execTransactInternal(Binder.java:1184)
+	at android.os.Binder.execTransact(Binder.java:1143)
+04:42:06    front io.github.ahmedelshewi.musahhih/.MainActivity 6705
+04:42:17    front io.github.ahmedelshewi.musahhih/.MainActivity 6705
+04:42:32    front io.github.ahmedelshewi.musahhih/.MainActivity 6705
+04:42:47    front io.github.ahmedelshewi.musahhih/.MainActivity 6705
+04:42:49 
+04:42:49 events 01-01 04:40:18.425   549   549 I configuration_changed: 536894968
+01-01 04:40:18.427   549   549 I configuration_changed: 8
+01-01 04:40:21.257   549   549 I configuration_changed: 512
+01-01 04:40:21.397   549   549 I configuration_changed: 268435456
+01-01 04:40:23.617   549   760 I configuration_changed: 3
+01-01 04:40:50.374   549  2927 I am_broadcast_discard_app: [0,180374701,com.google.android.chimera.MODULE_CONFIGURATION_CHANGED,0,ResolveInfo{ce47bcf com.google.android.gms/.chimera.GmsIntentOperationService$PersistentInternalReceiver m=0x108000}]
+01-01 04:41:59.817   549   597 I am_kill : [0,6152,io.github.ahmedelshewi.musahhih,0,stop io.github.ahmedelshewi.musahhih due to installPackageLI]
+01-01 04:41:59.826   549   597 I wm_finish_activity: [0,2401758,13,io.github.ahmedelshewi.musahhih/.MainActivity,proc died without state saved]
+04:42:49 crashes none
