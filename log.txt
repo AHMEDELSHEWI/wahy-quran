@@ -1,0 +1,16 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+26:12 old shell-v1069 {"view":"imgvec","page":77,"riw":"warsh","src":"vec:77:0.521","tay":"","arch":false,"cap":null,"capR":null,"pic":[2,6,382,735],"wait":"","btn":"ورش ١٤٠٥ | المصحف والرواية: ورش، ١٤٠٥، طول البدل مع التقليل","v4":"imgvec"}
+26:14 new version whole after s 0 [false,false,"activated"]
+26:20 shell TypeError: Cannot read properties of null (reading '0')
+    at <anonymous>:1:82
+    at <anonymous>:1:88 in document.documentElement.outerHTML.match(/ui2.js.v=d+/)[0] {"view":"imgvec","page":77,"riw":"warsh","src":"vec:77:0.521","tay":"","arch":false,"cap":null,"capR":null,"pic":[2,6,382,735],"wait":"","btn":"ورش ١٤٠٥ | المصحف والرواية: ورش، ١٤٠٥، طول البدل مع التقليل","v4":"imgvec"}
+26:20 ok   the Madinah mushaf, same riwaya and page 
+26:20 ok   same wajh {"warsh":{"badal":"tul"}} warsh-t1
+26:20 ok   nothing of the editions loaded 
+26:20 ok   his marks 
+26:20 offline ready 565
+26:22 ok   opens without a connection 
+26:23 ok   the editions open without a connection 
+26:23 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2160:195)\n    at async enginePull (<anonymous>:2165:13)\n    at async autoModel0 (<anonymous>:2620:206)\n    at async autoModel (<anonymous>:2615:34)","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1:0:0"]
+26:23 ALL OK
