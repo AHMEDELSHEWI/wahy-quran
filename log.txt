@@ -1,0 +1,17 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+17:42 own {"page":[45,542],"share":84.7,"head":[0,45],"foot":[587,53],"over":"","no":"صفحة ٢٣ من ٩٥"}
+17:42 ok   nothing over the page 
+17:42 ok   page right under the title [0,45]
+17:42 ok   title whole 
+17:42 ok   list opens 
+17:42 list متن الشاطبية، تحقيق علي الغامدي / من ملفاتك، «كتاب_تجربة فقط_د فلان الفلاني.pdf» / Choisir un autre fichier
+17:42 ok   inside the screen 
+17:43 ok   Back closes the list alone 
+17:44 ok   a touch on the page closes it 
+17:46 ok   an arrow turns صفحة ٢٣ من ٩٥ صفحة ٢٤ من ٩٥
+17:48 ok   a finger turns back 
+CRASH Error: no #dmU
+    at tap (/home/runner/work/wahy-quran/wahy-quran/saff-lab/book.js:7:264)
+    at async /home/runner/work/wahy-quran/wahy-quran/saff-lab/book.js:18:132
+exit 1
