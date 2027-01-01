@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+17:40 books known 120 ["musshaf_kuweit","مصحف دولة الكويت للقراءات العشر (ملوَّن)"]
+17:45 taysir نزِّله من موقع الناشر / اختر ملف الكتاب من جهازك
+17:48 huffaz {"page":[55,653],"line":null}
+17:49 ok   huffaz list 
+17:49 من موقع الناشر، دار الحفاظ / ملفات كتبي
+17:49 ok   closes 
+17:57 his files كتاب تجربة في الوقف / ٩٥ صفحة / أضف ملفات / تصحيح أو حذف / كتب أخرى / ملف واحد، ١ ميغابايت
+17:58 اختر الملف. / كتاب تجربة في الوقف / أضف ملفات
+17:58 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2160:195)\n    at async enginePull (<anonymous>:2165:13)\n    at async autoModel0 (<anonymous>:2620:206)\n    at async autoModel (<anonymous>:2615:34)"]
+17:58 ALL OK
