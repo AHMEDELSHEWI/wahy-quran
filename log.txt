@@ -1,0 +1,87 @@
+CUT ar-tafsir-ibn-kathir tried 182 whole 3 side 9 bad 19
+  2:211 v2 leaf 275 WHOLE page
+  5:90 v5 leaf 329 SIDE 10 [330,190,1716,747,1791]
+  6:165 v6 leaf 252 (last) SHORT ends leaf 254 next begins 256
+  8:74 v7 leaf 131 (last) SHORT ends leaf 132 next begins 134
+  9:128 v7 leaf 323 (last) SHORT ends leaf 328 next begins 330
+  11:123 v7 leaf 491 (last) VOLEND ends leaf 491 volume 497
+  12:111 v8 leaf 97 (last) SHORT ends leaf 98 next begins 100; SIDE 2 [98,167,1709,1162,1773]
+  13:43 v8 leaf 170 (last) SHORT ends leaf 172 next begins 174
+  15:94 v8 leaf 281 (last) SHORT ends leaf 286 next begins 288
+  16:126 v8 leaf 367 (last) SHORT ends leaf 370 next begins 372
+  17:107 v9 leaf 90 (last) SHORT ends leaf 91 next begins 96
+  18:17 v9 leaf 112 SIDE 7 [113,197,1725,456,1799]
+  19:96 v9 leaf 301 (last) SHORT ends leaf 306 next begins 308
+  23:117 v10 leaf 156 (last) SIDE 3 [157,152,1667,546,1743]
+  26:221 v10 leaf 382 (last) SIDE 3 [381,229,1697,507,1713]
+  30:58 v11 leaf 40 (last) SHORT ends leaf 42 next begins 44
+  36:1 v11 leaf 343 SHORT ends leaf 344 next begins 350
+  39:75 v12 leaf 162 (last) SHORT ends leaf 162 next begins 164
+  40:82 v12 leaf 211 (last) SHORT ends leaf 212 next begins 214
+  41:52 v12 leaf 248 (last) SHORT ends leaf 250 next begins 252
+  42:51 v12 leaf 293 (last) SHORT ends leaf 294 next begins 296
+  44:51 v12 leaf 351 (last) WHOLE page
+  47:36 v13 leaf 81 (last) WHOLE page
+  55:54 v13 leaf 332 (last) SHORT ends leaf 336 next begins 343
+  60:13 v13 leaf 535 (last) SHORT ends leaf 536 next begins 538
+  80:17 v14 leaf 249 SIDE 11 [248,1001,1777,180,997]
+  82:13 v14 leaf 277 (last) SIDE 5 [278,437,1805,770,1824]
+  86:1 v14 leaf 313 (last) SHORT ends leaf 316 next begins 318
+  91:1 v14 leaf 363 SIDE 8 [363,204,1723,493,1805]
+  112:1 v14 leaf 499 (last) SIDE 11 [499,200,1722,551,1812]
+CUT ar-tafseer-al-qurtubi tried 330 whole 6 side 0 bad 13
+  1:1 v1 leaf 141 SHORT ends leaf 164 next begins 201
+  2:285 v4 leaf 490 (last) VOLEND ends leaf 504 volume 508
+  3:190 v5 leaf 463 (last) VOLEND ends leaf 491 volume 497
+  4:176 v7 leaf 238 (last) WHOLE page
+  12:111 v11 leaf 473 (last) VOLEND ends leaf 474 volume 480
+  16:127 v12 leaf 463 (last) VOLEND ends leaf 464 volume 472
+  19:98 v13 leaf 528 (last) VOLEND ends leaf 529 volume 535
+  22:78 v14 leaf 449 (last) VOLEND ends leaf 453 volume 458
+  25:74 v15 leaf 486 (last) VOLEND ends leaf 496 volume 501
+  30:58 v16 leaf 452 (last) WHOLE page
+  31:34 v16 leaf 495 (last) VOLEND ends leaf 497 volume 503
+  36:80 v17 leaf 490 (last) VOLEND ends leaf 492 volume 499
+  37:180 v18 leaf 117 (last) WHOLE page
+  42:52 v18 leaf 508 (last) VOLEND ends leaf 515 volume 521
+  52:47 v19 leaf 539 (last) VOLEND ends leaf 545 volume 553
+  63:10 v20 leaf 505 (last) VOLEND ends leaf 507 volume 512
+  82:1 v22 leaf 118 WHOLE page
+  85:12 v22 leaf 194 WHOLE page
+  112:1 v22 leaf 555 (last) WHOLE page
+CUT adwa-al-bayan tried 110 whole 0 side 0 bad 34
+  1:7 v1 leaf 50 (last) SHORT ends leaf 52 next begins 54
+  3:198 v1 leaf 354 (last) SHORT ends leaf 354 next begins 356
+  4:176 v1 leaf 511 (last) VOLEND ends leaf 512 volume 544
+  6:162 v2 leaf 334 (last) SHORT ends leaf 334 next begins 336
+  7:202 v2 leaf 401 (last) SHORT ends leaf 402 next begins 404
+  10:109 v2 leaf 578 (last) VOLEND ends leaf 579 volume 616
+  11:107 v3 leaf 58 (last) SHORT ends leaf 58 next begins 60
+  13:43 v3 leaf 120 (last) SHORT ends leaf 120 next begins 123
+  15:99 v3 leaf 247 (last) SHORT ends leaf 250 next begins 252
+  17:111 v3 leaf 747 (last) VOLEND ends leaf 749 volume 796
+  21:112 v4 leaf 869 (last) VOLEND ends leaf 870 volume 906
+  22:78 v5 leaf 815 (last) SHORT ends leaf 820 next begins 824
+  23:118 v5 leaf 911 (last) VOLEND ends leaf 911 volume 959
+  25:77 v6 leaf 396 (last) SHORT ends leaf 401 next begins 404
+  26:227 v6 leaf 432 (last) SHORT ends leaf 434 next begins 438
+  27:93 v6 leaf 494 (last) SHORT ends leaf 494 next begins 498
+  28:88 v6 leaf 504 (last) SHORT ends leaf 504 next begins 508
+  29:69 v6 leaf 519 (last) SHORT ends leaf 520 next begins 524
+  31:34 v6 leaf 550 (last) SHORT ends leaf 551 next begins 554
+  33:72 v6 leaf 665 (last) SHORT ends leaf 667 next begins 670
+  36:82 v6 leaf 728 (last) SHORT ends leaf 728 next begins 732
+  37:181 v6 leaf 760 (last) VOLEND ends leaf 760 volume 806; TINY h 163
+  38:88 v7 leaf 39 (last) SHORT ends leaf 40 next begins 44
+  39:74 v7 leaf 70 (last) SHORT ends leaf 70 next begins 74
+  40:85 v7 leaf 109 (last) SHORT ends leaf 109 next begins 112
+  41:54 v7 leaf 155 (last) SHORT ends leaf 155 next begins 158
+  42:53 v7 leaf 216 (last) SHORT ends leaf 216 next begins 220
+  44:48 v7 leaf 345 (last) SHORT ends leaf 346 next begins 350
+  46:35 v7 leaf 433 (last) SHORT ends leaf 436 next begins 440
+  51:60 v7 leaf 720 (last) SHORT ends leaf 720 next begins 724
+  52:47 v7 leaf 738 (last) SHORT ends leaf 738 next begins 742
+  53:59 v7 leaf 759 (last) SHORT ends leaf 760 next begins 764
+  54:54 v7 leaf 779 (last) SHORT ends leaf 779 next begins 782
+  55:72 v7 leaf 808 (last) SHORT ends leaf 808 next begins 812
+errors: none
