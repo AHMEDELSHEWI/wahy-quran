@@ -1,0 +1,211 @@
+04:14:54 API 35 15 webview 124.0.6367.219 124.0.6367.219
+04:14:54 install Performing Streamed Install
+Success
+04:16:19 relaunches 01-01 04:14:16.499   583   583 I configuration_changed: 536894968
+01-01 04:14:21.634   583   583 I configuration_changed: 512
+01-01 04:14:21.867   583   583 I configuration_changed: 268468224
+01-01 04:14:24.606   583   602 I configuration_changed: -2147483648
+01-01 04:14:24.610   583   602 I wm_relaunch_resume_activity: [0,115334552,5,com.android.settings/.FallbackHome,80000000]
+01-01 04:14:24.612  1158  1158 I wm_on_stop_called: [115334552,com.android.settings.FallbackHome,handleRelaunchActivity,0]
+01-01 04:14:28.167   583  1630 I configuration_changed: 3
+01-01 04:14:29.783   583   602 I configuration_changed: -2147483648
+01-01 04:14:29.886   583   602 I wm_relaunch_resume_activity: [0,37296035,7,com.google.android.apps.nexuslauncher/.NexusLauncherActivity,80000000]
+01-01 04:14:31.508  1237  1237 I wm_on_stop_called: [37296035,com.google.android.apps.nexuslauncher.NexusLauncherActivity,handleRelaunchActivity,72]
+01-01 04:14:58.124  1461  2544 I dvm_lock_sample: [com.google.android.gms,0,[com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] processing com.google.android.gms.common.config.PhenotypeRegistrationOperation for action com.google.android.chimera.MODULE_CONFIGURATION_CHANGED,3087,:com.google.android.gms@242335041@24.23.35 (190800-646585959),95,void pkf.run(),-,73,void pkf.run(),100]
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+04:16:20 engine 4
+04:16:25 [150,"hafs",[]]
+04:16:25 == mic refused then allowed
+04:16:36 asks com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
+04:16:38 tap Don’t allow
+04:16:42 says [false,"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.",[],"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى."]
+04:16:42   ok   refusal told 
+04:16:46 second ask com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
+04:16:48 tap Don’t allow
+04:16:54 third io.github.ahmedelshewi.musahhih/.MainActivity [false,"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.",[],"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى."]
+04:16:57   ok   after allowing it in the settings it listens [true,"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى.",[],"لم يُفتح الميكروفون. اسمح للبرنامج باستخدامه من إعدادات الجهاز، ثم اضغط الزر مرة أخرى."]
+04:17:01 == call while reciting
+04:17:01 call OK
+04:17:09 io.github.ahmedelshewi.musahhih/.MainActivity [true,"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.",[],"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي."]
+04:17:15 after io.github.ahmedelshewi.musahhih/.MainActivity [true,"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.",[],"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي."]
+04:17:15   ok   still listening after the call 
+04:17:15 == screen off while reciting
+04:17:41 heard s 17.408 43.904 [true,"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.",[],"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي."]
+04:17:41   ok   listens again 
+04:17:45 == rotation
+04:17:57   ok   place kept through rotation [[150,"hafs",[]],[150,"hafs",[]],[150,"hafs",["toolsD/home"]]]
+04:17:57 page box [412,842,2,3,408,786]
+04:17:57 == back from every depth
+04:18:02 deep [150,"hafs",["toolsD"]]
+04:18:03   ok   back to the icons [150,"hafs",["toolsD/home"]]
+04:18:04   ok   back to the page [150,"hafs",[]]
+04:18:07   ok   word panel closes [150,"hafs",["wd"]]
+04:18:09 at the page, Back -> com.google.android.apps.nexuslauncher/.NexusLauncherActivity pid 4458
+04:18:10 again ws
+04:18:17   ok   opened again in place [150,"hafs",[]]
+04:18:17 == killed and opened again
+04:18:24 pid after kill 4458
+Warning: Activity not started, its current task has been brought to the front
+04:18:54 again no page at 9400
+04:18:54    not in front: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+04:19:04   ok   same page [217,"hafs",[]]
+04:19:04 == page process dies
+04:19:04 u0_i9001      5217  1038   32731748  87820 do_epoll_wait       0 S com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+u0_i9002      5450  1038  246799964 265464 do_epoll_wait       0 S com.google.android.webview:sandboxed_process0:org.chromium.content.a
+04:19:04 adbd is already running as root
+
+04:19:12   ok   opens by itself after the page fell [217,"hafs",[]]
+04:19:12 == a surah saved
+04:19:14 top com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
+04:19:16 Allow
+04:19:16 wifi only? {"st":"idle","wifi":true,"free":4812267520,"keep":314572800,"got":6985163,"why":"","q":[],"cur":[],"gone":[],"have":{"112":{"m":112,"u":"https:\/\/server10.mp3quran.net\/minsh\/","n":"محمد صديق المنشاوي","r":"حفص عن عاصم","k":"mur","c":114,"s":[67,112],"b":6985163}}}
+04:19:16   ok   saved by the app 5
+04:19:16 == listening with the screen off, app as released
+04:19:20 heard by the app [true,1,"complete"]
+04:19:27 service 
+04:20:44   ok   the sound goes on in the dark [[3.510485,false,null],[85.534004,false],82]
+04:21:44 with another screen in front a minute [146.921151,false]
+Warning: Activity not started, its current task has been brought to the front
+04:21:47 service after coming back none
+04:21:51 service with nothing playing none
+Warning: Activity not started, its current task has been brought to the front
+04:21:51 == swiped away while the engine opens
+04:21:57 opening 1
+04:22:16   ok   not taken for a fall [null,"1"]
+04:22:16 == wird reminder
+04:22:16 at 04:25 1
+04:22:26 state on exact no
+Segmentation fault 
+Segmentation fault 
+Segmentation fault 
+Segmentation fault 
+Segmentation fault 
+Segmentation fault 
+Segmentation fault 
+Segmentation fault 
+Segmentation fault 
+Segmentation fault 
+Segmentation fault 
+Segmentation fault 
+Segmentation fault 
+Failed to write while dumping service notification: Broken pipe
+Segmentation fault 
+04:25:06   ok   the reminder came with the program closed NotificationRecord(0x0bfdd9da: pkg=io.github.ahmedelshewi.musahhih user=UserHandle{0} id=1 tag=g1 importance=3 key=0|io.github.ahmedelshewi.musahhih|1|g1|10209: Notification(channel=wird shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0xff1d6b3a vis=PRIVATE)
+04:25:13 tap وِرد التجربة
+04:25:17   ok   it opens the program io.github.ahmedelshewi.musahhih/.MainActivity
+04:25:25 opened at [217,"hafs",[]]
+04:25:27 Back from there -> com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+04:25:32 == share
+04:25:33 ok
+04:25:37   ok   the share sheet com.android.intentresolver/.ChooserActivityLauncher
+04:25:38   ok   back to the program io.github.ahmedelshewi.musahhih/.MainActivity
+04:25:38 == pick a file
+/tmp/kitab.pdf: 1 file pushed, 0 skipped. 64.7 MB/s (5009 bytes in 0.000s)
+04:25:46 com.google.android.documentsui/com.android.documentsui.picker.PickActivity ["Images","Audio","Videos","Documents","BROWSE FILES IN OTHER APPS","Drive","Media picker","Photos","Recent files","Grid view","Show roots","Recent","Search","More options","kitab.pdf","4:25 AM, 5.01 kB, PDF document","Preview the file kitab.pdf"]
+04:25:51   ok   the file reached the page ["kitab.pdf 5009"]
+04:25:51 == newer app over it
+04:25:54 Performing Streamed Install
+Success
+04:26:03   ok   place, choices and the saved surah stay [333,"hafs",[],"yes",true]
+04:26:03 == listening with the screen off, with the sound service
+04:26:07 heard by the app [true,1,"complete"]
+04:26:14 service * ServiceRecord{3766988 u0 io.github.ahmedelshewi.musahhih/.SoundService c:io.github.ahmedelshewi.musahhih}
+    intent={cmp=io.github.ahmedelshewi.musahhih/.SoundService}
+    infoAllowStartForeground=[callingPackage: io.github.ahmedelshewi.musahhih; callingUid: 10209; uidState: TPSL; uidBFSL: n/a; intent: Intent { cmp=io.github.ahmedelshewi.musahhih/.SoundService }; code:UID_VISIBLE; tempAllowListReason:<8409654 android.intent.action.MY_PACKAGE_REPLACED/u0,reasonCode:PACKAGE_REPLACED,duration:20000,callingUid:1000>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    isForeground=true foregroundId=51 types=0x00000002 foregroundNoti=Notification(channel=sound shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 vis=PRIVATE)
+04:27:31   ok   the sound goes on in the dark [[3.532231,false,null],[85.586708,false],82]
+04:28:31 with another screen in front a minute [147.243412,false]
+Warning: Activity not started, its current task has been brought to the front
+04:28:35 service after coming back none
+04:28:39 service with nothing playing * ServiceRecord{4315f3 u0 io.github.ahmedelshewi.musahhih/.SoundService c:io.github.ahmedelshewi.musahhih}
+    intent={cmp=io.github.ahmedelshewi.musahhih/.SoundService}
+    infoAllowStartForeground=[callingPackage: io.github.ahmedelshewi.musahhih; callingUid: 10209; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=io.github.ahmedelshewi.musahhih/.SoundService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+Warning: Activity not started, its current task has been brought to the front
+04:28:41 == airplane mode
+04:28:46 ready before 3030
+04:29:05   ok   opens [[333,"hafs",[]],false]
+04:29:05   ok   engine ready 
+04:29:06   ok   listens [true,"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي.",[],"اقرأ من أي موضع في القرآن، وسأعرف السورة والآية وحدي."]
+04:29:14 saved surah plays 2.422322
+04:29:14 == native copy of a large list
+04:29:14 keep 250k, 450k ["ok","ok",450000,"y"]
+04:29:14 page errors none
+04:29:14 crashes 01-01 04:24:30.081  6272  6272 F DEBUG   :       #00 pc 00000000000b830b  /apex/com.android.runtime/lib64/bionic/libc.so (mstep+427) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+01-01 04:24:30.081  6272  6272 F DEBUG   :       #01 pc 00000000000b7537  /apex/com.android.runtime/lib64/bionic/libc.so (mwalk+1415) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+--
+01-01 04:25:00.568  6309  6309 F DEBUG   : Cmdline: grep -iE NotificationRecord.*musahhih|android.title|android.text
+01-01 04:25:00.568  6309  6309 F DEBUG   : pid: 6304, tid: 6304, name: grep  >>> grep <<<
+01-01 04:25:00.568  6309  6309 F DEBUG   : uid: 0
+01-01 04:25:00.568  6309  6309 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007a855de22218
+01-01 04:25:00.568  6309  6309 F DEBUG   :     rax 000000001ffffff8  rbx 00007a865de21410  rcx 00007a853de22220  rdx 00007a86fded62a6
+01-01 04:25:00.568  6309  6309 F DEBUG   :     r8  00000000ffffffc2  r9  00007a86dde28870  r10 00000000ffffffc2  r11 000000000000ffc2
+01-01 04:25:00.568  6309  6309 F DEBUG   :     r12 0000000000000002  r13 00007a85ede25cc0  r14 00007a86fde46a9c  r15 000000000000003f
+01-01 04:25:00.568  6309  6309 F DEBUG   :     rdi 00007a865de21411  rsi 00000000ffffffc2
+01-01 04:25:00.568  6309  6309 F DEBUG   :     rbp 0000000000000002  rsp 00007ffe054b8770  rip 00007a86fded630b
+01-01 04:25:00.568  6309  6309 F DEBUG   : 9 total frames
+01-01 04:25:00.568  6309  6309 F DEBUG   : backtrace:
+01-01 04:25:00.568  6309  6309 F DEBUG   :       #00 pc 00000000000b830b  /apex/com.android.runtime/lib64/bionic/libc.so (mstep+427) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+01-01 04:25:00.568  6309  6309 F DEBUG   :       #01 pc 00000000000b7537  /apex/com.android.runtime/lib64/bionic/libc.so (mwalk+1415) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+--
+01-01 04:25:06.626  6360  6360 F DEBUG   : Cmdline: grep -iE NotificationRecord.*musahhih|android.title|android.text
+01-01 04:25:06.626  6360  6360 F DEBUG   : pid: 6355, tid: 6355, name: grep  >>> grep <<<
+01-01 04:25:06.626  6360  6360 F DEBUG   : uid: 0
+01-01 04:25:06.626  6360  6360 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007684c881942b
+01-01 04:25:06.626  6360  6360 F DEBUG   :     rax 000000001ffffffb  rbx 00007683788247b0  rcx 00007684a8819430  rdx 00007685190f22a6
+01-01 04:25:06.626  6360  6360 F DEBUG   :     r8  00000000ffffffd9  r9  000076850881ced0  r10 00000000ffffffd9  r11 000000000000ffd8
+01-01 04:25:06.626  6360  6360 F DEBUG   :     r12 0000000000000002  r13 00007684e88242a0  r14 0000768519062a9c  r15 000000000000003f
+01-01 04:25:06.626  6360  6360 F DEBUG   :     rdi 00007683788247b1  rsi 00000000ffffffd9
+01-01 04:25:06.626  6360  6360 F DEBUG   :     rbp 0000000000000002  rsp 00007ffcbf4ad6e0  rip 00007685190f230b
+01-01 04:25:06.627  6360  6360 F DEBUG   : 9 total frames
+01-01 04:25:06.627  6360  6360 F DEBUG   : backtrace:
+01-01 04:25:06.627  6360  6360 F DEBUG   :       #00 pc 00000000000b830b  /apex/com.android.runtime/lib64/bionic/libc.so (mstep+427) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+01-01 04:25:06.627  6360  6360 F DEBUG   :       #01 pc 00000000000b7537  /apex/com.android.runtime/lib64/bionic/libc.so (mwalk+1415) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+04:29:14 FAILED: 0
+04:29:30 39 Performing Streamed Install
+Success 39
+04:29:37    front io.github.ahmedelshewi.musahhih/.MainActivity 7816
+04:29:47    front io.github.ahmedelshewi.musahhih/.MainActivity 7816
+04:30:02    front io.github.ahmedelshewi.musahhih/.MainActivity 7816
+04:30:17    front io.github.ahmedelshewi.musahhih/.MainActivity 7816
+04:30:19 
+04:30:34 41 Performing Streamed Install
+Success 41
+04:30:42    front io.github.ahmedelshewi.musahhih/.MainActivity 8158
+04:30:52    front io.github.ahmedelshewi.musahhih/.MainActivity 8158
+04:31:07    front io.github.ahmedelshewi.musahhih/.MainActivity 8158
+04:31:22    front io.github.ahmedelshewi.musahhih/.MainActivity 8158
+04:31:24 
+04:31:25 events 01-01 04:18:25.679   583   603 I am_kill : [0,4458,io.github.ahmedelshewi.musahhih,0,user request after error,243680]
+01-01 04:18:25.725   583  1979 I am_proc_died: [0,4458,io.github.ahmedelshewi.musahhih,0,2]
+01-01 04:22:06.559   583  1988 I am_kill : [0,5425,io.github.ahmedelshewi.musahhih,700,stop io.github.ahmedelshewi.musahhih due to from pid 5819,232504]
+01-01 04:22:06.560   583  1988 I wm_finish_activity: [0,96723382,10,io.github.ahmedelshewi.musahhih/.MainActivity,proc died without state saved]
+01-01 04:22:27.980   583  1987 I am_kill : [0,5830,io.github.ahmedelshewi.musahhih,700,kill background,226712]
+01-01 04:25:25.341   583  1992 I wm_finish_activity: [0,53168992,11,io.github.ahmedelshewi.musahhih/.MainActivity,app-request]
+01-01 04:25:53.063   583   616 I am_kill : [0,6315,io.github.ahmedelshewi.musahhih,0,stop io.github.ahmedelshewi.musahhih due to installPackageLI,230564]
+01-01 04:25:53.067   583   616 I wm_finish_activity: [0,123786840,12,io.github.ahmedelshewi.musahhih/.MainActivity,proc died without state saved]
+01-01 04:28:54.708   583  1238 I am_kill : [0,6843,io.github.ahmedelshewi.musahhih,0,stop io.github.ahmedelshewi.musahhih due to from pid 7136,228176]
+01-01 04:28:54.710   583  1238 I wm_finish_activity: [0,90487752,13,io.github.ahmedelshewi.musahhih/.MainActivity,proc died without state saved]
+01-01 04:29:15.114   583   616 I am_kill : [0,7185,io.github.ahmedelshewi.musahhih,0,stop io.github.ahmedelshewi.musahhih due to deletePackageX,225148]
+01-01 04:29:15.118   583   616 I wm_finish_activity: [0,72338508,14,io.github.ahmedelshewi.musahhih/.MainActivity,proc died without state saved]
+01-01 04:30:33.064   583   616 I am_kill : [0,7816,io.github.ahmedelshewi.musahhih,0,stop io.github.ahmedelshewi.musahhih due to installPackageLI,233432]
+01-01 04:30:33.065   583   616 I wm_finish_activity: [0,202362332,15,io.github.ahmedelshewi.musahhih/.MainActivity,proc died without state saved]
+04:31:25 crashes 01-01 04:25:00.568  6309  6309 F DEBUG   :     rdi 00007a865de21411  rsi 00000000ffffffc2
+01-01 04:25:00.568  6309  6309 F DEBUG   :     rbp 0000000000000002  rsp 00007ffe054b8770  rip 00007a86fded630b
+01-01 04:25:00.568  6309  6309 F DEBUG   : 9 total frames
+01-01 04:25:00.568  6309  6309 F DEBUG   : backtrace:
+01-01 04:25:00.568  6309  6309 F DEBUG   :       #00 pc 00000000000b830b  /apex/com.android.runtime/lib64/bionic/libc.so (mstep+427) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+01-01 04:25:00.568  6309  6309 F DEBUG   :       #01 pc 00000000000b7537  /apex/com.android.runtime/lib64/bionic/libc.so (mwalk+1415) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+--
+01-01 04:25:06.626  6360  6360 F DEBUG   : Cmdline: grep -iE NotificationRecord.*musahhih|android.title|android.text
+01-01 04:25:06.626  6360  6360 F DEBUG   : pid: 6355, tid: 6355, name: grep  >>> grep <<<
+01-01 04:25:06.626  6360  6360 F DEBUG   : uid: 0
+01-01 04:25:06.626  6360  6360 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007684c881942b
+01-01 04:25:06.626  6360  6360 F DEBUG   :     rax 000000001ffffffb  rbx 00007683788247b0  rcx 00007684a8819430  rdx 00007685190f22a6
+01-01 04:25:06.626  6360  6360 F DEBUG   :     r8  00000000ffffffd9  r9  000076850881ced0  r10 00000000ffffffd9  r11 000000000000ffd8
+01-01 04:25:06.626  6360  6360 F DEBUG   :     r12 0000000000000002  r13 00007684e88242a0  r14 0000768519062a9c  r15 000000000000003f
+01-01 04:25:06.626  6360  6360 F DEBUG   :     rdi 00007683788247b1  rsi 00000000ffffffd9
+01-01 04:25:06.626  6360  6360 F DEBUG   :     rbp 0000000000000002  rsp 00007ffcbf4ad6e0  rip 00007685190f230b
+01-01 04:25:06.627  6360  6360 F DEBUG   : 9 total frames
+01-01 04:25:06.627  6360  6360 F DEBUG   : backtrace:
+01-01 04:25:06.627  6360  6360 F DEBUG   :       #00 pc 00000000000b830b  /apex/com.android.runtime/lib64/bionic/libc.so (mstep+427) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+01-01 04:25:06.627  6360  6360 F DEBUG   :       #01 pc 00000000000b7537  /apex/com.android.runtime/lib64/bionic/libc.so (mwalk+1415) (BuildId: eb58b4d427279994f00c0e1818477e4f)

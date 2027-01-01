@@ -1,0 +1,15 @@
+01-01 04:19:17.030  5425  5511 I musahhih: SoundService page says 1
+01-01 04:21:47.303  5425  5511 I musahhih: SoundService page says 0
+01-01 04:26:03.522  6843  6977 I musahhih: SoundService page says 1
+01-01 04:26:09.778  6843  6843 I musahhih: left, SoundService sounds=true fin=false
+01-01 04:26:09.783   583  1556 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.ahmedelshewi.musahhih; callingUid: 10209; uidState: TPSL; uidBFSL: n/a; intent: Intent { cmp=io.github.ahmedelshewi.musahhih/.SoundService }; code:UID_VISIBLE; tempAllowListReason:<8409654 android.intent.action.MY_PACKAGE_REPLACED/u0,reasonCode:PACKAGE_REPLACED,duration:20000,callingUid:1000>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+01-01 04:26:09.872  6843  6843 I musahhih: left, SoundService sounds=true fin=false
+01-01 04:27:32.238  6843  6843 I musahhih: left, SoundService sounds=true fin=false
+01-01 04:27:32.239   583  1760 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.ahmedelshewi.musahhih; callingUid: 10209; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=io.github.ahmedelshewi.musahhih/.SoundService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+01-01 04:27:33.708  6843  6843 I musahhih: left, SoundService sounds=true fin=false
+01-01 04:28:35.070  6843  6977 I musahhih: SoundService page says 0
+01-01 04:28:35.098  6843  6843 I musahhih: left, SoundService sounds=true fin=false
+01-01 04:28:35.098   583  1238 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.ahmedelshewi.musahhih; callingUid: 10209; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=io.github.ahmedelshewi.musahhih/.SoundService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+01-01 04:28:36.908  6843  6843 I musahhih: left, SoundService sounds=true fin=false
+01-01 04:29:11.831  7185  7329 I musahhih: SoundService page says 1
+01-01 04:29:14.333  7185  7329 I musahhih: SoundService page says 0
