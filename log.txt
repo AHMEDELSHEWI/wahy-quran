@@ -1,0 +1,16 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+37:27 ready 998
+37:29 model 1
+37:29 ok   listening 
+37:41 ok   CONTROL: outside the test the sheikh does prompt prompt,sound,prompt,sound
+37:44 ok   one button only 
+37:44 ok   the test listens 
+38:01 ok   14 s of silence in the test: no reciter prompt,sound,prompt,sound
+38:06 ok   a mistake in the test: no reciter prompt,sound,prompt,sound
+38:16 ok   second question: no reciter 
+38:20 ok   the result 
+38:20 ok   the test is over 
+38:32 ok   after the test the sheikh helps again as chosen prompt,sound,prompt,sound,prompt,sound,prompt,sound
+38:32 errors []
+38:32 ALL OK
