@@ -1,0 +1,422 @@
+ok   MISC | everyayah | https://everyayah.com/data/Husary_128kbps/001001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/82164
+ok   MISC | everyayah | https://everyayah.com/data/Husary_128kbps/002286.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1421189
+ok   MISC | everyayah | https://everyayah.com/data/Husary_128kbps/009129.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/414660
+ok   MISC | everyayah | https://everyayah.com/data/Husary_128kbps/114006.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/140061
+ok   MISC | everyayah | https://everyayah.com/data/Husary_128kbps/037182.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/151764
+ok   MISC | everyayah | https://everyayah.com/data/Minshawy_Murattal_128kbps/001001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/79540
+ok   MISC | everyayah | https://everyayah.com/data/Minshawy_Murattal_128kbps/002286.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/981496
+ok   MISC | everyayah | https://everyayah.com/data/Minshawy_Murattal_128kbps/009129.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/348706
+ok   MISC | everyayah | https://everyayah.com/data/Minshawy_Murattal_128kbps/114006.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/81212
+ok   MISC | everyayah | https://everyayah.com/data/Minshawy_Murattal_128kbps/037182.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/90407
+ok   MISC | everyayah | https://everyayah.com/data/Ayman_Sowaid_64kbps/001001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/55104
+ok   MISC | everyayah | https://everyayah.com/data/Ayman_Sowaid_64kbps/002286.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/641472
+ok   MISC | everyayah | https://everyayah.com/data/Ayman_Sowaid_64kbps/009129.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/210240
+ok   MISC | everyayah | https://everyayah.com/data/Ayman_Sowaid_64kbps/114006.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/60864
+ok   MISC | everyayah | https://everyayah.com/data/Ayman_Sowaid_64kbps/037182.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/52992
+ok   MISC | everyayah | https://everyayah.com/data/Husary_Muallim_128kbps/001001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/126986
+ok   MISC | everyayah | https://everyayah.com/data/Husary_Muallim_128kbps/002286.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1546250
+ok   MISC | everyayah | https://everyayah.com/data/Husary_Muallim_128kbps/009129.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/462858
+ok   MISC | everyayah | https://everyayah.com/data/Husary_Muallim_128kbps/114006.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/186378
+ok   MISC | everyayah | https://everyayah.com/data/Husary_Muallim_128kbps/037182.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/137226
+ok   MISC | everyayah | https://everyayah.com/data/Husary_128kbps_Mujawwad/001001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/167946
+ok   MISC | everyayah | https://everyayah.com/data/Husary_128kbps_Mujawwad/002286.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/577810
+ok   MISC | everyayah | https://everyayah.com/data/Husary_128kbps_Mujawwad/009129.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/555018
+ok   MISC | everyayah | https://everyayah.com/data/Husary_128kbps_Mujawwad/114006.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/208906
+ok   MISC | everyayah | https://everyayah.com/data/Husary_128kbps_Mujawwad/037182.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/165898
+ok   MISC | everyayah | https://everyayah.com/data/Minshawy_Mujawwad_192kbps/001001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/215050
+ok   MISC | everyayah | https://everyayah.com/data/Minshawy_Mujawwad_192kbps/002286.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1697802
+ok   MISC | everyayah | https://everyayah.com/data/Minshawy_Mujawwad_192kbps/009129.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/712714
+ok   MISC | everyayah | https://everyayah.com/data/Minshawy_Mujawwad_192kbps/114006.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/188426
+ok   MISC | everyayah | https://everyayah.com/data/Minshawy_Mujawwad_192kbps/037182.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/198666
+ok   MISC | radio | https://stream.radiojar.com/0tpy1h0kxtzuv | 200 | audio/mpeg | cors:* | 
+ok   MISC | radio | https://stream.radiojar.com/8s5u5tpdtwzuv | 200 | audio/mpeg | cors:* | 
+radios api 200 cors * n 178
+ok   MISC | RADIO 6 أحمد نعينع | https://backup.qurango.net/radio/ahmad_nauina | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 1 إبراهيم الأخضر | https://backup.qurango.net/radio/ibrahim_alakdar | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 3 أحمد العجمي | https://backup.qurango.net/radio/ahmad_alajmy | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 2 شيخ أبو بكر الشاطري | https://backup.qurango.net/radio/shaik_abu_bakr_al_shatri | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 5 أحمد صابر | https://backup.qurango.net/radio/ahmad_saber | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 4 أحمد الحواشي | https://backup.qurango.net/radio/ahmad_alhawashi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 10 القارئ ياسين | https://backup.qurango.net/radio/alqaria_yassen | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 8 إدريس أبكر | https://backup.qurango.net/radio/idrees_abkr | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 9 الزين محمد أحمد | https://backup.qurango.net/radio/alzain_mohammad_ahmad | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 12 توفيق الصايغ | https://backup.qurango.net/radio/tawfeeq_assayegh | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 7 أكرم العلاقمي | https://backup.qurango.net/radio/akram_alalaqmi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 11 العيون الكوشي | https://backup.qurango.net/radio/aloyoon_alkoshi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 13 جمال شاكر عبدالله | https://backup.qurango.net/radio/jamal_shaker_abdullah | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 17 سعد الغامدي | https://backup.qurango.net/radio/saad_alghamdi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 15 خالد عبدالكافي | https://backup.qurango.net/radio/khalid_abdulkafi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 14 خالد القحطاني | https://backup.qurango.net/radio/khaled_alqahtani | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 16 خليفة الطنيجي | https://backup.qurango.net/radio/khalifa_altunaiji | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 18 سعود الشريم | https://backup.qurango.net/radio/saud_alshuraim | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 19 سهل ياسين | https://backup.qurango.net/radio/sahl_yassin | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 22 شيرزاد عبدالرحمن طاهر | https://backup.qurango.net/radio/shirazad_taher | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 23 صابر عبدالحكم | https://backup.qurango.net/radio/saber_abdulhakm | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 21 سيد رمضان | https://backup.qurango.net/radio/sayeed_ramadan | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 20 زكي داغستاني | https://backup.qurango.net/radio/zaki_daghistani | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 24 صلاح البدير | https://backup.qurango.net/radio/salah_albudair | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 25 صلاح الهاشم | https://backup.qurango.net/radio/salah_alhashim | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 26 صلاح بو خاطر | https://backup.qurango.net/radio/slaah_bukhatir | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 28 عبدالبارئ الثبيتي | https://backup.qurango.net/radio/abdelbari_altoubayti | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 27 عادل ريان | https://backup.qurango.net/radio/adel_ryyan | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 29 عبدالبارئ محمد | https://backup.qurango.net/radio/abdulbari_mohammad | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 30 عبدالباسط عبدالصمد | https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 31 عبدالباسط عبدالصمد | https://backup.qurango.net/radio/abdulbasit_abdulsamad_warsh | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 32 عبدالباسط عبدالصمد | https://backup.qurango.net/radio/abdulbasit_abdulsamad | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 34 عبدالعزيز الأحمد | https://backup.qurango.net/radio/abdul_aziz_alahmad | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 33 عبدالرحمن السديس | https://backup.qurango.net/radio/abdulrahman_alsudaes | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 35 عبدالله المطرود | https://backup.qurango.net/radio/abdullah_almattrod | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 36 عبدالله بصفر | https://backup.qurango.net/radio/abdullah_basfer | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 37 عبدالله خياط | https://backup.qurango.net/radio/abdullah_khayyat | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 38 عبدالله عواد الجهني | https://backup.qurango.net/radio/abdullah_aljohany | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 39 عبدالرشيد صوفي | https://backup.qurango.net/radio/abdulrasheed_soufi_khalaf | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 40 عبدالرشيد صوفي | https://backup.qurango.net/radio/abdulrasheed_soufi_assosi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 42 عبدالمحسن القاسم | https://backup.qurango.net/radio/abdulmohsen_alqasim | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 41 عبدالمحسن الحارثي | https://backup.qurango.net/radio/abdulmohsin_alharthy | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 44 عبدالهادي أحمد كناكري | https://backup.qurango.net/radio/abdulhadi_kanakeri | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 43 عبدالمحسن العبيكان | https://backup.qurango.net/radio/abdulmohsin_alobaikan | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 45 عبدالودود حنيف | https://backup.qurango.net/radio/abdulwadood_haneef | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 46 علي بن عبدالرحمن الحذيفي | https://backup.qurango.net/radio/ali_alhuthaifi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 47 علي الحذيفي | https://backup.qurango.net/radio/ali_alhuthaifi_qalon | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 48 علي جابر | https://backup.qurango.net/radio/ali_jaber | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 50 عماد زهير حافظ | https://backup.qurango.net/radio/emad_hafez | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 49 علي حجاج السويسي | https://backup.qurango.net/radio/ali_hajjaj_alsouasi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 51 عمر القزابري | https://backup.qurango.net/radio/omar_alqazabri | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 52 فارس عباد | https://backup.qurango.net/radio/fares_abbad | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 53 ناصر القطامي | https://backup.qurango.net/radio/nasser_alqatami | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 54 نبيل الرفاعي | https://backup.qurango.net/radio/nabil_al_rifay | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 55 نعمة الحسان | https://backup.qurango.net/radio/neamah_alhassan | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 56 هاني الرفاعي | https://backup.qurango.net/radio/hani_arrifai | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 58 ياسر الدوسري | https://backup.qurango.net/radio/yasser_aldosari | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 57 وليد النائحي | https://backup.qurango.net/radio/waleed_alnaehi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 59 ياسر القرشي | https://backup.qurango.net/radio/yasser_alqurashi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 60 ياسر المزروعي | https://backup.qurango.net/radio/yasser_almazroyee | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 61 يحيى حوا | https://backup.qurango.net/radio/yahya_hawwa | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 62 يوسف الشويعي | https://backup.qurango.net/radio/yousef_alshoaey | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 64 محمد الطبلاوي | https://backup.qurango.net/radio/mohammad_altablaway | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 63 ماهر المعيقلي | https://backup.qurango.net/radio/maher | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 65 محمد اللحيدان | https://backup.qurango.net/radio/mohammed_allohaidan | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 66 محمد أيوب | https://backup.qurango.net/radio/mohammed_ayyub | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 67 محمد صالح عالم شاه | https://backup.qurango.net/radio/mohammad_saleh_alim_shah | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 68 محمد جبريل | https://backup.qurango.net/radio/mohammed_jibreel | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 69 محمد صديق المنشاوي | https://backup.qurango.net/radio/mohammed_siddiq_alminshawi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 70 محمد صديق المنشاوي | https://backup.qurango.net/radio/mohammed_siddiq_alminshawi_mojawwad | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 71 محمد عبدالكريم | https://backup.qurango.net/radio/mohammad_abdullkarem | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 72 محمد عبدالحكيم سعيد العبدالله | https://backup.qurango.net/radio/mohammad_alabdullah_albizi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 73 محمد عبدالحكيم سعيد العبدالله | https://backup.qurango.net/radio/mohammad_alabdullah_aldorai | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 74 محمود خليل الحصري | https://backup.qurango.net/radio/mahmoud_khalil_alhussary | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 75 محمود خليل الحصري | https://backup.qurango.net/radio/mahmoud_khalil_alhussary_mojawwad | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 76 محمود خليل الحصري | https://backup.qurango.net/radio/mahmoud_khalil_alhussary_warsh | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 77 محمود علي البنا | https://backup.qurango.net/radio/mahmoud_ali__albanna | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 78 محمود علي البنا | https://backup.qurango.net/radio/mahmoud_ali__albanna_mojawwad | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 79 مشاري العفاسي | https://backup.qurango.net/radio/mishary_alafasi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 81 مصطفى اللاهوني | https://backup.qurango.net/radio/mustafa_allahoni | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 80 مصطفى إسماعيل | https://backup.qurango.net/radio/mustafa_ismail | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 82 مصطفى رعد العزاوي | https://backup.qurango.net/radio/mustafa_raad_alazawy | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 83 مفتاح السلطني | https://backup.qurango.net/radio/muftah_alsaltany_aldori_an_abi_amr | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 84 ماهر شخاشيرو | https://backup.qurango.net/radio/maher_shakhashero | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 85 محمود الشيمي | https://backup.qurango.net/radio/mahmood_alsheimy | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 86 خالد المهنا | https://backup.qurango.net/radio/khalid_almohana | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 87 عادل الكلباني | https://backup.qurango.net/radio/adel_alkhalbany | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 88 موسى بلال | https://backup.qurango.net/radio/mousa_bilal | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 89 حاتم فريد الواعر | https://backup.qurango.net/radio/hatem_fareed_alwaer | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 90 محمود الرفاعي | https://backup.qurango.net/radio/mahmood_al_rifai | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 91 ابراهيم الدوسري | https://backup.qurango.net/radio/ibrahim_aldosari | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 92 مفتاح السلطني | https://backup.qurango.net/radio/muftah_alsaltany_aldorai | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 93 جمعان العصيمي | https://backup.qurango.net/radio/jamaan_alosaimi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 95 يوسف بن نوح أحمد | https://backup.qurango.net/radio/yousef_bin_noah_ahmad | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 94 مفتاح السلطني | https://backup.qurango.net/radio/muftah_alsaltany | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 96 مفتاح السلطني | https://backup.qurango.net/radio/muftah_alsaltany_ibn_thakwan_an_ibn_amr | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 97 معيض الحارثي | https://backup.qurango.net/radio/moeedh_alharthi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 98 محمد رشاد الشريف | https://backup.qurango.net/radio/mohammad_rashad_alshareef | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 100 أحمد الطرابلسي | https://backup.qurango.net/radio/ahmed_altrabulsi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 101 عبدالله الكندري | https://backup.qurango.net/radio/abdullah_alkandari | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 99 أحمد خضر الطرابلسي | https://backup.qurango.net/radio/ahmad_khader_altarabulsi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 102 أحمد عامر | https://backup.qurango.net/radio/ahmed_amer | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 103 محمد عثمان خان | https://backup.qurango.net/radio/mohammed_osman_khan | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 104 الدوكالي محمد العالم | https://backup.qurango.net/radio/addokali_mohammad_alalim | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 105 محمد عبدالكريم | https://backup.qurango.net/radio/mohammad_abdullkarem_alasbahani | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 106 الفاتح محمد الزبير | https://backup.qurango.net/radio/alfateh_alzubair | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 107 طارق عبدالغني دعوب | https://backup.qurango.net/radio/tareq_abdulgani_daawob | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 108 العامة - متنوعة لمختلف القراء | https://backup.qurango.net/radio/mix | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109 تلاوات خاشعة- | https://backup.qurango.net/radio/salma | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 110 تكبيرات العيد | https://backup.qurango.net/radio/eid | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 111 عبدالرحمن الماجد | https://backup.qurango.net/radio/abdulrahman_almajed | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 113 الفتاوى العامة | https://backup.qurango.net/radio/fatwa | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 114 الرقية الشرعية | https://backup.qurango.net/radio/roqiah | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 115 سورة البقرة - لعدد من القراء--- | https://backup.qurango.net/radio/albaqarah | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 116 تفسير القران الكريم-- | https://backup.qurango.net/radio/tafseer | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 117 خالد الجليل | https://backup.qurango.net/radio/khalid_aljileel | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 118 ناصر الماجد | https://backup.qurango.net/radio/nasser_almajed | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 119 هيثم الجدعاني | https://backup.qurango.net/radio/hitham_aljadani | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 120 أحمد خليل شاهين | https://backup.qurango.net/radio/ahmad_shaheen | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 121 عبدالله الموسى | https://backup.qurango.net/radio/abdullah_almousa | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 122 عبدالله الخلف | https://backup.qurango.net/radio/abdullah_alkhalaf | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 123 تراتيل قصيرة متميزة- | https://backup.qurango.net/radio/tarateel | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 139 ماجد الزامل | https://backup.qurango.net/radio/majed_alzamel | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 217 بندر بليلة | https://backup.qurango.net/radio/bandar_balilah | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 261 محمد أيوب - قراءة مميزة- | https://backup.qurango.net/radio/ayyoub2 | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 248 ناصر العصفور | https://backup.qurango.net/radio/nasser_alosfor | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 265 أحمد ديبان | https://backup.qurango.net/radio/ahmad_deban | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 274 أذاعة محمد أبوسنينة | https://backup.qurango.net/radio/sneineh | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 275 محمد الأمين قنيوة | https://backup.qurango.net/radio/qeniwa | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 287 عبدالرحمن الشحات | https://backup.qurango.net/radio/a_alshahhat | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 307 عبدالعزيز سحيم | https://backup.qurango.net/radio/a_sheim | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 10902 آيات السكينة | https://backup.qurango.net/radio/sakeenah | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 10903 صور من حياة الصحابة والتابعين رضوان الله عليهم--- | https://backup.qurango.net/radio/sahabah | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 10904 المختصر في تفسير القرآن الكريم | https://backup.qurango.net/radio/mukhtasartafsir | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 10906 أذكار الصباح | https://backup.qurango.net/radio/athkar_sabah | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 10907 أذكار المساء | https://backup.qurango.net/radio/athkar_masa | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 21114 في ظلال السيرة النبوية - 400 حلقة عن سيرة نبينا محمد صلى الله عليه وسلم | https://backup.qurango.net/radio/fi_zilal_alsiyra | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 21115 المختصر في السيرة النبوية | https://backup.qurango.net/radio/almukhtasar_fi_alsiyra | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 21116 كتاب الاختيارات الفقهية في مسائل العبادات والمعاملات | https://backup.qurango.net/radio/alaikhtiarat_alfiqhayh_bin_baz | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 21117 تفسير القران الكريم-الخلاصة من تفسير الطبري | https://backup.qurango.net/radio/tabri | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109038 صالح الهبدان | https://backup.qurango.net/radio/saleh_alhabdan | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109039 ترجمة معاني القرآن باللغة الأوردية - عبدالباسط عبدالصمد | https://backup.qurango.net/radio/translation_quran_urdu_basit | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109040 ترجمة معاني القرآن باللغة الأسبانية | https://backup.qurango.net/radio/translation_quran_spanish_afs | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109041 ترجمة معاني القرآن باللغة الألبانية | https://backup.qurango.net/radio/translation_quran_albanian | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109042 ترجمة معاني القرآن باللغة الألمانية | https://backup.qurango.net/radio/translation_quran_german | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109043 ترجمة معاني القرآن باللغة الأمازيغية | https://backup.qurango.net/radio/translation_quran_tamazight | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109044 ترجمة معاني القرآن باللغة الأوردية | https://backup.qurango.net/radio/translation_quran_urdu_sds_shur | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109045 ترجمة معاني القرآن باللغة الأوردية | https://backup.qurango.net/radio/translation_quran_urdu_minsh | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109046 ترجمة معاني القرآن باللغة الإنجليزية | https://backup.qurango.net/radio/translation_quran_english_basit | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109047 ترجمة معاني القرآن باللغة الإنجليزية | https://backup.qurango.net/radio/translation_quran_english_bsfr | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109048 ترجمة معاني القرآن باللغة الإنجليزية -ترجمة والك- | https://backup.qurango.net/radio/translation_quran_english_walk_basit | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109049 ترجمة معاني القرآن باللغة البرتغالية | https://backup.qurango.net/radio/translation_quran_portuguese | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109050 ترجمة معاني القرآن باللغة البوسنية | https://backup.qurango.net/radio/translation_quran_bosnia | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109051 ترجمة معاني القرآن باللغة التركية | https://backup.qurango.net/radio/translation_quran_turkish | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109052 ترجمة معاني القرآن باللغة الروسية | https://backup.qurango.net/radio/translation_quran_Russia | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109053 ترجمة معاني القرآن باللغة الصينية | https://backup.qurango.net/radio/translation_quran_chinese | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109054 ترجمة معاني القرآن باللغة الفارسية | https://backup.qurango.net/radio/translation_quran_farsi | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109055 ترجمة معاني القرآن باللغة الفرنسية | https://backup.qurango.net/radio/translation_quran_french | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109056 ترجمة معاني القرآن باللغة الكردية | https://backup.qurango.net/radio/translation_quran_kurdish | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109058 ترجمة معاني القرآن باللغة المجرية | https://backup.qurango.net/radio/translation_quran_hungarian | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109059 ترجمة معاني القرآن باللغة اليونانية | https://backup.qurango.net/radio/translation_quran_greek | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109060 سورة الملك | https://backup.qurango.net/radio/Surah_Al-Mulk | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109061 فضل شهر رمضان | https://backup.qurango.net/radio/ramadan | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109062 ترجمة معاني القرآن باللغة الهوسا | https://backup.qurango.net/radio/Translation_Quran_Hausa | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109067 صحيح البخاري | https://backup.qurango.net/radio/saheh-bokharee | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109066 صحيح مسلم | https://backup.qurango.net/radio/saheh-muslim | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109073 رياض الصالحين | https://backup.qurango.net/radio/riyad | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109069 ***قصص الأنبياء*** | https://backup.qurango.net/radio/alanbiya | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109074 عبدالله البعيجان | https://backup.qurango.net/radio/buajan | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109075 أحمد طالب بن حميد | https://backup.qurango.net/radio/a_binhameed | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109076 تفسير غريب القرآن | https://backup.qurango.net/radio/gareeb-quran | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109077 بدر التركي | https://backup.qurango.net/radio/bader | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109078 هزاع البلوشي | https://backup.qurango.net/radio/hazza | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109083 الشمائل المحمدية | https://backup.qurango.net/radio/shmaeel | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109084 نورين محمد صديق | https://backup.qurango.net/radio/nourin_siddig | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109082 إذاعة القرآن الكريم - السعودية | https://stream.radiojar.com/0tpy1h0kxtzuv | 200 | audio/mpeg | cors:* | 
+ok   MISC | RADIO 109087 المختصر في تفسير القرآن الكريم باللغة الفلبينية | https://backup.qurango.net/radio/mokhtasr-filipino | 200 | audio/mpeg | cors:* | 
+BAD MISC | RADIO 109057 ترجمة معاني القرآن باللغة الكورية | https://backup.qurango.net/radio/translation_quran_Korean | 401 |  | cors:no | 
+reciters api 200 cors * n 248
+moshaf 315
+ok   MISC | BASE 64 | https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r1/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/830952
+ok   MISC | BASE 64 | https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r1/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/30915512
+ok   MISC | BASE 64 | https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r1/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/657206
+ok   MISC | BASE 65 | https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r2/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/584087
+ok   MISC | BASE 65 | https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r2/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/24679849
+ok   MISC | BASE 65 | https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r2/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/536018
+ok   MISC | BASE 95 | https://cdn.mp3quran.net/audio/yasser-mazrouei/r1/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/442382
+ok   MISC | BASE 95 | https://cdn.mp3quran.net/audio/yasser-mazrouei/r1/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/11190389
+ok   MISC | BASE 95 | https://cdn.mp3quran.net/audio/yasser-mazrouei/r1/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/206873
+ok   MISC | BASE 116 | https://cdn.mp3quran.net/audio/muhammad-abdullah/r1/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/410897
+ok   MISC | BASE 116 | https://cdn.mp3quran.net/audio/muhammad-abdullah/r1/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/15196037
+ok   MISC | BASE 116 | https://cdn.mp3quran.net/audio/muhammad-abdullah/r1/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/256929
+ok   MISC | BASE 118 | https://cdn.mp3quran.net/audio/mahmoud-husary/r1/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/935074
+ok   MISC | BASE 118 | https://cdn.mp3quran.net/audio/mahmoud-husary/r1/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/45935480
+ok   MISC | BASE 118 | https://cdn.mp3quran.net/audio/mahmoud-husary/r1/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/934230
+ok   MISC | BASE 120 | https://cdn.mp3quran.net/audio/mahmoud-husary/r3/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/473723
+ok   MISC | BASE 120 | https://cdn.mp3quran.net/audio/mahmoud-husary/r3/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/24391852
+ok   MISC | BASE 120 | https://cdn.mp3quran.net/audio/mahmoud-husary/r3/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/438192
+ok   MISC | BASE 151 | https://cdn.mp3quran.net/audio/mahmoud-sheimy/r1/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/940437
+ok   MISC | BASE 151 | https://cdn.mp3quran.net/audio/mahmoud-sheimy/r1/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/31951247
+ok   MISC | BASE 151 | https://cdn.mp3quran.net/audio/mahmoud-sheimy/r1/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/790043
+ok   MISC | BASE 180 | https://cdn.mp3quran.net/audio/muftah-saltani/r2/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1035351
+ok   MISC | BASE 180 | https://cdn.mp3quran.net/audio/muftah-saltani/r2/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/43719249
+ok   MISC | BASE 180 | https://cdn.mp3quran.net/audio/muftah-saltani/r2/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/866697
+ok   MISC | BASE 196 | https://cdn.mp3quran.net/audio/muftah-saltani/r5/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/718664
+ok   MISC | BASE 196 | https://cdn.mp3quran.net/audio/muftah-saltani/r5/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/28582562
+ok   MISC | BASE 196 | https://cdn.mp3quran.net/audio/muftah-saltani/r5/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/837024
+ok   MISC | BASE 210 | https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r2/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1315901
+ok   MISC | BASE 210 | https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r2/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/42802945
+ok   MISC | BASE 210 | https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r2/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/915283
+ok   MISC | BASE 269 | https://cdn.mp3quran.net/audio/mahmoud-husary/r4/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/819407
+ok   MISC | BASE 269 | https://cdn.mp3quran.net/audio/mahmoud-husary/r4/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/40828125
+ok   MISC | BASE 269 | https://cdn.mp3quran.net/audio/mahmoud-husary/r4/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/960669
+ok   MISC | BASE 270 | https://cdn.mp3quran.net/audio/mahmoud-husary/r5/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/850752
+ok   MISC | BASE 270 | https://cdn.mp3quran.net/audio/mahmoud-husary/r5/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/41097293
+ok   MISC | BASE 270 | https://cdn.mp3quran.net/audio/mahmoud-husary/r5/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/835284
+ok   MISC | BASE 296 | https://cdn.mp3quran.net/audio/okasha-kameny/r2/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/830755
+ok   MISC | BASE 296 | https://cdn.mp3quran.net/audio/okasha-kameny/r2/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/27949909
+ok   MISC | BASE 296 | https://cdn.mp3quran.net/audio/okasha-kameny/r2/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/655501
+ok   MISC | BASE 327 | https://cdn.mp3quran.net/audio/saber-abdulhakam/r7/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2112723
+ok   MISC | BASE 327 | https://cdn.mp3quran.net/audio/saber-abdulhakam/r7/018.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/84090076
+ok   MISC | BASE 327 | https://cdn.mp3quran.net/audio/saber-abdulhakam/r7/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2408244
+ok   MISC | listen 258 | https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/691829
+ok   MISC | listen 258 | https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/517528
+ok   MISC | listen 39 | https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/535801
+ok   MISC | listen 39 | https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/382581
+ok   MISC | listen 289 | https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/500452
+ok   MISC | listen 289 | https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/558105
+ok   MISC | listen 120 | https://cdn.mp3quran.net/audio/mahmoud-husary/r3/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/473723
+ok   MISC | listen 120 | https://cdn.mp3quran.net/audio/mahmoud-husary/r3/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/438192
+ok   MISC | listen 270 | https://cdn.mp3quran.net/audio/mahmoud-husary/r5/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/850752
+ok   MISC | listen 270 | https://cdn.mp3quran.net/audio/mahmoud-husary/r5/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/835284
+ok   MISC | listen 269 | https://cdn.mp3quran.net/audio/mahmoud-husary/r4/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/819407
+ok   MISC | listen 269 | https://cdn.mp3quran.net/audio/mahmoud-husary/r4/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/960669
+ok   MISC | listen 305 | https://cdn.mp3quran.net/audio/ali-hudhaifi/r3/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/765336
+ok   MISC | listen 305 | https://cdn.mp3quran.net/audio/ali-hudhaifi/r3/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/536687
+ok   MISC | listen 65 | https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r2/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/584087
+ok   MISC | listen 65 | https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r2/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/536018
+ok   MISC | tahbeer 17 | https://storage.cms.itqan.dev/media/uploads/assets/17/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2361686
+ok   MISC | tahbeer 17 | https://storage.cms.itqan.dev/media/uploads/assets/17/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/66265555
+ok   MISC | tahbeer 17 | https://storage.cms.itqan.dev/media/uploads/assets/17/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2237970
+ok   MISC | tahbeer 18 | https://storage.cms.itqan.dev/media/uploads/assets/18/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2357924
+ok   MISC | tahbeer 18 | https://storage.cms.itqan.dev/media/uploads/assets/18/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/87049829
+ok   MISC | tahbeer 18 | https://storage.cms.itqan.dev/media/uploads/assets/18/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2238388
+ok   MISC | tahbeer 19 | https://storage.cms.itqan.dev/media/uploads/assets/19/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2180751
+ok   MISC | tahbeer 19 | https://storage.cms.itqan.dev/media/uploads/assets/19/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/55068863
+ok   MISC | tahbeer 19 | https://storage.cms.itqan.dev/media/uploads/assets/19/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1971399
+ok   MISC | tahbeer 20 | https://storage.cms.itqan.dev/media/uploads/assets/20/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2180715
+ok   MISC | tahbeer 20 | https://storage.cms.itqan.dev/media/uploads/assets/20/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/101318297
+ok   MISC | tahbeer 20 | https://storage.cms.itqan.dev/media/uploads/assets/20/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1971363
+ok   MISC | tahbeer 24 | https://storage.cms.itqan.dev/media/uploads/assets/24/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2005964
+ok   MISC | tahbeer 24 | https://storage.cms.itqan.dev/media/uploads/assets/24/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/50032818
+ok   MISC | tahbeer 24 | https://storage.cms.itqan.dev/media/uploads/assets/24/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1977543
+ok   MISC | tahbeer 25 | https://storage.cms.itqan.dev/media/uploads/assets/25/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1989660
+ok   MISC | tahbeer 25 | https://storage.cms.itqan.dev/media/uploads/assets/25/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/50031978
+ok   MISC | tahbeer 25 | https://storage.cms.itqan.dev/media/uploads/assets/25/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1977539
+ok   MISC | tahbeer 26 | https://storage.cms.itqan.dev/media/uploads/assets/26/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2280140
+ok   MISC | tahbeer 26 | https://storage.cms.itqan.dev/media/uploads/assets/26/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/50143571
+ok   MISC | tahbeer 26 | https://storage.cms.itqan.dev/media/uploads/assets/26/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1977537
+ok   MISC | tahbeer 28 | https://storage.cms.itqan.dev/media/uploads/assets/28/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2020589
+ok   MISC | tahbeer 28 | https://storage.cms.itqan.dev/media/uploads/assets/28/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/50732896
+ok   MISC | tahbeer 28 | https://storage.cms.itqan.dev/media/uploads/assets/28/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1916517
+ok   MISC | tahbeer 29 | https://storage.cms.itqan.dev/media/uploads/assets/29/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2020589
+ok   MISC | tahbeer 29 | https://storage.cms.itqan.dev/media/uploads/assets/29/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/63985546
+ok   MISC | tahbeer 29 | https://storage.cms.itqan.dev/media/uploads/assets/29/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1899381
+ok   MISC | tahbeer 30 | https://storage.cms.itqan.dev/media/uploads/assets/30/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/1962911
+ok   MISC | tahbeer 30 | https://storage.cms.itqan.dev/media/uploads/assets/30/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/53475962
+ok   MISC | tahbeer 30 | https://storage.cms.itqan.dev/media/uploads/assets/30/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2008468
+ok   MISC | tahbeer 32 | https://storage.cms.itqan.dev/media/uploads/assets/32/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2056119
+ok   MISC | tahbeer 32 | https://storage.cms.itqan.dev/media/uploads/assets/32/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/54282627
+ok   MISC | tahbeer 32 | https://storage.cms.itqan.dev/media/uploads/assets/32/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2013488
+ok   MISC | tahbeer 33 | https://storage.cms.itqan.dev/media/uploads/assets/33/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2075764
+ok   MISC | tahbeer 33 | https://storage.cms.itqan.dev/media/uploads/assets/33/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/59224577
+ok   MISC | tahbeer 33 | https://storage.cms.itqan.dev/media/uploads/assets/33/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2219542
+ok   MISC | tahbeer 34 | https://storage.cms.itqan.dev/media/uploads/assets/34/recitations/001.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2107528
+ok   MISC | tahbeer 34 | https://storage.cms.itqan.dev/media/uploads/assets/34/recitations/009.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/62320818
+ok   MISC | tahbeer 34 | https://storage.cms.itqan.dev/media/uploads/assets/34/recitations/114.mp3 | 206 | audio/mpeg | cors:* | bytes 0-1000/2232080
+timing 258 1 200 n 7 cors *
+timing 258 2 200 n 286 cors *
+timing 258 114 200 n 6 cors *
+timing 39 1 200 n 7 cors *
+timing 39 2 200 n 286 cors *
+timing 39 114 200 n 6 cors *
+timing 289 1 200 n 7 cors *
+timing 289 2 200 n 286 cors *
+timing 289 114 200 n 6 cors *
+timing 120 1 200 n 7 cors *
+timing 120 2 200 n 285 cors *
+timing 120 114 200 n 6 cors *
+timing 270 1 200 n 7 cors *
+timing 270 2 200 n 285 cors *
+timing 270 114 200 n 6 cors *
+timing 269 1 200 n 7 cors *
+timing 269 2 200 n 285 cors *
+timing 269 114 200 n 6 cors *
+timing 305 1 200 n 7 cors *
+timing 305 2 200 n 286 cors *
+timing 305 114 200 n 6 cors *
+timing 65 1 200 n 7 cors *
+timing 65 2 200 n 285 cors *
+timing 65 114 200 n 6 cors *
+ok   MISC | ulama web:a56 | https://draltayyar.com/wp-content/uploads/2024/140bookspdf/0056.pdf | 206 | application/pdf | cors:no | bytes 0-1000/9745105
+ok   MISC | ulama page web:a56 | https://draltayyar.com/books/77234/ | 200 | text/html; charset=UTF-8 | cors:no | 
+ok   MISC | ulama web:m33 | https://attyyar.org/media/document/2026/12/49WRtiJ9kT8vcQ.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m33 | https://attyyar.org/books/33 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m32 | https://attyyar.org/media/document/2026/12/XGjdCkBC7hKX6g.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m32 | https://attyyar.org/books/32 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m21 | https://attyyar.org/media/document/2026/12/SCclxdBzmgPMeQ.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m21 | https://attyyar.org/books/21 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m25 | https://attyyar.org/media/document/2026/12/TrbwetBwagX53g.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m25 | https://attyyar.org/books/25 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m19 | https://attyyar.org/media/document/2026/12/7R-mrxIUDt3fdQ.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m19 | https://attyyar.org/books/19 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m26 | https://attyyar.org/media/document/2026/12/GJWmIiWAj-HcwA.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m26 | https://attyyar.org/books/26 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m31 | https://attyyar.org/media/document/2026/12/FA67QRSyL2qjpg.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m31 | https://attyyar.org/books/31 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m15 | https://attyyar.org/media/document/2026/12/0D0tkFsMu8ZjYQ.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m15 | https://attyyar.org/books/15 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m17 | https://attyyar.org/media/document/2026/12/23JRsmygBWus7A.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m17 | https://attyyar.org/books/17 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m13 | https://attyyar.org/media/document/2026/12/UQzDxe99mj-f7Q.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m13 | https://attyyar.org/books/13 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m20 | https://attyyar.org/media/document/2026/12/2_yrTw71SB3pZA.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m20 | https://attyyar.org/books/20 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m16 | https://attyyar.org/media/document/2026/12/TMksXtuuqIHm2w.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m16 | https://attyyar.org/books/16 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m24 | https://attyyar.org/media/document/2026/12/Hu76q6vsy6voaw.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m24 | https://attyyar.org/books/24 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m22 | https://attyyar.org/media/document/2026/12/ESNgz1FartQ-Qg.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m22 | https://attyyar.org/books/22 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m23 | https://attyyar.org/media/document/2026/12/tyDV7zVf4rWVKw.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m23 | https://attyyar.org/books/23 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m14 | https://attyyar.org/media/document/2026/12/FhEvK21Dptflkw.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m14 | https://attyyar.org/books/14 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m27 | https://attyyar.org/media/document/2026/12/lcoG5LLDiVUYyw.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m27 | https://attyyar.org/books/27 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m28 | https://attyyar.org/media/document/2026/12/sJN8cLYXZmCy1Q.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m28 | https://attyyar.org/books/28 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m29 | https://attyyar.org/media/document/2026/12/6kZ7IAnSItyybA.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m29 | https://attyyar.org/books/29 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m30 | https://attyyar.org/media/document/2026/12/WeJN2QIELNlcrQ.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m30 | https://attyyar.org/books/30 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:m18 | https://attyyar.org/media/document/2026/12/smINGFqU6O5-hA.pdf | 200 | application/pdf | cors:no | 
+ok   MISC | ulama page web:m18 | https://attyyar.org/books/18 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | ulama web:a120 | https://draltayyar.com/wp-content/uploads/2024/140bookspdf/0120.pdf | 206 | application/pdf | cors:no | bytes 0-1000/3884270
+ok   MISC | ulama page web:a120 | https://draltayyar.com/books/77321/ | 200 | text/html; charset=UTF-8 | cors:no | 
+ok   MISC | ulama web:v1 | https://draltayyar.com/wp-content/uploads/2020/07/m1.pdf | 206 | application/pdf | cors:no | bytes 0-1000/47317189
+ok   MISC | ulama page web:v1 | https://draltayyar.com/books/ | 200 | text/html; charset=UTF-8 | cors:no | 
+ok   MISC | data | https://quranpedia.net/dumps/meanings.json.gz | 206 | application/gzip | cors:* | bytes 0-1000/747404
+ok   MISC | data | https://quranpedia.net/dumps/notes.json.gz | 206 | application/gzip | cors:* | bytes 0-1000/9815826
+ok   MISC | data | https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@1.2.3/tafsir/ar-tafsir-muyassar/1.json | 206 | application/json; charset=utf-8 | cors:* | bytes 0-1000/5249
+ok   MISC | data | https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js | 200 | application/javascript; charset=utf-8 | cors:* | 
+ok   MISC | data | https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs | 206 | application/javascript; charset=utf-8 | cors:* | bytes 0-1000/352645
+ok   MISC | data | https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs | 200 | application/javascript; charset=utf-8 | cors:* | 
+ok   MISC | data | https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx | 206 | application/octet-stream | cors:* | bytes 0-1000/23173931
+ok   MISC | data | https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data/resolve/dbbfa77518a724a10e72d8d7fd48d2d36a50fa9e/quran.db | 206 | application/octet-stream | cors:* | bytes 0-1000/234352640
+ok   MISC | page | https://attyyar.org/books/ | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | page | https://quranpedia.net/note/1 | 200 | text/html; charset=utf-8 | cors:* | 
+BAD MISC | page | https://shamela.ws/book/9831/ | 403 | text/html; charset=UTF-8 | cors:no | 
+BAD MISC | page | https://shamela.ws/book/57/34 | 403 | text/html; charset=UTF-8 | cors:no | 
+BAD MISC | page | https://shamela.ws/book/581/ | 403 | text/html; charset=UTF-8 | cors:no | 
+BAD MISC | page | https://shamela.ws/book/7749/4 | 403 | text/html; charset=UTF-8 | cors:no | 
+BAD MISC | page | https://shamela.ws/book/7754/20 | 403 | text/html; charset=UTF-8 | cors:no | 
+BAD MISC | page | https://shamela.ws/book/7754/29 | 403 | text/html; charset=UTF-8 | cors:no | 
+BAD MISC | page | https://shamela.ws/book/9632/ | 403 | text/html; charset=UTF-8 | cors:no | 
+ok   MISC | page | https://kalemtayeb.com/hekam/sub/2186 | 200 | text/html; charset=utf-8 | cors:* | 
+ok   MISC | page | https://kalemtayeb.com/hekam/sub/3769 | 200 | text/html; charset=utf-8 | cors:* | 
+ok   MISC | page | https://modoee.com/search?surah=2&from=5&to=5 | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | page | https://tafsir.net | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | page | https://github.com/cpfair/quran-align | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | page | https://github.com/AHMEDELSHEWI/wahy-quran/releases/latest/download/musahhih.apk | 200 | application/vnd.android.package-archive | cors:no | 229146
+ok   MISC | page | https://play.google.com/store/apps/details?id=com.alwa7y.mushaf.mushafapplication | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | page | https://play.google.com/store/apps/details?id=com.tadarose_quran | 200 | text/html; charset=utf-8 | cors:no | 
+BAD MISC | page | https://apps.apple.com/app/id1409992825 | 403 | text/plain;charset=UTF-8 | cors:no | 1
+ok   MISC | page | https://t.me/elrayescotrade | 200 | text/html; charset=utf-8 | cors:no | 4225
+ok   MISC | page | https://t.me/itsTheQuraan/10?embed=1 | 200 | text/html; charset=utf-8 | cors:no | 4139
+ok   MISC | page | https://t.me/fedaadeen/2?embed=1 | 200 | text/html; charset=utf-8 | cors:no | 3943
+ok   MISC | page | https://hefzmoyaser.net/hafs/ | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | page | https://hefzmoyaser.net/hafs_footnotes/ | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | page | https://hefzmoyaser.net/qalun/ | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | page | https://hefzmoyaser.net/qalun_footnotes/ | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | page | https://hefzmoyaser.net/warsh/ | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | page | https://hefzmoyaser.net/warsh_footnotes/ | 200 | text/html; charset=utf-8 | cors:no | 
+ok   MISC | page | https://www.alwa7y.com/downloads/ | 200 | text/html | cors:no | 11615
+ok   MISC | page | http://www.alwa7y.com/downloads/ | 200 | text/html | cors:no | 11615
+ok   MISC | page | https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap | 200 | text/css; charset=utf-8 | cors:* | 
+quranenc keys 82
+BAD 9
