@@ -230,7 +230,8 @@ async function act(a,v){ if(!a) return; if(a==='x') return Z.close(); if(a==='st
   if(a==='wt'){ WT=v; return draw(); } if(a==='for') return pick(v); if(a==='need'){ PRV=TAB; TAB='!'; return draw(); }
   if(a==='again') return openSheet(FOR); if(a==='keep'){ await keep(); return draw(); } if(a==='every'){ PRV=TAB; TAB='*'; PGI=0; return draw(); } if(a==='pgi'){ PGI+=+v; return draw(); }
   if(a==='pgb'){ PGB+=+v; return draw(); } if(a==='opn'){ const f=L.find(x=>x.k===v); if(f){ LEAD.set(f.book,f.k); Z.close(); BK.get(f.book).open(); } return; } 
-  if(a==='go'){ if(!mus(v)&&v!==SAL&&of(v).length>1){ PRV=TAB; TAB='>'+v; PGI=0; return draw(); } Z.close(); const b=BK.get(v); return atSura(v,hereKey())||b.open(); }
+  if(a==='go'){ if(!mus(v)&&v!==SAL&&of(v).length>1){ PRV=TAB; TAB='>'+v; PGI=0; return draw(); } Z.close(); const b=BK.get(v); if(atSura(v,hereKey())) return; { const p=hereP(), q=p>0&&of(v).some(f=>f.off!=null)&&!find(v,p)?near(v,p):0; if(q) return window.openTibyan(v,q); }   /* what he has is enough: a page he lacks opens the nearest one he has */
+    return b.open(); }
   if(a==='ed'){ const f=L.find(x=>x.k===v); if(f) editF(f); return; }
   if(!ED) return; const f=ED.f;
   if(a==='leaf'){ const i=ED.i+(+v); if(i>=1&&i<=f.n){ hold(); ED.i=i; ED.say=''; ED.none=0; draw(); } return; } if(a==='book'){ ED.book=v; ED.ask=0; ED.say=''; return draw(); }
@@ -272,7 +273,7 @@ function sura(id,s){ const x=SURA[id]; if(!x||!of(id).some(f=>f.size===x[0])) re
 // opens the book at the chapter of the ayah k «s:a»; 0 = it can not
 function atSura(id,k){ const n=sura(id,+String(k||'').split(':')[0]), b=window.Bayoumi&&Bayoumi.get(id); if(!n||!b) return 0; const w=document.getElementById('wd'), was=w&&w.open; if(was){ w.close(); window.LibOnClose=()=>{ try{ w.showModal(); }catch(e){} }; } window.LibOpen(id,b.t,b.g||Bayoumi.title,null,n); return 1; }
 // the first ayah of the mushaf's page he is on
-function hereKey(){ try{ const a=ayat.find(a=>a.s&&pageOf(a)===page); return a?a.s+':'+a.a:''; }catch(e){ return ''; } }
+const hereP=()=>{ try{ return MushafCtx.page()|0; }catch(e){ return 0; } }; function hereKey(){ try{ const a=MushafCtx.ayahsOfPage(hereP()).find(a=>a.s); return a?a.s+':'+a.a:''; }catch(e){ return ''; } }
 const boxOf=(id,p)=>{ if(p<3||p>604) return null; const h=find(id,p); if(!h) return null; if(h.f.box&&h.f.box[p%2]) return h.f.box[p%2]; const g=of(id).find(g=>g.box&&g.box[p%2]&&g.key===h.f.key); return g?g.box[p%2]:id==='huffaz'?HUF[p%2]:null; };
 const PLC=new Map(); function place(p,b){ const k=p+':'+b; if(!PLC.has(k)){ if(PLC.size>6) PLC.delete(PLC.keys().next().value); const q=Vec1405.layout(p).then(o=>{ const w=b[2]-b[0], h=(b[3]-b[1])/15, X=x=>b[0]+(x-26)/1148*w, I=o.items; let last=null; const A=[]; for(const it of I){ if(it.t==='w'||it.t==='n') A.push(last={k:it.k,w:it.t==='w'?it.w:-1,r:it.row,x0:X(it.x),x1:X(it.x1)}); else if(it.t==='s'&&last&&last.r===it.row) last.x0=X(it.x); }
     return {hit(x,y){ const r=Math.floor((y-b[1])/h); let m=null,d=1e9; for(const a of A) if(a.r===r&&a.w>=0){ const e=x<a.x0?a.x0-x:x>a.x1?x-a.x1:0; if(e<d){ d=e; m=a; } } return m&&d<w*.05?{k:m.k,w:m.w,r}:null; },
