@@ -1,0 +1,45 @@
+qalun-384x785 FAIL riwaya and view "qalun imgvec"
+qalun-384x785 ok   fits: clean result "fits"
+qalun-384x785 ok   fits: picker "fits"
+qalun-384x785 ok   opens at the ayah he chose "سورة الكهف، الآية ٥٥"
+qalun-384x785 ok   fits: a word touched "fits"
+qalun-384x785 ok   one mistake, his "[{\"id\":\"qalun|18:56:3\",\"s\":18,\"a\":56,\"w\":3,\"r\":\"qalun\",\"b\":0,\"h\":[[1798794541468.4924,1,1]],\"first\":1798794541468.4924,\"me\":1,\"lv\":1,\"kind\":\"mine\",\"d\":\"\",\"t\":\"\",\"word\":\"إِلَّا\",\"last\":1798794543347,\"eng\":53}]"
+qalun-384x785 ok   kind madd 
+qalun-384x785 ok   taken off: one left 
+qalun-384x785 ok   fits: card of his mark "fits"
+qalun-384x785 ok   two in the result "{\"MODE\":\"now\",\"VIEW\":\"card\",\"F\":\"\",\"POS\":0,\"PG\":0,\"n\":2,\"cards\":7}"
+qalun-384x785 ok   the percentage follows "٩٨٪"
+qalun-384x785 ok   fits: kind on the card "fits"
+qalun-384x785 ok   taken off on the card 
+qalun-384x785 ok   undone 
+qalun-384x785 ok   fits: list "fits"
+qalun-384x785 ok   judged again: both stay 
+qalun-384x785 ok   fits: card of the program "fits"
+qalun-384x785 ok   fits: picker from a card "fits"
+qalun-384x785 ok   a word counted already is not counted twice 
+qalun-384x785 ok   shows it 
+qalun-384x785 ok   fits: card in doubt "fits"
+qalun-384x785 ok   in doubt, settled by him 6
+qalun-384x785 ok   fits: after it "fits"
+qalun-384x785 ok   undone: in doubt again 
+qalun-384x785 ok   in «السابقة» too 
+qalun-384x785 ok   fits: old card "fits"
+qalun-384x785 ok   bubble "fits"
+qalun-384x785 ok   marked from the page ["18:54",3]
+qalun-384x785 ok   bubble still whole "fits"
+qalun-384x785 ok   coloured on the page 
+qalun-384x785 ok   a touch on it opens its card "{\"MODE\":\"old\",\"VIEW\":\"card\",\"F\":\"\",\"POS\":0,\"PG\":0,\"n\":6,\"cards\":0}"
+qalun-384x785 ok   kept after closing and opening 
+qalun-384x785 ok   no mark of this recitation left over 
+qalun-384x785 ok   from the panel 
+qalun-384x785 ok   and off 
+qalun-384x785 ERR ReferenceError: recite is not defined
+    at eval (eval at window.__x (:930:15), <anonymous>:1:1)
+    at window.__x (<anonymous>:930:15)
+    at <anonymous>:1:27
+    at <anonymous>:1:74 in __x("(recite([['2:282',[]],['2:283',[]]]))")
+qalun-384x785 WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
