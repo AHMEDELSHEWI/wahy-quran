@@ -1,0 +1,25 @@
+  ok   engine ready ""
+  ok   live ""
+  ok   a mark while he recites ""
+  ok   stopped ""
+{"log":{"112:1:2":{"s":112,"a":1,"w":2,"r":"hafs","b":0,"h":[[1798795636614,1,1]],"first":1798795636614,"me":1,"lv":1,"kind":"mine","d":"","t":"","word":"ٱللَّهُ","last":1798795664086,"eng":53}},"st":{"MODE":"now","VIEW":"card","F":"","POS":0,"PG":0,"n":1,"cards":6},"pct":"٩٥٪","errs":{"112:1":["red mine his"],"112:2":[],"112:3":[],"112:4":[],"113:1":[],"113:2":[]}}
+  ok   it stands in the result ""
+  ok   another in the result ["112:1:2","112:2:0"]
+  ok   the day's count follows ["{\"n\":20819,\"r\":{\"hafs\":{\"6221\":[0,0,4],\"6222\":[0,0,2],\"6223\":[0,0,4],\"6224\":[0,0,5],\"6225\":[0,0,4],\"6226\":[0,0,4]}}}","{\"n\":20819,\"r\":{\"hafs\":{\"6221\":[0,0,4],\"6222\":[0,1,2],\"6223\":[0,0,4],\"6224\":[0,0,5],\"6225\":[0,0,4],\"6226\":[0,0,4]}}}"]
+kept [[1798795683480,47,"2027-01-01T09:27:16",284163,6]]
+  ok   the sessions tab counts them "٢الإخلاص ١ إلى الفلق١ يناير ٩:٢٨ ص، ١ د"
+  ok   the recording he sends carries them "[[{\"ayah\":\"112:1\",\"w\":2,\"word\":\"ٱللَّهُ\",\"kind\":\"mine\"},{\"ayah\":\"112:2\",\"w\":0,\"word\":\"ٱللَّهُ\",\"kind\":\"mine\"}],true]"
+  ok   live ""
+  ok   stopped ""
+  ok   read again and heard as right: it stays, and is not counted in this one {"s":112,"a":1,"w":2,"r":"hafs","b":0,"h":[[1798795636614,1,1],[1798795689709,0]],"first":1798795636614,"me":1,"lv":1,"kind":"mine","d":"","t":"","word":"ٱللَّهُ","last":1798795697034,"eng":53}
+FAILED 0
+WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
+WARNING Error: http 200
+    at ask (<anonymous>:2153:195)
+    at async enginePull (<anonymous>:2158:13)
+    at async autoModel0 (<anonymous>:2613:206)
+    at async autoModel (<anonymous>:2608:34)
