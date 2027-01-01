@@ -46,9 +46,10 @@
   const W=1200, INK='#000', RING='#8a6420', DISC='#e4f3e9';
   // where everything stands. Width 1200; the text block 1148 wide, as in the print; the distance between lines is the print's (0.116 of the
   // width) or, on a tall screen, up to 1.32 of it, so the page fills the screen while the letters keep their size and shape. Over the first
-  // line stand the juz and the surah, and under the last one the page's number, as in the print
-  const TW=1148, P0=TW*0.1159, HD=0.5, FT=0.46, CR=1148/1600, BH=230*CR, juz=p=>p>=582?30:p<22?1:Math.floor((p-2)/20)+1;
-  async function layout(p,ratio){ const {L,G,css,foot}=await load(p), T=L.filter(l=>Array.isArray(l[0])), wid=l=>l.reduce((s,g)=>s+G[g[0]].adv,0);
+  // line stand the juz and the surah, and under the last one the page's number, as in the print (NO: how far its middle is from the page's end, in lines: clear of the
+  // last line's letters, with room under it for the buttons, ui2.js PANEL)
+  const TW=1148, P0=TW*0.1159, HD=0.5, FT=0.46, NO=0.4, CR=1148/1600, BH=230*CR, juz=p=>p>=582?30:p<22?1:Math.floor((p-2)/20)+1;
+  async function layout(p,ratio){ const {L,G,css}=await load(p), T=L.filter(l=>Array.isArray(l[0])), wid=l=>l.reduce((s,g)=>s+G[g[0]].adv,0);
     const full=Math.max(...T.map(wid)), op=p<3, k=op?1040/full:TW/(full<50000?57800:full), N=15.42+HD+FT; let P=P0, H, Y=[], hd=0;
     if(op){ // the two opening pages: a crest and the surah's band over the text, the crest again turned under it, the lines spread between them
       const top=22+300*CR+BH, bot=300*CR+40, n=L.length-1, min=P0*(p<2?1.5:1.42); H=Math.max(top+bot+min*n+60,ratio?W/ratio:0); P=Math.min((H-top-bot-60)/n,min*1.45); const y0=top+30+(H-top-bot-60-P*n)/2; Y=L.map((l,i)=>i?y0+P*(i-1):22+300*CR); }
@@ -59,7 +60,7 @@
       l.forEach((g,j)=>{ const q=G[g[0]], w=q.adv*k; x-=w; const it={i:g[0],t:g[1],k:g[2]+':'+g[3],w:g[4],x,y,row:i,x1:x+w}; items.push(it); if(g[1]==='w') last=it;
         if(g[1]==='s'){ const b=last&&last.row===i&&bx.length?bx[bx.length-1]:null; if(b) b[0]=x; } else if(g[1]==='w'){ bx.push([x,x+w]); if(p===254&&g[2]===13&&g[3]===37&&g[4]===7){ const b=bx.pop(), m=b[0]+w*0.42; bx.push([m,b[1]],[b[0],m]); it.w2=8; it.xm=m; } } else if(g[1]==='n') bx.push([x,x+w]); });
       const r=[y0,y0+P,bx.flat()]; if(carried) r[3]=1; rows.push(r); });
-    return {p,L,G,css,foot,k,P,W,H,hd,items,rows,heads,op}; }
+    return {p,L,G,css,k,P,W,H,hd,items,rows,heads,op}; }
   // the sign of the hizb and of its quarters is black (his word, Dec 23), and so is the sajda sign, as in the print
   const at=(x,y,k,d,a)=>'<path transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+k.toFixed(6)+')" '+(a||'')+'d="'+d+'"/>';
   // glyphs of the Complex's title font side by side, from the right; returns the drawing and its width
@@ -103,11 +104,10 @@
       h+=box(a,y1,b-a,14,DK)+box(a+3.5,y1+3.5,b-a-7,7,GO)
         +'<use href="#crest" transform="translate(600 '+(y0+3).toFixed(1)+') scale('+CR+')"/><use href="#crest" transform="translate(600 '+(y1+11).toFixed(1)+') scale('+CR+' -'+CR+')"/>'; }
     else { // over the page the juz and the surah, under it its number: black, and as large as in the print
-      const yc=o.hd*0.52, S=tops(o), z=0.0153, J=line(NG,[116,116+juz(p)],0.0171,0), D=line(NG,digits(p),0.033,1); let x=34; h+=J.put(W-34,yc,INK)+D.put(W/2+D.w/2,o.H-o.P*FT*0.5,INK);
+      const yc=o.hd*0.52, S=tops(o), z=0.0153, J=line(NG,[116,116+juz(p)],0.0171,0), D=line(NG,digits(p),0.033,1); let x=34; h+=J.put(W-34,yc,INK)+D.put(W/2+D.w/2,o.H-o.P*NO,INK);
       S.slice().reverse().forEach((s,i)=>{ const Q=line(NG,p>602&&i<S.length-1?[s]:[0,s],z,-350*z); h+=Q.put(x+Q.w,yc,INK); x+=Q.w+(p>602?120:S.length>2?107:185); }); if(SG) h+=sign(o,NG,SG,x-(p>602?120:S.length>2?107:185),W-34-J.w,yc); }
     for(const e of o.heads) h+=head(e,NG,BD,o.k,o.P,o.op);
     for(const it of o.items){ if(bare&&(it.t==='w'||it.t==='s')) continue; const g=o.G[it.i]; h+=it.t==='n'?num(it,g,o.k,o.op):g.draw?g.draw(it.x,it.y,o.k,''):at(it.x,it.y,o.k,g.d,''); }
-    if(o.foot&&!o.op) h+=o.foot(W,o.H-o.P*FT*0.5);
     o.svg=h+'</svg>'; return o; }
   // every word and ayah number with its place, in the form the program's page view uses; a basmala line stands as B:surah
   function spots(o){ const out=[], R=o.rows; let hi=0; const H=o.heads.slice(); o.items.forEach((z,n)=>{ while(H[hi]&&H[hi].row<z.row){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } const [y0,y1]=R[z.row]; if(z.t==='n'){ if(z.w!=='+') out.push({k:z.k,w:-1,x0:z.x,x1:z.x1,y0,y1}); } else if(z.t==='w'){ const s=o.items[n+1]&&o.items[n+1].t==='s'?o.items[n+1].x:z.x; if(z.w2){ out.push({k:z.k,w:z.w,x0:z.xm,x1:z.x1,y0,y1},{k:z.k,w:z.w2,x0:s,x1:z.xm,y0,y1}); } else out.push({k:z.k,w:z.w,x0:s,x1:z.x1,y0,y1}); } }); while(hi<H.length){ if(H[hi].t==='B') out.push(bas(o,H[hi])); hi++; } return out; }

@@ -1,6 +1,7 @@
 /* The sharp 1405 mushaf in a riwaya (his ask, Dec 24 2026: «منه نسخة لكل قراءة ورواية», beginning with Shu'ba; his yes the same day to have it in the
    program with the statement that no sheikh had reviewed it. Dec 26 2026, his ask: every one of the 36 was compared word by word with al-Ma'sarawi's two
-   books, al-Kamil al-Mufassal and al-Shamil, and that is what the page says now; it never says that a sheikh reviewed it. The differences: hamish.js).
+   books, al-Kamil al-Mufassal and al-Shamil; the differences: hamish.js. Jan 1 2027, his word: nothing of that is written on the screen («ماتكتبش هذا الكلام»),
+   nor the riwaya's name at the foot of the page, since the button under it says it; and it is never said that a sheikh reviewed it).
    vec1405.js draws the Hafs page; here the words that the rawi reads or writes otherwise are put in their places (data/riw1405/<riwaya>.json):
    - a word that stands somewhere else in the same mushaf in exactly this form is taken from there, its shape untouched;
    - any other is written in the Complex's own font of that riwaya (fonts/riw, file untouched) at the page's size and weight.
@@ -32,13 +33,13 @@
     /* Warsh by way of al-Azraq (his word, Dec 24: go on through all the rawis, each wajh a mushaf of its own). t/f: the words of ya with two wajhs, with taqlil or with
        fath; 0/1: the madda drawn on the badal or not. Badal of 2 goes with fath, of 4 with taqlil, of 6 with either (al-Budur al-Zahira 1/45); before he chooses, the
        page is the Complex's own print of Warsh (t0). His ayat are 6214 too */
-    warsh:{nm:'ورش عن نافع',sh:w=>w[0]==='a'?'ورش (الأصبهاني)':'ورش (الأزرق)',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/warsh-'+v+'.json?v=6',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['t0','t1','f0','f1','aq','at'],def:{tariq:'azraq',yaa:'taqlil',munfasil:'qasr'},books:[['قصر البدل وفتح ذوات الياء',{tariq:'azraq',badal:'qasr'}],['توسط البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tawassut'}],['طول البدل وفتح ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'fath'}],['طول البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'taqlil'}],['الأصبهاني: قصر المنفصل',{tariq:'asbahani',munfasil:'qasr'}],['الأصبهاني: توسط المنفصل',{tariq:'asbahani',munfasil:'tawassut'}]],
+    warsh:{nm:'ورش عن نافع',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/warsh-'+v+'.json?v=6',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['t0','t1','f0','f1','aq','at'],def:{tariq:'azraq',yaa:'taqlil',munfasil:'qasr'},books:[['قصر البدل وفتح ذوات الياء',{tariq:'azraq',badal:'qasr'}],['توسط البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tawassut'}],['طول البدل وفتح ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'fath'}],['طول البدل وتقليل ذوات الياء',{tariq:'azraq',badal:'tul',yaa:'taqlil'}],['الأصبهاني: قصر المنفصل',{tariq:'asbahani',munfasil:'qasr'}],['الأصبهاني: توسط المنفصل',{tariq:'asbahani',munfasil:'tawassut'}]],
       about:'الترقيم بعدّ ورش: ٦٢١٤ آية. والأحمر لا يشمل المد والصلة.',
       name:w=>{ const b=WJ('warsh').badal; return w[0]==='a'?MF[w[1]]:w==='f0'?'قصر البدل مع الفتح':w==='f1'?'طول البدل مع الفتح':w==='t1'?(b==='tul'?'طول البدل مع التقليل':'توسط البدل مع التقليل'):'تقليل ذوات الياء'; },
       way:()=>{ const w=WJ('warsh'); return w.tariq==='asbahani'?(w.munfasil==='tawassut'?'at':'aq'):!w.badal?'t0':w.badal==='qasr'?'f0':w.badal==='tul'&&w.yaa==='fath'?'f1':'t1'; }},
     /* Hafs with the munfasil shortened, by the Tayyiba: al-Misbah and Rawdat al-Mu'addal, each with the words it asks for (awjuh.js: Hidayat al-Qari 1/292-294); every
        other wajh of his is the 1405 page itself */
-    hafs:{nm:'حفص عن عاصم',sh:'حفص',not:()=>!/^qasr/.test(WJ('hafs').munfasil||''),dif:'الشاطبية',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/hafs-'+v+'.json?v=1',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['m','r'],def:{munfasil:'tawassut'},
+    hafs:{nm:'حفص عن عاصم',not:()=>!/^qasr/.test(WJ('hafs').munfasil||''),dif:'الشاطبية',family:'KFGQPC DOORI 1405',data:v=>'data/riw1405/hafs-'+v+'.json?v=1',font:'fonts/riw/duri_abi_amr.woff2?v=1',ways:['m','r'],def:{munfasil:'tawassut'},
       books:[['توسط المنفصل، الشاطبية',{munfasil:'tawassut'}],['قصر المنفصل من المصباح',{munfasil:'qasr_misbah'}],['قصر المنفصل من روضة المعدَّل',{munfasil:'qasr_rawda'}]],about:'الأحمر: ما خالف طريق الشاطبية سوى المد. رُسم من كتب القراءات، ولم نجد مصحفًا مطبوعًا بهذا الوجه نقابله به.',
       name:w=>'قصر المنفصل من '+(w==='r'?'روضة المعدَّل':'المصباح'),way:()=>WJ('hafs').munfasil==='qasr_rawda'?'r':'m'},
     // the Complex's own texts of al-Duri, al-Susi, al-Bazzi and Qunbul, which are written in the marks of the 1405 page already
@@ -62,11 +63,11 @@
     // a: attributes from the page view for a word drawn over the page (its colour, its opacity)
     const at=(a,n,d)=>{ const m=a&&new RegExp('(?:^| )'+n+'="([^"]*)"').exec(a); return m?m[1]:d; };
     const path=(d,x,y,kx,k,c,a)=>'<path '+(a||(c?'fill="'+c+'" ':''))+'transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+kx.toFixed(6)+' '+k.toFixed(6)+')" d="'+d+'"/>';
-    return async (p,o,lend)=>{ const G=o.G.slice(), L=[]; let font=false, any=false;
+    return async (p,o,lend)=>{ const G=o.G.slice(), L=[]; let font=false;
       const put=g=>{ G.push(g); return G.length-1; };
       for(const l of o.L){ if(!Array.isArray(l[0])||!l.some(g=>{ const a=g[2]+':'+g[3], w=a+':'+g[4]; return g[1]==='w'?D.words[w]||X[w]||E[w]:g[1]==='n'&&N[a]!=null; })){ L.push(l); continue; }
         const old=l.reduce((s,g)=>s+G[g[0]].adv,0), row=[]; let drop=null;   // row: {g, q (shape), adv, draw(x,y,k,sx)}
-        for(const g of l){ if(g[1]==='s'&&drop===g[2]+':'+g[3]+':'+g[4]){ drop=null; continue; } const key=g[2]+':'+g[3]+':'+g[4], e=g[1]==='w'?D.words[key]:null, was=G[g[0]], w=g[1]==='w', col=e&&e.red===0?'#000':RC; if(e&&e.red!==0) any=true;
+        for(const g of l){ if(g[1]==='s'&&drop===g[2]+':'+g[3]+':'+g[4]){ drop=null; continue; } const key=g[2]+':'+g[3]+':'+g[4], e=g[1]==='w'?D.words[key]:null, was=G[g[0]], w=g[1]==='w', col=e&&e.red===0?'#000':RC;
           if(g[1]==='n'){ const n=N[g[2]+':'+g[3]]; if(n===0) continue; const q=n==null?was:Array.isArray(n)?await lend(n[0],n[1]):o.G[n]; row.push({g,q,adv:q.adv}); continue; }
           if(!e) row.push({g,q:was,adv:was.adv});
           else if(e.gone);
@@ -85,23 +86,20 @@
           return [put(z),...r.g.slice(1)]; })); }
       // the ayah's number stands at the right of its own room
       for(const l of L) if(Array.isArray(l[0])) for(const g of l){ const z=G[g[0]]; if(z.shift){ z.C=z.C.map(C=>C.map((v,i)=>i%3?v:v+z.shift/2)); z.B=z.B.map(b=>[b[0]+z.shift,b[1],b[2]+z.shift,b[3]]); z.b=[z.b[0]+z.shift,z.b[1],z.b[2]+z.shift,z.b[3]]; } }
-      return {L,G,css:font?opt.css||'':'',foot:opt.foot&&((W,y)=>opt.foot(W,y,any))}; }; }
+      return {L,G,css:font?opt.css||'':''}; }; }
   // the words that differ from Hafs in red or in black, as the reader chose (his ask, Dec 24: «لك الاختيار أن تكون بالأحمر أو تكون بالأسود», for every
   // riwaya, so it belongs to no one of them). R.red(p), given by the program, says whether page p shows them red now: never while reciting, over a
   // hidden page or beside the marks of a recitation, where red means a mistake
   const RED='#c0231a', BLUE='#0b57b0', CK='mus.diffCol'; const colour=v=>{ try{ if(v){ localStorage.setItem(CK,v); return v; } return localStorage.getItem(CK)==='black'?'black':'red'; }catch(e){ return v||'red'; } };
   // a picture of a page (an svg in an <img>) sees none of the page's fonts, so the font goes inside it, and only where a word needs it
   const OPEN={}, b64=u=>{ let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s); };
-  // at the foot, beside the page's number and never under it: which mushaf this is at the right; at the left the books it was compared with, and what the red is
-  const foot=(c,red,way)=>(W,y,any)=>{ const wn=way&&c.name?c.name(way):'', T=(x,a,t)=>'<text x="'+x+'" y="'+(y+10).toFixed(1)+'" direction="rtl" text-anchor="'+a+'" xml:lang="ar" font-family="system-ui,\'Noto Naskh Arabic\',sans-serif" font-size="28" fill="#555">'+t+'</text>';
-    return T(W-34,'start',wn?((typeof c.sh==='function'?c.sh(way):c.sh)||c.nm)+'، '+wn:'رواية '+c.nm)+T(34,'end',(/^a/.test(way||'')||/^حفص/.test(c.nm)?'قورن بالكامل':'قورن بالكتابين')+(red&&any?'، <tspan fill="'+red+'">'+(red===BLUE?'والأزرق':'والأحمر')+' ما خالف '+(c.dif||'حفصًا')+'</tspan>':'')); };
   function keep(A,B){ const S='serviceWorker' in navigator&&navigator.serviceWorker; if(!S||!('caches' in G0)) return; const go=()=>[[A,300],[B,4000]].forEach(([L,ms])=>setTimeout(async()=>{ for(const u of L) try{ if(!(await caches.match(new URL(u,location.href).href))) await (await fetch(u)).arrayBuffer(); }catch(e){} },ms)); if(S.controller) go(); else S.addEventListener('controllerchange',go,{once:true}); }
   function open(key){ const [rw,way]=key.split('-'), c=LIST[rw]; if(!c) return Promise.reject(new Error('riw1405')); const e=OPEN[key]; if(e) return e.q; const o=OPEN[key]={}, get=async u=>{ const a=new AbortController(); let t=0; const arm=()=>{ clearTimeout(t); t=setTimeout(()=>a.abort(),15000); }; arm();   // the line may be slow, not dead: fifteen seconds without a byte end it
       try{ const r=await fetch(u,{signal:a.signal}); if(!r.ok) throw new Error('http '+r.status); if(!r.body||!r.body.getReader) return r; const d=r.body.getReader(), L=[]; for(;;){ arm(); const x=await d.read(); if(x.done) break; L.push(x.value); } return new Response(new Blob(L)); } finally{ clearTimeout(t); } };
     o.q=Promise.all([get(typeof c.data==='function'?c.data(way||c.way()):c.data).then(r=>r.json()),get(c.font).then(r=>r.arrayBuffer())]).then(async([D,B])=>{ const F=await new FontFace(c.family,B.slice(0)).load(); document.fonts.add(F); o.D=D;
-      const css='@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}', mk=r=>G0.Vec1405.make(words(D,{foot:foot(c,r,way||(c.way?c.way():'')),mark:r||'',css})); 
+      const css='@font-face{font-family:"'+c.family+'";src:url(data:font/woff2;base64,'+b64(new Uint8Array(B))+') format("woff2")}', mk=r=>G0.Vec1405.make(words(D,{mark:r||'',css})); 
       keep([c.font,typeof c.data==='function'?c.data(way||c.way()):c.data],c.ways?c.ways.map(w=>c.data(w)):[]);   // the other ways of this rawi too, so that each opens without internet
-      o.mk=()=>{ o.nm=naming(key); return [mk(''),mk(RED),mk(BLUE)]; }; return o.v=o.mk(); }).catch(x=>{ delete OPEN[key]; throw x; });
+      return o.v=[mk(''),mk(RED),mk(BLUE)]; }).catch(x=>{ delete OPEN[key]; throw x; });
     return o.q; }
   const has=k=>!!(LIST[k]&&!(LIST[k].not&&LIST[k].not())&&(!LIST[k].soon||/[?&]riwtest/.test(G0.location?G0.location.search:''))&&G0.Vec1405&&G0.Vec1405.ok);
   // the mushafs of a rawi, one for each wajh that changes the page: its name, the awjuh it is written in, and whether it is the one his choice opens
@@ -109,13 +107,13 @@
   const R=G0.Riw1405={words,open,has,books,LIST,colour,RED,cur:()=>'',red:()=>false};
   if(typeof document==='undefined'||!G0.Vec1405) return;
   // the words of an ayah for the share picture, the names and the bands stay those of Vec1405 itself
-  const V=G0.Vec1405, O=Object.assign({},V), k=()=>{ const c=R.cur(); return !has(c)?'':LIST[c].way?same(c+'-'+LIST[c].way()):c; };
-  // two of Warsh's awjuh are one page (the badal of 4 or of 6, both with taqlil) and differ in the name at its foot: when he goes from the one to the other the pages are drawn with the new name
-  const naming=c=>{ const [r,w]=c.split('-'), L=LIST[r]; return w&&L&&L.name?L.name(w):''; }, same=c=>{ const e=OPEN[c]; if(e&&e.v&&e.nm!==naming(c)){ e.v=e.mk(); e.q=Promise.resolve(e.v); } return c; };
+  const V=G0.Vec1405, O=Object.assign({},V), k=()=>{ const c=R.cur(); return !has(c)?'':LIST[c].way?c+'-'+LIST[c].way():c; };
+  // the name of the wajh in which the mushaf on the screen is written, '' where it has one only (ui2.js says it with the button)
+  R.wajh=()=>{ const [r,w]=k().split('-'), L=LIST[r]; return w&&L&&L.name?L.name(w):''; };
   for(const f of ['load','layout','page','pic']) V[f]=(...a)=>{ const c=k(); return c?open(c).then(v=>v[+R.red(a[0])||0][f](...a)):O[f](...a); };
   V.ready=(...a)=>{ const c=k(); if(!c) return O.ready(...a); const v=OPEN[c]&&OPEN[c].v; return v?v[+R.red(a[0])||0].ready(...a):null; };
   V.trim=(...a)=>{ O.trim(...a); for(const c in OPEN) if(OPEN[c].v) OPEN[c].v.forEach(v=>v.trim(...a)); };
-  V.rk=p=>{ const c=k(), r=c&&p?R.red(p):0; return (c?c+naming(c):'hafs')+(r===2?'~!':r?'!':''); };
+  V.rk=p=>{ const c=k(), r=c&&p?R.red(p):0; return (c||'hafs')+(r===2?'~!':r?'!':''); };
   // the rawi chosen now: his words and his font brought, and the form in which he has a word (natija.js writes the ayah as he reads it): {t text, fam its font, red differs from Hafs}, {gone}, {html} where signs are laid over it, or null
   R.openCur=()=>{ const c=k(); return c?open(c):Promise.resolve(null); };
   R.form=(s,a,w)=>{ const c=k(), e=c&&OPEN[c]&&OPEN[c].D&&OPEN[c].D.words[s+':'+a+':'+w]; if(!e) return null; if(e.gone) return {gone:1}; const red=e.red!==0; return !e.t?null:e.o?{html:R.word(s,a,w)||null,t:e.t,fam:LIST[c.split('-')[0]].family,red}:{t:e.t,fam:LIST[c.split('-')[0]].family,red}; };
