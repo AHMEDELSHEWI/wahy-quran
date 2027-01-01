@@ -1,0 +1,9 @@
+
+===== hafs s3
+  ERR TypeError: K[n] is not a function
+    at /home/runner/work/wahy-quran/wahy-quran/fahs/err.js:63:191
+
+  ok   never two sounds at once []
+took 4 s
+
+FAILED: 1
