@@ -1,0 +1,49 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+21:37 has 9001 shell-v9001
+21:37 published 9002
+21:37   sw 3 activated running
+21:37   sw 0 activated running
+21:37   sw 2 activated running
+21:37   sw 1 activated running
+21:37   sw 3 activated running
+21:37   sw 3 activated running
+21:37   sw 3 activated running
+21:38   sw 4 new stopped
+21:38   sw 4 new starting
+21:38   sw 4 new starting
+21:38   sw 4 new starting
+21:38   sw 4 installing starting
+21:38   sw 4 installing running
+21:38   sw 3 activated running
+21:41   sw 4 installed running
+21:41   sw 3 activated stopping
+21:41   sw 3 activated stopped
+21:41   sw 3 redundant stopped
+21:41   sw 4 activating running
+21:41   sw 4 activating running
+21:41   sw 4 activating running
+21:43   sw 4 activated running
+21:47   sw 0 activated stopping
+21:47   sw 0 activated stopped
+21:47   sw 1 activated stopping
+21:47   sw 1 activated stopped
+21:47   sw 2 activated stopping
+21:47   sw 2 activated stopped
+22:23   sw 4 activated stopping
+22:23   sw 4 activated stopped
+22:24 NOT SHOWN in 45 s; whole after 2.0 still 9001
+22:25 pressed the button of the strip
+22:25 strip after 0.0 تحديث جديد للتطبيق تحديث
+22:25   sw 4 activated starting
+22:25   sw 4 activated starting
+22:25   sw 4 activated starting
+22:25   sw 4 activated running
+22:33 NOT SHOWN in 8 s; whole after 0.0 still 9001
+22:33   sw 4 activated running
+22:33 opened again
+22:33   sw 4 activated running
+22:33   sw 4 activated running
+22:33 SHOWN after s 0.5 (whole after 0.0)
+22:33 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+22:33 ALL OK
