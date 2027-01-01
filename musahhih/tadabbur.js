@@ -27,7 +27,8 @@ window.Tadabbur = (() => {
   // حروف العرض المتصلة (ﻟﻮ) إلى حروفها العادية، وتنظيف المسافات
   const clean = s => String(s || '').replace(/[\uFB50-\uFDFF\uFE70-\uFEFF]+/g, m => m.normalize('NFKC')).replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
   /* نقاط كُتبت في المصدر متصلة وبينها «*»: كل نقطة في سطر وحدها، والنجمتان حول كلمة للتوكيد تُحذفان (صورته ١ يناير ٢٠٢٧) */
-  const pts = s => s.includes('*') ? s.replace(/(\d)\s*\*\s*(?=\d)/g, '$1×').replace(/\(\*+\)/g, '').replace(/(^|[\s(«"،:])\*{1,3}([^\s*](?:[^*\n]{0,120}[^\s*])?)\*{1,3}(?=$|[\s)»"،:؛.!؟])/g, '$1$2').replace(/(^|[\s.،؛:!؟)»﴾\]}…])[ \t]*\*+[ \t]*(?=[^\s*])/g, (m, c) => c.trim() + '\n• ').replace(/\*+/g, '').replace(/[ \t]*\n\s*/g, '\n').trim().replace(/^• ([^•]*)$/, '$1') : s;
+  const star = s => s.includes('*') ? s.replace(/(\d)\s*\*\s*(?=\d)/g, '$1×').replace(/\(\*+\)/g, '').replace(/(^|[\s(«"،:])\*{1,3}([^\s*](?:[^*\n]{0,120}[^\s*])?)\*{1,3}(?=$|[\s)»"،:؛.!؟])/g, '$1$2').replace(/(^|[\s.،؛:!؟)»﴾\]}…])[ \t]*\*+[ \t]*(?=[^\s*])/g, (m, c) => c.trim() + '\n• ').replace(/\*+/g, '').replace(/[ \t]*\n\s*/g, '\n').trim().replace(/^• ([^•]*)$/, '$1') : s;
+  const pts = s => { s = star(s); return s.includes('•') || (s.match(/(?:^|[\s).])- ?(?=\S)/g) || []).length < 3 ? s : s.replace(/(^|[\s).])[ \t]*- ?(?=\S)/g, (m, c) => (c.trim() ? c : '') + '\n• ').replace(/[ \t]*\n\s*/g, '\n').trim(); };   // والشرطة بين ثلاث نقاط فأكثر كذلك
   const norm = s => String(s || '').normalize('NFKC').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\u0621-\u064A0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
   function load(onp) {
     if (IDX) return Promise.resolve(IDX); if (LOADING) return LOADING;
