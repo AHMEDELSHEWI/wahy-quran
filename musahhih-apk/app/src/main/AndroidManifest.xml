@@ -11,6 +11,8 @@
     <!-- «مكتبة القرّاء» without internet: the recitations asked for go on coming when the app is closed (RecService) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- listening goes on with the screen dark -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- Android 15 cuts a dataSync service after six hours a day for an app of targetSdk 35, and does not let it start with the phone; a whole khatma takes longer -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -58,6 +60,7 @@
         <service android:name=".RecService" android:exported="false" android:foregroundServiceType="dataSync|specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Recitations and books of the Quran that the user asked for, downloaded for use without internet, often for many hours" />
         </service>
+        <service android:name=".SoundService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <receiver android:name=".Quiet" android:exported="false" />
         <receiver android:name=".WirdAlarm" android:exported="false">
             <intent-filter>

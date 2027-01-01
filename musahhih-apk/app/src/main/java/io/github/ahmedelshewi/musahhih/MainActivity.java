@@ -10,6 +10,8 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -129,7 +131,13 @@ public class MainActivity extends Activity {
             }
 
             @Override
-            public void onPageStarted(WebView v, String url, Bitmap icon) { if (immersiveOn) hideStatusBar(false); }   // a reload never leaves the status bar hidden
+            public void onPageStarted(WebView v, String url, Bitmap icon) { if (v == web) sound = false; if (immersiveOn) hideStatusBar(false); }   // a reload never leaves the status bar hidden
+
+            @Override
+            public void onPageFinished(WebView v, String url) { if (v == web) v.evaluateJavascript(HEAR, null); }
+
+            @Override
+            public void onPageCommitVisible(WebView v, String url) { if (v == web) v.evaluateJavascript(HEAR, null); }   // the page may be in use long before all its files have come
 
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) {
@@ -430,6 +438,8 @@ public class MainActivity extends Activity {
         }
         /** the build number of the downloaded file that waits to be installed, 0 = none (the file outlives the app's process) */
         @JavascriptInterface public String waiting() { return String.valueOf(Quiet.waiting(MainActivity.this)); }
+        /** a sound of the page began (1) or ended (0) */
+        @JavascriptInterface public void sound(int k) { if (sound && k == 0) soundAt = android.os.SystemClock.elapsedRealtime(); sound = k == 1; }
         /** the page says it as he leaves the program with nothing going on: the waiting version goes in by itself some minutes later (Quiet) */
         @JavascriptInterface public void leaving() { idleAt = android.os.SystemClock.elapsedRealtime(); runOnUiThread(() -> { if (!visible) planQuiet(); }); }
 
@@ -471,7 +481,7 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface public String keep(String k, String v) {
-            if (!okState(k) || v == null || v.length() > 300000) return "bad";
+            if (!okState(k) || v == null || v.length() > 4000000) return "bad";
             SharedPreferences.Editor e = statePrefs().edit();
             if (v.isEmpty()) e.remove(k); else e.putString(k, v);
             e.apply();
@@ -594,6 +604,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onStop() {
         super.onStop(); visible = false;
+        soundOn();
         // the screen only went dark: he comes back to this very page, so nothing is installed then
         android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
         leftByHand = pm == null || pm.isInteractive();
@@ -831,9 +842,36 @@ public class MainActivity extends Activity {
         if (web != null) web.loadDataWithBaseURL(HOME, html, "text/html", "utf-8", HOME);
     }
 
+    // ---------- a recitation goes on with the screen dark (SoundService) ----------
+    /** the page's own sounds say when they begin and end, so that the app knows it at once as he leaves */
+    static final String HEAR = "(function(){if(window.__snd)return;var S=window.__snd=new Set(),w=new WeakSet(),n=0,P=HTMLMediaElement.prototype,p=P.play;function t(){var k=0;S.forEach(function(a){if(a.paused||a.ended)S.delete(a);else if(!a.muted)k=1});if(k!==n){n=k;try{MusahhihLib.sound(k)}catch(e){}}}P.play=function(){var a=this;if(!w.has(a)){w.add(a);['playing','pause','ended','emptied','volumechange'].forEach(function(e){a.addEventListener(e,function(){if(!a.paused)S.add(a);t()})})}return p.apply(a,arguments)}})()";
+    static volatile boolean sound = false; static volatile long soundAt = -100000;
+    private final Handler sh = new Handler(Looper.getMainLooper()); private int still = 0; private boolean away = false;
+    /** playing now, or between two ayat */
+    static boolean sounds() { return sound || android.os.SystemClock.elapsedRealtime() - soundAt < 3000; }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        soundOn();
+    }
+    /** as he leaves (onPause), and again when the page is out of sight: a sound may have begun under a question of Android's own */
+    private void soundOn() {
+        if (web == null || isFinishing() || away || !sounds()) return;
+        still = 0; away = true; SoundService.start(this); sh.postDelayed(this::sounding, 20000);
+    }
+
+    /** three minutes without a sound (a pause to repeat after the sheikh is shorter) and the service ends */
+    private void sounding() {
+        if (!away || !SoundService.want) return;
+        if (sounds()) { still = 0; SoundService s = SoundService.on; if (s != null) s.hold(); } else if (++still >= 9) { SoundService.stop(); return; }
+        sh.postDelayed(this::sounding, 20000);
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
+        away = false; sh.removeCallbacksAndMessages(null); SoundService.stop();
         if (web != null) web.evaluateJavascript("try{Himma.ntfChanged()}catch(e){}", null);
     }
 
@@ -942,6 +980,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        away = false; sound = false; soundAt = -100000; sh.removeCallbacksAndMessages(null); SoundService.stop();
         if (upReceiver != null) { try { unregisterReceiver(upReceiver); } catch (Exception ignored) { } upReceiver = null; }
         if (tayWarm != null) { tayWarm.destroy(); tayWarm = null; }
         if (web != null) { root.removeView(web); web.destroy(); web = null; }   // the radio stops with the app
