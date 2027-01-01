@@ -1,0 +1,6 @@
+4
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+53:54 qalun 22 3000 ["qalun-ql","qalun-ql",[false,"","flex","الهامش يَشَآءُ اِ۪لَىٰ وبإبدال الثانية واوًا الشامل والكامل ص ٢٢ ‹"],"ui2 imm calm vecv",[]]
+53:57 qalun 22 3000 ["qalun-ql","qalun-ql",[false,"","flex","الهامش يَشَآءُ اِ۪لَىٰ وبإبدال الثانية واوًا الشامل والكامل ص ٢٢ ‹"],"ui2 imm calm vecv",[]]
+53:57 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2105:195)\n    at async enginePull (<anonymous>:2110:13)\n    at async autoModel0 (<anonymous>:2564:206)\n    at async autoModel (<anonymous>:2559:34)"]
+53:57 ALL OK
