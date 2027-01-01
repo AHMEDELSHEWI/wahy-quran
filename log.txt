@@ -1,0 +1,10 @@
+ready 27
+  ok   whole: today, page 1 {"scroll":0,"h":725,"last":767,"wide":[],"cut":[]}
+  FAIL whole: today, page 2 {"scroll":0,"h":777,"last":767,"wide":[],"cut":["تسميع القرآن في شهر٠٪بقيت ١٩ صفحة: من صفحة ٤٥ إلى ٦٣، برواية حفص."]}
+  FAIL whole: tick {"scroll":65,"h":777,"last":832,"wide":[],"cut":[]}
+  ok   whole: today, page 1 {"scroll":0,"h":758,"last":767,"wide":[],"cut":[]}
+  FAIL whole: today, page 2 {"scroll":0,"h":777,"last":767,"wide":[],"cut":["تسميع القرآن في شهر٠٪بقيت ١٩ صفحة: من صفحة ٤٥ إلى ٦٣، برواية حفص."]}
+  ok   whole: part {"scroll":0,"h":357,"last":767,"wide":[],"cut":[]}
+  ok   whole: edit {"scroll":0,"h":667,"last":767,"wide":[],"cut":[]}
+errors: none
+FAILED 3
