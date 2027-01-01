@@ -1,0 +1,16 @@
+now   page on screen ms            [1106,[1204,1101,1106,1101]]
+now   ready to touch ms            [2690,[2798,2690,2401,2604]]
+now   turn ms                      [30,[96,83,29,29,30,30,30,29]]
+now   engine ready after ms        [0,1]
+now   microphone to listening ms   -1
+now   windows                      28
+now   after round 1                {"heapMB":201.1,"nodes":14997,"listeners":550,"docs":32,"inDoc":4149,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=5:134:3":1,"60000 himma.js?v=36:555:276)":1,"400 ui2.js?v=78:202:1":1,"60 phone.js?v=10:39:14)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":119,"mem":{"page":526,"all":750}}
+now   after round 2                {"heapMB":211.1,"nodes":15741,"listeners":553,"docs":30,"inDoc":4718,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=5:134:3":1,"60000 himma.js?v=36:555:276)":1,"400 ui2.js?v=78:202:1":1,"400 hamish.js?v=1:38:246)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":119,"mem":{"page":631,"all":848}}
+now   after round 3                {"heapMB":219.3,"nodes":14869,"listeners":551,"docs":30,"inDoc":4375,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=5:134:3":1,"60000 himma.js?v=36:555:276)":1,"400 ui2.js?v=78:202:1":1,"60 phone.js?v=10:39:14)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":119,"mem":{"page":657,"all":875}}
+now   after round 5                {"heapMB":237.3,"nodes":14915,"listeners":558,"docs":30,"inDoc":4527,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=5:134:3":1,"60000 himma.js?v=36:555:276)":1,"400 ui2.js?v=78:202:1":1,"60 phone.js?v=10:39:14)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":119,"mem":{"page":705,"all":937}}
+now   after round 7                {"heapMB":240.6,"nodes":14854,"listeners":558,"docs":30,"inDoc":4693,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=5:134:3":1,"60000 himma.js?v=36:555:276)":1,"400 ui2.js?v=78:202:1":1,"60 phone.js?v=10:39:14)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":119,"mem":{"page":777,"all":1015}}
+now   after round 9                {"heapMB":239.7,"nodes":16460,"listeners":566,"docs":30,"inDoc":5303,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=5:134:3":1,"60000 himma.js?v=36:555:276)":1,"400 ui2.js?v=78:202:1":1,"60 phone.js?v=10:39:14)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":119,"mem":{"page":956,"all":1205}}
+now   at the end, round 9          {"heapMB":240.3,"nodes":16459,"listeners":566,"docs":30,"inDoc":5303,"iv":5,"ivs":{"60 shafii.js?v=11:178:3":1,"60000 hasad.js?v=5:134:3":1,"60000 himma.js?v=36:555:276)":1,"400 ui2.js?v=78:202:1":1,"60 phone.js?v=10:39:14)":1},"audio":1,"playing":0,"canvas":2,"canvasMB":0,"ctx":0,"body":119,"mem":{"page":955,"all":1201}}
+now   turn after all ms            [27,[26,27,27,29,28,27]]
+now   errors                       ["EXC TypeError: Cannot read properties of undefined (reading '0')\n    at pane (https://127.0.0.1:8443/musahhih/wqf.js?v=11:52:42)\n    at Object.fill (https://127.0.0.1:8443/musahhih/wqf.js?v=11:70:314) @wqf.js?v=11:51:41"]
+now   page errors                  ["rej Cannot read properties of undefined (reading '0')"]
