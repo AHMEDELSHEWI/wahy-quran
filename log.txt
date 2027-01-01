@@ -1,0 +1,26 @@
+TILES 28 التسميع مع الشيخ | صحِّح تسجيلًا | إعدادات التسميع | خطة الحفظ والمراجعة | اختبار الحفظ | ضوابط المتشابهات | العلامات والملاحظات | قصص القرآن وخرائطه | الاستماع والتكرار | الإذاعات والقرّاء | دروس الصفحة | جمع القراءات | متون التجويد والقراءات | معاني الكلمات | وقفات وتدبر | الموسوعة الموجزة | موضوعات السور | البحث بالجذر | ملفات كتبي | المكتبة الوقفية | تلاوات دون إنترنت | نزِّل كل شيء | العمل دون إنترنت | تلوين المتشابهات | تحديث البرنامج | محرّك السماع | اختبر هاتفك | أرسل آخر جلسة
+ok   t00 التسميع مع الشيخ {"id":"fthM","box":[387,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t01 صحِّح تسجيلًا {"id":"toolsD","box":[439,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t02 إعدادات التسميع {"id":"toolsD","box":[215,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t03 خطة الحفظ والمراجعة {"id":"fwPlan","box":[45,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t04 اختبار الحفظ {"id":"adwTest","box":[278,785],"over":[],"cut":[],"out":[],"small":0}
+FAIL t05 ضوابط المتشابهات {"id":"dwD","box":[8,785],"over":["dwD +1255"],"cut":[],"out":[],"small":0}
+ok   t06 العلامات والملاحظات {"id":"adwMarks","box":[570,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t07 قصص القرآن وخرائطه {"id":"qsD","box":[15,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t08 الاستماع والتكرار {"id":"adwListen","box":[160,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t09 الإذاعات والقرّاء {"id":"fwAudio","box":[8,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t10 دروس الصفحة {"id":"durD","box":[309,785],"over":[],"cut":[],"out":[],"small":0}
+FAIL t11 جمع القراءات {"id":"jamD","box":[0,785],"over":["jamD +1314"],"cut":[],"out":[],"small":80}
+ok   t12 متون التجويد والقراءات {"id":"fwMutun","box":[203,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t13 معاني الكلمات {"id":"fwGh","box":[342,785],"over":[],"cut":[],"out":[],"small":0}
+ok   t14 وقفات وتدبر {"id":"tdbD","box":[263,785],"over":[],"cut":[],"out":[],"small":0}
+(page) t15 الموسوعة الموجزة {"none":1}
+ERR tiles:0:40 ReferenceError: UI2 is not defined
+    at <anonymous>:1:16
+    at <anonymous>:1:24 in UI2.show()
+ERR Error: ReferenceError: UI2 is not defined
+    at <anonymous>:1:16
+    at <anonymous>:1:24 in UI2.show()
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fahs/cdp.js:12:165)
+    at async shut (/home/runner/work/wahy-quran/wahy-quran/fahs/shots.js:9:369)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/shots.js:13:157
