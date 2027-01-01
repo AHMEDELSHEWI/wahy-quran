@@ -1,0 +1,92 @@
+ok   mushaf reader opens 2ms صفحة ٣٠٠ من ٦٠٤
+ok   mushaf reader swipe right = next
+FAIL mushaf reader swipe left = back ""
+ok   mushaf reader next button
+ok   mushaf reader no line: says so
+ok   mushaf reader opens again when asked
+ok   Back closes the reader
+9999 → صفحة ١ من ٩٦ | اكتب رقم صفحة من ١ إلى ٦٠٤.
+٥٠ → صفحة ١ من ٩٦ | اكتب رقم صفحة من ١ إلى ٦٠٤.
+FAIL ar-tafsir-muyassar cut line: an end, and a way to try again [1,"التفسير الميسر، نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة."]
+ok   ar-tafsir-ibn-kathir cut line: an end, and a way to try again
+ok   tafsir-al-adawi cut line: an end, and a way to try again
+ok   ar-tafsir-al-tabari cut line: an end, and a way to try again
+ok   retry button
+ok   comes back
+["tsbox:","tsp wait:439",":439","tsn:"]
+FAIL slow line: the page comes "المختصر في التفسير، مركز تفسير للدراسات القرآنية، الطبعة الثانية، بهامش مصحف المدينة. صورة الكتاب المطبوع نفسه، واضغط عليها لتفتح الصفحة كاملة." -1ms
+errors: none
+FAILED 3
+up hafs 114
+ok   Hafs, al-Husary, al-Ikhlas ended by itself
+ok   Hafs, al-Husary, al-Ikhlas one sound
+   0.3  2 Husary_128kbps/001001.mp3 2.92 البسملة
+   1.8 112:1 604   الإخلاص ١
+   2.5 112:1 604 Husary_128kbps/112001.mp3 0 الإخلاص ١
+   6.5 112:2 604 Husary_128kbps/112002.mp3 0 الإخلاص ٢
+   10.1 112:3 604 Husary_128kbps/112003.mp3 0.16 الإخلاص ٣
+   14.1 112:4 604 Husary_128kbps/112004.mp3 0.19 الإخلاص ٤
+ok   Hafs, Saber, each twice and all twice ended by itself
+ok   Hafs, Saber, each twice and all twice one sound
+   0.8 108:1 602 r1/108.mp3 0.32 الكوثر ١ — ١ من ٢ (الدورة ١)
+   3.8 108:1 602 r1/108.mp3 0.03 الكوثر ١ — ٢ من ٢ (الدورة ١)
+   7.1 108:2 602 r1/108.mp3 5.1 الكوثر ٢ — ١ من ٢ (الدورة ١)
+   9.1 108:2 602 r1/108.mp3 5.2 الكوثر ٢ — ٢ من ٢ (الدورة ١)
+   10.9 108:3 602 r1/108.mp3 8.05 الكوثر ٣ — ١ من ٢ (الدورة ١)
+   14.4 108:3 602 r1/108.mp3 8.11 الكوثر ٣ — ٢ من ٢ (الدورة ١)
+   17.9 108:1 602 r1/108.mp3 0.23 الكوثر ١ — ١ من ٢ (الدورة ٢)
+   20.9 108:1 602 r1/108.mp3 0.03 الكوثر ١ — ٢ من ٢ (الدورة ٢)
+   24.2 108:2 602 r1/108.mp3 5.09 الكوثر ٢ — ١ من ٢ (الدورة ٢)
+   26.2 108:2 602 r1/108.mp3 5.18 الكوثر ٢ — ٢ من ٢ (الدورة ٢)
+   27.9 108:3 602 r1/108.mp3 8.02 الكوثر ٣ — ١ من ٢ (الدورة ٢)
+   31.5 108:3 602 r1/108.mp3 8.08 الكوثر ٣ — ٢ من ٢ (الدورة ٢)
+ok   over the page end ended by itself
+ok   over the page end one sound
+   0.5 2:5 2 Husary_128kbps/002005.mp3 0.29 البقرة ٥
+   13.3 2:6 3 Husary_128kbps/002006.mp3 0.19 البقرة ٦
+   26.1 2:7 3 Husary_128kbps/002007.mp3 0.03 البقرة ٧
+ok   over the page end ayat in order
+ok   ✕ stops it
+ok   pause
+ok   goes on
+ok   a radio silences the sheikh
+ok   the sheikh silences the radio
+up hafs 2
+ok   a cut line is told
+ok   and goes on when asked
+up warsh 71
+ok   warsh 2:2 ended by itself
+ok   warsh 2:2 one sound
+   0.3 2:2 2 r3/002.mp3 10.64 البقرة ١
+   11.6 2:3 2 r3/002.mp3 27.27 البقرة ٢
+   22.4 2:4 2 r3/002.mp3 43.27 البقرة ٣
+up qalun 8
+ok   qalun 18:9 ended by itself
+ok   qalun 18:9 one sound
+   0.3 18:9 294 r5/018.mp3 123.08 الكهف ٩
+   6.5 18:10 294 r5/018.mp3 133.77 الكهف ١٠
+   18.9 18:11 294 r5/018.mp3 155.1 الكهف ١١
+up duri_abi_amr 10
+ok   duri_abi_amr 36:1 ended by itself
+ok   duri_abi_amr 36:1 one sound
+   0.3 36:1 440 r4/036.mp3 11.43 يس ١
+   3.3 36:3 440 r4/036.mp3 16.48 يس ٢
+   6.5 36:4 440 r4/036.mp3 21.14 يس ٣
+up susi 12
+ok   susi 55:1 ended by itself
+ok   susi 55:1 one sound
+   0.3 55:1 531 r2/055.mp3 6.89 الرحمن ١
+   1.3 55:3 531 r2/055.mp3 8.23 الرحمن ٢
+up shuba 9
+ok   shuba 97:1 ended by itself
+ok   shuba 97:1 one sound
+   0.3 97:1 598 r3/097.mp3 10.13 القدر ١
+   3.3 97:2 598 r3/097.mp3 15.21 القدر ٢
+   6.8 97:3 598 r3/097.mp3 21.06 القدر ٣
+   10.3 97:4 598 r3/097.mp3 26.78 القدر ٤
+   17.3 97:5 598 r3/097.mp3 37.98 القدر ٥
+up hisham 10
+dead radio: إذاعة القرآن الكريم من القاهرة
+تعذّر التشغيل. اضغط ▶ لإعادة المحاولة
+errors: none
+FAILED 0
