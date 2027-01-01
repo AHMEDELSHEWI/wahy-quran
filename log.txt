@@ -1,0 +1,24 @@
+ok   jam opens 967ms البقرة ٢٥٥ المجلد ١، صفحة ٢٤١، والموضع تقريبي
+ok   jam swipe right = next البقرة ٢٥٦ المجلد ١، صفحة ٢٤٢
+ok   jam swipe left = back
+ok   jam next button
+FAIL jam no line: says so "pic" البقرة ٢٦٣ المجلد ١، صفحة ٢٥١
+ok   jam opens again when asked
+ok   Back closes the jam book
+ok   jam book with no line says so
+ok   tarifi opens 1ms المجلد ٢، صفحة ٦٦٨
+ok   tarifi swipe right = next المجلد ٢، صفحة ٦٦٩
+ok   tarifi swipe left = back
+ok   tarifi next button
+ok   tarifi no line: says so المجلد ٢، صفحة ٦٧٨
+ok   tarifi opens again when asked
+ok   Back closes it
+ok   waqfeya opens 1ms صفحة ١ من ٩٦
+ok   waqfeya swipe right = next صفحة ٢ من ٩٦
+ok   waqfeya swipe left = back
+ok   waqfeya next button
+ok   waqfeya no line: says so صفحة ١١ من ٩٦
+ok   waqfeya opens again when asked
+ok   Back closes the book
+errors: none
+FAILED 1
