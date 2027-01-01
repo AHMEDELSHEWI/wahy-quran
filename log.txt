@@ -1,0 +1,8 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+48:36 after 4s page 150 picture true ["150.bin?200 90174","names.bi200 155235"] ["LOST 404 favicon.ico"]
+48:39 after 7s page 170 picture true ["170.bin?200 80143","names.bi200 155235"] ["LOST 404 favicon.ico"]
+49:27 after 54s page 171 picture false ["data/m5/171.bin?v=3Failed to fetch","names.bi200 155235"] ["LOST net::ERR_FAILED  172.bin?v=3","LOST net::ERR_FAILED  173.bin?v=3","LOST net::ERR_FAILED  171.bin?v=3","LOST net::ERR_FAILED  171.bin?v=3"]
+49:34 after 62s page 604 picture false ["data/m5/604.bin?v=3Failed to fetch","names.bi200 155235"] ["LOST net::ERR_FAILED  604.bin?v=3","LOST net::ERR_FAILED  603.bin?v=3","LOST net::ERR_FAILED  604.bin?v=3","LOST net::ERR_FAILED  604.bin?v=3"]
+49:34 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2105:195)\n    at async enginePull (<anonymous>:2110:13)\n    at async autoModel0 (<anonymous>:2564:206)\n    at async autoModel (<anonymous>:2559:34)","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1&nooff=1&page=171:0:0","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1&nooff=1&page=604:0:0"]
+49:34 ALL OK
