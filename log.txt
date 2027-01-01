@@ -1,0 +1,44 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+21:58 has 9001 shell-v9001
+21:58   sw 3 activated running
+21:58   sw 0 activated running
+21:58   sw 2 activated running
+21:58   sw 1 activated running
+22:05   sw 1 activated stopping
+22:05   sw 2 activated stopping
+22:05   sw 0 activated stopping
+22:05   sw 2 activated stopped
+22:05   sw 1 activated stopped
+22:05   sw 0 activated stopped
+22:32   sw 3 activated stopping
+22:32   sw 3 activated stopped
+23:04 published 9002
+23:04   sw 4 new stopped
+23:04   sw 4 new starting
+23:04   sw 4 new starting
+23:04   sw 4 new starting
+23:04   sw 4 installing starting
+23:04   sw 4 installing running
+23:04   sw 3 activated starting
+23:04   sw 3 activated starting
+23:04   sw 3 activated starting
+23:04   sw 3 activated running
+23:04 update(): ok 200 Fri, 01 Jan 2027 10:23:04 GMT
+23:05   sw 4 installed running
+23:05   sw 3 activated stopping
+23:05   sw 3 activated stopped
+23:05   sw 3 redundant stopped
+23:05   sw 4 activating running
+23:05   sw 4 activating running
+23:05   sw 4 activating running
+23:06   sw 4 activated running
+23:29 with the window open 9001
+23:29 strip after 0.3 تحديث جديد للتطبيق تحديث
+23:31 pressed the button of the strip
+23:31   sw 4 activated running
+23:31   sw 4 activated running
+23:31   sw 4 activated running
+23:31 SHOWN after s 0.6 (whole after 0.1)
+23:31 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+23:31 ALL OK
