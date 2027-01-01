@@ -1,0 +1,11 @@
+4
+model name	: Intel(R) Xeon(R) 6973P-C
+19:06 old shell-v1068
+19:10 old page صفحة ٢٣ من ٩٥
+19:12 new version whole after s 0 shell-v1069
+19:18 ok   after the update: page 23, nothing over it صفحة ٢٣ من ٩٥
+19:18 ok   after the update: the list 
+19:22 ok   no connection: page 23, nothing over it صفحة ٢٣ من ٩٥
+19:23 ok   no connection: the list 
+19:23 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2154:195)\n    at async enginePull (<anonymous>:2159:13)\n    at async autoModel0 (<anonymous>:2614:206)\n    at async autoModel (<anonymous>:2609:34)","EXC TypeError: Failed to update a ServiceWorker for scope ('https://127.0.0.1:8443/musahhih/') with script ('https://127.0.0.1:8443/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1:0:0"]
+19:23 ALL OK
