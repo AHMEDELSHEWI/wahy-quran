@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+54:21 ok   shu nothing cut in the panel []
+54:21 shu shuba ready 1261 {"panel":55,"slider":51,"mic":0,"btn":"hmBtn 51 18 وِردي 8.5px | logBtn 51 18 أخطائي 8.5px | mbM 64 18 شعبة ١٤٠٥ 8.5px | fab 36 20  | hideBtn 55 18 إخفاء 8.5px | adwS2 55 18 بحث 8.5px | moreBtn 55 18 الإعدادات 8.5px","aria":"Mushaf and riwayah: Shu‘bah, 1405","bad":[]} strip: 
+54:21 ok   shu no words at the foot clean
+54:22 shu sheet What differs from Hafs In red In black And black while reciting. Margin of the page
+54:22 ok   shu sheet without it 
+54:23 shu margin Margin of the page Close This page has no other way and no difference in the two books. … Margin of the page Close This page has no other way and no difference in the two books.
+54:23 ok   shu margin opens, without it 
+54:23 no translation for ["تفخيم","قصص القرآن وخرائطه","مصحف دولة الكويت للقراءات العشر (ملوَّن)","الكامل المفصل في القراءات الأربعة عشر، للشيخ أحمد عيسى المعصراوي","الشامل في قراءات الأئمة العشر الكوامل، للشيخ أحمد عيسى المعصراوي","دار الصحابة: القراءات العشر الصغرى، من طريقي الشاطبية والدرة (ملوَّن)","دار الصحابة: القراءات العشر الكبرى، من طريق طيبة النشر","دار الصحابة: القراءات السبع، من طريق الشاطبية","مصحف التجويد وبهامشه القراءات العشر المتواترة، للشيخ أحمد عيسى المعصراوي","مصحف اليسرى في تيسير القراءات العشر الصغرى بالترميز اللوني، لأبي العلا محمد أبو العلا (نسخة ٢٠٢٢)","النسخة المصوَّرة (رواية حفص)","رواية حفص (يُفتح في موقعه الرسمي)","رواية حفص مع الحواشي (يُفتح في موقعه الرسمي)","رواية ورش (يُفتح في موقعه الرسمي)","رواية ورش مع الحواشي (يُفتح في موقعه الرسمي)","رواية قالون (يُفتح في موقعه الرسمي)","رواية قالون مع الحواشي (يُفتح في موقعه الرسمي)","قالون لأصحاب الصلة، وبالهامش ابن كثير وأبو جعفر","حفص، وبالهامش قالون","البزي، وبالهامش قنبل"]
+54:23 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2116:195)\n    at async enginePull (<anonymous>:2121:13)\n    at async autoModel0 (<anonymous>:2575:206)\n    at async autoModel (<anonymous>:2570:34)"]
+54:23 ALL OK
