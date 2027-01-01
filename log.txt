@@ -1,0 +1,48 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+38:10 ok   hafs nothing cut in the panel []
+38:10 hafs hafs ready 955 {"panel":52,"slider":43,"mic":0,"btn":"hmBtn 34 17 وِردي 11.5px | logBtn 34 17 أخطائي 11.5px | mbM 68 17 حفص ١٤٠٥ 11.5px | fab 34 20  | hideBtn 45 17 إخفاء 11.5px | adwS2 45 17 بحث 11.5px | moreBtn 45 17 الإعدادات 11.5px","aria":"المصحف والرواية: حفص، ١٤٠٥","bad":[]} strip: 
+38:10 ok   hafs no words at the foot clean
+38:11 hafs sheet هامش الصفحة
+38:11 ok   hafs sheet without it 
+38:13 hafs margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … قواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+38:13 ok   hafs margin opens, without it 
+38:16 ok   as nothing cut in the panel []
+38:16 as warsh ready 684 {"panel":52,"slider":43,"mic":0,"btn":"hmBtn 34 17 وِردي 11.5px | logBtn 34 17 أخطائي 11.5px | mbM 68 17 ورش (الأصبهاني) 10px | fab 34 20  | hideBtn 45 17 إخفاء 11.5px | adwS2 45 17 بحث 11.5px | moreBtn 45 17 الإعدادات 11.5px","aria":"المصحف والرواية: ورش (الأصبهاني)، ١٤٠٥، قصر المنفصل","bad":[]} strip: 
+38:16 ok   as no words at the foot clean
+38:17 as sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+38:17 ok   as sheet without it 
+38:19 as margin هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف. … هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف.
+38:19 ok   as margin opens, without it 
+38:22 ok   du nothing cut in the panel []
+38:22 du duri_abi_amr ready 674 {"panel":52,"slider":43,"mic":0,"btn":"hmBtn 34 17 وِردي 11.5px | logBtn 34 17 أخطائي 11.5px | mbM 68 17 الدوري عن أبي عمرو 9px | fab 34 20  | hideBtn 45 17 إخفاء 11.5px | adwS2 45 17 بحث 11.5px | moreBtn 45 17 الإعدادات 11.5px","aria":"المصحف والرواية: الدوري عن أبي عمرو، ١٤٠٥، توسط المنفصل","bad":[]} strip: 
+38:22 ok   du no words at the foot clean
+38:23 du sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+38:23 ok   du sheet without it 
+38:25 du margin هامش الصفحة إغلاق مُوسَى٥٢ وجه آخر: بالتقليل وقفًا. «الكامل» ص ٨ بَارِئۡكُمۡ٥٣بَارِئۡكُمۡ٥٣ وجه آخر: بالاختلاس. «الشامل» ص ٨ وفي الصفحة من القواعد العامة الإدغا … كَ، نُّؤۡمِنَ لَكَ الفتح والإمالة، وجه آخر: بالفتح. «الكامل» ص ٨ يَٰمُوسۭيٰ، وَٱلسَّلۡوۭيٰ
+38:25 ok   du margin opens, without it 
+38:25 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2105:195)\n    at async enginePull (<anonymous>:2110:13)\n    at async autoModel0 (<anonymous>:2564:206)\n    at async autoModel (<anonymous>:2559:34)"]
+38:25 ALL OK
+38:30 FAIL hafs nothing cut in the panel [["hmBtn",[10.8,10.8,-1.2]],["logBtn",[5.1,5.1,-1.2]],["mbM",[18.5,18.5,-1.2]],["hideBtn",[17.5,17.5,-1.2]],["adwS2",[19.5,19.5,-1.2]],["moreBtn",[8.2,8.1,-1.2]]]
+38:30 hafs hafs ready 394 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 45 18 وِردي 12px | logBtn 45 18 أخطائي 12px | mbM 90 18 حفص ١٤٠٥ 12px | fab 36 20  | hideBtn 60 18 إخفاء 12px | adwS2 60 18 بحث 12px | moreBtn 60 18 الإعدادات 12px","aria":"المصحف والرواية: حفص، ١٤٠٥","bad":[["hmBtn",[10.8,10.8,-1.2]],["logBtn",[5.1,5.1,-1.2]],["mbM",[18.5,18.5,-1.2]],["hideBtn",[17.5,17.5,-1.2]],["adwS2",[19.5,19.5,-1.2]],["moreBtn",[8.2,8.1,-1.2]]]} strip: 
+38:30 ok   hafs no words at the foot clean
+38:31 hafs sheet هامش الصفحة
+38:31 ok   hafs sheet without it 
+38:33 hafs margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … قواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+38:33 ok   hafs margin opens, without it 
+38:36 FAIL as nothing cut in the panel [["hmBtn",[10.8,10.8,-1.2]],["logBtn",[5.1,5.1,-1.2]],["mbM",[5.8,5.8,-1.2]],["hideBtn",[17.5,17.5,-1.2]],["adwS2",[19.5,19.5,-1.2]],["moreBtn",[8.2,8.1,-1.2]]]
+38:36 as warsh ready 639 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 45 18 وِردي 12px | logBtn 45 18 أخطائي 12px | mbM 90 18 ورش (الأصبهاني) 12px | fab 36 20  | hideBtn 60 18 إخفاء 12px | adwS2 60 18 بحث 12px | moreBtn 60 18 الإعدادات 12px","aria":"المصحف والرواية: ورش (الأصبهاني)، ١٤٠٥، قصر المنفصل","bad":[["hmBtn",[10.8,10.8,-1.2]],["logBtn",[5.1,5.1,-1.2]],["mbM",[5.8,5.8,-1.2]],["hideBtn",[17.5,17.5,-1.2]],["adwS2",[19.5,19.5,-1.2]],["moreBtn",[8.2,8.1,-1.2]]]} strip: 
+38:36 ok   as no words at the foot clean
+38:37 as sheet ما خالف حفصًا بالأحمر بالأسود الترقيم بعدّ ورش: ٦٢١٤ آية. والأحمر لا يشمل المد والصلة. وأثناء التسميع أسود. هامش الصفحة
+38:37 ok   as sheet without it 
+38:39 as margin هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف. … هامش الصفحة إغلاق ليس في هذه الصفحة وجه آخر ولا خلاف.
+38:39 ok   as margin opens, without it 
+38:42 FAIL du nothing cut in the panel [["hmBtn",[10.8,10.8,-1.2]],["logBtn",[5.1,5.1,-1.2]],["mbM",[0.9,0.9,-1.2]],["hideBtn",[17.5,17.5,-1.2]],["adwS2",[19.5,19.5,-1.2]],["moreBtn",[8.2,8.1,-1.2]]]
+38:42 du duri_abi_amr ready 558 {"panel":55,"slider":46,"mic":0,"btn":"hmBtn 45 18 وِردي 12px | logBtn 45 18 أخطائي 12px | mbM 90 18 الدوري عن أبي عمرو 12px | fab 36 20  | hideBtn 60 18 إخفاء 12px | adwS2 60 18 بحث 12px | moreBtn 60 18 الإعدادات 12px","aria":"المصحف والرواية: الدوري عن أبي عمرو، ١٤٠٥، توسط المنفصل","bad":[["hmBtn",[10.8,10.8,-1.2]],["logBtn",[5.1,5.1,-1.2]],["mbM",[0.9,0.9,-1.2]],["hideBtn",[17.5,17.5,-1.2]],["adwS2",[19.5,19.5,-1.2]],["moreBtn",[8.2,8.1,-1.2]]]} strip: 
+38:42 ok   du no words at the foot clean
+38:43 du sheet ما خالف حفصًا بالأحمر بالأسود الترقيم بعدّ هذه الرواية: ٦٢١٧ آية. وأثناء التسميع أسود. هامش الصفحة
+38:43 ok   du sheet without it 
+38:45 du margin هامش الصفحة إغلاق مُوسَى٥٢ وجه آخر: بالتقليل وقفًا. «الكامل» ص ٨ بَارِئۡكُمۡ٥٣بَارِئۡكُمۡ٥٣ وجه آخر: بالاختلاس. «الشامل» ص ٨ وفي الصفحة من القواعد العامة الإدغا … كَ، نُّؤۡمِنَ لَكَ الفتح والإمالة، وجه آخر: بالفتح. «الكامل» ص ٨ يَٰمُوسۭيٰ، وَٱلسَّلۡوۭيٰ
+38:45 ok   du margin opens, without it 
+38:45 errors []
+38:45 3 FAILED
