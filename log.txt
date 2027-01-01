@@ -1,0 +1,23 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+19:12 own {"page":[45,687],"share":87.5,"head":[0,45],"foot":[732,53],"over":"","no":"صفحة ٢٣ من ٩٥"}
+19:12 ok   nothing over the page 
+19:12 ok   page right under the title [0,45]
+19:12 ok   title whole 
+19:12 ok   list opens 
+19:12 list متن الشاطبية، تحقيق علي الغامدي / من ملفاتك / كتاب_تجربة فقط_د فلان الفلاني.pdf / اختر ملفًا آخر
+19:12 ok   inside the screen 
+19:13 ok   Back closes the list alone 
+19:14 ok   a touch on the page closes it 
+19:16 ok   an arrow turns صفحة ٢٣ من ٩٥ صفحة ٢٤ من ٩٥
+19:17 ok   a finger turns back 
+19:18 ok   another file is asked for 
+19:19 ok   the other file is shown 
+19:19 now من ملفاتك
+other.pdf
+19:21 a finger turns صفحة ٢ من ٣
+19:22 an arrow turns صفحة ٢ من ٣
+19:23 ok   Back closes the book 
+19:23 books known 120 ["musshaf_kuweit","مصحف دولة الكويت للقراءات العشر (ملوَّن)"]
+19:23 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2160:195)\n    at async enginePull (<anonymous>:2165:13)\n    at async autoModel0 (<anonymous>:2620:206)\n    at async autoModel (<anonymous>:2615:34)"]
+19:23 ALL OK
