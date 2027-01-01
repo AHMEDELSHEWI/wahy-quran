@@ -1,0 +1,45 @@
+4
+model name	: Intel(R) Xeon(R) 6973P-C
+33:58 has 9001 shell-v9001
+33:58   sw 3 activated running
+33:58   sw 0 activated running
+33:58   sw 2 activated running
+33:58   sw 1 activated running
+34:07   sw 0 activated stopping
+34:07   sw 1 activated stopping
+34:07   sw 0 activated stopped
+34:07   sw 1 activated stopped
+34:07   sw 2 activated stopping
+34:07   sw 2 activated stopped
+34:32   sw 3 activated stopping
+34:32   sw 3 activated stopped
+34:33   sw 3 activated starting
+34:33   sw 3 activated starting
+34:33   sw 3 activated starting
+34:33   sw 3 activated running
+35:03   sw 3 activated stopping
+35:03   sw 3 activated stopped
+35:03 published 9002
+35:06   sw 3 activated starting
+35:06   sw 3 activated starting
+35:06   sw 3 activated starting
+35:06   sw 3 activated running
+35:07   sw 4 new stopped
+35:07   sw 4 new starting
+35:07   sw 4 new starting
+35:07   sw 4 new starting
+35:07   sw 4 installing starting
+35:07   sw 4 installing running
+35:36   sw 3 activated stopping
+35:36   sw 3 activated stopped
+35:41   sw 3 activated starting
+35:41   sw 3 activated starting
+35:41   sw 3 activated starting
+35:41   sw 3 activated running
+35:46 asked for 8 sw.js 25k wait 3294 | data/ear/ear-1.onnx.gz 16299k wait 702 | sw.js?s=shell-v9002 25k wait 32084 | index.html?sw=shell-v9002-0 616k wait 0 | data/ear/ear-1.onnx.gz 16299k wait 0 | mawsua.html 50k wait 32287 | data/jadid.json 9k wait 32328 | fonts/amiri-quran.woff2 46k wait 32333 | … | index.html?sw=shell-v9002-0 616k wait 0 | data/ear/ear-1.onnx.gz 16299k wait 0 | mawsua.html 50k wait 32287 | data/jadid.json 9k wait 32328 | fonts/amiri-quran.woff2 46k wait 32333
+35:46 NOT SHOWN in 40 s; whole after -1 still 9001
+35:47 left and came back once more
+35:55 asked for 8 sw.js 25k wait 3294 | data/ear/ear-1.onnx.gz 16299k wait 702 | sw.js?s=shell-v9002 25k wait 32084 | index.html?sw=shell-v9002-0 616k wait 0 | data/ear/ear-1.onnx.gz 16299k wait 0 | mawsua.html 50k wait 32287 | data/jadid.json 9k wait 32328 | fonts/amiri-quran.woff2 46k wait 32333 | … | index.html?sw=shell-v9002-0 616k wait 0 | data/ear/ear-1.onnx.gz 16299k wait 0 | mawsua.html 50k wait 32287 | data/jadid.json 9k wait 32328 | fonts/amiri-quran.woff2 46k wait 32333
+35:55 NOT SHOWN in 8 s; whole after -1 still 9001
+35:55 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+35:55 ALL OK
