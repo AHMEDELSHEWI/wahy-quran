@@ -1,0 +1,33 @@
+engine there 2270
+
+qalun|tb:19:67|67:1-31|ext=m4a,close=5,shot
+  ok   riwaya "qalun"
+  ok   the panel needs no scrolling 
+  ok   offered at opening "بقي من تسجيلك ٦ دقائق لم تُصحَّح.أكمِللا"
+  done before 6 there again 6
+  took 228.1 s for 473.3 s speed 0.07478630715843339 {
+  sec: 473.30133333333333,
+  ms: 169474.90000000002,
+  found: 0,
+  whole: false
+} at first track 5242 page 562
+  FAIL ayat {"miss":["67:31"],"more":[]}
+  red 1 {"67:3":["letter تَفَـٰوُتٍۢ وُ>بُ"]}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 473, 7303094, 'audio/x-m4a' ]
+
+hafs|ea:Husary_64kbps:67:1-4||ext=mp3,twin
+  ok   riwaya "hafs"
+  took 48.1 s for 87.7 s speed 0.08170338756275587 {
+  sec: 87.74530612244898,
+  ms: 40114.30000000005,
+  found: 0,
+  whole: false
+} at first track 5241 page 562
+  red 0 {}
+  ok   the result is open 
+  ok   nothing left behind 
+  his own sound n/a session kept [ 88, 1052987, 'audio/mpeg' ]
+
+FAILED: 1
