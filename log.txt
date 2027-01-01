@@ -1,0 +1,5 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+54:23 shu 8 {"dock":[0,55,384,0],"border":"1px","shadow":"none","line":46,"arrow":46.5,"reach":["pRange","pRange","pRange","pRange","pRange"],"arrowHit":"asSl","btns":["hmBtn","logBtn","mbM","fab","hideBtn","adwS2","moreBtn"],"low":"logBtn","bd":0,"pan":55}
+54:24 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2116:195)\n    at async enginePull (<anonymous>:2121:13)\n    at async autoModel0 (<anonymous>:2575:206)\n    at async autoModel (<anonymous>:2570:34)"]
+54:24 ALL OK
