@@ -1,0 +1,18 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+54:03 ok   kh nothing cut in the panel []
+54:03 kh khalaf_an_hamza ready 1624 {"panel":52,"slider":43,"mic":0,"btn":"hmBtn 39 17 وِردي 11.5px | logBtn 39 17 أخطائي 11.5px | mbM 78 17 خلف عن حمزة 11.5px | fab 34 20  | hideBtn 52 17 إخفاء 11.5px | adwS2 52 17 بحث 11.5px | moreBtn 52 17 الإعدادات 11.5px","aria":"المصحف والرواية: خلف عن حمزة، ١٤٠٥، السكت على المفصول","bad":[]} strip: 
+54:03 ok   kh no words at the foot clean
+54:04 kh sheet ما خالف حفصًا بالأحمر بالأسود وأثناء التسميع أسود. هامش الصفحة عن الرسم
+54:04 ok   kh sheet without it 
+54:06 kh margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بترك السكت. «الشامل» و«الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … لسكت قبل الهمز، وجه آخر: بترك السكت. «الشامل» و«الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+54:06 ok   kh margin opens, without it 
+54:11 ok   hafs nothing cut in the panel []
+54:11 hafs hafs ready 321 {"panel":52,"slider":43,"mic":0,"btn":"hmBtn 48 17 وِردي 11.5px | logBtn 48 17 أخطائي 11.5px | mbM 60 17 حفص ١٤٠٥ 11.5px | fab 34 20  | hideBtn 52 17 إخفاء 11.5px | adwS2 52 17 بحث 11.5px | moreBtn 52 17 الإعدادات 11.5px","aria":"المصحف والرواية: حفص، ١٤٠٥","bad":[]} strip: 
+54:11 ok   hafs no words at the foot clean
+54:12 hafs sheet هامش الصفحة
+54:12 ok   hafs sheet without it 
+54:13 hafs margin هامش الصفحة إغلاق وفي الصفحة من القواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا … قواعد العامة السكت قبل الهمز، وجه آخر: بالسكت. «الكامل» ص ٨ مِّنۡ ءَالِ، وَإِذۡ ءَاتَيۡنَا
+54:13 ok   hafs margin opens, without it 
+54:13 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2105:195)\n    at async enginePull (<anonymous>:2110:13)\n    at async autoModel0 (<anonymous>:2564:206)\n    at async autoModel (<anonymous>:2559:34)"]
+54:13 ALL OK
