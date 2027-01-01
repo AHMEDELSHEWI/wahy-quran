@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+42:37 duri_abi_amr 8 3000 ["duri_abi_amr-t","duri_abi_amr-t",[false,"","flex","الهامش مُوسَى وبالتقليل وقفًا الكامل ص ٨، ومعه ٢ ‹"],"ui2 imm calm vecv",[]]
+42:40 duri_abi_amr 8 3000 ["duri_abi_amr-t","duri_abi_amr-t",[false,"","flex","الهامش مُوسَى وبالتقليل وقفًا الكامل ص ٨، ومعه ٢ ‹"],"ui2 imm calm vecv",[]]
+42:44 warsh 8 3000 ["warsh-t1","warsh-t1",[false,"1","none","الهامشمُوسَى وبالتقليل وقفًاالكامل ص ٨ ‹"],"ui2 imm calm vecv",["jdW"]]
+42:47 warsh 8 3000 ["warsh-t1","warsh-t1",[false,"1","none","الهامشمُوسَى وبالتقليل وقفًاالكامل ص ٨ ‹"],"ui2 imm calm vecv",["jdW"]]
+42:51 ibn_dhakwan 8 3000 ["ibn_dhakwan","ibn_dhakwan",null,"ui2 imm calm vecv",["jdW"]]
+42:54 ibn_dhakwan 8 3000 ["ibn_dhakwan","ibn_dhakwan",null,"ui2 imm calm vecv",["jdW"]]
+42:58 ibn_dhakwan 22 3000 ["ibn_dhakwan","ibn_dhakwan",null,"ui2 imm calm vecv",["jdW"]]
+43:01 ibn_dhakwan 22 3000 ["ibn_dhakwan","ibn_dhakwan",null,"ui2 imm calm vecv",["jdW"]]
+43:01 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2165:195)\n    at async enginePull (<anonymous>:2170:13)\n    at async autoModel0 (<anonymous>:2625:206)\n    at async autoModel (<anonymous>:2620:34)"]
+43:01 ALL OK
