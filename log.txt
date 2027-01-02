@@ -1,0 +1,40 @@
+######## on 1s
+ERR on Error: ReferenceError: __x is not defined
+    at <anonymous>:1:19
+    at <anonymous>:1:59 in __x("(pageOf(idx['7:150']))")
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fahs/nat/cdp.js:17:187)
+    at async open (/home/runner/work/wahy-quran/wahy-quran/fahs/scenes.js:3:31)
+    at async Object.on (/home/runner/work/wahy-quran/wahy-quran/fahs/scenes.js:4:84)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/w6.js:16:101
+######## stop 1s
+ERR stop Error: TypeError: Cannot read properties of null (reading 'pages')
+    at pageOf (<anonymous>:2271:72)
+    at eval (eval at window.__x (:946:15), <anonymous>:1:2)
+    at window.__x (<anonymous>:946:15)
+    at <anonymous>:1:27
+    at <anonymous>:1:59 in __x("(pageOf(idx['7:150']))")
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fahs/nat/cdp.js:17:187)
+    at async open (/home/runner/work/wahy-quran/wahy-quran/fahs/scenes.js:3:31)
+    at async Object.stop (/home/runner/work/wahy-quran/wahy-quran/fahs/scenes.js:4:84)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/w6.js:16:1
+######## mend0 2s
+mend0 {"wordEnds":48.8,"tone":[],"fath":[],"rate":0.07732234777507696}
+stopped in 9.5
+mend0 errors {"7:150":[]}
+mend0 tries none
+######## mend6 98s
+mend6 {"wordEnds":125.8,"tone":[],"fath":[],"rate":0.07749848642280963}
+stopped in 9.2
+mend6 errors {"7:150":[]}
+mend6 tries none
+######## right 176s
+right {"wordEnds":0,"tone":[],"fath":[],"rate":0.07780898229389878}
+stopped in 10.2
+right errors {"7:150":[]}
+right tries none
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2193:195)
+    at async enginePull (<anonymous>:2198:13)
+    at async autoModel0 (<anonymous>:2653:206)
+    at async autoModel (<anonymous>:2648:34)
+END 262s
