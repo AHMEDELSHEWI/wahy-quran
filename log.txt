@@ -1,0 +1,10 @@
+ready 3
+ok   nothing of it loaded at opening 
+ok   3:87:taf:134 opened after 3132 "⁨تفسير التحرير والتنوير⁩: From ayah 87 to ayah 89\nPage 304\nRefers to:\nAl-Baqarah 161\nal-Baqarah 161\nClose\nPage 73\nBack to Aal Imran 87\nتفسير التحرير والتنوير، ابن عاشور، الدار التونسية للنشر."
+ok   3:87:taf:134 {"names":58,"h":372,"over":[]}
+ok   12:4:tad {"names":9,"h":395,"over":[]}
+ok   2:106:asb {"names":5,"h":339,"over":[]}
+ok   2:2:wqf {"names":2,"h":101,"over":[]}
+FAIL 2:183:ahk {"names":4,"h":113,"over":[":",":"]}
+errors: none
+FAILED: 1
