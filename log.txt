@@ -1,0 +1,2 @@
+tesseract 5.5.0
+pages 100 none [240] marks 429
