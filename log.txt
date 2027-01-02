@@ -1,0 +1,2 @@
+tesseract 5.5.0
+249 none [] rules 322
