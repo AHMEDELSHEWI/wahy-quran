@@ -1,0 +1,20 @@
+######## next150 1s
+next150 heard  <0.5> يَجُررُهُۥۥءِلَي <3.0> ه <4.2> قَاالَبڇنَءُممم <6.3> مِءِننن <7.5> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُ <12.6> قَاالَرَببِغفِرلِۦۦوَلِءَخِۦۦوَءَدڇخِلنَاافِۦۦرَحمَتِك <19.6> وَءَںں <20.9> ںتَءَرحَمُررَااحِمِۦۦن
+next150 {"wordEnds":50.9,"tone":[25],"fath":["PIECE 25.2 194ms","gone 29.92 w24"],"rate":0.07003135080087258}
+stopped in 1.2
+next150 told []
+next150 errors {"7:150":["y w2 tahrir >","y w20 tahrir >","r w24 haraka ممممَ>ممممِ"],"7:151":[],"7:152":[]}
+next150 tries [[0,"1.41","قُممممِك"]]
+######## on 95s
+on heard  <0.5> يَجُررُهُۥۥءِلَي <3.0> ه <4.2> قَاالَبڇنَءُممم <6.3> مِءِننن <7.5> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُ
+on {"wordEnds":122.6,"tone":[],"fath":[],"rate":0.08097372889489192}
+stopped in 2.9
+on told []
+on errors {"7:150":["y w2 tahrir >","y w20 tahrir >","r w24 haraka ممممَ>ممممِ"]}
+on tries [[0,"1.42","قُممممِء"]]
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2201:195)
+    at async enginePull (<anonymous>:2206:13)
+    at async autoModel0 (<anonymous>:2680:206)
+    at async autoModel (<anonymous>:2675:34)
+END 156s
