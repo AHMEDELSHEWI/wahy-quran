@@ -1,0 +1,3 @@
+tesseract 5.5.0
+asked again 0
+pages 76 missing [33] numbers 516 pages with none 0
