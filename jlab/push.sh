@@ -1,0 +1,3 @@
+#!/bin/bash
+# push.sh "new_384_785 upA_384_785 scan_1 app-34"
+set -e; cd /home/claude/wahy-quran; BASE=${BASE:-$(git rev-parse origin/main)}; export GIT_INDEX_FILE=/tmp/jl.idx; rm -f $GIT_INDEX_FILE; git read-tree HEAD; rm -rf jlab; cp -r /home/claude/jl/lab jlab; python3 /home/claude/jl/lab/wf.py $BASE "$1" > .github/workflows/mujalladan-lab.yml; git add -A musahhih jlab .github; T=$(git write-tree); X=$(echo "two volumes lab" | git -c user.name=Claude -c user.email=noreply@anthropic.com commit-tree $T -p HEAD); cp .github/workflows/mujalladan-lab.yml /tmp/jl.yml; rm -rf jlab .github/workflows/mujalladan-lab.yml; unset GIT_INDEX_FILE; git push -qf origin $X:refs/heads/lab-mujalladan; echo $X > /tmp/jl.sha; echo "$1" > /tmp/jl.jobs; echo pushed $X
