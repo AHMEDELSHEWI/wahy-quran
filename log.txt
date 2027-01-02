@@ -1,0 +1,24 @@
+tesseract 5.5.0
+/home/runner/work/wahy-quran/wahy-quran/rblab/spd.py:9: SyntaxWarning: "\|" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\|"? A raw string is also an option.
+  os.system('pdfinfo /tmp/k.pdf | grep -i "pages\|size"; pdfimages -list -f 300 -l 302 /tmp/k.pdf')
+jp2 r0 4.7 0 200 2054541 https://ia801809.us.archive.org/view_archive.php?archive=/24/items/quran-10ashr/%D9%85%D8%B5%D8%AD%D9%81_%D8%AA%D9%88%D8%AC%D9%8A%D9%87_%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA_%D9
+jp2 r0 13.0 0 200 2233204 https://ia801809.us.archive.org/view_archive.php?archive=/24/items/quran-10ashr/%D9%85%D8%B5%D8%AD%D9%81_%D8%AA%D9%88%D8%AC%D9%8A%D9%87_%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA_%D9
+jp2 raw 3.6 0 200 851147 https://ia801809.us.archive.org/view_archive.php?archive=/24/items/quran-10ashr/%D9%85%D8%B5%D8%AD%D9%81_%D8%AA%D9%88%D8%AC%D9%8A%D9%87_%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA_%D9%
+pdf 80.2 0 200 143418448 https://dn720709.ca.archive.org/0/items/quran-10ashr/%D9%85%D8%B5%D8%AD%D9%81_%D8%AA%D9%88%D8%AC%D9%8A%D9%87_%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA_%D9%88%D9%83%D8%B4%D9%81_%D8
+Syntax Warning: Invalid number of bits reading page offset hints table
+Pages:           702
+Page size:       488.16 x 658.92 pts
+File size:       143418448 bytes
+Syntax Warning: Invalid number of bits reading page offset hints table
+page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio
+--------------------------------------------------------------------------------------------
+ 300     0 image    1356  1830  rgb     3   8  jpx    no      1492  0   200   200  130K 1.8%
+ 300     1 image     678   915  rgb     3   8  jpx    yes     1493  0   100   100 3531B 0.2%
+ 300     2 mask     3390  4576  -       1   1  jbig2  no      1493  0   500   500 70.2K 3.7%
+ 301     3 image    1356  1830  rgb     3   8  jpx    no      1497  0   200   200  117K 1.6%
+ 301     4 image     678   915  rgb     3   8  jpx    yes     1498  0   100   100 3567B 0.2%
+ 301     5 mask     3390  4576  -       1   1  jbig2  no      1498  0   500   500 66.8K 3.5%
+ 302     6 image    1356  1830  rgb     3   8  jpx    no      1502  0   200   200  119K 1.6%
+ 302     7 image     678   915  rgb     3   8  jpx    yes     1503  0   100   100 3626B 0.2%
+ 302     8 mask     3390  4576  -       1   1  jbig2  no      1503  0   500   500 66.2K 3.5%
+zip head 150.0 28 200 372850440 https://dn720709.ca.archive.org/0/items/quran-10ashr/%D9%85%D8%B5%D8%AD%D9%81_%D8%AA%D9%88%D8%AC%D9%8A%D9%87_%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA_%D9%88%D9%83%D8%B4%D9%81_%D8
