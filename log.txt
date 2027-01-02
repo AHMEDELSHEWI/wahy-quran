@@ -1,0 +1,20 @@
+11s   ok   only his books and the encyclopedia are listed ["own:by-mawsua1|موسوعة المتشابهات لتسهيل حفظ الآيات، المجلدان الأول والثاني"]
+11s   ok   one line for both volumes 
+11s   ok   no group «من ملفك» ["الشاطبية وكتب القراءات › الشروح والأصول","كتب الدكتور ياسر محمد مرسي بيومي"]
+11s   ok   public books stand 
+11s   ok   «ملفات كتبي» is nowhere in the page 
+12s   FAIL the row has four icons of one width, one line [["نزِّل كل شيء: الكتب والمصاحف والتلاوات",183,18,164],["المكتبة الوقفية",183,539,164]]
+12s   FAIL settings on one screen [638,631,false]
+13s   ok   library on one screen [569,569,true]
+13s   ok   his group on one screen [370,370,true]
+15s   ok   the Huffaz with no file offers to choose {"dm":"","pg":"","say":"","mr":"","hz":"سورة التوبة، صفحة ٢٠٠","mb":""}
+16s   ok   no book of a file at the ayah 
+23s   FAIL English 
+27s   ok   the encyclopedia asks for its file ["موسوعة المتشابهات لتسهيل حفظ الآيات، المجلدان الأول والثاني",{"dm":"موسوعة المتشابهات لتسهيل حفظ الآيات، المجلدان الأول والثاني","pg":"","say":"اختر ملف الكتاب من جهازك","mr":"","hz":"","mb":""}]
+33s   ok   chosen: it opens by itself {"dm":"موسوعة المتشابهات، المجلد الأول","pg":"صفحة ١ من ١١٢٦","say":"","mr":"","hz":"","mb":""}
+33s   ok   both volumes listed, the one line gone ["own:by-mawsua1|موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الأول","own:by-mawsua2|موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الثاني"]
+36s   ok   volume 2 at its own beginning ["موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الثاني",{"dm":"موسوعة المتشابهات، المجلد الثاني","pg":"صفحة ٦٤٠ من ١١٢٦","say":"","mr":"","hz":"","mb":""}]
+40s   ok   with no connection ["موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الأول",{"dm":"موسوعة المتشابهات، المجلد الأول","pg":"صفحة ١ من ١١٢٦","say":"","mr":"","hz":"","mb":""}]
+40s   ok   no faults in the page []
+40s err 
+40s FAILED 3
