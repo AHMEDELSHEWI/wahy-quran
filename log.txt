@@ -1,0 +1,2 @@
+tesseract 5.5.0
+pages 602 missing [33, 34]
