@@ -1,0 +1,5 @@
+altafser-wa-albian-turaifi 1من5 - عبدالعزيز الطريفي.pdf + 2من5 - عبدالعزيز الطريفي.pdf [[578,1090],["known",0,"seen0 0.90",14757],["unknown",0,"seen0 0.90",36369]]
+BEDIUETTEFSR02IbnQajjimElDewzijje  Ibn Qajjim el-Džewzijje.pdf +  Ibn Qajjim el-Džewzijje.pdf [[465,943],["known",0,"seen0 1.00",3381],["unknown",0,"seen0 1.00",3585]]
+quran-tafsir-baghawi-pdf tafsir-baghawi-01.pdf + tafsir-baghawi-02.pdf [[360,676],["known",0,"seen0 0.87",4570],["unknown",0,"seen0 0.87",8987]]
+quran-tafsir-qurtubi-pdf tafsir-qurtubi-01.pdf + tafsir-qurtubi-02.pdf [[494,1004],["known",0,"seen0 0.90",2401],["unknown",0,"seen0 0.90",3078]]
+hm3986 001.pdf + 002.pdf [[531,1011],["known",0,"seen0 0.77",4903],["unknown",0,"seen0 0.77",9224]]
