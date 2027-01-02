@@ -1,0 +1,10 @@
+ready 35
+ok   nothing of it loaded at opening 
+ok   7:115:mut:m12 opened after 1890 "مصحف متشابه الآيات: الآية ١١٥\nصفحة ١٦٤\nمصحف متشابه الآيات، دار غار حراء."
+ok   7:115:mut:m12 {"names":3,"h":361,"over":[]}
+ok   2:255:taf:628 opened after 367 "التفسير الميسر، نخبة من العلماء، طبعة مجمع الملك فهد لطباعة المصحف الشريف، بهامش مصحف المدينة."
+ok   2:255:taf:628 {"names":68,"h":223,"over":[]}
+FAIL 9:60:qir opened after -1 
+ok   9:60:qir {"names":16,"h":324,"over":[]}
+errors: none
+FAILED: 1
