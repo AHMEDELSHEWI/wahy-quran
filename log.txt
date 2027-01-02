@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+46:05 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+46:06 ok   as the picture is ready 156
+46:06 as {"from":171,"to":171,"max":206,"label":"برواية ورش عن نافع من طريق الأصبهاني، قصر المنفصل","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+46:06 ok   as nothing cut []
+46:06 ok   as no line about Hafs 
+46:07 as text ﴿وَإِذْ نَتَقْنَا ٱلْجَبَلَ فَوْقَهُمْ كَا۬نَّهُۥ ظُلَّةٌ وَظَنُّوا۟ أَنَّهُۥ وَاقِعُۢ بِهِمْ خُذُوا۟ مَا ءَاتَيْنَٰكُم بِقُوَّةٍ وَٱذْكُرُوا۟ مَا فِيهِ لَعَلَّكُمْ تَتَّقُونَ﴾
+[الأعراف: ١٧١]
+برواية ورش عن نافع من طريق الأصبهاني، قصر المنفصل
+46:07 errors []
+46:07 ALL OK
