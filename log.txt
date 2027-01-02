@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+46:08 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+46:08 ok   qu the picture is ready 158
+46:08 qu {"from":6,"to":6,"max":7,"label":"برواية قنبل عن ابن كثير","note":"","tr":""} ["WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+46:08 ok   qu nothing cut []
+46:08 ok   qu no line about Hafs 
+46:09 qu text ﴿ٱهْدِنَا ٱلصِّۜرَٰطَ ٱلْمُسْتَقِيمَ﴾
+[الفاتحة: ٦]
+برواية قنبل عن ابن كثير
+46:09 errors []
+46:09 ALL OK
