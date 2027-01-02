@@ -1,0 +1,11 @@
+old kept after 3303 shell-v1097
+ok   new kept after 15 ["shell-v1097","shell-v1098"]
+ok   page kept 
+FAIL strip fits null
+ok   with the net 
+ok   Kuwait with the net 
+ok   opens without it 
+ok   names without the net [true,true]
+ok   Kuwait without the net [true,true]
+errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8098/musahhih/') with script ('http://127.0.0.1:8098/musahhih/sw.js'): An unknown error occurred when fetching the script.
+FAILED: 1
