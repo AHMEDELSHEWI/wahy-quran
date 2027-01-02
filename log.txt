@@ -1,0 +1,54 @@
+24s v1087 has 29 books of files listed, absent ones with them
+32s   ok   the new version came over the old one 
+32s   ok   only his books and the encyclopedia are listed ["own:sh-tashil|التسهيل لقراءات التنزيل من الشاطبية والدرة، لمحمد فهد خاروف","own:sh-ghamdi|متن الشاطبية، تحقيق علي الغامدي","own:by-takrar|المصحف المفسر لأسرار التكرار في القرآن","own:by-wujuh|تفسير الوجوه والنظائر في القرآن الكريم","own:by-1700|١٧٠٠ آية تفهم خطأ في القرآن، مع بيان المعنى والفهم الصحيح","own:by-mawsua1|موسوعة المتشابهات لتسهيل حفظ الآيات، المجلدان الأول والثاني","own:my-i|كتاب بعيد الموضوع"]
+32s   ok   one line for both volumes 
+32s   ok   no group «من ملفك» ["الشاطبية وكتب القراءات › الشروح والأصول","الشاطبية وكتب القراءات › المتون والجمع","كتب الدكتور ياسر محمد مرسي بيومي"]
+32s   ok   public books stand 
+32s   ok   «ملفات كتبي» is nowhere in the page 
+32s   ok   the row has four icons of one width, one line [["المكتبة الوقفية",270,472,84],["تلاوات دون إنترنت",182,472,84],["نزِّل كل شيء",95,472,84],["العمل دون إنترنت",7,472,84]]
+33s   ok   settings on one screen [611,611,true]
+33s   ok   library on one screen [569,569,true]
+34s   ok   his group on one screen [290,290,true]
+37s   ok   opens: own:by-takrar ["المصحف المفسر لأسرار التكرار في القرآن",{"dm":"","pg":"","say":"","mr":"المصحف المفسر لأسرار التكرار في القرآن صفحة ٥٠ من ٦٠٤","hz":"","mb":""}]
+39s   ok   opens: own:by-wujuh ["تفسير الوجوه والنظائر في القرآن الكريم",{"dm":"تفسير الوجوه والنظائر في القرآن الكريم","pg":"صفحة ١ من ٦١٠","say":"","mr":"","hz":"","mb":""}]
+41s   ok   opens: own:sh-ghamdi ["متن الشاطبية، تحقيق علي الغامدي",{"dm":"متن الشاطبية، تحقيق علي الغامدي","pg":"صفحة ١ من ٦١٠","say":"","mr":"","hz":"","mb":""}]
+43s   ok   opens: own:sh-tashil ["التسهيل لقراءات التنزيل من الشاطبية والدرة، لمحمد فهد خاروف",{"dm":"","pg":"","say":"","mr":"التسهيل لقراءات التنزيل من الشاطبية والدرة، لمحمد فهد خاروف صفحة ٥٠ من ٦٠٤","hz":"","mb":""}]
+46s   ok   opens: own:my-i ["كتاب بعيد الموضوع",{"dm":"كتاب بعيد الموضوع","pg":"صفحة ١ من ٦١٠","say":"","mr":"","hz":"","mb":""}]
+48s   ok   opens: own:by-1700 ["١٧٠٠ آية تفهم خطأ في القرآن، مع بيان المعنى والفهم الصحيح",{"dm":"١٧٠٠ آية تفهم خطأ في القرآن، مع بيان المعنى والفهم الصحيح","pg":"صفحة ١ من ٦١٠","say":"","mr":"","hz":"","mb":""}]
+50s   ok   ⋮ changes its file 
+53s   ok   one file, no page number for a book that has none متن الشاطبية غامدي / بلا ربط بصفحات المصحف / ورقة ٣ من ٦١٠ / السابقة / التالية / اختر ملفًا آخر / حذف من البرنامج
+53s   ok   on one screen 
+55s   ok   another file in its place: opens by itself {"dm":"متن الشاطبية، تحقيق علي الغامدي","pg":"صفحة ١ من ٣٠٠","say":"","mr":"","hz":"","mb":""}
+55s   ok   the old one went 
+59s   ok   ⋮ of the other kind: delete 
+59s   ok   asks a second press 
+60s   ok   deleted, window closed, not listed 
+66s   ok   its page number can be put right المصحف المفسر لأسرار التكرار / الصفحات ١ إلى ٦١٠ / رقم صفحة المصحف هنا: / ورقة ٣ من ٦١٠ / السابقة / التالية / تثبيت / اختر ملفًا آخر / حذف من البرنامج
+66s   ok   on one screen [585,585,true]
+68s after the change {
+  dm: '',
+  pg: '',
+  say: '',
+  mr: 'المصحف المفسر لأسرار التكرار في القرآن صفحة ٥٠ من ٦٠٤',
+  hz: '',
+  mb: ''
+} 2
+68s   ok   kept, and the book opens again at his page 
+72s   ok   deleted: windows closed, not listed {"dm":"","pg":"","say":"","mr":"","hz":"","mb":""}
+74s   ok   the Huffaz at his file {"dm":"","pg":"","say":"","mr":"مصحف الحفاظ صفحة ٧٠ من ٦٠٤","hz":"","mb":""}
+76s   ok   its file مصحف الحفاظ / الصفحات ١ إلى ٦١٠ / رقم صفحة المصحف هنا: / ورقة ٧٠ من ٦١٠ / السابقة / التالية / تثبيت / أضف ملفات / حذف من البرنامج
+80s   ok   two files, one after the other مصحف الحفاظ / الصفحات ١ إلى ٦١٠ / السابقة / التالية / الملف ٢ من ٢ / رقم صفحة المصحف هنا: / ورقة ٧٠ من ٦١٠ / السابقة / التالية / تثبيت / أضف ملفات / حذف من البرنامج
+80s   ok   on one screen [585,585,true]
+92s لم يعد ملف «الوجوه والنظائر» محفوظًا على جهازك. اختره من «القراءات والكتب» ليعود.
+92s   ok   a lost file is said, with where to choose it 
+94s   ok   it stays in the library, and its window asks for the file ["تفسير الوجوه والنظائر في القرآن الكريم",{"dm":"تفسير الوجوه والنظائر في القرآن الكريم","pg":"","say":"لم يعد ملف هذا الكتاب محفوظًا على جهازك. اختره مرة أخرى ليعود.\nاختر ملف الكتاب من جهازك","mr":"","hz":"","mb":""}]
+98s   ok   the same after opening again 
+102s   ok   chosen again: it is back ["تفسير الوجوه والنظائر في القرآن الكريم",{"dm":"تفسير الوجوه والنظائر في القرآن الكريم","pg":"صفحة ١ من ٢٠٠","say":"","mr":"","hz":"","mb":""}]
+104s   ok   the encyclopedia asks for its file ["موسوعة المتشابهات لتسهيل حفظ الآيات، المجلدان الأول والثاني",{"dm":"موسوعة المتشابهات لتسهيل حفظ الآيات، المجلدان الأول والثاني","pg":"صفحة ١ من ٢٠٠","say":"اختر ملف الكتاب من جهازك","mr":"","hz":"","mb":""}]
+111s   ok   chosen: it opens by itself {"dm":"موسوعة المتشابهات، المجلد الأول","pg":"صفحة ١ من ١١٢٦","say":"","mr":"","hz":"","mb":""}
+111s   ok   both volumes listed, the one line gone ["own:by-mawsua1|موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الأول","own:by-mawsua2|موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الثاني"]
+114s   ok   volume 2 at its own beginning ["موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الثاني",{"dm":"موسوعة المتشابهات، المجلد الثاني","pg":"صفحة ٦٤٠ من ١١٢٦","say":"","mr":"","hz":"","mb":""}]
+118s   ok   with no connection ["موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الأول",{"dm":"موسوعة المتشابهات، المجلد الأول","pg":"صفحة ١ من ١١٢٦","say":"","mr":"","hz":"","mb":""}]
+118s   ok   no faults in the page []
+118s err 
+118s FAILED 0
