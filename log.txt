@@ -1,0 +1,12 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+46:15 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+46:15 ok   ba the picture is ready 153
+46:15 ba {"from":266,"to":266,"max":285,"label":"برواية البزي عن ابن كثير","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+46:15 ok   ba nothing cut []
+46:15 ok   ba no line about Hafs 
+46:16 ba text ﴿يَٰأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ أَنفِقُوا۟ مِن طَيِّبَٰتِ مَا كَسَبْتُمُۥ وَمِمَّا أَخْرَجْنَا لَكُمُۥ مِنَ ٱلْأَرْضِۖ وَلَآ تَّيَمَّمُوا۟ ٱلْخَبِيثَ مِنْهُۥ تُنفِقُونَ وَلَسْتُمُۥ بِـَٔاخِذِيهِۦ إِلَّا أَن تُغْمِضُوا۟ فِيهِۦۚ وَٱعْلَمُوا۟ أَنَّ ٱللَّهَ غَنِيٌّ حَمِيدٌ﴾
+[البقرة: ٢٦٦]
+برواية البزي عن ابن كثير
+46:16 errors []
+46:16 ALL OK
