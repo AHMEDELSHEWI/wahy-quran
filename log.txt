@@ -1,0 +1,3 @@
+tb:33 4 ayat 907 audio 13747 took 662 bad 2 ERR 20:1 Error: الآية غير متاحة في هذا التسجيل
+    at aytAyah (<anonymous>:245:95)
+    at | POOR 0.43 26:1

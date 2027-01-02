@@ -1,0 +1,4 @@
+ERR 20:1 Error: الآية غير متاحة في هذا التسجيل
+    at aytAyah (<anonymous>:245:95)
+    at
+POOR 0.43 26:1
