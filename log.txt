@@ -1,0 +1,16 @@
+tesseract 5.5.0
+ok R009
+ok R001
+ok R013
+ok R021
+ok R005
+ok R017
+ok R037
+ok R025
+ok R029
+ok R041
+ok R053
+ok R045
+ok R049
+ok R057
+ok R033
