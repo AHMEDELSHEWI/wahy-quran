@@ -1,0 +1,13 @@
+######## right 1s
+right heard  <0.5> يَجُررُهُۥۥۥۥ <4.2> ءِلَييي <5.7> ه <7.1> قَاالَبڇنَءُممم <9.2> مَءِننن <10.7> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥۥيَقڇتُلُۥۥنَنِۦۦفَلَااتُشمِتبِيَ <18.5> يَقڇتُلُۥۥنَنِۦۦفَلَااتُشمِتبِيَلَعَدَا <23.7> اا <24.2> اء <25.4> فَلَااتُشمِتبِيَلَعدَا <29.1> ا <29.9> اااءَوَلَااتَجڇعَل <32.3> نِۦۦمَعَلقَومِظظَاالِمِۦۦۦۦ <36.3> ن
+right {"wordEnds":0,"tone":[],"fath":[],"rate":0.06413558119758359}
+stopped in 9.2
+right told []
+right errors {"7:150":[]}
+right tries []
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2201:195)
+    at async enginePull (<anonymous>:2206:13)
+    at async autoModel0 (<anonymous>:2680:206)
+    at async autoModel (<anonymous>:2675:34)
+END 107s
