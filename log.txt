@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+48:20 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+48:20 ok   wf the picture is ready 155
+48:21 wf {"from":5,"to":5,"max":285,"label":"برواية ورش عن نافع من طريق الأزرق، قصر البدل مع الفتح","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+48:21 ok   wf nothing cut []
+48:21 ok   wf no line about Hafs 
+48:21 wf text ﴿إِنَّ ٱلَّذِينَ كَفَرُوا۟ سَوَآءٌ عَلَيْهِمُۥٓ ءَآنذَرْتَهُمُۥٓ أَمْ لَمْ تُنذِرْهُمْ لَا يُومِنُونَ﴾
+[البقرة: ٥]
+برواية ورش عن نافع من طريق الأزرق، قصر البدل مع الفتح
+48:21 errors []
+48:21 ALL OK
