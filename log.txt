@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+45:58 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+45:58 ok   du the picture is ready 157
+45:59 du {"from":6,"to":6,"max":285,"label":"برواية الدوري عن أبي عمرو، توسط المنفصل","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+45:59 ok   du nothing cut []
+45:59 ok   du no line about Hafs 
+45:59 du text ﴿خَتَمَ ٱللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْۖ وَعَلَىٰٓ أَبْصٰ۪رِهِمْ غِشَٰوَةٌۖ وَلَهُمْ عَذَابٌ عَظِيمٌ﴾
+[البقرة: ٦]
+برواية الدوري عن أبي عمرو، توسط المنفصل
+45:59 errors []
+45:59 ALL OK
