@@ -1,0 +1,37 @@
+######## on 1s
+on heard  <0.5> يَجُررُهُۥۥۥۥ <3.0> ءِلَي <4.0> ه <5.2> قَاالَبڇنَءُممم <7.3> مِءِننن <8.5> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥ
+on {"wordEnds":48.5,"tone":[],"fath":[],"rate":0.06732168736948764}
+stopped in 8.6
+on told []
+on errors {"7:150":["r w24 haraka ممممَ>ممممِ"]}
+on tries [[0,"1.41","ءقُممممِء"]]
+######## mend0 91s
+mend0 heard  <0.5> يَجُررُهُۥۥۥۥ <3.0> ءِلَي <4.0> ه <5.2> قَاالَبڇنَءُممم <7.3> مِءُممم <8.5> مَءِننن <9.7> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥۥ
+mend0 {"wordEnds":120.5,"tone":[13.7],"fath":["PIECE 15.19 1453ms","right 15.19 late 2149 over 1 w34","sound 15.25","said 16.26"],"rate":0.06731126526507746}
+stopped in 8.8
+mend0 told [[122.1,"7:150","w24","haraka","ممممَ>ممممِ","MEND",false,"173ms",[1.0788000000000002,2.325]],[133.4,"7:150","w34","letter","وَ>فَ","",true,"816ms",[3.24,4.0608]]]
+mend0 errors {"7:150":["r w34 letter وَ>فَ early"]}
+mend0 tries [[0,"1.41","ءقُممممِء"]]
+######## mend6 164s
+mend6 heard  <0.5> يَجُررُهُۥۥۥۥ <3.0> ءِلَي <4.0> ه <5.2> قَاالَبڇنَءُممم <7.3> مِء <8.1> بَنَءُممم <9.5> مَءِننن <10.6> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥ
+mend6 {"wordEnds":193.9,"tone":[14.9],"fath":["PIECE 14.88 2ms","right 14.96 late 857 over 1 w34","sound 14.96","said 15.98"],"rate":0.06753572773117525}
+stopped in 8.2
+mend6 told [[196.3,"7:150","w24","haraka","ممممَ>ممممِ","MEND",false,"175ms",[1.0788000000000002,2.3064]],[207.9,"7:150","w34","letter","وَ>فَ","",true,"847ms",[3.2616,4.2552]]]
+mend6 errors {"7:150":["r w24 haraka ممممَ>ممممِ early mended","r w34 letter وَ>فَ early"]}
+mend6 tries [[0,"1.30","كُممممِ"],[1,"1.23","قُممممَء"]]
+######## stop 238s
+stop heard  <0.5> يَجُررُهُۥۥۥۥ <3.0> ءِلَي <4.0> ه <5.2> قَاالَبڇنَءُممم <7.3> مِ <10.5> ءِننن <11.5> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥ
+stop {"wordEnds":267.9,"tone":[15.8],"fath":["PIECE 15.8 5ms","right 15.85 late 864 over 1 w34","sound 15.85","said 16.85"],"rate":0.058281346050442814}
+stopped in 15.5
+stop told [[282.8,"7:150","w34","letter","وَ>فَ","",true,"851ms",[3.24,4.233600000000001]]]
+stop errors {"7:150":["r w24 haraka ممممَ>ممممِ","y w25 letter ءِ>ءءِ","r w34 letter وَ>فَ early","y w34 delete وَ>"]}
+stop tries [[0,"1.30","كُممممِ"],[1,"1.23","قُممممَء"],[0,"1.30","كُممممِ"]]
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2200:195)
+    at async enginePull (<anonymous>:2205:13)
+    at async autoModel0 (<anonymous>:2679:206)
+    at async autoModel (<anonymous>:2674:34)
+EXC TypeError: Cannot read properties of null (reading '0')
+    at mk (eval at window.__x (:951:15), <anonymous>:7:241)
+    at async Object.say (eval at window.__x (:951:15), <anonymous>:8:36) @:6:240
+END 313s
