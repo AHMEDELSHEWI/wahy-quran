@@ -1,0 +1,22 @@
+name: lughat-lab
+on: { push: { branches: [ lab-lughat ] } }
+permissions: { contents: write }
+concurrency: { group: lughat-lab, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { j: [ { n: 2of6-360x640-r, c: "node lab/row.js 2of6 360x640" }, { n: 1of3-384x785-r, c: "node lab/row.js 1of3 384x785" }, { n: en-net, c: "node lab/net.js en" } ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk > /dev/null 2>&1 || echo "no fonts"
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          mkdir -p out /tmp/old; git fetch -q --depth 1 origin 4596791543a6f8c3c6245565080cb4537c847908 && git archive FETCH_HEAD musahhih | tar x -C /tmp/old
+          timeout 700 bash -c "$C" > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; cat out/log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o && cp -r out/. /tmp/o/ && cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "lughat-lab results" && git push -qf "$TO" HEAD:refs/heads/lab-lughat-${{ matrix.j.n }}
