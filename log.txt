@@ -1,0 +1,17 @@
+raqm True
+f/book 1114 leaves 298809691
+1s size 298809691
+6s   ok   no file: nothing is shown {"n":0,"t":3076}
+9s chosen 1721 [ [ 'own:by-mawsua1', 'own:by-mawsua2', 634, 1114 ] ]
+11s the first time of all (the shift is looked for) { n: 1, t: 1850 } want 1
+11s   ok   the shift is found by itself {"k":"mydyri1il0j34","off":[[300,15]]}
+15s ayat 10 right 10 missed [] extra [] ms 386 512
+15s   ok   none has another ayah's part ""
+15s   ok   most are there 10
+29s   ok   an ayah it says nothing of shows nothing 0
+30s   ok   stands inside the panel [354,349,true,true,"موسوعة المتشابهات"]
+31s   ok   a touch opens the whole page ["28:82",395,"صفحة ٤١٠ من ١١١٤"]
+32s   ok   closing it gives the ayah back ""
+52s   ok   with no connection, after a new start {"n":1,"t":1106}
+52s   FAIL no faults ["EXC TypeError: Failed to update a ServiceWorker for scope ('http://localhost:8123/wahy-quran/musahhih/') with script ('http://localhost:8123/wahy-quran/musahhih/sw.js'): An unknown error occurred when fetching the script. @:0:0"]
+52s FAILED 1
