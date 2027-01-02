@@ -1,0 +1,120 @@
+tesseract 5.5.0
+total 12324
+drwxr-xr-x  3 runner runner     4096 Jan  2 04:48 .
+drwxr-xr-x 22 runner runner     4096 Jan  2 04:48 ..
+-rw-r--r--  1 runner runner 12603724 Jan  2 04:48 ara.traineddata
+drwxr-xr-x  2 runner runner     4096 Jan  2 04:48 configs
+Estimating resolution as 463
+Detected 399 diacritics
+
+real	0m1.805s
+user	0m4.525s
+sys	0m0.108s
+Estimating resolution as 463
+Detected 391 diacritics
+
+real	0m1.707s
+user	0m4.246s
+sys	0m0.111s
+Estimating resolution as 463
+Detected 391 diacritics
+
+real	0m2.165s
+user	0m6.353s
+sys	0m0.172s
+Estimating resolution as 463
+Detected 399 diacritics
+
+real	0m2.319s
+user	0m6.383s
+sys	0m0.172s
+Estimating resolution as 463
+Detected 399 diacritics
+
+real	0m2.318s
+user	0m6.565s
+sys	0m0.120s
+Estimating resolution as 463
+Detected 391 diacritics
+
+real	0m2.356s
+user	0m6.574s
+sys	0m0.147s
+Estimating resolution as 463
+Detected 391 diacritics
+
+real	0m2.968s
+user	0m9.527s
+sys	0m0.177s
+Error opening data file best/osd.traineddata
+Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory.
+Failed loading language 'osd'
+Tesseract couldn't load any languages!
+Warning: Auto orientation and script detection requested, but osd language failed to load
+Estimating resolution as 463
+Detected 399 diacritics
+
+real	0m3.109s
+user	0m9.882s
+sys	0m0.185s
+Estimating resolution as 448
+Detected 752 diacritics
+
+real	0m2.971s
+user	0m8.606s
+sys	0m0.185s
+Estimating resolution as 448
+Detected 825 diacritics
+
+real	0m3.084s
+user	0m8.949s
+sys	0m0.177s
+Estimating resolution as 448
+Detected 825 diacritics
+
+real	0m3.010s
+user	0m9.266s
+sys	0m0.217s
+Estimating resolution as 448
+Detected 752 diacritics
+Image too small to scale!! (2x48 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x48 vs min width of 3)
+Line cannot be recognized!!
+
+real	0m3.349s
+user	0m9.841s
+sys	0m0.237s
+Estimating resolution as 448
+Detected 752 diacritics
+
+real	0m5.421s
+user	0m17.061s
+sys	0m0.239s
+Estimating resolution as 448
+Detected 825 diacritics
+
+real	0m4.259s
+user	0m13.913s
+sys	0m0.237s
+Estimating resolution as 448
+Detected 825 diacritics
+
+real	0m4.228s
+user	0m14.049s
+sys	0m0.269s
+Error opening data file best/osd.traineddata
+Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory.
+Failed loading language 'osd'
+Tesseract couldn't load any languages!
+Warning: Auto orientation and script detection requested, but osd language failed to load
+Estimating resolution as 448
+Detected 752 diacritics
+Image too small to scale!! (2x48 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x48 vs min width of 3)
+Line cannot be recognized!!
+
+real	0m4.404s
+user	0m14.583s
+sys	0m0.267s
