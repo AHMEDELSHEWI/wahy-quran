@@ -1,0 +1,23 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+02:29 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+02:29 ok   hafs the picture is ready 159
+02:29 hafs {"from":67,"to":67,"max":120,"label":"","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+02:29 ok   hafs nothing cut []
+02:29 ok   hafs no line about Hafs 
+02:30 hafs text ﴿يَـٰٓأَيُّهَا ٱلرَّسُولُ بَلِّغْ مَآ أُنزِلَ إِلَيْكَ مِن رَّبِّكَۖ وَإِن لَّمْ تَفْعَلْ فَمَا بَلَّغْتَ رِسَالَتَهُۥۚ وَٱللَّهُ يَعْصِمُكَ مِنَ ٱلنَّاسِۗ إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلْكَـٰفِرِينَ﴾
+[المائدة: ٦٧]
+02:30 ok   hafs translation is off 
+02:31 ok   hafs translation came 
+02:32 ok   hafs nothing cut with it []
+02:32 en 1
+02:33 ur 2
+02:33 zh 1
+02:33 fa 1
+02:34 th 1
+02:34 bn 1
+02:34 long 2
+02:35 ok   hafs off again at the next share 
+02:35 no translation for []
+02:35 errors []
+02:35 ALL OK
