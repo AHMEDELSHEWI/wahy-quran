@@ -44,7 +44,7 @@
       name:w=>'قصر المنفصل من '+(w==='r'?'روضة المعدَّل':'المصباح'),way:()=>WJ('hafs').munfasil==='qasr_rawda'?'r':'m'},
     // the Complex's own texts of al-Duri, al-Susi, al-Bazzi and Qunbul, which are written in the marks of the 1405 page already
     duri_abi_amr:two('الدوري عن أبي عمرو','duri_abi_amr','t','الأحمر: ما خالف حفصًا سوى المد'),
-    susi:two('السوسي عن أبي عمرو','susi','q','الأحمر: ما خالف حفصًا سوى المد'),
+    susi:{...two('السوسي عن أبي عمرو','susi','q','الأحمر: ما خالف حفصًا سوى المد'),data:v=>'data/riw1405/susi-'+v+'.json?v=9'},
     bazzi:{...one('البزي عن ابن كثير','bazzi'),data:'data/riw1405/bazzi.json?v=10'}, qunbul:one('قنبل عن ابن كثير','qunbul'),
     // the rawis who have no text of the Complex: their readings word by word (quran-corrector/jam), in the forms its other texts have; numbered as Hafs, as their prints are
     hisham:{...two('هشام عن ابن عامر','hisham','t','الأحمر: ما خالف حفصًا سوى المد'),about:KI}, ibn_dhakwan:{...one('ابن ذكوان عن ابن عامر','ibn_dhakwan'),about:KI},
@@ -75,12 +75,13 @@
           else { const em=FS/K0, x0=e.x[0]*em, x1=e.x[1]*em, q={C:[],B:[],d:'',b:[GL,e.y[0]*em,GL+x1-x0,e.y[1]*em]}; font=true; row.push({g,q,adv:x1-x0+GL+GR,ch:1,txt:e.k||e.t,o:e.o,x0,sx:1,c:col}); }
           if(e&&e.drop||w&&X[key]===1) drop=key;
           const sg=e&&e.sign||w&&Array.isArray(X[key])&&X[key]; if(sg){ const q=await lend(sg[0],sg[1]); row.push({g:[0,'s',...g.slice(2)],q,adv:q.adv,c:e&&e.sign?col:'#000'}); }
-          if(w&&E[key]){ const q=await lend(E[key][0],E[key][1]); row.push({g:[0,'n',g[2],g[3],'+'],q,adv:q.adv}); } }
+          if(w&&E[key]){ const q=await lend(E[key][0],E[key][1]); row.push({g:[0,'n',g[2],g[3],'+'],q,adv:q.adv}); drop=key; } }
+        for(const r of row) r.n=r.adv;   // its width by itself, before the line is filled: what the share picture writes it with
         const ws=row.filter(r=>r.g[1]!=='s'), n=Math.max(1,ws.length-1), sum=()=>row.reduce((s,r)=>s+r.adv,0); let all=1, per=(old-sum())/n; const lim=-0.6/K0;
         if(per<lim){ const F=row.filter(r=>r.txt), tw=F.reduce((s,r)=>s+r.adv,0), f=tw?Math.max(0.93,1-(lim-per)*n/tw):1; for(const r of F){ r.adv*=f; r.sx=f; } per=(old-sum())/n;   // too long: the font's word a little narrower,
           if(per<lim){ all=(old-lim*n)/sum(); per=lim; } }                                                                                                                       // then the whole line, evenly
         let c=0; L.push(row.map(r=>{ const s=r.g[1]!=='s'&&c<n?(c++,per):0, w=r.adv*all+s, q=r.q, kx=all*(r.sx||1);
-          const z={adv:w,b:q.b,C:q.C,B:q.B,d:q.d}; const num=r.g[1]==='n';
+          const z={adv:w,n:r.n,b:q.b,C:q.C,B:q.B,d:q.d}; if(r.txt) z.tx={t:r.txt,o:r.o,x0:r.x0}; const num=r.g[1]==='n';
           if(r.txt) z.draw=(x,y,k,a)=>{ const f=at(a,'fill',r.c), op=at(a,'opacity',''), sw=at(a,'stroke','')?1.1:0; return '<text transform="translate('+(x+s*k+(GL-r.x0)*kx*k).toFixed(2)+' '+y.toFixed(2)+')'+(kx!==1?' scale('+kx.toFixed(4)+' 1)':'')+'" direction="rtl" text-anchor="start" xml:lang="ar" style="font-family:\''+fam+'\'" font-size="'+(FS*k/K0).toFixed(2)+'" fill="'+f+'"'+(op?' opacity="'+op+'"':'')+' stroke="'+f+'" stroke-width="'+(SW*k/K0+sw).toFixed(2)+'" stroke-linejoin="round">'+r.txt+'</text>'+(r.o?over(r.o,(x+s*k+(GL-r.x0)*kx*k),y,kx,FS*k/K0,f,op,fam):''); };
           else if(num) z.shift=s; else if(s||all!==1||r.c) z.draw=(x,y,k,a)=>path(q.d,x+s*k,y,k*all,k,r.c,a);
           return [put(z),...r.g.slice(1)]; })); }
@@ -130,7 +131,14 @@
     return '<svg aria-hidden="true" style="font-family:\''+fam+'\';width:'+W.toFixed(2)+'em;height:1em;overflow:visible;vertical-align:baseline;fill:currentColor">'+T(e.k||e.t,W,1,1)+e.o.map(([t,dx,dy,s])=>T(t,W+dx,1+dy,s)).join('')+'</svg>'; };
   const SAKT='578,33';   // the small sin over «مَنۡۜ رَاقٖ», which Khalaf's page puts on every word he stops at
   R.say=(s,a,w)=>{ const D=dat(), key=s+':'+a+':'+w, e=D&&D.words[key], X=D&&D.X&&D.X[key]; const sk=Array.isArray(X)&&String(X)===SAKT?'\u06DC':''; if(!e) return sk?{add:sk,red:false}:null; if(e.gone) return {gone:1}; const fam=e.g?'KFGQPC Local':LIST[k().split('-')[0]].family, t=e.t||e.g&&(GT[e.g[0]]||{})[e.g[1]]; if(!t) return {none:1};
-    return {t:t+sk,fam,html:e.o?laid(e,fam):'',red:e.red!==0}; };
+    return {t:t+sk,fam,html:e.o?laid(e,fam):'',o:e.o,k:e.k,red:e.red!==0}; };
+  /* for the share window (share.js), which writes the ayat in the rawi and the wajh that are open. R.key(): the mushaf of his choice, '' where it is Hafs's own page.
+     R.ends(s,n): where the ayat of surah s (n of them in Hafs's count) end in this rawi's count, [ayah, word] in Hafs's addresses; null where he counts as Hafs.
+     R.sign(s,a,w): the stop signs of a word that differ here: {drop: the first sign of Hafs's page goes, add: 'page,glyph' of one that comes}.  PEN: how a word of z.tx is drawn, in ems of 4096 of the page's units (z.tx.x0 is in those units) */
+  R.key=()=>k(); R.fam=()=>LIST[k().split('-')[0]].family; R.PEN={fs:FS/K0/4096,sw:SW/K0/4096,gl:GL/4096};
+  R.ends=(s,n)=>{ const D=dat(); if(!D||!D.N||!Object.keys(D.N).length) return null; const L=D.endL||(D.endL={}); if(L[s]) return L[s]; const E={}, o=[]; for(const x in D.E||{}){ const q=x.split(':').map(Number); if(q[0]===s) (E[q[1]]=E[q[1]]||[]).push(q[2]); }
+    for(let a=1;a<=n;a++){ for(const w of (E[a]||[]).sort((x,y)=>x-y)) o.push([a,w]); if(D.N[s+':'+a]!==0) o.push([a,1e4]); } return L[s]=o; };
+  R.sign=(s,a,w)=>{ const D=dat(), key=s+':'+a+':'+w, e=D&&D.words[key], X=D&&D.X&&D.X[key], g=Array.isArray(X)&&String(X)!==SAKT?X:e&&e.sign; return {drop:X===1||!!(e&&e.drop)||!!(D&&D.E&&D.E[key]),add:g?String(g):''}; };
   R.end=(s,a,w,last)=>{ const D=dat(), E=D&&D.E||{}, N=D&&D.N||{}; if(!D||!D.N||!Object.keys(N).length) return last?a:0; const key=s+':'+a; if(!E[key+':'+w]&&!(last&&N[key]!==0)) return 0;
     let L=D.ends||(D.ends={}); if(!L[s]){ L[s]=[]; for(const x in E){ const q=x.split(':'); if(+q[0]===s) L[s].push([+q[1],+q[2],1]); } for(const x in N) if(N[x]===0){ const q=x.split(':'); if(+q[0]===s) L[s].push([+q[1],1e4,-1]); } }
     let n=a; const here=E[key+':'+w]?w:1e4; if(here<1e4) n--; for(const [b,v,d] of L[s]) if(b<a||b===a&&v<=here&&d>0) n+=d; return here<1e4?n:n; };

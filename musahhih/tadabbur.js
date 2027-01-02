@@ -244,7 +244,7 @@ window.Tadabbur = (() => {
     d.querySelector('.bd').refit = Adawat.pager(d, r, out, ([k, x]) => { const a = I[k]; return '<div role="button" class="pl" data-k="' + k + '" data-fid="' + esc(x.id) + '"><span>' + esc(x.t.length > 140 ? x.t.slice(0, 140).replace(/\s+\S*$/, '') + '…' : x.t) + '</span><span class="small">' + (a ? esc(name(a.s) + ' ' + AR(num(a))) : k) + '</span></div>'; }); }
   async function shareCard(x, a) { const cv = await AyahShare.note(x.t, a, byLine(x)); cv.toBlob(bl => { if (bl) window.GiveFile(bl, 'waqfa-' + a.s + '-' + a.a + '.png', place(a.s, a.a)); }, 'image/png'); }
   function findNote(k, id) { return all(k).find(x => x.id === id); }
-  function onClick(e) { const b = e.target.closest('[data-t],[data-wk],[data-ws],.pl'); if (!b) return;
+  async function onClick(e) { const b = e.target.closest('[data-t],[data-wk],[data-ws],.pl'); if (!b) return;
     if (b.dataset.ws) { openWijdan(b.dataset.ws); return; }
     if (b.dataset.wk) { const a = C().idx()[b.dataset.wk]; if (!a) return; try { C().select(a, true); } catch (er) {} open(a); return; }
     if (b.classList.contains('pl')) { const a = C().idx()[b.dataset.k]; if (!a) return; try { C().select(a, true); } catch (er) {} open(a, null, b.dataset.fid); return; }
@@ -263,7 +263,8 @@ window.Tadabbur = (() => {
     const cd = b.closest('.card'); if (!cd) return; const k = cd.dataset.k, id = /^\d+$/.test(cd.dataset.id) ? +cd.dataset.id : cd.dataset.id, x = findNote(k, id), a = C().idx()[k]; if (!x || !a) return;
     if (t === 'play') { play(b.closest('.vbox'), x); return; }
     if (t === 'fav') { let F = favs(); if (F.some(f => f.id === id)) F = F.filter(f => f.id !== id); else F.push({ id, k, t: x.t.length > 120 ? x.t.slice(0, 120).replace(/\s+\S*$/, '') + '…' : x.t, ts: Date.now() }); LS.set(FAV, F); b.outerHTML = '<button type="button" data-t="fav"' + (isFav(id) ? ' class="on">★ محفوظة' : '>☆ احفظها') + '</button>'; return; }
-    if (t === 'copy') { const txt = x.t + '\n' + byLine(x) + '\n﴿' + a.u + '﴾ [' + place(a.s, a.a) + ']'; const no = () => { b.textContent = 'تعذَّر النسخ'; }; try { navigator.clipboard.writeText(txt).then(() => { b.textContent = 'نُسخت ✓'; }, no); } catch (er) { no(); } return; }
+    if (t === 'copy') { const no = () => { b.textContent = 'تعذَّر النسخ'; }; let u; try { u = window.AyahShare && MushafCtx.riw && MushafCtx.riw() !== 'hafs' ? await AyahShare.here(a) : '﴿' + a.u + '﴾ [' + place(a.s, a.a) + ']'; } catch (er) { no(); return; }   // الآية بلفظ الرواية المفتوحة واسمها
+      const txt = x.t + '\n' + byLine(x) + '\n' + u; try { navigator.clipboard.writeText(txt).then(() => { b.textContent = 'نُسخت ✓'; }, no); } catch (er) { no(); } return; }
     if (t === 'img') shareCard(x, a); }
   return { load, ready, wijdan, count, stream, open, openPage: () => openPage(), openWijdan: () => wload().then(() => openWijdan()) };
 })();
