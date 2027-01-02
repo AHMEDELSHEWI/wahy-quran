@@ -1,0 +1,36 @@
+/tmp/f.pdf: 1 file pushed, 0 skipped. 169.7 MB/s (295026773 bytes in 1.658s)
+9s Performing Streamed Install
+Success
+23s again closed
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+44s press [ 887.9687647819519, 1575.4843368530273, 'اختر الملفات كلها' ] top 128
+58s chosen 1 of 1
+99s old page 37361 [
+  [
+    'mawsua1',
+    'own:by-mawsua2',
+    640,
+    'seen0 1.00',
+    1126,
+    295026773,
+    0
+  ]
+] total 288124 -rw------- 1 u0_a192 u0_a192 295026773 2027-01-02 04:18 mb_3af_3amydwvmgv8424f.bin 
+102s two books total 288136 -rw------- 1 u0_a192 u0_a192 295026773 2027-01-02 04:18 mb_3af_3amydwvmgv8424f.bin -rw------- 1 u0_a192 u0_a192 7543 2027-01-02 04:18 u_3aown_3aby-1700.bin 
+125s opening 1 false
+149s opening 2 true
+149s   ok   kept by the older page as volume 2: put right by itself [8,[["mawsua1","own:by-mawsua2",640,"seen0 1.00",1126,295026773,0]]]
+161s   ok   volume 2  المجلد الثاني صفحة ٦٤٠ من ١١٢٦ true
+169s   ok   volume 1 ، المجلد الأول صفحة ١ من ١١٢٦ true
+170s deleted total 12 -rw------- 1 u0_a192 u0_a192 7543 2027-01-02 04:18 u_3aown_3aby-1700.bin 
+171s   ok   only his book and the encyclopedia listed ["own:by-1700|✓ ١٧٠٠ آية تفهم خطأ في القرآن، مع بيان المعنى والفهم الصحيح","own:by-mawsua1|✓ موسوعة المتشابهات لتسهيل حفظ الآيات، المجلدان الأول والثاني"]
+171s   ok   the book kept by its own window opens  والفهم الصحيح صفحة ١ من ٣٠ true
+177s press [ 540.9999990463257, 752.7343711853027, 'اختر ملف الكتاب من جهازك' ] top 128
+186s chosen 1 of 1
+209s   ok   chosen from the library: open ["20336ms",[["mawsua1","own:by-mawsua2",640,"seen0 1.00",1126,295026773,0]],"total 288136 -rw------- 1 u0_a192 u0_a192 295026773 2027-01-02 04:20 mb_3af_3amydwxzpg1yizj.bin -rw------- 1 u0_a192 u0_a192 7543 2027-01-02 04:18 u_3aown_3aby-1700.bin "]
+211s   ok   both volumes, no line that asks ["own:by-mawsua1|✓ موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الأول","own:by-mawsua2|✓ موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الثاني","own:by-1700|✓ ١٧٠٠ آية تفهم خطأ في القرآن، مع بيان المعنى والفهم الصحيح"]
+234s   ok   a new start with no connection: volume 2  المجلد الثاني صفحة ٦٤٠ من ١١٢٦ true
+241s   ok   volume 1 ، المجلد الأول صفحة ١ من ١١٢٦ true
+241s crashes none
+241s crashes none
+241s FAILED: 0
