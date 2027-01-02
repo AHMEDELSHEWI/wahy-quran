@@ -1,0 +1,18 @@
+ok   set16 موضوعات السور {"id":"mwD","box":[0,8,384,785],"over":["mwD +180"],"cut":[],"wrong":[]}
+ok   set17 البحث بالجذر {"id":"adwSrch","box":[0,324,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set18 ملفات كتبي {"id":"mbZ","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set19 المكتبة الوقفية {"id":"wqD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set20 تلاوات دون إنترنت {"id":"fwAudio","box":[0,8,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set20 tab1 {"id":"fwAudio","box":[0,8,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set20 tab2 {"id":"fwAudio","box":[0,8,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set21 نزِّل كل شيء {"id":"kuD","box":[0,555,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set22 العمل دون إنترنت {"id":"toolsD","box":[0,76,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set23 تلوين المتشابهات {"id":"dock","box":[0,730,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set24 تحديث البرنامج {"id":"toolsD","box":[0,515,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set25 محرّك السماع {"id":"toolsD","box":[0,450,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set26 اختبر هاتفك {"id":"phD","box":[0,547,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set27 أرسل آخر جلسة {"id":"dock","box":[0,730,384,785],"over":[],"cut":[],"wrong":[]}
+misses 4
+asked quranenc 24
+errors: none
+FAILED: 0 of 14
