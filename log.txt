@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+45:57 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+45:57 ok   hi the picture is ready 166
+45:57 hi {"from":6,"to":6,"max":286,"label":"برواية هشام عن ابن عامر، توسط المنفصل","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+45:57 ok   hi nothing cut []
+45:57 ok   hi no line about Hafs 
+45:58 hi text ﴿إِنَّ ٱلَّذِينَ كَفَرُوا۟ سَوَآءٌ عَلَيْهِمْ ءَٰا۬نذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ﴾
+[البقرة: ٦]
+برواية هشام عن ابن عامر، توسط المنفصل
+45:58 errors []
+45:58 ALL OK
