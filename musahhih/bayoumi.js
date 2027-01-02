@@ -6,6 +6,7 @@
    For the picker that sorts his files: w = words that must all stand in the file's name (joined by _ : one after the other), w2 = another way it is written, pages = pages of the
    printed book, known = [size in bytes, shift: the PDF page is the mushaf's page + shift + 1, and where its scan lacks leaves the pieces [from page, shift] of data/mushafs.json] of the files the public has, mus = follows the mushaf's pages.
    The titles: the author's own list at the end of «توجيه القراءات», and the shops' and libraries' pages for the later ones. */
+/* at, size: in his own file of both volumes (297 MB; his pictures, Jan 2 2027) the cover of volume 2 stands on leaf 634. */
 window.Bayoumi=(()=>{ 'use strict';
 const T='كتب الدكتور ياسر محمد مرسي بيومي';
 const books=[
@@ -21,7 +22,7 @@ const books=[
  {id:'own:by-tafmawdu',mus:1,s:'التفسير الموضوعي',t:'مصحف التفسير الموضوعي لآيات القرآن الكريم',w:'مصحف التفسير الموضوعي'},
  {id:'own:by-kalimat',mus:1,s:'معاني الكلمات',t:'مصحف معاني كلمات القرآن الكريم',w:'مصحف_معاني_كلمات'},
  {id:'own:by-mawsua1',t:'موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الأول',w:'موسوعه المتشابهات',w2:'المتشابهات لتسهيل',pages:633,part:1},
- {id:'own:by-mawsua2',t:'موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الثاني',w:'موسوعه المتشابهات',w2:'المتشابهات لتسهيل',pages:481,part:2},
+ {id:'own:by-mawsua2',t:'موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الثاني',w:'موسوعه المتشابهات',w2:'المتشابهات لتسهيل',pages:481,part:2,at:634,size:[296.5e6,312e6]},
  {id:'own:by-fath',t:'الفتح الرباني في ضبط متشابه اللفظ القرآني',w:'فتح رباني ضبط'},
  {id:'own:by-baqara',t:'متشابهات سورة البقرة',w:'متشابهات سوره البقره'},
  {id:'own:by-wujuh',t:'تفسير الوجوه والنظائر في القرآن الكريم',w:'تفسير وجوه نظائر',w2:'وجوه نظائر بيومي',pages:726},
