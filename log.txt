@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+47:52 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+47:52 ok   dk the picture is ready 155
+47:53 dk {"from":54,"to":54,"max":286,"label":"برواية الدوري عن الكسائي","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+47:53 ok   dk nothing cut []
+47:53 ok   dk no line about Hafs 
+47:53 dk text ﴿وَإِذْ قَالَ مُوس۪يٰ لِقَوْمِهِۦ يَٰقَوْمِ إِنَّكُمْ ظَلَمْتُمْ أَنفُسَكُم بِٱتِّخَاذِكُمُ ٱلْعِجْلَ فَتُوبُوٓا۟ إِلَىٰ ب۪ارِئِكُمْ فَٱقْتُلُوٓا۟ أَنفُسَكُمْ ذَٰلِكُمْ خَيْرٌ لَّكُمْ عِندَ ب۪ارِئِكُمْ فَتَابَ عَلَيْكُمْۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ﴾
+[البقرة: ٥٤]
+برواية الدوري عن الكسائي
+47:53 errors []
+47:53 ALL OK
