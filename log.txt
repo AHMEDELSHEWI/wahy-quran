@@ -1,0 +1,10 @@
+ready 65
+ok   nothing of it loaded at opening 
+ok   2:25:qir:2007 opened after 1714 "الأنوار السنية في جمع الآي من الدرة والشاطبية: من الآية ٢٣ إلى الآية ٢٥\nالمجلد ١\nالمجلد ١\nالأنوار السنية في جمع الآي من الدرة والشاطبية، ممدوح مصطفى عبد الغني وفاطمة جودة شعلان، من أرشيف الإنترنت."
+ok   2:25:qir:2007 {"names":9,"h":719,"over":[]}
+ok   2:25:mean {"names":2,"h":71,"over":[]}
+FAIL 2:25:tad {"names":0,"h":0,"over":[]}
+ok   2:106:asb {"names":2,"h":171,"over":[]}
+FAIL 2:183:ahk {"names":4,"h":71,"over":[":",":"]}
+errors: none
+FAILED: 2
