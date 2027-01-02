@@ -1,0 +1,23 @@
+######## mend6 1s
+mend6 heard  <0.5> يَجُررُهُۥۥۥۥ <3.2> ءِلَييي <5.1> ه <6.3> قَاالَبَنَءُممم <8.4> مَ <9.2> ذَنَءُممم <10.7> مِءِننن <12.1> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥۥ
+mend6 {"wordEnds":50.3,"tone":[1.9],"fath":["PIECE 2 122ms","right 2.07 late 2085 over 1 w24","sound 2.07","said 3.57"],"rate":0.07071565719697623}
+stopped in 9.1
+mend6 told [[47.3,"7:150","w21","insert",">ۦۦ","",false,"590ms",[0.10799999999999998,2.8080000000000003]],[51.5,"7:150","w24","riwaya",">","",true,"634ms",[0.5616000000000001,1.7928000000000002]]]
+mend6 errors {"7:150":["r w24 riwaya > early","y w26 letter ل>ممم"]}
+mend6 tries [[0,"1.31","قُممممَ"]]
+######## stop190 99s
+stop190 heard  <0.5> ءَااتَااهُمَااصَاالِحَںں <3.6> ںجَعَلَاالَهُۥۥشُرَ <8.4> فِۦۦمَا <10.3> اااءَااتَااهُمَاا <13.7> فَتَعَاالَللَااهُع
+stop190 {"wordEnds":17.6,"tone":[4.9],"fath":["PIECE 4.95 54ms","right 5.03 late 2009 over 1 w5","sound 5.03","said 6.76"],"rate":0.060914794507208346}
+stopped in 5.4
+stop190 told [[21.5,"7:190","w5","riwaya",">","",true,"988ms",[0.7344,4.0608]]]
+stop190 errors {"7:190":["r w5 riwaya > early","y w5 delete كَ>"]}
+stop190 tries [[0,"0.47","شُرَت"]]
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2201:195)
+    at async enginePull (<anonymous>:2206:13)
+    at async autoModel0 (<anonymous>:2680:206)
+    at async autoModel (<anonymous>:2675:34)
+EXC TypeError: Cannot read properties of null (reading '0')
+    at mk (eval at window.__x (:952:15), <anonymous>:7:241)
+    at async Object.say (eval at window.__x (:952:15), <anonymous>:8:36) @:6:240
+END 139s
