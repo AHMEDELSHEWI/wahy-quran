@@ -1,0 +1,3 @@
+tesseract 5.5.0
+pages 604 frames 604
+done 604 words 316368
