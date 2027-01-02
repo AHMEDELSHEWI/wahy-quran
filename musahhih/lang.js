@@ -6,7 +6,7 @@
    Never translated here: the Quran, a hadith, a bayt, a tafsir. The meanings of the Quran come from QuranEnc.com as published, asked for by the device itself. */
 (function(){
 'use strict';
-const V=19, D=document, W=window, ls=localStorage; let CODE='ar'; try{ CODE=ls.getItem('mus.lang')||'ar'; }catch(e){}
+const V=20, D=document, W=window, ls=localStorage; let CODE='ar'; try{ CODE=ls.getItem('mus.lang')||'ar'; }catch(e){}
 const FOREIGN=CODE!=='ar', AR=/[\u0621-\u064A\u0671-\u06D3]/, DG=/[٠-٩٫٬٪]/;
 const file=c=>fetch('data/lang/'+c+'.json?v='+V).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
 let M={dir:'ltr'}, LTR=true, ready=false, UC=CODE; /* UC: the language of the buttons */
@@ -37,7 +37,7 @@ function rx(t){ if(t.r) return t.r; const p=t.lit; let s='^'+esc(p[0].replace(/ 
    only when the program asks for data/<name>.json. It holds no Arabic: each line is found by a number made from its Arabic words, so a line that was changed since is simply shown in Arabic */
 const packs=[], norm=s=>nrm(s).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[\s.،:؛…]+$/,'');
 const hash=s=>{ let a=0xdeadbeef, b=0x41c6ce57; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); a=Math.imul(a^c,2654435761); b=Math.imul(b^c,1597334677); } a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909); b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909); return ((b>>>0)%1024*4294967296+(a>>>0)).toString(36); };
-const packed=s=>{ if(!packs.length||s.length<2) return null; const k=hash(norm(s)); for(const p of packs) if(k in p) return LTR?p[k].replace(/«[^«»]*[\u0621-\u064A][^«»]*»|\([\u0621-\u064A]\)/g,iso):p[k]; return null; };
+const packed=s=>{ if(!packs.length||s.length<2) return null; const k=hash(norm(s)), end=/\.\s*$/.test(s)?'.':''; for(const p of packs) if(k in p) return LTR?(p[k]+(/[.!?”]$/.test(p[k])?'':end)).replace(/«[^«»]*[\u0621-\u064A][^«»]*»|\([\u0621-\u064A]\)/g,iso):p[k]; return null; };
 function exact(s){ for(const m of maps){ const v=m.get(s); if(v!==undefined) return v; } return packed(s); }
 function bare(s){ // the same words between other marks: «، الوجه:» finds «الوجه»
   const m=/^([^\u0621-\u06D3«(0-9٠-٩]*)([\s\S]*?)([^\u0621-\u06D3\u064B-\u0652»)0-9٠-٩٪]*)$/.exec(s); if(!m||(!m[1]&&!m[3])||!m[2]) return null; const v=exact(m[2]); return v===null?null:punct(m[1])+v+punct(m[3]); }
