@@ -1,0 +1,16 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+58:03 ok   the old one opens 
+58:12 old shell-v1084 riw1405.js?v=34,riw1405.js?v=34,share.js?v=7
+58:14 ok   the new version whole 0 s shell-v1085
+58:20 ok   offline opens 
+58:21 offline riw1405.js?v=35,riw1405.js?v=35,share.js?v=8
+58:21 ok   offline share: the ayah drawn 
+58:22 offline ["susi","برواية السوسي عن أبي عمرو، قصر المنفصل",7,7,""] 
+58:22 ok   translation off at opening 
+58:22 ok   same wajh and marks 
+58:22 text ﴿لَّوْ مَا تَاتِينَا بِٱلْمَلَٰٓئِكَةِ إِن كُنتَ مِنَ ٱلصَّٰدِقِينَ﴾
+[الحجر: ٧]
+برواية السوسي عن أبي عمرو، قصر المنفصل
+58:22 errors ["WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)","EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8098/musahhih/') with script ('http://127.0.0.1:8098/musahhih/sw.js'): An unknown error occurred when fetching the script. @?nomodel=1:0:0"]
+58:22 ALL OK
