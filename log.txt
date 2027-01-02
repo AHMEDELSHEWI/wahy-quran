@@ -1,0 +1,13 @@
+######## on 1s
+on heard  <0.5> يَجُررُهُۥۥۥۥ <4.2> ءِلَييي <5.7> ه <7.1> قَاالَبڇنَءُممم <9.1> مِءِننن <10.7> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُ
+on {"wordEnds":58,"tone":[],"fath":[],"rate":0.0679047033048043}
+stopped in 11.3
+on told []
+on errors {"7:150":["r w24 haraka ممممَ>ممممِ"]}
+on tries [[0,"1.40","ءقُممممِء"]]
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2201:195)
+    at async enginePull (<anonymous>:2206:13)
+    at async autoModel0 (<anonymous>:2680:206)
+    at async autoModel (<anonymous>:2675:34)
+END 107s
