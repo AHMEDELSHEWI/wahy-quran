@@ -1,0 +1,26 @@
+ok   set0 التسميع مع الشيخ {"id":"fthM","box":[0,123,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set1 صحِّح تسجيلًا {"id":"toolsD","box":[0,200,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set2 إعدادات التسميع {"id":"toolsD","box":[0,58,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set2 folds {"id":"toolsD","box":[0,8,360,640],"over":["toolsD +47"],"cut":[],"wrong":[]}
+ok   set3 خطة الحفظ والمراجعة {"id":"fwPlan","box":[0,8,360,640],"over":["fwPlan +158"],"cut":[],"wrong":[]}
+ok   set3 folds {"id":"fwPlan","box":[0,8,360,640],"over":["fwPlan +101"],"cut":[],"wrong":[]}
+ok   set4 اختبار الحفظ {"id":"adwTest","box":[0,26,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set5 ضوابط المتشابهات {"id":"dwD","box":[0,8,360,640],"over":["dwD +1697"],"cut":[],"wrong":[]}
+ok   set6 العلامات والملاحظات {"id":"adwMarks","box":[0,255,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set7 قصص القرآن وخرائطه {"id":"qsD","box":[0,8,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set8 الاستماع والتكرار {"id":"adwListen","box":[0,8,360,640],"over":["adwListen +144"],"cut":[],"wrong":[]}
+ok   set9 الإذاعات والقرّاء {"id":"fwAudio","box":[0,8,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set9 tab1 {"id":"fwAudio","box":[0,8,360,640],"over":[],"cut":[],"wrong":[]}
+FAIL set9 tab2 {"id":"fwAudio","box":[0,8,360,640],"over":["bd +91"],"cut":["بشبكة واي فاي وحدها"],"wrong":[]}
+ok   set10 دروس الصفحة {"id":"durD","box":[0,8,360,640],"over":["durD +88"],"cut":[],"wrong":[]}
+ok   set10 folds {"id":"durD","box":[0,8,360,640],"over":["durD +215"],"cut":[],"wrong":[]}
+FAIL set11 جمع القراءات {"id":"jamD","box":[0,0,360,640],"over":["jamD +2212","side pl +17"],"cut":["+ إِنَّ"],"wrong":[]}
+FAIL set11 folds {"id":"jamD","box":[0,0,360,640],"over":["jamD +2388","side pl +17"],"cut":["+ إِنَّ"],"wrong":[]}
+ok   set12 متون التجويد والقراءات {"id":"fwMutun","box":[0,8,360,640],"over":["fwMutun +25"],"cut":[],"wrong":[]}
+ok   set13 معاني الكلمات {"id":"fwGh","box":[0,83,360,640],"over":[],"cut":[],"wrong":[]}
+ok   set14 وقفات وتدبر {"id":"tdbD","box":[0,8,360,640],"over":["tdbD +164"],"cut":[],"wrong":[]}
+FAIL set15 الموسوعة الموجزة {"id":"","box":[0,0,360,7442],"over":["side tsp cutp +815","note +165"],"cut":[],"wrong":[]}
+misses 20
+asked quranenc 38
+errors: none
+FAILED: 4 of 22
