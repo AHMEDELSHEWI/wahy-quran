@@ -6,7 +6,7 @@
    Never translated here: the Quran, a hadith, a bayt, a tafsir. The meanings of the Quran come from QuranEnc.com as published, asked for by the device itself. */
 (function(){
 'use strict';
-const V=20, D=document, W=window, ls=localStorage; let CODE='ar'; try{ CODE=ls.getItem('mus.lang')||'ar'; }catch(e){}
+const V=21, D=document, W=window, ls=localStorage; let CODE='ar'; try{ CODE=ls.getItem('mus.lang')||'ar'; }catch(e){}
 const FOREIGN=CODE!=='ar', AR=/[\u0621-\u064A\u0671-\u06D3]/, DG=/[٠-٩٫٬٪]/;
 const file=c=>fetch('data/lang/'+c+'.json?v='+V).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
 let M={dir:'ltr'}, LTR=true, ready=false, UC=CODE; /* UC: the language of the buttons */
@@ -38,7 +38,8 @@ function rx(t){ if(t.r) return t.r; const p=t.lit; let s='^'+esc(p[0].replace(/ 
 const packs=[], norm=s=>nrm(s).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[\s.،:؛…]+$/,'');
 const hash=s=>{ let a=0xdeadbeef, b=0x41c6ce57; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); a=Math.imul(a^c,2654435761); b=Math.imul(b^c,1597334677); } a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909); b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909); return ((b>>>0)%1024*4294967296+(a>>>0)).toString(36); };
 const packed=s=>{ if(!packs.length||s.length<2) return null; const k=hash(norm(s)), end=/\.\s*$/.test(s)?'.':''; for(const p of packs) if(k in p) return LTR?(p[k]+(/[.!?”]$/.test(p[k])?'':end)).replace(/«[^«»]*[\u0621-\u064A][^«»]*»|\([\u0621-\u064A]\)/g,iso):p[k]; return null; };
-function exact(s){ for(const m of maps){ const v=m.get(s); if(v!==undefined) return v; } return packed(s); }
+let EN0=99; // where the English words begin: the language's own packs go before them
+function exact(s){ for(let i=0;i<maps.length;i++){ if(i===EN0){ const v=packed(s); if(v!==null) return v; } const v=maps[i].get(s); if(v!==undefined) return v; } return packed(s); }
 function bare(s){ // the same words between other marks: «، الوجه:» finds «الوجه»
   const m=/^([^\u0621-\u06D3«(0-9٠-٩]*)([\s\S]*?)([^\u0621-\u06D3\u064B-\u0652»)0-9٠-٩٪]*)$/.exec(s); if(!m||(!m[1]&&!m[3])||!m[2]) return null; const v=exact(m[2]); return v===null?null:punct(m[1])+v+punct(m[3]); }
 function fill(t,g,d){ if(t.k==='{} من {}'&&!(g[0]&&g[0].trim())) return null; if(t.n<4&&!g.some(x=>x&&x.trim())) return null; let bad=0; const out=g.map((x,i)=>{ x=x===undefined?'':x.trim(); if(!x) return ''; if(!AR.test(x)) return digits(punct(x)); if(t.q[i]) return iso(x); const v=/سورة $/.test(t.lit[i])&&NM.get(x)||T(x,d+1); if(v!==null) return v; if(/^«[^«»]*»$/.test(x)) return iso(x); bad+=x.length; return iso(x); });
@@ -64,7 +65,7 @@ function one(s,d){ if(!AR.test(s)) return digits(punct(s)); let v=exact(s); if(v
   if(v===null&&/^و[\u0621-\u064A]{3}/.test(s)){ const x=exact(s.slice(1)); if(x!==null) v=(M.and||'and')+' '+x; }
   if(v===null){ const m=/^([0-9٠-٩٫.\/]+[.)]?) (.+)$/.exec(s)||/^(.+?) ([0-9٠-٩٫.\/:]+)$/.exec(s); if(m){ const k=AR.test(m[1])?1:2, x=NM.get(m[k])||one(m[k],d+1); if(x!==null) v=k===2?digits(m[1])+' '+x:x+' '+digits(m[2]); } }
   return v; }
-function T(s,d){ d=d||0; if(!AR.test(s)) return digits(punct(s)); const c=memo.get(s); if(c!==undefined) return c; let v=s.length>900?null:one(s,d); if(v===null&&d<4&&s.length<=900) v=parts(s,d); if(d===0||v!==null){ if(memo.size>6000) memo.clear(); memo.set(s,v); } return v; }
+function T(s,d){ d=d||0; if(!AR.test(s)) return digits(punct(s)); const c=memo.get(s); if(c!==undefined) return c; let v=s.length>900?null:one(s,d); if(v===null&&d===0){ const i=s.indexOf('، '), h=i>2&&i<60?exact(s.slice(0,i)):null, r=h===null?null:exact(s.slice(i+2)); if(r!==null) v=h+punct('، ')+r; }/* a name, then the title of what they said */ if(v===null&&d<4&&s.length<=900) v=parts(s,d); if(d===0||v!==null){ if(memo.size>6000) memo.clear(); memo.set(s,v); } return v; }
 
 /* ---------- the screen ---------- */
 /* what is drawn in a font of the Quran is the Quran, whatever its words are */
@@ -174,7 +175,7 @@ function choose(c){ try{ if(c==='ar') ls.removeItem('mus.lang'); else ls.setItem
 W.Lang={code:CODE,sheet,choose,page:pageOpen,t:s=>T(nrm(s)),miss:()=>[...miss],get ready(){ return ready; }};
 if(!FOREIGN){ if(W.LANGASK) sheet(); return; }
 listen();
-file(CODE).then(async j=>{ let e=null; if(j.meta.ui){ const o=j.meta; UC=o.ui; j=await file(UC); j.meta=Object.assign({},j.meta,{q:o.q,qlang:o.qlang,qt:o.qt,qdir:o.dir,qfont:o.font,mfont:o.mfont,uic:UC}); } if(UC!=='en') e=await file('en').catch(()=>null); return [j,e]; }).then(([j,e])=>{ M=Object.assign({dir:'ltr'},j.meta); LTR=M.dir!=='rtl'; addLang(j); if(e) addLang(e); for(const [x,c] of [[e,'en'],[j,UC]]) for(const n of x&&x.meta.pk||[]) PK[n]=c; D.documentElement.classList.add('lx','lx-'+M.dir); D.documentElement.lang=UC; css(); readBack(); watch(); walk(D.documentElement); later(); ready=true; asked.forEach(n=>pack(n));
+file(CODE).then(async j=>{ let e=null; if(j.meta.ui){ const o=j.meta; UC=o.ui; j=await file(UC); j.meta=Object.assign({},j.meta,{q:o.q,qlang:o.qlang,qt:o.qt,qdir:o.dir,qfont:o.font,mfont:o.mfont,uic:UC}); } if(UC!=='en') e=await file('en').catch(()=>null); return [j,e]; }).then(([j,e])=>{ M=Object.assign({dir:'ltr'},j.meta); LTR=M.dir!=='rtl'; addLang(j); EN0=maps.length; if(e) addLang(e); for(const [x,c] of [[e,'en'],[j,UC]]) for(const n of x&&x.meta.pk||[]) PK[n]=c; D.documentElement.classList.add('lx','lx-'+M.dir); D.documentElement.lang=UC; css(); readBack(); watch(); walk(D.documentElement); later(); ready=true; asked.forEach(n=>pack(n));
   setTimeout(()=>dispatchEvent(new Event('resize')),60); for(const ms of [900,2500,6000]) setTimeout(again,ms);
   setTimeout(keep,20000); if(W.LANGASK) sheet();
 }).catch(()=>{ ready=true; });
