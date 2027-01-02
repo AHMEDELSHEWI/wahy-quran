@@ -1,0 +1,9 @@
+old kept after 2567 shell-v1101
+new kept after 1217 shell-v1102
+  ok   his mistakes as they were 
+  ok   opens offline 
+  ok   the new place works, offline ["18:56:3","warsh|2:3:1","18:57:3"]
+  ok   both in the list 
+  FAIL each time he says a word is kept, offline "ReferenceError: tryId is not defined\n    at <anonymous>:1:172\n    at <anonymous>:1:338\n    at <anonymous>:1:343 in (async()=>{ if(!window.Tries||!Engine.nearTimes||Engine.VERSION<55) return -1; const x=new Float32Array(16000).map((_,i)"
+errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8098/musahhih/') with script ('http://127.0.0.1:8098/musahhih/sw.js'): An unknown error occurred when fetching the script. @?page=300:0:0
+FAILED 1
