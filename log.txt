@@ -1,0 +1,38 @@
+######## on 1s
+on heard  <0.5> يَجُررُهُۥۥۥۥ <3.2> ءِلَييي <5.1> ه <6.4> قَاالَبَنَءُممم <8.4> مَءِننن <9.8> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥۥ
+on {"wordEnds":48.1,"tone":[1.4],"fath":["PIECE 1.5 111ms","right 1.5 late 1443 over 1 w24","sound 1.55","said 3.06"],"rate":0.058748192874639685}
+stopped in 6.8
+on told [[45,"7:150","w21","insert",">ۦۦ","",false,"503ms",[0.1296,2.7]],[49,"7:150","w24","riwaya",">","",true,"439ms",[0,1.1448]]]
+on errors {"7:150":["r w24 riwaya > early"]}
+on tries [[0,"1.20","ثقُممممَء"]]
+######## on190 70s
+on190 heard  <0.5> ءَااتَااهُمَااصَاالِحَںں <3.6> ںجَعَلَاالَهُۥۥشُرَفِۦۦمَا <7.3> اااءَااتَااهُمَاا <10.7> فَتَعَاالَللَااهُع
+on190 {"wordEnds":16.9,"tone":[17],"fath":["PIECE 17.03 50ms","right 17.03 over 0 w5","sound 17.08"],"rate":0.06357655665820958}
+stopped in 0.9
+on190 told []
+on190 errors {"7:190":["r w5 riwaya >","r w5 delete كَ>","r w5 delete ںںں>"]}
+on190 tries [[0,"0.39","شُرَت"]]
+######## mend190 111s
+mend190 heard  <0.5> ءَااتَااهُمَااصَاالِحَںں <3.6> ںجَعَلَاالَهُۥۥشُرَ <6.0> لَهُۥۥشِركَںں <8.1> ںفِۦۦمَا <10.0> اااءَااتَااهُمَاا <13.4> فَتَعَاالَللَااهُع
+ERR mend190 Error: TypeError: Cannot read properties of null (reading '0')
+    at mk (eval at window.__x (:952:15), <anonymous>:7:241)
+    at async Object.say (eval at window.__x (:952:15), <anonymous>:8:36) in __x("(Promise.resolve(window.__back).then(()=>1))")
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fahs/nat/cdp.js:17:187)
+    at async Object.mend190 (/home/runner/work/wahy-quran/wahy-quran/fahs/scenes.js:7:59)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/w6.js:16:101
+######## right 137s
+right heard  <0.5> يَجُررُهُۥۥۥۥ <3.2> ءِلَييي <5.1> ه <6.4> قَاالَبَنَءُممم <8.5> مِءِننن <9.9> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥۥيَقڇتُلُۥۥنَنِۦۦفَلَااتُشمِتبِيَلءَعدَا <19.5> اااء <21.2> فَلَااتُشمِتبِيَ <23.7> يَقڇتُلُۥۥنَنِۦۦفَلَااتُشمِتبِيَلءَعدَا <29.4> اااء <31.1> فَلَااتُشمِتبِيَلءَعدَا <35.1> اااءَوَلَااتَجڇعَلنِۦۦمَعَلقَومِظظَاالِمِۦۦۦۦ <41.5> ن
+right {"wordEnds":0,"tone":[],"fath":[],"rate":0.06429512501854667}
+stopped in 6.9
+right told [[46.9,"7:150","w21","insert",">ۦۦ","",false,"508ms",[0.1296,2.7]]]
+right errors {"7:150":[]}
+right tries []
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2201:195)
+    at async enginePull (<anonymous>:2206:13)
+    at async autoModel0 (<anonymous>:2680:206)
+    at async autoModel (<anonymous>:2675:34)
+EXC TypeError: Cannot read properties of null (reading '0')
+    at mk (eval at window.__x (:952:15), <anonymous>:7:241)
+    at async Object.say (eval at window.__x (:952:15), <anonymous>:8:36) @:6:240
+END 238s
