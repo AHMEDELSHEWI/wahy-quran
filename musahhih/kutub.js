@@ -2,10 +2,11 @@
    «وهذا في كل كتب ... الوقفية والتفسير والتدبر والترجمة والقراءات العشر من المصحف الكويتي ودار الصحابة غيرها»).
    Shown by tafscan.js as the printed page's own picture, cut at the ayah, read from the Internet Archive; no page of a book is kept here, only where each ayah stands.
    data/kutub.json: {t:{subject:[[group's name, [books]]]}, b:{book: [short name, name, edition, volumes, kind]}}, a volume = [item, file, leaves, x0, x1, top, foot, shift of the printed numbers or null, its name, width]
+   data/kt/ih-<book>.json (the books named in kutub.json's ih): {volume: {leaf: [[height of the line that sends back to an earlier place, surah, ayah], …]}}
    data/kt/<subject>-<surah>.json: {book: [[first ayah, last ayah, volume, leaf, y, last leaf, y], …]} and for the mushafs with the readings around them [first, last, volume, 0, [pieces]]
    How the places were found, and how they were proved: quran-corrector/kutub-ayat/ and the memory file kutub-ayat.md. A place not read on the page itself is not in these files. */
 window.Kutub=(()=>{ 'use strict';
-const V=4, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const V=5, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const J={}, get=u=>J[u]||(J[u]=fetch(u+'?v='+V).then(r=>{ if(r.status===404) return {}; if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete J[u]; throw e; }));
 let C=null; const TAB={};   // the book's subject
 const last=t=>{ try{ return localStorage.getItem('mus.kt.'+t); }catch(e){ return null; } }, keep=(t,b)=>{ try{ localStorage.setItem('mus.kt.'+t,b); }catch(e){} };
@@ -47,4 +48,6 @@ const LEN=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,
 const OPEN={};
 function tab(t,s,a){ if(!window.TafScan) return; const el=document.querySelector('#wdBody .ktb[data-k="'+t+'"]'); if(el&&el.dataset.on!==s+':'+a) pane(el,t,s,a,OPEN[t]); }
 const css=document.createElement('style'); css.textContent='.ktb{margin:8px 0}.kth{font-weight:700;color:#1d6b3a;font-size:16px;margin:4px 0}.ktg{font-size:13.5px;color:#5d6b64;margin:5px 0 2px}.ktb .tfl,.ktT .tfl{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0}.ktb .tf,.ktT .tf{padding:4px 10px;min-height:34px;font-size:14px}'; document.head.append(css);
-return {ready,on:()=>!!C,has,tab,at,holds,tafsirs,_:{place,row}}; })();
+// where a book sends the reader back to what it said before (ihalat.js): only the books that have such places
+const ih=slug=>{ const b=slug.startsWith('kt-')?slug.slice(3):''; return b&&C&&C.ih&&C.ih.includes(b)?'data/kt/ih-'+b+'.json?v='+V:null; };
+return {ready,on:()=>!!C,ih,has,tab,at,holds,tafsirs,_:{place,row}}; })();

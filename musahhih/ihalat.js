@@ -2,6 +2,7 @@
 // («قد قدمنا الآيات الموضحة له في سورة الأنعام في الكلام على قوله تعالى: …»), that place stands under the page: its name, and its own scanned passage.
 // data/ihalat-<book>.json gives, per volume and leaf, [height of the line, surah and ayah spoken of, (the ayah whose passage holds it, leaf and height where it begins there)].
 // The references were read from the open text of the same edition, the ayah found by the words the author quotes, and each one put on its printed line by the page's OCR.
+// The library's books (kutub.js, his ask Jan 2 2027 «إذا ذكر في الكتاب أنه قد تم ... الكلام سابقا على هذه الآية ... فأحضر منها هذا الكلام»): data/kt/ih-<book>.json, read from the page's OCR by kutub-ayat/refs2.py.
 // A reference that names no place that can be made out is left as it is on the page. Drawing the pages themselves is tafscan.js's work.
 (function(){
   'use strict';
@@ -24,7 +25,7 @@
     TafScan.fill(e.querySelector('.ihc'),d._b,r[1],r[3]||r[2],()=>e.isConnected,{first:1,at:r[4]!=null?[r[4],r[5]]:null,own:name(r[1],r[2]),in:1}); if(see) e.scrollIntoView({block:'nearest',behavior:'smooth'}); }
   function back(b){ const e=b.closest('.ihb'), d=e&&e.previousElementSibling; if(!d||!d.classList.contains('ihr')) return; shut(d); d.scrollIntoView({block:'center'}); }
   // called by tafscan.js once a passage is on the screen
-  async function dress(el,book,s,a,r,opt){ if(!BOOKS[book]) return; let I; try{ I=await index(BOOKS[book]); await names(); }catch(e){ return; } const box=el.querySelector('.tsbox'); if(!box||!el.isConnected) return; css();
+  async function dress(el,book,s,a,r,opt){ const at=BOOKS[book]||(window.Kutub&&Kutub.ih&&Kutub.ih(book)); if(!at) return; let I; try{ I=await index(at); await names(); }catch(e){ return; } const box=el.querySelector('.tsbox'); if(!box||!el.isConnected) return; css();
     const v=+String(r.slug).split('#')[1]||1, V=I[v]||{}, own=opt&&opt.own||name(s,a), done=new Set(), P={}; if(r.pieces) for(const p of r.pieces) (P[p[0]]=P[p[0]]||[]).push([p[2],p[4]]);   // the editor's notes under the passage send the reader on as well
     const go=()=>{ for(const t of [...box.children]){ if(!t.classList.contains('tspn')||t._ih) continue; const q=t.previousElementSibling, l=q&&q.dataset.l; if(!l) continue; t._ih=1; if(done.has(l)) continue; done.add(l); const R=on(V[l],P[l]); if(R.length) t.after(row(book,R,own)); } };
     if(r.pieces){ go(); new MutationObserver(go).observe(box,{childList:true}); }
