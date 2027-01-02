@@ -1,0 +1,13 @@
+total 9592
+drwxr-xr-x  2 runner runner    4096 Jan  2 08:18 .
+drwxr-xr-x 21 runner runner    4096 Jan  2 08:17 ..
+-rw-r--r--  1 runner runner 1044766 Jan  2 08:18 pg11_301.jpg
+-rw-r--r--  1 runner runner 1036019 Jan  2 08:18 pg11_50.jpg
+-rw-r--r--  1 runner runner  628049 Jan  2 08:18 pg13_301.jpg
+-rw-r--r--  1 runner runner  772371 Jan  2 08:18 pg13_50.jpg
+-rw-r--r--  1 runner runner  295847 Jan  2 08:18 pg14_301.jpg
+-rw-r--r--  1 runner runner  304476 Jan  2 08:18 pg14_50.jpg
+-rw-r--r--  1 runner runner 1931153 Jan  2 08:18 pg6_301.jpg
+-rw-r--r--  1 runner runner 1762362 Jan  2 08:17 pg6_50.jpg
+-rw-r--r--  1 runner runner  942164 Jan  2 08:18 pg9_301.jpg
+-rw-r--r--  1 runner runner 1070171 Jan  2 08:18 pg9_50.jpg
