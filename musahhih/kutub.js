@@ -6,7 +6,7 @@
    data/kt/<subject>-<surah>.json: {book: [[first ayah, last ayah, volume, leaf, y, last leaf, y], …]} and for the mushafs with the readings around them [first, last, volume, 0, [pieces]]
    How the places were found, and how they were proved: quran-corrector/kutub-ayat/ and the memory file kutub-ayat.md. A place not read on the page itself is not in these files. */
 window.Kutub=(()=>{ 'use strict';
-const V=6, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const V=7, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const J={}, get=u=>J[u]||(J[u]=fetch(u+'?v='+V).then(r=>{ if(r.status===404) return {}; if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete J[u]; throw e; }));
 let C=null; const TAB={};   // the book's subject
 const last=t=>{ try{ return localStorage.getItem('mus.kt.'+t); }catch(e){ return null; } }, keep=(t,b)=>{ try{ localStorage.setItem('mus.kt.'+t,b); }catch(e){} };
