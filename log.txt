@@ -1,0 +1,22 @@
+  ok   tr الإعدادات [العربية] 18px  
+  ok   zh الإعدادات [العربية] 18px  
+  ok   uz الإعدادات [ع] 14px  
+  ok   am الإعدادات [العربية] 18px  
+  ok   gu الإعدادات [العربية] 18px  
+  ok   hr الإعدادات [ع] 18px  
+  ok   ne الإعدادات [العربية] 18px  
+  ok   ro الإعدادات [العربية] 18px  
+  ok   km الإعدادات [العربية] 18px  
+  ok   lt الإعدادات [ع] 12.5px  
+  ok   ilp الإعدادات [العربية] 18px  
+  ok   ln الإعدادات [ع] 18px  
+  ok   ak الإعدادات [ع] 18px  
+  ok   aa الإعدادات [ع] 18px  
+  ok   back in Arabic 
+  ok   same page and riwaya [[300,"warsh"],[300,"warsh"]]
+  ok   no lang in the address 
+  ok   marked 
+  ok   a touch in Arabic does nothing 
+  ok   settings stay closed next time 
+errors: none
+FAILED: 0
