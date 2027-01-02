@@ -1,0 +1,51 @@
+######## on 1s
+on heard  <0.5> يَجُررُهُۥۥۥۥ <3.2> ءِلَييي <5.1> ه <6.4> قَاالَبَنَءُممم <8.4> مَءِننن <9.8> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥۥ
+on {"wordEnds":48.8,"tone":[1.2],"fath":["PIECE 1.34 109ms","right 1.39 late 1304 over 1 w24","sound 1.39","said 2.89"],"rate":0.058053579254942235}
+stopped in 6.7
+on told [[45.7,"7:150","w21","insert",">ۦۦ","",false,"521ms",[0.10799999999999998,2.6784000000000003]],[49.6,"7:150","w24","riwaya",">","",true,"431ms",[0,1.1664]]]
+on errors {"7:150":["r w24 riwaya > early"]}
+on tries [[0,"1.21","ثقُممممَء"]]
+######## stop 70s
+stop heard  <0.5> يَجُررُهُۥۥۥۥ <3.2> ءِلَييي <5.1> ه <6.3> قَاالَبَنَءُممم <8.4> مَ <11.6> ءِننن <12.8> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥۥ
+ERR stop Error: TypeError: Cannot read properties of null (reading '0')
+    at mk (eval at window.__x (:952:15), <anonymous>:7:241)
+    at async Object.say (eval at window.__x (:952:15), <anonymous>:8:36) in __x("(Promise.resolve(window.__back).then(()=>1))")
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fahs/nat/cdp.js:17:187)
+    at async Object.stop (/home/runner/work/wahy-quran/wahy-quran/fahs/scenes.js:7:59)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/w6.js:16:101
+######## mend6 132s
+mend6 heard  <0.5> يَجُررُهُۥۥۥۥ <3.2> ءِلَييي <5.1> ه <6.3> قَاالَبَنَءُممم <8.4> مَ <9.2> ذَنَءُممم <10.7> مِءِننن <12.1> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥۥ
+ERR mend6 Error: timeout Runtime.evaluate
+    at Timeout._onTimeout (/home/runner/work/wahy-quran/wahy-quran/fahs/nat/cdp.js:15:176)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+######## on190 435s
+on190 heard  <0.5> ءَااتَااهُمَااصَاالِحَںں <3.6> ںجَعَلَاالَهُۥۥشُرَفِۦۦمَا <7.3> اااءَااتَااهُمَاا <10.7> فَتَعَاالَللَااهُع
+on190 {"wordEnds":16.9,"tone":[17.1],"fath":["PIECE 17.14 45ms","right 17.14 over 0 w5","sound 17.19"],"rate":0.06377074518759064}
+stopped in 0.9
+on190 told []
+on190 errors {"7:190":["r w5 riwaya >","r w5 delete كَ>","r w5 delete ںںں>"]}
+on190 tries [[0,"0.39","شُرَت"]]
+######## stop190 475s
+stop190 heard  <0.5> ءَااتَااهُمَااصَاالِحَںں <3.6> ںجَعَلَاالَهُۥۥشُرَ <8.4> فِۦۦمَا <10.3> اااءَااتَااهُمَاا <13.7> فَتَعَاالَللَااهُع
+ERR stop190 Error: TypeError: Cannot read properties of null (reading '0')
+    at mk (eval at window.__x (:952:15), <anonymous>:7:241)
+    at async Object.say (eval at window.__x (:952:15), <anonymous>:8:36) in __x("(Promise.resolve(window.__back).then(()=>1))")
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fahs/nat/cdp.js:17:187)
+    at async Object.stop190 (/home/runner/work/wahy-quran/wahy-quran/fahs/scenes.js:7:59)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/w6.js:16:101
+######## mend190 492s
+mend190 heard  <0.5> ءَااتَااهُمَااصَاالِحَںں <3.6> ںجَعَلَاالَهُۥۥشُرَ <6.0> لَهُۥۥشِركَںں <8.1> ںفِۦۦمَا <10.0> اااءَااتَااهُمَاا <13.4> فَتَعَاالَللَااهُع
+ERR mend190 Error: timeout Runtime.evaluate
+    at Timeout._onTimeout (/home/runner/work/wahy-quran/wahy-quran/fahs/nat/cdp.js:15:176)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2201:195)
+    at async enginePull (<anonymous>:2206:13)
+    at async autoModel0 (<anonymous>:2680:206)
+    at async autoModel (<anonymous>:2675:34)
+EXC TypeError: Cannot read properties of null (reading '0')
+    at mk (eval at window.__x (:952:15), <anonymous>:7:241)
+    at async Object.say (eval at window.__x (:952:15), <anonymous>:8:36) @:6:240
+END 794s
