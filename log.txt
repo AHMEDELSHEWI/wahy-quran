@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+48:38 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+48:38 ok   iw the picture is ready 161
+48:38 iw {"from":2,"to":2,"max":286,"label":"برواية ابن وردان عن أبي جعفر","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+48:38 ok   iw nothing cut []
+48:38 ok   iw no line about Hafs 
+48:39 iw text ﴿ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَۛ فِيهِۛ هُدًى لِّلْمُتَّقِينَ﴾
+[البقرة: ٢]
+برواية ابن وردان عن أبي جعفر
+48:39 errors []
+48:39 ALL OK
