@@ -1,0 +1,5 @@
+qiraat-ashr Qiraat_Ashr_1.pdf + Qiraat_Ashr_2.pdf [[463,835],["known",2,"seen0 0.96",4331],["unknown",2,"seen0 0.96",9108]]
+tsheel_taweel_bakraa ttbaqarah1.pdf + ttbaqarah2.pdf [[632,1253],["known",0,"seen0 0.94",2863],["unknown",0,"seen0 0.94",3083]]
+FPttnisa ttnisa1.pdf + ttnisa2.pdf [[449,896],["known",0,"seen1 0.96",2882],["unknown",0,"seen1 0.96",2753]]
+moharram1965_gmail_4  طريق التفسير البياني1 1.pdf + لى طريق التفسير البياني2.pdf [[317,712],["known",0,"seen0 0.73",1215],["unknown",0,"seen0 0.73",3898]]
+adwaa_bayan adwaa_1.pdf + adwaa_2.pdf [[546,1162],["known",0,"seen0 1.00",2666],["unknown",0,"seen0 1.00",6534]]
