@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+48:20 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+48:20 ok   wa the picture is ready 158
+48:21 wa {"from":1,"to":1,"max":11,"label":"برواية ورش عن نافع من طريق الأزرق، طول البدل مع التقليل","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+48:21 ok   wa nothing cut []
+48:21 ok   wa no line about Hafs 
+48:21 wa text ﴿وَٱلضُّحۭيٰ﴾
+[الضحى: ١]
+برواية ورش عن نافع من طريق الأزرق، طول البدل مع التقليل
+48:21 errors []
+48:21 ALL OK
