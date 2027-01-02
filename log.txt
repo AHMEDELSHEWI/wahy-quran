@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+48:18 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+48:18 ok   ij the picture is ready 157
+48:19 ij {"from":72,"to":72,"max":286,"label":"برواية ابن جماز عن أبي جعفر","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+48:19 ok   ij nothing cut []
+48:19 ok   ij no line about Hafs 
+48:20 ij text ﴿وَإِذْ قَتَلْتُمُۥ نَفْسًا فَٱدَّٰرَٰتُمُۥ فِيهَاۖ وَٱللَّهُ مُخْرِجٌ مَّا كُنتُمُۥ تَكْتُمُونَ﴾
+[البقرة: ٧٢]
+برواية ابن جماز عن أبي جعفر
+48:20 errors []
+48:20 ALL OK
