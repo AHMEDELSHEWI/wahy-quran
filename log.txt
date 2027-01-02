@@ -1,0 +1,26 @@
+ok   set0 التسميع مع الشيخ {"id":"fthM","box":[0,294,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set1 صحِّح تسجيلًا {"id":"toolsD","box":[0,410,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set2 إعدادات التسميع {"id":"toolsD","box":[0,120,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set2 folds {"id":"toolsD","box":[0,136,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set3 خطة الحفظ والمراجعة {"id":"fwPlan","box":[0,8,384,785],"over":["fwPlan +84"],"cut":[],"wrong":[]}
+ok   set3 folds {"id":"fwPlan","box":[0,8,384,785],"over":["fwPlan +30"],"cut":[],"wrong":[]}
+ok   set4 اختبار الحفظ {"id":"adwTest","box":[0,258,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set5 ضوابط المتشابهات {"id":"dwD","box":[0,8,384,785],"over":["dwD +1419"],"cut":[],"wrong":[]}
+ok   set6 العلامات والملاحظات {"id":"adwMarks","box":[0,502,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set7 قصص القرآن وخرائطه {"id":"qsD","box":[0,18,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set8 الاستماع والتكرار {"id":"adwListen","box":[0,124,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set9 الإذاعات والقرّاء {"id":"fwAudio","box":[0,8,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set9 tab1 {"id":"fwAudio","box":[0,8,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set9 tab2 {"id":"fwAudio","box":[0,8,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set10 دروس الصفحة {"id":"durD","box":[0,128,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set10 folds {"id":"durD","box":[0,61,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set11 جمع القراءات {"id":"jamD","box":[0,0,384,785],"over":["jamD +1541"],"cut":[],"wrong":[]}
+ok   set11 folds {"id":"jamD","box":[0,0,384,785],"over":["jamD +1642"],"cut":[],"wrong":[]}
+ok   set12 متون التجويد والقراءات {"id":"fwMutun","box":[0,179,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set13 معاني الكلمات {"id":"fwGh","box":[0,318,384,785],"over":[],"cut":[],"wrong":[]}
+ok   set14 وقفات وتدبر {"id":"tdbD","box":[0,24,384,785],"over":[],"cut":[],"wrong":[]}
+FAIL set15 الموسوعة الموجزة {"id":"","box":[0,0,384,7169],"over":["note +59"],"cut":[],"wrong":[]}
+misses 17
+asked quranenc 39
+errors: none
+FAILED: 1 of 22
