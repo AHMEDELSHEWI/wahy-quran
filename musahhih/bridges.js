@@ -6,7 +6,7 @@
 //    page itself is drawn from the file, sharp at any size, with the footnotes of the ayah (the readings) under it.
 (function(){
   'use strict';
-  const KEY='u:bridges', IX='x:bridges', VER=1;
+  const KEY='u:bridges', IX='x:bridges', VER=2;
   const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const CNT=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
@@ -26,6 +26,11 @@
   function run(T,lo,hi){ const tail=[], from=[], nodes=[]; for(let t=0;t<T.length;t++){ const L=BYV[T[t].v]; if(!L) continue; for(let j=L.length-1;j>=0;j--){ const g=L[j]; if(g<lo||g>hi) continue;
         let a=0,b=tail.length; while(a<b){ const m=(a+b)>>1; if(nodes[tail[m]][0]<g) a=m+1; else b=m; } nodes.push([g,t]); from.push(a?tail[a-1]:-1); tail[a]=nodes.length-1; } }
     const R=[]; let n=tail.length?tail[tail.length-1]:-1; while(n>=0){ R.push(nodes[n]); n=from[n]; } return R.reverse(); }
+  // The printed page has the mushaf's text beside the translation (his picture, Jan 2 2027): its column and its numbers are left out of the reading
+  const ARB=/[\u0621-\u064A\u0671-\u06D3\uFB50-\uFDFF\uFE70-\uFEFF\uE000-\uF8FF]/, LAT=/[A-Za-z]/;
+  const plain=pages=>pages.map(P=>{ const R=P.filter(t=>ARB.test(t[0])), E=P.filter(t=>LAT.test(t[0])&&!ARB.test(t[0])); if(!R.length||!E.length) return P;
+    const Z=new Map(); for(const t of E) Z.set(Math.round(t[4]*2),(Z.get(Math.round(t[4]*2))||0)+t[0].length); const z=[...Z].sort((a,b)=>b[1]-a[1])[0][0], B=E.filter(t=>Math.round(t[4]*2)===z), lo=Math.min(...B.map(t=>t[1])), hi=Math.max(...B.map(t=>t[1]+t[3]));
+    return P.filter(t=>!ARB.test(t[0])&&(LAT.test(t[0])||(t[1]<=hi+2&&t[1]+t[3]>=lo-t[4]*3))); });
   const before=(x,y)=>x.p-y.p||x.i-y.i||x.c-y.c;
   function build(pages){ const Z0=new Map(); for(const P of pages) for(const it of P){ const z=Math.round(it[4]*2)/2; Z0.set(z,(Z0.get(z)||0)+it[0].length); }   // the size of the running text; the notes under it are smaller
     const body=Z0.size?[...Z0].sort((a,b)=>b[1]-a[1])[0][0]:10, FY=pages.map(P=>footTop({body},P)), all=numbers(pages).filter(x=>pages[x.p][x.i][2]-pages[x.p][x.i][4]<FY[x.p]-1), G=new Map(); for(const x of all){ if(!G.has(x.k)) G.set(x.k,[]); G.get(x.k).push(x); }
@@ -54,7 +59,9 @@
     for(let p=from.p;p<=Math.min(to.p,from.p+3)&&!stop;p++){ const P=pages[p], L=[]; const i0=p===from.p?from.i:0, i1=p===to.p?to.i:P.length-1;
       const fy=footTop(I,P);
       for(let i=i0;i<=i1;i++){ const it=P[i]; if(!it[0].trim()||it[2]>=fy||it[2]<=(I.hd||0)+2) continue; if(I.pre&&p===to.p&&i===to.i&&B&&!it[0].slice(0,B[2]).trim()) continue; if(!I.pre&&A&&p===from.p&&i===from.i&&!it[0].slice(A[2]).replace(/^[^A-Za-z]*/,'')) continue;
-        L.push(it); if(small(it)||/^\s*Q\d/.test(it[0])){ const u=A&&p===A[0]&&i===A[1]?A[2]:-1, w=B&&p===B[0]&&i===B[1]?B[2]:-1; for(const m of it[0].matchAll(/Q?\d{1,3}|[*†‡]/g)){ if(m.index===u||(w>=0&&m.index>=w)||(u>=0&&m.index<u)) continue; marks.push([p,m[0]]); } } }
+        L.push(it); if(small(it)||/^\s*Q\d/.test(it[0])){ const u=A&&p===A[0]&&i===A[1]?A[2]:-1, w=B&&p===B[0]&&i===B[1]?B[2]:-1; for(const m of it[0].matchAll(/Q?\d{1,3}|[*†‡]/g)){ if(m.index===u||(w>=0&&m.index>=w)||(u>=0&&m.index<u)) continue; marks.push([p,m[0]]); }
+          // the book marks its notes with letters, small and raised: «leavesª»; pl, sg and dl beside a word are not notes
+          const q=it[4]<I.body*0.8&&it[0].trim().length<9&&it[0].replace(/pl|sg|dl|[\s,]/g,''); if(q&&/^[a-z]{1,3}$/.test(q)&&[...q].every((c,j)=>!j||c.charCodeAt(0)===q.charCodeAt(j-1)+1)&&raised(P,i,I)) for(const c of q) marks.push([p,c]); } }
       // a surah's title is not part of the last ayah before it, nor of the first after it
       const big=L.map((it,j)=>it[4]>I.body*1.15&&it[0].trim().length>3?j:-1).filter(j=>j>=0); if(big.length){ if(I.pre&&a===CNT[s-1]){ L.length=big[0]; stop=1; } else if(!I.pre&&a===1) { L.splice(0,big[big.length-1]+1); out.length=0; } }
       // a jump back up the page is a new column
@@ -68,27 +75,37 @@
             if(u>=0) a0=I.pre?X(u+/^\s*/.exec(it[0].slice(u))[0].length):X(tail(it[0],u))+it[4]*0.25; if(w>=0) a1=I.pre?X(w+/^\s*/.exec(it[0].slice(w))[0].length):X(tail(it[0],w)); return [a0,a1]; },I.pre)}); } }
     const seen=new Set(); for(const [p,m] of marks){ const k=p+m; if(seen.has(k)) continue; seen.add(k); const n=note(I,pages[p],m); if(n) out.push({p,r:n.r,note:m,t:n.t,z:n.z,L:n.L}); }
     return {pieces:out}; }
+  const raised=(P,i,I)=>{ for(const j of [i-1,i+1,i-2,i+2,i-3,i+3,i-4,i+4]){ const t=P[j]; if(t&&t[4]>=I.body*0.93&&Math.abs(t[2]-P[i][2])<I.body*0.7) return t[2]-P[i][2]>I.body*0.12; } return false; };
   const wide=s=>{ let n=0; for(const c of s) n+=/[\s.,;:'’‘ʻʼ!|()\[\]iljftrI-]/.test(c)?0.29:/[mwMW—…]/.test(c)?0.83:/[A-Z]/.test(c)?0.68:0.48; return n; };   // about how wide the letters are
   const tail=(s,c)=>c+/^[^\d٠-٩]{0,3}[\d٠-٩]+\s*[)\]}﴿﴾.]?/.exec(s.slice(c)+' ')?.[0].length||c;
   function rows(C,cut,pre){ return lines(C).map(l=>{ const b=l.reduce((m,t)=>t[4]*t[0].trim().length>m[4]*m[0].trim().length?t:m,l[0]); let a0=-1e9,a1=1e9; if(cut) for(const t of l){ const [u,v]=cut(t); if(u>=t[1]-t[4]) a0=Math.max(a0,u); if(v<=t[1]+t[3]+t[4]) a1=Math.min(a1,v); }
       return {y:b[2],z:b[4],x0:Math.min(...l.map(t=>t[1])),x1:Math.max(...l.map(t=>t[1]+t[3])),a0,a1,end:pre?0:1,hy:/[A-Za-z][-\u00ad\u2010]\s*$/.test(l[l.length-1][0])?1:0}; }); }
   // the notes stand at the page's foot, all in small letters
-  function footTop(I,P){ let y=1e9; const L=lines(P); for(let i=L.length-1;i>=0;i--){ const l=L[i], z=l.reduce((n,t)=>n+t[0].length*t[4],0)/Math.max(1,l.reduce((n,t)=>n+t[0].length,0)); const len=l.reduce((n,t)=>n+t[0].trim().length,0);
-      if(z<I.body*0.93) y=Math.min(...l.map(t=>t[2]-t[4])); else if(len>6) break; } return y; }
-  function lines(P){ const L=[]; for(const it of [...P].filter(t=>t[0].trim()).sort((a,b)=>a[2]-b[2])){ const q=L[L.length-1]; if(q&&Math.abs(it[2]-q.y)<Math.max(3,it[4]*0.45)) q.push(it); else { const l=[it]; l.y=it[2]; L.push(l); } } L.forEach(l=>l.sort((a,b)=>a[1]-b[1])); return L; }
-  function note(I,P,m){ const y=footTop(I,P), L=lines(P.filter(t=>t[2]-t[4]>=y-1)), txt=l=>l.map(t=>t[0]).join(' ').replace(/\s+/g,' ').trim(), rx=/^\s*[(\[]?\s*(Q?\s*\d{1,3}|[*†‡])\s*[)\].:]?(?=\s|\D)/;
+  function footTop(I,P){ let y=1e9; const L=lines(P); for(let i=L.length-1;i>=0;i--){ const l=L[i], w=l.filter(t=>t[0].trim().length>3), o=w.length?w:l, full=o.reduce((n,t)=>n+(t[4]>=I.body*0.93?t[0].length:0),0)/Math.max(1,o.reduce((n,t)=>n+t[0].length,0)); const len=l.reduce((n,t)=>n+t[0].trim().length,0);
+      if(full<0.6) y=Math.min(...l.map(t=>t[2]-t[4])); else if(len>6) break; } return y; }
+  function lines(P){ const L=[]; for(const it of [...P].filter(t=>t[0].trim()).sort((a,b)=>a[2]-b[2])){ const q=L[L.length-1]; if(q&&Math.abs(it[2]-q.y)<Math.max(3,Math.max(it[4],q.z)*0.45)){ q.push(it); if(it[4]>q.z){ q.z=it[4]; q.y=it[2]; } } else { const l=[it]; l.y=it[2]; l.z=it[4]; L.push(l); } } L.forEach(l=>l.sort((a,b)=>a[1]-b[1])); return L; }
+  // the letter a note opens with, and Q before it when the note is on the readings: «Q a Nafie', Ibn Kathir … read it as»
+  const lead=l=>{ const m=/^\s*(Q\s*)?([a-z])(?:\s+(?=[^a-z\s])|(?=[A-Z“"‘(]))/.exec(l.map(t=>t[0]).join(' ')); if(m) return {c:m[2],q:!!m[1]}; const z=Math.max(...l.map(t=>t[4])); let h=''; for(const t of l){ if(t[4]>=z*0.85) break; h+=t[0]; } const k=/^\s*(Q)?\s*([a-z])\s*$/.exec(h); return k?{c:k[2],q:!!k[1]}:null; };
+  function letter(I,P,m){ const y=footTop(I,P), L=lines(P.filter(t=>t[2]-t[4]>=y-1)), D=L.map(lead), i=D.findIndex(k=>k&&k.c===m); if(i<0) return null; let j=i+1; while(j<L.length&&!D[j]&&!/^\W*\d{1,4}\W*$/.test(L[j].map(t=>t[0]).join(''))) j++; return cutNote(L,i,L.slice(i,j),D[i].q); }
+  const txt=l=>l.map(t=>t[0]).join(' ').replace(/\s+/g,' ').trim();
+  function cutNote(L,i,g,q){ const F=g.flat(), W=L.flat(), z=F.reduce((m,t)=>t[0].length>m[0].length?t:m,F[0])[4], up=i?Math.max(...L[i-1].map(t=>t[2])):-1e9; return {t:(q?'Qira’at: ':'')+g.map(txt).join(' ').replace(q?/^\s*Q\s*[a-z]\s*/:/^$/,''),z,L:rows(F),r:[Math.min(...W.map(t=>t[1]))-4,Math.max(Math.min(...F.map(t=>t[2]-t[4]))-3,Math.min(up+z*0.3,g[0].y-z*0.8)),Math.max(...W.map(t=>t[1]+t[3]))+4,Math.max(...F.map(t=>t[2]))+z*0.45]}; }
+  function note(I,P,m){ if(/^[a-z]$/.test(m)) return letter(I,P,m); const y=footTop(I,P), L=lines(P.filter(t=>t[2]-t[4]>=y-1)), rx=/^\s*[(\[]?\s*(Q?\s*\d{1,3}|[*†‡])\s*[)\].:]?(?=\s|\D)/;
     let i=L.findIndex(l=>{ const k=rx.exec(txt(l)); return k&&k[1].replace(/\s/g,'')===m; }); if(i<0) return null; const g=[L[i]]; const cur=parseInt(m.replace(/\D/g,''),10);
     for(let j=i+1;j<L.length;j++){ const k=rx.exec(txt(L[j])); if(k){ const v=parseInt(k[1].replace(/\D/g,''),10); if(!cur||v===cur+1||v===1) break; } else if(/^\W*\d{1,4}\W*$/.test(txt(L[j]))) break; g.push(L[j]); }
-    const F=g.flat(), W=L.flat(), z=F.reduce((m,t)=>t[0].length>m[0].length?t:m,F[0])[4], up=i?Math.max(...L[i-1].map(t=>t[2])):-1e9; return {t:g.map(txt).join(' '),z,L:rows(F),r:[Math.min(...W.map(t=>t[1]))-4,Math.max(Math.min(...F.map(t=>t[2]-t[4]))-3,Math.min(up+z*0.3,g[0].y-z*0.8)),Math.max(...W.map(t=>t[1]+t[3]))+4,Math.max(...F.map(t=>t[2]))+F[0][4]*0.45]}; }
+    return cutNote(L,i,g); }
 
   // ---------- does a note on the readings speak of the chosen riwaya? ----------
   // «All except for Nafie', Ibn Kathir … read it as», «Hamza, Al-Kesa'i and Khalaf read it as»: the names are compared, letters only
-  const IMAM={nafi:['nafie','nafi','nafe'],kathir:['ibnkathir'],amr:['abuamr'],amer:['ibnamer','ibnamir'],asem:['asem','asim'],hamza:['hamza'],kisai:['alkesai','alkisai','kesai','kisai'],jafar:['abujafar'],yaqub:['yaqub','yaqoub'],khalaf:['khalaf']};
+  const IMAM={nafi:['nafie','nafi','nafe'],kathir:['ibnkathir'],amr:['abuamr'],amer:['ibnamer','ibnamir'],asem:['asem','asim'],hamza:['hamza'],kisai:['alkesai','alkisai','kesai','kisai'],jafar:['abujafar'],yaqub:['yaqub','yaqoub','yacoub','yaaqub'],khalaf:['khalaf']};
   const RAWI={hafs:['asem',['hafs']],shuba:['asem',['shuba','shubah']],qalun:['nafi',['qalun','qaloon','qaloun']],warsh:['nafi',['warsh']],bazzi:['kathir',['albazzi','bazzi']],qunbul:['kathir',['qunbul','qonbol','qumbul']],duri_abi_amr:['amr',['adduri','alduri','duri','aldoori']],susi:['amr',['assusi','alsusi','susi','alsoosi']],
     hisham:['amer',['hisham']],ibn_dhakwan:['amer',['ibndhakwan','ibnzakwan','ibnthakwan']],khalaf_an_hamza:['hamza',[]],khallad:['hamza',['khallad']],abu_al_harith:['kisai',['abualharith','allayth','allaith']],duri_kisai:['kisai',['adduri','alduri','duri','aldoori']],ibn_wardan:['jafar',['ibnwardan']],ibn_jammaz:['jafar',['ibnjammaz']],ruways:['yaqub',['ruways','ruwais']],rawh:['yaqub',['rawh','rouh']],khalaf_al_ashir:['khalaf',[]]};
-  function speaks(t,rk){ const R=RAWI[rk]; if(!R||!/qira/i.test(t)) return 0; const m=/^(.*?)\s(?:reads?|recites?|recited)\s/i.exec(t.replace(/^.*?qira.{0,3}at\W*/i,'')); if(!m) return 0; let h=m[1]; if(h.length>260) return 0; const ex=/^\s*all\s*(?:of them\s*)?(?:except|but)/i.test(h);
-    const W=h.replace(/^\s*all\s*(?:of them\s*)?(?:except|but)(?:\s+for)?/i,'').split(/,|\band\b/i).map(x=>x.toLowerCase().replace(/\bin one of (?:his|their) narrations?\b/,'§').replace(/[^a-z§]/g,'')).filter(Boolean), half=W.some(w=>w.includes('§')&&IMAM[R[0]].some(n=>w.startsWith(n)));
-    if(half) return 2; const named=W.some(w=>IMAM[R[0]].includes(w)||R[1].includes(w)); return named!==ex?1:0; }
+  function speaks(t,rk){ const R=RAWI[rk]; if(!R||!/qira/i.test(t)) return 0; let out=0;
+    // what stands between quotation marks is the reading itself; a note may name two groups of readers, one after the other
+    const S=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^.*?qira.{0,3}at\W*/i,'').replace(/“[^”]*(?:”|$)/g,' ; ').replace(/"[^"]*(?:"|$)/g,' ; ');
+    for(const m of S.matchAll(/([^;:.]*?)\s(?:reads?|recites?|recited)(?=\s|$)/gi)){ let h=m[1].replace(/^\W*(?:and|while|whereas|but)\s+(?=\S)/i,''); if(h.length>260) continue; const ex=/^\s*all\s*(?:of them\s*)?(?:except|but)/i.test(h);
+      const W=h.replace(/^\s*all\s*(?:of them\s*)?(?:except|but)(?:\s+for)?/i,'').split(/,|\band\b/i).map(x=>x.toLowerCase().replace(/\bin one of (?:his|their) narrations?\b/,'§').replace(/[^a-z§]/g,'')).filter(Boolean); if(!W.length) continue;
+      if(W.some(w=>w.includes('§')&&[...IMAM[R[0]],...R[1]].some(n=>w.startsWith(n)))){ out=out||2; continue; } const named=W.some(w=>IMAM[R[0]].includes(w)||R[1].includes(w)); if(named!==ex) out=1; }
+    return out; }
   const riw=()=>{ try{ return localStorage.getItem('mus.riw')||'hafs'; }catch(e){ return 'hafs'; } }, riwName=()=>{ try{ if(window.Riw) return Riw.name(); }catch(e){} return ''; };
 
   // ---------- the file on this device ----------
@@ -111,8 +128,8 @@
   async function pageText(d,p){ const g=await d.getPage(p+1), v=g.getViewport({scale:1}), c=await g.getTextContent(); const out=[]; for(const t of c.items){ if(!t.str||!t.str.trim()) continue; const m=t.transform, z=Math.hypot(m[2],m[3])||t.height, q=v.convertToViewportPoint(m[4],m[5]); out.push([t.str,Math.round(q[0]*10)/10,Math.round(q[1]*10)/10,Math.round(t.width*10)/10,Math.round(z*10)/10]); } return out; }
   // the whole book is read once (a few hundred pages), then its map is kept beside the file
   async function load(say){ if(CUR) return CUR; if(OPEN) return OPEN; return OPEN=(async()=>{ const f=await file(); if(!f) return null; const d=await openDoc(f); let x=await get(IX);
-      if(!x||x.ver!==VER||x.size!==f.size){ const pages=[]; for(let p=0;p<d.numPages;p++){ pages.push(await pageText(d,p).catch(()=>[])); if(say&&p%6===0) say(Math.floor(p*100/d.numPages)); }
-        x={ver:VER,size:f.size,pages,I:build(pages)}; try{ await put(IX,x); }catch(e){} }
+      if(!x||x.ver!==VER||x.size!==f.size){ let pages=x&&x.size===f.size&&Array.isArray(x.pages)&&x.pages.length===d.numPages?x.pages:null; if(!pages){ pages=[]; for(let p=0;p<d.numPages;p++){ pages.push(await pageText(d,p).catch(()=>[])); if(say&&p%6===0) say(Math.floor(p*100/d.numPages)); } }
+        pages=plain(pages); x={ver:VER,size:f.size,pages,I:build(pages)}; try{ await put(IX,x); }catch(e){} }
       return CUR={d,I:x.I,pages:x.pages,n:d.numPages,name:f.name||''}; })().finally(()=>{ OPEN=null; }); }
   // the file's bytes are read at once and kept in the program's own store (a file picked on a phone may not be readable later);
   // what was kept is read back before it is trusted. API.lost says that it is shown for this visit only.
@@ -130,6 +147,10 @@
     const v=g.getViewport({scale:k,offsetX:-r[0]*k,offsetY:-r[1]*k}); cv.width=Math.round((r[2]-r[0])*k); cv.height=Math.round((r[3]-r[1])*k); const c=cv.getContext('2d'); c.fillStyle='#fff'; c.fillRect(0,0,cv.width,cv.height); await g.render({canvasContext:c,viewport:v}).promise; }
   // on a narrow screen a whole printed line would come out too small to read: the book's own printed words, as they are, are set
   // one after another at a readable size, from the ayah's first word to its last
+  // a narrow column is shown as it is printed: the words of the ayah before, on the first line, and of the ayah after, on the last, are left white
+  function alone(cv,x){ const L=x.L||[], k=cv.width/(x.r[2]-x.r[0]), c=cv.getContext('2d'), n=L.length-1; if(n<0) return; c.save(); c.setTransform(1,0,0,1,0,0); c.fillStyle='#fff';
+    const band=(l,i,u,v)=>{ const q=L[i-1], m=L[i+1], t=Math.max(l.y-l.z*0.98,q?q.y+q.z*0.3:-1e9,x.r[1]), b=Math.min(l.y+l.z*0.42,m?m.y-m.z*0.9:1e9,x.r[3]); if(v>u&&b>t) c.fillRect(Math.floor((u-x.r[0])*k),Math.floor((t-x.r[1])*k),Math.ceil((v-u)*k),Math.ceil((b-t)*k)+1); };
+    const f=L[0], e=L[n]; if(!(f.a0>f.x0+f.z*0.4)) band(f,0,x.r[0],f.x0-f.z*0.08); if(!(e.a1<e.x1-e.z*0.4)) band(e,n,e.x1+e.z*0.12,x.r[2]); c.restore(); }
   async function flow(cv,x,cssW,px){ const g=await CUR.d.getPage(x.p+1), dpr=Math.min(3,Math.max(2,window.devicePixelRatio||1)), r=x.r; let k=px*dpr/x.z; k=Math.min(k,8000/(r[2]-r[0]),Math.sqrt(3e7/((r[2]-r[0])*(r[3]-r[1])))); const em=x.z*k, W=Math.round(cssW*em/px), T=document.createElement('canvas');
     const v=g.getViewport({scale:k,offsetX:-r[0]*k,offsetY:-r[1]*k}); T.width=Math.round((r[2]-r[0])*k); T.height=Math.round((r[3]-r[1])*k); const c=T.getContext('2d',{willReadFrequently:true}); c.fillStyle='#fff'; c.fillRect(0,0,T.width,T.height); await g.render({canvasContext:c,viewport:v}).promise;
     const words=[]; x.L.forEach((l,i)=>{ const q=x.L[i-1], n=x.L[i+1], base=(l.y-r[1])*k; let t0=base-l.z*k*0.98, t1=base+l.z*k*0.3; if(q&&q.y<l.y) t0=Math.max(t0,(q.y+q.z*0.27-r[1])*k); if(n&&n.y>l.y) t1=Math.min(t1,Math.max(base+l.z*k*0.2,(n.y-n.z*0.98-r[1])*k)); t0=Math.max(0,Math.floor(t0)); t1=Math.min(T.height,Math.ceil(t1)); if(t1-t0<2) return;
@@ -165,7 +186,7 @@
     const line=rk==='hafs'||!nm?'':M.length?'رواية '+esc(nm)+' هنا بمعنى آخر، وترجمتها في الحاشية المعلَّمة بخط ذهبي'+(M.every(x=>speaks(x.t,rk)===2)?' (في أحد الوجهين)':'')+'.':'';
     el.innerHTML='<div class="brb">'+head+lost()+(line?'<div class="brr">'+line+'</div>':'')+[...new Set(T.map(x=>x.p))].map(sheet).join('')
       +'<div class="brn">الآية عند الخط الذهبي، وهي هنا مكبّرة بحواشيها:</div>'+R.pieces.map((x,i)=>'<div class="brc'+(x.note?' note':'')+(mine(x)?' mine':'')+'" data-br="full" data-p="'+x.p+'" style="aspect-ratio:'+(x.r[2]-x.r[0]).toFixed(1)+'/'+(x.r[3]-x.r[1]).toFixed(1)+'"><canvas data-i="'+i+'"></canvas></div>').join('')+pick+'</div>';
-    el._pieces=R.pieces; await sheets(R.pieces); const w=el.clientWidth||Math.min(innerWidth-32,760); for(const cv of el.querySelectorAll('canvas[data-i]')){ if(!ok()) return ''; const x=R.pieces[+cv.dataset.i]; try{ const big=x.note?16:18; if(x.L&&x.L.length&&x.z*w/(x.r[2]-x.r[0])<big*0.78) await flow(cv,x,w,big); else await paint(cv,x.p,x.r,w); }catch(e){ API.err=String(e&&e.stack||e); } }
+    el._pieces=R.pieces; await sheets(R.pieces); const w=el.clientWidth||Math.min(innerWidth-32,760); for(const cv of el.querySelectorAll('canvas[data-i]')){ if(!ok()) return ''; const x=R.pieces[+cv.dataset.i]; try{ const big=x.note?16:18; if(x.L&&x.L.length&&x.z*w/(x.r[2]-x.r[0])<big*0.78) await flow(cv,x,w,big); else { await paint(cv,x.p,x.r,w); if(!x.note) alone(cv,x); } }catch(e){ API.err=String(e&&e.stack||e); } }
     return 'ok'; }
   // where the ayah should stand in a file whose numbers can't be read: as far into the book as its page is into the mushaf
   function guess(C,s,a){ let p=0; try{ p=MushafCtx.page()|0; }catch(e){} return Math.max(0,Math.min(C.n-1,Math.round(C.n*(p>0?p/604:gix(s,a)/N)))); }
@@ -187,7 +208,7 @@
     const [s,a,ok]=el._br; el.innerHTML='<div class="brn">جارٍ حفظ الكتاب…</div>'; let k; try{ k=await take(x); }catch(err){ API.err=String(err); k=-2; }
     if(k<0){ empty(el); el.querySelector('.brn').insertAdjacentHTML('beforebegin','<div class="brr brw">'+(k===-1?'هذا الملف ليس بصيغة PDF، فاختر ملف الكتاب.':'تعذّرت قراءة الملف من الجهاز، فاختره مرة أخرى.')+'</div>'); return; } fill(el,s,a,ok); },true);
 
-  const API=window.Bridges={NAME,fill,take,load,full,has:async()=>{ try{ return !!(await file()); }catch(e){ return true; } },forget:async()=>{ reset(); mem(HAD,null); await del(KEY); await del(IX); },_:{build,region,speaks,numbers,gix,N,flow,reset,use:c=>CUR=c}};
+  const API=window.Bridges={NAME,fill,take,load,full,has:async()=>{ try{ return !!(await file()); }catch(e){ return true; } },forget:async()=>{ reset(); mem(HAD,null); await del(KEY); await del(IX); },_:{build,plain,region,speaks,numbers,gix,N,flow,reset,use:c=>CUR=c}};
   // «ملفات كتبي» knows the book among others picked at once, and keeps it as this one
   const here=async()=>{ if(!(await load())) return; let k=null; try{ k=MushafCtx.ayahsOfPage(MushafCtx.page()).find(a=>a.s); }catch(e){} const R=k&&CUR.I.ok&&region(CUR.I,CUR.pages,k.s,k.a), P=R?R.pieces.filter(x=>!x.note):[]; full(P.length?P[0].p:k?CUR.I.ok?near(CUR.I,k.s,k.a):guess(CUR,k.s,k.a):0,R?R.pieces:[]); };
   const tell=()=>{ if(window.MyBooks) MyBooks.register({id:'bridges',name:NAME,short:'ترجمة فاضل سليمان',mus:false,file:/bridges? .*(?:trans|qur)|ترجم.*فاضل|فاضل.*ترجم/,say:['bridgestranslation'],open:()=>here().catch(()=>{})}); };

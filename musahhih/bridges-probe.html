@@ -1,14 +1,14 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bridges-probe</title>
 <!-- test of bridges.js on a made-up book (filler words, true ayah numbers): ?a=18:86&riw=warsh, ?put=1 keeps it as his copy, ?forget=1 removes it -->
-<body style="font:16px system-ui;margin:12px"><div id="log" dir="ltr"></div><div id="box"></div><script src="pageturn.js?v=15"></script><script src="own.js?v=1"></script><script src="bridges.js?v=14"></script><script>
+<body style="font:16px system-ui;margin:12px"><div id="log" dir="ltr"></div><div id="box"></div><script src="pageturn.js?v=15"></script><script src="own.js?v=1"></script><script src="bridges.js?v=16"></script><script>
 (async()=>{ const q=new URLSearchParams(location.search), log=x=>{ const d=document.createElement('div'); d.textContent=x; document.getElementById('log').append(d); };
   try{ const e=await navigator.storage.estimate(); log('used '+Math.round(e.usage/1e6)+' of '+Math.round(e.quota/1e6)+' MB, on the device: '+await Bridges.has()); }catch(e){}
   if(q.get('forget')){ await Bridges.forget(); log('forgotten: '+!(await Bridges.has())); return; }
-  if(q.get('put')){ const b=await (await fetch('data/bridges-test.pdf')).blob(); log('kept: '+await Bridges.take(new File([b],'test.pdf',{type:'application/pdf'}))+' '+(Bridges.err||'')); }
+  if(q.get('put')){ const b=await (await fetch('data/bridges-test.pdf?v=2')).blob(); log('kept: '+await Bridges.take(new File([b],'test.pdf',{type:'application/pdf'}))+' '+(Bridges.err||'')); }
   // ?t=1: once chosen, never asked for again. Each line must end with «ok»
   if(q.get('t')){ const el=document.getElementById('box'), ok=(n,v)=>log((v?'ok ':'BAD ')+n), asks=()=>/اختر ملف الكتاب من جهازك/.test(el.textContent), raw=(m,f)=>new Promise((y,n)=>{ const r=indexedDB.open('mus-ownlib',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onerror=()=>n(r.error); r.onsuccess=()=>{ const t=r.result.transaction('f',m), x=f(t.objectStore('f')); t.oncomplete=()=>{ r.result.close(); y(x&&x.result); }; t.onerror=()=>n(t.error); }; });
     if(await raw('readonly',o=>o.get('u:bridges'))){ log('a file is kept here already; not touched'); document.title='done'; return; }
-    const pdf=await (await fetch('data/bridges-test.pdf')).blob(), T=IDBDatabase.prototype.transaction, was=await raw('readonly',o=>o.get('mb:list')), fresh=()=>Bridges._.reset();
+    const pdf=await (await fetch('data/bridges-test.pdf?v=2')).blob(), T=IDBDatabase.prototype.transaction, was=await raw('readonly',o=>o.get('mb:list')), fresh=()=>Bridges._.reset();
     await Bridges.forget(); ok('no file: asks', await Bridges.fill(el,2,56)==='none'&&asks());
     // chosen with others in «ملفات كتبي»
     await raw('readwrite',o=>o.put(new Blob([pdf],{type:'application/pdf'}),'mb:f:brtest')); await raw('readwrite',o=>o.put((was||[]).concat([{k:'brtest',name:'Bridges_Translation_of_quran.pdf',size:pdf.size,n:9,book:'own:my-x',off:null}]),'mb:list'));
