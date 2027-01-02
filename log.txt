@@ -1,0 +1,18 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+52:21 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+52:22 ok   kh the picture is ready 163
+52:22 kh {"from":67,"to":67,"max":120,"label":"برواية خلف عن حمزة، السكت على المفصول","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+52:22 ok   kh nothing cut []
+52:22 ok   kh no line about Hafs 
+52:23 kh text ﴿يَٰٓأَيُّهَا ٱلرَّسُولُ بَلِّغْ مَآ أُنزِلَ إِلَيْكَ مِن رَّبِّكَۖ وَإِن لَّمْ تَفْعَلْ فَمَا بَلَّغْتَ رِسَالَتَهُۥۚ وَٱللَّهُ يَعْصِمُكَ مِنَ ٱلنَّاسِۗ إِنَّ ٱللَّهَ لَا يَهْدِي ٱلْقَوْمَ ٱلْكَٰفِرِينَ﴾
+[المائدة: ٦٧]
+برواية خلف عن حمزة، السكت على المفصول
+52:23 ok   kh translation is off 
+52:24 ok   kh translation came 
+52:25 ok   kh nothing cut with it []
+52:25 en 1
+52:25 ok   kh off again at the next share 
+52:25 no translation for ["خلف (ض). وإمامه حمزة (ف).","الكامل ص ١١٩، ومعه ١ ‹"]
+52:25 errors []
+52:25 ALL OK
