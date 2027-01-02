@@ -1,0 +1,11 @@
+ready 503
+ok   nothing of it loaded at opening 
+ok   2:255:taf:134 opened after 1795 "تفسير التحرير والتنوير: الآية ٢٥٥\nPage 17\nRefers to:\nAl-Baqarah 163\nPage 18\nPage 19\nThe rest (6 pages)\nتفسير التحرير والتنوير، ابن عاشور، الدار التونسية للنشر."
+ok   2:255:taf:134 {"names":69,"h":406,"over":[]}
+FAIL 2:255:qir opened after -1 
+ok   2:255:qir {"names":18,"h":657,"over":[]}
+ok   2:255:irb {"names":10,"h":326,"over":[]}
+ok   2:60:mut:m9 opened after 4383 "Mushaf of Al-Tibyan fi Mutashabihat al-Quran the ayah 60\nPage 9\nMushaf al-Tibyan fi Mutashabihat al-Quran, Yasir Muhammad Mursi Bayyumi, Dar al-Taqwa."
+ok   2:60:mut:m9 {"names":5,"h":563,"over":[]}
+errors: none
+FAILED: 1
