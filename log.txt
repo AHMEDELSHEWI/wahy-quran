@@ -1,0 +1,20 @@
+######## on 1s
+on heard  <0.5> يَجُررُهُۥۥۥۥ <3.2> ءِلَييي <5.1> ه <6.4> قَاالَبَنَءُممم <8.4> مَءِننن <9.8> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥۥ
+on {"wordEnds":49.2,"tone":[1.2],"fath":["PIECE 1.4 162ms","right 1.4 late 1315 over 1 w24","sound 1.45","said 2.93"],"rate":0.06816425932770828}
+stopped in 7.6
+on told [[46.2,"7:150","w21","insert",">ۦۦ","",false,"584ms",[0.1296,2.8296]],[50,"7:150","w24","riwaya",">","",true,"456ms",[0,1.1448]]]
+on errors {"7:150":["r w24 riwaya > early"]}
+on tries [[0,"1.20","ثُممممَء"],[1,"1.42","كُممممِء"]]
+######## short 100s
+short heard  <0.5> يَجُررُهُۥۥۥۥ <3.2> ءِلَييي <5.1> ه <6.4> قَاالَبَنَءُممم <8.4> مَءِننن <9.8> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥۥ
+short {"wordEnds":129.9,"tone":[1.2],"fath":["PIECE 1.25 4ms","right 1.32 late 1312 over 1 w24","sound 1.32","said 2.82"],"rate":0.06438860751040482}
+stopped in 1.1
+short told [[126.8,"7:150","w21","insert",">ۦۦ","",false,"541ms",[0.1296,2.7]],[130.7,"7:150","w24","riwaya",">","",true,"460ms",[0,1.1664]]]
+short errors {"7:150":["r w24 riwaya > early"]}
+short tries [[0,"1.20","ثُممممَء"],[1,"1.42","كُممممِء"],[0,"1.22","ثُممممَءِ"]]
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2201:195)
+    at async enginePull (<anonymous>:2206:13)
+    at async autoModel0 (<anonymous>:2680:206)
+    at async autoModel (<anonymous>:2675:34)
+END 149s
