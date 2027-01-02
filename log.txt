@@ -1,0 +1,26 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+40:02 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+40:02 ok   du the picture is ready 162
+40:03 du {"from":6,"to":6,"max":285,"label":"برواية الدوري عن أبي عمرو، توسط المنفصل","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+40:03 ok   du nothing cut []
+40:03 ok   du no line about Hafs 
+40:03 du text ﴿خَتَمَ ٱللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْۖ وَعَلَىٰٓ أَبْصٰ۪رِهِمْ غِشَٰوَةٌۖ وَلَهُمْ عَذَابٌ عَظِيمٌ﴾
+[البقرة: ٦]
+برواية الدوري عن أبي عمرو، توسط المنفصل
+41:55 ok   su the picture is ready 157
+41:55 su {"from":7,"to":7,"max":99,"label":"برواية السوسي عن أبي عمرو، قصر المنفصل","note":"","tr":""} []
+41:55 ok   su nothing cut []
+41:55 ok   su no line about Hafs 
+41:56 su text ﴿لَّوْ مَا تَاتِينَا بِٱلْمَلَٰٓئِكَةِ إِن كُنتَ مِنَ ٱلصَّٰدِقِينَ﴾
+[الحجر: ٧]
+برواية السوسي عن أبي عمرو، قصر المنفصل
+43:48 ok   ba the picture is ready 153
+43:48 ba {"from":266,"to":266,"max":285,"label":"برواية البزي عن ابن كثير","note":"","tr":""} []
+43:48 ok   ba nothing cut []
+43:48 ok   ba no line about Hafs 
+43:49 ba text ﴿يَٰأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ أَنفِقُوا۟ مِن طَيِّبَٰتِ مَا كَسَبْتُمُۥ وَمِمَّا أَخْرَجْنَا لَكُمُۥ مِنَ ٱلْأَرْضِۖ وَلَآ تَّيَمَّمُوا۟ ٱلْخَبِيثَ مِنْهُۥ تُنفِقُونَ وَلَسْتُمُۥ بِـَٔاخِذِيهِۦ إِلَّا أَن تُغْمِضُوا۟ فِيهِۦۚ وَٱعْلَمُوا۟ أَنَّ ٱللَّهَ غَنِيٌّ حَمِيدٌ﴾
+[البقرة: ٢٦٦]
+برواية البزي عن ابن كثير
+43:49 errors []
+43:49 ALL OK
