@@ -1,0 +1,16 @@
+raqm True
+f/book 1114 leaves 298809691
+2s size 298809691
+7s chosen 1525 [ [ 'own:by-mawsua1', 'own:by-mawsua2', 634, 1114 ] ]
+15s   ok   the new version came ""
+19s the first time of all (the shift is looked for) { n: 1, t: 1271 } want 1
+19s   ok   the shift is found by itself {"k":"mydyvrtgugvuc","off":[[300,15]]}
+22s ayat 10 right 9 missed [["106:1",2,1]] extra [] ms 253 373
+22s   ok   none has another ayah's part ""
+22s   ok   most are there 9
+35s   ok   an ayah it says nothing of shows nothing 0
+36s   ok   stands inside the panel [382,377,true,true,"موسوعة المتشابهات"]
+38s   ok   a touch opens the whole page ["41:43",481,"صفحة ٤٩٦ من ١١١٤"]
+39s   ok   closing it gives the ayah back ""
+39s   ok   no faults []
+39s FAILED 0
