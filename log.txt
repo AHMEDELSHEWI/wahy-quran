@@ -1,0 +1,9 @@
+old kept after 2276 shell-v1104
+new kept after 1446 shell-v1105
+  ok   his mistakes as they were 
+  ok   opens offline 
+  ok   the new place works, offline ["18:56:3","warsh|2:3:1","18:57:3"]
+  ok   both in the list 
+  ok   each time he says a word is kept, offline "2"
+errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8098/musahhih/') with script ('http://127.0.0.1:8098/musahhih/sw.js'): An unknown error occurred when fetching the script. @?page=300:0:0
+FAILED 0
