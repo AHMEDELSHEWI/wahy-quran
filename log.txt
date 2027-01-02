@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+45:56 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+45:57 ok   qs the picture is ready 155
+45:57 qs {"from":1,"to":1,"max":7,"label":"برواية قالون عن نافع، قصر المنفصل وسكون الميم","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+45:57 ok   qs nothing cut []
+45:57 ok   qs no line about Hafs 
+45:58 qs text ﴿ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ﴾
+[الفاتحة: ١]
+برواية قالون عن نافع، قصر المنفصل وسكون الميم
+45:58 errors []
+45:58 ALL OK
