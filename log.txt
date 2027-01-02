@@ -1,0 +1,37 @@
+######## on 1s
+ERR on Error: ReferenceError: __x is not defined
+    at <anonymous>:1:19
+    at <anonymous>:1:59 in __x("(pageOf(idx['7:150']))")
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fahs/nat/cdp.js:17:187)
+    at async open (/home/runner/work/wahy-quran/wahy-quran/fahs/scenes.js:3:31)
+    at async Object.on (/home/runner/work/wahy-quran/wahy-quran/fahs/scenes.js:4:84)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/w6.js:16:101
+######## stop 1s
+ERR stop Error: ReferenceError: __x is not defined
+    at <anonymous>:1:19
+    at <anonymous>:1:59 in __x("(pageOf(idx['7:150']))")
+    at Object.js (/home/runner/work/wahy-quran/wahy-quran/fahs/nat/cdp.js:17:187)
+    at async open (/home/runner/work/wahy-quran/wahy-quran/fahs/scenes.js:3:31)
+    at async Object.stop (/home/runner/work/wahy-quran/wahy-quran/fahs/scenes.js:4:84)
+    at async /home/runner/work/wahy-quran/wahy-quran/fahs/w6.js:16:101
+######## mend0 2s
+mend0 {"wordEnds":49.9,"tone":[16],"fath":["PIECE 17.55 1569ms","right 17.55 late 2652 over 1 w34","sound 17.6","said 18.39"],"rate":0.07793810667651271}
+stopped in 11.1
+mend0 errors {"7:150":["r w34 letter وَ>فَ early"]}
+mend0 tries []
+######## mend6 101s
+mend6 {"wordEnds":128.6,"tone":[],"fath":[],"rate":0.07813501447468173}
+stopped in 9.9
+mend6 errors {"7:150":["r w24 haraka ممممِ>ممممَ early mended"]}
+mend6 tries [[0,"1.31","قُممممَ"],[1,"1.42","قُممممِء"]]
+######## right 180s
+right {"wordEnds":0,"tone":[],"fath":[],"rate":0.07969815436235368}
+stopped in 10.2
+right errors {"7:150":[]}
+right tries [[0,"1.31","قُممممَ"],[1,"1.42","قُممممِء"]]
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2200:195)
+    at async enginePull (<anonymous>:2205:13)
+    at async autoModel0 (<anonymous>:2679:206)
+    at async autoModel (<anonymous>:2674:34)
+END 267s
