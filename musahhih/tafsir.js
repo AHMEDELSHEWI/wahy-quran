@@ -77,7 +77,7 @@
     // the last book is opened again at every ayah; one that has no file here is not, or its screen «choose the file» would stand at every word
     if(cur==='en-bridges'&&!asked&&window.Bridges&&!(await Bridges.has())){ if(my!==seq) return; cur='ar-tafsir-muyassar'; document.querySelectorAll('[data-tf]').forEach(x=>{ x.classList.toggle('on',x.dataset.tf===cur); if(x.dataset.tf==='en-bridges'){ const g=x.closest('.tfmore'); if(g) g.open=false; } }); }
     // (a book of the library, kutub.js: its index comes first; where it cannot be had, or the book has nothing on this ayah and was not asked for, the short tafsir stands in)
-    if(/^kt-/.test(cur)&&!asked){ let has=0; try{ has=window.Kutub&&(await Kutub.at('taf',s,a)).some(x=>x[1].includes(cur.slice(3))); }catch(e){} if(my!==seq) return; if(!has) cur='ar-tafsir-muyassar'; document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('on',x.dataset.tf===cur)); }
+    if(/^kt-/.test(cur)&&!asked){ let has=0; try{ has=window.Kutub&&await Kutub.holds(cur.slice(3),s,a); }catch(e){} if(my!==seq) return; if(!has) cur='ar-tafsir-muyassar'; document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('on',x.dataset.tf===cur)); }
     if(my!==seq) return; const t=NAME[cur];
     if(scan(cur)){ box.setAttribute('dir','rtl'); box.classList.add('tfscan'); TafScan.fill(box,cur,s,a,()=>my===seq&&box.isConnected); return; }
     if(cur==='en-bridges'&&window.Bridges){ box.classList.add('tfscan'); await Bridges.fill(box,s,a,()=>my===seq&&box.isConnected); return; }
