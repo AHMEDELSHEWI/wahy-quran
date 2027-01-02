@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+48:34 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+48:34 ok   ka the picture is ready 155
+48:34 ka {"from":63,"to":63,"max":110,"label":"بقراءة خلف العاشر","note":"","tr":""} ["WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+48:34 ok   ka nothing cut []
+48:34 ok   ka no line about Hafs 
+48:35 ka text ﴿قَالَ أَرَءَيْتَ إِذْ أَوَيْنَآ إِلَى ٱلصَّخْرَةِ فَإِنِّي نَسِيتُ ٱلْحُوتَ وَمَآ أَنسَىٰنِيهِ إِلَّا ٱلشَّيْطَٰنُ أَنْ أَذْكُرَهُۥۚ وَٱتَّخَذَ سَبِيلَهُۥ فِي ٱلْبَحْرِ عَجَبًا﴾
+[الكهف: ٦٣]
+بقراءة خلف العاشر
+48:35 errors []
+48:35 ALL OK
