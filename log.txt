@@ -1,0 +1,31 @@
+######## on 1s
+on {"wordEnds":47.7,"tone":[],"fath":[],"rate":0.06393160667578023}
+stopped in 7.9
+on errors {"7:150":["r w24 haraka ممممَ>ممممِ"]}
+on tries [[0,"1.41","ثقُممممِء"]]
+######## stop 92s
+stop {"wordEnds":117.9,"tone":[],"fath":[],"rate":0.06421243189782826}
+stopped in 9.4
+stop errors {"7:150":["r w24 haraka ممممَ>ممممِ","y w25 letter ءِ>ءءِ"]}
+stop tries [[0,"1.41","ثقُممممِء"],[0,"1.30","كُممممِ"]]
+######## mend0 167s
+mend0 {"wordEnds":192.8,"tone":[],"fath":[],"rate":0.06383117380532864}
+stopped in 7.3
+mend0 errors {"7:150":[]}
+mend0 tries []
+######## mend6 237s
+mend6 {"wordEnds":263.3,"tone":[14.7],"fath":["PIECE 16.02 1331ms","right 16.11 late 2000 over 1 w34","sound 16.11","said 17.12"],"rate":0.0644092394719147}
+stopped in 8.5
+mend6 errors {"7:150":["r w24 haraka ممممَ>ممممِ early mended","r w34 letter وَ>فَ early"]}
+mend6 tries [[0,"1.30","كُممممِ"],[1,"1.23","قُممممَء"]]
+######## right 310s
+right {"wordEnds":0,"tone":[348.9],"fath":["PIECE 348.9 3ms","right 349 late 861 over 1 w34","sound 349","said 350"],"rate":0.06403851517148626}
+stopped in 7.4
+right errors {"7:150":["r w34 letter وَ>فَ early"]}
+right tries [[0,"1.30","كُممممِ"],[1,"1.23","قُممممَء"]]
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2200:195)
+    at async enginePull (<anonymous>:2205:13)
+    at async autoModel0 (<anonymous>:2679:206)
+    at async autoModel (<anonymous>:2674:34)
+END 389s
