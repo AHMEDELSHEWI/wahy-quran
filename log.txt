@@ -1,0 +1,12 @@
+ready 3
+ok   nothing of it loaded at opening 
+ok   2:60:tad:m31 opened after 3827 "المصحف الجامع لعلوم القرآن: الآية ٦٠\nصفحة ٩\nالمصحف الجامع لعلوم القرآن، ياسر محمد مرسي بيومي."
+ok   2:60:tad:m31 {"names":1,"h":216,"over":[]}
+FAIL 4:3:asb:m41 opened after -1 
+ok   4:3:asb:m41 {"names":7,"h":212,"over":[]}
+FAIL 2:30:qir:m21 opened after -1 
+ok   2:30:qir:m21 {"names":16,"h":366,"over":[]}
+ok   10:74:taf:919 opened after 3056 "مفاتيح الغيب: الآية ٧٤\nالمجلد ١٧، صورة ١٤٧\nأحال إلى:\nالبقرة ٧\nالبقرة ٧\nإغلاق\nالمجلد ٢، صورة ٦٢\nبقية الكلام (صفحتان)\nرجوع إلى يونس ٧٤\nمفاتيح الغيب، الفخر الرازي، دار الفكر، ١٤٠١/١٩٨١."
+ok   10:74:taf:919 {"names":51,"h":269,"over":[]}
+errors: none
+FAILED: 2
