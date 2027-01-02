@@ -1,0 +1,109 @@
+ok   story salih:3 {"id":"qsD","box":[0,8,360,640],"over":["qsD +1051"],"cut":[],"wrong":[]}
+ok   story musa:2 {"id":"qsD","box":[0,22,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story yusuf:3 {"id":"qsD","box":[0,537,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-m {"id":"qsD","box":[0,11,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-m press0 {"id":"qsD","box":[0,11,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-m press1 {"id":"qsD","box":[0,11,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-m press2 {"id":"qsD","box":[0,11,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-l {"id":"qsD","box":[0,10,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-l press0 {"id":"qsD","box":[0,20,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-l press1 {"id":"qsD","box":[0,246,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-l press2 {"id":"qsD","box":[0,246,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-h {"id":"qsD","box":[0,33,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-h press0 {"id":"qsD","box":[0,12,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-h press1 {"id":"qsD","box":[0,8,360,640],"over":["qsD +13"],"cut":[],"wrong":[]}
+ok   story t-h press2 {"id":"qsD","box":[0,8,360,640],"over":["qsD +13"],"cut":[],"wrong":[]}
+ok   story t-s {"id":"qsD","box":[0,10,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-s press0 {"id":"qsD","box":[0,20,360,640],"over":[],"cut":[],"wrong":[]}
+ok   story t-s press1 {"id":"qsD","box":[0,8,360,640],"over":["qsD +13"],"cut":[],"wrong":[]}
+ok   story t-s press2 {"id":"qsD","box":[0,8,360,640],"over":["qsD +13"],"cut":[],"wrong":[]}
+ok   story home0 {"id":"qsD","box":[0,8,360,640],"over":["qsD +1051"],"cut":[],"wrong":[]}
+ok   story home1 {"id":"qsD","box":[0,8,360,640],"over":["qsD +1051"],"cut":[],"wrong":[]}
+ok   story home2 {"id":"qsD","box":[0,8,360,640],"over":["qsD +1051"],"cut":[],"wrong":[]}
+ok   story home3 {"id":"qsD","box":[0,8,360,640],"over":["qsD +1051"],"cut":[],"wrong":[]}
+ok   2:153 tab0 {"id":"wd","box":[0,8,360,640],"over":["wd +1229"],"cut":[],"wrong":[]}
+ok   2:153 low0 {"id":"wd","box":[0,8,360,640],"over":["wd +1229"],"cut":[],"wrong":[]}
+ok   2:153 lower0 {"id":"wd","box":[0,8,360,640],"over":["wd +1229"],"cut":[],"wrong":[]}
+FAIL 2:153 tab1 {"id":"wd","box":[0,8,360,640],"over":["wd +820","side tsp cutp +30"],"cut":[],"wrong":[]}
+FAIL 2:153 tab2 {"id":"wd","box":[0,8,360,640],"over":["wd +1902","side tsp cutp +28","side tsp cutp +28"],"cut":[],"wrong":[]}
+ok   2:153 tab3 {"id":"wd","box":[0,8,360,640],"over":["wd +335"],"cut":[],"wrong":[]}
+ok   2:153 tab4 {"id":"wd","box":[0,8,360,640],"over":["wd +2047"],"cut":[],"wrong":[]}
+ok   2:153 tab5 {"id":"wd","box":[0,8,360,640],"over":["wd +1650"],"cut":[],"wrong":[]}
+ok   2:153 tab6 {"id":"wd","box":[0,8,360,640],"over":["wd +708"],"cut":[],"wrong":[]}
+ok   2:153 low6 {"id":"wd","box":[0,8,360,640],"over":["wd +4099"],"cut":[],"wrong":[]}
+ok   2:153 lower6 {"id":"wd","box":[0,8,360,640],"over":["wd +4099"],"cut":[],"wrong":[]}
+only Arabic 2:153: بالعربية فقط (٣٣) of ٤٤ وقفة; cards still Arabic: 0
+ok   2:153 tab7 {"id":"wd","box":[0,8,360,640],"over":["wd +456"],"cut":[],"wrong":[]}
+FAIL 2:255 tab0 {"id":"wd","box":[0,8,360,640],"over":["wd +1237"],"cut":["تدبّر١١١"],"wrong":[]}
+FAIL 2:255 low0 {"id":"wd","box":[0,8,360,640],"over":["wd +1237"],"cut":["تدبّر١١١"],"wrong":[]}
+FAIL 2:255 lower0 {"id":"wd","box":[0,8,360,640],"over":["wd +1237"],"cut":["تدبّر١١١"],"wrong":[]}
+FAIL 2:255 tab1 {"id":"wd","box":[0,8,360,640],"over":["wd +752","side tsp cutp +33"],"cut":["تدبّر١١١"],"wrong":[]}
+FAIL 2:255 tab2 {"id":"wd","box":[0,8,360,640],"over":["wd +17357","side tsp cutp +30","side tsp cutp +28","side tsp cutp +30"],"cut":["تدبّر١١١"],"wrong":[]}
+FAIL 2:255 tab3 {"id":"wd","box":[0,8,360,640],"over":["wd +408"],"cut":["تدبّر١١١"],"wrong":[]}
+FAIL 2:255 tab4 {"id":"wd","box":[0,8,360,640],"over":["wd +2078"],"cut":["تدبّر١١١"],"wrong":[]}
+FAIL 2:255 tab5 {"id":"wd","box":[0,8,360,640],"over":["wd +1653"],"cut":["تدبّر١١١"],"wrong":[]}
+FAIL 2:255 tab6 {"id":"wd","box":[0,8,360,640],"over":["wd +3357"],"cut":["تدبّر١١١"],"wrong":[]}
+FAIL 2:255 low6 {"id":"wd","box":[0,8,360,640],"over":["wd +9242"],"cut":["تدبّر١١١"],"wrong":[]}
+FAIL 2:255 lower6 {"id":"wd","box":[0,8,360,640],"over":["wd +22871"],"cut":["تدبّر١١١"],"wrong":["﴿مَن ذَا ٱلَّذِي﴾ | ﴿أَمَّنۡ هَٰذَا ٱلَّ"]}
+only Arabic 2:255: بالعربية فقط (٤٩) of ١٠٩ وقفات; cards still Arabic: 0
+FAIL 2:255 tab7 {"id":"wd","box":[0,8,360,640],"over":["wd +1749"],"cut":["تدبّر١١١"],"wrong":[]}
+FAIL 18:65 tab0 {"id":"wd","box":[0,8,360,640],"over":["wd +1062"],"cut":["تدبّر٣٧"],"wrong":[]}
+FAIL 18:65 low0 {"id":"wd","box":[0,8,360,640],"over":["wd +1062"],"cut":["تدبّر٣٧"],"wrong":[]}
+FAIL 18:65 lower0 {"id":"wd","box":[0,8,360,640],"over":["wd +1062"],"cut":["تدبّر٣٧"],"wrong":[]}
+FAIL 18:65 tab1 {"id":"wd","box":[0,8,360,640],"over":["wd +549","side tsp cutp +34"],"cut":["تدبّر٣٧"],"wrong":[]}
+FAIL 18:65 tab2 {"id":"wd","box":[0,8,360,640],"over":["wd +5264","side tsp cutp +30","side tsp cutp +28","side tsp cutp +30"],"cut":["تدبّر٣٧"],"wrong":[]}
+FAIL 18:65 tab3 {"id":"wd","box":[0,8,360,640],"over":["wd +327"],"cut":["تدبّر٣٧"],"wrong":[]}
+FAIL 18:65 tab4 {"id":"wd","box":[0,8,360,640],"over":["wd +896"],"cut":["تدبّر٣٧"],"wrong":[]}
+FAIL 18:65 tab5 {"id":"wd","box":[0,8,360,640],"over":["wd +1594"],"cut":["تدبّر٣٧"],"wrong":[]}
+FAIL 18:65 tab6 {"id":"wd","box":[0,8,360,640],"over":["wd +6310"],"cut":["تدبّر٣٧"],"wrong":["﴿رَحۡمَةٗ مِّنَّا﴾ | ﴿رَحۡمَةٗ مِّنۡ عِند"]}
+FAIL 18:65 low6 {"id":"wd","box":[0,8,360,640],"over":["wd +6310"],"cut":["تدبّر٣٧"],"wrong":["﴿رَحۡمَةٗ مِّنَّا﴾ | ﴿رَحۡمَةٗ مِّنۡ عِند"]}
+FAIL 18:65 lower6 {"id":"wd","box":[0,8,360,640],"over":["wd +6310"],"cut":["تدبّر٣٧"],"wrong":["﴿رَحۡمَةٗ مِّنَّا﴾ | ﴿رَحۡمَةٗ مِّنۡ عِند"]}
+only Arabic 18:65: بالعربية فقط (١٧) of ٣٥ وقفة; cards still Arabic: 0
+FAIL 18:65 tab7 {"id":"wd","box":[0,8,360,640],"over":["wd +401"],"cut":["تدبّر٣٧"],"wrong":[]}
+FAIL 24:35 tab0 {"id":"wd","box":[0,8,360,640],"over":["wd +1556"],"cut":["تدبّر٧٥"],"wrong":[]}
+FAIL 24:35 low0 {"id":"wd","box":[0,8,360,640],"over":["wd +1556"],"cut":["تدبّر٧٥"],"wrong":[]}
+FAIL 24:35 lower0 {"id":"wd","box":[0,8,360,640],"over":["wd +1556"],"cut":["تدبّر٧٥"],"wrong":[]}
+FAIL 24:35 tab1 {"id":"wd","box":[0,8,360,640],"over":["wd +1949","side tsp cutp +36","side tsp cutp note wn +36","side tsp cutp +40"],"cut":["تدبّر٧٥"],"wrong":[]}
+FAIL 24:35 tab2 {"id":"wd","box":[0,8,360,640],"over":["wd +14894","side tsp cutp +22"],"cut":["تدبّر٧٥"],"wrong":[]}
+FAIL 24:35 tab3 {"id":"wd","box":[0,8,360,640],"over":["wd +327"],"cut":["تدبّر٧٥"],"wrong":[]}
+FAIL 24:35 tab4 {"id":"wd","box":[0,8,360,640],"over":["wd +1867"],"cut":["تدبّر٧٥"],"wrong":[]}
+FAIL 24:35 tab5 {"id":"wd","box":[0,8,360,640],"over":["wd +1590"],"cut":["تدبّر٧٥"],"wrong":[]}
+FAIL 24:35 tab6 {"id":"wd","box":[0,8,360,640],"over":["wd +2955"],"cut":["تدبّر٧٥"],"wrong":[]}
+FAIL 24:35 low6 {"id":"wd","box":[0,8,360,640],"over":["wd +13225"],"cut":["تدبّر٧٥"],"wrong":[]}
+FAIL 24:35 lower6 {"id":"wd","box":[0,8,360,640],"over":["wd +13225"],"cut":["تدبّر٧٥"],"wrong":[]}
+only Arabic 24:35: بالعربية فقط (٣٥) of ٧٣ وقفة; cards still Arabic: 0
+FAIL 24:35 tab7 {"id":"wd","box":[0,8,360,640],"over":["wd +1626"],"cut":["تدبّر٧٥"],"wrong":[]}
+FAIL 67:11 tab0 {"id":"wd","box":[0,8,360,640],"over":["wd +572"],"cut":["تدبّر٧"],"wrong":[]}
+FAIL 67:11 low0 {"id":"wd","box":[0,8,360,640],"over":["wd +572"],"cut":["تدبّر٧"],"wrong":[]}
+FAIL 67:11 lower0 {"id":"wd","box":[0,8,360,640],"over":["wd +572"],"cut":["تدبّر٧"],"wrong":[]}
+FAIL 67:11 tab1 {"id":"wd","box":[0,8,360,640],"over":["wd +751","side tsp cutp +34"],"cut":["تدبّر٧"],"wrong":[]}
+FAIL 67:11 tab2 {"id":"wd","box":[0,8,360,640],"over":["wd +1343"],"cut":["تدبّر٧"],"wrong":[]}
+FAIL 67:11 tab3 {"id":"wd","box":[0,8,360,640],"over":["wd +429"],"cut":["تدبّر٧"],"wrong":[]}
+FAIL 67:11 tab4 {"id":"wd","box":[0,8,360,640],"over":["wd +336"],"cut":["تدبّر٧"],"wrong":[]}
+FAIL 67:11 tab5 {"id":"wd","box":[0,8,360,640],"over":["wd +1648"],"cut":["تدبّر٧"],"wrong":[]}
+FAIL 67:11 tab6 {"id":"wd","box":[0,8,360,640],"over":["wd +2059"],"cut":["تدبّر٧"],"wrong":[]}
+FAIL 67:11 low6 {"id":"wd","box":[0,8,360,640],"over":["wd +2059"],"cut":["تدبّر٧"],"wrong":[]}
+FAIL 67:11 lower6 {"id":"wd","box":[0,8,360,640],"over":["wd +2059"],"cut":["تدبّر٧"],"wrong":[]}
+only Arabic 67:11: بالعربية فقط (١) of ٧ وقفات; cards still Arabic: 0
+FAIL 67:11 tab7 {"id":"wd","box":[0,8,360,640],"over":["wd +1346"],"cut":["تدبّر٧"],"wrong":[]}
+FAIL 108:1 tab0 {"id":"wd","box":[0,8,360,640],"over":["wd +1385"],"cut":["تدبّر٥٩"],"wrong":[]}
+FAIL 108:1 low0 {"id":"wd","box":[0,8,360,640],"over":["wd +1385"],"cut":["تدبّر٥٩"],"wrong":[]}
+FAIL 108:1 lower0 {"id":"wd","box":[0,8,360,640],"over":["wd +1385"],"cut":["تدبّر٥٩"],"wrong":[]}
+FAIL 108:1 tab1 {"id":"wd","box":[0,8,360,640],"over":["wd +2008","side tsp cutp +35","side tsp cutp wait note w +4","side tsp cutp +29"],"cut":["تدبّر٥٩"],"wrong":[]}
+FAIL 108:1 tab2 {"id":"wd","box":[0,8,360,640],"over":["wd +4691","side tsp cutp +30","side tsp cutp +28","side tsp cutp +30"],"cut":["تدبّر٥٩"],"wrong":[]}
+FAIL 108:1 tab3 {"id":"wd","box":[0,8,360,640],"over":["wd +297"],"cut":["تدبّر٥٩"],"wrong":[]}
+FAIL 108:1 tab4 {"id":"wd","box":[0,8,360,640],"over":["wd +334"],"cut":["تدبّر٥٩"],"wrong":[]}
+FAIL 108:1 tab5 {"id":"wd","box":[0,8,360,640],"over":["wd +1656"],"cut":["تدبّر٥٩"],"wrong":[]}
+FAIL 108:1 tab6 {"id":"wd","box":[0,8,360,640],"over":["wd +13289"],"cut":["تدبّر٥٩"],"wrong":[]}
+FAIL 108:1 low6 {"id":"wd","box":[0,8,360,640],"over":["wd +13289"],"cut":["تدبّر٥٩"],"wrong":[]}
+FAIL 108:1 lower6 {"id":"wd","box":[0,8,360,640],"over":["wd +13289"],"cut":["تدبّر٥٩"],"wrong":[]}
+only Arabic 108:1: بالعربية فقط (٢٤) of ٥٨ وقفة; cards still Arabic: 0
+FAIL 108:1 tab7 {"id":"wd","box":[0,8,360,640],"over":["wd +686","side tsp cutp wait note w +4"],"cut":["تدبّر٥٩"],"wrong":[]}
+FAIL 108:1 tab8 {"id":"wd","box":[0,8,360,640],"over":["wd +1903"],"cut":["تدبّر٥٩"],"wrong":[]}
+misses 445
+asked quranenc 116
+errors: EXC TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+    at scene (http://127.0.0.1:8099/musahhih/qisas.js?v=3:77:36)
+    at draw (http://127.0.0.1:8099/musahhih/qisas.js?v=3:44:60)
+    at Object.open (http://127.0.0.1:8099/musahhih/qisas.js?v=3:88:61)
+FAILED: 63 of 96
