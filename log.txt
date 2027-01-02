@@ -1,0 +1,2 @@
+tesseract 5.5.0
+186 none [] brackets 548
