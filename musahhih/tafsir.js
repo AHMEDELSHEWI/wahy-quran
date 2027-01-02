@@ -33,7 +33,7 @@
   const cache=new Map();
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let cur='ar-tafsir-muyassar'; // (it opens on the last book chosen that has its own pages; a typed text is only for the ayah it was opened at)
-  try{ const v=localStorage.getItem('mus.tafsir'); if(v&&NAME[v]&&((window.TafScan&&TafScan.has(v))||(v==='en-bridges'&&window.Bridges))) cur=v; }catch(e){}
+  try{ const v=localStorage.getItem('mus.tafsir'); if(v&&/^kt-/.test(v)) cur=v; else if(v&&NAME[v]&&((window.TafScan&&TafScan.has(v))||(v==='en-bridges'&&window.Bridges))) cur=v; }catch(e){}
 
   function clean(t){
     t=String(t||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|h\d|li)>/gi,'\n').replace(/<[^>]*>/g,'');
@@ -76,6 +76,8 @@
     const my=++seq;
     // the last book is opened again at every ayah; one that has no file here is not, or its screen «choose the file» would stand at every word
     if(cur==='en-bridges'&&!asked&&window.Bridges&&!(await Bridges.has())){ if(my!==seq) return; cur='ar-tafsir-muyassar'; document.querySelectorAll('[data-tf]').forEach(x=>{ x.classList.toggle('on',x.dataset.tf===cur); if(x.dataset.tf==='en-bridges'){ const g=x.closest('.tfmore'); if(g) g.open=false; } }); }
+    // (a book of the library, kutub.js: its index comes first; where it cannot be had, or the book has nothing on this ayah and was not asked for, the short tafsir stands in)
+    if(/^kt-/.test(cur)&&!asked){ let has=0; try{ has=window.Kutub&&(await Kutub.at('taf',s,a)).some(x=>x[1].includes(cur.slice(3))); }catch(e){} if(my!==seq) return; if(!has) cur='ar-tafsir-muyassar'; document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('on',x.dataset.tf===cur)); }
     if(my!==seq) return; const t=NAME[cur];
     if(scan(cur)){ box.setAttribute('dir','rtl'); box.classList.add('tfscan'); TafScan.fill(box,cur,s,a,()=>my===seq&&box.isConnected); return; }
     if(cur==='en-bridges'&&window.Bridges){ box.classList.add('tfscan'); await Bridges.fill(box,s,a,()=>my===seq&&box.isConnected); return; }
@@ -107,5 +109,5 @@
   },true);
 
   window.Tafsir={LIST,html,show,clean,find,
-    mount(s,a,D){ if(D&&window.TafScan) TafScan.use(D); const h=document.getElementById('tafsirH'); if(!h) return; h.dataset.s=s; h.dataset.a=a; document.querySelectorAll('[data-tf]').forEach(x=>{ if(window.TafScan&&!TafScan.on(x.dataset.tf,s)&&x.dataset.tf!==cur) x.hidden=true; }); show(s,a); }};
+    mount(s,a,D){ if(D&&window.TafScan) TafScan.use(D); const h=document.getElementById('tafsirH'); if(!h) return; h.dataset.s=s; h.dataset.a=a; document.querySelectorAll('[data-tf]').forEach(x=>{ if(window.TafScan&&!TafScan.on(x.dataset.tf,s)&&x.dataset.tf!==cur) x.hidden=true; }); const m=document.querySelector('#wdBody .tfmain'); if(m&&window.Kutub) Kutub.tafsirs(m,s,a,cur); show(s,a); }};
 })();
