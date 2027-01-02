@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+48:51 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+48:51 ok   rw the picture is ready 158
+48:51 rw {"from":89,"to":89,"max":96,"label":"برواية روح عن يعقوب، قصر المنفصل","note":"","tr":""} ["WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+48:51 ok   rw nothing cut []
+48:51 ok   rw no line about Hafs 
+48:52 rw text ﴿فَرَوْحٌ وَرَيْحَانٌ وَجَنَّتُ نَعِيمٍ﴾
+[الواقعة: ٨٩]
+برواية روح عن يعقوب، قصر المنفصل
+48:52 errors []
+48:52 ALL OK
