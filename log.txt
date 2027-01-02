@@ -1,0 +1,36 @@
+  ok   en الإعدادات [العربية] 18px  
+  ok   tr الإعدادات [العربية] 18px  
+  ok   hi الإعدادات [العربية] 18px  
+  ok   zh الإعدادات [العربية] 18px  
+  ok   sw الإعدادات [العربية] 18px  
+  ok   uz الإعدادات [ع] 17px  
+  ok   pt الإعدادات [ع] 14.5px  
+  ok   am الإعدادات [العربية] 18px  
+  ok   ml الإعدادات [ع] 13px  
+  ok   gu الإعدادات [العربية] 18px  
+  ok   ky الإعدادات [ع] 17.5px  
+  ok   hr الإعدادات [ع] 18px  
+  ok   as الإعدادات [العربية] 18px  
+  ok   ne الإعدادات [العربية] 18px  
+  ok   nl الإعدادات [العربية] 18px  
+  ok   ro الإعدادات [العربية] 18px  
+  ok   ja الإعدادات [العربية] 18px  
+  ok   km الإعدادات [العربية] 18px  
+  ok   mk الإعدادات [ع] 18px  
+  ok   lt الإعدادات [ع] 15.5px  
+  ok   kmr الإعدادات [العربية] 18px  
+  ok   ilp الإعدادات [العربية] 18px  
+  ok   ff الإعدادات [ع] 18px  
+  ok   ln الإعدادات [ع] 18px  
+  ok   sn الإعدادات [العربية] 18px  
+  ok   ak الإعدادات [العربية] 18px  
+  ok   nqo الإعدادات [ع] 18px  
+  ok   aa الإعدادات [العربية] 18px  
+  ok   back in Arabic 
+  ok   same page and riwaya [[300,"warsh"],[300,"warsh"]]
+  ok   no lang in the address 
+  ok   marked 
+  ok   a touch in Arabic does nothing 
+  ok   settings stay closed next time 
+errors: none
+FAILED: 0
