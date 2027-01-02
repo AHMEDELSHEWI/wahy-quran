@@ -1,0 +1,11 @@
+10s size 298216001
+22s chosen [ [ 'own:by-mawsua1', 'own:by-mawsua2', 634, 'seen0 1.00', 0, 1114 ] ] صفحة ١ من ١١١٤
+29s old version, wrong place صفحة ٦٥٠ من ١١١٤
+39s   ok   the new version came ""
+39s   ok   volume 2 at 634 [["own:by-mawsua1","own:by-mawsua2",634,"known",650,1114]]
+41s   ok   opens at its cover "صفحة ٦٣٤ من ١١١٤"
+43s   ok   volume 1 at leaf 1 "صفحة ١ من ١١١٤"
+50s   ok   then where he left it "صفحة ٨٠٠ من ١١١٤"
+50s   ok   kept after opening again [["own:by-mawsua1","own:by-mawsua2",634,"known",0,1114]]
+50s   ok   no faults []
+50s FAILED 0
