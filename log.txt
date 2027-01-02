@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+46:23 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+46:23 ok   shu the picture is ready 153
+46:24 shu {"from":5,"to":5,"max":98,"label":"برواية شعبة عن عاصم","note":"","tr":""} ["WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+46:24 ok   shu nothing cut []
+46:24 ok   shu no line about Hafs 
+46:24 shu text ﴿وَإِنِّي خِفْتُ ٱلْمَوَٰلِيَ مِن وَرَآءِي وَكَانَتِ ٱمْرَأَتِي عَاقِرًا فَهَبْ لِي مِن لَّدُنكَ وَلِيًّا﴾
+[مريم: ٥]
+برواية شعبة عن عاصم
+46:24 errors []
+46:24 ALL OK
