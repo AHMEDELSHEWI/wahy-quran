@@ -1,0 +1,39 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+40:04 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+40:04 ok   kh the picture is ready 156
+40:04 kh {"from":67,"to":67,"max":120,"label":"برواية خلف عن حمزة، السكت على المفصول","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+40:04 ok   kh nothing cut []
+40:04 ok   kh no line about Hafs 
+40:05 kh text ﴿يَٰٓأَيُّهَا ٱلرَّسُولُ بَلِّغْ مَآ أُنزِلَ إِلَيْكَ مِن رَّبِّكَۖ وَإِن لَّمْ تَفْعَلْ فَمَا بَلَّغْتَ رِسَالَتَهُۥۚ وَٱللَّهُ يَعْصِمُكَ مِنَ ٱلنَّاسِۗ إِنَّ ٱللَّهَ لَا يَهْدِي ٱلْقَوْمَ ٱلْكَٰفِرِينَ﴾
+[المائدة: ٦٧]
+برواية خلف عن حمزة، السكت على المفصول
+40:05 ok   kh translation is off 
+40:06 ok   kh the languages on one screen []
+40:06 FAIL kh tab w ["Azərbaycanca 62/57"]
+40:06 FAIL kh tab s ["Bahasa Melayu 65/57","Maguindanaon 66/57"]
+40:07 FAIL kh tab a ["Kinyarwanda 62/57"]
+40:07 ok   kh tab e []
+40:07 ok   kh translation came 
+40:08 ok   kh nothing cut with it []
+40:09 en 1
+40:09 ok   kh off again at the next share 
+42:01 ok   qa the picture is ready 155
+42:01 qa {"from":253,"to":254,"max":285,"label":"برواية قالون عن نافع، توسط المنفصل وصلة الميم","note":"","tr":""} []
+42:01 ok   qa nothing cut []
+42:01 ok   qa no line about Hafs 
+42:02 qa text ﴿ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَيُّ ٱلْقَيُّومُ (٢٥٣) لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلْأَرْضِۗ مَن ذَا ٱلَّذِي يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمُۥ وَمَا خَلْفَهُمُۥۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَاۚ وَهْوَ ٱلْعَلِيُّ ٱلْعَظِيمُ (٢٥٤)﴾
+[البقرة: ٢٥٣-٢٥٤]
+برواية قالون عن نافع، توسط المنفصل وصلة الميم
+42:02 ok   qa translation is off 
+42:03 ok   qa the languages on one screen []
+42:03 FAIL qa tab w ["Azərbaycanca 62/57"]
+42:03 FAIL qa tab s ["Bahasa Melayu 65/57","Maguindanaon 66/57"]
+42:03 FAIL qa tab a ["Kinyarwanda 62/57"]
+42:04 ok   qa tab e []
+42:04 ok   qa translation came 
+42:05 ok   qa nothing cut with it []
+42:05 en 2
+42:06 ok   qa off again at the next share 
+42:06 errors []
+42:06 6 FAILED
