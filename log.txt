@@ -1,0 +1,2 @@
+bash: line 1: 0822bd5a2e69b083afbf58077adbebec99258c96=1: command not found
+exit 127
