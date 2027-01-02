@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+48:47 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+48:47 ok   su the picture is ready 158
+48:48 su {"from":7,"to":7,"max":99,"label":"برواية السوسي عن أبي عمرو، قصر المنفصل","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+48:48 ok   su nothing cut []
+48:48 ok   su no line about Hafs 
+48:48 su text ﴿لَّوْ مَا تَاتِينَا بِٱلْمَلَٰٓئِكَةِ إِن كُنتَ مِنَ ٱلصَّٰدِقِينَ﴾
+[الحجر: ٧]
+برواية السوسي عن أبي عمرو، قصر المنفصل
+48:48 errors []
+48:48 ALL OK
