@@ -1,0 +1,20 @@
+######## stop190 2s
+stop190 heard  <0.5> ءَااتَااهُمَااصَاالِحَںں <3.6> ںجَعَلَاالَهُۥۥشُرَكَا <6.9> اااءَف <10.7> فِۦۦمَا <12.5> اااءَااتَااهُمَاا <15.9> فَتَعَاالَللَااهُع
+stop190 {"wordEnds":0,"tone":[35.9],"fath":["PIECE 35.99 59ms","right 36.01 late -47 over 1 w5","sound 36.01","said 37.74"],"rate":0.039736258356806234}
+stopped in 0.9
+stop190 told [[35.7,"7:190","w5","riwaya",">","",true,"247ms",[0.7344,1.7712000000000003]]]
+stop190 errors {"7:189":[],"7:190":["r w5 riwaya > early"]}
+stop190 tries [[0,"0.68","شُرَكَ"],[1,"1.59","كِركَںںںف"]]
+######## stop 67s
+stop heard  <0.5> يَجُررُهُۥۥۥۥ <3.2> ءِلَييي <5.1> ه <6.3> قَاالَبَنَءُممم <8.4> مَ <11.6> ءِننن <12.8> نَلقَومَستَضعَفُۥۥنِۦۦوَكَاادُۥۥ
+stop {"wordEnds":44.7,"tone":[],"fath":[],"rate":0.045139424353200334}
+stopped in 5.2
+stop told [[41.5,"7:150","w21","insert",">ۦۦ","",false,"358ms",[0.10799999999999998,2.6784000000000003]]]
+stop errors {"7:150":["r w24 haraka ممممِ>ممممَ"]}
+stop tries [[0,"1.32","قُممممَ"]]
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2201:195)
+    at async enginePull (<anonymous>:2206:13)
+    at async autoModel0 (<anonymous>:2680:206)
+    at async autoModel (<anonymous>:2675:34)
+END 155s
