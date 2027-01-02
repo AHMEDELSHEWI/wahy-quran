@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 9V45 96-Core Processor
+46:13 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+46:13 ok   rs the picture is ready 162
+46:14 rs {"from":7,"to":7,"max":7,"label":"برواية رويس عن يعقوب، قصر المنفصل","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+46:14 ok   rs nothing cut []
+46:14 ok   rs no line about Hafs 
+46:15 rs text ﴿صِۜرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهُمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهُمْ وَلَا ٱلضَّآلِّينَ﴾
+[الفاتحة: ٧]
+برواية رويس عن يعقوب، قصر المنفصل
+46:15 errors []
+46:15 ALL OK
