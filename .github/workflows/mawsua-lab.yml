@@ -1,0 +1,14 @@
+name: mawsua-lab
+on: { push: { branches: [ "lab-mawsua-src-find" ] } }
+permissions: { contents: write }
+env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd mjob; mkdir -p out; ( python3 find.py ) > out/log.txt 2>&1 || echo "exit $?" >> out/log.txt; tail -c 3000 out/log.txt
+      - if: always()
+        run: cd mjob/out && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm results && git push -qf "$TO" HEAD:refs/heads/lab-mawsua-find
