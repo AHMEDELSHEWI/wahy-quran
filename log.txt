@@ -1,0 +1,12 @@
+4
+model name	: AMD EPYC 7763 64-Core Processor
+48:33 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+48:34 ok   ha the picture is ready 158
+48:34 ha {"from":41,"to":41,"max":123,"label":"برواية أبو الحارث عن الكسائي","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+48:34 ok   ha nothing cut []
+48:34 ok   ha no line about Hafs 
+48:35 ha text ﴿وَقَالَ ٱرْكَبُوا۟ فِيهَا بِسْمِ ٱللَّهِ مَجْر۪ىٰهَا وَمُرْس۪ىٰهَآۚ إِنَّ رَبِّي لَغَفُورٌ رَّحِيمٌ﴾
+[هود: ٤١]
+برواية أبو الحارث عن الكسائي
+48:35 errors []
+48:35 ALL OK
