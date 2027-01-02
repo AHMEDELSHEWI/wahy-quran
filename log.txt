@@ -1,0 +1,31 @@
+######## on 1s
+on {"wordEnds":49.9,"tone":[],"fath":[],"rate":0.07636352544451253}
+stopped in 11.4
+on errors {"7:150":["r w24 haraka ممممَ>ممممِ"]}
+on tries none
+######## stop 96s
+stop {"wordEnds":123.4,"tone":[],"fath":[],"rate":0.0767099520904543}
+stopped in 13.1
+stop errors {"7:150":["r w24 haraka ممممَ>ممممِ","y w25 letter ءِ>ءءِ"]}
+stop tries none
+######## mend0 174s
+mend0 {"wordEnds":201.7,"tone":[],"fath":[],"rate":0.07820047871346696}
+stopped in 10.6
+mend0 errors {"7:150":[]}
+mend0 tries none
+######## mend6 248s
+mend6 {"wordEnds":275.5,"tone":[15],"fath":[],"rate":0.08545550871960761}
+stopped in 19.4
+mend6 errors {"7:150":["r w34 letter وَ>فَ early"]}
+mend6 tries none
+######## right 332s
+right {"wordEnds":0,"tone":[],"fath":[],"rate":0.07934752078499877}
+stopped in 11.4
+right errors {"7:150":[]}
+right tries none
+LOGS WARNING Error: http 200
+    at ask (<anonymous>:2193:195)
+    at async enginePull (<anonymous>:2198:13)
+    at async autoModel0 (<anonymous>:2653:206)
+    at async autoModel (<anonymous>:2648:34)
+END 414s
