@@ -1,0 +1,2 @@
+tesseract 5.5.0
+151 none [] with 123 all 299
