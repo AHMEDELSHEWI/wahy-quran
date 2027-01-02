@@ -1,0 +1,16 @@
+old kept after 2983 shell-v1088
+new kept after 1228 shell-v1089
+  ok   page kept 
+  ok   in Arabic nothing of the languages is fetched []
+  ok   in Arabic the words are as they were 
+  ok   the window of the languages 
+  ok   the language is on 
+  ok   the settings button is translated "Wird | Mistakes | Hafs 1405 | Hide | Search | Settings"
+  ok   page kept 
+  ok   the meaning is at the word 
+  ok   surahs brought quietly 24
+  ok   without a connection it opens in the language 
+  ok   and the meaning too 
+  ok   back to Arabic 
+errors: EXC TypeError: Failed to update a ServiceWorker for scope ('http://127.0.0.1:8098/musahhih/') with script ('http://127.0.0.1:8098/musahhih/sw.js'): An unknown error occurred when fetching the script.
+FAILED: 0
