@@ -5,21 +5,23 @@
    data/kt/<subject>-<surah>.json: {book: [[first ayah, last ayah, volume, leaf, y, last leaf, y], …]} and for the mushafs with the readings around them [first, last, volume, 0, [pieces]]
    How the places were found, and how they were proved: quran-corrector/kutub-ayat/ and the memory file kutub-ayat.md. A place not read on the page itself is not in these files. */
 window.Kutub=(()=>{ 'use strict';
-const V=1, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const V=2, AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const J={}, get=u=>J[u]||(J[u]=fetch(u+'?v='+V).then(r=>{ if(r.status===404) return {}; if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete J[u]; throw e; }));
 let C=null; const TAB={};   // the book's subject
 const last=t=>{ try{ return localStorage.getItem('mus.kt.'+t); }catch(e){ return null; } }, keep=(t,b)=>{ try{ localStorage.setItem('mus.kt.'+t,b); }catch(e){} };
+// (the mushafs: how far the picture's number stands from the page's; a page or two missing from a scan moves the rest)
+const shift=(o,l)=>{ if(!Array.isArray(o)) return o; let r=0; for(const [p,x] of o) if(x!=null&&l-x>=p) r=x; return r; };
 async function ready(){ if(C) return C; const c=await get('data/kutub.json'), S=TafScan.BOOKS;
   for(const t in c.t) for(const [,L] of c.t[t]) for(const b of L) TAB[b]=t;
   for(const b in c.b){ const [short,name,ed,vols]=c.b[b], slug='kt-'+b;
     S[slug]={item:'',br:[],dir:'',stem:'',off:0,last:0,name,ed,cut:1,onecol:1,find:(sl,s,a)=>place(b,s,a)};
-    vols.forEach((v,i)=>{ const p=v[1].split('/'), stem=p.pop(); S[slug+'#'+(i+1)]={item:v[0],br:[],dir:'',sub:p.join('/')||undefined,stem,off:0,last:v[2]-1,name,ed,cut:1,onecol:1,notes:c.b[b][4]?0:1,wnotes:c.b[b][4]?0:1,nofst:1,span:12,head:0,
-      lb:l=>[v[8],c.b[b][4]?'صفحة '+AR(l-v[7]):v[7]==null?'صورة '+AR(l+1):'صفحة '+AR(l+v[7])].filter(Boolean).join('، ')||'صورة '+AR(l+1)}; }); }
+    vols.forEach((v,i)=>{ const p=v[1].split('/'), stem=p.pop(); S[slug+'#'+(i+1)]={item:v[0],br:[],dir:'',sub:p.join('/')||undefined,stem,off:0,last:v[2]-1,name,ed,cut:1,onecol:1,notes:c.b[b][4]?0:1,wnotes:c.b[b][4]?0:1,nofst:1,span:12,head:0,W:v[9]||undefined,vec:v[0]==='musshaf_kuweit'?v[1].split('/').pop()+'.pdf':'',each:c.b[b][4]||0,
+      lb:l=>[v[8],c.b[b][4]?'صفحة '+AR(l-shift(v[7],l)):v[7]==null?'صورة '+AR(l+1):'صفحة '+AR(l+v[7])].filter(Boolean).join('، ')||'صورة '+AR(l+1)}; }); }
   return C=c; }
 const shard=(t,s)=>get('data/kt/'+t+'-'+s+'.json');
 const row=(L,a)=>{ let r=null; for(const x of L||[]) if(x[0]<=a&&a<=x[1]&&(!r||x[0]>=r[0])) r=x; return r; };
 async function place(b,s,a){ await ready(); const r=row((await shard(TAB[b],s))[b],a); if(!r) return {none:'ليس في هذا الكتاب كلام على هذه الآية وحدها.'};
-  const slug='kt-'+b+'#'+(r[2]+1), v=C.b[b][3][r[2]]; if(Array.isArray(r[4])) return {slug,from:r[0],to:r[1],pieces:r[4]};
+  const slug='kt-'+b+'#'+(r[2]+1), v=C.b[b][3][r[2]]; if(Array.isArray(r[4])) return {slug,from:r[0],to:r[1],pieces:r[4],label:r[5]?'':C.b[b][1]+': هوامش صفحة '+AR(r[4][0][0]-shift(v[7],r[4][0][0]))};
   const [, , , l0,y0,l1,y1]=r, [, , ,x0,x1,top,foot]=v, P=[]; for(let l=l0;l<=l1;l++){ const a0=l===l0?y0:top, b0=l===l1?y1:foot; if(b0-a0>18) P.push([l,x0,Math.max(0,a0),x1,b0]); }
   return {slug,from:r[0],to:r[1],pieces:P.length?P:[[l0,x0,y0,x1,Math.max(y1,y0+60)]]}; }
 // the books of a subject that speak of this ayah
