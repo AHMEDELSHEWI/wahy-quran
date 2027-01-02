@@ -1,0 +1,11 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+48:52 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+48:52 ok   hm the picture is ready 158
+48:53 hm {"from":245,"to":245,"max":286,"label":"","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+48:53 ok   hm nothing cut []
+48:53 ok   hm no line about Hafs 
+48:53 hm text ﴿مَّن ذَا ٱلَّذِي يُقْرِضُ ٱللَّهَ قَرْضًا حَسَنًا فَيُضَٰعِفَهُۥ لَهُۥ أَضْعَافًا كَثِيرَةًۚ وَٱللَّهُ يَقْبِضُ وَيَبْصُطُ وَإِلَيْهِ تُرْجَعُونَ﴾
+[البقرة: ٢٤٥]
+48:53 errors []
+48:53 ALL OK
