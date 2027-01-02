@@ -1,0 +1,18 @@
+name: lab-rabt
+on: { push: { branches: [ lab-rabt ] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { j: [ { n: ph0, c: "bash rblab/ap.sh; python3 rblab/pics2.py 0 1 pic.json" },  ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - env: { C: "${{ matrix.j.c }}" }
+        run: |
+          mkdir -p out; timeout 900 bash -c "$C" > log.txt 2>&1 || echo "exit $?" >> log.txt; tail -c 3000 log.txt
+      - if: always()
+        env: { TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          mkdir -p /tmp/o; openssl rand -hex 32 > /tmp/k; tar cz out | openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/k -out /tmp/o/a.bin; openssl pkeyutl -encrypt -pubin -inkey rblab/pub.pem -in /tmp/k -out /tmp/o/k.bin; split -b 90m /tmp/o/a.bin /tmp/o/a.; rm /tmp/o/a.bin
+          cp log.txt /tmp/o/; cd /tmp/o && echo ${{ github.sha }} > sha.txt && git init -q -b r . && git config user.name lab && git config user.email noreply@anthropic.com && git add -A && git commit -qm "lab-rabt results" && git push -qf "$TO" HEAD:refs/heads/lab-rabt-${{ matrix.j.n }}
