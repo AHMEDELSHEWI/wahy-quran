@@ -1,0 +1,20 @@
+13s   ok   only his books and the encyclopedia are listed ["own:by-mawsua1|موسوعة المتشابهات لتسهيل حفظ الآيات، المجلدان الأول والثاني"]
+13s   ok   one line for both volumes 
+13s   ok   no group «من ملفك» ["الشاطبية وكتب القراءات › الشروح والأصول","كتب الدكتور ياسر محمد مرسي بيومي"]
+13s   ok   public books stand 
+13s   ok   «ملفات كتبي» is nowhere in the page 
+14s   ok   the row has four icons of one width, one line [["المكتبة الوقفية",287,576,89],["تلاوات دون إنترنت",194,576,89],["نزِّل كل شيء",102,576,89],["العمل دون إنترنت",9,576,89]]
+14s   ok   settings on one screen [751,751,true]
+14s   ok   library on one screen [677,677,true]
+15s   ok   his group on one screen [407,407,true]
+17s   ok   the Huffaz with no file offers to choose {"dm":"","pg":"","say":"","mr":"","hz":"سورة التوبة، صفحة ٢٠٠","mb":""}
+18s   ok   no book of a file at the ayah 
+24s   FAIL English "موسوعة المتشابهات لتسهيل حفظ الآيات، المجلدان الأول والثاني"60c 20 627 644 645 62c 644 62f 627 646 20 627 644 623 648 644 20 648 627 644 62b 627 646 64a
+28s   ok   the encyclopedia asks for its file ["موسوعة المتشابهات لتسهيل حفظ الآيات، المجلدان الأول والثاني",{"dm":"موسوعة المتشابهات لتسهيل حفظ الآيات، المجلدان الأول والثاني","pg":"","say":"اختر ملف الكتاب من جهازك","mr":"","hz":"","mb":""}]
+35s   ok   chosen: it opens by itself {"dm":"موسوعة المتشابهات، المجلد الأول","pg":"صفحة ١ من ١١٢٦","say":"","mr":"","hz":"","mb":""}
+35s   ok   both volumes listed, the one line gone ["own:by-mawsua1|موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الأول","own:by-mawsua2|موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الثاني"]
+37s   ok   volume 2 at its own beginning ["موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الثاني",{"dm":"موسوعة المتشابهات، المجلد الثاني","pg":"صفحة ٦٤٠ من ١١٢٦","say":"","mr":"","hz":"","mb":""}]
+41s   ok   with no connection ["موسوعة المتشابهات لتسهيل حفظ الآيات، المجلد الأول",{"dm":"موسوعة المتشابهات، المجلد الأول","pg":"صفحة ١ من ١١٢٦","say":"","mr":"","hz":"","mb":""}]
+41s   ok   no faults in the page []
+41s err 
+41s FAILED 1
