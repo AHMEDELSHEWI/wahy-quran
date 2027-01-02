@@ -1,0 +1,46 @@
+4
+model name	: AMD EPYC 9V74 80-Core Processor
+40:04 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+40:04 ok   qs the picture is ready 158
+40:05 qs {"from":1,"to":1,"max":7,"label":"برواية قالون عن نافع، قصر المنفصل وسكون الميم","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+40:05 ok   qs nothing cut []
+40:05 ok   qs no line about Hafs 
+40:06 qs text ﴿ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ﴾
+[الفاتحة: ١]
+برواية قالون عن نافع، قصر المنفصل وسكون الميم
+41:57 ok   hm the picture is ready 159
+41:58 hm {"from":245,"to":245,"max":286,"label":"","note":"","tr":""} []
+41:58 ok   hm nothing cut []
+41:58 ok   hm no line about Hafs 
+41:59 hm text ﴿مَّن ذَا ٱلَّذِي يُقْرِضُ ٱللَّهَ قَرْضًا حَسَنًا فَيُضَٰعِفَهُۥ لَهُۥ أَضْعَافًا كَثِيرَةًۚ وَٱللَّهُ يَقْبِضُ وَيَبْصُطُ وَإِلَيْهِ تُرْجَعُونَ﴾
+[البقرة: ٢٤٥]
+43:50 ok   shu the picture is ready 159
+43:51 shu {"from":5,"to":5,"max":98,"label":"برواية شعبة عن عاصم","note":"","tr":""} []
+43:51 ok   shu nothing cut []
+43:51 ok   shu no line about Hafs 
+43:51 shu text ﴿وَإِنِّي خِفْتُ ٱلْمَوَٰلِيَ مِن وَرَآءِي وَكَانَتِ ٱمْرَأَتِي عَاقِرًا فَهَبْ لِي مِن لَّدُنكَ وَلِيًّا﴾
+[مريم: ٥]
+برواية شعبة عن عاصم
+45:43 ok   wa the picture is ready 167
+45:44 wa {"from":1,"to":1,"max":11,"label":"برواية ورش عن نافع من طريق الأزرق، طول البدل مع التقليل","note":"","tr":""} []
+45:44 ok   wa nothing cut []
+45:44 ok   wa no line about Hafs 
+45:44 wa text ﴿وَٱلضُّحۭيٰ﴾
+[الضحى: ١]
+برواية ورش عن نافع من طريق الأزرق، طول البدل مع التقليل
+47:36 ok   wf the picture is ready 176
+47:37 wf {"from":5,"to":5,"max":285,"label":"برواية ورش عن نافع من طريق الأزرق، قصر البدل مع الفتح","note":"","tr":""} []
+47:37 ok   wf nothing cut []
+47:37 ok   wf no line about Hafs 
+47:37 wf text ﴿إِنَّ ٱلَّذِينَ كَفَرُوا۟ سَوَآءٌ عَلَيْهِمُۥٓ ءَآنذَرْتَهُمُۥٓ أَمْ لَمْ تُنذِرْهُمْ لَا يُومِنُونَ﴾
+[البقرة: ٥]
+برواية ورش عن نافع من طريق الأزرق، قصر البدل مع الفتح
+49:29 ok   as the picture is ready 160
+49:29 as {"from":171,"to":171,"max":206,"label":"برواية ورش عن نافع من طريق الأصبهاني، قصر المنفصل","note":"","tr":""} []
+49:29 ok   as nothing cut []
+49:29 ok   as no line about Hafs 
+49:30 as text ﴿وَإِذْ نَتَقْنَا ٱلْجَبَلَ فَوْقَهُمْ كَا۬نَّهُۥ ظُلَّةٌ وَظَنُّوا۟ أَنَّهُۥ وَاقِعُۢ بِهِمْ خُذُوا۟ مَا ءَاتَيْنَٰكُم بِقُوَّةٍ وَٱذْكُرُوا۟ مَا فِيهِ لَعَلَّكُمْ تَتَّقُونَ﴾
+[الأعراف: ١٧١]
+برواية ورش عن نافع من طريق الأصبهاني، قصر المنفصل
+49:30 errors []
+49:30 ALL OK
