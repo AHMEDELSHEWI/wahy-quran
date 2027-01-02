@@ -26,7 +26,7 @@ function build(){ if(Z) return; css(); const A=PT().arrow; Z=document.createElem
   document.body.append(Z); V=Z.querySelector('.ptv'); S=Z.querySelector('.hzs'); NT=Z.querySelector('.ptn'); B=Z.querySelector('.ptT b'); F=Z.querySelector('.ptF span'); LN=Z.querySelector('.hzl'); B.textContent=NAME;
   PT().swipe(V,{el:()=>S.hidden?NT:S,can:d=>has(n+d),go:(d,x)=>turn(d,x)});
   Z.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('button'), mo=b&&b.dataset.hz==='more'; if(mo){ more(LN.hidden); return; } if(!LN.hidden&&!e.target.closest('.hzl')){ more(false); if(!b) return; } if(!b){ if(e.target.closest('.hzc')&&!touch(e)) zoom(e); return; }
-    if(b.classList.contains('ptx')) Z.close(); else if(b.dataset.pt) turn(+b.dataset.pt,0); else if(b.dataset.hz==='pick') { if(mine()) MB().open('huffaz'); else MB().pick('huffaz'); } else if(b.dataset.hz==='pub') show(1); else if(b.dataset.hz==='re'){ FR.forEach((f,id)=>{ if(!f._ld){ f.remove(); FR.delete(id); } }); show(n); } });
+    if(b.classList.contains('ptx')) Z.close(); else if(b.dataset.pt) turn(+b.dataset.pt,0); else if(b.dataset.hz==='pick') { more(false); if(mine()) MB().edit('huffaz',n); else MB().pick('huffaz'); } else if(b.dataset.hz==='pub') show(1); else if(b.dataset.hz==='re'){ FR.forEach((f,id)=>{ if(!f._ld){ f.remove(); FR.delete(id); } }); show(n); } });
   Z.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return; const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0; if(d&&!big){ e.preventDefault(); turn(d,0); } });
   MB().on(()=>{ if(Z.open){ wipe(); slide(); show(n); } });
   Z.addEventListener('close',()=>{ ++tok; const g=document.getElementById('gbub'); if(g&&Z.contains(g)) document.body.append(g); if(SL){ SL.remove(); SL=null; } FR.forEach(f=>f.remove()); FR.clear(); wipe(); });
@@ -44,7 +44,7 @@ function zoom(e){ const r=S.getBoundingClientRect(), fx=(e.clientX-r.left)/r.wid
 // the page's width on the screen, and the frame moved so that its page n fills exactly that
 function size(){ const w=V.clientWidth*(big?2.2:1); V.classList.toggle('big',big); S.style.width=w+'px'; const f=S._f; if(f){ S.style.height=(w*PH/PW)+'px'; f.style.transform='scale('+(w/PW)+') translate('+-M+'px,'+-S._i*STEP+'px)'; } else S.style.height=''; }
 function surah(p){ if(p>LAST) return ''; try{ const a=X().ayahsOfPage(p)[0]; return a?'سورة '+X().D().names[a.s-1]+'، ':''; }catch(e){ return ''; } }
-const pick=t=>'<button type="button" class="hzb" data-hz="pick">'+t+'</button>', again=()=>'<button type="button" class="hzb" data-hz="re">أعد المحاولة</button> '+pick(mine()?'ملفات كتبي':'اختر ملفات PDF');
+const chg=()=>pick(mine()?'تغيير ملف الكتاب':'أضف ملفات'), pick=t=>'<button type="button" class="hzb" data-hz="pick">'+t+'</button>', again=()=>'<button type="button" class="hzb" data-hz="re">أعد المحاولة</button> '+pick(mine()?'تغيير ملف الكتاب':'اختر ملفات PDF');
 
 function show(p){ p=Math.max(1,Math.min(last(),p|0||1)); n=p; const my=++tok; try{ localStorage.setItem('mus.lib.huffaz',p); }catch(e){}
   F.textContent=surah(p)+'صفحة '+AR(p); if(SL) SL.set(p); PT().state(Z,{n:p,has}); if(own(p)) return fromFile(p,my); const q=PUB.find(q=>p>=q.a&&p<=q.b); return q?fromPub(q,p):none(p); }
@@ -59,7 +59,7 @@ function frame(q,i){ let f=FR.get(q.id); if(!f){ f=document.createElement('ifram
 function soon(f,ms){ f._ok=0; clearTimeout(f._w); f._w=setTimeout(()=>{ f._ok=1; if(S._f!==f) return; if(f._late){ f._late=0; stage(true); size(); } wait(false); },ms); }
 function wait(on,t){ const w=S.querySelector('.hzw'); w.hidden=!on; if(on) w.textContent=t||'جارٍ فتح الصفحة…'; }
 function fromPub(q,p){ stage(true); wipeOn(); const i=p-q.a+q.pre; if(!navigator.onLine&&!(FR.get(q.id)||{})._ld){ stage(false); line(''); NT.innerHTML='تحتاج هذه الصفحة إلى الإنترنت، أو إلى ملفاتك.<br>'+again(); S._f=null; return; }
-  const f=frame(q,i); FR.forEach(x=>x.style.visibility=x===f?'':'hidden'); S._f=f; S._i=i; size(); wait(!f._ok); tie(); line('<span>من موقع الناشر، دار الحفاظ</span>'+pick('ملفات كتبي'));
+  const f=frame(q,i); FR.forEach(x=>x.style.visibility=x===f?'':'hidden'); S._f=f; S._i=i; size(); wait(!f._ok); tie(); line('<span>من موقع الناشر، دار الحفاظ</span>'+chg());
   // nothing after 20 seconds: said, with a way on; if the frame comes after all, it is shown
   clearTimeout(f._t); f._late=0; if(!f._ld) f._t=setTimeout(()=>{ if(f._ld||S._f!==f||!Z.open) return; f._late=1; stage(false); NT.innerHTML='تعذّر فتح الصفحة من موقع الناشر.<br>'+again(); },20000);
   const nx=PUB[PUB.indexOf(q)+1]; if(nx&&p>=q.b-1) frame(nx,nx.pre); FR.forEach((x,id)=>{ if(id!==q.id&&!(nx&&id===nx.id)&&FR.size>2){ x.remove(); FR.delete(id); } }); }
@@ -69,14 +69,14 @@ const own=p=>MB().find('huffaz',p);
 function wipe(){ CV.forEach(q=>q.then(c=>{ if(c) c.width=c.height=0; }).catch(()=>{})); CV.clear(); wipeOn(); }
 function wipeOn(){ S.querySelectorAll('canvas').forEach(c=>c.remove()); C=null; }
 function draw(p){ let q=CV.get(p); if(q) return q; q=MB().canvas('huffaz',p,Math.min(V.clientWidth*2.2*Math.min(2,window.devicePixelRatio||1),2400)); CV.set(p,q); q.catch(()=>{ if(CV.get(p)===q) CV.delete(p); }); return q; }
-async function fromFile(p,my){ stage(true); S._f=null; FR.forEach(f=>f.style.visibility='hidden'); line('<span>من ملفاتك</span>'+pick('ملفات كتبي')); size();
+async function fromFile(p,my){ stage(true); S._f=null; FR.forEach(f=>f.style.visibility='hidden'); line('<span>من ملفاتك</span>'+chg()); size();
   if(!C) S.style.height=(S.clientWidth*PH/PW)+'px'; const t=setTimeout(()=>{ if(my===tok) wait(true); },250); let c=null; try{ c=await draw(p); }catch(e){ API.err=String(e&&e.stack||e); } clearTimeout(t); if(my!==tok) return; wait(false); S.style.height='';
-  if(!c){ stage(false); NT.innerHTML='تعذّرت قراءة هذه الصفحة من ملفك.<br>'+pick('ملفات كتبي'); return; } wipeOn(); C=c; c.setAttribute('role','img'); c.setAttribute('aria-label','صفحة '+AR(p)); S.prepend(c);
+  if(!c){ stage(false); NT.innerHTML='تعذّرت قراءة هذه الصفحة من ملفك.<br>'+chg(); return; } wipeOn(); C=c; c.setAttribute('role','img'); c.setAttribute('aria-label','صفحة '+AR(p)); S.prepend(c);
   for(const d of [1,-1]) if(has(p+d)&&own(p+d)) draw(p+d); for(const [k,q] of [...CV]) if(Math.abs(k-p)>1){ CV.delete(k); q.then(x=>{ if(x&&x!==C) x.width=x.height=0; }).catch(()=>{}); } }
 
 function slide(){ if(SL){ SL.remove(); SL=null; } if(window.UI2&&UI2.slider) SL=UI2.slider({max:last(),value:n||1,parent:Z,label:k=>surah(k)+'صفحة '+AR(k),go:k=>show(k)}); }
 // his own files open in the reader of the library's mushafs (mushafs.js), where every word answers a touch and the ayah he came from is underlined; this window stays for the publisher's pages
-async function open(p,k,pub){ AYK=k||''; if(!pub){ let q=p||(Z&&Z.open?n:0); if(!q) try{ q=X().page(); }catch(e){} q=q||1; try{ await MB().ready(); }catch(e){} if(MB().placed('huffaz')&&window.MushafReader&&(own(q)||!PUB.some(x=>q>=x.a&&q<=x.b))){ const w=document.getElementById('wd'), was=w&&w.open; if(Z&&Z.open) Z.close(); if(was) w.close(); window.MushafReaderOnClose=()=>{ window.MushafReaderOnClose=null; if(was) try{ w.showModal(); }catch(e){} }; await window.MushafReader.ready(); if(await window.MushafReader.open('huffaz',NAME,()=>MB().open(),q,k)!==false) return true; window.MushafReaderOnClose=null; } }
+async function open(p,k,pub){ AYK=k||''; if(!pub){ let q=p||(Z&&Z.open?n:0); if(!q) try{ q=X().page(); }catch(e){} q=q||1; try{ await MB().ready(); }catch(e){} if(MB().placed('huffaz')&&window.MushafReader&&(own(q)||!PUB.some(x=>q>=x.a&&q<=x.b))){ const w=document.getElementById('wd'), was=w&&w.open; if(Z&&Z.open) Z.close(); if(was) w.close(); window.MushafReaderOnClose=()=>{ window.MushafReaderOnClose=null; if(was) try{ w.showModal(); }catch(e){} }; await window.MushafReader.ready(); if(await window.MushafReader.open('huffaz',NAME,()=>{ let p=q; try{ p=+localStorage.getItem('mus.lib.huffaz')||q; }catch(e){} MB().edit('huffaz',p,()=>open(p)); },q,k)!==false) return true; window.MushafReaderOnClose=null; } }
   build(); if(!p&&Z.open) p=n; if(!p) try{ p=X().page(); }catch(e){} if(!Z.open){ try{ Z.showModal(); }catch(e){ Z.setAttribute('open',''); } Z.classList.remove('tdrop'); Z.focus({preventScroll:true}); } big=false; stage(false); NT.textContent='';
   try{ await MB().ready(); }catch(e){} n=p||1; slide(); show(n); V.scrollTop=0; return true; }
 const API={NAME,open,show,_:{PUB,get n(){ return n; },get Z(){ return Z; }}};

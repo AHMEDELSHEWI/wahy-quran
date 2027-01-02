@@ -30,7 +30,7 @@ const books=[
  {id:'own:by-1700',p:'دار اللؤلؤة',t:'١٧٠٠ آية تفهم خطأ في القرآن، مع بيان المعنى والفهم الصحيح',w:'ايه تفهم خطا',pages:527},
  {id:'own:by-dalil',t:'دليل المشتاقين إلى كيفية تعلم وحفظ القرآن الكريم',w:'دليل المشتاقين'}];
 // the books of the readings in his list (his pictures, Dec 24 2026) that are sold, or whose owners forbid copying, or of which no whole public copy was found: each opens from his own PDF
-const NOWG=T+' › تُفتح الآن', G2='الشاطبية وكتب القراءات › تُضاف من ملفك', L2=[
+const NOWG=T, G2='الشاطبية وكتب القراءات', L2=[
  ['sh-ghamdi','متن الشاطبية، تحقيق علي الغامدي','الشاطبية للغامدي','شاطبيه غامدي'],
  ['tb-fikri','طيبة النشر في القراءات العشر، تحقيق إيهاب فكري','الطيبة لإيهاب فكري','طيبه فكري'],
  ['sh-tashil','التسهيل لقراءات التنزيل من الشاطبية والدرة، لمحمد فهد خاروف','التسهيل لخاروف','تسهيل لقراءات التنزيل','تسهيل خاروف',1],
@@ -47,8 +47,8 @@ for(const x of L2) books.push({id:'own:'+x[0],g:G2,t:x[1],s:x[2],w:x[3],w2:x[4],
 const M=new Map(books.map(b=>[b.id,b])), get=id=>M.get(id), OWN=id=>String(id).startsWith('own:');
 // a book of his that the program has no name for (myfiles.js): it is known here by its file's name, so that the ayah's page opens in it
 function add(x){ const o=M.get(x.id); if(o){ Object.assign(o,x); return; } books.push(x); M.set(x.id,x); }
-// the library: the four that open at once, then those that open from his own files (one whose file he has is moved to its place by myfiles.js, shelf)
-function into(B){ B.push([NOWG,books.filter(b=>b.live).map(b=>[b.id,b.t])],[T+' › تُضاف من ملفك',books.filter(b=>!b.live&&!b.g).map(b=>[b.id,b.t])],[G2,books.filter(b=>b.g).map(b=>[b.id,b.t])]); }
+// the library: the four that open at once. Those that open from his own files are named there only when he has them (myfiles.js, shelf); his words, Jan 2 2027: «لأن الباقي من الكتب مش عندي اصلا»
+function into(B){ B.push([NOWG,books.filter(b=>b.live).map(b=>[b.id,b.t])]); }
 // the shift of his own copy: the one he or the picker set, {off} (the shift) or {front} (how many PDF pages stand before page 1); else that of a file the public has too, by its exact size
 async function shift(id,blob){ const L=window.OwnLib; if(!L) return null; const o=await L.get('o:'+id); if(o&&Number.isFinite(o.off)) return o.off; if(o&&Number.isFinite(o.front)) return o.front-1; const k=blob&&((get(id)||{}).known||[]).find(x=>x[0]===blob.size); return k?k[1]:null; }
 // his own mushaf-like books that are on the device with a known shift: they too open at the ayah's page
