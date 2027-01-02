@@ -1,0 +1,44 @@
+ok   page {"id":"dock","box":[0,730,384,785],"over":[],"cut":[],"wrong":[]}
+ok   wird {"id":"hmD","box":[0,208,384,785],"over":[],"cut":[],"wrong":[]}
+FAIL wird tab1 {"id":"hmD","box":[0,231,384,785],"over":[],"cut":["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"],"wrong":[]}
+ok   wird tab2 {"id":"hmD","box":[0,8,384,785],"over":["hmD +58"],"cut":[],"wrong":[]}
+ok   wird tab3 {"id":"hmD","box":[0,386,384,785],"over":[],"cut":[],"wrong":[]}
+ok   log {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   log tab1 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   log tab2 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   log tab3 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   mushaf {"id":"musD","box":[0,30,384,785],"over":[],"cut":[],"wrong":[]}
+ok   search {"id":"adwSrch","box":[0,487,384,785],"over":[],"cut":[],"wrong":[]}
+ok   settings {"id":"toolsD","box":[0,79,384,785],"over":[],"cut":[],"wrong":[]}
+ok   languages {"id":"lxD","box":[0,20,384,785],"over":[],"cut":[],"wrong":[]}
+ok   languages tab0 {"id":"lxD","box":[0,181,384,785],"over":[],"cut":[],"wrong":[]}
+ok   languages tab1 {"id":"lxD","box":[0,20,384,785],"over":[],"cut":[],"wrong":[]}
+ok   languages tab2 {"id":"lxD","box":[0,44,384,785],"over":[],"cut":[],"wrong":[]}
+ok   languages tab3 {"id":"lxD","box":[0,89,384,785],"over":[],"cut":[],"wrong":[]}
+ok   languages search {"id":"lxD","box":[0,364,384,785],"over":[],"cut":[],"wrong":[]}
+ar,ja,en,ku,kmr
+ok   meanings of the page {"id":"lxP","box":[0,8,384,785],"over":["lxP +491"],"cut":[],"wrong":[]}
+ok   hold word {"id":"gbub","box":[12,201,372,777],"over":[],"cut":[],"wrong":[]}
+FAIL hold word tab1 {"id":"gbub","box":[12,247,372,803],"over":[],"cut":[],"wrong":[]}
+ok   hold word tab2 {"id":"gbub","box":[12,86,372,777],"over":["gbub +31"],"cut":[],"wrong":[]}
+ok   word panel {"id":"wd","box":[0,8,384,785],"over":["wd +783"],"cut":[],"wrong":[]}
+ok   the meaning follows to the next word
+ok   and to the next ayah
+ok   word panel tab0 {"id":"wd","box":[0,8,384,785],"over":["wd +1035"],"cut":[],"wrong":[]}
+FAIL word panel tab1 {"id":"wd","box":[0,8,384,785],"over":["wd +617","side tsp cutp +34"],"cut":[],"wrong":[]}
+ok   word panel tab2 {"id":"wd","box":[0,8,384,785],"over":["wd +1519"],"cut":[],"wrong":[]}
+ok   word panel tab3 {"id":"wd","box":[0,8,384,785],"over":["wd +325"],"cut":[],"wrong":[]}
+ok   word panel tab4 {"id":"wd","box":[0,8,384,785],"over":["wd +1316"],"cut":[],"wrong":[]}
+ok   word panel tab5 {"id":"wd","box":[0,8,384,785],"over":["wd +1645"],"cut":[],"wrong":[]}
+ok   word panel tab6 {"id":"wd","box":[0,8,384,785],"over":["wd +3599"],"cut":[],"wrong":[]}
+ok   word panel tab7 {"id":"wd","box":[0,8,384,785],"over":["wd +456"],"cut":[],"wrong":[]}
+ok   errors 2:255 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   errors open 2:255 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   errors 4:11 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   errors open 4:11 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   errors 112:1 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+ok   errors open 112:1 {"id":"natD","box":[0,0,384,785],"over":[],"cut":[],"wrong":[]}
+misses 57
+asked quranenc 33
+errors: none
+FAILED: 3 of 37
