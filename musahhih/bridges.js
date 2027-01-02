@@ -6,7 +6,7 @@
 //    page itself is drawn from the file, sharp at any size, with the footnotes of the ayah (the readings) under it.
 (function(){
   'use strict';
-  const KEY='u:bridges', IX='x:bridges', VER=2;
+  const KEY='u:bridges', IX='x:bridges', VER=3;
   const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const CNT=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
@@ -28,9 +28,50 @@
     const R=[]; let n=tail.length?tail[tail.length-1]:-1; while(n>=0){ R.push(nodes[n]); n=from[n]; } return R.reverse(); }
   // The printed page has the mushaf's text beside the translation (his picture, Jan 2 2027): its column and its numbers are left out of the reading
   const ARB=/[\u0621-\u064A\u0671-\u06D3\uFB50-\uFDFF\uFE70-\uFEFF\uE000-\uF8FF]/, LAT=/[A-Za-z]/;
-  const plain=pages=>pages.map(P=>{ const R=P.filter(t=>ARB.test(t[0])), E=P.filter(t=>LAT.test(t[0])&&!ARB.test(t[0])); if(!R.length||!E.length) return P;
-    const Z=new Map(); for(const t of E) Z.set(Math.round(t[4]*2),(Z.get(Math.round(t[4]*2))||0)+t[0].length); const z=[...Z].sort((a,b)=>b[1]-a[1])[0][0], B=E.filter(t=>Math.round(t[4]*2)===z), lo=Math.min(...B.map(t=>t[1])), hi=Math.max(...B.map(t=>t[1]+t[3]));
-    return P.filter(t=>!ARB.test(t[0])&&(LAT.test(t[0])||(t[1]<=hi+2&&t[1]+t[3]>=lo-t[4]*3))); });
+  // its letters may be written in the file as Latin ones (an old font): then that side of the page holds no English word
+  const EW=/^(?:the|and|of|to|you|who|they|he|is|in|that|for|them|their|his|we|it|from|with|not|are|have|will)$/i;
+  function split(pages){ const E=[], A=[], far=[], zs=[]; let L=0,lw=0,R=0,rw=0;
+    pages.forEach((P,p)=>{ const Z=new Map(); let ar=0; for(const t of P){ if(ARB.test(t[0])) ar=1; else if(LAT.test(t[0])) Z.set(Math.round(t[4]*2),(Z.get(Math.round(t[4]*2))||0)+t[0].length); } const z=[...Z].sort((a,b)=>b[1]-a[1])[0]; zs[p]=[ar,z?z[0]:0];
+      if(!ar){ const x0=Math.min(...P.map(t=>t[1])), x1=Math.max(...P.map(t=>t[1]+t[3])), m=(x0+x1)/2; far[p]=m; for(const t of P){ const w=t[0].split(/\s+/), k=w.filter(x=>EW.test(x)).length; if(t[1]>=m-2){ R+=w.length; rw+=k; } else if(t[1]+t[3]<=m+2){ L+=w.length; lw+=k; } } } });
+    const coded=R>3000&&L>3000&&lw/L>0.12&&rw/R<0.01;
+    pages.forEach((P,p)=>{ const [ar,z]=zs[p]; if(!ar){ if(coded){ E.push(P.filter(t=>t[1]<far[p]-2)); A.push(P.filter(t=>t[1]>=far[p]-2&&!/^[A-ZÂÎÛÊ][A-ZÂÎÛÊ .,‘’'\-–0-9]{5,}$/.test(t[0]))); } else { E.push(P); A.push([]); } return; }
+      const B=P.filter(t=>LAT.test(t[0])&&!ARB.test(t[0])&&Math.round(t[4]*2)===z); if(!B.length){ E.push(P); A.push([]); return; } const lo=Math.min(...B.map(t=>t[1])), hi=Math.max(...B.map(t=>t[1]+t[3]));
+      // a number belongs to the words it stands nearest to on its line
+      const H=P.filter(t=>ARB.test(t[0])), gap=(t,S)=>Math.min(1e9,...S.filter(q=>Math.abs(q[2]-t[2])<Math.max(q[4],t[4])*0.7).map(q=>Math.max(0,q[1]-t[1]-t[3],t[1]-q[1]-q[3])));
+      const keep=t=>{ if(ARB.test(t[0])||/[٠-٩۰-۹]/.test(t[0])) return false; if(LAT.test(t[0])) return true; const u=gap(t,B), w=gap(t,H); return Math.min(u,w)<t[4]*4?u<=w:t[1]<=hi+2&&t[1]+t[3]>=lo-t[4]*3; }; E.push(P.filter(keep)); A.push(P.filter(t=>!keep(t))); });
+    return {E,A}; }
+  const plain=pages=>split(pages).E;
+
+  // ---------- the ayah itself, in the mushaf's column (his drawing, Jan 2 2027: a gold line on the right of the ayah and on the left of its translation) ----------
+  // A: the pieces of that column, page by page. Lines: [baseline, letter size, left, right, what it is]. Ends: where each ayah's number stands: [page, line, x]
+  const DG=/[0-9٠-٩۰-۹]/, dg=c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)>=0?'٠١٢٣٤٥٦٧٨٩'.indexOf(c):'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)>=0?'۰۱۲۳۴۵۶۷۸۹'.indexOf(c):+c;
+  // the letters alone: no vowel signs, no hamza or alif, which are written in more than one way
+  const bare=t=>t.normalize('NFKC').replace(/[^\u0621-\u064A\u0671-\u06D3]/g,'').replace(/[ءأإآاٱؤئ]/g,'').replace(/[ىیے]/g,'ي').replace(/[کڪ]/g,'ك').replace(/[ةہە]/g,'ه');
+  function column(A){ const LN=[], S=[]; let f=0,b=0; for(const P of A) for(const t of P){ const q=t[0].normalize('NFKC').replace(/[^\u0621-\u064A]/g,''); f+=(q.match(/لله/g)||[]).length; b+=(q.match(/هلل/g)||[]).length; } const back=b>f*2;
+    A.forEach((P,p)=>{ const W=P.filter(t=>!/^\W*\d+\W*$/.test(t[0])&&t[0].trim().length>1), y0=Math.min(...W.map(t=>t[2]-t[4])), y1=Math.max(...W.map(t=>t[2]+t[4]*0.6)), Q0=lines(P.filter(t=>t[2]>=y0&&t[2]<=y1)), K=[]; LN.push(K);
+      // a mark that hangs under or over its line is no line of its own
+      const size=l=>l.reduce((n,t)=>n+t[0].replace(/[^\u0621-\u064A\uE000-\uFEFFA-Za-z0-9٠-٩]/g,'').length,0), Q=Q0.filter((l,i)=>size(l)>3||!Q0.some((m,j)=>j!==i&&size(m)>3&&Math.abs(m.y-l.y)<Math.max(...l.map(t=>t[4]),...m.map(t=>t[4]))*0.9)), I0=S.length;
+      for(const l of Q){ const z=Math.max(...l.map(t=>t[4])), li=K.length, H=[...l].sort((a,b)=>b[1]-a[1]), txt=[]; let num=[];
+        const flush=()=>{ if(!num.length) return; num.sort((a,b)=>a.x-b.x); const s=num.map(n=>n.c).join(''); if(s.length<4) S.push({n:s,p,l:li,x:num[0].x,r:num[num.length-1].x+num[num.length-1].w}); num=[]; };
+        for(const t of H){ const C=[...(back?[...t[0]].reverse().join(''):t[0])], ws=C.map(c=>/[\u064B-\u065F\u0670\u06D6-\u06ED\u0610-\u061A\u08D3-\u08FF\u200c-\u200f]/.test(c)?0:/[\s]/.test(c)?0.5:1), T=ws.reduce((a,b)=>a+b,0)||1; let u=0;
+          for(let i=0;i<C.length;i++){ const c=C[i]; if(DG.test(c)){ let j=i; while(j<C.length&&DG.test(C[j])) j++; const w=ws.slice(i,j).reduce((a,b)=>a+b,0)*t[3]/T, x=t[1]+t[3]-u*t[3]/T-w; if(num.length&&Math.abs(num[num.length-1].x-x-w)>z*0.45) flush(); num.push({c:C.slice(i,j).map(dg).join(''),x,w}); for(;i<j;i++) u+=ws[i]; i--; continue; }
+            if(ws[i]===1){ flush(); const q=bare(c); if(q){ S.push({c:q,p,l:li,x:t[1]+t[3]-(u+1)*t[3]/T}); txt.push(q); } } u+=ws[i]; } }
+        flush(); const w=txt.join(''); K.push([l.y,z,Math.min(...l.map(t=>t[1])),Math.max(...l.map(t=>t[1]+t[3])),/^بسم?ل+هلرحمنلرحيم$/.test(w)?'b':/^سوره/.test(w)?'t':w?'w':'']); if(K[li][4]==='t') for(let j=S.length-1;j>=I0&&S[j].l===li;j--) if(S[j].n) S.splice(j,1); } });
+    return {LN,S}; }
+  function ends(C){ const T=C.S.filter(x=>x.n), go=f=>run(T.map(x=>({v:+f(x.n)})),0,N-1), R=[go(x=>x),go(x=>[...x].reverse().join(''))].sort((a,b)=>b.length-a.length)[0], at=new Array(N).fill(0); if(R.length<N*0.4) return {at,n:0}; for(const [g,t] of R) at[g]=[T[t].p,T[t].l,T[t].x,T[t].r]; return {at,n:R.length}; }
+  // a place whose number could not be read: the last letters of this ayah and the first of the next are looked for around the page of its translation
+  function seek(C,at,g,p0,text){ const a=bare(text(g)).slice(-18), b=g+1<N?bare(text(g+1)).slice(0,18):'', P=a+b, m=P.length; if(m<6) return 0; let A=null,B=null; for(let h=g-1;h>=0&&h>g-40;h--) if(at[h]){ A=at[h]; break; } for(let h=g+1;h<N&&h<g+40;h++) if(at[h]){ B=at[h]; break; }
+    const cut=(x,y)=>x.p-y[0]||x.l-y[1]||y[2]-x.x, S=C.S.filter(x=>x.c&&(A?cut(x,A)>0:x.p>=p0-4)&&(B?cut(x,B)<0:x.p<=p0+4)); if(!S.length||S.length>40000) return 0;
+    // the cheapest place for the letters P in the column, a letter wrong, missing or too many costing one; each end keeps where the first part ended
+    let D=Array.from({length:m+1},(_,i)=>i), M=new Array(m+1).fill(-1), best=null; for(let j=0;j<S.length;j++){ const d=[0], k=[-1]; for(let i=1;i<=m;i++){ const u=D[i-1]+(S[j].c===P[i-1]?0:1), v=D[i]+1, w=d[i-1]+1; if(u<=v&&u<=w){ d[i]=u; k[i]=i===a.length?j:M[i-1]; } else if(v<=w){ d[i]=v; k[i]=M[i]; } else { d[i]=w; k[i]=i===a.length?j:k[i-1]; } } D=d; M=k; const far=Math.abs(S[j].p-p0); if(!best||d[m]<best.d||(d[m]===best.d&&far<best.far)) best={d:d[m],far,e:k[m]}; }
+    if(!best||best.e<0||best.d>m*0.3) return 0; const x=S[best.e]; return [x.p,x.l,x.x,x.x]; }
+  // the lines of one ayah, as pieces of pages
+  function ayahLines(J,s,a,p0,text){ if(!J||!J.LN||!J.LN.some(K=>K.length)) return []; const g=gix(s,a), E=h=>h<0?[0,-1,0,0]:J.at[h]||(text?seek(J,J.at,h,p0,text):0), z1=E(g), z0=E(g-1); if(!z1||!z0||z1[0]<z0[0]||z1[0]-z0[0]>3) return []; const out=[];
+    for(let p=z0[0];p<=z1[0];p++){ const K=J.LN[p]; if(!K||!K.length) continue; let i=0, e=K.length-1; if(p===z0[0]){ i=Math.max(0,z0[1]); if(z0[1]>=0&&z0[2]-K[i][2]<K[i][1]*0.7) i++; } if(p===z1[0]){ e=z1[1]; if(z1[3]!==z1[2]&&K[e][3]-z1[3]<K[e][1]*0.6&&(e>i||p>z0[0])) e--; }
+      const X0=Math.min(...K.map(l=>l[2])), X1=Math.max(...K.map(l=>l[3])), mid=l=>X1-l[3]>(X1-X0)*0.12&&l[2]-X0>(X1-X0)*0.12;   // a title stands in the middle
+      while(a===1&&i<=e&&((i<e&&mid(K[i])&&(s!==1||K[i][4]!=='b'))||K[i][4]==='t'||(K[i][4]==='b'&&s!==1)||K[i][4]==='')) i++; if(a===1) for(let j=i;j<=e;j++) if(K[j][4]==='t'||(K[j][4]==='b'&&s!==1)) i=j+1; while(e>=i&&K[e][4]==='t') e--; if(i>e) continue;
+      const G=K.slice(1).map((l,j)=>l[0]-K[j][0]).sort((x,y)=>x-y), h=G.length?G[G.length>>1]:K[i][1]*1.8; out.push({p,ar:1,r:[Math.min(...K.map(l=>l[2])),K[i][0]-h*0.68,Math.max(...K.map(l=>l[3])),K[e][0]+h*0.3]}); }
+    return out; }
   const before=(x,y)=>x.p-y.p||x.i-y.i||x.c-y.c;
   function build(pages){ const Z0=new Map(); for(const P of pages) for(const it of P){ const z=Math.round(it[4]*2)/2; Z0.set(z,(Z0.get(z)||0)+it[0].length); }   // the size of the running text; the notes under it are smaller
     const body=Z0.size?[...Z0].sort((a,b)=>b[1]-a[1])[0][0]:10, FY=pages.map(P=>footTop({body},P)), all=numbers(pages).filter(x=>pages[x.p][x.i][2]-pages[x.p][x.i][4]<FY[x.p]-1), G=new Map(); for(const x of all){ if(!G.has(x.k)) G.set(x.k,[]); G.get(x.k).push(x); }
@@ -66,7 +107,7 @@
       const big=L.map((it,j)=>it[4]>I.body*1.15&&it[0].trim().length>3?j:-1).filter(j=>j>=0); if(big.length){ if(I.pre&&a===CNT[s-1]){ L.length=big[0]; stop=1; } else if(!I.pre&&a===1) { L.splice(0,big[big.length-1]+1); out.length=0; } }
       // a jump back up the page is a new column
       let c=[]; const cols=[c]; for(const it of L){ const q=c[c.length-1]; if(q&&it[2]<q[2]-I.body*4){ c=[]; cols.push(c); } c.push(it); }
-      for(const C of cols){ if(!C.length) continue; let x0=Math.min(...C.map(t=>t[1])), x1=Math.max(...C.map(t=>t[1]+t[3])); const y0=Math.min(...C.map(t=>t[2]-t[4])), y1=Math.max(...C.map(t=>t[2]));
+      for(const C of cols){ if(!C.some(t=>/[A-Za-z]/.test(t[0]))) continue; let x0=Math.min(...C.map(t=>t[1])), x1=Math.max(...C.map(t=>t[1]+t[3])); const y0=Math.min(...C.map(t=>t[2]-t[4])), y1=Math.max(...C.map(t=>t[2]));
         // the whole width of the column these lines stand in, so every ayah keeps the page's own letter size
         for(let k=0;k<2;k++) for(const t of P){ if(t[2]>=fy||t[4]>I.body*1.6) continue; const a0=t[1], a1=a0+t[3]; if(Math.min(a1,x1)-Math.max(a0,x0)>Math.min(a1-a0,x1-x0)*0.5){ x0=Math.min(x0,a0); x1=Math.max(x1,a1); } }
         // neither the tail of the line above nor the head of the line below
@@ -128,9 +169,10 @@
   async function pageText(d,p){ const g=await d.getPage(p+1), v=g.getViewport({scale:1}), c=await g.getTextContent(); const out=[]; for(const t of c.items){ if(!t.str||!t.str.trim()) continue; const m=t.transform, z=Math.hypot(m[2],m[3])||t.height, q=v.convertToViewportPoint(m[4],m[5]); out.push([t.str,Math.round(q[0]*10)/10,Math.round(q[1]*10)/10,Math.round(t.width*10)/10,Math.round(z*10)/10]); } return out; }
   // the whole book is read once (a few hundred pages), then its map is kept beside the file
   async function load(say){ if(CUR) return CUR; if(OPEN) return OPEN; return OPEN=(async()=>{ const f=await file(); if(!f) return null; const d=await openDoc(f); let x=await get(IX);
-      if(!x||x.ver!==VER||x.size!==f.size){ let pages=x&&x.size===f.size&&Array.isArray(x.pages)&&x.pages.length===d.numPages?x.pages:null; if(!pages){ pages=[]; for(let p=0;p<d.numPages;p++){ pages.push(await pageText(d,p).catch(()=>[])); if(say&&p%6===0) say(Math.floor(p*100/d.numPages)); } }
-        pages=plain(pages); x={ver:VER,size:f.size,pages,I:build(pages)}; try{ await put(IX,x); }catch(e){} }
-      return CUR={d,I:x.I,pages:x.pages,n:d.numPages,name:f.name||''}; })().finally(()=>{ OPEN=null; }); }
+      if(!x||x.ver!==VER||x.size!==f.size){ let pages=x&&x.size===f.size&&(x.ver===1||x.A)&&Array.isArray(x.pages)&&x.pages.length===d.numPages?(x.A?x.pages.map((P,i)=>P.concat(x.A[i]||[])):x.pages):null; if(!pages){ pages=[]; for(let p=0;p<d.numPages;p++){ pages.push(await pageText(d,p).catch(()=>[])); if(say&&p%6===0) say(Math.floor(p*100/d.numPages)); } }
+        const Q=split(pages); x={ver:VER,size:f.size,pages:Q.E,A:Q.A,I:build(Q.E)}; try{ await put(IX,x); }catch(e){} }
+      let J=null; try{ J=column(x.A||[]); Object.assign(J,ends(J)); }catch(e){ API.err=String(e&&e.stack||e); }
+      return CUR={d,I:x.I,J,pages:x.pages,n:d.numPages,name:f.name||''}; })().finally(()=>{ OPEN=null; }); }
   // the file's bytes are read at once and kept in the program's own store (a file picked on a phone may not be readable later);
   // what was kept is read back before it is trusted. API.lost says that it is shown for this visit only.
   let NOW=null; async function file(){ if(NOW) return NOW; let f=await read(KEY)||await among(); if(!f&&window.OwnLib) f=await OwnLib.get(KEY); if(f) mem(HAD,'1'); return NOW=f instanceof ArrayBuffer?new Blob([f],{type:'application/pdf'}):f||null; }
@@ -172,6 +214,10 @@
     el.innerHTML='<div class="brb"><div class="brh">'+NAME+'</div>'+(was?'<div class="brr brw">لم يعد ملف الكتاب محفوظًا في البرنامج. اختره مرة أخرى ليعود.</div>':'')+(window.OwnLib&&OwnLib.appBtn||'')+'<button type="button" class="bra on" data-br="pick">اختر ملف الكتاب من جهازك</button>'+pick
       +'<div class="brn">تختاره مرة واحدة، ثم لا تظهر هذه الشاشة.'+(app?'':' وإن كنت اخترته في التطبيق فافتح البرنامج من أيقونته.')+'</div></div>'; }
   const retry=(el,t)=>{ el.innerHTML='<div class="brb">'+head+'<div class="brn">'+t+'</div><button type="button" class="bra on" data-br="again">أعد المحاولة</button>'+pick+'</div>'; };
+  // the mushaf's own words, to find an ayah whose printed number the file does not give
+  let TX=null; const words=()=>{ if(TX) return TX; try{ const L=MushafCtx.ayat().filter(x=>x.s>0); if(L.length===N) return TX=g=>L[g].u||''; }catch(e){} return null; };
+  // the gold line: on the left of the translation, on the right of the ayah
+  const bar=(x,v,d)=>{ const m=document.createElement('i'); m.className='brm'; m.style.cssText='bottom:auto;right:auto;left:'+(x.ar?Math.min(98.5,100*(x.r[2]+d)/v.width):Math.max(0,100*(x.r[0]-d-2)/v.width))+'%;width:'+(d>5?3:4)+'px;top:'+100*x.r[1]/v.height+'%;height:'+100*(x.r[3]-x.r[1])/v.height+'%'; return m; };
   async function fill(el,s,a,ok){ css(); ok=ok||(()=>el.isConnected); el._br=[s,a,ok]; el.setAttribute('dir','rtl'); el.innerHTML='<div class="brn">جارٍ الفتح…</div>';
     if(!CUR) try{ if(!(await file())){ if(ok()) empty(el); return 'none'; } }catch(e){ API.err=String(e&&e.stack||e); if(ok()) retry(el,'ملفك محفوظ، وتعذّر الوصول إليه الآن.'); return 'late'; }
     const say=n=>{ if(ok()) el.innerHTML='<div class="brn">يُقرأ الكتاب أول مرة ليُعرف موضع كل آية: '+AR(n)+'٪</div>'; };
@@ -180,13 +226,13 @@
     const R=C.I.ok?region(C.I,C.pages,s,a):null, sheet=p=>'<div class="brc brp" data-br="full" data-p="'+p+'"><canvas data-s="'+p+'"></canvas></div>';
     // the printed page itself, with a gold line beside the ayah
     const sheets=async P=>{ const w=el.clientWidth||Math.min(innerWidth-32,760); for(const cv of el.querySelectorAll('canvas[data-s]')){ if(!ok()) return; const p=+cv.dataset.s, v=(await CUR.d.getPage(p+1)).getViewport({scale:1}); cv.parentNode.style.aspectRatio=v.width+'/'+v.height; try{ await paint(cv,p,null,w); }catch(e){ API.err=String(e&&e.stack||e); }
-        for(const x of P) if(x.p===p&&!x.note){ const m=document.createElement('i'); m.className='brm'; m.style.cssText='bottom:auto;right:auto;left:'+Math.max(0,100*(x.r[0]-8)/v.width)+'%;width:3px;top:'+100*x.r[1]/v.height+'%;height:'+100*(x.r[3]-x.r[1])/v.height+'%'; cv.parentNode.append(m); } } };
+        for(const x of P) if(x.p===p&&!x.note) cv.parentNode.append(bar(x,v,6)); } };
     if(!R||!R.pieces.some(x=>!x.note)){ el.innerHTML='<div class="brb">'+head+lost()+'<div class="brn">'+(C.I.ok?'أقرب صفحة إلى الآية:':'الصفحة تقديرية، فأرقام الآيات في هذا الملف لا تُقرأ. اضغطها لتكبيرها وتقليب ما حولها.')+'</div>'+sheet(C.I.ok?near(C.I,s,a):guess(C,s,a))+pick+'</div>'; el._pieces=[]; await sheets([]); return 'miss'; }
-    const rk=riw(), mine=x=>x.note&&rk!=='hafs'?speaks(x.t,rk):0, M=R.pieces.filter(mine), T=R.pieces.filter(x=>!x.note), nm=riwName();
+    const rk=riw(), mine=x=>x.note&&rk!=='hafs'?speaks(x.t,rk):0, M=R.pieces.filter(mine), T=R.pieces.filter(x=>!x.note), nm=riwName(); let Y=[]; try{ Y=ayahLines(C.J,s,a,T[0].p,words()); }catch(e){ API.err=String(e&&e.stack||e); }
     const line=rk==='hafs'||!nm?'':M.length?'رواية '+esc(nm)+' هنا بمعنى آخر، وترجمتها في الحاشية المعلَّمة بخط ذهبي'+(M.every(x=>speaks(x.t,rk)===2)?' (في أحد الوجهين)':'')+'.':'';
-    el.innerHTML='<div class="brb">'+head+lost()+(line?'<div class="brr">'+line+'</div>':'')+[...new Set(T.map(x=>x.p))].map(sheet).join('')
+    el.innerHTML='<div class="brb">'+head+lost()+(line?'<div class="brr">'+line+'</div>':'')+[...new Set(T.concat(Y).map(x=>x.p))].sort((x,y)=>x-y).map(sheet).join('')
       +'<div class="brn">الآية عند الخط الذهبي، وهي هنا مكبّرة بحواشيها:</div>'+R.pieces.map((x,i)=>'<div class="brc'+(x.note?' note':'')+(mine(x)?' mine':'')+'" data-br="full" data-p="'+x.p+'" style="aspect-ratio:'+(x.r[2]-x.r[0]).toFixed(1)+'/'+(x.r[3]-x.r[1]).toFixed(1)+'"><canvas data-i="'+i+'"></canvas></div>').join('')+pick+'</div>';
-    el._pieces=R.pieces; await sheets(R.pieces); const w=el.clientWidth||Math.min(innerWidth-32,760); for(const cv of el.querySelectorAll('canvas[data-i]')){ if(!ok()) return ''; const x=R.pieces[+cv.dataset.i]; try{ const big=x.note?16:18; if(x.L&&x.L.length&&x.z*w/(x.r[2]-x.r[0])<big*0.78) await flow(cv,x,w,big); else { await paint(cv,x.p,x.r,w); if(!x.note) alone(cv,x); } }catch(e){ API.err=String(e&&e.stack||e); } }
+    el._pieces=R.pieces.concat(Y); await sheets(el._pieces); const w=el.clientWidth||Math.min(innerWidth-32,760); for(const cv of el.querySelectorAll('canvas[data-i]')){ if(!ok()) return ''; const x=R.pieces[+cv.dataset.i]; try{ const big=x.note?16:18; if(x.L&&x.L.length&&x.z*w/(x.r[2]-x.r[0])<big*0.78) await flow(cv,x,w,big); else { await paint(cv,x.p,x.r,w); if(!x.note) alone(cv,x); } }catch(e){ API.err=String(e&&e.stack||e); } }
     return 'ok'; }
   // where the ayah should stand in a file whose numbers can't be read: as far into the book as its page is into the mushaf
   function guess(C,s,a){ let p=0; try{ p=MushafCtx.page()|0; }catch(e){} return Math.max(0,Math.min(C.n-1,Math.round(C.n*(p>0?p/604:gix(s,a)/N)))); }
@@ -195,7 +241,7 @@
   // the whole page, with the pages before and after it
   let W=null, MK=[], first=0;
   async function leaf(p){ const b=document.createElement('div'), cv=document.createElement('canvas'); b.className='ptp'; await paint(cv,p,null,(W.V.clientWidth||innerWidth)*2.2/Math.min(2,window.devicePixelRatio||1)); b.append(cv);
-    const v=(await CUR.d.getPage(p+1)).getViewport({scale:1}); MK.filter(x=>x.p===p&&!x.note).forEach(x=>{ const m=document.createElement('i'); m.className='brm'; m.style.cssText='bottom:auto;right:auto;left:'+Math.max(0,100*(x.r[0]-6)/v.width)+'%;top:'+100*x.r[1]/v.height+'%;height:'+100*(x.r[3]-x.r[1])/v.height+'%'; b.append(m); if(b._y==null){ b._y=x.r[1]/v.height; b._x=x.r[0]/v.width; } }); return b; }
+    const v=(await CUR.d.getPage(p+1)).getViewport({scale:1}); MK.filter(x=>x.p===p&&!x.note).forEach(x=>{ b.append(bar(x,v,5)); if(b._y==null){ b._y=x.r[1]/v.height; b._x=x.r[0]/v.width; } }); return b; }
   function full(p,marks){ css(); MK=marks||[]; first=1; if(!W) W=PageTurn.win('brZ',{cls:'brzv',min:()=>0,max:()=>CUR.n-1,near:1,left:1,title:()=>NAME,label:p=>'صفحة '+AR(p+1)+' من '+AR(CUR.n),el:leaf,drop:b=>{ const c=b.querySelector('canvas'); if(c) c.width=c.height=0; },
       // it opens enlarged at the ayah
       shown:(p,b)=>{ if(!first) return; first=0; const V=W.V, c=b.querySelector('canvas'); V.classList.add('big'); V.scrollLeft=b._x!=null?Math.max(0,b._x*c.clientWidth-12):0; V.scrollTop=Math.max(0,(b._y||0)*c.clientHeight-40); }});
@@ -208,7 +254,7 @@
     const [s,a,ok]=el._br; el.innerHTML='<div class="brn">جارٍ حفظ الكتاب…</div>'; let k; try{ k=await take(x); }catch(err){ API.err=String(err); k=-2; }
     if(k<0){ empty(el); el.querySelector('.brn').insertAdjacentHTML('beforebegin','<div class="brr brw">'+(k===-1?'هذا الملف ليس بصيغة PDF، فاختر ملف الكتاب.':'تعذّرت قراءة الملف من الجهاز، فاختره مرة أخرى.')+'</div>'); return; } fill(el,s,a,ok); },true);
 
-  const API=window.Bridges={NAME,fill,take,load,full,has:async()=>{ try{ return !!(await file()); }catch(e){ return true; } },forget:async()=>{ reset(); mem(HAD,null); await del(KEY); await del(IX); },_:{build,plain,region,speaks,numbers,gix,N,flow,reset,use:c=>CUR=c}};
+  const API=window.Bridges={NAME,fill,take,load,full,has:async()=>{ try{ return !!(await file()); }catch(e){ return true; } },forget:async()=>{ reset(); mem(HAD,null); await del(KEY); await del(IX); },_:{build,plain,split,column,ends,seek,ayahLines,bare,region,speaks,numbers,gix,N,flow,reset,use:c=>CUR=c}};
   // «ملفات كتبي» knows the book among others picked at once, and keeps it as this one
   const here=async()=>{ if(!(await load())) return; let k=null; try{ k=MushafCtx.ayahsOfPage(MushafCtx.page()).find(a=>a.s); }catch(e){} const R=k&&CUR.I.ok&&region(CUR.I,CUR.pages,k.s,k.a), P=R?R.pieces.filter(x=>!x.note):[]; full(P.length?P[0].p:k?CUR.I.ok?near(CUR.I,k.s,k.a):guess(CUR,k.s,k.a):0,R?R.pieces:[]); };
   const tell=()=>{ if(window.MyBooks) MyBooks.register({id:'bridges',name:NAME,short:'ترجمة فاضل سليمان',mus:false,file:/bridges? .*(?:trans|qur)|ترجم.*فاضل|فاضل.*ترجم/,say:['bridgestranslation'],open:()=>here().catch(()=>{})}); };
