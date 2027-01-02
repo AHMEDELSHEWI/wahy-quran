@@ -1,0 +1,31 @@
+tesseract 5.5.0
+ok trj_t1951_26-25-25
+ok trj_t1954_3-3-3
+ok trj_t1952_7-17-17
+ok trj_t1946_24-6-6
+no trj_t1943_56-60-60 SyaamilAlQuranMiracleTheReference 1068
+ok trj_t1953_33-39-39
+ok trj_t1957_6-48-48
+ok trj_t1963_11-105-105
+ok trj_t1955_11-104-104
+ok trj_t1964_32-22-22
+ok trj_t1968_20-101-101
+ok trj_t1971_12-43-43
+ok trj_t1975_9-55-55
+ok trj_t1966_32-27-27
+ok trj_t1976_18-11-11
+ok trj_t1978_23-47-47
+ok trj_t1973_52-23-23
+ok trj_t1980_4-120-120
+ok trj_t1981_7-68-68
+ok trj_t1986_26-156-156
+ok trj_t1982_2-125-125
+ok trj_t1988_7-167-167
+ok trj_t1991_27-89-89
+ok trj_t1987_42-19-19
+ok trj_t1994_16-20-20
+ok trj_t1997_37-120-120
+ok trj_t1995_9-84-84
+ok trj_t1996_28-76-76
+ok trj_t2001_4-53-53
+no trj_t1969_21-64-64 fpquran-tha 787
