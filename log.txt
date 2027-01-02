@@ -1,0 +1,36 @@
+4
+model name	: Intel(R) Xeon(R) 6975P-C
+40:14 files ["qcf 200 289371","signs 200 53164","tarjama 200 15909"]
+40:14 ok   hafs the picture is ready 156
+40:15 hafs {"from":67,"to":67,"max":120,"label":"","note":"","tr":""} ["LOST 404 favicon.ico","WARNING Error: http 200\n    at ask (<anonymous>:2179:195)\n    at async enginePull (<anonymous>:2184:13)\n    at async autoModel0 (<anonymous>:2639:206)\n    at async autoModel (<anonymous>:2634:34)"]
+40:15 ok   hafs nothing cut []
+40:15 ok   hafs no line about Hafs 
+40:16 hafs text ﴿يَـٰٓأَيُّهَا ٱلرَّسُولُ بَلِّغْ مَآ أُنزِلَ إِلَيْكَ مِن رَّبِّكَۖ وَإِن لَّمْ تَفْعَلْ فَمَا بَلَّغْتَ رِسَالَتَهُۥۚ وَٱللَّهُ يَعْصِمُكَ مِنَ ٱلنَّاسِۗ إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلْكَـٰفِرِينَ﴾
+[المائدة: ٦٧]
+40:16 ok   hafs translation is off 
+40:16 ok   hafs translation came 
+40:17 ok   hafs nothing cut with it []
+40:18 en 1
+40:18 ur 2
+40:18 zh 1
+40:19 fa 1
+40:19 th 1
+40:19 bn 1
+40:19 long 2
+40:19 ok   hafs off again at the next share 
+40:19 no translation for ["الترجمة"]
+42:13 ok   kh the picture is ready 156
+42:14 kh {"from":67,"to":67,"max":120,"label":"برواية خلف عن حمزة، السكت على المفصول","note":"","tr":""} []
+42:14 ok   kh nothing cut []
+42:14 ok   kh no line about Hafs 
+42:15 kh text ﴿يَٰٓأَيُّهَا ٱلرَّسُولُ بَلِّغْ مَآ أُنزِلَ إِلَيْكَ مِن رَّبِّكَۖ وَإِن لَّمْ تَفْعَلْ فَمَا بَلَّغْتَ رِسَالَتَهُۥۚ وَٱللَّهُ يَعْصِمُكَ مِنَ ٱلنَّاسِۗ إِنَّ ٱللَّهَ لَا يَهْدِي ٱلْقَوْمَ ٱلْكَٰفِرِينَ﴾
+[المائدة: ٦٧]
+برواية خلف عن حمزة، السكت على المفصول
+42:15 ok   kh translation is off 
+42:15 ok   kh translation came 
+42:17 ok   kh nothing cut with it []
+42:17 en 1
+42:17 ok   kh off again at the next share 
+42:17 no translation for ["خلف (ض). وإمامه حمزة (ف).","الكامل ص ١١٩، ومعه ١ ‹","الترجمة"]
+42:17 errors []
+42:17 ALL OK
